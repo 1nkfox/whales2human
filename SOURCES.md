@@ -29,6 +29,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [#82](https://github.com/DenisSergeevitch/whales2human/pull/82) | [T-82](theories/failed/later-repertoire.md) | Reuse [S01](#s01-dominica-dialogues) from W04 with [S82R](#s82r-recording-identifiers) to identify companions and forecast the next observed date, keys 1–4930. |
 | 2026-12-20 | @vezmenov · [#87](https://github.com/DenisSergeevitch/whales2human/pull/87) | [T02](theories/current/close-lead.md) | Reuse [S09](#s09-whalesonic) from F01 for synchronized peaks, station tracks and local lags. Match [S87M](#s87m-norway-annotations) WAV and human boxes to the original December file. |
 | 2026-12-20 | @vezmenov · [#95](https://github.com/DenisSergeevitch/whales2human/pull/95) | [T-95](theories/failed/shared-foraging.md) | Reuse [S23](#s23-norway-sonar-states) from [#89](https://github.com/DenisSergeevitch/whales2human/pull/89), fit on nine other tags, align three simultaneous tags with [S95T](#s95t-norway-deployment-clocks) and forecast terminal buzz indicators. |
+| 2026-12-20 | @vezmenov · [PR #160](https://github.com/DenisSergeevitch/whales2human/pull/160) | [T-95 transfer](theories/failed/delayed-buzz.md) | [S160W](#s160w-norway-2019-paired-tags) · Check the older control from [#95](https://github.com/DenisSergeevitch/whales2human/pull/95) on four new 2019 groups using the individual clocks and baseline minutes. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -186,6 +187,32 @@ attachment times for 199a, b and c in Table 1, the description
 of focal click detection and the visual observation limits. No
 separate open article license assumed. Only derived summaries
 and original timing and forecast code are included.
+
+## S160W Norway 2019 paired tags
+
+**Paul J. Wensveen, Saana Isojunno, Petter H. Kvadsheim, Frans-Peter
+A. Lam, Charlotte Curé, Alexander M. von Benda-Beckmann and Patrick
+J. O. Miller** (2025), [Distance matters to sperm whales. Behavioural
+disturbance in response to both sonar received level and source distance](https://doi.org/10.1016/j.marpolbul.2025.117742),
+*Marine Pollution Bulletin* 214, 117742. Credit the 3S-2019-OPS field
+crews for deploying mixed DTAGs and identifying animals. The study
+team annotated the wearer's click trains and buzz starts by listening
+and inspecting spectrograms. They also processed pressure, pitch and
+exposure records. See [methods and Tables 1–2](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/31812/Wensveen_2025_MPB_Distance-matters-to-sperm-whales_CC.pdf?sequence=1).
+Article [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+No separate license identified for the
+[study repository](https://github.com/PaulWens/sperm-whale-RL-v-Distance/tree/0a36e4c7cccc514bf19796b3ae5f087bda9d4904).
+Link only. No raw tracks, code or tables redistributed.
+
+- [Supplementary_data.Rdata](https://github.com/PaulWens/sperm-whale-RL-v-Distance/blob/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata)
+  SHA-256 `aba021b76f73f759ac98bc435e85faaca4320812a3526502917365b6cbdbd7b8`.
+  Use mtab datetime, ind, BUZZ_pres, depth_first, fluken, DW_2h,
+  UPAS_2h and TS with fitBool_baseline. Fit experiments 4–6, compare
+  earlier buzz residuals and subsequent starts across tags on experiments
+  1, 3, 8 and 9 with the exclusions in [T-95](theories/failed/delayed-buzz.md).
+- [Supplementary_code.R](https://github.com/PaulWens/sperm-whale-RL-v-Distance/blob/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_code.R)
+  SHA-256 `7efd135b7988da9f5cefd0d56b668ff2feb0027a632e03b51668dde9fd87f9be`.
+  Read variable mapping and GMT convention. No supplied code executed.
 
 ## Adding credit
 

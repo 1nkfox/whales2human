@@ -284,6 +284,38 @@ Expect 72 pairs, four close forecasts at 26.455 ms MAE before and
 after shifting, 26/30 wider forecasts scored. Zero pairs on the other
 dates or with reversed channels.
 
+## Delayed buzz transfer
+
+[T-95, PR #160](../theories/failed/delayed-buzz.md) ·
+[plan](delayed-buzz-plan.md) · [new 2019 source](../SOURCES.md#s160w-norway-2019-paired-tags).
+Set D to an empty directory outside this checkout. From the repository
+root with Python 3.14.8 and curl, run
+
+```sh
+f=Supplementary_data.Rdata
+curl -fsSL --retry 2 "https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/$f" -o "$D/$f"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install rdata==1.1.0 numpy==2.5.5 pandas==3.1.2 scipy==1.18.1 xarray==2026.12.0
+"$P" -I experiments/delayed_buzz.py "$D/$f"
+"$P" -I experiments/delayed_buzz.py "$D/$f" --transfer --details
+```
+
+The script verifies the input hash. The reader warns about R time
+classes and returns numeric epoch seconds. Use milliseconds. Expect
+3,499 training minutes with 1,090 positives and 3,644 scored transfers,
+Brier .12344544 → .12338420, shift tail .676. Table 1 supplied the
+grouping and attachment minute checks. No manual matching.
+
+Each case prints B tag and one-based mtab row, A tag and two rows,
+lead in seconds, B outcome, A presence, first-stretch indicator and
+no recent B start indicator. Then come the probabilities from prior
+frequency, C, F, opposite, expected A, expected A plus cue, recent,
+600 s and 720 s minimum delays. A missing comparison prints `nan`.
+A second calculation used calendar timestamps, a minute dictionary
+and independently solved logistic score equations. It matched every
+row and probability within .00000015, and the recalibration losses.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).

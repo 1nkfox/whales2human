@@ -31,6 +31,7 @@ class Series:
     x: np.ndarray
     y: np.ndarray
     history: np.ndarray
+    depth: np.ndarray
     ok: np.ndarray
 
 
@@ -68,7 +69,7 @@ def extract(key, frame):
         ok[i] = True
     print(key, "total outside missing history usable", len(t), (~baseline).sum(),
           (baseline & ~valid).sum(), (good & ~ok).sum(), ok.sum())
-    return Series(key, t, frame.source.to_numpy(), good, first, x, y, history, ok)
+    return Series(key, t, frame.source.to_numpy(), good, first, x, y, history, depth, ok)
 
 
 def read(path, transfer):
@@ -200,6 +201,43 @@ def rotate(groups):
           "tail", (1+sum(draws >= observed-1e-12))/2000)
 
 
+def challenge(groups, data, logits):
+    print("diagnostic order C F run-mean deviation recent-C recent-F")
+    all_losses = {}
+    deep = {}
+    for k, g in groups.items():
+        if not len(g):
+            continue
+        b = data[k]
+        i = g[:, 0].astype(int)
+        level = np.zeros(len(g))
+        for run in np.split(np.arange(len(g)), np.flatnonzero(np.diff(i) != 1)+1):
+            level[run] = g[run, 7].mean()
+        history = []
+        submerged = []
+        errors = b.y-expit(logits[k])
+        for t in i:
+            j = t
+            while j > max(t-10, 0) and b.ok[j-1]:
+                j -= 1
+            history.append(errors[j:t].mean() if j < t else 0)
+            submerged.append(min(b.depth[t-3:t+1]) >= 100)
+        recent = np.clip(g[:, 9]+history, .001, .999)
+        pred = np.c_[g[:, 9:11], expit(g[:, 6]+level), expit(g[:, 6]+g[:, 7]-level),
+                     recent, expit(np.log(recent/(1-recent))+g[:, 7])]
+        all_losses[k] = ((pred-g[:, [1]])**2).mean(0)
+        deep[k] = g[submerged]
+        print(k, *np.round(all_losses[k], 8))
+    w = weights(groups)
+    print("diagnostic average", *np.round(sum(w[k]*all_losses[k] for k in w), 8))
+    for value in (0, 1):
+        contribution = sum(w[k]*np.mean((g[:, 2] == value) *
+                           ((g[:, 9]-g[:, 1])**2-(g[:, 10]-g[:, 1])**2))
+                           for k, g in groups.items() if k in w)
+        print("cue", value, "contribution", f"{contribution:+.8f}")
+    compare("four depths >=100 m", deep)
+
+
 def report(groups):
     print("order history C F opposite expected expected+cue")
     for k, g in groups.items():
@@ -241,5 +279,7 @@ if __name__ == "__main__":
     data = read(args.archive, args.transfer)
     logits, mean = fit(data)
     if args.transfer:
-        report({b: issue(data[a], data[b], logits, mean, args.details)
-                for x, y in PAIRS for a, b in [(y, x), (x, y)]})
+        groups = {b: issue(data[a], data[b], logits, mean, args.details)
+                  for x, y in PAIRS for a, b in [(y, x), (x, y)]}
+        report(groups)
+        challenge(groups, data, logits)
