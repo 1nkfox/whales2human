@@ -84,3 +84,12 @@ literal role for the one-role sensitivity. Use a single shared
 training fit for all three later dates. Report deleting each
 test date or file at fixed fits plus initial refits without each
 date. Controls and subset scores reuse primary predictions.
+
+## Before later checks
+
+On 487 cases across seven development dates, all seven slopes were
+negative. Background lost to Own by .000290 and saved only .000144
+over Latest. The predeclared rule already fails. Keep the signs,
+dates, controls and thresholds unchanged for the later check. Print
+the waveform screen as in #108 with the indicator 1 for a shorter
+mean gap than B's last. Its signed gain compares Background to Latest.
