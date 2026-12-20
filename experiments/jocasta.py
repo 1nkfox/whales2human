@@ -117,10 +117,21 @@ def read(folder):
                and 7.5 < d['rect'].height < 7.8
                and [i[0] for i in d['items']] == ['c']*4]
     marks = np.sort([seconds((r.x0+r.x1)/2)+a[1] for r in circles])
-    check = [abs(a[0][round(seconds((r.x0+r.x1)/2)+a[1])]
-                 - ((r.y0+r.y1)/2-270.185)*400/24.208) for r in circles]
-    print(f'{len(marks)} circles | vertical MAE {np.mean(check):.3f} m'
-          f', maximum {max(check):.3f} m | adult minus calf {delta} s')
+    print(f'{len(marks)} circles | adult minus calf {delta} s')
+    y = np.array([((r.y0+r.y1)/2-270.185)*400/24.208 for r in circles])
+    ticks = np.arange(len(a[0]))-.5
+    x = np.array([seconds((r.x0+r.x1)/2)+a[1] for r in circles])
+    integer = [(np.mean(abs(a[0][np.rint(x).astype(int)+k]-y)), k)
+               for k in range(-130, 131)]
+    print(f'rounded-centre MAE {integer[130][0]:.3f} m, best shift {min(integer)[1]} s')
+    for step in (0, .229):
+        errors = abs(np.interp(x+seconds(217.894+step), ticks, a[0])
+                     - y - step*400/24.208)
+        print(f'{step:g} pt | interpolated MAE {errors.mean():.3f} m'
+              f', maximum {max(errors):.3f} m')
+    best = min((np.mean(abs(np.interp(x+k/10, ticks, a[0])-y-.229*400/24.208)), k/10)
+               for k in range(100, 211))
+    print(f'with vertical correction best tenth {best[1]:.1f} s MAE {best[0]:.3f} m')
     return a, b, delta, marks
 
 

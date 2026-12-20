@@ -71,6 +71,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #195](https://github.com/DenisSergeevitch/whales2human/pull/195) | [T-195](theories/failed/sparring-level.md) | [S130](#s130-mauritius-sparring) · Reuse four panels from [#137](https://github.com/DenisSergeevitch/whales2human/pull/137) for within-track level changes and a marker overlap check. |
 | 2026-12-20 | @TeaOwl [#199](https://github.com/DenisSergeevitch/whales2human/pull/199) | [T-199 Trio choice](theories/failed/trio-choice.md) | Reused [S23](#s23-norway-sonar-states) and [S95T](#s95t-norway-deployment-clocks) from [#100](https://github.com/DenisSergeevitch/whales2human/pull/100) for 199a/b/c depth, buzz flags and relative starts. Read [S174G](#s174g-gulf-trio) for the Gulf comparison. Forecast two simultaneous companions per source. Reused the same rows and depth changes for a rotation audit. |
 | 2026-12-20 | @TeaOwl [#213](https://github.com/DenisSergeevitch/whales2human/pull/213) | [T-213 Next marked turn](theories/failed/next-turn.md) | Reuse [S19A](#s19a-retagged-deployment) sw103a and [S04](#s04-may-recordings) launch sheets from [#108](https://github.com/DenisSergeevitch/whales2human/pull/108). Rebuild local starts and endings, reproduce @Linklow's [#138](https://github.com/DenisSergeevitch/whales2human/pull/138) peak and classify intervening onsets after each shift. |
+| 2026-12-20 | @vezmenov · [PR #305](https://github.com/DenisSergeevitch/whales2human/pull/305) | [T-305](theories/failed/jocasta.md) | [S-T18](#s-t18-tag-wearers), [S06](#s06-depth-and-posture), [S01](#s01-dominica-dialogues), [S19A](#s19a-retagged-deployment) · Align 12 May 2016 plotted buzzes and coda spans to pressure using both files and nine matched coda shapes. Test the one-minute depth forecast. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -380,6 +381,20 @@ our analysis and aggregate results are distributed.
 ## S-T18 Tag wearers
 
 **Pernille Tønnesen, Shane Gero, Michael Ladegaard, Mark Johnson and Peter T. Madsen**. [First-year sperm whale calves echolocate and perform long, deep dives](https://doi.org/10.1007/s00265-018-2570-y), Behavioral Ecology and Sociobiology (2018), [Table 1](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf#page=5). Deployment metadata for 1 April 2015. Copyright Springer-Verlag GmbH Germany. Cite only. The table establishes who carried tags without establishing who emitted a given coda.
+
+[T-305](theories/failed/jocasta.md) uses the same authors'
+[Figure 1a,d](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf#page=4),
+methods and Table 1 for 12 May 2016. SHA-256
+`01387e071c0ba05f8888f8b0b9d69d581d850291fb56a184e8ef9ebfa49ea0cf`.
+The analysis reads depth paths, circles, ticks and coda spans locally,
+tests alignment and scores a forecast. It also reads Jacobs et al.
+[S06](#s06-depth-and-posture) v2 pressure and sample rates for
+sw16_133a and b, [S01](#s01-dominica-dialogues) and
+[S19A](#s19a-retagged-deployment) REC, starts, local roles and
+gaps from those tags. [File names and hashes](experiments/jocasta.py).
+Original terms above apply. No figure, annotations or sensor samples
+included. Credit @antonakulov for the 133a warning and 133b rate check
+in [#295](https://github.com/DenisSergeevitch/whales2human/pull/295).
 
 ## S-B25 Dialogue locators
 

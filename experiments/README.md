@@ -711,6 +711,39 @@ stale, own trend and both. Equal rows count scenes. Future columns
 are B, earlier A and future A. The code checks the PDF hash and
 track totals. No manual mark changes or figures written.
 
+## Jocasta and Jonah
+
+[Plan](jocasta-plan.md) · [Results and clock checks](../theories/failed/jocasta.md)
+· [Credits](../SOURCES.md#s-t18-tag-wearers). Set D to an empty directory
+outside the repository. Tested with Python 3.14.8. The first script checks
+all five hashes, creates an error ledger and replays literal and displaced
+centres on four clock mappings. The second recounts all marked errors
+by native sample slices and adds the retrospective speed tests.
+No manual marks.
+
+```sh
+mkdir -p "$D"
+tags=https://elsevier.digitalcommonsdata.com/public-files/datasets/msvscjgtfp/files
+curl -fsSL --retry 2 "$tags/d0af1f15-e019-4f98-baca-01ae7c4bf321/file_downloaded" -o "$D/sw16_133aprh10.mat"
+curl -fsSL --retry 2 "$tags/b844b5a5-d3e9-494b-a6b0-780dfed8e99d/file_downloaded" -o "$D/sw16_133bprh13.mat"
+curl -fsSL --retry 2 https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf -o "$D/calves.pdf"
+raw=https://raw.githubusercontent.com
+curl -fsSL --retry 2 "$raw/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv" -o "$D/sperm-whale-dialogues.csv"
+file=dswp-2014-2016-retagged-maor-2025.csv
+curl -fsSL --retry 2 "$raw/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$file" -o "$D/$file"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 pymupdf==2.3
+"$P" -I experiments/jocasta.py "$D" > "$D/depth.log"
+"$P" -I experiments/jocasta_check.py "$D" "$D/depth.log"
+cat "$D/depth.log"
+```
+
+Expect nine ties between the clocks, 28 literal and 33 displaced
+decisions with a mark, and 86 eligible decisions. The latter alignment
+gives 26.060 → 24.384 m on marked cases vs 18.035 → 19.166 m with the
+full-speed check on the whole grid.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).
