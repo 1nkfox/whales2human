@@ -92,3 +92,13 @@ and positive mean in the 20 ms stress test. Call a positive result
 only if these checks pass separately on development and transfer.
 Nonpositive average fails. Other shortfalls inconclusive. Keep the
 original rule and the new one frozen even if both fail.
+
+## Transfer lock
+
+At a0c4da6 the early warning improved five dates and gave 51/274 vs
+24.715 expected. Inconclusive. Only two opportunities on 119b, and
+53/970 complete random shifts matched or beat actual (29 draws have
+an empty date). Keep all cutoffs. The prediction still merits the
+planned transfer on different encounters. Empty controls cannot count
+as wins, so subtract them from 999 before counting wins. Report
+descriptive gains even on a failed test.
