@@ -1,0 +1,76 @@
+# Do fast openings beat the other whale's prior descent and posture?
+
+T01 · @vezmenov with OpenAI Codex · exploratory.
+
+[@Takexito's #325](https://github.com/DenisSergeevitch/whales2human/pull/325)
+reported 12/12 correct vs 10/12 from the other whale's speed. The
+two disagreements are known (S01 rows 1532 and 2061), as are the
+exclusions. The [paired descent example](../theories/current/paired-descent.md)
+shows steep pitch even below the speed threshold in one caller.
+Test for this on the **recipient** before sound onset and carry the
+same comparisons to the omitted 2016 Jocasta/Jonah pair. Joint
+departure is the rival. W02 itself forecasts only the caller.
+
+I read #325's plan, method and results, W02 and the pressure
+and coda alignments for [#305](https://github.com/DenisSergeevitch/whales2human/pull/305).
+I have seen older profiles, coda annotations and dive outcomes for
+other questions, including the 2016 depth figure. I have not scored
+the posture rule or the 2016 pair for this task. All dates are spent.
+No fitting, threshold selection or pooling the 2016 test with #325.
+
+1. Reconstruct the six pair dates in #325 with S01 and Jacobs et al.
+   S06 pressures and pitch. Use 106a/b, 119a/b, 078a/b/c, 090a/b,
+   091a/b and 100a/b. Follow their exclusions. Calibrate each pair
+   using equal counts ≥5 with first four gaps within <2 ms and
+   the median offset in the unique modal nearest-second bin with
+   ≥5 links. Block both role-1 copies across same-day tags matching
+   length and all gaps within 2 ms in the caller's excursion history
+   through click five on either tag. Check numbers and row identities
+   against #325 before interpreting a disagreement.
+2. Use first eligible wearer coda per excursion by onset. Require
+   ≥5 clicks, positive gaps, no click within 2 ms of another row
+   on that tag and both wearers deeper than 10 m at click five.
+   As in #325 select A before checking B. Require 1,205 s coverage
+   from click five, excluding a final uninterrupted shallow run.
+   Use their release flags minus 30 s. Use floor indices, trailing
+   five-sample median pressure, first raw sample set to second.
+   Excursions are separated by sustained visits at ≤10 m for ≥5 s.
+   Predict no such visit starting in B's next 1,200 s from click
+   five iff the first four gaps total <500 ms. Per A event and
+   recipient, score the acoustic prediction against B depth.
+   Annotation, whole-row exclusions and clock fitting use hindsight.
+   Require a separate prefix check before discussing availability.
+3. B speed predicts staying down if ≥0.9 m/s from six seconds to one
+   second before the mapped first click. Posture predicts staying down
+   if that speed qualifies **or** B median pitch over the one second
+   ending one second before the first click (open left, closed right)
+   is ≤−45°. Also compare speed on either animal. These three rules
+   have no access to the opening. Count correct decisions, discordances,
+   individual misses and ranges leaving out each date. Report the two
+   disputed pitches even on a loss. Stress offsets by ±1 s, rechecking
+   B eligibility and outcomes. Compare the pitch rule at −30° and −60°
+   as fixed sensitivities. Do not select among them.
+4. Separately test 12 May 2016 (133a/b). Following
+   [#295](https://github.com/DenisSergeevitch/whales2human/pull/295)
+   and #305 subtract 7446.3355 s from S01 adult timestamps and check
+   against S19A. Retain the calf single for conflict checks. Require
+   the nine mutual unique ≥4-click matches (adult focal and calf
+   nonfocal, equal length, all gaps within 2 ms), use their exact
+   median offset. Also report the #325 clock rule and the uncorrected
+   mapping. Use native rates 10 and 12.5 Hz, round required sample
+   counts up. Use the same thresholds and sensitivities in both
+   directions. Count a shallow B as excluded. Do not force a score.
+5. The narrow claim about the two disagreements fails if posture
+   matches both without new errors. Any 2016 error contradicts a
+   perfect extension. A candidate advantage needs at least four
+   sound-only wins on two dates, positive net wins over posture
+   and either-speed under each omission, plus a net advantage on
+   the separate pair with both types of opening. Otherwise withhold
+   generalization. Check each main win or loss with direct indexing,
+   independently recount the cues and seek a unique different-role
+   copy on B matching the first four gaps (<2 ms) and onset within
+   200 ms. Recheck conflicts on A through click five only. Distinguish
+   recorded evidence from hearing, true source and causal response.
+
+Replay from the root with python3 -I experiments/calf_stay.py DATA.
+Keep the original data external and record any discrepancies.
