@@ -111,3 +111,13 @@ detection either way. Keep times fixed. Compare absolute matches within
 0.00001 dB. Restrict the most diagnostic comparison to bins whose three
 candidate maxima differ pairwise. This can detect an offset between
 releases, not a common upstream timing error. Keep primary data as stored.
+
+## After transfer
+
+[Frozen before 2017](https://github.com/Waland2/whales2human/commit/9ceaa3d694bc4755c5992a8a06bd67e54ed31056)
+· [result, controls and misses](../theories/failed/quieter.md). The planned
+rule failed. Keep it unchanged. In the whole-buzz audit the frozen code
+printed two negative infinities as different maxima. Report them with
+the 12 missing values instead. No forecast uses the maximum field.
+The [recount](quieter_check.py) additionally drops forecasts involving
+any unavailable maximum and checks strict next starts. Both are post hoc.

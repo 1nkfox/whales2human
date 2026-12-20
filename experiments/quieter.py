@@ -144,7 +144,8 @@ def recordings(folder, days):
                     local = float(r["sfromtot"])
                     i, j, stop = np.searchsorted(t, [local, local+4, round(local+end-start, 6)])
                     peak = m["ppeak"][i:stop]
-                    if r["ppeak_max"] == "NA" or not len(peak):
+                    if (not len(peak) or r["ppeak_max"] == "NA"
+                            or not math.isfinite(float(r["ppeak_max"]))):
                         matches["unavailable"] += 1
                     elif abs(peak.max()-float(r["ppeak_max"])) < 1e-5:
                         matches["same"] += 1
@@ -298,14 +299,15 @@ def controls(cases, y, f, residual):
 def report(label, train, cases, detailed=False, primary=False):
     y, f, r = fit(train, cases)
     idx = list(range(len(cases)))
-    for stem in sorted({c.b.tag[:-1] for c in cases}):
+    groups = sorted({c.b.tag[:-1] for c in cases})
+    for stem in groups:
         scores(label+" "+stem, cases, y, f, r,
                [i for i, c in enumerate(cases) if c.b.tag.startswith(stem)])
     if primary:
         for tag in sorted({c.b.tag for c in cases}):
             scores(label+" "+tag, cases, y, f, r,
                    [i for i, c in enumerate(cases) if c.b.tag == tag])
-    if len({c.b.tag[:-1] for c in cases}) > 1:
+    if len(groups) > 1:
         scores(label+" combined", cases, y, f, r, idx)
     if not primary:
         return
@@ -322,8 +324,9 @@ def report(label, train, cases, detailed=False, primary=False):
         ("alone", [i for i, c in enumerate(cases) if c.b.alone and c.p.alone and c.a.alone]),
     ]:
         scores(name, cases, y, f, r, sub)
-        days = sorted({cases[i].b.tag[:-1] for i in sub})
-        for day in days if len(days) > 1 else []:
+        if len(groups) == 1:
+            continue
+        for day in groups:
             scores(name+" "+day, cases, y, f, r,
                    [i for i in sub if cases[i].b.tag.startswith(day)])
     controls(cases, y, f, r)
