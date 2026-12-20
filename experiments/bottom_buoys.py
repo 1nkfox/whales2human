@@ -90,12 +90,29 @@ def test(key, x):
     return others == 0 and np.count_nonzero(values) < 5 and center > np.median(values)
 
 
+def travel_check(root, f):
+    meta = (root/"channels.yaml").read_bytes()
+    if hashlib.sha256(meta).hexdigest() != (
+            "3b9e4a5b7bb103950e2899683c5d6cd2cb69a518d9dfeb36ef705570c1d82744"):
+        raise ValueError("Check channels.yaml")
+    lines = meta.decode().split("hydrophone_id: A1")[1].split("position_m:")[1].splitlines()
+    ref = np.array([float(line.split()[1]) for line in lines[1:4]])
+    for label in SHA:
+        track = f[f"recorders/Rec-{label}/track"]
+        pos = np.column_stack([track[axis][852:874] for axis in "xyz"])
+        radius = np.max(np.linalg.norm(pos-ref, axis=1))
+        print("Rec-"+label, "allowance s", round((radius+50)/1400+.03, 3))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("--remote", action="store_true", help="fetch public HDF5 ranges")
+    parser.add_argument("--bounds", action="store_true", help="also read channels.yaml and buoy tracks")
     opts = parser.parse_args()
     with h5py.File(RangeFile() if opts.remote else opts.root/FILE, "r") as f:
+        if opts.bounds:
+            travel_check(opts.root, f)
         n = 0
         for label in SHA:
             data = f[f"recorders/Rec-{label}/channels/Tetra-A"][85200000:87400000]
