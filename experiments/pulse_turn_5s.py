@@ -199,7 +199,56 @@ def predict(x, y, train, test):
     return mu + z[test] @ coef, coef[-1]
 
 
-def evaluate(events, transfer, view="main", details=False):
+def exact_transfer(rows, y, target, cue, slope, pred, gain):
+    # One held-out date. Changing a test cue changes just its fitted linear term.
+    ids = np.flatnonzero(target)
+    same = np.array([e.same for e in rows])
+    for label, mask in (("same", same), ("switch", ~same)):
+        selected = target & mask
+        print(f"fixed {label}: n={selected.sum()}, gain sum={gain[selected].sum():+.8f}")
+    for conditioned in (False, True):
+        groups = defaultdict(list)
+        for i in ids:
+            e = rows[i]
+            groups[e.rec, conditioned and e.same].append(i)
+        totals = []
+        for group in groups.values():
+            if not conditioned:
+                kept = target.copy()
+                kept[group] = False
+                print(f"REC from row {rows[group[0]].row}, n={len(group)}, "
+                      f"gain without={gain[kept].mean():+.8f}")
+            options = []
+            for k in range(len(group)):
+                delta = np.roll(cue[group], k) - cue[group]
+                new_pred = pred[group] + delta * slope / cue[~target].std()
+                options.append(np.square(y[group] - new_pred).sum())
+            totals.append(options)
+        losses = list(map(sum, product(*totals)))
+        wins = sum(v <= losses[0] + 1e-12 for v in losses)
+        print(f"exact rotations, preserve switch={conditioned}: {wins}/{len(losses)}")
+
+
+def agree_with_dialogues(events, root):
+    # Overlapping annotations, not a second sample. Both openings must agree.
+    source = defaultdict(list)
+    with checked(root, "S01/sperm-whale-dialogues.csv").open(encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            source[r["REC"][:6]].append(r)
+    agree = set()
+    for code, calls in annotations(root, DEVELOPMENT).items():
+        for c in calls:
+            matches = [r for r in source["sw" + code[3:]] if abs(float(r["TsTo"]) - c.start) <= .002 + EPS]
+            if len(matches) != 1 or len(c.clicks) < 3:
+                continue
+            m = matches[0]
+            if int(m["Whale"]) == c.role and all(abs(float(m[k]) - gap) <= .002 + EPS
+                                               for k, gap in zip(("ICI1", "ICI2"), c.gaps)):
+                agree.add(c.row)
+    return [e for e in events if e.prev in agree and e.row in agree]
+
+
+def evaluate(events, transfer, view="main", details=False, by_wearer=False):
     rows = [e for e in events if view in e.views]
     x, y = zip(*(e.views[view] for e in rows))
     x, y = np.array(x), np.array(y)
@@ -207,7 +256,8 @@ def evaluate(events, transfer, view="main", details=False):
     tags = np.array([e.tag for e in rows])
     target = np.isin(tags, list(TRANSFER)) if transfer else np.ones(len(y), dtype=bool)
     dates = sorted(set(tags[target]))
-    folds = [(tags != d, tags == d) for d in dates]
+    units = np.where(tags == "15_085a", "15_078a", tags) if by_wearer else tags
+    folds = [(units != units[tags == d][0], tags == d) for d in dates]
     if not dates or any(not train.any() for train, _ in folds):
         print("insufficient dates")
         return
@@ -254,6 +304,8 @@ def evaluate(events, transfer, view="main", details=False):
         null.append(score(rotated)[2].mean())
     tail = 1 + sum(g >= daily.mean() - 1e-12 for g in null)
     print(f"rotation mean gain={np.mean(null):+.8f} add-one tail={tail}/1000")
+    if transfer:
+        exact_transfer(rows, y, target, cue, slope, pred, gain)
     if details == "all":
         print("tag,prev,row,tick,angle_deg,baseline_log,cue_log,baseline_loss,cue_loss,gain")
         for i in np.flatnonzero(target):
@@ -262,7 +314,7 @@ def evaluate(events, transfer, view="main", details=False):
                   f"{pred[i]:.8f},{err[i]:.8f},{err[i]-gain[i]:.8f},{gain[i]:+.8f}")
 
 
-def run(root, transfer, details):
+def run(root, transfer, details, audit):
     tags = DEVELOPMENT | TRANSFER if transfer else DEVELOPMENT
     events = select(root, tags)
     print("Transfer" if transfer else "Development")
@@ -273,6 +325,11 @@ def run(root, transfer, details):
     print("same role", end=" ")
     evaluate([e for e in events if e.same], transfer)
     if not transfer:
+        if audit:
+            print("hold out repeated wearer", end=" ")
+            evaluate(events, False, by_wearer=True)
+            print("S01 agreement", end=" ")
+            evaluate(agree_with_dialogues(events, root), False)
         for code in DEVELOPMENT:
             print("omit", code, end=" ")
             evaluate([e for e in events if e.tag != code], False)
@@ -283,5 +340,6 @@ if __name__ == "__main__":
     parser.add_argument("root", type=Path, help="external input directory")
     parser.add_argument("--transfer", action="store_true", help="score 12 April 2016")
     parser.add_argument("--details", action="store_true", help="print all primary forecasts")
+    parser.add_argument("--audit", action="store_true", help="development checks requiring S01")
     args = parser.parse_args()
-    run(args.root, args.transfer, args.details)
+    run(args.root, args.transfer, args.details, args.audit)
