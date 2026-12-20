@@ -14,10 +14,8 @@ from Erice 2013, Tables 1–2. I know the authors reported similar
 initial sizes and increasing IPI over time. I have seen descriptions,
 headings and some aggregate length estimates, without inspecting
 individual IPI values or computing these scores. This is exploratory.
-Use the posted PDF, SHA-256
-`0454cc32054cabeea6128a384edc1ed17fbdb742069be1397c14b28c68156be4`.
 Extract the 15 published usual-click IPIs per animal and year in
-ms with Poppler. Check the extraction independently. Do not copy
+ms. Check the extraction independently. Do not copy
 tables or illustrations into the repo.
 
 - Enroll each animal on 2004 for 2005, then on both earlier years
@@ -34,4 +32,21 @@ tables or illustrations into the repo.
   animal gets falsely named after removal. This is a stress test
   of pulse spacing across years, with only two animals. It cannot
   change the original verdict. Run the same script with
-  `--italy` and `poster_erice.pdf` in the input folder.
+  `--italy` and `poster_ipi.txt` in the input folder.
+
+## Input correction before scoring the poster
+
+The PDF digest supplied at `6e4d640` was unverified and is withdrawn.
+The direct download returned HTML. I inspected the indexed table
+text and used its first four columns instead of Poppler. Validate
+the 90 unique rows against a normalized digest and check printed
+yearly summaries. No change to the selection, splits or scoring.
+See the replay section for the input format.
+
+## Separate explanation of the tag result
+
+After observing the tag errors we noticed that the fixed rejection
+rule can completely block individual names. For each template test
+whether any value in its ±.05 ms band lies ≥.10 ms from every rival.
+List blocked names, distinguish this from missing measurements, and
+leave the classifier and all original scores untouched.
