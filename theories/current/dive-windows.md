@@ -31,7 +31,7 @@ Roles can pool sources. We have no verified direct path, travel-time correction 
 
 ## What a click-first search can cover
 
-We used pressure and pitch from [Jacobs et al. v2](../../SOURCES.md#s06-depth-and-posture), S01 and [Assayag et al.](../../SOURCES.md#s14-retagged-dialogues) for 103a. The seven development dates, six dates used in [F04](../failed/dive-state.md) and 12 April 2016 are all previously studied. We kept the alphabetically last tag suffix per date in our inventory. Alternate views replace the primary ones.
+We used pressure and pitch from [Jacobs et al. v2](../../SOURCES.md#s06-depth-and-posture), S01 and [Assayag et al.](../../SOURCES.md#s19a-retagged-deployment) for 103a. The seven development dates, six dates used in [F04](../failed/dive-state.md) and 12 April 2016 are all previously studied. We kept the alphabetically last tag suffix per date in our inventory. Alternate views replace the primary ones.
 
 Of 148 exits after five seconds in the top 10 m, nine lacked complete movement coverage. **94 of 139** reached 30 m within 60 s and held deeper than 20 m for 10 s before returning to the surface layer. Median lead from exit was 15.8 s. The other 45 failed that endpoint. The only exit on 115b had insufficient history.
 
@@ -67,6 +67,8 @@ Nine dates favored descent, one ascent and three tied. The mean within-date diff
 
 The 21 versus 11 counts persisted with 5 m bands, 2 m bands or seconds from the far end of each 10 m band. Alternate tags gave 21 versus 9 of 78. The primary split was 16 versus 6 for wearer marks and 14 versus 10 for other roles. One dive can contain both roles. Evidence about a recipient is weaker than the all-role pattern.
 
+[Can missing annotations account for the difference?](annotation-coverage.md) Only two already marked sides of different dives have overlapping audio in the public clips. The [operator sample](../../experiments/recipient/blind-cuts.csv) identifies the continuous recordings needed to test for missed ascents.
+
 ## What pressure alone can predict
 
 At the 10 m exit, [movement models](../../experiments/README.md#movement-control) forecast continued descent without sound. Training had 55 successes in 94 exits. Later records had 39 in 45. The date-mean Brier error was .142307 using the training rate, **.025261 using pressure**, .032339 adding pitch and .024728 using pitch 20 s earlier with current pressure. Current pitch missed the +.01 gain criterion (−.007078, dropping one date −.008685 to −.000216). Alternate gain was +.001931. For a secondary 20-minute absence the errors were .073373 versus .073060 with pitch.
@@ -87,3 +89,13 @@ We widened the window after seeing the timing pattern. The original schedule fel
 At exactly 81 × 120 s per direction, windows centered on the down and up crossings contained 256 and 174 complete prefixes. On the early dates without 2 March both contained 46. This is a way to prioritize review, with no guarantee of a gain in a new archive.
 
 **Next test.** Give independent raters the [shuffled clips and blank form](../../experiments/README.md#blind-review) only after verifying synchronization and audio coverage. Keep both sides and document unusable audio. For a new forecast, require independently assigned callers and listeners, both tempos before movement, and departures on several new dates.
+
+## Related forecasts
+
+We [specified two additional joins](https://github.com/astandrik/whales2human/commit/32937654d4b26af156acb05fd0c7b11979e5bfbd) after reading both results. [Reproduce the comparisons](../../experiments/recipient/README.md#reconstruct-overlap-with-other-proposals).
+
+**[PR #172](https://github.com/DenisSergeevitch/whales2human/pull/172), @Introvert7x.** It asks if a shallow wearer passes 30 m in the next minute after a fifth click. Our reconstruction of the [published manifest](../../SOURCES.md#s2l-listener-events) matches all 475 rows as a multiset of recording segment, local role, fast flag, departure flag and rounded speed. There are only 468 distinct keys. The six positive keys are unique. They map to S01 row 223 and rows 932, 935, 937, 938 and 940, exactly the [six windows over two crossings](one-minute-departure.md#before-the-call) in our earlier-motion audit. #172 uses twelve early tag views and a depth threshold. #2 requires a sustained crossing, screens motion at onset and click five, spaces its predictions and evaluates on separate dates already used by F04. The six shared positives all failed our movement screen. Do not count them again.
+
+**[PR #155](https://github.com/DenisSergeevitch/whales2human/pull/155), @siriusfreak.** It compares other voices in the final two minutes of a surface stay with matched time in other stays. We reconstructed [its movement and reference filters](../../SOURCES.md#s2d-dive-eligibility) only. Of 141 eligible surface stays, 78 have at least two references and 63 lack them. Match the tag and first 30 m time within one second to allow for our trailing pressure median. Of the 78 scored stays, **47** match our 94 crossings and **41** have a paired return. Another 33 of the 63 abstentions match a crossing (29 paired). No link was ambiguous. This is a reconstructed overlap, without re-evaluating the voice score.
+
+These studies and [#94](https://github.com/DenisSergeevitch/whales2human/pull/94) reuse the Dominica archive. [Our audio audit](annotation-coverage.md) checks what can be verified on the same depth-matched seconds and gives an operator a fixed list for a blind follow-up.
