@@ -82,3 +82,17 @@ A shared bout or a pair already repeating the type may suffice.
   recipient's own rhythm already matched before the cue.
   Independently check the historical counts, bounds, modern
   selections and scores. No tuning.
+
+## Input check before modern scoring
+
+Thirteen selected-date rows including alternate tags contain zero
+or negative gaps or exceed the 40 ICI fields (row 396 reports 54
+clicks). Treat these as blocked boundaries. Use only a valid prefix
+up to the first nonpositive or unavailable gap for the collision
+check. For other rows use summed gaps for endpoints. Shared history
+stops on the first blocked row going back. Last B is counted once
+in the up-to-three and once extra. Historical bounds and modern
+disagreements use binary rhythm repeats. A target is already
+overlapping for the retrospective check if any other unblocked
+nonfocal series intersects its marked interval. Do not equate this
+pooled role with a verified duet partner.
