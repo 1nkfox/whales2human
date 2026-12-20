@@ -105,3 +105,16 @@ These are retrospective bounds with the answers visible, never
 replacements for the planned test. Show how many original pairs
 pass level alone or timing alone, and how the time budget separates
 the 1 ms allowance from the interval-dependent drift allowance.
+
+## After the support bound
+
+At the planned margins no pair passes even among all 114 combinations
+(36 and 78). No level–delay prediction can be assessed at this
+precision. For future acquisition, invert the same time-error formula
+to ask what independently certified clock accuracy would be necessary
+for five disjoint comparisons across both windows. Hold the 3 dB and
+0.25 ms requirements fixed. Compute the largest possible minimum
+tolerable per-clock rate error across the five, or show even exact
+rates would be insufficient. This is an optimistic design bound using
+hindsight. Score no agreements at these alternative precisions. Keep
+the original decision.
