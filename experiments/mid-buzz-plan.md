@@ -44,3 +44,15 @@ a 5 s lead instead of 2 s, and keeping only the first scored use of
 each donor buzz. Check whether slowing already began by comparing the
 two previous one-second absolute changes. Repeat with a separate
 implementation. Run python -I experiments/mid_buzz.py sheet.zip --rows.
+
+## Size of the reduction after scoring
+
+The extra 25% reduction raised MAE from 0.502928 to 0.699072 m,
+0.424252 to 0.499368 m and 0.267490 to 0.309320 m across the 33, 8
+and 15 scored cases. Keep these results. Is the penalty avoidable by
+using a smaller reduction? For each date minimize mean absolute error
+in hindsight over all multipliers from zero to one applied to the
+B-only rule on A rises. Check both endpoints and each target divided
+by its positive B-only forecast inside the interval. Also check
+whether deleting any single case changes the sign of the original
+difference. These are diagnostics using outcomes, never new forecasts.
