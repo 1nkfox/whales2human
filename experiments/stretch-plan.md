@@ -120,3 +120,9 @@ small adjustments. Keep the margin and show three post hoc limits.
    with matching focal credits on each tag as references. I have
    seen #90's limited support on overlapping cases. These are
    measurement checks on the same records.
+
+The independent calculation matched the forecasts but first gave
+.4974 for the shift tail, versus .5052. It drew offsets in tag-number
+order instead of calendar order. Recheck after aligning draw order
+and enumerate the full rotation distribution as a seed-free diagnostic
+with the same groups and tie tolerance. Keep the original test.
