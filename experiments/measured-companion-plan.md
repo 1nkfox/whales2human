@@ -75,3 +75,26 @@ range-based comparisons yet. No independent confirmation.
 
 Replay from root with python3 -m experiments.measured_companion DATA.
 Keep original files, full paths and intermediate tracks external.
+
+## Depth match before range scores
+
+The selected assignment is top B, middle C, bottom A with 37,732 s
+added to LATTE. Validation gave 16.41 m vs 58.05 m for the rival.
+At 3 s spacing some figure points are clipped and 18 of 6,181
+complete triples exceed triangle slack. The range ordering and
+forecast have not been compared. Preserve this calibration. Pair
+IDs below refer to figure colours only.
+
+Use all whole minutes in the fitted part (11:15–13:15) for the
+separate diagnostic. Require validation outcomes through 15:30,
+making 15:28 the last primary issue. Require t−120, t−60, t, t+60,
+t+120 on each companion and the two layer samples on the source.
+Remove all three distances in a failed triangle. A range must have
+both corresponding LATTE depths. For the LATTE depth sensitivity
+substitute for all depths, rerun eligibility, keep SWSS symbol times
+fixed. Offset stresses move only the range inputs. For each source
+roll the binary flag over retained rows in time order. Look for an
+additive depth bias on the fit interval and report its validation
+error without changing the rule. Show a separate stress requiring
+a third range and triangle agreement. As in #199 exclude already
+leading trials by comparing the past two minutes of gap closure.
