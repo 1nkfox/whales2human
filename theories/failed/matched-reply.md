@@ -22,6 +22,8 @@ Status: **inconclusive** after review. The page stays in the failed folder so th
 
 ## Results
 
+Every number in this section, including the dominance check, follows the frozen rule that counts a window with no annotated B coda as no continuation. After review these values are **conditional on that assumption** and do not score the outcome. [Coverage](#coverage-post-hoc-after-review) gives the bounds without it.
+
 | Sample | Scored | B continued after match | After mismatch | Stratified difference | Forecast gain from match |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [S01](../../SOURCES.md#s01-dominica-dialogues) development, 7 dates (one tag each) | 466 | 192/243 | 180/223 | −0.051 by date | −0.00583 bits (2/5 dates positive, sign-flip p 0.84) |
