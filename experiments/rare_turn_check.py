@@ -8,7 +8,8 @@ summed in an explicit loop. Ridge is solved as an augmented least-squares proble
 of the normal equations. Every CSV and MAT input is checked against the same
 SHA-256 manifests as the scorer before it is parsed; a mismatch or an unlisted
 file stops the run. Prints counts and the primary scores to compare.
-Usage: python -I experiments/rare_turn_check.py "$D" [--selftest]
+Usage: python -I experiments/rare_turn_check.py "$D" [--rarity=as-scored]
+       python -I experiments/rare_turn_check.py --selftest
 """
 import csv
 import hashlib
@@ -217,9 +218,17 @@ def fit(X, y, lam=0.01):
     return (lambda Xn: ym + ((np.asarray(Xn, float) - mu) / sd - zm) @ beta), beta
 
 
-def run(rows, train, test):
+MODE = {"rarity": "plan"}
+
+
+def run(rows, train, test, held=()):
+    """Fit on train, score test. Rarity counts every development date not in
+    `held` (plan) or only dates with a retained training case (as-scored)."""
     cnt = defaultdict(int)
-    dates = {c["date"] for c in train}
+    if MODE["rarity"] == "as-scored":
+        dates = {c["date"] for c in train}
+    else:
+        dates = {d for d in DEV if d not in held}
     for c in rows:
         if c["role"] > 1 and c["date"] in dates:
             cnt[c["n"]] += 1
@@ -313,6 +322,8 @@ def main():
     if "--selftest" in sys.argv:
         selftest()
         return
+    if "--rarity=as-scored" in sys.argv:
+        MODE["rarity"] = "as-scored"
     root = Path(sys.argv[1])
     rows = read(root)
     f = flags(rows)
@@ -330,7 +341,7 @@ def main():
         y = np.array([c["y"] for c in later])
         print(f"  {d} gain {np.mean((y[m] - pb[m]) ** 2) - np.mean((y[m] - pf[m]) ** 2):+.10f}")
     for d in sorted({c["date"] for c in dev}):
-        print(f"  without {d} in training: gain {run(rows, [c for c in dev if c['date'] != d], later)[0]:+.10f}")
+        print(f"  without {d} in training: gain {run(rows, [c for c in dev if c['date'] != d], later, (d,))[0]:+.10f}")
     for c, u, v in zip(later, pb, pf):
         print(f"pred {c['row']} {u:.9f} {v:.9f}")
 

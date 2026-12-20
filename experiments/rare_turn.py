@@ -33,6 +33,11 @@ SENSORS = {"106a": "sw14_106aprh10.mat", "106b": "sw14_106bprh10.mat",
            "100b": "sw15_100bprh10.mat", "133a": "sw16_133aprh10.mat",
            "133b": "sw16_133bprh13.mat"}
 BINS = 40
+# Rarity counting dates. "plan" (primary since review): every development date
+# used for training, as the frozen plan says ("the whole S01 dialogue file on the
+# training dates only"). "as-scored": only dates that have a retained training
+# case, as first published (left out 2014-04-24, 2015-03-02 and 2015-03-26).
+CONFIG = {"rarity": "plan"}
 LAMBDA = 0.01
 HORIZON, HIST, LONG = 20, 20, 60      # seconds
 STEEP = 70.0
@@ -132,6 +137,14 @@ def rarity_table(rows, train_dates):
     counts = Counter(r["n"] for r in rows if r["role"] >= 2 and r["date"] in train_dates)
     total = sum(counts.values())
     return lambda n: -math.log((counts[n] + 1) / (total + BINS))
+
+
+def rarity_total(rows, train_dates):
+    return sum(1 for r in rows if r["role"] >= 2 and r["date"] in train_dates)
+
+
+def dev_cases(cases):
+    return [c for c in cases if c["date"] in DEV]
 
 
 class Tag:
@@ -271,9 +284,19 @@ def design(cases, rar, cue, length=False):
     return np.array(X)
 
 
-def score(rows, train, test, length=False, cue_key=None):
+def rarity_dates(train, drop=()):
+    """Dates whose non-wearer codas define rarity for a fit on `train`.
+
+    `drop` names development dates withheld from training (leave-one-out and
+    dominant-date refits)."""
+    if CONFIG["rarity"] == "as-scored":
+        return {c["date"] for c in train}
+    return DEV - set(drop)
+
+
+def score(rows, train, test, length=False, cue_key=None, drop=()):
     """Return (gain, mse_base, mse_cue, beta_cue, per-date gains, preds)."""
-    rar = rarity_table(rows, {c["date"] for c in train})
+    rar = rarity_table(rows, rarity_dates(train, drop))
 
     def cuevals(cs):
         return [dict(c, cue=(c[cue_key] if cue_key else rar(c["n"]))) for c in cs]
@@ -306,7 +329,8 @@ def report(rows, cases, placebo=200, details=False):
 
     print("\nDevelopment, leave one date out (gain = MSE base - MSE cue)")
     for d in dev_dates if len(dev_dates) > 1 else ():
-        g, mb, mf, b, _, _ = score(rows, [c for c in dev if c["date"] != d], [c for c in dev if c["date"] == d])
+        g, mb, mf, b, _, _ = score(rows, [c for c in dev if c["date"] != d], [c for c in dev if c["date"] == d],
+                                   drop=(d,))
         print(f"  {d}: n={sum(c['date'] == d for c in dev):3d} gain={g:+.6f} base={mb:.6f} beta={b:+.4f}")
 
     g, mb, mf, b, per, _ = score(rows, dev, later)
@@ -352,7 +376,7 @@ def report(rows, cases, placebo=200, details=False):
     print("\nDominant-group check: drop one development date from TRAINING, refit, score later dates")
     for d in dev_dates if len(dev_dates) > 1 else ():
         train = [c for c in dev if c["date"] != d]
-        gd, mbd, _, bd, perd, _ = score(rows, train, later)
+        gd, mbd, _, bd, perd, _ = score(rows, train, later, drop=(d,))
         print(f"  without {d}: gain={gd:+.8f} base MSE={mbd:.6f} beta={bd:+.6f} "
               f"max train depth={max(c['x'][2] for c in train):.1f} m positive dates "
               f"{sum(v > 0 for _, v in perd.values())}/3")
@@ -366,7 +390,7 @@ def report(rows, cases, placebo=200, details=False):
 
     if details:
         _, _, _, _, _, (pb, pf) = score(rows, dev, later)
-        rar = rarity_table(rows, set(dev_dates))
+        rar = rarity_table(rows, rarity_dates(dev))
         print("\nrow,tag,date,clicks,t0_s,rarity," + ",".join(NAMES) + ",y,turn_deg,pred_base,pred_cue")
         for c, b_, f_ in zip(later, pb, pf):
             print(f"{c['row']},{c['tag']},{c['date']},{c['n']},{c['t0'] / SEC:.4f},{rar(c['n']):.4f},"
@@ -421,6 +445,9 @@ def main():
     ap.add_argument("--placebo", type=int, default=200)
     ap.add_argument("--log-depth", action="store_true",
                     help="post hoc sensitivity: use ln(1 + depth) in the baseline")
+    ap.add_argument("--rarity", choices=("plan", "as-scored"), default="plan",
+                    help="rarity counts: every training development date (plan, primary) "
+                         "or only dates with a retained case (as first published)")
     ap.add_argument("--by-end", action="store_true",
                     help="frozen-plan duplicate rule (flagged row ends in history)")
     a = ap.parse_args()
@@ -429,6 +456,7 @@ def main():
         return
     if a.root is None:
         ap.error("root is required unless --selftest is given")
+    CONFIG["rarity"] = a.rarity
     rows = load_codas(a.root)
     flagged = flag_duplicates(rows)
     tag_dates = {}
@@ -474,6 +502,9 @@ def main():
                 shared += 1
     print(f"  Pairs of retained cases sharing one cue across tags: {shared}")
 
+    rar = rarity_table(rows, rarity_dates(dev_cases(cases)))
+    print(f"\nRarity ({a.rarity}): N={rarity_total(rows, rarity_dates(dev_cases(cases)))} non-wearer codas; "
+          f"5 clicks {rar(5):.2f}, 8 clicks {rar(8):.2f}")
     report(rows, cases, a.placebo, a.details)
 
 
