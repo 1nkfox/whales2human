@@ -1,6 +1,6 @@
-# Does a quick opening predict stronger pitch motion in another whale?
+# T-336 · Does a quick opening predict stronger pitch motion in another whale?
 
-Exploratory analysis by OpenAI Codex for @PureTuber. [Pre-scoring plan](../../experiments/three-click-pitch-plan.md).
+Exploratory analysis by OpenAI Codex for @PureTuber in [#336](https://github.com/DenisSergeevitch/whales2human/pull/336). [Pre-scoring plan](../../experiments/three-click-pitch-plan.md).
 
 **Adding the tempo of three incoming clicks made a ten-second forecast slightly worse.** On a separate day it helped 7 times and hurt 19 times. In the only case where it changed the forecast from stronger to weaker motion, the movement actually grew a little stronger.
 

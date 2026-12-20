@@ -48,4 +48,4 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-236 Mid-buzz travel](mid-buzz.md) | Reducing the depth change forecast after a rise on another tag worsened error on all three dates. | Measure arrivals and follow movement past the end of the pursuit. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
-| [Three quick clicks predict stronger pitch motion](three-click-pitch.md) | Tempo increased forecast error on seven development dates in aggregate and on a separate date. | Compare with the wearer's recent movement and check the source on a second tag. |
+| [T-336 Three quick clicks predict stronger pitch motion](three-click-pitch.md) | Tempo increased forecast error on seven development dates in aggregate and on a separate date. | Compare with the wearer's recent movement and check the source on a second tag. |
