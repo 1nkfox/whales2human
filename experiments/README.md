@@ -1078,6 +1078,41 @@ minute and augmented least squares with reordered features agreed on
 all 1,083 keys and both sets of predictions and savings within .00000051.
 A fresh environment reproduced the printed results. No manual joins.
 
+## Deep cadence
+
+[Plan and decisions](deep-cadence-plan.md) · [Results and controls](../theories/failed/deep-cadence.md)
+· [S01](../SOURCES.md#s01-dominica-dialogues), [S06](../SOURCES.md#s06-depth-and-posture), [S19A](../SOURCES.md#s19a-retagged-deployment).
+From the repository root with Python 3.14.8 and D set to an empty
+external directory. Leave the source files and logs there.
+
+```sh
+mkdir -p "$D"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/sperm-whale-dialogues.csv"
+file=dswp-2014-2016-retagged-maor-2025.csv
+curl -fsSL --retry 2 "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$file" -o "$D/$file"
+base=https://elsevier.digitalcommonsdata.com/public-files/datasets/msvscjgtfp/files
+curl -fsSL --retry 2 "$base/85d44da1-2cd0-4687-88bf-d35bede7abf4/file_downloaded" -o "$D/sw15_061bprh10.mat"
+curl -fsSL --retry 2 "$base/9721f3a7-6bb0-4a2d-b97c-3c38c320ae64/file_downloaded" -o "$D/sw15_097aprh10.mat"
+curl -fsSL --retry 2 "$base/7afdebfe-4510-4aac-b3ce-c891c653445e/file_downloaded" -o "$D/sw16_103aprh10.mat"
+curl -fsSL --retry 2 "$base/92ff96cd-594c-4ec4-a3cd-61081fb17c0f/file_downloaded" -o "$D/sw16_115bprh10.mat"
+curl -fsSL --retry 2 "$base/49580b0b-3642-43a8-a8ea-f467cbbda7a3/file_downloaded" -o "$D/sw16_134aprh13.mat"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+"$P" -I experiments/deep_cadence.py "$D" > "$D/cadence.log"
+"$P" -m experiments.cadence_check "$D" "$D/cadence.log"
+grep -v '^trial ' "$D/cadence.log"
+```
+
+Expect 40 trials on 061b and none on four additional dates.
+Trial rows give seconds, run, rise, other and own counts, change
+and guarded change, shared-click flag, depth, 10 and 30 s speeds,
+pitch and its change, motion and context forecasts. The seven
+errors compare motion, context, each with the increase, adding
+every time, the reverse cue and a one-second guard. Context gives
+.194770 before and .192761 after the increase. A separate reader
+checks the 40 trials, forecasts and within-role tests.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).
