@@ -42,15 +42,23 @@ def check_annotations(root, calls):
             marks = [r["TsTo"]] + [r[f"ICI{k}"] for k in range(1, 5)]
             if marks != [row["t"], *row["gaps"]] or r["REC"] != t["REC"] or r["nClicks"] != 5:
                 raise ValueError(key)
-            for k in ["TsTo", "nClicks", *(f"ICI{i}" for i in range(1, 5)), *(f"IPI{i}" for i in range(1, 6))]:
+            for k in [
+                "TsTo",
+                "nClicks",
+                *(f"ICI{i}" for i in range(1, 5)),
+                *(f"IPI{i}" for i in range(1, 6)),
+            ]:
                 if abs(float(t[k]) - r[k]) > 1e-7:
                     raise ValueError((key, k))
             times[key] = np.cumsum(marks)
             print("S01", row["row"], "AllCodas", i, "id", key, "IPI1", r["IPI1"])
     x, y = (1000 * (times[b] - times[a]) for a, b in [(7622, 7704), (7634, 7693)])
     for name, own, other in (("X", x, y), ("Y", y, x)):
-        print(name, "first minus own/swapped tail offsets (ms)",
-              *(round(float(own[0] - np.median(v[1:])), 6) for v in (own, other)))
+        print(
+            name,
+            "first minus own/swapped tail offsets (ms)",
+            *(round(float(own[0] - np.median(v[1:])), 6) for v in (own, other)),
+        )
 
 
 def first_shapes(root, calls):
@@ -64,19 +72,35 @@ def first_shapes(root, calls):
                 raise ValueError((key, i))
             log = np.log(values)
             shapes[key][i] = log - log.mean()
-    tails = {k: np.mean([v[i] for i in range(2, 6)], axis=0)
-             for k, v in shapes.items() if set(v) == set(range(1, 6))}
+    tails = {
+        k: np.mean([v[i] for i in range(2, 6)], axis=0)
+        for k, v in shapes.items()
+        if set(v) == set(range(1, 6))
+    }
     for key in map(str, IDS.values()):
         if key not in tails:
             print(key, "no complete focal spectrum")
             continue
         first = shapes[key][1]
         own = np.linalg.norm(first - tails[key])
-        others = [np.linalg.norm(first - tail) for k, tail in tails.items()
-                  if k != key and calls[k]["Tag"] == calls[key]["Tag"]]
-        print(key, "own", round(float(own), 4), "others at least as close",
-              np.count_nonzero(others <= own), "of", len(others),
-              "median other", round(float(np.median(others)), 4))
+        others = np.array(
+            [
+                np.linalg.norm(first - tail)
+                for k, tail in tails.items()
+                if k != key and calls[k]["Tag"] == calls[key]["Tag"]
+            ]
+        )
+        print(
+            key,
+            "own",
+            round(float(own), 4),
+            "others at least as close",
+            np.count_nonzero(others <= own),
+            "of",
+            len(others),
+            "median other",
+            round(float(np.median(others)), 4),
+        )
 
 
 if __name__ == "__main__":
