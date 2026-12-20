@@ -2135,6 +2135,45 @@ metres. Positive gain favors the buzz adjustment.
 For the [hour check](../theories/failed/buzz-depth.md#hour-labels), append --minus-two-hours
 to the buzz_depth.py command. Only hour labels should change.
 
+## Which next start
+
+[Target clock](../theories/failed/target-clock.md) · [plan](target-clock-plan.md).
+Use Python 3.11+ and the original linked files outside the clone.
+The [manifest](lead-runs/inputs.tsv) gives direct download URLs and hashes.
+Use the [Sharma et al. dialogue CSV](../SOURCES.md#s01-dominica-dialogues)
+and [Assayag et al. retagged CSV](../SOURCES.md#s19a-retagged-deployment)
+in full. The filenames below are local aliases. For May put the
+23 sw140b and sw143a XLS files from [Gubnitsky et al.](../SOURCES.md#s04-may-recordings)
+listed in [inputs.sha256](inputs.sha256) directly under `$D/S04`.
+
+```sh
+python3 -I experiments/target_clock.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/sw103a.csv"
+# For the May extension, in an isolated environment
+python3 -m pip install xlrd==2.0.2
+python3 -I experiments/target_clock.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/sw103a.csv" --may "$D/S04" --rows
+```
+
+Expect 20 starts passed at both clocks, four only at A5 and four only
+at 500 ms. Development losses .196864 and .180396, May 20 .175509 and
+.187621. The last section rebuilds the development views from S19A.
+No hand selections after the plan. Each row line gives view, recording,
+anchor, entrant, target (header is row 1), fifth span, B lag in seconds,
+first B strictly after A5 within the window (0 if absent), near-mark
+flag, two history indicators, forecasts, target status at A5 and
+(early, history loss, updated loss) or abstention at one second.
+Guarded rows follow the main analysis. The alternate check retains
+incomplete starts but omits their gaps from its mark totals.
+
+Independent check for #270: instead of searching forward from A,
+take consecutive focal starts in each REC. Use only the first
+intervening row. Compare the next focal start with its first and fifth
+clicks. A separate local recount with integer times and rational cell
+probabilities matched 182 triples, 138 after the mark guard, and all
+133 unguarded probabilities. The first check at 12 decimal places
+truncated a May timestamp (sw140b_Coda_12, rows 4/7/6). Preserving
+22 places removed the representation discrepancy. This checks the
+same tables, not a replication. The published script uses Decimal.
+
 ## Buzz duration
 
 [T-123](../theories/failed/duration.md) requires the original
@@ -2351,6 +2390,60 @@ in each and their difference. Expect 7/14, 1/3 and 4/13 with
 differences .17435897, 0 and .04210526. Drop lines count estimable
 and total deletions then give extrema. Clock lines show tag, number
 of estimable shifts, extrema and nearest negative settings in ms.
+
+## T-358 Caribbean dialect and depth
+
+[Plan and decisions](clan-depth-plan.md) · [Results](../theories/failed/clan-depth.md)
+· [Scorer](clan_depth.py). Run from the repository root with Python
+3.11+ and curl. The example pins the versions used with Python 3.14.
+Use a new directory outside the checkout.
+
+```sh
+D="$HOME/whales2human-inputs/t358"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 openpyxl==3.1.5
+"$P" -I experiments/clan_depth_inputs.py "$D"
+"$P" -I experiments/clan_depth.py "$D" --details > "$D/dates.txt"
+"$P" -I experiments/clan_depth.py "$D" --transfer --details > "$D/transfer.txt"
+"$P" -I experiments/clan_depth_check.py "$D" "$D/dates.txt" "$D/transfer.txt"
+```
+
+The [downloader](clan_depth_inputs.py) reuses the reviewed
+[lead-runs reader](lead-runs/fetch.py) for public ZIP ranges and
+SHA-256 checks. To supply files yourself use these exact paths.
+
+- [S28V](../SOURCES.md#s28v-caribbean-repertoires) file 35056751 as
+  `vachon.xlsx`. Use FULL. No spreadsheet recalculation.
+- [S01](../SOURCES.md#s01-dominica-dialogues)
+  `S01/sperm-whale-dialogues.csv` and the complete
+  [S19A](../SOURCES.md#s19a-retagged-deployment) CSV as
+  `S19A/sw103a.csv` (historical cache name).
+- [S06](../SOURCES.md#s06-depth-and-posture) v2 in `S06/`.
+  Use `sw14_106aprh10.mat`, `sw14_114bprh10.mat`, `sw14_119bprh10.mat`,
+  `sw15_061bprh10.mat`, `sw15_078aprh10.mat`, `sw15_085aprh10.mat`,
+  `sw15_090bprh10.mat` and for transfer `sw16_103aprh10.mat`.
+  If the individual links fail use the [v2 ZIP](https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2).
+
+The scorer verifies [launch hashes](inputs.sha256) and three further
+digests in `checked`. No manual annotation. The EE interpretation
+requires reading [Figure 1](../SOURCES.md#s28v-caribbean-repertoires).
+It is absent from the fitted forecasts. Each `case` line gives tag,
+CSV row (header 1), recording, already slowing flag, isolated flag,
+cue score, measured absolute depth change, repeat, history, augmented
+forecast and absolute error saved (metres). `omit` lines identify
+rejected prefixes. Adding `--original` to the two `clan_depth.py` commands
+restores the analysis before screening prior starts for double credit.
+Keep those outputs separate from the corrected run.
+
+Expect `actual` lines with 434 forecasts over seven dates, 199 wins,
+and mean absolute errors .7227443 / .6371415 / .6406820 m in order
+of repeat, history and history with cue. On transfer expect 27 forecasts,
+10 wins and .9487147 / .7063806 / .7416489 m. The last decimal may vary.
+Run the [independent check](clan_depth_check.py) after the two corrected
+runs have verified the inputs. It rebuilds cases and both forecasts from
+those inputs without importing the scorer. Expect exclusions 2383, 2550,
+2554 and `matched 461` with maximum discrepancy below 10⁻⁸.
 
 ## S01/S06 audit and NTP rangefinder
 
