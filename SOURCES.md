@@ -132,6 +132,9 @@ for age classes, birth time and pilot-whale context. Use Figure 6 via
 Use the same workbook and CSV above, Recording, TfS and up to 39 gaps in
 CETI23-282, 283 and 292 to reconstruct prefixes and flag competing
 marks. No separate workbook license assumed. No source rows included.
+The fractional clock check follows @TeaOwl’s
+[T-322](https://github.com/DenisSergeevitch/whales2human/pull/322)
+timing question with a separate implementation for relative distance.
 
 ## S06 Depth and posture
 

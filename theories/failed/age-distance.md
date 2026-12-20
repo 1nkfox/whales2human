@@ -33,8 +33,8 @@ gap grew. Both were farther away **relative to each of the five adults**
 than projected. Subtracting 0.16648 made all ten comparisons worse.
 Ariel’s projection was already zero, so her five comparisons tied.
 Mean absolute error rose from 0.3334 to 0.4444. Removing any one
-possible caller still costs 0.0832 to 0.1665. With the other clock
-settings below, 110 of 121 trigger a positive reduction here. Any
+possible caller still costs 0.0832 to 0.1665. Of the 121 whole-second
+clock shifts below, 110 trigger a positive reduction here. Any
 positive reduction hurts this set of pairs. The other 11 do nothing.
 
 **A win too.** At 32 min 30 s (row 2033, span 0.5866 s), Ariel’s gap
@@ -111,8 +111,25 @@ positive settings, best +.01484. None reached .02.
 The planned **short lead**, 5 to under 15 s assuming exact origins,
 gave .95111 → .94898 on 37 times, 409 pairs. Holding gave .91506.
 Removing four competing openings reversed the saving (.90022 → .90062).
-Clock shifts ranged from −.01250 to +.02314. Choosing the best shift
-using movement would use the answer to set the clock.
+Integer shifts saved −.01250 to +.02314.
+
+**Between whole seconds.** Prompted by [T-322](https://github.com/DenisSergeevitch/whales2human/pull/322),
+we then checked every shift in the same range. Each file boundary
+and fifth click can cross a window edge. Check those exact shifts
+and one point in each open interval, where the choices are fixed.
+
+| Lead | Boundary and interval checks | Times per shift | Saving over projection | Seconds reaching .02 and beating hold |
+| --- | ---: | ---: | ---: | ---: |
+| 65 s | 6,413 | 34–41 | −.01758 to +.01310 | 0 of 120 |
+| 5 s | 5,701 | 29–39 | −.01758 to +.02361 | 3.67 of 120 |
+
+The 1570 s example stays eligible throughout the 65 s test and gets
+worse across 107.34 s of shifts. The shorter window met both
+criteria only at shifts placing the files about **38 to 50 s earlier**.
+On the nominal clock every one of those fifth clicks falls after
+the forecast. Using movement to select a clock would use the answer.
+These durations describe a common shift, with no probability attached.
+Actual errors could differ by file.
 
 ## What challenges the interpretation?
 

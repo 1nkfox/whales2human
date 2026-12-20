@@ -5,7 +5,7 @@ import hashlib
 from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 from decimal import Decimal
-from itertools import accumulate, product
+from itertools import accumulate, pairwise, product
 from pathlib import Path
 from statistics import fmean
 from typing import NamedTuple
@@ -171,12 +171,12 @@ class Case(NamedTuple):
         return min(options.values()), max(options.values())
 
 
-def join(video, rec, lead=65, verbose=False):
+def join(video, rec, lead=65, verbose=False, shift_ns=0):
     cases, audit = [], Counter()
     for t, pairs in video.items():
         choices = []
         for k, (start, end, cues) in rec.items():
-            right = (t - lead - START[k]) * NS
+            right = (t - lead - START[k]) * NS - shift_ns
             if start <= right - 10*NS and right <= end:
                 choices.append((k, cues, right))
         if len(choices) != 1:
@@ -326,6 +326,51 @@ def pre_call(cases, dots, video, rec):
           sum(c.cue.reduction() > 0 for c in example), len(example), 121)
 
 
+def continuous_clock(video, rec, lead):
+    # With origins moved later by s, the right edge in file time is r - s.
+    # Membership can change only at a file edge or a fifth click.
+    cuts = {-60*NS, 60*NS}
+    for k, (start, end, cues) in rec.items():
+        edges = {start + 10*NS, end}
+        edges.update(c.fifth + d for c in cues for d in (0, 10*NS))
+        for t in video:
+            r = (t - lead - START[k]) * NS
+            cuts.update(r - x for x in edges if abs(r - x) <= 60*NS)
+    # Nanosecond endpoints and half-nanosecond midpoints are exact here.
+    probes = [(s, 0) for s in cuts]
+    probes.extend(((l + r) / 2, r - l) for l, r in pairwise(sorted(cuts)))
+    counts, saved, cache = [], [], {}
+    hits, duration = Counter(), Counter()
+    passing_edges = []
+    for s, width in probes:
+        cases = join(video, rec, lead, shift_ns=s)
+        counts.append(len(cases))
+        scores = []
+        for c in cases:
+            key = c.time, c.cue.row
+            if key not in cache:
+                cache[key] = c.scores()[:3]
+            scores.append(cache[key])
+        hold, base, cue = map(fmean, zip(*scores))
+        saved.append(base - cue)
+        passes = base - cue >= .02 and cue < hold
+        flags = {"target": base - cue >= .02, "also beats hold": passes}
+        if passes:
+            passing_edges.extend((s - width/2, s + width/2))
+        if lead == 65:
+            flags["1570 eligible"] = any(c.time == 1570 for c in cases)
+            flags["1570 positive"] = any(c.time == 1570 and c.cue.reduction() > 0 for c in cases)
+        for key, ok in flags.items():
+            hits[key] += int(ok)
+            duration[key] += width * ok
+    print("continuous probes", len(probes), "times", min(counts), max(counts),
+          "saved", round(min(saved), 6), round(max(saved), 6))
+    for key in hits:
+        print(key, "probes", hits[key], "seconds", duration[key] / NS)
+    if passing_edges:
+        print("outer bounds of joint passes (s)", min(passing_edges)/NS, max(passing_edges)/NS)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pdf", type=Path)
@@ -350,6 +395,7 @@ def main():
             gains = [gain(v) for v in versions if v]
             print(label, "positive", sum(g > 0 for g in gains), "/", len(gains),
                   "range", round(min(gains), 6), round(max(gains), 6))
+        continuous_clock(video, rec, lead)
 
 
 if __name__ == "__main__":

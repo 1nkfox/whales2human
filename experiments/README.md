@@ -1872,6 +1872,13 @@ absolute errors for holding, projecting, updating the young, constant
 reduction and updating both. Fruit and Lady abbreviate Fruit Salad
 and Lady Oracle. YoY is the young of year.
 
+`continuous probes` counts every window boundary and midpoint for a
+common shift of all three origins between −60 and +60 s. Positive moves
+the files later. Only intervals contribute duration. Expect 6,413 and
+5,701 checks respectively. The guarded rule never saves .02 lengths.
+The short lead saves .02 and beats holding over 3.66833 s in total,
+entirely between −49.50592 and −37.77375 s.
+
 The [checker](check_age_distance.py) reads PDF operators and workbook
 rows independently. It checks both sets of printed cases and repeats
 the hindsight fit in integer steps. Expect 4,229 individual points,
