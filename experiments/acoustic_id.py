@@ -30,8 +30,10 @@ def rows(root, name):
 
 def shapes(root):
     clicks = defaultdict(dict)
+    indices = defaultdict(list)
     for r in rows(root, "clickspec.csv"):
         key, i = r.pop("codanum"), int(r.pop("clicknum"))
+        indices[key].append(i)
         if i > 3:
             continue
         if i in clicks[key]:
@@ -39,8 +41,9 @@ def shapes(root):
         v = np.array([float(x) for hz, x in r.items() if 1000 <= float(hz) < 10000])
         if np.all(np.isfinite(v) & (v > 0)):
             clicks[key][i] = np.log(v) - np.log(v).mean()
-    return {k: np.mean([x[1], x[2], x[3]], axis=0)
-            for k, x in clicks.items() if set(x) == {1, 2, 3}}
+    shapes_by_id = {k: np.mean([x[1], x[2], x[3]], axis=0)
+                    for k, x in clicks.items() if set(x) == {1, 2, 3}}
+    return shapes_by_id, indices
 
 
 @dataclass
@@ -55,9 +58,9 @@ class Call:
     shape: np.ndarray
 
 
-def sample(root, later):
+def sample(root, later, complete):
     meta = {r["codanum"]: r for r in rows(root, "codamd.csv") if r["focal"] == "True"}
-    spectra = shapes(root)
+    spectra, indices = shapes(root)
     counts, groups = defaultdict(Counter), defaultdict(list)
     for line, r in enumerate(rows(root, CALLS), 2):
         day = date(int(r["Date"][-4:]), 1, 1) + timedelta(days=int(r["Tag"][2:5])-1)
@@ -98,6 +101,9 @@ def sample(root, later):
                 n["pulse"] += 1
             elif key not in spectra:
                 n["spectrum"] += 1
+            elif complete and sorted(indices[key]) != list(range(1, size+1)):
+                n["mismatch"] += 1
+                print("mismatch", day, line, key, size, sorted(indices[key]))
             else:
                 n["kept"] += 1
                 n["kept_clicks"] += size
@@ -214,9 +220,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--later", action="store_true")
+    parser.add_argument("--complete", action="store_true",
+                        help="post hoc sensitivity requiring all spectral indices to match")
     parser.add_argument("--details", action="store_true")
     args = parser.parse_args()
-    calls = sample(args.directory, args.later)
+    calls = sample(args.directory, args.later, args.complete)
     blocks = features(calls)
     tests = {c.day for c in calls} - DEV if args.later else DEV
     trials = []
