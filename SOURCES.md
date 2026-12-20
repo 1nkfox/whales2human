@@ -40,6 +40,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @TeaOwl [#100](https://github.com/DenisSergeevitch/whales2human/pull/100) | [T01 hour check](theories/failed/buzz-depth.md#hour-labels) | Reuse S23 and S95T above. Shift all starts by -7200 s following [#148](https://github.com/DenisSergeevitch/whales2human/pull/148) and [#157](https://github.com/DenisSergeevitch/whales2human/pull/157). No additional data. |
 | 2026-12-20 | @vezmenov · [PR #108](https://github.com/DenisSergeevitch/whales2human/pull/108) | [T-108](theories/failed/early-entry.md) | [S01](#s01-dominica-dialogues), [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings), [S05](#s05-birth-encounter) · Reuse the [#19](https://github.com/DenisSergeevitch/whales2human/pull/19) start tables with [#7](https://github.com/DenisSergeevitch/whales2human/pull/7) audio inventory. Forecast an early return, check two waveform pairs and test timing-only allocation on [T-11](theories/failed/overlap.md) segments. |
 | 2026-12-20 | @vezmenov · [PR #117](https://github.com/DenisSergeevitch/whales2human/pull/117) | [T-117](theories/failed/azores-turn.md) | [S01](#s01-dominica-dialogues), [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings), [S117A](#s117a-azores-audit) · Reuse the [#108](https://github.com/DenisSergeevitch/whales2human/pull/108) tagged views and screen. Score next roles on ten dates and the Azores audit. Compare peak levels on the film. |
+| 2026-12-20 | @Waland2 · [#196](https://github.com/DenisSergeevitch/whales2human/pull/196) | [T-196](theories/failed/sex-pairs.md) | Reuse [S01](#s01-dominica-dialogues) and [S82R](#s82r-recording-identifiers) from [T-82](theories/failed/later-repertoire.md), keys 1–4930. Use recording, date, unit, ID, click counts and gaps to remove copies, forecast the next recorded day's five-click share in F and U and independently recount from the workbook. [S27G](#s27g-gero-thesis), [S27K](#s27k-konrad-thesis), [S196F](#s196f-unit-f), [S196I](#s196i-thumb) for sex and stage. [S196T](#s196t-tag-inventory) and [S19A](#s19a-retagged-deployment) for sample choice only. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -226,6 +227,51 @@ and original timing and forecast code are included.
 ## S117A Azores audit
 
 **Alec Burslem, Marga Cerdà, Txema Brotons, Luke Rendell, Mónica A. Silva and Rui Prieto**. [Headbutting Behavior Between Sperm Whales Documented Using Unoccupied Aerial Vehicles](https://doi.org/10.1111/mms.70153), *Marine Mammal Science* (2026). Field observations, acoustic and visual annotations and synchronized film by the original team. [Supplementary deposit](https://doi.org/10.17605/OSF.IO/GUDBK), Case 1, 12 August 2020, version 1. [T-117](theories/failed/azores-turn.md) orders CODA(S) blocks from [Aco_audit_case1.csv](https://osf.io/download/y3htf/?version=1) and computes channel-zero peak ranks from [Case1.mp4](https://osf.io/download/fvwcd/?version=1). Both SHA-256 values are in the [analysis](experiments/azores_turn.py). The [visual audit](https://osf.io/download/56b7j/?version=1), SHA-256 `fdbebdd5783435a92a66c69b2ad4a3f0e144d52d6d441ff7c020679cc95a8ef6`, was inspected for context only. Located via [#113](https://github.com/DenisSergeevitch/whales2human/pull/113). No separate data license identified in the deposit metadata. Link only. No original files redistributed.
+
+## S27G Gero thesis
+
+**Shane Gero**. [On the dynamics of social relationships and vocal communication between individuals and social units of sperm whales](https://dal.scholaris.ca/handle/10222/15852),
+Dalhousie University PhD thesis, December 2012. Dominica Sperm Whale
+Project fieldwork. [Deposited version](https://dalspaceb.library.dal.ca/server/api/core/bitstreams/10ee017e-2a29-430d-82e5-385bdcac78a3/content),
+unit F and U accounts on pp. 23–28 and 79–86, chapter 3 including
+Fig. 3-1 and the account of Quasimodo. Match individual numbers to
+sex and broad life stage. This and S27K retain the IDs proposed in
+[#27](https://github.com/DenisSergeevitch/whales2human/pull/27).
+DalSpace distribution only, no open reuse license assumed for either
+thesis. Only individual facts used.
+
+## S27K Konrad thesis
+
+**Christine M. Konrad**. [Kinship in sperm whale society. Effects on association, alloparental care and vocalizations](https://dal.scholaris.ca/handle/10222/73515),
+Dalhousie University MSc thesis, December 2017.
+[Deposited version](https://dalspaceb.library.dal.ca/server/api/core/bitstreams/78e4d6c0-0daf-4367-a254-b824921836e7/content),
+§3.4 and Table 4.5. Check juvenile classifications for Canopener
+and Scar and sex for Scar. Same terms as S27G.
+
+## S196F Unit F
+
+**Shane Gero, Jonathan Gordon and Hal Whitehead**. [Calves as social hubs. Dynamics of the social network within sperm whale units](https://doi.org/10.1098/rspb.2013.1113),
+Proceedings of the Royal Society B 280, 20131113 (2013).
+[Published unit F account and Fig. 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC3774244/).
+Check the 2005–10 composition, field sex assignments and age context.
+All rights reserved. No figure or pedigree reproduced.
+
+## S196I Thumb
+
+**Shane Gero**, interview with Brooke Gladstone, WNYC Studios,
+On the Media, [Do Sperm Whales Talk to Each Other?](https://www.wnycstudios.org/podcasts/otm/articles/do-sperm-whales-talk-to-each-other)
+(26 June 2024 transcript, accessed 2026-12-20). Gero's recollection
+about Digit confirms Thumb's sex. No open license assumed. Fact only.
+
+## S196T Tag inventory
+
+**Pernille Tønnesen, Shane Gero, Michael Ladegaard, Mark Johnson and Peter T. Madsen**.
+[First-year sperm whale calves echolocate and perform long, deep dives](https://doi.org/10.1007/s00265-018-2570-y),
+Behavioral Ecology and Sociobiology 72, 165 (2018).
+[Published Table 1](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf#page=5).
+Compared the listed sex and age classes with [S19A](#s19a-retagged-deployment)
+tag names, IDs and dates for feasibility only. No tag outcomes entered
+T-196. Springer copyright, no table reproduced.
 
 ## Adding credit
 

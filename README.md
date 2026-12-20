@@ -40,6 +40,8 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
+*Reviewed 2026-12-20 in [#196](https://github.com/DenisSergeevitch/whales2human/pull/196). No discovery changed. Using new calls from [same-sex companions](theories/failed/sex-pairs.md) missed the target for forecasting five-click codas on the next recorded day.*
+
 *Reviewed 2026-12-20 in [PR #117](https://github.com/DenisSergeevitch/whales2human/pull/117). No discovery changed. [Predicting a role switch](theories/failed/azores-turn.md) lost on the Azores recording and nine earlier dates.*
 
 *Reviewed 2026-12-20 in [PR #108](https://github.com/DenisSergeevitch/whales2human/pull/108). No discovery changed. [Early starts](theories/failed/early-entry.md) were harder to predict with a new entry on six of seven development dates.*

@@ -15,6 +15,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | [W03 · Similar waves establish a direct path](vertical-order.md) | A high-correlation match exceeded the full array travel time. | Screen assignments against physical bounds before scoring responses. |
 | [T-114 · The other voice helps fill a missing coda](masked.md) | Adding the other rhythms increased full-series error on all three transfer dates. | Test completed calls only against persistence. [#114](https://github.com/DenisSergeevitch/whales2human/pull/114) · @weals-theater |
 | [T-82 · Today’s companion predicts later rhythm](later-repertoire.md) | The early advantage reversed, even in the same unit. | Check repeated short lags against both animals’ histories. |
+| [T-196 · Update only from same-sex companions](sex-pairs.md) | On later dates, keeping all companions at their earlier rates beat the update. | Sex and life stage gave identical forecasts in all nine cases with companions of both sexes. |
 | [T-95 · Other whales’ recent feeding buzzes improve a forecast](shared-foraging.md) | Error increased on two of three recipients and overall. | Independent tag clocks and a full minute between donor data and target. |
 | [T02 · Use the latest non-focal opening](latest-gap.md) | The update lost on both May dates. | Repeating the last role-1 gap was more accurate on every date. |
 | [T02 - Follow the other opening](gap-change.md) | Moving halfway toward the other gap change raised error on both dates. | Compare with shrinking the prior change toward zero. |

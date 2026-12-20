@@ -81,6 +81,7 @@ Print eligibility, missing follow-up, group counts, scores and each
 forecast with its target count and errors. Independently rebuild key scores
 from the workbook. No extra cutoffs after scoring. A stronger test needs
 timed calls from age-matched males and females with known recipients.
+
 ## After development, before later scores
 
 [Scorer](https://github.com/Waland2/whales2human/commit/827bab1b277c8d3fc5e42da1af262452e1f0ac52)
