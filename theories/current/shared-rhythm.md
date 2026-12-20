@@ -27,3 +27,13 @@ the first short gap ended before the other voice's fifth arrival. The original
 joint-change question still needs independent paired-tag encounters.
 
 [Inputs and credit](../../SOURCES.md) · [Log](../../LOG.md) · [Participation rules](../../AGENTS.md)
+
+A [two-buoy test](array-pace.md) on longer sonar trains found little verified coverage and leaves the social question open.
+
+The [Hawaii sonar test](pacific-arrival.md) found four close forecasts in a single minute and no qualifying pair on either reserved date. The social question remains open.
+
+A [quick second click test](paired-opening.md) at the next start missed the development support floor. Even an apparent gain at that time would leave the earlier decision to enter unresolved.
+
+The [bottom pressure test](bottom-pressure.md) found two apparent breaks that depended on peak selection. Independent pulse marks remain essential.
+
+The [short lead test](close-lead.md) isolated only two close pairs with human species marks. Its January order reversal failed a waveform check.

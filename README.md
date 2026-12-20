@@ -38,9 +38,11 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20 for [PR #16](https://github.com/DenisSergeevitch/whales2human/pull/16). The four [launch findings](LOG.md#launch) are unchanged.*
+*Reviewed 2026-12-20 in [#95](https://github.com/DenisSergeevitch/whales2human/pull/95). No discovery changed. Recent [feeding buzzes on two tags](theories/failed/shared-foraging.md) did not improve the third whale’s forecast. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
 
-The [listener-depth test](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) found no improvement from five fast clicks. The [overlap test](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) found 12 rhythm breaks in 24 cases and 12 in 24 matched controls.
+*Reviewed 2026-12-20 in [PR #88](https://github.com/DenisSergeevitch/whales2human/pull/88). The [third-click test](theories/failed/third-click.md) leaves the four [launch findings](LOG.md#launch) unchanged.*
+
+*Reviewed 2026-12-20 for [PR #16](https://github.com/DenisSergeevitch/whales2human/pull/16). The four [launch findings](LOG.md#launch) are unchanged.*
 
 The [split-opening test](theories/current/split-switch.md) was inconclusive. None of seven eligible returns switched from an even rhythm to two long gaps followed by two short ones. We [excluded one apparent match](theories/current/split-switch.md#had-the-return-already-started) because the second series began **569 ms before** the first voice's fifth click reached the recorder. The voice assignments and direct sound paths are uncertain. A [separate check accounting for prior movement](theories/current/split-switch.md#does-prior-movement-explain-the-forecast-gain) found no reliable gain across 102 returns.
 
