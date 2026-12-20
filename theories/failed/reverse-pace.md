@@ -1,4 +1,4 @@
-# T-PRNUM · Another voice did not follow the tag wearer's calling pace
+# T-219 · Another voice did not follow the tag wearer's calling pace
 
 **Knowing how fast the tag wearer had just been repeating its codas did
 not improve a forecast of when another voice would call next.** The forecast
@@ -10,8 +10,8 @@ prediction time, did better than the real cue.
 
 [Plan](../../experiments/reverse-pace-plan.md) (first commit, unchanged) ·
 [scorer](../../experiments/reverse_pace.py) ·
-[commands](../../experiments/README.md#reverse-pace) · owner @OWNER ·
-#PRNUM · parents: the recipient goal in [AGENTS.md](../../AGENTS.md) and
+[commands](../../experiments/README.md#reverse-pace) · owner @Takexito ·
+[#219](https://github.com/DenisSergeevitch/whales2human/pull/219) · parents: the recipient goal in [AGENTS.md](../../AGENTS.md) and
 [T02 shared rhythm](../current/shared-rhythm.md).
 
 ## The question
@@ -24,8 +24,8 @@ The tag wearer's own codas are the best-attributed calls in the
 [Dominica dialogue table](../../SOURCES.md#s01-dominica-dialogues). That
 makes the wearer the most reliable *caller* available in the table. Here
 the recipient is each other local voice (role 2, 3 or 4) in its own
-recording. An earlier local run of ours, not yet submitted, tested the
-opposite direction, with the wearer as recipient. That forecast also
+recording. The companion PR [#214](https://github.com/DenisSergeevitch/whales2human/pull/214)
+([pace following](pace-following.md) once merged) tested the opposite direction, with the wearer as recipient. That forecast also
 failed. This page covers only the reverse direction.
 
 - **Prediction time** τ: the end of the recipient's current coda.

@@ -857,7 +857,7 @@ to the buzz_depth.py command. Only hour labels should change.
 
 ## Reverse pace
 
-[T-PRNUM](../theories/failed/reverse-pace.md) asks whether another voice's next coda-to-coda period follows the tag wearer's latest period. It uses only the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV at `$D/S01/sperm-whale-dialogues.csv`. The script checks SHA-256 against [inputs.sha256](inputs.sha256) and uses only the Python standard library. It involves no manual decisions. The [plan](reverse-pace-plan.md) fixes the tags, duplicate rule, eligibility, features and criteria. From the repository root:
+[T-219](../theories/failed/reverse-pace.md) asks whether another voice's next coda-to-coda period follows the tag wearer's latest period. It uses only the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV at `$D/S01/sperm-whale-dialogues.csv`. The script checks SHA-256 against [inputs.sha256](inputs.sha256) and uses only the Python standard library. It involves no manual decisions. The [plan](reverse-pace-plan.md) fixes the tags, duplicate rule, eligibility, features and criteria. From the repository root:
 
 ```sh
 python3 -I experiments/reverse_pace.py "$D"            # about 15 s with 1,000 shuffles
