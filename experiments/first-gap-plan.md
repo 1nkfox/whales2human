@@ -78,3 +78,23 @@ the target alone and for all eight records. Show how many cases
 actually rely on a recorded B or A history interval extending beyond
 the decision if measured from its start. Preserve the primary
 losses. This is a data consistency test, not a new direction search.
+
+## Is the anomalous interval compatible with the preceding pause?
+
+The scan found 401 raw overruns, all on records with fewer than
+two detections. The largest is row 62461, whose 162.874 s gap is
+close to the preceding 162.8 s pause. This suggested the following
+diagnostic. It cannot identify exact click times.
+
+Use the first locator for each distinct regular tuple above. Include
+a positive first gap longer than duration, exactly one detection,
+and adjacent regular trains with >=2 detections on both sides.
+Order all marks on a tag by onset. Skip empty zero-length rows,
+collapse duplicates, and reject overlapping neighbors or ties.
+Compare the interval with start minus prior end and next start
+minus end. A gap can span the adjacent boundary if it falls between
+that pause and that pause plus both durations. Also check a simpler
+proximity rule, absolute difference <=.2 s from the respective
+pause. Report both, neither and direction counts. Repeat on the
+two 2017 dates separately and the remaining tags. Timing geometry
+alone cannot identify the producer or the detector convention.
