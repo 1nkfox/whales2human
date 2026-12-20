@@ -1,0 +1,33 @@
+# W02 · Five clicks and a long dive
+
+**The first five clicks gave a useful clue to how long the caller would stay down.** That clue might be available to another whale. We have yet to show that a listener uses it.
+
+For each of 45 excursions off Dominica, take the first eligible call assigned to the whale wearing the tag. When its fifth click arrived, the tag had to be deeper than 10 m. Start the clock there. A return means spending five continuous seconds at 10 m or shallower.
+
+| First to fifth click | Away at least 20 min | Back sooner | Median time to return |
+| --- | ---: | ---: | ---: |
+| Under 0.5 s | **19** | 1 | 46.1 min |
+| At least 0.5 s | **2** | 23 | 2.3 min |
+
+## The five trips that matter most
+
+A simple forecast gets **42 of 45** right. Exchanging fast and slow labels among excursions recorded by the same instrument gives **26.24** correct on average. The calls come from 12 instruments over seven dates. Five dates have a nonzero advantage over the exchange baseline. All five favor the sound forecast. Flipping whole date effects gives one equally favorable arrangement in 32.
+
+A second forecast asks only whether the tag was already descending at least 0.9 m/s before the call. It gets **43 of 45** right. Both forecasts were right on 40 trips. Their five disagreements all come from two days.
+
+| Date | Sound alone right | Movement alone right | Rows in the dialogue CSV |
+| --- | ---: | ---: | --- |
+| 2 March 2015 | 1 | 2 | 232, 514, 1197 |
+| 31 March 2015 | 1 | 1 | 2472, 2552 |
+
+These are the trips a critic should examine first. A large raw association leaves little information about whether the sound adds anything once the animal's motion is known.
+
+## How we read the tag
+
+- Use the development dates and usable tag-wearer assignments with at least five clicks. Exclude ambiguous duplicate assignments and conflicting click times. An excursion runs between sustained visits to the shallow band. Require at least 20 minutes plus five seconds of future coverage.
+- Use the trailing median of five 10 Hz pressure samples. Estimate descent speed from the change between six seconds and one second before the first click. Pressure increases with depth.
+- The [event manifest](../experiments/dive-events.csv) fixes the 45 selected calls. Row numbers include the header as row one. The [replay](../experiments/README.md#dive-forecasts) reconstructs all three decisions on these rows. It leaves the original call selection fixed.
+
+The half-second rule and the 20-minute horizon were specified after earlier explorations of these dates. The longest short trip had 13.43 minutes remaining and the shortest long trip 36.44 minutes. A wide range of cutoffs would separate them. There is no basis for a precise time message. Repeated tags may capture the same exchange, and a tag label can misidentify the caller.
+
+[Sharma et al. dialogue records](../SOURCES.md#s01-dominica-dialogues) · [Jacobs et al. sensor data](../SOURCES.md#s06-depth-and-posture) · [The posture counterexample](../theories/failed/descent-command.md) · [How to test for a listener response](../theories/current/dive-intention.md)
