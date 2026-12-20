@@ -261,7 +261,26 @@ def summarize(label, cases, details=False, broaden=False):
                   f"{int(c.cue.split)} {int(c.target.split)} {c.target.start-c.cue.fifth:.6f} {p:.8f} {q:.8f}")
 
 
-def rotation(cases):
+def check_matches(blocks):
+    """Post hoc raw alignment on the one date with movable cues. No refitting."""
+    offsets = []
+    print("  REC role span_bin_start_s returns split_cues split_returns matches")
+    for block in blocks:
+        cue = block[0].cue
+        x = [int(c.cue.split) for c in block]
+        y = [int(c.target.split) for c in block]
+        n = len(block)
+        counts = [sum(x[i - shift] * y[i] for i in range(n)) for shift in range(n)]
+        offsets.append(counts)
+        print(f"  {cue.rec} {cue.role} {math.floor(cue.span / .2) / 5:.1f} "
+              f"{n} {sum(x)} {sum(y)} {counts[0]}")
+    totals = [sum(counts) for counts in product(*offsets)]
+    observed = totals[0]  # all offsets zero
+    print(f"  Post hoc matches: {observed} vs {np.mean(totals):.6f} under rotation, "
+          f"{sum(t >= observed for t in totals)}/{len(totals)} at least as many")
+
+
+def rotation(cases, *, describe_matches=False):
     groups = grouped(cases, lambda c: (c.cue.rec, c.cue.role, math.floor(c.cue.span / .2)))
     movable = [sorted(group, key=lambda c: (c.cue.start, c.cue.row)) for group in groups.values()
                if len({c.cue.split for c in group}) == 2]
@@ -270,6 +289,8 @@ def rotation(cases):
           f"{len({c.cue.day for c in sample})} dates")
     if len({c.cue.day for c in sample}) < 2:
         print("  Rotation unavailable under frozen rule.")
+        if describe_matches and movable:
+            check_matches(movable)
         return
     real = np.array([c.cue.split for c in sample])
     base, plus, _ = forecasts(sample, real)
@@ -312,7 +333,7 @@ def main():
         for tag, stats in sorted(exclusions.items()):
             print(tag, dict(stats))
         summarize("Broadened prior", wider, args.details, broaden=True)
-        rotation(wider)
+        rotation(wider, describe_matches=True)
         print("  Omit one date and refit all remaining folds:")
         for day in sorted({c.cue.day for c in wider}):
             remainder = [c for c in wider if c.cue.day != day]
