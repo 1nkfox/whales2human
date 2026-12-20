@@ -37,5 +37,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-95 · Two tag suffixes mean two whales](two-tags.md) | Two pairs were double deployments. Nearest minutes overlap. | Check both assignment and time before scoring. |
 | [T-92 · Ordering two earlier openings improves the next-turn forecast](context.md) | Joint loss for the next marked role and wait increased on both development and transfer. | Keep the same openings in the comparison and verify which animals made them. [#92](https://github.com/DenisSergeevitch/whales2human/pull/92) · @weals-theater |
 | [T-174 · Another whale’s feeding clicks predict staying deep](gulf-ascent.md) | Small Norwegian improvement failed for three whales in the Gulf. | Verify creak symbols and dive phase on new independent tag groups. |
+| [T-195 · A partner’s level predicts the next three levels](sparring-level.md) | The update lost both ways and no cutoff cleared the marker-width check. | Use raw pulse levels and independent locations. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
