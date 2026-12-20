@@ -239,6 +239,37 @@ def score(cases, details):
     return gain
 
 
+def role_check(data):
+    """Diagnostic only. Actual marks and a greedy allocation are separate histories."""
+    totals = defaultdict(Counter)
+    for (day, rec), calls in data.items():
+        if day == GREEDY:
+            continue
+        masks = [(day, set())]
+        if day == BIRTH:
+            masks.append(("birth-clean", {898, 3123, 3546}))
+        for label, drop in masks:
+            actual = synthetic = -1
+            counts = totals[label]
+            for j, (role, ts) in sorted(calls.items(), key=lambda item: (item[1][1][0], item[0])):
+                if j in drop:
+                    continue
+                free = ts[0] >= synthetic
+                counts["total"] += 1
+                counts["agree"] += int(free == role)
+                counts["B_as_A"] += int(role and not free)
+                counts["A_as_B"] += int(not role and free)
+                counts["B" if role else "A"] += 1
+                if ts[0] < actual:
+                    counts["B_inside" if role else "A_inside"] += 1
+                if free:
+                    synthetic = ts[-1]
+                if role:
+                    actual = max(actual, ts[-1])
+    for label, counts in sorted(totals.items()):
+        print("roles", label, dict(counts))
+
+
 def audio(root, data, cases, gain):
     sos = signal.butter(4, [3000, 20000], fs=60000, btype="bandpass", output="sos")
 
@@ -292,3 +323,4 @@ if __name__ == "__main__":
         print(d, dict(c))
     gain = score(cases, args.details)
     audio(args.root, data, cases, gain)
+    role_check(data)
