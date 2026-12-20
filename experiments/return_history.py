@@ -26,6 +26,12 @@ LATER = ("20160412", "20180520", "20180523")
 DISPUTED = ("sw140b_Coda_27", "sw143a_Coda_8")
 MODELS = ("history", "fixed", "ending", "pace", "own", "starts", "clicks")
 HERE = Path(__file__).resolve().parent
+# Only the 27 launch workbooks. Adding another hash to the ledger cannot expand the sample.
+MAY = {
+    "sw140a": (2, 3, 15, 16),
+    "sw140b": (7, 8, 11, 12, 13, 14, 25, 27, 28, 30, 31, 33, 36, 38),
+    "sw143a": range(1, 10),
+}
 
 
 @dataclass(frozen=True)
@@ -71,7 +77,8 @@ def load(root, extra=None):
                 gaps = [ns(r[f"ICI{j}"]) for j in range(1, int(r["nClicks"]))]
                 times = tuple(accumulate(gaps, initial=ns(r["TsTo"])))
                 groups[d, rec].append(Series(i, int(r["Whale"]), times))
-    for name in sorted(p for p in pins if p.startswith("S04/")):
+    sheets = [f"S04/{tag}_Coda_{n}.xls" for tag, numbers in MAY.items() for n in numbers]
+    for name in sorted(sheets):
         rec = Path(name).stem
         d = LATER[1] if rec.startswith("sw140") else LATER[2]
         sheet = xlrd.open_workbook(str(checked(name))).sheet_by_index(0)

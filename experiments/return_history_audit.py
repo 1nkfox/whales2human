@@ -4,6 +4,7 @@ import argparse
 import csv
 import hashlib
 import math
+from datetime import date, timedelta
 from itertools import groupby
 from pathlib import Path
 from statistics import median
@@ -25,18 +26,30 @@ TAGS = {
 }
 
 
-def files(root):
+def files(root, tags):
     """Return (date, recording, local label, row, times)."""
 
     def t(x):
         return int(round(float(x) * S))
 
     paths = [("retagged/codas.csv", "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856")]
+    wanted = {"S01/sperm-whale-dialogues.csv"}
+    for tag, ids in [
+        ("140a", "2 3 15 16"),
+        ("140b", "7 8 11 12 13 14 25 27 28 30 31 33 36 38"),
+        ("143a", "1 2 3 4 5 6 7 8 9"),
+    ]:
+        wanted.update(f"S04/sw{tag}_Coda_{n}.xls" for n in ids.split())
     for line in Path(__file__).with_name("inputs.sha256").read_text().splitlines():
         digest, name = line.split()
-        if name == "S01/sperm-whale-dialogues.csv" or name.startswith("S04/"):
+        if name in wanted:
+            wanted.remove(name)
             paths.append((name, digest))
+    if wanted:
+        raise ValueError(f"missing pins {wanted}")
     for name, digest in paths:
+        if tags != TAGS and not name.startswith("S01/"):
+            continue
         path = root / name
         with path.open("rb") as f:
             if hashlib.file_digest(f, "sha256").hexdigest() != digest:
@@ -61,8 +74,8 @@ def files(root):
                         if values[0] != "sw103a":
                             continue
                         day = "20160412"
-                    elif rec[2:6] in TAGS:
-                        day = TAGS[rec[2:6]]
+                    elif rec[2:6] in tags:
+                        day = tags[rec[2:6]]
                     else:
                         continue
                     n = int(values[fields.index("nClicks")])
@@ -89,8 +102,8 @@ def lags(events, now):
     return [math.log1p(count) for count in bins]
 
 
-def rebuild(root):
-    for (day, rec), batch in groupby(sorted(files(root)), key=lambda v: v[:2]):
+def rebuild(root, tags=TAGS):
+    for (day, rec), batch in groupby(sorted(files(root, tags)), key=lambda v: v[:2]):
         group = list(batch)
         roles = {v[2] for v in group}
         first = min(v[-1][0] for v in group)
@@ -152,10 +165,35 @@ def refit(x, y):
     raise ValueError("refit failed to converge")
 
 
+def check_spent(root, output, coefs):
+    """Check each F04 view against the diagnostics without pooling microphones."""
+    expected = {
+        row[0]: row[2:]
+        for row in map(str.split, output.read_text().splitlines())
+        if row and len(row[0]) == 13 and row[0][4] == "_"
+    }
+    for tag in "091a 091b 097a 100a 100b 115b 133a 133b 134a".split():
+        year = 2015 if int(tag[:3]) <= 100 else 2016
+        day = (date(year, 1, 1) + timedelta(days=int(tag[:3]) - 1)).strftime("%Y%m%d")
+        keys, x = zip(*rebuild(root, {tag: day}))
+        y = np.array([k[-1] for k in keys])
+        n = sum(k[5] == 0 for k in keys)
+        z = np.array(x) @ coefs
+        loss = np.logaddexp(0, (1 - 2 * y[:, None]) * z).sum(axis=0) / n
+        values = expected[tag + "_" + day]
+        if list(map(int, values[:3])) != [n, len(y), int(y.sum())]:
+            raise ValueError(f"{tag} sample differs")
+        np.testing.assert_allclose(loss, np.array(values[3:], float), atol=1e-5, rtol=0)
+        print("checked", tag, n, *loss.round(6))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument(
+        "--checks", type=Path, help="verify the F04 tables from return_history_checks.py"
+    )
     args = parser.parse_args()
     expected = {}
     with args.output.open() as f:
@@ -176,6 +214,7 @@ def main():
         raise ValueError("wrong sample or design")
     print("matched bins and intervals", len(keys), sum(k[5] == 0 for k in keys))
     # The original ending flag (column 49) belongs to just one model.
+    pooled = np.zeros((74, 7))
     error = np.zeros(7)
     dates = sorted(TAGS.values())
     for held in [*dates, None]:
@@ -185,11 +224,15 @@ def main():
             cols = [k for k in range(n) if k != 49 or j == 2]
             model = x[:, cols]
             beta = refit(model[train], y[train])
+            if held is None:
+                pooled[cols, j] = beta
             actual = expit(model[score] @ beta)
             error[j] = max(error[j], np.max(abs(actual - pred[score, j])))
     print("maximum probability differences", error)
     if not np.isfinite(error).all() or error.max() > 1e-5:
         raise ValueError("prediction mismatch")
+    if args.checks:
+        check_spent(args.root, args.checks, pooled)
 
 
 if __name__ == "__main__":
