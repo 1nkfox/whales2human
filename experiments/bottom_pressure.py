@@ -26,7 +26,7 @@ class Peak:
     ratio: float
 
 
-def peaks(path, digest, start):
+def peaks(path, digest, start, audit=False):
     with path.open("rb") as stream:
         if hashlib.file_digest(stream, "sha256").hexdigest() != digest:
             raise ValueError(f"Check release of {path.name}")
@@ -46,12 +46,13 @@ def peaks(path, digest, start):
     for s in y:
         r = np.sqrt(np.maximum(0, ndimage.uniform_filter1d(s*s, 25)))
         noise = [np.median(r[i:i+RATE]) for i in range(0, len(r)-RATE, step)]
-        maxima = np.flatnonzero(ndimage.maximum_filter1d(r, 50*MS+1) == r)
+        width = 6 if audit else 50
+        maxima = np.flatnonzero(ndimage.maximum_filter1d(r, width*MS+1) == r)
         items = []
         for j in map(int, maxima):
             if 11*step <= j < len(r)-step:
                 bg = noise[(j-RATE-13)//step]
-                if r[j] >= 2.8*bg > 0:
+                if r[j] >= (2.3 if audit else 2.8)*bg > 0:
                     items.append(Peak(j+start*RATE, float(r[j]), float(r[j]/bg)))
         channels.append(items)
     return channels
@@ -249,14 +250,54 @@ def summarize(rows, rng, dev_rate):
     return g.mean(), null, y.mean()
 
 
-def main(root, transfer, details):
+def audit_intervals(channels, rows):
+    """Look for missed pulses. Only check timing, do not change path membership."""
+    ref, second, third = [[p.t for p in v] for v in channels]
+    cases = [r for r in rows if r.status == "verified"]
+    rival = np.zeros(len(cases), bool)
+    long = np.array([5*r.gap >= 8*r.m for r in cases])
+    for i in np.flatnonzero(long):
+        r = cases[i]
+        lo = r.b.t+(13*r.m+19)//20
+        hi = r.b.t+min(27*r.m//20, r.gap-(r.m+1)//2)
+        print("long gap", r.b.t, r.m, r.gap)
+        for t in ref[bisect_left(ref, lo):bisect_right(ref, hi)]:
+            v = r.b.y+t
+            for z in third[bisect_left(third, v-3*MS):bisect_right(third, v+3*MS)]:
+                for offset in (0, -40, -20, 20, 40):
+                    u = r.b.x+t+offset*MS
+                    for y in second[bisect_left(second, u-3*MS):bisect_right(second, u+3*MS)]:
+                        print("candidate", r.b.t, t, y, z, "shift ms", offset)
+                        if not offset:
+                            rival[i] = True
+    change = np.array([((r.base-int(10*abs(r.gap-r.m) > r.m))**2
+                        -(r.base+.1*int(r.ra >= 2)-int(10*abs(r.gap-r.m) > r.m))**2)
+                       for r in cases])
+    for label, exclude in [("intermediate", rival), ("long", long)]:
+        print("omit", label, sum(exclude), "gain",
+              change[~exclude].mean() if any(~exclude) else "NA")
+    gains = []
+    for path in sorted({k for r in cases for k in (r.aid, r.bid)}):
+        keep = [path not in (r.aid, r.bid) for r in cases]
+        if any(keep):
+            gains.append(change[keep].mean())
+    if gains:
+        print("path deletion", min(gains), max(gains))
+
+
+def main(root, mode, details, audit):
     manifest = Path(__file__).with_name("bottom-pressure.sha256")
-    inputs = {n[:10]: (root/n, digest) for digest, n in
-              (s.split() for s in manifest.read_text().splitlines())}
+    inputs = {n[:10] if "--22-10-" not in n else "next": (root/n, digest)
+              for digest, n in (s.split() for s in manifest.read_text().splitlines())}
+    dates = START
+    if mode == "extra":
+        dates = {"2023-12-"+d: 0 for d in ("16", "17", "20", "21")}
+    if mode == "next":
+        dates = {"next": 0}
     rng = np.random.default_rng(68)
     rate, held = None, []
-    for i, (day, start) in enumerate(START.items()):
-        if i and not transfer:
+    for i, (day, start) in enumerate(dates.items()):
+        if i and mode == "dev":
             break
         c = peaks(*inputs[day], start)
         count = Counter()
@@ -269,16 +310,18 @@ def main(root, transfer, details):
         result = summarize(rows, rng, rate)
         if result is None:
             continue
-        if not i:
+        if audit:
+            audit_intervals(peaks(*inputs[day], start, audit=True), rows)
+        if not i and mode in ("dev", "transfer"):
             rate = result[2]
         else:
             held.append(result)
-    if transfer:
+    if mode in ("transfer", "extra", "next"):
         if not held:
-            print("transfer undefined")
+            print(mode, "undefined")
             return
         g, null, _ = zip(*held)
-        print("transfer dates", len(g), "gain", np.mean(g), "rotation tail",
+        print(mode, "dates", len(g), "gain", np.mean(g), "rotation tail",
               (1+sum(np.mean(null, axis=0) >= np.mean(g)-1e-12))/1000)
         if len(g) > 1:
             print("omit one date", (sum(g)-np.array(g))/(len(g)-1))
@@ -288,6 +331,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("--details", action="store_true")
-    parser.add_argument("--transfer", action="store_true")
+    parser.add_argument("--audit", action="store_true")
+    group = parser.add_mutually_exclusive_group()
+    for flag in ("transfer", "extra", "next"):
+        group.add_argument("--"+flag, action="store_const", const=flag, dest="mode")
+    parser.set_defaults(mode="dev")
     args = parser.parse_args()
-    main(args.root, args.transfer, args.details)
+    main(args.root, args.mode, args.details, args.audit)
