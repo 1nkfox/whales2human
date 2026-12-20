@@ -555,6 +555,49 @@ in seconds, baseline and updated quick probabilities, and Brier
 saving. Audio rows give recording, row pair, minimum within-series
 and maximum between-series correlations. Remote sheets have no header.
 
+## Offbeat clicks
+
+[T-186](../theories/failed/offbeat.md) uses the
+[S19A retagged CSV](../SOURCES.md#s19a-retagged-deployment) and eight
+[S06 v2](../SOURCES.md#s06-depth-and-posture) files from
+[Jacobs et al.](https://data.mendeley.com/datasets/msvscjgtfp/2).
+Keep the original names under `$D/S06`. Download
+`sw14_106aprh10.mat`, `sw14_114bprh10.mat`, `sw14_119bprh10.mat`,
+`sw15_061bprh10.mat`, `sw15_078aprh10.mat`, `sw15_085aprh10.mat`,
+`sw15_090bprh10.mat` and, for transfer, [`sw16_103aprh10.mat`](https://elsevier.digitalcommonsdata.com/public-files/datasets/msvscjgtfp/files/7afdebfe-4510-4aac-b3ce-c891c653445e/file_downloaded).
+[The scorer](offbeat.py) checks SHA-256 against [inputs.sha256](inputs.sha256)
+and the S19A and 103a hashes in the script. Tested with Python 3.14.6.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S06"
+curl -fLsS 'https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv' -o "$D/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -m venv "$D/offbeat-env"
+P="$D/offbeat-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+"$P" -I experiments/offbeat.py "$D" --details > "$D/development.txt"
+"$P" -I experiments/offbeat.py "$D" --transfer --details > "$D/transfer.txt"
+```
+
+The [plan](offbeat-plan.md) fixes the windows and tests. Expect **209/433**
+wins, mean absolute error 1336.9104 to 1336.5087 ms across dates. For
+103a alone expect **20/35**, 1235.0334 to 1226.5176 ms. The two
+`matched rotation` lines with 5 wins each give 3.82700 ms saved.
+`select` gives prefix dispositions. `case` gives each forecast with
+source row (header = 1), sample index (zero-based), times and errors
+in ms, pulse screen, disputed history and prior rise flags. `match`
+lists the retrospective pairs. No hand selection.
+
+To check the biggest transfer win, use CSV row 3116. Subtract the second
+gap from the first and halve it to get −184.9798 ms. In 103a,
+`floor(10 * (TsTo + ICI1 + ICI2))` is 36159. The highest three-sample
+mean of pitch over indices 36160–36199 is centered at 36161. The
+forecast shifts from 3900 to 3715.0202 ms against a target of 200.
+For the two largest wins (3116 and 3153) compare pitch at indices
+36153 and 82323 respectively with five samples earlier, then repeat
+at 36159 and 82329. For the influence checks average the printed
+`gain` column after excluding the two rows or each REC in turn.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
