@@ -93,6 +93,18 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## T-15 · Copy the early click count
+
+Use the [S01 download above](#start-with-one-file), Python 3.11+ standard library only.
+
+```sh
+python3 -I experiments/count.py "$D/S01/sperm-whale-dialogues.csv" --rows
+```
+
+Expect `all 114 38 82 104 -22` (triples, disagreements, copy hits, own hits,
+net) and `rotated mean hits: 61.0`. Omit `--rows` to skip the individual
+forecasts. [Plan](count-plan.md) · [Failure and checks](../theories/failed/count-copy.md)
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).

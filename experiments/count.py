@@ -112,6 +112,15 @@ def score(label, cases):
     return copy-own
 
 
+def stable(triple):
+    a, b, c = triple
+    margins = [b.t-a.t-1, 8-(b.t-a.t), c.t-b.t-D(".6"), 8-(c.t-b.t)]
+    return min(margins) > D(".002") and all(
+        x.gaps and all(abs(t-HALF) > D(".002") for t in accumulate(x.gaps))
+        for x in triple
+    )
+
+
 def report(cases, tags, rows):
     local = defaultdict(list)
     same, clean = [], []
@@ -133,6 +142,11 @@ def report(cases, tags, rows):
     total = score("all", cases)
     score("same_REC", same)
     score("isolated", clean)
+    score("stable", [t for t in cases if stable(t)])
+    views = Counter(DATES.values())
+    score("one_tag_dates", [t for t in cases if views[DATES[t[1].tag]] == 1])
+    used = {c for t in cases for c in t}
+    print("distinct calls, clicks:", len(used), sum(1+len(c.gaps) for c in used))
     wins = losses = 0
     for day in sorted(set(DATES.values())):
         group = [t for t in cases if DATES[t[1].tag] == day]
