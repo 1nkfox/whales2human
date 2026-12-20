@@ -106,3 +106,11 @@ retagged check exclude it and other rows with missing or
 nonpositive required intervals. No invented endings. Report all
 affected lines. S19A is primary only on 103a, where the check
 found no such row. No decision or score had been computed.
+
+## Rotation repair
+
+The first primary result on 061b was 40 trials with five increases,
+two cued rises versus nine others, Context .1947704 → .1927615.
+A shape error then stopped the rotation check. Subtract the outcomes
+of the current run rather than the whole date in the rotation loop.
+No change to the decisions, score or transfer plan.

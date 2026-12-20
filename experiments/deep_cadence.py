@@ -173,8 +173,6 @@ def scores(rows, label, full=False):
         return
     t, run, _, _, m, b, delta, guard, y = map(np.array, zip(*rows))
     cue = delta >= 2
-    def loss(a, flag):
-        return (np.minimum(1, a+.15*flag)-y)**2
     pred = [m, b, m+.15*cue, b+.15*cue, b+.15, b+.15*(delta <= -2), b+.15*(guard >= 2)]
     err = np.mean((np.minimum(1, pred)-y)**2, axis=1)
     print(label, "n, cues, cued rises, other rises", len(rows), cue.sum(),
@@ -186,7 +184,7 @@ def scores(rows, label, full=False):
             ix = run == k
             n = ix.sum()
             flags = cue[ix][(np.arange(n)-rng.integers(n, size=(len(draws), 1))) % n]
-            draws += loss(b[ix], flags).sum(1)
+            draws += ((np.minimum(1, b[ix]+.15*flags)-y[ix])**2).sum(1)
             print("run, start, end, size, cues, rises", k, t[ix][0], t[ix][-1], n,
                   cue[ix].sum(), y[ix].sum(), "omitting it")
             scores([r for r in rows if r.run != k], "omit")
