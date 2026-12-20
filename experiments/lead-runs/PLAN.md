@@ -194,3 +194,36 @@ comparisons with the same set and offset-spread search. Use the same
 approach on nonchanges and changes. The pulse check is not a prerequisite
 for attempting the cross-tag challenge. These diagnostic checks cannot
 rescue the original single-call gate or prove separate animal identities.
+
+## Exploratory follow-through for the 1 April candidate
+
+Inspecting the two S19A blocks in source order now shows 16 consecutive
+rows, pairs AB then BA seven times over about 31 seconds. The 13th
+coda has a 2.312 ms first-gap discrepancy; the first 12 fit 2 ms.
+The between-tag offsets at the first marks appear in two groups
+near 2000.196 s and 2000.201 s. Do not report seven fingerprint-verified
+wins at 2 ms, do not change that cutoff in the primary analysis.
+No new dates or additional whales follow from a longer reading.
+
+Test this observation against single-source drift and annotation mix-up.
+Quantify from first clicks and separately the median delay over all
+corresponding marked clicks per coda. Fit two centres only to the two
+opening series, predict the rest by nearest centre without order or role
+labels. Recheck disjoint halves of the click marks and the first 12
+calls alone. Report absolute delay ranges, minimum separation, all
+errors and ambiguity under picking perturbation. Include 3 ms relaxed
+matching, every other contiguous candidate regardless of grouping, and
+per-pair physical lag signs. Bound sensitivity of initial order and
+sustained lead over +/-100 ms; vary opening assignment, pairing start
+and include all following pairs to the end of the marked segment.
+Check the earlier calls and timing trend of the same episode.
+
+Look up independent deployment metadata, synchrony, pressure and
+orientation (S06). Validate association via timestamps, not merely names.
+Compare the two depths and posture over the marked example, bearing in
+mind that depths cannot recover horizontal distance. If the data are
+appropriate, show necessary rather than sufficient bounds on path delays
+or source motion. Do not use movement or labels to correct the recordings.
+Do not assume that both tag wearers emitted or use more than a conditional
+claim about direct path, hearing or emission. Investigate whether public
+recordings preserve the actual waveforms. Keep reannotations separate.
