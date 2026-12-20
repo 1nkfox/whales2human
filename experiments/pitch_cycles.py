@@ -23,7 +23,8 @@ TEST = "103a"
 # W02 flags in file seconds, with a 30 s safety margin before suspected release.
 RELEASE = {"106a": 30655, "114b": 23390, "119a": 33470, "061b": 26830,
            "078a": 35600, "085a": 34260}
-HASHES = dict(line.split()[::-1] for line in (HERE / "inputs.sha256").read_text().splitlines())
+HASHES = {name: digest for digest, name in
+          (line.split(maxsplit=1) for line in (HERE / "inputs.sha256").read_text().splitlines())}
 
 
 def checked(folder, name):
@@ -35,6 +36,7 @@ def checked(folder, name):
 
 
 def rows(folder, name, tags):
+    """Include other tags for the audit. Day numbers identify dates in this release."""
     data = defaultdict(list)
     days = {t[:3] for t in tags}
     with checked(folder, name).open(encoding="utf-8-sig", newline="") as stream:
@@ -42,14 +44,15 @@ def rows(folder, name, tags):
             tag = row["REC"][2:6]
             if tag[:3] not in days:
                 continue
-            gaps = tuple(Decimal(row[f"ICI{k}"]) for k in range(1, min(int(row["nClicks"]), 41))
+            # Some series have more reported clicks than interval columns.
+            gaps = tuple(Decimal(row[f"ICI{k}"]) for k in range(1, int(row["nClicks"]))
                          if f"ICI{k}" in row)
             data[tag].append((i, row, Decimal(row["TsTo"]), gaps))
     return data
 
 
 def tag_data(folder, tag):
-    year = "14" if tag in TRAIN[:3] else "16" if tag == TEST else "15"
+    year = "16" if tag == TEST else ("14" if tag in TRAIN[:3] else "15")
     path = checked(folder, f"S06/sw{year}_{tag}prh10.mat")
     keys = ("p", "pitch", "roll", "head")
     mat = loadmat(path, variable_names=(*keys, "fs"), squeeze_me=True)
@@ -76,8 +79,9 @@ def motion(pitch, halves=False):
 
 
 def features(sensor, starts, tick, row, halves=False):
-    p, pitch, roll, head = sensor[:tick + 1].T
-    depth, two, ten = [np.median(p[-5-k:len(p)-k]) for k in (0, 20, 100)]
+    """Only the 20 seconds through the decision feed either forecast."""
+    p, pitch, roll, head = sensor[tick-199:tick+1].T
+    depth, two, ten = [np.median(p[k-5:k]) for k in (200, 180, 100)]
     shallow = np.cumprod(p[-200:][::-1] <= 10).sum() / 10
     turn = [abs((a[-1] - a[-21] + 180) % 360 - 180) for a in (roll, head)]
     recent = Counter(focal for t, i, focal in starts if tick - 200 < t <= tick and i != row)
@@ -121,18 +125,16 @@ def competing(marks, row, start, tick):
 
 
 def partners(calls):
-    """Audit only. Find runs of time offsets without consulting role or motion."""
+    """Audit only. Select an offset before using the complementary focal codes."""
+    openings = {key: [v for v in group if len(v[3]) >= 4 and min(v[3][:4]) > 0]
+                for key, group in calls.items()}
     links = defaultdict(list)
     total = decoys = 0
     for tag in TRAIN:
         for alt in sorted(calls):
             if alt == tag or alt[:3] != tag[:3]:
                 continue
-            def openings(key):
-                return [v for v in calls[key] if len(v[3]) >= 4 and min(v[3][:4]) > 0]
-
-            other = openings(alt)
-            matches = [(round(b[2] - a[2]), a, b) for a in openings(tag) for b in other
+            matches = [(round(b[2] - a[2]), a, b) for a in openings[tag] for b in openings[alt]
                        if similar_gaps(a[3], b[3], 2, 4)]
             counts = Counter(k for k, _, _ in matches)
             best = counts.most_common(2)
@@ -147,6 +149,7 @@ def partners(calls):
                     links[b[0]].append(a)
     print(f"Offset check: {total} at peaks, {decoys} across 20 displaced bins per pair")
     confirmed = {}
+    marks = {key: click_index(group) for key, group in calls.items()}
     for i, linked in links.items():
         if len(linked) != 1:
             continue
@@ -155,7 +158,7 @@ def partners(calls):
             continue
         if max(sum(g[:4]), sum(links[j][0][3][:4])) > 1:
             continue
-        if not competing(click_index(calls[r["Tag"][2:]]), j, t, ceil(t * 10) + 10):
+        if not competing(marks[r["Tag"][2:]], j, t, ceil(t * 10) + 10):
             confirmed[i] = j
     return confirmed
 
@@ -187,7 +190,7 @@ def select(folder, tags):
             if competing(marks, i, t, tick):
                 dropped["competing"] += 1
                 continue
-            first = tick - 320
+            first = tick - 320  # 31 s before onset, one more second to issue
             if first < 0 or tick + 100 >= len(sensor) or not np.isfinite(sensor[first:tick+101]).all():
                 dropped["coverage"] += 1
                 continue
@@ -220,12 +223,22 @@ def select(folder, tags):
 
 
 def ridge(train, test, y):
+    """Unpenalized intercept. Also return the last slope in unscaled units."""
     center = train.mean(axis=0)
     scale = train.std(axis=0)
     scale[scale == 0] = 1
     z = (train - center) / scale
     b = np.linalg.solve(z.T @ z + 10 * np.eye(z.shape[1]), z.T @ (y - y.mean()))
     return y.mean() + (test - center) @ (b / scale), b[-1] / scale[-1]
+
+
+def stretches(trials):
+    blocks = []
+    for j, s in enumerate(trials):
+        if j == 0 or s.tag != trials[j-1].tag or s.tick - trials[j-1].tick > 1200:
+            blocks.append([])
+        blocks[-1].append(j)
+    return blocks
 
 
 def transfer_checks(trials, blocks, cue, errors, sound, y, slope):
@@ -323,11 +336,7 @@ def evaluate(trials, transfer, variant=0, draws=0, events=False, group_sender=Fa
             if paired_dates:
                 print("Paired date means", "all" if not omit else "without 090a",
                       *(f"{v:.8f}" for v in np.mean(paired_dates, axis=0)))
-    blocks = []
-    for j, s in enumerate(trials):
-        if j == 0 or s.tag != trials[j-1].tag or s.tick - trials[j-1].tick > 1200:
-            blocks.append([])
-        blocks[-1].append(j)
+    blocks = stretches(trials)
     runs = [np.array(g) for g in blocks if len(g) > 1]
     rng = np.random.default_rng(20261220)
     rotated = []
