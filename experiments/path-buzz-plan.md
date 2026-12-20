@@ -153,3 +153,8 @@ both models on the remaining early transits and rescoring the other
 2019 cases with the same adjustment. Report the resulting errors
 alongside the frozen result. This uses a future flag, so it only
 checks sensitivity to the three endpoints and the training row.
+
+[Audit specified after scoring](https://github.com/9yocat-rgb/whales2human/commit/d6cf74f25f7f679968661e3940bd24ca1fdc20ba).
+Using 602 training rows and 906 test cases gave 923.726059 → 926.233784 m²,
+with 859.739449 for B alone. The conclusion stands. See the
+[report](../theories/failed/path-buzz.md) and [replay](README.md#feeding-buzzes-and-vertical-progress).

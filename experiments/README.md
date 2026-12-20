@@ -1417,6 +1417,52 @@ gain is C loss minus F loss. Matched row is the other B case in
 the local comparison. The summary's bound gives the slope of loss at
 zero, best nonnegative coefficient and resulting saving.
 
+## Feeding buzzes and vertical progress
+
+[T-375 report](../theories/failed/path-buzz.md) · [plan and revisions](path-buzz-plan.md)
+· [forecasts](path_buzz.py) · [second calculation](path_buzz_check.py).
+
+Run from the root with Python 3.13 (tested on 3.13.13). Use an empty
+directory outside the repository. Both scripts check the SHA-256 of
+[Isojunno’s S148M](../SOURCES.md#s148m-norwegian-minute-records)
+and [Wensveen et al.’s S160W](../SOURCES.md#s160w-norway-2019-paired-tags).
+No R code or manual event matching is required.
+
+```sh
+D="$(mktemp -d)"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 pandas==3.1.2 rdata==1.1.0 xarray==2026.12.0
+curl -fsSL --retry 2 'https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd' -o "$D/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 2 'https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata' -o "$D/Supplementary_data.Rdata"
+"$P" -I experiments/path_buzz.py "$D" --details > "$D/dev.txt"
+"$P" -I experiments/path_buzz_check.py "$D" "$D/dev.txt"
+"$P" -I experiments/path_buzz.py "$D" --transfer --details > "$D/transfer.txt"
+"$P" -I experiments/path_buzz_check.py "$D" "$D/transfer.txt" --transfer
+grep -v '^case ' "$D/transfer.txt"
+```
+
+Expect 178 early forecasts (648.055315 → 658.462866 m²) and 909 in
+2019 (918.464402 → 921.051379), with 458 wins, 6 ties and 445 losses.
+`Retire the rule` is the planned negative verdict. The two rdata warnings
+about POSIXct and POSIXt leave the original numeric Unix seconds intact.
+
+`gate` gives sequential exclusions by direction. Each `case` follows
+the `fields` header. Cuts are one-based positions in the original
+`mtab`. A’s 20 mark rows are A_cut − 20 through A_cut − 1. B_run
+is the first depth row of the uninterrupted movement. B_cut + 1 gives
+the endpoint. Times are seconds, distances metres in B’s direction,
+errors forecast minus actual. `tail` is the fraction of rotations
+matching or beating the cue. `cap` is the best possible saving
+with one nonnegative multiplier.
+
+The checker uses decisecond lookups and augmented least squares.
+It matches each key exactly and values within 1e−7. For 2019 it also
+prints the nonlinear bounds and baseline endpoint check. Add `--details`
+to it for each sign check, B direction (+1 down) and A counts (all,
+near, marked) for rises, smaller changes and descents, in that order.
+Keep the local case logs outside the repository.
+
 ## Shared foraging
 
 [Plan](shared-foraging-plan.md) · [analysis](shared_foraging.py) · [results](../theories/failed/shared-foraging.md).

@@ -26,6 +26,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-82 · Today’s companion predicts later rhythm](later-repertoire.md) | The early advantage reversed, even in the same unit. | Check repeated short lags against both animals’ histories. |
 | [T-95 · Other whales’ recent feeding buzzes improve a forecast](shared-foraging.md) | Error increased on two of three recipients and overall. | Independent tag clocks and a full minute between donor data and target. |
 | [T-179 · A second minute of feeding buzzes predicts a vertical reversal](repeated-buzz.md) | Error increased overall and on two of four pairs. | Two consecutive reversals accounted for the apparent gain at similar depths. |
+| [T-375 · Buzzes at depths ahead predict slower travel](path-buzz.md) | The next minute’s error rose from 30.31 to 30.35 m across four pairs. | Test depth placement at fixed activity and compare with the recipient’s own history. |
 | [T02 · Use the latest non-focal opening](latest-gap.md) | The update lost on both May dates. | Repeating the last role-1 gap was more accurate on every date. |
 | [T02 - Follow the other opening](gap-change.md) | Moving halfway toward the other gap change raised error on both dates. | Compare with shrinking the prior change toward zero. |
 | [T-215 · Spectral changes identify a returning caller](spectral-change.md) | Only one of 20 names issued on later dates was correct. Reversed clicks also recovered it. | Check event matching separately. Every main tag comparison included a near-full-scale sample. |

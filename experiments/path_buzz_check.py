@@ -13,7 +13,7 @@ import rdata
 TRAIN = ["199a/199b", "182a/182b", "186a/186b"]
 TEST = ["241a/241b", "244a/245a", "255b/255c", "259a/259b"]
 Minute = namedtuple("Minute", "row depth strokes mark baseline")
-Sample = namedtuple("Sample", "group key run x y check rigid")
+Sample = namedtuple("Sample", "group key run x y check rigid endpoint_base")
 
 
 def read(folder, late):
@@ -126,7 +126,8 @@ def samples(pair, data):
             key = (pair[:3], sender + ">" + receiver, a[20].row, b[5].row)
             y = sign * (dst[t + 600].depth - d)
             values = [dst[r].row, lag / 10] + check + [sign * prev, abs(last), y]
-            yield Sample(pair, key, dst[r].row, features, y, values, status if mixed else None)
+            yield Sample(pair, key, dst[r].row, features, y, values, status if mixed else None,
+                         dst[t + 600].baseline)
 
 
 def fit(train, size):
@@ -176,6 +177,26 @@ def hindsight(records):
         print("hindsight", sign, len(bins), "distinct magnitudes, saving", f"{gain:.6f}")
 
 
+def endpoint_check(training, test):
+    """Post hoc only. B's next baseline flag is unavailable at prediction."""
+    for label, rows in (("train", training), ("test", test)):
+        print("outside at follow-up", label, [s.key for s in rows if not s.endpoint_base])
+    train = [s for s in training if s.endpoint_base]
+    keep = [s for s in test if s.endpoint_base]
+    own, both = fit(train, 9), fit(train, 27)
+    scores = []
+    for pair in TEST:
+        losses = []
+        for s in keep:
+            if s.group == pair:
+                context = both(s.x)
+                preds = (own(s.x), context, context - 10 * s.check[5])
+                losses.append([(p - s.y) ** 2 for p in preds])
+        scores.append(np.mean(losses, axis=0))
+    print("baseline endpoints", len(train), "train", len(keep), "test, B/context/cue",
+          *(f"{v:.6f}" for v in np.mean(scores, axis=0)))
+
+
 def verify(folder, log, transfer, details):
     data = read(folder, False)
     if transfer:
@@ -188,6 +209,7 @@ def verify(folder, log, transfer, details):
             assert key not in saved
             saved[key] = np.array(rest, dtype=float)
     training = [s for p in TRAIN for s in samples(p, data)]
+    scored = []
     rows = []
     records = []
     seen = set()
@@ -199,6 +221,7 @@ def verify(folder, log, transfer, details):
         for s in samples(pair, data):
             if s.rigid is None:
                 continue
+            scored.append(s)
             own, base = solo(s.x), full(s.x)
             delta = 10 * s.check[5]
             cue = base - delta
@@ -236,6 +259,7 @@ def verify(folder, log, transfer, details):
                   len(per_pair), "pairs", *(f"{v:.6f}" for v in np.mean(per_pair, axis=0)))
     if transfer:
         hindsight(records)
+        endpoint_check(training, scored)
 
 
 if __name__ == "__main__":
