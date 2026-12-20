@@ -93,6 +93,31 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Shared foraging
+
+[Plan](shared-foraging-plan.md) · [analysis](shared_foraging.py) · [results](../theories/failed/shared-foraging.md).
+Use [S23](../SOURCES.md#s23-norway-sonar-states) and [S95T](../SOURCES.md#s95t-norway-deployment-clocks).
+Use an empty external directory D, Python 3.14.8 and curl.
+Table 1 clock values are in the script. No manual matching.
+
+```sh
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+file=spermwhale_sonar_state_series.csv
+curl -fsSL --retry 2 "https://zenodo.org/api/records/5014421/files/$file/content" -o "$D/$file"
+"$P" -I experiments/shared_foraging.py "$D/$file" --details
+```
+
+Expect 7,182 training rows and 654, 652 and 658 target minutes.
+Brier .06676689 to .06695817, shift tail .864. The ten-minute
+alternative saves .00017082 and the joint upper tail is .194.
+Each minute line prints tag, target and two donor window starts
+in seconds since midnight July 18 UTC, cue, outcome and the six
+probabilities in the order of the forecast table. Donors are
+alphabetical excluding the recipient. All source hashes checked
+by the script for the input CSV.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
