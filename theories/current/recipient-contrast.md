@@ -7,6 +7,18 @@ deep. Giving the five contributing stretches equal weight changes a
 5.17 m gain into a 1.82 m loss. A stable difference between animals
 remains untested.
 
+## Hour labels
+
+Hours use [Teloni et al. Table 1](../../SOURCES.md#s95t-norway-deployment-clocks)
+as the reference. [#148](https://github.com/DenisSergeevitch/whales2human/pull/148)
+and [#157](https://github.com/DenisSergeevitch/whales2human/pull/157)
+report a common two-hour difference from another release. Do not use
+these labels to join archives. Subtracting 7,200 seconds from all
+three starts preserved every selected row and loss (211 eligible rows before matching).
+Only the hour numbers fell by two. Removing any one hour therefore
+removes the same group. This arithmetic check cannot establish absolute
+UTC or precise synchronization. No minute table from #148 was used.
+
 @TeaOwl used Codex to revisit [#100](https://github.com/DenisSergeevitch/whales2human/pull/100)
 under [T01](dive-intention.md). All outcomes were known and c was chosen
 for having the largest gain. The [plan](../../experiments/recipient-plan.md)
@@ -77,7 +89,7 @@ On c the two rules agree in six cases. In CSV rows 3123 and 3479,
 following the buzz costs 10 m while direction saves 10 m. At 3638
 and 3639 the reverse happens. Equal averages hide those disagreements.
 
-| UTC hour removed from all three | Remaining matched a / b / c | Contrast, m |
+| Table 1 hour removed from all three | Remaining matched a / b / c | Contrast, m |
 | --- | --- | ---: |
 | July 18, 17 | 25 / 26 / 9 | +13.47 |
 | July 18, 22 | 33 / 31 / 9 | +9.54 |

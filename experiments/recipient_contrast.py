@@ -149,6 +149,11 @@ def round4(x):
 
 
 if __name__ == "__main__":
+    if sys.argv[2:] not in ([], ["--minus-two-hours"]):
+        sys.exit("Expected CSV [--minus-two-hours]")
+    if sys.argv[2:]:
+        for tag in START:
+            START[tag] -= 7200
     cases = list(extract(Path(sys.argv[1])))
     print("raw and cell columns: shared MAE, cue MAE, gain, direction gain")
     for k in START:
