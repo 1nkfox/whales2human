@@ -98,3 +98,20 @@ then add `--transfer` for the frozen check. Emit sequential exclusions,
 B and A row locators, peak, all forecasts and errors for every scored
 departure. Independently rebuild the cases and key comparison. Record
 changes and any failed checks before proposing a fresh test.
+
+## Decision record
+
+[T-331](https://github.com/DenisSergeevitch/whales2human/pull/331) ·
+[original plan](https://github.com/9yocat-rgb/whales2human/commit/f57c9441853ea893be1d083bad4a5f55f0934789).
+
+Before loading development outcomes, use all 30 bin starts for each
+history's mean and maximum depth. For the end boundary use only depth
+and the study mask. In each split restart the rotation seed and visit
+pairs in the order above, first listed wearer as A first. Draw by rising,
+level, descending class, even if a class is empty. Count rotation ties to
+1e−8 m². For disjoint windows retain the first scored case per direction
+and skip until 30 minutes from the last retained A end. Keep the original
+fits for this test and omissions on transfer. Survival means positive
+saving against context. Artificial tracks checked the thresholds, the
+first shallow return, overlapping histories, missing follow-up, boundary
+timing and invariance to later activity. No thresholds changed.
