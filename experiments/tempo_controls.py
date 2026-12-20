@@ -161,7 +161,7 @@ def precision(groups, feature, base, y, folds, loss, actual, scheme, details):
     show("precision", scheme, n, tails, (1+tails)/(1+n), center-half, center+half)
 
 
-def controls(pairs, folds, base, y, loss, actual, scheme, details, extra):
+def controls(pairs, folds, base, y, loss, actual, scheme, options):
     groups = defaultdict(list)
     for i, p in enumerate(pairs):
         c = p.cue
@@ -185,7 +185,7 @@ def controls(pairs, folds, base, y, loss, actual, scheme, details, extra):
                 source = rng.permutation(ids)
             x[ids, -1] = feature[source]
         ref[run] = means(loss - (predict(x, y, folds) - y)**2, folds)
-        if details:
+        if options.details:
             show("draw", scheme, run + 1, *ref[run])
     gains = ref.mean(axis=1)
     exceed = int((gains >= actual.mean()).sum())
@@ -196,12 +196,12 @@ def controls(pairs, folds, base, y, loss, actual, scheme, details, extra):
          exceed, (1 + exceed) / (1 + RUNS), min(excess), max(excess))
     for j, mask in enumerate(folds):
         show("stratum", scheme, TAGS[j], movable[mask].sum(), np.median(ref[:, j]), excess[j])
-    if scheme == "date":
+    if scheme == "date" and not options.closed:
         check = [f"{v:.5f}" for v in np.quantile(gains, [.5, .95, 1 - .05 / 21])]
         if check != ["0.00102", "0.00323", "0.00613"] or exceed:
             raise ValueError(f"Check #269 date shuffles: {check}, {exceed}")
-    if extra:
-        precision(groups, feature, base, y, folds, loss, actual, scheme, details)
+    if options.precision:
+        precision(groups, feature, base, y, folds, loss, actual, scheme, options.details)
 
 
 def bounds(pairs, folds, saved):
@@ -235,26 +235,67 @@ def bounds(pairs, folds, saved):
     show("omit_rec", largest, files[largest], len(smaller), means(saved, smaller).mean())
 
 
-def main(path, details, extra):
-    pairs, skipped = [], Counter()
-    for calls in read(path):
+def design(pairs):
+    folds = [np.array([p.cue.rec.startswith(tag) for p in pairs]) for tag in TAGS]
+    if not all(mask.any() for mask in folds):
+        raise ValueError("Inconclusive: empty development date")
+    y = np.array([p.reply.tempo for p in pairs])
+    base = np.array([p.baseline for p in pairs])
+    full = np.column_stack((base, [p.cue.tempo for p in pairs]))
+    return folds, y, base, full
+
+
+def compare_overlap(pairs, overlaps, details):
+    folds, y, base, full = design(pairs)
+    gain = (predict(base, y, folds) - y)**2 - (predict(full, y, folds) - y)**2
+    kept = np.array([p.cue.line not in overlaps for p in pairs])
+    durations = []
+    same_history = 0
+    for i in np.flatnonzero(~kept):
+        p = pairs[i]
+        # If several other roles intersect, show the earliest by onset.
+        other = overlaps[p.cue.line]
+        durations.append(1000 * (min(other.end, p.cue.end) - max(other.start, p.cue.start)))
+        same_history += p.history.end >= p.cue.start
+        if details:
+            show("removed", p.cue.line, p.reply.line, other.line, gain[i])
+    if durations:
+        show("overlap", "pairs/history_intersects/min_ms/median_ms/max_ms/at_least_100ms",
+             len(durations), same_history, *np.quantile(durations, [0, .5, 1]),
+             sum(value >= 100 for value in durations))
+    for tag, mask in zip(TAGS, folds):
+        show("retained", tag, (mask & ~kept).sum(), (mask & kept).sum(),
+             gain[mask & kept].mean() if (mask & kept).any() else "empty")
+    if all((mask & kept).any() for mask in folds):
+        show("fixed", means(gain, [mask & kept for mask in folds]).mean())
+    return [p for p, ok in zip(pairs, kept) if ok]
+
+
+def main(options):
+    pairs, skipped, overlaps = [], Counter(), {}
+    for calls in read(options.s01):
         for cue in calls:
             result = select(calls, cue)
             if isinstance(result, Pair):
                 pairs.append(result)
-            else:
+            if options.closed and result not in ("busy", "invalid"):
+                hit = next((o for o in calls if o.role != cue.role
+                            and o.start <= cue.end and o.end >= cue.start), None)
+                if hit:
+                    overlaps[cue.line] = hit
+                    result = "busy"
+            if isinstance(result, str):
                 skipped[result] += 1
-                if details:
+                if options.details:
                     show("skip", cue.line, result)
+    if options.closed:
+        pairs = compare_overlap(pairs, overlaps, options.details)
     print("exclusions", sorted(skipped.items()))
     show("pairs/REC/replies/roles_in_REC/ties/unfinished", len(pairs),
          len({p.cue.rec for p in pairs}), len({p.reply.line for p in pairs}),
          len({(p.reply.rec, p.reply.role) for p in pairs}), sum(p.tied for p in pairs),
          sum(p.history.end > p.reply.start for p in pairs))
-    folds = [np.array([p.cue.rec.startswith(tag) for p in pairs]) for tag in TAGS]
-    y = np.array([p.reply.tempo for p in pairs])
-    base = np.array([p.baseline for p in pairs])
-    full = np.column_stack((base, [p.cue.tempo for p in pairs]))
+    folds, y, base, full = design(pairs)
     before, after = predict(base, y, folds), predict(full, y, folds)
     loss, updated = (before - y)**2, (after - y)**2
     saved = loss - updated
@@ -266,17 +307,17 @@ def main(path, details, extra):
     for tag, mask, expected in zip(TAGS, folds, original):
         b, a = loss[mask].mean(), updated[mask].mean()
         show("date", tag, mask.sum(), b, a, b - a)
-        if (mask.sum(), round(b, 5), round(a, 5)) != expected:
+        if not options.closed and (mask.sum(), round(b, 5), round(a, 5)) != expected:
             raise ValueError(f"Check #269 selection and errors: {tag}")
     show("equal", means(loss, folds).mean(), means(updated, folds).mean(), actual.mean(), slope)
-    if round(slope, 4) != .1171 or round(actual.mean(), 5) != .00749:
+    if not options.closed and (round(slope, 4) != .1171 or round(actual.mean(), 5) != .00749):
         raise ValueError("Check #269 pooled slope or gain")
-    if details:
+    if options.details:
         for i, p in enumerate(pairs):
             show("case", p.cue.line, p.reply.line, p.history.line, int(p.tied),
                  int(p.history.end > p.reply.start), *full[i], y[i], before[i], after[i], saved[i])
     for scheme in ("date", "recording", "role", "rotate"):
-        controls(pairs, folds, base, y, loss, actual, scheme, details, extra)
+        controls(pairs, folds, base, y, loss, actual, scheme, options)
     bounds(pairs, folds, saved)
 
 
@@ -285,5 +326,5 @@ if __name__ == "__main__":
     parser.add_argument("s01", type=Path)
     parser.add_argument("--details", action="store_true")
     parser.add_argument("--precision", action="store_true", help="Add the separate 50,000-draw checks")
-    args = parser.parse_args()
-    main(args.s01, args.details, args.precision)
+    parser.add_argument("--closed", action="store_true", help="Exclude all other-role overlap, including endpoints")
+    main(parser.parse_args())
