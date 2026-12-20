@@ -737,6 +737,55 @@ files for 14_114b, 14_119b, 15_061b, 15_078a, 15_085a, 15_090a and
 and [S58B](../SOURCES.md#s58b-spectral-labels) tables as follows.
 All inputs are SHA-256 checked. Tested on Python 3.14.8.
 
+## Sustained order
+
+[T02 · lead runs](lead-runs/README.md) tests the next two pairs after
+a switch, revisits the earlier entry forecast and audits source assignments
+on two receivers and in audio. [Verdict and limitations](../theories/failed/sustained-lead.md).
+
+## Same or different caller
+
+[T-158](../theories/current/partner-switch.md) · [Plan](partner-switch-plan.md) ·
+[Post hoc checks](partner-switch-check.md) · [Code](partner_switch.py).
+Python 3.11+ standard library, tested with 3.14.7. Use an external
+`D` as in [Start with one file](#start-with-one-file). Only the two
+CSV files below are needed for development. For transfer also download
+the original [S05](../SOURCES.md#s05-birth-encounter) Haifa CSV as
+`$D/S05/Haifa_annotations.csv`. No manual labeling. The script checks
+the [S19A](../SOURCES.md#s19a-retagged-deployment),
+[S58B](../SOURCES.md#s58b-spectral-labels) and S05 hashes.
+
+```sh
+mkdir -p "$D/S05"
+f=dswp-2014-2016-retagged-maor-2025.csv
+curl -fLsS "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f" -o "$D/$f"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/coda-vowel-phonology/be751b8761c87813754dba10ad7068a9e71367c0/codamd.csv -o "$D/codamd.csv"
+python3 -I experiments/partner_switch.py "$D"
+python3 -I experiments/partner_switch.py "$D" --transfer --details > "$D/partners.txt"
+```
+
+Expect no direct tag contrasts. Mean same vs other absolute errors
+in ms are 35.283758 vs 40.355607 on 24 development comparisons.
+The additional 2016 tag gives zero and the birth recording gives
+57.446976 vs 55.022042 on 528. The last-answer exclusion leaves
+13 and 498. Of 76 pairs passing the strict clock check, just
+`sw078c001_780` rows 1478 and 1480 have two different local numbers.
+
+- `credit` reports cross-tag links. `label_audit` gives pair counts
+  per date, with absent keys zero. `split` lists each role conflict
+  and a close-pair flag. `clock` gives shift (s), receiving REC, two
+  receiving and two focal rows, split flag, other link count and
+  absolute residuals (ms). All rows include the header as row 1.
+- `flow` reports exclusions before matching. In `selection`, prior,
+  neither, only_same, only_other, unassigned and scored are mutually
+  exclusive. Pulse and reuse checks describe scored cases.
+- Each `case` gives test, date, REC, current A and B rows, last B,
+  same A and B, other A and B, target, four predictions then four
+  absolute errors (same, other, closest, repeat B) in ms. A miss
+  versus the other role has first error greater than second. Last
+  four flags indicate no recency advantage, 20 ms match, 500 ms
+  margin and pulse check (unavailable at birth). No model fitting.
+
 ## Paired opening test
 
 [Plan](paired-opening-plan.md) · [analysis](paired_opening.py) · [results](../theories/current/paired-opening.md).
@@ -783,48 +832,65 @@ in seconds, baseline and updated quick probabilities, and Brier
 saving. Audio rows give recording, row pair, minimum within-series
 and maximum between-series correlations. Remote sheets have no header.
 
-## Same or different caller
+## Buzz peaks and pitch
 
-[T-158](../theories/current/partner-switch.md) · [Plan](partner-switch-plan.md) ·
-[Post hoc checks](partner-switch-check.md) · [Code](partner_switch.py).
-Python 3.11+ standard library, tested with 3.14.7. Use an external
-`D` as in [Start with one file](#start-with-one-file). Only the two
-CSV files below are needed for development. For transfer also download
-the original [S05](../SOURCES.md#s05-birth-encounter) Haifa CSV as
-`$D/S05/Haifa_annotations.csv`. No manual labeling. The script checks
-the [S19A](../SOURCES.md#s19a-retagged-deployment),
-[S58B](../SOURCES.md#s58b-spectral-labels) and S05 hashes.
+[T-119](../theories/failed/buzz-peaks.md) · [Plan and correction](buzz-peaks-plan.md)
+· [Clock check](buzz_clock_check.py) · [Forecast](buzz_peaks.py).
+Use [S101B](../SOURCES.md#s101b-buzz-tables) Data Sheet 1 for the model.
+Only the clock check needs [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+and the packages beyond NumPy. Both scripts check input hashes.
+Tested on macOS with Python 3.14.7. Run from the repository root.
 
 ```sh
-mkdir -p "$D/S05"
-f=dswp-2014-2016-retagged-maor-2025.csv
-curl -fLsS "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f" -o "$D/$f"
-curl -fLsS https://raw.githubusercontent.com/Project-CETI/coda-vowel-phonology/be751b8761c87813754dba10ad7068a9e71367c0/codamd.csv -o "$D/codamd.csv"
-python3 -I experiments/partner_switch.py "$D"
-python3 -I experiments/partner_switch.py "$D" --transfer --details > "$D/partners.txt"
+D="$(mktemp -d)"
+curl -fsSL --retry 2 'https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1' -o "$D/buzz.zip"
+curl -fsSL --retry 2 'https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd' -o "$D/Manuscript_mtab_etab.Rd"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 rdata==1.1.0 pandas==3.1.2 xarray==2026.12.0
+"$P" -I experiments/buzz_clock_check.py "$D/buzz.zip" "$D/Manuscript_mtab_etab.Rd"
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --details
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --test --details
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --compare-clocks --details
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --test --details --attachment
 ```
 
-Expect no direct tag contrasts. Mean same vs other absolute errors
-in ms are 35.283758 vs 40.355607 on 24 development comparisons.
-The additional 2016 tag gives zero and the birth recording gives
-57.446976 vs 55.022042 on 528. The last-answer exclusion leaves
-13 and 498. Of 76 pairs passing the strict clock check, just
-`sw078c001_780` rows 1478 and 1480 have two different local numbers.
+The clock check recovers one origin per tag by subtracting elapsed
+seconds from UTC in every minute row. Compare its `offset_s` with
+`CORRECTION` in the scorer. Expect −7200, −7200, −7200, −282, 0, 0, +5
+in printed tag order. Each of the last two columns sums the smaller
+of the two counts of starts per minute, divided by the number of
+covered buzz starts for that clock. Count only bins with known
+`nBUZZ`, including their left edge and excluding their right edge.
+For 186b expect 278/278 with the correction and 264/278 without it.
 
-- `credit` reports cross-tag links. `label_audit` gives pair counts
-  per date, with absent keys zero. `split` lists each role conflict
-  and a close-pair flag. `clock` gives shift (s), receiving REC, two
-  receiving and two focal rows, split flag, other link count and
-  absolute residuals (ms). All rows include the header as row 1.
-- `flow` reports exclusions before matching. In `selection`, prior,
-  neither, only_same, only_other, unassigned and scored are mutually
-  exclusive. Pulse and reuse checks describe scored cases.
-- Each `case` gives test, date, REC, current A and B rows, last B,
-  same A and B, other A and B, target, four predictions then four
-  absolute errors (same, other, closest, repeat B) in ms. A miss
-  versus the other role has first error greater than second. Last
-  four flags indicate no recency advantage, 20 ms match, 500 ms
-  margin and pulse check (unavailable at birth). No model fitting.
+The first forecast command uses only 2005 (294 cases, peak slope
+−.00179401). The second includes the two previously scored 2017
+dates. Expect 202 test cases, context .01638285, peaks .01635811,
+101 closer and 101 worse, rotation tail .316. The hindsight bounds
+are 2.273664% and 0.000469%. The post hoc adjacency check has
+37 cases, 23 closer and rotation tail .400.
+
+Each `case` line gives clock shift in seconds (0 for primary), table
+IDs for B, previous B and A, seconds since A ended, observed square
+root of pitch variance, four forecasts and the last two squared errors.
+`skip` gives the first failed check for a B row. Hours past 23 continue
+from deployment midnight. For `case 0 sw17_182b_84` expect previous B
+`sw17_182b_83`, A `sw17_182a_78`, 89.5 s and .07189672 vs .07190250.
+
+`--compare-clocks` runs both selections. Each `donor` row gives the
+shift, B, status, old and new A, and both ages on corrected clocks.
+At shift zero expect 150 unchanged, 39 changed, 20 lost and 13 added
+on test dates. The last command reproduces the [superseded run](https://github.com/ildarshidullin-png/whales2human/blob/8887e3012578096a57d7defc939191bed4618267/theories/failed/buzz-peaks.md)
+(209 test cases, .01693465 vs .01694876, rotation tail .954).
+Omit `--details` for summaries.
+
+A separate Codex reconstruction used integer microseconds, SQL joins
+and augmented least squares. All 496 corrected primary triples matched.
+Outcomes and four forecasts agreed within 10⁻¹² at printed precision.
+The attachment replay matched the original detailed output byte for
+byte. These checks use the same recordings. The commands above run
+the published analysis.
 
 ## Contributions
 
