@@ -16,6 +16,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @DenisSergeevitch · launch | [F01](theories/failed/rapid-invitation.md) | [S08](#s08-hawaiian-array), [S09](#s09-whalesonic), [S10](#s10-crow-study) · Field audio and methodological inspiration |
 | 2026-12-20 | @DenisSergeevitch · launch | [Current theories](theories/current/) and [README](README.md) | S01–S10 as linked above, [S11](#s11-cover) for artwork |
 | 2026-12-20 | @DenisSergeevitch · direct maintainer update | [Agent instructions and cover](LOG.md#contributions) | [S11](#s11-cover) · Restored the illustration for high-density displays. [S12](#s12-autoresearch) · Adapted the research loop for agents. No new whale data. |
+| 2026-12-20 | @nickspopov · [#21](https://github.com/DenisSergeevitch/whales2human/pull/21) | [T-21](theories/failed/role-one.md) | Reused [S01](#s01-dominica-dialogues) paper and dialogue CSV: match all intervals across tags, compare start offsets and local labels on seven development dates. Checked W02, W03 and [T-15](https://github.com/DenisSergeevitch/whales2human/pull/15) line references. [S12](#s12-autoresearch) workflow. No new dataset. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 

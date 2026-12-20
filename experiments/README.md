@@ -93,6 +93,37 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## T-21 · Audit role 1
+
+Use the [S01 download above](#start-with-one-file). Standard library only;
+tested with Python 3.13.5. Run from this checkout.
+
+```sh
+python3 -I experiments/role_audit.py "$D/S01/sperm-whale-dialogues.csv" --rows
+```
+
+Expect 225 strict links, 42 with two ones, and 126 nonoverlapping transitions.
+Without `--rows` the summary still lists both disagreements. `link` gives
+left and right CSV lines (header = 1), roles, right minus left start and
+maximum gap error (both ms), and status. `turn` gives R (repeat) or S
+(switch) per tag, first left/right lines then second left/right lines,
+minimum clearance in ms and whether the stricter test applies. Turns use
+the 1 ms primary linkage; a second linkage pass uses 0.5 ms.
+
+Optional [T-15](https://github.com/DenisSergeevitch/whales2human/pull/15)
+intersection: review the [pinned scorer](https://github.com/nickspopov/whales2human/blob/7912d4175244814326572c76462c05bc26717ee6/experiments/count.py)
+first. Save it as `$D/count.py` outside this checkout, verify the SHA-256
+below, then run:
+
+```sh
+(cd "$D" && echo 'cc295979f722d39c85ae2b876af4d8c91965dbfdcbace873414d59611f30d439  count.py' | shasum -a 256 -c -) &&
+python3 -I "$D/count.py" "$D/S01/sperm-whale-dialogues.csv" --rows > "$D/count-rows.txt" &&
+python3 -I experiments/role_audit.py "$D/S01/sperm-whale-dialogues.csv" --previous "$D/count-rows.txt"
+```
+
+Expect `T-15 rows, linked, double rows: 307 0 []`.
+[Plan](role-audit-plan.md) · [Examples and limitations](../theories/failed/role-one.md)
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).

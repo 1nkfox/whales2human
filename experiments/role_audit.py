@@ -41,6 +41,7 @@ def load(path):
         raise ValueError("Need original S01 dialogue file")
     eligible = {tag: [] for tag in DATES}
     clicks = defaultdict(list)
+    timeline = defaultdict(list)
     with path.open(newline="") as f:
         for i, r in enumerate(csv.DictReader(f), 2):
             tag = r["REC"][:6]
@@ -48,6 +49,7 @@ def load(path):
                 continue
             gaps = tuple(ns(r[f"ICI{k}"]) for k in range(1, int(r["nClicks"])))
             t = ns(r["TsTo"])
+            timeline[tag].append((t, i, r["REC"]))
             clicks[tag].extend((v, i) for v in accumulate(gaps, initial=t))
             if len(gaps) >= 4 and min(gaps) > 0:
                 eligible[tag].append(Mark(i, tag, t, int(r["Whale"]), gaps))
@@ -60,9 +62,16 @@ def load(path):
                 if items[j][1] != row:
                     conflict.update((row, items[j][1]))
                 j += 1
-    print("clicks, eligible marks, marks with competition:",
+    print("marks, clicks, eligible marks, marks with competition:", sum(map(len, timeline.values())),
           sum(map(len, clicks.values())), sum(map(len, eligible.values())), len(conflict))
-    return eligible, conflict
+    adjacent = set()
+    for items in timeline.values():
+        items.sort()
+        counts = Counter(t for t, _, _ in items)
+        for (t, i, rec), (u, j, other) in zip(items, items[1:]):
+            if rec == other and counts[t] == counts[u] == 1 and u-t <= 8000*MS:
+                adjacent.add((i, j))
+    return eligible, conflict, adjacent
 
 
 def distance(a, b):
@@ -119,8 +128,13 @@ def audit(tags, conflict, tolerance, rows):
         center = anchor(pairs)
         print(left, right, "raw, unique, center(ms)", n, len(pairs),
               None if center is None else center/MS)
+        accepted = window(pairs, center) if center is not None else []
+        if rows:
+            for a, b in pairs:
+                if (a, b) not in accepted:
+                    print("unanchored", a.row, b.row)
         if center is not None:
-            kept.extend(window(pairs, center))
+            kept.extend(accepted)
             for s in range(-10, 11):
                 if s:
                     shifted[s].extend(window(pairs, center+s*1000*MS))
@@ -164,7 +178,7 @@ def targets(previous):
     if previous:
         lines = [s.split() for s in previous.read_text().splitlines()]
         results = [r for r in lines if len(r) == 10 and r[0].isdigit()]
-        if len(results) != 114:
+        if len(results) != 114 or len({r[2] for r in results}) != 114:
             raise ValueError("Expected --rows output from T-15")
         yield "T-15", {int(i) for r in results for i in r[:3]}
 
@@ -176,12 +190,38 @@ def report(strict, previous):
         variable = [(a, b) for a, b in both if distance(a, b) >= MS//10]
         print(date, "strict, double, runs, variable runs:", len(day), len(both),
               len(triples(both)), len(triples(variable)))
-        if triples(both):
-            print("first run:", triples(both)[0])
+        if example := next(runs(both), None):
+            print("first run:", example)
     linked = {m.row for pair in strict for m in pair}
     double = {m.row for a, b in strict if a.role == b.role == 1 for m in (a, b)}
     for name, ids in targets(previous):
         print(name, "rows, linked, double rows:", len(ids), len(ids & linked), sorted(ids & double))
+
+
+def switches(strict, adjacent, rows):
+    tables = defaultdict(Counter)
+    shared = used = 0
+    for first in strict:
+        for second in strict:
+            if not all((a.row, b.row) in adjacent for a, b in zip(first, second)):
+                continue
+            shared += 1
+            margin = min(b.time-a.time-sum(a.gaps) for a, b in zip(first, second))
+            if margin <= 0:
+                continue
+            used += 1
+            code = "".join("S" if a.role != b.role else "R" for a, b in zip(first, second))
+            robust = margin >= 100*MS and all(MS//10 <= distance(*p) <= MS//2
+                                              for p in (first, second))
+            day = DATES[first[0].tag]
+            tables[day, "all"][code] += 1
+            if robust:
+                tables[day, "robust"][code] += 1
+            if rows or code in ("SR", "RS"):
+                print("turn", code, *(m.row for m in first+second), margin/MS, robust)
+    print("common adjacent within constraints, nonoverlapping:", shared, used)
+    for key in sorted(tables):
+        print(*key, dict(tables[key]))
 
 
 if __name__ == "__main__":
@@ -190,6 +230,9 @@ if __name__ == "__main__":
     parser.add_argument("--rows", action="store_true")
     parser.add_argument("--previous", type=Path, help="optional T-15 --rows output")
     args = parser.parse_args()
-    tags, conflict = load(args.csv)
+    tags, conflict, adjacent = load(args.csv)
     for tolerance in (MS, MS//2):
-        report(audit(tags, conflict, tolerance, args.rows), args.previous)
+        strict = audit(tags, conflict, tolerance, args.rows)
+        report(strict, args.previous)
+        if tolerance == MS:
+            switches(strict, adjacent, args.rows)

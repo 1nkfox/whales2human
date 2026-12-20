@@ -59,4 +59,3 @@ those excerpts, conditional on correct links. Report a stricter check with
 both gap-vector errors <=0.5 ms, both >=0.1 ms, and a margin of >=100 ms
 between trains. If none qualify, leave this stricter test inconclusive.
 No mismatches does not establish identity. Do not select a new cutoff.
-
