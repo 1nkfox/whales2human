@@ -11,6 +11,7 @@
 - **Outcome.** B starts another coda in the next 10 s.
 - **Opportunities.** A's coda must be the next annotated start after B's. It must start after B has finished and within 8 s.
 - **Abstentions.** Overlapping pairs are excluded. We abstain when B had already called again before A finished. We also abstain when the recording has no annotated start 10 s or more later, because missing annotation is not silence.
+- **Expected direction.** Matching raises B's continuation. The plan took this direction from the description of matching in exchanges by [Schulz et al. 2008](../../SOURCES.md#s131s-coda-matching-study); it is our hypothesis, not their claim.
 - **Rival.** Matching is common in dense bouts in which B would keep calling anyway.
   - The baseline is a ridge logistic model trained on other dates. It uses B's silence since its last coda and the number of codas from B, A and third roles in the past minute.
   - A placebo replaces the cue with A matching an *older* B coda that ended at least 60 s earlier.
