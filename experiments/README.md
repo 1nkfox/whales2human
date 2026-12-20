@@ -2823,3 +2823,45 @@ two different marks, 4 at 2731.2 s and 35 comparison turns at 16251.76 s.
   first-seen titles. Inspect the descriptions and original inventories
   for both tags, timing and coverage as in the source screen. That
   judgement is manual. The live catalog and PR list can change.
+
+### Slowing as the forecast time
+
+[T-300 results](../theories/failed/buzz-braking.md)
+· [Decisions](buzz-braking-plan.md)
+· [Source checks](../SOURCES.md#s300b-slowing-and-buzz-timing).
+From the root reuse the two PDFs in `G`, the files in `D` and
+Python 3.13 environment `P` from [the reversal replay](#reversals-during-vertical-travel).
+No manual event selection or new data download. Keep logs outside the repo.
+
+```sh
+"$P" -m experiments.buzz_braking "$G" "$D" > "$G/braking.log"
+grep -E '^(setting|score [^ ]+ 0 |shift comparison|equal date|rank |May rank|stable |clock (literal|short|long))' "$G/braking.log"
+awk '/^setting 300/{exit} /^alarm / && ($5!="-" || $6==1)' "$G/braking.log"
+```
+
+Expect 101 retained alarms, 97 scored and 22 marked in the first
+setting. Mean gain .008837, then .005151 and .001211. The May
+rank counts are 6/3/0 and 6/1/2 (wins/ties/losses).
+
+- `setting` gives spacing in seconds and whether the earlier
+  minute is required. `screen` counts stages before sound labels.
+  `alarm` gives record, recipient, seconds (Gulf from local midnight
+  or calf file), source panel(s) or adult mark, turn, base risk,
+  depth, last minute change in metres, final fraction, median
+  pitch in radians and seconds to first extreme from the last
+  sampled tick. Missing Gulf pitch is expected. Two sources exclude
+  a test alarm from scoring. Donor selection is blind to marks.
+- `score` gives cue shift in seconds and exclusions. For all, marked
+  and blank groups the four numbers are count, turns, base loss
+  and updated loss. Negative shifts move marks earlier. Circular
+  shifts wrap from the end to the start of the observed chart.
+  `stable` counts identical single-source labels and turns through
+  all integer shifts within the given radius without wraparound.
+  `margin` lists proxy time and distances from the cue edges.
+- `tied risk` gives record, recipient, marked then blank times,
+  outcome on the marked side and common base risk. `rank` reports
+  both winning counts and a bound on disjoint pairs. `extreme`
+  shows previous and subsequent peak times, their heights relative
+  to the alarm in the original travel direction, difference and
+  last 3 s travel. The [report](../theories/failed/buzz-braking.md)
+  explains the alternative scores and the timing caveats.

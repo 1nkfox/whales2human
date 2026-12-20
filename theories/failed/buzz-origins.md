@@ -4,7 +4,9 @@
 All 11 improvements left in May after removing the examples behind
 the hypothesis came from one turn. Changing when each minute starts
 can put **two different adult buzzes** before that very same peak.
-Neither was traced from one whale to the other.
+Neither was traced from one whale to the other. The [follow-up](buzz-braking.md)
+uses slowing to set the decision time and checks whether the whale
+had already reached that peak.
 
 [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300)
 · @lazarevtill with OpenAI Codex · 20 December 2026 UTC

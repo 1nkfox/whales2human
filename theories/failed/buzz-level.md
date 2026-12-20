@@ -12,7 +12,8 @@ below found five informative comparisons. Prior slowing made the same
 choices as the buzz in all five. [Matching on earlier slowing](#does-the-buzz-add-anything-beyond-prior-slowing)
 left one informative comparison in 18 pairs. [Moving the minute boundary](buzz-origins.md)
 assigned two different adult buzzes to the same calf turn. Neither
-arrival was verified.
+arrival was verified. Triggering on [the whale’s own slowing](buzz-braking.md)
+exposed two May comparisons that a buzz update made worse.
 
 [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300)
 · @lazarevtill with OpenAI Codex · [plan and decisions](../../experiments/buzz-level-plan.md)

@@ -163,3 +163,34 @@ For May also measure every turn vs non-turn rank at the original
 and check how any upward boost could change the ordering. These
 are bounds on this finite sample, not population claims or a
 new probability model. Independently recount the ranks.
+
+## Decision and independent replay
+
+[Calibration plan](https://github.com/lazarevtill/whales2human/commit/149a7e12e7c279330d424be8f38c3a0956208ea7)
+· [Timing plan](https://github.com/lazarevtill/whales2human/commit/28efb0e4a7811f0d58e436dd523931893f1127b0)
+· [Ranking plan](https://github.com/lazarevtill/whales2human/commit/541a21f7e8f0c2758c2bf171f002a1b692123c79)
+· [Report](../theories/failed/buzz-braking.md).
+Keep the proxy result inconclusive. The probability gain of .008837
+missed .01 and depended on May. Every positive odds boost breaks two
+May ties against a turn with no offsetting ranking gain. Do not choose
+a new weight or call it a test on verified arrivals.
+
+Codex independently reconstructed the input series from PDF operators,
+the [other Gulf detector and depth reader](buzz_turn_check.py) and
+the original pressure files. Build vectors at absolute seconds,
+check signed displacements and quarter-minute inequalities before
+sampling the history and outcome intervals. Apply the refractory
+period sequentially. Sort the city-block distance matrix from an
+independently ordered table to find the reference outcomes. Test
+membership by reducing the elapsed time since a mark modulo the
+record length. All 101, 57 and 181 alarms, nominal cue labels, turns,
+base forecasts to six decimal places and nine shift tail counts
+agreed. The later extensions left those log lines unchanged.
+
+Recomputed the three primary scores and all 15 May assignments
+with rational probabilities. Counted every turn versus non-turn
+pair, checking the ordering by odds. Enumerated subsets of all
+tied-risk edges to check the sparse matching bounds and read the
+May extrema again by integer 25/2 indexing. No discrepancies.
+The independent arithmetic used the same observations. A clean
+export in the pinned environment reproduced the final log byte for byte.
