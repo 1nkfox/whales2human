@@ -150,8 +150,10 @@ def units(calls, gap_min=0.0):
                 mirror = nxt["vowel"] if nxt and usable(nxt) else None
                 decoys = [c["vowel"] for c in A if usable(c)
                           and DECOY[0] <= abs(c["t0"] - a["t0"]) <= DECOY[1]]
+                # post hoc (T-168 review): A codas already under way at b's onset
+                busy = [c for c in A if a["t1"] < c["t0"] < b["t0"]]
                 out.append(dict(date=x[:5], dir=d, p=p, a=a, b=b,
-                                mirror=mirror, decoys=decoys))
+                                mirror=mirror, decoys=decoys, busy=busy))
     return out, excluded, candidates, clocks
 
 
@@ -346,6 +348,19 @@ def main():
     for lab, s in (("same coda type", same_t), ("different coda type", diff_t)):
         o, c = mh(s, lambda u: u["a"]["vowel"])
         print(f"{lab}: n {len(s)} MH OR {orf(o)} CI {fmt(c)}")
+    # post hoc sensitivity, not in the frozen plan: a later A coda started
+    # after a ended but before b began, so a was not A's only (or latest) cue.
+    busy = [u for u in rows if u["busy"]]
+    print(f"post hoc: A coda already under way at b's onset in {len(busy)} units")
+    for u in busy:
+        c = u["busy"][0]
+        print(f"  {u['dir']} a_row {u['a']['row']} ({u['a']['vowel']}) b_row {u['b']['row']} ({u['b']['vowel']}):"
+              f" A row {c['row']} ({c['vowel'] or '-'}) began {u['b']['t0'] - c['t0']:.3f} s before b")
+    clean = [u for u in rows if not u["busy"]]
+    cdis = [u for u in clean if u["a"]["vowel"] != u["p"]["vowel"]]
+    print(f"post hoc without them: {len(clean)} units; own repeat "
+          f"{sum(u['b']['vowel'] == u['p']['vowel'] for u in clean)}/{len(clean)}; took A's "
+          f"{sum(u['b']['vowel'] == u['a']['vowel'] for u in cdis)}/{len(cdis)} in {len(exchanges(cdis))} exchanges")
     if a.details:
         print("\nexchange t_s dir p_row a_row b_row p a b mirror lag_s a_type b_type")
         for k, e in enumerate(exchanges(rows), 1):

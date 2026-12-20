@@ -81,7 +81,23 @@ S19A row numbers include the header.
   did not take *a* after any of SAM's eight *a* codas.
 
 The fifteenth unit (caller row 2704, a separate exchange) is a single
-*i* from TBB followed by an *a* from SAM.
+*i* from SAM (sw091b, coda 7642) followed by TBB's *a* (row 2615, coda 7555).
+TBB's previous coda (row 2612) was also *a*, so here TBB kept its own vowel
+after SAM's *i*. An earlier version of this page reversed the two whales
+(“a single *i* from TBB followed by an *a* from SAM”). Rechecked against the
+row list, the split inside the 22-unit exchange stands: six SAM replies to
+TBB's *i* (caller rows 2687–2697) and eight TBB replies to SAM's *a* (caller
+rows 2753–2768), 6 + 8 + 1 = 15.
+
+**This fifteenth unit is ambiguous.** SAM's next coda, row 2705 (*a*), began at
+5881.655 s on the sw091b clock, about 0.21 s before TBB's 2615 began (about
+5881.869 s on that clock). SAM was therefore already calling, with an *a*, when
+TBB started. The frozen rule takes the last *completed* A coda as the cue, but
+that need not be the only cue. A post hoc check (not in the plan) flags every
+unit in which an A coda began between a's end and b's onset. It flags only this
+unit. Without it: 26 units, own vowel 26/26, A's vowel 0/14, and those 14 come
+from a single exchange. Under `--gap 1` the same unit is flagged (13 units, 0/7);
+under `--auto` none is (23 units, 0/9).
 
 | Score | Forward | Mirror | Decoy |
 | --- | ---: | ---: | ---: |
@@ -113,7 +129,9 @@ The coda-type rival cannot be separated.
 - 0/15 cannot be read as a rate. The 15 units come from two exchanges.
   Treating each exchange as one trial, 0/2 gives an exact 95% upper
   bound of .78 on the share of exchanges in which B follows A, so a
-  matching effect is **not** excluded.
+  matching effect is **not** excluded. One of the two exchanges is the
+  ambiguous single unit above. Counting only the unambiguous one, 0/1 gives
+  a one-sided bound of .95.
 - Coverage: annotation and labels are partial. All 59 of sw119a's wearer
   codas lack a manual label (37 are also disputed double credits). A candidate without a labelled outcome is
   unknown. It was never counted as non-matching.
@@ -130,6 +148,9 @@ The coda-type rival cannot be separated.
   no number changed.
 - The summary of 1 s gaps and exchanges was added to the output after the first run.
   It is descriptive only.
+- After maintainer review, a post hoc check was added: units in which A began
+  another coda after a ended and before b began. It is reported beside the
+  frozen result and does not replace it. No frozen number changed.
 
 ## Next decisive test
 

@@ -811,7 +811,11 @@ vowel repeats B's own previous vowel in 27/27 units, takes A's vowel
 in 0/15 disagreements (two exchanges), and the MH odds ratio is undefined.
 Forward, mirror and decoy agreement are 12/27, 9/22 and .071.
 LODO mean saving is −.000432. `--auto` gives 23 units and 0/9.
-`--gap 1` gives 14 units and 0/8. `--details` lists the S19A rows
+`--gap 1` gives 14 units and 0/8. A post hoc line (added after review, not in
+the plan) flags units where A began another coda before b began: one unit
+(sw091b>sw091a, a row 2704, b row 2615, A row 2705 began 0.214 s before b).
+Without it: 26 units, 26/26 and 0/14 in one exchange (`--gap 1`: 13 and 0/7;
+`--auto`: none flagged). `--details` lists the S19A rows
 (counting the header) of p, a and b, the three vowels, the mirror vowel,
 the lag and both coda types.
 
