@@ -1504,3 +1504,35 @@ rows with prior, other and target CSV line numbers, indicators, forecast
 probabilities, losses and the clarity check. Equal-date loss is 0.167958
 at baseline, 0.168675 with the flag and 0.175879 after rotation.
 No manual labeling is needed.
+
+## S01/S06 audit and NTP rangefinder
+
+[T-295](../theories/current/ntp-rangefinder-controls.md) (plan:
+[ntp-rangefinder-boyle-plan.md](ntp-rangefinder-boyle-plan.md)) uses the
+unmodified [S01 dialogue CSV](../SOURCES.md#s01-dominica-dialogues),
+all 27 [S06 v2](../SOURCES.md#s06-depth-and-posture) `.mat` files, and the
+[S295D DSWP IPI workbook](../SOURCES.md#s295d-dominica-dswp-ipi-workbook)
+(`Shane_Annotations.xlsx`) stored outside the checkout. Run from the
+repository root with Python 3.11+, `numpy`, and `scipy` (no Excel package
+required; the workbook is parsed via stdlib `zipfile` and `xml.etree`).
+
+```sh
+python3 -I experiments/ntp_rangefinder_controls.py \
+  --shane "$D/Shane_Annotations.xlsx" \
+  --s01 "$D/S01/sperm-whale-dialogues.csv" \
+  --s06 "$D/S06" \
+  --null-reps 500
+```
+
+The script verifies the SHA-256 digests of `Shane_Annotations.xlsx` and
+`sperm-whale-dialogues.csv` before reading. Expect `52/52` `sw133a` matches
+with constant `+7,446.3355 s` offset (`45/52` past final dive `23,709.3 s`),
+two `12.5 Hz` S06 files (`sw16_133bprh13.mat`, `sw16_134aprh13.mat`),
+cross-tag finite IPI drift `r = +0.00298` (`p = 0.9542`, `n = 375`), `26`
+four-timestamp NTP beats (median `0.88 m`, `13/26` `d < |dDepth|`, `0/26`
+eligible `>25 m`, post-hoc barometer `r = +0.8044`), and on 1-tag-per-date
+deduplicated runs (`79` runs, `410` beats) Role 1 lead `49.0%`, Boyle/phase
+`R^2 = 4.03%` (`n = 331`), tempo `r = +0.9102` vs `500` selection-preserving
+shift nulls (`med +0.8443`, `p = 0.006`), and `4` mutually two-tag-confirmed
+`mixed_SG` beats. OpenAI Codex (`gpt-6.3-astra`) independently reproduced
+every headline metric directly from the raw files. No manual labeling needed.

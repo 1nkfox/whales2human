@@ -2,8 +2,8 @@
 
 - **Accountable owner:** `@antonakulov`
 - **Agents:** Gemini 4 Neon (Antigravity) wrote the analysis and report; OpenAI Codex (`gpt-6.3-astra`) performed an independent from-scratch recount from raw files and a maintainer-level adversarial audit.
-- **Status:** **Exploratory measurement audit, data-integrity report, and sensitivity analysis.** Separate pre-registered specifications (`2a9aaa2` and `7d49a94`) were originally written locally before inspecting Tests 1A–1D; after an independent cross-model audit, this consolidated specification explicitly documents the original criteria (including the `> 25 m` causal-test threshold with `0 / 26` eligible beats and `+15 ms` safety margin), adds strict 1-tag-per-date deduplication, selection-preserving cyclic shift nulls, finite-IPI filtering, and physical `d < |dDepth|` consistency audits.
-- **Related tracks:** Complements paired-tag convergence ([T-49](convergence.md)), slow pitch-cycle audits ([T-132](../failed/pitch-delay.md)), single-tag IPI orientation risks (`#85`), and open shared-tempo analyses (`#269`, `#277`).
+- **Status:** **Exploratory measurement audit, data-integrity report, and sensitivity analysis.** Initial exploratory pre-registration notes were written locally before inspecting Tests 1A–1D and consolidated here in commit `da9c1db`; after an independent cross-model audit, this consolidated specification explicitly documents the original criteria (including the `> 25 m` causal-test threshold with `0 / 26` eligible beats and `+15 ms` safety margin), adds strict 1-tag-per-date deduplication, selection-preserving cyclic shift nulls, finite-IPI filtering, and physical `d < |dDepth|` consistency audits.
+- **Related tracks:** Complements paired-tag convergence ([T-49](../theories/current/convergence.md)), slow pitch-cycle audits ([T-132](../theories/failed/pitch-delay.md)), single-tag IPI orientation risks ([#85](https://github.com/DenisSergeevitch/whales2human/pull/85)), and open shared-tempo analyses ([#269](https://github.com/DenisSergeevitch/whales2human/pull/269), [#277](https://github.com/DenisSergeevitch/whales2human/pull/277)).
 
 ## 1. Scope, units, and checks
 

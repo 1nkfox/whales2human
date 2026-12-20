@@ -68,6 +68,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #185](https://github.com/DenisSergeevitch/whales2human/pull/185) | [T02](theories/current/bahamas-echo.md) | [S185B](#s185b-bahamas-tracks) · Compare H1 inverted peaks to five surface delays, count reuse and test injected reflections in memory. |
 | 2026-12-20 | @vezmenov · [PR #188](https://github.com/DenisSergeevitch/whales2human/pull/188) | [T02](theories/current/guadeloupe.md) | [S188G](#s188g-guadeloupe-echoes) · Measure competing delayed matches and shared histories in 25 WAV files. Inject two synthetic trains separately. |
 | 2026-12-20 | @vezmenov · [PR #195](https://github.com/DenisSergeevitch/whales2human/pull/195) | [T-195](theories/failed/sparring-level.md) | [S130](#s130-mauritius-sparring) · Reuse four panels from [#137](https://github.com/DenisSergeevitch/whales2human/pull/137) for within-track level changes and a marker overlap check. |
+| 2026-12-20 | @antonakulov, [#295](https://github.com/DenisSergeevitch/whales2human/pull/295) | [T-295](theories/current/ntp-rangefinder-controls.md) | Reuse [S01](#s01-dominica-dialogues) (`sperm-whale-dialogues.csv`) for exact `sw133a` ICI clock-offset audit and [S06](#s06-depth-and-posture) v2 (all 27 `.mat` files, auditing `12.5 Hz` tags and resampling to `10.0 Hz`) for pressure, vertical velocity, and bandpass pitch amplitude. Add [S295D](#s295d-dominica-dswp-ipi-workbook) (`Shane_Annotations.xlsx`) for 14-date timestamps, local roles, and within-click IPIs (349 `Inf` entries excluded). No raw data redistributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -540,6 +541,12 @@ One 40 m recorder, 256 kHz, 9 March 2025 UTC. Use every tenth WAV from
 [T02](theories/current/guadeloupe.md) filters the sound, tests delayed
 copies and adds known synthetic pulses in memory for a separate control.
 No acoustic labels assumed. Publish only methods and measurements.
+
+## S295D Dominica DSWP IPI workbook
+
+**Shane Gero and the Dominica Sperm Whale Project (DSWP)**, distributed in the public Project CETI / DSWP archive linked with [S04](#s04-may-recordings) (Gubnitsky et al., *Scientific Reports* 2025) and overlapping [S01](#s01-dominica-dialogues) and [S19A](#s19a-retagged-deployment). [Shane_Annotations.xlsx](https://drive.google.com/file/d/1inSyh4nKBb7OMDxmoIfLDGprkYoWH37f/view), SHA-256 `88f7651e170b5d067a11f1508b5aa2054669d64722a937ded53b099998f5918d`.
+
+Contains `3,948` valid codas (`3,951` raw rows) across 14 Dominica dates (`2014–2016`), including `13` dates overlapping `S01` and `135` `sw103a` rows (`2016-04-12`, of which `134` match pinned `S19A`), plus `22,023` finite positive within-click IPI values (`349` `Inf` values excluded). Used in [T-295](theories/current/ntp-rangefinder-controls.md) for cross-tag clock matching, `sw133a` `S01` offset auditing, cross-tag IPI drift checks, and chorus timing sensitivity analyses. Separate standalone dataset license terms were not identified in the folder metadata; link only, no raw rows redistributed.
 
 ## Adding credit
 

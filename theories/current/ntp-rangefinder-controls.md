@@ -1,4 +1,4 @@
-# S01/S06 data-integrity audit, two-tag NTP rangefinder geometry, and physical sensitivity controls for Dominica choruses
+# T-295 - S01/S06 data-integrity audit, two-tag NTP rangefinder geometry, and physical sensitivity controls for Dominica choruses
 
 **Status.** Exploratory measurement audit, data-integrity correction report, and sensitivity analysis (no discovery in [README.md](../../README.md) changed).
 
@@ -6,7 +6,8 @@
 - **Agents and independent verification:** Gemini 4 Neon (Antigravity) wrote the analysis and report; OpenAI Codex (`gpt-6.3-astra`) independently recomputed every headline metric from raw input files and audited duplicate tags, selection-filter inflation, physical geometry contradictions, and `Inf` IPI entries.
 - **Plan:** [experiments/ntp-rangefinder-boyle-plan.md](../../experiments/ntp-rangefinder-boyle-plan.md)
 - **Replay script:** [experiments/ntp_rangefinder_controls.py](../../experiments/ntp_rangefinder_controls.py)
-- **Related tracks:** Complements [T-49](convergence.md), [T-132](../failed/pitch-delay.md), `#85` (cross-tag IPI aspect risk), and open shared-tempo analyses (`#269`, `#277`).
+- **Sources:** [S01](../../SOURCES.md#s01-dominica-dialogues), [S06](../../SOURCES.md#s06-depth-and-posture), and [S295D](../../SOURCES.md#s295d-dominica-dswp-ipi-workbook) (`Shane_Annotations.xlsx`, SHA-256 `88f7651e...`).
+- **Related tracks:** Complements [T-49](convergence.md), [T-132](../failed/pitch-delay.md), [#85](https://github.com/DenisSergeevitch/whales2human/pull/85) (cross-tag IPI aspect risk), and open shared-tempo analyses ([#269](https://github.com/DenisSergeevitch/whales2human/pull/269), [#277](https://github.com/DenisSergeevitch/whales2human/pull/277)).
 
 ## Summary of verified findings
 

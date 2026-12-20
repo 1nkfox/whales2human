@@ -69,3 +69,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [PR #188](https://github.com/DenisSergeevitch/whales2human/pull/188). No discovery changed. All 27 [recent pairs](theories/current/guadeloupe.md) off Guadeloupe reused an arrival.
 
 *Reviewed 2026-12-20 in [PR #195](https://github.com/DenisSergeevitch/whales2human/pull/195). No discovery changed. [Following the partner’s recorded level](theories/failed/sparring-level.md) increased error on both primary plots.
+
+*Reviewed 2026-12-20 in [#295](https://github.com/DenisSergeevitch/whales2human/pull/295), author @antonakulov. No discovery changed. The [S01/S06 data-integrity and NTP rangefinder audit](theories/current/ntp-rangefinder-controls.md) documents a +7,446.3355 s S01 clock shift on sw133a (45/52 codas past final dive), two 12.5 Hz S06 tags, a cross-tag within-coda IPI drift null (r = +0.00298, n = 375), and close-formation NTP geometry limits (0/26 eligible above 25 m for the causal test; 13/26 meter-scale d < |dDepth| offsets).*
