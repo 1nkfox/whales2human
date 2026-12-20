@@ -87,7 +87,7 @@ fewer starts after matched IPI: 38% vs 56%, 40% vs 70% and 31% vs 50%.
 | Unknown outcomes all coded as starts (imputation sensitivity, not a bound) | gain −0.0048, MH difference −0.134 |
 | Unknown outcomes all coded as no start (imputation sensitivity, not a bound) | gain −0.0027, MH difference −0.159 |
 | All 32 completions of the five unknown outcomes, computed by both scripts with every model refitted (post hoc) | MH difference −0.1664 to −0.1260; date-mean gain −0.0064 to −0.0005 (negative in every completion). Earlier version, @vezmenov's enumeration from the published counts: MH −0.1670 to −0.1282 |
-| Spent later dates, model trained on development (secondary) | 24 cases on 5 dates; only 2015-04-01 has both voices (1/1 vs 1/1) |
+| Spent later dates, model trained on development (secondary) | 24 cases on 5 dates; only 2015-04-01 has both kinds (1/1 vs 1/1) |
 | Synthetic matched-IPI-lowers-replies data | classified `fails`, never `supported` (self-test) |
 | Exact float band edges (`--strict`, tolerance 0) | 10 labels change; 167 known cases, gain −0.0031, MH difference −0.131, shuffle p = 0.644; only 2 dates keep ≥ 5 of each kind → **evidence gap** |
 
@@ -266,16 +266,18 @@ the summed log-loss and an unpenalized intercept. Its dispositions of all
 2,510 candidate codas match the scorer's exactly. Every gain, Brier score,
 coefficient, imputation sensitivity, completion range and dominant-date value agrees to all nine printed decimals,
 so the remaining difference is below 1e-9. The checker does not repeat the
-shuffle or bootstrap. This is a calculation check on the same data. It is not
+shuffle or bootstrap, nor the post hoc effective-size, voice and run-position
+blocks added after review. It does repeat both review corrections and the
+32-completion range, and its self-test covers both corrections. This is a calculation check on the same data. It is not
 a replication.
 
 ## Revisions after review
 
 Both corrections below are **post hoc**: they were made after the outcomes
 were scored, in response to review of #386. They are not in the frozen plan,
-which is unchanged. Both fix eligibility leaks that the plan's own wording
-(an incomplete history must not be used; an already-calling wearer abstains)
-was meant to prevent.
+which is unchanged. Both close gaps in the plan's own intent: "Checks 1–6
+use only codas that have finished by t0", which needs a known end, and the
+"wearer already calling" abstention.
 
 1. **Incomplete gap vector** (Codex review). S19A row 396 (sw061b, a wearer
    coda) declares 54 clicks but the table stores only 40 gap columns, as
