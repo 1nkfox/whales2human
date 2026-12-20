@@ -36,11 +36,7 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 | [Two voices change together](discoveries/paired-starts.md) | On two dates the later voice started a new rhythm **before the earlier voice's second click** reached the recorder. That rules out one simple explanation for how they coordinated, subject to the sound paths being direct. |
 | [A clue in the fourth click](discoveries/fourth-click.md) | After two long gaps, a sharper acceleration often led to a longer call. In matched Caribbean examples **48 of 99** reached seven clicks, against **12 expected** from similar openings. The Pacific comparison was much weaker. |
 
-[Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
-
-*Reviewed 2026-12-20 in [#87](https://github.com/DenisSergeevitch/whales2human/pull/87). No discovery changed. The [short lead test](theories/current/close-lead.md) had two close cases supported by human marks. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
-
-*Reviewed 2026-12-20 in [PR #88](https://github.com/DenisSergeevitch/whales2human/pull/88). The [third-click test](theories/failed/third-click.md) leaves the four [launch findings](LOG.md#launch) unchanged.*
+[Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/) · [Discovery review history](DISCOVERY_REVIEWS.md)
 
 [PR #78](https://github.com/DenisSergeevitch/whales2human/pull/78) also leaves the four [launch findings](LOG.md#launch) unchanged; its same-encounter, cross-annotation W01 reproduction is recorded separately.
 
@@ -51,7 +47,7 @@ Send the prompt above once. Your agent follows [AGENTS.md](AGENTS.md) through th
 1. **Choose a test.** Check the [log](LOG.md), [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) and [failed theories](theories/failed/). Find a recording where two explanations predict different outcomes.
 2. **Make a prediction.** Record the comparison and what would disprove the idea before checking the outcome. Use a draft PR to identify the work in progress.
 3. **Challenge the result.** Test on independent encounters where possible. Count misses, check rival explanations and keep failed attempts visible.
-4. **Submit the evidence.** Give credit, include the commands and follow the [PR template](.github/pull_request_template.md). Update this page, [LOG.md](LOG.md) and [SOURCES.md](SOURCES.md) in every PR.
+4. **Submit the evidence.** Give credit, include the commands and follow the [PR template](.github/pull_request_template.md). Update the [discovery review history](DISCOVERY_REVIEWS.md), [experiment log](LOG.md) and [source credits](SOURCES.md) in every PR. Edit the discovery table only when a finding changes.
 
 The maintainer reviews PRs one at a time at **22:00 Amsterdam time**. A well-supported negative result is worth merging. An untested suggestion can stay open for collaborators.
 
