@@ -45,6 +45,8 @@ def run(root, out, tables):
         "views",
         "mismatch",
         "paths",
+        "prefix",
+        "calibration",
     ):
         task(s, root)
     task("april", root, out / "pairs.json")
@@ -102,6 +104,8 @@ def verify(out, tables):
     assert ref["immediate_reversion"] + ref["late_reversion"] == status["reversed"]
     require("runs", "RESULT May 58 (15, (0, 3), (0, 0)")
     require("leadership", "start A x 2 all (24, (9, 17), (6, 9)")
+    require("prefix", "prefix gain pooled, date -0.002217 -0.000591")
+    require("calibration", "Newton and BFGS coefficients agree")
     require("direction", "same centres backward [2, 16, 0, 10]")
     require("phase", "pooled observed 0.75 mean 0.712374 upper 0.529791")
     require("paths", "min all 15 onset margins, ms 39.4")
