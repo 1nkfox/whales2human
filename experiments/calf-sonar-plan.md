@@ -111,3 +111,25 @@ apart from wraparound and eligibility. Use the inclusive upper tail
 with the observed series added once. Ten-minute blocks start at tag-on
 and group by onset. If either test calf has sparse coverage the wording
 of the verdict will stay limited to the available cases.
+
+## Development and checks frozen before A and J
+
+At `3bba94d` R gave 11/16, error 23.6619 → 31.5099 m, 1 improvement,
+10 losses. Three stale or absent histories and two lockouts. Holding
+depth gave 19.3196 m. No positive constant could improve mean absolute
+error. Five losses among the six without prior descent. Even with
+this failure we will report the other two dates. Checking path counts
+before opening those results caught two black buzz symbols between
+blue and magenta in panel c. Extend the coda inventory to include
+the final two paths (only affects the decoy calculation for A).
+
+For the sensor check compare date-matched S06 pressure with the full
+black path irrespective of marked clicks. Choose the integer second
+offset minimizing mean absolute error at vertices, then refine within
+one second at 0.1 s spacing. Require ≤2 m error and ≥3 m separation
+from the best integer fit over 30 s away. Use the file's sampling rate,
+the last sample at or before each timestamp and a 60 s velocity.
+Compare on the chart's accepted cases and also reselect with continuous
+pressure. Include ±2 s relative shifts. This full-profile alignment is
+a retrospective check only. It cannot verify an independent acoustic
+clock or make the input prospective. R has no matching S06 day.
