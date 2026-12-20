@@ -14,3 +14,5 @@ python3 -IB experiments/first_beat_audit.py "$D" "$O/evidence" > "$O/evidence/au
 python3 -IB experiments/first_beat_control.py "$D" "$O/evidence" "$M"
 python3 -IB experiments/first_beat_alarm.py "$D" "$O/evidence" > "$O/evidence/alarm.log"
 python3 -IB experiments/first_beat_match.py "$D" "$O/evidence" > "$O/evidence/match.log"
+python3 -IB experiments/first_beat_phase.py "$D" "$O/evidence" > "$O/evidence/phase.log"
+python3 -IB experiments/first_beat_phase_check.py "$D" "$O/evidence" > "$O/evidence/phase-check.log"
