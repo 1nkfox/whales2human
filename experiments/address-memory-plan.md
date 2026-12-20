@@ -32,3 +32,11 @@ involving disputed role 1 rows (equal count >=4, gaps within 2 ms
 across same-date role 1 tags) including histories and candidates.
 Recount separately. Run python3 -I experiments/address_memory.py FILE
 on pinned S01. Next seek independent source identification.
+
+## Post-score timing check
+
+Nearest 115, recent 113, latest 143 and frequency 131 of 197.
+After the primary score, check whether rapid entries drive the
+latest-follower advantage. Without retraining, restrict evaluation
+to targets more than 100 ms after click three. This arbitrary margin
+is a sensitivity check only, not a physiological reaction threshold.
