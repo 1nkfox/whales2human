@@ -93,3 +93,15 @@ over Latest. The predeclared rule already fails. Keep the signs,
 dates, controls and thresholds unchanged for the later check. Print
 the waveform screen as in #108 with the indicator 1 for a shorter
 mean gap than B's last. Its signed gain compares Background to Latest.
+
+## After later checks
+
+Background lost to Latest on each later date. Latest beat Own
+on all three but lost on average to repeating B. Of 116 May
+waveform checks 15 passed. Eight of nine May 20 comparisons
+favored Background, only two of six May 23 comparisons did.
+Because #272 exposed a disputed focal row in this subset, report
+all passes and also exclude any pass whose target, B history or A
+history contains a mark within 2 ms of another row or overlaps
+another focal sequence while credited as focal. Retrospective only.
+Keep all cases in the original comparison.
