@@ -332,12 +332,38 @@ def summarize(results, matches, decoys):
         evaluate("decoy", lambda r: gain(r.scores) if r.row in decoys else None)
 
 
+def synthetic():
+    """Uninterrupted rhythms and a known three-sample delay, no whale input."""
+    k = 119
+    t = np.arange(-k, 45)/10
+    depth = np.zeros_like(t)
+    for hz in (.18, .30):
+        for lag in (0, 3):
+            scores = []
+            for phase in np.deg2rad(np.arange(360)):
+                pitch = 3*np.cos(2*pi*hz*t + phase)
+                fit = cycle(k, pitch, depth)
+                if fit.fraction < .5 or fit.amplitude < 1:
+                    continue
+                broad = cycle(k, pitch, depth, first=0)
+                scores.append([gain(m.scores(pitch, lag)) for m in (fit, broad)])
+            print("synthetic Hz", hz, "lag ms", lag*100, "accepted", len(scores),
+                  "primary/extended gains", *(f"{v:+.9f}" for v in np.mean(scores, axis=0)),
+                  "wins", *np.sum(np.array(scores) > 0, axis=0))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("directory", type=Path)
+    parser.add_argument("directory", nargs="?", type=Path)
+    parser.add_argument("--synthetic", action="store_true", help="Run without source data")
     parser.add_argument("--transfer", action="store_true", help="Only 12 April 2016")
     parser.add_argument("--details", action="store_true")
     args = parser.parse_args()
+    if args.synthetic:
+        synthetic()
+        return
+    if args.directory is None:
+        parser.error("supply the input directory or use --synthetic")
     tags = [t for t in DAYS if (t == "103a") == args.transfer]
     views = [] if args.transfer else [t for other in PARTNERS.values() for t in other]
     series = read_calls(args.directory, tags + views)
@@ -351,6 +377,14 @@ def main():
             matches.update(actual)
             decoys.update(shifted)
     summarize(results, None if args.transfer else matches, decoys)
+    if args.transfer:
+        rec = {c.row: c.rec for c in series["103a"]}
+        for name in sorted({rec[r.row] for r in results}):
+            left = [r for r in results if rec[r.row] != name]
+            for label, rows in (("all", left), ("IPI", [r for r in left if r.distinct])):
+                if rows:
+                    print("omit", name, label, len(rows),
+                          f"{np.mean([gain(r.scores) for r in rows]):+.9f}")
 
 
 if __name__ == "__main__":

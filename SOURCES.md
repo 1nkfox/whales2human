@@ -25,6 +25,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [#58](https://github.com/DenisSergeevitch/whales2human/pull/58) | [T-58](theories/current/spectral-entry.md) | Reuse [S06](#s06-depth-and-posture) from W02 and [S19A](#s19a-retagged-deployment) from [#19](https://github.com/DenisSergeevitch/whales2human/pull/19). Match [S58B](#s58b-spectral-labels) labels and timing types to pressure, pitch and starts on eight dates. |
 | 2026-12-20 | @vezmenov · [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) | [T02](theories/current/paired-opening.md) | Use [S01](#s01-dominica-dialogues) development and [S04](#s04-may-recordings) launch sheets from W03 plus [S19A](#s19a-retagged-deployment) from [#19](https://github.com/DenisSergeevitch/whales2human/pull/19). Predict second clicks. Check anonymous starts in [S05](#s05-birth-encounter) from W01 and [S62R](#s62r-remote-codas), with a waveform check on S62R. |
 | 2026-12-20 | @vezmenov · [#70](https://github.com/DenisSergeevitch/whales2human/pull/70) | [T02](theories/current/bottom-pressure.md) | Reuse [S09](#s09-whalesonic) from F01. Match pulses from ten bottom recordings by two delays. Forecast irregular gaps and check competing waveforms, timing and buoy controls. |
+| 2026-12-20 | @ildarshidullin-png · [#132](https://github.com/DenisSergeevitch/whales2human/pull/132) | [T-132](theories/failed/pitch-delay.md) | Reuse [S19A](#s19a-retagged-deployment) from [T-58](theories/current/spectral-entry.md) and [S06](#s06-depth-and-posture) v2 from [T-37](theories/current/entry-motion.md). Match first arrivals to 10 Hz pitch and depth on eight tags, extrapolate cycles, check nearby controls and audit source labels across tags. Synthetic waves generated here. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -105,6 +106,15 @@ Udit Goenka, [Autoresearch v2.2.2](https://github.com/uditgoenka/autoresearch/tr
 **Maor Assayag, Shane Gero, Orr Paradise and Roee Diamant**. [Exploring statistical relations between coda sequences of Dominica sperm whale pairs](https://doi.org/10.1080/09524622.2026.2684665), *Bioacoustics* (2026). Field recordings by the Dominica Sperm Whale Project. We use the authors’ [retagged table](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv), SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`. Only sw103a, 12 April 2016, using their focal assignment, REC, start times and click intervals. We reconstruct click times and discard pairing and derived history fields. Other tags overlap earlier material. The [repository license](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/LICENSE) is Apache 2.0. No separate dataset license identified. Link only.
 
 T-58 uses focal assignment, local roles, REC, start times and click intervals for 106a, 114b, 119b, 061b, 078a, 085a, 090a and sw103a, plus simultaneous tags only to flag duplicate credits.
+
+[T-132](theories/failed/pitch-delay.md) uses Assayag et al.'s focal
+labels, REC, start times, click counts and intervals, and within-click
+pulse spacing on 106a, 114b, 119b, 061b, 078a, 085a, 090b and 103a.
+Only the assignment audit adds 106b, 119a, 078b, 078c and 090a.
+The repository README mentions MIT while LICENSE gives Apache 2.0.
+No source table redistributed. The same [S06](#s06-depth-and-posture)
+sensor files and checksums as T-37 supply 10 Hz pitch and pressure.
+We derived timing scores and controls. No raw tracks included.
 
 ## S58B Spectral labels
 
