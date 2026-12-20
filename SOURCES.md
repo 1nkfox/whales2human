@@ -62,11 +62,12 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @TeaOwl [#123](https://github.com/DenisSergeevitch/whales2human/pull/123) | [T-123 correction](theories/failed/duration.md#recording-origin-results) | [S148M](#s148m-norwegian-minute-records) via #148. Apply four published clock differences to S101B elapsed times and audit cue order. |
 | 2026-12-20 | @Takexito · [#135](https://github.com/DenisSergeevitch/whales2human/pull/135) | [T-135](theories/failed/type-switch.md) | Reuse [S01](#s01-dominica-dialogues) dialogue roles, starts and click gaps on the seven development tags and six later dates. Reuse [S05](#s05-birth-encounter) Haifa segment roles and times for one frozen transfer. Click counts and gap positions define types. After review, all S01 tags of each day (not only the scored one) are compared to flag role-1 codas duplicated on another tag (post hoc screen, as in T02). No new data or external material. |
 | 2026-12-20 | @vezmenov · [PR #137](https://github.com/DenisSergeevitch/whales2human/pull/137) | [T-137](theories/failed/sparring-tempo.md) | [S130](#s130-mauritius-sparring) · Reuse the two panels of [#130](https://github.com/DenisSergeevitch/whales2human/pull/130), add S3b and S5b, check both directions, gap changes and timing uncertainty. Compare scene 8 with the [reviewer’s timestamp result](https://github.com/DenisSergeevitch/whales2human/pull/137#pullrequestreview-6431635585). |
+| 2026-12-20 | @ormeilu · [#147](https://github.com/DenisSergeevitch/whales2human/pull/147) | [T01](theories/current/paired-data.md) | [S06](#s06-depth-and-posture), [S01](#s01-dominica-dialogues), [S147M](#s147m-mauritius), [S147C](#s147c-logger), [S05](#s05-birth-encounter) Reviewed archive coverage, F05, the [paired test](theories/current/paired-descent.md) and the Mauritius and CETI methods for a paired-data protocol. No new recordings or outcomes. |
 | 2026-12-20 | @TeaOwl [#156](https://github.com/DenisSergeevitch/whales2human/pull/156) | [T-156](theories/failed/timing-risk.md) | Reused [S01](#s01-dominica-dialogues) as in [#88](https://github.com/DenisSergeevitch/whales2human/pull/88). Same seven development tags and triples. Converted gap errors to large misses and rotated risk flags within recording and role pair. No new data. |
 | 2026-12-20 | @vezmenov · [PR #164](https://github.com/DenisSergeevitch/whales2human/pull/164) | [T-95 source check](theories/failed/two-tags.md) | [S160W](#s160w-norway-2019-paired-tags), [S164F](#s164f-double-deployments) · Verify double deployments and flag overlapping minute labels in both directions. |
 | 2026-12-20 | @vezmenov · [PR #174](https://github.com/DenisSergeevitch/whales2human/pull/174) | [T-174](theories/failed/gulf-ascent.md) | [S160W](#s160w-norway-2019-paired-tags), [S174G](#s174g-gulf-trio) · Transfer Norwegian ascent forecasts to a 2002 SWSS trio using colored curves and candidate creak symbols. |
 | 2026-12-20 | @vezmenov · [PR #185](https://github.com/DenisSergeevitch/whales2human/pull/185) | [T02](theories/current/bahamas-echo.md) | [S185B](#s185b-bahamas-tracks) · Compare H1 inverted peaks to five surface delays, count reuse and test injected reflections in memory. |
-| 2026-12-20 | @ormeilu · [#147](https://github.com/DenisSergeevitch/whales2human/pull/147) | [T01](theories/current/paired-data.md) | [S06](#s06-depth-and-posture), [S01](#s01-dominica-dialogues), [S147M](#s147m-mauritius), [S147C](#s147c-logger), [S05](#s05-birth-encounter) Reviewed archive coverage, F05, the [paired test](theories/current/paired-descent.md) and the Mauritius and CETI methods for a paired-data protocol. No new recordings or outcomes. |
+| 2026-12-20 | @vezmenov · [PR #188](https://github.com/DenisSergeevitch/whales2human/pull/188) | [T02](theories/current/guadeloupe.md) | [S188G](#s188g-guadeloupe-echoes) · Measure competing delayed matches and shared histories in 25 WAV files. Inject two synthetic trains separately. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -432,6 +433,14 @@ No external data or code redistributed.
 
 For context only, we inspected the text of [Berkenbaum et al.'s 2025 conference poster](https://www.longitude181.org/pdf/cachalots/Poster_Analysis_of_Sperm_whale_dialogues_clicks_by_clicks_an_ethological_approach_OOSC-2025.pdf), *Analysis of sperm whale (Physeter macrocephalus) dialogues, click by click: an ethoacoustic approach*, hosted by Longitude 181, SHA-256 `17f7a29aa4577ca416f1f806bc70d16bf90a6ee694d3888778e5475a3735a782`. No separate license identified. No poster measurements used.
 
+## S147M Mauritius
+
+**Olivier Adam, Adrien Yernaux, Marie Sauvêtre, Justine Ngosso Macky, Gregory Nuel and colleagues**, [Study of behaviours and emitted codas during sperm whales social interactions](https://doi.org/10.48465/fa.2020.1088), Forum Acusticum 2020, pp. 3225–3227, [HAL-03230838, submitted 26 May 2021](https://www.unoceandevie.com/wp-content/uploads/2025/04/6-Studyofbehavioursandemittedcodasduringsperm.pdf). Collection by MMCO, Longitude 181 and Label Bleu, behavioral coding by the study team. Methods only for the 2017–18 inventory question. Recording and annotation terms unverified. No redistribution.
+
+## S147C Logger
+
+**D. M. Vogt, J. DelPreto, M. Salino-Hugg and colleagues**, [An open-source bio-logger for studying cetacean behavior and communication](https://doi.org/10.1371/journal.pone.0337093), PLOS ONE 20, e0337093 (2025), published article, CC BY. Cited for audio and motion synchronization capabilities only. No claim about public access to paired deployments or reuse rights for any field data.
+
 ## S160W Norway 2019 paired tags
 
 **Paul J. Wensveen, Saana Isojunno, Petter H. Kvadsheim, Frans-Peter
@@ -525,13 +534,18 @@ No demo software executed. The page describes the data as public.
 No separate license identified. Link only. No audio, coordinates
 or trajectories redistributed.
 
-## S147M Mauritius
+## S188G Guadeloupe echoes
 
-**Olivier Adam, Adrien Yernaux, Marie Sauvêtre, Justine Ngosso Macky, Gregory Nuel and colleagues**, [Study of behaviours and emitted codas during sperm whales social interactions](https://doi.org/10.48465/fa.2020.1088), Forum Acusticum 2020, pp. 3225–3227, [HAL-03230838, submitted 26 May 2021](https://www.unoceandevie.com/wp-content/uploads/2025/04/6-Studyofbehavioursandemittedcodasduringsperm.pdf). Collection by MMCO, Longitude 181 and Label Bleu, behavioral coding by the study team. Methods only for the 2017–18 inventory question. Recording and annotation terms unverified. No redistribution.
-
-## S147C Logger
-
-**D. M. Vogt, J. DelPreto, M. Salino-Hugg and colleagues**, [An open-source bio-logger for studying cetacean behavior and communication](https://doi.org/10.1371/journal.pone.0337093), PLOS ONE 20, e0337093 (2025), published article, CC BY. Cited for audio and motion synchronization capabilities only. No claim about public access to paired deployments or reuse rights for any field data.
+**Yves Le Gall, Marie Ponchart and Eric Menut (IFREMER)**, 2025,
+[Acoustic dataset recorded during a technical trials campaign on the R/V
+L'Atalante, including numerous marine mammal sound emissions](https://doi.org/10.17882/107662).
+SEANOE [record](https://www.seanoe.org/data/00965/107662/), ZIP 121020,
+7,865,129,049 bytes, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+One 40 m recorder, 256 kHz, 9 March 2025 UTC. Use every tenth WAV from
+12:30 through 16:30 inclusive. [25 SHA-256 values](experiments/guadeloupe.sha256).
+[T02](theories/current/guadeloupe.md) filters the sound, tests delayed
+copies and adds known synthetic pulses in memory for a separate control.
+No acoustic labels assumed. Publish only methods and measurements.
 
 ## Adding credit
 
