@@ -5,7 +5,7 @@ from fractions import Fraction
 from pathlib import Path
 import sys
 
-from .newborn_contact import NS, STARTS, audio, video, grid, join, parts, summarize
+from .newborn_contact import NS, STARTS, Case, audio, video, grid, join, parts, summarize
 
 # Twice the nanosecond offset. A midpoint between adjacent ticks is exact.
 UNIT = 2 * NS
@@ -82,6 +82,10 @@ def stability(cases, rec, radius, integer=False, details=False):
         if details:
             print("window", radius, c.obs.time, c.file, c.row, int(c.fast),
                   int(missing), int(flip), len(valid))
+            if radius == UNIT//10 and flip:
+                for x in sorted(probes(endpoints(c.obs, c.file, rec[c.file]), radius)):
+                    print("example", c.obs.time, x/UNIT,
+                          state(c.obs, c.file, rec[c.file], x))
     print("integer" if integer else "continuous", radius/UNIT,
           len(cases)-gone, switch, len(stable), exact, fast_gone, fast_switch,
           sum(c.fast for c in stable), fast_exact)
@@ -105,6 +109,8 @@ def common(obs, rec, details):
     events[ticks[0]].update(obs)
     active = {}
     scores, integer = [], []
+    width = joint = 0
+    best = None
     for i, tick in enumerate(ticks):
         for delta in [tick] + ([(tick+ticks[i+1])//2] if i+1 < len(ticks) else []):
             for z in events[tick]:
@@ -113,10 +119,19 @@ def common(obs, rec, details):
                 active.pop(z, None)
                 if len(present) == 1 and present[0][1] != EMPTY:
                     k, (row, fast) = present[0]
-                    h = z.early + 3*z.late - 4*z.target
-                    active[z] = abs(h)-abs(h+6*fast)
-            n, gain = len(active), sum(active.values())
+                    active[z] = Case(z, k, row, fast)
+            n = len(active)
+            last, history, fast, all_calls = map(sum, zip(*(c.losses() for c in active.values())))
+            gain = history-fast
             result = Fraction(gain, 24*n), delta, n
+            if best is None or result > best:
+                best, sample = result, list(active.values())
+            if 50*gain >= 24*n:
+                joint += 50*(min(last, history, all_calls)-fast) >= 24*n
+                if delta != tick:
+                    width += ticks[i+1]-tick
+                    if details:
+                        print("band", tick/UNIT, ticks[i+1]/UNIT)
             scores.append(result)
             if delta % UNIT == 0:
                 integer.append(result)
@@ -125,6 +140,8 @@ def common(obs, rec, details):
     for name, seq in [("seconds", integer), ("real", scores)]:
         print(name, len(seq), "range", *((float(g), d/UNIT, n)
                                          for g, d, n in (min(seq), max(seq))))
+    print("threshold seconds", width/UNIT, "joint probes", joint)
+    summarize(sample, "maximum")
 
 
 def main(pdf, csv, details):
