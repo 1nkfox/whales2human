@@ -8,7 +8,7 @@
 
 | ID | Take this on | Evidence that would move it forward | Owner and PR |
 | --- | --- | --- | --- |
-| T01 | [Dive intentions](theories/current/dive-intention.md) | A new encounter with two identifiable whales and movement recorded before the cue | Unclaimed · [check PRs](https://github.com/DenisSergeevitch/whales2human/pulls?q=is%3Apr+is%3Aopen+T01) |
+| T01 | [Dive intentions](theories/current/dive-intention.md) | After [F05](theories/failed/fast-listener.md), seek paired tags with both tempos and shallow departures on multiple new dates | @vezmenov · [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) |
 | T02 | [A shared change of rhythm](theories/current/shared-rhythm.md) | Check the joint change on assigned pairs and [near arrivals](theories/current/pacific-arrival.md) with synchronized tags | @vezmenov · [#55](https://github.com/DenisSergeevitch/whales2human/pull/55) (Hawaii) · [check PRs](https://github.com/DenisSergeevitch/whales2human/pulls?q=is%3Apr+is%3Aopen+T02) |
 | T03 | [Where a call ends](theories/current/endings.md) | An independently annotated recording that separates a real ending from an annotation boundary | Unclaimed · [check PRs](https://github.com/DenisSergeevitch/whales2human/pulls?q=is%3Apr+is%3Aopen+T03) |
 
@@ -38,4 +38,5 @@ Add one dated row per PR. Use the actual PR link and owner. Preserve earlier row
 | Date | ID | Owner | PR | Prediction or change | Evidence and comparison | Decision and next step | Sources |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-20 | [Agent workflow](.agents/skills/autoresearch/SKILL.md) | @DenisSergeevitch | Direct maintainer update | Bundle autoresearch and replace the soft cover | The starter delegates scientific decisions and one PR to the contributor's agent. The lossless cover has two image pixels per display pixel. | No finding changed. The three research tracks remain open. | [S11](SOURCES.md#s11-cover), [S12](SOURCES.md#s12-autoresearch) |
+| 2026-12-20 | [T01 / F05](theories/failed/fast-listener.md) | @vezmenov | [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) | At click five, will the other whale be ≥3 m deeper in 20 s? | Fast 0/9, slower 2/28. Brier .051648 from history vs .051664 with tempo. Both events on one date. | Forecast failed here. Repeat with synchronized pairs and departures on multiple new dates. | [S01](SOURCES.md#s01-dominica-dialogues), [S06](SOURCES.md#s06-depth-and-posture) |
 | 2026-12-20 | [T02](theories/current/pacific-arrival.md) | @vezmenov | [#55](https://github.com/DenisSergeevitch/whales2human/pull/55) | Do two sonar trains leave extra space between clicks? | Four close forecasts tied the median at 26.455 ms. The latest gap gave 17.750 ms. Neither reserved date had a pair. | Inconclusive. Seek synchronized locations or tags on new dates. | [S08](SOURCES.md#s08-hawaiian-array) |
