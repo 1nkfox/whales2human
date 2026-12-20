@@ -146,3 +146,12 @@ objections separately. These are diagnostics, with no new pass rule.
   model. Compare with the constant-duration cue alone on exactly
   the original folds. Separately count transfer hits and predictions
   where the two cues disagree.
+
+## A synthetic identification check after the real-data analysis
+
+The metronome result would be identical if B's first start were given
+and every later start were set by the previous A ending plus 3.25 s.
+Change only A's spacing to 4, 6, …, 20 seconds and explicitly generate
+B by this delayed rule. Expect the observed count to stay at nine
+and the age comparison to miss most. This tests the implementation
+on constructed streams. It adds no test of whale behavior.
