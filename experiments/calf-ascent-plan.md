@@ -124,3 +124,23 @@ exploratory challenges.
   restricted to the authors' blue portion, an explicitly retrospective
   screen, and compare the plotted angle and level at the five marks.
   Keep raw discrepancies. Use no role from the timing of an ascent.
+
+## Before the other two calves
+
+The first sensor run (c2acf19) indexed a one-second overview with
+10 Hz indices and stopped. Fixed in c3c2a35. At +12 s, 37.467 to
+32.387 vs 14.912 m holding depth. At zero offset the update lost.
+Dive I missed 30 m by less than a metre. Check whether even the
+hindsight constant beats holding at any of the 31 common offsets.
+Inspect pitch direction against pressure changes on the same dives.
+
+The other calves have blue marks in Fig. 1a,b but no Fig. 3 IPI panels.
+I have seen their profiles and path extents. Before computing their
+forecast errors, freeze a limited check of the **blue onset** comparison
+above on both, using A's coarser Fig. 1c for calibration. Take the first
+blue segment starting below 50 m per continuous >50 m excursion.
+Require 60 s of plotted history and follow-up, use the full black
+profile, same +15 m, earlier decoy and ±15 s. Report every selection,
+truncation and the three calves separately. These are other encounters
+for an exploratory label check only. Do not substitute them for the
+four original warnings or call the published labels real-time cues.
