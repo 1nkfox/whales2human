@@ -104,3 +104,54 @@ Downloaded file metadata and hashes only on the other dates, no scoring.
   and the opposite direction. Report this for all first-pass inverted
   candidates, regardless of whether the second matches passed. No
   inference of species, direct path, exact reflector, hearing or behavior.
+
+## Five-date failure and a new prediction before other dates
+
+At `a8e9b2d`, the fixed echo rule lost 30.83 vs 23.46 µs on B,
+50.17 vs 37.96 on D. Both beat the shifted rule, but D lost to the
+wrong depth. Omitting December 24 reversed both losses. All five dates
+are spent. Individual changes concentrated near zero or the prediction.
+I tried using the measured change on side A as a selector. Simply copying
+that side's change often worked as well. I also inspected using the first
+arrival direction, with a two-sample tolerance or a halfway cutoff.
+These attempts are exploratory. They cannot change the failed decision.
+
+A distant source beneath a flat surface has opposite vertical arrival
+components on the direct and reflected paths. Let u be the mean time
+of the three side arrivals minus Top for the **first** pulse. A reflected
+copy should have a gap increase near −2u. Select the calibrated echo
+prediction p = L × 0.38 × sqrt(2/3) / h if |2u + p| ≤ 2 samples, zero
+otherwise. Use only Top and first arrivals to issue the prediction.
+An inverted copy alone was insufficient. No retuning by buoy or date.
+
+- Use two other recorders, Rec-A and Rec-C, with each file's nominal
+  depth. First 180 seconds of S09 on 2023-11-30 04:00, December 7 08:22,
+  11 22:17, 18 23:53, 19 21:55, 28 17:08, 2024-01-02 18:17, 4 17:32
+  and 8 16:57 UTC. These nine dates have four buoys and mentions of
+  sperm whales in the logs. They are unused for this test, though
+  some are known to the project. No inference of individual species.
+  Skip missing channels. Same detection, first-match and inversion
+  thresholds as above. Do not select on the second side arrivals.
+- Primary score is the mean of the three side similarities to an
+  inverted copy of their respective first pulse, maximized within ±2
+  samples of the predicted gap rounded to the nearest sample. A higher
+  score is better. Compare the selector to zero, always echo, a reversed
+  elevation sign (use |2u − p| ≤ 2 to choose p), and cyclically rotating
+  the select / skip decisions by all nonzero shifts in time order within
+  recorder and file. Keep p attached to its own Top gap. Check swapping
+  the two depths in both gate and timing. Count both choices and examine
+  deleting each date. Compare each side separately.
+- Give recorders equal weight within date. Use all dates with ≥10
+  predictions on each recorder. Require ≥4 dates, ≥30 decisions of each
+  kind on each recorder across those dates, mean advantage ≥0.05 over
+  **both** fixed rules, positive advantages after each date omission,
+  and beats reversed, shifted and depth-swapped controls on average.
+  Also require beating both fixed rules on each recorder on average.
+  Report all unsupported files. Negative vs a fixed rule retires the
+  predictor, other shortfalls are inconclusive. These are checks within
+  one array system. A success would predict the signal at another sensor.
+- Secondary timing errors on both-pulse matches only. Keep the original
+  loss against zero visible. Compare first-direction choice to the two
+  fixed rules and report a worked example and miss. No claim of a
+  unique physical explanation. A first pulse chosen incorrectly, channels
+  not sharing a direct wave, array tilt and reflection roughness remain.
