@@ -66,6 +66,16 @@ The primary equal-date Brier comparison is **0.210774** for history alone versus
 
 The first backward reselection incorrectly counted 175 scored rows because it missed the cross-role tied history at rows 1998/1999 before cue 2001. The corrected gate-2 result above is the expected output. This replay checks the same annotated recordings; it is not biological replication.
 
+### Attribution-sensitivity replay
+
+The [frozen sensitivity plan](next-role-sensitivity-plan.md) at commit `75e6ab2` keeps the selection and scoring contract fixed, then applies four post-selection censorship masks for the role-label concerns linked in [T02](../theories/failed/next-role.md#sensitivity-to-disputed-role-labels). With the same external CSV, run:
+
+```sh
+python3 -I experiments/next_role_sensitivity.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect the unchanged unmasked selection of **230** issued opportunities, then kept issued/scored/censored counts of **229/173/56**, **224/171/53**, **219/163/56** and **213/160/53**. In that mask order, equal-date gains are **−0.008770**, **−0.008734**, **−0.007783** and **−0.007652**; rotation tails are **0.989**, **0.994**, **0.930** and **0.946**; support passes in all four. The third mask exactly reproduces the published 2014-04-29 deletion. This post hoc replay reuses the same recordings and is not biological replication.
+
 ## Dive forecasts
 
 [W02](../discoveries/dive.md) has two levels of reproduction.

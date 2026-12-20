@@ -59,6 +59,23 @@ A backward reconstruction independently reselected the opportunities on the same
 
 In `sw090a001_587`, data rows 1998 and 1999 both start at 652.4027 s; row 1998 is role 1 and row 1999 is role 2. That tie makes the wearer history before cue row 2001 ambiguous. Correcting the gate removed that opportunity, giving the **174** scored opportunities and gain **−0.008866** reported here. This was a reproducibility check on identical recordings, not biological replication.
 
+## Sensitivity to disputed role labels
+
+The later [frozen sensitivity plan](../../experiments/next-role-sensitivity-plan.md) at commit `75e6ab2` repeated the scoring under four conservative post-selection masks. It was exploratory and post hoc: outcomes were already known, labels were never changed, suppressed windows stayed closed and masks were applied only to the originally issued rows. The concerns came from outside this test. [PR #21](https://github.com/DenisSergeevitch/whales2human/pull/21) flagged a possible repeat/switch inconsistency across views, including CSV lines 2287→2288 (data rows 2286→2287 in this report), but its stricter check was inconclusive. [PR #71](https://github.com/DenisSergeevitch/whales2human/pull/71) questioned wearer attribution on 29 April 2014 and treated the wearer labels on both tags as unreliable without assigning corrected labels. Neither PR proves that the individual rows censored here are mislabeled. Gain is history baseline Brier minus augmented Brier; negative values mean the augmentation worsened the probability forecast.
+
+| Mask (removed issued/scored/censored) | Kept issued/scored/censored | History baseline Brier | Augmented Brier | Gain | Add-one rotation tail | Support |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| cue 2285→2286 only (1/1/0) | 229/173/56 | 0.212070594 | 0.220840407 | −0.008769813 | 0.989 | pass |
+| `sw090a005_32985` (6/3/3) | 224/171/53 | 0.206089188 | 0.214822732 | −0.008733543 | 0.994 | pass |
+| 2014-04-29 (11/11/0) | 219/163/56 | 0.226337141 | 0.234120447 | −0.007783306 | 0.930 | pass |
+| recording and date union (17/14/3) | 213/160/53 | 0.221603557 | 0.229255104 | −0.007651547 | 0.946 | pass |
+
+All four primary equal-date gains remained negative, and the support guards passed in every mask. In the table order, scored rows/dates were 173/6, 171/6, 163/5 and 160/5; wearer/nonwearer outcomes were 67/106, 65/106, 66/97 and 64/96; split/nonsplit scored rows were 32/141, 32/139, 31/132 and 31/129; mixed movable opportunities/blocks were 95/8, 95/8, 90/7 and 90/7. The 2014-04-29 mask exactly reproduced the published deletion, with zero gain/history/augmented deltas at tolerance `1e-12`.
+
+As in the unmasked analysis, the deletion subscore within each masked variant changed sign after deleting the dominant 2015-03-02 in the first three masks: +0.007885553, +0.007407332 and +0.0000319693. Only two split openings outside that date remained in the first two masks, and only one in the last two. In the union mask the same deletion stayed negative at −0.0000659251. The only positive evaluable held-out date subscore was 2015-03-26 in the 2014-04-29 mask, +0.0000339056; the other masks had none. These positive subscores are frozen descriptive controls, not candidate evidence.
+
+The four checks leave the primary negative result unchanged under the exact censoring rules tested. They do not prove robustness to every possible attribution error, because the underlying concerns are unresolved and the masks are conservative examples rather than corrected labels. As post hoc reuse of the same recordings and outcomes, they cannot rescue the retired forecast or establish biological replication.
+
 ## Limits and next test
 
 Local role numbers are deployment-specific, positive nonwearer roles can pool animals, and the partial dialogue table cannot prove that a particular whale heard the cue. The estimand is conditional on an annotated start; it says nothing about whether the cue made anyone start. The cross-tag audit and backward reimplementation check selection consistency, but the development recordings are reused and do not provide independent encounters.
