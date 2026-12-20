@@ -2627,3 +2627,39 @@ separate May reader and enumerated training peers and local ratios
 again. It recovered all 77 primary rows and their four errors.
 A numerical search on each linear interval of each guard set checked
 the exact ceilings. All 24 April assignments were recounted.
+
+## Overdue return
+
+[T02, #394](../theories/failed/overdue-return.md) · [plan](overdue-return-plan.md).
+From the repository root use Python 3.11+ (tested on 3.12.13 and 3.14.6) and
+xlrd 2.0.2. Keep inputs and output outside the checkout. Follow the
+source terms. Put [S01](../SOURCES.md#s01-dominica-dialogues) at
+`$D/S01/sperm-whale-dialogues.csv` as in [the first example](#start-with-one-file).
+Download the [S19A table](../SOURCES.md#s19a-retagged-deployment)
+at aab40e2 as `$D/S19A/retag.csv`. Copy the 27 original
+[S04](../SOURCES.md#s04-may-recordings) worksheets named in
+[inputs.sha256](inputs.sha256) to `$D/S04/`. Both scripts check every
+SHA-256 before scoring. No audio or model files are needed.
+
+```sh
+D="$HOME/whales2human-inputs"
+O=$(mktemp -d)
+python3 -m venv "$O/env"
+P="$O/env/bin/python"
+"$P" -m pip install xlrd==2.0.2
+"$P" -IB experiments/overdue_tests.py
+"$P" -IB experiments/overdue_return.py "$D" > "$O/main.tsv"
+"$P" -IB experiments/overdue_recount.py "$D" > "$O/check.tsv"
+wc -l "$O/main.tsv"
+cmp "$O/main.tsv" "$O/check.tsv"
+```
+
+Expect 11 boundary checks and 827 identical rows. Both summaries go
+to stderr. S01 gain +0.024423 vs matched +0.023442. Development passed
+and transfer failed on 20 May. Each tab-separated row lists excerpt,
+A, prior A, B and next row numbers (header is line one), B next,
+projected order (1 for B, −1 for A, 0 for unchanged), time since B
+and B's projected time relative to A in ns (NA if missing), revision
+flag, count, projected and revised probabilities, gain and elapsed
+time band (0, 1, 2). A negative gain is a loss. The final exclusion
+of the largest May 20 sheet is a post hoc sensitivity check.
