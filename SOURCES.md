@@ -16,6 +16,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @DenisSergeevitch · launch | [F01](theories/failed/rapid-invitation.md) | [S08](#s08-hawaiian-array), [S09](#s09-whalesonic), [S10](#s10-crow-study) · Field audio and methodological inspiration |
 | 2026-12-20 | @DenisSergeevitch · launch | [Current theories](theories/current/) and [README](README.md) | S01–S10 as linked above, [S11](#s11-cover) for artwork |
 | 2026-12-20 | @DenisSergeevitch · direct maintainer update | [Agent instructions and cover](LOG.md#contributions) | [S11](#s11-cover) · Restored the illustration for high-density displays. [S12](#s12-autoresearch) · Adapted the research loop for agents. No new whale data. |
+| 2026-12-20 | @crimeacs · [#113](https://github.com/DenisSergeevitch/whales2human/pull/113) | [T-113 · Headbutt rapid impulses](theories/failed/gudbk.md) | [S13](#s13-headbutting-encounters) · Visual and acoustic audit tables (Cases 1–3) plus remote causal bandpass rapid-impulse screen of Case 1 MP4 soundtrack. No raw media or source tables redistributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -78,6 +79,12 @@ The maintainer supplied the original 2688 × 1376 illustration. We used OpenAI i
 ## S12 Autoresearch
 
 Udit Goenka, [Autoresearch v2.2.2](https://github.com/uditgoenka/autoresearch/tree/050e30dc4ba0974b03f2873111b9901ec3211390/.agents/skills/autoresearch) (2026), [MIT license and copyright notice](.agents/skills/autoresearch/LICENSE). The [bundled skill](.agents/skills/autoresearch/SKILL.md) adapts the [Classic loop](https://github.com/uditgoenka/autoresearch/blob/050e30dc4ba0974b03f2873111b9901ec3211390/.agents/skills/autoresearch/autoresearch.md) for whale communication research. It derives the study design from the repository, records failed predictions, checks independent encounters and prepares a single contribution. Only the research workflow is included. This is a method credit.
+
+## S13 Headbutting encounters
+
+**Alec Burslem, Marga Cerdà, Txema Brotons, Luke Rendell, Mónica A. Silva and Rui Prieto**. [Headbutting behavior between sperm whales documented using unoccupied aerial vehicles](https://doi.org/10.1111/mms.70153), *Marine Mammal Science* (2026). [OSF digital supplementary information (`GUDBK`)](https://doi.org/10.17605/OSF.IO/GUDBK).
+
+Three opportunistically filmed encounters (12 August 2020, 19 August 2022, 28 July 2022); only Case 1 has paired DTag acoustic audit (`Aco_audit_case1.csv`, `Vis_audit_case1.csv`, `Case1.mp4` v1). No explicit standalone OSF dataset license was apparent in archive metadata; we link to OSF download IDs and verify SHA-256 externally without bundling media or tables.
 
 ## Adding credit
 
