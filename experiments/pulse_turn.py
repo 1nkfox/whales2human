@@ -1,0 +1,287 @@
+"""Does a change in inter-pulse spacing forecast a tag wearer's net turn?"""
+import argparse
+import csv
+import hashlib
+from bisect import bisect_left, bisect_right
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+from itertools import accumulate, product, takewhile
+from math import ceil, degrees
+from pathlib import Path
+from statistics import median
+
+import numpy as np
+from scipy.io import loadmat
+
+# One tag per date. Stop 30 seconds before the release flags from dive.py.
+DEVELOPMENT = {"14_106a": 30655, "14_114b": 23390, "14_119a": 33470,
+               "15_061b": 26830, "15_078a": 35600, "15_085a": 34260, "15_090a": None}
+TRANSFER = {"16_103a": None}
+EPS = 1e-9  # seconds, to absorb decimal-to-binary rounding at tick boundaries
+
+
+def checked(root, name):
+    manifest = Path(__file__).with_name("inputs.sha256").read_text().splitlines()
+    digests = {file: sha for sha, file in map(str.split, manifest)}
+    path = root / name
+    if hashlib.sha256(path.read_bytes()).hexdigest() != digests[name]:
+        raise ValueError(f"Unexpected checksum for {name}")
+    return path
+
+
+@dataclass
+class Call:
+    row: int
+    rec: str
+    role: int
+    clicks: list
+    pulses: list
+
+    @property
+    def start(self):
+        return self.clicks[0]
+
+    @property
+    def gaps(self):
+        a, b, c = self.clicks[:3]
+        return b - a, c - b
+
+    @property
+    def spread(self):
+        return max(self.pulses) - min(self.pulses)
+
+    def valid(self):
+        return (len(self.clicks) >= 3 and all(1 <= p <= 7 for p in self.pulses)
+                and self.spread <= .30 + EPS)
+
+
+def annotations(root, tags):
+    keep = {"sw" + code[3:]: code for code in tags}
+    calls = defaultdict(list)
+    with checked(root, "retagged/codas.csv").open(newline="", encoding="utf-8-sig") as f:
+        for i, r in enumerate(csv.DictReader(f), 2):
+            if r["Tag"] not in keep:
+                continue
+            code = keep[r["Tag"]]
+            role = int(r["Whale"])
+            if (role < 1 or float(r["Focal"]) != (role == 1)
+                    or (int(r["IDN"]) == 0) != (role > 1)):
+                raise ValueError(f"Conflicting role at row {i}")
+            gaps = (float(r[f"ICI{k}"] or 0) for k in range(1, 41))
+            times = list(accumulate(takewhile(lambda g: g > 0, gaps), initial=float(r["TsTo"])))
+            pulses = [float(r[f"IPI{k}"] or 0) for k in range(1, 4)]
+            calls[code].append(Call(i, r["REC"], role, times, pulses))
+    return calls
+
+
+def disputed(call, tick, marks, calls):
+    # Scan only competing clicks and openings already observable at issue.
+    for t in call.clicks[:3]:
+        lo = bisect_left(marks, (t - .002 - EPS,))
+        hi = bisect_right(marks, (min(t + .002, tick / 10) + EPS, np.inf))
+        if any(row != call.row for _, row in marks[lo:hi]):
+            return True
+    for other in calls:
+        if other is call or abs(call.start - other.start) > 1 + EPS:
+            continue
+        if len(other.clicks) >= 3 and other.clicks[2] <= tick / 10 + EPS:
+            if all(abs(a - b) <= .002 + EPS for a, b in zip(call.gaps, other.gaps)):
+                return True
+    return False
+
+
+def openings(calls, counts):
+    calls.sort(key=lambda c: (c.start, c.row))
+    starts = Counter(c.start for c in calls)
+    marks = sorted((t, c.row) for c in calls for t in c.clicks)
+    previous = None
+    for c in calls:
+        if c.role == 1:
+            continue
+        p, previous = previous, c  # never skip an unusable predecessor
+        if starts[c.start] > 1 or (p and starts[p.start] > 1):
+            counts["tie"] += 1
+        elif not p or p.rec != c.rec or c.start - p.start > 15 + EPS:
+            counts["history"] += 1
+        elif not c.valid() or not p.valid():
+            counts["triple"] += 1
+        elif p.clicks[2] >= c.start - EPS:
+            counts["in_progress"] += 1
+        else:
+            tick = ceil(10 * (c.clicks[2] + .020 - EPS))
+            if any(disputed(a, tick, marks, calls) for a in (p, c)):
+                counts["ambiguous"] += 1
+                continue
+            recent = Counter(q.role == 1 for q in calls if c.start - 15 - EPS <= q.start < c.start)
+            context = [recent[True], recent[False], c.start - p.start, float(c.role != p.role),
+                       *p.gaps, *c.gaps, p.spread, c.spread]
+            cue = abs(median(c.pulses) - median(p.pulses))
+            yield tick, p, c, context, cue
+
+
+def sensors(root, code, flag):
+    path = checked(root, f"S06/sw{code}prh10.mat")
+    data = loadmat(path, squeeze_me=True, variable_names=["fs", "p", "pitch", "head"])
+    if data["fs"] != 10:
+        raise ValueError(f"{code} is not 10 Hz")
+    values = np.column_stack([data[k] for k in ("p", "pitch", "head")])
+    return values[:10 * (flag - 30)] if flag else values
+
+
+def motion(values, tick, before, pre=False):
+    if pre:
+        tick, before = before - 50, before - 50 - (tick - before)
+
+    def vector(i):
+        _, pitch, head = values[i]
+        return [np.cos(pitch) * np.cos(head), np.cos(pitch) * np.sin(head), np.sin(pitch)]
+
+    def angle(i, j):
+        return degrees(np.arccos(np.clip(np.dot(vector(i), vector(j)), -1, 1)))
+
+    depth, pitch, _ = values[tick]
+    x = [angle(tick - 10, tick), angle(tick - 50, tick),
+         angle(before - 50, before), angle(before - 100, before - 50),
+         depth, pitch, (depth - values[tick - 50, 0]) / 5]
+    return x, np.log1p(angle(tick, tick + 50))
+
+
+@dataclass
+class Event:
+    tag: str
+    prev: int
+    row: int
+    rec: str
+    tick: int
+    same: bool
+    cue: float
+    views: dict
+
+
+def select(root, tags):
+    groups = annotations(root, tags)
+    events = []
+    for code, flag in tags.items():
+        calls = groups[code]
+        values = sensors(root, code, flag)
+        counts = Counter()
+        last = -50
+        for tick, p, c, context, cue in sorted(openings(calls, counts), key=lambda o: o[0]):
+            before = ceil(10 * (c.start - EPS)) - 1
+            views = {}
+            for label, shift in (("main", 0), ("pre", 0), ("-1s", -10), ("+1s", 10)):
+                start, stop = before - 199 + shift, tick + 51 + shift
+                if start < 0 or stop > len(values) or not np.isfinite(values[start:stop]).all():
+                    continue
+                x, y = motion(values, tick + shift, before + shift, label == "pre")
+                views[label] = (x + context, y)
+            if "main" not in views:
+                counts["coverage"] += 1
+            elif tick - last < 50:
+                counts["overlap"] += 1
+            else:
+                last = tick
+                counts["scored"] += 1
+                events.append(Event(code, p.row, c.row, c.rec, tick, p.role == c.role, cue, views))
+        n = sum(c.role > 1 for c in calls)
+        assert n == counts.total()
+        print(code, f"{len(calls)} marks, {n} incoming", dict(sorted(counts.items())))
+    return events
+
+
+def predict(x, y, train, test):
+    center = x[train].mean(axis=0)
+    sd = x[train].std(axis=0)
+    z = (x - center) / np.where(sd > 1e-12, sd, 1)
+    mu = y[train].mean()
+    a = z[train]
+    coef = np.linalg.solve(a.T @ a + 10 * np.eye(a.shape[1]), a.T @ (y[train] - mu))
+    return mu + z[test] @ coef, coef[-1]
+
+
+def evaluate(events, transfer, view="main", details=False):
+    rows = [e for e in events if view in e.views]
+    x, y = zip(*(e.views[view] for e in rows))
+    x, y = np.array(x), np.array(y)
+    cue = np.array([e.cue for e in rows])
+    tags = np.array([e.tag for e in rows])
+    target = np.isin(tags, list(TRANSFER)) if transfer else np.ones(len(y), dtype=bool)
+    dates = sorted(set(tags[target]))
+    folds = [(tags != d, tags == d) for d in dates]
+    if not dates or any(not train.any() for train, _ in folds):
+        print("insufficient dates")
+        return
+    base = np.zeros_like(y)
+    for train, test in folds:
+        base[test] = predict(x, y, train, test)[0]
+    err = (y - base) ** 2
+
+    def score(changes):
+        full = np.column_stack((x, changes))
+        pred = np.zeros_like(y)
+        for train, test in folds:
+            pred[test] = predict(full, y, train, test)[0]
+        gain = err - (y - pred) ** 2
+        return pred, gain, np.array([gain[test].mean() for _, test in folds])
+
+    pred, gain, daily = score(cue)
+    mse = np.mean([err[test].mean() for _, test in folds])
+    print(f"n={target.sum()} dates={len(dates)} baseline={mse:.8f} cue={mse-daily.mean():.8f}"
+          f" gain={daily.mean():+.8f} ({100*daily.mean()/mse:+.3f}%)")
+    if view != "main" or not details:
+        return
+    fit = ~target if transfer else target
+    slope = predict(np.column_stack((x, cue)), y, fit, target)[1]
+    print(f"full training slope per SD={slope:+.8f}")
+    for d, (train, test), g in zip(dates, folds, daily):
+        print(d, f"n={test.sum()} wins={(gain[test] > 0).sum()} losses={(gain[test] < 0).sum()}"
+              f" base={err[test].mean():.8f} cue={err[test].mean()-g:.8f} gain={g:+.8f}")
+    if not transfer:
+        flips = [np.dot(s, daily) for s in product([-1, 1], repeat=len(dates))]
+        print(f"sign flips >= observed: {sum(v >= daily.sum()-1e-12 for v in flips)}/{len(flips)}")
+    groups = defaultdict(list)
+    for i, e in enumerate(rows):
+        if target[i]:
+            groups[e.tag, e.rec].append(i)
+    blocks = [ids for ids in groups.values() if len(ids) > 1]
+    print(f"recordings={len(groups)} movable={sum(map(len, blocks))}")
+    rng = np.random.default_rng(17)
+    null = []
+    for _ in range(999):
+        rotated = cue.copy()
+        for ids in blocks:
+            rotated[ids] = np.roll(cue[ids], rng.integers(len(ids)))
+        null.append(score(rotated)[2].mean())
+    tail = 1 + sum(g >= daily.mean() - 1e-12 for g in null)
+    print(f"rotation mean gain={np.mean(null):+.8f} add-one tail={tail}/1000")
+    if details == "all":
+        print("tag,prev,row,tick,angle_deg,baseline_log,cue_log,baseline_loss,cue_loss,gain")
+        for i in np.flatnonzero(target):
+            e = rows[i]
+            print(f"{e.tag},{e.prev},{e.row},{e.tick},{np.expm1(y[i]):.6f},{base[i]:.8f},"
+                  f"{pred[i]:.8f},{err[i]:.8f},{err[i]-gain[i]:.8f},{gain[i]:+.8f}")
+
+
+def run(root, transfer, details):
+    tags = DEVELOPMENT | TRANSFER if transfer else DEVELOPMENT
+    events = select(root, tags)
+    print("Transfer" if transfer else "Development")
+    evaluate(events, transfer, details="all" if details else "summary")
+    for view in ("pre", "-1s", "+1s"):
+        print(view, end=" ")
+        evaluate(events, transfer, view)
+    print("same role", end=" ")
+    evaluate([e for e in events if e.same], transfer)
+    if not transfer:
+        for code in DEVELOPMENT:
+            print("omit", code, end=" ")
+            evaluate([e for e in events if e.tag != code], False)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", type=Path, help="external input directory")
+    parser.add_argument("--transfer", action="store_true", help="score 12 April 2016")
+    parser.add_argument("--details", action="store_true", help="print all primary forecasts")
+    args = parser.parse_args()
+    run(args.root, args.transfer, args.details)
