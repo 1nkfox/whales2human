@@ -58,3 +58,13 @@ fixed independently.
   parsers, own EM or direct grid/NNLS fit; imports neither the analysis nor
   closing.py) that must agree on the PMFs, the fitted TV and the verdict.
 - Inputs outside the checkout; only derived aggregates and scripts committed.
+
+## Addendum after scoring (no gate change)
+
+The frozen verdict is determined by the TV gate alone (TV 0.14076 > 0.10 →
+insufficient); the bootstraps are confirmatory. For runtime the published run uses
+300 parametric and 300 date-bootstrap draws (seed 202), giving p = 0.0033 and TV 95%
+CI [0.083, 0.217]; the EM tolerance is 1e-7 (TV stable to ~1e-4 versus a tighter
+1e-11 fit, which gives 0.14071). The independent implementation uses a different
+non-degenerate initialization and agrees to ~1e-4. No gate, threshold or comparison
+was changed after scoring.

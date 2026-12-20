@@ -118,6 +118,32 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Galapagos clan mixture
+
+[Plan](galapagos-clan-mixture-plan.md) · [analysis](galapagos_clan_mixture.py) · [independent check](galapagos_clan_mixture_check.py) · [result](../discoveries/galapagos-clan-mixture.md).
+[T-203](https://github.com/DenisSergeevitch/whales2human/pull/203) builds on
+[#201](https://github.com/DenisSergeevitch/whales2human/pull/201): can a non-negative
+mixture of the seven [S02](../SOURCES.md#s02-pacific-codas) GAL clan length PMFs
+explain the full [S03](../SOURCES.md#s03-galapagos-codas) length distribution? EM
+multinomial mixture, TV + chi-square goodness-of-fit, parametric and date bootstrap.
+Both CSVs under the external `D`; SHA-256 checked. Standard library only, Python 3.11+.
+
+```sh
+python3 -I experiments/galapagos_clan_mixture.py --pacific "$D/S02/pacific_coda_data.csv" \
+    --galapagos "$D/S03/codasp.galapagos.20260423.csv" \
+    --csv experiments/galapagos-clan-mixture.csv --pboot 300 --dboot 300 --seed 202
+python3 -I experiments/galapagos_clan_mixture_check.py --pacific "$D/S02/pacific_coda_data.csv" \
+    --galapagos "$D/S03/codasp.galapagos.20260423.csv"
+```
+
+Expect the best-fit weights (SH ~0.284, PO ~0.249, SI ~0.209, RI ~0.149, PALI ~0.090,
+FP ~0.018, REG 0), `TV distance = 0.14076`, chi-square ~67.73, parametric-bootstrap
+p = 0.0033, date-bootstrap TV 95% CI [0.083, 0.217], and `PRIMARY verdict: clan mix
+insufficient`. The check (separate EM, non-degenerate start) prints TV 0.14071
+(agrees to ~1e-4) and asserts the clan sizes (REG 3813, PO 1865, PALI 1860, SH 1135,
+SI 903, FP 659, RI 418; S03 687). The derived [weights table](galapagos-clan-mixture.csv)
+holds the fit. No manual steps; no source rows republished.
+
 ## Third click forecast
 
 [T-88](../theories/failed/third-click.md) uses the [S01 file above](#start-with-one-file), checked by SHA-256. Use Python 3.11+ with the standard library. Run from the repository root, with `D` still set as above.
