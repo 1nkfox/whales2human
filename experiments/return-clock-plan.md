@@ -93,3 +93,14 @@ from real timing alongside that rival. Also break down first-bin outcomes
 recompute the original score excluding returns within 250 ms of an A
 start on either side. Use this last filter as a diagnostic only. Do not
 change any decision criterion or use these cases as unseen again.
+
+## Timing audit after the phase diagnostic
+
+The phase adjustment left .00236 development and .02445 transfer bits.
+A second reconstruction flagged one non-focal start within the last
+2 ms of a development tick and none in transfer. Retrospective conflict
+screening for such an entry could access a mark just beyond the tick.
+Re-estimate both original models with the same 2 ms reporting delay for
+all post-anchor A counts and age indicators in both sets. Keep elapsed
+age relative to the forecast time. Count affected ticks. No decision
+change. Caller attribution and eligibility remain retrospective.
