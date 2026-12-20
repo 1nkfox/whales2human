@@ -46,6 +46,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #129](https://github.com/DenisSergeevitch/whales2human/pull/129) | [T-129](theories/current/role-free.md) | [S01](#s01-dominica-dialogues), [S05](#s05-birth-encounter), [S62R](#s62r-remote-codas) · Recount [#104](https://github.com/DenisSergeevitch/whales2human/pull/104) on development views. Compare uniform starts and whole-train shifts. Use [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) birth and Remote timestamps without labels. |
 | 2026-12-20 | @vezmenov · [PR #151](https://github.com/DenisSergeevitch/whales2human/pull/151) | [T-151](theories/failed/duration-before-entry.md) | [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings) · Audit linked pair availability, predict duration from earlier openings and history. Reuse T-58 views and T02 sheets. |
 | 2026-12-20 | @ildarshidullin-png · [#119](https://github.com/DenisSergeevitch/whales2human/pull/119) | [T-119](theories/failed/buzz-peaks.md) | Reuse [S101B](#s101b-buzz-tables), [S101T](#s101t-paired-tag-times) and [S95T](#s95t-norway-deployment-clocks) from [#101](https://github.com/DenisSergeevitch/whales2human/pull/101) and [#95](https://github.com/DenisSergeevitch/whales2human/pull/95). Correct attachment labels using [S148M](#s148m-norwegian-minute-records) via [#148](https://github.com/DenisSergeevitch/whales2human/pull/148). Reselect earlier buzzes and retest peak counts against pitch variation, timing controls and hindsight bounds. |
+| 2026-12-20 | @ildarshidullin-png · [#249](https://github.com/DenisSergeevitch/whales2human/pull/249) | [T-249](theories/failed/juvenile-voice.md) | [S249M](#s249m-mauritius-juvenile-intervals) · Read 36 juvenile points in Figure 3 against Table S1 for annual name recovery. Revisit the [S-LR](#s-lr-coverage-search) source leads from [#162](https://github.com/DenisSergeevitch/whales2human/pull/162), including Schulz Table 8.2 for coverage only. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -311,6 +312,46 @@ for the recording-time correction and checks.
   SHA-256 `966fe64865e55ed970cfd2e1cc54f271b9daa00dc8ae6b5764fcb9c5e06860bb`.
 - [Field definitions](https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434259/README.txt),
   SHA-256 `8606fbf638d88f5d49b99e3ed9c5ddeda60530c1aabe3a26ef2734bbcf49b1bd`.
+
+## S249M Mauritius juvenile intervals
+
+Maxence Ferrari, Marie Trinh, François Sarano, Véronique Sarano, Pascale
+Giraudet, Axel Preud’homme, René Heuzey and Hervé Glotin (2024).
+[Age and interpulse interval relation from newborn to adult sperm whale (Physeter macrocephalus) off Mauritius](https://doi.org/10.1038/s41598-024-51194-5).
+*Scientific Reports* 14, 18474. [Full text and supplement](https://pmc.ncbi.nlm.nih.gov/articles/PMC11316103/).
+Accessed 2026-12-20.
+
+François and Véronique Sarano, Heuzey and Preud’homme recorded video.
+Glotin and Ferrari designed the JASON recordings. Trinh, Giraudet,
+Ferrari and both Saranos annotated interpulse intervals (IPI). Field
+work and labeling included Longitude 181, Un Océan de Vie and Label Bleu,
+with Navin Boodhonee in the field and SMIoT supporting JASON.
+
+- [Article PDF](https://www.longitude181.org/wp-content/uploads/2024/10/relation-age-IPI-cachalots-Scientific_Report-2024.pdf) via Longitude 181.
+  SHA-256 `61b7666a9f013664ace830879dd571d70a2847883910ed073e07596d6163bc0d`.
+  Figure 3 on page 5 supplies annual points. Pages 8–9 and Figure 5
+  describe identification and acoustic attribution.
+- [Supplementary PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC11316103.1/41598_2024_51194_MOESM1_ESM.pdf) via PMC11316103.1.
+  SHA-256 `dd569627061b8e657563d04d7b9e3f3c885226714631deb4959581b77e015862`.
+  Table S1 on page 2 supplies juvenile status, names, birth dates,
+  observation years, counts and array coverage.
+
+The article states [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/),
+with exceptions for some third-party material. No separate permission
+for the supplement or recordings assumed. The [click link](https://cian.lis-lab.fr/ipi)
+returned HTTP 404 on the access date. [T-249](theories/failed/juvenile-voice.md)
+uses local vector measurements of the 12 juvenile series and computes
+new prediction errors. No source files, images, adapted figures or
+measurement tables included.
+
+The earlier [S-LR search](#s-lr-coverage-search) cited this paper for
+methods. Also rechecked Tyler Michael Schulz (2007), [The Production
+and Exchange of Sperm Whale Coda Vocalizations](https://hdl.handle.net/10222/84825),
+Dalhousie University, [thesis PDF](https://dalspace.library.dal.ca/bitstreams/561cd314-253f-446a-ae6e-74026c43ed13/download),
+SHA-256 `9e52443864dee156527c97d5809a03172f48a2a585340fbf90f48d3acd40e031`.
+© Tyler Michael Schulz. Table 8.2, p. 163, supplies spatial separations
+for overlaps without named annual histories. Screening only, no scores
+or redistribution.
 
 ## Adding credit
 

@@ -7,7 +7,7 @@ import tempfile
 import xml.etree.ElementTree as ET
 from collections import Counter
 from datetime import date
-from itertools import permutations, product
+from itertools import combinations, permutations, product
 from pathlib import Path
 from statistics import linear_regression, mean
 
@@ -206,6 +206,23 @@ def null(rows):
     print(f"label null >= observed: {tail}/{sum(dist.values())}", sorted(dist.items()))
 
 
+def diagnose(data, cutoff, gallery, queries):
+    """Post hoc. Check extrapolation and all comparable changes of order."""
+    training = [v for (n, y), v in data.items() if y < cutoff and (n, y + 1) in data]
+    for y, animals in queries.items():
+        outside = [n for n in animals if not min(training) <= gallery[n][1] <= max(training)]
+        comparable = [(a, b) for a, b in combinations(animals, 2)
+                      if gallery[a][0] == gallery[b][0]]
+        flips = []
+        for a, b in comparable:
+            prior = gallery[a][1] - gallery[b][1]
+            later = animals[a] - animals[b]
+            if prior * later < 0:
+                flips.append((a, b, round(prior, 5), round(later, 5)))
+        print(f"{y} outside training inputs: {outside}. "
+              f"Order reversals {len(flips)}/{len(comparable)}: {flips}")
+
+
 def run(data, test):
     cutoff, years = (2019, (2020, 2022)) if test else (2018, (2019,))
     gallery, fit = train(data, cutoff)
@@ -236,6 +253,7 @@ def run(data, test):
         print("Candidate")
     else:
         print("Inconclusive")
+    diagnose(data, cutoff, gallery, queries)
 
 
 if __name__ == "__main__":

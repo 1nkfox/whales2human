@@ -920,3 +920,49 @@ metres. Positive gain favors the buzz adjustment.
 
 For the [hour check](../theories/failed/buzz-depth.md#hour-labels), append --minus-two-hours
 to the buzz_depth.py command. Only hour labels should change.
+
+## Juvenile voice
+
+[T-249](../theories/failed/juvenile-voice.md) · [Plan and development](juvenile-voice-plan.md)
+· [S249M credits, terms and SHA-256](../SOURCES.md#s249m-mauritius-juvenile-intervals).
+Run from the repository root with Python 3.10+, curl 7.71+ and Poppler
+(`pdftotext`, `pdftocairo` with SVG). Tested with Python 3.14.7
+and Poppler 26.03.0. Use a temporary directory outside the repository.
+
+```sh
+D="$(mktemp -d)"
+curl -fLsS --retry 3 --retry-all-errors --connect-timeout 12 --max-time 100 'https://www.longitude181.org/wp-content/uploads/2024/10/relation-age-IPI-cachalots-Scientific_Report-2024.pdf' -o "$D/article.pdf"
+curl -fLsS --retry 3 --retry-all-errors --connect-timeout 12 --max-time 100 'https://pmc-oa-opendata.s3.amazonaws.com/PMC11316103.1/41598_2024_51194_MOESM1_ESM.pdf' -o "$D/supplement.pdf"
+python3 -I experiments/juvenile_voice.py "$D/article.pdf" "$D/supplement.pdf"
+python3 -I experiments/juvenile_voice.py "$D/article.pdf" "$D/supplement.pdf" --test
+```
+
+The [script](juvenile_voice.py) verifies both hashes. It reads the nonzero
+years for each juvenile from S1 and matches them in age order to Figure 3
+vertical error bar centers. The legend colors and axis endpoints were
+read by hand once and encoded in the script. The main panel uses age 0–50
+and IPI ticks 1–4 ms. The inset uses age ticks 0–8 and IPI ticks 1–3.5 ms.
+The age and birth date must agree with the year. Only year and IPI reach
+the matcher. Check the names and colors against page 5 if auditing this
+step. Poppler versions with different SVG syntax or coordinate systems
+may require the tested version.
+
+Expect 36 points, 35 inset checks (Éliot 2022 lies beyond the inset),
+maximum discrepancy about 0.000072 ms. These are duplicate renderings.
+Development should give 2/4 fixed, 4/4 common, 3/4 growth. With `--test`
+expect 15 training transitions, 12 candidates, and the following lines
+interleaved with each query's winner, rank, margin and ±0.01 ms probes.
+
+```text
+all fixed 1/5 1/3 balanced=0.2667 pooled_MAE=0.377344
+all constant 2/5 2/3 balanced=0.5333 pooled_MAE=0.156372
+all growth 2/5 3/3 balanced=0.7000 pooled_MAE=0.114746
+Stable: 5/7 right, 7/8 retained
+```
+
+The label check counts scores at least as high as observed over
+5! × 3! assignments. The printed histogram uses integer units of 1/30,
+three per correct 2020 name and five per correct 2022 name. Both growth
+checks give 6/720. The verdict is `Retire`. The two lines after the
+verdict describe input range and reversed pairs, added after scoring.
+The [frozen script](https://github.com/ildarshidullin-png/whales2human/blob/bfa001a0a16ef16de3e6368e060bc9f18295ba24/experiments/juvenile_voice.py) has identical output up to the verdict.
