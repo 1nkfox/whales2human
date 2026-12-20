@@ -10,6 +10,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | [F04 · Coda type and dive state replicate](dive-state.md) | The six later dates missed the prespecified significance threshold. | Keep the failed test visible and seek independent encounters. |
 | [F05 · Fast openings predict the listener moving deeper](fast-listener.md) | 0/9 fast vs 2/28 slower. No improvement over movement and activity. | Both movements occurred on one day. Check posture at the first arrival. |
 | [T-11 · A new voice breaks an ongoing rhythm](overlap.md) | The same 12 breaks in 24 pairs. Only five dates gave complete pairs. | Match position and both previous intervals. Account for missing continuations. |
+| [W03 · Similar waves establish a direct path](vertical-order.md) | A high-correlation match exceeded the full array travel time. | Screen assignments against physical bounds before scoring responses. |
 | [T01 · Fast openings forecast the wearer's pitch over five seconds](recipient-pitch.md) | Gain 0.239° vs 0.25° required. Unchanged pitch did better. Half of local shifts did as well. | A lower pitch can still be nose up. Check both endpoints. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
