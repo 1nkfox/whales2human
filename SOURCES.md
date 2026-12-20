@@ -490,6 +490,19 @@ Link only. No raw tracks, code or tables redistributed.
   reuse rights unclear. Link only. No PDFs, images or digitized series
   included.
 
+For [#199](https://github.com/DenisSergeevitch/whales2human/pull/199) use the GovInfo copy of
+[Sperm Whale Seismic Study in the Gulf of Mexico, Annual Report, Year 1](https://www.govinfo.gov/content/pkg/GOVPUB-I-655edc11032789b4b456bbb93b8fd9d6/pdf/GOVPUB-I-655edc11032789b4b456bbb93b8fd9d6.pdf#page=128),
+OCS Study MMS 2003-069. Credit SWSS field teams and Peter Tyack,
+Mark Johnson and Patrick Miller at WHOI for tag observations and
+analysis in section 5.7. Used only Figure 5.7.6 on p. 119 (PDF 128),
+11 September 2002. GovInfo Im12 SHA-256
+`9502e0911167d043dd2e4a719bbc9123f0108d2c0b50a43028877f582d7ba528`.
+The image matches the digest in [#174](https://github.com/DenisSergeevitch/whales2human/pull/174).
+Credit @vezmenov for finding the figure, panel calibration and symbol
+screen. Independently implemented template extraction, depth sampling
+and paired forecasts. Public report, separate reuse terms unclear.
+No figure or digitized tracks included.
+
 ## S164F Double deployments
 
 **Petter H. Kvadsheim, Frans-Peter A. Lam and the 3S-2019-OPS cruise
@@ -504,16 +517,3 @@ records. No separate reuse license assumed. Link only.
 ## Adding credit
 
 Keep source IDs stable. Add the researchers or data stewards, title, year, persistent link, recording or table identifiers, revision or checksum, license or unresolved terms, and what you changed or measured. Link to the full author list when shortening it. Give separate credit for field collection, annotation, code and later reuse where appropriate. Log a correction in a new PR if attribution changes. The [project MIT license](LICENSE) applies to original project work and grants no new permission over third-party material.
-
-For [#199](https://github.com/DenisSergeevitch/whales2human/pull/199) use the GovInfo copy of
-[Sperm Whale Seismic Study in the Gulf of Mexico, Annual Report, Year 1](https://www.govinfo.gov/content/pkg/GOVPUB-I-655edc11032789b4b456bbb93b8fd9d6/pdf/GOVPUB-I-655edc11032789b4b456bbb93b8fd9d6.pdf#page=128),
-OCS Study MMS 2003-069. Credit SWSS field teams and Peter Tyack,
-Mark Johnson and Patrick Miller at WHOI for tag observations and
-analysis in section 5.7. Used only Figure 5.7.6 on p. 119 (PDF 128),
-11 September 2002. GovInfo Im12 SHA-256
-`9502e0911167d043dd2e4a719bbc9123f0108d2c0b50a43028877f582d7ba528`.
-The image matches the digest in [#174](https://github.com/DenisSergeevitch/whales2human/pull/174).
-Credit @vezmenov for finding the figure, panel calibration and symbol
-screen. Independently implemented template extraction, depth sampling
-and paired forecasts. Public report, separate reuse terms unclear.
-No figure or digitized tracks included.
