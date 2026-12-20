@@ -298,22 +298,31 @@ def bound(name, group):
               *(f"{v:.8f}" for v in (grid[loss.argmin()], loss.min(), loss[0]-loss.min())))
 
 
-def rotations(group):
+def rotations(group, past):
     rng = np.random.default_rng(83)
     blocks = defaultdict(list)
-    for t, p in zip(group, weights(group)):
-        blocks[t.a.tag].append((t, p))
-    actual, draws = 0, np.zeros(9999)
+    for t, old, p in zip(group, past, weights(group)):
+        blocks[t.a.tag].append((t, old, p))
+    tables, draws = [], np.zeros(9999)
     for block in blocks.values():
-        w = np.array([t.weight*t.female for t, _ in block])
-        y = np.array([t.actual-t.h for t, _ in block])
-        d = np.array([t.donor-t.h for t, _ in block])
-        p = np.array([p for _, p in block])
-        gains = np.array([(abs(y)-abs(y-np.roll(w, i)*d)) @ p for i in range(len(w))])
-        actual += gains[0]
-        draws += rng.choice(gains, len(draws))
-    print("rotation observed/mean/tail", f"{actual:.8f}", f"{draws.mean():.8f}",
-          f"{1+sum(draws >= actual-1e-12)}/10000")
+        rows, earlier, p = zip(*block)
+        w = [t.weight*t.female for t in rows]
+
+        def gains(cases, own=False):
+            y = np.array([t.actual-t.h for t in cases])
+            d = np.array([(t.linear if own else t.donor)-t.h for t in cases])
+            return np.array([(abs(y)-abs(y-np.roll(w, i)*d)) @ p for i in range(len(w))])
+
+        donor, own = gains(rows), gains(rows, True)
+        draws += rng.choice(donor, len(draws))
+        tables.append(np.column_stack((donor, own, gains(earlier), donor-own)))
+    # At most 12,800 combinations for these fixed inputs. First is unshifted.
+    exact = np.array([sum(parts) for parts in product(*tables)])
+    print("rotation observed/mean/tail", f"{exact[0,0]:.8f}", f"{draws.mean():.8f}",
+          f"{1+sum(draws >= exact[0,0]-1e-12)}/10000")
+    for label, values in zip(("A", "own", "past", "A-minus-own"), exact.T):
+        print("exact", label, f"{values[0]:.8f}", f"{values.mean():.8f}",
+              f"{sum(values >= values[0]-1e-12)}/{len(values)}")
 
 
 def challenges(trials):
@@ -346,7 +355,6 @@ def main():
     selected = [z for pair in pairs for z in select(pair, calls, ipis, traces, args.details)]
     trials = [forecast(z, traces, starts) for z in selected]
     print("group n | MAE (m) H female all male flatFemale L Lfemale hold | H-female")
-    report("primary", trials)
     if not trials:
         return
     for first, _ in pairs:
@@ -354,7 +362,7 @@ def main():
         report(day, [t for t in trials if t.a.tag.startswith(day)])
         if not args.spent:
             report("omit-"+day, [t for t in trials if not t.a.tag.startswith(day)])
-    for name, group in [("pooled", trials), ("F", [t for t in trials if t.female]),
+    for name, group in [("primary", trials), ("F", [t for t in trials if t.female]),
                         ("M", [t for t in trials if not t.female])]:
         report(name, group)
         bound(name, group)
@@ -371,9 +379,12 @@ def main():
     print("pulse", dict(Counter(t.pulse for t in trials)))
     report("pulse-A", [t for t in trials if t.pulse == "A"])
     for shift in (-2, 2):
-        report(f"B-shift-{shift}", [forecast(z, traces, starts, shift=shift) for z in selected])
-    report("past", [forecast(z, traces, starts, earlier=10) for z in selected])
-    rotations(trials)
+        shifted = [forecast(z, traces, starts, shift=shift) for z in selected]
+        report(f"B-shift{shift:+d}", shifted)
+        print("L>0 agrees", sum((t.linear > 0) == t.female for t in shifted), "/", len(shifted))
+    past = [forecast(z, traces, starts, earlier=10) for z in selected]
+    report("past", past)
+    rotations(trials, past)
     challenges(trials)
     if args.details:
         print("key rowA rowB tagA tagB pulse underway span actual H female all male flatFemale L Lfemale hold D gain")
