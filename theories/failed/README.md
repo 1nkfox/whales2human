@@ -34,7 +34,9 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-123 Intervening buzz predicts duration](duration.md) | Shifted durations had lower error on both dates and in the 2005 transfer. | The vertical movement forecast also failed across dates. |
 | [T-135 · A change of coda type spreads to the next caller](type-switch.md) | Held-out gain −0.0038 bits over 299 cases, and A's future coda did better than the heard cue. | The birth encounter showed 33/82 vs 47/237. A future-coda placebo was weaker but positive, which does not separate shared state from A replying to B. Pre-register the placebo on new days. |
 | [T-156 · Timing risk](timing-risk.md) | A warning improved only three of seven dates. | Check whether a pooled association depends on one date. |
+| [T-294 · A gap tied to the actual ending](fixed-starts.md) | With starts fixed, 9.049 vs 9.366 per 100, lower tail .2268. | Separate pooled and equal-date comparisons. |
 | [T-95 · Two tag suffixes mean two whales](two-tags.md) | Two pairs were double deployments. Nearest minutes overlap. | Check both assignment and time before scoring. |
 | [T-174 · Another whale’s feeding clicks predict staying deep](gulf-ascent.md) | Small Norwegian improvement failed for three whales in the Gulf. | Verify creak symbols and dive phase on new independent tag groups. |
+| [T-195 · A partner’s level predicts the next three levels](sparring-level.md) | The update lost both ways and no cutoff cleared the marker-width check. | Use raw pulse levels and independent locations. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
