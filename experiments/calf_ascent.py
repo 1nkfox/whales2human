@@ -223,15 +223,15 @@ def sensors(directory, dives, overview):
                   f" MAE {np.mean(abs(sensor-depth[ok])):.2f}")
         return lag
 
-    def episodes(raw):
+    def episodes(raw, hz=10):
         ids = np.flatnonzero(raw > 50)
-        return [g for g in np.split(ids, np.flatnonzero(np.diff(ids) > 1200)+1)
-                if len(g) > 100]
+        return [g for g in np.split(ids, np.flatnonzero(np.diff(ids) > 120*hz)+1)
+                if len(g) > 10*hz]
 
     print("\nFig. 1c vs S06. Count >50 m episodes with >10 s of samples,"
           " joining breaks up to 120 s.")
     print("overview maxima", *(round(float(max(depth[g])), 1)
-                               for g in episodes(np.repeat(depth, 10))))
+                               for g in episodes(depth, hz=1)))
     for tag, raw in (("115b", other), ("115a", p)):
         print(tag, "maxima", *(round(float(max(raw[g])), 1) for g in episodes(raw)))
         offset = align(raw)
