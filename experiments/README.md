@@ -1590,3 +1590,42 @@ groups, and mean control error minus actual error. Expect 465027 and
 201364 combinations at least as good as observed, then 168719 for the
 strict Gulf repeat. The three differences in metres give source-only
 minus observed, source-only minus grouped, and grouped minus observed.
+
+## Buzzes during vertical travel
+
+[T-300 results](../theories/failed/buzz-level.md) · [Plan and revisions](buzz-level-plan.md)
+· [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+· [S160W](../SOURCES.md#s160w-norway-2019-paired-tags).
+Run from the checkout with Python 3.13 and an empty external directory.
+The first script checks each file's SHA-256 before decoding it.
+The R time-class warnings from rdata are expected. It returns numeric
+epoch seconds. The second script reads the same inputs with pyreadr.
+
+```sh
+D="$HOME/whales2human-inputs/T300"
+mkdir -p "$D"
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install rdata==1.1.0 numpy==2.5.5 pandas==3.1.2 xarray==2026.12.0 pyreadr==0.5.9 scipy==1.18.1
+"$P" -I experiments/buzz_level.py "$D/Manuscript_mtab_etab.Rd" "$D/Supplementary_data.Rdata" --cases > "$D/results.txt"
+grep '^all cases' "$D/results.txt"
+"$P" -I experiments/buzz_level_check.py "$D" "$D/results.txt"
+```
+
+Expect 621 development and 1,726 transfer forecasts, with 33 and 81
+events. On transfer, mean log losses for B alone, both histories and
+the buzz update are **.19312598, .19916268 and .19941080**. The check
+rebuilds the matches, solves the penalized score equations separately,
+compares each row to the saved output and prints an additional check
+on the initial baseline periods. No manual case selection.
+
+Keep the detailed output outside the repo. In each CSV section
+`b_row` is B's decision row and `cue_row` A's completed buzz bin,
+one-based positions in the original mtab. The next B row supplies the
+endpoint. `lag` is seconds since the cue bin ended. `prev`, `last` and
+`delta` are signed depth changes in metres, positive downward. `y` marks
+a small net change, `z` a buzz start, and `q` its predicted probability.
+Filter `y=1` for all transfer misses at a 0.5 cutoff. Omit `--cases`
+for summaries or omit the second file to reproduce development alone.
