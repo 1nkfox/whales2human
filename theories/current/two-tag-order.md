@@ -1,122 +1,80 @@
-# T02 · Two tags, one start
+# T02 · Could the second caller have waited for click two?
 
-**Status: tested once, inconclusive.** Owner [@gulldan](https://github.com/gulldan) · [PR #81](https://github.com/DenisSergeevitch/whales2human/pull/81) · Parent results [W03](../../discoveries/paired-starts.md) and [T02](shared-rhythm.md).
+[@gulldan](https://github.com/gulldan) · [PR #81](https://github.com/DenisSergeevitch/whales2human/pull/81) · [W03](../../discoveries/paired-starts.md) · [Shared rhythm](shared-rhythm.md) · [Reproduce both tests](../../experiments/README.md#two-tags)
 
-**Question.** When a second whale starts a call within 1.5 s of another, had the first call's opening gap even reached it?
+**One pair entered too early to have waited, if the marks are correct.** Only one of 37 close pairs passed the planned source check. That leaves too little evidence to distinguish shared timing from a reaction. In a separate exploratory forecast, anticipating the opening gap cut error by **0.19 ms** against a target of **5 ms**. Both questions remain open.
 
-**Answer so far.** The two tags never disagreed about which call started first. Only one close pair came from places the tags could tell apart. The plan needed twenty.
+## What the two tags recorded
 
-## Result
+On 1 April 2015 two recorders captured the same two five-click calls. Call the earlier arrival X and the later one Y. On each recorder set X's first click to zero. The last column shows the effect of treating Y's first mark as a mistake.
 
-| Date | Tags | Calls on both tags | Close pairs | Sources separable | Timing |
-| --- | --- | ---: | ---: | ---: | --- |
-| 2014-04-29 | sw119a, sw119b | 69 | 0 | 0 | |
-| 2015-03-19 | sw078a, sw078c | 10 | 1 | 0 | |
-| 2015-03-31 | sw090a, sw090b | 174 | 23 | 0 | |
-| 2015-04-01 | sw091a, sw091b | 57 | 13 | 1 | Inside the gap |
-| 2016-05-12 | sw133a, sw133b | 9 | 0 | 0 | |
-| Total | | **319** | **37** | **1** | I = 1, J = 0 |
+| Tag and [S01](../../SOURCES.md#s01-dominica-dialogues) rows | Y starts | X click two | Y minus click two | If Y begins at its next mark |
+| --- | ---: | ---: | ---: | ---: |
+| sw091a · 2720, 2721 | 64.7 ms | 95.017 ms | **−30.317 ms** | +50.262 ms |
+| sw091b · 2790, 2791 | 60.4 ms | 95.014 ms | **−34.614 ms** | +45.978 ms |
 
-**The planned rule returns inconclusive.** It asked for at least 20 pairs inside or just after the gap. It got one, on a date [F04](../failed/dive-state.md) had already used. No development date supplied a pair.
+If Y waited for X's second click, sound travelling via Y could reach a recorder no earlier than the direct arrival of that click. Both margins are negative. Each uses just one clock. A response to **click one** remains possible, with at most 60.4 ms available under the same path assumptions. For scale, the fastest of three trained dolphins averaged 175–213 ms for tone responses [in a different task](../../SOURCES.md#s14-dolphin-response-time). That supplies no reaction threshold for sperm whales.
 
-**The one pair.** On 1 April 2015 the second call began 64.7 ms after the first on one tag and 60.4 ms after it on the other. The first call's opening gap was 95.0 ms. On both tags the second call was under way 30 to 35 ms before the first call's second click arrived. The arrival differences of the two calls were 4.3 ms apart, so they came from different places. These are rows 2720 and 2721 on sw091a, and 2790 and 2791 on sw091b. It is one more case of the [W03](../../discoveries/paired-starts.md) kind, on a date W03 did not use, seen from two places. One case says nothing about how often this happens.
+The lags differ by 4.3 ms, above the screen's 2.39 ms allowance. Across all five clicks of each call the difference in arrival time between tags drifts by at most 0.035 ms from its initial value. This is internal consistency of the two annotations. Starts here are tabulated to 0.1 ms. The extra digits in the margins show the arithmetic, not known accuracy of the marks.
 
-The same geometry bounds the reaction. A reply to the first click cannot reach a tag sooner after that click than the caller took to react. So the second caller started at most 60.4 ms after the first click reached it. For scale, trained bottlenose dolphins took 175 to 213 ms on average to answer a tone with a sound, and their fastest neural and movement times were about 60 ms each ([Ridgway 2011](../../SOURCES.md#s14-dolphin-response-time)). Nobody has measured this in sperm whales.
+### Can a wrong click undo the example?
 
-**Why so few.** In 30 of the 37 close pairs, both calls reached the two tags with the same time difference to within 1 ms. The largest difference was 5.2 ms, about 8 m of sound travel. Either the tags were within a few metres of each other, or both callers lay in the same direction from them. The table cannot say which. Either way the tags stood too close to act as two separate witnesses. A disagreement about order would have needed two starts less than about 5 ms apart. None occurred. On 2014-04-29 and 2016-05-12 no two calls recorded by both tags started within 3 s of each other.
+A click contains several pulses. Their spacing offers another check on the two sources. We used [Assayag et al.'s table](../../SOURCES.md#s22-dswp-retagged-table) of the same recordings, following the idea in [#71](https://github.com/DenisSergeevitch/whales2human/pull/71) and the 0.10 ms contrast in [#77](https://github.com/DenisSergeevitch/whales2human/pull/77). Here Y's median pulse spacing exceeded X's by **0.225 ms** on A and **0.208 ms** on B. The two views of each call agree within 0.01 ms. The opening gaps of X and Y also differ by over 14 ms on both tags, against the 2 ms screen for a simple echo.
 
-**What the second tag did confirm.** The delay between two close calls was the same on both tags within 1 ms in 30 pairs and within 5.2 ms in all 37. Moving the listening point by the distance between these tags does not change the order or the delay.
+There is a problem at the very mark that matters. Y's **first** pulse spacing on A and X's **last** on B differ by over 0.10 ms from their own call medians. This prompted the [last-column check](../../experiments/opening-wait-plan.md#challenge-to-the-first-mark-after-scoring). Discarding A's suspect start still leaves the negative margin on B. Discard the corresponding mark on B too and both margins turn positive. This alternative would also break the original five-click assignment. We have no waveforms tied to these four rows to settle the first arrivals. Neither tag establishes what a whale heard.
 
-### Exploratory, added after the count
+## How many chances did we have?
 
-The annotators gave the two calls different role labels in all 37 pairs, and 24 pairs overlap in time. Suppose we trust those labels, as W03 did, and drop the rule that the tags must separate the sources. Then 9 pairs start inside the gap, 10 just after it and 18 later. With no preferred delay about 6.8 would fall inside. **Neither explanation gains.** Starts do not pile up after the gap, as reactive entry predicts. They do not pile up inside it, as shared timing predicts. Four second calls began within 120 ms of the first click on both tags, where about three would with no preferred delay. This tally was made after seeing the planned result. It describes the table and tests nothing.
+[Schulz et al.](../../SOURCES.md#s13-coda-overlap-study) reported overlapping calls. The [original plan at 2b76f43](https://github.com/gulldan/whales2human/blob/2b76f43/theories/current/two-tag-order.md) predicted more entries inside the first gap than in an equal window just after it, and at least one reversal of arrival order between tags. The latter would rule out either start being a reply to the other first click under direct paths. **No reversal occurred.**
 
-The same table raises a separate question. In 30 pairs the labels say two whales and the arrival times point to one direction. Whether role labels on these recordings follow distinct arrival differences deserves its own audit. See [#21](https://github.com/DenisSergeevitch/whales2human/pull/21), [#35](https://github.com/DenisSergeevitch/whales2human/pull/35), [#66](https://github.com/DenisSergeevitch/whales2human/pull/66) and [#71](https://github.com/DenisSergeevitch/whales2human/pull/71).
+| Date | Tags | Calls on both | Close pairs | Passed source check |
+| --- | --- | ---: | ---: | ---: |
+| 2014-04-29 | sw119a/b | 69 | 0 | 0 |
+| 2015-03-19 | sw078a/c | 10 | 1 | 0 |
+| 2015-03-31 | sw090a/b | 174 | 23 | 0 |
+| 2015-04-01 | sw091a/b | 57 | 13 | 1 |
+| 2016-05-12 | sw133a/b | 9 | 0 | 0 |
+| **Total** | | **319** | **37** | **1** |
 
-### Checks
+The [dialogue table](../../SOURCES.md#s01-dominica-dialogues) has 3,840 rows and 21,660 click marks on 13 dates. The first three dates above are development dates. [F04](../failed/dive-state.md) already used both later dates. We fitted nothing. The two views of each call count once, giving 1,683 clicks in 319 matched calls.
 
-- **Second implementation.** A separate agent wrote its own program from the plan alone, without seeing the first program or its output. It found the same 37 close pairs, the same 36 abstentions and the same single pair with the same class. It listed 13 small ambiguities in the plan text, such as which tag measures the seconds between starts. None changed a count.
-- **Loosened copy rule, 2 ms and ambiguous rows kept.** Two separable pairs, one inside and one just after. Still inconclusive.
-- **Leaving out 2015-04-01.** No separable pair remains.
-- **Adjacent pairs only.** The one pair is adjacent on both tags.
-- **W03's rows 1990 and 1991.** Neither call has a copy on sw090b, so the pair is not in the sample.
-- **Added after the count.** Dropping the 6 ms per second allowance leaves seven separable pairs. One is inside, one just after and five later.
+1. Match equal-length calls of at least four clicks, each gap differing by less than 1 ms. Take the most frequent whole-second start offset per tag pair and require five matches there. Keep unique matches within 1.5 s of that offset. No row had multiple matches in that window. Five of ten tag combinations fell short, including the planned 10 April pair with one match. Moving the five retained offsets by ±30 s yielded zero matches.
+2. Count two such calls as close if either tag places them within 1.5 s. Subtract the two within-tag start lags. Abstain if the absolute difference is below 2 ms plus 6 ms per second of separation, using the larger absolute lag. This removed **36**. The test for equal length and all gaps within 2 ms on A removed none. Small lag differences cannot tell us the tag distance, bearing or number of whales. This corrects the claim about tag spacing at [8eb4e7b](https://github.com/gulldan/whales2human/commit/8eb4e7b).
+3. For agreeing tags take the shorter lag and that tag's first X gap, g. Compare lags below g with those from g to 2g. Abstain within 1 ms of the boundaries. No boundaries were unresolved. We found **1 inside vs 0 just after**, with a descriptive two-sided binomial p of 1. The rule required 20 total, the same direction on at least two dates with 10 or more each and p below 0.01. The uniform-lag reference gives 0.06 inside or reversed, using the mean of the two measured gaps for each call in the plan's formula. It ignores the whales' pace and selection by the lag screen.
 
-### What changed after seeing outcomes
+### Attempts to overturn the result
 
-No rule, threshold or count. The [table](../../experiments/two-tag-starts.csv) now lists the abstained pairs too, so a reader can recount them. The exploratory tally, the last check above and the dolphin comparison were added. The plan named a tag pair on 2015-04-10. It shares one call and fell under the five-copy rule. The plan below is unchanged from [its first commit](https://github.com/gulldan/whales2human/blob/2b76f43/theories/current/two-tag-order.md).
+- **Planned.** All 37 pairs are adjacent on both tags. W03 rows 1990/1991 have no qualifying copies. Omit 1 April and zero pairs qualify. Omitting any other date leaves one. Relax matching to 2 ms with best total gap agreement first, using each row once. This gives 1 inside and 1 just after, still inconclusive.
+- **After counting.** Dropping the per-second allowance gives 1 inside, 1 just after, 5 later. Removing the source check gives 9, 10 and 18, with 6.83 inside or reversed under uniform lags. Both tags assign different local roles in all 37 pairs and show overlap in 24. Lags agree within 1 ms in 30 pairs and within 5.2 ms in all. Four start within 120 ms on both tags versus 2.94 under uniform lags. This descriptive cutoff has no biological status.
+- **Pulse check.** Of 37 pairs, 21 pass the [two-view pulse rule](../../experiments/opening-wait-plan.md). They split 6 inside, 6 just after and 9 later. Of these, 15 are from 31 March and 6 from 1 April. In 13 other pairs the two views of at least one call conflict, two have insufficient contrast and one lacks measurements. Even **14 of 73** comparisons of the *same call* exceed 0.10 ms. Pulse spacing alone cannot certify identity. These checks leave the original count unchanged.
 
-### What would settle it
+## Could an earlier gap predict the next start?
 
-The same calls marked on receivers tens of metres apart or more. Then a disagreement window of tens of milliseconds opens. Candidates are the 80 m array recordings in [S06](../../SOURCES.md#s06-depth-and-posture) and tag pairs at times when the wearers are far apart. The arrival-order argument is the one [#68](https://github.com/DenisSergeevitch/whales2human/pull/68) applies to sonar clicks on four buoys.
+The first gap of X is unavailable at its first click. In the [exploratory follow-up](../../experiments/opening-wait-plan.md), we used **X's previous opening gap** as a possible minimum wait. This asks a different question from [#23](https://github.com/DenisSergeevitch/whales2human/pull/23), which waits 400 ms. We knew the 37 lags before [freezing this comparison](https://github.com/gulldan/whales2human/commit/c884f19). It reuses three of those pairs and no later dates.
 
-```sh
-python3 -I experiments/two_tag_order.py "$D/S01/sperm-whale-dialogues.csv"
-```
+On one tag per development date, X now denotes local role 2 and Y role 1. At the first X start after Y, forecast the time to Y's next marked start in the same recording within 16 s. Use the mean of Y's last start interval and X's just completed start interval, subtract the time since Y began, and floor at zero. The waiting rule predicts the larger of this estimate and X's previous opening gap. The control rotates these gaps across issued forecasts within each recording, keeping both clocks and the outcomes fixed. It measures how much any such minimum wait helps.
 
-[Replay notes](../../experiments/README.md#two-tags) · [37 close pairs](../../experiments/two-tag-starts.csv)
+| Date | Scored with rotations | Changed | Shared clock | With previous gap | Rotated gaps |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2014-04-16 | 6 | 0 | 2671.82 | 2671.82 | 2671.82 |
+| 2014-04-24 | 4 | 0 | 953.18 | 953.18 | 953.18 |
+| 2014-04-29 | 5 | 0 | 827.01 | 827.01 | 827.01 |
+| 2015-03-02 | 90 | 17 | 1945.65 | 1921.92 | 1924.10 |
+| 2015-03-19 | 11 | 1 | 2059.40 | 2045.59 | 2049.06 |
+| 2015-03-26 | 18 | 2 | 1318.59 | 1309.19 | 1308.09 |
+| 2015-03-31 | 16 | 8 | 2529.05 | 2574.68 | 2574.01 |
+| **Mean absolute error in ms, equal weight per date** | **150** | **28** | **1757.812** | **1757.625** | **1758.180** |
 
-# The plan, as committed before any count
+**Inconclusive.** Of the 28 changed forecasts, 15 improved and 13 got worse. The gains from unrounded scores were 0.188 ms over the shared clock and 0.556 ms over rotating gaps. Both missed 5 ms. Only one date had ten changes. Removing one date at a time moves the gain over the shared clock from **−3.74 ms** without 2 March to **+7.82 ms** without 31 March. For example, on rows 71/72 the actual lag was 12 ms. Waiting raised a prediction of zero to 250.8 ms. On rows 120/121 it raised zero to 303.1 ms against 319.5 ms observed.
 
+Of 1,033 X marks, 201 lacked history, 383 repeated X, 5 had ties, 86 involved another role, 26 had stale history or no gap and 154 overlapped a prior call. Of 178 forecasts, 7 had no later Y mark and 6 had one only after 16 s. Neither establishes silence. **165** distinct returns in 43 recording segments remain. Across all 165 the errors were 2036.42 ms using Y alone, 1764.06 ms using both clocks and 1762.01 ms with the gap. Of 29 changes, 16 improved and 13 worsened. Fifteen returns lacked a rotation partner. On the 77 returns with a pulse contrast over 0.10 ms, error **rose** from 1782.11 to 1782.52 ms. Another 35 lacked contrast and 53 lacked usable measurements.
 
-[W03](../../discoveries/paired-starts.md) answered this from one recorder and had to assume who called and that both sounds travelled straight. On some days two whales carried tags at once, and both tags recorded the same calls. Each tag keeps its own order of arrival. Two witnesses in different places remove most of that assumption.
+The forecasts assume the annotated role is available at onset. They do not use the current call's gaps or any future pulse measurement. The roles may pool animals, the clocks omit movement and environmental cues, and a marked return need not be the next actual call. The pulse subset uses later information only as a sensitivity check. No new encounter independently confirmed a forecast.
 
-## Why two tags settle more than one
+## Verification and next test
 
-Take two calls, X and Y, from different places.
+Claude Code prepared the original plan and timing analysis. Codex independently reconstructed the matches in integer time units from the plan, then checked all 37 row sets, classes and 36 abstentions. Using the shorter lag in the source allowance also gave the same decisions. Codex designed the follow-up and compared its Python replay with a separate SQL reconstruction of all 178 opportunities, including the 165 targets, predictions and control errors. This checks arithmetic on shared annotations.
 
-- **The tags disagree about which started first.** Then neither source had heard the other's first click when it began. A sound that left X cannot reach the tag near Y before Y's own sound unless Y had already started. No clock comparison between tags is needed. Each order is read on a single tag.
-- **Both tags agree X started first, but on at least one tag Y starts before X's second click arrives.** Then Y's source had started before it could hear X's first gap. This is the W03 argument, now available at two places.
-- **Y starts after X's second click on both tags.** Hearing the gap first is not excluded. It is also not shown.
+Seek an independent exchange with synchronized waveforms, known receiver positions and caller assignments made before scoring. Check direct paths blind to the order, measure the listener's prior activity, and repeat the frozen forecasts and displaced controls. See [related role conflicts](https://github.com/DenisSergeevitch/whales2human/pull/21) and a [four-buoy order test](https://github.com/DenisSergeevitch/whales2human/pull/68).
 
-These statements need the marked clicks to be first arrivals. They do not need role labels, tag-wearer identity or positions.
-
-## The two explanations
-
-- **Reactive entry.** The second whale starts because it heard the opening of the first call. Close starts should pile up after the first gap has arrived. Disagreements between tags should not occur.
-- **Shared timing.** Both whales start on a common schedule or cue. Close starts should fall inside the first gap at least as often as just after it. Disagreements between tags can occur.
-
-Earlier work reported that sperm whales overlap calls in exchanges ([Schulz et al. 2008](../../SOURCES.md)). **Expected direction: shared timing.** Starts inside the first gap will outnumber starts in the equally long window right after it, and at least one disagreement between tags will survive checking.
-
-## What counts
-
-Input is the [dialogue table](../../SOURCES.md#s01-dominica-dialogues) only. Row numbers count the header as row one. A tag is the first six characters of `REC`. A tag pair shares the three-digit day code. The alphabetically first tag is A.
-
-1. **Copies of one call.** A row on tag A and a row on tag B are copies if they have the same number of clicks, at least four, every gap differs by less than 1 ms, and their time difference is within 1.5 s of the pair's clock offset. The offset is the most common whole-second time difference among rows that pass the gap rule. Use a tag pair only if at least five copies share that offset. If a row has more than one possible copy, drop every row involved.
-2. **Arrival difference.** For each call, D is its time on B minus its time on A minus the offset. Calls from different places have different D.
-3. **Pairs.** Two different calls recorded on the same tag pair whose first clicks are at most 1.5 s apart on at least one tag.
-4. **Abstain** when the two calls may be one source. That is when D differs by less than 2 ms plus 6 ms for each second between the starts. Also abstain when both calls have the same number of clicks and every gap within 2 ms on tag A, which could be an echo or a double entry. Report how many pairs each rule removes.
-5. **Read each tag separately.** Let s be the later start minus the earlier start on one tag, and g the first gap of the earlier call on that tag.
-   - **Disagreement.** X is first by at least 1 ms on one tag and Y is first by at least 1 ms on the other.
-   - Otherwise the tags agree that X is first. Take the tag where s is smaller. **Inside the gap** if s is at least 1 ms below g. **Just after** if s is at least 1 ms above g and below 2g. **Later** beyond 2g.
-   - Anything within 1 ms of a boundary is unresolved and reported.
-
-## Score, comparison and decision
-
-- **Primary score.** I counts pairs inside the gap. J counts pairs just after it. The two windows have the same length for every pair.
-- **Disagreements** are counted separately. Each one is a physical counterexample to reactive entry for that pair.
-- **Reference.** If starts had no preferred lag within the 1.5 s window, a pair would be a disagreement or inside the gap with probability (g of X + g of Y + |difference in D|) / (3 s + |difference in D|). Report the sum beside the observed count.
-- **Shared timing is supported** if I exceeds J on every date with at least 10 pairs in I + J, there are at least two such dates, and the pooled two-sided binomial p for I against J is below 0.01. **Reactive entry is supported** by the mirror image. **Anything else is inconclusive.** Fewer than 20 pairs in I + J overall is inconclusive.
-- The claim that a close second start always follows the other call's first click **fails** if one disagreement survives the independent recount.
-
-Calls in one exchange are not independent trials. The date is the unit for the decision. The pooled p is descriptive.
-
-## Dates and what was already seen
-
-Tag pairs exist on 2014-04-29, 2015-03-19 and 2015-03-31, which are development dates, and on 2015-04-01, 2015-04-10 and 2016-05-12, which [F04](../failed/dive-state.md) already scored for another question. Report the two groups separately and together. The later dates are not an unseen holdout. No setting is fitted on any date. The 1.5 s window and the second-click test come from W03, which used 2015-03-19 and 2015-03-31. W03's pair at rows 1990 and 1991 lies on a paired tag. Report totals with and without it.
-
-**Examined before this plan.** The number of rows per role in each recording. For each tag pair, the clock offset, the number of copies, the spread of arrival differences pooled by role pair and the gap disagreement between copies. That check printed all dates. It showed that the two tags were timed independently. Medians of the largest gap disagreement on the development pairs were 0.08 to 0.27 ms, which set the 1 ms rule. **Not examined:** the lag between any two different calls, the order on either tag, or any count defined above.
-
-## Checks that could overturn it
-
-- Loosen the copy rule to 2 ms and drop the ambiguity filter.
-- Keep only pairs with no other annotated start between them on either tag.
-- Leave out each date in turn.
-- A second implementation written from this page alone, compared pair by pair.
-- For every disagreement, print both source rows from both tags so a reader can recount it by hand.
-
-## Limits fixed in advance
-
-A source is a place, not a named whale. An annotator may have marked a later arrival of a faint call. The partial annotation cannot show that nothing else was heard. A start inside the gap rules out one cue. It does not identify the cue the whale used, and it says nothing about intent or meaning.
-
-[Inputs and credit](../../SOURCES.md) · [Log](../../LOG.md) · [Participation rules](../../AGENTS.md)
+[All 37 pairs](../../experiments/two-tag-starts.csv) · [Log](../../LOG.md) · [Credits](../../SOURCES.md)

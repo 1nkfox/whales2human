@@ -15,8 +15,8 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @DenisSergeevitch · launch | [W04](discoveries/fourth-click.md) | [S01](#s01-dominica-dialogues)–[S05](#s05-birth-encounter), [S07](#s07-wham-clips) · Openings, lengths and an overlapping call correction |
 | 2026-12-20 | @DenisSergeevitch · launch | [F01](theories/failed/rapid-invitation.md) | [S08](#s08-hawaiian-array), [S09](#s09-whalesonic), [S10](#s10-crow-study) · Field audio and methodological inspiration |
 | 2026-12-20 | @DenisSergeevitch · launch | [Current theories](theories/current/) and [README](README.md) | S01–S10 as linked above, [S11](#s11-cover) for artwork |
-| 2026-12-20 | @gulldan · [#81](https://github.com/DenisSergeevitch/whales2human/pull/81) | [T02 two-tag check](theories/current/two-tag-order.md) | [S01](#s01-dominica-dialogues) · Reuse of the dialogue table from the [launch record](#use-log). Start times and gaps of calls that two tags recorded on the same day, and our [37 derived pairs](experiments/two-tag-starts.csv). [S13](#s13-coda-overlap-study) · New credit, background for the expected direction. [S14](#s14-dolphin-response-time) · New credit, a published response time quoted for scale. No new data. |
 | 2026-12-20 | @DenisSergeevitch · direct maintainer update | [Agent instructions and cover](LOG.md#contributions) | [S11](#s11-cover) · Restored the illustration for high-density displays. [S12](#s12-autoresearch) · Adapted the research loop for agents. No new whale data. |
+| 2026-12-20 | @gulldan · [#81](https://github.com/DenisSergeevitch/whales2human/pull/81) | [T02 timing and forecast](theories/current/two-tag-order.md) | Reused [S01](#s01-dominica-dialogues) from [W03](discoveries/paired-starts.md) for two-tag timing, [37 derived pairs](experiments/two-tag-starts.csv), local roles and forecast errors. [S22](#s22-dswp-retagged-table) supplies a pulse-spacing check on the same recordings. [S13](#s13-coda-overlap-study) motivates the timing question and [S14](#s14-dolphin-response-time) gives a cross-species comparison only. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -82,11 +82,18 @@ Udit Goenka, [Autoresearch v2.2.2](https://github.com/uditgoenka/autoresearch/tr
 
 ## S13 Coda overlap study
 
-**Tyler M. Schulz, Hal Whitehead, Shane Gero and Luke Rendell**. [Overlapping and matching of codas in vocal interactions between sperm whales: insights into communication function](https://doi.org/10.1016/j.anbehav.2008.07.032), *Animal Behaviour* (2008). Background for the expected direction in the [two-tag check](theories/current/two-tag-order.md). We designed the arrival-order test. No data, figures or code from the paper were used.
+**Tyler M. Schulz, Hal Whitehead, Shane Gero and Luke Rendell**. [Overlapping and matching of codas in vocal interactions between sperm whales: insights into communication function](https://doi.org/10.1016/j.anbehav.2008.07.032), *Animal Behaviour* (2008). Background for the expected direction in the [two-tag check](theories/current/two-tag-order.md). We designed the arrival-order test. No data, figures or code were reused.
 
 ## S14 Dolphin response time
 
-**Sam H. Ridgway**. [Neural time and movement time in choice of whistle or pulse burst responses to different auditory stimuli by dolphins](https://doi.org/10.1121/1.3523431), *Journal of the Acoustical Society of America* 129, 1073–1080 (2011). The [two-tag check](theories/current/two-tag-order.md) quotes two figures from its abstract for scale. They describe three trained bottlenose dolphins and are not a sperm whale measurement. No data, figures or code were used.
+**Sam H. Ridgway**. [Neural time and movement time in choice of whistle or pulse burst responses to different auditory stimuli by dolphins](https://doi.org/10.1121/1.3523431), *Journal of the Acoustical Society of America* 129, 1073–1080 (2011). The [two-tag check](theories/current/two-tag-order.md) cites the [published abstract](https://pubmed.ncbi.nlm.nih.gov/21361463/) for the range of mean tone-response times of the fastest of three trained bottlenose dolphins. No threshold for sperm whales was taken from this work. No data, figures or code were reused.
+
+## S22 DSWP retagged table
+
+**Maor Assayag, Shane Gero, Orr Paradise and Roee Diamant**. [Exploring statistical relations between coda sequences of Dominica sperm whale pairs](https://doi.org/10.1080/09524622.2026.2684665), *Bioacoustics* (2026). The [Dominica Sperm Whale Project](https://www.thespermwhaleproject.org/) collected the recordings. See [S01](#s01-dominica-dialogues) for the dialogue annotations. The Assayag team released the [retagged table](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/tree/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93) used here. We follow the S22 identifier in [#71](https://github.com/DenisSergeevitch/whales2human/pull/71) and credit [#77](https://github.com/DenisSergeevitch/whales2human/pull/77) for the 0.10 ms voice comparison.
+
+- [dswp-2014-2016-retagged-maor-2025.csv](https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv) · SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`. We matched recording, start and click count to S01 and computed medians and unusual values from `IPI1`–`IPI40` for paired calls and a post-forecast check. These are overlapping annotations of the same encounters.
+- Separate data terms are unclear. At this revision the project README says MIT while the LICENSE file says Apache 2.0. Retrieve the original file from the authors. We distribute our calculations only, with no source table or notebook.
 
 ## Adding credit
 

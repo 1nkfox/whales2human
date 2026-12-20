@@ -11,7 +11,7 @@ In [W03](../../discoveries/paired-starts.md), both voices sometimes began the ne
 3. Forecast the next positive return from that caller's own last interval and recent trend. Compare a model that also knows the first caller's pace and pause. Specify a baseline for shared changes in activity.
 4. Score timing error and the actual joint pattern separately. Rotate whole outcomes within comparable stretches. Publish denominators, ordinary repeats, missed entries and uncertain assignments. Resolve missing clicks on the waveform without dropping mistakes.
 
-A first [check on paired tags](two-tag-order.md) asked whether the opening gap had arrived before a close second start. Only one pair qualified.
+A [two-tag check](two-tag-order.md) found one close pair that passed its source screen. Under direct paths, the second call began before click two. In a separate exploratory comparison, anticipating the previous opening gap barely changed next-start error. Neither test settles the joint switch to a split five.
 
 **A decisive failure** would be that the paired forecast only helps after the second voice has started, or loses to the second caller's own clock on new dates. A success must survive plausible alternative source assignments and a different encounter.
 

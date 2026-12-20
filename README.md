@@ -38,7 +38,7 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20 for [PR #81](https://github.com/DenisSergeevitch/whales2human/pull/81). A [two-tag check of close starts](theories/current/two-tag-order.md) was inconclusive and leaves the four [launch findings](LOG.md#launch) unchanged.*
+*Reviewed 2026-12-20 for [PR #81](https://github.com/DenisSergeevitch/whales2human/pull/81). A [two-tag check and timing forecast](theories/current/two-tag-order.md) found too few clear pairs and no reliable gain from the previous opening gap. The four [launch findings](LOG.md#launch) remain unchanged.*
 
 ## How to join the research
 

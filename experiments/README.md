@@ -95,15 +95,29 @@ The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 1
 
 ## Two tags
 
+The [T02 report](../theories/current/two-tag-order.md) uses two standard-library scripts. Get [S01](../SOURCES.md#s01-dominica-dialogues) as in [the first example](#start-with-one-file). Both scripts verify input hashes. Run from the repository root with Python 3.11 or newer. No manual labels or model fitting are needed.
+
 ```sh
+D="$HOME/whales2human-inputs"
 python3 -I experiments/two_tag_order.py "$D/S01/sperm-whale-dialogues.csv"
 ```
 
-The [two-tag check](../theories/current/two-tag-order.md) needs the dialogue file from [the first example](#start-with-one-file) and no package. It checks the file's SHA-256, finds calls that two tags recorded on the same day and reads the order of close starts on each tag.
+Expect **319** matched calls, **37** close pairs, **36** abstentions and one pair inside the gap. The [original plan](https://github.com/gulldan/whales2human/blob/2b76f43/theories/current/two-tag-order.md) required at least 20 inside or just after the gap. The script checks [the derived table](two-tag-starts.csv) row by row. `--write` regenerates it. Row numbers include the header. `s_a_ms` and `s_b_ms` measure Y minus X on each tag. `d_diff_ms` is the absolute difference of those lags. Only the row with blank `abstained` enters the planned score.
 
-Expect **319 calls on both tags** in five tag pairs and **37 close pairs**. The plan abstains on 36 of them because the tags cannot separate the sources. **One** pair remains, inside the gap, so the decision rule prints inconclusive. The lines marked exploratory were added after the planned count.
+### Opening wait and voice check
 
-The script rebuilds the [37 pairs](two-tag-starts.csv) from the source rows and stops if they differ. `--write` regenerates the table. `s_a_ms` and `s_b_ms` are the later start minus the earlier start on each tag. `d_diff_ms` is how far apart the two calls' arrival differences are. `abstained` is empty for the pair the plan scores. Row numbers count the header as row one.
+Keep the first script's checked table. Get the additional [Assayag et al. file](../SOURCES.md#s22-dswp-retagged-table) outside the checkout. These [follow-up checks](opening-wait-plan.md) reuse known recordings. Their pulse comparison uses the spacing of pulses **within** clicks. The forecast uses gaps **between** clicks and start times of calls.
+
+```sh
+mkdir -p "$D/S22"
+T="$D/S22/dswp-2014-2016-retagged-maor-2025.csv"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$T"
+python3 -I experiments/opening_wait.py "$D/S01/sperm-whale-dialogues.csv" "$T" --trace
+```
+
+- **Voice check.** Expect 21 of 37 pairs above the contrast threshold on both tags with agreeing copies. Of 73 within-call controls, 14 also cross the threshold comparing one tag to the other. Rows 2720/2721 and 2790/2791 have margins −30.317 and −34.614 ms. Moving Y to its second mark gives +50.262 and +45.978 ms.
+- **Forecast.** Expect 178 forecasts, 165 observed returns and 150 with rotation controls. On those 150, 15 improve and 13 worsen. Mean absolute errors in ms, averaging dates equally, are 2036.953 with Y alone, 1757.812 with both clocks, 1757.625 with the previous opening gap and 1758.180 after rotating gaps. The decision is inconclusive.
+- **Trace.** Each `forecast` line gives S01 rows for X, Y's return, the previous X and the two previous Y starts in time order, then the actual wait, Y-only, shared and gap forecasts, mean rotated **error** (all in ms), and the post-scoring pulse check. `None` means no other issued forecast in that recording. `unscored` gives X and the reason. `pair` gives X on A/B and Y on A/B, the pulse decision and the two X-minus-Y contrasts. Omit `--trace` for summaries.
 
 ## Contributions
 
