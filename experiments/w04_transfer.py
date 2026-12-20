@@ -169,7 +169,7 @@ def vachon(path, day_only=False):
         if (y, m, d) in SPENT_DAYS or y == 2023:
             n["drop S04/S05 days"] += 1
             continue
-        n["untouched rows"] += 1
+        n["outside W04 launch comparison"] += 1
         clicks = int(float(row["NumClicks"]))
         ici = [float(row.get(f"ICI{i}") or 0) for i in range(1, 41)]
         gaps = ici[:clicks - 1] if clicks >= 1 else []

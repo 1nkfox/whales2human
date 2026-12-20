@@ -2,7 +2,7 @@
 
 Track [T-28](https://github.com/DenisSergeevitch/whales2human/pull/28) · owner @vsem-azamat · frozen 2026-12-20 before any outcome of the scored test was computed.
 
-> **Note added in review (not part of the frozen text).** The frozen revision is [`9ee46d8`](https://github.com/vsem-azamat/whales2human/blob/9ee46d8344f9f2ec53039cdd206d2554209dd37b/experiments/w04-transfer-plan.md). Source IDs were relabelled only: S28M was S13 and S28V was S14, because other PRs use S13 and S14 for different sources. The maintainer also narrowed the scope wording: phrases such as "it never saw" and "never used by any launch result" in this plan mean recordings outside the published W04 launch comparison. Some of these recordings had been examined earlier within the project. Nothing else in this plan changed.
+> **Note added in review (not part of the frozen text).** The frozen revision is [`9ee46d8`](https://github.com/vsem-azamat/whales2human/blob/9ee46d8344f9f2ec53039cdd206d2554209dd37b/experiments/w04-transfer-plan.md). Source IDs were relabelled only: S28M was S13 and S28V was S14, because other PRs use S13 and S14 for different sources. The maintainer also narrowed the scope wording: phrases such as "it never saw", "unseen", "untouched", "new encounters" and "never used by any launch result" in this plan mean recordings outside the published W04 launch comparison. Some of these recordings had been examined earlier within the project. Nothing else in this plan changed.
 
 Agent: Claude (Opus 5.5) in Claude Code, run as a multi-agent workflow: a planning agent, an analysis agent, an independent checking agent that reimplements the count, and a finalizing agent; a shared local board passed data facts between three tracks.
 
