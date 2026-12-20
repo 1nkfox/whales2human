@@ -150,10 +150,31 @@ def report(label, data):
         print(label, "omit", *[(sum(gains)-v)/3 for v in gains])
 
 
+def sensitivity(cases, tags):
+    # Times are in tenths of seconds. Both ranges are half open.
+    starts = {v[0]: t for series in tags.values() for t, v in series.items()}
+    omit = defaultdict(set)
+    for q in cases:
+        if q.exp != 3:
+            continue
+        t, s = starts[q.row], starts[q.donor]
+        for lo, hi in ((t-1800, t+1200), (s-600, s+600)):
+            for block in range(lo//6000, (hi-1)//6000+1):
+                omit[block].add(q.row)
+    for block, removed in sorted(omit.items()):
+        kept = [q for q in cases if q.row not in removed]
+        gains = defaultdict(list)
+        for q, e in predict(kept, False):
+            gains[q.exp].append(e[0]-e[1])
+        gain = mean(map(mean, gains.values())) if len(gains) == 4 else None
+        print("drop", block*600, len(removed), gain, sorted(removed))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("file", type=Path)
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--blocks", action="store_true")
     args = parser.parse_args()
     tags = read(args.file)
     cases = [q for exp, pair in PAIRS.items() for b, a in (pair, pair[::-1])
@@ -162,3 +183,5 @@ if __name__ == "__main__":
     report("all", results)
     report("guard", [(q, e) for q, e in results if q.features[-1]])
     report("later", [(q, e) for q, e in results if q.later is not None])
+    if args.blocks:
+        sensitivity(cases, tags)
