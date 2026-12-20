@@ -4,6 +4,10 @@
 
 In [W03](../../discoveries/paired-starts.md), both voices sometimes began the new pattern before the first new gap was complete. A pair could share a schedule, each continuing its own rhythm. [Rapid repetition alone](../failed/rapid-invitation.md) failed to distinguish the two explanations.
 
+## What the 400 ms test tells us
+
+In [T02-10](../failed/early-entry.md), four clicks by 400 ms failed to improve the main forecast of an early entry. On two later dates, shifting the cues preserved the apparent gain. Only eight May cases could vary under that comparison. The first-click question below remains open. Seek recordings with both opening speeds in the same localized exchanges and continuous coverage of each animal.
+
 ## Proposed test
 
 1. Choose a new encounter with independent evidence for two callers. Identify tracks by direction, waveform or tags, without using the timing match you want to test.

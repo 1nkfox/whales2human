@@ -38,7 +38,7 @@ For the optional May replay, use `xlrd==2.0.2` in a virtual environment. The fir
 - `sw140b` numbers 7, 8, 11, 12, 13, 14, 25, 27, 28, 30, 31, 33, 36, 38
 - `sw143a` numbers 1 through 9
 
-We omit `sw140b` numbers 19, 21 and 26 as overlapping views. The [input checksums](inputs.sha256) are relative to `$D` and cover all 27 spreadsheets, the five source CSVs and the 12 W02 tag files. They identify the launch inputs. The scripts do not fetch or execute source code.
+We omit `sw140b` numbers 19, 21 and 26 as overlapping views. The [input checksums](inputs.sha256) are relative to `$D` and cover all 27 spreadsheets, the five launch CSVs and the 12 W02 tag files, plus the T02-10 retagged CSV and 2016 tag. The scripts do not fetch or execute source code.
 
 To compare checksums for the files you have, run this from the checkout on macOS or Linux. Change the source prefix to the collection you are checking.
 
@@ -82,6 +82,32 @@ python3 -I experiments/paired_starts.py
 [W03](../discoveries/paired-starts.md) uses [19 derived opportunities](paired-starts.csv). The `earlier` and `later` columns refer to source row numbers or local reconstructed May tracks. `lag_ms` is the delay from the earlier to the later start. `margin_ms` subtracts the earlier voice's first gap from that delay. `both_split` records whether both new calls met the split-five definition.
 
 The script rotates outcomes cyclically within each recording, preserving their order. Expect **3/4 versus 0/15**, a mean of 0.98 among the four under rotation, and **3/8** at 300 ms. The rotation replay takes the acoustic analysis as input. A new interpretation of the tracks should preserve the original scoring alongside the proposed change.
+
+## Entry timing
+
+[T02-10](../theories/failed/early-entry.md) tests early versus later marked returns. The [plan](entry-plan.md) records the stages. For the main result, use the [S01 download above](#start-with-one-file) and Python 3.12. We tested on 3.12.14.
+
+```sh
+python3 -m venv "$D/entry-env"
+P="$D/entry-env/bin/python"
+"$P" -m pip install numpy==2.4.6 scipy==1.15.3 xlrd==2.0.2
+"$P" -I experiments/entry.py "$D" --details
+```
+
+Expect 95 scored entries, 9/20 early after dense openings and 32/75 after sparse ones. Mean date Brier loss is **0.24900034** from history and **0.26950607** with density. Smaller is better. The rotation tail is 2/24. Removing the busiest day and refitting gives 0.24724012 and 0.25858596.
+
+Each optional switch adds one check. For a full replay prepare all three.
+
+- `--transfer` uses the [S13](../SOURCES.md#s13-retagged-dialogues) CSV downloaded below. The one 2016 forecast lacks a marked return in range.
+- `--sensors` uses the [Jacobs et al. S06 version 2 archive](https://data.mendeley.com/datasets/msvscjgtfp/2). In `$D/S06` place the seven files with suffix `prh10.mat` and stems `sw14_106a`, `sw14_114b`, `sw14_119a`, `sw15_061b`, `sw15_078a`, `sw15_085a`, `sw15_090a`. With `--transfer` also include `sw16_103a`. All 95 development histories have movement data. Loss rises from 0.26566379 to 0.29025078.
+- `--may` uses the [27 original S04 worksheets](#other-recordings) in `$D/S04`. Expect 28 returns, loss 0.18112011 and 0.17294205, rotation tail 8/8. The replay compares onsets within a sheet, never across sheets.
+
+```sh
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/01abf1bbd6724ede58e8ae8c6710c88385349aa2/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retagged.csv"
+"$P" -I experiments/entry.py "$D" --details --transfer --sensors --may
+```
+
+The script checks every input against [inputs.sha256](inputs.sha256). No manual relabelling is needed. The first six counts per tag are marks across views, selected marks, recording segments, clicks, disputed wearer marks and wearer starts. The May count starts after unlabelled and disputed sheets are removed. `--details` prints source rows (header = 1) for the previous wearer call, incoming cue and return, plus both probabilities. H and A mark errors at 0.5 for history and the added cue, respectively. F flags at most 200 ms of lead, C a competing start by forecast, E a possible echo, I an intervening start through return and X a competing click within 2 ms. See [the report](../theories/failed/early-entry.md) for all exclusions and the interpretation of the checks.
 
 ## Fourth click
 

@@ -149,13 +149,18 @@ class Trial:
         return self.cue.rec[:6]
 
     @property
+    def wait(self):
+        return self.target.t - self.cue.t - WINDOW
+
+    @property
     def early(self):
-        return self.target.t - self.cue.t - WINDOW <= S
+        return self.wait <= S
 
 
 def opportunities(marks, bad, before, counts):
     marks.sort(key=lambda m: (m.t, m.row))
     times = Counter(m.t for m in marks)
+    clicks = [(m.t + dt, m.row) for m in marks for dt in accumulate(m.gaps, initial=0)]
     own = [m for m in marks if m.role == 1]
     others = [m for m in marks if m.role != 1]
     for i, a in enumerate(own):
@@ -202,6 +207,11 @@ def opportunities(marks, bad, before, counts):
                 flags += "E"  # possible echo
             if any(t < m.t <= b.t for m in others):
                 flags += "I"  # intervening start
+            # Post-score check only. Never use later clicks to make a forecast.
+            check = [(t + dt, cue.row) for dt in (0, *cue.prefix(WINDOW))] + [(b.t, b.row)]
+            if any(row != other and abs(x - z) <= MATCH
+                   for x, row in check for z, other in clicks):
+                flags += "X"
             yield Trial(a, cue, b, history, before(t), flags)
 
 
@@ -266,7 +276,7 @@ def predict(train, test, movement):
     ]), slopes[-1]
 
 
-def rotations(rows, probs, y, weights, dense):
+def rotations(rows, probs, y, weights, dense, gain):
     groups = defaultdict(list)
     for i, x in enumerate(rows):
         groups[x.cue.rec, x.cue.role].append(i)
@@ -289,8 +299,10 @@ def rotations(rows, probs, y, weights, dense):
     print("mixed block sizes", list(map(len, mixed)), "MC tail", tail, "add-one", (tail+1)/2000)
     size = prod(map(len, costs))
     if size <= 100_000:
-        hits = sum(sum(c) <= 1e-12 for c in product(*costs))
-        print("exact tail", hits, "/", size)
+        changes = [sum(c) for c in product(*costs)]
+        hits = sum(c <= 1e-12 for c in changes)
+        print("exact tail", hits, "/", size,
+              f"gain range {gain-max(changes):+.8f} {gain-min(changes):+.8f}")
 
 
 def score(rows, *, movement=False, train=None, details=False, checks=False):
@@ -334,7 +346,7 @@ def score(rows, *, movement=False, train=None, details=False, checks=False):
 
     print("tag n early/dense early/sparse history added gain errors(H A) density_slope")
     effects = np.array([report(tag, tags == tag)[0] for tag in days])
-    _, weights = report("equal-date", np.ones(len(rows), dtype=bool))
+    gain, weights = report("equal-date", np.ones(len(rows), dtype=bool))
     base, added = losses.mean(axis=0)
     print(f"pooled {base:.8f} {added:.8f} {base-added:+.8f}")
     if train is None:
@@ -346,7 +358,6 @@ def score(rows, *, movement=False, train=None, details=False, checks=False):
         sign = sum(comb(n, i) for i in range(wins, n+1)) / 2**n
         omit = (effects.sum() - effects) / (len(days)-1)
         print(f"positive dates {wins}/{n}, sign tail {sign}, omit range {omit.min():+.8f} {omit.max():+.8f}")
-        rotations(rows, probs, y, weights, dense)
         for omit_flags in ("F", "C", "E", "FCE", "I"):
             keep = [set(x.flags).isdisjoint(omit_flags) for x in rows]
             report("exclude-" + omit_flags, np.array(keep))
@@ -354,11 +365,15 @@ def score(rows, *, movement=False, train=None, details=False, checks=False):
         report("dates-with-more-than-two", np.array([(tags == t).sum() > 2 for t in tags]))
     elif train is not None:
         report("exclude-FCE", np.array([set(x.flags).isdisjoint("FCE") for x in rows]))
+    if checks or train is not None:
+        rotations(rows, probs, y, weights, dense, gain)
+        report("exclude-X", np.array(["X" not in x.flags for x in rows]))
     if details:
-        print("recording prior cue return dense early p_history p_added flags errors")
+        print("recording prior cue return dense early p_history p_added wait_ms flags errors")
         for r, d, outcome, (p, q), (e, f) in zip(rows, dense, y, pair, miss):
             print(r.cue.rec, r.prior.row, r.cue.row, r.target.row, d, outcome,
-                  f"{p:.8f} {q:.8f}", r.flags or "-", ("H"*int(e) + "A"*int(f)) or "-")
+                  f"{p:.8f} {q:.8f} {r.wait / 1e6:.3f}", r.flags or "-",
+                  ("H"*int(e) + "A"*int(f)) or "-")
 
 
 def main():
