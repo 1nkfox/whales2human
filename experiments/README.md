@@ -73,6 +73,14 @@ python3 -m venv .venv
 
 We ran the pressure replay with NumPy 2.4.6 and SciPy 1.15.3. It reconstructs the three decisions on all 45 original rows. It replaces the first pressure sample, stops before possible tag release, and requires complete coverage. This run keeps the sample fixed. It cannot test the original caller assignments or independently reselect the excursions. The medians in the report come from the original continuous-time analysis.
 
+## Calibrate a rare-event decision rule
+
+[F05 check and limits](listener-sensitivity.md) · [#140](https://github.com/DenisSergeevitch/whales2human/pull/140). Zero forecast Brier .03846 vs history .05165, missing both events. A separate four-day synthetic sign rule cannot pass.
+
+```sh
+python3 -I experiments/listener_sensitivity.py
+```
+
 ## Listener depth
 
 [F05](../theories/failed/fast-listener.md) uses the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV from [Start with one file](#start-with-one-file) and the [S06](../SOURCES.md#s06-depth-and-posture) v2 tag files from [Dive forecasts](#dive-forecasts). Download the listed files manually to the same external `D` directory. The listener script checks SHA-256 against [inputs.sha256](inputs.sha256). It reads eleven of the twelve sensor files. The third-ranked 078b contributes only to the annotation inventory. No manual row selection or audio interpretation is needed to reproduce these calculations.
@@ -477,6 +485,16 @@ Expect **509** forecasts on seven dates. Average each date's absolute errors equ
 
 The final CSV section gives every scored case. `p,a,b` are source row numbers counting the header as 1. Times there are microseconds. Add a quarter of `surprise_us` to `base_us` and compare with `actual_us`. The next two fields show absolute misses. `clear` flags the retrospective collision check. Omit `--cases` for totals only. No manual choices are needed to replay the annotations.
 
+### Check the birth labels alone
+
+Use only the [S05 CSV](#other-recordings), Python 3.11+ and the standard library. No other datasets, fitting or downloads required.
+
+```sh
+python3 -I experiments/birth_labels.py "$D/S05/Haifa_annotations.csv"
+```
+
+Expect `max inclusive matches 5731 of 5731` and two strict misses (rows 639, 4091). The [worked example](../theories/failed/third-click.md#a-reconstruction-with-the-label-column-hidden) explains why repeating numbers cannot verify a continuing voice. The transfer command below checks the effect on forecasts, including truncation at B2.
+
 ### Third click on four other dates
 
 The [transfer](third-click-transfer-plan.md) needs the same S01 file plus the [27 S04 sheets and S05 CSV](#other-recordings), all outside the clone. Keep [S19A](../SOURCES.md#s19a-retagged-deployment) in the original replay folder `S88A`. This folder name predates the shared source ID adopted in [#37](https://github.com/DenisSergeevitch/whales2human/pull/37). For the optional waveform check, download the 13 FLACs in [this manifest](third-click-audio.sha256) from the [S04 audio folder](https://drive.google.com/drive/folders/1Q6jTnLI9OhtLmjRDMKodFG4sNUi2bCUE) into `$D/S04`. Keep the original bytes and filenames.
@@ -491,7 +509,7 @@ P="$D/third-env/bin/python"
 "$P" -I experiments/third_click_transfer.py "$D" --audio --cases
 ```
 
-Tested with Python 3.12.3. Without `--audio`, only xlrd is required. The inputs are checked against SHA-256. Expect **750** primary cases, **44.706 → 44.148 ms** against **41.873 ms** for repetition, and **29 of 84** waveform passes. The [report](../theories/failed/third-click.md#four-separate-dates) explains why the transfer failed.
+Tested with Python 3.12.3. Without `--audio`, only xlrd is required. The inputs are checked against SHA-256. The original **750** annotation cases give **44.706 → 44.148 ms** against **41.873 ms** for repetition, and **29 of 84** waveform passes. The [label check](../theories/failed/third-click.md#why-we-withdrew-the-birth-encounter-as-a-listener-test) reproduces 640 of 644 birth forecasts from position after a reset and all 644 from timing and row order. With the birth set aside, the remaining 106 cases fall short of the required four dates. The recipient test is inconclusive.
 
 With `--cases`, the final table gives the recording, row numbers, timings in microseconds and displaced cue where available. For May, rows refer to sheet one. The last 20 cases (`sw140a`) are the separate alternate view. They never enter the primary score or its rotation. `within` is the weakest within-call waveform correlation and `margin` is P–B similarity minus the larger of P–A and A–B. Blank cells mean no comparison. No manual reassignment of marks is required.
 
