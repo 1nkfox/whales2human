@@ -429,3 +429,26 @@ dense-peak false positives, date matching requires the lengths and
 shared PCM of two neighbouring crops consistent with the marked calls,
 as above, allowing a maximum length mismatch of two native samples and
 <=0.35 ms between start offsets. Keep failures and give coverage limits.
+
+## Test the eight time-only candidates without inventing voices
+
+There are eight possible eight-call windows in three unlabelled 20 May
+clips (#30, #33, #36), sixteen in labelled material. All 243 unlabelled
+rows have intensity and IPI fields, not yet used here. Fit only to other
+recordings of the same sensor (sw140b 11,12,13,25,27) with the original
+Focal field. Show performance when leaving each out as a whole and repeat
+without the disputed #27. Fit neither thresholds nor centres using the
+test excerpt. Never use pairing, coda length, intervals or order as inputs.
+Keep performance on entire eligible eight-call windows as well as codas.
+Use median click spectrum (1 kHz bands 1–25 kHz, square root of relative
+band power in a 4 ms Hann window centred within +/-2 ms of each mark after
+a 2-20 kHz filter) and independently of that feature set median peak dB.
+Nearest training mean of each class in Euclidean space. Check all first
+peaks at least 12 dB above a local pre-onset baseline, and any neighbouring
+marks within 4 ms. Check the earlier IPI rule as a consistency check on
+the single reported IPI per call. Require agreement of both classifiers
+with and without #27 on all 8 calls, no weak openings or close interference
+and coherent IPI before even suggesting a candidate. A 0 class may still
+combine animals, movement changes the signal and speaker separation may
+be impossible. Show failures and predictions separately. These tests can
+never establish a new independently localized source.
