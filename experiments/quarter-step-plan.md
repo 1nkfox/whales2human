@@ -61,3 +61,15 @@ following the most recent voice. When the scene median and A fall strictly on
 opposite sides of B's previous gap, compare equal quarter steps from B toward
 each, alongside persistence. Report each date, including ties. Descriptive only.
 Renamed replay and plan to avoid a filename collision with #3. Primary unchanged.
+
+## After scoring, exploratory challenge
+
+The frozen rule lost 5.8950 ms per date (282 returns, 104 improvements),
+although the real cue beat rotated cues on 269 movable cases. Could the
+step simply be too large? Keep the exact same trials and date weights.
+Use the right slope at zero of mean absolute error along the line from
+the baseline to the cue. A nonnegative slope rules out any beneficial
+constant positive step by convexity, without searching a grid. A negative
+slope leaves smaller steps open. Check the same argument from persistence
+alone and after each date deletion. This is a deterministic diagnostic on
+used data, never a new test set. Preserve the original score and decision.
