@@ -16,6 +16,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @DenisSergeevitch · launch | [F01](theories/failed/rapid-invitation.md) | [S08](#s08-hawaiian-array), [S09](#s09-whalesonic), [S10](#s10-crow-study) · Field audio and methodological inspiration |
 | 2026-12-20 | @DenisSergeevitch · launch | [Current theories](theories/current/) and [README](README.md) | S01–S10 as linked above, [S11](#s11-cover) for artwork |
 | 2026-12-20 | @DenisSergeevitch · direct maintainer update | [Agent instructions and cover](LOG.md#contributions) | [S11](#s11-cover) · Restored the illustration for high-density displays. [S12](#s12-autoresearch) · Adapted the research loop for agents. No new whale data. |
+| 2026-12-20 | [@vsem-azamat](https://github.com/vsem-azamat) · [#27](https://github.com/DenisSergeevitch/whales2human/pull/27) | [T-27](theories/current/role-from-voice.md) | [S01](#s01-dominica-dialogues) reused · `DominicaCodas.csv` at the same revision and SHA-256: `Date`, `CodaType`, `Unit` and `IDN` of the 2005–2010 and 2014–2016 rows for whale-level rarefied type counts (R20, R10), plus `nClicks` and `ICI1`–`ICI9` to flag 2014–2016 codas credited to two tag wearers. No rows are republished. [S15](#s15-gero-thesis), [S16](#s16-konrad-thesis) new · age class, sex and unit facts for 22 `IDN` values, fixed in the plan before scoring and cited by page and table. [S17](#s17-calf-repertoires) new · the published result this test reproduces on the same whales; no data from it were used. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -78,6 +79,26 @@ The maintainer supplied the original 2688 × 1376 illustration. We used OpenAI i
 ## S12 Autoresearch
 
 Udit Goenka, [Autoresearch v2.2.2](https://github.com/uditgoenka/autoresearch/tree/050e30dc4ba0974b03f2873111b9901ec3211390/.agents/skills/autoresearch) (2026), [MIT license and copyright notice](.agents/skills/autoresearch/LICENSE). The [bundled skill](.agents/skills/autoresearch/SKILL.md) adapts the [Classic loop](https://github.com/uditgoenka/autoresearch/blob/050e30dc4ba0974b03f2873111b9901ec3211390/.agents/skills/autoresearch/autoresearch.md) for whale communication research. It derives the study design from the repository, records failed predictions, checks independent encounters and prepares a single contribution. Only the research workflow is included. This is a method credit.
+
+## S15 Gero thesis
+
+**Shane Gero**. *On the dynamics of social relationships and vocal communication between individuals and social units of sperm whales*. PhD thesis, Department of Biology, Dalhousie University, Halifax (December 2012). [DalSpace handle 10222/15852](https://dal.scholaris.ca/handle/10222/15852). Field data from the [Dominica Sperm Whale Project](https://www.thespermwhaleproject.org/).
+
+T-27 uses facts from the unit accounts on pp. 23–28 and 79–86: the name, social unit, sex and age class of the identified whales in units A, F, J, S and U, including which whales were calves or juveniles in 2005–2010 and which calves were born when. These facts are the `LABELS` table in [`role_from_voice.py`](experiments/role_from_voice.py), 22 numbers with name, unit and an immature or adult label. The thesis is copyright Shane Gero and distributed under the DalSpace non-exclusive distribution licence, with no open licence. We cite facts by page and do not reproduce its tables, figures or text.
+
+## S16 Konrad thesis
+
+**Christine M. Konrad**. *Kinship in sperm whale society: effects on association, alloparental care and vocalizations*. MSc thesis, Dalhousie University, Halifax (December 2017). [DalSpace handle 10222/73515](https://dal.scholaris.ca/handle/10222/73515).
+
+T-27 uses facts that confirm the life stage and sex of Scar (5727) and Canopener (6058) and the mother–calf pairs of unit F: Table 3.1 (calves and their genetically determined mothers, p. 58), the section 3.4 discussion of allocare (about p. 70), which calls Canopener a juvenile female and Scar a juvenile male, and Table 4.5 (p. 89), which lists Scar as a male with mother Pinchy. The thesis is copyright Christine M. Konrad and distributed under the DalSpace non-exclusive distribution licence, with no open licence. We cite facts by table and do not reproduce the table.
+
+## S17 Calf repertoires
+
+**Shane Gero, Hal Whitehead and Luke Rendell**. [Individual, unit and vocal clan level identity cues in sperm whale codas](https://doi.org/10.1098/rsos.150372), *Royal Society Open Science* 3(1): 150372 (2016). Open access under CC BY 4.0.
+
+T-27 reproduces this paper's reported contrast on the same 2005–2010 Dominica whales: calves and juveniles used more coda types than adults (mean 8.6 against 4.9) and all calves used `4R1`. We used only the published direction, means and wording to frame the test and compare results. No data or figures from the paper were used. Our coda attributions come from [S01](#s01-dominica-dialogues), which may differ from the classification used in 2016.
+
+S13 and S14 are reserved for the Mediterranean sources added in [#28](https://github.com/DenisSergeevitch/whales2human/pull/28).
 
 ## Adding credit
 

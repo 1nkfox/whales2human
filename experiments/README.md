@@ -101,7 +101,17 @@ The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 1
 python3 -I experiments/role_from_voice.py --codas "$D/S01/DominicaCodas.csv"
 ```
 
-Expect 5 immature and 9 adult older-era whales, **AUC 0.711**, within-unit shuffle **62/360**, unit-held-out balanced accuracy **0.789**, day-guard AUC 0.778, later-era adults **8/10** under the frozen cutoff 4.337, and **OVERALL VERDICT: INCONCLUSIVE**. No role table is written. Add `--followup` for the exploratory same-unit, same-year comparison added after the verdict, with 6 above, 4 below and 1 tie. The age labels inside the script come from the two theses cited on the theory page.
+Expect 5 immature and 9 adult older-era whales, **AUC 0.711**, within-unit shuffle **62/360**, unit-held-out balanced accuracy **0.789**, day-guard AUC 0.778, later-era adults **8/10** under the frozen cutoff 4.337, and **OVERALL VERDICT: INCONCLUSIVE (A inconclusive, day guard pass, B pass)**. It runs in well under a second with the standard library. No role table is written, and the dialogue file is hashed only if `--dialogues` is given.
+
+Add `--followup` for the sections written after the verdict: the exploratory same-unit, same-year comparison (6 above, 4 below, 1 tie), the labelled older-era adults with no 2005–2010 codas (Atwood, Lady Oracle), and the exploratory sensitivity that drops 2014–2016 codas credited to two tag wearers (6052 R20 4.41 → 3.00, later era 9/10). The output without `--followup` is byte-identical to the scoring run at commit `a1d243d`.
+
+The independent check is a second, separately written implementation of the decisive counts:
+
+```sh
+python3 -I experiments/role_from_voice_check.py "$D/S01/DominicaCodas.csv"
+```
+
+It prints AUC 0.7111, `within-unit perm 62 / 360`, `pooled MW 240 / 2002`, `LOUO ... BA 0.7889`, `guard AUC 0.7778 5 vs 9`, `c* 4.337` and `B specificity 8 / 10`. The age labels inside both scripts come from [S15](../SOURCES.md#s15-gero-thesis) and [S16](../SOURCES.md#s16-konrad-thesis); manual decisions are limited to those labels, fixed in the plan before scoring.
 
 ## Contributions
 

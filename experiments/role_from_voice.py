@@ -9,10 +9,14 @@ Standard library only. No downloads. Checks SHA-256 of every input.
   python3 -I experiments/role_from_voice.py --codas "$D/S01/DominicaCodas.csv" \
       [--followup] [--dialogues "$D/S01/sperm-whale-dialogues.csv" --roles-out DIR]
 
---followup adds an exploratory section written after the verdict was seen.
+--followup adds sections written after the verdict was seen: an exploratory
+same-unit, same-year comparison, and (added at finalization, after the
+independent check) the older-era labelled whales with no codas plus a
+sensitivity that drops 2014-2016 codas credited to two tag wearers.
 
-The dialogue file is read only if the overall verdict is "supported for
-transfer"; otherwise no role label is written for any voice.
+If --dialogues is given its SHA-256 is checked, but the file is read only if
+the overall verdict is "supported for transfer"; otherwise no role label is
+written for any voice.
 """
 import argparse
 import csv
@@ -179,7 +183,8 @@ def load(path):
             rows.append({"date": date, "year": int(date[:4]), "era": era,
                          "type": r["CodaType"], "idn": r["IDN"].strip(),
                          "unit_col": r["Unit"], "noise": r["CodaType"].endswith("-NOISE"),
-                         "row": r["codaNUM2018"]})
+                         "row": r["codaNUM2018"], "nclicks": int(r["nClicks"]),
+                         "icis": [float(r[f"ICI{k}"]) for k in range(1, 10)]})
     return rows
 
 
@@ -243,6 +248,8 @@ def main():
     ap.add_argument("--followup", action="store_true",
                     help="also print the exploratory follow-up added after the verdict was seen")
     args = ap.parse_args()
+    if args.dialogues:
+        check(args.dialogues, "dialogues")
     rows = load(args.codas)
 
     print(f"DominicaCodas rows {len(rows)}; noise-typed {sum(r['noise'] for r in rows)}; "
@@ -377,6 +384,8 @@ def main():
           "'supported for transfer'. No role table is produced.")
     if args.followup:
         followup(rows)
+        coverage_note(rows)
+        double_credit(rows, cstar)
 
 
 def followup(rows):
@@ -407,6 +416,54 @@ def followup(rows):
         print(f"  {u} {y} {idn} {LABELS[idn][0]:10} n {sum(by[(u, y, idn)].values()):3} R10 {v:.2f} "
               f"vs adult mean {m:.2f} ({len(ad)} adults) -> {res}   [{top}]")
     print(f"  immature whale-years: {dict(tally)}")
+
+
+
+def coverage_note(rows):
+    """Added at finalization: labelled whales that have no codas in an era."""
+    print("\n== FINALIZATION NOTE · labelled whales with no codas in an era (not abstentions) ==")
+    for era, pos in ((OLD, 2), (NEW, 3)):
+        seen = {r["idn"] for r in rows if r["era"] == era}
+        absent = [f"{i} {v[0]}" for i, v in sorted(LABELS.items()) if v[pos] and i not in seen]
+        print(f"  {era}: {', '.join(absent) or 'none'}")
+
+
+def double_credit(rows, cstar, tol=0.0011):
+    """Added at finalization, after the independent check. Exploratory.
+
+    The plan assumed one DominicaCodas row per coda. In 2014-2016 the same
+    coda can appear under two tag wearers: same date, same nClicks and every
+    ICI within 1.1 ms (the plan's own matching tolerance). Both copies are
+    dropped and later-era R20 is recomputed under the frozen cutoff c*.
+    """
+    print("\n== SENSITIVITY (exploratory, added after the independent check) · "
+          "2014-2016 codas credited to two tag wearers ==")
+    late = [r for r in rows if r["era"] == NEW and r["idn"] in LABELS and LABELS[r["idn"]][3]]
+    groups = defaultdict(list)
+    for r in late:
+        groups[(r["date"], r["nclicks"])].append(r)
+    flagged, pairs = set(), Counter()
+    for g in groups.values():
+        for x, y in combinations(g, 2):
+            if x["idn"] != y["idn"] and all(
+                    abs(a - b) <= tol + 1e-9 for a, b in zip(x["icis"][:x["nclicks"] - 1], y["icis"][:y["nclicks"] - 1])):
+                flagged.update((x["row"], y["row"]))
+                pairs[(x["date"], *sorted((LABELS[x["idn"]][0], LABELS[y["idn"]][0])))] += 1
+    for (d, a, b), n in sorted(pairs.items()):
+        print(f"  {d} {a} / {b}: {n} matching row pairs")
+    kept = [r for r in rows if not (r["era"] == NEW and r["row"] in flagged)]
+    before = {r["idn"]: r for r in unit_table(rows, NEW) if r["eligible"]}
+    after = unit_table(kept, NEW)
+    adults = [r for r in after if r["eligible"] and r["label"] == A]
+    for r in sorted(after, key=lambda r: r["idn"]):
+        b = before.get(r["idn"])
+        old_s = f"{b['score']:.2f} (n {b['n']})" if b else "abstain"
+        new_s = f"{r['score']:.2f} (n {r['n']})" if r["eligible"] else f"abstain (n {r['n']})"
+        lab = (I if r["score"] > cstar else A) if r["eligible"] else "-"
+        print(f"  {r['idn']:5} {r['name']:13} {r['label']:9} R20 {old_s:>14} -> {new_s:>16} -> {lab}")
+    spec_n = sum(r["score"] <= cstar for r in adults)
+    print(f"  Specificity after dropping double credits {spec_n}/{len(adults)} under frozen c* = {cstar:.3f} "
+          "(the planned verdict is unchanged; this is not a re-score)")
 
 
 if __name__ == "__main__":
