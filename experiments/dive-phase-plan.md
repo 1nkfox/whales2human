@@ -225,3 +225,20 @@ and both error sums at the primary setting.
    - The caller's reference was checked to ignore the caller's future:
      removing all of its later dives left the reference and the period
      unchanged.
+
+2. **First score, commit `9a93a15`, full draws, nothing changed.**
+   137 eligible cases on seven dates (59, 11, 6, 24, 4, 28 and 5), seven
+   fewer than the plan's count because of the coverage rule in entry 1.
+   Pooled skill −0.0037 against a shared-day null of −0.0141 (SD 0.0215),
+   one-sided p = .33. Phase brought the forecast closer in 53 cases and
+   took it farther in 84. Four dates score and one has positive held-out
+   skill (+0.0005). Strangers −0.0001. The planted pull was detected in
+   9.8% of draws at 3 minutes, 18.8% at 5, 44.6% at 8 and 71.2% at 12, so
+   no grid value reaches .80 and the upper bound is above the grid. By the
+   frozen rule the verdict is **inconclusive**: nothing points to
+   coupling, and the test as frozen could not have shown a pull of even
+   12 minutes. The reason is visible in the date table. The outcome has a
+   standard deviation of 31 minutes overall, and the 2005 date alone has
+   a root mean squared error of 47.7 minutes against 5.6 to 14.0 on the
+   other six. With squared error pooled over cases, 2005 carries almost
+   all of the score. I did not foresee that when freezing the plan.
