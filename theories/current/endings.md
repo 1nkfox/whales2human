@@ -14,7 +14,7 @@ Compare with calls at the same click number, elapsed time and initial pace. Repe
 
 ## First check on existing annotations
 
-[@pafs](https://github.com/pafs) · PR pending · [plan](../../experiments/endings-followup-plan.md) committed before scoring · sensitivity check on the Dominica development dates, not confirmation.
+[@pafs](https://github.com/pafs) · [PR 149](https://github.com/DenisSergeevitch/whales2human/pull/149) · [plan](../../experiments/endings-followup-plan.md) committed before scoring · sensitivity check on the Dominica development dates, not confirmation.
 
 If a W01 ending were a cut through one continuing train, the same whale label should often resume soon after the annotated last click. Of 54 matched forecasts, 43 had a documented follow-up for the forecast and at least one peer. After **0 of 43** did it resume within 0.3 s, against **0.00** expected from the same peers. At 0.5 s the count was **2 of 43** against **1.50**. Forecast endings and peer endings were followed after median gaps of 2.9 s and 3.1 s. Seven of 74 forecasts had no later call by the same label in their file. Within two clicks held for 65 of the 67 forecasts that had one.
 
