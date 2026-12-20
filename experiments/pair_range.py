@@ -7,7 +7,7 @@ in the distance r. Links in both directions separate the clock trend rho.
 
     python3 -I experiments/pair_range.py "$D"            # acoustic part only
     python3 -I experiments/pair_range.py "$D" --depth    # + S06 vertical rival
-    python3 -I experiments/pair_range.py --selftest      # floor-index test
+    python3 -I experiments/pair_range.py --selftest      # floor-index and fit tests
 """
 import argparse
 import csv
@@ -257,6 +257,15 @@ def selftest():
              for t, s_ in [(0, 1), (10, -1), (20, 1), (30, -1), (40, 1), (50, -1)]]
     b = score(links)
     assert b["kind"] == "two-way" and abs(b["v"] + 1) < 1e-6 and abs(b["rho"] - 1e-4) < 1e-9
+    # Post hoc (added after review, not in the frozen plan): one real caller on
+    # tag a, credits alternating a/b, true 6 m approach over 120 s, zero clock
+    # drift. The two-way fit cannot tell this from fixed range plus clock drift:
+    # it returns no range change, q = 0 and -33.3 ppm of "drift".
+    one = [dict(ta=float(t), s=1 if i % 2 == 0 else -1, d=5 + (50 - 0.05 * t) / C)
+           for i, t in enumerate(range(0, 121, 10))]
+    b = score(one)
+    assert b["kind"] == "two-way" and classify(b) == "stable"
+    assert abs(b["dr"]) < 1e-6 and abs(b["r0"]) < 1e-6 and abs(b["rho"] * 1e6 + 100 / 3) < 1e-6
     print("selftest passed")
 
 
@@ -369,7 +378,8 @@ def exploratory(links):
     q = c * (d for codas credited to tag a - d for codas credited to tag b) / 2
     after removing a linear clock trend fitted jointly. If each credited
     caller is right, q is the extra path to the other tag. If both groups
-    came from one source, q is near zero whatever the distance.
+    came from one source, q is near zero whatever the distance, and any real
+    range trend of that source is absorbed into the fitted clock trend.
     """
     print("\n## Exploratory, after scoring: two-way path difference q per tag pair")
     for key in sorted(links):
@@ -426,7 +436,7 @@ def summarize(results, depth):
     print(f"  without {big}: closing {kk}/{nn}" + (f" = {kk / nn:.3f}" if nn else ""))
     tw = [s for s in results if s["kind"] == "two-way"]
     cc, kk, nn = tally(tw)
-    print(f"  two-way (drift-free) bouts {len(tw)}: closing {cc['closing']} opening {cc['opening']} "
+    print(f"  two-way (drift-free only if credits are right) bouts {len(tw)}: closing {cc['closing']} opening {cc['opening']} "
           f"stable {cc['stable']}")
     ow = [s for s in results if s["kind"] == "one-way"]
     robust = [s for s in ow if s["drift_bound"] is not None and abs(s["dr"]) > s["drift_bound"] + MIN_STEP]

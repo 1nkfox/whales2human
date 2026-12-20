@@ -1562,6 +1562,13 @@ both tags, 111 with role 1 on neither, 21 with a competing click and 33
 outside the ±1.5 s window. They form 18 bouts, 12 qualifying and 6 excluded.
 The score is closing 0, opening 3 and stable 9. With 1536 m/s it is 0, 4 and
 8. The frozen verdict is inconclusive with fewer than six non-stable bouts.
+These classes assume the caller credits are right. If one source made the
+codas, a real range change is fitted as clock drift and scored stable, so
+the 0 closing does not exclude closing. `--selftest` now also checks this
+case (post hoc): one caller, alternating credits, a true 6 m approach over
+120 s and zero drift give a stable bout with −33.3 ppm of fitted drift. The
+selftest output is unchanged (`selftest passed`), and so is the bout output
+apart from the two-way label (earlier version: `two-way (drift-free) bouts`).
 The two-way bouts give q = 0.37, 1.89 and 2.74 m. The exploratory day fits give
 q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the

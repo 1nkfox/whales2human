@@ -8,7 +8,11 @@ arrival times to track the distance between the two animals during
 calling bouts. In **0 of 12** qualifying bouts did the distance shrink. It
 grew in 3 and stayed within the noise floor in 9. The frozen rule needs six
 bouts that changed before it can decide, so the result is inconclusive.
-No bout showed relative motion above 0.14 m/s.
+No bout showed relative motion above 0.14 m/s. These counts assume each
+caller credit is right. If the codas in a bout came from one source, a real
+approach or retreat is fitted as clock drift and scored as stable (see
+[below](#exploratory-what-the-two-way-delays-imply)), so "no bout closed"
+does not exclude closing.
 
 An exploratory check after scoring is more important for other work. In
 every bout that had links in both directions, codas credited to opposite
@@ -33,7 +37,8 @@ clock, so the difference d = t_b − t_a also contains a clock offset and a
 slow clock drift. Within a bout of linked codas, changes in d therefore
 track changes in distance. When both whales call in the same bout, a joint
 fit separates drift (same sign for both directions) from distance (opposite
-sign). We used 1500 m/s for sound speed. With 1536 m/s, no bout closed and
+sign). That separation holds only if the two directions really come from
+the two different whales. We used 1500 m/s for sound speed. With 1536 m/s, no bout closed and
 4 grew.
 
 The cue is a credited coda heard on both tags. The recipient is the other
@@ -105,8 +110,9 @@ the change exceeds 3 m and twice its standard error.
 | 2016-05-12 | 1 | 0 | 1 | 0 |
 | **All** | **12** | **0** | **3** | **9** |
 
-Without the dominant date, 31 March 2015, the score is 0 of 2 bouts closing. The three drift-free two-way
-bouts gave 0 closing, 1 opening and 2 stable. Only one one-way bout had a
+Without the dominant date, 31 March 2015, the score is 0 of 2 bouts closing. The three two-way
+bouts gave 0 closing, 1 opening and 2 stable. They are drift-free only if
+their credits are right; see the source/clock ambiguity below. Only one one-way bout had a
 drift bound from the same pair, 2.7 m. Its 1.3 m change was below that bound.
 The other eight one-way bouts have no drift bound. The two-way fits found
 clock drifts of 3–47 ppm, enough to create or hide changes of several metres
@@ -150,17 +156,33 @@ Two explanations fit.
    whales came from one animal, q is zero whatever the distance. On 119,
    37 of 77 candidate links already carry role 1 on both tags.
 
-Both readings agree that the credited caller–listener geometry stayed
-nearly fixed whenever a coda was linked. Either reading limits any
-paired-tag test that treats the role-1 tag as the caller: timing cannot
-confirm which whale called.
+Under the second reading the timings say nothing about geometry. If one
+source made every linked coda, d = t_b − t_a follows that source's range
+difference to the two tags whatever the credit. The joint fit then gives
+q ≈ 0 and absorbs any real range trend into the clock term. A synthetic
+check (post hoc, now in `--selftest`) shows this: one caller on tag a,
+credits alternating, a true 6 m approach over 120 s and zero clock drift.
+The two-way fit returns a 0.0 m change, q = 0, zero residuals and
+−33.3 ppm of "drift", and the bout is scored stable. The fitted drifts in the
+three two-way bouts (−3.3, +27.1 and +47.2 ppm over 134, 134 and 57 s) would
+equal real range trends of 0.7, 5.4 and 4.0 m at 1500 m/s. So the data do not show that the pair's geometry
+stayed fixed. The source/clock ambiguity is unresolved. Real closing or
+opening could have happened in any bout, the two-way bouts included. Either
+reading still limits any paired-tag test that treats the role-1 tag as the
+caller: timing cannot confirm which whale called.
+
+*Earlier version (withdrawn after review, 2026-12-20):* "Both readings agree
+that the credited caller–listener geometry stayed nearly fixed whenever a
+coda was linked." That holds only for the first reading.
 
 ## What this cannot show
 
 - No silent baseline exists. Distance is visible only while codas are being
   linked. A pair that approached between bouts would not be seen.
 - Most one-way bouts have no drift bound. The two-way bouts are the only
-  drift-free evidence, and there are three.
+  drift-free evidence, and there are three. Even they are drift-free only if
+  their credits are right. With one source, a real range change and clock
+  drift give the same delays, so 0 of 12 closing cannot exclude closing.
 - The tag-to-sound-source geometry on each whale is unknown, so q is not a
   distance between animals.
 - The 2015-04-01 and 2016 dates were spent for other questions. These
@@ -188,4 +210,6 @@ classes and the three two-way q values (0.37, 1.89, 2.74 m). It is a
 calculation check on the same data, not a replication. The script's
 `--selftest` checks that a depth sample after a link time cannot enter a
 depth value and that the joint fit recovers a synthetic distance and clock
-trend.
+trend. A second fixture, added after review, shows that one source with
+alternating credits and a real 6 m approach is scored stable, with the
+approach fitted as clock drift.
