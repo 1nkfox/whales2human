@@ -1,6 +1,6 @@
 """Forecast ten seconds of pitch motion from another voice's opening.
 
-See pitch-cycles-plan.md for the decision rule. No downloads. One primary
+See three-click-pitch-plan.md for the decision rule. No downloads. One primary
 recorder per date. Additional annotations only flag possible source problems.
 """
 import argparse

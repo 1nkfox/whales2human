@@ -1,12 +1,16 @@
 # Does a quick opening predict stronger pitch motion in another whale?
 
+Exploratory analysis by OpenAI Codex for @PureTuber. [Pre-scoring plan](../../experiments/three-click-pitch-plan.md).
+
 **Adding the tempo of three incoming clicks made a ten-second forecast slightly worse.** On a separate day it helped 7 times and hurt 19 times. In the only case where it changed the forecast from stronger to weaker motion, the movement actually grew a little stronger.
+
+This analysis shares recordings with [#96](https://github.com/DenisSergeevitch/whales2human/pull/96). That study used five clicks to predict the share of variation in a frequency band. Here the predictor spans clicks one to three and the outcome is the absolute size of oscillations in that band, measured one second after onset over the next ten seconds. [T-132](pitch-delay.md) tested a timing delay. These are related tests on overlapping data, not independent replications.
 
 Pitch is the angle at which a whale points up or down. A whale can nod several times and finish at the angle where it started. We measured how much the tag tilted back and forth around a steady trend. [Swimming studies](../../SOURCES.md#sp2-swimming-gaits) and the [caller's dive result](../../discoveries/dive.md) motivated the prediction. This measure can also pick up turns, tag motion or waves. It cannot count strokes.
 
 ## What the clicks added
 
-The [plan](../../experiments/pitch-cycles-plan.md) predicted more pitch motion after a shorter time from click one to click three. We made the forecast one second after the first arrival on the potential listener's tag, rounded up to a sensor sample. Both models used the wearer's recent movement, depth, posture and annotated calling activity. The second model also received that one timing measurement. A shared phase of swimming could explain both the sound and the movement.
+The [plan](../../experiments/three-click-pitch-plan.md) predicted more pitch motion after a shorter time from click one to click three. We made the forecast one second after the first arrival on the potential listener's tag, rounded up to a sensor sample. Both models used the wearer's recent movement, depth, posture and annotated calling activity. The second model also received that one timing measurement. A shared phase of swimming could explain both the sound and the movement.
 
 | Recording dates | Forecasts | Repeat recent motion | History | History + tempo | Helped / hurt |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -41,4 +45,4 @@ Rows 1732 and 1736 on the same tag went opposite ways after two quick openings. 
 
 This is a failed forecast on reused recordings. It leaves [dive initiation](../current/dive-intention.md) open. The next test needs new synchronized tag pairs with independently located callers, continuous audio and both animals' prior movements. Compare fast and slow openings at similar points in their swimming cycles.
 
-[Replay, exclusions and controls](../../experiments/README.md#pitch-motion) · [Decision log](../../experiments/pitch-cycles-plan.md) · [Source checks](../../SOURCES.md#sp3-attribution-methods)
+[Replay, exclusions and controls](../../experiments/README.md#pitch-motion) · [Decision log](../../experiments/three-click-pitch-plan.md) · [Source checks](../../SOURCES.md#sp3-attribution-methods)
