@@ -284,6 +284,34 @@ Expect 72 pairs, four close forecasts at 26.455 ms MAE before and
 after shifting, 26/30 wider forecasts scored. Zero pairs on the other
 dates or with reversed channels.
 
+## Two tags on one whale
+
+[Source check](../theories/failed/two-tags.md) · [Plan](two-tags-plan.md) ·
+[S160W](../SOURCES.md#s160w-norway-2019-paired-tags) ·
+[S164F](../SOURCES.md#s164f-double-deployments).
+Run from the root with an empty external D, Python 3.14.8 and curl.
+The only manual assignments come from the field tables.
+
+```sh
+f=Supplementary_data.Rdata
+curl -fsSL --retry 2 "https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/$f" -o "$D/$f"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install rdata==1.1.0 numpy==2.5.5 pandas==3.1.2 xarray==2026.12.0
+"$P" -I experiments/two_tags.py "$D/$f" --details
+```
+
+Check nearest / completed errors of 0 / 154 on 558 and 133 / 251
+on 1,144. The R reader warns about time classes and returns numeric
+epoch seconds. The script checks the file hash and exact minute steps.
+Cases print A, B, B row, prior B row, nearest, completed and guarded
+A rows, signed A minus B start in seconds, absolute depth difference
+in metres, B baseline mask, then B, prior B, nearest, completed and
+guarded buzz flags. Rows are one-based positions in mtab. An independent
+nearest-time and backward join matched all 8,378 directional rows,
+depths and flags. A separate interval check matched all contradiction
+counts. Reverse views reuse the same observations.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).

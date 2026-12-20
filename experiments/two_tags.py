@@ -69,6 +69,25 @@ def align(data, a, b, details):
     return np.array(rows, dtype=float).reshape(-1, 9)
 
 
+def common_starts(data, a, b):
+    at, _, _, ay, _, _ = data[a]
+    bt, br, _, by, _, _ = data[b]
+    possible, conflicts = 0, []
+    for i in np.flatnonzero(by == 1):
+        # A bins sharing any time with [t, t + 60 s).
+        t = bt[i]
+        if t < at[0] or t > at[-1]:
+            continue
+        overlap = ay[(at < t+MINUTE) & (at+MINUTE > t)]
+        if np.isin(overlap, [0, 1]).all():
+            possible += 1
+            if not overlap.any():
+                conflicts.append(br[i])
+    print("B positive / covered / contradictions / example",
+          int((by == 1).sum()), possible, len(conflicts),
+          conflicts[0] if conflicts else "-")
+
+
 def compare(label, rows):
     if not len(rows):
         print(label, "no cases")
@@ -104,6 +123,7 @@ def report(data, pairs, details, rng):
     rates = {}
     for a, b in pairs:
         rows = align(data, a, b, details)
+        common_starts(data, a, b)
         v = compare(a+" to "+b, rows)
         compare("B baseline only", rows[rows[:, 3] == 1])
         if v is not None:
