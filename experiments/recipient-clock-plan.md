@@ -119,3 +119,30 @@ eligible for a cue. No new parameters chosen on transfer.
 Freeze code before scoring. Verify with a second calculation from
 the original files. Use an independent date as the uncertainty unit
 and report influence of recordings. No raw annotations in the tree.
+
+## After the primary scores, before the following stress tests
+
+The transfer result (97 on matched opportunities vs 59.81 shifted
+and 93.03 matched by age) might come from requiring a later B mark
+and interior coverage. The forward forecast also lost to onset timing.
+Keep the original rules and scores. Test the following possible
+objections separately. These are diagnostics, with no new pass rule.
+
+* Keep exactly the same eligible anchors and comparison intervals.
+  Replace the matched point in each interval by a uniformly random
+  time from its start until the next B start or the last mark minus
+  3.5 s, whichever comes first. Use the one point if the span is
+  zero. Integrate exactly and weight intervals equally as before.
+  Also weight by available time. Report how far these predictions
+  move from the ordinary rotations toward the observations. The set
+  of intervals still depends on the observed age.
+* Could information from later in the recording be essential?
+  Require a previous B mark and 3.5 s to the last annotation at
+  the anchor, but no subsequent B mark. Match only to earlier
+  intervals whose next B start and 3.5 s outcome are known by E.
+  Report both this sample and its intersection with the primary one.
+* Is the forecast loss an artifact of entering both similar cues
+  together? Fit the actual cue alone on top of the original history
+  model. Compare with the constant-duration cue alone on exactly
+  the original folds. Separately count transfer hits and predictions
+  where the two cues disagree.
