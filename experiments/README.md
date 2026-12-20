@@ -190,6 +190,50 @@ other CSV rows (one-based with header), seconds since other start,
 observed log movement, baseline, update and squared-error saving.
 Offsets in samples label the earlier-motion and clock controls.
 
+## Buzz peaks and pitch
+
+[T-119](../theories/failed/buzz-peaks.md) · [Plan and decisions](buzz-peaks-plan.md)
+· [Python replay](buzz_peaks.py). Use [S101B](../SOURCES.md#s101b-buzz-tables)
+Data Sheet 1. The script checks SHA-256 and reads only the buzz CSV
+inside the archive. The [2005](../SOURCES.md#s95t-norway-deployment-clocks)
+and [2017](../SOURCES.md#s101t-paired-tag-times) UTC offsets are transcribed
+in the script. No manual matching or audio review is required. Tested
+on macOS with Python 3.14.7 and NumPy 2.5.3.
+
+```sh
+D="$(mktemp -d)"
+curl -fsSL --retry 2 'https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1' -o "$D/buzz.zip"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.3
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --details
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --test --details
+```
+
+The first command with the script uses only 2005. The second includes
+both test groups, now used. Omit `--details` for summaries. Expect
+294 training cases and a standardized peak slope of −.00179401.
+For the 209 test cases expect context .01693465, peaks .01694876,
+102 closer, 107 worse and rotation tail .954. The hindsight bounds
+are 0.582069% and 0.003437%. The separate post hoc adjacency analysis
+has 33 cases, 22 closer and rotation tail .607.
+
+Each `case` line gives clock shift in seconds (0 for primary), table
+IDs for B, previous B and A, seconds since A ended, observed square
+root of pitch variance, four forecasts and the final two squared errors.
+`skip` gives the first failed check for a B row. Hours past 23 continue
+from deployment midnight. For a spot check find `case 0 sw17_182b_84`.
+The other IDs should be `sw17_182b_83` and `sw17_182a_76`. Expect
+57.4 s elapsed and squared errors .07089905 and .07203787.
+
+A second Codex agent worked from the plan and public table using UTC
+datetimes, integer microseconds, SQL joins and augmented least squares.
+All 503 primary triples matched. Outcomes and predictions agreed to
+within 10⁻¹² at printed precision. A separate calculation checking
+positive and negative weights verified all four bounds. The stricter
+33 cases were also recounted. These independent calculations checked
+the same recordings. The commands above run the published replay only.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).

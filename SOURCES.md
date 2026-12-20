@@ -20,6 +20,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) | [T-11](theories/failed/overlap.md) | Reuse [S01](#s01-dominica-dialogues) dialogues and [S04](#s04-may-recordings) worksheets from [W03](discoveries/paired-starts.md) sources for within-call timing and role assignments. Use [S05](#s05-birth-encounter) Haifa annotations from [W01](discoveries/closing.md) for a separate segment-local overlap comparison. No new data. |
 | 2026-12-20 | @vezmenov · [#29](https://github.com/DenisSergeevitch/whales2human/pull/29) | [T02](theories/current/array-pace.md) | Reuse the [S09](#s09-whalesonic) archive from F01. Select six dates, extract four-channel pulses on two buoys, match by delays and forecast gaps. |
 | 2026-12-20 | @vezmenov · [#37](https://github.com/DenisSergeevitch/whales2human/pull/37) | [T-37](theories/current/entry-motion.md) | Reuse [S01](#s01-dominica-dialogues) and [S06](#s06-depth-and-posture) from W02. Add 10 Hz acceleration differences and the sw103a motion file. Match [S19A](#s19a-retagged-deployment) sw103a starts from [#19](https://github.com/DenisSergeevitch/whales2human/pull/19) to the same deployment. |
+| 2026-12-20 | @ildarshidullin-png · [#119](https://github.com/DenisSergeevitch/whales2human/pull/119) | [T-119](theories/failed/buzz-peaks.md) | Reuse [S101B](#s101b-buzz-tables), [S101T](#s101t-paired-tag-times) and [S95T](#s95t-norway-deployment-clocks) from [#101](https://github.com/DenisSergeevitch/whales2human/pull/101) and [#95](https://github.com/DenisSergeevitch/whales2human/pull/95). Align seven tags by attachment time, compare earlier rate peaks with pitch variation on another tag, rotate counts and bound forecast gains. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -90,6 +91,52 @@ Udit Goenka, [Autoresearch v2.2.2](https://github.com/uditgoenka/autoresearch/tr
 ## S19A Retagged deployment
 
 **Maor Assayag, Shane Gero, Orr Paradise and Roee Diamant**. [Exploring statistical relations between coda sequences of Dominica sperm whale pairs](https://doi.org/10.1080/09524622.2026.2684665), *Bioacoustics* (2026). Field recordings by the Dominica Sperm Whale Project. We use the authors’ [retagged table](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv), SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`. Only sw103a, 12 April 2016, using their focal assignment, REC, start times and click intervals. We reconstruct click times and discard pairing and derived history fields. Other tags overlap earlier material. The [repository license](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/LICENSE) is Apache 2.0. No separate dataset license identified. Link only.
+
+## S95T Norway deployment clocks
+
+Valeria Teloni, Mark P. Johnson, Patrick J. O. Miller and Peter T. Madsen,
+[Shallow food for deep divers. Dynamic foraging behavior of male sperm whales in a high latitude habitat](https://doi.org/10.1016/j.jembe.2007.10.010),
+*Journal of Experimental Marine Biology and Ecology* (2008).
+Credit the 2005 field and acoustic team. T-119 uses Table 1 UTC tag-on
+times of 199a/b/c, 18 July 2005. [Article PDF](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/04/teloni_et_al_2008a.pdf)
+SHA-256 `2ff54b9186b8a87b1600a0ccba0c48468d2ebc3167c266f7e14f37c262860d5f`.
+No open license assumed. Link only. Same clocks as [#95](https://github.com/DenisSergeevitch/whales2human/pull/95).
+
+## S101B Buzz tables
+
+Saana Isojunno and Patrick J. O. Miller,
+[Movement and Biosonar Behavior During Prey Encounters Indicate That Male Sperm Whales Switch Foraging Strategy With Depth](https://doi.org/10.3389/fevo.2018.00200),
+*Frontiers in Ecology and Evolution* (2018). Fieldwork and data access
+by Mark Johnson, Peter Madsen, the 3S crews and research teams. Credit
+the authors for acoustic audits, detection, filtering, classifications
+and movement measurements. The article is CC BY. No separate supplement
+license assumed. We report derived scores and row locators only.
+
+- [Data Sheet 1](https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1),
+  SHA-256 `2b11e1a81e552916a49a3a494ad588dddaa992a8d728b25bd2f1cdc9897b7be5`.
+  Only `IsojunnoMiller_2018_btab.csv` for sw05_199a/b/c, sw17_182a/b
+  and sw17_186a/b. Reconstruct chronology using starts and durations.
+  Use the presence of a class for study inclusion, earlier movement,
+  depth, peak counts, rates and quality for prediction, and pitch variance
+  for scoring. No R objects or raw click data used.
+- [Supplementary Table 2](https://public-pages-files-2025.frontiersin.org/articles/417124/file/Table_2.DOCX/417124_supplementary-materials_tables_2_docx/1),
+  SHA-256 `2e9516dfbd40c5e72aff419fd97e84b04e7912011ead343e02e344986551b0c1`,
+  for field definitions and filtering. Same archive and IDs as
+  [#101](https://github.com/DenisSergeevitch/whales2human/pull/101).
+
+## S101T Paired tag times
+
+Frans-Peter Lam, Petter H. Kvadsheim, Saana Isojunno, Sander van
+IJsselmuide, Paul J. Wensveen, Rune Roland Hansen, Lise D. Sivle,
+Lars Kleivane, Lucía Martina Martín López, Benjamin Benti, René Dekeling
+and Patrick J. O. Miller, [The 3S-2017 cruise report](https://publications.tno.nl/publication/34627071/pohdo8/TNO-2018-R10958.pdf),
+TNO 2018 R10958 (2018), SHA-256
+`1a3e36322a4ab6c0104925e7a4bc829a7347bf060e8b95fb05a7310462c50889`.
+Tables 3.7–8 give tag attachment, detachment and experimental runs
+for the July 1 and 5 pairs. Read compact UTC times as HH:MMSS.
+Appendix C describes the magnetometer concern that informed our choice
+of pitch. © TNO, all rights reserved. No reports or positions included.
+Same 2017 report as [#101](https://github.com/DenisSergeevitch/whales2human/pull/101).
 
 ## Adding credit
 

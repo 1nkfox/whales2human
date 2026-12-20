@@ -272,7 +272,7 @@ def rotations(cases, model, observed):
           "tail", f"{tail:.3f}")
 
 
-def challenge(cases, losses, records):
+def challenge(cases, losses, records, model):
     def adjacent(c):
         return c.p.end < c.a.end and not any(
             r.tag == c.a.tag and c.a.start < r.start <= c.b.start for r in records[c.b.day])
@@ -302,6 +302,18 @@ def challenge(cases, losses, records):
         report(label, cases, losses, keep)
         for day in (JUL1, JUL5):
             report(label + " " + day, cases, losses, lambda c: keep(c) and c.b.day == day)
+    index = [i for i, c in enumerate(cases) if adjacent(c)]
+    subset = [cases[i] for i in index]
+    print("post hoc adjacency only")
+    breakdown(subset, losses[index])
+    rotations(subset, model, losses[index])
+    changes = losses[index, 2] - losses[index, 3]
+    omissions = []
+    for i, case in enumerate(subset):
+        remaining = subset[:i] + subset[i+1:]
+        omissions.append((weights(remaining) @ np.delete(changes, i), case.b.key))
+    for gain, key in (min(omissions), max(omissions)):
+        print("adjacency omit", key, "gain", f"{gain:.10f}")
 
 
 def main():
@@ -323,7 +335,7 @@ def main():
             report(f"test {shift:+d}s", cases, losses)
             if shift == 0:
                 rotations(cases, models[-1], losses)
-                challenge(cases, losses, records)
+                challenge(cases, losses, records, models[-1])
                 cue_model = fit(training, 20, cue=True)
                 for day in (JUL1, JUL5):
                     direction([c for c in cases if c.b.day == day], models, cue_model)
