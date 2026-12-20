@@ -1,14 +1,15 @@
 """Exact integration over relative phase. Sampling probabilities are for the controls only."""
 
 import sys
-from collections import Counter, defaultdict
+from collections import Counter
+from math import lcm, prod
 from pathlib import Path
-from math import prod, lcm
 from statistics import median
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from runs import S, date, read, prepare, windows
-from runs import selected
+import itertools
+
+from runs import S, date, prepare, read, selected, windows
 
 
 def score(stream):
@@ -51,7 +52,9 @@ def score(stream):
 def integrate(v, moving, mode):
     fixed = [(2 * x.t, x.who) for x in v if x.who != moving]
     mobile = [(2 * x.t, x.who) for x in v if x.who == moving]
-    period = v[-1].t - v[0].t + round(median(y.t - x.t for x, y in zip(v, v[1:])))
+    period = (
+        v[-1].t - v[0].t + round(median(y.t - x.t for x, y in itertools.pairwise(v)))
+    )
     start = v[0].t
     lo, hi = (0, period) if mode == "circle" else (-2 * S, 2 * S)
     cuts = {lo, hi}
@@ -70,7 +73,7 @@ def integrate(v, moving, mode):
                     cuts.add(w - m)
     cuts = sorted(cuts)
     dist = Counter()
-    for a, b in zip(cuts, cuts[1:]):
+    for a, b in itertools.pairwise(cuts):
         delta = a + b
         if mode == "circle":
             y = [
@@ -127,7 +130,7 @@ def compare(parts, mode, move):
                 "after switch",
                 after,
             )
-        who = sorted(set(x.who for x in v))[move]
+        who = sorted({x.who for x in v})[move]
         d = integrate(v, who, mode)
         z = sum(d.values())
         c = Counter()

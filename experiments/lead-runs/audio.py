@@ -1,16 +1,17 @@
 """Search selected 120 kHz clips for *native-scale* timing, with cross-day controls."""
 
 import sys
-from pathlib import Path
+from collections import Counter, defaultdict
 from hashlib import sha256
-from collections import defaultdict, Counter
 from itertools import accumulate, combinations
+from pathlib import Path
+
 import numpy as np
-from scipy.ndimage import maximum_filter1d
 from scipy.io import wavfile
+from scipy.ndimage import maximum_filter1d
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from runs import read, S
+from runs import S, read
 
 FS = 120000
 TARGET = {*range(2754, 2770), *range(2684, 2700)}

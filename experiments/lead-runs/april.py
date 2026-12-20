@@ -1,16 +1,16 @@
 """Selected 1 April example, both receivers. Output only marked timing diagnostics."""
 
-import sys
 import json
+import sys
+from collections import Counter
+from itertools import accumulate
 from pathlib import Path
 from statistics import median
-from itertools import accumulate, product
-from collections import Counter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from runs import read, prepare, windows, MS, S, screen, starts
-from views import link_index, associations, anchors, unique
 from clocks import shifted
+from runs import MS, S, prepare, read, screen, starts, windows
+from views import anchors, associations, link_index, unique
 
 
 def offsets(a, b):
@@ -186,7 +186,7 @@ def match(raw, b):
                 "length",
                 n,
                 "sets",
-                len(set((q, j) for q, j, _, _ in solutions)),
+                len({(q, j) for q, j, _, _ in solutions}),
                 "assignments",
                 len(solutions),
             )
@@ -221,11 +221,11 @@ def match(raw, b):
         for rec, cs in base.items():
             if any(a.row in (2684, 2754) for a in cs):
                 f, r = link_index(base, other)
-                w = [
+                w = next(
                     e
                     for e in windows(prepare({rec: cs})[0], 100)
                     if e.calls[0].row in (2684, 2754)
-                ][0]
+                )
                 print(
                     rec,
                     "unconditioned fingerprint multiplicity",

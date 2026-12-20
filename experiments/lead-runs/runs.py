@@ -1,6 +1,7 @@
 """Contiguous runs of recorded coda starts. Times are integer ns, not ns precision."""
 
 import csv
+import itertools
 import sys
 from collections import Counter, defaultdict
 from decimal import Decimal
@@ -13,12 +14,42 @@ S = 1_000_000_000
 MS = S // 1000
 DAYS = dict(
     zip(
-        "106 114 119 061 078 085 090 091 097 100 103 115 133 134 140 143".split(),
-        (
-            "2014-04-16 2014-04-24 2014-04-29 2015-03-02 2015-03-19 2015-03-26 "
-            "2015-03-31 2015-04-01 2015-04-07 2015-04-10 2016-04-12 2016-04-24 "
-            "2016-05-12 2016-05-13 2018-05-20 2018-05-23"
-        ).split(),
+        [
+            "106",
+            "114",
+            "119",
+            "061",
+            "078",
+            "085",
+            "090",
+            "091",
+            "097",
+            "100",
+            "103",
+            "115",
+            "133",
+            "134",
+            "140",
+            "143",
+        ],
+        [
+            "2014-04-16",
+            "2014-04-24",
+            "2014-04-29",
+            "2015-03-02",
+            "2015-03-19",
+            "2015-03-26",
+            "2015-03-31",
+            "2015-04-01",
+            "2015-04-07",
+            "2015-04-10",
+            "2016-04-12",
+            "2016-04-24",
+            "2016-05-12",
+            "2016-05-13",
+            "2018-05-20",
+            "2018-05-23",
+        ],
         strict=True,
     )
 )
@@ -63,7 +94,7 @@ def read(root, key):
             for j in range(1, sh.nrows):
                 n, who, _, _, *a = sh.row_values(j)
                 ts = [ns(z) for z in a if z != ""]
-                gaps = tuple(b - a for a, b in zip(ts, ts[1:]))
+                gaps = tuple(b - a for a, b in itertools.pairwise(ts))
                 ok = who in (0, 1) and len(ts) == n >= 2 and min(gaps) > 0
                 raw[p.stem].append(
                     Call(ts[0], int(who) if ok else -1, j + 1, gaps, (), ok, "")
@@ -74,7 +105,7 @@ def read(root, key):
                 rec = r["REC"]
                 n = int(r["nClicks"])
                 gaps = tuple(ns(r.get(f"ICI{k}") or 0) for k in range(1, n))
-                # IPI units are ms. Keep microseconds of a millisecond to avoid float gates.
+                # IPI units are ms. Convert to integer ns to avoid float gates.
                 ip = [
                     Decimal(r[f"IPI{k}"]) for k in range(1, n + 1) if r.get(f"IPI{k}")
                 ]

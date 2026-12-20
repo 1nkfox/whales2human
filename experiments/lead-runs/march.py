@@ -1,18 +1,18 @@
 """A technical check on 2 March clips, no acoustic inputs distributed."""
 
-import sys
 import itertools
-from pathlib import Path
+import sys
 from collections import Counter, defaultdict
 from hashlib import sha256
-from itertools import accumulate
+from pathlib import Path
+
 import numpy as np
 from scipy.io import wavfile
-from scipy.signal import butter, sosfiltfilt, correlate
 from scipy.ndimage import maximum_filter1d
+from scipy.signal import butter, correlate, sosfiltfilt
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from runs import read, prepare, selected, windows, S, MS
+from runs import MS, S, prepare, read, selected, windows
 
 FS = 120000
 
@@ -186,7 +186,7 @@ def waveform(q, c, per_click=False):
         f = np.fft.rfftfreq(len(w), 1 / FS)
         p = np.sum(abs(np.fft.rfft(w, axis=0)) ** 2, axis=1)
         bins = np.array([2, 5, 10, 20, 35, 50]) * 1000
-        band = [np.sum(p[(f >= lo) & (f < hi)]) for lo, hi in zip(bins, bins[1:])]
+        band = [np.sum(p[(f >= lo) & (f < hi)]) for lo, hi in itertools.pairwise(bins)]
         feat = [
             10 * np.log10(power.mean() + 1e-8),
             10 * np.log10((power[0] + 1e-8) / (power[1] + 1e-8)),

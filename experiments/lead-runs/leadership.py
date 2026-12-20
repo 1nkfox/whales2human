@@ -1,11 +1,11 @@
 """A change from a sustained lead vs one pair. End of clip is not silence."""
 
+import sys
 from collections import Counter
 from pathlib import Path
-import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from runs import windows, prepare, selected, read, stats, screen, S
+from runs import S, prepare, read, screen, selected, stats, windows
 
 
 def prior(e, by):

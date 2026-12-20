@@ -2,15 +2,16 @@
 
 import csv
 import sys
-from pathlib import Path
 from collections import defaultdict
 from hashlib import sha256
+from pathlib import Path
 from statistics import median
+
 import numpy as np
 from scipy.io import loadmat
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from runs import read, S
+from runs import S, read
 from views import link_index
 
 HASHES = {
@@ -126,7 +127,7 @@ def main(root, folder):
     # No motion-based shift used for the acoustic result. Show non-uniqueness across dive bands.
     for prior, post in [(-90, 0), (0, 32), (32, 122), (-90, 122)]:
 
-        def diff(sh):
+        def diff(sh, prior=prior, post=post):
             return np.median(
                 abs(
                     at(data["a"], t["a"] + prior + sh, post - prior)

@@ -5,7 +5,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from runs import prepare, read, selected, windows, date, S, MS, screen
+from runs import MS, S, date, prepare, read, screen, selected, windows
 
 
 def similar(a, b, limit=2 * MS):
@@ -52,7 +52,7 @@ def associations(v, links, targets):
         order = sorted(range(k), key=lambda a: len(opts[a]))
         choices = [-1] * k
 
-        def go(n):
+        def go(n, q=q, j=j, choices=choices, order=order, opts=opts):
             if n == k:
                 yield q, j, tuple(choices), tuple(targets[q][i] for i in choices)
             else:
@@ -98,7 +98,7 @@ def anchors(v, f, r):
 
 
 def partition(v, b):
-    return len(set(a.who for a in b)) == 2 and all(
+    return len({a.who for a in b}) == 2 and all(
         (t.who == b[0].who) == (u.who == v[0].who) for u, t in zip(v, b)
     )
 
@@ -149,7 +149,7 @@ def test(raw):
                         continue
                     c["window"] += 1
                     c["assignments"] += len(alts)
-                    c["unique_set"] += int(len(set((q, j) for q, j, _, _ in alts)) == 1)
+                    c["unique_set"] += int(len({(q, j) for q, j, _, _ in alts}) == 1)
                     found = Counter()
                     for q, j, ix, b in alts:
                         d = [y.t - x.t for x, y in zip(v, b)]

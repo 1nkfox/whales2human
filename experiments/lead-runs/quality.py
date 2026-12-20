@@ -1,17 +1,17 @@
 """Stress tests of March acoustic assignments and the timing of the transfer."""
 
 import sys
-from pathlib import Path
 from hashlib import sha256
-from itertools import accumulate
+from pathlib import Path
+
 import numpy as np
 from scipy.io import loadmat
-from scipy.signal import sosfiltfilt, butter, correlate
+from scipy.signal import butter, correlate, sosfiltfilt
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from runs import read, prepare, windows, MS, S
-from march import FS, waveform, classify, load, identify
 from clocks import shifted
+from march import FS, classify, identify, load, waveform
+from runs import MS, S, prepare, read, windows
 
 
 def learn(z, y, q):
@@ -23,6 +23,7 @@ def learn(z, y, q):
 
 def alltests(raw, wav, links):
     cmap = {c.row: c for v in raw.values() for c in v}
+    rec = {c.row: k for k, v in raw.items() for c in v}
     feat = {}
     for (r, t), (f, g, *_) in links.items():
         for i, j in [(r, f), (t, g)]:
@@ -52,14 +53,9 @@ def alltests(raw, wav, links):
                 {
                     r
                     for a, b in links
-                    if b < start
+                    if rec[a][:6] == rec[start][:6]
                     and cmap[b].t < cmap[start].t
-                    and (
-                        not strict
-                        or all(
-                            cmap[b] not in u for u in raw.values() if cmap[start] in u
-                        )
-                    )
+                    and (not strict or rec[b] != rec[start])
                     for r in (a, b)
                 }
             )
@@ -85,8 +81,7 @@ def alltests(raw, wav, links):
                 )
         mistakes = []
         for j, i in enumerate(rows):
-            ok = rows // 1
-            sel = np.arange(len(ok)) // 2 != j // 2
+            sel = np.arange(len(rows)) // 2 != j // 2
             # Compare each individual pulse summary with the other pairs' coda centroids.
             p = learn(x[sel], y[sel], feat[i])
             mistakes.extend((int(i), int(k) + 1) for k in np.flatnonzero(p != y[j]))
@@ -107,7 +102,7 @@ def alltests(raw, wav, links):
 
 
 def waveform_test(wav, links):
-    f, g, d, n, ok = links[71, 72]
+    f, _g, d, _n, ok = links[71, 72]
     assert ok
     # Find actual near-centre transients on a single common recording, compare waveform lags.
     x = sosfiltfilt(
@@ -145,7 +140,7 @@ def lag(raw):
         a = next(x.who for x in v if x.row == start)
         for delta in [-100, -50, -10, 0, 10, 50, 100]:
             q = shifted(v, a, delta * MS)
-            st = sorted((c for c in q if start <= c.row <= end))
+            st = sorted(c for c in q if start <= c.row <= end)
             verify = windows(prepare({k: q})[0], 999)
             w = next((e for e in verify if e.calls[0] == st[0]), None)
             assert w and w.calls[: len(st)] == tuple(st)

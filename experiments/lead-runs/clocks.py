@@ -1,14 +1,15 @@
 """Coverage, tempo, date sensitivity and circular-shift controls."""
 
 import sys
-import math
-from pathlib import Path
-from statistics import mean, median
 from collections import Counter, defaultdict
+from pathlib import Path
 from random import Random
+from statistics import mean, median
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from runs import read, prepare, selected, S, MS, windows, stats
+import itertools
+
+from runs import MS, S, prepare, read, selected, stats, windows
 
 
 def shifted(v, who, dt, period=None):
@@ -39,7 +40,11 @@ def shifts(seq):
     for k, v in seq.items():
         c = Counter(a.who for a in v)
         if len(c) == 2 and min(c.values()) >= 4:
-            p = v[-1].t - v[0].t + round(median(b.t - a.t for a, b in zip(v, v[1:])))
+            p = (
+                v[-1].t
+                - v[0].t
+                + round(median(b.t - a.t for a, b in itertools.pairwise(v)))
+            )
             out[k] = (max(c), p)
     actual = observed(seq)
     assert totals(actual) == totals(observed({k: seq[k] for k in out}))
@@ -121,7 +126,7 @@ def baseline(seq, ev):
         c2 = Counter()
         faster = Counter()
         for w in e:
-            a, b, c, d = w.calls[:4]
+            _a, _b, c, d = w.calls[:4]
             leader, other = c.who, d.who
             x, y = [([a.t for a in w.calls[:8] if a.who == z]) for z in (leader, other)]
             assert len(x) == len(y) == 4
