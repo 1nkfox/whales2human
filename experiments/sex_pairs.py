@@ -82,8 +82,8 @@ class Trial:
     def error(self, prediction):
         return (prediction - self.hits / self.n) ** 2
 
-    def saving(self):
-        return self.error(self.predictions["all"]) - self.error(self.predictions["sex"])
+    def saving(self, reference="all"):
+        return self.error(self.predictions[reference]) - self.error(self.predictions["sex"])
 
 
 def follow(calls):
@@ -111,8 +111,8 @@ def follow(calls):
     return sorted(scored, key=lambda t: (t.target, t.forecast.b))
 
 
-def mean_save(group):
-    return sum(w * t.saving() for w, t in zip(weights(group), group))
+def mean_save(group, reference="all"):
+    return sum(w * t.saving(reference) for w, t in zip(weights(group), group))
 
 
 def relabel(group):
@@ -158,6 +158,9 @@ def challenge(group):
     print(f"oracle fraction {x:.8f} max gain {2*x*linear - x*x*quadratic:.8f}")
     for context, subset in sorted(by_context.items()):
         summary(subset, context)
+    for male in (False, True):
+        summary([t for t in group if (t.forecast.b in MALE) == male],
+                "male B" if male else "female B")
     for unit, ids in UNITS.items():
         subset = [t for t in group if t.forecast.b in ids]
         if subset:
@@ -170,7 +173,8 @@ def challenge(group):
 def report(group, details):
     summary(group, "primary")
     lags = [(t.target - t.forecast.day).days for t in group]
-    print("target calls, lag min median max, cross-boundary", sum(t.n for t in group),
+    print("target fives, calls, lag min median max, cross-boundary",
+          sum(t.hits for t in group), sum(t.n for t in group),
           min(lags), median(lags), max(lags),
           sum(t.forecast.day.year < 2008 <= t.target.year for t in group))
     print("B and companion sexes by forecast", Counter(
@@ -183,6 +187,8 @@ def report(group, details):
           sum(t.saving() > 1e-12 for t in group), sum(t.saving() < -1e-12 for t in group),
           sum(abs(t.predictions["sex"] - t.predictions["stage"]) > 1e-12 for t in group))
     both = [t for t in changed if any(t.forecast.same_sex(a) for a in t.forecast.q)]
+    print("both present, same-sex and stage rules differ",
+          sum(abs(t.predictions["sex"] - t.predictions["stage"]) > 1e-12 for t in both))
     if both:
         for same in (True, False):
             mse = 0
@@ -195,7 +201,9 @@ def report(group, details):
         for k in sorted({key(t) for t in group}):
             keep = [t for t in group if key(t) == k]
             rest = [t for t in group if key(t) != k]
-            print(label, k, len(keep), f"gain {mean_save(keep):+.8f} without {mean_save(rest):+.8f}")
+            print(label, k, len(keep),
+                  f"gain {mean_save(keep):+.8f} without {mean_save(rest):+.8f}",
+                  f"vs prior {mean_save(keep, 'prior'):+.8f} without {mean_save(rest, 'prior'):+.8f}")
     challenge(group)
     relabel(group)
     summary([t for t in group if (t.target-t.forecast.day).days <= 30], "short")
@@ -216,8 +224,8 @@ def main():
     parser.add_argument("--early-only", action="store_true")
     args = parser.parse_args()
     known, _ = load(args.folder)
+    selected = [c for c in known if c.whale in UNITS.get(c.unit, ())]
     for tolerance in (0, 2000):
-        selected = [c for c in known if c.whale in UNITS.get(c.unit, ())]
         kept = clean(known, tolerance)
         calls = [c for c in kept if c.whale in UNITS.get(c.unit, ())]
         print("tolerance us, outside roster, removed keys", tolerance,
