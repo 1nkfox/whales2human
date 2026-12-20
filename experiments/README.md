@@ -445,6 +445,31 @@ later, zero primary transfer and three additional. The nine
 extra channels in the [local check](lead_local.py) give no buoy
 passing all criteria. No manual matching.
 
+## Shared foraging
+
+[Plan](shared-foraging-plan.md) · [analysis](shared_foraging.py) · [results](../theories/failed/shared-foraging.md).
+Use [S23](../SOURCES.md#s23-norway-sonar-states) and [S95T](../SOURCES.md#s95t-norway-deployment-clocks).
+Use an empty external directory D, Python 3.14.8 and curl.
+Table 1 clock values are in the script. No manual matching.
+
+```sh
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+file=spermwhale_sonar_state_series.csv
+curl -fsSL --retry 2 "https://zenodo.org/api/records/5014421/files/$file/content" -o "$D/$file"
+"$P" -I experiments/shared_foraging.py "$D/$file" --details
+```
+
+Expect 7,182 training rows and 654, 652 and 658 target minutes.
+Brier .06676689 to .06695817, shift tail .864. The ten-minute
+alternative saves .00017082 and the joint upper tail is .194.
+Each minute line prints tag, target and two donor window starts
+in seconds since midnight July 18 UTC, cue, outcome and the six
+probabilities in the order of the forecast table. Donors are
+alphabetical excluding the recipient. All source hashes checked
+by the script for the input CSV.
+
 ## Spectral entry test
 
 [Plan](spectral-entry-plan.md) · [analysis](spectral_entry.py) · [results](../theories/current/spectral-entry.md).
