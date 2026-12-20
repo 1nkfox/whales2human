@@ -372,6 +372,34 @@ python3 -I experiments/continuation.py "$D" --count-only --transfer
 
 Expect 466 development opportunities: 192/243 continuations after a match vs 180/223 after a mismatch, with a stratified difference of −0.0512. The mean leave-one-date-out gain is −0.00583 bits (2/5 dates positive). Placebo subset 243: real +0.01229 vs placebo +0.01009. The `omit-date refit` lines drop each scored date from the data and rerun leave-one-date-out: primary −0.00438 without 2015-03-02 (3/4 positive) and −0.00413 to −0.00867 without any other date; placebo subset without 2015-03-02 real −0.01456, placebo −0.04717. The earlier version printed `omit-one` values (−0.00065 without 2015-03-02) that only removed that date's test score while keeping it in training. With `--transfer`, S05 gives 856 opportunities (339/515 vs 202/341), gain −0.00073 bits, pooled difference +0.0659 and a risk difference stratified by segment (`Recording`) of +0.0332. The earlier version of the script stratified S05 by its single date, so its `MH risk difference` line printed the pooled +0.0659; the +0.033 by segment on the result page was not reproduced by the documented command until this correction. The later S01 dates give 116 (68/74 vs 36/42), gain −0.00233. Post hoc, after review: no source documents exhaustive annotation of B, so `coverage bounds` lines treat `y = 0` as unknown. Development: unknown 51 + 43, stratified −0.0512 if unannotated = silent, worst-case bounds −0.2287 to +0.1775, sign reversed by a 6.2 % relative annotation shortfall in the match arm. S05 by segment: +0.0332, bounds −0.3539 to +0.3870, 5.2 %. Later dates: +0.0458, bounds −0.0990 to +0.1448, 8.9 %. With `--count-only`: development −0.0430, −0.2260 to +0.1830, 5.3 %. The frozen-rule numbers above assume unannotated = silent. `--details` prints one `op` line per opportunity: date, recording, row of A's coda (with the header), match, placebo match and whether B continued. A separate SQLite recount reproduced all 466 development rows and both transfer tables. No manual steps.
 
+## Duration at onset
+
+[PR #151](https://github.com/DenisSergeevitch/whales2human/pull/151)
+· [Plan](duration-before-entry-plan.md) · [Results](../theories/failed/duration-before-entry.md).
+Set D to an external directory containing the 27 [May worksheets](#other-recordings)
+in S04. Fetch [S19A](../SOURCES.md#s19a-retagged-deployment) as below.
+The script checks [May](inputs.sha256) and [CSV](paired-opening.sha256)
+hashes. From the repository root with Python 3.14.8 run
+
+```sh
+f=dswp-2014-2016-retagged-maor-2025.csv
+curl -fLsS "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f" -o "$D/$f"
+python3 -m venv "$D/duration-env"
+P="$D/duration-env/bin/python"
+"$P" -m pip install numpy==2.5.5 xlrd==2.0.2
+"$P" -I experiments/duration_before_entry.py "$D" --details
+"$P" -I experiments/duration_before_entry.py "$D" --details --transfer
+```
+
+Expect 402 of 839 diagnostic pairs with A still ending or continuing
+at B's start. For the main forecast expect 554 and 164 starts,
+History → Update .05012739 → .04849269 and .04890792 → .04753146.
+Detail rows give day, file, P (0 in diagnostic), A, B, B role, B duration,
+train mean and full A prediction, then Last, History and Update for
+the main cases. Times in seconds, source rows count headers. No manual
+matching. A separate decimal-time enumeration with augmented least squares
+checked all 1,557 row selections and predictions including diagnostics.
+
 ## Overlap without roles
 
 [T-129](../theories/current/role-free.md) · [Plan and checks](role-free-plan.md).

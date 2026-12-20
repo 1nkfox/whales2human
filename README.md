@@ -64,6 +64,8 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 *Reviewed 2026-12-20. The [paired-depth forecast](theories/current/convergence.md) in [#49](https://github.com/DenisSergeevitch/whales2human/pull/49) was inconclusive and leaves the four [launch findings](LOG.md#launch) unchanged.*
 
+*Reviewed 2026-12-20 in [PR #151](https://github.com/DenisSergeevitch/whales2human/pull/151). No discovery changed. [An early opening](theories/failed/duration-before-entry.md) lost to repeating the recipient’s last duration on transfer.*
+
 *Reviewed 2026-12-20 in [#114](https://github.com/DenisSergeevitch/whales2human/pull/114). No discovery changed. Adding other voices increased the error when reconstructing a [missing coda](theories/failed/masked.md) on each of three transfer dates.*
 
 *Reviewed 2026-12-20 in [#131](https://github.com/DenisSergeevitch/whales2human/pull/131). No discovery changed. The [matched-reply](theories/failed/matched-reply.md) test is inconclusive after review. The annotations cannot show that the other whale was silent, so the earlier failed verdict is withdrawn. Nothing supports the hypothesis. Earlier: in [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) the [quick opening test](theories/current/paired-opening.md) lacked support across dates. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
