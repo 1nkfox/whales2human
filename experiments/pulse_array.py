@@ -17,6 +17,7 @@ BAND = butter(3, [3000, 20000], fs=MS*1000, btype="bandpass", output="sos")
 PILOT = "9905f80a0132bb8f6dfb1d305dd597fd4b6f97c446e2fabce744d459b159d20d"
 RESERVE = "7d1ca9e4992f1d0ed28ad61886205fd1158df39330f88691015177847956678a"
 CLIPS = "f5b5f3115fc07a30258fc2db369a1ea259a2339a428027b56fe818906e241348"
+CODAS = "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"
 
 
 def checked(files, digest):
@@ -32,14 +33,16 @@ def find_clips(root):
     files = [root / "S07" / f"{i}.wav" for i in range(1204, 1423)]
     checked(files, CLIPS)
     path = root / "retagged/codas.csv"
-    checked([path], hashlib.sha256(bytes.fromhex(
-        "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856")).hexdigest())
+    if hashlib.sha256(path.read_bytes()).hexdigest() != CODAS:
+        raise ValueError("Wrong S-IPI table")
     with path.open(newline="", encoding="utf-8-sig") as f:
         rows = dict(enumerate(csv.DictReader(f), 2))
     band = butter(3, [2500, 20000], fs=120000, btype="bandpass", output="sos")
     hits = Counter()
     for file in files:
         rate, stereo = wavfile.read(file)
+        if rate != 120000 or stereo.shape[1] != 2 or len(stereo) < rate:
+            raise ValueError(file.name)
         for channel, raw in enumerate(stereo.T, 1):
             power = uniform_filter1d(sosfiltfilt(band, raw.astype(float))**2, 24)
             peaks = find_peaks(power, height=64*np.median(power), distance=1440)[0] / rate
@@ -50,10 +53,13 @@ def find_clips(root):
                 for kind, g in (("forward", gaps), ("reversed", gaps[::-1])):
                     expected = peaks[:, None] + np.cumsum(g)
                     err = abs(expected[:, None, :] - peaks[:, None]).min(axis=1).max(axis=1)
-                    if err.min() <= .002:
-                        print(file.name, channel, row, kind, peaks[err.argmin()], err.min())
-                        hits[kind] += 1
-    print(len(files), "clips, hits within 2 ms:", dict(hits))
+                    for ms in (1, 2):
+                        if err.min() <= ms/1000:
+                            print(file.name, channel, row, kind, peaks[err.argmin()], err.min())
+                            hits[ms, kind] += 1
+    for ms in (1, 2):
+        print(len(files), "clips within", ms, "ms, forward", hits[ms, "forward"],
+              "reversed", hits[ms, "reversed"])
 
 
 def channel(raw):
@@ -133,10 +139,30 @@ def rivals(curves, peak, height, shift=0):
     return True
 
 
-def measure(times, waves, details):
+def rotate_clicks(main, totals):
+    """Exploratory control. Keep both channels' lag distributions within each block."""
+    peak, height, curves = main
+    for i in range(6):
+        same = None
+        for shift in range(6):
+            pair = ([i, (i+shift) % 6], [0, 1])
+            p, h = peak[pair], height[pair]
+            if min(h) < .10 or abs(p[0] - p[1]) < .30*MS:
+                continue
+            hit = int(rivals(curves[pair], p, h))
+            if shift == 0:
+                same = hit
+                continue
+            totals[shift-1, :2] += (1, hit)
+            if same is not None:
+                totals[shift-1, 2:] += (1, same, hit)
+
+
+def measure(times, waves, details, rotations):
     counts = Counter(blocks=1)
     main = lags(waves, 8)
     longer = lags(waves, 10)
+    rotate_clicks(main, rotations)
     for label, (peak, height, _) in (("main", main), ("long", longer)):
         valid, change = quality(peak, height)
         if not valid[:2].all():
@@ -148,6 +174,13 @@ def measure(times, waves, details):
             counts[label + "_split"] += 1
             print(label, "split, ch3 sample", times[0, 0], "changes ms", change.round(4),
                   "ch5 valid", bool(valid[2]))
+            if details:
+                for name, (p, h, c) in (("main", main), ("long", longer)):
+                    print(name, "winner samples by channel", (p.T+MS).tolist())
+                    for i, j in zip(*np.where(main[0] != longer[0])):
+                        at = [main[0][i, j], longer[0][i, j]]
+                        print(name, "channel", j+3, "sample", times[i, j],
+                              "heights at both lags", c[i, j, at].round(7))
     for i in range(6):
         peak, height, curves = (x[i, :2] for x in main)
         if height.min() < .10:
@@ -176,10 +209,15 @@ def measure(times, waves, details):
             if details:
                 print("persistent, samples", *times[i], "peak ms", *(1+peak/MS).round(4),
                       "height", *height.round(4))
+                for wave, rival in zip(curves, peak[::-1]):
+                    peaks = find_peaks(wave)[0]
+                    near = peaks[abs(peaks-rival) <= .05*MS]
+                    k = near[wave[near].argmax()]
+                    print("competing lag, samples", k+MS, "height", round(float(wave[k]), 5))
     return counts
 
 
-def minute(path, details):
+def minute(path, details, rotations):
     rate, raw = wavfile.read(path, mmap=True)
     seconds = 48 if "_file030__" in path.name else 60
     if rate != MS*1000 or raw.shape != (seconds*rate, 5):
@@ -200,7 +238,7 @@ def minute(path, details):
         counts["links"] = len(times)
         for seq in blocks(times):
             waves = np.stack([ch[2][idx] for ch, idx in zip(channels, rows[seq].T)], axis=1)
-            counts.update(measure(times[seq], waves, details))
+            counts.update(measure(times[seq], waves, details, rotations))
     return counts
 
 
@@ -220,9 +258,10 @@ def run(args):
              for i in numbers]
     checked(files, RESERVE if args.reserve else PILOT)
     per_file = []
+    rotations = np.zeros((5, 5), dtype=int)
     for i, path in zip(numbers, files):
         print("File", i, flush=True)
-        counts = minute(path, args.details)
+        counts = minute(path, args.details, rotations)
         print(dict(counts))
         per_file.append(counts)
     total = sum(per_file, Counter())
@@ -230,6 +269,9 @@ def run(args):
     print("Total", dict(total))
     print("Minutes with persistent reversals", sum(c["persistent"] > 0 for c in per_file))
     print("Reversal fraction minus control", report(total), "omit one", min(effects), max(effects))
+    print("Within-block shift, eligible, hits, common, same hits, shifted hits")
+    for shift, row in enumerate(rotations, 1):
+        print(shift, *row)
 
 
 if __name__ == "__main__":
