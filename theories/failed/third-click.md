@@ -58,7 +58,7 @@ We use only local annotations, with [disputed wearer credits](https://github.com
 
 ## Why we withdrew the birth encounter as a listener test
 
-**Correction after scoring.** We treated a repeated `SegmentWhale` number in the [Haifa birth annotations](../../SOURCES.md#s05-birth-encounter) as a continuing local voice. [PR #104](https://github.com/DenisSergeevitch/whales2human/pull/104) questioned that reading. The file supports a much simpler explanation for almost all the numbers.
+**Correction after scoring.** We treated a repeated `SegmentWhale` number in the [Haifa birth annotations](../../SOURCES.md#s05-birth-encounter) as a continuing local voice. [PR #104](https://github.com/DenisSergeevitch/whales2human/pull/104) questioned that reading. The [birth study](https://doi.org/10.1038/s41598-025-27438-3) reports automated coda annotation. The [detector paper](https://doi.org/10.1038/s41598-025-97009-z) describes selecting focal and non-focal pairs on near-field tags and explicitly lacks a classifier for individual callers. Neither paper establishes a persistent voice ID in this column. A much simpler rule reproduces almost all the numbers.
 
 Sort by start time within each recording, breaking ties by source row. Of 1,762 marks numbered above 1, **all 1,762** have the previous number within seven seconds at or before their start (98 simultaneous). In 1,749 cases the immediately preceding row has that number. Randomly ordering the same counts within each recording would give 945.34 expected adjacent matches, summing `count(k) × count(k−1) / file size` over k > 1. This is a structural comparison only. It does not establish the detector's exact window or implementation.
 
