@@ -1,6 +1,7 @@
 """Independent checker for experiments/voice-reply-plan.md (standard library only).
 
 Usage: python3 -I voice_reply_check.py ROOT [--cases PATH]
+       python3 -I voice_reply_check.py --self-test
 """
 import csv
 import hashlib
@@ -19,7 +20,7 @@ LAM = 1.0
 REASONS = ["no focal label", "no recent wearer coda", "cue overlaps wearer coda",
            "wearer already calling", "no answered voice", "no IPI",
            "voice close to wearer", "ambiguous voice", "duplicate in history",
-           "duplicate in target"]
+           "duplicate in target", "incomplete coda"]
 
 
 def fmt(x):
@@ -62,7 +63,7 @@ def norm_date(s):
 
 class Coda:
     __slots__ = ("row", "tag", "rec", "start", "end", "n", "gaps", "focal",
-                 "ipi", "flag", "date", "num")
+                 "ipi", "flag", "date", "num", "complete")
 
 
 def load(root):
@@ -96,11 +97,17 @@ def load(root):
             c.start = float(rec[ix["TsTo"]])
             c.n = int(float(rec[ix["nClicks"]]))
             gaps = []
-            # only ICI1..ICI40 exist; gaps beyond the 40th are absent (treated as missing)
-            for k in range(min(max(c.n - 1, 0), 40)):
+            # only ICI1..ICI40 exist. Post hoc (review of #386): a row whose declared
+            # clicks need more gaps than it stores is incomplete; its end is unknown and
+            # c.end is only the end of the stored prefix.
+            need = max(c.n - 1, 0)
+            for k in range(min(need, 40)):
                 v = fnum(rec[ici[k]])
-                gaps.append(0.0 if v is None else v)
+                if v is None:
+                    break
+                gaps.append(v)
             c.gaps = gaps
+            c.complete = len(gaps) == need
             c.end = c.start + sum(gaps)
             fo = rec[ix["Focal"]].strip()
             c.focal = None if fo == "" else (1 if float(fo) == 1.0 else 0)
@@ -143,10 +150,10 @@ def flag_duplicates(codas):
                 if tx == ty:
                     continue
                 for a in lx:
-                    if a.focal != 1:
+                    if a.focal != 1 or not a.complete:
                         continue
                     for b in ly:
-                        if a.n != b.n:
+                        if a.n != b.n or not b.complete:
                             continue
                         if all(abs(g1 - g2) <= 0.002 + TOL for g1, g2 in zip(a.gaps, b.gaps)):
                             a.flag = True
@@ -172,6 +179,10 @@ def build_cases(codas):
         t0 = c.end
         res = {"c": c}
         out.append(res)
+        if not c.complete or any((not x.complete) and x.start <= t0 and x.end >= t0 - 40 - TOL
+                                 for x in g):
+            res["reason"] = "incomplete coda"
+            continue
         cands = [x for x in wear if x.end <= t0]
         if not cands:
             res["reason"] = "no recent wearer coda"
@@ -351,8 +362,41 @@ def mh(by_date, dates):
     return (num / den if den > 0 else None), used
 
 
+def mk(row, focal, start, n=5, gap=0.2, ipi=3.0, stored=None, tag="t", rec="r"):
+    c = Coda()
+    c.row, c.tag, c.rec, c.focal, c.start, c.n, c.ipi = row, tag, rec, focal, start, n, ipi
+    c.gaps = [gap] * (n - 1 if stored is None else stored)
+    c.complete = len(c.gaps) == n - 1
+    c.end = start + sum(c.gaps)
+    c.flag, c.date, c.num = False, "d", ""
+    return c
+
+
+def self_test():
+    def one(stream, cue):
+        return [r for r in build_cases(stream) if r["c"] is cue][0]
+    A, W = mk(1, 0, 0.0, ipi=3.5), mk(2, 1, 1.5)
+    C = mk(3, 0, 3.0, ipi=3.52)
+    R, Z = mk(4, 1, C.end + 1.0), mk(5, 0, C.end + 10.0, ipi=4.0)
+    r = one([A, W, C, R, Z], C)
+    assert r["reason"] is None and r["same"] == 1 and r["y"] == 1, r
+    # incomplete wearer coda as the last wearer coda -> abstain
+    Wi = mk(2, 1, 1.5, n=12, stored=4)
+    assert one([A, Wi, C, R, Z], C)["reason"] == "incomplete coda"
+    # incomplete cue -> abstain
+    Ci = mk(3, 0, 3.0, ipi=3.52, n=9, stored=4)
+    assert one([A, W, Ci, R, Z], Ci)["reason"] == "incomplete coda"
+    # incomplete coda well before the history window does not block
+    far = mk(0, 1, C.end - 45.0, n=12, stored=4)
+    assert one([far, A, W, C, R, Z], C)["reason"] is None
+    print("checker self-test passed")
+
+
 def main():
     args = sys.argv[1:]
+    if "--self-test" in args:
+        self_test()
+        return
     cases_path = None
     if "--cases" in args:
         i = args.index("--cases")

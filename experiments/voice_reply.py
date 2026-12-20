@@ -28,15 +28,18 @@ EPS, LAM, SEED = 1e-9, 1.0, 20261220
 REASONS = ["no focal label", "no recent wearer coda", "cue overlaps wearer coda",
            "wearer already calling", "no answered voice", "no IPI",
            "voice close to wearer", "ambiguous voice", "duplicate in history",
-           "duplicate in target"]
+           "duplicate in target", "incomplete coda"]
 
 
 class Coda:
-    def __init__(self, row, tag, rec, focal, start, gaps, ipi):
+    def __init__(self, row, tag, rec, focal, start, gaps, ipi, n=None):
         self.row, self.tag, self.rec, self.focal = row, tag, rec, focal
         self.start, self.gaps, self.ipi = start, gaps, ipi
+        # Post hoc (review of #386): a row that declares more clicks than it stores
+        # gaps for has an unknown end. `end` is then only the end of the stored prefix.
+        self.n = len(gaps) + 1 if n is None else n
+        self.complete = len(gaps) == self.n - 1
         self.end = start + sum(gaps)
-        self.n = len(gaps) + 1
         self.flag = False
 
 
@@ -74,11 +77,15 @@ def load(root):
     with checked(root, S19A).open(encoding="utf-8-sig", newline="") as f:
         for row, r in enumerate(csv.DictReader(f), 2):
             n = int(r["nClicks"])
-            gaps = [num(r.get(f"ICI{k}") or "0") for k in range(1, n)]
-            gaps = [0.0 if math.isnan(g) else g for g in gaps]
+            gaps = []
+            for k in range(1, n):
+                g = num(r.get(f"ICI{k}") or "nan")
+                if math.isnan(g):
+                    break  # stored gaps end here; the coda's end is unknown
+                gaps.append(g)
             ipi = voice([num(r.get(f"IPI{k}") or "nan") for k in range(1, 41)])
             focal = {"1.0": 1, "0.0": 0}.get(r["Focal"])
-            codas.append(Coda(row, r["Tag"], r["REC"], focal, float(r["TsTo"]), gaps, ipi))
+            codas.append(Coda(row, r["Tag"], r["REC"], focal, float(r["TsTo"]), gaps, ipi, n))
             if r["codaNUM2018"] in dates:
                 joined[r["Tag"]][dates[r["codaNUM2018"]]] += 1
     tagdate = {t: c.most_common(1)[0][0] for t, c in joined.items()}
@@ -95,10 +102,10 @@ def flag_duplicates(codas, tagdate):
                 if x == y:
                     continue
                 for a in tags[x]:
-                    if a.focal != 1:
+                    if a.focal != 1 or not a.complete:
                         continue
                     for b in tags[y]:
-                        if b.n == a.n and all(abs(p - q) <= DUP + EPS for p, q in zip(a.gaps, b.gaps)):
+                        if b.complete and b.n == a.n and all(abs(p - q) <= DUP + EPS for p, q in zip(a.gaps, b.gaps)):
                             a.flag = b.flag = True
     return sum(c.flag for c in codas)
 
@@ -120,6 +127,13 @@ def build(stream):
 def case(c, stream):
     t0 = c.end
     res = dict(c=c, t0=t0)
+    # Post hoc (review of #386): an incomplete coda has no known end. It cannot be a
+    # cue (no prediction time), and any case whose history it may touch abstains:
+    # it started by t0 and its stored prefix ends no earlier than t0 - 30 - 10 s
+    # (the activity window plus the answered-voice search).
+    if not c.complete or any(not x.complete and x.start <= t0 and x.end >= t0 - LOOK - ANSWER
+                             for x in stream):
+        return dict(res, reason="incomplete coda")
     done = [x for x in stream if x is not c and x.end <= t0]
     wear = [x for x in done if x.focal == 1]
     if not wear:
@@ -461,7 +475,18 @@ def self_test():
         dom = lodo(bd, ds[1:])
         got = verdict(bd, ds, res, p, dom)
         assert got == want, (sign, got)
-    print("self-test passed: selection path, look-ahead, duplicates, coverage, verdict direction")
+    # 10. Incomplete gap vector (declares more clicks than stored gaps): its end is unknown.
+    Wi = Coda(2, "t", "r", 1, 1.5, [0.2] * 4, 3.0, n=12)
+    assert not Wi.complete
+    assert case(C, [A, Wi, C, R, Z])["reason"] == "incomplete coda"
+    Ci = Coda(3, "t", "r", 0, 3.0, [0.2] * 4, 3.52, n=9)
+    assert case(Ci, [A, W, Ci, R, Z])["reason"] == "incomplete coda"
+    far = Coda(0, "t", "r", 1, C.end - LOOK - ANSWER - 5.0, [0.2] * 4, 3.0, n=12)
+    assert case(C, [far, A, W, C, R, Z])["reason"] is None  # too old to touch history
+    late_i = Coda(9, "t", "r", 1, C.end + 1.0, [0.2] * 4, 3.0, n=12)
+    assert case(C, [A, W, C, late_i, Z])["y"] == 1  # an incomplete reply still has a start
+    print("self-test passed: selection path, look-ahead, duplicates, coverage, verdict direction, "
+          "incomplete codas")
 
 
 def main():
