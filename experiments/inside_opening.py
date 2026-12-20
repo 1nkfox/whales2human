@@ -23,10 +23,10 @@ def ns(value):
     return round(Decimal(str(value)) * 10**9)
 
 
-def files(root, sources, manifest="inputs.tsv"):
+def files(root, sources, manifest="inputs.tsv", stems=None):
     with (HERE / "lead-runs" / manifest).open(encoding="utf8") as stream:
         for source, digest, name, _ in csv.reader(stream, delimiter="\t"):
-            if source in sources:
+            if source in sources and (stems is None or Path(name).stem in stems):
                 path = root / name
                 if sha256(path.read_bytes()).hexdigest() != digest:
                     raise ValueError(f"Check version of {name}")
@@ -338,6 +338,12 @@ def checks(root, tags, cases, details):
     if tags == DEV:
         report("minus-two", [c for c in cases if c.a.row not in (1784, 1917)])
     changes = []
+    print("scored recordings", len({c.a.rec for c in cases}),
+          "distinct calls", len({x for c in cases for x in (c.p, c.q, c.a, c.b)}),
+          "old beat reached", sum(c.elapsed >= c.q.gap for c in cases))
+    if tags == TEST:
+        report("minus-25-pair", [c for c in cases if (c.a.rec, c.a.row)
+                                 != ("sw140b_Coda_25", 16)])
     for i, c in enumerate(cases):
         if len(cases) > 1:
             last, both, new = scores(cases[:i] + cases[i+1:])

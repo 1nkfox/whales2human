@@ -92,3 +92,13 @@ not a new caller label. Show the prior clocks with reversed labels too.
 The full-row pulse check skips S19A row 396 (54 clicks, only 40 IPI
 columns). An initial attempt to read a 41st field stopped with an error.
 No scored S01 sequence has that length. The primary replay is unchanged.
+
+## Final replay checks
+
+After both local peak rules agreed on a negative May start margin,
+search the whole FLAC for the launch triplet using .003 first
+differences. Allow ±4 ms in each pairwise separation (the same ±2 per
+mark scenario). Reverse the two intervals as a decoy. Check uniqueness
+only under that detector. Keep the initial time window and scores.
+In the transfer rotation audit all 360 combinations are enumerable.
+Report exact counts as well as the planned sampled ones.

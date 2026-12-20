@@ -4,6 +4,7 @@ import csv
 import sys
 from itertools import accumulate, combinations, pairwise
 from pathlib import Path
+from statistics import mean
 
 import numpy as np
 import soundfile as sf
@@ -37,13 +38,16 @@ def partitions(times):
         delays.append(max(lag) - min(lag))
         for i, pad in enumerate((0, 4)):
             if all(split([t/tick for t in seq], pad) for seq in (first, other)):
+                if not i:
+                    print("fit", "".join("A" if t in first else "B" for t in times),
+                          "A2-B1 ms", round((first[1]-other[0])/tick, 5))
                 fits[i] += 1
                 after[i] += other[0] >= first[1] - pad*tick
     print(len(delays), "partitions, both split / B1 possibly after A2",
           list(zip(fits, after)), f"fixed-echo min spread {min(delays)/tick:.4f} ms")
 
 
-def challenge(tag, a, b, prior):
+def challenge(tag, a, b, prior, prior_a):
     tick = 3 * MS
     times = sorted(a + b)
     if len(a) != 5 or len(b) != 5 or min(gaps(times)) <= 4*tick:
@@ -56,6 +60,7 @@ def challenge(tag, a, b, prior):
     print("previous B regular", 360*tick <= sum(old) <= 600*tick
           and 2*max(old) <= 3*min(old), "split",
           *(split([t/tick for t in seq], 0) for seq in (a, b)))
+    print("if previous roles swapped, B budget ms", (gaps(prior_a)[0]-elapsed)/tick)
     partitions(times)
 
 
@@ -66,7 +71,9 @@ def march(root):
         a, b = rows[i], rows[i+1]
         q = max((c for c in rows.values() if c.rec == a.rec and c.role == b.role
                  and c.start < a.start), key=lambda c: c.start)
-        challenge((a.row, b.row, q.row), *([t*3 for t in c.times] for c in (a, b, q)))
+        p = max((c for c in rows.values() if c.rec == a.rec and c.role == a.role
+                 and c.start < a.start), key=lambda c: c.start)
+        challenge((a.row, b.row, q.row), *([t*3 for t in c.times] for c in (a, b, q, p)))
     # Search even inside a longer retagged row. Keep all candidate matches.
     _, source = next(files(root, {"S19A"}))
     with source.open(encoding="utf-8-sig", newline="") as stream:
@@ -100,6 +107,34 @@ def peaks(x, start, end, diff, cutoff):
     return [sorted(k for k, _ in g) for g in (found[:cut], found[cut:])]
 
 
+def shapes(x, p, q, a, b):
+    """No levels or timing intervals in similarity. Labels used only for comparison."""
+    snippets = {}
+    for k in p+q+a+b:
+        y = x[k-480:k+480]
+        y = y - y.mean()
+        snippets[k] = y / np.linalg.norm(y)
+    similarity = {}
+    for j, k in combinations(snippets, 2):
+        corr = np.correlate(snippets[j], snippets[k], "full")
+        similarity[j, k] = similarity[k, j] = float(max(abs(corr[599:1320])))
+
+    def contrast(group):
+        within, across = [], []
+        for j, k in combinations(a+b, 2):
+            same = (j in group) == (k in group)
+            (within if same else across).append(similarity[j, k])
+        return mean(within) - mean(across)
+
+    score = contrast(a)
+    ranks = [contrast((a[0], *g)) for g in combinations(a[1:]+b, 4)]
+    print(f"shape contrast {score:.5f}, at least as high {sum(v >= score for v in ranks)}/126")
+    for label, group in (("A", a), ("B", b)):
+        print("earlier-shape votes for", label,
+              "".join("A" if mean(similarity[k, j] for j in p) >
+                      mean(similarity[k, j] for j in q) else "B" for k in group))
+
+
 def may(sheet, x):
     # Can any three marks in the sheet give both published differences?
     marks = np.array([float(t) for j in range(1, sheet.nrows)
@@ -118,7 +153,9 @@ def may(sheet, x):
             # Separate the earlier lower-level trains at their largest gap.
             old = q[1 + gaps(q).index(max(gaps(q))):]
             print("previous B candidates", old)
-            challenge("May", *([k*50_000 for k in seq] for seq in (a, b, old)))
+            old_a = p[1 + gaps(p).index(max(gaps(p))):]
+            challenge("May", *([k*50_000 for k in seq] for seq in (a, b, old, old_a)))
+            shapes(x, p, q, a, b)
 
 
 def displacement(sheet, x):
@@ -137,13 +174,14 @@ def displacement(sheet, x):
 
 def main(root):
     march(root)
-    for _, path in files(root, {"S04"}, "may-mono.tsv"):
-        if path.stem.endswith(("_25", "_27")):
-            sheet = xlrd.open_workbook(str(path.with_suffix(".xls"))).sheet_by_index(0)
-            x, fs = sf.read(path, frames=45*FS)
-            if fs != FS or x.ndim != 1:
-                raise ValueError("Expected mono 60 kHz")
-            (may if path.stem.endswith("_27") else displacement)(sheet, x)
+    stems = {"sw140b_Coda_25", "sw140b_Coda_27"}
+    sheets = {p.stem: p for _, p in files(root, {"S04"}, stems=stems)}
+    for _, path in files(root, {"S04"}, "may-mono.tsv", stems):
+        sheet = xlrd.open_workbook(str(sheets[path.stem])).sheet_by_index(0)
+        x, fs = sf.read(path, frames=45*FS)
+        if fs != FS or x.ndim != 1:
+            raise ValueError("Expected mono 60 kHz")
+        (may if path.stem.endswith("_27") else displacement)(sheet, x)
 
 
 if __name__ == "__main__":
