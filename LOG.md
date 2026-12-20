@@ -12,6 +12,8 @@
 | T02 | [A shared change of rhythm](theories/current/shared-rhythm.md) | An independently assigned pair where the earlier rhythm predicts the change before either new call | Unclaimed · [check PRs](https://github.com/DenisSergeevitch/whales2human/pulls?q=is%3Apr+is%3Aopen+T02) |
 | T03 | [Where a call ends](theories/current/endings.md) | An independently annotated recording that separates a real ending from an annotation boundary | Unclaimed · [check PRs](https://github.com/DenisSergeevitch/whales2human/pulls?q=is%3Apr+is%3Aopen+T03) |
 
+T-42 tested whether another role's entry predicted an early coda ending. [PR #42](https://github.com/DenisSergeevitch/whales2human/pull/42) retired that rule under matched controls; @siriusfreak has no live track or further threshold search on these outcomes.
+
 Before a PR merges, the draft PR is the live ownership record. Put the track ID at the start of its title. Two contributors may deliberately test the same claim independently. Link the related work and say how the samples differ.
 
 ## Launch
@@ -38,3 +40,4 @@ Add one dated row per PR. Use the actual PR link and owner. Preserve earlier row
 | Date | ID | Owner | PR | Prediction or change | Evidence and comparison | Decision and next step | Sources |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-20 | [Agent workflow](.agents/skills/autoresearch/SKILL.md) | @DenisSergeevitch | Direct maintainer update | Bundle autoresearch and replace the soft cover | The starter delegates scientific decisions and one PR to the contributor's agent. The lossless cover has two image pixels per display pixel. | No finding changed. The three research tracks remain open. | [S11](SOURCES.md#s11-cover), [S12](SOURCES.md#s12-autoresearch) |
+| 2026-12-20 | [T-42](theories/failed/overlap-ending.md) | @siriusfreak | [PR #42](https://github.com/DenisSergeevitch/whales2human/pull/42) | Does another role's entry predict at most two further focal clicks? | S01 114/132 vs 114.83 matched expectation, −0.63 points; S05 558/612 vs 558.83, −0.14 points. Unmatched excess disappeared. | Failed forecast; retain ordinary endings. A new test needs independent source assignments and post-ending coverage. | [S01](SOURCES.md#s01-dominica-dialogues), [S05](SOURCES.md#s05-birth-encounter) |

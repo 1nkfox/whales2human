@@ -83,6 +83,21 @@ python3 -I experiments/paired_starts.py
 
 The script rotates outcomes cyclically within each recording, preserving their order. Expect **3/4 versus 0/15**, a mean of 0.98 among the four under rotation, and **3/8** at 300 ms. The rotation replay takes the acoustic analysis as input. A new interpretation of the tracks should preserve the original scoring alongside the proposed change.
 
+## Overlap entry and early endings
+
+[T-42](../theories/failed/overlap-ending.md) tested whether a different role entering an ongoing coda predicted at most two further focal clicks. The apparent unmatched excess disappeared beside controls matched on recording, role, click number, elapsed time, previous pace and feasible cue offset. Use the S01 and S05 files already identified above; the script checks their hashes and needs no third-party package.
+
+```sh
+python3.11 -I experiments/overlap_ending.py \
+  --dominica "$D/S01/sperm-whale-dialogues.csv" \
+  --csv experiments/overlap-ending-dominica.csv
+python3.11 -I experiments/overlap_ending.py \
+  --birth "$D/S05/Haifa_annotations.csv" \
+  --csv experiments/overlap-ending-birth.csv
+```
+
+Expect **114/132 versus 114.8333 expected** in S01 and **558/612 versus 558.8333** in S05. The two committed manifests reproduce every matched focal row, outcome, expectation and control locator. Add `--details` for all misses and abstentions. The [frozen plan](overlap-ending-plan.md) preserves the decision thresholds and the later checksum correction.
+
 ## Fourth click
 
 [W04](../discoveries/fourth-click.md) comes with [counts by source and day](fourth-by-day.csv). Each row records the number of sharp and mild openings, the number in each group reaching seven, the matched subset and its reference. The reference is stored in sixths because a case can have one, two or three comparison calls. Divide the sum of `expected_sixths` by six.

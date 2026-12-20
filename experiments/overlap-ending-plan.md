@@ -18,7 +18,7 @@ The launch findings, W01, W03, F01–F04, the plans and aggregate PR description
 
 - S01, Sharma et al. (2024), `sperm-whale-dialogues.csv` at revision `7228c8eed2cc27ddd23b74c51aeccec9d762389e`, SHA-256 `1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2`. Use `REC`, `Whale`, `TsTo`, `nClicks` and `ICI1` onward. No source rows are redistributed.
 - Primary analysis uses one recorder per development date, selected alphabetically before scoring: `sw106a` (2014-04-16), `sw114a` (2014-04-24), `sw119a` (2014-04-29), `sw061b` (2015-03-02), `sw078a` (2015-03-19), `sw085a` (2015-03-26), and `sw090a` (2015-03-31). `REC[:6]` identifies the recorder. This prevents multiple tag views of an exchange from becoming independent observations.
-- S05, Aluma et al. and the Haifa annotation team, `Haifa_annotations.csv`, SHA-256 `a5be2fc8c5f35efd3b5f815de7c9fcd4791e1e1e7eda8c116e399372f1e5b7`. After the primary rule is frozen, score one transfer check using `Recording`, `SegmentWhale`, `TfS` and the positive internal ICIs. All segments belong to one 2023-07-08 encounter; this cannot supply independent encounters or change a failed primary result into a success.
+- S05, Aluma et al. and the Haifa annotation team, `Haifa_annotations.csv`, SHA-256 `a5be2fc8c5f35efd3b5f815de7c9fcd4791e1e1e1e7eda8c116e399372f1e5b7`. After the primary rule is frozen, score one transfer check using `Recording`, `SegmentWhale`, `TfS` and the positive internal ICIs. All segments belong to one 2023-07-08 encounter; this cannot supply independent encounters or change a failed primary result into a success.
 
 A unit is one eligible inter-click gap in one focal annotated coda. The prediction time is the first onset of a different-role coda inside that gap, or the corresponding pseudo-cue time in a control gap. Roles are local to a recording, not animal identities.
 
@@ -54,3 +54,5 @@ If the advantage is at most zero, retain the ordinary-ending explanation and rep
 ## Stopping rule
 
 Stop after the frozen primary score, the planned date and control challenges, the S05 transfer and the independent row-by-row check. A failed or underpowered test is a complete result. Do not search alternative click numbers, windows, pace tolerances or role subsets to rescue the hypothesis. Any additional analysis will be labelled post hoc and cannot promote the claim.
+
+Post-scoring source correction: the independent check found that the plan commit had accidentally truncated the S05 checksum to 62 characters. The full 64-character value above matches `experiments/inputs.sha256`, the source ledger and the downloaded file. No eligibility, matching or decision rule changed.
