@@ -29,3 +29,9 @@ Predict the median B second gap of those neighbors. Add **one quarter of A's sur
 - Give following every advantage. Compute the **largest** equal-date saving possible for *any single weight from zero to one* on the same surprises, even letting it see the answers. Check the endpoints and every in-range weight where a forecast is exact. Piecewise linear error cannot do better in between. This is an in-sample bound, never a new forecast.
 - Inconclusive below 50 scored cases or four dates. Otherwise retire the quarter rule if saving is below 2 ms (the scale of the duplicate tolerance) or it fails to beat repetition. A candidate also needs positive saving on every date omission, on the refit and collision check, and to beat rotation on at least 20 rotatable cases. If only these checks fail or lack support, call it inconclusive. No threshold search. Independently reconstruct cases and scores. Next test on new recordings would need independently localized voices and blind click marking.
 - Replay from the repository root with Python 3.11+ and the pinned S01 file in [the setup](README.md#start-with-one-file). Run `python3 -I experiments/third_click.py "$D/S01/sperm-whale-dialogues.csv" --cases`.
+
+## Clarifications before scoring
+
+New question. A gain available only after B starts fails T02's requirement to forecast a joint switch before B enters. This test cannot decide that earlier question. The sample overlaps the studies above.
+
+“Largest” means most scored cases. For the rotation check require at least 20 scored opportunities in total across rotatable groups. On that identical subset the real quarter-rule forecast must have strictly smaller date-equal mean absolute error than the shifted forecast. Otherwise a candidate stays inconclusive. Neither change alters a forecast.
