@@ -5,7 +5,8 @@ non-tagged voice made a fast five-click opening, the tagged whale did not leave
 the surface more often than after a slower opening. The whale's own motion
 explained its departure better than the sound did. This is a negative result for
 the listener question; it does not contradict [W02](dive.md), which asked about
-the caller's own dive.
+the caller's own dive. The negative direction survives a review-driven overlap
+screen and a change of rival anchor.
 
 [T01](../theories/current/dive-intention.md) asks whether one whale's fast
 five-click opening helps predict the other one's departure. [W02](dive.md)
@@ -19,38 +20,53 @@ non-tagged voices are recorded on the same tag. This avoids aligning two tag
 clocks, which the shared-date recordings do not allow (see below). Each
 non-tagged call with at least five clicks was a cue. The tagged whale had to be
 at or below 10 m at the cue's fifth click. It departed if its depth passed 30 m
-within 60 s.
+within 60 s. After review we abstained when the cue's fifth click fell inside
+another call on the same recording, grouped shared encounters, and anchored the
+prior-motion rival at the fifth click. The measurement choices are recorded in
+the [plan's post-review refinements](../experiments/t01-listener-plan.md).
+
+**Primary result after the overlap screen (331 cues):**
 
 | Opening | Departs within 60 s | Stays |
 | --- | ---: | ---: |
-| Under 0.5 s (fast) | **0** of 92 | 92 |
-| At least 0.5 s | **6** of 383 | 377 |
-
-## The rival and the null
+| Under 0.5 s (fast) | **0** of 60 | 60 |
+| At least 0.5 s | **5** of 271 | 266 |
 
 Forecasting only from the whale's prior descent speed (0.9 m/s or more in the
-five seconds before the cue) matches the departure on **470 of 475** cues. The
-sound forecast matches on **377**. Exchanging fast labels within each tag gives
-**378.05** correct on average. On the 93 cues where the two forecasts disagree,
-the prior motion wins every one.
+five seconds before the cue) matches the departure on **327 of 331** cues. The
+sound forecast matches on **266**. Exchanging fast labels within each tag gives
+**267.07** correct on average. On the 61 cues where the two forecasts disagree,
+the prior motion wins every one. Anchoring the rival at the first click instead
+of the fifth gives the same decision on every event, because prior descent is
+rare, so the rival comparison does not hinge on the anchor.
 
-All six departures fall on 2 March 2015, on tag sw061b, and all six follow
+All five departures fall on 2 March 2015, on tag sw061b, and all five follow
 slower openings. No other date or tag contributed a departure, so the small
 positive signal sits in one recording day and on one instrument.
 
 | Date | Cues | Fast / depart | Slower / depart |
 | --- | ---: | ---: | ---: |
-| 2014-04-16 | 15 | 8 / 0 | 7 / 0 |
-| 2014-04-29 | 21 | 0 / 0 | 21 / 0 |
-| 2015-03-02 | 160 | 14 / 0 | 146 / 6 |
-| 2015-03-19 | 96 | 20 / 0 | 76 / 0 |
-| 2015-03-26 | 45 | 21 / 0 | 24 / 0 |
-| 2015-03-31 | 138 | 29 / 0 | 109 / 0 |
+| 2014-04-16 | 8 | 2 / 0 | 6 / 0 |
+| 2014-04-29 | 15 | 0 / 0 | 15 / 0 |
+| 2015-03-02 | 112 | 12 / 0 | 100 / 5 |
+| 2015-03-19 | 67 | 14 / 0 | 53 / 0 |
+| 2015-03-26 | 28 | 13 / 0 | 15 / 0 |
+| 2015-03-31 | 101 | 19 / 0 | 82 / 0 |
 
-A 20-minute "away" sensitivity endpoint gives the same picture: **0 of 91** fast
-versus **1 of 375** slower. The [event manifest](../experiments/t01-listener-events.csv)
-lists every eligible cue with its row, role, fast label, departure label, prior
-descent label and descent speed.
+A 20-minute "away" sensitivity endpoint gives the same picture: **0 of 59** fast
+versus **1 of 263** slower. The [event manifest](../experiments/t01-listener-events.csv)
+lists every eligible cue with its source row, role, fast label, overlap flag,
+departure label, prior-descent label and descent speed.
+
+## The score before the overlap screen (kept visible)
+
+Before the review-driven screen, the same test on all 475 cues gave fast **0 of
+92** versus slower **6 of 383**, with six departures, all on 2 March 2015 on tag
+sw061b and all after slower openings. Sound matched on **377** against a
+within-tag expectation of **378.05**; prior motion matched on **470** and won all
+**93** disagreements. The screen removes 144 cues whose fifth click overlapped
+another call on the same recording (32 fast, 1 departure) and does not change the
+negative direction.
 
 ## What this does not show
 

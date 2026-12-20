@@ -107,3 +107,41 @@ confounds clock offset with behavioural lead-lag. The within-tag design keeps on
 clock: the wearer's tag records the wearer's movement *and* nearby non-wearer
 calls, so no cross-tag alignment is needed. We document the role/propagation
 uncertainty this introduces.
+
+## Post-review refinements (added after the first scoring)
+
+The maintainer and an independent auditor asked us to operationalise the
+abstention rule, anchor the rival at the cue, separate the coverage counts, use
+source row locators and group shared encounters. None of these changed the
+pre-registered prediction, endpoint or split; they refine the measurement. The
+original score is kept visible below and in `discoveries/t01-listener.md`.
+
+- **Overlap convention.** "The cue overlaps another call" is implemented as: the
+  cue's fifth-click time (`TsTo + span`) falls within `[TsTo, TsTo + Duration]`
+  (inclusive) of another row sharing the same `REC`, excluding the event's own
+  row. This screens **144 of 475** cues (32 fast, 1 departure). Checking against
+  every row on the same tag gives the same 144, so the screen does not depend on
+  the REC-versus-tag choice.
+- **Rival anchor.** The prior-motion rival is the recipient's descent speed over
+  the 5 s ending at the fifth click, as pre-registered above. The onset anchor
+  used by W02 (`TsTo`) is reported as a labelled sensitivity; on this sample the
+  two anchors give the same descending decision on every event, because prior
+  descent is rare.
+- **Coverage.** The 60 s and 20-minute horizons have different coverage and are
+  counted separately: on the screened set, 60 s coverage is 331/331 and 20-minute
+  coverage is 322/331.
+- **Row locators.** Events are located by CSV line number (`dialogue_row`,
+  header = line 1), as in `dive.py`, replacing the repeated `REC` names.
+- **Shared encounters.** Cues with the same tag, same `nClicks` and first clicks
+  within 2 ms are grouped, keeping the first view (the W01 rule). **None** were
+  found among the eligible cues, so the per-call unit stands.
+
+**Screened result (primary).** On the 331 cues that survive the overlap screen:
+fast **0/60** depart, slower **5/271**; sound **266** correct against a
+within-tag expectation of **267.07**; prior motion **327** correct and wins all
+**61** disagreements. The 20-minute "away" sensitivity gives **0/59** fast versus
+**1/263** slower. The negative direction is unchanged.
+
+**Original score (kept visible, no overlap screen).** Fast **0/92** versus slower
+**6/383**; sound **377**, prior motion **470**, within-tag expectation **378.05**;
+prior motion wins all **93** disagreements.
