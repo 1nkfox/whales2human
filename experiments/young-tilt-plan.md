@@ -1,0 +1,67 @@
+# Do young whales tilt like an adult after a quick opening?
+
+@Waland2 with OpenAI Codex · exploratory · [paired movement](../theories/current/convergence.md).
+[Earlier depth work](https://github.com/DenisSergeevitch/whales2human/pull/238)
+found both tags already rising on nine matches. This time require a named
+adult caller A and predict just B's pitch, in degrees, four seconds from
+the third click reaching B's recorder. Does a shorter first-to-third span
+predict **more** alignment with A's earlier pitch, especially for young B?
+Both may simply continue a common maneuver.
+
+## Freeze before pitch scores
+
+Use [S-T18 Table 1](../SOURCES.md#s-t18-tag-wearers) life stages, never
+acoustic estimates of age. Develop on adult pairs 119a/b, 090a/b and
+adult Fork to juvenile Tweak (078a/c). Separately replay once on 091a/b
+(adults) and Jocasta to presumed first-year calf J (133a/b). Adult pairs
+include both directions. One encounter per date, no microphone repeats.
+The latter dates are [spent](README.md#which-recordings-count). No tuning
+or claims of fresh replication. I saw prior reports including #49, #238
+and #244, field assignments, file inventories and rough counts from the
+two opening gaps (6 and 10 possible adult to young links). No pitch
+outcomes inspected for this test.
+
+- Use Assayag et al. S19A tag-local seconds. Match the first two gaps
+  (each ≥15 ms, within 1 ms across tags) in the unique modal rounded
+  onset-difference second with ≥5 links. Check displaced seconds. Exclude
+  ambiguous links, shared marks within 2 ms through click three on either
+  view, and conflicting wearer credits including other views. Require A
+  role 1, focal, correct ID, B nonwearer label and ID zero with no positive
+  flag (133b lacks flags). Check against Sharma et al. S01 by REC and
+  prefix with allowance for the known 133a origin difference. These are
+  retrospective labels. Each recorder's own mark anchors its local sensors.
+- Use Jacobs et al. S06 v2 pitch and pressure. Trailing one-second medians
+  through the last sample at or before each time. Require finite windows,
+  190 s history and four seconds follow-up with W02 release buffers.
+  Keep all qualifying openings, also thin to decisions ≥4 s apart on both
+  tags. No inference from unmarked gaps.
+- At B click three find the five nearest earlier states of the pair
+  10, 15, …, 180 s back, using the same lags on A from A click one.
+  Euclidean distance on each whale's depth / 10 m, pitch / 10°,
+  preceding 4 s changes in depth / 4 m and pitch / 10°, plus local
+  annotated starts in 10 s / 5. Tie to recent. H = B pitch now plus
+  median subsequent four-second pitch change at those earlier states.
+  P = A pitch at click one. Compare H, persistence, and fixed alignment
+  H + .25(P − H) with pace H + w(P − H), w = .20/(.40 + s), s the
+  span in seconds at B. This gives the same weight at two 200 ms gaps,
+  more for faster calls. No fitted weights.
+- Primary saving = fixed minus pace mean absolute error, average within
+  date then equally across young dates. Also apply the same update on
+  adult dates. A useful age-specific rule must save ≥0.5° on average
+  for the young, beat H and persistence, improve both young dates and
+  outperform the adult saving. At ≥4 scored young openings per date a
+  nonpositive saving on either retires this rule here. Missing support
+  or smaller or unstable advantages are inconclusive. Two young dates
+  cannot identify an effect of age separately from pair and situation.
+- Check date and 60 s block deletions, same-direction within-date cyclic
+  span rotations (require upper tail ≤.05 for a candidate), and ±0.5 s
+  sensor shifts. Was B already moving toward P in the four seconds
+  before onset? Check those that were not. Report misses, exclusions,
+  individual exceptions and the best constant weight in hindsight.
+  Recount independently from the originals. No search for a better cutoff.
+
+Planned replay from root with inputs outside the checkout and versions
+in [SOURCES](../SOURCES.md), Python 3.14, NumPy 2.5.5 and SciPy 1.18.1.
+Run `python3 -I experiments/young_tilt.py "$D"`, then repeat with
+`--later` after the rule and checks are frozen. Print one line per
+decision with source lines, forecast errors and direction of the miss.
