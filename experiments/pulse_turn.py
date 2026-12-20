@@ -1,0 +1,345 @@
+"""T-59. Can a change in within-click pulse spacing forecast tag turning?"""
+import argparse
+import csv
+import hashlib
+from bisect import bisect_left, bisect_right
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+from itertools import product
+from pathlib import Path
+from statistics import median
+
+import numpy as np
+from scipy.io import loadmat
+
+HERE = Path(__file__).resolve().parent
+T = 10_000_000  # 0.1 microsecond ticks for times, 7 decimal places for IPIs in ms
+MS = T // 1000
+STEP = T // 10
+DEVELOP = ("106a", "114b", "119a", "061b", "078a", "085a", "090b")
+TRANSFER = "103a"
+# First possible tag releases in seconds, from the W02 pressure replay.
+STOP = dict(zip(DEVELOP, (30655, 23390, 33470, 26830, 35600, 34260, 32485)))
+S59 = "S59/dswp-2014-2016-retagged-maor-2025.csv"
+S01 = "S01/sperm-whale-dialogues.csv"
+
+
+def checked(root, name):
+    for manifest in ("inputs.sha256", "pulse-turn.sha256"):
+        for line in (HERE / manifest).read_text().splitlines():
+            sha, filename = line.split()
+            if filename == name:
+                path = root / filename
+                with path.open("rb") as stream:
+                    if hashlib.file_digest(stream, "sha256").hexdigest() != sha:
+                        raise ValueError(f"Wrong SHA-256 for {filename}")
+                return path
+    raise ValueError(f"No recorded checksum for {name}")
+
+
+@dataclass
+class Call:
+    row: int
+    rec: str
+    role: int
+    marks: list
+    pulses: list
+
+    @property
+    def t(self):
+        return self.marks[0]
+
+    @property
+    def gaps(self):
+        return [v - u for u, v in zip(self.marks[:2], self.marks[1:3])]
+
+    def usable(self):
+        return (len(self.gaps) == 2 and all(15*MS <= g <= 600*MS for g in self.gaps)
+                and T <= min(self.pulses) <= max(self.pulses) <= 8*T
+                and self.spread <= 15*T//100)
+
+    @property
+    def spread(self):
+        return max(self.pulses) - min(self.pulses)
+
+
+def read_calls(path, tags):
+    groups = defaultdict(list)
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        for i, r in enumerate(csv.DictReader(stream), 2):
+            tag = r["REC"][2:6]
+            if tag not in tags:
+                continue
+            marks = [round(float(r["TsTo"]) * T)]
+            for j in range(1, int(r["nClicks"])):
+                gap = round(float(r.get(f"ICI{j}") or 0) * T)
+                if gap <= 0:
+                    break
+                marks.append(marks[-1] + gap)
+            ipi = [round(float(r.get(f"IPI{j}") or 0) * T) for j in (1, 2, 3)]
+            role = int(r["Whale"])
+            if "Focal" in r and (r["Tag"] != "sw"+tag or float(r["Focal"]) != (role == 1)):
+                raise ValueError(f"Unexpected role or tag in row {i}")
+            groups[tag].append(Call(i, r["REC"], role, marks, ipi))
+    for group in groups.values():
+        group.sort(key=lambda c: (c.t, c.row))
+    return groups
+
+
+def similar(a, b):
+    return len(b.gaps) == 2 and all(abs(x-y) <= 2*MS for x, y in zip(a.gaps, b.gaps))
+
+
+class Marks:
+    """One view of one tag. Only use competing marks available by cutoff."""
+    def __init__(self, calls):
+        self.calls = calls
+        self.times = [c.t for c in calls]
+        self.clicks = sorted((t, c.row) for c in calls for t in c.marks)
+
+    def near(self, t, radius):
+        return self.calls[bisect_left(self.times, t-radius):bisect_right(self.times, t+radius)]
+
+    def match(self, c, cutoff):
+        matches = self.near(c.t, 2*MS)
+        if len(matches) == 1:
+            b = matches[0]
+            if b.role == c.role and similar(c, b) and b.marks[2] <= cutoff:
+                return b
+
+    def problem(self, c, cutoff):
+        for t in c.marks[:3]:
+            lo = bisect_left(self.clicks, (t-2*MS,))
+            hi = bisect_left(self.clicks, (min(cutoff, t+2*MS)+1,))
+            if any(row != c.row for _, row in self.clicks[lo:hi]):
+                return "collision"
+        for b in self.near(c.t, 100*MS):
+            if b.row != c.row and similar(c, b) and b.marks[2] <= cutoff:
+                return "copy"
+        return None
+
+
+def rejection(a, b, cutoff, marks, second):
+    if b is None or a.rec != b.rec or not T//2 <= a.t-b.t <= 15*T:
+        return "history"
+    if not (a.usable() and b.usable()):
+        return "prefix"
+    if b.marks[2] > a.t - 50*MS:
+        return "unfinished"
+    for call in (a, b):
+        issue = marks.problem(call, cutoff)
+        if issue:
+            return issue
+        if second:
+            match = second.match(call, cutoff)
+            if not match or second.problem(match, cutoff):
+                return "dialogues"
+    return None
+
+
+def sensors(path):
+    data = loadmat(path, squeeze_me=True, variable_names=["fs", "pitch", "head", "p"])
+    p, h, depth = (data[key] for key in ("pitch", "head", "p"))
+    if data["fs"] != 10 or p.shape != h.shape or h.shape != depth.shape or p.ndim != 1:
+        raise ValueError("Expected matched 10 Hz orientation and pressure")
+    return np.column_stack((np.cos(p)*np.cos(h), np.cos(p)*np.sin(h), np.sin(p), depth))
+
+
+def directions(sensor, end, steps):
+    # Each row averages five samples up to a second grid point. No angle wrap.
+    idx = end + 10*np.arange(-steps, 1)[:, None] + np.arange(-4, 1)
+    means = sensor[idx].mean(axis=1)
+    v = means[:, :3]
+    v /= np.linalg.norm(v, axis=1, keepdims=True)
+    dots = (v[1:] * v[:-1]).sum(axis=1)
+    angles = np.degrees(np.arccos(np.clip(dots, -1, 1)))
+    return angles, np.arcsin(v[-1, 2].clip(-1, 1)), means[:, 3]
+
+
+def movement(sensor, anchor):
+    turns, pitch, depth = directions(sensor, anchor, 6)
+    return [*np.log1p([turns[-3:].sum(), turns[:3].sum(), turns[-1]]),
+            pitch, depth[-1], (depth[-1]-depth[-4])/3]
+
+
+@dataclass
+class Case:
+    tag: str
+    a: Call
+    b: Call
+    cutoff: int
+    baseline: list
+    cue: float
+    turn: float
+    before: float
+    placebo: list
+
+
+def cases(root, tag, calls, other):
+    year = "16" if tag == TRANSFER else ("14" if tag in DEVELOP[:3] else "15")
+    sensor = sensors(checked(root, f"S06/sw{year}_{tag}prh10.mat"))
+    stop = min(len(sensor), 10*STOP.get(tag, len(sensor))) - 300
+    marks = Marks(calls)
+    second = Marks(other) if other else None
+    incoming = [c for c in calls if c.role > 1]
+    excluded = Counter()
+    retained = []
+    pending = []
+    for i, a in enumerate(incoming):
+        b = incoming[i-1] if i else None
+        cutoff = a.marks[min(2, len(a.marks)-1)] + 50*MS
+        why = rejection(a, b, cutoff, marks, second)
+        if why:
+            excluded[why] += 1
+        else:
+            pending.append((cutoff, a, b))
+    for cutoff, a, b in sorted(pending, key=lambda x: (x[0], x[1].row)):
+        anchor = (a.t - T//2) // STEP
+        end = (cutoff + T//2 + STEP-1) // STEP + 30
+        first = anchor - 35 - 60 - 4
+        if first < 300 or end >= stop or not np.isfinite(sensor[first:end+1]).all():
+            excluded["coverage"] += 1
+            continue
+        if retained and cutoff - retained[-1].cutoff < 4*T:
+            excluded["spacing"] += 1
+            continue
+        history = [c for c in calls if a.t-15*T <= c.t < a.t]
+        focal = sum(c.role == 1 for c in history)
+        acoustic = [focal, len(history)-focal, (a.t-b.t)/T, sum(a.gaps)/T, sum(b.gaps)/T,
+                    median(b.pulses)/T, a.spread/T, b.spread/T]
+        cue = min(.5, abs(median(a.pulses)-median(b.pulses))/T)
+        past = movement(sensor, anchor)
+        turn = directions(sensor, end, 3)[0].sum()
+        retained.append(Case(tag, a, b, cutoff, past+acoustic, cue, turn,
+                             np.expm1(past[0]), movement(sensor, anchor-35)+acoustic))
+    if len(incoming) != sum(excluded.values()) + len(retained):
+        raise ValueError("A forecast was lost")
+    print(tag, "calls", len(calls), "marks", len(marks.clicks), "incoming", len(incoming),
+          "excluded", dict(sorted(excluded.items())), "retained", len(retained))
+    return retained
+
+
+def ridge(x, y, train, test):
+    center = x[train].mean(axis=0)
+    scale = x[train].std(axis=0)
+    scale[scale < 1e-12] = 1
+    z = (x - center) / scale
+    a = z[train]
+    b = np.log1p(y[train])
+    beta = np.linalg.solve(a.T @ a + 10*np.eye(x.shape[1]), a.T @ (b-b.mean()))
+    return np.expm1(b.mean() + z[test] @ beta).clip(0, 540), beta[-1]/scale[-1]
+
+
+def folds(x, y, tags, transfer=False):
+    pred = np.empty(len(y))
+    days = [TRANSFER] if transfer else np.unique(tags)
+    for day in days:
+        test = tags == day
+        pred[test] = ridge(x, y, ~test, test)[0]
+    return pred[tags == TRANSFER] if transfer else pred
+
+
+def by_date(values, tags):
+    return {tag: values[tags == tag].mean().item() for tag in np.unique(tags)}
+
+
+def average(values, tags):
+    return np.mean(list(by_date(values, tags).values()))
+
+
+def rotate(events, x, y, tags, base_err, observed):
+    # Keep local order. A singleton has only the identity shift.
+    groups = defaultdict(list)
+    for i, e in enumerate(events):
+        groups[e.tag, e.a.rec].append(i)
+    runs = []
+    for group in groups.values():
+        for j, i in enumerate(group):
+            if j == 0 or events[i].cutoff - events[group[j-1]].cutoff > 60*T:
+                runs.append([])
+            runs[-1].append(i)
+    mobile = [np.array(run) for run in runs if np.ptp(x[run, -1]) > 0]
+    rng = np.random.default_rng(20261220)
+    shifted = x.copy()
+    scores = []
+    for _ in range(999):
+        for run in mobile:
+            shifted[run, -1] = np.roll(x[run, -1], rng.integers(len(run)))
+        scores.append(average(base_err - abs(y-folds(shifted, y, tags)), tags))
+    hits = 1 + sum(s >= observed-1e-12 for s in scores)
+    print(f"rotations {len(runs)} runs, {len(mobile)} variable ({sum(map(len,mobile))} cases),"
+          f" mean {np.mean(scores):.6f}, tail {hits}/1000")
+
+
+def report(events, details, transfer=False):
+    tag = np.array([e.tag for e in events])
+    cue = np.array([e.cue for e in events])
+    y = np.array([e.turn for e in events])
+    base = np.array([e.baseline for e in events])
+    plus = np.column_stack((base, cue))
+    train = tag != TRANSFER
+    test = ~train if transfer else train
+    if not test.any():
+        print("No eligible forecasts")
+        return
+    days, target = tag[test], y[test]
+    p0, p1 = (folds(x, y, tag, transfer) for x in (base, plus))
+    err0, err1 = abs(target-p0), abs(target-p1)
+    gain = err0 - err1
+    obs = average(gain, days)
+    print("tag n over_0.20 baseline plus saving better worse tied")
+    for day in [*np.unique(days), "all"]:
+        m = days == day if day != "all" else np.ones(len(days), dtype=bool)
+        wins, losses = (sum(sign*gain[m] > 1e-9) for sign in (1, -1))
+        print(day, sum(m), sum(cue[test][m] > .2),
+              *(f"{average(v[m], days[m]):.6f}" for v in (err0, err1, gain)),
+              wins, losses, sum(m)-wins-losses)
+    if details:
+        print("tag row prior cue_ms prior_degrees actual base plus err_base err_plus")
+        for i, e in enumerate(ev for ev, keep in zip(events, test) if keep):
+            print(e.tag, e.a.row, e.b.row, f"{e.cue:.7f}",
+                  *(f"{v:.9f}" for v in (e.before, target[i], p0[i], p1[i], err0[i], err1[i])))
+    if transfer:
+        return
+    print(f"full log1p slope per ms {ridge(plus, y, train, train)[1]:.6f}")
+    effects = np.array(list(by_date(gain, days).values()))
+    flips = [np.mean(sign*effects) for sign in product([-1, 1], repeat=len(effects))]
+    print("date sign reversals at least observed", sum(s >= obs-1e-12 for s in flips), "/", len(flips))
+    for day in np.unique(days):
+        m = days != day
+        errors = [abs(y[m] - folds(x[m], y[m], days[m])) for x in (base, plus)]
+        print(f"without {day} refit {average(errors[0]-errors[1], days[m]):.6f}")
+    quiet = np.array([e.before <= 3 for e in events])
+    if quiet.any():
+        print(f"quiet {sum(quiet)} across {len(set(days[quiet]))} dates"
+              f" saving {average(gain[quiet],days[quiet]):.6f}")
+    extra = np.array([[median(e.a.pulses)/T, e.a.role != e.b.role] for e in events])
+    for name, x, outcome in (
+        ("earlier", np.array([e.placebo for e in events]), np.array([e.before for e in events])),
+        ("extra", np.column_stack((base, extra)), y),
+    ):
+        errors = [abs(outcome-folds(z, outcome, days)) for z in (x, np.column_stack((x, cue)))]
+        print(name, *(f"{average(v, days):.6f}" for v in (*errors, errors[0]-errors[1])))
+    rotate(events, plus, y, days, err0, obs)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("inputs", type=Path)
+    parser.add_argument("--events", action="store_true", help="print predictions and absolute errors")
+    parser.add_argument("--transfer", action="store_true", help="also score 12 April 2016")
+    args = parser.parse_args()
+    root = args.inputs
+    calls = read_calls(checked(root, S59), DEVELOP)
+    other = read_calls(checked(root, S01), DEVELOP)
+    events = [e for tag in DEVELOP for e in cases(root, tag, calls[tag], other[tag])]
+    report(events, args.events)
+    if args.transfer:
+        print("Transfer")
+        new = read_calls(checked(root, S59), [TRANSFER])
+        hold = cases(root, TRANSFER, new[TRANSFER], None)
+        report(events + hold, args.events, transfer=True)
+
+
+if __name__ == "__main__":
+    main()
