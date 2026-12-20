@@ -10,6 +10,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #126](https://github.com/DenisSergeevitch/whales2human/pull/126). No discovery changed. [A clock check](theories/current/coda-sonar.md) found 56 shared peaks between two sets of annotations on one recording.*
 
+*Reviewed 2026-12-20 in [#215](https://github.com/DenisSergeevitch/whales2human/pull/215). No discovery changed. [Changes between clicks](theories/failed/spectral-change.md) identified only one of 87 calls from enrolled animals on later dates.*
+
 *Reviewed 2026-12-20 in [PR #117](https://github.com/DenisSergeevitch/whales2human/pull/117). No discovery changed. [Predicting a role switch](theories/failed/azores-turn.md) lost on the Azores recording and nine earlier dates.*
 
 *Reviewed 2026-12-20 in [#158](https://github.com/DenisSergeevitch/whales2human/pull/158). No discovery changed. The [partner comparison](theories/current/partner-switch.md) remains inconclusive because two local role numbers matched one possible caller.*
