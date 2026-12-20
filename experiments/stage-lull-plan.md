@@ -115,3 +115,21 @@ For this retrospective check use S19A times on both tags (#295), require
 valid first three gaps within 1 ms each, unique modal rounded second of
 offset with ≥5 links and a unique focal match both ways in that bin. Count
 links at ±1 through ±10 s for comparison. The second tag never adds a trial.
+
+## After development, before the calf
+
+[Scorer](https://github.com/Waland2/whales2human/commit/916c636f69c2201b001aab76b2d1247725f1a647)
+and [checker](https://github.com/Waland2/whales2human/commit/fc95f8e)
+agreed on 983 adult and 28 juvenile cases. Tweak lost .049785 vs Common,
+3 wins and 16 losses. All four block deletions lost. The best increasing
+reduction saved .003271 in hindsight, entirely at the largest x (1493).
+Persistence beat Common (.249254 vs .323492), whose mean prediction
+minus outcome was −.339442. Applying the same reduction to persistence
+still cost .005724 in a check of the printed cases.
+
+Keep the primary rule. Add that persistence calculation, the bound without
+the largest x and a diagnostic for calibration to both dates. Subtract the
+mean error separately from Common and the adjusted forecast using each
+date's outcomes. This compares residual variances with both intercepts
+optimally corrected in hindsight. A benefit here alone cannot be used
+prospectively. No tuning, new cutoff or claim of fresh confirmation.

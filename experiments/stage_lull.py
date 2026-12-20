@@ -223,6 +223,8 @@ def report(tag, rows, samples, details):
     blocks = np.array([r.decision//(300*S) for r in rows])
     flat = (common + STEP*.5 - y)**2
     print("flat MSE, flat minus extra", fmt([flat.mean(), flat.mean()-errors[:, 3].mean()]))
+    print("bias, centered gain, persistence + cue MSE", fmt([
+        (common-y).mean(), (common-y).var()-(adjusted-y).var(), np.mean((STEP*x-y)**2)]))
     print("block  n  gain  gain-without")
     for b in np.unique(blocks):
         keep = blocks != b
@@ -239,6 +241,9 @@ def report(tag, rows, samples, details):
         print("shift", shift, fmt([*alt[-2].mean(0), alt[-1].mean()]))
     rotate(x, common-y, blocks, gain.mean())
     hindsight(x, common-y)
+    print("omit largest x", [r.row for i, r in enumerate(rows) if x[i] == x.max()])
+    keep = x < x.max()
+    hindsight(x[keep], (common-y)[keep])
     return gain.mean()
 
 
