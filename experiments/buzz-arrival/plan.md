@@ -121,3 +121,43 @@ and t on five-second boundaries even when they were 37 seconds apart.
 I corrected the lookup to keep s on the specified grid and t at its
 exact offset. The cutoff and planted-effect tests then passed before
 scoring any tag outcomes. No threshold or prediction changed.
+
+## Challenges after the two scores
+
+[Frozen scorer](https://github.com/9yocat-rgb/whales2human/commit/57b819cb2a2352d43e972d9414189485ef83d418).
+The matched early contrast reproduced (+4.94 and +4.83 points).
+Under the stress allowances 0/3 and 0/9 buzz hits fit. At the longer
+fixed delays the .05 increase lost on both pairs (warning Brier
+.05319227 → .05924913 and .09045352 → .09594002). Both had support.
+No positive constant increase helped these probabilities. Keep that
+failed rule. The high all-grid loss (.15410140 on 186) calls for a
+calibration check.
+
+Before further calculations, fix these retrospective challenges.
+They use the same outcomes. No test below can promote a new prediction.
+
+- Re-enumerate the published matches with decimal times, recompute
+  paths by haversines and check the scores with separate risk sets
+  and a different regression solver. Move tag a ±2 s in 0.1 s steps
+  and rebuild the early matches. Check how often the early winners
+  could fit, even granting the original extra two seconds on top.
+  Charge movement over A's entire train too, in case the position
+  represents another part of the interval. Report sensitivity to
+  larger position errors and the closest counterexample.
+- Check [S101B](../../SOURCES.md#s101b-buzz-tables) half-second bins
+  after the same starts. I checked the header and checksum only.
+  Require the same tag and onset to a millisecond and >10 Hz in a
+  full bin ending by two seconds. Report coverage and the original
+  performance restricted to such warnings. Same recordings and
+  possibly shared markings, never a new animal or independent audit.
+- Does using a typical delay miss a local effect? As a sensitivity
+  analysis, assign each s the nearest whole second of nominal travel
+  using both tags' latest marks at or before s, ≤300 s old with finite
+  depth and position. Sample B again at s+7 plus that delay. Keep
+  the two original context fits fixed. Count repeated B ends. These
+  tracks can incorporate later fixes, so this is a retrospective
+  timing check only.
+- Show the comparison with the other deployment's overall training
+  rate. Check concentration by B train and whether a base-rate error
+  alone could explain the loss. Report favorable as well as unfavorable
+  cases. No settings selected from these checks.
