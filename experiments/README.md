@@ -98,6 +98,20 @@ python3 -m venv "$D/listener-env"
 
 For a direct spot check, take dialogue rows 420, 904 and 466 on `sw15_061bprh10.mat`. Set `i = floor(10 * (TsTo + ICI1 + ICI2 + ICI3 + ICI4))`. With zero-based indices, subtract the median of pressure samples `i-4` through `i` from the median of `i+196` through `i+200`. Expect **+3.4735, +5.2650 and −4.1724 m**, respectively. A separate local recount using sliding medians, direct timestamp searches and augmented least squares matched all six sets of rows, depth changes and forecasts at printed precision. This is a calculation check on the same data. The command above runs the published analysis only.
 
+## T-357 · What follows a shorter reply?
+
+[T-357](../theories/current/clarification-repeat.md) · [Plan](clarification-repeat/plan.md) · [Analysis](clarification-repeat/repair.py) · [Check](clarification-repeat/check.py)
+
+Set `S19` to the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged `dswp-2014-2016-retagged-maor-2025.csv` and `S05` to the [S05](../SOURCES.md#s05-birth-encounter) original `Haifa_annotations.csv`, both outside the tree. Python 3.14.7 standard library.
+
+```sh
+F=experiments/clarification-repeat
+python3 -I "$F/repair.py" "$S19" "$S05" --details
+python3 -I "$F/check.py" "$S19" "$S05"
+```
+
+Slow repeats occurred after 0/21 shorter and 2/35 equal-count replies on development. No comparable pairs met all criteria. Later dates gave 0/2 and 1/12 respectively. No eligible five-turn case tested the second prediction.
+
 ## Paired descent
 
 [T01](../theories/current/paired-descent.md) uses the [plan](paired-descent-plan.md)
