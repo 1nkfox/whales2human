@@ -309,6 +309,27 @@ roles (1 wearer, 0 pooled others, −1 unknown), lag, A and B gaps
 in seconds, baseline and updated quick probabilities, and Brier
 saving. Audio rows give recording, row pair, minimum within-series
 and maximum between-series correlations. Remote sheets have no header.
+## Type switching
+
+[Plan](type-switch-plan.md) · [analysis](type_switch.py) · [result](../theories/failed/type-switch.md).
+Uses the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV and the
+[S05](../SOURCES.md#s05-birth-encounter) Haifa CSV under the same external `D`.
+Both are SHA-256 checked. Standard library only, Python 3.11+.
+
+```sh
+python3 -I experiments/type_switch.py "$D" --transfer
+python3 -I experiments/type_switch.py "$D" --secondary
+python3 -I experiments/type_switch.py "$D" --margin 0.2
+python3 -I experiments/type_switch.py "$D" --alt
+```
+
+Expect 299 development cases, a date-mean gain of −0.00379 bits and a future
+placebo of +0.02810, with an MH log OR of +0.0385 and a rotation tail of .432.
+S05 gives 319 cases, 33/82 vs 47/237 and a pooled gain of +0.00308. The later
+S01 dates give 93 cases and +0.00573. Add `--details` for one `op` line per
+case. Each line gives the date, recording, the `P_B`, `C_A` and `X_B` rows
+(one-based with header), the cue, the future placebo, the outcome and the
+baseline features. No manual decisions.
 
 ## Contributions
 
