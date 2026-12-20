@@ -80,3 +80,18 @@ claim. Check pairs and decisive calculations by a separate implementation.
 
 Replay: `python3 -I experiments/tempo_controls.py S01.csv --details`
 with NumPy. Keep row-level diagnostics outside the public tree.
+
+## Monte Carlo precision check, added after the 1,000 draws
+
+The four exceedance counts are 0, 4, 2 and 1. One extra draw above
+the observed gain changes which side of 0.05/21 a count of one lands
+on. Keep those results and the original decision. Estimate each tail
+separately with 50,000 new draws, no early stopping or pooling with
+the first run. Use the same groups and distributions, NumPy default_rng
+seed 20261221 for each, in batches of 250, permuting each row of
+each group independently or drawing that many circular offsets.
+Report exceedances, add-one fractions and 95% Wilson intervals for the
+Monte Carlo proportions. Flag unresolved numerical precision wherever
+the interval straddles the yardstick. These intervals address simulation
+error alone. Do not select a preferred seed, subgroup or threshold.
+Validate the batched fit against individual fits. No other change.
