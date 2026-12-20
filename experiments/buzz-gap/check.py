@@ -103,6 +103,10 @@ def verify(rows, x, bank, train_x, csv):
 
     ref = pd.read_csv(csv, dtype={"group": str})
     keys = ["group", "A", "B", "Brow", "Arow"]
+    expected = keys + ["buffer_s", "cue", "gap", "guard", "rise10", "later", "p_B", "p", "r",
+                       "adjusted", "B_only", "base", "actual", "loss0", "loss1", "future", "rotated"]
+    if set(ref.columns) != set(expected) or ref.duplicated(keys).any():
+        raise ValueError(f"Check score columns and keys in {csv.name}")
     pd.testing.assert_frame_equal(rows[ref.columns].set_index(keys).sort_index(),
                                   ref.set_index(keys).sort_index(), check_dtype=False,
                                   check_exact=False, atol=1e-12, rtol=0)
@@ -120,8 +124,9 @@ def phases(rows, prefix="loss"):
     count = rows.groupby("group").Brow.transform("nunique")
     scale = lcm(*(int(v) for v in set(mult * count)))
     sides = [np.zeros(1, dtype=np.int64), np.zeros(1, dtype=np.int64)]
+    weight = scale // (mult * count)
     for _, seq in rows.groupby(["A", "B"]):
-        w = (scale // (mult * count)).loc[seq.index].to_numpy()
+        w = weight.loc[seq.index].to_numpy()
         # p and r are multiples of 1/25. Each clipped error is an integer / 250^2.
         errors = np.rint(seq[[prefix + "0", prefix + "1"]].to_numpy() * 62500).astype("int64")
         losses = [errors[np.arange(len(seq)), np.roll(seq.cue, k)] @ w for k in range(len(seq))]
@@ -164,49 +169,58 @@ def measurements(folder, rows):
     m = rdata.read_rda(folder / DATA[1][0], constructor_dict=dict(
         rdata.conversion.DEFAULT_CLASS_MAP, POSIXct=lambda x, attrs: x))["mtab"].reset_index(drop=True)
     m.index += 1
-    disputed, changes = set(), {}
+    selected = m[m.Tag_ID.isin(rows.A)]
+    base = selected[selected.Session == "Baseline"]
+    print("baseline", len(base), "missing nBUZZ", base.nBUZZ.isna().sum(),
+          "distinct A cues", rows.Arow.nunique())
+    disputed, changes, active = set(), {}, set()
     for tag in rows.A.unique():
         sel = m[m.Tag_ID == tag]
         other = sel.loc[sel.Session != "Baseline", "Start_UTC"]
         np.testing.assert_array_equal(np.diff(sel.index), 1)
         np.testing.assert_array_equal(np.diff((1000 * sel.Start_UTC).round()), 60000)
         changes[tag] = round(1000 * other.min()) if len(other) else np.inf
-        starts = np.rint(1000 * btab.loc[btab.ind == tag, "sfromtot"].to_numpy())
-        starts.sort()
+        events = btab[btab.ind == tag]
+        starts = np.sort(np.rint(1000 * events.sfromtot))
+        ends = np.sort(np.rint(1000 * (events.sfromtot + events.duration)))
         t = np.rint(1000 * sel.sfromtot.to_numpy())
-        n = np.searchsorted(starts, t + 60000) - np.searchsorted(starts, t)
+        prior = np.searchsorted(starts, t)
+        n = np.searchsorted(starts, t + 60000) - prior
         disputed.update(sel.index[sel.nBUZZ.notna() & ((n > 0) != (sel.nBUZZ > 0))])
+        active.update(sel.index[prior > np.searchsorted(ends, t, side="right")])
 
     # The seven minute rows in a case are contiguous within each tag in this release.
-    keep, crossed = [], []
+    keep, crossed, used = [], [], set()
     for r in rows.itertuples():
-        used = [r.Arow - 1, r.Arow, *range(r.Brow - 3, r.Brow + 2)]
-        keep.append(disputed.isdisjoint(used))
+        ids = [r.Arow - 1, r.Arow, *range(r.Brow - 3, r.Brow + 2)]
+        used.update(ids)
+        keep.append(disputed.isdisjoint(ids))
         if r.t + 120000 > min(changes[r.A], changes[r.B]):
             crossed.append((r.Arow, r.Brow))
     print("beyond first baseline session", crossed)
+    print("unique minutes", len(used), "marked starts", int(m.loc[sorted(used), "nBUZZ"].sum()))
     ok = rows[keep]
-    print("no disputed flags", len(ok), ok.Brow.nunique())
-    print(ok.groupby(["group", "Brow"])[["base", "actual"]].mean().groupby("group").mean().mean())
-    for col, flag, length in [("Arow", "cue", 60), ("Brow", "gap", 120)]:
-        positive, spanning, absent, inconsistent = [], [], [], []
-        for i in rows.loc[rows[flag] == 1, col].unique():
-            start = round(m.at[i, "sfromtot"] * 1000)
-            marks = btab[btab.ind == m.at[i, "Tag_ID"]]
-            a = (1000 * marks.sfromtot).round()
-            b = (1000 * (marks.sfromtot + marks.duration)).round()
-            carried = ((a < start) & (b > start)).any()
-            busy = m.loc[i:i + length // 60 - 1, "BUZZ_prop"].gt(0).any()
-            if busy:
-                positive.append(i)
-            if carried:
-                spanning.append(i)
-            if busy and not carried:
-                absent.append(i)
-            if not busy and carried:
-                inconsistent.append(i)
-        print(col, "positive", len(positive), "spanning", len(spanning),
-              "positive only", [int(i) for i in absent], "spanning only", [int(i) for i in inconsistent])
+    for label, sample in [("all", rows), ("no disputed flags", ok)]:
+        doubles = sample[sample.Brow.duplicated(keep=False)].groupby("Brow")
+        disagree = doubles.cue.nunique()
+        print(label, "two donors", len(doubles), "disagree on", disagree[disagree > 1].index.tolist())
+
+    for col, flag, length in [("Arow", "cue", 1), ("Brow", "gap", 2)]:
+        ids = set(rows.loc[rows[flag] == 1, col])
+        busy = {i for i in ids if m.loc[i:i + length - 1, "BUZZ_prop"].gt(0).any()}
+        spans = active & ids
+        print(col, "positive", len(busy), "spanning", len(spans), "differ", sorted(busy ^ spans))
+        if col == "Arow":
+            if any(m.at[i, "Tag_ID"] != m.at[i + 1, "Tag_ID"] for i in ids):
+                raise ValueError("Check coverage after A breaks")
+            print("spanning break end", sum(i + 1 in active for i in ids))
+
+    for label, sample in [("agreed flags", ok), ("ongoing B", rows[rows.Brow.isin(active)])]:
+        agg = sample.groupby(["group", "Brow"])[["gap", "B_only", "base", "actual"]].mean()
+        print(label, len(sample), len(agg), int(agg.gap.sum()))
+        data = agg.groupby("group").mean()
+        data["n"] = agg.groupby("group").size()
+        print(data, data.mean(numeric_only=True).drop("n"), sep="\n")
 
 
 def main():
@@ -222,8 +236,6 @@ def main():
         verify(rows, x, bank, train_x, args.transfer)
         phases(rows)
         phases(rows, "B")
-        doubles = rows[rows.Brow.duplicated(keep=False)].groupby("Brow")
-        print("two donors", len(doubles), "disagree on", doubles.cue.nunique().loc[lambda n: n > 1].index.tolist())
         for group, part in rows.groupby("group"):
             print(group, end=" ")
             phases(part)
