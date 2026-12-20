@@ -2052,7 +2052,9 @@ primary table follows: 148 cue times, 0 rises, a 30 s speed range of
 +0.80 to +1.73 m/s (all descending), no scorable date and
 `VERDICT: evidence gap`. The descriptive tables give deep annotated
 times by state (84 rising, 0 level, 384 descending), all covered
-deep times (3,989 level, 1,324 of them followed by a rise) and the
+deep times on the main 10 s grid (3,987 level, 1,318 of them followed
+by a rise; 11,587 rising, equal to the rising exclusion; earlier
+off-grid version from sample 304: 3,989 level, 1,324 rises) and the
 depth and window sensitivity grid. The last table is the non-frozen
 20 m / 300 s model cross-check, with an equal-date gain of
 −0.00183963. The checker prints the same reason counts and per-date

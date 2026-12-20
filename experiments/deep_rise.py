@@ -339,7 +339,10 @@ def describe(grid, tags, dates, rows_flagged):
     for tag in TAGS:
         q = tags[tag]
         d = q["depth"]
-        for i in range(304, q["end"] - AHEAD, STEP * FS):
+        # On the main grid: t0 = 0, 10, 20 ... s, so i = 400, 500 ... (first i >= 304).
+        # Earlier version started at i = 304 (30.4 s, 40.4 s ...), off the grid.
+        first = -(-304 // (STEP * FS)) * STEP * FS
+        for i in range(first, q["end"] - AHEAD, STEP * FS):
             if np.isfinite(d[i]) and d[i] >= DEEP:
                 s_ = state((d[i] - d[i - 300]) / 30)
                 by[dates[tag]][s_] += 1
