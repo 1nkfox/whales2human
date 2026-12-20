@@ -10,3 +10,5 @@ A failed prediction rules out a particular explanation under particular conditio
 | [F04 · Coda type and dive state replicate](dive-state.md) | The six later dates missed the prespecified significance threshold. | Keep the failed test visible and seek independent encounters. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
+
+[GUDBK rapid impulses](gudbk.md) occurred in pre-contact and placebo windows in the only acoustically documented encounter. Signal meaning remains unresolved.
