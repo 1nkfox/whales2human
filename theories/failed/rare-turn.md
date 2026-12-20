@@ -4,7 +4,7 @@
 
 Owner @Takexito · [PR [#369](https://github.com/DenisSergeevitch/whales2human/pull/369)](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · [Frozen plan](../../experiments/rare-turn-plan.md) · [Scorer](../../experiments/rare_turn.py) · [Independent check](../../experiments/rare_turn_check.py) · Exploratory: these recordings were scored before for other cues and outcomes.
 
-*Earlier versions.* As first published, this page scored 109 cases (37 later) from the 15 sensor files then available, with rarity counted only on dates that had a retained case. Gain −0.00806, placebo share 46%. With the plan's rarity on the same 15 files the gain was +0.00057, placebo share 69.5%, and only the placebo criterion failed. See [Review corrections](#review-corrections).
+*Earlier versions.* As first published, this page scored 109 cases (37 later) from the 15 sensor files then available, with rarity counted only on dates that had a retained case. Gain −0.00806, placebo share 46%. Its lead said the prediction "fails three of its four frozen criteria" and that rarity "*raised* forecast error". Both overstated it. That version failed two criteria (pooled gain and placebo), and a gain of −0.008 sits near the placebo median (−0.006): no improvement over shuffled cues, not a measurable harm. With the plan's rarity on the same 15 files the gain was +0.00057, placebo share 69.5%, and only the placebo criterion failed. See [Review corrections](#review-corrections).
 
 ## What was tested
 
@@ -122,6 +122,8 @@ On 133b (2016-05-12), rows 3770 and 3775 were 8- and 6-click codas, with rarity 
 ## Limitations
 
 - 44 later cases on four dates. Three tags dominate them (100b, 115b, 133b). A small effect cannot be excluded.
+- The pooled sign depends on 133b. Without 2016-05-12 the later gain is +0.0064 (in the first version, +0.0146). One tag's 14 cases decide whether the pooled gain is above or below zero. Neither sign beats the placebo.
+- Six pairs of retained cases on different tags share one cue coda (a third whale heard on two tags of the same date). They are not independent events. They stay in one date group, so they cannot cross the split, but they count twice in the scores.
 - The development fit is now dominated by 061b (117 of 242 cases) and 085a (51).
 - Heading tells us nothing about where the caller was. A turn *toward* the sound cannot be distinguished from any other turn.
 - Missing annotation is not silence. Unannotated codas from other whales may precede some "rare" cues.
