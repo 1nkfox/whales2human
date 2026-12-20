@@ -452,3 +452,28 @@ and coherent IPI before even suggesting a candidate. A 0 class may still
 combine animals, movement changes the signal and speaker separation may
 be impossible. Show failures and predictions separately. These tests can
 never establish a new independently localized source.
+
+## Propagation bounds conditional on correct tag attribution
+
+We now know the complementary Focal flags on all 16 April calls,
+each signed arrival lag on each device, the later delay clusters,
+and the possible 9.8 s mismatch in the sensor clock origins. We also
+know the March tag's sequence and which role it credits to its wearer.
+A blind +/-100 ms change of A can reverse an opening. This permits
+some offsets inconsistent with the two local assignments together.
+
+If the calls are direct and correctly marked and the animal that starts
+second was recorded on its own tag, its actual start cannot precede
+the *other* source's emission by more than its own emission-to-tag
+delay minus the lag observed on this receiver. Equivalently, each
+positive observed lag on the later call's local recorder is a lower
+bound on the emission lag after subtracting the local path budget
+and combined timing error. This needs no synchronised recorders.
+Report a bound by pair and for the first gap after the first speaker's
+last click. Report the break-even local delay and a scenario with
+15 ms own delay, 3 ms error per marked click and no assumption about the
+other path beyond nonnegativity. Also show what changes if the local
+transit time is always shorter than the cross path to the same receiver.
+For the single March receiver report the maximum allowed excess cross
+delay that still preserves the five later starts. Do not infer a measured
+distance, identity, shared timestamp, reaction time or direct-path status.
