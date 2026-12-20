@@ -94,3 +94,37 @@ audio alignment and gives no offset to the forecast. Report the same
 bound for all seven reserve files, without reference to cue outcomes.
 Attribution remains unresolved, even for an in-range timestamp. Do
 not retune the rule if clocks fail. Seek the original extraction log.
+
+## After both splits · Can a simple crop explain the failed clock?
+
+At cf1e669 the reserve has 165 raw forecasts in CETI23-225. The rule
+saved .0014210 but just 83/181 IPI times won the level test, against
+270/270 coda clicks. All four close pairs pick the same peak. None of
+this establishes that the IPI table belongs on this clock.
+
+The forecast and the no-lag-search check above are finished. Do not
+change any forecast or claim a new independent test. A separate forensic
+diagnostic might help the next analyst locate the original audio.
+All twelve WAV lengths are within .1 ms of whole seconds. If these
+are simple integer-second crops of a longer recording with the same
+sample rate, can a single start offset predict the strongest local
+peaks on other seconds in the same file? No use of coda times or
+response labels in picking offsets.
+
+For each candidate whole-second crop start from zero to the last IPI
+timestamp, center each available IPI mark on the local waveform. Require
+.252 s either side. Give a hit if the absolute filtered peak in ±2 ms
+strictly exceeds all ten equivalent peaks at ±50, 100, 150, 200 and
+250 ms. Select by (hits − n/11)/sqrt(n) in **even** source seconds,
+minimum ten tests in each parity, earliest maximum. Require at least
+half hits in each parity and more odd hits than each of ten comparison
+positions evaluated as the center. Show odd results at zero too.
+Odd seconds are a check within the same recording and can share local
+audio near boundaries. Do not infer identity or recompute any
+behavior score at a selected offset.
+
+Also count how often an arbitrary integer-second displacement of all
+181 in-range IPI annotations on a circle of 130 seconds gives at least
+four identical peak picks near coda marks in CETI23-225. Compare zero
+to all 129 nonzero rotations. This challenges incidental peak reuse
+in dense coda regions. It cannot certify the clock or a signal path.
