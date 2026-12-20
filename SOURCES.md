@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-20 | @YuryFilipovich · [PR #306](https://github.com/DenisSergeevitch/whales2human/pull/306) | [W01 order-preserving sensitivity](discoveries/closing-gap-order.md) | Reuse [S01](#s01-dominica-dialogues), [S02](#s02-pacific-codas) and [S03](#s03-galapagos-codas) as pinned by W01. Preserve first eight gaps and rotate the annotated suffix for comparison; no new audio, annotations or source files redistributed. |
 | 2026-12-20 | @DenisSergeevitch · launch | [W01](discoveries/closing.md), [F03](theories/failed/one-click-left.md) | [S01](#s01-dominica-dialogues)–[S05](#s05-birth-encounter) · Inter-click intervals for the ending rules |
 | 2026-12-20 | @DenisSergeevitch · launch | [W02](discoveries/dive.md), [F02](theories/failed/descent-command.md) | [S01](#s01-dominica-dialogues), [S06](#s06-depth-and-posture) · Roles, onset times, depth and pitch |
 | 2026-12-20 | @DenisSergeevitch · launch | [F04](theories/failed/dive-state.md) | [S01](#s01-dominica-dialogues), [S06](#s06-depth-and-posture) · Archived development and holdout comparison of coda type with dive state |
@@ -67,6 +68,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @ildarshidullin-png · [#119](https://github.com/DenisSergeevitch/whales2human/pull/119) | [T-119](theories/failed/buzz-peaks.md) | Reuse [S101B](#s101b-buzz-tables), [S101T](#s101t-paired-tag-times) and [S95T](#s95t-norway-deployment-clocks) from [#101](https://github.com/DenisSergeevitch/whales2human/pull/101) and [#95](https://github.com/DenisSergeevitch/whales2human/pull/95). Correct attachment labels using [S148M](#s148m-norwegian-minute-records) via [#148](https://github.com/DenisSergeevitch/whales2human/pull/148). Reselect earlier buzzes and retest peak counts against pitch variation, timing controls and hindsight bounds. |
 | 2026-12-20 | @vezmenov · [PR #7](https://github.com/DenisSergeevitch/whales2human/pull/7) | [T03 / #7](theories/current/may-boundaries.md) | Reuse [S04](#s04-may-recordings) W01 worksheets with 27 [audio counterparts](experiments/may-audio.sha256) for suffix-blind waveform searches, marked recovery and shifted controls. No audio redistributed. |
 | 2026-12-20 | @siriusfreak · [#89](https://github.com/DenisSergeevitch/whales2human/pull/89) | [Positive control](theories/failed/positive-control.md) | [S23](#s23-norway-sonar-states) · Per-minute buzz, state and exposure labels of 12 tagged whales; counts only, no rows redistributed. |
+| 2026-12-20 | @raphaelorlev · [#270](https://github.com/DenisSergeevitch/whales2human/pull/270) | T02 · [Target clock](theories/failed/target-clock.md) | Reuse [S01](#s01-dominica-dialogues) seven development views and same-day competing credits, [S19A](#s19a-retagged-deployment) sw103a and seven-date reannotation, [S04](#s04-may-recordings) sw140b and sw143a first worksheets. Reconstruct local starts and fifth clicks, match target rows and compare conditional forecasts. Link only. |
 | 2026-12-20 | @vezmenov · [PR #101](https://github.com/DenisSergeevitch/whales2human/pull/101) | [T-101](theories/failed/pursuit-rate.md) | [S101B](#s101b-buzz-tables), [S101T](#s101t-paired-tag-times), [S95T](#s95t-norway-deployment-clocks) · Align baseline buzzes by tag-on, derive prior rate residuals and predict log activity on separate tags. The 2005 deployment clocks overlap [#95](https://github.com/DenisSergeevitch/whales2human/pull/95). |
 | 2026-12-20 | @vezmenov · [PR #101](https://github.com/DenisSergeevitch/whales2human/pull/101) | [T-101](theories/failed/pursuit-rate.md) | [S101C](#s101c-clock-comparison), [S101B](#s101b-buzz-tables), [S101T](#s101t-paired-tag-times) · Reissue the two 2017 groups with the offsets in #148 and count exposure to future cues. |
 | 2026-12-20 | @vezmenov · [PR #101](https://github.com/DenisSergeevitch/whales2human/pull/101) | [T-101](theories/failed/pursuit-rate.md) | [S101C](#s101c-clock-comparison) and [S101B](#s101b-buzz-tables) · Subsequently retrieved both releases and checked recorded start minutes across seven tags. |
@@ -94,6 +96,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #160](https://github.com/DenisSergeevitch/whales2human/pull/160) | [T-95 transfer](theories/failed/delayed-buzz.md) | [S160W](#s160w-norway-2019-paired-tags) · Check the older control from [#95](https://github.com/DenisSergeevitch/whales2human/pull/95) on four new 2019 groups using the individual clocks and baseline minutes. |
 | 2026-12-20 | @vezmenov · [#19](https://github.com/DenisSergeevitch/whales2human/pull/19) | [T02](theories/current/return-clock.md) | Reuse [S01](#s01-dominica-dialogues) development dialogues and [S04](#s04-may-recordings) launch sheets from W03. Add [S19A](#s19a-retagged-deployment) sw103a. Convert marked clicks and role labels to conditional next-start forecasts. [Correction](theories/current/return-clock.md#two-tag-correction) matches focal S01 gap vectors before selecting a view and refits with disputed histories withheld. |
 | 2026-12-20 | @vsem-azamat · [#26](https://github.com/DenisSergeevitch/whales2human/pull/26) | [T-26](theories/failed/listener-tempo.md) | Reuse [S01](#s01-dominica-dialogues) dialogue roles, starts, durations and click gaps for reply delays on the development dates, the six F04-spent dates only in a labelled secondary. New use of the 2014–2016 rows of S01 `DominicaCodas.csv` (`Date`, `nClicks`, `ICI1`–`ICI9`, `IDN`), joined only to name each tag's wearer. Cite wearer facts from [S27G](#s27g-gero-thesis), renamed from S15 and shared with [#27](https://github.com/DenisSergeevitch/whales2human/pull/27). The Project CETI coda-vowel-phonology focal metadata (the repository credited in [S58B](#s58b-spectral-labels)) were viewed only to cross-check whale names and are not used. Delays and medians are printed, not stored. No new data, no download and no rows republished. |
+| 2026-12-20 | @Waland2 · [#358](https://github.com/DenisSergeevitch/whales2human/pull/358) | [T-358](theories/failed/clan-depth.md) | [S28V](#s28v-caribbean-repertoires) and [S358G](#s358g-unit-labels) for the reference and group checks. Reuse [S01](#s01-dominica-dialogues) for seven dates and cross-tag timing, [S19A](#s19a-retagged-deployment) for assignments, Unit and sw103a transfer, [S06](#s06-depth-and-posture) for pressure and pitch on the eight [T-37 views](theories/current/entry-motion.md). No raw data bundled. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -732,6 +735,46 @@ No acoustic labels assumed. Publish only methods and measurements.
 T-27 in [#27](https://github.com/DenisSergeevitch/whales2human/pull/27) uses facts from the unit accounts on pp. 23–28 and 79–86: the name, social unit, sex and age class of identified whales in units A, F, J, S and U, including which whales were calves or juveniles in 2005–2010 and when calves were born. These facts form the `LABELS` table in `experiments/role_from_voice.py`: 22 whale numbers with name, unit and an immature or adult label, fixed before scoring.
 
 T-26 in [#26](https://github.com/DenisSergeevitch/whales2human/pull/26) uses facts from the unit accounts to describe the tag wearers it names: Fork (5151) is an adult female of unit U, and Tweak (6070) is a male born in late 2007, the son of Pinchy (5560) of unit F. These facts only describe the listeners and enter no score.
+
+## S28V Caribbean repertoires
+
+**Felicia Vachon, Taylor A. Hersh, Luke Rendell, Shane Gero and Hal
+Whitehead** (2022). [Ocean nomads or island specialists? Culturally
+driven habitat partitioning contrasts in scale between geographically
+isolated sperm whale populations](https://doi.org/10.1098/rsos.211737),
+Royal Society Open Science 9, 211737. Credit the Dominica Sperm Whale
+Project and the 2019–20 survey teams for the observations and the
+authors for the coda catalogue and group analysis. Retain the source
+ID used by @vsem-azamat in [#28](https://github.com/DenisSergeevitch/whales2human/pull/28).
+
+- [Acoustic data v1](https://doi.org/10.6084/m9.figshare.19732274.v1),
+  [rsos211737_si_002.xlsx](https://ndownloader.figshare.com/files/35056751),
+  SHA-256 `0fbb7f496d866284b99a27c052cfd535a8c3b37e035f9a6851c63679c4ff63c8`.
+  [T-358](theories/failed/clan-depth.md) uses FULL dates, NumClicks
+  and ICI1–4 by SGUnit in 2005–12 and FVUnit in 2019–20. Average
+  opening similarities by unit. On 12 April 2016 only, compare
+  sw103a REC, count and gaps with S19A and read SGUnit, FVUnit and
+  FVgrp for context after transfer. No new encounter from this link.
+- [Figure 1, page 5](https://pmc-oa-opendata.s3.amazonaws.com/PMC9114939.1/PMC9114939.1.pdf#page=5),
+  PDF SHA-256 `7302aa2850af703984137b7011a943380df90266a4a942ea883cebcfb7d6b9be`.
+  Read the colour above EE in the repertoire dendrogram. Article
+  and workbook [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  No worksheet, figure or recordings included.
+
+## S358G Unit labels
+
+**Shane Gero, Hal Whitehead and Luke Rendell**, [Individual, unit and
+vocal clan level identity cues in sperm whale codas](https://doi.org/10.1098/rsos.150372),
+Royal Society Open Science 3, 150372 (2016), results and Figure 1
+for the nine common unit names. See also [S82R](#s82r-recording-identifiers).
+**Shane Gero, Anne Bøttcher, Hal Whitehead and Peter Teglberg Madsen**,
+[Socially segregated, sympatric sperm whale clans in the Atlantic
+Ocean](https://doi.org/10.1098/rsos.160061), Royal Society Open
+Science 3, 160061 (2016), results and Figure 1 for K and P in EC2
+and the EC1 comparison. Published versions, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Credit the original Dominica teams for field and acoustic attribution.
+Use only the group names and historical contrast for T-358. All scored
+intervals come from S28V, S01 or S19A.
 
 ## Adding credit
 
