@@ -2627,3 +2627,34 @@ separate May reader and enumerated training peers and local ratios
 again. It recovered all 77 primary rows and their four errors.
 A numerical search on each linear interval of each guard set checked
 the exact ceilings. All 24 April assignments were recounted.
+
+## T-399 Return shape
+
+[Plan](return-shape-plan.md) · [Influence](return-shape-influence.md) · [Results](../theories/failed/return-shape.md)
+
+Follow [T-387](#t-387-third-gap-transfer) for hash-checked
+[S19A](../SOURCES.md#s19a-retagged-deployment) and all 27
+[S04](../SOURCES.md#s04-may-recordings) worksheets. Python 3.11+
+from root, no manual classification.
+
+```sh
+python -m pip install xlrd==2.0.2
+python -I experiments/return_shape.py ../roles.csv ../S04
+```
+
+Expect 2, 16 and 16 trials. Case lines give tag, REC, P/A/B rows
+(header 1), alternative count, dispute and collision flags, shapes,
+then errors for repeat, cue, typical, alternative and two hindsight
+projections (actual and alternative). Summary gives trials, dates,
+trials and dates with alternatives, dates improved, six errors,
+two projection savings, common saving and weight. Expect primary
+.06419 repeat, .09995 cue and zero common saving. Influence lines
+give view, deletion unit, count, deletions losing a date and ranges
+for excess and slope.
+
+A separate local pass used the #393 selector and an independent
+worksheet reader. It recovered all 40 cases including the alternate
+view. Clamping the target-derived blend, taking a weighted median
+of unconstrained blends with weights proportional to absolute shape
+contrast divided by date size, and differencing losses near zero
+reproduced the projections, common optima and influence ranges.

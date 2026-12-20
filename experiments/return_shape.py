@@ -73,7 +73,30 @@ def score(data, tag, typical):
                   floor(y), mean(map(floor, other or [y])))
         print("case", tag, b.rec, p.row, a.row, b.row, len(other), int(dispute),
               int(collision), *map(float, (x, y, z, *errors)))
-        yield errors, x-z, y-x, not (dispute or collision), bool(other)
+        keys = tuple((b.rec, c.row) for c in (p, a, b))
+        yield errors, x-z, y-x, not (dispute or collision), keys, bool(other)
+
+
+def influence(view, groups):
+    for unit in ("none", "row", "recording"):
+        def keys(r):
+            return r[4] if unit == "row" else (r[4][0][0],)
+
+        drops = {k for g in groups for r in g for k in keys(r)} if unit != "none" else {None}
+        stats = []
+        for k in drops:
+            by_date = []
+            for g in groups:
+                keep = [r for r in g if k not in keys(r)]
+                if keep:
+                    excess = mean(r[0][1]-r[0][0] for r in keep)
+                    slope = mean(v if u > 0 else -v if u < 0 else abs(v)
+                                 for _, u, v, *_ in keep)
+                    by_date.append((excess, slope))
+            stats.append((*map(mean, zip(*by_date)), len(by_date)))
+        costs, slopes, dates = zip(*stats)
+        print("influence", view, unit, len(drops), sum(n < 3 for n in dates),
+              *map(float, (min(costs), max(costs), min(slopes), max(slopes))))
 
 
 def report(label, groups):
@@ -107,3 +130,5 @@ if __name__ == "__main__":
     report("alternate", [results[t] for t in ("103a", "140a", "143a")])
     for t in TEST:
         report("omit-"+t, [results[k] for k in TEST if k != t])
+    influence("primary", main)
+    influence("alternate", [results[t] for t in ("103a", "140a", "143a")])
