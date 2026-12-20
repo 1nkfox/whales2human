@@ -1,4 +1,4 @@
-# T-PRNUM · The wearer did not follow another whale's calling pace
+# T-214 · The wearer did not follow another whale's calling pace
 
 **Knowing how fast another whale had just been repeating its codas did
 not improve a forecast of when the tag wearer would call next.** A
@@ -9,7 +9,7 @@ coefficient did point that way in every fold, but it was too small to
 help on held-out dates. It hurt on the 2023 birth encounter. An unheard
 *future* period of the same caller did as well as the heard one.
 
-Owner @OWNER · #PRNUM · [frozen plan](../../experiments/pace-following-plan.md)
+Owner @Takexito · [#214](https://github.com/DenisSergeevitch/whales2human/pull/214) · [frozen plan](../../experiments/pace-following-plan.md)
 · [scorer](../../experiments/pace_following.py) · [independent
 recount](../../experiments/pace_following_check.py). Parent: the recipient
 goal in [AGENTS.md](../../AGENTS.md) and [T02 shared rhythm](../current/shared-rhythm.md).
