@@ -4,6 +4,8 @@
 
 In [W03](../../discoveries/paired-starts.md), both voices sometimes began the new pattern before the first new gap was complete. A pair could share a schedule, each continuing its own rhythm. [Rapid repetition alone](../failed/rapid-invitation.md) failed to distinguish the two explanations.
 
+[A related first-gap forecast](../failed/latest-gap.md) lost to the last opening assigned to the wearer. Whether both voices will change together remains open.
+
 A [five-click forecast](../failed/recipient-pace.md) on the Dominica development dates lost to repeating the wearer's own pace. Both W03 Dominica pairs already had wearer clicks by that cutoff. A forecast of the joint switch needs an earlier decision.
 
 The [two-tag check](../failed/recipient-pace.md#can-we-check-who-made-all-three-calls) found five candidate turns within 22 seconds on 2015-04-01. The two animals were already descending. A new test needs multiple encounters and motion history for both animals.

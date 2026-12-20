@@ -24,12 +24,15 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [#43](https://github.com/DenisSergeevitch/whales2human/pull/43) | [W03](theories/failed/vertical-order.md) | Use [S06](#s06-depth-and-posture) v2 deployment 1 WAVs for a separate April 2018 timing check. Compute cross-channel delays, physical bounds and train assignments. |
 | 2026-12-20 | @vezmenov · [#55](https://github.com/DenisSergeevitch/whales2human/pull/55) | [T02](theories/current/pacific-arrival.md) | Reuse [S08](#s08-hawaiian-array) from F01 on nine other dates. Match the survey workbook to 29 one-minute files, assign paths by delay and forecast acoustic arrivals. |
 | 2026-12-20 | @vezmenov · [#58](https://github.com/DenisSergeevitch/whales2human/pull/58) | [T-58](theories/current/spectral-entry.md) | Reuse [S06](#s06-depth-and-posture) from W02 and [S19A](#s19a-retagged-deployment) from [#19](https://github.com/DenisSergeevitch/whales2human/pull/19). Match [S58B](#s58b-spectral-labels) labels and timing types to pressure, pitch and starts on eight dates. |
+| 2026-12-20 | @DenisSamilton · [#18](https://github.com/DenisSergeevitch/whales2human/pull/18) | [T-18](theories/failed/acceleration.md) | Reuse [W02](discoveries/dive.md) sources. [S01](#s01-dominica-dialogues) roles, click times and recent starts aligned to [S06](#s06-depth-and-posture) acceleration, depth and pitch on [seven tags](experiments/README.md#recipient-acceleration). Tested the fixed +25% adjustment on 64 fast openings and fitted the effect using all 376 eligible cases. [S18](#s18-tag-fields) for field meanings. Replayed W02 on all 12 tags as a check. |
 | 2026-12-20 | @vezmenov · [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) | [T02](theories/current/paired-opening.md) | Use [S01](#s01-dominica-dialogues) development and [S04](#s04-may-recordings) launch sheets from W03 plus [S19A](#s19a-retagged-deployment) from [#19](https://github.com/DenisSergeevitch/whales2human/pull/19). Predict second clicks. Check anonymous starts in [S05](#s05-birth-encounter) from W01 and [S62R](#s62r-remote-codas), with a waveform check on S62R. |
 | 2026-12-20 | @vezmenov · [#70](https://github.com/DenisSergeevitch/whales2human/pull/70) | [T02](theories/current/bottom-pressure.md) | Reuse [S09](#s09-whalesonic) from F01. Match pulses from ten bottom recordings by two delays. Forecast irregular gaps and check competing waveforms, timing and buoy controls. |
 | 2026-12-20 | @aumkara · [PR #6](https://github.com/DenisSergeevitch/whales2human/pull/6) | [T02 · Recipient pace](theories/failed/recipient-pace.md) | Reuse of [S01](#s01-dominica-dialogues) dialogues (W03) for local roles, starts, click conflicts and four-gap spans on seven development dates. [S06](#s06-depth-and-posture) v2 (W02): trailing medians and five-second changes in pressure depth and pitch on [11 instruments](experiments/README.md#recipient-pace). Derived forecasts, rotations and hindsight bounds; no source files redistributed. |
 | 2026-12-20 | @aumkara · [PR #6](https://github.com/DenisSergeevitch/whales2human/pull/6) | [T02 · Two tags and later dates](theories/failed/recipient-pace.md#can-we-check-who-made-all-three-calls) | Reuse [S01](#s01-dominica-dialogues) across 13 dates for paired timing, including the six dates used in [F04](theories/failed/dive-state.md). Reuse [S06](#s06-depth-and-posture) v2 with ten additional files for earlier movement on both tags and fixed forecasts. [S14](#s14-retagged-dialogues) adds a separate tag. [Files and replay](experiments/README.md#two-tags-and-later-dates). |
 | 2026-12-20 | @vezmenov · [#82](https://github.com/DenisSergeevitch/whales2human/pull/82) | [T-82](theories/failed/later-repertoire.md) | Reuse [S01](#s01-dominica-dialogues) from W04 with [S82R](#s82r-recording-identifiers) to identify companions and forecast the next observed date, keys 1–4930. |
 | 2026-12-20 | @vezmenov · [#87](https://github.com/DenisSergeevitch/whales2human/pull/87) | [T02](theories/current/close-lead.md) | Reuse [S09](#s09-whalesonic) from F01 for synchronized peaks, station tracks and local lags. Match [S87M](#s87m-norway-annotations) WAV and human boxes to the original December file. |
+| 2026-12-20 | @vezmenov · [#95](https://github.com/DenisSergeevitch/whales2human/pull/95) | [T-95](theories/failed/shared-foraging.md) | Reuse [S23](#s23-norway-sonar-states) from [#89](https://github.com/DenisSergeevitch/whales2human/pull/89), fit on nine other tags, align three simultaneous tags with [S95T](#s95t-norway-deployment-clocks) and forecast terminal buzz indicators. |
+| 2026-12-20 | @vezmenov · [PR #5](https://github.com/DenisSergeevitch/whales2human/pull/5) | [T02 / #5](theories/failed/latest-gap.md) | Reuse [S01](#s01-dominica-dialogues) development dialogues and [S04](#s04-may-recordings) first worksheets from [W03](discoveries/paired-starts.md) sources. Score successive first gaps by local focal role, including alternate views and a disputed-sheet check. [Correction](theories/failed/latest-gap.md#checking-both-tags) checks complete gap vectors on both tags before choosing a view. May unchanged. No new external data. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -126,6 +129,15 @@ says Apache 2.0; its [README](https://github.com/MaorAssayag/coda-sequences-rela
 says MIT. Separate terms for this table are unclear. Retrieve it directly
 from the authors. Only derived summaries and row locators are included here.
 
+## S18 Tag fields
+
+**Mark Johnson**, Sea Mammal Research Unit, University of St Andrews.
+[Calibrating DTAG-3 sensor data](https://soundtags.wp.st-andrews.ac.uk/files/2013/03/d3tag2whale.pdf)
+(February 2013, steps 5–7 and 11). Used to interpret the three columns of
+`A` and the sampling rate `fs` in the processed [S06](#s06-depth-and-posture)
+files. The document describes the toolbox license. Separate reuse terms for
+the guide are unclear. We link to it and use no toolbox code.
+
 ## S19A Retagged deployment
 
 **Maor Assayag, Shane Gero, Orr Paradise and Roee Diamant**. [Exploring statistical relations between coda sequences of Dominica sperm whale pairs](https://doi.org/10.1080/09524622.2026.2684665), *Bioacoustics* (2026). Field recordings by the Dominica Sperm Whale Project. We use the authors’ [retagged table](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv), SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`. Only sw103a, 12 April 2016, using their focal assignment, REC, start times and click intervals. We reconstruct click times and discard pairing and derived history fields. Other tags overlap earlier material. The [repository license](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/LICENSE) is Apache 2.0. No separate dataset license identified. Link only.
@@ -180,6 +192,34 @@ for selection and the [HDF5 windows](experiments/lead_download.py)
 for buoy tracks and pressure. Timing alignment, filtering, path
 matching and comparisons are our reanalysis. No positions, audio
 or annotation tables included.
+
+## S23 Norway sonar states
+
+**Saana Isojunno, Charlotte Curé, Petter H. Kvadsheim, Frans-Peter
+A. Lam, Peter L. Tyack, Paul J. Wensveen and Patrick J. O. Miller**.
+[Sperm whales reduce foraging effort during exposure to 1–2 kHz sonar and killer whale sounds](https://doi.org/10.1890/15-0040),
+*Ecological Applications* (2016). [Dryad release](https://doi.org/10.5061/dryad.241m4),
+[CC0](https://creativecommons.org/publicdomain/zero/1.0/),
+[Zenodo copy](https://zenodo.org/records/5014421).
+`spermwhale_sonar_state_series.csv` SHA-256
+`a799d02b8ef790b66005969f33911f926817a714216d50e3bd691a710e8e6797`.
+ID follows [#89](https://github.com/DenisSergeevitch/whales2human/pull/89).
+T-95 uses tag ID, seconds since attachment, depth, ODBA, exposure
+phase, RL and the team's binary buzz annotations. Hold out all
+three sw05_199 deployments. No estimated behavior states used.
+
+## S95T Norway deployment clocks
+
+**Valeria Teloni, Mark P. Johnson, Patrick J. O. Miller and Peter
+T. Madsen**, [Shallow food for deep divers. Dynamic foraging behavior of male sperm whales in a high latitude habitat](https://doi.org/10.1016/j.jembe.2007.10.010),
+*Journal of Experimental Marine Biology and Ecology* (2008).
+[Author-hosted article](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/04/teloni_et_al_2008a.pdf)
+SHA-256 `2ff54b9186b8a87b1600a0ccba0c48468d2ebc3167c266f7e14f37c262860d5f`.
+Credit the 2005 field and click annotation team. Use the UTC
+attachment times for 199a, b and c in Table 1, the description
+of focal click detection and the visual observation limits. No
+separate open article license assumed. Only derived summaries
+and original timing and forecast code are included.
 
 ## Adding credit
 
