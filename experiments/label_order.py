@@ -1,15 +1,18 @@
-"""T03. How many caller labels does overlap order alone reproduce?
+"""T03. How many labels does overlap order alone reproduce, and do same-label calls overlap?
 
 The rule is from #159: within a file, by start then row order, a call gets 1
 when no earlier call is still active, otherwise one more than the highest
-active label. Touching endpoints count as active.
+active label. Touching endpoints count as active. The overlap check compares
+consecutive same-label calls with 20 seeded shuffles of labels within each file.
 """
 import argparse
 import csv
 import hashlib
+import random
 from collections import defaultdict
 from decimal import Decimal
 from pathlib import Path
+from statistics import mean
 
 # source: (file column, label column, start column, highest gap column)
 COLUMNS = {"dominica": ("REC", "Whale", "TsTo", 28), "birth": ("Recording", "SegmentWhale", "TfS", 39)}
@@ -41,7 +44,30 @@ def reproduced(source, path, round_ns):
             hits += str(lab) == given
             total += 1
             active.append((end, lab))
-    return hits, total
+    return hits, total, files
+
+
+def overlaps(files):
+    count = pairs = 0
+    for calls in files.values():
+        by_label = defaultdict(list)
+        for start, _, end, label in calls:
+            by_label[label].append((start, end))
+        for v in by_label.values():
+            v.sort()
+            pairs += len(v) - 1
+            count += sum(b[0] < a[1] for a, b in zip(v, v[1:]))
+    return count, pairs
+
+
+def shuffled(files, seed):
+    rng = random.Random(seed)
+    out = {}
+    for rec, calls in files.items():
+        labels = [c[3] for c in calls]
+        rng.shuffle(labels)
+        out[rec] = [(s, i, e, lab) for (s, i, e, _), lab in zip(calls, labels)]
+    return out
 
 
 if __name__ == "__main__":
@@ -54,5 +80,9 @@ if __name__ == "__main__":
     for name, file in args.items():
         if file:
             for round_ns in (False, True):
-                hits, total = reproduced(name, file, round_ns)
+                hits, total, files = reproduced(name, file, round_ns)
                 print(f"{name}: {hits}/{total} labels reproduced, gaps {'rounded to 1 ns' if round_ns else 'as released'}")
+            count, pairs = overlaps(files)
+            null = [overlaps(shuffled(files, seed))[0] for seed in range(20)]
+            print(f"  same-label overlaps: {count}/{pairs}, shuffled within file "
+                  f"mean {mean(null):.1f}, range {min(null)}-{max(null)} over 20 seeds")
