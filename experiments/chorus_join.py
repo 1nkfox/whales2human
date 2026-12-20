@@ -12,6 +12,7 @@ import random
 import statistics
 import sys
 from collections import Counter, defaultdict
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
@@ -24,6 +25,11 @@ DEV = ["2014-04-16", "2014-04-24", "2014-04-29", "2015-03-02", "2015-03-19",
        "2015-03-26", "2015-03-31"]
 H, LOOK, ACTIVE, SHORT, CLOSE = 3.0, 30.0, 30.0, 10.0, 2.0
 NEAR_VOICE, DUP = 0.10, 0.002
+# Post hoc (review fix 3): the close-voice band is compared in exact arithmetic on the
+# stored decimal strings. Earlier version: floats with EPS (kept as a sensitivity).
+NEAR_EXACT = Fraction(1, 10)
+# IPIs are stored on a 1/125 ms grid on these tags and on a 1/120 ms grid elsewhere.
+GRID125 = {"sw115b", "sw133b", "sw134a"}
 EPS, LAM, SEED = 1e-9, 1.0, 20261220
 MAXICI = 40  # S19A stores ICI1..ICI40 only
 REASONS = ["no focal label", "coda end unknown", "no recent wearer coda", "cue overlaps wearer coda",
@@ -33,13 +39,16 @@ REASONS = ["no focal label", "coda end unknown", "no recent wearer coda", "cue o
 
 
 class Coda:
-    def __init__(self, row, tag, rec, focal, start, gaps, ipi, n=None):
+    def __init__(self, row, tag, rec, focal, start, gaps, ipi, n=None, ipi_x=None):
         # gaps: the recoverable inter-click gaps. If fewer than n - 1 are known
         # (S19A keeps at most 40 ICIs) the coda is incomplete: self.end is only
         # the end of the recoverable prefix (a lower bound) and end_hi an upper
         # bound (post hoc, see bound_ends).
         self.row, self.tag, self.rec, self.focal = row, tag, rec, focal
         self.start, self.gaps, self.ipi = start, gaps, ipi
+        # exact median IPI (Fraction of the stored decimal strings); ipi is its float
+        # counterpart, used only by the labelled float sensitivity
+        self.ipi_x = (Fraction(ipi) if ipi is not None else None) if ipi_x is None else ipi_x
         self.n = len(gaps) + 1 if n is None else n
         self.complete = len(gaps) == self.n - 1
         self.end = start + sum(gaps)
@@ -57,6 +66,25 @@ def checked(root, rel):
 def voice(vals):
     v = [x for x in vals if math.isfinite(x) and x > 0 and x != 65535]
     return statistics.median(v) if len(v) >= 3 else None
+
+
+def voice_exact(strs):
+    """Exact median of the stored IPI decimal strings (finite, > 0, not 65535)."""
+    v = []
+    for t in strs:
+        try:
+            x = Fraction((t or "").strip())
+        except (ValueError, ZeroDivisionError):
+            continue  # blank, nan, inf
+        if x > 0 and x != 65535:
+            v.append(x)
+    return statistics.median(v) if len(v) >= 3 else None
+
+
+def close_voice(a, b, exact=True):
+    if exact:
+        return a.ipi_x is not None and b.ipi_x is not None and abs(a.ipi_x - b.ipi_x) <= NEAR_EXACT
+    return a.ipi is not None and b.ipi is not None and abs(a.ipi - b.ipi) <= NEAR_VOICE + EPS
 
 
 def num(s):
@@ -95,8 +123,11 @@ def load(root):
             n = int(r["nClicks"])
             gaps = read_gaps(r, n)
             ipi = voice([num(r.get(f"IPI{k}") or "nan") for k in range(1, 41)])
+            ipi_x = voice_exact([r.get(f"IPI{k}") for k in range(1, 41)])
+            assert (ipi is None) == (ipi_x is None)
             focal = {"1.0": 1, "0.0": 0}.get(r["Focal"])
-            codas.append(Coda(row, r["Tag"], r["REC"], focal, float(r["TsTo"]), gaps, ipi, n))
+            codas.append(Coda(row, r["Tag"], r["REC"], focal, float(r["TsTo"]), gaps, ipi, n,
+                              ipi_x=ipi_x))
             if r["codaNUM2018"] in dates:
                 joined[r["Tag"]][dates[r["codaNUM2018"]]] += 1
     tagdate = {t: c.most_common(1)[0][0] for t, c in joined.items()}
@@ -137,7 +168,7 @@ def flag_duplicates(codas, tagdate):
     return sum(c.flag for c in codas)
 
 
-def build(stream):
+def build(stream, exact=True):
     """Classify every non-wearer coda of one (tag, REC) stream. Returns list of dicts."""
     stream = sorted(stream, key=lambda c: (c.start, c.row))
     out = []
@@ -147,7 +178,7 @@ def build(stream):
             continue
         if c.focal != 0:
             continue
-        out.append(case(c, stream))
+        out.append(case(c, stream, exact))
     return out
 
 
@@ -156,7 +187,7 @@ def same_rhythm(a, b):
     return a.complete and b.complete and a.n == b.n and all(abs(p - q) <= DUP + EPS for p, q in zip(a.gaps, b.gaps))
 
 
-def case(c, stream):
+def case(c, stream, exact=True):
     t0 = c.end
     res = dict(c=c, t0=t0)
     # Post hoc (review fix 1): a coda whose full end is unknown cannot be the cue, and
@@ -180,8 +211,7 @@ def case(c, stream):
     real = [x for x in part if not same_rhythm(x, c)]
     if part and not real:
         return dict(res, reason="overlap may be echo")
-    if any(x.ipi is not None and c.ipi is not None and abs(x.ipi - c.ipi) <= NEAR_VOICE + EPS
-           for x in real):
+    if any(close_voice(x, c, exact) for x in real):
         return dict(res, reason="overlap with close voice")
     cue = 1 if real else 0
     s0 = min([c.start] + [x.start for x in real])
@@ -394,6 +424,26 @@ def analyse(root, nshuf, details, cases_path=None):
         for e in build(streams[k]):
             e["date"] = tagdate[e["c"].tag]
             cases.append(e)
+    # Labelled sensitivity (fix 3): the earlier float rule with EPS.
+    fl = [dict(e, date=tagdate[e["c"].tag]) for k in sorted(streams)
+          for e in build(streams[k], exact=False)]
+    ndiff = sum(lab_of(a) != lab_of(b) or y_of(a) != y_of(b) for a, b in zip(cases, fl))
+    edge = Counter()
+    for k in sorted(streams):
+        for c in streams[k]:
+            if c.focal == 0 and c.ipi_x is not None:
+                for x in streams[k]:
+                    if (x.focal == 0 and x is not c and x.ipi_x is not None
+                            and x.start < c.end and c.start < x.end and x.row < c.row):
+                        d = abs(x.ipi_x - c.ipi_x)
+                        edge["exactly 0.10 ms"] += d == NEAR_EXACT
+                        edge["within 0.001 ms of 0.10 ms"] += abs(d - NEAR_EXACT) <= Fraction(1, 1000)
+                        edge["pairs"] += 1
+    print(f"IPI band (exact Fraction, <= 0.10 ms) vs earlier float rule (+ EPS): "
+          f"{ndiff} of {len(cases)} dispositions differ")
+    print(f"  overlapping non-wearer pairs with both IPIs: {edge['pairs']}; difference exactly "
+          f"0.10 ms: {edge['exactly 0.10 ms']}; within 0.001 ms of 0.10 ms: "
+          f"{edge['within 0.001 ms of 0.10 ms']}")
     if cases_path:
         with open(cases_path, "w") as f:
             for e in cases:
@@ -604,6 +654,23 @@ def self_test():
     bound_ends([Wold, W])
     assert Wold.end_hi == 1.5 and case(C, [Wold, W, D, C, R, Z])["reason"] == "coda end unknown"
     assert not same_rhythm(Cinc, Coda(4, "t", "r", 0, 9.0, [0.2] * 4, 5.0, n=9))
+    # 12. Post hoc fix 3: exact IPI band edges. A pair exactly 0.10 ms apart is a close
+    #     voice (inclusive edge); one 1/120 ms grid step further is not.
+    assert voice_exact(["3.0083333", "3.1083333", "3.2", "nan", "", "65535"]) == Fraction("3.1083333")
+    assert voice_exact(["3.2", "3.1", "3.0", "3.3"]) == Fraction(63, 20)
+    assert voice_exact(["3.0", "65535", "nan"]) is None
+    def ipi_pair(a, b):
+        return (Coda(2, "t", "r", 0, 3.0, [0.19] * 4, float(a), ipi_x=Fraction(a)),
+                Coda(3, "t", "r", 0, 3.5, [0.2] * 4, float(b), ipi_x=Fraction(b)))
+    for a, b, want in (("3.0083333", "3.1083333", True), ("3.2", "3.1", True),
+                       ("3.144", "3.244", True), ("3.0", "3.1000001", False),
+                       ("3.0", "3.1083333", False), ("3.0", "3.108", False)):
+        Dx, Cx = ipi_pair(a, b)
+        assert close_voice(Dx, Cx) is want, (a, b)
+        assert (case(Cx, [W, Dx, Cx, R, Z])["reason"] == "overlap with close voice") is want, (a, b)
+    # float rule kept only as a labelled sensitivity: it agrees on this edge
+    Dx, Cx = ipi_pair("3.0083333", "3.1083333")
+    assert close_voice(Dx, Cx, exact=False)
     # 10. Verdict direction: synthetic forward is supported, reverse is not; and a cue
     #     present on one date only is an evidence gap.
     for sign, want in ((+1, "supported"), (-1, "fails")):
@@ -632,7 +699,7 @@ def self_test():
             assert verdict(bd, ds, res, p, dom) == "evidence gap"
     print("self-test passed: selection path, look-ahead, partner screens, wearer rules, "
           "duplicates, coverage, features, incomplete gap vectors, wearer running into the cue, "
-          "verdict direction")
+          "exact IPI band edges, verdict direction")
 
 
 def main():

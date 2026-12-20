@@ -11,7 +11,11 @@ bounded below by the end of the recoverable prefix and, for a wearer row, above
 by the next wearer start on the same tag and REC (one whale cannot overlap
 itself); non-wearer bounds are +inf. Earlier version: missing gaps were 0.
 end = TsTo + sum(recoverable gaps). Streams = (Tag, REC), sorted by (start, row).
-Threshold comparisons use EPS = 1e-9 in the lenient direction; event-to-event
+Post hoc (review fix 3): the 0.10 ms close-voice band is decided in exact
+rational arithmetic (Fraction of the stored IPI strings, exact medians);
+--float-ipi reruns the earlier float + EPS rule as a sensitivity. IPIs sit on a
+1/125 ms grid on sw115b, sw133b and sw134a and on 1/120 ms elsewhere.
+Other threshold comparisons use EPS = 1e-9 in the lenient direction; event-to-event
 comparisons (e.g. C.start < W.end) are exact.
 Shuffle null: random.Random(20261220); for each DEV date in order, the date's
 known cases sorted by (tag, REC, start, row), groups (tag, REC) taken in order
@@ -20,6 +24,7 @@ with rng.shuffle; then the LODO date-mean gain is refitted.
 """
 import argparse, csv, hashlib, math, os, random, statistics, sys
 from collections import Counter, defaultdict
+from fractions import Fraction
 
 EPS = 1e-9
 S19A = ("S19A/dswp-2014-2016-retagged-maor-2025.csv",
@@ -60,12 +65,20 @@ def load(root):
             gaps = gaps_of(r, n)
             ipis = [v for v in (fnum(r.get(f"IPI{i}")) for i in range(1, 41))
                     if math.isfinite(v) and v > 0 and v != 65535]
+            qx = []
+            for i in range(1, 41):
+                t = (r.get(f"IPI{i}") or "").strip()
+                if t and math.isfinite(fnum(t)):
+                    q = Fraction(t)
+                    if q > 0 and q != 65535:
+                        qx.append(q)
             start = float(r["TsTo"])
             focal = {"1.0": "w", "0.0": "o"}.get(r["Focal"].strip(), None)
             num = r["codaNUM2018"].strip()
             rows.append(dict(row=line, tag=r["Tag"], rec=r["REC"], n=n, gaps=gaps,
                              start=start, end=start + sum(gaps), role=focal,
                              ipi=statistics.median(ipis) if len(ipis) >= 3 else None,
+                             ipiq=statistics.median(qx) if len(qx) >= 3 else None,
                              num=int(float(num)) if num else None, flag=False,
                              full=len(gaps) == n - 1))
     by_tag = defaultdict(Counter)
@@ -143,6 +156,17 @@ def build_cases(rows):
     return out
 
 
+FLOAT_IPI = False  # sensitivity switch (--float-ipi): earlier float + EPS rule
+
+
+def near_voice(a, b):
+    if FLOAT_IPI:
+        return (a["ipi"] is not None and b["ipi"] is not None
+                and abs(a["ipi"] - b["ipi"]) <= 0.10 + EPS)
+    return (a["ipiq"] is not None and b["ipiq"] is not None
+            and abs(a["ipiq"] - b["ipiq"]) <= Fraction(1, 10))
+
+
 def classify(C, s):
     t0 = C["end"]
     if not C["full"]:
@@ -165,8 +189,7 @@ def classify(C, s):
     P = [x for x in P0 if not same_gaps(x, C)]
     if P0 and not P:
         return "overlap may be echo", {}
-    if any(x["ipi"] is not None and C["ipi"] is not None
-           and abs(x["ipi"] - C["ipi"]) <= 0.10 + EPS for x in P):
+    if any(near_voice(x, C) for x in P):
         return "overlap with close voice", {}
     s0 = min([C["start"]] + [x["start"] for x in P])
     if s0 < W["end"]:
@@ -309,8 +332,10 @@ def report_lodo(name, cases):
 # ---------- synthetic self-tests of the post hoc review fixes ----------
 def mk(row, role, start, gaps, ipi=3.0, n=None):
     n = len(gaps) + 1 if n is None else n
+    q = None if ipi is None else Fraction(str(ipi))
     r = dict(row=row, tag="t", rec="r", n=n, gaps=list(gaps), start=start,
-             end=start + sum(gaps), role=role, ipi=ipi, num=None, flag=False,
+             end=start + sum(gaps), role=role, ipi=None if ipi is None else float(ipi),
+             ipiq=q, num=None, flag=False,
              full=len(gaps) == n - 1, date="d")
     r["end_max"] = r["end"] if r["full"] else math.inf
     return r
@@ -343,7 +368,14 @@ def self_test():
     assert classify(C2, [W, C2, Z])[0] == "single"
     assert classify(C2, [W, Wr, C2, Z])[0] == "wearer already calling"
     assert classify(C, [W, mk(6, "w", 2.95, [0.2] * 9), D, C, R, Z])[0] == "wearer already calling"
-    print("checker self-test passed: incomplete gap vectors, wearer running into the cue")
+    # fix 3: exact band edge, inclusive at exactly 0.10 ms
+    for a, b, want in (("3.0083333", "3.1083333", True), ("3.144", "3.244", True),
+                       ("3.2", "3.1", True), ("3.0", "3.1000001", False), ("3.0", "3.108", False)):
+        Dx, Cx = mk(2, "o", 3.0, [0.19] * 4, a), mk(3, "o", 3.5, [0.2] * 4, b)
+        got = classify(Cx, [W, Dx, Cx, R, Z])[0] == "overlap with close voice"
+        assert got is want, (a, b)
+    print("checker self-test passed: incomplete gap vectors, wearer running into the cue, "
+          "exact IPI band edges")
 
 
 def main():
@@ -352,7 +384,11 @@ def main():
     ap.add_argument("--cases")
     ap.add_argument("--shuffles", type=int, default=1000)
     ap.add_argument("--self-test", action="store_true")
+    ap.add_argument("--float-ipi", action="store_true",
+                    help="sensitivity: earlier float + EPS close-voice rule")
     a = ap.parse_args()
+    global FLOAT_IPI
+    FLOAT_IPI = a.float_ipi
     if a.self_test:
         self_test()
         return
@@ -369,6 +405,7 @@ def main():
     inc = [r for r in rows if not r["full"]]
     print(f"incomplete rows (end unknown): {len(inc)} "
           + " ".join(f"{r['tag']}:{r['row']}(n={r['n']},gaps={len(r['gaps'])})" for r in inc))
+    print(f"close-voice band: {'float + EPS (sensitivity)' if FLOAT_IPI else 'exact Fraction'}")
     print(f"flagged cross-view duplicate rows: {sum(r['flag'] for r in rows)}")
     for period, keep in (("development", lambda d: d in DEV), ("later (spent)", lambda d: d not in DEV)):
         cs = [c for c in cases if keep(c["date"])]

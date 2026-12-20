@@ -2674,7 +2674,12 @@ close-succession class 28/51 (MH overlapped − close −0.212727923) and `VERDI
 2015-03-02 has five or more overlapped known cases. The checker writes
 the same 2,510 dispositions (`sort cases.tsv | diff - <(sort check.tsv)`
 prints nothing) and the same gains, coefficients and MH values to nine
-decimals.
+decimals. The close-voice band is now exact (post hoc fix 3): the scorer
+prints `0 of 2510 dispositions differ` from the earlier float rule and
+259 overlapping pairs with both IPIs, 4 of them exactly 0.10 ms apart.
+`python3 -I experiments/chorus_join_check.py "$D" --cases checkf.tsv
+--shuffles 0 --float-ipi` reruns the float rule and writes the same
+dispositions.
 
 **Earlier version (first scored, before the post hoc fixes; kept
 visible).** The scorer prints the tag dates from the S01 `Date` column, 457
