@@ -18,6 +18,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @DenisSergeevitch · direct maintainer update | [Agent instructions and cover](LOG.md#contributions) | [S11](#s11-cover) · Restored the illustration for high-density displays. [S12](#s12-autoresearch) · Adapted the research loop for agents. No new whale data. |
 | 2026-12-20 | @vezmenov · [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) | [T01 / F05](theories/failed/fast-listener.md) | Reuse [S01](#s01-dominica-dialogues) dialogue roles, starts and click gaps with [S06](#s06-depth-and-posture) v2 pressure and pitch from the [W02 inputs](experiments/README.md#dive-forecasts). [Listener replay](experiments/README.md#listener-depth) selects one tag per development date, forecasts 20 s depth changes and checks alternate tags, movement and interleaving. No new data. |
 | 2026-12-20 | @vezmenov · [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) | [T-11](theories/failed/overlap.md) | Reuse [S01](#s01-dominica-dialogues) dialogues and [S04](#s04-may-recordings) worksheets from [W03](discoveries/paired-starts.md) sources for within-call timing and role assignments. Use [S05](#s05-birth-encounter) Haifa annotations from [W01](discoveries/closing.md) for a separate segment-local overlap comparison. No new data. |
+| 2026-12-20 | @SeiOkami · [PR #103](https://github.com/DenisSergeevitch/whales2human/pull/103) | [T-103](theories/failed/turn-reversal.md) | Reused [S06](#s06-depth-and-posture) from [W02](discoveries/dive.md) plus sw16_103a for signed heading changes, depth, roll and pitch. Reused [S96](#s96-retagged-dialogues) from [PR #96](https://github.com/DenisSergeevitch/whales2human/pull/96) for three-click prefixes, competing arrivals, roles, activity and pulse spacing. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -57,6 +58,8 @@ The [Haifa annotation CSV](https://drive.google.com/file/d/15y5Yt0IKtH9wzFNWkyzN
 
 We aligned 10 Hz pressure and orientation measurements with S01. We filtered depth, estimated earlier descent speed and coded future shallow visits. [Dive decisions](experiments/dive-events.csv) are our derived classifications. No original sensor traces are included. The [replay instructions](experiments/README.md#dive-forecasts) identify the files and processing.
 
+For [T-103](theories/failed/turn-reversal.md) we used seven launch files and one additional deployment from the same release. The [replay](experiments/README.md#turn-reversal) lists them. SHA-256 for `sw16_103aprh10.mat` is `5a6a8e10032a2e332dacbd10a29df5ffca0023308f6287500fb1381a1717171d`.
+
 ## S07 WhAM clips
 
 **Orr Paradise, Pranav Muralikrishnan, Liangyuan Chen, Hugo Flores García, Bryan Pardo, Roee Diamant, David F. Gruber, Shane Gero and Shafi Goldwasser**. [WhAM](https://arxiv.org/abs/2512.02206), NeurIPS 2025. Audio collected by the [Dominica Sperm Whale Project](https://www.thespermwhaleproject.org/). [DSWP dataset](https://huggingface.co/datasets/orrp/DSWP), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). W04 uses our reassignment of a quieter, overlapping series in stereo clip `1301.wav`. No sound is redistributed.
@@ -80,6 +83,12 @@ The maintainer supplied the original 2688 × 1376 illustration. We used OpenAI i
 ## S12 Autoresearch
 
 Udit Goenka, [Autoresearch v2.2.2](https://github.com/uditgoenka/autoresearch/tree/050e30dc4ba0974b03f2873111b9901ec3211390/.agents/skills/autoresearch) (2026), [MIT license and copyright notice](.agents/skills/autoresearch/LICENSE). The [bundled skill](.agents/skills/autoresearch/SKILL.md) adapts the [Classic loop](https://github.com/uditgoenka/autoresearch/blob/050e30dc4ba0974b03f2873111b9901ec3211390/.agents/skills/autoresearch/autoresearch.md) for whale communication research. It derives the study design from the repository, records failed predictions, checks independent encounters and prepares a single contribution. Only the research workflow is included. This is a method credit.
+
+## S96 Retagged dialogues
+
+**Maor Assayag, Shane Gero, Orr Paradise and Roee Diamant**. [Exploring statistical relations between coda sequences of Dominica sperm whale pairs](https://doi.org/10.1080/09524622.2026.2684665), *Bioacoustics* (2026). Field recordings by the Dominica Sperm Whale Project. The team's [retagged annotation table](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv) at `aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93` has SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`.
+
+The [license file](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/LICENSE) says Apache 2.0 and the [README](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/README.md) says MIT. Separate dataset terms are unclear. Retrieve the table from the authors. No source annotations or notebooks are bundled. The [eight deployments](experiments/README.md#turn-reversal) and input reader overlap [PR #96](https://github.com/SeiOkami/whales2human/blob/e24a0b5ba98089c7d38a7555a998f5cf7c53c273/SOURCES.md#s96-retagged-dialogues). T-103 reconstructs arrivals, compares successive gaps and screens local roles with within-click pulse intervals. Earlier recordings overlap [S01](#s01-dominica-dialogues). T-103 row numbers refer to S96.
 
 ## Adding credit
 

@@ -130,6 +130,34 @@ python3 -m venv "$D/overlap-env"
 
 [Plan and checks](overlap-plan.md). Expect 38 tagged pairs, 24 complete (12 vs 12 breaks) and 382 birth pairs, 181 complete (120 vs 125). Each `pair` line gives date, recording, recipient row, click number, entrant row, reference row, entrant lead in ms, exposed and reference outcomes, then the earlier check if possible. Rows include the header. One means a break. `end` and `conflict` are unknown. A separate local recount using full timestamp arrays and a direct match search agreed on all 420 pairs and their outcomes. No manual matching required.
 
+## Turn reversal
+
+[T-103 results](../theories/failed/turn-reversal.md) · [Plan before scoring](turn-reversal-plan.md) · [Replay script](turn_reversal.py)
+
+Use Python 3.11 (tested with 3.11.9), NumPy 1.26.4 and SciPy 1.16.2. Download these eight processed files from [Jacobs et al. S06 v2](../SOURCES.md#s06-depth-and-posture) into `$D/S06` outside the checkout. This is the only manual data step. The replay checks the [seven development hashes](inputs.sha256), the separate sensor file and the [S96 CSV](../SOURCES.md#s96-retagged-dialogues). No manual relabeling is needed.
+
+| Stage | Files |
+| --- | --- |
+| Development | `sw14_106aprh10.mat`, `sw14_114bprh10.mat`, `sw14_119bprh10.mat`, `sw15_061bprh10.mat`, `sw15_078aprh10.mat`, `sw15_085aprh10.mat`, `sw15_090bprh10.mat` |
+| Separate day, now scored | `sw16_103aprh10.mat` |
+
+From the clone root in a POSIX shell, set up the external directory and environment, place the sensor files as above and run the final command.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S06"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retag.csv"
+python3 -m venv "$D/turn-env"
+"$D/turn-env/bin/python" -m pip install numpy==1.26.4 scipy==1.16.2
+"$D/turn-env/bin/python" -I experiments/turn_reversal.py "$D/retag.csv" "$D/S06" --details --transfer
+```
+
+Omit `--transfer` for the seven development deployments alone. Expect **44 reversals in 322 forecasts on six dates**, with 142 larger squared errors after adding the cue. Date-balanced Brier scores are 0.26803886 and 0.26600203. Whole-date flips give 11/64 and within-date rotations 286/999. Without the single-case date expect 0.15584904 and 0.15578189. The separate 12 April 2016 tag has 0/3 reversals, 0.01470841 and 0.01396973. This previously studied day is now spent for T-103 too.
+
+`--details` prints a reason for each excluded incoming mark and both predictions for each accepted row. The S96 header counts as row one. Ticks are tenths of a second. The first two heading steps are signed in degrees. The future column has been multiplied by the direction of the prior turn, so values ≤−3 are reversals. `continuing` and `distinct` mark the two planned checks. `worse` flags higher squared error with the cue. Truncated marks overlap other counts. Rotations use NumPy's default generator with seed zero and allow zero shifts.
+
+For a direct check on row 3228 use tick 100093 in sw14_106a. Average unit vectors from the five heading samples immediately before ticks 100053, 100073, 100093 and 100133. The three successive angular changes should be −1.41°, −2.28° and +25.73°. Also compare ticks 100083 and 100093 to see why the last second matters.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
