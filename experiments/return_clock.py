@@ -133,7 +133,7 @@ def trials(root, transfer):
     return events, np.array(ticks), shifts
 
 
-def design(ticks, shifts, rng=None):
+def design(ticks, shifts, rng=None, delay=0):
     """Integer timestamps are exact at these recording lengths even in float64."""
     x = np.zeros((len(ticks), 7+21+6))
     x[:, :5] = ticks[:, 4:9]
@@ -146,7 +146,7 @@ def design(ticks, shifts, rng=None):
             a.sort()
         t, now = ticks[part, 2:4].T
         prior = np.searchsorted(a, t)
-        upto = np.searchsorted(a, now, side="right")
+        upto = np.searchsorted(a, now-delay, side="right")
         x[part, 5] = prior-np.searchsorted(a, t-8*S)
         x[part, 6] = upto-prior
         if len(a):
@@ -204,11 +204,13 @@ def phase_clock(ticks, shifts):
     return phase
 
 
-def evaluate(sample, details, trained=None, diagnostic=False):
+def evaluate(sample, details, trained=None, diagnostic=False, delay=0):
     events, ticks, shifts = sample
     days = np.array([e.day for e in events])
     groups = [days == d for d in np.unique(days)]
-    x = design(ticks, shifts)
+    x = design(ticks, shifts, delay=delay)
+    if delay:
+        print("affected ticks", np.any(x != design(ticks, shifts), axis=1).sum())
     if diagnostic:
         x = np.column_stack((x[:, :-6], phase_clock(ticks, shifts), x[:, -6:]))
     if trained is None:
@@ -239,7 +241,7 @@ def evaluate(sample, details, trained=None, diagnostic=False):
     print("lead >100ms", (~near).sum(), np.mean([gains[g & ~near].mean() for g in groups]))
     if trained is None:
         return models(x, ticks[:, -1])
-    if diagnostic:
+    if diagnostic or delay:
         return
     close = np.array([e.close for e in events])
     print("exclude ±250ms", (~close).sum(), np.mean([gains[g & ~close].mean() for g in groups]))
@@ -274,3 +276,6 @@ if __name__ == "__main__":
         print("post hoc phase clock")
         phase_w = evaluate(dev, False, diagnostic=True)
         evaluate(transfer, False, phase_w, diagnostic=True)
+        print("post hoc 2 ms delay")
+        delayed = evaluate(dev, False, delay=2_000_000)
+        evaluate(transfer, False, delayed, delay=2_000_000)
