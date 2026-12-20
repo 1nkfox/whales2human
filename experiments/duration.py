@@ -10,6 +10,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from statistics import mean
 
+# Recording start minus attachment in seconds, from the #148 clock audit.
+OFFSET = {"182a": -282, "182b": 0, "186a": 0, "186b": 5}
 SHA = "2b11e1a81e552916a49a3a494ad588dddaa992a8d728b25bd2f1cdc9897b7be5"
 # S101T: UTC tag starts a, b and earlier release, hours from date midnight.
 CLOCK = {"182": ("17:00:35", "17:17:16", "30:00:52"),
@@ -34,11 +36,11 @@ class Bout:
         return self.start + self.duration
 
 
-def read(path, starts=None, prefix="sw17_"):
+def read(path, starts=None, prefix="sw17_", attachment=False):
     if hashlib.sha256(path.read_bytes()).hexdigest() != SHA:
         raise ValueError("Expected original S101B Data Sheet 1 ZIP")
     if starts is None:
-        starts = {day+k: seconds(CLOCK[day][i])
+        starts = {day+k: seconds(CLOCK[day][i]) + (0 if attachment else OFFSET[day+k])
                   for day in CLOCK for i, k in enumerate("ab")}
     tags = {k: [] for k in starts}
     with zipfile.ZipFile(path) as z, z.open("IsojunnoMiller_2018_btab.csv") as f:
@@ -55,7 +57,7 @@ def read(path, starts=None, prefix="sw17_"):
     return tags
 
 
-def select(key, b, a):
+def select(key, b, a, strict=False):
     _, begin, stop = map(seconds, CLOCK[key[:3]])
     count = Counter()
     for i, target in enumerate(b):
@@ -71,6 +73,10 @@ def select(key, b, a):
             continue
         if not begin <= old.start < target.end <= stop:
             count["coverage"] += 1
+            continue
+        # Exclude nominal equality after selecting, without substituting a donor.
+        if strict and round(target.start-cue.end, 6) <= 30:
+            count["boundary"] += 1
             continue
         near = abs(last.depth-cue.depth) <= 100
         trend = (last.duration-old.duration)*(cue.duration-last.duration) <= 0
@@ -97,11 +103,18 @@ def score(rows, key, label):
         yield history, actual, shifted
 
 
-def main(path):
-    tags = read(path)
+def main(path, attachment, strict):
+    tags = read(path, attachment=attachment)
     for day in CLOCK:
-        groups = {day+k: list(select(day+k, tags[day+k], tags[day+other]))
+        groups = {day+k: list(select(day+k, tags[day+k], tags[day+other], strict))
                   for k, other in ("ab", "ba")}
+        leads = []
+        for key, rows in groups.items():
+            for _, _, cue, target, _, _ in rows:
+                shift = OFFSET[key] - OFFSET[cue.name[5:9]] if attachment else 0
+                leads.append((round(target.start-cue.end+shift, 6), cue.name, target.name))
+        print("recording lead", day, len(leads), sum(x[0] < 30 for x in leads),
+              sum(x[0] < 0 for x in leads), min(leads, default=None))
         for label in ("near", "far", "guard"):
             errors = []
             for key, rows in groups.items():
@@ -118,4 +131,6 @@ def main(path):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    if sys.argv[2:] not in ([], ["--attachment"], ["--strict"]):
+        sys.exit("Expected ZIP [--attachment | --strict]")
+    main(Path(sys.argv[1]), "--attachment" in sys.argv, "--strict" in sys.argv)

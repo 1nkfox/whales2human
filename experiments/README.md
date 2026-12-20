@@ -487,7 +487,7 @@ python3 -I experiments/duration.py "$D/feed1.zip"
 
 Each case gives older B, last B, A, target B IDs then absolute errors
 in seconds for history, actual cue and average rotation. Near summaries
-should give 6 and 5 targets with cue errors 1.27083 and 12.87000 s.
+should give 6 and 5 targets with cue errors 2.62708 and 12.87000 s.
 Guard repeats a subset. A singleton has no rotation (nan).
 
 ### Duration transfer
@@ -514,5 +514,12 @@ python3 -I experiments/duration_motion.py "$D/feed1.zip"
 
 Motion rows give older B, last B, A and target B IDs, signed update
 before flooring, guard membership and absolute errors for history,
-cue and rotations. Expect 15, 27 and 47 targets with cue MAE .554878,
-.225458 and .358753 m/s. Subsets reuse the original rotations.
+cue and rotations. Expect 14, 25 and 47 targets with cue MAE .492506,
+.235175 and .358753 m/s. Subsets reuse the original rotations.
+
+Recording offsets from [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+are built in. The recording lead line gives date code, n, number below
+30 seconds, number below zero and minimum with cue and target IDs.
+For duration.py and duration_motion.py append --attachment for the
+original scores or --strict to exclude nominal equality at 30 seconds.
+The lead line appears in duration.py. The transfer script is unchanged.

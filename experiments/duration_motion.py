@@ -10,12 +10,12 @@ transfer = runpy.run_path(str(Path(__file__).with_name("duration_transfer.py")))
 base = transfer["base"]
 
 
-def selections(path):
-    tags = base["read"](path)
+def selections(path, attachment, strict):
+    tags = base["read"](path, attachment=attachment)
     for date in base["CLOCK"]:
         cells = defaultdict(list)
         for b, a in ("ab", "ba"):
-            for x, y, cue, t, near, _ in base["select"](date+b, tags[date+b], tags[date+a]):
+            for x, y, cue, t, near, _ in base["select"](date+b, tags[date+b], tags[date+a], strict):
                 cells[near, b, a].append((x, y, cue, t))
         yield date, cells
     trio = base["read"](path, transfer["START"], "sw05_")
@@ -58,7 +58,9 @@ def report(label, rows):
 
 
 if __name__ == "__main__":
-    for date, cells in selections(Path(sys.argv[1])):
+    if sys.argv[2:] not in ([], ["--attachment"], ["--strict"]):
+        sys.exit("Expected ZIP [--attachment | --strict]")
+    for date, cells in selections(Path(sys.argv[1]), "--attachment" in sys.argv, "--strict" in sys.argv):
         rows = list(score(cells))
         report(date, rows)
         report("long only", [r for r in rows if r[2] < 0])

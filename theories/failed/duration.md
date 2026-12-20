@@ -1,5 +1,60 @@
 # Does a longer buzz predict a longer pursuit on the other tag?
 
+## Recording origin results
+
+**Use these scores in place of the attachment-clock forecasts below.**
+The [#148 audit](https://github.com/Waland2/whales2human/blob/ab7287907f9caadc40b7b5cbaecb8e9687e6e2b1/theories/failed/buzz-strokes.md#why-the-clock-matters)
+reports that 141 of 141 covered 182a starts match minute counts on
+recording time versus 21 on attachment time. I used its offsets
+([S148M](../../SOURCES.md#s148m-norwegian-minute-records)) as inputs,
+without independently rederiving them. Apply -282, 0, 0 and +5 seconds
+respectively to the starts from the 182a, 182b, 186a and 186b attachment
+calculation. Keep coverage bounds fixed. Minute agreement cannot resolve
+subsecond order, travel time or identity. No independent encounters added.
+
+
+Seven of 15 old July 1 cues ended after target onset. For example,
+sw17_182b_83 ended 248.5 s after sw17_182a_77 began. One of 27 on
+July 5 led by only 25.4 s. The original distant-case improvement on
+both dates no longer beats rotation on both days. The 2005 transfer
+remains reported because it was run in response to the earlier result.
+A common two-hour clock difference cancels from 2005 relative times
+including the coverage bounds.
+
+Of 696 starts, 178 failed B history and 479 failed cue timing. The
+39 remaining leads were at least 30 s to microsecond precision.
+A decimal reconstruction matched all assignments and losses at this
+precision, including six guard cases and the 86 movement forecasts
+across three dates.
+
+| July | Layer | n | History s | Cue s | Rotated s | Wins vs history |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | near | 6 | 2.425 | 2.627 | 2.252 | 3 |
+| 5 | near | 5 | 11.080 | 12.870 | 12.840 | 1 |
+| 1 | far | 8 | 7.300 | 6.266 | 6.017 | 5 |
+| 5 | far | 20 | 12.2925 | 11.219 | 11.388 | 13 |
+
+**The near rule failed both days.** Removing any one near donor
+left losses against history of .048 to .313 s and .716 to 4.153 s.
+The three trend-guard cases per day lost .171 and 3.508 s. Each
+guard has a singleton direction without a rotation. For sw17_182a_4
+the cue increased error from .200 to 1.175 s.
+
+Movement MAE (history, cue, rotation) was .44965, .49251, .50679 m/s
+on July 1 (14 cases) and .24285, .23518, .25170 on July 5 (25).
+Guard gains were -.07143 and +.01419. Dropping each recipient gave
+history gains from -.06667 to -.02500 and -.03131 to +.05728.
+The movement rule still fails on July 1.
+
+**Boundary sensitivity added after replay.** The CSV decimals give
+29.9999999999985 s from sw17_182b_65 end to sw17_182a_64 start.
+The original floating calculation accepts this nominal 30 s lead.
+Dropping equality at microsecond precision gives July 1 near MAE
+2.925 vs 2.620 history and 2.620 shifted (five), and movement MAE
+.50252 vs .46405 history (13). The verdict holds.
+
+## Historical analysis using attachment times
+
 **T-123 failed on these two pairs.** When the last recorded depths
 were similar, using the intervening buzz beat the recipient's own
 history on July 1 only. Replacing it with other buzzes from the same
