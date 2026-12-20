@@ -47,6 +47,31 @@ switching into the split form at paired starts
 because earlier work had used these dates. There were 299 opportunities on
 six dates. 2014-04-29 had none.
 
+**Exclusions.** Every annotated coda is a candidate `X_B` and is either
+retained or excluded at the first rule it fails. The totals reconcile
+exactly. The first two rows were silently skipped in the version first
+published and were added after review. The cases themselves are unchanged.
+
+| Reason, in order of checking | Development | S05 | Later S01 |
+| --- | ---: | ---: | ---: |
+| Candidate codas | 2,453 | 5,731 | 592 |
+| `X_B` outside 3–12 clicks or gaps 0.02–1.5 s | 113 | 200 | 11 |
+| First coda of its role in the recording | 190 | 96 | 69 |
+| No eligible `P_B` within 30 s | 95 | 384 | 6 |
+| No other-role coda ending before the margin | 198 | 54 | 90 |
+| Latest cue not after `P_B`, more than 10 s early, or ineligible | 1,436 | 4,104 | 306 |
+| Another coda starts inside the margin | 80 | 499 | 7 |
+| Possible duplicate view | 0 | 0 | 0 |
+| No eligible `P_A` | 42 | 75 | 10 |
+| **Retained** | **299** | **319** | **93** |
+| Of these, no future A coda for the placebo | 32 | 35 | 12 |
+
+By development date, candidate codas and retained cases were: 2014-04-16
+107/9, 2014-04-24 50/6, 2014-04-29 94/0, 2015-03-02 1,284/204, 2015-03-19
+185/28, 2015-03-26 436/32 and 2015-03-31 297/20. Most candidates fail because
+the latest other-role coda does not fall between B's two codas, which is
+usually because B called twice in a row.
+
 | Date | n | B switched after A switched | B switched after A kept type | Held-out gain, bits |
 | --- | ---: | ---: | ---: | ---: |
 | 2014-04-16 | 9 | 2/5 | 2/4 | −0.0110 |

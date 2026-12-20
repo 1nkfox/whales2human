@@ -95,10 +95,12 @@ def opportunities(recs, secondary=False, margin=0.5):
                  for role, cs in by_role.items()}
         for x in codas:
             if not x.ok:
+                abst["X_B ineligible"] += 1
                 continue
             mine = by_role[x.role]
             k = mine.index(x)
             if k == 0:
+                abst["first coda of role"] += 1
                 continue
             pb = mine[k - 1]
             if not pb.ok or x.start - pb.start > 30:
@@ -141,6 +143,21 @@ def opportunities(recs, secondary=False, margin=0.5):
                    rate(others, ca.start - 120, ca.start, secondary, x.start - margin),
                    math.log(x.start - pb.start), float(t(ca) == t(pb)), float(t(pa) == t(pb))]))
     return out, abst
+
+
+def inventory(recs, ops, abst, label):
+    """Every source coda is a candidate X_B: it is either retained or excluded once."""
+    total = sum(len(c) for c in recs.values())
+    excl = sum(abst.values())
+    print(f"[{label}] candidate codas {total} = retained {len(ops)} + excluded {excl}"
+          f" ({'reconciled' if total == len(ops) + excl else 'MISMATCH'});"
+          f" future placebo missing {sum(o['future'] is None for o in ops)}")
+    print(f"[{label}] abstentions", dict(sorted(abst.items())))
+    per = defaultdict(int)
+    for key, c in recs.items():
+        per[key[1]] += len(c)
+    print(f"[{label}] candidate codas / retained by date:",
+          ", ".join(f"{d} {per[d]}/{sum(o['date'] == d for o in ops)}" for d in sorted(per)))
 
 
 def solve(a, b):
@@ -256,8 +273,9 @@ def main():
     ap.add_argument("--details", action="store_true")
     a = ap.parse_args()
     tags = {(ALT.get(t, t) if a.alt else t): ("dev", d) for t, d in DEV.items()}
-    dev, abst = opportunities(s01(a.root, tags), a.secondary, a.margin)
-    print("abstentions", dict(sorted(abst.items())))
+    devrecs = s01(a.root, tags)
+    dev, abst = opportunities(devrecs, a.secondary, a.margin)
+    inventory(devrecs, dev, abst, "development")
     describe(dev, "development")
     for cue in ("cue", "future"):
         ops = [o for o in dev if o[cue] is not None]
@@ -287,7 +305,7 @@ def main():
     if a.transfer:
         for label, recs in (("S05", haifa(a.root)), ("later S01", s01(a.root, later_tags(a.root)))):
             ops, ab = opportunities(recs, a.secondary, a.margin)
-            print(f"[{label}] abstentions", dict(sorted(ab.items())))
+            inventory(recs, ops, ab, label)
             describe(ops, label)
             g = gains(dev, ops, "cue")
             per = defaultdict(list)

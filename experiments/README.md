@@ -332,6 +332,11 @@ case. Each line gives the date, recording, the `P_B`, `C_A` and `X_B` rows
 baseline features. No manual decisions. After review, both codas of every
 transition in the two history-rate features must have ended by `X_B` minus
 the margin. No case changed, so all of the expected values above still hold.
+Each run first prints a reconciled inventory. With `--transfer` expect
+development 2,453 candidate codas = 299 retained + 2,154 excluded, S05
+5,731 = 319 + 5,412 and later S01 592 = 93 + 499. The exclusions include
+113, 200 and 11 ineligible `X_B` and 190, 96 and 69 first codas of a role.
+These two counts were not reported in the first version.
 
 ## Contributions
 
