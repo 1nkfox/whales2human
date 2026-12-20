@@ -67,5 +67,13 @@ Replay with the [two-tag environment](README.md#two-tags-on-one-whale)
 and the same external input. Run from the repository root.
 
 ```sh
-"$P" -I experiments/buzz_strokes.py "$D/Supplementary_data.Rdata" --cases
+"$P" -I experiments/stroke_matching.py "$D/Supplementary_data.Rdata" --cases
 ```
+
+## Before scoring
+
+Renamed both files to avoid colliding with #148. Use milliseconds as in
+#164. Require an actual A boundary 30 to under 90 s earlier, never reach
+back across a gap. Use population SD for training scaling, leaving constant
+columns centered at zero. Use B change times x ≤ 0 for no prior agreement.
+Compare squared errors on the identical eligible rows, including ties.
