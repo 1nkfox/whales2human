@@ -130,3 +130,12 @@ one, using the same ceiling calculation. Also compute the exact mean
 over cyclic placements in each REC. No refitting, new cutoffs or
 replacement decision rule. Check on development then freeze for 103a.
 This addition is exploratory.
+
+## Freeze for EC2
+
+At [6e8293c](https://github.com/Waland2/whales2human/commit/6e8293c)
+the first-cue comparison cost .54692874 bits in development. Actual
+placement saved .00732759 versus first, but just .00009174 versus the
+exact rotation mean. Independent decimal timing and a separate fit
+agreed on all 870 turns. Freeze this implementation for the one
+103a evaluation, including the unchanged EC1 sign as a rival.
