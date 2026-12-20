@@ -104,3 +104,23 @@ Re-estimate both original models with the same 2 ms reporting delay for
 all post-anchor A counts and age indicators in both sets. Keep elapsed
 age relative to the forecast time. Count affected ticks. No decision
 change. Caller attribution and eligibility remain retrospective.
+
+## Before the two-tag correction
+
+At [review](https://github.com/DenisSergeevitch/whales2human/pull/19#pullrequestreview-6430903407)
+the maintainer found 30 of the original 523 with a disputed anchor
+or return. My earlier competing-mark check was inside one recording.
+Follow [#21](https://github.com/DenisSergeevitch/whales2human/pull/21)
+and [#66](https://github.com/DenisSergeevitch/whales2human/pull/66).
+Before selecting the seven S01 views, flag both role-1 rows for equal
+length ≥4 clicks and all corresponding gaps within 2 ms on different
+tags that day. This conservative screen allows chance matches.
+
+Preserve each recording and the original timeline. Among formerly scored
+trials abstain first for a disputed anchor or immediate next B start,
+then for **any** disputed B in the 8 s count history, which includes
+the previous period. No replacement or bridging. Show why each is lost.
+Refit both date-held-out and pooled models including the phase and delay
+diagnostics. Retain the same 133 transfer returns, features, controls,
+weighting, penalty, seed and thresholds. Compare old and revised estimates
+and recount independently. All outcomes already seen. No fresh holdout.
