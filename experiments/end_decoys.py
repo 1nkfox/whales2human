@@ -93,7 +93,7 @@ def compare(rows, verbose):
             if verbose:
                 for pair in chosen:
                     print("witness", guard, name, *(f"{r.b}/{r.a}/{r.age}" for r, _, _ in pair))
-    return len(rows), ties, len(wins), len(losses), *counts
+    return len(rows), ties, len(wins), len(losses), *counts, len(pack(wins+losses, False))
 
 
 def tail(dists, target):
@@ -121,22 +121,24 @@ def strict(marks, paired, details):
                 print("trio", fixed, d, *values)
             paired["199"].append((fixed, d, values))
     dists = []
-    states = {(0, 0, 0): (1, [])}
+    states = {(0, 0, 0, False, False): (1, [])}
     for day in SPAN:
         dists.append(Counter(v[4]-v[5] for _, _, v in paired[day]))
         nxt = {}
         for tag, d, v in paired[day]:
-            if v[3]:
-                continue
-            for (w, a, dates), (count, path) in states.items():
-                key = min(6, w+v[2]), min(3, a+v[4]), min(2, dates+(v[2] > 0))
+            for (n, a, dates, win, loss), (count, path) in states.items():
+                key = (min(6, n+v[2]+v[3]), min(3, a+v[8]),
+                       min(2, dates+(v[2]+v[3] > 0)), win or v[2] > 0, loss or v[3] > 0)
                 prev, example = nxt.get(key, (0, path+[(tag, d, v)]))
                 nxt[key] = prev+count, example
         states = nxt
     hits, total, fraction = tail(dists, 3)
     print("all pairs", hits, total, fraction)
-    count, example = states.get((6, 3, 2), (0, []))
+    count, example = states.get((6, 3, 2, True, False), (0, []))
     print("no losses", count, total, round(count/total, 7), example)
+    eligible = sum(n for key, (n, _) in states.items() if key[:3] == (6, 3, 2))
+    reverse = states.get((6, 3, 2, False, True), (0, []))[0]
+    print("eligible", eligible, "wins", count, count/eligible, "losses", reverse, reverse/eligible)
 
 
 def main(path, details):
@@ -161,7 +163,7 @@ def main(path, details):
                     paired[day].append((tag, d, values))
                 if details or not d:
                     print("setting", day, tag, d, margin, *values)
-                n, ties, w, l, a, b, c, e = values
+                n, ties, w, l, a, b, c, e, _ = values
                 counts[day, margin, "pairs"][ties+w+l > 0] += int(d != 0)
                 counts[day, margin, "discordant"][w+l > 0] += int(d != 0)
                 for name, value in (("raw", w-l), ("disjoint", a-b), ("windows", c-e)):
