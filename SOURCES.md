@@ -44,6 +44,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #126](https://github.com/DenisSergeevitch/whales2human/pull/126) | [T-126](theories/current/coda-sonar.md) | [S62R](#s62r-remote-codas), [S120](#s120-dominica-pulse-intervals) · Join twelve names from [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) and [#120](https://github.com/DenisSergeevitch/whales2human/pull/120). Check raw forecasts, clip coverage, clocks and sample reuse. |
 | 2026-12-20 | @vezmenov · [PR #129](https://github.com/DenisSergeevitch/whales2human/pull/129) | [T-129](theories/current/role-free.md) | [S01](#s01-dominica-dialogues), [S05](#s05-birth-encounter), [S62R](#s62r-remote-codas) · Recount [#104](https://github.com/DenisSergeevitch/whales2human/pull/104) on development views. Compare uniform starts and whole-train shifts. Use [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) birth and Remote timestamps without labels. |
 | 2026-12-20 | @vezmenov · [PR #151](https://github.com/DenisSergeevitch/whales2human/pull/151) | [T-151](theories/failed/duration-before-entry.md) | [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings) · Audit linked pair availability, predict duration from earlier openings and history. Reuse T-58 views and T02 sheets. |
+| 2026-12-20 | @Waland2 · [#211](https://github.com/DenisSergeevitch/whales2human/pull/211) | [W02 / T-211](theories/failed/long-return.md) | Reuse [W02](discoveries/dive.md) and [F05](theories/failed/fast-listener.md) inputs [S01](#s01-dominica-dialogues) and [S06](#s06-depth-and-posture) for five-click openings, recent starts, pressure, pitch, speed and 20-minute returns. Reuse [S19A](#s19a-retagged-deployment) from [#37](https://github.com/DenisSergeevitch/whales2human/pull/37) for 103a, focal checks and pulse intervals. Check overlap with W02 and score later 10 Hz records separately. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -88,6 +89,13 @@ We aligned 10 Hz pressure and orientation measurements with S01. We filtered dep
 The [W03 array test](theories/failed/vertical-order.md) uses the same team's separate vertical array in the v2 release, all 30 deployment 1 multichannel WAV files from 13 April 2018. [Input names and SHA-256](experiments/vertical.sha256). The published methods describe five hydrophones spaced at 20 m and use 1,536 m/s for propagation calculations. We use this as a nominal benchmark. Filtering, pulse matching, timing bounds and exclusions are ours. No source audio included.
 
 [T-58](theories/current/spectral-entry.md) uses pressure and pitch at 10 Hz for seven W02 development tags and `sw16_103aprh10.mat` from the same v2 archive, SHA-256 `5a6a8e10032a2e332dacbd10a29df5ffca0023308f6287500fb1381a1717171d`. We computed levels and two-second changes, aligned by file time.
+
+[T-211](theories/failed/long-return.md) uses the twelve [W02 files](experiments/inputs.sha256)
+for the caller replay, eleven of those for listener selections and six
+[additional 10 Hz files](experiments/long-return.sha256) from the same v2
+release. 103a overlaps T-37. We used 091b, 097a, 100b, 115b and 133a for
+the descriptive [F04](theories/failed/dive-state.md) date check. No sensor
+traces redistributed.
 
 ## S07 WhAM clips
 
@@ -154,6 +162,13 @@ T-58 uses focal assignment, local roles, REC, start times and click intervals fo
 [T-49](https://github.com/DenisSergeevitch/whales2human/pull/49) also uses sw119a, sw119b, sw078a, sw078c, sw090a and sw090b. Check both focal flags by tag, onset and four gaps at S01 precision. Of 254 views, 250 agree and four have no match. The primary comparison is undirected. These labels describe the same S01 recordings and add no independent encounters. The repository README mentions MIT, its LICENSE specifies Apache 2.0 and separate terms for the CSV are unclear. No source data are redistributed.
 
 T-151 uses those same eight views, including the four pair indexes and presence of past codas for a separate diagnostic inspired by [@RenatBogdanov](https://github.com/DenisSergeevitch/whales2human/pull/117#issuecomment-7889797599). The main comparison reconstructs durations and histories from local roles and click times only.
+
+[T-211](theories/failed/long-return.md) uses the same pinned table for
+103a starts, click times and focal status, and to check non-focal status
+by tag, start and four intervals on the [other selected views](experiments/long-return-plan.md).
+We compare IPI1–5 medians with focal medians on the same tag, following
+the cautions about assignment and 65535 in [#71](https://github.com/DenisSergeevitch/whales2human/pull/71).
+Only our [decisions and row locators](experiments/long-return.csv) are included.
 
 ## S58B Spectral labels
 

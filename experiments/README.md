@@ -98,6 +98,84 @@ python3 -m venv "$D/listener-env"
 
 For a direct spot check, take dialogue rows 420, 904 and 466 on `sw15_061bprh10.mat`. Set `i = floor(10 * (TsTo + ICI1 + ICI2 + ICI3 + ICI4))`. With zero-based indices, subtract the median of pressure samples `i-4` through `i` from the median of `i+196` through `i+200`. Expect **+3.4735, +5.2650 and −4.1724 m**, respectively. A separate local recount using sliding medians, direct timestamp searches and augmented least squares matched all six sets of rows, depth changes and forecasts at printed precision. This is a calculation check on the same data. The command above runs the published analysis only.
 
+## Twenty-minute listener forecast
+
+[W02 follow-up](../theories/failed/long-return.md) · [Plan](long-return-plan.md)
+· [Source checks](long-return-checks.md) · [Later controls](long-return-control.md)
+
+For an arithmetic check without external files, run from the clone root.
+Expect 34 trips, 30 correct from sound, 32 from speed, 34 from earlier
+motion and 25 shared with W02.
+
+```sh
+python3 -I - <<'PY'
+import csv
+with open("experiments/long-return.csv") as f:
+    rows = [r for r in csv.DictReader(f) if r["sample"] == "primary"]
+print(len(rows), *(sum(r[k] == r["away"] for r in rows) for k in ("fast", "down")),
+      sum((int(r["pre_votes"]) >= 3) == (r["away"] == "1") for r in rows),
+      sum(bool(r["w02_row"]) for r in rows))
+PY
+```
+
+For full reconstruction use [S01](../SOURCES.md#s01-dominica-dialogues),
+[S19A](../SOURCES.md#s19a-retagged-deployment) and the 18 S06 files in
+[inputs.sha256](inputs.sha256) and [long-return.sha256](long-return.sha256)
+combined. Download the named MAT files from [Jacobs et al. v2](https://data.mendeley.com/datasets/msvscjgtfp/2)
+to `$D/S06` (813 MB), or use the public file index below. Existing files
+are checked and reused. Tested with Python 3.14.6.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S01" "$D/S06"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+R=dswp-2014-2016-retagged-maor-2025.csv
+curl -fLsS "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$R" -o "$D/$R"
+python3 -I - "$D" <<'PY'
+import hashlib, json, subprocess, sys
+from pathlib import Path
+base = "https://data.mendeley.com/public-api/datasets/msvscjgtfp/files"
+def get(url):
+    return subprocess.check_output(["curl", "-fLsS", "--retry", "3", "--proto", "=https", url])
+index = {r["filename"]: r["id"] for r in json.loads(get(base+"?folder_id=root&version=2"))}
+for manifest in ("inputs.sha256", "long-return.sha256"):
+    for line in Path("experiments", manifest).read_text().splitlines():
+        digest, name = line.split()
+        if not name.startswith("S06/"):
+            continue
+        path = Path(sys.argv[1], name)
+        if not path.exists():
+            link = json.loads(get(base+"/"+index[path.name]+"/file_downloaded"))["url"]
+            path.write_bytes(get(link))
+        if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            raise ValueError(name)
+PY
+python3 -m venv "$D/return-env"
+P="$D/return-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+"$P" -I experiments/dive.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --tags "$D/S06"
+"$P" -I experiments/long_return.py "$D" --later --details
+```
+
+The caller replay should give 42 and 43 correct of 45. The
+[listener replay](long_return.py) prints selection reasons, both errors,
+source checks, date deletions and rotations. Expect Brier .040816 → .020397
+on the main sample and .013930 when strengthening the history vote alone.
+The alternate and isolated runs give 32 vs 34 of 36 and 29 vs 31 of 33.
+`--later` adds 2 vs 5 of 5 on 103a and 8 vs 8 of 9 on spent dates.
+No manual labels or row choices are needed.
+
+The [decision table](long-return.csv) comes from a separate local calculation.
+It split indices deeper than 10 m at runs of 50 shallow samples, used
+sliding medians, decimal clocks and a distance matrix. Across all five
+runs it agreed on selection, outcomes, votes and W02 overlap. The replay
+checks all 48 primary and later rows against that table after prediction.
+`source_row` counts the header as one in S01, or S19A for 103a.
+`w02_row` links the earlier caller sample on the same excursion.
+`long_votes` and `pre_votes` count long trips among five neighbors at
+click five and before the call, respectively. The latter uses motion only.
+The separate calculation checks reproducibility on the same recordings.
+
 ## Paired starts
 
 ```sh
