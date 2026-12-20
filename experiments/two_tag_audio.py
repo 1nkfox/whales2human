@@ -3,7 +3,7 @@
 import argparse
 import sys
 from collections import Counter, defaultdict
-from itertools import accumulate, product
+from itertools import accumulate, combinations, product
 from pathlib import Path
 
 import numpy as np
@@ -150,6 +150,72 @@ def inspect_pair(pair, source, waves, seen):
     return flags in ([(1, 0), (0, 1)], [(0, 1), (1, 0)])
 
 
+def tail_links(a, b):
+    """No first mark from the longer series enters the timing match."""
+    candidates = []
+    for x, y in product(a, b):
+        n, m = sorted((len(x.marks), len(y.marks)))
+        if m < 4 or m - n > 1:
+            continue
+        offsets = y.marks[1-m:] - x.marks[1-m:]
+        if max(abs(np.diff(offsets))) < 2 * MS:
+            candidates.append((x, y, float(np.median(offsets))))
+    mode = Counter(round(d / RATE) for _, _, d in candidates).most_common(1)[0][0]
+    near, decoys = [], [0, 0]
+    for x, y, d in candidates:
+        # Keep each tested row out of its own reference clock.
+        others = [v for u, w, v in candidates if u is not x and w is not y and round(v / RATE) == mode]
+        if not others:
+            raise ValueError("No independent tail clock")
+        residual = d - np.median(others)
+        for k, shift in enumerate((-RATE, RATE)):
+            decoys[k] += int(abs(residual - shift) <= 15 * MS)
+        if abs(residual) <= 15 * MS:
+            near.append((x, y, d))
+    counts = Counter(obj.key for x, y, _ in near for obj in (x, y))
+    unique = [(x, y, d) for x, y, d in near if counts[x.key] == counts[y.key] == 1]
+    print("tail candidates, near, unique, decoys", len(candidates), len(near), len(unique), decoys)
+    return unique
+
+
+def peak_rank(wave, t):
+    centers = round(t) + np.arange(-10, 11) * 5 * MS
+    bins = centers[:, None] + np.arange(-MS // 4, MS // 4 + 1)
+    if bins.min() < 0 or bins.max() >= len(wave):
+        raise ValueError("Incomplete control windows")
+    power = wave[bins].max(axis=1)
+    return int(np.count_nonzero(power >= power[10]))
+
+
+def check_tails(calls, waves):
+    for a, b in ((15, 19), (16, 21)):
+        print("tail test", a, b)
+        first, second = f"sw140a_Coda_{a}", f"sw140b_Coda_{b}"
+        links = tail_links(calls[first], calls[second])
+        starts = []
+        for x, y, d in links:
+            u, v = x.marks[0], y.marks[0]
+            imputed = ""
+            if len(x.marks) < len(y.marks):
+                u = v - d
+                imputed = "A"
+            if len(x.marks) > len(y.marks):
+                v = u + d
+                imputed = "B"
+            ranks = peak_rank(waves[first], v-d), peak_rank(waves[second], u+d)
+            print("tail", x.row, y.row, "imputed", imputed or "-", "residual (ms)",
+                  "-" if imputed else fmt(v-u-d), "ranks", *ranks)
+            starts.append((u, v, x, y, imputed))
+        for p, q in combinations(sorted(starts), 2):
+            sa, sb = q[0]-p[0], q[1]-p[1]
+            if min(abs(sa), abs(sb)) > order.WINDOW * RATE:
+                continue
+            print("tail close", *((s[2].row, s[3].row) for s in (p, q)),
+                  "imputed", p[4] or q[4] or "-", "lags", fmt(sa), fmt(sb), "margins",
+                  *(fmt(q[k] - p[k+2].marks[1 if p[4] != "AB"[k] else 0]) for k in (0, 1)),
+                  "lag contrast passes", bool(order.separated(abs(sa-sb)/RATE, sa/RATE, sb/RATE)))
+
+
 def replay(root):
     calls, audio = may.may_inputs(root / "S04")
     source = {c.key: c for group in calls.values() for c in group}
@@ -184,6 +250,7 @@ def replay(root):
             peaks_found = [value[i] for value in seen.values()]
             print(name, len(peaks_found), "strongest, first, rival",
                   *(sum(v[k] is not None for v in peaks_found) for k in range(3)))
+    check_tails(calls, waves)
 
 
 if __name__ == "__main__":
