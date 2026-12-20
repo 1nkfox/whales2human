@@ -111,13 +111,28 @@ even though there were eight compatible marks in two seconds.
 
 The [manifest](../../experiments/pulse-risk.sha256) then covers
 27 survey detections coded 46 with no linked sighting on 14 other
-UTC dates. In order, the 2017 dates and file counts are below.
+UTC dates. **Date correction after review.** The original list
+violated the rule excluding dates from
+[#55](https://github.com/DenisSergeevitch/whales2human/pull/55).
+Its [extension](../../experiments/pacific-arrival-plan.md) had
+already used detection 168 on August 19,
+[retaining 22 marks](../current/pacific-arrival.md) across three
+minutes under a different detector. The two samples here at 18:01
+and 21:08 UTC have different [file hashes](../../experiments/pacific-arrival.sha256)
+from those earlier minutes at 18:36–38. Both detections 168 and
+169 count as date reuse. Neither supplied any accepted mark here.
+
+This leaves **25 detections on 13 dates** for the transfer inventory.
+After excluding September 1 we could test 24 on 12 dates. Omitting
+July 15 and September 19 as planned leaves 18 on ten dates.
+Here are all 27 files including exclusions.
 
 | Dates | Files | Accepted marks | Forecasts |
 | --- | --- | --- | --- |
 | July 14, 15, 18, 19 | 1, 4, 1, 3 | 0, 0, 0, 88 | 0 each |
 | July 22, 23, 24 | 1, 2, 3 | 4, 1, 0 | 0 each |
-| August 17, 19, 21, 23, 24 | 2, 2, 1, 2, 2 | 0 each | 0 each |
+| August 17, 21, 23, 24 | 2, 1, 2, 2 | 0 each | 0 each |
+| August 19 (date reuse) | 2 | 0 | 0 |
 | September 1, 19 | 1, 2 | unavailable, 0 | unavailable, 0 |
 
 Of 93 accepted marks, eight were too late and 83 lacked B history.

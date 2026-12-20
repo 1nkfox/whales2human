@@ -110,3 +110,15 @@ channels. All 60 FLAC STREAMINFO headers for the midpoint hour
 the file and hash in the manifest. The six-channel detector cannot
 run on it. No alternate detector. This was caught on the second
 extraction, with scores available through August 24.
+
+## Date correction after review
+
+The list above violates its own exclusion rule. I missed the
+[acoustic extension in #55](pacific-arrival-plan.md) on August 19
+(1706 detection 168). The original 27 files on 14 dates stay in the
+manifest. Treat **both** August 19 detections, 168 and 169, as reuse
+even though neither minute repeats a file. This leaves 25 detections
+on 13 dates before the September 1 exclusion, 24 on 12 afterward.
+The August 19 files had zero accepted marks here. The correction
+does not change October fitting, forecasts or the lack of transfer
+support. See the [recount](../theories/failed/pulse-risk.md#separate-recordings).

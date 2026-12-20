@@ -763,8 +763,10 @@ done < experiments/pulse-risk.sha256
 ```
 
 The script verifies the hashes. Expect 1,343 training forecasts,
-919 later with 232 misses, 26 other six-channel files with zero
-forecasts, one three-channel exclusion. Cross-date support is zero.
+919 later with 232 misses. Of the 27 other files, two reuse August
+19 from #55 and one on September 1 has only three channels. Expect
+24 six-channel transfer files on 12 dates, 93 accepted marks and
+zero forecasts. The two reused files have zero accepted marks.
 Case fields are file, A and B ticks (10 µs), miss on phones 1 and 4,
 clear of masking and returned flags, 12 features in plan order and
 five probabilities (constant, Own, Context, Risk, mean replacement).

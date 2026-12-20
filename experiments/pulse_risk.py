@@ -199,6 +199,7 @@ def main(root, early, details):
     if early:
         items = items[:9]
     groups = {}
+    counts = defaultdict(list)
     for line in items:
         sha, name = line.split()
         path = root / name
@@ -208,13 +209,25 @@ def main(root, early, details):
         info = sf.info(path)
         if (info.channels, info.samplerate, info.frames) != (6, 500000, 30000000):
             print(name, "unsupported", info.channels, info.samplerate, info.frames)
-            groups[name] = []
             continue
         clicks = detect(path)
         tally = Counter()
-        groups[name] = list(forecasts(clicks, tally))
+        cases = list(forecasts(clicks, tally))
         assert tally.total() == len(clicks)
         print(name, dict(tally))
+        # Keep the two reused August 19 files visible, out of transfer.
+        if name.startswith("1706_"):
+            date = name[5:13]
+            part = "date reuse" if date == "20170819" else "transfer"
+            counts[part].append((date, len(clicks), len(cases)))
+            if part == "date reuse":
+                print(name, "date reuse", len(clicks), len(cases))
+                continue
+        groups[name] = cases
+    for part, rows in counts.items():
+        days, marks, cases = zip(*rows)
+        print(part, "six-channel files", len(rows), "dates", len(set(days)),
+              "marks", sum(marks), "forecasts", sum(cases))
     evaluate(groups, details)
 
 
