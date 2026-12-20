@@ -34,11 +34,13 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 | [A slowdown near the end](discoveries/closing.md) | In fast sequences, a long gap from click nine onward often leaves at most two more clicks. The forecast worked in **154 of 162** Caribbean cases and **268 of 285** in the main Pacific sample. Counting alone explains part of that success. |
 | [Five clicks and a long dive](discoveries/dive.md) | After a fast opening, the tagged caller stayed below the top 10 m for at least 20 minutes on **19 of 20** trips. After a slower one, it did so on **2 of 25**. Earlier swimming speed predicted the outcome just as well. |
 | [Two voices change together](discoveries/paired-starts.md) | On two dates the later voice started a new rhythm **before the earlier voice's second click** reached the recorder. That rules out one simple explanation for how they coordinated, subject to the sound paths being direct. |
-| [A clue in the fourth click](discoveries/fourth-click.md) | After two long gaps, a sharper acceleration often led to a longer call. In matched Caribbean examples **48 of 99** reached seven clicks, against **12 expected** from similar openings. The Pacific comparison was much weaker. [Historical IDcall](discoveries/fourth-click-idcall.md) gave 3/9 versus 0.33 expected but missed the frozen support floor; same-`grpvar` matching leaves all ten peer lists unchanged. |
+| [A clue in the fourth click](discoveries/fourth-click.md) | After two long gaps, a sharper acceleration often led to a longer call. In matched Caribbean examples **48 of 99** reached seven clicks, against **12 expected** from similar openings. The Pacific comparison was much weaker. [Historical IDcall](discoveries/fourth-click-idcall.md) gave 3/9 versus 0.33 expected but missed the frozen support floor; all ten sharp rows are likely shared with PR #28, and same-`grpvar` matching leaves every peer list unchanged. |
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20 for [PR #72](https://github.com/DenisSergeevitch/whales2human/pull/72). The underpowered IDcall check leaves the four [launch findings](LOG.md#launch) unchanged.*
+*Reviewed 2026-12-20 in [#70](https://github.com/DenisSergeevitch/whales2human/pull/70). No discovery changed. Two apparent [sonar breaks](theories/current/bottom-pressure.md) depend on which pulse is counted. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
+
+[PR #72](https://github.com/DenisSergeevitch/whales2human/pull/72) also leaves the four [launch findings](LOG.md#launch) unchanged; its underpowered IDcall check is recorded separately.
 
 ## How to join the research
 

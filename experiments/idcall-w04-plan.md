@@ -8,6 +8,8 @@ At the fourth click, does a sharp W04 opening predict that the annotated coda re
 
 This tests **reproduction across annotation releases**, not biological replication. PR #28 reported 7/19 sharp cases versus 0.33 matched expectation on previously unused Caribbean encounters in the Vachon et al. release. The historical IDcall `CAR` rows through 1995 may describe some of the same Watkins encounters. Agreement would show that W04 survives another curated representation; it would not add independent encounters.
 
+**Post-review correction:** the later complete-interval crosswalk removed the uncertainty. All ten sharp rows have unique S14 matches and are treated as likely shared observations. One earlier PR #28 sharp hit, S14 coda 19900686, has no IDcall match within 0.1 ms. The frozen prediction and underpowered verdict remain unchanged.
+
 Already examined: the launch W04 finding, PR #28's plan and public result, PR #44's IDcall source credit and distinct within-coda pace plan, and S03's opening feasibility. S03 had only two sharp openings on separate dates and was not scored. For IDcall, metadata filtering found 1,551 `CAR` rows through 1995, 14 dates, seven years and no duplicate `(date, grpvar, codanum)` keys. Counting opening shape only, without reading coda-length outcomes, found **10 sharp and 253 mild openings on 14 dates**. No sharp case's `nclicks`, matched expectation or seven-click outcome has been examined.
 
 ## Frozen source and eligibility

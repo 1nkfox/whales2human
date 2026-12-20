@@ -54,13 +54,39 @@ python3.11 -I experiments/idcall_w04.py \
 
 Expected line: `Same-grpvar sensitivity: 3/9 vs 0.3333 expected; O-E=+2.6667; verdict=underpowered`. The [group manifest](../experiments/idcall-w04-group-cases.csv) and [frozen plan](../experiments/idcall-w04-group-plan.md) publish the comparison.
 
+## Crosswalk to the PR #28 historical sample
+
+The [S14 workbook](../SOURCES.md#s14-eastern-caribbean-codas) behind PR #28 was compared with every sharp IDcall row. A match requires the same annotated click count and every inter-click interval within **0.1 ms**. All **10/10 IDcall sharp rows have exactly one S14 candidate**; there are no ambiguous or unmatched rows. At source precision every matched interval difference is zero.
+
+| IDcall sharp row | IDcall coda | S14 coda | S14 sheet row | Outcome |
+| --- | --- | ---: | ---: | ---: |
+| 18729 | WAT0358 | 19810347 | 354 | 7 clicks |
+| 19464 | WAT1176 | 19900339 | 894 | 7 clicks |
+| 19793 | WAT1505 | 19900668 | 1300 | 7 clicks |
+
+The [forward manifest](../experiments/idcall-w04-s14-crosswalk.csv) lists all ten matches, candidate counts and maximum differences. The [reverse manifest](../experiments/idcall-w04-s14-missing.csv) records the S14 sharp coda absent from the IDcall sharp set: **19900686**, 1990-10-14, ten clicks, S14 sheet row 1318. No raw Caribbean IDcall row through 1995 matches its complete interval vector within 0.1 ms.
+
+Consequently PR #28's historical comparison was **4/10 versus 1/3**, whereas this cross-release reanalysis gives **3/9 versus 1/3**. One earlier seven-click sharp case is absent here and each release has one unmatched sharp case. All ten present sharp cases are likely shared observations, not independent biological encounters. This explains the changed numerator and denominator; it does not turn the underpowered result into a successful transfer.
+
+Reproduce the crosswalk with Python 3.11+ and `openpyxl==3.1.5`:
+
+```sh
+python3.11 -I experiments/idcall_w04_crosswalk.py \
+  "$D/idcall/IDcallR_SpermWhaleCodas.csv" \
+  "$D/vachon/rsos211737_si_002.xlsx" \
+  --csv experiments/idcall-w04-s14-crosswalk.csv \
+  --reverse-csv experiments/idcall-w04-s14-missing.csv
+```
+
+Expected summary: `unique=10, ambiguous=0, unmatched=0` and `missing_from_IDcall_sharp=1`.
+
 ## Independent check
 
-A second standard-library implementation reproduced the source counts, 9-case matched result, four date values, raw fractions, repertoire groups and bootstrap interval without reading the primary script. It then agreed on **all 10/10 sharp keys**, source rows, outcomes, ordered peer rows, peer outcomes and reduced expected fractions, including the empty-peer abstention. There were no one-sided or mismatched cases. A separate group-control implementation independently reproduced **3/9 versus 1/3** and agreed on **10/10 ordinary and 10/10 same-`grpvar` manifest rows**, with zero changed peer lists.
+A second standard-library implementation reproduced the source counts, 9-case matched result, four date values, raw fractions, repertoire groups and bootstrap interval without reading the primary script. It then agreed on **all 10/10 sharp keys**, source rows, outcomes, ordered peer rows, peer outcomes and reduced expected fractions, including the empty-peer abstention. There were no one-sided or mismatched cases. A separate group-control implementation independently reproduced **3/9 versus 1/3** and agreed on **10/10 ordinary and 10/10 same-`grpvar` manifest rows**, with zero changed peer lists. An independent crosswalk check agreed on **10/10 forward and 1/1 reverse manifests**, all three hit mappings, zero ambiguous candidates, zero interval differences at source precision and no raw IDcall candidate for 19900686.
 
 ## Claim limit and next test
 
-This is a different annotation release of historical Watkins material, potentially describing encounters also used by PR #28. It checks cross-annotation reproducibility, not new biological encounters. Both releases can inherit coda-boundary conventions and repertoire composition. Dates and `grpvar` labels are not identified whales. No recipient, hearing, intention or silence is inferred.
+This is an underpowered cross-release reanalysis of PR #28's already scored historical Watkins subset. The documented full-ICI crosswalk makes all ten sharp cases likely shared observations, so they must not enter independent encounter splits. Both releases can inherit coda-boundary conventions and repertoire composition. Dates and `grpvar` labels are not identified whales. No recipient, hearing, intention or silence is inferred.
 
 The useful next evidence is a new encounter sample with at least ten matched sharp cases; further threshold searches or unmatched-case imputation on this archive would not supply it.
 
