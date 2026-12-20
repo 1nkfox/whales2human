@@ -1813,7 +1813,7 @@ Both calculators check input fingerprints. Expect three synthetic tests and the 
 Join the two headerless tables by excerpt and B row. Fields are excerpt, B row, k, A row, A click index, continued (1 if yes), phase sign, pace sign, then probabilities from position, history, phase and pace, then clean prefix (1 if yes). Rows include the header and click indices start at one. For an optional historical check, append the cases TSV from the [#231 replay](https://github.com/weals-theater/whales2human/blob/111a49ee840b5cb2b0aebac48421f835f0f44fe0/experiments/README.md#one-click-inside-a-completed-gap) as a third argument to mark_verify.py. The main replay has no dependency on that branch.
 ## Paired stay-down
 
-[T-PRNUM report](../theories/failed/paired-stay.md) · [plan](paired-stay-plan.md) ·
+[T-325 report](../theories/failed/paired-stay.md) · [plan](paired-stay-plan.md) ·
 [script](paired_stay.py) · [independent check](paired_stay_check.py)
 
 Keep the [S01 CSVs](#start-with-one-file) (`sperm-whale-dialogues.csv` and `DominicaCodas.csv`) in `$D/S01`. Put the [S19A table](../SOURCES.md#s19a-retagged-deployment) in `$D/S19A`. From [Jacobs et al. v2](../SOURCES.md#s06-depth-and-posture), download these 13 `prh10.mat` files manually to `$D/S06`: 106a, 106b, 119a, 119b (`sw14_`), and 078a, 078b, 078c, 090a, 090b, 091a, 091b, 100a, 100b (`sw15_`). Both scripts verify every input against [inputs.sha256](inputs.sha256). No manual steps. Tested with Python 3.12, NumPy 2.2.2 and SciPy 1.15.2.

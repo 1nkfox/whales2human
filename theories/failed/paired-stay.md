@@ -1,8 +1,8 @@
-# T-PRNUM · Does the other tagged whale stay down after a fast opening?
+# T-325 · Does the other tagged whale stay down after a fast opening?
 
 **On 12 paired-tag cases, the second whale stayed below 10 m for 20 minutes after all 8 fast openings by the first whale and after none of the 4 slower ones. However, the second whale's own earlier descent already predicted 10 of the 12, and the sound did not add a reliable gain once that descent was known (exact stratified p = 0.25).** The planned test failed. W02's frozen caller rule on four later tags gave 9 of 10 correct against 6.33 expected (p = 0.111), below the planned threshold of 0.05.
 
-@OWNER · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · [Plan, frozen before scoring](../../experiments/paired-stay-plan.md) · [Script](../../experiments/paired_stay.py) · [Independent check](../../experiments/paired_stay_check.py) · Parents: [W02](../../discoveries/dive.md), [T01](../current/dive-intention.md)
+@Takexito · [#325](https://github.com/DenisSergeevitch/whales2human/pull/325) · [Plan, frozen before scoring](../../experiments/paired-stay-plan.md) · [Script](../../experiments/paired_stay.py) · [Independent check](../../experiments/paired_stay_check.py) · Parents: [W02](../../discoveries/dive.md), [T01](../current/dive-intention.md)
 
 ## What was asked
 
