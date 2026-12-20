@@ -93,6 +93,18 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Retagged Dominica ending reproduction
+
+[T-78](../discoveries/closing-retagged.md) applies the original W01 rule to the [Assayag et al. retagged table](../SOURCES.md#s22-retagged-dominica-codas). The replay imports the launch opening rule, checks the pinned CSV hash and otherwise uses only the Python standard library.
+
+```sh
+python3.11 -I experiments/retagged_closing.py \
+  "$D/S22/dswp-2014-2016-retagged-maor-2025.csv" \
+  --csv experiments/retagged-closing-cases.csv --details
+```
+
+Expect **65/70 raw forecasts** and **49/51 matched versus 31.1667 expected**, verdict **reproduces**. The manifest contains every outcome, ordered control and exact expectation. The [plan](retagged-closing-plan.md) predates suffix scoring; this is same-encounter annotation reproduction, not a new population.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
