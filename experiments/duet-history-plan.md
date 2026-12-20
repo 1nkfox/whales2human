@@ -96,3 +96,13 @@ disagreements use binary rhythm repeats. A target is already
 overlapping for the retrospective check if any other unblocked
 nonfocal series intersects its marked interval. Do not equate this
 pooled role with a verified duet partner.
+
+## Challenges after seeing both sets
+
+Development 294 forecasts, B .101679 vs half-step .115724.
+Later 72, .072500 vs .080833. Shared plus A saved .001966 and
+.000936. All twelve later disagreements were on May 20, eleven
+in one file. Does adding the most recent B again or adding a
+constant non-split vote beat the small shared gain? Check deleting
+each recording from the date averages and compare the modern named
+and split labels for the selected rows. No change to the forecast.
