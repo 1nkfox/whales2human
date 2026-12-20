@@ -63,3 +63,26 @@ start and earlier S19A history isolates endpoint dependence; it does
 not rebuild the sequence of calls in S01. Local roles cannot establish
 identity, arrival or hearing. No new dates, transfer runs, threshold
 search or inference from unmarked silence.
+
+## Follow-up after the two fixed readings
+
+All 554 targets linked. Eight durations changed by more than 1 ms.
+Both readings favored U over H in absolute terms but saved less than
+5%. S19A 3608 → S01 3514 changes the duration by 6.95 s, a discrepancy
+already reported across recorders by [#98](https://github.com/DenisSergeevitch/whales2human/pull/98).
+This target also appears as P for 3610. We have seen the aggregate
+results, the largest changes, and the five predictions for 119b.
+
+1. Can **any** choice of one of the two endings per target save 5%
+   against H at fixed predictions? Maximize `0.95 × loss(H) − loss(U)`
+   separately on each target before applying the same date weights.
+   A negative total precludes the threshold. Independently enumerate
+   the differing outcomes if feasible. No refit or new endpoints.
+2. Show what happens deleting 3608 alone from the paired evaluation
+   while keeping the fits fixed. Inspect the prior side of the timing
+   guard for **all** scored decisions: if P also links, substitute
+   its S01 duration at the original P start and count where its end
+   would lack the 400 ms margin. Report missing P links. No history
+   repair: one changed entry can change other features and eligibility.
+   Report the matched times of 3514 vs 3608 and compare `Duration` to
+   gap sums. Keep the published result intact.
