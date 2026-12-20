@@ -12,5 +12,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-11 · A new voice breaks an ongoing rhythm](overlap.md) | The same 12 breaks in 24 pairs. Only five dates gave complete pairs. | Match position and both previous intervals. Account for missing continuations. |
 | [W03 · Similar waves establish a direct path](vertical-order.md) | A high-correlation match exceeded the full array travel time. | Screen assignments against physical bounds before scoring responses. |
 | [T-82 · Today’s companion predicts later rhythm](later-repertoire.md) | The early advantage reversed, even in the same unit. | Check repeated short lags against both animals’ histories. |
+| [T-152 · Three earlier openings predict the next voice better than one](dialogue-history.md) | Higher error on all three transfer dates. One sheet can reverse the overall sign. | Test order where the same other animal is identifiable and the earlier openings differ. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
