@@ -162,8 +162,9 @@ Withhold an entire pair at a time and local level plus spectra recover
 14/14 coda labels. Train on earlier other clips on the same day and the
 same feature family gets 7/14. A loud local train and a quiet second
 train can be distinguished here without proving a single stable second
-individual. A shallow example in sw061b001_3872 rows 114–123 has two A
-leads then three B leads followed by A. In sw061b001_124 row 16 starts
+individual. A shallow example in sw061b001_3872 rows 114–125 has two A
+leads, three B leads and a return to A. In the last pair, rows 124–125,
+A starts at 3966.4483 s and B at 3966.6285 s. In sw061b001_124 row 16 starts
 an ABAA reversion. The archive does not give full coverage between calls.
 
 Both main examples occur during descent. The exploratory depth and speed
