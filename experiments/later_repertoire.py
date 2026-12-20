@@ -203,13 +203,21 @@ def report(group, calls, details):
         mse = sum(w*(t.predictions[label]-t.actual)**2 for w,t in zip(weights(group),group))
         var = sum(w*t.actual*(1-t.actual) for w,t in zip(weights(group),group))
         print(label, 'MSE Brier', round(mse, 8), round(mse+var, 8))
-    for field in ('target', 'b', 'unit'):
+    for field in ('target', 'day', 'b', 'unit'):
         for key in sorted({getattr(t, field) for t in group}):
             keep = [t for t in group if getattr(t, field) == key]
             rest = [t for t in group if getattr(t, field) != key]
             print(field, key, len(keep), 'saving', gain(keep), 'without', gain(rest))
     print('shift upper tail', null(group, calls))
-    summary([t for t in group if (t.target-t.day).days <= 30], 'short')
+    for name, subset in [
+        ('short', [t for t in group if (t.target-t.day).days <= 30]),
+        ('later issue', [t for t in group if t.day.year >= 2008]),
+    ]:
+        if subset:
+            summary(subset, name)
+            print('MSE', {label: round(sum(w*(t.predictions[label]-t.actual)**2
+                                           for w, t in zip(weights(subset), subset)), 8)
+                          for label in subset[0].predictions})
     summary([t for t in group if min(t.today_n, t.later_n) >= 3], 'three')
     if details:
         print('unit B from to n later_n actual C F ambient P repeat saving A:n unknown')

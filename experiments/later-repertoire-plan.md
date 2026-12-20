@@ -112,3 +112,12 @@ control. Use Python Random, sorted individual codes and uniform
 integer left shifts including zero. Count ties to within 1e-12.
 Recipient deletions exclude that recipient's forecasts without
 changing other recipients' histories.
+
+## Additional diagnostics after both scores
+
+The saving of .00417042 in development reversed to −.00390470 on
+later target dates. No changes to the prediction. Several targets can
+share one issue date. Delete each issue date's forecasts in turn as
+a post hoc influence check. Report the full comparator scores within
+30 days and for issues from 2008 onward as well. A separate workbook
+recount already checked these subsets.
