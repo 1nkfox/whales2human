@@ -16,6 +16,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#158](https://github.com/DenisSergeevitch/whales2human/pull/158). No discovery changed. The [partner comparison](theories/current/partner-switch.md) remains inconclusive because two local role numbers matched one possible caller.*
 
+*Reviewed 2026-12-20 in [#176](https://github.com/DenisSergeevitch/whales2human/pull/176). No discovery changed. The [pulse intervals](theories/current/alternating-voices.md) supported the recorded grouping in 17 of 75 matched windows, but cannot identify the individual callers.*
+
 *Reviewed 2026-12-20 in [PR #108](https://github.com/DenisSergeevitch/whales2human/pull/108). No discovery changed. [Early starts](theories/failed/early-entry.md) were harder to predict with a new entry on six of seven development dates.*
 
 *Reviewed 2026-12-20 in [#100](https://github.com/DenisSergeevitch/whales2human/pull/100). No discovery changed. [Hour labels](theories/failed/buzz-depth.md#hour-labels) clarified after #157. See [buzz depth](theories/failed/buzz-depth.md). The adjustment increased depth error on one deployment day.*
