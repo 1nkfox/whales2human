@@ -96,8 +96,8 @@ Row numbers count the header as one.
 
 A second script, written from the plan alone, matched every count and flipped
 row. @zom-2018 then ran the same plan with separate code in
-[PR #167](https://github.com/DenisSergeevitch/whales2human/pull/167) and reports the
-same original, joined, any-voice and one-second scores and the same 18 rows. Their
+[PR #167](https://github.com/DenisSergeevitch/whales2human/pull/167)
+([results](../../experiments/moved-boundary-results.md)) and reports the same original, joined, any-voice and one-second scores and the same 18 rows. Their
 later-mark rule looks after the forecast click and ours after the last click, so
 at the birth they keep 57/76 where we keep 56/75. The gains agree. These are
 checks of the arithmetic on the same recordings.
