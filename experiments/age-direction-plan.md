@@ -142,3 +142,11 @@ limits, retaining the five clicks and ratio. Then substitute S01's
 original forecasts and score all of B's calls that target day.
 Verify the decisive rows and predictions directly in S82R. These
 checks reuse observed outcomes and cannot upgrade the verdict.
+
+The recount matched all 42 directions. The ratio alone reversed
+the age contrast in both samples. Scoring all target-day calls
+reversed the young gain in J and U. I then found three dates used
+in F's background history with U observations on other recordings.
+No F pair was issued or scored on these dates. As a post hoc
+calendar check remove those dates from F's history entirely and
+recompute, leaving J and U alone.
