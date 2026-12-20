@@ -19,3 +19,5 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T02 - Follow the other opening](gap-change.md) | Moving halfway toward the other gap change raised error on both dates. | Compare with shrinking the prior change toward zero. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
+
+[Advance warning (W01 sensitivity)](advance-warning.md): a slowdown beat count-only timing for one or two remaining clicks in the Dominica development data, not in the main Pacific collection. The original zero-to-two result stands.
