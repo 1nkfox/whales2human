@@ -1,5 +1,6 @@
 """Exact integration over relative phase. Sampling probabilities are for the controls only."""
 
+import itertools
 import sys
 from collections import Counter
 from math import lcm, prod
@@ -7,8 +8,6 @@ from pathlib import Path
 from statistics import median
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import itertools
-
 from runs import S, date, prepare, read, selected, windows
 
 

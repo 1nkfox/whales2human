@@ -581,3 +581,13 @@ coverage; no original timing series in the public contribution. Verify
 the exact shifts by comparing the fast and full window builders at
 interior and edge phases, and the integrated expectation with midpoint
 quadrature that does not know analytical breakpoints.
+
+## Numerical check outcome
+
+The initial 4,096-position independent grid differed from exact phase
+integration by as much as 0.03738 in total variation on a dense recording,
+missing the trial check of 0.02. Retain coarse discrepancies. Refine
+blocks over 0.008 at 32,768 positions, applying 0.008 to the refined
+distribution. This converged in each case. No biological criterion or
+analytic estimator changed. A separate check rebuilds the outcomes at
+every 127th grid point with the complete window builder.

@@ -1,5 +1,6 @@
 """Coverage, tempo, date sensitivity and circular-shift controls."""
 
+import itertools
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -7,8 +8,6 @@ from random import Random
 from statistics import mean, median
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import itertools
-
 from runs import MS, S, prepare, read, selected, stats, windows
 
 
