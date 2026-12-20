@@ -84,3 +84,12 @@ Planned replay with NumPy and SciPy, using the [input layout](README.md).
 ```sh
 python3 -I experiments/acceleration.py "$D" --events
 ```
+
+## Pre-score annotation check
+
+After [the original plan](https://github.com/DenisSamilton/whales2human/commit/ff2f2eb5e5f0255ab69c5a6fb05c47f8741c2bc2)
+and before scoring, I found eight candidate openings with at least one
+interval under 15 ms, including near-zero gaps in S01 rows 556 and 1671.
+These could be duplicate marks or unresolved paths within a single row.
+Keep the plan unchanged and also report the fixed forecast on retained
+openings with all four gaps ≥15 ms, borrowing W01's lower bound. No replacements.
