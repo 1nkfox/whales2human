@@ -42,6 +42,8 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 *Reviewed 2026-12-20 in [#135](https://github.com/DenisSergeevitch/whales2human/pull/135). No discovery changed. A [type-switch test](theories/failed/type-switch.md) failed. Earlier: in [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) the [quick opening test](theories/current/paired-opening.md) lacked support across dates. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
 
+*Reviewed 2026-12-20 in [#133](https://github.com/DenisSergeevitch/whales2human/pull/133). The [clip boundary check](theories/failed/window-timing.md) leaves the launch findings unchanged.*
+
 *Reviewed 2026-12-20. The [paired-depth forecast](theories/current/convergence.md) in [#49](https://github.com/DenisSergeevitch/whales2human/pull/49) was inconclusive and leaves the four [launch findings](LOG.md#launch) unchanged.*
 
 *Reviewed 2026-12-20 in [#114](https://github.com/DenisSergeevitch/whales2human/pull/114). No discovery changed. Adding other voices increased the error when reconstructing a [missing coda](theories/failed/masked.md) on each of three transfer dates.*
