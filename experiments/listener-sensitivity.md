@@ -52,3 +52,21 @@ information before testing reserved encounters. The positive controls in
 ```sh
 python3 -I experiments/listener_sensitivity.py
 ```
+
+## Additional exploratory check after the sign screen
+
+The sign screen cannot pass on four days. To check the actual F05 decision
+rule, use the unmodified listener.py forecast, four synthetic days with the
+published window and fast counts, seven independent standard normal history
+columns and randomized fast positions. Hold out each date. Draw daily
+baseline risk as above and add 0, .1 or .3 on fast windows using paired
+draws across effects (200 replicates each, NumPy seed 140). At click five
+the simulated target is a 3 m increase in depth by 20 seconds. Expect more
+candidates with larger added risk. Shared daily risk can mimic an effect.
+
+Apply the original support, gain, slope, deletion and 999 rotation criteria
+from [the F05 plan](listener-plan.md). Report unsupported, qualifying and
+other trials separately. Check a no-positive training fold and compare a
+strong synthetic control to listener.py. This extension conditions on the
+existing selection counts. It cannot evaluate recording quality, realistic
+motion or the original selection procedure.
