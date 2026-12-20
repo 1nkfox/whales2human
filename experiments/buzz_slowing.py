@@ -60,11 +60,12 @@ def archives(folder):
               len(train), len(ref), same, length, contained, len(times), longest)
 
 
-def before(r, p, i, fs):
+def before(r, p, i, fs, *, quarter=None):
     """One minute ending when the cue window opens, same direction as B."""
     k = i-int(180*fs)
     d = p[k]-p[k-int(60*fs)]
-    tail = p[k-int(np.ceil(15*fs)):k+1]
+    q = int(np.ceil(15*fs)) if quarter is None else quarter
+    tail = p[k-q:k+1]
     if (abs(d) >= 20 and d*r.last > 0 and (p[k]-tail[0])*np.sign(d) >= 3
             and max((tail-p[k])*np.sign(d)) <= 2):
         return abs((p[k]-tail[0])/d), abs(r.recent/r.last)
@@ -124,7 +125,7 @@ def calves(folder):
         compare(rows, flags)
 
 
-def compare(rows, flags, detail=True):
+def compare(rows, flags, detail=True, *, selected=None):
     # One mark vs none. First construct allowable edges without reading outcomes.
     edges = []
     for i, (a, pre, now) in enumerate(rows):
@@ -147,6 +148,8 @@ def compare(rows, flags, detail=True):
             continue
         used.update((i, j))
         pairs.append((i, j))
+    if selected is not None:
+        selected.extend(pairs)
     for i, j in pairs:
         a, u, x = rows[i]
         b, v, y = rows[j]

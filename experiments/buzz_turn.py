@@ -37,9 +37,10 @@ class Trial:
             [self.depth, self.prev, self.last, self.recent, self.along, self.back, self.finish, self.peak_s], 3))
 
 
-def travel(who, t, p, i, fs, excluded):
+def travel(who, t, p, i, fs, excluded, *, quarter=None):
     """i is the last sample at or before the decision, depth positive down."""
-    m, q = int(60*fs), int(np.ceil(15*fs))
+    m = int(60*fs)
+    q = int(np.ceil(15*fs)) if quarter is None else quarter
     assert i >= 2*m and i+m < len(p) and np.isfinite(p[i-2*m:i+m+1]).all()
     prev, last = np.diff(p[[i-2*m, i-m, i]])
     sign = np.sign(last)
