@@ -78,7 +78,7 @@ def gap_contrast(x, y, levels, mode, rotated):
         dt.append((gaps[1] - gaps[0]) / MS)
         elapsed.extend(abs(g) / 60000 for g in gaps)
     if len(dl) < 2:
-        return Counter(pairs=1, supported=0), f"no score ({len(dl)} indices)"
+        return Counter(pairs=1, supported=0), f"no score ({len(dl)} indices)", None
     level, delay = median(dl), median(dt)
     bound = (4 if mode == "1ms" else 1) + 0.2 * max(elapsed)
     agree = level * delay > 0
@@ -98,8 +98,14 @@ def gap_contrast(x, y, levels, mode, rotated):
         positive=int(positive),
         positive_clear=int(clear and positive),
     )
-    return result, (
-        f"{len(dl)} {clips} {level:+.4f} {delay:+.4f} {bound:.4f} {'pass' if clear else 'abstain'}"
+    # Strict upper limit on a symmetric per-clock error for this pair (ppm).
+    ppm = None
+    if abs(level) > 3 and abs(delay) > 1 and max(elapsed) > 0:
+        ppm = 500 * (abs(delay) - 1) / max(elapsed)
+    return (
+        result,
+        (f"{len(dl)} {clips} {level:+.4f} {delay:+.4f} {bound:.4f} {'pass' if clear else 'abstain'}"),
+        ppm,
     )
 
 
@@ -119,7 +125,7 @@ def score(group, readings, mode, blind, rotation=0, details=False):
     }
     total = Counter()
     for x, y in pair_list(group, blind):
-        outcome, detail = gap_contrast(x, y, readings, mode, rotated)
+        outcome, detail, _ = gap_contrast(x, y, readings, mode, rotated)
         total.update(outcome)
         if details:
             print(
@@ -138,12 +144,15 @@ def coverage(group, readings, mode, blind, details):
     """Upper bound with no reuse, deliberately allowing hindsight about which pairs pass."""
     identity = {c.key: c.key for z in group for c in z[:2]}
     edges = {}
+    limits = {}
     totals = Counter()
     for i, j in combinations(range(len(group)), 2):
         x, y = group[i], group[j]
         if not blind and {tuple(c.role for c in z[:2]) for z in (x, y)} != {(0, 1), (1, 0)}:
             continue
-        result, detail = gap_contrast(x, y, readings, mode, identity)
+        result, detail, ppm = gap_contrast(x, y, readings, mode, identity)
+        if ppm is not None:
+            limits[i, j] = ppm
         totals.update(result)
         if result["votes"]:
             edges[i, j] = result["right"]
@@ -173,21 +182,78 @@ def coverage(group, readings, mode, blind, details):
         n = max(a for a, b, c in sizes)
         return n, min(b for a, b, c in sizes if a == n), max(c for a, b, c in sizes if a == n)
 
-    return (totals["pairs"], totals["supported"], len(edges), *best(tuple(range(len(group)))))
+    vertices = tuple(range(len(group)))
+    return (
+        totals["pairs"],
+        totals["supported"],
+        totals["level_ok"],
+        totals["time_ok"],
+        len(edges),
+        *best(vertices),
+    ), limits
+
+
+def calibration(n, limits):
+    """For each number of disjoint pairs, best achievable minimum per-clock limit."""
+
+    @cache
+    def rate(vertices, k):
+        if k == 0:
+            return float("inf")
+        if 2 * k > len(vertices):
+            return 0.0
+        i, rest = vertices[0], vertices[1:]
+        answer = rate(rest, k)
+        for j in rest:
+            if (i, j) in limits:
+                others = rate(tuple(v for v in rest if v != j), k - 1)
+                answer = max(answer, min(others, limits[i, j]))
+        return answer
+
+    return [rate(tuple(range(n)), k) for k in range(1, 5)]
+
+
+def synthetic():
+    """Known relative advance, retardation and ambiguity on two arbitrary file clocks."""
+
+    def check(ms, gain, origin):
+        x, y = [], []
+        readings = {}
+        for tag in range(2):
+            for row, pair in enumerate((x, y)):
+                key = ("ab"[tag], row)
+                t = 6000 + 600000 * row + tag * (origin + ms * MS * row)
+                marks = t + np.arange(3) * 12000
+                pair.append(prior.Call(*key, tag, marks))
+                amplitude = (4.0 if tag == 0 and row == 1 else 1.0) * (gain if tag == 1 else 1.0)
+                for k in range(3):
+                    readings[key, k, 0] = Pulse(amplitude, amplitude, 0, 10.0, False, True)
+        mapping = {c.key: c.key for c in x + y}
+        counts, _, _ = gap_contrast(x, y, readings, "primary", mapping)
+        return counts["net"]
+
+    for gain, origin in ((1, 0), (8, 600000)):
+        if [check(m, gain, origin) for m in (4, -4, 2)] != [1, -1, 0]:
+            raise ValueError("Synthetic level/delay check failed")
 
 
 def run(root, details):
+    synthetic()
     calls, audio = prior.may_inputs(root)
     totals = {}
     rotations = []
+    windows = []
     for files, group in prior.links(calls, False):
         readings = measure(group, calls, audio)
         for blind in (True, False):
             panel = "blind" if blind else "credit"
             for variant in ("primary", "strict"):
-                print(
-                    "bound", *files, panel, variant, *coverage(group, readings, variant, blind, details)
-                )
+                counts, limits = coverage(group, readings, variant, blind, details)
+                print("bound", *files, panel, variant, *counts)
+                if blind and variant == "primary":
+                    budgets = calibration(len(group), limits)
+                    print("ppm by size 1..4", *files, *budgets)
+                    windows.append(budgets)
             for mode in MODES:
                 counts = score(group, readings, mode, blind, details=details)
                 totals.setdefault((panel, mode), Counter()).update(counts)
@@ -195,6 +261,8 @@ def run(root, details):
         rotations.append([score(group, readings, "primary", True, k) for k in range(1, len(group))])
     for key, counts in totals.items():
         print("total", *key, dict(counts))
+    a, b = windows
+    print("five pairs, both windows, ppm ceiling", max(map(min, a, b[::-1])))
     observed = totals["blind", "primary"]["net"]
     nets, abstentions = [], []
     for run in product(*rotations):
