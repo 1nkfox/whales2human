@@ -108,3 +108,25 @@ python3 -I experiments/buzz_clock.py "$D/Manuscript_mtab_etab.Rd" "$D/feed1.zip"
 Rebuild pair selection and errors independently. Preserve failed attempts
 and any departures from this plan. Fresh synchronized pairs with received
 calls and prey measurements would separate response from common conditions.
+
+## T-148 · Before any stroke score
+
+[PR #148](https://github.com/DenisSergeevitch/whales2human/pull/148).
+The clock audit found 141/141 covered starts in the corresponding 182a
+bins using recording time and 21/141 using attachment time. First reported
+exposure levels agree with the assigned clock at minute resolution.
+Keep the original Start_UTC choice. Use half-open minutes and the first
+nonmissing SELmax bin from ten minutes before each scheduled transmission
+through its end, irrespective of its session label. These may include
+modeled levels. This checks internal consistency, not absolute time.
+
+For clock challenges refit nothing. Offset A relative to B for the join
+only, keeping B's real coverage and cutoff. The attachment challenge
+can even place A in B's future on the recorded clock. Count these cases.
+For the pre-cue check compare the proportions with an increase by cue.
+At each history gate require finite depth, pitch, strokes, regular and
+buzz activity and start count. Use source units and first depths for
+B changes. Include only entire forecast minutes ending by each cutoff.
+Use both 2017 dates once with all controls in the same pass. Report
+the pooled rotation and deletion checks with equal direction and date
+weights. Verify using a separate reader and least-squares calculation.
