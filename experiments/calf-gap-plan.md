@@ -108,3 +108,16 @@ Keep the rule retired. Check the remaining interpretation as follows.
    (±0.0005 point), holding the scored assignments fixed. Check for a
    smaller shift relative to matched histories and show the latest-gap
    baseline with the same delay challenge. No new test dates.
+
+## Review checks after the report
+
+[@vezmenov's independent prefix count](https://github.com/DenisSergeevitch/whales2human/pull/371#issuecomment-7895067316)
+agreed on 2 and 10. At a 0.0015 point tolerance two nearby marks in
+III may separate. Rerun links at that width, first holding the original
+issue lag fixed, then shortening it too. Check that pair directly.
+The paper uses peak level and plots peak-to-peak. Separately require
+154 + 20 log10(2) dB peak-to-peak for B throughout, including targets
+and matched controls. This is sufficient for the absolute peak to reach
+154 dB on the same waveform. Report changed sets and missing outcomes.
+These are post hoc sensitivity tests only. Keep the 0.0021 point
+and 154 dB plotted-level results above.
