@@ -274,6 +274,40 @@ def challenges(cases, errors):
           "gain quantiles", np.quantile(gains, [.025, .5, .975]))
 
 
+def substitutions(data, cases, errors):
+    """Post hoc controls in buzz-opening-checks.md. No refitting."""
+    records, openings = data
+    older = {a.key: prev for seq in records.values() for prev, a in zip(seq, seq[1:])
+             if 0 < a.start - prev.end <= 600 * SECOND and prev.key in openings}
+    bands = defaultdict(dict)
+    for c in cases:
+        bands[c.a.tag, math.floor(c.a.depth / 250)][c.a.key] = c.rate
+
+    def compare(label, indices, replacement):
+        if not indices:
+            return
+        w = weights([cases[i] for i in indices])
+        losses = []
+        for i in indices:
+            c = cases[i]
+            alt = [errors[i, 3] + .25 * (r - c.rate) for r in replacement(c)]
+            losses.append([*errors[i, 2:]**2, np.mean(np.square(alt))])
+        print(label, len(indices), "context cue alternative", w @ np.array(losses))
+
+    for day in ("182", "186", "both"):
+        ids = [i for i, c in enumerate(cases) if day == "both" or c.day == day]
+        compare(day + "/all_offsets", ids,
+                lambda c: bands[c.a.tag, math.floor(c.a.depth / 250)].values())
+        compare(day + "/older", [i for i in ids if cases[i].a.key in older],
+                lambda c: [openings[older[c.a.key].key].rate])
+        rates = np.array([[cases[i].rate, cases[i].x[0], cases[i].y] for i in ids])
+        print(day, "zero A P B", (rates == 0).sum(axis=0))
+        positive = [i for i, r in zip(ids, rates) if min(r) > 0]
+        if positive:
+            w = weights([cases[i] for i in positive])
+            print(day, "positive only", len(positive), "context cue", w @ errors[positive, 2:]**2)
+
+
 def outside_runs(c, openings):
     start = min(c.p.start, c.a.start)
     end = openings[c.b.key].end
@@ -324,6 +358,7 @@ def main():
                     report(tag, cases, errors, residual, lambda c: c.p.tag == tag)
         if not shift:
             challenges(cases, errors)
+            substitutions(data, cases, errors)
 
 
 if __name__ == "__main__":
