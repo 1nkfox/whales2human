@@ -94,3 +94,8 @@ REC has a click in [A start, B + 1 s]. Refit the same models by date.
 Report both rates, losses and retained support. This tests sensitivity to
 a multi-role burst already in progress. It cannot change the verdict or
 establish when any whale actually heard the pair.
+
+This diagnostic changed the sign (gain +0.001415 in 150 cases). To
+challenge it, repeat the original single-date deletions and 20 displaced
+flags on that subset without further selection. Report slopes and counts.
+These are post hoc checks of fragility only. Stop with that comparison.

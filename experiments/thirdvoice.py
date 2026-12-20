@@ -37,6 +37,7 @@ class Case:
     outside: int
     clear: int  # time from latest previous ending to C
     seen: bool  # C's role in pre-A history
+    crossing: bool  # earlier outside click during pair
 
     @property
     def day(self):
@@ -131,8 +132,10 @@ def scan(rec, calls, counts, details):
                 reason = "occupied"
             else:
                 reason = "scored"
+                crossing = any(a.start <= t <= decision for z in calls[:j-1]
+                               if z.role not in pair for t in z.clicks)
                 yield Case(rec, (a.row, b.row, c.row), x, close, int(c.role not in pair),
-                           c.start - last, any(z.role == c.role for z in history))
+                           c.start - last, any(z.role == c.role for z in history), crossing)
 
         counts[reason, close] += 1
         if details and reason != "scored":
@@ -229,7 +232,8 @@ def evaluate(cases, label, shift=0, details=False):
             if details:
                 for r, u, v in zip(test, p, q):
                     print("case", r.rec, *r.rows, r.close, r.outside, int(r.seen),
-                          r.clear / MS, *fmt([u, v, (u-r.outside)**2, (v-r.outside)**2]))
+                          r.clear / MS, *fmt([u, v, (u-r.outside)**2, (v-r.outside)**2]),
+                          int(r.crossing))
     if not results:
         print(label, "no scores")
         return math.nan, [], []
@@ -259,7 +263,7 @@ def main():
     total = Counter()
     if args.details:
         print("skip REC A B next-line-or-none close reason")
-        print("case REC A B C close outside C-seen clearance-ms p-base p-step loss-base loss-step")
+        print("case REC A B C close outside C-seen clearance-ms p-base p-step loss-base loss-step crossing")
     for day, date in DATES.items():
         counts = Counter()
         subset = {k: v for k, v in segments.items() if k.startswith(day)}
@@ -283,6 +287,8 @@ def main():
         print(rec, rates([r for r in cases if r.rec == rec]))
     print("outside outcomes by (close, C seen)", Counter((r.close, r.seen) for r in cases if r.outside))
     gain, scored, slopes = evaluate(cases, "primary", details=args.details)
+    print("post hoc diagnosis")
+    evaluate([r for r in cases if not r.crossing], "no-outside-crossing")
     days = sorted({r.day for r in scored})
     mixed = sum(len({r.close for r in scored if r.day == d}) == 2 for d in days)
     checks = [evaluate([r for r in cases if r.day != d], "drop-" + d)[0] for d in days]
