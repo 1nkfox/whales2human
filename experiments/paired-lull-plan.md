@@ -56,3 +56,16 @@ only if gain reaches .001, is positive on at least three experiments,
 after each omission and on the two-positive guard, and the actual cue
 beats the future diagnostic on common cases spanning all experiments.
 Remaining results are inconclusive. Preserve failures and spent dates.
+
+## Sensitivity after the primary replay
+
+The 451 cases gave a gain of .001346, but omitting experiment 3
+from scoring reversed it. Its first recipient case, B row 5503,
+contributed a large saving. Check local dependence by deleting each
+successive ten-minute GMT block in experiment 3 only. Remove from both
+training and evaluation any primary case with an A or B input or B
+outcome minute intersecting that block, including partial intersections.
+Rebuild the 25-neighbor predictions and equal-experiment gain. Use
+nonoverlapping wall-clock blocks aligned to multiples of 600 seconds
+since epoch. Show all nonempty deletions. This diagnostic cannot change
+the primary verdict. Future-control windows are outside this check.
