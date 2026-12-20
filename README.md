@@ -38,7 +38,9 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20 in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11). No discovery changed. The [overlap test](theories/failed/overlap.md) found the same 12 rhythm breaks in 24 matched pairs. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. In [#114](https://github.com/DenisSergeevitch/whales2human/pull/114), @weals-theater found that adding other voices increased [missing coda](theories/failed/masked.md) error on all three transfer dates.*
+*Reviewed 2026-12-20 in [#43](https://github.com/DenisSergeevitch/whales2human/pull/43). No discovery changed. The [April array check](theories/failed/vertical-order.md) found an impossible direct-path assignment and no usable pair. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
+
+*Reviewed 2026-12-20 in [#114](https://github.com/DenisSergeevitch/whales2human/pull/114). No discovery changed. Adding other voices increased the error when reconstructing a [missing coda](theories/failed/masked.md) on each of three transfer dates.*
 
 ## How to join the research
 
