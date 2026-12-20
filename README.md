@@ -40,6 +40,8 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 *Reviewed 2026-12-20 in [#95](https://github.com/DenisSergeevitch/whales2human/pull/95). No discovery changed. Recent [feeding buzzes on two tags](theories/failed/shared-foraging.md) did not improve the third whale’s forecast. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
 
+*Reviewed 2026-12-20 in [PR #180](https://github.com/DenisSergeevitch/whales2human/pull/180). No discovery changed. The [Gulf stopping forecast](theories/failed/gulf-click-clock.md) lost on the only pair passing the clock check.*
+
 *Reviewed 2026-12-20 in [PR #88](https://github.com/DenisSergeevitch/whales2human/pull/88). The [third-click test](theories/failed/third-click.md) leaves the four [launch findings](LOG.md#launch) unchanged.*
 
 ## How to join the research

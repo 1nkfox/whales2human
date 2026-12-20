@@ -284,6 +284,29 @@ Expect 72 pairs, four close forecasts at 26.455 ms MAE before and
 after shifting, 26/30 wider forecasts scored. Zero pairs on the other
 dates or with reversed channels.
 
+## Gulf click clock test
+
+[Report](../theories/failed/gulf-click-clock.md) · [Plan](gulf-click-clock-plan.md) ·
+[S174G](../SOURCES.md#s174g-gulf-trio) · [S180C](../SOURCES.md#s180c-gulf-clocks).
+Use an empty external D, Python 3.14.8 and curl from the repository root.
+
+```sh
+curl -fsSL --retry 2 'https://www.cetus.ucsd.edu/docs/reports/HildebrandNRDA-July2012.pdf' -o "$D/bars.pdf"
+curl -fsSL --retry 2 'https://www.marinebioacoustics.com/files/2009/Miller_et_al_2009.pdf' -o "$D/check.pdf"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 pypdf==7.4.2 pillow==13.0.0
+"$P" -I experiments/gulf_click_clock.py "$D/bars.pdf" "$D/check.pdf" --details
+```
+
+Check the published tag names and times manually against the listed
+tables. Read the diamond in Miller Figure 4 for positive buzz rates in
+both exposure phases. The program measures Figure 1 and Hildebrand
+Figure 8 using their original JPEG columns. Expect maximum boundary
+error 4.63 min on 165b, 35 and 38 field-compatible decisions on
+254b/c and Brier saving −.002251. Each case lists alignment,
+recipient, native x, bout age, donor flags, target and probabilities.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).

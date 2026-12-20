@@ -29,6 +29,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [#82](https://github.com/DenisSergeevitch/whales2human/pull/82) | [T-82](theories/failed/later-repertoire.md) | Reuse [S01](#s01-dominica-dialogues) from W04 with [S82R](#s82r-recording-identifiers) to identify companions and forecast the next observed date, keys 1–4930. |
 | 2026-12-20 | @vezmenov · [#87](https://github.com/DenisSergeevitch/whales2human/pull/87) | [T02](theories/current/close-lead.md) | Reuse [S09](#s09-whalesonic) from F01 for synchronized peaks, station tracks and local lags. Match [S87M](#s87m-norway-annotations) WAV and human boxes to the original December file. |
 | 2026-12-20 | @vezmenov · [#95](https://github.com/DenisSergeevitch/whales2human/pull/95) | [T-95](theories/failed/shared-foraging.md) | Reuse [S23](#s23-norway-sonar-states) from [#89](https://github.com/DenisSergeevitch/whales2human/pull/89), fit on nine other tags, align three simultaneous tags with [S95T](#s95t-norway-deployment-clocks) and forecast terminal buzz indicators. |
+| 2026-12-20 | @vezmenov · [PR #180](https://github.com/DenisSergeevitch/whales2human/pull/180) | [T-180](theories/failed/gulf-click-clock.md) | [S174G](#s174g-gulf-trio), [S180C](#s180c-gulf-clocks) · Compare Gulf deployment times, digitize echolocation periods and score an early end against bout age. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -186,6 +187,58 @@ attachment times for 199a, b and c in Table 1, the description
 of focal click detection and the visual observation limits. No
 separate open article license assumed. Only derived summaries
 and original timing and forecast code are included.
+
+## S174G Gulf trio
+
+- **Ann E. Jochens and Douglas C. Biggs** (eds., 2003), [Sperm Whale
+  Seismic Study in the Gulf of Mexico, Annual Report, Year 1](https://espis.boem.gov/final%20reports/3041.pdf),
+  OCS Study MMS 2003-069. Credit the SWSS field teams and **Peter
+  Tyack, Mark Johnson and Patrick Miller** at WHOI for the tagged
+  observations and analysis in §5.7. Table 3.2.2, text on pp. 115–116
+  and Figure 5.7.6 on p. 119 (PDF page 128). SHA-256
+  `d63abe59950191c69c88b3d9500b35614ffcc755d3626155e0e7b362204ed8e3`.
+  [T-174](https://github.com/DenisSergeevitch/whales2human/pull/174) reads three depth traces
+  and candidate creak symbols on 11 September 2002 from Im12, SHA-256
+  `9502e0911167d043dd2e4a719bbc9123f0108d2c0b50a43028877f582d7ba528`.
+- **Patrick J. O. Miller et al.** (2009), [Using at-sea experiments to
+  study the effects of airguns on the foraging behavior of sperm whales
+  in the Gulf of Mexico](https://doi.org/10.1016/j.dsr.2009.02.008).
+  [Author PDF](https://www.marinebioacoustics.com/files/2009/Miller_et_al_2009.pdf)
+  SHA-256 `3a0621d8abd590db467b40229a243eba8f4c9ee70bb5c5c414ccc4322e15b016`.
+  Table 1, experiment 2, for simultaneous devices and shared exposure
+  interval. Use local time. No track coordinates used.
+- **John Hildebrand et al.** (2012), [Passive acoustic monitoring of
+  cetaceans in the northern Gulf of Mexico during 2010–2011](https://www.cetus.ucsd.edu/docs/reports/HildebrandNRDA-July2012.pdf),
+  Scripps, WhaleAcoustics and St Andrews, July report #20105138.
+  SHA-256 `2ac583b3daf12801f219753bdebdc572f39524a7354894a5c5e0f49c2aa64669`.
+  Figure 8 and p. 11 reuse earlier SWSS records. Check simultaneous
+  assignment of 254a/b/c. Do not equate the report title with recording
+  dates or transfer time boundaries between plots.
+- [T-180](theories/failed/gulf-click-clock.md) reuses the reports.
+  Read Hildebrand Figure 8 green coverage and black periods on all
+  32 nonempty rows. Test 254a/b/c and 165a/b with Miller Table 1,
+  experiments 2 and 4, and check Figures 1 and 4 on 165b and 165a.
+  Use Year 1 Table 3.2.2 to verify the 254 devices.
+- Publicly readable reports and author copy. Separate figure and data
+  reuse rights unclear. Link only. No PDFs, images or digitized series
+  included.
+
+## S180C Gulf clocks
+
+- **Ann E. Jochens and Douglas C. Biggs** (2004), [Sperm Whale Seismic
+  Study in the Gulf of Mexico, Annual Report, Year 2](https://espis.boem.gov/final%20reports/3005.pdf),
+  OCS Study MMS 2004-067. Credit SWSS 2003 D-tag and visual teams.
+  Tables 3.2.6 and 3.2.8 with §3.2 text for the 14 June pair, release
+  notes and initial association. SHA-256
+  `e83acec155f7d1a2d080ae07022168100d26d3f245fa28a5d46cee2b23008c11`.
+- **Jessica Ward et al.** (2012), [Passive acoustic density estimation
+  of sperm whales in the Tongue of the Ocean, Bahamas](https://doi.org/10.1111/j.1748-7692.2011.00560.x),
+  *Marine Mammal Science* 28, [Table 1, p. E451](https://www.academia.edu/22760087/Passive_acoustic_density_estimation_of_sperm_whales_in_the_Tongue_of_the_Ocean_Bahamas).
+  Compare tag-on times for the Gulf reference records 254a/b/c and
+  165a. No Bahamas hydrophone records used.
+- [T-180](theories/failed/gulf-click-clock.md) uses published times
+  only. Researcher and publisher terms apply. No separate license
+  identified. No figures or tag series included.
 
 ## Adding credit
 
