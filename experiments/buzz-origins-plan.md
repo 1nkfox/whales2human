@@ -95,3 +95,15 @@ matches are already within recipient. Could one animal account for
 the gains? Keep a count of improvements that survive both halves of
 each pass in the Gulf and in this reduced May set. As before, one
 of these outcomes would still be too few. No change to the criterion.
+
+## Trace the ambiguity
+
+All 11 gains after May rematching point to calf minute 44 at
+origins 47–57, the same maximum at file second 2727.52. The adult
+proxy is near 2517, outside the calf's adult-click strips. A later
+one near 2597 overlaps a strip. To check attribution, print the
+adult marks and the exact extremum sample for each informative
+unshifted May rematch. Count origins assigning that **same sample**
+to different proxies. Retain misses. A plotted strip describes
+adult search activity and cannot verify a buzz. This audit changes
+no forecast. Keep the full 30-pass series.
