@@ -107,7 +107,21 @@ if __name__ == "__main__":
     late = read(folder/"Supplementary_data.Rdata",
                 "aba021b76f73f759ac98bc435e85faaca4320812a3526502917365b6cbdbd7b8")
     m = late["mtab"].rename(columns=dict(datetime="time", ind="tag", fluken="strokes", BUZZ_pres="starts"))
-    test = rebuild(m[late["fitBool_baseline"].iloc[:, 0]],
-                   [("sw19_241a", "sw19_241b"), ("sw19_244a", "sw19_245a"),
-                    ("sw19_255b", "sw19_255c"), ("sw19_259a", "sw19_259b")])
-    compare(score(train, test), transfer)
+    pairs = [("sw19_241a", "sw19_241b"), ("sw19_244a", "sw19_245a"),
+             ("sw19_255b", "sw19_255c"), ("sw19_259a", "sw19_259b")]
+    baseline = m[late["fitBool_baseline"].iloc[:, 0]]
+    full = score(train, rebuild(baseline, pairs))
+    compare(full, transfer)
+
+    # Post hoc. The 2019 mask can resume after exposure sessions.
+    gaps = baseline.groupby("tag", observed=True).time.diff() > pd.Timedelta(minutes=1)
+    first = baseline[~gaps.groupby(baseline.tag, observed=True).cummax()]
+    subset = rebuild(first, pairs)
+    retained = full[full.b_row.isin(subset.b_row)]
+    assert len(retained) == len(subset)
+    print("first baseline block, by recipient")
+    print(retained.groupby("B").agg(n=("y", "size"), events=("y", "sum"),
+                                    marks=("z", "sum"), history=("history_loss", "mean"),
+                                    cue=("cue_loss", "mean")))
+    print("equal-pair losses", retained.groupby(["group", "B"])[["history_loss", "cue_loss"]]
+          .mean().groupby(level=0).mean().mean().round(8).tolist())

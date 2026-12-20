@@ -123,3 +123,9 @@ zero was slightly negative. Report a hindsight bound for any positive
 weight, compare pooled minutes, and check first minutes without the
 largest pair. These diagnostics use spent outcomes. They cannot
 select another rule. No further encounters held in reserve.
+
+The [S160W paper](../SOURCES.md#s160w-norway-2019-paired-tags) includes
+some post-exposure data in baseline. As a final sensitivity check,
+keep only the first contiguous baseline block on each 2019 tag for
+both histories and follow-up. This is a post hoc restriction on the
+same forecasts. No claim that the initial block rules out disturbance.
