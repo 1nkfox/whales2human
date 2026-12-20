@@ -1,6 +1,7 @@
 """Local S07 follow-up. No network requests or exported audio."""
 import argparse
 import csv
+import sys
 from collections import Counter, defaultdict
 from hashlib import blake2b, sha256
 from itertools import accumulate
