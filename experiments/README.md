@@ -98,80 +98,6 @@ python3 -m venv "$D/listener-env"
 
 For a direct spot check, take dialogue rows 420, 904 and 466 on `sw15_061bprh10.mat`. Set `i = floor(10 * (TsTo + ICI1 + ICI2 + ICI3 + ICI4))`. With zero-based indices, subtract the median of pressure samples `i-4` through `i` from the median of `i+196` through `i+200`. Expect **+3.4735, +5.2650 and −4.1724 m**, respectively. A separate local recount using sliding medians, direct timestamp searches and augmented least squares matched all six sets of rows, depth changes and forecasts at printed precision. This is a calculation check on the same data. The command above runs the published analysis only.
 
-## Buzzes and tail strokes
-
-[T-148 plan](buzz-strokes-plan.md) · [result](../theories/failed/buzz-strokes.md) ·
-[forecast](buzz_strokes.py) · [independent check](buzz_check.py) ·
-[clock audit](buzz_clock.py) · [seven tag offsets](#norwegian-tag-clocks)
-
-Run from the root with Python 3.14 (tested on 3.14.6). Only
-[Isojunno 2020](../SOURCES.md#s148m-norwegian-minute-records) is needed
-for the forecasts. The clock audit also uses the original
-[2018 ZIP](../SOURCES.md#s101b-buzz-tables). Both inputs are hash checked.
-On Windows use the environment's `Scripts/python.exe` and save the output
-as UTF-8 or ASCII. No R installation, manual pairing or source scripts.
-
-```sh
-D="$HOME/whales2human-inputs/strokes"
-mkdir -p "$D"
-python3 -m venv "$D/env"
-P="$D/env/bin/python"
-"$P" -m pip install numpy==2.5.5 pandas==3.1.2 pyreadr==0.5.9 rdata==1.1.0
-M="$D/Manuscript_mtab_etab.Rd"
-curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$M"
-curl -fsSL --retry 2 https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1 -o "$D/feed1.zip"
-"$P" -I experiments/buzz_clock.py "$M" "$D/feed1.zip"
-"$P" -I experiments/buzz_strokes.py "$M" --details > "$D/dev.txt"
-"$P" -I experiments/buzz_strokes.py "$M" --transfer --details > "$D/test.txt"
-"$P" -I experiments/buzz_check.py "$M" "$D/dev.txt" "$D/test.txt"
-```
-
-Compare the clock output with the [table below](#norwegian-tag-clocks). The two logs give
-608 fitted and 574 test minutes. Test mean squared errors for shared
-history and the buzz update are 3.2103094 → 3.2602281 and
-2.9951561 → 3.0270855. Pooled rotation tail .3015. Each `trial`
-line gives B tag and row, A tag and row, seconds from A minute end
-to forecast, buzz flag, observed strokes, B-only prediction, shared
-prediction, cue minus expected cue, updated prediction and squared
-error saved. Negative values in the last column identify every loss.
-Rows count from one in mtab file order, ignoring R row names.
-
-The independent checker expects both logs unchanged and matches each
-pair to within 1e−8. Its reader can warn about missing POSIXct/POSIXt
-constructors. The check deliberately uses the underlying epoch seconds.
-It also prints the raw stroke totals by wearer and cue.
-
-### Norwegian tag clocks
-
-For each tag, subtract elapsed seconds (`mtab.sfromtot`) from
-[`mtab.Start_UTC`](../SOURCES.md#s148m-norwegian-minute-records) to obtain
-the recording origin. Add [`btab.sfromtot`](../SOURCES.md#s101b-buzz-tables)
-to that origin to place a buzz start on the minute table's clock.
-Leave existing `Start_UTC` values unchanged.
-
-The offset is recording origin minus published attachment
-([2005 Table 1](../SOURCES.md#s95t-norway-deployment-clocks),
-[2017 Table 3.7](../SOURCES.md#s101t-paired-tag-times)). The last two
-columns give matched / covered buzz starts for each choice of origin.
-
-| Tag | Date | Attachment time | Recording origin | Offset (s) | Using recording | Using attachment |
-| --- | --- | --- | --- | ---: | ---: | ---: |
-| sw05_199a | 2005-07-18 | 13:05:47 | 11:05:47 | −7200 | 126/126 | 7/130 |
-| sw05_199b | 2005-07-18 | 14:43:15 | 12:43:15 | −7200 | 191/191 | 43/165 |
-| sw05_199c | 2005-07-18 | 16:57:12 | 14:57:12 | −7200 | 215/215 | 43/237 |
-| sw17_182a | 2017-07-01 | 17:00:35 | 16:55:53 | −282 | 141/141 | 21/141 |
-| sw17_182b | 2017-07-01 | 17:17:16 | 17:17:16 | 0 | 87/87 | 87/87 |
-| sw17_186a | 2017-07-05 | 17:03:51 | 17:03:51 | 0 | 182/182 | 182/182 |
-| sw17_186b | 2017-07-05 | 23:08:53 | 23:08:58 | +5 | 278/278 | 264/278 |
-
-[buzz_clock.py](buzz_clock.py) counts starts in each half-open minute
-`[start, start + 60 s)` with a recorded `nBUZZ`. Coverage can change with
-the origin. Sum the smaller of the two counts in each covered minute
-to get the numerator. Both archives describe the same observations.
-**Agreement is at minute resolution.** The offsets come from the time
-fields. Counts alone cannot establish exact UTC or sub-minute synchrony.
-See [how this affects forecast order](../theories/failed/buzz-strokes.md#why-the-clock-matters).
-
 ## Paired starts
 
 ```sh
@@ -625,6 +551,80 @@ on 21 early targets and −.00390470 on 41 later ones. Rotation tails
 target fraction, five forecasts, saving, companion counts and number
 of unknown calls in shared recordings. No manual matching.
 
+## Buzzes and tail strokes
+
+[T-148 plan](buzz-strokes-plan.md) · [result](../theories/failed/buzz-strokes.md) ·
+[forecast](buzz_strokes.py) · [independent check](buzz_check.py) ·
+[clock audit](buzz_clock.py) · [seven tag offsets](#norwegian-tag-clocks)
+
+Run from the root with Python 3.14 (tested on 3.14.6). Only
+[Isojunno 2020](../SOURCES.md#s148m-norwegian-minute-records) is needed
+for the forecasts. The clock audit also uses the original
+[2018 ZIP](../SOURCES.md#s101b-buzz-tables). Both inputs are hash checked.
+On Windows use the environment's `Scripts/python.exe` and save the output
+as UTF-8 or ASCII. No R installation, manual pairing or source scripts.
+
+```sh
+D="$HOME/whales2human-inputs/strokes"
+mkdir -p "$D"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 pandas==3.1.2 pyreadr==0.5.9 rdata==1.1.0
+M="$D/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$M"
+curl -fsSL --retry 2 https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1 -o "$D/feed1.zip"
+"$P" -I experiments/buzz_clock.py "$M" "$D/feed1.zip"
+"$P" -I experiments/buzz_strokes.py "$M" --details > "$D/dev.txt"
+"$P" -I experiments/buzz_strokes.py "$M" --transfer --details > "$D/test.txt"
+"$P" -I experiments/buzz_check.py "$M" "$D/dev.txt" "$D/test.txt"
+```
+
+Compare the clock output with the [table below](#norwegian-tag-clocks). The two logs give
+608 fitted and 574 test minutes. Test mean squared errors for shared
+history and the buzz update are 3.2103094 → 3.2602281 and
+2.9951561 → 3.0270855. Pooled rotation tail .3015. Each `trial`
+line gives B tag and row, A tag and row, seconds from A minute end
+to forecast, buzz flag, observed strokes, B-only prediction, shared
+prediction, cue minus expected cue, updated prediction and squared
+error saved. Negative values in the last column identify every loss.
+Rows count from one in mtab file order, ignoring R row names.
+
+The independent checker expects both logs unchanged and matches each
+pair to within 1e−8. Its reader can warn about missing POSIXct/POSIXt
+constructors. The check deliberately uses the underlying epoch seconds.
+It also prints the raw stroke totals by wearer and cue.
+
+### Norwegian tag clocks
+
+For each tag, subtract elapsed seconds (`mtab.sfromtot`) from
+[`mtab.Start_UTC`](../SOURCES.md#s148m-norwegian-minute-records) to obtain
+the recording origin. Add [`btab.sfromtot`](../SOURCES.md#s101b-buzz-tables)
+to that origin to place a buzz start on the minute table's clock.
+Leave existing `Start_UTC` values unchanged.
+
+The offset is recording origin minus published attachment
+([2005 Table 1](../SOURCES.md#s95t-norway-deployment-clocks),
+[2017 Table 3.7](../SOURCES.md#s101t-paired-tag-times)). The last two
+columns give matched / covered buzz starts for each choice of origin.
+
+| Tag | Date | Attachment time | Recording origin | Offset (s) | Using recording | Using attachment |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| sw05_199a | 2005-07-18 | 13:05:47 | 11:05:47 | −7200 | 126/126 | 7/130 |
+| sw05_199b | 2005-07-18 | 14:43:15 | 12:43:15 | −7200 | 191/191 | 43/165 |
+| sw05_199c | 2005-07-18 | 16:57:12 | 14:57:12 | −7200 | 215/215 | 43/237 |
+| sw17_182a | 2017-07-01 | 17:00:35 | 16:55:53 | −282 | 141/141 | 21/141 |
+| sw17_182b | 2017-07-01 | 17:17:16 | 17:17:16 | 0 | 87/87 | 87/87 |
+| sw17_186a | 2017-07-05 | 17:03:51 | 17:03:51 | 0 | 182/182 | 182/182 |
+| sw17_186b | 2017-07-05 | 23:08:53 | 23:08:58 | +5 | 278/278 | 264/278 |
+
+[buzz_clock.py](buzz_clock.py) counts starts in each half-open minute
+`[start, start + 60 s)` with a recorded `nBUZZ`. Coverage can change with
+the origin. Sum the smaller of the two counts in each covered minute
+to get the numerator. Both archives describe the same observations.
+**Agreement is at minute resolution.** The offsets come from the time
+fields. Counts alone cannot establish exact UTC or sub-minute synchrony.
+See [how this affects forecast order](../theories/failed/buzz-strokes.md#why-the-clock-matters).
+
 ## Close lead
 
 [Plan](close-lead-plan.md) · [analysis](close_lead.py) · [result](../theories/current/close-lead.md).
@@ -811,6 +811,12 @@ files for 14_114b, 14_119b, 15_061b, 15_078a, 15_085a, 15_090a and
 and [S58B](../SOURCES.md#s58b-spectral-labels) tables as follows.
 All inputs are SHA-256 checked. Tested on Python 3.14.8.
 
+## Sustained order
+
+[T02 · lead runs](lead-runs/README.md) tests the next two pairs after
+a switch, revisits the earlier entry forecast and audits source assignments
+on two receivers and in audio. [Verdict and limitations](../theories/failed/sustained-lead.md).
+
 ## Paired opening test
 
 [Plan](paired-opening-plan.md) · [analysis](paired_opening.py) · [results](../theories/current/paired-opening.md).
@@ -856,6 +862,66 @@ roles (1 wearer, 0 pooled others, −1 unknown), lag, A and B gaps
 in seconds, baseline and updated quick probabilities, and Brier
 saving. Audio rows give recording, row pair, minimum within-series
 and maximum between-series correlations. Remote sheets have no header.
+
+## Buzz peaks and pitch
+
+[T-119](../theories/failed/buzz-peaks.md) · [Plan and correction](buzz-peaks-plan.md)
+· [Clock check](buzz_clock_check.py) · [Forecast](buzz_peaks.py).
+Use [S101B](../SOURCES.md#s101b-buzz-tables) Data Sheet 1 for the model.
+Only the clock check needs [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+and the packages beyond NumPy. Both scripts check input hashes.
+Tested on macOS with Python 3.14.7. Run from the repository root.
+
+```sh
+D="$(mktemp -d)"
+curl -fsSL --retry 2 'https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1' -o "$D/buzz.zip"
+curl -fsSL --retry 2 'https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd' -o "$D/Manuscript_mtab_etab.Rd"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 rdata==1.1.0 pandas==3.1.2 xarray==2026.12.0
+"$P" -I experiments/buzz_clock_check.py "$D/buzz.zip" "$D/Manuscript_mtab_etab.Rd"
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --details
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --test --details
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --compare-clocks --details
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --test --details --attachment
+```
+
+The clock check recovers one origin per tag by subtracting elapsed
+seconds from UTC in every minute row. Compare its `offset_s` with
+`CORRECTION` in the scorer. Expect −7200, −7200, −7200, −282, 0, 0, +5
+in printed tag order. Each of the last two columns sums the smaller
+of the two counts of starts per minute, divided by the number of
+covered buzz starts for that clock. Count only bins with known
+`nBUZZ`, including their left edge and excluding their right edge.
+For 186b expect 278/278 with the correction and 264/278 without it.
+
+The first forecast command uses only 2005 (294 cases, peak slope
+−.00179401). The second includes the two previously scored 2017
+dates. Expect 202 test cases, context .01638285, peaks .01635811,
+101 closer and 101 worse, rotation tail .316. The hindsight bounds
+are 2.273664% and 0.000469%. The post hoc adjacency check has
+37 cases, 23 closer and rotation tail .400.
+
+Each `case` line gives clock shift in seconds (0 for primary), table
+IDs for B, previous B and A, seconds since A ended, observed square
+root of pitch variance, four forecasts and the last two squared errors.
+`skip` gives the first failed check for a B row. Hours past 23 continue
+from deployment midnight. For `case 0 sw17_182b_84` expect previous B
+`sw17_182b_83`, A `sw17_182a_78`, 89.5 s and .07189672 vs .07190250.
+
+`--compare-clocks` runs both selections. Each `donor` row gives the
+shift, B, status, old and new A, and both ages on corrected clocks.
+At shift zero expect 150 unchanged, 39 changed, 20 lost and 13 added
+on test dates. The last command reproduces the [superseded run](https://github.com/ildarshidullin-png/whales2human/blob/8887e3012578096a57d7defc939191bed4618267/theories/failed/buzz-peaks.md)
+(209 test cases, .01693465 vs .01694876, rotation tail .954).
+Omit `--details` for summaries.
+
+A separate Codex reconstruction used integer microseconds, SQL joins
+and augmented least squares. All 496 corrected primary triples matched.
+Outcomes and four forecasts agreed within 10⁻¹² at printed precision.
+The attachment replay matched the original detailed output byte for
+byte. These checks use the same recordings. The commands above run
+the published analysis.
 
 ## Contributions
 
