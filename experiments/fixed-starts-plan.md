@@ -42,3 +42,16 @@ DATA --rows. Verify the expectation by an independent calculation.
 Before scoring, the positive-duration assertion stopped on five S01
 single-click rows in the selected views. As in #138 omit rows without
 an interval and sum only through nClicks. No pairs scored before this fix.
+
+## Preserve serial order after seeing the first comparison
+
+The pooled counts at eefe4ff were 107 vs 134.5814 and 672 vs 922.9556.
+A permutation may split long runs of the same role. As a diagnostic,
+cycle the complete chronological label sequence within each recording,
+including offset zero. Keep only offsets reproducing the exact equality
+pattern inside every overlap group. This preserves circular role order
+and all start times but can change the durations between a role's calls.
+Use the uniform mean over admissible offsets in each recording.
+Report how many pairs can still vary, how many recordings have only
+identity, and date signs. Treat under half variable pairs as weak
+coverage. Keep the original decision even if this check disagrees.
