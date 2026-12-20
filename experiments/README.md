@@ -375,6 +375,33 @@ in seconds, baseline and updated quick probabilities, and Brier
 saving. Audio rows give recording, row pair, minimum within-series
 and maximum between-series correlations. Remote sheets have no header.
 
+## Peak position
+
+[T-150](../theories/current/peak-position.md) uses the [S101B supplement](../SOURCES.md#s101b-buzz-tables)
+and [S101T deployment clocks](../SOURCES.md#s101t-paired-tag-times).
+Run from the checkout with Python 3.11 or newer. No third-party packages.
+Keep the original ZIP outside the repository. The script verifies its
+SHA-256 and reads only the two CSVs.
+
+```sh
+D="$HOME/whales2human-inputs/S101B"
+mkdir -p "$D"
+curl -fLsS --retry 2 'https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1' -o "$D/feed1.zip"
+python3 -I experiments/peak_position.py "$D/feed1.zip" --details
+```
+
+Expect 41/60 and 17/52 scored forecasts. Mean absolute errors in percentage
+points of a buzz are 18.1938 → 17.2655 vs 17.0129 rotated on pair 182
+and 10.4389 → 9.7688 vs 8.9609 rotated on 186. Equal-pair gain 0.7992.
+The script also reports ties, clock shifts, depth restrictions and omissions.
+
+Each detail line gives the window number in the [plan](peak-position-plan.md),
+two prior B row IDs, A and target IDs, seconds since A ended and both
+forecasts as percentages. Then come the observed percentage and five
+errors or an exclusion reason. No hand edits. To audit the embedded clocks,
+read the compact time 17:0035 in Table 3.7 as 17:00:35 UTC and check
+Table 3.8 for tagging and run boundaries. Both nights are already studied.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).

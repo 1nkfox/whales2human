@@ -26,6 +26,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) | [T02](theories/current/paired-opening.md) | Use [S01](#s01-dominica-dialogues) development and [S04](#s04-may-recordings) launch sheets from W03 plus [S19A](#s19a-retagged-deployment) from [#19](https://github.com/DenisSergeevitch/whales2human/pull/19). Predict second clicks. Check anonymous starts in [S05](#s05-birth-encounter) from W01 and [S62R](#s62r-remote-codas), with a waveform check on S62R. |
 | 2026-12-20 | @vezmenov · [#70](https://github.com/DenisSergeevitch/whales2human/pull/70) | [T02](theories/current/bottom-pressure.md) | Reuse [S09](#s09-whalesonic) from F01. Match pulses from ten bottom recordings by two delays. Forecast irregular gaps and check competing waveforms, timing and buoy controls. |
 | 2026-12-20 | @vezmenov · [#82](https://github.com/DenisSergeevitch/whales2human/pull/82) | [T-82](theories/failed/later-repertoire.md) | Reuse [S01](#s01-dominica-dialogues) from W04 with [S82R](#s82r-recording-identifiers) to identify companions and forecast the next observed date, keys 1–4930. |
+| 2026-12-20 | @SeiOkami · [#150](https://github.com/DenisSergeevitch/whales2human/pull/150) | [T-150](theories/current/peak-position.md) | Join [S101B](#s101b-buzz-tables) half-second rates to audited buzzes, align overnight pairs with [S101T](#s101t-paired-tag-times) and score peak position. Reuse the 2017 deployments from [#101](https://github.com/DenisSergeevitch/whales2human/pull/101). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -136,6 +137,19 @@ Whitehead and Luke Rendell**, [Individual, unit and vocal clan level identity cu
 (2016). Used for attribution context only. Sharma et al. and
 Diamant et al. provide the two linked releases. The cross-day
 comparison is our reanalysis.
+
+## S101B Buzz tables
+
+Saana Isojunno and Patrick J. O. Miller (2018). [Movement and Biosonar Behavior During Prey Encounters Indicate That Male Sperm Whales Switch Foraging Strategy With Depth](https://doi.org/10.3389/fevo.2018.00200). The field teams, including the 3S crews, collected the tag data. The authors audited buzzes, detected clicks and applied quality filters. The article is CC BY. We do not assume separate permission to redistribute the supplement.
+
+Reuse the [source identified in PR #101](https://github.com/vezmenov/whales2human/blob/2a20b9c04018282f70b8bf46319f43f9e498d601/SOURCES.md#s101b-buzz-tables). [T-150](theories/current/peak-position.md) joins the following two members of [Data Sheet 1](https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1), ZIP SHA-256 `2b11e1a81e552916a49a3a494ad588dddaa992a8d728b25bd2f1cdc9897b7be5`. [Supplementary Table 2](https://public-pages-files-2025.frontiersin.org/articles/417124/file/Table_2.DOCX/417124_supplementary-materials_tables_2_docx/1), SHA-256 `2e9516dfbd40c5e72aff419fd97e84b04e7912011ead343e02e344986551b0c1`, defines the measurements.
+
+- `IsojunnoMiller_2018_btab.csv` · audited boundaries, tag IDs, quality and prior mean depths. SHA-256 `23bf8dd42abd08d3535e000504d25b77a7b0f4cd8f226d878baa098356c44c57`.
+- `IsojunnoMiller_2018_ltab.csv` · time, duration, quality and click rate by bin, added here to locate the first fastest qualifying half-second and check tied maxima. SHA-256 `623afc548c5e3ae0bfad6b2129717fbb5e7b89437df3d12d94f52f9d0352572d`.
+
+## S101T Paired tag times
+
+Frans-Peter Lam and colleagues, TNO and the 3S field teams (2018). [The 3S-2017 Cruise report, TNO 2018 R10958, full credits and Tables 3.7–8](https://publications.tno.nl/publication/34627071/pohdo8/TNO-2018-R10958.pdf). SHA-256 `1a3e36322a4ab6c0104925e7a4bc829a7347bf060e8b95fb05a7310462c50889`. TNO copyright, all rights reserved. Reuse the [2017 report from PR #101](https://github.com/vezmenov/whales2human/blob/2a20b9c04018282f70b8bf46319f43f9e498d601/SOURCES.md#s101t-paired-tag-times). For T-150 we checked attachment times and experimental windows for sw17_182a/b and sw17_186a/b. The [plan](experiments/peak-position-plan.md) lists the exact UTC windows. We include no source files or coordinates.
 
 ## Adding credit
 
