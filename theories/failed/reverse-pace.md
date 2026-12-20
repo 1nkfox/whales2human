@@ -115,7 +115,9 @@ Of the 2,453 development rows, 860 are role 1 (cue or context) and 1,593
 are recipient codas. Those 1,593 = 562 retained + 133 first in its
 recording + 43 previous period outside 0.5–30 s + 113 no later annotated
 coda + 1 next start before τ + 36 next period over 30 s + 693 no wearer cue
-in the last 10 s + 9 wearer period out of range + 2 blocked as duplicates +
+in the last 10 s (671 with no wearer coda ending in the last 10 s, and
+22 with one that recent but no second wearer coda finished by τ) + 9 wearer
+period out of range + 2 blocked as duplicates +
 1 previous coda still running at τ (`prev_open`, post hoc, see
 [below](#previous-coda-still-running-at-τ)).
 
