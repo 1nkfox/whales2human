@@ -87,7 +87,10 @@ def recalc(sensor, times, t, span, prior):
     hold, actual = reading(t)[0], reading(t+6)[0]
     baseline = max(0, hold + median(changes))
     trend = max(0, 2*hold - reading(t-6)[0])
-    offset = lambda s: median([-.5, 2.5*(prior-s), .5])
+
+    def offset(s):
+        return median([-.5, 2.5*(prior-s), .5])
+
     cue = max(0, baseline + offset(span))
     return (1000*span, 1000*prior, hold, baseline, cue, trend,
             max(0, baseline + offset(.4)), actual, abs(actual-baseline) - abs(actual-cue))
@@ -95,6 +98,7 @@ def recalc(sensor, times, t, span, prior):
 
 def links(calls, tag, used):
     # Retrospective assignment audit only. A suffix can never pick a forecast.
+    support = set()
     others = {r["REC"][2:6] for r in calls.values()
               if r["REC"][2:5] == tag[:3]} - {tag}
     for other in sorted(others):
@@ -102,40 +106,55 @@ def links(calls, tag, used):
             return [(i, D(r["TsTo"]), gaps(r, 4)) for i, r in calls.items()
                     if r["REC"][2:6] == key and int(r["nClicks"]) >= 5]
 
-        matches = [(round(u-t), i, j) for i, t, a in get(tag) for j, u, b in get(other)
+        left, right = get(tag), get(other)
+        matches = [(round(u-t), i, j) for i, t, a in left for j, u, b in right
                    if max(abs(x-y) for x, y in zip(a, b)) <= D(".001")]
         modes = Counter(x for x, i, j in matches).most_common(2)
         if not modes or modes[0][1] < 5 or len(modes) == 2 and modes[0][1] == modes[1][1]:
             print(tag, other, "no anchor", modes)
             continue
-        same = [(i, j) for x, i, j in matches if x == modes[0][0] and i in used]
+        center = modes[0][0]
+        decoys = sum(0 < abs(x-center) <= 10 for x, _, _ in matches)
+        same = [(i, j) for x, i, j in matches if x == center and i in used]
+        if len(same) != len({i for i, _ in same}) or len(same) != len({j for _, j in same}):
+            raise ValueError("nonunique links")
+        opposite = [(i, j) for i, j in same if calls[j]["Whale"] == "1"]
+        support.update(i for i, _ in opposite)
         print(tag, other, "mode and count", modes[0], "links", len(same),
-              "opposite wearer", [(i, j) for i, j in same if calls[j]["Whale"] == "1"])
+              "decoy links", decoys, "opposite wearer", opposite)
+    return support
 
 
-def main(root, result):
+def main(root, dev, calf):
     calls = read(root, "dialogues.csv")
     labels = read(root, "labels.csv")
-    printed = [line.split() for line in result.read_text(encoding="utf-8-sig").splitlines()
+    printed = [line.split() for result in (dev, calf)
+               for line in result.read_text(encoding="utf-8-sig").splitlines()
                if line.startswith("case ") and not line.startswith("case tag ")]
-    tags = ["133b", "133b-strict"] if any(r[1] == "133b" for r in printed) else list(ENDS)[:-1]
-    expected = {}
-    for name in tags:
+    expected, days = {}, []
+    for name in [*ENDS, "133b-strict"]:
         tag = name[:4]
         rows = {i: v for i, v in calls.items() if v["REC"][2:6] == tag}
         times = [[D(v["TsTo"]) for v in rows.values() if (v["Whale"] == "1") == own]
                  for own in (True, False)]
         path, = (root / "S06").glob(f"sw??_{tag}prh*.mat")
         sensor = loadmat(path, variable_names=["p", "pitch", "fs"], squeeze_me=True)
-        used, gains = set(), []
+        used, errors = set(), {}
         for i, j, t in pairs(rows, labels, tag, name != tag):
             used.update((i, j))
             values = recalc(sensor, times, t, float(sum(gaps(rows[i], 2))), float(sum(gaps(rows[j], 2))))
             expected[name, i] = (j, t // 300, *values)
-            gains.append(values[-1])
-        print(name, len(gains), f"verified saving {fmean(gains):+.6f}", len(used), "distinct marks")
+            span, prior, _, h, cue, trend, _, y, _ = values
+            moved = max(0, trend + median([-.5, (prior-span)/400, .5]))
+            errors[i, j] = [abs(y-p) for p in (h, cue, trend, moved)]
+        losses = list(map(fmean, zip(*errors.values())))
+        print(name, len(errors), f"saving {losses[0]-losses[1]:+.6f}", len(used), "distinct marks")
+        if name not in ("078a", "133b-strict"):
+            days.append(losses + (losses[1::2] if name in ("078c", "133b") else losses[::2]))
         if tag in ("078c", "133b") and name == tag:
-            links(calls, tag, used)
+            support = links(calls, tag, used)
+            linked = [v for (i, j), v in errors.items() if i in support and j in support]
+            print(tag, "linked both", len(linked), *(f"{fmean(v):.6f}" for v in zip(*linked)))
     for r in printed:
         values = expected.pop((r[1], int(r[2])))
         if not all(isclose(float(x), float(y), rel_tol=0, abs_tol=1e-8)
@@ -144,6 +163,8 @@ def main(root, result):
     if expected:
         raise ValueError(f"Missing {len(expected)} cases")
     print("Checked cases:", len(printed))
+    print("Seven dates H H+cue trend trend+cue H+young trend+young",
+          *(f"{fmean(v):.6f}" for v in zip(*days)))
 
 
 if __name__ == "__main__":
