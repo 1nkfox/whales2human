@@ -1,0 +1,15 @@
+{
+  "pr": 144,
+  "owner": "@ormeilu",
+  "date": "2026-12-20",
+  "track": "T-144",
+  "report": "tools/evidence-cards.md",
+  "question": "Can a routine PR carry its own three records?",
+  "comparison": "One checked JSON file renders three views. Existing ledgers remain available.",
+  "forecast": "not applicable",
+  "support": "not applicable",
+  "replication": "not applicable",
+  "sources": [],
+  "use": "No new data or external material.",
+  "next": "Pilot with a routine contribution and check the rendered views before merging."
+}

@@ -39,6 +39,8 @@ Keep source datasets, notebooks, models and large intermediate files outside the
 
 ## What must change in every merged PR
 
+For a routine contribution that changes no discovery, source credit, correction or existing track assignment, a single [contribution card](tools/evidence-cards.md) may supply all three entries. Render and review all three views with `python3 -I tools/cards.py`. Preserve the existing historical rows. For other submissions edit the three ledgers directly as below.
+
 The PR author prepares these edits on the branch after obtaining a PR number. The maintainer verifies them against the latest `main` before merging. **No merge is complete until all three records are current in the same PR.**
 
 | File | Required change |

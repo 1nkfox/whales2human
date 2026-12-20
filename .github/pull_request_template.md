@@ -21,6 +21,8 @@ For an idea, link the plan and list missing evidence. For an attribution or docu
 
 ## Before requesting review
 
+For eligible routine work, a [contribution card](../tools/evidence-cards.md) can supply the first three records. Include the card path and verify all three views.
+
 - [ ] I linked this PR and its owner in LOG.md and updated the open track.
 - [ ] I updated the README discovery list or explicitly recorded no change, with this PR link.
 - [ ] I updated the SOURCES.md use log and checked researcher credit, even for reused inputs.
