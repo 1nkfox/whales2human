@@ -7,7 +7,7 @@ import math
 import random
 import zipfile
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import numpy as np
@@ -193,7 +193,7 @@ def rotate(cases, pool, cue):
     rng = random.Random(42)
     groups = defaultdict(list)
     for a in pool:
-        groups[a.tag, int(a.depth >= 300) + int(a.depth >= 800)].append(a.key)
+        groups[band(a)].append(a.key)
     null = []
     for _ in range(999):
         draws = {}
@@ -203,6 +203,36 @@ def rotate(cases, pool, cue):
         null.append(gain(cases, draws))
     print("rotation", "mean", round(float(np.mean(null)), 7), "tail",
           (1+sum(v >= gain(cases, cue)-1e-12 for v in null))/1000)
+
+
+def band(a):
+    return a.tag, int(a.depth >= 300) + int(a.depth >= 800)
+
+
+def challenge(day, cases, pool, cue, rows, base):
+    if not cases:
+        return
+    print(day, "post hoc")
+    rotate(cases, pool, cue)
+    means = defaultdict(list)
+    for a in pool:
+        means[band(a)].append(cue[a.key])
+    placebo = {a.key: np.mean(means[band(a)]) for a in pool}
+    centered = {k: cue[k]-v for k, v in placebo.items()}
+    key, n = Counter(r.a.key for r in cases).most_common(1)[0]
+    print("most reused", key, n, "gain without",
+          f"{gain([r for r in cases if r.a.key != key], cue):+.7f}")
+    adjusted = []
+    for r in cases:
+        seq = rows[r.b.tag]
+        past = [b.y-base(b.baseline(p)) for p, b in zip(seq, seq[1:])
+                if b.end < r.b.start and b.valid and recent(b, p)]
+        adjusted.append(replace(r, c=r.c+(np.mean(past[-5:]) if past else 0)))
+    for label, group in [("original", cases), ("recent", adjusted)]:
+        mse = weights(group) @ [(r.b.y-r.c)**2 for r in group]
+        print(label, "MSE C / raw / placebo / centered",
+              *(f"{v:.7f}" for v in [mse, *(mse-gain(group, variant)
+                                             for variant in (cue, placebo, centered))]))
 
 
 def run(rows, days, details):
@@ -235,6 +265,7 @@ def run(rows, days, details):
             for group in sorted({key(r) for r in cases}):
                 keep = [r for r in cases if key(r) != group]
                 print("omit", label, group, len(keep), f"{gain(keep, cue):+.7f}")
+        challenge(day, cases, [a for a in pool if a.tag.startswith(day)], cue, rows, models[0])
     describe("combined", all_cases, cue)
     rotate(all_cases, pool, cue)
     print("opposite", end=" ")
