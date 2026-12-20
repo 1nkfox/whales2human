@@ -31,8 +31,9 @@ def records(root, transfer):
     files[EXTRA] = "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"
     data = defaultdict(list)
     for name in sorted(files):
-        if not (name == EXTRA or name.startswith("S04/") if transfer
-                else name.endswith("sperm-whale-dialogues.csv")):
+        if transfer and not (name == EXTRA or name.startswith("S04/")):
+            continue
+        if not transfer and not name.endswith("sperm-whale-dialogues.csv"):
             continue
         file = root / name
         if hashlib.sha256(file.read_bytes()).hexdigest() != files[name]:
@@ -76,6 +77,7 @@ class Trial:
     target: int
     delay: float
     near: bool
+    close: bool
 
 
 def trials(root, transfer):
@@ -112,7 +114,8 @@ def trials(root, transfer):
                 period = t-onsets[i-1]
                 end = onsets[i+1]
                 near = any(0 <= end-x <= 100_000_000 for x in a)
-                events.append(Trial(day, rec, j, b[i+1][1], (end-t)/S, near))
+                close = any(abs(end-x) <= STEP for x in a)
+                events.append(Trial(day, rec, j, b[i+1][1], (end-t)/S, near, close))
                 count["eligible"] += 1
                 for m in range(2, 23):
                     now = t+m*STEP
@@ -185,11 +188,29 @@ def loss(ticks, logits):
     return np.column_stack([np.bincount(ids, weights=v) for v in bits.T])
 
 
-def evaluate(sample, details, trained=None):
+def phase_clock(ticks, shifts):
+    """Repeat the previous B interval's A pattern, without using fresh A onsets."""
+    phase = np.zeros((len(ticks), 6))
+    for part, a, _, _ in shifts:
+        for i in range(part.start, part.stop):
+            t, now, period = ticks[i, 2:5]
+            period = round(period*S)
+            old = a[(a >= t-period) & (a < t)]
+            if old.size:
+                age = ((now-old) % period).min()
+                k = np.searchsorted(AGE, age, side="right")
+                if k < 6:
+                    phase[i, k] = 1
+    return phase
+
+
+def evaluate(sample, details, trained=None, diagnostic=False):
     events, ticks, shifts = sample
     days = np.array([e.day for e in events])
     groups = [days == d for d in np.unique(days)]
     x = design(ticks, shifts)
+    if diagnostic:
+        x = np.column_stack((x[:, :-6], phase_clock(ticks, shifts), x[:, -6:]))
     if trained is None:
         logits = np.zeros((len(x), 2))
         for g in groups:
@@ -200,7 +221,7 @@ def evaluate(sample, details, trained=None):
         logits = x @ trained[1:]+trained[0]
     scores = loss(ticks, logits)
     brier = (expit(logits)-ticks[:, -1:])**2
-    if details:
+    if details and not diagnostic:
         for e, (b, u) in zip(events, scores):
             print("trial", e.day, e.rec, e.anchor, e.target, f"{e.delay:.7f}", int(e.near),
                   f"{b:.7f} {u:.7f} {b-u:+.7f}")
@@ -218,6 +239,17 @@ def evaluate(sample, details, trained=None):
     print("lead >100ms", (~near).sum(), np.mean([gains[g & ~near].mean() for g in groups]))
     if trained is None:
         return models(x, ticks[:, -1])
+    if diagnostic:
+        return
+    close = np.array([e.close for e in events])
+    print("exclude ±250ms", (~close).sum(), np.mean([gains[g & ~close].mean() for g in groups]))
+    recs = np.array([e.rec for e in events])
+    for rec in np.unique(recs):
+        print("record", rec, (recs == rec).sum(), round(float(gains[recs == rec].mean()), 6))
+    for g in groups:
+        active = g[ticks[:, 0].astype(int)] & (x[:, -6] == 1)
+        print("fresh", days[g][0], int(ticks[active, -1].sum()), "of", active.sum(),
+              "expected", expit(logits[active]).sum(0))
     rng = np.random.default_rng(19)
     null = []
     for _ in range(999):
@@ -233,7 +265,12 @@ if __name__ == "__main__":
     parser.add_argument("--details", action="store_true")
     parser.add_argument("--development-only", action="store_true")
     args = parser.parse_args()
-    w = evaluate(trials(args.root, False), args.details)
+    dev = trials(args.root, False)
+    w = evaluate(dev, args.details)
     print("age log odds coefficients", w[-6:, 1])
     if not args.development_only:
-        evaluate(trials(args.root, True), args.details, w)
+        transfer = trials(args.root, True)
+        evaluate(transfer, args.details, w)
+        print("post hoc phase clock")
+        phase_w = evaluate(dev, False, diagnostic=True)
+        evaluate(transfer, False, phase_w, diagnostic=True)
