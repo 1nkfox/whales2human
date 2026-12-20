@@ -1,0 +1,293 @@
+"""Replay the T02 split-opening forecast from the pinned S01 dialogues."""
+import argparse
+import csv
+import hashlib
+import math
+import random
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+from itertools import combinations, product
+from pathlib import Path
+
+import numpy as np
+
+
+HASH = "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2"
+TAGS = {
+    "2014-04-16": ("sw106a", "sw106b"),
+    "2014-04-24": ("sw114b", "sw114a"),
+    "2014-04-29": ("sw119a", "sw119b"),
+    "2015-03-02": ("sw061b",),
+    "2015-03-19": ("sw078a", "sw078b", "sw078c"),
+    "2015-03-26": ("sw085a",),
+    "2015-03-31": ("sw090b", "sw090a"),
+}
+DATES = {tag: day for day, tags in TAGS.items() for tag in tags}
+
+
+@dataclass(frozen=True)
+class Call:
+    row: int
+    rec: str
+    role: str
+    start: float
+    gaps: tuple
+
+    @property
+    def tag(self):
+        return self.rec[:6]
+
+    @property
+    def day(self):
+        return DATES[self.tag]
+
+    @property
+    def valid(self):
+        return len(self.gaps) >= 4 and all(math.isfinite(g) and g > 0 for g in self.gaps[:4])
+
+    @property
+    def span(self):
+        return sum(self.gaps[:4])
+
+    @property
+    def fifth(self):
+        return self.start + self.span
+
+    @property
+    def end(self):
+        return self.start + sum(self.gaps)
+
+    @property
+    def regular(self):
+        return self.valid and .36 <= self.span <= .60 and max(self.gaps[:4]) <= 1.5 * min(self.gaps[:4])
+
+    @property
+    def split(self):
+        if not self.valid:
+            return False
+        a, b, c, d = self.gaps[:4]
+        return (.20 <= a <= .32 and .20 <= b <= .32 and .10 <= c <= .20
+                and .10 <= d <= .20 and a + b >= 1.4 * (c + d))
+
+
+def grouped(items, key):
+    result = defaultdict(list)
+    for item in items:
+        result[key(item)].append(item)
+    return result
+
+
+def read_calls(path):
+    if hashlib.sha256(path.read_bytes()).hexdigest() != HASH:
+        raise ValueError("S01 bytes do not match SOURCES.md")
+    with path.open(newline="", encoding="utf-8-sig") as stream:
+        return [Call(number, r["REC"], r["Whale"], float(r["TsTo"]),
+                     tuple(float(r[f"ICI{i}"]) for i in range(1, int(r["nClicks"]))))
+                for number, r in enumerate(csv.DictReader(stream), 2) if r["REC"][:6] in DATES]
+
+
+def same_gaps(a, b):
+    return len(a.gaps) == len(b.gaps) and all(abs(x - y) <= .002 for x, y in zip(a.gaps, b.gaps))
+
+
+def ambiguity(calls):
+    flagged = set()
+    for group in grouped(calls, lambda c: c.tag).values():
+        ordered = sorted(group, key=lambda c: (c.start, c.row))
+        for i, a in enumerate(ordered):
+            for b in ordered[i+1:]:
+                delta = b.start - a.start
+                if delta > 1:
+                    break
+                if (a.rec == b.rec and delta <= .002) or (a.role != b.role and same_gaps(a, b)):
+                    flagged.update((a.row, b.row))
+    focal = [c for c in calls if c.role == "1" and c.valid]
+    for group in grouped(focal, lambda c: (c.day, len(c.gaps))).values():
+        for a, b in combinations(group, 2):
+            if a.tag != b.tag and same_gaps(a, b):
+                flagged.update((a.row, b.row))
+    return flagged
+
+
+@dataclass(frozen=True)
+class Case:
+    prior: Call
+    cue: Call
+    target: Call
+    features: tuple
+
+
+def history(calls, prior, cue):
+    recent = [c for c in calls if cue.start - 16 <= c.start < cue.start]
+    counts, fractions = [], []
+    for focal in (True, False):
+        group = [c for c in recent if (c.role == "1") == focal]
+        openings = [c for c in group if c.valid and c.fifth <= cue.start]
+        counts.append(len(group))
+        fractions.append(sum(c.split for c in openings) / len(openings) if openings else 0)
+    return (prior.span, cue.start - prior.start, *counts, *fractions, cue.span)
+
+
+def select(calls, flagged, chosen, margin=.25):
+    cases, exclusions = [], defaultdict(Counter)
+    for rec, group in sorted(grouped(calls, lambda c: c.rec).items()):
+        tag = rec[:6]
+        if tag not in chosen:
+            continue
+        group.sort(key=lambda c: (c.start, c.row))
+        stats = exclusions[tag]
+        wearer = [c for c in group if c.role == "1"]
+        stats["annotated wearer starts"] += len(wearer)
+        stats["non-focal calls"] += len(group) - len(wearer)
+        stats["flagged calls"] += sum(c.row in flagged for c in group)
+        for i, prior in enumerate(wearer):
+            if i + 1 == len(wearer):
+                stats["last wearer start (no within-file follow-up)"] += 1
+                continue
+            target = wearer[i+1]
+            if not prior.regular or not all(math.isfinite(g) and g > 0 for g in prior.gaps):
+                stats["prior not regular/invalid"] += 1
+                continue
+            cue = next((c for c in group if c.role != "1" and c.valid
+                        and prior.end < c.start < target.start and c.start <= prior.start + 16), None)
+            if cue is None:
+                stats["no qualifying annotated cue"] += 1
+                continue
+            if flagged.intersection((prior.row, cue.row, target.row)):
+                stats["ambiguous prior/cue/target"] += 1
+                continue
+            lag = target.start - cue.fifth
+            if lag <= margin:
+                stats["return already underway or too soon"] += 1
+                continue
+            if lag > 8:
+                stats["return outside horizon"] += 1
+                continue
+            if not target.valid:
+                stats["target fewer than five positive clicks"] += 1
+                continue
+            cases.append(Case(prior, cue, target, history(group, prior, cue)))
+            stats["scored"] += 1
+    return cases, exclusions
+
+
+def fit(train_x, train_y, test_x):
+    center = train_x.mean(axis=0)
+    scale = train_x.std(axis=0)
+    scale[scale == 0] = 1
+    train = np.column_stack((np.ones(len(train_x)), (train_x - center) / scale))
+    test = np.column_stack((np.ones(len(test_x)), (test_x - center) / scale))
+    penalty = np.eye(train.shape[1])
+    penalty[0, 0] = 0
+    coef = np.linalg.solve(train.T @ train + penalty, train.T @ train_y)
+    return np.clip(test @ coef, 0, 1), coef[-1]
+
+
+def forecasts(cases, cue_values=None):
+    x = np.array([c.features for c in cases])
+    y = np.array([c.target.split for c in cases], dtype=float)
+    days = np.array([c.cue.day for c in cases])
+    if cue_values is None:
+        cue_values = np.array([c.cue.split for c in cases], dtype=float)
+    extra = np.column_stack((x, cue_values))
+    baseline, augmented = np.empty(len(cases)), np.empty(len(cases))
+    slopes = {}
+    for day in sorted(set(days)):
+        test = days == day
+        baseline[test], _ = fit(x[~test], y[~test], x[test])
+        augmented[test], slopes[day] = fit(extra[~test], y[~test], extra[test])
+    return baseline, augmented, slopes
+
+
+def losses(cases, baseline, augmented):
+    outcome = np.array([c.target.split for c in cases], dtype=float)
+    dates = grouped(range(len(cases)), lambda i: cases[i].cue.day)
+    return {d: (np.mean((baseline[ix] - outcome[ix])**2), np.mean((augmented[ix] - outcome[ix])**2))
+            for d, ix in sorted(dates.items())}
+
+
+def gain(scores):
+    return np.mean([a - b for a, b in scores.values()])
+
+
+def summarize(label, cases, details=False):
+    print(f"\n{label}: {len(cases)} scored returns on {len({c.cue.day for c in cases})} dates")
+    for day, group in sorted(grouped(cases, lambda c: c.cue.day).items()):
+        values = []
+        for split in (True, False):
+            exposure = [c for c in group if c.cue.split == split]
+            values.append(f"{sum(c.target.split for c in exposure)}/{len(exposure)}")
+        print(f"  {day} split / other: {' vs '.join(values)} ({len({c.cue.rec for c in group})} REC)")
+    for split in (True, False):
+        exposure = [c for c in cases if c.cue.split == split]
+        print(f"  {'Split' if split else 'Other'} overall: {sum(c.target.split for c in exposure)}/{len(exposure)}")
+    if len({c.cue.day for c in cases}) < 2:
+        print("  Insufficient dates to fit a held-date model.")
+        return
+    baseline, augmented, slopes = forecasts(cases)
+    scores = losses(cases, baseline, augmented)
+    effects = [a - b for a, b in scores.values()]
+    actual = gain(scores)
+    flipped = [np.mean(np.array(effects) * signs) for signs in product((-1, 1), repeat=len(effects))]
+    print("  Date        baseline    +cue        gain        cue slope")
+    for day, (a, b) in scores.items():
+        print(f"  {day}  {a:.8f}  {b:.8f}  {a-b:+.8f}  {slopes[day]:+.8f}")
+    a, b = np.mean(list(scores.values()), axis=0)
+    print(f"  Equal-date Brier {a:.8f} vs {b:.8f}; gain {actual:+.8f}")
+    print(f"  Whole-date sign flip: {sum(v >= actual - 1e-12 for v in flipped)}/{len(flipped)}")
+    print("  Drop one date: " + ", ".join(f"{d} {gain({k: v for k, v in scores.items() if k != d}):+.8f}" for d in scores))
+    if details:
+        print("  Date REC prior cue target split_cue split_next lag_s baseline augmented")
+        for c, p, q in zip(cases, baseline, augmented):
+            print(f"  {c.cue.day} {c.cue.rec} {c.prior.row} {c.cue.row} {c.target.row} "
+                  f"{int(c.cue.split)} {int(c.target.split)} {c.target.start-c.cue.fifth:.6f} {p:.8f} {q:.8f}")
+
+
+def rotation(cases):
+    groups = grouped(cases, lambda c: (c.cue.rec, c.cue.role, math.floor(c.cue.span / .2)))
+    movable = [sorted(group, key=lambda c: (c.cue.start, c.cue.row)) for group in groups.values()
+               if len({c.cue.split for c in group}) == 2]
+    sample = [c for group in movable for c in group]
+    print(f"\nRotation sample: {len(sample)} returns, {len(movable)} mixed blocks, "
+          f"{len({c.cue.day for c in sample})} dates")
+    if len({c.cue.day for c in sample}) < 2:
+        print("  Rotation unavailable under frozen rule.")
+        return
+    real = np.array([c.cue.split for c in sample])
+    base, plus, _ = forecasts(sample, real)
+    observed = gain(losses(sample, base, plus))
+    rng = random.Random(13)
+    null = []
+    for _ in range(499):
+        rotated = np.concatenate([np.roll([c.cue.split for c in group], rng.randrange(len(group)))
+                                  for group in movable])
+        a, b, _ = forecasts(sample, rotated)
+        null.append(gain(losses(sample, a, b)))
+    print(f"  Actual gain {observed:+.8f}; rotated mean {np.mean(null):+.8f}; "
+          f"tail {(1+sum(v >= observed - 1e-12 for v in null))}/500")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("dialogues", type=Path)
+    parser.add_argument("--details", action="store_true")
+    args = parser.parse_args()
+    calls = read_calls(args.dialogues)
+    flags = ambiguity(calls)
+    primary = {tags[0] for tags in TAGS.values()}
+    cases, exclusions = select(calls, flags, primary)
+    print(f"{len(calls)} calls on seven development dates (all tags), {len(flags)} flagged")
+    for tag, stats in sorted(exclusions.items()):
+        print(tag, dict(stats))
+    summarize("Primary", cases, args.details)
+    rotation(cases)
+    stricter, _ = select(calls, flags, primary, margin=1)
+    summarize("One-second margin", stricter)
+    for tags in TAGS.values():
+        for alt in tags[1:]:
+            substitute, _ = select(calls, flags, (primary - {tags[0]}) | {alt})
+            summarize(f"Substitute {alt} for {tags[0]}", substitute)
+
+
+if __name__ == "__main__":
+    main()
