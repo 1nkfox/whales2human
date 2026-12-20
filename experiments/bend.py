@@ -38,6 +38,7 @@ class Call:
     role: int
     focal: bool
     clicks: list
+    rec: str
 
     @property
     def gaps(self):
@@ -65,7 +66,7 @@ def read_calls(path, tags, width):
                     break
                 gaps.append(gap)
             clicks = list(accumulate(gaps, initial=Decimal(r["TsTo"])))
-            calls.append(Call(i, tag, role, bool(focal), clicks))
+            calls.append(Call(i, tag, role, bool(focal), clicks, r["REC"]))
     return calls
 
 
@@ -203,7 +204,42 @@ def matrix(group, mode):
     return np.column_stack((x, [e.turn for e in group]))
 
 
-def report(groups, targets, details=False, diagnose=False):
+def transfer_controls(calls, group, test, predict, baseline, actual, details):
+    """Post hoc comparisons on the same transfer windows, without refitting."""
+    by_row = {c.row: c for c in calls}
+    marks = [by_row[e.row] for e in group]
+    rec = np.array([c.rec for c in marks])
+    duration = [sum(c.gaps) for c in marks]
+    x, y = test[:, :-1].copy(), test[:, -1]
+    base_err, real_err = abs(baseline - y), abs(actual - y)
+    x[:, -1] = 0  # log(1), with context and duration unchanged
+    print(f"Constant ratio MAE {np.mean(abs(predict(x) - y)):.6f}")
+    gain = base_err - real_err
+    for name in sorted(set(rec)):
+        if any(rec != name):
+            print("Omit", name, f"gain {gain[rec != name].mean():+.6f}")
+
+    segments = set()
+    matched = []
+    for i, t in enumerate(duration):
+        donors = [j for j, u in enumerate(duration) if j != i and rec[j] == rec[i]
+                  and max(t, u) <= Decimal("1.10") * min(t, u)]
+        if not donors:
+            continue
+        swapped = np.tile(x[i], (len(donors), 1))
+        swapped[:, -1] = test[donors, -2]
+        error = np.mean(abs(predict(swapped) - y[i]))
+        segments.add(rec[i])
+        matched.append((base_err[i], real_err[i], error))
+        if details:
+            print("Target", group[i].row, "donors", *(group[j].row for j in donors))
+    print("Matched", len(matched), "unmatched", len(group) - len(matched),
+          "segments with matches", len(segments))
+    if matched:
+        print("Matched MAE base/cue/substitute", *(f"{v:.6f}" for v in np.mean(matched, axis=0)))
+
+
+def report(groups, targets, details=False, diagnose=False, controls=None):
     # Train anew for each date and for the rotation. Never train on TEST.
     losses = []
     subsets = {"quiet": [], "isolated": [], "agreed": []}
@@ -220,6 +256,8 @@ def report(groups, targets, details=False, diagnose=False):
                 coefficient = slope
                 if diagnose:
                     alignment(tag, test, predict)
+                if controls is not None:
+                    transfer_controls(controls, group, test, predict, preds[0], pred, details)
             preds.append(pred)
         errors = np.abs(np.array(preds).T - test[:, -1:])
         losses.append(errors.mean(axis=0))
@@ -259,7 +297,10 @@ def main():
     parser.add_argument("root", type=Path)
     parser.add_argument("--events", action="store_true")
     parser.add_argument("--transfer", action="store_true")
+    parser.add_argument("--controls", action="store_true", help="extra checks on the transfer date")
     args = parser.parse_args()
+    if args.controls and not args.transfer:
+        parser.error("--controls requires --transfer")
     tags = DEV + (TEST,) if args.transfer else DEV
     calls = read_calls(checked(args.root, "retag.csv"), tags, 40)
     audit = read_calls(checked(args.root, "S01/sperm-whale-dialogues.csv"), DEV, 28)
@@ -278,7 +319,7 @@ def main():
     if args.transfer:
         print("Transfer")
         if TEST in groups:
-            report(groups, [TEST], args.events, diagnose=True)
+            report(groups, [TEST], args.events, diagnose=True, controls=calls if args.controls else None)
         else:
             print("No eligible transfer windows")
 

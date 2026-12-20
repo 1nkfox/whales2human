@@ -46,3 +46,26 @@ error over offsets. This preserves the range and sequence of ratios but
 can cross bouts and breaks their relationship to duration. It diagnoses
 sensitivity to alignment, cannot establish exchangeability and does
 not change the planned verdict. No refit on the reserved date.
+
+## Review check on the spent 2016 date
+
+This is exploratory. We have already seen all outcomes, the fixed-ratio
+and deletion checks [reported in review](https://github.com/DenisSergeevitch/whales2human/pull/39#issuecomment-7893728792)
+and rotations within recordings. [T-366](https://github.com/DenisSergeevitch/whales2human/pull/366)
+uses this date for speaker order. Here the outcome remains the wearer's
+five-second turn. A recording-wide rhythm could explain the apparent
+gain even if the particular call adds nothing.
+
+Keep the trained models and all 49 transfer contexts fixed. Reproduce
+the constant ratio of one and remove each S19A REC segment in turn
+without refitting. For the new comparison, substitute each other scored
+ratio in the same REC whose first-to-fourth duration is within a factor
+of 1.10 of the target's. This limits duration mismatch without requiring
+identical timestamps. Average absolute errors over substitutes for each
+target, then over targets with a match. Compare the baseline and actual
+ratio on just those targets. Report unmatched windows and the number of
+segments represented. If substitutes do as well, the exact pairing has
+no advantage in this subset. A smaller actual error would still need
+independent dates. Substitutes can come later in the recording and share
+activity. This offline control cannot serve as a live forecast. Keep
+the original verdict and thresholds.
