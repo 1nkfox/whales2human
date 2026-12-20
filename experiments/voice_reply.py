@@ -372,11 +372,24 @@ def analyse(root, nshuf, details, cases_path=None):
     for d in rest:
         print(" ", d, f"{dres[d]['gain']:+.9f} coef {dres[d]['coef']:+.9f}")
     print(f"  date-mean gain {mean_gain(dres):+.9f}")
+    # Uniform imputations are sensitivities, not bounds: a same-minus-different
+    # contrast is extreme when unknown same and different cases get opposite values.
     for b in (1, 0):
         bb = known(dev, b)
         rb = lodo(bb, [d for d in DEV if bb.get(d)])
-        print(f"Bound, unknown outcomes coded {b}: n={sum(len(v) for v in bb.values())}, "
+        print(f"Imputation sensitivity, all unknown outcomes coded {b}: n={sum(len(v) for v in bb.values())}, "
               f"date-mean gain {mean_gain(rb):+.9f}, MH RD {mh(bb, list(bb)):+.9f}")
+    unk = [c for c in dev if c["y"] is None]
+    gs, rs = [], []
+    for bits in range(2 ** len(unk)):
+        fill = {id(c): (bits >> k) & 1 for k, c in enumerate(unk)}
+        bb = defaultdict(list)
+        for c in dev:
+            bb[c["date"]].append(c if c["y"] is not None else dict(c, y=fill[id(c)]))
+        rs.append(mh(bb, list(bb)))
+        gs.append(mean_gain(lodo(bb, [d for d in DEV if bb.get(d)])))
+    print(f"All {len(rs)} completions of the {len(unk)} unknown outcomes (exact range over completions): "
+          f"MH RD {min(rs):+.9f} to {max(rs):+.9f}; refitted date-mean gain {min(gs):+.9f} to {max(gs):+.9f}")
     print("\nDescriptive (not scored): the first later annotated coda is a non-wearer start within 3 s")
     for lab, sv in (("same", 1), ("different", 0)):
         cs = [c for d in dates for c in bd[d] if c["same"] == sv]

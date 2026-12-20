@@ -453,7 +453,7 @@ def main():
         print("  reconcile: %d reasons + %d known + %d unknown = %d (%s)" % (
             sum(cnt.values()), len(known), unk, tot, "OK" if tot == len(sel) else "MISMATCH"))
 
-    dev = set(DEV_DATES)
+    dev = dev_set = set(DEV_DATES)
     reconcile([r for r in res if r["c"].date in dev], "DEV")
     reconcile([r for r in res if r["c"].date not in dev], "SECONDARY")
 
@@ -487,9 +487,29 @@ def main():
     rd, used = mh(bd, DEV_DATES)
     print("MH risk difference (dev, same - different): %s over %d strata" % (fmt(rd), used))
     print()
-    lodo(by_date_of(1), DEV_DATES, "bound: unknown = 1")
-    print()
-    lodo(by_date_of(0), DEV_DATES, "bound: unknown = 0")
+    for v in (1, 0):
+        bv = by_date_of(v)
+        lodo(bv, DEV_DATES, "imputation sensitivity: unknown = %d" % v)
+        print("  MH risk difference: %s" % fmt(mh(bv, DEV_DATES)[0]))
+        print()
+    # every completion of the unknown development outcomes
+    unk = [r for r in res if not r["reason"] and r["y"] is None and r["c"].date in dev_set]
+    mhs, gns = [], []
+    import io, contextlib
+    for bits in range(2 ** len(unk)):
+        val = {id(r): (bits >> k) & 1 for k, r in enumerate(unk)}
+        out = defaultdict(list)
+        for r in res:
+            if r["reason"] or r["c"].date not in dev_set:
+                continue
+            r2 = dict(r)
+            r2["yy"] = r["y"] if r["y"] is not None else val[id(r)]
+            out[r["c"].date].append(r2)
+        mhs.append(mh(out, DEV_DATES)[0])
+        with contextlib.redirect_stdout(io.StringIO()):
+            gns.append(lodo(out, DEV_DATES, "")[0])
+    print("All %d completions of %d unknown outcomes: MH %s to %s; gain %s to %s" % (
+        len(mhs), len(unk), fmt(min(mhs)), fmt(max(mhs)), fmt(min(gns)), fmt(max(gns))))
     print()
     # dominant date refit
     dd = max((d for d in DEV_DATES if bd.get(d)), key=lambda d: (len(bd[d]), d))
