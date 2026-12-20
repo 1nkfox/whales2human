@@ -219,7 +219,47 @@ def brier_by_date(cases):
     return out
 
 
+def gate(cases):
+    """Pre-rotation decision from the plan, plus the post hoc direction check added
+    after review of PR #362: the plan predicts MORE rises after a coda, so a positive
+    Brier gain with a lower rise rate after the cue is refuted, never supported.
+    This checker does not run rotations; a case that passes every step here still
+    needs the scorer's rotation null."""
+    gains = brier_by_date(cases)
+    sc, diffs = [], []
+    for dd in sorted(gains):
+        g = [c for c in cases if c["date"] == dd]
+        cue = [c for c in g if c["cue"]]
+        non = [c for c in g if not c["cue"]]
+        ny = sum(c["y"] for c in g)
+        if len(cue) >= 5 and len(non) >= 5 and 0 < ny < len(g):
+            sc.append(dd)
+            diffs.append(sum(c["y"] for c in cue) / len(cue) - sum(c["y"] for c in non) / len(non))
+    if len(sc) < 3:
+        return "evidence gap", sc, None
+    eq = sum(gains[dd] for dd in sc) / len(sc)
+    wins = sum(gains[dd] > 0 for dd in sc)
+    if eq <= 0 or 2 * wins <= len(sc):
+        return "refuted", sc, eq
+    if sum(diffs) / len(diffs) <= 0:
+        return "refuted (opposite direction)", sc, eq
+    return "passes pre-rotation steps (rotation null in the scorer decides)", sc, eq
+
+
+def self_test():
+    # Three dates, 10 cue and 10 non-cue cases each; 0/10 rises after the cue, 10/10 without.
+    syn = [{"date": "2015-01-0%d" % dd, "x": [1.0, 0.0, 0.0, 0.0], "cue": float(j < 10),
+            "y": float(j >= 10)} for dd in (1, 2, 3) for j in range(20)]
+    verdict, sc, eq = gate(syn)
+    assert len(sc) == 3 and abs(eq - 0.24562090) < 1e-7 and verdict == "refuted (opposite direction)", (verdict, eq)
+    fwd = [dict(c, y=1.0 - c["y"]) for c in syn]
+    verdict, sc, eq = gate(fwd)
+    assert eq > 0 and verdict.startswith("passes"), (verdict, eq)
+    print("checker self-test ok (reverse-direction synthetic case is refuted)")
+
+
 def main(root):
+    self_test()
     rows = read_rows(root)
     dates = read_dates(root)
     bad = duplicates(rows, dates)
@@ -254,6 +294,9 @@ def main(root):
                                 f" (other {aud[(key, st, 'other')]})" for st in ("rising", "level", "descending")))
         for dd, g in brier_by_date(allc).items():
             print(f"  check {dd} gain {g:+.12f}")
+        if deep == 50 and hist == 120:
+            verdict, sc, _ = gate(allc)
+            print(f"  scorable dates {len(sc)}; gate: {verdict}")
 
 
 if __name__ == "__main__":

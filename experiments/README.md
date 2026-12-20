@@ -2094,3 +2094,9 @@ On 061b expect 229 retained, 145 cued, 40 level (all cued) and 12 rises
 cue, 12 rises, 1 scorable date (2015-03-02) and `VERDICT: evidence gap`.
 The checker prints the same counts and per-date gains for the added and
 16-tag sets.
+Both scripts also apply a post hoc direction check (added after review)
+before any support verdict: the equal-date mean of the rise rate after
+the cue minus without it must be > 0, else `refuted (opposite direction)`.
+Their self-tests include a synthetic reverse case (gain +0.24562090,
+3/3 wins) that must be refuted. The checker prints `gate: evidence gap`
+for the primary, added and 16-tag sets; no verdict changes.

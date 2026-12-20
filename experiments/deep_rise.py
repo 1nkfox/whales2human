@@ -245,7 +245,11 @@ def score(cases, cue="cue", base_pred=None, quiet=False, label=""):
                       gain=float(eb[idx].mean() - ec[idx].mean()),
                       rc=sum(c["rise"] for c in g if c[cue]),
                       rn=sum(c["rise"] for c in g if not c[cue]))
+        # Post hoc (after review of PR #362): rise rate after the cue minus without it.
+        per[d]["diff"] = (per[d]["rc"] / nc if nc else float("nan")) - \
+            (per[d]["rn"] / (len(g) - nc) if len(g) > nc else float("nan"))
     sc = [d for d in dates if per[d]["ok"]]
+    direction = float(np.mean([per[d]["diff"] for d in sc])) if sc else float("nan")
     eq = float(np.mean([per[d]["gain"] for d in sc])) if sc else float("nan")
     wins = sum(per[d]["gain"] > 0 for d in sc)
     pooled = float(eb.mean() - ec.mean())
@@ -258,8 +262,24 @@ def score(cases, cue="cue", base_pred=None, quiet=False, label=""):
             print(f"  {d}  {q['n']:4d} {q['cue']:4d} {q['rise']:4d}  {q['rc']:3d}/{q['cue']:<4d}  "
                   f"{q['rn']:3d}/{q['n'] - q['cue']:<4d}  {'yes' if q['ok'] else 'no ':3s}  {q['gain']:+.8f}")
         print(f"  scorable dates {len(sc)}; equal-date gain {eq:+.8f}; wins {wins}/{len(sc)}; "
-              f"pooled gain {pooled:+.8f}")
-    return dict(eq=eq, wins=wins, scorable=len(sc), pooled=pooled, per=per, pb=pb)
+              f"pooled gain {pooled:+.8f}; direction (rise|cue - rise|none) {direction:+.4f}")
+    return dict(eq=eq, wins=wins, scorable=len(sc), pooled=pooled, per=per, pb=pb, direction=direction)
+
+
+def gate(prim):
+    """Frozen decision steps that need no rotation, plus a post hoc direction check.
+    Returns a verdict, or None when the rotation null must decide.
+    The plan predicts MORE rises after a coda, but the Brier gain rewards a cue that
+    predicts in either direction. Post hoc (after review of PR #362): support also
+    requires the equal-date mean of rise rate after the cue minus without it, over
+    scorable dates, to be > 0. A positive gain in the opposite direction is refuted."""
+    if prim["scorable"] < 3:
+        return "evidence gap"
+    if not (prim["eq"] > 0 and prim["wins"] * 2 > prim["scorable"]):
+        return "refuted"
+    if not prim["direction"] > 0:
+        return "refuted (opposite direction)"
+    return None
 
 
 def build(root, verbose=True, tag_list=TAGS):
@@ -455,9 +475,9 @@ def decide(cases, tags, rotations, label):
     prim = score(cases, label=label)
     print(f"  retained v30 range {min(c['v30'] for c in cases):+.2f} to {max(c['v30'] for c in cases):+.2f} m/s; "
           f"largest |per-date gain| {max(abs(q['gain']) for q in prim['per'].values()):.1e}")
-    if prim["scorable"] < 3:
-        verdict = "evidence gap"
-        print("  rotations not run: fewer than 3 scorable dates")
+    verdict = gate(prim)
+    if verdict is not None:
+        print(f"  rotations not run: {verdict} before the rotation step")
     else:
         rng = np.random.default_rng(SEED)
         null = []
@@ -469,8 +489,7 @@ def decide(cases, tags, rotations, label):
         q95 = float(np.nanpercentile(null, 95))
         pr = float((1 + np.sum(null >= prim["eq"])) / (1 + np.sum(np.isfinite(null))))
         print(f"  rotations: 95th percentile {q95:+.8f}; P(rotation >= observed) = {pr:.4f}")
-        ok = prim["eq"] > 0 and prim["wins"] * 2 > prim["scorable"] and prim["eq"] > q95
-        verdict = "supported" if ok else "refuted"
+        verdict = "supported" if prim["eq"] > q95 else "refuted"
     print(f"  VERDICT: {verdict}")
     return prim, verdict
 
@@ -603,6 +622,16 @@ def self_test():
     pr = 1 / (1 + np.exp(-X @ w))
     g = X.T @ (pr - y) + np.r_[0, LAM, LAM] * w
     assert np.abs(g).max() < 1e-9
+    # Post hoc direction gate: a cue that predicts FEWER rises must not be supported.
+    # Three dates, 10 cue and 10 non-cue cases each, 0/10 vs 10/10 rises.
+    syn = [dict(date=date(2015, 1, dd), tag="x", depth100=1.0, v30=0.0, v10=0.0, own=0,
+                cue=int(j < 10), rise=int(j >= 10)) for dd in (1, 2, 3) for j in range(20)]
+    s = score(syn, quiet=True)
+    assert s["scorable"] == 3 and s["wins"] == 3 and abs(s["eq"] - 0.24562090) < 1e-7, s["eq"]
+    assert s["direction"] == -1.0 and gate(s) == "refuted (opposite direction)"
+    fwd = [dict(c, rise=1 - c["rise"]) for c in syn]   # same data, planned direction
+    s = score(fwd, quiet=True)
+    assert s["eq"] > 0 and s["direction"] == 1.0 and gate(s) is None
     print("self-test ok")
 
 
