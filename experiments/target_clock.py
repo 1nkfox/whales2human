@@ -62,7 +62,7 @@ def read(paths):
     return groups, bad
 
 
-def events(groups, bad):
+def events(groups, bad, views=DAYS):
     audit, counts = Counter(), Counter()
     for rec, calls in sorted(groups.items()):
         calls.sort(key=lambda c: (c.start, c.row))
@@ -109,7 +109,7 @@ def events(groups, bad):
             audit[day, "kept"] += 1
             yield Trial(rec, rows, span, target.start-a.start, later,
                         bool(close.intersection(rows)), cell)
-    for day in DAYS:
+    for day in views:
         print(day, counts[day], {key: n for (d, key), n in audit.items() if d == day})
 
 
@@ -128,7 +128,7 @@ def compare(days, block=None, draws=0, offset=D(0)):
     # Average over all assigned spans at each target to get the exact null mean.
     obs, null, decks = {}, {}, []
     for day, trials in days.items():
-        if day == "103a":
+        if day not in DAYS[:-1]:
             continue
         slow = sum(x.span >= HALF for x in trials)
         fast = len(trials)-slow
@@ -168,26 +168,102 @@ def compare(days, block=None, draws=0, offset=D(0)):
         print("upper", extreme, draws, (extreme+1)/(draws+1))
 
 
+def may(folder):
+    import xlrd
+    groups = {}
+    for line in Path(__file__).with_name("inputs.sha256").read_text().splitlines():
+        digest, name = line.split()
+        if not name.startswith(("S04/sw140b", "S04/sw143a")) or not name.endswith(".xls"):
+            continue
+        rec = Path(name).stem
+        data = (folder/Path(name).name).read_bytes()
+        if hashlib.sha256(data).hexdigest() != digest:
+            raise ValueError(name)
+        sheet = xlrd.open_workbook(file_contents=data).sheet_by_index(0)
+        if (rec in ("sw140b_Coda_27", "sw143a_Coda_8")
+                or not set(sheet.col_values(1)[1:]) <= {0, 1}):
+            print("omit", rec, sheet.nrows-1)
+            continue
+        groups[rec] = []
+        for j in range(1, sheet.nrows):
+            values = sheet.row_values(j)[4:]
+            times = [D(str(t)) for t in values if t != ""]
+            if "" in values[:len(times)] or any(a >= b for a, b in pairwise(times)):
+                raise ValueError((rec, j+1))
+            groups[rec].append(Call(j+1, sheet.cell_value(j, 1) == 1, times[0],
+                                    tuple(b-a for a, b in pairwise(times))))
+    return groups
+
+
+def forecasts(days, omit=None):
+    dates = {d: [x for x in xs if x.lag > 1] for d, xs in days.items() if d != omit}
+    pred = {}
+    for day, xs in dates.items():
+        train = [y for d, ys in dates.items() if d in DAYS[:-1] and d != day for y in ys]
+        for x in xs:
+            peers = [y for y in train if y.cell == x.cell]
+            pred[x] = (1+sum(y.lag <= 3 for y in peers))/(2+len(peers))
+    return pred
+
+
+def loss(x, p, fast):
+    q = min(1, max(0, p+(.10 if fast else -.10)))
+    return (p-(x.lag <= 3))**2, (q-(x.lag <= 3))**2
+
+
+def challenge(days):
+    for omit in [None]+DAYS[:-1]:
+        pred = forecasts(days, omit)
+        scored = defaultdict(list)
+        for x, p in pred.items():
+            if x.rec[2:6] in DAYS[:-1]:
+                scored[x.rec[2:6]].append(loss(x, p, x.span < HALF))
+        per_day = [tuple(map(mean, zip(*pairs))) for pairs in scored.values()]
+        print("omit and refit", omit, *map(mean, zip(*per_day)))
+        if omit:
+            continue
+        print("pooled", *map(mean, zip(*(v for pairs in scored.values() for v in pairs))))
+        gain = mean(a-b for a, b in per_day)
+        decks = []
+        for rec, group in groupby((x for x in pred if x.rec[2:6] in scored), key=lambda x: x.rec):
+            n = len(scored[rec[2:6]])*len(scored)
+            flags, weights = [], []
+            for x in group:
+                flags.append(x.span < HALF)
+                weights.append([(a-b)/n for a, b in
+                                [loss(x, pred[x], False), loss(x, pred[x], True)]])
+            decks.append((flags, weights))
+        rng = Random(20261220)
+        gains = []
+        for _ in range(9999):
+            total = 0.
+            for flags, weights in decks:
+                rng.shuffle(flags)
+                total += sum(w[f] for w, f in zip(weights, flags))
+            gains.append(total)
+        print("gain, shuffled, tail", gain, mean(gains),
+              (1+sum(g >= gain-1e-12 for g in gains))/10000)
+
+
 def predict(days, verbose):
+    pred = forecasts(days)
     scores = []
     for day, trials in days.items():
-        train = [x for d, xs in days.items() if d not in (day, "103a")
-                 for x in xs if x.lag > 1]
         losses = []
         for x in trials:
             p = q = None
-            if x.lag > 1:
-                peers = [y for y in train if y.cell == x.cell]
-                p = (1+sum(y.lag <= 3 for y in peers))/(2+len(peers))
+            if x in pred:
+                p = pred[x]
                 q = min(1, max(0, p+(.10 if x.span < HALF else -.10)))
-                losses.append(((p-(x.lag <= 3))**2, (q-(x.lag <= 3))**2))
+                losses.append(loss(x, p, x.span < HALF))
             if verbose:
                 print("row", day, x.rec, *x.rows, x.span, x.lag, x.later,
                       x.close, x.cell, p, q)
         if losses:
             means = tuple(map(mean, zip(*losses)))
-            print("brier", day, len(losses), sum(1 < x.lag <= 3 for x in trials), *means)
-            if day != "103a":
+            print("brier", day, len(losses), sum(1 < x.lag <= 3 for x in trials),
+                  *means, "fast", sum(x.span < HALF and x.lag > 1 for x in trials))
+            if day in DAYS[:-1]:
                 scores.append(means)
     if scores:
         print("development Brier", *map(mean, zip(*scores)))
@@ -197,10 +273,16 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("csv", nargs=2, type=Path)
     parser.add_argument("--rows", action="store_true")
+    parser.add_argument("--may", type=Path)
     args = parser.parse_args()
     days = {d: [] for d in DAYS}
     for x in events(*read(args.csv)):
         days[x.rec[2:6]].append(x)
+    if args.may:
+        views = ["140b", "143a"]
+        days.update({d: [] for d in views})
+        for x in events(may(args.may), set(), views):
+            days[x.rec[2:6]].append(x)
     print("view class eligible lost replacement by500ms by1s near_mark")
     summarize(days)
     compare(days, draws=9999)
@@ -208,6 +290,7 @@ if __name__ == "__main__":
     for offset in (-EPS, EPS):
         compare(days, offset=offset)
     predict(days, args.rows)
+    challenge(days)
     print("mark guard")
     clean = {d: [x for x in xs if not x.close] for d, xs in days.items()}
     summarize(clean)
