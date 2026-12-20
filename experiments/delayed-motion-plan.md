@@ -177,3 +177,21 @@ a call. Skipping that header, it recovered the 391 historical profiles
 and 552 development probabilities and gains within .000001. A dense
 grid check on 120 synthetic examples agreed with the clipped bound
 within .00001. No reserve outcomes used for these checks.
+
+## Result at `0f3efd7` and scope of the final audit
+
+The four dates are now **used**. The first scoring pass gave
+524 triples, 174 with unequal outcomes, and a gain of −.020770.
+All four dates lost. This retires the positive warning. The
+checker agreed on all 1,003 historical profiles and 2,124 forecasts
+including development. No fitted quantity or decision rule changes.
+
+The baseline overpredicted the middle window on every test date.
+As a descriptive check **after seeing the result**, compare the
+already printed middle outcomes to the mean of their two neighbors
+without using any probabilities. Show the difference by date and
+leave out the smallest date as well as the largest. Break down the
+middle events by whether the first window also had a spike. Audit
+unmatched and conflicting source labels separately and list errors.
+These summaries ask whether the raw counts show a timing peak that
+the baseline hid. They cannot establish a second, negative forecast.
