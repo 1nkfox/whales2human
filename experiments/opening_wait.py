@@ -13,6 +13,7 @@ from typing import NamedTuple
 DIALOGUES = "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2"
 RETAGGED = "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"
 TAGS = ("sw106a", "sw114b", "sw119a", "sw061b", "sw078a", "sw085a", "sw090a")
+TRANSFER = ("sw103a",)
 HORIZON = 16_000  # ms
 PULSE = Decimal("0.10")
 
@@ -35,8 +36,10 @@ class Call:
     gap: Decimal
 
 
-def calls(path):
-    for i, r in enumerate(read(path, DIALOGUES), 2):
+def calls(path, transfer=False):
+    for i, r in enumerate(read(path, RETAGGED if transfer else DIALOGUES), 2):
+        if transfer and r["Tag"] not in TRANSFER:
+            continue
         start = Decimal(r["TsTo"]) * 1000
         yield Call(
             i,
@@ -47,6 +50,23 @@ def calls(path):
             int(r["nClicks"]),
             Decimal(r["ICI1"]) * 1000,
         )
+
+
+def compare_fields(rows, path):
+    index = defaultdict(list)
+    for r in read(path, RETAGGED):
+        if r["Tag"] in TAGS:
+            index[r["REC"], int(r["nClicks"]), round(float(r["TsTo"]), 3)].append(r)
+    hits = Counter()
+    for c in rows:
+        group = index[c.rec, c.clicks, round(float(c.start / 1000), 3)]
+        if c.rec[:6] in TAGS and len(group) == 1:
+            r = group[0]
+            hits["matched"] += 1
+            hits["same role"] += int(r["Whale"]) == c.role
+            hits["duration within 1 ms"] += abs(Decimal(r["Duration"]) * 1000 - (c.end - c.start)) <= 1
+            hits["gap within 1 ms"] += abs(Decimal(r["ICI1"]) * 1000 - c.gap) <= 1
+    print("Development field check", dict(hits))
 
 
 def pulse_intervals(rows, path):
@@ -158,11 +178,20 @@ def issue(records, excluded):
         history[cue.role].append(i)
 
 
-def score(rows, pulses, trace):
+def score(rows, pulses, trace, tags):
     groups = defaultdict(list)
     for c in rows:
-        if c.rec[:6] in TAGS:
+        if c.rec[:6] in tags:
             groups[c.rec].append(c)
+    print(
+        "Input",
+        sum(map(len, groups.values())),
+        "calls in",
+        len(groups),
+        "segments,",
+        sum(c.clicks for group in groups.values() for c in group),
+        "click marks",
+    )
     excluded, issued, missing = Counter(), Counter(), Counter()
     results = []
     seen = set()
@@ -209,7 +238,7 @@ def score(rows, pulses, trace):
     return results
 
 
-def report(label, results):
+def report(label, results, tags, *, control=False):
     def summary(group):
         return (
             len(group),
@@ -228,11 +257,14 @@ def report(label, results):
             values.append(fmean(r.rotation for r in group))
         return values
 
-    rotated = all(r.rotation is not None for r in results)
+    if not results:
+        print(label, "no eligible observations, inconclusive")
+        return
+    rotated = control
     daily, changed = {}, {}
     columns = "Y, shared, waiting" + (", rotation" if rotated else "")
     print(label, f"n, changed, better, worse, MAE in ms ({columns})")
-    for tag in TAGS:
+    for tag in tags:
         group = [r for r in results if r.tag == tag]
         if not group:
             continue
@@ -248,8 +280,17 @@ def report(label, results):
             errors = [fmean(col) for col in zip(*rest)]
             omissions.append(errors)
             print("Without", tag, *(f"{v:.3f}" for v in errors))
-    if rotated and results:
+    if rotated:
         gains = [means[i] - means[2] for i in (1, 3)]
+        if tags == TRANSFER:
+            decision = "inconclusive"
+            if sum(changed.values()) >= 10:
+                if min(gains) <= 0:
+                    decision = "no advantage"
+                elif min(gains) >= 5:
+                    decision = "encouraging on one date"
+            print(f"Transfer gains vs shared and rotated (ms): {gains[0]:.3f}, {gains[1]:.3f}. {decision}.")
+            return
         enough = sum(n >= 10 for n in changed.values()) >= 2
         robust = all(wait < min(base, shift) for _, base, wait, shift in omissions)
         decision = "inconclusive"
@@ -268,11 +309,17 @@ if __name__ == "__main__":
     parser.add_argument("dialogues", type=Path)
     parser.add_argument("retagged", type=Path)
     parser.add_argument("--trace", action="store_true")
+    parser.add_argument("--transfer", action="store_true", help="score 12 April 2016 alone, S22 row numbers")
     args = parser.parse_args()
     data = list(calls(args.dialogues))
+    tags = TRANSFER if args.transfer else TAGS
+    if args.transfer:
+        compare_fields(data, args.retagged)
+        data = list(calls(args.retagged, transfer=True))
     intervals, outliers = pulse_intervals(data, args.retagged)
-    check_pairs(data, intervals, outliers, args.trace)
-    scored = score(data, intervals, args.trace)
-    report("All returns", scored)
-    report("Common sample", [r for r in scored if r.rotation is not None])
-    report("Pulse contrast", [r for r in scored if r.voice == "distinct"])
+    if not args.transfer:
+        check_pairs(data, intervals, outliers, args.trace)
+    scored = score(data, intervals, args.trace, tags)
+    report("All returns", scored, tags)
+    report("Common sample", [r for r in scored if r.rotation is not None], tags, control=True)
+    report("Pulse contrast", [r for r in scored if r.voice == "distinct"], tags)
