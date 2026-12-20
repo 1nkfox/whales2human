@@ -96,7 +96,25 @@ def recalc(sensor, times, t, span, prior):
             max(0, baseline + offset(.4)), actual, abs(actual-baseline) - abs(actual-cue))
 
 
-def links(calls, tag, used):
+def clocks(calls, labels):
+    # Compare releases without using the starts to match a call to itself.
+    def index(records):
+        times = {}
+        for v in records.values():
+            if int(v["nClicks"]) >= 5:
+                key = v["REC"], gaps(v, 4)
+                times[key] = None if key in times else D(v["TsTo"])
+        return times
+
+    left, right = index(calls), index(labels)
+    for tag in [*ENDS, "133a"]:
+        diff = Counter(left[k] - right[k] for k in left.keys() & right.keys()
+                       if k[0][2:6] == tag and None not in (left[k], right[k]))
+        print(tag, "one-to-one S01 minus S19A (s)",
+              [(str(d), diff[d]) for d in sorted(diff)])
+
+
+def links(calls, tag, used, decisions):
     # Retrospective assignment audit only. A suffix can never pick a forecast.
     support = set()
     others = {r["REC"][2:6] for r in calls.values()
@@ -115,9 +133,13 @@ def links(calls, tag, used):
             continue
         center = modes[0][0]
         decoys = sum(0 < abs(x-center) <= 10 for x, _, _ in matches)
-        same = [(i, j) for x, i, j in matches if x == center and i in used]
-        if len(same) != len({i for i, _ in same}) or len(same) != len({j for _, j in same}):
+        all_links = [(i, j) for x, i, j in matches if x == center]
+        if len(all_links) != len(dict(all_links)) or len(all_links) != len({j for _, j in all_links}):
             raise ValueError("nonunique links")
+        both = {i for i, j in all_links if calls[i]["Whale"] != "1" and calls[j]["Whale"] != "1"}
+        print(tag, other, "neither wearer", sorted(both), "of", len(all_links),
+              "decisions with both calls", [(i, j) for i, j in decisions if {i, j} <= both])
+        same = [(i, j) for i, j in all_links if i in used]
         opposite = [(i, j) for i, j in same if calls[j]["Whale"] == "1"]
         support.update(i for i, _ in opposite)
         print(tag, other, "mode and count", modes[0], "links", len(same),
@@ -128,6 +150,7 @@ def links(calls, tag, used):
 def main(root, dev, calf):
     calls = read(root, "dialogues.csv")
     labels = read(root, "labels.csv")
+    clocks(calls, labels)
     printed = [line.split() for result in (dev, calf)
                for line in result.read_text(encoding="utf-8-sig").splitlines()
                if line.startswith("case ") and not line.startswith("case tag ")]
@@ -152,7 +175,7 @@ def main(root, dev, calf):
         if name not in ("078a", "133b-strict"):
             days.append(losses + (losses[1::2] if name in ("078c", "133b") else losses[::2]))
         if tag in ("078c", "133b") and name == tag:
-            support = links(calls, tag, used)
+            support = links(calls, tag, used, errors)
             linked = [v for (i, j), v in errors.items() if i in support and j in support]
             print(tag, "linked both", len(linked), *(f"{fmean(v):.6f}" for v in zip(*linked)))
     for r in printed:
