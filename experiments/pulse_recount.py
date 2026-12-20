@@ -85,6 +85,7 @@ def recount(root, tag, roles, marks, strict=False):
             continue
         k = int(((t+a+b+D(".02"))*10).to_integral_value(rounding=ROUND_CEILING))
         window = times[bisect_left(stamps, t-D(".002")):bisect_right(stamps, D(k)/10)]
+        # The stricter version also counts the target click itself, so allow one.
         if any(sum(abs(z-u) <= D(".002") for z, owner in window if strict or owner != key)
                > int(strict) for u in (t, t+a, t+a+b)):
             continue
@@ -127,10 +128,11 @@ def check(root, report, tags, roles, marks, strict):
 def check_links(roles, marks, decisions):
     # Re-find the three disputed calls and the juvenile by all four gaps
     # without fitting or restricting the tag clocks.
+    def gaps(r):
+        return [D(r[f"ICI{j}"]) for j in range(1, 5)]
+
     for a, b in [(3550, 3644), (3554, 3648), (2692, 2762), (1333, 1474)]:
         x, y = roles[a], roles[b]
-        def gaps(r):
-            return [D(r[f"ICI{j}"]) for j in range(1, 5)]
         match = [i for i, r in roles.items() if r["Tag"] == y["Tag"] and int(r["nClicks"]) >= 5
                  and all(abs(u-v) <= D(".001") for u, v in zip(gaps(x), gaps(r)))]
         if match != [b]:

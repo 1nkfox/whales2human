@@ -4,6 +4,7 @@ import csv
 import sys
 from bisect import bisect_right
 from collections import Counter, defaultdict
+from copy import copy
 from dataclasses import dataclass, replace
 from decimal import Decimal
 from itertools import accumulate
@@ -108,6 +109,13 @@ class Track:
             best = valid[np.argsort(dist[valid], kind="stable")[:5]]
             return float(np.median(y[best])), float(repeat), float(d[0]-last[0])
 
+    def prefix(self, tick):
+        past = copy(self)
+        past.depth, past.pitch = self.depth[:tick+1], self.pitch[:tick+1]
+        past.starts = [s[:bisect_right(s, tick*STEP)] for s in self.starts]
+        past.end = tick+1
+        return past
+
 
 @dataclass(frozen=True)
 class Case:
@@ -162,6 +170,8 @@ def score(tag, path, roles, annotations, strict, shift):
         elif tick+50 >= track.end or not np.isfinite(y := track.departure(np.array(tick))):
             reason = "followup"
         else:
+            if track.prefix(tick).predict(tick) != h:
+                raise ValueError(f"Forecast changed after truncation at {tag} row {c.line}")
             early = track.predict(tick-100)
             placebo = float("nan")
             if early:
@@ -196,7 +206,7 @@ def summary(label, rows):
     ties = sum(x.gain() == 0 for x in rows)
     # MAE is linear between the points at which a prediction crosses the observation.
     knots = {0., 1.} | {1-x.actual/x.history for x in rows if 0 < x.actual < x.history}
-    bound, amount = max((avg(rows, lambda x: x.gain(r)), r) for r in knots)
+    bound, amount = max((avg(rows, lambda x, r=r: x.gain(r)), r) for r in knots)
     prior = [x for x in rows if np.isfinite(x.early)]
     print(f"{label} n={len(rows)} W/T={wins}/{ties} history={h:.7f} cue={h-gain:.7f} gain={gain:.7f}",
           f"repeat={avg(rows, lambda x: abs(x.repeat-x.actual)):.7f}",
