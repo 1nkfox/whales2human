@@ -1,6 +1,8 @@
-# T-362 · Does another whale's coda make a deep listener start to rise?
+# T-362 · Does another whale's coda make a deep listener start to rise? (13 frozen tags)
 
-**Evidence gap.** In the S01 annotations, every moment when a tag wearer was at least 50 m deep, not already climbing and within two minutes of an annotated coda was a **fast descent**. That gives 384 ten-second grid times on 11 tags and 5 dates. Their 30 s vertical speed was 0.8–1.7 m/s downward. **None of the 384 rose 10 m within the next minute** (0/148 after another voice's coda, 0/236 otherwise). With no rise to forecast, no date was scorable. The frozen rule therefore returns an evidence gap, not a failure. Annotated codas at this depth appear only while whales descend (384 grid times) or ascend (84). None appear in the 3,989 deep **level** grid times where a coda-prompted start of a climb could have been seen.
+**Evidence gap on the 13 tags scored under the frozen plan.** In the S01 annotations of those 13 tags, every moment when a tag wearer was at least 50 m deep, not already climbing and within two minutes of an annotated coda was a **fast descent**. That gives 384 ten-second grid times on 11 tags and 5 dates. Their 30 s vertical speed was 0.8–1.7 m/s downward. **None of the 384 rose 10 m within the next minute** (0/148 after another voice's coda, 0/236 otherwise). With no rise to forecast, no date was scorable. The frozen rule therefore returns an evidence gap, not a failure. Annotated codas at this depth appear only while whales descend (384 grid times) or ascend (84). None appear in the 3,989 deep **level** grid times where a coda-prompted start of a climb could have been seen.
+
+**Three more tags, added post hoc, change the scope of that zero.** Tags 061b, 085a and 114b were unavailable when the plan was first scored. They are now present and hash-checked. Under the same frozen rules they add 309 retained times ([below](#post-hoc-extension-three-tags-added-after-review)). On 061b (2015-03-02), 40 retained times were deep and **level**, and all 40 followed another voice's coda. 12 of the 229 retained times on that tag rose 10 m within a minute, all after a cue, 11 of them from level. The 12 fall in just three 40 s runs on one recording (`sw061b003`) on one date. There is no uncued level comparison. On all 16 tags the frozen rule still finds only 1 scorable date, so the verdict stays **evidence gap**. The "no deep level codas" statement holds only for the 13 frozen tags.
 
 @Takexito · [#362](https://github.com/DenisSergeevitch/whales2human/pull/362) · [frozen plan](../../experiments/deep-rise-plan.md) · [scorer](../../experiments/deep_rise.py) · [independent check](../../experiments/deep_rise_check.py)
 
@@ -22,7 +24,7 @@ If codas help whales regroup, a deep wearer that hears another voice might start
 
 All 47,207 grid times on 13 tags are accounted for. That is 6,444 outside sensor coverage, 15,655 shallower than 50 m, 11,587 already rising, 13,040 with no annotated coda in the previous 2 min, 97 blocked as cross-view duplicates and 384 retained. We flagged 109 role-1 rows as duplicate views across same-day tags. They blocked 97 grid times that had passed every earlier check, on 090a, 090b, 091a and 091b. The 2014-04-29 pair (119a, 119b) contributed no retained time.
 
-**Where codas at depth fall.** Here we drop the "not rising" requirement and keep deep times with recent annotation. The wearer was rising at 84 of them, all of which continued up 10 m. It was descending (30 s speed above +0.3 m/s) at 384, none of which turned up. It was level (−0.1 to +0.3 m/s) at none. Across all covered deep time, whether annotated or not, the tags spent 3,989 grid times level, and 1,324 of those were followed by a 10 m rise within a minute. These moments existed. Annotated codas did not fall within them. This does not show the whales were silent there. The dialogue table is a partial annotation, and sperm whales at foraging depth mostly produce echolocation clicks, which S01 does not annotate.
+**Where codas at depth fall (13 frozen tags).** Here we drop the "not rising" requirement and keep deep times with recent annotation. The wearer was rising at 84 of them, all of which continued up 10 m. It was descending (30 s speed above +0.3 m/s) at 384, none of which turned up. It was level (−0.1 to +0.3 m/s) at none. Across all covered deep time, whether annotated or not, the tags spent 3,989 grid times level, and 1,324 of those were followed by a 10 m rise within a minute. These moments existed. Annotated codas did not fall within them. This does not show the whales were silent there. The dialogue table is a partial annotation, and sperm whales at foraging depth mostly produce echolocation clicks, which S01 does not annotate.
 
 **Sensitivity (not frozen).** Changing the depth floor and annotation window changes the retained set slightly, but nearly every retained time is still a descent.
 
@@ -45,9 +47,32 @@ On the broadest set (20 m, 300 s), 3 of the 11 rises followed another voice's co
 
 ## What this does and does not show
 
-The test could not run. It does not show that codas fail to prompt a climb. It shows that these annotations never place a coda at the one depth state where such a prompt could be seen. Two explanations remain. Codas may truly be rare at the bottom, or the annotators may not have marked codas made during foraging. Both are *consistent with* the observation, and the S01 table cannot separate them.
+The test could not run. It does not show that codas fail to prompt a climb. On the 13 frozen tags, it shows that these annotations never place a coda at the one depth state where such a prompt could be seen. Two explanations remain for those tags. Codas may truly be rare at the bottom, or the annotators may not have marked codas made during foraging. Both are *consistent with* the observation, and the S01 table cannot separate them.
 
-**Strongest limitation.** Coverage. The S01 dialogue table marks codas selectively, and we have no continuous record of what was audible at depth. Three tags (061b, 085a, 114b) are in the manifest, but the archive refused the download for this run. Tags 133a and 133b were excluded for the documented clock dispute.
+The post hoc 061b tag is a counterexample to the claim that annotated deep codas never fall in level time. It gives 40 such times, and 12 rises follow, but they come from three runs on one recording with no uncued level comparison. It is a lead for a new test with independent encounters. It is not support.
+
+**Strongest limitation.** Coverage. The S01 dialogue table marks codas selectively, and we have no continuous record of what was audible at depth. Three tags (061b, 085a, 114b) are in the manifest, but the archive refused the download for the first run. They are now reported separately as a post hoc extension. Tags 133a and 133b were excluded for the documented clock dispute.
+
+## Post hoc extension: three tags added after review
+
+*Post hoc. Added after an independent replay by @vezmenov on [#362](https://github.com/DenisSergeevitch/whales2human/pull/362). The frozen 13-tag result above is unchanged.*
+
+The plan's tag rule is "all S06 10 Hz tags that have local files and S01 rows". It excluded 061b, 085a and 114b only because the archive returned HTTP 403. The files are now present and match their SHA-256 values in [`inputs.sha256`](../../experiments/inputs.sha256). The plan's rule therefore now covers 16 tags. We still keep the 13 tags as the scored primary, because that was the set listed when the plan was frozen and first scored. We report the 16-tag decision beside it. Every rule is the frozen one. Coverage ends at the W02 release flags minus 30 s (061b 26830 s, 085a 34260 s, 114b 23390 s, from [W02's dive script](../../experiments/dive.py)). The plan lists flags only for the original 13 tags. These three come from the same W02 source.
+
+| Tag | Date | Grid times | Retained | After another voice | Level (−0.1 to +0.3 m/s) | Level with cue | Rises | Rises after cue | Rises from level |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 061b | 2015-03-02 | 3,507 | 229 | 145 | 40 | 40 | 12 | 12 | 11 |
+| 085a | 2015-03-26 | 3,792 | 55 | 8 | 0 | 0 | 0 | 0 | 0 |
+| 114b | 2014-04-24 | 4,108 | 25 | 5 | 0 | 0 | 0 | 0 | 0 |
+| **All three** | 3 dates | **11,407** | **309** | **158** | **40** | **40** | **12** | **12** | **11** |
+
+All 11,407 grid times are accounted for: 2,998 outside coverage, 2,882 shallower than 50 m, 2,465 already rising, 2,753 with no annotation in the previous 2 min, 0 duplicates and 309 retained.
+
+**The 12 rises are three runs of 4 consecutive grid times, all in `sw061b003`.** The runs are at 15760–15790 s, 15930–15960 s and 17780–17810 s. Each run follows a series of other-voice codas (S01 rows 630–638, 688–699 and 1087–1106). One example is t0 = 15950 s. The wearer was at 173.36 m with a 30 s speed of +0.03 m/s. S01 lines 689–696 (role 2) ended in the cue window, and the wearer had climbed 10 m by 15989.6 s. The retained 30 s speed range widens to −0.08 to +1.73 m/s.
+
+**What it can and cannot show.** These are the first deep level times with an annotated other-voice coda. A climb began soon after 12 of them. But every one of the 40 level cases had a cue, so there is no uncued level comparison on that tag. All rises come from one recording on one date, and consecutive grid times are not independent. The rival from the plan (a shared state, such as a group starting to ascend while others call) fits these runs as well as a prompt does.
+
+**Frozen rule on all 16 tags (post hoc scope).** 693 retained times on 8 dates, 306 with a cue and 12 rises (12/306 after a cue, 0/387 otherwise). Only 2015-03-02 is scorable. Its held-out gain is 0, because the training dates contain no rise. With 1 scorable date out of the 3 required, the verdict is **evidence gap**, the same as for the 13 tags. The rotation null was not run. The independent checker reproduces every count and every per-date gain to within 1e−6.
 
 **Next decisive test.** Run a coda detector over continuous tag audio from the bottom phase, for example the [S07](../../SOURCES.md#s07-wham-clips) clips or new tags. Find codas made by other whales while the wearer is level at depth. Then rerun this frozen scorer with those marks as the cue and the same leave-one-date-out comparison.
 

@@ -7,6 +7,10 @@ medians and a Newton solver with Gaussian elimination. SciPy is used only to rea
 the .mat files.
 
     python -I experiments/deep_rise_check.py "$D"
+
+After the frozen 13-tag sets it prints a post hoc extension (added after review
+of PR #362): the three tags unavailable at first scoring (061b, 085a, 114b)
+alone, and all 16 tags on the frozen 50 m / 120 s rules.
 """
 import bisect
 import csv
@@ -20,7 +24,9 @@ from pathlib import Path
 from scipy.io import loadmat
 
 TAGS = "106a 106b 119a 119b 078a 078b 078c 090a 090b 091a 091b 100a 100b".split()
-RELEASE = dict(zip("106a 106b 119a 119b 078a 090b".split(), (30655, 32175, 33470, 31620, 35600, 32485)))
+ADDED = "061b 085a 114b".split()   # post hoc: unavailable at first scoring
+RELEASE = dict(zip("106a 106b 119a 119b 078a 090b 061b 085a 114b".split(),
+                   (30655, 32175, 33470, 31620, 35600, 32485, 26830, 34260, 23390)))
 
 
 def verify(root, rel):
@@ -201,9 +207,11 @@ def main(root):
     dates = read_dates(root)
     bad = duplicates(rows, dates)
     print("flagged role-1 duplicates:", len(bad))
-    for deep, hist in ((50, 120), (20, 300)):
+    runs = [("frozen 13 tags", TAGS, 50, 120), ("frozen 13 tags", TAGS, 20, 300),
+            ("POST HOC added tags", ADDED, 50, 120), ("POST HOC all 16 tags", TAGS + ADDED, 50, 120)]
+    for name, tags, deep, hist in runs:
         allc, tot = [], defaultdict(int)
-        for tag in TAGS:
+        for tag in tags:
             y, mth, dy = dates[tag]
             m = loadmat(verify(root, "S06/sw%02d_%sprh10.mat" % (y % 100, tag)), squeeze_me=True, variable_names=["p"])
             d = Depth(m["p"])
@@ -213,8 +221,12 @@ def main(root):
             allc += cs
             for k_, v in why.items():
                 tot[k_] += v
-        print(f"\ndepth >= {deep} m, window {hist} s:", dict(tot), "total", sum(tot.values()))
+        print(f"\n{name}, depth >= {deep} m, window {hist} s:", dict(tot), "total", sum(tot.values()))
         print("  retained", len(allc), "cue", int(sum(c["cue"] for c in allc)), "rise", int(sum(c["y"] for c in allc)))
+        level = [c for c in allc if -0.1 <= c["x"][1] <= 0.3]
+        print("  level", len(level), "level with cue", int(sum(c["cue"] for c in level)),
+              "rises after cue", int(sum(c["y"] for c in allc if c["cue"])),
+              "rises from level", int(sum(c["y"] for c in level)))
         for dd, g in brier_by_date(allc).items():
             print(f"  check {dd} gain {g:+.12f}")
 

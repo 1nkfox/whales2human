@@ -4,6 +4,11 @@ Implements experiments/deep-rise-plan.md. Needs NumPy and SciPy:
 
     python -I experiments/deep_rise.py "$D" [--test] [--details]
 
+The frozen primary result is scored on the 13 tags in TAGS. A post hoc
+extension (added after review of PR #362) then reports the three tags
+that were unavailable to the first run (061b, 085a, 114b) separately,
+and the frozen decision rule applied to all 16 tags.
+
 D holds S01/, S19A/ and S06/ as listed in experiments/inputs.sha256.
 All times are seconds on each tag's own clock. Indexes are floor(10 t).
 """
@@ -29,12 +34,14 @@ DEEP, RISE, STILL = 50.0, 10.0, -0.1
 LAM = 1.0
 TOL = Decimal("0.002")
 FLAGS = {"106a": 30655, "106b": 32175, "119a": 33470, "119b": 31620,
-         "078a": 35600, "090b": 32485}   # W02 release flags, file seconds
+         "078a": 35600, "090b": 32485,    # W02 release flags, file seconds
+         "061b": 26830, "085a": 34260, "114b": 23390}  # W02 flags (experiments/dive.py), post hoc tags
 TAGS = ("106a", "106b", "119a", "119b", "078a", "078b", "078c",
         "090a", "090b", "091a", "091b", "100a", "100b")
-EXCLUDED = {"133a": "clock dispute (#295)", "133b": "clock dispute (#295), 12.5 Hz",
-            "061b": "input unavailable", "085a": "input unavailable",
-            "114b": "input unavailable"}
+EXCLUDED = {"133a": "clock dispute (#295)", "133b": "clock dispute (#295), 12.5 Hz"}
+# Unavailable (HTTP 403) when the plan was frozen and first scored; now present and
+# hash-checked. Reported separately as a post hoc extension, never in the frozen 13.
+ADDED = ("061b", "085a", "114b")
 LATER = (date(2015, 4, 1), date(2015, 4, 10))
 SEED = 20261220
 
@@ -255,7 +262,7 @@ def score(cases, cue="cue", base_pred=None, quiet=False, label=""):
     return dict(eq=eq, wins=wins, scorable=len(sc), pooled=pooled, per=per, pb=pb)
 
 
-def build(root, verbose=True):
+def build(root, verbose=True, tag_list=TAGS):
     dates = tag_dates(root)
     rows = dialogues(root)
     flagged = flag_duplicates(rows, dates)
@@ -266,10 +273,13 @@ def build(root, verbose=True):
         print("Excluded tags before scoring:")
         for t, why in EXCLUDED.items():
             print(f"  {t}: {counts.get(t, 0)} S01 rows, {why}")
-        other = sorted(set(counts) - set(TAGS) - set(EXCLUDED))
+        for t in ADDED:
+            print(f"  {t}: {counts.get(t, 0)} S01 rows, unavailable at first scoring; "
+                  "reported in the post hoc extension below")
+        other = sorted(set(counts) - set(TAGS) - set(EXCLUDED) - set(ADDED))
         print(f"  no local S06 10 Hz file: {', '.join(other)} ({sum(counts[t] for t in other)} rows)")
     grid, tags = [], {}
-    for tag in TAGS:
+    for tag in tag_list:
         year = dates[tag].year % 100
         m = loadmat(checked(root, f"S06/sw{year}_{tag}prh10.mat"), squeeze_me=True,
                     variable_names=["p", "fs"])
@@ -381,24 +391,28 @@ def rotate(cases, tags, rng):
     return [cue_of(c["t0"], out[c["tag"]]) for c in cases]
 
 
-def main(root, details=False, rotations=999):
-    grid, tags, flagged, dates = build(root)
-    print("\nGrid times by tag and reason")
-    reasons = ["coverage", "shallow", "rising", "no recent annotation", "duplicate", None]
-    print("  tag   date        " + "  ".join(f"{(r or 'retained')[:10]:>10s}" for r in reasons) + "   total")
+REASONS = ["coverage", "shallow", "rising", "no recent annotation", "duplicate", None]
+
+
+def reason_table(grid, tag_list, dates):
+    print("  tag   date        " + "  ".join(f"{(r or 'retained')[:10]:>10s}" for r in REASONS) + "   total")
     tot = Counter()
-    for tag in TAGS:
+    for tag in tag_list:
         c = Counter(r["reason"] for r in grid if r["tag"] == tag)
         tot.update(c)
-        print(f"  {tag}  {dates[tag]}  " + "  ".join(f"{c[r]:10d}" for r in reasons) + f"  {sum(c.values()):6d}")
-    print("  all               " + "  ".join(f"{tot[r]:10d}" for r in reasons) + f"  {sum(tot.values()):6d}")
+        print(f"  {tag}  {dates[tag]}  " + "  ".join(f"{c[r]:10d}" for r in REASONS) + f"  {sum(c.values()):6d}")
+    print("  all               " + "  ".join(f"{tot[r]:10d}" for r in REASONS) + f"  {sum(tot.values()):6d}")
     assert sum(tot.values()) == len(grid)
     cases = [r for r in grid if r["reason"] is None]
     print(f"  reconciled: {len(grid)} grid times = {len(grid) - len(cases)} excluded + {len(cases)} retained")
     print(f"  blocked by cross-view duplicates: {tot['duplicate']} grid times "
           f"(would otherwise have passed every earlier check)")
+    return cases
 
-    prim = score(cases, label="Primary")
+
+def decide(cases, tags, rotations, label):
+    """The frozen decision rule from the plan."""
+    prim = score(cases, label=label)
     print(f"  retained v30 range {min(c['v30'] for c in cases):+.2f} to {max(c['v30'] for c in cases):+.2f} m/s; "
           f"largest |per-date gain| {max(abs(q['gain']) for q in prim['per'].values()):.1e}")
     if prim["scorable"] < 3:
@@ -418,6 +432,63 @@ def main(root, details=False, rotations=999):
         ok = prim["eq"] > 0 and prim["wins"] * 2 > prim["scorable"] and prim["eq"] > q95
         verdict = "supported" if ok else "refuted"
     print(f"  VERDICT: {verdict}")
+    return prim, verdict
+
+
+def runs(times, step=STEP):
+    """Group sorted grid times into runs of consecutive grid steps."""
+    out = []
+    for t in sorted(times):
+        if out and t - out[-1][-1] == step:
+            out[-1].append(t)
+        else:
+            out.append([t])
+    return out
+
+
+def extension(root, cases13, tags13, rotations):
+    """Post hoc (added after review of PR #362): the three tags that were unavailable
+    at first scoring, reported separately, then the frozen rule on all 16 tags."""
+    print("\n" + "=" * 78)
+    print("POST HOC EXTENSION (not part of the frozen 13-tag result): tags", ", ".join(ADDED))
+    print("  Same frozen rules; coverage ends at W02 release flags minus 30 s "
+          f"({', '.join(f'{t} {FLAGS[t]}' for t in ADDED)}).")
+    grid, tags, _, dates = build(root, verbose=False, tag_list=ADDED)
+    print("\nGrid times by tag and reason, added tags")
+    cases = reason_table(grid, ADDED, dates)
+    print("\n  tag   date        retained  other-cue  level  level+cue  rises  rises|cue  rises|level")
+    for tag in ADDED:
+        g = [c for c in cases if c["tag"] == tag]
+        lv = [c for c in g if state(c["v30"]) == "level"]
+        print(f"  {tag}  {dates[tag]}  {len(g):8d}  {sum(c['cue'] for c in g):9d}  {len(lv):5d}  "
+              f"{sum(c['cue'] for c in lv):9d}  {sum(c['rise'] for c in g):5d}  "
+              f"{sum(c['rise'] for c in g if c['cue']):9d}  {sum(c['rise'] for c in lv):11d}")
+    lv = [c for c in cases if state(c["v30"]) == "level"]
+    print(f"  level cases without a cue: {sum(1 - c['cue'] for c in lv)} of {len(lv)}")
+    ups = [c for c in cases if c["rise"]]
+    print(f"  rises: {len(ups)} on {len({c['date'] for c in ups})} date(s), "
+          f"{len({c['tag'] for c in ups})} tag(s)")
+    for tag in ADDED:
+        for run in runs([c["t0"] for c in ups if c["tag"] == tag]):
+            near = [r["row"] for r in tags[tag]["rows"]
+                    if r["role"] != 1 and run[0] - CUE < r["end"] <= run[-1]]
+            print(f"    {tag} run {run[0]}-{run[-1]} s: {len(run)} grid times; "
+                  f"other-voice S01 rows ending in the cue windows: {min(near)}-{max(near)}")
+    print("  rise cases: tag t0 depth v30 v10 own cue state")
+    for c in ups:
+        print(f"    {c['tag']} {c['t0']} {c['depth']:.2f} {c['v30']:+.3f} {c['v10']:+.3f} "
+              f"{c['own']} {c['cue']} {state(c['v30'])}")
+    score(cases, label="Added tags alone (post hoc, no verdict)")
+    print("\nFrozen decision rule on all 16 tags (post hoc scope)")
+    return decide(cases13 + cases, {**tags13, **tags}, rotations,
+                  label="All 16 tags (post hoc)")
+
+
+def main(root, details=False, rotations=999):
+    grid, tags, flagged, dates = build(root)
+    print("\nGrid times by tag and reason (frozen 13 tags)")
+    cases = reason_table(grid, TAGS, dates)
+    prim, verdict = decide(cases, tags, rotations, label="Primary (frozen, 13 tags)")
     describe(grid, tags, dates, rows_flagged=flagged)
     print("\nDrop one date from training and testing, refit")
     for d in sorted({c["date"] for c in cases}):
@@ -437,6 +508,7 @@ def main(root, details=False, rotations=999):
         for c in cases:
             print(f"  {c['tag']} {c['t0']} {c['depth']:.3f} {c['v30']:+.4f} {c['v10']:+.4f} "
                   f"{c['own']} {c['cue']} {c['rise']}")
+    extension(root, cases, tags, rotations)
     return prim, verdict
 
 
