@@ -1,9 +1,11 @@
 # T-132 · Does a whale's next pitch cycle run late after a coda?
 
-**A 300 ms delay improved only 90 of 213 forecasts.** All seven
-forecasts improved on one day, April 29. But the model had fitted the
-slowest rhythm it allowed in all seven cases. Allowing slower rhythms
-made the delay lose on that day and on every other date tested.
+**A 300 ms delay improved only 90 of 213 development forecasts.**
+The whale could already be following a slower pitch cycle. On April 29
+the delay won all seven times, each time at the model's slowest
+allowed rhythm. Extending the range from 0.20–0.40 to 0.15–0.40 Hz
+made the delay lose on every date. Mean correlation fell by .0856
+with the delay in development and by .0921 on transfer.
 
 There is a way to see the problem without any whale data. Generate a
 smooth wave that repeats every 5.56 s. Ask a model whose longest period
@@ -121,7 +123,15 @@ we checked the same sequence of gaps on another tag after scoring.
 zero moving the offset by 30 s. The two cases on the disputed
 [119b recording](https://github.com/DenisSergeevitch/whales2human/pull/71)
 gave +.1390 and the 16 on 090b gave −.0789. Both groups lost on the
-wider grid. At row 2404 on 090b delay turned +.5723 into −.0893.
+wider grid.
+
+On 090b, row 2404 matched focal row 2119 on 090a. The offset
+between onset times (090a minus 090b) was +1449.7633 s. The largest
+gap difference was .1750 ms. Before the first click at 11588.5897 s
+on 090b, pitch had already risen from −5.01° at 11585.6 s to +5.78°
+at 11588.5 s. The match supports the cue timing but cannot establish
+a new response. Delaying the forecast lowered correlation from
++.5723 to −.0893.
 
 A separate check required the median spacing of pulses **within**
 clicks to differ from the wearer's typical value by more than .10 ms.
