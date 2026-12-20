@@ -62,3 +62,27 @@ independently and compare marked starts across releases.
 Run `python -I experiments/search_gap.py INPUTS --cases`. Report
 all exclusions, scores, misses and source locators. If the rule fails,
 test it next only on new pairs with measured arrivals and prey.
+
+## Freeze before the paired run
+
+20 December · [#292](https://github.com/DenisSergeevitch/whales2human/pull/292)
+· [first plan](https://github.com/Waland2/whales2human/commit/b4081451a7a66eb4e66bebebbff5e34cae5ebc8d).
+Fourteen RC end times occur twice on the same tag. Thirteen pairs
+also share start and median gap. Reject any tied latest ending
+before reading the cue. Use the same rule for optional B information
+and count distinct BUZZ onsets in the train-file cross-check.
+Require the entire target minute inside the common attachment period
+in S101T Table 3.7. Use the minute table's own clock for both tags.
+
+[Scorer](search_gap.py) fixes the prior five-minute summaries,
+baseline flags and a 30–180 s window on both tags. Check ±10 s
+on A, the first use of each A train, and no marked starts in five
+minutes with latest stroke count ≤ five-minute mean. Compare available
+position estimates at A onset and the nearest B mark within ±60 s.
+Describe estimates either side of 5 km. These reconstructed tracks
+can use later fixes, so they play no part in selection or prediction.
+
+Synthetic rehearsal checked the clock bounds, missing-history guard,
+latest-train rejection and forecast arithmetic. Fixed the artificial
+row labels and a summary that reused the original gains when changing
+the outcome labels. No paired outcomes or threshold changes.
