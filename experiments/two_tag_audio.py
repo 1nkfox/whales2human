@@ -2,7 +2,7 @@
 
 import argparse
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from itertools import accumulate, product
 from pathlib import Path
 
@@ -34,15 +34,14 @@ def anchors(x, y=None):
     return np.array(times)
 
 
-def scan(points, rate, pattern, nx):
-    """One row per candidate X1, nearest qualifying peak within 1 ms per mark."""
+def residuals(points, rate, pattern):
+    """Nearest peak distance (ms) for each offset and mark."""
     if not len(points):
-        return np.empty((0, 2), dtype=int)
+        return np.empty((0, len(pattern)))
     targets = points[:, None] + pattern * rate
     i = np.searchsorted(points, targets)
     padded = np.r_[-np.inf, points, np.inf]
-    hit = np.minimum(targets - padded[i], padded[i + 1] - targets) <= rate / 1000
-    return np.column_stack((hit[:, :nx].sum(axis=1), hit[:, nx:].sum(axis=1)))
+    return np.minimum(targets - padded[i], padded[i + 1] - targets) * (1000 / rate)
 
 
 def april(root, unpack):
@@ -59,41 +58,140 @@ def april(root, unpack):
         shifted = pattern.copy()
         shifted[5:] += .030
         trials[tag + "+30"] = shifted
-    best, totals = {}, Counter()
+    totals, files = Counter(), defaultdict(set)
+    spans = [sum(rows[r]["gaps"]) for r in (2720, 2721, 2790, 2791)]
+    crops = []
     channels = 0
     for clip in range(1, 1502):
         rate, pcm = clips.pcm(wav, clip)
+        if rate == 120000 and min(abs(len(pcm) / rate - 1 - s) for s in spans) <= .001:
+            crops.append(clip)
         mask = peaks(filtered(pcm, rate), round(rate / 1000))
         for channel, track in enumerate(mask.T, 1):
             channels += 1
             points = np.flatnonzero(track)
             if clip in (1258, 1260):
                 control = anchors(rows[{1258: 56, 1260: 58}[clip]])
-                scores = scan(points, rate, control, len(control))
-                print("known", clip, channel, len(control), "clicks, full anchors (s)",
-                      (points[scores[:, 0] == len(control)] / rate).round(6))
-            if not len(points):
-                continue
+                distance = residuals(points, rate, control).max(axis=1)
+                for tol in (1, .15):
+                    starts = points[distance <= tol] / rate
+                    nearby = starts[abs(starts - .5) <= .001]
+                    print("known", clip, channel, tol, "ms", len(starts), "near 0.5 s", nearby.round(6))
             for name, pattern in trials.items():
-                scores = scan(points, rate, pattern, 5)
-                # Rank by total marks, breaking ties in favour of a full X.
-                i = (scores @ [11, 10]).argmax()
-                x, y = map(int, scores[i])
-                rank = (x + y, x)
-                if name not in best or best[name][0] < rank:
-                    best[name] = (rank, clip, channel, round(points[i] / rate, 6), x, y)
-                hits = np.flatnonzero((scores[:, 0] == 5) & (scores[:, 1] >= 3))
-                totals[name] += len(hits)
-                for k in hits:
-                    print("candidate", name, clip, channel, points[k] / rate, scores[k])
-    print("S07", channels, "channels")
-    for name in trials:
-        print(name, "hits", totals[name], "best clip, channel, time, X, Y", *best[name][1:])
+                distance = residuals(points, rate, pattern)
+                for tol in (1, .15):
+                    hits = (distance <= tol)
+                    good = hits[:, :5].all(axis=1) & (hits[:, 5:].sum(axis=1) >= 3)
+                    key = (name, tol)
+                    totals[key] += int(good.sum())
+                    if good.any():
+                        files[key].add(clip)
+                        if tol == .15:
+                            for k in np.flatnonzero(good):
+                                print("tight", name, clip, channel, points[k] / rate,
+                                      "errors (ms)", distance[k].round(3))
+    print("S07", channels, "channels, 120 kHz crop candidates", crops)
+    for key, n in totals.items():
+        print(*key, "ms, hits", n, "in", len(files[key]), "clips")
+
+
+RATE = 60000
+MS = RATE // 1000
+
+
+def as_order_row(call):
+    return dict(row=call.row, t=call.marks[0] / RATE, gaps=list(np.diff(call.marks) / RATE))
+
+
+def pulse(wave, center):
+    """Offsets (samples) of strongest and first peaks, plus nearest rival."""
+    window = wave[center - 50 * MS:center + 50 * MS + 1]
+    if len(window) != 100 * MS + 1:
+        raise ValueError("Insufficient local coverage")
+    threshold = 6 * np.median(window)
+    local = ndimage.maximum_filter1d(window, 2 * MS + 1)
+    offsets = np.flatnonzero((window == local) & (window > threshold)) - 50 * MS
+    near = offsets[abs(offsets) <= 2 * MS]
+    other = offsets[(abs(offsets) > 2 * MS) & (abs(offsets) <= 10 * MS)]
+    strongest = np.argmax(wave[center - 2 * MS:center + 2 * MS + 1]) - 2 * MS
+    detected = wave[center + strongest] > threshold
+    return (int(strongest) if detected else None, int(near[0]) if len(near) else None,
+            int(other[np.argmin(abs(other))]) if len(other) else None)
+
+
+def fmt(value):
+    return "-" if value is None else f"{value / MS:.3f}"
+
+
+def inspect_pair(pair, source, waves, seen):
+    flags = []
+    print("pair", pair["tag_a"], pair["tag_b"], pair["class"], pair["abstained"] or "pass",
+          "adjacent", pair["adjacent"], "lag contrast (ms)", pair["d_diff_ms"])
+    for tag in ("a", "b"):
+        name = pair["tag_" + tag]
+        x, y = (source[name, pair[k + "_row_" + tag]] for k in ("x", "y"))
+        flags.append((x.role, y.role))
+        start, second = x.marks[:2]
+        later, next_mark = y.marks[:2]
+        offsets = []
+        for row, t in ((x.row, start), (y.row, later), (x.row, second)):
+            key = name, row, t
+            if key not in seen:
+                seen[key] = pulse(waves[name], t), pulse(waves[name], t + 30 * MS)
+            offsets.append(seen[key][0])
+        margins = []
+        for peak in (0, 1):
+            y1, x2 = offsets[1][peak], offsets[2][peak]
+            margins.append(None if y1 is None or x2 is None else later + y1 - second - x2)
+        print(" ", tag, x.row, y.row, "flags", x.role, y.role, "lag", fmt(later-start),
+              "margins [marked, strongest, first, Y2]", *map(fmt, [later-second, *margins, next_mark-second]),
+              "ms, offsets [strongest/first/rival] X1 Y1 X2",
+              *("/".join(map(fmt, o)) for o in offsets))
+    return flags in ([(1, 0), (0, 1)], [(0, 1), (1, 0)])
+
+
+def replay(root):
+    calls, audio = may.may_inputs(root / "S04")
+    source = {c.key: c for group in calls.values() for c in group}
+    waves = {key: filtered(wave, RATE) for key, wave in audio.items()}
+    a, b = ([name for name in calls if name.startswith("sw140" + tag)] for tag in "ab")
+    for tolerance in (.001, .002):
+        print("May gap tolerance (ms)", tolerance * 1000)
+        pairs, used = [], set()
+        for first, second in product(a, b):
+            views = {name: list(map(as_order_row, calls[name])) for name in (first, second)}
+            _, matched, *_ = order.copies(*views.values(), tolerance, True)
+            for c in matched:
+                keys = {(first, c["row_a"]), (second, c["row_b"])}
+                if used & keys:
+                    raise ValueError("Reused call across clip pairs")
+                used.update(keys)
+            local, notes = order.analyse(views, tolerance, dates={"140": "2018-05-20"})
+            print(*notes)
+            pairs.extend(local)
+        retained, strict, seen = [], [], {}
+        for pair in pairs:
+            reciprocal = inspect_pair(pair, source, waves, seen)
+            if not pair["abstained"]:
+                retained.append(pair)
+                if reciprocal:
+                    strict.append(pair)
+        print("linked", len(used)//2, "close", len(pairs), "abstained",
+              dict(Counter(p["abstained"] for p in pairs if p["abstained"])))
+        print(order.line("retained", retained), order.verdict(retained))
+        print(order.line("also reciprocal", strict))
+        for i, name in enumerate(("marks", "+30 ms")):
+            peaks_found = [value[i] for value in seen.values()]
+            print(name, len(peaks_found), "strongest, first, rival",
+                  *(sum(v[k] is not None for v in peaks_found) for k in range(3)))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
-    parser.add_argument("--unpack", action="store_true")
+    parser.add_argument("--unpack", action="store_true", help="extract S07 into a fresh wav directory")
+    parser.add_argument("--may-only", action="store_true")
     args = parser.parse_args()
-    april(args.root, args.unpack)
+    if not args.may_only:
+        april(args.root, args.unpack)
+    replay(args.root)
