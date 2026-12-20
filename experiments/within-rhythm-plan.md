@@ -173,3 +173,16 @@ before reporting any wearer result. Apply the same duplicate rule to
 all 30 views, with no new targets. Inspect the links for every a-tag
 triple at four-gap and full length. Report any changes alongside the
 original. These are the same events and the same forecast.
+
+**Worksheet check.** Of the 15 slots on a-tag May triples, only
+a15 row 18 (B) links by the 2 ms rule, to nonfocal b19 row 14.
+No score changes. A17/b13 have similar first three gaps but differ
+on the fourth. P16 has no corresponding marked row. For this one
+audio pass, compare the #108 within-recorder P and B pulses too.
+Using the 15/19 pair from T-202, check for pulse energy on b19
+at all 15 expected times by the median offset of the independent
+full-length links (exclude these three rows). Search ±10 ms, compare
+±50 ms decoys with the same search, same #108 peak strength criterion.
+Show all candidate deviations from this offset and competing marks.
+A peak supports coverage, not a unique source. This retrospective
+audit cannot change the forecast or certify a direct path.
