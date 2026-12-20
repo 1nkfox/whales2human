@@ -7,8 +7,9 @@ the primary implementation. Run with the same pinned S01 CSV.
 import csv
 import hashlib
 import sys
-from collections import Counter, defaultdict, deque
+from collections import Counter, defaultdict
 from decimal import Decimal as D
+from fractions import Fraction
 from itertools import combinations
 from pathlib import Path
 
@@ -33,31 +34,38 @@ def opening(g):
     return 'other'
 
 
-def check_shifts(blocks):
-    # Shift the returns instead of the cues and combine block frequencies.
-    total = Counter({0: 1})
-    expected = 0
+def check_alignments(blocks):
+    """Shift the returns, then combine frequency tables across mixed blocks."""
+    totals = Counter({0: 1})
+    expected = Fraction()
     observed = 0
-    for group in blocks.values():
-        _, cues, returns = zip(*sorted(group))
+    for (rec, role, start), block in sorted(blocks.items()):
+        _, _, cues, returns = zip(*sorted(block))
         if len(set(cues)) < 2:
             continue
-        outcomes = deque(returns)
-        observed += sum(x and y for x, y in zip(cues, returns))
-        expected += sum(cues) * sum(returns) / len(group)
-        new = Counter()
-        for _ in group:
-            outcomes.rotate()
-            hits = sum(x and y for x, y in zip(cues, outcomes))
-            for old, count in total.items():
-                new[old + hits] += count
-        total = new
-    print(f'Shift check: {observed} vs {expected:.6f}, frequencies {sorted(total.items())}')
+        n = len(block)
+        expected += Fraction(sum(cues) * sum(returns), n)
+        hits = [sum(a and b for a, b in zip(cues, returns[k:] + returns[:k]))
+                for k in range(n)]
+        observed += hits[0]
+        frequency = Counter(hits)
+        print(f'  {rec} role {role} bin {start}s observed {hits[0]}, '
+              f'offsets by match count {dict(sorted(frequency.items()))}')
+        combined = Counter()
+        for count, ways in totals.items():
+            for extra, shifts in frequency.items():
+                combined[count + extra] += ways * shifts
+        totals = combined
+    mean = Fraction(sum(k * v for k, v in totals.items()), totals.total())
+    if mean != expected:
+        raise ValueError('Rotation mean disagrees with the marginal split counts')
+    tail = sum(v for k, v in totals.items() if k >= observed)
+    print(f'Post hoc: {observed} observed, {expected} expected, {tail}/{totals.total()} tied or higher')
 
 
 def check(path):
     if hashlib.sha256(path.read_bytes()).hexdigest() != '1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2':
-        raise ValueError('Unexpected S01 bytes')
+        raise ValueError('S01 bytes do not match SOURCES.md')
     records, by_tag = defaultdict(list), defaultdict(list)
     with path.open(newline='', encoding='utf-8-sig') as f:
         for number, row in enumerate(csv.DictReader(f), 2):
@@ -92,9 +100,10 @@ def check(path):
                     if b[3] == '1' and b[7] is not None and similar(a,b):
                         bad.update((a[0],b[0]))
     print(f'Flagged {len(bad)}; cross-REC same-tag duplicate rows {len(same_tag_duplicates)}')
+    blocks = defaultdict(list)
     for broaden in (False, True):
         rows = []
-        timing, blocks = defaultdict(Counter), defaultdict(list)
+        timing = defaultdict(Counter)
         for rec, calls in records.items():
             if rec[:6] not in PRIMARY:
                 continue
@@ -114,17 +123,14 @@ def check(path):
                 lag = target[4]-cue[6]
                 if {prior[0],cue[0],target[0]} & bad or lag > 8:
                     continue
+                window = 'underway' if lag <= 0 else 'within margin' if lag <= D('.25') else 'forecast window'
+                timing[window, cue[7]=='split'][target[7]] += 1
                 if lag <= D('.25'):
-                    window = 'underway' if lag <= 0 else 'within margin'
-                    timing[window, cue[7]=='split'][target[7]] += 1
                     if not broaden and cue[7] == target[7] == 'split':
                         print('early match', prior[0], cue[0], target[0], 'lag ms', lag*1000)
                     continue
                 if target[7] is None:
                     continue
-                if broaden:
-                    key = rec, cue[3], (cue[6]-cue[4]) // D('.2')
-                    blocks[key].append((cue[4], cue[7]=='split', target[7]=='split'))
                 feature = [prior[6]-prior[4], cue[4]-prior[4]]
                 counts, fractions = [], []
                 for role in ('1','other'):
@@ -135,14 +141,15 @@ def check(path):
                 feature += counts+fractions+[cue[6]-cue[4]]
                 if broaden:
                     feature += [prior[7]=='regular',prior[7]=='split']
+                    bin_start = ((cue[6] - cue[4]) // D('.2')) * D('.2')
+                    blocks[rec, cue[3], bin_start].append(
+                        (cue[4], cue[0], cue[7] == 'split', target[7] == 'split'))
                 rows.append((GROUP[cue[2]],prior[0],cue[0],target[0],cue[7]=='split',target[7]=='split',feature))
         print(f'\n{"Broadened" if broaden else "Primary"}: {len(rows)} cases; duplicate rows used '
               f'{len({r[i] for r in rows for i in (1,2,3)} & same_tag_duplicates)}')
         for (window, split), counts in sorted(timing.items()):
             print(window, 'split cue', split, counts['split'], 'of', counts.total()-counts[None],
                   'valid, invalid', counts[None])
-        if broaden:
-            check_shifts(blocks)
         for exposed in (True, False):
             outcomes = [r[5] for r in rows if r[4] == exposed]
             print('all', exposed, sum(outcomes), len(outcomes))
@@ -169,6 +176,7 @@ def check(path):
             print(f'  Brier {np.mean(errors):.8f}')
         for r,p,q in zip(rows,*predictions):
             print(f'case {r[1]} {r[2]} {r[3]} {int(r[4])} {int(r[5])} {p:.8f} {q:.8f}')
+    check_alignments(blocks)
 
 
 if __name__ == '__main__':
