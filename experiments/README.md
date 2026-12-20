@@ -46,20 +46,6 @@ To compare checksums for the files you have, run this from the checkout on macOS
 grep '  S04/' experiments/inputs.sha256 | (cd "$D" && shasum -a 256 -c -)
 ```
 
-## The same cue on two tags
-
-[Plan](phase-witness-plan.md) · [T02 results](../theories/failed/phase-witness.md) · [#303](https://github.com/DenisSergeevitch/whales2human/pull/303)
-
-Use only the [S01 dialogue CSV](#start-with-one-file) under the external directory D. Both scripts check its hash. Use Python 3.11 or later from the repository root. No third-party packages or manual matches are required.
-
-```sh
-python3 -I experiments/phase_witness.py "$D" > "$D/witness.tsv" 2> "$D/witness.txt"
-python3 -I experiments/witness_recount.py "$D" > "$D/other.tsv" 2> "$D/other.txt"
-python3 -I experiments/check_phase_witness.py "$D/witness.tsv" "$D/other.tsv"
-```
-
-Expect 37 B pairs, 17 matched A prefixes and 16 full recoveries. The first log lists every failure by row, counts by recording, clock perturbations, controls and mean absolute errors in ms. Both headerless tables give left and right B rows, k, left A row and j, left sign, right local A row and j, right sign, matched A flag, full match flag and left and right next B gaps in ns. Rows count the header and click indices start at one. Positive means late. NA means the right local gate failed or the following mark was unavailable. Optionally pass the [#242 pairs.txt file](https://github.com/weals-theater/whales2human/blob/717942eee96888c376759d7b9f6ca59cef028a72/experiments/README.md#one-more-mark) as the third argument to check_phase_witness.py to check all B keys and continuation flags.
-
 ## Which recordings count
 
 The [Dominica dialogue file](../SOURCES.md#s01-dominica-dialogues) has 13 dates. Its development dates are 2014-04-16, 2014-04-24, 2014-04-29, 2015-03-02, 2015-03-19, 2015-03-26 and 2015-03-31. The six remaining dates from 2015-04-01 onward have already been scored. [F04](../theories/failed/dive-state.md) preserves the result. They cannot provide another unseen test. Do not select settings on them.
@@ -1604,3 +1590,39 @@ groups, and mean control error minus actual error. Expect 465027 and
 201364 combinations at least as good as observed, then 168719 for the
 strict Gulf repeat. The three differences in metres give source-only
 minus observed, source-only minus grouped, and grouped minus observed.
+
+## T-213 Next marked turn
+
+Use a Python 3.11+ environment with xlrd 2.0.2. Place the 27 unchanged
+[S04 launch sheets](#other-recordings) in an external directory D under
+S04 with the original filenames. Save the [S19A CSV](../SOURCES.md#s19a-retagged-deployment)
+as roles.csv directly under D. The script verifies the files.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/roles.csv"
+python -I experiments/next_turn.py "$D" --rows
+```
+
+See [plan](next-turn-plan.md) and [counts](../theories/failed/next-turn.md).
+No manual labeling. Each hit gives date, recording, A and B rows (header
+counts as one), roles, delay from A end in seconds, first intervening
+role or next, first B since onset, bounded window, next from end and
+first B from end. Summary lines give codas, anchor-role opportunities,
+bounded codas and unique hit targets before any boundary filter, then
+observed / mean shifted counts. Expect 107 / 74.705 overall, 44 / 32.430
+adjacent by onset and 59 / 42.035 by end. The last lines show ranges
+when omitting one date or recording.
+
+## The same cue on two tags
+
+[Plan](phase-witness-plan.md) · [T02 results](../theories/failed/phase-witness.md) · [#303](https://github.com/DenisSergeevitch/whales2human/pull/303)
+
+Use only the [S01 dialogue CSV](#start-with-one-file) under the external directory D. Both scripts check its hash. Use Python 3.11 or later from the repository root. No third-party packages or manual matches are required.
+
+```sh
+python3 -I experiments/phase_witness.py "$D" > "$D/witness.tsv" 2> "$D/witness.txt"
+python3 -I experiments/witness_recount.py "$D" > "$D/other.tsv" 2> "$D/other.txt"
+python3 -I experiments/check_phase_witness.py "$D/witness.tsv" "$D/other.tsv"
+```
+
+Expect 37 B pairs, 17 matched A prefixes and 16 full recoveries. The first log lists every failure by row, counts by recording, clock perturbations, controls and mean absolute errors in ms. Both headerless tables give left and right B rows, k, left A row and j, left sign, right local A row and j, right sign, matched A flag, full match flag and left and right next B gaps in ns. Rows count the header and click indices start at one. Positive means late. NA means the right local gate failed or the following mark was unavailable. Optionally pass the [#242 pairs.txt file](https://github.com/weals-theater/whales2human/blob/717942eee96888c376759d7b9f6ca59cef028a72/experiments/README.md#one-more-mark) as the third argument to check_phase_witness.py to check all B keys and continuation flags.

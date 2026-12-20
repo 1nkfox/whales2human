@@ -40,5 +40,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-195 · A partner’s level predicts the next three levels](sparring-level.md) | The update lost both ways and no cutoff cleared the marker-width check. | Use raw pulse levels and independent locations. |
 | [T-199 Trio choice](trio-choice.md) | A 10 m advantage for the nearer companion raised error on both dates. | Measure horizontal separation and prey layers. |
 | [T02 · The same intervening click survives a change of receiver](phase-witness.md) | Only 16 of 37 matched B prefixes also preserved the A prefix and timing sign. | Separate local timing agreement from source matching. |
+| [T-213 Next marked turn](next-turn.md) | Only 35.8% of the delayed excess survived requiring adjacency by onset. | Separate starts already known by the last click. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
