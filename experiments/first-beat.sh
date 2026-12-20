@@ -16,3 +16,6 @@ python3 -IB experiments/first_beat_alarm.py "$D" "$O/evidence" > "$O/evidence/al
 python3 -IB experiments/first_beat_match.py "$D" "$O/evidence" > "$O/evidence/match.log"
 python3 -IB experiments/first_beat_phase.py "$D" "$O/evidence" > "$O/evidence/phase.log"
 python3 -IB experiments/first_beat_phase_check.py "$D" "$O/evidence" > "$O/evidence/phase-check.log"
+if [ "$#" -ge 4 ]; then
+    python3 -IB experiments/first_beat_examples.py "$D" "$O/evidence" "$4" > "$O/evidence/examples.log"
+fi
