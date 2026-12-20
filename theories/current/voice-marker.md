@@ -1,4 +1,4 @@
-# Voice marker · Does each whale's pulse interval confirm who made the call?
+# T-71 · Voice marker · Does each whale's pulse interval confirm who made the call?
 
 **Question.** Every recipient test so far treats role `1` on a tag as the whale wearing that tag. Does a physical voice marker, the inter-pulse interval (IPI), confirm that label?
 
