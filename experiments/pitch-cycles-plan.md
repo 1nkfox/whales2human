@@ -46,3 +46,9 @@ Seven cases have a unique, clean complementary focal assignment. Five come from 
 Keep scorer `3639b96` and the plan's original thresholds. There were zero direction switches. The seven paired cases improved the mean over their three dates (0.01957008 → 0.01772108), reversing without 090a (0.00925616 → 0.00940548). Grouping all three dates with 5151 gave −1.110% on the full development sample.
 
 A separate calculation using integer time, sine and cosine fits, and penalized least squares in the original units initially used the **preceding** pitch window as its target. The mismatch exposed the indexing error in that check. Moving its target forward 100 ticks gave all 342 scored rows, seven tag pairs and every forecast and error within 0.000000005 of the printed values, plus the same rotation and sign counts. The original scorer did not change. Use that same check for transfer. On 103a the original S01 comparison is unavailable. The two S01 refits change development membership only. Use all seven original training dates for the primary test.
+
+### Transfer result and last stress test
+
+After lock `1e9eebb`, 26 eligible cases on 103a gave 0.13595929 → 0.13950681 (−2.609% gain), 7 helped and 19 hurt. One direction changed, from correct to incorrect. Cue SD was 0.463. The pre-click control gained 0.143%. The weaker-half model gained 2.809% but learned the opposite slope. Removing 061b from training gave a 0.349% gain, again with a reversed slope. The second calculation agreed on all 26 rows, both sets of errors and 453/999 rotations. **The transfer prediction failed.** Treat 12 April 2016 as used.
+
+One very fast opening (3115) stands out. Without refitting or changing the verdict, remove that decision, then omit each local stretch in turn, to see whether the loss relies on it. Check the spread of tempos. Also rotate only the transfer-day cues using the frozen development model, as the original rotation refits changed the training data too.
