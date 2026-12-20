@@ -19,6 +19,12 @@ them specifically as second views of sw140a 15 and 16. The two
 blocks share a day and were previously inspected. They do not
 supply new encounters or paired views of the original 28 sevens.
 
+The separate [receiver comparison in #202](https://github.com/DenisSergeevitch/whales2human/pull/202)
+by @ildarshidullin-png also uses 15/19 and 16/21. It compares spectral
+shape across event pairings. Here we compare early and late energy
+within each click. These analyses share May recordings and cannot
+count as independent replication.
+
 Compare three 2 ms windows at 0, 3.35 and 6.70 ms relative to each
 mark. Each window has its own mean removed. This avoids leaking late
 samples into early measurements and differs from the full-segment
