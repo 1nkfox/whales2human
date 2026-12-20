@@ -1299,6 +1299,20 @@ files for 14_114b, 14_119b, 15_061b, 15_078a, 15_085a, 15_090a and
 and [S58B](../SOURCES.md#s58b-spectral-labels) tables as follows.
 All inputs are SHA-256 checked. Tested on Python 3.14.8.
 
+## T-327 · Tempo and spectral change
+
+[T-327](../theories/failed/rhythm-peak-change.md) · [Plan](rhythm-peak-change/plan.md) · [Analysis](rhythm-peak-change/spectrum.py) · [Check](rhythm-peak-change/check.py)
+
+Set `D` to the external directory with the [S19A](../SOURCES.md#s19a-retagged-deployment) CSV, `codamd.csv` from [S58B](../SOURCES.md#s58b-spectral-labels) and `clickspec.csv` from [S182C](../SOURCES.md#s182c-click-spectra). Put the [S06](../SOURCES.md#s06-depth-and-posture) v2 `prh10.mat` files for 14_106a, 14_114b, 14_119b, 15_061b, 15_078a, 15_085a and 15_090b together in `M`. Tested with Python 3.14.7, NumPy 2.5.3 and SciPy 1.18.1.
+
+```sh
+F=experiments/rhythm-peak-change
+python3 -I "$F/spectrum.py" "$D" "$M" --details
+python3 -I "$F/check.py" "$D" "$M"
+```
+
+155 transitions on seven dates. Equal-date MSE .031205 → .032000 when adding mismatch. After a pulse screen .031163 → .031202. The gain appeared on only two dates with five cases between them. The training mean beat both models.
+
 ## Spectral changes between clicks
 
 [T-215](../theories/failed/spectral-change.md) · [Plan](spectral-change-plan.md)
