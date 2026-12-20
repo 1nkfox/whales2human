@@ -68,3 +68,17 @@ the whale, reception, and actual acoustic silence are unobserved.
 Use independent parsing and scoring to check decisive counts.
 Reproduce with a Python script and external workbook, checking
 against the separate pinned CSV when available.
+
+## Follow-up after review of #226
+
+The primary result stands for first free. It understates what a
+different timing rule can recover. Reproduce @GusevV1987's earlier
+[#159](https://github.com/DenisSergeevitch/whales2human/pull/159)
+independently here. The reviewer has already reported 5731/5731
+labels, 77/77 successors and 15/77 short gaps for this follow-up.
+Use one above the highest active track, default one, counting
+touches and ordering by onset then CSV row at nanosecond precision.
+Apply the same W01 comparison. Check strict overlap as a sensitivity.
+Verify using a separate row scan with earlier intervals, before
+consulting the supplied labels. These rows have already been used.
+No independent biological prediction or change to the original test.
