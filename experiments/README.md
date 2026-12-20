@@ -405,6 +405,37 @@ peaks name the sensor, tick, RMS/background ratio and competing
 peak offset. Buoy lookup uses Tetra-A at 100 kHz on each recorder
 from 852 to 874 seconds, hashing little-endian float32 bytes.
 
+## Missing coda
+
+[T-114](../theories/failed/masked.md) · @weals-theater with OpenAI Codex · [#114](https://github.com/DenisSergeevitch/whales2human/pull/114) · [Plan](masked-plan.md)
+
+In the external directory `D`, place the [S01 dialogue CSV](#start-with-one-file),
+[all 27 S04 worksheets and the S05 Haifa CSV](#other-recordings) and the
+[S19A retagged CSV](../SOURCES.md#s19a-retagged-deployment) as `Assayag/roles.csv`.
+Keep the original bytes. The [script](masked.py) checks the
+[launch hashes](inputs.sha256) and the retagged file's hash.
+
+Run from the repository root in a Python 3.12 virtual environment.
+
+```sh
+python3 -m pip install numpy==2.3.5 xlrd==2.0.1
+python3 -I experiments/masked.py "$D" --transfer --details > "$D/masked.txt"
+python3 -I experiments/masked_check.py "$D" "$D/independent.jsonl" --transfer --check "$D/masked.txt"
+python3 -I experiments/masked_audit.py "$D"
+```
+
+Expect 326 development and 63 transfer windows. The 2023 birth recording
+adds 1,419 masks from one encounter. The [independent replay](masked_check.py)
+checks 1,808 trains to within 1e-8. [Additional checks](masked_audit.py)
+enumerate rotation combinations and report count and rapid-train controls.
+Compare the date-averaged
+edit loss with and without the other voice's rhythms. A positive difference
+(base minus augmented) favors adding those rhythms. The detailed output
+keeps individual reconstructions and source rows outside the checkout.
+Each JSON line begins with `{`. Times are elapsed seconds after the first
+click, which is omitted. The four flank IDs give previous B, next B,
+previous A and next A in that order. See [the extra comparison](masked-checks.md).
+
 ## Later repertoire
 
 [Plan](later-repertoire-plan.md) · [analysis](later_repertoire.py) · [results](../theories/failed/later-repertoire.md).
@@ -526,6 +557,38 @@ with exact fractions and checked all 164 rotations. A direct-form
 filter with explicit sample windows matched the odd and even counts
 on 225 at 0 and 20 s and all 56 pairs of raw and filtered peaks.
 No manual selection or audio export.
+
+## Azores turns
+
+[T-117](../theories/failed/azores-turn.md) · [Plan](azores-turn-plan.md).
+Put [S01](../SOURCES.md#s01-dominica-dialogues) dialogues and all 27
+[S04](../SOURCES.md#s04-may-recordings) first sheets from
+[Other recordings](#other-recordings) under external D following
+[inputs.sha256](inputs.sha256). Add [S19A](../SOURCES.md#s19a-retagged-deployment)
+and [S117A](../SOURCES.md#s117a-azores-audit) as below. Tested with
+Python 3.14.8. The last two commands add the optional soundtrack
+check (1.10 GB). All hashes are checked on read.
+
+```sh
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/dswp-2014-2016-retagged-maor-2025.csv"
+curl -fLsS 'https://osf.io/download/y3htf/?version=1' -o "$D/Aco_audit_case1.csv"
+python3 -m venv "$D/turn-env"
+"$D/turn-env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1 av==19.1.0 xlrd==2.0.2
+"$D/turn-env/bin/python" -I experiments/azores_turn.py "$D" --details
+curl -fLsS 'https://osf.io/download/fvwcd/?version=1' -o "$D/Case1.mp4"
+"$D/turn-env/bin/python" -I experiments/azores_turn.py "$D" --audio
+```
+
+Expect 1,582 and 21 forecasts with savings −.0183766 and −.0325946.
+Each case gives day, file, anchor and next row including header, seconds
+apart, roles (1 = focal), history rows, four probabilities in report
+order and saving. The first soundtrack pass stopped because 62 one-tick
+steps break exact continuity at 44.1 kHz. Filter the decoded signal
+continuously and bin peaks by frame presentation times without padding.
+Expect .656, .607, .828 in offset order 0, −1, +1 seconds. A separate
+backward search and exact fractions reproduced every selection, role
+and probability within .000000051. A whole-signal direct-form filter,
+separate window selection and rank statistic matched all three results.
 
 ## Early entry
 
