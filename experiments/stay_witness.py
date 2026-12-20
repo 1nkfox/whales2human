@@ -80,7 +80,7 @@ def duplicate_times(calls):
             if a.tag != b.tag and all(abs(x-y) <= TOL for x, y in zip(a.gaps, b.gaps)):
                 blocked.update((a.line, b.line))
     print("disputed", len(blocked))
-    return {tag: [c.time[0] for c in rows if c.line in blocked] for tag, rows in calls.items()}
+    return blocked, {tag: [c.time[0] for c in rows if c.line in blocked] for tag, rows in calls.items()}
 
 
 class Track:
@@ -173,17 +173,19 @@ def match(calls, pairs, tol, same_count):
     return shifts, linked
 
 
-def select(calls, tracks, conflict, blocks, shifts, details):
+def select(calls, tracks, conflict, blocked, blocks, shifts, details, revised=False):
     seen, selected, cases = set(), [], []
+    screens = {}
     counts, recipients = Counter(), Counter()
     for tag in [*sorted(tracks), "133a", "133b"]:
         for c in sorted(calls[tag], key=lambda c: c.time[0]):
             if c.role != 1 or len(c.gaps) < 4:
                 continue
             i, j = c.time[0]//STEP, c.time[4]//STEP
+            n = 5 if revised else len(c.time)
             if tag not in tracks:
                 reason = "disputed-clock"
-            elif min(c.gaps) <= 0 or conflict[c.line] < len(c.time):
+            elif min(c.gaps[:n-1]) <= 0 or conflict[c.line] < n:
                 reason = "conflict"
             else:
                 t = tracks[tag]
@@ -194,12 +196,15 @@ def select(calls, tracks, conflict, blocks, shifts, details):
                         reason = "repeat"
                     else:
                         seen.add((tag, start))
-                        if any(start <= u <= c.time[4] for u in blocks[tag]):
+                        if revised and c.time[0] < start:
+                            print("crossing", c.line, start-c.time[0], int(c.line in blocked))
+                        if (revised and c.line in blocked) or any(start <= u <= c.time[4] for u in blocks[tag]):
                             reason = "duplicate"
                         else:
                             selected.append((c, start))
             counts[reason] += 1
-            if details:
+            screens[c.line] = reason
+            if details and not revised:
                 print("screen", c.line, tag, reason)
     for c, start in selected:
         for tag, t in tracks.items():
@@ -216,15 +221,18 @@ def select(calls, tracks, conflict, blocks, shifts, details):
                 if reason == "ok":
                     cases.append((c, tag, i, j))
             recipients[reason] += 1
-            if details:
+            if details and not revised:
                 print("recipient", c.line, tag, reason)
+    if revised:
+        print("revised", counts["conflict"], counts["shallow"], counts["ok"], len(cases))
+        return cases, screens
     print("caller", sum(counts.values()), sorted(counts.items()))
     print("receiver", sum(recipients.values()), sorted(recipients.items()))
     if counts != dict(ok=31, repeat=354, conflict=73, shallow=150, coverage=17,
                       duplicate=9, **{"disputed-clock": 31}) or recipients != dict(
                           ok=12, shallow=7, coverage=3, duplicate=1, **{"no-clock": 15}):
         raise ValueError("Check #325 screens")
-    return cases
+    return cases, screens
 
 
 def witness(c, tag, links, conflict):
@@ -307,6 +315,7 @@ def prior_votes(root, cases, tracks, shifts, by_id, manifest, details):
         if details:
             print("reference", r.line, r.tag, r.away, n, dates, ids, f"{d:.6f}")
     print("verified", len(library), len(days), sum((expected[r.line] >= 3) == r.away for r in library))
+    totals = defaultdict(Counter)
     for c, tag, i, j in cases:
         t = tracks[tag]
         k = round((c.time[0]+shifts[c.tag, tag][1])/STEP)-10
@@ -318,7 +327,9 @@ def prior_votes(root, cases, tracks, shifts, by_id, manifest, details):
         outside = [key for key, value, col in zip(("speed", "depth", "pitch", "age"),
                                                    test.x, zip(*(r.x for r in eligible)))
                    if not min(col) <= value <= max(col)]
-        ceiling = max(nearest(r, eligible)[-1] for r in eligible)
+        ceiling, distant = max((nearest(r, eligible)[-1], r.line) for r in eligible)
+        peak, deepest = max((r.x[1]*30, r.line) for r in eligible)
+        print("support", c.line, f"{test.x[1]*30:.6f}", f"{peak:.6f}", deepest, distant)
         n, dates, ids, d = nearest(test, eligible)
         print("vote", c.line, tag, k, len(eligible), test.away, int(t.speed[i-10] >= .9),
               n, dates, ids, f"{d:.6f}", f"{ceiling:.6f}", ",".join(outside) or "-", int(d > ceiling))
@@ -334,17 +345,30 @@ def prior_votes(root, cases, tracks, shifts, by_id, manifest, details):
                 print("remove", c.line, day, m, nd, peers)
         print("range", c.line, min(omissions), max(omissions), len(omissions),
               sum((m >= 3) == test.away for m in omissions))
+        for key in ("all", tag[:3], "later" if tag[:3] == "091" else "dev"):
+            totals[key].update(dict(scored=1, sound=int(c.fast() == test.away),
+                                    speed=int((t.speed[i-10] >= .9) == test.away),
+                                    vote=int((n >= 3) == test.away)))
+    for key, cnt in sorted(totals.items()):
+        print("hits", key, cnt["scored"], cnt["sound"], cnt["speed"], cnt["vote"])
 
 
 def run(root, details):
     calls, conflict = read_calls(root)
-    blocks = duplicate_times(calls)
+    blocked, blocks = duplicate_times(calls)
     groups = [[d[:3]+s for s in d[3:]] for d in PAIRS]
     pairs = [p for group in groups for p in combinations(group, 2)]
     shifts, _ = match(calls, pairs, TOL, True)
     links = [match(calls, pairs, limit, False)[1] for limit in (TOL, TOL//2)]
     tracks = {tag: Track(root, tag) for group in groups for tag in group}
-    cases = select(calls, tracks, conflict, blocks, shifts, details)
+    inputs = calls, tracks, conflict, blocked, blocks, shifts, details
+    cases, original = select(*inputs)
+    revision, updated = select(*inputs, revised=True)
+    changes = sorted((i, original[i], updated[i]) for i in original if original[i] != updated[i])
+    for change in changes:
+        print("changed", *change)
+    if cases != revision or changes != [(i, "conflict", "shallow") for i in (1411, 3015)]:
+        raise ValueError("Check updated #325 selection")
     reference = defaultdict(list)
     by_id = {c.line: c for rows in calls.values() for c in rows}
     with checked(root, "T211/long-return.csv").open() as f:
