@@ -454,6 +454,18 @@ prior, cue and target row. The last two columns are the paired probabilities.
 The [primary plan](split-switch-plan.md) and [later checks](split-switch-sensitivity.md)
 record what was known before each step.
 
+## T-15 · Copy the early click count
+
+Use the [S01 download above](#start-with-one-file), Python 3.11+ standard library only.
+
+```sh
+python3 -I experiments/count.py "$D/S01/sperm-whale-dialogues.csv" --rows
+```
+
+Expect `all 114 38 82 104 -22` (triples, disagreements, copy hits, own hits,
+net) and `rotated mean hits: 61.0`. Omit `--rows` to skip the individual
+forecasts. [Plan](count-plan.md) · [Failure and checks](../theories/failed/count-copy.md)
+
 ## Fourth click
 
 [W04](../discoveries/fourth-click.md) comes with [counts by source and day](fourth-by-day.csv). Each row records the number of sharp and mild openings, the number in each group reaching seven, the matched subset and its reference. The reference is stored in sixths because a case can have one, two or three comparison calls. Divide the sum of `expected_sixths` by six.
@@ -618,6 +630,37 @@ Offsets are witness minus primary, measured at latest A and estimated
 from B history. Expect 32 development and 25 transfer cases, transfer
 MAE 45.340 → 45.955 ms, rotation tail .691. The optional reset changes
 coverage, leaving the same scored cases.
+
+## T-21 · Audit role 1
+
+Use the [S01 download above](#start-with-one-file). Standard library only;
+tested with Python 3.13.5. Run from this checkout.
+
+```sh
+python3 -I experiments/role_audit.py "$D/S01/sperm-whale-dialogues.csv" --rows
+```
+
+Expect 225 strict links, 42 with two ones, and 126 nonoverlapping transitions.
+Without `--rows` the summary still lists both disagreements. `link` gives
+left and right CSV lines (header = 1), roles, right minus left start and
+maximum gap error (both ms), and status. `turn` gives R (repeat) or S
+(switch) per tag, first left/right lines then second left/right lines,
+minimum clearance in ms and whether the stricter test applies. Turns use
+the 1 ms primary linkage; a second linkage pass uses 0.5 ms.
+
+Optional [T-15](https://github.com/DenisSergeevitch/whales2human/pull/15)
+intersection: review the [pinned scorer](https://github.com/nickspopov/whales2human/blob/7912d4175244814326572c76462c05bc26717ee6/experiments/count.py)
+first. Save it as `$D/count.py` outside this checkout, verify the SHA-256
+below, then run:
+
+```sh
+(cd "$D" && echo 'cc295979f722d39c85ae2b876af4d8c91965dbfdcbace873414d59611f30d439  count.py' | shasum -a 256 -c -) &&
+python3 -I "$D/count.py" "$D/S01/sperm-whale-dialogues.csv" --rows > "$D/count-rows.txt" &&
+python3 -I experiments/role_audit.py "$D/S01/sperm-whale-dialogues.csv" --previous "$D/count-rows.txt"
+```
+
+Expect `T-15 rows, linked, double rows: 307 0 []`.
+[Plan](role-audit-plan.md) · [Examples and limitations](../theories/failed/role-one.md)
 
 ## Source checks across branches
 
