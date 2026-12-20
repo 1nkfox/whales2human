@@ -137,6 +137,7 @@ def forecasts(rows):
 
 
 def key(row, any_voice=False):
+    # S05 role is the SegmentWhale overlap index, not a proven caller.
     if row["source"] == "dominica":
         return ((row["source"], row["tag"]) if any_voice
                 else (row["source"], row["tag"], row["role"]))
@@ -149,6 +150,7 @@ def start_at(row, k):
 
 
 def joined_left(row, k, pool, threshold, any_voice=False):
+    # Birth same-index joining is sensitivity, not caller continuity.
     start = start_at(row, k)
     last = last_time(row)
     candidates = [other for other in pool
@@ -298,7 +300,7 @@ def planted_check(items, threshold=.6):
             "post_recovered": post_recovered, "post_failures": post_failures, "ok": ok}
 
 
-def deletion_reports(name, calls):
+def deletion_reports(name, calls, original_items):
     groups = sorted({row["date"] if name == "dominica" else row["rec"] for row in calls})
     reports = []
     for group in groups:
@@ -312,7 +314,8 @@ def deletion_reports(name, calls):
         retention = (float(joined["score"] / base["score"])
                      if base["score"] else float("nan"))
         reports.append({"group": group, "base": base, "joined": joined,
-                        "retention": retention})
+                        "retention": retention,
+                        "omitted": len(original_items) - len(filtered_items)})
     return reports
 
 
@@ -406,6 +409,21 @@ def main():
             "CETI23-293": "0.776", "CETI23-294": "0.784",
         },
     }
+    expected_omissions = {
+        "dominica": {
+            "2014-04-16": 8, "2014-04-24": 0, "2014-04-29": 0,
+            "2015-03-02": 40, "2015-03-19": 5, "2015-03-26": 10,
+            "2015-03-31": 11,
+        },
+        "birth": {
+            "CETI23-277": 3, "CETI23-278": 0, "CETI23-279": 15,
+            "CETI23-280": 2, "CETI23-281": 4, "CETI23-282": 2,
+            "CETI23-283": 14, "CETI23-285": 3, "CETI23-286": 0,
+            "CETI23-287": 3, "CETI23-288": 0, "CETI23-289": 1,
+            "CETI23-290": 0, "CETI23-291": 0, "CETI23-292": 29,
+            "CETI23-293": 5, "CETI23-294": 3,
+        },
+    }
     expected_sweep = {"dominica": 2.3000000000000003, "birth": 1.55}
 
     eligible_rows = {}
@@ -474,16 +492,17 @@ def main():
     print(f"score rule: {score_verdict}; planted control valid: {planted_ok}")
     print(f"verdict: {verdict}")
 
-    deletion_results = {name: deletion_reports(name, pools[name]) for name in pools}
+    deletion_results = {name: deletion_reports(name, pools[name], items[name]) for name in pools}
     for name in ("dominica", "birth"):
         reports = deletion_results[name]
         assert {report["group"] for report in reports} == set(expected_retention[name])
         for report in reports:
             group = report["group"]
             assert f"{report['retention']:.3f}" == expected_retention[name][group], (name, group)
+            assert report["omitted"] == expected_omissions[name][group], (name, group, "omitted")
             print(f"{name} delete {group}: unjoined O-E={float(report['base']['score']):+.4f}; "
                   f"joined O-E={float(report['joined']['score']):+.4f}; "
-                  f"retention={report['retention']:.3f}")
+                  f"retention={report['retention']:.3f}; omitted forecasts={report['omitted']}")
 
     sweep_results = {}
     for name in ("dominica", "birth"):

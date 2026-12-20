@@ -166,6 +166,7 @@ def build_forecasts(calls):
 
 def voice_key(call, any_voice=False):
     # S01 TsTo uses the tag's timeline; S05 TfS is local to one recording.
+    # For S05, role is the SegmentWhale overlap index, not a proven caller.
     if call.source == "dominica":
         return (call.source, call.tag) if any_voice else (call.source, call.tag, call.role)
     return (call.source, call.recording) if any_voice else (call.source, call.recording, call.role)
@@ -177,7 +178,11 @@ def forecast_time(call, k):
 
 
 def join_remaining(call, k, pool, threshold, any_voice=False):
-    """Return marked clicks after the forecast after recursively joining calls."""
+    """Return marked clicks after the forecast after recursively joining calls.
+
+    For birth, same-overlap-index joining is a sensitivity rule, not proof of
+    caller continuity; any_voice is the alternative sensitivity control.
+    """
     start = forecast_time(call, k)
     key = voice_key(call, any_voice)
     candidates = [other for other in pool
@@ -276,7 +281,7 @@ def diagnostics(forecasts, pool):
           f"forecasts total>=12 {forecast_ge12}; peer total>=12 entries {peer_ge12}")
 
 
-def deletion_report(name, calls):
+def deletion_report(name, calls, original_forecasts):
     groups = sorted({call.date if name == "dominica" else call.recording for call in calls})
     for group in groups:
         if name == "dominica":
@@ -288,8 +293,10 @@ def deletion_report(name, calls):
         base = unjoined_score(filtered_forecasts)
         joined = joined_score(filtered_forecasts, filtered, .6)
         retention = (float(joined["score"] / base["score"]) if base["score"] else float("nan"))
+        omitted = len(original_forecasts) - len(filtered_forecasts)
         print(f"{name} delete {group}: unjoined O-E={float(base['score']):+.4f}; "
-              f"joined O-E={float(joined['score']):+.4f}; retention={retention:.3f}")
+              f"joined O-E={float(joined['score']):+.4f}; retention={retention:.3f}; "
+              f"omitted forecasts={omitted}")
 
 
 def print_score(label, score):
@@ -463,7 +470,7 @@ def main():
 
     if args.deletions:
         for name in sources:
-            deletion_report(name, sources[name])
+            deletion_report(name, sources[name], forecasts[name])
 
     if args.sweep:
         for name in sources:
