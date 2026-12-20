@@ -93,3 +93,17 @@ on already examined sound. Keep the primary results unchanged.
    the largest individual advantage. Report identical channels and
    gains smaller than 0.1 dB. One event per clip, no coda forecast.
    No pooling or independent significance claim.
+
+## Can one receiver calibrate itself?
+
+After the offline next-ratio control beat the cross-tag estimate on
+both May blocks, fix one additional diagnostic. For all but the first
+eligible click of each retained coda, use B's *previous eligible*
+third-to-second ratio plus its current second level. Compare with
+transferring that ratio from current A on exactly these clicks. Also
+use the previous discrepancy between B and A ratios to correct the
+current paired estimate. No fitting. Evaluate coda-balanced MAE in
+each block and require the same 0.10 dB advantage over the better
+alternative in both May blocks for an actionable improvement. This
+uses the preceding late window and cannot fill an entire missing
+channel. It is exploratory and does not replace the original test.

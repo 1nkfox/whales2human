@@ -115,6 +115,7 @@ def losses(g):
 
 def score(rows, name, strict=False, unique=False):
     errors, centered, count, contrasts = [], [], 0, []
+    controls, controls_centered = [], []
     for key, assigned, size, clicks in rows:
         if unique and not assigned:
             continue
@@ -126,13 +127,18 @@ def score(rows, name, strict=False, unique=False):
         g = b - a
         errors.append(losses(g))
         centered.append(losses(g-g.mean(0)))
+        ar, br = a[:, 2]-a[:, 1], b[:, 2]-b[:, 1]
+        # Offline decoys. Keep B's current middle level in both.
+        diff = np.column_stack([br-np.roll(r, -1) for r in (ar, br)])
+        controls.append(np.abs(diff).mean(0))
+        controls_centered.append(np.abs(diff-diff.mean(0)).mean(0))
         contrasts.append(np.abs(g[:, 0]-g[:, 1]).mean())
         if name == "main":
             print(key, "one" if assigned else "other", len(keep), np.round(errors[-1], 4),
                   "clicks", ",".join(str(x[0]) for x in keep))
         if len(keep) == size == 7:
-            for sensor, v in zip("AB", (a, b)):
-                ratio = v[:, 2]-v[:, 0]
+            for sensor, ratio in [("A", a[:, 2]-a[:, 0]), ("B", b[:, 2]-b[:, 0]),
+                                  ("estimate B", ar+b[:, 1]-b[:, 0])]:
                 print(name, key, sensor, "seven margins", np.round(ratio[[0, 6]]-ratio[3:5].mean(), 3))
     n = len(errors)
     if not n:
@@ -140,6 +146,8 @@ def score(rows, name, strict=False, unique=False):
         return
     print(name, count, "clicks", n, "codas, MAE", np.round(np.mean(errors, axis=0), 4),
           "centered", np.round(np.mean(centered, axis=0), 4), "|g1-g2|", round(np.mean(contrasts), 4))
+    print(name, "next ratios A and B", np.round(np.mean(controls, axis=0), 4),
+          "centered", np.round(np.mean(controls_centered, axis=0), 4))
     if n > 1:
         advantage = np.array(errors)[:, [0, 2]] - np.array(errors)[:, [1]]
         drop = (advantage.sum(0)-advantage)/(n-1)
