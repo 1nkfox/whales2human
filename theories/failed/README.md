@@ -12,5 +12,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-11 · A new voice breaks an ongoing rhythm](overlap.md) | The same 12 breaks in 24 pairs. Only five dates gave complete pairs. | Match position and both previous intervals. Account for missing continuations. |
 | [T-88 · A late third click predicts another](third-click.md) | At best 0.14 ms saved on development. After the [birth-label correction](third-click.md#why-we-withdrew-the-birth-encounter-as-a-listener-test), three other dates cannot settle transfer. | Check whether a whole stretch runs late before inferring turn-by-turn following. |
 | [W03 · Similar waves establish a direct path](vertical-order.md) | A high-correlation match exceeded the full array travel time. | Screen assignments against physical bounds before scoring responses. |
+| [T-82 · Today’s companion predicts later rhythm](later-repertoire.md) | The early advantage reversed, even in the same unit. | Check repeated short lags against both animals’ histories. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
