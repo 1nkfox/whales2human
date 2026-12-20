@@ -108,6 +108,20 @@ python3 -I experiments/paired_starts.py
 
 The script rotates outcomes cyclically within each recording, preserving their order. Expect **3/4 versus 0/15**, a mean of 0.98 among the four under rotation, and **3/8** at 300 ms. The rotation replay takes the acoustic analysis as input. A new interpretation of the tracks should preserve the original scoring alongside the proposed change.
 
+## Overdue click
+
+Use the S01 download at the top of this page and the bundled W03 pairs.
+
+```sh
+python3 -I experiments/overdue.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect [13 pairs](../theories/current/overdue.md), 2/3 opening-max hits,
+2/7 first-gap hits and 1/2 whole-coda hits. Slack is B's lag minus the
+timer in milliseconds. An alarm also requires A's second click still pending.
+The separate repeat check prints four negative updated B1 margins and
+one negative frozen B1 margin. A negative A2 margin also vetoes an alarm.
+
 ## Fourth click
 
 [W04](../discoveries/fourth-click.md) comes with [counts by source and day](fourth-by-day.csv). Each row records the number of sharp and mild openings, the number in each group reaching seven, the matched subset and its reference. The reference is stored in sixths because a case can have one, two or three comparison calls. Divide the sum of `expected_sixths` by six.
@@ -559,16 +573,23 @@ and maximum between-series correlations. Remote sheets have no header.
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
 
-## Overdue click
+## Opening gap change
 
-Use the S01 download at the top of this page and the bundled W03 pairs.
+Use the unchanged S01 file from [Start with one file](#start-with-one-file).
 
 ```sh
-python3 -I experiments/overdue.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/gap_change.py "$D/S01/sperm-whale-dialogues.csv"
 ```
 
-Expect [13 pairs](../theories/current/overdue.md), 2/3 opening-max hits,
-2/7 first-gap hits and 1/2 whole-coda hits. Slack is B's lag minus the
-timer in milliseconds. An alarm also requires A's second click still pending.
-The separate repeat check prints four negative updated B1 margins and
-one negative frozen B1 margin. A negative A2 margin also vetoes an alarm.
+Expect 56 and 15 triples, then 42 and 13 with a 200 ms buffer.
+[Report and controls](../theories/failed/gap-change.md) | [Frozen plan](gap-change.md)
+
+For the separate five-date check use the same file.
+
+```sh
+python3 -I experiments/gap_change.py "$D/S01/sperm-whale-dialogues.csv" --multi
+```
+
+Expect no scorable dates under the two-wearer requirement. Excluding
+all cross-tag matches leaves 24 triples (20 with the buffer). Equal-date
+errors for repeat and halfway are 13.745 and 18.344 ms before the buffer.
