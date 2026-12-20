@@ -166,6 +166,38 @@ from B history. Expect 32 development and 25 transfer cases, transfer
 MAE 45.340 → 45.955 ms, rotation tail .691. The optional reset changes
 coverage, leaving the same scored cases.
 
+## Vertical gap
+
+[T-49 evidence](../theories/current/convergence.md) · [plan](convergence-plan.md) ·
+[follow-up](convergence-checks.md) · [script](convergence.py)
+
+Keep the [S01 CSV](#start-with-one-file) and the 12 S06 files in
+[dive forecasts](#dive-forecasts) outside the checkout. Obtain the latter
+manually from [Jacobs et al. v2](../SOURCES.md#s06-depth-and-posture).
+The command below adds the [Assayag et al. role table](../SOURCES.md#s19a-retagged-deployment).
+The script verifies all inputs. Tested with Python 3.12.16, NumPy 2.3.5
+and SciPy 1.17.0.
+
+```sh
+D="$HOME/whales2human-inputs"
+python3 -m venv "$D/gap-env"
+"$D/gap-env/bin/python" -m pip install numpy==2.3.5 scipy==1.17.0
+mkdir -p "$D/Assayag"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/Assayag/roles.csv"
+"$D/gap-env/bin/python" -I experiments/convergence.py "$D" --details
+```
+
+Expect 263 links in the three supported offset bins, 127 forecasts
+(35 fast), 0.670960 m mean absolute error from matched history,
+0.647206 m with the fast adjustment and 0.445361 m from linear motion.
+Of 140 local shifts, 38 do at least as well. Remove 19 March and
+the primary saving changes from +0.023753 to −0.026870 m.
+`--details` prints paired S01 rows (header 1), local roles, agreement
+with both focal flags, tempo and overlap checks, prior closure,
+current gap, observed closure, three forecasts and the saving in metres.
+Negative savings are misses. Positive closure means a smaller gap.
+It also shows which tag moved on the 15 fast pairs with one focal label.
+
 ## Entry and movement
 
 [Plan](entry-motion-plan.md) · [analysis](entry_motion.py) · [results](../theories/current/entry-motion.md).
@@ -254,37 +286,48 @@ Expect 72 pairs, four close forecasts at 26.455 ms MAE before and
 after shifting, 26/30 wider forecasts scored. Zero pairs on the other
 dates or with reversed channels.
 
-## Vertical gap
+## Bottom pressure test
 
-[T-49 evidence](../theories/current/convergence.md) · [plan](convergence-plan.md) ·
-[follow-up](convergence-checks.md) · [script](convergence.py)
-
-Keep the [S01 CSV](#start-with-one-file) and the 12 S06 files in
-[dive forecasts](#dive-forecasts) outside the checkout. Obtain the latter
-manually from [Jacobs et al. v2](../SOURCES.md#s06-depth-and-posture).
-The command below adds the [Assayag et al. role table](../SOURCES.md#s19a-retagged-deployment).
-The script verifies all inputs. Tested with Python 3.12.16, NumPy 2.3.5
-and SciPy 1.17.0.
+[Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).
+Use [S09](../SOURCES.md#s09-whalesonic). Set `D` to an empty directory
+outside the checkout. The ten original FLACs use about 3.1 GiB.
+Skip the downloads if the files and `channels.yaml` are already
+there. The optional [buoy check](bottom_buoys.py) uses public byte
+ranges via curl. Omit `--remote` to read the original HDF5 in `D`.
+Python 3.14.8, libsndfile 1.2.2. All sample hashes are checked.
 
 ```sh
-D="$HOME/whales2human-inputs"
-python3 -m venv "$D/gap-env"
-"$D/gap-env/bin/python" -m pip install numpy==2.3.5 scipy==1.17.0
-mkdir -p "$D/Assayag"
-curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/Assayag/roles.csv"
-"$D/gap-env/bin/python" -I experiments/convergence.py "$D" --details
+python3 -m venv "$D/bottom-env"
+P="$D/bottom-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0 h5py==3.16.0
+url=https://libdrive.ethz.ch/public.php/dav/files/teraP2NGnZWWSAi/BottomHydrophones
+while read -r hash file; do
+  curl -fLsS --retry 2 "$url/flac/$file" -o "$D/$file" || exit 1
+done < experiments/bottom-pressure.sha256
+curl -fLsS "$url/channels.yaml" -o "$D/channels.yaml"
+"$P" -I experiments/bottom_pressure.py "$D" --transfer --details --audit
+"$P" -I experiments/bottom_pressure.py "$D" --next --details --audit
+"$P" -I experiments/bottom_pressure.py "$D" --extra --details --audit
+"$P" -I experiments/bottom_buoys.py "$D" --remote --bounds
 ```
 
-Expect 263 links in the three supported offset bins, 127 forecasts
-(35 fast), 0.670960 m mean absolute error from matched history,
-0.647206 m with the fast adjustment and 0.445361 m from linear motion.
-Of 140 local shifts, 38 do at least as well. Remove 19 March and
-the primary saving changes from +0.023753 to −0.026870 m.
-`--details` prints paired S01 rows (header 1), local roles, agreement
-with both focal flags, tempo and overlap checks, prior closure,
-current gap, observed closure, three forecasts and the saving in metres.
-Negative savings are misses. Positive closure means a smaller gap.
-It also shows which tag moved on the 15 fast pairs with one focal label.
+The first command includes development. Expect 27/32 transfer
+forecasts verified, 20/26 on the next file and 43/55 on extra
+dates. The December 19 gain flips from +.001111 to −.006296
+under the alternative pulse check. Zero of four buoys corroborate
+the candidate. No manual pulse decisions needed for replay.
+
+Trial lines give day (`next` means December 19 at 22:10), A and B
+path IDs, three A and three B arrival times, B period, number of
+sensors showing a rise on A, B and earlier A, baseline probability,
+status and observed gap (zero for missing). Times and gaps use
+50 kHz ticks from file start. The audit prints B reference time,
+candidate triplet, shifted sensor offset in ms in the shift field,
+timing errors and waveform correlations. On a `supported` line the
+shift follows the B reference tick and error is in ticks. Rejected
+peaks name the sensor, tick, RMS/background ratio and competing
+peak offset. Buoy lookup uses Tetra-A at 100 kHz on each recorder
+from 852 to 874 seconds, hashing little-endian float32 bytes.
 
 ## Spectral entry test
 
@@ -295,6 +338,17 @@ files for 14_114b, 14_119b, 15_061b, 15_078a, 15_085a, 15_090a and
 16_103a. Download the [S19A](../SOURCES.md#s19a-retagged-deployment)
 and [S58B](../SOURCES.md#s58b-spectral-labels) tables as follows.
 All inputs are SHA-256 checked. Tested on Python 3.14.8.
+
+## Paired opening test
+
+[Plan](paired-opening-plan.md) · [analysis](paired_opening.py) · [results](../theories/current/paired-opening.md).
+Use an external directory `D` with [S01](#start-with-one-file) and
+the 27 [S04](#other-recordings) sheets above. Put the [S19A](../SOURCES.md#s19a-retagged-deployment)
+file directly in `D`. For the second run add [S05](#other-recordings)
+and copy the 33 paired [S62R](../SOURCES.md#s62r-remote-codas) original
+WAV and XLS files to `$D/Remote`. Use the source files without spreadsheet
+conversion or renaming. See the [additional checksums](paired-opening.sha256).
+Tested with Python 3.14.8 and libsndfile 1.2.2.
 
 ```sh
 f=dswp-2014-2016-retagged-maor-2025.csv
@@ -314,6 +368,22 @@ and +.001589. Each trial line reports tag, recording, S19A rows
 (count the header), manual and automatic categories, type, seconds
 from anchor end to next start, observed switch, baseline and updated
 probabilities and Brier saving.
+
+python3 -m venv "$D/paired-env"
+P="$D/paired-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0 xlrd==2.0.2
+"$P" -I experiments/paired_opening.py "$D" --details
+"$P" -I experiments/paired_opening.py "$D" --anonymous --details
+```
+
+Expect 174 development and 75 transfer pairs, savings −.004097 and
++.000627. The second run gives 23 and 213 remote pairs with two and
+34 waveform passes respectively, and 2,203 birth pairs. Trial rows
+give day, recording, A and B rows (one-based including any header),
+roles (1 wearer, 0 pooled others, −1 unknown), lag, A and B gaps
+in seconds, baseline and updated quick probabilities, and Brier
+saving. Audio rows give recording, row pair, minimum within-series
+and maximum between-series correlations. Remote sheets have no header.
 
 ## Contributions
 
