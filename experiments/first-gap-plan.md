@@ -98,3 +98,14 @@ proximity rule, absolute difference <=.2 s from the respective
 pause. Report both, neither and direction counts. Repeat on the
 two 2017 dates separately and the remaining tags. Timing geometry
 alone cannot identify the producer or the detector convention.
+
+## Published detector exclusions after the boundary audit
+
+Reading the paper's exclusions (lines 226-228 and 273-275) shows
+that one-detection cases could not enter the authors' regular
+train analysis. Our raw-table inconsistency is a reuse warning.
+Apply their count and rate limits (at least five and at most five
+per second) to all eight records of existing forecasts, separately
+from the two-detection containment check. Retain the original
+strict donor rate. Report how many survive and both losses even
+if below the original sample floor. No new candidate selection.
