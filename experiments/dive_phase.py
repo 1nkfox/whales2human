@@ -280,6 +280,27 @@ def follow_cells(caller, tag, rec, baseline, reverse):
     return cells
 
 
+def planted_following(caller, tag, rec, f, rng):
+    """A copy of the recipient that, with probability f, dives one to three minutes after a
+    caller dive start falling in its time at the surface. Surface rows are removed to do so."""
+    keep = np.ones(tag.n, bool)
+    cut = 0
+    for i in range(len(rec.cycle)):
+        first, last = rec.rows[i] + rec.len[i], rec.rows[i + 1] - 1
+        if last < first:
+            continue
+        now = tag.t[first:last + 1] - 60.0 * cut
+        j = np.searchsorted(caller.ls, now[0] - EPS, "left")
+        if j >= len(caller.ls) or caller.ls[j] > now[-1] + EPS or rng.random() >= f:
+            continue
+        target = caller.ls[j] + 60.0 * rng.integers(1, 4)
+        gone = np.flatnonzero(now >= target - EPS) + first
+        keep[gone] = False
+        cut += len(gone)
+    z = tag.z[keep]
+    return Tag(tag.name, tag.t[0] + 60.0 * np.arange(len(z)), z, tag.base[keep])
+
+
 def mantel_haenszel(cell_sets):
     num = den = 0.0
     table = np.zeros(4)
@@ -360,9 +381,11 @@ def main():
     rng = np.random.default_rng(SEED)
     null = np.zeros(n_null)
     null_drop = np.zeros((G, n_null))
+    null_err = np.zeros((n_null, G, 4))
     for r in range(n_null):
         gg, yy, pp = gather(pairs, rotated(rng), recs)
-        null[r] = skill(held_out(gg, yy, pp, G)[0])
+        null_err[r] = held_out(gg, yy, pp, G)[0]
+        null[r] = skill(null_err[r])
         for d in np.flatnonzero(scoring):
             null_drop[d, r] = skill(held_out(gg, yy, pp, G, drop=d)[0])
     p = tail(null, obs)
@@ -404,6 +427,8 @@ def main():
     print(f"\n== planted coupling on rotated callers, {n_plant} draws each")
     print("largest_shift_min mean_skill q05 q95 detection")
     rows = []
+    plant_err = np.zeros((len(GRID), n_plant, G, 4))
+    plant_rest = np.zeros((len(GRID), n_plant))
     for j, k in enumerate(GRID):
         rngp = np.random.default_rng(SEED + 1000 + j)
         out = np.zeros(n_plant)
@@ -416,7 +441,10 @@ def main():
                 gg.append(np.full(len(v), d))
                 yy.append(v)
                 pp.append(w)
-            out[r] = skill(held_out(*map(np.concatenate, (gg, yy, pp)), G)[0])
+            stacked = tuple(map(np.concatenate, (gg, yy, pp)))
+            plant_err[j, r] = held_out(*stacked, G)[0]
+            plant_rest[j, r] = skill(held_out(*stacked, G, drop=0)[0])
+            out[r] = skill(plant_err[j, r])
         rows.append((k, np.nanmean(out), np.nanquantile(out, .05), np.nanquantile(out, .95),
                      float(np.nanmean(out > q95))))
         print(k, f"{rows[-1][1]:+.4f}", f"{rows[-1][2]:+.4f}", f"{rows[-1][3]:+.4f}", f"{rows[-1][4]:.3f}")
@@ -465,6 +493,8 @@ def main():
         o, table = rd(callers)
         rngf = np.random.default_rng(SEED + 9)
         nl = np.array([rd(rotated(rngf))[0] for _ in range(n_side)])
+        if not reverse:
+            follow_obs, follow_null = o, nl
         t = table.astype(int)
         print(f"following, {label}: after it B dived {t[0]} of {t[0] + t[1]} rows, otherwise "
               f"{t[2]} of {t[2] + t[3]}, risk difference {o:+.4f} one-sided p {tail(nl, o):.4f}")
@@ -479,7 +509,8 @@ def main():
         lock = float(np.abs(np.exp(1j * pp).mean()))
         nl = np.array([np.abs(np.exp(1j * q).mean()) if len(q) >= 4 else np.nan
                        for q in (build(rr[a], recs[b])[1] for rr in rots)])
-        print(" ", dates[d], a, b, len(pp), f"{lock:.3f}", f"{tail(nl, lock):.3f}")
+        enough = np.sum(~np.isnan(nl)) >= 50
+        print(" ", dates[d], a, b, len(pp), f"{lock:.3f}", f"{tail(nl, lock):.3f}" if enough else "n/a")
 
     hit = tot = 0
     for name in names:
@@ -506,6 +537,74 @@ def main():
     else:
         verdict = "INCONCLUSIVE"
     print(verdict)
+
+    if not args.explore:
+        return 0
+    print("\n== EXPLORATORY, added after the first score. Not part of the frozen plan.")
+    print("-- size of the outcome by date: |cycle minus own clock| in minutes")
+    print("date cases median p90 max share_of_pooled_squared_error")
+    for i, date in enumerate(dates):
+        v = np.abs(y[g == i])
+        print(date, len(v), f"{np.median(v):.1f}", f"{np.quantile(v, .9):.1f}", f"{v.max():.1f}",
+              f"{err[i, 0] / err[:, 0].sum():.3f}")
+
+    def bound(label, observed, null_values, planted_values):
+        q = np.nanquantile(null_values, 0.95)
+        print(f"{label}: observed {observed:+.4f}, null mean {np.nanmean(null_values):+.4f} "
+              f"sd {np.nanstd(null_values):.4f}, one-sided p {tail(null_values, observed):.4f}")
+        print("  largest_shift_min mean q05 detection")
+        table = []
+        for j, k in enumerate(GRID):
+            v = planted_values[j]
+            table.append((np.nanquantile(v, .05), float(np.nanmean(v > q))))
+            print(" ", k, f"{np.nanmean(v):+.4f}", f"{table[-1][0]:+.4f}", f"{table[-1][1]:.3f}")
+        up = None
+        for j in range(len(GRID) - 1, -1, -1):
+            if observed < table[j][0]:
+                up = GRID[j]
+            else:
+                break
+        first = next((k for k, (_, det) in zip(GRID, table) if k > 0 and det >= 0.8), None)
+        print(f"  95% upper bound: {'above the grid' if up is None else f'{up} min'}; "
+              f"smallest shift detected at 0.80 or more: {first}")
+
+    def date_mean(e):
+        with np.errstate(invalid="ignore", divide="ignore"):
+            per = 1 - e[..., 1] / e[..., 0]
+        return np.nanmean(np.where(scoring, per, np.nan), axis=-1)
+
+    print("-- each scoring date weighted equally (mean of held-out skill by date)")
+    bound("equal-date skill", float(date_mean(err)), date_mean(null_err), date_mean(plant_err))
+    print("-- without 2005-07-18, pooled over the other six dates (listed in advance; the bound is new)")
+    bound("skill without 2005", skill(held_out(g, y, ph, G, drop=0)[0]), null_drop[0], plant_rest)
+
+    print("-- how much following within three minutes could the listed check have shown?")
+    print(f"observed risk difference {follow_obs:+.4f}, shared-day null mean {np.nanmean(follow_null):+.4f} "
+          f"sd {np.nanstd(follow_null):.4f} q95 {np.nanquantile(follow_null, .95):+.4f}")
+    print("planted_follow_probability mean_risk_difference q05 detection")
+    shares = [0.0, 0.05, 0.1, 0.2, 0.3, 0.5]
+    table = []
+    for j, f in enumerate(shares):
+        rngq = np.random.default_rng(SEED + 3000 + j)
+        out = np.zeros(n_plant)
+        for r in range(n_plant):
+            rot = rotated(rngq)
+            sets = []
+            for _, a, b in pairs:
+                fake = planted_following(rot[a], tags[b][1], recs[b], f, rngq)
+                sets.append(follow_cells(rot[a], fake, Recipient(fake), True, False))
+            out[r] = mantel_haenszel(sets)[0]
+        table.append((np.nanquantile(out, .05), float(np.nanmean(out > np.nanquantile(follow_null, .95)))))
+        print(f"{f:.2f} {np.nanmean(out):+.4f} {table[-1][0]:+.4f} {table[-1][1]:.3f}")
+    up = None
+    for j in range(len(shares) - 1, -1, -1):
+        if follow_obs < table[j][0]:
+            up = shares[j]
+        else:
+            break
+    first = next((f for f, (_, det) in zip(shares, table) if f > 0 and det >= 0.8), None)
+    print(f"95% upper bound on the follow probability: {'above the grid' if up is None else up}; "
+          f"smallest value detected at 0.80 or more: {first}")
     return 0
 
 

@@ -242,3 +242,45 @@ and both error sums at the primary setting.
    a root mean squared error of 47.7 minutes against 5.6 to 14.0 on the
    other six. With squared error pooled over cases, 2005 carries almost
    all of the score. I did not foresee that when freezing the plan.
+
+3. **Independent recount.** [dive_phase_check.py](dive_phase_check.py) was
+   written from this plan without reusing the scorer. It walks the rows
+   in plain loops and solves its own normal equations. It reproduces the
+   inventory by reason on every date, the case counts, both squared-error
+   sums, the skill by date and pooled, and the counts of the following
+   check (11 of 207 and 202 of 3,222). This checks arithmetic on the same
+   recordings.
+
+4. **Post hoc checks, exploratory, behind `--explore`.** Added after the
+   first score to learn what the recordings could have shown. None
+   changes the frozen verdict.
+   - **Size of the outcome by date.** 2005-07-18 carries 96.5% of the
+     pooled squared error. Its cycles differ from the own clock by a
+     median of 6 minutes but by 97 minutes at the 90th percentile and up
+     to 164, because whales there sometimes stopped diving for hours.
+   - **Each scoring date weighted equally.** Mean held-out skill −0.128
+     against a shared-day null of −0.328 (SD 0.367), p = .35. A planted
+     pull is detected in 11.8% of draws at 3 minutes and 74.2% at 12. No
+     grid value reaches .80.
+   - **Without 2005-07-18** (the subset was listed in advance, its bound
+     is new). Skill −0.063 against −0.072 (SD 0.070), p = .50. Detection
+     20.8% at 3 minutes, 45.4% at 5, 76.4% at 8 and 93.2% at 12. Upper
+     bound 12 minutes.
+   - **Planted following for the listed three-minute check.** Remove
+     surface rows so that, with a chosen probability, B dives one to
+     three minutes after a rotated caller's dive start that falls in its
+     time at the surface. Detected in 13.8% of draws at a probability of
+     .05, 28.8% at .10, 68.8% at .20, 90.6% at .30 and 100% at .50. The
+     observed +0.0004 gives an upper bound of .20.
+
+   Code changes after scoring: the `--explore` section, storage of the
+   per-date error sums of each draw, the planted-following function, and
+   one display fix. The phase-locking line for sw19_259a to sw19_259b
+   printed a tail of 1.000 when no rotated draw had the four cases needed
+   to compute it. It now prints `n/a`. The primary output is otherwise
+   byte-identical to the first score. No threshold, definition, date or
+   exclusion in the plan changed.
+
+5. **Where the result goes.** Inconclusive by the frozen rule, so the
+   question stays open under [current theories](../theories/current/dive-phase.md)
+   with the evidence gap stated in numbers.
