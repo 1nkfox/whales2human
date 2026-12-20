@@ -607,6 +607,7 @@ Tested with Python 3.12. The [plan](identity-reply-plan.md) fixes the tags, elig
 - Without sw061b: −0.0015, with 360/1,000. Bound with unknowns at 10 s: −0.0012. `VERDICT: fails`.
 - Later dates: gains of +0.0006, +0.0026, +0.0001 and +0.0026 on sw091b, sw100b, sw133b and sw134a. The development-fit coefficient is +0.0228.
 - S05: a ratio threshold of 1.20 (2,334/2,423), 5,731 rows = 2,931 events + 2,800 excluded, and a recording-averaged gain of +0.0002, positive on 9/17.
+- Wearer split (descriptive, post hoc correction after review): the disputed-credit screen across all S19A tag views finds 58 links touching 109 role-1 rows. It removes 3 scored sw090b events. Wearer-as-recipient medians are 2.667 / 3.022 s (n 170 / 131), and other-recipient medians are 2.487 / 2.679 s (n 428 / 177). The unscreened local-role split of the earlier version is still printed: 2.671 / 3.036 s (171 / 132) and 2.487 / 2.670 s (428 / 178). The post hoc leave-one-date-out without the screened events gives −0.0007, 4/7 positive and 0/7 negative coefficients.
 
 `--details` lists every development event with its S19A row (header = 1), roles, label and latency or `unknown`. The checker prints the same per-tag counts and mean absolute errors to five decimals.
 

@@ -61,6 +61,28 @@ def load_s19a(root):
     return recs, labels
 
 
+def disputed_rows(root, tol=0.002):
+    """Post hoc (review of #189): role-1 rows whose wearer credit is disputed.
+
+    Same screen as latest-gap.md "Checking both tags": compare every S19A tag
+    view on a date (the tag number, e.g. sw090a/sw090b), and flag both role-1
+    rows when they have equal click counts (>= 2) and every gap within 2 ms.
+    """
+    by = defaultdict(list)
+    with checked(root, S19A).open(newline="", encoding="utf-8") as f:
+        for n, r in enumerate(csv.DictReader(f), 2):
+            if r["Whale"] == "1" and int(r["nClicks"]) >= 2:
+                by[r["Tag"][:5], int(r["nClicks"])].append((r["Tag"], n, gaps_of(r, int(r["nClicks"]))))
+    out, links = set(), 0
+    for rows in by.values():
+        for i, (t1, n1, g1) in enumerate(rows):
+            for t2, n2, g2 in rows[i + 1:]:
+                if t1 != t2 and all(abs(x - y) <= tol for x, y in zip(g1, g2)):
+                    out.update((n1, n2))
+                    links += 1
+    return out, links
+
+
 def ratio(g):
     if len(g) != 4:
         return None
@@ -130,7 +152,10 @@ def events(codas, why, floors):
                  math.log10(own[-1].start - own[-2].start),
                  math.log10(max(dur, FLOOR)),
                  1.0 if last.ident else 0.0]
+        nrow = min((x for x in codas if x.role == b and x.start > t0),
+                   key=lambda x: (x.start, x.row)).row if nxt else None
         yield dict(row=c.row, caller=c.role, recipient=b, ident=c.ident, x=feats,
+                   used={c.row, last.row, own[-1].row, own[-2].row} | ({nrow} if nrow else set()),
                    lat=lat if lat is not None and lat <= HORIZON else None)
 
 
@@ -280,11 +305,24 @@ def describe(by_tag, why, totals, dates, label):
           f"{excl} excluded -> {'OK' if nrows == nev + excl else 'MISMATCH'}")
 
 
-def wearer_split(data, dates):
-    print("\n== descriptive: median latency (s) by caller type when the tag wearer is / is not the recipient")
+def wearer_split(data, dates, disputed):
+    """Descriptive only. Role 1 is the tag wearer only when its credit is undisputed."""
+    print("\n== descriptive, earlier version (no screen; role 1 treated as wearer)")
+    print("== median latency (s) by caller type when local role 1 is / is not the recipient")
     for w in (True, False):
         for k in (True, False):
             v = [e["y"] for d in dates for e in data[d] if (e["recipient"] == "1") == w and e["ident"] == k]
+            print("role1_recipient" if w else "other_recipient", "1+1+3" if k else "other",
+                  len(v), f"{statistics.median(v):.3f}" if v else "NA")
+    print("\n== descriptive, post hoc: disputed role-1 credits screened across all S19A tag views")
+    print("events whose trigger, recipient history or reply row is a disputed credit are removed")
+    hit = Counter(d for d in dates for e in data[d] if e["used"] & disputed)
+    print("scored events removed by date", {d: hit[d] for d in dates if hit[d]},
+          "total", sum(hit.values()))
+    for w in (True, False):
+        for k in (True, False):
+            v = [e["y"] for d in dates for e in data[d] if not e["used"] & disputed
+                 and (e["recipient"] == "1") == w and e["ident"] == k]
             print("wearer_recipient" if w else "other_recipient", "1+1+3" if k else "other",
                   len(v), f"{statistics.median(v):.3f}" if v else "NA")
 
@@ -323,7 +361,13 @@ def main():
                                data, rest, a.shuffles, a.seed + 1)
     bound = scored(by_tag, bound=True)
     report_lodo("bound only: unknown outcomes placed at the 10 s horizon", bound, DEV, 0, a.seed)
-    wearer_split(data, DEV)
+    disputed, links = disputed_rows(a.root)
+    print(f"\ndisputed role-1 credits (post hoc screen, all tag views): {links} links "
+          f"touching {len(disputed)} rows")
+    wearer_split(data, DEV, disputed)
+    screened = {d: [e for e in data[d] if not e["used"] & disputed] for d in DEV}
+    report_lodo("post hoc sensitivity: events touching disputed credits removed", screened, DEV,
+                0, a.seed)
 
     ok = g > 0 and q is not None and g > q and pos >= 5 and neg >= 5 and g2 > 0 and g2 > q2
     print("\nVERDICT:", "supported" if ok else "fails", f"(a gain>0 & >q95: {g > 0 and g > q}; "
