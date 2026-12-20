@@ -298,8 +298,28 @@ def support(data, day, train, test, both):
               sum(test[i].key[-1] for i in ix), len(ix), round(both[ix].mean(), 7))
 
 
-def main(path, sheet, detail):
+def detections(path, data):
+    """Only numeric elapsed times from four S243C arrays, no MAT code."""
+    from scipy.io import loadmat
+
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == (
+        "dd62b9ca0150e62d8506d0577e5868fa3eeacadb4135265ca11557a28b17b9c4")
+    counts = {}
+    with zipfile.ZipFile(path) as z:
+        for tag, seq in data.items():
+            buf = io.BytesIO(z.read(f"C_table_sw17_{tag}.mat"))
+            times = loadmat(buf, variable_names=["sfromtot"], squeeze_me=True)["sfromtot"]
+            assert times.ndim == 1 and np.all(np.diff(times) > 0)
+            for a in seq:
+                if a.kind == "BUZZ" and a.stop - a.start > 2000:
+                    edges = (a.elapsed + np.arange(5) * 500) / 1000
+                    counts[a.row] = np.diff(np.searchsorted(times, edges))
+    return counts
+
+
+def main(path, sheet, detail, clicks):
     data, starts, fast, three = inputs(path, sheet)
+    counted = detections(clicks, data)
     matches_seen, paths, forecasts = set(), {}, {}
     for line in detail.read_text(encoding="ascii").splitlines():
         bits = line.split()
@@ -310,6 +330,19 @@ def main(path, sheet, detail):
         if bits[0] == "forecast":
             forecasts[bits[1], *map(int, bits[2:7])] = list(map(float, bits[7:]))
     assert len(matches_seen) == 333 and len(paths) == 26 and len(forecasts) == 6874
+    for day in ("182", "186"):
+        early = [a for tag, _, a, buzz, _, hit in matches_seen if tag[:3] == day and buzz and hit]
+        delayed = [a for tag, _, _, _, a, _ in forecasts if tag[:3] == day and a]
+        for label, keys in (("short", early), ("delayed", delayed)):
+            classes = Counter()
+            for k in sorted(keys):
+                group = "fast" if k in fast else "slower" if k in three else "unavailable"
+                raw = counted[k]
+                status = "rapid" if max(raw) > 5 else "some" if sum(raw) else "none"
+                classes[group, status] += 1
+                if label == "short":
+                    print("opening", k, group, status)
+            print("detections", day, label, sum(counted[k].sum() for k in keys), dict(classes))
 
     records, varied = {}, {}
     for day, low, high, delay, sessions in [

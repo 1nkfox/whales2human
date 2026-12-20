@@ -199,3 +199,32 @@ whether this corroborates the seven positives or adds examples. Use
 only the four S243C elapsed-time arrays. No rescoring or substitution
 for the bin-based check. These are supplementary detections from the
 same field records, with possible false positives.
+
+The S243C check found a >5-detection bin for 12/12 early buzzes
+(144 and 327 detections in the two-second windows on 182 and 186).
+For the delayed warnings it found such bins on 71/75 and 133/143.
+There were 2 and 1 openings with no detections. No change to labels.
+
+### Final retrospective challenge
+
+The difference in depth ranges makes a model trained on the other
+pair a weak comparison. Could similar stages of search *within*
+the same pair still show the proposed increase? Without refitting
+or changing the rule, compare the primary warnings with continuations
+within each date. Use the existing #350 age and depth bands for
+**both** A at s and B at t. Keep the B tag and approach state
+(no sonar, active, outside) fixed. Weight mixed cells as in #350.
+Report overlap, the unadjusted ending-rate difference inside these
+cells, and its range on omitting each contributing B train in turn.
+Apply the original count floors to judge overlap. This is a descriptive
+check of calibration and selection after seeing the losses. It cannot
+replace the forecast. Repeated controls can belong to the same B train.
+
+Also describe the original warning outcomes when B was already five
+seconds into **that same** train at s, and when modeled arrival was
+by t. Check both together. For interpretation count how often an
+ending leads directly to B's own buzz (within one second as in #350),
+and how many early and delayed hits have both regular trains passing
+the authors' >5 detections and ≤5 per second screen where applicable
+(B only for an early hit). These checks use later information. Never
+filter training examples or revise the scores with these fields.
