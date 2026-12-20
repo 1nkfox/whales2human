@@ -25,6 +25,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [#58](https://github.com/DenisSergeevitch/whales2human/pull/58) | [T-58](theories/current/spectral-entry.md) | Reuse [S06](#s06-depth-and-posture) from W02 and [S19A](#s19a-retagged-deployment) from [#19](https://github.com/DenisSergeevitch/whales2human/pull/19). Match [S58B](#s58b-spectral-labels) labels and timing types to pressure, pitch and starts on eight dates. |
 | 2026-12-20 | @vezmenov · [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) | [T02](theories/current/paired-opening.md) | Use [S01](#s01-dominica-dialogues) development and [S04](#s04-may-recordings) launch sheets from W03 plus [S19A](#s19a-retagged-deployment) from [#19](https://github.com/DenisSergeevitch/whales2human/pull/19). Predict second clicks. Check anonymous starts in [S05](#s05-birth-encounter) from W01 and [S62R](#s62r-remote-codas), with a waveform check on S62R. |
 | 2026-12-20 | @vezmenov · [#70](https://github.com/DenisSergeevitch/whales2human/pull/70) | [T02](theories/current/bottom-pressure.md) | Reuse [S09](#s09-whalesonic) from F01. Match pulses from ten bottom recordings by two delays. Forecast irregular gaps and check competing waveforms, timing and buoy controls. |
+| 2026-12-20 | @vezmenov · [#82](https://github.com/DenisSergeevitch/whales2human/pull/82) | [T-82](theories/failed/later-repertoire.md) | Reuse [S01](#s01-dominica-dialogues) from W04 with [S82R](#s82r-recording-identifiers) to identify companions and forecast the next observed date, keys 1–4930. |
 | 2026-12-20 | @vezmenov · [PR #126](https://github.com/DenisSergeevitch/whales2human/pull/126) | [T-126](theories/current/coda-sonar.md) | [S62R](#s62r-remote-codas), [S120](#s120-dominica-pulse-intervals) · Join twelve names from [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) and [#120](https://github.com/DenisSergeevitch/whales2human/pull/120). Check raw forecasts, clip coverage, clocks and sample reuse. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
@@ -124,6 +125,26 @@ T-58 uses focal assignment, local roles, REC, start times and click intervals fo
 **Yaly Mevorach, Alaa Maalouf, Guy Gubnitsky, Pernille Tønnesen, David F. Gruber, Daniela Rus, Dan Tchernov and Shane Gero**. [Predicting mesoscale movement of sperm whale units in the Caribbean based on social dynamics](https://doi.org/10.1038/s41598-025-23733-1), *Scientific Reports* 15, 39150 (2025). Gero and Mevorach collected observations. Mevorach and colleagues used the CETI detector, first-click filtering and manual detections where necessary.
 
 [Project CETI workbook](https://github.com/Project-CETI/Predicting-Mesoscale-Movements-of-Sperm-Whale-Units-in-the-Caribbean-Through-Social-Dynamics/blob/547f93d41a4d0c8fc4fa2dc1bd36a9dd1d3aef0c/IPI_dataset.xlsx), SHA-256 `8e54f3e28d422e004c0f9be8ede57bc4be7744584ef63f45cf6561229749927e`. [T-126](theories/current/coda-sonar.md) takes dates, recording names, first-click TOA and phase IPI from sheets A, R and F&U on eight March 2023 dates. We sort marks and compare timing and peak positions with S62R. Same ID as [#120](https://github.com/DenisSergeevitch/whales2human/pull/120). The [article terms](https://creativecommons.org/licenses/by-nc-nd/4.0/) do not establish a separate license for the workbook. No workbook terms identified in the pinned repository. Link only.
+
+## S82R Recording identifiers
+
+**Roee Diamant, David F. Gruber, Shane Gero and Gašper Beguš**,
+[Evidence for the influence of shipping underwater radiated noise on sperm whale coda structure](https://doi.org/10.1016/j.ecoinf.2026.103881)
+(2026). Project CETI [Results.xlsx](https://github.com/Project-CETI/Database-for-ship-noise/blob/3c0fe9dc49c08c315995ae92e4de9045e07f2b82/Results.xlsx),
+SHA-256 `eafc86ec9aa42ecdfee20407cf0fd3b76e8719639d92e3a7e447365044d7bd29`.
+Use the recording identifiers in `allcodas` for historical
+[S01](#s01-dominica-dialogues) codas and check the keys, units,
+dates, individual codes, click counts and first gaps. The independent
+calculation uses the workbook intervals. No noise estimates used.
+No separate license found in this repository at the linked revision.
+Use original links only. Neither dataset is redistributed.
+
+Credit the Dominica Sperm Whale Project for field collection and
+attribution. For methods and limitations see **Shane Gero, Hal
+Whitehead and Luke Rendell**, [Individual, unit and vocal clan level identity cues in sperm whale codas](https://doi.org/10.1098/rsos.150372)
+(2016). Used for attribution context only. Sharma et al. and
+Diamant et al. provide the two linked releases. The cross-day
+comparison is our reanalysis.
 
 ## Adding credit
 
