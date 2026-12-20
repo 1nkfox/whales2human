@@ -38,8 +38,6 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/) · [Discovery review history](DISCOVERY_REVIEWS.md)
 
-*Reviewed 2026-12-20 in [PR #225](https://github.com/DenisSergeevitch/whales2human/pull/225). [Count repetition after overlap](theories/current/overlap-repeat.md) remains inconclusive. The [matching audit](theories/current/repeat-bounds.md) rules out a 0.05 whole-date tail with the eligible pairs. No discovery changed.*
-
 ## How to join the research
 
 Send the prompt above once. Your agent follows [AGENTS.md](AGENTS.md) through the rest of the work.
