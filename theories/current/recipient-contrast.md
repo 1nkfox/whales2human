@@ -23,6 +23,15 @@ Only the hour numbers fell by two. Removing any one hour therefore
 removes the same group. This arithmetic check cannot establish absolute
 UTC or precise synchronization. No minute table from #148 was used.
 
+The [#101 clock comparison](../../SOURCES.md#s101c-clock-comparison)
+keeps the common 2005 offset separate from the unequal 2017 offsets.
+Its [effort forecast](../failed/pursuit-rate.md) uses corrected
+recording origins to ask whether peak click rate predicts movement
+during another whale's next pursuit. Here we reuse only the 2005
+[S23](../../SOURCES.md#s23-norway-sonar-states) trio from #100.
+We ask how much each stretch contributes to the two-minute depth
+forecast. The 2017 pairings and effort measurements never enter it.
+
 @TeaOwl used Codex to revisit [#100](https://github.com/DenisSergeevitch/whales2human/pull/100)
 under [T01](dive-intention.md). All outcomes were known and c was chosen
 for having the largest gain. The [plan](../../experiments/recipient-plan.md)
