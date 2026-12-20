@@ -1,0 +1,527 @@
+"""Does a coda from a larger whale bring a faster reply from the tag wearer?
+
+Implements experiments/size-reply-plan.md. Needs NumPy.
+    python -I experiments/size_reply.py "$D" [--shuffles 1000] [--details]
+    python -I experiments/size_reply.py --self-test
+"""
+import argparse
+import csv
+import hashlib
+import math
+import random
+import statistics
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import numpy as np
+
+S19A = "S19A/dswp-2014-2016-retagged-maor-2025.csv"
+S01 = "S01/DominicaCodas.csv"
+SHA = {S19A: "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856",
+       S01: "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45"}
+DEV = ["2014-04-16", "2014-04-24", "2014-04-29", "2015-03-02", "2015-03-19",
+       "2015-03-26", "2015-03-31"]
+H, LOOK, ACTIVE, NWEAR = 3.0, 30.0, 30.0, 5
+NEAR_WEARER, DUP = 0.10, 0.002
+EPS, LAM, SEED = 1e-9, 1.0, 20261220
+REASONS = ["no focal label", "no recent wearer coda", "cue overlaps wearer coda",
+           "wearer already calling", "no IPI",
+           "voice close to wearer", "duplicate in history",
+           "duplicate in target"]
+
+
+class Coda:
+    def __init__(self, row, tag, rec, focal, start, gaps, ipi):
+        self.row, self.tag, self.rec, self.focal = row, tag, rec, focal
+        self.start, self.gaps, self.ipi = start, gaps, ipi
+        self.end = start + sum(gaps)
+        self.n = len(gaps) + 1
+        self.flag = False
+
+
+def checked(root, rel):
+    p = Path(root) / rel
+    if hashlib.sha256(p.read_bytes()).hexdigest() != SHA[rel]:
+        sys.exit(f"checksum mismatch: {rel}")
+    return p
+
+
+def voice(vals):
+    v = [x for x in vals if math.isfinite(x) and x > 0 and x != 65535]
+    return statistics.median(v) if len(v) >= 3 else None
+
+
+def num(s):
+    try:
+        return float(s)
+    except ValueError:
+        return float("nan")
+
+
+def iso(d):
+    d = d.replace("/", "-")
+    dd, mm, yy = d.split("-")
+    return f"{yy}-{int(mm):02d}-{int(dd):02d}"
+
+
+def load(root):
+    dates = {}
+    with checked(root, S01).open(encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            dates[r["codaNUM2018"]] = iso(r["Date"])
+    codas, joined = [], defaultdict(Counter)
+    with checked(root, S19A).open(encoding="utf-8-sig", newline="") as f:
+        for row, r in enumerate(csv.DictReader(f), 2):
+            n = int(r["nClicks"])
+            gaps = [num(r.get(f"ICI{k}") or "0") for k in range(1, n)]
+            gaps = [0.0 if math.isnan(g) else g for g in gaps]
+            ipi = voice([num(r.get(f"IPI{k}") or "nan") for k in range(1, 41)])
+            focal = {"1.0": 1, "0.0": 0}.get(r["Focal"])
+            codas.append(Coda(row, r["Tag"], r["REC"], focal, float(r["TsTo"]), gaps, ipi))
+            if r["codaNUM2018"] in dates:
+                joined[r["Tag"]][dates[r["codaNUM2018"]]] += 1
+    tagdate = {t: c.most_common(1)[0][0] for t, c in joined.items()}
+    return codas, tagdate
+
+
+def flag_duplicates(codas, tagdate):
+    by_date = defaultdict(lambda: defaultdict(list))
+    for c in codas:
+        by_date[tagdate[c.tag]][c.tag].append(c)
+    for tags in by_date.values():
+        for x in tags:
+            for y in tags:
+                if x == y:
+                    continue
+                for a in tags[x]:
+                    if a.focal != 1:
+                        continue
+                    for b in tags[y]:
+                        if b.n == a.n and all(abs(p - q) <= DUP + EPS for p, q in zip(a.gaps, b.gaps)):
+                            a.flag = b.flag = True
+    return sum(c.flag for c in codas)
+
+
+def build(stream):
+    """Classify every non-wearer coda of one (tag, REC) stream. Returns list of dicts."""
+    stream = sorted(stream, key=lambda c: (c.start, c.row))
+    out = []
+    for c in stream:
+        if c.focal is None:
+            out.append(dict(c=c, reason="no focal label"))
+            continue
+        if c.focal != 0:
+            continue
+        out.append(case(c, stream))
+    return out
+
+
+def case(c, stream):
+    t0 = c.end
+    res = dict(c=c, t0=t0)
+    done = [x for x in stream if x is not c and x.end <= t0]
+    wear = [x for x in done if x.focal == 1]
+    if not wear:
+        return dict(res, reason="no recent wearer coda")
+    w = max(wear, key=lambda x: (x.end, x.row))
+    if t0 - w.end > ACTIVE:
+        return dict(res, reason="no recent wearer coda")
+    if c.start < w.end:
+        return dict(res, reason="cue overlaps wearer coda")
+    if any(x.focal == 1 and c.start <= x.start <= t0 for x in stream):
+        return dict(res, reason="wearer already calling")
+    wv = [x for x in sorted(wear, key=lambda x: (x.end, x.row)) if x.ipi is not None][-NWEAR:]
+    if c.ipi is None or not wv:
+        return dict(res, reason="no IPI")
+    wipi = statistics.median(x.ipi for x in wv)
+    d = c.ipi - wipi
+    if abs(d) <= NEAR_WEARER + EPS:
+        return dict(res, reason="voice close to wearer")
+    big = 1 if d > 0 else 0
+    if any(x.flag and x.start <= t0 and x.end >= t0 - LOOK for x in stream):
+        return dict(res, reason="duplicate in history")
+    if any(x.flag and t0 < x.start <= t0 + H for x in stream):
+        return dict(res, reason="duplicate in target")
+    feats = [math.log10(t0 - w.end), math.log10(max(c.start - w.end, 0.001)),
+             sum(1 for x in wear if x.end >= t0 - LOOK),
+             sum(1 for x in done if x.focal == 0 and x.end >= t0 - LOOK) + 1,
+             math.log10(c.n), wipi]
+    later = [x for x in stream if x.start > t0]
+    if any(x.focal == 1 and x.start <= t0 + H for x in later):
+        y = 1
+    elif any(x.start > t0 + H for x in later):
+        y = 0
+    else:
+        y = None
+    first = min(later, key=lambda x: (x.start, x.row)) if later else None
+    other_next = int(first is not None and first.focal == 0 and first.start <= t0 + H)
+    return dict(res, reason=None, big=big, x=feats, y=y, w=w, wipi=wipi, d=d, other_next=other_next)
+
+
+def fit(X, y):
+    mu, sd = X.mean(0), X.std(0)
+    sd[sd == 0] = 1
+    Z = np.column_stack([np.ones(len(X)), (X - mu) / sd])
+    b = np.zeros(Z.shape[1])
+    pen = np.full(Z.shape[1], LAM)
+    pen[0] = 0
+    for _ in range(200):
+        p = 1 / (1 + np.exp(-Z @ b))
+        g = Z.T @ (p - y) + pen * b
+        Hm = (Z * (p * (1 - p))[:, None]).T @ Z + np.diag(pen)
+        step = np.linalg.solve(Hm, g)
+        b -= step
+        if np.max(np.abs(step)) < 1e-10:
+            break
+    return mu, sd, b
+
+
+def predict(m, X):
+    mu, sd, b = m
+    Z = np.column_stack([np.ones(len(X)), (X - mu) / sd])
+    return 1 / (1 + np.exp(-Z @ b))
+
+
+def mats(cases, lab=None):
+    X0 = np.array([c["x"] for c in cases], float)
+    s = np.array([c["big"] if lab is None else lab[id(c)] for c in cases], float)
+    return X0, np.column_stack([X0, s]), np.array([c["y"] for c in cases], float)
+
+
+def lodo(by_date, dates, lab=None):
+    res = {}
+    for d in dates:
+        tr = [c for e in dates if e != d for c in by_date[e]]
+        te = by_date[d]
+        X0, X1, y = mats(tr, lab)
+        T0, T1, yt = mats(te, lab)
+        m0, m1 = fit(X0, y), fit(X1, y)
+        b0 = float(np.mean((predict(m0, T0) - yt) ** 2))
+        b1 = float(np.mean((predict(m1, T1) - yt) ** 2))
+        res[d] = dict(n=len(te), b0=b0, b1=b1, gain=b0 - b1, coef=float(m1[2][-1]))
+    return res
+
+
+def mean_gain(res):
+    return statistics.mean(r["gain"] for r in res.values())
+
+
+def mh_groups(groups):
+    """Mantel-Haenszel risk difference larger - smaller over an iterable of case lists."""
+    num_, den = 0.0, 0.0
+    for cs in groups:
+        s = [c["y"] for c in cs if c["big"] == 1]
+        o = [c["y"] for c in cs if c["big"] == 0]
+        if s and o:
+            w = len(s) * len(o) / (len(s) + len(o))
+            num_ += w * (sum(s) / len(s) - sum(o) / len(o))
+            den += w
+    return num_ / den if den else float("nan")
+
+
+def by_tag(cases):
+    g = defaultdict(list)
+    for c in cases:
+        g[c["date"], c["c"].tag].append(c)
+    return g
+
+
+def mh_tag(by_date, dates):
+    """Stratified by tag view (one wearer on one date)."""
+    return mh_groups(by_tag([c for d in dates for c in by_date[d]]).values())
+
+
+def mh_date(by_date, dates):
+    return mh_groups(by_date[d] for d in dates)
+
+
+def verdict(by_date, dates, res, p, dom):
+    ok = [d for d in dates if sum(c["big"] for c in by_date[d]) >= 5
+          and sum(1 - c["big"] for c in by_date[d]) >= 5]
+    if len(ok) < 3:
+        return "evidence gap"
+    g, rd = mean_gain(res), mh_tag(by_date, dates)
+    if g <= 0 or not rd > 0:
+        return "fails"
+    pos = sum(r["gain"] > 0 for r in res.values())
+    if (pos * 2 > len(res) and all(r["coef"] > 0 for r in res.values()) and p <= 0.05
+            and dom is not None and mean_gain(dom) > 0
+            and all(r["coef"] > 0 for r in dom.values())):
+        return "supported"
+    return "inconclusive"
+
+
+def shuffle_null(by_date, dates, n, seed):
+    rng = random.Random(seed)
+    out = []
+    for _ in range(n):
+        lab = {}
+        for d in dates:
+            g = defaultdict(list)
+            for c in by_date[d]:
+                g[c["c"].tag, c["c"].rec].append(c)
+            for cs in g.values():
+                v = [c["big"] for c in cs]
+                rng.shuffle(v)
+                for c, x in zip(cs, v):
+                    lab[id(c)] = x
+        out.append(mean_gain(lodo(by_date, dates, lab)))
+    return out
+
+
+def bootstrap_mh(by_date, dates, n, seed):
+    """Date-cluster bootstrap of the tag-stratified MH difference."""
+    rng = random.Random(seed)
+    vals = []
+    for _ in range(n):
+        pick = [rng.choice(dates) for _ in dates]
+        groups = []
+        for d in pick:
+            groups.extend(by_tag(by_date[d]).values())
+        v = mh_groups(groups)
+        if not math.isnan(v):
+            vals.append(v)
+    vals.sort()
+    return vals[int(0.025 * len(vals))], vals[int(0.975 * len(vals)) - 1]
+
+
+def known(cases, bound=None):
+    out = defaultdict(list)
+    for c in cases:
+        if c["y"] is None:
+            if bound is None:
+                continue
+            c = dict(c, y=bound)
+        out[c["date"]].append(c)
+    return out
+
+
+def frac(cs):
+    return f"{sum(c['y'] for c in cs)}/{len(cs)}"
+
+
+def analyse(root, nshuf, details, cases_path=None):
+    codas, tagdate = load(root)
+    print("Tag dates from S01 DominicaCodas.csv Date (via codaNUM2018):")
+    for t in sorted(tagdate):
+        print(f"  {t} {tagdate[t]}")
+    nflag = flag_duplicates(codas, tagdate)
+    nflag_w = sum(c.flag and c.focal == 1 for c in codas)
+    print(f"Cross-view duplicate flags: {nflag} rows ({nflag_w} wearer rows, "
+          f"{nflag - nflag_w} matched rows on the other side)")
+    streams = defaultdict(list)
+    for c in codas:
+        streams[c.tag, c.rec].append(c)
+    cases = []
+    for k in sorted(streams):
+        for e in build(streams[k]):
+            e["date"] = tagdate[e["c"].tag]
+            cases.append(e)
+    if cases_path:
+        with open(cases_path, "w") as f:
+            for e in cases:
+                lab = e["reason"] or ("larger" if e["big"] else "smaller")
+                y = "" if e["reason"] else ("unknown" if e["y"] is None else e["y"])
+                f.write(f"{e['c'].tag}\t{e['c'].row}\t{e['date']}\t{lab}\t{y}\n")
+    for label, sel in (("Development", lambda d: d in DEV), ("Later (spent)", lambda d: d not in DEV)):
+        cs = [c for c in cases if sel(c["date"])]
+        why = Counter(c["reason"] for c in cs if c["reason"])
+        kept = [c for c in cs if not c["reason"]]
+        kn = sum(c["y"] is not None for c in kept)
+        print(f"\n{label}: {len(cs)} candidate non-wearer codas (incl. unlabelled tags)")
+        for r in REASONS:
+            print(f"  excluded {r}: {why[r]}")
+        print(f"  retained {len(kept)} = {kn} known outcome + {len(kept) - kn} unknown outcome")
+        print(f"  reconciled: {sum(why.values())} + {len(kept)} = {sum(why.values()) + len(kept)}")
+    dev = [c for c in cases if not c["reason"] and c["date"] in DEV]
+    later = [c for c in cases if not c["reason"] and c["date"] not in DEV]
+    bd = known(dev)
+    dates = [d for d in DEV if bd.get(d)]
+    print("\nDevelopment cases with known outcome, by date (reply = wearer start within 3 s)")
+    print("date tags recs n larger smaller reply_larger reply_smaller unknown_larger unknown_smaller")
+    for d in DEV:
+        cs = bd.get(d, [])
+        unk = [c for c in dev if c["date"] == d and c["y"] is None]
+        s = [c for c in cs if c["big"]]
+        o = [c for c in cs if not c["big"]]
+        print(d, len({c["c"].tag for c in cs}), len({(c["c"].tag, c["c"].rec) for c in cs}),
+              len(cs), len(s), len(o), sum(c["y"] for c in s), sum(c["y"] for c in o),
+              sum(c["big"] for c in unk), sum(1 - c["big"] for c in unk))
+    print("\nBy tag view (stratum of the MH contrast)")
+    print("date tag wearer_ipi_median larger smaller reply_larger reply_smaller "
+          "caller_ipi_bins_larger caller_ipi_bins_smaller")
+    for (d, t), cs in sorted(by_tag([c for d in dates for c in bd[d]]).items()):
+        s = [c for c in cs if c["big"]]
+        o = [c for c in cs if not c["big"]]
+        bins = lambda xs: len({round(c["c"].ipi, 1) for c in xs})
+        print(d, t, f"{statistics.median(c['wipi'] for c in cs):.3f}", len(s), len(o),
+              frac(s) if s else "-", frac(o) if o else "-", bins(s), bins(o))
+    res = lodo(bd, dates)
+    print("\nLeave-one-date-out Brier (development)")
+    print("date n brier_base brier_cue gain coef_larger")
+    for d in dates:
+        r = res[d]
+        print(d, r["n"], f"{r['b0']:.9f} {r['b1']:.9f} {r['gain']:+.9f} {r['coef']:+.9f}")
+    g = mean_gain(res)
+    rd = mh_tag(bd, dates)
+    lo, hi = bootstrap_mh(bd, dates, 2000, SEED)
+    print(f"date-mean gain {g:+.9f}; positive on {sum(r['gain'] > 0 for r in res.values())}/{len(res)}; "
+          f"coef > 0 in {sum(r['coef'] > 0 for r in res.values())}/{len(res)} folds")
+    print(f"MH risk difference larger - smaller, tag-stratified {rd:+.9f} "
+          f"(date bootstrap 95% {lo:+.4f} to {hi:+.4f}); date-stratified {mh_date(bd, dates):+.9f}")
+    allk = [c for d in dates for c in bd[d]]
+    print(f"pooled: larger {frac([c for c in allk if c['big']])}, smaller {frac([c for c in allk if not c['big']])}")
+    p = float("nan")
+    if nshuf:
+        null = shuffle_null(bd, dates, nshuf, SEED)
+        p = sum(v >= g for v in null) / nshuf
+        print(f"within tag-and-REC shuffle: null mean {statistics.mean(null):+.6f}, "
+              f"95th pct {sorted(null)[int(0.95 * nshuf) - 1]:+.6f}, p = {p:.4f}")
+    dom = max(dates, key=lambda d: len(bd[d]))
+    rest = [d for d in dates if d != dom]
+    dres = lodo(bd, rest)
+    print(f"\nDominant date {dom} ({len(bd[dom])} cases) dropped from training and testing, refit:")
+    for d in rest:
+        print(" ", d, f"{dres[d]['gain']:+.9f} coef {dres[d]['coef']:+.9f}")
+    print(f"  date-mean gain {mean_gain(dres):+.9f}; tag-stratified MH {mh_tag(bd, rest):+.9f}")
+    for b in (1, 0):
+        bb = known(dev, b)
+        rb = lodo(bb, [d for d in DEV if bb.get(d)])
+        print(f"Bound, unknown outcomes coded {b}: n={sum(len(v) for v in bb.values())}, "
+              f"date-mean gain {mean_gain(rb):+.9f}, tag-stratified MH {mh_tag(bb, list(bb)):+.9f}")
+    print("\nDescriptive (not scored): the first later annotated coda is a non-wearer start within 3 s")
+    for lab, sv in (("larger", 1), ("smaller", 0)):
+        cs = [c for c in allk if c["big"] == sv]
+        print(f"  {lab}: {sum(c['other_next'] for c in cs)}/{len(cs)}")
+    v = verdict(bd, dates, res, p if nshuf else 0.0, dres)
+    print(f"\nVERDICT (development): {v}" + ("" if nshuf else " [shuffle skipped: p treated as 0]"))
+    lk = known(later)
+    if lk:
+        X0, X1, y = mats(allk)
+        m0, m1 = fit(X0, y), fit(X1, y)
+        print(f"\nSecondary (spent dates), model trained on all development cases, coef {m1[2][-1]:+.9f}")
+        print("date n larger smaller reply_larger reply_smaller gain")
+        gl = []
+        for d in sorted(lk):
+            cs = lk[d]
+            T0, T1, yt = mats(cs)
+            gain = float(np.mean((predict(m0, T0) - yt) ** 2) - np.mean((predict(m1, T1) - yt) ** 2))
+            gl.append(gain)
+            s = [c for c in cs if c["big"]]
+            o = [c for c in cs if not c["big"]]
+            print(d, len(cs), len(s), len(o), sum(c["y"] for c in s), sum(c["y"] for c in o), f"{gain:+.9f}")
+        print(f"  date-mean gain {statistics.mean(gl):+.9f}; tag-stratified MH {mh_tag(lk, list(lk)):+.9f}")
+    if details:
+        print("\ntag row date larger y dIPI ipi_cue ipi_wearer")
+        for c in dev + later:
+            print(c["c"].tag, c["c"].row, c["date"], c["big"], c["y"], f"{c['d']:+.4f}",
+                  f"{c['c'].ipi:.4f} {c['wipi']:.4f}")
+
+
+# ---------------------------------------------------------------- self-tests
+
+def _mk(row, focal, start, n=5, gap=0.2, ipi=3.0, tag="t", rec="r"):
+    return Coda(row, tag, rec, focal, start, [gap] * (n - 1), ipi)
+
+
+def self_test():
+    # 1. Selection path: a basic eligible case with a larger caller.
+    A = _mk(1, 0, 0.0, ipi=3.5)
+    W = _mk(2, 1, 1.5, ipi=3.0)
+    C = _mk(3, 0, 3.0, ipi=3.52)
+    R = _mk(4, 1, C.end + 1.0, ipi=3.0)
+    Z = _mk(5, 0, C.end + 10.0, ipi=4.0)
+    e = case(C, [A, W, C, R, Z])
+    assert e["reason"] is None and e["big"] == 1 and e["y"] == 1, e
+    assert abs(e["wipi"] - 3.0) < 1e-12 and len(e["x"]) == 6
+    assert case(_mk(3, 0, 3.0, ipi=2.7), [A, W, R, Z])["big"] == 0
+    # 2. Later marks cannot change features or eligibility (even flagged ones beyond the target).
+    later = [_mk(10 + k, k % 2, C.end + H + 0.5 + 0.4 * k, ipi=9.0) for k in range(8)]
+    for x in later:
+        x.flag = True
+    e2 = case(C, [A, W, C, Z] + later)
+    assert e2["x"] == e["x"] and e2["big"] == e["big"] and e2["reason"] is None
+    # 3. A wearer coda that starts before t0 but ends after t0 (or starts after t0)
+    #    never enters the wearer IPI or any feature.
+    late = _mk(20, 1, C.end + 0.001, ipi=9.0)
+    e3 = case(C, [A, W, C, R, Z, late])
+    assert e3["x"] == e["x"] and e3["wipi"] == e["wipi"], "post-t0 coda entered a feature"
+    late0 = _mk(21, 0, C.end + 0.001, ipi=9.0)
+    assert case(C, [A, W, C, R, Z, late0])["x"] == e["x"]
+    # 4. Wearer IPI uses the latest five finished wearer codas only.
+    ws = [_mk(30 + k, 1, -60 + 5 * k, ipi=v) for k, v in enumerate([9, 9, 3.0, 3.0, 3.0, 3.1, 3.1])]
+    ws[-1] = _mk(36, 1, 1.5, ipi=3.1)
+    e4 = case(C, ws + [C, Z])
+    assert abs(e4["wipi"] - 3.0) < 1e-12, e4["wipi"]
+    # 5. Flagged history rows block the case regardless of where they sit.
+    A.flag = True
+    assert case(C, [A, W, C, R, Z])["reason"] == "duplicate in history"
+    A.flag = False
+    W2 = _mk(2, 1, 1.5, ipi=3.0)
+    W2.flag = True
+    assert case(C, [A, W2, C, R, Z])["reason"] == "duplicate in history"
+    C2 = _mk(3, 0, 3.0, ipi=3.52)
+    C2.flag = True
+    assert case(C2, [A, W, C2, R, Z])["reason"] == "duplicate in history"
+    R2 = _mk(4, 1, C.end + 1.0, ipi=3.0)
+    R2.flag = True
+    assert case(C, [A, W, C, R2, Z])["reason"] == "duplicate in target"
+    # 6. Wearer already calling during the cue -> abstain; overlap -> abstain.
+    Wd = _mk(6, 1, C.start + 0.1, ipi=3.0)
+    assert case(C, [A, W, C, Wd, Z])["reason"] == "wearer already calling"
+    assert case(_mk(3, 0, 1.6, ipi=3.5), [A, W, Z])["reason"] == "cue overlaps wearer coda"
+    # 7. Unknown coverage is not coded as a non-reply.
+    assert case(C, [A, W, C])["y"] is None
+    assert case(C, [A, W, C, Z])["y"] == 0
+    # 8. Close voices and missing IPI abstain.
+    assert case(_mk(3, 0, 3.0, ipi=3.05), [A, W])["reason"] == "voice close to wearer"
+    assert case(_mk(3, 0, 3.0, ipi=2.95), [A, W])["reason"] == "voice close to wearer"
+    assert case(_mk(3, 0, 3.0, ipi=None), [A, W])["reason"] == "no IPI"
+    assert case(C, [A, _mk(2, 1, 1.5, ipi=None), C])["reason"] == "no IPI"
+    # 9. Duplicate flagging marks both sides.
+    a = _mk(1, 1, 0.0, tag="x")
+    b = _mk(1, 0, 50.0, gap=0.2015, tag="y")
+    c = _mk(2, 0, 60.0, gap=0.205, tag="y")
+    flag_duplicates([a, b, c], {"x": "d", "y": "d"})
+    assert a.flag and b.flag and not c.flag
+    # 10. Verdict direction: synthetic forward is supported, reverse is not.
+    for sign, want in ((+1, "supported"), (-1, "fails")):
+        rng = random.Random(1)
+        bd = {}
+        for d in range(5):
+            cs = []
+            for _ in range(200):
+                s = rng.random() < 0.5
+                x = [rng.gauss(0, 1) for _ in range(6)]
+                pr = 1 / (1 + math.exp(-(0.3 * x[0] + sign * 1.5 * (1 if s else -1))))
+                cs.append(dict(x=x, big=int(s), y=int(rng.random() < pr), date=d,
+                               c=_mk(0, 0, 0, tag=str(rng.randrange(3)), rec=str(rng.randrange(10)))))
+            bd[d] = cs
+        ds = list(bd)
+        res = lodo(bd, ds)
+        null = shuffle_null(bd, ds, 20, 2)
+        p = sum(v >= mean_gain(res) for v in null) / 20
+        dom = lodo(bd, ds[1:])
+        got = verdict(bd, ds, res, p, dom)
+        assert got == want, (sign, got)
+    print("self-test passed: selection path, look-ahead, wearer IPI window, duplicates, "
+          "coverage, verdict direction")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("root", nargs="?")
+    ap.add_argument("--shuffles", type=int, default=1000)
+    ap.add_argument("--details", action="store_true")
+    ap.add_argument("--self-test", action="store_true")
+    ap.add_argument("--cases", help="write every candidate's disposition to this TSV")
+    a = ap.parse_args()
+    if a.self_test:
+        self_test()
+        return
+    analyse(a.root, a.shuffles, a.details, a.cases)
+
+
+if __name__ == "__main__":
+    main()
