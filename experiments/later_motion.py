@@ -179,6 +179,48 @@ def scores(rows, forecast, name, details=False):
           "drop", min(drops, default=None), max(drops, default=None))
 
 
+def audit(root, rows, pred, path):
+    """Keep the original forecasts. Check role labels only after scoring."""
+    if hashlib.sha256(path.read_bytes()).hexdigest() != (
+            "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"):
+        raise ValueError("Expected S19A retagged CSV")
+
+    def key(r):
+        times = tuple(round(Decimal(r[k])*1000000)
+                      for k in ("TsTo", "ICI1", "ICI2", "ICI3", "ICI4"))
+        return r["REC"], int(r["nClicks"]), times
+
+    matches = defaultdict(list)
+    with path.open(encoding="utf-8-sig") as f:
+        for line, r in enumerate(csv.DictReader(f), 2):
+            if r["Tag"][2:] in TEST and int(r["nClicks"]) >= 5:
+                matches[key(r)].append((line, r["Focal"]))
+    with checked(root, "sperm-whale-dialogues.csv").open(encoding="utf-8-sig") as f:
+        original = dict(enumerate(csv.DictReader(f), 2))
+    supported = []
+    counts = Counter()
+    for i, e in enumerate(rows):
+        found = matches[key(original[e.line])]
+        if len(found) != 1:
+            status = "ambiguous" if found else "missing"
+        else:
+            flag = found[0][1]
+            status = {"": "blank", "0.0": "nonfocal", "1.0": "focal"}[flag]
+        counts[status] += 1
+        if status == "nonfocal":
+            supported.append(i)
+        if "--rows" in sys.argv:
+            print("match", e.line, status, *(line for line, _ in found))
+    print("attribution", {k: counts[k] for k in
+                          ("missing", "ambiguous", "blank", "focal", "nonfocal")})
+    for label, idx in (("supported", supported),
+                       ("screened", [i for i in supported if rows[i].unique])):
+        scores([rows[i] for i in idx], pred[idx], label)
+        mixed = {rows[i].tag for i in idx if not rows[i].fast}
+        varying = [i for i in idx if rows[i].tag in mixed]
+        scores([rows[i] for i in varying], pred[varying], label+"_mixed")
+
+
 def main(root):
     table = calls(root)
     train = list(zip(*(v for k in TRAIN for v in windows(k, table, root))))
@@ -203,6 +245,9 @@ def main(root):
     assert set(remapped) == {e.line for e in test[0] if e.tag in TEST[-2:]}
     rows = [remapped.get(e.line, e) for e in test[0]]
     scores(rows, predict(dev, rows), "grid")
+    if "--roles" in sys.argv:
+        path = Path(sys.argv[sys.argv.index("--roles")+1])
+        audit(root, test[0], predict(dev, test[0]), path)
 
 
 if __name__ == "__main__":

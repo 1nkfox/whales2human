@@ -98,3 +98,12 @@ rotation and date deletion rules. Show the contributions of dates
 where flags can actually move. Do not infer a wearer from a blank
 or assume the two tables are independent. Recheck the join with
 tag, time and all intervals separately.
+
+Strict matching gave 65 nonfocal, 41 blank and 26 missing. Fast
+savings +.01354747 vs +.01788953 shifted. The planned independent
+tag check recovered 25 additional nonfocal cases with a different
+REC and left S01 line 2898 unmatched. Before rescoring this second
+join, retain every gap and the onset within one microsecond on the
+same tag, require equal count and a unique match. Show results with
+and without the other-recorder screen and the mixed-date subset.
+Preserve the strict version. This is another sensitivity check.
