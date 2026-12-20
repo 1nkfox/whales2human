@@ -9,9 +9,10 @@ Related: [#93](https://github.com/DenisSergeevitch/whales2human/pull/93) (the ce
 
 In the main Pacific collection, **85% of the W01 matched ending advantage comes
 from codas of ≤11 clicks, where the forecast is guaranteed to hit**; on codas
-long enough to fail (≥12 clicks) the Pacific signal is weak and underpowered,
-while in Caribbean development the advantage is genuinely on long codas, not the
-ceiling.
+long enough to fail (≥12 clicks) the Pacific signal is weak and underpowered. The
+ceiling confound is **Pacific-specific**: in both Caribbean collections — manual
+Dominica development and the automatically annotated birth encounter — the
+advantage is genuinely on long codas, not the ceiling.
 
 ## Why this matters
 
@@ -25,8 +26,11 @@ trivial counting successes. This page quantifies that mix on the same recordings
 ## What was done
 
 The W01 rule is **unchanged** (opening, 100 ms trigger, two-click allowance,
-launch matching). Two views are reported on [S02](../SOURCES.md#s02-pacific-codas)
-Pacific v2 and [S01](../SOURCES.md#s01-dominica-dialogues) Dominica development:
+launch matching). Two views are reported on three collections:
+[S02](../SOURCES.md#s02-pacific-codas) Pacific v2,
+[S01](../SOURCES.md#s01-dominica-dialogues) Dominica development, and
+[S05](../SOURCES.md#s05-birth-encounter) the July 2023 birth encounter
+(automatically annotated, one encounter):
 
 1. **Restricted pool (primary, pre-registered):** eligible codas *and* peers both
    restricted to ≥12 clicks, so a miss is possible. Frozen gates in the
@@ -63,17 +67,25 @@ entire +15.17. Removing the trivial forecasts leaves +2.67 on 24 long forecasts.
 | Pacific long | 96 | 63 | 46/63 | 18/22 vs 13.33 | +4.67 | 68.5% vs 51.9% (9 dates) | **inconclusive (underpowered, <30 matched)** |
 | Pacific trivial ≤11 | 258 | 222 | 222/222 | 89/89 vs 89.00 | 0.00 | 100% vs 100% | ceiling-driven |
 | Dominica dev long | 80 | 71 | 68/71 | 49/51 vs 30.00 | **+19.00** | 93.1% vs 59.1% (4 dates) | **not merely a ceiling** |
+| Birth long | 87 | 83 | 78/83 | 71/75 vs 42.17 | **+28.83** | one encounter | **not merely a ceiling** |
 
 Dominica dev long survives leave-largest-date-out (O−E +5.50) with 4 dates up / 0
-down. Its decomposition is long +19.00 vs trivial +0.33 — the Caribbean advantage
-is **not** the ceiling.
+down. Its decomposition is long +19.00 vs trivial +0.33. The birth encounter is
+mostly long codas (87 of 96 eligible are ≥12 clicks); its decomposition is long
+**+28.83** vs trivial +1.00 (only one trivial matched forecast). Both Caribbean
+collections — manual and automatic annotation — place the advantage on long codas,
+**not** the ceiling. The birth row reproduces the launch `closing.py --birth`
+(79/84, matched 72/76 vs 42.17).
 
 ### The forecasts that could actually fail
 
 Among forecasts where ≥3 clicks could remain after the trigger (`len − k ≥ 3`,
 an outcome-dependent descriptive subset), **none succeeded**: Pacific **0/17**,
-Dominica dev **0/3**. The slowdown never truncated a long continuation in either
-collection; it only "predicted" the end when the end was already within two clicks.
+Dominica dev **0/3**, birth **0/5** — **0/25** across all three collections. The
+slowdown never truncated a long continuation; it only "predicted" the end when the
+end was already within two clicks. The long-coda advantage in the Caribbean comes
+from triggers firing *late* (near the actual end), beating peers still going — not
+from cutting short a long continuation.
 
 ## Counterexamples (Pacific long codas that ran ≥3 past the trigger)
 
@@ -90,10 +102,12 @@ its peer expectation (0/1 vs 1.00).
   codas. This is consistent with [#46](https://github.com/DenisSergeevitch/whales2human/pull/46)
   finding the residual Pacific gain concentrated in two field efforts, and with
   the weaker Pacific equal-date fraction (86.3% vs 70.8%).
-- **Does not withdraw W01.** The Caribbean development advantage is genuinely on
-  long codas (+19.00, not ceiling). The timing forecast still describes the
-  annotations. No biological boundary, word, listener response or translation is
-  claimed or ruled out.
+- **Does not withdraw W01.** The Caribbean advantage is genuinely on long codas in
+  *both* the manual Dominica development sample (+19.00) and the automatically
+  annotated birth encounter (+28.83), so it is not an artifact of one annotation
+  team or of the ceiling. The timing forecast still describes the annotations. No
+  biological boundary, word, listener response or translation is claimed or ruled
+  out.
 - **Primary Pacific gate is inconclusive, not positive.** With only 22 matched
   long forecasts the restricted Pacific test cannot clear the frozen support
   floor. The decomposition is descriptive arithmetic on the launch rows.
@@ -133,15 +147,16 @@ Inputs outside the checkout; standard library only; SHA-256 checked. See
 
 ```sh
 python3 -I experiments/w01_long.py --pacific "$D/S02/pacific_coda_data.csv" \
-    --dominica "$D/S01/sperm-whale-dialogues.csv" --csv experiments/w01-long-by-date.csv
+    --dominica "$D/S01/sperm-whale-dialogues.csv" --birth "$D/S05/Haifa_annotations.csv" \
+    --csv experiments/w01-long-by-date.csv
 python3 -I experiments/w01_long_check.py --pacific "$D/S02/pacific_coda_data.csv" \
-    --dominica "$D/S01/sperm-whale-dialogues.csv"
+    --dominica "$D/S01/sperm-whale-dialogues.csv" --birth "$D/S05/Haifa_annotations.csv"
 python3 -I experiments/w01_long_robust.py --pacific "$D/S02/pacific_coda_data.csv" \
     --dominica "$D/S01/sperm-whale-dialogues.csv" --boot 10000 --seed 184
 ```
 
-The first prints `PRIMARY verdict: inconclusive (underpowered)` and the
-decomposition `trivial_le11 ... O-E=+15.1667`, `long_ge12 ... O-E=+2.6667`. The
-second prints `OK: independent recount agrees on every decisive count.` The third
-prints the ceiling algebra (222/222), the date-bootstrap intervals and the
-matching-sensitivity grid.
+The first prints `PRIMARY verdict: inconclusive (underpowered)`, the Pacific
+decomposition `trivial_le11 ... O-E=+15.1667` / `long_ge12 ... O-E=+2.6667`, and the
+birth decomposition `long_ge12 ... O-E=+28.8333`. The second prints `OK:
+independent recount agrees on every decisive count.` The third prints the ceiling
+algebra (222/222), the date-bootstrap intervals and the matching-sensitivity grid.

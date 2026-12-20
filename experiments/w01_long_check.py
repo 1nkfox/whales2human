@@ -14,11 +14,13 @@ import argparse
 import csv
 import hashlib
 from collections import defaultdict
+from decimal import Decimal
 from itertools import accumulate, pairwise
 from statistics import mean, median
 
 PAC_HASH = "96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf"
 DOM_HASH = "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2"
+BIRTH_HASH = "a5be2fc8c5f35efd3b5f815de7c9fcd4791e1e1e1e7eda8c116e399372f1e5b7"
 DEV = {
     "sw106a": "2014-04-16", "sw106b": "2014-04-16",
     "sw114a": "2014-04-24", "sw114b": "2014-04-24",
@@ -83,6 +85,26 @@ def dominica_calls(path):
             p = opening(g)
             if p is not None:
                 out.append((day, g, p))
+    return out
+
+
+def birth_calls(path):
+    if hashlib.sha256(path.read_bytes()).hexdigest() != BIRTH_HASH:
+        raise ValueError("Birth SHA-256 mismatch")
+    out = []
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        for row in csv.DictReader(f):
+            g = [round(Decimal(row[f"ICI{i}"]) * 10**9) / 10**9 for i in range(1, 40)]
+            while g and g[-1] == 0:
+                g.pop()
+            if len(g) < 8:
+                continue
+            if opening(g) is None or max(g[:2]) > .23 + 1e-10:
+                continue
+            g = [round(x, 7) for x in g]
+            p = opening(g)
+            if p is not None:
+                out.append(("2023-07-08", g, p))
     return out
 
 
@@ -155,6 +177,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--pacific", required=True)
     ap.add_argument("--dominica", required=True)
+    ap.add_argument("--birth")
     args = ap.parse_args()
     from pathlib import Path
     pac = pacific_calls(Path(args.pacific))
@@ -215,6 +238,22 @@ def main():
     check("long n", d["long"][2], 51); check("long O", d["long"][0], 49)
     check("long E", d["long"][1], 30.0)
     check("trivial n", d["trivial"][2], 3); check("trivial O", d["trivial"][0], 3)
+
+    if args.birth:
+        bir = birth_calls(Path(args.birth))
+        print("Birth full (launch guard):")
+        e, i, h, n, O, E = summarize(bir)
+        check("eligible", e, 96); check("issued", i, 84); check("hits", h, 79)
+        check("matched n", n, 76); check("matched O", O, 72); check("matched E", E, 42.1666667)
+        print("Birth LONG >=12 (restricted pool):")
+        e, i, h, n, O, E = summarize(bir, minlen=12)
+        check("eligible", e, 87); check("issued", i, 83); check("hits", h, 78)
+        check("matched n", n, 75); check("matched O", O, 71); check("matched E", E, 42.1666667)
+        print("Birth decomposition (full peer pool):")
+        d = decompose(bir)
+        check("long n", d["long"][2], 75); check("long O", d["long"][0], 71)
+        check("long E", d["long"][1], 42.1666667)
+        check("trivial n", d["trivial"][2], 1); check("trivial O", d["trivial"][0], 1)
 
     if fails:
         print(f"\nFAIL: {len(fails)} checks disagreed: {fails}")

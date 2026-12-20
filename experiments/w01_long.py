@@ -182,6 +182,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--pacific", type=Path, required=True)
     ap.add_argument("--dominica", type=Path)
+    ap.add_argument("--birth", type=Path)
     ap.add_argument("--csv", type=Path)
     args = ap.parse_args()
 
@@ -219,6 +220,25 @@ def main():
         for cls, (O, E, n) in decompose_by_length(dom).items():
             if n:
                 print(f"  {cls}: matched {O}/{n} vs {E:.4f} expected; O-E={O-E:+.4f}")
+
+    if args.birth:
+        bir = list(closing.calls("birth", args.birth))
+        bfull = score_group(bir)
+        assert bfull["eligible"] == 96 and bfull["issued"] == 84 and bfull["hits"] == 79, \
+            "birth launch guard failed"
+        assert bfull["matched"] == 76 and bfull["successes"] == 72, "birth matched guard failed"
+        print(f"\nbirth full guard PASS: {bfull['eligible']} eligible, "
+              f"{bfull['hits']}/{bfull['issued']}, matched {bfull['successes']}/{bfull['matched']} "
+              f"vs {bfull['expected']:.2f}")
+        blong = [c for c in bir if len(c[1]) + 1 >= 12]
+        report("Birth FULL (launch reference)", bfull, show_dates=False)
+        report("Birth LONG >=12 clicks", score_group(blong), show_dates=False)
+        print("\n== Birth launch advantage decomposed by forecast length (full peer pool) ==")
+        for cls, (O, E, n) in decompose_by_length(bir).items():
+            if n:
+                print(f"  {cls}: matched {O}/{n} vs {E:.4f} expected; O-E={O-E:+.4f}")
+            else:
+                print(f"  {cls}: no matched forecasts")
 
     if args.csv:
         with args.csv.open("w", newline="", encoding="utf-8") as f:

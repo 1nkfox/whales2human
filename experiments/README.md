@@ -125,15 +125,16 @@ The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 1
 [W01](../discoveries/closing.md) ending cue survives on codas long enough to fail
 (≥12 clicks), removing the [counting ceiling](https://github.com/DenisSergeevitch/whales2human/pull/93)
 that guarantees success on ≤11-click codas. The W01 rule is unchanged. Use
-[S02](../SOURCES.md#s02-pacific-codas) and [S01](../SOURCES.md#s01-dominica-dialogues)
-under the external `D`; both SHA-256 are checked through `closing.py`. Standard
-library only, Python 3.11+.
+[S02](../SOURCES.md#s02-pacific-codas), [S01](../SOURCES.md#s01-dominica-dialogues)
+and [S05](../SOURCES.md#s05-birth-encounter) under the external `D`; all SHA-256
+are checked through `closing.py`. Standard library only, Python 3.11+.
 
 ```sh
 python3 -I experiments/w01_long.py --pacific "$D/S02/pacific_coda_data.csv" \
-    --dominica "$D/S01/sperm-whale-dialogues.csv" --csv experiments/w01-long-by-date.csv
+    --dominica "$D/S01/sperm-whale-dialogues.csv" --birth "$D/S05/Haifa_annotations.csv" \
+    --csv experiments/w01-long-by-date.csv
 python3 -I experiments/w01_long_check.py --pacific "$D/S02/pacific_coda_data.csv" \
-    --dominica "$D/S01/sperm-whale-dialogues.csv"
+    --dominica "$D/S01/sperm-whale-dialogues.csv" --birth "$D/S05/Haifa_annotations.csv"
 python3 -I experiments/w01_long_robust.py --pacific "$D/S02/pacific_coda_data.csv" \
     --dominica "$D/S01/sperm-whale-dialogues.csv" --boot 10000 --seed 184
 ```
@@ -143,8 +144,10 @@ Expect the launch full Pacific guard to pass (354 eligible, 268/285, matched
 `trivial_le11` 105/105 vs 89.83 (O−E +15.1667) and `long_ge12` 18/24 vs 15.33
 (O−E +2.6667). The restricted Pacific long pool gives 96 eligible, 46/63, matched
 18/22 vs 13.33 and `PRIMARY verdict: inconclusive (underpowered)`. Dominica dev
-long gives matched 49/51 vs 30.00 (O−E +19.00), `not merely a ceiling`. The
-non-trivial descriptive subset (`len − k ≥ 3`) is 0/17 Pacific and 0/3 Dominica.
+long gives matched 49/51 vs 30.00 (O−E +19.00) and birth long 71/75 vs 42.17
+(O−E +28.83), both `not merely a ceiling`; the birth full guard reproduces 79/84,
+72/76 vs 42.17. The non-trivial descriptive subset (`len − k ≥ 3`) is 0/17 Pacific,
+0/3 Dominica and 0/5 birth (0/25 total).
 The check prints `OK: independent recount agrees on every decisive count.` and
 asserts the ceiling algebra (222/222 ≤11-click forecasts hit; earliest trigger
 click 9). The robustness script (descriptive, no gate change) prints date-bootstrap

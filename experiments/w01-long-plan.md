@@ -116,3 +116,12 @@ diagnostic, and explicit ceiling-algebra assertions (also added to the independe
 check). These quantify uncertainty and test rivals; they introduce **no new gate**
 and change no threshold, allowance or matching tolerance used by the frozen
 primary verdict, which remains `inconclusive (underpowered)` for Pacific long.
+
+The same descriptive decomposition was then extended to a third collection,
+[S05](../SOURCES.md#s05-birth-encounter) (the automatically annotated July 2023
+birth encounter), to test whether the ceiling confound is general or
+collection-specific. The unchanged rule reproduces the launch birth row (79/84,
+matched 72/76 vs 42.17). This is the same question on another collection, not a new
+gate; the birth long-coda decomposition (long +28.83 vs trivial +1.00) shows the
+ceiling confound is Pacific-specific. S05 is one encounter, so no date-level
+bootstrap is reported for it.
