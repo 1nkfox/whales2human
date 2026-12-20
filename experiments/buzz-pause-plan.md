@@ -81,3 +81,18 @@ Run `python3 -I experiments/buzz_pause.py feed.zip --details` for training.
 Add `--test` for both 2017 groups. Report exclusions, source keys,
 probabilities, outcomes, errors, group losses and checks. Independently
 rebuild cases and scores. Preserve failed versions and changes here.
+
+## T-153 after training, before the two 2017 groups
+
+[PR #153](https://github.com/DenisSergeevitch/whales2human/pull/153).
+At 1afec21 the 2005 fit had 31 short pauses in 251 cases.
+H .10795371, C .10607831, F .11020678, opposite .10580040.
+Keep the original forecast. Could the loss just reflect too large
+an update? Add a hindsight bound on each group. Give the rule the
+best possible common step from 0 to 1 after seeing all outcomes on
+that group, with the original sign and clipping. Test each point
+where any probability clips and each intervening quadratic minimum.
+This is a diagnostic only. Never transfer that step or use it to
+replace the planned decision. Also report how often the forecast
+changes the predicted class at .5 to distinguish probability changes
+from decisions. The two test groups have yet to be scored.
