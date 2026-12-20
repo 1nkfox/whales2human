@@ -203,7 +203,7 @@ def score(chains, counts, rng, index, details, duration):
                for _ in range(999))/999
 
 
-def run(root, details, number):
+def run(root, details, number, without_geometry):
     manifest = Path(__file__).with_name("vertical.sha256")
     totals, strongest, widest = Counter(), [], []
     null, zero, rng = 0, 0, np.random.default_rng(43)
@@ -214,6 +214,9 @@ def run(root, details, number):
         counts = Counter()
         nonzero, hits, duration = detect(root/name, digest, counts)
         zero += int(nonzero[1] == 0)
+        if without_geometry:
+            for p in hits:
+                p.fits[:] = True
         series = trains(hits, counts, duration)
         if details:
             for c in series:
@@ -228,6 +231,8 @@ def run(root, details, number):
         totals.update(counts)
         print("file", index, "nonzero", nonzero, dict(counts), flush=True)
     print("channel 2 all zero files", zero)
+    if without_geometry:
+        print("diagnostic only: geometry veto counted but NOT applied")
     print("totals", dict(totals), "rotated near before 2", null)
     for key, items, col in (("wide", widest, -1), ("strong", strongest, 4)):
         for row in sorted(items, key=lambda x: -x[col])[:5]:
@@ -239,5 +244,6 @@ if __name__ == "__main__":
     parser.add_argument("root", type=Path)
     parser.add_argument("--details", action="store_true")
     parser.add_argument("--file", type=int, choices=range(1, 31))
+    parser.add_argument("--without-geometry", action="store_true")
     args = parser.parse_args()
-    run(args.root, args.details, args.file)
+    run(args.root, args.details, args.file, args.without_geometry)
