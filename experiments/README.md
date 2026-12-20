@@ -393,7 +393,8 @@ passing all criteria. No manual matching.
 [Plan](shared-foraging-plan.md) · [analysis](shared_foraging.py) · [results](../theories/failed/shared-foraging.md).
 Use [S23](../SOURCES.md#s23-norway-sonar-states) and [S95T](../SOURCES.md#s95t-norway-deployment-clocks).
 Use an empty external directory D, Python 3.14.8 and curl.
-Table 1 clock values are in the script. No manual matching.
+Table 1 clock values are in the script. The second run shifts all three
+clocks two hours earlier as in #148. Scores must agree. No manual matching.
 
 ```sh
 python3 -m venv "$D/env"
@@ -402,16 +403,33 @@ P="$D/env/bin/python"
 file=spermwhale_sonar_state_series.csv
 curl -fsSL --retry 2 "https://zenodo.org/api/records/5014421/files/$file/content" -o "$D/$file"
 "$P" -I experiments/shared_foraging.py "$D/$file" --details
+"$P" -I experiments/shared_foraging.py "$D/$file" --details --recording
 ```
 
 Expect 7,182 training rows and 654, 652 and 658 target minutes.
 Brier .06676689 to .06695817, shift tail .864. The ten-minute
 alternative saves .00017082 and the joint upper tail is .194.
 Each minute line prints tag, target and two donor window starts
-in seconds since midnight July 18 UTC, cue, outcome and the six
+in seconds since midnight July 18 on the selected clock, cue, outcome and the six
 probabilities in the order of the forecast table. Donors are
 alphabetical excluding the recipient. All source hashes checked
 by the script for the input CSV.
+
+For [PR #157](https://github.com/DenisSergeevitch/whales2human/pull/157),
+compare the same tags against [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+using D, P and file above.
+
+```sh
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
+"$P" -m pip install rdata==1.1.0 pandas==3.1.2 xarray==2026.12.0
+"$P" -I experiments/foraging_depth_clock.py "$D/$file" "$D/Manuscript_mtab_etab.Rd"
+```
+
+Expect 1,054, 679 and 652 common rows. Median absolute differences
+in first depth are .138, .155 and .183 m on elapsed time. The R reader
+warns about the timestamp class and returns numeric epoch seconds.
+The script checks them against each origin. A separate nearest-time
+search through all rows recovered all counts, medians and worst rows.
 
 ## Spectral entry test
 

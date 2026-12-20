@@ -29,6 +29,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [#82](https://github.com/DenisSergeevitch/whales2human/pull/82) | [T-82](theories/failed/later-repertoire.md) | Reuse [S01](#s01-dominica-dialogues) from W04 with [S82R](#s82r-recording-identifiers) to identify companions and forecast the next observed date, keys 1–4930. |
 | 2026-12-20 | @vezmenov · [#87](https://github.com/DenisSergeevitch/whales2human/pull/87) | [T02](theories/current/close-lead.md) | Reuse [S09](#s09-whalesonic) from F01 for synchronized peaks, station tracks and local lags. Match [S87M](#s87m-norway-annotations) WAV and human boxes to the original December file. |
 | 2026-12-20 | @vezmenov · [#95](https://github.com/DenisSergeevitch/whales2human/pull/95) | [T-95](theories/failed/shared-foraging.md) | Reuse [S23](#s23-norway-sonar-states) from [#89](https://github.com/DenisSergeevitch/whales2human/pull/89), fit on nine other tags, align three simultaneous tags with [S95T](#s95t-norway-deployment-clocks) and forecast terminal buzz indicators. |
+| 2026-12-20 | @vezmenov · [PR #157](https://github.com/DenisSergeevitch/whales2human/pull/157) | [T-95](theories/failed/shared-foraging.md) | [S23](#s23-norway-sonar-states), [S95T](#s95t-norway-deployment-clocks) · Check a common two-hour shift using [S148M](#s148m-norwegian-minute-records) and compare the two depth fields. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -186,6 +187,25 @@ attachment times for 199a, b and c in Table 1, the description
 of focal click detection and the visual observation limits. No
 separate open article license assumed. Only derived summaries
 and original timing and forecast code are included.
+
+Table 1 labels its times UTC. The [T-101 timing check](https://github.com/vezmenov/whales2human/blob/a6a3c5b2a82abeee8936721cea48c3012c65f351/SOURCES.md#s101c-clock-comparison)
+verifies the discrepancy found in [#148](https://github.com/DenisSergeevitch/whales2human/pull/148).
+These are relative clock labels for T-95.
+
+## S148M Norwegian minute records
+
+**Saana Isojunno** (2020), [Sperm whale response to continous vs. pulsed sonar](https://doi.org/10.17630/73a5ddb2-78b0-4e99-a56b-6fc6c48e8a7b)
+at the University of St Andrews, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Credit the 3S field teams and Isojunno and colleagues for processing
+and annotations in [When the noise goes on](https://doi.org/10.1242/jeb.219741).
+ID follows [#148](https://github.com/DenisSergeevitch/whales2human/pull/148).
+[Minute file](https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd)
+SHA-256 `966fe64865e55ed970cfd2e1cc54f271b9daa00dc8ae6b5764fcb9c5e06860bb`.
+[Field definitions](https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434259/README.txt)
+SHA-256 `8606fbf638d88f5d49b99e3ed9c5ddeda60530c1aabe3a26ef2734bbcf49b1bd`.
+Use mtab columns Tag_ID, Start_UTC, sfromtot, depth_first, depth_mean
+and availability of nBUZZ for sw05_199a/b/c. Reconstruct origins
+and compare S23 depths under two joins. No source data redistributed.
 
 ## Adding credit
 
