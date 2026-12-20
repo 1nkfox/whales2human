@@ -1,16 +1,18 @@
 """T-212. Does a stretched five-click prefix predict a larger recipient turn?"""
 import argparse
+import csv
 import sys
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
+from statistics import median
 
 import numpy as np
 from scipy.io import loadmat
 
 # Use the reviewed T-49 reader and link rules unchanged, including under -I.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from convergence import DAY, RELEASE, SEC, Call, flags, index, links, read
+from convergence import DAY, RELEASE, SEC, Call, flags, gaps, index, links, read, ticks
 
 
 @dataclass(frozen=True)
@@ -224,6 +226,75 @@ def rotations(trials):
           f"{simulated.mean():.7f}", f"{tail}/10000")
 
 
+def limits(trials):
+    """Post hoc bounds, holding the opportunities and history forecasts fixed."""
+    w, r, z = arrays(trials)
+    last_err = np.array([t.actual-t.last for t in trials])
+    print(f"gain ceiling, any outcomes {w @ (2*z):.7f}  "
+          f"last + cue MAE {w @ abs(last_err-2*z):.7f}")
+
+    # L1 isotonic fit to residuals on positive stretches. A solution exists
+    # with levels at zero or observed positive residuals (piecewise linear).
+    # At each distinct stretch use only same-or-lower preceding levels.
+    s = np.array([t.event.stretch for t in trials])
+    levels = np.unique(np.r_[0., r[(s > 0) & (r > 0)]])
+    loss = np.zeros_like(levels)
+    for value in sorted(set(s[s > 0])):
+        g = s == value
+        loss = np.minimum.accumulate(loss) + w[g] @ abs(r[g, None] - levels)
+    print(f"monotone gain bound {w[s > 0] @ abs(r[s > 0])-loss.min():.7f}")
+
+    deleted = []
+    for i, t in enumerate(trials):
+        v, u, x = arrays(trials[:i] + trials[i+1:])
+        deleted.append((v @ (abs(u)-abs(u-2*x)), t.event.rows))
+    print("deletion extremes", *(f"{gain:+.7f} at {pair}" for gain, pair in
+                                  (min(deleted), max(deleted))))
+
+
+def pulse_audit(root, calls, trials, details):
+    """Retrospective T-90 consistency screen. No pulse data enter the forecast."""
+    pulse = defaultdict(list)
+    with (root / "Assayag/roles.csv").open(encoding="utf-8-sig", newline="") as stream:
+        for row in csv.DictReader(stream):
+            tag = row["Tag"][2:]
+            if tag in calls and int(row["nClicks"]) >= 5:
+                values = [float(row[f"IPI{i}"]) for i in range(1, 6)]
+                valid = [v for v in values if 1 <= v <= 7]
+                key = tag, ticks(row["TsTo"]), gaps(row, 5)
+                pulse[key].append((float(row["Focal"]), median(valid) if len(valid) >= 3 else None))
+
+    def ipi(c):
+        values = pulse[c.tag, c.t, c.ici[:4]]
+        if len(values) == 1 and values[0][0] == (c.role == 1):
+            return values[0][1]
+
+    def reference(c):
+        others = [ipi(x) for x in calls[c.tag] if x != c and x.eligible and x.role == 1
+                  and ipi(x) is not None]
+        return median(others) if len(others) >= 10 else None
+
+    counts = Counter()
+    for t in trials:
+        e = t.event
+        a, b = reference(e.a), reference(e.b)
+        x, y = ipi(e.a), ipi(e.b)
+        if None in (a, b, x, y):
+            status = "missing"
+        elif abs(a-b) <= .20:
+            status = "close"
+        elif max(abs(x-a), abs(y-a)) <= .10:
+            status = "supports-A"
+        else:
+            status = "unresolved"
+        delta = sum(e.b.ici[:4]) - sum(e.a.ici[:4])
+        stable = abs(delta)*120000 > 4*SEC
+        counts[status, t.cue > 0, stable] += 1
+        if details:
+            print("audit", e.rows, status, "sign-stable" if stable else "uncertain")
+    print("pulse check, cue positive, sign stable", dict(counts))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
@@ -260,6 +331,9 @@ def main():
             print(e.rows, e.a.tag, e.b.tag, int(e.isolated),
                   *(f"{v:.10f}" for v in [e.stretch, t.last, t.alone, t.history,
                                            adjusted, t.actual, gain]))
+    print("Post hoc checks")
+    limits(trials)
+    pulse_audit(args.root, calls, trials, args.details)
 
 
 if __name__ == "__main__":
