@@ -99,3 +99,27 @@ signal support around the competing marks if the audio can be verified,
 with a time-shifted comparison. Never equate energy with a direct path.
 Recalculate independently from original source rows. Preserve all
 null results and changed decisions. No raw recordings in the tree.
+
+## Implementation choices before scoring
+
+Use the full series for eligibility and clock bins, but test only
+the first five positions (four if shorter). The omission check
+compares the remaining positions in the original matching window,
+including all positions for May. For a missing first click use the
+second click for the offset check. For May challenge globally
+against all possible gap partners even before applying the clock
+test. For S01 compare all partners in the accepted bin. Keep the
+2 ms competition guard fixed in every sensitivity check. Count
+availability conservatively. A click might be usable unless at least
+one tag heard it more than 2 ms after B started. Count how many
+A positions survive on tag one and then after adding tag two.
+Comparison within a series uses consecutive clicks in the matched
+prefix and is partially constrained by the match itself.
+
+For the two May window pairs verified in #202, check every mark of
+every eligible close pair. In 60 kHz mono audio filter 3–20 kHz with
+a fourth-order Butterworth bandpass applied forward and backward.
+Score peak absolute amplitude within ±1 ms relative to median absolute
+amplitude 5–20 ms either side. Require a ratio ≥8. Apply the same test
+30 ms later. This is a diagnostic of local signal only. It cannot
+recover which animal produced the sound or separate arrival paths.
