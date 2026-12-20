@@ -101,3 +101,13 @@ marked buzz, and a subset with neither history buzz ending in the last
 before A ends (already computed on 2005), plus losses by hour deletion.
 These are diagnostic subsets. Rotate among distinct donors with nonzero
 offsets, NumPy seed 243. No change to primary weights, filters or tests.
+
+**Index check before transfer.** On the same 2005 four-click runs Q
+averaged .442507 before and .660488 after (recipient weighted). Whole
+buzz maxima matched 505/586. Check for a one-row offset of levels by
+comparing the maximum from clicks in each full half-second interval
+with S101B ltab, both as stored and shifting the level array by one
+detection either way. Keep times fixed. Compare absolute matches within
+0.00001 dB. Restrict the most diagnostic comparison to bins whose three
+candidate maxima differ pairwise. This can detect an offset between
+releases, not a common upstream timing error. Keep primary data as stored.
