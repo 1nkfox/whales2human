@@ -1,4 +1,4 @@
-"""Score entry time relative to the other role's projected beat. S01 only."""
+"""Score entry time relative to the other role's projected beat."""
 
 import argparse
 import csv
@@ -26,28 +26,70 @@ class Call:
     gaps: tuple[Decimal, ...]
 
 
-def recordings(path):
-    if hashlib.sha256(path.read_bytes()).hexdigest() != SHA256:
-        raise ValueError("Expected the pinned S01 dialogue file")
-    groups = defaultdict(list)
-    with path.open(encoding="utf-8-sig", newline="") as stream:
-        for i, row in enumerate(csv.DictReader(stream), 2):
-            rec = row["REC"]
-            if rec[:6] in DAYS:
-                gaps = tuple(1000 * Decimal(row[f"ICI{k}"]) for k in range(1, int(row["nClicks"])))
-                groups[rec].append(Call(i, int(row["Whale"]), 1000 * Decimal(row["TsTo"]), gaps))
-    for rec, calls in sorted(groups.items()):
-        yield rec, sorted(calls, key=lambda c: c.start)
-
-
 def ambiguous(call, calls):
     return any(c.role != call.role and abs(c.start - call.start) <= 1000
                and len(c.gaps) == len(call.gaps)
                and all(abs(x - y) <= 2 for x, y in zip(c.gaps, call.gaps)) for c in calls)
 
 
+def checked_inputs(path, digest):
+    if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+        raise ValueError(f"Check release of {path.name}")
+
+
+def csv_groups(path, kind, counts):
+    groups = defaultdict(list)
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        for i, row in enumerate(csv.DictReader(stream), 2):
+            if kind == "birth":
+                rec = row["Recording"]
+                role, start, n = int(row["SegmentWhale"]), row["TfS"], 40
+            else:
+                rec = row["REC"]
+                if kind == "transfer" and row["Tag"] != "sw103a":
+                    continue
+                if kind == "dev" and rec[:6] not in DAYS:
+                    continue
+                role, start, n = int(row["Whale"]), row["TsTo"], int(row["nClicks"])
+            gaps = [1000 * Decimal(row[f"ICI{k}"]) for k in range(1, n)]
+            if kind != "dev":
+                while gaps and not gaps[-1]:
+                    gaps.pop()
+                if any(g <= 0 for g in gaps):
+                    counts["invalid rows"] += 1
+                    continue
+            groups[rec].append(Call(i, role, 1000 * Decimal(start), tuple(gaps)))
+    yield from sorted(groups.items())
+
+
+def sheets(folder, tag, hashes, counts):
+    import xlrd
+
+    for name in sorted(hashes):
+        if not name.startswith("S04/" + tag):
+            continue
+        path = folder / Path(name).name
+        checked_inputs(path, hashes[name])
+        sheet = xlrd.open_workbook(str(path)).sheet_by_index(0)
+        if (path.stem in ("sw140b_Coda_27", "sw143a_Coda_8")
+                or not set(sheet.col_values(1)[1:]) <= {0, 1}):
+            print("Excluded", path.stem, sheet.nrows - 1, "rows")
+            continue
+        calls = []
+        for i in range(1, sheet.nrows):
+            row = sheet.row_values(i)
+            times = [1000 * Decimal(str(x)) for x in row[4:] if x != ""]
+            gaps = tuple(b - a for a, b in zip(times, times[1:]))
+            if not times or any(g <= 0 for g in gaps):
+                counts["invalid rows"] += 1
+                continue
+            calls.append(Call(i + 1, 1 if row[1] else 2, times[0], gaps))
+        yield path.stem, calls
+
+
 @dataclass(frozen=True)
 class Entry:
+    day: str
     rec: str
     lines: tuple[int, int, int]
     context: tuple[bool, bool, bool]
@@ -56,12 +98,8 @@ class Entry:
     suspect: bool
     accurate: bool
 
-    @property
-    def day(self):
-        return DAYS[self.rec[:6]]
 
-
-def entries(rec, calls, counts):
+def entries(rec, calls, counts, day):
     candidates = []
     for a in calls:
         if a.role == 1:
@@ -100,7 +138,7 @@ def entries(rec, calls, counts):
         else:
             counts["scored"] += 1
             group = (prev, a, b)
-            yield Entry(rec, (prev.line, a.line, b.line), context, float(period), float(b.start - t),
+            yield Entry(day, rec, (prev.line, a.line, b.line), context, float(period), float(b.start - t),
                         any(ambiguous(c, calls) for c in group),
                         len(a.gaps) > 1 and 10 * abs(a.gaps[1] - period) <= period)
 
@@ -120,9 +158,9 @@ def ratio(mass, lag, period, strength=0.25):
     return (1 - strength * cos(w * lag)) / (1 - strength * expected_cos)
 
 
-def forecasts(rows):
+def forecasts(rows, training=None):
     for day in sorted({e.day for e in rows}):
-        train = [e for e in rows if e.day != day]
+        train = training if training is not None else [e for e in rows if e.day != day]
         test = [e for e in rows if e.day == day]
         models = {e.context: histogram(train, e.context) for e in test}
         for e in test:
@@ -151,23 +189,23 @@ def summary(label, results):
           *(f"{gain(results, i):.6f}" for i in range(4)))
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("dialogues", type=Path)
-    parser.add_argument("--cases", action="store_true")
-    args = parser.parse_args()
-    counts = Counter()
+def collect(groups, counts, day=None):
     rows = []
     sizes = {}
-    for rec, calls in recordings(args.dialogues):
-        rows.extend(entries(rec, calls, counts))
-        sizes.update({c.line: len(c.gaps) + 1 for c in calls})
-    print("Non-1 starts", counts.total(), dict(counts))
-    lines = {i for e in rows for i in e.lines}
-    print("REC groups", len({e.rec for e in rows}), "targets", len({e.lines[2] for e in rows}),
+    for rec, calls in groups:
+        calls.sort(key=lambda c: c.start)
+        rows.extend(entries(rec, calls, counts, day or DAYS[rec[:6]]))
+        sizes.update({(rec, c.line): len(c.gaps) + 1 for c in calls})
+    print("Non-1 starts", counts.total() - counts["invalid rows"], dict(counts))
+    lines = {(e.rec, i) for e in rows for i in e.lines}
+    print("REC groups", len({e.rec for e in rows}), "targets", len({(e.rec, e.lines[2]) for e in rows}),
           "distinct rows", len(lines), "click marks", sum(sizes[i] for i in lines))
-    results = list(forecasts(rows))
-    if args.cases:
+    return rows
+
+
+def report(rows, cases, training=None):
+    results = list(forecasts(rows, training))
+    if cases:
         print("REC priorB A B P_ms delay_ms baseline_per_ms updated_per_ms bits suspect accurate")
         for e, base, r in results:
             print(e.rec, *e.lines, e.period, e.lag, f"{base:.10f}", f"{base*r[0]:.10f}",
@@ -175,15 +213,47 @@ def main():
     days = sorted({e.day for e in rows})
     print("Group N better worse gain_bits period_0.8 period_1.2 reversed")
     for day in days:
-        summary(day, [v for v in results if v[0].day == day])
-    summary("Primary", results)
+        subset = [v for v in results if v[0].day == day]
+        summary(day, subset)
+        if training is not None:
+            largest = Counter(e.rec for e, _, _ in subset).most_common(1)[0][0]
+            summary("Without_" + largest, [v for v in subset if v[0].rec != largest])
+    summary("Primary" if training is None else "Transfer", results)
     summary("No_matches", [v for v in results if not v[0].suspect])
     summary("Accurate_third", [v for v in results if v[0].accurate])
     for day in days:
-        smaller = forecasts([e for e in rows if e.day != day])
+        smaller = forecasts([e for e in rows if e.day != day], training)
         print(f"Omit {day}: {gain(smaller):.6f}")
-    best = max(range(101), key=lambda k: gain(results, mix=k/100))
-    print(f"In-sample best mixture {best}%: {gain(results, mix=best/100):.6f} bits")
+    if training is None:
+        best = max(range(101), key=lambda k: gain(results, mix=k/100))
+        print(f"In-sample best mixture {best}%: {gain(results, mix=best/100):.6f} bits")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("dialogues", type=Path)
+    parser.add_argument("--cases", action="store_true")
+    parser.add_argument("--transfer", nargs=3, type=Path, metavar=("RETAGGED", "MAY_DIR", "BIRTH"))
+    args = parser.parse_args()
+    checked_inputs(args.dialogues, SHA256)
+    counts = Counter()
+    dev = collect(csv_groups(args.dialogues, "dev", counts), counts)
+    report(dev, args.cases)
+    if args.transfer:
+        retagged, may, birth = args.transfer
+        checks = Path(__file__).with_name("inputs.sha256").read_text(encoding="utf-8")
+        hashes = {name: h for h, name in (s.split() for s in checks.splitlines() if s.strip())}
+        checked_inputs(retagged, "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856")
+        checked_inputs(birth, hashes["S05/Haifa_annotations.csv"])
+        external = []
+        for day, path, key in [("2016-04-12", retagged, "transfer"), ("2018-05-20", may, "sw140b"),
+                               ("2018-05-23", may, "sw143a"), ("2023-07-08", birth, "birth")]:
+            print(day, "inputs")
+            counts = Counter()
+            groups = (sheets(path, key, hashes, counts) if path == may
+                      else csv_groups(path, key, counts))
+            external.extend(collect(groups, counts, day))
+        report(external, args.cases, dev)
 
 
 if __name__ == "__main__":

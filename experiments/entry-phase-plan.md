@@ -101,3 +101,7 @@ nonempty dates equally. Below support call transfer inconclusive. Otherwise
 a missed gain or decoy gate fails transfer. Report accurate third clicks
 and sensitivity excluding the largest group on each date. No pooling with
 development or claims of biological replication.
+
+**Correction after scoring.** The 181 above was a transcription error.
+The first output at ca6136b has 40 scored, 163 missing and 9 early,
+so 212 forecasts were issued. The training sample was always 40.
