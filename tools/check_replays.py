@@ -1,0 +1,93 @@
+"""Smoke-test public summaries and guide structure without executing README commands."""
+
+import argparse
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+GUIDE = "experiments/README.md"
+EXPECTED = {
+    "dive.py": [
+        "45 trips on 7 dates from 12 tags",
+        "Correct: sound 42, earlier descent 43, within-tag expectation 26.24",
+    ],
+    "paired_starts.py": [
+        "Within 250 ms: 3/4, farther: 0/15",
+        "Same-file rotations: 0.98 expected.",
+        "Within 300 ms: 3/8",
+    ],
+    "fourth.py": [
+        "Caribbean: sharp 51/107, mild 34/1293",
+        "matched 48/99 vs 12.00 expected",
+    ],
+}
+
+
+def guide_errors(text):
+    section = ""
+    shell = False
+    errors = set()
+    needed = {
+        "Spectral entry test": "spectral_entry.py",
+        "Paired opening test": "paired_opening.py",
+    }
+    for line in text.splitlines():
+        if line.startswith("```"):
+            if line not in {"```sh", "```bash", "```"} or shell == (line != "```"):
+                errors.add("Unexpected shell fence in " + section)
+            shell = not shell
+            continue
+        if line.startswith("## "):
+            section = line[3:]
+            if shell:
+                errors.add("Heading inside shell block: " + section)
+        for script in re.findall(r" -I experiments/([\w-]+\.py)", line):
+            if not shell or not (ROOT / "experiments" / script).is_file():
+                errors.add("Unfenced or missing command: " + script)
+            elif needed.get(section) == script:
+                del needed[section]
+        if not shell:
+            for link in re.findall(r"\]\(([^)# ]+)(?:#[^)]*)?\)", line):
+                if ":" not in link:
+                    target = (ROOT / "experiments" / link).resolve()
+                    if not target.is_relative_to(ROOT) or not target.exists():
+                        errors.add("Missing local link: " + link)
+    if shell:
+        errors.add("Unclosed shell block")
+    return errors | {"Missing command under " + s for s in needed}
+
+
+def check(guide, base):
+    for name, expected in EXPECTED.items():
+        out = subprocess.check_output(
+            [sys.executable, "-I", str(ROOT / "experiments" / name)],
+            text=True,
+            cwd=ROOT,
+            timeout=30,
+        )
+        for item in expected:
+            if item not in out:
+                raise SystemExit(f"{name} missing {item!r}")
+        print(name, "OK")
+    problems = guide_errors(guide.read_text())
+    if base and problems:
+        original = subprocess.check_output(
+            ["git", "show", f"{base}:{GUIDE}"], cwd=ROOT, text=True
+        )
+        existing = guide_errors(original)
+        for problem in sorted(existing & problems):
+            print("Already present on base:", problem)
+        problems -= existing
+    if problems:
+        raise SystemExit("\n".join(sorted(problems)))
+    print("No new guide errors" if base else "Guide OK")
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--guide", type=Path, default=ROOT / GUIDE)
+    p.add_argument("--base", choices=["HEAD^1", "origin/main"])
+    args = p.parse_args()
+    check(args.guide, args.base)
