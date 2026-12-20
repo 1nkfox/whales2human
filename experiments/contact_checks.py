@@ -235,3 +235,64 @@ for kind,part in q.groupby("kind"):
         scores.append((tag[:3],tag,len(f),*auc))
     df = pd.DataFrame(scores,columns=["day","tag","n","raw","relative","recency"])
     print("copy",kind,df.to_string(index=False),df.groupby("day")[["raw","relative","recency"]].mean().mean())
+
+
+# April paired audit. The tag times differ by the fixed offset from the independent motion study.
+frame = s[s.day=="091"].copy()
+frame["tt"] = frame.TsTo + (frame.tag=="091b")*2000.202
+frame["finish"] = frame.tt + (frame.off-frame.on)*1e-9
+frame = frame[frame.nClicks==5].sort_values("tt")
+clean = frame.good & frame.guy_coda_type.eq("5R1")
+obs = frame[clean & frame.Focal.eq(1)]
+matches = []
+for k,r in obs.iterrows():
+    def links(a):
+        return frame[frame.tag.ne(a.tag) & ((frame.tt-a.tt).abs()<=.5) &
+                     ((frame[G]-a[G].astype(float)).abs().max(axis=1)<=.00200000001)]
+    found = links(r)
+    if len(found)==1 and clean[found.index[0]] and found.iloc[0].Focal==0 and len(links(found.iloc[0]))==1:
+        matches.append((k,found.index[0]))
+audit=pd.read_csv(OUT/"duet.csv").set_index("source")
+assert sorted(matches)==sorted(zip(audit.index,audit.other))
+for k,j in matches:
+    own,other = obs.loc[k],frame.loc[j]
+    lib = obs[(obs.finish<=own.tt-30)|(obs.tt>=own.finish+30)]
+    for mode,c in (("both",lib),("earlier",lib[lib.finish<=own.tt-30])):
+        if not (c.groupby("Name").size().reindex(["SAM","TBB"], fill_value=0)>=3).all():
+            assert np.isnan(audit.at[k,mode+"_shape"])
+            continue
+        pools=[c[c.Name==v][G].values for v in [own.Name,other.Name]]
+        answers = predict(frame.loc[[j]], [1,0], pools)[0]
+        assert list(answers[1:])==[audit.at[k,mode+"_"+item] for item in ["shape","second","duration"]]
+print("independently verified", len(matches), "duet joins and main and earlier assignments")
+sub=frame.loc[[k for k,j in matches]].copy()
+sub["period"]=(sub.tt.diff()>600).cumsum()
+assert sub.period.nunique()==2
+res=[]
+for period,test in sub.groupby("period"):
+    train=sub[sub.period!=period]
+    labels=["TBB","SAM"]
+    pools=[train[train.Name==key][G].values for key in labels]
+    print("test period",period,"n",len(test),"training counts",list(map(len,pools)))
+    if min(map(len,pools))<3:
+        continue
+    trials=frame.loc[audit.loc[test.index].other]
+    pred=predict(trials,labels,pools)
+    tmp=test[["tt","Name","period"]].copy()
+    tmp["partner_id"]=trials.index
+    for ix,key in enumerate(["full","shape","second","duration"]):
+        tmp[key]=(pred[:,ix]==tmp.Name).astype(int)
+    print(tmp.groupby("Name")[["shape","second","duration"]].agg(["sum","count"]))
+    tmp["close_pair"] = 0
+    opts=sorted((abs(a.tt-b.tt),i,j) for i,a in tmp.iterrows() for j,b in tmp.iterrows()
+                if a.Name=="TBB" and b.Name=="SAM" and abs(a.tt-b.tt)<=10)
+    used=set()
+    p=0
+    for delta,i,j in opts:
+        if i not in used and j not in used:
+            used.update([i,j])
+            p+=1
+            tmp.loc[[i,j],"close_pair"]=p
+    print("both correct out of",p, tmp[tmp.close_pair>0].groupby("close_pair")[["shape","second","duration"]].min().sum())
+    res.append(tmp)
+pd.concat(res).to_csv(OUT/"periods.csv")
