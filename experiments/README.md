@@ -272,6 +272,30 @@ The default input directory is `$HOME/whales2human-inputs/S09`. The script verif
 - The nominal 0.50 m geometry yields zero triples. The exploratory 0.40 m side produces 342 predictions inside D coverage, 114 joint matches, 111 distinct D peaks and 108 distinct peaks after ambiguous windows are excluded. Corresponding means under 199 shifts are 25.99, 25.48 and 25.00.
 - Two of eight close combinations reverse order with a 20 ms guard. Omission errors for the chosen marks reach 4.362 ms. The normalized surface check agrees within 0.5 ms at three buoys for E and none for N. The conditional inference depends on which arrivals were marked.
 
+## Entry and movement
+
+[Plan](entry-motion-plan.md) · [analysis](entry_motion.py) · [results](../theories/current/entry-motion.md).
+Keep `D` outside the checkout. Use the [S01 dialogues](#start-with-one-file).
+From [S06 v2](../SOURCES.md#s06-depth-and-posture) put eight MAT files
+in `$D/S06`. Their names are `sw14_106aprh10.mat` and the corresponding
+files for 14_114b, 14_119b, 15_061b, 15_078a, 15_085a, 15_090b and
+16_103a. Add the [S19A](../SOURCES.md#s19a-retagged-deployment) CSV.
+Every input is SHA-256 checked. Tested on Python 3.14.8.
+
+```sh
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -m venv "$D/motion-env"
+"$D/motion-env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1
+"$D/motion-env/bin/python" -I experiments/entry_motion.py "$D" --details
+```
+
+Expect 399 development and 15 transfer cases, savings −.004194
+and +.007085, refitted rotation tails .881 and .033. The conditional
+transfer tail is 2/10. Each `trial` line gives tag, REC, wearer and
+other CSV rows (one-based with header), seconds since other start,
+observed log movement, baseline, update and squared-error saving.
+Offsets in samples label the earlier-motion and clock controls.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
