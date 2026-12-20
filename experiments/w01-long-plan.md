@@ -108,3 +108,11 @@ class (≤11 vs ≥12). This is an arithmetic partition of the published launch 
 prediction and not a decision gate. No threshold, allowance, matching tolerance or
 gate was changed after scoring. The outcome-dependent `len − k ≥ 3` subset remains
 descriptive only.
+
+A descriptive robustness package (`w01_long_robust.py`) was then added: date
+bootstrap 95% intervals (10,000 resamples, seed 184), the full leave-one-date-out
+distribution, a 36-setting matching-tolerance sensitivity grid, a peer-composition
+diagnostic, and explicit ceiling-algebra assertions (also added to the independent
+check). These quantify uncertainty and test rivals; they introduce **no new gate**
+and change no threshold, allowance or matching tolerance used by the frozen
+primary verdict, which remains `inconclusive (underpowered)` for Pacific long.

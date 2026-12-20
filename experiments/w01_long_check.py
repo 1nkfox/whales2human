@@ -162,10 +162,26 @@ def main():
     fails = []
 
     def check(label, got, want):
-        ok = got == want if isinstance(want, int) else close(got, want)
+        ok = got == want if isinstance(want, (int, bool)) else close(got, want)
         print(f"  [{'PASS' if ok else 'FAIL'}] {label}: got {got}, want {want}")
         if not ok:
             fails.append(label)
+
+    # Ceiling algebra: every <=11-click forecast must be a guaranteed hit and
+    # every trigger must fire at click >= 9 (the structural confound of PR #93).
+    n_triv = n_triv_hit = 0
+    earliest = 10**9
+    for day, g, p in pac:
+        k = trigger(g)
+        if k is None:
+            continue
+        earliest = min(earliest, k + 1)
+        if len(g) + 1 <= 11:
+            n_triv += 1
+            n_triv_hit += (len(g) - k) <= 2
+    print("Ceiling algebra:")
+    check("<=11-click forecasts all hit", n_triv_hit, n_triv)
+    check("earliest trigger click >= 9", earliest >= 9, True)
 
     print("Pacific full (launch guard):")
     e, i, h, n, O, E = summarize(pac)

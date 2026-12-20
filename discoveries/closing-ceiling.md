@@ -50,9 +50,11 @@ hearing, intention or meaning is claimed.
 | ≥12 clicks (could fail) | 18/24 | 15.33 | +2.67 | 15% |
 | **Total (launch row)** | **123/129** | **105.17** | **+17.83** | 100% |
 
-The 105 trivial forecasts are **all hits by arithmetic** (105/105); their advantage
-exists only because their matched peers are longer codas that keep going. Removing
-them leaves +2.67 on 24 long forecasts.
+The 105 trivial forecasts are **all hits by arithmetic** (105/105). Their matched
+peers are mostly other ≤11-click codas (also guaranteed hits, contributing nothing
+to O−E); only **21% of the peer weight** comes from ≥12-click codas, and that
+minority — which keeps going past the trigger about 69% of the time — produces the
+entire +15.17. Removing the trivial forecasts leaves +2.67 on 24 long forecasts.
 
 ### Restricted pool (≥12 clicks, peers also ≥12)
 
@@ -96,6 +98,26 @@ its peer expectation (0/1 vs 1.00).
   long forecasts the restricted Pacific test cannot clear the frozen support
   floor. The decomposition is descriptive arithmetic on the launch rows.
 
+## Robustness (descriptive; frozen gates unchanged)
+
+[w01_long_robust.py](../experiments/w01_long_robust.py), 10,000 date resamples,
+seed 184. Dates are the unit.
+
+- **Ceiling algebra asserted:** 222/222 Pacific ≤11-click forecasts are hits; the
+  earliest trigger fires at click 9. The confound is structural, not fitted.
+- **Pacific long restricted O−E = +4.67**, date-bootstrap 95% CI **[−0.67, +10.33]**
+  (spans 0 → underpowered). Leave-one-date-out range **[+2.67, +5.67]** — always
+  positive but small, never clearing the frozen +5 support floor on its own.
+- **Decomposition:** trivial O−E +15.17, 95% CI **[+3.33, +34.00]** (excludes 0);
+  long O−E +2.67, 95% CI **[−4.00, +9.67]** (spans 0). Trivial share 85%.
+- **Dominica dev long O−E = +19.00**, 95% CI **[+3.67, +42.00]** (excludes 0) — the
+  Caribbean long-coda gain is robust, not a ceiling.
+- **Matching sensitivity:** across 36 settings (elapsed 50–200 ms, pace 5–20 ms,
+  peer cap 1/3/5) the trivial share of the advantage stays **80–110%** and the
+  trivial O−E stays strongly positive (+8 to +35); the long O−E stays small
+  (−0.75 to +6.45) and turns negative at loose pace matching. The ceiling
+  dominance is not an artifact of the launch matching tolerances.
+
 ## Strongest remaining rivals
 
 Annotation boundary convention and coda-length mix per collection; clan, region
@@ -114,8 +136,12 @@ python3 -I experiments/w01_long.py --pacific "$D/S02/pacific_coda_data.csv" \
     --dominica "$D/S01/sperm-whale-dialogues.csv" --csv experiments/w01-long-by-date.csv
 python3 -I experiments/w01_long_check.py --pacific "$D/S02/pacific_coda_data.csv" \
     --dominica "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/w01_long_robust.py --pacific "$D/S02/pacific_coda_data.csv" \
+    --dominica "$D/S01/sperm-whale-dialogues.csv" --boot 10000 --seed 184
 ```
 
 The first prints `PRIMARY verdict: inconclusive (underpowered)` and the
 decomposition `trivial_le11 ... O-E=+15.1667`, `long_ge12 ... O-E=+2.6667`. The
-second prints `OK: independent recount agrees on every decisive count.`
+second prints `OK: independent recount agrees on every decisive count.` The third
+prints the ceiling algebra (222/222), the date-bootstrap intervals and the
+matching-sensitivity grid.

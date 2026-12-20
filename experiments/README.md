@@ -120,7 +120,7 @@ The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 1
 
 ## W01 long codas
 
-[Plan](w01-long-plan.md) · [analysis](w01_long.py) · [independent check](w01_long_check.py) · [result](../discoveries/closing-ceiling.md).
+[Plan](w01-long-plan.md) · [analysis](w01_long.py) · [independent check](w01_long_check.py) · [robustness](w01_long_robust.py) · [result](../discoveries/closing-ceiling.md).
 [T-184](https://github.com/DenisSergeevitch/whales2human/pull/184) asks whether the
 [W01](../discoveries/closing.md) ending cue survives on codas long enough to fail
 (≥12 clicks), removing the [counting ceiling](https://github.com/DenisSergeevitch/whales2human/pull/93)
@@ -134,6 +134,8 @@ python3 -I experiments/w01_long.py --pacific "$D/S02/pacific_coda_data.csv" \
     --dominica "$D/S01/sperm-whale-dialogues.csv" --csv experiments/w01-long-by-date.csv
 python3 -I experiments/w01_long_check.py --pacific "$D/S02/pacific_coda_data.csv" \
     --dominica "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/w01_long_robust.py --pacific "$D/S02/pacific_coda_data.csv" \
+    --dominica "$D/S01/sperm-whale-dialogues.csv" --boot 10000 --seed 184
 ```
 
 Expect the launch full Pacific guard to pass (354 eligible, 268/285, matched
@@ -143,9 +145,15 @@ Expect the launch full Pacific guard to pass (354 eligible, 268/285, matched
 18/22 vs 13.33 and `PRIMARY verdict: inconclusive (underpowered)`. Dominica dev
 long gives matched 49/51 vs 30.00 (O−E +19.00), `not merely a ceiling`. The
 non-trivial descriptive subset (`len − k ≥ 3`) is 0/17 Pacific and 0/3 Dominica.
-The check prints `OK: independent recount agrees on every decisive count.` The
-derived [per-date table](w01-long-by-date.csv) holds Pacific long matched counts
-and expectations. No manual steps; no source rows are republished.
+The check prints `OK: independent recount agrees on every decisive count.` and
+asserts the ceiling algebra (222/222 ≤11-click forecasts hit; earliest trigger
+click 9). The robustness script (descriptive, no gate change) prints date-bootstrap
+95% intervals — Pacific long O−E [−0.67, +10.33] spans 0, trivial
+advantage [+3.33, +34.00] and Dominica long [+3.67, +42.00] exclude 0 — the
+leave-one-date-out range [+2.67, +5.67], a 36-setting matching-sensitivity grid
+(trivial share 80–110%), and the trivial-forecast peer-weight from ≥12-click codas
+(0.210). The derived [per-date table](w01-long-by-date.csv) holds Pacific long
+matched counts and expectations. No manual steps; no source rows are republished.
 
 ## Third click forecast
 
