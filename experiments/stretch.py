@@ -232,7 +232,8 @@ def rotations(trials):
     x, y = halves
     total = len(x)*len(y)
     count = total - np.searchsorted(np.sort(y), observed-1e-12-x).sum()
-    print("post hoc exact tail", f"{count}/{total} = {count/total:.7f}")
+    print("post hoc exact tail", f"{count}/{total} = {count/total:.7f}",
+          f"mean saving {x.mean()+y.mean():.7f}")
 
 
 def limits(trials):
@@ -332,14 +333,15 @@ def main():
         report([predict(e, traces, starts, shift=shift) for e in kept], f"B {shift/10:+.1f} s")
     report([predict(e, traces, starts, earlier=10) for e in kept], "pre-call")
     if args.details:
-        print("rows A B isolated ms/s prior B-only history adjusted actual gain")
+        print("rows A B isolated ms/s prior B-only history adjusted actual gain span-difference-ms")
         for t in trials:
             e = t.event
             adjusted = t.history + 2*t.cue
             gain = abs(t.history-t.actual) - abs(adjusted-t.actual)
             print(e.rows, e.a.tag, e.b.tag, int(e.isolated),
                   *(f"{v:.10f}" for v in [e.stretch, t.last, t.alone, t.history,
-                                           adjusted, t.actual, gain]))
+                                           adjusted, t.actual, gain]),
+                  f"{1000*(sum(e.b.ici[:4])-sum(e.a.ici[:4]))/SEC:.7f}")
     print("Post hoc checks")
     limits(trials)
     pulse_audit(args.root, calls, trials, args.details)

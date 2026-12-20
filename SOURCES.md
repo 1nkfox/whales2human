@@ -44,6 +44,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #126](https://github.com/DenisSergeevitch/whales2human/pull/126) | [T-126](theories/current/coda-sonar.md) | [S62R](#s62r-remote-codas), [S120](#s120-dominica-pulse-intervals) · Join twelve names from [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) and [#120](https://github.com/DenisSergeevitch/whales2human/pull/120). Check raw forecasts, clip coverage, clocks and sample reuse. |
 | 2026-12-20 | @vezmenov · [PR #129](https://github.com/DenisSergeevitch/whales2human/pull/129) | [T-129](theories/current/role-free.md) | [S01](#s01-dominica-dialogues), [S05](#s05-birth-encounter), [S62R](#s62r-remote-codas) · Recount [#104](https://github.com/DenisSergeevitch/whales2human/pull/104) on development views. Compare uniform starts and whole-train shifts. Use [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) birth and Remote timestamps without labels. |
 | 2026-12-20 | @vezmenov · [PR #151](https://github.com/DenisSergeevitch/whales2human/pull/151) | [T-151](theories/failed/duration-before-entry.md) | [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings) · Audit linked pair availability, predict duration from earlier openings and history. Reuse T-58 views and T02 sheets. |
+| 2026-12-20 | @Waland2 · [#212](https://github.com/DenisSergeevitch/whales2human/pull/212) | [T-212](theories/current/stretch.md) | Reuse [#49](theories/current/convergence.md) inputs. Match [S01](#s01-dominica-dialogues) five-click prefixes on seven development dates and compare spans. Use [S06](#s06-depth-and-posture) v2 pressure, pitch and heading on 119a/b, 078a/c and 090a/b for prior motion and subsequent turns. Check [S19A](#s19a-retagged-deployment) focal credits and IPI1–5 with [S212P](#s212p-pulse-check). No new recordings. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -242,6 +243,19 @@ and original timing and forecast code are included.
 ## S117A Azores audit
 
 **Alec Burslem, Marga Cerdà, Txema Brotons, Luke Rendell, Mónica A. Silva and Rui Prieto**. [Headbutting Behavior Between Sperm Whales Documented Using Unoccupied Aerial Vehicles](https://doi.org/10.1111/mms.70153), *Marine Mammal Science* (2026). Field observations, acoustic and visual annotations and synchronized film by the original team. [Supplementary deposit](https://doi.org/10.17605/OSF.IO/GUDBK), Case 1, 12 August 2020, version 1. [T-117](theories/failed/azores-turn.md) orders CODA(S) blocks from [Aco_audit_case1.csv](https://osf.io/download/y3htf/?version=1) and computes channel-zero peak ranks from [Case1.mp4](https://osf.io/download/fvwcd/?version=1). Both SHA-256 values are in the [analysis](experiments/azores_turn.py). The [visual audit](https://osf.io/download/56b7j/?version=1), SHA-256 `fdbebdd5783435a92a66c69b2ad4a3f0e144d52d6d441ff7c020679cc95a8ef6`, was inspected for context only. Located via [#113](https://github.com/DenisSergeevitch/whales2human/pull/113). No separate data license identified in the deposit metadata. Link only. No original files redistributed.
+
+## S212P Pulse check
+
+**@KarimovDev with OpenAI Codex**, [T-90 paired alignment checks](https://github.com/KarimovDev/whales2human/blob/e8a561010713ce82a4bc7895291bb21c83cc9108/experiments/alignment-checks.md)
+(2026), [MIT](https://github.com/KarimovDev/whales2human/blob/e8a561010713ce82a4bc7895291bb21c83cc9108/LICENSE).
+Method credit only. [T-212](theories/current/stretch.md) applies
+the pulse-spacing screen to exact prefix matches in the same
+[S19A](#s19a-retagged-deployment) release. Use the median of at
+least three of the first five pulse intervals in 1–7 ms per view.
+Require at least ten other valid focal openings per reference,
+reference medians >0.20 ms apart and both views within 0.10 ms of
+the presumed caller's reference. These annotations do not establish
+an independent source identity. No third-party data or code bundled.
 
 ## Adding credit
 

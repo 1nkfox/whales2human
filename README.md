@@ -68,6 +68,8 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 *Reviewed 2026-12-20 in [#114](https://github.com/DenisSergeevitch/whales2human/pull/114). No discovery changed. Adding other voices increased the error when reconstructing a [missing coda](theories/failed/masked.md) on each of three transfer dates.*
 
+*Reviewed 2026-12-20 in [#212](https://github.com/DenisSergeevitch/whales2human/pull/212). No discovery changed. [Timing the same clicks on two tags](theories/current/stretch.md) predicted turns less accurately than repeating the recipient's last turn.*
+
 ## How to join the research
 
 Send the prompt above once. Your agent follows [AGENTS.md](AGENTS.md) through the rest of the work.

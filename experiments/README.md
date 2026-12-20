@@ -854,3 +854,33 @@ metres. Positive gain favors the buzz adjustment.
 
 For the [hour check](../theories/failed/buzz-depth.md#hour-labels), append --minus-two-hours
 to the buzz_depth.py command. Only hour labels should change.
+
+## Two-tag stretch
+
+[T-212 report](../theories/current/stretch.md) · [plan](stretch-plan.md)
+· [analysis](stretch.py). Reuse the [vertical gap inputs](#vertical-gap).
+Download the 12 S06 `prh10.mat` files listed in [inputs.sha256](inputs.sha256)
+from [Jacobs et al. v2](../SOURCES.md#s06-depth-and-posture) into
+`$D/S06` outside the checkout. This is the only manual step.
+From the repository root, with Python 3.14 (tested on 3.14.6), run
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S01" "$D/S06" "$D/Assayag"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/Assayag/roles.csv"
+python3 -m venv "$D/stretch-env"
+"$D/stretch-env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1
+"$D/stretch-env/bin/python" -I experiments/stretch.py "$D" --details
+```
+
+The shared [reader](convergence.py) checks all 14 hashes. Only six
+sensor files supply measurements. Expect 263 links, 92 after screening,
+58 forecasts and 32 upward adjustments. Date-weighted absolute errors
+in degrees are 6.4009196 from history, 6.3611623 with stretch and
+5.9756577 repeating B's last turn. Exact rotation tail 5119554/10160640.
+The fixed rule's maximum saving on any outcomes is 0.1383546° and the
+best monotone correction on the observed turns saves 0.2916484°.
+`--details` prints surrounding calls, every forecast and pulse checks
+by [S01](../SOURCES.md#s01-dominica-dialogues) A/B row, header 1.
+Negative gain means a worse forecast. No raw measurements are written.
