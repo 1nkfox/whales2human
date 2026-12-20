@@ -93,6 +93,53 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Midpoint forecast
+
+[T-91](../theories/failed/midpoint.md) reuses only the [S01 dialogues](../SOURCES.md#s01-dominica-dialogues).
+Follow [Start with one file](#start-with-one-file) above for the pinned download.
+With Python 3.11+ and the standard library, run from the checkout root.
+
+```sh
+python3 -I experiments/midpoint.py "$D/S01/sperm-whale-dialogues.csv" --cases
+```
+
+Omit `--cases` for a summary. The script checks the original bytes, then
+rebuilds each forecast from the annotations without manual selections.
+The final CSV section lists the date, B and A row numbers (header = 1),
+B click number, previous gap p, A lag x, observed next gap y, forecasts,
+absolute misses and echo flag. All time columns there are in microseconds.
+Blanks mean unavailable, including a rotated forecast for a singleton.
+
+Of 3,030 rows on seven dates, the chosen tags contain 966 role-1 calls.
+The cross-tag screen removes 125. Among the remaining 841 calls, check
+4,081 clicks after the first. Exclude 1,544 for pace, 434 for a return
+already marked and 43 for conflicts. Another 1,636 have no incoming mark
+in the window, 57 have multiple, 103 arrive too early and 72 qualify after
+an earlier opportunity in the same call. The pool for matching has 1,330
+examples before leaving each date out.
+
+Expect 192 opportunities, 48 missing next marks and four more with too
+few matches. On **140** scores, date-mean absolute errors in milliseconds
+are **20.8105 history, 24.7140 midpoint, 23.3133 reverse, 17.2516 repeat**.
+The midpoint rule helped 62, tied 3 and hurt 75.
+
+The [original plan](midpoint-plan.md) was committed at
+[`91013c1`](https://github.com/abarsegov/whales2human/commit/91013c15acd499b35e24b94b1362ab7934dace20).
+OpenAI Codex chose the test, implemented the replay and prepared the report
+for @abarsegov. A second agent implemented the plan from the CSV without
+seeing the primary code. All 140 scored row pairs, click positions, gaps,
+lags, predictions and echo flags agreed. This checks the calculation on
+the same recordings. It cannot verify the source labels.
+
+The [later checks](midpoint-checks.md) were fixed at
+[`8e8ba83`](https://github.com/abarsegov/whales2human/commit/8e8ba83abb4e2b80ebefbf4482ed8da0da1418dc).
+To reproduce them independently from the case table, average absolute
+errors for `(3p + 2x) / 4` over the same scored calls within each date,
+then average dates (23.6088 ms). For the 46 missing y values with both
+predictions, set y first to history and then to midpoint. Combine with the
+140 observed cases in each run. The two date-mean gains are −4.5820 and
++1.7054 ms. These are limits under assumed continuation.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
