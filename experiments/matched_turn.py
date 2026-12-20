@@ -43,6 +43,7 @@ class Call:
     gaps: tuple
     marks: tuple
     ipi: float
+    wearer: str
 
     @property
     def start(self):
@@ -75,7 +76,7 @@ def read(root, source, days):
             pulse = [float(r.get(f"IPI{j}") or 0) for j in range(1, 5)]
             pulse = [x for x in pulse if 1 <= x <= 8]
             ipi = median(pulse) if len(pulse) >= 2 else np.nan
-            data[tag].append(Call(line, r["REC"], own, n, tuple(gaps), marks, ipi))
+            data[tag].append(Call(line, r["REC"], own, n, tuple(gaps), marks, ipi, r.get("Name", "")))
     return data
 
 
@@ -245,15 +246,18 @@ def features(cases, window):
     return tags, y, movement, a, b
 
 
-def forecast(cases, window=0):
+def forecast(cases, window=0, by_wearer=False, curved=False):
     tags, y, movement, a, b = features(cases, window)
     history = np.column_stack((movement, a, b))
+    if curved:
+        history = np.column_stack((history, (a+np.log(10))**2, (b+np.log(10))**2))
     full = np.column_stack((history, similarity(a, b)))
     pred = np.empty((len(cases), 4))
     pred[:, 0] = movement[:, 0]
     slope = np.empty(len(cases))
-    for tag in np.unique(tags):
-        test = tags == tag
+    groups = np.array([c.a.wearer for c in cases]) if by_wearer else tags
+    for group in np.unique(groups):
+        test = groups == group
         train = ~test & (tags != TRANSFER)
         for j, x in enumerate((movement, history, full), 1):
             pred[test, j], slope[test] = ridge(x, y, train, test)
@@ -344,6 +348,29 @@ def specificity(cases):
     print("development", dev.sum(), *daily(tags[dev], errors[dev]).mean(axis=0))
 
 
+def stress_tests(cases):
+    by_day = {c.a.rec[2:6]: c.a.wearer for c in cases if c.a.rec[2:6] != TRANSFER}
+    counts = Counter(by_day.values())
+    for label, kwargs in (("curved", {"curved": True}), ("wearer", {"by_wearer": True})):
+        tags, y, p, _, _ = forecast(cases, **kwargs)
+        loss = (y[:, None]-p)**2
+        dev = tags != TRANSFER
+        report(label, tags[dev], loss[dev])
+        if (~dev).any():
+            report(label + " transfer", tags[~dev], loss[~dev])
+    # Cluster the equal-date differences in the wearer-held-out fit.
+    gains = (loss[:, 2]-loss[:, 3])[dev]
+    totals = Counter()
+    for t, effect in zip(np.unique(tags[dev]), daily(tags[dev], gains)):
+        totals[by_day[t]] += effect
+    signs = np.array(list(product((-1, 1), repeat=len(totals))))
+    print("wearers", len(totals), "sign tail",
+          np.mean(signs @ list(totals.values()) >= sum(totals.values())-1e-12))
+    t, y, p, _, _ = forecast([c for c in cases if counts[c.a.wearer] == 1
+                              and c.a.rec[2:6] != TRANSFER])
+    report("exclude repeated wearer", t, (p-y[:, None])**2)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
@@ -383,6 +410,7 @@ def main():
                 report("omit " + drop + (" transfer" if t[keep][0] == TRANSFER else ""),
                        t[keep], err[keep])
     specificity(cases)
+    stress_tests(cases)
     if args.details:
         print("tag A B older index quiet pulse match observed_deg repeat movement separate match_deg gain")
         for i, c in enumerate(cases):
