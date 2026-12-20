@@ -1,7 +1,12 @@
 """Independent check of experiments/pace-following-plan.md (stdlib only).
 
-Usage: python3 -I experiments/pace_following_check.py /path/to/inputs
+Usage: python3 -I experiments/pace_following_check.py /path/to/inputs [--no-screen]
 Written from the plan text alone; shares no code with pace_following.py.
+Post hoc screen (review of #214): a role-1 coda whose click count matches and
+whose every inter-click interval lies within 2 ms of a role-1 coda on another
+tag recorded the same day is disputed on both tags; a retained event whose
+B history (previous, current), target (next B coda) or caller codas include
+a disputed row is dropped. --no-screen gives the earlier version.
 """
 import csv, hashlib, math, os, sys
 from collections import Counter, defaultdict
@@ -35,6 +40,23 @@ def coda(row_i, unit, role, start, icis):
     while icis and (icis[-1] is None or icis[-1] == 0):
         icis.pop()
     return {"i": row_i, "unit": unit, "role": role, "s": start, "e": start + sum(icis)}
+
+
+def disputed_rows(rows):
+    """0-based indices of role-1 rows duplicated on another same-day tag."""
+    groups = defaultdict(list)
+    for i, r in enumerate(rows):
+        if int(r["Whale"]) != 1:
+            continue
+        nc = int(r["nClicks"])
+        groups[(r["REC"][2:5], nc)].append((r["REC"][2:6], i, [float(r["ICI%d" % j]) for j in range(1, nc)]))
+    bad = set()
+    for g in groups.values():
+        for ta, ia, ga in g:
+            for tb, ib, gb in g:
+                if ta < tb and max([abs(x - y) for x, y in zip(ga, gb)] or [0]) <= 0.002:
+                    bad.update((ia, ib))
+    return bad
 
 
 def load_s01(d):
@@ -97,7 +119,8 @@ def events(unit_codas, B):
                      key=lambda c: (c["s"], c["i"]))
         Qf = fut[1]["s"] - fut[0]["s"] if len(fut) >= 2 else None
         dur = b["e"] - b["s"]
-        yield "retained", {"unit": b["unit"], "P": P, "T": T, "Q": Q, "n": n, "dur": dur,
+        touch = {bs[k - 1]["i"], b["i"], nxt["i"], fa[-1]["i"], fa[-2]["i"]} | {c["i"] for c in fut[:2]}
+        yield "retained", {"unit": b["unit"], "P": P, "T": T, "Q": Q, "n": n, "dur": dur, "touch": touch,
                            "Qf": Qf if Qf is not None and 0.5 <= Qf <= 30 else None}
 
 
@@ -183,7 +206,7 @@ def median(v):
     return float("nan") if not n else (v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2)
 
 
-def main(d):
+def main(d, screen=True):
     for rel in ("S01/sperm-whale-dialogues.csv", "S05/Haifa_annotations.csv"):
         check_sha(d, rel)
     rows1, c1 = load_s01(d)
@@ -195,6 +218,11 @@ def main(d):
     for r in REASONS + ["retained"]:
         print("  %s=%d" % (r, cnt1[r]))
     print("  check: %d == %d" % (len(rows1), unused + ctx + sum(cnt1.values())))
+    bad = disputed_rows(rows1) if screen else set()
+    print("  duplicate screen %s: disputed role-1 rows=%d" % ("on" if screen else "OFF", len(bad)))
+    dup = [e for e in ev1 if e["touch"] & bad]
+    print("  retained events touching a disputed row (dropped)=%d -> scored %d" % (len(dup), len(ev1) - len(dup)))
+    ev1 = [e for e in ev1 if not e["touch"] & bad]
     zero1 = [e for e in ev1 if e["dur"] <= 0]
     print("  retained with zero duration (unscorable, dropped)=%d" % len(zero1))
     ev1 = [e for e in ev1 if e["dur"] > 0]
@@ -249,4 +277,4 @@ def main(d):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], screen="--no-screen" not in sys.argv[2:])

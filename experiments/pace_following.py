@@ -1,7 +1,13 @@
 """T-PRNUM. Does the wearer's next coda period follow another role's pace?
 
 Plan: experiments/pace-following-plan.md (frozen before scoring).
-Standard library only. Usage: python3 -I experiments/pace_following.py "$D" [--details]
+Standard library only. Usage: python3 -I experiments/pace_following.py "$D" [--details] [--no-screen]
+
+Post hoc (added after the first scoring, at review of #214): role-1 codas
+credited to the wearer on two tags of the same day (equal click count, every
+gap within 2 ms) are flagged on both tags before tags are selected, and any
+event whose history, caller cue or target touches a flagged row is excluded
+as `duplicate`. --no-screen reproduces the earlier, published version.
 """
 import argparse
 import csv
@@ -13,7 +19,8 @@ from pathlib import Path
 
 DEV = dict(zip("106a 114b 119b 061b 078a 085a 090b".split(),
                "2014-04-16 2014-04-24 2014-04-29 2015-03-02 2015-03-19 2015-03-26 2015-03-31".split()))
-REASONS = ["first", "prev_range", "no_next", "next_early", "next_far", "no_caller", "cue_range"]
+REASONS = ["first", "prev_range", "no_next", "next_early", "next_far", "no_caller", "cue_range", "duplicate"]
+DUP_TOL = 0.002  # seconds; same rule as the README duplicate note and overlap.py
 FILES = {"S01": "S01/sperm-whale-dialogues.csv", "S05": "S05/Haifa_annotations.csv"}
 SHUFFLES = 1000
 
@@ -35,13 +42,34 @@ def gaps_of(r, keys):
     return g
 
 
+def disputed(views):
+    """Flag role-1 codas matched on another tag of the same day, on both sides.
+
+    views: {(day, nClicks): [(row, tag, gaps)]} for every role-1 coda on every tag.
+    """
+    flagged, pairs = set(), 0
+    for cs in views.values():
+        for i, (ra, ta, ga) in enumerate(cs):
+            for rb, tb, gb in cs[i+1:]:
+                if ta != tb and all(abs(x - y) <= DUP_TOL for x, y in zip(ga, gb)):
+                    flagged |= {ra, rb}
+                    pairs += 1
+    return flagged, pairs
+
+
 def load(root):
-    """Return units {(group, unit): [(row, role, start, end)]} and row counts."""
+    """Return units {(group, unit): [(row, role, start, end)]}, row counts and flagged S01 rows."""
     units, counts = defaultdict(list), Counter()
+    views = defaultdict(list)
+    tag_of = {}
     check(root, FILES["S01"])
     with (root / FILES["S01"]).open(newline="") as f:
         for i, r in enumerate(csv.DictReader(f), 2):
             tag = r["REC"][2:6]
+            if r["Whale"] == "1":
+                n = int(r["nClicks"])
+                views[tag[:3], n].append((i, tag, [float(r[f"ICI{k}"]) for k in range(1, n)]))
+                tag_of[i] = tag
             if tag not in DEV:
                 counts["S01 unused tag"] += 1
                 continue
@@ -56,10 +84,12 @@ def load(root):
             units["S05", r["Recording"], r["Recording"]].append((i, int(r["SegmentWhale"]), s, s + sum(g)))
     for u in units.values():
         u.sort(key=lambda c: (c[2], c[0]))
-    return units, counts
+    flagged, pairs = disputed(views)
+    by_tag = Counter(tag_of[r] for r in flagged)
+    return units, counts, (flagged, pairs, by_tag)
 
 
-def events(calls, roles, counts, label):
+def events(calls, roles, counts, label, flagged=frozenset()):
     """Build events for B roles in one unit; count each B coda once."""
     out = []
     for b in roles:
@@ -95,11 +125,15 @@ def events(calls, roles, counts, label):
                         Q = mine_a[-1][2] - mine_a[-2][2]
                         if not 0.5 <= Q <= 30:
                             reason = "cue_range"
+            fut = [c for c in others if c[1] == a and c[2] > tau][:2] if reason is None else []
+            if reason is None and flagged:
+                touched = [mine[k-1], cur, mine[k+1], mine_a[-1], mine_a[-2]] + fut
+                if any(c[0] in flagged for c in touched):
+                    reason = "duplicate"
             counts[label, reason or "retained"] += 1
             if reason:
                 continue
             T = mine[k+1][2] - cur[2]
-            fut = [c for c in others if c[1] == a and c[2] > tau][:2]
             zf = None
             if len(fut) == 2 and 0.5 <= fut[1][2] - fut[0][2] <= 30:
                 zf = math.log(fut[1][2] - fut[0][2])
@@ -163,13 +197,23 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("root", type=Path)
     ap.add_argument("--details", action="store_true")
+    ap.add_argument("--no-screen", action="store_true",
+                    help="earlier version: no cross-view duplicate screen")
     args = ap.parse_args()
-    units, counts = load(args.root)
+    units, counts, (flagged, pairs, by_tag) = load(args.root)
+    if args.no_screen:
+        flagged = frozenset()
+        print("== Duplicate screen OFF (earlier, published version)")
+    else:
+        print("== Duplicate screen (post hoc): role-1 codas with equal click count and every gap "
+              f"within 2 ms on another tag of the same day")
+        print(f"matching pairs {pairs}; flagged rows {len(flagged)}: "
+              + ", ".join(f"{t} {n}" for t, n in sorted(by_tag.items())))
     dev, s05 = defaultdict(list), defaultdict(list)
     for (group, key, unit), calls in sorted(units.items()):
         if group == "S01":
             counts["S01 dev context only (not role 1)"] += sum(c[1] != 1 for c in calls)
-            for e in events(calls, [1], counts, "S01"):
+            for e in events(calls, [1], counts, "S01", flagged):
                 e["unit"] = unit
                 dev[DEV[key]].append(e)
         else:
@@ -202,7 +246,7 @@ def main():
     for d, (n, b, u, c) in rows.items():
         print(f"{d} n={n} base {b:.6f} update {u:.6f} gain {b-u:+.6f} z-coef {c:+.6f}")
     obs, pos, cpos = summary(rows)
-    print(f"date-averaged gain {obs:+.6f}; positive dates {pos}/7; positive z-coef folds {cpos}/7")
+    print(f"date-averaged gain {obs:+.6f}; positive dates {pos}/{len(dev)}; positive z-coef folds {cpos}/{len(dev)}")
 
     rng = random.Random(20261220)
     null = []
@@ -225,7 +269,7 @@ def main():
     big = max(dev, key=lambda d: len(dev[d]))
     rest = {d: v for d, v in dev.items() if d != big}
     drop, dpos, _ = summary(lodo(rest))
-    print(f"without {big} (refit on six dates): gain {drop:+.6f}; positive {dpos}/6")
+    print(f"without {big} (refit on {len(rest)} dates): gain {drop:+.6f}; positive {dpos}/{len(rest)}")
 
     a = obs > 0 and obs > q95
     b = pos >= 5
@@ -247,7 +291,7 @@ def main():
         for e in ev:
             e["yp"] = e["y"] + 0.25 * (e["z"] - e["x"][0])
     pw = summary(lodo(dev, outcome="yp"))
-    print(f"injected gain {pw[0]:+.6f}; positive dates {pw[1]}/7; positive z-coef {pw[2]}/7")
+    print(f"injected gain {pw[0]:+.6f}; positive dates {pw[1]}/{len(dev)}; positive z-coef {pw[2]}/{len(dev)}")
 
     print("\n== S05 transfer (fit on all seven development dates)")
     alltrain = [e for v in dev.values() for e in v]
