@@ -86,4 +86,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #237](https://github.com/DenisSergeevitch/whales2human/pull/237). No discovery changed. The [group contact forecast](theories/failed/newborn-contact.md) broke even with recent history on one filmed birth. W02 concerned the caller’s dive.*
 
+*Reviewed 2026-12-20 in [#242](https://github.com/DenisSergeevitch/whales2human/pull/242). No discovery changed. In [the continuation test](theories/failed/next-click-mark.md) neither phase nor pace reached the required gain over B’s history.*
+
 *Reviewed 2026-12-20 in [#299](https://github.com/DenisSergeevitch/whales2human/pull/299). No discovery changed. The [first search interval update](theories/failed/first-gap.md) lost on both dates. The timing contradiction affects unfiltered single-detection rows outside the source paper's analysis.*
