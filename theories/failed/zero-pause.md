@@ -147,3 +147,7 @@ Score lines give trials, distinct donors, positives, four losses in
 table order and saving. A separate local calculation using decimal
 times and absolute clocks checked all link classifications and trial
 IDs, both primary savings and the bounds.
+
+[@siriusfreak replayed the forecast and independently reconstructed the 67 delays](https://github.com/DenisSergeevitch/whales2human/pull/312#issuecomment-7894228835),
+including the 2.0 to 15.2 s range and 65 beyond 2.2 s. The separate
+reconstruction covered the measurement check only.
