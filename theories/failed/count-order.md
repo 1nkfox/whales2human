@@ -2,11 +2,13 @@
 
 [PR #284](https://github.com/DenisSergeevitch/whales2human/pull/284) · @eugeneasib with OpenAI Codex · 20 December 2026 · Exploratory
 
-**The two-count forecast failed.** Across seven recording dates, adding
-the older of two count classes raised average prediction cost from
-0.5754 to 0.5981 bits per target. The most recent class alone improved
-the forecast relative to overall class frequencies. Even a simple
-rule that copied the last class got 636 of 720 transitions right.
+**The two-count forecast failed both before and after the
+[release check](#suspected-tag-release).** Across seven dates, adding
+the older count class raised average prediction cost from 0.5754 to
+0.5981 bits per target in the original sample. After screening for
+possible tag release, the cost rose from 0.5033 to 0.5196 bits.
+The last class helped relative to overall class frequencies, but its
+advantage over a model with a single repeat rate nearly disappeared.
 
 [Plan fixed locally before scoring](../../experiments/count-order-plan.md) ·
 [Analysis](../../experiments/count_order.py) ·
@@ -38,7 +40,9 @@ voices. It identifies no listener.
 ## From annotations to forecasts
 
 We selected one recorder on each of seven [S01](../../SOURCES.md#s01-dominica-dialogues) development dates and
-followed local role 1, the presumed tag wearer, within each full REC.
+followed local role 1 within each full REC. Role 1 is the presumed
+wearer while the tag is attached. The original analysis below used
+the role label without checking for release.
 Of 966 focal marks, 45 had competing credits on another tag with matching
 counts and all corresponding gaps differing by less than 2 ms. We excluded them and
 broke the stream there. Tied focal starts also break a stream, as does a
@@ -65,6 +69,53 @@ costs within date, then weight dates equally. P2 versus P1 starts at
 position three. P1 versus P0 starts at position two, so the two
 comparisons have different denominators.
 
+## Suspected tag release
+
+The [review of #225](https://github.com/DenisSergeevitch/whales2human/pull/225#pullrequestreview-6432271345)
+prompted this **post-result correction**. If the recorder detached,
+role 1 may no longer follow the same whale.
+We repeated the analysis using the [project's suspected release times](https://github.com/DenisSergeevitch/whales2human/blob/76e9ce978a61d6973c819677d0dc63fc46076192/experiments/dive.py#L37-L47).
+These flags do not verify when a tag detached or who produced a sound.
+
+The [release replay](../../experiments/count_order_release.py) excludes
+a coda if its end, computed as TsTo plus the active inter-click intervals,
+falls at or after its tag's flag. A second run moves each cutoff 30 s
+earlier. We screened all relevant tags before checking competing credits,
+rebuilt the streams and blocks, and refitted the forecasts and controls.
+The flag list gives no cutoff for sw090a or the extra tag sw103a.
+
+Only sw106a on 16 April 2014 lost marks. At 30,655 s the screen removed
+56 marks, including 24 with role 1. At 30,625 s it removed 59, including
+25 with role 1. The additional role 1 mark already fell in a short
+fragment. The same 45 disputed marks stayed excluded.
+
+**Both screens retained exactly the same blocks.** Removing 20 of the
+858 codas in the original blocks left 838 codas in 135 blocks from 62
+recording segments. This removed 17 adjacent pairs and 14 triples,
+leaving 703 pairs and 568 triples. No new pairs or triples appeared.
+
+Under either cutoff, P2 lost **0.01636 bits per target** to P1 under
+equal-date weighting, compared with 0.02271 originally. Pooling targets
+gave a small gain of 0.00449 bits. Fifteen blocks across five dates
+allowed a change while preserving adjacent pairs. After refitting,
+3,168 of 9,999 such draws matched or exceeded the observed gain
+(upper tail 0.3169). The primary prediction still fails.
+
+P1 saved **0.65322 bits** against P0, with positive gains on all seven
+dates and an upper tail of 0.0001 under composition shuffling. There
+were 625 repeats in 703 pairs against 589.66 expected. Copying was
+correct 92.15% of the time on average across dates, compared with
+89.11% for P1. Against a model that learns one repeat rate, the
+equal-date saving for P1 fell from **0.07191 to 0.00406 bits**. This
+weakens the original case for a substantial advantage from separate
+transition probabilities for each class.
+
+Collapsing repeated classes left 37 targets and a P2 gain of 0.21710
+bits. On the unchanged sw103a sample, refitting on screened S01 gave
+a P2 loss relative to P1 of 0.03186 bits and a P1 gain over P0 of
+0.75470 bits. These are sensitivity checks on the same recordings.
+The following sections preserve the original estimates.
+
 ## Primary test on 582 targets
 
 P2 cost **0.02271 extra bits per target** relative to P1. Every date supplied
@@ -73,11 +124,14 @@ at least 14 targets. Gains on 16, 24 and 29 April 2014 were −0.0925,
 +0.0090, +0.0068, +0.0147 and −0.0021. Pooling targets gave a small
 positive gain of +0.00046. March 2 alone contributed 271 of 582 targets.
 
-S01 rows 1834, 1835 and 1837 illustrate a win. After two sixes,
-the model with the longer history saved 1.79 bits on a seven.
+S01 rows 1834, 1835 and 1837 illustrate a win in the original fit.
+After two sixes, the longer history saved 1.79 bits on a seven.
 Rows 3413, 3416 and 3419 show the strongest counterexample. After
 two threes the next count was five. P2 assigned it about 17% probability,
-down from 46% under P1, costing 1.46 extra bits. CSV headers count as row one.
+down from 46% under P1, costing 1.46 extra bits. Both examples survive
+the release screen. Refitting leaves the first saving at 1.79 bits
+when rounded and reduces the second penalty to 1.17 bits (about 20%
+under P2 versus 44% under P1). CSV headers count as row one.
 
 For each block we enumerated all distinct orders with the same endpoints
 and exactly the same counts of every directed adjacent pair, including
@@ -121,8 +175,9 @@ Equal-date accuracy reversed the first two rankings, 88.86% for P1 and
 A probabilistic copying rule learned one repeat rate and apportioned
 the remaining probability by P0 among the other classes. P1 saved
 0.07191 bits per transition against it under equal-date weighting.
-Switches contributed +0.14829 and repeats −0.07639. Much of the value
-of class-specific probabilities came from anticipating changes.
+Switches contributed +0.14829 and repeats −0.07639. After the release
+screen, the corresponding contributions were +0.11727 and −0.11320,
+which nearly cancel.
 
 ## Sensitivity and the extra day
 
@@ -155,16 +210,23 @@ and [Assayag et al. (2026)](https://doi.org/10.1080/09524622.2026.2684665)
 and DSWP [S19A](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv).
 Only sw103a enters from S19A. Use Python 3.12 and NumPy 2.3.5.
 Follow the [input instructions](../../experiments/README.md#count-order)
-to set `D` and download both tables. Use fresh private outputs.
+to set `D` and download both tables. Use fresh private outputs. The
+[release script](../../experiments/count_order_release.py) verifies both
+input hashes and writes aggregate JSON for the original sample, the
+flag cutoff and the 30 s margin.
 
 ```sh
 python3 -IB experiments/test_count_order.py
+python3 -IB experiments/test_count_order_release.py
 python3 -IB experiments/count_order.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv" --out "$D/count-run"
 python3 -IB experiments/count_order_audit.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv" --out "$D/count-checks.json"
 python3 -IB experiments/count_order_repeats.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv"
+python3 -IB experiments/count_order_release.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv" > "$D/release284.json"
 ```
 
-Expect `failed`. Keep the row-level outputs private. Independent calculations
-reproduced the observed gains and randomization results. A separate
-enumeration checked the number of permissible orders for each of the
+Expect `failed` in all three runs. Keep the row-level outputs private.
+The release replay also checks the daily losses against a calculation
+using rational class probabilities. Independent calculations for the
+original analysis reproduced the observed gains and randomization
+results. A separate enumeration checked the permissible orders for each of the
 146 blocks and checked that independent enumerator against 7,360 brute-force examples.
