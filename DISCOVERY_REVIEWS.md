@@ -10,6 +10,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #117](https://github.com/DenisSergeevitch/whales2human/pull/117). No discovery changed. [Predicting a role switch](theories/failed/azores-turn.md) lost on the Azores recording and nine earlier dates.*
 
+*Reviewed 2026-12-20 in [#158](https://github.com/DenisSergeevitch/whales2human/pull/158). No discovery changed. The [partner comparison](theories/current/partner-switch.md) remains inconclusive because two local role numbers matched one possible caller.*
+
 *Reviewed 2026-12-20 in [PR #108](https://github.com/DenisSergeevitch/whales2human/pull/108). No discovery changed. [Early starts](theories/failed/early-entry.md) were harder to predict with a new entry on six of seven development dates.*
 
 *Reviewed 2026-12-20 in [#100](https://github.com/DenisSergeevitch/whales2human/pull/100). No discovery changed. [Hour labels](theories/failed/buzz-depth.md#hour-labels) clarified after #157. See [buzz depth](theories/failed/buzz-depth.md). The adjustment increased depth error on one deployment day.*
@@ -55,5 +57,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [PR #137](https://github.com/DenisSergeevitch/whales2human/pull/137). No discovery changed. [The partner tempo rule](theories/failed/sparring-tempo.md) lost in four scenes measured from figures. [Review with author timestamps](https://github.com/DenisSergeevitch/whales2human/pull/137#pullrequestreview-6431635585) reverses scene 8, saving 0.363 ms, below the 2 ms target.*
 
 *Reviewed 2026-12-20 in [#156](https://github.com/DenisSergeevitch/whales2human/pull/156). No discovery changed. The [timing warning](theories/failed/timing-risk.md) worsened probability forecasts on four of seven dates. With equal weight per date, Brier loss rose from .167958 to .168675 across 509 forecasts.*
+
+*Reviewed 2026-12-20 in [PR #164](https://github.com/DenisSergeevitch/whales2human/pull/164). No discovery changed. [Two instruments on one whale](theories/failed/two-tags.md) agreed on 558 of 558 overlapping minutes.*
 
 *Reviewed 2026-12-20 in [#246](https://github.com/DenisSergeevitch/whales2human/pull/246). No discovery changed. [Paired buzz endings](theories/current/buzz-ends.md) lacked ten matched positive decisions on any date. A 300 ms clock shift reversed the July 5 difference.*
