@@ -63,7 +63,12 @@ class Opening:
     start: int
     end: int
     ipi: float
+    high: float
     isolated: bool
+
+    @property
+    def plausible(self):
+        return 2 < self.ipi <= self.high <= 5
 
     @property
     def span(self):
@@ -113,10 +118,10 @@ def openings(tag, calls, labels, counts):
                and max(abs(a-c), abs(b-d)) <= 2*MS for j, (u, c, d) in triples.items()):
             counts["copy"] += 1
             continue
-        ipi = min(float(hits[0][f"IPI{k}"]) for k in (1, 2, 3))
-        ok.append(Opening(i, r["REC"], role, t, end, ipi, not other))
+        ipi = [float(hits[0][f"IPI{k}"]) for k in (1, 2, 3)]
+        ok.append(Opening(i, r["REC"], role, t, end, min(ipi), max(ipi), not other))
     print(tag, len(rows), "calls", len(marks), "clicks", len(ok), "clean",
-          sum(o.ipi > 2 for o in ok), "with all three IPIs >2 ms")
+          sum(o.plausible for o in ok), "with all three IPIs in (2, 5] ms")
     return sorted(ok, key=lambda o: (o.end, o.line)), starts, len(rows)
 
 class Motion:
@@ -177,11 +182,14 @@ class Case:
         return self.now.end // (300*S)
 
 
-def select(root, tag, calls, labels, hashes):
+def select(root, tag, calls, labels, hashes, strict=False):
     counts = Counter()
     clean, starts, n = openings(tag, calls, labels, counts)
     sensor = Motion(root, tag, hashes, starts)
-    if tag == "133b":
+    if strict:
+        counts["IPI"] = sum(not o.plausible for o in clean)
+        clean = [o for o in clean if o.plausible]
+    elif tag == "133b":
         # Screen out isolated transients. This is an audit, not the selection clock.
         intervals = np.flatnonzero(np.diff(np.r_[0, sensor.p > 50, 0])).reshape(-1, 2)
         for a, b in intervals:
@@ -270,12 +278,14 @@ def report(tag, cases, details):
     checks["isolated and same"] = np.logical_and(checks["same role and REC"], checks["isolated"])
     checks["faster"] = previous > current
     checks["slower"] = previous < current
-    if tag == "133b":
-        checks["both IPI >2"] = [min(c.previous.ipi, c.now.ipi) > 2 for c in cases]
+    if tag.startswith("133b"):
+        checks["invalid screen (>2 only)"] = [min(c.previous.ipi, c.now.ipi) > 2 for c in cases]
+        checks["plausible IPI"] = [c.previous.plausible and c.now.plausible for c in cases]
         checks["before final excursion"] = [c.now.end < 15975*S for c in cases]
     for key, mask in checks.items():
         g = gain[mask]
-        print(tag, key, len(g), f"{g.mean():+.6f}" if len(g) else "NA")
+        tg = (abs(y-trend) - abs(y-moved))[mask]
+        print(tag, key, len(g), f"{g.mean():+.6f} trend saving {tg.mean():+.6f}" if len(g) else "NA")
     for name in ("early", "late"):
         yy, hh = np.array([getattr(c, name) for c in cases]).T[:2]
         gg = abs(yy-hh) - abs(yy-update(hh, previous, current))
@@ -283,7 +293,7 @@ def report(tag, cases, details):
     if len(set(blocks)) > 1:
         drop = [gain[blocks != b].mean() for b in np.unique(blocks)]
         print(tag, f"omit block {min(drop):+.6f} to {max(drop):+.6f}")
-    if tag in ("078c", "133b"):
+    if tag in ("078c", "133b", "133b-strict"):
         runs = np.cumsum(np.r_[True, np.diff([c.now.end for c in cases]) > 60*S])
         for run in np.unique(runs):
             keep = runs != run
@@ -292,14 +302,14 @@ def report(tag, cases, details):
                   "n", sum(~keep), f"gain {gain[~keep].mean():+.6f}", "without", without)
     if details:
         print("case tag line previous block first3_ms prior_ms depth H cue trend fixed actual saving",
-              "underway sameRECrole isolated minIPI_ms")
+              "underway sameRECrole isolated minIPI_ms maxIPI_ms")
         for i, c in enumerate(cases):
             vals = [current[i]*1000, previous[i]*1000, hold[i], h[i], cue[i],
                     trend[i], fixed[i], y[i], gain[i]]
             print("case", tag, c.now.line, c.previous.line, c.block,
                   *(f"{v:.9f}" for v in vals), int(underway[i]),
                   int(checks["same role and REC"][i]), int(checks["isolated"][i]),
-                  min(c.previous.ipi, c.now.ipi))
+                  min(c.previous.ipi, c.now.ipi), max(c.previous.high, c.now.high))
     return np.array(errors)
 
 
@@ -314,7 +324,10 @@ def main():
     for tag in (["133b"] if args.calf else [*ADULTS, "078c", "078a"]):
         cases = select(args.root, tag, *data)
         results[tag] = report(tag, cases, args.details)
-    if not args.calf:
+    if args.calf:
+        cases = select(args.root, "133b", *data, strict=True)
+        report("133b-strict", cases, args.details)
+    else:
         adult = np.array([results[tag] for tag in ADULTS if results[tag] is not None])
         if len(adult) > 1:
             delta = adult[:, 0] - adult[:, 1]
