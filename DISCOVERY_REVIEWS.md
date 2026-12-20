@@ -66,4 +66,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #185](https://github.com/DenisSergeevitch/whales2human/pull/185). No discovery changed. [Two late peaks](theories/current/bahamas-echo.md) each fit two proposed paths in the Bahamas.*
 
+*Reviewed 2026-12-20 in [PR #188](https://github.com/DenisSergeevitch/whales2human/pull/188). No discovery changed. All 27 [recent pairs](theories/current/guadeloupe.md) off Guadeloupe reused an arrival.
+
 *Reviewed 2026-12-20 in [#102](https://github.com/DenisSergeevitch/whales2human/pull/102). No discovery changed. [Hour labels](theories/current/recipient-contrast.md#hour-labels) clarified after #157. See [recipient contrast](theories/current/recipient-contrast.md). The #100 forecast failed overall. Its 199c subgroup remains inconclusive because one stretch supplied 16 of 20 forecasts for 199c.*
