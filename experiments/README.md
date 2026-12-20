@@ -182,7 +182,7 @@ rows and rematching. The birth ending score goes from 79/84 to 74/79.
 
 For the full replay use the [same 29 inputs as #11](#ongoing-trains).
 The optional `--workbook` check needs the original supplementary file
-and openpyxl. Tested with Python 3.14.6. All inputs are hash checked.
+and openpyxl. Tested with Python 3.11.18 and 3.14.6. All inputs are hash checked.
 
 ```sh
 f=41598_2025_27438_MOESM1_ESM.xlsx

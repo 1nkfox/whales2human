@@ -52,8 +52,12 @@ already rejected such competing prefixes.
 
 ## What happened to the next gap?
 
-At B's click k, did A start inside B's latest gap? Predict a break
-on B's next marked interval. [#11](https://github.com/DenisSergeevitch/whales2human/pull/11)
+At B's click k (at least the third), did A start inside B's latest
+gap? Both recent gaps must be 30–300 ms, the larger at most 1.2 times
+the smaller. Predict that B's next gap will differ by over 20% from
+their mean. On tags B is the marked wearer and A any marked
+non-wearer. At the birth they are local tracks only.
+[#11](https://github.com/DenisSergeevitch/whales2human/pull/11)
 matches another call with no such entry by recording, B label, k
 and both prior gaps. That controls for natural changes at that point
 in the rhythm. Reference calls can come later. An entry is measured
@@ -76,7 +80,8 @@ No fitting or spent dates. In 2,852 calls with 16,134 marks only two
 times coincided across rows, both starts on March 2 (885/886, 967/968).
 The result stays **12/24 vs 12/24** from 38 matches on nine candidate
 dates. All five [scored dates](overlap.md#what-survived-the-checks)
-tie, including the 14 pairs on March 2. All 32 date sign flips tie.
+tie, including the 14 pairs on March 2. Weighting dates equally
+gives zero excess even after any one omission. All 32 sign flips tie.
 The earlier check gives 1/12 each, ≥50 ms lead 9/12 each and shifting
 entries a second earlier 4/5 each. The cross-tag wearer screen removes
 no complete pair. This misses both the +10 percentage point target
@@ -86,6 +91,8 @@ and the 30-pair floor. The missing-outcome bounds remain −50.57 to
 **Birth recording.** One encounter. Of 382 original matches, 381 pass
 the entry screen. Only 181 have two usable continuations. Breaks
 occurred in **120 vs 125**, with 13 entry-only and 18 control-only.
+With ≥50 ms lead, 97 vs 101 of 138 broke. One interval earlier
+the counts were 29 vs 33 of 44 where that check was possible.
 In `CETI23-277` row 17 entered during row 16, which kept pace at
 234.23 ms while control 180 broke at 160.90 ms. Removing that segment
 alone changes the difference from −2.76 to +0.63 points. The range
@@ -146,5 +153,6 @@ fractional distances. It reproduced every original and rematched
 pair and outcome, the coincidence counts and both ending comparisons.
 The [public replay](../../experiments/README.md#shared-click-audit)
 includes a CSV–workbook check. These are the same annotations.
+A clean clone on Python 3.11.18 gave the same output as 3.14.6.
 A decisive test needs new dates with independently located sources,
 direct arrivals and continuations marked blind to the proposed cue.
