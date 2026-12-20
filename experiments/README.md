@@ -1333,6 +1333,50 @@ later, zero primary transfer and three additional. The nine
 extra channels in the [local check](lead_local.py) give no buoy
 passing all criteria. No manual matching.
 
+## Repeated buzzes and vertical reversals
+
+[T-179 report](../theories/failed/repeated-buzz.md) · [plan](repeated-buzz-plan.md)
+· [analysis](repeated_buzz.py) · [second calculation](repeated_buzz_check.py).
+
+Use an empty directory outside the clone. Run from the root. Tested on
+Python 3.14.6. Both scripts verify the original [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+and [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) bytes. The
+[2017 time limits](../SOURCES.md#s101t-paired-tag-times) are in the code.
+No manual event choices or R execution.
+
+```sh
+D="$HOME/whales-t179"
+mkdir -p "$D"
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 pandas==3.1.2 rdata==1.1.0 pyreadr==0.5.9 scipy==1.18.1
+"$P" -I experiments/repeated_buzz.py "$D" --details > "$D/train.txt"
+"$P" -I experiments/repeated_buzz_check.py "$D" "$D/train.txt"
+"$P" -I experiments/repeated_buzz.py "$D" --transfer --details > "$D/test.txt"
+"$P" -I experiments/repeated_buzz_check.py "$D" "$D/test.txt" --transfer
+```
+
+Expect 17/178 training and 129/832 test reversals. Test log loss
+.372745 → .374465, rotation tail .4835. The rdata warnings about
+POSIXct and POSIXt reflect use of numeric Unix seconds. The checker
+reads timestamps with pyreadr, starts at A, fits by BFGS and checks
+the cases, probabilities and losses. Its post hoc check removes
+41869–70 from the similar-depth cases, changing +.001373 to −.002843.
+
+In each output, the final CSV lists every forecast. `row` is B's R
+row name at forecast time, `anchor` and `repeat_row` are A's two R
+row names. Hour is the integer Unix hour, lag in seconds since A's
+second minute ended. Prior, last and change are consecutive B depth
+changes in metres, positive down. Gap is A end depth minus B forecast
+depth. The flags are repeat, observed reversal y and earlier reversal
+pre (blank if ineligible). q estimates repeat probability, c is C's
+log odds, r is repeat minus q. H, C, F and opposite are probabilities,
+gain is C loss minus F loss. Matched row is the other B case in
+the local comparison. The summary's bound gives the slope of loss at
+zero, best nonnegative coefficient and resulting saving.
+
 ## Shared foraging
 
 [Plan](shared-foraging-plan.md) · [analysis](shared_foraging.py) · [results](../theories/failed/shared-foraging.md).
