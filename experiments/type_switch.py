@@ -12,7 +12,7 @@ DEV = dict(zip("106a 114b 119b 061b 078a 085a 090b".split(),
                "20140416 20140424 20140429 20150302 20150319 20150326 20150331".split()))
 ALT = {"106a": "106b", "114b": "114a", "119b": "119a", "078a": "078b", "090b": "090a"}
 LATER = dict(zip("091 097 100 115 133 134".split(),
-                 "20150401 20150407 20150410 20150425 20150513 20150514".split()))
+                 "20150401 20150407 20150410 20160424 20160512 20160513".split()))
 SHA = {"S01/sperm-whale-dialogues.csv": "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2",
        "S05/Haifa_annotations.csv": "a5be2fc8c5f35efd3b5f815de7c9fcd4791e1e1e1e7eda8c116e399372f1e5b7"}
 FEATURES = ["b_prev_switch", "b_rate", "others_rate", "log_gap", "c_copies_pb", "pa_equals_pb"]
