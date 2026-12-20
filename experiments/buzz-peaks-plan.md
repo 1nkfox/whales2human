@@ -151,3 +151,22 @@ The adjacency subset improved in 22/33 cases but used the negative
 slope and had just 15 and 18 cases. Check the same rotation, individual
 recipient scores and deletion of each single case on this fixed subset
 to assess leverage. This last exploratory check cannot change the verdict.
+
+## Review correction · recording origins
+
+The [review](https://github.com/DenisSergeevitch/whales2human/pull/119#pullrequestreview-6431570861)
+and [#148](https://github.com/DenisSergeevitch/whales2human/pull/148)
+identified the wrong origin for elapsed time. The attachment-time
+[run at 8887e30](https://github.com/ildarshidullin-png/whales2human/tree/8887e3012578096a57d7defc939191bed4618267)
+is superseded. All dates, the [#101](https://github.com/DenisSergeevitch/whales2human/pull/101)
+correction and a preliminary independent recount are already known.
+This is a correction on used data, with no new hypothesis.
+
+Check all seven origins against Isojunno's minute archive. From
+attachment clocks subtract two hours on all three training tags,
+subtract 282 s on 182a and add 5 s on 186b. Keep absolute run
+and cutoff times fixed. Rebuild chronology and refit on 2005
+only, retaining all models, thresholds and comparisons. Report
+B rows with a different donor, lost and added rows, plus old
+donors outside the window under corrected clocks. Compare predictions
+against an independent reimplementation. Retain both replays.
