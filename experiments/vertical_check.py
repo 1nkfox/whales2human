@@ -40,7 +40,10 @@ def check(path, point):
         cc = np.where(mask, curves[moving], 0)
         for label, curve in (("positive", cc), ("either sign", abs(cc))):
             i = curve.argmax()
-            print("move", moving, label, f"lag {lags[i]:.4f} ms r {cc[i]:+.4f}")
+            if curve[i] > 0:
+                print("move", moving, label, f"lag {lags[i]:.4f} ms r {cc[i]:+.4f}")
+            else:
+                print("move", moving, label, "none above floor")
 
 
 if __name__ == "__main__":
