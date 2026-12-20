@@ -36,6 +36,10 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 | [Two voices change together](discoveries/paired-starts.md) | On two dates the later voice started a new rhythm **before the earlier voice's second click** reached the recorder. That rules out one simple explanation for how they coordinated, subject to the sound paths being direct. |
 | [A clue in the fourth click](discoveries/fourth-click.md) | After two long gaps, a sharper acceleration often led to a longer call. In matched Caribbean examples **48 of 99** reached seven clicks, against **12 expected** from similar openings. The Pacific comparison was much weaker. |
 
+**New exploratory tool (no new recipient-behaviour finding):** [Coda translator](experiments/translator/README.md) turns one coda WAV into a structured six-language acoustic readout. Model, trainer code, utilities and weights are in a separate repository: https://github.com/neurogen-dev/whale-coda-translator .
+
+*Reviewed 2026-12-21 in [#207](https://github.com/DenisSergeevitch/whales2human/pull/207). No discovery changed; new exploratory [coda translator](experiments/translator/README.md) and external [model/weights](https://github.com/neurogen-dev/whale-coda-translator) added by @neurogen-dev.*
+
 *Reviewed 2026-12-20 in [#109](https://github.com/DenisSergeevitch/whales2human/pull/109). No discovery changed. The [source check](experiments/source-audit.md) helps distinguish credits across branches.*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)

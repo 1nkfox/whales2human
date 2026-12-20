@@ -45,6 +45,8 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #129](https://github.com/DenisSergeevitch/whales2human/pull/129) | [T-129](theories/current/role-free.md) | [S01](#s01-dominica-dialogues), [S05](#s05-birth-encounter), [S62R](#s62r-remote-codas) · Recount [#104](https://github.com/DenisSergeevitch/whales2human/pull/104) on development views. Compare uniform starts and whole-train shifts. Use [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) birth and Remote timestamps without labels. |
 | 2026-12-20 | @vezmenov · [PR #151](https://github.com/DenisSergeevitch/whales2human/pull/151) | [T-151](theories/failed/duration-before-entry.md) | [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings) · Audit linked pair availability, predict duration from earlier openings and history. Reuse T-58 views and T02 sheets. |
 
+| 2026-12-21 | @neurogen-dev · [#207](https://github.com/DenisSergeevitch/whales2human/pull/207) | [Coda translator](experiments/translator/README.md) | [S01](#s01-dominica-dialogues), [S06](#s06-depth-and-posture), [S07](#s07-wham-clips), [S207A](#s207a-phonology-of-sperm-whale-coda-vowels), [S207B](#s207b-assayag-dyadic-sequences), [S207C](#s207c-ast-pretrained-audio-model) · Reuse for the audio→text prototype: DominicaCodas coda types/timings, DSWP/WhAM audio clips, S06 depth/speed labels, phonology vowel labels, Assayag sequences for register heuristics, frozen AST embeddings. No source files or model weights bundled (weights in the external model repository). |
+
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
 ## S01 Dominica dialogues
@@ -242,6 +244,18 @@ and original timing and forecast code are included.
 ## S117A Azores audit
 
 **Alec Burslem, Marga Cerdà, Txema Brotons, Luke Rendell, Mónica A. Silva and Rui Prieto**. [Headbutting Behavior Between Sperm Whales Documented Using Unoccupied Aerial Vehicles](https://doi.org/10.1111/mms.70153), *Marine Mammal Science* (2026). Field observations, acoustic and visual annotations and synchronized film by the original team. [Supplementary deposit](https://doi.org/10.17605/OSF.IO/GUDBK), Case 1, 12 August 2020, version 1. [T-117](theories/failed/azores-turn.md) orders CODA(S) blocks from [Aco_audit_case1.csv](https://osf.io/download/y3htf/?version=1) and computes channel-zero peak ranks from [Case1.mp4](https://osf.io/download/fvwcd/?version=1). Both SHA-256 values are in the [analysis](experiments/azores_turn.py). The [visual audit](https://osf.io/download/56b7j/?version=1), SHA-256 `fdbebdd5783435a92a66c69b2ad4a3f0e144d52d6d441ff7c020679cc95a8ef6`, was inspected for context only. Located via [#113](https://github.com/DenisSergeevitch/whales2human/pull/113). No separate data license identified in the deposit metadata. Link only. No original files redistributed.
+
+## S207A Phonology of sperm whale coda vowels
+
+**Gašper Beguš, Ronald L. Sprouse, Andrej Leban, Miles Silva, Shane Gero** (2025). *Vowel- and Diphthong-Like Spectral Patterns in Sperm Whale Codas*, Open Mind. https://doi.org/10.1162/OPMI.a.252 . Data: OSF https://osf.io/9t6qu (`codamd.csv`, `codasp.csv`, focal coarticulation metadata). We use the human vowel labels (`handv`, a/i) and spectral peak features to fit and validate the AST auxiliary probes for depth, vowel and direction. Original files are not bundled. License/terms: see the OSF deposit and article.
+
+## S207B Assayag dyadic sequences
+
+**Maor Assayag, Shane Gero, Orr Paradise, Roee Diamant** (2026). *Exploring statistical relations between coda sequences of Dominica sperm whale pairs*, Bioacoustics 35(4):472–500. https://doi.org/10.1080/09524622.2026.2684665 . Repository: https://github.com/MaorAssayag/coda-sequences-relations-and-prediction . We use the dyadic sequence table for behavioural register/social heuristics and exploratory analyses. No table files are bundled.
+
+## S207C AST pretrained audio model
+
+**Yuan Gong, Yu-An Chung, James Glass** (2021). *AST: Audio Spectrogram Transformer*, arXiv:2104.01778. Pretrained weights: `MIT/ast-finetuned-audioset-10-10-0.4593`, https://huggingface.co/MIT/ast-finetuned-audioset-10-10-0.4593 . We use the frozen encoder to extract 768-d embeddings for depth/vowel/direction probes. Base weights are not redistributed; see the model card and repository for terms.
 
 ## Adding credit
 

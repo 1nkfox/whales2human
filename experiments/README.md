@@ -783,6 +783,11 @@ in seconds, baseline and updated quick probabilities, and Brier
 saving. Audio rows give recording, row pair, minimum within-series
 and maximum between-series correlations. Remote sheets have no header.
 
+
+## Coda translator (exploratory)
+
+See [translator/README.md](translator/README.md) for the audio → six-language acoustic readout, model evidence and caveats. The model, trainer code, utilities and weights are in a separate repository: https://github.com/neurogen-dev/whale-coda-translator .
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
