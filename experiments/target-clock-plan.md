@@ -100,3 +100,18 @@ fixed too. On identical survivors permute speeds within REC × history
 cell (same seed and draws). Report how many forecasts can change,
 including dates on which every sign is constant. This is a diagnostic
 of an existing score, with no new success threshold or claim.
+
+## Annotation challenge after the primary and transfer tests
+
+The repeated measurements behind #204 and the source ambiguity in
+#21 motivate a check of target identity itself. Before comparing these
+rows across tables, rebuild the full seven-view S01 cohort independently
+from [S19A](../SOURCES.md#s19a-retagged-deployment) with its own focal
+flags, onset order and same-day credit veto. Use the original rules and
+REC boundaries, no pairing columns. Crosswalk **by tag, onset and click
+times**, ignoring role, with a unique reciprocal same-count match within
+2 ms at each click. How many of the 24 lost cases in S01 retain the
+same triple and loss designation? Refit the conditional history comparison
+on this alternate table. Report losses and row mismatches, even if the
+selected sets differ. This is a sensitivity analysis of reused source
+data, no additional date and no new hypothesis test.
