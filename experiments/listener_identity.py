@@ -188,27 +188,89 @@ def turns_for(tag, codas, linked):
 _RUNNING = {}
 
 
-def mae(delays, prior):
+def mae(delays, prior, k=K):
     """Mean absolute error of (m * median of earlier delays today + K * prior) / (m + K)."""
     key = tuple(delays)
     if key not in _RUNNING:  # running medians do not depend on the prior; cache them
         _RUNNING[key] = [(m, median(delays[:m]) if m else 0.0, d) for m, d in enumerate(delays)]
-    return mean(abs(d - (m * md + K * prior) / (m + K)) for m, md, d in _RUNNING[key])
+    return mean(abs(d - (m * md + k * prior) / (m + k)) for m, md, d in _RUNNING[key])
 
 
-def gain(target, members, pool, med, delays):
+def gain(target, members, pool, med, delays, k=K):
     """Gain for one target tag-date: MAE(pooled prior) - MAE(self prior).
 
     members: the target's 'whale' (real or pseudo); pool: all candidate tag-dates.
     """
     self_prior = mean(med[t] for t in members if t != target and DATES[t] != DATES[target])
     pooled = median(med[t] for t in pool if t not in members and DATES[t] != DATES[target])
-    m_pool, m_self = mae(delays[target], pooled), mae(delays[target], self_prior)
+    m_pool, m_self = mae(delays[target], pooled, k), mae(delays[target], self_prior, k)
     return m_pool - m_self, m_pool, m_self, self_prior, pooled
 
 
-def triple_T(members, pool, med, delays):
-    return mean(gain(t, members, pool, med, delays)[0] for t in members)
+def triple_T(members, pool, med, delays, k=K):
+    return mean(gain(t, members, pool, med, delays, k)[0] for t in members)
+
+
+def followups(fork, dev_pool, med, delays, turns, wearer, T_fork, Ts_fork):
+    """Exploratory checks written AFTER the primary verdict was seen. They cannot change it."""
+    print("\n" + "=" * 100)
+    print("FOLLOW-UP (exploratory, written after the primary verdict was seen; cannot change it)")
+    sets = [s for s in combinations(dev_pool, 3) if len({DATES[t] for t in s}) == 3]
+
+    def score(pool, k=K):
+        T = triple_T(tuple(fork), pool, med, delays, k)
+        sets_ = [s for s in combinations(pool, 3) if len({DATES[t] for t in s}) == 3]
+        Ts = [triple_T(s, pool, med, delays, k) for s in sets_]
+        return T, sum(x >= T - EPS for x in Ts), len(Ts)
+
+    print("\n-- F1. Leave one non-Fork tag-date out of the pool (influence on T and p)")
+    for t in dev_pool:
+        if t in fork:
+            continue
+        T, h, n = score([x for x in dev_pool if x != t])
+        print(f"   without {t} ({wearer[t]}, median {med[t]:+.3f}): T {T:+.4f}  p {h}/{n} = {h / n:.3f}")
+
+    print("\n-- F2. Prior weight k (planned k = 5)")
+    for k in (1, 2, 10, 20, 1e9):
+        T, h, n = score(dev_pool, k)
+        print(f"   k = {k:g}: T {T:+.4f}  p {h}/{n} = {h / n:.3f}")
+
+    print("\n-- F3. Prior only (no same-day updating): per-tag-date MAE of a constant forecast")
+    for t in fork:
+        g = gain(t, fork, dev_pool, med, delays, 1e9)
+        print(f"   {t}: self prior {g[3]:+.3f} MAE {g[2]:.3f} | pooled prior {g[4]:+.3f} MAE {g[1]:.3f} "
+              f"| own-day median {med[t]:+.3f} MAE {mae(delays[t], med[t], 1e9):.3f} (in-sample, optimistic)")
+
+    print("\n-- F4. Strongest rival, same encounter: the same-day partner tag's median as the prior")
+    print("   (uses the partner's whole day, including later turns: descriptive, not a fair forecast)")
+    for t in dev_pool:
+        partners = [x for x in dev_pool if x != t and DATES[x] == DATES[t]]
+        for x in partners:
+            own = [y for y in dev_pool if wearer[y] == wearer[t] and y != t]
+            self_txt = ""
+            if own:
+                sp = mean(med[y] for y in own)
+                self_txt = f" | self prior {sp:+.3f} MAE {mae(delays[t], sp):.3f}"
+            print(f"   {t} ({wearer[t]}) with partner {x} ({wearer[x]}) prior {med[x]:+.3f}: "
+                  f"MAE {mae(delays[t], med[x]):.3f}{self_txt}")
+
+    print("\n-- F5. Shape of the delays: share of replies starting within 0.5 s of the incoming end or overlapping it")
+    for t in sorted(dev_pool, key=lambda t: (DATES[t], t)):
+        d = delays[t]
+        fast = sum(x <= 0.5 for x in d)
+        q = sorted(d)
+        print(f"   {t} {DATES[t]} {wearer[t]:>5} n={len(d):>3}  fast {fast:>3}/{len(d):<3} ({fast / len(d):.0%})  "
+              f"quartiles {q[len(q) // 4]:+.2f} {median(d):+.2f} {q[(3 * len(q)) // 4]:+.2f}")
+
+    print("\n-- F6. Fork's delays by REC segment (segments with >= 3 eligible turns)")
+    for t in fork:
+        segs = defaultdict(list)
+        for x in turns[t]:
+            segs[x["rec"]].append(x["delay"])
+        parts = [f"{r.split('_')[-1]}:{len(v)}/{median(v):+.2f}" for r, v in segs.items() if len(v) >= 3]
+        small = sum(len(v) for v in segs.values() if len(v) < 3)
+        print(f"   {t}: {len(segs)} segments; start-s:n/median " + ", ".join(parts)
+              + f"; {small} turns in smaller segments")
 
 
 def main():
@@ -216,6 +278,8 @@ def main():
     ap.add_argument("dialogues", type=Path)
     ap.add_argument("codas", type=Path)
     ap.add_argument("--details", action="store_true", help="list every turn and exclusion")
+    ap.add_argument("--followup", action="store_true",
+                    help="append checks written after the primary verdict was seen (exploratory)")
     args = ap.parse_args()
     codas = load_codas(checked(args.dialogues, "dialogues"))
     wearer, join_report = name_wearers(codas, checked(args.codas, "codas"))
@@ -390,6 +454,9 @@ def main():
     # ---------------- Secondary 4: ROLE labels ----------------
     print("\n== SECONDARY 4: ROLE track P(non-adult) labels: not available "
           "(ROLE verdict inconclusive; no role table was written)")
+
+    if args.followup:
+        followups(fork, dev_pool, med, delays, turns, wearer, T, Ts)
 
     if args.details:
         print("\n== Details: every eligible turn (tag, incoming line, reply line, delay s)")
