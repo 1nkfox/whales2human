@@ -161,3 +161,15 @@ switch and recording, omit each recording and compare prior and subsequent
 movement in influential examples. The second rotation conditions on a
 potentially circular attribution and may have few degrees of freedom.
 These are post-score diagnostics. No choice of subgroup replaces the score.
+
+## After matching the other recorders
+
+At `5f28723`, 183 pairs passed the two-recorder screen. Nine crossed
+both margins. Rows 3554–3555 and 3648–3649 were especially close in click
+timing and the former contributed to the forecast. Check those locators
+in S01, compare all five pulses per call as a sensitivity, and test a
+specific rival. Could multiplying all intervals in a call by one constant
+map both the inter-click and the inter-pulse intervals between recorders?
+This is a selected measurement example. It cannot identify the correct
+pulse, the cause of the difference or a particular animal. Repeat the count
+over pairs marked non-focal throughout and over pairs used for forecasting.
