@@ -215,6 +215,7 @@ def check(data, path):
         else:
             scores.append([loss, slope, saved.mean()])
             pieces.append((p, y, r))
+            stretches(data, cases, saved)
         if g == 6:
             strongest(data, cases, p, y, r, saved)
     print("Verified", len(rows), "rows, max discrepancy", largest)
@@ -227,6 +228,32 @@ def check(data, path):
     print("decision-weighted gain", np.average(np.array(scores)[:, 2],
                                                 weights=[len(p) for p, _, _ in pieces]))
     assert slope > 0 and (at_cut < 0).sum() >= 2
+
+
+def stretches(data, cases, saved):
+    """Retrospective checks. Reset at each shallow minute or loss of coverage."""
+    deep, firsts, events = defaultdict(set), {}, Counter()
+    bands = Counter()
+    for i, d in enumerate(cases):  # ordered by original B row
+        b = data[d.b]
+        valid = b.u & (b.z >= 20) & np.isfinite(b.x)
+        prior = slice(0, d.i)
+        stretch = (d.b, int((~valid[prior]).sum()))
+        deep[stretch].add(d.x)
+        gap = (stretch, int(np.nansum(b.x[prior])))
+        firsts.setdefault(gap, i)
+        if d.y:
+            events[stretch] += 1
+            delta = b.z[d.i] - b.z[d.i-1]
+            bands["descending" if delta > 10 else "rising" if delta < -10 else "level"] += 1
+    mixed = {k for k in deep if len(deep[k]) == 2}
+    keep = list(firsts.values())
+    print("stretches/with both cues/with starts/starts in mixed", len(deep), len(mixed),
+          len(events), sum(events[k] for k in mixed), "motion before starts", bands)
+    print("first in gap", len(keep), "joint/marked/starts",
+          *(int(sum(v[j] for j in keep)) for v in (
+              [d.x*d.y for d in cases], [d.x for d in cases], [d.y for d in cases])),
+          "saving", saved[keep].mean())
 
 
 def strongest(data, cases, p, y, residual, saved):

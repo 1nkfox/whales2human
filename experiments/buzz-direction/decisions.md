@@ -135,3 +135,19 @@ decision per B gap, resetting after a marked B minute or a break in
 that stretch. Check B's prior motion using the same ±10 m change bands
 as #339. These retrospective descriptions address dive phase and repeat
 opportunities. They are not another test set.
+
+## A favorable sensitivity result
+
+On 259 the six returns lie in six different stretches of B at depth.
+Keeping only the first eligible decision in each gap leaves 49, 18,
+18 and 10 transfer rows. Unexpectedly, savings are now positive on
+all four pairs (+.004516, +.002235, +.012777, +.080555). There are
+only 14 returns and one pair has none. This is a retrospective subset
+of the issued forecasts, below the original sample floor.
+
+Before interpreting this change, compare the subset with B alone,
+the same future substitution and rotations within direction. Check
+whether any single decision changes the sign, split savings between
+starts and zeros, and show earlier groups too. Reuse all original
+probabilities. No refit or new claim. Verification will reconstruct
+the first decisions by a second, chronological scan.
