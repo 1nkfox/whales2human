@@ -179,3 +179,31 @@ Two diagnostic questions on development, no change to the verdict.
 Before later evaluation, independently rebuild eligibility, orders,
 turns and forecasts from the original files. Keep 103a separate from
 the six spent days. Record both directions of any discrepancy.
+
+## Attribution correction and final controls before transfer
+
+At `cac596e` the backwards saving survived deleting any one date
+(+.00198610 to +.01146092) and excluding sw119b001_1690 (+.00537943).
+The 20 other resolved orders had 11 wins and −.02137887. Duplicating
+resolution saved −.00004178 and changing the penalty saved −.00133928.
+The 20% injection lost .00005351. Independent integer-time selections,
+great-circle angles and augmented least squares agreed on all 576
+cases and on each date's earlier gain.
+
+One problem surfaced during that audit. Four retained S01 windows
+(2383, 2387, 2438, 2550) counted activity around disputed marks.
+Simply omitting disputed starts from the counts can use a later gap
+of an ongoing mark. In particular 2384 ended .567 s after the forecast
+for 2383. Evaluation alone without those histories gave −.00098398
+on 572 cases but fits could still have used them. **Withdraw the four
+slots from training and evaluation**, with no replacements. Apply the
+same history veto on later dates. Treat assignment as retrospective
+quality control. On retained histories count starts only. Report the
+original score alongside the refit.
+
+As a final challenge to the backwards result, use exactly the same
+recording rotations and shifts preserving resolution on the earlier
+outcome as on the later one. Inspect slopes and the 103a direction.
+This control uses the acoustic information at t to estimate movement
+between t−10 and t−5. It is never a forward forecast. Keep it a
+diagnostic regardless of its score.
