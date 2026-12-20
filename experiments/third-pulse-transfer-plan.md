@@ -57,3 +57,23 @@ click. Show fixed and adaptive results on the same restricted cases.
 Replay on S04 sw140b, separating Focal 1 and 0 as a sensitivity check
 only. No inferred name from a delay. A separate implementation will
 recount the main result.
+
+## Diagnostic after scoring
+
+The fixed test gave 32/106 versus 33.14 in CETI23. Only seven codas
+passed both the spacing and signal screens. Could ordinary background
+alone hide a dip like the one on the tag? Freeze this additional check
+before running it. Keep the original count regardless of the result.
+
+Pair every accepted sw140b wearer seven with each accepted CETI23 seven
+with complete 40 ms earlier windows. Resample the tag snippets from
+60 to 96 kHz. Scale each tag click to the RMS in the corresponding
+remote early window. Add the actual earlier segment from that remote
+click at its recorded level. Compare the original, resampled, and mixed
+fixed scores against the rotations. Report the fraction of mixes that
+pass per remote coda averaged across all 28 tag codas, then average
+over remote codas. Check each remote file. If the average excess is
+nonpositive, this background model alone could erase the observation.
+This is a positive control with known waveforms, no new encounters.
+It cannot simulate angle, echoes, different emitters or annotation error.
+The remote early window includes noise, so the scaling can favor recovery.
