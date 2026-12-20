@@ -147,6 +147,8 @@ def local(rows, calls, root, groups, peaks, weights):
         low.update(ids[:count])
         high.update(ids[len(ids)-count:])
         center += F(count, len(ids))*sum(weights[i] for i in ids)
+    print("recordings with AA", len(slots), "with local changes",
+          sum(bool(observed.intersection(v)) for v in slots.values()))
     print("uniform placement mean gain at local counts", f"{float(center):.8f}")
     for label, chosen in [("local", observed), ("local min", low), ("local max", high)]:
         verify(label, rows, calls, groups, peaks, chosen)
@@ -161,7 +163,9 @@ def main():
     calls, cases, groups = parent.windows(parent.tagged(args.root))
     rows = list(bets(calls, cases))
     peaks, conflicts = occupancy(calls, groups)
-    print("peak A tracks", sorted(Counter(peaks.values()).items()), "B overlaps", sorted(conflicts))
+    print("recordings", len(groups), "all blocked", sum(not g for g in groups),
+          "peak A tracks among those with A", sorted(Counter(peaks.values()).items()),
+          "B overlaps", sorted(conflicts))
     print("sample n dates switches AA history alternate low high k>0 k>=.005")
     w, order, k, k5 = bounds("all", rows)
     for d in sorted({r.day for r in rows}):
@@ -180,6 +184,10 @@ def main():
     choices = {"lower": set(), "upper": set(order)}
     for label, size in [("positive", k), ("margin", k5)]:
         if size is not None:
+            print(label, "selected by day", sorted(Counter(calls[i].day for i in order[:size]).items()))
+            if size:
+                h, a = losses(rows, set(order[:size-1]))
+                print(label, "one fewer", f"{float(h-a):+.8f}")
             choices[label] = set(order[:size])
             choices[label+" worst"] = set(order[len(order)-size:])
     witness = {key: verify(key, rows, calls, groups, peaks, value)

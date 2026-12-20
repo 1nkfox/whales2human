@@ -23,6 +23,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T01 · Follow the buzz depth](buzz-depth.md) | Error rose by 2.85 m on one day. | Keep the opposite result on the smallest recipient sample. |
 | [T-108 · Another entry predicts an early start](early-entry.md) | Brier error rose on six of seven development dates. Two qualifying transfer entries had uncertain sources. | Fix the horizon on the recipient’s clock and check assignment against timing-only labels. |
 | [T-117 · Another role comes in next](azores-turn.md) | The switch rule lost on nine Caribbean dates and on 21 Azores transitions. | Check pooled roles and long runs before attributing a turn to another animal. |
+| [T-248 · A repeated role implies the same caller](hidden-turns.md) | Among 653 repeated non-wearer pairs, 205 changed local number. Disjoint selection reverses the comparison for local numbers. | Keep the role score separate from independently identified changes of caller. |
 | [T-151 · Duration at onset](duration-before-entry.md) | The early opening lost to repeating the last duration on transfer. | Check how much of the previous series was available. |
 | [T-119 · More peaks in one whale's buzz predict more variable tilt in another](buzz-peaks.md) | After clock correction, error fell 0.24% on July 1 and rose on July 5. The learned effect was negative. | Track received clicks, prey depth and prior tilt continuously. |
 
