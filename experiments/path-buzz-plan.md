@@ -119,3 +119,22 @@ includes post-session minutes (paper p. 5), unlike the earlier session
 filter. Before opening the transfer scores, add a final descriptive
 check up to the first interruption of either 2019 baseline series.
 Keep the original fit and thresholds.
+
+## Result on 2019 and a hindsight bound
+
+[Frozen revision](https://github.com/9yocat-rgb/whales2human/commit/1bf358d28026af6cc8ad109a2f8b66be8842a851).
+909 scored, 207 runs, 399 positive and 504 negative cues, six ties.
+Equal-pair MSE 918.464402 → 921.051379 m² against 857.231645 for B.
+Two pairs improved. A common positive linear weight could save at most
+1.647983 m² against 9.184644 required. Without prior slowing the small
+development gain reversed, 846.762277 → 860.218308 on 474. First per
+run 1184.431596 → 1180.472918. Retire the rule. All dates now used.
+
+**Post hoc sensitivity, after seeing those scores.** Could the straight
+line be too restrictive? Bound the saving on the same 909 cases by
+allowing any nondecreasing function of s, zero at zero, subtracted
+from the fixed context forecast. Use separate weighted isotonic fits
+on the two sides. Report both sides and compare the optimum with
+1% and with B alone. Verify with a second method. This gives the
+curve access to every outcome. It is not a forecast and cannot change
+the decision. Do not select or propose a replacement curve here.
