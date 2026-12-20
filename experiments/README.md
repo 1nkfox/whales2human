@@ -378,6 +378,21 @@ P="$D/spar-env/bin/python"
 "$P" -I experiments/sparring_tempo.py "$PDF" --details
 ```
 
+For the [review](https://github.com/DenisSergeevitch/whales2human/pull/137#pullrequestreview-6431635585) discrepancy run
+`"$P" experiments/sparring_boundary.py "$PDF"` from the same directory.
+Expect Ali 44 excluded at 606.697 ms. Adding that case alone gives
+18.474 → 18.932 ms. This uses only the PDF and reviewer aggregates.
+
+Optional comparison if the [validated table](https://sabiod.lis-lab.fr/pub/CIANSCAPE/JASA_Physeter_VocalSparring/01_data/20230504_085452_validated_clicks.csv)
+is accessible. Filter to scene 8, sort T_H0 in seconds separately
+for tracks 8 and 9, export one value per line without headers to
+`$D/ali.txt` (82) and `$D/daren.txt` (53). Append
+`--times "$D/ali.txt" "$D/daren.txt"` to the boundary command to
+compare one-based case indices and errors. The file reader was checked
+with exported figure times, giving 48 cases with identical keys and
+scores. The reviewer reports 49 cases and 17.799 → 17.436 ms using
+the table. That step remains unverified locally.
+
 If the default version changes, use [v1](https://arxiv.org/pdf/2609.12593v1).
 Expect scenes 3 and 8, 205 forecasts, MAE 19.490539 to 19.837006 ms.
 Scenes 4 and 9, 143 forecasts, 23.640800 to 24.317877 ms. Each case

@@ -1,11 +1,13 @@
-# T-137 · A partner's tempo change did not improve the next three gaps
+# T-137 · Sparring tempo forecasts depend on the clock
 
-In two scenes of a pair of sparring sperm whales, predicting from the
+On figures of two scenes of a sparring pair, predicting from the
 recipient's latest three inter-click intervals gave **19.49 ms** mean absolute
 error. Adjusting toward the partner's recent change gave **19.84 ms**.
-The adjustment lost in both scenes and in two more with less secure
-labels. The difference is smaller than the uncertainty in reading
-individual times from the figures. Retire this rule for these data.
+All four **figure** estimates lost. [The reviewer’s timestamp
+check](https://github.com/DenisSergeevitch/whales2human/pull/137#pullrequestreview-6431635585) reverses scene 8,
+from **17.799 to 17.436 ms**. Its 0.363 ms saving is below the
+2 ms target. Retire the figure-based forecast. The full four-scene
+timestamp result remains unknown here.
 
 @vezmenov · [#137](https://github.com/DenisSergeevitch/whales2human/pull/137)
 · [plan and revisions](../../experiments/sparring-tempo-plan.md)
@@ -37,7 +39,7 @@ The two recordings (081356 and 085452) each supply one primary and one
 lower-quality scene. Never count them as separate days. No model fit
 or independent holdout. This is exploratory.
 
-## Forecast
+## Forecast from figure estimates
 
 At B's click, predict the mean duration of B's next three gaps,
 conditional on seeing three more marked clicks. For each animal take
@@ -72,7 +74,7 @@ forecast moved from 337 to 325 ms toward the observed 270 ms. At
 Daren's 44th, Ali's 17th indicated slowing. The forecast moved from
 270 to 286 ms while Daren's next three gaps averaged 260 ms.
 
-## Alternatives and uncertainty
+## Alternatives and uncertainty on the figure clock
 
 | MAE in ms | Scenes 3 and 8 | Scenes 4 and 9 |
 | --- | ---: | ---: |
@@ -101,7 +103,7 @@ These are sensitivities to plot resolution, not population intervals.
 Support exceeded ten per scene in both directions. The original
 point scores failed the required positive saving and the 2 ms margin.
 
-## Challenges after scoring
+## Challenges to the figure result after scoring
 
 Giving each distinct A endpoint equal weight per direction, then
 weighting directions equally, still lost in every scene. Dropping
@@ -118,6 +120,28 @@ The [first sign check](../../experiments/sparring-tempo-plan.md)
 mistook rounding errors for direction. Independent integer-pixel
 arithmetic exposed the problem. Corrections affected only this
 subgroup, including the sign in scene 8.
+
+## What changed on the authors’ clock
+
+@DenisSergeevitch [checked](https://github.com/DenisSergeevitch/whales2human/pull/137#pullrequestreview-6431635585)
+the [S130](../../SOURCES.md#s130-mauritius-sparring) validated 085452
+table using T_H0 in order, scene 8, tracks 8 and 9. Ali’s 44th
+click qualified, giving 38 + 11 forecasts against the figure’s
+37 + 11. The reviewer also reports changed eligibility in scene 4.
+The table request timed out here. Those results are credited to the
+reviewer. We have no independent timestamp replay or corrected pooled
+estimate. Figures and table are two measurements of the same encounter.
+
+The [boundary check](../../experiments/sparring_boundary.py) puts
+Daren’s final click 606.697 ms before Ali’s 44th. That misses the
+600 ms cutoff by less than a quarter of a pixel. If we admit just
+this case at its plotted times, its errors are 9.630 and 19.862 ms.
+Scene 8 changes from 18.658 → 18.913 to 18.474 → 18.932 ms, still
+a loss. In fact the reviewer’s **total** absolute errors for 49
+forecasts are at least 23.42 and 53.41 ms smaller than the figure
+totals for 48, allowing for rounding. Appending one nonnegative
+error cannot do this. Timing, assignments or membership must also
+differ among the prior cases. This arithmetic cannot isolate which.
 
 The next test needs synchronized raw times and independent track
 validation on multiple encounters. Compare to the recipient's own
