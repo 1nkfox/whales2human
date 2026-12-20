@@ -244,17 +244,32 @@ def development(cases, details):
     rg = folds(reduced)
     report("refit without " + largest, reduced, predict(rx[:, :-1], ry, rg), predict(rx, ry, rg))
 
+    print(f"development fast slope={ridge(x, y, x)[1]:+.8f}")
+    rotation("shifted", x, y, groups, groups.values(), loss[:, 1].mean())
+
+    # Post-score diagnostics, development only. Do not change the forecast.
+    both = [np.ptp(x[idx, -1]) > 0 for idx in groups.values()]
+    a, b = loss[both].mean(axis=0)
+    print(f"both tempos ({sum(both)} dates) MSE={a:.8f} vs {b:.8f} gain={1-b/a:+.3%}")
+    blocks = defaultdict(list)
+    for j, c in enumerate(cases):
+        blocks[c.tag, c.tick // 1200].append(j)
+    mixed = [idx for idx in blocks.values() if np.ptp(x[idx, -1]) > 0]
+    print("two-minute blocks", len(blocks), "mixed", len(mixed), "rows", sum(map(len, mixed)))
+    rotation("local", x, y, groups, mixed, loss[:, 1].mean())
+
+
+def rotation(label, x, y, groups, blocks, observed):
     rng = np.random.default_rng(0)
     shifted = x.copy()
     null = []
     for _ in range(999):
-        for idx in groups.values():
+        for idx in blocks:
             shifted[idx, -1] = np.roll(x[idx, -1], rng.integers(len(idx)))
         error = (predict(shifted, y, groups) - y)**2
         null.append(np.mean([error[idx].mean() for idx in groups.values()]))
-    print(f"shifted mean MSE={np.mean(null):.8f}, as good or better",
-          np.sum(np.array(null) <= loss[:, 1].mean()+1e-12), "of", len(null))
-    print(f"development fast slope={ridge(x, y, x)[1]:+.8f}")
+    print(f"{label} mean MSE={np.mean(null):.8f}, as good or better",
+          np.sum(np.array(null) <= observed+1e-12), "of", len(null))
 
 
 if __name__ == "__main__":
