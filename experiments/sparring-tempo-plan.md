@@ -107,3 +107,20 @@ ineligible stale trend gives the baseline v. Rotations compare v
 plus the assigned A adjustment against v, counting a tie as extreme.
 Rebuild all eligibility checks after jitter. Always split the two
 quality groups, even if a weaker scene has more usable forecasts.
+
+## After scoring · Direction and attribution checks
+
+At 0eb7200, three-gap partner update lost in all four scenes.
+Primary MAE 19.4905 → 19.8370 ms, 205 forecasts, jitter saving
+interval −.562 to +.374 ms. One direction improved in each later
+scene. Are earlier movement in B's tempo or nearly coincident
+plotted clicks responsible? Keep the forecasts fixed. Compare
+windows where A's nonzero change and B's change have nonpositive
+product (including a flat B trend). Separately reject A and B
+prefixes or targets containing any mark within one horizontal
+pixel of any other track's focal mark, using the seven A and ten
+B positions per window against the whole other focal track.
+Later data enter only this diagnostic. Finally weight each
+distinct donor index equally within recipient and each direction
+equally within scene to challenge repeated use of the same A.
+These retrospective subsets cannot rescue the original rule.
