@@ -64,7 +64,7 @@ def read(paths):
     return groups, bad
 
 
-def events(groups, bad, views=DAYS):
+def events(groups, bad, views=DAYS, broken=frozenset()):
     audit, counts = Counter(), Counter()
     for rec, calls in sorted(groups.items()):
         calls.sort(key=lambda c: (c.start, c.row))
@@ -92,6 +92,9 @@ def events(groups, bad, views=DAYS):
             # Fix the identities before using A5. Report missingness after
             # the prefix check, preserving the first replay's exclusion order.
             returns = [c for c in calls[i+2:] if c.b and c.start-a.start <= 8]
+            if returns and broken.intersection((b.row, a.row, returns[0].row)):
+                audit[day, "incomplete"] += 1
+                continue
             span = sum(a.gaps[:4])
             if len(a.gaps) < 4 or span > 1:
                 audit[day, "no_A5"] += 1
@@ -287,6 +290,71 @@ def predict(days, verbose):
         print("development Brier", *map(mean, zip(*scores)))
 
 
+def reannotate(path, original, days, verbose):
+    """Separate membership reconstruction. Match only after selection."""
+    groups, peers = defaultdict(list), defaultdict(list)
+    bad, broken = set(), set()
+    with path.open(newline="") as stream:
+        for j, r in enumerate(csv.DictReader(stream), 2):
+            rec = r["REC"]
+            tag = rec[2:6]
+            if tag[:3] not in {d[:3] for d in DAYS[:-1]}:
+                continue
+            gaps = tuple(D(r.get(f"ICI{k}", "0")) for k in range(1, int(D(r["nClicks"]))))
+            focal = D(r["Focal"]) == 1
+            if any(v <= 0 for v in gaps):
+                broken.add(j)
+                gaps = ()
+            elif focal and gaps:
+                pool = peers[tag[:3], len(gaps)]
+                for other, row, prev in pool:
+                    if tag != other and all(abs(x-y) <= EPS for x, y in zip(gaps, prev)):
+                        bad.update((j, row))
+                pool.append((tag, j, gaps))
+            if tag in DAYS[:-1]:
+                groups[rec].append(Call(j, focal, D(r["TsTo"]), gaps))
+    print("alternate incomplete including other tags", sorted(broken))
+    alt = {d: [] for d in DAYS[:-1]}
+    for x in events(groups, bad, DAYS[:-1], broken):
+        alt[x.rec[2:6]].append(x)
+    summarize(alt)
+    predict(alt, verbose)
+    index = defaultdict(list)
+    for rec, calls in groups.items():
+        for c in calls:
+            if c.row not in broken:
+                index[rec[2:6], len(c.gaps)].append(c)
+    links, degree = defaultdict(list), Counter()
+    for rec, calls in original.items():
+        for c in calls:
+            for other in index[rec[2:6], len(c.gaps)]:
+                if abs(c.start-other.start) > EPS:
+                    continue
+                ts = accumulate(c.gaps, initial=c.start)
+                us = accumulate(other.gaps, initial=other.start)
+                if all(abs(a-b) <= EPS for a, b in zip(ts, us)):
+                    links[c.row].append(other.row)
+                    degree[other.row] += 1
+    mapping = {j: v[0] for j, v in links.items() if len(v) == degree[v[0]] == 1}
+    counts = Counter()
+    for d, ys in alt.items():
+        lookup = {y.rows: y for y in ys}
+        for x in days[d]:
+            key = tuple(mapping.get(i) for i in x.rows)
+            y = lookup.get(key)
+            label = ("unmatched" if None in key else "changed triple" if not y
+                     else "same loss status" if (x.lag <= x.span) == (y.lag <= y.span)
+                     else "changed status")
+            counts[x.lag <= x.span, label] += 1
+            if verbose and label != "same loss status":
+                print("crosswalk", d, x.rows, key, label)
+        inverse = {tuple(mapping.get(i) for i in x.rows) for x in days[d]}
+        if verbose:
+            for key in sorted(lookup.keys() - inverse):
+                print("alternate only", d, key)
+    print("original lost, crosswalk", dict(counts))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("csv", nargs=2, type=Path)
@@ -294,7 +362,8 @@ if __name__ == "__main__":
     parser.add_argument("--may", type=Path)
     args = parser.parse_args()
     days = {d: [] for d in DAYS}
-    for x in events(*read(args.csv)):
+    original, bad = read(args.csv)
+    for x in events(original, bad):
         days[x.rec[2:6]].append(x)
     if args.may:
         views = ["140b", "143a"]
@@ -303,9 +372,14 @@ if __name__ == "__main__":
             days[x.rec[2:6]].append(x)
     print("view class eligible lost replacement by500ms by1s near_mark")
     summarize(days)
+    dev = [x for d in DAYS[:-1] for x in days[d]]
+    print("lost at fifth, lost at 500 ms", dict(Counter(
+        (x.lag <= x.span, x.lag <= HALF) for x in dev)))
     compare(days, draws=9999)
     compare(days, 5, 9999)
     for offset in (-EPS, EPS):
+        print("loss flips", offset, sum((x.lag <= x.span) != (x.lag <= x.span+offset)
+                                       for x in dev))
         compare(days, offset=offset)
     predict(days, args.rows)
     challenge(days)
@@ -314,3 +388,10 @@ if __name__ == "__main__":
     summarize(clean)
     compare(clean)
     predict(clean, args.rows)
+    if args.may:
+        print("May guard with all development training rows retained")
+        for d in views:
+            pred = forecasts(days)
+            pairs = [loss(x, pred[x], x.span < HALF) for x in clean[d] if x in pred]
+            print(d, len(pairs), *map(mean, zip(*pairs)))
+    reannotate(args.csv[1], original, days, args.rows)

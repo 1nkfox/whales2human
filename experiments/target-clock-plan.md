@@ -123,3 +123,8 @@ starts in sequence and activity counts, flag all affected triples as
 unusable and never match or silently repair those rows. Compare credits
 only between complete gap vectors. These exclusions apply solely to
 the alternate annotation check.
+
+For the full May replay add `--may "$D/S04"` with xlrd 2.0.2 as in
+[the commands](README.md#which-next-start). The first guarded run
+removed close marks from training too. The report also gives the
+May-only exclusion using all 103 training rows. No threshold changed.

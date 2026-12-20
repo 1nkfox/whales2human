@@ -25,5 +25,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-117 · Another role comes in next](azores-turn.md) | The switch rule lost on nine Caribbean dates and on 21 Azores transitions. | Check pooled roles and long runs before attributing a turn to another animal. |
 | [T-151 · Duration at onset](duration-before-entry.md) | The early opening lost to repeating the last duration on transfer. | Check how much of the previous series was available. |
 | [T-119 · More peaks in one whale's buzz predict more variable tilt in another](buzz-peaks.md) | After clock correction, error fell 0.24% on July 1 and rose on July 5. The learned effect was negative. | Track received clicks, prey depth and prior tilt continuously. |
+| [T02 · Slow openings lose extra starts](target-clock.md) | 24/142 lost by click five. Slow minus fast +7.40 points vs +12.45 expected. | Freeze the next target at onset. The fixed-clock update worsened both May scores. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
