@@ -171,3 +171,20 @@ Excluding the repeated wearer reduced the saving to 1.46% on 159
 cases. Keep the original 2% requirement and all 245 development
 cases. Apply this scorer to 103a once. The older-call challenge
 already limits a latest-specific interpretation.
+
+## After transfer
+
+At the frozen `3006ba0`, 103a supplied 16 cases on seven REC labels.
+Error .74266787 → .76522678, up 3.04% with seven wins. Retire the
+update. The squared-gap comparison improved .84551084 → .76575900
+but still lost to .74266787. S19A calls this wearer UNID, so holding
+out the date cannot guarantee an unseen individual. A second
+implementation matched all 261 forecasts. These encounters are used.
+
+Report absolute error in degrees and delete each 103a REC from scoring
+to check how sensitive this failure is. In development one abbreviated
+REC, `sw061b00`, contains 87 forecasts spanning nearly three hours.
+To check whether the original rotations broke local behavior, repeat
+them within REC and fixed 60-second tag-clock blocks of A4, same seed
+and fits. These diagnostics use the frozen predictions. They cannot
+upgrade the result.
