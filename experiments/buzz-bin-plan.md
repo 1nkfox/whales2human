@@ -68,3 +68,31 @@ discrepant flag at a time to the retained-start indicator. Then mask
 both rows from any history, cue or outcome and rerun. Compare individual
 history gains with the original flags, especially for 199b. Keep the
 same 2019 neighbors rule. This sensitivity cannot promote a transfer.
+
+## Correction plan after reading the S23 article
+
+The S23 paper (Isojunno et al. 2016, p. 79) explicitly scores starts.
+The earlier interpretation based on the archive field name was too
+broad. Preserve both scores. The two disagreements are between start
+records. Carry-in is an observation, not the known reason.
+
+I saw both disputed btab events, aggregate agreement on 199a/b/c,
+coverage, ltab header and an example on 196a. Before inspecting local
+rates or crosswalking other tags, freeze the following exploratory
+diagnostic. Does either disputed minute contain a new run of fast
+clicks inside an event spanning the boundary? Compare with the 43
+other carry-only minutes. Within a retained event use contiguous ltab
+bins (elapsed seconds rounded to milliseconds, adjacency within 1 ms,
+no filling gaps). Require two consecutive bins at <=5 Hz followed by
+two >5 Hz with the first fast bin beginning in the disputed minute.
+Require an earlier pair of fast bins in the same uninterrupted segment.
+Use complete positive-duration bins up to 0.51 s and finite rates.
+Report unscorable boundaries, locators and counts. A missing signature
+in either disputed minute defeats this particular split explanation.
+Even a match cannot establish a separate audited start or its source.
+
+Check whether 199a is unusual by repeating the start and overlap
+comparison on the remaining nine S23 deployments, grouped by tag,
+with +/- one bin controls. Also report baseline-only S23 and the
+interior of the retained event span to expose mismatched coverage.
+No S101B absence is evidence of silence. No changes to the forecast.
