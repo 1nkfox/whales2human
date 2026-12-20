@@ -40,9 +40,23 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20 in [#161](https://github.com/DenisSergeevitch/whales2human/pull/161). No discovery changed. The [turn-length forecast](theories/failed/turn-length.md) failed: a whale's run of codas did not predict the length of the next whale's run on S01 development dates.*
+*Reviewed 2026-12-20 in [PR #129](https://github.com/DenisSergeevitch/whales2human/pull/129). No discovery changed. [The overlap check](theories/current/role-free.md) reproduces the count and shows why it matters how voices were separated.*
 
-*Reviewed 2026-12-20 in [#95](https://github.com/DenisSergeevitch/whales2human/pull/95). No discovery changed. Recent [feeding buzzes on two tags](theories/failed/shared-foraging.md) did not improve the third whale’s forecast. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
+*Reviewed 2026-12-20 in [PR #126](https://github.com/DenisSergeevitch/whales2human/pull/126). No discovery changed. [A clock check](theories/current/coda-sonar.md) found 56 shared peaks between two sets of annotations on one recording.*
+
+*Reviewed 2026-12-20 in [PR #117](https://github.com/DenisSergeevitch/whales2human/pull/117). No discovery changed. [Predicting a role switch](theories/failed/azores-turn.md) lost on the Azores recording and nine earlier dates.*
+
+*Reviewed 2026-12-20 in [PR #108](https://github.com/DenisSergeevitch/whales2human/pull/108). No discovery changed. [Early starts](theories/failed/early-entry.md) were harder to predict with a new entry on six of seven development dates.*
+
+*Reviewed 2026-12-20 in [#100](https://github.com/DenisSergeevitch/whales2human/pull/100). No discovery changed. [Hour labels](theories/failed/buzz-depth.md#hour-labels) clarified after #157. See [buzz depth](theories/failed/buzz-depth.md). The adjustment increased depth error on one deployment day.*
+
+*Reviewed 2026-12-20 in [#74](https://github.com/DenisSergeevitch/whales2human/pull/74). No discovery changed. See [Hawaii pace](theories/current/hawaii-pace.md). October error rose and July had no eligible paths. Both encounters were reused.*
+
+*Reviewed 2026-12-20 in [#61](https://github.com/DenisSergeevitch/whales2human/pull/61). No discovery changed. See [opening gaps](theories/failed/gap-change.md). The halfway forecast lost on two dates. The separate two-wearer check had no eligible triples.*
+
+*Reviewed 2026-12-20 in [PR #5](https://github.com/DenisSergeevitch/whales2human/pull/5). No discovery changed. The last gap assigned to the wearer beat the [updated forecast](theories/failed/latest-gap.md) on each date. The [earlier listener test](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) remains unchanged. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
+
+*Reviewed 2026-12-20 in [PR #18](https://github.com/DenisSergeevitch/whales2human/pull/18). The [T-18 acceleration forecast](theories/failed/acceleration.md) leaves the four discoveries unchanged. The [movement test](theories/current/entry-motion.md) in [#37](https://github.com/DenisSergeevitch/whales2human/pull/37) remains inconclusive. The [April array check](theories/failed/vertical-order.md) in [#43](https://github.com/DenisSergeevitch/whales2human/pull/43) found no usable pair. The [Hawaii forecast](theories/current/pacific-arrival.md) in [#55](https://github.com/DenisSergeevitch/whales2human/pull/55) lacked paired trains on the reserved dates.*
 
 *Reviewed 2026-12-20 in [PR #88](https://github.com/DenisSergeevitch/whales2human/pull/88). The [third-click test](theories/failed/third-click.md) leaves the four [launch findings](LOG.md#launch) unchanged.*
 
@@ -51,6 +65,8 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 *Reviewed 2026-12-20. The [paired-depth forecast](theories/current/convergence.md) in [#49](https://github.com/DenisSergeevitch/whales2human/pull/49) was inconclusive and leaves the four [launch findings](LOG.md#launch) unchanged.*
 
 *Reviewed 2026-12-20 in [#114](https://github.com/DenisSergeevitch/whales2human/pull/114). No discovery changed. Adding other voices increased the error when reconstructing a [missing coda](theories/failed/masked.md) on each of three transfer dates.*
+
+*Reviewed 2026-12-20 in [#161](https://github.com/DenisSergeevitch/whales2human/pull/161). No discovery changed. The [turn-length forecast](theories/failed/turn-length.md) failed: a whale's run of codas did not predict the length of the next whale's run on S01 development dates.*
 
 ## How to join the research
 
