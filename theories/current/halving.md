@@ -9,6 +9,10 @@ On that pair 11/86 (12.79%) cue minutes led to a halving against
 11.25% for matched controls. Omitting one ten-minute block could
 reverse the difference. All three smaller samples went the other way.
 None of them could retire the rule under the original decision.
+On the one adequately sampled pair, slowing was already more common
+before prediction (34.88% vs 25.79% for any earlier decline).
+An [independent recount by @DenisSergeevitch](https://github.com/DenisSergeevitch/whales2human/pull/367#pullrequestreview-6432808749)
+confirmed the four matched counts and the joint rotation count.
 
 ## A minute of active swimming
 
@@ -105,7 +109,7 @@ Even perfect matching cannot supply 20 cues in experiments 3 and 8.
 ## How well do two instruments agree on one whale?
 
 Use [S164F](../../SOURCES.md#s164f-double-deployments) Table 3.1 note 1
-and Figures 3.8–9 for assignment. Follow [#164](two-tags.md) for
+and Figures 3.8–9 for assignment. Follow [#164](../failed/two-tags.md) for
 the clock offsets. Include all phases for measurement only. For every
 eligible anchor minute find the nearest replica within 30 s and apply
 the same depth and prior count limits independently.
