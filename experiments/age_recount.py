@@ -6,6 +6,7 @@ from collections import Counter, defaultdict
 from fractions import Fraction as F
 from itertools import islice, product
 from pathlib import Path
+from statistics import mean
 
 import openpyxl
 
@@ -40,12 +41,16 @@ def workbook(root):
     return {k: v for k, v in known.items() if k not in drop}
 
 
+ROSTERS = {"F": ("5703 5727", "5130 5560 5561 5563 5722"),
+           "J": ("5978", "5979 5981 5987"), "U": ("6035 6058", "5151 5562")}
+
+
 def calendar(data):
-    rosters = {"F": ("5703 5727", "5130 5560 5561 5563 5722"),
-               "J": ("5978", "5979 5981 5987"), "U": ("6035 6058", "5151 5562")}
-    for unit, (young, adult) in rosters.items():
+    for unit, (young, adult) in ROSTERS.items():
         people = young.split() + adult.split()
         calls = {k: (i, day, rec) for k, (i, day, rec, _) in data.items() if i in people}
+        if not calls:
+            continue
         files = defaultdict(set)
         for i, day, rec in calls.values():
             files[i, day].add(rec)
@@ -67,11 +72,42 @@ def calendar(data):
                            own & today, other, own & shared, source & shared, target, all_day)
 
 
+def check_calendar(data, strict):
+    people = {u: set(" ".join(ids).split()) for u, ids in ROSTERS.items()}
+    unit = {person: u for u, ids in people.items() for person in ids}
+    dates, recs = defaultdict(set), defaultdict(set)
+    for whale, day, rec, _ in data.values():
+        if whale in unit:
+            dates[unit[whale]].add(day)
+            recs[unit[whale]].add(rec)
+    overlap = dates["F"] & (dates["J"] | dates["U"])
+    print("shared history dates", sorted(overlap), "shared files",
+          len(recs["F"] & (recs["J"] | recs["U"])))
+    rest = {k: v for k, v in data.items() if v[0] in people["F"] and v[1] not in overlap}
+    recount(list(calendar(rest)), strict, "disjoint-dates")
+
+
+def rotation(groups):
+    # Recompute each shifted grid in exact arithmetic, keeping pairs intact.
+    for sample, pairs in groups.items():
+        gains = []
+        for offsets in product(*(range(len(rows)) for rows in pairs.values())):
+            scores = defaultdict(list)
+            for seq, step in zip(pairs.values(), offsets):
+                for i, (day, h, y, prior, _) in enumerate(seq):
+                    hits, count = seq[i - step][-1]
+                    q = h + (hits - count * prior) / (4 * (5 + count))
+                    scores[day].append((h - y)**2 - (q - y)**2)
+            gains.append(mean(map(mean, scores.values())))
+        print(sample, "young rotation", sum(g >= gains[0] for g in gains), "/", len(gains))
+
+
 def recount(cases, hits, method, printed=None):
     def rate(keys, prior=0, n=0):
         return (F(len(keys & hits)) + n * prior) / (n + len(keys))
 
     results = defaultdict(list)
+    shifts = defaultdict(lambda: defaultdict(list))
     for key, past, old_b, old_a, today, other, b, a, target, full in cases:
         u = rate(past, F(1, 2), 2)
         own = rate(today, rate(old_b, u, 4), 4)
@@ -82,8 +118,11 @@ def recount(cases, hits, method, printed=None):
         actual = rate(full if method == "all-day" else target)
         gain = (h - actual)**2 - (q - actual)**2
         unit, y, adult, _, day, recipient = key
-        results["F" if unit == "F" else "JU", recipient == y].append((day, gain))
+        sample = "F" if unit == "F" else "JU"
+        results[sample, recipient == y].append((day, gain))
         if printed is not None:
+            if recipient == y:
+                shifts[sample][y, adult].append((day, h, actual, prior, (len(a & hits), len(a))))
             fractions = [f"{len(s & hits)}/{len(s)}" for s in (b, a, target)]
             values = [rate(b), own, context, h, q, gain]
             row = printed.pop(key)
@@ -94,6 +133,7 @@ def recount(cases, hits, method, printed=None):
         n = Counter(d for d, _ in entries)
         gain = sum(g / n[d] for d, g in entries) / len(n)
         print(method, sample, "young" if young else "adult", len(entries), f"{float(gain):+.8f}")
+    rotation(shifts)
 
 
 def main(root, reports):
@@ -116,6 +156,7 @@ def main(root, reports):
         raise ValueError("Missing, duplicate or extra decisions")
     recount(cases, strict, "primary", printed)
     print("checked counts, forecasts and gain for", len(cases), "directions")
+    check_calendar(data, strict)
 
     src = checked(root / "S01/DominicaCodas.csv",
                   "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45")
