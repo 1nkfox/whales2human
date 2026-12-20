@@ -364,7 +364,7 @@ def evaluate(events, weights, later=False, details=False):
     saved = error - (pred-y)**2
     last = (x[:, 1]-y)**2
     print("fitted development slope", round(fit, 8))
-    print("tag n REC order12 distinct scores wins ties repeat context cue saved slope")
+    print("tag n REC order12 n_scores wins ties repeat context cue saved slope")
     for tag in days:
         k = tags == tag
         part = [e for e in events if e.call.tag == tag]
@@ -414,11 +414,12 @@ def evaluate(events, weights, later=False, details=False):
     gains("reverse", error - (rev-y)**2)
     for s in (-1, 1):
         h, v = inputs(s)
-        if not np.isfinite(v).all():
-            raise ValueError("Incomplete shifted windows")
+        valid = np.isfinite(v)
+        if not valid[dev].all():
+            raise ValueError("Incomplete shifted training windows")
         b, _ = folds(h, v)
         u, _ = folds(h, v, cue)
-        gains(f"clock {s}", (b-v)**2 - (u-v)**2)
+        gains(f"clock {s}", (b-v)**2 - (u-v)**2, valid)
 
     # Negative time control. Keep the acoustic inputs fixed and move only
     # the sensor histories and outcome, just as in the other clock checks.
@@ -430,6 +431,10 @@ def evaluate(events, weights, later=False, details=False):
     gains("clock -10", before)
     _, coef = ridge(np.column_stack((early_x, cue)), early_y, dev, ~dev)
     print("earlier slope", round(coef, 8))
+    for tag in days:
+        k = tags == tag
+        print("earlier", tag, "context, cue, saving",
+              np.round([early_error[k].mean(), (early_error-before)[k].mean(), before[k].mean()], 8))
     for stratified in (False, True):
         groups = defaultdict(list)
         for i, e in enumerate(events):
@@ -475,8 +480,7 @@ def evaluate(events, weights, later=False, details=False):
         k = dev & (tags != tag)
         b, _ = folds(h, v, drop=tag)
         u, _ = folds(h, v, cue, drop=tag)
-        print("earlier", tag, "gain, refit without",
-              np.round([before[tags == tag].mean(), average((b-v)**2 - (u-v)**2, k)], 8))
+        print("earlier refit without", tag, round(average((b-v)**2 - (u-v)**2, k), 8))
     # Contribution to the original mean. Do not refit or reweight until deletion.
     rec = np.array([e.call.rec for e in events])
     totals = Counter(tags)

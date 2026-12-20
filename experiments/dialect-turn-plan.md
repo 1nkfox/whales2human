@@ -207,3 +207,18 @@ outcome as on the later one. Inspect slopes and the 103a direction.
 This control uses the acoustic information at t to estimate movement
 between t−10 and t−5. It is never a forward forecast. Keep it a
 diagnostic regardless of its score.
+
+## Transfer lock
+
+At `ffeb6b6` refitting on clean histories cost .00100963 (261/572
+improved). The earlier gain was +.00870149 on the same cases, positive
+on all seven dates, with negative fitted slope and upper tails .011
+and .002. Independent recount matched all 572 rows and both degree
+forecasts within 10⁻⁸. Mark the seven dates used. Keep every cutoff,
+feature and comparison. Print the earlier check per date, including
+later dates with no movement support. Never convert a missing
+one-second offset window to a primary miss.
+
+The later runs evaluate a frozen forecast on previously studied
+deployments. A positive or negative backwards result would describe
+a control. It cannot rescue the forward prediction.
