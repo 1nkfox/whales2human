@@ -126,10 +126,12 @@ def credit(day, calls):
         strict = Counter(c.sender for c in group if c.sender)
         print("credit", day, tag, "rows", len(group), "other", sum(c.role != 1 for c in group),
               "named_B", sum(bool(c.name) for c in group), "disputed", sum(c.disputed for c in group),
+              "candidate_A", sum(c.role != 1 and c.complete and len(c.gaps) >= 3 for c in group),
               "links", dict(loose), "screened", sorted(strict.values()))
+    return {c.row: pairs for pairs in links.values() for c, _ in pairs}, by_tag
 
 
-def audit(calls, details):
+def audit(calls, details, links, by_tag):
     """Post hoc diagnostic within one REC. Pairs can share calls."""
     counts = Counter()
     for a, b in combinations((c for c in calls if c.sender), 2):
@@ -144,6 +146,35 @@ def audit(calls, details):
             counts["tight_split"] += int(tight)
             if details:
                 print("split", a.rec, a.row, b.row, int(tight))
+        if not tight:
+            continue
+        # Estimate offset without either test call. Keep all original scores.
+        pairs = links[a.row]
+        source = {c.row: f for c, f in pairs}
+        offsets = [c.t-f.t for c, f in pairs if c is not a and c is not b]
+        if len(offsets) < 3 or source[a.row] is source[b.row]:
+            continue
+
+        def distance(c, f):
+            return max(abs(x-y) for x, y in zip(c.gaps, f.gaps, strict=True))
+
+        def unique(c):
+            f = source[c.row]
+            return distance(c, f) <= MS//5 and sum(
+                d.role != 1 and d.complete and len(d.gaps) == len(f.gaps)
+                and distance(d, f) <= 2*MS for d in by_tag[c.tag]) == 1
+
+        if not (unique(a) and unique(b)):
+            continue
+        for seconds in (0, -30, 30):
+            offset = median(offsets) + seconds*S
+            residuals = [abs(c.t-source[c.row].t-offset)/MS for c in (a, b)]
+            if max(residuals) <= 50:
+                counts[f"clock_{seconds}"] += 1
+                counts[f"split_{seconds}"] += int(a.role != b.role)
+                if details:
+                    print("clock", seconds, a.rec, a.row, b.row, source[a.row].row,
+                          source[b.row].row, int(a.role != b.role), len(offsets), *residuals)
     return counts
 
 
@@ -307,10 +338,10 @@ def main():
         for day in days:
             groups = [calls for (d, _), calls in records.items() if d == day]
             if day != BIRTH:
-                credit(day, [c for calls in groups for c in calls])
+                links, by_tag = credit(day, [c for calls in groups for c in calls])
                 check = Counter()
                 for calls in groups:
-                    check.update(audit(calls, args.details))
+                    check.update(audit(calls, args.details, links, by_tag))
                 print("label_audit", day, dict(check))
             flow, counts = Counter(), defaultdict(Counter)
             for calls in groups:
