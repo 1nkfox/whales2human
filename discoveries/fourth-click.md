@@ -24,4 +24,6 @@ The Caribbean result uses many calls from one birth encounter. It is an explorat
 
 The development sample excludes disputed duplicate assignments. Row 110 uses a nine-click reconstruction from [WhAM clip 1301](../SOURCES.md#s07-wham-clips). We left out the May file that inspired this comparison, `sw143a_Coda_8`. Later checks suggested at least one apparent seven could combine two shorter calls. We retain the original score and flag the ambiguity.
 
+**New encounters.** On 1981–1995 and 2018–2020 Caribbean encounters that no launch result used, the frozen rule gave 7/19 matched sharp cases reaching seven against 0.33 expected ([T-28](fourth-click-new-encounters.md)). The Mediterranean collection has no eligible openings.
+
 [Counts by date and how to add them](../experiments/README.md#fourth-click) · [Test the ending against independent annotations](../theories/current/endings.md)
