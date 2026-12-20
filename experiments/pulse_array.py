@@ -29,12 +29,12 @@ def checked(files, digest):
 
 
 def find_clips(root):
-    """Seek the selected S-IPI timing patterns in the S07 stereo subset."""
+    """Seek the selected S19A timing patterns in the S07 stereo subset."""
     files = [root / "S07" / f"{i}.wav" for i in range(1204, 1423)]
     checked(files, CLIPS)
     path = root / "retagged/codas.csv"
     if hashlib.sha256(path.read_bytes()).hexdigest() != CODAS:
-        raise ValueError("Wrong S-IPI table")
+        raise ValueError("Wrong S19A table")
     with path.open(newline="", encoding="utf-8-sig") as f:
         rows = dict(enumerate(csv.DictReader(f), 2))
     band = butter(3, [2500, 20000], fs=120000, btype="bandpass", output="sos")

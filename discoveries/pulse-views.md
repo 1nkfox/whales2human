@@ -20,7 +20,7 @@ remains open.
 ## A pair you can check by hand
 
 On 29 April 2014 off Dominica, the two call starts were **5.0663 seconds
-apart on each tag**. Compare these rows in the [Assayag et al. table](../SOURCES.md#s-ipi-retagged-codas),
+apart on each tag**. Compare these rows in the [Assayag et al. table](../SOURCES.md#s19a-retagged-deployment),
 counting the header as row 1. For each call take the median of the first
 three inter-pulse intervals (IPI1–3), then subtract the earlier median.
 
@@ -134,7 +134,8 @@ None changed by 0.20 ms on either. One disagreement appeared only in the
 longer window. For its fourth click, two peaks less than 0.0006 apart in
 strength traded places. Such a close choice can change which groups pass.
 
-This was one deployment. The matches can include echoes or other sources.
+This was one deployment, also used for the [direct-path check](../theories/failed/vertical-order.md).
+Even a strong waveform match can include echoes or other sources.
 We cannot classify these trains as social calls, recover the true interval
 inside the whale's head or reconstruct how the earlier pulses were marked.
 The example shows how picking one peak can discard a shared alternative.

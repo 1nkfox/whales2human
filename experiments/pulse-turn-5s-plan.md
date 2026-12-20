@@ -21,7 +21,7 @@ this cue or inspected sensor traces. The dates are already known to the project.
 
 ## One opportunity
 
-- Use Assayag et al. [retagged table](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv)
+- Use Assayag et al. [S19A retagged table](../SOURCES.md#s19a-retagged-deployment)
   (SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`)
   and [Jacobs et al. v2](../SOURCES.md#s06-depth-and-posture) at 10 Hz.
   One instrument per [development date](README.md#which-recordings-count),

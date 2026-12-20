@@ -138,7 +138,7 @@ comparison cannot isolate a response to a call.
 All seven [buffered disagreements](../../discoveries/pulse-views.md#how-often-did-that-matter)
 had sensor coverage. Angles below are degrees from [S06](../../SOURCES.md#s06-depth-and-posture),
 from the five seconds before onset and the five seconds after issue. B recorded the larger
-change in each. Rows refer to the later call in [S-IPI](../../SOURCES.md#s-ipi-retagged-codas).
+change in each. Rows refer to the later call in [S19A](../../SOURCES.md#s19a-retagged-deployment).
 Only the three marked yes entered the paired score. Adjacent examples can
 share calls or overlap in time.
 
@@ -154,7 +154,7 @@ share calls or overlap in time.
 
 ## Which observations count
 
-Use [Assayag et al.](../../SOURCES.md#s-ipi-retagged-codas) non-focal
+Use [Assayag et al.](../../SOURCES.md#s19a-retagged-deployment) non-focal
 marks with role above 1 and IDN zero, same instrument and segment, starts
 within 15 s. The prior third click must precede the next onset. Each of
 three pulse intervals must lie in 1–7 ms with range ≤0.30 ms. Screen

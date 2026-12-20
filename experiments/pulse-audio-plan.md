@@ -11,7 +11,7 @@ their pulse lags. This is a measurement test. It cannot rescue the forecast.
 
 Search [S07](../SOURCES.md#s07-wham-clips) version
 `a2e5d6dd02fc60343e1288c33314e14e8b7aa5be` for the two selected openings
-(S-IPI 3554/3555 and 3648/3649). Search stereo 120 kHz clips at least 1 s
+(S19A 3554/3555 and 3648/3649). Search stereo 120 kHz clips at least 1 s
 long, a possible tag format. Use metadata to include all files large
 enough for that PCM format. Look for all five prominent clicks fitting
 the first view's cumulative times, each within 1 ms after alignment on the
