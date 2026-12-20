@@ -14,10 +14,14 @@ import numpy as np
 
 SHA256 = "2b11e1a81e552916a49a3a494ad588dddaa992a8d728b25bd2f1cdc9897b7be5"
 TRAIN, JUL1, JUL5 = "2005-07-18", "2017-07-01", "2017-07-05"
-# UTC attachment times. Hours >23 below continue into the following day.
+# Historical attachment labels. Hours >23 continue into the following day.
 ON = {TRAIN: {"sw05_199a": "13:05:47", "sw05_199b": "14:43:15", "sw05_199c": "16:57:12"},
       JUL1: {"sw17_182a": "17:00:35", "sw17_182b": "17:17:16"},
       JUL5: {"sw17_186a": "17:03:51", "sw17_186b": "23:08:53"}}
+# S148M: recording origin (UTC) minus the attachment label in seconds.
+# A shared shift in 2005 does not change any training intervals.
+CORRECTION = {"sw05_199a": -7200, "sw05_199b": -7200, "sw05_199c": -7200,
+              "sw17_182a": -282, "sw17_182b": 0, "sw17_186a": 0, "sw17_186b": 5}
 OFF = {JUL1: "30:00:52", JUL5: "35:46:32"}
 RUNS = {JUL1: [("22:18:00", "22:58:01"), ("24:54:00", "25:34:01"),
                ("27:28:00", "28:08:19"), ("29:39:00", "30:19:01")],
@@ -62,7 +66,7 @@ class Buzz:
                 math.log1p(age)]
 
 
-def read(path, test):
+def read(path, test, attachment=False):
     if hashlib.sha256(path.read_bytes()).hexdigest() != SHA256:
         raise ValueError("Check Data Sheet 1 release")
     tags = {tag: day for day in ON if day == TRAIN or test for tag in ON[day]}
@@ -73,7 +77,8 @@ def read(path, test):
             if tag not in tags:
                 continue
             day = tags[tag]
-            start = seconds(ON[day][tag]) + float(r["sfromtot"])
+            origin = seconds(ON[day][tag]) + (0 if attachment else CORRECTION[tag])
+            start = origin + float(r["sfromtot"])
             # Round away CSV representation noise at inclusive window boundaries.
             duration = round(float(r["duration"]), 6)
             values = [float(r[k]) if r[k] not in ("NA", "") else math.nan
@@ -316,13 +321,47 @@ def challenge(cases, losses, records, model):
         print("adjacency omit", key, "gain", f"{gain:.10f}")
 
 
+def compare_clocks(old, new, details):
+    """Join by target, including changes to eligibility and the age of the old donor."""
+    for day in (TRAIN, JUL1, JUL5):
+        current = {r.key: r for r in new[day]}
+        for shift in ((0,) if day == TRAIN else (0, -15, 15)):
+            before, after = [{c.b.key: c for c in select(data, day, shift)}
+                             for data in (old, new)]
+            changes, windows = Counter(), Counter()
+            for key in sorted(before.keys() | after.keys()):
+                a, b = before.get(key), after.get(key)
+                if a and b:
+                    assert a.p.key == b.p.key
+                    status = "same" if a.a.key == b.a.key else "changed"
+                else:
+                    status = "lost" if a else "added"
+                changes[status] += 1
+                age = "-"
+                if a:
+                    age = round(current[key].start-current[a.a.key].end-shift, 6)
+                    windows["future" if age < 0 else "early" if age < 30 else
+                            "late" if age > 600 else "inside"] += 1
+                if details:
+                    print("donor", shift, key, status, a.a.key if a else "-",
+                          b.a.key if b else "-", age,
+                          round(b.b.start-b.a.end-shift, 6) if b else "-")
+            print("migration", day, shift, dict(changes), "old on corrected", dict(windows))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("--test", action="store_true")
     parser.add_argument("--details", action="store_true")
+    clock = parser.add_mutually_exclusive_group()
+    clock.add_argument("--attachment", action="store_true", help="superseded reconstruction")
+    clock.add_argument("--compare-clocks", action="store_true", help="audit all donor changes")
     args = parser.parse_args()
-    records = read(args.archive, args.test)
+    if args.compare_clocks:
+        compare_clocks(read(args.archive, True, True), read(args.archive, True), args.details)
+        return
+    records = read(args.archive, args.test, args.attachment)
     training = select(records, TRAIN, details=args.details)
     models = [fit(training, n) for n in (10, 20, 21)]
     breakdown(training, predict(training, models, args.details))
