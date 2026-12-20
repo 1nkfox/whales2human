@@ -29,6 +29,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [#82](https://github.com/DenisSergeevitch/whales2human/pull/82) | [T-82](theories/failed/later-repertoire.md) | Reuse [S01](#s01-dominica-dialogues) from W04 with [S82R](#s82r-recording-identifiers) to identify companions and forecast the next observed date, keys 1–4930. |
 | 2026-12-20 | @vezmenov · [#87](https://github.com/DenisSergeevitch/whales2human/pull/87) | [T02](theories/current/close-lead.md) | Reuse [S09](#s09-whalesonic) from F01 for synchronized peaks, station tracks and local lags. Match [S87M](#s87m-norway-annotations) WAV and human boxes to the original December file. |
 | 2026-12-20 | @vezmenov · [#95](https://github.com/DenisSergeevitch/whales2human/pull/95) | [T-95](theories/failed/shared-foraging.md) | Reuse [S23](#s23-norway-sonar-states) from [#89](https://github.com/DenisSergeevitch/whales2human/pull/89), fit on nine other tags, align three simultaneous tags with [S95T](#s95t-norway-deployment-clocks) and forecast terminal buzz indicators. |
+| 2026-12-20 | @vezmenov · [PR #174](https://github.com/DenisSergeevitch/whales2human/pull/174) | [T-174](theories/failed/gulf-ascent.md) | [S160W](#s160w-norway-2019-paired-tags), [S174G](#s174g-gulf-trio) · Transfer Norwegian ascent forecasts to a 2002 SWSS trio using colored curves and candidate creak symbols. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -186,6 +187,59 @@ attachment times for 199a, b and c in Table 1, the description
 of focal click detection and the visual observation limits. No
 separate open article license assumed. Only derived summaries
 and original timing and forecast code are included.
+
+## S160W Norway 2019 paired tags
+
+**Paul J. Wensveen, Saana Isojunno, Petter H. Kvadsheim, Frans-Peter
+A. Lam, Charlotte Curé, Alexander M. von Benda-Beckmann and Patrick
+J. O. Miller** (2025), [Distance matters to sperm whales. Behavioural
+disturbance in response to both sonar received level and source distance](https://doi.org/10.1016/j.marpolbul.2025.117742),
+*Marine Pollution Bulletin* 214, 117742. Credit the 3S-2019-OPS field
+crews for deploying mixed DTAGs and identifying animals. The study
+team annotated the wearer's click trains and buzz starts by listening
+and inspecting spectrograms. They also processed pressure, pitch and
+exposure records. See [methods and Tables 1–2](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/31812/Wensveen_2025_MPB_Distance-matters-to-sperm-whales_CC.pdf?sequence=1).
+Article [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+No separate license identified for the
+[study repository](https://github.com/PaulWens/sperm-whale-RL-v-Distance/tree/0a36e4c7cccc514bf19796b3ae5f087bda9d4904).
+Link only. No raw tracks, code or tables redistributed.
+
+- [Supplementary_data.Rdata](https://github.com/PaulWens/sperm-whale-RL-v-Distance/blob/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata)
+  SHA-256 `aba021b76f73f759ac98bc435e85faaca4320812a3526502917365b6cbdbd7b8`.
+  Reuse [#160](https://github.com/DenisSergeevitch/whales2human/pull/160)
+  for [T-174](theories/failed/gulf-ascent.md). Use datetime, ind,
+  depth_first, BUZZ_pres and both analysis masks on 241a/b, 244a and
+  245a, 255b/c and 259a/b to train and check ascent predictions.
+
+## S174G Gulf trio
+
+- **Ann E. Jochens and Douglas C. Biggs** (eds., 2003), [Sperm Whale
+  Seismic Study in the Gulf of Mexico, Annual Report, Year 1](https://espis.boem.gov/final%20reports/3041.pdf),
+  OCS Study MMS 2003-069. Credit the SWSS field teams and **Peter
+  Tyack, Mark Johnson and Patrick Miller** at WHOI for the tagged
+  observations and analysis in §5.7. Table 3.2.2, text on pp. 115–116
+  and Figure 5.7.6 on p. 119 (PDF page 128). SHA-256
+  `d63abe59950191c69c88b3d9500b35614ffcc755d3626155e0e7b362204ed8e3`.
+  [T-174](theories/failed/gulf-ascent.md) reads three depth traces
+  and candidate creak symbols on 11 September 2002 from Im12, SHA-256
+  `9502e0911167d043dd2e4a719bbc9123f0108d2c0b50a43028877f582d7ba528`.
+- **Patrick J. O. Miller et al.** (2009), [Using at-sea experiments to
+  study the effects of airguns on the foraging behavior of sperm whales
+  in the Gulf of Mexico](https://doi.org/10.1016/j.dsr.2009.02.008).
+  [Author PDF](https://www.marinebioacoustics.com/files/2009/Miller_et_al_2009.pdf)
+  SHA-256 `3a0621d8abd590db467b40229a243eba8f4c9ee70bb5c5c414ccc4322e15b016`.
+  Table 1, experiment 2, for simultaneous devices and shared exposure
+  interval. Use local time. No track coordinates used.
+- **John Hildebrand et al.** (2012), [Passive acoustic monitoring of
+  cetaceans in the northern Gulf of Mexico during 2010–2011](https://www.cetus.ucsd.edu/docs/reports/HildebrandNRDA-July2012.pdf),
+  Scripps, WhaleAcoustics and St Andrews, July report #20105138.
+  SHA-256 `2ac583b3daf12801f219753bdebdc572f39524a7354894a5c5e0f49c2aa64669`.
+  Figure 8 and p. 11 reuse earlier SWSS records. Check simultaneous
+  assignment of 254a/b/c. Do not equate the report title with recording
+  dates or transfer time boundaries between plots.
+- Publicly readable reports and author copy. Separate figure and data
+  reuse rights unclear. Link only. No PDFs, images or digitized series
+  included.
 
 ## Adding credit
 
