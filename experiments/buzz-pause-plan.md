@@ -96,3 +96,23 @@ This is a diagnostic only. Never transfer that step or use it to
 replace the planned decision. Also report how often the forecast
 changes the predicted class at .5 to distinguish probability changes
 from decisions. The two test groups have yet to be scored.
+
+## After both 2017 scores, before further controls
+
+At bc56d83, C → F was .49743162 → .48676369 on 60 and
+.56897187 → .54753697 on 71. The rotation counts were 9/196
+and 141/240. Thus the original decision is **inconclusive**.
+These dates are used. Short pauses were much more common than in
+training. Of 449 sub-two-second records across the four entire 2017
+tag files, 447 were zero. A constant .50 probability costs .25,
+already lower than either model on both groups.
+
+Use the same cases for three diagnostic checks, without changing
+the rule or verdict. First remove the sign information by raising
+every C by .05 with clipping. Then replace C with .75 if the
+previous B pause was short and .25 otherwise. Apply the same signed
+step to that history forecast. Finally count exact zeros and show
+the gain if zero outcomes are unresolved and set aside. That subset
+uses outcome information and cannot validate the forecast. Compare
+with the 2005 fit first. These checks cannot identify the cause of
+the change in recorded pauses.
