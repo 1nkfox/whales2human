@@ -26,6 +26,7 @@ class Trial:
     along: float
     back: float
     finish: float
+    peak_s: float
     companions: tuple = ()
 
     def turn(self, distance=10, final=True):
@@ -33,7 +34,7 @@ class Trial:
 
     def line(self):
         return (self.who, self.t, self.turn(), *np.round(
-            [self.depth, self.prev, self.last, self.recent, self.along, self.back, self.finish], 3))
+            [self.depth, self.prev, self.last, self.recent, self.along, self.back, self.finish, self.peak_s], 3))
 
 
 def travel(who, t, p, i, fs, excluded):
@@ -51,7 +52,7 @@ def travel(who, t, p, i, fs, excluded):
     else:
         path = sign*(p[i:i+m+1]-p[i])
         return Trial(who, t, p[i], prev, last, p[i]-p[i-q], path[-1],
-                     path.max()-path[-1], path[-1-q]-path[-1])
+                     path.max()-path[-1], path[-1-q]-path[-1], path.argmax()/fs)
 
 
 def dominica(folder, details):
@@ -112,10 +113,8 @@ def norway(early, late, details):
     train = data(early, False)
     print('Development')
     folds = [level.forecast(train[train.pair != k], part) for k, part in train.groupby('pair')]
-    for label, out in [('early', pd.concat(folds, ignore_index=True)), ('late', None)]:
-        if label == 'late':
-            print('Transfer')
-            out = level.forecast(train, data(late, True))
+
+    def report(out):
         for name, part in out.groupby('pair'):
             level.summary(name, part)
         level.summary('all', out)
@@ -125,6 +124,10 @@ def norway(early, late, details):
         level.rotate(out)
         if details:
             print(out.to_csv(index=False, float_format='%.12g'), end='')
+
+    report(pd.concat(folds, ignore_index=True))
+    print('Transfer')
+    report(level.forecast(train, data(late, True)))
 
 
 def latte(path):
@@ -175,7 +178,7 @@ def exposed(t):
     return 736 <= t < 860
 
 
-def gulf_trials(data, plots, offset):
+def gulf_trials(data, plots, offset, verbose=True):
     common = sorted(set.intersection(*(set(panel) for panel in plots.values())))
     assert np.all(np.diff(common) == 60)
     streams = {who: np.array([panel[t][1] for t in common]) for who, panel in plots.items()}
@@ -194,11 +197,12 @@ def gulf_trials(data, plots, offset):
                 r.companions = (now, now-before, max(streams[who][k-3:k-1]),
                                 max(streams[j][k-4] for j in others))
                 rows.append(r)
-    print('common', common[0]//60, common[-1]//60, 3*len(common), dict(excluded), 'kept', len(rows))
+    if verbose:
+        print('common', common[0]//60, common[-1]//60, 3*len(common), dict(excluded), 'kept', len(rows))
     return rows, streams, common[0]//60
 
 
-def match(rows, streams, first, shift=0, details=False):
+def match(rows, streams, first, shift=0, details=False, totals=False):
     # Move the cue minute jointly for the three panels. Hold all histories fixed.
     groups = [[], [], []]
     for r in rows:
@@ -206,7 +210,7 @@ def match(rows, streams, first, shift=0, details=False):
         groups[len(marks)].append(r)
         if details:
             print('gulf', '+'.join(marks) or '-', *r.line())
-    if details:
+    if totals:
         for k, g in enumerate(groups):
             print('sources', k, 'n, turns, net, small, relaxed, 20m', *counts(g))
     edges = []
@@ -238,6 +242,24 @@ def score(label, pairs, **rule):
           len(pairs), win, loss, table[1, 1], table[0, 0], err)
 
 
+def slowing(pairs, details):
+    """Retrospective comparison using the last quarter of the prior minute."""
+    chosen, errors = Counter(), []
+    for a, b in pairs:
+        x, y = abs(a.recent/a.last), abs(b.recent/b.last)
+        rank = int(x < y) - int(y < x)
+        chosen[rank] += 1
+        if a.turn() == b.turn():
+            continue
+        ps = np.array([.6, .5+.1*rank, 1/(1+1.5**(-1-rank))])
+        errors.append((ps-a.turn())**2)
+        if details:
+            print('slowing', a.who, a.t, b.t, a.turn(), round(x, 4), round(y, 4), ps.round(4))
+    print('slower marked, control, tied', chosen[1], chosen[-1], chosen[0],
+          'discordant', len(errors), 'mark, slowing, combined Brier',
+          np.mean(errors, axis=0).round(6) if errors else None)
+
+
 def gulf(folder, details):
     report = folder/'swss.pdf'
     if hashlib.sha256(report.read_bytes()).hexdigest() != (
@@ -247,7 +269,7 @@ def gulf(folder, details):
     data = latte(folder/'latte.pdf')
     align(data, plots)
     rows, streams, first = gulf_trials(data, plots, 37732)
-    pairs = match(rows, streams, first, details=details)
+    pairs = match(rows, streams, first, details=details, totals=True)
     score('primary', pairs)
     for who in plots:
         score(who, [(a, b) for a, b in pairs if a.who == who])
@@ -255,8 +277,14 @@ def gulf(folder, details):
     score('relaxed', pairs, final=False)
     score('20m', pairs, distance=20)
     score('outside exposure', [(a, b) for a, b in pairs if not exposed(a.t)])
-    for delta in (-30, 30):
-        score(delta, match(*gulf_trials(data, plots, 37732+delta)))
+    slowing(pairs, details)
+    disjoint = [(a, b) for a, b in pairs if abs(a.t-b.t) >= 5]
+    score('separated', disjoint)
+    slowing(disjoint, False)
+    for delta in range(-30, 31, 3):
+        sample = match(*gulf_trials(data, plots, 37732+delta, abs(delta) == 30))
+        score('clock '+str(delta), sample)
+        slowing(sample, False)
     score('strict symbols', match(*gulf_trials(data, trio_choice.gulf(report, 36), 37732)))
 
     def gap(sample):
