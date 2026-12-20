@@ -103,7 +103,17 @@ python3 -I experiments/listener_identity.py "$D/S01/sperm-whale-dialogues.csv" "
 
 The script checks both SHA-256 values and runs in about 6 s with the standard library. Expect **595 eligible turns** on 11 development tag-dates from 9 whales, Fork's gains **−0.019, −0.017 and −0.062 s**, **T = −0.0326 s**, **p = 81/129 = 0.6279** and `PRIMARY VERDICT: IDENTITY ADDS NOTHING (fail)`. The secondary label shuffle, with seed 26, gives p = 9647/10000. Add `--details` to list every turn and exclusion by CSV line number. Add `--followup` for the exploratory checks written after the verdict. The planned output is byte-identical with or without that flag.
 
-The wearer names come from the join described on the theory page. Cross-tag credits use a clock offset estimated from the data. No step is manual.
+With `--details`, the same-cue secondary also prints the median delay to Pinchy's (+2.411 s, n 24) and Fork's (+2.554 s, n 5) next codas. That summary line was added after the verdict and appears only with `--details`.
+
+The independent check is a second implementation that a checking agent wrote from the frozen plan before reading the scorer:
+
+```sh
+python3 -I experiments/listener_identity_check.py "$D/S01/sperm-whale-dialogues.csv" "$D/S01/DominicaCodas.csv" --oracle
+```
+
+It prints both SHA-256 values and runs in about 20 s. Expect `DEV totals: ... 'other->wearer': 612, 'reply_disputed': 12, 'horizon': 5 ... eligible 595`, `T = -0.0326 threshold 0.0840`, `pseudo-whale sets 129, >=T 81, p=0.6279`, `S = -0.1623, positive 2/10` and a label shuffle of `p=0.9675`. That differs from the scorer's 0.9647 only because the two draw random numbers differently. `--oracle` adds the power check written after the verdict. Expect oracle gains `[0.017, 0.016, 0.026] T 0.0195`, `38 / 129`, and with the prior alone `oracle T 0.1501 rank>= 29/129`.
+
+The wearer names come from the closest-row join described on the theory page. Cross-tag credits use a clock offset estimated from the data. No step is manual.
 
 ## Contributions
 

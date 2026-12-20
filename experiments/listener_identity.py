@@ -430,6 +430,7 @@ def main():
             for x, y in zip(seq, seq[1:]):
                 nxt[id(x)] = y
     outcome = Counter()
+    wearer_next = {"Pinchy": [], "Fork": []}
     for ca in by_tag["sw090a"]:
         for t, cb in linked.get(id(ca), []):
             if t != "sw090b" or ca["role"] < 2 or cb["role"] < 2:
@@ -444,12 +445,22 @@ def main():
             ka = "Pinchy" if na and na["role"] == 1 else "other/none"
             kb = "Fork" if nb and nb["role"] == 1 else "other/none"
             outcome[(ka, kb)] += 1
+            if ka == "Pinchy":
+                wearer_next["Pinchy"].append(la)
+            if kb == "Fork":
+                wearer_next["Fork"].append(lb)
             if args.details:
                 fa = f"{la:+.3f}" if la is not None else "-"
                 fb = f"{lb:+.3f}" if lb is not None else "-"
                 print(f"   a line {ca['line']} -> {da} ({fa} s) | b line {cb['line']} -> {db} ({fb} s)")
     print(f"   linked third-party codas: {sum(outcome.values())}; next coda by wearer on each tag: "
           + ", ".join(f"{a} on a / {b} on b: {n}" for (a, b), n in sorted(outcome.items())))
+    if args.details:
+        # Added after the verdict to report the delays the plan asked for; printed only with --details,
+        # so the planned output stays byte-identical.
+        for who, ds in wearer_next.items():
+            print(f"   delay to {who}'s next coda: n {len(ds)}, median {median(ds):+.3f} s, "
+                  f"range {min(ds):+.3f} to {max(ds):+.3f} s")
 
     # ---------------- Secondary 4: ROLE labels ----------------
     print("\n== SECONDARY 4: ROLE track P(non-adult) labels: not available "

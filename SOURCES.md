@@ -16,6 +16,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @DenisSergeevitch · launch | [F01](theories/failed/rapid-invitation.md) | [S08](#s08-hawaiian-array), [S09](#s09-whalesonic), [S10](#s10-crow-study) · Field audio and methodological inspiration |
 | 2026-12-20 | @DenisSergeevitch · launch | [Current theories](theories/current/) and [README](README.md) | S01–S10 as linked above, [S11](#s11-cover) for artwork |
 | 2026-12-20 | @DenisSergeevitch · direct maintainer update | [Agent instructions and cover](LOG.md#contributions) | [S11](#s11-cover) · Restored the illustration for high-density displays. [S12](#s12-autoresearch) · Adapted the research loop for agents. No new whale data. |
+| 2026-12-20 | [@vsem-azamat](https://github.com/vsem-azamat) · [#26](https://github.com/DenisSergeevitch/whales2human/pull/26) | [T-26](theories/failed/listener-tempo.md) | [S01](#s01-dominica-dialogues) reused at the same revision and SHA-256 · `sperm-whale-dialogues.csv`: `REC`, `nClicks`, `Duration`, `ICI1`–`ICI28`, `Whale` and `TsTo` for reply delays on the seven development dates; the six F04-spent dates only in a labelled secondary. `DominicaCodas.csv`: a **new use** of its 2014–2016 rows (`Date`, `nClicks`, `ICI1`–`ICI9`, `IDN`), joined to the dialogue rows only to name each tag's wearer. Derived reply delays and per-tag-date medians are printed by the script, not stored; no rows are republished. [S15](#s15-gero-thesis) reused · unit, sex, age class and mother of the named wearers (facts only). The Project CETI coda-vowel-phonology focal metadata were viewed only to cross-check whale names and are not used. No new download. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -78,6 +79,14 @@ The maintainer supplied the original 2688 × 1376 illustration. We used OpenAI i
 ## S12 Autoresearch
 
 Udit Goenka, [Autoresearch v2.2.2](https://github.com/uditgoenka/autoresearch/tree/050e30dc4ba0974b03f2873111b9901ec3211390/.agents/skills/autoresearch) (2026), [MIT license and copyright notice](.agents/skills/autoresearch/LICENSE). The [bundled skill](.agents/skills/autoresearch/SKILL.md) adapts the [Classic loop](https://github.com/uditgoenka/autoresearch/blob/050e30dc4ba0974b03f2873111b9901ec3211390/.agents/skills/autoresearch/autoresearch.md) for whale communication research. It derives the study design from the repository, records failed predictions, checks independent encounters and prepares a single contribution. Only the research workflow is included. This is a method credit.
+
+## S15 Gero thesis
+
+**Shane Gero**. *On the dynamics of social relationships and vocal communication between individuals and social units of sperm whales*. PhD thesis, Department of Biology, Dalhousie University, Halifax (December 2012). [DalSpace handle 10222/15852](https://dal.scholaris.ca/handle/10222/15852). Field data from the [Dominica Sperm Whale Project](https://www.thespermwhaleproject.org/).
+
+T-26 uses facts from the thesis's unit accounts to describe the tag wearers it names: Fork (5151) is an adult female of unit U, and Tweak (6070) is a male born in late 2007, the son of Pinchy (5560) of unit F. These facts only describe the listeners and enter no score. The thesis is copyright Shane Gero and distributed under the DalSpace non-exclusive distribution licence, with no open licence. We cite facts and do not reproduce its tables, figures or text.
+
+[#27](https://github.com/DenisSergeevitch/whales2human/pull/27) claimed S15 for this thesis first and uses it for T-27. If both PRs merge, keep one credit paragraph and both use paragraphs. S13–S14 are reserved for [#28](https://github.com/DenisSergeevitch/whales2human/pull/28) and S16–S17 for #27.
 
 ## Adding credit
 
