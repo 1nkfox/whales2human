@@ -11,6 +11,7 @@
 | T01 | [Dive intentions](theories/current/dive-intention.md) | A new encounter with two identifiable whales and movement recorded before the cue | Unclaimed · [check PRs](https://github.com/DenisSergeevitch/whales2human/pulls?q=is%3Apr+is%3Aopen+T01) |
 | T02 | [A shared change of rhythm](theories/current/shared-rhythm.md) | An independently assigned pair where the earlier rhythm predicts the change before either new call | Unclaimed · [check PRs](https://github.com/DenisSergeevitch/whales2human/pulls?q=is%3Apr+is%3Aopen+T02) |
 | T03 | [Where a call ends](theories/current/endings.md) | An independently annotated recording that separates a real ending from an annotation boundary | Unclaimed · [check PRs](https://github.com/DenisSergeevitch/whales2human/pulls?q=is%3Apr+is%3Aopen+T03) |
+| T-58 | [Spectrum and the next voice](theories/current/spectral-entry.md) | New paired tags with independent pre-response spectral labels and movement | @vezmenov · [#58](https://github.com/DenisSergeevitch/whales2human/pull/58) |
 
 Before a PR merges, the draft PR is the live ownership record. Put the track ID at the start of its title. Two contributors may deliberately test the same claim independently. Link the related work and say how the samples differ.
 
@@ -38,3 +39,4 @@ Add one dated row per PR. Use the actual PR link and owner. Preserve earlier row
 | Date | ID | Owner | PR | Prediction or change | Evidence and comparison | Decision and next step | Sources |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-20 | [Agent workflow](.agents/skills/autoresearch/SKILL.md) | @DenisSergeevitch | Direct maintainer update | Bundle autoresearch and replace the soft cover | The starter delegates scientific decisions and one PR to the contributor's agent. The lossless cover has two image pixels per display pixel. | No finding changed. The three research tracks remain open. | [S11](SOURCES.md#s11-cover), [S12](SOURCES.md#s12-autoresearch) |
+| 2026-12-20 | [T-58](theories/current/spectral-entry.md) | @vezmenov | [#58](https://github.com/DenisSergeevitch/whales2human/pull/58) | Does a spectral category help forecast who starts next? | Brier .172022 vs .171602 in development. No manual labels on 103a. Automatic labels saved .001589 on seven transfer cases. | Inconclusive. Seek independent paired assignments and new labeled days. | [S06](SOURCES.md#s06-depth-and-posture), [S19A](SOURCES.md#s19a-retagged-deployment), [S58B](SOURCES.md#s58b-spectral-labels) |

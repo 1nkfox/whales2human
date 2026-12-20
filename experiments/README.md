@@ -93,6 +93,35 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Spectral entry test
+
+[Plan](spectral-entry-plan.md) · [analysis](spectral_entry.py) · [results](../theories/current/spectral-entry.md).
+Set `D` outside the checkout. Put eight [S06 v2](../SOURCES.md#s06-depth-and-posture)
+sensor files under `$D/S06`. Use `sw14_106aprh10.mat` and corresponding
+files for 14_114b, 14_119b, 15_061b, 15_078a, 15_085a, 15_090a and
+16_103a. Download the [S19A](../SOURCES.md#s19a-retagged-deployment)
+and [S58B](../SOURCES.md#s58b-spectral-labels) tables as follows.
+All inputs are SHA-256 checked. Tested on Python 3.14.8.
+
+```sh
+f=dswp-2014-2016-retagged-maor-2025.csv
+curl -fLsS "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f" -o "$D/$f"
+for f in codamd.csv codasp.csv; do
+  curl -fLsS "https://raw.githubusercontent.com/Project-CETI/coda-vowel-phonology/be751b8761c87813754dba10ad7068a9e71367c0/$f" -o "$D/$f"
+done
+python3 -m venv "$D/spectrum-env"
+P="$D/spectrum-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+"$P" -I experiments/spectral_entry.py "$D" --details
+```
+
+Expect 464 manual forecasts, development savings −.000420, transfer
+unavailable. Automatic selection gives 407 plus seven, savings −.000939
+and +.001589. Each trial line reports tag, recording, S19A rows
+(count the header), manual and automatic categories, type, seconds
+from anchor end to next start, observed switch, baseline and updated
+probabilities and Brier saving.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
