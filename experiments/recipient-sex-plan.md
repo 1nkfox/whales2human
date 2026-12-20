@@ -133,3 +133,25 @@ Require ≥3 such references per tag, ≥0.20 ms between medians and both
 views within 0.10 ms of one reference alone to support that assignment.
 This retrospective check uses the same recordings and may share evidence
 with the labels. It never sets a prediction.
+
+## After development, before the April stress test
+
+The [first scorer](https://github.com/Waland2/whales2human/commit/f0fe81bc7f235f74aecced04616e9b215a15ccc2)
+gave 62 forecasts. Errors were .351094 m (H), .317583 (female rule),
+.368701 (everyone) and .302958 (flat female). The female rule saved
+.033511 m, below .05. The only male case, 1350/1501, has both D and L
+at the surface floor. D also hits zero for 2210/2498 but L stays positive.
+Five other potential male forecasts have competing marks on the caller
+tag. Keep the exclusions and original verdict criteria unchanged.
+
+Two descriptive challenges, selected after seeing these scores.
+
+1. Does a physical limit explain the apparent sex advantage? Give
+   everyone the tempo update except where L reaches zero. Also try
+   abstaining from the update where D reaches zero. Either keeps H in
+   those cases. Count predictions identical to the sex rule. Compare
+   with equal weights per case to show the leverage of the lone male.
+2. Perhaps blending a noisy history estimate with any current trend
+   helps. Substitute L for D at the same weights for females. Compare
+   with a flat quarter toward L for females too. Recheck the controls
+   on April 1 without changing any settings. That day adds no male.
