@@ -52,4 +52,10 @@ The grid had 6/428 departures and gave three different baseline probabilities. A
 
 The [Assayag et al. table](../../SOURCES.md#s14-retagged-dialogues) adds 12 April 2016, absent from S01. We [fixed the transfer](https://github.com/astandrik/whales2human/commit/9539b252bbefd47d21cce11894740d3dd3f21d02) before reading its sensor data. Of 134 annotations, 47 were focal, 38 too short, one conflicted and 47 failed the shallow condition. In the remaining slow opening, **S14 row 3119**, the wearer was already pitched at −22.1° before the first click. Its peak depth over the next minute was 2.05 m. There were **zero primary forecasts** on this date.
 
+## Follow-up during review
+
+On alternate tag 133a, [#94](https://github.com/DenisSergeevitch/whales2human/pull/94) flagged conflicting clocks. We checked all 52 starts. Each S01 start is 7,446.3355 s later than its [S14](../../SOURCES.md#s14-retagged-dialogues) counterpart. Subtracting only that offset leaves three alternate forecasts instead of five and the same date-mean Brier errors (.002066 and .003898). Omitting 133a leaves two forecasts (.002066 and .004814). No clock was selected by score. The primary sample uses 133b.
+
+[Which minute should we check for calls?](dive-windows.md) starts from pressure and includes the [comparison with #94](dive-windows.md#hold-the-recordings-fixed). It explains why row 931 can precede a 10 m exit and still miss the forecast, and provides [134 candidate intervals](../../experiments/recipient/windows.csv) for reannotation.
+
 Keep [T01](dive-intention.md) open. Seek synchronized paired tags with both tempos *before* a turn and actual departures on several dates. Measure sender motion too. Shared activity could explain an association even with a reliable forecast.
