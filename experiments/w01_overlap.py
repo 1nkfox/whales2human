@@ -25,6 +25,7 @@ class Call:
     start: D
     n: int
     gaps: tuple
+    track: tuple
 
     @property
     def day(self):
@@ -32,6 +33,14 @@ class Call:
 
     def valid(self, k):
         return len(self.gaps) >= k and all(x is not None and x > 0 for x in self.gaps[:k])
+
+    def clicks(self):
+        times = [self.start]
+        for interval in self.gaps:
+            if interval is None or interval <= 0:
+                break
+            times.append(times[-1]+interval)
+        return times
 
 
 def read(path, source):
@@ -44,7 +53,7 @@ def read(path, source):
             if tag in TAGS:
                 n = int(row["nClicks"])
                 gaps = tuple(D(v) if (v := row.get(f"ICI{k}")) else None for k in range(1, n))
-                data[i] = Call(tag, D(row["TsTo"]), n, gaps)
+                data[i] = Call(tag, D(row["TsTo"]), n, gaps, (row["REC"], row["Whale"]))
     return data
 
 
@@ -112,7 +121,7 @@ class Test:
         return Fraction(sum(v <= 2 for v in self.remaining), len(self.remaining)) if self.controls else 0
 
 
-def score(data, source):
+def score(data, source, keep_views=False):
     """Reconstruct the respective published extraction and W01 scoring conventions."""
     stage, tests = {}, {}
     previous, pool = defaultdict(list), defaultdict(list)
@@ -129,8 +138,8 @@ def score(data, source):
             times = (float(a.start)+t for t in accumulate(g, initial=0))
             g = tuple(y-x for x, y in pairwise(times))
         seen = previous[a.day, a.n]
-        if any(tag != a.tag and all(abs(x-y) < .002 for x, y in zip(g, old))
-               for tag, old in seen):
+        if not keep_views and any(tag != a.tag and all(abs(x-y) < .002 for x, y in zip(g, old))
+                                  for tag, old in seen):
             stage[i] = "duplicate"
             continue
         seen.append((a.tag, g))
@@ -230,6 +239,78 @@ def joins(left, right, pairs):
             print("join", label, i, j, a, b, "seconds", y.start-end, "intervening", between)
 
 
+def compare_at(seq, start, wanted, shift=0):
+    return (0 <= start and start+len(wanted) <= len(seq) and
+            all(abs(seq[start+i]+shift-t) <= MS for i, t in enumerate(wanted)))
+
+
+def boundaries(left, right, tests, details):
+    # Index the first click after a possible division of each S19A row.
+    by_tag, groups = defaultdict(list), defaultdict(list)
+    prefixes = {j: c.clicks() for j, c in right.items()}
+    for j, times in prefixes.items():
+        for pos in range(2, len(times)-1):
+            by_tag[right[j].tag].append((times[pos], j, pos))
+    for index in by_tag.values():
+        index.sort()
+    for i, c in left.items():
+        groups[c.track].append((c.start, i))
+    stats = defaultdict(Counter)
+    for group in groups.values():
+        for (_, i), (_, k) in pairwise(sorted(group)):
+            a, b = left[i], left[k]
+            x, y = a.clicks(), b.clicks()
+            if len(x) != a.n or len(y) != b.n:
+                raise ValueError(f"Check S01 {i} and {k}")
+            gap = y[0]-x[-1]
+            band = sum(gap >= edge for edge in (0, D(".6"), D("1.2")))
+            hit = i in tests and tests[i].hit == 1
+            row = stats[band, hit]
+            row["all"] += 1
+            if min(a.n, b.n) < 2:
+                row["short"] += 1
+                if details:
+                    print("edge", i, k, band, int(hit), "short")
+                continue
+            index = by_tag[a.tag]
+            for shift, field in ((-30, "minus"), (30, "plus"), (0, "observed")):
+                t = y[0]-shift
+                start = bisect_left(index, (t-MS,))
+                end = bisect_right(index, (t+MS, float("inf")))
+                fits = [(j, pos) for _, j, pos in index[start:end]
+                        if compare_at(prefixes[j], pos-2, x[-2:]+y[:2], shift)]
+                if shift:
+                    row[field] += bool(fits)
+            row[("absent", "unique", "multiple")[min(2, len(fits))]] += 1
+            if details:
+                print("edge", i, k, band, int(hit), len(fits))
+            for j, pos in fits:
+                seq = prefixes[j]
+                offset = pos-a.n
+                full = compare_at(seq, offset, x+y)
+                row["full"] += int(full and len(fits) == 1)
+                # Count only a verified prefix, including the complete first call.
+                after = "-"
+                if hit and compare_at(seq, offset, x):
+                    after = len(seq)-offset-tests[i].k-1
+                if details or hit:
+                    error = (max(abs(seq[offset+l]-t) for l, t in enumerate(x+y)) if full else "-")
+                    print("cross", i, k, j, "counts", a.n, b.n, right[j].n, len(seq),
+                          "split", pos, "gap", gap, seq[pos]-seq[pos-1],
+                          "full", int(full), "after-trigger", after, "max-delta", error)
+    fields = "all short absent unique multiple full minus plus".split()
+    print("boundary columns", *fields)
+    for (band, hit), row in sorted(stats.items()):
+        print("boundary", band, "hit" if hit else "other", *(row[k] for k in fields))
+    stretch = sum((left[i].clicks() for i in (400, 401, 402)), [])
+    for j, c in right.items():
+        if c.tag == left[400].tag and abs(c.start-stretch[0]) <= MS:
+            seq = prefixes[j]
+            n = min(len(seq), len(stretch))
+            print("stretch 400-402", j, "S01/S19A/available", len(stretch), c.n, len(seq),
+                  "common prefix agrees", compare_at(seq, 0, stretch[:n]))
+
+
 def main(args):
     a, b = read(args.dialogues, 0), read(args.retagged, 1)
     pairs = link(a, b)
@@ -259,6 +340,10 @@ def main(args):
         print("decoy", shift, [(i, j) for i, j in decoy.items()
                               if (i in x and x[i].controls) or (j in y and y[j].controls)])
     joins(a, b, pairs)
+    all_tests, _ = score(a, 0, keep_views=True)
+    print("S01 all views before duplicate screen: issued/hits", len(all_tests),
+          sum(t.hit for t in all_tests.values()))
+    boundaries(a, b, all_tests, args.details)
 
 
 if __name__ == "__main__":
