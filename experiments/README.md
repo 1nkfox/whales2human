@@ -2723,7 +2723,7 @@ again. It recovered all 77 primary rows and their four errors.
 A numerical search on each linear interval of each guard set checked
 the exact ceilings. All 24 April assignments were recounted.
 
-## T-PRNUM Quiet-wearer recruitment
+## T-417 Quiet-wearer recruitment
 
 [Plan](quiet-recruit-plan.md) · [Post-hoc amendment](quiet-recruit-posthoc.md) · [Results](../theories/current/quiet-recruit.md)
 
