@@ -93,3 +93,16 @@ interval under 15 ms, including near-zero gaps in S01 rows 556 and 1671.
 These could be duplicate marks or unresolved paths within a single row.
 Keep the plan unchanged and also report the fixed forecast on retained
 openings with all four gaps ≥15 ms, borrowing W01's lower bound. No replacements.
+
+## After scoring · challenge the two positive subsets
+
+The [first replay](https://github.com/DenisSamilton/whales2human/commit/a510861061b1e7542e90ba81921819a16ce1ea2d)
+gave −0.029170 on 64 fast openings. The same rule gained +0.021266 on
+48 isolated fast openings and +0.005529 on 42 without a prior rise over 25%.
+Keep the negative primary verdict. On the **same data**, check each positive
+subset for dependence on one date. Show its fast counts and gains by date,
+omit each date in turn from training and evaluation, and repeat the planned
+block rotations within each subset. Keep all available training rows on the
+other dates and apply each restriction only at evaluation. A sign reversal
+on deletion or a rotation tail above 0.05 would weaken the subset result.
+This exploratory diagnostic cannot confirm a new rule.
