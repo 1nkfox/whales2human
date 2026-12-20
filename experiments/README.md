@@ -867,9 +867,12 @@ done
 python3 -I experiments/vowel_match.py "$D" --details
 python3 -I experiments/vowel_match.py "$D" --auto
 python3 -I experiments/vowel_match.py "$D" --gap 1
+python3 -I experiments/vowel_match.py "$D" --details --min-clicks 4   # earlier version
 ```
 
 Expect four clock offsets (−0.161, +3599.162, −3599.715 and +9.798 s)
+from 75, 9, 176 and 60 matched codas (the sw119a/b count was 73 in the earlier
+four-click version, `--min-clicks 4`, which otherwise prints identical output),
 and **584 candidates = 27 retained + 557 excluded**, with the support
 floor not met. Per date: 2 units on sw090 and 25 on sw091. The next
 vowel repeats B's own previous vowel in 27/27 units, takes A's vowel

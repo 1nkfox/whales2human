@@ -4,7 +4,7 @@ Does caller A's coda vowel (Begus et al. a/i label, A's own tag) predict
 recipient B's next coda vowel (B's own tag) beyond B's previous vowel?
 See vowel-match-plan.md. Standard library only.
 
-    python3 -I experiments/vowel_match.py "$D" [--auto] [--gap 1] [--details]
+    python3 -I experiments/vowel_match.py "$D" [--auto] [--gap 1] [--min-clicks 4] [--details]
 """
 import argparse
 import csv
@@ -26,6 +26,7 @@ PAIRS = [("sw106a", "sw106b"), ("sw119a", "sw119b"), ("sw078a", "sw078b"),
          ("sw078a", "sw078c"), ("sw078b", "sw078c"), ("sw090a", "sw090b"),
          ("sw091a", "sw091b"), ("sw100a", "sw100b")]
 TOL = 0.002          # gap agreement for the same physical coda on two tags
+MIN_CLICKS = 3       # plan: equal nClicks >= 3 for clock matches and disputed credits
 HORIZON = 10.0       # a.end -> b.start
 HISTORY = 60.0       # p.end -> a.start
 DECOY = (120.0, 600.0)
@@ -65,7 +66,7 @@ def load(root, auto):
             if auto and v != "join":
                 v = machine.get(code, "")
             calls[r["Tag"]].append(dict(
-                row=row, tag=r["Tag"], code=code, focal=r["Focal"] == "1.0",
+                row=row, tag=r["Tag"], code=code, focal=r["Focal"] == "1.0", n=n,
                 start=start, end=start + sum(gaps), gaps=gaps,
                 vowel=v if v in ("a", "i") else None, type=typ, disputed=False,
                 joinfail=v == "join"))
@@ -75,7 +76,9 @@ def load(root, auto):
 
 
 def same(a, b):
-    return (len(a["gaps"]) >= 3 and len(a["gaps"]) == len(b["gaps"])
+    # Plan rule: equal nClicks >= 3. The earlier version required three gaps
+    # (four clicks); reproduce it with --min-clicks 4.
+    return (a["n"] >= MIN_CLICKS and a["n"] == b["n"] and len(a["gaps"]) == len(b["gaps"])
             and max(abs(x - y) for x, y in zip(a["gaps"], b["gaps"])) <= TOL)
 
 
@@ -314,11 +317,15 @@ def main():
     ap.add_argument("root")
     ap.add_argument("--auto", action="store_true", help="automatic labels (sensitivity)")
     ap.add_argument("--gap", type=float, default=0.0, help="minimum a.end -> b.start (s)")
+    ap.add_argument("--min-clicks", type=int, default=3,
+                    help="clicks needed for a clock match or disputed credit (plan: 3; earlier version: 4)")
     ap.add_argument("--details", action="store_true")
     a = ap.parse_args()
+    global MIN_CLICKS
+    MIN_CLICKS = a.min_clicks
     calls = load(a.root, a.auto)
     rows, excluded, cand, clocks = units(calls, a.gap)
-    print("labels:", "automatic" if a.auto else "manual", "| min gap", a.gap)
+    print("labels:", "automatic" if a.auto else "manual", "| min gap", a.gap, "| min clicks", a.min_clicks)
     for x, y, off, n in clocks:
         print(f"clock {x}/{y}: offset {'none' if off is None else f'{off:+.3f} s'} from {n} matches")
     seen = set()

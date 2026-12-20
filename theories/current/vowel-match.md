@@ -36,9 +36,17 @@ coda after b) and a decoy control (A's codas 2–10 min away).
 count ≥ 3, every gap within 2 ms) fix the offset. Two offsets are about
 one hour, an apparent time-zone difference.
 
+An earlier version of the scorer required three gaps (four clicks) for a match,
+stricter than the plan's "equal `nClicks` ≥ 3". Under the planned rule two
+three-click codas on sw119a/b (S19A rows 3507/3602 and 3510/3605) also match,
+giving 75 rather than 73 matches and a median of −0.1607 s rather than
+−0.1608 s (both −0.161 s at printed precision). No other pair, offset, disputed
+credit, exclusion count or unit changes; the 27 units are identical. The
+four-click version is kept as a sensitivity (`--min-clicks 4`).
+
 | Same-date pair | Offset (Y − X) | Matched codas | Used |
 | --- | ---: | ---: | --- |
-| 2014-04-29 sw119a/b | −0.161 s | 73 | Clock yes. sw119a has no vowel label |
+| 2014-04-29 sw119a/b | −0.161 s | 75 (earlier version 73) | Clock yes. sw119a has no vowel label |
 | 2015-03-19 sw078a/c | +3599.162 s | 9 | Yes, no coda within 10 s |
 | 2015-03-31 sw090a/b | −3599.715 s | 176 | Yes |
 | 2015-04-01 sw091a/b | +9.798 s | 60 | Yes |
@@ -151,6 +159,12 @@ The coda-type rival cannot be separated.
 - After maintainer review, a post hoc check was added: units in which A began
   another coda after a ended and before b began. It is reported beside the
   frozen result and does not replace it. No frozen number changed.
+- After maintainer review, the clock and disputed-credit match was corrected to
+  the plan's "equal `nClicks` ≥ 3". The earlier scorer required four clicks.
+  Only the sw119a/b match count changed (73 → 75); the offsets at printed
+  precision, disputed credits, 584 = 27 + 557, every unit and the verdict are
+  unchanged under the manual, `--auto` and `--gap 1` runs. The earlier rule is
+  reproducible with `--min-clicks 4`.
 
 ## Next decisive test
 
