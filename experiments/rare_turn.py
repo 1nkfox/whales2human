@@ -37,7 +37,7 @@ BINS = 40
 # used for training, as the frozen plan says ("the whole S01 dialogue file on the
 # training dates only"). "as-scored": only dates that have a retained training
 # case, as first published (left out 2014-04-24, 2015-03-02 and 2015-03-26).
-CONFIG = {"rarity": "plan", "collision": "click"}
+CONFIG = {"rarity": "plan", "collision": "click", "s19a_dates": False}
 # Collision reading of plan step 5 ("another annotated mark ... falls within 2 ms
 # of one of the cue's clicks. Only marks at or before t0 count"). "click"
 # (primary): a mark is one annotated click; any click of another row at or
@@ -114,6 +114,17 @@ def load_codas(root):
         if len(found) != 1:
             raise ValueError(f"Tag {tag} has several dates: {found}")
         dates[tag] = found.pop()
+    if CONFIG["s19a_dates"]:
+        # Post hoc sensitivity: a tag with no joined DominicaCodas date takes the
+        # unanimous numeric S19A `Date` of its rows (133a: 2016-05-12).
+        s19 = defaultdict(set)
+        with checked(root / "S19A/dswp-2014-2016-retagged-maor-2025.csv").open(newline="") as f:
+            for r in csv.DictReader(f):
+                if r["Date"].replace("-", "").isdigit():
+                    s19[r["REC"][2:6]].add(iso(r["Date"]))
+        for tag in {r["tag"] for r in rows} - set(dates):
+            if len(s19.get(tag, ())) == 1:
+                dates[tag] = next(iter(s19[tag]))
     for r in rows:
         r["date"] = dates.get(r["tag"])
     return rows
@@ -459,6 +470,8 @@ def main():
     ap.add_argument("--collision", choices=("click", "mark"), default="click",
                     help="plan step 5: clicks at or before t0 veto (primary) or only whole "
                          "rows that end by t0 veto (sensitivity)")
+    ap.add_argument("--s19a-dates", action="store_true",
+                    help="post hoc: date a tag with no joined DominicaCodas date by its S19A Date")
     ap.add_argument("--by-end", action="store_true",
                     help="frozen-plan duplicate rule (flagged row ends in history)")
     a = ap.parse_args()
@@ -469,7 +482,9 @@ def main():
         ap.error("root is required unless --selftest is given")
     CONFIG["rarity"] = a.rarity
     CONFIG["collision"] = a.collision
-    print(f"Configuration: rarity={a.rarity} collision={a.collision}")
+    CONFIG["s19a_dates"] = a.s19a_dates
+    print(f"Configuration: rarity={a.rarity} collision={a.collision}"
+          + (" s19a-dates (post hoc)" if a.s19a_dates else ""))
     rows = load_codas(a.root)
     flagged = flag_duplicates(rows)
     tag_dates = {}

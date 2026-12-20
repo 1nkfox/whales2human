@@ -8,7 +8,7 @@ summed in an explicit loop. Ridge is solved as an augmented least-squares proble
 of the normal equations. Every CSV and MAT input is checked against the same
 SHA-256 manifests as the scorer before it is parsed; a mismatch or an unlisted
 file stops the run. Prints counts and the primary scores to compare.
-Usage: python -I experiments/rare_turn_check.py "$D" [--rarity=as-scored] [--collision=mark]
+Usage: python -I experiments/rare_turn_check.py "$D" [--rarity=as-scored] [--collision=mark] [--s19a-dates]
        python -I experiments/rare_turn_check.py --selftest
 """
 import csv
@@ -82,8 +82,13 @@ def read(root):
         if r[0] != "codaNUM2018":
             d, m, y = r[1].replace("/", "-").split("-")
             nums[r[0]] = f"{y}-{m}-{d}"
-    s19 = csv.DictReader(open(verified(root / "S19A/dswp-2014-2016-retagged-maor-2025.csv")))
+    s19 = list(csv.DictReader(open(verified(root / "S19A/dswp-2014-2016-retagged-maor-2025.csv"))))
     link = {(r["REC"], f"{float(r['TsTo']):.3f}"): r["codaNUM2018"] for r in s19}
+    s19_dates = defaultdict(set)
+    for r in s19:
+        parts = r["Date"].split("-")
+        if len(parts) == 3 and all(p.isdigit() for p in parts):
+            s19_dates[r["REC"][2:6]].add(f"{parts[2]}-{parts[1]}-{parts[0]}")
     out, seen = [], defaultdict(set)
     for k, r in enumerate(csv.DictReader(open(verified(root / "S01/sperm-whale-dialogues.csv")))):
         n = int(r["nClicks"])
@@ -97,6 +102,8 @@ def read(root):
             seen[r["REC"][2:6]].add(nums[link[key]])
     for c in out:
         d = seen.get(c["tag"], set())
+        if not d and MODE["s19a_dates"]:
+            d = s19_dates.get(c["tag"], set())
         c["date"] = next(iter(d)) if len(d) == 1 else None
     return out
 
@@ -219,7 +226,7 @@ def fit(X, y, lam=0.01):
     return (lambda Xn: ym + ((np.asarray(Xn, float) - mu) / sd - zm) @ beta), beta
 
 
-MODE = {"rarity": "plan", "collision": "click"}
+MODE = {"rarity": "plan", "collision": "click", "s19a_dates": False}
 
 
 def run(rows, train, test, held=()):
@@ -335,6 +342,8 @@ def main():
     if "--selftest" in sys.argv:
         selftest()
         return
+    if "--s19a-dates" in sys.argv:
+        MODE["s19a_dates"] = True
     if "--collision=mark" in sys.argv:
         MODE["collision"] = "mark"
     if "--rarity=as-scored" in sys.argv:
