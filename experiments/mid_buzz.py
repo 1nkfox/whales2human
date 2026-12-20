@@ -36,8 +36,12 @@ class Trial(NamedTuple):
     past: float
     target: float
 
+    @property
+    def baseline(self):
+        return self.past*(.75 if self.own else 1)
+
     def errors(self, flag):
-        base = self.past*(.75 if self.own else 1)
+        base = self.baseline
         return tuple(abs(x-self.target) for x in
                      (self.past, base, base*(.75 if flag else 1), base*.75))
 
@@ -136,7 +140,7 @@ def select(data, day, lag, shift, verbose):
 def report(trials, details):
     losses = []
     for r in trials:
-        peers = [x for x in trials if x.b[:9] == r.b[:9] and x != r]
+        peers = [x for x in trials if x.b.rsplit("_", 1)[0] == r.b.rsplit("_", 1)[0] and x != r]
         raw, base, cue, fixed = r.errors(r.rise)
         rotated = mean(r.errors(x.rise)[2] for x in peers) if peers else cue
         losses.append((raw, base, cue, fixed, rotated))
@@ -147,15 +151,42 @@ def report(trials, details):
           sum(r.slowing for r in trials), *(round(mean(x), 6) for x in zip(*losses)))
 
 
+def diagnostics(trials):
+    # The objective is piecewise linear. Its minimum occurs at a knot or endpoint.
+    knots = {0., 1.}
+    knots.update(r.target/r.baseline for r in trials
+                 if r.rise and 0 < r.baseline and r.target < r.baseline)
+
+    def loss(scale):
+        return mean(abs(r.target-r.baseline*(scale if r.rise else 1)) for r in trials)
+
+    scale = min(knots, key=lambda x: (loss(x), -x))
+    changes = [r.errors(r.rise)[2]-r.errors(r.rise)[1] for r in trials]
+    drops = [(sum(changes)-x)/(len(trials)-1) for x in changes]
+    # Post hoc dependence check. A buzz can occur on either side of a pair.
+    groups = {key: {key} for r in trials for key in (r.a, r.b)}
+    for r in trials:
+        merged = groups[r.a] | groups[r.b]
+        for key in merged:
+            groups[key] = merged
+    components = set(map(frozenset, groups.values()))
+    if len(components) > 1:
+        leave = [mean(x for r, x in zip(trials, changes) if r.b not in g) for g in components]
+        print("linked groups", len(components), "omit one", min(leave), max(leave))
+    print("best in sample", scale, loss(scale), "drop one", min(drops), max(drops),
+          "wins and losses", sum(x < 0 for x in changes), sum(x > 0 for x in changes))
+
+
 if __name__ == "__main__":
     data = load(Path(sys.argv[1]))
     for day in SPAN:
         for lag, shift in ((2000, 0), (2000, -1000), (2000, 1000), (5000, 0)):
             primary = lag == 2000 and not shift
             trials = select(data, day, lag, shift, primary)
-            print(day, lag, shift, end=" ")
+            print(day, lag, shift, end="\n" if primary and "--rows" in sys.argv else " ")
             report(trials, primary and "--rows" in sys.argv)
             if primary:
+                diagnostics(trials)
                 print(day, "first use", end=" ")
                 report(sorted({r.a: r for r in reversed(trials)}.values()), False)
                 print(day, "not slowing", end=" ")

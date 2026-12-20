@@ -920,3 +920,23 @@ metres. Positive gain favors the buzz adjustment.
 
 For the [hour check](../theories/failed/buzz-depth.md#hour-labels), append --minus-two-hours
 to the buzz_depth.py command. Only hour labels should change.
+
+## T-236 Mid-buzz
+
+Download [S101B Data Sheet 1](../SOURCES.md#s101b-buzz-tables)
+outside the repository as sheet.zip. Python 3.11+ standard library.
+
+```sh
+python -I experiments/mid_buzz.py ../sheet.zip --rows
+```
+
+See [plan](mid-buzz-plan.md) and [results](../theories/failed/mid-buzz.md).
+No manual decisions. Case lines give B and A buzz IDs, A endpoint,
+B endpoint and B follow-up ltab IDs, lead in milliseconds, A rise,
+B rise, prior slowing, past and future absolute depth changes and
+error saved in metres. Date labels are deployment day, minimum lead
+and A clock shift in milliseconds. Summaries give cases, unique donors,
+A rises, prior slowdowns and MAE for repeat, B alone, B plus A,
+unconditional extra reduction and rotated A. Expect 33, 8 and 15
+primary trials with increased error on all three dates. The best
+in-sample multiplier is 1, .935 and 1 respectively.
