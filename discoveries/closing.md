@@ -17,7 +17,7 @@ The exact [rule](../experiments/closing.py) uses the following steps.
 | Source | Eligible | No forecast | Correct / forecasts | Dates with forecasts |
 | --- | ---: | ---: | ---: | ---: |
 | [Dominica development](../SOURCES.md#s01-dominica-dialogues) | 115 | 41 | 71 / 74 | 5 |
-| [Retagged Dominica annotations](../SOURCES.md#s22-retagged-dominica-codas) | 109 | 39 | 65 / 70 | 5 |
+| [Retagged Dominica annotations](../SOURCES.md#s19a-retagged-deployment) | 109 | 39 | 65 / 70 | 5 |
 | [May 2018](../SOURCES.md#s04-may-recordings) | 12 | 8 | 4 / 4 | 2 |
 | [July 2023 birth encounter](../SOURCES.md#s05-birth-encounter) | 96 | 12 | 79 / 84 | 1 |
 | [Main Pacific collection](../SOURCES.md#s02-pacific-codas) | 354 | 69 | 268 / 285 | 47 |

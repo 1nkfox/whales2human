@@ -35,7 +35,7 @@ Python 3.11+ standard library; the script imports the existing W01 `opening` imp
 
 ```sh
 python3.11 -I experiments/retagged_closing.py \
-  "$D/S22/dswp-2014-2016-retagged-maor-2025.csv" \
+  "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" \
   --csv experiments/retagged-closing-cases.csv --details
 ```
 

@@ -40,7 +40,7 @@ Use Python 3.11+ standard library. The analysis imports the existing launch `clo
 ```sh
 D="$HOME/whales2human-inputs"
 python3.11 -I experiments/retagged_closing.py \
-  "$D/S22/dswp-2014-2016-retagged-maor-2025.csv" \
+  "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" \
   --csv experiments/retagged-closing-cases.csv --details
 ```
 
@@ -60,4 +60,4 @@ The retagged table describes the same seven development deployments as S01. Shar
 
 The next decisive test is a blind reannotation of new encounters with continuous post-ending coverage. The present result supports computational and annotation robustness, not that final claim.
 
-[Original W01](closing.md) · [Source credit](../SOURCES.md#s22-retagged-dominica-codas) · [PR #78](https://github.com/DenisSergeevitch/whales2human/pull/78)
+[Original W01](closing.md) · [Source credit](../SOURCES.md#s19a-retagged-deployment) · [PR #78](https://github.com/DenisSergeevitch/whales2human/pull/78)
