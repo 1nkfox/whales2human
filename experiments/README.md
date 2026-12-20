@@ -1442,6 +1442,49 @@ probabilities in the order of the forecast table. Donors are
 alphabetical excluding the recipient. All source hashes checked
 by the script for the input CSV.
 
+## Feeding buzzes after a gap
+
+[T-368 report](../theories/failed/buzz-direction.md) · [plan](buzz-direction/plan.md)
+· [decisions and correction](buzz-direction/decisions.md) · [scorer](buzz-direction/score.py)
+· [separate check](buzz-direction/check.py) · [sources](../SOURCES.md#s368p-buzz-direction-comparison).
+
+From the repository root in a POSIX shell, with curl and Python 3.13
+(tested with 3.13.13). Use an external directory for inputs and output.
+Download links, versions and terms are in [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+and [S160W](../SOURCES.md#s160w-norway-2019-paired-tags). The scorer
+checks SHA-256 before decoding either table. No R code or manual matching.
+
+```sh
+D=$(mktemp -d)
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install rdata==1.1.0 numpy==2.5.5 pandas==3.1.2 xarray==2026.12.0
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+"$P" -I experiments/buzz-direction/score.py "$D" --details > "$D/run.txt"
+"$P" -I experiments/buzz-direction/check.py "$D" "$D/run.txt"
+grep -E '^(audit pooled|screen|result|equal groups|shifts|RETIRE)' "$D/run.txt"
+```
+
+With `--synthetic` the scorer needs only the environment. With `--dev`
+it reads only S148M. The full run prints all 905 forecasts as `row`
+lines in the external file. The header gives A and B deployment IDs
+and original R row names, gap in seconds after A's minute, cue, target
+and later control (nan if missing), three probabilities for B, the
+context estimate *q* for A and log loss saved. Read in header order
+`own context q updated saved`. A negative saving means the update
+hurt. The checker uses the same decoder, scans from A in seconds
+instead of from B in tenths of a second and independently solves
+the regressions by weighted least squares. Expect `Verified 905 rows`
+to within 1e-9 and 11,050 exact transposes out of 11,795 forward
+pairs in the separate [#339](https://github.com/DenisSergeevitch/whales2human/pull/339)
+audit.
+
+Compare the [exclusions and earlier scores](buzz-direction/README.md).
+The 2019 log loss goes from .412978 to .402993 on 411 decisions
+with 51 starts. Expect 21/999 shifts matching or beating the observed
+saving, a gain on one of four pairs and the final line `RETIRE`.
+
 ## Return clock
 
 [Plan](return-clock-plan.md) · [analysis](return_clock.py) · [result](../theories/current/return-clock.md).
@@ -2391,9 +2434,117 @@ differences .17435897, 0 and .04210526. Drop lines count estimable
 and total deletions then give extrema. Clock lines show tag, number
 of estimable shifts, extrema and nearest negative settings in ms.
 
+## T-366 Local dialect and the next speaker
+
+[Failed forecast and dates](../theories/failed/local-turn.md) ·
+[Plan and revisions](local-turn-plan.md) ·
+[Scorer](local_turn.py) · [Independent arithmetic audit](local_turn_audit.py)
+
+From the root, set `D` to an external directory. Tested with Python
+3.14.6. Use the two CSVs from [S01](../SOURCES.md#s01-dominica-dialogues),
+the [S19A](../SOURCES.md#s19a-retagged-deployment) CSV and the eight
+[S06 v2](../SOURCES.md#s06-depth-and-posture) tag files below.
+The scorers check SHA-256 before use. Skip the ZIP step (about 3 GB)
+if you already have the eight MAT files in `$D/S06`.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S01" "$D/S06"
+C=https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data
+for file in DominicaCodas.csv sperm-whale-dialogues.csv; do
+    curl -fsSL --retry 2 "$C/$file" -o "$D/S01/$file"
+done
+F=dswp-2014-2016-retagged-maor-2025.csv
+curl -fsSL --retry 2 "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$F" -o "$D/$F"
+curl -fsSL --retry 2 https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2 -o "$D/jacobs.zip"
+for tag in 14_106a 14_114b 14_119b 15_061b 15_078a 15_085a 15_090b 16_103a; do
+    unzip -jo "$D/jacobs.zip" "*/sw${tag}prh10.mat" -d "$D/S06"
+done
+python3 -m venv "$D/local-turn-env"
+P="$D/local-turn-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+"$P" -I experiments/local_turn.py "$D" --details > "$D/dev-turns.txt"
+"$P" -I experiments/local_turn_audit.py "$D" < "$D/dev-turns.txt"
+"$P" -I experiments/local_turn.py "$D" --transfer --details > "$D/later-turns.txt"
+"$P" -I experiments/local_turn_audit.py "$D" < "$D/later-turns.txt"
+```
+
+Omit `--details` and redirection for just the summaries. Expect 226/870
+and 8/51 wearer starts, equal-date savings +.01150133 and −.00006001
+bits. Each `turn` lists tag, cue and successor CSV rows (header is 1),
+wearer outcome, seconds after click four, signed log-odds increment in
+bits, history and updated probabilities, and saving. `excluded` gives
+a reason for each rejected nonwearer anchor. No pretrained model or
+new labels needed. The audit recalculates adjacency and the update
+from the CSV, using the printed baseline. It also counts wearer starts
+by sign and errors when picking the more likely role. Expect the worst
+placement on 114b to save
+.08184170 and the best on 090b to lose .01759580. For the original
+recording boundaries pass `--as-released` to both development commands.
+
+Optional manual provenance check, separate from scoring. In
+[S28V](../SOURCES.md#s28v-caribbean-repertoires) filter `FULL` for REC starting
+with `sw103a`. All 135 rows have SGUnit ZZZ, FVUnit EE and FVgrp 84.
+See EE under the red branch in Figure 1, then compare Tables S2 and S3.
+These labels do not independently identify either speaker.
+
+## T-358 Caribbean dialect and depth
+
+[Plan and decisions](clan-depth-plan.md) · [Results](../theories/failed/clan-depth.md)
+· [Scorer](clan_depth.py). Run from the repository root with Python
+3.11+ and curl. The example pins the versions used with Python 3.14.
+Use a new directory outside the checkout.
+
+```sh
+D="$HOME/whales2human-inputs/t358"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 openpyxl==3.1.5
+"$P" -I experiments/clan_depth_inputs.py "$D"
+"$P" -I experiments/clan_depth.py "$D" --details > "$D/dates.txt"
+"$P" -I experiments/clan_depth.py "$D" --transfer --details > "$D/transfer.txt"
+"$P" -I experiments/clan_depth_check.py "$D" "$D/dates.txt" "$D/transfer.txt"
+```
+
+The [downloader](clan_depth_inputs.py) reuses the reviewed
+[lead-runs reader](lead-runs/fetch.py) for public ZIP ranges and
+SHA-256 checks. To supply files yourself use these exact paths.
+
+- [S28V](../SOURCES.md#s28v-caribbean-repertoires) file 35056751 as
+  `vachon.xlsx`. Use FULL. No spreadsheet recalculation.
+- [S01](../SOURCES.md#s01-dominica-dialogues)
+  `S01/sperm-whale-dialogues.csv` and the complete
+  [S19A](../SOURCES.md#s19a-retagged-deployment) CSV as
+  `S19A/sw103a.csv` (historical cache name).
+- [S06](../SOURCES.md#s06-depth-and-posture) v2 in `S06/`.
+  Use `sw14_106aprh10.mat`, `sw14_114bprh10.mat`, `sw14_119bprh10.mat`,
+  `sw15_061bprh10.mat`, `sw15_078aprh10.mat`, `sw15_085aprh10.mat`,
+  `sw15_090bprh10.mat` and for transfer `sw16_103aprh10.mat`.
+  If the individual links fail use the [v2 ZIP](https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2).
+
+The scorer verifies [launch hashes](inputs.sha256) and three further
+digests in `checked`. No manual annotation. The EE interpretation
+requires reading [Figure 1](../SOURCES.md#s28v-caribbean-repertoires).
+It is absent from the fitted forecasts. Each `case` line gives tag,
+CSV row (header 1), recording, already slowing flag, isolated flag,
+cue score, measured absolute depth change, repeat, history, augmented
+forecast and absolute error saved (metres). `omit` lines identify
+rejected prefixes. Adding `--original` to the two `clan_depth.py` commands
+restores the analysis before screening prior starts for double credit.
+Keep those outputs separate from the corrected run.
+
+Expect `actual` lines with 434 forecasts over seven dates, 199 wins,
+and mean absolute errors .7227443 / .6371415 / .6406820 m in order
+of repeat, history and history with cue. On transfer expect 27 forecasts,
+10 wins and .9487147 / .7063806 / .7416489 m. The last decimal may vary.
+Run the [independent check](clan_depth_check.py) after the two corrected
+runs have verified the inputs. It rebuilds cases and both forecasts from
+those inputs without importing the scorer. Expect exclusions 2383, 2550,
+2554 and `matched 461` with maximum discrepancy below 10⁻⁸.
+
 ## W04 blind recount
 
-[T-63](../theories/current/w04-recount.md) has a [frozen plan](w04-blind-recount-plan.md) and no counter yet. Under the frozen identification rule no target could be located in the public audio checked, so no clip exists. Two checks can be repeated. Both need numpy and scipy and were tested with Python 3.14.10, numpy 2.5.5, scipy 1.18.1 and flac 1.5.0. `w04-transfer-cases.csv` comes from [#28](https://github.com/DenisSergeevitch/whales2human/pull/28) (branch `mediterranean-transfer`). Put the [S28V](../SOURCES.md#s28v-eastern-caribbean-codas) workbook in `$D/S28V/`.
+[T-63](../theories/current/w04-recount.md) has a [frozen plan](w04-blind-recount-plan.md) and no counter yet. Under the frozen identification rule no target could be located in the public audio checked, so no clip exists. Two checks can be repeated. Both need numpy and scipy and were tested with Python 3.14.10, numpy 2.5.5, scipy 1.18.1 and flac 1.5.0. `w04-transfer-cases.csv` comes from [#28](https://github.com/DenisSergeevitch/whales2human/pull/28) (branch `mediterranean-transfer`). Put the [S28V](../SOURCES.md#s28v-caribbean-repertoires) workbook in `$D/S28V/`.
 
 **2018 hits in `orrp/DSWP`.** `$D/S07/` holds the 1,501 `orrp/DSWP` files at revision `a2e5d6dd`.
 

@@ -95,7 +95,10 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @TeaOwl [#246](https://github.com/DenisSergeevitch/whales2human/pull/246) | [T-246 Buzz endings](theories/current/buzz-ends.md) | Reuse [S101B](#s101b-buzz-tables), [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times), [S148M](#s148m-norwegian-minute-records) via [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). On the same seven tags use Isojunno and Miller btab start and duration for paired endings and IsojunnoMiller_2018_ltab.csv half-second rates and depths for prior-state checks (Table 2). Reuse published clock offsets only, without decoding S148M. |
 | 2026-12-20 | @vezmenov · [#19](https://github.com/DenisSergeevitch/whales2human/pull/19) | [T02](theories/current/return-clock.md) | Reuse [S01](#s01-dominica-dialogues) development dialogues and [S04](#s04-may-recordings) launch sheets from W03. Add [S19A](#s19a-retagged-deployment) sw103a. Convert marked clicks and role labels to conditional next-start forecasts. [Correction](theories/current/return-clock.md#two-tag-correction) matches focal S01 gap vectors before selecting a view and refits with disputed histories withheld. |
 | 2026-12-20 | @vsem-azamat · [#26](https://github.com/DenisSergeevitch/whales2human/pull/26) | [T-26](theories/failed/listener-tempo.md) | Reuse [S01](#s01-dominica-dialogues) dialogue roles, starts, durations and click gaps for reply delays on the development dates, the six F04-spent dates only in a labelled secondary. New use of the 2014–2016 rows of S01 `DominicaCodas.csv` (`Date`, `nClicks`, `ICI1`–`ICI9`, `IDN`), joined only to name each tag's wearer. Cite wearer facts from [S27G](#s27g-gero-thesis), renamed from S15 and shared with [#27](https://github.com/DenisSergeevitch/whales2human/pull/27). The Project CETI coda-vowel-phonology focal metadata (the repository credited in [S58B](#s58b-spectral-labels)) were viewed only to cross-check whale names and are not used. Delays and medians are printed, not stored. No new data, no download and no rows republished. |
-| 2026-12-20 | @vsem-azamat · [#63](https://github.com/DenisSergeevitch/whales2human/pull/63) | [T-63](theories/current/w04-recount.md) | [S28V](#s28v-eastern-caribbean-codas) reused from #28 (same SHA-256) for `REC` names and interval vectors of #28’s cases, peers and other codas, used as search patterns and decoys. Nothing new is published from it. [S63W](#s63w-watkins-database) new · 44 channel cuts of six 1990 tapes searched by click pattern for #28’s cases, the tapes’ own codas and impossible decoys. Only located or not-located counts are published. [S07](#s07-wham-clips) reused · all 1,501 `orrp/DSWP` files at revision `a2e5d6dd` searched by click pattern for found or not-found counts. [S01](#s01-dominica-dialogues) reused · 1,200 `DominicaCodas.csv` interval vectors as that search’s positive control. |
+| 2026-12-20 | @9yocat-rgb · [#368](https://github.com/DenisSergeevitch/whales2human/pull/368) | [T-368](theories/failed/buzz-direction.md) | Reuse [S148M](#s148m-norwegian-minute-records) and [S160W](#s160w-norway-2019-paired-tags) from [T-179](theories/failed/repeated-buzz.md) for marked starts after a gap. Use [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times) and [S164F](#s164f-double-deployments) for timing and separate wearers. Check swapped minutes in [#339](https://github.com/DenisSergeevitch/whales2human/pull/339) and document fields, extra tags and credit in [S368P](#s368p-buzz-direction-comparison). |
+| 2026-12-20 | @Waland2 · [#358](https://github.com/DenisSergeevitch/whales2human/pull/358) | [T-358](theories/failed/clan-depth.md) | [S28V](#s28v-caribbean-repertoires) and [S358G](#s358g-unit-labels) for the reference and group checks. Reuse [S01](#s01-dominica-dialogues) for seven dates and cross-tag timing, [S19A](#s19a-retagged-deployment) for assignments, Unit and sw103a transfer, [S06](#s06-depth-and-posture) for pressure and pitch on the eight [T-37 views](theories/current/entry-motion.md). No raw data bundled. |
+| 2026-12-20 | @Waland2 · [#366](https://github.com/DenisSergeevitch/whales2human/pull/366) | [T-366](theories/failed/local-turn.md) | Reuse [S01](#s01-dominica-dialogues) catalogue for earlier openings and clan labels, dialogues for duplicate and boundary checks. [S19A](#s19a-retagged-deployment) roles, gaps and onsets for conditional next starts. [S06](#s06-depth-and-posture) pressure and pitch histories on eight tags. [S28V](#s28v-caribbean-repertoires) repertoire premise and recording audit, shared workbook with [#358](https://github.com/DenisSergeevitch/whales2human/pull/358). Add supplement Tables S2 and S3. [S02](#s02-pacific-codas) and [S03](#s03-galapagos-codas) headers only for feasibility. |
+| 2026-12-20 | @vsem-azamat · [#63](https://github.com/DenisSergeevitch/whales2human/pull/63) | [T-63](theories/current/w04-recount.md) | [S28V](#s28v-caribbean-repertoires) reused from #28 (same SHA-256) for `REC` names and interval vectors of #28’s cases, peers and other codas, used as search patterns and decoys. Nothing new is published from it. [S63W](#s63w-watkins-database) new · 44 channel cuts of six 1990 tapes searched by click pattern for #28’s cases, the tapes’ own codas and impossible decoys. Only located or not-located counts are published. [S07](#s07-wham-clips) reused · all 1,501 `orrp/DSWP` files at revision `a2e5d6dd` searched by click pattern for found or not-found counts. [S01](#s01-dominica-dialogues) reused · 1,200 `DominicaCodas.csv` interval vectors as that search’s positive control. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -503,20 +506,12 @@ No raw tracks, photographs or recordings included.
 ## S117A Azores audit
 
 **Alec Burslem, Marga Cerdà, Txema Brotons, Luke Rendell, Mónica A. Silva and Rui Prieto**. [Headbutting Behavior Between Sperm Whales Documented Using Unoccupied Aerial Vehicles](https://doi.org/10.1111/mms.70153), *Marine Mammal Science* (2026). Field observations, acoustic and visual annotations and synchronized film by the original team. [Supplementary deposit](https://doi.org/10.17605/OSF.IO/GUDBK), Case 1, 12 August 2020, version 1. [T-117](theories/failed/azores-turn.md) orders CODA(S) blocks from [Aco_audit_case1.csv](https://osf.io/download/y3htf/?version=1) and computes channel-zero peak ranks from [Case1.mp4](https://osf.io/download/fvwcd/?version=1). Both SHA-256 values are in the [analysis](experiments/azores_turn.py). The [visual audit](https://osf.io/download/56b7j/?version=1), SHA-256 `fdbebdd5783435a92a66c69b2ad4a3f0e144d52d6d441ff7c020679cc95a8ef6`, was inspected for context only. Located via [#113](https://github.com/DenisSergeevitch/whales2human/pull/113). No separate data license identified in the deposit metadata. Link only. No original files redistributed.
-## S28V Eastern Caribbean codas
-
-**Felicia Vachon, Taylor A. Hersh, Luke Rendell, Shane Gero and Hal Whitehead**. [Ocean nomads or island specialists? Culturally driven habitat partitioning contrasts in scale between geographically isolated sperm whale populations](https://doi.org/10.1098/rsos.211737), *Royal Society Open Science* 9: 211737 (2022), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Supplement on figshare, [doi:10.6084/m9.figshare.19732274](https://doi.org/10.6084/m9.figshare.19732274).
-
-- Collection credit, as stated in the paper's methods: 1981–1995 recordings from the Watkins Marine Mammal Sound Database (Woods Hole Oceanographic Institution; Sayigh et al. 2016, [doi:10.1121/2.0000358](https://doi.org/10.1121/2.0000358)) (off Dominica, Canouan, Bequia and St Lucia); 2005–2018 recordings from the [Dominica Sperm Whale Project](https://www.thespermwhaleproject.org/); 2019–2020 recordings from the authors' own Eastern Caribbean sailing surveys. The table does not say who marked the clicks in each recording.
-- `rsos211737_si_002.xlsx`, sheet `FULL`, SHA-256 `0fbb7f496d866284b99a27c052cfd535a8c3b37e035f9a6851c63679c4ff63c8`: 18,063 codas, 1981–2020, with recording, unit, date, location and up to 40 inter-click intervals. The authors excluded codas with more than 11 clicks and day repertoires with fewer than 25 codas before release.
-- [T-28](discoveries/fourth-click-new-encounters.md) uses only the 1981–1995 and 2018–2020 rows (9,438 rows outside the W04 launch comparison) and drops all 2005–2016 rows because they overlap the Dominica collection behind S01. Derived files: [w04-transfer-cases.csv](experiments/w04-transfer-cases.csv) (24 sharp openings with their peers) and [w04-transfer-by-date.csv](experiments/w04-transfer-by-date.csv); both carry CC BY 4.0, credit Vachon et al. 2022. The spreadsheet itself is not included here.
-
 
 ## S63W Watkins database
 
 **William A. Watkins and colleagues** (field recordings), curated by the Woods Hole Oceanographic Institution with the New Bedford Whaling Museum. **Laela Sayigh, Mary Ann Daher, Julie Allen, Helen Gordon, Katherine Joyce, Claire Stuhlmann and Peter Tyack**, [The Watkins Marine Mammal Sound Database: an online, freely accessible resource](https://doi.org/10.1121/2.0000358), *Proceedings of Meetings on Acoustics* 27: 040013 (2016). [Database](https://cis.whoi.edu/science/B/whalesounds/), which redirected to a WHOI maintenance page on 2026-12-20. Its published terms allow free personal and academic use, forbid commercial use and forbid reposting on other sites.
 
-[S28V](#s28v-eastern-caribbean-codas) (Vachon et al. 2022) took its 1981–1995 codas from this database. T-63 used a third-party copy of the public cuts. The Internet Archive item [`wmmsdb`](https://archive.org/details/wmmsdb) was uploaded on 2026-01-24 and holds 15,245 FLAC files. Its metadata conversion and search index are by the SoundWave project ([marine-mammal.soundwave.cl](https://marine-mammal.soundwave.cl/)). The item states no licence, so the WHOI terms apply. We downloaded only the 44 demultiplexed channel cuts of tapes 90007, 90008, 90009, 90011, 90033 and 90039, checked them against the item's SHA-1 ([manifest](experiments/w04-recount-cuts.sha1)) and decoded them locally. They are used to locate annotated codas by click pattern. No audio, clip or per-cut table is in this repository. No cut exists in that copy or its index for tapes 81031, 81032, 84015, 90036 or 90040.
+[S28V](#s28v-caribbean-repertoires) (Vachon et al. 2022) took its 1981–1995 codas from this database. T-63 used a third-party copy of the public cuts. The Internet Archive item [`wmmsdb`](https://archive.org/details/wmmsdb) was uploaded on 2026-01-24 and holds 15,245 FLAC files. Its metadata conversion and search index are by the SoundWave project ([marine-mammal.soundwave.cl](https://marine-mammal.soundwave.cl/)). The item states no licence, so the WHOI terms apply. We downloaded only the 44 demultiplexed channel cuts of tapes 90007, 90008, 90009, 90011, 90033 and 90039, checked them against the item's SHA-1 ([manifest](experiments/w04-recount-cuts.sha1)) and decoded them locally. They are used to locate annotated codas by click pattern. No audio, clip or per-cut table is in this repository. No cut exists in that copy or its index for tapes 81031, 81032, 84015, 90036 or 90040.
 
 Also checked, metadata only: the Wayback index of WHOI cut URLs, which holds one cut from these tapes (90039006), and the Hugging Face mirror `ivangtorre/watkins-marine-mammal-full-cuts` (revision `54cdc6ff`, 15,248 cuts, no licence stated), which holds no cut from 1990. The earlier statement in #63 that no cut from these tapes was public was wrong. It had checked only those two routes.
 
@@ -649,6 +644,35 @@ Link only. No raw tracks, code or tables redistributed.
   SHA-256 `7efd135b7988da9f5cefd0d56b668ff2feb0027a632e03b51668dde9fd87f9be`.
   Consulted for the field names. No supplied R code executed.
 
+## S368P Buzz direction comparison
+
+@ildarshidullin-png with Claude Code, 2026, [A feeding buzz forecast
+another whale's next minute no better forward than backward, with
+copying capped at 7.5%](https://github.com/DenisSergeevitch/whales2human/pull/339).
+[Comparison at 51e08e8e](https://github.com/ildarshidullin-png/whales2human/blob/51e08e8e8be8237243dc6226d267ce27fbf9efc9/experiments/buzz_copy.py),
+[project MIT license](LICENSE). For [T-368](theories/failed/buzz-direction.md) we read the matching
+and adjustment rules and independently reconstructed the two risk
+differences. We checked physical minute pairs after swapping roles.
+No PR code run or copied. The separate copying bound was not retested.
+
+- [S148M](#s148m-norwegian-minute-records) and [S160W](#s160w-norway-2019-paired-tags) supply the observations and expert
+  annotations, reused after [T-216](theories/failed/regular-time.md)
+  and [T-179](theories/failed/repeated-buzz.md). Use the pinned
+  `mtab` row names, `depth_first`, wearer IDs, minute starts, stroke
+  counts, baseline selections and buzz indicators. S148M uses
+  `Tag_ID`, `Start_UTC`, `fl_rate`, `Session`, `nBUZZ` and
+  `BUZZ_prop` on 199a/b/c, 182a/b and 186a/b. S160W uses `ind`,
+  `datetime`, `fluken`, `fitBool_baseline` and `BUZZ_pres` on 241a/b,
+  244a/245a, 255b/c and 259a/b. Use 254a and donor-only 255d for
+  the comparison audit alone. Consult the S148M field definitions
+  and S160W paper and supplementary script for variable meanings.
+- [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times), [S160W](#s160w-norway-2019-paired-tags) and [S164F](#s164f-double-deployments) inform the
+  [deployment groups](experiments/buzz-direction/README.md).
+  Exclude double deployments 248a/b and 250a/b and the 253b/c retag.
+  Align completed minutes, estimate movement histories and predict new
+  starts. Terms and checksums remain with each original entry. Only
+  original analysis, example locators and derived summaries shared.
+
 ## S174G Gulf trio
 
 - **Ann E. Jochens and Douglas C. Biggs** (eds., 2003), [Sperm Whale
@@ -746,6 +770,67 @@ No acoustic labels assumed. Publish only methods and measurements.
 T-27 in [#27](https://github.com/DenisSergeevitch/whales2human/pull/27) uses facts from the unit accounts on pp. 23–28 and 79–86: the name, social unit, sex and age class of identified whales in units A, F, J, S and U, including which whales were calves or juveniles in 2005–2010 and when calves were born. These facts form the `LABELS` table in `experiments/role_from_voice.py`: 22 whale numbers with name, unit and an immature or adult label, fixed before scoring.
 
 T-26 in [#26](https://github.com/DenisSergeevitch/whales2human/pull/26) uses facts from the unit accounts to describe the tag wearers it names: Fork (5151) is an adult female of unit U, and Tweak (6070) is a male born in late 2007, the son of Pinchy (5560) of unit F. These facts only describe the listeners and enter no score.
+
+## S28V Caribbean repertoires
+
+**Felicia Vachon, Taylor A. Hersh, Luke Rendell, Shane Gero and Hal
+Whitehead** (2022). [Ocean nomads or island specialists? Culturally
+driven habitat partitioning contrasts in scale between geographically
+isolated sperm whale populations](https://doi.org/10.1098/rsos.211737),
+Royal Society Open Science 9, 211737. Credit the Dominica Sperm Whale
+Project and the 2019–20 survey teams for the observations and the
+authors for the coda catalogue and group analysis. Retain the source
+ID used by @vsem-azamat in [#28](https://github.com/DenisSergeevitch/whales2human/pull/28).
+
+- [Acoustic data v1](https://doi.org/10.6084/m9.figshare.19732274.v1),
+  [rsos211737_si_002.xlsx](https://ndownloader.figshare.com/files/35056751),
+  SHA-256 `0fbb7f496d866284b99a27c052cfd535a8c3b37e035f9a6851c63679c4ff63c8`.
+  [T-358](theories/failed/clan-depth.md) uses FULL dates, NumClicks
+  and ICI1–4 by SGUnit in 2005–12 and FVUnit in 2019–20. Average
+  opening similarities by unit. On 12 April 2016 only, compare
+  sw103a REC, count and gaps with S19A and read SGUnit, FVUnit and
+  FVgrp for context after transfer. No new encounter from this link.
+- [Figure 1, page 5](https://pmc-oa-opendata.s3.amazonaws.com/PMC9114939.1/PMC9114939.1.pdf#page=5),
+  PDF SHA-256 `7302aa2850af703984137b7011a943380df90266a4a942ea883cebcfb7d6b9be`.
+  Read the colour above EE in the repertoire dendrogram. Article
+  and workbook [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  No worksheet, figure or recordings included.
+
+[T-366](theories/failed/local-turn.md) uses section 3.1 for the acoustic premise.
+After scoring, we checked recording IDs, dates and unit labels on FULL.
+On 12 April 2016, 135 sw103a rows plus 104 others give 239 for EE,
+as in Table S2. Figure 1 puts EE in the EC2 cluster. Table S3 has no
+EE photo-ID entry. These records overlap [S01](#s01-dominica-dialogues)
+and [S19A](#s19a-retagged-deployment).
+
+- [Figures and tables v2](https://doi.org/10.6084/m9.figshare.19732271.v2),
+  [rsos211737_si_001.docx](https://ndownloader.figshare.com/files/35110074),
+  SHA-256 `a88ea7e59f682472efe14892d858a30d293a53fcc6bdb17561eafcccaed83408`.
+  Vachon et al., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  No source tables or figures redistributed.
+
+<a id="s28v-eastern-caribbean-codas"></a>
+
+[#28](https://github.com/DenisSergeevitch/whales2human/pull/28) and [#63](https://github.com/DenisSergeevitch/whales2human/pull/63) first wrote this ID as “S28V Eastern Caribbean codas”. It is the same paper and workbook, so they add their credit here instead of a second entry. CC BY 4.0, [doi:10.6084/m9.figshare.19732274](https://doi.org/10.6084/m9.figshare.19732274).
+
+- Collection credit, as stated in the paper's methods: 1981–1995 recordings from the Watkins Marine Mammal Sound Database (Woods Hole Oceanographic Institution; Sayigh et al. 2016, [doi:10.1121/2.0000358](https://doi.org/10.1121/2.0000358)) (off Dominica, Canouan, Bequia and St Lucia); 2005–2018 recordings from the [Dominica Sperm Whale Project](https://www.thespermwhaleproject.org/); 2019–2020 recordings from the authors' own Eastern Caribbean sailing surveys. The table does not say who marked the clicks in each recording.
+- `rsos211737_si_002.xlsx`, sheet `FULL`, SHA-256 `0fbb7f496d866284b99a27c052cfd535a8c3b37e035f9a6851c63679c4ff63c8`: 18,063 codas, 1981–2020, with recording, unit, date, location and up to 40 inter-click intervals. The authors excluded codas with more than 11 clicks and day repertoires with fewer than 25 codas before release.
+- [T-28](discoveries/fourth-click-new-encounters.md) uses only the 1981–1995 and 2018–2020 rows (9,438 rows outside the W04 launch comparison) and drops all 2005–2016 rows because they overlap the Dominica collection behind S01. Derived files: [w04-transfer-cases.csv](experiments/w04-transfer-cases.csv) (24 sharp openings with their peers) and [w04-transfer-by-date.csv](experiments/w04-transfer-by-date.csv); both carry CC BY 4.0, credit Vachon et al. 2022. The spreadsheet itself is not included here.
+
+## S358G Unit labels
+
+**Shane Gero, Hal Whitehead and Luke Rendell**, [Individual, unit and
+vocal clan level identity cues in sperm whale codas](https://doi.org/10.1098/rsos.150372),
+Royal Society Open Science 3, 150372 (2016), results and Figure 1
+for the nine common unit names. See also [S82R](#s82r-recording-identifiers).
+**Shane Gero, Anne Bøttcher, Hal Whitehead and Peter Teglberg Madsen**,
+[Socially segregated, sympatric sperm whale clans in the Atlantic
+Ocean](https://doi.org/10.1098/rsos.160061), Royal Society Open
+Science 3, 160061 (2016), results and Figure 1 for K and P in EC2
+and the EC1 comparison. Published versions, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Credit the original Dominica teams for field and acoustic attribution.
+Use only the group names and historical contrast for T-358. All scored
+intervals come from S28V, S01 or S19A.
 
 ## Adding credit
 
