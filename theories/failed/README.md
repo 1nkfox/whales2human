@@ -17,6 +17,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-95 · Other whales’ recent feeding buzzes improve a forecast](shared-foraging.md) | Error increased on two of three recipients and overall. | Independent tag clocks and a full minute between donor data and target. |
 | [T02 · Use the latest non-focal opening](latest-gap.md) | The update lost on both May dates. | Repeating the last role-1 gap was more accurate on every date. |
 | [T02 - Follow the other opening](gap-change.md) | Moving halfway toward the other gap change raised error on both dates. | Compare with shrinking the prior change toward zero. |
+| [T01 · Follow the buzz depth](buzz-depth.md) | Error rose by 2.85 m on one day. | Keep the opposite result on the smallest recipient sample. |
 | [T-135 · A change of coda type spreads to the next caller](type-switch.md) | Held-out gain −0.0038 bits over 299 cases, and A's future coda did better than the heard cue. | The birth encounter showed 33/82 vs 47/237. A future-coda placebo was weaker but positive, which does not separate shared state from A replying to B. Pre-register the placebo on new days. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
