@@ -96,3 +96,21 @@ it cannot show why it was drawn or whether the sounds came from one
 animal. This tests observed records, distinct from imposing a 600 ms
 merge in [#107](https://github.com/DenisSergeevitch/whales2human/pull/107)
 and [#167](https://github.com/DenisSergeevitch/whales2human/pull/167).
+
+## Diagnostic for the one missing short pair
+
+The internal check found ten of eleven cuts below 600 ms. For the
+exception, S01 3134→3135, we have already seen that the two seven-click
+patterns appear about 648 ms early in the last 14 positions of S19A
+3228. Its first nine positions agree with S01 3132. This observation
+is post hoc. Keep the failed absolute match and the raw miss in #78.
+
+Check whether this pattern by itself singles out that row. Compare the
+whole 14-click stretch to **every** consecutive 14-click block in the
+usable S19A prefixes on the seven dates. Subtract each block's first
+time and keep the original 1 ms tolerance for every relative time.
+Report all matches with and without restricting to the original tag,
+their offsets, and the same search reversing the 13 intervals. Check
+the sum of intervals against `Duration` for 3228. This can flag a
+specific row for inspection. No time correction, recovery of a missing
+event, change of threshold or new score follows from pattern alone.
