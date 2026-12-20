@@ -209,7 +209,10 @@ def case(c, stream):
         y = None
     first = min(later, key=lambda x: (x.start, x.row)) if later else None
     other_next = int(first is not None and first.focal == 0 and first.start <= t0 + H)
-    return dict(res, reason=None, big=big, x=feats, y=y, w=w, wipi=wipi, d=d, other_next=other_next)
+    # post hoc (review): position of the cue in the non-wearer run since the wearer's last coda
+    pos = 1 + sum(1 for x in done if x.focal == 0 and x.start >= w.end)
+    return dict(res, reason=None, big=big, x=feats, y=y, w=w, wipi=wipi, d=d,
+                other_next=other_next, pos=pos)
 
 
 def fit(X, y):
@@ -447,6 +450,7 @@ def analyse(root, nshuf, details, cases_path=None):
     for lab, sv in (("larger", 1), ("smaller", 0)):
         cs = [c for c in allk if c["big"] == sv]
         print(f"  {lab}: {sum(c['other_next'] for c in cs)}/{len(cs)}")
+    posthoc(streams, allk, dates)
     v = verdict(bd, dates, res, p if nshuf else 0.0, dres)
     print(f"\nVERDICT (development): {v}" + ("" if nshuf else " [shuffle skipped: p treated as 0]"))
     lk = known(later)
@@ -470,6 +474,58 @@ def analyse(root, nshuf, details, cases_path=None):
         for c in dev + later:
             print(c["c"].tag, c["c"].row, c["date"], c["big"], c["y"], f"{float(c['d']):+.4f}",
                   f"{float(c['c'].ipi):.4f} {float(c['wipi']):.4f}")
+
+
+def posthoc(streams, allk, dates):
+    """Post hoc checks requested in review (not part of the frozen verdict)."""
+    print("\nPost hoc (review), development dates, not scored:")
+    # 1. IPI scatter between consecutive non-wearer codas < 3 s apart (same tag and REC).
+    #    Consecutive codas may come from different callers, so this bounds within-caller
+    #    scatter from above; a large share means a 0.10 ms band does not separate callers.
+    #    The same count for consecutive wearer codas (one known caller) is the reference.
+    views = {c["c"].tag for c in allk}
+    for focal, who in ((0, "non-wearer"), (1, "wearer")):
+        diffs = []
+        for (tag, rec), s in streams.items():
+            if tag not in views:
+                continue
+            xs = sorted((x for x in s if x.focal == focal and x.ipi is not None and x.complete),
+                        key=lambda x: (x.start, x.row))
+            diffs += [b.ipi - a.ipi for a, b in zip(xs, xs[1:]) if b.start - a.end < H]
+        out = sum(not close_to_wearer(d) for d in diffs)
+        med = float(statistics.median(abs(d) for d in diffs)) if diffs else float("nan")
+        print(f"  consecutive {who} codas < 3 s apart on scored tag views: {len(diffs)}; "
+              f"|IPI difference| > 0.10 ms in {out} ({out / max(len(diffs), 1):.3f}), "
+              f"median |difference| {med:.4f} ms")
+    # 2. Effective sample size: distinct anchors (the wearer coda each cue follows).
+    anchors = defaultdict(list)
+    for c in allk:
+        anchors[id(c["w"])].append(c)
+    first = [min(cs, key=lambda c: (c["t0"], c["c"].row)) for cs in anchors.values()]
+    mixed = sum(len({c["big"] for c in cs}) > 1 for cs in anchors.values())
+    print(f"  {len(allk)} known cases follow {len(anchors)} distinct wearer codas "
+          f"({mixed} anchors have cues of both classes)")
+    fl, fs = [c for c in first if c["big"]], [c for c in first if not c["big"]]
+    fd = defaultdict(list)
+    for c in first:
+        fd[c["date"]].append(c)
+    print(f"  first cue per anchor: larger {frac(fl)}, smaller {frac(fs)}, "
+          f"tag-stratified MH {mh_tag(fd, list(fd)):+.9f}")
+    # 3. Position in the non-wearer run since the wearer's last coda.
+    for lo_, hi_, name in ((1, 1, "first"), (2, 10 ** 9, "second or later")):
+        cs = [c for c in allk if lo_ <= c["pos"] <= hi_]
+        print(f"  {name} non-wearer coda since the wearer's: larger "
+              f"{frac([c for c in cs if c['big']]) if any(c['big'] for c in cs) else '0/0'}, "
+              f"smaller {frac([c for c in cs if not c['big']])}")
+    g = defaultdict(list)
+    for c in allk:
+        g[c["date"], c["c"].tag, min(c["pos"], 2)].append(c)
+    print(f"  MH stratified by tag view and position (1 / 2+): {mh_groups(g.values()):+.9f}")
+    # 4. Sensitivity to one tag view: MH with each two-class tag view left out.
+    tv = by_tag(allk)
+    two = [k for k, cs in sorted(tv.items()) if len({c["big"] for c in cs}) == 2]
+    print("  tag-stratified MH leaving out one tag view: " + ", ".join(
+        f"{t} {mh_groups(v for k, v in tv.items() if k != (d, t)):+.3f}" for d, t in two))
 
 
 # ---------------------------------------------------------------- self-tests
