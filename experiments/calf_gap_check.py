@@ -21,7 +21,7 @@ for path in doc[5].get_drawings():
     if len(parts) == 4 and 1.73 < box.width < 1.76 and parts[0][0] == "c":
         dots[column, int((y - 461) // 62)].append((x, y))
     if path["color"] == (0, 0, 0) and len(parts) > 300 and 380 < y < 440:
-        profiles[column] = [parts[0][1]] + [p[2] for p in parts]
+        profiles[column] = [parts[0][1]] + [p[-1] for p in parts]
 
 # Top endpoints of the connecting lines for panels a–d.
 links = [(183.439, 189.899), (233.818, 287.641), (327.686, 395.288), (464.182, 490.449)]
@@ -60,7 +60,8 @@ for d in range(4):
     l = list(aligned(dots[d, 2], x))
     b = [i for i in range(len(x)) if y[i] > 499.309 and a[i] is not None
          and l[i] is not None and l[i] <= 616.44232]
-    print("Dive", d + 1, "IPI", len(x), "calf-like", len(b))
+    print("Dive", d + 1, "IPI", len(x), "calf-like", len(b),
+          "near 2 ms", [i+1 for i, v in enumerate(y) if abs(v-499.309) < .005])
     for k in range(2, len(b)):
         i, j, n = b[k-2:k+1]
         u = (x[j] - x[i]) / ticks[d]

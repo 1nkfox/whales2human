@@ -265,7 +265,8 @@ def compare(groups, label, edge=0, margin=0, loud=False, full=False):
         calls = list(issue_calls(stream, d, counts, margin, loud))
         if full:
             ambiguous = sum(m.ipi < 2 and not m.calf for m in stream)
-            print("Short IPI without B support", ambiguous)
+            print("Short IPI without B support", ambiguous,
+                  "round to 2.000", [m.row for m in stream if round(m.ipi, 3) == 2])
             print("Dive", d + 1, "IPI", len(stream), "B", sum(m.calf for m in stream),
                   "long", sum(counts.values()), dict(counts))
         prev, used = -float("inf"), set()
