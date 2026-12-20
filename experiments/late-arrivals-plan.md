@@ -116,3 +116,36 @@ second-channel power ≥5 times background, ignoring secondary
 correlation peaks. Treat any such earlier candidate as an
 alternative return for a sensitivity bound. Do not select
 parameters on the outcome.
+
+## Empty reserved sample, then a different survey
+
+The 20 new files across nine reserved dates contained 260 regular
+histories. 142 outside the scoring window, 29 early returns,
+89 without A, zero scores even without the moving-copy guard.
+Retain that result. The sample cannot settle the forecast.
+
+Test the unchanged timing rule separately on [CCES 2018](https://doi.org/10.25921/dyh7-sb91)
+using [Simonis et al.](https://doi.org/10.25923/w5xx-jz73)
+Tables 1–2 and section 2.2.1, and the same Adrift compendium.
+I have read [#279](https://github.com/DenisSergeevitch/whales2human/pull/279)
+and seen listing and count summaries. That PR measured pace
+changes and found two-path returns on drifts 4 and 17. Take all
+other files at those drifts with ≥50 Pm markers in nominal
+[0,60) s. Higher first-minute activity requirement than PASCAL
+to enrich for joint coverage. Exclude every file in #279.
+117 additional files, 15 dates, same SM3M #3 recorder on two
+deployments. The new survey is independent of 2016, not of
+other studies on the same 2018 dates. No audio inspected yet.
+
+Resample 256 to 96 kHz by 3/8. Keep the lag search and impose
+an additional bound of 9.1 m / 1450 m/s on accepted stereo
+candidates before assigning any history. Give all scores, plus
+the subset where every lag is negative and at least the 20°
+declination delay for a vertical 9.1 m array at 1500 m/s.
+This mimics a field screen under assumed channel order. The
+instrument may tilt. It cannot certify whale identity. Keep
+the three-date and two-drift support requirement and use only
+this new survey in its own score. Do not mix it with the
+development or empty reserved sample. Report each drift's
+contribution and the effect of removing dates used by #279.
+No further tuning for this transfer.
