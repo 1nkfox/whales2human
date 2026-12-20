@@ -16,6 +16,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @DenisSergeevitch · launch | [F01](theories/failed/rapid-invitation.md) | [S08](#s08-hawaiian-array), [S09](#s09-whalesonic), [S10](#s10-crow-study) · Field audio and methodological inspiration |
 | 2026-12-20 | @DenisSergeevitch · launch | [Current theories](theories/current/) and [README](README.md) | S01–S10 as linked above, [S11](#s11-cover) for artwork |
 | 2026-12-20 | @DenisSergeevitch · direct maintainer update | [Agent instructions and cover](LOG.md#contributions) | [S11](#s11-cover) · Restored the illustration for high-density displays. [S12](#s12-autoresearch) · Adapted the research loop for agents. No new whale data. |
+| 2026-12-20 | @siriusfreak · PR pending | [Positive control](theories/failed/positive-control.md) | [S23](#s23-norway-sonar-states) · Per-minute buzz, state and exposure labels of 12 tagged whales; counts only, no rows redistributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -78,6 +79,10 @@ The maintainer supplied the original 2688 × 1376 illustration. We used OpenAI i
 ## S12 Autoresearch
 
 Udit Goenka, [Autoresearch v2.2.2](https://github.com/uditgoenka/autoresearch/tree/050e30dc4ba0974b03f2873111b9901ec3211390/.agents/skills/autoresearch) (2026), [MIT license and copyright notice](.agents/skills/autoresearch/LICENSE). The [bundled skill](.agents/skills/autoresearch/SKILL.md) adapts the [Classic loop](https://github.com/uditgoenka/autoresearch/blob/050e30dc4ba0974b03f2873111b9901ec3211390/.agents/skills/autoresearch/autoresearch.md) for whale communication research. It derives the study design from the repository, records failed predictions, checks independent encounters and prepares a single contribution. Only the research workflow is included. This is a method credit.
+
+## S23 Norway sonar states
+
+**Saana Isojunno, Charlotte Curé, Petter Helgevold Kvadsheim, Frans-Peter Alexander Lam, Peter Lloyd Tyack, Paul Jacobus Wensveen and Patrick James O'Malley Miller**. [Sperm whales reduce foraging effort during exposure to 1–2 kHz sonar and killer whale sounds](https://doi.org/10.1890/15-0040), *Ecological Applications* (2016). Data: [doi:10.5061/dryad.241m4](https://doi.org/10.5061/dryad.241m4), version 1, [CC0](https://spdx.org/licenses/CC0-1.0.html). It is mirrored on [Zenodo record 5014421](https://zenodo.org/records/5014421), because Dryad's download endpoint refused automated requests. `spermwhale_sonar_state_series.csv`: MD5 `a1373c1f66e75b8287e298f1e1e8eb6a` (as listed by Dryad), SHA-256 `a799d02b8ef790b66005969f33911f926817a714216d50e3bd691a710e8e6797`. The 3S Norwegian–Dutch–French–UK research team collected the tag data, which the authors processed into per-minute states. We use `tagid`, `sfromtot`, `buzz`, `state` and `experiment` as a positive control for our own test design. No sperm whale coda data are involved.
 
 ## Adding credit
 

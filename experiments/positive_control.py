@@ -38,11 +38,9 @@ def outcome(series, m, kind):
     """None if not eligible, else whether the outcome happened."""
     prev = [series.get(m - j) for j in range(1, 6)]
     nxt = [series.get(m + j) for j in range(10)]
-    if any(x is None for x in prev + nxt):
-        return None
+    if any(x is None for x in prev + nxt) or not any(x["buzz"] for x in prev):
+        return None  # the same foraging eligibility for both outcomes
     if kind == "stop":
-        if not any(x["buzz"] for x in prev):
-            return None
         return not any(x["buzz"] for x in nxt)
     return any(x["state"] != nxt[0]["state"] for x in nxt[1:])
 
@@ -52,7 +50,7 @@ def analyse(tags, kind):
     for tag, s in tags.items():
         for m in sorted(s):
             lab = s[m]["exp"]
-            if lab in EXPOSURES + CONTROLS and (m - 1 not in s or s[m - 1]["exp"] != lab):
+            if lab in EXPOSURES + CONTROLS and m - 1 in s and s[m - 1]["exp"] != lab:
                 cues.append((tag, m, lab))
     cue_minutes = defaultdict(list)
     for tag, m, _ in cues:
@@ -135,6 +133,29 @@ def explore(tags):
           f"sign test one-sided p {sum(__import__('math').comb(len(both), k) for k in range(lower, len(both) + 1)) / 2 ** len(both):.4f}")
 
 
+def relaxed(tags):
+    """Exploratory: buzz in the previous 10 min; base rate from every Baseline minute of the same tag."""
+    def out(s, m):
+        prev = [s.get(m - j) for j in range(1, 11)]
+        nxt = [s.get(m + j) for j in range(10)]
+        if any(x is None for x in prev + nxt) or not any(x["buzz"] for x in prev):
+            return None
+        return not any(x["buzz"] for x in nxt)
+    recs = []
+    for tag, s in tags.items():
+        base = [b for j in s if s[j]["exp"] == "Baseline" for b in [out(s, j)] if b is not None]
+        for m in sorted(s):
+            lab = s[m]["exp"]
+            if lab in EXPOSURES + CONTROLS and m - 1 in s and s[m - 1]["exp"] != lab:
+                y = out(s, m)
+                if y is not None and len(base) >= 10:
+                    recs.append({"type": lab, "y": y, "p": sum(base) / len(base)})
+    for name, labels in (("exposures", EXPOSURES), ("controls", CONTROLS)):
+        sub = [r for r in recs if r["type"] in labels]
+        O, E, ratio, p = score(sub)
+        print(f"  Relaxed, {name}: {len(sub)} cues, O {O}, E {E:.2f}, O/E {ratio:.2f}, p {p:.4f}")
+
+
 def main(path):
     tags = load(path)
     print(f"{len(tags)} tags, {sum(len(s) for s in tags.values())} minutes")
@@ -142,6 +163,7 @@ def main(path):
     report(tags, "state", "Secondary: behavioural state changes within 10 minutes", False)
     if "--explore" in sys.argv:
         explore(tags)
+        relaxed(tags)
 
 
 if __name__ == "__main__":
