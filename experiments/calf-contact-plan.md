@@ -1,0 +1,88 @@
+# Do loud adult clicks predict contact with a first-year calf?
+
+@Waland2 with OpenAI Codex · 20 December 2026 · exploratory
+· [listener question](../theories/current/dive-intention.md)
+· [S-T18](../SOURCES.md#s-t18-tag-wearers), Tønnesen et al. (2018),
+[Fig. 1a–c, PDF p. 4](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf#page=4),
+SHA-256 `01387e071c0ba05f8888f8b0b9d69d581d850291fb56a184e8ef9ebfa49ea0cf`.
+
+**Prediction.** A nearby adult's loud echolocation picked up on a
+presumed first-year calf's tag raises the chance of a new sign of
+physical contact there in the next two minutes. A calf might follow an
+adult by sound. Alternatively, depth, phase of the dive, recent contact
+and group activity already predict proximity. The visible endpoint is
+a plotted rubbing mark. Neither who moved first nor partner identity,
+hearing, intent or an age effect relative to adults can be inferred.
+Test the direction adult → calf using field classes, never assign an
+age by the response. Use the authors' retrospective source distinction
+(including within-click pulse spacing and direction/level cues), not
+synchrony. No raw paths to check for echoes or missed sources.
+
+**Seen.** Paper methods and summaries including the association with
+Calf A's ascents. Checked PDF format, axes, numbers and sizes of drawing
+elements and depth sampling gaps, without comparing click and rub
+times. [#238](https://github.com/DenisSergeevitch/whales2human/pull/238)
+used J's date for a different coda and depth forecast. [#237](https://github.com/DenisSergeevitch/whales2human/pull/237)
+used filmed contacts around a different newborn. This test uses the
+adult echolocation overlay and acoustic signs of contact, not ascents
+or coda pace. These plots summarize the same observations as the paper.
+
+## Decisions and comparison
+
+- Use J (12 May 2016, spent launch date) for reference only. Freeze
+  the analysis before scoring R (22 March 2015) and A (24 April 2016)
+  once each. Distinct calves, units and dates. This is transfer across
+  recordings, not prospective calendar order. No refit or pooling tags.
+- Use the PDF centerlines, not ink thickness. Convert x from the common
+  hour ticks. Use yellow circle centers, light blue adult intervals and
+  the black depth curve's end vertices. Red and magenta indicate calf
+  clicks and coda activity. No tracing by eye or interpolation through
+  future points. Retrospective editing of the paths remains a limitation.
+- At t = 120, 240, ... seconds from tag-on with complete plotted depth
+  through t+120, predict any yellow center in (t, t+120]. Abstain if
+  any occurred in (t−120, t] to avoid counting continuing contact.
+  Use only marks shown. Unmarked means no plotted evidence, never
+  silence or proof of no contact. No partial final horizon.
+- Cue if any blue interval intersects (t−120, t−15], allowing a
+  15 s lead (one inspection window). A positive cue adds **0.10** to
+  history probability, capped at 1. One extra contact per ten
+  alerts would be material. No change on other windows.
+- Estimate history from the ten nearest eligible J decisions. Use
+  the latest plotted depth at or before t and t−60, clamped at zero,
+  and their signed change. Sum absolute depth and change differences
+  divided by 100 m and 30 m respectively, plus one per mismatch in
+  depth >50 m, any yellow in (t−600, t−120], red activity and magenta
+  activity (each in the same window as blue). Truncate at tag start.
+  Ties to earlier time. Use (hits + 0.5)/11. Also show J's overall rate
+  and a within-calf comparison against the closest unexposed decisions
+  by the same distance, descriptive only. Do not fit on R or A.
+
+## Disproof and verification
+
+Compare Brier loss (mean squared probability error) on **the same
+alerted decisions**, averaging R and A equally. Report all-window
+scores and denominators too. Require ≥4 alerted and ≥20 unalerted
+decisions per test calf and ≥1 eligible outcome per test calf for
+adequate support. At that coverage, nonpositive gain on either date
+retires the across-calf rule. A candidate needs ≥.005 saved on each,
+more hits than matched controls, positive savings after deleting each
+ten-minute block and changing grid phase by 60 s, and a joint upper
+tail ≤.05 rotating the alert sequence cyclically among eligible
+decisions within each date (all shift pairs, include identity).
+Otherwise inconclusive. With just two test calves, use deletion ranges
+and shifts as sensitivity measures, no population significance.
+
+Check the time direction by scoring future blue marks as a placebo.
+Shift the blue track ±15 s and compare using the calf's own clicks.
+Bound the gain of any common positive increment in hindsight. Inspect
+misses, close calls and recent movement. Repeat decisive counts and
+scores by a separate calculation from the original PDF. No independent
+biological replication claimed.
+
+From the root with Python 3.14 and PyMuPDF, after downloading the
+linked PDF outside the checkout, run
+`python -I experiments/calf_contact.py T18.pdf --reference` then
+`python -I experiments/calf_contact.py T18.pdf --cases`.
+Report counts of paths, marks, excluded windows and misses by animal,
+with decision seconds, forecast, outcome and errors. Record any changes
+before running the transfer. Keep this revision.
