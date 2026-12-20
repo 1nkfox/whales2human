@@ -75,3 +75,15 @@ from the project root with the two original tables outside the checkout.
 Recalculate independently from source rows, perturb hidden fields to
 test the boundary, and stop after this test. A new attribution test
 would need independently localized calls and blind waveform marks.
+
+## Annotation check added before scoring
+
+After the first commit a structural scan found 12 of 2,413 selected
+S19A rows with an in-range IPI beyond nClicks. No split scores examined.
+Keep the primary test unchanged. Also report its rate restricting both
+A calls to equal counts, identical full gap sequences and exactly the
+first nClicks slots in range, with all three calls strictly separated
+in S01 (last annotated click before the next start). This retrospective
+check cannot be used to issue flags. Report how many scored flags touch
+an overrun, and how many survive the combined restriction. Matching
+lengths cannot prove that the columns preserve click order.
