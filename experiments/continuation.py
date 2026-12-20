@@ -214,6 +214,59 @@ def strat(ops, feat="m", key="day"):
     return rd, tot
 
 
+def coverage_bounds(ops, key="day", label=""):
+    """Post hoc (after review): no source documents exhaustive annotation of B, so
+    y=0 is unknown, not silence. Only y=1 is observed. Report worst-case bounds
+    on the stratified difference and the differential under-annotation needed
+    to reverse the sign of the frozen-rule value.
+    """
+    by = defaultdict(lambda: [0, 0, 0, 0])
+    for o in ops:
+        c = by[o[key]]
+        if o["m"]:
+            c[0] += o["y"]; c[1] += 1
+        else:
+            c[2] += o["y"]; c[3] += 1
+
+    def mh(k1=1.0, k0=1.0, lo=None):
+        num = den = 0.0
+        for a, n1, b, n0 in by.values():
+            if n1 and n0:
+                if lo is None:
+                    r1, r0 = min(1.0, a/n1/k1), min(1.0, b/n0/k0)
+                elif lo:
+                    r1, r0 = a/n1, 1.0
+                else:
+                    r1, r0 = 1.0, b/n0
+                w = n1*n0/(n1+n0)
+                num += w*(r1 - r0); den += w
+        return num/den if den else float("nan")
+    tot = [sum(c[i] for c in by.values()) for i in range(4)]
+    print(f"{label}coverage bounds (post hoc): observed continuations are lower bounds, "
+          f"match >= {tot[0]}/{tot[1]}, mismatch >= {tot[2]}/{tot[3]}; "
+          f"unknown outcomes {tot[1]-tot[0]} + {tot[3]-tot[2]}")
+    lo, hi, obs = mh(lo=True), mh(lo=False), mh()
+    # k = share of true continuations annotated after a match / after a mismatch.
+    # Equal shares keep the sign; search for the ratio that brings the value to zero.
+    a, b = 0.5, 1.0
+    if obs < 0:
+        f = lambda k: mh(k1=k)
+    else:
+        f = lambda k: mh(k0=k)
+    assert (f(a) < 0) != (f(b) < 0), "no sign change for annotated share in [0.5, 1]"
+    for _ in range(60):
+        m = (a+b)/2
+        if (f(m) < 0) == (f(a) < 0):
+            a = m
+        else:
+            b = m
+    arm = "match" if obs < 0 else "mismatch"
+    print(f"{label}  stratified difference by {key}: {obs:+.4f} if unannotated = silent; "
+          f"worst-case bounds {lo:+.4f} to {hi:+.4f}; sign reverses if a true {arm} "
+          f"continuation is annotated {1-a:.1%} less often (relative) than in the other arm")
+    return lo, hi, 1-a
+
+
 def boot_rd(ops, reps=2000, seed=1):
     recs = sorted({(o["day"], o["rec"]) for o in ops})
     groups = defaultdict(list)
@@ -242,6 +295,7 @@ def transfer(train, test, label, key="day"):
     print(f"{label}: n {len(test)}, baseline {lb:.5f}, +match {la:.5f}, gain {lb-la:+.5f} bits; "
           f"match coefficient (std units) {aug[2][-1]:+.4f}")
     strat(test, key=key)
+    coverage_bounds(test, key, "  ")
 
 
 def main():
@@ -261,6 +315,7 @@ def main():
     rd, tot = strat(ops)
     lo, hi, nr = boot_rd(ops)
     print(f"  pooled difference, recording bootstrap over {nr} recordings: 95% {lo:+.4f} to {hi:+.4f}")
+    coverage_bounds(ops, "day", "  ")
     summarize(lodo(ops, "m"), "primary LODO")
     omit_refit(ops, "m", "  primary")
     both = [o for o in ops if o["p"] is not None]

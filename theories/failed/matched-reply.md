@@ -1,6 +1,10 @@
 # T-131 · Does a matched reply keep the other whale calling?
 
-**No, not beyond what the other whale was already doing.** Whale B makes a coda and another voice A answers. B called again within 10 s in **192 of 243** cases when A's coda copied B's type and in **180 of 223** when it did not. The date-stratified difference was **−0.051**, the opposite of the prediction. Adding the match to a forecast built from recent calling made held-out dates worse by **0.006 bits** on average, improving only 2 of 5 scored dates. On the separate 2023 birth encounter, B continued more often after a match (339/515 vs 202/341). The frozen forecast still gained nothing (−0.0007 bits), because the calling rate already explained the difference. This is a failed forecast on these annotations, not a statement about what matching means to whales.
+Status: **inconclusive** after review. The page stays in the failed folder so that existing links still work. See [Coverage](#coverage-post-hoc-after-review).
+
+**Inconclusive. These annotations cannot score the outcome. After review, the earlier "failed" verdict is withdrawn.** Whale B makes a coda and another voice A answers. The test asks whether B calls again within 10 s. Neither S01 nor S05 documents that B's calls were annotated exhaustively, so a case with no annotated B coda is *unknown*, not silence. Only continuations are observed: at least **192 of 243** after a match and at least **180 of 223** after a mismatch. If unannotated time is treated as silence, the date-stratified difference is **−0.051**. The worst-case range is **−0.229 to +0.178**. The sign reverses if true continuations after a match are annotated just **6.2 %** less often (relative) than after a mismatch. The forecast gains below rest on the same assumption. Nothing here supports the hypothesis, and nothing here shows it is false. The coverage analysis is post hoc.
+
+*Earlier version (frozen rule, unannotated = silent), kept for the record:* "No, not beyond what the other whale was already doing." Whale B makes a coda and another voice A answers. B called again within 10 s in **192 of 243** cases when A's coda copied B's type and in **180 of 223** when it did not. The date-stratified difference was **−0.051**, the opposite of the prediction. Adding the match to a forecast built from recent calling made held-out dates worse by **0.006 bits** on average, improving only 2 of 5 scored dates. On the separate 2023 birth encounter, B continued more often after a match (339/515 vs 202/341). The frozen forecast still gained nothing (−0.0007 bits), because the calling rate already explained the difference. This is a failed forecast on these annotations, not a statement about what matching means to whales.
 
 @Takexito · [PR #131](https://github.com/DenisSergeevitch/whales2human/pull/131) · [Plan, frozen before scoring](../../experiments/continuation-plan.md) · [Script](../../experiments/continuation.py) · [How to reproduce](../../experiments/README.md#matched-replies)
 
@@ -39,6 +43,21 @@
   - 1,519 cross-role adjacent pairs, of which 631 overlapped, 34 started more than 8 s later and 6 had fewer than 3 clicks.
   - In 320, B had already called again. In 62, coverage ended too soon.
 
+## Coverage (post hoc, after review)
+
+The frozen plan abstained only when a recording had no annotated start 10 s or more after the reply. That shows the recording continued. It does not show that every coda by B was annotated. The [methods](../../experiments/README.md#which-recordings-count) call the S01 dialogue table a partial annotation. For S05 we found no documented coverage either. Under the [coverage rule](../../AGENTS.md), `y = 0` therefore cannot be scored as silence. The script now also reports what is still identified:
+
+| Sample | Observed continuations, match | Mismatch | Unknown (match + mismatch) | Stratified difference if unannotated = silent | Worst-case bounds | Sign reverses if continuations in one arm are annotated less often by |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| S01 development | ≥ 192/243 | ≥ 180/223 | 51 + 43 | −0.051 by date | −0.229 to +0.178 | 6.2 % in the match arm |
+| Same, click count only | ≥ 210/265 | ≥ 162/201 | 55 + 39 | −0.043 | −0.226 to +0.183 | 5.3 % in the match arm |
+| S05, by segment | ≥ 339/515 | ≥ 202/341 | 176 + 139 | +0.033 | −0.354 to +0.387 | 5.2 % in the mismatch arm |
+| S01 later dates | ≥ 68/74 | ≥ 36/42 | 6 + 6 | +0.046 | −0.099 to +0.145 | 8.9 % in the mismatch arm |
+
+- If annotators missed the same share of true continuations in both arms, every stratified difference would keep its sign. But a gap of about 5–9 % between the arms reverses each sign. For example, a matching A coda might be credited to B, or the reverse. We have no measurement that rules out such a gap.
+- The plan's failure condition (mean gain ≤ 0 or stratified difference ≤ 0) and its candidate condition both need the `y = 0` labels. Neither can be established. Under the plan's own rule, that leaves the result **inconclusive**.
+- The forecast gains (−0.0058 bits in development, −0.0007 on S05) are reported only under the same unannotated = silent assumption. They are not evidence either way.
+
 ## Two cases
 
 Rows include the header and come from [S01](../../SOURCES.md#s01-dominica-dialogues) tag 106a, 16 April 2014.
@@ -51,7 +70,7 @@ Rows include the header and come from [S01](../../SOURCES.md#s01-dominica-dialog
 ## Limits
 
 - Roles are local annotator labels and may pool animals. We cannot show that B heard A.
-- A continuation may be unannotated even when the recording continues.
+- A continuation may be unannotated even when the recording continues. That is why the result is inconclusive; see [Coverage](#coverage-post-hoc-after-review).
 - The S01 dates were already used by many PRs for other outcomes, so the development analysis is exploratory.
 - S05 is a different year and annotation team, but it is a single encounter.
 - The 0.10 rhythm tolerance is coarse and was not tuned.
@@ -61,5 +80,7 @@ Rows include the header and come from [S01](../../SOURCES.md#s01-dominica-dialog
 A separate implementation loaded the CSVs into SQLite and selected opportunities with self-joins, sharing no code with the script. It reproduced all 466 development opportunities row by row, with the same match labels and outcomes. It also matched the S05 counts (339/515 and 202/341) and the later-date counts (68/74 and 36/42). It is a calculation check on the same data, not a replication.
 
 ## What would change this
+
+Documented coverage first: a recording in which every coda by B is annotated through the response window, or an audit of a random sample of `y = 0` windows in the source audio, scored blind to the match label. Then:
 
 An encounter with independently localised callers, where B's continuation could be scored against its own rhythm. For example, a whale that usually keeps calling should fall silent more often after a mismatch than its own rate predicts.
