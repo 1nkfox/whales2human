@@ -2444,3 +2444,24 @@ Run the [independent check](clan_depth_check.py) after the two corrected
 runs have verified the inputs. It rebuilds cases and both forecasts from
 those inputs without importing the scorer. Expect exclusions 2383, 2550,
 2554 and `matched 461` with maximum discrepancy below 10⁻⁸.
+## Voice and reply
+
+T-PRNUM asks whether a coda in the voice the tag wearer just answered makes a wearer start within 3 s more likely than a different voice. Voice is the median within-click pulse interval. See the [frozen plan](voice-reply-plan.md) and the [result](../theories/failed/voice-reply.md). Put the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table in `$D/S19A` and [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` in `$D/S01`. Both scripts verify SHA-256. Tested with Python 3.12 and NumPy 2.2.2. The checker uses only the standard library.
+
+```sh
+python3 -m venv "$D/voice-env"
+"$D/voice-env/bin/python" -m pip install numpy==2.2.2
+"$D/voice-env/bin/python" -I experiments/voice_reply.py --self-test
+"$D/voice-env/bin/python" -I experiments/voice_reply.py "$D" --details
+"$D/voice-env/bin/python" -I experiments/voice_reply.py "$D" --strict
+python3 -I experiments/voice_reply_check.py "$D"
+```
+
+The main run prints:
+
+- tag dates from the S01 `Date` column, for example `sw115b 2016-04-24`;
+- 457 cross-view duplicate rows, 281 of them wearer rows;
+- the development exclusions, ending in `reconciled: 1687 + 189 = 1876`;
+- the per-date table on the result page.
+
+It then prints the leave-one-date-out lines and `date-mean gain -0.006757678; positive on 4/6; coef > 0 in 0/6 folds`. Next come `MH risk difference same - different -0.157146278` and the shuffle line (p = 0.9370). It also prints the dominant-date refit (`-0.020562121`), the two coverage bounds (`-0.006815418` and `-0.005239210`) and `VERDICT (development): fails`. The secondary block covers the spent dates. `--details` then lists every retained case with its IPIs. `--strict` repeats the analysis with exact float band edges. It gives 182 known cases, a gain of `-0.005632641`, an MH difference of `-0.135548064` and `VERDICT (development): evidence gap`, because 2015-03-19 drops to four same-voice cases. The checker prints the same counts, gains, coefficients and bounds to nine decimals. Both scripts accept `--cases PATH`, and their outputs for all 2,510 candidates are identical.
