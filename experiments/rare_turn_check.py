@@ -5,10 +5,13 @@ plain lists, the duplicate flags use a dictionary of click-count buckets, and th
 sample indices use integer arithmetic (ticks * fs_num // (SEC * fs_den)). Turning is
 summed in an explicit loop. Ridge is solved as an augmented least-squares problem
 ([Z; sqrt(n * lambda) I] b = [y; 0], intercept unpenalized via centering) instead
-of the normal equations. Prints counts and the primary scores to compare.
+of the normal equations. Every CSV and MAT input is checked against the same
+SHA-256 manifests as the scorer before it is parsed; a mismatch or an unlisted
+file stops the run. Prints counts and the primary scores to compare.
 Usage: python -I experiments/rare_turn_check.py "$D" [--selftest]
 """
 import csv
+import hashlib
 import math
 import sys
 from collections import defaultdict
@@ -29,6 +32,40 @@ FILES = {t: f"sw{'14' if t[0] == '1' and t[:3] in ('106', '114', '119') else '16
                    "090b", "091a", "091b", "100a", "100b", "133a", "133b")}
 
 
+MANIFESTS = ("inputs.sha256", "recipient/inputs.sha256", "paired-opening.sha256")
+
+
+def load_manifests(here=Path(__file__).resolve().parent):
+    """Map 'dir/name' and bare 'name' to the expected SHA-256 (same lookup as the scorer)."""
+    want = {}
+    for m in MANIFESTS:
+        with open(here / m, encoding="utf-8") as fh:
+            for line in fh:
+                if line.strip():
+                    digest, rel = line.split()
+                    want[rel] = digest
+                    want[rel.rsplit("/", 1)[-1]] = digest
+    return want
+
+
+WANT = load_manifests()
+
+
+def verified(path):
+    """Return path if its SHA-256 matches the manifest; raise otherwise."""
+    path = Path(path)
+    expect = WANT.get(f"{path.parent.name}/{path.name}") or WANT.get(path.name)
+    if expect is None:
+        raise SystemExit(f"Input not in any manifest: {path.parent.name}/{path.name}")
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for block in iter(lambda: fh.read(1 << 20), b""):
+            h.update(block)
+    if h.hexdigest() != expect:
+        raise SystemExit(f"SHA-256 mismatch for {path.parent.name}/{path.name}")
+    return path
+
+
 def to_ticks(text):
     whole, _, frac = text.partition(".")
     frac = (frac + "0" * 7)
@@ -40,14 +77,14 @@ def to_ticks(text):
 
 def read(root):
     nums = {}
-    for r in csv.reader(open(root / "S01/DominicaCodas.csv", encoding="utf-8-sig")):
+    for r in csv.reader(open(verified(root / "S01/DominicaCodas.csv"), encoding="utf-8-sig")):
         if r[0] != "codaNUM2018":
             d, m, y = r[1].replace("/", "-").split("-")
             nums[r[0]] = f"{y}-{m}-{d}"
-    s19 = csv.DictReader(open(root / "S19A/dswp-2014-2016-retagged-maor-2025.csv"))
+    s19 = csv.DictReader(open(verified(root / "S19A/dswp-2014-2016-retagged-maor-2025.csv")))
     link = {(r["REC"], f"{float(r['TsTo']):.3f}"): r["codaNUM2018"] for r in s19}
     out, seen = [], defaultdict(set)
-    for k, r in enumerate(csv.DictReader(open(root / "S01/sperm-whale-dialogues.csv"))):
+    for k, r in enumerate(csv.DictReader(open(verified(root / "S01/sperm-whale-dialogues.csv")))):
         n = int(r["nClicks"])
         g = [to_ticks(r[f"ICI{j}"]) for j in range(1, n)]
         t = [to_ticks(r["TsTo"])]
@@ -80,7 +117,7 @@ def flags(rows):
 
 class Sensor:
     def __init__(self, path, tag):
-        m = loadmat(path, squeeze_me=True, variable_names=["p", "pitch", "head", "fs"])
+        m = loadmat(verified(path), squeeze_me=True, variable_names=["p", "pitch", "head", "fs"])
         fs = Fraction(str(float(m["fs"])))
         self.num, self.den = fs.numerator, fs.denominator
         n = m["p"].size
@@ -247,8 +284,29 @@ def selftest():
     finally:
         FILES.clear()
         FILES.update(FILES_SAVE)
+    # Hash gate: an unlisted file and a listed name with other contents are both refused.
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        for rel in ("S01/not-listed.csv", "S01/DominicaCodas.csv", "S01/sperm-whale-dialogues.csv",
+                    "S06/sw14_106aprh10.mat"):
+            fake = Path(tmp) / rel
+            fake.parent.mkdir(exist_ok=True)
+            fake.write_bytes(b"tampered\n")
+            try:
+                verified(fake)
+            except SystemExit:
+                pass
+            else:
+                raise AssertionError(f"unverified input accepted: {rel}")
+        try:
+            read(Path(tmp))
+        except SystemExit:
+            pass
+        else:
+            raise AssertionError("read() parsed unverified CSVs")
     print("selftest OK: no sample after t0 enters a feature; flagged history blocks; "
-          "a mark after t0 cannot veto; a mark at t0 - 1 ms does")
+          "a mark after t0 cannot veto; a mark at t0 - 1 ms does; "
+          "unlisted or modified CSV/MAT inputs are refused")
 
 
 def main():

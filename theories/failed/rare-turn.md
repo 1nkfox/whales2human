@@ -85,7 +85,8 @@ On 133b (2016-05-12), rows 3770 and 3775 were 8- and 6-click codas, with rarity 
 1. Duplicate blocking was widened after the first run from "flagged row ends in the history" to "any flagged click in the history", to follow the maintainer's cohort rule. Both are reported.
 2. The log-depth run is post hoc and labelled as such.
 3. Code fix after review, no change to any number: the scorer used to fit before its fewer-than-20-cases check. An empty later cohort, for example with every later sensor file missing, crashed it instead of reporting `INCONCLUSIVE`. It now skips scoring and reports `INCONCLUSIVE` when either split is empty. `rare_turn.py --selftest` covers that path on synthetic data. All published outputs were re-run and are byte-identical.
-4. The plan links S19A with a wrong anchor (`#s19a-dominica-retagged-ipis`). The correct entry is [S19A](../../SOURCES.md#s19a-retagged-deployment). The frozen plan is unchanged.
+4. Code fix after review, no change to any number: as first published, `rare_turn_check.py` did not verify its inputs, although this page said both scripts do. It now checks the SHA-256 of every CSV and MAT file against the scorer's three manifests before parsing, and it refuses modified copies. Its output on the pinned inputs is byte-identical.
+5. The plan links S19A with a wrong anchor (`#s19a-dominica-retagged-ipis`). The correct entry is [S19A](../../SOURCES.md#s19a-retagged-deployment). The frozen plan is unchanged.
 
 ## Reproduce
 
