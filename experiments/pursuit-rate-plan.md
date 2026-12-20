@@ -95,3 +95,14 @@ any window that crosses a reported 2017 experimental run (Tables 3.7–8).
 Selection based on full records means these are conditional forecasts
 on a curated sample. No continuous coverage implied. Use population
 mean and SD on the training rate-model rows for the extra effort control.
+
+## Before the reserved run
+
+At 8010be2, all three 2005 recipients lost (294 cases, C .2046430,
+F .2297444, tail .589). The preplanned opposite update scored .1939915.
+A tag-specific rate offset coupled to a recipient's persistent activity
+could mimic this apparent 5.2% saving. Before either reserved date,
+apply the exact same depth-band rotations to that opposite sign too.
+This is a diagnostic of the rival only. No change to the forecast or
+acceptance rule. See also [#102](https://github.com/DenisSergeevitch/whales2human/pull/102)
+on a different apparent subgroup effect in 2005.

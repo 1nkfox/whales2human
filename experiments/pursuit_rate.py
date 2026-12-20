@@ -237,6 +237,8 @@ def run(rows, days, details):
                 print("omit", label, group, len(keep), f"{gain(keep, cue):+.7f}")
     describe("combined", all_cases, cue)
     rotate(all_cases, pool, cue)
+    print("opposite", end=" ")
+    rotate(all_cases, pool, {k: -v for k, v in cue.items()})
 
 
 if __name__ == "__main__":
