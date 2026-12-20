@@ -19,7 +19,7 @@ folds. (Earlier version, after three review fixes: 11/41 vs 94/228,
 
 Under the frozen rule a gain ≤ 0 or a risk difference ≤ 0 is a failure,
 so the verdict is still **fails**. These are the revised numbers after
-four post hoc corrections made in review (see [Revision](#revision)). The
+five post hoc corrections made in review (see [Revision](#revision)). The
 first-scored version (13/52 vs 106/252, −0.185, interval −0.477 to
 −0.023) suggested a reliable **opposite** association. After the
 corrections the interval includes zero, and dropping one tag view
@@ -99,8 +99,25 @@ outcome.
 with every coda on the other tags (equal click count, every gap within
 2 ms). This flagged 457 rows on both sides, 281 of them wearer rows.
 Blocking every case whose 30 s history or 3 s target touched a flagged
-row removed **60 development cases** (59 history, 1 target) and 32 later
-cases (first-scored version: 66 development cases, 65 history and 1 target).
+row removed **62 development cases** (61 history, 1 target) and 32 later
+cases (earlier version after three review fixes: 60, 59 history and 1
+target; first-scored version: 66 development cases, 65 history and 1
+target).
+
+**Disputed wearer codas in the wearer IPI (post hoc, review fix 5).**
+The duplicate block looks back only 30 s, but the wearer IPI is the
+median of the latest five finished wearer codas with an IPI, however
+old. A flagged wearer coda older than 30 s could therefore set the size
+label of an eligible case. Flagged wearer codas are now excluded from
+the wearer IPI. If no unflagged contributor remained, the case would
+abstain as `wearer IPI only flagged` (0 cases). On the development
+dates, 75 candidates had a flagged coda among the latest five under the
+old rule. Under the old rule, all 75 were already excluded: 57 as
+duplicate in history and 18 as close voices. No retained case had one.
+After the fix, 5 move from duplicate in history to close voice and 7
+the other way (on the later dates, 1 each way). The retained cases, their
+labels and every score are therefore unchanged. The first-scored rule
+is kept as a sensitivity (`--wearer-ipi all`).
 
 | Development candidates (non-wearer codas) | Count | First-scored version |
 | --- | ---: | ---: |
@@ -109,8 +126,8 @@ cases (first-scored version: 66 development cases, 65 history and 1 target).
 | Cue overlaps the wearer's last coda | 243 | 267 |
 | Wearer already calling during the cue | 232 | 220 |
 | No IPI | 1 | 1 |
-| Caller within 0.10 ms of the wearer | 128 | 152 |
-| Duplicate in history | 59 | 65 |
+| Caller within 0.10 ms of the wearer | 126 (earlier version 128) | 152 |
+| Duplicate in history | 61 (earlier version 59) | 65 |
 | Duplicate in target | 1 | 1 |
 | **Retained** (known outcome + unknown) | **272** (267 + 5) | 307 (304 + 3) |
 | **Total** | **1,876** | 1,876 |
@@ -203,7 +220,7 @@ another non-wearer start within 3 s after 10/41 larger-caller cues and
   caller. The table cannot separate interleaved callers from off-axis
   distortion of a single caller's IPI. It therefore cannot show that a
   non-wearer's class is stable from one coda to the next.
-- 128 development codas lay within 0.10 ms of the wearer and were not
+- 126 development codas lay within 0.10 ms of the wearer and were not
   used. Some may be other whales of the wearer's size.
 
 ## Independent check
@@ -216,8 +233,8 @@ fixes were then applied to both scripts, each with its own synthetic
 self-test. After the fixes, both scripts still give the same disposition
 to all **2,510** candidate codas. Every Brier score, gain, coefficient,
 MH difference, bound and dominant-date value agrees to nine printed
-decimals. The fourth fix (coverage) was applied to both scripts the same way,
-with self-tests, and agreement was rechecked. The checker does not
+decimals. The fourth and fifth fixes (coverage, flagged wearer IPI) were applied to
+both scripts the same way, with self-tests, and agreement was rechecked. The checker does not
 repeat the post hoc review checks. This
 checks the calculation on the same recordings. It is not a replication.
 
@@ -262,6 +279,7 @@ after each cumulative step:
 | 2. Wearer coda running through the cue | 272 (269) | 11/41 | 94/228 | −0.144 (−0.477, +0.101) | −0.002601 | 5/6 | fails |
 | 3. Exact IPI band | 272 (269) | 11/41 | 94/228 | −0.144 (−0.477, +0.101) | −0.002601 | 5/6 | fails |
 | 4. Coverage within 30 s after the horizon (second review) | 272 (267) | 11/41 | 94/226 | −0.146 (−0.477, +0.098) | −0.002571 | 5/6 | fails |
+| 5. No flagged wearer coda in the wearer IPI (second review) | 272 (267) | 11/41 | 94/226 | −0.146 (−0.477, +0.098) | −0.002571 | 5/6 | fails |
 
 Step 3 changed no label. The gain differs from step 2 only in the
 twelfth decimal place, and the dominant-date gain moved from −0.007997327
@@ -276,4 +294,11 @@ hoc in both scripts with synthetic self-tests. Step 4: a non-reply was
 accepted from any later coda in the recording, however late. That does
 not show coverage of the 3 s window (see the coverage paragraph under
 [Who qualified](#who-qualified)). The frozen rule is the `--coverage any`
-sensitivity.
+sensitivity. Step 5: a duplicate-flagged wearer coda older than the 30 s
+history block could still enter the wearer IPI (see
+[Who qualified](#who-qualified)). It changed only the reasons of 12
+excluded development candidates, not the retained cases or any score.
+Every sensitivity above (`--strict`, `--ipi`, `--end-rule`,
+`--coverage`) was re-run after step 5 and gives the same retained cases
+and scores as after step 4; only the split between close-voice and
+duplicate exclusions moves.

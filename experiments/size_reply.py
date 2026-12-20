@@ -46,11 +46,12 @@ END_RULE = "gaps"  # "columns" (sensitivity): only codas with more than 40 gaps
 # pre-set ACTIVE/LOOK window, not tuned on outcomes. COVER = None is the frozen rule
 # (any later coda, however late), kept as a sensitivity (--coverage any).
 COVER = 30.0
+FLAGGED_IPI = False  # post hoc fix 5; True: flagged wearer codas may enter the IPI (--wearer-ipi all)
 EPS, LAM, SEED = 1e-9, 1.0, 20261220
 REASONS = ["no focal label", "end unknown", "no recent wearer coda", "cue overlaps wearer coda",
            "wearer already calling", "no IPI",
            "voice close to wearer", "duplicate in history",
-           "duplicate in target"]
+           "duplicate in target", "wearer IPI only flagged"]
 
 
 class Coda:
@@ -190,18 +191,29 @@ def case(c, stream):
     if any(x.focal == 1 and x is not c and x.start <= t0
            and (x.start >= c.start or x.end > c.start) for x in stream):
         return dict(res, reason="wearer already calling")
-    wv = [x for x in sorted(wear, key=lambda x: (x.end, x.row)) if x.ipi is not None][-NWEAR:]
-    if c.ipi is None or not wv:
+    # Post hoc (review fix 5): a duplicate-flagged wearer coda has a disputed credit and
+    # never contributes to the wearer IPI, however old (the history block covers only
+    # LOOK s). FLAGGED_IPI = True restores the first-scored rule (sensitivity).
+    wsort = [x for x in sorted(wear, key=lambda x: (x.end, x.row)) if x.ipi is not None]
+    old_wv = wsort[-NWEAR:]
+    wv = old_wv if FLAGGED_IPI else [x for x in wsort if not x.flag][-NWEAR:]
+    res["flag_in_ipi"] = any(x.flag for x in old_wv)
+    if c.ipi is None or not wsort:
         return dict(res, reason="no IPI")
-    wipi = statistics.median(x.ipi for x in wv)
-    d = c.ipi - wipi
-    if close_to_wearer(d):
-        return dict(res, reason="voice close to wearer")
-    big = 1 if d > 0 else 0
+    # If every IPI contributor is flagged, the size label is undefined; the frozen
+    # duplicate blocks still take precedence so their counts keep their meaning.
+    if wv:
+        wipi = statistics.median(x.ipi for x in wv)
+        d = c.ipi - wipi
+        if close_to_wearer(d):
+            return dict(res, reason="voice close to wearer")
+        big = 1 if d > 0 else 0
     if any(x.flag and x.start <= t0 and x.end >= t0 - LOOK for x in stream):
         return dict(res, reason="duplicate in history")
     if any(x.flag and t0 < x.start <= t0 + H for x in stream):
         return dict(res, reason="duplicate in target")
+    if not wv:
+        return dict(res, reason="wearer IPI only flagged")
     feats = [math.log10(t0 - w.end), math.log10(max(c.start - w.end, 0.001)),
              sum(1 for x in wear if x.end >= t0 - LOOK),
              sum(1 for x in done if x.focal == 0 and x.end >= t0 - LOOK) + 1,
@@ -221,7 +233,10 @@ def case(c, stream):
     other_next = int(first is not None and first.focal == 0 and first.start <= t0 + H)
     # post hoc (review): position of the cue in the non-wearer run since the wearer's last coda
     pos = 1 + sum(1 for x in done if x.focal == 0 and x.start >= w.end)
+    old_d = c.ipi - statistics.median(x.ipi for x in old_wv) if old_wv else None
+    old_lab = None if old_d is None or close_to_wearer(old_d) else int(old_d > 0)
     return dict(res, reason=None, big=big, x=feats, y=y, w=w, wipi=wipi, d=d,
+                old_lab=old_lab,
                 other_next=other_next, pos=pos, y_any=y_any, next_gap=next_gap)
 
 
@@ -408,6 +423,16 @@ def analyse(root, nshuf, details, cases_path=None):
         for r in REASONS:
             print(f"  excluded {r}: {why[r]}")
         print(f"  retained {len(kept)} = {kn} known outcome + {len(kept) - kn} unknown outcome")
+        fa = Counter(c["reason"] or "retained" for c in cs if c.get("flag_in_ipi"))
+        print(f"  post hoc wearer IPI: {sum(fa.values())} candidates had a flagged wearer coda "
+              f"among the latest five with an IPI: " + ", ".join(f"{k} {v}" for k, v in sorted(fa.items())))
+        fi = [c for c in kept if c["flag_in_ipi"]]
+        ch = [c for c in fi if c["old_lab"] != c["big"]]
+        print(f"  post hoc wearer IPI: {len(fi)} retained cases had a flagged wearer coda among "
+              f"the latest five (now excluded); label differs from the old rule in {len(ch)} "
+              f"(now larger {sum(c['big'] for c in ch)}, now smaller "
+              f"{sum(1 - c['big'] for c in ch)}; old rule close or no IPI "
+              f"{sum(c['old_lab'] is None for c in ch)})")
         lost = [c for c in kept if c["y"] is None and c["y_any"] == 0]
         print(f"  post hoc coverage: {len(lost)} non-replies under the frozen any-later-coda rule "
               f"are unknown here (larger {sum(c['big'] for c in lost)}, smaller "
@@ -588,6 +613,24 @@ def self_test():
     ws[-1] = _mk(36, 1, 1.5, ipi=3.1)
     e4 = case(C, ws + [C, Z])
     assert abs(e4["wipi"] - 3.0) < 1e-12, e4["wipi"]
+    # 4b. Post hoc fix 5: a flagged wearer coda older than the history window never
+    #     enters the wearer IPI. Under the old rule it flips this cue to smaller.
+    global FLAGGED_IPI
+    Wf = _mk(40, 1, C.end - 50.0, ipi=4.0)  # ends 49.2 s before t0: outside the block
+    Wf.flag = True
+    Cf = _mk(3, 0, 3.0, ipi=3.3)
+    e4b = case(Cf, [Wf, W, Cf, R, Z])
+    assert e4b["reason"] is None and e4b["big"] == 1 and e4b["wipi"] == 3.0, e4b
+    assert e4b["flag_in_ipi"] and e4b["old_lab"] == 0
+    FLAGGED_IPI = True  # first-scored rule: median(4.0, 3.0) = 3.5 -> smaller
+    e4c = case(Cf, [Wf, W, Cf, R, Z])
+    assert e4c["reason"] is None and e4c["big"] == 0 and e4c["wipi"] == 3.5, e4c
+    FLAGGED_IPI = False
+    Wn = _mk(2, 1, 1.5, ipi=None)  # the only other wearer coda has no IPI
+    assert case(Cf, [Wf, Wn, Cf, R, Z])["reason"] == "wearer IPI only flagged"
+    FLAGGED_IPI = True
+    assert case(Cf, [Wf, Wn, Cf, R, Z])["big"] == 0
+    FLAGGED_IPI = False
     # 5. Flagged history rows block the case regardless of where they sit.
     A.flag = True
     assert case(C, [A, W, C, R, Z])["reason"] == "duplicate in history"
@@ -704,7 +747,7 @@ def self_test():
         got = verdict(bd, ds, res, p, dom)
         assert got == want, (sign, got)
     print("self-test passed: selection path, look-ahead, wearer IPI window, duplicates, "
-          "coverage, bounded coverage, unknown ends, running wearer coda, exact band edges, verdict direction")
+          "flagged wearer IPI, coverage, bounded coverage, unknown ends, running wearer coda, exact band edges, verdict direction")
 
 
 def main():
@@ -723,6 +766,9 @@ def main():
     ap.add_argument("--coverage", choices=["bounded", "any"], default="bounded",
                     help="post hoc: Y = 0 needs a coda within 30 s after the horizon "
                          "(default) or any later coda (frozen first-scored rule)")
+    ap.add_argument("--wearer-ipi", choices=["unflagged", "all"], default="unflagged",
+                    help="post hoc: exclude duplicate-flagged wearer codas from the wearer "
+                         "IPI (default) or allow them (first-scored rule)")
     ap.add_argument("--end-rule", choices=["gaps", "columns"], default="gaps",
                     help="post hoc sensitivity: 'columns' marks only codas with more "
                          "gaps than the 40 ICI columns as of unknown end")
@@ -730,7 +776,10 @@ def main():
     if a.self_test:
         self_test()
         return
-    global EPS, END_RULE, IPI_MODE, COVER
+    global EPS, END_RULE, IPI_MODE, COVER, FLAGGED_IPI
+    if a.wearer_ipi == "all":
+        FLAGGED_IPI = True
+        print("SENSITIVITY: flagged wearer codas may enter the wearer IPI")
     END_RULE = a.end_rule
     if a.coverage == "any":
         COVER = None

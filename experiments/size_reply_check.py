@@ -1,7 +1,7 @@
 """Independent re-implementation of experiments/size-reply-plan.md.
 
 Pure standard library: own CSV parsing, own ridge-logistic Newton solver.
-Usage: python -I size_reply_check.py DATA_ROOT [--cases FILE] [--coverage-any]
+Usage: python -I size_reply_check.py DATA_ROOT [--cases FILE] [--coverage-any] [--wearer-ipi-all]
 """
 import hashlib
 import math
@@ -23,9 +23,12 @@ REACH = 10.0  # post hoc fix 1: reach of an incomplete coda of unknown end (s)
 # post hoc fix 4: y = 0 needs a coda (any role) starting in (t0 + 3, t0 + 3 + COVER];
 # COVER = None restores the frozen rule (any later coda)
 COVER = 30.0
+# post hoc fix 5: flagged (disputed) wearer codas never enter the wearer IPI;
+# True restores the first-scored rule
+FLAGGED_IPI = False
 REASONS = ["no focal label", "end unknown", "no recent wearer coda", "cue overlaps wearer coda",
            "wearer already calling", "no IPI", "voice close to wearer",
-           "duplicate in history", "duplicate in target"]
+           "duplicate in history", "duplicate in target", "wearer IPI only flagged"]
 
 
 # ---------------------------------------------------------------- CSV
@@ -201,17 +204,21 @@ def build_cases(codas):
         if any(x.focal == 1 and x is not c and x.start <= t0
                and (x.start >= c.start or x.end > c.start) for x in s):
             case["label"] = "wearer already calling"; continue
-        with_ipi = [x.ipi for x in fin_w if x.ipi is not None][-5:]
-        if c.ipi is None or not with_ipi:
+        any_ipi = [x for x in fin_w if x.ipi is not None]
+        with_ipi = [x.ipi for x in any_ipi if FLAGGED_IPI or not x.flag][-5:]
+        if c.ipi is None or not any_ipi:
             case["label"] = "no IPI"; continue
-        wipi = median(with_ipi)
-        delta = c.ipi - wipi
-        if abs(delta) <= BAND:
-            case["label"] = "voice close to wearer"; continue
+        if with_ipi:
+            wipi = median(with_ipi)
+            delta = c.ipi - wipi
+            if abs(delta) <= BAND:
+                case["label"] = "voice close to wearer"; continue
         if any(x.flag and x.start <= t0 and x.end >= t0 - 30 for x in s):
             case["label"] = "duplicate in history"; continue
         if any(x.flag and t0 < x.start <= t0 + 3 for x in s):
             case["label"] = "duplicate in target"; continue
+        if not with_ipi:
+            case["label"] = "wearer IPI only flagged"; continue
         case["label"] = "larger" if delta > 0 else "smaller"
         nw = sum(1 for x in s if x.focal == 1 and x.end <= t0 and x.end >= t0 - 30)
         nn = 1 + sum(1 for x in s if x.focal == 0 and x is not c
@@ -398,6 +405,19 @@ def self_test():
     cc = mk(3, 0, 3.0, ipi=exact_ipi("1.32", "sw134a"), tag="sw134a")
     assert label_of(cc, [mk(2, 1, 1.5, ipi=w, tag="sw134a"), cc])["label"] == "voice close to wearer"
     assert exact_ipi("65535.0", "t") is None and exact_ipi("nan", "t") is None
+    # fix 5: a flagged wearer coda 50 s back must not enter the wearer IPI
+    global FLAGGED_IPI
+    Wf = mk(8, 1, -46.0, ipi=4.0)
+    Wf.flag = True
+    Cf = mk(3, 0, 3.0, ipi=3.3)
+    k = label_of(Cf, [Wf, W, Cf, R, Z])
+    assert k["label"] == "larger" and k["x"][-1] == 3.0, k
+    FLAGGED_IPI = True
+    k = label_of(Cf, [Wf, W, Cf, R, Z])
+    assert k["label"] == "smaller" and k["x"][-1] == 3.5, k
+    FLAGGED_IPI = False
+    Wn = mk(2, 1, 1.5, ipi=None)
+    assert label_of(Cf, [Wf, Wn, Cf, R, Z])["label"] == "wearer IPI only flagged"
     # fix 4: a non-reply needs annotation within COVER s after the horizon
     global COVER
     Wc, Cc = mk(2, 1, 1.5), mk(3, 0, 3.0, ipi=3.52)
@@ -415,8 +435,11 @@ def main(argv):
     if "--self-test" in argv:
         self_test()
         return
-    global COVER
+    global COVER, FLAGGED_IPI
     root, cases_file = argv[1], None
+    if "--wearer-ipi-all" in argv:
+        FLAGGED_IPI = True
+        print("SENSITIVITY: flagged wearer codas may enter the wearer IPI")
     if "--coverage-any" in argv:
         COVER = None
         print("SENSITIVITY: y = 0 from any later coda (frozen rule)")
