@@ -7,7 +7,7 @@ the primary implementation. Run with the same pinned S01 CSV.
 import csv
 import hashlib
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict, deque
 from decimal import Decimal as D
 from itertools import combinations
 from pathlib import Path
@@ -33,8 +33,31 @@ def opening(g):
     return 'other'
 
 
+def check_shifts(blocks):
+    # Shift the returns instead of the cues and combine block frequencies.
+    total = Counter({0: 1})
+    expected = 0
+    observed = 0
+    for group in blocks.values():
+        _, cues, returns = zip(*sorted(group))
+        if len(set(cues)) < 2:
+            continue
+        outcomes = deque(returns)
+        observed += sum(x and y for x, y in zip(cues, returns))
+        expected += sum(cues) * sum(returns) / len(group)
+        new = Counter()
+        for _ in group:
+            outcomes.rotate()
+            hits = sum(x and y for x, y in zip(cues, outcomes))
+            for old, count in total.items():
+                new[old + hits] += count
+        total = new
+    print(f'Shift check: {observed} vs {expected:.6f}, frequencies {sorted(total.items())}')
+
+
 def check(path):
-    assert hashlib.sha256(path.read_bytes()).hexdigest() == '1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2'
+    if hashlib.sha256(path.read_bytes()).hexdigest() != '1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2':
+        raise ValueError('Unexpected S01 bytes')
     records, by_tag = defaultdict(list), defaultdict(list)
     with path.open(newline='', encoding='utf-8-sig') as f:
         for number, row in enumerate(csv.DictReader(f), 2):
@@ -71,11 +94,12 @@ def check(path):
     print(f'Flagged {len(bad)}; cross-REC same-tag duplicate rows {len(same_tag_duplicates)}')
     for broaden in (False, True):
         rows = []
+        timing, blocks = defaultdict(Counter), defaultdict(list)
         for rec, calls in records.items():
             if rec[:6] not in PRIMARY:
                 continue
             order = lambda c: (c[4], c[0])
-            for target in (c for c in calls if c[3] == '1' and c[7] is not None):
+            for target in (c for c in calls if c[3] == '1'):
                 previous = [c for c in calls if c[3] == '1' and order(c) < order(target)]
                 if not previous:
                     continue
@@ -87,8 +111,20 @@ def check(path):
                 if not candidates:
                     continue
                 cue = min(candidates, key=order)
-                if {prior[0],cue[0],target[0]} & bad or not D('.25') < target[4]-cue[6] <= 8:
+                lag = target[4]-cue[6]
+                if {prior[0],cue[0],target[0]} & bad or lag > 8:
                     continue
+                if lag <= D('.25'):
+                    window = 'underway' if lag <= 0 else 'within margin'
+                    timing[window, cue[7]=='split'][target[7]] += 1
+                    if not broaden and cue[7] == target[7] == 'split':
+                        print('early match', prior[0], cue[0], target[0], 'lag ms', lag*1000)
+                    continue
+                if target[7] is None:
+                    continue
+                if broaden:
+                    key = rec, cue[3], (cue[6]-cue[4]) // D('.2')
+                    blocks[key].append((cue[4], cue[7]=='split', target[7]=='split'))
                 feature = [prior[6]-prior[4], cue[4]-prior[4]]
                 counts, fractions = [], []
                 for role in ('1','other'):
@@ -102,6 +138,11 @@ def check(path):
                 rows.append((GROUP[cue[2]],prior[0],cue[0],target[0],cue[7]=='split',target[7]=='split',feature))
         print(f'\n{"Broadened" if broaden else "Primary"}: {len(rows)} cases; duplicate rows used '
               f'{len({r[i] for r in rows for i in (1,2,3)} & same_tag_duplicates)}')
+        for (window, split), counts in sorted(timing.items()):
+            print(window, 'split cue', split, counts['split'], 'of', counts.total()-counts[None],
+                  'valid, invalid', counts[None])
+        if broaden:
+            check_shifts(blocks)
         for exposed in (True, False):
             outcomes = [r[5] for r in rows if r[4] == exposed]
             print('all', exposed, sum(outcomes), len(outcomes))

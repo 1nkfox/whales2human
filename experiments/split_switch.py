@@ -128,7 +128,7 @@ def history(calls, prior, cue):
     return (prior.span, cue.start - prior.start, *counts, *fractions, cue.span)
 
 
-def select(calls, flagged, chosen, margin=.25, broaden=False):
+def select(calls, flagged, chosen, margin=.25, broaden=False, audit=None):
     cases, exclusions = [], defaultdict(Counter)
     for rec, group in sorted(grouped(calls, lambda c: c.rec).items()):
         tag = rec[:6]
@@ -158,6 +158,9 @@ def select(calls, flagged, chosen, margin=.25, broaden=False):
                 stats["ambiguous prior/cue/target"] += 1
                 continue
             lag = target.start - cue.fifth
+            if audit is not None and lag <= 8:
+                window = "underway" if lag <= 0 else "within margin" if lag <= margin else "scored"
+                audit[window].append((prior, cue, target))
             if lag <= 0:
                 stats["return already underway at fifth click"] += 1
                 continue
@@ -176,6 +179,24 @@ def select(calls, flagged, chosen, margin=.25, broaden=False):
             cases.append(Case(prior, cue, target, features))
             stats["scored"] += 1
     return cases, exclusions
+
+
+def report_timing(audit):
+    """Retrospective only. Never use early starts as forecast opportunities."""
+    print("  Timing audit: split returns / valid returns after split vs other cues")
+    for window in ("underway", "within margin", "scored"):
+        rows = audit[window]
+        valid = [(a, b, c) for a, b, c in rows if c.valid]
+        counts = []
+        for split in (True, False):
+            outcomes = [c.split for _, b, c in valid if b.split == split]
+            counts.append(f"{sum(outcomes)}/{len(outcomes)}")
+        print(f"  {window}: {' vs '.join(counts)}, invalid targets {len(rows)-len(valid)}")
+        if window != "scored":
+            for prior, cue, target in valid:
+                if prior.regular and cue.split and target.split:
+                    print(f"    regular to split {prior.row}/{cue.row}/{target.row} "
+                          f"start minus fifth {(target.start - cue.fifth)*1000:+.3f} ms")
 
 
 def fit(train_x, train_y, test_x):
@@ -316,11 +337,14 @@ def main():
     calls = read_calls(args.dialogues)
     flags = ambiguity(calls)
     primary = {tags[0] for tags in TAGS.values()}
-    cases, exclusions = select(calls, flags, primary)
+    audit = defaultdict(list)
+    cases, exclusions = select(calls, flags, primary, audit=audit)
     print(f"{len(calls)} calls on seven development dates (all tags), {len(flags)} flagged")
     for tag, stats in sorted(exclusions.items()):
         print(tag, dict(stats))
     summarize("Primary", cases, args.details)
+    if args.details:
+        report_timing(audit)
     rotation(cases)
     stricter, _ = select(calls, flags, primary, margin=1)
     summarize("One-second margin", stricter)
@@ -329,11 +353,14 @@ def main():
             substitute, _ = select(calls, flags, (primary - {tags[0]}) | {alt})
             summarize(f"Substitute {alt} for {tags[0]}", substitute)
     if args.sensitivity:
-        wider, exclusions = select(calls, flags, primary, broaden=True)
+        audit = defaultdict(list)
+        wider, exclusions = select(calls, flags, primary, broaden=True, audit=audit)
         print("\nBroadened exclusions:")
         for tag, stats in sorted(exclusions.items()):
             print(tag, dict(stats))
         summarize("Broadened prior", wider, args.details, broaden=True)
+        if args.details:
+            report_timing(audit)
         rotation(wider, describe_matches=True)
         print("  Omit one date and refit all remaining folds:")
         for day in sorted({c.cue.day for c in wider}):
