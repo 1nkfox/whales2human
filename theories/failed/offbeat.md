@@ -2,8 +2,9 @@
 
 **Retire this rule.** Knowing which of two gaps came first saved **0.40 ms**
 on seven dates and **8.52 ms** on a separate date. We required 10 ms on
-each sample. The two biggest gains on the separate date came when the
-wearer's pitch was already falling before the first click.
+each sample. In both cases with the biggest gains on the separate date,
+the wearer's pitch showed a net decrease over the half-second before
+the first click.
 
 @Waland2 with OpenAI Codex · [PR #186](https://github.com/DenisSergeevitch/whales2human/pull/186)
 · [Initial plan](https://github.com/Waland2/whales2human/blob/c666f1f99a526ac2d6f826833ff8624f73d96dfe/experiments/offbeat-plan.md)
@@ -68,7 +69,10 @@ last possible center. The true maximum was at the first. Following the
 sound reduced a 3700 ms miss to **3515 ms**. Row 3153 saved another
 77.61 ms, also at the first center. In both, the tag angle had decreased
 over the half-second before click one and over the half-second before
-click three. The first decrease in 3153 was only 0.08°. These two rows
+click three. In row 3153 the net decrease before click one was 0.082°.
+The [10 Hz pitch samples](../../SOURCES.md#s06-depth-and-posture) rose
+from −72.970° at 8232.1 s to −72.714° at 8232.3 s, the last sample
+before onset at 8232.3471 s. These two rows
 accounted for 88% of net savings on transfer. Deleting both after the
 fact leaves +1.07 ms on 33 cases. Omitting each recording label in turn
 leaves +3.89 to +12.72 ms. Row 3155 went the other way. Following a
