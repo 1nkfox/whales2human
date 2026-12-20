@@ -115,3 +115,40 @@ fits for this test and omissions on transfer. Survival means positive
 saving against context. Artificial tracks checked the thresholds, the
 first shallow return, overlapping histories, missing follow-up, boundary
 timing and invariance to later activity. No thresholds changed.
+
+### Development before 2019
+
+[First scorer](https://github.com/9yocat-rgb/whales2human/commit/79bd3925551b97943ad771ff5b3891f012826096).
+On 49 departures, 14 closer and 35 worse. Equal-experiment MSE increased
+from 108143.45 to 117653.27 m². All three groups lost and 9996 of 9999
+rotations matched or beat the rule. Of 147 observed crossings, 66 lost
+B history or period coverage, 21 lacked A history, 10 lacked a mixed class and one
+lacked follow-up. The 2005 and 2017 data are now used.
+
+The cue moved 41 forecasts deeper. A post hoc split by direction found
+that applying the opposite sign helped four of six directions. Removing
+each direction's mean adjustment changed which directions won. Several
+large misses and biased forecasts could explain the reversal. Do not
+change the main test or offer a rule fitted to those errors.
+
+Before transfer, add a timing diagnostic for both signs. Compare with
+giving every departure for a given A its mean adjustment and rotate the
+adjustments among its departures in order (seed 1331, 9999 draws,
+uniform integer shifts including zero per direction, same for both
+signs). These retrospective controls keep donor-specific biases.
+The opposite sign is exploratory, with no rescue of the original rule.
+Count peaks already reached at issue or still at the horizon. Restrict
+the integer check to finite nonnegative counts to avoid a NumPy warning
+on R missing values. Check that the first results are identical.
+
+All 77 original output lines matched after the warning fix. In development
+the reversed MSE was 102737.67 against 104536.13 for the mean reversed
+adjustment and 90440.66 for B alone. Rotating across departures matched
+or beat reversal in 1416/9999 draws. No change to the forecast or gates.
+One maximum was already reached at issue and 14 were first reached at
+the horizon.
+
+A forward scan on a decisecond grid and an augmented least-squares fit
+reproduced all 49 development forecasts from the two tables' common
+field definitions, here using S148M alone. Freeze the same tests and
+checks for 2019.

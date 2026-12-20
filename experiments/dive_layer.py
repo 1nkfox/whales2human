@@ -52,7 +52,8 @@ def read_tags(directory, late):
             if not len(g) or not np.all(np.diff(tm) == MINUTE):
                 raise ValueError(f"Unexpected time grid for {key}")
             d, f, u = g[["depth_first", fluke, buzz]].to_numpy(dtype=float, na_value=np.nan).T
-            valid = np.isfinite(u) & (u >= 0) & (u == np.floor(u))
+            valid = np.isfinite(u) & (u >= 0)
+            valid[valid] = u[valid] == np.floor(u[valid])
             if late:
                 valid &= u <= 1
             ok = g.base.to_numpy(dtype=bool, na_value=False) & np.isfinite(d)
@@ -235,7 +236,40 @@ def score(train, rows, details):
     cross = (x[:, 1] * (y - context)).mean()
     power = (x[:, 1] ** 2).mean()
     rotated = np.mean([(e + d.rotated / 4) ** 2 for e, d in zip(error[:, 2], rows)], axis=0)
-    return loss, loss[disjoint], [cross, power], rotated
+    return loss, loss[disjoint], [cross, power], rotated, context
+
+
+def timing_check(tests, scores):
+    """Diagnostic after development: keep each donor's distribution of x."""
+    rng = np.random.default_rng(1331)
+    experiments, rotations = [], []
+    for key, rows in tests.items():
+        # Positive signed error means a forecast that is too deep.
+        context = scores[key][4]
+        e = context - np.array([d.y for d in rows])
+        q = np.array([d.contrast[1] for d in rows]) / 4
+        constant = q.copy()
+        shifted = np.zeros((2, DRAWS))
+        for a in sorted(set(d.a for d in rows)):
+            take = np.array([d.a == a for d in rows])
+            constant[take] = q[take].mean()
+            # One shift per direction per draw, including zero. Retain all
+            # departures in order, even those with overlapping histories.
+            n = take.sum()
+            grid = np.stack([np.roll(q[take], k) for k in range(n)])
+            draws = rng.integers(n, size=DRAWS)
+            for i, sign in enumerate((1, -1)):
+                shifted[i] += ((e[take] + sign * grid) ** 2).sum(axis=1)[draws]
+        mse = np.mean(np.stack((e + q, e - q, e + constant, e - constant)) ** 2, axis=1)
+        experiments.append(mse)
+        rotations.append(shifted / len(rows))
+        print("diagnostic", key, "positive x", sum(q > 0), "peak at issue/horizon",
+              sum(r.peak == r.issue for r in rows), sum(r.peak == r.issue + 15 for r in rows),
+              "plus minus constant+ constant-", fmt(mse))
+    avg = np.mean(experiments, axis=0)
+    null = np.mean(rotations, axis=0)
+    print("diagnostic overall", fmt(avg), "shifted means", fmt(null.mean(axis=1)),
+          "as good or better (+/-)", *(null <= avg[:2, None] + 1e-8).sum(axis=1))
 
 
 def run(directory, transfer, details):
@@ -248,7 +282,7 @@ def run(directory, transfer, details):
         print("experiment", key, "training", len(train), "tested", len(rows))
         scores[key] = score(train, rows, details)
         print("experiment MSE", fmt(scores[key][0].mean(axis=0)))
-    losses, distinct, moments, moved = zip(*scores.values())
+    losses, distinct, moments, moved, _ = zip(*scores.values())
     by_group = np.stack([v.mean(axis=0) for v in losses])
     avg = by_group.mean(axis=0)
     pooled = np.vstack(losses)
@@ -277,6 +311,7 @@ def run(directory, transfer, details):
     better = int((shifted <= avg[3] + 1e-8).sum())
     print("rotated MSE", fmt([shifted.mean()]), "as good or better", better, "/", DRAWS,
           "tail", (better + 1) / (DRAWS + 1))
+    timing_check(tests, scores)
 
 
 if __name__ == "__main__":
