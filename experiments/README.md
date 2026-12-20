@@ -125,6 +125,13 @@ checker verifies the overall mean from the split counts in each group.
 Detailed case rows give source locators (header is row one), derived labels
 and probabilities. Both tests are exploratory on reused dates.
 
+With `--details`, the [timing audit](../theories/current/split-switch.md#had-the-return-already-started)
+also prints excluded matches. The sole regular-to-split match with a split
+cue was already underway (rows 1783/1784/1785, −568.770 ms). With any
+valid prior, expect 23/30 vs 11/88 among returns already underway and
+1/6 vs 5/12 in the next 250 ms. The checker recounts each band separately.
+The scores above exclude both early groups.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).

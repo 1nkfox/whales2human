@@ -17,7 +17,9 @@ In [W03](../../discoveries/paired-starts.md), both voices sometimes began the ne
 
 [PR #16](https://github.com/DenisSergeevitch/whales2human/pull/16) tests whether
 a split opening predicts the wearer's next opening after a regular call. In the
-seven usable development cases, there were no switches. A broader history-adjusted
+seven usable development cases, there were no switches. The
+[one match among earlier starts](split-switch.md#had-the-return-already-started)
+began 569 ms before click five arrived. A broader history-adjusted
 forecast gained only 0.00116 Brier points over the comparison, with insufficient
 support across dates. The [result and replay](split-switch.md) preserve both
 scores. The original joint-change question still needs independent paired-tag

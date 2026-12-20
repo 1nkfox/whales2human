@@ -2,8 +2,9 @@
 
 **The test was inconclusive.** Would a whale that had clicked evenly switch to
 two long gaps followed by two short ones after another voice used that rhythm?
-Neither of the two qualifying split cues preceded a switch. The five comparison
-calls also produced none.
+Neither of the two qualifying split cues preceded a switch. There were none
+in five comparisons either. One apparent switch in the excluded calls began
+**569 ms before the fifth click arrived**.
 
 In a broader sample, the tagged whale used the split rhythm after 7 of 24
 split openings and 10 of 81 other openings. Five of those seven matches
@@ -55,8 +56,8 @@ per date provided 2,454 codas (13,895 clicks) including 865 wearer starts
 and 1,589 non-focal codas. We treat role 1 as the tagged animal following
 the local convention in [W02](../../discoveries/dive.md). Other roles may
 group different animals. We did not independently reassign the acoustics.
-Role, timing and gap checks are
-proxies for competing attribution. Arrival at the tag approximates receipt by
+Timing and gap checks help flag disputed calls.
+Arrival at the tag approximates receipt by
 its wearer, with the 250 ms lead serving as a timing guard on annotation and
 propagation uncertainty. We cannot verify a direct sound path, hearing,
 or full annotation coverage. The six spent dates were excluded entirely.
@@ -107,8 +108,8 @@ returns only. The two examples share row 3444. In the second, another
 incoming call (3446) had already begun before the wearer returned. The
 forecast always uses the first qualifying cue. Raising the margin to one
 second removed one comparison and left both misses. All six alternative
-same-date tag substitutions had zero split
-outcomes. The sample falls well below the planned support of 30 per class and
+same-date tag substitutions had zero split outcomes. The sample falls well
+below the planned support of 30 per class and
 four dates with both classes.
 
 ## Broader sensitivity
@@ -134,11 +135,11 @@ margin, and same-date tag substitutions.
 
 Five of seven exposed successes were repetitions of a previously split wearer
 opening (5/6 after a split incoming cue versus 7/11 after other cues). With a
-non-split prior the raw comparison is 2/18 versus 3/70. Both apparent switches
-after a split cue, rows 581/583/586 and 613/615/616, already had strongly
-split-like prior openings (ratios of the first to last pair of gaps about 2.19
-and 2.79), which failed the fixed gap limits. These examples do not show a
-switch from an even opening. All seven exposed successes are from March 2.
+non-split prior the raw comparison is 2/18 versus 3/70. In both apparent
+switches after a split cue, rows 581/583/586 and 613/615/616, the first pair
+of preceding wearer gaps already lasted much longer than the second pair
+(about 2.19 and 2.79 times as long). Those openings met neither the regular
+nor the split rule. All seven exposed successes are from March 2.
 One counterexample on that day, 994/996/997, increased predicted split risk
 from about .33 to .49, but the next opening did not meet the split rule. The
 forecast with sound performed worse overall on that date.
@@ -153,8 +154,8 @@ The sign-flip tail is 42/128. This is descriptive because the training sets
 overlap and there are only seven dates. March 31 contributes the largest
 gain (.01170). Omitting its loss gives −.00059587. Refitting after dropping
 March 2, March 26 or March 31 individually also reverses the gain.
-There are just two dates with
-both cue classes, and the 19 mixed-block rotation cases all belong to March 2,
+There are just two dates with both cue classes, and the 19 mixed-block
+rotation cases all belong to March 2,
 so the prespecified rotation check is unavailable.
 
 | Sensitivity | Scored returns | Split cue vs other | History Brier | + cue Brier | Gain |
@@ -192,6 +193,37 @@ shifting the returns and combining the four frequency tables. These shifts
 are dependent comparisons on one date. The informative group spans 2,550 s,
 so even matching recording, role and tempo may mix different activities.
 Neither apparent switch after a split cue was testable by this control.
+
+## Had the return already started?
+
+We [planned this audit](../../experiments/split-switch-sensitivity.md#timing-audit-of-excluded-starts)
+in [`3064087`](https://github.com/storozhukkk/whales2human/commit/3064087)
+after seeing the scores. We checked the same [S01](../../SOURCES.md#s01-dominica-dialogues)
+sequences just before the timing exclusions. Each cell counts split openings
+among valid wearer returns. Only the last row enters either forecast.
+
+| Wearer start relative to click five | Regular prior, split cue | Regular prior, other cue | Any prior, split cue | Any prior, other cue |
+| --- | ---: | ---: | ---: | ---: |
+| By click five | 1/3 | 0/5 | 23/30 | 11/88 |
+| More than 0 through 250 ms later | — | 0/2 | 1/6 | 5/12 |
+| More than 250 ms through 8 s later | 0/2 | 0/5 | 7/24 | 10/81 |
+
+The only match after a regular opening was the **same March 26 example as
+[W03](../../discoveries/paired-starts.md)**. After row 1783, the wearer
+started row 1785 just 235.8 ms after row 1784 began. Click five of 1784
+arrived 804.57 ms into that call. The return was already 568.77 ms underway
+and had even started before click two. W03 flags the source assignment as
+weaker here. Given correct roles and direct paths, the wearer could not have
+waited for the complete pattern to start. Earlier cues, a shared schedule
+or adjustments after starting remain possible.
+
+In the broader sample, 20 of the 23 matches already underway repeated a
+split prior. The 23 came from March 2, 19 and 26 (16, 4 and 3 respectively).
+One additional target in each time band lacked a valid opening and is omitted
+from the broader denominators above. The two samples overlap. Timing groups
+can differ in tempo and activity, so these counts cannot measure an effect
+of waiting longer. The [replay](../../experiments/README.md#split-switch)
+lists the excluded matches and independently checks the timing counts.
 
 ## Reproduce and move the question forward
 
