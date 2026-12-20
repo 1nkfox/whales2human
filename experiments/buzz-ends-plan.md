@@ -45,3 +45,15 @@ scores with an independent enumeration.
 Run python -I experiments/buzz_ends.py ../sheet.zip --rows on S101B
 Data Sheet 1. Expect decision locators, cue, outcome, exclusions,
 matched counts, date contrasts and sensitivity ranges.
+
+## After primary scoring
+
+The three mixed samples had 7, 1 and 4 positives with contrasts
++.17436, 0 and +.04211. All miss the ten-positive floor. Moving A
+one second earlier reversed both positive signs. This perturbation
+can move the same clock differently across roles. As a descriptive
+check, move one tag at a time in both roles from -1 to +1 s in
+100 ms steps, keeping physical coverage fixed. Report ranges and
+the closest grid points with negative contrasts. Do not treat grid
+counts as probabilities. Inspect discordant pairs and count how many
+B outcomes actually distinguish the flags. No rescue of coverage.
