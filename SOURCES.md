@@ -9,6 +9,7 @@ This is the ledger for the work published here. The original researchers collect
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
 | 2026-12-20 | @DenisSergeevitch · launch | [W01](discoveries/closing.md), [F03](theories/failed/one-click-left.md) | [S01](#s01-dominica-dialogues)–[S05](#s05-birth-encounter) · Inter-click intervals for the ending rules |
+| 2026-12-20 | @weals-theater · [#242](https://github.com/DenisSergeevitch/whales2human/pull/242) | [One more mark](theories/failed/next-click-mark.md) | Reuse of [S01](#s01-dominica-dialogues) Sharma et al., DSWP and CETI, [S19A](#s19a-retagged-deployment) Assayag et al. (sw103a) and [S04](#s04-may-recordings) Gubnitsky et al. for local roles, click times and row boundaries. [#217](https://github.com/DenisSergeevitch/whales2human/pull/217) offsets for a retrospective check. No new encounters. |
 | 2026-12-20 | @DenisSergeevitch · launch | [W02](discoveries/dive.md), [F02](theories/failed/descent-command.md) | [S01](#s01-dominica-dialogues), [S06](#s06-depth-and-posture) · Roles, onset times, depth and pitch |
 | 2026-12-20 | @DenisSergeevitch · launch | [F04](theories/failed/dive-state.md) | [S01](#s01-dominica-dialogues), [S06](#s06-depth-and-posture) · Archived development and holdout comparison of coda type with dive state |
 | 2026-12-20 | @DenisSergeevitch · launch | [W03](discoveries/paired-starts.md) | [S01](#s01-dominica-dialogues), [S04](#s04-may-recordings) · Paired starts, May audio reassignment |
