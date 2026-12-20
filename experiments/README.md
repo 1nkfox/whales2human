@@ -254,6 +254,18 @@ Expect 72 pairs, four close forecasts at 26.455 ms MAE before and
 after shifting, 26/30 wider forecasts scored. Zero pairs on the other
 dates or with reversed channels.
 
+## Next opening
+
+[PR #5](https://github.com/DenisSergeevitch/whales2human/pull/5) uses the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV from [Start with one file](#start-with-one-file) and all 27 [S04](../SOURCES.md#s04-may-recordings) worksheets from [Other recordings](#other-recordings) under the external directory `D`. The script verifies their hashes. No audio or manual reassignment is needed. From the root with Python 3.11+ run
+
+```sh
+python3 -m venv "$D/gap-env"
+"$D/gap-env/bin/python" -m pip install xlrd==2.0.2
+"$D/gap-env/bin/python" -I experiments/next_gap.py "$D" --details
+```
+
+[Expected scores](../theories/failed/latest-gap.md) after the source audit are 213 returns at 46.4600 and 34.9210 ms (216 alternate). The script first prints 47 candidate links with 90 flagged rows across tags, then both original runs, both audited runs and the two unchanged May runs. Original scores are 215 returns with context and updated errors of 44.3280 and 32.8560 ms, then 61 May returns at 37.1698 and 44.6194 ms. Details include row numbers (header = 1), unscored issues, time from A2 to B1 and all errors. The [plan](next-gap-plan.md) includes the secondary checks. Only the first eligible cue after the previous wearer start counts, even when the five seconds elapse unscored. A separate recount by grouping on the next wearer start and computing errors directly from the five locators agreed across the four runs.
+
 ## Spectral entry test
 
 [Plan](spectral-entry-plan.md) · [analysis](spectral_entry.py) · [results](../theories/current/spectral-entry.md).
@@ -263,6 +275,17 @@ files for 14_114b, 14_119b, 15_061b, 15_078a, 15_085a, 15_090a and
 16_103a. Download the [S19A](../SOURCES.md#s19a-retagged-deployment)
 and [S58B](../SOURCES.md#s58b-spectral-labels) tables as follows.
 All inputs are SHA-256 checked. Tested on Python 3.14.8.
+
+## Paired opening test
+
+[Plan](paired-opening-plan.md) · [analysis](paired_opening.py) · [results](../theories/current/paired-opening.md).
+Use an external directory `D` with [S01](#start-with-one-file) and
+the 27 [S04](#other-recordings) sheets above. Put the [S19A](../SOURCES.md#s19a-retagged-deployment)
+file directly in `D`. For the second run add [S05](#other-recordings)
+and copy the 33 paired [S62R](../SOURCES.md#s62r-remote-codas) original
+WAV and XLS files to `$D/Remote`. Use the source files without spreadsheet
+conversion or renaming. See the [additional checksums](paired-opening.sha256).
+Tested with Python 3.14.8 and libsndfile 1.2.2.
 
 ```sh
 f=dswp-2014-2016-retagged-maor-2025.csv
@@ -283,17 +306,21 @@ and +.001589. Each trial line reports tag, recording, S19A rows
 from anchor end to next start, observed switch, baseline and updated
 probabilities and Brier saving.
 
-## Next opening
-
-[PR #5](https://github.com/DenisSergeevitch/whales2human/pull/5) uses the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV from [Start with one file](#start-with-one-file) and all 27 [S04](../SOURCES.md#s04-may-recordings) worksheets from [Other recordings](#other-recordings) under the external directory `D`. The script verifies their hashes. No audio or manual reassignment is needed. From the root with Python 3.11+ run
-
-```sh
-python3 -m venv "$D/gap-env"
-"$D/gap-env/bin/python" -m pip install xlrd==2.0.2
-"$D/gap-env/bin/python" -I experiments/next_gap.py "$D" --details
+python3 -m venv "$D/paired-env"
+P="$D/paired-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0 xlrd==2.0.2
+"$P" -I experiments/paired_opening.py "$D" --details
+"$P" -I experiments/paired_opening.py "$D" --anonymous --details
 ```
 
-[Expected scores](../theories/failed/latest-gap.md) after the source audit are 213 returns at 46.4600 and 34.9210 ms (216 alternate). The script first prints 47 candidate links with 90 flagged rows across tags, then both original runs, both audited runs and the two unchanged May runs. Original scores are 215 returns with context and updated errors of 44.3280 and 32.8560 ms, then 61 May returns at 37.1698 and 44.6194 ms. Details include row numbers (header = 1), unscored issues, time from A2 to B1 and all errors. The [plan](next-gap-plan.md) includes the secondary checks. Only the first eligible cue after the previous wearer start counts, even when the five seconds elapse unscored. A separate recount by grouping on the next wearer start and computing errors directly from the five locators agreed across the four runs.
+Expect 174 development and 75 transfer pairs, savings −.004097 and
++.000627. The second run gives 23 and 213 remote pairs with two and
+34 waveform passes respectively, and 2,203 birth pairs. Trial rows
+give day, recording, A and B rows (one-based including any header),
+roles (1 wearer, 0 pooled others, −1 unknown), lag, A and B gaps
+in seconds, baseline and updated quick probabilities, and Brier
+saving. Audio rows give recording, row pair, minimum within-series
+and maximum between-series correlations. Remote sheets have no header.
 
 ## Contributions
 
