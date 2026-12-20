@@ -38,3 +38,17 @@ nearer tag over the previous two minutes. Check no shared future data
 enter the forecast. Show misses with python trio_choice.py norway.csv
 swss.pdf --rows in experiments. Independently rebuild the contrast and
 loss. Overlapping minutes and role reversals are not independent whales.
+
+## Plot and timing decisions before scoring
+
+The GovInfo copy has the exact Im12 checksum given by #174. Use its
+tick calibration, panel bounds, color selection, and count at least
+31 of 37 dark pixels (<45 luminance), sampling the template directly
+from the isolated top symbol at (254,170). Also check 36/37. Floor
+triangle times to local minutes. Treat symbols as candidates only.
+Missing color is missing depth. Use the last minute plus follow-up
+only within the displayed tag spans. The A depth at t is never used.
+Apply marker shifts to labels alone and require the shifted row.
+The lead limits temporal leakage even with asynchronous Norwegian
+boundaries. The target window starts at the last recipient sample,
+so part of its first minute may already have passed at t.
