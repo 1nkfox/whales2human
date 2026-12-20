@@ -184,3 +184,21 @@ all three reported differences. Varying one bad row at a time
 implicated lines 465 and 3368. Add an explicit two-line replay.
 This is a post-review reconciliation of already seen scores.
 The frozen primary choices and forecasts stay as before.
+
+## After reviewing #416
+
+[Cross-check](https://github.com/DenisSergeevitch/whales2human/pull/416#issuecomment-7896983595)
+on the same data. The S19A rows with zero among the first
+nClicks−1 gaps can contain further positive values after that
+prefix. On 11 of the 14 incomplete rows, the first nClicks−1
+positive intervals across ICI1–40 sum to Duration within 1e−7 s.
+Seven also agree gap for gap with the S01 dialogues. Rows 396,
+1637 and 1802 are still short. Keep the primary analysis as
+recorded. As a sensitivity, restore only those 11 before
+rebuilding cross-view flags, exclusions, first opportunities
+and both scores from scratch. Retain the whole recording veto
+where any remaining row fails. Do not repair IPI fields or
+change the treatment of microsecond intervals. Compare the
+40 stored times of line 396 with S01 rows 400–402 but never
+reintroduce that recording here. These checks are exploratory
+on previously analyzed calls.
