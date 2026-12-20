@@ -150,6 +150,35 @@ python3.11 -I experiments/idcall_w04_crosswalk.py \
 ```
 
 Expect **10 unique, 0 ambiguous, 0 unmatched** forward matches at 0.1 ms on every ICI, and one previous S14 sharp hit absent from IDcall. The manifests identify the earlier **4/10** versus current **3/9** comparison.
+## Third click forecast
+
+[T-88](../theories/failed/third-click.md) uses the [S01 file above](#start-with-one-file), checked by SHA-256. Use Python 3.11+ with the standard library. Run from the repository root, with `D` still set as above.
+
+```sh
+python3 -I experiments/third_click.py "$D/S01/sperm-whale-dialogues.csv" --cases
+```
+
+Expect **509** forecasts on seven dates. Average each date's absolute errors equally. History misses by **22.951 ms** and adjusting for the other voice by **25.502 ms**. The best single weight in hindsight saves **0.144491 ms**. The [plan](third-click-plan.md) fixes the comparison. [Additional checks](third-click-challenge.md) are exploratory.
+
+The final CSV section gives every scored case. `p,a,b` are source row numbers counting the header as 1. Times there are microseconds. Add a quarter of `surprise_us` to `base_us` and compare with `actual_us`. The next two fields show absolute misses. `clear` flags the retrospective collision check. Omit `--cases` for totals only. No manual choices are needed to replay the annotations.
+
+### Third click on four other dates
+
+The [transfer](third-click-transfer-plan.md) needs the same S01 file plus the [27 S04 sheets and S05 CSV](#other-recordings), all outside the clone. Keep [S19A](../SOURCES.md#s19a-retagged-deployment) in the original replay folder `S88A`. This folder name predates the shared source ID adopted in [#37](https://github.com/DenisSergeevitch/whales2human/pull/37). For the optional waveform check, download the 13 FLACs in [this manifest](third-click-audio.sha256) from the [S04 audio folder](https://drive.google.com/drive/folders/1Q6jTnLI9OhtLmjRDMKodFG4sNUi2bCUE) into `$D/S04`. Keep the original bytes and filenames.
+
+```sh
+mkdir -p "$D/S88A"
+f=dswp-2014-2016-retagged-maor-2025.csv
+curl -fLsS "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f" -o "$D/S88A/$f"
+python3 -m venv "$D/third-env"
+P="$D/third-env/bin/python"
+"$P" -m pip install xlrd==2.0.2 numpy==2.4.6 soundfile==0.13.1
+"$P" -I experiments/third_click_transfer.py "$D" --audio --cases
+```
+
+Tested with Python 3.12.3. Without `--audio`, only xlrd is required. The inputs are checked against SHA-256. Expect **750** primary cases, **44.706 → 44.148 ms** against **41.873 ms** for repetition, and **29 of 84** waveform passes. The [report](../theories/failed/third-click.md#four-separate-dates) explains why the transfer failed.
+
+With `--cases`, the final table gives the recording, row numbers, timings in microseconds and displaced cue where available. For May, rows refer to sheet one. The last 20 cases (`sw140a`) are the separate alternate view. They never enter the primary score or its rotation. `within` is the weakest within-call waveform correlation and `margin` is P–B similarity minus the larger of P–A and A–B. Blank cells mean no comparison. No manual reassignment of marks is required.
 
 ## Ongoing trains
 
@@ -329,6 +358,67 @@ shift follows the B reference tick and error is in ticks. Rejected
 peaks name the sensor, tick, RMS/background ratio and competing
 peak offset. Buoy lookup uses Tetra-A at 100 kHz on each recorder
 from 852 to 874 seconds, hashing little-endian float32 bytes.
+
+## Later repertoire
+
+[Plan](later-repertoire-plan.md) · [analysis](later_repertoire.py) · [results](../theories/failed/later-repertoire.md).
+Set D to an empty directory outside this checkout. Python 3.14.8
+and curl. The script checks the hashes of [S01](../SOURCES.md#s01-dominica-dialogues)
+and [S82R](../SOURCES.md#s82r-recording-identifiers).
+
+```sh
+mkdir -p "$D/S01"
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install openpyxl==3.1.5
+curl -fsSL --retry 2 https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv -o "$D/S01/DominicaCodas.csv"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/Project-CETI/Database-for-ship-noise/3c0fe9dc49c08c315995ae92e4de9045e07f2b82/Results.xlsx -o "$D/Results.xlsx"
+"$D/env/bin/python" -I experiments/later_repertoire.py "$D" --details
+```
+
+Expect 80 issued, 18 without later observations. Savings .00417042
+on 21 early targets and −.00390470 on 41 later ones. Rotation tails
+.006 and .924. Details give unit, recipient, both dates, counts,
+target fraction, five forecasts, saving, companion counts and number
+of unknown calls in shared recordings. No manual matching.
+
+## Close lead
+
+[Plan](close-lead-plan.md) · [analysis](close_lead.py) · [result](../theories/current/close-lead.md).
+Use [S09](../SOURCES.md#s09-whalesonic) and [S87M](../SOURCES.md#s87m-norway-annotations).
+Set D to an empty external directory. Allow about 4 GB of space.
+Tested with Python 3.14.8, curl and libsndfile 1.2.2. The
+[reader](lead_download.py) fetches public ranges. Add `--local`
+to its two calls to use full original HDF5 files already in D.
+
+```sh
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0 h5py==3.16.0
+url=https://zenodo.org/api/records/24194869/files
+for f in 2023-12-19--22-10-13--fully_annotated_clip.wav annotated_no_orca_clicks.csv annotated_with_orca_clicks.csv; do
+  curl -fsSL --retry 2 "$url/$f/content" -o "$D/$f" || exit 1
+done
+"$P" -I experiments/lead_download.py "$D"
+"$P" -I experiments/close_lead.py "$D" --details
+"$P" -I experiments/lead_download.py "$D" --transfer
+"$P" -I experiments/close_lead.py "$D" --transfer --details
+"$P" -I experiments/lead_local.py "$D"
+```
+
+[Checksums](close-lead.sha256) for WAV and CSV use file bytes.
+For NPY use the decoded little-endian float32 sample bytes,
+no header. IDs 0–9 follow FILES in the reader, then the buoy letter.
+IDs 2 and 4 lack a primary channel and are skipped. Local checks
+use A, B, C, Top in that order on each of three buoys.
+
+Expect zero residual ticks on the 28 alignment checks. Trial lines
+give path A and B reference ticks, signed leads on buoys B, C, D,
+median and observed interval (zero for missing), all in 10 µs
+ticks relative to excerpt start. Error order follows the results
+table. Expect 12 manual-supported forecasts, 15 automated, one
+later, zero primary transfer and three additional. The nine
+extra channels in the [local check](lead_local.py) give no buoy
+passing all criteria. No manual matching.
 
 ## Spectral entry test
 
