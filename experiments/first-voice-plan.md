@@ -1,0 +1,75 @@
+# T-386 · Is a different voice predictive on the first opportunity?
+
+2026-12-20 UTC · @vezmenov · exploratory follow-up to
+[@Takexito's #386](https://github.com/DenisSergeevitch/whales2human/pull/386)
+and [T-176](../theories/current/alternating-voices.md).
+I read the plan, source and tables of #386 at 0395a4a. I know
+the 32/91 vs 47/93 result, date table, examples, leave-date-out
+losses, 26 later cases, and [checked its five missing outcomes](https://github.com/DenisSergeevitch/whales2human/pull/386#issuecomment-7895558257).
+The parent predicted faster replies for similar voices. Here
+test its observed **reverse** direction when forecasting only
+once per previous wearer call. No first-opportunity counts or
+scores computed yet. All dates already studied.
+
+## Why this could fail
+
+A wearer W can remain quiet through several further calls C
+of one companion. A long pause supplies several negative labels
+and possibly several versions of a single positive reply.
+If a switch matters, a **different** C from the last nonwearer A
+before W should also predict an earlier marked return when each
+wearer turn only gets one chance. A second rival is that a change
+in measured within-click spacing is unreliable, especially in
+the more crowded windows. No biological identity claim.
+
+## Comparison
+
+1. Rebuild #386 eligibility on [S19A](../SOURCES.md#s19a-retagged-deployment)
+   with dates by modal [S01](../SOURCES.md#s01-dominica-dialogues)
+   match on codaNUM2018. Use the same seven development dates,
+   group all same-date tag views, never bridge REC. Audit against
+   184 known outcomes and five unknowns. Keep the parent masking
+   for same-day cross-tag duplicates and count flags after issue
+   separately. Show any incomplete intervals. Use decimal band
+   boundaries with the parent's 1e-9 tolerance. Preserve the
+   all-cue result.
+2. Main forecast at the end of the **first** completed nonwearer
+   C starting at or after W's end. Decide first by end time and
+   file order, before testing voice or outcome. Do not substitute
+   later calls, even if the first does not qualify. W must still
+   be the latest completed wearer, within 30 s, and no new wearer
+   may have started during C. A must finish at most 10 s before W.
+   Use the parent's positive IPI medians with at least three
+   values excluding 65535. Require A and C >.10 ms from W.
+   C vs A ≤.05 ms means similar, >.10 different. Otherwise abstain.
+   Require a marked W start in (0,3] s after C or subsequent
+   annotation beyond three seconds for a known outcome. Unknown
+   stays unknown. No inference of silence.
+3. Predict a start using the parent's five timing and count
+   features, logistic ridge with free intercept and unit penalty
+   on standardized slopes. Train on other development dates,
+   reselection within each sample, no voice feature. Add **.10**
+   for different and subtract .10 for similar, clipping to [0,1].
+   Compare to context alone and reverse direction. Hold each
+   eligible development date out. Score later spent dates from
+   April 2015 onward separately using the entire development fit.
+   Compare squared probability error equally across contributing
+   dates. Also report raw and date-stratified differences and
+   number of distinct targets. Identify multiple credits for
+   one return in the original comparison.
+4. Require ≥40 known first opportunities with ≥10 per category
+   across ≥3 dates. Retire if the fixed reversal loses or ties
+   on adequate development support. A lead needs ≥.005 saved,
+   each single-date deletion positive, ≥3 dates with both bands,
+   the same direction in a strict voice check and ≥.005 saved on
+   later dates with both categories represented. Otherwise
+   insufficient. No promotion without new encounters.
+5. Challenge the mechanism with the first three IPI values
+   (all in 1–7 ms and range ≤.30 as in #176) on A, W and C.
+   Reapply the same bands. Test the first voice-eligible C
+   instead of first C and a rule giving every W equal total
+   weight in the original all-cue scoring. For a conditional
+   timing control shuffle C's similar/different flag within
+   tag and REC 9999 times, seed 386. Check excluding the dominant
+   2 March date from training and scoring. Independently rebuild
+   the main decisions and results from source.
