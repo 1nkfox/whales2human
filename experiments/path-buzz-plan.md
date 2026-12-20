@@ -89,3 +89,23 @@ It is a reference distribution, not a population test.
 
 Synthetic ascents, descents, a reversal, missing history and follow-up,
 and poisoning future samples checked the cuts. No outcomes used.
+
+## Development result and transfer decision
+
+[Scorer fixed before scores](https://github.com/9yocat-rgb/whales2human/commit/d054cd1bb94f1b43fbec379ec027c4cb7d9b527a).
++6.436, −16.722 and −20.937 m² saved in 2005, July 1 and July 5.
+Mean error 648.055315 → 658.462866 m² on 178 decisions in 70 runs,
+87 helped and 91 hurt. First per run 500.953243 → 514.028110.
+At minute starts 650.962500 → 656.175500 on 180. The 74 decisions
+without prior slowing improved 619.559784 → 613.033098, but continuing
+the last speed gave 502.544474. No primary rule or threshold changed.
+
+Before transfer add two diagnostics. Continuation won on all three
+development pairs. Apply the same adjustment directly to continuation
+and B alone as a check on the weaker context model. Also check how often
+a change of representative depth within each A minute could remove or
+reverse the sign. Hold both endpoints fixed and let each minute take
+any depth between them, independently. Score the unchanged midpoint
+forecast separately where the sign is forced. This is a measurement
+sensitivity on the same histories. It assumes no overshoot, and fits
+no parameters. Neither check can promote a failed primary prediction.
