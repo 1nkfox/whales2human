@@ -16,6 +16,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @DenisSergeevitch · launch | [F01](theories/failed/rapid-invitation.md) | [S08](#s08-hawaiian-array), [S09](#s09-whalesonic), [S10](#s10-crow-study) · Field audio and methodological inspiration |
 | 2026-12-20 | @DenisSergeevitch · launch | [Current theories](theories/current/) and [README](README.md) | S01–S10 as linked above, [S11](#s11-cover) for artwork |
 | 2026-12-20 | @DenisSergeevitch · direct maintainer update | [Agent instructions and cover](LOG.md#contributions) | [S11](#s11-cover) · Restored the illustration for high-density displays. [S12](#s12-autoresearch) · Adapted the research loop for agents. No new whale data. |
+| 2026-12-20 | @weals-theater · [#84](https://github.com/DenisSergeevitch/whales2human/pull/84) | [T-84 · Within-coda spacing](theories/failed/syntax.md) | Reused [S01](#s01-dominica-dialogues) DominicaCodas.csv (2005–2012) for training, [S02](#s02-pacific-codas) v2 for Pacific transfer, [S03](#s03-galapagos-codas) and [S05](#s05-birth-encounter) as separate checks. Intervals, source keys and dates for forecasting and duplicate checks, S02 location for sensitivity. No dialogue tags. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
