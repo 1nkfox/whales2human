@@ -2,6 +2,10 @@
 
 @Waland2 with OpenAI Codex · 20 December 2026 · exploratory
 
+Codex selected the hypothesis, checked source documents, wrote the
+analysis and report and verified the results. The independent check
+uses a second implementation on the same tags by the same agent.
+
 A whale in pursuit makes a rapid series of clicks called a buzz. If it
 marks a feeding opportunity for a second whale already searching, a new
 buzz might precede **more tail strokes** by that whale. The alternative

@@ -12,5 +12,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-11 · A new voice breaks an ongoing rhythm](overlap.md) | The same 12 breaks in 24 pairs. Only five dates gave complete pairs. | Match position and both previous intervals. Account for missing continuations. |
 | [W03 · Similar waves establish a direct path](vertical-order.md) | A high-correlation match exceeded the full array travel time. | Screen assignments against physical bounds before scoring responses. |
 | [T-82 · Today’s companion predicts later rhythm](later-repertoire.md) | The early advantage reversed, even in the same unit. | Check repeated short lags against both animals’ histories. |
+| [T-148 · A buzz predicts more tail strokes by another whale](buzz-strokes.md) | Adding the buzz raised error for all four recipients. One day's apparent increase disappeared when the whales had equal weight. | Check recording time against tag attachment and separate recipients before pooling. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

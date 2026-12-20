@@ -98,6 +98,48 @@ python3 -m venv "$D/listener-env"
 
 For a direct spot check, take dialogue rows 420, 904 and 466 on `sw15_061bprh10.mat`. Set `i = floor(10 * (TsTo + ICI1 + ICI2 + ICI3 + ICI4))`. With zero-based indices, subtract the median of pressure samples `i-4` through `i` from the median of `i+196` through `i+200`. Expect **+3.4735, +5.2650 and −4.1724 m**, respectively. A separate local recount using sliding medians, direct timestamp searches and augmented least squares matched all six sets of rows, depth changes and forecasts at printed precision. This is a calculation check on the same data. The command above runs the published analysis only.
 
+## Buzzes and tail strokes
+
+[T-148 plan](buzz-strokes-plan.md) · [result](../theories/failed/buzz-strokes.md) ·
+[forecast](buzz_strokes.py) · [independent check](buzz_check.py) · [clock audit](buzz_clock.py).
+
+Run from the root with Python 3.14 (tested on 3.14.6). Only
+[Isojunno 2020](../SOURCES.md#s148m-norwegian-minute-records) is needed
+for the forecasts. The clock audit also uses the original
+[2018 ZIP](../SOURCES.md#s101b-buzz-tables). Both inputs are hash checked.
+On Windows use the environment's `Scripts/python.exe` and save the output
+as UTF-8 or ASCII. No R installation, manual pairing or source scripts.
+
+```sh
+D="$HOME/whales2human-inputs/strokes"
+mkdir -p "$D"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 pandas==3.1.2 pyreadr==0.5.9 rdata==1.1.0
+M="$D/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$M"
+curl -fsSL --retry 2 https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1 -o "$D/feed1.zip"
+"$P" -I experiments/buzz_clock.py "$M" "$D/feed1.zip"
+"$P" -I experiments/buzz_strokes.py "$M" --details > "$D/dev.txt"
+"$P" -I experiments/buzz_strokes.py "$M" --transfer --details > "$D/test.txt"
+"$P" -I experiments/buzz_check.py "$M" "$D/dev.txt" "$D/test.txt"
+```
+
+Expect 182a clock matches 141/141 vs 21/141. The two logs give
+608 fitted and 574 test minutes. Test mean squared errors for shared
+history and the buzz update are 3.2103094 → 3.2602281 and
+2.9951561 → 3.0270855. Pooled rotation tail .3015. Each `trial`
+line gives B tag and row, A tag and row, seconds from A minute end
+to forecast, buzz flag, observed strokes, B-only prediction, shared
+prediction, cue minus expected cue, updated prediction and squared
+error saved. Negative values in the last column identify every loss.
+Rows count from one in mtab file order, ignoring R row names.
+
+The independent checker expects both logs unchanged and matches each
+pair to within 1e−8. Its reader can warn about missing POSIXct/POSIXt
+constructors. The check deliberately uses the underlying epoch seconds.
+It also prints the raw stroke totals by wearer and cue.
+
 ## Paired starts
 
 ```sh

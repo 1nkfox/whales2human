@@ -26,6 +26,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) | [T02](theories/current/paired-opening.md) | Use [S01](#s01-dominica-dialogues) development and [S04](#s04-may-recordings) launch sheets from W03 plus [S19A](#s19a-retagged-deployment) from [#19](https://github.com/DenisSergeevitch/whales2human/pull/19). Predict second clicks. Check anonymous starts in [S05](#s05-birth-encounter) from W01 and [S62R](#s62r-remote-codas), with a waveform check on S62R. |
 | 2026-12-20 | @vezmenov · [#70](https://github.com/DenisSergeevitch/whales2human/pull/70) | [T02](theories/current/bottom-pressure.md) | Reuse [S09](#s09-whalesonic) from F01. Match pulses from ten bottom recordings by two delays. Forecast irregular gaps and check competing waveforms, timing and buoy controls. |
 | 2026-12-20 | @vezmenov · [#82](https://github.com/DenisSergeevitch/whales2human/pull/82) | [T-82](theories/failed/later-repertoire.md) | Reuse [S01](#s01-dominica-dialogues) from W04 with [S82R](#s82r-recording-identifiers) to identify companions and forecast the next observed date, keys 1–4930. |
+| 2026-12-20 | @Waland2 · [#148](https://github.com/DenisSergeevitch/whales2human/pull/148) | [T-148](theories/failed/buzz-strokes.md) | [S148M](#s148m-norwegian-minute-records) · Forecast another wearer’s strokes from a prior feeding buzz. Check timing with [S95T](#s95t-norway-deployment-clocks) from [#95](https://github.com/DenisSergeevitch/whales2human/pull/95) and [S101T](#s101t-paired-tag-times) and [S101B](#s101b-buzz-tables) from [#101](https://github.com/DenisSergeevitch/whales2human/pull/101). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -136,6 +137,66 @@ Whitehead and Luke Rendell**, [Individual, unit and vocal clan level identity cu
 (2016). Used for attribution context only. Sharma et al. and
 Diamant et al. provide the two linked releases. The cross-day
 comparison is our reanalysis.
+
+## S148M Norwegian minute records
+
+**Saana Isojunno**, [Sperm whale response to continous vs. pulsed sonar](https://doi.org/10.17630/73a5ddb2-78b0-4e99-a56b-6fc6c48e8a7b),
+University of St Andrews, 17 February 2020, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Credit the 2005 field team [S95T](#s95t-norway-deployment-clocks), the
+3S crews and **Saana Isojunno, Paul J. Wensveen, Frans-Peter A. Lam,
+Petter H. Kvadsheim, Alexander M. von Benda-Beckmann, Lucía M. Martín López,
+Lars Kleivane, Eilidh M. Siegal and Patrick J. O. Miller** for collection,
+acoustic audits, movement processing and exposure records. [When the noise goes on](https://doi.org/10.1242/jeb.219741),
+*Journal of Experimental Biology* (2020).
+
+- [README.txt](https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434259/README.txt)
+  explains the fields. SHA-256 `8606fbf638d88f5d49b99e3ed9c5ddeda60530c1aabe3a26ef2734bbcf49b1bd`.
+- [Manuscript_mtab_etab.Rd](https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd)
+  SHA-256 `966fe64865e55ed970cfd2e1cc54f271b9daa00dc8ae6b5764fcb9c5e06860bb`.
+  [T-148](theories/failed/buzz-strokes.md) uses mtab minutes for
+  sw05_199a/b/c and sw17_182a/b and 186a/b. Match UTC, derive click
+  classes and movement histories, predict stroke counts. Check clocks
+  against etab and exposure levels. Inventory all tags and inspect
+  field ranges on 196a, 179a and 180a. No positions used. The pairings,
+  scoring, timing comparison and summaries are our reanalysis.
+
+## S95T Norway deployment clocks
+
+**Valeria Teloni, Mark P. Johnson, Patrick J. O. Miller and Peter T. Madsen**,
+[Shallow food for deep divers](https://doi.org/10.1016/j.jembe.2007.10.010),
+*Journal of Experimental Marine Biology and Ecology* (2008).
+[Article](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/04/teloni_et_al_2008a.pdf)
+SHA-256 `2ff54b9186b8a87b1600a0ccba0c48468d2ebc3167c266f7e14f37c262860d5f`.
+Credit the 2005 tag and click team. Use Table 1 attachment times for
+199a/b/c as a clock check. Reuse [#95](https://github.com/DenisSergeevitch/whales2human/pull/95).
+No open license assumed. Linked only.
+
+## S101T Paired tag times
+
+**Frans-Peter Lam and the [3S-2017 cruise report team](https://publications.tno.nl/publication/34627071/pohdo8/TNO-2018-R10958.pdf)**,
+TNO 2018 R10958 (2018), copyright TNO, all rights reserved.
+SHA-256 `1a3e36322a4ab6c0104925e7a4bc829a7347bf060e8b95fb05a7310462c50889`.
+Reuse the 2017 report from [#101](https://github.com/DenisSergeevitch/whales2human/pull/101).
+Tables 3.7–8 identify tagged animals, attachment times and experimental
+periods for 182a/b and 186a/b. T-148 checks timing and cuts off the
+forecast before planned sonar. No report or tracks redistributed.
+
+## S101B Buzz tables
+
+**Saana Isojunno and Patrick J. O. Miller**, [Movement and Biosonar Behavior During Prey Encounters Indicate That Male Sperm Whales Switch Foraging Strategy With Depth](https://doi.org/10.3389/fevo.2018.00200)
+(2018). Field teams including 3S, acoustic audits and click measurements
+by the study team. Reuse [#101](https://github.com/DenisSergeevitch/whales2human/pull/101)
+for the clock audit only. Article CC BY, separate data terms unclear.
+Use original links. No archive contents redistributed.
+
+- [Data Sheet 1](https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1)
+  SHA-256 `2b11e1a81e552916a49a3a494ad588dddaa992a8d728b25bd2f1cdc9897b7be5`.
+  Use only tag and elapsed start from `IsojunnoMiller_2018_btab.csv`
+  on the seven tags above. Count starts within S148M minutes under
+  two time origins, including starts without a model classification.
+- [Supplementary Table 2](https://public-pages-files-2025.frontiersin.org/articles/417124/file/Table_2.DOCX/417124_supplementary-materials_tables_2_docx/1)
+  SHA-256 `2e9516dfbd40c5e72aff419fd97e84b04e7912011ead343e02e344986551b0c1`.
+  Check the definition of `sfromtot`.
 
 ## Adding credit
 
