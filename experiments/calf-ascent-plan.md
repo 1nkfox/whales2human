@@ -144,3 +144,17 @@ profile, same +15 m, earlier decoy and ±15 s. Report every selection,
 truncation and the three calves separately. These are other encounters
 for an exploratory label check only. Do not substitute them for the
 four original warnings or call the published labels real-time cues.
+
+## Final robustness checks after eebef33
+
+The two additional profiles gave four blue starts and no ≥30 m rises.
+The tag's best common upward increment lost to holding depth at each
+of 31 offsets, by at least .438 m. The chart had exceptions. Extend
+the tag comparison to every 0.1 s sample between the limits. Compare
+warning times with taking five marks regardless of spacing inside each
+click and with five below 2 ms. Count abstentions and keep the 10 s
+limit. These are age-blind and small-source controls, not assignments.
+On J alone, check the single 231 s label against 133b using the already
+published +2342.5 s clock in [#238](https://github.com/Waland2/whales2human/pull/238).
+Verify the profile and compare ±15 s. No S06 file for R. Stop with the
+original verdict. The available IPI series cover only A.
