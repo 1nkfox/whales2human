@@ -36,6 +36,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-156 · Timing risk](timing-risk.md) | A warning improved only three of seven dates. | Check whether a pooled association depends on one date. |
 | [T-95 · Two tag suffixes mean two whales](two-tags.md) | Two pairs were double deployments. Nearest minutes overlap. | Check both assignment and time before scoring. |
 | [T-174 · Another whale’s feeding clicks predict staying deep](gulf-ascent.md) | Small Norwegian improvement failed for three whales in the Gulf. | Verify creak symbols and dive phase on new independent tag groups. |
+| [T-195 · A partner’s level predicts the next three levels](sparring-level.md) | The update lost both ways and no cutoff cleared the marker-width check. | Use raw pulse levels and independent locations. |
 | [T-276 Fast openings and movement](later-motion.md) | Raising expected activity after five fast clicks raised error on four of six later dates. | Identify callers independently and check prior activity. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
