@@ -130,4 +130,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#384](https://github.com/DenisSergeevitch/whales2human/pull/384). No discovery changed. [T-384](theories/failed/third-gap.md) failed both third-gap comparisons.*
 
+*Reviewed 2026-12-21 in [#387](https://github.com/DenisSergeevitch/whales2human/pull/387). No discovery changed. [T-387](theories/current/gap-transfer.md) had only four usable April updates.*
+
 *Reviewed 2026-12-20 in [PR #361](https://github.com/DenisSergeevitch/whales2human/pull/361). No discovery changed. The [separate array check](theories/failed/vertical-order.md#what-speed-does-the-bound-assume) still rejects the same assignment at all four assumed speeds. The correction concerns sediment attribution and conditional counts.*
