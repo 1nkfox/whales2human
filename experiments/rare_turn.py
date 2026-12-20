@@ -2,6 +2,7 @@
 
 Implements experiments/rare-turn-plan.md. Usage:
     python -I experiments/rare_turn.py "$D" [--details]
+    python -I experiments/rare_turn.py --selftest
 where $D holds S01/, S19A/ and S06/ as listed in the SHA-256 manifests.
 """
 import argparse
@@ -290,16 +291,144 @@ def score(rows, train, test, length=False, cue_key=None):
     return float(eb.mean() - ef.mean()), float(eb.mean()), float(ef.mean()), float(beta[-1]), per, (pb, pf)
 
 
+def report(rows, cases, placebo=200, details=False):
+    """Score the retained cases and print the verdict; return the verdict."""
+    dev = [c for c in cases if c["date"] in DEV]
+    later = [c for c in cases if c["date"] not in DEV]
+    dev_dates = sorted({c["date"] for c in dev})
+    print(f"\nDevelopment: {len(dev)} cases on {len(dev_dates)} dates; later: {len(later)} cases")
+    if not dev or not later:
+        # Nothing to fit or nothing to score (e.g. every later tag is no_sensor).
+        verdict = "INCONCLUSIVE (no later cases)" if not later else "INCONCLUSIVE (no development cases)"
+        print(f"\nPRIMARY later dates: n={len(later)}; scoring skipped")
+        print(f"  Verdict: {verdict}")
+        return verdict
+
+    print("\nDevelopment, leave one date out (gain = MSE base - MSE cue)")
+    for d in dev_dates if len(dev_dates) > 1 else ():
+        g, mb, mf, b, _, _ = score(rows, [c for c in dev if c["date"] != d], [c for c in dev if c["date"] == d])
+        print(f"  {d}: n={sum(c['date'] == d for c in dev):3d} gain={g:+.6f} base={mb:.6f} beta={b:+.4f}")
+
+    g, mb, mf, b, per, _ = score(rows, dev, later)
+    print(f"\nPRIMARY later dates: n={len(later)} gain={g:+.8f} MSE base={mb:.8f} cue={mf:.8f} "
+          f"rarity beta (std units)={b:+.6f}")
+    for d, (n, gd) in per.items():
+        print(f"  {d}: n={n:3d} gain={gd:+.8f}")
+    pos = sum(gd > 0 for _, gd in per.values())
+
+    rng = np.random.default_rng(20261220)
+    rar_all = {}
+    plac = []
+    for _ in range(placebo):
+        perm = []
+        for t in sorted({c["tag"] for c in cases}):
+            cs = [c for c in cases if c["tag"] == t]
+            ns = rng.permutation([c["n"] for c in cs])
+            perm += [dict(c, n=int(k)) for c, k in zip(cs, ns)]
+        pd_, pl = [c for c in perm if c["date"] in DEV], [c for c in perm if c["date"] not in DEV]
+        plac.append(score(rows, pd_, pl)[0])
+    q95 = float(np.quantile(plac, 0.95))
+    print(f"  Placebo (within-tag permutation, {placebo} runs): median={np.median(plac):+.8f} "
+          f"95th={q95:+.8f}; real exceeds {np.mean(np.array(plac) < g) * 100:.1f}%")
+
+    ok = [g > 0, b > 0, pos >= 2, g > q95]
+    print(f"  Criteria: gain>0 {ok[0]}; beta>0 {ok[1]}; dates positive {pos}/3 {ok[2]}; beats placebo {ok[3]}")
+    if len(later) < 20:
+        verdict = "INCONCLUSIVE (fewer than 20 later cases)"
+    else:
+        verdict = "SUPPORTED" if all(ok) else "NOT SUPPORTED"
+    print(f"  Verdict: {verdict}")
+
+    g2, _, _, b2, per2, _ = score(rows, dev, later, length=True)
+    print(f"\nSecondary (baseline + ln clicks, then + rarity): gain={g2:+.8f} beta={b2:+.6f} "
+          + " ".join(f"{d}:{gd:+.6f}" for d, (_, gd) in per2.items()))
+    # Rival alone: does ln(click count) help instead of rarity?
+    for c in cases:
+        c["lnn"] = math.log(c["n"])
+    g3, _, _, b3, per3, _ = score(rows, dev, later, cue_key="lnn")
+    print(f"Rival (baseline + ln clicks instead of rarity): gain={g3:+.8f} beta={b3:+.6f} "
+          + " ".join(f"{d}:{gd:+.6f}" for d, (_, gd) in per3.items()))
+
+    print("\nDominant-group check: drop one development date from TRAINING, refit, score later dates")
+    for d in dev_dates if len(dev_dates) > 1 else ():
+        train = [c for c in dev if c["date"] != d]
+        gd, mbd, _, bd, perd, _ = score(rows, train, later)
+        print(f"  without {d}: gain={gd:+.8f} base MSE={mbd:.6f} beta={bd:+.6f} "
+              f"max train depth={max(c['x'][2] for c in train):.1f} m positive dates "
+              f"{sum(v > 0 for _, v in perd.values())}/3")
+    for d in per:
+        rest = [c for c in later if c["date"] != d]
+        if not rest:
+            print(f"  later dates without {d}: no cases left; skipped")
+            continue
+        gd = score(rows, dev, rest)[0]
+        print(f"  later dates without {d}: gain={gd:+.8f}")
+
+    if details:
+        _, _, _, _, _, (pb, pf) = score(rows, dev, later)
+        rar = rarity_table(rows, set(dev_dates))
+        print("\nrow,tag,date,clicks,t0_s,rarity," + ",".join(NAMES) + ",y,turn_deg,pred_base,pred_cue")
+        for c, b_, f_ in zip(later, pb, pf):
+            print(f"{c['row']},{c['tag']},{c['date']},{c['n']},{c['t0'] / SEC:.4f},{rar(c['n']):.4f},"
+                  + ",".join(f"{v:.4f}" for v in c["x"]) + f",{c['y']:.4f},{math.expm1(c['y']):.1f},{b_:.9f},{f_:.9f}")
+
+    return verdict
+
+
+def selftest():
+    """Synthetic cohorts: an empty or tiny later cohort must end INCONCLUSIVE, not crash."""
+    import contextlib
+    import io
+    import tempfile
+    rng = np.random.default_rng(1)
+    dev_dates = sorted(DEV)[:3]
+    rows = [{"row": i, "tag": "106a", "role": 2, "n": int(n), "date": dev_dates[i % 3]}
+            for i, n in enumerate(rng.choice([4, 5, 5, 5, 6, 8], 60))]
+
+    def case(i, date, tag):
+        return {"row": i, "tag": tag, "date": date, "n": int(rng.choice([5, 6, 8])),
+                "t0": i * 30 * SEC, "gaps": [], "x": list(rng.normal(size=len(NAMES))),
+                "y": float(rng.normal(3, 1))}
+    dev = [case(i, dev_dates[i % 3], "106a") for i in range(30)]
+    quiet = io.StringIO()
+    # 1. Real selection path: no S06 files at all, so every candidate is no_sensor.
+    with tempfile.TemporaryDirectory() as empty:
+        sel_rows = [dict(r, gaps=[], times=[r["row"] * SEC], end=r["row"] * SEC) for r in rows]
+        cases, reasons = select(Path(empty), sel_rows, set())
+        assert cases == [] and reasons["no_sensor"] == len(rows), dict(reasons)
+        with contextlib.redirect_stdout(quiet):
+            v = report(rows, cases, placebo=5)
+        assert v.startswith("INCONCLUSIVE"), v
+    # 2. Development cases but an empty later cohort.
+    with contextlib.redirect_stdout(quiet):
+        v = report(rows, dev, placebo=5)
+    assert v == "INCONCLUSIVE (no later cases)", v
+    # 3. A later cohort of 5 cases on a single date: scored, but below the 20-case floor.
+    later = [case(100 + i, "2015-04-01", "091a") for i in range(5)]
+    with contextlib.redirect_stdout(quiet):
+        v = report(rows, dev + later, placebo=5)
+    assert v == "INCONCLUSIVE (fewer than 20 later cases)", v
+    print("selftest OK: no sensor files, an empty later cohort and a 5-case later cohort "
+          "all end INCONCLUSIVE without an error")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("root", type=Path)
+    ap.add_argument("root", type=Path, nargs="?")
     ap.add_argument("--details", action="store_true")
+    ap.add_argument("--selftest", action="store_true",
+                    help="synthetic check of the empty and small later-cohort paths")
     ap.add_argument("--placebo", type=int, default=200)
     ap.add_argument("--log-depth", action="store_true",
                     help="post hoc sensitivity: use ln(1 + depth) in the baseline")
     ap.add_argument("--by-end", action="store_true",
                     help="frozen-plan duplicate rule (flagged row ends in history)")
     a = ap.parse_args()
+    if a.selftest:
+        selftest()
+        return
+    if a.root is None:
+        ap.error("root is required unless --selftest is given")
     rows = load_codas(a.root)
     flagged = flag_duplicates(rows)
     tag_dates = {}
@@ -345,75 +474,7 @@ def main():
                 shared += 1
     print(f"  Pairs of retained cases sharing one cue across tags: {shared}")
 
-    dev = [c for c in cases if c["date"] in DEV]
-    later = [c for c in cases if c["date"] not in DEV]
-    dev_dates = sorted({c["date"] for c in dev})
-    print(f"\nDevelopment: {len(dev)} cases on {len(dev_dates)} dates; later: {len(later)} cases")
-
-    print("\nDevelopment, leave one date out (gain = MSE base - MSE cue)")
-    for d in dev_dates:
-        g, mb, mf, b, _, _ = score(rows, [c for c in dev if c["date"] != d], [c for c in dev if c["date"] == d])
-        print(f"  {d}: n={sum(c['date'] == d for c in dev):3d} gain={g:+.6f} base={mb:.6f} beta={b:+.4f}")
-
-    g, mb, mf, b, per, _ = score(rows, dev, later)
-    print(f"\nPRIMARY later dates: n={len(later)} gain={g:+.8f} MSE base={mb:.8f} cue={mf:.8f} "
-          f"rarity beta (std units)={b:+.6f}")
-    for d, (n, gd) in per.items():
-        print(f"  {d}: n={n:3d} gain={gd:+.8f}")
-    pos = sum(gd > 0 for _, gd in per.values())
-
-    rng = np.random.default_rng(20261220)
-    rar_all = {}
-    plac = []
-    for _ in range(a.placebo):
-        perm = []
-        for t in sorted({c["tag"] for c in cases}):
-            cs = [c for c in cases if c["tag"] == t]
-            ns = rng.permutation([c["n"] for c in cs])
-            perm += [dict(c, n=int(k)) for c, k in zip(cs, ns)]
-        pd_, pl = [c for c in perm if c["date"] in DEV], [c for c in perm if c["date"] not in DEV]
-        plac.append(score(rows, pd_, pl)[0])
-    q95 = float(np.quantile(plac, 0.95))
-    print(f"  Placebo (within-tag permutation, {a.placebo} runs): median={np.median(plac):+.8f} "
-          f"95th={q95:+.8f}; real exceeds {np.mean(np.array(plac) < g) * 100:.1f}%")
-
-    ok = [g > 0, b > 0, pos >= 2, g > q95]
-    print(f"  Criteria: gain>0 {ok[0]}; beta>0 {ok[1]}; dates positive {pos}/3 {ok[2]}; beats placebo {ok[3]}")
-    if len(later) < 20:
-        verdict = "INCONCLUSIVE (fewer than 20 later cases)"
-    else:
-        verdict = "SUPPORTED" if all(ok) else "NOT SUPPORTED"
-    print(f"  Verdict: {verdict}")
-
-    g2, _, _, b2, per2, _ = score(rows, dev, later, length=True)
-    print(f"\nSecondary (baseline + ln clicks, then + rarity): gain={g2:+.8f} beta={b2:+.6f} "
-          + " ".join(f"{d}:{gd:+.6f}" for d, (_, gd) in per2.items()))
-    # Rival alone: does ln(click count) help instead of rarity?
-    for c in cases:
-        c["lnn"] = math.log(c["n"])
-    g3, _, _, b3, per3, _ = score(rows, dev, later, cue_key="lnn")
-    print(f"Rival (baseline + ln clicks instead of rarity): gain={g3:+.8f} beta={b3:+.6f} "
-          + " ".join(f"{d}:{gd:+.6f}" for d, (_, gd) in per3.items()))
-
-    print("\nDominant-group check: drop one development date from TRAINING, refit, score later dates")
-    for d in dev_dates:
-        train = [c for c in dev if c["date"] != d]
-        gd, mbd, _, bd, perd, _ = score(rows, train, later)
-        print(f"  without {d}: gain={gd:+.8f} base MSE={mbd:.6f} beta={bd:+.6f} "
-              f"max train depth={max(c['x'][2] for c in train):.1f} m positive dates "
-              f"{sum(v > 0 for _, v in perd.values())}/3")
-    for d in per:
-        rest = [c for c in later if c["date"] != d]
-        gd = score(rows, dev, rest)[0]
-        print(f"  later dates without {d}: gain={gd:+.8f}")
-
-    if a.details:
-        _, _, _, _, _, (pb, pf) = score(rows, dev, later)
-        rar = rarity_table(rows, set(dev_dates))
-        print("\nrow,tag,date,clicks,t0_s,rarity," + ",".join(NAMES) + ",y,turn_deg,pred_base,pred_cue")
-        for c, b_, f_ in zip(later, pb, pf):
-            print(f"{c['row']},{c['tag']},{c['date']},{c['n']},{c['t0'] / SEC:.4f},{rar(c['n']):.4f},"
-                  + ",".join(f"{v:.4f}" for v in c["x"]) + f",{c['y']:.4f},{math.expm1(c['y']):.1f},{b_:.9f},{f_:.9f}")
+    report(rows, cases, a.placebo, a.details)
 
 
 if __name__ == "__main__":
