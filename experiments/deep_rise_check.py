@@ -1,0 +1,223 @@
+"""Independent check of experiments/deep_rise.py, written from the plan alone.
+
+Same selection, features, outcome and model (L2 logistic, lambda 1, intercept
+unpenalized, training-fold standardization with population SD, leave one date out).
+Different code path: pure-Python lists, bisect time searches, explicit five-sample
+medians and a Newton solver with Gaussian elimination. SciPy is used only to read
+the .mat files.
+
+    python -I experiments/deep_rise_check.py "$D"
+"""
+import bisect
+import csv
+import hashlib
+import math
+import sys
+from collections import defaultdict
+from fractions import Fraction
+from pathlib import Path
+
+from scipy.io import loadmat
+
+TAGS = "106a 106b 119a 119b 078a 078b 078c 090a 090b 091a 091b 100a 100b".split()
+RELEASE = dict(zip("106a 106b 119a 119b 078a 090b".split(), (30655, 32175, 33470, 31620, 35600, 32485)))
+
+
+def verify(root, rel):
+    want = {}
+    for line in (Path(__file__).parent / "inputs.sha256").read_text().splitlines():
+        h, p = line.split()
+        want[p] = h
+    data = (root / rel).read_bytes()
+    assert hashlib.sha256(data).hexdigest() == want[rel], rel
+    return root / rel
+
+
+def read_rows(root):
+    out = []
+    with open(verify(root, "S01/sperm-whale-dialogues.csv"), encoding="utf-8-sig", newline="") as f:
+        for num, r in enumerate(csv.DictReader(f), start=2):
+            n = int(r["nClicks"])
+            g = [Fraction(r["ICI%d" % j]) for j in range(1, n)]
+            clicks = [Fraction(r["TsTo"])]
+            for x in g:
+                clicks.append(clicks[-1] + x)
+            out.append({"num": num, "tag": r["REC"][2:6], "who": int(r["Whale"]),
+                        "gaps": g, "first": clicks[0], "last": clicks[-1]})
+    return out
+
+
+def read_dates(root):
+    codadate = {}
+    with open(verify(root, "S01/DominicaCodas.csv"), encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            parts = r["Date"].strip().replace("-", "/").split("/")
+            codadate[r["codaNUM2018"]] = (int(parts[2]), int(parts[1]), int(parts[0]))
+    per = defaultdict(set)
+    with open(verify(root, "S19A/dswp-2014-2016-retagged-maor-2025.csv"), encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            if r["codaNUM2018"] in codadate:
+                per[r["Tag"][2:]].add(codadate[r["codaNUM2018"]])
+    return {t: min(v) for t, v in per.items() if len(v) == 1}
+
+
+def duplicates(rows, dates):
+    tol = Fraction(2, 1000)
+    w = [r for r in rows if r["who"] == 1 and r["tag"] in dates]
+    bad = set()
+    for a in range(len(w)):
+        for b in range(a + 1, len(w)):
+            x, y = w[a], w[b]
+            if x["tag"] == y["tag"] or dates[x["tag"]] != dates[y["tag"]] or len(x["gaps"]) != len(y["gaps"]):
+                continue
+            if all(abs(p - q) <= tol for p, q in zip(x["gaps"], y["gaps"])):
+                bad.add(x["num"])
+                bad.add(y["num"])
+    return bad
+
+
+class Depth:
+    def __init__(self, p):
+        self.p = list(map(float, p))
+        self.p[0] = self.p[1]
+        self.cache = {}
+
+    def __len__(self):
+        return len(self.p)
+
+    def __getitem__(self, i):
+        if i < 4:
+            return float("nan")
+        if i not in self.cache:
+            self.cache[i] = sorted(self.p[i - 4:i + 1])[2]
+        return self.cache[i]
+
+
+def last_index(d, tag):
+    n = len(d)
+    e = n
+    if tag in RELEASE:
+        e = min(e, 10 * (RELEASE[tag] - 30))
+    j = n - 1
+    if d[j] <= 10:
+        while j > 0 and d[j - 1] <= 10:
+            j -= 1
+        e = min(e, j)
+    return e
+
+
+def count_in(sorted_ends, lo, hi):
+    """Number of values v with lo < v <= hi."""
+    return bisect.bisect_right(sorted_ends, hi) - bisect.bisect_right(sorted_ends, lo)
+
+
+def cases_for(tag, d, e, rows, bad, deep, hist):
+    mine = [r for r in rows if r["tag"] == tag]
+    ok_rows = [r for r in mine if r["num"] not in bad]
+    any_end = sorted(r["last"] for r in ok_rows)
+    own_end = sorted(r["last"] for r in ok_rows if r["who"] == 1)
+    oth_end = sorted(r["last"] for r in ok_rows if r["who"] != 1)
+    flagged = [(r["first"], r["last"]) for r in mine if r["num"] in bad]
+    out, why = [], defaultdict(int)
+    t = 0
+    while 10 * t < len(d):
+        i = 10 * t   # t is an integer, so floor(10 t) = 10 t exactly
+        if i < 304 or i + 600 >= e:
+            why["coverage"] += 1
+        elif not (d[i] == d[i]) or d[i] < deep:
+            why["shallow"] += 1
+        elif (d[i] - d[i - 300]) / 30 < -0.1:
+            why["rising"] += 1
+        elif count_in(any_end, t - hist, t) == 0:
+            why["no recent annotation"] += 1
+        elif any(a <= t and b >= t - hist for a, b in flagged):
+            why["duplicate"] += 1
+        else:
+            why["retained"] += 1
+            future = min(d[j] for j in range(i + 1, i + 601))
+            out.append({"t": t, "x": [d[i] / 100, (d[i] - d[i - 300]) / 30, (d[i] - d[i - 100]) / 10,
+                                      1.0 if count_in(own_end, t - 30, t) else 0.0],
+                        "cue": 1.0 if count_in(oth_end, t - 30, t) else 0.0,
+                        "y": 1.0 if future <= d[i] - 10 else 0.0})
+        t += 10
+    return out, why
+
+
+def solve(A, b):
+    n = len(b)
+    M = [row[:] + [b[r]] for r, row in enumerate(A)]
+    for c in range(n):
+        piv = max(range(c, n), key=lambda r: abs(M[r][c]))
+        M[c], M[piv] = M[piv], M[c]
+        for r in range(n):
+            if r != c:
+                f = M[r][c] / M[c][c]
+                for k in range(c, n + 1):
+                    M[r][k] -= f * M[c][k]
+    return [M[r][n] / M[r][r] for r in range(n)]
+
+
+def logistic(X, y, lam=1.0):
+    m = len(X[0])
+    w = [0.0] * m
+    for _ in range(200):
+        p = [1 / (1 + math.exp(-sum(a * b for a, b in zip(x, w)))) for x in X]
+        g = [sum((p[r] - y[r]) * X[r][j] for r in range(len(X))) + (lam * w[j] if j else 0) for j in range(m)]
+        H = [[sum(p[r] * (1 - p[r]) * X[r][j] * X[r][k] for r in range(len(X))) + (lam if j == k and j else 0)
+              for k in range(m)] for j in range(m)]
+        s = solve(H, g)
+        w = [a - b for a, b in zip(w, s)]
+        if math.sqrt(sum(v * v for v in s)) < 1e-12:
+            break
+    return w
+
+
+def standardize(train, test):
+    m = len(train[0])
+    mu = [sum(r[j] for r in train) / len(train) for j in range(m)]
+    sd = [math.sqrt(sum((r[j] - mu[j]) ** 2 for r in train) / len(train)) or 1.0 for j in range(m)]
+    f = lambda rows: [[1.0] + [(r[j] - mu[j]) / sd[j] for j in range(m)] for r in rows]
+    return f(train), f(test)
+
+
+def brier_by_date(cases):
+    out = {}
+    for dd in sorted({c["date"] for c in cases}):
+        tr = [c for c in cases if c["date"] != dd]
+        te = [c for c in cases if c["date"] == dd]
+        res = []
+        for withcue in (False, True):
+            feat = lambda c: c["x"] + ([c["cue"]] if withcue else [])
+            Xtr, Xte = standardize([feat(c) for c in tr], [feat(c) for c in te])
+            w = logistic(Xtr, [c["y"] for c in tr])
+            pr = [1 / (1 + math.exp(-sum(a * b for a, b in zip(x, w)))) for x in Xte]
+            res.append(sum((q - c["y"]) ** 2 for q, c in zip(pr, te)) / len(te))
+        out[dd] = res[0] - res[1]
+    return out
+
+
+def main(root):
+    rows = read_rows(root)
+    dates = read_dates(root)
+    bad = duplicates(rows, dates)
+    print("flagged role-1 duplicates:", len(bad))
+    for deep, hist in ((50, 120), (20, 300)):
+        allc, tot = [], defaultdict(int)
+        for tag in TAGS:
+            y, mth, dy = dates[tag]
+            m = loadmat(verify(root, "S06/sw%02d_%sprh10.mat" % (y % 100, tag)), squeeze_me=True, variable_names=["p"])
+            d = Depth(m["p"])
+            cs, why = cases_for(tag, d, last_index(d, tag), rows, bad, deep, hist)
+            for c in cs:
+                c["date"] = "%04d-%02d-%02d" % dates[tag]
+            allc += cs
+            for k_, v in why.items():
+                tot[k_] += v
+        print(f"\ndepth >= {deep} m, window {hist} s:", dict(tot), "total", sum(tot.values()))
+        print("  retained", len(allc), "cue", int(sum(c["cue"] for c in allc)), "rise", int(sum(c["y"] for c in allc)))
+        for dd, g in brier_by_date(allc).items():
+            print(f"  check {dd} gain {g:+.12f}")
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]))
