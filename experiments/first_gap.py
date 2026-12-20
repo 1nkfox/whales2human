@@ -148,11 +148,18 @@ def audit(path):
     raw, distinct = Counter(), Counter()
     seen = set()
     examples = []
+    timeline = defaultdict(list)
     with path.open(encoding="utf8") as f:
         for r in csv.DictReader(f):
+            key = tuple(r[k] for k in ("ind", "sfromtot", "duration", "ClickN", "ICI_first"))
+            width = round(1e6*float(r["duration"]))
+            start = round(1e6*float(r["sfromtot"]))
+            gap = round(1e6*float(r["ICI_first"])) if r["ICI_first"] not in ("NA", "") else 0
+            count = int(r["ClickN"]) if r["ClickN"] not in ("NA", "") else 0
+            if width > 0 and (r["label"] != "RC" or key not in seen):
+                timeline[r["ind"]].append((start, start+width, r["label"], count, gap, r[""]))
             if r["label"] != "RC":
                 continue
-            key = tuple(r[k] for k in ("ind", "sfromtot", "duration", "ClickN", "ICI_first"))
             flags = ["RC"]
             if r["ICI_first"] not in ("NA", "") and float(r["ICI_first"]) > 0:
                 flags.append("gap")
@@ -161,6 +168,8 @@ def audit(path):
                     flags.append("under two")
                 if excess > 0:
                     flags.append("long")
+                    if count == 1:
+                        flags.append("long single")
                 if excess > 200000:
                     flags.append("over margin")
                     examples.append((excess, r["ind"], r[""]))
@@ -169,6 +178,39 @@ def audit(path):
                 distinct.update(flags)
                 seen.add(key)
     print("archive", raw, distinct, "largest excess us", max(examples, default=None))
+    boundaries(timeline)
+
+
+def boundaries(timeline):
+    groups = defaultdict(Counter)
+    for tag, times in timeline.items():
+        times.sort()
+        day = tag[5:8] if tag[5:] in ORIGIN else "other"
+        for i, (s, e, label, n, gap, key) in enumerate(times):
+            if label != "RC" or n != 1 or gap <= e-s:
+                continue
+            counts = groups[day]
+            counts["overrun"] += 1
+            if i == 0 or i+1 == len(times):
+                continue
+            prev, nxt = times[i-1], times[i+1]
+            if any(x[2] != "RC" or x[3] < 2 for x in (prev, nxt)):
+                continue
+            if prev[1] > s or e > nxt[0]:
+                continue
+            if ((i >= 2 and times[i-2][0] == prev[0]) or
+                    (i+2 < len(times) and times[i+2][0] == nxt[0])):
+                continue
+            left, right = s-prev[1], nxt[0]-e
+            spans = (left <= gap <= e-prev[0], right <= gap <= nxt[1]-s)
+            close = (abs(left-gap) <= 200000, abs(right-gap) <= 200000)
+            counts["usable"] += 1
+            counts["span", spans] += 1
+            counts["close", close] += 1
+            if "--rows" in sys.argv:
+                print("edge", tag, prev[-1], key, nxt[-1], *map(int, spans+close))
+    for day, counts in groups.items():
+        print("boundary", day, counts)
 
 
 def main(path):
