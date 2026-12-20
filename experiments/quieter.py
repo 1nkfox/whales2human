@@ -6,7 +6,7 @@ import io
 import math
 import zipfile
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import numpy as np
@@ -83,7 +83,7 @@ class Buzz:
     speed: float
     effort: float
     alone: bool
-    prefix: Prefix | None
+    prefix: Prefix | None = None
 
     def past(self, age):
         p = self.prefix
@@ -91,14 +91,40 @@ class Buzz:
                 math.log1p(age), p.n, p.gap_sd, p.level_sd, float(self.fine)]
 
 
+def check_bins(bins, tag, t, levels):
+    """Compare the released binned maxima at three relative row offsets."""
+    totals = Counter()
+    for r in bins[tag]:
+        if round(float(r["duration"]), 6) != .5 or r["ppeak.max"] == "NA":
+            continue
+        start = float(r["sfromtot"])
+        i, j = np.searchsorted(t, [start, start+.5])
+        if not 0 < i < j < len(t):
+            continue
+        peaks = np.array([levels[i+k:j+k].max() for k in (-1, 0, 1)])
+        hits = np.abs(peaks-float(r["ppeak.max"])) < 1e-5
+        totals["bins"] += 1
+        totals["as_is"] += int(hits[1])
+        if np.all(np.diff(np.sort(peaks)) > 2e-5):
+            totals["distinct"] += 1
+            for label, hit in zip(["prev", "stored", "next"], hits):
+                totals[label] += int(hit)
+    return totals
+
+
 def recordings(folder, days):
     rows = defaultdict(list)
-    with archive(folder, "buzz.zip") as z, z.open("IsojunnoMiller_2018_btab.csv") as f:
-        for r in csv.DictReader(io.TextIOWrapper(f, newline="")):
-            rows[r["ind"]].append(r)
+    bins = defaultdict(list)
+    tags = {CLOCKS[d][0] for d in days}
+    with archive(folder, "buzz.zip") as z:
+        for name, table in [("btab", rows), ("ltab", bins)]:
+            with z.open(f"IsojunnoMiller_2018_{name}.csv") as f:
+                for r in csv.DictReader(io.TextIOWrapper(f, newline="")):
+                    if r["ind"][:-1] in tags:
+                        table[r["ind"]].append(r)
     for day in days:
         stem, clocks, _ = CLOCKS[day]
-        items, windows, matches = [], [], Counter()
+        items, windows, matches, alignment = [], [], Counter(), Counter()
         for suffix, clock in zip("abc", clocks):
             for r in rows[stem + suffix]:
                 start = round(seconds(clock) + float(r["sfromtot"]), 6)
@@ -111,25 +137,30 @@ def recordings(folder, days):
                 t = m["sfromtot"]
                 if not np.all(np.diff(t) > 0):
                     raise ValueError(f"Check click order on {tag}")
+                alignment.update(check_bins(bins, tag, t, m["ppeak"]))
                 for r, start, end in windows:
                     if r["ind"] != tag:
                         continue
                     local = float(r["sfromtot"])
-                    i, j, k = np.searchsorted(t, [local, local+4, round(local+end-start, 6)])
-                    if r["ppeak_max"] == "NA" or k == i:
+                    i, j, stop = np.searchsorted(t, [local, local+4, round(local+end-start, 6)])
+                    peak = m["ppeak"][i:stop]
+                    if r["ppeak_max"] == "NA" or not len(peak):
                         matches["unavailable"] += 1
-                    elif abs(m["ppeak"][i:k].max()-float(r["ppeak_max"])) < 1e-5:
+                    elif abs(peak.max()-float(r["ppeak_max"])) < 1e-5:
                         matches["same"] += 1
+                    elif np.any(abs(peak-float(r["ppeak_max"])) < 1e-5):
+                        matches["present_below_max"] += 1
                     else:
                         matches["different"] += 1
                     alone = not any(o["ind"] != tag and a <= start+9 and b >= start-5
                                     for o, a, b in windows)
                     values = [float(r[k]) if r[k] != "NA" else math.nan
                               for k in ("depth_mean", "vspeed_mean", "odba_rms")]
-                    items.append((r[""], tag, start, end, r["filtBool1"] == "TRUE",
-                                  *values, alone, t[i:j], m["ppeak"][i:j], m["clipped"][i:j]))
+                    buzz = Buzz(r[""], tag, start, end, r["filtBool1"] == "TRUE", *values, alone)
+                    items.append((buzz, t[i:j], m["ppeak"][i:j], m["clipped"][i:j]))
         print("whole-buzz peak check", day, dict(matches))
-        yield day, sorted(items, key=lambda x: (x[2], x[0]))
+        print("half-second peak check", day, dict(alignment))
+        yield day, sorted(items, key=lambda x: (x[0].start, x[0].key))
 
 
 @dataclass(frozen=True)
@@ -146,16 +177,15 @@ class Case:
 
 def select(day, items, order="primary", shift=0, details=False):
     cutoff = CLOCKS[day][2]
-    events = [Buzz(*fields, measure(t, level, clip, order) if
-                   round(fields[3]-fields[2], 6) >= 4 else None)
-              for *fields, t, level, clip in items]
+    events = [replace(b, prefix=measure(t, level, clip, order))
+              if round(b.end-b.start, 6) >= 4 else b for b, t, level, clip in items]
     previous, cases, counts = {}, [], Counter()
     for b in events:
         p = previous.get(b.tag)
         previous[b.tag] = b
         t = b.start
-        eligible = [(round(t-a.end-shift, 6), a.key, a) for a in events
-                    if a.tag != b.tag and 30 <= round(t-a.end-shift, 6) <= 600]
+        eligible = [(age, a.key, a) for a in events
+                    if a.tag != b.tag and 30 <= (age := round(t-a.end-shift, 6)) <= 600]
         if cutoff and t+4 > seconds(cutoff):
             reason = "cutoff"
         elif not p or not 0 < round(t-p.end, 6) <= 600:
@@ -202,6 +232,7 @@ def fit(train, test):
                                  history, context, context + .1*(donor-expected)])
     return actual, forecasts, donor-expected
 
+
 def weights(cases):
     tags = Counter(c.b.tag for c in cases)
     groups = Counter(tag[:-1] for tag in tags)
@@ -243,8 +274,9 @@ def controls(cases, y, f, residual):
             if idx:
                 drops[key] = weights([cases[i] for i in idx]) @ (
                     base[idx] - (f[idx, 4]-y[idx])**2)
-        print("omit", label, "largest", groups.most_common(1),
-              "gain range", min(drops.values()), max(drops.values()))
+        if drops:
+            print("omit", label, "largest", groups.most_common(1),
+                  "gain range", min(drops.values()), max(drops.values()))
 
     # Nonzero circular shifts on each tag. All uses of A move together.
     rng = np.random.default_rng(243)
@@ -273,7 +305,8 @@ def report(label, train, cases, detailed=False, primary=False):
         for tag in sorted({c.b.tag for c in cases}):
             scores(label+" "+tag, cases, y, f, r,
                    [i for i, c in enumerate(cases) if c.b.tag == tag])
-    scores(label+" combined", cases, y, f, r, idx)
+    if len({c.b.tag[:-1] for c in cases}) > 1:
+        scores(label+" combined", cases, y, f, r, idx)
     if not primary:
         return
     print("range", f.min(), f.max(), "B detections/triples",
@@ -289,7 +322,8 @@ def report(label, train, cases, detailed=False, primary=False):
         ("alone", [i for i, c in enumerate(cases) if c.b.alone and c.p.alone and c.a.alone]),
     ]:
         scores(name, cases, y, f, r, sub)
-        for day in sorted({cases[i].b.tag[:-1] for i in sub}):
+        days = sorted({cases[i].b.tag[:-1] for i in sub})
+        for day in days if len(days) > 1 else []:
             scores(name+" "+day, cases, y, f, r,
                    [i for i in sub if cases[i].b.tag.startswith(day)])
     controls(cases, y, f, r)
