@@ -133,3 +133,20 @@ than J's reference. Two diagnostics on these same outcomes follow.
    Report the time order at the four successes and whether the water
    depth was already changing. This asks how well the comparison
    separates the cue from dive phase. No new holdout or rescue test.
+
+### Pressure check after the matching audit
+
+The closest A control for the hit at 3000 s was 146 m shallower.
+The last depth vertex can also be stale. S06 v2 lists both 115 tags
+for A's date and 133b for J, but no 081 tag for R. Saw file shapes,
+not pressure on A. Check the charts against measured pressure as a
+sensitivity analysis, not as independent encounters. Follow #238 on J.
+For each candidate align the first 2400 s (before A's first alert)
+by minimizing mean absolute error on depth vertices >10 m, using
+whole-second file offsets then tenths within one second. Require a
+unique date candidate with full coverage and <5 m mean error on
+both calibration and remaining deep vertices. Report failures.
+If supported, replace just the depth and change features at J and A
+decisions with the latest pressure samples. Recompute the A comparison,
+including offsets ±1 s. Do not change the mark times, training day,
+update or published verdict.
