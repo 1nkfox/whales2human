@@ -33,7 +33,7 @@ Every candidate grid point is retained or excluded once, under the first reason 
 | Later dates (spent, 7) | 1,059 | 315 | 157 | 17 | 524 | 21 | 0 | 25 |
 | **Total** | **14,951** | **9,654** | **157** | **607** | **4,126** | **347** | **0** | **60** |
 
-9,654 retained + 5,297 excluded = 14,951 candidates. The table has 457 rows flagged as cross-view duplicates. A flagged row is a wearer coda with the same click count and every gap within 2 ms on another tag of the same day, and both copies are flagged. That rule removed **347** grid points through history and **0** through the target window. "Coda end unknown" covers rows with more than 41 clicks, whose stored gaps are incomplete. Those gaps are never filled with zero.
+9,654 retained + 5,297 excluded = 14,951 candidates. The table has 457 rows flagged as cross-view duplicates. A flagged row is a wearer coda with the same click count and every gap within 2 ms on another tag of the same day, and both copies are flagged. That rule removed **347** grid points through history and **0** through the target window. "Coda end unknown" covers rows with more than 41 clicks, whose stored gaps are incomplete. Those gaps are never filled with zero. One operational rule is not written in the plan text. It was fixed in the scorer before any outcome was computed, and the checker received it too. An unknown-end row that started more than 90 s before t is treated as finished. If it is the latest wearer coda, the point abstains, because its quiet duration is undefined.
 
 Retained development points by tag view (one wearer on one date):
 
