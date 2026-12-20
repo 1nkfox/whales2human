@@ -41,3 +41,22 @@ no spent dates, no animal contact. Independently recount key cases.
 Replay: `python3 -I experiments/role_audit.py "$D/S01/sperm-whale-dialogues.csv" --rows`
 with the [pinned download](README.md#start-with-one-file). Include optional
 #15 row input for that intersection. No external files committed.
+
+## Follow-up after primary results: could a local renumbering fix this?
+
+42 strict double credits among 225 links; 37 on 29 April. Saw role pairs
+1/1 and 2/1 in nearby links there. A constant relabeling could explain a
+shared role number. It cannot change whether two successive calls keep or
+switch roles. Test that invariant, exploratory, before counting transitions.
+
+Use the strict matches above. Require the same two trains to be consecutive
+in both full tag timelines (all roles and lengths), same order, same REC
+within each view, no start tie, first train finished before the next start,
+start separation <=8 s on both. Compare equality of successive Whale labels
+within each view. Report the full 2x2 by date and discordant lines. One
+mismatch refutes reconciliation by a fixed one-to-one relabeling within
+those excerpts, conditional on correct links. Report a stricter check with
+both gap-vector errors <=0.5 ms, both >=0.1 ms, and a margin of >=100 ms
+between trains. If none qualify, leave this stricter test inconclusive.
+No mismatches does not establish identity. Do not select a new cutoff.
+
