@@ -97,3 +97,30 @@ bias, first 600 s from the first 50 m descent, integer offsets within
 against the printed trace. Check ±15 s, prior tilt and the agreement
 of the two figure clocks before interpreting an onset. S06 v2 pressure
 and pitch only, no additional encounters.
+
+## After scoring the four profiles (80b3970)
+
+Plot MAE 33.442 to 29.223 m, three improvements but hold gave 13.805
+and no rise reached 30 m. The last-vertex version lost. Nominal saving
+is below 5 m and above zero. The planned result is inconclusive.
+The first Fig. 1c alignment preview (using raw path endpoints) favored
+115a near +12 s. I checked angle and level at the 20 marks. The alarm
+in III is during a predominantly calf stretch and II spans a gap of
+about 7 s.
+
+Keep this verdict. Before scoring aligned sensor motion, add three
+exploratory challenges.
+
+- Bound what **any** fixed upward adjustment could have saved in
+  hindsight using the median residual, and apply the same +15 m
+  change to the stronger hold baseline. Neither is a new test set.
+- For clock uncertainty enumerate every integer shift from −15 to
+  +15 s. Let each dive even choose its own shift. Count how many
+  distinct dives could reach 30 m and how early or late the warnings
+  came relative to maximum depth in the final 10 minutes before
+  crossing 50 m on return and the last crossing of 100 m.
+  These are retrospective landmarks only.
+- Distinguish timing from attribution. Check the first qualifying run
+  restricted to the authors' blue portion, an explicitly retrospective
+  screen, and compare the plotted angle and level at the five marks.
+  Keep raw discrepancies. Use no role from the timing of an ascent.
