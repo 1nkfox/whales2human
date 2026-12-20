@@ -1,9 +1,16 @@
 """Count coda bout onsets in the S05 birth annotations (T-64 feasibility only).
 
-An onset is an annotated coda that starts at least 10 s after the previous
-annotated coda in the same recording, with TfS >= 10 so the quiet 10 s lie
-inside the recording. This is the frozen rule in birth-listeners-plan.md.
-It reads only Recording and TfS and prints counts, never coda rows.
+Revised rule (review of #64, before any scoring): an onset is an annotated
+coda that starts at least 10 s after the previous annotated coda in the same
+recording. The first annotated coda of a recording is never an onset,
+because no earlier annotated coda bounds the interval before it.
+
+Original rule (plan commit d41ffea): also counted a recording's first coda
+when TfS >= 10, measuring the gap from file start. Its counts are printed
+for comparison. Only CETI23-278 and CETI23-288 differ.
+
+An annotated gap is a gap in the automated annotation, not proven silence.
+The script reads only Recording and TfS and prints counts, never coda rows.
 
     python3 -I experiments/birth_onsets.py "$D/S05/Haifa_annotations.csv"
 """
@@ -26,18 +33,22 @@ def main(path):
     with open(path, newline="") as f:
         for row in csv.DictReader(f):
             starts[row["Recording"]].append(float(row["TfS"]))
-    total = overlap = codas = 0
-    print("recording  codas  onsets")
+    codas = 0
+    revised = collections.Counter()
+    original = collections.Counter()
+    print("recording  codas  onsets  original_rule")
     for rec in sorted(starts):
         t = sorted(starts[rec])
-        n = sum(1 for i, x in enumerate(t)
-                if x >= GAP_S and (i == 0 or x - t[i - 1] >= GAP_S))
-        print(f"{rec}  {len(t):5d}  {n:6d}")
+        n = sum(1 for i in range(1, len(t)) if t[i] - t[i - 1] >= GAP_S)
+        m = n + (1 if t[0] >= GAP_S else 0)
+        print(f"{rec}  {len(t):5d}  {n:6d}  {m:13d}")
         codas += len(t)
-        total += n
-        overlap += n if rec in VIDEO_OVERLAP else 0
-    print(f"{codas} codas in {len(starts)} recordings; {total} onsets; "
-          f"{overlap} in CETI23-277..283")
+        for c, k in ((revised, n), (original, m)):
+            c["all"] += k
+            c["video"] += k if rec in VIDEO_OVERLAP else 0
+    print(f"{codas} codas in {len(starts)} recordings; "
+          f"{revised['all']} onsets, {revised['video']} in CETI23-277..283; "
+          f"original rule {original['all']} and {original['video']}")
 
 
 if __name__ == "__main__":
