@@ -327,6 +327,80 @@ def evaluate(events, transfer, view="main", details=False, by_wearer=False):
                   f"{int(not e.same)},{e.cue:.7f},{x[i,2]:.6f},{x[i,0]:.6f}")
 
 
+def score_pairs(development, pairs, view):
+    """Hold the whole recording date out, including both wearers."""
+    daily = []
+    for date in sorted({a.tag[:-1] for a, b in pairs}):
+        train = [e for e in development if e.tag[:-1] != date and view in e.views]
+        test = [e for a, b in pairs if a.tag[:-1] == date for e in (a, b)]
+        rows = train + test
+        x, y = zip(*(e.views[view] for e in rows))
+        x, y = np.array(x), np.array(y)
+        cue = np.array([e.cue for e in rows])
+        fit = np.arange(len(rows)) < len(train)
+        base = predict(x, y, fit, ~fit)[0]
+        own = predict(np.column_stack((x, cue)), y, fit, ~fit)[0]
+        cue[~fit] = cue[~fit].reshape(-1, 2)[:, ::-1].ravel()
+        swap = predict(np.column_stack((x, cue)), y, fit, ~fit)[0]
+        # Subtract tag B's residual from A's for the very same calls.
+        errors = (y[~fit] - np.stack([base, own, swap])).reshape(3, -1, 2)
+        gap = errors[:, :, 0] - errors[:, :, 1]
+        daily.append((gap**2).mean(axis=1))
+        contrast = np.array([round(e.cue, 7) for e in test]).reshape(-1, 2)
+        signs = (contrast[:, 0]-contrast[:, 1]) * gap[0]
+        print(view, date, len(test)//2, "baseline / own / swapped", daily[-1].round(8),
+              "larger residual / tie / smaller", *(int((np.sign(signs) == s).sum())
+                                                       for s in (1, 0, -1)))
+        for i, e in enumerate(test[::2]):
+            print(view, e.row, test[2*i+1].row, "residual differences", gap[:, i].round(8))
+    if daily:
+        print(view, "date mean", np.mean(daily, axis=0).round(8))
+        if len(daily) > 1:
+            for i in range(len(daily)):
+                print("omit date", i+1, np.delete(daily, i, axis=0).mean(axis=0).round(8))
+
+
+def paired(root, path):
+    """Retrospective subset of separately issued decisions, from pulse_views.py."""
+    extra = {"14_119b": 31620, "15_078b": None, "15_078c": None, "15_090b": 32485}
+    development = select(root, DEVELOPMENT)
+    issued = {(e.prev, e.row): e for e in development + select(root, extra)}
+    tags = DEVELOPMENT | extra
+    calls = {c.row: (tag, c) for tag, group in annotations(root, tags).items() for c in group}
+    values = {}
+
+    def angles(row):
+        tag, call = calls[row]
+        if tag not in values:
+            values[tag] = sensors(root, tag, tags[tag])
+        t = ceil(10 * (call.clicks[2] + .020 - EPS))
+        b = ceil(10 * (call.start - EPS)) - 1
+        if b < 199 or t+50 >= len(values[tag]) or not np.isfinite(values[tag][b-199:t+51]).all():
+            return "missing"
+        x, y = motion(values[tag], t, b)
+        return f"{tag} {row} {x[2]:.4f} {np.expm1(y):.4f}"
+
+    pairs, counts = [], Counter()
+    with path.open() as stream:
+        for r in csv.reader(stream):
+            if len(r) != 10 or r[0] == "tag1" or "1" in r[6].split("/"):
+                continue
+            u, w, v, z = map(int, r[2:6])
+            a, b = issued.get((u, w)), issued.get((v, z))
+            counts[(bool(a), bool(b))] += 1
+            if a and b:
+                assert a.tag[:-1] == b.tag[:-1] and a.tag != b.tag
+                pairs.append((a, b))
+            lo, hi = sorted(abs(float(d)) for d in r[7:9])
+            if lo <= .15 and hi >= .25:
+                print("buffered, row before after", angles(w), angles(z), "scored", bool(a and b))
+    print("Eligible (first, second)", dict(counts))
+    if counts.total() != 68:
+        raise ValueError("Supply complete output of pulse_views.py on the pinned inputs")
+    for view in ("main", "pre"):
+        score_pairs(development, pairs, view)
+
+
 def run(root, transfer, details, audit):
     tags = DEVELOPMENT | TRANSFER if transfer else DEVELOPMENT
     events = select(root, tags)
@@ -351,8 +425,13 @@ def run(root, transfer, details, audit):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path, help="external input directory")
-    parser.add_argument("--transfer", action="store_true", help="score 12 April 2016")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--transfer", action="store_true", help="score 12 April 2016")
+    mode.add_argument("--paired", type=Path, help="check two wearers using pulse_views.py output")
     parser.add_argument("--details", action="store_true", help="print all primary forecasts")
     parser.add_argument("--audit", action="store_true", help="development checks requiring S01")
     args = parser.parse_args()
-    run(args.root, args.transfer, args.details, args.audit)
+    if args.paired:
+        paired(args.root, args.paired)
+    else:
+        run(args.root, args.transfer, args.details, args.audit)
