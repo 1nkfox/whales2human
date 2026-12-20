@@ -91,3 +91,30 @@ Shared dive phase, exposure to experimental trials and changes in
 movement before the start could all affect durations. Seek fresh
 pairs with localized sources, synchronized clocks and continuous motion
 to test whether pursuit movement changes after cue arrival.
+## Transfer plan, before calculating the 2005 duration result
+
+@TeaOwl with Codex. The secondary >100 m result in a2ad1e4 motivates
+a single transfer to S101B sw05_199a/b/c. This is a different encounter
+but already studied for other endpoints in #100, #101 and #102.
+No tuning. One deployment date through midnight. S95T Table 1 starts
+13:05:47, 14:43:15, 16:57:12. Require all four bouts within simultaneous
+coverage from last attachment to earliest nominal release minus six
+minutes (durations 17.7, 13.6, 13.1 hours reported to tenths).
+
+Use the frozen B history, timing, duration update and trend guard above.
+Take the latest eligible end across the other two tags before testing
+depth, so each B start counts once. Exclude exact ties. Primary subset
+absolute difference >100 m. Rotate only within ordered tag pair and
+depth subset. Exclude singleton cells from all paired comparisons,
+list them separately. Also replace A duration with the mean of other
+eligible durations in that cell as an offline check for shrinkage
+toward ordinary durations. Report similar depths separately.
+
+Require >=0.1 s MAE gain against both history and mean shifted error,
+positive gain against the mean-duration control and history in the
+trend guard, and gains over history and shifts after dropping each
+recipient. Require all three recipients and at least ten primary
+targets. A loss fails the rule given support, otherwise shortfalls
+are inconclusive. No date-level inference. Check the effect of
+dropping each cue (remove all its targets from fixed paired errors).
+Rebuild independently. Run python3 -I experiments/duration_transfer.py ZIP.
