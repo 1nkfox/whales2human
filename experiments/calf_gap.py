@@ -6,6 +6,7 @@ from bisect import bisect_left, bisect_right
 from collections import Counter
 from dataclasses import dataclass
 from itertools import product
+from math import log10
 from pathlib import Path
 from statistics import mean, median
 
@@ -58,7 +59,7 @@ class Mark:
     calf: bool
 
 
-def marks(groups, d, edge=0, margin=0):
+def marks(groups, d, edge=0, margin=0, tol=TOL, floor=154):
     def positions(group):
         return [((lo + hi + edge * (hi - lo)) / 2, y) for lo, hi, y in group]
 
@@ -67,8 +68,8 @@ def marks(groups, d, edge=0, margin=0):
         xs = [x for x, y in xy]
 
         def unique(x):
-            i = bisect_left(xs, x - TOL)
-            if bisect_right(xs, x + TOL) == i + 1:
+            i = bisect_left(xs, x - tol)
+            if bisect_right(xs, x + tol) == i + 1:
                 return (xy[i][1] - zero) / step
         return unique
 
@@ -77,7 +78,7 @@ def marks(groups, d, edge=0, margin=0):
     for row, (x, y) in enumerate(positions(groups[d]), 1):
         ipi = .5 + (y - 267.764) / 15.862
         a, l = angle(x), level(x)
-        calf = ipi < 2 - margin and a is not None and l is not None and l >= 154
+        calf = ipi < 2 - margin and a is not None and l is not None and l >= floor
         yield Mark(row, x * SCALE[d], ipi, a, l, calf)
 
 
@@ -112,11 +113,11 @@ class Forecast:
                 and max(a) - min(a) <= 15)
 
 
-def issue_calls(stream, d, counts, margin=0, loud=False):
+def issue_calls(stream, d, counts, margin=0, loud=False, lag=TOL):
     """Walk the IPI panel forward. Only look through the angle join deadline."""
     history = []
     first = True
-    wait = TOL * SCALE[d]
+    wait = lag * SCALE[d]
     times = [m.t for m in stream]
     for a in stream:
         if a.calf:
@@ -354,6 +355,33 @@ def diagnostics(rows, pairs):
               "saved", round(error(0)-error(best), 3))
 
 
+def review(groups, label, tol=TOL, lag=TOL, floor=154):
+    """Rebuild histories, returns and controls after the two review challenges."""
+    results, decoys, levels = [], [], []
+    print(label)
+    for d in range(4):
+        stream = sorted(marks(groups, d, tol=tol, floor=floor), key=lambda m: m.t)
+        used = set()
+        if d == 2:
+            for m in stream:
+                x = m.t / SCALE[d]
+                if abs(x - 355.463) < .003:
+                    hits = [sum(abs((a+b)/2-x) <= tol for a,b,y in groups[j])
+                            for j in (6, 10)]
+                    print(" III", m.row, round(x, 6), "angle/level counts", hits)
+        for f in issue_calls(stream, d, Counter(), lag=lag):
+            levels.extend(m.level for m in f.h)
+            matched = list(controls(stream, f, used))
+            r = score(stream, f, 0)
+            print(" dive", d+1, "A", f.cue.row, "next B", r.target.row if r else "-")
+            if r:
+                results.append(r)
+                decoys.extend(c for g in matched if (c := score(stream, g, 0)))
+    print("Lowest prior B level", round(min(levels), 2))
+    summary(label, results)
+    summary("decoys (pooled)", decoys)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pdf", type=Path)
@@ -363,3 +391,6 @@ if __name__ == "__main__":
     compare(data, "right edges", edge=1)
     compare(data, "IPI margin", margin=.1)
     compare(data, "A >=154 dB", loud=True)
+    review(data, "higher B level", floor=154 + 20*log10(2))
+    review(data, "narrow, same lag", tol=.0015)
+    review(data, "narrow, short lag", tol=.0015, lag=.0015)
