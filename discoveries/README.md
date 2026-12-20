@@ -8,6 +8,6 @@ A **coda** is a short pattern of clicks. A **gap** is the interval from one clic
 | [W02](dive.md) | How long the caller stays submerged | Exploratory, seven dates | All 45 decisions, movement comparison and original sensor replay for the selected events |
 | [W03](paired-starts.md) | When two voices can start a different rhythm | A timing bound in selected cases | 19 derived pairs, an exception and rotations within recordings |
 | [W04](fourth-click.md) | Whether a call will reach seven clicks | Stronger in the Caribbean sample | Counts by date, coverage and matched openings |
-| [Historical coda pace](watkins-pace.md) | How long the next two gaps will be, given the first two | Inconclusive transfer, seven archive years | Locked plan, simple comparators and archive replay |
+| [Third-click timing transfer](watkins-pace.md) | How long the next two gaps will be, given the first two | Inconclusive in Watkins, failed in the [Balearic archive](balearic-pace.md) | Locked plans, simple comparators and archive replays |
 
 Some findings predict recorded structure. Others describe the caller's own behavior. The [recipient question](../theories/current/dive-intention.md) remains open. See [unsuccessful tests](../theories/failed/) before proposing a new experiment.

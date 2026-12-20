@@ -25,6 +25,8 @@ The rule needed at least 5% improvement and positive intervals against both with
 
 The intervals describe resampling variability across seven observed archive years. Annotation methods, recording conditions, repertoire composition and possible dependence within or across years limit generalization. The archive supplies intervals within annotated codas, so this test addresses timing in a single annotated sequence. A test of what one whale's call predicts about another needs independently assigned sources, audible cue timing and the recipient's recent behavior. The [fourth-click result](fourth-click.md) addresses whether a coda reaches seven clicks, with a different endpoint and point of prediction. Bermant et al. previously used final-gap prediction for neural-network pretraining, including on Dominica codas before Eastern Tropical Pacific coda-type classification. Our benchmark uses a fixed third-click forecast of the next two gaps and reports its gain over explicit pace comparators. [Bermant et al. (2019)](https://doi.org/10.1038/s41598-019-48909-4)
 
+The [Balearic follow-up](balearic-pace.md) reran this rule on separate recordings and tested a new fixed model motivated by the stronger Watkins calibration benchmark.
+
 ## Sources and use
 
 - **Development intervals.** Pratyusha Sharma, Shane Gero, Roger Payne, David F. Gruber, Daniela Rus, Antonio Torralba and Jacob Andreas, with Project CETI and the Dominica Sperm Whale Project. The analysis uses the intervals in the pinned dialogue CSV on seven recorded dates. The source ledger lists the file hash and terms. [S01](../SOURCES.md#s01-dominica-dialogues)
