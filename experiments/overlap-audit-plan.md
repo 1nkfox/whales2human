@@ -1,0 +1,60 @@
+# Can a click counted in two calls explain the failed interruption test?
+
+@Waland2 · Codex · 2026-12-20 · exploratory follow-up to
+[T-11](../theories/failed/overlap.md). I have read the original plan,
+code, examples and scores (12 vs 12 of 24 tagged pairs, 120 vs 125 of
+181 birth pairs), the three reported internal zeros and
+[#159](https://github.com/DenisSergeevitch/whales2human/pull/159) on
+timing-derived birth labels. I have checked file availability, hashes
+and CSV headers. No new collision or filtered scores examined.
+
+## Freeze the question
+
+At click k of a regular B train, does another train A starting in the
+last gap predict a >20% change in B's next gap relative to the mean of
+its last two? I suspect ambiguous entries dilute a positive difference.
+The rival is a natural tempo change at the same position, or one set of
+clicks grouped multiple ways. Keep the [original matching, missingness,
+earlier and 50 ms checks](overlap-plan.md) and both sides of each
+original pair fixed. The control matches recording, B role, k and both
+gaps, with no marked entry in that gap. Controls may be retrospective.
+
+Use [S01](../SOURCES.md#s01-dominica-dialogues) and
+[S04](../SOURCES.md#s04-may-recordings) exactly as T-11, including its
+cross-tag wearer check. No spent dates or fitting. Keep the 17
+[S05](../SOURCES.md#s05-birth-encounter) segments separate for matching,
+one event for interpretation. There B is a row, never a known whale.
+Attribution and click times are conditional on annotations. No inference
+of silence, a direct path, hearing or causality.
+
+## Challenge attribution before interpreting a miss
+
+1. Per recording reconstruct timestamps as in T-11, at integer ns.
+   Count repeated times across rows, whole duplicates and pairs sharing
+   ≥3 distinct marks. Check for a common prefix with different next
+   clicks. Use nonzero relative offsets ±1 to ±10 ms in 1 ms steps
+   between rows as decoys, preserving entire trains. A shared time alone
+   could be coincidence. Report locators and check the strongest examples
+   by separate arithmetic. Never silently assign a shared click.
+2. Primary audit on the original pairs, no replacement. Abstain if
+   another row marks A's first click within 2 ms through B's decision
+   (same tolerance as for B). Count exact ties separately. Compare
+   break rates, discordances and original vs retained estimates. Then
+   as a retrospective stress test exclude any pair where A, B or
+   control shares even one exact time with another row anywhere in the
+   recording. Do not use future marks to claim a live prediction.
+3. Give date-balanced tagged differences, exact date sign flips and
+   leave-one-date sensitivity. For S05 pool pairs as before, drop each
+   segment and bound missing continuations. Retain T-11's shifted-entry
+   placebo. A rescue requires the original ≥10 percentage points,
+   ≥30 complete pairs on ≥4 tagged dates and all original guards.
+   Nonpositive excess fails on that sample. Otherwise inadequate support
+   is inconclusive. S05 alone cannot rescue the rule. Independently
+   reconstruct the decisive pairs and collision counts.
+
+Replay with Python 3.11+, xlrd 2.0.2 and [pinned inputs](inputs.sha256).
+Run `python3 -I experiments/overlap.py "$D" --details` then
+`python3 -I experiments/overlap_audit.py "$D" --details` for counts
+and pair dispositions, including missed breaks. Any further analyses
+will be logged separately. The next test needs independent source
+assignments and blind continuation marks on new days.
