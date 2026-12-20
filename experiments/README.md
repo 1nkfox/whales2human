@@ -2181,9 +2181,10 @@ of estimable shifts, extrema and nearest negative settings in ms.
 · [Scorer](dive_phase.py) · [Independent recount](dive_phase_check.py).
 Use [S148M](../SOURCES.md#s148m-norwegian-minute-records) and
 [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) in an empty external
-directory D. Tested with Python 3.14.4, NumPy 2.5.5, rdata 1.1.0,
-pandas 3.1.2 and xarray 2026.12.0. Both files are SHA-256 checked. No
-manual steps.
+directory D. Tested with Python 3.14.4 and 3.14.7, NumPy 2.5.5, rdata 1.1.0,
+pandas 3.1.2 and xarray 2026.12.0. A second environment with freshly
+downloaded files reproduced the output byte for byte. Both files are
+SHA-256 checked. No manual steps.
 
 ```sh
 python3 -m venv "$D/env"
