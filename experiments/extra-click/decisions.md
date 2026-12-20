@@ -61,3 +61,38 @@ gap and 157 on 133b without a focal flag. All are in the alternative
 annotation used for a sensitivity check. None is on 103a. Treat them
 as unable to corroborate a source. Keep a hard error in the forecasting
 inputs and leave S01 selection and all scoring rules unchanged.
+
+## After development, before applying the fixed rule to spent dates
+
+[The fixed implementation](https://github.com/9yocat-rgb/whales2human/blob/12ba3d5ca19bb586482fecfef42d32370cb90f44/experiments/extra-click/score.py)
+gave 207 scores on seven dates, 13 extensions, 69 flips and
++0.032204 nats against context. The 99/999 rotations at least that
+good and the loss of 0.024579 after removing 061b already prevent
+a candidate. This is inconclusive under the [original rule](plan.md).
+Keep the same inputs, clock, predictions, splits and decision criteria.
+
+119b has just two scores. Most of the gain comes from S01 row 3514.
+A mark 6.95 s after its fifth click differs between annotations.
+The decision saw five on both. The return is just 44.7 ms inside 2 s.
+Three development dates have no extensions, so a change in calibration
+alone can improve their score. These observations motivate the following
+exploratory development checks. They cannot rescue the forecast.
+
+* Compare the update against pretending there is never an extension
+  while retaining the same subtraction of q. Also rotate actual extensions
+  within REC and role, leaving each history probability q in place.
+  Show supported groups, the effect of deleting 3514 with fixed predictions,
+  and dropping all returns within 100 ms of the 2 s boundary.
+* Count extensions that look like adding just one click to a repeated
+  rhythm. At decision require exactly n+1 and every first n−1 interval
+  within 20% of its reference duration. This illustrative tolerance
+  allows modest tempo drift. Count the overlap with retrospective flags.
+* Challenge source and timing. Require S19A agreement at the decision
+  on the cue, at onset on the reference, and in full for marked B calls.
+  Look for cross-tag support for 119b and competing marks or regrouped
+  series in both early examples. Check that masking all later marks
+  leaves the live decisions unchanged. Verify key rows from the CSVs
+  and check the fits by a different calculation.
+
+Use the spent recordings only to replay the frozen forecast, with no
+further tuning or additional search for predictors.
