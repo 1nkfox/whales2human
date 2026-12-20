@@ -38,7 +38,7 @@ For the optional May replay, use `xlrd==2.0.2` in a virtual environment. The fir
 - `sw140b` numbers 7, 8, 11, 12, 13, 14, 25, 27, 28, 30, 31, 33, 36, 38
 - `sw143a` numbers 1 through 9
 
-We omit `sw140b` numbers 19, 21 and 26 as overlapping views. The [input checksums](inputs.sha256) are relative to `$D` and cover all 27 spreadsheets, the five source CSVs and the 12 W02 tag files. They identify the launch inputs. The scripts do not fetch or execute source code.
+We omit `sw140b` numbers 19, 21 and 26 as overlapping views. The [input checksums](inputs.sha256) are relative to `$D` and cover all 27 spreadsheets, the five launch CSVs and the 12 W02 tag files. T-90 adds two S06 files for 1 April and one S13A table. The scripts do not fetch or execute source code.
 
 To compare checksums for the files you have, run this from the checkout on macOS or Linux. Change the source prefix to the collection you are checking.
 
@@ -62,7 +62,7 @@ python3 -I experiments/dive.py
 
 The [45 derived events](dive-events.csv) have source row locators and three binary decisions. `fast` means the fifth click arrived under half a second from the first. `descending` means prior downward speed reached 0.9 m/s. `away` means at least 20 minutes to the next sustained visit to the top 10 m. This script recomputes **42 sound hits, 43 movement hits and 26.24 expected**. It counts every possible reassignment of fast labels within a tag and compares whole dates separately.
 
-For the original sensor replay, download the 12 processed `prh10.mat` files listed under S06 in [inputs.sha256](inputs.sha256) from [Jacobs et al.](../SOURCES.md#s06-depth-and-posture). Put them in `$D/S06`. Together they occupy about 577 MB. Install NumPy and SciPy in an isolated environment. The example also installs the optional May reader.
+For the original sensor replay, download the 12 processed `prh10.mat` files through `sw15_090b` listed under S06 in [inputs.sha256](inputs.sha256) from [Jacobs et al.](../SOURCES.md#s06-depth-and-posture). Put them in `$D/S06`. Together they occupy about 577 MB. Install NumPy and SciPy in an isolated environment. The example also installs the optional May reader.
 
 ```sh
 python3 -m venv .venv
@@ -92,6 +92,45 @@ python3 -I experiments/fourth.py
 ```
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
+
+## Paired orientation
+
+For [T-90](../theories/failed/alignment.md), start with the [S01 CSV](#start-with-one-file)
+and keep `D` set. From [Jacobs et al. v2](../SOURCES.md#s06-depth-and-posture)
+place the six files ending in `prh10.mat` with prefixes `sw14_119a`,
+`sw14_119b`, `sw15_078a`, `sw15_078c`, `sw15_090a` and `sw15_090b` in
+`$D/S06`. For the separate stress test add
+[`sw15_091aprh10.mat`](https://data.mendeley.com/datasets/msvscjgtfp/2/files/f002e98a-51bc-4a7e-adf4-414984bdb90b) and
+[`sw15_091bprh10.mat`](https://data.mendeley.com/datasets/msvscjgtfp/2/files/d93e9108-2c46-4301-b5cc-4563c22951cf).
+Only `--audit` needs the [Assayag et al. table](../SOURCES.md#s13a-retagged-dialogues).
+Every input is checked against [inputs.sha256](inputs.sha256).
+
+```sh
+python3.12 -m venv "$D/axis-env"
+P="$D/axis-env/bin/python"
+"$P" -m pip install numpy==2.4.6 scipy==1.15.3
+"$P" -I experiments/alignment.py "$D" --details
+"$P" -I experiments/alignment.py "$D" --details --stress
+mkdir -p "$D/S13A"
+F=dswp-2014-2016-retagged-maor-2025.csv
+curl -fLsS "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$F" -o "$D/S13A/$F"
+"$P" -I experiments/alignment.py "$D" --details --audit
+```
+
+Expect 66 forecasts with date-mean joint errors 8.11256° vs 8.58930°,
+then 23 on the already used date with 5.91375° vs 6.20651°. Each detail
+line gives date, A and B tags and S01 rows (header is row 1), initial
+angle, pre-call closure, then five triples in degrees. The triples give
+the outcome, history forecast, adjusted forecast and their respective
+absolute errors. Within each triple read joint, B alone, A alone.
+
+The audit adds 31 closures, 17 already closing and 8 with B turning away
+from A's initial axis. Each `audit` row gives S01 rows, a flag for signs
+preserved across nine perturbations, ranges of joint closure and B's
+closure to A's initial and final axes, then the role check. Matched rows
+include S13A locators, pulse medians and reference medians in ms. Four
+cases pass the sign test and none of those also passes the pulse check.
+No manual labels are needed.
 
 ## Contributions
 

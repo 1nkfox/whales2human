@@ -184,7 +184,81 @@ def report(label, scores, days, full=False):
                   "flips at least as favorable", sum(f >= g.mean()-1e-10 for f in flips), "/", len(flips))
 
 
-def main(root, dates, details):
+def pulse_check(root, chosen):
+    """Retrospective audit. No pulse, focal template or outcome changes the sample."""
+    tags = {c.tag for pair in chosen for c in pair}
+    marks = defaultdict(list)
+    path = checked(root, "S13A/dswp-2014-2016-retagged-maor-2025.csv")
+    with path.open(newline="", encoding="utf-8-sig") as f:
+        for row, r in enumerate(csv.DictReader(f), 2):
+            tag = r["Tag"].removeprefix("sw")
+            if tag not in tags or int(r["nClicks"]) < 5:
+                continue
+            gaps = [Decimal(r[f"ICI{k}"] or 0) for k in range(1, 5)]
+            pulses = [float(r[f"IPI{k}"] or 0) for k in range(1, 6)]
+            valid = [p for p in pulses if 1 <= p <= 7]
+            median = np.median(valid) if len(valid) >= 3 else None
+            marks[tag].append((row, Decimal(r["TsTo"]), gaps, int(float(r["Focal"])), median))
+
+    def view(c):
+        matches = [(n, focal, pulse) for n, t, gaps, focal, pulse in marks[c.tag]
+                   if abs(t-c.clicks[0]) <= TOL and all(abs(g-h) <= TOL for g, h in zip(c.gaps, gaps))]
+        if len(matches) != 1 or matches[0][1] != c.focal:
+            return None
+        row, _, pulse = matches[0]
+        refs = [p for n, _, _, focal, p in marks[c.tag] if n != row and focal and p is not None]
+        return row, pulse, np.median(refs) if len(refs) >= 10 else None
+
+    for a, b in chosen:
+        left, right = view(a), view(b)
+        if not left or not right:
+            yield "unmatched", ()
+            continue
+        i, x, ca = left
+        j, y, cb = right
+        if None in (x, y, ca, cb):
+            state = "missing"
+        elif abs(ca-cb) <= .20:
+            state = "indistinct"
+        elif max(abs(x-ca), abs(y-ca)) <= .10:
+            state = "support"
+        else:
+            state = "outside"
+        yield state, (i, j, x, y, ca, cb)
+
+
+def diagnostics(root, chosen, days, scores, data, calls, details):
+    # Fixed start and fixed end give two ways of measuring B's part.
+    # Relative to A's final axis, B's closure equals joint minus A-only.
+    changes = []
+    for skew, bias in product((-2, 0, 2), (-10, 0, 10)):
+        trial = [forecast(a, b, data, calls, skew=skew, bias=bias) for a, b in chosen]
+        changes.append([s[1] for s in trial])
+        if not skew and bias == 10:
+            report("B heading +10", trial, days, full=True)
+    joint, listener, caller = np.array(changes).T
+    bounds = np.column_stack((joint.min(1), joint.max(1), listener.min(1),
+                              listener.max(1), (joint-caller).min(1), (joint-caller).max(1)))
+    robust = (bounds[:, 0] > 0) & (bounds[:, 3] < 0) & (bounds[:, 5] < 0)
+    labels = list(pulse_check(root, chosen))
+    print("Pulse audit:", dict(Counter(s for s, _ in labels)))
+    supported = np.array([s == "support" for s, _ in labels])
+    for day in sorted(set(days)):
+        idx = np.array(days) == day
+        closer = idx & (joint[:, 4] > 0)
+        print(day, "closer / B away / robust / also pulse support",
+              sum(closer), sum(closer & (listener[:, 4] < 0)), sum(idx & robust),
+              sum(idx & robust & supported))
+    if details:
+        print("audit A B robust joint_min/max B_start_min/max B_end_min/max status S13A_rows pulses refs")
+        for (a, b), ok, values, (label, info) in zip(chosen, robust, bounds, labels):
+            print("audit", a.row, b.row, int(ok), *(f"{v:.6f}" for v in values), label,
+                  *info[:2], *("NA" if v is None else f"{v:.6f}" for v in info[2:]))
+    hold = [(g, y, np.zeros(3), np.full(3, min(5, g/10))) for g, y, _, _ in scores]
+    report("Adjusting persistence", hold, days)
+
+
+def main(root, dates, details, audit_roles):
     calls, pairs = links(root, dates)
     tags = {c.tag for pair in pairs for c in pair}
     data = {tag: sensors(root, tag, dates[tag[:3]]) for tag in tags}
@@ -218,12 +292,20 @@ def main(root, dates, details):
     for k in (-1, 1):
         for options in (dict(skew=k*2), dict(bias=k*10)):
             report(str(options), [forecast(a, b, data, calls, **options) for a, b in chosen], days)
+    if audit_roles:
+        closer = np.array([y[0] > 0 for _, y, _, _ in scores])
+        print("Closer / already closing / B away", sum(closer),
+              sum(closer & (np.array(prior) > 0)),
+              sum(closer & np.array([y[1] < 0 for _, y, _, _ in scores])))
+        diagnostics(root, chosen, days, scores, data, calls, details)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("inputs", type=Path)
     parser.add_argument("--details", action="store_true")
-    parser.add_argument("--stress", action="store_true", help="only the spent 1 April 2015 date")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--stress", action="store_true", help="only the spent 1 April 2015 date")
+    mode.add_argument("--audit", action="store_true", help="extra checks on development dates")
     args = parser.parse_args()
-    main(args.inputs, STRESS if args.stress else DATES, args.details)
+    main(args.inputs, STRESS if args.stress else DATES, args.details, args.audit)
