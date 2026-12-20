@@ -96,3 +96,26 @@ exploratory development checks. They cannot rescue the forecast.
 
 Use the spent recordings only to replay the frozen forecast, with no
 further tuning or additional search for predictors.
+
+## After the later replay and independent recount
+
+The fixed later S01 gain is −0.075879 across five scoring dates.
+133b has no score. The separate 103a gain is −0.014208. A second
+implementation recovered all 232 decisions and 58 withholdings.
+On development the full, same-REC S19A check retained 129/207
+(+0.001571). The decision-prefix check retained 130 (+0.032379).
+Omit 3514 alone and the original gain is +0.001396. Rotate actual
+extensions with q fixed and 316/999 shifts match or beat the gain.
+Only one extension adds exactly one click with all previous intervals
+within 20% at decision.
+
+**Recording-name sensitivity.** S01 row 618 also occurs at the same
+time in S19A row 612 under `sw061b00` instead of `sw061b003`.
+Check development again changing only REC to deployment in the prefix
+agreement test. Require a unique same-role start and matching gaps to
+0.1 ms as before. Report the full-coda version too. This is a second
+annotation check only. Never pool recordings for forecasting.
+For the two selected flags with a prior reference and a subsequent
+first change on the wearer, give both earlier and later B delays.
+I have inspected those cases. Check directly that censoring the input
+at the decision leaves each selected forecast unchanged.
