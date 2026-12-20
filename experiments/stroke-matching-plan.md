@@ -77,3 +77,20 @@ Renamed both files to avoid colliding with #148. Use milliseconds as in
 back across a gap. Use population SD for training scaling, leaving constant
 columns centered at zero. Use B change times x ≤ 0 for no prior agreement.
 Compare squared errors on the identical eligible rows, including ties.
+
+## After primary scoring
+
+Plan 6797a7b, scorer 45cc81c. On 2,022 cases (917 marked), equal-pair
+MSE rose 3.911927 → 3.929702. Three pairs lost. All four refitted
+deletions lost. The unrestricted-above, nonnegative weight without
+a second floor optimized at zero. Retire the fixed update.
+
+Two remaining objections motivate sensitivity checks on the same rows.
+The real score has a zero floor, and B alone did better (3.817273).
+Search the entire nonnegative weight range analytically with the floor,
+for both context and B-only baselines, and show the original 0.10
+on B alone. Check dependence of the optimal context weight on each
+pair by removing its scores without refitting. These are hindsight
+limits on this specific rule. No replacement forecast or new validation.
+Independently join the original clocks from A forward and solve the
+primary regressions by augmented least squares.
