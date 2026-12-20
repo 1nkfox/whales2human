@@ -583,6 +583,56 @@ earlier activity ratio, observed log activity, three log forecasts and gain.
 Negative gain marks a loss. This reconstructs the test given the published
 role labels, processed sensors and W02 release cutoffs.
 
+## Delayed movement
+
+[T-391](../theories/failed/delayed-motion.md) tests the four-second
+warning from a [timing profile](../SOURCES.md#s391p-delayed-movement-comparison).
+Read the [frozen plan and decisions](delayed-motion-plan.md). The four
+evaluation dates are now used. Replaying them checks the calculation.
+
+From the repository root, with Python 3.13 (tested on 3.13.13) and
+`curl`, use an external directory. The optional helper retrieves
+about 637 MB from the original archives and verifies SHA-256. It
+leaves matching files in place. The analysis and checker run offline.
+
+```sh
+D="$(mktemp -d)"
+python3.13 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -I -m pip install numpy==2.4.6 scipy==1.15.3
+"$P" -I experiments/delayed_inputs.py "$D"
+export OPENBLAS_NUM_THREADS=1
+"$P" -I experiments/delayed_motion.py "$D" --all --details > "$D/trials.txt"
+"$P" -I experiments/delayed_motion_check.py "$D" "$D/trials.txt"
+```
+
+For manual setup, put the two pinned CSVs in the S01 and S19A paths
+in [this manifest](lead-runs/inputs.tsv). `S19A/sw103a.csv` is the
+**whole** retagged table under that local name. Place the 12 S06
+`prh10.mat` files in [inputs.sha256](inputs.sha256) and just
+`S06/sw16_103aprh10.mat` from [the extra list](recipient/inputs.sha256)
+under `$D/S06` with their original names from
+[Jacobs et al. v2](https://doi.org/10.17632/msvscjgtfp.2).
+No manual labels or downloaded code required.
+
+- The original four dates give **391** historical calls and
+  158 / 141 / 136 / 170 spikes. The four others give **612** and
+  90 / 82 / 72 / 94. Each `profile-row` identifies the tag, source
+  row and four indicators in that order. `selection` gives exclusions.
+- Expect 184 development and 524 test triples. Each `trial` identifies
+  tag, REC, source row (header is 1), two source flags, three flags
+  for no prior spike, three outcomes, three probabilities before the
+  increase and three gains. Triples follow the +2, +4, +6 s decisions.
+  The source is S01 except for 103a. A zero match flag on 103a means
+  there is no second table. Only development uses leave-date-out fits.
+- `test date gains` should read `-0.008313 -0.020770 -0.013705`.
+  The checker independently works from the inputs, prints the two
+  example peaks and lists every .5-cutoff false alarm and miss in
+  the test window. Expect **1,003** profiles and **2,124** forecasts
+  checked within .000001. For the development checkpoint alone,
+  replace `--all` with `--development` and also pass
+  `--development` to the checker on that shorter output.
+
 ## Two-buoy pace test
 
 [Plan](array-pace-plan.md) · [analysis](array_pace.py) · [result](../theories/current/array-pace.md).

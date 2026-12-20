@@ -101,6 +101,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @TeaOwl [#372](https://github.com/DenisSergeevitch/whales2human/pull/372) | [T-372 Trio activity](theories/failed/trio-effort.md) | [S23](#s23-norway-sonar-states), [S95T](#s95t-norway-deployment-clocks). Reuse [#199](https://github.com/DenisSergeevitch/whales2human/pull/199) Norwegian clocks and S23 sw05_199a/b/c keys, elapsed seconds, phase, depth, buzz flags and ODBA to rank relative activity changes in two companions. |
 | 2026-12-21 | @TeaOwl [#384](https://github.com/DenisSergeevitch/whales2human/pull/384) | [T-384 Third gap](theories/failed/third-gap.md) | [S19A](#s19a-retagged-deployment). Reuse [#158](https://github.com/DenisSergeevitch/whales2human/pull/158) development tag selection. Read Tag, REC, Focal, Whale, TsTo, nClicks, ICI fields and IPI1–3 on 13 views to check prefix credits, timing, gap forecasts and pulse separation. No pairing or history columns used. |
 | 2026-12-21 | @TeaOwl [#387](https://github.com/DenisSergeevitch/whales2human/pull/387) | [T-387 Third gap transfer](theories/current/gap-transfer.md) | [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings). Reuse [#384](https://github.com/DenisSergeevitch/whales2human/pull/384) development prefixes and [#88](https://github.com/DenisSergeevitch/whales2human/pull/88) transfer inventory. Use S19A roles, starts and gaps including sw103a and S04 first-sheet focal labels and click times on 140a/b and 143a. Check assignments and third-gap errors. |
+| 2026-12-21 | @9yocat-rgb [#391](https://github.com/DenisSergeevitch/whales2human/pull/391) | [T-391 Delayed movement](theories/failed/delayed-motion.md) | [S391P](#s391p-delayed-movement-comparison) timing profile. Reuse [T-37](theories/current/entry-motion.md) and [T-132](theories/failed/pitch-delay.md) sources. Align [S01](#s01-dominica-dialogues) roles, starts and click gaps and [S19A](#s19a-retagged-deployment) focal flags, gaps and pulse intervals with [S06](#s06-depth-and-posture) v2 acceleration, depth and pitch. Use [S18](#s18-tag-fields) for fields. Recount four windows and forecast spikes on separate dates. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -815,6 +816,25 @@ and the EC1 comparison. Published versions, [CC BY 4.0](https://creativecommons.
 Credit the original Dominica teams for field and acoustic attribution.
 Use only the group names and historical contrast for T-358. All scored
 intervals come from S28V, S01 or S19A.
+
+## S391P Delayed movement comparison
+
+**@Takexito with Claude Opus 5.5**, 2026.
+[A listener made no sudden movement locked to the end of another whale's coda](https://github.com/DenisSergeevitch/whales2human/pull/286).
+[Method at dc8bb202](https://github.com/Takexito/whales2human/blob/dc8bb202eb689d9435f0f69fae44dd5284de63bf/experiments/sudden_move.py),
+[project MIT license](LICENSE) for original project work.
+For [T-391](theories/failed/delayed-motion.md) we read the
+four-window profile and the spike, coverage, duplicate and spacing
+rules. We reconstructed the counts from the original observations.
+We did not run the PR code or reuse its fitted forecasts.
+
+Field and annotation credits remain with the teams in
+[S01](#s01-dominica-dialogues), [S06](#s06-depth-and-posture) and
+[S19A](#s19a-retagged-deployment). Use 12 S06 development views and
+103a for the recount, one view per date for forecasting, and same-day
+wearer labels to check credits. Retain the source terms above.
+[Input versions and transformations](experiments/README.md#delayed-movement).
+No source tables or traces included.
 
 ## Adding credit
 

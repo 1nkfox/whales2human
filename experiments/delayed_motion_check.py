@@ -32,19 +32,24 @@ def alike(a, b):
         abs(x-y) <= 2*MS for x, y in zip(a.gaps, b.gaps))
 
 
-def inventory(path, tags):
+def inventory(path, tags, retagged=False):
     days = {t[:3] for t in tags}
     data = defaultdict(list)
     for extra, key in enumerate(("S01/sperm-whale-dialogues.csv", "S19A/sw103a.csv")):
-        if extra and "103a" not in tags:
+        if (retagged and not extra) or (extra and "103a" not in tags and not retagged):
             continue
         with path(key).open(encoding="utf-8-sig", newline="") as f:
             for i, r in enumerate(csv.DictReader(f), 2):
                 t = r["REC"][2:6]
-                if t[:3] not in days or extra != (t == "103a"):
+                if t[:3] not in days or extra != (retagged or t == "103a"):
                     continue
                 focal = float(r["Focal" if extra else "Whale"]) == 1
-                gaps = [ticks(r["ICI"+str(j)]) for j in range(1, int(float(r["nClicks"])))]
+                n = int(float(r["nClicks"]))
+                if retagged and n > 40:
+                    continue
+                gaps = [ticks(r["ICI"+str(j)]) for j in range(1, n)]
+                if retagged and any(g <= 0 for g in gaps):
+                    continue
                 start = ticks(r["TsTo"])
                 clicks = [start + sum(gaps[:k]) for k in range(len(gaps)+1)]
                 data[t].append(Call(t, r["REC"], i, focal, gaps, clicks, start, clicks[-1]))
@@ -106,6 +111,9 @@ def rebuild(tag, data, path, profile):
         until = c.end + 6*SEC
         if i+80 > last or not valid[i+21:i+81].all():
             continue
+        if (tag, c.row) in {("114b", 3330), ("061b", 202)}:
+            peaks = j[i+21:i+81].reshape(3, 20).max(axis=1)/q
+            print("Example peak ratios", tag, c.row, peaks)
         for lag in (2, 4, 6):
             t = c.end + lag*SEC
             h = t*10//SEC
@@ -139,6 +147,19 @@ def predict(a, b):
     return 1/(1+np.exp(-design[len(a):] @ coef))
 
 
+def describe(test, prob):
+    """Post-score audit. Use the same calls, with no change to the forecast."""
+    ids = np.array([v[0][2] for v in test[1::3]])
+    a, b, c = np.array([v[2] for v in test]).reshape(-1, 3).T
+    print("Center forecast / observed", prob[1::3].mean(), b.mean())
+    print("Center vs mean neighbors", np.mean(b-(a+c)/2),
+          "with / without prior spike", a @ b, sum(a), (1-a) @ b, sum(1-a))
+    for raise_by in (0, .05):
+        yes = prob[1::3] + raise_by >= .5
+        print("raise", raise_by, "false alarms", *ids[yes & (b == 0)])
+        print("raise", raise_by, "misses", *ids[~yes & (b == 1)])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
@@ -159,7 +180,7 @@ def main():
                 raise ValueError(key)
         return args.root/key
 
-    profile, report = {}, {}
+    profile, report, match = {}, {}, {}
     for line in args.details.read_text(encoding="utf-8-sig").splitlines():
         w = line.split()
         if line.startswith("profile-row "):
@@ -167,6 +188,7 @@ def main():
             assert key not in profile
             profile[key] = list(map(int, w[3:]))
         if line.startswith("trial ") and w[1] != "columns:":
+            match[w[1], int(w[3])] = int(w[4])
             for i, lag in enumerate((2, 4, 6)):
                 key = (w[1], w[2], int(w[3]), lag)
                 assert key not in report
@@ -174,6 +196,7 @@ def main():
     count = len(profile)
     dates = DEV + ([] if args.development else TEST)
     data = inventory(path, dates)
+    labels = inventory(path, dates, retagged=True)
     rows = [r for t in dates+EXTRA for r in rebuild(t, data, path, profile)]
     assert count and not profile and len(rows) == len(report) > 0
     print("Profiles verified", count)
@@ -181,8 +204,9 @@ def main():
     for t in dates:
         fit = [v for v in rows if v[0][0] in DEV and v[0][0] != t]
         test = [v for v in rows if v[0][0] == t]
+        prob = predict(fit, test)
         gain = []
-        for (key, _, y, quiet), p in zip(test, predict(fit, test)):
+        for (key, _, y, quiet), p in zip(test, prob):
             y0, q0, p0, g0 = report.pop(key)
             assert (y, quiet) == (y0, q0), key
             d = min(1-p, .05)
@@ -190,6 +214,20 @@ def main():
             gain.append(g)
             err.append(max(abs(p-p0), abs(g-g0)))
         print(t, len(test)//3, "gains", np.mean(np.reshape(gain, (-1, 3)), axis=0))
+        if t != "103a":
+            counts = defaultdict(int)
+            for c in data[t]:
+                if (t, c.row) not in match:
+                    continue
+                hits = [b for b in labels[t] if b.rec == c.rec and
+                        abs(c.start-b.start) <= MS and alike(c, b)]
+                kind = ("missing" if not hits else "multiple" if len(hits) > 1
+                        else "disagrees" if hits[0].focal else "agrees")
+                counts[kind] += 1
+                assert match[t, c.row] == (kind == "agrees")
+            print("Focal recheck", dict(counts))
+        if t in TEST:
+            describe(test, prob)
     assert not report and max(err) < 1.e-6, max(err)
     print("Verified", len(err), "forecasts, max difference", max(err))
 
