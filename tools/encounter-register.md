@@ -16,8 +16,9 @@ The file contains no individual identity or sound assignment.
 S01 and S19A share 22 tag labels. Checked the REC prefixes against the
 [dialogues](../SOURCES.md#s01-dominica-dialogues) and dates against the
 [retagged CSV](../SOURCES.md#s19a-retagged-deployment), using the pinned
-digests. The extra 103a is shared by T-37, T-58 and #62. S06 includes the
-[listed sensor views](../experiments/inputs.sha256) and 103a. S04 groups
+digests. The extra 103a is shared by T-37, T-58 and #62. S06 covers only the 12
+[listed sensor views](../experiments/inputs.sha256) and 103a. The other
+S06 deployments are outside this register. Unlisted keys are rejected. S04 groups
 May excerpts by date. S05:birth covers all 17 segments. Uses are examples,
 not a complete history. The [six F04 days](../theories/failed/dive-state.md)
 stay spent, including when a different annotation is selected.
