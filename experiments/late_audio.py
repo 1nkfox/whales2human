@@ -15,15 +15,26 @@ from scipy import signal
 from scipy.ndimage import maximum_filter1d
 import soundfile as sf
 
-from .drift_stereo import energy, filtered, R, WAIT
-from .late_clicks import catalog, day
+from .drift_stereo import energy, R, WAIT
+from .late_clicks import catalog, day, stereo
 
 TABLE = '4722f87af5fb01470adfab5a3a988a8ac84a95f44df38029fee2d720b0698386'
 USED = {'DASBR4_20160909_054400.flac', '1677758505.160904200434.flac',
         '1677758505.160905105434.flac', '1678532634.160923203441.flac'}
 
 
+# Omit #279's 15 files at CCES drifts 4 and 17.
+CC_USED = {'SM3-3_0_1_2018'+s+'00.flac' for s in (
+    '0801_0036', '0802_0416', '0809_2236', '0810_0232', '0812_1704',
+    '0813_2008', '0816_0428', '0818_0156', '1107_1720', '1109_0728',
+    '1110_0700', '1113_0000', '1114_0424', '1116_0508', '1120_0116')}
+
+
 def start(n):
+    if n.startswith('SM3'):
+        t = datetime.strptime(n[-20:-5], '%Y%m%d_%H%M%S')
+        assert int(t.strftime('%Y%m%d')) == day(n)
+        return (t-datetime(2016, 9, 1)).total_seconds()
     if n.startswith('DASBR'):
         t = datetime.strptime(n[7:22], '%Y%m%d_%H%M%S')
     else:
@@ -32,25 +43,26 @@ def start(n):
     return (t-datetime(2016, 9, 1)).total_seconds()
 
 
-def selection(times):
+def selection(times, cc):
     endpoint = 'https://storage.googleapis.com/storage/v1/b/noaa-passive-bioacoustic/o?'
     files = set()
-    for d in (18, 21, 22):
-        params = dict(prefix=f'swfsc/audio/pascal/swfsc-pascal_{d}/', maxResults=1000,
+    survey = 'cces' if cc else 'pascal'
+    for d in ((4, 17) if cc else (18, 21, 22)):
+        params = dict(prefix=f'swfsc/audio/{survey}/swfsc-{survey}_{d}/', maxResults=1000,
                       fields='items(name),nextPageToken')
         while True:
             with urllib.request.urlopen(endpoint+urllib.parse.urlencode(params), timeout=90) as fp:
                 data = json.load(fp)
             for obj in data['items']:
                 n = Path(obj['name']).name
-                if n.endswith('.flac') and n not in USED:
+                if n.endswith('.flac') and n not in USED | CC_USED:
                     t = start(n)
-                    if bisect_left(times[d], t+60)-bisect_left(times[d], t) >= 25:
+                    if bisect_left(times[d], t+60)-bisect_left(times[d], t) >= (50 if cc else 25):
                         files.add((d, n))
             if 'nextPageToken' not in data:
                 break
             params['pageToken'] = data['nextPageToken']
-    assert files == {(d, n) for split in (0, 1) for d, n, *_ in catalog(split)}
+    assert files == {(d, n) for split in ((2,) if cc else (0, 1)) for d, n, *_ in catalog(split)}
     print('selected', len(files))
 
 
@@ -60,7 +72,7 @@ def marks(folder):
     times = defaultdict(list)
     with table.open() as f:
         for r in csv.DictReader(f):
-            if r['species'] == 'Pm' and r['DriftName'] in ('PASCAL_018', 'PASCAL_021', 'PASCAL_022'):
+            if r['species'] == 'Pm' and r['DriftName'] in ('PASCAL_018', 'PASCAL_021', 'PASCAL_022', 'CCES_004', 'CCES_017'):
                 sec = (datetime.fromisoformat(r['UTC'])-datetime(2016, 9, 1)).total_seconds()
                 times[int(r['DriftName'][-2:])].append(sec)
     return {d: sorted(ts) for d, ts in times.items()}
@@ -94,7 +106,7 @@ def align(n, raw, peaks):
 def native(f, t):
     fs = f.samplerate
     mid = fs//50
-    f.seek(t*(fs//R)-mid)
+    f.seek(round(t*fs/R)-mid)
     filt = signal.butter(4, [6000, 24000], fs=fs, btype="bandpass", output="sos")
     x, y = signal.sosfiltfilt(filt, f.read(2*mid), axis=0).T
     h, k = fs//2000, round(fs*.0069)
@@ -129,10 +141,11 @@ def audit(folder, cache, source):
             names.append(p[1])
         if p[:2] == ['trial', '1'] and p[3] == 'scored':
             trials[p[2]].append((int(p[4]), list(map(int, p[5:14])), np.array(p[14:], float)))
-    sites = {n: d for split in (0, 1) for d, n, *_ in catalog(split)}
+    splits = (2,) if names[0].startswith('SM3') else (0, 1)
+    sites = {n: d for split in splits for d, n, *_ in catalog(split)}
     for n in names:
         raw, fs = sf.read(folder/n)
-        x, y = filtered(raw, fs)
+        x, y = stereo(raw, fs)
         del raw
         peaks = arrivals(x)
         pool = align(n, times[sites[n]], peaks)
@@ -155,6 +168,7 @@ def audit(folder, cache, source):
             strong = all(lag[i]*lag[ts[0]] > 0 and corr[i]*corr[ts[0]] > 0 and abs(corr[i]) >= .85
                          for i in ts)
             g = loss[3]-loss[4]
+            steep = all(lag[i] <= -R*9.1*np.sin(np.deg2rad(20))/1500 for i in ts)
             gains = [g]
             if w:
                 h = np.median(np.diff(ts[4:8]))
@@ -163,12 +177,12 @@ def audit(folder, cache, source):
                     gains.append((abs(r-center)-abs(r-center-WAIT))/96)
                     print("rival", n, ts[7], r, ts[8], round(gains[-1], 6))
             print("audit", n, ts[7], w, int(verify), int(strong), int(ok[3]), int(ok[8]),
-                  int(ok.all()), len(gains)-1, g, min(gains), max(gains), *loss[1:5])
+                  int(ok.all()), len(gains)-1, g, min(gains), max(gains), *loss[1:5], int(steep))
 
 
 if __name__ == '__main__':
     root = Path(sys.argv[1])
     if '--select' in sys.argv:
-        selection(marks(root))
+        selection(marks(root), '--cces' in sys.argv)
     else:
         audit(root, Path(sys.argv[2]), Path(sys.argv[3]))

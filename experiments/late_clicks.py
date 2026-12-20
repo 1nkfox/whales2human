@@ -7,19 +7,31 @@ from pathlib import Path
 import sys
 
 import numpy as np
+from scipy import signal
 import soundfile as sf
 
 from .drift_stereo import R, WAIT, detect, filtered, regular, separate, tracks
 
 
+def stereo(raw, fs):
+    if fs != 256000:
+        return filtered(raw, fs)
+    data = signal.resample_poly(raw, 3, 8, axis=0)
+    filt = signal.butter(4, [3500, 24000], fs=R, btype="bandpass", output="sos")
+    return signal.sosfilt(filt, data, axis=0).T.copy()
+
+
 def day(n):
+    if n.startswith('SM3'):
+        return int(n[10:18])
     return int(n[13:15] if n.startswith('DASBR') else n[15:17])
 
 
 def catalog(later):
-    for line in Path(__file__).with_name('late-arrivals.sha256').read_text().splitlines():
+    filename = 'late-cces.sha256' if later == 2 else 'late-arrivals.sha256'
+    for line in Path(__file__).with_name(filename).read_text().splitlines():
         d, n, _, size, sha = line.split()
-        if (day(n) in (4, 5, 9, 23)) != later:
+        if later == 2 or (day(n) in (4, 5, 9, 23)) != later:
             yield int(d), n, int(size), sha
 
 
@@ -29,9 +41,12 @@ def candidates(folder, name, size, sha, cache):
         assert path.stat().st_size == size and hashlib.file_digest(f, 'sha256').hexdigest() == sha
     raw, fs = sf.read(path)
     assert raw.ndim == 2 and raw.shape[1] == 2
-    x, y = filtered(raw, fs)
+    x, y = stereo(raw, fs)
     del raw
     n, pulses = detect(x, y)
+    if name.startswith('SM3'):
+        assert fs == 256000
+        pulses = [p for p in pulses if abs(p.lag) <= 9.1*R/1450]
     print("audio", name, fs, len(x)/R, n, len(pulses), flush=True)
     with (cache/(name+'.txt')).open('w') as stream:
         print(len(x), file=stream)
@@ -181,4 +196,4 @@ def run(folder, cache, later):
 
 
 if __name__ == '__main__':
-    run(Path(sys.argv[1]), Path(sys.argv[2]), '--later' in sys.argv)
+    run(Path(sys.argv[1]), Path(sys.argv[2]), 2 if '--cces' in sys.argv else '--later' in sys.argv)

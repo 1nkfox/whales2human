@@ -95,15 +95,16 @@ def audit(cache, log):
             published[key] = p[3], int(p[4]), tuple(map(int, p[5:14])), list(map(float, p[14:]))
     scores, counts = defaultdict(list), Counter()
     for name in files:
-        stamp = (datetime.strptime(name[7:22], '%Y%m%d_%H%M%S') if name.startswith('DASBR')
+        stamp = (datetime.strptime(name[-20:-5], '%Y%m%d_%H%M%S') if '_' in name
                  else datetime.strptime(name.split('.')[1], '%y%m%d%H%M%S'))
+        label = int(name[10:18]) if name.startswith('SM3') else stamp.day
         for strict, state, trigger, ticks, errors in rebuild(cache/(name+'.txt')):
             entry = published.pop((name, strict, ticks[7]))
             assert entry[:3] == (state, trigger, ticks)
             np.testing.assert_allclose(errors, entry[-1], rtol=0, atol=1e-10)
             counts[strict, state, trigger] += 1
             if errors:
-                scores[strict, stamp.day].append(errors)
+                scores[strict, label].append(errors)
     assert not published and files
     print(len(files), counts)
     for k in (0, 1):
