@@ -292,3 +292,21 @@ one-sample maximum for anchor on >=5 clicks, then retrieve other
 marked series at the predicted times within 0.35 ms. Recheck the
 clips against other templates. Source inference needs corroboration
 beyond gap matching. This is not a new biological sample.
+
+## What did the second voice take over?
+
+Known: the April lead is preceded by an isolated B mark ~3.85 s
+before the opening AB. It is followed by seven B-first pairs. All
+seven start before the other call without overlap in the tables.
+The two-label maximum of eight after a switch is on 26 March.
+To avoid calling a brief interruption a takeover of an established
+lead, require the previous pair (and then two previous pairs) also
+had A first under exactly the same continuous criteria. Score
+AA BBB and AAA BBB on full S19A first, two-label blocks separately,
+including complete failures. Check March with the same source gates.
+Count whether B also finishes its coda before A enters on all three
+wins, with A reciprocating before the succeeding B; this distinguishes
+interleaving from simple onset order. Do not replace the primary gate.
+For the one-pair April opening also describe the immediately preceding
+ordered marks and the effect of deleting a single mark and of treating
+a lone earlier coda as an interruption. Never infer continuous dominance.
