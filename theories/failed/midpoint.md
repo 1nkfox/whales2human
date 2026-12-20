@@ -134,7 +134,7 @@ contains short clips without deployment IDs. I could not locate continuous
 audio indexed to these 2014–15 events.
 
 Join [S01](../../SOURCES.md#s01-dominica-dialogues) to the [DSWP workbook](../../SOURCES.md#s91b-dswp-source-workbook)
-and [Assayag et al.](../../SOURCES.md#s91a-dominica-pair-table) by tag and
+and [Assayag et al., S19A](../../SOURCES.md#s19a-retagged-deployment) by tag and
 start within 2 ms. All 48 starts were unique in each. The two additional
 tables agreed on length and gaps within 2 ms. These are shared annotations,
 not independent recordings. In 46 cases the original length was unchanged.
