@@ -60,3 +60,21 @@ previous row. Collapse each pair to its first CSV locator and
 retain the overlap assertion. The next-label field can differ and
 is never used. As a check abstain on any forecast touching a repeated
 train as target or anywhere in its seven history records.
+
+## After scoring the first-gap prediction
+
+At 33 and 88 trials the update added .397 and 31.944 ms of error.
+Seven targets report a gap longer than duration and ClickN = 1.
+An interval cannot have both endpoints inside a shorter train.
+Do not assume which field or boundary produced the discrepancy.
+
+Before recounting, scan all 15 tags and all RC rows. Report raw
+and distinct tag/start/duration/ClickN/ICI_first tuples, finite
+positive gaps, reported count below two, gaps exceeding duration,
+and excess over .2 s (allow .1 s at each edge as a check, not a
+known precision). Show at least one locator. Separately require at
+least two detections and a first gap no longer than duration for
+the target alone and for all eight records. Show how many cases
+actually rely on a recorded B or A history interval extending beyond
+the decision if measured from its start. Preserve the primary
+losses. This is a data consistency test, not a new direction search.
