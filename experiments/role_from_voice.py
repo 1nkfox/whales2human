@@ -12,7 +12,9 @@ Standard library only. No downloads. Checks SHA-256 of every input.
 --followup adds sections written after the verdict was seen: an exploratory
 same-unit, same-year comparison, and (added at finalization, after the
 independent check) the older-era labelled whales with no codas plus a
-sensitivity that drops 2014-2016 codas credited to two tag wearers.
+sensitivity that drops 2014-2016 codas credited to two tag wearers. A
+descriptive pair check (added in review, after the outcome was known) splits
+the pooled AUC into same-unit and cross-unit young/adult pairs.
 
 If --dialogues is given its SHA-256 is checked, but the file is read only if
 the overall verdict is "supported for transfer"; otherwise no role label is
@@ -383,9 +385,68 @@ def main():
     print("\nTransfer step not run: the plan writes role labels only when the verdict is "
           "'supported for transfer'. No role table is produced.")
     if args.followup:
+        pair_check(eo)
         followup(rows)
         coverage_note(rows)
         double_credit(rows, cstar)
+
+
+def pairs_won(pos, neg):
+    return sum(1.0 if p > q else 0.5 if p == q else 0.0 for p in pos for q in neg), len(pos) * len(neg)
+
+
+def same_unit_auc(rows, imm_idns):
+    won = tot = 0
+    for unit in {r["unit"] for r in rows}:
+        m = [r for r in rows if r["unit"] == unit]
+        w, t = pairs_won([r["score"] for r in m if r["idn"] in imm_idns],
+                         [r["score"] for r in m if r["idn"] not in imm_idns])
+        won, tot = won + w, tot + t
+    return won, tot
+
+
+def pair_check(eo):
+    """Added in review (2026-12-20), after the outcome was known. Descriptive only.
+
+    The planned AUC pools every immature/adult pair of the 14 whales, so most
+    of its pairs compare whales of different units. The planned within-unit
+    shuffle keeps each unit's label counts, so it scores the same pooled
+    statistic with the same number of cross-unit pairs in every permutation.
+    Here the observed pairs are split into same-unit and cross-unit, and the
+    same-unit share is put beside the same within-unit shuffle. This does not
+    change the frozen verdict.
+    """
+    print("\n== DESCRIPTIVE CHECK (added in review, after the outcome was known) · "
+          "pairs inside the pooled AUC ==")
+    w, t = pairs_won(*split(eo))
+    print(f"  pooled AUC (planned, decisive): {w:g}/{t} immature-adult pairs = {w / t:.3f}")
+    same_w = same_t = 0
+    parts = []
+    for unit in sorted({r["unit"] for r in eo}):
+        m = [r for r in eo if r["unit"] == unit]
+        uw, ut = pairs_won(*split(m))
+        same_w, same_t = same_w + uw, same_t + ut
+        parts.append(f"{unit} {uw:g}/{ut}")
+    print(f"  same-unit pairs: {same_w:g}/{same_t} = {same_w / same_t:.3f} ({', '.join(parts)})")
+    cw, ct = w - same_w, t - same_t
+    print(f"  cross-unit pairs: {cw:g}/{ct} = {cw / ct:.3f}")
+    by_unit = defaultdict(list)
+    for r in eo:
+        by_unit[r["unit"]].append(r)
+    choices = []
+    for unit, m in sorted(by_unit.items()):
+        k = sum(r["label"] == I for r in m)
+        choices.append([c for c in combinations([r["idn"] for r in m], k)])
+    obs = same_w / same_t
+    n = ge = 0
+    for combo in product(*choices):
+        imm = {i for c in combo for i in c}
+        sw, st = same_unit_auc(eo, imm)
+        n += 1
+        ge += sw / st >= obs - 1e-12
+    print(f"  same-unit share under the same within-unit shuffle: {ge}/{n} = {ge / n:.4f} "
+          f"(every shuffle keeps {same_t} same-unit and {ct} cross-unit pairs)")
+    print("  Not part of the plan; the frozen verdict stays as scored.")
 
 
 def followup(rows):

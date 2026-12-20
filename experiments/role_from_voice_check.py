@@ -11,6 +11,11 @@ script does).
 Expected: AUC 0.7111, within-unit perm 62/360, pooled MW 240/2002,
 LOUO sens 4/5 spec 7/9 BA 0.7889, guard AUC 0.7778 (5 vs 9), c* 4.337,
 B specificity 8/10, drop unit F/J/U 0.667/0.917/0.571.
+
+The last block (pair split) was appended in review on 2026-12-20, after the
+outcome was known, by the revising agent, not by the checking agent. It is
+descriptive and expects: pooled 32/45, same-unit 12/15 (F 7/8, J 1/3, U 4/4),
+cross-unit 20/30.
 """
 import csv, collections, itertools, math, sys, statistics
 path = sys.argv[1]
@@ -119,3 +124,12 @@ for idn, yrs in [('5727', {'2005'}), ('5978', {'2007', '2008'})]:
     r, n, nd, _ = R(idn, 'old', filt=lambda c: c[1][:4] in yrs); print('strict', idn, n, round(r, 3))
 print('4R1 users', {k: R(k, 'old')[3].get('4R1', 0) for k in old})
 print('mean R20 imm', round(statistics.mean(pos), 3), 'adult', round(statistics.mean(neg), 3))
+# --- Appended in review (2026-12-20), after the outcome was known. Descriptive only. ---
+def won(P, N): return sum(1 if p > q else (0.5 if p == q else 0) for p in P for q in N)
+tot_w = won(pos, neg); same = {}
+for u in sorted(byunit):
+    P = [old[k][0] for k in byunit[u] if old[k][1]]; N = [old[k][0] for k in byunit[u] if not old[k][1]]
+    same[u] = (won(P, N), len(P) * len(N))
+sw = sum(v[0] for v in same.values()); st = sum(v[1] for v in same.values())
+print('pair split: pooled', tot_w, '/', len(pos) * len(neg), '| same-unit', sw, '/', st,
+      {u: f'{v[0]}/{v[1]}' for u, v in same.items()}, '| cross-unit', tot_w - sw, '/', len(pos) * len(neg) - st)
