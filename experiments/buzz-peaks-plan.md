@@ -135,3 +135,14 @@ the minimum of the quadratic loss on each interval. Repeat for the
 planned ≥30 s P buffer subset where both estimates improved. These
 are optimistic bounds on the observed sample only. Do not select or
 recommend a new coefficient from these outcomes.
+
+## Chronology audit after the bound
+
+The ceiling was .5821% on July 1 and .0034% on July 5. Two A series
+tied for largest reuse on July 5 (13 each). Show both deletions.
+The first eligible B for a source need not be the very next pursuit.
+In 8 and 25 scored cases another A-tag buzz ended inside the 30 s
+guard. As a stricter descriptive check, keep only cases where P ended
+before A finished and **no** other A-tag series started after A's
+onset and by B's onset, even if unclassified. Keep the original models.
+This tests adjacency in the file. Gaps in annotations remain unknown.
