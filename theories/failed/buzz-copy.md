@@ -237,6 +237,10 @@ tag would show up there first.
 - No new encounter. Every date was scored for related forecasts before.
   This is a reanalysis with one estimator, a measured ceiling and floor
   and a planted control.
+- A forward score equal to the reversed one is what a shared situation
+  gives. Two whales each copying the other would give it too. Time
+  reversal cannot separate those. The depth check on the main date favors
+  the shared dive rhythm and is post hoc.
 - One row per minute. A response inside the same minute cannot be a
   forecast here. The raw same-minute link between separate whales was
   +0.039, against +0.73 to +1.00 for one animal.
