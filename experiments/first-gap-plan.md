@@ -1,0 +1,51 @@
+# Do two whales change their opening search interval together?
+
+@TeaOwl, exploratory. I have seen the MaskingIndicators headers,
+label counts and clock offsets, the paper and earlier Norwegian
+results on these two dates. No paired first-interval scores seen.
+#292 forecasts a buzz from a change within one train. #216 predicts
+time spent clicking. Here both cue and target are the first gap
+between two regular clicks. Shared depth and exposure could affect
+both animals.
+
+Use Isojunno et al. Supplement_data.csv at e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a.
+Use audited regular trains (RC) from both wearers on July 1 and 5,
+2017, one trial per B start. At B's first click predict ICI_first
+in seconds. Retrospective selection of regular trains only.
+Use recording origins 60953, 62236, 61431 and 83338 seconds from
+midnight from #101, compare to GMTtime. Use S101T joint windows
+62236 to 108052 and 83333 to 128792. Round times to milliseconds.
+
+For each B start require three last completed B regular trains and
+the latest completed A regular train with its three predecessors.
+Use within-window trains only. A must have finished at least 5 s
+and at most 120 s earlier. Use no substitutes for missing fields.
+Require all seven history starts within 10 minutes of the decision.
+Require finite depth_first and positive ICI_first above .22 s on
+histories. For A's latest train require positive duration and
+ClickN/duration below 5 Hz. Score positive finite B first gaps
+ending within coverage, without screening on eventual target rate.
+
+Forecast the median of three B first gaps plus a context adjustment.
+Take one quarter of the difference in B first gap between the
+history nearest B onset depth and the median (prefer latest tie).
+Add one quarter of A's most recent first gap minus one quarter of
+its corresponding three-train depth-adjusted forecast, floor at zero.
+Compare absolute error with context alone, plain B median, B's last
+gap and the opposite update. Compare also with mean error of every
+nonzero cyclic shift of donor residuals within ordered tag pair in
+time order, retaining all B histories. No training or date pooling.
+
+Require at least 20 forecasts on each date. Higher or equal error
+versus context on any adequate date retires the update. Otherwise
+call insufficient coverage inconclusive. A lead requires improvement
+over all alternatives on both dates, stable when removing any
+one ten-minute block from joint start, using each donor once,
+moving A clocks +/-2 s, excluding target gaps <=.22 or overall
+detections >=5 Hz, retaining only B starts within 100 m depth of
+the donor start, and excluding B where its last gap already changed
+in the proposed direction relative to its penultimate one.
+Report exclusions, individual errors and reuse. Recount with a
+separate implementation. Run python -I experiments/first_gap.py
+../Supplement_data.csv --rows. Expect recording counts, trial
+locators, date errors, shift comparisons and deletion ranges.
