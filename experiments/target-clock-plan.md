@@ -115,3 +115,11 @@ same triple and loss designation? Refit the conditional history comparison
 on this alternate table. Report losses and row mismatches, even if the
 selected sets differ. This is a sensitivity analysis of reused source
 data, no additional date and no new hypothesis test.
+
+Schema note before that crosswalk: 13 S19A rows in the selected days
+(including other tags) have nonpositive or unavailable declared gaps.
+Row 396 alone declares 53 gaps but has only 40 columns. Keep their
+starts in sequence and activity counts, flag all affected triples as
+unusable and never match or silently repair those rows. Compare credits
+only between complete gap vectors. These exclusions apply solely to
+the alternate annotation check.
