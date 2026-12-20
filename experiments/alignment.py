@@ -103,7 +103,9 @@ def links(root, dates):
 
 def sensors(root, tag, day):
     name = f"S06/sw{day[2:4]}_{tag}prh10.mat"
-    m = loadmat(checked(root, name), variable_names=["fs", "pitch", "head", "p"], squeeze_me=True)
+    inventory = "recipient-pace.sha256" if tag[:3] in STRESS else "inputs.sha256"
+    m = loadmat(checked(root, name, inventory),
+                variable_names=["fs", "pitch", "head", "p"], squeeze_me=True)
     end = (RELEASE[tag]-30)*10 if tag in RELEASE else None
     p, h, d = (m[k][:end] for k in ("pitch", "head", "p"))
     if m["fs"] != 10 or d.ndim != 1 or not np.isfinite([p, h, d]).all():
