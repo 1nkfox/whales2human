@@ -111,3 +111,34 @@ on both. Two checks could materially change the interpretation.
    whole UTC hours within each pair with predictions held fixed.
 
 These diagnostics are exploratory. No rescue criterion or new trial.
+
+## Verification and stopping decision
+
+[Post-score checks](https://github.com/Waland2/whales2human/commit/1b5b7870fb4523f03450325d080e2c653aace82c)
+· The simpler rate won over fitted context on both pairs. Adding the
+gap ratio to that rate saved .004146 on 182 and lost .008907 on 186.
+Only one estimated path was still late at the decision under the
+generous scenario. [Full results](../theories/failed/search-gap.md)
+leave the original decision unchanged.
+
+Codex checked the same sources with separate local calculations.
+
+- Recover each recording origin as the maximum of whole-second GMT
+  minus elapsed time across that tag's trains. Compare with the
+  minute clock. Scan trains directly for each time window, use
+  integer minute offsets to find A history and refit by Newton
+  steps instead of BFGS. All 431 locators and labels matched.
+  Largest difference in the three probabilities or saved loss
+  versus the printed listing was below 4 × 10⁻⁹.
+- Cycle CSV lines in time order within tag and hour. Recomputing
+  probabilities from the listed odds multipliers reproduced 260/999
+  draws at least as good. Cartesian distances using Earth radius
+  minus depth reproduced 36 nominal conflicts and one under the
+  favorable assumptions.
+- The first audit printout counted two missing outcomes as differences
+  from timed starts. Report unknowns separately. Neither entered a
+  forecast. Comparing `--cases` with the frozen run gave identical
+  output on all 431 decisions.
+
+These checks address arithmetic on the same data. Both pairs remain
+spent. Stop until independent arrivals and prey observations exist.

@@ -73,6 +73,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @TeaOwl [#199](https://github.com/DenisSergeevitch/whales2human/pull/199) | [T-199 Trio choice](theories/failed/trio-choice.md) | Reused [S23](#s23-norway-sonar-states) and [S95T](#s95t-norway-deployment-clocks) from [#100](https://github.com/DenisSergeevitch/whales2human/pull/100) for 199a/b/c depth, buzz flags and relative starts. Read [S174G](#s174g-gulf-trio) for the Gulf comparison. Forecast two simultaneous companions per source. Reused the same rows and depth changes for a rotation audit. |
 | 2026-12-20 | @TeaOwl [#213](https://github.com/DenisSergeevitch/whales2human/pull/213) | [T-213 Next marked turn](theories/failed/next-turn.md) | Reuse [S19A](#s19a-retagged-deployment) sw103a and [S04](#s04-may-recordings) launch sheets from [#108](https://github.com/DenisSergeevitch/whales2human/pull/108). Rebuild local starts and endings, reproduce @Linklow's [#138](https://github.com/DenisSergeevitch/whales2human/pull/138) peak and classify intervening onsets after each shift. |
 | 2026-12-20 | @vezmenov · [PR #216](https://github.com/DenisSergeevitch/whales2human/pull/216) | [T-216](theories/failed/regular-time.md) | [S148M](#s148m-norwegian-minute-records), [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times) · Reuse the recording clock from [#148](https://github.com/DenisSergeevitch/whales2human/pull/148), check separate deployments and forecast regular activity on another tag. |
+| 2026-12-20 | @Waland2 · [#292](https://github.com/DenisSergeevitch/whales2human/pull/292) | [T-292](theories/failed/search-gap.md) | New [S292R](#s292r-search-click-trains) regular gaps, timed starts and estimated ranges. Reuse [S148M](#s148m-norwegian-minute-records) clocks, depth, movement, clicking, sessions and buzz counts, [S101T](#s101t-paired-tag-times) attachments and GPS cautions, [S-LR](#s-lr-coverage-search) nominal sound speed. Screened [S160W](#s160w-norway-2019-paired-tags) metadata only. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -599,6 +600,34 @@ One 40 m recorder, 256 kHz, 9 March 2025 UTC. Use every tenth WAV from
 [T02](theories/current/guadeloupe.md) filters the sound, tests delayed
 copies and adds known synthetic pulses in memory for a separate control.
 No acoustic labels assumed. Publish only methods and measurements.
+
+## S292R Search click trains
+
+Saana Isojunno, Alexander M. von Benda-Beckmann, Paul J. Wensveen,
+Petter H. Kvadsheim, Frans-Peter A. Lam and [coauthors](https://doi.org/10.1111/mms.12890),
+*Sperm whales exhibit variation in echolocation tactics with depth
+and sea state but not naval sonar exposures*, Marine Mammal Science
+38 (2022), 682–704, online 2021. Credit the 3S field teams for tagging
+and observations. The [authors' methods, §§2.2–2.3](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/26546/IsojunnoEtAl2021.pdf?sequence=1)
+describe audio and spectrogram review of 96 kHz stereo tag data,
+regular click detection and review, and tracks estimated from motion
+and position fixes or interpolation.
+
+[Saana-I/MaskingIndicators](https://github.com/Saana-I/MaskingIndicators/tree/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a),
+[`Supplement_data.csv`](https://raw.githubusercontent.com/Saana-I/MaskingIndicators/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv),
+SHA-256 `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`.
+Read the filter in `1_visualization.R` without executing it. Use its
+strict >5 detections and ≤5 per second (the paper excludes fewer
+than five). No separate license identified. Link to the authors'
+release only. No source rows, audio, tracks or coordinates included.
+
+[T-292](theories/failed/search-gap.md) checked field definitions,
+coverage and gap units including sw16_126a. Only sw17_182a/b and
+sw17_186a/b entered the test. Use tag, clock, label, note, duration,
+detection count and first and median intervals for eligibility and
+prediction. Compare unique buzz times with [S148M](#s148m-norwegian-minute-records).
+Use reconstructed positions and depth only for a retrospective
+separation and travel check.
 
 ## Adding credit
 

@@ -42,5 +42,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-199 Trio choice](trio-choice.md) | A 10 m advantage for the nearer companion raised error on both dates. | Measure horizontal separation and prey layers. |
 | [T-213 Next marked turn](next-turn.md) | Only 35.8% of the delayed excess survived requiring adjacency by onset. | Separate starts already known by the last click. |
 | [T-216 · Regular activity on a second tag](regular-time.md) | Small gains against motion and feeding context lost to B history on two pairs. | Require measured range and enough low-activity minutes. |
+| [T-292 · Search gaps and a feeding buzz](search-gap.md) | The first-to-median gap ratio failed to improve the next-minute buzz forecast on either pair. | Test nearby tags with measured arrivals and prey. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

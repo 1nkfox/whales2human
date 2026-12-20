@@ -1693,3 +1693,108 @@ bounded codas and unique hit targets before any boundary filter, then
 observed / mean shifted counts. Expect 107 / 74.705 overall, 44 / 32.430
 adjacent by onset and 59 / 42.035 by end. The last lines show ranges
 when omitting one date or recording.
+
+## Search gaps and feeding
+
+[T-292](../theories/failed/search-gap.md) · [plan and decisions](search-gap-plan.md)
+· [scorer](search_gap.py). Run from the repository root. Use an
+external directory for the source files and any case listing. Tested
+on CPython 3.14.6. In PowerShell use `env\Scripts\python.exe` instead
+of `env/bin/python`.
+
+```sh
+D="$HOME/whales2human-inputs/T-292"
+mkdir -p "$D"
+curl -fsSL -o "$D/Supplement_data.csv" \
+  https://raw.githubusercontent.com/Saana-I/MaskingIndicators/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv
+curl -fsSL -o "$D/Manuscript_mtab_etab.Rd" \
+  https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd
+uv venv --python 3.14 "$D/env"
+uv pip install --python "$D/env/bin/python" numpy==2.5.5 pandas==3.1.2 rdata==1.1.0 scipy==1.18.1
+"$D/env/bin/python" -I experiments/search_gap.py "$D" --cases
+```
+
+The script checks both SHA-256 digests. No R installation, model
+downloads or new labeling required. Remove `--cases` for just the
+summaries. With it, each forecast gives B tag and `mtab` row name,
+A tag and CSV line (header = 1), seconds since A's train ended, B
+start counts in both sources, odds multiplier, three probabilities
+and log loss saved over context. Negative means worse. Expect
+38/226 and 51/205 positive minutes. Losses for B, context, adjusted
+should round to .480151, .482236, .482358 and .844076, .913521,
+.994907. Equal-pair rotation tail .261 (seed 292).
+
+### Which minutes entered T-292?
+
+The four tags in July 2017 contribute 3,785 minute records and 2,930
+train records. Exclusions are sequential. Use both directions.
+Times are UTC. Keep all 60 s inside the common attachment interval
+from [S101T](../SOURCES.md#s101t-paired-tag-times) Table 3.7,
+July 1 17:17:16 to July 2 06:00:52 or July 5 23:08:53 to July 6 11:46:32.
+
+| B | Total | Outside | Unknown outcome | B history | Shallow | Little regular clicking | Recent buzz | A history | No recent A train | Unclear A train | Kept |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 182a | 1208 | 464 | 0 | 5 | 437 | 26 | 43 | 1 | 80 | 32 | 120 |
+| 182b | 743 | 0 | 0 | 5 | 351 | 13 | 75 | 0 | 166 | 27 | 106 |
+| 186a | 1004 | 249 | 0 | 0 | 155 | 177 | 75 | 33 | 121 | 64 | 130 |
+| 186b | 830 | 105 | 2 | 5 | 224 | 122 | 197 | 0 | 62 | 38 | 75 |
+
+Align [S292R](../SOURCES.md#s292r-search-click-trains) elapsed seconds
+using [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+`Start_UTC − sfromtot` per tag as in [#148](https://github.com/DenisSergeevitch/whales2human/pull/148).
+In table order, origins are 16:55:53, 17:17:16 on July 1 and
+17:03:51, 23:08:58 on July 5. They need not equal attachment times.
+Rebuilt starts are 0–900 ms after the printed whole-second GMT.
+This checks the conversion, leaving relative clock drift uncertain.
+
+Count unique BUZZ onsets in [t, t + 60 s). All 3,783 known `nBUZZ`
+counts agree (693 starts). The two unknown 186b rows, 24608–9, stay
+out. One extra 186a onset (line 6792) falls 54.7 s beyond the last
+complete minute. The releases share observations and annotation.
+This checks timing and coverage without independently verifying a buzz.
+
+### What the models can see
+
+- Require five complete prior bins. At B time t only the first depth
+  is new. Require ≥100 m and last minute `RC_prop` ≥30 on its observed
+  0–60 scale ([T-216](../theories/failed/regular-time.md)), `nBUZZ`
+  zero and absolute `BUZZ_prop` below 0.000001. For A take the last
+  boundary at or before t − 30 s and the preceding five minutes.
+- For each tag take the most recent RC ending by t − 30 s. Reject if
+  older than 180 s, tied (14 tied endings across the four tags),
+  lacking an explicit `RC end:` note, ≤5 detections, >5/s, or first
+  or median gap outside 0.2–2 seconds. Never substitute an older train.
+  Rejecting B's train removes only its optional features. Attribution
+  relies on the original team's audit. We cannot separate echoes or
+  other whales' pulses anew, confirm a direct path or establish hearing.
+- Each history uses boundary depth and changes over one and five
+  minutes, previous mean pitch, previous and five-minute mean stroke
+  count and regular time, five-minute buzz starts, previous baseline
+  and run flags (CAS, HPAS, MPAS or NS). B adds own train availability,
+  median gap and log of its capped first/median ratio (zeros if absent).
+  Context adds A history, absolute depth difference, train age, duration
+  and first gap. Exclude reconstructed tracks and inferred dive states.
+- Standardize on the other pair only, omit constants, minimize summed
+  natural log loss plus five times the sum of squared slopes, free
+  intercept. Add A's capped log ratio to context log odds. Use seed
+  2920 for the exploratory hour resampling.
+
+### Checking propagation after scoring
+
+Match each A onset to the closest B train onset within ±60 s, earlier
+on a tie. Leave missing positions unknown. For descriptive separation
+combine the surface arc (radius 6,371 km) and depth difference by
+Pythagoras. For travel use the straight chord between points at radius
+minus depth and compare with the lead from A end to t. At 1,500 m/s
+expect 12 + 24 late at t. The favorable check gives sound 1,600 m/s
+and two extra seconds, both whales 10 m/s plus two seconds each for
+motion, and 10 km combined position error. The data provide no measured
+bounds for these assumptions.
+
+For B row 24572, A's train lasted 49.1 s from its mark to its
+annotated end. Allow B the longer interval
+from its mark to A end or t (50.9 s). Even allowing motion and time
+slack, closing the distance requires about
+`67,569 − 1,600 × (30.4 + 2) − 10 × (49.1 + 50.9 + 4) = 14,689 m`
+of combined position correction. The calculation tests availability
+at the forecast boundary. Earlier cues and later arrivals remain possible.
