@@ -84,5 +84,5 @@ if __name__ == "__main__":
                 print(f"{name}: {hits}/{total} labels reproduced, gaps {'rounded to 1 ns' if round_ns else 'as released'}")
             count, pairs = overlaps(files)
             null = [overlaps(shuffled(files, seed))[0] for seed in range(20)]
-            print(f"  same-label overlaps: {count}/{pairs}, shuffled within file "
+            print(f"  same-label overlaps (gaps rounded to 1 ns): {count}/{pairs}, shuffled within file "
                   f"mean {mean(null):.1f}, range {min(null)}-{max(null)} over 20 seeds")
