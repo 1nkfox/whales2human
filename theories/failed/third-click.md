@@ -58,7 +58,7 @@ We use only local annotations, with [disputed wearer credits](https://github.com
 
 ## Four separate dates
 
-Could the original failure be peculiar to those seven dates? We [locked a transfer](../../experiments/third-click-transfer-plan.md) before scoring and kept all 509 development cases as the only reference set. The later recordings are separate from that set, although other studies have already examined these encounters. **The direction changed, but the rule still failed.** Its 0.56 ms saving missed the 2 ms floor and simply repeating B's first gap was better.
+Could the original failure be peculiar to those seven dates? We committed the [transfer plan](../../experiments/third-click-transfer-plan.md) locally before scoring and kept all 509 development cases as the only reference set. The later recordings are separate from that set, although other studies have already examined these encounters. **The direction changed, but the rule still failed.** Its 0.56 ms saving missed the 2 ms floor and simply repeating B's first gap was better.
 
 | Recording date | Cases | History (ms) | With A3 | Repeat | Wins over history |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -82,7 +82,7 @@ The May worksheets separate a focal mark from a pooled other role. We compared t
 
 ### What entered the transfer?
 
-We kept sw103a only in the Assayag archive (134 of 3,933 starts). Of 758 May rows in the launch sheets, we set aside 116 disputed, 243 with incomplete role coverage and 88 from the alternate tag. All 5,731 birth rows entered under their own recording labels. Each row below shows the first reason for exclusion. “Early” means insufficient time between the relevant third click and the next start.
+We kept sw103a only in the Assayag archive (134 of 3,933 starts). Of 758 May rows in the launch sheets, we set aside 116 disputed, 243 with incomplete role coverage and 88 from the alternate tag. The 399 retained May rows, including the alternate view, had no internal blank time cells or click-count mismatches. All 5,731 birth rows entered under their own recording labels. Each row below shows the first reason for exclusion. “Early” means insufficient time between the relevant third click and the next start.
 
 | Date | Starts | No adjacent other | No prior B | Tied | Too old | Invalid prefix | Early | Possible copy | Scored |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -93,6 +93,6 @@ We kept sw103a only in the Assayag archive (134 of 3,933 starts). Of 758 May row
 
 No further case lacked a marked B3 in range or training support. The 750 cases reuse 1,573 calls across 33 recording labels. The [replay](../../experiments/README.md#third-click-on-four-other-dates) outputs the case locators, exclusions and all 332 losses. The two May days and birth use materially different labeling schemes. This tests an annotation-level prediction on four dates, with no verified new population or listener behavior.
 
-**Independent checks.** From the two plans and original files, a second Grok implementation recovered every primary and alternate triple, baseline, A deviation and observed gap, and all primary collision and rotation assignments. It rounded each final forecast to whole microseconds. The main calculation leaves quarters of a microsecond intact (44.147948 vs 44.147943 ms when rounded). A separate FFmpeg decode with direct lagged dot products agreed on all 104 May waveform screens, including the alternate view. Removing B3 and all later marks from the selected target calls before computing predictions left both forecasts and screens unchanged. This checks calculation after eligibility, not the labeling process.
+**Independent checks.** From the two plans and original files, a second Grok implementation recovered every primary and alternate triple, baseline, A deviation and observed gap, and all primary collision and rotation assignments. It checked some exclusions in a different order (for example, time window before tied starts), changing reason counts but no scored rows. It rounded each final forecast to whole microseconds. The main calculation leaves quarters of a microsecond intact (44.147948 vs 44.147943 ms when rounded). A separate FFmpeg decode with direct lagged dot products agreed on all 104 May waveform screens, including the alternate view. Removing B3 and all later marks from the selected target calls before computing predictions left both forecasts and screens unchanged. This checks calculation after eligibility, not the labeling process.
 
 **Next test.** On further dates, localize both voices independently, verify direct arrivals and mark B3 blind to A's timing. Compare correctly paired cues with nearby decoys during the same activity. This could separate a shared slow stretch from turn-by-turn following.
