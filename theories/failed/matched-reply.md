@@ -1,8 +1,8 @@
-# Does a matched reply keep the other whale calling?
+# T-131 · Does a matched reply keep the other whale calling?
 
 **No, not beyond what the other whale was already doing.** Whale B makes a coda and another voice A answers. B called again within 10 s in **192 of 243** cases when A's coda copied B's type and in **180 of 223** when it did not. The date-stratified difference was **−0.051**, the opposite of the prediction. Adding the match to a forecast built from recent calling made held-out dates worse by **0.006 bits** on average, improving only 2 of 5 scored dates. On the separate 2023 birth encounter, B continued more often after a match (339/515 vs 202/341). The frozen forecast still gained nothing (−0.0007 bits), because the calling rate already explained the difference. This is a failed forecast on these annotations, not a statement about what matching means to whales.
 
-[Plan, frozen before scoring](../../experiments/continuation-plan.md) · [Script](../../experiments/continuation.py) · [How to reproduce](../../experiments/README.md#matched-replies)
+@Takexito · [PR #131](https://github.com/DenisSergeevitch/whales2human/pull/131) · [Plan, frozen before scoring](../../experiments/continuation-plan.md) · [Script](../../experiments/continuation.py) · [How to reproduce](../../experiments/README.md#matched-replies)
 
 ## The test
 
