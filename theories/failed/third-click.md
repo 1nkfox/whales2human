@@ -1,6 +1,6 @@
 # T-88 · Can a late third click predict a late third click in another voice?
 
-**Retire this timing rule.** Shifting the forecast by a quarter of the other voice’s timing deviation raised the average miss from **22.95 to 25.50 milliseconds**. Even choosing the most favorable single weight after seeing all 509 answers could save only **0.14 ms** of the planned 2 ms.
+**Retire this timing rule.** Shifting the forecast by a quarter of the other voice’s timing deviation raised the average miss from **22.95 to 25.50 milliseconds**. Even choosing the most favorable single weight after seeing all 509 answers could save only **0.14 ms** of the planned 2 ms. On [four separate dates](#four-separate-dates), the adjustment helped by 0.56 ms but lost to repeating B’s first gap.
 
 [@GusevV1987](https://github.com/GusevV1987) · [PR #88](https://github.com/DenisSergeevitch/whales2human/pull/88) · [Frozen plan](../../experiments/third-click-plan.md) · [Replay and all misses](../../experiments/README.md#third-click-forecast)
 
@@ -56,4 +56,41 @@ We use only local annotations, with [disputed wearer credits](https://github.com
 
 **Independent arithmetic.** Codex reconstructed the triples and neighbor search separately using SQLite window functions and joins. All 509 triples, history forecasts, A deviations and observed waits agreed. A second check of the bound uses a weighted median. If the baseline residual is `e = observed − forecast` and A's deviation is `s`, then `|e − w·s| = |s|·|e/s − w|` for nonzero `s`. Take the median of `e/s` weighted by `|s|` divided by that date's case count, constrained to [0, 1]. Zero deviations add a constant. Exact fractions give **4263/145105** (row 3233), the same optimum. These checks reuse the data. The linked Python replay reproduces the scores directly.
 
-**Next test.** On new dates, localize both voices independently, verify direct arrivals and mark B3 blind to A's timing. Compare correctly paired cues with nearby decoys during the same activity. This could separate a shared slow stretch from turn-by-turn following.
+## Four separate dates
+
+Could the original failure be peculiar to those seven dates? We [locked a transfer](../../experiments/third-click-transfer-plan.md) before scoring and kept all 509 development cases as the only reference set. The later recordings are separate from that set, although other studies have already examined these encounters. **The direction changed, but the rule still failed.** Its 0.56 ms saving missed the 2 ms floor and simply repeating B's first gap was better.
+
+| Recording date | Cases | History (ms) | With A3 | Repeat | Wins over history |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [12 Apr 2016](../../SOURCES.md#s88a-retagged-dialogues) | 22 | 36.56 | 35.86 | 18.62 | 10 |
+| [20 May 2018](../../SOURCES.md#s04-may-recordings) | 51 | 64.27 | 65.39 | 68.88 | 23 |
+| [23 May 2018](../../SOURCES.md#s04-may-recordings) | 33 | 24.46 | 25.18 | 31.63 | 14 |
+| [8 Jul 2023](../../SOURCES.md#s05-birth-encounter) | 644 | 53.53 | 50.17 | 48.37 | 371 |
+| **Equal dates** | **750** | **44.71** | **44.15** | **41.87** | **418** |
+
+**One encounter changes the sign.** The birth supplied 644 cases on a single date. Without it, the adjustment raised error from 41.77 to 42.14 ms. Across the four date omissions, savings ranged from −0.38 to +1.11 ms. This is a sensitivity range, not a confidence interval. On 716 cases with a same-recording, same-direction shift, the real pairing missed by 42.63 ms and the displaced one by 41.80 ms. On the 643 cases clear of the specified collisions the adjustment saved 1.30 ms, still below target.
+
+Using the development optimum unchanged gave 44.46 ms. Choosing a single weight with hindsight on these four dates could save at most **0.86 ms** (weight 0.184945), with or without clipping. This is a different bound from the original seven-date calculation.
+
+### Does the audio support the pairing?
+
+The May worksheets separate a focal mark from a pooled other role. We compared the shapes of the first two pulses in each call, without using B3. Of 84 primary triples, 37 had weak within-call similarity and 18 more failed to distinguish the two roles by the planned margin. On the **29 passing cases**, error went from 55.57 to 55.81 ms. On 20 May (20 passes) it grew from 87.31 to 90.11 ms. On 23 May (9 passes) it fell from 23.83 to 21.51 ms. Tag placement, orientation and echoes can all change the waveform. This check does not establish identity or reception.
+
+- A contrary example on the better day is `sw143a_Coda_2`, rows 5/7/8. The audio screen passed. A was 50.634 ms late relative to the reference. B took 432.567 ms, **earlier** than the 441.816 ms forecast. Following A raised the miss from 9.249 to 21.908 ms.
+- At the birth, `CETI23-292`, rows 4628/4630/4631, A was 155.072 ms early and the adjustment cut B's miss from 40.888 to 2.120 ms. Local roles cannot tell us which animals made those clicks.
+- On all 44 May trials with B marked focal, adding A3 saved 0.53 ms. Replacing the 20 May tag with sw140a instead of counting two views together gave 20 alternate cases (39.52 → 46.04 ms, 7 waveform passes). The four-date saving reversed to a 0.79 ms loss.
+
+### What entered the transfer?
+
+We kept sw103a only in the Assayag archive (134 of 3,933 starts). Of 758 May rows in the launch sheets, we set aside 116 disputed, 243 with incomplete role coverage and 88 from the alternate tag. All 5,731 birth rows entered under their own recording labels. Each row below shows the first reason for exclusion. “Early” means insufficient time between the relevant third click and the next start.
+
+| Date | Starts | No adjacent other | No prior B | Tied | Too old | Invalid prefix | Early | Possible copy | Scored |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Apr 12 | 134 | 64 | 13 | 0 | 9 | 0 | 26 | 0 | 22 |
+| May 20 | 171 | 60 | 4 | 0 | 7 | 2 | 47 | 0 | 51 |
+| May 23 | 140 | 74 | 5 | 0 | 5 | 3 | 20 | 0 | 33 |
+| Jul 8 | 5,731 | 2,726 | 86 | 310 | 264 | 48 | 1,641 | 12 | 644 |
+
+No further case lacked a marked B3 in range or training support. The 750 cases reuse 1,573 calls across 33 recording labels. The [replay](../../experiments/README.md#third-click-on-four-other-dates) includes the marks, exclusions, counterexamples and all 332 losses. The two May days and birth use materially different labeling schemes. This tests an annotation-level prediction on four dates, with no verified new population or listener behavior.
+
+**Next test.** On further dates, localize both voices independently, verify direct arrivals and mark B3 blind to A's timing. Compare correctly paired cues with nearby decoys during the same activity. This could separate a shared slow stretch from turn-by-turn following.

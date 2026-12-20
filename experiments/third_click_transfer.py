@@ -130,6 +130,8 @@ def evaluate(rows):
     for day, block in by_day.items():
         summary(day, block)
     summary("All dates", rows)
+    unique = {(c.rec, c.row) for f in rows for c in (f.case.p, f.case.a, f.case.b)}
+    print("Distinct scored recordings and calls:", len({rec for rec, _ in unique}), len(unique))
     for day in by_day:
         summary("No " + day, [f for f in rows if f.case.day != day])
     clear = [f for f in rows if f.case.clear()]
@@ -189,7 +191,10 @@ def main(args):
         checks = screen(forecasts + alt, root)
         for label, data in (("Primary", forecasts), ("Alternate", alt)):
             print(label, "audio:", dict(Counter(checks[f][0] for f in data if f in checks)))
-            summary("Audio pass", [f for f in data if f in checks and checks[f][0] == "pass"])
+            keep = [f for f in data if f in checks and checks[f][0] == "pass"]
+            summary("Audio pass", keep)
+            for day, block in groupby(keep, lambda f: f.case.day):
+                summary(day, list(block))
     if args.cases:
         details(forecasts + alt, shift, checks)
 
