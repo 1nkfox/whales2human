@@ -102,3 +102,19 @@ Print all locators, exclusions and forecast errors. Recount and
 rescore independently. New observations with verified arrivals,
 prey and three-dimensional paths could separate manoeuvring from
 ordinary changes of dive phase.
+
+## T-194 · before scoring
+
+[Draft #194](https://github.com/DenisSergeevitch/whales2human/pull/194).
+Use R row names and exact seconds, with development groups 05-199,
+17-182 and 17-186. For the earlier check count instances of exactly
+one increase by cue flag without imposing a second depth gate. For
+each deletion reweight the remaining forecasts, without changing the
+fits. Rotate within B and absolute UTC hour, groups sorted by B then
+hour. Count ties within 1e−12. Clock checks rejoin targets only.
+
+On synthetic tags with a 20 s offset, checks recovered all four cells,
+skipped missing cues and outcomes and kept future values out of histories.
+Making the cue equal the single-increase indicator improved all 125
+forecasts. Complementing it worsened all 125. A deliberately extreme
+check of the calculation only.
