@@ -88,3 +88,19 @@ history is excluded. Also ask whether matching only on this recent
 regular predecessor (yes/no) retains both signs. Treat absent marks
 as unknown, not silence. Report losses of support. No change to the
 clock verdict.
+
+## Strictly earlier activity
+
+Matching predecessor label and gap removed every mixed cell.
+Check whether simply being inside a marked A regular train one
+second before s recovers the cue. Use half-open intervals, no
+current mark information except the reference time and whether
+it is a qualifying start. Classify as buzz if a regular train
+covers s−1, otherwise regular. This is a conditional discrimination
+test given a marked onset, not an online onset forecast. Match this
+binary field on top of B's original strata. Keep unknown histories
+out as above. Then apply the same classifier to every positive
+start lasting more than two seconds on the eleven other tags
+with an earlier positive mark. Use identical collapse rules,
+skip ambiguous overlaps and report the confusion counts per tag.
+This archive check tests label structure only, without B outcomes.
