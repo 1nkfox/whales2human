@@ -108,35 +108,6 @@ python3 -I experiments/paired_starts.py
 
 The script rotates outcomes cyclically within each recording, preserving their order. Expect **3/4 versus 0/15**, a mean of 0.98 among the four under rotation, and **3/8** at 300 ms. The rotation replay takes the acoustic analysis as input. A new interpretation of the tracks should preserve the original scoring alongside the proposed change.
 
-## Partner rhythm change
-
-[T-271](../theories/failed/partner-shape.md) tests whether the preceding
-voice's change in gap shape helps after accounting for the recipient's
-history, local activity and the current opening. Use [S01](#start-with-one-file)
-and Python 3.12 with NumPy 2.3.5. Keep the output folder outside the repo.
-
-```sh
-python3 -IB experiments/test_partner_shape.py
-python3 -IB experiments/partner_shape.py "$D/S01/sperm-whale-dialogues.csv" --out "$D/shape-results"
-python3 -IB experiments/partner_shape_audit.py "$D/S01/sperm-whale-dialogues.csv"
-```
-
-For the original analysis, expect eight tests and 98 turns on seven dates. The average date MAE
-increases from 0.097598 to 0.099592. See the [original plan](partner-shape-plan.md)
-and [additional checks](partner-shape-audit.md). Keep row-level predictions private.
-
-**Post-review [release check](../theories/failed/partner-shape.md#suspected-tag-release).** Add the pinned [S19A](../SOURCES.md#s19a-retagged-deployment) file as shown below.
-Exclude codas ending at or after the suspected release time, then repeat
-with a 30 s margin. Rebuild the sample and refit under each rule.
-On 94 turns the equal-date gain is −0.002942 under both cutoffs.
-
-```sh
-mkdir -p "$D/S19A"
-curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/retagged.csv"
-python3 -IB experiments/test_partner_shape_release.py
-python3 -IB experiments/partner_shape_release.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv" > "$D/release271.json"
-```
-
 ## Fourth click
 
 [W04](../discoveries/fourth-click.md) comes with [counts by source and day](fourth-by-day.csv). Each row records the number of sharp and mild openings, the number in each group reaching seven, the matched subset and its reference. The reference is stored in sixths because a case can have one, two or three comparison calls. Divide the sum of `expected_sixths` by six.
@@ -230,6 +201,35 @@ of nearby competing marks, whether all four gaps reach 15 ms, the recent to
 earlier activity ratio, observed log activity, three log forecasts and gain.
 Negative gain marks a loss. This reconstructs the test given the published
 role labels, processed sensors and W02 release cutoffs.
+
+## Partner rhythm change
+
+[T-271](../theories/failed/partner-shape.md) tests whether the preceding
+voice's change in gap shape helps after accounting for the recipient's
+history, local activity and the current opening. Use [S01](#start-with-one-file)
+and Python 3.12 with NumPy 2.3.5. Keep the output folder outside the repo.
+
+```sh
+python3 -IB experiments/test_partner_shape.py
+python3 -IB experiments/partner_shape.py "$D/S01/sperm-whale-dialogues.csv" --out "$D/shape-results"
+python3 -IB experiments/partner_shape_audit.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+For the original analysis, expect eight tests and 98 turns on seven dates. The average date MAE
+increases from 0.097598 to 0.099592. See the [original plan](partner-shape-plan.md)
+and [additional checks](partner-shape-audit.md). Keep row-level predictions private.
+
+**Post-review [release check](../theories/failed/partner-shape.md#suspected-tag-release).** Add the pinned [S19A](../SOURCES.md#s19a-retagged-deployment) file as shown below.
+Exclude codas ending at or after the suspected release time, then repeat
+with a 30 s margin. Rebuild the sample and refit under each rule.
+On 94 turns the equal-date gain is −0.002942 under both cutoffs.
+
+```sh
+mkdir -p "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/retagged.csv"
+python3 -IB experiments/test_partner_shape_release.py
+python3 -IB experiments/partner_shape_release.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv" > "$D/release271.json"
+```
 
 ## Two-buoy pace test
 
