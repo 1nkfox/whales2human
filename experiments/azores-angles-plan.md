@@ -72,3 +72,38 @@ allows plotting error, not proof of receipt or precise timing.
   and an independent reading of clock and outcome counts. Preserve
   failed checks. Shared recordings, glyph overlap and animal identity
   limit interpretation. These figures cannot separate rapid replies.
+
+## Pixel lock before extraction
+
+Both embedded images are 1,403 pixels wide. Use the approximate
+frame and tick coordinates below, zero-based, in table order.
+Horizontal units on Figure 1 use the printed numbers.
+
+| Tag | Fig 1 x0 | y bounds | px/unit | Fig 2 y at zero | last x |
+| --- | ---: | --- | ---: | ---: | ---: |
+| 211b | 88 | 33–193 | 222 | 12 | 791 |
+| 222a | 797 | 33–198 | 483 | 99 | 474 |
+| 222b | 88 | 262–422 | 200 | 186 | 790 |
+| 226a | 797 | 262–426 | 168 | 273 | 1055 |
+| 228a | 88 | 490–650 | 150 | 360 | 1265 |
+
+Use x0 = 104 and 52.8 px/h in Fig 2. Depth increases 500 m
+per 31 pixels. Use color centers with red minus blue >100 and
+red minus green >45 for orange. Require three pixels per column
+and combine runs separated by ≤2 empty columns. Include orange
+at the edges. For incoming crosses require a dark pixel with
+every RGB component below 130 in a column, ≥6 px from frame
+lines, excluding the center tick at left. Combine runs separated
+by ≤2 empty columns. Take midpoint of occupied width in each
+case. Overprinted marks can merge. Audit visually after extraction.
+
+Use the median y of ink (any channel <190) in each profile column,
+y from zero minus two through zero plus 74, inside horizontal
+limits by six pixels. Exclude terminal diagonal on 226a after
+x=1005. No interpolation. Group consecutive deep columns. Require
+at least ten columns and an observed crossing at each end. Use
+13 columns after the last deep column for issue and 26, 22 or 31
+after for horizons. Require visible depth through the horizon.
+Count the most recent prior mark by midpoint in the closed window.
+Compare 999 independent within-tag rotations with zero allowed,
+seed 365. Show all the clock, exclusion and case counts.
