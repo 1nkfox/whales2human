@@ -362,6 +362,40 @@ Expect 72 pairs, four close forecasts at 26.455 ms MAE before and
 after shifting, 26/30 wider forecasts scored. Zero pairs on the other
 dates or with reversed channels.
 
+## Overlap without roles
+
+[T-129](../theories/current/role-free.md) · [Plan and checks](role-free-plan.md).
+In external D use the [S01](../SOURCES.md#s01-dominica-dialogues) dialogues
+and [S05](../SOURCES.md#s05-birth-encounter) Haifa CSV from
+[Other recordings](#other-recordings) following [inputs.sha256](inputs.sha256).
+Add only the 33 [S62R](../SOURCES.md#s62r-remote-codas) Remote XLS files
+from [paired-opening.sha256](paired-opening.sha256). Python 3.14.8.
+
+```sh
+python3 -m venv "$D/roles-env"
+P="$D/roles-env/bin/python"
+"$P" -m pip install numpy==2.5.5 xlrd==2.0.2
+"$P" -I experiments/role_free.py "$D" --details
+```
+
+Expect 663/374.72542 after the directional screen, 665/653.72198
+without labels or screening. The first free track crosses 1.77 in
+999/999 draws, keeping original roles where possible in 1/999.
+Each pair line gives file, earlier and later rows (including CSV
+headers, XLS without header), labels (zero for anonymous), elapsed
+seconds and whether retained for the directional comparison. File
+lines give group, day or name, file, mark count, span in seconds
+and counts of possible copies and close starts. For anonymous data
+the directional comparison is unused.
+
+A separate directed-pair enumeration using exact fractions for
+the expectations matched all 3,047 pairs across the tables. For a
+hand check, two equal one-second marks in a five-second segment have
+two chances of 1/5 each. A single observed overlap gives a ratio of
+2.5 if assigned different tracks. A separate simulation using sorted
+endpoints, occupied-track sets and the same random uniforms matched
+the four distributions and threshold counts.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).
@@ -521,6 +555,42 @@ in seconds since midnight July 18 UTC, cue, outcome and the six
 probabilities in the order of the forecast table. Donors are
 alphabetical excluding the recipient. All source hashes checked
 by the script for the input CSV.
+
+## Coda and first-click clocks
+
+[T-126](../theories/current/coda-sonar.md) · [Plan and checks](coda-sonar-plan.md).
+In external D put the 12 [Haifa](../SOURCES.md#s62r-remote-codas) WAV and
+XLS pairs under Remote, as in [coda-sonar.sha256](coda-sonar.sha256).
+Use the original files without spreadsheet conversion. Add the
+[IPI workbook](../SOURCES.md#s120-dominica-pulse-intervals) at the root of D.
+Tested under Python 3.14.8 and libsndfile 1.2.2.
+
+```sh
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/Predicting-Mesoscale-Movements-of-Sperm-Whale-Units-in-the-Caribbean-Through-Social-Dynamics/547f93d41a4d0c8fc4fa2dc1bd36a9dd1d3aef0c/IPI_dataset.xlsx -o "$D/IPI_dataset.xlsx"
+python3 -m venv "$D/sonar-env"
+P="$D/sonar-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0 openpyxl==3.1.5 xlrd==2.0.2
+"$P" -I experiments/coda_sonar.py "$D" --split dev --details --diagnostic
+"$P" -I experiments/coda_sonar.py "$D" --split reserve --details --diagnostic
+```
+
+Expect 0 and 165 raw forecasts, none with verified clocks. Only
+CETI23-225 passes the separate crop check (20 s, 86/92 odd wins,
+56 shared peaks). Each case gives March day, name, IPI sheet, three
+IPI rows, recent and older coda rows (zero absent), next gap in ms,
+outcome, probabilities, no shared marks, stable phase IPI and clock
+flags. Match lines give file, sheet, IPI row, coda row and click,
+absolute difference in ms, equality and both sample indices. Reuse
+lines for the 20 s diagnostic give IPI row, coda row and click,
+excerpt time, signed difference in ms, both filtered and both raw
+sample indices. Rows include any header, samples start at zero.
+
+A separate calculation read PCM with the standard wave module,
+bounded coverage by exhaustive windows, evaluated the 165 triples
+with exact fractions and checked all 164 rotations. A direct-form
+filter with explicit sample windows matched the odd and even counts
+on 225 at 0 and 20 s and all 56 pairs of raw and filtered peaks.
+No manual selection or audio export.
 
 ## Azores turns
 
