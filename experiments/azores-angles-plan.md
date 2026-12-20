@@ -159,3 +159,23 @@ marks. The reading shares the same plots and is unblinded.
   405 410 444 456 462 471 480 487 510 517 524 538 542 557 562 567 571 641 649
 - 226a · 905 912 941 1026 1206 1267 1310 1322 1332 1337 1379 1394
 - 228a · 160 165 186 191 210 218 301 306 310 541 545 551 564 584
+
+## After the strip check
+
+28 cues, 2/28 vs 5/33. Error increased on all four dates.
+Shallowest ink gives 64 cases and a loss. Deepest ink gives only
+nine cases and a small gain. Simply increasing every forecast
+works better on those nine. Preserve both. The last two columns
+of the 211b outcome at x=772 return depths near 484 m while the
+plot is shallow. Check the axis tick at 12+ hours, clipping and
+frame artifacts using only nonblack colored or gray profile ink,
+RGB maximum ≥50 with minimum <190. Change all cases together.
+
+Check whether the direction is wrong at *any* positive weight.
+Hold forecasts, prior pixels, outcomes and cases fixed. Use the
+equal-date means of cue × (outcome − Shared) and cue to evaluate
+the quadratic gain curve without clipping until the first forecast
+would exceed one. Include the analytic comparison on the frame
+check. Evaluate the reverse direction only as a post hoc comparison
+against applying the same decrement unconditionally. Use −.10 to
+avoid flooring and include a simple never-delay comparator.
