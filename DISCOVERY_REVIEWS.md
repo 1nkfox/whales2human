@@ -92,4 +92,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#246](https://github.com/DenisSergeevitch/whales2human/pull/246). No discovery changed. [Paired buzz endings](theories/current/buzz-ends.md) lacked ten matched positive decisions on any date. A 300 ms clock shift reversed the July 5 difference.*
 
-*2026-12-20 · Review entry proposed, PR pending. No discovery changed. The [opening contour forecast](theories/failed/opening-contour.md) did not clear the frozen comparison and robustness gates.*
+*2026-12-20 · Review entry for [#364](https://github.com/DenisSergeevitch/whales2human/pull/364). No discovery changed. The [opening contour forecast](theories/failed/opening-contour.md) did not clear the frozen comparison and robustness gates.*

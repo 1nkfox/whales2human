@@ -11,11 +11,12 @@ alternate tag views and when including marked overlapping returns.
 [Replay](../../experiments/README.md#opening-contour) ·
 [Data S01](../../SOURCES.md#s01-dominica-dialogues) and
 [S19A](../../SOURCES.md#s19a-retagged-deployment) ·
-[Shared rhythm](../current/shared-rhythm.md)
+[Shared rhythm](../current/shared-rhythm.md) · [PR #364](https://github.com/DenisSergeevitch/whales2human/pull/364) · @gusnalame
 
 Closest work: [#5](https://github.com/DenisSergeevitch/whales2human/pull/5)
 forecasts the first gap; [#281](https://github.com/DenisSergeevitch/whales2human/pull/281)
-forecasts continuation; [#315](https://github.com/DenisSergeevitch/whales2human/pull/315)
+forecasts continuation; [#88](https://github.com/DenisSergeevitch/whales2human/pull/88)
+forecasts B's second gap after B has already clicked twice; [#315](https://github.com/DenisSergeevitch/whales2human/pull/315)
 audits a multi-turn acceleration chain. This test isolates the signed
 within-opening contour before B begins, in reused recordings.
 
