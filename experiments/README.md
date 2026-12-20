@@ -93,6 +93,18 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Recipient latency (T-80)
+
+The exploratory recipient next-start test is documented in [the frozen plan](recipient-latency-plan.md) and [result](../theories/failed/recipient-latency.md). With the pinned S01 CSV outside the checkout:
+
+```sh
+D="$HOME/whales2human-inputs"
+python3 -I experiments/recipient_latency.py "$D/S01/sperm-whale-dialogues.csv" --rows
+python3 -I experiments/recipient_latency.py --self-check
+```
+
+Expected key results are 127 unique recipient starts, 24 fast and 103 slow cues, 63 starts within two seconds, an equal-date held-out gain of 0.046205 log², and a pooled fast coefficient of -0.669878. The result is inconclusive; see the result page for exclusions, uncertainty and counterexamples.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).

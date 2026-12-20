@@ -8,5 +8,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [F02 · A change of call initiates a dive](descent-command.md) | In two compelling examples the listener had already tilted downward. | Look for earlier cues and measure posture as well as depth. |
 | [F03 · Exactly one click remains](one-click-left.md) | In the Pacific many sequences ended on the long gap itself. | The weaker forecast of zero to two more clicks transferred better. |
 | [F04 · Coda type and dive state replicate](dive-state.md) | The six later dates missed the prespecified significance threshold. | Keep the failed test visible and seek independent encounters. |
+| [T-80 · Fast opening as a recipient next-start forecast](recipient-latency.md) | The average held-out gain was not robust: 44/128 date sign arrangements and rotation p = 0.4388; 80/127 factor-of-two misses. | Preserve the exploratory sample and seek independent synchronized encounters. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
