@@ -8,7 +8,7 @@ also ran against the fitted pattern.
 
 ## What the clock knows
 
-Start with a marked series by the tag wearer B. Suppose we know B will
+Start with a series assigned to the tag wearer B. Suppose we know B will
 start another series in (0.5, 6] seconds. Which quarter-second will it
 fall in? At each tick while waiting, update the chance of a return in
 the next quarter-second. The last bin gets the remaining probability.
@@ -30,7 +30,60 @@ and [#10](https://github.com/DenisSergeevitch/whales2human/pull/10).
 There is no selection on an A start. The target differs from the
 [shared pattern change](shared-rhythm.md).
 
-## Results
+## Two-tag correction
+
+Use these estimates in place of the original run below. The
+[maintainer](https://github.com/DenisSergeevitch/whales2human/pull/19#pullrequestreview-6430903407)
+identified 30 disputed trials. I previously selected one view before
+checking other tags. Following [#21](https://github.com/DenisSergeevitch/whales2human/pull/21)
+and [#66](https://github.com/DenisSergeevitch/whales2human/pull/66),
+compare all role-1 series on different [S01](../../SOURCES.md#s01-dominica-dialogues)
+tags on the same day, with the same length ≥4 clicks and every gap
+within 2 ms. Flag both rows before choosing the recorder. This gives
+47 candidate links touching 90 rows. Multiple matches and chance
+coincidences are possible. An unflagged role still need not be the wearer.
+
+Keep each timeline intact. Abstain on 27 of 41 April 29 trials and
+three of 20 March 31 trials for contested anchors or returns. Checking
+every B start in the eight-second count history adds zero further
+exclusions. For example, sw090b 2379/2382/2384 match sw090a
+2093/2096/2098. Both 2379 → 2382 and 2382 → 2384 are out. No
+replacement interval spans them. Refit all folds and both pooled models
+without those windows. The 133 transfer rows, feature construction and
+thresholds are fixed. These outcomes have already been seen.
+
+| Date | Returns | Steps | Counts and B history, bits | Add A timing, bits | Saved | Brier per step, before → after |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2014-04-16 | 19 | 308 | 3.33429 | 3.31436 | +.01993 | .04360 → .04357 |
+| 2014-04-24 | 17 | 273 | 3.44866 | 3.51626 | −.06760 | .04722 → .04784 |
+| 2014-04-29 | 14 | 191 | 3.30447 | 3.35069 | −.04622 | .05494 → .05554 |
+| 2015-03-02 | 262 | 3,742 | 3.62243 | 3.62657 | −.00415 | .05134 → .05132 |
+| 2015-03-19 | 38 | 555 | 3.80312 | 3.78574 | +.01738 | .05122 → .05116 |
+| 2015-03-26 | 126 | 1,922 | 3.57632 | 3.55774 | +.01858 | .04874 → .04858 |
+| 2015-03-31 | 17 | 281 | 3.36328 | 3.30085 | +.06243 | .04268 → .04171 |
+| **Development** | **493** | **7,272** | **3.49322** | **3.49317** | **+.00005** | |
+| 2016-04-12 | 16 | 275 | 3.40774 | 3.34150 | +.06623 | .04228 → .04130 |
+| 2018-05-20 | 75 | 1,074 | 4.03056 | 3.98892 | +.04164 | .05869 → .05841 |
+| 2018-05-23 | 42 | 659 | 3.89025 | 3.91639 | −.02614 | .04902 → .04952 |
+| **Transfer** | **133** | **2,008** | **3.77618** | **3.74894** | **+.02724** | |
+
+The development gain nearly vanishes. It ranges from −.01035 to
++.01133 bits when deleting a test date. Transfer gains range from
++.00775 to +.05394, with 11, 36 and 24 individual wins by date.
+The May 20 workbook example at 3.2833 s now costs 4.569 → 3.846
+bits. The miss at 3.3211 s costs 6.709 → 7.417. Shift mean −.01948,
+tail .012. The 100 ms guard leaves −.00186 on 471 development and
++.02688 on 131 transfer returns. The 250 ms exclusion leaves +.03246
+on 120 transfer returns. The phase control gives −.00234 and +.02280,
+the latter falling to −.00052 without April 2016. The 2 ms delay gives
++.000055 and +.027247. The shortest age coefficient remains positive
+(+.638). The original verdict stands.
+
+Independent integer matching and a Newton refit recovered all 626 trials
+and 9,280 steps, with maximum individual cost difference below .000020
+bits. The original replay matches the previous revision byte for byte.
+
+## Original results before the two-tag check
 
 Leave out each entire [S01](../../SOURCES.md#s01-dominica-dialogues)
 date in development. Fit once on all seven to score the remaining
@@ -72,7 +125,7 @@ when the misses are costly.
   required ≥.02 bits in **both** sets and improvement on **every**
   transfer date, among other checks. Both conditions missed.
 
-## Could a repeated rhythm explain the gain?
+## Original phase controls
 
 After seeing the scores we projected the A entries in B's previous
 interval forward with B's last period. Adding this clock to **both**
@@ -88,7 +141,7 @@ next-bin returns vs counts-only and updated expectations were 2/8
 (.93 and 1.15), 8/46 (7.05 and 9.46) and **0/13** (1.36 and 1.91).
 There is little evidence here for a general delay after an entry.
 
-## Selection and limits
+## Original selection and limits
 
 Of 27 launch sheets, omit eight without complete binary roles and two
 flagged in the plan, 359 rows in all. Never bridge recording boundaries.

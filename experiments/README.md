@@ -144,7 +144,11 @@ python3 -m venv "$D/clock-env"
 "$D/clock-env/bin/python" -I experiments/return_clock.py "$D" --details
 ```
 
-Expect 523 development returns (+.0058412 bits), 133 transfer returns
+After the [two-tag correction](../theories/current/return-clock.md#two-tag-correction),
+expect 493 development returns (+.0000501 bits) and 133 transfer returns
+(+.0272439, shift tail .012). Details show conflicting links and abstained
+windows before the retained trials. Add `--original` for the first estimates.
+The original run has 523 development returns (+.0058412 bits), 133 transfer returns
 (+.0288154 bits), shift tail .010. Last digits can vary with math libraries.
 Each `trial` line gives date, recording, 1-based anchor and return rows
 (including the header), seconds, flag for A within 100 ms before return,
