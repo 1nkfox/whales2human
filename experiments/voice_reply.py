@@ -145,6 +145,10 @@ def case(c, stream):
         return dict(res, reason="cue overlaps wearer coda")
     if any(x.focal == 1 and c.start <= x.start <= t0 for x in stream):
         return dict(res, reason="wearer already calling")
+    # Post hoc (review of #386): a wearer coda that began before the cue and has not
+    # finished by t0 is also "already calling" (start and unfinished status are known at t0).
+    if any(x.focal == 1 and x.start < c.start and x.end > t0 for x in stream):
+        return dict(res, reason="wearer already calling")
     ans = [x for x in done if x.focal == 0 and x.end <= w.start and w.start - x.end <= ANSWER]
     if not ans:
         return dict(res, reason="no answered voice")
@@ -443,6 +447,10 @@ def self_test():
     # 5. Wearer already calling during the cue -> abstain.
     Wd = _mk(6, 1, C.start + 0.1, ipi=3.0)
     assert case(C, [A, W, C, Wd, Z])["reason"] == "wearer already calling"
+    # 5b. Wearer coda begun before the cue and still running at t0 -> abstain (review P1).
+    Cs = _mk(3, 0, 3.0, n=5, gap=0.2, ipi=3.52)          # cue [3.0, 3.8]
+    Wp = Coda(7, "t", "r", 1, 2.9, [0.5] * 4, 3.0)        # wearer [2.9, 4.9]
+    assert case(Cs, [A, W, Wp, Cs, R, Z])["reason"] == "wearer already calling"
     # 6. Unknown coverage is not coded as a non-reply.
     assert case(C, [A, W, C])["y"] is None
     assert case(C, [A, W, C, Z])["y"] == 0

@@ -2508,6 +2508,7 @@ python3 -m venv "$D/voice-env"
 "$D/voice-env/bin/python" -I experiments/voice_reply.py --self-test
 "$D/voice-env/bin/python" -I experiments/voice_reply.py "$D" --details
 "$D/voice-env/bin/python" -I experiments/voice_reply.py "$D" --strict
+python3 -I experiments/voice_reply_check.py --self-test
 python3 -I experiments/voice_reply_check.py "$D"
 ```
 
@@ -2515,7 +2516,9 @@ The main run prints:
 
 - tag dates from the S01 `Date` column, for example `sw115b 2016-04-24`;
 - 457 cross-view duplicate rows, 281 of them wearer rows;
-- the development exclusions, ending in `reconciled: 1687 + 189 = 1876`;
+- the development exclusions, including `excluded incomplete coda: 22` and ending in `reconciled: 1702 + 174 = 1876`;
 - the per-date table on the result page.
 
-It then prints the leave-one-date-out lines and `date-mean gain -0.006757678; positive on 4/6; coef > 0 in 0/6 folds`. Next come `MH risk difference same - different -0.157146278` and the shuffle line (p = 0.9370). It also prints the dominant-date refit (`-0.020562121`), the two coverage bounds (`-0.006815418` and `-0.005239210`) and `VERDICT (development): fails`. The secondary block covers the spent dates. `--details` then lists every retained case with its IPIs. `--strict` repeats the analysis with exact float band edges. It gives 182 known cases, a gain of `-0.005632641`, an MH difference of `-0.135548064` and `VERDICT (development): evidence gap`, because 2015-03-19 drops to four same-voice cases. The checker prints the same counts, gains, coefficients and bounds to nine decimals. Both scripts accept `--cases PATH`, and their outputs for all 2,510 candidates are identical.
+It then prints the leave-one-date-out lines and `date-mean gain -0.004012745; positive on 4/6; coef > 0 in 0/6 folds`. Next come `MH risk difference same - different -0.155313055` and the shuffle line (p = 0.7970). It also prints the dominant-date refit (`-0.018097655`), the two uniform-imputation sensitivities (`-0.004814085` and `-0.002718713`) and `VERDICT (development): fails`. The secondary block covers the spent dates. `--details` then lists every retained case with its IPIs. `--strict` repeats the analysis with exact float band edges. It gives 167 known cases, a gain of `-0.003080156`, an MH difference of `-0.131026766` and `VERDICT (development): evidence gap`, because 2015-03-19 drops to four same-voice cases. The checker prints the same counts, gains, coefficients and sensitivities to nine decimals. Both scripts accept `--cases PATH`, and their outputs for all 2,510 candidates are identical.
+
+Earlier version (before the two post hoc review corrections for incomplete gap vectors and for a wearer coda still running at the cue): `reconciled: 1687 + 189 = 1876`, gain `-0.006757678`, MH `-0.157146278`, p = 0.9370, dominant-date `-0.020562121`, imputations `-0.006815418` and `-0.005239210`; `--strict` 182 known cases, gain `-0.005632641`, MH `-0.135548064`.

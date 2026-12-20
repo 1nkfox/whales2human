@@ -7,11 +7,14 @@ A tag wearer has just answered another whale's coda. A new coda by a non-wearer
 then arrives. We predicted that the wearer would more often start its own coda
 within 3 s when the new coda had the **same voice** as the one it had answered.
 The voice was measured from within-click pulse spacing (IPI). On the seven
-development dates the wearer started within 3 s after **32 of 91** same-voice
-codas and **47 of 93** different-voice codas. The date-stratified risk
-difference was **−0.157** (date bootstrap 95% −0.212 to +0.077). Adding the
+development dates the wearer started within 3 s after **32 of 87** same-voice
+codas and **43 of 82** different-voice codas. The date-stratified risk
+difference was **−0.155** (date bootstrap 95% −0.212 to +0.070). Adding the
 voice cue to a timing baseline changed the date-mean Brier score by
-**−0.0068** (worse). Its coefficient was negative in all six folds.
+**−0.0040** (worse). Its coefficient was negative in all six folds. These
+numbers follow two post hoc case-construction corrections from review
+(see [Revisions](#revisions-after-review)); the earlier version had
+32/91 vs 47/93, −0.157 and −0.0068.
 
 [Frozen plan](../../experiments/voice-reply-plan.md) · [Scorer](../../experiments/voice_reply.py) · [Independent check](../../experiments/voice_reply_check.py) · [Replay](../../experiments/README.md#voice-and-reply)
 
@@ -28,7 +31,10 @@ voice cue to a timing baseline changed the date-mean Brier score by
 - **Prediction time:** the end of that coda (`TsTo` plus its click gaps).
   Every feature and eligibility check uses only codas that had finished by
   then. The one exception is the "wearer already calling" check, which uses
-  codas that had already started.
+  codas that had already started, including (post hoc) a wearer coda that
+  began before the cue and had not finished by the prediction time. A row
+  that declares more clicks than it stores gaps for has no known end; it
+  cannot be a cue and blocks any case whose history it may touch (post hoc).
 - **Outcome:** an annotated wearer coda starting within 3 s. A case counts as
   "no annotated wearer start" only if annotation of that recording continued
   past the 3 s horizon. Otherwise its outcome is **unknown**. An unannotated
@@ -45,31 +51,31 @@ voice cue to a timing baseline changed the date-mean Brier score by
 
 | Date (S01 `Date`) | Tags | REC | Same voice: started / cases | Different voice: started / cases | Unknown (same, diff) | Brier gain | Same-voice coef. |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2014-04-16 | 2 | 4 | 1/4 | 0/5 | 1, 0 | −0.0334 | −0.371 |
-| 2014-04-24 | 1 | 1 | 4/6 | 0/0 | 1, 0 | −0.0387 | −0.361 |
+| 2014-04-16 | 2 | 4 | 1/4 | 0/4 | 1, 0 | −0.0267 | −0.356 |
+| 2014-04-24 | 1 | 1 | 4/6 | 0/0 | 1, 0 | −0.0332 | −0.355 |
 | 2014-04-29 | 0 | 0 | 0/0 | 0/0 | 0, 0 | not scored | — |
-| 2015-03-02 | 1 | 9 | 20/57 | 36/67 | 1, 0 | +0.0058 | −0.097 |
-| 2015-03-19 | 2 | 4 | 2/5 | 7/10 | 0, 1 | +0.0117 | −0.299 |
-| 2015-03-26 | 1 | 9 | 4/13 | 4/8 | 1, 0 | +0.0071 | −0.331 |
-| 2015-03-31 | 2 | 2 | 1/6 | 0/3 | 0, 0 | +0.0071 | −0.326 |
-| **All** | 9 | 29 | **32/91** | **47/93** | 4, 1 | **−0.0068** | 0/6 positive |
+| 2015-03-02 | 1 | 8 | 20/53 | 32/57 | 1, 0 | +0.0072 | −0.138 |
+| 2015-03-19 | 2 | 4 | 2/5 | 7/10 | 0, 1 | +0.0109 | −0.296 |
+| 2015-03-26 | 1 | 9 | 4/13 | 4/8 | 1, 0 | +0.0076 | −0.324 |
+| 2015-03-31 | 2 | 2 | 1/6 | 0/3 | 0, 0 | +0.0101 | −0.328 |
+| **All** | 9 | 28 | **32/87** | **43/82** | 4, 1 | **−0.0040** | 0/6 positive |
 
 The gain was positive on four dates. The model gained there only by learning
 the **opposite** sign, that the same voice means fewer starts. The
 plan counts that as a failure, not support. Three dates met the minimum of five
 cases of each kind: 2015-03-02, 2015-03-19 and 2015-03-26. All three show
-fewer starts after the same voice: 35% vs 54%, 40% vs 70% and 31% vs 50%.
+fewer starts after the same voice: 38% vs 56%, 40% vs 70% and 31% vs 50%.
 
 | Check | Result |
 | --- | --- |
-| Within-REC shuffle of voice labels (1000) | null mean −0.0024, 95th percentile +0.0018, p = 0.937 |
-| Dominant date 2015-03-02 removed from training and testing, refit | date-mean gain −0.0206, coefficient positive in 1/5 folds |
-| Unknown outcomes all coded as starts (sensitivity) | gain −0.0068, MH difference −0.135 |
-| Unknown outcomes all coded as no start (sensitivity) | gain −0.0052, MH difference −0.160 |
+| Within-REC shuffle of voice labels (1000) | null mean −0.0020, 95th percentile +0.0035, p = 0.797 |
+| Dominant date 2015-03-02 removed from training and testing, refit | date-mean gain −0.0181, coefficient positive in 1/5 folds |
+| Unknown outcomes all coded as starts (sensitivity) | gain −0.0048, MH difference −0.134 |
+| Unknown outcomes all coded as no start (sensitivity) | gain −0.0027, MH difference −0.159 |
 | All 32 completions of the five unknown outcomes, by cell (@vezmenov's enumeration from the published counts) | MH difference −0.1670 to −0.1282; descriptive only, does not bound refitted Brier gains |
-| Spent later dates, model trained on development (secondary) | 26 cases on 5 dates; only 2015-04-01 has both voices (1/1 vs 1/1) |
+| Spent later dates, model trained on development (secondary) | 24 cases on 5 dates; only 2015-04-01 has both voices (1/1 vs 1/1) |
 | Synthetic same-voice-lowers-replies data | classified `fails`, never `supported` (self-test) |
-| Exact float band edges (`--strict`, tolerance 0) | 10 labels change; 182 known cases, gain −0.0056, MH difference −0.136, shuffle p = 0.90; only 2 dates keep ≥ 5 of each kind → **evidence gap** |
+| Exact float band edges (`--strict`, tolerance 0) | 10 labels change; 167 known cases, gain −0.0031, MH difference −0.131, shuffle p = 0.644; only 2 dates keep ≥ 5 of each kind → **evidence gap** |
 
 **The verdict depends on the band edges.** IPIs lie on a grid of about
 0.0083 ms. Some differences are therefore exactly 0.05 or 0.10 ms. The
@@ -101,8 +107,8 @@ The plan did not predict the reversal, so it should not be treated as a
 finding. It is consistent with turn-taking: a whale that has just been
 answered might keep its turn. A descriptive check gives no support for
 this. The first later coda was another non-wearer start within 3 s after
-26/91 same-voice cues and 34/93 different-voice cues. The difference is
-also concentrated on one date, which supplies 124 of the 184 cases.
+26/87 same-voice cues and 31/82 different-voice cues. The difference is
+also concentrated on one date, which supplies 110 of the 169 cases.
 Its confidence interval includes zero when dates are resampled.
 
 ## Exclusions (reconciled)
@@ -112,27 +118,30 @@ Development, 1,876 candidate non-wearer codas:
 | Excluded or retained | Codas |
 | --- | ---: |
 | No recent wearer coda (none within 30 s) | 863 |
-| Cue overlaps the wearer's last coda | 267 |
-| Wearer already calling | 220 |
-| No answered voice | 67 |
+| Cue overlaps the wearer's last coda | 262 |
+| Wearer already calling (cue start to t0, or a wearer coda still running at t0) | 248 |
+| No answered voice | 63 |
 | No IPI | 1 |
-| Voice within 0.10 ms of the wearer | 190 |
+| Voice within 0.10 ms of the wearer | 169 |
 | Ambiguous voice | 41 |
-| Cross-view duplicate in history | 37 |
+| Cross-view duplicate in history | 32 |
 | Cross-view duplicate in target | 1 |
-| **Retained** (184 known + 5 unknown) | **189** |
-| **Total** (1,687 excluded + 189 retained) | **1,876** |
+| Incomplete coda in the cue or its history (row 396, sw061b) | 22 |
+| **Retained** (169 known + 5 unknown) | **174** |
+| **Total** (1,702 excluded + 174 retained) | **1,876** |
 
 The later dates had 634 candidates. Of these, 157 came from sw133b, which has
-no focal label, 448 were excluded for other reasons and 29 were retained (26
+no focal label, 450 were excluded for other reasons and 27 were retained (24
 known and 3 unknown).
 
 **Cross-view duplicates.** On each date we compared every wearer coda with
 every coda on the other tags. An equal click count with every gap within
 2 ms flagged both rows: 457 rows in total, 281 of them wearer rows. Blocking
 every case whose history or 3 s target touched a flagged row removed
-**38 development cases** (37 history, 1 target) and **21 later cases**
-(20 and 1).
+**33 development cases** (32 history, 1 target) and **21 later cases**
+(20 and 1). (Earlier version: 38 development cases; five of them are now
+excluded first as "wearer already calling".) The incomplete row 396 is not
+used for duplicate matching.
 
 ## Independent check
 
@@ -147,6 +156,44 @@ so the remaining difference is below 1e-9. The checker does not repeat the
 shuffle or bootstrap. This is a calculation check on the same data. It is not
 a replication.
 
+## Revisions after review
+
+Both corrections below are **post hoc**: they were made after the outcomes
+were scored, in response to review of #386. They are not in the frozen plan,
+which is unchanged. Both fix eligibility leaks that the plan's own wording
+(an incomplete history must not be used; an already-calling wearer abstains)
+was meant to prevent.
+
+1. **Incomplete gap vector** (Codex review). S19A row 396 (sw061b, a wearer
+   coda) declares 54 clicks but the table stores only 40 gap columns, as
+   the [T-58 plan](../../experiments/spectral-entry-plan.md) already
+   recorded. The first version read the missing gaps as zero, so this coda
+   "ended" early and served as the last wearer coda of retained case row 397.
+   Now such a row has no known end: it cannot be a cue, is not used to match
+   duplicates, and any case where it started by t0 and its stored part ends
+   within 40 s of t0 (the 30 s activity window plus the 10 s answered-voice
+   search) abstains. 22 development candidates change label; one retained
+   case (row 397, different voice, started) is removed.
+2. **Wearer coda already running at the cue** (Codex review). The plan's
+   step 3 only checked wearer codas that *start* between the cue start and t0.
+   A wearer coda that started just before the cue and was still running at t0
+   slipped through: it was neither finished nor "starting during the cue". It
+   now counts as "wearer already calling". 14 more development cases are
+   removed (four same voice, ten different).
+
+| Development, known outcomes | Earlier version (published) | After correction 1 | After corrections 1 + 2 (current) |
+| --- | ---: | ---: | ---: |
+| Cases | 184 | 183 | 169 |
+| Same voice: started / cases | 32/91 | 32/91 | 32/87 |
+| Different voice: started / cases | 47/93 | 47/92 | 43/82 |
+| Date-mean Brier gain | −0.006758 | −0.006705 | −0.004013 |
+| Coefficient > 0 | 0/6 | 0/6 | 0/6 |
+| MH difference (date bootstrap 95%) | −0.157 (−0.212 to +0.077) | −0.152 (−0.209 to +0.077) | −0.155 (−0.212 to +0.070) |
+| Shuffle p | 0.937 | 0.934 | 0.797 |
+| Dominant date removed, gain | −0.0206 | −0.0206 | −0.0181 |
+| `--strict` known cases, gain, verdict | 182, −0.0056, evidence gap | — | 167, −0.0031, evidence gap |
+| Verdict with 1e-9 tolerance | fails | fails | fails |
+
 ## Limits
 
 - All recordings were analysed before, so this is exploratory. It is not a
@@ -157,7 +204,7 @@ a replication.
   by themselves create a consistent reversal.
 - A tag records what reached it. It does not show that the wearer heard or
   attended to the cue.
-- One date dominates. The other six supply 60 known cases.
+- One date dominates. The other six supply 59 known cases.
 
 ## Next test
 

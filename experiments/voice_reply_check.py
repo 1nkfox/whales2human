@@ -197,6 +197,11 @@ def build_cases(codas):
         if any(c.start <= x.start <= t0 for x in wear):
             res["reason"] = "wearer already calling"
             continue
+        # post hoc (review of #386): a wearer coda begun before the cue and not
+        # finished by t0 is also already calling
+        if any(x.start < c.start and x.end > t0 for x in wear):
+            res["reason"] = "wearer already calling"
+            continue
         ac = [x for x in non if x.end <= W.start and W.start - x.end <= 10 + TOL]
         if not ac:
             res["reason"] = "no answered voice"
@@ -389,6 +394,10 @@ def self_test():
     # incomplete coda well before the history window does not block
     far = mk(0, 1, C.end - 45.0, n=12, stored=4)
     assert one([far, A, W, C, R, Z], C)["reason"] is None
+    # wearer coda [2.9, 4.9] already running when the cue [3.0, 3.8] starts
+    Cs = mk(3, 0, 3.0, ipi=3.52)
+    Wp = mk(7, 1, 2.9, gap=0.5)
+    assert one([A, W, Wp, Cs, R, Z], Cs)["reason"] == "wearer already calling"
     print("checker self-test passed")
 
 
