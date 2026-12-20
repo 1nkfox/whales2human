@@ -67,6 +67,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #174](https://github.com/DenisSergeevitch/whales2human/pull/174) | [T-174](theories/failed/gulf-ascent.md) | [S160W](#s160w-norway-2019-paired-tags), [S174G](#s174g-gulf-trio) · Transfer Norwegian ascent forecasts to a 2002 SWSS trio using colored curves and candidate creak symbols. |
 | 2026-12-20 | @vezmenov · [PR #185](https://github.com/DenisSergeevitch/whales2human/pull/185) | [T02](theories/current/bahamas-echo.md) | [S185B](#s185b-bahamas-tracks) · Compare H1 inverted peaks to five surface delays, count reuse and test injected reflections in memory. |
 | 2026-12-20 | @vezmenov · [PR #188](https://github.com/DenisSergeevitch/whales2human/pull/188) | [T02](theories/current/guadeloupe.md) | [S188G](#s188g-guadeloupe-echoes) · Measure competing delayed matches and shared histories in 25 WAV files. Inject two synthetic trains separately. |
+| 2026-12-20 | @crimeacs · [PR #296](https://github.com/DenisSergeevitch/whales2human/pull/296) | [T-296](theories/current/phasehunter-coda-benchmark.md) | Reuse [S04](#s04-may-recordings) (`sw140b` train, `sw140a`/`sw143a` held-out test), [S07](#s07-wham-clips) (SHA-256 deduplicated), and [S09](#s09-whalesonic) (Dec 29 `20 s` tetrahedral timing). Add [S296M](#s296m-mbari-mars-256khz) (`256 kHz` `yn_audit=0` noise & discovery stream) and [S296O](#s296o-ooi-rca-broadband-and-obs) (`64 kHz` hydrophones + `200 Hz` OBS co-located physics check and `1.2235 s` ping negatives). Weights published externally at [crimeacs/PhaseHunter-Coda](https://huggingface.co/crimeacs/PhaseHunter-Coda) (Apache-2.0); no raw audio or weights committed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -537,6 +538,14 @@ One 40 m recorder, 256 kHz, 9 March 2025 UTC. Use every tenth WAV from
 [T02](theories/current/guadeloupe.md) filters the sound, tests delayed
 copies and adds known synthetic pulses in memory for a separate control.
 No acoustic labels assumed. Publish only methods and measurements.
+
+## S296M MBARI MARS 256 kHz
+
+**Monterey Bay Aquarium Research Institute (MBARI)**, [Pacific Ocean Sound Recordings (MARS cabled observatory)](https://docs.mbari.org/pacific-sound/) on AWS Open Data (`s3://pacific-sound-256khz-YYYY`, `us-west-2`, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Seasonal presence and `yn_audit=0` absent-day controls from **William K. Oestreich et al.** (2024), [10.1186/s40462-024-00500-x](https://doi.org/10.1186/s40462-024-00500-x) (`woestreich/cachalot_seasonal`). Used remotely for real ocean-noise negatives (`2022-01-09`, `09-29` train; `12-26` val; `05-24`, `07-20` test) and 10-file coda discovery scans (dynamic RIFF `data_off=344` in `2022–2023`, `314` in `2025–2026`). Link only; no audio redistributed.
+
+## S296O OOI RCA broadband and OBS
+
+**Ocean Observatories Initiative (OOI) / NSF / WHOI / UW**, Regional Cabled Array `64 kHz` broadband hydrophones (`RS03AXBS-LJ03A-09-HYDBBA302` / `OO.AXVM1..YDH`, `RS01SLBS-LJ01A-09-HYDBBA102` / `OO.HYVM1..YDH`, [rawdata.oceanobservatories.org](https://rawdata.oceanobservatories.org/files/)) and co-located `200 Hz` OBS stations (`OO.AXBA1`, `OO.HYSB1` via IRIS/EarthScope FDSN `dataselect`). NSF/OOI open public scientific data. Used remotely on `2026-10-01` `00:00Z` / `00:05Z` for the empirical OBS-vs-hydrophone coupling check and `1.2235 s` instrument-ping negative controls. Link only; no waveforms redistributed.
 
 ## Adding credit
 
