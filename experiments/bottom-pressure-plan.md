@@ -135,3 +135,15 @@ single arrivals inspected, no paired forecast or transfer screening.
   challenge keep the same cases but require all three increases.
   In the missed-click check exclude returns at 1.8–2.2 periods.
   Keep date-level means undefined when no returns are verified.
+
+## Before the first score
+
+For one reference maximum, keep all geometrically permitted triples
+until a repeat resolves the ambiguity. Assign one unique longest
+matched history, retire tied competitors and forbid reuse of its
+matched peaks. Unresolved tracks expire after two seconds. A tie
+or loss of the path ends eligibility for follow-up and counts as
+missing. Require at least four A pulses to evaluate a rise and five
+to look one pulse earlier. Use the same A and B regularity criteria.
+Compare the first verified return on B at the reference after the
+250 ms decision, checking cue-before-return order at all three.
