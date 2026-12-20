@@ -23,6 +23,8 @@ The [new Dominica transfer](fourth-click-dominica.md) passed its frozen date-rob
 
 An [exploratory S14 broad-group check](fourth-click-caribbean-repertoire.md) left the Caribbean transfer unchanged at **7/19 versus 1/3** under both `FVgrp` and `FVgvOLD`, with no changed peer list. S14 lacks per-coda type labels, so the exact Dominica repertoire explanation remains untested there.
 
+The [Pacific exact-type check](fourth-click-pacific-repertoire.md) changed the weak remainder from **5/19 versus 4** to **2/14 versus 2**; the broader clan control remained **4/18 versus 3**. Thus the small Pacific advantage also disappears on cases testable within exact coda type.
+
 ## How the conclusion could change
 
 The Caribbean result uses many calls from one birth encounter. It is an exploratory comparison after inspecting the collections. The small Pacific advantage after matching is a reason to test local recording and repertoire differences. Most sharp Caribbean examples still stop before seven.

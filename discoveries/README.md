@@ -9,5 +9,6 @@ A **coda** is a short pattern of clicks. A **gap** is the interval from one clic
 | [W03](paired-starts.md) | When two voices can start a different rhythm | A timing bound in selected cases | 19 derived pairs, an exception and rotations within recordings |
 | [W04](fourth-click.md) | Whether a call will reach seven clicks | [New Dominica transfer](fourth-click-dominica.md), repertoire-dependent | Counts by date, coverage and matched openings |
 | [W04 repertoire sensitivity](fourth-click-caribbean-repertoire.md) | Whether broad Caribbean group labels explain the transfer | No score or peer-list change; exact type remains untested | 24 cases under three matching modes |
+| [W04 Pacific type sensitivity](fourth-click-pacific-repertoire.md) | Whether exact type explains the weak Pacific remainder | 2/14 vs 2 within type; 4/18 vs 3 within clan | All 24 sharp cases and peer lists |
 
 Some findings predict recorded structure. Others describe the caller's own behavior. The [recipient question](../theories/current/dive-intention.md) remains open. See [unsuccessful tests](../theories/failed/) before proposing a new experiment.

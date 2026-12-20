@@ -58,6 +58,18 @@ python3 -I experiments/caribbean_w04_repertoire.py \
 
 All three modes must give **7/19 versus 1/3**, with **0/24 changed peer lists** for both group restrictions. S14 has no per-coda type labels; this is not the exact Dominica within-type test.
 
+## Pacific W04 exact-type and clan controls
+
+This exploratory analysis reuses the published Pacific outcomes and then restricts mild peers by `coda_type` or nonmissing `clan_name`:
+
+```sh
+python3 -I experiments/pacific_w04_repertoire.py \
+  "$D/T86/pacific_coda_data.csv" \
+  --csv experiments/pacific-w04-repertoire-cases.csv
+```
+
+Expected scores are **5/19 vs 4** ordinary, **2/14 vs 2** within exact type and **4/18 vs 3** within clan. The small original advantage therefore disappears on the 14 type-testable cases.
+
 ## Which recordings count
 
 The [Dominica dialogue file](../SOURCES.md#s01-dominica-dialogues) has 13 dates. Its development dates are 2014-04-16, 2014-04-24, 2014-04-29, 2015-03-02, 2015-03-19, 2015-03-26 and 2015-03-31. The six remaining dates from 2015-04-01 onward have already been scored. [F04](../theories/failed/dive-state.md) preserves the result. They cannot provide another unseen test. Do not select settings on them.
