@@ -85,7 +85,7 @@ class Forecast:
         return self.history[0] < 10 and self.since_onset < 5
 
 
-def select(root, tag, day, calls):
+def select(root, tag, day, calls, explain=False):
     depth, pitch, axis = sensors(root, tag, day)
     marks = sorted(t for _, _, clicks in calls for t in clicks)
     audit = Counter(rows=len(calls), clicks=len(marks))
@@ -104,6 +104,9 @@ def select(root, tag, day, calls):
     resume = Decimal(0)
     for fifth, start, row in sorted(candidates):
         i, onset = int(10*fifth), int(10*start)
+        slow = fifth-start >= Decimal(".5")
+        if explain and not slow:
+            print(f"Fast candidate {row}, span {fifth-start:.7f} s")
         # Exactly the five prefix marks may occur in this closed window.
         if bisect_right(marks, fifth) - bisect_left(marks, start - Decimal(".1")) != 5:
             audit["competing"] += 1
@@ -113,6 +116,8 @@ def select(root, tag, day, calls):
             audit["followup"] += 1
         elif fifth < resume:
             audit["locked"] += 1
+            if explain and not slow:
+                print(f"Locked by row {events[-1].row}, fifth clicks {fifth-events[-1].fifth:.6f} s apart")
         else:
             resume = fifth + 10
             activity = Counter(role == 1 for _, role, c in calls if start-20 <= c[0] < start)
@@ -120,7 +125,7 @@ def select(root, tag, day, calls):
             history = (angle(prior, now), angle(axis(i-200), prior), angle(axis(i-20), now),
                        pitch[i], abs(pitch[i]), np.log1p(max(0, depth[i])),
                        (depth[i] - depth[i-100])/10, activity[True], activity[False])
-            events.append(Forecast(day, row, fifth-start >= Decimal(".5"), history,
+            events.append(Forecast(day, row, slow, history,
                                    angle(axis(onset), now), angle(now, axis(i+100)),
                                    fifth, depth[i], angle(axis(onset-100), axis(onset)),
                                    angle(axis(onset-30), axis(onset))))
@@ -248,6 +253,7 @@ def extra_annotations(root):
 def trajectory(root, calls, primary, details):
     """Check the entire preceding path on the original settled subset."""
     kept = []
+    prior_count = 0
     print("date settled crossed before_first retained")
     for tag, day in PRIMARY.items():
         _, _, axis = sensors(root, tag, day)
@@ -260,6 +266,7 @@ def trajectory(root, calls, primary, details):
             path = np.array([axis(k) for k in ticks])
             dots = path @ path.T
             n = sum(k < 10*starts[e.row] for k in ticks)
+            # The smallest dot product gives the largest separation between unit axes.
             span = np.degrees(np.arccos(np.clip(dots.min(), -1, 1)))
             early = np.degrees(np.arccos(np.clip(dots[:n, :n].min(), -1, 1)))
             before += int(early >= 10)
@@ -270,6 +277,9 @@ def trajectory(root, calls, primary, details):
             if details:
                 print("path", day, e.row, f"{span:.6f} {early:.6f}")
         print(day, len(subset), crossed, before, len(subset)-crossed)
+        prior_count += before
+    total = sum(e.settled for e in primary)
+    print(f"Path >=10 degrees: {total-len(kept)}/{total}, before first click {prior_count}/{total}")
     compare(kept, "strict", details)
     for day in PRIMARY.values():
         gain = compare([e for e in kept if e.day != day])
@@ -277,7 +287,7 @@ def trajectory(root, calls, primary, details):
 
 
 def transfer(root, primary, calls, rec, details):
-    test, audit = select(root, "103a", "2016-04-12", calls)
+    test, audit = select(root, "103a", "2016-04-12", calls, explain=details)
     print("Transfer 103a:", dict(audit))
     if not test:
         return
@@ -297,6 +307,8 @@ def transfer(root, primary, calls, rec, details):
     a, b = np.abs(base-target), np.abs(cue-target)
     gain = a-b
     print(f"Fast {sum(~slow)} slow {sum(slow)} slope {slope:.6f}")
+    if len(test) < 10 or min(sum(slow), sum(~slow)) < 3:
+        print("Inconclusive transfer: insufficient examples of both tempos.")
     print(f"Transfer MAE {a.mean():.6f} {b.mean():.6f} saving {gain.mean():+.6f}")
     print("Better/worse/tied:", sum(a > b), sum(a < b), sum(a == b))
     if details:

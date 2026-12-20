@@ -38,7 +38,7 @@ For the optional May replay, use `xlrd==2.0.2` in a virtual environment. The fir
 - `sw140b` numbers 7, 8, 11, 12, 13, 14, 25, 27, 28, 30, 31, 33, 36, 38
 - `sw143a` numbers 1 through 9
 
-We omit `sw140b` numbers 19, 21 and 26 as overlapping views. The [input checksums](inputs.sha256) are relative to `$D` and cover all 27 spreadsheets, the five source CSVs and the 12 W02 tag files. They identify the launch inputs. The scripts do not fetch or execute source code.
+We omit `sw140b` numbers 19, 21 and 26 as overlapping views. The [input checksums](inputs.sha256) are relative to `$D` and cover the launch inputs (27 spreadsheets, five CSVs and 12 W02 tag files) plus the [two T-13 follow-up files](#recipient-turns). The scripts do not fetch or execute source code.
 
 To compare checksums for the files you have, run this from the checkout on macOS or Linux. Change the source prefix to the collection you are checking.
 
@@ -62,7 +62,7 @@ python3 -I experiments/dive.py
 
 The [45 derived events](dive-events.csv) have source row locators and three binary decisions. `fast` means the fifth click arrived under half a second from the first. `descending` means prior downward speed reached 0.9 m/s. `away` means at least 20 minutes to the next sustained visit to the top 10 m. This script recomputes **42 sound hits, 43 movement hits and 26.24 expected**. It counts every possible reassignment of fast labels within a tag and compares whole dates separately.
 
-For the original sensor replay, download the 12 processed `prh10.mat` files listed under S06 in [inputs.sha256](inputs.sha256) from [Jacobs et al.](../SOURCES.md#s06-depth-and-posture). Put them in `$D/S06`. Together they occupy about 577 MB. Install NumPy and SciPy in an isolated environment. The example also installs the optional May reader.
+For the original sensor replay, download the 12 processed `prh10.mat` files from 2014 and 2015 listed under S06 in [inputs.sha256](inputs.sha256) from [Jacobs et al.](../SOURCES.md#s06-depth-and-posture). Put them in `$D/S06`. Together they occupy about 577 MB. Install NumPy and SciPy in an isolated environment. The example also installs the optional May reader.
 
 ```sh
 python3 -m venv .venv
@@ -96,7 +96,7 @@ The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 1
 ## Recipient turns
 
 [T-13](../theories/failed/recipient-turn.md) uses the [frozen plan](turn-plan.md)
-and [two follow-up checks](turn-checks.md). Get the S01 dialogue CSV as in
+and [follow-up checks](turn-checks.md). Get the S01 dialogue CSV as in
 [Start with one file](#start-with-one-file). From the [S06 v2 archive](https://doi.org/10.17632/msvscjgtfp.2)
 place the W02 `prh10.mat` files under `$D/S06`. The replay needs all except
 `sw15_078bprh10.mat`. If using Download All, unzip outside the checkout
@@ -148,6 +148,34 @@ IDs, tempo flags, measured turns, forecasts and errors to the six
 decimals printed. The included [replay](recipient_turn.py) uses decimal
 times, sorted click counts, normalized dot products and a ridge solve.
 Both calculations reuse the published role assignments and recordings.
+
+### Check the prior movement and the separate date
+
+Keep the original inputs. Add [Jacobs et al.](../SOURCES.md#s06-depth-and-posture)
+`sw16_103aprh10.mat` from the same archive to `$D/S06` and the
+[Assayag et al. table](../SOURCES.md#s13a-retagged-dialogues) as follows.
+
+```sh
+mkdir -p "$D/S13A"
+F=dswp-2014-2016-retagged-maor-2025.csv
+curl -fLsS "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$F" -o "$D/S13A/$F"
+"$D/turn-env/bin/python" -I experiments/recipient_turn.py "$D" --followup --details > "$D/followup.txt"
+grep -E '^(Path >=|Strict without|Fast candidate|Locked by|Transfer |Offsets)' "$D/followup.txt"
+```
+
+In the extra output, `wearer` holds out each known wearer and `strict`
+refits on the 120 cases that also passed the full path check. Expect
+7.063876° vs 7.322409° and 4.394317° vs 4.319137° respectively. Each
+`path` line gives date, S01 row, maximum separation between any two
+axis estimates and the same quantity using only estimates before onset.
+Of 157 paths, 37 spanned 10° and 35 did so before onset.
+
+The `transfer` lines identify S13A rows and recording labels. Models
+trained on the original 310 cases gave 5.426264° vs 6.059135°.
+All 21 test labels were slow, so all 20 shifts tied. This 2016 date has
+now been scored. A separate calculation used pairwise chord lengths
+to check all 157 paths and augmented least squares to check all three
+additional forecast tables. The values agreed to six decimal places.
 
 ## Contributions
 

@@ -92,12 +92,75 @@ Two pairs tell opposite stories. Row numbers count the S01 header as one.
 - On March 26 the fast row 1777 preceded a **100.80°** turn and slow row
   1810 a **15.55°** turn. Both passed the settled screen, which required
   less than 10° in the last ten seconds and less than 5° since the first
-  click. At 1777 the net
-  turn over the previous ten seconds was 5.94° and the change from click
-  one to five was 2.53°. On inspection the axis had already changed
+  click. At 1777 the net turn over the previous ten seconds was 5.94°
+  and the change from click one to five was 2.53°. On inspection the
+  axis had already changed
   **9.16° in the three seconds leading up to click one**. A net angle over
   a longer window can hide a turn in progress. This three-second look
   was prompted by this case. We kept the row and the original screen.
+
+## Did the endpoints hide earlier movement?
+
+**Yes, in 37 of the 157 apparently settled cases.** We checked the
+[whole path](../../experiments/turn-checks.md#follow-up-frozen-before-reading-the-2016-turns)
+after seeing row 1777. Keep the original forecasts and compare every pair
+of one-second body-axis estimates in the previous ten seconds, sampled
+every 100 ms through click five. A pair at least 10° apart defeats the
+description of the entire interval as steady.
+
+| Date | Passed original screen | Path reached 10° | Already reached 10° before click one | Retained |
+| --- | ---: | ---: | ---: | ---: |
+| 2014-04-16 | 5 | 4 | 4 | 1 |
+| 2014-04-24 | 3 | 2 | 2 | 1 |
+| 2014-04-29 | 4 | 1 | 1 | 3 |
+| 2015-03-02 | 80 | 14 | 13 | 66 |
+| 2015-03-19 | 14 | 3 | 3 | 11 |
+| 2015-03-26 | 25 | 6 | 5 | 19 |
+| 2015-03-31 | 26 | 7 | 7 | 19 |
+| **Total** | **157** | **37** | **35** | **120** |
+
+For example, the axis at row 1777 spanned 13.24°, including 10.82°
+between two samples strictly before click one. This establishes earlier
+movement. It cannot tell whether the later turn continued that movement.
+
+Refitting on the remaining 120 cases (28 fast, 92 slow) reduced error
+from 4.394° to 4.319°. That 0.075° saving ranged from −0.231° to +0.175°
+when dropping one date and refitting. Two dates contributed just one
+case each. The slow coefficient became positive in six of seven fits,
+but was negative when March 2 was left out. The sign is sensitive to
+which earlier movements are included. The gain still falls short of 1°.
+
+The [Assayag et al. table (S13A)](../../SOURCES.md#s13a-retagged-dialogues)
+also gives the same wearer ID for March 19 and 26. Holding out those dates
+together and each other wearer separately on the original 310 cases
+gave 7.064° from history versus 7.322° with tempo, weighting dates equally.
+
+## Could a separate date distinguish the tempos?
+
+**Inconclusive.** We froze the [implementation](https://github.com/KarimovDev/whales2human/commit/b597f7285aed5a9840276738dd3180953b6a8c37)
+and fit the original models on all 310 forecasts. On 12 April 2016,
+[S13A](../../SOURCES.md#s13a-retagged-dialogues) supplied 134 series
+(659 marks) and [S06](../../SOURCES.md#s06-depth-and-posture) supplied
+the sw103a sensor trace. Set aside 47 wearer series and 38 short incoming
+series. Among 49 remaining, 15 had competing marks and 13 overlapped
+an earlier forecast. None failed the gap or coverage checks.
+
+All **21** scored openings were slow. The only fast candidate, S13A
+row 3115, reached click five 9.812911 s after row 3113. We kept the
+ten-second lockout. Even including that case would miss the planned
+minimum of three per tempo. The label check required a non-focal mark
+with role above 1 and IDN 0. These fields come from the same table
+and cannot independently verify a caller.
+
+Error rose from 5.426° to 6.059° (9 improved, 12 worsened). Removing each
+of eight recording labels in turn gave losses of 0.466° to 0.804°. All
+20 rotations tied because the tempo never varied. The two fits differ
+even for a constant test cue because their training coefficients differ.
+This date tests prediction error but cannot compare fast and slow openings.
+It is one deployment with an unidentified wearer, already used in
+[#39](https://github.com/DenisSergeevitch/whales2human/pull/39),
+[#59](https://github.com/DenisSergeevitch/whales2human/pull/59) and
+[#60](https://github.com/DenisSergeevitch/whales2human/pull/60).
 
 ## What the recordings can support
 

@@ -69,7 +69,7 @@ deployment is separate from our training data but already used by others.
 
 ### Development result and transfer lock
 
-The check at `2ec91e3` found 37/157 paths spanning ≥10°, including 35
+The check planned in `2ec91e3` found 37/157 paths spanning ≥10°, including 35
 already across that boundary before onset. On the retained 120 forecasts,
 date-mean error fell from 4.394317° to 4.319137°. Two dates had just
 one case each. Show the sensitivity to leaving out each date and refitting
