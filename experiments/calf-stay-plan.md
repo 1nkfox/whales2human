@@ -74,3 +74,15 @@ No fitting, threshold selection or pooling the 2016 test with #325.
 
 Replay from the root with python3 -I experiments/calf_stay.py DATA.
 Keep the original data external and record any discrepancies.
+
+## Input exception before scoring
+
+The S06 MAT variable lists show pressure but no pitch on 100b
+and 133b. Keep all eligible pressure comparisons, report missing
+pitch and abstain on the posture rule for such recipients. Never
+infer a level orientation from missing data. Compare on common
+support only. Follow #325 code's strict <2 ms conflict test and
+inclusive ≤2 ms duplicate rule. For prefix eligibility repeat the
+selection using only each candidate's first five marks and
+competing marks through its fifth. Duplicate and offset checks
+remain retrospective. No posture or new pair forecast examined.
