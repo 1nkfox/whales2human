@@ -44,6 +44,7 @@ class Event(NamedTuple):
     lat: float
     lon: float
     elapsed: int
+    regular_screen: bool
 
 
 def inputs(path, sheet):
@@ -62,9 +63,11 @@ def inputs(path, sheet):
             key = tag, start, width, r["label"]
             if width and key not in seen:
                 seen.add(key)
+                n = number(r["ClickN"])
+                screen = r["label"] == "RC" and n > 5 and n / float(r["duration"]) <= 5
                 groups[tag[-4:]].append(Event(int(r[""]), start, start + width, r["label"],
                     *(number(r[x]) for x in ("depth_first", "pitch_first", "vspeed_mean",
-                                            "Lat_whale", "Lon_whale")), elapsed))
+                                            "Lat_whale", "Lon_whale")), elapsed, screen))
     assert hashlib.sha256(sheet.read_bytes()).hexdigest() == (
         "2b11e1a81e552916a49a3a494ad588dddaa992a8d728b25bd2f1cdc9897b7be5")
     starts, bins = {}, defaultdict(list)
@@ -317,6 +320,67 @@ def detections(path, data):
     return counts
 
 
+def within_pair(data, day, delay, rows, both, early_hits):
+    """Post hoc comparisons. Never modify the training rows or predictions."""
+    events = {m.row: m for seq in data.values() for m in seq}
+    to_buzz = {m.row for seq in data.values() for m, n in zip(seq, seq[1:])
+               if n.kind == "BUZZ" and 0 <= n.start - m.stop <= 1000}
+    ended = [(b, a) for c in rows for _, _, b, a, cue, y in [c.key] if cue and y]
+    for label, links in (("short", early_hits), ("delayed", ended)):
+        print("end_type", day, label, "ends/to_B_buzz/pass_RC", len(links),
+              sum(b in to_buzz for b, a in links),
+              sum(events[b].regular_screen and (a is None or events[a].regular_screen)
+                  for b, a in links))
+
+    def band(e, now):
+        age = sum(now - e.start >= t for t in (15000, 30000, 60000, 120000))
+        return age, int(e.depth // 200)
+
+    cells = defaultdict(list)
+    same, arrived = set(), set()
+    for i, c in enumerate(rows):
+        tag, t, b, a, cue, y = c.key
+        s = t - (7 + delay) * 1000
+        cells[tag, band(events[a], s), band(events[b], t), *c.own[-2:]].append(c.key)
+        if cue and events[b].start <= s - 5000:
+            same.add(i)
+        if cue and chord(events[cue], events[b]) / 1500 <= (t - events[cue].start) / 1000:
+            arrived.add(i)
+    for label, ix in (("already", same), ("arrived", arrived), ("both", same & arrived)):
+        loc = sorted(ix)
+        if loc:
+            calibration(day, label, [rows[i] for i in loc], both[loc])
+
+    def contrast(skip=None):
+        totals = np.zeros(2)
+        n = np.zeros((2, 2), int)
+        ids = set()
+        mass = groups = 0
+        for cell in cells.values():
+            ys = [[v[-1] for v in cell if v[2] != skip and bool(v[4]) == flag]
+                  for flag in (False, True)]
+            m, k = map(len, ys)
+            if not m or not k:
+                continue
+            groups += 1
+            ids.update(v[2] for v in cell if v[2] != skip)
+            w = m * k / (m + k)
+            mass += w
+            for j, outcomes in enumerate(ys):
+                n[j] += (sum(outcomes), len(outcomes))
+                totals[j] += w * sum(outcomes) / len(outcomes)
+        rates = totals / mass if mass else np.full(2, np.nan)
+        if skip is None:
+            print("matched", day, "cells/B", groups, len(ids), "controls then warnings",
+                  n.tolist(), "rates", rates, "delta", rates[1] - rates[0])
+        return rates[1] - rates[0], ids
+
+    _, ids = contrast()
+    drops = [contrast(k)[0] for k in ids]
+    if drops:
+        print("matched_omit_B", day, len(drops), min(drops), max(drops))
+
+
 def main(path, sheet, detail, clicks):
     data, starts, fast, three = inputs(path, sheet)
     counted = detections(clicks, data)
@@ -344,7 +408,7 @@ def main(path, sheet, detail, clicks):
                     print("opening", k, group, status)
             print("detections", day, label, sum(counted[k].sum() for k in keys), dict(classes))
 
-    records, varied = {}, {}
+    records, varied, early_ends = {}, {}, {}
     for day, low, high, delay, sessions in [
         ("182", "17:17:16", "30:00:52", 30, [("22:18:00", "22:58:01"),
           ("24:54:00", "25:34:01"), ("27:28:00", "28:08:19"), ("29:39:00", "30:19:01")]),
@@ -352,6 +416,8 @@ def main(path, sheet, detail, clicks):
           ("32:32:00", "33:12:01"), ("34:33:00", "35:13:19"), ("36:37:00", "37:17:01")])
     ]:
         lo, hi = 1000*sec(low), 1000*sec(high)
+        early_ends[day] = [(b, None) for tag, b, _, buzz, _, hit in matches_seen
+                           if tag[:3] == day and buzz and hit]
         timing(data, day, lo, hi, starts, fast, three, matches_seen, paths)
         records[day] = list(cases(data, day, lo, hi, delay, sessions))
         varied[day] = [c for c in cases(data, day, lo, hi, None, sessions) if c.key[4]]
@@ -383,6 +449,7 @@ def main(path, sheet, detail, clicks):
             calibration(day, "rapid", how_many, fit(how_many))
         calibration(day, "local_delay", varied[day], fit(varied[day]))
         support(data, day, train, test, both)
+        within_pair(data, day, 30 if day == "182" else 38, test, both, early_ends[day])
     assert not forecasts
 
 

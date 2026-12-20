@@ -228,3 +228,21 @@ and how many early and delayed hits have both regular trains passing
 the authors' >5 detections and ≤5 per second screen where applicable
 (B only for an early hit). These checks use later information. Never
 filter training examples or revise the scores with these fields.
+
+Both dated contrasts were positive (+1.01 and +2.18 points).
+Removing one contributing B train can reverse the first (range
+−0.51 to +1.83), while the second stays positive (+1.18 to +2.67).
+The same-train and nominal-arrival subset also favored an increase
+on 186 (7/32, gain +.007654), but lost on 182 (4/37, −.006005).
+Both miss the floor of 30 non-ending warnings. Every early B hit
+and all delayed hit pairs passed the stated detection screen.
+B started its own buzz within one second after 0/3 and 5/9 early
+ends, 0/5 and 4/13 delayed ends.
+
+These favorable results warrant the original timing challenges.
+Rebuild the within-date cells at the same 120 physical tag offsets,
+including shifts with low support, and at the pre-switch comparison
+t = s−5. Count shifts reaching the observed difference. Report
+sensitivity to deleting each hour of decisions, and the same-train
+plus arrival subset by recipient. These are checks on a post hoc
+contrast. Regardless of their outcome the primary rule stays retired.
