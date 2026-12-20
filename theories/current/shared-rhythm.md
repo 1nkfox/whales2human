@@ -27,4 +27,6 @@ The [bottom pressure test](bottom-pressure.md) found two apparent breaks that de
 
 The [short lead test](close-lead.md) isolated only two close pairs with human species marks. Its January order reversal failed a waveform check.
 
+The [Bahamas echo check](bahamas-echo.md) found two late peaks that each fit two candidate tracks. No pair passed the assignment test.
+
 [Avoiding a projected overlap](../failed/hawaii-phase.md) raised error on all three October minutes of [Hawaii pace](hawaii-pace.md). Nine more dates yielded no eligible pairs.
