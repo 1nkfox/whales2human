@@ -65,3 +65,22 @@ On the classified subsets C to F was 1.04688 to 1.10672 (226 training
 cases), 2.55324 to 2.75033 and 1.88156 to 1.90845. No threshold or
 primary score changed. The [report](../theories/failed/search-time.md)
 retains the failed rule and the counterexamples.
+
+## Clock correction after review
+
+The [review](https://github.com/DenisSergeevitch/whales2human/pull/127#pullrequestreview-6431590407)
+flagged the clock discrepancy found by @Waland2 in
+[#148](https://github.com/DenisSergeevitch/whales2human/pull/148).
+The [original submission](https://github.com/ormeilu/whales2human/tree/1cf4e3d45ebdb714b52c82678a24ef795624d9fd)
+used the printed attachment labels. Its ±10 s shifts did not cover
+the 182a discrepancy. Both test dates have been seen.
+
+Before recalculating the forecast, I checked all seven origins using
+[the T-119 reader](buzz_clock_check.py) on S148M and S101B. Apply
+−7200 seconds to all three 199 tags, −282 to 182a and +5 to 186b.
+Leave 182b, 186a and the absolute experiment windows fixed. Reselect
+from all marks, refit on 2005 and repeat every comparison unchanged.
+Compare by B key and report both A keys, original and revised leads,
+loss of eligibility and new entries. Check future cues at B start
+and B end separately. Keep the original replay. This corrects the
+time convention without reserving any new evidence.
