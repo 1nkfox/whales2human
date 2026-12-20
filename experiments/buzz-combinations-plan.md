@@ -149,3 +149,20 @@ the buzz side only 45 times, versus 61 on the zero side only.
 [Development amendment](https://github.com/Waland2/whales2human/commit/6a4823bc7b4c0f322aabd75a3600a3c4840967f9).
 Forward joins using a second reader for the measurements and an
 independent distance calculation recovered all 1,745 forecasts.
+
+## Decision on the one 2019 transfer
+
+[Frozen scorer](https://github.com/Waland2/whales2human/commit/502e34ab933cf836721c587a0be1fbe3f9544fc4).
+All four pairs passed support. With 2,699 cases C .692807 became
+.694654, worse in each pair and for each recipient. No positive
+weight helped any pair. The rotation tail was .878. Retire the
+specified update. These records are spent for this question.
+Forward reconstruction matched the 2,699 cases and scores.
+
+The 134 to 134 tie in adjacent switches could reflect reusing minutes.
+Recount by taking the earliest disjoint switches within each B.
+Two further post hoc challenges use the frozen errors. Omit ties
+against either historical average to isolate strict opposite changes.
+Separately restrict to both tags' first uninterrupted baseline
+blocks because the study baseline also covers some later minutes.
+These checks cannot qualify a new prediction.
