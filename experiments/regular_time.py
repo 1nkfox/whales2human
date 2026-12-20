@@ -77,9 +77,11 @@ def loss(y, p):
     return (np.clip(p, 0, 60)-y)**2
 
 
-def evaluate(rows, models, rng, label, details):
+def evaluate(rows, models, rng, label, details, own_only):
     own, cue, context, a, y, last, t, ia, ib, prior, buzz, lag = map(np.array, zip(*rows))
     pred, expected, base = [f(v) for f, v in zip(models, [own, cue, context])]
+    if own_only:
+        base = pred
     update = .1*(a-expected)
     losses = np.array([loss(y, p) for p in (last, pred, base, base+update, base-update,
                                            base+update.mean())])
@@ -101,11 +103,13 @@ def evaluate(rows, models, rng, label, details):
         if details or j in (np.argmin(gain), np.argmax(gain)):
             print("row", label, ia[j], ib[j], *[round(v[j], 6) for v in
                   (a, expected, last, y, pred, base, np.clip(base+update, 0, 60), gain)])
+    cross = np.mean((y-pred)*(a-expected))
+    power = np.mean((a-expected)**2)
     return (losses.mean(axis=1), rng.choice(shift, 999), calibrated.mean(), t, gain,
-            {(label[-1], int(stamp)) for stamp in t[y < 30]})
+            {(label[-1], int(stamp)) for stamp in t[y < 30]}, cross, power)
 
 
-def run(path, transfer, details):
+def run(path, transfer, details, own_only):
     if hashlib.sha256(path.read_bytes()).hexdigest() != SHA:
         raise ValueError("Check the supplementary release")
     frame = rdata.read_rda(path)["mtab"]
@@ -119,12 +123,17 @@ def run(path, transfer, details):
             print(prefix, "insufficient for shifts")
             continue
         rng = np.random.default_rng(148)
-        out = [evaluate(r, models, rng, prefix+k, details) for k, r in cases.items()]
+        out = [evaluate(r, models, rng, prefix+k, details, own_only) for k, r in cases.items()]
         scores = np.mean([o[0] for o in out], axis=0)
         rotations = np.mean([o[1] for o in out], axis=0)
-        blocks = [t//(10*MIN) for _, _, _, t, _, _ in out]
+        blocks = [t//(10*MIN) for _, _, _, t, *_ in out]
         gains = [np.mean([o[4][b != k].mean() for b, o in zip(blocks, out)])
                  for k in np.unique(np.concatenate(blocks)) if all((b != k).any() for b in blocks)]
+        if own_only:
+            cross, power = np.mean([o[-2:] for o in out], axis=0)
+            slope = max(cross/power, 0) if power else 0
+            print(prefix, "diagnostic B alone, oracle slope, fraction saved without reclipping",
+                  slope, slope*cross/scores[1])
         print(prefix, "under 30", len(set.union(*(o[5] for o in out))), "MSE", scores,
               "rotation", rotations.mean(), "tail", (1+(rotations <= scores[3]).sum())/1000,
               "calibrated gain", np.mean([o[2] for o in out]),
@@ -136,5 +145,6 @@ if __name__ == "__main__":
     parser.add_argument("archive", type=Path)
     parser.add_argument("--transfer", action="store_true")
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--own", action="store_true", help="post hoc B-only update")
     args = parser.parse_args()
-    run(args.archive, args.transfer, args.details)
+    run(args.archive, args.transfer, args.details, args.own)
