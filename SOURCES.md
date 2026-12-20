@@ -26,6 +26,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) | [T02](theories/current/paired-opening.md) | Use [S01](#s01-dominica-dialogues) development and [S04](#s04-may-recordings) launch sheets from W03 plus [S19A](#s19a-retagged-deployment) from [#19](https://github.com/DenisSergeevitch/whales2human/pull/19). Predict second clicks. Check anonymous starts in [S05](#s05-birth-encounter) from W01 and [S62R](#s62r-remote-codas), with a waveform check on S62R. |
 | 2026-12-20 | @vezmenov · [#70](https://github.com/DenisSergeevitch/whales2human/pull/70) | [T02](theories/current/bottom-pressure.md) | Reuse [S09](#s09-whalesonic) from F01. Match pulses from ten bottom recordings by two delays. Forecast irregular gaps and check competing waveforms, timing and buoy controls. |
 | 2026-12-20 | @vezmenov · [#82](https://github.com/DenisSergeevitch/whales2human/pull/82) | [T-82](theories/failed/later-repertoire.md) | Reuse [S01](#s01-dominica-dialogues) from W04 with [S82R](#s82r-recording-identifiers) to identify companions and forecast the next observed date, keys 1–4930. |
+| 2026-12-20 | @vezmenov · [#87](https://github.com/DenisSergeevitch/whales2human/pull/87) | [T02](theories/current/close-lead.md) | Reuse [S09](#s09-whalesonic) from F01 for synchronized peaks, station tracks and local lags. Match [S87M](#s87m-norway-annotations) WAV and human boxes to the original December file. |
 | 2026-12-20 | @ilyavyukhin with Codex · [#33](https://github.com/DenisSergeevitch/whales2human/pull/33) | [T02 next role](theories/failed/next-role.md) | [S01](#s01-dominica-dialogues) · Revision `7228c8e` dialogue timings, deployments and local role labels on seven development dates; frozen forecast, backward check, date deletions, rotation control and four post hoc attribution-censoring masks without relabeling (cue 2285→2286, `sw090a005_32985`, 2014-04-29, and the recording/date union), responding to [#21](https://github.com/DenisSergeevitch/whales2human/pull/21) and [#71](https://github.com/DenisSergeevitch/whales2human/pull/71). [S04](#s04-may-recordings) · Twenty-seven hash-verified launch-inventory worksheets for the fixed-coefficient May transfer, with frozen exclusion of eight blank-role worksheets plus `sw140b_Coda_27` and `sw143a_Coda_8`, and outer-whitespace-only normalization of the five header labels. [S19A](#s19a-retagged-deployment) · Only the 134 input rows in 14 recording segments with the `REC` prefix `sw103a` on 12 April 2016, using original data-row locators, `TsTo`, positive ICIs, `nClicks`, `Whale` and `Focal`; derived pair/history columns ignored. No raw input files redistributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
@@ -147,6 +148,25 @@ Whitehead and Luke Rendell**, [Individual, unit and vocal clan level identity cu
 (2016). Used for attribution context only. Sharma et al. and
 Diamant et al. provide the two linked releases. The cross-day
 comparison is our reanalysis.
+
+## S87M Norway annotations
+
+**Joseph Giacomo Mine, Pascale Hatt, Sumit Kumar Ram, Maris Basha,
+Alon Cohen, Nianlong Gu, Leo Perrier, Quentin Gallot and Richard
+Hahnloser**, [Annotating vocal activity segments of wild killer whales, humpback whales, sperm whales and fin whales from Norway](https://doi.org/10.5281/zenodo.24194869),
+Zenodo release 13 November 2026, CC BY 4.0. Use the annotated
+19 December WAV for clock checks, both annotation CSVs for species
+marks, and Table 1 and methods from the guide (PDF SHA-256
+`4505ad251ebd803aa0ac585e0c2cdc92d30efd99433131bdb91a49cb78913771`).
+The [S09](#s09-whalesonic) team collected the underlying recordings.
+These are overlapping views. [Input hashes](experiments/close-lead.sha256)
+cover the WAV, CSVs and decoded S09 samples. Use the S09
+`Recordings/recording_overview.xlsx` (SHA-256
+`813576277097ad2489b29be07b93de081e599902fb86f7b4f4fd67e232e7726d`)
+for selection and the [HDF5 windows](experiments/lead_download.py)
+for buoy tracks and pressure. Timing alignment, filtering, path
+matching and comparisons are our reanalysis. No positions, audio
+or annotation tables included.
 
 ## Adding credit
 
