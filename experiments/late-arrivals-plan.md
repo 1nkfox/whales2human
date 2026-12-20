@@ -75,3 +75,18 @@ from #410, verify assigned lags at native rate and check Pm
 support using a shift fitted on the first minute only. Inspect
 timing around damaging cases for competing arrivals. A clock fit
 cannot identify an animal. No raw material or positions in Git.
+
+## Details before scoring
+
+The 13 dates include four development and nine reserved. Compare
+triples mapping A into B time. Require the interval of possible
+slopes to satisfy all three pairwise differences with error
+≤288 samples at 96 kHz. A common time translation is unrestricted.
+If a later candidate fails this gate an earlier valid A may still
+qualify. Report such changes. A return already arriving during
+processing is excluded from missing-case bounds. For all other
+failures after a cue, include them in the denominator of the bound.
+Use the local synthetic view in #410, with time origin moved by
+60 s after detection. Check the first-minute marker clock as in
+#285, ±500 ms in .5 ms steps using peaks within 3 ms, retaining
+literal and ±.25 and .50 s decoys. This does not select trials.
