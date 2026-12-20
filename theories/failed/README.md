@@ -15,12 +15,12 @@ A failed prediction rules out a particular explanation under particular conditio
 | [W03 · Similar waves establish a direct path](vertical-order.md) | A high-correlation match exceeded the full array travel time. | Screen assignments against physical bounds before scoring responses. |
 | [T-114 · The other voice helps fill a missing coda](masked.md) | Adding the other rhythms increased full-series error on all three transfer dates. | Test completed calls only against persistence. [#114](https://github.com/DenisSergeevitch/whales2human/pull/114) · @weals-theater |
 | [T-82 · Today’s companion predicts later rhythm](later-repertoire.md) | The early advantage reversed, even in the same unit. | Check repeated short lags against both animals’ histories. |
+| [T-85 · Pulse spacing predicts turning](pulse-turn-5s.md) | Error rose 0.043% on seven dates. A separate date missed the 5% target. | [Two tags disagreed](../../discoveries/pulse-views.md) about a change within clicks. Verify the received signal. |
 | [T-95 · Other whales’ recent feeding buzzes improve a forecast](shared-foraging.md) | Error increased on two of three recipients and overall. | Independent tag clocks and a full minute between donor data and target. |
 | [T02 · Use the latest non-focal opening](latest-gap.md) | The update lost on both May dates. | Repeating the last role-1 gap was more accurate on every date. |
 | [T02 - Follow the other opening](gap-change.md) | Moving halfway toward the other gap change raised error on both dates. | Compare with shrinking the prior change toward zero. |
 | [T01 · Follow the buzz depth](buzz-depth.md) | Error rose by 2.85 m on one day. | Keep the opposite result on the smallest recipient sample. |
 | [T-108 · Another entry predicts an early start](early-entry.md) | Brier error rose on six of seven development dates. Two qualifying transfer entries had uncertain sources. | Fix the horizon on the recipient’s clock and check assignment against timing-only labels. |
 | [T-117 · Another role comes in next](azores-turn.md) | The switch rule lost on nine Caribbean dates and on 21 Azores transitions. | Check pooled roles and long runs before attributing a turn to another animal. |
-| [T-85 · Pulse spacing predicts turning](pulse-turn-5s.md) | Error rose 0.043% on seven dates. A separate date missed the 5% target. | [Two tags disagreed](../../discoveries/pulse-views.md) about a change within clicks. Verify the received signal. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
