@@ -97,3 +97,9 @@ file in the same detection and midpoint hour or abstain if none.
 The development diagnostics, one later October extraction and
 the first three 1706 extractions were available when the length
 assertion stopped the run. No selection on the new outcomes.
+
+For precision, the partial diagnostic also scored those four
+extracted minutes after the assertion, before choosing a replacement.
+Only 20:44 had any forecasts (301). Its Context and Risk losses
+were 0.1664162 and 0.1650797. The replacement under the original
+rule is 18:49:53 for detection 42.
