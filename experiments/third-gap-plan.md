@@ -47,3 +47,15 @@ positive savings over repeat, positive base gains under both deletion
 checks and other guards and after excluding target collisions.
 Otherwise unresolved. Verify counts and scores independently.
 No new encounter, hearing, intent or causal claim.
+
+## After scoring the frozen forecast
+
+Only 106a improved, with one win among four updates. Check the
+mathematical ceiling on saving against base for every common
+nonnegative guard and blend weight in [0,1] using the same trials,
+training and caps. Include no updates. Compute the full-sample
+ceiling and the same bound without the single winning 106a
+trial in scoring only, leaving base forecasts unchanged. Report the
+best possible saving at the original guard too. Enumerate all
+distinct availability sets and piecewise linear loss breakpoints.
+These are hindsight bounds and cannot select a new forecast.
