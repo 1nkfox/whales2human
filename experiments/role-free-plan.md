@@ -76,3 +76,31 @@ replay with input hashes. Record any changed decisions before scoring.
 ```sh
 python3 -I experiments/role_free.py "$D" --details
 ```
+
+## T-129 · Challenge after observing the counts
+
+[PR #129](https://github.com/DenisSergeevitch/whales2human/pull/129).
+At 651bc48, 663/374.725 after the directional copy screen. All 665
+unscreened interior pairs have different roles. Role-free ratio 1.017
+on 103 RECs, including 39 with a single role. Allocating tracks to
+uniform starts gave median 2.519. Two reasons this could be misleading
+are the inclusion of single-role recordings and the strong preference
+for track one in the artificial generator.
+
+Before recomputing, limit the unfiltered data to the same multirole
+RECs for both counts. Second, repeat the generator with empirical
+role frequencies within each REC. Visit starts in order, keep the
+mark's original role if available, else allocate the lowest available
+original role and if necessary an extra track. Record how often labels
+must change, and how often the resulting ratio reaches 1.77. This checks
+an intermediate labeling mechanism. It cannot establish actual practice.
+Run the same independent starts and preserve the original generator.
+
+Finally hold roles and **all** their gap patterns fixed and rotate the
+complete train for each role by its own random circular shift. This
+retains self-overlap restrictions. Compare the total overlap count,
+now ignoring labels after the rotation, with the original 665.
+Include wrap at both ends in the null. Analytic expectation is the
+original cross-role expectation plus the fixed circular same-role
+count. Use 999 draws, seed 129. This should recover the original excess
+if respecting each speaker's own clock matters. Keep all versions.
