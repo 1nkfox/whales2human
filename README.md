@@ -60,8 +60,6 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 *Reviewed 2026-12-20 in [PR #88](https://github.com/DenisSergeevitch/whales2human/pull/88). The [third-click test](theories/failed/third-click.md) leaves the four [launch findings](LOG.md#launch) unchanged.*
 
-*Reviewed 2026-12-20 for [#52](https://github.com/DenisSergeevitch/whales2human/pull/52). The [uneven-spacing test](theories/failed/regularity.md) leaves all four discoveries unchanged.*
-
 *Reviewed 2026-12-20 in [#133](https://github.com/DenisSergeevitch/whales2human/pull/133). The [clip boundary check](theories/failed/window-timing.md) leaves the launch findings unchanged.*
 
 *Reviewed 2026-12-20. The [paired-depth forecast](theories/current/convergence.md) in [#49](https://github.com/DenisSergeevitch/whales2human/pull/49) was inconclusive and leaves the four [launch findings](LOG.md#launch) unchanged.*
