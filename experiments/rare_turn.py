@@ -32,12 +32,23 @@ SENSORS = {"106a": "sw14_106aprh10.mat", "106b": "sw14_106bprh10.mat",
            "091b": "sw15_091bprh10.mat", "100a": "sw15_100aprh10.mat",
            "100b": "sw15_100bprh10.mat", "133a": "sw16_133aprh10.mat",
            "133b": "sw16_133bprh13.mat"}
+# S06 files that returned HTTP 403 when the plan was frozen and are now present
+# and hash-checked. The plan's no_sensor rule ("there is no local sensor file
+# for the tag") admits them; --tags original keeps the first 15 only.
+ADDED = {"061b": "sw15_061bprh10.mat", "085a": "sw15_085aprh10.mat",
+         "097a": "sw15_097aprh10.mat", "114a": "sw14_114aprh10.mat",
+         "114b": "sw14_114bprh10.mat", "115b": "sw16_115bprh10.mat",
+         "134a": "sw16_134aprh13.mat"}
 BINS = 40
 # Rarity counting dates. "plan" (primary since review): every development date
 # used for training, as the frozen plan says ("the whole S01 dialogue file on the
 # training dates only"). "as-scored": only dates that have a retained training
 # case, as first published (left out 2014-04-24, 2015-03-02 and 2015-03-26).
-CONFIG = {"rarity": "plan", "collision": "click", "s19a_dates": False}
+CONFIG = {"rarity": "plan", "collision": "click", "s19a_dates": False, "tags": "all"}
+
+
+def sensors():
+    return dict(SENSORS, **ADDED) if CONFIG["tags"] == "all" else SENSORS
 # Collision reading of plan step 5 ("another annotated mark ... falls within 2 ms
 # of one of the cue's clicks. Only marks at or before t0 count"). "click"
 # (primary): a mark is one annotated click; any click of another row at or
@@ -53,7 +64,7 @@ NAMES = ("turn_prev20", "turn_prev60_20", "depth", "vspeed", "abs_pitch5",
 def manifest():
     out = {}
     for name in ("inputs.sha256", "recipient/inputs.sha256",
-                 "paired-opening.sha256"):
+                 "paired-opening.sha256", "rare-turn.sha256"):
         for line in (HERE / name).read_text().splitlines():
             sha, path = line.split()
             out[path] = sha
@@ -166,7 +177,7 @@ def dev_cases(cases):
 class Tag:
     def __init__(self, root, tag):
         from scipy.io import loadmat
-        path = checked(root / "S06" / SENSORS[tag])
+        path = checked(root / "S06" / sensors()[tag])
         d = loadmat(path, squeeze_me=True, variable_names=["p", "pitch", "head", "fs"])
         self.fs = Fraction(str(float(d["fs"])))
         n = len(d["p"])
@@ -226,7 +237,7 @@ def select(root, rows, flagged, by_end=False):
     for tag_name in sorted(by_tag):
         tag_rows = by_tag[tag_name]
         cues = sorted((r for r in tag_rows if r["role"] >= 2), key=lambda r: r["end"])
-        if tag_name not in SENSORS or not (root / "S06" / SENSORS[tag_name]).exists():
+        if tag_name not in sensors() or not (root / "S06" / sensors()[tag_name]).exists():
             reasons["no_sensor"] += len(cues)
             continue
         if tag_rows[0]["date"] is None:
@@ -333,6 +344,54 @@ def score(rows, train, test, length=False, cue_key=None, drop=()):
     return float(eb.mean() - ef.mean()), float(eb.mean()), float(ef.mean()), float(beta[-1]), per, (pb, pf)
 
 
+def placebo_gains(rows, cases, placebo):
+    """Permute click counts (hence rarity) within each tag, seed 20261220, refit."""
+    rng = np.random.default_rng(20261220)
+    plac = []
+    for _ in range(placebo):
+        perm = []
+        for t in sorted({c["tag"] for c in cases}):
+            cs = [c for c in cases if c["tag"] == t]
+            ns = rng.permutation([c["n"] for c in cs])
+            perm += [dict(c, n=int(k)) for c, k in zip(cs, ns)]
+        pd_, pl = [c for c in perm if c["date"] in DEV], [c for c in perm if c["date"] not in DEV]
+        plac.append(score(rows, pd_, pl)[0])
+    return plac
+
+
+def dates_needed(per):
+    """Plan: "> 0 on at least 2 of the 3 later dates". With another number of
+    later dates (all sensor files give four) this is read as at least two thirds,
+    rounded up: a post hoc generalisation, fixed before the added tags were scored."""
+    return math.ceil(2 * len(per) / 3)
+
+
+def grid(root, placebo):
+    """Every reading: collision x rarity x tag set. Prints one line each."""
+    print("collision,rarity,tags,n,later_n,gain,beta,per_date_gains,placebo95,placebo_share,"
+          "c1_gain,c2_beta,c3_dates,c4_placebo,verdict")
+    for tags, s19 in (("original", False), ("original", True), ("all", False), ("all", True)):
+        for collision in ("click", "mark"):
+            for rarity in ("as-scored", "plan"):
+                CONFIG.update(tags=tags, s19a_dates=s19, collision=collision, rarity=rarity)
+                rows = load_codas(root)
+                cases, _ = select(root, rows, flag_duplicates(rows))
+                dev = dev_cases(cases)
+                later = [c for c in cases if c["date"] not in DEV]
+                g, _, _, b, per, _ = score(rows, dev, later)
+                plac = placebo_gains(rows, cases, placebo)
+                q95 = float(np.quantile(plac, 0.95))
+                pos = sum(v > 0 for _, v in per.values())
+                ok = [g > 0, b > 0, pos >= dates_needed(per), g > q95]
+                verdict = ("INCONCLUSIVE" if len(later) < 20 else
+                           "SUPPORTED" if all(ok) else "NOT SUPPORTED")
+                label = tags + ("+s19a-dates" if s19 else "")
+                print(f"{collision},{rarity},{label},{len(cases)},{len(later)},{g:+.5f},{b:+.3f},"
+                      + " ".join(f"{gd:+.4f}" for _, gd in per.values())
+                      + f",{q95:+.5f},{np.mean(np.array(plac) < g) * 100:.1f}%,"
+                      + f"{ok[0]},{ok[1]},{pos}/{len(per)},{ok[3]},{verdict}")
+
+
 def report(rows, cases, placebo=200, details=False):
     """Score the retained cases and print the verdict; return the verdict."""
     dev = [c for c in cases if c["date"] in DEV]
@@ -359,23 +418,15 @@ def report(rows, cases, placebo=200, details=False):
         print(f"  {d}: n={n:3d} gain={gd:+.8f}")
     pos = sum(gd > 0 for _, gd in per.values())
 
-    rng = np.random.default_rng(20261220)
-    rar_all = {}
-    plac = []
-    for _ in range(placebo):
-        perm = []
-        for t in sorted({c["tag"] for c in cases}):
-            cs = [c for c in cases if c["tag"] == t]
-            ns = rng.permutation([c["n"] for c in cs])
-            perm += [dict(c, n=int(k)) for c, k in zip(cs, ns)]
-        pd_, pl = [c for c in perm if c["date"] in DEV], [c for c in perm if c["date"] not in DEV]
-        plac.append(score(rows, pd_, pl)[0])
+    plac = placebo_gains(rows, cases, placebo)
     q95 = float(np.quantile(plac, 0.95))
     print(f"  Placebo (within-tag permutation, {placebo} runs): median={np.median(plac):+.8f} "
           f"95th={q95:+.8f}; real exceeds {np.mean(np.array(plac) < g) * 100:.1f}%")
 
-    ok = [g > 0, b > 0, pos >= 2, g > q95]
-    print(f"  Criteria: gain>0 {ok[0]}; beta>0 {ok[1]}; dates positive {pos}/3 {ok[2]}; beats placebo {ok[3]}")
+    need = dates_needed(per)
+    ok = [g > 0, b > 0, pos >= need, g > q95]
+    print(f"  Criteria: gain>0 {ok[0]}; beta>0 {ok[1]}; dates positive {pos}/{len(per)} "
+          f"(need {need}) {ok[2]}; beats placebo {ok[3]}")
     if len(later) < 20:
         verdict = "INCONCLUSIVE (fewer than 20 later cases)"
     else:
@@ -398,7 +449,7 @@ def report(rows, cases, placebo=200, details=False):
         gd, mbd, _, bd, perd, _ = score(rows, train, later, drop=(d,))
         print(f"  without {d}: gain={gd:+.8f} base MSE={mbd:.6f} beta={bd:+.6f} "
               f"max train depth={max(c['x'][2] for c in train):.1f} m positive dates "
-              f"{sum(v > 0 for _, v in perd.values())}/3")
+              f"{sum(v > 0 for _, v in perd.values())}/{len(perd)}")
     for d in per:
         rest = [c for c in later if c["date"] != d]
         if not rest:
@@ -472,6 +523,11 @@ def main():
                          "rows that end by t0 veto (sensitivity)")
     ap.add_argument("--s19a-dates", action="store_true",
                     help="post hoc: date a tag with no joined DominicaCodas date by its S19A Date")
+    ap.add_argument("--tags", choices=("all", "original"), default="all",
+                    help="S06 files read: every annotated tag with a pinned file (all, primary) "
+                         "or the 15 available when the plan was frozen (original)")
+    ap.add_argument("--grid", action="store_true",
+                    help="print the primary score under every collision x rarity x tag-set reading")
     ap.add_argument("--by-end", action="store_true",
                     help="frozen-plan duplicate rule (flagged row ends in history)")
     a = ap.parse_args()
@@ -480,10 +536,14 @@ def main():
         return
     if a.root is None:
         ap.error("root is required unless --selftest is given")
+    if a.grid:
+        grid(a.root, a.placebo)
+        return
     CONFIG["rarity"] = a.rarity
     CONFIG["collision"] = a.collision
     CONFIG["s19a_dates"] = a.s19a_dates
-    print(f"Configuration: rarity={a.rarity} collision={a.collision}"
+    CONFIG["tags"] = a.tags
+    print(f"Configuration: tags={a.tags} rarity={a.rarity} collision={a.collision}"
           + (" s19a-dates (post hoc)" if a.s19a_dates else ""))
     rows = load_codas(a.root)
     flagged = flag_duplicates(rows)

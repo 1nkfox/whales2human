@@ -8,7 +8,8 @@ summed in an explicit loop. Ridge is solved as an augmented least-squares proble
 of the normal equations. Every CSV and MAT input is checked against the same
 SHA-256 manifests as the scorer before it is parsed; a mismatch or an unlisted
 file stops the run. Prints counts and the primary scores to compare.
-Usage: python -I experiments/rare_turn_check.py "$D" [--rarity=as-scored] [--collision=mark] [--s19a-dates]
+Usage: python -I experiments/rare_turn_check.py "$D" [--rarity=as-scored] [--collision=mark] [--s19a-dates] [--tags=original]
+       python -I experiments/rare_turn_check.py "$D" --grid
        python -I experiments/rare_turn_check.py --selftest
 """
 import csv
@@ -28,12 +29,23 @@ DEV = ("2014-04-16", "2014-04-24", "2014-04-29", "2015-03-02",
        "2015-03-19", "2015-03-26", "2015-03-31")
 STOP = {"061b": 26830, "078a": 35600, "085a": 34260, "090b": 32485, "106a": 30655,
         "106b": 32175, "114b": 23390, "119a": 33470, "119b": 31620}
-FILES = {t: f"sw{'14' if t[0] == '1' and t[:3] in ('106', '114', '119') else '16' if t[:3] in ('103', '115', '133', '134') else '15'}_{t}prh{'13' if t == '133b' else '10'}.mat"
-         for t in ("106a", "106b", "119a", "119b", "078a", "078b", "078c", "090a",
-                   "090b", "091a", "091b", "100a", "100b", "133a", "133b")}
+ORIGINAL = {"106a": "sw14_106aprh10.mat", "106b": "sw14_106bprh10.mat",
+            "119a": "sw14_119aprh10.mat", "119b": "sw14_119bprh10.mat",
+            "078a": "sw15_078aprh10.mat", "078b": "sw15_078bprh10.mat",
+            "078c": "sw15_078cprh10.mat", "090a": "sw15_090aprh10.mat",
+            "090b": "sw15_090bprh10.mat", "091a": "sw15_091aprh10.mat",
+            "091b": "sw15_091bprh10.mat", "100a": "sw15_100aprh10.mat",
+            "100b": "sw15_100bprh10.mat", "133a": "sw16_133aprh10.mat",
+            "133b": "sw16_133bprh13.mat"}
+# Files refused (HTTP 403) when the plan was frozen, now present and pinned.
+LATE = {"061b": "sw15_061bprh10.mat", "085a": "sw15_085aprh10.mat",
+        "097a": "sw15_097aprh10.mat", "114a": "sw14_114aprh10.mat",
+        "114b": "sw14_114bprh10.mat", "115b": "sw16_115bprh10.mat",
+        "134a": "sw16_134aprh13.mat"}
+FILES = {**ORIGINAL, **LATE}
 
 
-MANIFESTS = ("inputs.sha256", "recipient/inputs.sha256", "paired-opening.sha256")
+MANIFESTS = ("inputs.sha256", "recipient/inputs.sha256", "paired-opening.sha256", "rare-turn.sha256")
 
 
 def load_manifests(here=Path(__file__).resolve().parent):
@@ -338,10 +350,34 @@ def selftest():
           "unlisted or modified CSV/MAT inputs are refused")
 
 
+def grid(root):
+    """Counts and later-date gains under every reading (no placebo here)."""
+    print("collision,rarity,tags,n,later_n,gain,beta")
+    for tags, s19 in (("original", False), ("original", True), ("all", False), ("all", True)):
+        for collision in ("click", "mark"):
+            for rarity in ("as-scored", "plan"):
+                FILES.clear()
+                FILES.update(ORIGINAL if tags == "original" else {**ORIGINAL, **LATE})
+                MODE.update(collision=collision, rarity=rarity, s19a_dates=s19)
+                rows = read(root)
+                kept, _ = cohort(root, rows, flags(rows))
+                dev = [c for c in kept if c["date"] in DEV]
+                later = [c for c in kept if c["date"] not in DEV]
+                g, b, _, _ = run(rows, dev, later)
+                label = tags + ("+s19a-dates" if s19 else "")
+                print(f"{collision},{rarity},{label},{len(kept)},{len(later)},{g:+.5f},{b:+.3f}")
+
+
 def main():
     if "--selftest" in sys.argv:
         selftest()
         return
+    if "--grid" in sys.argv:
+        grid(Path(sys.argv[1]))
+        return
+    if "--tags=original" in sys.argv:
+        for t in LATE:
+            FILES.pop(t)
     if "--s19a-dates" in sys.argv:
         MODE["s19a_dates"] = True
     if "--collision=mark" in sys.argv:
