@@ -361,6 +361,14 @@ Tested with Python 3.12.3. Without `--audio`, only xlrd is required. The inputs 
 
 With `--cases`, the final table gives the recording, row numbers, timings in microseconds and displaced cue where available. For May, rows refer to sheet one. The last 20 cases (`sw140a`) are the separate alternate view. They never enter the primary score or its rotation. `within` is the weakest within-call waveform correlation and `margin` is P–B similarity minus the larger of P–A and A–B. Blank cells mean no comparison. No manual reassignment of marks is required.
 
+### Could another pairing have worked?
+
+[Forecast limits](forecast-limits/README.md) reuses these same triples
+for [T-346](../theories/failed/forecast-limits.md). Run
+`python3 -IB experiments/forecast-limits/audit.py "$D"` with S01 alone.
+Expect best gains of 0.954 and 1.949 ms against context. The optional
+transfer separates 106 other cases from the 644 birth rows.
+
 ## Ongoing trains
 
 [T-11](../theories/failed/overlap.md) needs the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV from [Start with one file](#start-with-one-file), all 27 [S04](../SOURCES.md#s04-may-recordings) sheets and the [S05](../SOURCES.md#s05-birth-encounter) Haifa CSV from [Other recordings](#other-recordings) under the same external `D`. The script checks the launch hashes. With Python 3.11+ run from the root

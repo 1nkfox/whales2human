@@ -81,6 +81,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @weals-theater · [#242](https://github.com/DenisSergeevitch/whales2human/pull/242) | [One more mark](theories/failed/next-click-mark.md) | Reuse of [S01](#s01-dominica-dialogues) Sharma et al., DSWP and CETI, [S19A](#s19a-retagged-deployment) Assayag et al. (sw103a) and [S04](#s04-may-recordings) Gubnitsky et al. for local roles, click times and row boundaries. [#217](https://github.com/DenisSergeevitch/whales2human/pull/217) offsets for a retrospective check. No new encounters. |
 | 2026-12-20 | @TeaOwl [#246](https://github.com/DenisSergeevitch/whales2human/pull/246) | [T-246 Buzz endings](theories/current/buzz-ends.md) | Reuse [S101B](#s101b-buzz-tables), [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times), [S148M](#s148m-norwegian-minute-records) via [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). On the same seven tags use Isojunno and Miller btab start and duration for paired endings and IsojunnoMiller_2018_ltab.csv half-second rates and depths for prior-state checks (Table 2). Reuse published clock offsets only, without decoding S148M. |
 | 2026-12-20 | @vezmenov · [#19](https://github.com/DenisSergeevitch/whales2human/pull/19) | [T02](theories/current/return-clock.md) | Reuse [S01](#s01-dominica-dialogues) development dialogues and [S04](#s04-may-recordings) launch sheets from W03. Add [S19A](#s19a-retagged-deployment) sw103a. Convert marked clicks and role labels to conditional next-start forecasts. [Correction](theories/current/return-clock.md#two-tag-correction) matches focal S01 gap vectors before selecting a view and refits with disputed histories withheld. |
+| 2026-12-20 | @astandrik · [#346](https://github.com/DenisSergeevitch/whales2human/pull/346) | [T-346](theories/failed/forecast-limits.md) | Reuse [#88](theories/failed/third-click.md) [S01](#s01-dominica-dialogues) triples and [S04](#s04-may-recordings), [S19A](#s19a-retagged-deployment) transfer. Audit [S05](#s05-birth-encounter) timing labels. Compare the two [assignment rules](#s346m-forecast-limits). Reuse [#2](theories/current/one-minute-departure.md) [S06](#s06-depth-and-posture) traces for rotation controls with #1, #18 and #37. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -660,6 +661,38 @@ One 40 m recorder, 256 kHz, 9 March 2025 UTC. Use every tenth WAV from
 [T02](theories/current/guadeloupe.md) filters the sound, tests delayed
 copies and adds known synthetic pulses in memory for a separate control.
 No acoustic labels assumed. Publish only methods and measurements.
+
+## S346M Forecast limits
+
+**T-346 methods and comparison inputs (2026).** Reuse the
+[S01](#s01-dominica-dialogues), [S04](#s04-may-recordings),
+[S05](#s05-birth-encounter), [S06](#s06-depth-and-posture) and
+[S19A](#s19a-retagged-deployment) versions and terms above. No raw
+files or generated proof tables are included. Keep the original credits
+for field work, annotation and reuse.
+
+- **@GusevV1987**, [#88](theories/failed/third-click.md), the row
+  definitions, neighbours and transfer, and
+  [#159, timing-only labels](https://github.com/GusevV1987/whales2human/blob/24847fda80ec5415fbfd5b21f28602d592f7ea6a/theories/failed/third-click.md)
+  after [@vdor's #104](https://github.com/DenisSergeevitch/whales2human/pull/104).
+  Independently recompute the overlap chains and treat S05 as a table check.
+- **@Shalimov04**, [#308, choosing between rhythms](https://github.com/Shalimov04/whales2human/blob/621739b6390587723e0ebe64d7460ecf4ddf9c81/experiments/pace_choice.py).
+  Reimplement the tie rule and compare all 509 cases. These project
+  code revisions carry the [MIT license](LICENSE). The new bounds and
+  their interpretation belong to this submission.
+- **H. W. Kuhn**, [The Hungarian method for the assignment problem](https://doi.org/10.1002/nav.3800020109)
+  (1955), minimum cost via sign reversal. **G. Peyré and M. Cuturi**,
+  [Computational Optimal Transport](https://arxiv.org/abs/1803.00567v4)
+  (2020 revision), Remark 2.28, sorted matching. **E. Seneta**,
+  [The weighted median and multiple regression](https://doi.org/10.1111/j.1467-842X.1983.tb00390.x)
+  (1983), absolute loss.
+- **R. E. Tarone**, [A modified Bonferroni method for discrete data](https://pubmed.ncbi.nlm.nih.gov/2364136/)
+  (1990), attainable levels. **J. Hemerik and J. Goeman**,
+  [Exact testing with random permutations](https://doi.org/10.1007/s11749-017-0571-1)
+  (2018), Section 2 on group tests. **A. E. Yuan and W. Shou**,
+  [time-shift tests](https://doi.org/10.1371/journal.pbio.3002758)
+  (2024), Figure 2B on calibration. Method citations only. No article
+  text, figures or code from those papers are bundled.
 
 ## Adding credit
 
