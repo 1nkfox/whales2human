@@ -129,3 +129,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#372](https://github.com/DenisSergeevitch/whales2human/pull/372). No discovery changed. [T-372](theories/failed/trio-effort.md) missed both activity comparisons on one day.*
 
 *Reviewed 2026-12-21 in [#384](https://github.com/DenisSergeevitch/whales2human/pull/384). No discovery changed. [T-384](theories/failed/third-gap.md) failed both third-gap comparisons.*
+
+*Reviewed 2026-12-21 in [#385](https://github.com/DenisSergeevitch/whales2human/pull/385). No discovery changed. [T-385](theories/failed/buzz-arrival.md) found short leads incompatible with estimated travel on two reused pairs. The delayed warning lost on both.*

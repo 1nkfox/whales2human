@@ -53,3 +53,24 @@ with redirect_stdout(StringIO()) as out:
     api["boost_range"]("planted", p, np.array([v.y for v in cases], float))
 assert "0.05000000 0.00250000" in out.getvalue()
 print("Synthetic timing, cutoff, control, fit and boost checks passed.")
+
+# Later checks for the retrospective path audit. Place two synthetic
+# searches in one age/depth cell. Only the buzz is followed by an end.
+def path_audit(position):
+    a1 = mark(10, "a", s, s + 3000, True)._replace(xyz=position)
+    a2 = mark(11, "a", s + 60000, s + 63000)
+    b1 = mark(12, "b", s - 6000, s + 5000)
+    b2 = mark(13, "b", s + 54000, s + 80000)
+    with redirect_stdout(StringIO()) as log:
+        api["early"]({"182a": [a1, a2], "182b": [b1, b2]}, "182", True)
+    return log.getvalue()
+
+
+far = path_audit((30000, 0, 0))
+assert "rates_RC_buzz 0.0 1.0 difference 1.0" in far
+assert "'buzz_early': 1" in far and "at_most 1 of 1" in far
+assert "'buzz_early'" not in path_audit((1000, 0, 0))
+unknown = path_audit((float("nan"), 0, 0))
+assert "'buzz_unknown': 1" in unknown and "'buzz_early'" not in unknown
+assert "at_most 1 of 1" in unknown
+print("Synthetic near, far and missing path checks passed.")

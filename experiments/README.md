@@ -2597,3 +2597,15 @@ A separate local reconstruction used decimal timestamps, direct
 mark comparisons and explicit peer rotations. It recovered the
 293 assignments and forecasts. A second enumeration generated
 breakpoints separately for each margin and reproduced both bounds.
+
+## T-385 Buzz arrival and search endings
+
+[Report](../theories/failed/buzz-arrival.md) · [Plan](buzz-arrival/plan.md)
+· [Inputs, commands and checks](buzz-arrival/README.md)
+
+Using two previously studied Norwegian pairs, compare the 12 early
+endings in [#350](https://github.com/DenisSergeevitch/whales2human/pull/350)
+with modeled sound travel. Rebuild 6,874 later decisions and check
+the forecast on 75 and 143 warnings. The five-point increase raised
+Brier error by .006057 and .005487. Keep the four input files and
+the decision log outside the checkout.

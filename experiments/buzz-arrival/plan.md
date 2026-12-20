@@ -234,7 +234,7 @@ Removing one contributing B train can reverse the first (range
 −0.51 to +1.83), while the second stays positive (+1.18 to +2.67).
 The same-train and nominal-arrival subset also favored an increase
 on 186 (7/32, gain +.007654), but lost on 182 (4/37, −.006005).
-Both miss the floor of 30 non-ending warnings. Every early B hit
+Only 186 misses the floor of 30 non-ending warnings. Every early B hit
 and all delayed hit pairs passed the stated detection screen.
 B started its own buzz within one second after 0/3 and 5/9 early
 ends, 0/5 and 4/13 delayed ends.
@@ -262,3 +262,9 @@ need new observations. To document coverage, list missing position
 IDs and count the openings overlapping active runs, since the
 [S299R methods](../../SOURCES.md#s299r-regular-search-trains)
 warn of detector problems during sonar. No exclusions or new fits.
+
+**Reporting correction.** I initially wrote that both same-train
+plus arrival subsets missed the non-ending floor. Subtracting the
+hits gives 37 − 4 = 33 on 182 and 32 − 7 = 25 on 186. Only the
+favorable subset misses that floor. No score or threshold changed.
+The [replay](README.md) records the position and run checks.

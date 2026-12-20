@@ -439,6 +439,12 @@ def main(path, sheet, detail, clicks):
                     print("opening", k, group, status)
             print("detections", day, label, sum(counted[k].sum() for k in keys), dict(classes))
 
+    events = {e.row: e for seq in data.values() for e in seq}
+    missing = {k for k, e in events.items() if not math.isfinite(e.lat + e.lon)}
+    print("missing_positions", sorted(missing),
+          "early", sum(bool({b, a} & missing) for _, b, a, *_ in matches_seen),
+          "delayed", sum(bool({b, a, cue} & missing) for _, _, b, a, cue, _ in forecasts))
+
     records, varied, early_ends, settings = {}, {}, {}, {}
     for day, low, high, delay, sessions in [
         ("182", "17:17:16", "30:00:52", 30, [("22:18:00", "22:58:01"),
@@ -448,6 +454,16 @@ def main(path, sheet, detail, clicks):
     ]:
         lo, hi = 1000*sec(low), 1000*sec(high)
         settings[day] = delay, lo, hi, sessions
+        # A run at either tag does not establish exposure at the wearer.
+        def active(row):
+            s = events[row].start
+            return any(s < sec(end)*1000 and sec(start)*1000 < s+2000
+                       for start, end in sessions[1:])
+
+        print("active_run", day, "short_hits/warnings/delayed_hits",
+              sum(active(a) for tag, _, a, cue, _, y in matches_seen if tag[:3] == day and cue and y),
+              sum(active(a) for tag, _, _, _, a, _ in forecasts if tag[:3] == day and a),
+              sum(active(a) for tag, _, _, _, a, y in forecasts if tag[:3] == day and a and y))
         early_ends[day] = [(b, None) for tag, b, _, buzz, _, hit in matches_seen
                            if tag[:3] == day and buzz and hit]
         timing(data, day, lo, hi, starts, fast, three, matches_seen, paths)
@@ -487,4 +503,6 @@ def main(path, sheet, detail, clicks):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) != 5:
+        raise SystemExit("usage: check.py Supplement_data.csv sheet.zip frozen.log clicks.zip")
     main(*map(Path, sys.argv[1:]))
