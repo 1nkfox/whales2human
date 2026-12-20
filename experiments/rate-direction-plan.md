@@ -45,3 +45,24 @@ each occupied 30-minute B onset block. Also check all A full bins
 fine-filtered, and the subset where A ended after P. Report overlaps
 and individual misses. Require new encounters before promotion.
 Independently rebuild key counts, direction and primary scores.
+
+## After seeing the two losses and the reversal gains
+
+An early diagnostic subtracted nonconsecutive ltab identifiers to count
+bins. Replace this with actual group sizes and physical CSV line numbers.
+No changes to retained trials or forecast scores.
+
+Check whether the reverse improvement requires the correct order on
+the correct cue. Preserve the magnitude and all context. Rotate signs
+among distinct nonzero A contrasts on the same tag in onset order,
+keeping every use of A together. Use every nonzero rotation separately
+on each tag and all combinations within date. Count how many reversed
+losses are at most the actual reverse loss, including ties. Also
+compare to always adding the magnitude and always subtracting it.
+Check the sign learned by adding D to the standardized ridge fit on
+2005 only, keeping penalty and clipping. Show both test losses.
+
+Require reverse beating both constant signs and fewer than 5% as good
+rotations on both dates, with a negative fitted coefficient improving
+both dates, to suggest an independent follow-up. No change to the
+original verdict and no promotion from these recordings.
