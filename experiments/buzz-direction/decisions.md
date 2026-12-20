@@ -108,3 +108,30 @@ For 259 inspect both directions, blocks, prior activity and timing
 against nearby shifts. Use the derivative to bound the possible
 benefit of changing the weight in hindsight. These checks cannot
 overturn the decision.
+
+## Independent recount and additional checks
+
+The separate enumeration starts at the earlier record, checks both
+possible recipient histories on that edge and obtains the two contrasts
+from 2 × 2 tables. It agrees with the corrected reconstruction. Of
+745 missing transposes, 705 involved 255d as caller. The other failures
+were 29 baseline exclusions, nine edges and two unknown histories.
+
+Starting from A and solving the ridge fits by augmented least squares
+reproduced all 905 forecasts within 1e-9. Decision weighting saves
+.00136123. A common positive weight must be at least .14287153 by
+the tangent bound to save 1%. At that weight both 245 and 255 lose.
+The 259 gain is positive in both directions. Exchanging the cue flag
+with one two minutes earlier, one minute earlier, one minute later
+or two minutes later gives +.002406, +.025101, +.002804 and +.011351,
+all below +.044367. These substitutions keep roles, q and eligibility
+fixed and can use unavailable information.
+
+Six starts in 24 decisions warrant a check on dependence. Within each
+2019 recipient group contiguous baseline minutes at ≥20 m together,
+cutting at unknown marks. Count how many such stretches supply starts
+and how many contain both cue values. Also keep only the first eligible
+decision per B gap, resetting after a marked B minute or a break in
+that stretch. Check B's prior motion using the same ±10 m change bands
+as #339. These retrospective descriptions address dive phase and repeat
+opportunities. They are not another test set.
