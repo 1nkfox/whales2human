@@ -44,4 +44,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #101](https://github.com/DenisSergeevitch/whales2human/pull/101). No discovery changed. The [clock correction](theories/failed/pursuit-rate.md) changes 53 July 1 pairings or exclusions. Recent activity still beats adding peak rate.*
 
+*Reviewed 2026-12-20 in [#123](https://github.com/DenisSergeevitch/whales2human/pull/123). No discovery changed. See the [T-123 correction](theories/failed/duration.md#recording-origin-results) after #148. The [buzz duration forecast](theories/failed/duration.md) lost to shifted durations on both 2017 dates at similar depths and in the 2005 transfer prompted by the older attachment-clock result. The [movement check](theories/failed/duration.md#movement-result) also failed across dates.*
+
 *Reviewed 2026-12-20 in [#189](https://github.com/DenisSergeevitch/whales2human/pull/189). No discovery changed. The [T-189 identity-coda test](theories/failed/identity-reply.md) found that a 1+1+3 call did not help forecast when the other whale would call next (−0.0007 log10 error over seven dates, 349/1,000 shuffles as good). A post hoc review correction screens disputed wearer credits before splitting by wearer, and the verdict is unchanged.*
