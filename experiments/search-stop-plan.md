@@ -55,3 +55,21 @@ Move tag a in both roles by ±1 and ±2 seconds and rebuild. Delete
 each occupied ten-minute block of decision times in turn, anchored
 to joint start. Report exclusions, examples, directions and sensitivity
 to individual dates. Verify independently from the source CSV.
+
+## After the two positive nominal contrasts
+
+#350 found +4.94 and +4.83 percentage points, but moving 186a
+two seconds later gave −1.25 points. Keep the original verdict.
+Check how unusual the nominal timing is using all whole seconds
+10–120 earlier and later for tag a, rebuilding the entire selection.
+Compare each date and the two-date mean under independent shifts.
+Also give the 100 ms grid within ±2 s. These are stress settings,
+not measured clock errors.
+
+Hold the matched cells fixed and permute cue labels in each while
+preserving the buzz count. Enumerate the exact fraction reaching
+the observed weighted difference using hypergeometric counts.
+Check whether the nominal association holds when B's search age
+is matched within five-second bands rather than the broader bands.
+Report which matched endings enter or leave on July 5 at +2 s.
+These diagnostics use the same dates and cannot promote a discovery.
