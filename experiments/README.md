@@ -1923,3 +1923,54 @@ in each and their difference. Expect 7/14, 1/3 and 4/13 with
 differences .17435897, 0 and .04210526. Drop lines count estimable
 and total deletions then give extrema. Clock lines show tag, number
 of estimable shifts, extrema and nearest negative settings in ms.
+
+## Fourth click and age
+
+[T-337 report](../theories/failed/stage-lull.md) · [Plan](stage-lull-plan.md)
+· [Scorer](stage_lull.py) · [Recount](stage_check.py)
+
+Run from the repository root with CPython 3.14.6 and curl on PATH. Allow
+about 370 MB for the originals plus the virtual environment. Use an
+external directory. On Windows use the environment's `Scripts/python.exe`.
+
+```sh
+D="$(mktemp -d)"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+"$P" -IB experiments/stage_inputs.py "$D"
+"$P" -IB experiments/stage_lull.py "$D" --cases > "$D/dev.txt"
+"$P" -IB experiments/stage_check.py "$D" "$D/dev.txt"
+"$P" -IB experiments/stage_lull.py "$D" --cases --calf > "$D/calf.txt"
+"$P" -IB experiments/stage_check.py "$D" "$D/calf.txt" --calf
+```
+
+Use UTF-8 or ASCII for the score files. In Windows PowerShell use
+`& $P` to invoke the interpreter and replace each redirection with
+`| Set-Content -Encoding ascii "$D/dev.txt"` or its calf equivalent.
+The [fetcher](stage_inputs.py) checks SHA-256.
+For manual retrieval use [these two table links and hashes](lead-runs/inputs.tsv)
+for [S01](../SOURCES.md#s01-dominica-dialogues) and
+[S19A](../SOURCES.md#s19a-retagged-deployment), saved as `S01.csv`
+and `S19A.csv`. Place the original [S06 v2](../SOURCES.md#s06-depth-and-posture)
+MAT files under `S06/`. Use [motion.tsv](lead-runs/motion.tsv) for 114b,
+061b, 085a, 090a, 133b and [inputs.sha256](inputs.sha256) for 119b,
+078c. Manually check the stage labels against [S-T18 Table 1](../SOURCES.md#s-t18-tag-wearers)
+and the authors' identification of Calf J in the results. No manual
+event scoring.
+
+The `case` lines give tag, S01 and S19A rows (header 1), five-minute
+block, shortening x, actual log movement change, History, Common,
+Extra lull and squared error saved. A negative saving is a miss.
+Expect 983 adult cases in both runs, counted once, then 28 juvenile
+and 108 calf cases. Initial gains −.049784723 and −.102204566.
+After excluding three disputed adult histories, expect MSEs
+.323189889 → .372796893 and .527536569 → .629797087.
+
+The scorer replaces future sensor samples with missing values to check
+the predictors. The checker rebuilds the cases using decimal times,
+scalar vector distances and an augmented least-squares fit. It checks
+each printed prediction within 6×10⁻⁹. It fits nonnegative steps for
+the hindsight bound and counts rotations with a separate partition of
+blocks. Expect 166/285 and 475,792,223/8,001,504,000 for the primary
+comparison, including ties within 10⁻¹² of the mean gain.
