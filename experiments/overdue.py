@@ -23,6 +23,37 @@ def split(row):
             and 100 <= c <= 200 and 100 <= d <= 200 and 5*(a+b) >= 7*(c+d))
 
 
+def repeats(rows, order, pos):
+    """Post hoc necessary-condition check, separate from the original score."""
+    first = rows[order[pos]]
+    roles = {first["Whale"], rows[order[pos+1]]["Whale"]}
+
+    def timer(role, before):
+        k = next(k for k in reversed(order[:before]) if rows[k]["Whale"] == role)
+        return max(gaps(rows[k]))
+
+    end = start(first) + 16000
+    window = [k for k in order if start(rows[k]) <= end]
+    n, used = pos + 2, 0
+    while n < len(window) and used < 3:
+        i = window[n]
+        if n + 1 < len(window):
+            j = window[n+1]
+            x, y = rows[i], rows[j]
+            lag = start(y) - start(x)
+            if ({x["Whale"], y["Whale"]} == roles and 0 < lag <= 1500
+                    and split(x) and split(y)):
+                print("  repeat", i, j, "roles", x["Whale"], y["Whale"], "lag", lag)
+                for name, before in [("updated", n), ("fixed", pos)]:
+                    limit = timer(x["Whale"], before)
+                    print("   ", name, "B1 slack", lag-limit, "A2 slack", gaps(x)[0]-limit)
+                n += 2
+                used += 1
+                continue
+        print("  unpaired", i)
+        n += 1
+
+
 def audit(path):
     if hashlib.sha256(path.read_bytes()).hexdigest() != SHA:
         raise ValueError("Expected the S01 dialogues CSV listed in SOURCES.md")
@@ -58,6 +89,7 @@ def audit(path):
             yield rule, p["date"], rec, alarm, split(b)
         print()
         if split(a) and split(b):
+            repeats(rows, order, pos)
             print("  max slack less 0/10/25/50 ms:", *(lag-max(g)-x for x in (0, 10, 25, 50)))
 
 

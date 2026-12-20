@@ -108,3 +108,5 @@ python3 -I experiments/overdue.py "$D/S01/sperm-whale-dialogues.csv"
 Expect [13 pairs](../theories/current/overdue.md), 2/3 opening-max hits,
 2/7 first-gap hits and 1/2 whole-coda hits. Slack is B's lag minus the
 timer in milliseconds. An alarm also requires A's second click still pending.
+The separate repeat check prints four negative updated B1 margins and
+one negative frozen B1 margin. A negative A2 margin also vetoes an alarm.

@@ -69,6 +69,42 @@ local prevalence but breaks alignment with A and does not control for
 shared tempo changes. Overlapping histories and one positive date preclude
 a reliable across-encounter estimate.
 
+## Does the timer work again on the next call?
+
+**Exploratory follow-up after viewing both sequences.** The original
+test concerns the switch only. If B must wait out the longest opening
+gap of the latest A call *on every repetition*, the next starts provide
+a counterexample without assuming a minimum response time.
+
+In each REC scan the next 16 s from the switch for up to three further
+non-overlapping adjacent split-five pairs of the same roles, lag >0 and
+≤1.5 s. Advance one row on a mismatch, two on a match. Compare updating
+the timer each time with freezing each role's last regular timer before
+the switch. Slack is the later start minus expiry, in ms.
+
+| S01 lines | Earlier → later role | Lag | Updated slack | Frozen slack |
+| --- | --- | ---: | ---: | ---: |
+| 1787 / 1788 | 2 → 1 | 10.1 | −274.35 | −154.37 |
+| 1919 / 1920 | 1 → 2 | 140.3 | −128.57 | +18.10 |
+| 1921 / 1922 | 1 → 2 | 128.5 | −122.38 | +6.30 |
+| 1923 / 1924 | 2 → 1 | 181.8 | −79.71 | +59.92 |
+
+Rows 1786, 1789 and 1790 were unpaired. **All four starts precede
+the updated deadline**, even allowing 1 ms timing error. At 1919 and
+1921 the same roles continue in the original order, then reverse at
+1923. Even keeping 122.2 ms fixed for role 1 leaves only 6.3 ms at
+1921. At 1787 both timers fail, subject to the weaker attribution in
+that recording. The two annotated first gaps there differ by 25.23 ms,
+inconsistent with an exact constant-delay copy, but overlapping clicks
+could still have been misassigned.
+
+These are four selected repetitions on the same date, outside W03's
+regular-history condition. They rule out using the updated timer on
+every pair under the stated assumptions. They cannot distinguish a
+one-time cue followed by repetition from prior coordination. No original
+score changed. A separate integer-time calculation checked all four lags
+and both sets of deadlines.
+
 ## Limits and next test
 
 This is an exploratory timing bound on already selected adjacent pairs.
