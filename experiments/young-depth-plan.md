@@ -131,3 +131,32 @@ floor(third arrival / 300). For clock shifts move only the movement
 windows. Check prior movement on each case, including whether a forecast
 of deepening preceded any visible descent. Quantify within-block
 uncertainty without treating separate bouts as new animals.
+
+## After development, before Jonah
+
+Scorer 372416e. Tweak lost .015268 m vs H over 14 cases, six improved,
+seven worse and one tie. Removing a block can flip the sign. Five adult
+dates lost .052270 m on average. The fixed rule already fails in Tweak.
+Continuing speed beat H on every date, including Tweak (.428575 vs .812547).
+In two adult recordings, rotating only current spans produced small
+tails despite worse error than H. It can destroy the similarity between
+consecutive spans, making the shuffled adjustments larger.
+
+Add these diagnostics before the spent-date score, without changing any
+selection or primary prediction.
+
+1. Apply the same adjustment to continuing speed. Repeat the hindsight
+   calculation there. Compare the sign of the depth residual with the
+   predicted direction of adjustment for both baselines.
+2. Rotate the **whole signed change** inside each block to hold the size
+   distribution fixed. Show this tail alongside the planned one.
+3. Distinguish blocking by file time from deleting a whole run. Split at
+   gaps over 60 s between scored decisions and report each run's impact.
+   Compare the changes for first-three spans getting shorter and longer.
+   For each young tag, show the result limited to cases where both
+   openings are isolated and stay on one role in one REC.
+4. Audit 133b's sensor coverage against the published dive profile.
+   Report lost time and the conflict between the paper's seven deep dives
+   and eight sustained >50 m excursions seen in the coarse pressure check.
+   Check the result dropping the last excursion as a sensitivity only.
+   Do not use the adult's clock or a fitted timing offset.
