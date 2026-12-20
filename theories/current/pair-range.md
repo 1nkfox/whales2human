@@ -1,6 +1,6 @@
 # Do two tagged whales draw closer while one of them calls?
 
-[T-297 · [#297](https://github.com/DenisSergeevitch/whales2human/pull/297)](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · [T01](dive-intention.md) · @Takexito · 2026-12-20 · exploratory, reused recordings
+[T-297 · #297](https://github.com/DenisSergeevitch/whales2human/pull/297) · [T01](dive-intention.md) · @Takexito · 2026-12-20 · exploratory, reused recordings
 
 **Not supported, and the formal verdict is inconclusive.** Some codas were
 recorded on two tags worn by different whales the same day. We used their
