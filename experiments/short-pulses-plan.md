@@ -109,3 +109,15 @@ the same reduction on unflagged calls. Inspect adjacent matched
 offsets and decoys around 3648. Keep these as challenges, with
 no refitting, threshold changes or new predictions. Freeze the
 original scoring code and use the same rule once on 103a.
+
+## After replay
+
+Replay lost 0.75327 m on ten alerts. The first independent recount
+found 630 vs 632 development cases. It counted marks on the same
+row as competing, whereas the scorer checked other series. S01
+556, 1671 and 1672 put click four only 0.1–3.2 µs after click
+three. With the original interpretation the recount agreed on
+632 + 37. Preserve the stricter exclusion, rerun spacing and
+check both versions. Also test clock shifts with unchanged acoustic
+selection, and check timing links against reversed gap order. These
+are sensitivities on the same recordings.
