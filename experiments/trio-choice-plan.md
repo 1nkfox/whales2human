@@ -52,3 +52,27 @@ Apply marker shifts to labels alone and require the shifted row.
 The lead limits temporal leakage even with asynchronous Norwegian
 boundaries. The target window starts at the last recipient sample,
 so part of its first minute may already have passed at t.
+
+## Rotation audit after the result
+
+Exploratory sensitivity only. Both dates, errors and all cases are
+already visible at a1c04d2. Keep the decision, cases and update fixed.
+The source-only rotation beat the unconditional update but lost to true
+marks. A rotation can put a feeding mark from a level segment on a
+transit or reverse which companion is nearer. Test how much of the
+apparent timing advantage remains when preserving those conditions.
+
+First locate observed loss in the full product of per-source circular
+shifts, allowing zero for each. Count ties within 1e-9 m as favorable
+to the control. This describes offsets on eligible rows, not a p-value.
+Then partition each source by nearer tag, source depth change over
+the cue bin (below -30, within +/-30, above 30 m per minute, a 0.5 m/s
+transit screen), and whether motion predicts positive relative closure.
+Compute expected loss over uniform shifts including identity within each
+cell. Keep singletons fixed. Report the exact decomposition of the
+source-only advantage (also including identity) into change in control
+and residual advantage, plus counts in cells with both labels.
+Require at least half the marks in mixed cells on each date and positive
+residual advantage even omitting any source before calling the advantage
+robust to this check. Otherwise report limited support or reversal.
+No new prediction or new data. No rescue of the failed rule.
