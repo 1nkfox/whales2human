@@ -81,3 +81,44 @@ Replay target with Python, NumPy, SciPy and SoundFile.
 ```sh
 python3 -I experiments/pacific_arrival.py "$D" --details
 ```
+
+## Pulse audit before forecast scores
+
+On July 16 at 03:48 the secondary triplet (channels 4–6) has much
+cleaner pulses than channel 3. A preliminary half-second block
+screen at 2.8× background found 434 peaks on 5, with 358 showing
+agreement on 4 and 6. The 1−5 delays of coherent arrivals cluster
+and drift slowly. No forecasts scored. Use five successive files
+per group and one per visual control. Restart each minute.
+
+- Causal 3–20 kHz bandpass at 500 kHz, retain every fifth sample.
+  Pick 0.28 ms RMS peaks on 5 within ±4 ms, ≥2.8 times the recent
+  0.5 s median, updated every .05 s. Match 0.9 ms waveforms with
+  normalized correlation of either sign. Require 4 and 6 within
+  .73 ms, absolute r ≥.70, opposing delays within .04 ms of
+  symmetry. Project the average slope along the nominal 1–5
+  spacing in the workbook. Search ±4.2 ms around that 1 delay
+  subject to aperture/1400 m/s and a +22 ms cutoff. Require
+  channel 1 at |r| ≥.60 and one of 2 or 3 at ≥.60 within .10
+  or .15 ms of the predicted delay from 1. Require that match
+  and the search windows to fit within the 25 ms allowance.
+  No requirement to see A's or B's *next* click for detection.
+- Attach to a unique path within .15 ms of last 1−5 delay
+  (≤2 s old). Merge pulses within 40 ms on that path. If multiple
+  paths fit, retire those tracks and start anew. For separate paths
+  require ≥1.2 ms difference in 1−5 delay throughout the last four
+  pulses, reject three aligned previous clicks within 5 ms under
+  any constant shift. Use the latest two four-pulse histories for
+  eligibility and median projections. Resolve ties by the number
+  of consecutive preceding regular intervals within 15% of each
+  path's three-gap median, then recency.
+- Stop issuing 2.1 s before each file ends. Score only the first
+  same-path return, if available after processing and within 2 s.
+  Missing outcomes might be missed detections. Check the triangle
+  bound on average gains assigning each missing return ±10 ms gain
+  if present. Exclude scored B returns within 25 ms of an observed
+  A pulse for a masking diagnostic, acknowledging hidden collisions.
+  Report a diagnostic using times at 1 on these same cases. Compare
+  two-path opportunities before phase and follow-up exclusions per
+  minute across group and control dates. If both transfer dates
+  lack scores, the mean is undefined. Never replace a date.
