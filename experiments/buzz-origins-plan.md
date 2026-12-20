@@ -107,3 +107,39 @@ unshifted May rematch. Count origins assigning that **same sample**
 to different proxies. Retain misses. A plotted strip describes
 adult search activity and cannot verify a buzz. This audit changes
 no forecast. Keep the full 30-pass series.
+
+## Results and independent checks
+
+[Original plan](https://github.com/lazarevtill/whales2human/commit/fb494b79b9f9f76d143e03b6bfe7b704e360e778)
+· [Shared origins](https://github.com/lazarevtill/whales2human/commit/18ba89f29da9a9f32d8b98dec46ee1f26af83390)
+· [Omissions](https://github.com/lazarevtill/whales2human/commit/b1c727b48daa2d346ff7bb82196bb2e2a9393a00)
+· [Timing audit](https://github.com/lazarevtill/whales2human/commit/6bcd545296bbd6fc94abb23a1958c037c25fb442)
+· [All passes](../theories/failed/buzz-origins.md#all-30-passes).
+
+No arrival test was possible. The proxy comparisons remained below
+the support threshold. A syntax error in the secondary summary
+stopped that run before scoring and was fixed in ee3119b. All prior
+pairs and scores were unchanged. A truncated GitHub response interrupted
+one inventory refresh. A complete rerun of the thirty individual passes
+matched the batch pair and score lines. Retries do not count as passes.
+
+Codex separately read PDF path operators for the calf marks as in
+the [earlier check](buzz-arrival-plan.md#decision-record), LATTE
+rectangles via [the second reader](buzz_turn_check.py), and symbol
+centres using [#174](gulf_ascent.py). Rebuilt the intervals using
+explicit timestamps and integer sample indices (25 ticks per two
+seconds on J). Computed signed travel and peaks directly from the
+tracks. Applied the calipers to city-block distance matrices and
+repeatedly removed the cheapest available row and column. A dense
+linear assignment maximizing the number of eligible disagreements
+checked the sparse matching bound. Applied the odds multiplier
+directly to the base probability.
+
+All 1,260 configurations (60 origins × 7 date or omission sets × 3
+timings) agreed on eligible counts, labels by count, 12,512 matched
+pair entries including repeats, outcomes, bounds and losses to six
+decimals. No pace fraction differed by more than .000025. A separate
+index search on J's pressure confirmed the 2727.52 and 16251.76 s
+extremes. Same analyst, same data. A clean export in the pinned
+environment reproduced the earlier slowing log and new full output
+byte for byte. Search counts replayed from the saved metadata.

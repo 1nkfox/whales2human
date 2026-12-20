@@ -10,7 +10,9 @@ The second whale's own history gave the lowest average error.
 Retire this specific adjustment. The [continuous turn test](#does-the-other-whale-reverse-direction)
 below found five informative comparisons. Prior slowing made the same
 choices as the buzz in all five. [Matching on earlier slowing](#does-the-buzz-add-anything-beyond-prior-slowing)
-left one informative comparison in 18 pairs.
+left one informative comparison in 18 pairs. [Moving the minute boundary](buzz-origins.md)
+assigned two different adult buzzes to the same calf turn. Neither
+arrival was verified.
 
 [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300)
 · @lazarevtill with OpenAI Codex · [plan and decisions](../../experiments/buzz-level-plan.md)

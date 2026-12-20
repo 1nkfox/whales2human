@@ -2778,3 +2778,48 @@ rules, drop fraction limits, drop separation, then drop both.
 They use outcomes only to count possible comparisons.
 Verify the nonfocal asterisks against Isojunno et al. Table 3.
 No manual case choices. The archive search is time dependent.
+
+### Moving the minute boundary
+
+[Report and 30 passes](../theories/failed/buzz-origins.md)
+· [Plan and checks](buzz-origins-plan.md)
+· [Source screen](../SOURCES.md#s300p-paired-recording-search).
+Use the same `G`, `D`, Python 3.13 and pinned environment `P` as
+[the reversal replay](#reversals-during-vertical-travel).
+Run from the root. Only the two Gulf PDFs and the Dominica inputs
+are needed to score. Keep data and logs outside the checkout.
+
+```sh
+V="$HOME/whales2human-inputs/T300-origins"
+mkdir -p "$V"
+"$P" -m experiments.buzz_origins "$G" "$D" --pairs > "$V/turns.log"
+grep -E '^(origins|opposed|gain vs shift|both dates|May omit)' "$V/turns.log"
+grep '^locator ' "$V/turns.log" | awk '{print $3,$5,$6,$7}' | sort | uniq -c
+"$P" -m experiments.buzz_search "$V" --titles > "$V/search.log"
+```
+
+Use `--pass-number 22` to replay just origins 21 and 51. Without
+that switch expect 30 passes and 1,260 scores including undefined
+ones. Gulf gains at 27 origins and May at 26. After omitting the
+two known examples and rematching, May gains at 11. The locator
+summary gives 13 and 7 views of the 2727.52 s maximum assigned to
+two different marks, 4 at 2731.2 s and 35 comparison turns at 16251.76 s.
+
+- `score` gives origin in seconds, date, shift in minutes, total
+  decision ticks across recipients including edges, travel passes,
+  retained after the pre-cue check and any omission, one and two
+  marked companions, pairs, informative pairs, maximum possible
+  informative pairs, slowing and combined losses and sign of saving.
+  Unmarked count is retained minus both marked counts. The first two
+  counts precede any omission. Suffixes name the omitted panel or
+  known May examples. A negative shift advances the marks.
+- `pair` gives origin, date, shift, recipient, marked and comparison
+  minutes, their turn flags and final pace fractions. Multiply each
+  minute by 60 and add the origin for local Gulf or calf-file seconds.
+  `locator` gives origin, those two minutes, turning minute, time of
+  extreme and adult proxy time(s) in calf-file seconds after rematching.
+- The separate metadata search caches responses. Use an empty external
+  folder to refresh. Each query gives hits and new DOIs followed by
+  first-seen titles. Inspect the descriptions and original inventories
+  for both tags, timing and coverage as in the source screen. That
+  judgement is manual. The live catalog and PR list can change.
