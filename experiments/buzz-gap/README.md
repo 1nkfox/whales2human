@@ -32,3 +32,41 @@ Synthetic checks before transfer covered the 30 s boundary, a tenth of
 a second on either side, no backfilling, invalid coverage, missing
 follow-up and unchanged features after changing B’s outcome and future
 strokes. Only the earlier calendar years remain for this transfer.
+
+## Frozen transfer and a follow-up check
+
+[Scorer before transfer](https://github.com/9yocat-rgb/whales2human/commit/126175059df1e839f74222f26e9a7f9f86959373).
+The first run gave 129 ordered cases, 118 B boundaries and 40 B gaps.
+Brier .292920 with both histories, .285974 with the cue, .288230
+rotated and .265351 with B alone. The stricter history guard changed
+the gain from +.006947 to −.016050. The three groups have 95, 9 and
+14 decisions. **Inconclusive** under the unchanged minimum of 20 per
+group. These dates are now spent. A break need not mean a silent
+minute. There was positive buzz time in 16 of 58 distinct A breaks
+and 12 of 40 B gaps.
+
+Why did adding the break help on average when the raw gap fraction
+was lower after a break (16/61 vs 27/68 ordered cases)? A higher
+background probability of gaps than in 2019 could reward raising
+the forecast even when the particular minute carries little information.
+Before computing additional diagnostics, keep the forecasts and test
+these alternatives one at a time on the same cases.
+
+1. Average probabilities across all cyclic shifts including the observed
+   order, once per direction and once per direction within each ten-minute
+   UTC block of B decision times. This hides exact timing while keeping
+   break frequency. Count all combinations of direction shifts with
+   loss at most the observed loss, ties included. A descriptive reference
+   only. The directions are dependent and shifts preserve order only on
+   the eligible sequence. The averages use later cues and cannot be deployed.
+2. On the B-only neighbors already used, apply the same .10 update
+   with the break frequency among those 25 peers. Check 2019 first and
+   then the same seven transfer tags. This isolates sensitivity to
+   the choice of baseline. Treat both as exploratory checks.
+3. Identify the influence of individual B decisions and time blocks
+   in the small groups, cases crossing an exposure boundary on either
+   tag and cases using a disputed start flag. Check positive buzz time
+   against overlapping annotated intervals. No relabeling or imputation.
+
+Use a separate implementation to reconstruct windows, probabilities and
+losses. No sensitivity result can upgrade the primary verdict.
