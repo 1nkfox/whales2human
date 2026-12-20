@@ -183,6 +183,82 @@ def audit(path, details):
     return readings
 
 
+def shared(cases, readings):
+    """Require both previous series. Never request the target's recount."""
+    kept = []
+    for c in cases:
+        missing = [b.key for b in (c.p, c.a) if b.key not in readings]
+        if missing:
+            print("omit forecast", c.b.key, "no recount for", *missing)
+        else:
+            kept.append(c)
+    return kept
+
+
+def usage(cases, readings):
+    for day in sorted({c.b.day for c in cases}):
+        group = [c for c in cases if c.b.day == day]
+        for role, marks in [("A", [c.a for c in group]), ("P", [c.p for c in group])]:
+            counts = Counter(b.key for b in marks)
+            print("usage", day, role, len(marks), len(counts), end="")
+            for label, condition in [
+                ("peaks", lambda b, m: b.peaks != m.peaks),
+                ("max", lambda b, m: b.rate != m.maximum),
+                ("above", lambda b, m: b.rate > m.maximum),
+                ("one_click", lambda b, m: m.one_click),
+            ]:
+                keys = {b.key for b in marks if condition(b, readings[b.key])}
+                print("", label, sum(counts[k] for k in keys), len(keys), end="")
+            print()
+
+
+def refit(train, test, readings, recount, rate, details):
+    def change(b):
+        m = readings[b.key]
+        maximum = {"original": b.rate, "cap": min(b.rate, m.maximum), "full": m.maximum}[rate]
+        return replace(b, peaks=m.peaks if recount else b.peaks, rate=maximum)
+
+    def revise(cases):
+        return [replace(c, p=change(c.p), a=change(c.a)) for c in cases]
+
+    print("counts", "recount" if recount else "original", "maximum", rate)
+    training, cases = revise(train), revise(test)
+    models = [parent.fit(training, n) for n in (10, 20, 21)]
+    parent.report("train", training, parent.predict(training, models, details))
+    losses = parent.predict(cases, models, details)
+    parent.breakdown(cases, losses)
+    parent.report("test", cases, losses)
+    if rate != "original":
+        return
+    parent.rotations(cases, models[-1], losses)
+    if recount:
+        for day in (parent.JUL1, parent.JUL5):
+            uses = Counter(c.a.key for c in cases if c.b.day == day)
+            for key, n in uses.items():
+                if n == max(uses.values()):
+                    parent.report(f"omit {key} x{n}", cases, losses, lambda c: c.a.key != key)
+        for label, keep in [("fine A", lambda c: c.a.fine),
+                            ("buffer P", lambda c: c.b.start - c.p.end >= 30),
+                            ("P after A", lambda c: c.p.start > c.a.end)]:
+            parent.report(label, cases, losses, keep)
+            for day in (parent.JUL1, parent.JUL5):
+                parent.report(label+" "+day, cases, losses, lambda c: c.b.day == day and keep(c))
+
+
+def replay(records, readings, details):
+    groups = [parent.select(records, day, details=details)
+              for day in (parent.TRAIN, parent.JUL1, parent.JUL5)]
+    train, test = groups[0], groups[1] + groups[2]
+    print("original T-119")
+    models = [parent.fit(train, n) for n in (10, 20, 21)]
+    parent.report("parent", test, parent.predict(test, models, details))
+    train, test = shared(train, readings), shared(test, readings)
+    usage(train + test, readings)
+    for rate in ("original", "cap", "full"):
+        for recount in (False, True):
+            refit(train, test, readings, recount, rate, details)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
@@ -191,3 +267,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
     records = parent.read(args.archive, test=True)
     readings = audit(args.archive, args.details)
+    if not args.audit_only:
+        replay(records, readings, args.details)
