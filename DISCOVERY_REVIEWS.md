@@ -131,3 +131,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#384](https://github.com/DenisSergeevitch/whales2human/pull/384). No discovery changed. [T-384](theories/failed/third-gap.md) failed both third-gap comparisons.*
 
 *Reviewed 2026-12-21 in [#387](https://github.com/DenisSergeevitch/whales2human/pull/387). No discovery changed. [T-387](theories/current/gap-transfer.md) had only four usable April updates.*
+
+*Reviewed 2026-12-20 in [#81](https://github.com/DenisSergeevitch/whales2human/pull/81). No discovery changed. A [two-tag check and timing forecast](theories/current/two-tag-order.md) found too few clear pairs and no reliable gain from the previous opening gap.*
+
+*Reviewed 2026-12-21 in [#395](https://github.com/DenisSergeevitch/whales2human/pull/395). No discovery changed. [T-395](theories/current/role-arrival.md) found role labels matching arrival differences in one two-tag recording and no contrast to test in 37 of 41. It is an audit of labels on recordings already examined.*

@@ -2140,6 +2140,22 @@ The separate transfer uses only sw103a on 12 April 2016 from S22. Run the same c
 python3 -I experiments/opening_wait.py "$D/S01/sperm-whale-dialogues.csv" "$T" --transfer --trace
 ```
 
+### Roles and arrival difference
+
+[T-395](../theories/current/role-arrival.md) asks whether calls with different `Whale` roles reach the two tags with different arrival differences. It needs only [S01](../SOURCES.md#s01-dominica-dialogues) and reuses `load()` and `copies()` from the first script above. Standard library, no manual labels, about ten seconds.
+
+```sh
+python3 -I experiments/role_arrival.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect **319** calls in **41** recordings and **526** qualifying pairs, with **37** recordings showing no contrast. On the other four, different roles are separated in **29/63** pairs and the same role in **5/89**, a gap of +0.404 against shuffled labels at p = 0.0002. The decision line reads `roles track arrival difference`. Leaving out 2015-04-01 gives 4/38 and 5/69, p = 0.2870. Five same-role pairs more than 2 ms apart are listed with their rows.
+
+- A recording is one pair of full `REC` values, one per tag. Each line shows separated over all pairs of that kind. `*` marks a recording with at least one pair above 2 ms.
+- The first line is a synthetic check: two labelled sources 5 ms apart must score a gap of 1.
+- The script checks [the counts per recording](role-arrival-recordings.csv). `--write` regenerates them. `max_contrast_ms` is the largest contrast among qualifying pairs.
+- `--pairs FILE` writes every qualifying pair as tags, recordings, row on A and B of the earlier and the later call, contrast in units of 0.1 ms, and `different`, `same` or `mixed`. Keep that file outside the checkout. An independent implementation matched all 526 lines.
+- The shuffle uses a fixed seed, so p values repeat exactly. The last block, a 0.5 ms contrast, was added after the planned count.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
