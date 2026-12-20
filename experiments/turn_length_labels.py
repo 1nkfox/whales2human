@@ -10,6 +10,11 @@ Checks what the turn-length roles can and cannot mean. It changes no score.
    on both tags with different IDN values, i.e. two different wearers are credited
    with the same sound. The within-segment 10 ms conflict rule of turn_length.py
    only looks at one tag and cannot see this.
+2. The S05 overlap rule from PR #159. Within each recording, process codas by
+   start (ties by row order). A coda gets SegmentWhale 1 when no earlier coda is
+   still active at its start (an end exactly at the start counts as active);
+   otherwise it gets the largest active label plus one. If this reproduces the
+   labels, S05 label 1 is a timing class, not a speaker identity.
 
 Usage: python3 -I experiments/turn_length_labels.py D
 D holds S01/sperm-whale-dialogues.csv, S05/Haifa_annotations.csv and
@@ -92,9 +97,28 @@ def runs_of_targets(segs, rows):
     return res
 
 
+def s05_rule(s05):
+    """Return (labels reproduced, labels, recordings, label-1 count, mismatches)."""
+    ok = n = ones = 0
+    bad = []
+    for rec, codas in s05.items():
+        active = []
+        for c in sorted(codas, key=lambda c: (c["start"], c["row"])):
+            active = [(e, lab) for e, lab in active if e >= c["start"] - 1e-6]
+            lab = max(lab for _, lab in active) + 1 if active else 1
+            active.append((c["end"], lab))
+            n += 1
+            ones += lab == 1
+            if str(lab) == c["role"].strip():
+                ok += 1
+            else:
+                bad.append((rec, c["row"], c["role"], lab))
+    return ok, n, len(s05), ones, bad
+
+
 def main():
     D = sys.argv[1]
-    s01, _ = tl.load(D)
+    s01, s05 = tl.load(D)
     dev, _, _ = tl.targets(s01, 10.0)
     twice = claimed_twice(D, s01)
     ncod = sum(len(v) for v in s01.values())
@@ -109,6 +133,11 @@ def main():
     hit = [x for x, rows in runs_of_targets(s01, dev) if rows & set(twice)]
     print(f"retained targets whose A or B run contains such a coda: {len(hit)} of {len(dev)}")
     print("  by date:", dict(Counter(x["date"] for x in hit)))
+    ok, n, nrec, ones, bad = s05_rule(s05)
+    print(f"S05 overlap rule (#159): {ok} of {n} SegmentWhale labels reproduced in {nrec} recordings; "
+          f"label 1 = no active call: {ones}; mismatches: {len(bad)}")
+    for b in bad[:10]:
+        print("  mismatch", b)
 
 
 if __name__ == "__main__":

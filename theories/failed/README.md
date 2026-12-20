@@ -28,6 +28,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-119 · More peaks in one whale's buzz predict more variable tilt in another](buzz-peaks.md) | After clock correction, error fell 0.24% on July 1 and rose on July 5. The learned effect was negative. | Track received clicks, prey depth and prior tilt continuously. |
 | [T-101 · A high peak rate predicts more pursuit effort on another tag](pursuit-rate.md) | Losing on two days, the update gained on July 5 only until more history was included. | Check recording origins. The attachment clock places 27 suspected future cues before B. |
 | [T-123 Intervening buzz predicts duration](duration.md) | Shifted durations had lower error on both dates and in the 2005 transfer. | The vertical movement forecast also failed across dates. |
-| [T-161 · A long run invites a long run](turn-length.md) | Runs of annotated roles, not identified whales: adding A's run length lost on 5 of 7 dates (−.00077, shuffle p .915). The transfer encounter had almost no long A runs. | Count closed runs only. Treat open runs as unknown, not short. |
+| [T-161 · A long run invites a long run](turn-length.md) | Runs of annotated roles, not identified whales: adding A's run length lost on 5 of 7 dates (−.00077, shuffle p .915). The transfer encounter was uninformative: its labels follow from an overlap rule (#159), not speakers. | Count closed runs only. Treat open runs as unknown, not short. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

@@ -993,7 +993,10 @@ not in the plan, changes no score) also reads the SHA-256-checked
 `D/S19A/`. Expect 43 of 2,491 development codas credited to two different
 wearers on simultaneous tags (35 on 2014-04-29, 8 on 2015-03-31), including
 rows 2092 and 2093 (own IDN 5560, sw090b001_3840 IDN 5151), and 3 of 686
-retained targets touching them (all 2015-03-31).
+retained targets touching them (all 2015-03-31). It then applies the
+[#159](https://github.com/DenisSergeevitch/whales2human/pull/159) overlap rule
+to S05 and should print 5,731 of 5,731 `SegmentWhale` labels reproduced in 17
+recordings (3,969 label 1), 0 mismatches.
 
 ## Contributions
 
