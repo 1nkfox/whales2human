@@ -164,3 +164,39 @@ def run(paths):
         print("counts", dict(counts))
     report(minutes)
     report(minutes, True)
+
+
+def waveform_check(path):
+    # Post hoc check at original sample rate, independent short-pair searches.
+    stamps = [4515037, 4661849, 4802338, 4722433, 4765104, 4808606, 4852495]
+    with sf.SoundFile(path) as stream:
+        stream.seek(44*500000)
+        x = stream.read(5*500000, dtype="float64")
+    for i, stamp in enumerate(stamps):
+        tick = stamp*5 - 44*500000
+        delays = []
+        for k, t in [(0, tick), (3, tick + (-623 if i < 3 else 98)*5)]:
+            ref = x[t-150:t+150, k]
+            y = x[t-525:t+525, k+1]
+            ref = ref-ref.mean()
+            y = y-y.mean()
+            scale = np.sqrt(np.convolve(y*y, np.ones(300), "valid")*(ref@ref))
+            corr = np.correlate(y, ref)/np.maximum(scale, 1e-20)
+            delays.append((2*(int(corr.argmax())-375), round(float(corr.max()), 3)))
+        print("raw us", stamp, delays)
+
+
+if __name__ == "__main__":
+    root = Path(sys.argv[1])
+    manifest = Path(__file__).with_name("array-pace.sha256")
+    files = []
+    for line in manifest.read_text().splitlines():
+        expected, name = line.split()
+        path = root / name
+        with path.open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != expected:
+                raise ValueError(name)
+        files.append(path)
+    waveform_check(files[0])
+    for vessel in ("1705", "1706"):
+        run([f for f in files if f.name.startswith(vessel)])

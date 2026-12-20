@@ -96,3 +96,27 @@ The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 1
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
+
+## Array pace
+
+[Plan](array-pace-plan.md) and [report](../theories/current/array-pace.md).
+Use Python 3.11+ (tested 3.14.7), NumPy 2.4.6 and SoundFile 0.14.0
+(libsndfile 1.2.2). In Bash, with these dependencies installed, download
+the six [NOAA S08](../SOURCES.md#s08-hawaiian-array) files outside the clone.
+
+```bash
+D="$HOME/whales2human-inputs/S08"
+mkdir -p "$D"
+while read -r digest file; do
+  curl -fLsS "https://storage.googleapis.com/noaa-pifsc-bioacoustic/${file%%_*}_FLAC/$file" -o "$D/$file" || exit 1
+done < experiments/array-pace.sha256
+python3 experiments/array_pace.py "$D"
+```
+
+The script checks SHA-256, prints the full-rate counterexample audit,
+then every forecast and all minute summaries. Each case gives three A
+times, three B times and the target in 10 microsecond ticks from file
+start, direction order, delay vectors and absolute errors in ms (B mean,
+toward A, last B, rotated). Expect 1,264 October cases and 356 buffered,
+zero in July. No manual labeling. To check metadata separately, use the
+UTC intervals and sheets listed in S08.
