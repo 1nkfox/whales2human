@@ -56,6 +56,25 @@ def s01(root, tags):
     return recs
 
 
+def disputed_rows(root):
+    """Post hoc cross-view screen (after review, not in the frozen plan), as in the T02
+    latest-gap audit: a role-1 coda on one tag that has an equal-length (>= 2 clicks)
+    role-1 coda with every gap within 2 ms on another tag of the same day is a disputed
+    wearer credit. Both rows are flagged. All S01 tags are compared, whichever view is scored."""
+    by_day = defaultdict(list)
+    for i, r in enumerate(read(root, "S01/sperm-whale-dialogues.csv")):
+        n = int(r["nClicks"])
+        if r["Whale"] == "1" and n >= 2:
+            by_day[r["REC"][2:5]].append((r["REC"][2:6], i + 2, n, [float(r[f"ICI{k}"]) for k in range(1, n)]))
+    flagged, links = set(), []
+    for day, rows in by_day.items():
+        for x, y in ((x, y) for k, x in enumerate(rows) for y in rows[k + 1:]):
+            if x[0] != y[0] and x[2] == y[2] and all(abs(g - h) <= 0.002 for g, h in zip(x[3], y[3])):
+                flagged.update((x[1], y[1]))
+                links.append((day, x[1], y[1]))
+    return flagged, links
+
+
 def later_tags(root):
     counts = defaultdict(int)
     for r in read(root, "S01/sperm-whale-dialogues.csv"):
@@ -84,7 +103,7 @@ def rate(pairs, t0, t1, sec, cutoff):
     return (sum(s) + 0.5) / (len(s) + 1)
 
 
-def opportunities(recs, secondary=False, margin=0.5):
+def opportunities(recs, secondary=False, margin=0.5, disputed=frozenset()):
     out, abst = [], defaultdict(int)
     for key, codas in sorted(recs.items()):
         codas.sort(key=lambda c: (c.start, c.row))
@@ -127,8 +146,11 @@ def opportunities(recs, secondary=False, margin=0.5):
             if pa is None or not pa.ok or pa.end > ca.start or ca.start - pa.start > 30:
                 abst["no P_A"] += 1
                 continue
-            t = lambda c: ctype(c, secondary)
             bpp = mine[k - 2] if k >= 2 else None
+            if any(c is not None and c.row in disputed for c in (bpp, pb, pa, ca, x)):
+                abst["disputed role-1 credit (post hoc)"] += 1
+                continue
+            t = lambda c: ctype(c, secondary)
             bprev = (0.5 if bpp is None or not bpp.ok or pb.start - bpp.start > 30
                      else float(t(bpp) != t(pb)))
             others = [p for role, ps in pairs.items() if role != x.role for p in ps if p[1] is not ca]
@@ -271,10 +293,20 @@ def main():
     ap.add_argument("--alt", action="store_true", help="alternate tags on five development dates")
     ap.add_argument("--transfer", action="store_true", help="score S05 and the later S01 dates once")
     ap.add_argument("--details", action="store_true")
+    ap.add_argument("--no-screen", action="store_true",
+                    help="earlier version: skip the post hoc cross-view screen of role-1 credits")
     a = ap.parse_args()
+    disputed = frozenset()
+    if not a.no_screen:
+        disputed, links = disputed_rows(a.root)
+        per = defaultdict(int)
+        for day, *_ in links:
+            per[day] += 1
+        print(f"[screen] post hoc cross-view screen: {len(links)} role-1 links touch {len(disputed)} rows;"
+              " links by day", dict(sorted(per.items())))
     tags = {(ALT.get(t, t) if a.alt else t): ("dev", d) for t, d in DEV.items()}
     devrecs = s01(a.root, tags)
-    dev, abst = opportunities(devrecs, a.secondary, a.margin)
+    dev, abst = opportunities(devrecs, a.secondary, a.margin, disputed)
     inventory(devrecs, dev, abst, "development")
     describe(dev, "development")
     for cue in ("cue", "future"):
@@ -304,7 +336,7 @@ def main():
                   *[round(v, 4) for v in o["f"]])
     if a.transfer:
         for label, recs in (("S05", haifa(a.root)), ("later S01", s01(a.root, later_tags(a.root)))):
-            ops, ab = opportunities(recs, a.secondary, a.margin)
+            ops, ab = opportunities(recs, a.secondary, a.margin, disputed if label != "S05" else frozenset())
             inventory(recs, ops, ab, label)
             describe(ops, label)
             g = gains(dev, ops, "cue")

@@ -768,18 +768,25 @@ python3 -I experiments/type_switch.py "$D" --margin 0.2
 python3 -I experiments/type_switch.py "$D" --alt
 ```
 
-Expect 299 development cases, a date-mean gain of −0.00379 bits and a future
+Each run first prints the post hoc cross-view screen (added after review, not
+in the frozen plan): 58 role-1 links touching 109 rows. Expect 298 development
+cases, a date-mean gain of −0.00383 bits and a future
 placebo of +0.02810, with an MH log OR of +0.0385 and a rotation tail of .432.
-S05 gives 319 cases, 33/82 vs 47/237 and a pooled gain of +0.00308. The later
-S01 dates give 93 cases and +0.00573. Add `--details` for one `op` line per
+S05 gives 319 cases, 33/82 vs 47/237 and a pooled gain of +0.00303. The later
+S01 dates give 89 cases and +0.00586. `--secondary` gives 298 cases and
++0.00285, `--margin 0.2` 376 and −0.00158, `--alt` 265 and −0.01990. Add
+`--no-screen` for the earlier version: 299 cases and −0.00379, S05 +0.00308,
+later S01 93 and +0.00573, secondary +0.00291, margin 377 and −0.00156, alt
+266 and −0.02007. Add `--details` for one `op` line per
 case. Each line gives the date, recording, the `P_B`, `C_A` and `X_B` rows
 (one-based with header), the cue, the future placebo, the outcome and the
 baseline features. No manual decisions. After review, both codas of every
 transition in the two history-rate features must have ended by `X_B` minus
 the margin. No case changed, so all of the expected values above still hold.
 Each run first prints a reconciled inventory. With `--transfer` expect
-development 2,453 candidate codas = 299 retained + 2,154 excluded, S05
-5,731 = 319 + 5,412 and later S01 592 = 93 + 499. The exclusions include
+development 2,453 candidate codas = 298 retained + 2,155 excluded, S05
+5,731 = 319 + 5,412 and later S01 592 = 89 + 503 (1 and 4 disputed role-1
+credits; earlier version 299 + 2,154 and 93 + 499). The exclusions include
 113, 200 and 11 ineligible `X_B` and 190, 96 and 69 first codas of a role.
 These two counts were not reported in the first version.
 
