@@ -1832,3 +1832,57 @@ in each and their difference. Expect 7/14, 1/3 and 4/13 with
 differences .17435897, 0 and .04210526. Drop lines count estimable
 and total deletions then give extrema. Clock lines show tag, number
 of estimable shifts, extrema and nearest negative settings in ms.
+
+## The other voice's own timing
+
+[T02 result](../theories/failed/recipient-clock.md) · [plan and later
+diagnostics](recipient-clock-plan.md). Keep the [S01 dialogue
+CSV](#start-with-one-file) and [27 S04 worksheets](#other-recordings)
+in the external directory D above. Add only the [S19A
+CSV](../SOURCES.md#s19a-retagged-deployment) below. Tested with Python
+3.12.14. Run from the repository root.
+
+~~~sh
+mkdir -p "$D/retagged" "$D/audit"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retagged/codas.csv"
+python3.12 -m venv "$D/clock-env"
+P="$D/clock-env/bin/python"
+"$P" -m pip install numpy==2.3.5 scipy==1.17.0 xlrd==2.0.2
+export OPENBLAS_NUM_THREADS=1
+"$P" -I experiments/recipient_checks.py
+"$P" -I experiments/recipient_clock.py "$D" --details > "$D/audit/clocks.txt"
+"$P" -I experiments/recipient_forecast.py "$D" --details > "$D/audit/forecast.txt"
+"$P" -I experiments/recipient_checks.py "$D" > "$D/audit/checks.txt"
+grep '^transfer delayed' "$D/audit/clocks.txt"
+grep '^loss primary transfer' "$D/audit/forecast.txt"
+grep -E '^(same|past|both) transfer' "$D/audit/checks.txt"
+~~~
+
+The first check uses no whale files. Expect nine synthetic delayed pairs
+against nine at equal elapsed time for steady clocks, then nine against
+0.25 with a changing pace and an imposed response. The remaining calls
+check SHA-256 before parsing. Use the first S04 worksheet, Focal from
+column two and first and last marked clicks from column five onward.
+For CSVs use Whale, TsTo and the sum of positive intervals through
+nClicks. Round each time or gap to integer nanoseconds. No manual
+assignment. The one-second padding on either side is for rotations
+only. With padded span L use shifts 5 + k(L−10)/200 s for k = 0…199.
+
+- Expect 107 vs 74.705, then 97 vs 59.810 shifted and 93.02951
+  age-matched on 396 opportunities. Each anchor row starts with date,
+  recording, source row (header 1), other role, prior start category,
+  exclusion and number of comparisons. Five groups give observed,
+  rotated, same-age, nearest and filtered counts. Each group gives
+  delayed all, delayed first, early all and early first. Missing
+  controls print nan.
+- Expect 543 later intervals and loss 3.18135, 3.17631 and 3.18354.
+  Each bin row gives date, recording, current and next source rows,
+  role, zero-based quarter, hit, fixed and true ending flags, then
+  three probabilities. Loss lines end in each simpler model's loss
+  minus the full model's loss. Positive favors the full model.
+  Risk rows count marks, intervals, unclosed intervals, nonpositive
+  gaps and gaps over ten seconds. Exposure rows list bins, hits,
+  flagged bins, their hits and the three expected hit counts.
+- On the same 396 opportunities expect 76.05858 for a random moment
+  per interval and 59.85377 weighted by available time. With earlier
+  comparisons only, expect 91 vs 83.70660 on 372 opportunities.
