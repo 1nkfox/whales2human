@@ -121,3 +121,11 @@ gain. Keep all thresholds and the original forecast for transfer.
    Count matching displacement signs. Repeat with the reference clock
    moved 30 s as a decoy. Report errors on the original predictions.
    This uses future marks retrospectively and cannot add test dates.
+
+## Challenge to the five wins before transfer
+
+Five of five corroborated cases improved, all on April 29, with only
+3.827 ms saved. Four in one REC alternate signs. Check all cyclic
+rotations within these two RECs, leaving the singleton fixed. Compare
+the two nominal start clocks as well. The original rule, sample and
+transfer decision remain fixed.

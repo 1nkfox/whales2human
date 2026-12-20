@@ -42,6 +42,7 @@ class Call:
     clicks: list
     end: int
     pulses: list
+    clock: int
 
     def matches(self, other):
         a, b = self.clicks, other.clicks
@@ -72,14 +73,15 @@ def annotations(root, tags):
                     break
                 gaps.append(g)
             ipi = [float(r[f"IPI{k}"] or 0) for k in (1, 2, 3)]
+            h, m, s = map(int, r["TagOnTime"].split(":"))
             c = Call(i, tag, r["REC"], bool(focal), n, list(accumulate(gaps, initial=start)),
-                     start+ns(r["Duration"]), [x for x in ipi if x > 0])
-            if tag in tags:
-                calls[tag].append(c)
+                     start+ns(r["Duration"]), [x for x in ipi if x > 0],
+                     (3600*h+60*m+s)*S + start)
+            calls[tag].append(c)
             if focal:
                 wearers[tag[:3]].append(c)
     disputed = {a.row for day in wearers.values() for a in day
-                if a.tag in tags and any(a.tag != b.tag and a.matches(b) for b in day)}
+                if any(a.tag != b.tag and a.matches(b) for b in day)}
     return calls, disputed
 
 
@@ -253,6 +255,7 @@ def score(label, pairs, primary=False, details=False):
     bends = np.concatenate([((v-h)[nz]/d[nz]) for v in (LO, HI, y)])
     best, factor = min((loss(w*d), w) for w in np.unique(np.r_[0, 4, bends.clip(0, 4)]))
     print(f"hindsight factor {factor:.6f} loss {best:.4f} gain {loss(0)-best:+.4f}")
+    print(f"shift bound {weights @ abs(d):.4f} perfect fallback gain {weights @ gain.clip(0):.4f}")
     daily = np.array([gain[m].mean() for m in groups.values()])
     flips = sum(np.dot(s, daily) >= daily.sum()-1e-9 for s in product((-1, 1), repeat=len(daily)))
     print("date flips", flips, "of", 2**len(daily))
@@ -276,6 +279,40 @@ def score(label, pairs, primary=False, details=False):
         score(name, [(e, p) for e, p in pairs if keep(e)])
 
 
+def cross_check(pairs, calls, disputed, details):
+    """Retrospective corroboration only. Never use full sequences to predict."""
+    by_row = {c.row: c for day in calls.values() for c in day}
+    for offset in (0, 30):
+        kept = []
+        counts = Counter()
+        for e, pred in pairs:
+            a = by_row[e.row]
+            if a.count < 4 or len(a.clicks) != a.count:
+                counts["short_or_incomplete"] += 1
+                continue
+            clock = a.clock + offset*S
+            matches = [b for tag, group in calls.items() if tag[:3] == a.tag[:3] and tag != a.tag
+                       for b in group if abs(clock-b.clock) <= 5*S and a.matches(b)]
+            if len(matches) != 1:
+                counts["multiple" if matches else "none"] += 1
+                continue
+            b, = matches
+            if sum(abs(c.clock+offset*S-b.clock) <= 5*S and c.matches(b)
+                   for c in calls[e.tag]) != 1:
+                counts["multiple_back"] += 1
+            elif not b.focal or b.row in disputed:
+                counts["disputed" if b.focal else "nonfocal"] += 1
+            else:
+                start, middle, end = b.clicks[:3]
+                other = (2*middle-start-end)/(2*MS)
+                counts["same_sign" if np.sign(other) == np.sign(e.shift) else "changed"] += 1
+                kept.append((e, pred))
+                if details:
+                    print("match", offset, e.tag, e.row, b.tag, b.row, e.shift, other)
+        print("counterpart", offset, dict(counts))
+        score(f"matched-{offset}", kept)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
@@ -286,11 +323,12 @@ def main():
     calls, disputed = annotations(args.root, tags)
     rows = [pair for t in tags for pair in select(args.root, t, calls[t], disputed, args.details)]
     cases, past = zip(*rows)
-    score("transfer" if args.transfer else "development", predict(cases, args.transfer),
-          primary=True, details=args.details)
+    pairs = predict(cases, args.transfer)
+    score("transfer" if args.transfer else "development", pairs, primary=True, details=args.details)
     score("past", predict(past, args.transfer))
     score("undisputed", predict([e for e in cases if not e.disputed], args.transfer))
     if not args.transfer:
+        cross_check(pairs, calls, disputed, args.details)
         for tag in tags:
             score("omit-"+tag, predict([e for e in cases if e.tag != tag], False))
 
