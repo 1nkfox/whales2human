@@ -1046,6 +1046,46 @@ stale, own trend and both. Equal rows count scenes. Future columns
 are B, earlier A and future A. The code checks the PDF hash and
 track totals. No manual mark changes or figures written.
 
+## Regional rhythm
+
+[T-204 result](../theories/failed/regional-rhythm.md) · [Plan and audit decisions](regional-rhythm-plan.md) · [Code](regional_rhythm.py)
+
+Use Python 3.14 (tested on 3.14.6). Prepare the external directory
+`D` as in [Other recordings](#other-recordings). Use the original
+bytes. The script checks [launch hashes](inputs.sha256), the
+[S19A](../SOURCES.md#s19a-retagged-deployment) hash and
+[audio hashes](early-audio.sha256) before reading the files.
+
+* Development needs both [S01](../SOURCES.md#s01-dominica-dialogues)
+  CSVs in `S01`, [S02](../SOURCES.md#s02-pacific-codas) v2 in `S02`,
+  the seven [S06](../SOURCES.md#s06-depth-and-posture) v2
+  `prh10.mat` files for 106a, 114b, 119b, 061b, 078a, 085a and 090b
+  in `S06`, and the S19A CSV at the root of `D` as in [Early entry](#early-entry).
+* Transfer adds the 27 launch [S04](../SOURCES.md#s04-may-recordings)
+  worksheets in `S04`. For the optional waveform check, add ten mono
+  FLACs there. Use stems `sw140a_Coda_2` and 3, `sw140b_Coda_11`,
+  12, 13 and 25, and `sw143a_Coda_3`, 4, 5 and 7.
+
+```sh
+D="$HOME/whales2human-inputs"
+python3 -m venv "$D/region-env"
+P="$D/region-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 xlrd==2.0.2 soundfile==0.14.0
+"$P" -I experiments/regional_rhythm.py "$D" --details
+"$P" -I experiments/regional_rhythm.py "$D" --transfer --details
+"$P" -I experiments/regional_rhythm.py "$D" --audio --details
+```
+
+Expect 1,756/3,390 versus 73/7,005 for five clicks. Primary Brier
+errors are .048514 → .053401 on 86 and .232644 → .229692 on 32.
+`--details` prints every triple, counting the header as row one.
+Read prior B, A, next B in time order. The three binary fields show
+their opening patterns. Lead is seconds from A's fifth click.
+`isolated` gives the call separated by the pulse check, if any.
+Positive savings favor doubling. `--audio` includes transfer and
+prints 30 waveform checks. Only one passes, on 140b sheet 25.
+No hand labeling or fitted model files needed.
+
 ## Regular click time
 
 [Report](../theories/failed/regular-time.md) · [Plan](regular-time-plan.md) ·
