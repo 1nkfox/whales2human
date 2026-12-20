@@ -62,6 +62,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @Takexito · [#135](https://github.com/DenisSergeevitch/whales2human/pull/135) | [T-135](theories/failed/type-switch.md) | Reuse [S01](#s01-dominica-dialogues) dialogue roles, starts and click gaps on the seven development tags and six later dates. Reuse [S05](#s05-birth-encounter) Haifa segment roles and times for one frozen transfer. Click counts and gap positions define types. After review, all S01 tags of each day (not only the scored one) are compared to flag role-1 codas duplicated on another tag (post hoc screen, as in T02). No new data or external material. |
 | 2026-12-20 | @vezmenov · [PR #137](https://github.com/DenisSergeevitch/whales2human/pull/137) | [T-137](theories/failed/sparring-tempo.md) | [S130](#s130-mauritius-sparring) · Reuse the two panels of [#130](https://github.com/DenisSergeevitch/whales2human/pull/130), add S3b and S5b, check both directions, gap changes and timing uncertainty. Compare scene 8 with the [reviewer’s timestamp result](https://github.com/DenisSergeevitch/whales2human/pull/137#pullrequestreview-6431635585). |
 | 2026-12-20 | @TeaOwl [#156](https://github.com/DenisSergeevitch/whales2human/pull/156) | [T-156](theories/failed/timing-risk.md) | Reused [S01](#s01-dominica-dialogues) as in [#88](https://github.com/DenisSergeevitch/whales2human/pull/88). Same seven development tags and triples. Converted gap errors to large misses and rotated risk flags within recording and role pair. No new data. |
+| 2026-12-20 | @OWNER · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) | [T-PRNUM](theories/failed/sudden-move.md) | Reuse [S01](#s01-dominica-dialogues) dialogue roles, `REC`, `TsTo` and click intervals, plus the `DominicaCodas.csv` `Date` column; [S19A](#s19a-retagged-deployment) `Tag` and `codaNUM2018` only, to join tags to dates; [S06](#s06-depth-and-posture) v2 `A`, `p` and `pitch` for 13 tags, interpreted with [S18](#s18-tag-fields). Derived jerk summaries only; no sensor values or source rows redistributed. No new external material. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -156,6 +157,8 @@ Udit Goenka, [Autoresearch v2.2.2](https://github.com/uditgoenka/autoresearch/tr
 
 The file comparison reuses [S19A](#s19a-retagged-deployment), **Maor Assayag, Shane Gero, Orr Paradise and Roee Diamant**, [Exploring statistical relations between coda sequences of Dominica sperm whale pairs](https://doi.org/10.1080/09524622.2026.2684665) (2026), from Dominica Sperm Whale Project recordings. We checked `dswp-2014-2016-retagged-maor-2025.csv` at [01abf1b](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/tree/01abf1bbd6724ede58e8ae8c6710c88385349aa2) and [aab40e2](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/tree/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93). Both give the [reported hash](experiments/source-audit.md#reproduce-the-snapshot). The repository's license file says Apache 2.0 while the README says MIT. Separate CSV terms are unclear. No whale data are bundled or scored here.
 
+[T-PRNUM](theories/failed/sudden-move.md) ([#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM)) uses tag-frame acceleration `A`, pressure and pitch at 10 Hz for 106a, 106b, 119a, 119b, 078a, 078b, 078c, 090a and 090b, and for 091a, 091b, 100a and 100b from the same v2 archive. SHA-256 values for those last four files are added to [inputs.sha256](experiments/inputs.sha256). We computed the norm of successive differences (jerk) and short-window summaries, aligned by file seconds with `floor`, without redistributing measurements.
+
 ## S18 Tag fields
 
 **Mark Johnson**, Sea Mammal Research Unit, University of St Andrews.
@@ -196,6 +199,8 @@ flagged in [#71](https://github.com/DenisSergeevitch/whales2human/pull/71).
 We report aggregate results and row locators only.
 
 For the T02 lead-runs audit reuse the same full 3,933-row file. Check assignments across all 23 tag streams and select one per date. The historical local filename reflects the earlier subset. [Exact inputs and uses](experiments/lead-runs/README.md#reproduce) list the reuse of [S01](#s01-dominica-dialogues), [S04](#s04-may-recordings), [S06](#s06-depth-and-posture) and [S07](#s07-wham-clips) including the additional 14 tag series, 8 May FLACs and the full S07 inventory. The T02 branch ships no input recordings or original tables.
+
+[T-PRNUM](theories/failed/sudden-move.md) uses only `Tag` and `codaNUM2018` from the full table, SHA-256 as above, to look up each tag's date in S01 `DominicaCodas.csv`. Every analysed tag has one date. No labels or derived fields are used.
 
 ## S58B Spectral labels
 

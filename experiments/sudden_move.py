@@ -302,10 +302,16 @@ def summary(label, cues, a="post", b="pre"):
     by = defaultdict(list)
     for c, v in zip(cues, d):
         by[c["date"]].append(v)
-    dates = "  ".join(f"{k}: {np.mean(v):+.3f} (n={len(v)})" for k, v in sorted(by.items()))
+    rate = defaultdict(lambda: [0, 0])
+    for c in cues:
+        rate[c["date"]][0] += c[b][1]
+        rate[c["date"]][1] += c[a][1]
+    dates = "  ".join(f"{k}: {np.mean(v):+.3f} (n={len(v)}, {b} {rate[k][0] / len(v):.3f}, "
+                      f"{a} {rate[k][1] / len(v):.3f})" for k, v in sorted(by.items()))
+    up, down = int((d > 0).sum()), int((d < 0).sum())
     print(f"{label}: n={len(cues)}  {a} {np.mean([c[a][1] for c in cues]):.3f}  "
           f"{b} {np.mean([c[b][1] for c in cues]):.3f}  D {d.mean():+.4f}  "
-          f"95% [{lo:+.4f}, {hi:+.4f}]\n    {dates}")
+          f"95% [{lo:+.4f}, {hi:+.4f}]  discordant: {a} only {up}, {b} only {down}\n    {dates}")
     return d.mean()
 
 

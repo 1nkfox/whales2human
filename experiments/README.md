@@ -1317,3 +1317,31 @@ rows with prior, other and target CSV line numbers, indicators, forecast
 probabilities, losses and the clarity check. Equal-date loss is 0.167958
 at baseline, 0.168675 with the flag and 0.175879 after rotation.
 No manual labeling is needed.
+## Sudden movement after a coda
+
+[T-PRNUM](../theories/failed/sudden-move.md) · [Plan](sudden-move-plan.md) ·
+[S01](../SOURCES.md#s01-dominica-dialogues) · [S19A](../SOURCES.md#s19a-retagged-deployment) ·
+[S06](../SOURCES.md#s06-depth-and-posture) · [S18](../SOURCES.md#s18-tag-fields).
+Place both S01 CSVs, the S19A table and the 13 S06 files `sw14_106a`, `106b`,
+`119a`, `119b`, `sw15_078a`, `078b`, `078c`, `090a`, `090b`, `091a`, `091b`,
+`100a`, `100b` (`prh10.mat`) under `$D`. Both scripts verify SHA-256 against
+[inputs.sha256](inputs.sha256). No manual decisions.
+
+```sh
+python3 -m venv "$D/jerk-env"
+"$D/jerk-env/bin/python" -m pip install numpy==2.2.2 scipy==1.15.2
+"$D/jerk-env/bin/python" -I experiments/sudden_move.py "$D" --details
+"$D/jerk-env/bin/python" -I experiments/sudden_move_check.py "$D"
+```
+
+The scorer first runs a self-test showing that no sample after the moment
+can change a feature. Expect 109 flagged wearer rows; development
+**1,897 candidates = 391 retained + 1,126 absent sensor files + 14
+cross-view duplicates + 34 outside the span + 332 spacing**; date-mean
+Brier gain **−0.001344** (1/4 positive); pooled D **−0.0128**, 95%
+[−0.0754, +0.0449]; rotation p **0.710**; own-coda D +0.0579; verdict
+**FAILED**. `--details` lists each retained cue with its S01 row (header is
+row 1), REC, first and last click times and the four window outcomes. The
+second implementation prints the same counts and contrasts; its Brier gains
+differ by under 0.0001 because it uses another optimizer. Tested with Python
+3.12.3, NumPy 2.2.2 and SciPy 1.15.2.

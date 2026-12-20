@@ -6,7 +6,8 @@ that coda began: **0.348 versus 0.361** of 391 codas on four recording dates.
 Adding "a coda just ended" to a forecast that already knew the wearer's own
 recent movement made held-out predictions slightly **worse** on three of four
 dates. Sudden movements were most common 4–6 s *after* the coda. That pattern
-fits a general rise in activity better than a reaction locked to the coda.
+is consistent with a general rise in activity rather than a reaction locked
+to the coda.
 
 [Plan before scoring](../../experiments/sudden-move-plan.md) ·
 [Code](../../experiments/sudden_move.py) ·
@@ -69,15 +70,15 @@ where only one of the two windows had a spike, the spike came after the coda
 0.361 just before, 0.348 just after the last click, **0.435** at 4–6 s after.
 The late rise is significant on its own (+0.074, 95% [+0.018, +0.125]), and
 the post-coda window is the lowest of the three later ones. A reaction to the
-coda would peak right after the coda. A rising level of activity explains this
-pattern better. It does not identify that activity.
+coda would peak right after the coda. The pattern is consistent with a rising
+level of activity. It does not identify that activity.
 
 ### Attempts to disprove the null
 
 - **The wearer's own codas** (242 cues, same rules): D = +0.058, 95%
   [−0.009, +0.126], larger than for other whales' codas. Producing a coda, or
-  the activity around it, is at least as tied to sudden movement as hearing
-  one. Its forecast gain was also negative on three of four dates.
+  the activity around it, is at least as closely associated with sudden movement
+  as hearing one. Its forecast gain was also negative on three of four dates.
 - **Wearer quiet** (268 cues with no wearer click from PRE to 2 s after the
   coda): D = 0.000, 95% [−0.061, +0.056]. Brier gain −0.002942, positive on
   1 of 4 dates.
