@@ -34,3 +34,27 @@ previous implementation, count exclusions, report individual misses
 and the spread of leave-one-date-out differences. Keep the post hoc
 eighth check separate and exclude day 091 which suggested it. A
 selected close alignment using a future start cannot count as a forecast.
+
+## Review follow-up
+
+Exploratory after [@siriusfreak's recount](https://github.com/DenisSergeevitch/whales2human/pull/409#pullrequestreview-6433170967).
+The original forecasts and the reviewer's approximate null scores are
+known. Commit 185a887 disclosed earlier work. It was not preregistration.
+
+* Freeze the original windows, equal-date weights, quarter step Q/4
+  and loss. Join windows sharing any of the six marks transitively
+  within file. Report counts by date and overlap cluster, repeat with
+  equal cluster weights within each date. No assumption of independent
+  clusters or windows.
+* Use 20,000 random grids (seed 409). Shift the origin uniformly by
+  a fraction of a step, shared within each cluster. Round to the nearest
+  lattice point then floor negative delays at zero. Repeat sharing a
+  fraction per date and independently per window. Report median,
+  central 95% and fraction scoring at or below the anchored loss.
+  Require that fraction below .025 in each sample to favor the anchor.
+  This compares forecasters and cannot establish phase locking.
+* Check mean loss against exact uniform rounding noise on [-Q/8,Q/8]
+  with the same floor and independently verify simulated quantiles.
+  Recount exclusions, inspect the May inventory and repeat the tag and
+  sheet alternatives from review. Preserve original numbers even if
+  a sensitivity result changes direction.
