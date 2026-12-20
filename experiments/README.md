@@ -109,3 +109,15 @@ python3 -m venv "$D/tempo-verify-env"
 ```
 
 Expect 939 wearer starts, 55 scored on five of seven screened dates, equal-date RMSE .223584 history vs .221402 with cue vs .190398 persistence, p=.406250, 0/5 positive cue coefficients. The independently selected rows and forecasts agree to 1e-9. No model tuning or scoring of the six spent dates; errors and source row locators remain in the generated external manifest. See the report for guard checks and the forecast's limitations.
+
+
+### Cross-voice tempo shape sensitivity
+
+The [follow-up plan](tempo-shape-plan.md) adds the scale-independent regularity flags to both models, reusing the 55 original events without tuning. With the original external manifest and NumPy environment from the preceding commands:
+
+```sh
+python3 -I experiments/tempo_shape.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --events "$D/tempo-shape-events.csv"
+"$D/tempo-verify-env/bin/python" -I experiments/tempo_shape_verify.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --original-events "$D/tempo-events.csv" --shape-events "$D/tempo-shape-events.csv"
+```
+
+Expect .268529 vs .258422 equal-date RMSE (3.76% improvement, still worse than .190398 persistence); 0/5 positive added slopes, p=.343750, rotation .250830 vs .246396 (42 events). Only three both-regular openings on two dates. The independent check requires the preceding original manifest verification; this run verifies 55 paired locators, all flags and baseline/enhanced forecasts, and all 42 shifted forecasts to 1e-9. Python 3.9.6 and NumPy 2.0.2 were used locally; the recommended 3.11+ isolated setup above is the reproduction command. No additional data are published.
