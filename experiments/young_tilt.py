@@ -3,6 +3,8 @@ import argparse
 import csv
 import runpy
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from copy import copy
 from dataclasses import dataclass
 from hashlib import sha256
 from itertools import accumulate, product
@@ -36,14 +38,17 @@ def inputs(root, tags, fetch):
         name, digest, size, start, end, url = row.split()
         tag = name[5:9]
         if tag in tags:
+            if Path(name).name != name or not url.startswith(
+                    "https://data.mendeley.com/public-files/datasets/msvscjgtfp/files/"):
+                raise ValueError("Unexpected sensor manifest entry")
             paths[tag] = root / name
             jobs.append((paths[tag], digest, url, (size, start, end)))
     if fetch:
         if root.resolve().is_relative_to(HERE.parent):
             raise ValueError("Choose a directory outside the checkout")
         obtain = runpy.run_path(str(HERE / "lead-runs/fetch.py"))["obtain"]
-        for job in jobs:
-            obtain(job)
+        with ThreadPoolExecutor(2) as pool:
+            list(pool.map(obtain, jobs))
     for path, digest, _, _ in jobs:
         if sha256(path.read_bytes()).hexdigest() != digest:
             raise ValueError(f"Wrong input version: {path.name}")
@@ -316,6 +321,19 @@ def bounds(rows, contested):
               f" primary bound {limits[0]:.6f}")
 
 
+def check_cutoff(r, sensors):
+    """Predict again with no samples or marked starts after either cutoff."""
+    past = {}
+    for z, time in ((r.a, r.a.t), (r.b, r.b.t + r.b.span)):
+        tag = sensors[z.tag]
+        short = copy(tag)
+        short.trace = tag.trace[:tag.index(time) + 1]
+        short.starts = tag.starts[tag.starts <= time]
+        past[z.tag] = short
+    if predict(r.a, r.b, past) != (r.p, r.now, r.h, r.approaching):
+        raise ValueError(f"Future data changed prediction {r.a.line}")
+
+
 def run(root, pair, paths):
     left, right = pair[:2]
     calls = read(root / "roles.csv", left[:3])
@@ -328,6 +346,7 @@ def run(root, pair, paths):
         if r is None:
             print("missing", a.line, b.line, "shared", shared)
         else:
+            check_cutoff(r, sensors)
             (contested if shared else rows).append(r)
     print("no coverage", len(linked) - len(rows) - len(contested))
     print("S19A A B, S01 A B, tags, span, P, last, H, fixed, pace, outcome,"

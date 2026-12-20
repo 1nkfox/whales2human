@@ -139,6 +139,26 @@ def best_errors(values):
         yield round(result.fun, 6)
 
 
+def diagnostics(rows, keys, values):
+    z, p, b, h, f, q, y = np.array(values).T[:7]
+    print("outside +/-90 H, fixed, pace", [int(sum(abs(v) > 90)) for v in (h, f, q)])
+    for name, base in [("clip output", h), ("clip history", np.clip(h, -90, 90)),
+                       ("last only", b)]:
+        mae = []
+        for w in (.25, 1 / (2 + 5 * z)):
+            pred = np.clip(base + w * (p - base), -90, 90)
+            mae.append(np.mean(abs(y - pred)))
+        print(name, "fixed, pace, saving", *(round(v, 6) for v in [*mae, mae[0] - mae[1]]))
+    if rows[keys[0][1]]["tag"] in {"078c", "133b"}:
+        ipi = np.array([[[float(rows[v][f"IPI{k}"]) for k in (1, 2, 3)]
+                         for v in pair] for pair in keys])
+        print("IPI min, max, largest difference", ipi.min(), ipi.max(),
+              abs(ipi[:, 0] - ipi[:, 1]).max())
+        for rec in sorted({rows[j]["REC"] for i, j in keys}):
+            group = [v for (i, j), v in zip(keys, values) if rows[j]["REC"] == rec]
+            print(rec, len(group), "saving", mean(v[8] for v in group))
+
+
 def check(root, files):
     R, S = read(root / "roles.csv"), read(root / "marks.csv")
     seen, rotations, savings = {}, [], {}
@@ -153,7 +173,7 @@ def check(root, files):
         data = {t: loadmat(next(root.glob(f"sw*_{t}prh*.mat")), squeeze_me=True,
                            variable_names=["pitch", "fs", "p"]) for t in (x, y)}
         starts = {t: [r["time"][0] for r in R.values() if r["tag"] == t] for t in data}
-        values, extra = [], []
+        values, extra, keys = [], [], []
         for i, j, label in recount(R, x, y, delta):
             u, v, a, b, expected = seen.pop((i, j, label))
             assert [R[i]["tag"], R[j]["tag"]] == [a, b]
@@ -166,7 +186,12 @@ def check(root, files):
                 print("S01 shared", hits)
             actual = estimate(R[i], R[j], data, starts)
             np.testing.assert_allclose(actual, expected, rtol=0, atol=6e-8)
-            (values if label == "case" else extra).append(actual)
+            if label == "case":
+                keys.append((i, j))
+                values.append(actual)
+            else:
+                extra.append(actual)
+        diagnostics(R, keys, values)
         savings[y] = mean(row[8] for row in values)
         print(x, y, len(values), "clean", len(extra), "disputed, savings",
               round(savings[y], 6), "LP constant and monotone", *best_errors(values))
