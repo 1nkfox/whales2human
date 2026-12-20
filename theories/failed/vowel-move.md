@@ -8,10 +8,13 @@
 (*a* or *i*) did not improve a forecast of how far a second tagged whale
 moved up or down over the next 10 seconds. The forecast already knew both
 whales' recent movement and the coda's rhythm. Adding the category changed
-held-out squared error by **−0.0226 m²** averaged over four dates. It helped
-on 2 of 4 dates. In the label shuffle, 403 of 999 shuffles did as well
-(p = 0.404). With the automated labels it helped on 1 of 4 dates
-(−0.0687 m², p = 0.950).
+held-out squared error by **−0.0202 m²** averaged over four dates. It helped
+on 2 of 4 dates. In the label shuffle, 367 of 999 shuffles did as well
+(p = 0.368). With the automated labels it helped on 0 of 4 dates
+(−0.0720 m², p = 0.950). These are the corrected numbers after a review
+found that the features could read one sensor sample after the coda ended
+([correction](#correction-past-only-sensor-indexes)). The earlier version
+gave −0.0226 m² (2/4, p = 0.404). The verdict did not change.
 
 On two dates the recipient went deeper after *a* than after *i*. But it
 was already doing so in the 10 seconds **before** the coda ended, by almost
@@ -36,7 +39,9 @@ response to the sound.
   who called. A recorder hearing a coda does not show that B heard it. The
   distance between the two whales is unknown.
 - **Prediction time**: A's last click. Only sensor samples up to that moment
-  and codas that had **ended** by then enter the features.
+  and codas that had **ended** by then enter the features. Each tag's
+  sensor index is the last sample at or before that time on its own clock.
+  The outcome is measured from that same sample.
 - **Outcome**: B's depth 10 s later minus its depth now (primary).
   The secondary outcome is B's absolute pitch change over 5 s.
 - **Baseline**: B's depth, previous 10 s displacement, pitch and previous
@@ -95,52 +100,55 @@ Mean B displacement (m, positive = deeper):
 
 | Date | Cases (a / i) | Exchanges | Next 10 s after *a* | after *i* | **Previous** 10 s, *a* | *i* | Saving (m²) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2014-04-29 | 16 (10 / 6) | 1 | +1.29 | +0.93 | +1.84 | +1.35 | +0.0053 |
-| 2015-03-19 | 53 (18 / 35) | 6 | +0.02 | −0.09 | −0.31 | −0.12 | +0.0142 |
-| 2015-03-31 | 88 (49 / 39) | 10 | +6.71 | +0.12 | +6.38 | +0.61 | −0.0614 |
-| 2015-04-01 | 49 (33 / 16) | 6 | +11.69 | +6.41 | +11.26 | +5.75 | −0.0483 |
-| **Mean by date** | | | | | | | **−0.0226** |
+| 2014-04-29 | 16 (10 / 6) | 1 | +1.28 | +0.94 | +1.85 | +1.34 | +0.0055 |
+| 2015-03-19 | 53 (18 / 35) | 6 | +0.02 | −0.10 | −0.31 | −0.11 | +0.0211 |
+| 2015-03-31 | 88 (49 / 39) | 10 | +6.71 | +0.12 | +6.38 | +0.62 | −0.0593 |
+| 2015-04-01 | 49 (33 / 16) | 6 | +11.69 | +6.42 | +11.25 | +5.75 | −0.0482 |
+| **Mean by date** | | | | | | | **−0.0202** |
 
 - **Label shuffle.** We permuted the category within date × rhythm type and
-  refitted. 403 of 999 shuffles matched or beat the observed saving
-  (p = 0.404).
-- **Pooled saving.** The pooled saving was −0.0337 m² per case. An exchange
-  bootstrap within date gave a 95% interval of [−0.118, +0.045].
+  refitted. 367 of 999 shuffles matched or beat the observed saving
+  (p = 0.368).
+- **Pooled saving.** The pooled saving was −0.0309 m² per case. An exchange
+  bootstrap within date gave a 95% interval of [−0.115, +0.048].
 - **Future placebo.** We substituted the category of A's next labelled coda
   starting more than 10 s later, which B could not have heard inside the
-  window. On 199 cases with such a coda, the placebo saving was +0.0059
-  against an observed −0.0152. The real category did no better than a coda
+  window. On 199 cases with such a coda, the placebo saving was +0.0047
+  against an observed −0.0140. The real category did no better than a coda
   B had not yet heard.
 - **Already underway.** We used the same cue to "predict" B's displacement
-  in the 10 s **before** the coda ended. That gave savings on 3 of 4 dates,
+  in the 10 s **before** the coda ended. That gave savings on 3 of 4 dates
+  (date mean −0.137 m², pulled down by 2014-04-29),
   and the fitted sign was the same on every fold. The category was linked to
   movement that had already started.
 - **Dominant date.** We dropped 2015-03-31 from training and testing and
-  refitted. The remaining three dates then gave +1.91 m² (3/3 positive).
+  refitted. The remaining three dates then gave +1.84 m² (3/3 positive).
   This is not support. With only two training dates the baseline error on
-  2015-03-19 and 2015-04-01 rose from 5.7 and 1.3 m² to 16.1 and 46.9 m².
+  2015-03-19 and 2015-04-01 rose from 5.6 and 1.3 m² to 16.8 and 48.8 m².
   The indicator then absorbed date-level differences in descent. With automated labels the same refit gave
-  −4.15 m² (2/3).
+  −3.63 m² (2/3).
 - **Fitted sign.** The cue coefficient was positive on three folds and
   negative on one. The plan required agreement on every fold before a
   direction could be stated, so no direction is claimed.
 
 **Secondary outcome, |pitch change| over 5 s.** With hand labels the date-mean
-saving was +4.35 deg², positive on 3 of 4 dates. Two checks were added after
-scoring, outside the plan. A shuffle gave p = 0.048, and a future placebo on
-the 199 cases gave +0.03 against +3.50. With automated labels the saving
-reversed to −7.38 deg² (1 of 4 dates, post hoc shuffle p = 0.932). By plan
+saving was +3.56 deg², positive on 3 of 4 dates. Two checks were added after
+scoring, outside the plan. A shuffle gave p = 0.052, and a future placebo on
+the 199 cases gave +0.47 against +3.02. With automated labels the saving
+reversed to −11.45 deg² (1 of 4 dates, post hoc shuffle p = 0.978).
+The earlier version gave +4.35 deg² with post hoc p = 0.048; after the
+index correction that shuffle no longer passes 0.05. By plan
 a secondary cannot rescue a failed primary. Its sign also depends on which
 labeller is used, so we treat it as a lead for a fresh test, not a finding.
 
 ## Examples
 
 - 2015-03-31, S19A row 2449 (090b calling, 090a listening), category *a*.
-  The listener went 14.7 m deeper in the next 10 s, but had already gone
-  14.4 m deeper in the 10 s before. Typical of the *a* excess on that date.
+  The listener went 14.6 m deeper in the next 10 s, but had already gone
+  14.3 m deeper in the 10 s before. Typical of the *a* excess on that date.
 - 2015-04-01, S19A row 2654 (091a calling, 091b listening), category *i*.
-  The listener rose 0.28 m after having descended 0.44 m before. The cue
-  model helped only slightly (squared error 0.263 → 0.234).
+  The listener rose 0.19 m after having descended 0.45 m before. The cue
+  model helped only slightly (squared error 0.167 → 0.146).
 
 `--details` lists every case with its S19A row (header = row 1), category,
 outcome, previous displacement and both squared errors.
@@ -179,6 +187,43 @@ agree, and require that the pre-t0 movement already be in the baseline.
 - Added after scoring, display only: the previous-10 s means in the date
   table, the per-pair counts, and the shuffle and placebo for the
   secondary outcome. No threshold, window or feature was changed.
+- Post hoc, after review: sensor indexes changed from nearest sample to the
+  last sample at or before t0 (see below). The plan's rule "sensor values at
+  or before t0" is unchanged; the earlier code did not meet it.
+
+## Correction: past-only sensor indexes
+
+*Post hoc, after the automated review of #244.* The first published scorer
+and the independent check both took sensor sample `round(fs × t)`. When a
+last click fell between samples, that could be the sample after t0. At
+10 Hz, a coda ending at 100.06 s read the value at 100.1 s. Depth, pitch
+and previous-movement features then held up to 0.05 s (0.04 s at 12.5 Hz)
+of the period being forecast. This broke the plan's rule that only sensor
+values at or before t0 enter the features. On 141 of the 206 retained
+cases, A's or B's index pointed after t0.
+
+Both scripts now take `floor(fs × t)` on each tag's own clock. That is the
+last sample at or before t0. The outcome is measured from that same sample
+to 10 s (5 s for pitch) later. Retained cases and every exclusion count are
+unchanged. `--rounded` reproduces the earlier version exactly.
+
+| Statistic | Earlier version (nearest sample) | Corrected (at or before t0) |
+| --- | ---: | ---: |
+| Primary date-mean saving, hand labels | −0.022552 m² (2/4) | **−0.020231 m² (2/4)** |
+| Label shuffle p | 0.404 | 0.368 |
+| Pooled saving, exchange bootstrap 95% | −0.033669 [−0.117683, +0.044988] | −0.030945 [−0.115130, +0.048415] |
+| Future placebo vs observed (199 cases) | +0.005946 vs −0.015173 | +0.004688 vs −0.013955 |
+| Pre-t0 check | −0.150469 (3/4) | −0.136968 (3/4) |
+| Drop 2015-03-31 and refit | +1.911244 (3/3) | +1.836727 (3/3) |
+| Secondary \|pitch change\| 5 s | +4.348321 deg² (3/4, post hoc p = 0.048) | +3.559293 deg² (3/4, post hoc p = 0.052) |
+| Automated labels, primary | −0.068728 (1/4, p = 0.950) | −0.072024 (0/4, p = 0.950) |
+| Automated labels, drop 2015-03-31 | −4.146014 | −3.630392 |
+| Automated labels, secondary | −7.376923 (1/4, p = 0.932) | −11.447506 (1/4, p = 0.978) |
+
+The primary verdict is unchanged: **not supported**. The primary still
+fails four of the five plan conditions (saving > 0, ≥ 3/4 dates, p ≤ 0.05,
+placebo below observed). The secondary lead weakened, as its post hoc
+shuffle no longer reaches 0.05.
 
 ## Independent check
 
@@ -187,7 +232,9 @@ from the frozen plan and a list of operational definitions. It never read
 the scorer. It reproduced every clock offset, the 109 flagged rows and all
 exclusion counts for both labellers (832 = 206 + 626 by hand, 832 = 191 + 641
 automated). It also matched the per-pair counts and every per-date baseline
-and cue error to six decimals. This checks the calculation on the same
+and cue error to six decimals. It had the same rounding fault. After the
+same floor correction it again matches every per-date error of the
+corrected scorer, and with `--rounded` it matches the earlier version. This checks the calculation on the same
 recordings. It is not a replication.
 
 ## Reproduce

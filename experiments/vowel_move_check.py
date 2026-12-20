@@ -2,6 +2,12 @@
 import csv, sys, os, glob, collections, itertools
 import numpy as np, scipy.io as sio
 D = sys.argv[1]  # input directory, kept outside the checkout
+# Sensor index = last sample at or before the time on each tag's clock.
+# Pass --rounded as second argument for the earlier nearest-sample version.
+ROUNDED = '--rounded' in sys.argv[2:]
+def idx(fs, t):
+    return int(round(fs * t)) if ROUNDED else int(np.floor(fs * t + 1e-9))
+print('sensor index:', 'nearest (earlier version)' if ROUNDED else 'floor (at or before t0)')
 
 rows = list(csv.DictReader(open(f'{D}/S19A/dswp-2014-2016-retagged-maor-2025.csv', encoding='utf-8-sig')))
 for i, r in enumerate(rows):
@@ -125,8 +131,8 @@ def build(catfn):
                 if span[y] is None or not (span[y][0] <= tB <= span[y][1]): excl['4 B off-animal'] += 1; continue
                 if y not in sens or x not in sens: excl['5 sensor'] += 1; continue
                 pB, qB, fB = sens[y]; pA, _, fA = sens[x]
-                kB = int(round(fB * tB)); h = int(round(fB * 10)); h5 = int(round(fB * 5))
-                kA = int(round(fA * t0)); hA = int(round(fA * 10))
+                kB = idx(fB, tB); h = int(round(fB * 10)); h5 = int(round(fB * 5))
+                kA = idx(fA, t0); hA = int(round(fA * 10))
                 if not (okrange(pB, kB - h, kB + h) and okrange(qB, kB - h, kB + h) and okrange(pA, kA - hA, kA)):
                     excl['5 sensor'] += 1; continue
                 feats = [pB[kB], pB[kB] - pB[kB - h], qB[kB], abs(qB[kB] - qB[kB - h5]), pA[kA], pA[kA] - pA[kA - hA],

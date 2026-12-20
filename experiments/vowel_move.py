@@ -3,11 +3,16 @@
 Frozen plan: experiments/vowel-move-plan.md. Reads S19A (Assayag et al.
 retagged table), S58B (Beguš et al. codamd.csv, codasp.csv), S01
 DominicaCodas.csv (dates only) and S06 (Jacobs et al. prh10.mat). Run with
-    python -I experiments/vowel_move.py "$D" [--auto] [--details]
+    python -I experiments/vowel_move.py "$D" [--auto] [--details] [--rounded]
+
+Sensor indexes are the last sample at or before the prediction time on each
+tag's own clock (floor). `--rounded` reproduces the earlier published version,
+which rounded to the nearest sample and so could read one sample after t0.
 """
 import argparse
 import csv
 import hashlib
+import math
 import statistics
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -33,6 +38,12 @@ HIST = 30.0          # history window (s)
 HORIZON = 10.0       # primary outcome horizon (s)
 PITCH_H = 5.0        # secondary outcome horizon (s)
 RIDGE = 1.0
+EPS = 1e-9           # guards floor() against float error on exact sample times
+
+
+def index(fs, t, rounded=False):
+    """Sample index for time t (s). Default: last sample at or before t."""
+    return round(fs * t) if rounded else math.floor(fs * t + EPS)
 
 
 def checked(root, name):
@@ -171,7 +182,7 @@ def labels(root, auto):
     return out
 
 
-def build(root, auto=False, verbose=True):
+def build(root, auto=False, verbose=True, rounded=False):
     codas, date = load(root)
     flagged = flags(codas, date)
     lab = labels(root, auto)
@@ -191,6 +202,7 @@ def build(root, auto=False, verbose=True):
     sens = {}
     cases, n = [], Counter()
     flag_only = 0
+    late = 0   # retained cases where nearest-sample rounding reads after t0
     # also count candidates on same-date pairs without a clock
     for i, tx in enumerate(tags):
         for ty in tags:
@@ -230,7 +242,7 @@ def build(root, auto=False, verbose=True):
             if not (b_lo <= tb <= b_hi):
                 n["4 B tag outside annotated on-animal span"] += 1
                 continue
-            kb, ka = round(fsb * tb), round(fsa * t0)
+            kb, ka = index(fsb, tb, rounded), index(fsa, t0, rounded)
             h, ha = round(fsb * HORIZON), round(fsa * HORIZON)
             if (kb - h < 0 or kb + h >= len(pb) or ka - ha < 0 or ka >= len(pa)
                     or not np.isfinite(pb[kb - h:kb + h + 1]).all()
@@ -253,12 +265,15 @@ def build(root, auto=False, verbose=True):
                 y=pb[kb + h] - pb[kb], y2=abs(qb[kb + ph] - qb[kb]),
                 pre=pb[kb] - pb[kb - h], x=feats))
             n["retained"] += 1
+            late += round(fsb * tb) > math.floor(fsb * tb + EPS) or \
+                round(fsa * t0) > math.floor(fsa * t0 + EPS)
     total = sum(n.values())
     if verbose:
         print(f"flagged role-1 rows (both sides): {len(flagged)}")
         print(f"cases removed by the cross-view rule that otherwise had a category: {flag_only}")
         for k in sorted(n):
             print(f"  {n[k]:5d}  {k}")
+        print(f"retained cases where the nearest sample lies after t0 on A or B: {late}")
         print(f"candidates {total} = retained {n['retained']} + excluded {total - n['retained']}")
         pc = Counter((c["date"], c["pair"]) for c in cases)
         for (day, (x, y)), k in sorted(pc.items()):
@@ -415,8 +430,12 @@ def main():
     ap.add_argument("root", type=Path)
     ap.add_argument("--auto", action="store_true", help="automated category (sensitivity)")
     ap.add_argument("--details", action="store_true")
+    ap.add_argument("--rounded", action="store_true",
+                    help="earlier version: nearest-sample indexes (can read after t0)")
     a = ap.parse_args()
-    cases = build(a.root, auto=a.auto)
+    print("sensor index:", "nearest sample (earlier version)" if a.rounded
+          else "last sample at or before t0")
+    cases = build(a.root, auto=a.auto, rounded=a.rounded)
     report(cases, a.details)
 
 

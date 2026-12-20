@@ -876,20 +876,32 @@ done
 .venv/bin/python -I experiments/vowel_move.py "$D" --auto     # automated labels
 .venv/bin/python -I experiments/vowel_move.py "$D" --details  # adds every case
 .venv/bin/python -I experiments/vowel_move_check.py "$D"      # independent recount
+.venv/bin/python -I experiments/vowel_move.py "$D" --rounded  # earlier version (nearest sample)
+.venv/bin/python -I experiments/vowel_move_check.py "$D" --rounded
 ```
 
 Expect five clock offsets (119a/b −1870.161, 078a/c −2466.838, 090a/b
 −1449.715, 091a/b −2000.202, 133a/b −109.238 s), 109 flagged role-1 rows,
 and **832 candidates = 206 retained + 626 excluded** (304 no clock, 129
 cross-view duplicate, 47 no label, 146 off-animal span, 0 sensor gap).
-Primary date-mean saving −0.022552 m², positive on 2/4 dates, shuffle
-p = 0.404, pooled −0.033669 with exchange bootstrap [−0.117683, +0.044988]
-over 23 exchanges. Future placebo +0.005946 vs observed −0.015173 on 199
-cases. Pre-t0 check −0.150469 (3/4 positive). Dropping 2015-03-31 and refitting
-gives +1.911244 (3/3). Secondary +4.348321 deg² (3/4, post hoc p = 0.048).
-`--auto`: 191 retained, primary −0.068728 (1/4, p = 0.950), dropping
-2015-03-31 gives −4.146014, secondary −7.376923 (1/4, p = 0.932). The `sw15_078b`
+Sensor indexes are the last sample at or before t0 (141 retained cases
+would read a later sample under nearest-sample rounding).
+Primary date-mean saving −0.020231 m², positive on 2/4 dates, shuffle
+p = 0.368, pooled −0.030945 with exchange bootstrap [−0.115130, +0.048415]
+over 23 exchanges. Future placebo +0.004688 vs observed −0.013955 on 199
+cases. Pre-t0 check −0.136968 (3/4 positive). Dropping 2015-03-31 and refitting
+gives +1.836727 (3/3). Secondary +3.559293 deg² (3/4, post hoc p = 0.052).
+`--auto`: 191 retained, primary −0.072024 (0/4, p = 0.950), dropping
+2015-03-31 gives −3.630392, secondary −11.447506 (1/4, p = 0.978). The
+independent recount prints the same per-date errors. The `sw15_078b`
 file is checked but contributes no case because its pairs have no clock.
+
+Earlier version (`--rounded`, nearest sample, could read up to one sample
+after t0; superseded after review): primary −0.022552 (2/4, p = 0.404),
+pooled −0.033669 [−0.117683, +0.044988], placebo +0.005946 vs −0.015173,
+pre-t0 −0.150469, drop 2015-03-31 +1.911244, secondary +4.348321 (post hoc
+p = 0.048); `--auto` −0.068728 (1/4), drop −4.146014, secondary −7.376923
+(p = 0.932).
 
 ## Contributions
 
