@@ -71,3 +71,12 @@ marker with all others fixed. Compute the smallest uniform
 displacement budget under which *some* six-track relabeling with
 300 ms separation is feasible. Such relabelings ignore direction
 and cannot identify animals. No revision of the original forecast.
+
+## Exact endpoint correction
+
+The exact check places black 5 one pixel before the inclusive early
+boundary. In the first one-pixel sweep, moving that point right one
+pixel still showed a gain (71 gains, three ties, no losses), inconsistent
+with exact arithmetic. Correct floating point comparisons at endpoints
+to within one picosecond and verify the decisive case with rational
+arithmetic. Retain the old sweep here and compare all other scores.
