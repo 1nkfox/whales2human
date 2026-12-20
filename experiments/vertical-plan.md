@@ -113,3 +113,11 @@ slack or less at 1536 m/s for the geometry screen. Record the
 widest matches and the strongest matches exceeding the slower
 bound to test pulse assignment independently. A passing pairwise
 spacing bound is weaker than a source localization.
+
+## Short final file
+
+The first analysis at 80ea58d assumed 60 s per file. Once the full
+download finished the header of file 030 showed 48 s, which the
+shape check will reject. The other 29 have 60 s as expected. Keep
+the edge rule and rotate over [1, duration−2) s. Verify earlier file
+counts against the partial run. No thresholds changed.

@@ -67,14 +67,14 @@ def detect(path, digest, counts):
         if hashlib.file_digest(stream, "sha256").hexdigest() != digest:
             raise ValueError(f"Check release of {path.name}")
     rate, raw = read(path, mmap=True)
-    if rate != 288000 or raw.shape != (rate*60, 5) or raw.dtype != np.int16:
+    if rate != 288000 or raw.shape not in ((rate*60, 5), (rate*48, 5)) or raw.dtype != np.int16:
         raise ValueError(path.name)
     nonzero = [int(np.count_nonzero(c)) for c in raw.T]
     sos = signal.butter(4, (3000, 20000), "bandpass", fs=rate, output="sos")
     samples = [signal.sosfilt(sos, raw[:, k])[::4].copy() for k in (0, 2, 3, 4)]
     energies = [np.r_[0., np.cumsum(y*y)] for y in samples]
     rms = np.sqrt(np.maximum(ndimage.uniform_filter1d(samples[1]**2, 22), 0))
-    floor = np.median(rms.reshape(120, -1), axis=1)
+    floor = np.median(rms.reshape(-1, RATE//2), axis=1)
     peaks = signal.find_peaks(rms, distance=4*MS, height=10*np.repeat(floor, RATE//2))[0]
     hits = []
     for i in peaks:
@@ -85,7 +85,7 @@ def detect(path, digest, counts):
         pulse = match(samples, energies, i, counts)
         if pulse:
             hits.append(pulse)
-    return nonzero, hits
+    return nonzero, hits, len(raw)//rate
 
 
 def disjoint(hits, counts):
@@ -105,7 +105,7 @@ def same(a, b):
     return a.polarity == b.polarity and np.max(np.abs(a.lags-b.lags)) <= MS
 
 
-def trains(hits, counts):
+def trains(hits, counts, duration):
     # Reject the entire connected component of any ambiguous link.
     events = disjoint(hits, counts)
     prev, nxt = [set() for _ in events], [set() for _ in events]
@@ -143,7 +143,7 @@ def trains(hits, counts):
             counts["short components"] += 1
         elif any(len(nxt[j]) > 1 or len(prev[j]) > 1 for j in group):
             counts["branch"] += 1
-        elif not RATE <= p.t < 58*RATE:
+        elif not RATE <= p.t < (duration-2)*RATE:
             counts["edge train"] += 1
         elif any(0 < p.t-q.t <= 350*MS and same(p, q) for q in hits):
             counts["earlier pulse"] += 1
@@ -166,7 +166,7 @@ def contrasts(a, b):
     return "eligible"
 
 
-def score(chains, counts, rng, index, details):
+def score(chains, counts, rng, index, details, duration):
     def pairs(starts, observed):
         num = 0
         ordered = sorted(zip(starts, range(len(chains))))
@@ -199,7 +199,7 @@ def score(chains, counts, rng, index, details):
     pairs([c[0].t for c in chains], True)
     if len(chains) < 2:
         return 0
-    return sum(pairs(rng.integers(RATE, 58*RATE, len(chains)), False)
+    return sum(pairs(rng.integers(RATE, (duration-2)*RATE, len(chains)), False)
                for _ in range(999))/999
 
 
@@ -212,13 +212,13 @@ def run(root, details, number):
             continue
         digest, name = row.split()
         counts = Counter()
-        nonzero, hits = detect(root/name, digest, counts)
+        nonzero, hits, duration = detect(root/name, digest, counts)
         zero += int(nonzero[1] == 0)
-        series = trains(hits, counts)
+        series = trains(hits, counts, duration)
         if details:
             for c in series:
                 print("train", index, [(p.t, p.lags.tolist()) for p in c])
-        null += score(series, counts, rng, index, details)
+        null += score(series, counts, rng, index, details, duration)
         for p in hits:
             item = (index, p.t, p.lags.tolist(), p.polarity, round(float(p.strength), 4),
                     round(float(p.rival), 4), round(float(np.ptp(p.lags)/MS), 4))
