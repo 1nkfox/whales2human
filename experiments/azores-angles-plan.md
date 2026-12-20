@@ -119,3 +119,43 @@ check. No manual time shifts. Use 600 px width per angle panel
 (consistent to four pixels), 6 px interior clearance, issue time
 at the sampled column. Where clock support runs out before depth,
 keep only forecasts with full coverage through the outcome.
+
+## After the first scores
+
+61 trials, 12 cues, delays 1/12 vs 6/49. Shared .114266 versus
+.136503. Failure. The dark detector also caught axis ticks and
+compressed long exchanges. In particular 222b columns 438–491 span
+about 80 min. Full-width midpoints can use information after issue.
+The first score is a plot diagnostic. Preserve it and do not treat
+it as a prospective forecast. One apparent success on 228a needs
+closer inspection.
+
+- Independently extract both images with PyMuPDF. Check wearer
+  alignment by dynamic programming and reconstruct depths, issue
+  columns and outcomes with a direct scan. Compare every prediction.
+- Delete dark clusters with fewer than ten pixels for a frame check.
+  For a forecast using only earlier columns ignore group boundaries.
+  Count at least ten dark pixels in a seven-column strip anywhere
+  inside the allowed window, cropped by nine pixels on all sides.
+  Apply the same rule to orange marks with ≥10 orange pixels. Require
+  the entire strip in the window. Repeat with 10 and 15 min guards,
+  ±5 min incoming shifts, shallower than 100 m and no prior visible
+  deepening over the last three columns (end no deeper than start).
+- Also test a stricter ten-minute minimum separation from every
+  marked column near issue by using only black centers read directly
+  from visible crosses. Record the human approximations before
+  checking their scores. Compare depth using the shallowest and
+  deepest colored pixel in each column, changing all decisions and
+  outcomes together. These checks stay exploratory.
+
+Visual x estimates from the full-size Figure 1. Count a draw
+through a dense group only at representative centers, with no
+attempt to separate individual calls. Near a border omit unclear
+marks. The reading shares the same plots and is unblinded.
+
+- 211b · 121 128 257 262 267 392 398 431 558 564 568 598 645 653 657 662
+- 222a · 972 1138 1146 1152 1158 1220 1224 1285 1311 1378
+- 222b · 127 173 179 208 217 252 259 286 295 329 332 362 370 400
+  405 410 444 456 462 471 480 487 510 517 524 538 542 557 562 567 571 641 649
+- 226a · 905 912 941 1026 1206 1267 1310 1322 1332 1337 1379 1394
+- 228a · 160 165 186 191 210 218 301 306 310 541 545 551 564 584
