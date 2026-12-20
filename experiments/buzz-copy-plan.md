@@ -239,3 +239,14 @@ the primary setting.
      whales.
    - The draft is [#339](https://github.com/DenisSergeevitch/whales2human/pull/339),
      so the track is T-339.
+
+2. **First score, commit `7ad8370`, full draws, nothing changed.**
+   11,795 eligible targets on seven dates, none abstaining. Pooled score
+   +0.0265 against a shared-day null of +0.0001 (SD 0.0095), one-sided
+   p = .0050. Positive on 3 of 7 dates. Without 2019-08-29 the score is
+   +0.0102 with p = .165. Time reversed +0.0247, forward minus reversed
+   +0.0018 with p = .43. Planted detection .81 at a copy fraction of .03
+   and .998 at .05. Upper bound .075. Strangers +0.0019. By the frozen rule
+   this is a **timing association without a cue**: the pooled test passes,
+   the date rule, the leave-one-date-out rule and the time-reversal rule
+   all fail.
