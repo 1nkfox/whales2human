@@ -135,3 +135,19 @@ At [18eba60](https://github.com/Waland2/whales2human/commit/18eba60)
 13 neither. The original scores were unchanged. The independent
 forward pairing from A, second reader and BFGS refit reproduce all
 178 cases, probabilities within 2e−9. Freeze for 2019.
+
+## Decision after one transfer
+
+[11307ec](https://github.com/Waland2/whales2human/commit/11307ec)
+gave 129 reversals in 832 cases. All four pairs passed coverage.
+C .372745, F .374465, two losing pairs, rotation tail .4835.
+Forward check reproduced all labels and probabilities within 2e−9.
+Retire the rule. The four experiments are now used for this test.
+
+Two descriptive checks on these same errors follow the score. Omitting
+experiment 9 changes the sign. Separate the slope at zero into a
+within-recipient term and a product of mean forecast errors to see
+how much good timing and average miscalibration contribute. Also
+summarize the fixed errors within the first continuous baseline block
+on both tags. S160W's mask can include post-exposure periods.
+No new fitted predictions, thresholds or changes to the decision.
