@@ -93,6 +93,12 @@ timestamp and explicitly cycled the flags. It matched all 53 assignments,
 probabilities and losses to 1e-12. Both calculations used the same
 decoded data. This checks arithmetic only.
 
+The independent [verification by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/170#issuecomment-7891018648)
+replayed 9e7f254 and separately implemented the frozen rules. All 53
+assignments and scores agreed within 1e-12. Across the three groups
+with a two-zero subset the mean gain was -.002827. This is a check
+on the same recordings.
+
 ## Open test
 
 On new pairs with synchronized audio and independent stroke annotations,

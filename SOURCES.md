@@ -210,7 +210,7 @@ and the authors for acoustic audits, stroke detection and baseline
 selection. [Methods and Tables 1 and 2](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/31812/Wensveen_2025_MPB_Distance-matters-to-sperm-whales_CC.pdf?sequence=1).
 Article CC BY 4.0. No separate license found for the
 [release](https://github.com/PaulWens/sperm-whale-RL-v-Distance/tree/0a36e4c7cccc514bf19796b3ae5f087bda9d4904).
-No source files redistributed.
+No source files redistributed. Credit the separate [verification by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/170#issuecomment-7891018648) for the S160W replay at 9e7f254.
 
 - Supplementary_data.Rdata, SHA-256
   `aba021b76f73f759ac98bc435e85faaca4320812a3526502917365b6cbdbd7b8`.
