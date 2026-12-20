@@ -111,4 +111,3 @@ within each recording on the scored slots, including zero shifts.
 Use the derivative of loss on fixed baseline predictions to bound
 the gain from any positive strength. This is a diagnostic ceiling
 on the observed data, never a new forecast.
-
