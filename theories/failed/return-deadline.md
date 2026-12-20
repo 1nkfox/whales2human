@@ -106,10 +106,15 @@ There is no exchangeability claim or significance test here.
 
 On 12 April 2016, sw103a from [Assayag, Gero, Paradise and Diamant
 (2026), DSWP](../../SOURCES.md#s19a-retagged-deployment) has 134 starts
-in 14 excerpts. E scored 44 (26 B) at +0.006815. W scored 38 (20 B)
+in 14 excerpts. This is the same recording as the 51-turn transfer
+check in [#366](local-turn.md). That study asks whether the wearer
+starts next. Here B can be a different role and we use different
+opening and timing requirements. Do not pool these samples.
+
+E scored 44 (26 B) at +0.006815. W scored 38 (20 B)
 at −0.003951. All six removals were B next. The matched expectation
-was +0.005344. P scored 25 at +0.029396. WP and Full both scored 19
-at +0.014995. The parent reversal did **not** recur, so there is no
+was +0.005344. P scored 25 (17 B) at +0.029396. WP and Full both scored
+19 (11 B) at +0.014995. The parent reversal did **not** recur, so there is no
 positive drop to apportion here.
 
 ## What the check establishes
