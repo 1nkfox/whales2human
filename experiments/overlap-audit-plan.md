@@ -100,3 +100,17 @@ Recompute the birth counts and same-day comparison without changing
 the rule. No other recordings or new biological claims. This cannot
 change the Pacific test. This is a downstream data audit, not a new
 test of the ending hypothesis.
+
+## Challenge exact equality
+
+The rematch after withholding 312 S05 rows gave 121 vs 126 breaks
+in 183 pairs. F03 fell from 42/84 to 38/79. Inspecting those five
+withheld forecasts showed nearly coincident marks in rows 4792–93,
+which share only their start exactly. Before a systematic scan,
+repeat the full-row screen on the **fixed** T-11 matches, adding
+rows paired with any other row on ≥3 distinct clicks within T-11's
+2 ms tolerance. Match in time order, one to one, within recording.
+Use offsets ±20 to ±200 ms in 20 ms steps for comparison. Report
+the effect on the S05 ending counts as well. This deliberately broad
+flag can discard independent calls. It cannot adjudicate echoes or
+prove duplication. Keep all earlier results.
