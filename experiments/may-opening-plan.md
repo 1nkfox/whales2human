@@ -1,0 +1,71 @@
+# Can suspect click assignments explain the failure on the May tags?
+
+@Waland2 with OpenAI Codex · 2026-12-20 · exploratory audit of
+[T02](../theories/failed/latest-gap.md), [#5](https://github.com/DenisSergeevitch/whales2human/pull/5).
+
+I know the parent results (61 returns, Context 37.17, Update 44.62,
+Last 19.49 ms), its extreme examples including sheet 7 row 23,
+[W03](../discoveries/paired-starts.md), [#7](https://github.com/DenisSergeevitch/whales2human/pull/7)
+and [#108](../theories/failed/early-entry.md). I checked the file list,
+a worksheet header and download availability. No new waveform or forecast
+scores inspected. Use only the two reused [S04](../SOURCES.md#s04-may-recordings)
+dates, [27 first worksheets](inputs.sha256) and [matching audio](early-audio.sha256).
+No S01, no new dates, no fitted quantities.
+
+## Freeze the forecast
+
+Maybe B shifts toward A's newest opening, but erroneous timing or attribution
+hides it. Alternatively B persists in its own rhythm during shared activity.
+Replay the [parent rule](next-gap-plan.md) unchanged on May. Keep every
+original slot and every miss. At the second mark of non-focal A, forecast the
+first interval of the next annotated tag-wearer B start in (0, 5] seconds.
+Require two recent B and one previous non-focal openings completed before A
+starts, no intervening B, and the parent's 2 ms conflicts, first-slot rule
+and exclusions (including sheet 27). Keep blank roles out. These are local
+labels. The previous non-focal source may differ from A. Missing marks
+cannot establish silence.
+
+Compare absolute errors in ms for repeating B's last gap (Last), averaging
+B's two gaps (Own), and averaging these two with either the previous other
+gap (Context) or A's current gap (Update). Average within date then equally
+across dates. Hold each tag and all clips from that day together. Report
+wins, date and recording deletions, and 999 within-recording circular cue
+shifts including identity (parent seed 42, add-one tail). Report all misses
+and reasons for exclusion. No test treating calls as independent.
+
+## Try to break the interpretation
+
+1. Check size vs filled timestamps, increasing order, range, reuse of the
+   same audio sample and overlapping calls marked as the **same wearer**.
+   Also compare the worksheet's inter-pulse intervals if available.
+   An overlap challenges distinct turns. It cannot identify the right
+   source or prove either mark wrong.
+2. Check both clicks in each of the five openings against the 60 kHz
+   mono recording, regardless of who won. Borrow #108's 3–20 kHz filter,
+   ±2 ms peak search and 16× local power rule. Test the same detector at
+   ±50 ms displaced times. Check whether separate marks pick the same peak.
+   Report the score and counts dropping any window with a bad size, time,
+   shared mark, overlapping wearer assignment, weak or shared opening peak.
+   No replacement. This is the main sensitivity, using later information
+   for quality control only. Also report the timing/peak screen alone
+   and repeat with gaps remeasured at those peaks on surviving slots.
+3. Challenge the two-source premise separately. Use #108's within-opening
+   correlation ≥.65 for both cue and return, maximum across them <.55.
+   Keep only passing cases from the main sensitivity. Recheck with >100 ms
+   lead. Similar signals could be copies, echoes or different animals.
+   Recordings cannot establish hearing, direct paths or motion.
+4. Require ≥20 returns over both dates combined with both represented for
+   a verdict on a screen. A nonpositive Context minus Update fails there.
+   A possible reversal requires ≥5 ms gain, beating both own forecasts,
+   positive gain on each date and a shift tail ≤.05, surviving the source
+   and lead checks. Otherwise inconclusive. No result can confirm a new
+   behavior on these reused encounters. Independently reconstruct the
+   decisive cases from the inputs. Next seek synchronized tags and separate
+   blinded source assignments on fresh dates.
+
+Planned command from the checkout with the S04 files outside it, using
+Python 3.14, xlrd, NumPy, SciPy and SoundFile.
+
+```sh
+python3 -I experiments/may_opening.py "$D" --details
+```
