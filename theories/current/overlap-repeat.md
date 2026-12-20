@@ -14,6 +14,11 @@ message.
 [Replay](../../experiments/README.md#overlap-and-count-repetition) ·
 [Input and credit](../../SOURCES.md#s01-dominica-dialogues)
 
+**Follow-up.** The [matching audit](repeat-bounds.md) finds a whole-date
+tail of at least 0.0625 for any eligible selection here. The separate
+12 April 2016 check has just eight comparisons, all ties. The original
+scores and decision below stand.
+
 ## Why this question?
 
 [Schulz et al. (2008)](https://doi.org/10.1016/j.anbehav.2008.07.032)
