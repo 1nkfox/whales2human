@@ -123,7 +123,7 @@ def null(items, observed, threshold=SEPARATED, wearer=True, rotate=False):
         for item in items:
             labels = item["labels"]
             if rotate:
-                step = rng.randrange(1, len(labels)) if len(labels) > 1 else 0
+                step = rng.randrange(len(labels))  # zero included: a recording may stay as observed
                 moved = labels[step:] + labels[:step]
             else:
                 moved = rng.sample(labels, len(labels))

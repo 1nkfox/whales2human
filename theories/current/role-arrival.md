@@ -95,7 +95,7 @@ Each line changes one rule. The recordings with contrast are redrawn for that ru
 | Adjacent calls only | 13 of 31 | 3 of 32 | +0.326 | 0.0033 |
 | Median over clicks | 29 of 63 | 5 of 89 | +0.404 | 0.0003 |
 | Looser copy rule, 333 calls | 36 of 71 | 7 of 99 | +0.436 | 0.0001 |
-| Rotation instead of shuffle | 29 of 63 | 5 of 89 | +0.404 | 0.0006 |
+| Rotation instead of shuffle | 29 of 63 | 5 of 89 | +0.404 | **0.015** |
 | Neither call has role 1 | 2 of 8 | 5 of 53 | +0.156 | 0.078 |
 | Without 2014-04-29 | 29 of 61 | 4 of 78 | +0.424 | 0.0002 |
 | Without 2015-03-31 | 25 of 27 | 1 of 31 | +0.894 | 0.0001 |
@@ -104,7 +104,8 @@ Each line changes one rule. The recordings with contrast are redrawn for that ru
 
 - **No same-role pair starts within 2 s.** One voice does not overlap itself. The close pairs studied in [W03](../../discoveries/paired-starts.md) and [#81](https://github.com/DenisSergeevitch/whales2human/pull/81) therefore have no same-role comparison at all.
 - **Time apart does not explain the gap.** It is positive in both bands that hold both kinds of pair.
-- **Rotation is the harder null.** Moving labels along the calls keeps runs of one voice together and gives shuffled gaps of +0.058 to +0.337. The observed +0.404 still exceeds them.
+- **Rotation is the harder null and the result is weaker under it.** Moving labels along the calls keeps runs of one voice together and gives gaps of +0.063 to +0.387, p = 0.015. On 1 April the two labels alternate, so every rotation there still leaves a positive gap, +0.14 to +0.73.
+- **Corrected after an automated review of this PR.** The script first drew only non-zero rotation steps and reported p = 0.0006. That left out every alignment in which a recording stays as observed. The plan said "a random step". Zero steps are now drawn too.
 - **Without role 1 too few pairs remain.** The separating recording carries role 1 on one tag for every call, as a wearer's own calls would.
 
 ## Added after counting
@@ -131,10 +132,11 @@ Without 1 April the gap is +0.050, p = 0.10. The finer rule repeats the planned 
 
 ## How the plan's wording was read
 
-The second implementation worked from the plan alone and reported three places where the text allowed two readings. None was changed after counting.
+The second implementation worked from the plan alone and reported three places where the text allowed two readings. None of those readings was changed after counting. The rotation step and tag motion are listed with them.
 
 - **"Ten pairs of each kind"** was read as different-role and same-role pairs, the two kinds in the score. If mixed pairs were a third kind, no date would have ten of each and the rule would return inconclusive.
 - **"No separated pair of any kind"** was read over qualifying pairs within 10 s. By the second implementation's count, taking any two calls of a recording would add five recordings and give 29 of 70 against 5 of 120, a gap of +0.373.
+- **"A random step"** in the rotation check was first coded as a non-zero step. It now includes zero, which moved p from 0.0006 to 0.015.
 - **Tag motion** was left to the comparison with same-role pairs. The plan named drift as a rival but wrote no allowance for it. The stricter allowance of #81 is applied above, after counting.
 - **The planned checks** redraw the recordings with contrast for each rule. The second implementation also kept the original four, and every defined gap stayed positive.
 
