@@ -49,3 +49,18 @@ by ±10 through ±60 whole seconds without wrapping, keeping B fixed.
 Require <5% of estimable shift combinations reaching the equal-date
 matched advantage over all nominally adequate dates. Report individual
 errors, coverage losses and competing marks. Verify independently.
+
+## After scoring
+
+The July 5 result retires the rule. Nominal pre gaps included 490 ms,
+and a one-second clock change altered both membership and scores.
+Separate timing from membership by moving all other-tag onsets relative
+to each B in 10 ms steps from −1 to +1 second. Include every aligned
+boundary and the midpoint of each grid interval after verifying that
+onset, mark, coverage and bin boundaries lie on the grid. Rebuild
+matches. Report the range of matched advantages for all cases and
+for A/B key pairs retained at every offset. Count fixed pairs whose
+after-versus-before ranking changes. Give the smallest tested shift
+that changes the date contrast sign or yields a tie. This is a
+sensitivity to relative timing, with no claim of known clock errors
+or fitting a common travel time. No change to the primary verdict.
