@@ -1,0 +1,110 @@
+# Does one whale's feeding buzz predict more strokes by another?
+
+@Waland2 with OpenAI Codex · 20 December 2026 · exploratory
+
+A whale in pursuit makes a rapid series of clicks called a buzz. If it
+marks a feeding opportunity for a second whale already searching, a new
+buzz might precede **more tail strokes** by that whale. The alternative
+is that each follows its own swimming pattern and both respond to the
+same prey layer or disturbance. This extends the [listener question](../theories/current/dive-intention.md)
+to submerged whales. It tests a forecast, with no assumption of contact.
+
+[Earlier work](https://github.com/DenisSergeevitch/whales2human/pull/101)
+on these deployments predicted effort *during B's own marked buzz*.
+[#95](https://github.com/DenisSergeevitch/whales2human/pull/95) used
+2005 minute bins to predict another buzz. Here B need never buzz. Use
+a different [minute table](https://doi.org/10.17630/73a5ddb2-78b0-4e99-a56b-6fc6c48e8a7b)
+(Isojunno 2020, CC BY 4.0), `Manuscript_mtab_etab.Rd` SHA-256
+`966fe64865e55ed970cfd2e1cc54f271b9daa00dc8ae6b5764fcb9c5e06860bb`.
+Before committing I read published results, PRs, definitions, deployment
+times, availability counts and descriptive statistics on three unpaired
+tags (196a, 179a, 180a). No paired stroke values or scores inspected.
+These are previously studied deployments. No launch holdouts.
+
+## Lock the clock and the unit
+
+- Train on 18 July 2005 (sw05_199a/b/c, directed A → B cycle a → b → c → a
+  so each recipient minute has one assigned partner). Reserve both
+  2017 pairs, sw17_182a/b and sw17_186a/b, both directions, entire
+  deployments across midnight together. Freeze code before one transfer
+  run. Treat each deployment date as one group. No other tags in fits.
+- Use mtab Start_UTC, including fractional seconds. Stop before the first
+  planned sonar transmission on each 2017 date (2 July 00:54 and 6 July
+  08:32 UTC, [Lam et al. Tables 3.7–8](https://publications.tno.nl/publication/34627071/pohdo8/TNO-2018-R10958.pdf)).
+  Also check only time before the no-sonar passes (1 July 22:18 and
+  6 July 04:12). Baseline labels alone can disagree across tags.
+- At the first depth sample of B minute t predict its fl_rate, detected
+  strokes in [t,t+60 s). Require t depth ≥100 m to reduce surface artefacts,
+  regular clicking in B's last minute and three consecutive complete prior
+  minutes with measured movement and acoustic fields. Never use a state
+  fitted to future data. Require valid stroke follow-up and a following
+  timestamp 60 s later as a coverage check. Count missing follow-up.
+- A's latest full minute ending ≥30 s before t must end <90 s before t,
+  with the previous two minutes available. Positive cue if nBUZZ > 0.
+  Control if nBUZZ = 0, BUZZ_prop = 0 and RC_prop > 0. Abstain on
+  missing or ambiguous bins. Require complete movement and acoustic fields
+  for those three A minutes. Distinct tag wearers assigned by the field
+  teams, no matching by synchrony. The buffer allows for propagation and
+  timing error. No waveform check, proof of hearing or guaranteed proximity.
+
+## Forecast and failure
+
+Fit ridge with intercept, training population standardization, penalty 30
+on slopes only. Use B's current depth, previous three stroke counts,
+previous minute's pitch and absolute pitch, depth changes over one and
+three minutes, previous regular click activity and total buzz starts in
+the three minutes. Compare that B-only forecast to a shared baseline C
+adding A's cue-minute mean depth, pitch, stroke count, mean depth change
+from the preceding minute, absolute depth difference from B, and A's
+regular activity and buzz starts summed over the two **preceding** minutes.
+
+Fit the same shared design to the binary cue, clipping its expectation p
+to [0,1]. Update C by +0.5 × (cue − p) strokes. Thus a buzz adds half
+a stroke relative to a regular minute at identical prior risk and movement.
+This modest contrast targets an appreciable change against several strokes
+per minute. No clipping of stroke forecasts. Also test the opposite sign
+and the best possible reduction for any nonnegative coefficient on this
+same residual, even chosen in hindsight on each test day.
+
+- Score mean squared error per wearer, then average wearers within date
+  and dates equally. Report observed strokes, wins, ties, losses, misses
+  by source row and gains (C minus updated error). Show deletions of
+  each direction and each UTC hour. Do not treat minutes as replicates.
+- Rotate cue residuals in time order within direction and date, separately
+  before and from the no-sonar pass. Use 1,999 independent uniform circular
+  shifts including identity, seed 42, add-one upper tail for mean gain.
+  This preserves local order around the circle but not full dive context.
+  Check ±15 s shifts of A's clock, the stricter period above, and B not
+  already increasing strokes (latest ≤ preceding minute). Show whether
+  strokes were already increasing before A's cue minute using the last
+  two B minutes completed by its start.
+- Require both directions, ≥100 scores and ≥15 of each cue class per
+  reserved day. Below this call it inconclusive. With support, a nonpositive
+  gain on either day retires this specific cross-date prediction.
+  A candidate needs ≥1% lower error than C on **each** day, also beating
+  B-only and opposite, positive sensitivity and deletion gains and pooled
+  rotation tail ≤.05. Otherwise inconclusive. Development fit is descriptive.
+
+## Timing audit and verification
+
+Start_UTC minus sfromtot differs from published attachment by −282 s
+for 182a, +5 s for 186b and a common −2 h in 2005
+([Teloni et al. Table 1](https://doi.org/10.1016/j.jembe.2007.10.010)).
+Compare logged sonar times to received level records. As a separate audit,
+bin [Isojunno and Miller 2018](https://doi.org/10.3389/fevo.2018.00200)
+Data Sheet 1 btab starts against mtab buzz counts under recording and
+attachment origins. Test attachment plus elapsed seconds as an alternate
+join, without choosing a clock from stroke outcomes.
+
+From the checkout, using an external input folder D and Python with NumPy,
+pandas and pyreadr, run
+
+```sh
+python3 -I experiments/buzz_strokes.py "$D/Manuscript_mtab_etab.Rd" --details
+python3 -I experiments/buzz_strokes.py "$D/Manuscript_mtab_etab.Rd" --transfer --details
+python3 -I experiments/buzz_clock.py "$D/Manuscript_mtab_etab.Rd" "$D/feed1.zip"
+```
+
+Rebuild pair selection and errors independently. Preserve failed attempts
+and any departures from this plan. Fresh synchronized pairs with received
+calls and prey measurements would separate response from common conditions.
