@@ -80,6 +80,7 @@ class Case(NamedTuple):
     group: tuple
     extra: tuple
     s: int
+    previous: float
 
 
 def select(tag, b, a):
@@ -110,7 +111,7 @@ def select(tag, b, a):
             counts["eligible"] += 1
             yield Case(tag, t, r.key, u.key, int(2*r.f <= p.f), int(2*p.f <= q.f),
                        p.f >= q.f >= 6, (tag, p.f, p.buzz, r.z >= p.z, r.z//200),
-                       (u.z//200, u.f//5), s)
+                       (u.z//200, u.f//5), s, q.f)
     print("selection", tag, len(b), dict(counts))
 
 
@@ -167,10 +168,30 @@ def score(rows, mode="", label="", details=False):
     return diff
 
 
+def support(e, rows):
+    controls = [v for v, flag in rows if not flag]
+    stages = Counter()
+    matched = []
+    for r, flag in rows:
+        if flag:
+            group = [v for v in controls if abs(v.t-r.t) >= 3000]
+            for i in range(1, 6):
+                group = [v for v in group if v.group[:i] == r.group[:i]]
+                stages[i] += bool(group)
+            if group:
+                matched.append((r, group))
+    both = {v for r, g in matched for v in [r, *g]}
+    print(e, "support", *stages.values(), sum(v.early for v in both),
+          max(v.previous for v in both),
+          fmean(r.previous > r.group[1] for r, g in matched),
+          fmean(fmean(v.previous > v.group[1] for v in g) for r, g in matched))
+
+
 def experiment(e, pair, tags, details):
     groups = [(list(select(b, tags[b], tags[a])), tags[a])
               for b, a in (pair, pair[::-1])]
     rows = arms(groups, 0)
+    support(e, rows)
     obs = score(rows, label=str(e)+" primary", details=details)
     for tag in pair:
         score([(r, f) for r, f in rows if r.tag == tag], label=tag)
