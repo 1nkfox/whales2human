@@ -121,3 +121,8 @@ three. With the original interpretation the recount agreed on
 check both versions. Also test clock shifts with unchanged acoustic
 selection, and check timing links against reversed gap order. These
 are sensitivities on the same recordings.
+
+After reading [#26](https://github.com/DenisSergeevitch/whales2human/pull/26)
+on updated main, also screen scored openings against an earlier
+wearer prefix within one second on the same recorder, both gaps
+within 2 ms. This post hoc echo check cannot change selection.
