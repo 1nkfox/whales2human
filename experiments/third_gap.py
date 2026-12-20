@@ -4,7 +4,8 @@ import csv
 from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 from hashlib import sha256
-from itertools import accumulate
+from fractions import Fraction as F
+from itertools import accumulate, groupby
 from pathlib import Path
 from statistics import fmean, median
 from typing import NamedTuple
@@ -178,6 +179,43 @@ def evaluate(tests, base, guard=20, details=False):
     return len(tests), len(usable), len({r.b.tag for r in usable}), *overall
 
 
+def ceiling(tests, base):
+    """Each guard selects a prefix in descending order of available lead."""
+    counts = Counter(r.b.tag for r in tests)
+    lines = []
+    knots = {F(0), F(1)}
+    cap = 500*MS
+    for r in tests:
+        if r.ratio is None:
+            continue
+        b, a = r.b, r.a
+        p = round(base[b.key]*MS)
+        y = min(cap, b.gaps[2])
+        ratio = min(F(2), max(F(1, 4), F(2*a.gaps[2], sum(a.gaps[:2]))))
+        slope = F(sum(b.gaps[:2]), 2)*ratio-p
+        if slope:
+            for target in (y, cap):
+                w = (target-p)/slope
+                if 0 < w < 1:
+                    knots.add(w)
+        lines.append((r.lead, p, y, slope, counts[b.tag]))
+    groups = [(lead, list(g)) for lead, g in groupby(sorted(lines, reverse=True),
+                                                     key=lambda line: line[0])]
+    best = fixed = (F(0), F(0), 0)
+    for w in sorted(knots):
+        total = at_guard = F(0)
+        for lead, group in groups:
+            for _, p, y, slope, n in group:
+                loss = abs(min(cap, p+w*slope)-y)
+                total += F(abs(p-y)-loss)/(n*len(counts)*MS)
+            best = max(best, (total, w, lead))
+            if lead >= 20*MS:
+                at_guard = total
+        fixed = max(fixed, (at_guard, w, 20*MS))
+    print("ceiling", len(tests), len(groups)+1, len(knots),
+          *(float(x) for x in best[:2]), best[2]/MS, *(float(x) for x in fixed[:2]))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("table", type=Path)
@@ -185,7 +223,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     pool, tests = screen(read(args.table))
     base = baseline(pool, tests)
-    print("primary", *evaluate(tests, base, details=True))
+    print("primary", *evaluate(tests, base, details=args.details))
     for guard in (0, 50, 100, 200):
         print("guard", guard, *evaluate(tests, base, guard))
     print("clear target", *evaluate([r for r in tests if not r.clash], base))
@@ -193,3 +231,5 @@ if __name__ == "__main__":
         subset = [r for r in tests if r.b.tag != tag]
         print("omit", tag, *evaluate(subset, base))
         print("refit", tag, *evaluate(subset, baseline(pool, subset, tag)))
+    ceiling(tests, base)
+    ceiling([r for r in tests if r.b.key != 3311], base)
