@@ -82,3 +82,20 @@ group, and with --details every B row, A window, outcome, contrast,
 predictions and loss change. Stop after this test and its challenges.
 A new test of reception needs synchronized pairs, measured prey and
 buzz arrivals on the second tag.
+
+## T-273 · Before development
+
+[Plan commit](https://github.com/Waland2/whales2human/commit/9b16dff04b36e80221d729218d12478715123091)
+· [#273](https://github.com/DenisSergeevitch/whales2human/pull/273).
+Confirmed time spacing, baseline counts and tag labels only. Use one-based
+mtab row positions and raw POSIX seconds. The next tag in the list for
+each B supplies A. Require valid strokes even on A. Its depth summaries
+end at the start of the last cue minute. The end-depth check substitutes
+the next depth for each start depth in C and its decoys only.
+
+[Columns and fit](buzz_locality.py) fixed before development. Each
+development check refits on the corresponding subset of other groups.
+Transfer uses the original training fit throughout. A synthetic pair
+confirmed the 60 s lead boundary, missing histories, uniform flags and
+exclusion of B's current strokes and later A marks. The constant-logit
+check with three starts in four returned the expected log(3) optimum.
