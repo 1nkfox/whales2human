@@ -272,6 +272,19 @@ def develop(cases, details):
     sd = groups(subset)
     score("refit without " + largest, subset, crossfit(sx[:, :-1], sy, sd), crossfit(sx, sy, sd))
 
+    # Development diagnostics added after seeing the one-case day.
+    smallest = min(dates, key=lambda tag: len(dates[tag]))
+    subset = [c for c in cases if c.tag != smallest]
+    sx, sy = arrays(subset)
+    sd = groups(subset)
+    score("refit without " + smallest, subset, crossfit(sx[:, :-1], sy, sd), crossfit(sx, sy, sd))
+    a, b = np.average(loss, axis=0, weights=[len(idx) for idx in dates.values()])
+    print(f"case-weighted Brier={a:.8f} vs {b:.8f} gain={1-b/a:+.3%}")
+    for tag, idx in dates.items():
+        if len(idx) == 1:
+            j = idx[0]
+            print(f"single row={cases[j].row} share of summed date gains={diff[list(dates).index(tag)]/diff.sum():.3%}")
+
     rng = np.random.default_rng(0)
     shifted = x.copy()
     null = []
