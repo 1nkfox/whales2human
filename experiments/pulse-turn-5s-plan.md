@@ -148,3 +148,16 @@ the forecast decision. Link by click timing alone, blind to IPI and role.
   and require independent agreement of opening marks with the overlapping
   S01 release (both roles and starts and each gap within 2 ms, unique on
   that tag). Refit on the subset. These are challenges to the failed score.
+
+## After the one transfer score, before explaining its gain
+
+The reserved date gave 0.53740822 versus 0.52352900 (16 wins out of 22,
+2.583% lower error, simulated rotation tail 5/1000). Same-role refitting
+lost 0.606%. The 5% floor failed. No alternative prediction or refit on
+transfer. With the original fit fixed, enumerate **all** within-REC
+rotations, then rotate only among calls with the same role-switch status
+in each REC. Count ties as favorable to the null. Decompose the gain by
+switch and recording, omit each recording and compare prior and subsequent
+movement in influential examples. The second rotation conditions on a
+potentially circular attribution and may have few degrees of freedom.
+These are post-score diagnostics. No choice of subgroup replaces the score.
