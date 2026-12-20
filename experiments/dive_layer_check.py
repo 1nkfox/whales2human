@@ -76,6 +76,8 @@ def reconstruct(a, b):
         # Same contrast from deviations of the flags instead of depths.
         x = sum(p * (mark - m/n) for pool, (n, m) in zip(pools, totals)
                 for p, mark in pool) / sum(m for n, m in totals)
+        deepest = sum(p * ((rank < m) - m/n) for pool, (n, m) in zip(pools, totals)
+                      for rank, (p, _) in enumerate(sorted(pool, reverse=True))) / sum(m for n, m in totals)
         ad = [r[1] for r in ah[:-1]]
         bd = [r[1] for r in bh]
         features = [depth, depth - bd[-1], (t - anchor) // STEP, sum(p <= 10 for p in bd),
@@ -88,7 +90,8 @@ def reconstruct(a, b):
                 break
             if p > y:
                 peak, y = row, p
-        yield loc, features, (ah[0][0], ah[-1][0], b[anchor][0], loc, peak, (anchor - u)/10), x, y
+        info = (ah[0][0], ah[-1][0], b[anchor][0], loc, peak, (anchor - u)/10)
+        yield loc, features, info, x, deepest, y
 
 
 def refit(training, n):
@@ -100,6 +103,36 @@ def refit(training, n):
     penalty = np.column_stack((np.zeros(n), np.sqrt(10) * np.eye(n)))
     beta, *_ = np.linalg.lstsq(np.vstack((design, penalty)), np.r_[y, np.zeros(n)], rcond=None)
     return lambda v: beta[0] + (v[:n] - mu) / sigma @ beta[1:]
+
+
+def challenge(cases):
+    """Post hoc transfer checks. One group holds both ordered directions."""
+    null = np.zeros(1)
+    all_scores, later = [], []
+    for group, directions in cases.items():
+        total = sum(len(rows) for rows in directions.values())
+        scores, next_only = [], []
+        for recipient, rows in directions.items():
+            issue, e, q, deep = np.array(rows).T  # e = context minus peak
+            assert np.all(np.diff(issue) > 15)  # previous follow-up already known
+            # Every offset of q over departures. Aggregating by group keeps
+            # both directions on the same weight per departure.
+            shifted = [np.sum((e + np.roll(q, k))**2) / total for k in range(len(q))]
+            null = np.add.outer(null, shifted).ravel()
+            scores.extend(zip(e, e**2, (e+q)**2, (e+q.mean())**2, (e+deep)**2))
+            if len(q) > 1:
+                past = np.cumsum(q)[:-1] / np.arange(1, len(q))
+                next_only.extend(zip(e[1:]**2, (e[1:]+q[1:])**2, (e[1:]+past)**2))
+        all_scores.append(np.mean(scores, axis=0))
+        later.append(np.mean(next_only, axis=0))
+        print(group, "bias/context/actual/constant/deepest", np.round(all_scores[-1], 3),
+              "later n/context/actual/running", len(next_only), np.round(later[-1], 3))
+    bias, base, cue, constant, deep = np.mean(all_scores, axis=0)
+    null /= len(cases)
+    print("exact shifts at least as good", int(sum(null <= cue + 1e-8)), "of", len(null),
+          "mean", round(null.mean(), 3))
+    print("saving from constant / variation", np.round([base-constant, constant-cue], 3),
+          "deepest MSE", round(deep, 3), "later MSE", np.round(np.mean(later, axis=0), 3))
 
 
 def verify(directory, report, transfer):
@@ -117,13 +150,14 @@ def verify(directory, report, transfer):
     for pair in PAIRS if transfer else PAIRS[:3]:
         groups[pair] = {(a, b): list(reconstruct(tags[a], tags[b])) for a, b in (pair, pair[::-1])}
     losses, seen = [], 0
+    cases = defaultdict(lambda: defaultdict(list))
     for pair in PAIRS[3:] if transfer else PAIRS[:3]:
         train = [r for p in PAIRS[:3] if p != pair for direction in groups[p].values() for r in direction]
         own, context = refit(train, 9), refit(train, 19)
         sq = []
         for (a, b), rows in groups[pair].items():
             last = 0
-            for loc, f, info, x, y in rows:
+            for loc, f, info, x, deepest, y in rows:
                 # The supplied tables order a wearer's consecutive minutes consecutively.
                 separate = int(info[0] >= last)
                 if separate:
@@ -133,6 +167,7 @@ def verify(directory, report, transfer):
                 line = printed.pop(("sw" + a, "sw" + b, loc))
                 target = [*info, separate, x, y, *pred, *err, err[2]**2 - err[3]**2]
                 np.testing.assert_allclose(line, target, atol=1e-6, rtol=0)
+                cases[pair][b].append((loc, err[2], x / 4, deepest / 4))
                 sq.append(err ** 2)
                 seen += 1
         if sq:
@@ -140,6 +175,8 @@ def verify(directory, report, transfer):
             print(pair, len(sq), np.round(losses[-1], 6))
     assert seen and not printed
     print("verified", seen, "equal-experiment MSE", np.round(np.mean(losses, axis=0), 6))
+    if transfer:
+        challenge(cases)
 
 
 if __name__ == "__main__":

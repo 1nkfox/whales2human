@@ -188,3 +188,20 @@ Post hoc diagnostics on exactly these cases, before calculating them
 
 These are explanations to challenge, with no change to eligibility,
 primary weights, score, or verdict. No additional confirmation sample.
+
+The [post hoc checks](https://github.com/9yocat-rgb/whales2human/commit/a3f03c10d30993276431f1dba1af964e6608a96c)
+found 115278 of 229320 rotations at least as accurate. The running mean
+lost to the current cue on the later 42 (85243.10 vs 83788.48 m²).
+Placing the same counts as deep as possible instead gave 99190.79 m²
+on all 50. Neither the earlier-only loss nor the deeper decoy win
+changes the primary verdict.
+
+The five-case sign reversal at bin starts motivates one further
+measurement check on the same saved cases. Before calculating the
+crossover, interpolate every bin at the **same** fraction between
+endpoints, retaining classes, histories and fitted forecasts. Solve
+for ties against context per experiment. Bound the mean saving over
+the direction-specific constant (recomputed at each fraction) by
+checking the endpoints and interior optimum of the quadratic. This
+tests a family of depth proxies. A common fraction cannot recover
+actual event times, within-minute turns or hearing.
