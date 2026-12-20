@@ -130,3 +130,21 @@ B changes. Include only entire forecast minutes ending by each cutoff.
 Use both 2017 dates once with all controls in the same pass. Report
 the pooled rotation and deletion checks with equal direction and date
 weights. Verify using a separate reader and least-squares calculation.
+
+## Development decision · before transfer
+
+At [f6fcab1](https://github.com/Waland2/whales2human/commit/f6fcab1),
+2005 gave 608 fitted cases, 116 buzz minutes. C 2.2356844, updated
+2.2723316, rotation tail .769. Gain by recipient −.0726385, −.0377178,
++.0004148. Independent forward matching and augmented least squares
+agreed on all rows. Keep the rule, cutoff and two test dates unchanged.
+
+Two diagnostics address limited sensitivity and different average effort
+between wearers. First, center both the C error and cue residual within
+recipient before applying the update. This uses hindsight and checks
+within-whale variation only. Second, add exactly half a stroke to every
+positive target after fitting, as a synthetic check of responsiveness.
+Report the gain on this perturbed set as a check of the pipeline only,
+never as evidence from animals or a power estimate. Apply these on 2005
+first and include them in the frozen transfer run. Report the rotation
+reference interval and show the two exposure classes separately.

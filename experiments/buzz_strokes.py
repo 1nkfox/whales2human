@@ -157,7 +157,20 @@ def rotate(g):
         v = u[np.arange(len(part)) - shifts[:, None]]
         null += (v*e - 0.25*v**2) @ w[part.index]
     tail = (1 + np.sum(null >= w @ g.gain - 1e-12)) / 2000
-    print("rotations mean / add-one tail", f"{null.mean():.7f}", tail)
+    print("rotation mean / 2.5%, 97.5% / add-one tail", f"{null.mean():.7f}",
+          *(f"{v:.7f}" for v in np.quantile(null, [0.025, 0.975])), tail)
+
+
+def diagnostics(g):
+    # Retrospective checks, never used to construct forecasts.
+    w = weights(g)
+    e = g.y - g.C
+    centered = e - e.groupby(g.B).transform("mean")
+    u = g.u - g.u.groupby(g.B).transform("mean")
+    gain = w @ (centered**2 - (centered - 0.5*u)**2)
+    synthetic = g.y + 0.5*g.cue
+    perturbed = w @ ((synthetic - g.C)**2 - (synthetic - g.F)**2)
+    print("centered gain / synthetic gain", f"{gain:.7f}", f"{perturbed:.7f}")
 
 
 def breakdown(g):
@@ -165,10 +178,12 @@ def breakdown(g):
         summary(tag, grp)
     for day, grp in g.groupby("day"):
         summary(day, grp)
+        diagnostics(grp)
         for bit, part in grp.groupby("cue"):
             print(day, "cue", bit, "pre-rise / measured", int(part.pre.sum()),
                   part.pre.count(), "mean observed / C / F",
-                  *(f"{part[col].mean():.5f}" for col in ["y", "C", "F"]))
+                  *(f"{part[col].mean():.5f}" for col in ["y", "C", "F"]),
+                  "mean gain", f"{part.gain.mean():.7f}")
         for key in ["B", "hour"]:
             drops = []
             for val in grp[key].unique():
