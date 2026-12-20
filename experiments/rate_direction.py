@@ -87,17 +87,44 @@ def trials(records, day, heading, bins):
     return result
 
 
-def fit(rows):
-    x = np.array([r.x for r in rows])
+def fit(rows, signed=False):
+    def features(r):
+        return r.x+[r.d] if signed else r.x
+
+    x = np.array([features(r) for r in rows])
     y = np.array([r.y for r in rows])
     mu, sd = x.mean(0), x.std(0)
     sd[sd == 0] = 1
     z = (x-mu)/sd
     beta = np.linalg.solve(z.T@z+20*np.eye(len(mu)), z.T@(y-y.mean()))
-    return lambda r: np.clip(y.mean()+((r.x-mu)/sd)@beta, .05, .95)
+    if signed:
+        print("signed slope per D", beta[-1]/sd[-1])
+    return lambda r: np.clip(y.mean()+((features(r)-mu)/sd)@beta, .05, .95)
 
 
-def evaluate(rows, predict, details):
+def specificity(rows, residual, d, learned):
+    parts = []
+    for tag in sorted({r.case.a.tag for r in rows}):
+        idx = [i for i, r in enumerate(rows) if r.case.a.tag == tag and d[i]]
+        cues = sorted({rows[i].case.a for i in idx}, key=lambda a: (a.start, a.key))
+        lookup = {rows[i].case.a: np.sign(d[i]) for i in idx}
+        signs = np.array([lookup[a] for a in cues])
+        positions = [cues.index(rows[i].case.a) for i in idx]
+        losses = []
+        for k in range(1, len(cues)):
+            adjusted = residual[idx]-.025*abs(d[idx])*np.roll(signs, k)[positions]
+            losses.append(adjusted@adjusted)
+        print("signs", tag, len(signs), sum(signs > 0))
+        parts.append(np.array(losses))
+    observed = np.mean((residual-.025*d)**2)
+    null = (np.add.outer(*parts)+np.sum(residual[d == 0]**2))/len(rows)
+    print("rotations", np.sum(null <= observed+1e-12), null.size, null.mean())
+    print("always plus, minus, learned",
+          np.mean((residual+.025*abs(d))**2), np.mean((residual-.025*abs(d))**2),
+          np.mean([(learned(r)-r.y)**2 for r in rows]))
+
+
+def evaluate(rows, predict, learned, details):
     base = np.array([predict(r) for r in rows])
     d = np.array([r.d for r in rows])
     y = np.array([r.y for r in rows])
@@ -133,6 +160,7 @@ def evaluate(rows, predict, details):
     drops = [errors[blocks != k].mean(0) for k in set(blocks)]
     gains = [1-v[1]/v[0] for v in drops]
     print("omit", len(gains), min(gains), max(gains))
+    specificity(rows, base-y, d, learned)
     if details:
         for r, b in zip(rows, base):
             print("trial", r.case.b.key, r.case.p.key, r.case.a.key,
@@ -146,6 +174,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     archive = bp.read(args.path, True)
     fields = extra(args.path, {key for tags in bp.ON.values() for key in tags})
-    model = fit(trials(archive, bp.TRAIN, *fields))
+    training = trials(archive, bp.TRAIN, *fields)
+    model = fit(training)
+    learned = fit(training, True)
     for date in (bp.JUL1, bp.JUL5):
-        evaluate(trials(archive, date, *fields), model, args.details)
+        evaluate(trials(archive, date, *fields), model, learned, args.details)
