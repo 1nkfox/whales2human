@@ -121,3 +121,24 @@ checks before the transfer scores, each on the same observations.
   forecasts share a target date, check keeping only one pair per date
   over **all** possible choices. This tests multiplicity, with the
   same choice for both directions.
+
+## After transfer
+
+[Frozen scorer](https://github.com/Waland2/whales2human/commit/708166e8630a50b0fbab098aa3fa39fdf918f3f8).
+On 14 transitions and seven target dates in J and U, young H → Q
+gave .14936843 → .14409398, adult .09132253 → .11065479. Positive
+young gain and contrast in both sets, but 34/144 rotations did at
+least as well, removing 4 May 2008 reversed the young gain and
+removing J reversed both statistics. **Inconclusive.** No changes
+to the rule or decision.
+
+Post hoc I looked at Oedipus's 2008 S01 gaps. The 13 shared target
+calls on 4 May all have the archive label 1+1+3 but opening gaps
+above 320 ms. Six other calls from the same whale that day pass the
+split rule. To isolate what changed, check the following one at a
+time on the same pair calendar. First drop only the absolute gap
+limits, retaining the five clicks and ratio. Then substitute S01's
+1+1+3 label as a retrospective diagnostic. Finally retain the
+original forecasts and score all of B's calls that target day.
+Verify the decisive rows and predictions directly in S82R. These
+checks reuse observed outcomes and cannot upgrade the verdict.
