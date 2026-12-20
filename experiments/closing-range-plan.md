@@ -82,3 +82,23 @@ An impossible constant-slant projection gives no control update.
 Singleton shift groups retain their sole mark. Include the observed
 result when computing the lower tail. Publish every exclusion by
 first failed stage.
+
+## Sensitivity after the scores
+
+The primary update raised MAE by .191 m and .299 m in the two
+periods. In the later period 11/54 vs 57/277 rose at least 30 m.
+The closest partner and geometry estimates can be fragile.
+
+Re-extract the plotted points by page bounding boxes. Verify the
+selected companion and decisions, and independently recompute
+errors. Hold the original cases, choices, depths and outcomes fixed.
+For the three horizontal readings allow simultaneous slant errors
+of ±10 m and vertical differences ±2 m (from the measurement scales
+reported by Marques and Thomas, ignoring additional plot error).
+Give bounds on savings by allowing every ambiguous flag to help
+or hurt independently, including incompatible assignments at
+shared times. This is an upper and lower envelope, not achievable
+error estimates. Report the stricter always-closing subset too.
+These bounds cover only the cue, not selection or the forecast
+itself. Check the observed aligned range cue against a constant
+slant projection and count any failures to project.
