@@ -1,6 +1,6 @@
 # A caller's coda vowel did not predict the other tagged whale's next vertical move
 
-[T-244 · [#244](https://github.com/DenisSergeevitch/whales2human/pull/244)](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM)
+[T-244 · #244](https://github.com/DenisSergeevitch/whales2human/pull/244)
 · @Takexito with Claude Opus 5.5 · 2026-12-20 · exploratory
 · [frozen plan](../../experiments/vowel-move-plan.md) · [scorer](../../experiments/vowel_move.py)
 
