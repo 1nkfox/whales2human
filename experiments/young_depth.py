@@ -181,6 +181,13 @@ def select(root, tag, calls, labels, hashes):
     counts = Counter()
     clean, starts, n = openings(tag, calls, labels, counts)
     sensor = Motion(root, tag, hashes, starts)
+    if tag == "133b":
+        # Screen out isolated transients. This is an audit, not the selection clock.
+        intervals = np.flatnonzero(np.diff(np.r_[0, sensor.p > 50, 0])).reshape(-1, 2)
+        for a, b in intervals:
+            if b - a >= 5 * sensor.rate:
+                print(tag, "over 50 m", a/sensor.rate, b/sensor.rate,
+                      "peak", round(float(sensor.p[a:b].max()), 1))
     selected = []
     for i, o in enumerate(clean):
         previous = next((q for q in reversed(clean[:i]) if 0 < o.start-q.end <= 30*S), None)
@@ -245,6 +252,14 @@ def report(tag, cases, details):
     print(tag, "MAE history cue trend hold fixed", " ".join(f"{e:.6f}" for e in errors),
           f"saving {gain.mean():+.6f}", "oracle", oracle(y, h, previous, current),
           "rotation", rotations(y, h, previous, current, blocks))
+    moved = update(trend, previous, current)
+    # Rotate current - previous against a reference of zero to retain the whole cue.
+    print(tag, f"trend + cue {abs(y-moved).mean():.6f}",
+          "oracle", oracle(y, trend, previous, current),
+          "whole rotation (H)", rotations(y, h, np.zeros_like(y), current-previous, blocks))
+    for key, base in (("H", h), ("trend", trend)):
+        sign = (previous-current) * (y-base)
+        print(tag, key, "direction right wrong tie", sum(sign > 0), sum(sign < 0), sum(sign == 0))
     checks = {
         "same role and REC": [c.previous.role == c.now.role and c.previous.rec == c.now.rec
                               for c in cases],
@@ -252,8 +267,12 @@ def report(tag, cases, details):
         "not underway": underway == 0,
         "faster, not underway": (underway == 0) & (current < previous),
     }
+    checks["isolated and same"] = np.logical_and(checks["same role and REC"], checks["isolated"])
+    checks["faster"] = previous > current
+    checks["slower"] = previous < current
     if tag == "133b":
         checks["both IPI >2"] = [min(c.previous.ipi, c.now.ipi) > 2 for c in cases]
+        checks["before final excursion"] = [c.now.end < 15975*S for c in cases]
     for key, mask in checks.items():
         g = gain[mask]
         print(tag, key, len(g), f"{g.mean():+.6f}" if len(g) else "NA")
@@ -264,6 +283,13 @@ def report(tag, cases, details):
     if len(set(blocks)) > 1:
         drop = [gain[blocks != b].mean() for b in np.unique(blocks)]
         print(tag, f"omit block {min(drop):+.6f} to {max(drop):+.6f}")
+    if tag in ("078c", "133b"):
+        runs = np.cumsum(np.r_[True, np.diff([c.now.end for c in cases]) > 60*S])
+        for run in np.unique(runs):
+            keep = runs != run
+            without = f"{gain[keep].mean():+.6f}" if keep.any() else "NA"
+            print(tag, "run from line", cases[np.argmax(~keep)].now.line,
+                  "n", sum(~keep), f"gain {gain[~keep].mean():+.6f}", "without", without)
     if details:
         print("case tag line previous block first3_ms prior_ms depth H cue trend fixed actual saving",
               "underway sameRECrole isolated minIPI_ms")
