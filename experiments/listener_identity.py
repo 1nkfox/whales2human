@@ -316,13 +316,14 @@ def revised(by_tag, linked, wearer, details):
     print("plan revision committed before this score). Replies must start strictly after the incoming end.")
 
     def build(gap):
-        turns, steps = {}, {}
+        turns, steps, excluded = {}, {}, []
         for tag in sorted(by_tag):
-            turns[tag], steps[tag], _ex = turns_for(tag, by_tag[tag], linked, gap)
-        return turns, steps
+            turns[tag], steps[tag], ex = turns_for(tag, by_tag[tag], linked, gap)
+            excluded += ex
+        return turns, steps, excluded
 
-    orig, _ = build(None)
-    turns, steps = build(0.0)
+    orig, _, _ = build(None)
+    turns, steps, excluded = build(0.0)
     cols = ["next_is_wearer", "drop_not_after_start", "drop_already_replied", "drop_echo",
             "drop_incoming_disputed", "drop_reply_disputed", "abstain_horizon", "eligible"]
     print("\n== Counts per tag-date, original (signed delays) beside revised (positive delays)")
@@ -432,7 +433,7 @@ def revised(by_tag, linked, wearer, details):
         r_, T_, h_, n_, _ = score(dev_pool, k)
         print(f"       k = {k:g}: gains {', '.join(f'{x[1]:+.3f}' for x in r_)}  T {T_:+.4f}  p {h_}/{n_} = {h_ / n_:.3f}")
     print("   (c) reply must start >= 1 ms after the incoming end")
-    turns_c, steps_c = build(0.001)
+    turns_c, _steps_c, _ex_c = build(0.001)
     set_history(turns_c)
     d_c = {t: [x["delay"] for x in turns_c[t]] for t in turns_c}
     med_c = {t: median(d) for t, d in d_c.items() if d}
@@ -483,6 +484,9 @@ def revised(by_tag, linked, wearer, details):
         for t in sorted(turns, key=lambda t: (DATES[t], t)):
             for x in turns[t]:
                 print(f"   {t} {x['line_in']} {x['line_reply']} {x['delay']:+.4f}")
+        print("\n== Details: every revised exclusion (reason, tag, incoming line, reply line, delay s)")
+        for e in excluded:
+            print("   " + " | ".join(str(v) for v in e))
 
 
 def main():
