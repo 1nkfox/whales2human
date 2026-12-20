@@ -536,3 +536,29 @@ Require nonzero IDs and stable order through timing uncertainty for an
 individual-level result. Keep negative results. Report time-gate
 feasibility even before identity filtering and say when crop centring
 or continuity of mark coverage cannot be known.
+
+## Negative controls on the other dates
+
+The six long lower-rate spans had no common S01 catalogue solution.
+The only possible four-pair time window there was in the #596 group
+with missing candidate matches, without any nonzero IDs. We know six
+successes have another deployment on that day, one matched at full
+strict gap-set level. On 29 April 2014, the TagOnTime difference of
+1,870 seconds places row 3538 near the start of sw119b001_1690. The
+2014 Sally and TBB comparison was also mentioned by Beguš et al.
+Do not assume that all or even any of their selected 17 codas are
+these calls. No further matching outcomes have yet been read here.
+
+Scan all other-tag RECs for every followed change on days where there
+is a second tag, plus ordinary continuations as controls. Examine
+whether the strict gap rule missed a plausible near match (no upward
+revision of the original gate). Use a single common offset across the
+window. Scan per-coda time anchors regardless of role; allow any count,
+require each match within 20 ms of one offset, require at least one
+corresponding interior click after the first and report all contents.
+Compare gaps and focal field after matching, count multiple matches,
+opposing sequences and intervening marks. Inspect coverage losses too.
+Count the same tags on different days as a decoy comparison. Do not
+reinterpret two non-focals or a locally unmarked caller as two identified
+whales. Keep partial or contradictory readings even if the chronology
+of a few repeated starts does agree.
