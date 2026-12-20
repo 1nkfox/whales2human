@@ -38,3 +38,7 @@ positive on at least five of seven and the same tail cutoff there.
 All dates previously analyzed. No six spent S01 dates. No pooling
 between samples. Print row locators with python -I experiments/fixed_starts.py
 DATA --rows. Verify the expectation by an independent calculation.
+
+Before scoring, the positive-duration assertion stopped on five S01
+single-click rows in the selected views. As in #138 omit rows without
+an interval and sum only through nClicks. No pairs scored before this fix.
