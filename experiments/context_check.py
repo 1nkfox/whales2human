@@ -13,6 +13,7 @@ from scipy.special import softmax
 
 SECOND = 1_000_000
 TAGS = "sw106a sw114b sw119a sw061b sw078a sw085a sw090a".split()
+S19A = "dswp-2014-2016-retagged-maor-2025.csv"
 RETAG = "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"
 
 
@@ -73,7 +74,7 @@ def near(a, b, n, tol):
 
 def segments(root, manifest, transfer):
     hashes = {name: h for h, name in map(str.split, manifest.read_text().splitlines())}
-    hashes["Assayag/roles.csv"] = RETAG
+    hashes[S19A] = RETAG
 
     def checked(name):
         path = root / name
@@ -82,7 +83,7 @@ def segments(root, manifest, transfer):
         return path
 
     labels = defaultdict(list)
-    retag = checked("Assayag/roles.csv")
+    retag = checked(S19A)
     for r in read_csv(retag, "retag", TAGS):
         labels[r.tag].append(r)
     dates = {tag[:5] for tag in TAGS}

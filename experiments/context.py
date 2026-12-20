@@ -22,7 +22,8 @@ VIEW = [*PRIMARY, 'sw103a', 'sw140b', 'sw143a']
 LIMIT = {'106':30625, '114':23360, '119':33440, '061':26800, '078':35570, '085':34230}
 PINS = {p:h for h,p in (line.split() for line in Path(__file__).with_name(
     'inputs.sha256').read_text().splitlines())}
-PINS['Assayag/roles.csv'] = '17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856'
+S19A = 'dswp-2014-2016-retagged-maor-2025.csv'
+PINS[S19A] = '17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856'
 COLUMNS = {'clock':16, 'current':24, 'bag':32, 'order':40}
 
 
@@ -104,7 +105,7 @@ def screen(views):
 def data(folder, transfer):
     views = defaultdict(list)
     retag = defaultdict(list)
-    for a in read_csv(folder,'Assayag/roles.csv',DAYS,'retag',2):
+    for a in read_csv(folder, S19A, DAYS,'retag',2):
         retag[a.rec[:6]].append(a)
     for a in read_csv(folder,'S01/sperm-whale-dialogues.csv',DAYS,'S01',28):
         tag = a.rec[:6]
@@ -113,7 +114,7 @@ def data(folder, transfer):
         views[tag].append(a)
     if transfer:
         import xlrd
-        views['sw103a'].extend(read_csv(folder,'Assayag/roles.csv',['103'],'sw103a',40))
+        views['sw103a'].extend(read_csv(folder, S19A, ['103'],'sw103a',40))
         for key in sorted(k for k in PINS if k.startswith('S04/')):
             file = checked(folder,key)
             sheet = xlrd.open_workbook(str(file)).sheet_by_index(0)
