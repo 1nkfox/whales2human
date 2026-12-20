@@ -2,6 +2,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+*Reviewed 2026-12-20 in [PR 149](https://github.com/DenisSergeevitch/whales2human/pull/149). No discovery changed. The [T03 follow-up check](theories/current/endings.md#first-check-on-existing-annotations) found no early same-label resumption after W01 endings, the [floor comparison](theories/current/endings.md#second-check-withdrawn-birth-encounter-labels-are-not-callers) was withdrawn because S05 labels are reproduced by overlap order, and the [W01 rescore](theories/current/endings.md#third-check-w01-on-the-birth-encounter-without-quick-same-layer-follow-ups) kept the birth result under an end-only sensitivity.*
+
 *Reviewed 2026-12-20 in [#306](https://github.com/DenisSergeevitch/whales2human/pull/306). No discovery changed. The [order-preserving check](discoveries/closing-gap-order.md) uses existing annotations and does not resolve the boundary explanation.*
 
 *Reviewed 2026-12-20 in [#109](https://github.com/DenisSergeevitch/whales2human/pull/109). No discovery changed. The [source check](experiments/source-audit.md) helps distinguish credits across branches.*
@@ -82,17 +84,23 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#135](https://github.com/DenisSergeevitch/whales2human/pull/135). No discovery changed. A [type-switch test](theories/failed/type-switch.md) failed. Earlier: in [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) the [quick opening test](theories/current/paired-opening.md) lacked support across dates. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
 
+*Reviewed 2026-12-20 in [#139](https://github.com/DenisSergeevitch/whales2human/pull/139). No discovery changed. The replay matches all 13 tagged pairs and reuses the 45 fixed trips. [Evidence](experiments/source-replay.md).*
+
 *Reviewed 2026-12-20 in [PR #137](https://github.com/DenisSergeevitch/whales2human/pull/137). No discovery changed. [The partner tempo rule](theories/failed/sparring-tempo.md) lost in four scenes measured from figures. [Review with author timestamps](https://github.com/DenisSergeevitch/whales2human/pull/137#pullrequestreview-6431635585) reverses scene 8, saving 0.363 ms, below the 2 ms target.*
 
 *Reviewed 2026-12-20 in [#140](https://github.com/DenisSergeevitch/whales2human/pull/140). No discovery changed. The zero forecast misses both observed events. The simulations address design sensitivity only. [Evidence](experiments/listener-sensitivity.md).*
 
 *Reviewed 2026-12-20 in [#156](https://github.com/DenisSergeevitch/whales2human/pull/156). No discovery changed. The [timing warning](theories/failed/timing-risk.md) worsened probability forecasts on four of seven dates. With equal weight per date, Brier loss rose from .167958 to .168675 across 509 forecasts.*
 
+*Reviewed 2026-12-20 in [#141](https://github.com/DenisSergeevitch/whales2human/pull/141). No discovery changed. Later validation retains the same 174 pairs as #62. [Evidence](experiments/prefix-audit.md).*
+
 *Reviewed 2026-12-20 in [PR #164](https://github.com/DenisSergeevitch/whales2human/pull/164). No discovery changed. [Two instruments on one whale](theories/failed/two-tags.md) agreed on 558 of 558 overlapping minutes.*
 
 *Reviewed 2026-12-20 in [#39](https://github.com/DenisSergeevitch/whales2human/pull/39). No discovery changed. The [fourth-click turn forecast](theories/current/fourth-turn.md) fell short of the 0.5° target on both samples.*
 
 *Reviewed 2026-12-20 in [PR #174](https://github.com/DenisSergeevitch/whales2human/pull/174). No discovery changed. The [four-minute ascent forecast](theories/failed/gulf-ascent.md) worsened for all three whales on the Gulf plot.*
+
+*Reviewed 2026-12-20 in [#127](https://github.com/DenisSergeevitch/whales2human/pull/127). No discovery changed. The [feeding pace adjustment](theories/failed/search-time.md#recording-origins) still raised forecast error on both days after correcting recording times.*
 
 *Reviewed 2026-12-20 in [PR #185](https://github.com/DenisSergeevitch/whales2human/pull/185). No discovery changed. [Two late peaks](theories/current/bahamas-echo.md) each fit two proposed paths in the Bahamas.*
 
