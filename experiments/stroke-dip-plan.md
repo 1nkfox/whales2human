@@ -123,3 +123,22 @@ cue classes when comparing cases. A dip miss here means a non-event,
 with no binary decision threshold. An overlapping future is a B start
 one minute after another scored B start. A and B may also be used in
 reverse, so the paired experiment remains the unit of replication.
+
+## After scoring the pairs at cd01640
+
+All four paired experiments are now used. The fixed rule failed
+(.081552180 to .081740145, two of four pairs helped). It won 1,635
+individual comparisons but 1,557 wins had neither a marked A start
+nor a B dip. The log-score diagnostic is slightly positive overall
+(+.000325), so it cannot exclude a small improvement.
+
+One post hoc check, no refit or new prediction. Could *any* common
+nonnegative log-odds multiplier on the same residual save 1% in
+**Brier** score on these cases, even with hindsight? Bound the loss
+over the entire half-line. Each row's squared loss is monotone in
+the multiplier because the target is binary. On an interval use
+each row's better endpoint for an optimistic lower bound on mean loss.
+Start at zero and infinity (the limiting prediction is the A flag).
+Subdivide promising intervals until the lower and attained bounds
+are within 10⁻⁷ absolute Brier. Report a bracket and whether the
+planned threshold is reachable. Keep the frozen result regardless.
