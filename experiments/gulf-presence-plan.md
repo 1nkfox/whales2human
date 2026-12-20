@@ -110,3 +110,29 @@ is diagnostic only. Test a synthetic label handoff by marking
 slow one bin earlier at pure fast to pure slow boundaries with
 no true joint bin. Preserve the same fast series. Do not treat
 multiple flags as proof that any two whales were present.
+
+## Development and final challenges before reading later labels
+
+There were 22 warnings on 18 dates, 20 from MC. B was missing
+10 times. Error .402405 → .330659, rotation tail .001 but the
+reversed sequence saved more (.561788 → .457106). Only 67
+full joint bins vs 326.1 under rotation. We miss the primary
+support floor regardless of the later result. Keep the forecast
+and the later test unchanged. The secondary comparison has
+43 slow switches and 57 middle switches.
+
+Check how many joint bins have fewer than two detections, or
+fewer than four (one disjoint interval per class). Such bins
+could use the surrounding context but cannot contain two
+separately measured intervals. Check the same forecast with
+middle entering in place of slow, requiring no slow both now
+and before. As a sensitivity to repeated annotation, remove
+the first warning from each B run if slow fails to recur in
+the following bin. Also tabulate the complement. This uses
+future information for diagnosis only. Keep every forecast.
+
+Rerun the forward order and reversed controls on both periods.
+Exclude zero or partial effort from all primary scores and from
+known negatives. A separate reader should verify all warnings,
+including location within the archive, and their probabilities
+without using the first extraction or model code.
