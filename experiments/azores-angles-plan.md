@@ -179,3 +179,8 @@ would exceed one. Include the analytic comparison on the frame
 check. Evaluate the reverse direction only as a post hoc comparison
 against applying the same decrement unconditionally. Use −.10 to
 avoid flooring and include a simple never-delay comparator.
+
+Before applying the RGB check, inspected the suspicious column.
+The right tick at x=784 includes shades 70 and 166, so the proposed
+mask will allow some tick pixels. Also require ten pixels of right
+clearance instead of six. Keep both checks.
