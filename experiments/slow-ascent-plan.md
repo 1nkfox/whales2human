@@ -1,0 +1,62 @@
+# Does a male's slow click predict another animal moving up?
+
+2026-12-20 · exploratory · @vezmenov.
+Parent [T01](../theories/current/dive-intention.md).
+After [#95](https://github.com/DenisSergeevitch/whales2human/pull/95)
+and [#157](https://github.com/DenisSergeevitch/whales2human/pull/157)
+on the July 18 2005 trio, switch from feeding buzzes to the slow
+clicks annotated by [Oliveira et al. (2013)](https://doi.org/10.1121/1.4795798).
+I saw their Figure 2 and Table II, the S23 coverage and the earlier
+studies of these dives. I have not digitized these marks or compared
+them to another whale's future depth. One reused encounter. No
+independent test on this date.
+
+## Two explanations
+
+A's slow clicks, often produced on ascent or at the surface, might
+signal a return that B joins. Or both whales are already turning in
+the same dive phase. Test if B ends up shallower in five minutes
+than expected from B's own depth history, then compare to other
+times matched on both A and B. No claim of reception or intent.
+
+- Use the red symbols on PDF p. 4, panels b–d. Establish time axes
+  from ticks and test elapsed time against the pressure profiles in
+  [S23](../SOURCES.md#s23-norway-sonar-states) before comparing
+  different whales. Check against ±30 minute shifts. Require the
+  correct clock to beat both shifts and median vertical distance to
+  the nearest trace within 30 m on each tag. Freeze image rules and
+  report any mismatch first. A red group is an opportunity, not an
+  individual click count. Group marked columns separated by ≤5 min
+  and use the first column only. No need to see the rest to trigger.
+- Use [S95T](../SOURCES.md#s95t-norway-deployment-clocks) Table 1
+  differences and S23 elapsed seconds. At the first B minute at
+  least **120 s after** the A mark, predict B's depth five minutes
+  later. Both other tags qualify separately if B is ≥30 m deep.
+  Require complete one-minute depth histories of both whales through
+  their last samples at or before issue for five minutes and B's
+  endpoint. No missing or filled depths. Exclude the 199c audio hole
+  (elapsed 2:00:46–2:29:36) from A histories. List exposure statuses.
+- Learn B's five-minute depth change from 30 analogues on S23
+  baseline periods on all other dates (no 199 tag). Match current
+  depth and changes over 1, 2 and 5 min by squared distance scaled
+  by 200, 30, 60 and 120 m respectively. Equal weights, ties in file
+  order. Forecast current depth plus mean change, floor at zero.
+  Lower this by **30 m** after A's mark, again floor at zero.
+- For each decision select five control times on the same pair by
+  summed distance on the same four features for each whale, with
+  the same exposure labels at issue. Require the same depth and
+  coverage rules. Omit times within ten minutes of any projected
+  A trigger. Space controls by at least five minutes, earliest ties
+  first. No outcome matching. Use the same forecasts on controls
+  to test generic bias in matched conditions. Exclude cases without
+  five controls from this contrast and show all raw scores.
+- Compare absolute errors in m, average first within each marked
+  group across recipients then across groups. A lead needs ≥6
+  matched groups across ≥2 callers, ≥5 m mean saving, ≥5 m larger
+  saving than on controls and both differences positive dropping
+  each caller. At adequate support retire if either difference
+  is nonpositive. Otherwise inconclusive. Also test ±60 s timing,
+  B already rising (≥20 m over the preceding minute) removed, no
+  change in depth as the baseline and a five-minute shift of A.
+  Recount from image and pressure independently. Report all misses
+  and leave one group out. No retuning or inference of silence.
