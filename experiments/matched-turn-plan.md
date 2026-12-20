@@ -162,3 +162,12 @@ and match fits, leaving the usual date folds and all other features
 unchanged. Check whether this still improves by 2%. These are
 exploratory challenges, specified before checking their outcomes.
 No change to primary scores or verdict rules.
+
+## Transfer lock
+
+At `09544ef` the date-fold gain with squared gaps was 9.26%.
+Holding out wearers gave 6.50% (five-wearer sign tail .0625).
+Excluding the repeated wearer reduced the saving to 1.46% on 159
+cases. Keep the original 2% requirement and all 245 development
+cases. Apply this scorer to 103a once. The older-call challenge
+already limits a latest-specific interpretation.
