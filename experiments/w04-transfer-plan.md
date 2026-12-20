@@ -2,13 +2,15 @@
 
 Track [T-28](https://github.com/DenisSergeevitch/whales2human/pull/28) · owner @vsem-azamat · frozen 2026-12-20 before any outcome of the scored test was computed.
 
+> **Note added in review (not part of the frozen text).** The frozen revision is [`9ee46d8`](https://github.com/vsem-azamat/whales2human/blob/9ee46d8344f9f2ec53039cdd206d2554209dd37b/experiments/w04-transfer-plan.md). Source IDs were relabelled only: S28M was S13 and S28V was S14, because other PRs use S13 and S14 for different sources. The maintainer also narrowed the scope wording: phrases such as "it never saw" and "never used by any launch result" in this plan mean recordings outside the published W04 launch comparison. Some of these recordings had been examined earlier within the project. Nothing else in this plan changed.
+
 Agent: Claude (Opus 5.5) in Claude Code, run as a multi-agent workflow: a planning agent, an analysis agent, an independent checking agent that reimplements the count, and a finalizing agent; a shared local board passed data facts between three tracks.
 
 ## Why the question changed from "the Mediterranean" to "unseen Caribbean encounters"
 
-The track was opened to transfer [W01](../discoveries/closing.md) or [W04](../discoveries/fourth-click.md) to the Mediterranean coda collection of Hersh et al. 2026 (planned source S13, below). Scouting the **structure** of that collection (no outcome computed) shows that neither rule can be tested there.
+The track was opened to transfer [W01](../discoveries/closing.md) or [W04](../discoveries/fourth-click.md) to the Mediterranean coda collection of Hersh et al. 2026 (planned source S28M, below). Scouting the **structure** of that collection (no outcome computed) shows that neither rule can be tested there.
 
-| Mediterranean structure (S13 `data_MedSpermWhales_RawCodas.csv`) | Count |
+| Mediterranean structure (S28M `data_MedSpermWhales_RawCodas.csv`) | Count |
 | --- | ---: |
 | Codas · Balearic Islands / Hellenic Trench | 5,291 · 2,752 / 2,539 |
 | Recording dates · Balearic / Hellenic | 112 · 73 / 41 (2003–2021) |
@@ -23,7 +25,7 @@ The track was opened to transfer [W01](../discoveries/closing.md) or [W04](../di
 
 This is itself a transfer result about scope: in this independent population the launch timing rules have no eligible opportunities, so they neither transfer nor fail. We report it as an abstention with the counts above, not as evidence for or against either finding.
 
-The same S13 deposit merges the Mediterranean codas with the Eastern Caribbean codas of Vachon et al. 2022 (planned source S14). The fuller original S14 table has dates, locations, units and codas up to 12 clicks. Much of it overlaps the Dominica data behind W04, but some of it does not: Dominica in 1984–1995 and 2018–2020, and other islands. Those encounters were never used by any launch result. **The scored question is therefore: does the W04 fourth-click forecast, frozen exactly as published, hold on Caribbean encounters it never saw, recorded and annotated by other teams?** This is the most informative transfer the downloaded data permit with a pre-existing rule. It is a new-encounter test within the same Caribbean population, not a transfer to a new population, and we will say so.
+The same S28M deposit merges the Mediterranean codas with the Eastern Caribbean codas of Vachon et al. 2022 (planned source S28V). The fuller original S28V table has dates, locations, units and codas up to 12 clicks. Much of it overlaps the Dominica data behind W04, but some of it does not: Dominica in 1984–1995 and 2018–2020, and other islands. Those encounters were never used by any launch result. **The scored question is therefore: does the W04 fourth-click forecast, frozen exactly as published, hold on Caribbean encounters it never saw, recorded and annotated by other teams?** This is the most informative transfer the downloaded data permit with a pre-existing rule. It is a new-encounter test within the same Caribbean population, not a transfer to a new population, and we will say so.
 
 ## The prediction
 
@@ -36,11 +38,11 @@ The same S13 deposit merges the Mediterranean codas with the Eastern Caribbean c
 | Behaviour and horizon | Whether the annotated coda reaches **seven clicks** (`NumClicks ≥ 7`). |
 | Unit of comparison | One coda; uncertainty and decisions are grouped by **date key** (year-month-day plus location label; a blank location is its own label). |
 | Expected direction (W04) | Matched sharp openings reach seven more often than mild peers with similar first two gaps. |
-| Strongest competing explanation | **Annotation conventions.** Where a team closes a coda (and which lengths it keeps) could create or erase the effect ([T03](../theories/current/endings.md), PR #7). S14 combines 1981–1995 Whitehead-lab annotation and 2018–2020 annotation by different people and equipment, and keeps at most 12 clicks. A second rival is repertoire: sharp openings may belong to a few units' coda types. Same-date matching controls this only partly. |
+| Strongest competing explanation | **Annotation conventions.** Where a team closes a coda (and which lengths it keeps) could create or erase the effect ([T03](../theories/current/endings.md), PR #7). S28V combines 1981–1995 Whitehead-lab annotation and 2018–2020 annotation by different people and equipment, and keeps at most 12 clicks. A second rival is repertoire: sharp openings may belong to a few units' coda types. Same-date matching controls this only partly. |
 
 ## Data, eligibility and abstention
 
-* **Input.** S14 `rsos211737_si_002.xlsx`, sheet `FULL`, SHA-256 `0fbb7f496d866284b99a27c052cfd535a8c3b37e035f9a6851c63679c4ff63c8` (figshare MD5 `021e1d78299cabe3ada23a2b3ead991d`). Read as zipped XML with the standard library only. No macros, code or notebooks from the source are run.
+* **Input.** S28V `rsos211737_si_002.xlsx`, sheet `FULL`, SHA-256 `0fbb7f496d866284b99a27c052cfd535a8c3b37e035f9a6851c63679c4ff63c8` (figshare MD5 `021e1d78299cabe3ada23a2b3ead991d`). Read as zipped XML with the standard library only. No macros, code or notebooks from the source are run.
 * **Untouched encounters only.** Drop every row from 2005–2016, the years of the DSWP collection behind S01 (`DominicaCodas.csv`, dialogue dates and the spent F04 dates). Drop 2018-05-20, 2018-05-23 (S04) and 2023 (S05) if present. What remains is 1981–1995 and 2018–2020, every location.
 * **Row checks.** Exclude rows whose number of nonzero intervals is not `NumClicks − 1`, or with a nonpositive interval inside the coda, and report the count.
 * **Duplicate views.** The [W01 rule](README.md#which-recordings-count): on the same date key, drop a coda if an already kept coda with the same click count on a *different* `REC` has every gap within 2 ms.
@@ -63,22 +65,22 @@ Secondary, descriptive: raw sharp and mild fractions reaching seven, per era and
 
 ## What this cannot show
 
-The test cannot separate a whale's plan from an annotator's boundary unless the effect differs between annotating eras. Codas longer than 12 clicks are absent from S14; their exclusion removes would-be "reached seven" cases from whichever group produces them. If sharp openings lead to longer codas, the cap works against W04. No individual, listener or meaning is inferred.
+The test cannot separate a whale's plan from an annotator's boundary unless the effect differs between annotating eras. Codas longer than 12 clicks are absent from S28V; their exclusion removes would-be "reached seven" cases from whichever group produces them. If sharp openings lead to longer codas, the cap works against W04. No individual, listener or meaning is inferred.
 
 ## Data already examined (honest record)
 
-* Mediterranean S13: column structure, the counts in the table above, the overall count of codas with ≥ 9 and = 10 clicks. No W01 or W04 outcome.
-* S14 sheet `FULL`: column names, row counts by location and year, the overall click-count histogram of all 18,063 codas (not split by opening), and the numbers of sharp and mild W04 openings by location, year and day. No outcome was computed for any sharp or mild case.
-* S14-derived file in S13 (`MedCarib`): counts of W04 openings by location.
-* Published W04 and W01 results, and the summary of upstream PR #25 (continuous W04 ranking on S01, S02, S05), which uses no S13 or S14 data.
+* Mediterranean S28M: column structure, the counts in the table above, the overall count of codas with ≥ 9 and = 10 clicks. No W01 or W04 outcome.
+* S28V sheet `FULL`: column names, row counts by location and year, the overall click-count histogram of all 18,063 codas (not split by opening), and the numbers of sharp and mild W04 openings by location, year and day. No outcome was computed for any sharp or mild case.
+* S28V-derived file in S28M (`MedCarib`): counts of W04 openings by location.
+* Published W04 and W01 results, and the summary of upstream PR #25 (continuous W04 ranking on S01, S02, S05), which uses no S28M or S28V data.
 * Earlier session scouting of S01 `DominicaCodas.csv` (IDN counts, unit membership) and literature; no outcome of this test.
 
-The W04 rule was chosen by the launch team after inspecting Caribbean collections. The encounters selected here were not part of that inspection, so this is a confirmatory test of a frozen rule on new encounters, not exploratory, for the S14 subset. The Mediterranean abstention is a structural count.
+The W04 rule was chosen by the launch team after inspecting Caribbean collections. The encounters selected here were not part of that inspection, so this is a confirmatory test of a frozen rule on new encounters, not exploratory, for the S28V subset. The Mediterranean abstention is a structural count.
 
 ## Planned sources
 
-* **S13** Taylor A. Hersh, Paraskevi Alexiadou, José María Brotons, Margalida Cerdà, Enrico Pirotta, Alexandros Frantzis and Luke Rendell, *Dialect variation in Mediterranean sperm whales shows evidence of cultural evolution in an isolated population*, Proc R Soc B (2026), doi:10.1098/rspb.2026.0165. Data and code: OSF registration https://osf.io/w39rm/, CC BY-SA 4.0. `data_MedSpermWhales_RawCodas.csv` SHA-256 `6e8ddf2e64ec3082e7075de11d49690a6c6d62af62cdb3d1e6dac6ecd94437b7`; `data_MedSpermWhales_MedCarib_AnalysedCodas.csv` SHA-256 `a8298ae9d3523b4f6e05d7b24298bcab36c615313597df7941d046e7c7fe2ebd`. Any derived summary committed here carries CC BY-SA 4.0.
-* **S14** Felicia Vachon, Taylor A. Hersh, Luke Rendell, Shane Gero and Hal Whitehead, *Ocean nomads or island specialists? Culturally driven habitat partitioning contrasts in scale between geographically isolated sperm whale populations*, R Soc Open Sci 9:211737 (2022), doi:10.1098/rsos.211737. Supplement on figshare, doi:10.6084/m9.figshare.19732274, CC BY 4.0. Field collection by the Whitehead lab, the Dominica Sperm Whale Project and the survey teams credited in the paper.
+* **S28M** Taylor A. Hersh, Paraskevi Alexiadou, José María Brotons, Margalida Cerdà, Enrico Pirotta, Alexandros Frantzis and Luke Rendell, *Dialect variation in Mediterranean sperm whales shows evidence of cultural evolution in an isolated population*, Proc R Soc B (2026), doi:10.1098/rspb.2026.0165. Data and code: OSF registration https://osf.io/w39rm/, CC BY-SA 4.0. `data_MedSpermWhales_RawCodas.csv` SHA-256 `6e8ddf2e64ec3082e7075de11d49690a6c6d62af62cdb3d1e6dac6ecd94437b7`; `data_MedSpermWhales_MedCarib_AnalysedCodas.csv` SHA-256 `a8298ae9d3523b4f6e05d7b24298bcab36c615313597df7941d046e7c7fe2ebd`. Any derived summary committed here carries CC BY-SA 4.0.
+* **S28V** Felicia Vachon, Taylor A. Hersh, Luke Rendell, Shane Gero and Hal Whitehead, *Ocean nomads or island specialists? Culturally driven habitat partitioning contrasts in scale between geographically isolated sperm whale populations*, R Soc Open Sci 9:211737 (2022), doi:10.1098/rsos.211737. Supplement on figshare, doi:10.6084/m9.figshare.19732274, CC BY 4.0. Field collection by the Whitehead lab, the Dominica Sperm Whale Project and the survey teams credited in the paper.
 
 No source data will be committed. Inputs stay under `$D`. The scoring script and a per-date summary go in `experiments/`.
 

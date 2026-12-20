@@ -1,15 +1,16 @@
-"""W04 transfer (track T-28). Score the frozen fourth-click rule on encounters it never saw.
+"""W04 transfer (track T-28). Score the frozen fourth-click rule on recordings outside the published W04 launch comparison.
 
 Plan: experiments/w04-transfer-plan.md (frozen before scoring).
 Pass the original files; checksums are checked before reading. Times are in seconds.
 The spreadsheet is read as zipped XML with the standard library. Nothing from the
 sources is executed. Run with python3 -I.
 
-  --vachon    S14 rsos211737_si_002.xlsx (sheet FULL): the scored test
+  --vachon    S28V rsos211737_si_002.xlsx (sheet FULL): the scored test
   --dominica  S01 DominicaCodas.csv: implementation check on the published
               "Older Dominica 2005-2012" W04 subset (does not gate the result)
-  --med       S13 data_MedSpermWhales_RawCodas.csv: structural counts only
-  --cases / --by-date  optional CSV outputs (derived from S14, CC BY 4.0)
+  --med       S28M data_MedSpermWhales_RawCodas.csv: structural counts only
+  --cases / --by-date  optional CSV outputs (derived from S28V, CC BY 4.0)
+  --units     unit labels per matched date key, as recorded (added in review)
 
 Implementation choices the plan text leaves open. The independent recount (T-28)
 tested each and none changes any count: (1) opening() rounds gaps to 7 decimals
@@ -149,7 +150,7 @@ def xlsx_rows(path, sheet):
 
 
 def vachon(path, day_only=False):
-    """S14 FULL. Returns eligible codas grouped by date key, plus a count table.
+    """S28V FULL. Returns eligible codas grouped by date key, plus a count table.
 
     The frozen date key is (date, location label). day_only=True is a follow-up
     that merges location labels recorded on the same day.
@@ -194,6 +195,7 @@ def vachon(path, day_only=False):
         n[kind] += 1
         groups[key].append(dict(gaps=gaps, kind=kind, seven=clicks >= 7, clicks=clicks,
                                 id=row["coda#"], rec=row["REC"], unit=row.get("SGUnit") or row.get("FVUnit") or "",
+                                sg=(row.get("SGUnit") or "").strip(), fv=(row.get("FVUnit") or "").strip(),
                                 key=key))
     return groups, n, everyone
 
@@ -244,7 +246,7 @@ def era(key):
 
 def report_vachon(path, cases_out=None, by_date_out=None):
     groups, n, _ = vachon(path)
-    print("S14 rows:", ", ".join(f"{k} {v}" for k, v in n.items()))
+    print("S28V rows:", ", ".join(f"{k} {v}" for k, v in n.items()))
     per = score_groups(groups)
     t = totals(per)
     o, e, m = t["matched_seven"], t["expected"], t["matched"]
@@ -395,6 +397,30 @@ def report_followups(path):
         print(f"  {name:38s} {s['sharp_seven']}/{s['sharp']}  {s['matched_seven']}/{s['matched']} vs {s['expected']:.2f}")
 
 
+def report_units(path):
+    """Descriptive, added in review after the outcome was known. Lists the unit labels as
+    recorded in sheet FULL (SGUnit and FVUnit separately, no fallback, blanks shown as
+    blank) for each matched date key. The labels do not enter the score and cannot show
+    how many independent groups of whales are involved."""
+    def show(values):
+        c = Counter(v or "(blank)" for v in values)
+        return ", ".join(f"{k} x{v}" for k, v in sorted(c.items()))
+    groups, _, _ = vachon(path)
+    per = score_groups(groups)
+    mk = sorted(k for k, v in per.items() if v["matched"])
+    hits = sum(per[k]["matched_seven"] > 0 for k in mk)
+    print(f"\nUNIT LABELS (descriptive, added in review): {len(mk)} matched date keys, {hits} with a hit")
+    for k in mk:
+        sharp = [c for c in groups[k] if c["kind"] == "sharp" and c["peers"]]
+        hit = [c for c in sharp if c["seven"]]
+        peers = {id(p): p for c in sharp for p in c["peers"]}.values()
+        print(f"  {k[0]} {k[1]:8s} matched {per[k]['matched_seven']}/{per[k]['matched']}")
+        print(f"    matched sharp  SGUnit: {show(c['sg'] for c in sharp)}; FVUnit: {show(c['fv'] for c in sharp)}")
+        if hit:
+            print(f"    hits           SGUnit: {show(c['sg'] for c in hit)}; FVUnit: {show(c['fv'] for c in hit)}")
+        print(f"    distinct peers SGUnit: {show(p['sg'] for p in peers)}; FVUnit: {show(p['fv'] for p in peers)}")
+
+
 def report_dominica(path):
     groups, n = dominica_older(path)
     per = score_groups(groups)
@@ -407,7 +433,7 @@ def report_dominica(path):
 def report_med(path):
     n = med_structure(path)
     locs = sorted({k[1] for k in n if isinstance(k, tuple)})
-    print(f"S13 Mediterranean: clicks {n['min clicks']}-{n['max clicks']}")
+    print(f"S28M Mediterranean: clicks {n['min clicks']}-{n['max clicks']}")
     for loc in locs:
         print(f"  {loc}: codas {n['codas', loc]}, >=9 clicks {n['>=9 clicks', loc]}, "
               f"W01 opening {n['W01 opening', loc]}, W04 mild {n['W04 mild', loc]}, W04 sharp {n['W04 sharp', loc]}")
@@ -420,6 +446,7 @@ if __name__ == "__main__":
     ap.add_argument("--cases", type=Path)
     ap.add_argument("--by-date", type=Path)
     ap.add_argument("--followups", action="store_true", help="exploratory checks after the verdict")
+    ap.add_argument("--units", action="store_true", help="unit labels per matched date (added in review)")
     a = ap.parse_args()
     if not (a.vachon or a.dominica or a.med):
         ap.error("Provide at least one source. See experiments/README.md")
@@ -434,3 +461,5 @@ if __name__ == "__main__":
         report_vachon(a.vachon, a.cases, a.by_date)
         if a.followups:
             report_followups(a.vachon)
+        if a.units:
+            report_units(a.vachon)
