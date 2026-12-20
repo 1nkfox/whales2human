@@ -105,3 +105,29 @@ A general age effect cannot be established with these two individuals.
   `python -I experiments/young_depth.py "$D" --details`, adding
   `--calf` for the separate challenge. Seek new synchronized pairs with
   multiple calves, juveniles and adults observed in comparable states.
+
+## Before any movement score · source fields and implementation
+
+The role audit after the plan found all 157 S19A Jonah `Focal` cells
+empty. **A requirement for explicit numeric Focal = 0 alone gives zero
+calf cases.** Keep that result. For the conditional test use the original
+`Whale` field as in [#162](lead-runs/runs.py), requiring >1 and IDN 0
+with no contradictory Focal. Across all 3,776 nonempty flags these
+fields agree on wearer status. Never fill the blanks with zero. This
+is agreement of two releases, not two independent assignments. Report
+a stricter check requiring all three IPI values above 2 ms for both
+openings on the calf tag, following S-T18's calf screen. Do not use that
+cutoff to label individuals or classify older whales.
+
+Use seconds from each tag's own start. Tweak and Pinchy lack W02
+flags, so stop 30 s short of the durations in Table 1. Discard first
+10 s of each file. Require history from 193 s before to 6 s after
+decision, allowing another 0.5 s each side for shifted controls. Treat
+one second as (t−1,t]. Reference lag is new start minus prior third.
+A clean previous prefix need not have generated a forecast. All mark
+screens stop at click three. Break ties by CSV line, and distance ties
+by recency. Rerun controls on fixed cases. A five-minute block is
+floor(third arrival / 300). For clock shifts move only the movement
+windows. Check prior movement on each case, including whether a forecast
+of deepening preceded any visible descent. Quantify within-block
+uncertainty without treating separate bouts as new animals.
