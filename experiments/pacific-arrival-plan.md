@@ -122,3 +122,14 @@ per group and one per visual control. Restart each minute.
   two-path opportunities before phase and follow-up exclusions per
   minute across group and control dates. If both transfer dates
   lack scores, the mean is undefined. Never replace a date.
+
+## Implementation before scores
+
+[T02 #55](https://github.com/DenisSergeevitch/whales2human/pull/55).
+Filter continuously per file, carrying filter state across one-second
+blocks. Do not recover a lost track by choosing a pulse close to the
+forecast. A competing attachment retires the old paths. Such losses
+count as missing if a forecast was outstanding. In the alternate
+receiver diagnostic retain both original periods and opportunities
+but use channel 1 anchor, last A and observed return times. Count
+rotations on verified cases. Report any empty cell.
