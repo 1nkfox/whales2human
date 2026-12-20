@@ -86,4 +86,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #237](https://github.com/DenisSergeevitch/whales2human/pull/237). No discovery changed. The [group contact forecast](theories/failed/newborn-contact.md) broke even with recent history on one filmed birth. W02 concerned the caller’s dive.*
 
+*Reviewed 2026-12-20 in [#242](https://github.com/DenisSergeevitch/whales2human/pull/242). No discovery changed. In [the continuation test](theories/failed/next-click-mark.md) neither phase nor pace reached the required gain over B’s history.*
+
+*Reviewed 2026-12-20 in [#246](https://github.com/DenisSergeevitch/whales2human/pull/246). No discovery changed. [Paired buzz endings](theories/current/buzz-ends.md) lacked ten matched positive decisions on any date. A 300 ms clock shift reversed the July 5 difference.*
+
 *Reviewed 2026-12-20 in [#297](https://github.com/DenisSergeevitch/whales2human/pull/297). No discovery changed. In [pair distance](theories/current/pair-range.md), no bout of codas linked between two tags was scored as closing (0 of 12). Opposite caller credits gave nearly equal delays, so timing cannot confirm which tagged whale called. If one whale made those codas, a real approach would be fitted as clock drift, so the score does not exclude closing and does not show fixed geometry. (Earlier version of this entry: "showed the whales closing in (0 of 12)".)*
