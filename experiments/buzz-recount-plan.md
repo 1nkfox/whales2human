@@ -67,3 +67,27 @@ Run from the checkout with Python 3.11+ and NumPy, keeping the ZIP outside.
 python3 -I experiments/buzz_peaks.py "$D/buzz.zip" --test
 python3 -I experiments/buzz_recount.py "$D/buzz.zip" --details
 ```
+
+## After matching, before any forecast replay
+
+[Initial plan](https://github.com/Waland2/whales2human/commit/b43cac01d7384c6a548286786f91750ba014e03c)
+· [PR #234](https://github.com/DenisSergeevitch/whales2human/pull/234).
+All 27,202 bins map to 1,108 buzzes. The partial bin is **first**, never
+last. Use all full bins as planned and check inclusion of the actual
+partial bin. Three rows are short and five more lack summaries. Of 1,100
+comparisons, 551 interior counts agree and 549 are smaller. None exceeds
+the alternating-bin bound. Inspecting 2005 examples suggests counting
+**starts of falls**, including flat stretches followed by a drop, could
+explain the extra peaks. Check this against the reverse convention (ends
+of rises), both with and without the leading bin. Compare on 2005, then
+report the same diagnostics unchanged on 2017. This interpretation is
+exploratory. Do not treat a matching formula as the authors' code.
+
+Thirty maxima exceed every full bin and 55 fall below. Check the former
+against one detection in 10 ms and the latter against quality flags.
+Recheck both counts and maxima on series with every bin flagged good.
+To isolate maximum-rate sensitivity, repeat both fits replacing only
+above-full maxima by the full-bin maximum in A and P. Separately
+replace all A and P maxima by full-bin maxima. Preserve the primary
+peak-count comparison, original sample and all failures. List repeated
+uses of affected measurements. No tuning on forecast outcomes.
