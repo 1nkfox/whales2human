@@ -15,4 +15,6 @@ In [W03](../../discoveries/paired-starts.md), both voices sometimes began the ne
 
 [Inputs and credit](../../SOURCES.md) · [Log](../../LOG.md) · [Participation rules](../../AGENTS.md)
 
+A [two-buoy test](array-pace.md) on longer sonar trains found little verified coverage and leaves the social question open.
+
 The [return clock](return-clock.md) tested time until the next marked start. It missed two criteria and leaves the joint pattern question open.
