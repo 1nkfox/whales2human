@@ -17,6 +17,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-95 · Other whales’ recent feeding buzzes improve a forecast](shared-foraging.md) | Error increased on two of three recipients and overall. | Independent tag clocks and a full minute between donor data and target. |
 | [T02 · Use the latest non-focal opening](latest-gap.md) | The update lost on both May dates. | Repeating the last role-1 gap was more accurate on every date. |
 | [T02 - Follow the other opening](gap-change.md) | Moving halfway toward the other gap change raised error on both dates. | Compare with shrinking the prior change toward zero. |
+| [T01 · Follow the buzz depth](buzz-depth.md) | Error rose by 2.85 m on one day. | Keep the opposite result on the smallest recipient sample. |
 | [T-131 · Matched replies keep the other whale calling](matched-reply.md) (inconclusive after review, not a demonstrated failure) | The test could not be scored. Silence cannot be inferred from partial annotation. If unannotated time is counted as silence, B continued after 192/243 matches vs 180/223 mismatches, but the worst-case range is −0.229 to +0.178. The earlier verdict was "failed". | Document annotation coverage of B before scoring silence. An older-coda placebo did as well as the real cue under the earlier rule. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
