@@ -34,7 +34,7 @@ forecast. The 2017 pairings and effort measurements never enter it.
 
 @TeaOwl used Codex to revisit [#100](https://github.com/DenisSergeevitch/whales2human/pull/100)
 under [T01](dive-intention.md). All outcomes were known and c was chosen
-for having the largest gain. The [plan](../../experiments/recipient-plan.md)
+for having the largest gain. The [plan](../../experiments/recipient-contrast-plan.md)
 (485a353) froze the comparisons before matching. This is exploratory.
 [#95](https://github.com/DenisSergeevitch/whales2human/pull/95) studied
 another buzz on these tags. [#101](https://github.com/DenisSergeevitch/whales2human/pull/101)

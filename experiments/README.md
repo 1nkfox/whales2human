@@ -1835,7 +1835,7 @@ of estimable shifts, extrema and nearest negative settings in ms.
 
 ## Recipient contrast
 
-[Exploratory plan](recipient-plan.md) · [Report](../theories/current/recipient-contrast.md) ·
+[Exploratory plan](recipient-contrast-plan.md) · [Report](../theories/current/recipient-contrast.md) ·
 [S23](../SOURCES.md#s23-norway-sonar-states) · [S95T](../SOURCES.md#s95t-norway-deployment-clocks).
 Standalone standard-library replay. No other PR or manual labels required.
 
