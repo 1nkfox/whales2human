@@ -93,6 +93,25 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Clan timing
+
+[T-46](https://github.com/DenisSergeevitch/whales2human/pull/46) scores [W01](../discoveries/closing.md) separately inside each vocal clan of the [Pacific archive](../SOURCES.md#s02-pacific-codas), using the `clan_name` column of the source. The [frozen plan](clan-timing-plan.md) came first. [clan_timing.py](clan_timing.py) imports `opening` from closing.py and copies its trigger and peer search, grouping by clan and date. It needs only the standard library and checks SHA-256 before reading.
+
+```sh
+python3 -I experiments/clan_timing.py --pacific "$D/S02/pacific_coda_data.csv" \
+    --dominica "$D/S01/DominicaCodas.csv" --by-date experiments/clan-timing-by-date.csv
+```
+
+Expect the implementation check to print **354 eligible, 268/285, matched 123/129 vs 105.17** and `PASS`. Then the frozen per-clan score:
+
+| Clan | Matched | Within two | Expected | Dates up / tied / down | Frozen verdict |
+| --- | ---: | ---: | ---: | --- | --- |
+| PALI | 84 | 84 | 74.00 | 3 / 6 / 0 | holds |
+| RI | 18 | 17 | 17.00 | 0 / 4 / 0 | fails |
+| SH | 17 | 13 | 5.83 | 4 / 6 / 0 | holds |
+
+The pattern line reads `DIALECT-SPECIFIC`. The rest of the output gives the dates, the field-effort split, the click counts remaining, the heterogeneity permutation (p = 0.2836 with seed 20261220), the counterexamples, W04 per clan and a labelled post hoc follow-up. [clan-timing-by-date.csv](clan-timing-by-date.csv) holds counts only, with expectations in sixths. Read the [argument](../theories/failed/clan-shared-ending.md) before quoting the verdict.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).

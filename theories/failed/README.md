@@ -8,5 +8,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [F02 · A change of call initiates a dive](descent-command.md) | In two compelling examples the listener had already tilted downward. | Look for earlier cues and measure posture as well as depth. |
 | [F03 · Exactly one click remains](one-click-left.md) | In the Pacific many sequences ended on the long gap itself. | The weaker forecast of zero to two more clicks transferred better. |
 | [F04 · Coda type and dive state replicate](dive-state.md) | The six later dates missed the prespecified significance threshold. | Keep the failed test visible and seek independent encounters. |
+| [T-46 · The ending forecast beats its peers inside every clan](clan-shared-ending.md) | In the Pacific archive RI tied its same-clan peers, 17/18 against 17.00, while PALI and SH held. Exploratory reanalysis of launch rows. | The tie is a ceiling: on 17 of 18 RI forecasts every peer ended too. In the qualifying clans all gains come from two field efforts. Test a second clan whose long calls leave room, on new encounters. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
