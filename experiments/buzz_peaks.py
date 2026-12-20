@@ -272,11 +272,19 @@ def rotations(cases, model, observed):
           "tail", f"{tail:.3f}")
 
 
-def challenge(cases, losses):
+def challenge(cases, losses, records):
+    def adjacent(c):
+        return c.p.end < c.a.end and not any(
+            r.tag == c.a.tag and c.a.start < r.start <= c.b.start for r in records[c.b.day])
+
     for day in (JUL1, JUL5):
+        inside = sum(any(r.tag == c.a.tag and 0 < c.b.start - r.end < 30
+                         for r in records[day]) for c in cases if c.b.day == day)
+        print("other end inside guard", day, inside)
         used = Counter(c.a.key for c in cases if c.b.day == day)
-        top, n = used.most_common(1)[0]
-        report(f"omit {top} x{n}", cases, losses, lambda c: c.a.key != top)
+        for top, n in used.items():
+            if n == max(used.values()):
+                report(f"omit {top} x{n}", cases, losses, lambda c: c.a.key != top)
         for tag in ON[day]:
             report("omit " + tag, cases, losses, lambda c: c.b.tag != tag)
         for hour in sorted({int(c.b.start//3600) for c in cases if c.b.day == day}):
@@ -286,6 +294,7 @@ def challenge(cases, losses):
     for c in cases:
         first.setdefault(c.a, c)
     for label, keep in [("first", lambda c: c == first[c.a]),
+                        ("adjacent", adjacent),
                         ("fine", lambda c: c.a.fine),
                         ("recent", lambda c: c.p.start > c.a.end),
                         ("buffer", lambda c: c.b.start - c.p.end >= 30),
@@ -314,7 +323,7 @@ def main():
             report(f"test {shift:+d}s", cases, losses)
             if shift == 0:
                 rotations(cases, models[-1], losses)
-                challenge(cases, losses)
+                challenge(cases, losses, records)
                 cue_model = fit(training, 20, cue=True)
                 for day in (JUL1, JUL5):
                     direction([c for c in cases if c.b.day == day], models, cue_model)

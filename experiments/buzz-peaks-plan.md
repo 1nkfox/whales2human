@@ -146,3 +146,8 @@ guard. As a stricter descriptive check, keep only cases where P ended
 before A finished and **no** other A-tag series started after A's
 onset and by B's onset, even if unclassified. Keep the original models.
 This tests adjacency in the file. Gaps in annotations remain unknown.
+
+The adjacency subset improved in 22/33 cases but used the negative
+slope and had just 15 and 18 cases. Check the same rotation, individual
+recipient scores and deletion of each single case on this fixed subset
+to assess leverage. This last exploratory check cannot change the verdict.
