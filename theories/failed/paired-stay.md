@@ -17,18 +17,18 @@ Six pair dates qualified (2014-04-16, 2014-04-29, 2015-03-19, 2015-03-31, 2015-0
 
 ## Result
 
-| Set | Cases (dates) | Fast → away | Slower → away | Sound right | B's descent right | Discordant (sound / descent wins) | Within-tag p | Stratified p |
+| Set | Cases (dates) | Fast → away | Slower → away | Sound right | Descent rule right (whose descent) | Discordant (sound / descent wins) | Within-tag p | Stratified p |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Primary recipient cases** | 12 (4) | 8/8 | 0/4 | 12 | 10 | 2 (2 / 0) | 0.100 | **0.250** |
-| Drop 2015-03-31 (7 cases) | 5 (3) | 4/4 | 0/1 | 5 | 4 | 1 (1 / 0) | 1.000 | 1.000 |
-| One case per caller event | 12 (4) | 8/8 | 0/4 | 12 | 10 | 2 (2 / 0) | 0.100 | 0.250 |
-| Caller's descent as the rival | 12 (4) | 8/8 | 0/4 | 12 | 10 | 2 (2 / 0) | 0.100 | 1.000 |
-| Later tags only | 3 (1) | 3/3 | 0/0 | 3 | 3 | 0 | 1.000 | 1.000 |
-| Development tags only | 9 (3) | 5/5 | 0/4 | 9 | 7 | 2 (2 / 0) | 0.100 | 0.250 |
-| **Caller control, later tags** | 10 (2) | 6/6 | 1/4 | 9 | 9 | 2 (1 / 1) | **0.111** | 0.500 |
-| Caller rule, development tags (reconstruction) | 21 (4) | 10/10 | 0/11 | 21 | 20 | 1 (1 / 0) | 0.0015 | 1.000 |
+| **Primary recipient cases** | 12 (4) | 8/8 | 0/4 | 12 | 10 (B) | 2 (2 / 0) | 0.100 | **0.250** |
+| Drop 2015-03-31 (7 cases) | 5 (3) | 4/4 | 0/1 | 5 | 4 (B) | 1 (1 / 0) | 1.000 | 1.000 |
+| One case per caller event | 12 (4) | 8/8 | 0/4 | 12 | 10 (B) | 2 (2 / 0) | 0.100 | 0.250 |
+| Caller's descent as the rival | 12 (4) | 8/8 | 0/4 | 12 | 10 (caller A) | 2 (2 / 0) | 0.100 | 1.000 |
+| Later tags only | 3 (1) | 3/3 | 0/0 | 3 | 3 (B) | 0 | 1.000 | 1.000 |
+| Development tags only | 9 (3) | 5/5 | 0/4 | 9 | 7 (B) | 2 (2 / 0) | 0.100 | 0.250 |
+| **Caller control, later tags** | 10 (2) | 6/6 | 1/4 | 9 | 9 (caller's own) | 2 (1 / 1) | **0.111** | 0.500 |
+| Caller rule, development tags (reconstruction) | 21 (4) | 10/10 | 0/11 | 21 | 20 (caller's own) | 1 (1 / 0) | 0.0015 | 1.000 |
 
-The p values are exact one-sided probabilities of at least the observed number correct under exchange. No parameter was fitted, so dropping a date is the same as refitting without it.
+In the recipient rows the descent rule is B's own descent. In the last two rows (caller events, no recipient) it is the caller's own descent, and the stratified p uses strata of caller tag × caller descent. No recipient movement baseline exists for those rows. The p values are exact one-sided probabilities of at least the observed number correct under exchange. No parameter was fitted, so dropping a date is the same as refitting without it.
 
 **By date (primary).**
 
@@ -74,7 +74,7 @@ The p values are exact one-sided probabilities of at least the observed number c
 1. **Most outcomes were already determined by B's own movement.** B's own descent gave 10 of 12. The sound won both disagreements. With only two disagreements, even a perfect sound score gives a stratified p of 0.25.
 2. **One date carries most of the evidence.** 2015-03-31 supplies 7 of 12 cases. Without it, the stratified test has a single disagreement (p = 1.000).
 3. **The caller and recipient shared a dive schedule.** Fast openings came mostly from callers that were already descending, and every slower one came from a caller that was not. In the two fast cases where the caller was not descending, the recipient was. This is consistent with both whales leaving together, whatever was said. It does not show that B responded to the call.
-4. **The positive control fell short.** The W02 caller rule was right on 9 of 10 later caller events. The within-tag shuffle reached that score with probability 0.111, short of the planned 0.05. B's descent was equally accurate (9/10). The control does not contradict W02, but it is not a transfer at the planned level. The power of this design to detect a recipient effect on these tags is low.
+4. **The positive control fell short.** The W02 caller rule was right on 9 of 10 later caller events. The within-tag shuffle reached that score with probability 0.111, short of the planned 0.05. The caller's own earlier descent was equally accurate (9/10). This is a caller-side comparison; no recipient was involved. The control does not contradict W02, but it is not a transfer at the planned level. The power of this design to detect a recipient effect on these tags is low.
 
 ## Revisions after review (post hoc)
 
@@ -82,6 +82,7 @@ These corrections were made after the outcomes were known. The [frozen plan](../
 
 1. **Caller eligibility uses only clicks 1–5.** The plan and the first published scripts rejected a row when *any* of its gaps was non-positive or *any* of its clicks was within 2 ms of another row's click. Clicks after the fifth come after the prediction time. A collision there could reject an opening and hand its excursion to a later call. Both scripts now check only the first four gaps and the first five clicks. The self-tests now run the cue-selection path on a synthetic tag where only click 6 collides. Effect on these data: 2 rows (078a row 1411, 100b row 3015) are no longer conflicting clicks. Both were at ≤10 m at the fifth click, so they still drop out. No caller event, case, score or p value changed. Earlier version: `--full-row-eligibility`.
 2. **A flagged cue row is always blocked.** The plan blocks a case when a flagged row lies between the excursion start and t5, "the cue row and the history used to select it". The first scripts tested only whether a flagged row *started* in that window. An opening that begins in the last samples of a surface visit, with a deep fifth click, starts before its excursion start. If that row was flagged, it was not blocked. Both scripts now block any flagged cue row explicitly. The self-tests cover such a boundary-crossing cue. Effect on these data: only one first-eligible cue starts before its excursion start (119b row 3517, 0.22 s earlier), and it is not flagged. The 9 blocked caller events and 10 blocked recipient cases are unchanged. No score or p value changed. Earlier version: `--cue-window-only`.
+3. **Labels of the caller-side baselines.** The first version of this page put the caller-control and reconstruction baselines in a column headed "B's descent right" and called the control's 9/10 "B's descent". Those values come from the caller's own pressure record (`rec_desc = desc` in the script). No recipient movement baseline was computed for them. The column and the text now say whose descent each row uses. No number changed.
 
 ## Claim limit
 

@@ -535,11 +535,13 @@ def main():
 
     # Positive control
     ctrl = [dict(c, rectag=c["tag"], rec_desc=c["desc"]) for c in caller if c["tag"] in LATER]
-    pc = score("POSITIVE CONTROL caller rule on later tags", ctrl)
+    # Caller-side only: "movement" here is the caller's OWN descent (rec_desc = desc).
+    pc = score("POSITIVE CONTROL caller rule on later tags (movement = caller's own descent)", ctrl)
     if ctrl:
         by_date(ctrl)
     dev = [dict(c, rectag=c["tag"], rec_desc=c["desc"]) for c in caller if c["tag"] not in LATER]
-    score("Caller rule on development tags (W02 reconstruction, not a test)", dev)
+    score("Caller rule on development tags (W02 reconstruction, not a test; "
+          "movement = caller's own descent)", dev)
     manifest = Path(__file__).with_name("dive-events.csv")
     with manifest.open() as f:
         w02 = {int(r["dialogue_row"]) for r in csv.DictReader(f)}

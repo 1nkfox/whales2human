@@ -1853,7 +1853,7 @@ Expected output:
 - 665 caller candidates, 31 caller events and 9 blocked. Of the excluded candidates, 152 are at ≤10 m at the fifth click and 71 have a conflicting click among clicks 1–5.
 - 38 recipient candidates, 12 scored.
 - Primary: fast 8/8 away and slower 0/4 away. Sound 12, descent 10. Within-tag p 0.1000000000, stratified p 0.2500000000.
-- Later-tag caller control: 9/10 against 6.3333, p 0.1111111111.
+- Later-tag caller control: 9/10 against 6.3333, p 0.1111111111. Its movement baseline is the caller's own descent (also 9/10), not a recipient's.
 
 `EVENT` lines give caller tag, S01 row (header is row 1), date, fast, descending and away. `CASE` lines give caller tag, row, recipient tag, fast, recipient descending, caller descending and recipient away. The check also prints the 10 duplicate-blocked cases (`blocked duplicate`) and exact fractions for each p value. `--test` runs only the built-in checks: samples after the cutoff cannot change depth or the descent flag, and a collision on click 6 cannot change which opening is selected (synthetic tag).
 
