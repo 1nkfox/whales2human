@@ -13,7 +13,8 @@ predicted 59.8. Comparing at the same time since the second voice's
 own last start gave 93.0. **The comparison itself matters.** Selecting
 the same intervals but looking at a random moment gave 76.1.
 
-@khakhulin with OpenAI Codex · [plan](../../experiments/recipient-clock-plan.md)
+@khakhulin with OpenAI Codex · [#359](https://github.com/DenisSergeevitch/whales2human/pull/359)
+· [plan](../../experiments/recipient-clock-plan.md)
 · [replay](../../experiments/README.md#the-other-voices-own-timing)
 · [shared rhythm](../current/shared-rhythm.md). Exploratory. All ten
 dates had been studied. No new encounters or discovery claim.
@@ -34,6 +35,17 @@ intervals increase from 4 to 20 seconds in steps of two and make B
 follow each of the first nine A ends at the same delay. We still get
 nine pairs, while the elapsed-time comparison gives **0.25**. A
 departure from the old schedule can separate the predictions.
+
+## Related tests
+
+[#69](https://github.com/DenisSergeevitch/whales2human/pull/69)
+compared equal delays with the returning voice’s own rhythm.
+[#178](https://github.com/DenisSergeevitch/whales2human/pull/178)
+asked whether a late call delayed the next start.
+[#218](https://github.com/DenisSergeevitch/whales2human/pull/218)
+kept starts fixed and moved labels. Here we keep the labels and
+compare the same elapsed time within other intervals of B.
+These timing analyses share recordings.
 
 ## Recounting the peak
 
@@ -112,7 +124,12 @@ was much larger, 630 observed vs 502.67 at the same elapsed time and
 At the start of every quarter second from B's own start, predict a B
 start in the next quarter second. Stop at its first return or ten seconds.
 Each interval contributes once to the score, regardless of how many A
-windows overlap. This differs from @vezmenov's [#200](https://github.com/DenisSergeevitch/whales2human/pull/200),
+windows overlap. The [return clock](../current/return-clock.md)
+in [#19](https://github.com/DenisSergeevitch/whales2human/pull/19)
+tested how recently another role entered, conditional on a wearer
+return in (0.5, 6] seconds. We use all local roles and ask what
+the ending adds once the onset is known. No role is treated as
+a verified wearer. This also differs from @vezmenov's [#200](https://github.com/DenisSergeevitch/whales2human/pull/200),
 which applied fixed multipliers at a single prediction time to 61 later
 returns. Here the update is learned from earlier dates.
 
@@ -187,10 +204,11 @@ largest upward changes in each outcome among ending-only bins.
   Of 42,817 earlier and 11,608 later bins, 1,825 and 474 contained
   returns. Another 232 and 69 intervals ran beyond ten seconds. The
   forecast is conditional on a later mark in the recording.
-- Codex wrote the plan, analysis and separate verification. A second
-  parser with direct differences reproduced all 6,902 opportunities,
-  including both windows and all rotations. An independent Newton
-  refit checked all 54,425 bin labels and flags. Predicted probabilities
+- Codex wrote the plan, analysis and separate verification. A [separate
+  calculation](../../experiments/recipient_audit.py) with direct differences reproduced all 6,902 opportunities,
+  including both windows and all rotations. It checked all 54,425
+  bin labels and flags, then refit the models with Newton’s method.
+  Predicted probabilities
   agreed within 0.000002. Recalculation checks arithmetic only.
 - Whale and Focal codes are local streams. They can pool animals or
   depend on timing. We did not resolve echoes, identify individual

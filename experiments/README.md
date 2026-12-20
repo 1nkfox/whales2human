@@ -2045,6 +2045,7 @@ export OPENBLAS_NUM_THREADS=1
 "$P" -I experiments/recipient_clock.py "$D" --details > "$D/audit/clocks.txt"
 "$P" -I experiments/recipient_forecast.py "$D" --details > "$D/audit/forecast.txt"
 "$P" -I experiments/recipient_checks.py "$D" > "$D/audit/checks.txt"
+"$P" -I experiments/recipient_audit.py "$D" "$D/audit/clocks.txt" "$D/audit/forecast.txt"
 grep '^transfer delayed' "$D/audit/clocks.txt"
 grep '^loss primary transfer' "$D/audit/forecast.txt"
 grep -E '^(same|past|both) transfer' "$D/audit/checks.txt"
@@ -2078,3 +2079,11 @@ only. With padded span L use shifts 5 + k(L−10)/200 s for k = 0…199.
 - On the same 396 opportunities expect 76.05858 for a random moment
   per interval and 59.85377 weighted by available time. With earlier
   comparisons only, expect 91 vs 83.70660 on 372 opportunities.
+
+The [independent audit](recipient_audit.py) reads the same source files
+and the two detailed logs. It imports none of the scoring scripts.
+It checks 6,902 opportunities using direct time differences, rebuilds
+the 54,425 forecast bins, refits the three primary models with Newton’s
+method and separately integrates the random placements. Expect all
+labels to match and the maximum probability difference to be below
+0.00001. The date loss tolerance is 0.000001. Keep assertions enabled.
