@@ -108,7 +108,7 @@ Udit Goenka, [Autoresearch v2.2.2](https://github.com/uditgoenka/autoresearch/tr
 
 T-58 uses focal assignment, local roles, REC, start times and click intervals for 106a, 114b, 119b, 061b, 078a, 085a, 090a and sw103a, plus simultaneous tags only to flag duplicate credits.
 
-[T-71](theories/current/voice-marker.md) ([#71](https://github.com/DenisSergeevitch/whales2human/pull/71)) uses the same file (same SHA-256) for all 23 tags. It reads `Tag`, `TsTo`, `REC`, `nClicks`, `ICI1`–`ICI40`, `Focal`, `Whale`, `Name`, `IDN`, `Date` and the per-click inter-pulse intervals `IPI1`–`IPI40`. `65535` is treated as missing, and Hebrew month names in `Date` as March and May. Counts and medians only. Earlier drafts of #71 called this file S22; it is the same source and the same observations as the T-58 subset, so they are not independent samples.
+[T-71](theories/current/voice-marker.md) ([#71](https://github.com/DenisSergeevitch/whales2human/pull/71)) uses the same file (same SHA-256) for all 23 tags. It reads `Tag`, `TsTo`, `REC`, `nClicks`, `ICI1`–`ICI40`, `Focal`, `Whale`, `Name`, `IDN`, `Date` and the per-click inter-pulse intervals `IPI1`–`IPI40`. `65535` is treated as missing, and Hebrew month names in `Date` as March and May. Counts and medians only. Earlier drafts of #71 called this file S19A; it is the same source and the same observations as the T-58 subset, so they are not independent samples.
 
 ## S58B Spectral labels
 
