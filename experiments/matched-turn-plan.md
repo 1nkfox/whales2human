@@ -89,3 +89,30 @@ the originals with different time, angle and regression calculations.
 Keep decisions here. New synchronized pairs with localized callers,
 recipient bearings and continuous records would separate turning
 toward a caller from merely changing direction.
+
+## T-232 implementation decisions before development scores
+
+The selected S19A development tags have 12 rows with zero or missing
+intervals, including a 54-click row with only 40 gap columns. Stop
+placing marks at the first unusable gap. Do not use a truncated
+four-click prefix or fill missing times. Later missing gaps cannot
+change a usable prefix. Add S01's marks to the competing-click screen
+on development, excluding the unique corresponding row itself. Check
+dual wearer credits in both annotations. Use all available tags on the
+same day only for that screen. Test pulse intervals on clicks 1–4
+([#71](https://github.com/DenisSergeevitch/whales2human/pull/71)).
+Treat this as a sensitivity analysis since even the labels may use
+pulse intervals.
+
+Take sensor sample zero as the file origin and use depth, pitch and
+roll at the decision sample. Require coverage for all clock checks
+including the past control, with a shared set of cases. The earlier
+decoy is the most recent additional valid wearer prefix in the REC
+starting within 30 s before A1, with its fourth click at least 100 ms
+before the real B start. Hold the primary predictions fixed for
+subset and decoy checks, refit the two sensor shifts and past control.
+For the latter move the motion features and target only, retaining
+both acoustic prefixes so it deliberately looks ahead. Compare
+absolute gains in squared log units. Print sign-flip tails for gains
+at least as large as observed. Overlapping training folds limit
+their interpretation.
