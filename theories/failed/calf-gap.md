@@ -141,6 +141,27 @@ a smaller delay here.
   At ±0.001 point the bound allows a 34.46 ms gain. The actual
   precision of the original timestamps is unknown.
 
+## Two checks suggested in review
+
+[@vezmenov](https://github.com/DenisSergeevitch/whales2human/pull/371#issuecomment-7895067316)
+independently counted the same 12 prefixes and flagged two issues.
+The [review checks](https://github.com/Waland2/whales2human/commit/03ea45508b5e7645a8434c00f479427073b92fd9)
+are exploratory.
+
+- III/1853 and 1854 are just 0.002014 point apart (47.19 ms). Each
+  has two possible angles and two levels at the planned tolerance.
+  Narrowing to ±0.0015 point resolves them, but at the original
+  49.20 ms issue lag the return is already present. Shortening the
+  lag too adds this one forecast with just 12.05 ms of lead. The
+  delay still loses, now 19.47 → 85.45 ms across 12 returns. Such
+  a small lead is sensitive to drawing precision.
+- For the same waveform the absolute peak must reach at least half
+  the peak-to-peak amplitude. Requiring 154 + 20 log₁₀(2) ≈ 160.02 dB
+  peak-to-peak on B preserves all 12 histories and 11 verified returns.
+  Their minimum was 160.22 dB. Rebuilding controls gave 54 scored
+  returns (26.25 → 85.65 ms). Keep the original comparison above.
+
+
 ## Was the click from another whale?
 
 The [independent recount](../../experiments/calf_gap_check.py) used

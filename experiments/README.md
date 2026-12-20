@@ -864,7 +864,9 @@ The output lists all 12 triggers by panel, one-based mark numbers and
 control anchors. The 11 scored returns gave mean absolute errors of
 15.43 ms from the calf's pace and 79.64 ms with delay. No delay wins.
 The script also clips all three panels at each decision and inserts
-a synthetic delayed return as a positive control.
+a synthetic delayed return as a positive control. The last three
+blocks repeat the analysis at a higher level cutoff, then with
+narrower matches at the original and shorter decision lags.
 
 Run the separate recount and surface reflection check with Python 3.12.
 

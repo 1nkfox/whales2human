@@ -373,11 +373,13 @@ def review(groups, label, tol=TOL, lag=TOL, floor=154):
             levels.extend(m.level for m in f.h)
             matched = list(controls(stream, f, used))
             r = score(stream, f, 0)
-            print(" dive", d+1, "A", f.cue.row, "next B", r.target.row if r else "-")
+            print(" dive", d+1, "A", f.cue.row, "next B", r.target.row if r else "-",
+                  "lead (ms)", round(r.target.t - f.issue, 2) if r else "-")
             if r:
                 results.append(r)
                 decoys.extend(c for g in matched if (c := score(stream, g, 0)))
-    print("Lowest prior B level", round(min(levels), 2))
+    print("Minimum B level, history and return", round(min(levels), 2),
+          round(min(r.target.level for r in results), 2))
     summary(label, results)
     summary("decoys (pooled)", decoys)
 

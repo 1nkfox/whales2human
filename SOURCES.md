@@ -514,6 +514,9 @@ and measurements. Same plots as [#289](https://github.com/DenisSergeevitch/whale
 which supplies the earlier mark count for comparison. The joins, forecasts
 and echo screen at the paper's nominal 1,500 m/s are our reanalysis.
 Publisher copyright as above. No PDF, traces or source tables redistributed.
+Credit [@vezmenov's independent prefix check](https://github.com/DenisSergeevitch/whales2human/pull/371#issuecomment-7895067316)
+for identifying the close pair in panel g and the level convention.
+The review sensitivities use the same S-T18 paper.
 
 ## S-B25 Dialogue locators
 
