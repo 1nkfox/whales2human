@@ -149,3 +149,11 @@ dates. Add these descriptive challenges before 103a.
 
 Keep the same primary forecasts and thresholds. Score 103a once,
 including those diagnostics, and independently check the arithmetic.
+
+Development checks at `cedac7e` all retained a loss. Holding out Unit
+cost .003080 m and removing A, J and U from the reference cost .003636 m.
+The best multiplier was zero. One positive score rounded to zero in
+the nine-decimal display (row 1087), leaving four strictly negative
+scores. Positive-only loss increase .002622 m. Print cue scores in
+significant digits to expose tiny values. The transfer label ZZZ is
+unresolved, so no social-group independence is assumed on transfer.

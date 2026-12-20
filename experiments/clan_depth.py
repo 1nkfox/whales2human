@@ -300,7 +300,7 @@ def evaluate(cases, cues, transfer, name, details=False, paired=None, groups=Non
             for i in np.flatnonzero(target):
                 c = cases[i]
                 print("case", c.tag, c.call.row, c.call.rec, int(c.slowing), int(c.isolated),
-                      *(f"{v:.9f}" for v in (cues[i], y[i], x[i, 6], base[i], extra[i], saved[i])))
+                      f"{cues[i]:.12g}", *(f"{v:.9f}" for v in (y[i], x[i, 6], base[i], extra[i], saved[i])))
     return gain
 
 
