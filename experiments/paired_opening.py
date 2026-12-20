@@ -283,7 +283,7 @@ def evaluate(pairs, anonymous=False, details=False, omit=None):
         report("May different", TEST[1:], ~same)
         for day in REMOTE+[BIRTH]:
             report(day, [day])
-        return baseline, updated
+        return baseline, updated, beta
     report("development", dev)
     report("transfer", TEST)
     if omit:
@@ -335,7 +335,8 @@ def audit(root, pairs, probabilities, details):
             np.linalg.norm(windows, axis=1)*np.linalg.norm(a[19:-19]), 1e-18))
 
     sos = signal.butter(4, [3000, 20000], fs=96000, output="sos", btype="bandpass")
-    base, new = probabilities
+    base, new, beta = probabilities
+    clean = np.zeros(len(pairs), bool)
     by_file = defaultdict(list)
     for i, p in enumerate(pairs):
         if p.day in REMOTE:
@@ -367,6 +368,7 @@ def audit(root, pairs, probabilities, details):
                 elif across >= .55:
                     n["similar"] += 1
                 else:
+                    clean[i] = True
                     n["pass"] += 1
                     n["interleaved"] += int(p.a.times[1] > p.b.t)
                     n["echo"] += int(abs(p.a.gap-p.b.gap) <= EPS)
@@ -374,6 +376,44 @@ def audit(root, pairs, probabilities, details):
                     gains[p.day].append((base[i]-y)**2-(new[i]-y)**2)
     for d, n in counts.items():
         print("waveforms", d, dict(n), "gain", np.mean(gains[d]) if gains[d] else "NA")
+
+
+    anonymous_controls(pairs, base, new, beta, clean)
+
+
+def anonymous_controls(pairs, base, new, beta, clean):
+    """Exploratory challenges after primary scoring. Hold the anonymous fit fixed."""
+    rng = np.random.default_rng(224)
+    for d in REMOTE+[BIRTH]:
+        group = [i for i, p in enumerate(pairs) if p.day == d]
+        by_rec = defaultdict(list)
+        for j, i in enumerate(group):
+            by_rec[pairs[i].rec].append(j)
+        cue = np.array([pairs[i].a.gap <= FAST for i in group], float)
+        y = np.array([pairs[i].b.gap <= FAST for i in group], float)
+        brier = (base[group]-y)**2
+        odds = np.log(new[group]/(1-new[group]))-beta*cue
+        shifts = np.tile(cue, (1001, 1))
+        for v in by_rec.values():
+            k = rng.integers(len(v), size=(999, 1))
+            shifts[1, v] = np.roll(cue[v], 1)
+            shifts[2:, v] = cue[v][(np.arange(len(v))-k) % len(v)]
+        gains = brier-(expit(odds+beta*shifts)-y)**2
+        for label, keep in [("all", np.ones(len(group), bool)), ("audio", clean[group])]:
+            if not any(keep):
+                continue
+            g = gains[:, keep].mean(1)
+            drop = []
+            for v in by_rec.values():
+                ok = keep.copy()
+                ok[v] = False
+                if any(ok) and any(keep[v]):
+                    drop.append(gains[0, ok].mean())
+            ok = keep & [abs(pairs[i].a.gap-pairs[i].b.gap) > EPS for i in group]
+            print("control", d, label, "records", sum(any(keep[v]) for v in by_rec.values()),
+                  "gain/prior", g[0], g[1], "tail", (1+sum(g[2:] >= g[0]-1e-12))/1000,
+                  "deletion", (float(min(drop)), float(max(drop))) if drop else "NA",
+                  "without near-matches", sum(ok), gains[0, ok].mean() if any(ok) else "NA")
 
 
 if __name__ == "__main__":
