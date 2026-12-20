@@ -157,3 +157,19 @@ One final rival on both sets: use exactly the same 25-neighbor procedure
 but match P's span instead of A's. If this beats matching A, the timing
 of the recipient alone can supply that improvement. Compare on the same
 cases and check date sensitivity. No further model changes or selection.
+
+## After transfer, source audit only
+
+[Frozen replay](https://github.com/Waland2/whales2human/commit/e642e0b).
+P-span control 4.707170 on development. On 24 later cases (23+1)
+local 12.768157, copy 5.699384, repeat 6.099933. Rotations 8/900.
+Removing 140b_25 rows 63/64/65 reverses the lead over repeat.
+Only 140a_15 rows 16/17/18 pass the waveform screen.
+
+I screened the 27 launch sheets, including those omitted by #62,
+but [T-202](../theories/failed/sensor-shape.md) documents three more
+simultaneous b views, including a link to row 18. Check 19, 21 and 26
+before reporting any wearer result. Apply the same duplicate rule to
+all 30 views, with no new targets. Inspect the links for every a-tag
+triple at four-gap and full length. Report any changes alongside the
+original. These are the same events and the same forecast.
