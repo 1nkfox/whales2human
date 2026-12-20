@@ -84,8 +84,9 @@ def run_simulation(
                 h = np.zeros((n_trials, len(d), 12))
                 k, l = np.where(hidden)
                 if len(k):
-                    k = np.repeat(k, hidden[k, l])
-                    l = np.repeat(l, hidden[k, l])
+                    counts = hidden[k, l]
+                    k = np.repeat(k, counts)
+                    l = np.repeat(l, counts)
                     np.add.at(h, (k, l, rng.integers(0, 12, len(k))), 1)
                 x += (
                     effect
