@@ -230,6 +230,25 @@ def score(training, testing):
     return losses, baseline, augmented, effect
 
 
+def persistence(sample):
+    """Average all cyclic shifts exactly. Every target visits each position once."""
+    repeats = sum(row.prior.manual == row.target.manual for row in sample)
+    print("Prior label repeated", repeats, "of", len(sample))
+    for period in ("date", "block"):
+        groups = defaultdict(list)
+        for row in sample:
+            block = row.cue.start // (300 * SECOND) if period == "block" else 0
+            groups[row.tag, block].append(row)
+        expected = 0
+        movable = 0
+        for group in groups.values():
+            totals = Counter(row.target.manual for row in group)
+            expected += sum(totals[row.prior.manual] for row in group) / len(group)
+            if len(totals) > 1:
+                movable += len(group)
+        print(period, "expected repeats", f"{expected:.3f}", "movable", movable)
+
+
 def compare(sample, tags, report=False, events=False):
     """Give each date with evaluable targets the same weight."""
     gains = []
@@ -265,10 +284,14 @@ def compare(sample, tags, report=False, events=False):
             counts[label] += mask.sum()
             if mask.any():
                 errors[label].append(values[mask].mean(axis=0))
-        if events:
-            for index, row in enumerate(testing):
+        for index, row in enumerate(testing):
+            if (row.prior.manual != row.target.manual or (baseline[index] >= .5) != manual[index]
+                    or (augmented[index] >= .5) != manual[index]):
+                print("miss", row.cue.number, row.target.number, row.prior.manual,
+                      row.target.manual, f"{baseline[index]:.6f} {augmented[index]:.6f}")
+            if events:
                 print("event", tag, row.prior.number, row.cue.number, row.target.number,
-                      int(row.long), row.target.manual, row.target.automated,
+                      int(row.long), row.prior.manual, row.target.manual, row.target.automated,
                       f"{delay[index] / MILLISECOND:.4f}", int(row.target.start <= row.cue.end),
                       f"{baseline[index]:.9f} {augmented[index]:.9f}",
                       f"{losses[index, 0] - losses[index, 1]:+.9f}")
@@ -291,7 +314,8 @@ def controls(sample, observed):
     for index, row in enumerate(sample):
         blocks[row.tag, row.cue.start // (300 * SECOND)].append(index)
     generator = np.random.default_rng(20261220)
-    movable = [indices for indices in blocks.values() if len({sample[index].long for index in indices}) > 1]
+    movable = [indices for indices in blocks.values()
+               if len({sample[index].long for index in indices}) > 1]
     draws = []
     for _ in range(999):
         shifted = sample.copy()
@@ -313,13 +337,15 @@ def main(root, events, transfer):
     sample = [row for tag in DEVELOPMENT for row in select(calls, tag, movement(root, tag))]
     print("tag scored long i_long i_short baseline augmented gain long_coefficient")
     if events:
-        print("event tag prior cue target long manual automated delay_ms overlap baseline augmented gain")
+        print("event tag prior cue target long prior_label manual automated delay_ms overlap baseline augmented gain")
     observed = compare(sample, DEVELOPMENT, report=True, events=events)
+    persistence(sample)
     controls(sample, observed)
     if transfer:
         print("Reserved transfer")
         reserved = list(select(calls, TRANSFER, movement(root, TRANSFER)))
         compare(sample + reserved, (TRANSFER,), report=True, events=True)
+        persistence(reserved)
 
 
 if __name__ == "__main__":
