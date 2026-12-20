@@ -13,6 +13,7 @@ from statistics import median
 import xlrd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # Sibling module in isolated mode.
+import birth_labels
 from third_click import Call, bound, macro, micros, opportunities, predict, read, summary
 
 HERE = Path(__file__).resolve().parent
@@ -156,7 +157,7 @@ def evaluate(rows):
     return shift
 
 
-def check_birth_labels(selected, train, forecasts):
+def check_birth_labels(selected, train, forecasts, csv_path):
     """Post-score challenge from PR #104. Keep the original rows and reset flags."""
     ranked = defaultdict(list)
     runs = {}
@@ -197,7 +198,7 @@ def check_birth_labels(selected, train, forecasts):
     crossed = sum(runs[f.case.p.row] != runs[f.case.b.row] for f in birth)
     print("P and B cross a reset:", crossed, "of", len(birth))
     recoded = predict(opportunities(ranked), train)
-    summary("Rank only", recoded)
+    summary("Since reset", recoded)
 
     def keyed(rows):
         return {(f.case.p.row, f.case.a.row, f.case.b.row):
@@ -206,6 +207,26 @@ def check_birth_labels(selected, train, forecasts):
     old, new = keyed(birth), keyed(recoded)
     print("Identical triples and forecasts, lost, new:",
           len(old.items() & new.items()), len(old.keys()-new.keys()), len(new.keys()-old.keys()))
+    clocks = birth_labels.timings(csv_path)
+    generated = birth_labels.labels(clocks)
+    timing_only = {rec: [replace(c, role=str(generated[c.row])) for c in selected[rec]]
+                   for rec in clocks}
+    replay = predict(opportunities(timing_only), train)
+    summary("Timing + order", replay)
+    print("Identical triples and forecasts from overlaps:",
+          len(old.items() & keyed(replay).items()), "of", len(old))
+
+    # Keep the scored set fixed. Only vary the marks supplied to reconstruction.
+    by_row = {row: times for events in clocks.values() for _, row, times in events}
+    differences = []
+    for f in birth:
+        b = f.case.b
+        prefix = dict(birth_labels.reconstruct(clocks[b.rec], cutoff=by_row[b.row][1]))
+        if prefix[b.row] != generated[b.row]:
+            differences.append(b.row)
+    print("Different number at B2:", len(differences), "of", len(birth),
+          "first examples", differences[:5])
+
     other = [f for f in forecasts if f.case.b.rec not in ranked]
     summary("Other dates", other)
     summary("Other B=1", [f for f in other if f.case.b.role == "1"])
@@ -238,7 +259,7 @@ def main(args):
     forecasts = predict(cases, train)
     print("Original score including the S05 annotation stress test")
     shift = evaluate(forecasts)
-    check_birth_labels(selected, train, forecasts)
+    check_birth_labels(selected, train, forecasts, root / BIRTH)
     print("Separate alternate tag, 20 May")
     alt = predict(opportunities(alternate), train)
     summary("sw140a", alt)

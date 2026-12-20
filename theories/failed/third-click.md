@@ -1,6 +1,6 @@
 # T-88 · Can a late third click predict a late third click in another voice?
 
-**Retire this timing rule.** Shifting the forecast by a quarter of the other voice’s timing deviation raised the average miss from **22.95 to 25.50 milliseconds**. Even choosing the most favorable single weight after seeing all 509 answers could save only **0.14 ms** of the planned 2 ms. The later [recipient test is inconclusive](#why-we-withdrew-the-birth-encounter-as-a-listener-test). Position after a numbering reset reproduces 640 of 644 forecasts on the date driving the gain.
+**Retire this timing rule.** Shifting the forecast by a quarter of the other voice’s timing deviation raised the average miss from **22.95 to 25.50 milliseconds**. Even choosing the most favorable single weight after seeing all 509 answers could save only **0.14 ms** of the planned 2 ms. The later [recipient test is inconclusive](#why-we-withdrew-the-birth-encounter-as-a-listener-test). On the date driving the gain, [timing and row order](#a-reconstruction-with-the-label-column-hidden) reproduce every label and all 644 forecasts without identifying any caller.
 
 [@GusevV1987](https://github.com/GusevV1987) · [PR #88](https://github.com/DenisSergeevitch/whales2human/pull/88) · [Frozen plan](../../experiments/third-click-plan.md) · [Replay and all misses](../../experiments/README.md#third-click-forecast)
 
@@ -65,6 +65,27 @@ Sort by start time within each recording, breaking ties by source row. Of 1,762 
 Start a run at each 1 and count positions from there. This reproduces 5,714 of 5,731 labels in 3,969 runs, including 1,745 of the 1,762 noninitial labels. There are exceptions. Row 639 has label 5 in position 7. The check retains the original reset flags, so it does not reconstruct labels from times alone.
 
 **All 644 birth forecasts cross a reset** between B's supposed prior call P and its target call. For example, rows 2/5/6 have labels 1/4/1. The last 1 begins a new run. We have no independent evidence tying it to the whale behind the first 1. Replacing the numbers with positions and repeating the unchanged lookup keeps 640 identical triples and predictions, loses four and adds six. The apparent 3.36 ms gain in that encounter becomes 3.40 ms. It survives discarding nearly all label information except where numbering restarts.
+
+### A reconstruction with the label column hidden
+
+We tried a stronger [post-score check](../../experiments/third-click-challenge.md#can-timing-alone-reproduce-the-labels). Ignore the labels, including all reset flags. Process each recording separately in start-time order, breaking ties by CSV row. Draw each call from its first to its last marked click, summing all intervals including internal zeros.
+
+**Assign 1 if no earlier call is still active. Otherwise assign one more than the largest number on a call still active.** Count touching endpoints as overlap. Use only previously generated numbers. The [standalone script](../../experiments/birth_labels.py) reads the real labels for comparison after generating the predictions.
+
+This gives **5,731 of 5,731** labels and reproduces **all 644** original birth predictions without any speaker-identification input. It is an overlap-chain number. For example, in `CETI23-277` rows 2–5 form a chain numbered 1, 2, 3, 4. Row 4 starts after row 2 has ended, while row 3 is still active. It gets 3 even though only one earlier call is active. Row 6 starts after the chain ends and gets 1.
+
+| Alternative assignment | Labels reproduced |
+| --- | ---: |
+| One plus maximum active number, counting touches | 5,731 / 5,731 |
+| Same rule, excluding touches | 5,729 / 5,731 |
+| One plus number of active calls, counting touches | 5,493 / 5,731 |
+| Maximum rule, reversing row order for equal starts | 5,542 / 5,731 |
+
+Rows 639 and 4091 are the two strict-overlap misses. The code rounds starts and each interval to nanoseconds for stable arithmetic. That precision does not describe the recorder. We checked the recording, number and start fields against the journal supplement. A separate longest-path calculation on the timings also reproduced every number.
+
+**Availability matters.** Recompute the numbers using only the marks up to B2, ending each call at its latest mark so far. B's number changes in 13 of 644 cases. In rows 176/177, B begins at 252.064375 s and B2 arrives at 252.212375 s. The preceding call's last mark so far was at 252.047075 s, before B began. Its next mark at 252.302475 s extends it across B's start, changing B's reconstructed number from 1 to 2. This is a retrospective reconstruction. It does not prove that a particular detector used future information.
+
+The ordering check alone could be partly circular. The timing reconstruction needs neither estimated voices nor the original reset flags, but tied row order and the annotations themselves could encode other information. Several whales could still have been calling. These numbers cannot independently establish persistence across calls. Tests using only the gaps inside a single marked call do not require that assumption.
 
 **Consequence.** Excluding the birth leaves 106 opportunities across three dates. Error rises from 41.77 to 42.14 ms, versus 39.71 ms by repetition. Restricting further to the 52 with B marked 1 gives 56.41 → 55.09 ms, versus 52.25 ms by repetition. Neither subset meets the [four-date minimum](../../experiments/third-click-transfer-plan.md). **The recipient transfer is inconclusive.** The development failure stands.
 
