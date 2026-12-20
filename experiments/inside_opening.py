@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from fractions import Fraction
 from hashlib import sha256
-from itertools import accumulate, combinations, pairwise
+from itertools import accumulate, combinations, pairwise, product
 from pathlib import Path
 from statistics import mean, median
 
@@ -166,7 +166,7 @@ def select(recs, disputed):
                     for r in (a.role, b.role))
             if not p or not q or a.start-p.start > 16_000*MS or b.start-q.start > 16_000*MS:
                 return "no recent history"
-            if not p.valid() or not q.valid() or max(*p.times, *q.times) >= a.start:
+            if not p.valid() or not q.valid() or max(p.times + q.times) >= a.start:
                 return "invalid history"
             group = p, q, a, b
             if any(starts[c.start] != 1 for c in group):
@@ -211,8 +211,8 @@ def report(label, cases):
         print(label, "empty")
         return
     last, both, new = scores(cases)
-    wins = sum(e[2] < e[0] for e in map(Case.errors, cases))
-    ties = sum(e[2] == e[0] for e in map(Case.errors, cases))
+    delta = [e[0]-e[2] for e in map(Case.errors, cases)]
+    wins, ties = sum(d > 0 for d in delta), delta.count(0)
     print(label, len(cases), len({c.b.tag for c in cases}),
           f"{last:.6f} {both:.6f} {new:.6f} {last-new:+.6f} {both-new:+.6f}",
           wins, ties, len(cases)-wins-ties)
@@ -243,6 +243,10 @@ def shifts(cases, whole=False):
     tail = 1 + sum(sum(rng.choice(x) for x in options) <= observed for _ in range(9999))
     print("whole" if whole else "lag", "rotations", len(blocks), "blocks",
           movable, "movable", tail, "/ 10000")
+    total = math.prod(map(len, options))
+    if total <= 100_000:
+        print("exact at least as good", sum(sum(x) <= observed for x in product(*options)),
+              "/", total)
 
 
 def ceiling(cases):
@@ -349,7 +353,8 @@ def checks(root, tags, cases, details):
             last, both, new = scores(cases[:i] + cases[i+1:])
             changes.append((last-new, c.a.rec, c.a.row, c.b.row, both-new))
     if changes:
-        print("single deletion extremes vs repeat", min(changes), max(changes))
+        for gain, rec, a, b, other in (min(changes), max(changes)):
+            print("single deletion extreme", rec, a, b, f"{gain:+.6f} {other:+.6f}")
     pulse_check(root, tags, cases, details)
 
 

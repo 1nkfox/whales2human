@@ -2,6 +2,7 @@
 import argparse
 import csv
 import sys
+from bisect import bisect_left
 from itertools import accumulate, combinations, pairwise
 from pathlib import Path
 from statistics import mean
@@ -18,18 +19,20 @@ def gaps(train):
     return [y-x for x, y in pairwise(train)]
 
 
+TICK = 3 * MS  # 1/3 nanosecond ticks per ms. Exact for S01 and 60 kHz.
+
+
 def split(t, pad):
     # Necessary conditions. Each interval and each two-interval span has
     # at most twice the single-mark uncertainty, including the ratio test.
     x, y, u, v = gaps(t)
-    return (all(200-pad <= z <= 320+pad for z in (x, y))
-            and all(100-pad <= z <= 200+pad for z in (u, v))
+    return (all(200*TICK-pad <= z <= 320*TICK+pad for z in (x, y))
+            and all(100*TICK-pad <= z <= 200*TICK+pad for z in (u, v))
             and 5 * (x+y+pad) >= 7 * (u+v-pad))
 
 
 def partitions(times):
-    # One tick is 1/3 nanosecond, exact for both the S01 units and 60 kHz.
-    tick = 3 * MS
+    tick = TICK
     fits, after, delays = [0, 0], [0, 0], []
     for indices in combinations(range(1, 10), 4):
         first = [times[0]] + [times[i] for i in indices]
@@ -37,7 +40,7 @@ def partitions(times):
         lag = [b-a for a, b in zip(first, other)]
         delays.append(max(lag) - min(lag))
         for i, pad in enumerate((0, 4)):
-            if all(split([t/tick for t in seq], pad) for seq in (first, other)):
+            if split(first, pad*tick) and split(other, pad*tick):
                 if not i:
                     print("fit", "".join("A" if t in first else "B" for t in times),
                           "A2-B1 ms", round((first[1]-other[0])/tick, 5))
@@ -48,7 +51,7 @@ def partitions(times):
 
 
 def challenge(tag, a, b, prior, prior_a):
-    tick = 3 * MS
+    tick = TICK
     times = sorted(a + b)
     if len(a) != 5 or len(b) != 5 or min(gaps(times)) <= 4*tick:
         raise ValueError("Check count or uncertain arrival order")
@@ -57,9 +60,11 @@ def challenge(tag, a, b, prior, prior_a):
     print(tag, "lag A2-B1 oldB old-budget max-budget until-B2 (ms)",
           *(round(x / tick, 5) for x in (b[0]-a[0], elapsed, old[0],
                                          old[0]-elapsed, max(old)-elapsed, b[1]-a[1])))
-    print("previous B regular", 360*tick <= sum(old) <= 600*tick
-          and 2*max(old) <= 3*min(old), "split",
-          *(split([t/tick for t in seq], 0) for seq in (a, b)))
+    for label, train in (("A", prior_a), ("B", prior)):
+        g = gaps(train)[:4]
+        print("previous", label, "regular", len(g) == 4 and 360*tick <= sum(g) <= 600*tick
+              and 2*max(g) <= 3*min(g))
+    print("split", split(a, 0), split(b, 0))
     print("if previous roles swapped, B budget ms", (gaps(prior_a)[0]-elapsed)/tick)
     partitions(times)
 
@@ -94,14 +99,33 @@ def march(root):
 FS = 60_000
 
 
-def peaks(x, start, end, diff, cutoff):
-    v = x[start*FS:end*FS]
+def detect(v, diff, cutoff):
     level = np.abs(np.diff(v, prepend=v[0])) if diff else np.abs(v - np.median(v))
-    found = []
-    while level.max() > cutoff:
-        k = int(level.argmax())
-        found.append((k + start*FS, level[k]))
-        level[max(0, k-1200):k+1201] = 0
+    hits = np.flatnonzero(level > cutoff)
+    masked = np.zeros(len(v), dtype=bool)
+    for k in hits[np.argsort(-level[hits], kind="stable")]:
+        if not masked[k]:
+            masked[max(0, k-1200):k+1201] = True
+            yield int(k), float(level[k])
+
+
+def locate(x):
+    # Published lag and first gap in 60 kHz samples. Check all three distances.
+    points = sorted(k for k, _ in detect(x, True, .003))
+    for lag in (11675, 16296-11675):
+        matches = []
+        for a in points:
+            i = bisect_left(points, a+lag-240)
+            j = bisect_left(points, a+16296-240)
+            if i < len(points) and j < len(points):
+                b, c = points[i], points[j]  # 8 ms search windows < 20 ms separation
+                if max(abs(b-a-lag), abs(c-a-16296), abs(c-b-(16296-lag))) <= 240:
+                    matches.append(a)
+        print("full file peaks", len(points), "lag samples", lag, "matched starts", matches)
+
+
+def peaks(x, start, end, diff, cutoff):
+    found = [(k+start*FS, v) for k, v in detect(x[start*FS:end*FS], diff, cutoff)]
     ratios = [p/q for (_, p), (_, q) in pairwise(found)]
     cut = ratios.index(max(ratios)) + 1
     return [sorted(k for k, _ in g) for g in (found[:cut], found[cut:])]
@@ -111,7 +135,7 @@ def shapes(x, p, q, a, b):
     """No levels or timing intervals in similarity. Labels used only for comparison."""
     snippets = {}
     for k in p+q+a+b:
-        y = x[k-480:k+480]
+        y = x[k-480:k+480].astype(float)
         y = y - y.mean()
         snippets[k] = y / np.linalg.norm(y)
     similarity = {}
@@ -141,6 +165,7 @@ def may(sheet, x):
                       for t in sheet.row_values(j)[4:] if t != ""]) * 1000
     nearest = min(max(min(abs(marks-t-d)) for d in (194.58333, 271.6)) for t in marks)
     print("worksheet marks", len(marks), f"best joint mismatch {nearest:.5f} ms")
+    locate(x)
     for diff in (True, False):
         for cutoff in (.0015, .003, .006):
             a, b = peaks(x, 24, 26, diff, cutoff)
@@ -178,7 +203,7 @@ def main(root):
     sheets = {p.stem: p for _, p in files(root, {"S04"}, stems=stems)}
     for _, path in files(root, {"S04"}, "may-mono.tsv", stems):
         sheet = xlrd.open_workbook(str(sheets[path.stem])).sheet_by_index(0)
-        x, fs = sf.read(path, frames=45*FS)
+        x, fs = sf.read(path, dtype="float32", frames=-1 if path.stem.endswith("_27") else 45*FS)
         if fs != FS or x.ndim != 1:
             raise ValueError("Expected mono 60 kHz")
         (may if path.stem.endswith("_27") else displacement)(sheet, x)

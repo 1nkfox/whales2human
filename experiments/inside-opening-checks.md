@@ -102,3 +102,10 @@ mark scenario). Reverse the two intervals as a decoy. Check uniqueness
 only under that detector. Keep the initial time window and scores.
 In the transfer rotation audit all 360 combinations are enumerable.
 Report exact counts as well as the planned sampled ones.
+
+The triplet alone was not unique (16 candidates, 13 reversed).
+As a post hoc locator check require ten consecutive detected peaks
+starting there, with the same first three and a level split giving
+two W03 split fives in that order. Count all matches, including
+the reversed-interval decoy. This conditions on both rhythms.
+It cannot independently validate the source or the outcome.
