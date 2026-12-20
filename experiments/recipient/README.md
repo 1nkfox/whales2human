@@ -4,7 +4,7 @@
 
 ## First pass without waveforms
 
-Use Python 3.12 with NumPy 2.4.6 and SciPy 1.15.3. From the repository root, follow [one-minute departures](../README.md#one-minute-departures) for `D`. Keep original data outside the checkout. For this pass use S01, the 22 S06 MATs and the [S19A table](../../SOURCES.md#s19a-retagged-deployment) under the original local folder name `S14`. The three optional forecast commands are in the same setup. The independent audio replay below also uses [S2B](../../SOURCES.md#s2b-click-spectra) in `S13`. These are the historical folder names on this branch.
+Use Python 3.12 with NumPy 2.4.6 and SciPy 1.15.3. From the repository root, follow [one-minute departures](../README.md#one-minute-departures) for `D`. Keep original data outside the checkout. For this pass use S01, the 22 S06 MATs and the [S19A table](../../SOURCES.md#s19a-retagged-deployment) under the original local folder name `S14`. The three optional forecast commands are in the same setup. The independent audio replay below also uses [S2B](../../SOURCES.md#s2b-click-spectra) in `S13`. The folder names remain unchanged for existing replays.
 
 ```sh
 O=$(mktemp -d)
@@ -32,7 +32,7 @@ The draw uses Python's `random.Random(394281694615756675606713)` and 17 of the 7
 
 ## Rebuild the clip index from sound
 
-Use `$D/S07` containing all original WAVs numbered 1–1501 from [WhAM](../../SOURCES.md#s07-wham-clips). With the previously prepared `$O/run`, run the following command. It checks the WAV bytes, rebuilds the index and compares it byte for byte with the submitted CSV.
+Use the [#133 download instructions](../README.md#clip-boundary-check) for `$D/S07` containing all original WAVs numbered 1–1501 from [WhAM](../../SOURCES.md#s07-wham-clips). With the previously prepared `$O/run`, run the following command. It checks the WAV bytes, rebuilds the index and compares it byte for byte with the submitted CSV.
 
 ```sh
 "$P" -IB experiments/recipient/wham.py "$D" "$O/run" "$D/S07" "$O/wham.csv"

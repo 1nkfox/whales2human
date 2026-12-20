@@ -89,13 +89,18 @@ def dives(root, extra, folder):
     records = read(folder / "primary/directions.csv")
     candidates = list(selected_crossings(root, extra))
     print("#155 eligible before matching, scored", len(candidates), sum(ok for _, _, ok in candidates))
+    for tolerance in (.5, 1, 2):
+        compare_times(candidates, records, tolerance)
+
+
+def compare_times(candidates, records, tolerance):
     for label, subset in [("scored", True), ("abstained", False)]:
         matches = [(j, k) for j, (tag, sample, ok) in enumerate(candidates) if ok == subset
                    for k, r in enumerate(records)
-                   if r["tag"] == tag and abs(sample/10 - float(r["tau"])) <= 1]
+                   if r["tag"] == tag and abs(sample/10 - float(r["tau"])) <= tolerance]
         left, right = Counter(j for j, _ in matches), Counter(k for _, k in matches)
         unique = [records[k] for j, k in matches if left[j] == right[k] == 1]
-        print(label, "one-to-one, paired returns, ambiguous links",
+        print(tolerance, label, "one-to-one, paired returns, ambiguous links",
               len(unique), sum(bool(r["up"]) for r in unique), len(matches)-len(unique))
 
 

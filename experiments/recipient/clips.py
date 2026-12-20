@@ -7,7 +7,7 @@ import wave
 import numpy as np
 from scipy.ndimage import maximum_filter1d
 
-WAV_HASH = "a5d19f8e701ccf825d26a58f08573f5c2b0a92e9a9bb505b9cb99bb714a709c4"
+WAV_HASH = "69315b65931c9075e6c6fc0040f745825bfaf19fcbe0377202300ec74f7571ea"
 
 
 def check(folder):
@@ -15,7 +15,7 @@ def check(folder):
     for i in range(1, 1502):
         name = f"{i}.wav"
         with (folder / name).open("rb") as f:
-            h.update(f"{name} {hashlib.file_digest(f, 'sha256').hexdigest()}\n".encode())
+            h.update(hashlib.file_digest(f, "sha256").digest())
     if h.hexdigest() != WAV_HASH:
         raise ValueError("Expected orrp/DSWP a2e5d6dd")
 
