@@ -15,6 +15,9 @@ Post hoc (review fix 3): the 0.10 ms close-voice band is decided in exact
 rational arithmetic (Fraction of the stored IPI strings, exact medians);
 --float-ipi reruns the earlier float + EPS rule as a sensitivity. IPIs sit on a
 1/125 ms grid on sw115b, sw133b and sw134a and on 1/120 ms elsewhere.
+Post hoc (review fix 4): y = 0 needs another annotated coda (any role) on the
+same tag and REC starting in (t0 + 3, t0 + 33] s; otherwise the outcome is
+unknown. --coverage-any reruns the earlier rule (any later coda in the REC).
 Other threshold comparisons use EPS = 1e-9 in the lenient direction; event-to-event
 comparisons (e.g. C.start < W.end) are exact.
 Shuffle null: random.Random(20261220); for each DEV date in order, the date's
@@ -157,6 +160,7 @@ def build_cases(rows):
 
 
 FLOAT_IPI = False  # sensitivity switch (--float-ipi): earlier float + EPS rule
+COVER_ANY = False  # sensitivity switch (--coverage-any): earlier coverage rule
 
 
 def near_voice(a, b):
@@ -204,7 +208,9 @@ def classify(C, s):
         return "duplicate in target", {}
     if any(x["role"] == "w" and t0 < x["start"] <= t0 + 3 + EPS for x in s):
         y = 1
-    elif any(x["start"] > t0 + 3 + EPS for x in s):
+    elif any(t0 + 3 + EPS < x["start"] <= t0 + 33 + EPS for x in s):
+        y = 0
+    elif COVER_ANY and any(x["start"] > t0 + 3 + EPS for x in s):
         y = 0
     else:
         y = "unknown"
@@ -374,8 +380,16 @@ def self_test():
         Dx, Cx = mk(2, "o", 3.0, [0.19] * 4, a), mk(3, "o", 3.5, [0.2] * 4, b)
         got = classify(Cx, [W, Dx, Cx, R, Z])[0] == "overlap with close voice"
         assert got is want, (a, b)
+    # fix 4: coverage needs a coda within 30 s after the horizon (t0 = 4.3, horizon 7.3)
+    global COVER_ANY
+    for zs, want in ((37.3, 0), (37.8, "unknown"), (2000.0, "unknown")):
+        Zx = mk(5, "o", zs, [0.2] * 4, 6.0)
+        assert classify(C, [W, D, C, Zx])[1]["y"] == want, zs
+        COVER_ANY = True
+        assert classify(C, [W, D, C, Zx])[1]["y"] == 0, zs
+        COVER_ANY = False
     print("checker self-test passed: incomplete gap vectors, wearer running into the cue, "
-          "exact IPI band edges")
+          "exact IPI band edges, 30 s coverage rule")
 
 
 def main():
@@ -386,9 +400,11 @@ def main():
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--float-ipi", action="store_true",
                     help="sensitivity: earlier float + EPS close-voice rule")
+    ap.add_argument("--coverage-any", action="store_true",
+                    help="sensitivity: earlier coverage rule (any later coda in the REC)")
     a = ap.parse_args()
-    global FLOAT_IPI
-    FLOAT_IPI = a.float_ipi
+    global FLOAT_IPI, COVER_ANY
+    FLOAT_IPI, COVER_ANY = a.float_ipi, a.coverage_any
     if a.self_test:
         self_test()
         return
@@ -406,6 +422,7 @@ def main():
     print(f"incomplete rows (end unknown): {len(inc)} "
           + " ".join(f"{r['tag']}:{r['row']}(n={r['n']},gaps={len(r['gaps'])})" for r in inc))
     print(f"close-voice band: {'float + EPS (sensitivity)' if FLOAT_IPI else 'exact Fraction'}")
+    print(f"coverage rule: {'any later coda (earlier rule, sensitivity)' if COVER_ANY else 'a coda within 30 s after the horizon (post hoc fix 4)'}")
     print(f"flagged cross-view duplicate rows: {sum(r['flag'] for r in rows)}")
     for period, keep in (("development", lambda d: d in DEV), ("later (spent)", lambda d: d not in DEV)):
         cs = [c for c in cases if keep(c["date"])]

@@ -2652,7 +2652,35 @@ python3 -I experiments/chorus_join_check.py --self-test
 Both self-tests cover the post hoc review fixes (see the
 [revisions](../theories/current/chorus-join.md#post-hoc-revisions-after-review)).
 
-**Current version (post hoc review fixes applied).** The scorer prints
+**Current version (post hoc review fixes 1–4 applied).** Fix 4 (post
+hoc) requires another annotated coda on the same tag and REC within
+30 s after the horizon for a known non-reply. The scorer prints
+`Coverage rule: post hoc, a coda within 30 s after the horizon. Known
+non-replies under the earlier rule that are unknown under the 30 s
+rule: development 3 (0 overlapped), later 0`. Development 1,876 =
+1,520 excluded + 356 retained (26 overlapped, 330 single; 340 known,
+16 unknown), later 634 = 559 + 75 (64 known). Known development
+cases: overlapped 8/25 and single 101/315. Expect a date-mean Brier
+gain of −0.001903663 (3/6 dates positive, coefficient positive in 1/6
+folds), a tag-stratified MH difference of +0.007551868 (date bootstrap
+95% −0.0853 to +0.2424; date-stratified +0.004306310), shuffle
+p = 0.8610, a dominant-date refit gain of −0.005676473 with MH
++0.003399320 (unchanged), coverage bounds −0.000637568 / +0.001995025
+(unknown = 1) and −0.001821640 / +0.013239714 (unknown = 0), the
+close-succession class 28/50 (MH overlapped − close −0.223378045), the
+secondary later-date mean gain −0.000264369 and `VERDICT (development):
+evidence gap`. The checker writes the same 2,510 dispositions and the
+same numbers to nine decimals; with `--shuffles 1000` it gives
+p = 0.861 (861/1000). Adding `--coverage-any` to either script reruns the
+earlier coverage rule and reproduces the after-fixes-1–3 dispositions
+and numbers below exactly. Diagnostics (`--diagnostics`): 340 known
+cases on 187 anchors; first cue per anchor overlapped 4/10 vs single
+78/177 (MH −0.092349785); position 1 single 78/177; position ≥ 2
+overlapped 8/25 vs single 23/138 (MH by tag +0.125000000, by tag ×
+position +0.111034352); the IPI-scatter counts are unchanged.
+
+**Earlier version (after post hoc fixes 1–3, before fix 4; kept
+visible).** The scorer prints
 the tag dates from the S01 `Date` column, one incomplete gap vector
 (sw061b row 396, 54 clicks, 40 stored gaps, end unknown), 457 flagged
 cross-view duplicate rows (281 wearer rows), then the reconciled

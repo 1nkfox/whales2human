@@ -3,6 +3,7 @@
 Implements experiments/chorus-join-plan.md. Needs NumPy.
     python -I experiments/chorus_join.py "$D" [--shuffles 1000] [--details] [--cases F]
         [--diagnostics]   (post hoc review diagnostics, reported only, not scored)
+        [--coverage-any]  (sensitivity: earlier coverage rule, any later coda proves y = 0)
     python -I experiments/chorus_join.py --self-test
 """
 import argparse
@@ -33,6 +34,10 @@ NEAR_EXACT = Fraction(1, 10)
 GRID125 = {"sw115b", "sw133b", "sw134a"}
 EPS, LAM, SEED = 1e-9, 1.0, 20261220
 MAXICI = 40  # S19A stores ICI1..ICI40 only
+# Post hoc (review fix 4): a non-reply (y = 0) needs another annotated coda on the same
+# tag and REC starting in (t0 + H, t0 + H + COVER]. Earlier version (the frozen plan's
+# wording): any coda starting after t0 + H, however late (kept as --coverage-any).
+COVER = 30.0
 REASONS = ["no focal label", "coda end unknown", "no recent wearer coda", "cue overlaps wearer coda",
            "other voice still calling at t0", "overlap may be echo",
            "overlap with close voice", "partner overlaps wearer coda",
@@ -170,7 +175,7 @@ def flag_duplicates(codas, tagdate):
     return sum(c.flag for c in codas)
 
 
-def build(stream, exact=True):
+def build(stream, exact=True, cover_any=False):
     """Classify every non-wearer coda of one (tag, REC) stream. Returns list of dicts."""
     stream = sorted(stream, key=lambda c: (c.start, c.row))
     out = []
@@ -180,7 +185,7 @@ def build(stream, exact=True):
             continue
         if c.focal != 0:
             continue
-        out.append(case(c, stream, exact))
+        out.append(case(c, stream, exact, cover_any))
     return out
 
 
@@ -189,7 +194,7 @@ def same_rhythm(a, b):
     return a.complete and b.complete and a.n == b.n and all(abs(p - q) <= DUP + EPS for p, q in zip(a.gaps, b.gaps))
 
 
-def case(c, stream, exact=True):
+def case(c, stream, exact=True, cover_any=False):
     t0 = c.end
     res = dict(c=c, t0=t0)
     # Post hoc (review fix 1): a coda whose full end is unknown cannot be the cue, and
@@ -241,8 +246,10 @@ def case(c, stream, exact=True):
     later = [x for x in stream if x.start > t0]
     if any(x.focal == 1 and x.start <= t0 + H for x in later):
         y = 1
-    elif any(x.start > t0 + H for x in later):
-        y = 0
+    elif any(x.start <= t0 + H + COVER + EPS for x in later if x.start > t0 + H):
+        y = 0  # annotation continued within COVER s after the horizon (post hoc fix 4)
+    elif cover_any and any(x.start > t0 + H for x in later):
+        y = 0  # earlier rule, labelled sensitivity only
     else:
         y = None
     run = sum(1 for x in done if x.focal == 0 and x.start >= w.end) + 1  # incl. C
@@ -464,7 +471,7 @@ def diagnostics(streams, allk, dates):
           f"{mh_groups(strata.values()):+.9f}")
 
 
-def analyse(root, nshuf, details, cases_path=None, diag=False):
+def analyse(root, nshuf, details, cases_path=None, diag=False, cover_any=False):
     codas, tagdate = load(root)
     print("Tag dates from S01 DominicaCodas.csv Date (via codaNUM2018):")
     for t in sorted(tagdate):
@@ -482,12 +489,22 @@ def analyse(root, nshuf, details, cases_path=None, diag=False):
         streams[c.tag, c.rec].append(c)
     cases = []
     for k in sorted(streams):
-        for e in build(streams[k]):
+        for e in build(streams[k], cover_any=cover_any):
             e["date"] = tagdate[e["c"].tag]
             cases.append(e)
+    # Coverage rule (fix 4): compare with the other rule on every disposition.
+    alt = [e for k in sorted(streams) for e in build(streams[k], cover_any=not cover_any)]
+    new, old = (alt, cases) if cover_any else (cases, alt)
+    moved = Counter((tagdate[a["c"].tag] in DEV, a.get("cue")) for a, b in zip(new, old)
+                    if not a["reason"] and b["y"] == 0 and a["y"] is None)
+    assert all(lab_of(a) == lab_of(b) for a, b in zip(new, old))
+    print(f"Coverage rule: {'EARLIER (any later coda; sensitivity)' if cover_any else f'post hoc, a coda within {COVER:g} s after the horizon'}. "
+          f"Known non-replies under the earlier rule that are unknown under the {COVER:g} s rule: "
+          f"development {moved[True, 0] + moved[True, 1]} ({moved[True, 1]} overlapped), "
+          f"later {moved[False, 0] + moved[False, 1]}")
     # Labelled sensitivity (fix 3): the earlier float rule with EPS.
     fl = [dict(e, date=tagdate[e["c"].tag]) for k in sorted(streams)
-          for e in build(streams[k], exact=False)]
+          for e in build(streams[k], exact=False, cover_any=cover_any)]
     ndiff = sum(lab_of(a) != lab_of(b) or y_of(a) != y_of(b) for a, b in zip(cases, fl))
     edge = Counter()
     for k in sorted(streams):
@@ -686,6 +703,13 @@ def self_test():
     # 7. Coverage: no annotation after the horizon -> unknown, never a non-reply.
     assert case(C, [W, D, C])["y"] is None
     assert case(C, [W, D, C, Z])["y"] == 0
+    # Post hoc fix 4: the next annotated coda must start within 30 s after the horizon.
+    # Z starts 10 s after t0 (7 s after the horizon); move it to 33.0 (edge) and 33.5 s.
+    for dz, want in ((H + COVER, 0), (H + COVER + 0.5, None), (H + 1000.0, None)):
+        Zx = _mk(5, 0, C.end + dz, ipi=6.0)
+        assert case(C, [W, D, C, Zx])["y"] == want, dz
+        assert case(C, [W, D, C, Zx], cover_any=True)["y"] == 0, dz  # earlier rule
+    assert case(C, [W, D, C, _mk(5, 1, C.end + H + 0.5)])["y"] == 0  # any role counts
     # 8. Features use only finished codas: counts of others in 30 s and 10 s windows.
     old = _mk(7, 0, -20.0, ipi=7.0)  # ends -19.2: inside 30 s, outside 10 s
     e8 = case(C, [old, W, D, C, R, Z])
@@ -762,7 +786,7 @@ def self_test():
             assert verdict(bd, ds, res, p, dom) == "evidence gap"
     print("self-test passed: selection path, look-ahead, partner screens, wearer rules, "
           "duplicates, coverage, features, incomplete gap vectors, wearer running into the cue, "
-          "exact IPI band edges, verdict direction")
+          "exact IPI band edges, 30 s coverage rule, verdict direction")
 
 
 def main():
@@ -774,11 +798,13 @@ def main():
     ap.add_argument("--cases", help="write every candidate's disposition to this TSV")
     ap.add_argument("--diagnostics", action="store_true",
                     help="post hoc review diagnostics (reported only, not scored)")
+    ap.add_argument("--coverage-any", action="store_true",
+                    help="sensitivity: earlier coverage rule (any later coda in the REC)")
     a = ap.parse_args()
     if a.self_test:
         self_test()
         return
-    analyse(a.root, a.shuffles, a.details, a.cases, a.diagnostics)
+    analyse(a.root, a.shuffles, a.details, a.cases, a.diagnostics, a.coverage_any)
 
 
 if __name__ == "__main__":
