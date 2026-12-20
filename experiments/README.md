@@ -169,3 +169,23 @@ coverage, leaving the same scored cases.
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
+
+## Pursuit gap
+
+[Plan](pursuit_gap_plan.md) and [report](../theories/current/pursuit-gap.md).
+Use the original [S101B](../SOURCES.md#s101b-buzz-tables) ZIP. The
+[S101T](../SOURCES.md#s101t-paired-tag-times) clock conversions are in
+the script. No manual annotations or third-party Python packages required.
+
+```sh
+D="$HOME/whales2human-inputs/S101B"
+mkdir -p "$D"
+curl -fLsS 'https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1' -o "$D/feed1.zip"
+python3 -I experiments/pursuit_gap.py "$D/feed1.zip"
+```
+
+Expect 197 cases and a pooled long-minus-short gain of 0.020551 m/s.
+Trial rows give A previous and current IDs, B previous and target IDs,
+gap in seconds, depth direction, rate change sign, B previous and target
+velocity, pre-trial flag, then absolute errors for B, shared, cue and
+reverse in m/s. Each omit line drops the named most recent A buzz.
