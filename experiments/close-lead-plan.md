@@ -90,3 +90,56 @@ consistent order. Nonpositive gain on adequate new support fails.
 Other misses inconclusive. No individual identity, species or hearing
 follows from a matched path alone. Seek independently localized
 sources at known ranges for a stronger test.
+
+## Detection decisions before scoring
+
+The first minute of the released WAV gave 99 task 1 marks. A
+4–20 kHz peak screen alone with a 10 ms half-width and threshold
+three times background gave 1,514 peaks, 94 inside expanded marks.
+Among these the median power ratio in FFT bins 20–49 vs 50–99
+(512 points) was +8.9 dB inside marks vs −5.2 dB outside. Adding
+cuts at 0, 2 and 4 dB, with two more band checks, gave respectively
+220/81, 182/79 and 156/73 peaks/overlaps. These were calibration
+counts with same-second noise, not hits or unique marks. Choose
+2 dB as the middle option. The WAV and annotations specify 100 kHz,
+not the guide's 102.4. Three one-second checks on channel B matched
+S09 Tetra-Top at 1325.14030 s plus clip time. Work on synchronized
+S09 throughout, align human marks on that channel. Check the
+difference on all channels. December 3 lacks B Top and December 14
+lacks D. Keep these dates empty as planned.
+
+1. Use causal fourth-order Butterworth bandpass 4–20 kHz, 0.5 ms
+   RMS, ±10 ms maxima, threshold three times preceding complete
+   second's median (end that second at least 1 ms before peak).
+   Raw 512-point spectrum starting 160 samples before peak.
+   Require bins 20–49 >50–99 by 2 dB, 20–99 >100–199 by 10 dB,
+   5–19 <20–49 plus 3 dB. Here 20–49 means approximately 4–10 kHz.
+   Require within a task 1 sperm mark expanded ±2 ms on reference
+   for the human version. Report the same detector without this
+   condition. Task 2 and the fourth sensor are checks only.
+2. Build triples at each reference peak. Each pair delay bounded
+   by (maximum distance in the window plus 25 m) / 1400 m/s rounded
+   up to ms. Cap positive delays relative to reference at 280 ms
+   so all detection support precedes reference plus 300 ms.
+   For each triple walk backward to the nearest supported reference
+   peak within 1.4 s, delays on C and D each changing ≤4 ms
+   per step. No period information for matching. Gaps 400–1300 ms,
+   each within 15% of median. One unique regular path per anchor
+   of the required length. Require A's and B's histories to share
+   no peaks, differ in at least one delay by ≥12 ms throughout,
+   and have no three pairwise reference offsets within 8 ms.
+3. For each B use latest qualifying A as planned. Predict once,
+   then find first triple within 1.8 s using B's last delays with
+   the same 4 ms tolerance, without requiring regularity. Allow
+   full positive delays on return. Exclude early (≤300 ms),
+   ambiguous, missing or double-period (within 10% of twice B's
+   median) cases. Censor anchors in the last 2.5 seconds. Report
+   all misses. Prior control uses the actual previous A and B
+   marks, same signed lead window. Require all three leads positive
+   in the order check. On the fourth buoy seek one unique alignment
+   per history within 4 ms of a constant offset from the last mark,
+   and the same for B's return. This is retrospective only.
+4. Challenge by shifting C later by one second without wrapping
+   and by checking for earlier candidate return pulses using the
+   3× detector without spectral cuts after B. Shift tests and
+   omissions are diagnostics. No threshold selection from scores.
