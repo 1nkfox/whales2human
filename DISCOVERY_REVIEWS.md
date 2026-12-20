@@ -82,4 +82,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#227](https://github.com/DenisSergeevitch/whales2human/pull/227). No discovery changed. [Borrowing the other tag’s vertical pace](theories/failed/vertical-pace.md) after five fast clicks failed to improve on continuing the second tag’s own movement. Only one date distinguished the forecasts.*
 
+*Reviewed 2026-12-20 in [#236](https://github.com/DenisSergeevitch/whales2human/pull/236). No discovery changed. [Reducing the two-second forecast](theories/failed/mid-buzz.md) after a rise on another tag increased error on both adequately covered dates. July 1 had only eight cases.*
+
+*Reviewed 2026-12-20 in [PR #237](https://github.com/DenisSergeevitch/whales2human/pull/237). No discovery changed. The [group contact forecast](theories/failed/newborn-contact.md) broke even with recent history on one filmed birth. W02 concerned the caller’s dive.*
+
 *Reviewed 2026-12-20 in [#244](https://github.com/DenisSergeevitch/whales2human/pull/244). No discovery changed. A [caller's coda vowel](theories/failed/vowel-move.md) did not improve the forecast of another tagged whale's next 10 s depth change on four dates (−0.0202 m², 2/4 dates, shuffle p = 0.368, after a past-only sensor-index correction; earlier version −0.0226 m², p = 0.404). Where the listener descended more after category a, it was already descending before the coda ended.*
