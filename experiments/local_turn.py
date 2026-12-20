@@ -346,6 +346,29 @@ def ceiling(z, x, y, weights):
     return hi, weights @ (loss(z, y)-loss(z + hi*LN2*x, y)), slope(0)
 
 
+def timing_control(rows, by_rec, z, x, y, weights):
+    """Keep one cue all recording. Also average over every cyclic shift exactly."""
+    first = np.empty_like(x)
+    rotated = np.empty_like(x)
+    later = np.ones(len(rows), bool)
+    for ii in by_rec.values():
+        later[ii[0]] = False
+        first[ii] = x[ii[0]]
+        # Across all shifts, every slot receives each x in the group once.
+        rotated[ii] = loss(z[ii, None] + LN2*x[ii], y[ii, None]).mean(axis=1)
+    carry = z + LN2*first
+    local = loss(z + LN2*x, y)
+    saving = loss(carry, y) - local
+    tags = np.array([e.tag for e in rows])
+    print("tag later wins vs first, first loss, actual vs first, actual vs rotation mean")
+    for t in [*dict.fromkeys(tags), "all"]:
+        m = tags == t if t != "all" else np.ones(len(rows), bool)
+        w = weights*m / weights[m].sum()
+        print(t, sum(m & later), sum(m & later & (saving > 0)),
+              *(f"{w @ v:.8f}" for v in (loss(carry, y), saving, rotated-local)))
+    print("vs first: best_k, max_saving, slope0", *ceiling(carry, x-first, y, weights))
+
+
 def summarize(events, z, transfer, details=False, full=False):
     rows = [e for e in events if (e.tag == TRANSFER) == transfer]
     tag = np.array([e.tag for e in rows])
@@ -386,6 +409,7 @@ def summarize(events, z, transfer, details=False, full=False):
     print("REC, movable, rotation mean, >= observed, tail", len(by_rec), movable,
           f"{null.mean():+.8f}", sum(null >= weights @ gain - 1e-14),
           (1+sum(null >= weights @ gain - 1e-14))/1000)
+    timing_control(rows, by_rec, z, x, y, weights)
     for label, mask in [("lead > .5", [e.delay > .5 for e in rows]),
                         ("no overlap", [not e.overlap for e in rows])]:
         dates = sorted(set(tag[mask]))
