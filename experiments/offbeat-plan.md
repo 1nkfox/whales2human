@@ -84,3 +84,21 @@ Print successive exclusions, case counts, recording counts, all errors
 and wins over history by date. Keep the results and any changes in
 the branch, including a failure. A new test needs independently localized
 callers and synchronized movement on multiple new days.
+
+## Input checks before scoring
+
+After the plan, upstream [#5](../theories/failed/latest-gap.md#checking-both-tags)
+reinforced the need to check disputed wearer labels. B's outcome here
+comes from the physical tag. It never requires B to vocalize. For an
+additional retrospective check flag focal series matching another same-day
+tag's focal series in length and every positive gap within 2 ms. Exclude
+forecasts with such a start in the history counts and refit. Remove these
+credits from the pulse reference. Keep original slots.
+
+Twelve development annotations have a zero gap or exceed the supplied
+fields. Stop the competing-mark list at the first missing or nonpositive
+gap and veto other openings intersecting the unlocated remainder through
+the annotated end. Keep usable prefixes. Count declared and timed clicks
+separately. Round times to the nearest ns for comparisons. In the past
+control move the activity window back too. Use the same recorded span
+and imbalance as a placebo. Keep these choices through transfer.
