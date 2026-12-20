@@ -2049,3 +2049,19 @@ in each and their difference. Expect 7/14, 1/3 and 4/13 with
 differences .17435897, 0 and .04210526. Drop lines count estimable
 and total deletions then give extrema. Clock lines show tag, number
 of estimable shifts, extrema and nearest negative settings in ms.
+
+## Rare coda and turning
+
+T-PRNUM tests whether a coda with a rare click count from another voice predicts the tag wearer's turning over the next 20 s. See the [frozen plan](rare-turn-plan.md) and the [result](../theories/failed/rare-turn.md). Put the [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` and `sperm-whale-dialogues.csv` in `$D/S01`, the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table in `$D/S19A`, and the [S06](../SOURCES.md#s06-depth-and-posture) v2 `prh` files for 106a, 106b, 119a, 119b, 078a, 078b, 078c, 090a, 090b, 091a, 091b, 100a, 100b, 133a and 133b in `$D/S06`. Each input is checked against [inputs.sha256](inputs.sha256), [recipient/inputs.sha256](recipient/inputs.sha256) or [paired-opening.sha256](paired-opening.sha256). Tested with Python 3.12, NumPy 2.2.2 and SciPy 1.15.2.
+
+```sh
+python3 -m venv "$D/rare-env"
+"$D/rare-env/bin/python" -m pip install numpy==2.2.2 scipy==1.15.2
+"$D/rare-env/bin/python" -I experiments/rare_turn.py "$D" --details
+"$D/rare-env/bin/python" -I experiments/rare_turn.py "$D" --by-end
+"$D/rare-env/bin/python" -I experiments/rare_turn.py "$D" --log-depth
+"$D/rare-env/bin/python" -I experiments/rare_turn_check.py --selftest
+"$D/rare-env/bin/python" -I experiments/rare_turn_check.py "$D"
+```
+
+The first run prints the tag dates taken from `DominicaCodas.csv` and 445 flagged duplicate rows. It then gives the exclusion table: 2,446 candidates, 1,218 without a sensor file, 21 without a date, 34 coverage, 509 duplicate, 84 collision, 214 steep, 257 overlap and **109 retained**, followed by `reconciled`. Next comes the per-date and per-tag table on the result page. The dominant-date lines print the deepest training case, 74.6 m without 2015-03-31. The primary line gives 37 later cases, **gain −0.00806122**, baseline MSE 0.34406438 and cue MSE 0.35212560. Date gains are +0.00674464, +0.01960117 and −0.04524166. The placebo has 95th percentile +0.01571344, and the verdict is `NOT SUPPORTED`. The run ends with the rival, dominant-date lines and, with `--details`, one row per later case including the 20 s turn in degrees. `--by-end` gives 111 retained and −0.00921918. `--log-depth` gives −0.00208414. The checker prints the same exclusion counts, a gain of −0.0080612204 and one prediction pair per case. Compare those pairs with the `--details` rows. We found a maximum difference of 0.0 at nine decimals. The scorer reads only the 15 listed files. The other seven annotated tags (061b, 085a, 114a, 114b, 097a, 115b, 134a) always count as `no_sensor`. A replay that adds them is a different test.

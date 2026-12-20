@@ -397,8 +397,10 @@ def main():
 
     print("\nDominant-group check: drop one development date from TRAINING, refit, score later dates")
     for d in dev_dates:
-        gd, mbd, _, bd, perd, _ = score(rows, [c for c in dev if c["date"] != d], later)
-        print(f"  without {d}: gain={gd:+.8f} base MSE={mbd:.6f} beta={bd:+.6f} positive dates "
+        train = [c for c in dev if c["date"] != d]
+        gd, mbd, _, bd, perd, _ = score(rows, train, later)
+        print(f"  without {d}: gain={gd:+.8f} base MSE={mbd:.6f} beta={bd:+.6f} "
+              f"max train depth={max(c['x'][2] for c in train):.1f} m positive dates "
               f"{sum(v > 0 for _, v in perd.values())}/3")
     for d in per:
         rest = [c for c in later if c["date"] != d]
@@ -408,10 +410,10 @@ def main():
     if a.details:
         _, _, _, _, _, (pb, pf) = score(rows, dev, later)
         rar = rarity_table(rows, set(dev_dates))
-        print("\nrow,tag,date,clicks,t0_s,rarity," + ",".join(NAMES) + ",y,pred_base,pred_cue")
+        print("\nrow,tag,date,clicks,t0_s,rarity," + ",".join(NAMES) + ",y,turn_deg,pred_base,pred_cue")
         for c, b_, f_ in zip(later, pb, pf):
             print(f"{c['row']},{c['tag']},{c['date']},{c['n']},{c['t0'] / SEC:.4f},{rar(c['n']):.4f},"
-                  + ",".join(f"{v:.4f}" for v in c["x"]) + f",{c['y']:.4f},{b_:.9f},{f_:.9f}")
+                  + ",".join(f"{v:.4f}" for v in c["x"]) + f",{c['y']:.4f},{math.expm1(c['y']):.1f},{b_:.9f},{f_:.9f}")
 
 
 if __name__ == "__main__":

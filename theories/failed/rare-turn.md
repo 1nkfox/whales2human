@@ -1,0 +1,93 @@
+# T-PRNUM · A rare coda did not predict that the listener turns
+
+**Knowing that another whale's coda had an unusual number of clicks did not improve the forecast of how much the tag wearer turned in the next 20 seconds.** On 37 cases from three later dates, adding click-count rarity to the wearer's own recent turning and posture *raised* forecast error. The MSE gain was **−0.0081**: 0.3521 versus 0.3441 in ln(1 + degrees). Rarity did no better than shuffled cues: the 95th percentile of 200 within-tag permutations was +0.0157. The prediction fails three of its four frozen criteria. Rarity marked the turning on development dates, but that did not transfer.
+
+Owner @OWNER · [PR #PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · [Frozen plan](../../experiments/rare-turn-plan.md) · [Scorer](../../experiments/rare_turn.py) · [Independent check](../../experiments/rare_turn_check.py) · Exploratory: these recordings were scored before for other cues and outcomes.
+
+## What was tested
+
+Many animals turn toward an unexpected sound. If a sperm whale hears a coda with an unusual click count, does it turn more than its own behaviour already predicts?
+
+- **Cue:** rarity `r = −ln((n_k + 1)/(N + 40))` of the coda's click count among non-wearer codas in [S01](../../SOURCES.md#s01-dominica-dialogues) on the **training** dates only. Five-click codas score 0.30. Eight-click codas score 3.56.
+- **Caller:** any local role ≥ 2 on a tag. **Recipient:** the tag wearer. The coda reached the tag. That does not prove the wearer attended to it.
+- **Prediction time:** the cue's last click, on the tag clock. Every feature uses samples with index `floor(t·fs)` at or before that time. Only annotated codas that had ended by then count.
+- **Outcome:** the total absolute heading change over the next 20 s, at 1 s steps, from the [S06](../../SOURCES.md#s06-depth-and-posture) `head` channel.
+- **Baseline:** the wearer's turning over the previous 20 s and over the 40 s before that, depth, vertical speed, mean |pitch| over 5 s, and the number of annotated wearer and other codas in the last 60 s. These counts are of annotated codas only. An empty window is not silence.
+- **Fit:** ridge regression on standardized features, `mean((y − Xb)²) + 0.01‖b‖²`, with an unpenalized intercept. Trained on development dates and scored on the three later dates (2015-04-01, 2015-04-10, 2016-05-12). Every date comes from the `Date` column of `DominicaCodas.csv`, joined to the dialogue rows by `codaNUM2018` through [S19A](../../SOURCES.md#s19a-retagged-deployment).
+
+## Every candidate counted
+
+All 2,446 non-wearer codas in S01 are accounted for. Every check uses only marks and samples available at the prediction time.
+
+| Reason | Cases |
+| --- | ---: |
+| No local sensor file (061b, 085a, 114a, 114b, 097a, 115b, 134a; download refused) | 1,218 |
+| No joined date (133a) | 21 |
+| Sensor coverage or tag release within the window | 34 |
+| Cross-view duplicate (see below) | 509 |
+| Another mark within 2 ms of a cue click, at or before t0 | 84 |
+| \|pitch\| > 70° in the previous 20 s (unstable heading) | 214 |
+| Within 20 s of the previous retained case on the tag | 257 |
+| **Retained** | **109** |
+| Total | 2,446 |
+
+**Duplicates.** Before selection, I flagged role-1 (wearer) codas that recur on another tag of the same date (equal click count, every gap within 2 ms) on both tags. That flagged 445 rows, 275 of them role-1. A case was blocked if the cue was a flagged row or if any click of a flagged row fell in the 60 s history window. **This removed 509 cases.** The frozen plan blocked only flagged rows that *ended* in the window. That version removes 504 and leaves 111 cases. Its result is the same (below). Six pairs of retained cases on different tags share one cue: a third whale heard on both tags. They stay in their date group.
+
+## Results
+
+Cases and the median 20 s turn, by date and tag. `y = ln(1 + degrees)`.
+
+| Date | Split | Tag: cases (median turn °) | Click counts |
+| --- | --- | --- | --- |
+| 2014-04-16 | dev | 106a: 1 (133.7), 106b: 8 (136.5) | 4×5, 5, 6, 9, 10 |
+| 2014-04-29 | dev | 119a: 1 (26.4), 119b: 2 (115.4) | 5×3 |
+| 2015-03-19 | dev | 078a: 19 (34.0), 078b: 2 (14.8), 078c: 1 (58.3) | 5×19, 6, 7, 21 |
+| 2015-03-31 | dev | 090a: 21 (62.8), 090b: 17 (67.1) | 5×27, 6×3, 7×2, 9, 14×2, 15, 18, 20 |
+| 2015-04-01 | later | 091a: 6 (44.6), 091b: 3 (45.6) | 5×4, 7, 8, 20, 23×2 |
+| 2015-04-10 | later | 100a: 1 (99.5), 100b: 13 (45.0) | 4, 5×11, 8×2 |
+| 2016-05-12 | later | 133b: 14 (83.5) | 5×10, 6, 8×3 |
+
+Gain = MSE(baseline) − MSE(baseline + rarity). A positive gain means rarity helped.
+
+| Test | Cases | Gain |
+| --- | ---: | ---: |
+| **Later dates, pooled (primary)** | 37 | **−0.00806** |
+| 2015-04-01 | 9 | +0.00674 |
+| 2015-04-10 | 14 | +0.01960 |
+| 2016-05-12 | 14 | −0.04524 |
+| Placebo: within-tag permutation of click counts, 200 runs | 37 | median −0.00581, 95th +0.01571 |
+
+Frozen criteria: pooled gain > 0 **failed**. Rarity coefficient > 0 passed (+0.150 per SD). Gain > 0 on at least 2 of 3 dates passed. Beating the placebo 95th percentile **failed**: the real gain exceeds 46% of placebo runs. **Verdict: not supported.**
+
+On the development dates (leave one date out), rarity helped on three of four dates: +0.165 (n = 9), −0.229 (n = 3), +0.046 (n = 22), +0.794 (n = 38). The largest of these is not a cue effect. Without 2015-03-31, training depths reach at most 74.6 m, but three test cases sit at 174–286 m. The linear depth term then predicts far too little turning (baseline MSE 3.16), and the rarity term partly offsets it.
+
+## Rivals and sensitivity
+
+- **Length, not rarity.** Adding ln(click count) instead of rarity gave a small positive gain on all three later dates: +0.0068 pooled (+0.0109, +0.0045, +0.0065). Rarity added on top of length made the forecast worse (−0.040). This is consistent with a weak link between long codas and turning. It does not identify one: this rival was not a frozen hypothesis, and its gain is below the placebo spread of the primary test.
+- **Dominant development date dropped from training and refitted.** Later-date gains were +0.0135 without 2014-04-16, −0.0150 without 2014-04-29, −0.0303 without 2015-03-19, and +0.870 without 2015-03-31. The last is the depth extrapolation above: baseline MSE rose to 4.28. Rarity offset a broken baseline rather than predicting turns.
+- **Later date dropped from the test average.** −0.0128 without 2015-04-01, −0.0249 without 2015-04-10, +0.0146 without 2016-05-12. The pooled sign depends on 133b.
+- **Frozen duplicate rule** (`--by-end`, 111 cases): later gain −0.00922. Not supported.
+- **Post hoc: ln(1 + depth) in the baseline** (`--log-depth`): later gain −0.00208, placebo 95th +0.0317. Not supported.
+
+## Counterexamples
+
+On 133b (2016-05-12), rows 3770 and 3775 were 8- and 6-click codas, with rarity 3.56. The wearer turned only 21° and 12° in the next 20 s. The cue model raised both forecasts and missed by more than the baseline. Row 3664 on the same tag was an ordinary five-click coda at 286 m. It was followed by the largest turn among the later cases, 1,217°, which neither model foresaw.
+
+## Limitations
+
+- 37 later cases on three dates and one tag per date dominate the test (100b, 133b). A small effect cannot be excluded.
+- Half of the annotated non-wearer codas sit on tags whose sensor files were not available here and which this scorer does not read: 061b and 085a on development dates. A replay with those files would change the development fit.
+- Heading tells us nothing about where the caller was. A turn *toward* the sound cannot be distinguished from any other turn.
+- Missing annotation is not silence. Unannotated codas from other whales may precede some "rare" cues.
+
+## Deviations from the plan
+
+1. Duplicate blocking was widened after the first run from "flagged row ends in the history" to "any flagged click in the history", to follow the maintainer's cohort rule. Both are reported.
+2. The log-depth run is post hoc and labelled as such.
+3. The plan links S19A with a wrong anchor (`#s19a-dominica-retagged-ipis`). The correct entry is [S19A](../../SOURCES.md#s19a-retagged-deployment). The frozen plan is unchanged.
+
+## Reproduce
+
+See [experiments/README.md](../../experiments/README.md#rare-coda-and-turning). Both scripts check SHA-256 and print the same counts. Predictions agree to nine decimals (maximum difference 0.0).
+
+[Failed theories](README.md) · [Experiment log](../../LOG.md) · [Sources](../../SOURCES.md)
