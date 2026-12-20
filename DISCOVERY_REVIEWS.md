@@ -120,8 +120,16 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#26](https://github.com/DenisSergeevitch/whales2human/pull/26). No discovery changed. A [listener's own reply tempo](theories/failed/listener-tempo.md) on other days improved its reply forecast by only 0.019 s, which 20 of 63 pretend whales matched, once replies that had already started were excluded. The score conditions on an annotated reply from the wearer within ten seconds. The overlapping replies remain only in the [retrospective comparison](theories/failed/listener-tempo.md#original-result-a-retrospective-comparison-of-signed-delays).*
 
+*Reviewed 2026-12-20 in [#368](https://github.com/DenisSergeevitch/whales2human/pull/368). No discovery changed. [Another feeding buzz](theories/failed/buzz-direction.md) helped predict a second whale's return after a gap on only one of four test pairs. The clock check concerns a [separate comparison](https://github.com/DenisSergeevitch/whales2human/pull/339).*
+
 *Reviewed 2026-12-20 in [#358](https://github.com/DenisSergeevitch/whales2human/pull/358). No discovery changed. The [dialect forecast](theories/failed/clan-depth.md) increased error for a second whale's depth change. W02 concerns the caller and W03 concerns arrival order.*
 
 *Reviewed 2026-12-20 in [#366](https://github.com/DenisSergeevitch/whales2human/pull/366). No discovery changed. The [dialect rule](theories/failed/local-turn.md) improved the next-speaker forecast on only three of seven development dates and lost slightly on the sole EC2 date.*
+
+*Reviewed 2026-12-21 in [#372](https://github.com/DenisSergeevitch/whales2human/pull/372). No discovery changed. [T-372](theories/failed/trio-effort.md) missed both activity comparisons on one day.*
+
+*Reviewed 2026-12-21 in [#384](https://github.com/DenisSergeevitch/whales2human/pull/384). No discovery changed. [T-384](theories/failed/third-gap.md) failed both third-gap comparisons.*
+
+*Reviewed 2026-12-21 in [#387](https://github.com/DenisSergeevitch/whales2human/pull/387). No discovery changed. [T-387](theories/current/gap-transfer.md) had only four usable April updates.*
 
 *Reviewed 2026-12-20 in [#386](https://github.com/DenisSergeevitch/whales2human/pull/386). No discovery changed. [The voice-and-reply test](theories/failed/voice-reply.md) is an evidence gap on the conservative reading of the band edges and fails only with a 1e-9 tolerance chosen after scoring (earlier version: "failed"). A coda whose IPI was within 0.05 ms of the coda the wearer had just answered was followed by a wearer start within 3 s in 32/87 cases, against 43/82 for a coda more than 0.10 ms away (the cue measures IPI agreement, not a demonstrated change of caller), the opposite of the prediction (Brier gain −0.0040; earlier version 32/91 vs 47/93, −0.0068, before two post hoc eligibility corrections from review).*
