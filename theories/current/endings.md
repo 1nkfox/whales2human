@@ -36,4 +36,22 @@ An exploratory look after scoring: in 427 of the 524 tight S05 pairs, the gap be
 python3 -I experiments/endings_floor.py --dominica "$D/S01/sperm-whale-dialogues.csv" --birth "$D/S05/Haifa_annotations.csv"
 ```
 
+## Third check: W01 on the birth encounter without split boundaries
+
+[@pafs](https://github.com/pafs) · [PR 149](https://github.com/DenisSergeevitch/whales2human/pull/149) · [plan](../../experiments/endings-rescore-plan.md) committed before any forecast was linked to a boundary.
+
+Of 96 eligible birth-encounter calls, 12 end at a suspect boundary, where the same label restarts within 0.3 s. Eight of them are forecasts. All eight succeed as annotated and all eight fail if the train is read as continuing.
+
+| Reading | Within two | Matched | Expected | Advantage per case |
+| --- | ---: | ---: | ---: | ---: |
+| As annotated | 79 / 84 | 72 / 76 | 42.17 | 0.39 |
+| Suspect calls excluded | 71 / 76 | 64 / 68 | 32.33 | 0.47 |
+| Suspect trains merged | 71 / 84 | 64 / 76 | 42.17 | 0.29 |
+
+By the plan **W01 holds on S05**: with suspect calls excluded, 93% fall within two and the advantage over matched peers grows. Even the worst-case merged reading keeps 85% and an advantage of 0.29. Split boundaries account for at most eight of the 79 successes. The test leaves in calls whose start follows a split, and it is still one encounter with an undefined caller label.
+
+```sh
+python3 -I experiments/endings_rescore.py --birth "$D/S05/Haifa_annotations.csv"
+```
+
 [Inputs and credit](../../SOURCES.md) · [Log](../../LOG.md) · [Participation rules](../../AGENTS.md)

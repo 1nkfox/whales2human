@@ -105,6 +105,8 @@ Expect 115 eligible, 74 forecasts, 71/74 within two and 54 matched. 67 forecasts
 
 [endings_floor.py](endings_floor.py) follows the [floor plan](endings-floor-plan.md). It measures the interval from each call's end to the next start in the same file, by label and for any label. Expect S01 same label **0/3,429** in [0, 0.3 s) and S05 **524/5,628**. Any label gives 138/3,614 and 603/5,616.
 
+[endings_rescore.py](endings_rescore.py) follows the [rescore plan](endings-rescore-plan.md). It replays `closing.py --birth` as annotated, with suspect calls excluded and with suspect trains merged. Expect 79/84, **71/76** and 71/84 within two, and matched 72/76 vs 42.17, **64/68 vs 32.33** and 64/76 vs 42.17.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
