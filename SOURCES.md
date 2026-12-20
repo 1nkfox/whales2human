@@ -52,6 +52,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #101](https://github.com/DenisSergeevitch/whales2human/pull/101) | [T-101](theories/failed/pursuit-rate.md) | [S101B](#s101b-buzz-tables), [S101T](#s101t-paired-tag-times), [S95T](#s95t-norway-deployment-clocks) · Align baseline buzzes by tag-on, derive prior rate residuals and predict log activity on separate tags. The 2005 deployment clocks overlap [#95](https://github.com/DenisSergeevitch/whales2human/pull/95). |
 | 2026-12-20 | @vezmenov · [PR #101](https://github.com/DenisSergeevitch/whales2human/pull/101) | [T-101](theories/failed/pursuit-rate.md) | [S101C](#s101c-clock-comparison), [S101B](#s101b-buzz-tables), [S101T](#s101t-paired-tag-times) · Reissue the two 2017 groups with the offsets in #148 and count exposure to future cues. |
 | 2026-12-20 | @vezmenov · [PR #101](https://github.com/DenisSergeevitch/whales2human/pull/101) | [T-101](theories/failed/pursuit-rate.md) | [S101C](#s101c-clock-comparison) and [S101B](#s101b-buzz-tables) · Subsequently retrieved both releases and checked recorded start minutes across seven tags. |
+| 2026-12-20 | @9yocat-rgb · [#280](https://github.com/DenisSergeevitch/whales2human/pull/280) | [T-280](theories/failed/buzz-opening.md) | Reuse [S101B](#s101b-buzz-tables) from [T-119](theories/failed/buzz-peaks.md), adding the half-second table for opening rates. Use [S148M](#s148m-norwegian-minute-records) recording origins and [S101T](#s101t-paired-tag-times) cutoffs and runs via T-119. Test the next opening against prior motion and displaced rates. No new deployments. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -265,7 +266,7 @@ license assumed. We report derived scores and row locators only.
 
 - [Data Sheet 1](https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1),
   SHA-256 `2b11e1a81e552916a49a3a494ad588dddaa992a8d728b25bd2f1cdc9897b7be5`.
-  Only `IsojunnoMiller_2018_btab.csv` for sw05_199a/b/c, sw17_182a/b
+  T-119 uses only `IsojunnoMiller_2018_btab.csv` for sw05_199a/b/c, sw17_182a/b
   and sw17_186a/b. Reconstruct chronology using starts and durations.
   Use the presence of a class for study inclusion, earlier movement,
   depth, peak counts, rates and quality for prediction, and pitch variance
@@ -276,6 +277,14 @@ license assumed. We report derived scores and row locators only.
   [#101](https://github.com/DenisSergeevitch/whales2human/pull/101).
 
 The [activity forecast](theories/failed/pursuit-rate.md) uses the same definitions for ODBA, quality and peak rate, and the same CSV for all available starts.
+
+[T-280](theories/failed/buzz-opening.md) uses both `IsojunnoMiller_2018_btab.csv` and
+`IsojunnoMiller_2018_ltab.csv` in the same Data Sheet 1 on those seven
+tags. Join the audited times and durations to full opening bins by tag
+and elapsed time. Use depth, vertical speed, acceleration, pitch variance,
+bin quality and click rate. The article's acoustic processing section
+informs the delay check. Reuse the clock constants in [T-119](experiments/buzz_peaks.py)
+without reading the R objects. No original files redistributed.
 
 ## S101T Paired tag times
 

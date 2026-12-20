@@ -1031,3 +1031,36 @@ metres. Positive gain favors the buzz adjustment.
 
 For the [hour check](../theories/failed/buzz-depth.md#hour-labels), append --minus-two-hours
 to the buzz_depth.py command. Only hour labels should change.
+
+## Next buzz opening
+
+[T-280 result and counterexamples](../theories/failed/buzz-opening.md) ·
+[Plan](buzz-opening-plan.md) · [Additional checks](buzz-opening-checks.md).
+Run from the checkout with Python 3.11+ and NumPy. Tested with Python
+3.13.13 and NumPy 2.4.6. Use a fresh directory outside the clone for
+[Isojunno and Miller's Data Sheet 1](../SOURCES.md#s101b-buzz-tables)
+and the printed case table. Both programs verify the ZIP checksum and
+read only the two CSV members. The [T-119 clock correction](../theories/failed/buzz-peaks.md)
+is built in. No manual labels, R objects or other downloads are needed.
+
+```sh
+D="$(mktemp -d)"
+curl -fLsS --retry 2 'https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1' -o "$D/buzz.zip"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.4.6
+"$P" -I experiments/buzz_opening.py "$D/buzz.zip"
+"$P" -I experiments/buzz_opening.py "$D/buzz.zip" --test --details > "$D/cases.txt"
+"$P" -I experiments/buzz_opening_check.py "$D/buzz.zip" "$D/cases.txt"
+```
+
+Expect 291 training targets. In `cases.txt`, rows `182/0` and `186/0`
+give 78 and 133 targets, context → cue error 253.64766135 → 237.52028850
+and 84.89635408 → 84.34270458 Hz². Row `both/0` averages dates equally.
+Expect 593/999 rotations at least as good. Omit `--details` for the
+summary alone. Each `case` lists the previous B buzz P, the selected A,
+the next B, corresponding bin rows (header is row one), lead and wait
+in seconds, target and predictions in Hz, and both squared errors.
+Each `skip` gives the first failed condition for a P. The checker
+rebuilds 502 triples and the three date summaries independently.
+Its final sensitivity check excludes any bin ending after its mark.
