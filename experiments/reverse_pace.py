@@ -1,6 +1,6 @@
 """Does another voice follow the tag wearer's calling pace? See reverse-pace-plan.md.
 
-Usage: python3 -I experiments/reverse_pace.py "$D" [--details]
+Usage: python3 -I experiments/reverse_pace.py "$D" [--details] [--drop-one-click]
 Standard library only. Reads S01/sperm-whale-dialogues.csv under D and checks SHA-256.
 """
 import csv
@@ -140,8 +140,14 @@ def avg_gain(res):
 
 
 # ---------------------------------------------------------------- events
-def build(codas, reverse=True):
-    """Build eligible events. reverse=True: recipient = roles >= 2, caller = role 1."""
+def build(codas, reverse=True, drop_one_click=False):
+    """Build eligible events. reverse=True: recipient = roles >= 2, caller = role 1.
+
+    A one-click recipient coda has zero duration. The frozen plan did not say how to
+    handle it. The primary run (as scored) floors its duration at 1 ms. With
+    drop_one_click it is excluded instead, as `one_click`, after dup_block. This was added
+    after the independent check and is a sensitivity run.
+    """
     dev = [c for c in codas if c.tag in DAYS]
     recs = defaultdict(list)
     for c in dev:
@@ -194,6 +200,8 @@ def build(codas, reverse=True):
                 used = [B[k - 1], b, nxt, w0, w1] + window
                 if any(c.flag for c in used):
                     reasons["dup_block"] += 1; continue
+                if drop_one_click and b.e == b.s:
+                    reasons["one_click"] += 1; continue
                 ev = dict(date=date, rec=rec, role=br, row=b.row, P=P, T=T, Q=Q,
                           y=math.log(T / NS), z=math.log(Q / NS),
                           base=[math.log(P / NS), math.log(1 + len(window)),
@@ -246,6 +254,7 @@ def main():
     if len(sys.argv) < 2:
         raise SystemExit(__doc__)
     details = "--details" in sys.argv
+    drop1 = "--drop-one-click" in sys.argv
     codas = load(sys.argv[1])
     report = flag_duplicates(codas)
     print("Cross-view duplicate flags (role 1 vs role 1 on another same-date tag; any-role in brackets)")
@@ -261,10 +270,12 @@ def main():
     w_rows = sum(c.role == 1 for c in dev)
     print(f"Development rows: {len(dev)} = {w_rows} role 1 (cue/context only) + {len(dev) - w_rows} recipient codas")
 
-    events, reasons, nrec, _ = build(codas, reverse=True)
+    events, reasons, nrec, _ = build(codas, reverse=True, drop_one_click=drop1)
+    if drop1:
+        print("Sensitivity run: one-click recipient codas excluded (not the frozen primary)")
     excl = sum(reasons.values())
     print(f"Recipient codas: {nrec} = {len(events)} retained + {excl} excluded")
-    for k in "first prev_range no_next next_early next_far no_cue cue_range dup_block".split():
+    for k in "first prev_range no_next next_early next_far no_cue cue_range dup_block one_click".split():
         print(f"  {k:11} {reasons[k]}")
     assert nrec == len(events) + excl
     per_date = Counter(ev["date"] for ev in events)
