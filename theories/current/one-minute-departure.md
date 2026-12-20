@@ -2,7 +2,7 @@
 
 **The forecast missed its target on the primary sample.** All six eligible calls on the primary later tags were slow. The alternate tags yielded one fast opening without a departure. Checking the earlier dives exposed a timing problem. In every shallow, unconflicted window meeting the departure rule, the tag wearer was already nose-down before the first click.
 
-[Original question](dive-intention.md) · [Plan and amendments](../../experiments/departure-plan.md) · [Replay](../../experiments/README.md#one-minute-departures) · [PR #2](https://github.com/DenisSergeevitch/whales2human/pull/2)
+[Original question](dive-intention.md) · [Plan and amendments](../../experiments/recipient-plan.md) · [Replay](../../experiments/README.md#one-minute-departures) · [PR #2](https://github.com/DenisSergeevitch/whales2human/pull/2)
 
 ## What counts as a departure?
 
@@ -44,7 +44,7 @@ The [seven training dates and six later dates](../../experiments/README.md#which
 | Admit turns already underway | 0/6, all slow | .002066 | .002066 | 0 |
 | Use the first tag instead | 0/5, one fast | .002066 | .003898 | −.002748 to 0 |
 
-**Zero gain missed the [frozen sample rule](../../experiments/departure-plan.md#comparison-challenges-and-stop-rule).** With no eligible fast openings or departures on the primary later tags, the population question stays open. Both forecasts assigned the same most likely outcome on every primary case.
+**Zero gain missed the [frozen sample rule](../../experiments/recipient-plan.md#comparison-challenges-and-stop-rule).** With no eligible fast openings or departures on the primary later tags, the population question stays open. Both forecasts assigned the same probability to every primary case.
 
 The grid had 6/428 departures and gave three different baseline probabilities. All six within-date rotations tied in each of the first three checks. On the alternate tags all three rotations tied. The entire increase in error came from **row 2642** on 091a, the only scored case on 1 April. Its five clicks took 167.517 ms, its decision pitch was −4.9947° and it did not depart. None of these rotations can separate tempos. No claim about the size or absence of a population effect follows.
 

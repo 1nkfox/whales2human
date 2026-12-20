@@ -2,6 +2,8 @@
 
 @astandrik · 20 December 2026 · exploratory, fixed before scoring
 
+[First revision](https://github.com/astandrik/whales2human/blob/b97344f0a4e2da082ae6cda1bb04c5f7bbc39e33/experiments/departure-plan.md). The replay path below moved during review to avoid a filename collision with [PR #94](https://github.com/DenisSergeevitch/whales2human/pull/94).
+
 At the arrival of another voice's fifth click I predict that a **fast** opening
 (first four gaps sum to **<0.500 s**) raises the chance of the tag wearer
 reaching **30 m in the next 60 s** and staying deeper than 20 m for the
@@ -86,7 +88,7 @@ Planned replay from the project root with Python ≥3.11, NumPy and SciPy,
 with original files outside the checkout as in [the instructions](README.md).
 
 ```sh
-python3 -I experiments/departure.py "$D" --details
+python3 -I experiments/recipient/forecast.py "$D" --details
 ```
 
 ## Addendum after early data only · 20 December 2026

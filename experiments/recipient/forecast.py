@@ -48,7 +48,8 @@ class Event(NamedTuple):
 
 
 def checked(root, name):
-    lines = (HERE / "inputs.sha256").read_text().splitlines()
+    lines = (HERE.parent / "inputs.sha256").read_text().splitlines()
+    lines.extend((HERE / "inputs.sha256").read_text().splitlines())
     hashes = {f: h for h, f in map(str.split, lines)}
     path = root / name
     with path.open("rb") as stream:
@@ -163,7 +164,7 @@ def conflict(call, marks, prefixes):
                for _, a in prefixes[lo:hi])
 
 
-def sensor(root, tag):
+def sensor_name(tag):
     day = int(tag[:3])
     if day in (106, 114, 119):
         year = 14
@@ -172,7 +173,11 @@ def sensor(root, tag):
     else:
         year = 15
     suffix = "13" if tag in ("133b", "134a") else "10"
-    path = checked(root, f"S06/sw{year}_{tag}prh{suffix}.mat")
+    return f"sw{year}_{tag}prh{suffix}.mat"
+
+
+def sensor(root, tag):
+    path = checked(root, "S06/" + sensor_name(tag))
     data = loadmat(path, squeeze_me=True, variable_names=["p", "fs", "pitch"])
     fs = float(data["fs"])
     if fs not in (10, 12.5):
