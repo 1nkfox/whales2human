@@ -132,6 +132,53 @@ predictions agreed to printed precision. The command above reproduces the
 published method; the second implementation was a calculation check on the
 same recordings.
 
+### Two tags and later dates
+
+For the [follow-up](recipient-pace-transfer.md), keep that environment and
+the S01 dialogue file. In `$D/S06/` include **all 12** S06 files in
+[inputs.sha256](inputs.sha256) and the **ten additional** S06 files in
+[recipient-pace.sha256](recipient-pace.sha256), from the same
+[Jacobs et al. v2 archive](../SOURCES.md#s06-depth-and-posture). Use the
+original names including `prh13` for `133b` and `134a`. Also fetch the
+single [S14 table](../SOURCES.md#s14-retagged-dialogues) outside the checkout.
+
+```sh
+mkdir -p "$D/S14"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S14/dswp-2014-2016-retagged-maor-2025.csv"
+"$D/pace-env/bin/python" -I experiments/recipient_pace.py "$D" --transfer --details
+```
+
+Fit once on the same 114 turns (cue coefficient **+0.053707**). The
+six later S01 dates are already used; S14 `103a` is reported separately.
+Read `Whale` and check `Focal` on that tag only. At 12.5 Hz, take six
+samples ending at `floor(12.5 × (TsTo − lag))` for each lag of 1 and 6 s.
+The additional sensor files have no release flag. We require finite data
+and assume that the tag was still attached. We checked the following
+values independently with decimal times and augmented least squares.
+
+| Sample | Returns | Repeat / history / with cue, ms |
+| --- | ---: | ---: |
+| Later S01 | 24 | 18.3169 / 102.5896 / 95.3036 |
+| Within those 24, two-tag candidates | 5 | 6.7564 / 181.2990 / 181.8061 |
+| S14 only | 1 | 49.3361 / 78.3278 / 111.7538 |
+
+`link` shows the three S01 lines and their matches as `line:role` or `-`.
+For each anchored pair, `displaced` counts matches in bins −10 to −1 and
++1 to +10 seconds around the selected bin. Expect 6 linked cues on the
+original dates and 10 later. Nine later triples reach `timing`. After
+the margin in ms, read depth (m), pitch (radians) and their five-second
+changes, first on the recipient tag, then on the other tag.
+
+Hand check: subtract `TsTo` on lines 2797, 2798, 2799 from 2727, 2728,
+2729 respectively. Remove the common 2,000 seconds and the differences
+are 196.1, 201.1 and 196.2 ms. Interpolate the flanking differences at
+2728 on the first clock; subtract that value from 201.1 to get **4.9131 ms**.
+`positions_ms` repeats the subtraction at corresponding clicks 1–5. Only
+position 1 controls inclusion. A separate local check searched the
+four-dimensional gap vectors, solved for clock offset, drift and cue
+margin as three simultaneous equations, and matched all 45 margins and
+both sensor histories for each triple. See [interpretation and limits](../theories/failed/recipient-pace.md#can-we-check-who-made-all-three-calls).
+
 ## Fourth click
 
 [W04](../discoveries/fourth-click.md) comes with [counts by source and day](fourth-by-day.csv). Each row records the number of sharp and mild openings, the number in each group reaching seven, the matched subset and its reference. The reference is stored in sixths because a case can have one, two or three comparison calls. Divide the sum of `expected_sixths` by six.

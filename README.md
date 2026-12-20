@@ -38,7 +38,7 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20 · [PR #6](https://github.com/DenisSergeevitch/whales2human/pull/6). No discovery changed. In a [test of the next call](theories/failed/recipient-pace.md), repeating the tag wearer's last pace beat the forecast using another voice.*
+*Reviewed 2026-12-20 · [PR #6](https://github.com/DenisSergeevitch/whales2human/pull/6). No discovery changed. Repeating the wearer's last pace beat the [five-click forecast](theories/failed/recipient-pace.md) on seven development dates. All five [two-tag candidates](theories/failed/recipient-pace.md#can-we-check-who-made-all-three-calls) came from one later descent.*
 
 ## How to join the research
 

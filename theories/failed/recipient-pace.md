@@ -7,6 +7,11 @@ Its error was **98.11 ms**, against **51.12 ms** for simply repeating the
 wearer's last opening. Retire this forecast. Whether one whale can predict
 when another will change rhythm remains [open](../current/shared-rhythm.md).
 
+**Follow-up:** [five turns passed the two-tag checks](#can-we-check-who-made-all-three-calls).
+All came from one 22-second stretch on a previously used date. The
+[test on other dates](#does-the-forecast-travel) fell short of the planned
+sample size.
+
 ## What counted as a turn?
 
 Take the time from the first to the fifth click as the opening, even for
@@ -102,7 +107,7 @@ interval to distinguish the wearer from other sources. We use the
 [W02](../../discoveries/dive.md) role-1 convention within an exact recording.
 Other role numbers can pool animals. We did not reassign sources by synchrony
 or check direct paths on audio. A common activity or preparation before click
-five could shape both calls. The sender's movement is unobserved.
+five could shape both calls. The original model lacks sender movement.
 
 - Screened 3,030 annotations on seven development dates. Flagged 92 wearer
   rows whose four gaps each matched a wearer on another tag that day within
@@ -176,15 +181,69 @@ these five, repeating the previous opening had **6.76 ms** mean error,
 history **181.30 ms** and history plus cue **181.81 ms**. Repetition won
 all five. These are descriptive errors within one shared descent.
 
-### Measurement check planned after seeing the margins
+| Recipient tag lines | Other tag lines | First-click margin | Lead to return | Repeat error | History + cue error |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 2720 / 2722 / 2723 | 2790 / 2792 / 2793 | 2.31 | 115.29 | 13.18 | 186.58 |
+| 2723 / 2724 / 2725 | 2793 / 2794 / 2795 | 4.77 | 353.15 | 2.56 | 170.34 |
+| 2725 / 2726 / 2727 | 2795 / 2796 / 2797 | 5.09 | 248.52 | 4.07 | 168.47 |
+| 2727 / 2728 / 2729 | 2797 / 2798 / 2799 | 4.91 | 265.63 | 9.48 | 196.79 |
+| 2729 / 2730 / 2731 | 2799 / 2800 / 2801 | 4.60 | 231.36 | 4.50 | 186.85 |
 
-The smallest passing first-click margin is 2.3105 ms (cue 2722), yet one
-corresponding gap differs by 1.9653 ms between tags. Before checking how
-much the margin changes across clicks, specify this diagnostic: for all
-nine triples with movement, repeat the clock subtraction using position
-2, 3, 4 and 5 in all three calls in place of position 1. Show all margins
-and whether the original 2 ms comparison changes. The same calls and
-gaps were used for matching. No new trials, reclassification or refitting.
+All times in ms. The two sets of lines describe the same 11 openings
+(55 clicks) on `sw091a003_15145` and `sw091b002_13142`. The lead runs
+from incoming click five to the next start on the first tag. In three
+turns it is under 250 ms. The wearer may have prepared its call earlier.
+
+**Could the result depend on marking click one?** Cue 2722 barely cleared
+the guard; one gap differed by 1.9653 ms across tags. We then
+[specified a measurement check](https://github.com/aumkara/whales2human/blob/acbc8bca8b27e49acc3beb3e9970dfef4870b358/theories/failed/recipient-pace.md#measurement-check-planned-after-seeing-the-margins).
+Using click two, three, four or five throughout each triple gave the same
+split each time. The five above stayed at 2.31–5.10 ms across all positions;
+the four earlier turns (cues 2704/2706/2708/2710) stayed at 0.23–1.01 ms.
+This checks sensitivity to the mark. The gaps also helped select matches.
+No independent synchronization, audio or direct-path validation was available
+in these inputs.
+
+## Does the forecast travel?
+
+**Inconclusive: 24 returns, below the minimum of 30 across four dates.**
+We fitted both models once on the 114 original returns, then applied them
+unchanged. The six [previously scored dates](dive-state.md) in S01 were
+used here only as a stress test. Five supplied a measurable return.
+The five paired turns above are part of the 24.
+
+| Date | Turns | Repeat | History | History + cue | Saving vs history | Saving omitting date |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2015-04-01 | 15 | 14.17 | 125.95 | 119.51 | +6.43 | +7.50 |
+| 2015-04-07 | 4 | 32.85 | 109.47 | 109.79 | −0.32 | +9.19 |
+| 2015-04-10 | 1 | 3.77 | 129.16 | 119.61 | +9.55 | +6.72 |
+| 2016-04-24 | 0 | — | — | — | — | — |
+| 2016-05-12 | 1 | 10.31 | 52.93 | 56.67 | −3.73 | +10.04 |
+| 2016-05-13 | 3 | 30.50 | 95.44 | 70.94 | +24.50 | +2.98 |
+| Equal-date mean | 24 | **18.32** | 102.59 | 95.30 | **+7.29** | |
+
+The cue saved more than 5 ms against history, improving 18/24 forecasts;
+4/32 whole-date flips did at least as well. Removing the three turns on
+2016-05-13 cut the saving to 2.98 ms. Repetition beat the cue model on
+23/24 turns. The exception was lines 2866/2867/2868: errors of 104.22 ms
+for repetition, 18.15 with the cue and just 8.28 for history alone.
+
+Across 810 annotations on all later S01 instruments, 19 wearer rows were
+disputed. The chosen tags had 349 calls (2,053 clicks, 36 segments). Of
+198 incoming starts, we excluded 3 short, 20 competing, 38 with wearer activity,
+89 without usable history, 4 with ambiguous history and 10 repeat opportunities.
+Of 34 forecasts, 8 returns were missing and 2 ambiguous, leaving 24 in
+11 segments (60 distinct calls, 389 clicks).
+
+**Separate one-tag check.** [Assayag et al. (S14)](../../SOURCES.md#s14-retagged-dialogues)
+include `sw103a`, 2016-04-12, absent from S01 dialogues. Of 134 calls
+(659 clicks, 14 segments), 87 were incoming. We excluded 38 short calls,
+1 with a competing mark, 10 with wearer activity, 30 without usable history
+and 2 repeat opportunities.
+Of six forecasts, four lacked a marked return and one return was short.
+The only scored triple (S14 lines 3209/3211/3212) gave **49.34 ms** error
+repeating, **78.33** using history and **111.75** adding the cue. We count
+this date as used. One return cannot establish generalization.
 
 **Next test:** on new encounters with synchronized tags and independently
 tracked callers, freeze a forecast before the second start. Test separately

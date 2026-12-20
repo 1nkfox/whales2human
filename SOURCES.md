@@ -17,6 +17,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @DenisSergeevitch · launch | [Current theories](theories/current/) and [README](README.md) | S01–S10 as linked above, [S11](#s11-cover) for artwork |
 | 2026-12-20 | @DenisSergeevitch · direct maintainer update | [Agent instructions and cover](LOG.md#contributions) | [S11](#s11-cover) · Restored the illustration for high-density displays. [S12](#s12-autoresearch) · Adapted the research loop for agents. No new whale data. |
 | 2026-12-20 | @aumkara · [PR #6](https://github.com/DenisSergeevitch/whales2human/pull/6) | [T02 · Recipient pace](theories/failed/recipient-pace.md) | Reuse of [S01](#s01-dominica-dialogues) dialogues (W03) for local roles, starts, click conflicts and four-gap spans on seven development dates. [S06](#s06-depth-and-posture) v2 (W02): trailing medians and five-second changes in pressure depth and pitch on [11 instruments](experiments/README.md#recipient-pace). Derived forecasts, rotations and hindsight bounds; no source files redistributed. |
+| 2026-12-20 | @aumkara · [PR #6](https://github.com/DenisSergeevitch/whales2human/pull/6) | [T02 · Two tags and later dates](theories/failed/recipient-pace.md#can-we-check-who-made-all-three-calls) | Reuse [S01](#s01-dominica-dialogues) across 13 dates for paired timing, including the six dates used in [F04](theories/failed/dive-state.md). Reuse [S06](#s06-depth-and-posture) v2 with ten additional files for earlier movement on both tags and fixed forecasts. [S14](#s14-retagged-dialogues) adds a separate tag. [Files and replay](experiments/README.md#two-tags-and-later-dates). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -79,6 +80,25 @@ The maintainer supplied the original 2688 × 1376 illustration. We used OpenAI i
 ## S12 Autoresearch
 
 Udit Goenka, [Autoresearch v2.2.2](https://github.com/uditgoenka/autoresearch/tree/050e30dc4ba0974b03f2873111b9901ec3211390/.agents/skills/autoresearch) (2026), [MIT license and copyright notice](.agents/skills/autoresearch/LICENSE). The [bundled skill](.agents/skills/autoresearch/SKILL.md) adapts the [Classic loop](https://github.com/uditgoenka/autoresearch/blob/050e30dc4ba0974b03f2873111b9901ec3211390/.agents/skills/autoresearch/autoresearch.md) for whale communication research. It derives the study design from the repository, records failed predictions, checks independent encounters and prepares a single contribution. Only the research workflow is included. This is a method credit.
+
+## S14 Retagged dialogues
+
+**Maor Assayag, Shane Gero, Orr Paradise and Roee Diamant**,
+[Exploring statistical relations between coda sequences of Dominica sperm whale pairs](https://doi.org/10.1080/09524622.2026.2684665),
+*Bioacoustics* (2026). Field recordings by the Dominica Sperm Whale Project.
+We use the authors' [retagged annotation table](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv)
+at `aab40e2` ([SHA-256](experiments/recipient-pace.sha256)). We follow
+the source ID used in [PR #2](https://github.com/DenisSergeevitch/whales2human/pull/2).
+For T02 we inspected tag and label coverage, then used only `sw103a`
+on 2016-04-12 for forecasts. We reconstructed arrivals and histories
+from `TsTo`, click counts, gaps, `REC` and local roles, checking the focal
+flag. We did not use the prepared pairs or models.
+
+The paper is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The repository [license file](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/LICENSE)
+says Apache 2.0; its [README](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/README.md#license)
+says MIT. Separate terms for this table are unclear. Retrieve it directly
+from the authors. Only derived summaries and row locators are included here.
 
 ## Adding credit
 

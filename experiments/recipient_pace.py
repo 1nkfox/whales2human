@@ -4,6 +4,7 @@ import csv
 import hashlib
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from fractions import Fraction
 from itertools import accumulate, combinations, product
 from pathlib import Path
 from random import Random
@@ -348,6 +349,13 @@ def links(left, right, calls):
     return paired
 
 
+def margin(first, second, i):
+    """Offset at the cue minus the interpolated offset at the flanks, in ticks."""
+    p, c, t = (call.times[i] for call in first)
+    a, b, d = (call.times[i] for call in second)
+    return (c - b) - Fraction((p - a) * (t - c) + (t - d) * (c - p), t - p)
+
+
 def audit_pairs(rows, cohort, calls, sensors, disputed, details):
     """Retrospective checks. No change to the forecast sample or inputs."""
     stages = ("linked", "other-wearer", "triple", "roles-order", "clean", "motion", "margin")
@@ -385,14 +393,14 @@ def audit_pairs(rows, cohort, calls, sensors, disputed, details):
                 if right not in sensors or (other := movement(sensors[right], b.start)) is None:
                     continue
                 passed["motion"].add(c)
-                # Integer comparison to avoid rounding a near-threshold difference.
-                length = t.start - p.start
-                excess = ((c.start - b.start) * length - (p.start - a.start) * (t.start - c.start)
-                          - (t.start - d.start) * (c.start - p.start))
+                margins = [margin((p, c, t), (a, b, d), i) for i in range(5)]
                 print("timing", day, p.row, c.row, t.row, "vs", a.row, b.row, d.row,
-                      f"margin_ms={1000*excess/(SECOND*length):.6f}",
+                      f"margin_ms={float(1000*margins[0]/SECOND):.6f}",
                       "depth/pitch/change on each tag", *(f"{v:.6f}" for v in r.history[-4:] + other))
-                if excess > TOL * length:
+                # Positions 2–5 are a post hoc measurement diagnostic only.
+                print("positions_ms", c.row, *(f"{float(1000*m/SECOND):.6f}" for m in margins),
+                      "above_2ms", "".join("Y" if m > TOL else "N" for m in margins))
+                if margins[0] > TOL:
                     passed["margin"].add(c)
     print("two tags:", len(rows), "turns;", *(f"{s}={len(v)}" for s, v in passed.items()))
     for day, tags in cohort.items():
