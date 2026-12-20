@@ -113,3 +113,11 @@ one recording, and whether it is surprising conditional on training.
    This uses full annotations solely for the sensitivity check.
    Also leave out the largest development date entirely, refitting
    for transfer. Keep all original scores.
+
+## Assignment guard after the combined screen
+
+The combined guard removed 34 short leads and two additional
+possible dual credits. Repeat the cross-tag and same-tag checks
+without the lead exclusion to isolate attribution. Report the
+original and screened scores even if they agree. No reinterpretation
+of the screened subset as new data.
