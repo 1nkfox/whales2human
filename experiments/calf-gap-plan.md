@@ -61,3 +61,27 @@ missed detection, changing aim or a reflection could mimic a response.
 Reproduce from the repository root with Python 3.11+ and
 `python3 -I experiments/calf_gap.py "$D/calves.pdf"`. Keep the paper
 outside the checkout. Record implementation choices before scoring.
+
+## Implementation decisions before scores · T-371
+
+Use candidate A at the first long mark after a qualifying B, counting
+every long mark in attrition. Withhold if any short mark, including an
+unassigned one, intervenes after the anchor through issue. A new short
+mark between issue and the verified return is a recorded competitor.
+Also flag another long mark there and a return angle more than 15°
+from the prior median. Group consecutive cue times ≤10 s apart within
+panel before scoring. Keep the first in each run as another check.
+
+At each cue take up to five distinct decoy anchors 2–60 s away in
+the same panel, in cue order without replacement. Require regular
+histories as above, median angle within 15°, and no intervening IPI dot
+by the same fractional issue time. Minimize the sum of absolute gap
+differences divided by 40 ms, absolute median angle difference divided
+by 10° and separation divided by 60 s. These retrospective comparisons
+may use later stretches. Never select on the return. Compare delay
+savings within matched sets and weight sets equally.
+
+Repeat at both horizontal edges, with a 0.1 ms IPI margin on both
+classes, and requiring ≥154 dB on A too. Print pre-cue trend strata
+and hindsight optima for a constant delay and a fixed fraction of P.
+No new biological prediction or parameter learning.
