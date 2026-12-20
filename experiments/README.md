@@ -1333,6 +1333,50 @@ later, zero primary transfer and three additional. The nine
 extra channels in the [local check](lead_local.py) give no buoy
 passing all criteria. No manual matching.
 
+## Repeated buzzes and vertical reversals
+
+[T-179 report](../theories/failed/repeated-buzz.md) · [plan](repeated-buzz-plan.md)
+· [analysis](repeated_buzz.py) · [second calculation](repeated_buzz_check.py).
+
+Use an empty directory outside the clone. Run from the root. Tested on
+Python 3.14.6. Both scripts verify the original [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+and [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) bytes. The
+[2017 time limits](../SOURCES.md#s101t-paired-tag-times) are in the code.
+No manual event choices or R execution.
+
+```sh
+D="$HOME/whales-t179"
+mkdir -p "$D"
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 pandas==3.1.2 rdata==1.1.0 pyreadr==0.5.9 scipy==1.18.1
+"$P" -I experiments/repeated_buzz.py "$D" --details > "$D/train.txt"
+"$P" -I experiments/repeated_buzz_check.py "$D" "$D/train.txt"
+"$P" -I experiments/repeated_buzz.py "$D" --transfer --details > "$D/test.txt"
+"$P" -I experiments/repeated_buzz_check.py "$D" "$D/test.txt" --transfer
+```
+
+Expect 17/178 training and 129/832 test reversals. Test log loss
+.372745 → .374465, rotation tail .4835. The rdata warnings about
+POSIXct and POSIXt reflect use of numeric Unix seconds. The checker
+reads timestamps with pyreadr, starts at A, fits by BFGS and checks
+the cases, probabilities and losses. Its post hoc check removes
+41869–70 from the similar-depth cases, changing +.001373 to −.002843.
+
+In each output, the final CSV lists every forecast. `row` is B's R
+row name at forecast time, `anchor` and `repeat_row` are A's two R
+row names. Hour is the integer Unix hour, lag in seconds since A's
+second minute ended. Prior, last and change are consecutive B depth
+changes in metres, positive down. Gap is A end depth minus B forecast
+depth. The flags are repeat, observed reversal y and earlier reversal
+pre (blank if ineligible). q estimates repeat probability, c is C's
+log odds, r is repeat minus q. H, C, F and opposite are probabilities,
+gain is C loss minus F loss. Matched row is the other B case in
+the local comparison. The summary's bound gives the slope of loss at
+zero, best nonnegative coefficient and resulting saving.
+
 ## Shared foraging
 
 [Plan](shared-foraging-plan.md) · [analysis](shared_foraging.py) · [results](../theories/failed/shared-foraging.md).
@@ -1509,6 +1553,52 @@ Expect .656, .607, .828 in offset order 0, −1, +1 seconds. A separate
 backward search and exact fractions reproduced every selection, role
 and probability within .000000051. A whole-signal direct-form filter,
 separate window selection and rank statistic matched all three results.
+
+## Pulse repeat
+
+[T-192](../theories/failed/pulse-repeat.md) tests a warning on two
+different IPI fields from the ones that produced it. Run with Python
+3.11+ and the standard library from the repository root. The script
+verifies both SHA-256 values against the pinned releases of
+[Sharma et al., S01](../SOURCES.md#s01-dominica-dialogues) and
+[Assayag et al., S19A](../SOURCES.md#s19a-retagged-deployment).
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S01" "$D/S19A"
+A="$D/S01/sperm-whale-dialogues.csv"
+B="$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$A"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$B"
+python3 -I experiments/pulse_repeat.py "$A" "$B" --details
+python3 -B -m unittest discover -s experiments -p 'test_pulse_repeat.py'
+```
+
+Start from 2,442 S01 calls in 98 REC labels on the seven
+[planned tags](pulse-repeat-plan.md). Of 2,253 consecutive triples
+exclude 1,389 other role patterns, five ties and eight returns over
+16 seconds. Of 851 candidates, 287 lack a matching REC and decimal
+start for at least one A and seven lack valid opening IPIs. No
+ambiguous links, first-gap mismatches or unseen second clicks remove
+additional cases. Require a unique match on each end, identical
+positive first gaps and IPI fields in [1, 7] ms. Of 557 decisions,
+421 abstain at or below 0.10 ms. For scoring, both versions must
+reach click four with matching positive second and third gaps and
+valid IPIs in slots 3 and 4. Of 421 unflagged cases, eight are short
+and six fail gap agreement, leaving 407 potential controls alongside
+the 127 scorable warnings.
+
+Expect 60/127 hits from 136 warnings, 54/115 with substitutes,
+29/57 without reuse, 23/45 with stable openings and 21/34 with strict
+marks. The [post hoc direction check](pulse-repeat-control.md) gives
+44/65. All five tests should pass. No manual choices. The optional
+`--details` lists each S01 endpoint pair, its status, both changes
+when measurable, substitute hits/count for scored warnings and the
+[#176](https://github.com/DenisSergeevitch/whales2human/pull/176)
+disagreement marker. Row numbers start at one after the header.
+The script checks the earlier 144-window digest, 75 full matches and
+27 distinct disagreements only after scoring. A pulse difference alone
+cannot justify changing a caller label.
 
 ## Remote voice test
 
