@@ -97,3 +97,14 @@ periods this always agrees with moving toward A on selected cases.
 Count these as one contrast. When no pair is eligible, locate the
 longest regular single train (up to four) and audit the strongest
 unique match. These diagnostics cannot qualify a shorter history.
+
+## After the zero-pair result
+
+The 74 regular windows (zero in both controls) include overlapping
+histories. In 13:50 several apparent rhythms reuse sample 13881120.
+Without changing qualification, count windows sharing any arrival
+and compare every recent earlier history before applying the 4 ms
+separation. Report how many share a mark, maximum gap between lag
+ranges on disjoint histories and the strongest unique match checked
+on raw and filtered audio. Recount opportunities in the planted run.
+Keep the original screen and avoid using the other 216 files to tune it.
