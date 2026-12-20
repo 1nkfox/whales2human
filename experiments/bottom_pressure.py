@@ -24,6 +24,7 @@ class Peak:
     t: int
     rms: float
     ratio: float
+    stronger: int = 0
 
 
 def peaks(path, digest, start, audit=False):
@@ -53,7 +54,11 @@ def peaks(path, digest, start, audit=False):
             if 11*step <= j < len(r)-step:
                 bg = noise[(j-RATE-13)//step]
                 if r[j] >= (2.3 if audit else 2.8)*bg > 0:
-                    items.append(Peak(j+start*RATE, float(r[j]), float(r[j]/bg)))
+                    shift = 0
+                    if audit:
+                        width = 25*MS
+                        shift = int(np.argmax(r[j-width:j+width+1]))-width
+                    items.append(Peak(j+start*RATE, float(r[j]), float(r[j]/bg), shift))
         channels.append(items)
     return channels
 
@@ -250,7 +255,7 @@ def summarize(rows, rng, dev_rate):
     return g.mean(), null, y.mean()
 
 
-def waveform_check(f, r, candidates, original):
+def waveform_check(f, r, candidates, original, relaxed):
     """Test within-sensor similarity. Source times are 50 kHz ticks from file start."""
     start = r.b.t-15000
     f.seek(4*start)
@@ -277,6 +282,11 @@ def waveform_check(f, r, candidates, original):
             if err <= .3*MS and median(cc) >= .7:
                 print("supported", r.b.t, shift, t, u, v, "err", err, "cc", np.round(cc, 4),
                       "primary peaks", [j in c for j, c in zip((t, u, v), original)])
+                for i, j in enumerate((t, u, v)):
+                    if j not in original[i]:
+                        q = relaxed[i][j]
+                        print("rejected", i+1, j, "RMS/background", round(q.ratio, 4),
+                              "local maximum offset ms", q.stronger/MS)
                 if shift == 0:
                     supported.append(t-r.b.t)
         best = min(scores)
@@ -293,6 +303,7 @@ def audit_intervals(channels, rows, path, primary):
     rival = np.zeros(len(cases), bool)
     long = np.array([5*r.gap >= 8*r.m for r in cases])
     original = [{p.t for p in ch} for ch in primary]
+    relaxed = [{p.t: p for p in ch} for ch in channels]
     alternative = np.array([r.gap for r in cases])
     for i in np.flatnonzero(long):
         candidates = defaultdict(list)
@@ -310,7 +321,7 @@ def audit_intervals(channels, rows, path, primary):
                         if not offset:
                             rival[i] = True
         with sf.SoundFile(path) as f:
-            alternative[i] = waveform_check(f, r, candidates, original)
+            alternative[i] = waveform_check(f, r, candidates, original, relaxed)
     def score(r, gap):
         outcome = int(10*abs(gap-r.m) > r.m)
         return (r.base-outcome)**2-(r.base+.1*int(r.ra >= 2)-outcome)**2
