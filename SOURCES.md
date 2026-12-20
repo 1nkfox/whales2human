@@ -622,9 +622,7 @@ Link only. No raw tracks, code or tables redistributed.
 For [#170](https://github.com/DenisSergeevitch/whales2human/pull/170), credit the original team for stroke detection and baseline selection.
   Use mtab datetime, ind, depth_first, BUZZ_pres and fluken with
   fitBool_baseline for 241a/b, 244a, 245a, 255b/c and 259a/b.
-- Supplementary_code.R, SHA-256
-  `7efd135b7988da9f5cefd0d56b668ff2feb0027a632e03b51668dde9fd87f9be`.
-  Read field mapping and GMT setting only. No upstream code executed.
+  Also checked the GMT setting in Supplementary_code.R below.
 
 Credit the separate [verification by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/170#issuecomment-7891018648) for the S160W replay at 9e7f254.
 
