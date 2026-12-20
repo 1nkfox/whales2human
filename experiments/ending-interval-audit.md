@@ -121,6 +121,37 @@ they sum to 126, and no subset can remove the excess 16. The
 lists 2,381. Its derivation is missing. The replay checks all three
 observed selection counts.
 
+### What if 2,381 counts only calls with follow-up?
+
+The [revised S01 audit in #222](https://github.com/RenatBogdanov/whales2human/blob/7ac748eb056915652ecf912ac53ecd0011c5c475/experiments/ending_silence_audit_s01.md)
+applies both eligibility conditions in the plan. Our reverse scan
+reproduces it. Find the next row of the same label **before** requiring
+three clicks on the current row. Six eligible predecessors on the
+restored selection have a successor with fewer than three clicks.
+
+| Selection | Total | ≥3 clicks | Of these, no next row | With next row | Positive interval |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| S01 restore 11 | 2,759 | 2,747 | 273 | 2,474 | 2,473 |
+| S01 both filters | 2,748 | 2,738 | 273 | 2,465 | 2,464 |
+| S05 | 5,731 | 5,730 | 102 | 5,628 | 5,628 |
+
+With follow-up the excess over 2,381 is **93** with the 11 restored,
+**84** after their removal. Requiring a positive interval subtracts one
+in each case (3514→3516, −2.3750763 s using the sum of annotated gaps).
+The plan's verification paragraph calls the figures *totals* and its
+S05 number is exactly the raw 5,731, 103 above the eligible count.
+The 367 difference in the issue concerns the raw package output.
+Neither reading reproduces 2,381. The original selection record would
+settle which unit was intended. No filter or score has been changed.
+
+After this recount, [@abarsegov pointed out a numerical match](https://github.com/DenisSergeevitch/whales2human/issues/173#issuecomment-7892970775).
+We checked this example **post hoc**. On 2014-04-29 all 93 eligible
+predecessors are outside the W01 opening, 92 with positive intervals.
+Omitting that date gives 2,474 − 93 = **2,381**, but requires **six**
+dates and restoring the 11 rows. With both filters it gives 2,372.
+The original 2,397 positive controls alone exceed 2,381. Keep all seven
+dates; this coincidence suggests a worksheet check, not an exclusion.
+
 ### What the original checks cover
 
 The [source](https://github.com/RenatBogdanov/whales2human/blob/efa3555591b0c16990b5350df32baf97b69776f7/experiments/ending_silence.py)
@@ -170,7 +201,9 @@ counts: S01 2,407 − 2 − 8 = 2,397, with 0 and 8 short intervals;
 S05 5,551 − 5 − 0 = 5,546, with 516 and 939. The source inspection
 above confirms the filter. With the 11 restored we get **26/2,419**
 transitions to hits after other calls and 2,406 eligible control lags,
-matching [#222's S01 report](https://github.com/RenatBogdanov/whales2human/blob/10bf6decbcfea59512b2e5dd7598a1276c8be5af/experiments/ending_silence_audit_s01.md).
+matching [#222's S01 report](https://github.com/RenatBogdanov/whales2human/blob/7ac748eb056915652ecf912ac53ecd0011c5c475/experiments/ending_silence_audit_s01.md).
+Its [S05 report](https://github.com/RenatBogdanov/whales2human/blob/7ac748eb056915652ecf912ac53ecd0011c5c475/experiments/ending_silence_audit_s05.md)
+also reproduces 15/77 versus 939/5,546 with the narrower controls.
 Nineteen links still skip a successor after the first filter alone.
 
 **Audio-review candidates, S01 CSV lines counting the header as 1:**
@@ -382,10 +415,12 @@ redistributed. Keep the optional `--details` output local.
 
 ```sh
 python3 -I experiments/ending_interval_audit.py \
-  "$D/S01/sperm-whale-dialogues.csv" "$D/S05/Haifa_annotations.csv" --package
+  "$D/S01/sperm-whale-dialogues.csv" "$D/S05/Haifa_annotations.csv" --package --funnel
 python3 -I experiments/ending_layers.py "$D/S05/Haifa_annotations.csv" --policies
 ```
 
+`--funnel` adds the three follow-up checks above; the last column counts
+successors with fewer than three clicks among eligible pairs.
 `primary` is the largest tag per day. `empty-both` is the reconstruction;
 `direct-both` retains its rows but refuses to bridge deletions. `edge`
 gives sample, predecessor and successor lines, both states and interval

@@ -196,7 +196,37 @@ def package_fields(name, rows):
           sum(next_hits), len(next_hits))
 
 
-def audit(dominica, birth, details, package=False):
+def funnel(name, rows, expected):
+    """#222: apply the three-click rule to the predecessor only."""
+    following = {}
+    april = Counter()
+    enough = missing = nonpositive = short_next = 0
+    for r in sorted(rows, key=lambda x: (x.start, x.line), reverse=True):
+        key = r.rec, r.label
+        if len(r.gaps) >= 2:
+            enough += 1
+            if key not in following:
+                missing += 1
+            else:
+                nxt = following[key]
+                nonpositive += nxt.start <= r.end
+                short_next += len(nxt.gaps) < 2
+                if r.day == "2014-04-29":
+                    april[r.state, nxt.start > r.end] += 1
+        following[key] = r
+    n = enough - missing
+    counts = len(rows), enough, missing, n, n - nonpositive, short_next
+    if counts != expected:
+        raise ValueError(f"{name} follow-up: {counts} != {expected}")
+    print("funnel", name, "rows/3+/censored/followed/positive/short_successor", *counts)
+    if name.startswith("S01"):
+        # Post hoc check of @abarsegov's specific example, not a selection rule.
+        if april != {("out", True): 92, ("out", False): 1}:
+            raise ValueError(f"Check April 29 controls: {april}")
+        print("omit", name, "2014-04-29 followed/remaining", april.total(), n - april.total())
+
+
+def audit(dominica, birth, details, package=False, followup=False):
     s01, s05 = list(read(dominica, "dominica")), list(read(birth, "birth"))
     counts = Counter(r.tag for r in s01)
     views = defaultdict(list)
@@ -244,6 +274,10 @@ def audit(dominica, birth, details, package=False):
         intervals(key+"-cross", cross, details)
         reconstructed = intervals(key+"-both", both, details)
         if empty:
+            if followup:
+                funnel("S01-restored", cross, (2759, 2747, 273, 2474, 2473, 6))
+                funnel("S01", both, (2748, 2738, 273, 2465, 2464, 4))
+                funnel("S05", s05, (5731, 5730, 102, 5628, 5628, 1))
             if package:
                 package_fields("S01", both)
                 package_fields("S01-restored", cross)
@@ -262,5 +296,6 @@ if __name__ == "__main__":
     parser.add_argument("birth", type=Path)
     parser.add_argument("--details", action="store_true")
     parser.add_argument("--package", action="store_true", help="Also print the #173 verifier fields")
+    parser.add_argument("--funnel", action="store_true", help="Check rows versus eligible intervals for #222")
     args = parser.parse_args()
-    audit(args.dominica, args.birth, args.details, args.package)
+    audit(args.dominica, args.birth, args.details, args.package, args.funnel)
