@@ -25,3 +25,22 @@ reference, ten for the same role. All follow-ups here are descriptive.
    the same-role rule benefited from simply repeating B. No new
    selection of replacement examples. Print these diagnostics with
    the same commands as the original test. Preserve both scores.
+
+## Follow-up after the split count
+
+At `3c106b8` different role numbers appeared in 44 of 268 pairs
+screened to the same wearer, 11 of 121 close pairs. I inspected
+1478/1480, 2413/2414 and 2415/2416 including their paired rows.
+Perhaps our permissive time check creates these apparent conflicts.
+
+Keep every original result. For all 121 close pairs, remove both
+marks when estimating the clock offset from other unique named
+links for that directed tag pair. Require three remaining links.
+Require both copies within 50 ms of that independent median and
+every gap within 0.2 ms across tags, distinct focal rows and exactly
+one matching nonfocal row per focal sequence on the receiving tag
+under the original 2 ms gap rule. Repeat with the offset shifted by
+±30 s as clock controls, following [#71](https://github.com/DenisSergeevitch/whales2human/pull/71).
+Report totals and both tags' row numbers for survivors. This
+challenges accidental matching only. It cannot verify the original
+source labels or independently validate a direct acoustic path.
