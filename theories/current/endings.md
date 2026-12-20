@@ -12,4 +12,16 @@ Compare with calls at the same click number, elapsed time and initial pace. Repe
 
 **What would change our minds?** Losing the advantage over matched calls on independently marked recordings would weaken the interpretation of a biological ending cue. A consistent advantage across recording teams would strengthen the structural claim. [Exactly one click left](../failed/one-click-left.md) has already failed as a general rule.
 
+## First check on existing annotations
+
+[@pafs](https://github.com/pafs) · PR pending · [plan](../../experiments/endings-followup-plan.md) committed before scoring · sensitivity check on the Dominica development dates, not confirmation.
+
+If a W01 ending were a cut through one continuing train, the same whale label should often resume soon after the annotated last click. Of 54 matched forecasts, 43 had a documented follow-up for the forecast and at least one peer. After **0 of 43** did it resume within 0.3 s, against **0.00** expected from the same peers. At 0.5 s the count was **2 of 43** against **1.50**. Forecast endings and peer endings were followed after median gaps of 2.9 s and 3.1 s. Seven of 74 forecasts had no later call by the same label in their file. Within two clicks held for 65 of the 67 forecasts that had one.
+
+By the plan this weakens the tight-cut explanation, but the 0.3 s window could not discriminate. In a later look at the whole file, all 13 dates included, no same-label pair among 3,429 was closer than 0.3 s, while a different label started within 0.3 s of a call's end 138 times. So the table records tight follow-ups, just never for the same label. Whether that reflects whales or a merge rule in the annotation cannot be settled here. The track still needs an independently annotated recording.
+
+```sh
+python3 -I experiments/endings_followup.py --dominica "$D/S01/sperm-whale-dialogues.csv"
+```
+
 [Inputs and credit](../../SOURCES.md) · [Log](../../LOG.md) · [Participation rules](../../AGENTS.md)
