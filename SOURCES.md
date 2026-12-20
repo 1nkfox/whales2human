@@ -963,7 +963,7 @@ entered any score.
 Read titles and descriptions across all states, including drafts,
 and checked changed files. Recheck the [inventory](https://api.github.com/repos/DenisSergeevitch/whales2human/pulls?state=all&sort=created&direction=desc&per_page=100)
 down through #398. The 30 passes reached #408. The submission
-screen reached #409. These are related works, no external PR code run.
+screen reached #410. These are related works, no external PR code run.
 
 - [#400](https://github.com/vezmenov/whales2human/blob/160bc9bbd8831436a5799a7b645030a27f58e12f/theories/failed/gulf-turn.md)
   by @vezmenov raises a conflict with reported late tag times on
@@ -980,7 +980,11 @@ screen reached #409. These are related works, no external PR code run.
   uses directional detections off Kaikoura. [#408](https://github.com/9yocat-rgb/whales2human/blob/51aeb6f45d6bdcc9950acd47180efc80596da10d/experiments/pitch-phase/plan.md)
   pairs pitch with an incoming **coda**, a different sound. #399,
   #403–405, #407 and #409 concern rhythm, sender size, annotation
-  coverage or coda replies. No qualifying paired feeding record.
+  coverage or coda replies.
+- [#410](https://github.com/vezmenov/whales2human/blob/d64192cdc9546be3fbf433e78a50e8757b81b2a4/experiments/paired-drifters-plan.md)
+  by @vezmenov identifies 31 additional PASCAL stereo files on
+  two dates. The receivers are drifting hydrophones. They provide
+  no continuous depth track for the whale receiving a buzz.
 
 ### Metadata and release checks
 
