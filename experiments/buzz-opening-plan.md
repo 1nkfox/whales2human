@@ -82,3 +82,16 @@ Run from the root with Python 3.11+ and NumPy. Download as in
 python3 -I experiments/buzz_opening.py "$D/buzz.zip"
 python3 -I experiments/buzz_opening.py "$D/buzz.zip" --test --details
 ```
+
+## After training, before 2017
+
+[Plan commit 9618bef](https://github.com/9yocat-rgb/whales2human/commit/9618befb64c0e2ca334260517d23f3b58c61e838).
+On 291 training targets context scored 38.87195738 Hz², the fixed update
+39.32027993. Keep the weight, eligibility and main decision unchanged.
+The [source methods](https://doi.org/10.3389/fevo.2018.00200) sometimes
+use a following pause to define the end. As an additional sensitivity
+check, keep the same predictions but require at least 30 s from P's end
+to the next marked onset. This tests whether a short delay could explain
+the result. It cannot certify real-time availability. Print the subset
+avoiding 2017 experimental runs from T-119 as well, from the earlier
+of A and P onsets through the end of B's measured bin.
