@@ -235,8 +235,31 @@ def challenge(day, cases, pool, cue, rows, base):
                                              for variant in (cue, placebo, centered))]))
 
 
-def run(rows, days, details):
+def clock_check(rows, models):
+    # T-148 recording origins minus T-101 attachment origins in seconds.
+    shifts = {"sw17_182a": -282, "sw17_186b": 5}
+    moved = {tag: [replace(b, start=b.start+shifts.get(tag, 0)) for b in group]
+             for tag, group in rows.items()}
+    for day in OFF:
+        before = windows(day, rows, models)
+        after = windows(day, moved, models)
+        issued = {r.b.key: r.a.key for r in after}
+        counts = Counter()
+        for r in before:
+            lead = (r.b.start+shifts.get(r.b.tag, 0)) - (r.a.end+shifts.get(r.a.tag, 0))
+            counts["unfinished" if lead < 0 else "too_close" if lead < 30
+                   else "too_old" if lead > 600 else "in_window"] += 1
+            counts["lost" if r.b.key not in issued else "unchanged"
+                   if issued[r.b.key] == r.a.key else "replaced"] += 1
+        counts["new"] = len(set(issued) - {r.b.key for r in before})
+        print(day, "clock check", dict(counts))
+    return moved
+
+
+def run(rows, days, details, recording=False):
     models = fit(rows)
+    if recording:
+        rows = clock_check(rows, models)
     _, rate, sd, _, _ = models
     pool = [b for tag in ON if tag[:-1] in days for b in rows[tag] if b.valid]
     cue = {a.key: .1*np.clip((a.rate-rate(a.acoustic()))/sd, -2, 2) for a in pool}
@@ -277,6 +300,9 @@ if __name__ == "__main__":
     parser.add_argument("archive", type=Path)
     parser.add_argument("--transfer", action="store_true")
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--recording", action="store_true", help="T-148 timing sensitivity")
     args = parser.parse_args()
+    if args.recording and not args.transfer:
+        parser.error("--recording requires --transfer")
     run(read(args.archive, args.transfer), list(OFF) if args.transfer else ["sw05_199"],
-        args.details)
+        args.details, args.recording)

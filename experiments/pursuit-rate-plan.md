@@ -141,3 +141,12 @@ now outside 30–600 s or still unfinished at B onset and the number
 retaining exactly the same donor. Keep all original scores as the
 attachment analysis. Withhold an absolute clock claim. This check is
 retrospective on both reserved dates.
+
+The recording-clock replay gave 75 and 127 cases and gains −.000792
+and +.008363. Recounting with literal decimal durations left out
+182a_64. The reported duration 12.9000000000015 places its donor at
+29.9999999999985 s rather than the 30.0 s of the float calculation.
+Keep that original inclusive boundary in the replay. Also report
+omission of any lead within one microsecond of either window edge.
+No change to the decisions. Verify again rounding the elapsed starts
+and durations to microseconds before comparing to integer limits.
