@@ -104,6 +104,11 @@ def focal_audit(root, forecasts):
     return checks
 
 
+def sharp_opening(a):
+    g, h, j = a.gaps[:3]
+    return 6*j < g+h
+
+
 @dataclass(frozen=True)
 class Return:
     p: Call  # B's latest start at the decision
@@ -114,8 +119,7 @@ class Return:
 
     @property
     def sharp(self):
-        g, h, j = self.a.gaps[:3]
-        return 6*j < g+h
+        return sharp_opening(self.a)
 
     @property
     def wait(self):
@@ -124,6 +128,7 @@ class Return:
 
 def select(records, disputed):
     cases, flow = [], defaultdict(Counter)
+    sharp_flow = Counter()
     for (day, rec), calls in sorted(records.items()):
         n = flow[day]
         calls.sort(key=lambda c: (c.start, c.row))
@@ -137,18 +142,23 @@ def select(records, disputed):
         decisions = [(a.start+sum(a.gaps[:2])+160000, a.row, a) for a in calls
                      if len(a.gaps) >= 3 and min(a.gaps[:2]) >= 220000
                      and 15000 <= a.gaps[2] < 160000]
-        n["W04"] += len(decisions)
         for now, _, a in sorted(decisions):
+            def count_stage(stage):
+                n[stage] += 1
+                if sharp_opening(a):
+                    sharp_flow[stage] += 1
+
+            count_stage("W04")
             recent = [c for c in calls if now-LIMIT <= c.start <= now]
             p = next((c for c in reversed(recent) if (c.role == "1") != (a.role == "1")), None)
             if p is None:
-                n["no_recent_B"] += 1
+                count_stage("no_recent_B")
                 continue
             if a in disputed or p in disputed or clash(a, list(a.clicks())[:4]) or clash(p, [p.start]):
-                n["source"] += 1
+                count_stage("source")
                 continue
             if p in used:
-                n["pending"] += 1
+                count_stage("pending")
                 continue
             used.add(p)
             prior = [c for c in calls if c.role == p.role and c.start <= now]
@@ -161,15 +171,16 @@ def select(records, disputed):
                  10*a.gaps[0], 10*a.gaps[1])
             b = next((c for c in calls if c.role == p.role and c.start > now), None)
             if b is None or b.start-now > LIMIT:
-                n["missing" if b is None else "late"] += 1
+                count_stage("missing" if b is None else "late")
             elif b in disputed or clash(b, [b.start]):
-                n["target_conflict"] += 1
+                count_stage("target_conflict")
             else:
-                n["eligible"] += 1
+                count_stage("eligible")
                 cases.append(Return(p, a, b, now, x))
     for day, counts in sorted(flow.items()):
         print(day, dict(counts))
     print("Total", dict(sum(flow.values(), Counter())))
+    print("Sharp only", dict(sharp_flow))
     return cases
 
 
@@ -216,6 +227,37 @@ def summary(label, rows):
           f"saved {gain:+.3f}, W/T/L {wins}/{ties}/{len(rows)-wins-ties}")
 
 
+def pairing_bound(groups, sharp):
+    """Subtract the exact mean over shifts at the same delay, keeping date weights."""
+    counts = Counter(f.case.a.date for f in sharp)
+    weights = {}
+    expected = 0
+    for group in groups:
+        rate = mean(f.case.sharp for f in group)
+        if 0 < rate < 1:
+            print("Mixed", group[0].case.a.rec, group[0].case.a.role, group[0].case.p.role,
+                  "sharp/total", sum(f.case.sharp for f in group), len(group))
+        for f in group:
+            expected += rate * (len(f.case.a.gaps) >= 6)
+            if 0 < rate < 1:
+                weights[f] = (f.case.sharp-rate) / (counts[f.case.a.date]*len(counts))
+
+    def extra(k):
+        return sum(w*f.gain(k) for f, w in weights.items())/1000
+
+    best, delay = max((extra(k), -k) for k in bends(weights))
+    print(f"Shift expectation seven {expected:.4f}, extra at 100 ms {extra(100000):+.4f}, "
+          f"max extra {best:.4f} ms at {-delay/1000:.3f} ms")
+
+
+def bends(rows):
+    # Capped absolute error is linear between hits, cap points and endpoints.
+    knots = {0, 300000}
+    for f in rows:
+        knots.update(t-f.base for t in (f.case.wait, LIMIT) if 0 < t-f.base < 300000)
+    return knots
+
+
 def challenge(rows, sharp):
     if not sharp:
         return
@@ -226,10 +268,7 @@ def challenge(rows, sharp):
     flips = [sum(x*y for x, y in zip(signs, values))
              for signs in product((-1, 1), repeat=len(days))]
     print("Date sign flips >= observed", sum(x >= sum(values)-1e-9 for x in flips), "/", len(flips))
-    # A capped absolute error is linear between hits, cap points and endpoints.
-    knots = {0, 300000}
-    for f in sharp:
-        knots.update(t-f.base for t in (f.case.wait, LIMIT) if 0 < t-f.base < 300000)
+    knots = bends(sharp)
     best, delay = max((mean(by_date(sharp, lambda f: f.gain(k))), -k) for k in knots)
     print(f"Hindsight max {best:.3f} ms at {-delay/1000:.3f} ms ({len(knots)} knots)")
 
@@ -239,17 +278,22 @@ def challenge(rows, sharp):
         groups[q.a.rec, q.a.role, q.p.role].append(f)
     movable = [g for g in groups.values() if len({f.case.sharp for f in g}) > 1]
     rng = Random(270)
-    null = []
+    null, seven = [], []
     for _ in range(999):
         shifted = []
         for g in groups.values():
             k = rng.randrange(len(g))
             shifted.extend(f for i, f in enumerate(g) if g[i-k].case.sharp)
         null.append(mean(by_date(shifted, Forecast.gain)))
+        seven.append(sum(len(f.case.a.gaps) >= 6 for f in shifted))
     tail = 1 + sum(x >= mean(values)-1e-9 for x in null)
     print("Mixed groups", len(movable), "movable sharp",
           sum(f.case.sharp for g in movable for f in g),
           f"shift mean {mean(null):+.3f} ms, tail {tail}/1000")
+    observed = sum(len(f.case.a.gaps) >= 6 for f in sharp)
+    print("Caller seven under shifts", round(mean(seven), 3),
+          "add-one tail", 1+sum(x >= observed for x in seven), "/1000")
+    pairing_bound(groups.values(), sharp)
 
 
 def report(rows, checks, details):
@@ -290,6 +334,13 @@ if __name__ == "__main__":
     dev = select(*development(args.root))
     early = predict(dev, dev)
     report(early, focal_audit(args.root, early), args.details)
+    largest = Counter(f.case.a.date for f in early if f.case.sharp).most_common(1)[0][0]
+    smaller = [q for q in dev if q.a.date != largest]
+    print("Refit without", largest)
+    refit = predict(smaller, smaller)
+    kept = [f for f in refit if f.case.sharp]
+    summary("Refit", kept)
+    challenge(refit, kept)
     if not args.dev_only:
         may = predict(select(*transfer(args.root)), dev)
         report(may, screen(may, args.root), args.details)
