@@ -13,6 +13,7 @@ from bisect import bisect_right
 from collections import Counter, defaultdict
 from datetime import datetime
 from decimal import Decimal
+from itertools import product
 from pathlib import Path
 from typing import NamedTuple
 
@@ -79,16 +80,23 @@ def inputs(path, sheet):
                         starts[tag, x] = ms(r["duration"])
                     elif ms(r["duration"]) == 500:
                         bins[tag].append((x, number(r["clickrate"])))
-    good = set()
+    good, three = set(), set()
     for tag, seq in groups.items():
         seq.sort(key=lambda r: r.start)
         for a in seq:
             if a.kind == "BUZZ" and (tag, a.elapsed) in starts:
                 last = a.elapsed + min(2000, starts[tag, a.elapsed], a.stop - a.start)
-                rates = [v for x, v in bins[tag] if a.elapsed <= x <= last - 500]
-                if any(v > 10 for v in rates):
+                rates = {x - a.elapsed: v for x, v in bins[tag] if a.elapsed <= x <= last - 500}
+                # The initial bin is partial, followed by three full bins
+                # inside two seconds when the series is available.
+                finite = sorted(k for k, v in rates.items() if math.isfinite(v))
+                if len(finite) == 3 and np.all(np.diff(finite) == 500):
+                    three.add(a.row)
+                elif last == a.elapsed + 2000:
+                    assert not finite
+                if any(v > 10 for v in rates.values()):
                     good.add(a.row)
-    return groups, starts, good
+    return groups, starts, good, three
 
 
 def chord(a, b):
@@ -124,7 +132,7 @@ def matches(data, day, low, high, offset):
                 yield tag, a, b, lag
 
 
-def timing(data, day, lo, hi, starts, fast, reference, paths):
+def timing(data, day, lo, hi, starts, fast, three, reference, paths):
     changes, robust = [], []
     for dx in range(-2000, 2001, 100):
         subset = list(matches(data, day, lo, hi, dx))
@@ -147,8 +155,8 @@ def timing(data, day, lo, hi, starts, fast, reference, paths):
                     robust.append(extra)
                     source = day + ("a" if tag[-1] == "b" else "b")
                     print("recount", tag, b.row, a.row, "lag/distance/extra_m",
-                          lag, round(dist), round(extra), "start/fast",
-                          (source, a.elapsed) in starts, a.row in fast)
+                          lag, round(dist), round(extra), "start/three/fast",
+                          (source, a.elapsed) in starts, a.row in three, a.row in fast)
         changes.append((len(hits), sum(not (v > 0) for v in hits)))
     print("offsets", day, "hit/compatible", sorted(Counter(changes).items()))
     print("fixed_extra_A_motion", day, "possible at 1/5/10 km error each",
@@ -263,8 +271,35 @@ def calibration(day, label, rows, p):
               "cap/ties", sum(plus == 1), sum(gains == 0))
 
 
+def support(data, day, train, test, both):
+    events = {e.row: e for seq in data.values() for e in seq}
+    depth = np.array([[events[c.key[i]].depth for i in (2, 3)] for c in train])
+    low, high = depth.min(0), depth.max(0)
+    print("training_depth", day, "B then A min/max", low.round(1), high.round(1))
+    include, late, unknown = [], [], 0
+    for i, c in enumerate(test):
+        _, t, b, a, cue, end = c.key
+        if not cue:
+            continue
+        if all(low[k] <= events[row].depth <= high[k] for k, row in enumerate((b, a))):
+            include.append(i)
+        seconds = chord(events[cue], events[b]) / 1500
+        if not math.isfinite(seconds):
+            unknown += 1
+        elif seconds > (t - events[cue].start) / 1000:
+            late.append((end, seconds > (events[b].stop - events[cue].start) / 1000))
+    print("nominal", day, "unknown/late/late_hits/late_at_end", unknown, len(late),
+          sum(hit for hit, _ in late), sum(hit and early for hit, early in late))
+    if include:
+        calibration(day, "in_range", [test[i] for i in include], both[include])
+    for label, cue in product("ab", (False, True)):
+        ix = [i for i, c in enumerate(test) if c.key[0][-1] == label and bool(c.key[4]) == cue]
+        print("calibration", day+label, "buzz" if cue else "continued", "end/N, mean_p",
+              sum(test[i].key[-1] for i in ix), len(ix), round(both[ix].mean(), 7))
+
+
 def main(path, sheet, detail):
-    data, starts, fast = inputs(path, sheet)
+    data, starts, fast, three = inputs(path, sheet)
     matches_seen, paths, forecasts = set(), {}, {}
     for line in detail.read_text(encoding="ascii").splitlines():
         bits = line.split()
@@ -284,7 +319,7 @@ def main(path, sheet, detail):
           ("32:32:00", "33:12:01"), ("34:33:00", "35:13:19"), ("36:37:00", "37:17:01")])
     ]:
         lo, hi = 1000*sec(low), 1000*sec(high)
-        timing(data, day, lo, hi, starts, fast, matches_seen, paths)
+        timing(data, day, lo, hi, starts, fast, three, matches_seen, paths)
         records[day] = list(cases(data, day, lo, hi, delay, sessions))
         varied[day] = [c for c in cases(data, day, lo, hi, None, sessions) if c.key[4]]
     assert not paths and not matches_seen
@@ -307,10 +342,14 @@ def main(path, sheet, detail):
         print("all_grid", day, "base_rate/context", ((rate-y)**2).mean(), ((both-y)**2).mean())
         how_many = [c for c in warned if c.key[4] in fast]
         by_id = {a.row: (tag, a.elapsed) for tag, seq in data.items() for a in seq}
-        print("linked", day, sum(by_id[c.key[4]] in starts for c in warned))
+        print("linked", day, "starts/three/none",
+              sum(by_id[c.key[4]] in starts for c in warned),
+              sum(c.key[4] in three for c in warned),
+              sum(c.key[4] not in three for c in warned))
         if how_many:
             calibration(day, "rapid", how_many, fit(how_many))
         calibration(day, "local_delay", varied[day], fit(varied[day]))
+        support(data, day, train, test, both)
     assert not forecasts
 
 

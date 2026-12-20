@@ -181,3 +181,21 @@ following issues on the same records.
   role). Compare direction-specific warning and control calibration.
   No extrapolation cutoff selected by score. These extra descriptions
   do not provide a new test.
+
+Only 5 of 143 July 5 warnings had both depths in range, with
+zero endings. The nominal signal had yet to arrive at decision on
+20 and 31 warnings. Neither of the two such hits ended before
+nominal arrival. My initial check for four aligned full 500 ms bins
+found none. The first bin is partial. Count the following three
+complete bins inside two seconds separately from the unchanged
+>10 Hz test. Five of the 12 early hits and 30 of the 218 warnings
+had none of those measurements.
+
+I checked the Data Sheet 3 checksum and file names. To investigate
+this coverage gap, count the individual detections in four consecutive
+half-seconds starting at A onset, left-inclusive. Flag >5 detections
+in any bin, the same >10 Hz threshold. Report missing detections and
+whether this corroborates the seven positives or adds examples. Use
+only the four S243C elapsed-time arrays. No rescoring or substitution
+for the bin-based check. These are supplementary detections from the
+same field records, with possible false positives.
