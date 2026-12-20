@@ -85,3 +85,24 @@ prediction on independent dates relative to #100.
   `python3 -I experiments/buzz_layer.py "$D/Supplementary_data.Rdata" --details`
   (rdata, NumPy). Use new synchronized audio and prey observations
   for any next prediction.
+
+## Decisions after the first run
+
+- [Frozen scorer](https://github.com/Waland2/whales2human/commit/6f03b0ee775c781c3b84eb5494adfe641a1dea48).
+  Simulated clocks, a control break, future-value changes and a 5 m
+  injection passed (recovered 4.992 m on the artificial outcomes).
+  The first archive run stopped in the earlier-bin diagnostic. After
+  the shorter tag ended, subtracting one from the last available
+  index could reuse an old minute. [Shift the time before looking up
+  the index](https://github.com/Waland2/whales2human/commit/1d55e1363fa3d62d282cdb3762b22a50436f7309).
+  Tested unequal lengths before inspecting scores. All 39 lines from
+  the interrupted run matched the replay, including the primary,
+  rotations, deletions and subsets. No primary change. All dates used.
+- F lost to C (1328.552 vs 1323.686 m²), even though there were more
+  individual wins than losses. H beat both. To understand this
+  **after scoring**, separate marked from zero minutes, compare raw
+  movement toward the layer before and after the forecast, and
+  decompose the original saving. Check the bound allowing different
+  weights by experiment and compare the identical correction on H.
+  Check influence of individual minutes. These descriptions cannot
+  change the decision. No further weight or lag selection.
