@@ -970,6 +970,7 @@ library only. Tested with Python 3.12.3. The shuffle control and bootstraps take
 python3 -I experiments/turn_length.py "$D" --sensitivity
 python3 -I experiments/turn_length.py "$D" --details
 python3 -I experiments/turn_length_check.py "$D"
+python3 -I experiments/turn_length_labels.py "$D"   # post hoc label audit, also needs S19A
 ```
 
 Expect 1,641 development candidates = 686 retained + 955 excluded
@@ -985,6 +986,14 @@ date, segment, B's first S01 row (one-based with header), A and B roles,
 B's previous run, A's run, B's run, local mean, codas ended in the last
 60 s, A's next run (placebo, `None` if absent), both predictions and the
 squared-error saving. No manual decisions.
+
+The post hoc [label audit](turn_length_labels.py) (added in review of PR #161,
+not in the plan, changes no score) also reads the SHA-256-checked
+[S19A](../SOURCES.md#s19a-retagged-deployment) retagged CSV under
+`D/S19A/`. Expect 43 of 2,491 development codas credited to two different
+wearers on simultaneous tags (35 on 2014-04-29, 8 on 2015-03-31), including
+rows 2092 and 2093 (own IDN 5560, sw090b001_3840 IDN 5151), and 3 of 686
+retained targets touching them (all 2015-03-31).
 
 ## Contributions
 
