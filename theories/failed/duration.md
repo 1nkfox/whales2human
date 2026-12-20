@@ -164,3 +164,31 @@ establish why the two 2017 estimates differed from 2005. Three tags
 also change the choice of donor. Before testing another duration rule,
 seek independent locations and direct-path arrivals to distinguish
 acoustic exposure from coincident hunting.
+
+## Movement check planned after duration scoring
+
+The same S101B bouts also have vertical velocity. Test one exploratory
+alternative on the three previously examined dates. A longer buzz than
+the average of B's previous two might precede less net vertical travel
+per second during B's next pursuit if both animals linger in a prey
+layer. The strongest rival is ongoing slowing by B. No arrival times
+or new encounters. Related velocity work in
+[#121](https://github.com/DenisSergeevitch/whales2human/pull/121)
+examined signed velocity with a different cue and timing.
+
+Use both depth groups in the existing primary selections (no backfill).
+At B start predict absolute value of mean vertical velocity through its
+marked end, m/s. Start at the average of the last two such magnitudes.
+Subtract 0.1 m/s for a longer A duration, add 0.1 for shorter, ties
+unchanged, floor at zero. Compare MAE with history and mean loss over
+all nonzero A duration rotations within date, ordered pair and depth
+group. Exclude missing velocity triples and cells below two after
+filtering. Report each date, omit each recipient and restrict to cases
+where B's last change was not already in the forecast direction
+(including flat, excluding cue ties). Keep rotations fixed for subsets.
+
+Require at least 0.01 m/s saved against both on every date, positive
+history gain in each trend check and after dropping each recipient.
+A loss on any date with at least ten targets fails the rule. Smaller
+gains or insufficient support are inconclusive. No tuning or training.
+Recount independently. Run python3 -I experiments/duration_motion.py ZIP.
