@@ -75,3 +75,52 @@ prior movement and shared dive state remain unresolved. The buffer tests
 timing sensitivity only. On new dates, localize both whales independently,
 verify direct arrivals and coverage, and compare against prior movement
 and the half-of-A control.
+
+## Can two tags corroborate the pair?
+
+**No triple met the two-wearer check.** This is a coverage gap. In a
+[separate plan](../../experiments/gap-change.md#follow-up-before-scoring-the-other-five-development-dates)
+(9e6d86d), we kept the same forecast and used only the other five S01
+development dates. These recordings have been studied before. Compare
+[#65](https://github.com/DenisSergeevitch/whales2human/pull/65) on changes
+between calls and [#66](https://github.com/DenisSergeevitch/whales2human/pull/66)
+on reassigned credits. Here we use the original annotations only.
+
+Choose the tag with most rows per date. Use other tags only for checking
+the same click count and all gaps within 2 ms (strict inequality). A
+match uses the complete sequence, so this is a retrospective audit.
+The five selected tags contain 771 calls and 421 other-role starts.
+The replay lists exclusions before the 30 eligible triples and prints
+the row and role of each cross-tag candidate.
+
+- Four triples matched only in part. In rows 3419–3421, for example,
+  only B matched a call on the other tag (3515).
+- Row 2262 matched both 2481 and 2615. Both flanking calls had wearer
+  credit on both tags. We cannot assign that exchange uniquely.
+- Rows 2229–2231 matched 2517–2519 one to one, but the second tag
+  labels them 3, 2, 3. B lacks wearer credit there. A third animal
+  could be involved. The labels do not identify a pair of tagged whales.
+
+### Sensitivity excluding all cross-tag matches
+
+The remaining 24 triples may favor less audible calls. Without a match,
+the source assignments remain provisional. Errors are in ms.
+
+| Date and tag | Before screen | Scored | Movable | Repeat | Halfway | Rotation | Half of A |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2014-04-16 sw106a | 5 | 5 | 5 | 6.580 | 7.889 | 7.684 | 6.527 |
+| 2014-04-24 sw114b | 4 | 4 | 4 | 18.727 | 20.862 | 17.467 | 25.533 |
+| 2014-04-29 sw119a | 3 | 1 | 0 | 2.917 | 21.121 | 21.121 | 3.975 |
+| 2015-03-19 sw078a | 9 | 8 | 7 | 17.693 | 15.414 | 9.977 | 15.350 |
+| 2015-03-31 sw090a | 9 | 6 | 5 | 22.807 | 26.433 | 28.682 | 20.318 |
+| Equal dates | 30 | 24 | 21 | 13.745 | 18.344 | 16.986 | 14.341 |
+
+Halfway added 4.599 ms. Leaving out one date at a time gave 1.198 to
+6.318 ms more error, including a loss without the single April 29 case.
+With the 200 ms buffer the counts fell to 5, 4, 0, 7 and 4. Across the
+four remaining dates halfway improved slightly (13.949 vs 14.160 ms),
+below the planned 1 ms gain. Rotation did better (12.339 ms), half of A
+gave 14.649 ms and leaving one date out changed the sign of the gain.
+Thus the improvement cannot distinguish the actual cue from local rhythm.
+A separate decimal scan reproduced the row selections and all four mean
+errors with and without the buffer. Neither check establishes a response.
