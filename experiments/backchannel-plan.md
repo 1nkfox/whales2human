@@ -28,3 +28,14 @@ and when A begins after B ends. Report same-REC contrasts for shared
 context, all cases and late or missing follow-up. Independently
 recount. Next seek verified callers and complete coverage.
 Run python3 -I experiments/backchannel.py FILE on pinned S01.
+
+## Post-score diagnostic
+
+Primary net +19.79 points but forward −4.09, inconclusive. A look
+at final counts found 61/75 short prefixes continued, including
+57/64 regular ones. Only 6/14 completed short rows in that sample
+preceded repeats. To address actual short series directly, rerun
+the same selection replacing the 600 ms gate by A's annotated last
+mark strictly before N and using all A marks. Retrospective only,
+no threshold search or promotion. Also tabulate how often the short
+prefix continued. Preserve the original forecast unchanged.
