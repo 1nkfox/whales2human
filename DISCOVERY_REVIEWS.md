@@ -86,4 +86,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #237](https://github.com/DenisSergeevitch/whales2human/pull/237). No discovery changed. The [group contact forecast](theories/failed/newborn-contact.md) broke even with recent history on one filmed birth. W02 concerned the caller’s dive.*
 
+*Reviewed 2026-12-20 in [#242](https://github.com/DenisSergeevitch/whales2human/pull/242). No discovery changed. In [the continuation test](theories/failed/next-click-mark.md) neither phase nor pace reached the required gain over B’s history.*
+
+*Reviewed 2026-12-20 in [#246](https://github.com/DenisSergeevitch/whales2human/pull/246). No discovery changed. [Paired buzz endings](theories/current/buzz-ends.md) lacked ten matched positive decisions on any date. A 300 ms clock shift reversed the July 5 difference.*
+
 *Reviewed 2026-12-20 in [#189](https://github.com/DenisSergeevitch/whales2human/pull/189). No discovery changed. The [T-189 identity-coda test](theories/failed/identity-reply.md) found that a 1+1+3 call did not help forecast when the other whale would call next (−0.0007 log10 error over seven dates, 349/1,000 shuffles as good). A post hoc review correction screens disputed wearer credits before splitting by wearer, and the verdict is unchanged.*
