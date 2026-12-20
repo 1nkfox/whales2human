@@ -211,3 +211,16 @@ file seconds and as time after attachment against the plotted bouts.
 Do not refit Jonah's forecast. Check unique links, nearby offsets and
 whether both openings have other-tag wearer support. Use this only
 to audit source assignment and clocks on the same cases.
+
+### Can two ages be compared on the same sound?
+
+After the review of all nine calf–adult matches, check availability
+only. Among **all** four-gap matches in the established offset bin on
+each pair of tags, count those credited away from both wearers in S01.
+A comparison of two recipients of the same change would require two
+such marks, corresponding to the previous and current opening. Report
+whether any young decision has both. This is a necessary condition for
+this particular comparison, before coverage or attribution checks.
+Use no more movement outcomes. Also check each tag's S01 and S19A
+file times against one another where a call is uniquely identifiable
+by REC and four gaps. The releases can share an error.
