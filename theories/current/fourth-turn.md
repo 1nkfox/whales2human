@@ -34,6 +34,13 @@ other dates only, with the same ridge penalty and training-only scaling.
 See the [original plan](../../experiments/bend-plan.md) and
 [implementation and control decisions](../../experiments/bend-audit.md).
 
+The [S19A annotations](../../SOURCES.md#s19a-retagged-deployment)
+cover the same seven development dates as [S01](../../SOURCES.md#s01-dominica-dialogues).
+We held sw103a out of training. [T-37](entry-motion.md) and
+[#19](https://github.com/DenisSergeevitch/whales2human/pull/19) also
+used that 2016 deployment for other forecasts. It provides one transfer
+date here. The three analyses share observations.
+
 ## Errors by recording date
 
 Mean absolute error in degrees, lower is better. Each development date
@@ -83,7 +90,7 @@ encounters.
   shifts. This exploratory check can cross bouts and break the relation
   to duration. It is a diagnostic, not a randomization probability.
 
-Two misses illustrate the limits. In [Assayag et al.](../../SOURCES.md#s39-retagged-codas)
+Two misses illustrate the limits. In [Assayag et al.](../../SOURCES.md#s19a-retagged-deployment)
 row 69, the ratio reached 7.11 and the wearer had turned 7.36° in
 the previous five seconds. It turned 7.70° more. Adding the ratio
 moved the forecast from 4.24° down to 0.81°. On row 3192 the previous
@@ -93,7 +100,7 @@ prints every error with the CSV header counted as row one.
 
 ## What counted
 
-Use one recorder per day. [Assayag et al.](../../SOURCES.md#s39-retagged-codas)
+Use one recorder per day. [Assayag et al.](../../SOURCES.md#s19a-retagged-deployment)
 supply local non-focal labels, checked against role and IDN fields.
 These fields may derive from the same judgment. B is the tag wearer,
 A could be any other animal, and successive A marks may come from

@@ -38,7 +38,7 @@ For the optional May replay, use `xlrd==2.0.2` in a virtual environment. The fir
 - `sw140b` numbers 7, 8, 11, 12, 13, 14, 25, 27, 28, 30, 31, 33, 36, 38
 - `sw143a` numbers 1 through 9
 
-We omit `sw140b` numbers 19, 21 and 26 as overlapping views. The [input checksums](inputs.sha256) are relative to `$D` and cover all 27 spreadsheets, the five source CSVs and the 12 W02 tag files. These identify the launch inputs. T-39 adds the retagged table and one more S06 tag to the same manifest. The scripts do not fetch or execute source code.
+We omit `sw140b` numbers 19, 21 and 26 as overlapping views. The [input checksums](inputs.sha256) are relative to `$D` and cover all 27 spreadsheets, the five source CSVs and the 12 W02 tag files. They identify the launch inputs. T-39 adds checksums for the [S19A](../SOURCES.md#s19a-retagged-deployment) table and the sw103a sensor file. The scripts do not fetch or execute source code.
 
 To compare checksums for the files you have, run this from the checkout on macOS or Linux. Change the source prefix to the collection you are checking.
 
@@ -73,6 +73,31 @@ python3 -m venv .venv
 
 We ran the pressure replay with NumPy 2.4.6 and SciPy 1.15.3. It reconstructs the three decisions on all 45 original rows. It replaces the first pressure sample, stops before possible tag release, and requires complete coverage. This run keeps the sample fixed. It cannot test the original caller assignments or independently reselect the excursions. The medians in the report come from the original continuous-time analysis.
 
+## Listener depth
+
+[F05](../theories/failed/fast-listener.md) uses the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV from [Start with one file](#start-with-one-file) and the [S06](../SOURCES.md#s06-depth-and-posture) v2 tag files from [Dive forecasts](#dive-forecasts). Download the listed files manually to the same external `D` directory. The listener script checks SHA-256 against [inputs.sha256](inputs.sha256). It reads eleven of the twelve sensor files. The third-ranked 078b contributes only to the annotation inventory. No manual row selection or audio interpretation is needed to reproduce these calculations.
+
+From the root with those inputs, run the following in a fresh virtual environment. Tested with Python 3.14.8 on macOS.
+
+```sh
+python3 -m venv "$D/listener-env"
+"$D/listener-env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1
+"$D/listener-env/bin/python" -I experiments/listener.py "$D" --details
+```
+
+[listener.py](listener.py) prints exclusions and, with `--details`, the disposition of each non-focal opening, the two predictions and both error flags at 0.5. Row numbers include the header. `first` and `fifth` indicate the first failed motion check. Positive `delta_m` means deeper. The [plan](listener-plan.md) defines the ridge fits and date split. [Further controls](listener-checks.md) reuse these dates. Expect the following before the date deletion checks for each run.
+
+| Run | Deeper / scored | Brier gain from adding fast |
+| --- | ---: | ---: |
+| Primary | 2/37 | −.00001585 |
+| Allow underway | 14/77 | +.01454037 |
+| Alternate view | 2/35 | +.00111044 |
+| Alternate allowing underway | 14/73 | +.00050714 |
+| Isolated | 1/32 | +.00123607 |
+| Isolated allowing underway | 5/58 | +.01338635 |
+
+For a direct spot check, take dialogue rows 420, 904 and 466 on `sw15_061bprh10.mat`. Set `i = floor(10 * (TsTo + ICI1 + ICI2 + ICI3 + ICI4))`. With zero-based indices, subtract the median of pressure samples `i-4` through `i` from the median of `i+196` through `i+200`. Expect **+3.4735, +5.2650 and −4.1724 m**, respectively. A separate local recount using sliding medians, direct timestamp searches and augmented least squares matched all six sets of rows, depth changes and forecasts at printed precision. This is a calculation check on the same data. The command above runs the published analysis only.
+
 ## Paired starts
 
 ```sh
@@ -96,6 +121,11 @@ The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 1
 ## Fourth click and turns
 
 [T-39 report](../theories/current/fourth-turn.md) · [Plan](bend-plan.md) · [Checks and timing of decisions](bend-audit.md) · [Replay](bend.py)
+
+The file saved as `retag.csv` is the same [S19A](../SOURCES.md#s19a-retagged-deployment)
+CSV used in [Entry and movement](#entry-and-movement). Both analyses
+use sw103a. For the earlier dates T-39 uses sw119a and sw090a where
+T-37 used sw119b and sw090b.
 
 Keep all inputs outside the checkout. The commands below use the same
 input directory as [Start with one file](#start-with-one-file). Tested with
@@ -126,12 +156,114 @@ Expect 633 development windows, equal-date mean absolute errors
 4.410311°, 4.321174° and 4.403827° (baseline, added ratio, shifted ratio).
 The 49 transfer windows give 3.837690°, 3.806647° and 3.810388°.
 Omit `--events` for summaries or `--transfer` for development only.
-Each detail row gives the [S39](../SOURCES.md#s39-retagged-codas) CSV
+Each detail row gives the [S19A](../SOURCES.md#s19a-retagged-deployment) CSV
 line including header, log ratio, prior angle, quiet and isolation flags,
 [S01](../SOURCES.md#s01-dominica-dialogues) agreement (dash when unavailable),
 measured angle, three forecasts and two absolute errors. The last two
 sections with squared log duration are a separate sensitivity check.
 The 2016 date is now spent for this question.
+
+## Ongoing trains
+
+[T-11](../theories/failed/overlap.md) needs the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV from [Start with one file](#start-with-one-file), all 27 [S04](../SOURCES.md#s04-may-recordings) sheets and the [S05](../SOURCES.md#s05-birth-encounter) Haifa CSV from [Other recordings](#other-recordings) under the same external `D`. The script checks the launch hashes. With Python 3.11+ run from the root
+
+```sh
+python3 -m venv "$D/overlap-env"
+"$D/overlap-env/bin/python" -m pip install xlrd==2.0.2
+"$D/overlap-env/bin/python" -I experiments/overlap.py "$D" --details
+```
+
+[Plan and checks](overlap-plan.md). Expect 38 tagged pairs, 24 complete (12 vs 12 breaks) and 382 birth pairs, 181 complete (120 vs 125). Each `pair` line gives date, recording, recipient row, click number, entrant row, reference row, entrant lead in ms, exposed and reference outcomes, then the earlier check if possible. Rows include the header. One means a break. `end` and `conflict` are unknown. A separate local recount using full timestamp arrays and a direct match search agreed on all 420 pairs and their outcomes. No manual matching required.
+
+## Two-buoy pace test
+
+[Plan](array-pace-plan.md) · [analysis](array_pace.py) · [result](../theories/current/array-pace.md).
+Use [S09](../SOURCES.md#s09-whalesonic). Place the six original HDF5
+files named in the [sample manifest](array-pace.sha256) in an external
+directory `D`, or use the [optional range reader](array_download.py)
+below with curl. It requests selected chunks from ETH, stores about
+3.1 GB of decoded arrays outside the checkout and skips existing files.
+The analysis validates every slice. Tested on Python 3.14.8.
+
+```sh
+python3 -m venv "$D/array-env"
+P="$D/array-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 h5py==3.16.0
+# Omit both download commands if using complete local HDF5 files.
+"$P" -I experiments/array_download.py "$D"
+"$P" -I experiments/array_download.py "$D" --transfer
+"$P" -I experiments/array_pace.py "$D" --details
+"$P" -I experiments/array_pace.py "$D" --transfer --details
+"$P" -I experiments/array_pace.py "$D" --reset --details
+"$P" -I experiments/array_pace.py "$D" --transfer --reset --details
+```
+
+Manifest keys are the recording stem, recorder, start second and length
+in seconds. Hash the C-order little-endian float32 sample bytes, channel
+order Tetra-A, B, C, Top under `recorders/Rec-*/channels`, 100 kHz,
+before filtering and without an array header. Each `trial` line reports
+date, minute start in seconds, two local path IDs, latest A, B anchor,
+B return, two witness offsets, observed and baseline gaps, A and B
+fractional changes, full witness flag and witness return. Times and
+gaps after path IDs are sample indices or differences within the minute.
+Offsets are witness minus primary, measured at latest A and estimated
+from B history. Expect 32 development and 25 transfer cases, transfer
+MAE 45.340 → 45.955 ms, rotation tail .691. The optional reset changes
+coverage, leaving the same scored cases.
+
+## Entry and movement
+
+[Plan](entry-motion-plan.md) · [analysis](entry_motion.py) · [results](../theories/current/entry-motion.md).
+Keep `D` outside the checkout. Use the [S01 dialogues](#start-with-one-file).
+From [S06 v2](../SOURCES.md#s06-depth-and-posture) put eight MAT files
+in `$D/S06`. Their names are `sw14_106aprh10.mat` and the corresponding
+files for 14_114b, 14_119b, 15_061b, 15_078a, 15_085a, 15_090b and
+16_103a. Add the [S19A](../SOURCES.md#s19a-retagged-deployment) CSV.
+Every input is SHA-256 checked. Tested on Python 3.14.8.
+
+```sh
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -m venv "$D/motion-env"
+"$D/motion-env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1
+"$D/motion-env/bin/python" -I experiments/entry_motion.py "$D" --details
+```
+
+Expect 399 development and 15 transfer cases, savings −.004194
+and +.007085, refitted rotation tails .881 and .033. The conditional
+transfer tail is 2/10. Each `trial` line gives tag, REC, wearer and
+other CSV rows (one-based with header), seconds since other start,
+observed log movement, baseline, update and squared-error saving.
+Offsets in samples label the earlier-motion and clock controls.
+
+## Vertical array
+
+[Plan](vertical-plan.md) · [detector](vertical.py) · [independent check](vertical_check.py) · [result](../theories/failed/vertical-order.md).
+Download the `mergedwav` files from [S06 v2](../SOURCES.md#s06-depth-and-posture)
+into an external directory `D` with the [original names](vertical.sha256).
+The scripts check SHA-256 before opening audio. File 005 alone suffices
+for the short check. All 30 take about 5.15 GB. Tested on Python 3.14.8.
+
+```sh
+python3 -m venv "$D/vertical-env"
+P="$D/vertical-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+"$P" -I experiments/vertical_check.py "$D" --file 5
+"$P" -I experiments/vertical.py "$D" --file 5 --details
+# Full deployment
+"$P" -I experiments/vertical.py "$D" --details
+"$P" -I experiments/vertical_check.py "$D"
+"$P" -I experiments/vertical.py "$D" --details --without-geometry
+```
+
+Expect file 005 span 59.6701 ms at full rate, 59.6667 ms in the
+detector. Full run 28 files with channel 2 zero, 2,699 matches, 1,432
+geometry vetoes, one series, no pair. Ignoring geometry gives eight
+series, still no eligible pair. Peak indices and lag vectors in
+`train`, `wide` and `strong` rows are zero-based 72 kHz samples within
+file, channels 1, 3, 4, 5 relative to 3. The next entries are signs
+for 1, 4 and 5, minimum absolute correlation, largest absolute rival
+and span in milliseconds. Use `--file` only for individual checks.
+Rotations are informative only with at least two eligible series.
 
 ## Contributions
 
