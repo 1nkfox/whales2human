@@ -60,3 +60,33 @@ times matched on both A and B. No claim of reception or intent.
   change in depth as the baseline and a five-minute shift of A.
   Recount from image and pressure independently. Report all misses
   and leave one group out. No retuning or inference of silence.
+
+## Figure calibration before scoring
+
+The embedded 2105 × 1766 image in Figure 2 contains 5, 6 and 2
+contiguous red patches outside the legends in b, c and d. Thus at
+least two of the three bouts on 199c in Table II might be merged.
+Use patches, retain the first column as specified and keep groups
+from the same caller together. Native 0-based pixel rules follow.
+
+- Read RGB via PyMuPDF. Red exceeds each other channel by >60.
+  Use the full inner width, from 5 px above the zero-depth tick
+  through 400 m (paper reports no slow clicks below 370 m).
+  No legend at this depth. Use x ticks 1161 to 2089 for b and d
+  and 86 to 1014 for c, mapping 0 to 20, 14 and 14 hours. The
+  0 and 2000 m ticks are 57 and 513, 663 and 1090, 634 and 1090.
+  Within a group the leading column could predate the real click.
+  At 77.6 or 54.3 s/pixel, 120 s can be shorter than the radius
+  of the red symbol. Keep that original result as an optimistic
+  timing diagnostic only. Also **delay by seven full pixels**
+  (one typical symbol diameter) before applying the 120 s guard.
+  Require a lead to survive that delay. It cannot cover arbitrary
+  publication or tag clock errors.
+- Check every S23 depth with all three clock alternatives
+  inside its panel. Seek the nearest vertical trace in the rounded
+  column, allowing one column either side. Use any RGB channel
+  below 185 as ink, masking the plot frame including vertical
+  tick marks at top and bottom and the legend (final 20% of
+  width below 1550 m). Report mean as well as median nearest
+  error. Use mean to compare shifted clocks because many depths
+  are close to zero. Stop for inspection on failure.
