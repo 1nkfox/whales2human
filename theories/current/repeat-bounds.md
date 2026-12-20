@@ -7,11 +7,13 @@ one-sided 0.05 threshold on these seven S01 dates.** Four dates have even one
 eligible pair favouring repetition after overlap. This forces the whole-date
 sign-flip tail to be at least 1/16. The original observation was 20/64.
 Whether overlap predicts repetition on new encounters remains open.
+The [release check](#after-the-release-check) below also shows that
+the positive lower bound depends on which recording we use.
 
 ## Question and scope
 
-When another local voice starts during the putative wearer's coda A, does
-the wearer more often repeat A's click count in its next marked coda C?
+When another local voice starts during role 1's coda A, does that
+role more often repeat A's click count in its next marked coda C?
 At A's annotated end the forecast is an increase. C must start in the
 same recording excerpt (full REC) within ten seconds after A ends. Each
 comparison pairs a transition with overlap and one without marked overlap,
@@ -96,7 +98,7 @@ They use the outcomes deliberately and have no confidence-interval interpretatio
 | Within 10% | 106 | +4.93 to +9.24 | −1.89 to +6.60 | −4.09 to +1.09 | 16/64 |
 | Within REC only | 62 | −1.01 to +14.96 | −3.23 to +12.90 | −11.21 to +7.95 | 4/64 |
 
-**The planned primary direction survives all maximum-size solutions.**
+**Before release exclusions the primary direction survives all maximum-size solutions.**
 Its lower bound is below +5 points. All best-quality ties give the same
 score. The sign of the pooled description can change even within the
 10% allowance. With same-REC matching alone, both signs become possible
@@ -117,6 +119,30 @@ sum exactly when the subset sum is nonpositive. Raising any daily contrast
 can only reduce that tail or leave it unchanged. The simultaneous daily
 maxima therefore give the exact smallest attainable tail in each design.
 
+## After the release check
+
+The [flagged example](overlap-repeat.md#suspected-tag-release) is also
+one of the original 2,188 candidate pairings and one of 2,154 with
+four distinct focal rows. It is the only affected pairing in each set.
+We repeated optimization after applying both time boundaries. Each
+policy gives the same results with and without the extra 30 s margin.
+
+- **Original recorders held fixed.** There are 2,187 candidates, 2,153
+  with four distinct focal rows. Only three dates allow a positive pair.
+  The smallest possible upper tail rises to 8/64. At maximum size
+  (105 pairs), equal-date limits are **−4.04 to +4.61** points. At
+  best quality the estimate is −0.91, within 10% the limits are
+  −3.41 to +0.91. Both signs are possible at maximum size.
+- **Reselect after filtering.** With sw106b on 16 April, there are
+  2,191 candidates, 2,158 with four distinct focal rows. The minimum
+  tail is 4/64. The maximum is 107 pairs giving **+1.52 to +10.17**
+  points, best quality +4.64 and within 10% +2.15 to +6.46.
+
+These are post-review sensitivity checks. The sign-stability claim
+only holds for some choices of sample. Even the most favourable result
+under either rule misses the 0.05 threshold. The [replay](../../experiments/README.md#suspected-tag-release)
+also reports within-REC limits, pooled differences and date omissions.
+
 ## Separate check on 12 April 2016
 
 We applied the original T-225 rule to sw103a in [S19A](../../SOURCES.md#s19a-retagged-deployment)
@@ -126,8 +152,9 @@ including [#37](https://github.com/DenisSergeevitch/whales2human/pull/37) and
 We did not pool it with [S01](../../SOURCES.md#s01-dominica-dialogues).
 
 There were 134 marks in 14 excerpts, 47 labelled focal and 87 other,
-with no invalid gaps or ambiguous focal labels. We used Focal=1 as wearer
-and reconstructed duration from the first nClicks−1 intervals, ignoring
+with no invalid gaps or ambiguous focal labels. We used Focal=1 as the
+local focal role. No release flag is listed for sw103a. Its eight
+comparisons cannot verify tag attachment. We reconstructed duration from the first nClicks−1 intervals, ignoring
 supplied pairings. Ten focal starts had a call already in progress.
 No qualifying C was marked for 1/15 exposed and 10/22 controls. This
 imbalance makes selection a serious concern. It cannot establish silence.
