@@ -38,6 +38,8 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 *Reviewed 2026-12-20 in [#109](https://github.com/DenisSergeevitch/whales2human/pull/109). No discovery changed. The [source check](experiments/source-audit.md) helps distinguish credits across branches.*
 
+*Reviewed 2026-12-20 in [#233](https://github.com/DenisSergeevitch/whales2human/pull/233). The four discoveries stand. In the [follow-up to paired starts](theories/failed/inside-opening.md), the first voice's new rhythm did not reliably improve the timing forecast for the second voice's next click.*
+
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
 *Reviewed 2026-12-20 in [PR #129](https://github.com/DenisSergeevitch/whales2human/pull/129). No discovery changed. [The overlap check](theories/current/role-free.md) reproduces the count and shows why it matters how voices were separated.*

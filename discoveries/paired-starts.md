@@ -16,6 +16,22 @@ If both signals followed direct paths and were assigned correctly, a response to
 
 The letters refer to local acoustic tracks. In May the original worksheet grouped several interleaved calls under one role. Our reading of the pressure recording separates two tracks. The third pair in the table has weaker evidence for who produced the calls. The recorder's arrival order alone cannot identify a leader.
 
+## Could the later voice still change its second click?
+
+At rows 1917/1918 the later voice's previous first gap was 95.25 ms.
+The earlier voice's second click arrived 115.49 ms after the later
+voice started. With stable direct paths, that cue was **20.24 ms too
+late** to interrupt an exact repeat of the previous beat. Allowing the
+longest gap in that opening leaves 6.39 ms. The actual schedule and
+source identities are uncertain.
+
+The [timing and waveform check](../theories/failed/inside-opening.md#reconstructing-may)
+in [#233](https://github.com/DenisSergeevitch/whales2human/pull/233) keeps the three original margins above. Reassigning the ten
+arrivals while requiring both five-click rhythms can reverse the order
+at 1784/1785. None of the qualifying assignments reversed it at
+1917/1918 or in the May audio reconstruction. The broader
+[next-click forecast](../theories/failed/inside-opening.md) failed.
+
 ## How often did both change?
 
 We found 19 opportunities in five recordings. Select adjacent starts from different roles no more than 1.5 s apart. Each role's previous call must have finished before both starts, begun within 16 s of its own next start and opened with five regular clicks. Require at least two recorded clicks in each new call.

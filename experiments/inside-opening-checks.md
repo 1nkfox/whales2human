@@ -52,8 +52,8 @@ This is a diagnostic, never grounds for silent deletion.
 
 The 140b/27 worksheet lacks the published triplet within 2 ms. Looking
 at the start of the file revealed ten pulses around 24–26 s, distinguished
-by large vs small sample differences. Freeze this exploratory reconstruction:
-peak absolute first difference above .003 on normalized mono audio,
+by large vs small sample differences. For this exploratory reconstruction
+take peak absolute first differences above .003 on normalized mono audio,
 suppress ±20 ms around each chosen maximum. Split at the largest adjacent
 **ratio** of sorted levels. Repeat with DC-removed peak pressure, halve
 and double the threshold, inspect earlier pulses at 19–22 s the same
@@ -65,8 +65,8 @@ ways to assign ten times to two trains of five (first arrival belongs
 to A). Ask if both can be split fives with B1 **after** A2. Also
 relax every split constraint conservatively for ±2 ms per mark.
 Bound the smallest error of a fixed-delay copy over all partitions.
-This is conditional on exactly these marks and either two split fives
-or a simple echo, not a test of population frequency. Check sensitivity
+This assumes exactly these marks and either two split fives or a
+simple echo. It cannot estimate population frequency. Check sensitivity
 to other groupings of the earlier calls, since S19A joins some S01
 histories into longer rows. No new predictions or adjustments to the
 primary scoring rule.
@@ -86,8 +86,8 @@ maximum absolute cross-correlation within ±6 ms (zero padding).
 Rank the level partition among all 126 by mean within-group similarity
 minus mean across. Independently assign each later pulse to whichever
 earlier group (19–22 s) averages higher similarity. Repeat the check
-with pressure peaks. This descriptive test uses the same waveform twice,
-not a new caller label. Show the prior clocks with reversed labels too.
+with pressure peaks. This descriptive test uses the same waveform twice.
+Show the prior clocks with reversed labels too.
 
 The full-row pulse check skips S19A row 396 (54 clicks, only 40 IPI
 columns). An initial attempt to read a 41st field stopped with an error.

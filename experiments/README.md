@@ -108,6 +108,92 @@ python3 -I experiments/paired_starts.py
 
 The script rotates outcomes cyclically within each recording, preserving their order. Expect **3/4 versus 0/15**, a mean of 0.98 among the four under rotation, and **3/8** at 300 ms. The rotation replay takes the acoustic analysis as input. A new interpretation of the tracks should preserve the original scoring alongside the proposed change.
 
+## Inside the opening
+
+[W03 follow-up and misses](../theories/failed/inside-opening.md) ·
+[Initial plan](inside-opening-plan.md) · [Later checks](inside-opening-checks.md)
+
+From the root on a system with curl, using Python 3.14.6 here, run
+
+```sh
+D="$(mktemp -d)"
+python3 -m venv "$D/env"
+PY="$D/env/bin/python"
+"$PY" -m pip install xlrd==2.0.2 numpy==2.5.5 soundfile==0.14.0
+"$PY" -I experiments/lead-runs/fetch.py "$D" tables may
+"$PY" -I experiments/inside_opening.py "$D" --details
+"$PY" -I -B experiments/inside_marks.py "$D"
+```
+
+The existing downloader verifies the [29 tables](lead-runs/inputs.tsv)
+and [eight FLACs](lead-runs/may-mono.tsv). Only `sw140b_Coda_25.flac`
+and `sw140b_Coda_27.flac` from the latter set enter the audio check.
+The forecast alone needs `tables` and xlrd. No manual labels to add.
+For Windows use the environment's `Scripts/python.exe` and an external
+directory. Use original bytes, including line endings.
+
+[Forecast](inside_opening.py) · Expect 141 and 25 scores. Repeat / shared /
+updated mean absolute error in ms is 16.366445 / 28.570523 / 20.312082
+and 20.387737 / 19.221601 / 18.611503. Details give every scored row,
+the prior rows, intervals and three errors. Count the header as row 1.
+Integer nanoseconds preserve arithmetic. Sensor precision is lower.
+No model fit. The whole-gap transfer control gives 276/360 as good or better.
+
+- One tag per date, separated by the [launch rules](#which-recordings-count).
+  Take the seven [S01](../SOURCES.md#s01-dominica-dialogues) development
+  tags listed in the report. No later S01 dates. Transfer uses
+  [S19A](../SOURCES.md#s19a-retagged-deployment) sw103a only and
+  [S04](../SOURCES.md#s04-may-recordings) sw140b and sw143a, first
+  sheets. Remove alternate views (540 and 88 calls), disputed sheets
+  140b/27 and 143a/8 (116 calls) and 243 more on incompletely labelled
+  sheets. Other same-day tags can veto wearer credits. Same length ≥4
+  clicks with every gap within 2 ms triggers review and exclusion.
+- Sort by start within REC or sheet. Take adjacent starts with exactly
+  one role 1 (May Focal = 1). The other label can pool individuals.
+  For each role require its latest prior call to have ended before A
+  and started within 16 s of its own return. First gaps 15–1000 ms.
+  Reject another row's marks within 2 ms of any opening click in the
+  four calls. Later clashes, complete histories and cross-tag screening
+  are retrospective eligibility checks. Missing marks cannot prove silence.
+
+| First exclusion or result | Development | Transfer |
+| --- | ---: | ---: |
+| Recordings / calls / clicks | 103 / 2,490 / 13,969 | 27 / 445 / 2,433 |
+| First in recording / incompatible roles | 103 / 1,274 | 27 / 192 |
+| Invalid A2 / wrong order / third start | 4 / 894 / 3 | 1 / 190 / 1 |
+| B2 already marked / missing recent history / unusable history | 18 / 26 / 1 | 4 / 5 / 0 |
+| Tied start / clash by A2 / missing or out-of-range B2 | 0 / 22 / 0 | 0 / 0 / 0 |
+| Double credit / later clash | 1 / 3 | 0 / 0 |
+| Scored pairs / distinct calls including history / recordings | 141 / 448 / 34 | 25 / 77 / 8 |
+
+The extra separation check requires a unique S19A match by tag,
+start and each gap within 2 ms, equal count and compatible wearer
+flag. Use median within-click pulse spacing from ≥2 values in 1–8 ms
+or May's worksheet IPI in that range. Require ≤0.05 ms change per role
+and >0.10 ms across all opposite-role comparisons. In order, unresolved,
+history mismatch, insufficient separation and pass counts are
+10/69/35/27 and 4/14/4/3. This check uses later data only for auditing.
+
+[Case replay](inside_marks.py) · Expect old-beat margins +72.2484,
+−20.2369 and +61.25 ms, and 2/4, 0/4 and 0/2 possible order reversals.
+The May windows were selected by inspection. Keep the strongest
+absolute sample differences above .003, suppress ±20 ms, then split
+at the largest adjacent ratio of ranked levels. Split the earlier
+groups at their largest gaps. Halving or doubling the threshold keeps
+the ten difference peaks. With median-subtracted pressure instead,
+halving yields 15 peaks and abstention. The [checks](inside-opening-checks.md)
+specify the shape metric, decoys and timing tolerances.
+
+**Independent calculation.** A separate local SQLite reconstruction
+with window functions and mark exclusions matched all 166 sets of
+locators and errors to printed precision. A grid of 100,001 weights
+recovered both hindsight minima within 0.00001 ms. A separate integer
+audio search, bit-mask enumeration and FFT correlations agreed on the
+May locator, candidate counts, order tests and shape ranks. Grouping
+samples by 20 ms of continuous quiet instead of peak separation merged
+two earlier peaks, leaving +50.12 ms for May. No additional encounters.
+These commands run the published methods only.
+
 ## Fourth click
 
 [W04](../discoveries/fourth-click.md) comes with [counts by source and day](fourth-by-day.csv). Each row records the number of sharp and mild openings, the number in each group reaching seven, the matched subset and its reference. The reference is stored in sixths because a case can have one, two or three comparison calls. Divide the sum of `expected_sixths` by six.
