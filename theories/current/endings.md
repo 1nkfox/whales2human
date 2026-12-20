@@ -24,23 +24,25 @@ By the plan this weakens the tight-cut explanation, but the 0.3 s window could n
 python3 -I experiments/endings_followup.py --dominica "$D/S01/sperm-whale-dialogues.csv"
 ```
 
-## Second check: the floor depends on the annotation
+## Second check (withdrawn): birth-encounter labels are not callers
 
 [@pafs](https://github.com/pafs) · [PR 149](https://github.com/DenisSergeevitch/whales2human/pull/149) · [plan](../../experiments/endings-floor-plan.md) committed before any S05 interval was computed.
 
-The [birth encounter](../../SOURCES.md#s05-birth-encounter) records the same population on one hydrophone, and the paper reports its calls came from an automated coda annotator. There **524 of 5,628** same-label pairs (9.31%) restart within 0.3 s, against **0 of 3,429** in S01. By the plan's 1% rule the S01 floor belongs to its annotation, not to the whales. The S05 label `SegmentWhale` is undefined in the paper, so read it as a caller label with care; with any label, 10.74% of S05 pairs and 3.82% of S01 pairs fall in that window.
+**Correction.** [#159](https://github.com/DenisSergeevitch/whales2human/pull/159) shows that S05's `SegmentWhale` can be rebuilt from timing alone: a call gets 1 when no earlier call is still active, otherwise one more than the highest active number. Rerunning that rule recovers 5,730 of 5,731 S05 labels but only 1,470 of 3,840 S01 `Whale` labels. Consecutive same-label calls in S05 are therefore consecutive calls in one overlap layer, from any whale, not one whale resuming. The S05 counts below measure how soon the next non-overlapping call starts and cannot be set against the S01 same-caller floor. The tables also differ in encounter, dates and recording context, as [@RenatBogdanov](https://github.com/RenatBogdanov) noted in review. This check no longer says anything about the cause of the S01 floor, which is open again. [#104](https://github.com/DenisSergeevitch/whales2human/pull/104) first questioned the labels.
 
-An exploratory look after scoring: in 427 of the 524 tight S05 pairs, the gap between the calls is shorter than one of the internal gaps on either side, and the median tight gap (0.145 s) matches the median last internal gap (0.142 s). At those boundaries nothing in the timing marks an ending. Either the annotator splits continuing trains or the whales chain calls without a pause. The birth encounter supplies 79 of W01's 84 forecasts from that source, so the next test is to score W01 there with these boundaries left out, under a new plan.
+The [birth encounter](../../SOURCES.md#s05-birth-encounter) records the same population on one hydrophone, and the paper reports its calls came from an automated coda annotator. There **524 of 5,628** same-label pairs (9.31%) restart within 0.3 s, against **0 of 3,429** in S01. The plan's 1% rule classified this as pointing to the S01 annotation, which the correction above withdraws. With any label, 10.74% of S05 pairs and 3.82% of S01 pairs fall in that window.
+
+An exploratory look after scoring: in 427 of the 524 tight S05 pairs, the gap between the calls is shorter than the larger of the earlier call's last internal gap and the next call's first, and the median tight gap (0.145 s) matches the median last internal gap (0.142 s). The interval is not unusually long next to those gaps. Timing alone does not distinguish a segmentation split from two closely chained calls, which after the correction above may come from different whales.
 
 ```sh
 python3 -I experiments/endings_floor.py --dominica "$D/S01/sperm-whale-dialogues.csv" --birth "$D/S05/Haifa_annotations.csv"
 ```
 
-## Third check: W01 on the birth encounter without split boundaries
+## Third check: W01 on the birth encounter without quickly followed calls
 
 [@pafs](https://github.com/pafs) · [PR 149](https://github.com/DenisSergeevitch/whales2human/pull/149) · [plan](../../experiments/endings-rescore-plan.md) committed before any forecast was linked to a boundary.
 
-Of 96 eligible birth-encounter calls, 12 end at a suspect boundary, where the same label restarts within 0.3 s. Eight of them are forecasts. All eight succeed as annotated and all eight fail if the train is read as continuing.
+Of 96 eligible birth-encounter calls, 12 end at a suspect boundary, where the next call in the same overlap layer starts within 0.3 s. After the correction to the second check, that flags calls quickly followed by another call from any whale, not split trains. Eight of them are forecasts. All eight succeed as annotated and all eight fail under the worst-case reading that the train continues.
 
 | Reading | Within two | Matched | Expected | Advantage per case |
 | --- | ---: | ---: | ---: | ---: |
@@ -48,7 +50,7 @@ Of 96 eligible birth-encounter calls, 12 end at a suspect boundary, where the sa
 | Suspect calls excluded | 71 / 76 | 64 / 68 | 32.33 | 0.47 |
 | Suspect trains merged | 71 / 84 | 64 / 76 | 42.17 | 0.29 |
 
-By the plan **W01 holds on S05**: with suspect calls excluded, 93% fall within two and the advantage over matched peers grows. Even the worst-case merged reading keeps 85% and an advantage of 0.29. Split boundaries account for at most eight of the 79 successes. The plan added one click too many in the merged reading; [@RenatBogdanov](https://github.com/RenatBogdanov) caught it in review, and the corrected count gives the same scores because every suspect forecast's next call has at least four clicks. The test leaves in calls whose start follows a split, and it is still one encounter with an undefined caller label.
+By the plan **W01 holds on S05**: with suspect calls excluded, 93% fall within two and the advantage over matched peers grows. Even the worst-case merged reading keeps 85% and an advantage of 0.29. Under this end-only sensitivity, eight as-annotated successes become misses when merged; the effect of calls whose starts follow a quick predecessor is untested. The plan added one click too many in the merged reading; [@RenatBogdanov](https://github.com/RenatBogdanov) caught it in review, and the corrected count gives the same scores because every suspect forecast's next call has at least four clicks. It is one encounter, and the label carries no caller identity. [@RenatBogdanov](https://github.com/RenatBogdanov) asked for both narrowings in review.
 
 ```sh
 python3 -I experiments/endings_rescore.py --birth "$D/S05/Haifa_annotations.csv"

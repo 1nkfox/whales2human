@@ -105,7 +105,7 @@ def score(path):
             if after is None or not known:
                 continue
             for w in WINDOWS:
-                cases[w].append((day, after < w, mean(a < w for a in known)))
+                cases[w].append((day, 0 <= after < w, mean(0 <= a < w for a in known)))
 
     print(f"dominica: {eligible} eligible, {issued} forecasts, {hits}/{issued} within two, "
           f"{matched} matched")
