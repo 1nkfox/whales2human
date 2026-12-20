@@ -68,4 +68,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #188](https://github.com/DenisSergeevitch/whales2human/pull/188). No discovery changed. All 27 [recent pairs](theories/current/guadeloupe.md) off Guadeloupe reused an arrival.
 
+*Reviewed 2026-12-20 in [PR #195](https://github.com/DenisSergeevitch/whales2human/pull/195). No discovery changed. [Following the partner’s recorded level](theories/failed/sparring-level.md) increased error on both primary plots.
+
 *Reviewed 2026-12-20 in [#50](https://github.com/DenisSergeevitch/whales2human/pull/50). No discovery changed. The [overlapping opening](theories/current/offset.md) saved 1.16 ms in forecasting the last mark, short of the 5 ms target and close to the 1.07 ms from nearby swaps. Inconclusive.*
