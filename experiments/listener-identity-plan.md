@@ -97,3 +97,34 @@ python3 -I experiments/listener_identity.py "$D/S01/sperm-whale-dialogues.csv" "
 ```
 
 Standard library only, with SHA-256 checks against [SOURCES.md](../SOURCES.md#s01-dominica-dialogues). A separate agent will reimplement the eligibility and the scores from this plan alone and compare every count.
+
+## Revision 1 · 2026-12-20 · condition on "no reply yet"
+
+**Status: revision requested in review, written after the original outcome was known.** Committed before any score of the revised rule was computed. The frozen text above is unchanged. Its result is kept and relabelled a **retrospective comparison of signed delays**, not a forecast.
+
+### What was wrong
+
+The design above fixes the prediction time at the incoming coda's end, but eligibility rule 1 only requires the reply to start after the incoming coda's *start*. A reply that overlaps the incoming coda has already started at the prediction time, so its delay is known before the forecast is made. Of the 595 eligible development turns, **244 have a negative delay** (reply start before incoming end), none exactly zero. Fork: 21/46 (sw078a), 38/115 (sw085a) and 6/13 (sw090b). Example: in S01 data rows 1556–1557 (CSV lines 1557–1558, the locators printed by `--details`) on sw085a, the incoming coda ends at 80.2994 s and Fork's reply starts at 79.8897 s, 410 ms before the decision. The running same-day median also carried these overlapping delays into later forecasts and into every prior. The original T, p and verdict therefore do not score a forecast.
+
+### Revised rule (fixed now)
+
+- **Prediction time** unchanged: end of the incoming coda.
+- **No reply yet.** A turn is eligible only if the wearer's reply starts **strictly after** the incoming end (delay > 0) and within 10 s. Every other step is unchanged and in the same order: next coda in the same `REC` segment is the wearer's, echo guard, disputed incoming, disputed reply, horizon. Turns whose reply starts at or before the incoming end are counted as **already replied** and dropped.
+- **History.** `median_today` uses only earlier eligible (positive-delay) turns on the same tag-date whose reply started strictly before the current incoming end.
+- **Eligibility, priors and comparison sets rebuilt** from positive delays only. A tag-date needs ≥ 5 positive-delay turns. Per-tag-date medians, self priors and pooled priors use positive delays only. The pseudo-whale sets are every triple of revised eligible development tag-dates on three different dates.
+- **Score, T, null and decision thresholds unchanged.** Identity helps: all three Fork gains > 0, p ≤ 0.05 and T ≥ 5% of Fork's mean pooled MAE. Fails: T ≤ 0 or p > 0.20. Inconclusive otherwise, or if a Fork tag-date has < 5 revised turns, or if fewer than 40 sets remain.
+- **Power check, reported with the score.** The checker's oracle (Fork's self prior equal to each day's own revised median), for k = 5 and prior only, against the same revised null.
+- **Reading, fixed now.** T ≤ 0 means Fork's other-day prior again pointed the wrong way, and the page stays in `theories/failed/`. If the revised verdict is "fail" only through p > 0.20 while T > 0, and the oracle shows that p ≤ 0.20 was unreachable, we report the revised forecast as **uninformative**, not as a second failure, and move the page to `theories/current/` with a stub at the old path. A pass would also move it to `theories/current/`, as a candidate needing new encounters.
+- **Sensitivity, fixed now.** (a) Leave each non-Fork tag-date out of the pool. (b) k = 1, 2, 10, 20 and prior only. (c) Require the reply to start ≥ 1 ms after the incoming end, because one sw061b reply starts 0.035 ms after it, below the 0.1 ms resolution of `TsTo`. (d) Counts and medians per tag-date and per date beside the original. (e) Secondary 1 (reused dates, seed 26, 10,000 draws) rebuilt the same way. Secondaries 2–4 are descriptive and are not rerun.
+
+### What we already know
+
+This revision is **not blind**. The original `--details` output listed every signed delay, and follow-up F5 reported the share of replies at or below 0.5 s per tag-date (Fork: 57%, 38%, 69%). The positive-delay subset could have been read off those listings. We did not compute positive-only medians, priors, gains, T or p before this commit. The revised result is a correction of the forecast design on the same recordings, not a confirmation.
+
+### What the revision cannot fix
+
+- Turns are still selected on the wearer's coda coming next within 10 s. The forecast is of *when*, given that the wearer replies next, not of *whether* it replies.
+- Conditioning on no reply yet removes the overlapping mode of the delays. If a personal tempo lives mostly in how often a whale overlaps, this revision cannot see it. The original signed-delay comparison, which can, is retrospective only.
+- The disputed-reply guard still looks at the reply coda's cross-tag credit. It filters ambiguous labels and enters no forecast.
+
+Run with `--no-reply-yet` on the scorer and the checker.
