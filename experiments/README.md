@@ -2652,7 +2652,52 @@ python3 -I experiments/chorus_join_check.py --self-test
 Both self-tests cover the post hoc review fixes (see the
 [revisions](../theories/current/chorus-join.md#post-hoc-revisions-after-review)).
 
-**Current version (post hoc review fixes 1–5 applied).** Fix 5 (post
+**Current version (post hoc review fixes 1–6 applied).** Fix 6 (post
+hoc, after a contributor note; the bounded rule of the sibling #403)
+ends an incomplete coda at most 10 s after its start (the longest S19A
+`Duration` is 3.453 s, sw061b row 293); a wearer coda also before the
+next wearer start. The scorer prints `End bound for an incomplete coda:
+post hoc, at most 10 s after its start` and `End bound vs the earlier
+unbounded rule: 591 of 2510 dispositions differ` (all development: 11
+to overlapped, 119 to single, 289 to no recent wearer coda, 79 to
+wearer already calling, 58 to cue overlaps wearer coda, 30 to other
+voice still calling, 3 to close voice, 2 to partner overlaps wearer
+coda). Development 1,876 = 1,540 excluded (91 coda end unknown, of
+which 12 blocked only by a non-wearer incomplete coda that started
+30–40 s before t0; 847 no recent wearer coda; 243 cue overlaps wearer
+coda; 65 other voice still calling; 13 close voice; 2 partner overlaps
+wearer coda; 212 wearer already calling; 66 + 1 duplicates) + 336
+retained (25 overlapped, 311 single; 320 known, 16 unknown), later
+634 = 559 + 75 (5 coda end unknown; 64 known). Known development
+cases: overlapped 8/24 and single 93/296. Expect a date-mean Brier gain
+of −0.001345167 (1/6 dates positive, coefficient positive in 5/6
+folds), a tag-stratified MH difference of +0.033623434 (date bootstrap
+95% −0.0941 to +0.2414; date-stratified +0.030881321), shuffle
+p = 0.7440, a dominant-date refit (2015-03-02, 201 cases) gain of
+−0.006714470 with MH −0.003717472, coverage bounds −0.000593560 /
++0.026870495 (unknown = 1) and −0.001232209 / +0.038809347 (unknown =
+0), the close-succession class 24/44 (MH overlapped − close
+−0.193832599), the secondary later-date mean gain +0.000176356 and
+`VERDICT (development): evidence gap` (one date with ≥ 5/≥ 5; 24
+overlapped known). The checker writes the same 2,510 dispositions and
+the same numbers to nine decimals; with `--shuffles 1000` it gives
+p = 0.744 (744/1000). Adding `--unbounded-end` to either script reruns
+the earlier end rule and reproduces the after-fixes-1–5 dispositions
+and numbers below exactly. `--duration-end` (post hoc sensitivity, both
+scripts, same dispositions) takes a zero-gap coda's end from S19A
+`Duration`: 356 retained (26 + 330; 340 known), overlapped 8/25 vs
+single 101/315, gain −0.001817745 (3/6), MH +0.007551868, p = 0.8440,
+dominant-date gain −0.005722196, close class 28/50. Diagnostics
+(`--diagnostics`): consecutive pairs 786 (unchanged); 320 known cases
+on 179 anchors (24 overlaps on 16); first cue per anchor overlapped 4/9
+vs single 73/170 (MH −0.028627838); position 1 single 73/170; position
+≥ 2 overlapped 8/24 vs single 20/126 (MH by tag +0.150630157, by tag ×
+position +0.140412621). Rerun for this revision with Python 3.12.3 and
+NumPy 2.2.2; the earlier-version numbers below reproduced exactly with
+that NumPy.
+
+**Earlier version (after post hoc fixes 1–5, before fix 6; kept
+visible).** Fix 5 (post
 hoc) treats a stored 0 among `ICI1`–`ICI(nClicks−1)` as a missing gap
 (unknown coda end). The scorer prints `Gap rule: post hoc, a stored 0
 ICI is missing`, 14 incomplete gap vectors (2 wearer; sw061b row 396

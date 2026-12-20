@@ -21,6 +21,12 @@ unknown. --coverage-any reruns the earlier rule (any later coda in the REC).
 Post hoc (review fix 5): a stored 0 among ICI1..ICI(nClicks-1) is a missing gap
 (no real inter-click gap is 0), so the row is incomplete like a gap beyond ICI40.
 --zero-gaps-real reruns the earlier rule (0 kept as a 0 s gap).
+Post hoc (review fix 6, the bounded rule of the sibling #403): every incomplete
+row ends at most 10 s after its start (the longest S19A Duration is 3.453 s);
+a wearer row also before the next wearer start. --unbounded-end reruns the
+earlier rule (non-wearer bound +inf). --duration-end (sensitivity): a zero-gap
+row (all needed gaps within ICI1..ICI40) ends at TsTo + Duration; its gaps
+still cannot match as an echo or duplicate.
 Other threshold comparisons use EPS = 1e-9 in the lenient direction; event-to-event
 comparisons (e.g. C.start < W.end) are exact.
 Shuffle null: random.Random(20261220); for each DEV date in order, the date's
@@ -79,14 +85,19 @@ def load(root):
                     if q > 0 and q != 65535:
                         qx.append(q)
             start = float(r["TsTo"])
+            full = len(gaps) == n - 1
+            end = start + sum(gaps)
+            rhythm = full
+            if DURATION_END and not full and n - 1 <= 40:
+                end, full = start + float(r["Duration"]), True
             focal = {"1.0": "w", "0.0": "o"}.get(r["Focal"].strip(), None)
             num = r["codaNUM2018"].strip()
             rows.append(dict(row=line, tag=r["Tag"], rec=r["REC"], n=n, gaps=gaps,
-                             start=start, end=start + sum(gaps), role=focal,
+                             start=start, end=end, role=focal,
                              ipi=statistics.median(ipis) if len(ipis) >= 3 else None,
                              ipiq=statistics.median(qx) if len(qx) >= 3 else None,
                              num=int(float(num)) if num else None, flag=False,
-                             full=len(gaps) == n - 1))
+                             full=full, rhythm=rhythm))
     by_tag = defaultdict(Counter)
     for r in rows:
         if r["num"] in s01:
@@ -101,6 +112,15 @@ def load(root):
 
 
 ZERO_REAL = False  # sensitivity switch (--zero-gaps-real): earlier rule
+UNBOUNDED = False  # sensitivity switch (--unbounded-end): earlier rule
+DURATION_END = False  # sensitivity switch (--duration-end)
+REACH = 10.0
+
+
+def upper0(r):
+    if r["full"]:
+        return r["end"]
+    return math.inf if UNBOUNDED else max(r["end"], r["start"] + REACH)
 
 
 def gaps_of(r, n):
@@ -116,18 +136,18 @@ def gaps_of(r, n):
 def set_upper_ends(rows):
     wear = defaultdict(list)
     for r in rows:
-        r["end_max"] = r["end"] if r["full"] else math.inf
+        r["end_max"] = upper0(r)
         if r["role"] == "w":
             wear[(r["tag"], r["rec"])].append(r)
     for s in wear.values():
         s.sort(key=lambda r: (r["start"], r["row"]))
         for i, r in enumerate(s):
             if not r["full"] and i + 1 < len(s):
-                r["end_max"] = s[i + 1]["start"]
+                r["end_max"] = min(r["end_max"], s[i + 1]["start"])
 
 
 def same_gaps(a, b):
-    return a["full"] and b["full"] and a["n"] == b["n"] and all(abs(x - y) <= 0.002 + EPS
+    return a["rhythm"] and b["rhythm"] and a["n"] == b["n"] and all(abs(x - y) <= 0.002 + EPS
                                     for x, y in zip(a["gaps"], b["gaps"]))
 
 
@@ -349,7 +369,8 @@ def mk(row, role, start, gaps, ipi=3.0, n=None):
              end=start + sum(gaps), role=role, ipi=None if ipi is None else float(ipi),
              ipiq=q, num=None, flag=False,
              full=len(gaps) == n - 1, date="d")
-    r["end_max"] = r["end"] if r["full"] else math.inf
+    r["rhythm"] = r["full"]
+    r["end_max"] = upper0(r)
     return r
 
 
@@ -371,7 +392,29 @@ def self_test():
     assert classify(C, [W, Di, C, R, Z])[0] == "coda end unknown"
     Wo, Wn = mk(8, "w", -60.0, [0.2] * 4, n=50), mk(9, "w", -40.0, [0.2] * 4)
     set_upper_ends([Wo, Wn, W])
-    assert Wo["end_max"] == -40.0 and classify(C, [Wo, Wn, W, D, C, R, Z])[0] == "overlapped"
+    assert Wo["end_max"] == -50.0 and classify(C, [Wo, Wn, W, D, C, R, Z])[0] == "overlapped"
+    # fix 6: 10 s bound on every incomplete row; earlier rule (--unbounded-end) +inf
+    global UNBOUNDED
+    set_upper_ends([Wo, W])
+    assert Wo["end_max"] == -50.0 and classify(C, [Wo, W, D, C, R, Z])[0] == "overlapped"
+    UNBOUNDED = True
+    set_upper_ends([Wo, W])
+    assert Wo["end_max"] == 1.5 and classify(C, [Wo, W, D, C, R, Z])[0] == "coda end unknown"
+    UNBOUNDED = False
+    for st, want in ((-35.6, "coda end unknown"), (-20.0, "coda end unknown"),
+                     (-35.8, "overlapped"), (-1000.0, "overlapped")):   # t0 - 40 = -35.7
+        X = mk(6, "o", st, [0.2] * 4, 7.0, n=20)
+        assert X["end_max"] == st + 10.0
+        assert classify(C, [X, W, D, C, R, Z])[0] == want, st
+        UNBOUNDED = True
+        X = mk(6, "o", st, [0.2] * 4, 7.0, n=20)
+        assert X["end_max"] == math.inf and classify(C, [X, W, D, C, R, Z])[0] == "coda end unknown"
+        UNBOUNDED = False
+    for UNBOUNDED in (False, True):   # cue, anchor and partner abstain under either rule
+        assert classify(Ci, [W, D, Ci, R, Z])[0] == "coda end unknown"
+        assert classify(C, [mk(1, "w", 1.5, [0.2] * 4, n=60), D, C, R, Z])[0] == "coda end unknown"
+        assert classify(C, [W, mk(2, "o", 3.0, [0.19] * 4, 4.0, n=50), C, R, Z])[0] == "coda end unknown"
+    UNBOUNDED = False
     assert not same_gaps(Ci, dict(Ci))
     # fix 5: a stored 0 among the needed gaps is missing (unknown end)
     global ZERO_REAL
@@ -403,7 +446,8 @@ def self_test():
         assert classify(C, [W, D, C, Zx])[1]["y"] == 0, zs
         COVER_ANY = False
     print("checker self-test passed: incomplete gap vectors, wearer running into the cue, "
-          "exact IPI band edges, 30 s coverage rule, stored 0 gaps")
+          "exact IPI band edges, 30 s coverage rule, stored 0 gaps, 10 s end bound "
+          "(and the earlier unbounded rule)")
 
 
 def main():
@@ -418,9 +462,14 @@ def main():
                     help="sensitivity: earlier coverage rule (any later coda in the REC)")
     ap.add_argument("--zero-gaps-real", action="store_true",
                     help="sensitivity: earlier rule, a stored 0 ICI is a real 0 s gap")
+    ap.add_argument("--unbounded-end", action="store_true",
+                    help="sensitivity: earlier rule, an incomplete non-wearer row's end is unbounded")
+    ap.add_argument("--duration-end", action="store_true",
+                    help="sensitivity: a zero-gap row ends at TsTo + S19A Duration")
     a = ap.parse_args()
-    global FLOAT_IPI, COVER_ANY, ZERO_REAL
+    global FLOAT_IPI, COVER_ANY, ZERO_REAL, UNBOUNDED, DURATION_END
     FLOAT_IPI, COVER_ANY, ZERO_REAL = a.float_ipi, a.coverage_any, a.zero_gaps_real
+    UNBOUNDED, DURATION_END = a.unbounded_end, a.duration_end
     if a.self_test:
         self_test()
         return
@@ -439,6 +488,8 @@ def main():
           + " ".join(f"{r['tag']}:{r['row']}(n={r['n']},gaps={len(r['gaps'])})" for r in inc))
     print(f"close-voice band: {'float + EPS (sensitivity)' if FLOAT_IPI else 'exact Fraction'}")
     print(f"gap rule: {'stored 0 ICI is a 0 s gap (earlier rule, sensitivity)' if ZERO_REAL else 'stored 0 ICI is missing (post hoc fix 5)'}")
+    print(f"end bound: {'non-wearer unbounded (earlier rule, sensitivity)' if UNBOUNDED else 'at most 10 s after the start (post hoc fix 6)'}"
+          + ("; zero-gap rows end at TsTo + Duration (sensitivity)" if DURATION_END else ""))
     print(f"coverage rule: {'any later coda (earlier rule, sensitivity)' if COVER_ANY else 'a coda within 30 s after the horizon (post hoc fix 4)'}")
     print(f"flagged cross-view duplicate rows: {sum(r['flag'] for r in rows)}")
     for period, keep in (("development", lambda d: d in DEV), ("later (spent)", lambda d: d not in DEV)):

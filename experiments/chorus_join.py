@@ -5,6 +5,8 @@ Implements experiments/chorus-join-plan.md. Needs NumPy.
         [--diagnostics]   (post hoc review diagnostics, reported only, not scored)
         [--coverage-any]  (sensitivity: earlier coverage rule, any later coda proves y = 0)
         [--zero-gaps-real] (sensitivity: earlier rule, a stored 0 ICI is a real 0 s gap)
+        [--unbounded-end] (sensitivity: earlier rule, an unknown non-wearer coda end is unbounded)
+        [--duration-end]  (sensitivity: a zero-gap coda ends at TsTo + S19A Duration)
     python -I experiments/chorus_join.py --self-test
 """
 import argparse
@@ -39,6 +41,14 @@ MAXICI = 40  # S19A stores ICI1..ICI40 only
 # tag and REC starting in (t0 + H, t0 + H + COVER]. Earlier version (the frozen plan's
 # wording): any coda starting after t0 + H, however late (kept as --coverage-any).
 COVER = 30.0
+# Post hoc (review fix 6, the bounded rule of the sibling #403): an incomplete coda ends
+# at most REACH s after it starts. The longest S19A Duration is 3.453 s (sw061b row 293),
+# so 10 s is a wide margin. Such a coda can then only matter if it started within
+# LOOK + REACH s before t0. Earlier version (fixes 1-5): a non-wearer bound was +inf
+# (kept as --unbounded-end).
+REACH = 10.0
+UNBOUNDED = False  # sensitivity switch (--unbounded-end)
+DURATION_END = False  # sensitivity switch (--duration-end)
 REASONS = ["no focal label", "coda end unknown", "no recent wearer coda", "cue overlaps wearer coda",
            "other voice still calling at t0", "overlap may be echo",
            "overlap with close voice", "partner overlaps wearer coda",
@@ -46,7 +56,7 @@ REASONS = ["no focal label", "coda end unknown", "no recent wearer coda", "cue o
 
 
 class Coda:
-    def __init__(self, row, tag, rec, focal, start, gaps, ipi, n=None, ipi_x=None):
+    def __init__(self, row, tag, rec, focal, start, gaps, ipi, n=None, ipi_x=None, dur=None):
         # gaps: the recoverable inter-click gaps. If fewer than n - 1 are known
         # (S19A keeps at most 40 ICIs) the coda is incomplete: self.end is only
         # the end of the recoverable prefix (a lower bound) and end_hi an upper
@@ -58,9 +68,22 @@ class Coda:
         self.ipi_x = (Fraction(ipi) if ipi is not None else None) if ipi_x is None else ipi_x
         self.n = len(gaps) + 1 if n is None else n
         self.complete = len(gaps) == self.n - 1
+        self.rhythm = self.complete  # all gaps known: may be compared as an echo/duplicate
         self.end = start + sum(gaps)
-        self.end_hi = self.end if self.complete else math.inf
+        if dur is not None and not self.complete:
+            # --duration-end sensitivity: end known from S19A Duration, gaps still not
+            self.end, self.complete = start + dur, True
+        self.next_w = math.inf  # next wearer start on the tag and REC (wearer codas only)
         self.flag = False
+
+    @property
+    def end_hi(self):
+        """Upper bound on the end. Incomplete: start + REACH (post hoc fix 6), or +inf
+        under --unbounded-end; a wearer coda also ends before the next wearer start."""
+        if self.complete:
+            return self.end
+        hi = math.inf if UNBOUNDED else max(self.end, self.start + REACH)
+        return min(hi, self.next_w)
 
 
 def checked(root, rel):
@@ -135,12 +158,15 @@ def load(root):
         for row, r in enumerate(csv.DictReader(f), 2):
             n = int(r["nClicks"])
             gaps = read_gaps(r, n)
+            # --duration-end: only a zero-gap row (all needed gaps within ICI1..ICI40)
+            dur = (float(r["Duration"]) if DURATION_END and len(gaps) < n - 1 and n - 1 <= MAXICI
+                   else None)
             ipi = voice([num(r.get(f"IPI{k}") or "nan") for k in range(1, 41)])
             ipi_x = voice_exact([r.get(f"IPI{k}") for k in range(1, 41)])
             assert (ipi is None) == (ipi_x is None)
             focal = {"1.0": 1, "0.0": 0}.get(r["Focal"])
             codas.append(Coda(row, r["Tag"], r["REC"], focal, float(r["TsTo"]), gaps, ipi, n,
-                              ipi_x=ipi_x))
+                              ipi_x=ipi_x, dur=dur))
             codas[-1].who = r.get("Whale", "")  # used only by the post hoc diagnostics
             if r["codaNUM2018"] in dates:
                 joined[r["Tag"]][dates[r["codaNUM2018"]]] += 1
@@ -152,7 +178,8 @@ def load(root):
 def bound_ends(codas):
     """Post hoc upper bound for incomplete wearer codas: one whale cannot produce two
     overlapping click trains, so a wearer coda ends before the next wearer coda on the
-    same tag and REC starts. Incomplete non-wearer codas stay unbounded (inf)."""
+    same tag and REC starts. All incomplete codas are also bounded by start + REACH
+    (fix 6, see Coda.end_hi)."""
     streams = defaultdict(list)
     for c in codas:
         if c.focal == 1:
@@ -160,8 +187,7 @@ def bound_ends(codas):
     for s in streams.values():
         s.sort(key=lambda c: (c.start, c.row))
         for a, b in zip(s, s[1:] + [None]):
-            if not a.complete:
-                a.end_hi = b.start if b is not None else math.inf
+            a.next_w = b.start if b is not None else math.inf
 
 
 def flag_duplicates(codas, tagdate):
@@ -198,7 +224,7 @@ def build(stream, exact=True, cover_any=False):
 
 def same_rhythm(a, b):
     # Incomplete codas cannot be shown to share every gap (post hoc).
-    return a.complete and b.complete and a.n == b.n and all(abs(p - q) <= DUP + EPS for p, q in zip(a.gaps, b.gaps))
+    return a.rhythm and b.rhythm and a.n == b.n and all(abs(p - q) <= DUP + EPS for p, q in zip(a.gaps, b.gaps))
 
 
 def case(c, stream, exact=True, cover_any=False):
@@ -479,6 +505,7 @@ def diagnostics(streams, allk, dates):
 
 
 def analyse(root, nshuf, details, cases_path=None, diag=False, cover_any=False):
+    global UNBOUNDED
     codas, tagdate = load(root)
     print("Tag dates from S01 DominicaCodas.csv Date (via codaNUM2018):")
     for t in sorted(tagdate):
@@ -491,6 +518,10 @@ def analyse(root, nshuf, details, cases_path=None, diag=False, cover_any=False):
           f"unknown): {len(inc)} rows ({sum(c.focal == 1 for c in inc)} wearer)"
           + "".join(f"\n  {c.tag} row {c.row} REC {c.rec} focal {c.focal} nClicks {c.n}, "
                     f"{len(c.gaps)} stored gaps, end in [{c.end:.4f}, {c.end_hi:.4f}]" for c in inc))
+    print(f"End bound for an incomplete coda: "
+          + ("EARLIER (non-wearer unbounded; sensitivity)" if UNBOUNDED
+             else f"post hoc, at most {REACH:g} s after its start (wearer: also the next wearer start)")
+          + ("; --duration-end: zero-gap rows end at TsTo + Duration (sensitivity)" if DURATION_END else ""))
     print(f"Cross-view duplicate flags: {nflag} rows ({nflag_w} wearer rows, "
           f"{nflag - nflag_w} matched rows on the other side)")
     streams = defaultdict(list)
@@ -501,6 +532,16 @@ def analyse(root, nshuf, details, cases_path=None, diag=False, cover_any=False):
         for e in build(streams[k], cover_any=cover_any):
             e["date"] = tagdate[e["c"].tag]
             cases.append(e)
+    # End bound (fix 6): compare with the other bound on every disposition.
+    UNBOUNDED = not UNBOUNDED
+    alt6 = [e for k in sorted(streams) for e in build(streams[k], cover_any=cover_any)]
+    UNBOUNDED = not UNBOUNDED
+    d6 = Counter((tagdate[a["c"].tag] in DEV, lab_of(a), lab_of(b)) for a, b in zip(cases, alt6)
+                 if lab_of(a) != lab_of(b) or y_of(a) != y_of(b))
+    print(f"End bound vs the {'bounded' if UNBOUNDED else 'earlier unbounded'} rule: "
+          f"{sum(d6.values())} of {len(cases)} dispositions differ"
+          + "".join(f"\n  {'development' if k[0] else 'later'}: {k[2]} -> {k[1]}: {v}"
+                    for k, v in sorted(d6.items(), key=lambda kv: (not kv[0][0], kv[0][2], kv[0][1]))))
     # Coverage rule (fix 4): compare with the other rule on every disposition.
     alt = [e for k in sorted(streams) for e in build(streams[k], cover_any=not cover_any)]
     new, old = (alt, cases) if cover_any else (cases, alt)
@@ -545,14 +586,15 @@ def analyse(root, nshuf, details, cases_path=None, diag=False, cover_any=False):
         for r in REASONS:
             print(f"  excluded {r}: {why[r]}")
         # Attribution (post hoc, reported only): exclusions that rest solely on a non-wearer
-        # incomplete coda that started more than LOOK s before t0 (its end is unbounded).
+        # incomplete coda that started more than LOOK s before t0 (it can still matter only
+        # under the earlier unbounded rule or within LOOK + REACH s).
         far = sum(1 for c in cs if c["reason"] == "coda end unknown" and c["c"].complete
                   and all(x.focal == 0 and c["t0"] - x.start > LOOK
                           for x in streams[c["c"].tag, c["c"].rec]
                           if x is not c["c"] and not x.complete and x.start <= c["t0"]
                           and x.end_hi >= c["t0"] - LOOK))
         print(f"    of which blocked only by a non-wearer incomplete coda that started more than "
-              f"{LOOK:g} s before t0 (unbounded end): {far}")
+              f"{LOOK:g} s before t0: {far}")
         print(f"  retained {len(kept)} ({len(o)} overlapped, {len(s)} single) = "
               f"{kn} known outcome + {len(kept) - kn} unknown outcome")
         print(f"  reconciled: {sum(why.values())} + {len(kept)} = {sum(why.values()) + len(kept)}")
@@ -763,13 +805,39 @@ def self_test():
     Dinc = Coda(2, "t", "r", 0, 3.0, [0.19] * 4, 4.0, n=45)
     assert case(C, [W, Dinc, C, R, Z])["reason"] == "coda end unknown"
     # bounded by the next wearer start more than 30 s before t0: no longer relevant
+    global UNBOUNDED
     Wold = Coda(8, "t", "r", 1, -60.0, [0.2] * 4, 3.0, n=50)
     Wnext = _mk(9, 1, -40.0)
     bound_ends([Wold, Wnext, W])
-    assert Wold.end_hi == -40.0
+    assert Wold.end_hi == -50.0  # post hoc fix 6: start + REACH comes first
     assert case(C, [Wold, Wnext, W, D, C, R, Z])["reason"] is None
-    bound_ends([Wold, W])
+    bound_ends([Wold, W])  # next wearer start 1.5
+    assert Wold.end_hi == -50.0 and case(C, [Wold, W, D, C, R, Z])["reason"] is None
+    UNBOUNDED = True  # earlier rule: only the next wearer start bounds it
     assert Wold.end_hi == 1.5 and case(C, [Wold, W, D, C, R, Z])["reason"] == "coda end unknown"
+    UNBOUNDED = False
+    # Post hoc fix 6: an incomplete non-wearer coda ends by start + REACH (10 s). With
+    # t0 = 4.3 it matters only if it started at or after t0 - LOOK - REACH = -35.7
+    # (test points kept off that float edge).
+    for st, want in ((-35.6, "coda end unknown"), (-20.0, "coda end unknown"),
+                     (-35.8, None), (-1000.0, None)):
+        Xf = Coda(6, "t", "r", 0, st, [0.2] * 4, 7.0, n=20)
+        assert Xf.end_hi == st + REACH
+        assert case(C, [Xf, W, D, C, R, Z])["reason"] == want, st
+        UNBOUNDED = True  # earlier rule: any earlier start blocks
+        assert Xf.end_hi == math.inf and case(C, [Xf, W, D, C, R, Z])["reason"] == "coda end unknown"
+        UNBOUNDED = False
+    # the cue itself, a wearer anchor and a partner still abstain whatever the bound
+    for UNBOUNDED in (False, True):
+        assert case(Cinc, [W, D, Cinc, R, Z])["reason"] == "coda end unknown"
+        assert case(C, [Winc, D, C, R, Z])["reason"] == "coda end unknown"
+        assert case(C, [W, Dinc, C, R, Z])["reason"] == "coda end unknown"
+    UNBOUNDED = False
+    # --duration-end: a zero-gap coda with a Duration has a known end but no rhythm match
+    Cd = Coda(3, "t", "r", 0, 3.5, read_gaps(zr, 5), 5.0, n=5, dur=0.8)
+    assert Cd.complete and not Cd.rhythm and abs(Cd.end - 4.3) < 1e-12
+    assert case(Cd, [W, D, Cd, R, Z])["reason"] is None
+    assert not same_rhythm(Cd, C)
     assert not same_rhythm(Cinc, Coda(4, "t", "r", 0, 9.0, [0.2] * 4, 5.0, n=9))
     # 12. Post hoc fix 3: exact IPI band edges. A pair exactly 0.10 ms apart is a close
     #     voice (inclusive edge); one 1/120 ms grid step further is not.
@@ -816,7 +884,8 @@ def self_test():
             assert verdict(bd, ds, res, p, dom) == "evidence gap"
     print("self-test passed: selection path, look-ahead, partner screens, wearer rules, "
           "duplicates, coverage, features, incomplete gap vectors, wearer running into the cue, "
-          "exact IPI band edges, 30 s coverage rule, stored 0 gaps, verdict direction")
+          "exact IPI band edges, 30 s coverage rule, stored 0 gaps, 10 s end bound (and the earlier "
+          "unbounded rule), Duration-end sensitivity, verdict direction")
 
 
 def main():
@@ -832,9 +901,13 @@ def main():
                     help="sensitivity: earlier coverage rule (any later coda in the REC)")
     ap.add_argument("--zero-gaps-real", action="store_true",
                     help="sensitivity: earlier rule, a stored 0 ICI is a real 0 s gap")
+    ap.add_argument("--unbounded-end", action="store_true",
+                    help="sensitivity: earlier rule, an incomplete non-wearer coda's end is unbounded")
+    ap.add_argument("--duration-end", action="store_true",
+                    help="sensitivity: a zero-gap coda ends at TsTo + S19A Duration")
     a = ap.parse_args()
-    global ZERO_REAL
-    ZERO_REAL = a.zero_gaps_real
+    global ZERO_REAL, UNBOUNDED, DURATION_END
+    ZERO_REAL, UNBOUNDED, DURATION_END = a.zero_gaps_real, a.unbounded_end, a.duration_end
     if a.self_test:
         self_test()
         return
