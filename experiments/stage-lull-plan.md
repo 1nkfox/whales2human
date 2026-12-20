@@ -161,3 +161,10 @@ error near .05, also count **every** shift combination for both calf
 comparisons, adding block scores in two halves. This refines the same
 diagnostic on one date. The .05 candidate gate applies to the primary
 comparison, with no selection decision on the persistence check.
+
+Both implementations found 391,293,632/8,001,504,000 (.04890) on calf
+persistence, just below .05, and .05946 for the failed primary adjustment.
+Check how stable that descriptive fraction is when each block is omitted,
+plus the same ±.5 s shifts and adult comparison for persistence as for
+Common. These are robustness checks on the same correction, with no new
+prediction or change in verdict.

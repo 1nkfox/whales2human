@@ -1,8 +1,9 @@
 """Independently reconstruct T-337 decisions, predictions and monotone bounds."""
 import argparse
+from bisect import bisect_left
 import csv
 from decimal import Decimal
-from itertools import accumulate
+from itertools import accumulate, product
 from math import dist, fsum, log
 from pathlib import Path
 import sys
@@ -113,6 +114,23 @@ def read(path):
     return cases
 
 
+def count_shifts(keys, x, residual):
+    # Enumerate alternating blocks in separate lists. Squared adjustments
+    # cancel, so only the inner product with the residual matters.
+    ids = [k[2] for k in keys]
+    options = []
+    for block in sorted(set(ids)):
+        indices = [i for i, b in enumerate(ids) if b == block]
+        options.append([fsum(residual[i]*x[j] for i, j in
+                             zip(indices, indices[s:]+indices[:s]))
+                        for s in range(len(indices))])
+    target = fsum(g[0] for g in options)-len(x)*1e-12/(2*log(1.25))
+    right = sorted(map(fsum, product(*options[1::2])))
+    left = list(map(fsum, product(*options[::2])))
+    total = sum(len(right)-bisect_left(right, target-a) for a in left)
+    print("exact rotations", total, "/", len(left)*len(right))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
@@ -143,6 +161,8 @@ def main():
             steps, remaining = nnls(design, common-y)
             bound = np.mean((common-y)**2) - remaining**2/len(y)
             print("best monotone gain %.9f, positive steps" % bound, sum(steps > 1e-10))
+            count_shifts(keys, x, common-y)
+            count_shifts(keys, x, -y)
     if cases:
         raise ValueError(f"Unexpected rows: {list(cases)[:5]}")
 

@@ -211,6 +211,16 @@ def rotate(x, residual, blocks, gain):
     else:
         draws = sum(rng.choice(a, 9999) for a in options)/len(x)
         gains = np.r_[gain, draws]
+        # Enumerate every combination without materializing the full product.
+        left = right = np.zeros(1)
+        for a in sorted(options, key=len, reverse=True):
+            left = np.add.outer(left, a).ravel()
+            if len(left) > len(right):
+                left, right = right, left
+        right.sort()
+        cut = (gain-1e-12)*len(x)-left
+        hits = np.sum(len(right)-np.searchsorted(right, cut))
+        print("exact rotations", hits, "/", len(left)*len(right))
     print("rotation", np.sum(gains >= gain-1e-12), "/", len(gains),
           "mean %.8f" % gains.mean(), "movable", sum(len(g) for g in groups if np.ptp(x[g]) > 0))
 
