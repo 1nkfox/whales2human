@@ -84,10 +84,11 @@ class Trial:
     def pace(self):
         return log1p((self.a.start - self.previous_a.end) / 1000)
 
-    def inputs(self):
+    def inputs(self, onset=False):
+        motion = self.previous_b if onset else self.b
         return [log1p((self.b.start - self.previous_b.end) / 1000),
-                *self.b.features(), self.b.depth**2, *self.a.features(),
-                abs(self.b.depth - self.a.depth), log1p(self.age / 1000)]
+                *motion.features(), motion.depth**2, *self.a.features(),
+                abs(motion.depth - self.a.depth), log1p(self.age / 1000)]
 
 
 def select(series, group, shift=0):
@@ -138,8 +139,11 @@ def select(series, group, shift=0):
     return trials
 
 
-def arrays(rows):
-    return np.array([r.inputs() for r in rows]), np.log1p([min(600, r.wait) for r in rows])
+def arrays(rows, onset=False):
+    x = np.array([r.inputs(onset) for r in rows])
+    assert np.isfinite(x).all()
+    waits = [(r.following.start - r.b.start) / 1000 if onset else r.wait for r in rows]
+    return x, np.log1p(np.minimum(600, waits))
 
 
 def ridge(x, y):
@@ -159,7 +163,7 @@ def weights(rows):
     return np.array([1 / (len(counts) * counts[r.b.tag]) for r in rows])
 
 
-def rotations(rows, base, y):
+def rotations(rows, base, y, context=None):
     # Each sender contributes a vector of weighted losses, one per offset.
     # Combine by addition so even the three-tag development group is exact.
     losses = np.zeros(1)
@@ -171,12 +175,21 @@ def rotations(rows, base, y):
         ids = {a: i for i, a in enumerate(order)}
         positions = [ids[rows[i].a] for i in idx]
         gaps = np.array([values[a] for a in order])
+        if context:
+            x = arrays([rows[i] for i in idx])[0]
+            attrs = np.array([a.features() for a in order])
         loss = []
         for k in range(len(order)):
-            pred = clip(base[idx] + 0.1 * np.roll(gaps, k)[positions])
+            if context:
+                x[:, 5:8] = np.roll(attrs, k, axis=0)[positions]
+                x[:, 8] = abs(x[:, 2] - x[:, 6])
+                pred = clip(context(x))
+            else:
+                pred = clip(base[idx] + 0.1 * np.roll(gaps, k)[positions])
             loss.append(w[idx] @ (pred - y[idx])**2)
         losses = np.add.outer(losses, loss).ravel()
-    print("rotation tail", np.count_nonzero(losses <= losses[0] + 1e-12),
+    print("context" if context else "pace", "rotation tail",
+          np.count_nonzero(losses <= losses[0] + 1e-12),
           "/", losses.size, "mean loss", round(losses.mean(), 8))
 
 
@@ -217,10 +230,10 @@ def diagnostics(rows, c, y, b_gap, train_mean, gain):
         print("hour deletions", len(gains), round(min(gains), 8), round(max(gains), 8))
 
 
-def score(rows, history, context, train_mean, details=False, checks=True):
+def score(rows, history, context, train_mean, details=False, checks=True, onset=False):
     if not rows:
         return
-    x, y = arrays(rows)
+    x, y = arrays(rows, onset)
     c = context(x)
     change = 0.1 * (np.array([r.pace for r in rows]) - x[:, 0])
     pred = clip(np.column_stack([history(x[:, :5]), c, c + change, c - change]))
@@ -236,7 +249,7 @@ def score(rows, history, context, train_mean, details=False, checks=True):
               "gain", f"{mse[1] - mse[2]:+.8f}", "wins/losses",
               sum(gain[idx] > 1e-12), sum(gain[idx] < -1e-12))
 
-    show("H C F opposite", list(range(len(rows))))
+    show("onset H C F opposite" if onset else "H C F opposite", list(range(len(rows))))
     if not checks:
         return
     for tag in sorted({r.b.tag for r in rows}):
@@ -253,6 +266,15 @@ def score(rows, history, context, train_mean, details=False, checks=True):
             print("trial", r.b.key, r.a.key, r.previous_b.key, r.previous_a.key,
                   r.following.key, int(r.earlier), f"{r.wait:.3f}",
                   *(f"{v:.9f}" for v in np.expm1(p)), f"{g:+.9f}")
+    earlier = [i for i, r in enumerate(rows) if r.earlier]
+    omissions = []
+    for key in sorted({rows[i].a.key for i in earlier}):
+        keep = [i for i in earlier if rows[i].a.key != key]
+        if keep:
+            omissions.append((weights([rows[i] for i in keep]) @ gain[keep], key))
+    if omissions:
+        print("earlier deletion range", *min(omissions), *max(omissions))
+    rotations(rows, None, y, context)
 
 
 def main():
@@ -266,11 +288,14 @@ def main():
     x, y = arrays(train)
     history, context = ridge(x[:, :5], y), ridge(x, y)
     train_mean = np.mean([r.pace for r in train])
+    x0, y0 = arrays(train, onset=True)
+    history0, context0 = ridge(x0[:, :5], y0), ridge(x0, y0)
     for group in GROUPS:
         if group != "sw05_199" and not args.test:
             break
         rows = train if group == "sw05_199" else select(series, group)
         score(rows, history, context, train_mean, args.details)
+        score(rows, history0, context0, train_mean, checks=False, onset=True)
         for shift in (-10000, 10000):
             score(select(series, group, shift), history, context, train_mean, checks=False)
 

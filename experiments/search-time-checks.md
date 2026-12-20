@@ -48,3 +48,15 @@ Three post hoc checks on these same observations:
   and keep age fixed. Compare C to these decoys with the frozen fit.
   This checks alignment of A's attributes conditional on its timing.
   It cannot test the value of age itself or eliminate shared dive state.
+
+The onset comparison also lost (1.56111 to 1.72984 and 1.32358 to
+1.34876). The earlier subset changed sign on deleting one A per date.
+Context rotations equalled or beat C in 123/168 and 19/306 cases.
+All primary detail lines agreed byte for byte with the locked run.
+
+Finally, inspecting quality fields after scoring showed that 57/58 and
+78/84 test cases had classifications on all five marks. Only 24 and 4
+had fine-filter flags on both current marks. Report a retrospective
+restriction to the classified five-mark sets with forecasts fixed.
+Never use class values as features or skip over excluded marks. The
+fine subset is too small to resolve attribution.
