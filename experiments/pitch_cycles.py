@@ -36,10 +36,11 @@ def checked(folder, name):
 
 def rows(folder, name, tags):
     data = defaultdict(list)
+    days = {t[:3] for t in tags}
     with checked(folder, name).open(encoding="utf-8-sig", newline="") as stream:
         for i, row in enumerate(csv.DictReader(stream), 2):
             tag = row["REC"][2:6]
-            if tag[:3] not in {t[:3] for t in tags}:
+            if tag[:3] not in days:
                 continue
             gaps = tuple(Decimal(row[f"ICI{k}"]) for k in range(1, min(int(row["nClicks"]), 41))
                          if f"ICI{k}" in row)
@@ -93,6 +94,8 @@ class Trial:
     cue: float
     agreement: str
     similar: bool
+    clear: bool
+    partner: int
     x: tuple
     y: tuple
 
@@ -102,19 +105,71 @@ class Trial:
         return "078a" if self.tag == "085a" else self.tag
 
 
-def similar_gaps(a, b, ms):
-    return len(b) >= 2 and max(abs(a[k] - b[k]) for k in (0, 1)) * 1000 <= ms
+def similar_gaps(a, b, ms, n=2):
+    return len(b) >= n and all(abs(a[k] - b[k]) * 1000 <= ms for k in range(n))
+
+
+def click_index(calls):
+    return sorted((t, i) for i, _, start, gaps in calls
+                  for t in accumulate(gaps, initial=start))
+
+
+def competing(marks, row, start, tick):
+    lo = bisect_left(marks, (start - Decimal(".1"),))
+    hi = bisect_right(marks, (Decimal(tick) / 10, float("inf")))
+    return any(j != row for _, j in marks[lo:hi])
+
+
+def partners(calls):
+    """Audit only. Find runs of time offsets without consulting role or motion."""
+    links = defaultdict(list)
+    total = decoys = 0
+    for tag in TRAIN:
+        for alt in sorted(calls):
+            if alt == tag or alt[:3] != tag[:3]:
+                continue
+            def openings(key):
+                return [v for v in calls[key] if len(v[3]) >= 4 and min(v[3][:4]) > 0]
+
+            other = openings(alt)
+            matches = [(round(b[2] - a[2]), a, b) for a in openings(tag) for b in other
+                       if similar_gaps(a[3], b[3], 2, 4)]
+            counts = Counter(k for k, _, _ in matches)
+            best = counts.most_common(2)
+            if not best or best[0][1] < 5 or (len(best) > 1 and best[0][1] == best[1][1]):
+                continue
+            peak, size = best[0]
+            total += size
+            decoys += sum(n for k, n in counts.items() if 1 <= abs(k - peak) <= 10)
+            for k, a, b in matches:
+                if k == peak:
+                    links[a[0]].append(b)
+                    links[b[0]].append(a)
+    print(f"Offset check: {total} at peaks, {decoys} across 20 displaced bins per pair")
+    confirmed = {}
+    for i, linked in links.items():
+        if len(linked) != 1:
+            continue
+        j, r, t, g = linked[0]
+        if len(links[j]) != 1 or r["Focal"] != "1.0" or r["Whale"] != "1":
+            continue
+        if max(sum(g[:4]), sum(links[j][0][3][:4])) > 1:
+            continue
+        if not competing(click_index(calls[r["Tag"][2:]]), j, t, ceil(t * 10) + 10):
+            confirmed[i] = j
+    return confirmed
 
 
 def select(folder, tags):
     calls = rows(folder, "retagged/dswp-2014-2016-retagged-maor-2025.csv", tags)
     original = rows(folder, "S01/sperm-whale-dialogues.csv", TRAIN)
+    paired = partners(calls)
     trials = []
-    print("tag   starts other_excluded prefix competing coverage spacing scored recordings")
+    print("tag   starts role_excluded prefix competing coverage spacing scored REC_labels")
     for tag in tags:
         sensor = tag_data(folder, tag)
-        marks = sorted((t, i) for i, _, start, gaps in calls[tag]
-                       for t in accumulate(gaps, initial=start))
+        marks = click_index(calls[tag])
+        old_marks = click_index(original[tag])
         starts = [(t * 10, i, r["Focal"] == "1.0") for i, r, t, _ in calls[tag]]
         other = [g for alt in calls if alt != tag and alt[:3] == tag[:3]
                  for _, _, _, g in calls[alt]]
@@ -129,9 +184,7 @@ def select(folder, tags):
                 dropped["prefix"] += 1
                 continue
             tick = ceil(t * 10) + 10
-            lo = bisect_left(marks, (t - Decimal(".1"),))
-            hi = bisect_right(marks, (Decimal(tick) / 10, float("inf")))
-            if any(j != i for _, j in marks[lo:hi]):
+            if competing(marks, i, t, tick):
                 dropped["competing"] += 1
                 continue
             first = tick - 320
@@ -143,16 +196,23 @@ def select(folder, tags):
                 continue
             last = tick
             recordings.add(r["REC"])
-            roles = [s["Whale"] for _, s, u, h in original[tag]
-                     if s["REC"] == r["REC"] and abs(t-u)*1000 <= 1 and similar_gaps(g, h, 1)]
-            agreement = "same" if roles == [r["Whale"]] else "conflict" if roles else "missing"
+            matched = [(j, s) for j, s, u, h in original[tag]
+                       if abs(t-u)*1000 <= 1 and similar_gaps(g, h, 1)]
+            agreement, clear = "missing", False
+            if len(matched) == 1 and matched[0][1]["Whale"] == r["Whale"]:
+                j, s = matched[0]
+                agreement = "same" if s["REC"] == r["REC"] else "suffix"
+                clear = not competing(old_marks, j, t, tick)
+            elif matched:
+                agreement = "conflict"
             similar = any(similar_gaps(g, h, 2) for h in other)
             # Placebo target ends at ceil(10*t)-1, strictly before onset.
             windows = ((tick, False), (tick - 111, False), (tick, True))
             x = tuple(features(sensor, starts, k, i, half) for k, half in windows)
             y = tuple(motion(sensor[k+1:k+101, 1], half) for k, half in windows)
             trials.append(Trial(tag, i, tick, -log2(float(sum(g[:2]))),
-                                agreement if tag != TEST else "NA", similar, x, y))
+                                agreement if tag != TEST else "NA", similar, clear,
+                                paired.get(i, 0), x, y))
         print(tag, len(starts), *(dropped[k] for k in ("role", "prefix", "competing",
                                                        "coverage", "spacing")),
               len(starts) - dropped.total(), len(recordings))
@@ -176,13 +236,13 @@ def evaluate(trials, transfer, variant=0, draws=0, events=False):
     x = np.array([s.x[variant] for s in trials])
     y = np.array([s.y[variant] for s in trials])
     scored = (tag == TEST) if transfer else (tag != TEST)
-    folds = [(~test, test) for u in np.unique(group[scored]) for test in [group == u]]
+    tests = [group == u for u in np.unique(group[scored])]
     by_date = {d: tag == d for d in dict.fromkeys(tag[scored])}
 
     def predict(matrix):
         estimates = np.full(len(y), np.nan)
-        for train, test in folds:
-            estimates[test], _ = ridge(matrix[train], matrix[test], y[train])
+        for test in tests:
+            estimates[test], _ = ridge(matrix[~test], matrix[test], y[~test])
         return estimates
 
     def mean_error(predictions):
@@ -198,6 +258,12 @@ def evaluate(trials, transfer, variant=0, draws=0, events=False):
           f"+tempo={added:.8f} gain={gain:+.3%} slope={slope:+.6f}")
     if not draws:
         return
+    up = y > x[:, 0]
+    for label, prediction in (("History", base), ("+tempo", sound)):
+        mae = np.mean([abs(prediction[m] - y[m]).mean() for m in by_date.values()])
+        correct = ((prediction > x[:, 0]) == up)[scored].sum()
+        print(f"{label} MAE={mae:.8f} direction={correct}/{scored.sum()} "
+              f"({up[scored].sum()} increases)")
     print("tag   n cue_sd   persistence   history      +tempo       helped hurt tied")
     for d, m in by_date.items():
         delta = errors[m, 1] - errors[m, 2]
@@ -215,6 +281,13 @@ def evaluate(trials, transfer, variant=0, draws=0, events=False):
         flips = [np.dot(sign, contributions) for sign in product((-1, 1), repeat=len(contributions))]
         tail = sum(v >= sum(contributions) - 1e-12 for v in flips)
         print(f"Supported wearer groups {supported}/{len(contributions)}, sign flips {tail}/{len(flips)}")
+        # Keep the original out-of-group forecasts. This is a retrospective subset.
+        paired = np.array([s.partner > 0 for s in trials])
+        for d, m in by_date.items():
+            idx = m & paired
+            if idx.any():
+                print("Paired", d, idx.sum(), "history and tempo MSE",
+                      *(f"{v:.8f}" for v in errors[idx, 1:].mean(axis=0)))
     blocks = []
     for j, s in enumerate(trials):
         if j == 0 or s.tag != trials[j-1].tag or s.tick - trials[j-1].tick > 1200:
@@ -233,11 +306,11 @@ def evaluate(trials, transfer, variant=0, draws=0, events=False):
           f"mean MSE {np.mean(rotated):.8f}, as good {tail}/{draws}, "
           f"corrected tail {(1+tail)/(1+draws):.3f}")
     if events:
-        print("tag,row,tick,tempo_log2,s01,other_tag,observed,persistence,history,with_tempo,"
+        print("tag,row,tick,tempo_log2,s01,s01_clear,other_tag,partner_row,observed,persistence,history,with_tempo,"
               "history_sq_error,tempo_sq_error")
         for j in np.flatnonzero(scored):
             s = trials[j]
-            print(s.tag, s.row, s.tick, f"{s.cue:.8f}", s.agreement, int(s.similar),
+            print(s.tag, s.row, s.tick, f"{s.cue:.8f}", s.agreement, int(s.clear), int(s.similar), s.partner,
                   *(f"{v:.8f}" for v in (y[j], x[j, 0], base[j], sound[j], *errors[j, 1:])), sep=",")
 
 
@@ -250,7 +323,7 @@ def main():
     trials = select(args.folder, TRAIN + ((TEST,) if args.transfer else ()))
     dev = [s for s in trials if s.tag != TEST]
     print("Development S01 agreement", dict(Counter(s.agreement for s in dev)),
-          "other-tag flags", sum(s.similar for s in dev))
+          "clear", sum(s.clear for s in dev), "other-tag flags", sum(s.similar for s in dev))
     if args.transfer and len(dev) == len(trials):
         print("No transfer opportunities")
         return
@@ -263,9 +336,11 @@ def main():
     largest = Counter(s.tag for s in dev).most_common(1)[0][0]
     print("Refit without", largest)
     evaluate([s for s in trials if s.tag != largest], args.transfer)
-    print("Refit excluding development cases with different/missing S01 roles or similar openings")
+    print("Original check: exact REC and role, no other-tag lookalike")
     evaluate([s for s in trials if s.tag == TEST or (s.agreement == "same" and not s.similar)],
              args.transfer)
+    print("Revised check: matching deployment and role, no S01 competition or other-tag lookalike")
+    evaluate([s for s in trials if s.tag == TEST or (s.clear and not s.similar)], args.transfer)
 
 
 if __name__ == "__main__":
