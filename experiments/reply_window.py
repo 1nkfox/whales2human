@@ -27,6 +27,7 @@ class Case:
     own: float
     later: bool
     features: list
+    lag: float
 
 
 def cases(rec, calls, disputed, count):
@@ -77,12 +78,12 @@ def cases(rec, calls, disputed, count):
             assert 0 <= y < 16
             count["scored"] += 1
             yield Case(rec, j, i, b[k+1][1], y, age, (now-start)/S,
-                       (now-bp[-1])/S, len(past) < len(calls[i][1]), x)
+                       (now-bp[-1])/S, len(past) < len(calls[i][1]), x, (b[k+1][0]-now)/S)
 
 
-def distribution(train, test):
+def distribution(train, test, pseudo=.5):
     dist = cdist([r.features for r in test], [r.features for r in train], "sqeuclidean")
-    freq = .5+np.exp(-.5*dist)@np.eye(16)[[r.y for r in train]]
+    freq = pseudo+np.exp(-.5*dist)@np.eye(16)[[r.y for r in train]]
     return freq/freq.sum(axis=1, keepdims=True)
 
 
@@ -100,10 +101,6 @@ def score(train, rows):
     p = distribution(train, rows)
     y = np.array([r.y for r in rows])
     age = np.array([r.age for r in rows])
-    groups = defaultdict(list)
-    for i, r in enumerate(rows):
-        groups[r.file].append(i)
-
     def cost(q):
         return -np.log2(q[np.arange(len(y)), y]/q.sum(axis=1))
 
@@ -111,7 +108,16 @@ def score(train, rows):
     losses = [cost(p), cost(p*full), cost(p*profile(age, dip=False)),
               cost(p*profile(age, peak=False)), cost(p*profile([r.own for r in rows])),
               cost(p*profile([r.onset-1 for r in rows]))]
-    rotated = losses[1].copy()
+    rotated = rotate_loss(p, full, rows, y)
+    return np.column_stack(losses+[rotated])
+
+
+def rotate_loss(p, full, rows, y):
+    groups = defaultdict(list)
+    for i, r in enumerate(rows):
+        groups[r.file].append(i)
+
+    rotated = -np.log2((p*full)[np.arange(len(y)), y]/(p*full).sum(axis=1))
     for idx in groups.values():
         if len(idx) == 1:
             continue
@@ -120,7 +126,47 @@ def score(train, rows):
             use = [k for k in idx if k != j]
             q = full[use]*p[j]
             rotated[j] = -np.log2(q[:, y[j]]/q.sum(axis=1)).mean()
-    return np.column_stack(losses+[rotated])
+    return rotated
+
+
+def challenge(days, data):
+    print("diagnostic day active wins losses history dip fixed B onset rotated",
+          "fixed+A B+A light-history light-full light-dip")
+    scores = []
+    windows = []
+    for day in days:
+        rows = data[day]
+        if not rows:
+            continue
+        train = [r for d in DEV if d != day for r in data[d]]
+        p = distribution(train, rows)
+        light = distribution(train, rows, .05)
+        age = np.array([r.age for r in rows])
+        y = np.array([r.y for r in rows])
+        at = np.arange(len(y))
+
+        def cost(q):
+            return -np.log2(q[at, y]/q.sum(axis=1))
+
+        dip = profile(age, peak=False)
+        peak = profile(age, dip=False)
+        fixed = profile(np.ones(len(y)), peak=False)
+        own = profile([r.own for r in rows], peak=False)
+        onset = profile([r.onset-1 for r in rows], peak=False)
+        rotated = rotate_loss(p, dip, rows, y)
+        loss = np.column_stack([cost(p), cost(p*dip), cost(p*fixed), cost(p*own),
+                                cost(p*onset), rotated, cost(p*fixed*dip), cost(p*own*dip),
+                                cost(light), cost(light*profile(age)), cost(light*dip)])
+        gains = loss[:, 0]-loss[:, 1]
+        scores.append(loss.mean(axis=0))
+        print("dip", day, sum(age < 2), sum(gains > 1e-10), sum(gains < -1e-10),
+              *scores[-1].round(6))
+        offset = np.array([r.lag+r.age for r in rows])
+        windows.append([sum((offset >= .25) & (offset < 2)), np.sum(p*(1-dip)/.414),
+                        sum((offset >= 2.5) & (offset < 3.5)), np.sum(p*(peak-1)/.432)])
+        print("windows", day, *np.round(windows[-1], 4))
+    print("challenge", days[0], *np.mean(scores, axis=0).round(6))
+    print("counts dip peak", days[0], *np.sum(windows, axis=0).round(4))
 
 
 def report(days, data, details):
@@ -170,6 +216,7 @@ def main():
     print("day n A files wins", NAMES)
     for days in (DEV, TRANSFER, [BIRTH], [GREEDY]):
         report(days, data, args.details)
+        challenge(days, data)
         top = Counter((d, r.file) for d in days for r in data[d]).most_common(1)
         if top:
             (d, rec), size = top[0]
