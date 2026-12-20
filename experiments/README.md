@@ -93,6 +93,42 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Two-buoy pace test
+
+[Plan](array-pace-plan.md) · [analysis](array_pace.py) · [result](../theories/current/array-pace.md).
+Use [S09](../SOURCES.md#s09-whalesonic). Place the six original HDF5
+files named in the [sample manifest](array-pace.sha256) in an external
+directory `D`, or use the [optional range reader](array_download.py)
+below with curl. It requests selected chunks from ETH, stores about
+3.1 GB of decoded arrays outside the checkout and skips existing files.
+The analysis validates every slice. Tested on Python 3.14.8.
+
+```sh
+python3 -m venv "$D/array-env"
+P="$D/array-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 h5py==3.16.0
+# Omit both download commands if using complete local HDF5 files.
+"$P" -I experiments/array_download.py "$D"
+"$P" -I experiments/array_download.py "$D" --transfer
+"$P" -I experiments/array_pace.py "$D" --details
+"$P" -I experiments/array_pace.py "$D" --transfer --details
+"$P" -I experiments/array_pace.py "$D" --reset --details
+"$P" -I experiments/array_pace.py "$D" --transfer --reset --details
+```
+
+Manifest keys are the recording stem, recorder, start second and length
+in seconds. Hash the C-order little-endian float32 sample bytes, channel
+order Tetra-A, B, C, Top under `recorders/Rec-*/channels`, 100 kHz,
+before filtering and without an array header. Each `trial` line reports
+date, minute start in seconds, two local path IDs, latest A, B anchor,
+B return, two witness offsets, observed and baseline gaps, A and B
+fractional changes, full witness flag and witness return. Times and
+gaps after path IDs are sample indices or differences within the minute.
+Offsets are witness minus primary, measured at latest A and estimated
+from B history. Expect 32 development and 25 transfer cases, transfer
+MAE 45.340 → 45.955 ms, rotation tail .691. The optional reset changes
+coverage, leaving the same scored cases.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
