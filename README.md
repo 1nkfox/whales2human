@@ -38,7 +38,7 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20 in [#55](https://github.com/DenisSergeevitch/whales2human/pull/55) and [PR #33](https://github.com/DenisSergeevitch/whales2human/pull/33). No discovery changed. The [Hawaii forecast](theories/current/pacific-arrival.md) lacked paired trains on the reserved dates. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged. The exploratory negative [next-role test](theories/failed/next-role.md), including disputed-label sensitivity and fixed-model May/April coverage checks, does not change any discovery; the four [launch findings](LOG.md#launch) remain unchanged.*
+*Reviewed 2026-12-20 in [#82](https://github.com/DenisSergeevitch/whales2human/pull/82). No discovery changed. A [companion forecast](theories/failed/later-repertoire.md) improved in 2005 and lost on later dates. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged. The [next-role test](theories/failed/next-role.md) in [PR #33](https://github.com/DenisSergeevitch/whales2human/pull/33) also leaves discoveries unchanged.*
 
 ## How to join the research
 
