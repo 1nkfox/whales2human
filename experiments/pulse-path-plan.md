@@ -248,3 +248,10 @@ interval every advantage before using any individual counterexample.
   in each set, if any. This can demonstrate a failure of the common
   interval measurement on specific waveforms. It cannot prove what
   produced them. Keep all prior scores.
+
+The December 1 survivor at sample 4460494 cleared the unchanged-gap
+bound by only 0.027 in the original band. Check all survivors with a
+0.1-sample grid using polyphase interpolation on each filtered trace,
+keeping the first templates and ±2 sample tolerance. Keep both scores
+and flag every case where this extra freedom reaches 0.65 in either
+band. This sensitivity is exploratory too.

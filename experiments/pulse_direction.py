@@ -21,10 +21,30 @@ def similarities(sides, starts, lag, change):
     return np.array(result)
 
 
+def diagnostics(lags, choices, values):
+    """Post-score challenges. Rotate within 0.50 ms bins and let hindsight pick."""
+    s = values.mean(axis=2)
+    groups = np.array(lags)//50
+    rate = np.array(choices, dtype=float)
+    oracle = np.empty(len(rate))
+    movable = 0
+    for g in np.unique(groups):
+        take = groups == g
+        block = rate[take]
+        if block.min() != block.max():
+            movable += len(block)
+        if len(block) > 1:
+            rate[take] = (block.sum()-block)/(len(block)-1)
+        oracle[take] = s[take, :2].mean(axis=0).max()
+    shifted = s[:, 0]+rate*(s[:, 1]-s[:, 0])
+    long = s[np.array(lags) >= 150, :3]
+    return movable, np.array([shifted.mean(), oracle.mean()]), long
+
+
 def measure(data, buoy, details):
     top, *sides = waves = [sosfilt(BAND, row) for row in data]
     counts = {"edges": 0, "repeats": 0, "inverted": 0}
-    scores, losses, choices = [], [], []
+    scores, losses, choices, lags = [], [], [], []
     other = "A" if buoy == "C" else "C"
     for t, u, sim in repeats(top, counts):
         if sim > -.80:
@@ -39,6 +59,7 @@ def measure(data, buoy, details):
         twice = 2*first.mean()
         use = abs(twice+p) <= 2
         choices.append(use)
+        lags.append(lag)
         forecasts = [0, p, p if use else 0, p if abs(twice-p) <= 2 else 0,
                      swapped if abs(twice+swapped) <= 2 else 0]
         # First look at later side waveforms. No gate on their similarity.
@@ -65,7 +86,7 @@ def measure(data, buoy, details):
     print("zero echo choice reverse swapped shifted", means.mean(axis=1).round(5))
     if losses:
         print("timing MAE, zero echo choice", np.mean(losses, axis=0).round(3))
-    return n, k, means
+    return n, k, means, diagnostics(lags, choices, values)
 
 
 def run(args):
@@ -80,7 +101,12 @@ def run(args):
         return
     both = []
     for b in DEPTH:
-        n, k, table = zip(*(results[d, b] for d in keep))
+        n, k, table, checks = zip(*(results[d, b] for d in keep))
+        movable, bins, long = zip(*checks)
+        print(b, "mixed bins, rotated and hindsight", sum(movable), np.mean(bins, axis=0).round(5))
+        print(b, "long counts", [len(q) for q in long])
+        if all(len(q) for q in long):
+            print("long zero echo choice", np.mean([q.mean(axis=0) for q in long], axis=0).round(5))
         daily = np.array(table)
         both.append(daily)
         print(b, "total and echo", sum(n), sum(k), "date mean", daily.mean(axis=(0, 2)).round(5))
