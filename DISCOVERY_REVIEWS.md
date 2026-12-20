@@ -131,3 +131,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#384](https://github.com/DenisSergeevitch/whales2human/pull/384). No discovery changed. [T-384](theories/failed/third-gap.md) failed both third-gap comparisons.*
 
 *Reviewed 2026-12-21 in [#387](https://github.com/DenisSergeevitch/whales2human/pull/387). No discovery changed. [T-387](theories/current/gap-transfer.md) had only four usable April updates.*
+
+*Reviewed 2026-12-21 in [#404](https://github.com/DenisSergeevitch/whales2human/pull/404). No discovery changed. [T-404](theories/failed/reply-gap-marks.md) found no unmarked wearer codas 0–2 s after another whale's coda in the S04 audio, so missing marks do not explain [T-124](https://github.com/DenisSergeevitch/whales2human/pull/124)'s 2018 shortage.*

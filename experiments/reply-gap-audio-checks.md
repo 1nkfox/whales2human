@@ -1,6 +1,6 @@
 # Gate and alignment before scoring
 
-Committed before any unmarked candidate was counted. Command: `reply_gap_audio.py "$D" --gate`. [Plan](reply-gap-audio-plan.md) · inputs in [reply-gap-audio.sha256](reply-gap-audio.sha256).
+Committed before any unmarked candidate was counted. Command: `reply_gap_audio.py "$D" --gate`. [Plan](reply-gap-audio-plan.md). The plan named a new manifest, `reply-gap-audio.sha256`; the 19 FLAC files turned out byte-identical to the existing [may-audio.sha256](may-audio.sha256) from [#7](https://github.com/DenisSergeevitch/whales2human/pull/7), so the scripts check that manifest and read the FLACs from `$D/S04` beside the worksheets.
 
 All 19 recordings align without an offset: annotated wearer clicks sit on loud transients (median peak 5,658–32,198 times the random-time level). The threshold is 0.5 × the 10th percentile of annotated wearer click peaks in each recording (each has at least 20 wearer clicks).
 

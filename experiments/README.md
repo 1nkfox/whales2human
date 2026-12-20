@@ -2627,3 +2627,29 @@ separate May reader and enumerated training peers and local ratios
 again. It recovered all 77 primary rows and their four errors.
 A numerical search on each linear interval of each guard set checked
 the exact ceilings. All 24 April assignments were recounted.
+
+## Reply gap audio
+
+[T-404](../theories/failed/reply-gap-marks.md) · [Plan](reply-gap-audio-plan.md) · [Gate before scoring](reply-gap-audio-checks.md) · [#404](https://github.com/DenisSergeevitch/whales2human/pull/404).
+
+Put the S04 worksheets from [Other recordings](#other-recordings) and the [matching FLAC files](may-audio.sha256) together under `$D/S04`, as for the [May waveform audit](#may-waveform-audit). Only the 19 recordings with `Focal` labels are read: sw140a 2, 3, 15, 16; sw140b 11, 12, 13, 14, 25, 27; sw143a 1–9. T-124's code comes from its own branch, pinned and checked by SHA-256. From the repository root, with `D` set to an absolute path, run
+
+```sh
+mkdir -p "$D/t124"
+git fetch https://github.com/siriusfreak/whales2human research/reply-direction
+for f in reply_direction_2018.py reply_direction.py ipi_roles.py inputs.sha256; do
+  git show 8cfb5a91c729ed128965186296cb033e516f24f1:experiments/$f > "$D/t124/$f"
+done
+python3 -m venv "$D/gap-env"
+P="$D/gap-env/bin/python"
+"$P" -m pip install numpy==2.3.5 scipy==1.16.3 soundfile==0.13.1 xlrd==2.0.2
+"$P" -I experiments/reply_gap_audio.py "$D" --gate
+"$P" -I experiments/reply_gap_audio.py "$D"
+"$P" -I experiments/reply_gap_audio.py "$D" --sensitivity
+"$P" -I experiments/reply_gap_audio.py "$D" --cases
+"$P" -I experiments/reply_gap_audio.py "$D" --posthoc
+"$P" -I experiments/reply_gap_audio_check.py "$D"
+"$P" -I experiments/reply_gap_audio_check.py "$D" --posthoc
+```
+
+Tested with Python 3.13.3. Each run takes about 10 s and needs about 4.5 GB of memory, because whole recordings are filtered at once. Both scripts check SHA-256 for the worksheets, the FLACs and T-124's files. Expect the gate at 230/239 and 53/54. Expect 4 unmarked candidates, after a non-wearer coda 0 overlapping, 0 quick and 1 later, against 45, 28 and 26 annotated wearer codas. Expect Fisher p 1.0000, the rerun at 0.625 (0.348–0.882) and the decision "the 2018 shortage is not missing marks". `--sensitivity` prints the four rows of the report table. `--cases` lists no quick candidates. `--posthoc` is the click-by-click check added after scoring: 0 quick candidates, and loud unmarked clicks 1 quick against 12 later (1 against 18 at threshold 0.3). The recount prints the same figures to six decimals. No manual steps beyond the downloads.

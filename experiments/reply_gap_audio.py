@@ -1,7 +1,7 @@
-"""Usage: python3 -I experiments/reply_gap_audio.py DATA_DIR [--gate | --sensitivity | --cases]
+"""Usage: python3 -I experiments/reply_gap_audio.py DATA_DIR [--gate | --sensitivity | --cases | --posthoc]
 
 Checks the S04 audio for loud, unmarked wearer codas after another whale's coda (T-404).
-DATA_DIR holds S04/*.xls, S04audio/*.flac and t124/ with T-124's reply_direction_2018.py,
+DATA_DIR holds S04/*.xls and the matching S04/*.flac, and t124/ with T-124's reply_direction_2018.py,
 reply_direction.py, ipi_roles.py and inputs.sha256 from commit 8cfb5a9. SHA-256 digests are
 checked before parsing. Requires NumPy, SciPy, soundfile and xlrd. Nothing is written.
 See reply-gap-audio-plan.md.
@@ -90,7 +90,7 @@ class Recording:
     def __init__(self, data, name, codas, rows, sig, voice):
         self.name, self.tag, self.codas = name, name[:6], codas
         verify_audio(data, name)
-        self.env, self.maxed, self.rate = envelope(data / "S04audio" / f"{name}.flac")
+        self.env, self.maxed, self.rate = envelope(data / "S04" / f"{name}.flac")
         self.spans = [(c[0], c[-1]) for _, _, c in rows]
         # Voice-checked wearer rows, exactly as T-124 selects them.
         wearer = [clicks for focal, ipi, clicks in rows if focal and (
@@ -124,28 +124,41 @@ class Recording:
     def wearer_peaks(self):
         return self.peaks([t for coda in self.wearer for t in coda], self.offset)
 
-    def candidates(self, threshold, gap):
+    def picks(self, threshold):
         index, _ = find_peaks(self.env, height=threshold, distance=round(SPACING * self.rate))
-        times = index / self.rate - self.offset
-        groups, current = [], []
-        for t in times:
-            if current and t - current[-1] > gap:
-                groups.append(current)
-                current = []
-            current.append(t)
-        if current:
-            groups.append(current)
-        keep = [g for g in groups if CLICKS[0] <= len(g) <= CLICKS[1] and g[-1] - g[0] <= SPAN]
-        return keep, sum(len(g) > CLICKS[1] or g[-1] - g[0] > SPAN for g in groups)
+        return index / self.rate - self.offset
+
+    def candidates(self, threshold, gap):
+        return grouped(self.picks(threshold), gap, lambda a, b: False)
 
     def marked(self, group):
         return any(group[0] <= b + WIDEN and group[-1] >= a - WIDEN for a, b in self.spans)
 
+    def loose(self, threshold, gap):
+        """Post hoc: drop clicks inside annotated spans, regroup the rest, never across a span."""
+        times = [t for t in self.picks(threshold)
+                 if not any(a - WIDEN <= t <= b + WIDEN for a, b in self.spans)]
+        between = lambda t1, t2: any(t1 < a - WIDEN and b + WIDEN < t2 for a, b in self.spans)
+        return (*grouped(times, gap, between), times)
+
+
+def grouped(times, gap, split):
+    groups, current = [], []
+    for t in times:
+        if current and (t - current[-1] > gap or split(current[-1], t)):
+            groups.append(current)
+            current = []
+        current.append(t)
+    if current:
+        groups.append(current)
+    keep = [g for g in groups if CLICKS[0] <= len(g) <= CLICKS[1] and g[-1] - g[0] <= SPAN]
+    return keep, sum(len(g) > CLICKS[1] or g[-1] - g[0] > SPAN for g in groups)
+
 
 def verify_audio(data, name):
-    manifest = Path(__file__).with_name("reply-gap-audio.sha256").read_text().split()
+    manifest = Path(__file__).with_name("may-audio.sha256").read_text().split()
     digests = dict(zip(manifest[1::2], manifest[0::2]))
-    verify(data / "S04audio" / f"{name}.flac", digests[f"S04audio/{name}.flac"])
+    verify(data / "S04" / f"{name}.flac", digests[f"S04/{name}.flac"])
 
 
 def preceding_other_gap(codas, start):
@@ -212,12 +225,17 @@ def oe_with_interval(t124, recs):
     return observed, draws[int(0.025 * len(draws))], draws[int(0.975 * len(draws)) - 1]
 
 
-def score(t124, recs, recordings, limits, gap, label, cases=False):
-    unmarked, trains = {}, 0
+def score(t124, recs, recordings, limits, gap, label, cases=False, posthoc=False):
+    unmarked, trains, loose_gaps = {}, 0, []
     for rec in recordings:
-        groups, long_trains = rec.candidates(limits[rec.name], gap)
+        if posthoc:
+            groups, long_trains, times = rec.loose(limits[rec.name], gap)
+            unmarked[rec.name] = groups
+            loose_gaps += [preceding_other_gap(rec.codas, t) for t in times]
+        else:
+            groups, long_trains = rec.candidates(limits[rec.name], gap)
+            unmarked[rec.name] = [g for g in groups if not rec.marked(g)]
         trains += long_trains
-        unmarked[rec.name] = [g for g in groups if not rec.marked(g)]
     u_gaps = [preceding_other_gap(rec.codas, g[0]) for rec in recordings for g in unmarked[rec.name]]
     a_gaps = [preceding_other_gap(rec.codas, c["s"]) for rec in recordings for c in rec.codas if c["spk"] == "W"]
     (u_over, u_quick, u_later), (a_over, a_quick, a_later) = binned(u_gaps), binned(a_gaps)
@@ -230,6 +248,9 @@ def score(t124, recs, recordings, limits, gap, label, cases=False):
     print(f"  unmarked after a non-wearer coda: overlap={u_over} quick={u_quick} later={u_later}")
     print(f"  annotated wearer codas:          overlap={a_over} quick={a_quick} later={a_later}")
     print(f"  Fisher one-sided p={p:.4f}; rerun wearer O/E={oe:.3f} [{low:.3f}, {high:.3f}]")
+    if posthoc:
+        _, quick_clicks, later_clicks = binned(loose_gaps)
+        print(f"  unmarked loud clicks after a non-wearer coda: quick={quick_clicks} later={later_clicks}")
     if cases:
         print("recording start_s clicks span_s gap_s")
         for rec in recordings:
@@ -255,7 +276,7 @@ def main():
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("data_dir", type=Path)
     modes = parser.add_mutually_exclusive_group()
-    for mode in ("gate", "sensitivity", "cases"):
+    for mode in ("gate", "sensitivity", "cases", "posthoc"):
         modes.add_argument(f"--{mode}", action="store_true")
     args = parser.parse_args()
     data = args.data_dir
@@ -276,6 +297,12 @@ def main():
     print("Gate (voice-checked wearer codas)")
     passed = gate(recordings, limits, 1.0, report=True)
     if args.gate:
+        return
+    if args.posthoc:
+        print("POST HOC, not in the plan: clicks marked one by one, so a coda touching an annotated one is seen")
+        for factor in (0.5, 0.3):
+            score(t124, recs, recordings, thresholds(recordings, factor), 1.0,
+                  f"  factor {factor}", cases=True, posthoc=True)
         return
     if args.sensitivity:
         for factor in (0.3, 0.7):
