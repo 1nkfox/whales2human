@@ -69,3 +69,41 @@ Replay target with Python 3, h5py, NumPy and SciPy, original files
 outside the checkout. Publish precise excerpts, hashes, implementation
 and invocation. There is no way here to certify hearing, identity or
 intent. Even an accurate forecast could follow shared foraging activity.
+
+## Development screen and freeze before forecast scores
+
+On 15 December, RMS peaks in 3–20 kHz with common waveforms across
+the four hydrophones show several slowly varying delay vectors.
+For peaks above five times the half-second block median with minimum
+correlation .65, the norm of the four mean-centred delays had a median
+19.10 samples on B and 19.24 on D. Some weaker copies are very close
+in time. This inspection set detector parameters. No forecast scores.
+The December 1 archive has no Tetra-B on D. Use Rec-A as witness on
+that date only, before seeing detections. No change of date.
+
+- Select RMS maxima (30 samples, ±5 ms local peak), ≥3.5 times
+  preceding half-second median (updated each 50 ms). Estimate lags
+  from 2.4 ms of waveform, ±32 samples. Require correlation ≥.60 on
+  all three pairs with Tetra-A and centred lag norm 16 to 22 samples.
+  Combine arrivals on the same path within 40 ms, earliest first.
+  Require a unique recent path within 4 centred samples over 1.5 s.
+  Start a new path if ambiguous. Use 10 ms processing delay.
+- B has three prior intervals of .35–1.30 s within ±20% of their
+  median. A has a similar three-interval history and a new interval
+  within .35–1.30 s. Use latest on each path. Require A earlier than
+  B by at least 10 ms and less than A's prior median period. Require
+  ≥10 centred samples separation at both buoys. Reject pairs sharing
+  three aligned pulses within 5 ms after a constant shift (possible
+  echo). One A by most witness matches, then most recent.
+- At forecast time (10 ms past B), associate previous arrivals to
+  a single witness path with ≥3 matched pulses within ±4 ms of a
+  consistent offset (≤.85 s). Require A's latest pulse also matched.
+  Use only witness pulses through B. Reject competing paths or offsets.
+  Check B's first following same-path pulse through 1.5 s at the
+  witness too. Report unmatched returns separately from timing errors.
+  No search for the pulse nearest the forecast. Compare a 10% adjustment
+  using B's own latest fractional departure from its median too.
+- Primary development minute only. Use three minutes from each reserved
+  date for coverage if the method yields distinct paths. Apply identical
+  one-minute windows, restarting history in each. Exclude last 2.4 s of
+  anchors in each minute to allow witness follow-up. No other tuning.
