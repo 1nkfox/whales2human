@@ -37,22 +37,24 @@ class Call:
         return tuple(b - a for a, b in zip(self.times, self.times[1:]))
 
 
+FILES = {f: h for h, f in map(str.split, MANIFEST.read_text().splitlines())}
+
+
+def checked(root, name):
+    path = root / name
+    if hashlib.sha256(path.read_bytes()).hexdigest() != FILES[name]:
+        raise ValueError(f"Wrong version of {name}")
+    return path
+
+
 def load(root, birth):
     """Use one recorder per tagged date. Other views only flag disputed wearers."""
     import xlrd
 
-    files = {f: h for h, f in map(str.split, MANIFEST.read_text().splitlines())}
-
-    def checked(name):
-        path = root / name
-        if hashlib.sha256(path.read_bytes()).hexdigest() != files[name]:
-            raise ValueError(f"Wrong version of {name}")
-        return path
-
     days = defaultdict(list)
     skipped = Counter()
     name = "S01/sperm-whale-dialogues.csv"
-    with checked(name).open(encoding="utf-8-sig", newline="") as stream:
+    with checked(root, name).open(encoding="utf-8-sig", newline="") as stream:
         for i, r in enumerate(csv.DictReader(stream), 2):
             rec = r["REC"]
             if rec[:5] not in {tag[:5] for tag in TAGS}:
@@ -61,10 +63,10 @@ def load(root, birth):
             times = tuple(accumulate(gaps, initial=ns(r["TsTo"])))
             days[rec[:5]].append(Call(rec, i, int(r["Whale"]), times))
 
-    for name in files:
+    for name in FILES:
         if not name.startswith("S04/"):
             continue
-        path = checked(name)
+        path = checked(root, name)
         rec = path.stem
         sheet = xlrd.open_workbook(str(path)).sheet_by_index(0)
         if "" in sheet.col_values(1)[1:]:
@@ -79,7 +81,8 @@ def load(root, birth):
     print("omitted May rows", dict(skipped))
 
     if birth:
-        with checked("S05/Haifa_annotations.csv").open(encoding="utf-8-sig", newline="") as stream:
+        path = checked(root, "S05/Haifa_annotations.csv")
+        with path.open(encoding="utf-8-sig", newline="") as stream:
             for i, r in enumerate(csv.DictReader(stream), 2):
                 gaps = [ns(r[f"ICI{k}"]) for k in range(1, 40)]
                 while gaps and gaps[-1] == 0:
@@ -292,6 +295,38 @@ def summary(label, rows):
           f"{keep:.5f} {away:.5f} {toward:.5f} {keep-away:+.5f}")
 
 
+def movement(root, rows):
+    """Post hoc S01 split using W02's speed and release flags before both calls."""
+    import numpy as np
+    from scipy.io import loadmat
+
+    flags = {"sw061b": 26830, "sw078a": 35600, "sw085a": 34260,
+             "sw106a": 30655, "sw114b": 23390, "sw119a": 33470}
+    groups = {"descending": [], "other": [], "uncovered": []}
+    for tag in TAGS:
+        year = 14 if tag in TAGS[:3] else 15
+        path = checked(root, f"S06/sw{year}_{tag[2:]}prh10.mat")
+        data = loadmat(path, squeeze_me=True, variable_names=["p", "fs"])
+        p = np.asarray(data["p"], dtype=float)
+        if tag in flags:
+            p = p[:10 * (flags[tag] - 30)]
+        if data["fs"] != 10 or p.ndim != 1 or not np.isfinite(p).all():
+            raise ValueError(f"{tag}: expected finite 10 Hz pressure")
+        p[0] = p[1]
+        for x in rows:
+            if x.day != tag:
+                continue
+            start = min(x.a.call.times[0], x.b.call.times[0])
+            i = round(start / (100*MS)) - 10
+            if i < 54 or i >= len(p):
+                groups["uncovered"].append(x)
+                continue
+            speed = (median(p[i-4:i+1]) - median(p[i-54:i-49])) / 5
+            groups["descending" if speed >= .9 else "other"].append(x)
+    for label, group in groups.items():
+        summary("S01_" + label, group)
+
+
 def rotate(scored, gain):
     """Cyclic shifts retain the sign sequence within file and B click position."""
     n = Counter(x.day for x in scored)
@@ -357,11 +392,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("--birth", action="store_true", help="separate S05 check")
+    parser.add_argument("--movement", action="store_true", help="split S01 by prior descent using S06")
     parser.add_argument("--details", action="store_true", help="all predictions in ms from forecast")
     args = parser.parse_args()
     data = load(args.root, args.birth)
     tagged = sample(data, TAGS+MAY)
     evaluate(tagged, args.details)
     displaced(data, tagged, args.details)
+    if args.movement:
+        movement(args.root, tagged)
     if args.birth:
         evaluate(sample(data, ("birth",)), args.details, birth=True)
