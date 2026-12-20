@@ -163,3 +163,12 @@ on a numerical band tolerance, test the primary first-choice
 results without wearer's or incoming voice tolerance. Compare
 with exact decimal thresholds on the reported IPI values.
 Do not change the frozen forecast.
+
+The exact and unrounded binary comparisons left the first
+decisions unchanged. A source check then found three tags whose
+IPI values fit 1/125 ms instead of 1/120 ms. Compare with
+rounding each IPI to the closest tick on its tag's apparent
+grid, taking medians and applying the original inequalities
+in exact rational arithmetic. Count the effect on both the
+revised parent and the first decisions. The lattice is inferred,
+not proof of the hardware clock.

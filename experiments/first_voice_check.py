@@ -3,6 +3,7 @@ import argparse
 import csv
 from collections import Counter, defaultdict
 from datetime import datetime
+from decimal import Decimal
 from itertools import product
 from math import log10
 from pathlib import Path
@@ -28,9 +29,12 @@ def inputs(root):
             gaps = [float(r.get(f"ICI{j}") or 0) for j in range(1, int(r["nClicks"]))]
             ipi = [float(r[f"IPI{j}"] or 0) for j in range(1, 41)]
             good = [v for v in ipi if np.isfinite(v) and v > 0 and v != 65535]
+            exact = [Decimal(r[f"IPI{j}"]) for j in range(1, 41)
+                     if ipi[j-1] in good]
             start = float(r["TsTo"])
             rows[i] = dict(start=start, end=start+sum(gaps), gaps=gaps,
                            voice=median(good) if len(good) >= 3 else None,
+                           exact=median(exact) if len(exact) >= 3 else None,
                            bad=not gaps or min(gaps) <= 0, length=float(r["Duration"]),
                            role=r["Focal"])
     day = {k: max(v, key=v.get) for k, v in votes.items()}
@@ -49,7 +53,9 @@ def inputs(root):
     return rows, recs, day, duplicates
 
 
-def choices(data, first, clean, coverage=False):
+def choices(data, first, clean, coverage=False, bands="planned"):
+    small, large = {"planned": (.050000001, .100000001), "binary": (.05, .1),
+                    "exact": (Decimal(".05"), Decimal(".10"))}[bands]
     r, records, days, flags = data
     def start(i):
         return r[i]["start"]
@@ -76,10 +82,10 @@ def choices(data, first, clean, coverage=False):
                     continue
                 if clean == "primary" and any(start(i) <= t < end(i) for i in wear):
                     continue
-                x, v, z = [r[i]["voice"] for i in (a, w, c)]
-                if None in (x, v, z) or min(abs(x-v), abs(z-v)) <= .100000001:
+                x, v, z = [r[i]["exact" if bands == "exact" else "voice"] for i in (a, w, c)]
+                if None in (x, v, z) or min(abs(x-v), abs(z-v)) <= large:
                     continue
-                if .050000001 < abs(x-z) <= .100000001:
+                if small < abs(x-z) <= large:
                     continue
                 lo = min(start(a), t-30)
                 if any(start(i) <= t+3 and end(i) >= lo for i in flags.intersection(ix)):
@@ -94,7 +100,7 @@ def choices(data, first, clean, coverage=False):
                 context = [log10(t-end(w)), log10(max(start(c)-end(w), .001)),
                            sum(t-30 <= end(i) <= t for i in wear),
                            sum(t-30 <= end(i) <= t for i in other), log10(len(r[c]["gaps"])+1)]
-                result.append((days[tag], a, w, c, int(abs(x-z) > .100000001), hit, context, rec))
+                result.append((days[tag], a, w, c, int(abs(x-z) > large), hit, context, rec))
     return sorted(result)
 
 
@@ -167,7 +173,19 @@ if __name__ == "__main__":
                 print("full parent nested", sorted(v[3] for v in items
                       if (v[0] >= "20150401") == later and v[3] in nested))
                 compare([v for v in items if v[3] not in nested], later)
+            w = r[396]
+            ix, = [a for a in recs.values() if 396 in a]
+            recent = {i for i in ix if w["start"] <= r[i]["end"] <= w["end"]+40}
+            revised = [v for v in items if v[3] not in nested | recent]
+            print("revised parent, extra removal", sorted(v[3] for v in items if v[3] in recent))
+            compare(revised, False)
     main = choices(data, True, "primary")
+    for mode in ("binary", "exact"):
+        other = choices(data, True, "primary", bands=mode)
+        print(mode, "changed (cue, different)", sorted({(x[3], x[4]) for x in other}
+                                                      ^ {(x[3], x[4]) for x in main}))
+        compare(other, False)
+        compare(other, True)
     r, records, *_ = data
     bad_records = [ix for ix in records.values() if any(r[i]["bad"] for i in ix)]
     excluded = set().union(*bad_records)
