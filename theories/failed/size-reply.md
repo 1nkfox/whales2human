@@ -1,6 +1,6 @@
 # Does a coda from a larger whale bring a faster reply from the tag wearer?
 
-[T-403](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · @Takexito with Claude Code
+[T-403](https://github.com/DenisSergeevitch/whales2human/pull/403) · @Takexito with Claude Code
 · [Plan](../../experiments/size-reply-plan.md) · [Replay](../../experiments/README.md#size-and-reply)
 
 **Retire this prediction.** Inside a sperm whale's head, each click
