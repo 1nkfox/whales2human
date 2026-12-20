@@ -24,7 +24,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #88](https://github.com/DenisSergeevitch/whales2human/pull/88). The [third-click test](theories/failed/third-click.md) leaves the four [launch findings](LOG.md#launch) unchanged.*
 
-*Reviewed 2026-12-20 in [PR #281](https://github.com/DenisSergeevitch/whales2human/pull/281). No discovery changed. The [continuation forecast](theories/failed/partner-bits.md) lost 0.120 bits per turn on seven development dates. A gain on one extra date did not beat a shifted opening on comparable turns.*
+*Reviewed 2026-12-20 in [PR #281](https://github.com/DenisSergeevitch/whales2human/pull/281). No discovery changed. The [continuation forecast](theories/failed/partner-bits.md) lost 0.120 bits per turn on seven development dates. Before screening, a shifted opening beat the actual one on 11 matched turns from an extra date. [After screening for suspected tag release](theories/failed/partner-bits.md#suspected-tag-release), the loss was 0.1085 bits per turn. Only the extra date’s matched comparison reversed in favor of the actual opening.*
 
 *Reviewed 2026-12-20 in [#133](https://github.com/DenisSergeevitch/whales2human/pull/133). The [clip boundary check](theories/failed/window-timing.md) leaves the launch findings unchanged.*
 
