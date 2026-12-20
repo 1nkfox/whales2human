@@ -65,3 +65,39 @@ Report the exclusion cascade, denominator and dates, deletion range, individual
 errors and baseline comparison. Check independently from original locators.
 A promising result needs synchronized, independently localized voices and
 a test for lost marks near simultaneous arrivals on new encounters.
+
+## Transfer decision after S01, before scoring other dates
+
+The first run at ca6136b produced 40/181 scored forecasts and +0.034225
+bits vs +0.090187 at 0.8P. This is inconclusive, below the 60-case floor
+and beaten by a decoy. Keep it separate. The timing rule and all constants
+stay fixed. See also [#104](https://github.com/DenisSergeevitch/whales2human/pull/104)
+on whole-call overlap, which appeared after my first inventory.
+
+To challenge the timing explanation rather than tune it, train once on
+all 40 S01 cases and score each external date separately. I inspected the
+file layouts, role counts and methodology of #11, #19 and #62, not transfer
+phase scores. Use the same priors, forecast window, lockout, controls and
+assignment screen. Strip terminal padding and reject malformed non-increasing
+click sequences before analysis. Keep the source row or worksheet number.
+
+- [Assayag et al.](https://github.com/DenisSergeevitch/whales2human/pull/19)
+  sw103a only (12 April 2016, REC and Whale, role 1 agrees with Focal).
+- [S04](../SOURCES.md#s04-may-recordings) launch inventory. One recorder per
+  day to avoid duplicate views. Use sw140b on 20 May (most listed sheets)
+  and sw143a on 23 May 2018. Each verified first worksheet is a separate
+  group. Use binary focal labels only, B = 1. List unavailable or ambiguous
+  sheets. Follow #11 in excluding sw140b_Coda_27 and sw143a_Coda_8
+  from primary transfer because of assignment concerns. No manual relabeling.
+- [S05](../SOURCES.md#s05-birth-encounter), one encounter on 8 July 2023.
+  Recording as group, SegmentWhale as local role, TfS as start. This is
+  a stress test of annotations. A segment label need not match a tag role.
+
+Report each date, including zero support. For a useful transfer signal
+require at least 60 external cases across at least three dates with five
+or more cases each, mean date gain >=0.01 bits, positive on a majority,
+higher than each decoy and positive after each date deletion. Include all
+nonempty dates equally. Below support call transfer inconclusive. Otherwise
+a missed gain or decoy gate fails transfer. Report accurate third clicks
+and sensitivity excluding the largest group on each date. No pooling with
+development or claims of biological replication.
