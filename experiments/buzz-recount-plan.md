@@ -1,0 +1,69 @@
+# T-119 · Do the peaks used to predict another whale's tilt survive a recount?
+
+@Waland2 with OpenAI Codex · 20 December 2026 · exploratory audit of
+[#119](../theories/failed/buzz-peaks.md). I know its corrected scores and
+examples, the clocks, the methods, the two CSV headers and supplementary
+dictionary. I have seen [#150](https://github.com/DenisSergeevitch/whales2human/pull/150)'s
+bin alignment and maximum ties and [#190](https://github.com/DenisSergeevitch/whales2human/pull/190)'s
+renewal result. No source rows inspected or recounted here yet. This
+reuses all three deployment groups. None is new biological evidence.
+
+## First check the measurement
+
+Perhaps a summary count obscures the predicted positive effect of repeated
+rate peaks. Compare `btab` to `ltab` in [S101B](../SOURCES.md#s101b-buzz-tables)
+Data Sheet 1, SHA-256 `2b11e1a81e552916a49a3a494ad588dddaa992a8d728b25bd2f1cdc9897b7be5`.
+Use just the seven #119 tags. Assign half-second bins by tag and elapsed
+time within each audited buzz, allowing the 10 ms end offset from #150.
+Check unique use, coverage, positive widths, cadence, missing values,
+maximum rate (`rMax`) and peak count (`repChange`). Tabulate failures
+by deployment and give source locators. Challenge the join by displacing
+summaries one buzz within tag.
+
+Count **interior** local maxima of the complete full-width rates, merging
+a flat top into one peak. Require a rise and a fall, at least three full
+bins, no gaps or ambiguity. Do not interpolate. Check strict single-bin
+tops and allowing endpoints and a partial last bin separately. An ambiguous
+tie, filtering choice or unclear edge convention alone cannot prove an
+error. Flag a summary above even the one-peak-per-alternating-bin bound
+including endpoints, or a maximum contradicted by a fully covered sequence,
+and investigate alternative explanations before attributing a discrepancy.
+Audit acoustic measurements before scoring any forecasts.
+
+## Test the same prediction
+
+At B's audited buzz start, more peaks in A's latest completed buzz should
+predict higher square root of B's pitch variance over the coming buzz.
+Use the [corrected clocks, assignment, cutoffs, exclusions, baselines,
+ridge penalty and weights](buzz-peaks-plan.md) unchanged. P is B's
+immediately previous buzz ending >0–600 s earlier. A is on a different
+wearer and finished 30–600 s earlier. Keep both directions together
+through midnight. Fit only on 18 July 2005, test on 1 and 5 July 2017.
+Shared prey and B's movement already underway are rivals. The tags
+distinguish wearers. No direct arrivals, pulse-level echo check or proof
+of hearing. Unmarked time does not imply silence.
+
+Replay the original. On common triples with recountable A and P, compare
+the original count with the recount, replacing both earlier counts and
+refitting on the same eligible training cases. Never select by B's new
+peak count. Score context minus augmented mean squared error within
+recipient, then average recipients within day and days equally. Compare
+also with history and repeat. Print exclusions and every miss. Challenge
+with #119's within-tag depth and duration rotations preserving donor reuse,
+a quality restriction on A, P ending ≥30 s earlier and deletion of each
+most used A. Recheck decisive counts and losses independently.
+
+Require ≥20 cases, ≥10 distinct A and both directions on each test date.
+Less is inconclusive. A nonpositive training coefficient or nonpositive
+gain on either supported date fails the recount prediction. A candidate
+needs ≥2% saved each date, beating history and repeat, pooled rotation
+tail ≤.05 and positive pooled gains under the challenges. Otherwise
+inconclusive. No changes to rescue a failure. A fresh test would require
+synchronized paired signals, continuous posture and prey context.
+
+Run from the checkout with Python 3.11+ and NumPy, keeping the ZIP outside.
+
+```sh
+python3 -I experiments/buzz_peaks.py "$D/buzz.zip" --test
+python3 -I experiments/buzz_recount.py "$D/buzz.zip" --details
+```
