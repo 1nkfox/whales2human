@@ -215,6 +215,79 @@ def choose(roster, sizes, whole, partial):
     return files
 
 
+def pcm(path, n, digest):
+    check(path, digest)
+    with wave.open(str(path), "rb") as f:
+        if (f.getframerate(), f.getnchannels(), f.getsampwidth(), f.getnframes()*4+44) != (FS, 2, 2, n):
+            raise ValueError(f"Check header: {path.name}")
+        values = array("h", f.readframes(f.getnframes()))
+    if sys.byteorder != "little":
+        values.byteswap()
+    return values[::2], values[1::2]
+
+
+def detect(signal, cutoff, times):
+    radius = FS//1000
+    residuals, above = [], []
+    for t in times:
+        pos = frames(t)
+        if pos-radius < 1 or pos+radius >= len(signal):
+            return False, "outside"
+        peak = max(range(pos-radius, pos+radius+1), key=signal.__getitem__)
+        residuals.append(peak-pos)
+        above.append(signal[peak] >= cutoff > 0)
+    span = max(residuals)-min(residuals)
+    return all(above) and span <= radius, f"{sum(above)}/{span}"
+
+
+def timing(data, c, start):
+    times = [start+t for t in c.relative]
+    tests = [[t+ms*1000000 for t in times] for ms in (0, -50, -25, 25, 50)]
+    tests.append([times[0]+times[-1]-t for t in reversed(times)])
+    passed, summary = [], []
+    for test in tests:
+        checks = [detect(signal, cutoff, test) for signal, cutoff in data]
+        passed.append(all(ok for ok, _ in checks))
+        summary.append(",".join(msg for _, msg in checks))
+    return passed[0] and not any(passed[1:]), "".join(str(int(x)) for x in passed), summary
+
+
+def recover(d, files, sizes, hashes, index, s01, calls, whole, roster):
+    other, _ = options(s01.values(), sizes, index, {})
+    jobs = defaultdict(list)
+    for label, rows, links in (("S01", s01.values(), other), ("S19A", calls, whole)):
+        for c in rows:
+            for i, (_, start, _) in links[c.line].items():
+                if i in files:
+                    jobs[i].append((label, c, start))
+    control, held, links = False, {}, defaultdict(set)
+    for i in sorted(files):
+        x = pcm(d / f"{i}.wav", sizes[i], hashes[i])
+        data = []
+        for channel in x:
+            signal = [0] + [abs(b-a) for a, b in pairwise(channel)]
+            data.append((signal, 8*median(signal[1:])))
+        for label, c, start in jobs[i]:
+            passed, flags, summary = timing(data, c, start)
+            print("test", i, label, c.line, c.n, start, flags, *summary)
+            if (i, label, c.line) == (1219, "S01", 28):
+                control = passed
+            if passed:
+                # The two tables can describe the very same marks.
+                links[i].add((c.tag, c.start, c.gaps))
+                if label == "S19A" and c.line in roster:
+                    held[c.line, i] = start
+    recovered = {}
+    for line, i in sorted(held):
+        c, k, why = roster[line]
+        unique = len(links[i]) == 1 and sum(j == line for j, _ in held) == 1
+        print("candidate", line, i, c.n, c.n-k, int(unique), len(links[i]))
+        if unique and c.focal and why == "valid":
+            recovered[line] = (i, held[line, i])
+    print("control", int(control), "unique", len(recovered), "accepted", len(recovered) if control else 0)
+    return recovered if control else {}
+
+
 def main(args):
     d = args.data
     path = d / "S19A/dswp-2014-2016-retagged-maor-2025.csv"
@@ -228,9 +301,12 @@ def main(args):
     roster = events(calls)
     whole, partial = options(calls, sizes, index, roster)
     files = choose(roster, sizes, whole, partial)
+    if args.audio:
+        recover(d / "S07", files, sizes, hashes, index, s01, calls, whole, roster)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data", type=Path)
+    parser.add_argument("--audio", action="store_true")
     main(parser.parse_args())
