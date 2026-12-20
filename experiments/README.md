@@ -2627,3 +2627,16 @@ separate May reader and enumerated training peers and local ratios
 again. It recovered all 77 primary rows and their four errors.
 A numerical search on each linear interval of each guard set checked
 the exact ceilings. All 24 April assignments were recounted.
+
+## Size and reply
+
+[T-PRNUM](../theories/failed/size-reply.md) · [plan](size-reply-plan.md). Inputs: [S19A](../SOURCES.md#s19a-retagged-deployment) `dswp-2014-2016-retagged-maor-2025.csv` (SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`) and [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` ([checksum](inputs.sha256)), saved as `$D/S19A/` and `$D/S01/`. Both scripts verify the hashes. The scorer needs NumPy (tested with 2.2.2); the checker uses only the standard library.
+
+```sh
+python -I experiments/size_reply.py --self-test
+python -I experiments/size_reply.py "$D"            # primary, 1000 shuffles, about 5 s
+python -I experiments/size_reply.py "$D" --strict   # post hoc: exact thresholds
+python3 -I experiments/size_reply_check.py "$D"     # independent check, same model
+```
+
+Expected (primary): 457 duplicate-flagged rows (281 wearer rows). Development 1,876 candidates = 307 retained (304 known, 3 unknown) + 863 no recent wearer coda + 267 cue overlaps wearer coda + 220 wearer already calling + 1 no IPI + 152 voice close to wearer + 65 duplicate in history + 1 duplicate in target. Later 634 = 54 retained + 580 excluded (157 no focal label). Larger 13/52 vs smaller 106/252 wearer starts within 3 s; date-mean Brier gain −0.000030194 (5/6 dates positive, coefficient negative in 6/6 folds); MH tag-stratified −0.185140559 (date bootstrap 95% −0.4772 to −0.0231), date-stratified −0.166518081; shuffle p = 0.8290; dominant date 2015-03-02 dropped and refit −0.007411251; bounds −0.001532163 (unknown = 1) and +0.000670506 (unknown = 0); `VERDICT (development): fails`. Later dates −0.016638585. `--strict`: 146 close voices, 312 retained, larger 14/56 vs smaller 106/253, gain +0.000061175 with coefficients negative in 6/6 folds, MH −0.181772739, verdict `fails`. The checker writes the same 2,510 case labels (`--cases`) and the same scores to nine decimals.
