@@ -1,0 +1,84 @@
+# T-300 · What does a buzz add beyond slowing?
+
+20 December 2026 · @lazarevtill with OpenAI Codex
+
+The [earlier result](../theories/failed/buzz-level.md#does-the-other-whale-reverse-direction)
+had just five informative Gulf matches. In all five, the two rules
+picked the same side. I have seen these outcomes, Dominica and the
+Norwegian endpoint scores. No date in those analyses can confirm
+a new rule. No new matching or archive overlap counts examined yet.
+
+## What would qualify?
+
+Search published data and all new PRs. Require two known wearers,
+an audited rapid feeding series on A with the same pulse train on
+B, first arrival time on B's clock, no unresolved competitor or echo
+and continuous pressure at least every 3 s across [t−240,t+60].
+Clock uncertainty and plausible propagation must preserve order
+and minute membership. Require acoustic coverage and audited
+comparison windows with no A buzz arriving. Omitted annotations,
+predicted travel times and near-coincident starts do not qualify.
+
+Use each fresh encounter whole. At t apply the [earlier movement
+and turn rules](buzz-turn-plan.md#freeze-the-direction-before-the-turn)
+unchanged. A verified arrival during [t−180,t−120) should increase
+the chance of reversing within 60 s after t. Earlier slowing, dive
+phase or a common prey patch could predict both. Use only completed
+histories. Keep separate dates, no fitting. Do not estimate an
+arrival effect if nothing meets the acoustic requirements.
+
+## Challenge the archive first
+
+[#385](https://github.com/DenisSergeevitch/whales2human/pull/385)
+points to Isojunno et al.'s MaskingIndicators e454459. I have seen
+the CSV schema and counts. Focal is constant per tag and FALSE on
+182a and 186a. Table 3 marks those whales as nonfocal. Check whether
+the 328 FALSE BUZZ rows are actually new views of other whales.
+Join on full deployment ID and elapsed start, also check duration
+against [S101B](../SOURCES.md#s101b-buzz-tables). Count uninterrupted
+runs of finite half-second mean depths on all four instruments.
+Even a full five-minute run would still need verified sound.
+Do not publish positions, inputs or original rows.
+
+## If there is no qualified sample
+
+Run the following as a **sensitivity analysis only** on the separate
+Gulf and two calf dates from [T-300](buzz-turn-plan.md). Keep the
+original plots, clocks, one companion vs no mark, continuous reversal
+rule, depth and exposure restrictions. April marks are recorder
+evidence without source identity. May and Gulf marks are proxies.
+Count exclusions. Never pool them or count blank regions as silence.
+
+- Define pace fraction f(u) as absolute depth change over the last
+  15 s divided by absolute change over the last 60 s. Smaller means
+  more slowing relative to that minute. Before the cue window (u =
+  t−180) require ≥20 m in the same direction as the forecast history,
+  including ≥3 m in the final 15 s and within 2 m of the extreme over
+  those 15 s. This adds a full minute of pre-cue motion. Check f at
+  both u and t. The latter may capture a response already underway.
+- Match same recipient, direction and exposure category, depth within
+  150 m, starting times ≥5 min apart, both fractions within .10 of
+  their controls (ten percentage points, fixed before matching).
+  Use [the original greedy cost](buzz-turn-plan.md#one-separate-encounter-with-continuous-tracks)
+  plus both fraction differences divided by .10. For the calves
+  omit unavailable companion covariates and treat exposure as constant.
+  Use each endpoint once. Five-minute separation applies within pairs.
+- Prefer smaller f(t) at .60 (.50 ties). Multiply the marked side's
+  odds by 1.5 and compare conditional Brier error on pairs with exactly
+  one turn. Retain the ten discordance minimum, require ≥2 recipients
+  across ≥2 fresh dates for a new claim and average by date. No gain
+  with support defeats the update. A candidate needs ≥.01 gain, must
+  survive each date omission and beat 95% of joint nonzero circular
+  mark shifts within each date. Otherwise inconclusive. Record each
+  match, including misses. A tie in outcomes offers no ranking test.
+- Could our match choices alone hide evidence? Find the maximum
+  possible count of discordant pairs without endpoint reuse across
+  **all** admissible matches. This uses outcomes only to bound support.
+  Repeat dropping the two fraction tolerances, dropping separation,
+  and with both dropped. In the Gulf cycle all three mark series
+  jointly at every nonzero whole-minute shift. Check ±30 s depth
+  alignment. Independently recount from the original sources.
+  No extra alignments or controls count as new observations.
+
+Planned replay from the root, Python 3.13, external directories,
+`python -m experiments.buzz_slowing ARCHIVES GULF DOMINICA`.
