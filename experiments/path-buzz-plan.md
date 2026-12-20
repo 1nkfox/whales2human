@@ -143,3 +143,13 @@ the decision. Do not select or propose a replacement curve here.
 Savings of 10.465579 m² on deficits and 3.343802 on surpluses give
 904.655021 m² combined. That clears 1% in hindsight but still trails
 B alone. The linear cap does not extend to every monotone rule.
+
+## Follow-up audit after scoring
+
+The original mask stops at the decision. One training endpoint and
+three scored 2019 endpoints have a finite depth but fall outside B's
+baseline mask. Check the boundary by omitting those rows, refitting
+both models on the remaining early transits and rescoring the other
+2019 cases with the same adjustment. Report the resulting errors
+alongside the frozen result. This uses a future flag, so it only
+checks sensitivity to the three endpoints and the training row.
