@@ -250,13 +250,52 @@ def summarize(rows, rng, dev_rate):
     return g.mean(), null, y.mean()
 
 
-def audit_intervals(channels, rows):
+def waveform_check(f, r, candidates, original):
+    """Test within-sensor similarity. Source times are 50 kHz ticks from file start."""
+    start = r.b.t-15000
+    f.seek(4*start)
+    x = f.read(4*(r.gap+30000), always_2d=True)[:, :3].T
+    sos = signal.butter(4, (4000, 20000), "bandpass", fs=4*RATE, output="sos")
+    z = signal.sosfilt(sos, x)
+
+    def correlation(i, tick, tick2):
+        j, k = 4*(tick-start), 4*(tick2-start)
+        ref = z[i, j-120:j+120]
+        block = z[i, k-200:k+200]
+        power = np.convolve(block**2, np.ones(len(ref)), "valid")
+        return float(np.max(abs(np.correlate(block, ref))/np.sqrt(
+            np.maximum(1e-24, power*(ref@ref)))))
+
+    supported = []
+    for shift, triples in sorted(candidates.items()):
+        scores = []
+        for t, u, v in triples:
+            err = max(abs(u-t-r.b.x-shift*MS), abs(v-t-r.b.y))
+            cc = tuple(correlation(i, j, k) for i, (j, k) in
+                       enumerate(zip(r.b.times, (t, u, v))))
+            scores.append((err, t, u, v, median(cc), cc))
+            if err <= .3*MS and median(cc) >= .7:
+                print("supported", r.b.t, shift, t, u, v, "err", err, "cc", np.round(cc, 4),
+                      "primary peaks", [j in c for j, c in zip((t, u, v), original)])
+                if shift == 0:
+                    supported.append(t-r.b.t)
+        best = min(scores)
+        print("compare", r.b.t, shift, "count", len(scores), "closest", best[1:4],
+              "ms", best[0]/MS, "cc", np.round(best[-1], 4),
+              "best median", round(max(row[4] for row in scores), 4))
+    return min(supported, default=r.gap)
+
+
+def audit_intervals(channels, rows, path, primary):
     """Look for missed pulses. Only check timing, do not change path membership."""
     ref, second, third = [[p.t for p in v] for v in channels]
     cases = [r for r in rows if r.status == "verified"]
     rival = np.zeros(len(cases), bool)
     long = np.array([5*r.gap >= 8*r.m for r in cases])
+    original = [{p.t for p in ch} for ch in primary]
+    alternative = np.array([r.gap for r in cases])
     for i in np.flatnonzero(long):
+        candidates = defaultdict(list)
         r = cases[i]
         lo = r.b.t+(13*r.m+19)//20
         hi = r.b.t+min(27*r.m//20, r.gap-(r.m+1)//2)
@@ -267,12 +306,17 @@ def audit_intervals(channels, rows):
                 for offset in (0, -40, -20, 20, 40):
                     u = r.b.x+t+offset*MS
                     for y in second[bisect_left(second, u-3*MS):bisect_right(second, u+3*MS)]:
-                        print("candidate", r.b.t, t, y, z, "shift ms", offset)
+                        candidates[offset].append((t, y, z))
                         if not offset:
                             rival[i] = True
-    change = np.array([((r.base-int(10*abs(r.gap-r.m) > r.m))**2
-                        -(r.base+.1*int(r.ra >= 2)-int(10*abs(r.gap-r.m) > r.m))**2)
-                       for r in cases])
+        with sf.SoundFile(path) as f:
+            alternative[i] = waveform_check(f, r, candidates, original)
+    def score(r, gap):
+        outcome = int(10*abs(gap-r.m) > r.m)
+        return (r.base-outcome)**2-(r.base+.1*int(r.ra >= 2)-outcome)**2
+    change = np.array([score(r, r.gap) for r in cases])
+    alt = [score(r, gap) for r, gap in zip(cases, alternative)]
+    print("alternative gain", np.mean(alt))
     for label, exclude in [("intermediate", rival), ("long", long)]:
         print("omit", label, sum(exclude), "gain",
               change[~exclude].mean() if any(~exclude) else "NA")
@@ -311,7 +355,7 @@ def main(root, mode, details, audit):
         if result is None:
             continue
         if audit:
-            audit_intervals(peaks(*inputs[day], start, audit=True), rows)
+            audit_intervals(peaks(*inputs[day], start, audit=True), rows, inputs[day][0], c)
         if not i and mode in ("dev", "transfer"):
             rate = result[2]
         else:
