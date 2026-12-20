@@ -117,6 +117,19 @@ def download(root, idx, hashes, local):
             with dest.open('xb') as stream:
                 np.save(stream, data, allow_pickle=False)
             print(name, b, 'verified', flush=True)
+        if idx == 8:
+            for b in keys:
+                dest = root/f'local-{b}.npy'
+                if dest.exists():
+                    continue
+                group = f[f'recorders/Rec-{b}/channels']
+                channels = [group['Tetra-'+key] for key in ('A', 'B', 'C', 'Top')]
+                data = np.array([ch[5200000:5900000] if local else archive.piece(ch, 52, 7)
+                                 for ch in channels], dtype='<f4')
+                if hashlib.sha256(data).hexdigest() != hashes[dest.name]:
+                    raise ValueError(dest.name)
+                with dest.open('xb') as stream:
+                    np.save(stream, data, allow_pickle=False)
     for i, j in combinations(keys, 2):
         distance = np.max(np.linalg.norm(pos[i]-pos[j], axis=1))
         print(idx, i+j, 'allowance ms', int(np.ceil((distance+25)/1.4)))
