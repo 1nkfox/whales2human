@@ -140,3 +140,20 @@ prediction selected on these outcomes, before running transfer once:
 - Audit the 391/397/398 switch and any later pivotal case at source.
   A changed error after deleting a surprise is influence, never a
   reason to discard the observed target.
+
+## Last freeze before transfer
+
+[Development checks](https://github.com/Waland2/whales2human/commit/c4e2a35).
+Matching only A's span cost 4.940681, beating copy. On the 95 labelled
+pairs, repeat cost 2.755295 vs copy 4.314771. Independently adjusted
+local/copy cost 7.928624/9.112893. Absolute errors also favor repeat.
+Without 391/397/398 the squared saving over repeat becomes −0.100488.
+Keep all targets. [#98](https://github.com/DenisSergeevitch/whales2human/pull/98)'s
+3514 discrepancy is after click five. Retain it, report its influence.
+One development call has IPI 65535 among four ordinary values. Treat
+65535 as unavailable in the pulse diagnostic (previously 89 supported).
+
+One final rival on both sets: use exactly the same 25-neighbor procedure
+but match P's span instead of A's. If this beats matching A, the timing
+of the recipient alone can supply that improvement. Compare on the same
+cases and check date sensitivity. No further model changes or selection.

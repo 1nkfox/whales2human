@@ -135,7 +135,7 @@ def read(root, transfer):
         n = int(float(r["nClicks"]))
         g = intervals(r, n if transfer else min(n, 5))
         pulse = [float(r[f"IPI{i}"] or 0) for i in range(1, 6)]
-        measured = [v for v in pulse if v > 0]
+        measured = [v for v in pulse if 0 < v < 65535]
         c = Call(j, tag, r["REC"], float(r["Focal"]) == 1,
                  tuple(accumulate(g, initial=ns(r["TsTo"]))),
                  median(measured) if len(measured) >= 3 else None)
@@ -412,9 +412,14 @@ def challenge(root, trials, center, transfer):
                 labels[r["codaNUM2018"]] = r
     span = np.array([sum(intervals(r, 5)) for r in history])
     shapes = np.array([shape(intervals(r, 5)) for r in history])
-    matched = [shapes[np.argsort(abs(span-sum(t.a.g[:4])), kind="stable")[:25]].mean(axis=0)
-               for t in trials]
-    print("placebo matched on span", fmt([score(((p+matched)/2-b)**2)]))
+    for key in ("a", "p"):
+        matched = []
+        for t in trials:
+            delta = abs(span-sum(getattr(t, key).g[:4]))
+            matched.append(shapes[np.argsort(delta, kind="stable")[:25]].mean(axis=0))
+        errors = ((p+matched)/2-b)**2
+        print("match span", key, fmt([score(errors)]), "by date",
+              fmt([score(errors, day == d) for d in sorted(set(day))]))
     named = groups([r for r in history if r["CodaType"] == "1+1+3"], lambda r: r["Date"])
     mu = np.mean([np.mean([shape(intervals(r, 5)) for r in rows], axis=0)
                   for rows in named.values()], axis=0)
