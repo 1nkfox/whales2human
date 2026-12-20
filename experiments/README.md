@@ -112,6 +112,14 @@ Expect the implementation check to print **354 eligible, 268/285, matched 123/12
 
 The pattern line reads `DIALECT-SPECIFIC`. The rest of the output gives the dates, the field-effort split, the click counts remaining, the heterogeneity permutation (p = 0.2836 with seed 20261220), the counterexamples, W04 per clan and a labelled post hoc follow-up. [clan-timing-by-date.csv](clan-timing-by-date.csv) holds counts only, with expectations in sixths. Read the [argument](../theories/failed/clan-shared-ending.md) before quoting the verdict.
 
+A checking agent wrote [clan_timing_check.py](clan_timing_check.py) from the frozen plan and the launch rule without reading clan_timing.py. It shares no code with it:
+
+```sh
+python3 -I experiments/clan_timing_check.py "$D/S02/pacific_coda_data.csv"
+```
+
+It prints the same implementation check, per-clan counts, verdicts, field-effort splits, exact-one counts, post hoc counts, six misses and heterogeneity statistic 4.212. Its random draws differ, so expect permutation p = 0.2835 and an SH bootstrap interval of 1.00 to 14.33 instead of 2.00 to 14.33. Neither enters the verdict. Both scripts expect the S02 table with SHA-256 `96bbf264…` at `$D/S02/`.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
