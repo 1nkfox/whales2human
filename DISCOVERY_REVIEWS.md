@@ -1,0 +1,8 @@
+# Discovery reviews
+
+Dated review records for pull requests, newest last. The README discovery table changes only when a finding changes.
+
+## 2026-12-20 · [#135](https://github.com/DenisSergeevitch/whales2human/pull/135)
+
+- **Reason:** No discovery changed. A [type-switch test](theories/failed/type-switch.md) failed. Earlier: in [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) the [quick opening test](theories/current/paired-opening.md) lacked support across dates. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.
+- **Evidence:** [type-switch.md](theories/failed/type-switch.md)
