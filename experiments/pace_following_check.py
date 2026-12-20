@@ -274,6 +274,10 @@ def main(d, screen=True):
         a = [e["T"] / e["P"] for e in ev1 if e["tag"] == t and e["Q"] < e["P"]]
         b = [e["T"] / e["P"] for e in ev1 if e["tag"] == t and e["Q"] >= e["P"]]
         print("  %s n=%d med=%s | n=%d med=%s" % (t, len(a), F(median(a)), len(b), F(median(b))))
+    a = [e["T"] / e["P"] for e in ev1 if e["Q"] < e["P"]]
+    b = [e["T"] / e["P"] for e in ev1 if e["Q"] >= e["P"]]
+    print("Pooled median T/P (Q<P | Q>=P): n=%d med=%s | n=%d med=%s | difference %s"
+          % (len(a), F(median(a)), len(b), F(median(b)), F(median(b) - median(a))))
 
 
 if __name__ == "__main__":

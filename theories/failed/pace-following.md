@@ -105,11 +105,22 @@ held-out forecast gain on S01 and none on the separate 2023 encounter.
   that as the cause.
 - **Raw split (post hoc, exploratory).** Pooled over dates, the median
   T/P was 0.927 when the caller had been faster than B (Q < P) and 1.031
-  otherwise. Shuffling Q within each recording produced a median
-  difference of +0.089 against the observed +0.104, and 149/1,000
-  shuffles were at least as large. Most of the raw split is *consistent
-  with* B regressing toward its usual period and with pace shared across
-  a recording. Q < P is more likely when B's own last period was long.
+  otherwise (224 | 267 events). Shuffling Q within each recording
+  produced a median difference of +0.090 against the observed +0.104,
+  and 147/1,000 shuffles were at least as large. Most of the raw split is
+  *consistent with* B regressing toward its usual period and with pace
+  shared across a recording. Q < P is more likely when B's own last
+  period was long.
+  - *Median correction (review of #214).* The earlier version of this
+    split took the upper of the two central values for an even-sized
+    group, unlike the per-date table and the checker. With the screen it
+    reported 0.927 vs 1.031 (+0.104), shuffled median +0.089 and
+    149/1,000 as large. Both groups now use the ordinary median (mean of
+    the two central values), and so does the shuffle summary. Exact
+    values: faster 0.926950 → 0.926854, difference +0.104012 → +0.104107,
+    shuffled median +0.089226 → +0.089655, tail 149 → 147/1,000. The
+    checker now prints the pooled observed split and matches. The split
+    stays post hoc and exploratory; no verdict depended on it.
 
 By date (median T/P, caller faster | not): 106a 0.874 | 0.933 (10 | 10),
 114b 0.987 | 0.942 (7 | 3), 119b none | 0.980 (0 | 7), 061b 0.927 |
@@ -187,7 +198,9 @@ positive on 4/7 dates, with a positive coefficient in 7/7 folds. Without
 real +0.000396 (5/7) and future +0.000597 (4/7). Power was +0.015891 (6/7).
 S05 had a coefficient of +0.020667 and a gain of −0.001871 (7/17). The raw
 split shuffle median was +0.087, with 123/1,000 as large. The verdict was
-also **failed**.
+also **failed**. With the corrected median (see the raw split above),
+`--no-screen` now gives a split shuffle median of +0.088 with 125/1,000 as
+large; the observed split (+0.104) and all other numbers are unchanged.
 
 ## Reproduce
 

@@ -873,8 +873,8 @@ Tested with Python 3.12. The [plan](pace-following-plan.md) fixes the tags, elig
 - Leave-one-date-out: date-averaged gain −0.000388, positive on 4/7 dates, positive coefficient in 7/7 folds. Shuffle q95 +0.000572, 261/1,000 at least as good. Without 2015-03-02: −0.001403, 3/6 positive.
 - Placebo on 421 events: real +0.000396 (5/7), future +0.000597 (4/7). Power check with 25% injected following: +0.016168, 6/7.
 - S05: development-fit coefficient +0.020683, recording-averaged gain −0.001992, positive on 7/17.
-- Post hoc split: median T/P 0.927 vs 1.031 (+0.104), shuffled median +0.089, 149/1,000 at least as large. `VERDICT: fails`.
+- Post hoc split: median T/P 0.927 vs 1.031 (+0.104), shuffled median +0.090, 147/1,000 at least as large. `VERDICT: fails`. Earlier version, which took the upper central value for even-sized groups: shuffled median +0.089, 149/1,000.
 
-Earlier version (`--no-screen`, first published): 494 retained, 0 duplicate. Gain −0.000423 (4/7, coefficient 7/7). Shuffle q95 +0.000721, with 283/1,000 at least as good. Without 2015-03-02 −0.001422 (3/6). Placebo unchanged. Power +0.015891 (6/7). S05 coefficient +0.020667, gain −0.001871 (7/17). Split shuffle median +0.087, with 123/1,000 at least as large. `VERDICT: fails`.
+Earlier version (`--no-screen`, first published): 494 retained, 0 duplicate. Gain −0.000423 (4/7, coefficient 7/7). Shuffle q95 +0.000721, with 283/1,000 at least as good. Without 2015-03-02 −0.001422 (3/6). Placebo unchanged. Power +0.015891 (6/7). S05 coefficient +0.020667, gain −0.001871 (7/17). Split shuffle median +0.087, with 123/1,000 at least as large (now +0.088 and 125/1,000 with the corrected median). `VERDICT: fails`.
 
-`--details` lists every development event with its S01 row (header = 1), caller role, P, Q, T and the activity count. The checker prints the same counts (including the 109 disputed rows and 3 dropped events), per-date MSEs and S05 gains to six decimals, with and without the screen.
+`--details` lists every development event with its S01 row (header = 1), caller role, P, Q, T and the activity count. The checker prints the same counts (including the 109 disputed rows and 3 dropped events), per-date MSEs, S05 gains and the pooled observed split (0.926854 vs 1.030962, difference 0.104107; `--no-screen` 0.926950 vs 1.030556) to six decimals, with and without the screen.

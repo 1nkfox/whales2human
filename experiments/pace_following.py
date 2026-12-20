@@ -25,6 +25,15 @@ FILES = {"S01": "S01/sperm-whale-dialogues.csv", "S05": "S05/Haifa_annotations.c
 SHUFFLES = 1000
 
 
+def median(xs):
+    """Median; averages the two central values for an even count."""
+    xs = sorted(xs)
+    n = len(xs)
+    if not n:
+        return float("nan")
+    return xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2
+
+
 def check(root, name):
     want = dict(reversed(l.split()) for l in
                 Path(__file__).with_name("inputs.sha256").read_text().splitlines() if l.strip())
@@ -234,12 +243,9 @@ def main():
 
     print("\n== Descriptive by date: median T/P when caller faster (Q<P) vs not (Q>=P)")
     for d, ev in dev.items():
-        def med(xs):
-            xs = sorted(xs)
-            return xs[len(xs)//2] if len(xs) % 2 else (xs[len(xs)//2-1] + xs[len(xs)//2]) / 2 if xs else float("nan")
         f = [e["T"] / e["P"] for e in ev if e["Q"] < e["P"]]
         s = [e["T"] / e["P"] for e in ev if e["Q"] >= e["P"]]
-        print(f"{d} n={len(ev)} faster {len(f)} median {med(f):.3f} | not {len(s)} median {med(s):.3f}")
+        print(f"{d} n={len(ev)} faster {len(f)} median {median(f):.3f} | not {len(s)} median {median(s):.3f}")
 
     print("\n== Leave one date out (MSE of ln T)")
     rows = lodo(dev)
@@ -312,9 +318,9 @@ def main():
 
     print("\n== Post hoc (exploratory): pooled median T/P split by Q<P, observed vs within-REC shuffles")
     def pooled(evs):
-        f = sorted(e["T"] / e["P"] for e in evs if e["Q"] < e["P"])
-        s = sorted(e["T"] / e["P"] for e in evs if e["Q"] >= e["P"])
-        return f[len(f)//2], s[len(s)//2]
+        f = [e["T"] / e["P"] for e in evs if e["Q"] < e["P"]]
+        s = [e["T"] / e["P"] for e in evs if e["Q"] >= e["P"]]
+        return median(f), median(s)
     allev = [e for v in dev.values() for e in v]
     of, os_ = pooled(allev)
     rng2 = random.Random(7)
@@ -330,9 +336,8 @@ def main():
             sh.extend(dict(e, Q=q) for e, q in zip(es, qs))
         f, s_ = pooled(sh)
         sims.append(s_ - f)
-    sims.sort()
     print(f"observed faster {of:.3f} vs not {os_:.3f} (difference {os_-of:+.3f}); "
-          f"shuffled difference median {sims[SHUFFLES//2]:+.3f}, "
+          f"shuffled difference median {median(sims):+.3f}, "
           f"{sum(x >= os_-of for x in sims)}/{SHUFFLES} shuffles at least as large")
 
     if not (a and b):
