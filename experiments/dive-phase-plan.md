@@ -275,11 +275,15 @@ and both error sums at the primary setting.
 
    Code changes after scoring: the `--explore` section, storage of the
    per-date error sums of each draw, the planted-following function, and
-   one display fix. The phase-locking line for sw19_259a to sw19_259b
-   printed a tail of 1.000 when no rotated draw had the four cases needed
-   to compute it. It now prints `n/a`. The primary output is otherwise
-   byte-identical to the first score. No threshold, definition, date or
-   exclusion in the plan changed.
+   a guard that prints `n/a` for a phase-locking tail when fewer than 50
+   rotated draws have the four cases needed. I added the guard because
+   the line for sw19_259a to sw19_259b shows a tail of 1.000 and I
+   suspected an empty null. The suspicion was wrong. The guard changes no
+   line: every rotation of that caller gives an equal or higher
+   concentration than the observed 0.834, because both whales' cycles ran
+   close to an hour in those four cases. The output before the
+   exploratory section is byte-identical to the first score. No
+   threshold, definition, date or exclusion in the plan changed.
 
 5. **Where the result goes.** Inconclusive by the frozen rule, so the
    question stays open under [current theories](../theories/current/dive-phase.md)
