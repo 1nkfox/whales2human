@@ -60,7 +60,7 @@ class Call:
     start: int
     duration: int
     gaps: tuple
-    manual: str
+    label: str
     automated: str
 
     @property
@@ -68,7 +68,7 @@ class Call:
         return self.start + self.duration
 
 
-def read_calls(root, tags):
+def read_calls(root, tags, automated_only):
     timings = table(root, "dswp-2014-2016-retagged-maor-2025", "codaNUM2018")
     manual = table(root, "codamd", "codanum")
     automated = table(root, "codasp", "codanum")
@@ -92,7 +92,7 @@ def read_calls(root, tags):
         # Only 40 intervals are supplied. Preserve internal zeros for mark screening.
         gaps = tuple(ticks(row[f"ICI{index}"]) for index in range(1, min(int(row["nClicks"]), 41)))
         calls[tag].append(Call(number, row["REC"], focal, ticks(row["TsTo"]), duration,
-                               gaps, hand, machine))
+                               gaps, machine if automated_only else hand, machine))
     for group in calls.values():
         group.sort(key=lambda call: call.start)
     return calls
@@ -165,8 +165,11 @@ def select(calls, tag, sensors):
         prior = focal[position - 1]
         age = cue.start - prior.start
         if (prior.recording != cue.recording or age > 20 * SECOND or prior.end > cue.start
-                or not prior.gaps or prior.manual not in ("a", "i")):
+                or not prior.gaps):
             counts["history"] += 1
+            continue
+        if prior.label not in ("a", "i"):
+            counts["unlabelled_prior"] += 1
             continue
         if prior.number in conflicts:
             counts["disputed_prior"] += 1
@@ -186,7 +189,7 @@ def select(calls, tag, sensors):
             continue
         activity = [bisect_left(times, cue.start) - bisect_left(times, cue.start - 20 * SECOND)
                     for times in (starts, others)]
-        features = (prior.manual == "i", prior.duration / SECOND, prior.gaps[0] / SECOND,
+        features = (prior.label == "i", prior.duration / SECOND, prior.gaps[0] / SECOND,
                     age / SECOND, *activity, *posture)
         if (position == len(focal) or focal[position].recording != cue.recording
                 or focal[position].start > cutoff + 10 * SECOND):
@@ -195,12 +198,13 @@ def select(calls, tag, sensors):
         target = focal[position]
         if target.number in conflicts:
             counts["disputed_target"] += 1
-        elif target.manual not in ("a", "i"):
+        elif target.label not in ("a", "i"):
             counts["unlabelled"] += 1
         else:
             counts["scored"] += 1
             yield Forecast(tag, prior, cue, target, features)
-    print(tag, len(group), len(marks), len(focal), len(others), dict(counts))
+    labels = Counter(call.label for call in focal)
+    print(tag, len(group), len(marks), len(focal), len(others), dict(labels), dict(counts))
 
 
 def predict(training, testing, include_gap):
@@ -209,7 +213,7 @@ def predict(training, testing, include_gap):
         return np.array([row.features + ((row.long,) if include_gap else ()) for row in rows])
 
     features = design(training)
-    outcomes = np.array([row.target.manual == "i" for row in training], dtype=float)
+    outcomes = np.array([row.target.label == "i" for row in training], dtype=float)
     center = features.mean(axis=0)
     scale = features.std(axis=0)
     varying = np.ptp(features, axis=0) > 0
@@ -225,14 +229,16 @@ def predict(training, testing, include_gap):
 def score(training, testing):
     baseline, _ = predict(training, testing, False)
     augmented, effect = predict(training, testing, True)
-    truth = np.array([row.target.manual == "i" for row in testing])
+    truth = np.array([row.target.label == "i" for row in testing])
     losses = (truth[:, None] - np.column_stack((baseline, augmented))) ** 2
     return losses, baseline, augmented, effect
 
 
 def persistence(sample):
     """Average all cyclic shifts exactly. Every target visits each position once."""
-    repeats = sum(row.prior.manual == row.target.manual for row in sample)
+    if not sample:
+        return
+    repeats = sum(row.prior.label == row.target.label for row in sample)
     print("Prior label repeated", repeats, "of", len(sample))
     for period in ("date", "block"):
         groups = defaultdict(list)
@@ -242,8 +248,8 @@ def persistence(sample):
         expected = 0
         movable = 0
         for group in groups.values():
-            totals = Counter(row.target.manual for row in group)
-            expected += sum(totals[row.prior.manual] for row in group) / len(group)
+            totals = Counter(row.target.label for row in group)
+            expected += sum(totals[row.prior.label] for row in group) / len(group)
             if len(totals) > 1:
                 movable += len(group)
         print(period, "expected repeats", f"{expected:.3f}", "movable", movable)
@@ -263,12 +269,12 @@ def compare(sample, tags, report=False, events=False):
             continue
         losses, baseline, augmented, effect = score(training, testing)
         long = np.array([row.long for row in testing])
-        manual = np.array([row.target.manual == "i" for row in testing])
+        outcomes = np.array([row.target.label == "i" for row in testing])
         means = losses.mean(axis=0)
         gains.append(means[0] - means[1])
         if not report:
             continue
-        print(tag, len(testing), long.sum(), manual[long].sum(), manual[~long].sum(),
+        print(tag, len(testing), long.sum(), outcomes[long].sum(), outcomes[~long].sum(),
               f"{means[0]:.6f} {means[1]:.6f} {gains[-1]:+.6f} {effect:+.6f}")
         delay = np.array([row.target.start - row.cue.start - 320 * MILLISECOND
                           for row in testing])
@@ -285,13 +291,13 @@ def compare(sample, tags, report=False, events=False):
             if mask.any():
                 errors[label].append(values[mask].mean(axis=0))
         for index, row in enumerate(testing):
-            if (row.prior.manual != row.target.manual or (baseline[index] >= .5) != manual[index]
-                    or (augmented[index] >= .5) != manual[index]):
-                print("miss", row.cue.number, row.target.number, row.prior.manual,
-                      row.target.manual, f"{baseline[index]:.6f} {augmented[index]:.6f}")
+            if (row.prior.label != row.target.label or (baseline[index] >= .5) != outcomes[index]
+                    or (augmented[index] >= .5) != outcomes[index]):
+                print("miss", row.cue.number, row.target.number, row.prior.label,
+                      row.target.label, f"{baseline[index]:.6f} {augmented[index]:.6f}")
             if events:
                 print("event", tag, row.prior.number, row.cue.number, row.target.number,
-                      int(row.long), row.prior.manual, row.target.manual, row.target.automated,
+                      int(row.long), row.prior.label, row.target.label, row.target.automated,
                       f"{delay[index] / MILLISECOND:.4f}", int(row.target.start <= row.cue.end),
                       f"{baseline[index]:.9f} {augmented[index]:.9f}",
                       f"{losses[index, 0] - losses[index, 1]:+.9f}")
@@ -330,17 +336,19 @@ def controls(sample, observed):
     print(f"Rotations mean {np.mean(draws):+.6f} SD {np.std(draws):.6f} upper tail {tail:.3f}")
 
 
-def main(root, events, transfer):
+def main(root, events, transfer, automated_only):
     tags = DEVELOPMENT + ((TRANSFER,) if transfer else ())
-    calls = read_calls(root, tags)
-    print("tag calls available_marks focal other exclusions_and_scored")
+    calls = read_calls(root, tags, automated_only)
+    print("Automated-only sensitivity" if automated_only else "Manual labels")
+    print("tag calls available_marks focal other focal_labels exclusions_and_scored")
     sample = [row for tag in DEVELOPMENT for row in select(calls, tag, movement(root, tag))]
     print("tag scored long i_long i_short baseline augmented gain long_coefficient")
     if events:
-        print("event tag prior cue target long prior_label manual automated delay_ms overlap baseline augmented gain")
+        print("event tag prior cue target long prior_label outcome automated delay_ms overlap baseline augmented gain")
     observed = compare(sample, DEVELOPMENT, report=True, events=events)
     persistence(sample)
-    controls(sample, observed)
+    if not automated_only:
+        controls(sample, observed)
     if transfer:
         print("Reserved transfer")
         reserved = list(select(calls, TRANSFER, movement(root, TRANSFER)))
@@ -353,5 +361,7 @@ if __name__ == "__main__":
     parser.add_argument("root", type=Path, help="Parent of vowel and S06 directories")
     parser.add_argument("--events", action="store_true", help="Show individual development forecasts")
     parser.add_argument("--transfer", action="store_true", help="Also score the reserved April 2016 date")
+    parser.add_argument("--automated", action="store_true",
+                        help="Run the separate automated-only measurement check")
     arguments = parser.parse_args()
-    main(arguments.root, arguments.events, arguments.transfer)
+    main(arguments.root, arguments.events, arguments.transfer, arguments.automated)
