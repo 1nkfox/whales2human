@@ -50,3 +50,30 @@ copy probability .20, forward and backward pooled differences were
 cue and outcome flags left a synthetic decision's features unchanged.
 Restricted the future calculation to measured flags after a warning on
 missing synthetic controls. No data-based adjustments.
+
+## Development and transfer freeze
+
+[Frozen scorer](https://github.com/9yocat-rgb/whales2human/commit/0ea00ebf031ab420c849e0fbd4c48681b989115d)
+with `--dev --details`. Earlier S148M data only. The audit found
+5,551 transposes among 5,874 forward comparisons. After separating
+roles there were 44 returns in 494 decisions. Equal-group log loss
+went from .38850831 to .39074077. Savings were +.00155020 on 199,
+−.00695635 on 182 and −.00129125 on 186. Shifted residuals tied or
+beat the saving in 819 of 999 draws. The future control did better
+on every group. Dropping group 182 changes the mean sign.
+
+Thirteen decisions had some B buzz time in the oldest of the three
+prior minutes. All had zero marked buzz time in both more recent
+minutes. On the same predictions, omitting the 8, 2 and 3 cases left
+savings +.00129953, −.00778010 and −.00218930. S160W lacks this field.
+Earlier groups had different rates. On 182 the mean context forecast
+was .0815 for 10/49 returns and on 186 it was .1845 for 6/84.
+In the checks, split the saving derivative into a within-direction
+covariance and a part from mean errors. This descriptive calculation
+uses outcomes and cannot update a prediction.
+
+Keep the scorer, features, group weights, gates and odds adjustment
+unchanged for the four S160W pairs. Run without `--dev` once. The
+2019 comparison and the full #339 overlap count have not been opened.
+A separate implementation will check the selected rows, direction
+overlap and forecasts. Replays are verification only.
