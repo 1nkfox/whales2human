@@ -1,6 +1,6 @@
 # T-189 · Does an identity coda bring the other whale's next coda sooner?
 
-**Retire this forecast.** Knowing that the caller had just produced the 1+1+3 rhythm did not help forecast when the whale it had been calling with would start its next coda. On seven development dates, adding the label changed the date-averaged error by **−0.0007 log10 units** (a slight loss). **349 of 1,000** within-recording label shuffles did at least as well. The fitted effect pointed the **wrong way** (slightly *later* replies after 1+1+3) in **all 7** folds. A 2023 encounter scored by an ICI-based label was flat. The mean gain across 17 recordings was +0.0002, and 9 of 17 were positive.
+**Retire this forecast.** Knowing that the caller had just produced the 1+1+3 rhythm did not help forecast when the whale it had been calling with would start its next coda. On seven development dates, adding the label changed the date-averaged error by **−0.0007 log10 units** (a slight loss). **349 of 1,000** within-recording label shuffles did at least as well. The fitted effect pointed the **wrong way** (slightly *later* replies after 1+1+3) in **all 7** folds. A 2023 encounter scored by an ICI-based label was flat. The mean gain across 17 recordings was +0.0002, and 9 of 17 were positive. *Review correction (post hoc):* the scored exclusion screen was wider than the plan's. Under the plan's own rule the gain is −0.0005 (343/1,000 shuffles as good, 0/7 negative coefficients), and the forecast still fails ([details](#exclusions-reconciled)).
 
 @Takexito · [#189](https://github.com/DenisSergeevitch/whales2human/pull/189) · [Frozen plan](../../experiments/identity-reply-plan.md) · [Replay](../../experiments/README.md#identity-coda-reply)
 
@@ -34,7 +34,7 @@ Leave one development date out ([S19A](../../SOURCES.md#s19a-retagged-deployment
 | sw090b (2015-03-31) | 78 | 0.2707 | 0.2698 | +0.0009 | +0.0127 |
 | **Equal dates** | **909** | | | **−0.0007** | **0/7 negative** |
 
-The plan required all four of the following. All four failed.
+The plan required all four of the following. All four failed. (This table uses the conservative exclusion screen that was scored. The plan's own, narrower rule is a post hoc sensitivity [below](#exclusions-reconciled): there (b) passes with 5/7 dates, and (a), (c) and (d) still fail.)
 
 - (a) A positive gain above the shuffle 95th percentile. The 95th percentile was +0.0010, and the observed gain was −0.0007.
 - (b) A positive gain on at least 5 of 7 dates. Observed: 4.
@@ -80,15 +80,19 @@ sw097a (2 / 9) and sw115b (0 / 16) did not qualify. These small gains come from 
 
 Every coda row on a selected tag is either an event (scored or unknown) or excluded at its first failed check.
 
-| Sample | Coda rows | Events (scored + unknown) | No recipient | Recipient inactive > 10 s | Recipient history short | Recipient already calling (1+1+3 / other) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Development, 7 tags | 2,423 | 1,153 (909 + 244) | 290 | 348 | 174 | 307 / 151 |
-| Later, 6 tags | 589 | 253 (203 + 50) | 132 | 46 | 49 | 62 / 47 |
-| S05, 17 recordings | 5,731 | 2,931 (2,405 + 526) | 74 | 1,190 | 528 | 543 / 465 |
+| Sample | Coda rows | Events (scored + unknown) | No recipient | Recipient inactive > 10 s | Recipient history short | Recipient already calling, plan step 3 (1+1+3 / other) | Extra conservative screen, not in plan (1+1+3 / other) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Development, 7 tags | 2,423 | 1,153 (909 + 244) | 290 | 348 | 174 | 288 / 125 | 19 / 26 |
+| Later, 6 tags | 589 | 253 (203 + 50) | 132 | 46 | 49 | 55 / 37 | 7 / 10 |
+| S05, 17 recordings | 5,731 | 2,931 (2,405 + 526) | 74 | 1,190 | 528 | 477 / 358 | 66 / 107 |
 
 The S19A table has 3,933 rows. In addition to the 3,012 rows above, 134 rows on sw103a (12 April 2016) carry no 1+1+3 label, so that date cannot be scored. The remaining 787 rows are alternate tag views of the same dates and are not used.
 
-On the development tags, the recipient had already started a coda during the caller's coda after 307 of 1,062 1+1+3 triggers (29%) and 151 of 549 others (28%). Those responses, if they are responses, had begun before t0 and are excluded rather than scored.
+**Deviation from the plan, found in review.** Plan step 3 excludes a trigger only when a recipient coda *starts strictly inside* the caller's coda. The scored code also excluded a trigger when the recipient's earlier coda was still running at t0, or when a recipient coda started exactly at t0. That wider screen was not in the plan and was not reported in the earlier version. It removed 45 more development triggers (19 after 1+1+3, 26 after other; for example S19A rows 23, 40 and 72 on sw061b, header = row 1) and 17 on later dates. The earlier version of this table merged both screens as 307 / 151 (development), 62 / 47 (later) and 543 / 465 (S05). The conservative screen stays as the primary analysis because it is what was scored. The planned rule is shown below as a labelled post hoc sensitivity.
+
+On the development tags, the recipient had already started a coda strictly inside the caller's coda after 288 of 1,062 1+1+3 triggers (27%) and 125 of 549 others (23%). The extra screen removed a further 19 and 26. Those responses, if they are responses, had begun before t0 and are excluded rather than scored. The earlier version gave the merged counts, 307 (29%) and 151 (28%).
+
+**Planned-rule sensitivity (post hoc).** Applying step 3 as written keeps the 45 development triggers. That gives 1,198 events and 944 scored triggers (615 1+1+3, 329 other). The leave-one-date-out gain is **−0.0005**. It is positive on 5/7 dates, so criterion (b) passes under this rule. The coefficient is negative in 0/7 folds. 343/1,000 shuffles did at least as well (95th percentile +0.0010). Without sw061b the gain is −0.0014 (2/6 positive, 349/1,000). With unknowns at 10 s it is −0.0010. Criteria (a), (c) and (d) still fail, so the forecast **fails under both rules**. Later dates gave +0.0002, +0.0027, −0.0000 and +0.0012 on sw091b, sw100b, sw133b and sw134a. The development-fit coefficient was +0.0194, still wrong-signed. In S05 the planned rule gives 3,104 events and a recording-averaged gain of +0.0003, positive on 10/17.
 
 The log terms needed a 1 ms floor 4 times across the S19A tags. In S05 the floor was needed 165 times, where a recipient coda ended within 1 ms of the caller's last click. In S05 that could reflect one coda marked on two tracks. The floor affects only the baseline features, and it is shared by both models.
 

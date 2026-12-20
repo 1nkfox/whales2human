@@ -117,8 +117,14 @@ def load_s05(root, thr):
     return recs
 
 
-def events(codas, why, floors):
-    """Yield scored or unknown trigger events for one recording."""
+def events(codas, why, floors, rule="conservative"):
+    """Yield scored or unknown trigger events for one recording.
+
+    rule="conservative" (what was scored in the first version): exclude when a
+    recipient coda starts inside the caller's coda, starts exactly at t0, or is
+    an earlier recipient coda still active at t0. rule="plan" (plan step 3):
+    exclude only when a recipient coda starts strictly inside (start, t0).
+    """
     codas = sorted(codas, key=lambda c: (c.start, c.row))
     for c in codas:
         t0 = c.end
@@ -135,10 +141,15 @@ def events(codas, why, floors):
         if len(own) < 2 or not 0 < own[-1].start - own[-2].start <= HISTORY:
             why["recipient history short"] += 1
             continue
+        inside = [x for x in codas if x.role == b and c.start < x.start < t0]
         busy = [x for x in codas if x.role == b and x.start <= t0 and
                 (x.start > c.start or x.end > t0)]
-        if busy:
+        if inside:
             why["recipient already calling", c.ident] += 1
+            continue
+        if busy and rule == "conservative":
+            # Post hoc label (review of #189): not in the plan's step 3.
+            why["extra screen: active at t0 or starts at t0", c.ident] += 1
             continue
         nxt = [x.start for x in codas if x.role == b and x.start > t0]
         lat = min(nxt) - t0 if nxt else None
@@ -159,14 +170,14 @@ def events(codas, why, floors):
                    lat=lat if lat is not None and lat <= HORIZON else None)
 
 
-def collect(recs, tags):
+def collect(recs, tags, rule="conservative"):
     by_tag, why, floors = defaultdict(list), Counter(), Counter()
     totals = Counter()
     for (tag, rec), codas in sorted(recs.items()):
         if tag not in tags:
             continue
         totals[tag] += len(codas)
-        for e in events(codas, why, floors):
+        for e in events(codas, why, floors, rule):
             e["rec"] = rec
             by_tag[tag].append(e)
     return by_tag, why, floors, totals
@@ -386,8 +397,10 @@ def main():
     why = why_for(recs, DEV)
     for k in (True, False):
         busy = why["recipient already calling", k]
+        extra = why["extra screen: active at t0 or starts at t0", k]
         ev = sum(1 for d in DEV for e in by_tag[d] if e["ident"] == k)
-        print(f"recipient already calling after {'1+1+3' if k else 'other'}: {busy}/{busy + ev} "
+        print(f"after {'1+1+3' if k else 'other'}: recipient already calling (plan step 3) {busy}, "
+              f"extra conservative screen {extra}, of {busy + extra + ev} "
               f"triggers that passed the recipient checks")
     print(f"\n== transfer: fit on all development dates (1+1+3 coefficient {b1[-1]:+.4f})")
     describe(by_tag, why_for(recs, LATER), totals, LATER, "later dates")
@@ -427,6 +440,8 @@ def main():
     if gains:
         print(f"S05 recording-averaged gain {statistics.mean(gains):+.4f}; positive on "
               f"{sum(x > 0 for x in gains)}/{len(gains)} scored recordings")
+    planned_rule(a, recs, s05, tags05)
+
     if a.details:
         print("\ndate rec row caller recipient ident latency")
         for d in DEV:
@@ -435,11 +450,61 @@ def main():
                       "unknown" if e["lat"] is None else f"{e['lat']:.4f}")
 
 
-def why_for(recs, tags):
+def planned_rule(a, recs, s05, tags05):
+    """Post hoc sensitivity (review of #189): the plan's step 3 as written.
+
+    Only a recipient coda that starts strictly inside the caller's coda excludes
+    a trigger. Earlier recipient codas still active at t0 and starts exactly at
+    t0 are kept. Everything else is unchanged.
+    """
+    print("\n== post hoc sensitivity: planned rule (exclude only starts strictly inside the caller's coda)")
+    by_tag, _, floors, totals = collect(recs, set(DEV + LATER), "plan")
+    describe(by_tag, why_for(recs, DEV, "plan"), totals, DEV, "development, planned rule")
+    print("log floors used", dict(floors))
+    data = scored(by_tag)
+    n113 = sum(e["ident"] for d in DEV for e in data[d])
+    print(f"scored development triggers: 1+1+3 {n113}, "
+          f"other {sum(not e['ident'] for d in DEV for e in data[d])}")
+    g, pos, neg, q = report_lodo("planned rule: leave one development date out", data, DEV,
+                                 a.shuffles, a.seed)
+    rest = [d for d in DEV if d != DOMINANT]
+    g2, _, _, q2 = report_lodo(f"planned rule: {DOMINANT} removed", data, rest,
+                               a.shuffles, a.seed + 1)
+    report_lodo("planned rule, bound only: unknowns at 10 s", scored(by_tag, bound=True), DEV,
+                0, a.seed)
+    ok = g > 0 and q is not None and g > q and pos >= 5 and neg >= 5 and g2 > 0 and g2 > q2
+    print("planned-rule criteria:", "supported" if ok else "fails",
+          f"(a {g > 0 and q is not None and g > q}; b {pos >= 5}; c {neg >= 5}; d {g2 > 0 and g2 > q2})")
+    train = [e for d in DEV for e in data[d]]
+    b0, b1 = fit(train, False), fit(train, True)
+    print(f"planned rule, transfer (development-fit 1+1+3 coefficient {b1[-1]:+.4f})")
+    describe(by_tag, why_for(recs, LATER, "plan"), totals, LATER, "later dates, planned rule")
+    for d in LATER:
+        rows = data[d]
+        k1 = sum(e["ident"] for e in rows)
+        if min(k1, len(rows) - k1) < 5:
+            print(d, k1, len(rows) - k1, "not scored (fewer than 5 of a class)")
+            continue
+        m0, m1 = mae(b0, rows, False), mae(b1, rows, True)
+        print(d, k1, len(rows) - k1, f"{m0:.4f}", f"{m1:.4f}", f"{m0 - m1:+.4f}")
+    by05, why05, _, tot05 = collect(s05, set(tags05), "plan")
+    describe(by05, why05, tot05, tags05, "S05 recordings, planned rule (annotation check only)")
+    d05 = scored(by05)
+    gains = []
+    for t in tags05:
+        rows = d05.get(t, [])
+        k1 = sum(e["ident"] for e in rows)
+        if min(k1, len(rows) - k1) >= 5:
+            gains.append(mae(b0, rows, False) - mae(b1, rows, True))
+    print(f"S05 planned rule: recording-averaged gain {statistics.mean(gains):+.4f}; positive on "
+          f"{sum(x > 0 for x in gains)}/{len(gains)} scored recordings")
+
+
+def why_for(recs, tags, rule="conservative"):
     why, floors = Counter(), Counter()
     for (tag, _), codas in recs.items():
         if tag in tags:
-            for _ in events(codas, why, floors):
+            for _ in events(codas, why, floors, rule):
                 pass
     return why
 

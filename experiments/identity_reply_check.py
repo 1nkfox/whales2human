@@ -75,10 +75,16 @@ with open(S05, newline="") as f:
             end=st + sum(ici), ici=ici, lab=ratio_pred(ici, best_T)))
 
 
-def events(codas):
-    """Return (scored events, counts dict) applying the plan's rules."""
+def events(codas, rule="conservative"):
+    """Return (scored events, counts dict) applying the plan's rules.
+
+    "already" = a recipient coda starts strictly inside (caller start, t0), as in
+    plan step 3. "extra" (post hoc label) = the conservative screen that was
+    scored: a recipient coda starting exactly at t0 or an earlier one still
+    active at t0. rule="plan" keeps the "extra" triggers.
+    """
     cnt = {k: 0 for k in ["rows", "no_recipient", "inactive", "history_short",
-                          "already_1+1+3", "already_other", "events",
+                          "already_1+1+3", "already_other", "extra_1+1+3", "extra_other", "events",
                           "scored_1+1+3", "scored_other", "unknown_1+1+3", "unknown_other"]}
     out = []
     for c in codas:
@@ -99,9 +105,12 @@ def events(codas):
         own = sorted([x for x in same if x["role"] == b and x["end"] <= t0], key=lambda x: x["start"])
         if len(own) < 2 or not (0 < own[-1]["start"] - own[-2]["start"] <= 30):
             cnt["history_short"] += 1; continue
-        if any(x["role"] == b and x["start"] <= t0 and (x["start"] > c["start"] or x["end"] > t0)
-               for x in same):
+        if any(x["role"] == b and c["start"] < x["start"] < t0 for x in same):
             cnt["already_" + cls] += 1; continue
+        if rule == "conservative" and any(
+                x["role"] == b and x["start"] <= t0 and (x["start"] > c["start"] or x["end"] > t0)
+                for x in same):
+            cnt["extra_" + cls] += 1; continue
         cnt["events"] += 1
         nxt = [x["start"] for x in same if x["role"] == b and x["start"] > t0]
         if not nxt or min(nxt) - t0 > 10:
@@ -136,15 +145,16 @@ def mae(beta, evs, full):
     return sum(abs(sum(b * x for b, x in zip(beta, xs(e, full))) - e[2]) for e in evs) / len(evs)
 
 
-def print_counts(title, groups):
+def print_counts(title, groups, rule="conservative"):
     print("\n" + title)
     keys = None
     for name, codas in groups:
-        _, c = events(codas)
+        _, c = events(codas, rule)
         if keys is None:
             keys = list(c)
             print("%-12s " % "unit" + " ".join("%13s" % k for k in keys) + "  reconcile")
-        excl = c["no_recipient"] + c["inactive"] + c["history_short"] + c["already_1+1+3"] + c["already_other"]
+        excl = (c["no_recipient"] + c["inactive"] + c["history_short"] + c["already_1+1+3"]
+                + c["already_other"] + c["extra_1+1+3"] + c["extra_other"])
         ok = "OK" if c["rows"] == c["events"] + excl else "MISMATCH"
         print("%-12s " % name + " ".join("%13d" % c[k] for k in keys)
               + "  %d = %d + %d %s" % (c["rows"], c["events"], excl, ok))
@@ -154,7 +164,7 @@ EV = {t: events(s19[t])[0] for t in DEV + LATER}
 print_counts("S19A counts per tag", [(t, s19[t]) for t in DEV + LATER])
 
 
-def lodo(tags, title):
+def lodo(tags, title, EV=EV):
     print("\n" + title)
     print("%-8s %5s %10s %10s %10s %12s" % ("test", "n", "base_MAE", "full_MAE", "gain", "coef_1+1+3"))
     gains = []
@@ -192,3 +202,10 @@ transfer("Transfer: dev-fit models on later dates", [(t, EV[t]) for t in LATER])
 recs = sorted(s05)
 print_counts("S05 counts per recording", [(r, s05[r]) for r in recs])
 transfer("S05: dev-fit models per recording", [(r, events(s05[r])[0]) for r in recs])
+
+# ---- post hoc sensitivity: plan step 3 as written (only starts strictly inside the caller's coda)
+print_counts("Planned rule: S19A counts per tag", [(t, s19[t]) for t in DEV + LATER], "plan")
+EVP = {t: events(s19[t], "plan")[0] for t in DEV + LATER}
+lodo(DEV, "Planned rule: LODO over 7 development dates", EVP)
+lodo([t for t in DEV if t != "sw061b"], "Planned rule: LODO without sw061b (6 dates)", EVP)
+print_counts("Planned rule: S05 counts per recording", [(r, s05[r]) for r in recs], "plan")
