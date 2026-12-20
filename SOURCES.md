@@ -68,6 +68,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #174](https://github.com/DenisSergeevitch/whales2human/pull/174) | [T-174](theories/failed/gulf-ascent.md) | [S160W](#s160w-norway-2019-paired-tags), [S174G](#s174g-gulf-trio) · Transfer Norwegian ascent forecasts to a 2002 SWSS trio using colored curves and candidate creak symbols. |
 | 2026-12-20 | @vezmenov · [PR #185](https://github.com/DenisSergeevitch/whales2human/pull/185) | [T02](theories/current/bahamas-echo.md) | [S185B](#s185b-bahamas-tracks) · Compare H1 inverted peaks to five surface delays, count reuse and test injected reflections in memory. |
 | 2026-12-20 | @vezmenov · [PR #188](https://github.com/DenisSergeevitch/whales2human/pull/188) | [T02](theories/current/guadeloupe.md) | [S188G](#s188g-guadeloupe-echoes) · Measure competing delayed matches and shared histories in 25 WAV files. Inject two synthetic trains separately. |
+| 2026-12-20 | @vezmenov · [PR #195](https://github.com/DenisSergeevitch/whales2human/pull/195) | [T-195](theories/failed/sparring-level.md) | [S130](#s130-mauritius-sparring) · Reuse four panels from [#137](https://github.com/DenisSergeevitch/whales2human/pull/137) for within-track level changes and a marker overlap check. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -425,6 +426,14 @@ SHA-256 `8606fbf638d88f5d49b99e3ed9c5ddeda60530c1aabe3a26ef2734bbcf49b1bd`.
 one-minute counts to S101B, preserving multiple starts in a minute.
 No external data or code redistributed.
 
+## S147M Mauritius
+
+**Olivier Adam, Adrien Yernaux, Marie Sauvêtre, Justine Ngosso Macky, Gregory Nuel and colleagues**, [Study of behaviours and emitted codas during sperm whales social interactions](https://doi.org/10.48465/fa.2020.1088), Forum Acusticum 2020, pp. 3225–3227, [HAL-03230838, submitted 26 May 2021](https://www.unoceandevie.com/wp-content/uploads/2025/04/6-Studyofbehavioursandemittedcodasduringsperm.pdf). Collection by MMCO, Longitude 181 and Label Bleu, behavioral coding by the study team. Methods only for the 2017–18 inventory question. Recording and annotation terms unverified. No redistribution.
+
+## S147C Logger
+
+**D. M. Vogt, J. DelPreto, M. Salino-Hugg and colleagues**, [An open-source bio-logger for studying cetacean behavior and communication](https://doi.org/10.1371/journal.pone.0337093), PLOS ONE 20, e0337093 (2025), published article, CC BY. Cited for audio and motion synchronization capabilities only. No claim about public access to paired deployments or reuse rights for any field data.
+
 ## S130 Mauritius sparring
 
 **Lara Berkenbaum, Hervé Glotin, François Sarano, Walter M. X. Zimmer, Véronique Sarano, Olivier Adam and Pascale Giraudet**. [Audiovisual diarization of overlapping click trains in sperm whale (Physeter macrocephalus) vocal sparring using a three-hydrophone array](https://arxiv.org/abs/2609.12593v1), 11 September 2026, preprint. The team credits Longitude 181, Un Océan De Vie and Label Bleu Productions for fieldwork and video in La Voix des Cachalots. The authors validated detections, assembled tracks and compared acoustic directions with photo-identified individuals on video.
@@ -433,13 +442,7 @@ No external data or code redistributed.
 
 For context only, we inspected the text of [Berkenbaum et al.'s 2025 conference poster](https://www.longitude181.org/pdf/cachalots/Poster_Analysis_of_Sperm_whale_dialogues_clicks_by_clicks_an_ethological_approach_OOSC-2025.pdf), *Analysis of sperm whale (Physeter macrocephalus) dialogues, click by click: an ethoacoustic approach*, hosted by Longitude 181, SHA-256 `17f7a29aa4577ca416f1f806bc70d16bf90a6ee694d3888778e5475a3735a782`. No separate license identified. No poster measurements used.
 
-## S147M Mauritius
-
-**Olivier Adam, Adrien Yernaux, Marie Sauvêtre, Justine Ngosso Macky, Gregory Nuel and colleagues**, [Study of behaviours and emitted codas during sperm whales social interactions](https://doi.org/10.48465/fa.2020.1088), Forum Acusticum 2020, pp. 3225–3227, [HAL-03230838, submitted 26 May 2021](https://www.unoceandevie.com/wp-content/uploads/2025/04/6-Studyofbehavioursandemittedcodasduringsperm.pdf). Collection by MMCO, Longitude 181 and Label Bleu, behavioral coding by the study team. Methods only for the 2017–18 inventory question. Recording and annotation terms unverified. No redistribution.
-
-## S147C Logger
-
-**D. M. Vogt, J. DelPreto, M. Salino-Hugg and colleagues**, [An open-source bio-logger for studying cetacean behavior and communication](https://doi.org/10.1371/journal.pone.0337093), PLOS ONE 20, e0337093 (2025), published article, CC BY. Cited for audio and motion synchronization capabilities only. No claim about public access to paired deployments or reuse rights for any field data.
+[T-195](theories/failed/sparring-level.md) uses [v1](https://arxiv.org/pdf/2609.12593v1), SHA-256 `7488d49345b84da6364e8e38933ccd4db3ac206b452c4ff6d4b494ed068e38aa`. We infer times and relative levels from four energy panels (3b, 5b, S3b and S5b), with names and counts from Tables II and III. Recordings 081356 and 085452, Mauritius, 4 May 2023. [#130](https://github.com/DenisSergeevitch/whales2human/pull/130) by @SeiOkami supplied the source lead, ID, first two panels' calibration, stem detection parameters and track quality criteria. Reuse the stem processing from [#137](https://github.com/DenisSergeevitch/whales2human/pull/137). Compare top and bottom marker edges and test relative received level in both directions. [CIANSCAPE](https://sabiod.lis-lab.fr/pub/CIANSCAPE/JASA_Physeter_VocalSparring/) timed out and the [deposit DOI](https://doi.org/10.5281/zenodo.21891186) did not resolve during this work. No raw tracks used. The [arXiv distribution license](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) grants no general reuse right here. No images, tracks or source recordings redistributed.
 
 ## S160W Norway 2019 paired tags
 
