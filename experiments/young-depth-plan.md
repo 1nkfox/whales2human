@@ -1,0 +1,107 @@
+# Does a quicker opening predict a deeper next move in young whales?
+
+@Waland2 with OpenAI Codex · **exploratory** · [T01](../theories/current/dive-intention.md)
+after [F05](../theories/failed/fast-listener.md). Codex chose the question
+and will implement and challenge it. [#27](https://github.com/DenisSergeevitch/whales2human/pull/27)
+tried to infer age, [#196](https://github.com/DenisSergeevitch/whales2human/pull/196)
+compared repertoires and [#210](https://github.com/DenisSergeevitch/whales2human/pull/210)
+tested following one tagged caller by sex. Here a known calf can be the
+recipient even if she contributes no calls.
+
+## Before scoring
+
+I have seen the above reports, the clock issue for sw133a in
+[#79](https://github.com/DenisSergeevitch/whales2human/pull/79), published
+dive summaries, tag, role and recording inventories, annotation time ranges,
+sensor rates and coarse pressure coverage. In particular I saw the calf's
+deep excursions and that calls fall during dives. I have not paired opening
+speeds with short movements or scored this rule. All dates are reused.
+
+Use [S01 dialogues](../SOURCES.md#s01-dominica-dialogues),
+[S19A](../SOURCES.md#s19a-retagged-deployment) and
+[S06 v2](../SOURCES.md#s06-depth-and-posture). Match S19A names and dates
+to [S-T18](../SOURCES.md#s-t18-tag-wearers), Table 1 and pp. 7–10.
+Fix one tag per date. No age inferred from sound.
+
+- Develop on adults Jocasta (114b), TBB (119b), Atwood (061b), Fork (085a)
+  and Pinchy (090a), plus juvenile Tweak (078c). Use the development
+  dates only, omitting April 16 without this roster. Check Fork (078a)
+  instead of Tweak as a same-day adult comparison, never pool both.
+- Freeze before a single separate run on Jonah (133b, May 12 2016),
+  assumed under a year by the field team. This is a [spent date](README.md#which-recordings-count).
+  No selection of settings on it. The paper reports no calf-like pulse
+  spacings in codas there. Check first-three pulse spacings independently.
+  Do not transfer sw133a's clock offset to 133b. Other spent dates excluded.
+  These two young whales differ in age, sex, individual, context and date.
+  Neither provides replication of the other's life stage.
+
+## Rule and rival
+
+Expect a young whale to go deeper than its movement history predicts
+after another voice opens faster than the recent local pace, and shallower
+after slower openings. Adults may rely less on that cue. A strong rival
+is dive phase already visible in speed and tilt, with calls changing as
+part of shared activity.
+
+1. A is any marked non-wearer, B the wearer. Require S01 role >1 and
+   unique agreement on non-focal status in S19A by tag, onset and first
+   two gaps within 0.1 ms. Use only the first three clicks. Each gap ≥15 ms,
+   total ≤1.2 s. Exclude competing marks within 2 ms of these clicks by
+   decision and apparent copies within a second (both gaps within 2 ms).
+   Check repeated credits across tags. Never use missing marks as silence.
+2. At third arrival on B's tag compare the span with the most recent
+   clean non-wearer opening completed before this start within 30 s
+   on this tag. Pool other voices, then challenge by requiring the same
+   local role in the same REC. Skip missing histories. Space accepted
+   decisions ≥6 s chronologically. These are conditional forecasts given
+   retrospective source labels. Identity of A, echoes, reception and
+   travel to B's ears remain uncertain.
+3. Predict B's depth **six seconds later**. At or before each time take
+   a trailing one-second median of pressure, floored at zero, and mean
+   pitch. Use actual fs including 12.5 Hz for 133b. Require finite history
+   and follow-up on the animal. Use W02 release buffers where available.
+   For Jonah use the interior 2430–16400 file seconds including history,
+   inside the first and last sustained excursions and shorter than the
+   published 3 h 54 min. The full file includes time off the whale.
+4. History H adds the median subsequent six-second depth change from
+   the five closest earlier states on B, sampled 12, 18, …, 180 s back.
+   Rank by squared scaled differences in depth (10 m), latest and previous
+   six-second vertical speeds (0.5 m/s each), pitch and six-second change
+   (15° each), and counts of wearer and other starts in the preceding
+   12 s (3 each). No training on future groups. Compare also continuing
+   the latest six-second trend and holding depth.
+5. To H add **0.5 m × x** where x is (previous span − current span) /
+   0.2 s clipped to [−1, 1]. Floor predicted depths at zero. These round
+   values specify an appreciable change, with no fit. Apply to young
+   recipients only. Compare with H and updating every age. Separately
+   show the effect of the same adjustment in adults.
+
+## Decisions and checks
+
+Primary saving = mean absolute error of H minus adjusted error in metres,
+one vote per forecast within date, equal dates within stage. Require
+≥6 scored juvenile, ≥10 calf, both directions on each, and ≥3 adult
+dates with ≥6 forecasts each for an age comparison. Nonpositive saving
+at adequate coverage in either young case fails the proposed rule there
+and thus the prediction of benefit in both. Otherwise require ≥5 cm saved
+on **each**, beating trend and hold, and greater saving than adults on
+each for an exploratory candidate. Lesser or sparse evidence is inconclusive.
+A general age effect cannot be established with these two individuals.
+
+- Rotate current spans among accepted decisions within tag and five-minute
+  file blocks, retaining history and prior spans. Enumerate if small,
+  otherwise 9,999 draws with seed 133. Require upper tails ≤.05 for a
+  candidate. Report deleting one block and one adult date at a time.
+  Gains must stay positive in young whales after deleting any block.
+- Check ±0.5 s clocks, possible interleaving, same-role histories and
+  downward movement already present at first or third click (≥0.2 m/s
+  over six seconds or pitch ≤−5°). Compare against substituting a fixed
+  0.4 s current span. Compute the best possible coefficient in [0, 1] m
+  on the same cases as a hindsight diagnostic only.
+- Report exclusions, counts, wins, losses, ties, source locators and all
+  misses. Independently recompute the key selections and scores from the
+  originals. Preserve all attempts. Planned replay from the root with
+  external pinned inputs in `$D` is
+  `python -I experiments/young_depth.py "$D" --details`, adding
+  `--calf` for the separate challenge. Seek new synchronized pairs with
+  multiple calves, juveniles and adults observed in comparable states.
