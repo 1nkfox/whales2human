@@ -12,6 +12,7 @@ from statistics import pstdev
 
 import numpy as np
 from scipy.io import loadmat
+from scipy.optimize import linprog
 
 # Times are integer 100 ns ticks to compare rounded input strings exactly.
 S = 10_000_000
@@ -149,7 +150,7 @@ def select(calls, sensors, tags, lower, details):
     for c in calls:
         if c.tag in tags:
             groups[c.rec].append(c)
-    trials, counts = [], Counter()
+    trials, counts, dated = [], Counter(), defaultdict(Counter)
     used = set()
 
     def attempt(a):
@@ -199,6 +200,7 @@ def select(calls, sensors, tags, lower, details):
         for a in sorted(others, key=lambda x: (x.t + sum(x.g), x.line)):
             result = attempt(a)
             counts[result] += 1
+            dated[a.date][result] += 1
             if details:
                 print("gate", a.line, result)
     rows = [x for segment in groups.values() for x in segment]
@@ -206,6 +208,10 @@ def select(calls, sensors, tags, lower, details):
           "REC", len(groups), "A", counts.total(), "issued", len(used), "scored", len(trials),
           "scored REC", len({r.a.rec for r in trials}), "disputed B", sum(x.disputed for x in rows))
     print("gates", dict(sorted(counts.items())))
+    for date, gates in sorted(dated.items()):
+        issued = gates["scored"] + sum(v for k, v in gates.items() if k.startswith("return-"))
+        print(date, "A", gates.total(), "issued", issued, "scored", gates["scored"])
+    print("reused target as prior", len({r.p for r in trials} & {r.y for r in trials}))
     return sorted(trials, key=lambda r: (r.a.date, r.a.rec, r.a.t, r.a.line))
 
 
@@ -244,6 +250,37 @@ def shifts(rows, x, y, dates, observed):
     movable = sum(map(len, blocks))
     print(f"shifts: {len(blocks)} blocks {movable} movable mean {np.mean(gains):.8f} tail {tail}/1000")
     return movable >= 20 and tail <= 50
+
+
+def bound(rows, dates, change, baseline, augmented):
+    """Exploratory follow-up, with outcomes visible. See regularity-bound.md."""
+    prev = np.array([r.p.cv for r in rows])
+    forecasts = prev[:, None] + np.column_stack((baseline, augmented))
+    losses = abs(forecasts.clip(min=0) - (prev+change)[:, None])
+    print("negative forecasts", (forecasts < 0).sum(0),
+          "clipped MAE", by_date(losses, dates).mean(0))
+
+    diff = np.array([r.a.cv - r.p.cv for r in rows])
+    n, counts = len(rows), Counter(dates)
+    weight = np.array([1/(len(counts)*counts[d]) for d in dates])
+    gap, rank = np.unique(abs(diff), return_inverse=True)
+    for label, design, limit in (
+        ("constant", diff[:, None], [1.]),
+        ("monotone", np.sign(diff)[:, None] * np.eye(len(gap))[rank], gap)
+    ):
+        # One parameter per unique gap for the monotone rule. Error e_i must
+        # be at least both signs of the residual. Enforce adjacent ordering.
+        k = len(limit)
+        lhs = np.block([[design, -np.eye(n)], [-design, -np.eye(n)],
+                        [-np.diff(np.eye(k), axis=0), np.zeros((k-1, n))]])
+        result = linprog(np.r_[np.zeros(k), weight], lhs, np.r_[change, -change, np.zeros(k-1)],
+                         bounds=[(0, t) for t in limit] + [(0, None)]*n, method="highs")
+        if not result.success:
+            raise RuntimeError(result.message)
+        steps = result.x[:k]
+        gain = weight @ abs(change) - result.fun
+        print(label, f"hindsight MAE {result.fun:.8f} gain {gain:z.8f}",
+              f"fraction {steps[0]:.8f}" if k == 1 else f"max step {steps[-1]:.8f}")
 
 
 def score(rows, primary=False, details=False):
@@ -290,6 +327,7 @@ def score(rows, primary=False, details=False):
         print(label, sum(keep), "dates", len(scores), "MAE", restricted,
               "gain", restricted[1]-restricted[2])
         robust &= restricted[1] > restricted[2]
+    bound(rows, dates, y, base, full)
     adequate = len(rows) >= 40 and len(daily) >= 5
     failed = gain < .5 or overall[2] >= overall[0] or sum(slopes > 0) <= len(daily)/2
     return adequate, failed, robust
