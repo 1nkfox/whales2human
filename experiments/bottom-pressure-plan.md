@@ -250,3 +250,16 @@ central peaks than the median control on each. Missing matches
 cannot exclude the intermediate. No equivalent simultaneous buoy
 recording is listed for December 21. Keep this same-encounter
 diagnostic separate from the forecast scores.
+
+## Before checking travel bounds
+
+e12d2f1. The buoy check failed (zero of four). A had competing shifts,
+C and D no matches and B had a central peak but five of ten controls
+occupied. The best shifts on A and B were −3.238 and −3.709 s.
+These are pattern matches only. Check them against an intentionally
+loose direct-path allowance using receiver separations. Before viewing
+buoy positions choose the maximum separation during seconds 852–873,
+plus 50 m for position uncertainty, sensor suspension and drift,
+divide by 1,400 m/s and add 30 ms for timing uncertainty. A violation
+would be further evidence against the match. Do not recover a new
+alignment or claim a violation rules out a reflected path.
