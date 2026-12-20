@@ -8,7 +8,7 @@ import numpy as np
 from scipy import signal
 import soundfile as sf
 
-from .hawaii_witness import front, load, rear, trains
+from .hawaii_witness import front, load, rear, trains, SHIFTS
 
 
 def recount(delays):
@@ -44,7 +44,9 @@ def native(f, t):
 
 
 def verify(folder):
-    for path in sorted(folder.glob('1706_20170719_004[0-5]46_86?.flac')):
+    manifest = Path(__file__).with_name('hawaii-witness.sha256')
+    for line in manifest.read_text().splitlines():
+        path = folder / line.split()[1]
         x = load(path)
         candidates = list(rear(x))
         delays = dict(candidates)
@@ -64,6 +66,14 @@ def verify(folder):
                          and lo <= math.degrees(math.acos(np.clip(d*.0075, -1, 1))) < lo+8]
                 print('during', c, 'other band', len(other), 'front',
                       dict(Counter(front(x, t, delays[t]/2, 0)[0] for t in other)))
+                print('  front hits, original then shifted',
+                      *(sum(front(x, t, delays[t]/2, shift)[0] == 'hit'
+                            for t in other) for shift in SHIFTS))
+                for t in other:
+                    (m, qm), (d, qd) = native(f, t)
+                    state, diff = front(x, t, delays[t]/2, 0)
+                    print(f'  other {t} 4–6 us {d} 4–5 residual {abs(m-d*.96/1.96):.2f}'
+                          f' | {state} 1–3 ticks {diff}')
                 for t in r:
                     (m, qm), (d, qd) = native(f, t)
                     residual = abs(m-d*.96/1.96)

@@ -743,6 +743,36 @@ minute and augmented least squares with reordered features agreed on
 all 1,083 keys and both sets of predictions and savings within .00000051.
 A fresh environment reproduced the printed results. No manual joins.
 
+## Hawaii witness
+
+[Plan](hawaii-witness-plan.md) · [Results and pulse times](../theories/failed/hawaii-witness.md)
+· [S08 metadata](../SOURCES.md#s08-hawaiian-array).
+Set D to an external directory and run from the repository root.
+Python 3.14.8, six files, about 1 GB. Manual metadata check only.
+In the survey workbook use 1706_OdontocetesDetections number 60
+and 1706_Array for July 19. Phone 1 to 4 spacing 38.54 m,
+4 to 6 spacing 1.96 m. The scripts use the fixed values.
+
+```sh
+mkdir -p "$D"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0
+while read -r sha name; do
+  if ! test -f "$D/$name"; then
+    curl -fLsS --retry 3 "https://storage.googleapis.com/noaa-pifsc-bioacoustic/1706_FLAC/$name" -o "$D/$name" || exit 1
+  fi
+done < experiments/hawaii-witness.sha256
+"$P" -I experiments/hawaii_witness.py "$D" > "$D/witness.log"
+"$P" -m experiments.hawaii_witness_check "$D" > "$D/check.log"
+cat "$D/witness.log" "$D/check.log"
+```
+
+Expect 112° and 124° groups only at 00:41, 6.72773 s apart,
+6/10 front hits and 9/10 planted at nominal spacing. Run indices,
+front delays and control offsets use 10 µs ticks. The check reads
+the original audio at 500 kHz for native lag comparisons.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).
