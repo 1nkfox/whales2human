@@ -133,3 +133,13 @@ count as missing if a forecast was outstanding. In the alternate
 receiver diagnostic retain both original periods and opportunities
 but use channel 1 anchor, last A and observed return times. Count
 rotations on verified cases. Report any empty cell.
+
+## Development decision before reserved scores
+
+f5e8551. July 16 gave 72 two-path opportunities and only four near
+cases, all in the first minute. The median, away and toward forecasts
+tied at 26.455 ms, with 17.750 ms for the latest gap. Far cases
+lost 5.075 ms to the median. All near adjustments were later, so
+rotating signs is uninformative. The support floor has already been
+missed. Apply the same rule unchanged to both other group dates and
+the two single sightings. Keep every failure.
