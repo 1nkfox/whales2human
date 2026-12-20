@@ -53,3 +53,22 @@ the seven primary MATs, S01 dialogues and the pinned S19A CSV in D:
 ```sh
 python3 -I experiments/listener_clock.py "$D" --details
 ```
+
+## After comparing tables, before scoring motion
+
+The two published positives have split histories. S19A 396 declares
+54 clicks with 40 gap columns. Its 39 nonzero gaps align with S01
+400–402 combined. S19A 892 aligns with S01 902–903. Both comparisons
+agree within 1 ms per arrival. Separate a change of boundary from a
+change of sound. As a targeted diagnostic keep every S01 arrival and
+role, joining only those two groups into single rows (check the alignment
+first). Compare history counts and refit. As a second diagnostic truncate
+S01 3514 at its stated duration (see #98), checking whether the surplus
+gap affected selection or the score. Do not treat either edit as truth.
+
+For S19A reject invalid declared prefixes (including zero gaps or more
+gaps than columns), count trailing cells separately and round to S01's
+0.1 µs unit. Report duration differences exceeding 1 ms. Dropping an
+invalid row can erase real starts. Also check retaining each such start
+as one mark without inferring further clicks. None of these diagnostics
+can supply an independent test.
