@@ -1,0 +1,83 @@
+# Does a change inside another whale's clicks predict a turn?
+
+@khakhulin with OpenAI Codex · Exploratory plan before measuring turns
+
+A click contains several pulses. [Sharma et al.](../SOURCES.md#s01-dominica-dialogues)
+describe inter-pulse interval (IPI) as one aid to source assignment. My
+prediction is that a **larger change in pulse spacing** between consecutive
+incoming openings forecasts a larger reorientation of the tag wearer in the
+next five seconds. A change could reflect a different voice or sound path.
+The strongest rival is that movement already underway changes the received
+sound and predicts the next turn. A common dive or social bout can drive both.
+
+This extends [T01](../theories/current/dive-intention.md) to a different
+movement. [#13](https://github.com/DenisSergeevitch/whales2human/pull/13)
+and [#39](https://github.com/DenisSergeevitch/whales2human/pull/39) studied
+spacing **between** clicks on overlapping data. I saw the launch reports,
+open PR summaries including those turn results and the [role ambiguity in
+#21](https://github.com/DenisSergeevitch/whales2human/pull/21), tag file
+metadata and annotation fields, counts and example values. I have not scored
+this cue or inspected sensor traces. The dates are already known to the project.
+
+## One opportunity
+
+- Use Assayag et al. [retagged table](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv)
+  (SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`)
+  and [Jacobs et al. v2](../SOURCES.md#s06-depth-and-posture) at 10 Hz.
+  One instrument per [development date](README.md#which-recordings-count),
+  in order 106a, 114b, 119a, 061b, 078a, 085a, 090a. Skip all six spent
+  dates. Reserve sw16_103a (12 April 2016) for one transfer after freezing
+  the implementation. It is separate from training but also used in #39.
+- A is a marked non-focal source (Focal 0, Whale >1, IDN 0). B wears the
+  tag. Compare to the immediately preceding non-focal start on this tag,
+  in the same REC and at most 15 s earlier, even if its role differs.
+  Require both first triples, with the earlier triple complete before A
+  starts. Each IPI must be 1–7 ms with range ≤0.30 ms per triple. Use the
+  absolute difference of the two medians. Never use future call length or
+  inferred replies. Annotations are retrospective and may use IPI themselves.
+- Forecast at the first 100 ms tick at least 20 ms after click three at the
+  recorder. Reject either opening if another row marks a click within 2 ms
+  of its first three, or has the same two gaps within 2 ms each and starts
+  within 1 s (possible copy). Use only marks available by the decision.
+  Reject tied starts. These screens cannot prove direct paths or hearing.
+- Require finite pressure, heading and pitch from 20 s before onset through
+  5 s after the decision, obeying [release buffers](dive.py). Keep the
+  first eligible decision, then require ≥5 s since the last kept one.
+  Group all recordings of a day together. No inference of silence.
+- Measure the angle in degrees between the forward vectors from pitch and
+  heading at the decision and 5 s later. This measures a net change in
+  orientation, with no knowledge of the bearing to A.
+
+## Locked comparison and decision
+
+Predict log(1 + angle in degrees) by ridge regression, standardized on
+training rows only, penalty 10, free intercept. Include prior 1 s and 5 s
+angles ending at the decision, both prior 5 s angles in the 10 s before
+onset, depth, pitch, vertical speed over 5 s, counts of focal and other
+starts in the 15 s before onset, time since the previous other start, role
+switch, the two opening gaps of each triple and the two IPI ranges.
+Add only the IPI change. Score mean squared log error (sum of squared
+residuals divided by decisions), averaged equally across held-out dates.
+Leave each development date out in turn. Refit on all seven for transfer.
+
+Report every exclusion and all forecasts with row locators, gains by date,
+wins and losses, deletion of each date with refitting and all date sign flips
+of the paired gains. Rotate the cue cyclically within each tag and REC
+(999 independent draws, seed 17, refit, upper tail with add-one correction).
+Check if the cue already predicts the 5 s angle ending just before onset,
+using motion history shifted back to that endpoint. Stress-test attribution
+by keeping same-role pairs only and clock alignment by moving the sensor
+readout one second each way. These checks cannot create a success.
+
+Require ≥100 development decisions on ≥4 dates and ≥10 on transfer.
+With enough data, no improvement in either primary stage defeats this
+forecast there. For a candidate require ≥5% lower error **in each stage**,
+positive full-training cue slope, positive gains after each date removal,
+development one-sided sign and rotation tails ≤0.05, a weaker relative
+pre-call gain, and positive same-role and clock checks. Otherwise call
+smaller or unstable gains inconclusive. No tuning on transfer.
+
+Run from the root with NumPy and SciPy using
+`python3 -I experiments/pulse_turn.py "$D" --details` for development,
+adding `--transfer` for the reserved score. Check source hashes, independently
+rebuild the decisive cases and report misses. Keep inputs outside the tree.
