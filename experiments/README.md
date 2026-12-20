@@ -93,6 +93,32 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Paired descent
+
+[T01](../theories/current/paired-descent.md) uses the [plan](paired-descent-plan.md)
+and [additional checks](paired-descent-checks.md). Follow [Start with one file](#start-with-one-file)
+to set `D` and retrieve the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV.
+From [Jacobs et al. v2](https://data.mendeley.com/datasets/msvscjgtfp/2)
+([S06](../SOURCES.md#s06-depth-and-posture)), save six original files in
+`$D/S06` outside the checkout. Use `sw14_119aprh10.mat`, `sw14_119bprh10.mat`,
+`sw15_078aprh10.mat`, `sw15_078cprh10.mat`, `sw15_090aprh10.mat` and
+`sw15_090bprh10.mat`. The script verifies every input against
+[inputs.sha256](inputs.sha256). No manual pair selection. Tested on Python 3.13.1.
+
+```sh
+python3 -m venv "$D/paired-env"
+"$D/paired-env/bin/python" -m pip install numpy==2.2.2 scipy==1.15.2
+"$D/paired-env/bin/python" -I experiments/paired_descent.py "$D" --details
+```
+
+Expect 273 linked pairs, 97 after source checks, **0/1 fast and 0/5 slow**
+eligible runs, no matched comparison. Without the onset gates expect
+24/25 vs 4/72. Speed ten seconds earlier scores 97/97 on those broader
+windows. Each detail row lists caller and listener tags, their S01 rows
+(header is row one), tempo, selection, movement veto, run outcome and
+depth (m), speed (m/s), pitch (degrees) for each tag at its first click.
+Each section names its filter or time shift. A 0/0 means no opportunity.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).

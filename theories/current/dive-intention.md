@@ -4,6 +4,14 @@
 
 [W02](../../discoveries/dive.md) tested the caller after it was already submerged. [F02](../failed/descent-command.md) shows why even a listener whose depth is nearly constant might already be turning. A useful next test needs observations before departure.
 
+## What two tags showed
+
+In the [paired descent check](paired-descent.md), the potential listener was
+already moving down ten seconds before the first click in all 28 cases
+where it descended after the opening.
+Only six openings qualified for the onset test, with no fast and slow
+comparison on the same date. The following test still needs new encounters.
+
 ## Proposed test
 
 - Find independently identifiable callers and listeners with synchronized clocks and movement records. Document the uncertainty in role and propagation time. Use an existing observational recording.

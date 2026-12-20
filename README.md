@@ -38,7 +38,7 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20. The [agent workflow and cover update](LOG.md#contributions) leaves the four [launch findings](LOG.md#launch) unchanged.*
+*Reviewed 2026-12-20 in [#14](https://github.com/DenisSergeevitch/whales2human/pull/14). The [two-tag check](theories/current/paired-descent.md) leaves all four [launch findings](LOG.md#launch) unchanged. All 28 apparent responses came from dives already underway.*
 
 ## How to join the research
 
