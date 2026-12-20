@@ -172,3 +172,15 @@ grid, taking medians and applying the original inequalities
 in exact rational arithmetic. Count the effect on both the
 revised parent and the first decisions. The lattice is inferred,
 not proof of the hardware clock.
+
+## Independent review of the timing discrepancy
+
+After [@siriusfreak's review](https://github.com/DenisSergeevitch/whales2human/pull/388#pullrequestreview-6432978764),
+I tried replacing the audit's summed gaps with the Duration
+column. I also checked the larger of those clocks, rounding,
+omitting bad rows, and changing the recent count window or
+its role filter. Using Duration for incomplete rows reproduced
+all three reported differences. Varying one bad row at a time
+implicated lines 465 and 3368. Add an explicit two-line replay.
+This is a post-review reconciliation of already seen scores.
+The frozen primary choices and forecasts stay as before.

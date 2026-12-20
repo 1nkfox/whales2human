@@ -91,7 +91,7 @@ def cases(days, records, mode):
         count = counts[date in DEV]
         incoming = sorted((c for c in seq if c.focal == "0.0"), key=lambda c: (c.end, c.line))
         wear = [c for c in seq if c.focal == "1.0"]
-        if mode != "audit" and any(min(c.gaps, default=0) <= 0 for c in seq):
+        if mode not in ("audit", "original-first") and any(min(c.gaps, default=0) <= 0 for c in seq):
             count["incomplete REC"] += len(incoming)
             continue
         seen = set()
@@ -104,9 +104,9 @@ def cases(days, records, mode):
             if mode != "audit" and w.line in seen:
                 count["later"] += 1
                 continue
-            if mode in ("first", "strict"):
+            if mode in ("first", "strict", "original-first"):
                 seen.add(w.line)
-            if any(c.start <= q.start <= t or (mode != "audit" and q.start <= t < q.end)
+            if any(c.start <= q.start <= t or (mode not in ("audit", "original-first") and q.start <= t < q.end)
                    for q in wear):
                 count["active"] += 1
                 continue
@@ -214,11 +214,33 @@ def score(rows, label, later=False, equal=False, detail=False):
               (1+(null >= gain@wt-1e-12).sum())/10000)
 
 
+def clock_check(folder):
+    # Post-review audit only. These records never enter the primary score.
+    duration = {i: float(r["Duration"]) for i, r in enumerate(
+        read(folder/"dswp-2014-2016-retagged-maor-2025.csv", S19A), 2)}
+    for rows in ({465}, {3368}, {465, 3368}, None):
+        days, records = load(folder)
+        for calls in records.values():
+            for c in calls:
+                if min(c.gaps, default=0) <= 0 and (rows is None or c.line in rows):
+                    c.end = c.start+duration[c.line]
+        print("Duration substitution", sorted(rows) if rows else "all incomplete")
+        audit = cases(days, records, "audit")
+        first = cases(days, records, "original-first")
+        score(audit, "original")
+        score(first, "original first")
+        score(audit, "original equal W", equal=True)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("folder", type=Path)
     ap.add_argument("--later", action="store_true")
+    ap.add_argument("--audit-clocks", action="store_true")
     args = ap.parse_args()
+    if args.audit_clocks:
+        clock_check(args.folder)
+        raise SystemExit
     data = load(args.folder)
     for name in ("audit", "first", "strict", "eligible"):
         sample = cases(*data, name)

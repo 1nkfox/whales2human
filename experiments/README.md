@@ -1136,6 +1136,7 @@ P="$D/env/bin/python"
 "$P" -I experiments/first_voice.py "$D" > "$D/dev.log"
 "$P" -I experiments/first_voice.py "$D" --later > "$D/later.log"
 "$P" -I experiments/first_voice_check.py "$D" "$D/dev.log" "$D/later.log"
+"$P" -I experiments/first_voice.py "$D" --audit-clocks
 grep -v '^trial ' "$D/dev.log" "$D/later.log"
 ```
 

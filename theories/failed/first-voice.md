@@ -1,10 +1,16 @@
 # T-386 · A different voice on the first opportunity
 
-**Retire the fixed prediction.** On the first incoming call after
-a tagged whale's turn, a change in the sound of the caller made
-our three-second forecast worse. Later the score improved, but
-no recording in that test had both kinds of sound. Even a constant
-one-half chance beat both timing forecasts on each set.
+**Retire the fixed adjustment. The effect of pulse spacing
+remains inconclusive.** On 45 first opportunities the adjustment
+raised forecast error from .35768 to .36299. Omitting one date
+can reverse the score difference. Even a constant one-half
+chance beat both timing forecasts in development and later.
+
+The descriptive association also changes sign. It favors different
+spacings when taking the first opportunity alone. It favors similar
+spacings after we exclude whole recordings with missing or invalid
+gaps. The later sample lacks a single recording with both categories.
+There is no independent identification of a change in caller.
 
 [Plan and decisions](../../experiments/first-voice-plan.md) ·
 [Replay](../../experiments/README.md#first-voice) ·
@@ -159,9 +165,10 @@ scoring spans −.01653 to +.01012 saved. Also removing March 2
 from fitting saves .00954 and removing April 24 instead saves
 .01406. Within-record shuffles of the voice flags tie or beat
 the adjustment with upper tail .8312 (9,999 draws with plus-one
-correction). Adding the same rule to a constant .5 gives .25000
-→ .26997. Requiring the first three spacings in 1–7 ms within
-a .30 ms range, following [T-176](../current/alternating-voices.md),
+correction). After later scoring, adding the rule to a constant .5 gave .25000
+→ .26997. Requiring the first three spacings of each of A, W and C in
+1–7 ms within a .30 ms range and comparing the **median of those
+three** for each coda, following [T-176](../current/alternating-voices.md),
 leaves 9/20 vs 3/8 and .32369 → .32605. Allowing the first
 eligible C instead gives 10/22 vs 11/26 and .35266 → .35871.
 
@@ -177,7 +184,7 @@ April 10 and May 12 have only similar (0/2, 3/7, 0/1). April 12,
 three dates in 2015. No recording has both categories. Every
 within-record shuffle therefore reproduces the gain. Even with
 zero different cases in the strict check, reducing all eight
-forecasts saves .07195. Changing .5 by voice gives .19714, but
+forecasts saves .07195. The post-score check changing .5 by spacing gives .19714, but
 a recording-specific adjustment can make the identical predictions.
 
 The fixed rule failed the planned development test with sufficient
@@ -187,3 +194,40 @@ through the horizon and an identified recipient's prior activity.
 A second reader starts at W and solves the logistic fits by
 Newton steps. It reproduced all 58 decision keys, labels and
 timing probabilities to within 0.000001.
+
+## Which checks came when?
+
+| Stage | Decisions and evidence |
+| --- | --- |
+| Before fitting | 046e84a, 8f109ce and 9c7ea80 fixed the direction, first completion, missing-gap exclusion, overlap veto and timing model. The parent's results were known. |
+| After development | 0e1930a added the two-factor breakdown, local mask, tighter coverage, April 24 deletion and a constant benchmark. |
+| After later scores | 34c3d8d and 97a2ff3 added the adjustment to .5, overlap counts, line 396 check and independent recomputation. |
+| After #386 changed | 8f53d6d through 040bd57 checked the revised denominator, decimal and tick arithmetic. |
+| After independent review | The alternative duration column below reproduces the differences in the three secondary comparisons. |
+
+These stages follow the recorded work sequence. Commits preserve
+the versions but cannot establish exactly when data were viewed.
+
+## Why did three secondary scores differ?
+
+[@siriusfreak's independent recount](https://github.com/DenisSergeevitch/whales2human/pull/388#pullrequestreview-6432978764)
+reproduced the primary score and raised a discrepancy. On the
+original sample, use onset plus the sum of available required
+gaps, padding missing gaps with zero, to match the initial #386.
+Using onset plus the CSV Duration on just lines 465 and 3368
+instead reproduces all three reported differences to the
+displayed precision. This is a sufficient explanation. The
+reviewer's implementation is independent.
+
+| Development comparison | Original end clock | Duration on both lines |
+| --- | --- | --- |
+| All incoming | .23984 → .24754 | .24020 → .24796 |
+| First, original masks | .31273 → .32000 | .32713 → .33259 |
+| All, equal W weight | .27248 → .28073 | .27294 → .28123 |
+
+Line 465 ends .1260751 s later and line 3368 ends .5675443 s
+later. The first line alone reproduces the first-opportunity
+difference. Using Duration on all incomplete rows gives the
+same displayed values as using these two. Both records are
+absent from the primary analysis. Run the post-review
+`--audit-clocks` check in the replay for the individual changes.
