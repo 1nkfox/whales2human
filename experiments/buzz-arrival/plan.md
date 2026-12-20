@@ -75,3 +75,49 @@ Run `python3 -I experiments/buzz-arrival/test_arrival.py INPUT.csv --details`.
 Report every scored locator, forecast and outcome on request. Independently
 enumerate hits, bounds and forecasts. Keep source data and positions out
 of the branch. Preserve any changes and earlier results here.
+
+## Locked details for [T-385](https://github.com/DenisSergeevitch/whales2human/pull/385)
+
+After the first commit, before obtaining scores, I checked field availability.
+All four first positioned marks were reachable from Table 3.7 attachment
+within 10 m/s. No consecutive horizontal step over 0.1 s exceeded 2.51 m/s.
+Use a 6,371 km sphere and subtract depth from radius for the three-dimensional
+chord. Withhold an exclusion for a track failing attachment or inter-mark
+checks at 10 m/s plus 1 km per endpoint. Stress margins are assumptions.
+A strict majority requires more than half, so compatibility of at most
+half defeats that reading. Count the early matches as fixed observations
+when testing travel. Also show whether changing *one relative clock*
+could satisfy both directions with those same links.
+
+On the grid, intervals include their start and exclude their end.
+Require the first positive mark following A's ongoing regular train
+to be the qualifying buzz, or that same regular train to still be
+active at s+5 for a control. Check B's eligibility separately at each
+decision. The score is conditional on B still searching. D = −12
+means t = s−5 and is a retrospective check only. Require ≥30 no-buzz
+controls and ≥30 non-ending warnings as well as the stated support.
+Use distinct outcomes for the ending floor, never individual clicks.
+
+For each whale use log train age, depth, onset pitch, the last completed
+mark's duration, mean vertical speed and class if within five minutes,
+and recent buzz count. Include missing flags. No full ongoing train
+statistics. Add scheduled active and no-sonar approach indicators from
+S101T Table 3.8 and elapsed time. Context adds A's history at s and
+absolute depth difference to B's history at t. Minimize summed logistic
+loss plus 5 times squared slopes on train-standardized columns. No
+intercept penalty. Omit each UTC hour from the test score without
+refitting. Shift A by ±5 through ±300 s in 5 s steps, reversing sign
+with roles, resample the grid with intact A histories and frozen fits.
+Keep both shifted and original intervals in coverage. Compare each
+day with its own 120 alternatives, counting ties against the cue.
+These are dependence and timing diagnostics, not independent samples.
+
+The program prints the locators of all decisions with `--details`. Check
+the code on synthetic data before the two-date run. No parameters will
+be selected on either fold.
+
+The first artificial case returned zero decisions. I had put both s
+and t on five-second boundaries even when they were 37 seconds apart.
+I corrected the lookup to keep s on the specified grid and t at its
+exact offset. The cutoff and planted-effect tests then passed before
+scoring any tag outcomes. No threshold or prediction changed.
