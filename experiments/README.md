@@ -181,12 +181,22 @@ python3 -IB experiments/partner_bits_marks.py "$D/S01/sperm-whale-dialogues.csv"
 python3 -IB experiments/partner_bits_audit.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv"
 ```
 
-Expect six passing tests. The [planned](partner-bits-plan.md) verdict
+For the original analysis, expect six passing tests. The [planned](partner-bits-plan.md) verdict
 is `failed` with 364 eligible turns and a gain of −0.120433 bits per
 turn. S19A sw103a gains 0.694703 on 15 turns. The [post-result checks](partner-bits-checks.md)
 find a 4 µs gap in both tables and a gain of −0.043756 after removal
 of the affected pair and refitting. Use a fresh output folder and keep
 both the per-decision CSV and diagnostic logs private.
+
+**Post-review [release check](../theories/failed/partner-bits.md#suspected-tag-release).**
+Exclude codas ending at or after the suspected release time, then repeat
+with a 30 s margin. Rebuild the sample and refit under each rule.
+Both screens leave 356 turns and 1,517 decisions. The gain is −0.108538 bits per turn.
+
+```sh
+python3 -IB experiments/test_partner_bits_release.py
+python3 -IB experiments/partner_bits_release.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv" > "$D/release281.json"
+```
 
 ## Third click forecast
 
