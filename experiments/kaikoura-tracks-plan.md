@@ -108,3 +108,22 @@ per diamond and inspect legend positions. Use the same grid
 with issue times plus one second, and rerun the full matching
 with 3 and 5° widths retaining 8° suppression. For an empty
 donor-loss subset, report no estimate.
+
+## First outcome and stricter reading
+
+The first implementation (dc74776) requires depth angle <−5°
+for finding clusters but counts marks in the entire ±4° band.
+Two times (00:45:40 and 00:46:00) qualified. Shared 14.40625
+versus adjusted 13.20415. Persistence 13, one warning each way,
+opposite signs. The shallow centers were barely below −5°.
+The instruction to use only arrivals below −5° should extend
+to counts too. Apply this reading as primary, including the
+outcome. Keep all marks outside the bands in the shared control
+as explicitly planned. Preserve the full-band results. Do not
+adjust the cutoffs. The whole history for a given issue ends
+20 s earlier. Check for thinning already present during this
+gap descriptively, without using it in any forecast. Audit
+coincident deep/shallow arrivals, ±0.5 s timing, mirror
+ambiguity and count each exactly repeated marker center once
+as a sensitivity. Explain why counts in each interpretation
+may move even for a continually clicking animal.
