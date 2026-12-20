@@ -3,7 +3,7 @@ import csv
 import hashlib
 from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from decimal import Decimal
 from itertools import accumulate, combinations, product
 from math import ceil
@@ -204,17 +204,17 @@ def controls(windows, x, y, dates, slow, gain):
 
 
 def partners(calls):
+    def gaps(times):
+        return [b - a for a, b in zip(times[:4], times[1:5])]
+
+    def openings(tag):
+        return [(row, role, t[0], gaps(t)) for row, role, t in calls[tag] if len(t) >= 5]
+
     links = defaultdict(list)
     disputed = set()
     for left, right in combinations(sorted(calls), 2):
         if left[:3] != right[:3]:
             continue
-        def gaps(times):
-            return [b - a for a, b in zip(times[:4], times[1:5])]
-
-        def openings(tag):
-            return [(row, role, t[0], gaps(t)) for row, role, t in calls[tag] if len(t) >= 5]
-
         pairs = [(round(b - a), r, s, u, v)
                  for (r, u, a, g), (s, v, b, h) in product(openings(left), openings(right))
                  if all(abs(x - y) < Decimal(".002") for x, y in zip(g, h))]
@@ -237,10 +237,35 @@ def partners(calls):
     return links, disputed
 
 
+def frequencies(windows, details):
+    losses = []
+    for day in sorted({w.date for w in windows}):
+        train = defaultdict(list)
+        errors = []
+        for w in windows:
+            if w.date != day:
+                train[w.history[6] >= 10, w.slow].append(int(w.change >= 10))
+        for w in windows:
+            if w.date != day:
+                continue
+            state = w.history[6] >= 10
+            cell = train[state, w.slow]
+            if not cell:
+                print("Frequency abstention", day, w.row)
+                continue
+            p = np.array([np.mean(train[state, False] + train[state, True]), np.mean(cell)])
+            errors.append((p - int(w.change >= 10))**2)
+            if details:
+                print("Frequency", day, w.row, "probabilities", p, "errors", errors[-1])
+        losses.append(np.mean(errors, axis=0))
+        print("Cells", day, "scored", len(errors), "training n", [len(train[k]) for k in
+              product((False, True), repeat=2)], "Brier", losses[-1])
+    print("Frequency Brier", np.mean(losses, axis=0))
+
+
 def challenges(windows, calls, sensors, predictions, details):
     links, disputed = partners(calls)
     rows = {r: (tag, role, t) for tag in calls for r, role, t in calls[tag]}
-    simple = []
     clean = []
     matched = []
     pre = Counter()
@@ -251,9 +276,9 @@ def challenges(windows, calls, sensors, predictions, details):
         before = np.angle(np.exp(1j * roll[i-54:i-49]).mean(), deg=True)
         now = np.angle(np.exp(1j * roll[i-4:i+1]).mean(), deg=True)
         prior = distance(now, before)
-        pre[w.slow, prior >= 10, w.change >= 10] += 1
-        x = w.history
-        simple.append(replace(w, history=x[:6] + [int(x[6] >= 10)] + x[9:]))
+        pre[w.slow, bool(prior >= 10), bool(w.change >= 10)] += 1
+        if details:
+            print("Pre-onset", w.date, w.row, f"{prior:.6f}")
         if any(r in disputed and first - 10 <= t[0] < first for r, _, t in calls[w.tag]):
             if details:
                 print("Disputed history", w.row)
@@ -270,20 +295,26 @@ def challenges(windows, calls, sensors, predictions, details):
         if any(abs(c - t) <= Decimal(".01") for r, _, ts in calls[tag] if r != partner
                for t in ts if t <= times[4] for c in times[:5]):
             continue
-        matched.append((w, prob))
+        matched.append(w)
         print("Link", w.date, w.row, partner, "slow", int(w.slow), "event", int(w.change >= 10),
               "squared errors", np.round((prob - int(w.change >= 10))**2, 8))
-    print("Pre-onset counts (slow, prior event, future event)", dict(sorted(pre.items())))
+    for slow, prior in product((False, True), repeat=2):
+        hits = pre[slow, prior, True]
+        print("Slow", int(slow), "prior event", int(prior), "future", hits, "/", hits + pre[slow, prior, False])
     for slow in (False, True):
-        group = [(w, p) for w, p in matched if w.slow == slow]
-        print("Linked slow", int(slow), "events", sum(w.change >= 10 for w, _ in group), "/", len(group))
-    report("simple", simple, {}, details)
+        group = [w for w in matched if w.slow == slow]
+        print("Linked slow", int(slow), "events", sum(w.change >= 10 for w in group), "/", len(group))
+    report("simple", windows, {}, details)
     report("clean", clean, {"removed": len(windows) - len(clean)}, details)
+    frequencies(windows, details)
 
 
 def report(name, windows, counts, details):
     dates = np.array([w.date for w in windows])
     x = np.array([w.history for w in windows])
+    prior = x[:, 6] >= 10
+    if name == "simple":
+        x = np.column_stack((x[:, :6], prior, x[:, 9:]))
     slow = np.array([w.slow for w in windows])
     y = np.array([int(w.change >= 10) for w in windows])
     gain, losses, slopes, predictions = score(x, y, dates, slow)
@@ -301,7 +332,6 @@ def report(name, windows, counts, details):
         print(f"{loss[0]:.8f} {loss[1]:.8f} {loss[0]-loss[1]:+.8f} {slope:+.8f}")
     for label, group in (("fast", ~slow), ("slow", slow)):
         print(f"{label} events {y[group].sum()}/{group.sum()}")
-    prior = x[:, 6] >= (1 if name == "simple" else 10)
     print(f"{name} mixed {mixed} events {y.sum()}/{len(y)} prior5>=10 {prior.sum()}",
           f"both {y[prior].sum()} misses {misses.sum(axis=0).tolist()}")
     print(f"{name} Brier {losses[:,0].mean():.8f} {losses[:,1].mean():.8f} gain {gain:+.8f}")
@@ -309,8 +339,7 @@ def report(name, windows, counts, details):
         print("Set date tag row slow prior5 sinceFirst next5 event baseline augmented err0 err1 miss0 miss1")
         for w, event, p, e, m in zip(windows, y, predictions, errors, misses):
             print(name, w.date, w.tag, w.row, int(w.slow),
-                  f"{w.history[6]:.6f}", "-" if name == "simple" else f"{w.history[8]:.6f}",
-                  f"{w.change:.6f}", event,
+                  f"{w.history[6]:.6f} {w.history[8]:.6f} {w.change:.6f}", event,
                   f"{p[0]:.8f} {p[1]:.8f} {e[0]:.8f} {e[1]:.8f}", int(m[0]), int(m[1]))
     if name == "primary":
         controls(windows, x, y, dates, slow, gain)
