@@ -114,7 +114,7 @@ def extract(pdf):
               f" start {start:.2f}, blue {first_blue:.2f}, tag {tag:.2f}")
         source_check(b, zero, tick, seconds, dive, j)
         dives.append(dive)
-    return dives, overview
+    return dives, overview, a
 
 
 def forecast(depth, t, past=None):
@@ -143,7 +143,7 @@ def show(label, rows):
     if clean:
         print(f"gain excluding prior rises {mean(g for g,hit in clean):+.3f}")
     if len(gains) > 1:
-        print("omit I to IV", *(f"{(sum(gains)-g)/(len(gains)-1):+.3f}" for g in gains))
+        print("omit in order", *(f"{(sum(gains)-g)/(len(gains)-1):+.3f}" for g in gains))
 
 
 
@@ -183,6 +183,11 @@ def sweep(at_shift):
     common = [mean(map(gain, rows)) for rows in grid]
     print(f"gain across common shifts {min(common):+.2f} to {max(common):+.2f},"
           f" nonpositive {sum(g <= 0 for g in common)}/31")
+    gaps = []
+    for rows in grid:
+        best = max(0, median(y-h for _, _, (_, y, h, _, _) in rows))
+        gaps.append(mean(abs(y-h-best)-abs(y) for _, _, (_, y, h, _, _) in rows))
+    print(f"best fixed update minus hold MAE across shifts {min(gaps):+.3f} to {max(gaps):+.3f}")
     print("independent shifts, gain range",
           *(f"{mean(fn(map(gain, cases)) for cases in free):+.2f}" for fn in (min, max)))
     print("maximum rise per dive", *(f"{max(r[2][1] for r in cases):.2f}" for cases in free))
@@ -257,12 +262,43 @@ def sensors(directory, dives, overview):
         g, = [g for g in episodes(p) if g[0] <= i <= g[-1]]
         peak = g[-1]-6000 + np.argmax(p[g[-1]-6000:g[-1]+1])
         last = g[p[g] >= 100][-1]
+        direction = np.corrcoef(pitch[g[:-10]], p[g[:-10]] - p[g[:-10]+10])[0, 1]
+        print(f"{name} pitch vs one-second rise r {direction:+.2f}")
         print(f"{name} mean pitch last 15s {np.mean(pitch[i-149:i+1]):+.1f} deg,"
               f" seconds to late maximum {(peak-i)/10:.1f}, to 100m {(last-i)/10:.1f}")
 
 
+def labelled(paths):
+    """Separate, retrospective check. First deep blue stroke per excursion in Fig. 1."""
+    for name, left, top, scale in [("J", 217.895, 61.794, 400/53.794),
+                                   ("R", 217.894, 131.482, 400/53.794),
+                                   ("A", 217.894, 200.497, 800/48.415)]:
+        line, = [p for p in paths if abs(p["rect"].y0-top) < 2 and len(p["items"]) > 1000]
+        profile = [((x-left)*18000/254.833, (y-top)*scale) for x, y in points(line)]
+        depth = partial(interpolate, profile)
+        down = [b for (a, y), (b, z) in zip(profile, profile[1:]) if y <= 50 < z]
+        starts = sorted((x-left)*18000/254.833 for x, u, blue in
+                        layers(paths, top-3, top+54, 217, 544) if blue)
+        chosen = {}
+        for t in starts:
+            if depth(t) > 50:
+                chosen.setdefault(bisect_right(down, t), t)
+        print(f"\nFig. 1 {name}, excursions {len(down)}, blue strokes {len(starts)},"
+              f" shallow {sum(depth(t) <= 50 for t in starts)}, selected {len(chosen)}")
+        for shift in (0, -120, -15, 15):
+            rows = []
+            for event, onset in chosen.items():
+                t = onset + shift
+                if profile[0][0]+60 <= t <= profile[-1][0]-60:
+                    rows.append((name+str(event), t, forecast(depth, t)))
+                else:
+                    print("incomplete", name, event, t)
+            if rows:
+                show(f"Fig. 1 {name} {shift:+d}", rows)
+
+
 def run(pdf, directory):
-    dives, overview = extract(pdf)
+    dives, overview, paths = extract(pdf)
 
     def plotted(delta=0, cutoff=2, vertices=False, blue=None):
         rows = []
@@ -288,6 +324,7 @@ def run(pdf, directory):
     ]:
         show(label, plotted(**settings))
     sweep(plotted)
+    labelled(paths)
     if directory:
         sensors(directory, dives, overview)
 
