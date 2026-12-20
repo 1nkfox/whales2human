@@ -2025,7 +2025,7 @@ differences .17435897, 0 and .04210526. Drop lines count estimable
 and total deletions then give extrema. Clock lines show tag, number
 of estimable shifts, extrema and nearest negative settings in ms.
 
-## T-PRNUM Deep rise
+## T-362 Deep rise
 
 Set `D` as in [Start with one file](#start-with-one-file). Place the
 [S01](../SOURCES.md#s01-dominica-dialogues) dialogue and

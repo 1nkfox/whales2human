@@ -1,8 +1,8 @@
-# T-PRNUM · Does another whale's coda make a deep listener start to rise?
+# T-362 · Does another whale's coda make a deep listener start to rise?
 
 **Evidence gap.** In the S01 annotations, every moment when a tag wearer was at least 50 m deep, not already climbing and within two minutes of an annotated coda was a **fast descent**. That gives 384 ten-second grid times on 11 tags and 5 dates. Their 30 s vertical speed was 0.8–1.7 m/s downward. **None of the 384 rose 10 m within the next minute** (0/148 after another voice's coda, 0/236 otherwise). With no rise to forecast, no date was scorable. The frozen rule therefore returns an evidence gap, not a failure. Annotated codas at this depth appear only while whales descend (384 grid times) or ascend (84). None appear in the 3,989 deep **level** grid times where a coda-prompted start of a climb could have been seen.
 
-@OWNER · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · [frozen plan](../../experiments/deep-rise-plan.md) · [scorer](../../experiments/deep_rise.py) · [independent check](../../experiments/deep_rise_check.py)
+@Takexito · [#362](https://github.com/DenisSergeevitch/whales2human/pull/362) · [frozen plan](../../experiments/deep-rise-plan.md) · [scorer](../../experiments/deep_rise.py) · [independent check](../../experiments/deep_rise_check.py)
 
 ## The question
 
