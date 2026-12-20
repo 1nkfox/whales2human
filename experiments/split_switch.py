@@ -159,7 +159,7 @@ def select(calls, flagged, chosen, margin=.25, broaden=False, audit=None):
                 continue
             lag = target.start - cue.fifth
             if audit is not None and lag <= 8:
-                window = "underway" if lag <= 0 else "within margin" if lag <= margin else "scored"
+                window = "underway" if lag <= 0 else "within margin" if lag <= margin else "forecast window"
                 audit[window].append((prior, cue, target))
             if lag <= 0:
                 stats["return already underway at fifth click"] += 1
@@ -183,8 +183,8 @@ def select(calls, flagged, chosen, margin=.25, broaden=False, audit=None):
 
 def report_timing(audit):
     """Retrospective only. Never use early starts as forecast opportunities."""
-    print("  Timing audit: split returns / valid returns after split vs other cues")
-    for window in ("underway", "within margin", "scored"):
+    print("  Timing audit: split returns / valid returns with split vs other cues")
+    for window in ("underway", "within margin", "forecast window"):
         rows = audit[window]
         valid = [(a, b, c) for a, b, c in rows if c.valid]
         counts = []
@@ -192,10 +192,11 @@ def report_timing(audit):
             outcomes = [c.split for _, b, c in valid if b.split == split]
             counts.append(f"{sum(outcomes)}/{len(outcomes)}")
         print(f"  {window}: {' vs '.join(counts)}, invalid targets {len(rows)-len(valid)}")
-        if window != "scored":
+        if window != "forecast window":
             for prior, cue, target in valid:
-                if prior.regular and cue.split and target.split:
-                    print(f"    regular to split {prior.row}/{cue.row}/{target.row} "
+                if cue.split and target.split:
+                    form = "regular" if prior.regular else "split" if prior.split else "other"
+                    print(f"    {cue.day} {cue.rec} {form} to split {prior.row}/{cue.row}/{target.row} "
                           f"start minus fifth {(target.start - cue.fifth)*1000:+.3f} ms")
 
 
