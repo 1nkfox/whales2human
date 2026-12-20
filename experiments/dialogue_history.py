@@ -172,7 +172,19 @@ def select(day, rec, calls, focal, n):
                    np.stack([c.counts for c in window]), echo)
 
 
-def forecast(cases, train, test):
+def project_counts(v):
+    """Pool adjacent decreasing blocks, then enforce the lower bound."""
+    blocks = []
+    for x in v:
+        blocks.append((x, 1))
+        while len(blocks) > 1 and blocks[-2][0] > blocks[-1][0]:
+            b, n = blocks.pop()
+            a, m = blocks.pop()
+            blocks.append(((a*m+b*n)/(m+n), m+n))
+    return [max(0., x) for x, n in blocks for _ in range(n)]
+
+
+def forecast(cases, train, test, project):
     old, middle, last, own, y = np.stack([c.counts for c in cases]).transpose(1, 0, 2)
     timing = np.array([c.timing for c in cases])
     x = np.column_stack((own, timing, last, (old+middle)/2, middle-old))
@@ -191,6 +203,8 @@ def forecast(cases, train, test):
 
     preds = np.stack([own[test], predict(9), predict(13), predict(17),
                       predict(21), predict(21, True)], axis=1)
+    if project:
+        preds = np.apply_along_axis(project_counts, -1, preds)
     return preds, ((preds-y[test, None])**2).mean(axis=2)
 
 
@@ -198,10 +212,11 @@ def vector(x):
     return ",".join(f"{v:.9f}" for v in x)
 
 
-def score(label, days, cases, details):
+def score(label, days, cases, details, project):
     print(label, "day n", MODELS, "wins ties losses gain")
     dates = np.array([c.day for c in cases])
     means, guards = [], defaultdict(list)
+    omissions = {}
     for day in days:
         test = np.flatnonzero(dates == day)
         if not len(test):
@@ -209,9 +224,17 @@ def score(label, days, cases, details):
             continue
         train = np.flatnonzero((dates != day) & np.isin(dates, list(TAGS.values())))
         largest = Counter(dates[train]).most_common(1)[0][0]
-        p, loss = forecast(cases, train, test)
-        _, refit = forecast(cases, train[dates[train] != largest], test)
+        p, loss = forecast(cases, train, test, project)
+        _, refit = forecast(cases, train[dates[train] != largest], test, project)
         gain = loss[:, 2]-loss[:, 4]
+        recs = np.array([cases[i].rec for i in test])
+        for rec in np.unique(recs):
+            keep = recs != rec
+            if keep.any():
+                omissions[day, rec] = gain[keep].mean()-gain.mean()
+        changed = sum(not np.array_equal(*cases[i].counts[:2]) for i in test)
+        invalid = ((p < 0).any(2) | (np.diff(p, axis=2) < 0).any(2)).sum(0)
+        print("check", day, "records", len(set(recs)), "distinct", changed, "impossible", *invalid)
         means.append(loss.mean(0))
         print(label, day, len(test), vector(means[-1]), (gain > 0).sum(),
               (gain == 0).sum(), (gain < 0).sum(), f"{gain.mean():+.6f}")
@@ -234,6 +257,11 @@ def score(label, days, cases, details):
     avg = np.mean(means, axis=0)
     gains = [m[2]-m[4] for m in means]
     print(label, "average", vector(avg), "gain", f"{np.mean(gains):+.6f}")
+    if omissions:
+        lo, hi = min(omissions, key=omissions.get), max(omissions, key=omissions.get)
+        print("omit one test record", len(omissions),
+              lo[1], f"{np.mean(gains)+omissions[lo]/len(gains):+.6f}",
+              hi[1], f"{np.mean(gains)+omissions[hi]/len(gains):+.6f}")
     if len(gains) > 1:
         drops = [(sum(gains)-g)/(len(gains)-1) for g in gains]
         print("omit one test date", f"{min(drops):+.6f}", f"{max(drops):+.6f}")
@@ -246,7 +274,9 @@ def main():
     parser.add_argument("root", type=Path)
     parser.add_argument("--transfer", action="store_true")
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--project", action="store_true", help="post hoc count constraint")
     args = parser.parse_args()
+    print("projected" if args.project else "original")
     records, focal = read(args.root, args.transfer)
     cases, totals = [], defaultdict(Counter)
     for (day, rec), calls in sorted(records.items()):
@@ -258,10 +288,10 @@ def main():
         cases.extend(select(day, rec, calls, focal, n))
     for day, n in totals.items():
         print("flow", day, dict(n))
-    score("dev", TAGS.values(), cases, args.details)
+    score("dev", TAGS.values(), cases, args.details, args.project)
     if args.transfer:
-        score("transfer", TRANSFER, cases, args.details)
-        score("birth", [BIRTH], cases, args.details)
+        score("transfer", TRANSFER, cases, args.details, args.project)
+        score("birth", [BIRTH], cases, args.details, args.project)
 
 
 if __name__ == "__main__":
