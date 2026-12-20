@@ -150,3 +150,14 @@ If supported, replace just the depth and change features at J and A
 decisions with the latest pressure samples. Recompute the A comparison,
 including offsets ±1 s. Do not change the mark times, training day,
 update or published verdict.
+
+**Pressure result and one diagnostic.** At the calibration offsets
+(J +2343.6, A 115a +9.3 s), treating p numerically as depth gave
+early / remaining errors 1.195 / 0.775 and 3.238 / **5.253**.
+115b was short and missed early by 141.358. No qualified A pressure
+replay. On 115a the later signed mean difference was +5.202,
+nearly the absolute error. A diagnostic will allow one multiplicative
+factor per profile by least squares through zero on the same early
+vertices at the fixed offsets. Report remaining errors and conditional
+A scores with that factor. This is a scale sensitivity, not a claim
+about units or an amendment to the 5 m gate.
