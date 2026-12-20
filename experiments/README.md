@@ -1544,6 +1544,30 @@ The attachment replay matched the original detailed output byte for
 byte. These checks use the same recordings. The commands above run
 the published analysis.
 
+## Descent reinforcement
+
+[Descent reinforcement plan](reinforcement-plan.md) · [Results](../theories/current/descent-reinforcement.md) · [reinforcement_data.py](reinforcement_data.py) · [reinforcement_match.py](reinforcement_match.py) · [reinforcement_bounds.py](reinforcement_bounds.py) · [reinforcement_overlap.py](reinforcement_overlap.py) · [reinforcement.py](reinforcement.py) · [reinforcement_analogues.py](reinforcement_analogues.py) · [reinforcement_opposite.py](reinforcement_opposite.py) · [reinforcement_calibration.py](reinforcement_calibration.py) · [reinforcement_clock.py](reinforcement_clock.py) · [reinforcement_speed.py](reinforcement_speed.py). Use Python 3.13.5 from the root with an isolated standard-library environment. Keep the original bytes and check [source terms](../SOURCES.md) for S01 and S06 v2. Obtain the 12 S06 sensor files listed in [inputs.sha256](inputs.sha256) from [Jacobs et al. v2](https://doi.org/10.17632/msvscjgtfp.2) in data/S06. Retrieve individual numeric files or copy just those named members of the [archive](https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2). Halt if a hash differs. Full refits can take hours.
+
+```sh
+python3 -I -m venv --without-pip .venv
+mkdir -p data/S01 data/S06 output/descent
+curl -q -fsSL --proto '=https' --max-filesize 10000000 'https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv' -o data/S01/sperm-whale-dialogues.csv
+grep -E '  S01/sperm|  S06/' experiments/inputs.sha256 | (cd data && shasum -a 256 -c -)
+.venv/bin/python -I experiments/reinforcement_match.py data > output/descent/matched.txt
+.venv/bin/python -I experiments/reinforcement_bounds.py data > output/descent/bounds.txt
+.venv/bin/python -I experiments/reinforcement_overlap.py data > output/descent/overlap.txt
+.venv/bin/python -I experiments/reinforcement.py data > output/descent/forecast.txt
+.venv/bin/python -I experiments/reinforcement_analogues.py data > output/descent/analogues.txt
+.venv/bin/python -I experiments/reinforcement_opposite.py data output/descent > output/descent/opposite.txt
+.venv/bin/python -I experiments/reinforcement_calibration.py data > output/descent/calibration.txt
+.venv/bin/python -I experiments/reinforcement_clock.py data > output/descent/clocks.txt
+.venv/bin/python -I experiments/reinforcement_clock.py data --mode 1 > output/descent/refractory.txt
+.venv/bin/python -I experiments/reinforcement_clock.py data --mode 2 > output/descent/pause.txt
+.venv/bin/python -I experiments/reinforcement_speed.py data > output/descent/speed.txt
+```
+
+Run in order. The opposite-direction check reads matched.txt and analogues.txt. Both simulation clocks read calibration.txt. In bounds.txt look for the two zero-shift primary fixed rows, with capacities 7 and 12. In overlap.txt the 200-sample horizon gives maxima of 2,757 and 3,389 tenths of a second for twenty anchors. The primary 0 row in forecast.txt has errors 8.92736 and 9.16498. Compare screen and clock rows for simulation counts. In speed.txt, score all 0 gives the four errors for click-five speed and bound all 0 gives the best hindsight correction. The plans linked in the results distinguish exploratory follow-ups and preserve the original criteria.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
