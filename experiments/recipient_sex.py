@@ -316,6 +316,21 @@ def rotations(group):
           f"{1+sum(draws >= actual-1e-12)}/10000")
 
 
+def challenges(trials):
+    """Descriptive controls specified after development. Keep all cases."""
+    values = []
+    for t in trials:
+        h, l, d, w = t.h, t.linear, t.donor, t.weight
+        values.append([*t.predictions()[:3], h+w*(l > 0)*(d-h), h+w*(d > 0)*(d-h),
+                       h+w*t.female*(l-h), h+.25*t.female*(l-h)])
+    pred = np.array(values)
+    errors = abs(pred - np.array([t.actual for t in trials])[:, None])
+    print("challenges: H female all L>0 D>0 ownTempo ownFlat")
+    print("identical to female", *(pred == pred[:, 1:2]).sum(axis=0))
+    print("equal dates", *(f"{v:.8f}" for v in weights(trials) @ errors))
+    print("equal cases", *(f"{v:.8f}" for v in errors.mean(axis=0)))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
@@ -349,7 +364,7 @@ def main():
             report("from-"+tag, group)
     fork = [t for t in trials if ROSTER[t.a.tag][0] == "FORK"]
     report("Fork", fork)
-    print("same-A cross-sex pairs / matched gaps",
+    print("Fork cross-sex pairs / matched gaps",
           len([1 for x in fork for y in fork if x.female and not y.female]),
           sum(matches(x.b, y.b, 2, 10*MS) for x in fork for y in fork if x.female and not y.female))
     report("no-prior-convergence", [t for t in trials if not t.underway])
@@ -359,8 +374,9 @@ def main():
         report(f"B-shift-{shift}", [forecast(z, traces, starts, shift=shift) for z in selected])
     report("past", [forecast(z, traces, starts, earlier=10) for z in selected])
     rotations(trials)
+    challenges(trials)
     if args.details:
-        print("case rowA rowB tagA tagB pulse underway span actual H female all male flatFemale L Lfemale hold D gain")
+        print("key rowA rowB tagA tagB pulse underway span actual H female all male flatFemale L Lfemale hold D gain")
         for t in trials:
             pred = t.predictions()
             gain = abs(pred[0]-t.actual)-abs(pred[1]-t.actual)
