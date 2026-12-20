@@ -150,3 +150,30 @@ zero gap within the stated count or exceed the available columns
 (row 396 reports 54 clicks). Treat those as unavailable for matching,
 never repair the gaps. S01 and 103a have no such invalid sequences.
 The primary call inventory, timing and scores are unchanged in design.
+
+## Development checkpoint before opening the four other dates
+
+At `1a73102`, the nine views gave 158 / 141 / 136 / 170 spikes
+in the four #286 windows on 391 calls. Of these, 230 late windows
+shared a sample with another retained call's pre window. Among
+184 single-view triples, leaving out each training day in turn
+gave 4–6 s gains of −.000962, −.006294, −.013533 and −.010214
+in the order above. Keep the preset .05 increase, delays and
+decision guards unchanged despite these losses. Synthetic future
+replacements switched all three targets without altering any feature
+at or before its issue time.
+
+For the planned smaller-increase check, compute the **upper bound**
+on observed gain over the entire interval [0, .05], allowing clipping.
+Between successive clip points the optimum is the weighted mean
+residual of the still adjustable cases, constrained to that interval.
+The bound uses outcomes and cannot yield a new forecast. For context
+also report how many middle spikes follow two spike-free seconds
+and how many isolated middle spikes occur (neither neighbor positive).
+These describe the same outcomes and do not change the test.
+
+The separate checker initially tried to parse the column header as
+a call. Skipping that header, it recovered the 391 historical profiles
+and 552 development probabilities and gains within .000001. A dense
+grid check on 120 synthetic examples agreed with the clipped bound
+within .00001. No reserve outcomes used for these checks.

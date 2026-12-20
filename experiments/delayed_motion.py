@@ -344,6 +344,9 @@ def scores(rows, p, title, mask=None, details=False):
                   "mixed", sum(np.ptp(y[mid], axis=1) > 0),
                   "mean p", fmt(p[mid].mean(0)), "before spike-free", *np.array(
                       [r.quiet for r in rows if r.call.tag == tag]).sum(0))
+            print("after spike-free / isolated middle",
+                  sum((y[mid, 0] == 0) & (y[mid, 1] == 1)),
+                  sum((y[mid] == [0, 1, 0]).all(axis=1)))
     if means:
         print(title, "date gains", fmt(np.mean(means, axis=0)))
     if details:
@@ -357,6 +360,22 @@ def scores(rows, p, title, mask=None, details=False):
 
 def margin(m):
     return m[1] - max(0, m[0], m[2])
+
+
+def ceiling(y, p, groups):
+    """Best possible in-sample gain at any common raise in [0, .05]."""
+    weight = np.mean([m / m.sum() for m in groups], axis=0)
+    room, residual = 1-p, y-p
+    knots = sorted({0., .05, *(v for v in room if 0 < v < .05)})
+    best = 0.
+    for lo, hi in zip(knots, knots[1:]):
+        adjustable = room > lo
+        if not adjustable.any():
+            break
+        mean = np.average(residual[adjustable], weights=weight[adjustable])
+        step = np.minimum(room, np.clip(mean, lo, hi))
+        best = max(best, weight @ (step*(2*residual-step)))
+    return best
 
 
 def uncertainty(rows, p, gains):
@@ -385,6 +404,7 @@ def uncertainty(rows, p, gains):
     # Where uncapped, gain(d) = 2*d*mean(y-p) - d*d. Bound clipping separately.
     residual = np.mean([(y[m]-p[m]).mean(0) for m in groups], 0)
     print("mean residual", fmt(residual), "capped at .05", *(p > .95).sum(0))
+    print("best possible gain [0,.05] at center", f"{ceiling(y[:, 1], p[:, 1], groups):.10f}")
     rng = np.random.default_rng(286)
     null = np.zeros(9999)
     for rec in sorted(set(recs)):
