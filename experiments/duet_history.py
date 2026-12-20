@@ -235,7 +235,25 @@ def challenge(group):
     print("delete file", len(deleted), "ranges", [(min(x), max(x)) for x in zip(*deleted)])
 
 
-def main(root, details, dev):
+def waveform_check(root, days):
+    # Reuse the #108 screen verbatim, selecting the lagged cue as its entrant.
+    from types import SimpleNamespace
+    from .early_entry import audio
+
+    data, rows, gains = defaultdict(dict), [], []
+    for day, cases in days.items():
+        for c in cases:
+            a, h, y, _, _ = c.features(False)
+            if day.startswith("2018") and a != h:
+                for r in (c.cue, c.target):
+                    data[day, c.rec][r.row] = (r.b, r.time)
+                rows.append(SimpleNamespace(day=day, rec=c.rec, entrant=c.cue.row,
+                                            target=c.target.row, y=y))
+                gains.append((.25+.5*h-y)**2 - .25)
+    audio(root, data, rows, gains)
+
+
+def main(root, details, dev, audio):
     # Binary reductions of Schulz Tables 5.4 and 5.6. See manual tally in report.
     bounds("Group of Seven", 69, 5)
     bounds("Unit T", 125, 8)
@@ -262,6 +280,8 @@ def main(root, details, dev):
             report(title+" "+label, {k: list(filter(fn, v)) for k, v in group.items()})
         report(title+" named type", {k: v for k, v in group.items() if k < "2018"}, True)
         challenge(group)
+    if audio:
+        waveform_check(root, days)
 
 
 if __name__ == "__main__":
@@ -269,5 +289,6 @@ if __name__ == "__main__":
     parser.add_argument("root", type=Path)
     parser.add_argument("--dev", action="store_true")
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--audio", action="store_true")
     args = parser.parse_args()
-    main(args.root, args.details, args.dev)
+    main(args.root, args.details, args.dev, args.audio)

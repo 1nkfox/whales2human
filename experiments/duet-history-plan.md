@@ -119,3 +119,11 @@ waveform test for the cue and target of all 12 May disagreements.
 It needs two clicks on each side so this is strictly retrospective.
 Keep all cases and flag unstable or similar waveforms. The files
 were already used for other screens.
+
+Only 50 → 52 passed that two-click check. Rows 52 and 54 in
+sw140b_Coda_25 both say focal, their time intervals overlap, and
+two late marks are within 2 ms. Test all cases for any click
+within 2 ms of any mark on another row, or a concurrent focal row
+for either focal series. Keep the primary results and score a
+restriction without such conflicts on A, last B and target. This
+uses outcomes and is solely an attribution check.
