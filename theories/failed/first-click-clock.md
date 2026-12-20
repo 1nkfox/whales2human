@@ -28,6 +28,17 @@ between roles in [#69](https://github.com/DenisSergeevitch/whales2human/pull/69)
 and forecasting a gap inside an ongoing call in
 [#88](https://github.com/DenisSergeevitch/whales2human/pull/88).
 
+The [five-click forecast](recipient-pace.md) came too late for the
+two published Dominica switches. The [return clock](../current/return-clock.md)
+tested time since entry. [#214](https://github.com/DenisSergeevitch/whales2human/pull/214)
+and [#219](https://github.com/DenisSergeevitch/whales2human/pull/219)
+used another role's latest completed period at the end of the
+recipient's call. Here we use **the change between two periods** at
+the other role's next start. We keep the original first return even
+when another call intervenes, a concern raised in
+[#270](https://github.com/DenisSergeevitch/whales2human/pull/270).
+These studies reuse recordings.
+
 ## Errors in milliseconds
 
 One tag per date in the [S01 dialogues](../../SOURCES.md#s01-dominica-dialogues)
