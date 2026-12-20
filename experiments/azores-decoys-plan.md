@@ -65,3 +65,27 @@ Require a lead over every comparison on all four, retained against
 substitutes after deletions and tighter matching. Otherwise
 inconclusive. This tests specificity, not whether A was heard.
 Independently reconstruct matches and primary scores.
+
+## Challenge after the first scores
+
+Actual A beat the Azores substitute on all four pairs even after
+each external deletion, but lost to B alone and rotations on pair 3.
+This leaves the planned verdict inconclusive. Region, annotation
+and slow changes in activity could produce the contrast.
+
+For each Norway test experiment, take the six tags in the other
+three as alternative donors. Apply the identical A requirements,
+previous flag, means, change, limits and nearest-row tie rule, one
+choice per tag, minimum three. Compare B, actual A, Azores and Norway
+substitutes on the intersection of eligible targets only. Keep
+a separate timing control on the full primary set. Give each row
+the expected loss from uniform flag permutations among eligible B
+rows on its tag in the same ten-minute UTC block. This preserves
+the actual number of warnings locally and includes the identity.
+Also check B depth, count of recent B starts and B movement as a
+stronger baseline. Use the fraction with a buzz among the nearest
+50 eligible B histories in the other three experiments. Euclidean
+distance in current depth / 200, last two signed minute changes
+/ 50 and previous five flags. Tie by lower B row. Repeat the .05
+increase and timing control. No refitting on the test experiment.
+Report all reversals. These checks cannot promote the rule.
