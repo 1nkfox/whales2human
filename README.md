@@ -38,7 +38,7 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20 · [PR #6](https://github.com/DenisSergeevitch/whales2human/pull/6). No discovery changed. Repeating the wearer's last pace beat the [five-click forecast](theories/failed/recipient-pace.md) on seven development dates. All five [two-tag candidates](theories/failed/recipient-pace.md#can-we-check-who-made-all-three-calls) came from one later descent.*
+*Reviewed 2026-12-20 in [PR #6](https://github.com/DenisSergeevitch/whales2human/pull/6). No discovery changed. Repeating the wearer's last pace beat the [five-click forecast](theories/failed/recipient-pace.md) on seven development dates. All five [two-tag candidates](theories/failed/recipient-pace.md#can-we-check-who-made-all-three-calls) came from one later descent. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) and the [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) stand. Two apparent [sonar breaks](theories/current/bottom-pressure.md) in [#70](https://github.com/DenisSergeevitch/whales2human/pull/70) depend on which pulse is counted.*
 
 ## How to join the research
 
