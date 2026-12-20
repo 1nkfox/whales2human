@@ -93,6 +93,113 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Four-buoy arrival order
+
+[F01 · December 29](../theories/failed/s09-arrival-order.md) asks whether two particular marks could represent a cue and an acoustic response. Read the [selection history](s09-order-reversal-plan.md) before interpreting the checks. The [replay](s09_order_reversal.py) uses Python 3.11+ with NumPy and SciPy. We tested Python 3.12.10, NumPy 2.5.5 and SciPy 1.18.1. Run the synthetic test without recordings.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D"
+python3 -m venv "$D/s09-env"
+P="$D/s09-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+"$P" -I experiments/s09_order_reversal.py --self-test
+```
+
+Expect `PASS synthetic four-buoy triangle inequality and sign reversal`.
+
+### Extract the published slice
+
+Use [S09, Jörg Rychen and colleagues, WhaleSonic](../SOURCES.md#s09-whalesonic), ETH Zürich, 2026, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [archive edition 0.5](https://doi.org/10.3929/ethz-b-000722140), HDF5 format 1.1. The original recording starts at 17:12:53 UTC on 29 December 2023. Take samples [48,000,000, 60,000,000) at 100 kHz, giving 120 s from 17:20:53 UTC. Preserve float32 pressure in pascals in row order Tetra-A, Tetra-B, Tetra-C, Tetra-Top. Use the 1 Hz tracks at seconds 480 through 600 inclusive for interpolation and the 17:27:49 sound-speed cast. Keep all source files, including navigation data, private and outside the checkout.
+
+The following optional extraction uses h5py to read selected datasets directly from the [ETH archive file](https://libdrive.ethz.ch/public.php/dav/files/teraP2NGnZWWSAi/Recordings/2023-12-29--17-12-53--01-55-12.hdf5). It checks HTTP 206, byte ranges, sizes and ETag, caps transfer at 1.5 GiB, and lets HDF5 verify chunk checksums. Allow about 2.5 GiB free. Use an absent output directory. Keep the key order and fixed-width Unicode timestamps to reproduce the hashes. No downloaded code or pickled objects are needed.
+
+```sh
+"$P" -m pip install h5py==3.16.0
+"$P" -I - "$D/S09" <<'PY'
+import io, sys, tempfile
+from pathlib import Path
+from urllib.request import Request, urlopen
+import h5py
+import numpy as np
+
+url = ("https://libdrive.ethz.ch/public.php/dav/files/teraP2NGnZWWSAi/"
+       "Recordings/2023-12-29--17-12-53--01-55-12.hdf5")
+etag = '"0bec7fd4992cfac22512ecd5b78ae64c"'
+size, block = 28211313439, 1 << 20
+out = Path(sys.argv[1])
+out.mkdir(parents=True, exist_ok=False)
+
+class Ranges(io.RawIOBase):
+    def __init__(self, cache):
+        self.cache, self.pos, self.requests = Path(cache), 0, 0
+
+    def tell(self):
+        return self.pos
+
+    def seek(self, offset, whence=0):
+        self.pos = (0, self.pos, size)[whence] + offset
+        if not 0 <= self.pos <= size:
+            raise ValueError("Seek outside archive")
+        return self.pos
+
+    def readinto(self, buf):
+        done = 0
+        while done < len(buf) and self.pos < size:
+            start = self.pos // block * block
+            end = min(start + block, size) - 1
+            path = self.cache / str(start)
+            if not path.exists():
+                self.requests += 1
+                if self.requests > 1536:
+                    raise IOError("Transfer limit exceeded")
+                req = Request(url, headers={"Range": f"bytes={start}-{end}",
+                              "If-Match": etag, "Accept-Encoding": "identity"})
+                with urlopen(req, timeout=90) as r:
+                    if (r.status != 206 or r.headers.get("ETag") != etag or
+                        r.headers.get("Content-Range") != f"bytes {start}-{end}/{size}"):
+                        raise IOError("Unexpected version or range")
+                    data = r.read(end - start + 2)
+                    if len(data) != end - start + 1:
+                        raise IOError("Wrong byte count")
+                    path.write_bytes(data)
+            n = min(len(buf) - done, end + 1 - self.pos)
+            with path.open("rb") as f:
+                f.seek(self.pos - start)
+                buf[done:done+n] = f.read(n)
+            self.pos += n
+            done += n
+        return done
+
+with tempfile.TemporaryDirectory() as tmp, h5py.File(Ranges(tmp), "r") as f:
+    cast = f["depth_profiles/2023-12-29--17-27-49"]
+    keys = ("depth", "sound_velocity", "temperature", "salinity", "z")
+    np.savez(out / "sound_speed.npz", **{k: cast[k][:] for k in keys})
+    for b in "ABCD":
+        rec = f[f"recorders/Rec-{b}"]
+        tr = rec["track"]
+        values = {k: tr[k][:] for k in ("x","y","z","lat","lon","tide","depth")}
+        values["time"] = tr["time"].asstr()[:].astype("<U19")
+        np.savez(out / f"Rec-{b}_track_fixed.npz", **values)
+        audio = np.empty((4, 12000000), dtype="<f4")
+        for i, ch in enumerate(("Tetra-A","Tetra-B","Tetra-C","Tetra-Top")):
+            audio[i] = rec["channels"][ch][48000000:60000000]
+        np.save(out / f"Rec-{b}_480_600.npy", audio, allow_pickle=False)
+PY
+```
+
+### Replay and expected results
+
+```sh
+"$P" -I experiments/s09_order_reversal.py --inputs-dir "$D/S09"
+```
+
+The default input directory is `$HOME/whales2human-inputs/S09`. The script verifies SHA-256 for all four audio arrays, four fixed-width navigation archives and one cast before analysis. It recomputes every detection. Stop and check the source version and extraction if any digest differs.
+
+- All four elements at A give negative N minus E. All twelve at B, C and D give positive differences. The pooled differences are **−214.78, +98.15, +96.84 and +521.89 ms**.
+- The nominal 0.50 m geometry yields zero triples. The exploratory 0.40 m side produces 342 predictions inside D coverage, 114 joint matches, 111 distinct D peaks and 108 distinct peaks after ambiguous windows are excluded. Corresponding means under 199 shifts are 25.99, 25.48 and 25.00.
+- Two of eight close combinations reverse order with a 20 ms guard. Omission errors for the chosen marks reach 4.362 ms. The normalized surface check agrees within 0.5 ms at three buoys for E and none for N. The conditional inference depends on which arrivals were marked.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
