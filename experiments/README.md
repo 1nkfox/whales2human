@@ -76,6 +76,36 @@ python3 -I experiments/next_role_sensitivity.py "$D/S01/sperm-whale-dialogues.cs
 
 Expect the unchanged unmasked selection of **230** issued opportunities, then kept issued/scored/censored counts of **229/173/56**, **224/171/53**, **219/163/56** and **213/160/53**. In that mask order, equal-date gains are **−0.008770**, **−0.008734**, **−0.007783** and **−0.007652**; rotation tails are **0.989**, **0.994**, **0.930** and **0.946**; support passes in all four. The third mask exactly reproduces the published 2014-04-29 deletion. This post hoc replay reuses the same recordings and is not biological replication.
 
+### Fixed-model transfer replays
+
+The fixed-model transfers in [T02](../theories/failed/next-role.md#fixed-model-transfer-coverage-in-april-and-may) are descriptive coverage-only checks. They are not independent biological replication or confirmation. Use **Python 3.12** exactly; the scripts reject other interpreter versions, keep raw inputs outside the checkout and verify source hashes before reading.
+
+Fetch the pinned S01 and S22 CSVs and run the April replay:
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S01" "$D/S22"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S22/dswp-2014-2016-retagged-maor-2025.csv"
+python3.12 -I experiments/next_role_april.py "$D/S01/sperm-whale-dialogues.csv" "$D/S22/dswp-2014-2016-retagged-maor-2025.csv"
+```
+
+Expect the pinned S22 SHA-256 to verify, **134** `sw103a` rows in **14** recording segments and zero malformed or invalid recordings. The selection funnel is **87** candidates, **9** issued, **7** censored and **2** scored. Both scored rows are nonsplit; history Brier is **0.276051**, augmented Brier **0.276941**, gain **−0.000890**, and the 999-rotation upper tail is **0.531**. The correct interpretation is coverage only.
+
+For May, place exactly the 27 launch-inventory worksheets listed under [Other recordings](#other-recordings) in `$D/S04`; do not add the overlapping `sw140b_Coda_19`, `_21` or `_26` views or any audio. Then verify every worksheet checksum, create an isolated Python 3.12 environment with `xlrd==2.0.2` and run the fixed-model transfer:
+
+```sh
+mkdir -p "$D/S04"
+grep '  S04/' experiments/inputs.sha256 | (cd "$D" && shasum -a 256 -c -)
+python3.12 -m venv "$D/.venv-next-role"
+"$D/.venv-next-role/bin/python3.12" -m pip install xlrd==2.0.2
+"$D/.venv-next-role/bin/python3.12" -I experiments/next_role_transfer.py "$D/S01/sperm-whale-dialogues.csv" "$D/S04"
+```
+
+The script itself requires Python 3.12 and xlrd 2.0.2. Expect all 27 worksheets to be inventoried, the eight blank-role worksheets and the two source-uncertain worksheets to be accounted without entering a scoring panel, and no malformed worksheet. In the primary panel expect **122** candidates, **39** issued, **11** censored and **28** scored rows, with edge exposure left 12 and right 3. On 2018-05-20 expect 19 scored rows, history Brier **0.212302**, augmented **0.215636**, gain **−0.003334**; on 2018-05-23 expect 9 scored rows, history **0.177165**, augmented **0.182824**, gain **−0.005659** and zero split openings. The primary rotation tail is **0.909**.
+
+The alternative panel expects **92** candidates, **29** issued, **11** censored, **18** scored and rotation tail **0.917**; its 2018-05-20 arithmetic gain is **+0.005512** but every scored row is nonsplit and every outcome is nonwearer. The leave-out-25 panel expects **78** candidates, **25** issued, **10** censored, **15** scored and rotation tail **0.914**; its 2018-05-20 gain is **−0.005233**. In all panels the 2018-05-23 score is as above with zero split openings. Keep the dates separate. The equal-date means printed by the script average the date scores equally; they are distinct from the script's secondary pooled row-level score and are descriptive arithmetic summaries, not confirmation. The output is coverage only for the reasons in [T02](../theories/failed/next-role.md#fixed-model-transfer-coverage-in-april-and-may).
+
 ## Dive forecasts
 
 [W02](../discoveries/dive.md) has two levels of reproduction.
