@@ -1264,12 +1264,21 @@ python3 -IB experiments/test_other_shape.py
 python3 -IB experiments/other_shape.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv" --out "$D/shape"
 ```
 
-Expect 12 passing tests. The [count](other-count-plan.md) and
+For the original analysis, expect 12 passing tests. The [count](other-count-plan.md) and
 [displacement](other-shape-plan.md) verdicts are both `failed`. Adding the
 other count saved 0.003165 clicks on 264 turns but the slope was negative.
 On 204 turns the change Brier score rose from 0.089779 to 0.092698.
 The [constant weights](other-count-checks.md) and [frequency check](other-count-frequency.md)
 followed the primary score. Keep detailed outputs private. No manual matching.
+
+**Post-review [release check](../theories/failed/other-count.md#suspected-tag-release).**
+Exclude codas ending at or after the suspected release time, then repeat
+with a 30 s margin. Rebuild the sample and refit under each rule.
+Both screens leave 261 count turns. The gain is −0.01578 clicks. All 204 rhythm turns remain.
+
+```sh
+python3 -IB experiments/other_count_release.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv" > "$D/release298.json"
+```
 
 ## Type switching
 
