@@ -78,6 +78,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @TeaOwl [#236](https://github.com/DenisSergeevitch/whales2human/pull/236) | [T-236 Mid-buzz travel](theories/failed/mid-buzz.md) | Reuse [S101B](#s101b-buzz-tables) buzzes and half-second rates and depths on seven tags with [S101T](#s101t-paired-tag-times), [S95T](#s95t-norway-deployment-clocks) and [S148M](#s148m-norwegian-minute-records) offsets via [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). Match earlier rates to later vertical movement. |
 | 2026-12-20 | @weals-theater · [#242](https://github.com/DenisSergeevitch/whales2human/pull/242) | [One more mark](theories/failed/next-click-mark.md) | Reuse of [S01](#s01-dominica-dialogues) Sharma et al., DSWP and CETI, [S19A](#s19a-retagged-deployment) Assayag et al. (sw103a) and [S04](#s04-may-recordings) Gubnitsky et al. for local roles, click times and row boundaries. [#217](https://github.com/DenisSergeevitch/whales2human/pull/217) offsets for a retrospective check. No new encounters. |
 | 2026-12-20 | @TeaOwl [#246](https://github.com/DenisSergeevitch/whales2human/pull/246) | [T-246 Buzz endings](theories/current/buzz-ends.md) | Reuse [S101B](#s101b-buzz-tables), [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times), [S148M](#s148m-norwegian-minute-records) via [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). On the same seven tags use Isojunno and Miller btab start and duration for paired endings and IsojunnoMiller_2018_ltab.csv half-second rates and depths for prior-state checks (Table 2). Reuse published clock offsets only, without decoding S148M. |
+| 2026-12-20 | @lemonleks [#343](https://github.com/DenisSergeevitch/whales2human/pull/343) | [T-343 Identified listener](theories/failed/identified-floor.md) | Reuse [S19A](#s19a-retagged-deployment) for development and [S19A](#s19a-retagged-deployment) and [S04](#s04-may-recordings) for confirmation. Use focal labels and click times to test both calling directions. Use [S01](#s01-dominica-dialogues) only to rerun [T-255](https://github.com/DenisSergeevitch/whales2human/pull/255). No new data or external material. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -110,6 +111,8 @@ May 20 and 23, 2018. [Input inventory](experiments/README.md#other-recordings) i
 [PR #7](https://github.com/DenisSergeevitch/whales2human/pull/7) uses the corresponding 27 mono 60 kHz FLAC files from the same team's [audio archive](https://drive.google.com/drive/folders/1Q6jTnLI9OhtLmjRDMKodFG4sNUi2bCUE). The [audio hashes](experiments/may-audio.sha256) supplement the launch worksheet manifest. The analysis searches filtered waveforms for similar pulses. We found no separate license for the folder and provide only code and derived measurements.
 
 [T-215](theories/failed/spectral-change.md) repeats the [#202](https://github.com/DenisSergeevitch/whales2human/pull/202) timing links on the 20 May 2018 tag clips (sw140a 2, 3, 15, 16 and sw140b 19, 21, 26). [Input hashes](experiments/spectral-change.sha256) cover seven workbooks and seven mono FLAC files. We compare spectral changes across the first three marked clicks in each view. No separate dataset license identified in the public folders. Retrieve originals from the links above. No audio or workbooks included.
+
+[T-343](theories/failed/identified-floor.md) reuses the first worksheets of sw140b 11, 12, 13, 14 and 25 and sw143a 1–9 for confirmation on two May 2018 dates. Use focal labels and click times to test both calling directions. Skip sw140b 7, 8, 28, 30, 31, 33, 36 and 38 because Focal is empty on every row. The plan excludes 19, 21, 26 and 27. See the [input hashes](experiments/inputs.sha256). No workbooks included.
 
 ## S05 Birth encounter
 
@@ -237,6 +240,8 @@ SHA-256 `e3fc6b402eeafa94a168ed215255255ed3d3acbeef2d65abe54312526b42a899`,
 for coda number, focal flag and wearer name. No tables redistributed.
 
 [T-227](theories/failed/vertical-pace.md) reuses those six tag views and the T-49 joins (Tag, TsTo, nClicks, ICI1–4 and Focal). Keep 53 spaced links with one corroborated focal view and one corroborated non-focal view. No new sample or independent identity check.
+
+[T-343](theories/failed/identified-floor.md) reuses the same Assayag et al. table (`17b37605…`). Use Tag, TsTo, Focal, REC, nClicks, ICI1–ICI40 and Whale on sw106a, sw114b, sw119a, sw061b, sw078a, sw085a and sw090a for development; sw091b, sw097a, sw100b, sw103a, sw115b, sw133a and sw134a for confirmation; and sw106b, sw119b, sw090b and sw078c for sensitivity. REC `sw061b00` pools 838 rows that S01 labels `sw061b002`/`003`/`004` with identical TsTo. The clock is shared, but windows may cross unrecorded gaps. No source table redistributed.
 
 ## S58B Spectral labels
 

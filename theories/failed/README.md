@@ -46,5 +46,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-216 · Regular activity on a second tag](regular-time.md) | Small gains against motion and feeding context lost to B history on two pairs. | Require measured range and enough low-activity minutes. |
 | [T02 · One more mark](next-click-mark.md) | Neither phase nor pace improved continuation forecasts by 0.005. The small pace gain reversed on refitting without one day. | Separate an annotation boundary from an actual stop with independent continuous coverage. |
 | [T-236 Mid-buzz travel](mid-buzz.md) | Reducing the depth change forecast after a rise on another tag worsened error on all three dates. | Measure arrivals and follow movement past the end of the pursuit. |
+| [T-343 · An identified wearer goes quiet while another whale keeps calling](identified-floor.md) | Both calling directions lost to baseline on development dates and improved on confirmation dates. Identifying the listener did not separate a response from coverage or masking. | Seek new encounters with recording on/off logs and two tags per date so each wearer serves as an identified caller and listener. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

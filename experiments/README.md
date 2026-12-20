@@ -1832,3 +1832,26 @@ in each and their difference. Expect 7/14, 1/3 and 4/13 with
 differences .17435897, 0 and .04210526. Drop lines count estimable
 and total deletions then give extrema. Clock lines show tag, number
 of estimable shifts, extrema and nearest negative settings in ms.
+
+## Identified floor
+
+[T-343](../theories/failed/identified-floor.md) · [Plan](identified-floor-plan.md) · [Counts and power before scoring](identified-floor-checks.md) · [#343](https://github.com/DenisSergeevitch/whales2human/pull/343).
+
+Use Python 3.11+ with NumPy and an external directory D. Follow [Other recordings](#other-recordings) for the original S04 sheets in `$D/S04`. Add the [S19A table](../SOURCES.md#s19a-retagged-deployment) under its original name. From the repository root, with D set to an absolute path, run
+
+```sh
+mkdir -p "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -m venv "$D/floor-env"
+P="$D/floor-env/bin/python"
+"$P" -m pip install numpy==2.3.5 xlrd==2.0.2
+"$P" -I experiments/identified_floor.py "$D" --counts
+"$P" -I experiments/identified_floor.py "$D"
+"$P" -I experiments/identified_floor.py "$D" --confirm
+"$P" -I experiments/identified_floor.py "$D" --sensitivity
+"$P" -I experiments/identified_floor.py "$D" --cases
+"$P" -I experiments/identified_floor.py "$D" --power
+"$P" -I experiments/identified_floor_check.py "$D"
+```
+
+Both scripts check input fingerprints. Tested with Python 3.13.3, NumPy 2.3.5 and xlrd 2.0.2. Each run except `--power` takes about two seconds; `--power` takes about 80 s. The default run prints the development dates. Expect D1 equal-date gain −0.000439 on 5/7 dates, shuffle p 0.416583, coefficient 0.315401, and D2 −0.000580 on 4/7, p 0.597403, coefficient 0.090986, both `fail`. `--confirm` prints D1 +0.002698 on 6/7, p 0.000999, and D2 +0.002126 on 6/7, p 0.003996, both `pass`, followed by the two frozen lines that apply. It reports eight skipped sw140b sheets whose `Focal` column is empty. The recount prints the same counts, Brier scores and gains without shuffles. `--cases` lists 49 development cues with at least 7 recent caller codas where the wearer started within 10 s. Columns are tag, date, REC, S19A row (header is row 1), cue and seconds from cue end to the wearer's start. `--power` reproduces the table in the checks file. No manual steps.
