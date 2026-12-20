@@ -2444,3 +2444,32 @@ Run the [independent check](clan_depth_check.py) after the two corrected
 runs have verified the inputs. It rebuilds cases and both forecasts from
 those inputs without importing the scorer. Expect exclusions 2383, 2550,
 2554 and `matched 461` with maximum discrepancy below 10⁻⁸.
+
+## T-384 Third gap
+
+[Plan](third-gap-plan.md) · [Results](../theories/failed/third-gap.md)
+
+Save the pinned [S19A table](../SOURCES.md#s19a-retagged-deployment)
+as roles.csv one level above the checkout. Standard Python 3.11+,
+from the repository root.
+
+```sh
+python -I experiments/third_gap.py ../roles.csv --details
+```
+
+SHA-256 checked. No manual labels. Expect 293 forecasts and 212
+updates over seven dates with errors 26.572, 27.148, 27.140 and
+164.223 ms for baseline, update, rotated and repeat. Trial rows
+give tag, B and A CSV rows (header 1), A4 lead over B3 in ms or
+a dash, update flag, target collision flag, target, base, updated
+forecast and mean rotated absolute error. Date lines give trials,
+updates, distinct updated A, wins, losses and four errors.
+Ceiling rows give sample size, distinct availability sets, weight
+candidates, best saving, weight, margin and best saving and weight
+at the original 20 ms margin. Expect joint bounds .786623 and
+.008048 ms with and without scoring B row 3311.
+
+A separate local reconstruction used decimal timestamps, direct
+mark comparisons and explicit peer rotations. It recovered the
+293 assignments and forecasts. A second enumeration generated
+breakpoints separately for each margin and reproduced both bounds.

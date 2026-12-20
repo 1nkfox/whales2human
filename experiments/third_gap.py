@@ -216,6 +216,25 @@ def ceiling(tests, base):
           *(float(x) for x in best[:2]), best[2]/MS, *(float(x) for x in fixed[:2]))
 
 
+def pulse_check(path, tests, base):
+    updates = [r for r in tests if r.ratio is not None and r.lead >= 20*MS]
+    keys = {c.key for r in updates for c in (r.a, r.b)}
+    pulses = {}
+    with path.open(encoding="utf8", newline="") as f:
+        for k, row in enumerate(csv.DictReader(f), 2):
+            if k not in keys:
+                continue
+            v = [float(row[f"IPI{i}"] or 0) for i in (1, 2, 3)]
+            if all(1 <= x <= 7 for x in v) and max(v)-min(v) <= .30+1e-12:
+                pulses[k] = median(v)
+    measured = [r for r in updates if r.b.key in pulses and r.a.key in pulses]
+    subset = [r for r in measured if abs(pulses[r.b.key]-pulses[r.a.key]) > .10+1e-12]
+    print("pulse", len(measured), len(subset), Counter(r.b.tag for r in subset),
+          *evaluate(subset, base)[3:5])
+    print("pulse example", pulses[3310], pulses[3311])
+    print("pulse without example", *evaluate([r for r in subset if r.b.key != 3311], base)[3:5])
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("table", type=Path)
@@ -233,3 +252,4 @@ if __name__ == "__main__":
         print("refit", tag, *evaluate(subset, baseline(pool, subset, tag)))
     ceiling(tests, base)
     ceiling([r for r in tests if r.b.key != 3311], base)
+    pulse_check(args.table, tests, base)
