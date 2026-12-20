@@ -152,3 +152,14 @@ onset in [C.start, C.end] or a wearer active at C.end. In
 particular, a C entirely inside a longer wearer interval
 cannot pass and is never replaced. Verify line 396 and all
 excluded records explicitly in the second implementation.
+
+## Parent revision
+
+After #388 was ready, [@Takexito's update](https://github.com/Takexito/whales2human/blob/ecaf9341eb9bafde23b3e7751ffa747091134a1d/theories/failed/voice-reply.md)
+reported the same 14 nested development cues plus an incomplete
+history removing line 397. Its new denominator is 169. Recount
+those exclusions in the checker. Since their verdict also depends
+on a numerical band tolerance, test the primary first-choice
+results without wearer's or incoming voice tolerance. Compare
+with exact decimal thresholds on the reported IPI values.
+Do not change the frozen forecast.
