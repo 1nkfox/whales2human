@@ -93,3 +93,19 @@ at least four matches. Check a fourth gap and alternative bins.
 Use both labels, including focal, for this diagnostic. Also check
 all the later available pulse fields for each flagged forecast.
 These retrospective checks cannot change a forecast.
+
+## After development, before opening the 103a outcomes
+
+At [0df956f](https://github.com/Waland2/whales2human/commit/0df956f8adeb3a7d4dd1923fdc60e142dcd42432)
+the 39 flags on five dates saved 0.02321 m against History but
+lost to Repeat (0.55422 vs 0.27037 m). Row 3648 saved 0.42757 m
+and has the opposite pulse screen on 119a. Both tags' first four
+gaps agree within 0.009 ms, also discussed in
+[#85](https://github.com/DenisSergeevitch/whales2human/pull/85).
+Recalculate without that one decision and check all possible
+reductions to Repeat as well as History. Check ±1 sensor tick,
+and whether larger changes already preceded the opening. Compare
+the same reduction on unflagged calls. Inspect adjacent matched
+offsets and decoys around 3648. Keep these as challenges, with
+no refitting, threshold changes or new predictions. Freeze the
+original scoring code and use the same rule once on 103a.
