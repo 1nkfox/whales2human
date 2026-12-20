@@ -38,7 +38,9 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20 in [#14](https://github.com/DenisSergeevitch/whales2human/pull/14). The [two-tag check](theories/current/paired-descent.md) leaves the four discoveries unchanged. All 28 apparent responses came from four dives already underway on one date.*
+*Reviewed 2026-12-20 in [#100](https://github.com/DenisSergeevitch/whales2human/pull/100). No discovery changed. [Hour labels](theories/failed/buzz-depth.md#hour-labels) clarified after #157. See [buzz depth](theories/failed/buzz-depth.md). The adjustment increased depth error on one deployment day.*
+
+*Reviewed 2026-12-20 in [#74](https://github.com/DenisSergeevitch/whales2human/pull/74). No discovery changed. See [Hawaii pace](theories/current/hawaii-pace.md). October error rose and July had no eligible paths. Both encounters were reused.*
 
 *Reviewed 2026-12-20 in [#61](https://github.com/DenisSergeevitch/whales2human/pull/61). No discovery changed. See [opening gaps](theories/failed/gap-change.md). The halfway forecast lost on two dates. The separate two-wearer check had no eligible triples.*
 
@@ -49,6 +51,8 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 *Reviewed 2026-12-20 in [PR #88](https://github.com/DenisSergeevitch/whales2human/pull/88). The [third-click test](theories/failed/third-click.md) leaves the four [launch findings](LOG.md#launch) unchanged.*
 
 *Reviewed 2026-12-20. The [paired-depth forecast](theories/current/convergence.md) in [#49](https://github.com/DenisSergeevitch/whales2human/pull/49) was inconclusive and leaves the four [launch findings](LOG.md#launch) unchanged.*
+
+*Reviewed 2026-12-20 in [#14](https://github.com/DenisSergeevitch/whales2human/pull/14). The [two-tag check](theories/current/paired-descent.md) leaves the four discoveries unchanged. All 28 apparent responses came from four dives already underway on one date.*
 
 ## How to join the research
 

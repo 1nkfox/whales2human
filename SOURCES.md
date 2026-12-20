@@ -33,7 +33,10 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [#95](https://github.com/DenisSergeevitch/whales2human/pull/95) | [T-95](theories/failed/shared-foraging.md) | Reuse [S23](#s23-norway-sonar-states) from [#89](https://github.com/DenisSergeevitch/whales2human/pull/89), fit on nine other tags, align three simultaneous tags with [S95T](#s95t-norway-deployment-clocks) and forecast terminal buzz indicators. |
 | 2026-12-20 | @vezmenov · [PR #5](https://github.com/DenisSergeevitch/whales2human/pull/5) | [T02 / #5](theories/failed/latest-gap.md) | Reuse [S01](#s01-dominica-dialogues) development dialogues and [S04](#s04-may-recordings) first worksheets from [W03](discoveries/paired-starts.md) sources. Score successive first gaps by local focal role, including alternate views and a disputed-sheet check. [Correction](theories/failed/latest-gap.md#checking-both-tags) checks complete gap vectors on both tags before choosing a view. May unchanged. No new external data. |
 | 2026-12-20 | @TeaOwl [#61](https://github.com/DenisSergeevitch/whales2human/pull/61) | [T02](theories/failed/gap-change.md) | Reused [S01](#s01-dominica-dialogues) launch dialogues on March 2 and 26, 2015. Grouped local roles by recording, screened onset times and durations, compared changes between the first two gaps. On the other five development dates used all gaps to screen cross-tag matches and checked role assignments. |
-| 2026-12-20 | @yes-i-like-pina-coladas · [#14](https://github.com/DenisSergeevitch/whales2human/pull/14) | [T01 paired descent](theories/current/paired-descent.md) | Reuse [S01](#s01-dominica-dialogues) development dialogue times, gaps and local roles for cross-tag matching and [S06](#s06-depth-and-posture) v2 pressure and pitch on 119a/b, 078a/c and 090a/b for prior movement and 30 s outcomes. Rows 1350/1501 also appear in [#2](https://github.com/DenisSergeevitch/whales2human/pull/2). Same [input hashes](experiments/inputs.sha256). |
+| 2026-12-20 | @TeaOwl [#74](https://github.com/DenisSergeevitch/whales2human/pull/74) | [T02 Hawaii pace](theories/current/hawaii-pace.md) | Reused [S08](#s08-hawaiian-array), all three October minutes from [F01](theories/failed/rapid-invitation.md#hawaii) and three July minutes from [#55](experiments/pacific-arrival.sha256). No independent encounters added. Measured delays, assigned paths and compared periods. |
+| 2026-12-20 | @TeaOwl [#100](https://github.com/DenisSergeevitch/whales2human/pull/100) | [T01 buzz depth](theories/failed/buzz-depth.md) | [S23](#s23-norway-sonar-states) minute-level depth and buzz bins, [S95T](#s95t-norway-deployment-clocks) relative alignment of 199a/b/c. Reuse from [#95](https://github.com/DenisSergeevitch/whales2human/pull/95) for a two-minute movement forecast. |
+| 2026-12-20 | @TeaOwl [#100](https://github.com/DenisSergeevitch/whales2human/pull/100) | [T01 hour check](theories/failed/buzz-depth.md#hour-labels) | Reuse S23 and S95T above. Shift all starts by -7200 s following [#148](https://github.com/DenisSergeevitch/whales2human/pull/148) and [#157](https://github.com/DenisSergeevitch/whales2human/pull/157). No additional data. |
+| 2026-12-20 | @yes-i-like-pina-coladas · [#14](https://github.com/DenisSergeevitch/whales2human/pull/14) | [T01 paired descent](theories/current/paired-descent.md) | Reuse [S01](#s01-dominica-dialogues) development dialogue times, gaps and local roles for cross-tag matching and [S06](#s06-depth-and-posture) v2 pressure and pitch on 119a/b, 078a/c and 090a/b for prior movement and 30 s outcomes. Rows 1350/1501 also appear in [#2](https://github.com/DenisSergeevitch/whales2human/pull/2) and [#49](https://github.com/DenisSergeevitch/whales2human/pull/49). Compare their S01 gaps through click seven. Same [input hashes](experiments/inputs.sha256). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -88,6 +91,15 @@ The [W03 array test](theories/failed/vertical-order.md) uses the same team's sep
 **NOAA Pacific Islands Fisheries Science Center**. [Hawaiian Islands Cetacean and Ecosystem Assessment Survey 2017, towed array data](https://doi.org/10.25921/e12p-gj65), edited and annotated for the 2022 DCLDE workshop in Oʻahu. [Dataset, citation and detection records](https://www.soest.hawaii.edu/ore/dclde/dataset/). F01 uses six-channel recordings from field encounters 121, 196, 264 and 266. [Sample times](theories/failed/rapid-invitation.md#hawaii). Follow the archive's attribution and reuse guidance. We report counts only.
 
 [T02](theories/current/pacific-arrival.md) uses the [survey workbook](https://storage.googleapis.com/noaa-pifsc-bioacoustic/metadata/DCLDE2020%20DetectionData.xlsx) and six-channel audio on nine other dates. [Detection and sighting identifiers, dates and workbook hash](experiments/pacific-arrival-plan.md) · [Original FLAC names and SHA-256](experiments/pacific-arrival.sha256). We filtered samples, matched waveforms by relative arrival and compared predicted gaps. These assignments and timing summaries are ours. Link to the archive for the recordings and metadata.
+
+[Hawaii pace](theories/current/hawaii-pace.md) uses the same NOAA release
+(accessed 2026-12-20), [six FLAC hashes](experiments/hawaii-pace.sha256)
+and [DCLDE2020 DetectionData.xlsx](https://storage.googleapis.com/noaa-pifsc-bioacoustic/metadata/DCLDE2020%20DetectionData.xlsx)
+(SHA-256 `ab8d868a0ba0c9f9485bf46f5d6c12d98cfba4ef405680c3b5ecbb4c6e43895c`).
+Used the 1705 and 1706 Array sheets for spacing and odontocete detection
+sheets for encounter and species codes. No audio or survey tracks bundled.
+October 28 20:40 through 20:42 UTC overlaps both F01 sets (266).
+July 16 03:50 through 03:52 UTC matches three #55 hashes (53).
 
 ## S09 WhaleSonic
 
@@ -174,7 +186,6 @@ for selection and the [HDF5 windows](experiments/lead_download.py)
 for buoy tracks and pressure. Timing alignment, filtering, path
 matching and comparisons are our reanalysis. No positions, audio
 or annotation tables included.
-
 ## S23 Norway sonar states
 
 **Saana Isojunno, Charlotte Curé, Petter H. Kvadsheim, Frans-Peter

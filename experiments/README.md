@@ -605,3 +605,50 @@ python3 -I experiments/gap_change.py "$D/S01/sperm-whale-dialogues.csv" --multi
 Expect no scorable dates under the two-wearer requirement. Excluding
 all cross-tag matches leaves 24 triples (20 with the buffer). Equal-date
 errors for repeat and halfway are 13.745 and 18.344 ms before the buffer.
+
+## Hawaii pace
+
+[Plan](hawaii-pace-plan.md) and [report](../theories/current/hawaii-pace.md).
+Use Python 3.11+ (tested 3.14.7), NumPy 2.4.6 and SoundFile 0.14.0
+(libsndfile 1.2.2). In Bash, with these dependencies installed, download
+the six [NOAA S08](../SOURCES.md#s08-hawaiian-array) files outside the clone.
+
+```bash
+D="$HOME/whales2human-inputs/S08"
+mkdir -p "$D"
+while read -r digest file; do
+  curl -fLsS "https://storage.googleapis.com/noaa-pifsc-bioacoustic/${file%%_*}_FLAC/$file" -o "$D/$file" || exit 1
+done < experiments/hawaii-pace.sha256
+python3 experiments/hawaii_pace.py "$D"
+```
+
+The script checks SHA-256, prints the full-rate counterexample audit,
+then every forecast and all minute summaries. Each case gives three A
+times, three B times and the target in 10 microsecond ticks from file
+start, direction order, delay vectors and absolute errors in ms (B mean,
+toward A, last B, rotated). Expect 1,264 October cases and 356 buffered,
+zero in July. No manual labeling. To check metadata separately, use the
+UTC intervals and sheets listed in S08.
+
+## Buzz and depth
+
+[Plan](buzz-depth-plan.md) · [Report](../theories/failed/buzz-depth.md) ·
+[S23](../SOURCES.md#s23-norway-sonar-states) · [S95T](../SOURCES.md#s95t-norway-deployment-clocks).
+Python standard library only. No manual assignments.
+
+```sh
+D="$HOME/whales2human-inputs/S23"
+mkdir -p "$D"
+curl -fLsS https://zenodo.org/records/5014421/files/spermwhale_sonar_state_series.csv -o "$D/spermwhale_sonar_state_series.csv"
+python3 -I experiments/buzz_depth.py "$D/spermwhale_sonar_state_series.csv"
+```
+
+Expect 211 informative minutes with mean absolute errors of 40.5349 m
+(shared) and 43.3892 m (cue). Cases print all single positives, including
+low contrast. CSV row numbers count the header. Positive index 0 or 1
+selects the other tags in alphabetical order. Hour 24 is midnight on the Table 1 scale.
+Shifts are seconds added to the other clocks. Contrast and errors are in
+metres. Positive gain favors the buzz adjustment.
+
+For the [hour check](../theories/failed/buzz-depth.md#hour-labels), append --minus-two-hours
+to the buzz_depth.py command. Only hour labels should change.
