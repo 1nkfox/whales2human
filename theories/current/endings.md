@@ -4,6 +4,8 @@
 
 This is a good first project for someone who has access to a new, independently annotated collection. The [fourth-click result](../../discoveries/fourth-click.md) is vulnerable to the same problem when two voices overlap.
 
+The [May waveform audit](may-boundaries.md) found no clear contradiction but missed one of three marked continuations in matched windows. The boundary question remains open.
+
 [Moving the boundary](moved-boundary.md) in [PR #107](https://github.com/DenisSergeevitch/whales2human/pull/107) rejoined rows less than 600 ms apart on the old recordings. W01 kept most of its Dominica advantage, but the test gives no verdict. Clicks that nobody marked remain untested.
 
 ## Proposed test

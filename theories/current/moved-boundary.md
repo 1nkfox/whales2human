@@ -108,6 +108,11 @@ checks of the arithmetic on the same recordings.
 who required a minimum spacing between calls, could produce the same scores. The
 result concerns how a call is marked. It says nothing about what another whale does.
 
+The [May waveform audit](may-boundaries.md) by @vezmenov in
+[PR #7](https://github.com/DenisSergeevitch/whales2human/pull/7) asks the separate
+question of unmarked clicks in the audio. This test only moves existing marks and
+does not replace it.
+
 **Next test.** On recordings W01 has not used, with identified callers, mark the
 audio past each ending blind to the rule, together with matched ordinary calls.
 Cut some calls one gap *after* the trigger at pauses both above and below the
