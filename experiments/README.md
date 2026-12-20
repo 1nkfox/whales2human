@@ -2627,3 +2627,37 @@ separate May reader and enumerated training peers and local ratios
 again. It recovered all 77 primary rows and their four errors.
 A numerical search on each linear interval of each guard set checked
 the exact ceilings. All 24 April assignments were recounted.
+
+## T02 Quarter cycles
+
+[Question and errors](../theories/failed/phase-forecast.md) ·
+[Exploratory plan](phase-forecast-plan.md) · [Script](phase-forecast.py)
+
+Use Python 3.10 or later and xlrd 2.0.2. Set CSV to the pinned
+[S19A](../SOURCES.md#s19a-retagged-deployment) CSV and SHEETS to the
+folder containing the 27 [S04](../SOURCES.md#s04-may-recordings)
+workbooks in [inputs.sha256](inputs.sha256). Keep both private.
+
+```sh
+python -I experiments/phase-forecast.py "$CSV" "$SHEETS" --details
+```
+
+Read the first May worksheet, focal flag in column two and times from
+column five. Use S19A Whale and Focal agreement. Keep 3–12 clicks with
+all gaps over 10 ms. Exclude starts within 2 ms of another mark and
+disputed wearers (at least four clicks, same date and count on another
+wearer tag, each gap within 2 ms). Require consecutive starts in a file
+and bout 50 ms to 6 s apart. Exclude adjacent equal-length calls with
+every gap within 2 ms. Never bridge a rejected mark.
+
+Expect 54, 13 and 23 scored windows. Date lines give day, count and
+mean absolute errors for own period, midpoint, quarter, eighth and last
+lag in ms. Event lines give file, target row including header, actual
+delay and five predicted delays in the same order. The retrospective
+lines use later starts only to illustrate the selected sequence.
+
+Codex rebuilt the selector from the original tables and compared all
+90 file and row keys, targets and predictions against an earlier
+implementation using stored windows and a separate lag calculation.
+This verifies the arithmetic on the same recordings. No manual timing
+or role corrections were made.
