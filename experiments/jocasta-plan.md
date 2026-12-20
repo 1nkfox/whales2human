@@ -62,3 +62,29 @@ are separate local axes. Test the mapping first.
 5. Replay with python3 -I experiments/jocasta.py DATA. Independently
    recount the clock witnesses and cue/miss table from the pinned
    inputs. Keep missingness, clock limits and early failures explicit.
+
+## Before the depth scores, a challenge to circle timing
+
+The uncorrected 119 circle centres miss the simultaneous adult pressure
+by 8.28 m on average and up to 24.98 m. I searched pressure offsets ±130 s
+on these same centres. +14 s minimized mean absolute errors rounded to
+seconds but left a near-constant depth bias. The blue adult clicking line
+already agreed closely. One plotted stroke width (0.229 point) right
+and down nearly eliminates both errors (about 16.18 s and 3.78 m).
+I inspected 10–21 s in tenths as well. This diagnoses the displacement
+empirically and does not establish its cause. No calf outcome was used.
+Also, S01 includes one single on 133b omitted by S19A. Retain it when
+checking coda strips, exclude it from the cross-table ICI comparison.
+
+Keep the planned literal centres as the first score. They may leak
+future events through the 10 s buffer. Require the exact same tests
+with a +0.229 point correction before entertaining any candidate.
+Check the displacement independently against the adult path in the
+PDF alone. Report the fraction of apparently recent cues whose latest
+circle would move past issue, and loss of support under correction.
+If the corrected clocks fail the coverage rule, no biological verdict.
+Use full one-second bins for sustained pressure excursions (contiguous
+seconds at or deeper than 20 m). Rotate marks inside the exact shared
+span. Define endpoints by first and last plotted times, including
+the zero tick as the start. Only use shifts 30 s or more from identity
+in both directions. Report a conservative inclusive tail with identity.

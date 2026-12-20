@@ -1,0 +1,124 @@
+"""One deployment pair. Match the clocks before checking the depth forecast."""
+import csv
+import hashlib
+import sys
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+import pymupdf
+from scipy.io import loadmat
+
+FILES = {
+    'calves.pdf': '01387e071c0ba05f8888f8b0b9d69d581d850291fb56a184e8ef9ebfa49ea0cf',
+    'sw16_133aprh10.mat': '06f68cfe256c7cb2e5f8cc4cab128b8bb4d399bf58aebb8ddd2094a639066261',
+    'sw16_133bprh13.mat': '83efd20d38baf9c3dd0131ffb616bd80c40177200eba8d43f29887a542768cd3',
+    'sperm-whale-dialogues.csv': '1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2',
+    'dswp-2014-2016-retagged-maor-2025.csv': '17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856',
+}
+
+
+def seconds(x):
+    # The 0 and 6 hour ticks in page points.
+    return (x - 217.894) * 21600 / 305.8
+
+
+def trace(draw, file, name, zero, metres):
+    tag = loadmat(file, variable_names=['p', 'fs'])
+    fs = tag['fs'].item()
+    depth = tag['p'].flatten().astype(float)
+    line, = [d for d in draw if len(d['items']) > 300 and
+             abs(d['rect'].y0 - zero) < 1 and d['color'] == (0, 0, 0)]
+    t, y = np.array([(seconds(i[-1].x), (i[-1].y - zero)*metres)
+                     for i in line['items']]).T
+    early = t < max(t)/2
+
+    def error(offset, mask):
+        measured = depth[np.rint((t[mask]+offset)*fs).astype(int)]
+        return np.mean(abs(y[mask]-measured))
+
+    offsets = np.array([error(k, early) for k in range(3501)])
+    k = int(offsets.argmin())
+    later = error(k, ~early)
+    print(f'{name} {fs:g} Hz {len(depth)} samples | vertices {sum(early)}+{sum(~early)}'
+          f' | offset {k} s MAE {offsets[k]:.3f}/{later:.3f} m'
+          f' | zero later {error(0, ~early):.3f} m')
+    assert later < 2
+    strips = [(seconds(d['rect'].x0)+k, seconds(d['rect'].x1)+k)
+              for d in draw if d['color'] and abs(d['color'][0]-.749) < .001
+              and zero-5 < d['rect'].y0 < zero]
+    # [s-1, s) in file seconds, index zero at second zero.
+    stops = np.ceil(np.arange(int(len(depth)/fs)+1)*fs).astype(int)
+    means = np.r_[np.nan, np.add.reduceat(depth[:stops[-1]], stops[:-1])/np.diff(stops)]
+    return means, k, k+max(t), strips
+
+
+def annotated(file, tag):
+    with open(file, newline='') as f:
+        return [r for r in csv.DictReader(f) if r['REC'].startswith('sw133'+tag)]
+
+
+def intervals(r):
+    return [float(r['ICI'+str(i)]) for i in range(1, int(r['nClicks']))]
+
+
+def join(s01, s19, tags):
+    rows = []
+    for name, tag in zip('ab', tags):
+        strips = tag[-1]
+        a, b = [annotated(f, name) for f in (s01, s19)]
+        rows.append(b)
+        for label, series in [('S01', a), ('S19A', b)]:
+            times = [float(r['TsTo']) for r in series]
+            errors = np.array([min(max(low-t, t-high, 0) for low, high in strips)
+                               for t in times])
+            print(f'{name} {label} {len(strips)} strips, start within 2 s'
+                  f' {sum(errors <= 2)}/{len(times)} max miss {max(errors):.2f} s')
+        # One S01 single has no ICI and no S19A counterpart.
+        single = [r for r in a if int(r['nClicks']) == 1]
+        for r in single:
+            print("  S01 single only", r['REC'], r['TsTo'])
+        a = [r for r in a if int(r['nClicks']) > 1]
+        # Match within REC in start order. Check that the actual gaps agree.
+        order = lambda r: (r['REC'], float(r['TsTo']))
+        delta = []
+        for u, v in zip(sorted(a, key=order), sorted(b, key=order), strict=True):
+            assert u['REC'] == v['REC'] and np.allclose(intervals(u), intervals(v), atol=.001)
+            delta.append(float(u['TsTo'])-float(v['TsTo']))
+        print(f'{name} S01 minus S19A {min(delta):.4f} to {max(delta):.4f} s')
+    a, b = rows
+    edges = [(i, j) for i, u in enumerate(a) for j, v in enumerate(b)
+             if int(u['nClicks']) == int(v['nClicks']) >= 4
+             and max(abs(x-y) for x, y in zip(intervals(u), intervals(v))) <= .002]
+    left, right = [Counter(x[n] for x in edges) for n in (0, 1)]
+    pairs = [(float(a[i]['TsTo']), float(b[j]['TsTo'])) for i, j in edges
+             if left[i] == right[j] == 1 and float(a[i]['Whale']) == 1
+             and float(b[j]['Whale']) > 1]
+    delta = [x-y for x, y in pairs]
+    print(f'edges {len(edges)}, unique directed {len(pairs)},'
+          f' offset {min(delta):.4f} to {max(delta):.4f} s')
+    for x, y in pairs:
+        print(f'  adult {x:.4f} calf {y:.4f} difference {x-y:.4f}')
+    assert max(pairs)[0]-min(pairs)[0] >= 3600 and np.ptp(delta) <= 2
+    return round(np.median(delta))
+
+
+def read(folder):
+    for f, target in FILES.items():
+        assert hashlib.sha256((folder/f).read_bytes()).hexdigest() == target, f
+    pdf, fa, fb, s01, s19 = [folder/k for k in FILES]
+    with pymupdf.open(pdf) as paper:
+        draw = paper[3].get_drawings()
+    a = trace(draw, fa, 'adult', 270.185, 400/24.208)
+    b = trace(draw, fb, 'calf', 61.794, 200/26.897)
+    delta = join(s01, s19, (a, b))
+    circles = [d['rect'] for d in draw if d['color'] == (0, 0, 0)
+               and 265 < d['rect'].y0 < 329 and 7.5 < d['rect'].width < 7.8
+               and 7.5 < d['rect'].height < 7.8
+               and [i[0] for i in d['items']] == ['c']*4]
+    marks = np.sort([seconds((r.x0+r.x1)/2)+a[1] for r in circles])
+    check = [abs(a[0][round(seconds((r.x0+r.x1)/2)+a[1])]
+                 - ((r.y0+r.y1)/2-270.185)*400/24.208) for r in circles]
+    print(f'{len(marks)} circles | vertical MAE {np.mean(check):.3f} m'
+          f', maximum {max(check):.3f} m | adult minus calf {delta} s')
+    return a, b, delta, marks
