@@ -130,6 +130,34 @@ python3 -m venv "$D/overlap-env"
 
 [Plan and checks](overlap-plan.md). Expect 38 tagged pairs, 24 complete (12 vs 12 breaks) and 382 birth pairs, 181 complete (120 vs 125). Each `pair` line gives date, recording, recipient row, click number, entrant row, reference row, entrant lead in ms, exposed and reference outcomes, then the earlier check if possible. Rows include the header. One means a break. `end` and `conflict` are unknown. A separate local recount using full timestamp arrays and a direct match search agreed on all 420 pairs and their outcomes. No manual matching required.
 
+## Pursuit rate
+
+[PR #101](https://github.com/DenisSergeevitch/whales2human/pull/101)
+uses [S101B](../SOURCES.md#s101b-buzz-tables) with clock origins in
+[S95T](../SOURCES.md#s95t-norway-deployment-clocks) and
+[S101T](../SOURCES.md#s101t-paired-tag-times). Set D to an empty directory
+outside the checkout. Run from the repository root with Python 3.14.8.
+
+```sh
+curl -fLsS 'https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1' -o "$D/feed1.zip"
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.5.5
+"$D/env/bin/python" -I experiments/pursuit_rate.py "$D/feed1.zip" --details
+"$D/env/bin/python" -I experiments/pursuit_rate.py "$D/feed1.zip" --transfer --details
+```
+
+[Plan and changes](pursuit-rate-plan.md) · [Results](../theories/failed/pursuit-rate.md).
+Check 294 development and 81 + 128 reserved series. Expected reserved
+MSE .2776124 → .2744747 with tail .224. Each detail line gives B, its
+history and A row keys, B UTC seconds from deployment midnight, lead,
+A peak Hz, observed log activity, C, update, shared adjustment and
+squared error saving. The last two model checks are labeled post hoc.
+The archive hash is checked before reading the CSV. The only manual
+inputs are the cited clock and run times. An independent recount used
+calendar datetimes, decimal seconds, sorted end-time lookup and augmented
+least squares. All 503 selections, C values, updates and the recent-history
+errors agreed to the reported precision.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).

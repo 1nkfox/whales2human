@@ -18,6 +18,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @DenisSergeevitch · direct maintainer update | [Agent instructions and cover](LOG.md#contributions) | [S11](#s11-cover) · Restored the illustration for high-density displays. [S12](#s12-autoresearch) · Adapted the research loop for agents. No new whale data. |
 | 2026-12-20 | @vezmenov · [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) | [T01 / F05](theories/failed/fast-listener.md) | Reuse [S01](#s01-dominica-dialogues) dialogue roles, starts and click gaps with [S06](#s06-depth-and-posture) v2 pressure and pitch from the [W02 inputs](experiments/README.md#dive-forecasts). [Listener replay](experiments/README.md#listener-depth) selects one tag per development date, forecasts 20 s depth changes and checks alternate tags, movement and interleaving. No new data. |
 | 2026-12-20 | @vezmenov · [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) | [T-11](theories/failed/overlap.md) | Reuse [S01](#s01-dominica-dialogues) dialogues and [S04](#s04-may-recordings) worksheets from [W03](discoveries/paired-starts.md) sources for within-call timing and role assignments. Use [S05](#s05-birth-encounter) Haifa annotations from [W01](discoveries/closing.md) for a separate segment-local overlap comparison. No new data. |
+| 2026-12-20 | @vezmenov · [PR #101](https://github.com/DenisSergeevitch/whales2human/pull/101) | [T-101](theories/failed/pursuit-rate.md) | [S101B](#s101b-buzz-tables), [S101T](#s101t-paired-tag-times), [S95T](#s95t-norway-deployment-clocks) · Align baseline buzzes by tag-on, derive prior rate residuals and predict log activity on separate tags. The 2005 deployment clocks overlap [#95](https://github.com/DenisSergeevitch/whales2human/pull/95). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -80,6 +81,51 @@ The maintainer supplied the original 2688 × 1376 illustration. We used OpenAI i
 ## S12 Autoresearch
 
 Udit Goenka, [Autoresearch v2.2.2](https://github.com/uditgoenka/autoresearch/tree/050e30dc4ba0974b03f2873111b9901ec3211390/.agents/skills/autoresearch) (2026), [MIT license and copyright notice](.agents/skills/autoresearch/LICENSE). The [bundled skill](.agents/skills/autoresearch/SKILL.md) adapts the [Classic loop](https://github.com/uditgoenka/autoresearch/blob/050e30dc4ba0974b03f2873111b9901ec3211390/.agents/skills/autoresearch/autoresearch.md) for whale communication research. It derives the study design from the repository, records failed predictions, checks independent encounters and prepares a single contribution. Only the research workflow is included. This is a method credit.
+
+## S95T Norway deployment clocks
+
+**Valeria Teloni, Mark P. Johnson, Patrick J. O. Miller and Peter
+T. Madsen**, [Shallow food for deep divers. Dynamic foraging behavior of male sperm whales in a high latitude habitat](https://doi.org/10.1016/j.jembe.2007.10.010),
+*Journal of Experimental Marine Biology and Ecology* (2008).
+[Author-hosted article](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/04/teloni_et_al_2008a.pdf)
+SHA-256 `2ff54b9186b8a87b1600a0ccba0c48468d2ebc3167c266f7e14f37c262860d5f`.
+Credit the 2005 field and click annotation team. Use the UTC
+attachment times for 199a, b and c in Table 1, reused from
+[PR #95](https://github.com/DenisSergeevitch/whales2human/pull/95).
+No separate open article license assumed. No figures or raw data included.
+
+## S101B Buzz tables
+
+Saana Isojunno and Patrick J. O. Miller (2018),
+[Movement and Biosonar Behavior During Prey Encounters Indicate That Male Sperm Whales Switch Foraging Strategy With Depth](https://doi.org/10.3389/fevo.2018.00200).
+Credit the field teams, including the 3S crews, and the authors for the
+audits, click detection, filtering and movement summaries. Article CC BY.
+No separate data license assumed. Link only to the supplements.
+
+- [Data Sheet 1](https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1)
+  SHA-256 `2b11e1a81e552916a49a3a494ad588dddaa992a8d728b25bd2f1cdc9897b7be5`.
+  Use IsojunnoMiller_2018_btab.csv only. Exclude padding, align audited
+  starts and durations, fit rate and activity models and test prior
+  completed series across tags. No R objects loaded.
+- [Supplementary Table 2, data report](https://public-pages-files-2025.frontiersin.org/articles/417124/file/Table_2.DOCX/417124_supplementary-materials_tables_2_docx/1)
+  SHA-256 `2e9516dfbd40c5e72aff419fd97e84b04e7912011ead343e02e344986551b0c1`.
+  Use definitions of timing, peak rate, ODBA and quality fields.
+
+## S101T Paired tag times
+
+Frans-Peter Lam and the teams credited on the report covers, TNO and
+3S (2018). Use the deployment records to identify separate whales,
+reconstruct UTC and screen experimental periods. Reports copyright TNO,
+all rights reserved. No reports, tracks or positions redistributed.
+
+- [The 3S-2017 cruise report, TNO 2018 R10958](https://publications.tno.nl/publication/34627071/pohdo8/TNO-2018-R10958.pdf)
+  Tables 3.7 and 3.8, section 3.6. SHA-256
+  `1a3e36322a4ab6c0104925e7a4bc829a7347bf060e8b95fb05a7310462c50889`.
+  Read compact times such as 17:0035 as 17:00:35. Use tag attachment,
+  not the end of the team's tagging effort.
+- [The 3S-2016-CAS cruise report, TNO 2018 R10802](https://publications.tno.nl/publication/34627070/Q3bPWP/TNO-2018-R10802.pdf)
+  Table 3.8, check non-overlap on May 13. SHA-256
+  `3bdc5813d3acf8e6e907866726f946e846aae0122bded9b66e79c6f92e606c72`.
 
 ## Adding credit
 
