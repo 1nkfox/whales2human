@@ -71,3 +71,17 @@ off-axis transmission, received level on another tag or hearing.
   Report misses by row, timing and duplicate exclusions separately.
   Independently recount the forecast and verify censoring.
   Replay with python3 -I experiments/search_level.py FILE.
+
+## After scoring
+
+The 182 update lost and 186 improved by .001864, below threshold.
+Both lost on count/rate-qualified targets. Of 39 marked decisions
+removed by that gate, the differences of totals suggest 36 soft
+targets. Check this by the original target rows. Separate ≤5
+detections from larger counts exceeding 5 Hz. Recount at 5 or more
+detections since the paper says fewer than five rather than the
+R condition >5. Print the fraction of clean and removed B openings
+that are soft whether or not A is soft. This probes target
+measurement and calibration only. No replacement score or threshold
+search. Use GMTtime and fractional elapsed seconds to verify the
+joins and independently recompute probabilities.
