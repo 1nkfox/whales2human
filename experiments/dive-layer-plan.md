@@ -152,3 +152,39 @@ A forward scan on a decisecond grid and an augmented least-squares fit
 reproduced all 49 development forecasts from the two tables' common
 field definitions, here using S148M alone. Freeze the same tests and
 checks for 2019.
+
+### Transfer and challenge after scoring
+
+[Freeze](https://github.com/9yocat-rgb/whales2human/commit/868611888f0afb2adddec581e41b1d3c0446f8b4).
+The 2019 sample is used. **Retire the rule.** All four groups exceeded
+the four-case floor (27, 5, 12, 6). MSE fell from 107499.35 to
+100779.01 m² across 50 departures. But two groups lost, including
+244/245 by only 24.80 m². Using start depths instead changes that
+group's sign. All 50 rows and errors agreed with the checker. The
+within-motion rotation tail was .0061. Shifting whole adjustments
+across a donor's departures matched or beat alignment in 5044/9999
+draws. The reversed rule rose to 118388.65 m². Keep all outcomes.
+
+Only two cues moved the forecast shallower. In both winning groups
+the prior maximum beat both models and **every** peak came at the
+15-minute horizon. A correction for routinely underpredicting deep
+dives could help without the timing of the clicks. The full-direction
+mean correction saved more than the real adjustment but uses later
+observations.
+
+Post hoc diagnostics on exactly these cases, before calculating them
+
+- Enumerate every combination of whole-adjustment rotations within
+  direction to check the Monte Carlo tail. Separate the gain due to
+  the mean adjustment from the gain due to variation around it.
+- Replace this departure's adjustment by the running mean of **earlier**
+  ones for that direction. Compare on the same later departures,
+  excluding the first per direction from every score.
+- Keep the mark count in every motion class but place those marks at
+  the deepest available midpoints in that class. This uses only history
+  available at issue. Check whether such a depth preference without
+  actual timing suffices. Also show the average signed context error,
+  departures peaking at the horizon, and simple prior maximum by group.
+
+These are explanations to challenge, with no change to eligibility,
+primary weights, score, or verdict. No additional confirmation sample.
