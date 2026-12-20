@@ -64,6 +64,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #137](https://github.com/DenisSergeevitch/whales2human/pull/137) | [T-137](theories/failed/sparring-tempo.md) | [S130](#s130-mauritius-sparring) · Reuse the two panels of [#130](https://github.com/DenisSergeevitch/whales2human/pull/130), add S3b and S5b, check both directions, gap changes and timing uncertainty. Compare scene 8 with the [reviewer’s timestamp result](https://github.com/DenisSergeevitch/whales2human/pull/137#pullrequestreview-6431635585). |
 | 2026-12-20 | @TeaOwl [#156](https://github.com/DenisSergeevitch/whales2human/pull/156) | [T-156](theories/failed/timing-risk.md) | Reused [S01](#s01-dominica-dialogues) as in [#88](https://github.com/DenisSergeevitch/whales2human/pull/88). Same seven development tags and triples. Converted gap errors to large misses and rotated risk flags within recording and role pair. No new data. |
 | 2026-12-20 | @vezmenov · [PR #164](https://github.com/DenisSergeevitch/whales2human/pull/164) | [T-95 source check](theories/failed/two-tags.md) | [S160W](#s160w-norway-2019-paired-tags), [S164F](#s164f-double-deployments) · Verify double deployments and flag overlapping minute labels in both directions. |
+| 2026-12-20 | @vezmenov · [PR #174](https://github.com/DenisSergeevitch/whales2human/pull/174) | [T-174](theories/failed/gulf-ascent.md) | [S160W](#s160w-norway-2019-paired-tags), [S174G](#s174g-gulf-trio) · Transfer Norwegian ascent forecasts to a 2002 SWSS trio using colored curves and candidate creak symbols. |
 | 2026-12-20 | @vezmenov · [PR #180](https://github.com/DenisSergeevitch/whales2human/pull/180) | [T-180](theories/failed/gulf-click-clock.md) | [S174G](#s174g-gulf-trio), [S180C](#s180c-gulf-clocks) · Compare Gulf deployment times, digitize echolocation periods and score an early end against bout age. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
@@ -454,16 +455,10 @@ Link only. No raw tracks, code or tables redistributed.
   245a, 248a/b, 250a/b, 255b/c and 259a/b. Compare the nearest and
   completed minutes, keeping each paired deployment together.
 
-## S164F Double deployments
-
-**Petter H. Kvadsheim, Frans-Peter A. Lam and the 3S-2019-OPS cruise
-report team** (2020). [Studying the effect of source proximity in sperm whales and continous sonar in pilot whales using operational sonars](https://www.ffi.no/en/publications-archive/studying-the-effect-of-source-proximity-in-sperm-whales-and-continous-sonar-in-pilot-whales-using-operational-sonars-the-3s-2019-ops-cruise-report),
-Norwegian Defence Research Establishment, FFI report 20/01749,
-13 July 2020. [Full report](https://kudos.dfo.no/dokument/b6ca79ed-c868-4904-9a63-f446ad01e882/filer/6d368b7c-e3ed-4b8b-a33a-9aa1ecc8b27a.pdf)
-SHA-256 `204ab773f3a29f212563e7c801afc54b4640a433c03f39f147d762a3b3a0ec07`.
-Use Table 3.1 note 1 and Figures 3.8 and 3.9 for device-to-whale
-assignment in experiments 4 and 5. Credit the field team for deployment
-records. No separate reuse license assumed. Link only.
+  Reuse [#160](https://github.com/DenisSergeevitch/whales2human/pull/160)
+  for [T-174](theories/failed/gulf-ascent.md). Use datetime, ind,
+  depth_first, BUZZ_pres and both analysis masks on 241a/b, 244a and
+  245a, 255b/c and 259a/b to train and check ascent predictions.
 
 ## S174G Gulf trio
 
@@ -474,7 +469,7 @@ records. No separate reuse license assumed. Link only.
   observations and analysis in §5.7. Table 3.2.2, text on pp. 115–116
   and Figure 5.7.6 on p. 119 (PDF page 128). SHA-256
   `d63abe59950191c69c88b3d9500b35614ffcc755d3626155e0e7b362204ed8e3`.
-  [T-174](https://github.com/DenisSergeevitch/whales2human/pull/174) reads three depth traces
+  [T-174](theories/failed/gulf-ascent.md) reads three depth traces
   and candidate creak symbols on 11 September 2002 from Im12, SHA-256
   `9502e0911167d043dd2e4a719bbc9123f0108d2c0b50a43028877f582d7ba528`.
 - **Patrick J. O. Miller et al.** (2009), [Using at-sea experiments to
@@ -499,6 +494,17 @@ records. No separate reuse license assumed. Link only.
 - Publicly readable reports and author copy. Separate figure and data
   reuse rights unclear. Link only. No PDFs, images or digitized series
   included.
+
+## S164F Double deployments
+
+**Petter H. Kvadsheim, Frans-Peter A. Lam and the 3S-2019-OPS cruise
+report team** (2020). [Studying the effect of source proximity in sperm whales and continous sonar in pilot whales using operational sonars](https://www.ffi.no/en/publications-archive/studying-the-effect-of-source-proximity-in-sperm-whales-and-continous-sonar-in-pilot-whales-using-operational-sonars-the-3s-2019-ops-cruise-report),
+Norwegian Defence Research Establishment, FFI report 20/01749,
+13 July 2020. [Full report](https://kudos.dfo.no/dokument/b6ca79ed-c868-4904-9a63-f446ad01e882/filer/6d368b7c-e3ed-4b8b-a33a-9aa1ecc8b27a.pdf)
+SHA-256 `204ab773f3a29f212563e7c801afc54b4640a433c03f39f147d762a3b3a0ec07`.
+Use Table 3.1 note 1 and Figures 3.8 and 3.9 for device-to-whale
+assignment in experiments 4 and 5. Credit the field team for deployment
+records. No separate reuse license assumed. Link only.
 
 ## S180C Gulf clocks
 
