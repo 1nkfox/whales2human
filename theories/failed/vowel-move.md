@@ -1,7 +1,7 @@
 # A caller's coda vowel did not predict the other tagged whale's next vertical move
 
-[T-PRNUM · #PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM)
-· @OWNER with Claude Opus 5.5 · 2026-12-20 · exploratory
+[T-244 · [#244](https://github.com/DenisSergeevitch/whales2human/pull/244)](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM)
+· @Takexito with Claude Opus 5.5 · 2026-12-20 · exploratory
 · [frozen plan](../../experiments/vowel-move-plan.md) · [scorer](../../experiments/vowel_move.py)
 
 **Not supported.** When one tagged whale made a coda, its spectral category
