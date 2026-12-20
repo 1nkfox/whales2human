@@ -10,7 +10,9 @@ the .mat files.
 
 After the frozen 13-tag sets it prints a post hoc extension (added after review
 of PR #362): the three tags unavailable at first scoring (061b, 085a, 114b)
-alone, and all 16 tags on the frozen 50 m / 120 s rules.
+alone, and all 16 tags on the frozen 50 m / 120 s rules. A second post hoc
+step adds 097a, 114a and 115b (no local file at first scoring either) and
+prints all 19 tags.
 """
 import bisect
 import csv
@@ -25,6 +27,7 @@ from scipy.io import loadmat
 
 TAGS = "106a 106b 119a 119b 078a 078b 078c 090a 090b 091a 091b 100a 100b".split()
 ADDED = "061b 085a 114b".split()   # post hoc: unavailable at first scoring
+ADDED2 = "097a 114a 115b".split()  # post hoc, after the @siriusfreak recount; no W02 flags
 # Raw W02 release flags; coverage ends MARGIN s before each (scorer reading).
 # A post hoc sensitivity also uses margin 0 (listed values taken as the cut).
 MARGIN = 30
@@ -270,7 +273,10 @@ def main(root):
     runs = [("frozen 13 tags", TAGS, 50, 120, MARGIN), ("frozen 13 tags", TAGS, 20, 300, MARGIN),
             ("POST HOC added tags", ADDED, 50, 120, MARGIN), ("POST HOC all 16 tags", TAGS + ADDED, 50, 120, MARGIN),
             ("POST HOC literal coverage (margin 0 s), frozen 13 tags", TAGS, 50, 120, 0),
-            ("POST HOC literal coverage (margin 0 s), all 16 tags", TAGS + ADDED, 50, 120, 0)]
+            ("POST HOC literal coverage (margin 0 s), all 16 tags", TAGS + ADDED, 50, 120, 0),
+            ("POST HOC added tags 097a 114a 115b", ADDED2, 50, 120, MARGIN),
+            ("POST HOC all 19 tags", TAGS + ADDED + ADDED2, 50, 120, MARGIN),
+            ("POST HOC literal coverage (margin 0 s), all 19 tags", TAGS + ADDED + ADDED2, 50, 120, 0)]
     for name, tags, deep, hist, margin in runs:
         allc, tot, aud = [], defaultdict(int), defaultdict(int)
         for tag in tags:
@@ -300,6 +306,9 @@ def main(root):
                 print(f"  POST HOC coda-time audit at {key} click:",
                       ", ".join(f"{st} {aud[(key, st, 'other')] + aud[(key, st, 'own')]}"
                                 f" (other {aud[(key, st, 'other')]})" for st in ("rising", "level", "descending")))
+        if allc:
+            v = [c["x"][1] for c in allc]
+            print(f"  retained v30 range {min(v):+.3f} to {max(v):+.3f}")
         for dd, g in brier_by_date(allc).items():
             print(f"  check {dd} gain {g:+.12f}")
         if deep == 50 and hist == 120:

@@ -7,7 +7,12 @@ Implements experiments/deep-rise-plan.md. Needs NumPy and SciPy:
 The frozen primary result is scored on the 13 tags in TAGS. A post hoc
 extension (added after review of PR #362) then reports the three tags
 that were unavailable to the first run (061b, 085a, 114b) separately,
-and the frozen decision rule applied to all 16 tags.
+and the frozen decision rule applied to all 16 tags. A second post hoc
+step (after the recount by @siriusfreak on PR #362) adds 097a, 114a and
+115b, which also had no local S06 file at first scoring, and applies the
+frozen rule to all 19 S06 10 Hz tags with S01 rows. That 19-tag run is
+the full tag set the plan's rule now covers; the 13- and 16-tag results
+stay printed as earlier versions.
 
 D holds S01/, S19A/ and S06/ as listed in experiments/inputs.sha256.
 All times are seconds on each tag's own clock. Indexes are floor(10 t).
@@ -44,10 +49,14 @@ FLAGS = {"106a": 30655, "106b": 32175, "119a": 33470, "119b": 31620,
          "061b": 26830, "085a": 34260, "114b": 23390}  # W02 flags (experiments/dive.py), post hoc tags
 TAGS = ("106a", "106b", "119a", "119b", "078a", "078b", "078c",
         "090a", "090b", "091a", "091b", "100a", "100b")
-EXCLUDED = {"133a": "clock dispute (#295)", "133b": "clock dispute (#295), 12.5 Hz"}
+EXCLUDED = {"133a": "clock dispute (#295)", "133b": "clock dispute (#295), 12.5 Hz",
+            "134a": "12.5 Hz only (sw16_134aprh13.mat), not a 10 Hz tag"}
 # Unavailable (HTTP 403) when the plan was frozen and first scored; now present and
 # hash-checked. Reported separately as a post hoc extension, never in the frozen 13.
 ADDED = ("061b", "085a", "114b")
+# No local S06 file at first scoring either; added after the recount by @siriusfreak.
+# No W02 release flag exists for these, so only the surface-float rule ends coverage.
+ADDED2 = ("097a", "114a", "115b")
 LATER = (date(2015, 4, 1), date(2015, 4, 10))
 SEED = 20261220
 
@@ -299,11 +308,12 @@ def build(root, verbose=True, tag_list=TAGS, margin=MARGIN):
         print("Excluded tags before scoring:")
         for t, why in EXCLUDED.items():
             print(f"  {t}: {counts.get(t, 0)} S01 rows, {why}")
-        for t in ADDED:
-            print(f"  {t}: {counts.get(t, 0)} S01 rows, unavailable at first scoring; "
-                  "reported in the post hoc extension below")
-        other = sorted(set(counts) - set(TAGS) - set(EXCLUDED) - set(ADDED))
-        print(f"  no local S06 10 Hz file: {', '.join(other)} ({sum(counts[t] for t in other)} rows)")
+        for t in ADDED + ADDED2:
+            print(f"  {t}: {counts.get(t, 0)} S01 rows, no local S06 file at first scoring; "
+                  "reported in the post hoc extensions below")
+        other = sorted(set(counts) - set(TAGS) - set(EXCLUDED) - set(ADDED) - set(ADDED2))
+        print(f"  other tags without an S06 10 Hz file: {', '.join(other) or 'none'} "
+              f"({sum(counts[t] for t in other)} rows)")
     grid, tags = [], {}
     for tag in tag_list:
         year = dates[tag].year % 100
@@ -511,18 +521,22 @@ def runs(times, step=STEP):
     return out
 
 
-def extension(root, cases13, tags13, rotations):
-    """Post hoc (added after review of PR #362): the three tags that were unavailable
-    at first scoring, reported separately, then the frozen rule on all 16 tags."""
+def extension(root, cases13, tags13, rotations, added=ADDED, total=16):
+    """Post hoc (added after review of PR #362): tags that were unavailable at first
+    scoring, reported separately, then the frozen rule on the enlarged tag set."""
     print("\n" + "=" * 78)
-    print("POST HOC EXTENSION (not part of the frozen 13-tag result): tags", ", ".join(ADDED))
+    print(f"POST HOC EXTENSION to {total} tags: tags", ", ".join(added))
+    flags = [t for t in added if t in FLAGS]
     print("  Same frozen rules; coverage ends 30 s before the raw W02 release flags "
-          f"({', '.join(f'{t} {FLAGS[t]}' for t in ADDED)}).")
-    grid, tags, flagged, dates = build(root, verbose=False, tag_list=ADDED)
+          f"({', '.join(f'{t} {FLAGS[t]}' for t in flags) or 'none for these tags'}) "
+          "and at any final stretch at <= 10 m.")
+    grid, tags, flagged, dates = build(root, verbose=False, tag_list=added)
     print("\nGrid times by tag and reason, added tags")
-    cases = reason_table(grid, ADDED, dates)
+    cases = reason_table(grid, added, dates)
+    for tag in added:
+        print(f"  {tag} coverage end {tags[tag]['end'] / FS:.1f} s of {len(tags[tag]['depth']) / FS:.1f} s")
     print("\n  tag   date        retained  other-cue  level  level+cue  rises  rises|cue  rises|level")
-    for tag in ADDED:
+    for tag in added:
         g = [c for c in cases if c["tag"] == tag]
         lv = [c for c in g if state(c["v30"]) == "level"]
         print(f"  {tag}  {dates[tag]}  {len(g):8d}  {sum(c['cue'] for c in g):9d}  {len(lv):5d}  "
@@ -533,7 +547,7 @@ def extension(root, cases13, tags13, rotations):
     ups = [c for c in cases if c["rise"]]
     print(f"  rises: {len(ups)} on {len({c['date'] for c in ups})} date(s), "
           f"{len({c['tag'] for c in ups})} tag(s)")
-    for tag in ADDED:
+    for tag in added:
         for run in runs([c["t0"] for c in ups if c["tag"] == tag]):
             near = [r["row"] for r in tags[tag]["rows"]
                     if r["role"] != 1 and run[0] - CUE < r["end"] <= run[-1]]
@@ -543,11 +557,15 @@ def extension(root, cases13, tags13, rotations):
     for c in ups:
         print(f"    {c['tag']} {c['t0']} {c['depth']:.2f} {c['v30']:+.3f} {c['v10']:+.3f} "
               f"{c['own']} {c['cue']} {state(c['v30'])}")
-    coda_states(tags, ADDED, flagged, "added tags")
+    print(f"  retained v30 range on these tags "
+          + (f"{min(c['v30'] for c in cases):+.2f} to {max(c['v30'] for c in cases):+.2f} m/s; "
+             f"states {dict(Counter(state(c['v30']) for c in cases))}" if cases else "(none)"))
+    coda_states(tags, added, flagged, "added tags")
     score(cases, label="Added tags alone (post hoc, no verdict)")
-    print("\nFrozen decision rule on all 16 tags (post hoc scope)")
-    return decide(cases13 + cases, {**tags13, **tags}, rotations,
-                  label="All 16 tags (post hoc)")
+    print(f"\nFrozen decision rule on all {total} tags (post hoc scope)")
+    prim, verdict = decide(cases13 + cases, {**tags13, **tags}, rotations,
+                           label=f"All {total} tags (post hoc)")
+    return cases13 + cases, {**tags13, **tags}, prim, verdict
 
 
 def coverage_sensitivity(root, tag_list, label):
@@ -593,8 +611,12 @@ def main(root, details=False, rotations=999):
             print(f"  {c['tag']} {c['t0']} {c['depth']:.3f} {c['v30']:+.4f} {c['v10']:+.4f} "
                   f"{c['own']} {c['cue']} {c['rise']}")
     coverage_sensitivity(root, TAGS, "frozen 13 tags")
-    extension(root, cases, tags, rotations)
+    c16, t16, _, _ = extension(root, cases, tags, rotations)
     coverage_sensitivity(root, TAGS + ADDED, "all 16 tags (post hoc)")
+    _, _, prim19, verdict19 = extension(root, c16, t16, rotations, added=ADDED2, total=19)
+    coverage_sensitivity(root, TAGS + ADDED + ADDED2, "all 19 tags (post hoc)")
+    print(f"\nSUMMARY: 13 tags (as first scored) {verdict}; 19 tags (every 10 Hz tag with a local "
+          f"file and S01 rows) {verdict19}")
     return prim, verdict
 
 

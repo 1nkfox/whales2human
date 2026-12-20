@@ -2181,9 +2181,10 @@ Set `D` as in [Start with one file](#start-with-one-file). Place the
 [S01](../SOURCES.md#s01-dominica-dialogues) dialogue and
 `DominicaCodas.csv` files in `$D/S01`, the
 [S19A](../SOURCES.md#s19a-retagged-deployment) table in `$D/S19A`
-and 13 [S06](../SOURCES.md#s06-depth-and-posture) v2 10 Hz files in
-`$D/S06`: 106a, 106b, 119a, 119b, 078a, 078b, 078c, 090a, 090b,
-091a, 091b, 100a and 100b. Both scripts check every input against
+and the [S06](../SOURCES.md#s06-depth-and-posture) v2 10 Hz files in
+`$D/S06`: the 13 frozen tags 106a, 106b, 119a, 119b, 078a, 078b, 078c,
+090a, 090b, 091a, 091b, 100a and 100b, plus the post hoc tags 061b,
+085a, 114b, 097a, 114a and 115b (19 in all). Both scripts check every input against
 [inputs.sha256](inputs.sha256). No manual decisions. Tested with
 Python 3.12.3, NumPy 2.2.2 and SciPy 1.15.2.
 
@@ -2225,6 +2226,19 @@ On 061b expect 229 retained, 145 cued, 40 level (all cued) and 12 rises
 cue, 12 rises, 1 scorable date (2015-03-02) and `VERDICT: evidence gap`.
 The checker prints the same counts and per-date gains for the added and
 16-tag sets.
+A second post hoc extension (added after the recount by @siriusfreak)
+adds 097a, 114a and 115b, which had no local S06 file at first scoring.
+Place `sw15_097aprh10.mat`, `sw14_114aprh10.mat` and `sw16_115bprh10.mat`
+in `$D/S06` as well; their hashes are in [inputs.sha256](inputs.sha256).
+Expect 7,696 = 7,634 excluded + 62 retained (097a 32, 114a 0, 115b 30),
+40 cue, 0 rises, coverage ends 25,164.8, 27,779.9 and 3,304.6 s, and 89
+deep codas at the last click (1 rising, 0 level, 88 descending). The
+frozen rule on all 19 tags gives 66,310 grid times, 755 retained on 10
+dates, 346 cue, 12/346 rises after a cue and 0/409 otherwise, 1 scorable
+date and `VERDICT: evidence gap`; the literal coverage reading gives 756
+retained and 0/410. The scorer ends with a `SUMMARY` line. The checker
+prints the same counts for the added, 19-tag and 19-tag literal sets.
+134a stays excluded: its only S06 file is 12.5 Hz.
 Both scripts also apply a post hoc direction check (added after review)
 before any support verdict: the equal-date mean of the rise rate after
 the cue minus without it must be > 0, else `refuted (opposite direction)`.

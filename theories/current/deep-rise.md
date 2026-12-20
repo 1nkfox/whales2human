@@ -53,7 +53,7 @@ The test could not run. It does not show that codas fail to prompt a climb. On t
 
 The post hoc 061b tag is a counterexample to the claim that annotated deep codas never fall in level time. At the codas' own last clicks, 113 of its deep annotated codas came while the wearer was level (110 from another voice), against 0 on the 13 frozen tags. On the grid it gives 40 such times, and 12 rises follow, but they come from three runs on one recording with no uncued level comparison. It is a lead for a new test with independent encounters. It is not support.
 
-**Strongest limitation.** Coverage. The S01 dialogue table marks codas selectively, and we have no continuous record of what was audible at depth. Three tags (061b, 085a, 114b) are in the manifest, but the archive refused the download for the first run. They are now reported separately as a post hoc extension. Tags 133a and 133b were excluded for the documented clock dispute.
+**Strongest limitation.** Coverage. The S01 dialogue table marks codas selectively, and we have no continuous record of what was audible at depth. Six 10 Hz tags had no local S06 file at the first run: 061b, 085a and 114b (the archive refused the download), and 097a, 114a and 115b. They are now reported as two post hoc extensions. Tags 133a and 133b were excluded for the documented clock dispute, and 133b and 134a because they are 12.5 Hz.
 
 ## Post hoc extension: three tags added after review
 
@@ -77,5 +77,28 @@ All 11,407 grid times are accounted for: 2,998 outside coverage, 2,882 shallower
 **Frozen rule on all 16 tags (post hoc scope).** 693 retained times on 8 dates, 306 with a cue and 12 rises (12/306 after a cue, 0/387 otherwise). Only 2015-03-02 is scorable. Its held-out gain is 0, because the training dates contain no rise. With 1 scorable date out of the 3 required, the verdict is **evidence gap**, the same as for the 13 tags. The rotation null was not run. The independent checker reproduces every count and every per-date gain to within 1e−6.
 
 **Next decisive test.** Run a coda detector over continuous tag audio from the bottom phase, for example the [S07](../../SOURCES.md#s07-wham-clips) clips or new tags. Find codas made by other whales while the wearer is level at depth. Then rerun this frozen scorer with those marks as the cue and the same leave-one-date-out comparison.
+
+## Second post hoc extension: 097a, 114a and 115b
+
+*Post hoc. Added after an independent recount by @siriusfreak on [#362](https://github.com/DenisSergeevitch/whales2human/pull/362). Recomputed here with both scripts, not copied.*
+
+The first scoring also left out 097a, 114a and 115b because no local S06 file existed then. The scorer printed them as "no local S06 10 Hz file". They are 10 Hz tags with S01 rows, so the plan's tag rule ("all S06 10 Hz tags that have local files and S01 rows") covers them once the files are present. The files are now local. `sw15_097aprh10.mat` and `sw16_115bprh10.mat` match the SHA-256 values already pinned in [`recipient-pace.sha256`](../../experiments/recipient-pace.sha256). `sw14_114aprh10.mat` has no earlier pin; its hash `f01720a1…6d51` was first recorded here. All three are now listed in [`inputs.sha256`](../../experiments/inputs.sha256), the manifest both scripts check. (The review said the hashes were already in `inputs.sha256`; they were in `recipient-pace.sha256` only.) W02 gives no release flag for these tags, so coverage ends only at the final stretch at ≤10 m, as for 078b, 078c, 090a, 091a, 091b, 100a and 100b. 134a stays excluded because its only S06 file is 12.5 Hz (`sw16_134aprh13.mat`), the same reason as for 133b (which also has the clock dispute). The plan covers 10 Hz tags only.
+
+| Tag | Date | Grid times | Coverage end | Retained | After another voice | Level | Rises |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 097a | 2015-04-07 | 2,658 | 25,164.8 s | 32 | 19 | 0 | 0 |
+| 114a | 2014-04-24 | 4,088 | 27,779.9 s | 0 | 0 | 0 | 0 |
+| 115b | 2016-04-24 | 950 | 3,304.6 s | 30 | 21 | 0 | 0 |
+| **All three** | 3 dates | **7,696** | | **62** | **40** | **0** | **0** |
+
+All 7,696 grid times are accounted for: 2,100 outside coverage, 1,598 shallower than 50 m, 1,950 already rising, 1,986 with no annotation in the previous 2 min, 0 duplicates and 62 retained. All 62 are descents (30 s speed +0.77 to +1.39 m/s). 114a has a single S01 row, one wearer coda, so it contributes nothing. 115b's file runs 9,494.8 s, but the wearer stays at ≤10 m from 3,304.6 s onward. At the codas' own last clicks, the three tags give 89 deep codas: 88 descending and 1 rising, none level.
+
+**Frozen rule on all 19 tags.** 66,310 grid times, 755 retained on 10 dates and 16 tags, 346 with a cue and 409 without. 12 rises, all after a cue (12/346 vs 0/409), all on 061b. Only 2015-03-02 is scorable, so the verdict is **evidence gap**. The new dates 2015-04-07 and 2016-04-24 have no rise. The literal coverage reading gives 756 retained, 12/346 vs 0/410 and the same verdict. The checker reproduces every count, and its per-date gains agree with the scorer's to within 1e−6. (The review's 19-tag total of 675 retained and 0/329 without a cue does not add up: 693 + 62 = 755, and 755 − 346 = 409.)
+
+| Tag set | Retained | With cue | Rises after cue | Rises otherwise | Scorable dates | Verdict |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 13 tags, as first scored | 384 | 148 | 0/148 | 0/236 | 0 | evidence gap |
+| 16 tags, first extension | 693 | 306 | 12/306 | 0/387 | 1 | evidence gap |
+| **19 tags, every 10 Hz tag with a local file** | **755** | **346** | **12/346** | **0/409** | **1** | **evidence gap** |
 
 Sources: [S01](../../SOURCES.md#s01-dominica-dialogues) roles, times and dates; [S06](../../SOURCES.md#s06-depth-and-posture) pressure; [S19A](../../SOURCES.md#s19a-retagged-deployment) tag-to-coda join for dates.
