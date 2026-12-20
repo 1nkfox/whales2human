@@ -90,3 +90,24 @@ from the same caller together. Native 0-based pixel rules follow.
   width below 1550 m). Report mean as well as median nearest
   error. Use mean to compare shifted clocks because many depths
   are close to zero. Stop for inspection on failure.
+
+## After the same-tag clock check, before cross-tag scores
+
+The medians were .883, .786 and .652 m, and both shifts lost by
+mean and median on all tags. The 36.337 m mean on 199b includes
+21 deep samples in the masked legend corner. A diagnostic including
+that corner removed the large discrepancies. Retain the masked
+clock check. The red groups occur in the top 400 m, outside that
+corner. S95T's clock differences match the local minute labels in
+Oliveira Table I to rounding. Use these differences throughout.
+
+Interpret a five-minute shift as delaying all triggers by 300 s.
+Show also every whole-symbol delay step from 0 to 7 px to avoid
+choosing a convenient alignment. For a strict comparison on both
+zero and seven-pixel cases show the common recipients. For B's
+training take windows entirely in baseline from t−5 through t+5.
+For A take the last minute at or before issue, including its
+five-minute history, and require the mark itself to fall inside
+its measured span. On already-rising exclusion also apply the
+condition to candidate controls. Use controls at other points on
+the trace to audit the fixed predictions, never to fit them.
