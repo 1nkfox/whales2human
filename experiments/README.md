@@ -408,6 +408,68 @@ Expect 72 pairs, four close forecasts at 26.455 ms MAE before and
 after shifting, 26/30 wider forecasts scored. Zero pairs on the other
 dates or with reversed channels.
 
+## Duration at onset
+
+[PR #151](https://github.com/DenisSergeevitch/whales2human/pull/151)
+· [Plan](duration-before-entry-plan.md) · [Results](../theories/failed/duration-before-entry.md).
+Set D to an external directory containing the 27 [May worksheets](#other-recordings)
+in S04. Fetch [S19A](../SOURCES.md#s19a-retagged-deployment) as below.
+The script checks [May](inputs.sha256) and [CSV](paired-opening.sha256)
+hashes. From the repository root with Python 3.14.8 run
+
+```sh
+f=dswp-2014-2016-retagged-maor-2025.csv
+curl -fLsS "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f" -o "$D/$f"
+python3 -m venv "$D/duration-env"
+P="$D/duration-env/bin/python"
+"$P" -m pip install numpy==2.5.5 xlrd==2.0.2
+"$P" -I experiments/duration_before_entry.py "$D" --details
+"$P" -I experiments/duration_before_entry.py "$D" --details --transfer
+```
+
+Expect 402 of 839 diagnostic pairs with A still ending or continuing
+at B's start. For the main forecast expect 554 and 164 starts,
+History → Update .05012739 → .04849269 and .04890792 → .04753146.
+Detail rows give day, file, P (0 in diagnostic), A, B, B role, B duration,
+train mean and full A prediction, then Last, History and Update for
+the main cases. Times in seconds, source rows count headers. No manual
+matching. A separate decimal-time enumeration with augmented least squares
+checked all 1,557 row selections and predictions including diagnostics.
+
+## Overlap without roles
+
+[T-129](../theories/current/role-free.md) · [Plan and checks](role-free-plan.md).
+In external D use the [S01](../SOURCES.md#s01-dominica-dialogues) dialogues
+and [S05](../SOURCES.md#s05-birth-encounter) Haifa CSV from
+[Other recordings](#other-recordings) following [inputs.sha256](inputs.sha256).
+Add only the 33 [S62R](../SOURCES.md#s62r-remote-codas) Remote XLS files
+from [paired-opening.sha256](paired-opening.sha256). Python 3.14.8.
+
+```sh
+python3 -m venv "$D/roles-env"
+P="$D/roles-env/bin/python"
+"$P" -m pip install numpy==2.5.5 xlrd==2.0.2
+"$P" -I experiments/role_free.py "$D" --details
+```
+
+Expect 663/374.72542 after the directional screen, 665/653.72198
+without labels or screening. The first free track crosses 1.77 in
+999/999 draws, keeping original roles where possible in 1/999.
+Each pair line gives file, earlier and later rows (including CSV
+headers, XLS without header), labels (zero for anonymous), elapsed
+seconds and whether retained for the directional comparison. File
+lines give group, day or name, file, mark count, span in seconds
+and counts of possible copies and close starts. For anonymous data
+the directional comparison is unused.
+
+A separate directed-pair enumeration using exact fractions for
+the expectations matched all 3,047 pairs across the tables. For a
+hand check, two equal one-second marks in a five-second segment have
+two chances of 1/5 each. A single observed overlap gives a ratio of
+2.5 if assigned different tracks. A separate simulation using sorted
+endpoints, occupied-track sets and the same random uniforms matched
+the four distributions and threshold counts.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).
@@ -450,6 +512,37 @@ shift follows the B reference tick and error is in ticks. Rejected
 peaks name the sensor, tick, RMS/background ratio and competing
 peak offset. Buoy lookup uses Tetra-A at 100 kHz on each recorder
 from 852 to 874 seconds, hashing little-endian float32 bytes.
+
+## Clip boundary check
+
+[T-133](../theories/failed/window-timing.md) asks whether an isolated excerpt's length can give away a marked ending. Use the [S01 file](#start-with-one-file) and [S07 audio](../SOURCES.md#s07-wham-clips). This is a historical archive test. [First plan](window-check-plan.md) · [Length-blind lookup](window-identity-plan.md) · [Later challenges](window-guard-plan.md).
+
+Use a fresh external directory `D` as at the top of this page. The following download gets the 1,501 original WAVs (585 MB) from the pinned public release. Skip the loop if you have those files already. Keep filenames and bytes unchanged.
+
+```sh
+mkdir -p "$D/S07"
+(
+  set -e
+  u=https://huggingface.co/datasets/orrp/DSWP/resolve/a2e5d6dd02fc60343e1288c33314e14e8b7aa5be
+  i=1
+  while [ "$i" -le 1501 ]; do
+    curl -fLsS --retry 3 "$u/$i.wav" -o "$D/S07/$i.wav"
+    i=$((i+1))
+  done
+)
+uv venv --no-project --python 3.12 "$D/window-env"
+P="$D/window-env/bin/python"
+uv pip install --python "$P" numpy==2.4.6 scipy==1.15.3
+"$P" -I experiments/window_check.py "$D" --cases > "$D/window.txt"
+"$P" -I experiments/window_identity.py "$D"
+```
+
+Tested with Python 3.12.3 and uv 0.13.9. A Python environment with the same NumPy and SciPy versions also works. Each script verifies S01 and the combined WAV checksum. No network calls or manual labels in the scoring code.
+
+1. In `window.txt`, expect 599 shared pairs and 118/880 primary end hits against 363/31,680 displaced positions. The score is the difference in percentage points. Each shifted position competes against all 36 others, including the original prediction. The W03 search gives 12 decoy matches across three overlap groups and no true pattern. `--cases` adds two CSV sections. The first gives identical runs in zero-based PCM frames. The second gives every channel's component and winning offset in milliseconds, 0 for a central hit, `none` for no qualifying peak and `abstain` for incomplete coverage.
+2. The second command rebuilds the 120 kHz components and matches one-second excerpts. It prints both channel counts, links missing exactly one mark, and every concordant row including misses. Expect 398 reference patterns, 13 links and **10/12** duration hits vs **0/132** displaced. The alternative gap reading gives 9/10. The sensitivity table gives signed error in samples, competing headers and flags for unseen endpoints and reverse matches.
+
+The first run stopped at CSV export because of a missing import. Fixing the import left all scores and 599 overlap rows unchanged. Separate implementations checked all 2,634 channel rows, the duplicate grouping and the timing links. The independent grid check initially verified only three pairs because of an implementation error. After correction, it agreed with the peak search on all 599. A separate search using direct window sums and offset intersections reproduced all W03 detections.
 
 ## Missing coda
 
@@ -690,6 +783,12 @@ files for 14_114b, 14_119b, 15_061b, 15_078a, 15_085a, 15_090a and
 and [S58B](../SOURCES.md#s58b-spectral-labels) tables as follows.
 All inputs are SHA-256 checked. Tested on Python 3.14.8.
 
+## Sustained order
+
+[T02 · lead runs](lead-runs/README.md) tests the next two pairs after
+a switch, revisits the earlier entry forecast and audits source assignments
+on two receivers and in audio. [Verdict and limitations](../theories/failed/sustained-lead.md).
+
 ## Paired opening test
 
 [Plan](paired-opening-plan.md) · [analysis](paired_opening.py) · [results](../theories/current/paired-opening.md).
@@ -735,6 +834,66 @@ roles (1 wearer, 0 pooled others, −1 unknown), lag, A and B gaps
 in seconds, baseline and updated quick probabilities, and Brier
 saving. Audio rows give recording, row pair, minimum within-series
 and maximum between-series correlations. Remote sheets have no header.
+
+## Buzz peaks and pitch
+
+[T-119](../theories/failed/buzz-peaks.md) · [Plan and correction](buzz-peaks-plan.md)
+· [Clock check](buzz_clock_check.py) · [Forecast](buzz_peaks.py).
+Use [S101B](../SOURCES.md#s101b-buzz-tables) Data Sheet 1 for the model.
+Only the clock check needs [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+and the packages beyond NumPy. Both scripts check input hashes.
+Tested on macOS with Python 3.14.7. Run from the repository root.
+
+```sh
+D="$(mktemp -d)"
+curl -fsSL --retry 2 'https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1' -o "$D/buzz.zip"
+curl -fsSL --retry 2 'https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd' -o "$D/Manuscript_mtab_etab.Rd"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 rdata==1.1.0 pandas==3.1.2 xarray==2026.12.0
+"$P" -I experiments/buzz_clock_check.py "$D/buzz.zip" "$D/Manuscript_mtab_etab.Rd"
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --details
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --test --details
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --compare-clocks --details
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --test --details --attachment
+```
+
+The clock check recovers one origin per tag by subtracting elapsed
+seconds from UTC in every minute row. Compare its `offset_s` with
+`CORRECTION` in the scorer. Expect −7200, −7200, −7200, −282, 0, 0, +5
+in printed tag order. Each of the last two columns sums the smaller
+of the two counts of starts per minute, divided by the number of
+covered buzz starts for that clock. Count only bins with known
+`nBUZZ`, including their left edge and excluding their right edge.
+For 186b expect 278/278 with the correction and 264/278 without it.
+
+The first forecast command uses only 2005 (294 cases, peak slope
+−.00179401). The second includes the two previously scored 2017
+dates. Expect 202 test cases, context .01638285, peaks .01635811,
+101 closer and 101 worse, rotation tail .316. The hindsight bounds
+are 2.273664% and 0.000469%. The post hoc adjacency check has
+37 cases, 23 closer and rotation tail .400.
+
+Each `case` line gives clock shift in seconds (0 for primary), table
+IDs for B, previous B and A, seconds since A ended, observed square
+root of pitch variance, four forecasts and the last two squared errors.
+`skip` gives the first failed check for a B row. Hours past 23 continue
+from deployment midnight. For `case 0 sw17_182b_84` expect previous B
+`sw17_182b_83`, A `sw17_182a_78`, 89.5 s and .07189672 vs .07190250.
+
+`--compare-clocks` runs both selections. Each `donor` row gives the
+shift, B, status, old and new A, and both ages on corrected clocks.
+At shift zero expect 150 unchanged, 39 changed, 20 lost and 13 added
+on test dates. The last command reproduces the [superseded run](https://github.com/ildarshidullin-png/whales2human/blob/8887e3012578096a57d7defc939191bed4618267/theories/failed/buzz-peaks.md)
+(209 test cases, .01693465 vs .01694876, rotation tail .954).
+Omit `--details` for summaries.
+
+A separate Codex reconstruction used integer microseconds, SQL joins
+and augmented least squares. All 496 corrected primary triples matched.
+Outcomes and four forecasts agreed within 10⁻¹² at printed precision.
+The attachment replay matched the original detailed output byte for
+byte. These checks use the same recordings. The commands above run
+the published analysis.
 
 ## Contributions
 
