@@ -298,6 +298,37 @@ other CSV rows (one-based with header), seconds since other start,
 observed log movement, baseline, update and squared-error saving.
 Offsets in samples label the earlier-motion and clock controls.
 
+## Matching and turning
+
+[T-232](../theories/failed/matched-turn.md) · [plan and decisions](matched-turn-plan.md) ·
+[analysis](matched_turn.py). Use exactly the external files in
+[Entry and movement](#entry-and-movement) above. Put the eight original
+S06 v2 MAT files in `$D/S06`, the [S01 CSV](#start-with-one-file) in
+`$D/S01` and the S19A CSV directly in `$D`. The script checks SHA-256
+against [the manifest](inputs.sha256) and the two additional hashes in
+`verified`. No manual event selection. Tested on Python 3.14.6.
+
+```sh
+python3 -m venv "$D/turn-env"
+P="$D/turn-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+"$P" -I experiments/matched_turn.py "$D" --development
+"$P" -I experiments/matched_turn.py "$D" --details
+```
+
+Expect **245** development cases and **16** transfer cases. Separate
+openings → match gives .43086919 → .39816914 and .74266787 → .76522678
+mean squared log error. Each detail line gives tag, S19A lines (header
+1) for incoming A, previous wearer B and older B if any, zero-based
+decision index, prior-turn and pulse checks, similarity, observed
+degrees and four forecasts in degrees. Negative final gains are misses.
+
+To check row 3143, add its first three intervals to `TsTo`, multiply
+by ten and round down to 44287. In `sw16_103aprh10.mat`, sum the ten
+vectors `(cos(p) cos(h), cos(p) sin(h), sin(p))` ending at that sample
+and again at 44337, with `p` = pitch and `h` = heading in radians
+(`pitch` and `head` fields). The angle between sums is 9.7751°.
+
 ## Vertical array
 
 [Plan](vertical-plan.md) · [detector](vertical.py) · [independent check](vertical_check.py) · [result](../theories/failed/vertical-order.md).
