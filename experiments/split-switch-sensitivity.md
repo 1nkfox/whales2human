@@ -55,3 +55,22 @@ If ordinary shifts match the alignment, the raw count gives little reason
 to single out the immediately preceding cue. This uses no fitted model,
 changes no eligibility rules and cannot alter the original verdict. One
 date cannot establish cross-encounter forecasting or causal direction.
+
+## Timing audit of excluded starts
+
+At [1a9ef3c](https://github.com/storozhukkk/whales2human/commit/1a9ef3c)
+we already know the scores, [W03](../discoveries/paired-starts.md) examples
+and exclusion counts. Could the apparent switches be concentrated among
+returns that had started before the cue was even complete? Audit the existing
+exclusions retrospectively. This is a check on interpretation, with no new
+forecast, fit, cutoff or change to the results above.
+
+Keep both selections up to the timing check. For each, tabulate valid split
+returns over valid returns by incoming form in three groups. Use those
+starting at or before the fifth arrival, those in the next 250 ms, and the
+original scored returns. List any invalid targets separately. Show the source
+rows and signed margins for excluded split matches after regular openings.
+Recount using decimal arrival times. Do not treat the groups as exchangeable
+or pool them for inference. A negative margin contradicts waiting for click
+five to **start** the return on correctly attributed direct paths. It cannot
+rule out a response to earlier clicks or changes during the return itself.
