@@ -23,6 +23,7 @@ LATE = ("091ab", "097a", "100ab", "115b", "133ab", "134a")
 RELEASE = {"061b": 26830, "078a": 35600, "085a": 34260, "090b": 32485,
            "106a": 30655, "106b": 32175, "114b": 23390,
            "119a": 33470, "119b": 31620}
+EXTRA = "S14/dswp-2014-2016-retagged-maor-2025.csv"
 SEC = 10_000_000  # S01 records up to seven decimal places
 TOL = SEC // 500
 
@@ -75,17 +76,41 @@ def label_audit(root, early_only):
         print(phase[0], "onwards, unique exact matches by role:", dict(roles), "of", len(calls))
 
 
-def dialogues(root, days):
+def dialogues(root, days, name="S01/sperm-whale-dialogues.csv"):
     groups = defaultdict(list)
-    with checked(root, "S01/sperm-whale-dialogues.csv").open(newline="") as stream:
+    with checked(root, name).open(newline="") as stream:
         for row, r in enumerate(csv.DictReader(stream), 2):
             tag = r["REC"][2:6]
             if tag[:3] not in days:
                 continue
+            if name == EXTRA:
+                focal = float(r["Focal"])
+                if r["Tag"] != "sw" + tag or focal != (r["Whale"] == "1"):
+                    raise ValueError(f"Conflicting S14 tag or role at row {row}")
             fields = ["TsTo"] + [f"ICI{i}" for i in range(1, int(r["nClicks"]))]
             times = tuple(accumulate(int(Decimal(r[k]) * SEC) for k in fields))
             groups[tag].append(Call(row, tag, int(r["Whale"]), times))
     return groups
+
+
+def shared_onsets(root, groups):
+    """Use only mutually unique tag/onset keys to check overlapping S14 labels."""
+    with checked(root, EXTRA).open(newline="") as stream:
+        records = list(csv.DictReader(stream))
+    by_key = defaultdict(list)
+    for r in records:
+        by_key[r["Tag"][2:], int(Decimal(r["TsTo"]) * SEC)].append(r)
+    counts = Counter()
+    for tag, calls in groups.items():
+        onsets = Counter(c.times[0] for c in calls)
+        for c in calls:
+            matches = by_key[tag, c.times[0]]
+            if onsets[c.times[0]] == len(matches) == 1:
+                other = matches[0]
+                counts[other["Focal"]] += 1
+                if int(other["Whale"]) != c.role:
+                    raise ValueError(f"Different role on S01 row {c.row}")
+    print("S01/S14 same tag, onset and role, by focal field:", dict(counts))
 
 
 def similar(a, b):
@@ -125,7 +150,7 @@ def conflict(call, marks, prefixes):
 def sensor(root, tag):
     day = int(tag[:3])
     year = 14 if day in (106, 114, 119) else 15
-    if day in (115, 133, 134):
+    if day in (103, 115, 133, 134):
         year = 16
     suffix = "13" if tag in ("133b", "134a") else "10"
     path = checked(root, f"S06/sw{year}_{tag}prh{suffix}.mat")
@@ -325,18 +350,29 @@ if __name__ == "__main__":
     parser.add_argument("--details", action="store_true")
     parser.add_argument("--early-only", action="store_true")
     parser.add_argument("--labels", action="store_true", help="only check role coding against S13")
+    parser.add_argument("--extra", action="store_true", help="test S14 sw103a separately")
     args = parser.parse_args()
+    if args.extra and (args.early_only or args.labels):
+        parser.error("Run --extra separately from --early-only and --labels")
     if args.labels:
         label_audit(args.root, args.early_only)
         raise SystemExit
     dates = EARLY if args.early_only else EARLY + LATE
     groups = dialogues(args.root, {day[:3] for day in dates})
-    for title, first, turns in (("Primary", False, False), ("Allow turns", False, True),
-                                ("First tag", True, False)):
+    evaluation, target = LATE, groups
+    variants = [("Primary", False, False), ("Allow turns", False, True)]
+    if args.extra:
+        shared_onsets(args.root, groups)
+        evaluation = ("103a",)
+        target = dialogues(args.root, {"103"}, EXTRA)
+        print("Separate date: evaluation rows refer to S14, training rows to S01.")
+    else:
+        variants.append(("First tag", True, False))
+    for title, first, turns in variants:
         print("\n" + title)
         train = collect(args.root, groups, EARLY, first, turns, args.details)
         if not args.early_only:
-            test = collect(args.root, groups, LATE, first, turns, args.details)
+            test = collect(args.root, target, evaluation, first, turns, args.details)
             compare(train, test, args.details)
         if not first and not turns:
             print("\nTime-grid training control")
