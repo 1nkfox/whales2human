@@ -12,6 +12,12 @@ respectively to the starts from the 182a, 182b, 186a and 186b attachment
 calculation. Keep coverage bounds fixed. Minute agreement cannot resolve
 subsecond order, travel time or identity. No independent encounters added.
 
+The [#101 effort analysis](../failed/pursuit-rate.md) uses these
+recording clocks to predict log movement activity. This analysis
+scores vertical velocity in m/s and compares gains across two
+lengths of the recipient's preceding gap. Its 53 and 135 targets
+come from the gap and history rules below. The two uses of S101B
+share observations and have separate denominators.
 
 On July 1, 19 of 63 old cues ended after the target began. For example,
 sw17_182b_35 ended 247.8 s after sw17_182a_44 began. On July 5 another
