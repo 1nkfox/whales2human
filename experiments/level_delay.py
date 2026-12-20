@@ -4,7 +4,8 @@ import argparse
 import sys
 from collections import Counter
 from dataclasses import dataclass
-from itertools import product
+from functools import cache
+from itertools import combinations, product
 from math import log10
 from pathlib import Path
 from statistics import median
@@ -88,6 +89,8 @@ def gap_contrast(x, y, levels, mode, rotated):
         supported=1,
         same=int(agree),
         zero=int(level * delay == 0),
+        level_ok=int(abs(level) > 3),
+        time_ok=int(abs(delay) > bound),
         votes=int(clear),
         right=int(clear and agree),
         wrong=int(clear and not agree),
@@ -131,6 +134,48 @@ def score(group, readings, mode, blind, rotation=0, details=False):
     return total
 
 
+def coverage(group, readings, mode, blind, details):
+    """Upper bound with no reuse, deliberately allowing hindsight about which pairs pass."""
+    identity = {c.key: c.key for z in group for c in z[:2]}
+    edges = {}
+    totals = Counter()
+    for i, j in combinations(range(len(group)), 2):
+        x, y = group[i], group[j]
+        if not blind and {tuple(c.role for c in z[:2]) for z in (x, y)} != {(0, 1), (1, 0)}:
+            continue
+        result, detail = gap_contrast(x, y, readings, mode, identity)
+        totals.update(result)
+        if result["votes"]:
+            edges[i, j] = result["right"]
+            if details:
+                print(
+                    "edge",
+                    mode,
+                    "blind" if blind else "credit",
+                    x[0].file,
+                    x[1].file,
+                    *(c.row for c in (x[0], x[1], y[0], y[1])),
+                    detail,
+                )
+
+    @cache
+    def best(vertices):
+        # Leave the first link unused, or use exactly one of its eligible edges.
+        if not vertices:
+            return 0, 0, 0
+        i, rest = vertices[0], vertices[1:]
+        sizes = [best(rest)]
+        for j in rest:
+            if (i, j) in edges:
+                n, low, high = best(tuple(k for k in rest if k != j))
+                hit = edges[i, j]
+                sizes.append((n + 1, low + hit, high + hit))
+        n = max(a for a, b, c in sizes)
+        return n, min(b for a, b, c in sizes if a == n), max(c for a, b, c in sizes if a == n)
+
+    return (totals["pairs"], totals["supported"], len(edges), *best(tuple(range(len(group)))))
+
+
 def run(root, details):
     calls, audio = prior.may_inputs(root)
     totals = {}
@@ -139,6 +184,10 @@ def run(root, details):
         readings = measure(group, calls, audio)
         for blind in (True, False):
             panel = "blind" if blind else "credit"
+            for variant in ("primary", "strict"):
+                print(
+                    "bound", *files, panel, variant, *coverage(group, readings, variant, blind, details)
+                )
             for mode in MODES:
                 counts = score(group, readings, mode, blind, details=details)
                 totals.setdefault((panel, mode), Counter()).update(counts)
