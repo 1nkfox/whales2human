@@ -89,3 +89,11 @@ broadband waveforms (seed 188), scaled to 20 times first-second
 bandpassed RMS before filtering the mixture. Count recovered starts
 within .5 ms and delays within .05 ms. This checks sensitivity to
 exact copies. It cannot validate real reflections or identity.
+
+Count a second B candidate within 60 ms of the first as ambiguous.
+Require both this check and reflection processing inside the clip.
+Use the nearer half-cycle projection for the decoy. For .35–1.5 s
+periods this always agrees with moving toward A on selected cases.
+Count these as one contrast. When no pair is eligible, locate the
+longest regular single train (up to four) and audit the strongest
+unique match. These diagnostics cannot qualify a shorter history.
