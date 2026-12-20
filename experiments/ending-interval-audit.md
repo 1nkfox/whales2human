@@ -16,11 +16,22 @@ The estimated size depends on how we weight calls, groups and dates.
 The birth encounter gives a ratio close to one. Neither result can
 establish acoustic silence or identify a listener.
 
-@aumkara · 2026-12-20 · exploratory · [plan and amendments](ending-interval-audit-plan.md)
-· [replay](ending_interval_audit.py) · [open question](../theories/current/endings.md).
-The issue by @RenatBogdanov describes a package without a source link.
-This is a fresh calculation from the two CSVs. Matching the printed
-numbers cannot establish which code produced them.
+**In the birth encounter, three changed links move the matched score
+across the 80% threshold in [#107](https://github.com/DenisSergeevitch/whales2human/pull/107).**
+The same clicks and the same number of short gaps in every segment
+give either 80.45% or 77.09% of the original advantage. Keeping the
+gap category at each particular start fixes it at 80.45%. The [worked
+example](#three-links-change-the-score) identifies the extra assumption.
+
+@aumkara · 2026-12-20, extended 2026-12-21 · exploratory
+· [plan and amendments](ending-interval-audit-plan.md)
+· [intervals](ending_interval_audit.py) · [track assignments](ending_layers.py)
+· [open question](../theories/current/endings.md).
+The initial calculation (`de39d85`) used the two CSVs and issue totals.
+We located the package through @RenatBogdanov's
+[#222](https://github.com/DenisSergeevitch/whales2human/pull/222)
+after that reconstruction. We read the source and recomputed the
+quantities independently. No code from a contributor fork was run.
 
 ## What goes into a ratio
 
@@ -102,10 +113,32 @@ the artificially long interval and reduces the number of ratios by one.
 count from keeping any one whole tag per development date: to get there
 from the largest tags requires a reduction of 110. Switching 078a alone
 costs at least 126. The other possible reductions are 39, 49, 1 and 37;
-they sum to 126, and no subset can remove the excess 16. The original
-selection log is needed. The issue's “18 checks” versus 16 fields also
-requires the original verifier. Neither discrepancy is resolved by a
-match to the medians.
+they sum to 126, and no subset can remove the excess 16. The
+[package plan](https://github.com/RenatBogdanov/whales2human/blob/efa3555591b0c16990b5350df32baf97b69776f7/experiments/ending_silence-plan.md)
+lists 2,381. Its derivation is missing. The replay checks all three
+observed selection counts.
+
+### What the original checks cover
+
+The [source](https://github.com/RenatBogdanov/whales2human/blob/efa3555591b0c16990b5350df32baf97b69776f7/experiments/ending_silence.py)
+uses both shape filters and lets empty vectors match. The
+[verifier](https://github.com/RenatBogdanov/whales2human/blob/efa3555591b0c16990b5350df32baf97b69776f7/experiments/verify_t03.py)
+has **eight expected fields per source, 16 in total**. The two
+additional distributions it prints per source have no expected values.
+For this check alone, use the package's positive intervals following
+nontrigger rows with at least three clicks as controls. We recover
+all 16 fields within its tolerances:
+
+| Rows | Scored hits | Above baseline | Median ratio | Median lag (s) | <300 ms | <600 ms | Next hit | Hit transitions |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| S01 2,748 | 62 | 19 | 0.862314 | 2.7759176 | 0 | 3 | 40 | 65 |
+| S01 restore 11 | 62 | 19 | 0.862314 | 2.7759176 | 0 | 3 | 40 | 65 |
+| S05 | 77 | 40 | 1.018863 | 1.5587400 | 8 | 15 | 11 | 77 |
+
+**Every checked S01 value also passes with the disputed filter
+removed.** These checks cannot validate that deletion. The package
+verifier also admits nonpositive control intervals. The single negative
+case here belongs to a group with no hit to score.
 
 ## Disjoint transitions and short intervals
 
@@ -131,8 +164,11 @@ the 62 with a baseline gives 0/62 and 3/62, as in #173. A **post hoc**
 accounting check excludes W01 misses and calls with fewer than three
 clicks from the controls. This gives exactly the other printed short
 counts: S01 2,407 − 2 − 8 = 2,397, with 0 and 8 short intervals;
-S05 5,551 − 5 − 0 = 5,546, with 516 and 939. Other filters might
-give the same totals. We did not adopt this filter for the analysis.
+S05 5,551 − 5 − 0 = 5,546, with 516 and 939. The source inspection
+above confirms the filter. With the 11 restored we get **26/2,419**
+transitions to hits after other calls and 2,406 eligible control lags,
+matching [#222's S01 report](https://github.com/RenatBogdanov/whales2human/blob/10bf6decbcfea59512b2e5dd7598a1276c8be5af/experiments/ending_silence_audit_s01.md).
+Nineteen links still skip a successor after the first filter alone.
 
 **Audio-review candidates, S01 CSV lines counting the header as 1:**
 400→401 (325.6 ms) and 401→402 (392.5 ms) share a middle call on
@@ -141,19 +177,137 @@ give the same totals. We did not adopt this filter for the analysis.
 Blindly recounting the audio around these boundaries could test whether
 the next clicks continue the previous train. The table alone cannot.
 
-[#149](https://github.com/DenisSergeevitch/whales2human/pull/149)
-reports 0/3,429 and 524/5,628 under 300 ms on its broader samples.
-We also get 524/5,628 on S05. In #149's merged reading the S05
-W01 score falls from 79/84 to 71/84. That sensitivity concerns the
-declared ending itself. Here we retain the marked boundaries and compare
-the subsequent intervals with a local median. We restrict S01 to the
-development dates. See also the moved-boundary plans in
-[#107](https://github.com/DenisSergeevitch/whales2human/pull/107)
-and [#167](https://github.com/DenisSergeevitch/whales2human/pull/167).
-[#159](https://github.com/DenisSergeevitch/whales2human/pull/159)
-reconstructs the S05 labels from timing and row order. Labels here are
-local annotation tracks. No independent caller, echo, arrival or
-continuity test was possible. Keep T03 open.
+## What survives a change of tracks?
+
+[#149's correction](https://github.com/pafs/whales2human/blob/311d4d018e8d37ad8c5cc460fd328d80f63e5959/theories/current/endings.md)
+withdraws the caller interpretation of 0/3,429 versus 524/5,628 under
+300 ms. Its S05 sensitivity at the annotated end still gives 79/84
+versus 71/84 after joining. Following
+[#159](https://github.com/DenisSergeevitch/whales2human/pull/159),
+we reproduce all 5,731 S05 labels. Visit rows in start then file
+order. Use one more than the highest layer still active, or 1 if
+none. Touching endpoints count as active; round each gap to 1 ns.
+This yields 103 segment-layer groups with 5,628 links. A layer can
+be reconstructed without knowing which whale made a sound.
+
+[#226's plan](https://github.com/vezmenov/whales2human/blob/a53b16ad2555fd3b80fc5a23e932804137d0909c/experiments/birth-layer-plan.md)
+compares specific rules for assigning layers. Here we find the full
+range over **all** assignments satisfying stated constraints. Within
+each of the 17 segments, hold the sets of initial and final rows
+fixed. Each other start gets one predecessor and each nonfinal row
+one successor. Require a strictly positive gap. Paths cannot cycle.
+No call, click, opening decision or opportunity for follow-up moves.
+Lengths of tracks and the pairing of first with last can change.
+
+1. **Segment totals.** Keep exactly the supplied number of intervals
+   below each cutoff, one cutoff at a time. We minimize and maximize
+   the number following the 77 hits with a successor. Another 5,551
+   non-hit rows have successors; the two groups are disjoint.
+2. **Per start.** Also keep the incoming interval of each particular
+   start in its supplied category: under 300 ms, 300 to under 600 ms,
+   or 600 ms and up. This fixes both totals simultaneously.
+
+| Cutoff | Short links | After hits as supplied | Possible with segment totals | Hit rate minus other rate, percentage points | Possible with category per start |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 300 ms | 524 | 8 | 1–14 | −8.12 to +8.99 | 8–9 |
+| 600 ms | 955 | 15 | 1–22 | −15.89 to +11.76 | 15–15 |
+
+The sign can reverse at either cutoff with fixed totals, even after
+omitting any one segment. With categories fixed per start the full
+sample stays positive. The supplied differences are +1.09 and +2.55
+points. Across segment omissions these span −0.20 to +3.66 and +0.28
+to +6.66 points. Only omitting `CETI23-287` changes the first sign.
+
+There is exactly one swap of a hit's and a non-hit's successors that
+changes the short count while preserving each start's category.
+In `CETI23-279`, 1242 and 1243 end together. The former links to
+1244 (90.6 ms), the latter to 1245 (574.6 ms). Swap their successors:
+the gaps before 1244 and 1245 stay identical, but the hit on 1243
+now gets the shorter one. [#183](https://github.com/DenisSergeevitch/whales2human/pull/183)
+also flags shared marks involving 1243. This example does not require
+two distinct whales.
+
+## Three links change the score
+
+[#167's replay](https://github.com/zom-2018/whales2human/blob/64c6a04c0dcd1dda92169b8740ede5759dd11f24/experiments/moved-boundary-results.md)
+joins calls recursively when the gap is under 600 ms. We reproduce
+the S05 calculation. Of 96 eligible rows, 12 have no trigger. Keep
+the 84 forecasts and the original comparisons for the 76 with peers.
+The score is matched hits minus the sum of each forecast's fraction
+of successful peers. Divide by the unjoined score, 179/6. The 211
+peer uses involve only 39 distinct rows.
+
+| Reading | Hits / 84 | Matched hits / 76 | Expected | Excess in sixths | Retained |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Unjoined W01 | 79 | 72 | 42.1667 | 179 | 100% |
+| Supplied links | 64 | 57 | 33 | 144 | 80.45% |
+| Three links below | 63 | 56 | 33 | 138 | 77.09% |
+| Segment totals, minimum | 59 | 52 | 39.8333 | 73 | 40.78% |
+| Segment totals, maximum | 76 | 69 | 34 | 210 | 117.32% |
+| Per start, either extreme | 64 | 57 | 33 | 144 | 80.45% |
+
+No exchange of two successors preserving the segment's 600 ms count
+lowers the result below 80%. Three changed links suffice. This example
+in `CETI23-292` was found after the two-link search. It preserves the
+number of links in **each** category, while moving the short one to
+a different start.
+
+| Start line | Supplied predecessor | Gap (ms) | Alternative predecessor | Gap (ms) |
+| ---: | ---: | ---: | ---: | ---: |
+| 4232 | 4230 | 1,250.7 | 4231 | 346.9 |
+| 4234 | 4233 | 578.8 | 4230 | 4,380.9 |
+| 4236 | 4231 | 6,064.4 | 4233 | 3,166.1 |
+
+Line 4231 has one click left at the forecast. Adding the five on
+4232 turns it into a miss. Its peers (2284, 4793 and 1507) stay
+unchanged. This crosses the 80% criterion and stays above half.
+The full range with fixed 600 ms totals crosses both thresholds.
+Only the S05 score component was tested here. **Keep #167's no
+verdict:** its planted cuts caused abstentions. Alternative links
+give sensitivity bounds, with no probabilities or new validation.
+
+### A short stretch to check first
+
+**CETI23-287, lines 2742 → 2743, 13.42173 to 13.52831 s.** This is
+the only eligible next start within 600 ms of 2742. Line 2742 is
+itself a matched hit. It also succeeds as a peer 20 times: 17 times
+in a set of three, three times in a set of two. Joining those five
+additional clicks costs one observed hit and 43/6 expected hits.
+The net gain is **37/6**, all from one decision.
+
+Only segments 287, 292 and 294 can lower the supplied score, by at
+most 37, 28 and 6 sixths respectively. In a post hoc check (`f44c4fa`),
+we fixed one predecessor's short/long status at a time, keeping segment
+totals. Of 31 nonfinal rows with nonzero weight in those segments,
+**2742 alone** prevents a drop to half: keeping its link short raises
+the minimum from 73/179 to **110/179 (61.45%)**. No single one of
+these restrictions protects 80%. This identifies a priority for blind
+review if continuous audio becomes available. The next step is to
+check the assignment and possible echoes across that gap without
+showing the reviewer these scores. One encounter cannot establish
+reception, individual identity or a biological pause. Keep T03 open.
+
+### How the bounds are checked
+
+Visit noninitial starts in time order. Track the unused ends close
+enough to make a short link, and the number of short links used so
+far. For the per-start control use a 600 ms horizon throughout.
+Older available ends can never become short again. Their identities
+no longer affect the score, and their count follows from how many
+ends have passed and how many links have been used. For each state
+keep the lowest and highest accumulated weight and a path to each.
+Every assignment has a path in this calculation. Fill older slots
+with the earliest unused ends and check every resulting assignment.
+
+For return counts the weight is one for a hit and zero otherwise.
+For the matched score each permissible short successor of an eligible
+row adds at least three clicks, so every success there becomes a miss.
+Weight each row by its successful matched forecast minus all successful
+peer uses at their respective click numbers, in sixths. Subtract the
+sum over short links from 179. Check the extremes by joining entire
+chains. A separate reverse-time implementation matched all 211 peer
+uses, 67,536 links across 12 assignments, both sets of bounds in all
+17 segments, the three-link example and all 31 one-row minima.
 
 ## Replay
 
@@ -167,7 +321,8 @@ redistributed. Keep the optional `--details` output local.
 
 ```sh
 python3 -I experiments/ending_interval_audit.py \
-  "$D/S01/sperm-whale-dialogues.csv" "$D/S05/Haifa_annotations.csv"
+  "$D/S01/sperm-whale-dialogues.csv" "$D/S05/Haifa_annotations.csv" --package
+python3 -I experiments/ending_layers.py "$D/S05/Haifa_annotations.csv"
 ```
 
 `primary` is the largest tag per day. `empty-both` is the reconstruction;
@@ -179,3 +334,12 @@ The agent checked the replay separately using fixed-point decisions,
 SQL window functions and rational medians. Across ten overlapping
 selections it matched all 27,704 transitions, 561 filter removals and
 49 skipped-successor flags. These are counts of computational checks.
+
+The second command prints segment counts and omissions, then changes
+in sixths by segment (zero for per-start constraints). `keep` gives
+segment, predecessor, supplied successor, short flag, weight and
+lowest possible excess in sixths. Add `--details` to obtain the
+assignments. `link` lists segment, cutoff, per-start flag, side
+(0 minimum, 1 maximum), predecessor and successor. For `scorelink`
+the cutoff is 600 ms and the side refers to the **loss** of excess.
+`peers` gives the forecast line, number of gaps observed and peer lines.

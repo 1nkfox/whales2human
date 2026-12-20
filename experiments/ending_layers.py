@@ -171,6 +171,31 @@ def three_links(rows, cases, edges):
     print("three-link score", *result)
 
 
+def one_row(rows, cases, supplied, weights, worst, launch, lower):
+    """Keep one original short/long decision at a time in each segment able to lower the score."""
+    for name in lower:
+        edges = supplied[name]
+        # A bonus larger than any difference in total weight enforces the decision
+        # when maximizing lost weight. The supplied assignment is feasible.
+        bonus = 1+sum(abs(weights[a]) for a in edges.values())
+        for b, a in sorted(edges.items()):
+            if not weights[a]:
+                continue
+            short = rows[b].start-rows[a].end < 600*MS
+            if (rows[worst[a]].start-rows[a].end < 600*MS) == short:
+                links = worst
+            else:
+                cost = weights.copy()
+                cost[a] += bonus if short else -bonus
+                _, (_, local) = bounds(rows, edges, 600*MS, False, cost)
+                links = worst | {p: q for q, p in local.items()}
+            lost = sum(weights[p] for p, q in links.items() if rows[q].start-rows[p].end < 600*MS)
+            score = rescore(rows, cases, {q: p for p, q in links.items()})[-1]
+            if ((rows[links[a]].start-rows[a].end < 600*MS) != short or score != launch-lost):
+                raise ValueError("Check constrained score")
+            print("keep", name, a, b, int(short), weights[a], score)
+
+
 def moved(segments, supplied, details):
     rows = {i: v for group in segments.values() for i, v in group.items()}
     edges = {b: a for group in supplied.values() for b, a in group.items()}
@@ -200,6 +225,7 @@ def moved(segments, supplied, details):
                 raise ValueError("A short successor may leave a success intact")
     if sum(weights.values()) != launch[-1]:
         raise ValueError("Check peer reuse")
+    lower = []
     for fixed in (False, True):
         pairs = [{}, {}]
         for name, group in sorted(segments.items()):
@@ -213,6 +239,8 @@ def moved(segments, supplied, details):
                     for b in sorted(assignment):
                         print("scorelink", name, int(fixed), side, assignment[b], b)
             print("change_sixths", name, int(fixed), *reversed(changes))
+            if not fixed and changes[1] < 0:
+                lower.append(name)
         for side, links in enumerate(pairs):
             result = rescore(rows, cases, links)
             delta = sum(weights[a] for b, a in links.items() if rows[b].start-rows[a].end < 600*MS)
@@ -220,6 +248,8 @@ def moved(segments, supplied, details):
                 raise ValueError("Mismatch with recursive joins")
             print("moved", int(fixed), "min" if side else "max", *result,
                   "retained %", f"{100*result[-1]/launch[-1]:.6f}")
+        if not fixed:
+            worst = {a: b for b, a in pairs[1].items()}
 
     # Is there a two-edge witness crossing 80% without changing any segment total?
     witnesses = []
@@ -240,6 +270,7 @@ def moved(segments, supplied, details):
     if witnesses:
         print("example", *min(witnesses))
     three_links(rows, cases, edges)
+    one_row(rows, cases, supplied, weights, worst, launch[-1], lower)
 
 
 def run(path, details):
