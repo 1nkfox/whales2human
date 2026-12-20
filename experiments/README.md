@@ -454,6 +454,18 @@ prior, cue and target row. The last two columns are the paired probabilities.
 The [primary plan](split-switch-plan.md) and [later checks](split-switch-sensitivity.md)
 record what was known before each step.
 
+## T-15 · Copy the early click count
+
+Use the [S01 download above](#start-with-one-file), Python 3.11+ standard library only.
+
+```sh
+python3 -I experiments/count.py "$D/S01/sperm-whale-dialogues.csv" --rows
+```
+
+Expect `all 114 38 82 104 -22` (triples, disagreements, copy hits, own hits,
+net) and `rotated mean hits: 61.0`. Omit `--rows` to skip the individual
+forecasts. [Plan](count-plan.md) · [Failure and checks](../theories/failed/count-copy.md)
+
 ## Fourth click
 
 [W04](../discoveries/fourth-click.md) comes with [counts by source and day](fourth-by-day.csv). Each row records the number of sharp and mild openings, the number in each group reaching seven, the matched subset and its reference. The reference is stored in sixths because a case can have one, two or three comparison calls. Divide the sum of `expected_sixths` by six.
