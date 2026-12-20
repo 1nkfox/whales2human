@@ -74,3 +74,33 @@ Recount using decimal arrival times. Do not treat the groups as exchangeable
 or pool them for inference. A negative margin contradicts waiting for click
 five to **start** the return on correctly attributed direct paths. It cannot
 rule out a response to earlier clicks or changes during the return itself.
+
+## Could click five still guide the short gaps?
+
+The [earlier audit](https://github.com/storozhukkk/whales2human/commit/63c77fd)
+left open adjustments **during** an overlapping call. We know the 23 matches
+and their start margins, including the W03 example. This is a retrospective
+timing test on those same S01 rows, with the forecast and all its exclusions
+frozen. No fresh encounters or threshold search.
+
+Let A be the incoming role and B the putative wearer. Test the necessary
+condition for B to wait for A's whole opening before completing B's first
+short gap. Measure B4 minus A5 on the same recorder. With correctly assigned
+direct paths even zero reaction time requires a nonnegative difference.
+A lead over 2 ms contradicts waiting in that example. Use the original 2 ms
+tolerance as a guard band around zero, not a calibrated error bound. A later
+arrival only permits this order. Also show B2, B3 and B5 relative to A5 to
+locate the two long gaps and the end of the opening. Separately compare B3
+with A4 to ask if both long gaps were already over before A's first short gap
+ended. No silence, missing-click or reaction-time assumptions.
+
+Run both existing replays with the same inputs and flags. Use all 23
+split/split pairs in the broader 'underway' group. Report row locators,
+signed margins, prior form, dates and influence of the largest date. Separate
+repeats from changes. Repeat after flagging a pair if any of its ten opening
+marks lies within 2 ms of a click in a different row of the same REC (including
+the partner), or either call overlaps a different call with the same role.
+Check directly with decimal arithmetic. Require a surviving counterexample
+for a timing exclusion, otherwise leave it unresolved. A shared schedule or
+adjustment to an earlier cue remains possible either way. Compare with the
+original scored returns, which by design start after A5. Do not pool them.
