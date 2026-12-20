@@ -181,7 +181,8 @@ def measure(times, waves, details):
 
 def minute(path, details):
     rate, raw = wavfile.read(path, mmap=True)
-    if rate != MS*1000 or raw.shape != (60*rate, 5):
+    seconds = 48 if "_file030__" in path.name else 60
+    if rate != MS*1000 or raw.shape != (seconds*rate, 5):
         raise ValueError(path.name)
     channels = [channel(raw[:, j]) for j in (2, 3, 4)]
     a, b, c = channels

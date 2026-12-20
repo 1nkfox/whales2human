@@ -104,3 +104,11 @@ large changes in this subset would leave invariance untested.
   explanation **for this estimator**. Print locators. Test sensitivity to
   deleting each minute. These times are clustered within one encounter.
   No inference about which features a whale uses or true physiological IPI.
+
+## Release length correction
+
+The first pass at `cbd18a3` reported files 011–029, then stopped on a
+shape check before processing 030. Its checksum matches the release.
+The final file contains 48 seconds, all complete frames. Check that exact
+length and use the whole file. Compare the first 19 outputs byte for byte.
+No change to any measurement or comparison. Treat the entire set as used.
