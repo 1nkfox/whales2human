@@ -114,3 +114,24 @@ three five-minute blocks and within the first four minutes of the last
 block, leaving the last start flag fixed. Use offsets 0–19 modulo each
 length, shared within experiment. This preserves every A start summary
 in context. It can still break runs and is descriptive only.
+
+## After scoring the reserved deployments
+
+[Transfer freeze](https://github.com/Waland2/whales2human/commit/157337bee3f58763113b2ebdff3229037d88b8e0).
+The extra control left earlier output intact and 5,254/8,000 local rotations
+did as well on development. All four 2019 experiments are now spent.
+146/837 starts. Context .40042281 → .39653396 vs B alone .39203925.
+The 0.97% gain over context missed 1% and failed against B. Retire the
+fixed rule. Whole-window offsets did as well 4,002/160,000 times, within
+blocks 152,179/160,000. No further tuning or new test encounters.
+
+**Post hoc explanation of this reversal.** Average C over the 20 local
+offsets. This can also be computed by replacing each flag with its
+block's marked fraction (5,5,5,4,1). This uses the counts and path but
+forgets exact placement inside the blocks. Compare this average and
+the real C at the same log(2) weight. Freeze the average adjustment
+and bound gains from any nonnegative weight on the remainder. Repeat
+starting from B alone in case context transferred poorly. Check each
+direction and retain just the first eligible B per direction, then
+the first ≥20 min after each retained case to avoid reusing an A minute.
+These are descriptive decompositions on the scored sample only.
