@@ -90,3 +90,22 @@ way. Shifts and shorter leads test sensitivity, never select a clock.
 Recheck removing the pilot-whale encounter minute (24:32 after
 delivery, Aluma et al.) and test timing shifts of the video grid.
 No contact values used, no joined score seen.
+
+## After first scores · sensitivity only
+
+At `5fa9497` the 38 times cost 0.963124 lengths with projection
+and 0.967379 after the cue, against 0.943106 holding. Short lead
+0.951106 → 0.948982 on 37, reversed on removing competing marks.
+Caller exclusion can change the overall sign. Retire the primary rule.
+
+Could a different strength or the zero floor explain this? On these
+same times, bound the best hindsight fit of **any** non-increasing
+reduction with increasing span (zero to a quarter, no requirement
+of zero above one second). Also let every time choose its own
+reduction with knowledge of outcomes. Compare with holding and
+check applying the original cue directly to holding. Check the
+subset with both projections ≥.25 so the floor cannot distinguish
+the two ages by itself. At 1570 s inspect every changed pair, same
+frames and possible source exclusions. Verify the video calibration
+and the score separately. These are diagnostics of the original
+result, with no new test set or change in verdict.
