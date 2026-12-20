@@ -264,7 +264,7 @@ def summarize(label, cases, details=False, broaden=False):
 def check_matches(blocks):
     """Post hoc raw alignment on the one date with movable cues. No refitting."""
     offsets = []
-    print("  REC role span_bin_start_s returns split_cues split_returns matches")
+    print("  REC role span_bin_start_s returns split_cues split_returns matches time_range_s cue_rows")
     for block in blocks:
         cue = block[0].cue
         x = [int(c.cue.split) for c in block]
@@ -272,8 +272,9 @@ def check_matches(blocks):
         n = len(block)
         counts = [sum(x[i - shift] * y[i] for i in range(n)) for shift in range(n)]
         offsets.append(counts)
-        print(f"  {cue.rec} {cue.role} {math.floor(cue.span / .2) / 5:.1f} "
-              f"{n} {sum(x)} {sum(y)} {counts[0]}")
+        rows = ",".join(str(c.cue.row) for c in block)
+        print(f"  {cue.rec} {cue.role} {math.floor(cue.span / .2) * .2:.1f} "
+              f"{n} {sum(x)} {sum(y)} {counts[0]} {block[-1].cue.start - cue.start:.4f} {rows}")
     totals = [sum(counts) for counts in product(*offsets)]
     observed = totals[0]  # all offsets zero
     print(f"  Post hoc matches: {observed} vs {np.mean(totals):.6f} under rotation, "

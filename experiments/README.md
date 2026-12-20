@@ -112,7 +112,12 @@ The [frozen primary plan](split-switch-plan.md) gives seven scored returns,
 0/2 after split cues and 0/5 after other cues, equal-date Brier 0 vs 0.
 The [broadened sensitivity](split-switch-sensitivity.md) gives 105 returns,
 7/24 vs 10/81, Brier .07866787 history vs .07750676 with cue, sign-flip 42/128.
-At a one-second margin the gain reverses to −.00272153. The independent
+At a one-second margin the gain reverses to −.00272153. The separate
+[post hoc count](../theories/current/split-switch.md#could-shifting-the-cue-produce-just-as-many-matches)
+prints four blocks, 19 returns and 1 match vs 1.333333 under rotation.
+Only one block can change that count. Of 270 offset combinations, 240
+tie or beat it. The planned multi-date model rotation remains unavailable.
+The independent
 checker reproduces both sets of triples and probabilities using Decimal
 timestamps and an augmented least-squares design. All detailed rows are
 locators in the original dataset (header is row one), followed by derived
