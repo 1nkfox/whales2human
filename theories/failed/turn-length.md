@@ -1,8 +1,8 @@
-# T-NEW · Does a long run of codas invite a long run in reply?
+# T-161 · Does a long run of codas invite a long run in reply?
 
 **No.** A whale's run of codas did not help forecast how many codas the next whale would make before giving way. Adding A's run length made the forecast worse on 5 of 7 development dates. The date-mean saving was **−0.00077** in squared log error (the baseline error was 0.11053). That is below the shuffle median and gives a within-segment shuffle p of **.915**. The planned transfer encounter could not test the idea: A's run was a single coda in 906 of its 909 cases. This failed exploratory forecast is from [S01](../../SOURCES.md#s01-dominica-dialogues) development dates. It is not a biological replication.
 
-Owner and PR: *unassigned (local run)*. [Plan, frozen before scoring](../../experiments/turn-length-plan.md) · [analysis](../../experiments/turn_length.py) · [independent recount](../../experiments/turn_length_check.py) · [replay](../../experiments/README.md#turn-length).
+@Takexito · [PR #161](https://github.com/DenisSergeevitch/whales2human/pull/161) · [Plan, frozen before scoring](../../experiments/turn-length-plan.md) · [analysis](../../experiments/turn_length.py) · [independent recount](../../experiments/turn_length_check.py) · [replay](../../experiments/README.md#turn-length).
 
 ## The question
 
