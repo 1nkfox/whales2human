@@ -71,3 +71,24 @@ also report what changes if empty gap vectors count as matching.
 Compute transitions and interval summaries under both versions of this
 two-stage filter as a reconciliation check only. This cannot identify
 the missing package's actual code. The planned primary comparison stands.
+
+## Follow-up after the first interval tables
+
+The empty-vector version reproduces **2,748** rows (271 across tags,
+11 across windows), 40/65 and 26/2,408 transitions to hits, 62 ratios
+and 0.862314. Restoring those 11 rows leaves the median unchanged.
+The primary one-view median is 0.873157 from 56 ratios. Two extra
+checks will help interpret these numbers:
+
+- A filter applied before looking for a successor could skip a marked
+  same-label call. Compare each surviving edge to the original next
+  row, keeping recording and label fixed. Count skipped successors,
+  edges involving hits, and changes to the hit→hit count. Repeat the
+  lag calculation retaining only exact original adjacencies, without
+  linking across a deletion. Report which effect belongs to each stage.
+- The non-hit count is 2,407 after excluding one overlap. We have seen
+  that two are W01 misses and eight start with a call shorter than
+  three clicks. Removing these would give 2,397. S05 gives 5,551,
+  including five misses. Show the same accounting on both tables, as
+  an explicitly post hoc arithmetic explanation only. Keep the primary
+  comparison untouched. Do not claim to know the package's filters.
