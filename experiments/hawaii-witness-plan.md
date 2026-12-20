@@ -74,3 +74,11 @@ For the native check, remeasure 4 to 6 at 500 kHz using the original
 the recorded 0.96 to 1.96 spacing ratio to within 100 µs. Independently
 enumerate regular windows using the rear candidate list and integer
 gap inequalities. Check for clear departures and retain them.
+
+## After the isolated check
+
+Four of eight 112° candidates inside the 124° sequence passed the
+front checks, while the sole reverse candidate failed. For context
+print every such time, compare with the six fixed front shifts, and
+check native middle-phone residuals on these nine candidates too.
+This is descriptive. The original regular-run criterion still fails.
