@@ -34,3 +34,17 @@ The primary timer hit 2/3, first-gap 2/7. Inspection of 1915 showed a
 sixth click. Challenge the opening-only definition by timing out at the
 longest gap anywhere in the previous coda. Same rows, known outcomes,
 no new claim. This deliberately includes long tails outside W03's opening.
+
+## Exploratory follow-up after inspecting both local sequences
+
+Already saw the rows following both joint changes, including a reversal.
+Can the same timer restart from the latest opening on every repetition?
+Audit the next three non-overlapping paired split fives in each REC,
+within 16 s of the original A start (W03 history horizon), same two roles,
+adjacent, 0 < lag <= 1.5 s. Scan forward one row after a mismatch and
+two after a match. Record order changes and skipped rows. Compare the
+latest same-role maximum with keeping that role's pre-switch maximum
+fixed. Both A2 and B1 must occur after expiry. Negative B slack defeats
+that timer even at zero response and excess travel cost. This deliberately
+extends beyond regular histories. It cannot refute a one-time switch cue.
+No extra independent dates or predictive scores. Use the same replay.
