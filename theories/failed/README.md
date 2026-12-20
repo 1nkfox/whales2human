@@ -11,6 +11,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | [F05 · Fast openings predict the listener moving deeper](fast-listener.md) | 0/9 fast vs 2/28 slower. No improvement over movement and activity. | Both movements occurred on one day. Check posture at the first arrival. |
 | [T-11 · A new voice breaks an ongoing rhythm](overlap.md) | The same 12 breaks in 24 pairs. Only five dates gave complete pairs. | Match position and both previous intervals. Account for missing continuations. |
 | [W03 · Similar waves establish a direct path](vertical-order.md) | A high-correlation match exceeded the full array travel time. | Screen assignments against physical bounds before scoring responses. |
+| [T-82 · Today’s companion predicts later rhythm](later-repertoire.md) | The early advantage reversed, even in the same unit. | Check repeated short lags against both animals’ histories. |
 | [T-101 · A high peak rate predicts more pursuit effort on another tag](pursuit-rate.md) | Losing on two days, the update gained on July 5 only until more history was included. | Check recording origins. The attachment clock places 27 suspected future cues before B. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
