@@ -1,0 +1,58 @@
+# Post-hoc amendment: one wearer-date, three checks
+
+Written **after** the frozen development score of
+[the plan](quiet-recruit-plan.md) was seen. Nothing here can change its
+verdict (**evidence gap**: two of seven development dates met the
+minimum-data rule). These checks are exploratory descriptions of one
+tag view, sw061b on 2015-03-02, the only development date with more than
+ten quiet-wearer starts. One wearer on one day is one encounter.
+
+What was seen before writing this: the frozen output, including 29/673
+fresh-cue grid points with a wearer start against 45/8334 without, the
+fold gains and the 17 quiet-wearer start events on that date. The frozen
+cross-date model could not transfer to this date (baseline Brier 0.855,
+because the other dates had starts only on one short tag view and no
+wearer start after a stream's first wearer coda), so it says nothing about
+the rival explanations here. The checks below were chosen to address
+those rivals inside the date, not to search for a better score.
+
+## A. Fresh cue against ambient activity and an older placebo, inside the date
+
+- Points: the retained frozen grid points of 2015-03-02 (unchanged
+  eligibility, features and outcome).
+- Split: leave one `REC` out (each audio file is a contiguous block of
+  time, so neighbouring overlapping grid points stay together). Score per
+  file: mean Brier over its points; summary = mean over files that contain
+  at least one start, and the point-weighted mean over all files.
+- Models: baseline, baseline + fresh, baseline + old (placebo), exactly as
+  frozen (same penalty, scaling and solver).
+- Null: rotate `fresh` within each stream as in the frozen plan, refit,
+  1000 times (seed 20261220). p = (1 + count of null gains ≥ observed) /
+  1001, for the file-mean summary.
+- Reading: fresh gain > 0, fresh gain > placebo gain and p ≤ 0.05 together
+  would be **consistent with** a coda-locked start inside this one
+  encounter. It would not identify a cause and would not replicate.
+
+## B. Event-time counts
+
+For each of the frozen quiet-wearer start events on this date (a wearer
+start after ≥ 30 s without a wearer coda, same history, unknown-end and
+duplicate rules), record whether a finished non-wearer coda ended in the
+8 s before the start (the fresh window plus horizon, 0–8 s) and,
+separately, 10–18 s before (placebo of equal width). Expected counts: for
+each event, the share of retained grid points in the same stream on which
+a non-wearer coda ended within the previous 8 s (respectively 10–18 s);
+summed over events. Report observed against expected for both windows.
+
+## C. Could the cue be the wearer's own first coda, mislabelled?
+
+If a wearer begins calling and its first coda is credited to a non-wearer,
+the "fresh cue" would be part of the wearer's own start. For each event in
+B with a coda in the 0–8 s window, compare the median IPI of that cue
+coda with the median IPI of the wearer coda that starts the event (finite
+positive `IPI` values except 65535, at least three per coda). The 0.10 ms
+band is the one used in earlier voice checks; band edges are compared in
+exact decimal arithmetic (`fractions.Fraction` of the stored strings).
+Report how many fall within the band. An IPI match is not proof of one
+whale (within-caller IPI scatter is large); a mismatch makes the simple
+mislabelling explanation less likely for that event.

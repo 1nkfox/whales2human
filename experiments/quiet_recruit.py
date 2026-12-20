@@ -375,9 +375,22 @@ def analyse(pts, nrot, seed, quiet=False):
 
 # ---------------- report ----------------
 
-def report(codas, tagdate, nrot, details):
+def dump(pts, path):
+    with open(path, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["tag", "rec", "k", "reason", "y", "fresh", "old", "x0", "x1", "x2", "x3"])
+        for p in sorted(pts, key=lambda p: (p["tag"], p["rec"], p["k"])):
+            x = p.get("x") or ["", "", "", ""]
+            w.writerow([p["tag"], p["rec"], p["k"], p["reason"] or "", p.get("y", ""),
+                        p.get("fresh", ""), p.get("old", ""),
+                        *[repr(v) if v != "" else "" for v in x]])
+
+
+def report(codas, tagdate, nrot, details, dump_path=None):
     nflag = flag_duplicates(codas, tagdate)
     pts = build(codas, tagdate)
+    if dump_path:
+        dump(pts, dump_path)
     print("S19A rows:", len(codas), "| cross-view duplicate rows flagged:", nflag)
     print("Tag dates (from S01 DominicaCodas Date):",
           ", ".join(f"{t} {d}" for t, d in sorted(tagdate.items())))
@@ -423,8 +436,8 @@ def report(codas, tagdate, nrot, details):
     print("date | n | Brier base | Brier fresh | gain | fresh coef | Brier placebo | placebo gain")
     for d in dates:
         r = A["res"][d]
-        print(f"{d} | {r['n']} | {r['b0']:.6f} | {r['b1']:.6f} | {r['gain']:+.6f} | "
-              f"{r['coef']:+.4f} | {r['bp']:.6f} | {r['pgain']:+.6f}")
+        print(f"{d} | {r['n']} | {r['b0']:.10f} | {r['b1']:.10f} | {r['gain']:+.6f} | "
+              f"{r['coef']:+.4f} | {r['bp']:.10f} | {r['pgain']:+.6f}")
     pos = sum(r["gain"] > 0 for r in A["res"].values())
     print(f"Mean gain G = {A['G']:+.6f} ({pos}/{len(dates)} dates positive); "
           f"placebo Gp = {A['Gp']:+.6f}")
@@ -589,12 +602,13 @@ def main():
     ap.add_argument("--rotations", type=int, default=1000)
     ap.add_argument("--details", action="store_true")
     ap.add_argument("--self-test", action="store_true")
+    ap.add_argument("--dump", help="write every grid disposition to this CSV")
     a = ap.parse_args()
     if a.self_test:
         self_test()
         return
     codas, tagdate = load(a.root)
-    report(codas, tagdate, a.rotations, a.details)
+    report(codas, tagdate, a.rotations, a.details, a.dump)
 
 
 if __name__ == "__main__":
