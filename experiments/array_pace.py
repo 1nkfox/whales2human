@@ -234,6 +234,9 @@ def report(day, rows, details, rng, bounds):
     strict = [r.strict for r in rows]
     print(day, "strict", sum(strict), "gain", gain[strict].mean() if any(strict) else "none",
           "bounds", (gain.sum()+np.array([-1, 1])*sum(bounds))/(len(rows)+len(bounds)))
+    distinct = np.array([abs(r.offset_a-r.offset_b) > 500 for r in rows])
+    print(day, "distinct delays", distinct.sum(), "strict too", sum(distinct & strict),
+          "gain", gain[distinct].mean() if any(distinct) else "none")
     drops = []
     for minute, path in {(r.minute, p) for r in rows for p in (r.a, r.b)}:
         keep = [r.minute != minute or path not in (r.a, r.b) for r in rows]
