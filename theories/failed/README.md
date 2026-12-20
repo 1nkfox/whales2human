@@ -33,6 +33,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-123 Intervening buzz predicts duration](duration.md) | Shifted durations had lower error on both dates and in the 2005 transfer. | The vertical movement forecast also failed across dates. |
 | [T-135 · A change of coda type spreads to the next caller](type-switch.md) | Held-out gain −0.0038 bits over 299 cases, and A's future coda did better than the heard cue. | The birth encounter showed 33/82 vs 47/237. A future-coda placebo was weaker but positive, which does not separate shared state from A replying to B. Pre-register the placebo on new days. |
 | [T-156 · Timing risk](timing-risk.md) | A warning improved only three of seven dates. | Check whether a pooled association depends on one date. |
-| [T-PRNUM · A listener makes a sudden movement just after another whale's coda](sudden-move.md) | Spikes after 391 codas 0.348 vs 0.361 just before them; adding the cue lowered held-out accuracy on 3 of 4 dates. | Spikes peaked 4–6 s later, and the wearer's own codas showed a larger contrast. Both are consistent with shared activity. |
+| [T-286 · A listener makes a sudden movement just after another whale's coda](sudden-move.md) | Spikes after 391 codas 0.348 vs 0.361 just before them; adding the cue lowered held-out accuracy on 3 of 4 dates. | Spikes peaked 4–6 s later, and the wearer's own codas showed a larger contrast. Both are consistent with shared activity. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

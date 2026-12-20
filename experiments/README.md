@@ -1319,7 +1319,7 @@ at baseline, 0.168675 with the flag and 0.175879 after rotation.
 No manual labeling is needed.
 ## Sudden movement after a coda
 
-[T-PRNUM](../theories/failed/sudden-move.md) · [Plan](sudden-move-plan.md) ·
+[T-286](../theories/failed/sudden-move.md) · [Plan](sudden-move-plan.md) ·
 [S01](../SOURCES.md#s01-dominica-dialogues) · [S19A](../SOURCES.md#s19a-retagged-deployment) ·
 [S06](../SOURCES.md#s06-depth-and-posture) · [S18](../SOURCES.md#s18-tag-fields).
 Place both S01 CSVs, the S19A table and the 13 S06 files `sw14_106a`, `106b`,

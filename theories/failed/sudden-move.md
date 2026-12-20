@@ -1,4 +1,4 @@
-# T-PRNUM · Does a listener make a sudden movement just after another whale's coda?
+# T-286 · Does a listener make a sudden movement just after another whale's coda?
 
 **No.** When another whale's coda ended, the tag wearer was no more likely to
 make a sudden movement in the next two seconds than in the two seconds before
@@ -12,7 +12,7 @@ to the coda.
 [Plan before scoring](../../experiments/sudden-move-plan.md) ·
 [Code](../../experiments/sudden_move.py) ·
 [Replay](../../experiments/README.md#sudden-movement-after-a-coda) ·
-[#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · @OWNER
+[#286](https://github.com/DenisSergeevitch/whales2human/pull/286) · @Takexito
 with Claude Opus 5.5 (Claude Code)
 
 ## The prediction
