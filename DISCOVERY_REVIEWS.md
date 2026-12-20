@@ -74,6 +74,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #101](https://github.com/DenisSergeevitch/whales2human/pull/101). No discovery changed. The [clock correction](theories/failed/pursuit-rate.md) changes 53 July 1 pairings or exclusions. Recent activity still beats adding peak rate.*
 
+*Reviewed 2026-12-20. Added the [two-tag check](discoveries/pulse-views.md) and linked the [inconclusive sound-path test](experiments/pulse-path.md) by @khakhulin in [#85](https://github.com/DenisSergeevitch/whales2human/pull/85). The four launch findings are unchanged.*
+
 *Reviewed 2026-12-20 in [#123](https://github.com/DenisSergeevitch/whales2human/pull/123). No discovery changed. See the [T-123 correction](theories/failed/duration.md#recording-origin-results) after #148. The [buzz duration forecast](theories/failed/duration.md) lost to shifted durations on both 2017 dates at similar depths and in the 2005 transfer prompted by the older attachment-clock result. The [movement check](theories/failed/duration.md#movement-result) also failed across dates.*
 
 *Reviewed 2026-12-20 in [PR #2](https://github.com/DenisSergeevitch/whales2human/pull/2). The four [launch findings](LOG.md#launch) stand. The [one-minute forecast](theories/current/one-minute-departure.md) missed its target. No fast opening qualified on primary later tags. One fast alternate missed. The [audio audit](theories/current/annotation-coverage.md) could verify none of 70 unmarked ascents.*

@@ -774,6 +774,180 @@ other CSV rows (one-based with header), seconds since other start,
 observed log movement, baseline, update and squared-error saving.
 Offsets in samples label the earlier-motion and clock controls.
 
+## Pulse spacing and turns
+
+Start with the [two-recorder check](../discoveries/pulse-views.md).
+Python 3.11+ and the [Assayag et al. annotations](../SOURCES.md#s19a-retagged-deployment)
+are enough. This is the same S19A file as in [Entry and movement](#entry-and-movement).
+Here its local name is `retagged/codas.csv`. The two-recorder check
+verifies the S19A table directly. The turn forecast checks each file
+it uses against the [launch checksums](inputs.sha256) and the
+[two additional checksums](pulse_turn_5s.sha256) for the S19A table
+and `S06/sw16_103aprh10.mat`. These additions leave the 12-tag
+[convergence replay](convergence.py) unchanged.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/retagged" "$D/S01" "$D/S06"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retagged/codas.csv"
+python3 -I experiments/pulse_views.py "$D"
+```
+
+Expect 263 links and 183 usable pairs. Of 68 pairs with four non-focal
+marks, 13 cross 0.20 ms on one recorder and zero on both. The script prints
+every pair, then repeats the count at 1 ms, reverses the second recorder's
+gap order as a decoy and checks the [selected example](../discoveries/pulse-views.md#a-pair-you-can-check-by-hand).
+Row numbers in both scripts start at 2 for the first data row.
+
+For the [five-second turn forecast](../theories/failed/pulse-turn-5s.md),
+download these eight `prh10.mat` files from [Jacobs et al. v2](https://data.mendeley.com/datasets/msvscjgtfp/2)
+into `$D/S06` (about 387 MiB). Alternatively choose **Download All** and
+extract just these filenames into that folder. That archive also contains
+unrelated audio. See [S06](../SOURCES.md#s06-depth-and-posture) for credit.
+
+```text
+sw14_106aprh10.mat  sw14_114bprh10.mat  sw14_119aprh10.mat
+sw15_061bprh10.mat  sw15_078aprh10.mat  sw15_085aprh10.mat
+sw15_090aprh10.mat  sw16_103aprh10.mat
+```
+
+The extra [S01](../SOURCES.md#s01-dominica-dialogues) agreement check uses
+the same dialogue file as W01. From the root, keeping `D` as above, run
+these commands (tested with Python 3.12.14).
+
+```sh
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+python3 -m venv "$D/turn-env"
+P="$D/turn-env/bin/python"
+"$P" -m pip install numpy==2.3.5 scipy==1.17.0
+"$P" -I experiments/pulse_turn_5s.py "$D" --audit --details > "$D/development.txt"
+"$P" -I experiments/pulse_turn_5s.py "$D" --transfer --details > "$D/transfer.txt"
+"$P" -I experiments/pulse_views.py "$D" --forecasts "$D/development.txt"
+```
+
+Expect 471 development decisions (0.30612979 → 0.30626067 mean squared
+log error) and 22 on transfer (0.53740822 → 0.52352900). The transfer
+date is spent. Exact rotation counts are 3/800 within segments and 8/180
+when preserving speaker switches. The last command also identifies 43
+matched pairs used on the first tag. All exclusions, forecasts and losses
+are reproducible from the released tables and tag files. In the output,
+`tick` is the zero-based 10 Hz sample, `prior5_deg` ends just before onset,
+`prior1_deg` ends at issue and negative `gain` marks a worse forecast.
+
+[Plan and decision history](pulse-turn-5s-plan.md) ·
+[Forecast code](pulse_turn_5s.py) · [Matching code](pulse_views.py).
+The underlying audio annotation and sensor calibration are taken as given.
+A separate calculation using integer times, haversine angles and augmented
+least squares reproduced all 493 selections and primary forecasts to the
+printed precision. A distance matrix between opening gaps gave the same
+183 pairs and pulse changes. These are arithmetic checks on the same data.
+
+### Two wearers
+
+For the [paired comparison](../theories/failed/pulse-turn-5s.md#two-wearers-and-the-same-calls)
+add `sw14_119bprh10.mat`, `sw15_078bprh10.mat`, `sw15_078cprh10.mat`
+and `sw15_090bprh10.mat` from the same [S06](../SOURCES.md#s06-depth-and-posture)
+archive to `$D/S06`. Use the complete output of the matching script.
+
+```sh
+"$P" -I experiments/pulse_views.py "$D" --forecasts "$D/development.txt" > "$D/views.txt"
+"$P" -I experiments/pulse_turn_5s.py "$D" --paired "$D/views.txt"
+```
+
+Of 68 pairs, expect 29 with both decisions and seven buffered disagreements
+with angles printed, three of which had both decisions. Mean squared errors
+for the difference between log turns are 0.86592338, 0.86232811 and
+0.87446360 for baseline, own cue and exchanged cues respectively. The
+independent calculation also reproduced the 29 selections, all three
+residual differences before and after onset and the 14 angle comparisons.
+
+## Pulse lag in synchronized audio
+
+The two [audio checks](../discoveries/pulse-views.md#two-possible-delays-in-one-click)
+can be run separately. Keep `D`, `P` and `retagged/codas.csv` from
+[above](#pulse-spacing-and-turns). [Code](pulse_array.py) · [Plan, pilot
+and correction](pulse-audio-plan.md). The script verifies SHA-256 of
+the concatenated binary file digests in number order, separately for
+the pilot, remaining audio and clip search.
+
+**Can we recognize the 2014 calls?** The [S07 release](../SOURCES.md#s07-wham-clips)
+contains 219 stereo 120 kHz clips at least a second long. Fetch just these.
+
+```sh
+mkdir -p "$D/S07"
+rev=a2e5d6dd02fc60343e1288c33314e14e8b7aa5be
+for i in $(seq 1204 1422); do
+  curl -fLsS --retry 3 "https://huggingface.co/datasets/orrp/DSWP/resolve/$rev/$i.wav" -o "$D/S07/$i.wav" || break
+done
+"$P" -I experiments/pulse_array.py "$D" --clips
+```
+
+On each channel, seek peaks 12 ms apart at minimum and eight times the
+median RMS over 0.2 ms after 2.5–20 kHz filtering. Align on every peak,
+then seek all four later peaks of row 3554 or 3555 within 1 or 2 ms of
+the predicted times. Expect zero matches in either order. A missed peak,
+overlap or unavailable audio can all explain this. No deployment inferred.
+
+**Can the same click favor different lags?** In [S06 v2](../SOURCES.md#s06-depth-and-posture)
+choose **Download All** and save as `$D/jacobs.zip`. Extract the 30 WAV
+files (5.15 GB). These are contiguous parts of one 2018 deployment.
+
+```sh
+unzip -j "$D/jacobs.zip" '*/mergedwav_master_1610883135_deployment1_file*.wav' -d "$D/S06"
+"$P" -I experiments/pulse_array.py "$D" --details
+"$P" -I experiments/pulse_array.py "$D" --reserve --details
+```
+
+Channels start at 1, samples at 0. The lead match uses only 200 samples.
+Measure lags separately by absolute autocorrelation divided by energy.
+Use the strongest delay in 1–7 ms. The [lock](pulse-audio-plan.md#lock-before-files-011030)
+defines thresholds and eligibility. File 030 lasts 48 s. After correcting
+that input check the first 19 evaluation files reproduced byte for byte.
+Both sets are now spent. Absent count keys mean zero.
+
+| Count | Pilot 001–010 | Evaluation 011–030 |
+| --- | ---: | ---: |
+| Channel 3 peaks → three-channel matches | 7,098 → 3,022 | 13,245 → 4,478 |
+| Six-click groups → stable on channels 3 and 4 → also stable on 5 | 240 → 20 → 12 | 300 → 12 → 6 |
+| Matches → groups with channel 4 one second late | 1,100 → 0 | 1,622 → 0 |
+| Both peaks ≥0.10 → winners ≥0.30 ms apart | 922 → 203 | 1,110 → 278 |
+| Winners within 0.10 ms vs one-click shift on common support | 533 vs 383 / 800 | 615 vs 421 / 929 |
+| Mutual competing peaks → persist at +10 ms | 35 → 28 | 31 → 25 |
+| Targets displaced −0.50 ms and +0.50 ms | 0/84 and 1/155 | 0/107 and 0/226 |
+
+Files 023–030 contributed no groups. On evaluation the competing-peak
+fraction exceeded the average of the displaced fractions by 11.15
+percentage points, 9.84–12.06 after deleting any one file. Files are
+dependent. A post-score control rotates channel 4 by one through five
+clicks within each group. Among eligible shifted pairs the counts were
+7/406, 5/427, 1/435, 3/410 and 7/405. On reference clicks eligible both
+ways, aligned vs shifted counts were 15 vs 5 of 157, 14 vs 2 of 157,
+13 vs 1 of 157, 18 vs 1 of 163 and 17 vs 2 of 159.
+
+No stable group showed a change ≥0.20 ms on either primary channel at
++8 ms. At +10 ms the pilot had 20 stable groups and no such change.
+Evaluation had 12 stable groups, seven stable on all three, with one
+split in file 013 at sample 8881178. The absolute changes were 0.108,
+0.372 and 0.260 ms. Click four at sample 9341307 on channel 3 changed
+winner from 724 to 818 samples. The two strengths went from
+0.1167445 vs 0.1162709 to 0.1162043 vs 0.1167413. This reduced the
+last triple's range from 104 to 45 samples, crossing the 0.30 ms limit.
+A second implementation using direct-form filtering and time-domain
+products reproduced the evaluation counts and all 25 persistent locators.
+
+## First arrivals and pulse spacing
+
+[Results and exact replay](pulse-path.md#replay) · [Plans and failures](pulse-path-plan.md)
+· [T-85 measurement question](../discoveries/pulse-views.md#could-a-reflection-change-the-measured-gap)
+
+Three [S09](../SOURCES.md#s09-whalesonic) tests use 40 three-minute
+buoy slices. [Fixed reflection](pulse_path.py) lost to unchanged timing
+on five dates. [First direction](pulse_direction.py) improved mean
+similarity by .039 on eight qualifying dates, below the .050 target.
+[Forecast before any repeat](pulse_early.py) had only one qualifying
+date out of six. Its optional challenge gives a common gap either sign
+and finer time resolution. Run the stages separately or together.
+
 ## Pitch delay
 
 [T-132 result](../theories/failed/pitch-delay.md) · [Plan and checks](pitch-delay-plan.md)
