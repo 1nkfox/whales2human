@@ -135,3 +135,36 @@ change to W01's boundaries.
    the bounds leaves the comparison open. A single encounter gives
    no estimate of between-encounter variation. No S01 reassignment,
    tests on new dates, cutoffs chosen from the outcome or audio claims.
+
+## Follow-up after #167 reported the moved score
+
+The ranges above are 1–14 and 1–22 quick returns after hits. Holding
+the bin of each successor start narrows them to 8–9 and 15–15. Rows
+1242 and 1243 have the same endpoints. [#183](https://github.com/DenisSergeevitch/whales2human/pull/183)
+already checks shared marks. Here their tied ending changes which
+predecessor gets the shorter interval.
+
+[#167](https://github.com/DenisSergeevitch/whales2human/pull/167)
+at `64c6a04c` now reports 57/76 vs 33.00 after joining on the supplied
+S05 labels within 600 ms. Its retained excess is 80.4%, very close to
+the 80% score criterion in [#107](https://github.com/DenisSergeevitch/whales2human/pull/107).
+The planted control failed. Keep its **no verdict**. We know those
+scores but have not yet linked any peer lists to alternative tracks.
+
+Does even the score criterion depend on which rows get the short
+links? Keep the launch 76 forecasts and their peers fixed. Reproduce
+the S05 scores before and after the published joins. Under the same
+two sets of assignment constraints above, at **600 ms only**, minimize
+and maximize the retained matched excess. Check the original 80% and
+half-excess cutoffs. I expect at least one feasible value below 80%.
+No claim of a complete across-source test.
+
+For every potentially affected hit or successful peer, check if every
+permitted short successor would suffice to change success to failure.
+If so, weight each such row by its successes as a forecast minus its
+weighted successes as a peer, including all reuse. Each short link
+subtracts this weight. Otherwise do not assume additivity: give only
+verified examples with recursive joining. Recompute the moved scores
+from the full assignments. Include a small local example if possible,
+and report how much each segment can change the total, holding peer
+sets fixed. Do not select or recommend an alternative labeling.
