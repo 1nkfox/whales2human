@@ -274,6 +274,33 @@ current gap, observed closure, three forecasts and the saving in metres.
 Negative savings are misses. Positive closure means a smaller gap.
 It also shows which tag moved on the 15 fast pairs with one focal label.
 
+## Vertical pace
+
+[T-227 report](../theories/failed/vertical-pace.md) · [plan](vertical-pace-plan.md) ·
+[post hoc checks](vertical-pace-checks.md) · [script](vertical_pace.py)
+
+Use the [vertical gap](#vertical-gap) setup from the repository root.
+Keep the same external directory with the [S01 CSV](#start-with-one-file),
+all twelve [S06 files](#dive-forecasts) from Jacobs et al. v2 and the
+[S19A table](../SOURCES.md#s19a-retagged-deployment) at
+`Assayag/roles.csv`. Acquire the MAT files manually. No manual scoring.
+[convergence.py](convergence.py) verifies checksums and selects links.
+Tested with Python 3.12.16, NumPy 2.3.5 and SciPy 1.17.0.
+
+```sh
+D="$HOME/whales2human-inputs"
+"$D/gap-env/bin/python" -I experiments/vertical_pace.py "$D" --details
+```
+
+Expect 53 pairs, 15 fast. Equal-date absolute errors in metres are
+0.28118601 (continue), 0.44194117 (damp) and 0.28250330 (cue).
+Of 240 distinct rotations, 234 did at least as well. Details give
+S01 A/B line numbers (header 1), fast and clean flags, changes u
+and v, actual future depth and six forecasts in metres. Positive
+changes mean deeper. Clean excludes other marked series during the
+two seconds on either tag. The earlier control shifts the observation
+and target windows together and keeps the original fast labels.
+
 ## Entry and movement
 
 [Plan](entry-motion-plan.md) · [analysis](entry_motion.py) · [results](../theories/current/entry-motion.md).
@@ -737,6 +764,12 @@ files for 14_114b, 14_119b, 15_061b, 15_078a, 15_085a, 15_090a and
 and [S58B](../SOURCES.md#s58b-spectral-labels) tables as follows.
 All inputs are SHA-256 checked. Tested on Python 3.14.8.
 
+## Sustained order
+
+[T02 · lead runs](lead-runs/README.md) tests the next two pairs after
+a switch, revisits the earlier entry forecast and audits source assignments
+on two receivers and in audio. [Verdict and limitations](../theories/failed/sustained-lead.md).
+
 ## Paired opening test
 
 [Plan](paired-opening-plan.md) · [analysis](paired_opening.py) · [results](../theories/current/paired-opening.md).
@@ -782,6 +815,66 @@ roles (1 wearer, 0 pooled others, −1 unknown), lag, A and B gaps
 in seconds, baseline and updated quick probabilities, and Brier
 saving. Audio rows give recording, row pair, minimum within-series
 and maximum between-series correlations. Remote sheets have no header.
+
+## Buzz peaks and pitch
+
+[T-119](../theories/failed/buzz-peaks.md) · [Plan and correction](buzz-peaks-plan.md)
+· [Clock check](buzz_clock_check.py) · [Forecast](buzz_peaks.py).
+Use [S101B](../SOURCES.md#s101b-buzz-tables) Data Sheet 1 for the model.
+Only the clock check needs [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+and the packages beyond NumPy. Both scripts check input hashes.
+Tested on macOS with Python 3.14.7. Run from the repository root.
+
+```sh
+D="$(mktemp -d)"
+curl -fsSL --retry 2 'https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1' -o "$D/buzz.zip"
+curl -fsSL --retry 2 'https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd' -o "$D/Manuscript_mtab_etab.Rd"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 rdata==1.1.0 pandas==3.1.2 xarray==2026.12.0
+"$P" -I experiments/buzz_clock_check.py "$D/buzz.zip" "$D/Manuscript_mtab_etab.Rd"
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --details
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --test --details
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --compare-clocks --details
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --test --details --attachment
+```
+
+The clock check recovers one origin per tag by subtracting elapsed
+seconds from UTC in every minute row. Compare its `offset_s` with
+`CORRECTION` in the scorer. Expect −7200, −7200, −7200, −282, 0, 0, +5
+in printed tag order. Each of the last two columns sums the smaller
+of the two counts of starts per minute, divided by the number of
+covered buzz starts for that clock. Count only bins with known
+`nBUZZ`, including their left edge and excluding their right edge.
+For 186b expect 278/278 with the correction and 264/278 without it.
+
+The first forecast command uses only 2005 (294 cases, peak slope
+−.00179401). The second includes the two previously scored 2017
+dates. Expect 202 test cases, context .01638285, peaks .01635811,
+101 closer and 101 worse, rotation tail .316. The hindsight bounds
+are 2.273664% and 0.000469%. The post hoc adjacency check has
+37 cases, 23 closer and rotation tail .400.
+
+Each `case` line gives clock shift in seconds (0 for primary), table
+IDs for B, previous B and A, seconds since A ended, observed square
+root of pitch variance, four forecasts and the last two squared errors.
+`skip` gives the first failed check for a B row. Hours past 23 continue
+from deployment midnight. For `case 0 sw17_182b_84` expect previous B
+`sw17_182b_83`, A `sw17_182a_78`, 89.5 s and .07189672 vs .07190250.
+
+`--compare-clocks` runs both selections. Each `donor` row gives the
+shift, B, status, old and new A, and both ages on corrected clocks.
+At shift zero expect 150 unchanged, 39 changed, 20 lost and 13 added
+on test dates. The last command reproduces the [superseded run](https://github.com/ildarshidullin-png/whales2human/blob/8887e3012578096a57d7defc939191bed4618267/theories/failed/buzz-peaks.md)
+(209 test cases, .01693465 vs .01694876, rotation tail .954).
+Omit `--details` for summaries.
+
+A separate Codex reconstruction used integer microseconds, SQL joins
+and augmented least squares. All 496 corrected primary triples matched.
+Outcomes and four forecasts agreed within 10⁻¹² at printed precision.
+The attachment replay matched the original detailed output byte for
+byte. These checks use the same recordings. The commands above run
+the published analysis.
 
 ## Contributions
 

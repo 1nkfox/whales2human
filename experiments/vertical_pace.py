@@ -83,18 +83,47 @@ def rotations(rows):
     for i, r in enumerate(rows):
         groups[r.day, r.pair].append(i)
     gains = weights(rows) * np.array([r.errors()[1]-r.errors()[3] for r in rows])
-    shifts = []
+    shifts, distinct = [], []
     for key, ii in groups.items():
         flags = np.array([rows[i].fast for i in ii])
         print(*key, "fast / total / movable positions", sum(flags), len(ii),
               len(ii) if flags.any() and not flags.all() else 0)
         # Include every shift, even when multiple shifts give the same flags.
-        shifts.append([gains[ii] @ np.roll(flags, k) for k in range(len(ii))])
+        placements = [tuple(np.roll(flags, k)) for k in range(len(ii))]
+        shifts.append([gains[ii] @ p for p in placements])
+        distinct.append([gains[ii] @ p for p in dict.fromkeys(placements)])
     observed = sum(v[0] for v in shifts)
-    null = np.array([sum(x) for x in product(*shifts)])
-    print("rotated >= observed (ties included)", sum(null >= observed-1e-12),
-          "/", len(null), "ties", sum(abs(null-observed) <= 1e-12),
-          "observed", f"{observed:.8f}")
+    for name, groups in [("rotated", shifts), ("distinct", distinct)]:
+        null = np.array([sum(x) for x in product(*groups)])
+        print(name, ">= observed (ties included)", sum(null >= observed-1e-12),
+              "/", len(null), "ties", sum(abs(null-observed) <= 1e-12),
+              "observed", f"{observed:.8f}")
+
+
+def checks(rows, pairs, traces):
+    """Post hoc checks listed in vertical-pace-checks.md."""
+    print("post hoc")
+    score("omit-#71", [r for r in rows if not {"2100", "2152"}.intersection(r.lines.split("/"))])
+    gains = []
+    for i, case in enumerate(rows):
+        rest = rows[:i] + rows[i+1:]
+        g = weights(rest) @ [r.errors()[1] - r.errors()[-1] for r in rest]
+        gains.append((float(g), case.lines))
+    print("one-pair deletion range (linear-cue, omitted rows)", min(gains), max(gains))
+
+    def direction(x):
+        end = parent.index(x)-30
+        change = measure(traces[x.tag], end) - measure(traces[x.tag], end-50)
+        return "down" if change > 0 else "up" if change < 0 else "level"
+
+    directions, bins = defaultdict(Counter), defaultdict(set)
+    for r, (a, b, _) in zip(rows, pairs, strict=True):
+        key = (r.day, "fast" if r.fast else "slow")
+        directions[key][direction(a) + "/" + direction(b)] += 1
+        first = min((a, b), key=lambda x: x.tag)
+        bins[key].add((first.t + 2*parent.SEC) // (300*parent.SEC))
+    for key, count in sorted(directions.items()):
+        print(*key, "A/B before onset", dict(count), "5-min bins", sorted(bins[key]))
 
 
 def main():
@@ -131,6 +160,7 @@ def main():
         g = fast[:, j] - fast[:, -1]
         print(name, "fast wins/ties/losses", sum(g > 1e-12), sum(abs(g) <= 1e-12), sum(g < -1e-12))
     rotations(rows)
+    checks(rows, pairs, traces)
     if args.details:
         print("pair A/B fast clean u v actual hold linear damp always history cue")
         for r in rows:
