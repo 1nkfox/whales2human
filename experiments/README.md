@@ -1082,3 +1082,7 @@ are built in. The recording lead line gives date code, n, number below
 For duration.py and duration_motion.py append --attachment for the
 original scores or --strict to exclude nominal equality at 30 seconds.
 The lead line appears in duration.py. The transfer script is unchanged.
+
+## Spectral outcome selection
+
+[T-58 / T-168 audit, commands and exact checks](runs/2026-12-20-spectral-selection/RUN.md): missing outcomes, two copy rules and a cross-table provenance check. No original recordings or source rows are distributed.

@@ -71,4 +71,3 @@ if __name__=='__main__':
         **{t:[r for r,dt in zip(rows,tags) if dt==t] for t in sorted(set(tags))}}
     print(json.dumps({name:{'binary':solve(rs,known,True),'arbitrary':solve(rs,known,False)}
                       for name,rs in by.items()},sort_keys=True,indent=2))
-

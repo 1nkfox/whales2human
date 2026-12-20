@@ -81,4 +81,3 @@ if __name__=='__main__':
             a,p,b,av,pv,bv,*_=row.split();expected.append((int(a),int(p),int(b),av,pv,bv))
         assert sorted(expected)==k, 'source keys differ'
         print('all keys agree')
-

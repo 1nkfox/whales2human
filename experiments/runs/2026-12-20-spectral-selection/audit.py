@@ -163,4 +163,3 @@ if __name__=='__main__':
         with open(sys.argv[2],'w') as f:
             for a,p,b,lag,busy in rows:
                 print(a.i,p.i,b.i,a.v,p.v,b.v,a.tag,b.tag,int(busy),sep='\t',file=f)
-
