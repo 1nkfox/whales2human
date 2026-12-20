@@ -1590,3 +1590,25 @@ groups, and mean control error minus actual error. Expect 465027 and
 201364 combinations at least as good as observed, then 168719 for the
 strict Gulf repeat. The three differences in metres give source-only
 minus observed, source-only minus grouped, and grouped minus observed.
+
+## T-299 First search gap
+
+Save [S299R Supplement_data.csv](../SOURCES.md#s299r-regular-search-trains)
+outside the repository. Python 3.11+ standard library, no manual
+decisions. See [plan](first-gap-plan.md) and [results](../theories/failed/first-gap.md).
+
+```sh
+python -I experiments/first_gap.py ../Supplement_data.csv --rows
+```
+
+Expect 399 distinct overruns, 20 eligible boundary comparisons,
+33 and 88 forecasts. Mean error increases by .397 and 31.944 ms.
+Scores give n, distinct donors, wins, losses and mean absolute
+errors in ms for context, updated, median, last, opposite and rotated.
+Clock variants append signed shifts in ms (positive shifts use
+the suffix 2000). Block lines give count and extremes of savings.
+Row lines show recipient tag, ten-minute block, B and A source
+IDs from the unnamed column, lead in ms, context, signed adjustment,
+B first interval and saving in seconds. Edge lines give tag, three
+source IDs, compatibility with the previous and next boundaries
+then proximity to each pause. One means compatible or close.

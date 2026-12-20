@@ -27,6 +27,9 @@ class Train(NamedTuple):
     def contained(self):
         return self.count >= 2 and round(self.gap*1000000) <= (self.end-self.start)*1000
 
+    def detector_limits(self):
+        return 5 <= self.count <= 5*(self.end-self.start)/1000
+
 
 class Trial(NamedTuple):
     tag: str
@@ -222,6 +225,8 @@ def main(path):
         report(day, rows)
         report("target contained", [r for r in rows if r.b.contained()])
         report("all contained", [r for r in rows if all(lookup[k].contained() for k in r.keys)])
+        report("detector limits", [r for r in rows if all(
+            lookup[k].detector_limits() for k in r.keys)])
         for role, keys in (("B", slice(0, 3)), ("A", slice(3, 7))):
             print(day, role, "past decision", sum(any(
                 lookup[k].start+round(1000*lookup[k].gap) > r.b.start
