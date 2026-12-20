@@ -130,7 +130,7 @@ def score(rows, label):
     print(label, n, len(marked), sum(marked > 0), sum(marked > 5),
           sum(residual[flags == 0] > 0), *result.round(7),
           hits, len(left)*len(right), round(.2-np.mean(marked > 0), 7))
-    return result
+    return result, (left/n, right/n)
 
 
 def calibration(forecasts):
@@ -156,9 +156,16 @@ def main(path, details):
     forecasts = list(predict(trials, details))
     for guard in (False, True):
         scores = []
+        rng = np.random.default_rng(318)
+        shifted = np.zeros(100000)
         for e in PAIRS:
             rows = [(r, w) for r, w in forecasts if r.exp == e and (not guard or r.prior <= 5)]
-            scores.append(score(rows, ("guard" if guard else "all")+str(e)))
+            result, changes = score(rows, ("guard" if guard else "all")+str(e))
+            scores.append(result)
+            for choices in changes:
+                shifted += rng.choice(choices, size=len(shifted))
+        actual = sum(s[1]-s[0] for s in scores)
+        print("joint rotations", guard, sum(shifted <= actual+1e-9), len(shifted))
         print("equal", guard, np.mean(scores, axis=0).round(7))
         print("drop", guard, [round(float(np.mean(np.delete(
             np.array(scores)[:, 0]-np.array(scores)[:, 1], i))), 7) for i in range(4)])
