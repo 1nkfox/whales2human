@@ -1,0 +1,89 @@
+# Will the tag wearer take the next turn after a local rhythm?
+
+@Waland2 with OpenAI Codex · exploratory · before scoring
+
+[T02](../theories/current/shared-rhythm.md) and [T-117](../theories/failed/azores-turn.md)
+motivate predicting the next recorded speaker. Unlike [#189](https://github.com/DenisSergeevitch/whales2human/pull/189)
+(latency), [#204](https://github.com/DenisSergeevitch/whales2human/pull/204)
+(copying) or [#358](https://github.com/DenisSergeevitch/whales2human/pull/358)
+(depth), the **same** opening should shift the odds in opposite directions
+in two Eastern Caribbean vocal clans. Shared activity or recording bias
+could instead favor the same rhythm everywhere.
+
+## Forecast
+
+Use the first three gaps of an incoming coda, g1 to g3. At click four,
+put x = (g1 − g3)/(g1 + g3). Long then short, as in the start of
+1+1+3, gives positive x. Short then long, as in 2+1+1+1, gives negative
+x. Even spacing gives zero. These are proxies for full coda types.
+See [Vachon et al. 2022](https://doi.org/10.1098/rsos.211737).
+Check the contrast first in the 2005–12 [S01](../SOURCES.md#s01-dominica-dialogues)
+catalogue, averaging eligible x within date within unit, then equally
+over dates and units. Require EC1 > EC2 after every single unit deletion.
+Do not estimate the cue on any dialogue.
+
+Predict that B, the wearer, starts the **immediate next marked coda**
+rather than any nonwearer, conditional on a start in (0.1, 6] s after
+click four. Add x bits to B's log odds for EC1 and subtract x for EC2,
+a factor of two at the extreme. Compare no change and the opposite
+update. Keeping the EC1 sign on EC2 tests an acoustic preference
+independent of dialect. Only one EC2 date, so a pass cannot replicate
+a clan effect. The catalogue label describes the recording context.
+No real-time clan recognition, identified addressee or proof of hearing.
+
+## Records and guards
+
+Use [S19A](../SOURCES.md#s19a-retagged-deployment), one
+[T-37](../theories/current/entry-motion.md) view per date, and
+[S06](../SOURCES.md#s06-depth-and-posture) v2 at 10 Hz. Development
+106a, 114b, 119b, 061b, 078a, 085a, 090b, held out by whole date.
+Reserve 103a (12 April 2016) until after development and a rule freeze.
+Keep all six [spent dates](README.md#which-recordings-count) out.
+I have seen related aggregate results, file schemas, tag and unit
+counts and the catalogue key join, including 134/134 EC2 keys for
+103a. Check date, unit, gap agreement and label consistency. The
+two clans are in the same region. No Pacific recipient data enter.
+
+- Sort starts within REC, ties ambiguous. A = Focal 0, B = 1.
+  Require valid roles agreeing with Whale, fully stored positive gaps,
+  and ≥15 ms for each cue gap. Block any B credited to two tags
+  that day (equal count ≥4, all gaps within 2 ms), including in
+  histories and targets, before choosing the view. Audit against
+  S01 dialogue roles on development. Never skip a rejected target.
+- Exclude any other start from A onset through click four, other
+  clicks within 2 ms of a cue mark through that decision, and likely
+  copies (prior four marks with start within 1 s and all three gaps
+  within 2 ms). Block target onsets within 2 ms of a competing mark.
+  Require [T-37](entry_motion.py) sensor coverage and release buffer
+  through the target. Retrospective quality checks can use whole
+  rows. Missing or late marks are unknown. Log all abstentions.
+- History is starts in the same REC in the 12 s before A. No prior
+  mark is a distinct recorded state. Use counts, time since most
+  recent start and last start interval (12 s if unavailable) per
+  role, previous role, time since most recent B click by decision
+  (cap 12 s), and A's three sorted gaps and span. Include B depth,
+  pitch and their two-second changes at the last sample through
+  click four. The sorted gaps hide only order. Standardize on
+  training rows, fit ridge logistic with unpenalized intercept and
+  penalty 5 times sum of squared slopes on summed natural log loss.
+
+## Decision
+
+Score mean log loss in bits per turn, averaging dates equally. Count
+B next / scored, wins, misses, and list source rows and both probabilities
+with `python3 -I experiments/local_turn.py "$D" --details` and separately
+`--transfer` after freezing. Require ≥100 cases on ≥5 dates with ≥20 of
+each outcome in development, ≥10 and both outcomes for transfer.
+Nonpositive saving with support in either set retires the fixed rule.
+A candidate needs ≥.005 bits saved on each set, improvement on most
+development dates, positive savings after omitting each development
+date and refitting, and superiority to the reversed sign and to
+rotating x within REC (999 draws, add-one upper tail ≤.05 per set).
+Insufficient coverage or mixed evidence otherwise leaves it inconclusive.
+
+Report an optimistic bound by letting a common nonnegative strength
+replace one on the same predictions. Challenge timing with a 0.5 s
+minimum lead and remove overlaps with B's earlier call. Check whether
+conditioning on B's prior rhythm or grouping by wearer changes the
+answer. Independently reconstruct the decisive rows and arithmetic.
+No optimizing on held-out cases or promotion without fresh observations.
