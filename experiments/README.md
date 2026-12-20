@@ -743,6 +743,30 @@ minute and augmented least squares with reordered features agreed on
 all 1,083 keys and both sets of predictions and savings within .00000051.
 A fresh environment reproduced the printed results. No manual joins.
 
+## Search level
+
+[Plan and changes](search-level-plan.md) · [Results and controls](../theories/failed/search-level.md)
+· [Credits](../SOURCES.md#s299r-regular-search-trains). Set D to an empty
+external directory. Standard library only, tested on Python 3.14.8.
+No manual choices.
+
+```sh
+mkdir -p "$D"
+table="$D/Supplement_data.csv"
+curl -fLsS --retry 2 https://raw.githubusercontent.com/Saana-I/MaskingIndicators/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv -o "$table"
+python3 -I experiments/search_level.py "$table" --details > "$D/paired.log"
+python3 -I experiments/search_level_check.py "$table" "$D/paired.log"
+python3 -I experiments/search_level_transfer.py "$table"
+grep -v '^case ' "$D/paired.log"
+```
+
+Case columns are B tag, B and A row keys from the first source column,
+half-hour block, History, Context, soft A, soft B, target quality,
+B previously above its soft threshold and both latest BP. Expect 812
+matches. July 1 and 5 Context → update Brier .197010 → .197229
+and .243505 → .241641. The last check uses no cross-tag pairs and
+reports 559/684 vs 853/3,498 soft openings on the other tags.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).
