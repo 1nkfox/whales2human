@@ -68,4 +68,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #188](https://github.com/DenisSergeevitch/whales2human/pull/188). No discovery changed. All 27 [recent pairs](theories/current/guadeloupe.md) off Guadeloupe reused an arrival.
 
+*Reviewed 2026-12-20 in [PR #195](https://github.com/DenisSergeevitch/whales2human/pull/195). No discovery changed. [Following the partner’s recorded level](theories/failed/sparring-level.md) increased error on both primary plots.
+
 *Reviewed 2026-12-20 in [#248](https://github.com/DenisSergeevitch/whales2human/pull/248). No discovery changed. [Pooled roles and local numbers](theories/failed/hidden-turns.md) give opposite forecast rankings on disjoint pairs. Neither identifies individual callers independently.*
