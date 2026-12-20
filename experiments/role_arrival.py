@@ -53,8 +53,11 @@ def shared_calls(path, tolerance=0.001, drop_ambiguous=True):
     return recordings
 
 
-def qualifying(calls, window=WINDOW, value="d", adjacent=False, band=(0.0, float("inf")), second_path=True):
-    """Pairs of one recording as (i, j, contrast, seconds apart on A). Labels play no part."""
+def qualifying(calls, window=WINDOW, value="d", adjacent=False, band=(0.0, float("inf")), second_path=True,
+               drift=0.0):
+    """Pairs of one recording as (i, j, contrast, seconds apart on A). Labels play no part.
+
+    A drift allowance in seconds per second apart is taken off the contrast."""
     found = []
     for i, j in combinations(range(len(calls)), 2):
         p, q = calls[i], calls[j]
@@ -64,7 +67,7 @@ def qualifying(calls, window=WINDOW, value="d", adjacent=False, band=(0.0, float
         if (second_path and apart <= SECOND_PATH and len(p["gaps_a"]) == len(q["gaps_a"])
                 and all(abs(u - v) < 0.002 for u, v in zip(p["gaps_a"], q["gaps_a"]))):
             continue
-        found.append((i, j, round(abs(p[value] - q[value]) * 1e4), apart))
+        found.append((i, j, round(abs(p[value] - q[value]) * 1e4) - round(drift * apart * 1e4), apart))
     return found
 
 
@@ -276,6 +279,16 @@ def planned_checks(path, recordings, items):
     for date, group in sorted(by_date([i for i in fine if i["informative"]]).items()):
         print(f"  {date}: {len(group)} recordings | {text(pool(group))}")
     print(f"  leaving out 2015-04-01: {scored([i for i in fine if i['key'][0] != '2015-04-01'], 5)[0]}")
+    print("Added after the planned count: the tag motion allowance of #81, 2 ms plus 6 ms per second apart")
+    moving = analyse(recordings, drift=tto.DRIFT)
+    print(f"  {sum(i['informative'] for i in moving)} informative recordings: {text(pool(moving))}")
+    for item in moving:
+        for i, j, beyond, apart in item["pairs"]:
+            if beyond > SEPARATED:
+                p, q = item["calls"][i], item["calls"][j]
+                print(f"  {item['key'][0]} rows {p['row_a']}/{p['row_b']} and {q['row_a']}/{q['row_b']}: "
+                      f"{kind(item['labels'][i], item['labels'][j])}, {apart:.2f} s apart, "
+                      f"{beyond / 10:.1f} ms beyond the allowance")
 
 
 if __name__ == "__main__":

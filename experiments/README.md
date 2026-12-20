@@ -2717,4 +2717,5 @@ Expect **319** calls in **41** recordings and **526** qualifying pairs, with **3
 - The first line is a synthetic check: two labelled sources 5 ms apart must score a gap of 1.
 - The script checks [the counts per recording](role-arrival-recordings.csv). `--write` regenerates them. `max_contrast_ms` is the largest contrast among qualifying pairs.
 - `--pairs FILE` writes every qualifying pair as tags, recordings, row on A and B of the earlier and the later call, contrast in units of 0.1 ms, and `different`, `same` or `mixed`. Keep that file outside the checkout. An independent implementation matched all 526 lines.
-- The shuffle uses a fixed seed, so p values repeat exactly. The last block, a 0.5 ms contrast, was added after the planned count.
+- The shuffle uses a fixed seed, so p values repeat exactly.
+- The last two blocks were added after the planned count. With a 0.5 ms contrast expect 57/134 against 36/219. With the [tag motion allowance](../theories/current/role-arrival.md#the-rule-had-no-allowance-for-tag-motion) of 2 ms plus 6 ms per second expect **1/162** against 0/344, rows 2720/2790 and 2721/2791.

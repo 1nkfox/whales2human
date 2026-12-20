@@ -1,16 +1,18 @@
-# T-395 · Do different role labels arrive from different directions?
+# T-395 · Do different role labels reach two tags with different arrival differences?
 
-[@gulldan](https://github.com/gulldan) · [PR #395](https://github.com/DenisSergeevitch/whales2human/pull/395) · builds on [PR #81](https://github.com/DenisSergeevitch/whales2human/pull/81) and its [two-tag check](two-tag-order.md) · related [#21](https://github.com/DenisSergeevitch/whales2human/pull/21), [#35](https://github.com/DenisSergeevitch/whales2human/pull/35), [#66](https://github.com/DenisSergeevitch/whales2human/pull/66), [#71](https://github.com/DenisSergeevitch/whales2human/pull/71), [#297](https://github.com/DenisSergeevitch/whales2human/pull/297) · [Reproduce](../../experiments/README.md#roles-and-arrival-difference)
+[@gulldan](https://github.com/gulldan) · [PR #395](https://github.com/DenisSergeevitch/whales2human/pull/395) · stacks on [PR #81](https://github.com/DenisSergeevitch/whales2human/pull/81) and its [two-tag check](two-tag-order.md) · related [#14](https://github.com/DenisSergeevitch/whales2human/pull/14), [#21](https://github.com/DenisSergeevitch/whales2human/pull/21), [#35](https://github.com/DenisSergeevitch/whales2human/pull/35), [#66](https://github.com/DenisSergeevitch/whales2human/pull/66), [#71](https://github.com/DenisSergeevitch/whales2human/pull/71), [#158](https://github.com/DenisSergeevitch/whales2human/pull/158), [#297](https://github.com/DenisSergeevitch/whales2human/pull/297) · [Reproduce](../../experiments/README.md#roles-and-arrival-difference)
 
-**In the one recording where two tags could clearly tell sources apart, the role labels agreed with them in all 45 pairs of calls. In 37 of 41 recordings no two calls differed by more than 2 ms, so no label could be tested there.** The planned rule returns "roles track arrival difference". We hold the claim to that one recording on 1 April 2015. Without that date the gap falls from 0.40 to 0.03. Exploratory, on recordings already examined.
+**In one recording the arrival difference went with the role label in all 45 pairs of calls. Only one of those pairs clears a worst-case allowance for tag motion, and it is the pair [#81](https://github.com/DenisSergeevitch/whales2human/pull/81) already reported. In 37 of 41 recordings no two calls differed by more than 2 ms, which says nothing about the labels.** The planned rule returns "roles track arrival difference". It carried no allowance for tag motion, and without 1 April 2015 its gap falls from 0.40 to 0.03. Exploratory, on recordings already examined.
 
 ## What an arrival difference can say
 
-Nearly every test here trusts the `Whale` column of the [dialogue table](../../SOURCES.md#s01-dominica-dialogues) to say that two calls came from two animals. On five dates two tags recorded the same calls. One call reaches the two tags at slightly different times, and that **arrival difference** depends on where the sound came from. It owes nothing to the annotators' role numbers.
+Nearly every test here trusts the `Whale` column of the [dialogue table](../../SOURCES.md#s01-dominica-dialogues) to say that two calls came from two animals. On five dates two tags recorded the same calls. One call reaches the two tags at slightly different times, and that **arrival difference** depends on where the sound came from and where the tags were. It owes nothing to the annotators' role numbers.
 
-- An arrival difference marks a direction, more exactly a difference in path length to the two tags. **It does not name a whale.**
-- **Equal arrival differences do not prove one animal.** Two animals can lie at the same path difference, and tags close together make every source look alike.
-- Unequal differences show two source positions only if both paths are direct and the marks are right.
+- **It does not mark a direction and does not name a whale.** With two receivers at unknown positions it only limits the source to a surface.
+- **Equal arrival differences show neither one place, one bearing, close tags nor one animal.** Sources at different places can share one path difference.
+- **Unequal differences beyond mark error show different source positions only if both paths are direct and the tags did not move between the two calls.**
+
+The plan said an arrival difference marks a direction. That was wrong and is corrected here.
 
 ## What we counted
 
@@ -25,7 +27,7 @@ Two calls of one recording qualify as a pair when they start within 10 s on the 
 | 2016-05-12 | sw133a/b | 9 | 2 | 2 | 10 |
 | **Total** | | **319** | **41** | **37** | **526** |
 
-The 526 pairs are 162 different, 344 same and 20 mixed. No pair was set aside as a possible second path. The score uses the four recordings that had any contrast.
+The 526 pairs are 162 different, 344 same and 20 mixed. No pair was set aside as a possible second path. The score uses the four recordings that had any pair above 2 ms.
 
 | Recording on A · on B | Date | Calls | Different roles, separated | Same role, separated | Mixed |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -39,6 +41,14 @@ With role labels shuffled inside each recording, 25.2% of different-role pairs a
 
 **Planned rule: roles track arrival difference.** All four conditions hold. The gap is at least 0.20, p is below 0.01, and the gap is positive on both dates with ten pairs of each kind. Two of 319 calls (0.6%) had click-by-click arrival differences spanning over 1 ms, with a median span of 0.14 ms, so the marks are fine enough for a 2 ms rule.
 
+## The rule had no allowance for tag motion
+
+A pair more than 2 ms apart shows two source positions only if the tags stayed put between the two calls. The plan used a flat 2 ms and relied on same-role pairs to show how much one source drifts. [#81](https://github.com/DenisSergeevitch/whales2human/pull/81) used a stricter allowance: 2 ms plus 6 ms for each second between the calls.
+
+**Applied here after counting, one pair of 526 remains.** It is rows 2720/2790 and 2721/2791 on 1 April 2015, different roles, 0.06 s apart, 3.9 ms beyond the allowance. #81 had already reported it. No same-role pair remains.
+
+So pair by pair this audit adds nothing to #81 under that allowance. What it adds is the pattern in one recording of 15 calls. The arrival difference went with the label in every pair, 25 of 25 against 0 of 20. Motion would have to move the tags back and forth in step with the labels to produce that. This is an argument about one recording. It is not a demonstration for any single pair.
+
 ## Why the claim stays with one recording
 
 - **One recording supplies 25 of the 29 separated different-role pairs.** There the two label groups never mix: 25 of 25 against 0 of 20.
@@ -46,17 +56,13 @@ With role labels shuffled inside each recording, 25.2% of different-role pairs a
 - **The date condition passed narrowly.** On 31 March 2015 the shares were 4 of 36 and 4 of 58, a gap of +0.042. The rule asked only for a positive sign.
 - **31 March has the most calls and shows no clear relation.** It holds 174 of the 319 shared calls.
 
-So the labels are confirmed against a physical measure for one tag pair on one day. They are neither confirmed nor contradicted elsewhere.
+So the labels agree with arrival differences for one tag pair in one recording, if the tags did not move in step with them. They are neither confirmed nor contradicted elsewhere.
 
-## Where nothing could be told
+## Equal arrival differences show nothing
 
-**In 37 of 41 recordings no two calls were more than 2 ms apart.** Four of these had no qualifying pair at all. Fifteen held different-role pairs, 99 in total, none more than 1.5 ms apart. Three readings fit and this table cannot choose between them.
+**In 37 of 41 recordings no two calls were more than 2 ms apart.** Four of these had no qualifying pair at all. Fifteen held different-role pairs, 99 in total, none more than 1.5 ms apart.
 
-1. The tags were too close together for any source to stand out.
-2. The sources lay at one path difference, for instance far away in one direction.
-3. One source carried two role labels.
-
-As an illustration only, with assumed sizes: for two tagged whales calling to each other, the contrast is the two head-to-other-tag paths minus the two head-to-own-tag paths, divided by the speed of sound. With 4 m from head to tag, two animals swimming side by side closer than about 3.8 m give less than 2 ms. The table holds no positions, so this is not a measurement.
+This does not show that the tags were close, that the calls came from one place or that one animal carried two labels. Any of these would give it, and so would separate sources that happen to share one path difference. These 37 recordings neither support nor contradict the labels.
 
 ## One role, two arrival differences
 
@@ -70,7 +76,7 @@ A same-role pair more than 2 ms apart within 10 s counts against the idea that a
 | 2015-03-31 | 2135/2420 | 2136/2421 | 3/4 | 3.7 ms | 6.94 s |
 | 2015-03-31 | 2201/2489 | 2205/2493 | 3/3 | 2.4 ms | 7.54 s |
 
-Three involve one call, rows 2135/2420. The counts are the same when the arrival difference is the median over clicks, so a single misplaced first mark does not explain them. That leaves two animals under one label, a mark on a reflected path on one tag, or movement of a few metres between calls. For scale, in the same four recordings 81 same-role pairs and 33 different-role pairs lay within 1.0 ms.
+Three involve one call, rows 2135/2420. The counts are the same when the arrival difference is the median over clicks, so a single misplaced first mark does not explain them. That leaves two animals under one label, a mark on a reflected path on one tag, or movement of the caller or a tag by a few metres between calls. None of the five clears the motion allowance. For scale, in the same four recordings 81 same-role pairs and 33 different-role pairs lay within 1.0 ms.
 
 ## Planned checks
 
@@ -103,7 +109,7 @@ Each line changes one rule. The recordings with contrast are redrawn for that ru
 
 ## Added after counting
 
-Not part of the rule. A finer contrast of 0.5 ms makes 20 of 41 recordings usable. Pooled, 57 of 134 different-role pairs against 36 of 219 same-role pairs are separated, a gap of +0.261, p = 0.0001.
+Two checks came after the planned count and are not part of the rule. The first is the motion allowance above, added at the track owner's request. The second is a finer contrast of 0.5 ms, which gives 20 of 41 recordings a pair above the threshold. Pooled, 57 of 134 different-role pairs against 36 of 219 same-role pairs are separated, a gap of +0.261, p = 0.0001.
 
 | Date | Recordings with contrast | Different roles, separated | Same role, separated | Gap |
 | --- | ---: | ---: | ---: | ---: |
@@ -115,19 +121,28 @@ Not part of the rule. A finer contrast of 0.5 ms makes 20 of 41 recordings usabl
 
 Without 1 April the gap is +0.050, p = 0.10. The finer rule repeats the planned picture. 1 April carries the relation across five recordings, and 31 March shows none across ten.
 
+## How this differs from earlier checks
+
+- **[#14](https://github.com/DenisSergeevitch/whales2human/pull/14), merged.** For nearby calls credited to opposite wearers, the [paired descent page](paired-descent.md) found the expected sign of the arrival offset in 10 of 11 comparisons on 29 April 2014, 3 of 3 on 19 March 2015 and 3 of 3 on 31 March 2015, the last with margins of 0.2 to 0.5 ms. That is a sign for wearer credits on three dates, with no same-role comparison and no null. This audit takes every role contrast, compares it with same-role pairs and shuffled labels, and adds 1 April 2015, the date that carries the result.
+- **[#21](https://github.com/DenisSergeevitch/whales2human/pull/21), [#66](https://github.com/DenisSergeevitch/whales2human/pull/66) and [#158](https://github.com/DenisSergeevitch/whales2human/pull/158)** compare role numbers with each other across tags or over time. #158 left 1 conflict in 76 strict checks. They ask whether labels agree with labels.
+- **[#71](https://github.com/DenisSergeevitch/whales2human/pull/71), [#176](https://github.com/DenisSergeevitch/whales2human/pull/176) and [#192](https://github.com/DenisSergeevitch/whales2human/pull/192)** compare roles with pulse spacing inside clicks, which belongs to the animal. Arrival difference belongs to the positions.
+- **[#297](https://github.com/DenisSergeevitch/whales2human/pull/297)** noted after scoring that calls credited to opposite wearers reached the tags with almost the same delay. The 99 different-role pairs without contrast are that observation under a fixed rule.
+- **[#81](https://github.com/DenisSergeevitch/whales2human/pull/81)** found one pair clearing the motion allowance among 37 close pairs. Under the same allowance this audit finds that pair and no other among 526.
+
 ## How the plan's wording was read
 
 The second implementation worked from the plan alone and reported three places where the text allowed two readings. None was changed after counting.
 
 - **"Ten pairs of each kind"** was read as different-role and same-role pairs, the two kinds in the score. If mixed pairs were a third kind, no date would have ten of each and the rule would return inconclusive.
 - **"No separated pair of any kind"** was read over qualifying pairs within 10 s. By the second implementation's count, taking any two calls of a recording would add five recordings and give 29 of 70 against 5 of 120, a gap of +0.373.
+- **Tag motion** was left to the comparison with same-role pairs. The plan named drift as a rival but wrote no allowance for it. The stricter allowance of #81 is applied above, after counting.
 - **The planned checks** redraw the recordings with contrast for each rule. The second implementation also kept the original four, and every defined gap stayed positive.
 
 ## Verification and next test
 
-Claude Code wrote the plan, the script and this report. A second implementation, written from the [plan as committed](https://github.com/gulldan/whales2human/blob/693e62a/theories/current/role-arrival.md) without reading the script, used exact decimal arithmetic and its own matching code. It recovered all 319 shared calls with arrival differences equal to within rounding error, all 41 recordings and **all 526 pairs with the same contrast and label**. It also matched the thresholds, windows, bands, adjacent calls, median over clicks, left-out dates and role 1 check, the five same-role pairs and each condition of the rule. It did not run the looser copy rule or the rotation, which the plan described too loosely to rebuild. Its own 10,000 shuffles gave p = 0.0001 against 0.0002 here. It is not in the tree. The script's `--pairs` option regenerates the list for anyone repeating the comparison. Both check arithmetic on the same annotations. Neither is a replication.
+Claude Code wrote the plan, the script and this report. A second implementation, written from the [plan as committed](https://github.com/gulldan/whales2human/blob/693e62a/theories/current/role-arrival.md) without reading the script, used exact decimal arithmetic and its own matching code. It recovered all 319 shared calls with arrival differences equal to within rounding error, all 41 recordings and **all 526 pairs with the same contrast and label**. It also matched the thresholds, windows, bands, adjacent calls, median over clicks, left-out dates and role 1 check, the five same-role pairs and each condition of the rule. It did not run the looser copy rule or the rotation, which the plan described too loosely to rebuild, nor the motion allowance, which came later. Its own 10,000 shuffles gave p = 0.0001 against 0.0002 here. It is not in the tree. The script's `--pairs` option regenerates the list for anyone repeating the comparison. Both check arithmetic on the same annotations. Neither is a replication.
 
-The strongest limitation is geometry. The audit speaks for the four recordings where the tags could separate anything, and for one where they did so clearly. An arrival difference cannot say which whale called, and equal differences cannot say that one animal did.
+The strongest limitation is that the planned rule assumed the tags stayed put between two calls. With the allowance of #81 for tag motion, one pair of 526 remains. Beyond that, an arrival difference limits a source to a surface and cannot say which whale called, and equal differences show nothing.
 
 The next decisive evidence is independent localization of the same calls on an array or a towed pair with known spacing, with caller assignments made blind to it. On these tags, pulse spacing as in [#71](https://github.com/DenisSergeevitch/whales2human/pull/71) could be compared with arrival difference on the 99 different-role pairs that showed no contrast.
 
@@ -143,12 +158,13 @@ Already seen before this plan:
 - An earlier working session for the same owner printed the arrival difference of **every shared call**, per recording, with its role on each tag. No share, threshold or null below was computed from that listing, but the rule was written knowing the 30 of 37.
 - The exploratory note in [#297](https://github.com/DenisSergeevitch/whales2human/pull/297) that calls credited to opposite wearers reached the tags with almost the same delay.
 - For this plan only column names, recording identifiers, role value counts and the number of decimals in the start times were read.
+- Added to this list after scoring: the pulse-spacing check on the same 37 pairs in [#81](https://github.com/DenisSergeevitch/whales2human/pull/81), where 21 pass its two-view rule, and the `audit()` output of `two_tag_order.py` had also been read before the plan. The sign diagnostic of [#14](https://github.com/DenisSergeevitch/whales2human/pull/14) and the label check of [#158](https://github.com/DenisSergeevitch/whales2human/pull/158) were read only afterwards.
 
 Thresholds come from earlier pages and were not tuned: 2 ms is the source screen of #81, 10 s the reply window of [#35](https://github.com/DenisSergeevitch/whales2human/pull/35).
 
 ## Rules fixed before counting
 
-Unchanged from the [plan committed at 693e62a](https://github.com/gulldan/whales2human/blob/693e62a/theories/current/role-arrival.md), before the script existed.
+Unchanged from the [plan committed at 693e62a](https://github.com/gulldan/whales2human/blob/693e62a/theories/current/role-arrival.md), before the script existed. Its line on recordings with no contrast offers close tags or one path difference as the reasons. The sections above correct that: such recordings show nothing.
 
 **Input.** [S01](../../SOURCES.md#s01-dominica-dialogues) at SHA-256 `1856c8bf…5da2`. Row numbers count the header as row one. Tag is the first six characters of `REC`. Role is `Whale`, start is `TsTo`, gaps are `ICI1` to `ICI(nClicks−1)`.
 

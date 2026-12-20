@@ -134,4 +134,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 by @gulldan in [#81](https://github.com/DenisSergeevitch/whales2human/pull/81). No discovery changed. The [two-tag check](theories/current/two-tag-order.md) had one conditional April example and no reliable forecast gain. The [May replay](theories/current/two-tag-order.md#replay-on-20-may-2018) had no qualifying pair.*
 
-*Reviewed 2026-12-21 in [#395](https://github.com/DenisSergeevitch/whales2human/pull/395). No discovery changed. [T-395](theories/current/role-arrival.md) found role labels matching arrival differences in one two-tag recording and no contrast to test in 37 of 41. It is an audit of labels on recordings already examined.*
+*Reviewed 2026-12-21 in [#395](https://github.com/DenisSergeevitch/whales2human/pull/395). No discovery changed. [T-395](theories/current/role-arrival.md) found the arrival difference going with the role label in one two-tag recording, one pair clearing the allowance for tag motion and no contrast in 37 of 41 recordings. It is an audit of labels on recordings already examined.*
