@@ -111,3 +111,22 @@ five-minute history, and require the mark itself to fall inside
 its measured span. On already-rising exclusion also apply the
 condition to candidate controls. Use controls at other points on
 the trace to audit the fixed predictions, never to fit them.
+
+## Challenges after the first losses
+
+All 12 leading-edge decisions, grouped by the nine marks, lost
+189.172 → 191.947 m on average. At seven pixels 13 matched
+decisions lost 108.740 → 116.361 m. Six pixels showed a small
+gain. For a post hoc upper bound, check every possible fixed
+reduction with the zero floor. Absolute error is piecewise linear
+in the reduction. Check all knots (zero, each predicted depth,
+each nonnegative prediction minus observation) at both endpoints
+and in the six-pixel check. Verify marks with a different PDF
+reader and reconstruct decisions from B's time grid.
+
+The caption's missing audio time for c does not explicitly identify
+a clock. The elapsed interval contains blue ink and later releases
+also show activity. Check controls excluding it plus both possible
+wall-clock readings (S95T starts vs two hours earlier in #157).
+No pressure outcome depends on audio coverage. Keep the primary
+elapsed exclusion. Check how often matched controls repeat.
