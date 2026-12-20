@@ -128,3 +128,18 @@ Also count how often an arbitrary integer-second displacement of all
 four identical peak picks near coda marks in CETI23-225. Compare zero
 to all 129 nonzero rotations. This challenges incidental peak reuse
 in dense coda regions. It cannot certify the clock or a signal path.
+
+## After the crop diagnostic · What does the clock recover?
+
+At 50d0bb3 only CETI23-225 passed. The best even-second choice was
+20 s with 80/87 peaks strongest, and odd seconds gave 86/92 vs
+5/94 at zero. One of the 129 circular shifts produced 53 shared peaks.
+Check **without wrapping** how many B rows in [20, 20 + duration)
+land within 2 ms of coda annotations and how many pick the same peak.
+Show ±50 ms offsets, half-millisecond and one-millisecond tolerances,
+distinct series and a multi-click example. Check odd-second winners
+separately for B marks farther than 2 ms from every coda. If association
+with annotated codas drove the match, there may be no independent
+clock check left. Also compare the raw PCM absolute peak and give
+the range of times across matched clicks. This is a reuse audit
+on observed data. No revised behavioral forecast.
