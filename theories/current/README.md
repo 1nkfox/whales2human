@@ -16,7 +16,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | [T-158 · Same or different caller](partner-switch.md) | Compare replies to similar openings from two independently localized senders for the same recipient. |
 | [T-176 · Alternating voices](alternating-voices.md) | Check whether pulse intervals distinguish repeated callers on independently localized pairs, with two receiver views. |
 | [T03 · May waveform audit](may-boundaries.md) | A search missed a marked continuation. Test recovery on independently localized calls. |
-| [T-PRNUM · Chorus join](chorus-join.md) | New tags annotated for all voices, with five or more overlaps between other whales on each of two dates. Here only one date qualified: 9/26 wearer starts after overlaps vs 111/345 after single codas. |
+| [T-PRNUM · Chorus join](chorus-join.md) | New tags annotated for all voices, with five or more overlaps between other whales on each of two dates. Here only one date qualified: 8/25 wearer starts after overlaps vs 106/340 after single codas (post hoc fixes; first scored 9/26 vs 111/345). |
 | [T-246 Buzz endings](buzz-ends.md) | New simultaneous tags with measured arrivals and enough matched endings in both directions. |
 | [T-387 Third gap transfer](gap-transfer.md) | All 24 cue assignments preserved the four April gains. Seek more independently localized turns per recording. |
 

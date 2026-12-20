@@ -2648,7 +2648,36 @@ python3 -m venv "$D/chorus-env"
 python3 -I experiments/chorus_join_check.py "$D" --cases check.tsv --shuffles 0
 ```
 
-The scorer prints the tag dates from the S01 `Date` column, 457
+```sh
+"$D/chorus-env/bin/python" -I experiments/chorus_join.py --self-test
+python3 -I experiments/chorus_join_check.py --self-test
+```
+
+Both self-tests cover the post hoc review fixes (see the
+[revisions](../theories/current/chorus-join.md#post-hoc-revisions-after-review)).
+
+**Current version (post hoc review fixes applied).** The scorer prints
+the tag dates from the S01 `Date` column, one incomplete gap vector
+(sw061b row 396, 54 clicks, 40 stored gaps, end unknown), 457 flagged
+cross-view duplicate rows (281 wearer rows), then the reconciled
+exclusions: development 1,876 = 1,497 excluded (18 coda end unknown)
++ 379 retained (26 overlapped, 353 single; 365 known, 14 unknown),
+later 634 = 544 + 90 (0 overlapped). Known development cases:
+overlapped 8/25 and single 106/340. Expect a date-mean Brier gain of
+−0.001892156 (3/6 dates positive, coefficient positive in 1/6 folds),
+a tag-stratified MH difference of +0.013293179 (date bootstrap 95%
+−0.0872 to +0.2279), shuffle p = 0.8670, a dominant-date refit gain
+of −0.004891161 with MH −0.004888268, coverage bounds −0.000855532 /
++0.013196173 (unknown = 1) and −0.001865705 / +0.015955373 (unknown =
+0), the descriptive close-succession class 30/53 (MH overlapped −
+close −0.227717671) and `VERDICT (development): evidence gap`. Only
+2015-03-02 has five or more overlapped known cases. The checker writes
+the same 2,510 dispositions (`sort cases.tsv | diff - <(sort check.tsv)`
+prints nothing) and the same gains, coefficients and MH values to nine
+decimals.
+
+**Earlier version (first scored, before the post hoc fixes; kept
+visible).** The scorer prints the tag dates from the S01 `Date` column, 457
 flagged cross-view duplicate rows (281 wearer rows), then the
 reconciled exclusions: development 1,876 = 1,491 excluded + 385
 retained (27 overlapped, 358 single; 371 known, 14 unknown), later

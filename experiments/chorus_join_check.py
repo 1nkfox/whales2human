@@ -2,10 +2,15 @@
 
 Written from the plan alone. Usage:
   python3 -I experiments/chorus_join_check.py INPUT_ROOT --cases OUT.tsv [--shuffles N]
+  python3 -I experiments/chorus_join_check.py --self-test
 
-Conventions: row = 1-based CSV line (header = 1). Gaps = ICI1..ICI(nClicks-1)
-(blank/NaN -> 0; columns beyond ICI40 do not exist and are omitted).
-end = TsTo + sum(gaps). Streams = (Tag, REC), sorted by (start, row).
+Conventions: row = 1-based CSV line (header = 1). Gaps = ICI1..ICI(nClicks-1).
+Post hoc (review fix 1): S19A stores at most ICI40. A row needing a gap that is
+not stored (beyond ICI40, blank or NaN) is "incomplete": its end is unknown,
+bounded below by the end of the recoverable prefix and, for a wearer row, above
+by the next wearer start on the same tag and REC (one whale cannot overlap
+itself); non-wearer bounds are +inf. Earlier version: missing gaps were 0.
+end = TsTo + sum(recoverable gaps). Streams = (Tag, REC), sorted by (start, row).
 Threshold comparisons use EPS = 1e-9 in the lenient direction; event-to-event
 comparisons (e.g. C.start < W.end) are exact.
 Shuffle null: random.Random(20261220); for each DEV date in order, the date's
@@ -23,7 +28,7 @@ S01 = ("S01/DominicaCodas.csv",
        "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45")
 DEV = ["2014-04-16", "2014-04-24", "2014-04-29", "2015-03-02", "2015-03-19",
        "2015-03-26", "2015-03-31"]
-REASONS = ["no focal label", "no recent wearer coda", "cue overlaps wearer coda",
+REASONS = ["no focal label", "coda end unknown", "no recent wearer coda", "cue overlaps wearer coda",
            "other voice still calling at t0", "overlap may be echo",
            "overlap with close voice", "partner overlaps wearer coda",
            "wearer already calling", "duplicate in history", "duplicate in target"]
@@ -52,10 +57,7 @@ def load(root):
     with open(os.path.join(root, S19A[0]), encoding="utf-8-sig", newline="") as fh:
         for line, r in enumerate(csv.DictReader(fh), start=2):
             n = int(float(r["nClicks"]))
-            gaps = []
-            for i in range(1, n):
-                v = fnum(r.get(f"ICI{i}", "0"))
-                gaps.append(0.0 if math.isnan(v) else v)
+            gaps = gaps_of(r, n)
             ipis = [v for v in (fnum(r.get(f"IPI{i}")) for i in range(1, 41))
                     if math.isfinite(v) and v > 0 and v != 65535]
             start = float(r["TsTo"])
@@ -64,7 +66,8 @@ def load(root):
             rows.append(dict(row=line, tag=r["Tag"], rec=r["REC"], n=n, gaps=gaps,
                              start=start, end=start + sum(gaps), role=focal,
                              ipi=statistics.median(ipis) if len(ipis) >= 3 else None,
-                             num=int(float(num)) if num else None, flag=False))
+                             num=int(float(num)) if num else None, flag=False,
+                             full=len(gaps) == n - 1))
     by_tag = defaultdict(Counter)
     for r in rows:
         if r["num"] in s01:
@@ -74,11 +77,35 @@ def load(root):
                 for t, c in by_tag.items()}
     for r in rows:
         r["date"] = tag_date.get(r["tag"], "unknown")
+    set_upper_ends(rows)
     return rows
 
 
+def gaps_of(r, n):
+    out = []
+    for i in range(1, n):
+        v = fnum(r.get(f"ICI{i}")) if i <= 40 else math.nan
+        if math.isnan(v):
+            break
+        out.append(v)
+    return out
+
+
+def set_upper_ends(rows):
+    wear = defaultdict(list)
+    for r in rows:
+        r["end_max"] = r["end"] if r["full"] else math.inf
+        if r["role"] == "w":
+            wear[(r["tag"], r["rec"])].append(r)
+    for s in wear.values():
+        s.sort(key=lambda r: (r["start"], r["row"]))
+        for i, r in enumerate(s):
+            if not r["full"] and i + 1 < len(s):
+                r["end_max"] = s[i + 1]["start"]
+
+
 def same_gaps(a, b):
-    return a["n"] == b["n"] and all(abs(x - y) <= 0.002 + EPS
+    return a["full"] and b["full"] and a["n"] == b["n"] and all(abs(x - y) <= 0.002 + EPS
                                     for x, y in zip(a["gaps"], b["gaps"]))
 
 
@@ -118,6 +145,11 @@ def build_cases(rows):
 
 def classify(C, s):
     t0 = C["end"]
+    if not C["full"]:
+        return "coda end unknown", {}
+    if any(x is not C and not x["full"] and x["start"] <= t0 and x["end_max"] >= t0 - 30 - EPS
+           for x in s):
+        return "coda end unknown", {}
     W = None
     for x in s:
         if x["role"] == "w" and x["end"] <= t0 and (W is None or x["end"] >= W["end"]):
@@ -272,12 +304,51 @@ def report_lodo(name, cases):
     return folds, mean
 
 
+# ---------- synthetic self-tests of the post hoc review fixes ----------
+def mk(row, role, start, gaps, ipi=3.0, n=None):
+    n = len(gaps) + 1 if n is None else n
+    r = dict(row=row, tag="t", rec="r", n=n, gaps=list(gaps), start=start,
+             end=start + sum(gaps), role=role, ipi=ipi, num=None, flag=False,
+             full=len(gaps) == n - 1, date="d")
+    r["end_max"] = r["end"] if r["full"] else math.inf
+    return r
+
+
+def self_test():
+    W = mk(1, "w", 1.5, [0.2] * 4)              # wearer 1.5-2.3
+    D = mk(2, "o", 3.0, [0.19] * 4, 4.0)        # 3.0-3.76
+    C = mk(3, "o", 3.5, [0.2] * 4, 5.0)         # 3.5-4.3
+    R = mk(4, "w", 5.3, [0.2] * 4)
+    Z = mk(5, "o", 14.3, [0.2] * 4, 6.0)
+    assert classify(C, [W, D, C, R, Z])[0] == "overlapped"
+    # fix 1: incomplete gap vectors
+    row = {f"ICI{i}": "0.1" for i in range(1, 41)}
+    assert len(gaps_of(row, 54)) == 40 and len(gaps_of(dict(row, ICI3="NaN"), 10)) == 2
+    Ci = mk(3, "o", 3.5, [0.2] * 4, 5.0, n=9)
+    assert classify(Ci, [W, D, Ci, R, Z])[0] == "coda end unknown"
+    Wi = mk(1, "w", 1.5, [0.2] * 4, n=60)
+    assert classify(C, [Wi, D, C, R, Z])[0] == "coda end unknown"
+    Di = mk(2, "o", 3.0, [0.19] * 4, 4.0, n=50)
+    assert classify(C, [W, Di, C, R, Z])[0] == "coda end unknown"
+    Wo, Wn = mk(8, "w", -60.0, [0.2] * 4, n=50), mk(9, "w", -40.0, [0.2] * 4)
+    set_upper_ends([Wo, Wn, W])
+    assert Wo["end_max"] == -40.0 and classify(C, [Wo, Wn, W, D, C, R, Z])[0] == "overlapped"
+    assert not same_gaps(Ci, dict(Ci))
+    print("checker self-test passed: incomplete gap vectors")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("root")
-    ap.add_argument("--cases", required=True)
+    ap.add_argument("root", nargs="?")
+    ap.add_argument("--cases")
     ap.add_argument("--shuffles", type=int, default=1000)
+    ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args()
+    if a.self_test:
+        self_test()
+        return
+    if not a.root or not a.cases:
+        ap.error("INPUT_ROOT and --cases are required")
     rows = load(a.root)
     flag_duplicates(rows)
     cases = build_cases(rows)
@@ -286,6 +357,9 @@ def main():
             y = "" if c["y"] is None else str(c["y"])
             fh.write(f"{c['tag']}\t{c['row']}\t{c['date']}\t{c['label']}\t{y}\n")
 
+    inc = [r for r in rows if not r["full"]]
+    print(f"incomplete rows (end unknown): {len(inc)} "
+          + " ".join(f"{r['tag']}:{r['row']}(n={r['n']},gaps={len(r['gaps'])})" for r in inc))
     print(f"flagged cross-view duplicate rows: {sum(r['flag'] for r in rows)}")
     for period, keep in (("development", lambda d: d in DEV), ("later (spent)", lambda d: d not in DEV)):
         cs = [c for c in cases if keep(c["date"])]

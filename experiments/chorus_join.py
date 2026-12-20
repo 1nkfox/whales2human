@@ -25,18 +25,25 @@ DEV = ["2014-04-16", "2014-04-24", "2014-04-29", "2015-03-02", "2015-03-19",
 H, LOOK, ACTIVE, SHORT, CLOSE = 3.0, 30.0, 30.0, 10.0, 2.0
 NEAR_VOICE, DUP = 0.10, 0.002
 EPS, LAM, SEED = 1e-9, 1.0, 20261220
-REASONS = ["no focal label", "no recent wearer coda", "cue overlaps wearer coda",
+MAXICI = 40  # S19A stores ICI1..ICI40 only
+REASONS = ["no focal label", "coda end unknown", "no recent wearer coda", "cue overlaps wearer coda",
            "other voice still calling at t0", "overlap may be echo",
            "overlap with close voice", "partner overlaps wearer coda",
            "wearer already calling", "duplicate in history", "duplicate in target"]
 
 
 class Coda:
-    def __init__(self, row, tag, rec, focal, start, gaps, ipi):
+    def __init__(self, row, tag, rec, focal, start, gaps, ipi, n=None):
+        # gaps: the recoverable inter-click gaps. If fewer than n - 1 are known
+        # (S19A keeps at most 40 ICIs) the coda is incomplete: self.end is only
+        # the end of the recoverable prefix (a lower bound) and end_hi an upper
+        # bound (post hoc, see bound_ends).
         self.row, self.tag, self.rec, self.focal = row, tag, rec, focal
         self.start, self.gaps, self.ipi = start, gaps, ipi
+        self.n = len(gaps) + 1 if n is None else n
+        self.complete = len(gaps) == self.n - 1
         self.end = start + sum(gaps)
-        self.n = len(gaps) + 1
+        self.end_hi = self.end if self.complete else math.inf
         self.flag = False
 
 
@@ -65,6 +72,18 @@ def iso(d):
     return f"{yy}-{int(mm):02d}-{int(dd):02d}"
 
 
+def read_gaps(r, n):
+    """Recoverable gaps ICI1..ICI(n-1); stops at the first gap that is not stored
+    (beyond ICI40, blank or NaN). Earlier version: missing gaps became 0."""
+    gaps = []
+    for k in range(1, n):
+        g = num(r.get(f"ICI{k}") or "nan") if k <= MAXICI else float("nan")
+        if math.isnan(g):
+            break
+        gaps.append(g)
+    return gaps
+
+
 def load(root):
     dates = {}
     with checked(root, S01).open(encoding="utf-8-sig", newline="") as f:
@@ -74,15 +93,30 @@ def load(root):
     with checked(root, S19A).open(encoding="utf-8-sig", newline="") as f:
         for row, r in enumerate(csv.DictReader(f), 2):
             n = int(r["nClicks"])
-            gaps = [num(r.get(f"ICI{k}") or "0") for k in range(1, n)]
-            gaps = [0.0 if math.isnan(g) else g for g in gaps]
+            gaps = read_gaps(r, n)
             ipi = voice([num(r.get(f"IPI{k}") or "nan") for k in range(1, 41)])
             focal = {"1.0": 1, "0.0": 0}.get(r["Focal"])
-            codas.append(Coda(row, r["Tag"], r["REC"], focal, float(r["TsTo"]), gaps, ipi))
+            codas.append(Coda(row, r["Tag"], r["REC"], focal, float(r["TsTo"]), gaps, ipi, n))
             if r["codaNUM2018"] in dates:
                 joined[r["Tag"]][dates[r["codaNUM2018"]]] += 1
     tagdate = {t: c.most_common(1)[0][0] for t, c in joined.items()}
+    bound_ends(codas)
     return codas, tagdate
+
+
+def bound_ends(codas):
+    """Post hoc upper bound for incomplete wearer codas: one whale cannot produce two
+    overlapping click trains, so a wearer coda ends before the next wearer coda on the
+    same tag and REC starts. Incomplete non-wearer codas stay unbounded (inf)."""
+    streams = defaultdict(list)
+    for c in codas:
+        if c.focal == 1:
+            streams[c.tag, c.rec].append(c)
+    for s in streams.values():
+        s.sort(key=lambda c: (c.start, c.row))
+        for a, b in zip(s, s[1:] + [None]):
+            if not a.complete:
+                a.end_hi = b.start if b is not None else math.inf
 
 
 def flag_duplicates(codas, tagdate):
@@ -98,7 +132,7 @@ def flag_duplicates(codas, tagdate):
                     if a.focal != 1:
                         continue
                     for b in tags[y]:
-                        if b.n == a.n and all(abs(p - q) <= DUP + EPS for p, q in zip(a.gaps, b.gaps)):
+                        if same_rhythm(a, b):
                             a.flag = b.flag = True
     return sum(c.flag for c in codas)
 
@@ -118,12 +152,19 @@ def build(stream):
 
 
 def same_rhythm(a, b):
-    return a.n == b.n and all(abs(p - q) <= DUP + EPS for p, q in zip(a.gaps, b.gaps))
+    # Incomplete codas cannot be shown to share every gap (post hoc).
+    return a.complete and b.complete and a.n == b.n and all(abs(p - q) <= DUP + EPS for p, q in zip(a.gaps, b.gaps))
 
 
 def case(c, stream):
     t0 = c.end
     res = dict(c=c, t0=t0)
+    # Post hoc (review fix 1): a coda whose full end is unknown cannot be the cue, and
+    # any other one that had started by t0 and might end inside the 30 s history (or
+    # later) could change W, the partner set, the still-calling checks or the counts.
+    if not c.complete or any(x is not c and not x.complete and x.start <= t0
+                             and x.end_hi >= t0 - LOOK for x in stream):
+        return dict(res, reason="coda end unknown")
     done = [x for x in stream if x is not c and x.end <= t0]
     wear = [x for x in done if x.focal == 1]
     if not wear:
@@ -335,6 +376,10 @@ def analyse(root, nshuf, details, cases_path=None):
         print(f"  {t} {tagdate[t]}")
     nflag = flag_duplicates(codas, tagdate)
     nflag_w = sum(c.flag and c.focal == 1 for c in codas)
+    inc = [c for c in codas if not c.complete]
+    print(f"Incomplete gap vectors (nClicks - 1 > stored ICIs; end unknown): {len(inc)} rows"
+          + "".join(f"\n  {c.tag} row {c.row} REC {c.rec} focal {c.focal} nClicks {c.n}, "
+                    f"{len(c.gaps)} stored gaps, end in [{c.end:.4f}, {c.end_hi:.4f}]" for c in inc))
     print(f"Cross-view duplicate flags: {nflag} rows ({nflag_w} wearer rows, "
           f"{nflag - nflag_w} matched rows on the other side)")
     streams = defaultdict(list)
@@ -522,6 +567,26 @@ def self_test():
     c = _mk(2, 0, 60.0, gap=0.205, tag="y")
     flag_duplicates([a, b, c], {"x": "d", "y": "d"})
     assert a.flag and b.flag and not c.flag
+    # 11. Post hoc fix 1: incomplete gap vectors (S19A stores at most 40 ICIs).
+    r54 = {f"ICI{k}": "0.1" for k in range(1, 41)}
+    assert len(read_gaps(r54, 54)) == 40 and len(read_gaps(r54, 41)) == 40
+    assert len(read_gaps(dict(r54, ICI7=""), 41)) == 6
+    Cinc = Coda(3, "t", "r", 0, 3.5, [0.2] * 4, 5.0, n=9)  # 9 clicks, 4 gaps known
+    assert not Cinc.complete and Cinc.end == C.end
+    assert case(Cinc, [W, D, Cinc, R, Z])["reason"] == "coda end unknown"
+    Winc = Coda(1, "t", "r", 1, 1.5, [0.2] * 4, 3.0, n=50)  # wearer, end unknown
+    assert case(C, [Winc, D, C, R, Z])["reason"] == "coda end unknown"
+    Dinc = Coda(2, "t", "r", 0, 3.0, [0.19] * 4, 4.0, n=45)
+    assert case(C, [W, Dinc, C, R, Z])["reason"] == "coda end unknown"
+    # bounded by the next wearer start more than 30 s before t0: no longer relevant
+    Wold = Coda(8, "t", "r", 1, -60.0, [0.2] * 4, 3.0, n=50)
+    Wnext = _mk(9, 1, -40.0)
+    bound_ends([Wold, Wnext, W])
+    assert Wold.end_hi == -40.0
+    assert case(C, [Wold, Wnext, W, D, C, R, Z])["reason"] is None
+    bound_ends([Wold, W])
+    assert Wold.end_hi == 1.5 and case(C, [Wold, W, D, C, R, Z])["reason"] == "coda end unknown"
+    assert not same_rhythm(Cinc, Coda(4, "t", "r", 0, 9.0, [0.2] * 4, 5.0, n=9))
     # 10. Verdict direction: synthetic forward is supported, reverse is not; and a cue
     #     present on one date only is an evidence gap.
     for sign, want in ((+1, "supported"), (-1, "fails")):
@@ -549,7 +614,7 @@ def self_test():
                     c_["cue"] = 0
             assert verdict(bd, ds, res, p, dom) == "evidence gap"
     print("self-test passed: selection path, look-ahead, partner screens, wearer rules, "
-          "duplicates, coverage, features, verdict direction")
+          "duplicates, coverage, features, incomplete gap vectors, verdict direction")
 
 
 def main():
