@@ -469,6 +469,30 @@ in seconds, baseline and updated quick probabilities, and Brier
 saving. Audio rows give recording, row pair, minimum within-series
 and maximum between-series correlations. Remote sheets have no header.
 
+## Turn length
+
+[Plan](turn-length-plan.md) · [analysis](turn_length.py) · [independent recount](turn_length_check.py) · [result](../theories/failed/turn-length.md).
+Use the [S01 dialogues](#start-with-one-file) and the [S05](#other-recordings)
+Haifa CSV under the same external `D`. Both are SHA-256 checked. Standard
+library only. Tested with Python 3.12.3. The shuffle control takes about 15 s.
+
+```sh
+python3 -I experiments/turn_length.py "$D" --sensitivity
+python3 -I experiments/turn_length.py "$D" --details
+python3 -I experiments/turn_length_check.py "$D"
+```
+
+Expect 1,641 development candidates = 686 retained + 955 excluded,
+date-mean saving −0.00077 (2/7 positive), shuffle p 0.9151, dominant
+date dropped −0.00327, future placebo +0.00038 against cue −0.00082 on 641,
+segment bootstrap interval −0.0618 to +0.1572. S05 gives 3,022 = 909 + 2,113,
+segment-mean −0.00246 (0/17), with 906 of 909 A runs a single coda.
+The recount prints the same counts and savings. Each `trial` line gives
+date, segment, B's first S01 row (one-based with header), A and B roles,
+B's previous run, A's run, B's run, local mean, codas ended in the last
+60 s, A's next run (placebo, `None` if absent), both predictions and the
+squared-error saving. No manual decisions.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).

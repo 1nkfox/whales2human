@@ -366,6 +366,8 @@ def main():
     big = {k: v for k, v in tr.items() if v[0] >= 5}
     print(f"S05 segment-mean saving (segments with >=5 targets, {len(big)}): {datemean(big):+.5f}; "
           f"positive on {sum(b - c > 0 for _, b, c in big.values())}/{len(big)}")
+    print(f"S05 roles of B {dict(Counter(r['roleB'] for r in s5))}; A runs of one coda "
+          f"{sum(r['nA'] == 1 for r in s5)}/{len(s5)}")
     if s5:
         print(f"S05 spearman(LA,LB) pooled {spearman([r['nA'] for r in s5], [r['nB'] for r in s5]):+.3f}")
 
