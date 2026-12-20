@@ -67,3 +67,19 @@ remain if their full five minutes must be disjoint per recipient,
 including across origins. Recount decisive cases separately.
 One reused turn may appear dozens of times. Neither repeated searches
 nor these correlated checks add any whales or independent dates.
+
+## Follow-up after the sweep
+
+[Scorer](https://github.com/lazarevtill/whales2human/commit/$(git rev-parse 230cf36)).
+Nominal signs over 60 origins were +27/−16/17 undefined in the Gulf,
++26/−31/3 undefined in May. Delaying the marks five minutes gave
+37 and 36 positive origins respectively. Different numbers of
+scorable origins could explain this. Compare the signed gains at
+origins where both versions are defined, separately against each
+control. Tally wins, ties and losses. Re-matching can still change
+the pairs. Count consistent wins across opposite phases and across
+the two dates. Inspect which side turns when slowing and the mark
+disagree. Check the closest possible comparison by removing any
+matched May pair whose five-minute history and outcome interval
+overlaps that of a known example at 83 or 254 min. No rematching
+for the omission. These descriptive checks cannot promote a claim.
