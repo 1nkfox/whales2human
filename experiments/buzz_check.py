@@ -48,7 +48,7 @@ def events(table, group, cycle, end):
     return cases
 
 
-def check(train, cases, report):
+def check(train, cases, report, table):
     x, _, cue, y = map(np.array, zip(*train.values()))
     v, lag, label, actual = map(np.array, zip(*cases.values()))
 
@@ -81,11 +81,20 @@ def check(train, cases, report):
     logged = np.array([got[k] for k in cases])
     np.testing.assert_allclose(expected, logged, atol=1e-8, rtol=0)
     print("matched", len(got), "max difference", np.max(np.abs(expected - logged)))
+    starts = table.nBUZZ.to_numpy()[[j-1 for _, _, _, j in cases]]
     for group in sorted({b[:-1] for b, *_ in cases}):
         ids = np.array([b for b, *_ in cases])
         masks = [ids == tag for tag in sorted(set(ids)) if tag.startswith(group)]
         print(group, "MSE C/F", *(np.mean([np.mean((actual[m] - fit[m])**2)
                                            for m in masks]) for fit in (base, new)))
+        # Descriptive breakdown added after scoring. No model refit.
+        differences = []
+        for mask in masks:
+            regular, buzz = (actual[mask & (label == k)] for k in (0, 1))
+            print(ids[mask][0], "starts", int(starts[mask].sum()), "strokes/minutes regular buzz",
+                  *(f"{int(x.sum())}/{len(x)}" for x in (regular, buzz)))
+            differences.append(buzz.mean() - regular.mean())
+        print(group, "mean within-wearer contrast", np.mean(differences))
 
 
 if __name__ == "__main__":
@@ -96,8 +105,8 @@ if __name__ == "__main__":
     # Leave POSIXct values as raw seconds since the Unix epoch.
     m = rdata.read_rda(source)["mtab"].reset_index(drop=True)
     train = events(m, "sw05_199", "abca", ticks("2005-07-20"))
-    check(train, train, sys.argv[2])
+    check(train, train, sys.argv[2], m)
     if len(sys.argv) > 3:
         test = events(m, "sw17_182", "aba", ticks("2017-07-02 00:54"))
         test.update(events(m, "sw17_186", "aba", ticks("2017-07-06 08:32")))
-        check(train, test, sys.argv[3])
+        check(train, test, sys.argv[3], m)

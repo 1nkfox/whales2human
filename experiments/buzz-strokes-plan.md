@@ -148,3 +148,14 @@ Report the gain on this perturbed set as a check of the pipeline only,
 never as evidence from animals or a power estimate. Apply these on 2005
 first and include them in the frozen transfer run. Report the rotation
 reference interval and show the two exposure classes separately.
+
+## Decision after transfer
+
+Frozen at [7fbcc94](https://github.com/Waland2/whales2human/commit/7fbcc94450efcad3034e0a428fc84ae49cfcaf40).
+Both days passed coverage and lost (208 minutes, −.0499187 and 366,
+−.0319294). Retire this update. These dates are used. The raw difference
+in strokes after buzz versus regular minutes looked similar on both days.
+As a descriptive check after scoring, break it down by recipient and
+average the two within-wearer differences per date. Add those totals to
+the independent checker. No change to any forecast, selection or test.
+See the [report](../theories/failed/buzz-strokes.md) for the controls.
