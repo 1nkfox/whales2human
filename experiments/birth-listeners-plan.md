@@ -113,4 +113,6 @@ This proposal remains **unscored**. It will not be run until the start of each S
 
 The result of both checks will be reported with the score. If neither independent route exists, the run abstains.
 
+**Note 2026-12-20, after the third review (no change to the test).** Table S1 puts 10:53 and 15:29 276 minutes apart, while Fig. 6 and the stated 4 h 21 min span imply about 261 minutes. Which file starts at 15:29 is an open question for Project CETI. Until it is answered, the endpoint check above cannot be passed, and the 44 onsets in `CETI23-277` … `283` remain an approximate overlap count, not aligned cases.
+
 On 2026-12-20 the owner asked the dataset's corresponding authors for the recording start times, the recorder-to-drone offset and the status of `CETI23-284`. No reply had arrived when this section was written.
