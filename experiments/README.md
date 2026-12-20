@@ -297,6 +297,28 @@ peaks name the sensor, tick, RMS/background ratio and competing
 peak offset. Buoy lookup uses Tetra-A at 100 kHz on each recorder
 from 852 to 874 seconds, hashing little-endian float32 bytes.
 
+## Later repertoire
+
+[Plan](later-repertoire-plan.md) · [analysis](later_repertoire.py) · [results](../theories/failed/later-repertoire.md).
+Set D to an empty directory outside this checkout. Python 3.14.8
+and curl. The script checks the hashes of [S01](../SOURCES.md#s01-dominica-dialogues)
+and [S82R](../SOURCES.md#s82r-recording-identifiers).
+
+```sh
+mkdir -p "$D/S01"
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install openpyxl==3.1.5
+curl -fsSL --retry 2 https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv -o "$D/S01/DominicaCodas.csv"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/Project-CETI/Database-for-ship-noise/3c0fe9dc49c08c315995ae92e4de9045e07f2b82/Results.xlsx -o "$D/Results.xlsx"
+"$D/env/bin/python" -I experiments/later_repertoire.py "$D" --details
+```
+
+Expect 80 issued, 18 without later observations. Savings .00417042
+on 21 early targets and −.00390470 on 41 later ones. Rotation tails
+.006 and .924. Details give unit, recipient, both dates, counts,
+target fraction, five forecasts, saving, companion counts and number
+of unknown calls in shared recordings. No manual matching.
+
 ## Next opening
 
 [PR #5](https://github.com/DenisSergeevitch/whales2human/pull/5) uses the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV from [Start with one file](#start-with-one-file) and all 27 [S04](../SOURCES.md#s04-may-recordings) worksheets from [Other recordings](#other-recordings) under the external directory `D`. The script verifies their hashes. No audio or manual reassignment is needed. From the root with Python 3.11+ run
