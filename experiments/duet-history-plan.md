@@ -106,3 +106,9 @@ in one file. Does adding the most recent B again or adding a
 constant non-split vote beat the small shared gain? Check deleting
 each recording from the date averages and compare the modern named
 and split labels for the selected rows. No change to the forecast.
+
+The independent check initially used all 40 pulse fields. It failed
+on row 3613. There are positive values beyond the stated number of
+clicks. Limiting the verifier to the reported clicks agrees with the
+original implementation. Keep it and also show a stricter check
+rejecting either pulse series with surplus positive fields.
