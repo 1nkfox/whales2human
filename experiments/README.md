@@ -1590,3 +1590,23 @@ groups, and mean control error minus actual error. Expect 465027 and
 201364 combinations at least as good as observed, then 168719 for the
 strict Gulf repeat. The three differences in metres give source-only
 minus observed, source-only minus grouped, and grouped minus observed.
+
+## Contact calls
+
+See [the question and limits](../theories/current/contact-calls.md). Tested on Python 3.12.14 with NumPy 2.3.5, pandas 2.2.3 and SciPy 1.17.0. Use the exact files in [contact.sha256](contact.sha256). Outside the repository put [S01 DominicaCodas.csv](https://github.com/Project-CETI/sw-combinatoriality/blob/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv), [the S19A retagged CSV](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv) and [S58B codamd.csv](https://osf.io/9t6qu/) in `../contact-inputs`. Place the 19 [S06 v2](https://doi.org/10.17632/msvscjgtfp.2) MAT files directly in its `S06` subdirectory. S06 is CC BY 4.0. Keep the original data under their respective terms. Source credits and known licensing limits appear in the [ledger](../SOURCES.md).
+
+```sh
+set -e
+D=../contact-inputs
+H="$D/DominicaCodas.csv"
+O=../contact-output
+mkdir -p "$O"
+python3 -IB experiments/contact_signals.py "$D" "$H" "$O" > "$O/run.log"
+python3 -IB experiments/contact_duet.py "$D" "$O" > "$O/duet.log"
+python3 -IB experiments/contact_checks.py "$D" "$H" "$O" > "$O/checks.log"
+python3 -IB experiments/contact_longest.py "$D" "$H" "$O" > "$O/longest.log"
+```
+
+Run the scripts in order. The first checks all 22 input hashes. Expect 136 distinct historical 5R1s in the two-caller comparison, 28 active returns, 41 paired calls and 7 first-gap maxima in eight eligible sw097a wearer calls. The checks script recalculates the caller scores, timed transitions and matched pairs by a second code path against the same source files. A separate clean replay gave identical tables and logs.
+
+In `identity.csv` filter `both=1` for the same-day pair comparison. Multiple rows can represent one call against different alternatives. In `duet.csv`, `source` and `other` are two views of a single event. Columns ending in `shape`, `second` and `duration` score correct as 1, incorrect as 0 and ties as 0.5. Empty cells mean no eligible comparison. In `longest.csv`, `name` identifies the tag wearer even when `wearer=False`. Filter `valid=True` and exclude zero (ties) for longest-gap counts. Never interpret nonwearer numbers as global IDs.
