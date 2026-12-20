@@ -88,3 +88,15 @@ seconds at or deeper than 20 m). Rotate marks inside the exact shared
 span. Define endpoints by first and last plotted times, including
 the zero tick as the start. Only use shifts 30 s or more from identity
 in both directions. Report a conservative inclusive tail with identity.
+
+## After the forecast
+
+With displaced points the shared forecast improves 1.676 m where
+marked, below 2 m. All gain comes from intervals already going down.
+Forcing equal graph origins gives a larger 4.226 m and a much smaller
+shift tail despite a demonstrably bad join. Keep both. As a diagnostic
+of the damped baseline, project the calf's own change at full speed
+(twice the last 30 s). Also try exactly the 10 m adjustment on *every*
+eligible descent without using the sound. Compare each on all 86
+decisions. Use these as retrospective challenges only. No replacement
+candidate on these data.
