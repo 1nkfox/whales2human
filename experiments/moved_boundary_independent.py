@@ -1,9 +1,9 @@
 """T03: test W01 after rejoining calls across short annotation boundaries.
 
 Usage:
-    python3 -I experiments/moved_boundary.py --dominica S01.csv --birth S05.csv
-    python3 -I experiments/moved_boundary.py --dominica S01.csv --birth S05.csv --sweep
-    python3 -I experiments/moved_boundary.py --self-check
+    python3 -I experiments/moved_boundary_independent.py --dominica S01.csv --birth S05.csv
+    python3 -I experiments/moved_boundary_independent.py --dominica S01.csv --birth S05.csv --sweep
+    python3 -I experiments/moved_boundary_independent.py --self-check
 
 The unjoined baseline must reproduce closing.py before any joined result is
 reported. Only the standard library is required. See moved-boundary-zom-plan.md.

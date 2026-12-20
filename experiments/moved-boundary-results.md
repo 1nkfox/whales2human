@@ -8,9 +8,9 @@ Run from the repository root with raw inputs outside the checkout:
 
 ```sh
 D="$HOME/whales2human-inputs"
-python3 -I experiments/moved_boundary.py --dominica "$D/S01/sperm-whale-dialogues.csv" --birth "$D/S05/Haifa_annotations.csv" --details --sweep --deletions
+python3 -I experiments/moved_boundary_independent.py --dominica "$D/S01/sperm-whale-dialogues.csv" --birth "$D/S05/Haifa_annotations.csv" --details --sweep --deletions
 python3 -I experiments/moved_boundary_check.py --dominica "$D/S01/sperm-whale-dialogues.csv" --birth "$D/S05/Haifa_annotations.csv"
-python3 -I experiments/moved_boundary.py --self-check
+python3 -I experiments/moved_boundary_independent.py --self-check
 ```
 
 The primary replay used Python 3.15.3 and only the standard library plus the tracked `closing.py`. The independent checker reproduces the full report without importing either project module and also passed under Python 3.12. The S01 and S05 SHA-256 checks are built into the scripts. The full output below includes all hit-to-miss rows, coverage/short-call diagnostics, leave-one-date/recording-out rows and the threshold sweep.
@@ -19,7 +19,7 @@ The primary replay used Python 3.15.3 and only the standard library plus the tra
 
 ## Review comparison
 
-The primary `moved_boundary.py` and independent `moved_boundary_check.py` outputs match line-for-line; the checker adds only `independent full-report check passed`. Their counts are:
+The primary `moved_boundary_independent.py` and independent `moved_boundary_check.py` outputs match line-for-line; the checker adds only `independent full-report check passed`. Their counts are:
 
 | Check | Primary | Independent checker |
 | --- | --- | --- |
