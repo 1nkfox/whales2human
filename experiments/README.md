@@ -125,6 +125,27 @@ whole-date upper tail of 20/64. See the [plan](overlap-repeat-plan.md),
 [follow-up checks](overlap-repeat-audit.md) and
 [report](../theories/current/overlap-repeat.md).
 
+### Checking the matching rule
+
+The [audit](../theories/current/repeat-bounds.md) uses the same S01 input
+and the [S19A retagged file](../SOURCES.md#s19a-retagged-deployment) saved
+as `$D/retagged.csv`. Use the original bytes. Only sw103a is scored in S19A.
+The [local plan](repeat-bounds-plan.md) precedes this follow-up.
+Use a fresh virtual environment. Tested with Python 3.12.16.
+
+```sh
+python3 -m pip install numpy==2.3.5 scipy==1.17.0
+python3 -IB experiments/test_repeat_bounds.py
+python3 -IB experiments/repeat_bounds.py "$D/S01/sperm-whale-dialogues.csv" "$D/retagged.csv" --out "$D/audit225"
+```
+
+Expect seven tests, 106 disjoint pairs, equal-date limits of +4.30 and
++12.95 points, a whole-date tail floor of 0.0625 and eight tied transfer
+pairs. Use an unused output path. Keep outputs private. `summary.json`
+contains the aggregate and per-date checks. `witnesses.json` lists four
+source rows per selected pair. `transfer_pairs.csv` lists the original-rule
+matches on the transfer date. A solver failure leaves the audit unresolved.
+
 ## Fourth click
 
 [W04](../discoveries/fourth-click.md) comes with [counts by source and day](fourth-by-day.csv). Each row records the number of sharp and mild openings, the number in each group reaching seven, the matched subset and its reference. The reference is stored in sixths because a case can have one, two or three comparison calls. Divide the sum of `expected_sixths` by six.
