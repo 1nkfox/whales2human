@@ -181,3 +181,45 @@ dates mentioning sperm whales in the overview. First three minutes
 of December 1, 3, 10, 14 (first file mentioning sperm whales), 21,
 2023 and January 5, 2024. Freeze trigger, comparisons, channel list
 and verdict before scoring. No assignments to animals or species.
+
+## Lock before the six-date test
+
+On ten spent files I inspected the two-second noise estimate, isolated
+trigger, ±0.50 ms window, mean of the best minimum correlations and hit
+rates at 0.50, 0.65 and 0.75. At 0.65 the first pilot gave 40/228
+hits vs 8/228 unchanged and 13.4% in other windows. Coverage varied.
+December 24 D gave 0/7 hits and January 2 A and December 28 A gave no
+forecasts. Use 0.65 so a hit requires a strong match at all four sensors.
+No outcome from the six dates examined. Use Rec-A and B on the first
+180 s of each file above. December 3 lacks A and the B top channel.
+Use C alone there, the only complete array. Use nominal depths and the
+same 0.38 m scale. Pin sample hashes before evaluating.
+
+- Filter as before. Freeze the Top noise floor on the first two seconds.
+  From 2 s, take the first sample exceeding or equaling eight times
+  median RMS after 150 below it. Find the largest 30-sample RMS in the
+  next 30 centers starting there. Ignore triggers for 15 ms after the
+  crossing. Leave 9 ms at the end. Require the same first match on each
+  side. No test for a repeat, sign or later amplitude to issue a forecast.
+- Given mean side offset u for the first pulse, predict Top gap
+  E = round(−2 u h / H) in samples. Issue only for 200–650 samples.
+  Search 101 possible gaps E ± 50. At each gap L look for inverted
+  copies of each channel's first waveform, at L on Top and L + round(p)
+  on the other three, p = L H / h. A hit requires all four signed
+  similarities ≥0.65 at one common L. One vote per trigger even with
+  many matches. No per-channel adjustment. Earliest target sample is
+  ≥79 samples after the first center, beyond last predictor sample +65.
+- Compare the same search with zero adjustment, negative adjustment
+  and a non-inverted template with positive adjustment. Compare the
+  positive adjustment with E reassigned by **all** nonzero rotations
+  within that file and recorder. Keep events even if windows coincide.
+  Tabulate confirmed hits and misses in detail, including a failure.
+- Use every file with ≥10 forecasts. Average recorders within date then
+  dates equally. Require ≥3 dates with ≥100 predictions total, both
+  depth ranges represented. Require ≥5 percentage points over zero
+  and negative, ≥2 points over other windows, positive over same sign,
+  and positive vs zero and rotated after every one-date deletion.
+  Loss to zero retires this rule, any other shortfall is inconclusive.
+  Report the two other thresholds and mean weakest-channel similarity
+  as sensitivities. A hit is a measurement of waveform agreement.
+  This cannot distinguish a unique reflector or a particular source.
