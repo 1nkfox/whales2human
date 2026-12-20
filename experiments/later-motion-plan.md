@@ -59,3 +59,14 @@ response. Verify independently from source rows and sensors.
 Run python -I experiments/later_motion.py DATA --rows using S01
 and S06 v2 with NumPy and SciPy. Print training replay, test
 locators, errors, controls and omissions.
+
+## Scoring details before sensor replay
+
+As in #18 primary errors average within fast openings then across
+dates containing any, the only decisions where forecasts differ.
+Also report all decisions. For rotations compare savings on the
+same number flagged per date, averaging over all nonzero shifts.
+Fit each clock variant on correspondingly shifted training data.
+Use floor indices and round each offset independently at native
+rate. Subdivide the earlier 20 seconds using offsets -21, -11, -6
+and -1 seconds. Onset pressure is the sample at floor(onset * fs).
