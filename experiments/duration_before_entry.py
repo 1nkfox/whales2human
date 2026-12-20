@@ -171,7 +171,45 @@ def ridge(train, test, y):
     return y.mean()+(test-mu)@beta, beta
 
 
-def score(cases, days, details, diagnostic=False):
+def nearby(cases, groups, slopes, openings, loss, residual):
+    pairs = []
+    for group in groups.values():
+        pending = list(group)
+        while pending:
+            i = pending.pop(0)
+            a = cases[i]
+            for j in pending:
+                b = cases[j]
+                if b.b.t-a.b.t > 30*S:
+                    break
+                if a.a.role != b.a.role:
+                    continue
+                need = max(c.a.times[2]-c.a.t for c in (a, b))
+                if min(c.b.t-c.a.t for c in (a, b)) >= need+ns(.1):
+                    pairs.extend([(i, j), (j, i)])
+                    pending.remove(j)
+                    break
+    if not pairs:
+        print("nearby none")
+        return
+    i, j = np.array(pairs).T
+    delta = ((openings[j]-openings[i])*slopes[i]).sum(1)
+    swapped = (residual[i]+delta)**2
+    day = Counter(cases[k].day for k in i)
+    w = np.array([1/(len(day)*day[cases[k].day]) for k in i])
+    print("nearby matched", dict(day), "history actual swapped",
+          *np.round(w@np.c_[loss[i, -2:], swapped], 8))
+    by_rec = defaultdict(float)
+    for k, v in zip(i, w*(swapped-loss[i, -1])):
+        by_rec[cases[k].rec] += v
+    rng = random.Random(151)
+    changes = [sum(v for v in by_rec.values() if rng.randrange(2)) for _ in range(999)]
+    print("matched recordings", len(by_rec), "tail", (1+sum(v <= 1e-12 for v in changes))/1000)
+
+
+def score(cases, days, details, diagnostic=False, omit=False):
+    if omit:
+        cases = [r for r in cases if r.day != "119b"]
     y = np.array([r.b.duration for r in cases])
     day = np.array([r.day for r in cases])
     role = np.array([r.b.role for r in cases])
@@ -223,6 +261,8 @@ def score(cases, days, details, diagnostic=False):
     if diagnostic:
         print("pooled RMSE", *np.sqrt(loss[keep].mean(0)))
         return
+    if omit:
+        return
     report("wearer", keep & (role == 1))
     report("other", keep & (role != 1))
     report("omit sheet 8", keep & np.array([r.rec != "sw143a_Coda_8" for r in cases]))
@@ -231,6 +271,7 @@ def score(cases, days, details, diagnostic=False):
     groups = defaultdict(list)
     for i in np.flatnonzero(keep):
         groups[cases[i].rec, role[i]].append(i)
+    nearby(cases, groups, slopes, full[:, 1:], loss, pred[:, -1]-y)
     rng = random.Random(151)
     # Each row gets its held-out fold's slope, rotating only the added pair.
     shifts = np.zeros((999, len(y)))
@@ -261,3 +302,5 @@ if __name__ == "__main__":
     if not args.transfer:
         score(linked, DEV, args.details, True)
     score(main, TRANSFER if args.transfer else DEV, args.details)
+    print("refit excluding 119b")
+    score(main, TRANSFER if args.transfer else DEV, False, omit=True)

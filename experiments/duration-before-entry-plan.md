@@ -72,3 +72,23 @@ the competing assignments flagged in [#11](https://github.com/DenisSergeevitch/w
 [#152](https://github.com/DenisSergeevitch/whales2human/pull/152)
 asks about three prior openings and future click counts. Here the
 target is elapsed duration and the update is a single early prefix.
+
+## After development, before transfer
+
+At 7bf7811 history MSE .05012739 → .04849269 on 554 targets,
+3.26% short of the required 5% saving. Rotation tail .007. Removing
+119b (five targets) leaves under 1% saving. Keep the failed threshold.
+A rotation can move an opening that is too long to be available in
+its new slot. Also, a local change in repertoire can affect both roles.
+
+Add a stricter alignment check. Within each recording and B role in
+chronological order, greedily match an unused case to the next unused
+case within 30 s with the same A role for which **both** A prefixes
+would fit either slot with the 100 ms margin. Use each case once.
+Swap paired openings in the held-out model and compare mean squared
+error on these matched cases to their actual alignment and history.
+Give dates equal weight. For 999 draws (seed 151), swap all such
+pairs or none within each recording with probability one half. Also
+report scores dropping 119b from evaluation and fitting (37 disputed
+wearer credits there), without selecting a new rule. No reclassification
+as a candidate based on these checks. Run frozen transfer once.
