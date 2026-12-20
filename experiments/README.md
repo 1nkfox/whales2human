@@ -93,6 +93,20 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Fourth click extension
+
+[The extension failed](../theories/failed/fourth-click-universal.md) when we removed the opening restrictions. See the [exploratory plan and date corrections](fourth-extension-plan.md). Use Python 3.11+ with the standard library. Keep the four files listed above for Dominica, Pacific, Galápagos and birth, plus [S01 DominicaCodas.csv](../SOURCES.md#s01-dominica-dialogues) in `S01/`. The script verifies all five against [inputs.sha256](inputs.sha256) and downloads nothing.
+
+```sh
+python3 -I experiments/fourth_extension.py --self-test
+python3 -I experiments/fourth_extension.py --inputs-dir "$HOME/whales2human-inputs"
+python3 -I experiments/fourth_extension.py --by-date
+```
+
+The default directory is `$HOME/whales2human-inputs`. Pass `--inputs-dir` to any command to change it. The self-test checks date exclusions, duplicate views, ties, the 1.15 limit, suffix changes, padding and overflow. It checks the three actual overflow rows when S05 is present. The full replay requires all five files.
+
+Expect **23,728/93,980** birth credits (.25248), **1,610/2,050** (.78537) with both openings inside the W04 gates, **.42176** for REG on 50 dates and **.57708** for the full Pacific sample on 188 dates. Credits are pooled, while R, gap three and opening pace are date means. `delta` compares R with gap three on the same pairs. Brackets show descriptive date intervals, except `omit` which gives the range after removing each date in turn. `votes` gives each participating long call, then each short call, equal weight within date. `--by-date` includes dates with no comparisons. Loss locators count data rows from one, excluding the header.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
