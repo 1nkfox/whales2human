@@ -2,6 +2,7 @@
 import argparse
 import csv
 import hashlib
+import itertools
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from itertools import accumulate
@@ -135,7 +136,7 @@ def predict(x, y, train, test):
     return intercept+z[test]@w, w[-1]
 
 
-def evaluate(entries, offset, details):
+def evaluate(entries, offset, details, diagnostic=False):
     events = [r for r in entries if r.motion[offset] is not None]
     tags = np.array([r.tag for r in events])
     fresh = np.array([float(r.age <= 1) for r in events])
@@ -178,7 +179,10 @@ def evaluate(entries, offset, details):
     avg = np.stack((scores[:-1].mean(0), scores[-1]))
     savings = avg[:, 0]-avg[:, 1]
     print("development / transfer", avg, "saved", savings, "relative", savings/avg[:, 0])
+    if diagnostic:
+        return
     if offset == 0:
+        audit(events, x, y, fresh, dev, baseline)
         g = scores[:-1, 0]-scores[:-1, 1]
         print("omit one test date", (g.sum()-g)/(len(g)-1))
         rng = np.random.default_rng(36)
@@ -194,6 +198,62 @@ def evaluate(entries, offset, details):
         print("rotation tails", (1+extreme)/1000)
 
 
+def audit(events, x, y, fresh, dev, baseline):
+    other = ~dev
+    rec = np.array([r.rec for r in events])[other]
+
+    def gain(labels):
+        updated, _ = predict(np.column_stack((x, labels)), y, dev, other)
+        return (y[other]-baseline[other])**2-(y[other]-updated)**2
+
+    values = gain(fresh)
+    mixed = []
+    for key in np.unique(rec):
+        group = np.flatnonzero([not train and r.rec == key for r, train in zip(events, dev)])
+        if len(set(fresh[group])) > 1:
+            mixed.append(group)
+        print("omit transfer REC", key, len(group), values[rec != key].mean())
+    print("gain fresh/older", [values[fresh[other] == k].mean() for k in (1, 0)])
+    null = []
+    for shifts in itertools.product(*(range(len(g)) for g in mixed)):
+        labels = fresh.copy()
+        for g, j in zip(mixed, shifts):
+            labels[g] = np.roll(fresh[g], j)
+        null.append(gain(labels).mean())
+    print("fixed-training tail", sum(v >= values.mean()-1e-12 for v in null), "/", len(null))
+
+
+def screen(root, data, entries):
+    wearers = defaultdict(list)
+    with verified(root, "S01/sperm-whale-dialogues.csv").open(newline="") as stream:
+        for r in csv.DictReader(stream):
+            tag = r["REC"][2:6]
+            if tag[:3] in {v[:3] for v in TAGS if v != "103a"} and r["Whale"] == "1":
+                gaps = [ns(r[f"ICI{k}"]) for k in range(1, int(r["nClicks"]))]
+                wearers[tag[:3]].append((tag, gaps))
+
+    def similar(u, v):
+        return len(u) == len(v) and all(abs(i-j) <= 2_000_000 for i, j in zip(u, v))
+
+    counts = Counter()
+    keep = []
+    for r in entries:
+        local = data[r.tag]
+        t, a = next((t, np.diff(z)) for t, i, _, _, z in local if i == r.prior)
+        b = next(np.diff(z) for _, i, _, _, z in local if i == r.row)
+        if r.age <= .1:
+            counts["short lead"] += 1
+        elif any(k != r.tag and similar(b, gaps) for k, gaps in wearers[r.tag[:3]]):
+            counts["two wearers"] += 1
+        elif any(focal and abs(t-u) <= S and similar(a, np.diff(z))
+                 for u, _, _, focal, z in local):
+            counts["possible copy"] += 1
+        else:
+            keep.append(r)
+    print("retrospective screen", dict(counts))
+    return keep
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
@@ -203,3 +263,7 @@ if __name__ == "__main__":
     entries = [r for tag in TAGS for r in select(args.root, tag, data[tag])]
     for offset in (0, -61, -10, 10):
         evaluate(entries, offset, args.details)
+    evaluate(screen(args.root, data, entries), 0, False, diagnostic=True)
+    largest = Counter(r.tag for r in entries if r.tag != "103a").most_common(1)[0][0]
+    print("refit without", largest)
+    evaluate([r for r in entries if r.tag != largest], 0, False, diagnostic=True)
