@@ -227,3 +227,33 @@ or source motion. Do not use movement or labels to correct the recordings.
 Do not assume that both tag wearers emitted or use more than a conditional
 claim about direct path, hearing or emission. Investigate whether public
 recordings preserve the actual waveforms. Keep reannotations separate.
+
+## Clock bridge and waveform coverage
+
+First S06 check using published TsTo directly on the two 10 Hz records
+puts the wearers near depths 157 and 154 m, descending about 42 m during
+the run. S19A TagOnTime fields differ by 2010 s vs the paired acoustic
+offset of about 2000.2 s. These origins cannot both be exact on the same
+time base. The sensor MATs do not supply an independent absolute start.
+Do not treat a depth difference as calibrated. Compare the natural
+per-tag clock reading with alignment by each of the stated tag-on times,
+the time course of cross-tag offsets across their entire deployment,
+and a +/-60 s interval around each start. Show when motion direction
+and vertical separation become ambiguous. Check whether other codas
+and depth events actually support the alignment.
+
+S07 coverage: The independent audio scan of the 219 native stereo
+120 kHz snippets found no strict simultaneous match to two target codas.
+Clip 1358 had many ambiguous candidates. A different-day control in 1260
+matched one short fingerprint. Before my own search, use an independent
+prominence-based detector to look for a distinctive sequence on the
+samples. At each 120 kHz channel, use its absolute waveform peaks,
+keep local maxima spanning 1 ms and at least 10% of the maximum within
+a 4 ms radius, with robust noise floor 8 median absolute deviations
+about the median. Compare all S19A valid >=5 click calls across all
+these clips. Score maximum timing error relative to each candidate
+first pulse, thresholds 1 sample (allow 0.01 sample for rounding),
+0.1 ms and 0.35 ms. A match to one pulse sequence doesn't establish
+recording identity. Test a complete pair or neighbour in the same
+audio and compare against all other dates. No waveform-based assignment
+without such corroboration. Keep results of both scans and decoys.
