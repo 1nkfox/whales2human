@@ -56,6 +56,14 @@ For a new entry use the date, owner, linked PR number, experiment ID, linked sou
 - [DominicaCodas.csv](https://github.com/Project-CETI/sw-combinatoriality/blob/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv) supplies the older 2005–2012 subset in W04. SHA-256 `53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45`.
 - The paper carries CC BY 4.0. We found no standalone license in this code repository at that revision. We link to its files and do not bundle them. The replay scripts use the seven development dates in [the methods](experiments/README.md#which-recordings-count). F04 preserves the original one-time score on six later dates.
 
+## S-Schulz-2008
+
+Tyler M. Schulz, Hal Whitehead, Shane Gero and Luke Rendell.
+[Overlapping and matching of codas in vocal interactions between sperm whales: insights into communication function](https://doi.org/10.1016/j.anbehav.2008.07.032),
+*Animal Behaviour* 76 (2008), 1977–1988. Background for considering common
+coda types as an alternative explanation. Publisher terms apply. No data,
+code or figures were taken from this article.
+
 ## S02 Pacific codas
 
 **Taylor A. Hersh, Shane Gero, Luke Rendell, Maurício Cantor, Lindy Weilgart and colleagues**, including the Pacific field and archive teams credited in [Evidence from sperm whale clans of symbolic marking in non-human cultures](https://doi.org/10.1073/pnas.2201692119), *PNAS* (2022). See the [complete author and contributor list](https://pmc.ncbi.nlm.nih.gov/articles/PMC9478646/).
@@ -243,14 +251,6 @@ and original timing and forecast code are included.
 ## S117A Azores audit
 
 **Alec Burslem, Marga Cerdà, Txema Brotons, Luke Rendell, Mónica A. Silva and Rui Prieto**. [Headbutting Behavior Between Sperm Whales Documented Using Unoccupied Aerial Vehicles](https://doi.org/10.1111/mms.70153), *Marine Mammal Science* (2026). Field observations, acoustic and visual annotations and synchronized film by the original team. [Supplementary deposit](https://doi.org/10.17605/OSF.IO/GUDBK), Case 1, 12 August 2020, version 1. [T-117](theories/failed/azores-turn.md) orders CODA(S) blocks from [Aco_audit_case1.csv](https://osf.io/download/y3htf/?version=1) and computes channel-zero peak ranks from [Case1.mp4](https://osf.io/download/fvwcd/?version=1). Both SHA-256 values are in the [analysis](experiments/azores_turn.py). The [visual audit](https://osf.io/download/56b7j/?version=1), SHA-256 `fdbebdd5783435a92a66c69b2ad4a3f0e144d52d6d441ff7c020679cc95a8ef6`, was inspected for context only. Located via [#113](https://github.com/DenisSergeevitch/whales2human/pull/113). No separate data license identified in the deposit metadata. Link only. No original files redistributed.
-
-## S-Schulz-2008
-
-Tyler M. Schulz, Hal Whitehead, Shane Gero and Luke Rendell.
-[Overlapping and matching of codas in vocal interactions between sperm whales: insights into communication function](https://doi.org/10.1016/j.anbehav.2008.07.032),
-*Animal Behaviour* 76 (2008), 1977–1988. Background for considering common
-coda types as an alternative explanation. Publisher terms apply. No data,
-code or figures were taken from this article.
 
 ## Adding credit
 
