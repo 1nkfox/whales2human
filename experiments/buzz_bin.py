@@ -67,8 +67,8 @@ def crosswalk(path, archive, details):
         covered = 0
         for s, m in series.items():
             t = s-1000*START[k]
-            hits = [(x, name) for x, y, name in marks[k] if x < t+MIN and y > t]
-            covered += sum(x >= t for x, _ in hits)
+            hits = [(x, y, name) for x, y, name in marks[k] if x < t+MIN and y > t]
+            covered += sum(x >= t for x, _, _ in hits)
             onset = starts[k][s].flag
             counts[m.flag, onset, int(bool(hits))] += 1
             if details and (m.flag != onset or bool(hits) != onset):
@@ -116,7 +116,8 @@ def select(label, tags, b, a, exp=0):
             count["A coverage"] += 1
         elif not pair[0].flag:
             count["no A"] += 1
-        elif not all(math.isfinite(m.depth) and math.isfinite(m.effort) for m in past+pair+[now._replace(effort=0)]):
+        elif not math.isfinite(now.depth) or not all(
+                math.isfinite(m.depth) and math.isfinite(m.effort) for m in past+pair):
             count["fields"] += 1
         elif not valid([now, own.get(t+MIN)]):
             count["follow"] += 1
@@ -198,3 +199,25 @@ if __name__ == "__main__":
           "outcome changes", sum(x[k][0].gap != y[k][0].gap for k in common))
     for label, rows in results.items():
         report(label+" common", [rows[k] for k in sorted(common)], START)
+
+    # Post hoc sensitivity. Rebuild eligibility before each comparison.
+    changes = [(k, s) for k in flags for s in flags[k]
+               if flags[k][s].flag != starts[k][s].flag]
+    for change in changes + [None]:
+        tags = {k: dict(series) for k, series in flags.items()}
+        if change:
+            k, s = change
+            label = "swap"+str(flags[k][s].row)
+            tags[k][s] = starts[k][s]
+        else:
+            label = "masked"
+            for k, s in changes:
+                tags[k][s] = flags[k][s]._replace(phase=False)
+        cases = [q for b, a in permutations(START, 2) for q in select(label, tags, b, a)]
+        rows = score(label, cases, train, args.details)
+        report(label, rows.values(), START)
+        report(label+" guard", [(q, e) for q, e in rows.values() if q.features[-1]], START)
+        if args.details:
+            for key in sorted(rows.keys() | x.keys()):
+                if key not in rows or key not in x or rows[key][0] != x[key][0]:
+                    print("changed", label, *key, "kept" if key in rows else "removed")
