@@ -106,8 +106,11 @@ def dialogues(root, birth):
 
 def disputed(calls):
     ones = [c for c in calls if c.role == 1 and len(c.t) >= 5]
-    return {c for c in ones if any(c.rec[:6] != other.rec[:6] and
-            max(abs(u-v) for u, v in zip(c.gaps, other.gaps)) <= 2*MS for other in ones)}
+    return {
+        c for c in ones
+        if any(c.rec[:6] != other.rec[:6] and
+               max(abs(u-v) for u, v in zip(c.gaps, other.gaps)) <= 2*MS for other in ones)
+    }
 
 
 @dataclass(frozen=True)
@@ -153,8 +156,10 @@ def pairs(day, calls, bad, counts):
                        0 < a.start-c.start <= 60_000*MS and len(c.t) >= 5 and
                        c.t[4] + 400*MS <= a.start]
             fraction = (1 + sum(c.six for c in history)) / (len(history) + 2)
-            x = a.shape() + b.shape() + [log(b.start-a.start), len(recent),
-                sum(c.role == b.role for c in recent), len(history), fraction]
+            x = a.shape() + b.shape() + [
+                log(b.start-a.start), len(recent), sum(c.role == b.role for c in recent),
+                len(history), fraction,
+            ]
 
             # Retrospective diagnostics only. Neither affects inclusion or fit.
             interior = any(c != b and c.t[-1] >= b.t[4]+400*MS for c in calls)
@@ -352,11 +357,16 @@ def evaluate(rows, details, transfer=None):
 
     for day in dict.fromkeys(td):
         subset(day, td == day)
+    if transfer is None:
+        subset("S01_tagged_fit", np.isin(td, TAGS))
+        subset("S04_tagged_fit", np.isin(td, MAY))
     report("total", ty, tc, td, base, plus)
     for attr in ("early", "interior", "clear"):
         subset(attr, np.array([getattr(r, attr) for r in test]))
     print("scored files", len({r.b.rec for r in test}), "improved/tied/worse",
           *(sum(np.sign((base-ty)**2 - (plus-ty)**2) == k) for k in (1, 0, -1)))
+    print("distinct calls", len({c for r in test for c in (r.a, r.b)}),
+          "B started before A deadline", sum(r.b.start < r.a.t[4]+400*MS for r in test))
     if transfer is None:
         for day in dict.fromkeys(days):
             kept = [v[days != day] for v in (x, y, cue, days)]
