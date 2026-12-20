@@ -1445,6 +1445,21 @@ empty variant has no score line.
 a switch, revisits the earlier entry forecast and audits source assignments
 on two receivers and in audio. [Verdict and limitations](../theories/failed/sustained-lead.md).
 
+## T-355 · Returning to an earlier opening
+
+[T-355](../theories/current/dialogue-return.md) · [Plan](dialogue-return/plan.md) · [Analysis](dialogue-return/return.py) · [Check](dialogue-return/check.py)
+
+Set `S19` to the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged `dswp-2014-2016-retagged-maor-2025.csv` and `S05` to the [S05](../SOURCES.md#s05-birth-encounter) original `Haifa_annotations.csv`, both outside the tree. Python 3.14.7 standard library.
+
+```sh
+F=experiments/dialogue-return
+python3 -I "$F/return.py" "$S19" --birth "$S05"
+python3 -I "$F/return.py" "$S19" --birth "$S05" --details |
+  python3 -I "$F/check.py" "$S19" "$S05"
+```
+
+On ten development disagreements, relative spacing got 3 right, tempo 7 and repeating the latest opening 8. Only 21 cases on three dates qualified against a minimum of 30 on four dates. The check covers 407 cases including later dates and a single birth.
+
 ## Same or different caller
 
 [T-158](../theories/current/partner-switch.md) · [Plan](partner-switch-plan.md) ·
