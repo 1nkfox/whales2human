@@ -66,4 +66,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #185](https://github.com/DenisSergeevitch/whales2human/pull/185). No discovery changed. [Two late peaks](theories/current/bahamas-echo.md) each fit two proposed paths in the Bahamas.*
 
-*Reviewed 2026-12-20 in [#276](https://github.com/DenisSergeevitch/whales2human/pull/276). No discovery changed. The [25% movement increase](theories/failed/later-motion.md) raised prediction error on four of six later dates and overall.*
+*Reviewed 2026-12-20 in [#276](https://github.com/DenisSergeevitch/whales2human/pull/276). No discovery changed. The [25% movement increase](theories/failed/later-motion.md) raised error on four of six dates and overall. Requiring explicit nonfocal labels reversed the average but the gain depended on one date.*

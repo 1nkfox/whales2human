@@ -179,13 +179,15 @@ def scores(rows, forecast, name, details=False):
           "drop", min(drops, default=None), max(drops, default=None))
 
 
-def audit(root, rows, pred, path):
+def audit(root, rows, pred, path, by_tag=False):
     """Keep the original forecasts. Check role labels only after scoring."""
     if hashlib.sha256(path.read_bytes()).hexdigest() != (
             "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"):
         raise ValueError("Expected S19A retagged CSV")
 
     def key(r):
+        if by_tag:
+            return r["REC"][:6], int(r["nClicks"])
         times = tuple(round(Decimal(r[k])*1000000)
                       for k in ("TsTo", "ICI1", "ICI2", "ICI3", "ICI4"))
         return r["REC"], int(r["nClicks"]), times
@@ -194,27 +196,36 @@ def audit(root, rows, pred, path):
     with path.open(encoding="utf-8-sig") as f:
         for line, r in enumerate(csv.DictReader(f), 2):
             if r["Tag"][2:] in TEST and int(r["nClicks"]) >= 5:
-                matches[key(r)].append((line, r["Focal"]))
+                matches[key(r)].append((line, r))
     with checked(root, "sperm-whale-dialogues.csv").open(encoding="utf-8-sig") as f:
         original = dict(enumerate(csv.DictReader(f), 2))
     supported = []
     counts = Counter()
     for i, e in enumerate(rows):
-        found = matches[key(original[e.line])]
+        r = original[e.line]
+        found = matches[key(r)]
+        if by_tag:
+            fields = ["TsTo"] + [f"ICI{j}" for j in range(1, int(r["nClicks"]))]
+            found = [(line, q) for line, q in found if q["Tag"] == r["REC"][:6]
+                     and all(abs(Decimal(q[k])-Decimal(r[k])) <= Decimal(".000001")
+                             for k in fields)]
         if len(found) != 1:
             status = "ambiguous" if found else "missing"
         else:
-            flag = found[0][1]
+            flag = found[0][1]["Focal"]
             status = {"": "blank", "0.0": "nonfocal", "1.0": "focal"}[flag]
         counts[status] += 1
         if status == "nonfocal":
             supported.append(i)
         if "--rows" in sys.argv:
-            print("match", e.line, status, *(line for line, _ in found))
-    print("attribution", {k: counts[k] for k in
+            print("tag_match" if by_tag else "match", e.line, status,
+                  *(line for line, _ in found))
+    prefix = "tag_" if by_tag else ""
+    print(prefix+"attribution", {k: counts[k] for k in
                           ("missing", "ambiguous", "blank", "focal", "nonfocal")})
     for label, idx in (("supported", supported),
                        ("screened", [i for i in supported if rows[i].unique])):
+        label = prefix+label
         scores([rows[i] for i in idx], pred[idx], label)
         mixed = {rows[i].tag for i in idx if not rows[i].fast}
         varying = [i for i in idx if rows[i].tag in mixed]
@@ -248,6 +259,7 @@ def main(root):
     if "--roles" in sys.argv:
         path = Path(sys.argv[sys.argv.index("--roles")+1])
         audit(root, test[0], predict(dev, test[0]), path)
+        audit(root, test[0], predict(dev, test[0]), path, by_tag=True)
 
 
 if __name__ == "__main__":

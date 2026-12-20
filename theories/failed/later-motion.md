@@ -4,7 +4,10 @@
 clicks raised mean squared log error from .50855 to .51849 on
 six later dates.** It helped 39 of 68 times but lost on four dates.
 The sign depends on which dates are included. Retire this particular
-transfer. The data do not settle whether the wearer responds.
+transfer. **The loss depends on how we assign callers.** Requiring
+an explicit nonfocal label reverses the average but leaves the gain
+dependent on individual dates. The data do not settle whether the
+wearer responds.
 
 ## What was transferred?
 
@@ -104,6 +107,42 @@ click. Prior counts there are especially uncertain. Annotations
 cannot establish silence. Roles are local and do not independently
 verify emitters, echoes or hearing. Using arrivals on B's recorder
 avoids assuming a propagation delay between two clocks.
+
+## What happens with explicit nonfocal labels?
+
+After seeing the date scores we checked the [S19A retagged table](../../SOURCES.md#s19a-retagged-deployment).
+All 157 sw133b rows there lack a Focal value, including all 41
+decisions. A blank cannot tell us whether the wearer made the sound.
+Keep training and predictions fixed. This [post-score check](../../experiments/later-motion-plan.md#attribution-audit-after-seeing-all-outcomes)
+uses two annotations of the same encounters.
+
+Matching REC, count, start and the first four gaps rounded to
+microseconds gave 65 explicit nonfocal, 41 blank and 26 unmatched.
+For 25 of those 26, the tag, count, onset and **all** gaps agree
+within one microsecond but REC differs. These are all on 100b.
+For example, sw100b002 and sw100b001_10029 can label the same
+timing pattern. The remaining S01 line 2898 on 097a has five clicks.
+At that onset S19A has seven, including gaps of 0.4 and 1.3
+microseconds. We abstain. Neither join had focal or ambiguous
+matches. The second join restores 24 slow openings and one fast one.
+
+| Require Focal = 0 | Cases | Fast | Helped | History | With cue | Saving | Rotated saving |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Same REC | 65 | 56 | 33 | .41566 | .40211 | +.01355 | +.01789 |
+| Same REC, remove other-tag matches | 55 | 46 | 28 | .42230 | .41386 | +.00845 | +.01829 |
+| Same tag and all gaps | 90 | 57 | 34 | .41862 | .40232 | +.01629 | +.00310 |
+| Same tag and all gaps, remove other-tag matches | 80 | 47 | 29 | .42526 | .41407 | +.01119 | +.00351 |
+
+With the same REC, 100b has only fast cases and shifting labels
+cannot change its score. Restoring the other rows lets the flags
+move. Both versions give a loss when 100b is dropped, with saving
+−.01590. On dates with both tempos the same-REC check loses .06744
+on 25 fast cases. The tag check saves .00339 on 37. Removing possible
+other-tag matches turns that into a loss of .00511 on 27.
+These results limit the interpretation of the six-date failure.
+Neither join passes the original requirement to survive deleting
+each date. A separate full-table scan reproduced both joins and
+checked rotated savings by enumerating all different decision pairs.
 
 @TeaOwl used Codex to implement the [replay](../../experiments/README.md#t-276-later-movement)
 using [S06](../../SOURCES.md#s06-depth-and-posture) and

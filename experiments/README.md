@@ -1489,3 +1489,17 @@ Date scores give total, fast, wins, history loss, adjusted loss
 and mean saving for rotated flags. Fast summaries give both losses,
 saving, rotated saving and the range after leaving each date out.
 The final grid check repeats the two higher-rate tags at 10 Hz.
+
+For the post-score attribution check, save the [S19A retagged CSV](../SOURCES.md#s19a-retagged-deployment)
+as roles.csv in the same external directory. The script verifies its hash.
+
+```sh
+.venv/bin/python -I experiments/later_motion.py "$D" --rows --roles "$D/roles.csv"
+```
+
+Match lines list S01 line, status and S19A line where available.
+Expect 65 explicit nonfocal labels with the same recording ID and
+90 with the same tag and all gaps. Both give 41 blank flags. The
+supported rows require a zero flag. Screened rows also exclude
+possible other-tag wearer matches. Mixed summaries retain dates
+with both speeds. The model stays fixed throughout.
