@@ -82,10 +82,18 @@ def calf_grid(phase, name, fs, p, low, high, marks):
     return name, stop-first+1, passed, rows, flags
 
 
+def difference(errors):
+    if not errors:
+        return None
+    a, b = np.mean(errors, axis=0)
+    return round(a-b, 9)
+
+
 def score(phase, grid, shift, details, windows):
     name, total, passed, rows, flags = grid
     z = flags(shift)
     pairs, errors = [], []
+    opposing, omit = Counter(), []
     n, discordant, ceiling = slow.compare(rows, z, False, selected=pairs)
     for i, j in pairs:
         a, _, x = rows[i]
@@ -98,6 +106,11 @@ def score(phase, grid, shift, details, windows):
             continue
         p = np.array([.5+.1*rank, 1/(1+1.5**(-1-rank))])
         errors.append((p-a.turn())**2)
+        if rank == -1:
+            opposing['mark' if a.turn() else 'pace'] += 1
+        if name == 'May' and all(abs(60*(r.t-known)+phase) >= 300
+                                 for r in (a, b) for known in (83, 254)):
+            omit.append(errors[-1])
         winner = a if a.turn() else b
         windows[name, shift, winner.who].add(60*winner.t+phase)
     assert len(errors) == discordant <= ceiling
@@ -105,13 +118,29 @@ def score(phase, grid, shift, details, windows):
     gain = round(loss[0]-loss[1], 9)
     sign = 'NA' if not errors else '+' if gain > 0 else '-' if gain < 0 else '='
     print('score', phase, name, shift, total, passed, len(rows), z.count(1), z.count(2),
-          n, discordant, ceiling, *[f'{v:.6f}' for v in loss], sign)
-    return sign
+          opposing, omit = Counter(), []
+    n, discordant, ceiling, *[f'{v:.6f}' for v in loss], sign)
+    return sign, difference(errors), opposing, difference(omit)
+
+
+def contrast(gains, opposing):
+    for date in ('Gulf', 'April', 'May'):
+        base = gains[date, 0]
+        print('opposed', date, dict(opposing[date]))
+        for k in (-5, 5):
+            delta = [base[t]-gains[date, k][t] for t in base.keys() & gains[date, k].keys()]
+            print('gain vs shift', date, k, Counter(np.sign(delta).astype(int).tolist()))
+        print('both phases better', date, sum(base.get(i, 0) > 0 and base.get(i+30, 0) > 0
+                                              for i in range(30)))
+    positive = {i for i in range(60) if gains['Gulf', 0].get(i, 0) > 0
+                and gains['May', 0].get(i, 0) > 0}
+    print('both dates better', sorted(positive), 'also opposite', sorted(positive & {i-30 for i in positive}))
 
 
 def replay(gulf, dominica, passes, details):
     tracks, columns, calves = read(gulf, dominica)
     signs, windows = defaultdict(Counter), defaultdict(set)
+    gains, opposing, omitted = defaultdict(dict), defaultdict(Counter), Counter()
     print('score origin date shift grid travel pre one two pairs discordant ceiling slow combined sign')
     for j in passes:
         print('pass', j, flush=True)
@@ -119,8 +148,17 @@ def replay(gulf, dominica, passes, details):
             for grid in [gulf_grid(phase, tracks, columns),
                          *(calf_grid(phase, *d) for d in calves)]:
                 for shift in (0, -5, 5):
-                    sign = score(phase, grid, shift, details, windows)
-                    signs[grid[0], shift][sign] += 1
+                    sign, gain, votes, omit = score(phase, grid, shift, details, windows)
+                    name = grid[0]
+                    signs[name, shift][sign] += 1
+                    if gain is not None:
+                        gains[name, shift][phase] = gain
+                    if shift == 0:
+                        opposing[name].update(votes)
+                        if name == 'May':
+                            omitted['NA' if omit is None else int(np.sign(omit))] += 1
+    contrast(gains, opposing)
+    print('May omit known', dict(omitted))
     for key, tally in signs.items():
         print('origins', *key, dict(tally))
     for key, times in sorted(windows.items()):
