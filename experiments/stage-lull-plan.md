@@ -168,3 +168,13 @@ Check how stable that descriptive fraction is when each block is omitted,
 plus the same ±.5 s shifts and adult comparison for persistence as for
 Common. These are robustness checks on the same correction, with no new
 prediction or change in verdict.
+
+## Source audit
+
+No primary cue credits a call to a wearer. The history counts nevertheless
+distinguish role 1 marks. Following [#5](../theories/failed/latest-gap.md#checking-both-tags),
+screen same-date S01 role 1 credits on different tags (equal length ≥2,
+every gap within 2 ms). Of 90 disputed rows, three 090a training histories
+included a suspect start. Remove every affected example without replacement
+and refit. Keep original scores for comparison. Use whole calls for this
+retrospective audit only.

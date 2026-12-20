@@ -128,7 +128,7 @@ def count_shifts(keys, x, residual):
     right = sorted(map(fsum, product(*options[1::2])))
     left = list(map(fsum, product(*options[::2])))
     total = sum(len(right)-bisect_left(right, target-a) for a in left)
-    print("exact rotations", total, "/", len(left)*len(right))
+    return total, len(left)*len(right)
 
 
 def main():
@@ -161,8 +161,13 @@ def main():
             steps, remaining = nnls(design, common-y)
             bound = np.mean((common-y)**2) - remaining**2/len(y)
             print("best monotone gain %.9f, positive steps" % bound, sum(steps > 1e-10))
-            count_shifts(keys, x, common-y)
-            count_shifts(keys, x, -y)
+            for residual in (common-y, -y):
+                print("exact rotations (hits, total)", count_shifts(keys, x, residual))
+            for b in sorted({k[2] for k in keys}):
+                keep = np.array([k[2] != b for k in keys])
+                remaining_keys = [k for k in keys if k[2] != b]
+                hits, total = count_shifts(remaining_keys, x[keep], -y[keep])
+                print("persistence without block", b, hits, "/", total, "%.6f" % (hits/total))
     if cases:
         raise ValueError(f"Unexpected rows: {list(cases)[:5]}")
 

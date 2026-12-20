@@ -236,6 +236,8 @@ def report(tag, rows, samples, details):
     print(tag, "MSE persist history common extra, gain", fmt([*errors.mean(0), gain.mean()]),
           "win/loss/tie", *(np.sum(gain * sign > 0) for sign in (1, -1)), np.sum(gain == 0))
     x, y = test[:, -2], test[:, -1]
+    raw_gain = y**2-(STEP*x-y)**2
+    print(tag, "persistence gain", fmt([raw_gain.mean()]))
     if details:
         for i, r in enumerate(rows):
             print("case", tag, r.row, r.other_row, int(r.decision//(300*S)),
@@ -260,19 +262,19 @@ def report(tag, rows, samples, details):
         print(label, sum(mask), fmt([*errors[mask].mean(0), gain[mask].mean()]) if mask.any() else "NA")
     for shift in (-10, -.5, .5):
         alt = scores(train, samples[tag][shift])
-        print("shift", shift, fmt([*alt[-2].mean(0), alt[-1].mean()]))
+        shifted = samples[tag][shift][:, -1]
+        print("shift", shift, "MSE, gain, persistence gain",
+              fmt([*alt[-2].mean(0), alt[-1].mean(), np.mean(shifted**2-(STEP*x-shifted)**2)]))
     rotate(x, common-y, blocks, gain.mean())
     hindsight(x, common-y)
     print("omit largest x", [r.row for i, r in enumerate(rows) if x[i] == x.max()])
     keep = x < x.max()
     hindsight(x[keep], (common-y)[keep])
     # Post hoc: was the apparent benefit over persistence timing-specific?
-    raw_gain = y**2-(STEP*x-y)**2
     leave = [raw_gain[blocks != b].mean() for b in np.unique(blocks)]
-    early = samples[tag][-10][:, -1]
-    print("persistence: flat MSE, gain, centered gain, deletion range, earlier gain",
+    print("persistence flat MSE, gain, centered gain, deletion range",
           fmt([np.mean((STEP*.5-y)**2), raw_gain.mean(), y.var()-(STEP*x-y).var(),
-               min(leave), max(leave), np.mean(early**2-(STEP*x-early)**2)]))
+               min(leave), max(leave)]))
     rotate(x, -y, blocks, raw_gain.mean())
     slow = scores([samples[d]["coarse"] for d in ADULT], samples[tag]["coarse"])
     print("common rate MSE and gain", fmt([*slow[-2].mean(0), slow[-1].mean()]))
