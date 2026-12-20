@@ -47,6 +47,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #151](https://github.com/DenisSergeevitch/whales2human/pull/151) | [T-151](theories/failed/duration-before-entry.md) | [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings) · Audit linked pair availability, predict duration from earlier openings and history. Reuse T-58 views and T02 sheets. |
 | 2026-12-20 | @ildarshidullin-png · [#119](https://github.com/DenisSergeevitch/whales2human/pull/119) | [T-119](theories/failed/buzz-peaks.md) | Reuse [S101B](#s101b-buzz-tables), [S101T](#s101t-paired-tag-times) and [S95T](#s95t-norway-deployment-clocks) from [#101](https://github.com/DenisSergeevitch/whales2human/pull/101) and [#95](https://github.com/DenisSergeevitch/whales2human/pull/95). Correct attachment labels using [S148M](#s148m-norwegian-minute-records) via [#148](https://github.com/DenisSergeevitch/whales2human/pull/148). Reselect earlier buzzes and retest peak counts against pitch variation, timing controls and hindsight bounds. |
 | 2026-12-20 | @vezmenov · [PR #7](https://github.com/DenisSergeevitch/whales2human/pull/7) | [T03 / #7](theories/current/may-boundaries.md) | Reuse [S04](#s04-may-recordings) W01 worksheets with 27 [audio counterparts](experiments/may-audio.sha256) for suffix-blind waveform searches, marked recovery and shifted controls. No audio redistributed. |
+| 2026-12-20 | @Waland2 · [#238](https://github.com/DenisSergeevitch/whales2human/pull/238) | [T-238](theories/failed/young-depth.md) | Reuse [S01](#s01-dominica-dialogues) dialogue onsets, roles and gaps, [S19A](#s19a-retagged-deployment) wearer names, times, roles and pulse intervals and [S06](#s06-depth-and-posture) v2 pressure and pitch for the [young recipient replay](experiments/README.md#young-recipients). Extend [S-T18](#s-t18-tag-wearers) to field age classes and two pressure and coda timing checks. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -289,6 +290,21 @@ Same 2017 report as [#101](https://github.com/DenisSergeevitch/whales2human/pull
 ## S-T18 Tag wearers
 
 **Pernille Tønnesen, Shane Gero, Michael Ladegaard, Mark Johnson and Peter T. Madsen**. [First-year sperm whale calves echolocate and perform long, deep dives](https://doi.org/10.1007/s00265-018-2570-y), Behavioral Ecology and Sociobiology (2018), [Table 1](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf#page=5). Deployment metadata for 1 April 2015. Copyright Springer-Verlag GmbH Germany. Cite only. The table establishes who carried tags without establishing who emitted a given coda.
+
+[T-238](theories/failed/young-depth.md) also uses Table 1 and pp. 7–10 for
+deployment dates, identities, age classes and pulse-spacing checks. Credit
+the DSWP field team and the authors for acoustic and dive annotations.
+In [Fig. 1a,d](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf#page=4)
+we compared the plotted profiles and coda periods with the 12 May 2016
+[S06](#s06-depth-and-posture) pressure files and [S01](#s01-dominica-dialogues)
+and [S19A](#s19a-retagged-deployment) starts. PDF SHA-256
+`01387e071c0ba05f8888f8b0b9d69d581d850291fb56a184e8ef9ebfa49ea0cf`.
+Reuse the [#162 inputs](experiments/lead-runs/README.md#reproduce) and
+[W02 sensors](experiments/inputs.sha256). The additional sw16_133a
+sensor for the [clock audit](experiments/young_clock.py) is also in
+[#79](https://github.com/DenisSergeevitch/whales2human/pull/79).
+[Download pins](experiments/young_inputs.py). No figures, curves or
+source tables redistributed.
 
 ## S-B25 Dialogue locators
 

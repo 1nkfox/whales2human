@@ -90,9 +90,9 @@ def adult_links(root, adult, calf):
                    if v["REC"] == r["REC"] and key(v) == key(r)]
         return i, float(v["TsTo"]) - float(r["TsTo"])
 
-    def prior(sensor, r):
+    def prior(sensor, r, shift=0):
         p, fs = sensor
-        t = float(r["TsTo"])
+        t = float(r["TsTo"]) + shift
 
         def at(u):
             return np.median(p[int((u-1)*fs)+1:int(u*fs)+1])
@@ -103,16 +103,22 @@ def adult_links(root, adult, calf):
     print("Adult S01 minus S19A seconds", sorted({round(line(r)[1], 4) for r in a}))
     print("Calf S01 minus S19A seconds", sorted({round(line(r)[1], 4) for r in b}))
     print("adult calf lines, offset s, max gap difference ms, max IPI difference ms, prior 6 s (m)")
+    linked = []
     for x in a:
         for y in b:
             if min(int(x["nClicks"]), int(y["nClicks"])) < 5:
                 continue
             diff = max(abs(u-v) for u, v in zip(key(x), key(y)))
             if diff <= .001:
+                linked.append((x, y))
                 ipi = max(abs(float(x[k])-float(y[k])) for k in ("IPI1", "IPI2", "IPI3"))
                 print(line(x)[0], line(y)[0], f"{float(x['TsTo'])-float(y['TsTo']):.4f}",
                       f"{1000*diff:.4f} {ipi:.4f} {prior(adult,x):+.3f} {prior(calf,y):+.3f}",
                       x["Name"], x["IDN"], x["Focal"], y["Whale"])
+    for shift in (-1, -.5, 0, .5, 1):
+        exceptions = [line(y)[0] for x, y in linked
+                      if max(prior(adult, x, shift), prior(calf, y, shift)) >= 0]
+        print("shift s", shift, "both rose", len(linked)-len(exceptions), "exceptions", exceptions)
 
 
 if __name__ == "__main__":

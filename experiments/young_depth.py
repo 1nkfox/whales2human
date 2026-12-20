@@ -120,8 +120,12 @@ def openings(tag, calls, labels, counts):
             continue
         ipi = [float(hits[0][f"IPI{k}"]) for k in (1, 2, 3)]
         ok.append(Opening(i, r["REC"], role, t, end, min(ipi), max(ipi), not other))
-    print(tag, len(rows), "calls", len(marks), "clicks", len(ok), "clean",
-          sum(o.plausible for o in ok), "with all three IPIs in (2, 5] ms")
+    print(tag, len(rows), "calls", len(marks), "clicks", len(ok), "clean")
+    if tag == "133b":
+        pulses = [float(r[f"IPI{k}"]) for _, r in ref for k in (1, 2, 3)]
+        print(tag, "first-three IPIs", len(pulses), "at 65535", pulses.count(65535),
+              "other values above 5 ms", [v for v in pulses if v > 5 and v != 65535])
+        print(tag, sum(o.plausible for o in ok), "clean with all three IPIs in (2, 5] ms")
     return sorted(ok, key=lambda o: (o.end, o.line)), starts, len(rows)
 
 class Motion:
@@ -210,6 +214,19 @@ def select(root, tag, calls, labels, hashes, strict=False):
     print(tag, "excluded", dict(counts), "scored", len(selected))
     if counts.total() + len(selected) != n:
         raise ValueError("incomplete accounting")
+    if tag in ("078c", "133b") and not strict:
+        # Negative control after selection. Change every future sensor sample
+        # used by this decision and restore it before checking the next one.
+        for case in selected:
+            t = case.now.end
+            sl = slice(t // sensor.period + 1, (t + 6*S) // sensor.period + 1)
+            p, tilt = sensor.p[sl].copy(), sensor.pitch[sl].copy()
+            sensor.p[sl], sensor.pitch[sl] = 9999., -1e5
+            changed = sensor.forecast(case.now, 0)
+            sensor.p[sl], sensor.pitch[sl] = p, tilt
+            if changed[0] == case.result[0] or changed[1:] != case.result[1:]:
+                raise ValueError(f"Future-sample check failed at line {case.now.line}")
+        print(tag, "future-sample checks", len(selected))
     return selected
 
 def update(h, previous, current, weight=.5):

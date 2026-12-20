@@ -933,3 +933,55 @@ metres. Positive gain favors the buzz adjustment.
 
 For the [hour check](../theories/failed/buzz-depth.md#hour-labels), append --minus-two-hours
 to the buzz_depth.py command. Only hour labels should change.
+
+## Young recipients
+
+[T-238 report](../theories/failed/young-depth.md) · [Plan and decisions](young-depth-plan.md)
+· [Inputs and credits](../SOURCES.md#s-t18-tag-wearers). Tested with CPython
+3.14.6 and curl. Use an external directory and the original bytes. In Bash
+from the repository root, run the following.
+
+```sh
+D="$HOME/whales2human-inputs/young-depth"
+python3 -m venv "$D/env"
+PY="$D/env/bin/python"
+"$PY" -m pip install numpy==2.5.5 scipy==1.18.1
+"$PY" -I -B experiments/young_inputs.py "$D"
+"$PY" -I -B experiments/young_depth.py "$D" --details > "$D/development.txt"
+"$PY" -I -B experiments/young_depth.py "$D" --calf --details > "$D/calf.txt"
+"$PY" -I -B experiments/young_check.py "$D" "$D/development.txt" "$D/calf.txt"
+```
+
+[Download script](young_inputs.py) reuses the [#162 reader](lead-runs/fetch.py).
+Retry with the same directory after any network error. If necessary, place
+[S01](../SOURCES.md#s01-dominica-dialogues) sperm-whale-dialogues.csv as
+`$D/dialogues.csv`, [S19A](../SOURCES.md#s19a-retagged-deployment) as
+`$D/labels.csv` and [S06 v2](../SOURCES.md#s06-depth-and-posture) MAT files
+for sw14_114b, 119b, sw15_061b, 078a, 078c, 085a, 090a (prh10) and
+sw16_133b (prh13) in `$D/S06/` with original names. The script verifies
+all SHA-256 values. No notebooks or manual call labels needed.
+
+[Scorer](young_depth.py) prints one line per decision with S01 lines
+(header 1) for current and previous calls. Negative saving means a miss
+against history. Expect 14 juvenile forecasts (.812547 to .827815 m) and
+54 calf forecasts (2.146311 to 2.189296 m). The [independent calculation](young_check.py)
+checks 725 cases including 44 alternate and 44 reselected. Seven-date
+errors are .884428 m for history and .892750 m when updating only young
+whales. The alternate and reselected cases do not enter those means.
+
+The additional [clock audit](young_clock.py) uses the same directory.
+The second download command adds sw16_133aprh10.mat and the author-hosted
+[S-T18 PDF](../SOURCES.md#s-t18-tag-wearers) as `$D/T18.pdf`.
+
+```sh
+"$PY" -m pip install pymupdf==2.3
+"$PY" -I -B experiments/young_inputs.py "$D" --clock
+"$PY" -I -B experiments/young_clock.py "$D"
+```
+
+Manual choices are fixed in code. Check the roster against S-T18 Table 1
+and the axis limits, black depth paths and magenta coda marks against
+Fig. 1a,d. Expect plot origins at 2342.5 and 1.1 file seconds, 158/158
+S01 starts in the calf periods and 0/52 S01 vs 52/52 S19A on the adult
+tag. The audit lists the nine cross-tag matches and repeats the prior
+movement check with clock shifts of up to one second.
