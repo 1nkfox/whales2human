@@ -38,7 +38,7 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20 in [#68](https://github.com/DenisSergeevitch/whales2human/pull/68). Added a conditional four-buoy Norway [arrival-order timing constraint](theories/failed/s09-arrival-order.md) linked to [F01](theories/failed/rapid-invitation.md); the four [launch findings](LOG.md#launch) remain unchanged.*
+*Reviewed 2026-12-20 in [#68](https://github.com/DenisSergeevitch/whales2human/pull/68). No discovery changed. Added a conditional four-buoy Norway [arrival-order timing constraint](theories/failed/s09-arrival-order.md) linked to [F01](theories/failed/rapid-invitation.md); the [two-buoy test](theories/current/array-pace.md) ([#29](https://github.com/DenisSergeevitch/whales2human/pull/29)), [listener result](theories/failed/fast-listener.md) ([#1](https://github.com/DenisSergeevitch/whales2human/pull/1)), and [overlap result](theories/failed/overlap.md) ([#11](https://github.com/DenisSergeevitch/whales2human/pull/11)) stand.*
 
 ## How to join the research
 
