@@ -86,3 +86,28 @@ Synthetic rehearsal checked the clock bounds, missing-history guard,
 latest-train rejection and forecast arithmetic. Fixed the artificial
 row labels and a summary that reused the original gains when changing
 the outcome labels. No paired outcomes or threshold changes.
+
+## Decision and follow-up after scoring
+
+[Frozen scorer](https://github.com/Waland2/whales2human/commit/0fd7a03f26046f33776932538635ff8714757a12)
+· 20 December. Context → cue log loss .4822360 → .4823580
+(38/226, 182) and .9135209 → .9949067 (51/205, 186). Rotation
+tail .261. Retire the rule. Keep both dates spent. The weak first
+loss changed sign with a 10 s shift. History alone beat context
+on both. Two checks could materially change the interpretation.
+
+1. **Was the whole train even available?** None of 359 estimates
+   with a nearby B timestamp were within 5 km. Check nominal travel
+   at 1,500 m/s and a deliberately favorable scenario allowing
+   1,600 m/s, 2 extra seconds, 10 m/s movement by either whale and
+   10 km combined position error. Report what would suffice to undo
+   the strongest conflict. Recheck the original scores with ≥60 s
+   lead. These are conditional timing checks on modeled tracks.
+2. **Did poor transfer decide the result?** Recheck the same odds
+   multiplier against the other pair's constant rate and with both
+   models' standardized inputs clipped to ±2 training SD. Retain
+   separately the no-intervention minutes, adverse examples and the
+   bounds on any positive weight. Check uncertainty by resampling
+   whole UTC hours within each pair with predictions held fixed.
+
+These diagnostics are exploratory. No rescue criterion or new trial.
