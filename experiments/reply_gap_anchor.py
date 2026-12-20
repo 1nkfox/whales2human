@@ -203,6 +203,33 @@ def report(label, days):
     return v, s, lv
 
 
+def profile(data, m, ref):
+    """Post hoc, exploratory. O/E of B starts in 0.5 s bins after A's end (ref 'end') or after s_A + m."""
+    durs = sorted(e - s for c, _, _, _ in data.values() for _, _, s, e in c)
+    q1, q2 = durs[len(durs) // 3], durs[2 * len(durs) // 3]
+    bins = [(k * 0.5, (k + 1) * 0.5) for k in range(8)]
+    out = {}
+    for name, lo_, hi_ in (("short", 0, q1), ("long", q2, 99)):
+        o, ex = [0] * len(bins), [0.0] * len(bins)
+        for (day, rec), (calls, starts, t0, span) in data.items():
+            for b, ts in starts.items():
+                rots = [rotate(ts, t0, span, d) for d in offsets(span)]
+                for _, a, s, e in calls:
+                    if a == b or not lo_ <= e - s < hi_:
+                        continue
+                    r0 = e if ref == "end" else s + m
+                    for i, (x, y) in enumerate(bins):
+                        w = (max(r0 + x, e), r0 + y)   # only after A's last click
+                        if w[1] <= w[0]:
+                            continue
+                        o[i] += count(ts, w)
+                        ex[i] += sum(count(r, w) for r in rots) / N_ROT
+        out[name] = (o, ex)
+        print(f"profile {ref} {name} third: " + " ".join(
+            f"{x:.1f}-{y:.1f}:{oo}/{ee:.1f}" for (x, y), oo, ee in zip(bins, o, ex)))
+    return out
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("root", type=Path, help="external input directory with S01/ and S05/")
@@ -210,6 +237,7 @@ def main():
     p.add_argument("--power", type=int, default=0, help="synthetic sets per scenario (plan: 100)")
     p.add_argument("--details", action="store_true")
     p.add_argument("--v1", action="store_true", help="score with the original whole-window rule")
+    p.add_argument("--profile", action="store_true", help="post hoc O/E profile by time bin")
     a = p.parse_args()
     RULE["v2"] = not a.v1
     print("rule", "v1 whole windows, all LODO" if a.v1 else "v2 differing parts, all but one LODO")
@@ -233,6 +261,10 @@ def main():
             print(f"power {kind}: " + ", ".join(f"{k} {v}" for k, v in sorted(tally.items())))
         return
 
+    if a.profile:
+        profile(data, m, "end")
+        profile(data, m, "start")
+        return
     det = [] if a.details else None
     days = score(data, m, details=det)
     v, s, lv = report("primary", days)

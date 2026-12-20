@@ -28,7 +28,7 @@ def rows(root, sample):
                         g.append(0.0)
                 yield "20230708", r[0], r[1], float(r[head.index("TfS")]), g
         return
-    tags = DEV_TAGS if sample == "dev" else LATER_TAGS
+    tags = {"dev": DEV_TAGS, "later": LATER_TAGS, "s01": {**DEV_TAGS, **LATER_TAGS}}[sample]
     with open(root / "S01" / "sperm-whale-dialogues.csv", newline="") as f:
         rd = csv.reader(f)
         head = next(rd)
@@ -60,7 +60,7 @@ def main():
     m = durs[n // 2] if n % 2 else (durs[n // 2 - 1] + durs[n // 2]) / 2
     tot = {}
     for (day, rec), (c, t0, span) in good.items():
-        acc = tot.setdefault(day, [0, 0.0, 0, 0.0])
+        acc = tot.setdefault(day, [0, 0.0, 0, 0.0, 0, 0.0])
         for whob in sorted({x[0] for x in c}):
             bst = [x[1] for x in c if x[0] == whob]
             offs = [5.0 + k * (span - 10.0) / 200 for k in range(200)]
@@ -75,14 +75,21 @@ def main():
                 if b2 > a2:
                     acc[2] += sum(1 for t in bst if a2 < t <= b2)
                     acc[3] += sum(1 for rr in rot for t in rr if a2 < t <= b2) / 200
+                    a3, b3 = max(a1, a2), min(b1, b2)
+                    if b3 > a3:  # shared part of the two windows, removed in v2
+                        acc[4] += sum(1 for t in bst if a3 < t <= b3)
+                        acc[5] += sum(1 for rr in rot for t in rr if a3 < t <= b3) / 200
     print(f"check {sample}: {len(good)} RECs, m = {m:.4f}")
-    S = [0, 0.0, 0, 0.0]
+    S = [0, 0.0, 0, 0.0, 0, 0.0]
     for day in sorted(tot):
         v = tot[day]
         S = [a + b for a, b in zip(S, v)]
         print(f"date {day}: end {v[0]}/{v[1]:.2f}, start {v[2]}/{v[3]:.2f}")
     print(f"total: end {S[0]}/{S[1]:.2f} = {S[0] / S[1]:.3f}, start {S[2]}/{S[3]:.2f} = {S[2] / S[3]:.3f}, "
           f"D {S[2] / S[3] - S[0] / S[1]:+.3f}")
+    oe, ee, os_, es = S[0] - S[4], S[1] - S[5], S[2] - S[4], S[3] - S[5]
+    print(f"v2 differing parts: end {oe}/{ee:.2f} = {oe / ee:.3f}, start {os_}/{es:.2f} = {os_ / es:.3f}, "
+          f"D {os_ / es - oe / ee:+.3f}")
 
 
 if __name__ == "__main__":
