@@ -25,6 +25,7 @@ class Call:
     role: str
     start: int
     gaps: tuple
+    date: str = ""
 
     def clicks(self):
         t = self.start
@@ -47,7 +48,7 @@ class Case:
 
     @property
     def day(self):
-        return DAYS[self.b.rec[:6]]
+        return self.b.date or DAYS[self.b.rec[:6]]
 
     def features(self):
         return (self.b.gaps[0], *self.p.gaps[:2], self.a.gaps[0],
@@ -132,12 +133,15 @@ class Forecast:
         return abs(guess - self.case.b.gaps[1])
 
 
-def predict(cases):
+def predict(cases, reference=None):
+    """Leave dates out of the supplied reference pool (default: the same cases)."""
     # Multiply the normalized distance by 30 million to keep ties exact.
     weights = (1500, 600, 600, 600, 15, 6, 10_000_000)
     out = []
-    features = [(other, other.features()) for other in cases]
-    for q, x in features:
+    pool = cases if reference is None else reference
+    features = [(other, other.features()) for other in pool]
+    for q in cases:
+        x = q.features()
         distances = [(sum(w * abs(i-j) for w, i, j in zip(weights, x, y)), r.b.row, r)
                      for r, y in features if r.day != q.day]
         if len(distances) < 15:
