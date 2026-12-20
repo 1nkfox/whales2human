@@ -93,6 +93,25 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Opening changes
+
+For [T-73](../theories/failed/opening-instability.md), use the unchanged
+[S01 dialogue CSV](../SOURCES.md#s01-dominica-dialogues) from
+[Start with one file](#start-with-one-file). Python 3.11+ standard library
+only, checked with Python 3.13.14. No manual annotation steps.
+
+```sh
+python3 -I experiments/instability.py "$D/S01/sperm-whale-dialogues.csv" --cases
+```
+
+Expect 89 forecasts, 1/6 changes after a flag vs 10/83 otherwise.
+Equal-date gain 0.000371 vs −0.000204 shifted. The [plan](instability-plan.md)
+separates the later overlap audit (79 left, −0.001030) from the primary test.
+Omit `--cases` for summaries only. Case rows start with REC then five CSV
+line numbers including the header in the count. The two miss columns use
+0.5 for the baseline and updated forecasts. A suspect match compares
+openings across roles. Overlap uses the end of the triggering call.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).

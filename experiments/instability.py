@@ -66,6 +66,7 @@ class Forecast:
     cue: bool
     outcome: bool
     suspect: bool
+    overlap: bool
 
     @property
     def day(self):
@@ -83,7 +84,8 @@ def opportunities(rec, calls, counts):
         if not senders or len(receivers) < 2:
             counts["history"] += 1
             continue
-        prev, b0, b1 = senders[-1], *receivers[-2:]
+        prev = senders[-1]
+        b0, b1 = receivers[-2:]
         history = (prev, b0, b1)
         if not all(c.usable() for c in (*history, a)):
             counts["bad input"] += 1
@@ -117,7 +119,8 @@ def opportunities(rec, calls, counts):
             group = (*history, a, target)
             counts["scored"] += 1
             yield Forecast(rec, tuple(c.line for c in group), context, cue,
-                           changed(b1, target), any(disputed(c, calls) for c in group))
+                           changed(b1, target), any(disputed(c, calls) for c in group),
+                           target.start <= a.start + sum(a.gaps))
 
 
 def rates(training, context):
@@ -137,6 +140,7 @@ def update(p, cue, rate):
 def evaluate(rows, details=False, cases=False):
     gains = []
     controls = []
+    daily = []
     for day in sorted({f.day for f in rows}):
         train = [f for f in rows if f.day != day]
         test = [f for f in rows if f.day == day]
@@ -155,18 +159,31 @@ def evaluate(rows, details=False, cases=False):
                 base.append((p - y) ** 2)
                 candidate.append((q - y) ** 2)
                 # Average over all other positions in this recording.
+                offsets = range(1, n) if n > 1 else [0]
                 shifted.append(mean((update(p, block[(i + k) % n].cue, rate) - y) ** 2
-                                    for k in range(1, n) or [0]))
+                                    for k in offsets))
                 if cases:
                     print(f.rec, *f.lines, int(f.cue), int(y), f"{p:.8f}", f"{q:.8f}",
-                          int((p >= .5) != y), int((q >= .5) != y), int(f.suspect))
+                          int((p >= .5) != y), int((q >= .5) != y),
+                          int(f.suspect), int(f.overlap))
         gains.append(mean(base) - mean(candidate))
         controls.append(mean(base) - mean(shifted))
-        if details:
-            print(day, len(test), sum(f.cue for f in test), sum(f.outcome for f in test),
-                  movable, *(f"{v:.6f}" for v in (mean(base), mean(candidate),
-                                                 gains[-1], controls[-1])))
+        daily.append((day, len(test), sum(f.cue for f in test), sum(f.outcome for f in test),
+                      movable, mean(base), mean(candidate), gains[-1], controls[-1]))
+    if details:
+        print("Day N cues changes movable baseline updated gain shifted_gain")
+        for row in daily:
+            print(*row[:5], *(f"{value:.6f}" for value in row[5:]))
+        print("Equal-date Brier (baseline, updated):",
+              *(f"{mean(row[i] for row in daily):.6f}" for i in (5, 6)))
     return mean(gains), mean(controls)
+
+
+def frequencies(label, rows):
+    print(label, len(rows), "forecasts")
+    for cue in (True, False):
+        group = [f for f in rows if f.cue == cue]
+        print(f"  cue={int(cue)}: {sum(f.outcome for f in group)}/{len(group)} changes")
 
 
 def main():
@@ -176,20 +193,32 @@ def main():
     args = parser.parse_args()
     counts = Counter()
     rows = []
+    lengths = {}
     for rec, calls in recordings(args.dialogues):
         rows.extend(opportunities(rec, calls, counts))
+        lengths.update({c.line: len(c.gaps) + 1 for c in calls})
     print("Role 2 starts", counts.total(), dict(counts))
     print("Scored recordings", len({f.rec for f in rows}))
+    lines = {line for f in rows for line in f.lines}
+    print("Distinct calls", len(lines), "click marks", sum(lengths[i] for i in lines))
+    flags = defaultdict(set)
+    for f in rows:
+        flags[f.rec].add(f.cue)
+    mixed = {rec for rec, values in flags.items() if len(values) > 1}
+    print("Mixed recordings", len(mixed), "forecasts", sum(f.rec in mixed for f in rows))
     if args.cases:
-        print("REC prevA olderB lastB A nextB cue outcome baseline updated missB missU suspect")
-    print("Day N cues changes movable baseline updated gain shifted_gain")
+        print("REC prevA olderB lastB A nextB cue outcome baseline updated missB missU suspect overlap")
     gain, control = evaluate(rows, details=True, cases=args.cases)
     print(f"Date means: gain {gain:.6f}, shifted gain {control:.6f}")
+    frequencies("Primary", rows)
     for day in sorted({f.day for f in rows}):
         reduced, _ = evaluate([f for f in rows if f.day != day])
         print(f"Omit {day}: {reduced:.6f}")
     clean = [f for f in rows if not f.suspect]
     print(f"Screened: {len(clean)} forecasts, gain {evaluate(clean)[0]:.6f}")
+    separate = [f for f in rows if not f.overlap]
+    frequencies("Post hoc, no overlap", separate)
+    print(f"Post hoc gain {evaluate(separate)[0]:.6f}")
 
 
 if __name__ == "__main__":

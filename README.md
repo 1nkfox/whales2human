@@ -38,7 +38,7 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20. The [agent workflow and cover update](LOG.md#contributions) leaves the four [launch findings](LOG.md#launch) unchanged.*
+*Reviewed 2026-12-20. [PR #73](https://github.com/DenisSergeevitch/whales2human/pull/73) leaves all four discoveries unchanged. The [opening-change forecast](theories/failed/opening-instability.md) missed its target.*
 
 ## How to join the research
 
