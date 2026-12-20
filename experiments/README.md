@@ -567,6 +567,21 @@ the main cases. Times in seconds, source rows count headers. No manual
 matching. A separate decimal-time enumeration with augmented least squares
 checked all 1,557 row selections and predictions including diagnostics.
 
+## T-328 · Stretch at an overlap
+
+[T-328](../theories/failed/overlap-gap-repair.md) · [Plan](overlap-gap-repair/plan.md) · [Analysis](overlap-gap-repair/analysis.py) · [Check](overlap-gap-repair/check.py)
+
+Put the [S19A](../SOURCES.md#s19a-retagged-deployment) CSV in `D` outside the checkout, the 27 [S04](../SOURCES.md#s04-may-recordings) launch spreadsheets under `$D/S04` and `sw140b_Coda_{19,21,26}.xls` under `$D/extra` for credit checks only. Use Python 3.11+ with xlrd 2.0.2. The check reads the detailed output.
+
+```sh
+F=experiments/overlap-gap-repair
+CSV="$D/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -I "$F/analysis.py" "$CSV" "$D/S04" "$D/extra" --details > "$D/overlap.txt"
+python3 -I "$F/check.py" "$CSV" "$D/S04" "$D/overlap.txt"
+```
+
+66 cases on five dates. Mean-history MAE 25.12 → 25.90 ms. After checking possible tag release, 19.34 → 20.31 ms on 64. The apparent gain against the most recent gap disappears when two cases after a possible tag release are removed.
+
 ## Overlap without roles
 
 [T-129](../theories/current/role-free.md) · [Plan and checks](role-free-plan.md).
