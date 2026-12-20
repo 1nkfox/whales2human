@@ -272,7 +272,15 @@ def challenges(rows, left, sensors):
     weights = [0, 1] + [(r.target - r.h) / (r.p - r.h) for r in rows if r.p != r.h]
     best, w = min((np.mean([r.error(w) for r in rows]), w)
                   for w in weights if 0 <= w <= 1)
-    print(f"hindsight constant {w:.6f}, MAE {best:.6f}")
+    # For a constant plateau the optimum is a weighted median of breakpoints
+    # or a boundary. From fast to slow, allow only equal or smaller weights.
+    grid = np.unique(np.clip(weights, 0, 1))
+    cost = np.zeros_like(grid)
+    for span in sorted({r.b.span for r in rows}):
+        cost = np.minimum.accumulate(cost[::-1])[::-1]
+        cost += sum(r.error(grid) for r in rows if r.b.span == span)
+    print(f"hindsight constant {w:.6f}, MAE {best:.6f},"
+          f" monotone MAE {cost.min() / len(rows):.6f}")
     summarize("not already approaching", [r for r in rows if not r.approaching])
     thin, last = [], {}
     blocks = []
@@ -292,6 +300,7 @@ def challenges(rows, left, sensors):
         if da or db:
             shifted = [score(r.a, r.b, sensors, da, db) for r in rows]
             summarize(f"shift A {da / SEC} B {db / SEC}", [r for r in shifted if r])
+
 
 def bounds(rows, contested):
     """Keep clean calls, allow any subset of the disputed ones, holding histories fixed."""
