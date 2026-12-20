@@ -45,7 +45,7 @@ rotations. No gain with support defeats the update. Abstain if unsupported.
 For pass j from 1 to 30, move the common minute boundary to seconds
 j−1 and j+29. This covers all 60 integer origins once with opposite
 phases paired. Move **both** decisions and cue bins. Leave tag alignment
-unchanged. Rebuild the Gulf (S174G/S344L), April and May (S300A and
+unchanged. Rebuild the Gulf (S174G/S300L), April and May (S300R and
 the same Dominica pressure tracks as before) separately. Use the last
 sample at or before each boundary, including subsecond sensor ticks.
 Keep the same coverage, movement and pre-cue guards, greedy matching,
