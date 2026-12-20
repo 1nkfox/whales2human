@@ -8,7 +8,7 @@ import hashlib
 from collections import defaultdict
 from pathlib import Path
 
-# source: (file column, caller column, start column, highest gap column)
+# source: (file column, label column, start column, highest gap column)
 COLUMNS = {"dominica": ("REC", "Whale", "TsTo", 28), "birth": ("Recording", "SegmentWhale", "TfS", 39)}
 HASHES = {
     "dominica": "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2",

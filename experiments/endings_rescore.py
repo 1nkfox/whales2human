@@ -1,4 +1,4 @@
-"""T03. Rescore W01 on the birth encounter under three readings of split boundaries.
+"""T03. Rescore W01 on the birth encounter under three readings of quick same-layer follow-ups.
 
 Follows endings-rescore-plan.md. Forecast and peers are closing.py's. Times in seconds.
 """
@@ -19,7 +19,7 @@ TIGHT = .3
 
 
 def calls(path):
-    """closing.calls for the birth encounter, keeping each call's suspect end and the next call's clicks."""
+    """closing.calls for the birth encounter, keeping each call's suspect end (next same-label call within 0.3 s) and the next call's clicks."""
     if hashlib.sha256(path.read_bytes()).hexdigest() != closing.HASHES["birth"]:
         raise ValueError(f"{path.name} differs from the release in SOURCES.md")
     with path.open(encoding="utf-8-sig", newline="") as stream:
@@ -31,11 +31,11 @@ def calls(path):
             gaps.pop()
         start = float(row["TfS"])
         parsed.append((start, start + sum(float(row[f"ICI{i}"]) for i in range(1, 40)), gaps))
-    by_caller = defaultdict(list)
+    by_label = defaultdict(list)
     for i, row in enumerate(table):
-        by_caller[row["Recording"], row["SegmentWhale"]].append(i)
+        by_label[row["Recording"], row["SegmentWhale"]].append(i)
     suspect = {}
-    for idx in by_caller.values():
+    for idx in by_label.values():
         idx.sort(key=lambda i: parsed[i][0])
         for a, b in zip(idx, idx[1:]):
             if parsed[b][0] > parsed[a][0] and 0 <= parsed[b][0] - parsed[a][1] < TIGHT:
