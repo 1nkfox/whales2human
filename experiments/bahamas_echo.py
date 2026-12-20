@@ -130,7 +130,7 @@ def tracks(d):
 
 def evaluate(d, detected, details):
     rng = np.random.default_rng(2005)
-    passed = []
+    passed, hits = [], []
     for k, start, excess in tracks(d):
         offsets = rng.integers(30, len(excess)-29, size=999)
         for label, h, speed, tol, shift in [
@@ -139,6 +139,8 @@ def evaluate(d, detected, details):
             ("earlier", detected[0], 1500, 10, -10), ("later", detected[0], 1500, 10, 10),
             ("positive", detected[1], 1500, 10, 0), ("displaced", detected[2], 1500, 10, 0)
         ]:
+            if h is None:
+                continue
             idx = np.rint(h[:, 0]/FS).astype(int)-start+shift
             use = (idx >= 0) & (idx < len(excess))
             ix, lag = idx[use], h[use, 1]
@@ -150,6 +152,9 @@ def evaluate(d, detected, details):
             print(k, label, "tested hits bins shifted_mean tail", len(ix), ok.sum(),
                   len(blocks), round(null.mean(), 3), tail)
             if label == "primary":
+                hits.extend((k, int(a), int(a)+round(dt*MS)) for a, dt, _, _ in h[use][ok])
+                seconds = (h[use, 0][ok]//(10*FS)).astype(int)
+                print(k, "omitting busiest bin", len(seconds)-np.bincount(seconds).max(initial=0))
                 if details:
                     for sample, measured, corr, count in h[use][ok]:
                         print("hit", k, int(sample), round(measured, 4), round(corr, 4), int(count))
@@ -157,12 +162,53 @@ def evaluate(d, detected, details):
                         and tail <= .01):
                     passed.append(k)
     print("passing tracks", passed)
+    return hits
+
+
+def reuse(hits, peaks, x):
+    by_late = {}
+    earlier = {a for _, a, _ in hits}
+    for k, a, end in hits:
+        peak = int(peaks[np.argmin(abs(peaks-end))])
+        assert abs(peak-end) <= 2*MS
+        by_late.setdefault(peak, []).append((k, a, end))
+    print("distinct late peaks, also direct", len(by_late), sorted(earlier.intersection(by_late)))
+    for peak, assignments in by_late.items():
+        if len(assignments) == 2:
+            (u, a, t), (v, b, s) = sorted(assignments, key=lambda row: row[1])
+            wave = [x[j-2*MS:j+2*MS] for j in (a, b, t, s)]
+            corr = np.corrcoef(wave)
+            print("reuse", peak, u, v, "fitted", t, s, "gaps ms",
+                  round((b-a)/MS, 4), round((peak-b)/MS, 4),
+                  "early vs returns", round(corr[0, 2], 4), round(corr[1, 3], 4),
+                  "overlap samples", 4*MS-abs(s-t))
+
+
+def plant(d, v, t):
+    _, start, excess = list(tracks(d))[2]
+    control = v.copy()
+    targets = {}
+    for i in range(0, len(excess)-1, 2):
+        times = t[(t >= (start+i)*FS) & (t < (start+i+1)*FS)]
+        if len(times):
+            def strength(j):
+                return np.sum(v[j-MS//2:j+MS//2]**2)
+            a = max(times, key=strength)
+            lag = round(excess[round(a/FS)-start]*FS/1500)
+            b = a+lag
+            control[b-2*MS:b+2*MS] -= .5*v[a-2*MS:a+2*MS]
+            targets[a] = lag
+    matches = echoes(control, peaks(control))
+    found = sum(a in targets and abs(dt*MS-targets[a]) <= MS for a, dt, _, _ in matches)
+    print("planted recovered / total", found, len(targets))
+    evaluate(d, [matches, None, None], False)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--plant", action="store_true")
     args = parser.parse_args()
     d = args.directory
     for name, sha in FILES.items():
@@ -173,7 +219,11 @@ def main():
     v = np.diff(x, prepend=x[0])
     t = peaks(v)
     detected = [echoes(v, t), echoes(v, t, sign=1), echoes(v, t, shift=7)]
-    evaluate(d, detected, args.details)
+    hits = evaluate(d, detected, args.details)
+    reuse(hits, t, v)
+    if args.plant:
+        print("artificial control, inverted echoes only")
+        plant(d, v, t)
 
 
 if __name__ == "__main__":
