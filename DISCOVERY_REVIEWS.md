@@ -128,4 +128,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#372](https://github.com/DenisSergeevitch/whales2human/pull/372). No discovery changed. [T-372](theories/failed/trio-effort.md) missed both activity comparisons on one day.*
 
+*Reviewed 2026-12-21 in [#384](https://github.com/DenisSergeevitch/whales2human/pull/384). No discovery changed. [T-384](theories/failed/third-gap.md) failed both third-gap comparisons.*
+
+*Reviewed 2026-12-21 in [#387](https://github.com/DenisSergeevitch/whales2human/pull/387). No discovery changed. [T-387](theories/current/gap-transfer.md) had only four usable April updates.*
+
 *Reviewed 2026-12-20 in [#297](https://github.com/DenisSergeevitch/whales2human/pull/297). No discovery changed. In [pair distance](theories/current/pair-range.md), no bout of codas linked between two tags was scored as closing (0 of 12). Opposite caller credits gave nearly equal delays, so timing cannot confirm which tagged whale called. If one whale made those codas, a real approach would be fitted as clock drift, so the score does not exclude closing and does not show fixed geometry. (Earlier version of this entry: "showed the whales closing in (0 of 12)".)*
