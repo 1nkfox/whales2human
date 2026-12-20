@@ -76,3 +76,21 @@ in the number of annual points instead of silently skipping one.
 
 Run `python -I experiments/juvenile_voice.py "$D/article.pdf" "$D/supplement.pdf"`
 and then add `--test` for the two later years. Keep both PDFs external.
+
+## Development decision for T-249
+
+The 2019 check used 11 one-year transitions, six candidates and four
+returners. Fixed got 2/4, common growth 4/4, size-dependent growth 3/4.
+For Tache Blanche the growth rule picked Éliot by just 0.00591 ms.
+Moving the query down 0.01 ms reversed that call. A second read of
+the triangles instead of the error bars gave the same winners.
+
+Keep the original model, thresholds and comparisons. Add one descriptive
+abstention check before scoring the later years. Count a growth decision
+as stable only when both ±0.01 ms probes retain the winner. Nearest-value
+regions on a line are intervals, so this also covers all intermediate
+perturbations. This would retain 3/4 development queries, all correct.
+Report correct / stable and stable / all separately. Never promote on
+that subset. The probe is an arbitrary stress test, not a measurement
+error estimate. The primary score counts all queries. The two forecasts
+use data through 2019 including the same 2019 development outcomes.
