@@ -53,6 +53,28 @@ class ReleaseChecks(unittest.TestCase):
         self.assertNotEqual(bad.returncode, 0)
         self.assertIn("S99", bad.stderr)
 
+    def test_select_individual_file_and_group_without_unrelated_data(self):
+        self.pin("retagged.csv", CSV)
+        self.pin(DIALOGUES, CSV).unlink()
+        self.pin("S04/example.xls", b"v1")
+        for key in ("retagged.csv", "S04/example.xls"):
+            result = self.cli("check_inputs.py", self.root, key, "S04")
+            self.assertEqual(result.returncode, 0, result.stderr)
+        self.pin("S02/example.csv", CSV)
+        (self.root / "retagged.csv").write_bytes(b"changed")
+        bad = self.cli("check_inputs.py", self.root, "S02", "retagged.csv")
+        self.assertNotEqual(bad.returncode, 0)
+        self.assertIn("retagged.csv", bad.stderr)
+
+    def test_replay_needs_manifest_only_for_external_inputs(self):
+        shutil.copy(HERE / "dive-events.csv", self.scripts)
+        summary = self.cli("dive.py")
+        self.assertEqual(summary.returncode, 0, summary.stderr)
+        bad = self.cli("closing.py", "--dominica", "sample.csv")
+        self.assertNotEqual(bad.returncode, 0)
+        self.assertIn("inputs.sha256", bad.stderr)
+        self.assertNotIn("Traceback", bad.stderr)
+
     def test_conflicting_versions_for_one_key_are_rejected(self):
         self.pin(DIALOGUES, CSV)
         self.pin(DIALOGUES, b"other release")
@@ -71,7 +93,8 @@ class ReleaseChecks(unittest.TestCase):
         self.assertIn(DIALOGUES, changed.stderr)
 
     def test_wrong_worksheet_stops_before_optional_reader(self):
-        key = "S04/sw140a_Coda_15.xls"
+        self.pin("S04/sw140a_Coda_15.xls", b"original")
+        key = "S04/sw140a_Coda_16.xls"
         path = self.pin(key, b"original")
         path.write_bytes(b"changed")
         result = self.cli("closing.py", "--may", path.parent)
@@ -81,10 +104,13 @@ class ReleaseChecks(unittest.TestCase):
 
     def test_wrong_sensor_stops_before_optional_reader(self):
         dialogues = self.pin(DIALOGUES, CSV)
-        key = "S06/sw14_106aprh10.mat"
+        self.pin("S06/sw14_106aprh10.mat", b"original")
+        key = "S06/sw14_106bprh10.mat"
         path = self.pin(key, b"original")
         path.write_bytes(b"changed")
-        shutil.copy(HERE / "dive-events.csv", self.scripts)
+        (self.scripts / "dive-events.csv").write_text(
+            "date,tag,dialogue_row,fast,descending,away\n"
+            "2014-04-16,sw106a,2,1,1,1\n2014-04-16,sw106b,3,0,1,0\n")
         result = self.cli("dive.py", "--dialogues", dialogues, "--tags", path.parent)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn(key, result.stderr)

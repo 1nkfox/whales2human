@@ -5,12 +5,15 @@ No downloads. Only the optional May 2018 spreadsheets require xlrd.
 """
 import argparse
 import csv
-import hashlib
 from collections import defaultdict
 from decimal import Decimal
 from itertools import accumulate, pairwise
 from pathlib import Path
+from runpy import run_path
 from statistics import mean, median
+
+# Isolated Python (-I) omits the script directory from the import path.
+verify = run_path(str(Path(__file__).resolve().with_name("check_inputs.py")))["verify"]
 
 # A tag may hear the same exchange as another tag on the same day.
 # No previously scored test date is eligible for this analysis.
@@ -23,17 +26,16 @@ DATES = {
     "sw085a": "2015-03-26",
     "sw090a": "2015-03-31", "sw090b": "2015-03-31",
 }
-HASHES = {
-    "dominica": "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2",
-    "pacific": "96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf",
-    "galapagos": "7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d",
-    "birth": "a5be2fc8c5f35efd3b5f815de7c9fcd4791e1e1e1e7eda8c116e399372f1e5b7",
+CSV_FILES = {
+    "dominica": "S01/sperm-whale-dialogues.csv",
+    "pacific": "S02/pacific_coda_data.csv",
+    "galapagos": "S03/codasp.galapagos.20260423.csv",
+    "birth": "S05/Haifa_annotations.csv",
 }
 
 
 def source_rows(source, path):
-    if hashlib.sha256(path.read_bytes()).hexdigest() != HASHES[source]:
-        raise ValueError(f"{path.name} differs from the release in SOURCES.md")
+    verify(CSV_FILES[source], path)
     with path.open(encoding="utf-8-sig", newline="") as stream:
         for row in csv.DictReader(stream):
             if source == "dominica":
@@ -59,18 +61,24 @@ def source_rows(source, path):
 
 
 def may_rows(folder):
-    import xlrd
     # Keep one view of the three overlapping excerpts.
     names = {"sw140a": [2, 3, 15, 16],
              "sw140b": [7, 8, 11, 12, 13, 14, 25, 27, 28, 30, 31, 33, 36, 38],
              "sw143a": range(1, 10)}
+    sheets = []
     for tag, parts in names.items():
-        day = "2018-05-23" if tag == "sw143a" else "2018-05-20"
         for part in sorted(parts, key=str):
-            sheet = xlrd.open_workbook(str(folder / f"{tag}_Coda_{part}.xls")).sheet_by_index(0)
-            for i in range(1, sheet.nrows):
-                times = [float(v) for v in sheet.row_values(i)[4:] if v != ""]
-                yield day, tag, [b - a for a, b in pairwise(times)]
+            path = folder / f"{tag}_Coda_{part}.xls"
+            verify(f"S04/{path.name}", path)
+            sheets.append((tag, path))
+
+    import xlrd
+    for tag, path in sheets:
+        day = "2018-05-23" if tag == "sw143a" else "2018-05-20"
+        sheet = xlrd.open_workbook(str(path)).sheet_by_index(0)
+        for i in range(1, sheet.nrows):
+            times = [float(v) for v in sheet.row_values(i)[4:] if v != ""]
+            yield day, tag, [b - a for a, b in pairwise(times)]
 
 
 def opening(gaps):
@@ -165,7 +173,7 @@ def score(source, path):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    for key in HASHES:
+    for key in CSV_FILES:
         parser.add_argument("--" + key, type=Path, metavar="CSV")
     parser.add_argument("--may", type=Path, metavar="XLS_FOLDER")
     args = vars(parser.parse_args())
@@ -173,4 +181,7 @@ if __name__ == "__main__":
         parser.error("Provide at least one source. See experiments/README.md")
     for name, file in args.items():
         if file:
-            score(name, file)
+            try:
+                score(name, file)
+            except ValueError as exc:
+                parser.error(str(exc))
