@@ -108,7 +108,7 @@ def difference(errors):
     return round(a-b, 9)
 
 
-def score(phase, grid, shift, details, windows):
+def score(phase, grid, shift, details, windows, may):
     name, total, passed, rows, flags = grid
     z = flags(shift)
     pairs, errors = [], []
@@ -131,6 +131,12 @@ def score(phase, grid, shift, details, windows):
             omit.append(errors[-1])
         winner = a if a.turn() else b
         windows[name, shift, winner.who].add(60*winner.t+phase)
+        if details and not shift and name == 'May-known':
+            fs, marks = may[1], may[-1]
+            t = 60*a.t+phase
+            cue = marks[(t-180 <= marks) & (marks < t-120)]
+            tick = int((60*winner.t+phase)*fs)+round(winner.peak_s*fs)
+            print('locator', phase, a.t, b.t, winner.t, tick/fs, *cue.round(2))
     assert len(errors) == discordant <= ceiling
     loss = np.mean(errors, axis=0) if errors else (np.nan, np.nan)
     gain = round(loss[0]-loss[1], 9)
@@ -167,7 +173,7 @@ def replay(gulf, dominica, passes, details):
             original = [gulf_grid(phase, tracks, columns), *(calf_grid(phase, *d) for d in calves)]
             for grid in (g for date in original for g in subsets(phase, date)):
                 for shift in (0, -5, 5):
-                    sign, gain, votes, omit = score(phase, grid, shift, details, windows)
+                    sign, gain, votes, omit = score(phase, grid, shift, details, windows, calves[1])
                     name = grid[0]
                     signs[name, shift][sign] += 1
                     if gain is not None:
