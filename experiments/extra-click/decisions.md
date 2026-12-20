@@ -51,3 +51,13 @@ was used to choose these details.
   references to any role or using a gap between codas instead of
   onset distance. Show what survives in the single selected marks
   per date. These are sensitivity analyses.
+
+## Preflight, before any forecast scores
+
+The first run stopped on S19A row 110. Its tenth reported gap was
+nonpositive. A second check assuming enough columns stopped at ICI41.
+The complete screen found 14 rows with a nonpositive or unavailable
+gap and 157 on 133b without a focal flag. All are in the alternative
+annotation used for a sensitivity check. None is on 103a. Treat them
+as unable to corroborate a source. Keep a hard error in the forecasting
+inputs and leave S01 selection and all scoring rules unchanged.
