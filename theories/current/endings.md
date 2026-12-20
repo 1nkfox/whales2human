@@ -48,7 +48,7 @@ Of 96 eligible birth-encounter calls, 12 end at a suspect boundary, where the sa
 | Suspect calls excluded | 71 / 76 | 64 / 68 | 32.33 | 0.47 |
 | Suspect trains merged | 71 / 84 | 64 / 76 | 42.17 | 0.29 |
 
-By the plan **W01 holds on S05**: with suspect calls excluded, 93% fall within two and the advantage over matched peers grows. Even the worst-case merged reading keeps 85% and an advantage of 0.29. Split boundaries account for at most eight of the 79 successes. The test leaves in calls whose start follows a split, and it is still one encounter with an undefined caller label.
+By the plan **W01 holds on S05**: with suspect calls excluded, 93% fall within two and the advantage over matched peers grows. Even the worst-case merged reading keeps 85% and an advantage of 0.29. Split boundaries account for at most eight of the 79 successes. The plan added one click too many in the merged reading; [@RenatBogdanov](https://github.com/RenatBogdanov) caught it in review, and the corrected count gives the same scores because every suspect forecast's next call has at least four clicks. The test leaves in calls whose start follows a split, and it is still one encounter with an undefined caller label.
 
 ```sh
 python3 -I experiments/endings_rescore.py --birth "$D/S05/Haifa_annotations.csv"

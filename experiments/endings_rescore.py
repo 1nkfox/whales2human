@@ -61,7 +61,7 @@ def score(group, reading):
         issued += 1
         left = len(g) - k
         if reading == "merged" and next_clicks is not None:
-            left += 1 + next_clicks
+            left += next_clicks
         hit = left <= 2
         hits += hit
         elapsed = sum(g[:k])
