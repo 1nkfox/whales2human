@@ -33,3 +33,16 @@ log duration to both models (before standardizing, same penalty), then
 check if the gain survives. Show development and the same reserved date
 alongside the primary result. No new threshold, no substitution or
 selection between models. Both analyses spend that date.
+
+## After transfer, exploratory diagnostic only
+
+The transfer gain was +0.031043° and the refitted shift gained +0.027302°.
+The maximum transfer ratio was below the development median. The augmented
+model raised 46 forecasts and tied three. Did it need the particular
+call at all? Hold the original fitted model fixed and circularly shift
+only the evaluation ratios through every nonzero offset on each date.
+Report how many offsets match or beat the real timing and the mean
+error over offsets. This preserves the range and sequence of ratios but
+can cross bouts and breaks their relationship to duration. It diagnoses
+sensitivity to alignment, cannot establish exchangeability and does
+not change the planned verdict. No refit on the reserved date.

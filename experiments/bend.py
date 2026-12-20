@@ -160,13 +160,32 @@ def select(tag, calls, audit, data):
     return chosen
 
 
-def ridge(train, test):
+def ridge(train):
     x, y = train[:, :-1], train[:, -1]
     center, scale = x.mean(axis=0), x.std(axis=0)
     scale[scale == 0] = 1
     z = (x-center)/scale
     beta = np.linalg.solve(z.T @ z + 10*np.eye(z.shape[1]), z.T @ (y-y.mean()))
-    return np.clip(y.mean() + ((test-center)/scale) @ beta, 0, 180), beta[-1]
+
+    def predict(test):
+        return np.clip(y.mean() + ((test-center)/scale) @ beta, 0, 180)
+
+    return predict, beta[-1]
+
+
+def alignment(tag, test, predict):
+    """Post-transfer sensitivity check. Keep training and context unchanged."""
+    x, y = test[:, :-1].copy(), test[:, -1]
+    ratio = np.exp(x[:, -1])
+    real = np.mean(abs(predict(x) - y))
+    errors = []
+    for k in range(1, len(x)):
+        x[:, -1] = np.roll(test[:, -2], k)
+        errors.append(np.mean(abs(predict(x) - y)))
+    if errors:
+        better = sum(v <= real + 1e-10 for v in errors)
+        print(tag, f"ratio min/median/max {min(ratio):.3f}/{np.median(ratio):.3f}/{max(ratio):.3f}",
+              f"fixed-model shifts MAE {np.mean(errors):.6f}, as good {better}/{len(errors)}")
 
 
 def matrix(group, mode):
@@ -177,7 +196,7 @@ def matrix(group, mode):
     return np.column_stack((x, [e.turn for e in group]))
 
 
-def report(groups, targets, details=False):
+def report(groups, targets, details=False, diagnose=False):
     # Train anew for each date and for the rotation. Never train on TEST.
     losses = []
     subsets = {"quiet": [], "isolated": [], "agreed": []}
@@ -188,9 +207,12 @@ def report(groups, targets, details=False):
             train = np.vstack([matrix(g, mode) for key, g in groups.items()
                                if key != tag and key != TEST])
             test = matrix(group, mode)
-            pred, slope = ridge(train, test[:, :-1])
+            predict, slope = ridge(train)
+            pred = predict(test[:, :-1])
             if mode == "cue":
                 coefficient = slope
+                if diagnose:
+                    alignment(tag, test, predict)
             preds.append(pred)
         errors = np.abs(np.array(preds).T - test[:, -1:])
         losses.append(errors.mean(axis=0))
@@ -237,7 +259,7 @@ def main():
             groups[tag] = events
     dev = {k: g for k, g in groups.items() if k != TEST}
     print("Development")
-    report(dev, dev, args.events)
+    report(dev, dev, args.events, diagnose=True)
     biggest = max(dev, key=lambda k: len(dev[k]))
     kept = {k: g for k, g in dev.items() if k != biggest}
     print("Refit without", biggest)
@@ -245,7 +267,7 @@ def main():
     if args.transfer:
         print("Transfer")
         if TEST in groups:
-            report(groups, [TEST], args.events)
+            report(groups, [TEST], args.events, diagnose=True)
         else:
             print("No eligible transfer windows")
 
