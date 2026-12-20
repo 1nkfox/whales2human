@@ -17,6 +17,7 @@ HERE = Path(__file__).resolve().parent
 # Recorder suffixes, in date order. Never combine the two views.
 PRIMARY = "106a 114b 119b 061b 078a 085a 090b".split()
 OTHER = "106b 114b 119a 061b 078c 085a 090a".split()
+DAYS = {t[:3] for t in PRIMARY}
 # W02 suspected release times in file seconds.
 FLAGS = {"061b": 26830, "078a": 35600, "085a": 34260, "090b": 32485,
          "106a": 30655, "106b": 32175, "114b": 23390, "119a": 33470, "119b": 31620}
@@ -32,7 +33,8 @@ def checked_files(root):
                    "  Assayag/roles.csv")
     for line in entries:
         digest, name = line.split()
-        if name not in ("S01/sperm-whale-dialogues.csv", "Assayag/roles.csv") and not name.startswith("S06/"):
+        if (name not in ("S01/sperm-whale-dialogues.csv", "Assayag/roles.csv")
+                and not name.startswith("S06/")):
             continue
         path = root / name
         with path.open("rb") as f:
@@ -61,7 +63,7 @@ def annotations(files):
     with files["sperm-whale-dialogues"].open(encoding="utf-8-sig", newline="") as f:
         for i, r in enumerate(csv.DictReader(f), 2):
             tag = r["REC"][2:6]
-            if tag not in PRIMARY + OTHER:
+            if tag[:3] not in DAYS:
                 continue
             start = ticks(r["TsTo"])
             gaps = tuple(ticks(r[f"ICI{k}"]) for k in range(1, int(r["nClicks"])))
@@ -119,7 +121,20 @@ class Event:
         return self.time - self.call.start >= SEC // 2
 
 
-def sample(tag, path, calls, credits, shift):
+def second_views(tags):
+    """Conservative diagnostic. Even matching prefixes far apart are suspect."""
+    duplicates = set()
+    for tag, calls in tags.items():
+        other = [a for t in tags if t != tag and t[:3] == tag[:3] for a in tags[t]
+                 if len(a.gaps) >= 4]
+        for c in calls:
+            if len(c.gaps) >= 4 and any(all(abs(x-y) <= 2*MS for x, y in zip(c.gaps[:4], a.gaps))
+                                        for a in other):
+                duplicates.add(c.row)
+    return duplicates
+
+
+def sample(tag, path, calls, credits, shift, omit=frozenset()):
     raw = loadmat(path, squeeze_me=True, variable_names=["p", "pitch", "fs"])
     if raw["fs"] != 10 or raw["p"].ndim != 1 or raw["p"].shape != raw["pitch"].shape:
         raise ValueError(f"{tag}: unexpected format")
@@ -132,13 +147,14 @@ def sample(tag, path, calls, credits, shift):
     depth[:4] = np.nan
     pitch = np.convolve(angle, np.ones(10)/10)[:len(angle)]
     rising = (np.roll(depth, 50) - depth >= 1) | (pitch >= 5)
-    # After each sustained visit, count time deep from the *last shallow sample*,
-    # including short visits. The trailing depth feature never uses future data.
+    # Count time deep from the last shallow sample, including short visits.
+    # The trailing depth feature never uses future data.
     shallow = depth <= 10
     index = np.arange(len(depth))
     deep = index - np.maximum.accumulate(np.where(shallow, index, 3))
     visits = np.flatnonzero(np.convolve(shallow.astype(int), np.ones(50, int), "valid") == 50)
-    starts = [sorted(c.start for c in calls if (c.role == 1) == own) for own in (True, False)]
+    starts = [sorted(c.start for c in calls if c.row not in omit and (c.role == 1) == own)
+              for own in (True, False)]
 
     def record(i, onset):
         counts = [bisect_left(s, onset) - bisect_left(s, onset-60*SEC) for s in starts]
@@ -154,14 +170,14 @@ def sample(tag, path, calls, credits, shift):
     for k in range(700, len(depth)-1850-shift, 100):
         if deep[k+shift] > 50:
             x, wait = record(k+shift, k*SAMPLE)
-            grid.append((*x, int(wait > 0)))
+            grid.append((*x, k, int(wait > 0)))
     events, reasons = [], Counter()
     for c in calls:
         if c.role == 1:
             continue
         reason, mixed = qualify(c, calls, credits)
-        if reason:
-            reasons[reason] += 1
+        if reason or c.row in omit:
+            reasons[reason or "copy"] += 1
             continue
         first, i = c.start // SAMPLE + shift, c.marks[4] // SAMPLE + shift
         if first < 604 or i+1850 >= len(depth):
@@ -178,9 +194,9 @@ def sample(tag, path, calls, credits, shift):
 
 def select(data, tags, calls, veto, verbose):
     total, broad, chosen = Counter(), [], []
+    columns = "short start echo collision credit copy coverage depth veto spacing kept".split()
     if verbose:
-        print("tag starts clicks wearer incoming short start echo collision credit "
-              "coverage depth veto spacing kept grid visits")
+        print("tag starts clicks wearer incoming", *columns, "grid visits")
     for tag in tags:
         events, reasons, grid = data[tag]
         counts = reasons.copy()
@@ -200,20 +216,30 @@ def select(data, tags, calls, veto, verbose):
         assert counts.total() == len(calls[tag])-n
         if verbose:
             print(tag, len(calls[tag]), sum(len(c.marks) for c in calls[tag]), n, counts.total(),
-                  *(counts[k] for k in "short start echo collision credit coverage depth veto spacing kept".split()),
+                  *(counts[k] for k in columns),
                   len(grid), int(grid[:, -1].sum()))
         total.update(counts)
     print("incoming", total.total(), dict(total))
     return broad, chosen
 
 
-def forecast(data, tags, cases):
+def forecast(data, tags, cases, spaced=False):
     baseline = []
     for e in cases:
         # First three characters identify the date. Stable ties in date then time order.
-        train = np.vstack([data[t][2] for t in tags if t[:3] != e.tag[:3]])
-        distance = ((train[:, :-1] - e.features)**2).sum(axis=1)
-        best = np.argsort(distance, kind="stable")[:30]
+        grids = [data[t][2] for t in tags if t[:3] != e.tag[:3]]
+        train = np.vstack(grids)
+        distance = ((train[:, :-2] - e.features)**2).sum(axis=1)
+        order = np.argsort(distance, kind="stable")
+        best = order[:30]
+        if spaced:
+            day = np.repeat(np.arange(len(grids)), [len(g) for g in grids])
+            best = []
+            for j in order:
+                if all(day[k] != day[j] or abs(train[k, -2]-train[j, -2]) >= 1850 for k in best):
+                    best.append(j)
+                    if len(best) == 30:
+                        break
         if len(best) != 30:
             raise ValueError("Fewer than 30 grid neighbors")
         baseline.append((train[best, -1].sum()+1)/32)
@@ -277,6 +303,32 @@ def rates(name, cases):
           "interleaved", sum(e.mixed for e in cases))
 
 
+def checks(data, broad, cases, p, q, y, weights):
+    print("Checks planned after initial score")
+    pairs = [(a, b) for a in cases if not a.slow for b in cases if b.slow and b.tag == a.tag]
+    close = 0
+    for a, b in pairs:
+        x, z = a.features, b.features
+        if (abs(np.exp(x[0])-np.exp(z[0])) <= 10 and abs(x[1]-z[1]) <= .5
+                and abs(x[3]-z[3])*15 <= 10):
+            close += 1
+    print("comparable motion pairs", close, "of", len(pairs))
+    rates("history minimum", [e for e, a in zip(cases, p) if a == 1/32])
+    print(f"always double {weights @ (update(p, True)-y)**2:.8f}")
+    diff = (p-y)**2 - (q-y)**2
+    mixed = sorted({a.tag for a, b in pairs})
+    gains = [np.mean([g for g, e in zip(diff, cases) if e.tag == t]) for t in mixed]
+    print(f"per-decision gain {diff.mean():+.8f} | both tempos {mixed} gain {np.mean(gains):+.8f}")
+    positive = [e for e in broad if not e.slow and e.latency]
+    visits = {(e.tag, e.time//SAMPLE + e.latency) for e in positive}
+    print("fast visits before spacing", len(visits), "unique starts | row, preceding selection")
+    for e in positive:
+        prior = max((a for a in cases if a.tag == e.tag and a.time <= e.time), key=lambda a: a.time)
+        print(e.call.row, prior.call.row, "prior slow", int(prior.slow))
+    print("space training neighbors", end=" ")
+    scores(cases, forecast(data, PRIMARY, cases, spaced=True))
+
+
 def run(name, data, calls, details, tags=PRIMARY, veto=lambda e: False):
     print("\n" + name)
     primary = name == "Primary"
@@ -289,14 +341,18 @@ def run(name, data, calls, details, tags=PRIMARY, veto=lambda e: False):
     p = forecast(data, tags, cases)
     y, q, weights = scores(cases, p, primary or details)
     if primary:
-        rates("visits", [e for e in cases if e.latency])
+        print("rows where updated Brier is lower", ((q-y)**2 < (p-y)**2).sum())
+        print("visits with rise by first/fifth", sum(e.early for e in cases if e.latency),
+              sum(e.rising for e in cases if e.latency))
         rotate(broad, cases, p, y, q, weights)
         for omitted in tags:
             subset = [e for e in cases if e.tag != omitted]
             print("drop", omitted, end=" ")
             scores(subset, forecast(data, [t for t in tags if t != omitted], subset))
+        checks(data, broad, cases, p, q, y, weights)
     if details:
-        print("row tag slow mixed rise1 rise5 visit_delay_s(- if none) history updated history_miss updated_miss")
+        print("row tag slow mixed rise1 rise5 visit_delay_s(- if none) "
+              "history updated history_miss updated_miss")
         for e, a, b, actual in zip(cases, p, q, y):
             print(e.call.row, e.tag, int(e.slow), int(e.mixed), int(e.early), int(e.rising),
                   e.latency/10 if e.latency else "-", f"{a:.8f}", f"{b:.8f}",
@@ -310,10 +366,14 @@ if __name__ == "__main__":
     args = parser.parse_args()
     files = checked_files(args.root)
     calls, credits = annotations(files)
-    standard = {t: sample(t, files[t], calls[t], credits[t], 0) for t in calls}
+    standard = {t: sample(t, files[t], calls[t], credits[t], 0)
+                for t in dict.fromkeys(PRIMARY + OTHER)}
     run("Primary", standard, calls, args.details)
     run("Exclude underway", standard, calls, args.details, veto=lambda e: e.rising)
     run("Exclude interleaving", standard, calls, args.details, veto=lambda e: e.mixed)
     run("Alternate tags", standard, calls, args.details, tags=OTHER)
     earlier = {t: sample(t, files[t], calls[t], credits[t], -1) for t in PRIMARY}
     run("Sensors 0.1 s earlier", earlier, calls, args.details)
+    omit = second_views(calls)
+    filtered = {t: sample(t, files[t], calls[t], credits[t], 0, omit) for t in PRIMARY}
+    run("Omit possible second views", filtered, calls, args.details)
