@@ -59,6 +59,16 @@ class Cue(NamedTuple):
         return .25 * min(1, max(0, (NS - self.span) / (NS / 2)))
 
 
+def collision(clicks, x, i):
+    """Another series has a mark within 2 ms of x on the same hydrophone."""
+    j = bisect_left(clicks, (x - 2_000_000,))
+    while j < len(clicks) and clicks[j][0] <= x + 2_000_000:
+        if clicks[j][1] != i:
+            return True
+        j += 1
+    return False
+
+
 def recordings(path):
     rows = defaultdict(dict)
     with path.open(encoding="utf-8", newline="") as f:
@@ -74,16 +84,8 @@ def recordings(path):
     for k, data in rows.items():
         clicks = sorted((x, i) for i, xs in data.items() for x in xs)
 
-        def collision(x, i):
-            j = bisect_left(clicks, (x - 2_000_000,))
-            while j < len(clicks) and clicks[j][0] <= x + 2_000_000:
-                if clicks[j][1] != i:
-                    return True
-                j += 1
-            return False
-
         starts = [xs[0] for xs in data.values()]
-        cues = sorted(Cue(xs[4], i, xs[4] - xs[0], any(collision(x, i) for x in xs[:5]))
+        cues = sorted(Cue(xs[4], i, xs[4] - xs[0], any(collision(clicks, x, i) for x in xs[:5]))
                       for i, xs in data.items() if len(xs) >= 5)
         rec[k] = min(starts), max(starts), cues
         print(k, "rows, clicks, eligible, competing", len(data), len(clicks),
@@ -109,8 +111,9 @@ class Motion(NamedTuple):
 
 
 def grid(dots, phase=0, verbose=False):
+    """Condition on visible follow-up. Forecasts themselves only use the past."""
     out, losses, whales = {}, Counter(), Counter()
-    for x0, t0, first, last in PANELS:
+    for _, _, first, last in PANELS:
         for t in range(first + phase, last + phase + 1, 10):
             counts, seen = Counter(), []
             for w, series in dots.items():
@@ -139,6 +142,7 @@ def grid(dots, phase=0, verbose=False):
 
 
 def errors(y, a, q):
+    """Absolute errors in young minus older distance. Only the score uses actual."""
     observed = y.actual - a.actual
     predictions = (y.last - a.last, y.project() - a.project(),
                    y.project(q) - a.project(), y.project(.25) - a.project(),
@@ -179,7 +183,7 @@ def join(video, rec, lead=65, verbose=False):
             audit["ambiguous" if choices else "outside"] += 1
             continue
         k, cues, right = choices[0]
-        j = bisect_right(cues, (right, 10**6))
+        j = bisect_right(cues, right, key=lambda c: c.fifth)
         if not j or cues[j-1].fifth <= right - 10*NS:
             audit["no fifth"] += 1
             continue
@@ -258,17 +262,22 @@ def ceiling(cases):
 def report(cases, details):
     print("sample times pairs changed wins losses hold project cue constant both saved")
     show("all", cases)
+    print("distinct calls, whale-times, dyads, spans <.5 and >=1",
+          len({c.cue.row for c in cases}),
+          len({(c.time, w.name) for c in cases for pair in c.pairs for w in pair}),
+          len({(y.name, a.name) for c in cases for y, a in c.pairs}),
+          sum(c.cue.span < NS / 2 for c in cases), sum(c.cue.span >= NS for c in cases))
     for k in START:
         show(k, (c for c in cases if c.file == k))
     show("clean", (c for c in cases if not c.cue.competing))
     show("same frames", subset(cases, lambda y, a:
          all(abs(t - s) < .02 for t, s in zip(y.times, a.times))))
     for closing in (True, False):
-        show(f"closing={closing}", subset(cases, lambda y, a:
-             (y.last - a.last < y.early - a.early - 1e-10) == closing))
+        show(f"closing={closing}", subset(cases, lambda y, a, flag=closing:
+             (y.last - a.last < y.early - a.early - 1e-10) == flag))
     show("omit minute 24", (c for c in cases if c.time // 60 != 24))
     for w in YOUNG + OLDER:
-        show("omit " + w, subset(cases, lambda y, a: w not in (y.name, a.name)))
+        show("omit " + w, subset(cases, lambda y, a, name=w: name not in (y.name, a.name)))
     minutes = sorted({c.time // 60 for c in cases})
     deleted = {m: round(gain(c for c in cases if c.time // 60 != m), 6)
                for m in minutes} if len(minutes) > 1 else {}
@@ -292,6 +301,31 @@ def report(cases, details):
                        *errors(y, a, c.cue.reduction()))))
 
 
+def pre_call(cases, dots, video, rec):
+    # Keep complete earlier comparisons, including explicitly unchanged histories.
+    by_direction = {True: [], False: []}
+    unavailable = 0
+    for c in cases:
+        earliest = START[c.file] + (c.cue.fifth - c.cue.span) / NS - 60
+        groups = defaultdict(list)
+        for y, a in c.pairs:
+            marks = [nearest(dots[w.name], c.time - lag)
+                     for w in (y, a) for lag in (153, 143)]
+            if None in marks or max(p[0] for p in marks) >= earliest:
+                unavailable += 1
+                continue
+            y0, y1, a0, a1 = [p[1] for p in marks]
+            groups[y1 - a1 < y0 - a0 - 1e-10].append((y, a))
+        for closing, pairs in groups.items():
+            by_direction[closing].append(c._replace(pairs=pairs))
+    for closing, out in by_direction.items():
+        show(f"before cue closing={closing}", out)
+    print("unavailable before cue", unavailable)
+    example = [c for s in range(-60, 61) for c in join({1570: video[1570]}, rec, 65 + s)]
+    print("1570 s across clocks, positive / eligible / tried",
+          sum(c.cue.reduction() > 0 for c in example), len(example), 121)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pdf", type=Path)
@@ -307,6 +341,8 @@ def main():
         cases = join(video, rec, lead, True)
         if cases:
             report(cases, args.details)
+            if lead == 65:
+                pre_call(cases, dots, video, rec)
         for label, versions in [
             ("clock", (join(video, rec, lead + s) for s in range(-60, 61))),
             ("phase", (join(grid(dots, i), rec, lead) for i in range(10))),
