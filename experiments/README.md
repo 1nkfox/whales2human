@@ -470,6 +470,44 @@ two chances of 1/5 each. A single observed overlap gives a ratio of
 endpoints, occupied-track sets and the same random uniforms matched
 the four distributions and threshold counts.
 
+## Duet history
+
+[Plan](duet-history-plan.md) · [Results and bounds](../theories/failed/duet-history.md).
+Use [S272S](../SOURCES.md#s272s-duet-transitions), [S19A](../SOURCES.md#s19a-retagged-deployment)
+and [S04](../SOURCES.md#s04-may-recordings). Set D to an external
+directory. Put the 27 May sheets under `$D/S04` as in
+[Other recordings](#other-recordings) plus the matching FLACs for
+`sw140b_Coda_11` and `sw140b_Coda_25` for the optional audio check.
+Run from the root, tested with Python 3.14.8.
+
+```sh
+curl -fLsS 'https://dalspace.library.dal.ca/bitstreams/561cd314-253f-446a-ae6e-74026c43ed13/download' -o "$D/schulz.pdf"
+shasum -a 256 "$D/schulz.pdf"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.5.5 xlrd==2.0.2 scipy==1.18.1 soundfile==0.14.0
+"$D/env/bin/python" -m experiments.duet_history "$D" --details --audio
+```
+
+Check PDF hash against S272S. Manual step for the historical inputs
+to `bounds` only. In each table (PDF pages 130 and 132) sum the cells
+by row, ignoring significance superscripts. Sum the second row, the
+second column and their intersection. The binary error count is the
+two totals summed minus twice the intersection. Expect (69, 38, 41,
+37) and (125, 34, 30, 28) for table, row, column and intersection.
+Then the program calculates sharp bounds. Modern files are checked
+on read. No manual labels added.
+
+Expect 294 and 72 forecasts. Case lines give date, file, cue, last
+wearer and target row numbers including header, three binary types
+in that order, Shared numerator and denominator, overlap, pulse
+separation and three contested flags. Loss order is constant, A,
+last B, average, Shared, Shared plus A, Shared plus B again and
+Shared plus a non-split. Rotations show average rotated minus
+observed loss. Audio uses the exact [early entry](early_entry.py)
+screen. Expect one pass and eleven uncertain. Use `--dev` without
+`--audio` to score only the first seven dates.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).

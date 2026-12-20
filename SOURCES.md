@@ -33,6 +33,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @GusevV1987 · [#133](https://github.com/DenisSergeevitch/whales2human/pull/133) | [T-133](theories/failed/window-timing.md) | Reuse [S07](#s07-wham-clips) from W04 for exact overlaps, pulse energy, cut positions and timing matches. Reuse [S01 dialogues](#s01-dominica-dialogues) from W03 for two paired starts, prefix timing and held-back endings. No original recordings or tables included. |
 | 2026-12-20 | @vezmenov · [#82](https://github.com/DenisSergeevitch/whales2human/pull/82) | [T-82](theories/failed/later-repertoire.md) | Reuse [S01](#s01-dominica-dialogues) from W04 with [S82R](#s82r-recording-identifiers) to identify companions and forecast the next observed date, keys 1–4930. |
 | 2026-12-20 | @vezmenov · [#87](https://github.com/DenisSergeevitch/whales2human/pull/87) | [T02](theories/current/close-lead.md) | Reuse [S09](#s09-whalesonic) from F01 for synchronized peaks, station tracks and local lags. Match [S87M](#s87m-norway-annotations) WAV and human boxes to the original December file. |
+| 2026-12-20 | @vezmenov · [PR #272](https://github.com/DenisSergeevitch/whales2human/pull/272) | [T02](theories/failed/duet-history.md) | [S272S](#s272s-duet-transitions), [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings), [S01](#s01-dominica-dialogues), [S02](#s02-pacific-codas) · Bound the historical duet comparison, check calendar overlap with both catalogues and score recent rhythms. Reuse S19A and S04 roles, times and pulses, plus two May FLACs. |
 | 2026-12-20 | @Bzunami · [#162](https://github.com/DenisSergeevitch/whales2human/pull/162) | [T02](theories/failed/sustained-lead.md) | [S19A](#s19a-retagged-deployment) timing and sources, [S01](#s01-dominica-dialogues) alternate calls and catalogue, [S04](#s04-may-recordings) transfer and unlabelled check, [S05](#s05-birth-encounter) attribution limit, [S06](#s06-depth-and-posture) motion, [S07](#s07-wham-clips) crop links, [S-T18](#s-t18-tag-wearers) wearers, [S-B25](#s-b25-dialogue-locators) earlier dialogue, [S-LR](#s-lr-coverage-search) source search and scale. |
 | 2026-12-20 | @vezmenov · [#95](https://github.com/DenisSergeevitch/whales2human/pull/95) | [T-95](theories/failed/shared-foraging.md) | Reuse [S23](#s23-norway-sonar-states) from [#89](https://github.com/DenisSergeevitch/whales2human/pull/89), fit on nine other tags, align three simultaneous tags with [S95T](#s95t-norway-deployment-clocks) and forecast terminal buzz indicators. |
 | 2026-12-20 | @vezmenov · [PR #5](https://github.com/DenisSergeevitch/whales2human/pull/5) | [T02 / #5](theories/failed/latest-gap.md) | Reuse [S01](#s01-dominica-dialogues) development dialogues and [S04](#s04-may-recordings) first worksheets from [W03](discoveries/paired-starts.md) sources. Score successive first gaps by local focal role, including alternate views and a disputed-sheet check. [Correction](theories/failed/latest-gap.md#checking-both-tags) checks complete gap vectors on both tags before choosing a view. May unchanged. No new external data. |
@@ -315,6 +316,31 @@ for the recording-time correction and checks.
   SHA-256 `966fe64865e55ed970cfd2e1cc54f271b9daa00dc8ae6b5764fcb9c5e06860bb`.
 - [Field definitions](https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434259/README.txt),
   SHA-256 `8606fbf638d88f5d49b99e3ed9c5ddeda60530c1aabe3a26ef2734bbcf49b1bd`.
+
+## S272S Duet transitions
+
+**Tyler Michael Schulz** (2007), [The Production and Exchange of Sperm
+Whale Coda Vocalizations](https://dalspace.library.dal.ca/bitstreams/561cd314-253f-446a-ae6e-74026c43ed13/download),
+PhD thesis, Dalhousie University. © Tyler Michael Schulz.
+Credit Schulz for the acoustic analysis, his field collaborators,
+Shane Gero for Group of Seven photo-identification, and Luke Rendell
+for the Unit T recordings. PDF SHA-256
+`9e52443864dee156527c97d5809a03172f48a2a585340fbf90f48d3acd40e031`.
+Following [S-LR](#s-lr-coverage-search), inspected Table 8.2
+and used Chapter 5 methods and Tables 5.4 and 5.6 (printed pages
+111 and 113). [Duet history](theories/failed/duet-history.md)
+derives binary agreement counts and bounds. No tables or original
+recordings included. Use the repository copy under the original terms.
+
+The dates in S01 DominicaCodas and S02 include the same regions
+and seasons. We checked dates for possible reuse only. Modern tests
+use S19A on seven development tags plus sw103a (including alternate
+views for attribution), all 27 S04 worksheets under the [input
+rules](experiments/README.md#other-recordings) and
+`sw140b_Coda_11.flac` and `sw140b_Coda_25.flac` from the
+[existing audio inventory](experiments/early-audio.sha256).
+See the [plan](experiments/duet-history-plan.md) for role, timing,
+pulse and waveform checks. No redistribution.
 
 ## Adding credit
 

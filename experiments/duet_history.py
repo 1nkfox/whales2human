@@ -33,6 +33,7 @@ class Call:
     label: bool | None
     blocked: bool = False
     surplus: bool = False
+    contested: bool = False
 
     @property
     def t(self):
@@ -106,6 +107,10 @@ def load(root):
         for c in calls:
             if any(j != c.row and abs(c.t-t) <= 2*MS for t, j in marks):
                 c.blocked = True
+            c.contested = any(j != c.row and abs(u-t) <= 2*MS for u in c.time for t, j in marks)
+            if c.b and any(d.b and c is not d and max(c.t, d.t) <= min(c.end, d.end)
+                           for d in calls):
+                c.contested = True
         yield day, rec, sorted(calls, key=lambda x: (x.t, x.row))
 
 
@@ -199,7 +204,8 @@ def report(title, groups, labels=False, details=False):
                 table["A" if a == y else "B"] += 1
             if details:
                 print("case", day, c.rec, c.cue.row, c.last.row, c.target.row, int(a), int(h),
-                      int(y), num, den, int(c.overlap), int(c.separated()))
+                      int(y), num, den, int(c.overlap), int(c.separated()),
+                      *[int(z.contested) for z in (c.cue, c.last, c.target)])
         print(day, len(cases), "11 10 01 00 A B", *[table[k] for k in
               ((1, 1), (1, 0), (0, 1), (0, 0), "A", "B")], "loss", *rounded(scores),
               "rot", len(rot), round(mean(rot), 7) if rot else None)
@@ -223,6 +229,8 @@ def challenge(group):
         pairs = [(r.label, r.split) for c in cases if (r := getattr(c, field)).label is not None]
         print(field, "named and W03", Counter(pairs))
     for label, fn in [
+        ("no contested marks", lambda c: not (c.cue.contested or c.last.contested
+                                              or c.target.contested)),
         ("strict pulse", lambda c: c.separated() and not (c.cue.surplus or c.target.surplus)),
         ("no extra fields", lambda c: not (c.cue.surplus or c.target.surplus)),
     ]:
