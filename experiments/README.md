@@ -854,3 +854,10 @@ errors for motion, update, unconditional update and rotation, then
 marked wins and losses. Expect 368 trials in Norway and 378 in the Gulf,
 with error rising by 0.162 and 0.857 m. The strict symbol repeat prints
 its own Gulf rows.
+
+Append `--audit` for the [rotation check](../theories/failed/trio-choice.md#why-did-actual-timing-beat-the-average-shift).
+Cell rows show source, mixed and total groups, trials and marks in mixed
+groups, and mean control error minus actual error. Expect 465027 and
+201364 combinations at least as good as observed, then 168719 for the
+strict Gulf repeat. The three differences in metres give source-only
+minus observed, source-only minus grouped, and grouped minus observed.

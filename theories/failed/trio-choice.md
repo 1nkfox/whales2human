@@ -98,3 +98,43 @@ decimals. This checks arithmetic on reused observations. Unlike
 which reweighted one recipient's stretches, this comparison keeps
 both companions together. Seek synchronized positions and measured
 prey layers on new dates.
+
+## Why did actual timing beat the average shift?
+
+After seeing the failed forecast, we [planned a control check](../../experiments/trio-choice-plan.md#rotation-audit-after-the-result)
+at 0c22949. The same 746 trials and predictions stay fixed. This checks
+how unusual the timing advantage was among offsets on those dates.
+
+Allow each source its own circular offset, now including zero. Enumerating
+all combinations gave 465,027 of 1,833,216 (25.4%) in Norway and 201,364
+of 1,995,630 (10.1%) in the Gulf with error at most the observed error
+(within 1e-9 m). These are fractions of shifts, not significance levels.
+The trials overlap and shifting ignores real gaps between eligible rows.
+
+A second control kept the same source, nearer companion, sign category
+of the motion forecast (positive or other), and source depth change
+over the marked or unmarked minute (below -30, within +/-30, above
+30 m). Within each group every possible shift including zero gives
+each row the group mark frequency on average. Apply that frequency
+to the difference in absolute errors with and without the 10 m update.
+Singletons and groups with only one label stay unchanged.
+
+| Trio | Marks in mixed groups | Rows in mixed groups | Source-only excess error | Change removed by grouping | Remaining excess error |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Norway | 102/108 | 337/368 | 0.166 | -0.129 | 0.295 m |
+| Gulf | 94/94 | 316/378 | 0.248 | -0.038 | 0.286 m |
+
+Positive excess means a worse control than actual marks. The source-only
+column differs slightly from the original comparison because it includes
+zero. Grouping made the average control worse in both trios. The residual
+remained positive omitting any one source (0.235 to 0.359 m in Norway,
+0.128 to 0.470 m in the Gulf), although it was negative for the middle
+Gulf source alone. The strict Gulf reading gave 0.284 m overall.
+
+Thus preserving these coarse movement conditions did not explain away
+the average advantage. It remains possible that the timing tracks other
+aspects of the dive or shared prey. Even the actual marks lost to motion
+alone. An independent calculation read the original row output, rebuilt
+depth-change groups from CSV lines and image columns, counted offsets by
+sorting one source's errors and explicitly rotated marks in each group.
+The counts agreed exactly and mean errors agreed within 1e-9 m.

@@ -82,10 +82,45 @@ def cases(tags, k, shift=0, guard=False):
         print(k, len(a), counts)
 
 
+def rotation_audit(tags, groups):
+    """Keep the same rows. This time include the identity shift in both means."""
+    shifts, savings = [], {}
+    for k, rows in groups.items():
+        by_id = {loc: t for t, (_, _, loc) in tags[k].items()}
+        cells = []
+        for row in rows:
+            s = by_id[row[1]]
+            change = tags[k][s+60][0]-tags[k][s][0]
+            phase = -1 if change < -30 else int(change > 30)
+            cells.append((row[2], phase, row[-2] > 0))
+        counts = Counter(cells)
+        marked = Counter(c for c, r in zip(cells, rows) if r[-3])
+        mixed = {c for c in counts if 0 < marked[c] < counts[c]}
+        # Every eligible mark occupies each position once over a complete cycle.
+        flags, pred, target = np.array([r[-3:] for r in rows]).T
+        penalty = abs(pred+10-target)-abs(pred-target)
+        costs = np.array([np.roll(flags, i) @ penalty for i in range(len(rows))])
+        shifts.append(costs-costs[0])
+        context = np.array([marked[c]/counts[c] for c in cells]) @ penalty
+        savings[k] = context-costs[0]
+        print("cells", k, len(mixed), len(counts), sum(counts[c] for c in mixed),
+              sum(marked[c] for c in mixed), "residual", savings[k]/len(rows))
+
+    n = sum(map(len, shifts))
+    gap = sum(map(np.mean, shifts))/n
+    residual = sum(savings.values())/n
+    joint = np.add.outer(np.add.outer(*shifts[:2]), shifts[2])/n
+    print("as good or better", np.count_nonzero(joint <= 1e-9), joint.size)
+    print("source gap, control change, residual", gap, gap-residual, residual)
+    for k, amount in savings.items():
+        print("omit", k, (sum(savings.values())-amount)/(n-len(groups[k])))
+
+
 def evaluate(tags, shift=0, guard=False):
-    pooled = []
+    pooled, groups = [], {}
     for k in tags:
         trials = list(cases(tags, k, shift, guard))
+        groups[k] = trials
         positives = sum(r[-3] for r in trials)
         for row in trials:
             flag, pred, target = row[-3:]
@@ -113,6 +148,9 @@ def evaluate(tags, shift=0, guard=False):
         for k in tags:
             report(k, [r for r in pooled if r[0] == k])
             report("omit-"+k, [r for r in pooled if r[0] != k])
+
+    if not shift and not guard and "--audit" in sys.argv:
+        rotation_audit(tags, groups)
 
 
 def gulf(path, threshold=31):
