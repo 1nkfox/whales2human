@@ -1,5 +1,6 @@
 """Recover continuous PCM components without tags, labels, or annotated order."""
 
+import json
 import sys
 from collections import Counter, defaultdict
 from hashlib import sha256
@@ -119,10 +120,11 @@ def links(files, pairs, raw, fs):
                             yield rec, a.row, b.row, i, j, d - dt
 
 
-def main(root):
+def main(root, save=None):
     raw = read(root, "S19A")
     groups = inventory(Path(root))
     allspans = []
+    groups8 = []
     for (fs, ch), sizes in sorted(groups.items()):
         files = {
             i: sf.read(Path(root) / "S07" / f"{i}.wav", always_2d=True, dtype="int16")[
@@ -134,6 +136,8 @@ def main(root):
         spans = []
         for part in components(files, pairs):
             n = max(start + len(files[i]) for i, start in part.items())
+            if len(part) >= 8:
+                groups8.append((fs, part))
             spans.append((n, len(part), len(set(part.values())), sorted(part)))
             if (
                 set(part).intersection([*range(1266, 1273), *range(1278, 1285)])
@@ -172,6 +176,8 @@ def main(root):
             if fs != 120000:
                 print(" candidate", *h)
         del files
+    if save:
+        Path(save).write_text(json.dumps(groups8, indent=2, sort_keys=True) + "\n")
     print(
         "total components",
         len(allspans),
@@ -183,4 +189,4 @@ def main(root):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(*sys.argv[1:])

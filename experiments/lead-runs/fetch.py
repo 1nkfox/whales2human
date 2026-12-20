@@ -98,6 +98,13 @@ def jobs(root, which):
             ):
                 raise ValueError(name)
             yield (root / "S06" / name, digest, url, (size, i, j))
+    if "more" in which:
+        yield (
+            root / "S01/DominicaCodas.csv",
+            "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45",
+            "https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv",
+            None,
+        )
     if "may" in which:
         for key, digest, name, url in manifest("may-mono.tsv"):
             if key != "S04" or not re.fullmatch(
