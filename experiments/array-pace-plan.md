@@ -107,3 +107,15 @@ that date only, before seeing detections. No change of date.
   date for coverage if the method yields distinct paths. Apply identical
   one-minute windows, restarting history in each. Exclude last 2.4 s of
   anchors in each minute to allow witness follow-up. No other tuning.
+
+## Forecast and replay details before first score
+
+Use a single NumPy generator seed 23, independent circular draw for
+each date and draw number. Preserve time order across minutes and
+include zero shift. Score all dates with at least one usable forecast,
+report empty dates and require four with ≥20 for support. When
+applicable, withhold a return whose witness pulse was already present
+by the forecast time, even if not used. Show losses and how often
+a forecast was made without a verifiable next pulse. Shift controls
+do not restore missing coverage. Drop each local path (either role)
+within date to check influence.
