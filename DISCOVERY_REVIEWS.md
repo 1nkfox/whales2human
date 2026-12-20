@@ -74,6 +74,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #101](https://github.com/DenisSergeevitch/whales2human/pull/101). No discovery changed. The [clock correction](theories/failed/pursuit-rate.md) changes 53 July 1 pairings or exclusions. Recent activity still beats adding peak rate.*
 
+*Reviewed 2026-12-20. Added the [two-tag check](discoveries/pulse-views.md) and linked the [inconclusive sound-path test](experiments/pulse-path.md) by @khakhulin in [#85](https://github.com/DenisSergeevitch/whales2human/pull/85). The four launch findings are unchanged.*
+
 *Reviewed 2026-12-20 in [#123](https://github.com/DenisSergeevitch/whales2human/pull/123). No discovery changed. See the [T-123 correction](theories/failed/duration.md#recording-origin-results) after #148. The [buzz duration forecast](theories/failed/duration.md) lost to shifted durations on both 2017 dates at similar depths and in the 2005 transfer prompted by the older attachment-clock result. The [movement check](theories/failed/duration.md#movement-result) also failed across dates.*
 
 *Reviewed 2026-12-20 in [PR #2](https://github.com/DenisSergeevitch/whales2human/pull/2). The four [launch findings](LOG.md#launch) stand. The [one-minute forecast](theories/current/one-minute-departure.md) missed its target. No fast opening qualified on primary later tags. One fast alternate missed. The [audio audit](theories/current/annotation-coverage.md) could verify none of 70 unmarked ascents.*
@@ -87,6 +89,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#156](https://github.com/DenisSergeevitch/whales2human/pull/156). No discovery changed. The [timing warning](theories/failed/timing-risk.md) worsened probability forecasts on four of seven dates. With equal weight per date, Brier loss rose from .167958 to .168675 across 509 forecasts.*
 
 *Reviewed 2026-12-20 in [PR #164](https://github.com/DenisSergeevitch/whales2human/pull/164). No discovery changed. [Two instruments on one whale](theories/failed/two-tags.md) agreed on 558 of 558 overlapping minutes.*
+
+*Reviewed 2026-12-20 in [#39](https://github.com/DenisSergeevitch/whales2human/pull/39). No discovery changed. The [fourth-click turn forecast](theories/current/fourth-turn.md) fell short of the 0.5° target on both samples.*
 
 *Reviewed 2026-12-20 in [PR #174](https://github.com/DenisSergeevitch/whales2human/pull/174). No discovery changed. The [four-minute ascent forecast](theories/failed/gulf-ascent.md) worsened for all three whales on the Gulf plot.*
 
@@ -106,6 +110,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #216](https://github.com/DenisSergeevitch/whales2human/pull/216). No discovery changed. [Regular clicking](theories/failed/regular-time.md) helped slightly on two pairs but the recipient’s own history beat the combined forecast on both.
 
+*Reviewed 2026-12-20 in [#71](https://github.com/DenisSergeevitch/whales2human/pull/71), author @siriusfreak. No discovery changed. The [voice marker audit](theories/current/voice-marker.md) adds a caller caveat to [W02](discoveries/dive.md#how-we-read-the-tag): rows 2100 and 2152 show a possible caller mismatch, and excluding them is a sensitivity analysis only.*
+
 *Reviewed 2026-12-20 in [#227](https://github.com/DenisSergeevitch/whales2human/pull/227). No discovery changed. [Borrowing the other tag’s vertical pace](theories/failed/vertical-pace.md) after five fast clicks failed to improve on continuing the second tag’s own movement. Only one date distinguished the forecasts.*
 
 *Reviewed 2026-12-20 in [#236](https://github.com/DenisSergeevitch/whales2human/pull/236). No discovery changed. [Reducing the two-second forecast](theories/failed/mid-buzz.md) after a rise on another tag increased error on both adequately covered dates. July 1 had only eight cases.*
@@ -117,6 +123,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#246](https://github.com/DenisSergeevitch/whales2human/pull/246). No discovery changed. [Paired buzz endings](theories/current/buzz-ends.md) lacked ten matched positive decisions on any date. A 300 ms clock shift reversed the July 5 difference.*
 
 *Reviewed 2026-12-20 in [#19](https://github.com/DenisSergeevitch/whales2human/pull/19). The [return clock](theories/current/return-clock.md) was inconclusive. No discovery changed. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
+
+*Reviewed 2026-12-20 in [#21](https://github.com/DenisSergeevitch/whales2human/pull/21). No discovery changed. The [two-tag audit](theories/failed/role-one.md) found no double credit among the listed W02 or W03 cases. Role 1 alone cannot verify the caller.*
 
 *Reviewed 2026-12-20 in [#26](https://github.com/DenisSergeevitch/whales2human/pull/26). No discovery changed. A [listener's own reply tempo](theories/failed/listener-tempo.md) on other days improved its reply forecast by only 0.019 s, which 20 of 63 pretend whales matched, once replies that had already started were excluded. The score conditions on an annotated reply from the wearer within ten seconds. The overlapping replies remain only in the [retrospective comparison](theories/failed/listener-tempo.md#original-result-a-retrospective-comparison-of-signed-delays).*
 
@@ -131,5 +139,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#384](https://github.com/DenisSergeevitch/whales2human/pull/384). No discovery changed. [T-384](theories/failed/third-gap.md) failed both third-gap comparisons.*
 
 *Reviewed 2026-12-21 in [#387](https://github.com/DenisSergeevitch/whales2human/pull/387). No discovery changed. [T-387](theories/current/gap-transfer.md) had only four usable April updates.*
+
+*Reviewed 2026-12-20 in [#15](https://github.com/DenisSergeevitch/whales2human/pull/15). No discovery changed. The [click-count forecast](theories/failed/count-copy.md) lost to repeating the wearer’s own count, 82 to 104 correct in 114 cases.*
 
 *Reviewed 2026-12-21 in [#187](https://github.com/DenisSergeevitch/whales2human/pull/187). No discovery changed. The [within-click dip](theories/current/third-pulse.md) failed on the [remote recordings](experiments/third-pulse-transfer.md) and differed between [paired receivers](experiments/third-pulse-views.md).*
