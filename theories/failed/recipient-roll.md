@@ -50,6 +50,19 @@ The primary screen used 13,973 marked clicks in 2,491 rows, one tag per developm
 
 [S01](../../SOURCES.md#s01-dominica-dialogues) used acoustic properties including arrival angle, channel delay and pulse structure to distinguish sources. We use role 2 provisionally on each tag. The other roles may pool callers. A nearby mark could be an echo or a competing whale. Timestamp screens cannot resolve unmarked echoes or verify direct paths. Arrival on the recipient tag removes the need to estimate the caller's emission time, but propagation, sensor processing, sample timing and audibility remain uncertain. A mark on the tag cannot establish perception.
 
-Using the [two-tag check](../../SOURCES.md#pr14-opening-match) we found 273 opening pairs against two total in displaced bins. Both tags credited their wearer in 45. Removing the one forecast with a disputed start in its history (2095, prior row 2093) gave .25886 → .26440. Only **eight** primary openings had a unique, clean role-1 partner on another tag, seven on April 29 and one on March 19. All eight were slow. Three preceded events, including 3430/3525 (14.95°) and 1348/1499 (15.32°). Pair 3417/3512 preceded just 3.22°. These pairs cannot compare tempos.
+Using the [two-tag check](../../SOURCES.md#pr14-opening-match) we found 273 opening pairs against two total in displaced bins. Both tags credited their wearer in 45. Removing the one forecast with a disputed start in its history (2095, prior row 2093) gave .25886 → .26440.
+
+## Paired recordings can only check attribution here
+
+Of the 337 primary windows, **eight** had a unique, clean role-1 partner on another tag. These are repeat views of the same openings. All eight were slow, so this subset cannot compare tempos.
+
+| Date | Fast openings | Slow openings | Roll changes ≥10° after slow openings |
+| --- | ---: | ---: | ---: |
+| 2014-04-29 | 0 | 7 | 2/7 |
+| 2015-03-19 | 0 | 1 | 1/1 |
+
+Pairs 3430/3525 (14.95°) and 1348/1499 (15.32°) were two of the three events. Pair 3417/3512 preceded just 3.22°.
+
+## Next test
 
 The [four-click rhythm study](https://github.com/DenisSergeevitch/whales2human/pull/32) asks about a change of rhythm and continuous roll on overlapping dates. A decisive test here needs new synchronized paired tags with independent caller assignments, resolved sound paths, both tempos within shared activity periods and wearers still steady before the cue. Neither the pooled difference nor the timing sensitivity establishes a message.
