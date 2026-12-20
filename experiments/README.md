@@ -476,6 +476,58 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Fourth click and turns
+
+[T-39 report](../theories/current/fourth-turn.md) · [Plan](bend-plan.md) · [Checks and timing of decisions](bend-audit.md) · [Replay](bend.py)
+
+The file saved as `retag.csv` is the same [S19A](../SOURCES.md#s19a-retagged-deployment)
+CSV used in [Entry and movement](#entry-and-movement). Both analyses
+use sw103a. For the earlier dates T-39 uses sw119a and sw090a where
+T-37 used sw119b and sw090b.
+
+Keep all inputs outside the checkout. The commands below use the same
+input directory as [Start with one file](#start-with-one-file). Tested with
+CPython 3.12.13, NumPy 2.4.6 and SciPy 1.15.3.
+
+```sh
+mkdir -p "$HOME/whales2human-inputs/S01" "$HOME/whales2human-inputs/S06"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$HOME/whales2human-inputs/S01/sperm-whale-dialogues.csv"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$HOME/whales2human-inputs/retag.csv"
+python3.12 -m venv "$HOME/whales2human-inputs/bend-env"
+"$HOME/whales2human-inputs/bend-env/bin/python" -m pip install numpy==2.4.6 scipy==1.15.3
+```
+
+Manually download these eight original files from [Jacobs et al. v2](https://data.mendeley.com/datasets/msvscjgtfp/2)
+into the S06 folder above. If using the full archive, extract just these
+files without the enclosing directory. The script checks [SHA-256](inputs.sha256)
+before reading. No manual annotation or matching is required.
+
+- `sw14_106aprh10.mat`, `sw14_114bprh10.mat`, `sw14_119aprh10.mat`
+- `sw15_061bprh10.mat`, `sw15_078aprh10.mat`, `sw15_085aprh10.mat`, `sw15_090aprh10.mat`
+- `sw16_103aprh10.mat` for transfer
+
+```sh
+"$HOME/whales2human-inputs/bend-env/bin/python" -I experiments/bend.py "$HOME/whales2human-inputs" --transfer --events
+```
+
+Expect 633 development windows, equal-date mean absolute errors
+4.410311°, 4.321174° and 4.403827° (baseline, added ratio, shifted ratio).
+The 49 transfer windows give 3.837690°, 3.806647° and 3.810388°.
+Omit `--events` for summaries or `--transfer` for development only.
+Each detail row gives the [S19A](../SOURCES.md#s19a-retagged-deployment) CSV
+line including header, log ratio, prior angle, quiet and isolation flags,
+[S01](../SOURCES.md#s01-dominica-dialogues) agreement (dash when unavailable),
+measured angle, three forecasts and two absolute errors. The last two
+sections with squared log duration are a separate sensitivity check.
+The 2016 date is now spent for this question.
+
+For the [post hoc checks](../theories/current/fourth-turn.md#matching-within-recordings)
+run the same command with `--controls` added to `--transfer --events`.
+Expect 41 matched and 8 unmatched windows, with matched errors of
+3.036597°, 3.134721° and 3.145680° for baseline, actual and substitute
+ratios respectively. Each `Target` lists the S19A rows used as substitutes.
+The original command and scores are unchanged.
+
 ## Sixth click
 
 [T-38](../theories/failed/sixth-click.md) tests whether the preceding voice's sixth mark improves a probability forecast for the next voice. See the [plan and later checks](sixth-plan.md). From a clone, set `D` to an external input directory as [above](#start-with-one-file). Acquire the original files manually. [sixth.py](sixth.py) checks their [SHA-256 hashes](inputs.sha256).
