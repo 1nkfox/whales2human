@@ -136,3 +136,18 @@ date challenges that interpretation. Keep the original verdict if support
 is insufficient, regardless of gain. No alternate settings or new outcomes.
 The physical path, clock alignment and local role convention are assumptions.
 Processed tag series can have filter lag. No source assignment by movement.
+
+## Final attribution stress test
+
+The motion-adjusted gain was −.00093217 on 102 returns. Eight of 23 early
+pairs have competing marks. Also, the frozen history counts include flagged
+rows before cue rows 918 and 971. As a final sensitivity, extend attribution
+screening to all three calls in each scored triple and its history. Exclude
+the whole case if the within-call screen above flags any member of the triple,
+or if the original ambiguity screen flags any start in the 16 s history.
+Keep the same REC and the same two-millisecond tolerance. Never replace a
+rejected cue. Report dropped rows and reasons and refit both models, with
+and without motion, on the remaining tag-covered triples. Confirm the screen
+with Decimal timestamps. A gain reaching .01 would challenge the negative
+point estimate. This is a retrospective quality check on annotated data.
+The original support and independence requirements still apply.

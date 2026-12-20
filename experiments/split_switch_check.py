@@ -4,9 +4,9 @@ Uses Decimal timestamps, searches backwards from each annotated wearer start,
 and solves the ridge problem via an augmented design matrix. No imports from
 the primary implementation. Run with the same pinned S01 CSV.
 """
+import argparse
 import csv
 import hashlib
-import sys
 from collections import Counter, defaultdict
 from decimal import Decimal as D
 from fractions import Fraction
@@ -63,7 +63,86 @@ def check_alignments(blocks):
     print(f'Post hoc: {observed} observed, {expected} expected, {tail}/{totals.total()} tied or higher')
 
 
-def check(path):
+def check_order(pairs, records):
+    """Rebuild each click from the onset plus the corresponding prefix sum."""
+    def marks(row):
+        return [row[4] + sum(row[8][:k]) for k in range(len(row[8]) + 1)]
+
+    screened = []
+    for prior, a, b in pairs:
+        conflict = False
+        for c in (a, b):
+            for other in records[c[1]]:
+                if c == other or other[4] > c[5]+D('.002') or c[4] > other[5]+D('.002'):
+                    continue
+                overlap = c[3] == other[3] and max(c[4], other[4]) < min(c[5], other[5])
+                nearest = min(abs(x-y) for x in marks(c)[:5] for y in marks(other))
+                conflict |= overlap or nearest <= D('.002')
+        x, y = marks(a), marks(b)
+        margins = [1000*(t-x[4]) for t in y[1:5]] + [1000*(y[2]-x[3])]
+        print('order', prior[0], a[0], b[0], *margins, 'flagged' if conflict else 'kept')
+        if not conflict:
+            screened.append(margins)
+    print('Screened', len(screened), 'earlier by >2 ms:',
+          [sum(v < -2 for v in column) for column in zip(*screened)])
+
+
+def add_motion(rows, calls, folder):
+    from scipy.io import loadmat
+    from statistics import median
+
+    limits = [30625, 23360, 33440, 26800, 35570, 34230, 32455]
+    hashes = Path(__file__).with_name('inputs.sha256').read_text().splitlines()
+    result = []
+    for day in sorted({r[0] for r in rows}):
+        tag = TAG_GROUPS[day].split()[0]
+        file = folder / f"sw{14 if day < 3 else 15}_{tag[2:]}prh10.mat"
+        if f"{hashlib.sha256(file.read_bytes()).hexdigest()}  S06/{file.name}" not in hashes:
+            raise ValueError(f'Wrong bytes for {file.name}')
+        data = loadmat(file, variable_names=['fs', 'p', 'pitch'])
+        if data['fs'].item() != 10:
+            raise ValueError('Expected 10 Hz')
+        p, pitch = (data[k].ravel()[:limits[day]*10] for k in ('p', 'pitch'))
+        for row in (r for r in rows if r[0] == day):
+            i = int(calls[row[2]][4] * 10) - 10
+            end = calls[row[3]][6] * 10
+            if i < 55 or end > min(len(p), len(pitch))-1:
+                continue
+            if not all(np.isfinite(v[i-54:i+1]).all() for v in (p, pitch)):
+                continue
+            z, angle = median(p[i-4:i+1]), median(pitch[i-4:i+1])
+            changes = [(z-median(p[i-54:i-49]))/5, angle-median(pitch[i-54:i-49])]
+            result.append((*row[:6], row[6]+[z, changes[0], angle, changes[1]]))
+    return result
+
+
+def verify(rows, label):
+    # Separate augmented-matrix least squares, rather than the normal equations.
+    base = np.asarray([r[6] for r in rows], dtype=float)
+    extra = np.column_stack((base, [r[4] for r in rows]))
+    y = np.asarray([r[5] for r in rows], dtype=float)
+    date = np.asarray([r[0] for r in rows])
+    predictions = []
+    for data in (base,extra):
+        result = np.zeros(len(rows))
+        errors = []
+        for day in sorted(set(date)):
+            test = date==day
+            mu, sd = data[~test].mean(0), data[~test].std(0)
+            sd[sd==0] = 1
+            design = np.column_stack((np.ones(len(data)),(data-mu)/sd))
+            penalty = np.column_stack((np.zeros(data.shape[1]),np.eye(data.shape[1])))
+            coef = np.linalg.lstsq(np.vstack((design[~test],penalty)),
+                                   np.r_[y[~test],np.zeros(len(penalty))],rcond=None)[0]
+            result[test] = np.clip(design[test]@coef,0,1)
+            errors.append(np.mean((result[test]-y[test])**2))
+        predictions.append(result)
+        print(f'  Brier {np.mean(errors):.8f}')
+    for r,p,q in zip(rows,*predictions):
+        print(f'{label} {r[1]} {r[2]} {r[3]} {int(r[4])} {int(r[5])} {p:.8f} {q:.8f}')
+
+
+def check(path, folder):
     if hashlib.sha256(path.read_bytes()).hexdigest() != '1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2':
         raise ValueError('S01 bytes do not match SOURCES.md')
     records, by_tag = defaultdict(list), defaultdict(list)
@@ -100,6 +179,8 @@ def check(path):
                     if b[3] == '1' and b[7] is not None and similar(a,b):
                         bad.update((a[0],b[0]))
     print(f'Flagged {len(bad)}; cross-REC same-tag duplicate rows {len(same_tag_duplicates)}')
+    calls_by_row = {c[0]: c for group in records.values() for c in group}
+    pairs = []
     blocks = defaultdict(list)
     for broaden in (False, True):
         rows = []
@@ -126,6 +207,8 @@ def check(path):
                 window = 'underway' if lag <= 0 else 'within margin' if lag <= D('.25') else 'forecast window'
                 timing[window, cue[7]=='split'][target[7]] += 1
                 if lag <= D('.25'):
+                    if broaden and lag <= 0 and cue[7] == target[7] == 'split':
+                        pairs.append((prior, cue, target))
                     if not broaden and cue[7] == target[7] == 'split':
                         print('early match', prior[0], cue[0], target[0], 'lag ms', lag*1000)
                     continue
@@ -153,31 +236,18 @@ def check(path):
         for exposed in (True, False):
             outcomes = [r[5] for r in rows if r[4] == exposed]
             print('all', exposed, sum(outcomes), len(outcomes))
-        # Separate augmented-matrix least squares, rather than the normal equations.
-        base = np.asarray([r[6] for r in rows], dtype=float)
-        extra = np.column_stack((base, [r[4] for r in rows]))
-        y = np.asarray([r[5] for r in rows], dtype=float)
-        date = np.asarray([r[0] for r in rows])
-        predictions = []
-        for data in (base,extra):
-            result = np.zeros(len(rows))
-            errors = []
-            for day in sorted(set(date)):
-                test = date==day
-                mu, sd = data[~test].mean(0), data[~test].std(0)
-                sd[sd==0] = 1
-                design = np.column_stack((np.ones(len(data)),(data-mu)/sd))
-                penalty = np.column_stack((np.zeros(data.shape[1]),np.eye(data.shape[1])))
-                coef = np.linalg.lstsq(np.vstack((design[~test],penalty)),
-                                       np.r_[y[~test],np.zeros(len(penalty))],rcond=None)[0]
-                result[test] = np.clip(design[test]@coef,0,1)
-                errors.append(np.mean((result[test]-y[test])**2))
-            predictions.append(result)
-            print(f'  Brier {np.mean(errors):.8f}')
-        for r,p,q in zip(rows,*predictions):
-            print(f'case {r[1]} {r[2]} {r[3]} {int(r[4])} {int(r[5])} {p:.8f} {q:.8f}')
+        verify(rows, 'case')
+        if folder:
+            adjusted = add_motion(rows, calls_by_row, folder)
+            print(f'Motion check, {len(adjusted)} of {len(rows)}')
+            verify(adjusted, 'motion')
+    check_order(pairs, records)
     check_alignments(blocks)
 
 
 if __name__ == '__main__':
-    check(Path(sys.argv[1]))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('dialogues', type=Path)
+    parser.add_argument('--tags', type=Path, help='Also check the S06 motion adjustment')
+    args = parser.parse_args()
+    check(args.dialogues, args.tags)

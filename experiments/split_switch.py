@@ -5,8 +5,8 @@ import hashlib
 import math
 import random
 from collections import Counter, defaultdict
-from dataclasses import dataclass
-from itertools import combinations, product
+from dataclasses import dataclass, replace
+from itertools import accumulate, combinations, product
 from pathlib import Path
 
 import numpy as np
@@ -200,6 +200,47 @@ def report_timing(audit):
                           f"start minus fifth {(target.start - cue.fifth)*1000:+.3f} ms")
 
 
+def within_call(audit, calls):
+    """Could the first short gap have waited for the incoming fifth click?"""
+    by_rec = grouped(calls, lambda c: c.rec)
+    marks = {c.row: tuple(accumulate(c.gaps, initial=c.start)) for c in calls}
+    rows = []
+    print("\nUnderway split pairs, signed margins in ms (B = role 1)")
+    print("  Date REC prior A B prior_form B2-A5 B3-A5 B4-A5 B5-A5 B3-A4 flags")
+    for prior, a, b in audit["underway"]:
+        if not (a.split and b.split):
+            continue
+        flags = set()
+        for call in (a, b):
+            for other in by_rec[call.rec]:
+                if other.row == call.row:
+                    continue
+                if call.role == other.role and call.start < other.end and other.start < call.end:
+                    flags.add(f"overlap:{other.row}")
+                if any(abs(t - u) <= .002 for t in marks[call.row][:5] for u in marks[other.row]):
+                    flags.add(f"mark:{other.row}")
+        x, y = marks[a.row], marks[b.row]
+        margins = [1000 * (t - x[4]) for t in y[1:5]] + [1000 * (y[2] - x[3])]
+        form = "regular" if prior.regular else "split" if prior.split else "other"
+        print(f"  {a.day} {a.rec} {prior.row} {a.row} {b.row} {form}",
+              *(f"{m:+.3f}" for m in margins), ",".join(sorted(flags)) or "-")
+        rows.append((a.day, prior.split, flags, margins))
+
+    if not rows:
+        return
+    dates = Counter(r[0] for r in rows)
+    largest = dates.most_common(1)[0][0]
+    print("  Counts earlier by >2 ms, column order as above")
+    for name, sample in (("All", rows), ("Screened", [r for r in rows if not r[2]])):
+        subsets = grouped(sample, lambda r: r[0])
+        subsets["total"] = sample
+        subsets["non-split prior"] = [r for r in sample if not r[1]]
+        subsets[f"without {largest}"] = [r for r in sample if r[0] != largest]
+        for label, group in subsets.items():
+            counts = [sum(r[3][i] < -2 for r in group) for i in range(5)]
+            print(f"  {name} {label} n={len(group)}:", *counts)
+
+
 def fit(train_x, train_y, test_x):
     center = train_x.mean(axis=0)
     scale = train_x.std(axis=0)
@@ -329,11 +370,63 @@ def rotation(cases, *, describe_matches=False):
           f"tail {(1+sum(v >= observed - 1e-12 for v in null))}/500")
 
 
+def read_motion(cases, folder):
+    """Use only pre-onset tag history. Keep the W02 release guards."""
+    from scipy.io import loadmat
+
+    release = {"sw061b": 26830, "sw078a": 35600, "sw085a": 34260, "sw090b": 32485,
+               "sw106a": 30655, "sw114b": 23390, "sw119a": 33470}
+    manifest = Path(__file__).with_name("inputs.sha256")
+    hashes = {name: sha for sha, name in map(str.split, manifest.read_text().splitlines())}
+    motion = {}
+    for tag, group in grouped(cases, lambda c: c.cue.tag).items():
+        path = folder / f"sw{DATES[tag][2:4]}_{tag[2:]}prh10.mat"
+        if hashlib.sha256(path.read_bytes()).hexdigest() != hashes["S06/" + path.name]:
+            raise ValueError(f"Unexpected S06 checksum for {path.name}")
+        data = loadmat(path, squeeze_me=True, variable_names=["p", "pitch", "fs"])
+        if data["fs"] != 10:
+            raise ValueError(f"{tag}: expected 10 Hz")
+        raw = np.column_stack((data["p"], data["pitch"]))[:10 * (release[tag] - 30)]
+        for case in group:
+            i = math.floor(10 * (case.cue.start - 1))
+            window = raw[i-54:i+1]
+            if i <= 54 or case.target.fifth * 10 > len(raw) - 1 or not np.isfinite(window).all():
+                print(f"  Missing tag coverage for {tag}, cue row {case.cue.row}")
+                continue
+            early = np.median(window[:5], axis=0)
+            depth, pitch = np.median(window[-5:], axis=0)
+            motion[case.cue.row] = (depth, (depth - early[0]) / 5, pitch, pitch - early[1])
+    return motion
+
+
+def refit_without_date(cases):
+    print("  Omit one date and refit all remaining folds:")
+    for day in sorted({c.cue.day for c in cases}):
+        remainder = [c for c in cases if c.cue.day != day]
+        if len({c.cue.day for c in remainder}) < 2:
+            print(f"    {day} insufficient dates")
+            continue
+        base, plus, _ = forecasts(remainder)
+        print(f"    {day} {gain(losses(remainder, base, plus)):+.8f}")
+
+
+def motion_control(primary, wider, folder, details):
+    history = read_motion(wider, folder)
+    for name, sample in (("Primary", primary), ("Broadened", wider)):
+        matched = [c for c in sample if c.cue.row in history]
+        print(f"\n{name} tag coverage: {len(matched)}/{len(sample)}")
+        summarize(name + " matched without motion", matched, details)
+        motion = [replace(c, features=c.features + history[c.cue.row]) for c in matched]
+        summarize(name + " with motion", motion, details)
+        refit_without_date(motion)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dialogues", type=Path)
     parser.add_argument("--details", action="store_true")
     parser.add_argument("--sensitivity", action="store_true", help="Also score the broadened prior-opening rule")
+    parser.add_argument("--tags", type=Path, help="Add pre-cue S06 motion controls (includes --sensitivity)")
     args = parser.parse_args()
     calls = read_calls(args.dialogues)
     flags = ambiguity(calls)
@@ -353,7 +446,7 @@ def main():
         for alt in tags[1:]:
             substitute, _ = select(calls, flags, (primary - {tags[0]}) | {alt})
             summarize(f"Substitute {alt} for {tags[0]}", substitute)
-    if args.sensitivity:
+    if args.sensitivity or args.tags:
         audit = defaultdict(list)
         wider, exclusions = select(calls, flags, primary, broaden=True, audit=audit)
         print("\nBroadened exclusions:")
@@ -363,11 +456,11 @@ def main():
         if args.details:
             report_timing(audit)
         rotation(wider, describe_matches=True)
-        print("  Omit one date and refit all remaining folds:")
-        for day in sorted({c.cue.day for c in wider}):
-            remainder = [c for c in wider if c.cue.day != day]
-            base, plus, _ = forecasts(remainder)
-            print(f"    {day} {gain(losses(remainder, base, plus)):+.8f}")
+        refit_without_date(wider)
+        if args.details:
+            within_call(audit, calls)
+        if args.tags:
+            motion_control(cases, wider, args.tags, args.details)
         switches = [c for c in wider if not c.prior.split]
         summarize("Broadened non-split prior", switches, args.details, broaden=True)
         rotation(switches)
