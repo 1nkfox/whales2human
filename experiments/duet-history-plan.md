@@ -112,3 +112,10 @@ on row 3613. There are positive values beyond the stated number of
 clicks. Limiting the verifier to the reported clicks agrees with the
 original implementation. Keep it and also show a stricter check
 rejecting either pulse series with surplus positive fields.
+
+One favorable change involves a target with a 955 ms first gap in
+sw140b_Coda_25 row 52. Reuse the exact [#108](early_entry.py)
+waveform test for the cue and target of all 12 May disagreements.
+It needs two clicks on each side so this is strictly retrospective.
+Keep all cases and flag unstable or similar waveforms. The files
+were already used for other screens.

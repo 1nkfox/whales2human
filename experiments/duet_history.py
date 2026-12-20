@@ -32,6 +32,7 @@ class Call:
     ipi: float
     label: bool | None
     blocked: bool = False
+    surplus: bool = False
 
     @property
     def t(self):
@@ -73,6 +74,9 @@ def load(root):
             ipi = [float(r["IPI"+str(j)] or 0) for j in range(1, min(n+1, 41))]
             c = Call(i, float(r["Focal"]) == 1, ts, median([v for v in ipi if v > 0] or [0]),
                      r["guy_coda_type"] == "1+1+3", len(ts) != n)
+            c.surplus = any(float(r["IPI"+str(j)] or 0) > 0 for j in range(n+1, 41))
+            if c.surplus:
+                print("extra pulse", tag, i)
             if c.blocked:
                 print("incomplete", tag, i)
             elif c.b and n >= 4:
@@ -162,7 +166,8 @@ def score(cases, labels):
     for c in cases:
         a, h, y, num, den = c.features(labels)
         p, q = .25+.5*h, .25+.5*a
-        losses.append([(x-y)**2 for x in (.5, q, p, (p+q)/2, num/den, (num+a)/(den+1))])
+        losses.append([(x-y)**2 for x in (.5, q, p, (p+q)/2, num/den, (num+a)/(den+1),
+                                          (num+h)/(den+1), num/(den+1))])
         by_file[c.rec].append((a, h, y))
     rot = []
     for group in by_file.values():
@@ -212,6 +217,24 @@ def rounded(values):
     return [round(x, 7) for x in values]
 
 
+def challenge(group):
+    cases = sum(group.values(), [])
+    for field in ("cue", "target"):
+        pairs = [(r.label, r.split) for c in cases if (r := getattr(c, field)).label is not None]
+        print(field, "named and W03", Counter(pairs))
+    for label, fn in [
+        ("strict pulse", lambda c: c.separated() and not (c.cue.surplus or c.target.surplus)),
+        ("no extra fields", lambda c: not (c.cue.surplus or c.target.surplus)),
+    ]:
+        report(label, {k: list(filter(fn, v)) for k, v in group.items()})
+    deleted = []
+    for rec in sorted({c.rec for c in cases}):
+        rest = [[c for c in v if c.rec != rec] for v in group.values()]
+        avg = list(map(mean, zip(*(score(v, False)[0] for v in rest if v))))
+        deleted.append((avg[2]-avg[3], avg[4]-avg[5]))
+    print("delete file", len(deleted), "ranges", [(min(x), max(x)) for x in zip(*deleted)])
+
+
 def main(root, details, dev):
     # Binary reductions of Schulz Tables 5.4 and 5.6. See manual tally in report.
     bounds("Group of Seven", 69, 5)
@@ -238,6 +261,7 @@ def main(root, details, dev):
         ]:
             report(title+" "+label, {k: list(filter(fn, v)) for k, v in group.items()})
         report(title+" named type", {k: v for k, v in group.items() if k < "2018"}, True)
+        challenge(group)
 
 
 if __name__ == "__main__":
