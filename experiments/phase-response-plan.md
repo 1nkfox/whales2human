@@ -50,3 +50,7 @@ Add a lengthening of δ = 0.10 (about 10%) to r for late-cue cycles in null rota
 ## Already examined
 
 T-138 cross-role start profiles relative to coda ends on all of these samples. No cycle-based statistic.
+
+## Power result, committed before scoring
+
+Null worlds: in each recording one role is kept and all other roles are rotated together by one random offset, then compared with the 200 rotations. 100 worlds each. Development (47 recordings, 2,163 codas): the rule passed in 1/100 null worlds and in 99/100 with a 10% late-cue lengthening. Confirmation (40 recordings, 1,042 codas): 1/100 and 97/100. With three or more roles, the rotated roles keep their relative timing in these worlds, so this is an approximation.
