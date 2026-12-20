@@ -129,3 +129,10 @@ two-position minimum and both decision margins. Count supported pairs
 and windows separately from eligible votes and windows with votes.
 The original strict screen changed three criteria at once. Retain it
 and the primary score. This addition tests measurement support only.
+
+The clipping-only screen left seven supported pairs from two windows
+and one vote in a15/b19, just 0.039 ms beyond its timing allowance.
+Check that example directly and, as for the two earlier screens,
+enumerate every within-window pairing to bound disjoint support after
+dropping clipped positions alone. Keep the five-pair floor and do
+not use the new screen to choose a rule or recalibrate clocks.

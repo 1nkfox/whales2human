@@ -15,7 +15,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sensor_shape as prior  # noqa: E402
 
-MODES = ("primary", "strict", "1ms", "repeak", "rms", "shift")
+MODES = ("primary", "no_clip", "strict", "1ms", "repeak", "rms", "shift")
 MS = 60  # samples at 60 kHz
 
 
@@ -66,7 +66,9 @@ def gap_contrast(x, y, levels, mode, rotated):
         if any(not p.isolated or p.snr < (5 if strict else 3) for p in views):
             continue
         clipped = any(p.clipped for p in views)
-        if strict and (clipped or max(x[2], y[2]) > MS):
+        if clipped and mode in ("strict", "no_clip"):
+            continue
+        if strict and max(x[2], y[2]) > MS:
             continue
         clips += int(clipped)
         xa, xb, ya, yb = [p.rms if mode == "rms" else p.peak for p in views]
@@ -257,6 +259,10 @@ def run(root, details):
             for mode in MODES:
                 counts = score(group, readings, mode, blind, details=details)
                 totals.setdefault((panel, mode), Counter()).update(counts)
+                totals[panel, mode].update(
+                    supported_windows=int(counts["supported"] > 0),
+                    voting_windows=int(counts["votes"] > 0),
+                )
                 print("window", *files, panel, mode, dict(counts))
         rotations.append([score(group, readings, "primary", True, k) for k in range(1, len(group))])
     for key, counts in totals.items():
