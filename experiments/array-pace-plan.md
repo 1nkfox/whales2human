@@ -150,3 +150,13 @@ new ambiguous path starts at either buoy. Keep every other rule and
 show all dates. This sacrifices some good histories. It can also join
 different sources. It cannot change the primary verdict or yield fresh
 evidence. Retain the original path rule as default.
+
+## Last path challenge, after reset
+
+Chronological tail .691. The reset reduced ambiguous path starts
+from 2,066 to 213 but gave the same 25 scored cases. Fourteen
+of the 21 on 11 January involve one pair whose two between-buoy
+offsets differ by ≤5 ms. Similar delays are possible for distinct
+sources but give weaker separation evidence. Show the original score
+excluding all pairs within 5 ms, including the number of cases that
+also pass full witness coverage. No new eligibility for the main test.
