@@ -58,3 +58,16 @@ Print baseline and candidate scores, changes / opportunities, all case IDs
 and probabilities (classification threshold 0.5). If promising, seek new
 independently tracked voices with movement and coverage before interpreting
 a shared change as a response. If it fails, retire this update on S01.
+
+## Follow-up decided after the primary score
+
+The [first implementation](https://github.com/pereponkin/whales2human/commit/48e3d4e)
+gave 11 changes in 89 forecasts, gain 0.000371 vs −0.000204 shifted. The
+0.005 target failed. Just one of six flagged cases had a change. Inspecting
+rows 52–53 showed that this return began during A's annotated call, where
+separating the clicks could be harder. The planned near-copy check dropped
+no rows. Before counting the remaining sample, add one retrospective audit.
+Remove every scored target starting at or before the last annotated click
+of its triggering A, refit, report flagged and unflagged changes and gain.
+Keep the original verdict. This uses future duration and cannot be an
+online eligibility rule or a new confirmation.
