@@ -257,3 +257,38 @@ first pulse, thresholds 1 sample (allow 0.01 sample for rounding),
 recording identity. Test a complete pair or neighbour in the same
 audio and compare against all other dates. No waveform-based assignment
 without such corroboration. Keep results of both scans and decoys.
+
+## Correct the loose null and check why March audio appears
+
+The intact two-label rotation gave 9/12 runs vs median 5 complete
+follow-ups (1 to 11 central 95%) across controls. Only 3 of 4,999 draws
+supported every observed date. The pooled tail .321 does not compare
+like coverage. Keep this result. As a better controlled, exploratory
+diagnostic, integrate phase exactly for intact two-role recordings.
+Require the same number of fully observed changes (regardless of
+retention) in each REC as in the original before convolving date scores.
+Count all onsets including the ends. Enumerate breakpoints at wrap and
+relative separations 0, +/-0.5, +/-1.5 and +/-8 s. Report retained phase
+mass, how many blocks have varying results and both pooled and same-date
+tails. Repeat with other voice moved; preserve the circular seam caveat.
+
+The selected April example contains seven consecutive new leads,
+a post hoc observable maximum. Report longest such run per complete
+two-label block and at least that long in any informative block,
+using the same circular and no-wrap shifts (+/-2 s) on all intact
+blocks and the case itself. Distinguish any long run from a run after
+a change; a rotation that never produces enough pairs cannot be used
+as evidence that the *change* drives persistence. Test for fixed
+unpaired clock advantage by preserving each series and shifting the
+two trains, conditional on maintaining the same time-pair structure in
+the 16 observed starts. Report these quantities as descriptive only.
+
+The full S07 native detector found exact-scale matches to the March 2
+recordings, no one-sample matches to April 1, and no two-call target
+join. See which of the 24 eligible sequences have audio support.
+Require >=2 linked codas per clip or multiple consistent links from
+a connected group of clips with identical PCM. No time stretch, use
+one-sample maximum for anchor on >=5 clicks, then retrieve other
+marked series at the predicted times within 0.35 ms. Recheck the
+clips against other templates. Source inference needs corroboration
+beyond gap matching. This is not a new biological sample.
