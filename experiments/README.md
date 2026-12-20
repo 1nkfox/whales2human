@@ -93,6 +93,30 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Third role after two starts
+
+[T-51](../theories/failed/thirdvoice.md) · [Plan](thirdvoice-plan.md) ·
+[Sharma et al., S01](../SOURCES.md#s01-dominica-dialogues).
+Use the original CSV and `D` from [Start with one file](#start-with-one-file).
+Python 3.11+ standard library only. No manual assignments.
+
+```sh
+python3 -I experiments/thirdvoice.py "$D/S01/sperm-whale-dialogues.csv" --details
+```
+
+Expect 201 forecasts and 188 scores on five dates, with outside roles
+in 29/56 close and 48/132 farther starts. Equal-date Brier rises from
+0.164423 to 0.166424 after adding the cutoff. The script prints every
+refit and shift, then a separate post hoc check without earlier outside
+clicks crossing the pair (150 scores, gain +0.001415).
+
+Omit `--details` for summaries. With it, `skip` gives the reason and
+source lines, counting the header as line 1. Each `case` gives the
+segment, three source lines, close and outside flags, prior appearance
+of C's label, clearance in ms, two probabilities, two squared errors
+and an earlier outside click flag. Recount by averaging each error
+column within deployment, then averaging the five means.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).

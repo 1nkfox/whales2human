@@ -132,7 +132,7 @@ def scan(rec, calls, counts, details):
                 reason = "occupied"
             else:
                 reason = "scored"
-                crossing = any(a.start <= t <= decision for z in calls[:j-1]
+                crossing = any(a.start <= t <= decision for z in calls[:j - 1]
                                if z.role not in pair for t in z.clicks)
                 yield Case(rec, (a.row, b.row, c.row), x, close, int(c.role not in pair),
                            c.start - last, any(z.role == c.role for z in history), crossing)
@@ -227,12 +227,12 @@ def evaluate(cases, label, shift=0, details=False):
         scores = brier(p), brier(q), slope
         results.append(scores)
         scored.extend(test)
-        if label == "primary":
+        if label in {"primary", "no-outside-crossing"}:
             print("fold", DATES[day], rates(test), "brier, slope", *fmt(scores))
             if details:
                 for r, u, v in zip(test, p, q):
                     print("case", r.rec, *r.rows, r.close, r.outside, int(r.seen),
-                          r.clear / MS, *fmt([u, v, (u-r.outside)**2, (v-r.outside)**2]),
+                          r.clear / MS, *fmt([u, v, (u - r.outside)**2, (v - r.outside)**2]),
                           int(r.crossing))
     if not results:
         print(label, "no scores")
@@ -251,6 +251,18 @@ def rates(cases):
         selected = [r for r in cases if r.close == k]
         return f"{sum(r.outside for r in selected)}/{len(selected)}"
     return f"close {rate(1)} other {rate(0)}"
+
+
+def challenge(cases, label, details=False):
+    gain, scored, slopes = evaluate(cases, label, details=details)
+    days = sorted({r.day for r in scored})
+    mixed = sum(len({r.close for r in scored if r.day == d}) == 2 for d in days)
+    checks = [evaluate([r for r in cases if r.day != d], "drop-" + d)[0] for d in days]
+    decoys = [evaluate(cases, f"shift-{k}", shift=k)[0] for k in range(1, 21)]
+    print("mixed dates", mixed, "decoys >= gain", sum(x >= gain for x in decoys))
+    support = (mixed >= 4 and all(sum(r.close == k for r in scored) >= 30 and
+                                 sum(r.outside == k for r in scored) >= 20 for k in (0, 1)))
+    return gain, support, checks + slopes, decoys
 
 
 def main():
@@ -286,28 +298,22 @@ def main():
     for rec in sorted({r.rec for r in cases}):
         print(rec, rates([r for r in cases if r.rec == rec]))
     print("outside outcomes by (close, C seen)", Counter((r.close, r.seen) for r in cases if r.outside))
-    gain, scored, slopes = evaluate(cases, "primary", details=args.details)
-    print("post hoc diagnosis")
-    evaluate([r for r in cases if not r.crossing], "no-outside-crossing")
-    days = sorted({r.day for r in scored})
-    mixed = sum(len({r.close for r in scored if r.day == d}) == 2 for d in days)
-    checks = [evaluate([r for r in cases if r.day != d], "drop-" + d)[0] for d in days]
+    gain, support, checks, decoys = challenge(cases, "primary", args.details)
     largest = max(segments, key=lambda k: len(segments[k]))
     checks.append(evaluate([r for r in cases if r.rec != largest], "drop-" + largest)[0])
     checks.append(evaluate([r for r in cases if r.clear >= 250 * MS], "clear-250")[0])
     checks.append(evaluate([r for r in cases if r.rec not in pooled], "no-self-overlap")[0])
-    decoys = [evaluate(cases, f"shift-{k}", shift=k)[0] for k in range(1, 21)]
-    print("mixed dates", mixed, "decoys >= gain", sum(x >= gain for x in decoys))
-    support = (mixed >= 4 and all(sum(r.close == k for r in scored) >= 30 and
-                                 sum(r.outside == k for r in scored) >= 20 for k in (0, 1)))
     if not support:
         print("Inconclusive: insufficient support")
     elif gain <= 0:
         print("Retire the step forecast here")
-    elif gain >= .005 and all(x > 0 for x in checks + slopes) and all(gain > x for x in decoys):
+    elif gain >= .005 and all(x > 0 for x in checks) and all(gain > x for x in decoys):
         print("Exploratory candidate")
     else:
         print("Inconclusive: magnitude or robustness")
+
+    print("Post hoc diagnostic only")
+    challenge([r for r in cases if not r.crossing], "no-outside-crossing")
 
 
 if __name__ == "__main__":
