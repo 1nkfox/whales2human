@@ -4,13 +4,15 @@
 
 [W02](../../discoveries/dive.md) tested the caller after it was already submerged. [F02](../failed/descent-command.md) shows why even a listener whose depth is nearly constant might already be turning. A useful next test needs observations before departure.
 
+[F05](../failed/fast-listener.md) tested a shorter movement on the same development dates. The fast opening added no forecast benefit and both qualifying movements came from one date. The independent departure test remains open.
+
 ## What two tags showed
 
-In the [paired descent check](paired-descent.md), the potential listener was
-already moving down ten seconds before the first click in all 28 cases
-where it descended after the opening.
-Only six openings qualified for the onset test, with no fast and slow
-comparison on the same date. The following test still needs new encounters.
+In the [paired descent check](paired-descent.md), all 28 windows with later
+downward movement came from four excursions on one date. The potential
+listener was already descending ten seconds before click one in each case.
+Only six openings qualified for the onset test. No date had both speeds,
+so there were **zero matched pairs**. The test still needs new encounters.
 
 ## Proposed test
 

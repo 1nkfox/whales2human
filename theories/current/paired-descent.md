@@ -77,6 +77,13 @@ dates or training fits enter the test.
 | Total runs / openings | 273 | 24/25 | 4/72 | 0/1 | 0/5 |
 
 The only eligible fast prediction, rows **1350/1501**, was a false alarm.
+[PR #2](https://github.com/DenisSergeevitch/whales2human/pull/2) examined
+[the same opening on 19 March](https://github.com/astandrik/whales2human/blob/911282e4b4a132d8d80845d9e12f89f3ae1a86d7/theories/current/one-minute-departure.md#a-fast-opening-on-two-tags).
+On the potential listener's tag (078c, row 1501), the first five clicks
+spanned 327.47 ms. Downward speed peaked at 0.135 m/s over our next 30 s,
+below the 0.9 m/s threshold. In #2's 60 s test the same wearer reached
+only 1.44 m. These two outcomes share one recording.
+
 The five correct slow forecasts were 3517/3422, 2156/2441, 2171/2456,
 2182/2470 and 2210/2498. There were no missed onsets. With zero matched
 pairs, the planned rate difference and date sign test are undefined.
