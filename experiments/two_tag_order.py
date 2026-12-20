@@ -10,7 +10,7 @@ import argparse
 import csv
 import hashlib
 from collections import Counter, defaultdict
-from itertools import combinations
+from itertools import accumulate, combinations
 from math import comb
 from pathlib import Path
 
@@ -36,21 +36,23 @@ def load(path):
         for number, row in enumerate(csv.DictReader(stream), start=2):
             n = int(row["nClicks"])
             tags[row["REC"][:6]].append({
-                "row": number, "t": float(row["TsTo"]),
+                "row": number, "t": float(row["TsTo"]), "role": row["Whale"],
                 "gaps": [float(row[f"ICI{k}"]) for k in range(1, n)]})
     return tags
 
 
 def copies(a_rows, b_rows, tolerance, drop_ambiguous):
-    """Match rows of one call across two tags. Returns (offset, calls, rows dropped)."""
+    """Estimate the offset before checking two displaced copies of that window."""
     close = [(a, b) for a in a_rows for b in b_rows
              if len(a["gaps"]) == len(b["gaps"]) >= 3
              and all(abs(p - q) < tolerance for p, q in zip(a["gaps"], b["gaps"]))]
     if not close:
-        return None, [], 0
+        return None, [], 0, 0, ()
     offset, shared = Counter(round(b["t"] - a["t"]) for a, b in close).most_common(1)[0]
     if shared < 5:
-        return offset, [], 0
+        return offset, [], 0, shared, ()
+    decoys = tuple(sum(abs(b["t"] - a["t"] - offset - shift) <= WINDOW for a, b in close)
+                   for shift in (-30, 30))
     near = [(a, b) for a, b in close if abs(b["t"] - a["t"] - offset) <= WINDOW]
     per_a = Counter(a["row"] for a, _ in near)
     per_b = Counter(b["row"] for _, b in near)
@@ -68,7 +70,7 @@ def copies(a_rows, b_rows, tolerance, drop_ambiguous):
     calls = [{"row_a": a["row"], "row_b": b["row"], "t_a": a["t"], "t_b": b["t"],
               "gaps_a": a["gaps"], "gaps_b": b["gaps"], "d": b["t"] - a["t"] - offset}
              for a, b in kept]
-    return offset, sorted(calls, key=lambda c: c["t_a"]), dropped
+    return offset, sorted(calls, key=lambda c: c["t_a"]), dropped, shared, decoys
 
 
 def classify(p, q):
@@ -97,8 +99,10 @@ def analyse(tags, tolerance=0.001, drop_ambiguous=True):
     codes = sorted({tag[2:5] for tag in tags})
     for code in codes:
         for tag_a, tag_b in combinations(sorted(t for t in tags if t[2:5] == code), 2):
-            offset, calls, dropped = copies(tags[tag_a], tags[tag_b], tolerance, drop_ambiguous)
+            offset, calls, dropped, shared, decoys = copies(
+                tags[tag_a], tags[tag_b], tolerance, drop_ambiguous)
             if not calls:
+                notes.append(f"  {tag_a}+{tag_b} excluded: {shared} at the peak offset")
                 continue
             starts = {tag_a: sorted(r["t"] for r in tags[tag_a]), tag_b: sorted(r["t"] for r in tags[tag_b])}
             before = len(pairs)
@@ -108,7 +112,7 @@ def analyse(tags, tolerance=0.001, drop_ambiguous=True):
                     continue
                 abstained = ""
                 if abs(p["d"] - q["d"]) < 0.002 + 0.006 * apart:
-                    abstained = "one source"
+                    abstained = "small lag contrast"
                 if len(p["gaps_a"]) == len(q["gaps_a"]) and all(
                         abs(u - v) < 0.002 for u, v in zip(p["gaps_a"], q["gaps_a"])):
                     abstained = "same rhythm"
@@ -123,12 +127,16 @@ def analyse(tags, tolerance=0.001, drop_ambiguous=True):
                     "s_a_ms": f"{1000 * s_a:.1f}", "s_b_ms": f"{1000 * s_b:.1f}",
                     "first_gap_ms": f"{1000 * gap:.1f}", "d_diff_ms": f"{1000 * span:.1f}",
                     "adjacent": int(not between), "class": label, "abstained": abstained,
+                    "short": max(abs(s_a), abs(s_b)) <= 0.120,
+                    "short_reference": max(0, 0.240 - span) / (2 * WINDOW + span),
                     # chance of a disagreement or an inside start if no lag were preferred
                     "chance": (sum(x["gaps_a"][:1] + x["gaps_b"][:1] + y["gaps_a"][:1] + y["gaps_b"][:1]) / 2 + span)
                               / (2 * WINDOW + span)})
             removed = Counter(p["abstained"] for p in pairs[before:] if p["abstained"])
-            notes.append(f"  {tag_a}+{tag_b} {DATES[code]}: offset {offset} s, {len(calls)} calls on both tags, "
-                         f"{dropped} rows ambiguous, {len(pairs) - before} close pairs, abstained {dict(removed)}")
+            clicks = sum(len(c["gaps_a"]) + 1 for c in calls)
+            notes.append(f"  {tag_a}+{tag_b} {DATES[code]}: offset {offset} s, {len(calls)} calls "
+                         f"({clicks} clicks), {dropped} rows ambiguous, {len(pairs) - before} close pairs, "
+                         f"abstained {dict(removed)}, matches at -30/+30 s: {decoys}")
     return pairs, notes
 
 
@@ -164,11 +172,34 @@ def verdict(pairs):
     return "inconclusive"
 
 
+def audit(tags, close):
+    rows = {r["row"]: r for group in tags.values() for r in group}
+    print(f"S01: {len(rows)} rows, {sum(len(r['gaps']) + 1 for r in rows.values())} click marks")
+    roles = overlaps = 0
+    for p in close:
+        views = [(rows[p[f"x_row_{k}"]], rows[p[f"y_row_{k}"]]) for k in "ab"]
+        roles += all(x["role"] != y["role"] for x, y in views)
+        overlaps += all(x["t"] + sum(x["gaps"]) > y["t"] for x, y in views)
+        if p["abstained"]:
+            continue
+        for x, y in views:
+            margin = 1000 * (y["t"] - x["t"] - x["gaps"][0])
+            print(f"  Rows {x['row']}/{y['row']}: Y start minus X click two {margin:.3f} ms")
+        for a, b in zip(*views):
+            drift = [1000 * (v - u) for u, v in zip(accumulate(a["gaps"], initial=0),
+                                                    accumulate(b["gaps"], initial=0))]
+            print(f"  Rows {a['row']}/{b['row']}: change in B minus A since click one (ms)",
+                  *(f"{v:.4f}" for v in drift))
+    print(f"Both views: {roles} pairs with different role labels, {overlaps} overlapping pairs")
+    print(f"At most 120 ms on both tags: {sum(p['short'] for p in close)} vs "
+          f"{sum(p['short_reference'] for p in close):.2f} with no preferred lag")
+
+
 def report(close, notes):
     pairs = [p for p in close if not p["abstained"]]
     print("Calls recorded on two tags")
     print("\n".join(notes))
-    print("Planned count, pairs whose sources the two tags can separate")
+    print("Planned count after the source screen")
     for date in sorted({p["date"] for p in pairs}):
         print(line(date + (" (later)" if date in LATER else ""), [p for p in pairs if p["date"] == date]))
     print(line("development dates", [p for p in pairs if p["date"] not in LATER]))
@@ -178,7 +209,7 @@ def report(close, notes):
     print("Planned checks")
     print(line("adjacent pairs only", [p for p in pairs if p["adjacent"]]))
     print(line("without W03 rows 1990/1991", [p for p in pairs if {p["x_row_a"], p["y_row_a"]} != W03_ROWS]))
-    for date in sorted({p["date"] for p in pairs}):
+    for date in sorted({p["date"] for p in close}):
         rest = [p for p in pairs if p["date"] != date]
         print(line(f"leaving out {date}", rest) + f" | {verdict(rest)}")
     print("Disagreements between tags (x is first on tag A, y is first on tag B)")
@@ -206,6 +237,7 @@ if __name__ == "__main__":
     tags = load(args.dialogues)
     found, lines = analyse(tags)
     report(found, lines)
+    audit(tags, found)
     loose = [p for p in analyse(tags, tolerance=0.002, drop_ambiguous=False)[0] if not p["abstained"]]
     print(line("Planned check, copy rule loosened to 2 ms and ambiguous rows kept", loose) + f" | {verdict(loose)}")
     table = [{k: str(p[k]) for k in FIELDS} for p in found]
@@ -216,5 +248,6 @@ if __name__ == "__main__":
             writer.writerows(table)
     else:
         with TABLE.open(newline="", encoding="utf-8") as handle:
-            assert list(csv.DictReader(handle)) == table, "The derived table no longer matches the source rows"
+            if list(csv.DictReader(handle)) != table:
+                raise SystemExit("The derived table no longer matches the source rows")
         print(f"The {len(table)} close pairs match {TABLE.name}.")
