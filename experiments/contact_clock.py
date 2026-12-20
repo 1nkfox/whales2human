@@ -96,6 +96,27 @@ def stability(cases, rec, radius, integer=False, details=False):
                 summarize(group, k)
 
 
+def margins(cases, rec):
+    # Status is monotone in radius, even if the cue itself changes back.
+    for c in cases:
+        if not c.fast:
+            continue
+        edges = {abs(x) for k, data in rec.items() for x in endpoints(c.obs, k, data)}
+        for r in sorted(edges):
+            # At r+1 include one half-nanosecond beyond the crossing.
+            for x in (r, r+1):
+                if x > LIMIT:
+                    continue
+                missing, valid = choices(c.obs, rec, x)
+                if missing or any(not flag for _, flag, _ in valid):
+                    print("margin", c.obs.time, c.row, r/UNIT,
+                          "fails at" if x == r else "fails beyond")
+                    break
+            else:
+                continue
+            break
+
+
 def common(obs, rec, details):
     # Only changed grid windows need re-evaluation at each crossing.
     events = defaultdict(set)
@@ -155,6 +176,7 @@ def main(pdf, csv, details):
         stability(cases, rec, radius, details=details)
         if radius % UNIT == 0:
             stability(cases, rec, radius, integer=True)
+    margins(cases, rec)
     common(obs, rec, details)
 
 
