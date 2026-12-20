@@ -1,0 +1,97 @@
+# Do younger whales follow an adult's rhythm more than the reverse?
+
+@Waland2 with OpenAI Codex · exploratory · 20 December 2026 UTC
+
+On the next day the same pair is recorded together, I expect the younger
+whale's share of [split fives](../discoveries/paired-starts.md#how-often-did-both-change)
+to move toward the adult's current share. The adult's calls should add
+more predictive value in that direction than the younger whale's calls
+add in reverse. Persistent individual styles, common activity and
+sampling of a family repertoire could mimic this. Keep **both dates,
+both individuals and the recording sets identical** when reversing.
+
+## What is known before scoring
+
+This extends [T-82](../theories/failed/later-repertoire.md) to repeated
+pairs. [#196](https://github.com/DenisSergeevitch/whales2human/pull/196)
+selected companions by sex and scored all five-click codas.
+[#27](https://github.com/DenisSergeevitch/whales2human/pull/27) supplied
+a field roster and reported repertoire variety, including Oedipus's
+frequent 1+1+3s. I saw those reports, family summaries, file headers,
+IDs and date coverage. I also screened simultaneous tags and calf
+figures for other designs. No split-five pair predictions or scores
+examined. Metadata alone suggest 21 transitions. These historical
+observations have already been studied. No unseen confirmation.
+
+Use [S01](../SOURCES.md#s01-dominica-dialogues) DominicaCodas.csv and
+[S82R](../SOURCES.md#s82r-recording-identifiers) Results.xlsx, pinned
+versions and hashes from T-82. Join keys 1–4930 as there. Use only
+these codes in their listed unit, dropping both credits of identical
+same-day gap vectors across different IDs as in T-82. Do not assign
+anonymous or compound codes, infer age from clicks or use row order
+as a clock.
+
+| Unit | Younger | Adults |
+| --- | --- | --- |
+| F | 5703 Thumb, 5727 Scar | 5130, 5560, 5561, 5563, 5722 |
+| J | 5978 Oedipus | 5979, 5981, 5987 |
+| U | 6035 Spoon, 6058 Canopener | 5151, 5562 |
+
+Manual field labels from [Gero 2012](https://dal.scholaris.ca/handle/10222/15852)
+pp. 24–27, 79–84 and [Konrad 2017](https://dal.scholaris.ca/handle/10222/73515)
+pp. 58, 70. Treat the calves and juveniles as a younger cohort
+throughout, with no exact ages assumed. Sex, kinship and identity
+are confounded. Historical attribution used photo ID and pulse spacing
+within clicks. The data do not establish direct paths, hearing or order
+within recordings. This tests the next observed vocal behavior across
+days, never an immediate reply.
+
+## Forecast
+
+At the end of each date on which younger and adult share a recording
+(REC), issue once per pair in both directions. Pool shared files.
+Score B's fraction of **all** its codas in shared files on the next
+such date, however long the lag. No follow-up means unscored. Count
+as split five exactly five clicks with gaps 1–2 each 200–320 ms,
+3–4 each 100–200 ms, first sum at least 1.4 times last sum. Inclusive
+limits, nearest microsecond. No fitted coda labels.
+
+Let U(p,k,S) = (kp + split count in S)/(k + number in S).
+Use only prior dates for histories, including past targets as they
+become known. No estimated parameters across units.
+
+- Unit rate u = U(.5,2,unit history). Individual m = U(u,4,own history).
+- Own b = U(mB,4,all B today). Context c = U(u,4,other roster members
+  today in shared files excluding A and B). Local L = .8b + .2c.
+- History H = .75L + .25mA. Cue Q = .75L + .25U(mA,5,A in shared
+  files today). Same weights as the T-82 companion update. Also
+  score b, L and repeating B's shared fraction.
+
+## Decision and challenges
+
+Score squared error on fractions, average pairs within target date
+then dates equally. Gain = H error minus Q error. Age contrast =
+gain for young recipients minus gain for adult recipients. Develop
+on F. Freeze before opening J and U scores together. Require at least
+five transitions, three target dates and two young in **each** set.
+At that coverage retire the rule if either set has nonpositive young
+gain or nonpositive contrast. A candidate needs both ≥.002 in each
+set, Q for young beating b and L, positive gain and contrast deleting
+any target date or transfer unit, and a transfer rotation tail ≤.05
+for young gain. Otherwise inconclusive. The .002 floor is a practical
+choice comparable to T-82.
+
+Enumerate all cyclic shifts of A's shared (split, total) counts among
+scored issue dates within each pair, keeping histories, targets and
+calendar fixed. Include identity and ties. A diagnostic only, as shifts
+can use later calls. Report both directions by unit, all misses, lags,
+deleting each young whale and issue date, ≤30-day gaps and a ≤2 ms
+near-copy exclusion. Bound the gain of any common partial update
+H + w(Q−H), 0 ≤ w ≤ 1, in hindsight only. Check the primary result
+independently from workbook rows. Run from the root with Python and
+openpyxl 3.1.5, inputs as for [T-82](README.md#later-repertoire).
+
+```sh
+python3 -I experiments/age_direction.py "$D" --sample F
+python3 -I experiments/age_direction.py "$D" --sample JU
+```
