@@ -13,4 +13,14 @@ In [W03](../../discoveries/paired-starts.md), both voices sometimes began the ne
 
 **A decisive failure** would be that the paired forecast only helps after the second voice has started, or loses to the second caller's own clock on new dates. A success must survive plausible alternative source assignments and a different encounter.
 
+## Exploratory switch forecast
+
+[PR #16](https://github.com/DenisSergeevitch/whales2human/pull/16) tests whether
+a split opening predicts the wearer's next opening after a regular call. In the
+seven usable development cases, there were no switches. A broader history-adjusted
+forecast gained only 0.00116 Brier points over the comparison, with insufficient
+support across dates. The [result and replay](split-switch.md) preserve both
+scores. The original joint-change question still needs independent paired-tag
+encounters.
+
 [Inputs and credit](../../SOURCES.md) · [Log](../../LOG.md) · [Participation rules](../../AGENTS.md)

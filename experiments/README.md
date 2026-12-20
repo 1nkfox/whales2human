@@ -93,6 +93,31 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Split switch
+
+[T02](../theories/current/split-switch.md) tests the tag wearer's next opening
+after another role's fifth arrival. Reuse the S01 dialogue CSV downloaded in
+[Start with one file](#start-with-one-file) and keep the source outside the
+checkout. The scripts reject a changed checksum. Tested on Python 3.11.1
+with NumPy 2.2.6, no manual annotations or other dependencies.
+
+```sh
+python3 -m venv "$D/split-env"
+"$D/split-env/bin/python" -m pip install numpy==2.2.6
+"$D/split-env/bin/python" -I experiments/split_switch.py "$D/S01/sperm-whale-dialogues.csv" --details --sensitivity
+"$D/split-env/bin/python" -I experiments/split_switch_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+The [frozen primary plan](split-switch-plan.md) gives seven scored returns,
+0/2 after split cues and 0/5 after other cues, equal-date Brier 0 vs 0.
+The [broadened sensitivity](split-switch-sensitivity.md) gives 105 returns,
+7/24 vs 10/81, Brier .07866787 history vs .07750676 with cue, sign-flip 42/128.
+At a one-second margin the gain reverses to −.00272153. The independent
+checker reproduces both sets of triples and probabilities using Decimal
+timestamps and an augmented least-squares design. All detailed rows are
+locators in the original dataset (header is row one), followed by derived
+labels and probabilities. Both tests are exploratory on reused dates.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).

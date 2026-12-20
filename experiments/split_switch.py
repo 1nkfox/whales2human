@@ -158,8 +158,11 @@ def select(calls, flagged, chosen, margin=.25, broaden=False):
                 stats["ambiguous prior/cue/target"] += 1
                 continue
             lag = target.start - cue.fifth
+            if lag <= 0:
+                stats["return already underway at fifth click"] += 1
+                continue
             if lag <= margin:
-                stats["return already underway or too soon"] += 1
+                stats["return within receipt margin"] += 1
                 continue
             if lag > 8:
                 stats["return outside horizon"] += 1
@@ -250,7 +253,7 @@ def summarize(label, cases, details=False, broaden=False):
     a, b = np.mean(list(scores.values()), axis=0)
     print(f"  Equal-date Brier {a:.8f} vs {b:.8f}; gain {actual:+.8f}")
     print(f"  Whole-date sign flip: {sum(v >= actual - 1e-12 for v in flipped)}/{len(flipped)}")
-    print("  Drop one date: " + ", ".join(f"{d} {gain({k: v for k, v in scores.items() if k != d}):+.8f}" for d in scores))
+    print("  Omit one date's loss: " + ", ".join(f"{d} {gain({k: v for k, v in scores.items() if k != d}):+.8f}" for d in scores))
     if details:
         print("  Date REC prior cue target split_cue split_next lag_s baseline augmented")
         for c, p, q in zip(cases, baseline, augmented):
@@ -310,6 +313,11 @@ def main():
             print(tag, dict(stats))
         summarize("Broadened prior", wider, args.details, broaden=True)
         rotation(wider)
+        print("  Omit one date and refit all remaining folds:")
+        for day in sorted({c.cue.day for c in wider}):
+            remainder = [c for c in wider if c.cue.day != day]
+            base, plus, _ = forecasts(remainder)
+            print(f"    {day} {gain(losses(remainder, base, plus)):+.8f}")
         switches = [c for c in wider if not c.prior.split]
         summarize("Broadened non-split prior", switches, args.details, broaden=True)
         rotation(switches)
