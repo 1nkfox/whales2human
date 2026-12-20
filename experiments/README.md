@@ -2390,3 +2390,30 @@ in each and their difference. Expect 7/14, 1/3 and 4/13 with
 differences .17435897, 0 and .04210526. Drop lines count estimable
 and total deletions then give extrema. Clock lines show tag, number
 of estimable shifts, extrema and nearest negative settings in ms.
+
+## T-379 Vertical speed
+
+[Plan](buzz-bend-plan.md) · [Results](../theories/failed/buzz-bend.md)
+
+Save [S101B Data Sheet 1](../SOURCES.md#s101b-buzz-tables) one level
+above the checkout as feed1.zip. From the root run with Python 3.11+
+standard library.
+
+```sh
+python -I experiments/buzz_bend.py ../feed1.zip --details
+```
+
+SHA-256 checked. No manual labels. Expect primary 18, 3 and 7 matched
+cases, win fractions 12/18, 3/3 and 3/7, joint 4554/10404 and fixed
+rank changes 11, 3 and 6. Primary lines give cases, distinct A marks,
+cue rate, control rate and difference. Pair lines give A and B keys,
+number of full B bins completed by s, gap from last bin end in ms,
+pre and post absolute changes in m/s, win, average control win and
+control keys. Timing lines give day, sample, relative shift in ms,
+count and both win rates. Day codes 199, 182 and 186 identify
+July 18 2005, July 1 2017 and July 5 2017.
+
+A separate local pass used bin endpoints, decimal depths, direct
+control enumeration and rational scores. It recovered all 28 nominal
+matches and control lists, both rates at each of 401 alignments
+per date for all and fixed pairs and the joint shift count.
