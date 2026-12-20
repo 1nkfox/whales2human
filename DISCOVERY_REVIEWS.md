@@ -150,4 +150,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#15](https://github.com/DenisSergeevitch/whales2human/pull/15). No discovery changed. The [click-count forecast](theories/failed/count-copy.md) lost to repeating the wearer’s own count, 82 to 104 correct in 114 cases.*
 
+*Reviewed 2026-12-20 in [PR #136](https://github.com/DenisSergeevitch/whales2human/pull/136). No discovery changed. Restored and checked the [spectral](experiments/README.md#spectral-entry-test) and [paired](experiments/README.md#paired-opening-test) replay instructions.*
+
 *Reviewed 2026-12-20 in [PR #226](https://github.com/DenisSergeevitch/whales2human/pull/226). No discovery changed. [First free](theories/current/birth-layers.md) recovered 68/77 successors. The #159 follow-up recovered 77/77 from timing. The 79/84 W01 hits remain.*
