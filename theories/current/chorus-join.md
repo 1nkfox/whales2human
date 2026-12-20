@@ -1,6 +1,6 @@
-# T-PRNUM · Does an overlap between two other whales draw the tag wearer in?
+# T-416 · Does an overlap between two other whales draw the tag wearer in?
 
-Owner @OWNER · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · [Frozen plan](../../experiments/chorus-join-plan.md) · [Scorer](../../experiments/chorus_join.py) · [Independent check](../../experiments/chorus_join_check.py) · [Commands](../../experiments/README.md#t-prnum-chorus-join)
+Owner @Takexito · [#416](https://github.com/DenisSergeevitch/whales2human/pull/416) · [Frozen plan](../../experiments/chorus-join-plan.md) · [Scorer](../../experiments/chorus_join.py) · [Independent check](../../experiments/chorus_join_check.py) · [Commands](../../experiments/README.md#t-416-chorus-join)
 
 **Status: evidence gap, exploratory.** The verdict is unchanged by the post hoc review fixes listed in [Post hoc revisions](#post-hoc-revisions-after-review); the numbers below are the current ones (after fixes 1–6) and every earlier version is kept there. Overlaps between two non-wearer codas were too rare to test on the development dates. After fix 6, **24** overlaps have a known outcome (the frozen minimum is 20), but only one date, 2015-03-02, supplies five. The frozen minimum was two such dates. **The sign of the raw contrast depends on a post hoc rule.** Fix 5 (unbounded end of a coda with a stored 0 gap) made it negative (3/13 vs 61/180, −0.084). Fix 6 bounds that end at 10 s after the coda's start, and the sign is positive again (8/24 vs 93/296, tag-stratified +0.034). The Brier gain stays negative (−0.00135) and the shuffle p is 0.744. Neither sign is evidence. Below the minimum data this is not a failure verdict either. The numbers are reported so the next analyst can see them. They neither support nor retire the idea.
 
@@ -19,7 +19,7 @@ A tag records the whale carrying it (the *wearer*) and other whales nearby. One 
 
 ## Counts (development dates)
 
-Each non-wearer coda on a tag is one candidate. Exclusions in the frozen order, with the post hoc "coda end unknown" check (fixes 1, 5 and 6) placed first. After fixes 1–5 in brackets (after fixes 1–4 in the [revisions table](#post-hoc-revisions-after-review) and in [experiments/README.md](../../experiments/README.md#t-prnum-chorus-join)):
+Each non-wearer coda on a tag is one candidate. Exclusions in the frozen order, with the post hoc "coda end unknown" check (fixes 1, 5 and 6) placed first. After fixes 1–5 in brackets (after fixes 1–4 in the [revisions table](#post-hoc-revisions-after-review) and in [experiments/README.md](../../experiments/README.md#t-416-chorus-join)):
 
 | Disposition | Development | Later (spent) |
 | --- | ---: | ---: |
@@ -109,7 +109,7 @@ A pre-publication review (reusing the findings on the closely related #386) foun
 
 ### Post hoc diagnostics (reported, not scored)
 
-Also requested by the review, and chosen after the outcomes were known. They are descriptive, they do not enter the verdict, and they were not reproduced by the independent checker (`--diagnostics` in the scorer prints them). Current values are after fixes 1–6. The after-fixes-1–5 values are in brackets; the after-fixes-1–4 values are in [experiments/README.md](../../experiments/README.md#t-prnum-chorus-join).
+Also requested by the review, and chosen after the outcomes were known. They are descriptive, they do not enter the verdict, and they were not reproduced by the independent checker (`--diagnostics` in the scorer prints them). Current values are after fixes 1–6. The after-fixes-1–5 values are in brackets; the after-fixes-1–4 values are in [experiments/README.md](../../experiments/README.md#t-416-chorus-join).
 
 - **IPI scatter.** Of 786 [786] consecutive, non-overlapping non-wearer codas starting less than 3 s after the previous one ended (both IPIs known), 419 (0.533) [same] differ by more than 0.10 ms. Fix 6 does not change these pairs, because the scatter uses only codas with every gap known. Among the 448 pairs with the same S19A `Whale` label (a per-deployment role number, used only here) the share is 154/448 (0.344). Among 338 pairs with different labels it is 265/338 (0.784). So even codas assigned to one caller often differ by more than the 0.10 ms band. The band is therefore a duplicate screen, not a voice identity rule. The two-voice reading of an overlap rests on the fact that one whale cannot overlap itself. All 24 known overlaps differ by at least 0.154 ms (median 0.334 ms) [13; 0.175; 0.283], and none has a partner with the same `Whale` label.
 - **Effective sample size.** The 320 known cases hang on only **179 distinct answered wearer codas** (anchors); the 24 overlaps on **16** anchors [193 on 121; 13 on 7]. Keeping the first cue per anchor leaves overlapped 4/9 vs single 73/170 (tag-stratified MH −0.029) [0/4 vs 47/117, −0.454]. One date meets the 5/5 minimum [none].

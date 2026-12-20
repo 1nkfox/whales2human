@@ -2628,7 +2628,7 @@ again. It recovered all 77 primary rows and their four errors.
 A numerical search on each linear interval of each guard set checked
 the exact ceilings. All 24 April assignments were recounted.
 
-## T-PRNUM Chorus join
+## T-416 Chorus join
 
 [Plan](chorus-join-plan.md) · [Results](../theories/current/chorus-join.md)
 
