@@ -9,7 +9,7 @@ from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from itertools import accumulate, product
-from math import ceil, isfinite, log
+from math import ceil, floor, isfinite, log
 from pathlib import Path
 from statistics import median
 
@@ -82,6 +82,7 @@ class Forecast:
     features: list
     distinct: bool
     continuing: bool
+    before: bool
 
     @property
     def reversal(self):
@@ -154,8 +155,12 @@ def select(tag, marks, sensors, details):
                 now = np.exp(1j*head[i-5:i]).mean()
                 later = np.exp(1j*head[i+35:i+40]).mean()
                 future = direction * change(now, later)
+                # Post-score guard: was the same turn visible before click one?
+                k = floor(10*a.start)
+                before = (k >= 45 and abs(pitch[k-45:k]).max() <= np.pi/3 and
+                          all(direction*d >= 1 for d in steps(head, k)[:2]))
                 out.append(Forecast(tag, row, i, (first, second), future, features,
-                                    distinct, direction*recent > 0))
+                                    distinct, direction*recent > 0, before))
     assert len(incoming) == len(out) + len(rejected)
     print(tag, "marks", len(marks), "truncated", sum(len(a.clicks) < a.count for a in marks),
           "incoming", len(incoming), "excluded", dict(Counter(rejected.values())), "kept", len(out))
@@ -247,6 +252,8 @@ def score(label, cases, base, cue, details=False):
     main = show(label, np.ones(len(y), dtype=bool))
     show("continuing", np.array([c.continuing for c in cases]))
     show("distinct", np.array([c.distinct for c in cases]))
+    if label == "development":
+        show("before click one", np.array([c.before for c in cases]))
     if details:
         print("tag,row,tick,step1,step2,signed_future,reversal,cue,continuing,distinct,base,with_cue,worse")
         for j, c in enumerate(cases):
@@ -280,10 +287,10 @@ def develop(cases, details):
     score("refit without " + smallest, subset, crossfit(sx[:, :-1], sy, sd), crossfit(sx, sy, sd))
     a, b = np.average(loss, axis=0, weights=[len(idx) for idx in dates.values()])
     print(f"case-weighted Brier={a:.8f} vs {b:.8f} gain={1-b/a:+.3%}")
-    for tag, idx in dates.items():
+    for pos, idx in enumerate(dates.values()):
         if len(idx) == 1:
             j = idx[0]
-            print(f"single row={cases[j].row} share of summed date gains={diff[list(dates).index(tag)]/diff.sum():.3%}")
+            print(f"single row={cases[j].row} share of summed date gains={diff[pos]/diff.sum():.3%}")
 
     rng = np.random.default_rng(0)
     shifted = x.copy()
