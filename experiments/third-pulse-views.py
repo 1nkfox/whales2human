@@ -116,6 +116,7 @@ def losses(g):
 def score(rows, name, strict=False, unique=False):
     errors, centered, count, contrasts = [], [], 0, []
     controls, controls_centered = [], []
+    previous = []
     for key, assigned, size, clicks in rows:
         if unique and not assigned:
             continue
@@ -132,6 +133,8 @@ def score(rows, name, strict=False, unique=False):
         diff = np.column_stack([br-np.roll(r, -1) for r in (ar, br)])
         controls.append(np.abs(diff).mean(0))
         controls_centered.append(np.abs(diff-diff.mean(0)).mean(0))
+        pred = np.column_stack([ar[1:], br[:-1], ar[1:]+br[:-1]-ar[:-1]])
+        previous.append(np.abs(br[1:, None]-pred).mean(0))
         contrasts.append(np.abs(g[:, 0]-g[:, 1]).mean())
         if name == "main":
             print(key, "one" if assigned else "other", len(keep), np.round(errors[-1], 4),
@@ -148,6 +151,8 @@ def score(rows, name, strict=False, unique=False):
           "centered", np.round(np.mean(centered, axis=0), 4), "|g1-g2|", round(np.mean(contrasts), 4))
     print(name, "next ratios A and B", np.round(np.mean(controls, axis=0), 4),
           "centered", np.round(np.mean(controls_centered, axis=0), 4))
+    print(name, "after first", count-n, "current A, previous B, corrected A",
+          np.round(np.mean(previous, axis=0), 4))
     if n > 1:
         advantage = np.array(errors)[:, [0, 2]] - np.array(errors)[:, [1]]
         drop = (advantage.sum(0)-advantage)/(n-1)

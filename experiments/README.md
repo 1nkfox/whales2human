@@ -590,6 +590,8 @@ This checks the calculation on the same sound.
 The [remote transfer check](third-pulse-transfer.md#reproduction) adds
 S62R, adaptive spacing and a measured-background control. The original
 contrast failed to carry over to the boat recordings.
+The [paired replay](third-pulse-views.md#reproduce) tests whether
+an earlier pulse helps estimate a later one on a second receiver.
 
 ## Contributions
 

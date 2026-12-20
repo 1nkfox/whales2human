@@ -10,8 +10,10 @@ the sequence adds little. The source of the dip remains open.
 
 **The [remote transfer test](../../experiments/third-pulse-transfer.md)
 failed.** CETI23 gave 32/106 versus 33.14 expected under rotations.
-The recordings have no individual assignments. Whether the same calls
-would show the dip at different receivers remains open.
+The recordings have no individual assignments. In a separate
+[paired replay](../../experiments/third-pulse-views.md) the two tags
+disagreed on both complete sevens. Neither coda was assigned to
+either wearer. The role of orientation remains open.
 
 | Click number | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

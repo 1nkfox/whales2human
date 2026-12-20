@@ -34,7 +34,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #5](https://github.com/DenisSergeevitch/whales2human/pull/5) | [T02 / #5](theories/failed/latest-gap.md) | Reuse [S01](#s01-dominica-dialogues) development dialogues and [S04](#s04-may-recordings) first worksheets from [W03](discoveries/paired-starts.md) sources. Score successive first gaps by local focal role, including alternate views and a disputed-sheet check. [Correction](theories/failed/latest-gap.md#checking-both-tags) checks complete gap vectors on both tags before choosing a view. May unchanged. No new external data. |
 | 2026-12-20 | @TeaOwl [#61](https://github.com/DenisSergeevitch/whales2human/pull/61) | [T02](theories/failed/gap-change.md) | Reused [S01](#s01-dominica-dialogues) launch dialogues on March 2 and 26, 2015. Grouped local roles by recording, screened onset times and durations, compared changes between the first two gaps. On the other five development dates used all gaps to screen cross-tag matches and checked role assignments. |
 | 2026-12-20 | @TeaOwl [#74](https://github.com/DenisSergeevitch/whales2human/pull/74) | [T02 Hawaii pace](theories/current/hawaii-pace.md) | Reused [S08](#s08-hawaiian-array), all three October minutes from [F01](theories/failed/rapid-invitation.md#hawaii) and three July minutes from [#55](experiments/pacific-arrival.sha256). No independent encounters added. Measured delays, assigned paths and compared periods. |
-| 2026-12-20 | @bojlahg · [#187](https://github.com/DenisSergeevitch/whales2human/pull/187) | [T-187](theories/current/third-pulse.md) | Reuse [S04](#s04-may-recordings) from [W03](discoveries/paired-starts.md). Check Focal labels and competing arrival marks on all [27 first worksheets](experiments/inputs.sha256). Measure relative pulse energy in four- through seven-click codas on [nine FLACs](experiments/third-pulse-audio.sha256) from sw140b and sw143a. The [transfer check](experiments/third-pulse-transfer.md) reuses [S62R](#s62r-remote-codas) from [#62](theories/current/paired-opening.md), all 33 worksheets and channel one of 26 WAVs for fixed and adaptive energy ratios and background mixing. No recordings or worksheets redistributed. |
+| 2026-12-20 | @bojlahg · [#187](https://github.com/DenisSergeevitch/whales2human/pull/187) | [T-187](theories/current/third-pulse.md) | Reuse [S04](#s04-may-recordings) from [W03](discoveries/paired-starts.md). Check Focal labels and competing arrival marks on all [27 first worksheets](experiments/inputs.sha256). Measure relative pulse energy in four- through seven-click codas on [nine FLACs](experiments/third-pulse-audio.sha256) from sw140b and sw143a. The [transfer check](experiments/third-pulse-transfer.md) reuses [S62R](#s62r-remote-codas) from [#62](theories/current/paired-opening.md), all 33 worksheets and channel one of 26 WAVs for fixed and adaptive energy ratios and background mixing. The [receiver test](experiments/third-pulse-views.md) uses the [four S04 pairs of audio and labels](experiments/third-pulse-views.sha256), both channels of CETI22-027, 219 120 kHz stereo [S07](#s07-wham-clips) clips from the W04 archive (CC BY 4.0) and [S187D](#s187d-aspect-of-coda-clicks) for context. No recordings or worksheets redistributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -83,6 +83,15 @@ The [W03 array test](theories/failed/vertical-order.md) uses the same team's sep
 ## S07 WhAM clips
 
 **Orr Paradise, Pranav Muralikrishnan, Liangyuan Chen, Hugo Flores García, Bryan Pardo, Roee Diamant, David F. Gruber, Shane Gero and Shafi Goldwasser**. [WhAM](https://arxiv.org/abs/2512.02206), NeurIPS 2025. Audio collected by the [Dominica Sperm Whale Project](https://www.thespermwhaleproject.org/). [DSWP dataset](https://huggingface.co/datasets/orrp/DSWP), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). W04 uses our reassignment of a quieter, overlapping series in stereo clip `1301.wav`. No sound is redistributed.
+
+## S187D Aspect of coda clicks
+
+**Tyler M. Schulz, Hal Whitehead and Luke Rendell**. [Off-axis effects on
+the multi-pulse structure of sperm whale coda clicks](https://doi.org/10.1121/1.3075598),
+*Journal of the Acoustical Society of America* 125, 1768–1773 (2009).
+[Indexed abstract](https://pubmed.ncbi.nlm.nih.gov/19275333/), version of
+record. Context for the orientation hypothesis only. Publisher terms
+apply. No figures, measurements or recordings reused.
 
 ## S08 Hawaiian array
 
