@@ -23,5 +23,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-108 · Another entry predicts an early start](early-entry.md) | Brier error rose on six of seven development dates. Two qualifying transfer entries had uncertain sources. | Fix the horizon on the recipient’s clock and check assignment against timing-only labels. |
 | [T-117 · Another role comes in next](azores-turn.md) | The switch rule lost on nine Caribbean dates and on 21 Azores transitions. | Check pooled roles and long runs before attributing a turn to another animal. |
 | [T-151 · Duration at onset](duration-before-entry.md) | The early opening lost to repeating the last duration on transfer. | Check how much of the previous series was available. |
+| [T-31 · A slow opening predicts the wearer's roll](recipient-roll.md) | Adding tempo raised five-second Brier error from .26790 to .27296. All eight openings supported by a second tag were slow. | Compare with earlier roll and verify both tempos on independently assigned pairs. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

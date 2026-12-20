@@ -783,6 +783,28 @@ in seconds, baseline and updated quick probabilities, and Brier
 saving. Audio rows give recording, row pair, minimum within-series
 and maximum between-series correlations. Remote sheets have no header.
 
+## Recipient roll
+
+[T-31](../theories/failed/recipient-roll.md) tests the [frozen forecast](roll-plan.md) and [subsequent checks](roll-checks.md). Use the S01 download in [Start with one file](#start-with-one-file). From [Jacobs et al., S06 v2](https://doi.org/10.17632/msvscjgtfp.2) download the [W02 files](inputs.sha256) except `sw15_078bprh10.mat`. The archive's Download All option also works. Extract just the eleven named MAT files into `$D/S06` outside the clone. The script checks SHA-256 for all inputs. There are no manual scores or downloads by the script.
+
+Tested with Python 3.12.16 on Linux. From the checkout root with `D` set as above, run
+
+```sh
+python3.12 -m venv "$D/roll-env"
+"$D/roll-env/bin/python" -m pip install numpy==2.4.6 scipy==1.15.3
+"$D/roll-env/bin/python" -I experiments/roll.py "$D" --details > "$D/roll.txt"
+grep -E ' Brier |^Rotations|^Linked slow' "$D/roll.txt"
+awk '$1=="primary" && $2~/^20/ && ($14 || $15)' "$D/roll.txt"
+```
+
+Expect 161 events in 337 primary windows, Brier **0.26790422 → 0.27296312**, rotation tail 813/999, eight linked slow openings and zero fast. The last command prints every primary classification error. Detail fields are set, date, tag, S01 row (header = 1), slow flag, prior five-second roll change, change since click one, next five-second change (degrees), event, two probabilities, two squared errors and two miss flags at ≥0.5. Each pair lists history first. The replay also prints exclusions, per-date scores, row pairs, pre-onset changes, frequency forecasts and training cell sizes (prior change below 10° then ≥10°, fast then slow in each).
+
+- Use local `Whale=2` and the first five arrivals from `TsTo` and cumulative intervals. Reject any other row's mark already observed within 10 ms inclusive of one of them. Count role 1 and remaining starts separately in the ten seconds preceding click one. The primary activity predictors count annotations. The clean check excludes histories with disputed wearer credits.
+- Assume the [W02](#dive-forecasts) 10 Hz clock, positioning each arrival at sample `floor(10 × seconds)` from zero. Use trailing five-sample means of depth and pitch, and the argument of mean unit vectors for roll. Require absolute smoothed pitch <45° throughout the preceding five seconds including both endpoints. Apply coverage, release and spacing rules in the plan. The settled and future pitch checks subset retained forecasts. Alternate, offset and separation checks reselect.
+- Fit ridge by weighted least squares with training-weighted centering and scaling. Keep the intercept free. Average squared errors within each held-out date before averaging dates. Rotate labels in order within 300 s blocks indexed by fifth arrival, including zero shifts. Use NumPy `default_rng(0)` and draw once per mixed block in date and time order for each of 999 draws.
+- For a spot check on S01 row 3430 use `sw14_119aprh10.mat`. Compute circular means of roll in radians over zero-based samples 29359–29363 and 29409–29413 inclusive. The absolute wrapped difference is 14.954141°.
+- A separate local calculation using rational click times, time buckets, trigonometric arc differences and augmented least squares matched all selected rows, events, probabilities and errors at printed precision for all nine ridge runs. A separate pair search using integer nanoseconds recovered all eight links and the one disputed history. Direct training counts reproduced the frequency scores. These checks use the same observations. The included replay computes the results from the original files.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
