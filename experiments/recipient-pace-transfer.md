@@ -68,3 +68,25 @@ before each time. Use finite coverage where no release flag is available.
 All motion comes from [S06 v2](../SOURCES.md#s06-depth-and-posture). Replay:
 `python3.14 -I experiments/recipient_pace.py "$D" --transfer --details`.
 Verify the matches and estimates separately. No new model if these tests fail.
+
+## Clock check for 2016-05-12 · 2026-12-21
+
+After scoring, we saw [@antonakulov's #295](https://github.com/DenisSergeevitch/whales2human/pull/295)
+and the earlier [@HiGal comparison in #79](https://github.com/HiGal/whales2human/blob/c36f418bfc8612d98715cb04bcb6363dab47372c/theories/failed/coda-lead-lag.md).
+They flag an S01 offset of +7,446.3355 seconds on `sw133a`. This
+affects the clock used to look up posture for one scored return
+(3620/3622/3624, original errors 10.31/52.93/56.67 ms). Neither
+this date nor this device contributes to training.
+
+Before recomputing, match all sw133a rows to the pinned S14 table
+by REC, click count and gaps (maximum discrepancy 1 ms), checking
+the proposed shift at the precision of the reported starts. Check
+recording-name suffixes, the last depth above 20 m and both sensor
+rates. If the time mapping is ambiguous, report the gap. If confirmed,
+repeat the fixed transfer with only the sw133a motion lookup moved
+to S14 time. Keep all S01 labels and relative click times, scores on
+the original clock, the 30-return minimum and the date omission.
+Show the changed motion, forecasts, errors and aggregate comparison.
+Verify independently and check every other forecast and exclusion.
+This tests clock sensitivity on a spent date. It adds no new evidence
+about transfer and cannot establish absolute synchronization.
