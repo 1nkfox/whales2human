@@ -66,3 +66,33 @@ cannot check direct paths, rule out competing voices, identify a whale,
 or demonstrate a real pause. No audio, new observations or threshold
 search. Independent continuous recording and blind annotation remain
 the test for a biological ending.
+
+## Follow-up after linking, before looking for internal clicks
+
+The initial run matched the 70 published cases. Of 51 matched S19A
+forecasts, 48 share all comparison calls as well as the target within
+1 ms. The three remaining cases change peers. None of the three short
+joins in our #173 reconstruction links both starts separately. Line 400
+maps to a row with a missing interval field. Line 1362 maps to a
+different length. We have seen these link results and #78's misses.
+
+Could later starts be **inside** a row? Use every adjacent pair with
+the same S01 REC and Whale, ordered by start then CSV line, on the same
+seven dates before any exclusions. Inventory all views, no pooling as
+independent events. Split negative, [0,600), [600,1200) and ≥1200 ms
+intervals; show the W01 hits and all other rows separately. Require
+at least two clicks each side. Search the same recorder in S19A for
+four consecutive times matching the final two and next two within
+1 ms per click. Stop at the first missing or nonpositive interval.
+Count unique, multiple and absent matches, full two-call matches,
+and matches shifting S19A by ±30 s. Recount each short W01 example
+by hand, including the joint three-row stretch, available prefix
+length, gap across the cut, and clicks documented beyond the W01
+trigger. If at least three follow it within that same sequence,
+the alternate row contradicts the marked ending forecast there.
+Do not fill missing fields, treat a prefix as a complete score, or
+change either benchmark. A four-click link only locates a boundary;
+it cannot show why it was drawn or whether the sounds came from one
+animal. This tests observed records, distinct from imposing a 600 ms
+merge in [#107](https://github.com/DenisSergeevitch/whales2human/pull/107)
+and [#167](https://github.com/DenisSergeevitch/whales2human/pull/167).

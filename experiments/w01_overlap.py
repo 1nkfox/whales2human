@@ -1,0 +1,269 @@
+"""Compare W01 forecasts and their peers between two pinned Dominica tables."""
+import argparse
+import csv
+import hashlib
+from bisect import bisect_left, bisect_right
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+from decimal import Decimal as D
+from fractions import Fraction
+from itertools import accumulate, pairwise
+from pathlib import Path
+from statistics import median
+
+SHA = ("1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2",
+       "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856")
+DAYS = {"106": "2014-04-16", "114": "2014-04-24", "119": "2014-04-29",
+        "061": "2015-03-02", "078": "2015-03-19", "085": "2015-03-26", "090": "2015-03-31"}
+TAGS = "sw106a sw106b sw114a sw114b sw119a sw119b sw061b sw078a sw078b sw078c sw085a sw090a sw090b".split()
+MS = D("0.001")
+
+
+@dataclass(frozen=True)
+class Call:
+    tag: str
+    start: D
+    n: int
+    gaps: tuple
+
+    @property
+    def day(self):
+        return DAYS[self.tag[2:5]]
+
+    def valid(self, k):
+        return len(self.gaps) >= k and all(x is not None and x > 0 for x in self.gaps[:k])
+
+
+def read(path, source):
+    if hashlib.sha256(path.read_bytes()).hexdigest() != SHA[source]:
+        raise ValueError(f"{path.name}: check the release in SOURCES.md")
+    data = {}
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        for i, row in enumerate(csv.DictReader(stream), 2):
+            tag = row["REC"][:6]
+            if tag in TAGS:
+                n = int(row["nClicks"])
+                gaps = tuple(D(v) if (v := row.get(f"ICI{k}")) else None for k in range(1, n))
+                data[i] = Call(tag, D(row["TsTo"]), n, gaps)
+    return data
+
+
+def link(left, right, shift=0, onset_only=False):
+    """Only onset and the first two intervals enter. Require reciprocal uniqueness."""
+    starts = defaultdict(list)
+    for j, b in right.items():
+        if b.valid(2):
+            starts[b.tag].append((b.start + shift, j))
+    for group in starts.values():
+        group.sort()
+    candidates = []
+    for i, a in left.items():
+        if not a.valid(2):
+            continue
+        group = starts[a.tag]
+        lo = bisect_left(group, (a.start-MS,))
+        hi = bisect_right(group, (a.start+MS, float("inf")))
+        for _, j in group[lo:hi]:
+            if onset_only or all(abs(a.gaps[k]-right[j].gaps[k]) <= MS for k in (0, 1)):
+                candidates.append((i, j))
+    fwd = Counter(i for i, _ in candidates)
+    rev = Counter(j for _, j in candidates)
+    pairs = {i: j for i, j in candidates if fwd[i] == rev[j] == 1}
+    print("links", shift, "onset" if onset_only else "prefix", "pairs", len(pairs))
+    for name, data, degree in (("S01", left, fwd), ("S19A", right, rev)):
+        n = sum(c.valid(2) for c in data.values())
+        print(name, "rows/unusable/no-candidate/ambiguous", len(data), len(data)-n,
+              n-len(degree), len(degree)-len(pairs))
+    return pairs
+
+
+def agreement(a, b):
+    if not a.valid(a.n-1) or not b.valid(b.n-1):
+        return "invalid"
+    if a.n != b.n:
+        return "length"
+    x = accumulate(a.gaps, initial=a.start)
+    y = accumulate(b.gaps, initial=b.start)
+    delta = max(abs(t-u) for t, u in zip(x, y))
+    return "exact" if not delta else "near" if delta <= MS else "timing"
+
+
+def rhythm(g):
+    if min(g[:8]) < .015-1e-8 or max(g[:2]) > .23+1e-10:
+        return None
+    first = (1 if g[0] >= g[1] else 2) if max(g[:2]) >= .1-1e-10 else 0
+    pace = median(g[first:first+6])
+    return pace if .030 <= pace <= .060 else None
+
+
+@dataclass(frozen=True)
+class Test:
+    k: int
+    left: int
+    controls: tuple
+    remaining: tuple
+
+    @property
+    def hit(self):
+        return int(self.left <= 2)
+
+    @property
+    def expected(self):
+        return Fraction(sum(v <= 2 for v in self.remaining), len(self.remaining)) if self.controls else 0
+
+
+def score(data, source):
+    """Reconstruct the respective published extraction and W01 scoring conventions."""
+    stage, tests = {}, {}
+    previous, pool = defaultdict(list), defaultdict(list)
+    for i, a in data.items():
+        if a.n < 9:
+            stage[i] = "short"
+            continue
+        if None in a.gaps or (source and not a.valid(a.n-1)):
+            stage[i] = "missing" if None in a.gaps else "nonpositive"
+            continue
+        g = tuple(map(float, a.gaps))
+        if source == 0:
+            # S01 extracts intervals from onset plus cumulative float seconds.
+            times = (float(a.start)+t for t in accumulate(g, initial=0))
+            g = tuple(y-x for x, y in pairwise(times))
+        seen = previous[a.day, a.n]
+        if any(tag != a.tag and all(abs(x-y) < .002 for x, y in zip(g, old))
+               for tag, old in seen):
+            stage[i] = "duplicate"
+            continue
+        seen.append((a.tag, g))
+        rounded = tuple(round(v, 7) for v in g)
+        p = rhythm(rounded)
+        if rhythm(g) is None or p is None:
+            stage[i] = "opening"
+            continue
+        k = next((idx for idx in range(8, a.n) if rounded[idx-1] >= .1), None)
+        pool[a.day].append((i, rounded, p, k))
+    for group in pool.values():
+        for i, g, p, k in group:
+            if k is None:
+                stage[i] = "no-trigger"
+                continue
+            options = []
+            for j, h, q, first in group:
+                if len(h) < k or (first is not None and first <= k):
+                    continue
+                dt, dp = abs(sum(g[:k])-sum(h[:k])), abs(p-q)
+                if dt <= .100 and dp <= .010:
+                    options.append((dt+4*dp, j, len(h)-k))
+            near = sorted(options)[:3]
+            tests[i] = Test(k, len(g)-k, tuple(j for _, j, _ in near), tuple(v for _, _, v in near))
+            stage[i] = "matched" if near else "unmatched"
+    return tests, stage
+
+
+def totals(rows):
+    peers = [j for t in rows for j in t.controls]
+    o, e = sum(t.hit for t in rows), sum((t.expected for t in rows), Fraction())
+    return len(rows), o, e, o-e, len(peers), len(set(peers))
+
+
+def classify(i, test, pairs, same, other, stage):
+    if i not in pairs:
+        return "unlinked"
+    j = pairs[i]
+    if j not in other:
+        return "other-"+stage[j]
+    b = other[j]
+    if i not in same or test.k != b.k or test.left != b.left:
+        return "target"
+    mapped = [pairs.get(k) for k in test.controls]
+    if set(mapped) != set(b.controls):
+        return "peers"
+    if not all(k in same for k in test.controls):
+        return "peer-clicks"
+    return "same" if tuple(mapped) == b.controls else "reordered"
+
+
+def report(label, data, tests, stage, other, other_stage, pairs, times, details):
+    exact = {i for i in pairs if times[i] == "exact"}
+    same = {i for i in pairs if times[i] in ("exact", "near")}
+    matched = {i: t for i, t in tests.items() if t.controls}
+    print(label, "flow", sorted(Counter(stage.values()).items()))
+    print(label, "issued/hits", len(tests), sum(t.hit for t in tests.values()))
+    print(label, "matched/hits/expected/excess/peer uses/distinct", *totals(matched.values()))
+    groups = defaultdict(list)
+    for i, t in tests.items():
+        category = classify(i, t, pairs, same, other, other_stage)
+        groups[category, bool(t.controls)].append(i)
+        if details:
+            print("case", label, i, data[i].day, data[i].tag, t.k, t.left,
+                  ",".join(map(str, t.controls)) or "-", ",".join(map(str, t.remaining)) or "-",
+                  t.expected, pairs.get(i, "-"), times.get(i, "-"), category)
+    shared = set(groups["same", True]+groups["reordered", True])
+    for (category, has_peers), ids in sorted(groups.items()):
+        if ids:
+            print(label, "matched" if has_peers else "unmatched", category, len(ids),
+                  "" if category == "same" else sorted(ids))
+    peers = [j for t in matched.values() for j in t.controls]
+    for name, subset in (("issued", tests), ("targets", matched), ("peers", peers),
+                         ("distinct-peers", set(peers))):
+        print(label, name, "agreement", sorted(Counter(times.get(i, "none") for i in subset).items()))
+    print(label, "exact whole comparisons", sum(i in exact and set(t.controls) <= exact
+                                                for i, t in matched.items() if i in shared))
+    for name, ids in (("shared", shared), ("other", matched.keys()-shared)):
+        print(label, name, *totals([matched[i] for i in ids]))
+        for day in sorted({data[i].day for i in matched}):
+            current = [matched[i] for i in ids if data[i].day == day]
+            others = [matched[i] for i in ids if data[i].day != day]
+            print(label, name, day, *totals(current), "omit", totals(others)[3])
+    print(label, "shared fraction", len(shared), "/", len(matched))
+    return shared
+
+
+def joins(left, right, pairs):
+    for i, j in ((400, 401), (401, 402), (1362, 1363)):
+        for label, src, a, b in (("S01", left, i, j), ("S19A", right, pairs.get(i), pairs.get(j))):
+            if a is None or b is None or not src[a].valid(src[a].n-1):
+                print("join", label, i, j, a, b, "unresolved")
+                continue
+            x, y = src[a], src[b]
+            end = x.start+sum(x.gaps)
+            between = [k for k, c in src.items() if c.tag == x.tag and end < c.start < y.start]
+            print("join", label, i, j, a, b, "seconds", y.start-end, "intervening", between)
+
+
+def main(args):
+    a, b = read(args.dialogues, 0), read(args.retagged, 1)
+    pairs = link(a, b)
+    x, sx = score(a, 0)
+    y, sy = score(b, 1)
+    for label, tests, expected in (("S01", x, (74, 71, 54, 52, Fraction(98, 3))),
+                                   ("S19A", y, (70, 65, 51, 49, Fraction(187, 6)))):
+        rows = [t for t in tests.values() if t.controls]
+        if (len(tests), sum(t.hit for t in tests.values()), *totals(rows)[:3]) != expected:
+            raise ValueError(f"{label}: benchmark mismatch")
+    times = {i: agreement(a[i], b[j]) for i, j in pairs.items()}
+    print("all links", sorted(Counter(times.values()).items()))
+    if args.details:
+        for i, j in pairs.items():
+            print("pair", i, j, times[i], sx[i], sy[j])
+    for name, mapping in (("prefix", pairs), ("onset", link(a, b, onset_only=True))):
+        print("method", name)
+        reverse = {j: i for i, j in mapping.items()}
+        state = {i: agreement(a[i], b[j]) for i, j in mapping.items()}
+        details = args.details and name == "prefix"
+        u = report("S01", a, x, sx, y, sy, mapping, state, details)
+        v = report("S19A", b, y, sy, x, sx, reverse, {j: state[i] for i, j in mapping.items()}, details)
+        if {mapping[i] for i in u} != v:
+            raise ValueError("Shared comparisons disagree")
+    for shift in (-30, 30):
+        decoy = link(a, b, shift)
+        print("decoy", shift, [(i, j) for i, j in decoy.items()
+                              if (i in x and x[i].controls) or (j in y and y[j].controls)])
+    joins(a, b, pairs)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("dialogues", type=Path)
+    parser.add_argument("retagged", type=Path)
+    parser.add_argument("--details", action="store_true")
+    main(parser.parse_args())
