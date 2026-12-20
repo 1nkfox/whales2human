@@ -40,3 +40,12 @@ within REC and report their union, duration, and whether a shared
 four-role cycle exactly reproduces it. Compare counts of eligible
 windows with the same shuffles as a descriptive selection diagnostic.
 No change to the forecast or claim of independent cycles.
+
+## Second post-score control
+
+Zero of 999 block shuffles reached 16 eligible windows. To challenge
+this descriptive count, independently rotate each role's starts on
+a circle from first to last REC onset plus one nanosecond. Preserve
+each role's circular intervals and repeat all selection on 999 draws
+with seed 282. This preserves neither common activity nor observation
+boundaries. It cannot confirm a discovery on these same examples.
