@@ -39,3 +39,34 @@ relationship to the elapsed wait. Challenge it as follows.
    received level or spectrum with no gap templates in the assignment.
    Report failed attempts. Any additional reconstruction choices after
    inspecting this known recording are exploratory.
+
+## After transfer and locating the disputed May recording
+
+The frozen replay gave 25 transfers, 20.388 / 19.222 / 18.612 ms.
+Inspecting errors showed a 93.96 ms improvement over repeat in
+sw140b/25 rows 16–17. Check all single-case deletions. For the eight
+history and current opening marks of that case, compare peak absolute
+sample difference within ±2 ms with displaced windows at ±10, 20,
+30, 40 and 50 ms. Check clipping and worksheet pulse spacings.
+This is a diagnostic, never grounds for silent deletion.
+
+The 140b/27 worksheet lacks the published triplet within 2 ms. Looking
+at the start of the file revealed ten pulses around 24–26 s, distinguished
+by large vs small sample differences. Freeze this exploratory reconstruction:
+peak absolute first difference above .003 on normalized mono audio,
+suppress ±20 ms around each chosen maximum. Split at the largest adjacent
+**ratio** of sorted levels. Repeat with DC-removed peak pressure, halve
+and double the threshold, inspect earlier pulses at 19–22 s the same
+way. Keep the launch margins beside these new measurements. Compare
+against all partitions without optimizing arrival times to match W03.
+
+For each March joint change and the May reconstruction, try all 126
+ways to assign ten times to two trains of five (first arrival belongs
+to A). Ask if both can be split fives with B1 **after** A2. Also
+relax every split constraint conservatively for ±2 ms per mark.
+Bound the smallest error of a fixed-delay copy over all partitions.
+This is conditional on exactly these marks and either two split fives
+or a simple echo, not a test of population frequency. Check sensitivity
+to other groupings of the earlier calls, since S19A joins some S01
+histories into longer rows. No new predictions or adjustments to the
+primary scoring rule.
