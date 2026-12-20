@@ -19,3 +19,4 @@ python3 -IB experiments/first_beat_phase_check.py "$D" "$O/evidence" > "$O/evide
 if [ "$#" -ge 4 ]; then
     python3 -IB experiments/first_beat_examples.py "$D" "$O/evidence" "$4" > "$O/evidence/examples.log"
 fi
+python3 -IB experiments/first_beat_due.py "$D" "$O/evidence" > "$O/evidence/due.log"
