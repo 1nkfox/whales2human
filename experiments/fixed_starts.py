@@ -6,6 +6,7 @@ import csv
 from decimal import Decimal
 from fractions import Fraction
 from hashlib import sha256
+from itertools import permutations
 from math import lcm
 from pathlib import Path
 from random import Random
@@ -45,6 +46,9 @@ def read(path):
 
 def groups(records, mode, counts):
     for rec, marks in records.items():
+        if mode == "multiclick":
+            counts["single"] += sum(m.clicks == 1 for m in marks)
+            marks = [m for m in marks if m.clicks > 1]
         if mode == "guard":
             near = {m for a, b in zip(marks, marks[1:]) if b.t-a.t <= S//10 for m in (a, b)}
             counts["near"] += len(near)
@@ -95,6 +99,43 @@ def assignments(track, cap, end, others, mode):
         yield m, range(old, stop), probs, after, inside, lengths.index(m.d), score
 
 
+def audit(records):
+    """Check all small blocks and the two legal swaps in the report."""
+    groups_checked = tried = legal = 0
+    examples = []
+    closest = []
+    for rec, track, cap, end, others in groups(records, "main", Counter()):
+        for m in track:
+            closest.extend((abs(dt), dt, m.line) for t in others
+                           if abs(dt := t - m.t - m.d) < S//1000)
+        lines = {m.line: m for m in track}
+        for a, b in [(1185, 929), (384, 330)]:
+            if a in lines:
+                x, y = lines[a], lines[b]
+                assert y.d <= cap[x] and x.d <= cap[y]
+                scores = [sum(d <= t-x.t < 2*d for t in others) for d in (x.d, y.d)]
+                examples.append((a, b, *scores))
+        if len(track) > 8:
+            continue
+        groups_checked += 1
+        sizes = sorted(m.d for m in track)
+        observed = [Counter() for m in track]
+        count = 0
+        for order in permutations(range(len(track))):
+            tried += 1
+            if all(sizes[j] <= cap[m] for m, j in zip(track, order)):
+                count += 1
+                for i, j in enumerate(order):
+                    observed[i][j] += 1
+        legal += count
+        for i, (_, _, probs, *_) in enumerate(assignments(track, cap, end, others, "main")):
+            assert sum(observed[i].values()) == count > 0
+            assert all(observed[i][j] == p*count for j, p in enumerate(probs))
+    assert sorted(examples) == [(384, 330, 2, 0), (1185, 929, 0, 2)]
+    print("groups, tried, legal", groups_checked, tried, legal)
+    print("swaps", examples, "nearest ends (abs ns, signed ns, anchor)", sorted(closest)[:2])
+
+
 def analyze(records, mode, details):
     stats, draws, counts = defaultdict(Counter), [], Counter()
     for rec, track, cap, end, others in groups(records, mode, counts):
@@ -141,8 +182,9 @@ def randomize(stats, draws):
     actual = sum(weight[d]*s["after"] for d, s in stats.items())
     rng = Random(20261220)
     simulated = []
+    pooled, removed = [], []
     for _ in range(9999):
-        result = 0
+        result = count = without = 0
         for day, slots in draws:
             available, hits = [], 0
             for added, scores in slots:
@@ -152,20 +194,36 @@ def randomize(stats, draws):
                 available[j] = available[-1]
                 available.pop()
             result += hits * weight[day]
+            count += hits
+            if day != "061b":
+                without += hits
+        pooled.append(count)
+        removed.append(without)
         simulated.append(result)
     simulated.sort()
     print("null per 100", *(round(100*x/(len(stats)*base), 6)
                             for x in [simulated[249], mean(simulated), simulated[9749]]))
     lower = sum(x <= actual for x in simulated)
     print("at or below", lower, "lower tail", (1+lower)/10000)
+    for label, series in [("pooled", pooled), ("omit-061b", removed)]:
+        subset = [s for d, s in stats.items() if label == "pooled" or d != "061b"]
+        obs = sum(s["after"] for s in subset)
+        below = sum(x <= obs for x in series)
+        series.sort()
+        print("post hoc", label, obs, round(float(sum(s["E"] for s in subset)), 6),
+              series[249], series[9749], below, (below+1)/10000)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("csv", type=Path)
     parser.add_argument("--details", action="store_true", help="show every primary after count")
+    parser.add_argument("--check", action="store_true", help="audit small groups and examples only")
     args = parser.parse_args()
     data = read(args.csv)
     print(len(data), "recordings", sum(map(len, data.values())), "starts")
-    for variant in ["main", "room", "guard", "clicks"]:
+    if args.check:
+        audit(data)
+        raise SystemExit
+    for variant in ["main", "room", "guard", "clicks", "multiclick"]:
         analyze(data, variant, args.details and variant == "main")
