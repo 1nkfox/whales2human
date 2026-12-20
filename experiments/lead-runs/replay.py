@@ -47,6 +47,7 @@ def run(root, out, tables):
         "paths",
         "prefix",
         "calibration",
+        "suffix",
     ):
         task(s, root)
     task("april", root, out / "pairs.json")
@@ -106,6 +107,10 @@ def verify(out, tables):
     require("leadership", "start A x 2 all (24, (9, 17), (6, 9)")
     require("prefix", "prefix gain pooled, date -0.002217 -0.000591")
     require("calibration", "Newton and BFGS coefficients agree")
+    suffix = (out / "suffix.txt").read_text()
+    assert suffix.count("test 16 abstain [] errors []") == 2
+    assert suffix.count("errors [0, 0] pairs AB BA BA BA BA BA BA BA") == 4
+    require("suffix", "test 23 abstain [2748, 2753] errors [2747, 2750]")
     require("direction", "same centres backward [2, 16, 0, 10]")
     require("phase", "pooled observed 0.75 mean 0.712374 upper 0.529791")
     require("paths", "min all 15 onset margins, ms 39.4")
