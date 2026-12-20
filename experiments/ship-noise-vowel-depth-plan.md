@@ -25,8 +25,9 @@
 4. **Check 4 (Clock-integrity and `AIS_Data` audit in `S82R`):**
    - Compare wall-clock `TagOnTime` differences against acoustic offsets for all simultaneous pairs, count `#NUM!` formula errors in `Tag on + TsTo`, and audit `AIS_Data` coverage (`URN = 0` vs `URN = 1`) and its depth-stratified association with vowels.
 
-## 3. Claim limits
+## 3. Claim limits and audit revisions
 
 - Reanalysis of existing 2014-2016 Dominica deployments (no new field recordings or hydrophone spectrogram re-scoring).
-- Demonstrates strong hydrostatic depth confounding and low cross-tag label reliability in `S82R`, not that ship noise has zero biological effect under properly calibrated, depth-matched, multi-sensor noise measurements.
-- Does not claim that hydrostatic compression accounts for 100% of vocal spectral variation (for example, individual deep `i`-codas occur in `sw091a` bout 13 and are reported explicitly).
+- **Independent cross-model audit revisions (OpenAI Codex `gpt-6.3-astra`):** Added direct `S58B` `codamd.csv` SHA-256 parity checks, leave-one-date-out (LODO) out-of-sample depth-only accuracy, strictly within-coda-type (`1+1+3`) depth transitions, date-clustered `M3` bootstraps (`handv` and `autovbycoda`), `BOTH_1` dual-focal separation (`51` identical shared codas vs `50` distinct co-occurring focal calls), `1-tag-per-date` sensitivity, strictly post-offset non-focal timing checks, `sw061b`-excluded `AIS_Data` sensitivity, and `allow_nan=False` JSON serialization.
+- Demonstrates a strong, coda-type-independent depth association for `S58B` `a`/`i` vowels and severe depth/speed confounding of unadjusted `S82R` `URN` contrasts, while leaving any small residual within-tag `URN` effect on manual `handv` labels unresolved (model- and cluster-sensitive across date vs bout resampling).
+- Does not claim that hydrostatic compression accounts for 100% of vocal spectral variation (for example, individual deep `i`-codas occur in `sw091a` bout 13 and are reported explicitly), nor does it infer whether the original authors had additional internal AIS records beyond the published `codasp_w_urn.csv` release.
