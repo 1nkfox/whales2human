@@ -38,4 +38,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#162](https://github.com/DenisSergeevitch/whales2human/pull/162). No discovery changed. In the [sustained-order test](https://github.com/Bzunami/whales2human/blob/fefe20532d3795c50b3f7fdc601788fe420f1175/theories/failed/sustained-lead.md#what-the-forecast-had-to-beat), the new first voice started both following pairs in 17/24 complete cases, compared with 64/93 after unchanged order. The difference was small and uncertain, and no May change had two complete follow-up pairs.*
 
+*Reviewed 2026-12-20 in [#14](https://github.com/DenisSergeevitch/whales2human/pull/14). No discovery changed. The [paired descent test](theories/current/paired-descent.md) found all 28 descents already underway and no matched comparison for a new start.*
+
 *Reviewed 2026-12-20 in [#238](https://github.com/DenisSergeevitch/whales2human/pull/238). No discovery changed. The [young recipient test](theories/failed/young-depth.md) lost to continuing each whale’s own speed. The [caller result](discoveries/dive.md) stands.*
