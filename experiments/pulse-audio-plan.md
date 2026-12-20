@@ -42,3 +42,25 @@ estimator cannot establish how earlier human annotations were made.
 
 Keep files outside the checkout. Report only original analyses, locators,
 checksums and summaries. Do not assign identity, hearing or intent.
+
+## Pilot decisions, before scoring any six-click blocks
+
+S07 search yielded no complete fit at 1 or 2 ms. In the first ten S06
+minutes channel 2 was mostly zero, channel 1 sometimes noisy. The strong
+clicks around 0.321 s of minute 006 showed multiple autocorrelation peaks
+around 2.6–3.0 ms. Apparent changes could reflect which peak wins.
+Clicks in this deployment include approximately half-second trains. Do not
+call them social codas. Use two successive groups of three on a continuous
+track as a controlled way to test the measurement, regardless of behavior.
+
+Start with channels 3 (reference), 4 (comparison) and 5 (corroboration),
+3–20 kHz third-order Butterworth filtering, peaks at least 8 times median
+quarter-ms RMS separated by 10 ms. Independently match the leading sound
+within 55 ms to both other channels (absolute normalized correlation ≥0.7).
+Require coherent delays within 0.5 ms through six successive detections,
+30–750 ms apart, with no reuse in another block. In each −1 to +8 ms
+window take the strongest absolute autocorrelation in 1–7 ms, normalized
+by total window energy. Require peaks ≥0.10 and within-triple range ≤0.30 ms.
+Count a buffered disagreement between channels 3 and 4 if one absolute
+median change is ≤0.15 ms and the other ≥0.25 ms. Check the third channel
+separately. Score a time-displaced control, then freeze final details.
