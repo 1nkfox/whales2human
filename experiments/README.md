@@ -2627,3 +2627,31 @@ separate May reader and enumerated training peers and local ratios
 again. It recovered all 77 primary rows and their four errors.
 A numerical search on each linear interval of each guard set checked
 the exact ceilings. All 24 April assignments were recounted.
+
+## T-396 Sustained buzzing
+
+[Plan](buzz-five-plan.md) · [Support check](buzz-five-support.md)
+· [Results](../theories/current/buzz-five.md)
+
+Save the pinned [S299R Supplement_data.csv](../SOURCES.md#s299r-regular-search-trains)
+one directory above the checkout. Standard Python 3.11+ from root,
+no manual decisions. The reader follows #350 and verifies SHA-256.
+
+```sh
+python -I experiments/buzz_five.py ../Supplement_data.csv
+```
+
+Trial lines give day, keys for B, A and preceding A, lag from A to
+B end, A duration and preceding duration (ms), block, B tag, age
+and depth bins. Score lines give matched long and short counts,
+their end counts, weighted percentages and difference in points.
+Expect 2/3 and 32/9 matched with differences 0 and +13.80846.
+Support lines give counts only. Ceiling gives shift in ms, best
+minimum (8), earliest wait (8700 ms) and both dates' arm sizes.
+
+A separate local reconstruction used decimal times, assigned B
+starts to intervals between successive A buzz starts offset by
+five seconds and weighted every cross-arm pair by reciprocal cell
+size. It recovered all 178 at-risk trials and contrasts. Checking
+only changes in buzz status, survival, age bin or coverage
+reproduced all three ceilings on the same encounters.

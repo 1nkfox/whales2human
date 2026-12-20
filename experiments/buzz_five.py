@@ -143,6 +143,32 @@ def score(rows, early=False, split=False, support=False):
     return [*n, *hits, a, b, a-b]
 
 
+def sweep(tags, shift):
+    # At 2 s the follow-up constraint admits every later candidate.
+    # Precompute the wait boundaries so no ending scores enter the scan.
+    pool = []
+    for day, (_, hi) in SPAN.items():
+        for r in sample(tags, day, shift, 2000):
+            last = min(r.lag()-1, hi*1000-r.a.start-10000, 12000)
+            cuts = [r.b.start+x-r.a.start for x in (15000, 30000, 60000, 120000)]
+            pool.append((last, r.a.end-r.a.start, r.b.tag, r.b.depth//200, cuts))
+    best = -1
+    for wait in range(2000, 12001):
+        cells = defaultdict(lambda: [0, 0])
+        for last, width, tag, band, cuts in pool:
+            if wait <= last:
+                cells[tag, band, bisect_right(cuts, wait)][width <= wait] += 1
+        counts = [0]*4
+        for (tag, _, _), (long, short) in cells.items():
+            if long and short:
+                i = 0 if tag[:3] == "182" else 2
+                counts[i] += long
+                counts[i+1] += short
+        if min(counts) > best:
+            best, first, sizes = min(counts), wait, counts
+    print("ceiling", shift, best, first, *sizes)
+
+
 if __name__ == "__main__":
     tags = read(Path(sys.argv[1]))
     for day in SPAN:
@@ -156,3 +182,5 @@ if __name__ == "__main__":
             print("omit", day, block, *score([r for r in rows if r.block != block]))
         for sec in range(2, 13):
             print("support", day, sec, *score(sample(tags, day, wait=sec*1000), support=True))
+    for shift in (0, -2000, 2000):
+        sweep(tags, shift)
