@@ -1,20 +1,30 @@
-# T02 · Which clicks came too late to trigger the other start?
+# T02 · Two tags can rule out late cues but cannot identify the caller
 
 [@khakhulin](https://github.com/khakhulin) with OpenAI Codex · [#383](https://github.com/DenisSergeevitch/whales2human/pull/383) · [Plan](../../experiments/click-order-plan.md) · [Replay](../../experiments/README.md#click-order-on-two-tags)
 
-**Both recorders put the second start before the earlier series' third
-click in 19 of 28 pairs.** Even click two came too late in nine. If
-the marks are corresponding first arrivals, those later clicks cannot
-have triggered the start. After checking competing annotations and
-matching again with the tested position hidden, the counts were 17/25
-and 8/26. All nine early entries relative to click two came from one
-date. None of these counts establishes that two different whales called.
+**Both tags put the second start before the earlier series' third
+click in 19 of 28 pairs. One date dominates.** March 31, 2015 supplied
+26 pairs, 18 of those 19 cases and all nine cases with a start before
+click two. If the marks are corresponding first arrivals, those later
+clicks cannot have triggered the start. Checking competing marks and
+hiding the tested position leaves 17/25 before click three and 8/26
+before click two. The second tag ruled out no additional cues.
 
-The [prediction](https://github.com/khakhulin/whales2human/blob/0089bc0cb4b305713b64c08eba85850afafcf189/experiments/click-order-plan.md)
-that at least one pair would **reverse order** somewhere in its first
-five clicks failed. The closest apparent reversal was just tens of
-microseconds apart, with competing marks on both tags. A second
-recorder added no exclusions at the moment of entry.
+Tag agreement tells us little about the number of callers. The test
+missed every imposed delay of 10 ms or less. The only raw sign change
+looks like a click shared between two annotations. The strongest
+single-source speed check depends on **assumed** timing accuracy.
+Start times account for 4.2 of the 4.4337 ms difference. The bound
+exceeds 15 m/s for errors below 0.8804 ms per mark, but falls to
+6.77 m/s at the planned ±1 ms. Neither accuracy is calibrated here.
+
+The [initial prediction](https://github.com/khakhulin/whales2human/blob/0089bc0cb4b305713b64c08eba85850afafcf189/experiments/click-order-plan.md)
+required one clear reversal among early clicks. The retirement rule
+counted pairs. The independent unit for generalization is a date.
+[62c1807](https://github.com/khakhulin/whales2human/blob/62c1807dd1c305bb33cad07a91746a065549ef66/experiments/click-order-plan.md)
+fixed the omission window, May partner search, cue availability,
+within-series counts and audio threshold **before the first score**.
+We retire this prediction on these tables only.
 
 ## What was available at the start?
 
@@ -81,7 +91,9 @@ agreeing to 1 ms and a unique peak in whole-second clock offsets.
 Require one partner each way in the peak bin. Reproduce the [#202
 links](sensor-shape.md) with full May gap sequences agreeing to 120
 samples and one partner each way, then check offsets against the other
-links in that clip pair. No candidate survived at the accepted clocks
+links in that clip pair. This May check selects against large changes
+in path delay, just where a reversal might become visible. It affects
+one close pair. No candidate survived at the accepted clocks
 when reversing one gap sequence or moving the clock anchor one second
 either way. These controls test accidental matches, not echoes.
 
@@ -107,15 +119,22 @@ pairs. Dropping either other contributing date leaves 27. All give zero.
 Three contributing dates are too few to estimate a population rate
 from these correlated and selected comparisons.
 
-- **Apparent reversal.** S01 CSV lines 2259/2260 and 2547/2548
+- **Likely shared annotation.** S01 CSV lines 2259/2260 and 2547/2548
   (header is line 1). B2 minus A4 was +0.0167 and −0.0102 ms.
-  The local roles were 1/2 on both tags. The two series compete
-  for the very same moments. Among comparisons passing both
-  checks, the smallest absolute interval was 9.814 ms.
+  The local roles were 1/2 on both tags. One pulse could have been
+  counted twice, as A4 and B2, when overlapping trains were split.
+  The marks give no evidence of two separate arrivals at these
+  positions. Without the audio we cannot verify that reading.
+  Both positions fail the competition check.
 - **Same order, different intervals.** On March 31, S01 lines
   2214/2215 and 2502/2503 (roles 1/2 and 2/3), B1 preceded A3 by
-  18.1167 and 22.5504 ms. The 4.4337 ms difference survives
-  cancellation of each tag's arbitrary clock origin. A single source
+  18.1167 and 22.5504 ms. Of the 4.4337 ms difference, 4.2000 ms
+  comes from the two B1 minus A1 intervals (549.4000 and 545.2000 ms).
+  The other 0.2337 ms comes from the A1 to A3 spans (567.5167 and
+  567.7504 ms). Subtract the corresponding spans from the start gaps
+  to check these margins. On this date 570 of 631 source starts
+  (`TsTo`) carry four decimal places in seconds. An arbitrary fixed
+  clock offset cancels, but start-mark error need not. A single source
   would require a speed limit of at least 58.51 m/s if marks were
   accurate to ±0.25 ms, but only 6.77 m/s at ±1 ms. This was the
   largest lower bound in the sample. The break-even mark allowance
@@ -155,6 +174,14 @@ checks. Count only that original pair. Each row starts with 28 pairs.
 | +20 ms | 27 | 1 | 1 | 0 |
 | +50 ms | 27 | 7 | 6 | 1 |
 
+A concrete limit comes from A3 and B3 on S01 lines 2306/2307 and
+2603/2604. Their gaps of +10.3318 and +9.8140 ms include the smallest
+absolute value passing both checks. With tag one fixed, tag two would
+need an advance of **more than 11.814 ms** for B to pass −2 ms.
+At 1,400 m/s that is a change in relative path length of over 16.5 m
+if propagation alone changed. It measures neither whale separation
+nor an actual route. The geometry is unknown.
+
 The May link fails the 15 ms offset check for the two larger shift
 sizes. Even at ±20 ms the test finds **no** reversal at entry. A
 difference in paths often leaves order unchanged. These artificial
@@ -171,6 +198,14 @@ In the [S04 audio](../../SOURCES.md#s04-may-recordings), the planned
 ranged from 899 to 4,208 at marks versus 7.1 to 25.9 later. The fixed
 threshold of eight was a poor discriminator. We did not retune it.
 Local energy does not tell us which pulse took the first path.
+
+[@siriusfreak's independent review](https://github.com/DenisSergeevitch/whales2human/pull/383#pullrequestreview-6432884078)
+reproduced the principal timing and sensitivity results from the
+source tables without using either program. The reviewer flagged
+date concentration, shared annotations, start precision and selection
+on offset. The review did not include the May audio. The two columns
+of the entry table above give the separate counts before and after
+the guards.
 
 A [separate calculation](../../experiments/click_order_audit.py)
 using native source units and matrices of tag offsets recovered all
