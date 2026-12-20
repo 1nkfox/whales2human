@@ -425,26 +425,33 @@ def confirm(dev, validation, dates, direction):
 
 
 def interpretation(verdicts, confirmed):
+    """Every frozen line that applies; the plan sets no precedence when several do."""
     d1, d2 = verdicts
+    lines = []
     if d1 == "candidate" and confirmed[0]:
-        return "Floor holding survives for an identified listener. Open a current theory."
+        lines.append("Floor holding survives for an identified listener. Open a current theory.")
     if d1 == "fail" and (d2 == "candidate" or confirmed[1]):
-        return ("Coverage or masking explains T-255 at least as well. "
-                "Floor holding is not shown for an identified listener.")
+        lines.append("Coverage or masking explains T-255 at least as well. "
+                     "Floor holding is not shown for an identified listener.")
     if d1 == d2 == "fail":
-        return "Retire floor holding on this table."
-    return "Inconclusive: " + "; ".join(
-        f"{direction} development={verdict}, confirmation={'pass' if passed else 'fail'}"
-        for direction, verdict, passed in zip(DIRECTIONS, verdicts, confirmed))
+        lines.append("Retire floor holding on this table.")
+    if not lines:
+        lines.append("Inconclusive.")
+    states = "; ".join(f"{direction} development={verdict}, confirmation={'pass' if passed else 'fail'}"
+                       for direction, verdict, passed in zip(DIRECTIONS, verdicts, confirmed))
+    return " | ".join(lines) + f" [{states}]"
 
 
 def sensitivity(records, tags, direction, label, **options):
     rows = collect(records, tags, direction, **options)
+    present = {row.date for row in rows}
+    missing = sorted(set(tags.values()) - present)
     y = outcomes(rows)
-    study = Lodo(rows, tags.values())
+    study = Lodo(rows, present)
     gains = study.baseline_scores(y) - study.cue_scores(study.cue, y)
+    note = f" (no eligible cues: {', '.join(missing)})" if missing else ""
     print(f"{label} {direction}: equal-date gain={gains.mean():.6f} "
-          f"positive={np.count_nonzero(gains > 0)}/{len(gains)} coefficient={study.coefficient(y):.6f}")
+          f"positive={np.count_nonzero(gains > 0)}/{len(gains)} coefficient={study.coefficient(y):.6f}{note}")
 
 
 def cases(rows):
