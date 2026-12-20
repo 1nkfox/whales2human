@@ -154,6 +154,31 @@ python3 -I experiments/paired_starts.py
 
 The script rotates outcomes cyclically within each recording, preserving their order. Expect **3/4 versus 0/15**, a mean of 0.98 among the four under rotation, and **3/8** at 300 ms. The rotation replay takes the acoustic analysis as input. A new interpretation of the tracks should preserve the original scoring alongside the proposed change.
 
+## Slower restatements
+
+[T02 / #302](../theories/failed/slower-restatement.md) scores completed
+intervening codas. Use the [S01 dialogue CSV](../SOURCES.md#s01-dominica-dialogues)
+from the first example and the [S19A retagging](../SOURCES.md#s19a-retagged-deployment).
+Python 3.11+ standard library only. Keep both inputs outside the checkout.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S01" "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/retag.csv"
+python3 -I experiments/slower_restatement.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retag.csv" --cases --audit
+```
+
+The script verifies both SHA-256 values. Expect 1/29 vs 1/118 in S01,
++1.923 points by date, sign tail 8/16. S19A sw103a gives 0 brief
+and 4 longer cases. Remove both flags for summaries only. `--cases`
+lists CSV lines A, B and C (header = 1), exposure, slow and fast hits,
+prior line P and prior slowing, inclusion in the disjoint and wearer
+checks, and the paired A line. A dash means unavailable. The adjusted
+line sums signed differences. `--audit` separately prints the overlapping
+S19A lines for the two hits and one counterexample including available
+prior codas. Expect eleven unique matches with agreeing focal flags.
+
 ## Fourth click
 
 [W04](../discoveries/fourth-click.md) comes with [counts by source and day](fourth-by-day.csv). Each row records the number of sharp and mild openings, the number in each group reaching seven, the matched subset and its reference. The reference is stored in sixths because a case can have one, two or three comparison calls. Divide the sum of `expected_sixths` by six.

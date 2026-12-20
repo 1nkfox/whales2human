@@ -74,6 +74,30 @@ def hit(t):
     return slower(t.a, t.c)
 
 
+def parse(i, r):
+    gaps = tuple(us(r[f"ICI{k}"]) for k in range(1, int(Decimal(r["nClicks"]))))
+    return Call(i, r["REC"], int(r["Whale"]), us(r["TsTo"]), gaps)
+
+
+def audit(s01, s19a):
+    """Descriptive check only. Both inputs have already passed the hash checks."""
+    lines = {234, 236, 237, 238, 1236, 1237, 1238, 1312, 1314, 1315, 1316}
+    with s01.open(encoding="utf-8-sig", newline="") as stream:
+        calls = [parse(i, r) for i, r in enumerate(csv.DictReader(stream), 2) if i in lines]
+    matches = defaultdict(list)
+    with s19a.open(encoding="utf-8-sig", newline="") as stream:
+        for i, r in enumerate(csv.DictReader(stream), 2):
+            for x in calls:
+                if x.rec[:6] != r["Tag"] or abs(x.start-us(r["TsTo"])) > 2000:
+                    continue
+                y = parse(i, r)
+                if len(x.gaps) == len(y.gaps) and all(abs(g-h) <= 2000 for g, h in zip(x.gaps, y.gaps)):
+                    matches[x.line].append((i, int(Decimal(r["Focal"]))))
+    print("S01 line, milliseconds, role 1, S19A matches (line, focal)")
+    for x in calls:
+        print(x.line, x.duration/1000, int(x.role == 1), matches[x.line])
+
+
 def read(path, tags, digest):
     if sha256(path.read_bytes()).hexdigest() != digest:
         raise ValueError(f"Expected pinned {digest} for {path.name}")
@@ -86,12 +110,11 @@ def read(path, tags, digest):
             if tag[:5] not in dates:
                 continue
             date = dates[tag[:5]]
-            gaps = tuple(us(r[f"ICI{k}"]) for k in range(1, int(Decimal(r["nClicks"]))))
-            x = Call(i, rec, int(r["Whale"]), us(r["TsTo"]), gaps)
+            x = parse(i, r)
             if tag in tags:
                 blocks[date, rec].append(x)
             elif x.role == 1:
-                focal[date, len(gaps)].append(gaps)
+                focal[date, len(x.gaps)].append(x.gaps)
     return blocks, focal
 
 
@@ -230,8 +253,11 @@ if __name__ == "__main__":
     parser.add_argument("s01", type=Path)
     parser.add_argument("s19a", type=Path)
     parser.add_argument("--cases", action="store_true")
+    parser.add_argument("--audit", action="store_true", help="Check focal labels separately after scoring.")
     args = parser.parse_args()
     print("S01 development. Counts are (hits, total) brief then longer. Differences in pp.")
     run(args.s01, DEV, S01, args.cases)
     print("S19A separate date")
     run(args.s19a, EXTRA, S19A, args.cases)
+    if args.audit:
+        audit(args.s01, args.s19a)
