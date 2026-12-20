@@ -70,6 +70,25 @@ def before(r, p, i, fs):
         return abs((p[k]-tail[0])/d), abs(r.recent/r.last)
 
 
+def phases(marks, p, fs, low, high):
+    # Enumerate the entire allowable lag, keeping starts together.
+    for shift in (0, -20, 20):
+        for n, x in enumerate(marks+shift, 1):
+            counts = Counter()
+            for t in range(int(x)+121, int(x)+181):
+                if t-240 < low or t+60 > high:
+                    continue
+                i = int(t*fs)
+                r = turn.travel('April', t/60, p, i, fs, counts)
+                if r:
+                    counts['travel ok'] += 1
+                    if before(r, p, i, fs):
+                        counts['pre ok'] += 1
+                        counts['turn'] += r.turn()
+            print('April shift, event, travel, pre, turn', shift, n,
+                  counts['travel ok'], counts['pre ok'], counts['turn'])
+
+
 def calves(folder):
     for name, digest in arrival.SHA.items():
         check(folder/name, digest)
@@ -83,6 +102,7 @@ def calves(folder):
         if month == 'April':
             rate, other = data('115bprh10')
             marks = arrival.april(fig, zoom, low, len(other)/rate)
+            phases(marks, p, fs, low, high)
         else:
             _, (marks, _) = arrival.may(fig, data('133aprh10'), 1, (low, high))
         rows, flags, excluded = [], [], Counter()
@@ -137,6 +157,17 @@ def compare(rows, flags, detail=True):
             p = np.array([.5+.1*rank, 1/(1+1.5**(-1-rank))])
             err.append((p-a.turn())**2)
     # Optimistic ceiling, never a prediction. Only now filter edges by outcome.
+    if detail:
+        outcomes = Counter()
+        for _, _, _, i, j, close, apart in edges:
+            a, _, x = rows[i]
+            b, _, y = rows[j]
+            if close and apart and a.turn() != b.turn():
+                winner = 'mark' if a.turn() else 'control'
+                slower = 'tie' if x == y else 'mark' if x < y else 'control'
+                outcomes[winner, slower] += 1
+                print('edge', a.who, a.t, b.t, winner, slower)
+        print('all discordant edges by turn, slower', outcomes)
     bounds = []
     for need_close, need_apart in [(1, 1), (0, 1), (1, 0), (0, 0)][:4 if detail else 1]:
         graph = np.zeros((len(rows), len(rows)), bool)

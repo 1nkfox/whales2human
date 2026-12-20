@@ -104,3 +104,13 @@ second consistent with each event, and separately shift all six
 by 20 s each way for the plot uncertainty. Count starts that
 qualify at least once and turns, keeping repeated views together.
 Use the same limits and no new forecast or claim of replication.
+
+### Precision check after enumerating alternatives
+
+All six nominal Gulf comparisons in which only one minute turned
+favor the unmarked side, but five share control 810. At 766 vs 810
+the final fractions were only .1824 vs .1796. As a diagnostic perturb
+only the bottom whale's depth 15 s before minute 766 by +0.10 m
+and −0.10 m. Recompute eligibility, matching and both scores. Report
+the perturbation needed for a tie. This post hoc example tests
+sensitivity to precision. It does not estimate instrument error.
