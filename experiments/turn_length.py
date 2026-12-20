@@ -320,8 +320,37 @@ def main():
         except SystemExit:
             continue
     co.sort()
-    print(f"segment bootstrap ({len(segs)} segments, {len(co)} fits): log L_A coefficient 95% "
-          f"interval {co[int(0.025 * len(co))]:+.4f} to {co[int(0.975 * len(co)) - 1]:+.4f}")
+    print(f"earlier version, segment bootstrap ({len(segs)} segments, {len(co)} fits; ignores date "
+          f"clustering): log L_A coefficient 95% interval "
+          f"{co[int(0.025 * len(co))]:+.4f} to {co[int(0.975 * len(co)) - 1]:+.4f}")
+    # Post hoc after review of PR #161: segments are nested in 7 dates, so resample dates.
+    # (a) date-cluster bootstrap: resample the 7 dates with replacement.
+    # (b) date-first hierarchical: resample dates, then segments within each drawn date.
+    dates = sorted(bydate)
+    segs_by_date = {d: sorted({r["seg"] for r in bydate[d]}) for d in dates}
+
+    def coef(rows):
+        return ols([feats(r, True) for r in rows], [math.log(r["nB"]) for r in rows])[4]
+
+    for label, hier, seed in (("date-cluster", False, SEED + 2), ("date-then-segment", True, SEED + 3)):
+        rg = random.Random(seed)
+        co, bad = [], 0
+        for _ in range(2000):
+            rows = []
+            for d in (rg.choice(dates) for _ in dates):
+                ss = [rg.choice(segs_by_date[d]) for _ in segs_by_date[d]] if hier else segs_by_date[d]
+                for sg in ss:
+                    rows.extend(byseg[sg])
+            try:
+                co.append(coef(rows))
+            except SystemExit:
+                bad += 1
+        co.sort()
+        print(f"{label} bootstrap (7 dates, 2000 resamples, {bad} singular skipped): log L_A "
+              f"coefficient 95% interval {co[int(0.025 * len(co))]:+.4f} to "
+              f"{co[int(0.975 * len(co)) - 1]:+.4f}")
+    jk = {d: coef([r for r in dev if r["date"] != d]) for d in dates}
+    print("leave-one-date-out coefficient: " + " ".join(f"{d}:{v:+.4f}" for d, v in jk.items()))
 
     # Control 1: within-segment shuffle of log L_A.
     rng = random.Random(SEED)

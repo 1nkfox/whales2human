@@ -474,7 +474,7 @@ and maximum between-series correlations. Remote sheets have no header.
 [Plan](turn-length-plan.md) · [analysis](turn_length.py) · [independent recount](turn_length_check.py) · [result](../theories/failed/turn-length.md).
 Use the [S01 dialogues](#start-with-one-file) and the [S05](#other-recordings)
 Haifa CSV under the same external `D`. Both are SHA-256 checked. Standard
-library only. Tested with Python 3.12.3. The shuffle control takes about 15 s.
+library only. Tested with Python 3.12.3. The shuffle control and bootstraps take about 20 s.
 
 ```sh
 python3 -I experiments/turn_length.py "$D" --sensitivity
@@ -486,7 +486,9 @@ Expect 1,641 development candidates = 686 retained + 955 excluded
 (audit: 0 earlier closed B runs skipped for still calling at `t0`; the same on S05),
 date-mean saving −0.00077 (2/7 positive), shuffle p 0.9151, dominant
 date dropped −0.00327, future placebo +0.00038 against cue −0.00082 on 641,
-segment bootstrap interval −0.0618 to +0.1572. S05 gives 3,022 = 909 + 2,113,
+date-cluster bootstrap interval −0.0707 to +0.3211 and date-then-segment
+−0.1031 to +0.3467 (post hoc; the earlier version's segment bootstrap,
+−0.0618 to +0.1572, is still printed and labelled as the earlier version). S05 gives 3,022 = 909 + 2,113,
 segment-mean −0.00246 (0/17), with 906 of 909 A runs a single coda.
 The recount prints the same counts and savings. Each `trial` line gives
 date, segment, B's first S01 row (one-based with header), A and B roles,
