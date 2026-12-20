@@ -1,0 +1,57 @@
+# Does B end a search train sooner after A starts buzzing?
+
+@TeaOwl with Codex. Exploratory follow-up to #246, #292, #299,
+#312 and #330. I have seen those results and the two 2017 pairs,
+including empty and duplicate records. I have not calculated this
+transition comparison. #339 studies buzz occurrence at minute scale.
+Here B is already in a regular click train. A shift to rapid feeding
+clicks might prompt a break or a change to pursuit on B. Shared prey,
+dive stage, detector artifacts and aligned train boundaries can create
+the same pattern.
+
+Use S299R Supplement_data.csv at e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a.
+Use #299 elapsed origins from S101C and bounds from S101T. Pair
+sw17_182a/b and sw17_186a/b separately across midnight. No fitting.
+Round start and duration separately to milliseconds. Collapse identical
+tag, start, duration and label, retaining the first file row. Ignore
+zero-duration marks. Check positive intervals for overlap within tag.
+Abstain on ambiguous overlapping positive marks. Use all phases.
+
+## A prediction and a comparison before the cue
+
+For each regular train on B starting within coverage, use only the
+first positive mark on A starting at least five seconds after B
+onset. Call its start s. Never replace this candidate. Require B
+still in that same train at s−5, both records with finite initial
+depth, A still in the mark at s+2 and joint coverage through s+7.
+Test BUZZ against regular RC. Predict at s+2 for B trains still
+active then. Outcome is B's audited end in (s+2,s+7]. No inference
+of actual silence. Do not use detector totals or final movement to
+select primary cases. Assume the label available after two seconds.
+
+On that original at-risk cohort also count endings in (s−5,s]
+before the putative cue and in (s,s+2] during the guard. This uses
+future labels as a diagnostic only. Compare within B tag, age of B
+at s+2 in [7,15), [15,30), [30,60), [60,120), [120,infinity) seconds,
+and B initial depth in 200 m bands. Within each mixed cell compare
+every buzz against every regular cue with weight 1/cell size. Report
+the weighted end proportions, difference and matched denominators
+for each date. A mixed cell has both labels.
+
+Require ten matched trials of each kind and at least three different
+B endings after each cue type on each date. A nonpositive difference
+on any adequate date retires the rule. A lead needs positive contrasts
+on both adequate dates exceeding the corresponding pre-cue contrasts,
+retained after the checks below. Otherwise inconclusive.
+
+Repeat using closer depth (initial A and B depths within 100 m),
+then restricting regular records on either tag to at least five
+detections and no more than 5 Hz as in S299R. The latter diagnostic
+uses future information. Check if B's end coincides with a positive
+BUZZ start on B within [0,1] seconds and separate these cuts from
+other endings. Do not equate proximity with confirmed succession.
+
+Move tag a in both roles by ±1 and ±2 seconds and rebuild. Delete
+each occupied ten-minute block of decision times in turn, anchored
+to joint start. Report exclusions, examples, directions and sensitivity
+to individual dates. Verify independently from the source CSV.
