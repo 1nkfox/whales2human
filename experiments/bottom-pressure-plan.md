@@ -187,3 +187,33 @@ from 17:20:53 to 17:22:53, with no paired case here.
    the detector. This tests recurrence on the same date only. Keep
    these analyses separate, with the original support criteria for
    the four additional days. No additional tuning.
+
+## Timing ambiguity before waveform checks
+
+483d4fd. The relaxed search found at least one triple inside all
+seven long returns on December 19. Shifted controls also produced
+many triples. Omitting all seven changes the gain to −.006. Among
+the candidates for the only helpful rise, one at reference tick
+28,824,981 has offsets just 6 ticks (120 microseconds) from each
+of B's last two sensor offsets. Its interval from B would be
+734.10 ms vs a 673.90 ms median (8.93% late). That would remove
+the apparent break. The 22:10 follow-up gave 20 verified cases
+from 26 forecasts and only one rise. It helped but the earlier cue
+adjustment tied. No waveform scores yet.
+
+- Compare each candidate to the B anchor on the **same sensor**
+  using 1.2 ms windows of the causal 4–20 kHz signal at full rate,
+  searching ±0.4 ms for alignment, absolute normalized correlation.
+  For each long gap and shifted search report the closest triple
+  by maximum discrepancy of the two offsets, breaking ties by time,
+  plus the strongest median waveform match among all triples.
+  Shift only the expected second sensor by the same ±20 and ±40 ms.
+  Look for small delay errors (≤0.3 ms) and correlation ≥.7 on
+  at least two channels. These cutoffs follow the observed timing
+  and are diagnostic only. Report which check originally hid any
+  such peak. Do not equate competing matches with certain omissions.
+- Separately show the Brier result if the earliest tight and
+  waveform-supported intermediate within each long gap is used
+  instead. Keep every original and alternative decision. Freeze
+  this challenge for the four additional dates before inspecting
+  them. Paths and carrier species remain uncertain.
