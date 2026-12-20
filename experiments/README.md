@@ -1832,3 +1832,30 @@ in each and their difference. Expect 7/14, 1/3 and 4/13 with
 differences .17435897, 0 and .04210526. Drop lines count estimable
 and total deletions then give extrema. Clock lines show tag, number
 of estimable shifts, extrema and nearest negative settings in ms.
+
+## T-340 Azores controls
+
+[Plan](azores-decoys-plan.md) · [Results](../theories/current/azores-decoys.md)
+
+Save [S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+Supplementary_data.Rdata outside the checkout. Use a virtual environment
+(tested with Python 3.14.7). For [S340A](../SOURCES.md#s340a-azores-dive-segments)
+retain the original tab file including the metadata header.
+
+```sh
+python -m pip install rdata==1.0.0 numpy==2.5.5
+curl -fsSL 'https://doi.pangaea.de/10.1594/PANGAEA.964726?format=textfile' -o ../azores.tab
+python -I experiments/azores_decoys.py ../Supplementary_data.Rdata ../azores.tab --rows
+```
+
+Both hashes are checked. POSIXct and POSIXt warnings are expected.
+Use the underlying numeric timestamps. No manual matching. Expect
+4,693 external pairs and 2,161 forecasts. Equal-experiment losses
+start .17345440, .17310377, .17384222. Pair lines give trials, B
+positives, actual and expected substitute alerts, six losses in
+report order and substitute minus actual. Trial lines give experiment,
+B tag, B and A rows, lead, movement over 30 m, target, baseline,
+actual alert and Azores ID/row/flag triples. Rows count data records
+from one before filtering. A separate local calculation read both
+archives, matched each animal with scalar distances and reproduced
+every primary trial, external row and the first three losses.

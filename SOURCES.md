@@ -78,6 +78,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @TeaOwl [#236](https://github.com/DenisSergeevitch/whales2human/pull/236) | [T-236 Mid-buzz travel](theories/failed/mid-buzz.md) | Reuse [S101B](#s101b-buzz-tables) buzzes and half-second rates and depths on seven tags with [S101T](#s101t-paired-tag-times), [S95T](#s95t-norway-deployment-clocks) and [S148M](#s148m-norwegian-minute-records) offsets via [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). Match earlier rates to later vertical movement. |
 | 2026-12-20 | @weals-theater · [#242](https://github.com/DenisSergeevitch/whales2human/pull/242) | [One more mark](theories/failed/next-click-mark.md) | Reuse of [S01](#s01-dominica-dialogues) Sharma et al., DSWP and CETI, [S19A](#s19a-retagged-deployment) Assayag et al. (sw103a) and [S04](#s04-may-recordings) Gubnitsky et al. for local roles, click times and row boundaries. [#217](https://github.com/DenisSergeevitch/whales2human/pull/217) offsets for a retrospective check. No new encounters. |
 | 2026-12-20 | @TeaOwl [#246](https://github.com/DenisSergeevitch/whales2human/pull/246) | [T-246 Buzz endings](theories/current/buzz-ends.md) | Reuse [S101B](#s101b-buzz-tables), [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times), [S148M](#s148m-norwegian-minute-records) via [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). On the same seven tags use Isojunno and Miller btab start and duration for paired endings and IsojunnoMiller_2018_ltab.csv half-second rates and depths for prior-state checks (Table 2). Reuse published clock offsets only, without decoding S148M. |
+| 2026-12-20 | @TeaOwl [#340](https://github.com/DenisSergeevitch/whales2human/pull/340) | [T-340 Azores controls](theories/current/azores-decoys.md) | [S340A](#s340a-azores-dive-segments), [S160W](#s160w-norway-2019-paired-tags), [S164F](#s164f-double-deployments). Match nonconcurrent Azores minutes to Norway baseline histories. Reuse [#164](https://github.com/DenisSergeevitch/whales2human/pull/164) timing and wearer assignments, mtab ind, datetime, BUZZ_pres, depth_first and fitBool_baseline on 241a/b, 244a, 245a, 255b/c and 259a/b. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -634,6 +635,25 @@ One 40 m recorder, 256 kHz, 9 March 2025 UTC. Use every tenth WAV from
 [T02](theories/current/guadeloupe.md) filters the sound, tests delayed
 copies and adds known synthetic pulses in memory for a separate control.
 No acoustic labels assumed. Publish only methods and measurements.
+
+## S340A Azores dive segments
+
+Sergi Pérez-Jorge, Cláudia Oliveira, Rui Prieto, Irma Cascão,
+Patrick J. O. Miller and Mónica A. Silva (2024),
+[Dive metrics of sperm whales collected between 2017 and 2019 off the Azores, Portugal](https://doi.org/10.1594/PANGAEA.964726),
+PANGAEA, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Credit the field teams for the DTAG deployments and Pérez-Jorge,
+Oliveira, Esteban Iglesias Rivas, Prieto, Cascão, Paul J. Wensveen,
+Miller and Silva for the study, acoustic identification and time-depth
+processing in [Predictive model of sperm whale prey capture attempts from time-depth data](https://doi.org/10.1186/s40462-023-00393-2),
+Movement Ecology 11, 33 (2023), CC BY 4.0.
+
+[Tab-delimited release](https://doi.pangaea.de/10.1594/PANGAEA.964726?format=textfile),
+SHA-256 `48c17b4e8dc413f1158f98934f13f17986e67b4586e1002bf1a426cf0bfbbd54`.
+[T-340](theories/current/azores-decoys.md) selects 60 s rows for
+IDs 1–12. Use dive ID and time for adjacency, mean depth and
+its change for matching and positive buzz count for presence.
+No source records or locations redistributed.
 
 ## Adding credit
 

@@ -84,6 +84,9 @@ class Trial(NamedTuple):
     p: float
     flag: int
     matches: dict
+    context: tuple
+    history: tuple
+    block: int
 
 
 def select(tag, b, a, external):
@@ -111,8 +114,9 @@ def select(tag, b, a, external):
                 and p.flag in (0, 1) and q.flag in (0, 1)):
             counts["invalid A"] += 1
             continue
-        dz = abs(z-(q.z+r.z)/2)/100
-        dv = abs(move-(r.z-p.z)/2)/30
+        context = ((q.z+r.z)/2, (r.z-p.z)/2, p.flag)
+        dz = abs(z-context[0])/100
+        dv = abs(move-context[1])/30
         radius = np.maximum(dz, dv)
         idx = np.flatnonzero((old == p.flag) & (radius <= 1))
         cost = dz[idx]**2 + dv[idx]**2
@@ -123,8 +127,11 @@ def select(tag, b, a, external):
                 if radius[i] <= limit:
                     group.setdefault(int(who[i]), (int(row[i]), int(flag[i])))
         counts["available"] += 1
+        history = (now.z/200, (now.z-past[0].z)/50, (past[0].z-past[1].z)/50,
+                   *(m.flag for m in past))
         yield Trial(tag, now.row, q.row, (t-s-600)/10, abs(now.z-past[0].z) > 30,
-                    int(now.flag), (1+sum(m.flag for m in past))/7, int(q.flag), matches)
+                    int(now.flag), (1+sum(m.flag for m in past))/7, int(q.flag), matches,
+                    context, history, t//6000)
     print("selection", tag, len(b), dict(counts))
 
 
@@ -144,25 +151,74 @@ def score(label, cases):
     for r, q in cases:
         by[r.tag].append(q)
     totals = Counter(r.tag for r, q in cases if r.flag)
+    rates = {k: mean(v) for k, v in by.items()}
     losses = []
     for r, q in cases:
         size = len(by[r.tag])
         rotated = (totals[r.tag]-r.flag)/(size-1) if size > 1 else r.flag
         base = (r.p-r.y)**2
         delta = (r.p+.05-r.y)**2-base
-        losses.append([base+u*delta for u in (0, r.flag, q, 1, rotated, mean(by[r.tag]))])
+        losses.append([base+u*delta for u in (0, r.flag, q, 1, rotated, rates[r.tag])])
     result = np.mean(losses, axis=0)
     print(label, n, sum(r.y for r, _ in cases), sum(r.flag for r, _ in cases),
           round(sum(q for _, q in cases), 4), *result.round(8), round(result[2]-result[1], 8))
     return result
 
 
+def local_pool(tags, exclude):
+    rows = []
+    for k, seq in tags.items():
+        if k in exclude:
+            continue
+        for s, q in seq.items():
+            p, r = seq.get(s-600), seq.get(s+600)
+            if (p and r and p.valid() and q.valid() and r.valid()
+                    and p.flag in (0, 1) and q.flag in (0, 1)):
+                rows.append((k, q.row, (q.z+r.z)/2, (r.z-p.z)/2, p.flag, q.flag))
+    return list(zip(*sorted(rows)))
+
+
+def challenge(tags, primary):
+    for e, cases in primary.items():
+        names, ids, depth, move, prior, flags = local_pool(tags, PAIRS[e])
+        z, v, old = map(np.array, (depth, move, prior))
+        train = [r for j, seq in primary.items() if j != e for r, _ in seq]
+        x = np.array([r.history for r in train])
+        loc = np.array([r.b for r in train])
+        groups = defaultdict(list)
+        for r, _ in cases:
+            groups[r.tag, r.block].append(r.flag)
+        timing, stronger, common = [], [], []
+        for r, q in cases:
+            def losses(p, controls):
+                base = (p-r.y)**2
+                delta = (min(1, p+.05)-r.y)**2-base
+                return [base, base+r.flag*delta, base+q*delta, base+controls*delta]
+
+            rate = mean(groups[r.tag, r.block])
+            timing.append(losses(r.p, rate))
+            distance = ((x-r.history)**2).sum(axis=1)
+            peers = np.lexsort((loc, distance))[:50]
+            stronger.append(losses(mean(train[i].y for i in peers), rate))
+            dz, dv = abs(z-r.context[0])/100, abs(v-r.context[1])/30
+            valid = np.flatnonzero((old == r.context[2]) & (dz <= 1) & (dv <= 1))
+            nearest = {}
+            for i in valid[np.argsort(dz[valid]**2+dv[valid]**2, kind="stable")]:
+                nearest.setdefault(names[i], flags[i])
+            if len(nearest) >= 3:
+                common.append(losses(r.p, mean(nearest.values())))
+        for name, scores in (("Norway", common), ("blocks", timing), ("neighbors", stronger)):
+            print(name, e, len(scores), *np.mean(scores, axis=0).round(8))
+
+
 def main(archive, tab, details):
     external, tags = azores(tab), norway(archive)
     results = []
+    primary = {}
     for e, pair in PAIRS.items():
         rows = [r for k in (0, 1) for r in select(pair[k], tags[pair[k]], tags[pair[1-k]], external)]
         cases = list(sample(rows))
+        primary[e] = cases
         result = score(f"pair{e}", cases)
         results.append(result)
         used = Counter(i for r, _ in cases for i, f in r.matches[1].values())
@@ -181,6 +237,7 @@ def main(archive, tab, details):
     print("equal", *np.mean(results, axis=0).round(8))
     print("drop", *(round(mean(r[2]-r[1] for j, r in enumerate(results) if i != j), 8)
                     for i in range(len(results))))
+    challenge(tags, primary)
 
 
 if __name__ == "__main__":
