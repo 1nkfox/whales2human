@@ -96,3 +96,23 @@ The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 1
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
+
+## Buzz and depth
+
+[Plan](buzz-depth-plan.md) · [Report](../theories/failed/buzz-depth.md) ·
+[S23](../SOURCES.md#s23-norway-sonar-states) · [S95T](../SOURCES.md#s95t-norway-deployment-clocks).
+Python standard library only. No manual assignments.
+
+```sh
+D="$HOME/whales2human-inputs/S23"
+mkdir -p "$D"
+curl -fLsS https://zenodo.org/records/5014421/files/spermwhale_sonar_state_series.csv -o "$D/spermwhale_sonar_state_series.csv"
+python3 -I experiments/buzz_depth.py "$D/spermwhale_sonar_state_series.csv"
+```
+
+Expect 211 informative minutes with mean absolute errors of 40.5349 m
+(shared) and 43.3892 m (cue). Cases print all single positives, including
+low contrast. CSV row numbers count the header. Positive index 0 or 1
+selects the other tags in alphabetical order. Hour 24 is midnight UTC.
+Shifts are seconds added to the other clocks. Contrast and errors are in
+metres. Positive gain favors the buzz adjustment.
