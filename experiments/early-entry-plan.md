@@ -75,3 +75,19 @@ Verify with independent arithmetic. From the repo root, D outside git.
 ```sh
 python3 -I experiments/early_entry.py "$D" --details
 ```
+
+## T-108 · After the primary run at 9fb47d2
+
+[PR #108](https://github.com/DenisSergeevitch/whales2human/pull/108).
+Development lost .0009315 on 433 cases and only two of 108 transfer
+windows were flagged. Both improved, but neither met the audio check.
+Synthetic assignment agreed on 5,551 of 5,731 S05 binary roles. Keep
+the prediction fixed. Is high agreement specific to S05? Apply the same
+synthetic first-free rule independently to each recording across the
+other days. Report agreement, both kinds of errors and actual A
+starts inside a preceding role-1 series. For S05 also count B starts
+inside an earlier B. Check whether the three internal zero-gap rows
+flagged in [#11](https://github.com/DenisSergeevitch/whales2human/pull/11)
+change the assignment comparison if excluded. No inference about
+the annotators' procedure. This is a label diagnostic, separate from
+the question of how to calibrate a rotation test for simultaneous starts.
