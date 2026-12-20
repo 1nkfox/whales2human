@@ -73,3 +73,18 @@ Check whether the nominal association holds when B's search age
 is matched within five-second bands rather than the broader bands.
 Report which matched endings enter or leave on July 5 at +2 s.
 These diagnostics use the same dates and cannot promote a discovery.
+
+## Is A's preceding activity enough to distinguish the cues?
+
+The joint mean was reached in 1,604/49,284 nearby shifts. The
+separate label references were much less unusual. Buzz starts
+might stand out because they replace a regular train while regular
+starts may follow a break. Before checking this, add a stratification
+by A's last positive mark. Require that its start falls inside the
+joint window. Group by its label and whether it ended within one
+second of s. Report cue counts in each category and the primary
+comparison after adding both fields to the original cells. Unknown
+history is excluded. Also ask whether matching only on this recent
+regular predecessor (yes/no) retains both signs. Treat absent marks
+as unknown, not silence. Report losses of support. No change to the
+clock verdict.
