@@ -1,6 +1,10 @@
 # T01 | One long descent dominates the apparent advantage for 199c
 
-**Inconclusive.** On one Norwegian deployment day, following the depth
+The [overall test](../failed/buzz-depth.md) in [#100](https://github.com/DenisSergeevitch/whales2human/pull/100)
+failed across 211 forecasts. The buzz adjustment raised mean absolute error
+from 40.53 to 43.39 m. This follow-up reuses the same day.
+
+**199c subgroup inconclusive.** On one Norwegian deployment day, following the depth
 of the whale with a marked feeding buzz helped predict 199c's depth.
 Sixteen of its 20 forecasts came from a single stretch at least 50 m
 deep. Giving the five contributing stretches equal weight changes a
