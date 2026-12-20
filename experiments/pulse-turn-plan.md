@@ -143,3 +143,18 @@ Also verify the alignment against [F02](../theories/failed/descent-command.md),
 and reconstruct eligibility and the fitted forecasts independently. Score
 sw103a only after these checks. If an implementation error appears, log the
 correction and both results.
+
+## Transfer lock
+
+At `805a039` the isolated and separated slices each lost. Their 69-case
+intersection saved 0.002697°. Large changes preceded the larger turn in
+23/39 pairs, 4/11 without 2 March. The alignment check reproduced both
+starting depths and pitches. On S01 row 1784 the reported +4.90 m matches
+30 seconds. At 20 seconds the change is +3.09 m. No effect on the already
+downward posture or this test's clock.
+
+A separate calculation using decimal times, direct scans, chord distances
+and an augmented least-squares fit recovered all 528 row pairs, both predictions
+and both errors within 10⁻⁸° of the printed values, and all 39 matched pairs.
+Lock `805a039` unchanged for the one 12 April 2016 check. No movement or cue
+scores from this tag have been used here. The earlier failure stands.
