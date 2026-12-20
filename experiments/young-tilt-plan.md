@@ -116,3 +116,12 @@ then separately clip H before blending or use B's latest pitch as
 the anchor. Check the two calf stretches separately, check pulse
 spacing agreement, and replace future samples to test leakage.
 The young comparison remains under the planned support floor.
+
+## Same adult, different recipient
+
+Fork is the only adult linked as caller to both a young and an adult
+recipient in these pairs. As a post hoc check before splitting scores
+by caller, report the unchanged 078a → 078c and 090b → 090a forecasts,
+span ranges and wins side by side. Hold caller identity constant while
+showing the remaining date and activity differences. No new prediction
+or change in the verdict.
