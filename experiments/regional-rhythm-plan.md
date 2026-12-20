@@ -120,3 +120,20 @@ same loss. Neither error produced a completed forecast score.
    both. Compare both other possible pairings. Use only for a
    retrospective audit, never as a predictor. Timing and propagation
    could affect both sets of labels.
+
+## After transfer · retrospective challenge only
+
+At [f6ba837](https://github.com/Waland2/whales2human/commit/f6ba837)
+transfer reversed the loss, .232644 → .229692 on 32 cases, 12/12
+matches but only one switch toward a flagged A. Remove that single
+case (sw143a_Coda_4 rows 3, 5, 4) without refitting. Also enumerate
+the exact rotation tail across the few mixed recordings.
+
+Before checking the sound, apply the existing [T-108](../theories/failed/early-entry.md)
+two-click waveform screen to all scored May triples. Require ≥.65
+within each series and <.55 across A and each B, then check if the
+two B series also resemble each other (maximum ≥.65). Report failures
+and the values for that one switch. The T-108 example in the same file
+involves later rows. The worksheet IPI values and row ordering have
+been seen. The waveform check is new for this contrast. Keep it out
+of the predictions. It cannot establish direct paths or identities.
