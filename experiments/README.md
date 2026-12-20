@@ -93,6 +93,34 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Recipient pitch
+
+[T01 result and exclusions](../theories/failed/recipient-pitch.md) ·
+[frozen plan](recipient-pitch-plan.md) · [follow-up checks](recipient-pitch-checks.md).
+Use the [S01 CSV](#start-with-one-file) and all 12 S06 files from
+[dive forecasts](#dive-forecasts) outside the checkout, preserving original
+bytes. Download them manually from the linked archive. The script verifies
+the launch checksums. Tested with Python 3.12.16, NumPy 2.3.5 and SciPy 1.17.0.
+
+```sh
+D="$HOME/whales2human-inputs"
+python3 -m venv "$D/pitch-env"
+"$D/pitch-env/bin/python" -m pip install numpy==2.3.5 scipy==1.17.0
+mkdir -p "$D/Assayag"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/Assayag/roles.csv"
+"$D/pitch-env/bin/python" -I experiments/recipient_pitch.py "$D" --roles "$D/Assayag/roles.csv" --details
+```
+
+Omit the curl command and `--roles` argument to skip only the
+[S-Assayag label audit](../SOURCES.md#s-assayag-role-check). Omit `--details`
+for just the counts and scores. Expect 42 primary events on four dates,
+9/13 vs 16/29 lower endpoints, mean absolute errors 5.810903° (no change),
+6.385559° (history) and 6.146825° (add tempo), 1,788/3,600 shifts at
+least as favorable and 42 unique non-focal matches with the optional input.
+Each detail block gives the S01 line including header, flags, true rotation,
+both forecasts, absolute errors, whether tempo worsened error, and endpoint
+pitches in degrees. The same events can appear in multiple diagnostics.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
