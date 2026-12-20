@@ -68,4 +68,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #188](https://github.com/DenisSergeevitch/whales2human/pull/188). No discovery changed. All 27 [recent pairs](theories/current/guadeloupe.md) off Guadeloupe reused an arrival.
 
+*Reviewed 2026-12-20 in [PR #195](https://github.com/DenisSergeevitch/whales2human/pull/195). No discovery changed. [Following the partner’s recorded level](theories/failed/sparring-level.md) increased error on both primary plots.
+
 *Reviewed 2026-12-20 in [#181](https://github.com/DenisSergeevitch/whales2human/pull/181). No discovery changed. [Renewed fast clicks](theories/current/buzz-bin.md#why-can-start-records-disagree) accompanied both disputed starts in the 2005 trio. Scoring starts gave two disagreements and scoring any overlap gave 43. The cause remains uncertain.*
