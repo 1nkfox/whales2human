@@ -26,7 +26,6 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [#43](https://github.com/DenisSergeevitch/whales2human/pull/43) | [W03](theories/failed/vertical-order.md) | Use [S06](#s06-depth-and-posture) v2 deployment 1 WAVs for a separate April 2018 timing check. Compute cross-channel delays, physical bounds and train assignments. |
 | 2026-12-20 | @vezmenov · [#55](https://github.com/DenisSergeevitch/whales2human/pull/55) | [T02](theories/current/pacific-arrival.md) | Reuse [S08](#s08-hawaiian-array) from F01 on nine other dates. Match the survey workbook to 29 one-minute files, assign paths by delay and forecast acoustic arrivals. |
 | 2026-12-20 | @weals-theater · [#49](https://github.com/DenisSergeevitch/whales2human/pull/49) | [T-49](theories/current/convergence.md) | Reuse [S01](#s01-dominica-dialogues) and [S06](#s06-depth-and-posture) from [W02](discoveries/dive.md) for cross-tag openings, annotated activity, pressure, pitch and vertical separation. Reuse [S19A](#s19a-retagged-deployment) from [#37](https://github.com/DenisSergeevitch/whales2human/pull/37) on sw119a, sw119b, sw078a, sw078c, sw090a and sw090b. Check both focal flags by tag, onset and four gaps at S01 precision. Of 254 views, 250 agree and four have no match. The primary comparison is undirected. |
-| 2026-12-20 | @weals-theater with OpenAI Codex · [#227](https://github.com/DenisSergeevitch/whales2human/pull/227) | [T-227](theories/failed/vertical-pace.md) | Reuse [S01](#s01-dominica-dialogues) onsets, intervals and local roles, [S06](#s06-depth-and-posture) pressure and pitch, and [S19A](#s19a-retagged-deployment) focal flags on [T-49](theories/current/convergence.md) pairs. Forecast B’s depth from recent motion and A’s earlier pace. Same recordings. Check contested credits from [#71](https://github.com/DenisSergeevitch/whales2human/pull/71) separately. |
 | 2026-12-20 | @weals-theater with OpenAI Codex · [#114](https://github.com/DenisSergeevitch/whales2human/pull/114) | [T-114](theories/failed/masked.md) | Reuse [S01](#s01-dominica-dialogues), [S04](#s04-may-recordings) and [S05](#s05-birth-encounter) from [T-11](theories/failed/overlap.md) for onsets, local roles and click intervals around masked codas. [S19A](#s19a-retagged-deployment) from [#37](https://github.com/DenisSergeevitch/whales2human/pull/37) supplies sw103a on 12 April 2016 and now also checks S01 roles on the seven development dates using tag, onset and the first two intervals. No precomputed histories. Use the assignment checks in [#92](https://github.com/DenisSergeevitch/whales2human/pull/92), including disputed May sheets from [#48](https://github.com/DenisSergeevitch/whales2human/pull/48) and disputed S01 labels from [#71](https://github.com/DenisSergeevitch/whales2human/pull/71). |
 | 2026-12-20 | @ildarshidullin-png · [#152](https://github.com/DenisSergeevitch/whales2human/pull/152) | [T-152](theories/failed/dialogue-history.md) | Reuse [paired opening inputs](theories/current/paired-opening.md) from [#62](https://github.com/DenisSergeevitch/whales2human/pull/62). Use [S01](#s01-dominica-dialogues) development roles with simultaneous tags for credit checks, [S19A](#s19a-retagged-deployment) sw103a focal and Whale labels, [S04](#s04-may-recordings) May sheets and [S05](#s05-birth-encounter) birth segment roles. Rebuild starts and four cumulative click counts to forecast the next opening from three earlier ones. No audio or source rows distributed. |
 | 2026-12-20 | @vezmenov · [#58](https://github.com/DenisSergeevitch/whales2human/pull/58) | [T-58](theories/current/spectral-entry.md) | Reuse [S06](#s06-depth-and-posture) from W02 and [S19A](#s19a-retagged-deployment) from [#19](https://github.com/DenisSergeevitch/whales2human/pull/19). Match [S58B](#s58b-spectral-labels) labels and timing types to pressure, pitch and starts on eight dates. |
@@ -66,6 +65,9 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @TeaOwl [#156](https://github.com/DenisSergeevitch/whales2human/pull/156) | [T-156](theories/failed/timing-risk.md) | Reused [S01](#s01-dominica-dialogues) as in [#88](https://github.com/DenisSergeevitch/whales2human/pull/88). Same seven development tags and triples. Converted gap errors to large misses and rotated risk flags within recording and role pair. No new data. |
 | 2026-12-20 | @vezmenov · [PR #164](https://github.com/DenisSergeevitch/whales2human/pull/164) | [T-95 source check](theories/failed/two-tags.md) | [S160W](#s160w-norway-2019-paired-tags), [S164F](#s164f-double-deployments) · Verify double deployments and flag overlapping minute labels in both directions. |
 | 2026-12-20 | @vezmenov · [PR #174](https://github.com/DenisSergeevitch/whales2human/pull/174) | [T-174](theories/failed/gulf-ascent.md) | [S160W](#s160w-norway-2019-paired-tags), [S174G](#s174g-gulf-trio) · Transfer Norwegian ascent forecasts to a 2002 SWSS trio using colored curves and candidate creak symbols. |
+| 2026-12-20 | @vezmenov · [PR #185](https://github.com/DenisSergeevitch/whales2human/pull/185) | [T02](theories/current/bahamas-echo.md) | [S185B](#s185b-bahamas-tracks) · Compare H1 inverted peaks to five surface delays, count reuse and test injected reflections in memory. |
+| 2026-12-20 | @vezmenov · [PR #188](https://github.com/DenisSergeevitch/whales2human/pull/188) | [T02](theories/current/guadeloupe.md) | [S188G](#s188g-guadeloupe-echoes) · Measure competing delayed matches and shared histories in 25 WAV files. Inject two synthetic trains separately. |
+| 2026-12-20 | @weals-theater with OpenAI Codex · [#227](https://github.com/DenisSergeevitch/whales2human/pull/227) | [T-227](theories/failed/vertical-pace.md) | Reuse [S01](#s01-dominica-dialogues) onsets, intervals and local roles, [S06](#s06-depth-and-posture) pressure and pitch, and [S19A](#s19a-retagged-deployment) focal flags on [T-49](theories/current/convergence.md) pairs. Forecast B’s depth from recent motion and A’s earlier pace. Same recordings. Check contested credits from [#71](https://github.com/DenisSergeevitch/whales2human/pull/71) separately. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -186,8 +188,6 @@ T-58 uses focal assignment, local roles, REC, start times and click intervals fo
 
 [T-49](https://github.com/DenisSergeevitch/whales2human/pull/49) also uses sw119a, sw119b, sw078a, sw078c, sw090a and sw090b. Check both focal flags by tag, onset and four gaps at S01 precision. Of 254 views, 250 agree and four have no match. The primary comparison is undirected. These labels describe the same S01 recordings and add no independent encounters. The repository README mentions MIT, its LICENSE specifies Apache 2.0 and separate terms for the CSV are unclear. No source data are redistributed.
 
-[T-227](theories/failed/vertical-pace.md) reuses those six tag views and the T-49 joins (Tag, TsTo, nClicks, ICI1–4 and Focal). Keep 53 spaced links with one corroborated focal view and one corroborated non-focal view. No new sample or independent identity check.
-
 T-151 uses those same eight views, including the four pair indexes and presence of past codas for a separate diagnostic inspired by [@RenatBogdanov](https://github.com/DenisSergeevitch/whales2human/pull/117#issuecomment-7889797599). The main comparison reconstructs durations and histories from local roles and click times only.
 
 T-158 uses the same eight tags and the six other development views
@@ -212,6 +212,8 @@ says MIT. No separate data permission assumed. From S58B we use only
 [codamd.csv](https://raw.githubusercontent.com/Project-CETI/coda-vowel-phonology/be751b8761c87813754dba10ad7068a9e71367c0/codamd.csv),
 SHA-256 `e3fc6b402eeafa94a168ed215255255ed3d3acbeef2d65abe54312526b42a899`,
 for coda number, focal flag and wearer name. No tables redistributed.
+
+[T-227](theories/failed/vertical-pace.md) reuses those six tag views and the T-49 joins (Tag, TsTo, nClicks, ICI1–4 and Focal). Keep 53 spaced links with one corroborated focal view and one corroborated non-focal view. No new sample or independent identity check.
 
 ## S58B Spectral labels
 
@@ -502,6 +504,42 @@ SHA-256 `204ab773f3a29f212563e7c801afc54b4640a433c03f39f147d762a3b3a0ec07`.
 Use Table 3.1 note 1 and Figures 3.8 and 3.9 for device-to-whale
 assignment in experiments 4 and 5. Credit the field team for deployment
 records. No separate reuse license assumed. Link only.
+
+## S185B Bahamas tracks
+
+**AUTEC and the US Naval Undersea Warfare Center** recorded and
+distributed the Bahamas benchmark for the 2005 Monaco workshop.
+**Hervé Glotin, Frédéric Caudal and Pascale Giraudet**, [Whale
+cocktail party, real-time multiple tracking and signal analyses](https://glotin.univ-tln.fr/oncet/GLOTIN_etal_Whale_Cocktail_Party_Int_JOURN_CANADIAN_ACOUSTICS_spring2008.pdf),
+*Canadian Acoustics* 36 (2008), D1, Figures 6–7. SHA-256
+`577a5434a95607b575a3d55d0cb0f02ae4d62e4f89cded0922116656d6a5daad`.
+The paper dates the recordings to March 2002. Credit the Toulon
+[ONCET team](https://glotin.univ-tln.fr/oncet/) for the demonstrations
+and estimated tracks.
+
+[T02](theories/current/bahamas-echo.md) reads only the first audio
+channel of [B2](https://glotin.univ-tln.fr/PIMC/DEMO/VIDEO/PIMCTRACK_V30_Bahamas_demo_NORMAL_hydro1.mp4)
+after a stereo similarity check. Compare the short H1 WAV and use
+relative H1 geometry and all five position tables from the
+[B3 data directory](https://glotin.univ-tln.fr/PIMC/DEMO/demo_3d/data/)
+to predict direct versus reflected delays. Exact SHA-256 values for
+all eight inputs are in the [scorer](experiments/bahamas_echo.py).
+No demo software executed. The page describes the data as public.
+No separate license identified. Link only. No audio, coordinates
+or trajectories redistributed.
+
+## S188G Guadeloupe echoes
+
+**Yves Le Gall, Marie Ponchart and Eric Menut (IFREMER)**, 2025,
+[Acoustic dataset recorded during a technical trials campaign on the R/V
+L'Atalante, including numerous marine mammal sound emissions](https://doi.org/10.17882/107662).
+SEANOE [record](https://www.seanoe.org/data/00965/107662/), ZIP 121020,
+7,865,129,049 bytes, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+One 40 m recorder, 256 kHz, 9 March 2025 UTC. Use every tenth WAV from
+12:30 through 16:30 inclusive. [25 SHA-256 values](experiments/guadeloupe.sha256).
+[T02](theories/current/guadeloupe.md) filters the sound, tests delayed
+copies and adds known synthetic pulses in memory for a separate control.
+No acoustic labels assumed. Publish only methods and measurements.
 
 ## Adding credit
 
