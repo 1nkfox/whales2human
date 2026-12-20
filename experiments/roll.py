@@ -3,9 +3,10 @@ import csv
 import hashlib
 from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from decimal import Decimal
-from itertools import accumulate
+from itertools import accumulate, combinations, product
+from math import ceil
 from pathlib import Path
 
 import numpy as np
@@ -54,7 +55,7 @@ def inputs(root):
     with paths["sperm-whale-dialogues.csv"].open(encoding="utf-8-sig", newline="") as stream:
         for row, r in enumerate(csv.DictReader(stream), 2):
             tag = r["REC"][2:6]
-            if not any(tag in group for group in TAGS.values()):
+            if not any(tag[:3] == group[0][:3] for group in TAGS.values()):
                 continue
             gaps = [Decimal(r[f"ICI{k}"]) for k in range(1, int(r["nClicks"]))]
             if any(g <= 0 for g in gaps):
@@ -106,6 +107,7 @@ def select(calls, sensors, alternate=False, offset=0, separation=10):
     windows = []
     for date, tags in TAGS.items():
         tag = tags[-1] if alternate else tags[0]
+        previous = counts.copy()
         rows = calls[tag]
         counts.update(rows=len(rows), marks=sum(len(times) for _, _, times in rows))
         marks = sorted((t, row) for row, _, times in rows for t in times)
@@ -142,6 +144,9 @@ def select(calls, sensors, alternate=False, offset=0, separation=10):
             history.extend([wearer, len(recent) - wearer])
             windows.append(Window(date, tag, row, t, t - first >= Decimal(".5"),
                                   history, change, level))
+        counts["retained"] = len(windows)
+        if not alternate and offset == 0 and separation == 10:
+            print("Selection", date, tag, dict(counts - previous))
     return windows, counts
 
 
@@ -198,6 +203,84 @@ def controls(windows, x, y, dates, slow, gain):
     print(f"Rotations mean {np.mean(null):+.8f} tail {tail}/999 corrected {(tail + 1)/1000:.3f}")
 
 
+def partners(calls):
+    links = defaultdict(list)
+    disputed = set()
+    for left, right in combinations(sorted(calls), 2):
+        if left[:3] != right[:3]:
+            continue
+        def gaps(times):
+            return [b - a for a, b in zip(times[:4], times[1:5])]
+
+        def openings(tag):
+            return [(row, role, t[0], gaps(t)) for row, role, t in calls[tag] if len(t) >= 5]
+
+        pairs = [(round(b - a), r, s, u, v)
+                 for (r, u, a, g), (s, v, b, h) in product(openings(left), openings(right))
+                 if all(abs(x - y) < Decimal(".002") for x, y in zip(g, h))]
+        modes = Counter(p[0] for p in pairs).most_common()
+        if not modes or modes[0][1] < 5 or (len(modes) > 1 and modes[0][1] == modes[1][1]):
+            print("No offset", left, right, "best bins", modes[:2])
+            continue
+        offset, n = modes[0]
+        decoys = sum(1 <= abs(k - offset) <= 10 for k, *_ in pairs)
+        double = 0
+        for k, r, s, u, v in pairs:
+            if k != offset:
+                continue
+            links[r].append(s)
+            links[s].append(r)
+            if u == v == 1:
+                disputed.update((r, s))
+                double += 1
+        print("Offset", left, right, offset, "pairs", n, "20 decoy bins", decoys, "double", double)
+    return links, disputed
+
+
+def challenges(windows, calls, sensors, predictions, details):
+    links, disputed = partners(calls)
+    rows = {r: (tag, role, t) for tag in calls for r, role, t in calls[tag]}
+    simple = []
+    clean = []
+    matched = []
+    pre = Counter()
+    for w, prob in zip(windows, predictions):
+        first = rows[w.row][2][0]
+        i = ceil(10 * first) - 1
+        roll = sensors[w.tag][:, 2]
+        before = np.angle(np.exp(1j * roll[i-54:i-49]).mean(), deg=True)
+        now = np.angle(np.exp(1j * roll[i-4:i+1]).mean(), deg=True)
+        prior = distance(now, before)
+        pre[w.slow, prior >= 10, w.change >= 10] += 1
+        x = w.history
+        simple.append(replace(w, history=x[:6] + [int(x[6] >= 10)] + x[9:]))
+        if any(r in disputed and first - 10 <= t[0] < first for r, _, t in calls[w.tag]):
+            if details:
+                print("Disputed history", w.row)
+            continue
+        clean.append(w)
+        if len(links[w.row]) != 1:
+            continue
+        partner = links[w.row][0]
+        tag, role, times = rows[partner]
+        if len(links[partner]) != 1 or role != 1 or partner in disputed:
+            continue
+        if w.slow != (times[4] - times[0] >= Decimal(".5")):
+            continue
+        if any(abs(c - t) <= Decimal(".01") for r, _, ts in calls[tag] if r != partner
+               for t in ts if t <= times[4] for c in times[:5]):
+            continue
+        matched.append((w, prob))
+        print("Link", w.date, w.row, partner, "slow", int(w.slow), "event", int(w.change >= 10),
+              "squared errors", np.round((prob - int(w.change >= 10))**2, 8))
+    print("Pre-onset counts (slow, prior event, future event)", dict(sorted(pre.items())))
+    for slow in (False, True):
+        group = [(w, p) for w, p in matched if w.slow == slow]
+        print("Linked slow", int(slow), "events", sum(w.change >= 10 for w, _ in group), "/", len(group))
+    report("simple", simple, {}, details)
+    report("clean", clean, {"removed": len(windows) - len(clean)}, details)
+
+
 def report(name, windows, counts, details):
     dates = np.array([w.date for w in windows])
     x = np.array([w.history for w in windows])
@@ -218,17 +301,20 @@ def report(name, windows, counts, details):
         print(f"{loss[0]:.8f} {loss[1]:.8f} {loss[0]-loss[1]:+.8f} {slope:+.8f}")
     for label, group in (("fast", ~slow), ("slow", slow)):
         print(f"{label} events {y[group].sum()}/{group.sum()}")
-    print(f"{name} mixed {mixed} events {y.sum()}/{len(y)} prior5>=10 {(x[:,6] >= 10).sum()}",
-          f"both {y[x[:,6] >= 10].sum()} misses {misses.sum(axis=0).tolist()}")
+    prior = x[:, 6] >= (1 if name == "simple" else 10)
+    print(f"{name} mixed {mixed} events {y.sum()}/{len(y)} prior5>=10 {prior.sum()}",
+          f"both {y[prior].sum()} misses {misses.sum(axis=0).tolist()}")
     print(f"{name} Brier {losses[:,0].mean():.8f} {losses[:,1].mean():.8f} gain {gain:+.8f}")
     if details:
         print("Set date tag row slow prior5 sinceFirst next5 event baseline augmented err0 err1 miss0 miss1")
         for w, event, p, e, m in zip(windows, y, predictions, errors, misses):
             print(name, w.date, w.tag, w.row, int(w.slow),
-                  f"{w.history[6]:.6f} {w.history[8]:.6f} {w.change:.6f}", event,
+                  f"{w.history[6]:.6f}", "-" if name == "simple" else f"{w.history[8]:.6f}",
+                  f"{w.change:.6f}", event,
                   f"{p[0]:.8f} {p[1]:.8f} {e[0]:.8f} {e[1]:.8f}", int(m[0]), int(m[1]))
     if name == "primary":
         controls(windows, x, y, dates, slow, gain)
+    return predictions
 
 
 if __name__ == "__main__":
@@ -238,7 +324,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     calls, sensors = inputs(args.root)
     primary, counts = select(calls, sensors)
-    report("primary", primary, counts, args.details)
+    predictions = report("primary", primary, counts, args.details)
     settled = [w for w in primary if max(w.history[6], w.history[8]) < 5]
     level = [w for w in primary if w.level]
     for name, subset in [("settled", settled), ("level", level)]:
@@ -246,3 +332,4 @@ if __name__ == "__main__":
     for name, options in [("alternate", {"alternate": True}), ("early", {"offset": -5}),
                           ("late", {"offset": 5}), ("strict", {"separation": 50})]:
         report(name, *select(calls, sensors, **options), args.details)
+    challenges(primary, calls, sensors, predictions, args.details)
