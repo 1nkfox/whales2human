@@ -31,7 +31,7 @@ def audit(path):
     with Path(__file__).with_name("paired-starts.csv").open() as f:
         pairs = [p for p in csv.DictReader(f) if p["date"].startswith("2015-")]
     assert len(pairs) == 13
-    print("A B prevA lag A2 Bsplit | deadline, slack, alarm (max then first)")
+    print("A B prevA lag A2 Bsplit | deadline, slack, alarm (max, first, whole)")
     for p in pairs:
         i, j = int(p["earlier"]), int(p["later"])
         a, b = rows[i], rows[j]
@@ -51,7 +51,8 @@ def audit(path):
         assert lag-second == Decimal(p["margin_ms"])
         assert (split(a) and split(b)) == bool(int(p["both_split"]))
         print(i, j, prev, lag, second, int(split(b)), end="")
-        for rule, limit in [("max", max(g)), ("first", g[0])]:
+        whole = max(Decimal(old[f"ICI{k}"])*1000 for k in range(1, int(old["nClicks"])))
+        for rule, limit in [("max", max(g)), ("first", g[0]), ("whole", whole)]:
             alarm = limit < min(second, lag)
             print(f" | {limit} {lag-limit:+} {int(alarm)}", end="")
             yield rule, p["date"], rec, alarm, split(b)
@@ -73,7 +74,7 @@ def summarize(events):
 
 if __name__ == "__main__":
     data = list(audit(Path(sys.argv[1])))
-    for rule in ("max", "first"):
+    for rule in ("max", "first", "whole"):
         sample = [e for e in data if e[0] == rule]
         for day in sorted({e[1] for e in sample}) + ["all", "without-26"]:
             print(rule, day, end=" ")

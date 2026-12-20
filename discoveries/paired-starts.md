@@ -12,7 +12,7 @@ Set the first arrival of the earlier call to zero. A negative margin means the l
 | 20 May 2018 · A6/b6 | 194.6 ms | 271.6 ms | −77.0 ms |
 | 26 March 2015 · rows 1784/1785 | 235.8 ms | 284.5 ms | −48.7 ms |
 
-If both signals followed direct paths and were assigned correctly, a response to click two cannot reach a recorder before click two itself. The route from the first whale via the second to the recorder is at least as long as the direct path. That excludes waiting for the first new gap to finish. It leaves room for hearing the first click, noticing an overdue click, following a shared beat or reacting to the same event.
+If both signals followed direct paths and were assigned correctly, a response to click two cannot reach a recorder before click two itself. The route from the first whale via the second to the recorder is at least as long as the direct path. That excludes waiting for the first new gap to finish. It leaves room for hearing the first click, noticing an overdue click, following a shared beat or reacting to the same event. The [overdue-click audit](../theories/current/overdue.md) bounds the time available under one such rule.
 
 The letters refer to local acoustic tracks. In May the original worksheet grouped several interleaved calls under one role. Our reading of the pressure recording separates two tracks. The third pair in the table has weaker evidence for who produced the calls. The recorder's arrival order alone cannot identify a leader.
 

@@ -96,3 +96,15 @@ The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 1
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
+
+## Overdue click
+
+Use the S01 download at the top of this page and the bundled W03 pairs.
+
+```sh
+python3 -I experiments/overdue.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect [13 pairs](../theories/current/overdue.md), 2/3 opening-max hits,
+2/7 first-gap hits and 1/2 whole-coda hits. Slack is B's lag minus the
+timer in milliseconds. An alarm also requires A's second click still pending.
