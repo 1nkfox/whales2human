@@ -101,7 +101,7 @@ repeated prefixes from eligibility and activity counts, or impose
   in 2,453 annotated calls. Of 1,593 starts outside presumed wearer
   role 1, reject 271 short, 89 competing starts, 0 matching nearby
   prefixes, 115 click collisions and 24 without unique nonfocal support
-  in [Assayag et al.](../../SOURCES.md#s-assayag-role-check). Then lose
+  in [Assayag et al., S19A](../../SOURCES.md#s19a-retagged-deployment). Then lose
   28 without coverage, 304 outside the depth condition and 711 to spacing.
 - [Jacobs et al.](../../SOURCES.md#s06-depth-and-posture) supply depth and
   pitch. Require >10 m from five seconds before onset through click five,
