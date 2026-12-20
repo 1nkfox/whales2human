@@ -69,3 +69,44 @@ Show an assignment counterexample if the same table can be
 generated without two simultaneous classes. Independently recount
 the decisive results from the XMLs. Treat a missing opportunity
 as a limit of the release, never a negative behavioral result.
+
+## After development schema and margins, before reading transitions
+
+The 2010–13 files have 820,235 rows, including 639,215 zero
+counts without any class fields. Of 181,020 positive bins, 67
+have fast and slow only, one all three. No transitions or
+2014–17 labels examined. Expect few warnings. Use explicit
+effort equal to 300 and positive count for all required bins.
+Also show accepting zero counts in the outcome only, with
+full effort. Zero means no released detection in this check.
+One run is a contiguous string of valid B bins on one site-day.
+Count the first warning in each run, drop any subsequent warned
+rows from both scores. For shifts also show all joint bins.
+
+Baseline from 2010–13 only, leave out the evaluation year on
+development. Estimate the next-bin loss rate for B by station,
+B run length (2, 3–5, 6–11, 12+), current and previous total
+count (1–49, 50–149, 150–299, 300+), middle flag now and
+whether time is in the first half of the UTC day. Use all
+eligible training rows with no A in either bin. Back off each
+cell toward station × run by adding 20 pseudo-observations
+at that rate, smoothed with one break and one stay. Include an
+always .10 increase and an opposite adjustment. Average errors
+across decisions on a date before averaging dates. Estimate
+uncertainty by resampling months with all sites together 1,999
+times. For 999 rotations, choose independent offsets uniformly
+including zero in each continuous positive full-effort stretch
+on each site-day. Re-select warnings without changing the
+baseline fit. Compare mean gain on warned dates. Seed 397.
+
+Check the strongest measurement rival. A single bin labeled
+twice at a handoff between runs may expose the next label.
+Show isolated joint marks, neighbor classes, whether the next
+bin still includes slow, and the same forecast with issue moved
+one bin later while B remains. Also count and score against the
+same day's time-reversed order using the same baseline function
+refitted on reversed development sequences. This comparison
+is diagnostic only. Test a synthetic label handoff by marking
+slow one bin earlier at pure fast to pure slow boundaries with
+no true joint bin. Preserve the same fast series. Do not treat
+multiple flags as proof that any two whales were present.
