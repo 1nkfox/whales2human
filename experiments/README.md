@@ -663,12 +663,22 @@ python3 -IB experiments/count_order_audit.py "$D/S01/sperm-whale-dialogues.csv" 
 python3 -IB experiments/count_order_repeats.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv"
 ```
 
-Expect six passing tests. The [planned](count-order-plan.md) verdict is
+For the original analysis, expect six passing tests. The [planned](count-order-plan.md) verdict is
 `failed`. On 582 S01 targets the equal-date gain was −0.022709 bits.
 The pair-preserving upper tail was 0.9064. The [copying check](count-order-checks.md)
 and [neighbor count](count-order-repeats.md) are post-result diagnostics.
 They give 636 repeats in 720 pairs against 598.72 expected under a local
 composition shuffle. Keep all row-level files private.
+
+**Post-review [release check](../theories/failed/count-order.md#suspected-tag-release).**
+Exclude codas ending at or after the suspected release time, then repeat
+with a 30 s margin. Rebuild the sample and refit under each rule.
+Both screens leave 568 triples. The gain is −0.016363 bits per target and the pair-preserving upper tail is 0.3169.
+
+```sh
+python3 -IB experiments/test_count_order_release.py
+python3 -IB experiments/count_order_release.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv" > "$D/release284.json"
+```
 
 ## Missing coda
 
