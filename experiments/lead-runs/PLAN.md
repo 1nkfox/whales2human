@@ -626,3 +626,17 @@ Use no sensor values, post-entry durations or full-coda counts to fit.
 Require at least .01 gain on both pooled and date-average Brier loss,
 positive when any test date omitted, on disjoint windows and later
 dates, and >=8 later successes for a candidate, never confirmation.
+
+## Calibration check without the multivariable fit
+
+The multivariable date-held-out Brier losses are .1271 prevalence,
+.1370 history, .1323 including B entry, .1345 adding A's clicks.
+The A fit failed. Apply a less flexible check before interpreting the
+apparent early association or its absence in that model. Use only the
+two existing entry bins (<=0.5 and later), estimate the fraction of
+three B leads from the other dates in each bin, without smoothing.
+Compare to the other-date unconditional rate. Show pooled and date
+average loss, omissions, disjoint windows, chronological score and
+May scores. The cutpoint and hypotheses have already been seen on these
+data. No search over alternatives, no claim of a new prediction source.
+Independently check the multi-variable fit with an alternative optimizer.
