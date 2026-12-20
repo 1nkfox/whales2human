@@ -129,3 +129,9 @@ only after nonrepeats and all ties. This checks observable local
 movement, with no claim of full matching. Show the number within
 100 m of A vertically as a proximity diagnostic only. No change in
 selection or primary verdict.
+
+At [18eba60](https://github.com/Waland2/whales2human/commit/18eba60)
+20 training matches gave 2 repeat-only and 5 single-only reversals,
+13 neither. The original scores were unchanged. The independent
+forward pairing from A, second reader and BFGS refit reproduce all
+178 cases, probabilities within 2e−9. Freeze for 2019.

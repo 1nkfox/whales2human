@@ -121,11 +121,11 @@ def cases(tags, groups, offset=0):
                 assert i-3 <= k <= i-2
                 earlier, later = np.diff(B.depth[k-2:k+1])
                 pre = reversal(earlier, later) if abs(earlier) >= 10 else np.nan
-                records.append(dict(group=group, B=b, row=B.row[i], A=a, anchor=A.row[j-2],
-                                    repeat_row=A.row[j-1], hour=int(t // 3600),
-                                    lag=round(t - A.time[j] - offset, 3),
-                                    prior=d0, last=d1, change=change, repeat=int(A.buzz[j-1]),
-                                    y=reversal(d1, change), pre=pre, gap=gap, X=x))
+                records.append({"group": group, "B": b, "row": B.row[i], "A": a, "anchor": A.row[j-2],
+                                    "repeat_row": A.row[j-1], "hour": int(t // 3600),
+                                    "lag": round(t - A.time[j] - offset, 3),
+                                    "prior": d0, "last": d1, "change": change, "repeat": int(A.buzz[j-1]),
+                                    "y": reversal(d1, change), "pre": pre, "gap": gap, "X": x})
                 drop["kept"] += 1
         assert sum(drop.values()) == sum(len(tags[n].time) for n in names)
         if not offset:
