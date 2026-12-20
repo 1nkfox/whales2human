@@ -25,7 +25,7 @@ The primary excess missed the 20-point floor. Removing one format at a time left
 
 - Outside 120 kHz, shifting the prediction 10 ms earlier gave only 15/880 hits. The start marker at +500 ms gave 136/880, and 64/880 hit both ends against 6/31,680 jointly displaced. The end excess was +13.80 points in singleton files, +11.66 with all duplicate views and +1.24 on channel two in the stereo subset.
 - At 120 kHz, the earlier guess hit 0/148. Both ends hit in 96/148 against 0/5,328 jointly displaced. Channel two gave 112/148 at the end. Channels share the same recording.
-- Following [#83](https://github.com/DenisSergeevitch/whales2human/pull/83), we recovered 599 pairs with ≥50 ms of identical multichannel samples in 1,501 files. We kept the lowest file number per connected group and excluded the group containing [1301](../../discoveries/fourth-click.md). This left 1,028 representatives, no incomplete windows. Exact matching can miss edited copies. File groups and displaced windows are dependent, and the release supplies no per-file encounter dates. These are archive counts.
+- Following [#83](https://github.com/DenisSergeevitch/whales2human/pull/83), we recovered 599 pairs with ≥50 ms of identical multichannel samples in 1,501 files. We kept the lowest file number per connected group and excluded the group containing [1301](../../discoveries/fourth-click.md). This left 1,028 representatives, no incomplete windows. Exact matching can miss edited copies. File groups and displaced windows are dependent, and the release supplies no per-file encounter dates. These are counts of a fixed archive. The format-omission range measures sensitivity. There is no basis here for an encounter-level confidence interval.
 
 ## Did the length predict a marked ending?
 
@@ -48,7 +48,7 @@ Links were fixed before comparing file duration minus one second with the sum of
 The selected links cleared the ten-case, 80% and 50-point thresholds. [Post-score checks](../../experiments/window-guard-plan.md) show how narrow that result is.
 
 - One reclassified hit would give 9/12. Weighting each of the seven recording labels equally gives 71.4%.
-- Removing clips that also matched a reverse control leaves 8/10. Requiring both the header-implied and annotated endpoints after the first second leaves 9/9, or 7/7 with both restrictions. This selects on outcomes, drops both misses and falls below the support floor.
+- Removing clips that also matched a reverse control leaves 8/10. Requiring both the header-implied and annotated endpoints after the first second leaves 9/9, or 7/7 with both restrictions. This selects on outcomes and drops both misses. The fully hidden check is **inconclusive** under the ten-case floor. For example, the marked ending of clip 1337 already fell inside the first second.
 - A second analyst initially applied the 15 ms minimum both inside individual calls and across the combined marks. That gave 9/10 vs 0/90. The primary method applies it only inside a call, allowing two overlapping voices to click less than 15 ms apart. This restores 1306 → 121 (hit) and 1339 → 916 (miss).
 
 ## A separate check on timing links

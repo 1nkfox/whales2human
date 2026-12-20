@@ -44,6 +44,7 @@ def build_bank(source):
                 marks.append(marks[-1] + gap)
             anchor[i] = rec, marks[:3]
             context[rec].extend(marks)
+    print("Development S01 rows", len(anchor))
     bank = {}
     for i, (rec, marks) in anchor.items():
         t = marks[0]
@@ -134,7 +135,13 @@ def durations(source, linked, root, tail):
         n = int(r["nClicks"])
         gaps = [ns(r[f"ICI{j}"]) for j in range(1, n)]
         if n < 4 or not all(15000000 <= g <= 600000000 for g in gaps):
-            print("Unknown suffix", clip, row)
+            print(
+                "Unknown suffix",
+                clip,
+                row,
+                "out-of-range gaps (ms)",
+                [g / 1e6 for g in gaps if not 15000000 <= g <= 600000000],
+            )
             continue
         with wave.open(str(root / "S07" / f"{clip}.wav")) as w:
             frames = w.getnframes()
