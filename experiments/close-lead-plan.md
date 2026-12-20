@@ -165,3 +165,22 @@ non-close pair. No forecast or eligibility changes. Keep the low
 support visible, especially given the failed positive control of
 a different small-sample design in [#89](https://github.com/DenisSergeevitch/whales2human/pull/89).
 Proceed to the separate windows once with the frozen rule.
+
+## After transfer, before reading the other local hydrophones
+
+No primary transfer pair. Three scores in the additional windows,
+all January 1. The single close score, B at 56.54576 s, had leads
++104.81, +415.26 and −143.40 ms on B, C and D. Double-check this
+sign change as in [#68](https://github.com/DenisSergeevitch/whales2human/pull/68)
+and [#74](https://github.com/DenisSergeevitch/whales2human/pull/74).
+No change to the forecast. On each buoy use the other three
+hydrophones at 52–59 s. For each of the seven history peaks and
+B's return measure the maximum absolute normalized correlation with
+the Top's 2 ms centered, filtered waveform at lags up to 0.4 ms.
+Reject edge maxima, values below .60 and margins below .04 over
+lags ≥60 µs away. For support require all three local delays,
+within-history ranges ≤60 µs including return, and at least one
+delay differing between A and B medians by ≥100 µs at two buoys.
+Report peak signs regardless. Local agreement cannot by itself
+identify paths between buoys. A failure limits the interpretation
+of the sign reversal.
