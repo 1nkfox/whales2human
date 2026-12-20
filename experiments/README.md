@@ -118,6 +118,19 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Alternating voices
+
+[Plan](alternating-voices-plan.md) · [replay](alternating_voices.py) · [results and limits](../theories/current/alternating-voices.md) · [PR #176](https://github.com/DenisSergeevitch/whales2human/pull/176).
+
+Use [S01](../SOURCES.md#s01-dominica-dialogues) from [Start with one file](#start-with-one-file) and the [S19A table](https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv) credited in [SOURCES](../SOURCES.md#s19a-retagged-deployment). Save the original files outside the checkout under `D`. Python 3.11+ standard library, tested on 3.12.16.
+
+```sh
+python3 -I experiments/alternating_voices.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --details
+python3 -B -m unittest discover -s experiments -p 'test_alternating_voices.py'
+```
+
+Both file hashes and the 144 scored row tuples from [#24](https://github.com/DenisSergeevitch/whales2human/pull/24) are checked. No other branch, network or manual assignments are required. Expect 75 matched, 17 supporting the recorded grouping, 36 disagreements and 22 unresolved. Neither control grouping passes in any window. With `--details` each line starting with `cue` gives the S01 data row of the third call, link status, then grouping and classification for full and early medians. A dash indicates no usable measurement.
+
 ## Third click forecast
 
 [T-88](../theories/failed/third-click.md) uses the [S01 file above](#start-with-one-file), checked by SHA-256. Use Python 3.11+ with the standard library. Run from the repository root, with `D` still set as above.
