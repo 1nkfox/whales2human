@@ -179,6 +179,30 @@ The default directory is `$HOME/whales2human-inputs`. Pass `--inputs-dir` to any
 
 Expect **23,728/93,980** birth credits (.25248), **1,610/2,050** (.78537) with both openings inside the W04 gates, **.42176** for REG on 50 dates and **.57708** for the full Pacific sample on 188 dates. Credits are pooled, while R, gap three and opening pace are date means. `delta` compares R with gap three on the same pairs. Brackets show descriptive date intervals, except `omit` which gives the range after removing each date in turn. `votes` gives each participating long call, then each short call, equal weight within date. `--by-date` includes dates with no comparisons. Loss locators count data rows from one, excluding the header.
 
+## Entry and movement
+
+[Plan](entry-motion-plan.md) · [analysis](entry_motion.py) · [results](../theories/current/entry-motion.md).
+Keep `D` outside the checkout. Use the [S01 dialogues](#start-with-one-file).
+From [S06 v2](../SOURCES.md#s06-depth-and-posture) put eight MAT files
+in `$D/S06`. Their names are `sw14_106aprh10.mat` and the corresponding
+files for 14_114b, 14_119b, 15_061b, 15_078a, 15_085a, 15_090b and
+16_103a. Add the [S19A](../SOURCES.md#s19a-retagged-deployment) CSV.
+Every input is SHA-256 checked. Tested on Python 3.14.8.
+
+```sh
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -m venv "$D/motion-env"
+"$D/motion-env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1
+"$D/motion-env/bin/python" -I experiments/entry_motion.py "$D" --details
+```
+
+Expect 399 development and 15 transfer cases, savings −.004194
+and +.007085, refitted rotation tails .881 and .033. The conditional
+transfer tail is 2/10. Each `trial` line gives tag, REC, wearer and
+other CSV rows (one-based with header), seconds since other start,
+observed log movement, baseline, update and squared-error saving.
+Offsets in samples label the earlier-motion and clock controls.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
