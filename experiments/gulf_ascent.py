@@ -235,6 +235,12 @@ def score(rows, w, rng=None, details=False, verbose=False):
         return loss
     shifts = []
     weight /= weight.sum()
+    mean_mark = np.empty_like(a)
+    for lst in directions.values():
+        mean_mark[lst] = a[lst].mean()
+    print("always / average prediction across offsets",
+          *np.round([weight@((y-p-pool(effect*flag))**2)
+                     for flag in (1, mean_mark)], 9))
     rotated = np.empty_like(a)
     for _ in range(999):
         for lst in directions.values():

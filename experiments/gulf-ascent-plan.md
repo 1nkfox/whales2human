@@ -108,3 +108,15 @@ have given every eligible minute the same context. Use the difference
 of the masks as the nonbaseline flag, including controls and recovery.
 This is experimental context only, not a measured sound level. The
 Gulf flag is the scheduled experiment interval. Both are coarse.
+
+## Before the Gulf run
+
+At aedaa17 the 946 Norwegian forecasts saved .003446 Brier but the
+shift tail was .060. Two pairs lost. In particular 244a never rose
+by the threshold in 65 cases and 259a had 99/102 cues. A constant
+decrease could look useful on these series. Keep the primary rule,
+controls, support floor and decision unchanged for the Gulf. In both
+regions also compare a fixed −0.4 on **every** donor and the mean
+prediction over all cyclic cue offsets per direction, including zero.
+The latter uses overall cue prevalence retrospectively, a timing
+diagnostic only. Do not select or refit a new rule from these results.
