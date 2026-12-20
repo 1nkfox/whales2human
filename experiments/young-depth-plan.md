@@ -160,3 +160,16 @@ selection or primary prediction.
    and eight sustained >50 m excursions seen in the coarse pressure check.
    Check the result dropping the last excursion as a sensitivity only.
    Do not use the adult's clock or a fitted timing offset.
+
+### Clock audit before comparing any Jonah forecasts
+
+Visual inspection clarified the count. S-T18 Fig. 1a has seven complete
+dives plus a partial last one. The PDF contains a vector pressure curve
+and magenta bout bars. Independently locate the plot origin in file
+seconds by matching the depth curve only. Use its printed axes, points
+deeper than 10 m, and minimize mean absolute disagreement over 2000–2600 s
+on a 0.1 s grid. Check how many **all** 133b S01 onsets are inside the
+published bars allowing 1 s, against ±30 and ±60 s displacements. This
+checks gross registration only. No shift of the forecast timestamps.
+Flag any decisions beyond the plotted end and report a restriction to
+the plot interior if necessary.
