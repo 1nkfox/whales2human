@@ -116,3 +116,19 @@ Third, [Wensveen et al.](https://doi.org/10.1016/j.marpolbul.2025.117742)
 flag unreliable surface stroke rates. Refit C without B stroke features.
 For the different donor check also substitute only 254a's order, keeping
 the original C. Use the 1-based positions in the released tables.
+
+## After transfer
+
+[Scorer 1c9fb00](https://github.com/Waland2/whales2human/commit/1c9fb00b79c6529ab4bf5c3a6878ad48b4e7ff6a)
+froze those checks. On development data the disjoint comparison rose
+from .035409 to .035683 on 102 cases. Dropping B strokes gave .054275
+to .054326. Age alone gave .055120. Transfer then gave .132939 to
+.146036 on 170 cases (13 departures). Retire the forecast.
+
+Inspecting misses showed one positive minute on 259b supplied both
+forecasts in experiment 9. A minute used twice can only have a departure
+on its second use. Counting the same positive twice accounts for six
+older-window departures. To audit this selection, report first uses only,
+pooled minute scores, the effect of removing experiment 9 and when an
+isolated 01 could have supplied a second forecast. Keep both original
+scores. These are post hoc diagnostics on spent data.
