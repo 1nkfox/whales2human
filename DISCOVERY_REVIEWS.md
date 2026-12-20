@@ -80,4 +80,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #216](https://github.com/DenisSergeevitch/whales2human/pull/216). No discovery changed. [Regular clicking](theories/failed/regular-time.md) helped slightly on two pairs but the recipient’s own history beat the combined forecast on both.
 
+*Reviewed 2026-12-20 in [#227](https://github.com/DenisSergeevitch/whales2human/pull/227). No discovery changed. [Borrowing the other tag’s vertical pace](theories/failed/vertical-pace.md) after five fast clicks failed to improve on continuing the second tag’s own movement. Only one date distinguished the forecasts.*
+
 *Reviewed 2026-12-20 in [#161](https://github.com/DenisSergeevitch/whales2human/pull/161). No discovery changed. The [turn-length forecast](theories/failed/turn-length.md) failed: a run of codas by one annotated role did not predict the length of the next annotated role's run on S01 development dates. Roles are tag-local labels, not identified whales.*
