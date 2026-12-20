@@ -92,3 +92,31 @@ pressure and pitch indexing, last sample strictly before A. Fit the
 motion pair on complete windows only. Delete dates from scored means
 and separately refit without the largest development group. All
 challenges are descriptive and cannot promote a failed primary rule.
+
+## After development, before transfer
+
+The fixed update failed on 86 forecasts, .048514 → .053401. All
+59 matches on 63 flags were repeats. In the 11 disagreements B
+followed its previous class every time. Three sw106a cases including
+the most costly flag fall after W02's suspected release. The planned
+motion subset (83) gives a small saving, .000327. Preserve those
+scores. The S19A reader now skips 13 incomplete development audit
+vectors. Newton iteration replaced a failed line search for the
+same loss. Neither error produced a completed forecast score.
+
+1. Separate sample selection from adding movement. Refit history only
+   on the motion sample. Show pooled error too. Check both forecasts
+   on the same pre-release calls. Use the W02 buffer through B's end.
+2. Count previous class versus cue class on disagreements, also using
+   one such triple per recording and requiring no overlap of prior B
+   with A or A with next B. Apply the same comparisons to transfer.
+   This diagnostic was suggested by the development data. Do not
+   change the primary forecast or its support rule.
+3. For an acoustic challenge on development use the matched retagging
+   and median within-click pulse interval per call, requiring ≥3
+   measurements in 2–7 ms. Inspired by [#71](https://github.com/DenisSergeevitch/whales2human/pull/71)
+   and [#176](https://github.com/DenisSergeevitch/whales2human/pull/176),
+   require the two B medians within 0.10 ms and A ≥0.20 ms from
+   both. Compare both other possible pairings. Use only for a
+   retrospective audit, never as a predictor. Timing and propagation
+   could affect both sets of labels.
