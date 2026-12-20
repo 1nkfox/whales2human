@@ -1118,6 +1118,35 @@ minute and augmented least squares with reordered features agreed on
 all 1,083 keys and both sets of predictions and savings within .00000051.
 A fresh environment reproduced the printed results. No manual joins.
 
+## Gulf presence
+
+[Plan and decisions](gulf-presence-plan.md) · [Results and controls](../theories/failed/gulf-presence.md)
+· [S397G](../SOURCES.md#s397g-gulf-click-classes).
+Python 3.14.8 at the repository root, D an empty external directory.
+The public ZIP is about 680 MB. The script pins XML contents
+because ZIP timestamps change. No extraction to disk needed.
+
+```sh
+mkdir -p "$D"
+curl -fsSL --retry 2 https://data.griidc.org/download/dataset/2324 -o "$D/gulf.zip"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5
+"$P" -I experiments/gulf_presence.py "$D/gulf.zip" > "$D/dev.log"
+"$P" -I experiments/gulf_presence.py "$D/gulf.zip" --later > "$D/later.log"
+"$P" -I experiments/gulf_presence_check.py "$D/gulf.zip" "$D/dev.log" "$D/later.log"
+grep -v '^trial ' "$D/dev.log" "$D/later.log"
+```
+
+Expect 122,940 and 89,119 decisions, 22 and 5 warnings. The separate
+reader verifies every warning. Trial rows give station, UTC date,
+zero-based five-minute start slot, previous, current and next class
+codes (add 1 fast, 2 middle, 4 slow), previous and current counts,
+fast run length, break and history risk. Three errors compare history,
++.10 and −.10. The four all-decision errors compare history, warning,
+always add and opposite warning. Switch rows give class, returns
+and denominators at one and three bins.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).

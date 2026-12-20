@@ -101,6 +101,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @TeaOwl [#372](https://github.com/DenisSergeevitch/whales2human/pull/372) | [T-372 Trio activity](theories/failed/trio-effort.md) | [S23](#s23-norway-sonar-states), [S95T](#s95t-norway-deployment-clocks). Reuse [#199](https://github.com/DenisSergeevitch/whales2human/pull/199) Norwegian clocks and S23 sw05_199a/b/c keys, elapsed seconds, phase, depth, buzz flags and ODBA to rank relative activity changes in two companions. |
 | 2026-12-21 | @TeaOwl [#384](https://github.com/DenisSergeevitch/whales2human/pull/384) | [T-384 Third gap](theories/failed/third-gap.md) | [S19A](#s19a-retagged-deployment). Reuse [#158](https://github.com/DenisSergeevitch/whales2human/pull/158) development tag selection. Read Tag, REC, Focal, Whale, TsTo, nClicks, ICI fields and IPI1–3 on 13 views to check prefix credits, timing, gap forecasts and pulse separation. No pairing or history columns used. |
 | 2026-12-21 | @TeaOwl [#387](https://github.com/DenisSergeevitch/whales2human/pull/387) | [T-387 Third gap transfer](theories/current/gap-transfer.md) | [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings). Reuse [#384](https://github.com/DenisSergeevitch/whales2human/pull/384) development prefixes and [#88](https://github.com/DenisSergeevitch/whales2human/pull/88) transfer inventory. Use S19A roles, starts and gaps including sw103a and S04 first-sheet focal labels and click times on 140a/b and 143a. Check assignments and third-gap errors. |
+| 2026-12-20 | @vezmenov · [PR #397](https://github.com/DenisSergeevitch/whales2human/pull/397) | [T-397](theories/failed/gulf-presence.md) | [S397G](#s397g-gulf-click-classes) · New 2010–17 monthly archive. Derive fast runs and slow entries, predict a missing fast mark and check effort, annotation and shifting controls. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -664,6 +665,32 @@ No PR code run or copied. The separate copying bound was not retested.
   Align completed minutes, estimate movement histories and predict new
   starts. Terms and checksums remain with each original entry. Only
   original analysis, example locators and derived summaries shared.
+
+## S397G Gulf click classes
+
+- **John A. Hildebrand**, Scripps Institution of Oceanography
+  (2019), [Sperm whales (Physeter macrocephalus) echolocation clicks recorded at three sites in the Gulf of Mexico from 2010-05-16 to 2017-07-18](https://doi.org/10.7266/n7-qbmn-tq98).
+  C-IMAGE II, Gulf of Mexico Research Initiative. Distributed by
+  GRIIDC, Harte Research Institute, Texas A&M University–Corpus
+  Christi, [R4.x267.180:0012](https://data.griidc.org/data/R4.x267.180:0012),
+  [CC0](https://www.griidc.org/terms-and-conditions/).
+  Use the readme for fields and all 218 Tethys XMLs for five-minute
+  detection times, counts, effort and class flags. No deployment
+  positions or raw files included. Two downloads produced identical
+  contents for all 220 files with different ZIP timestamps.
+  SHA-256 over XML members in sorted filename order, each filename
+  in UTF-8 then a zero byte and the binary SHA-256 of its content,
+  `df0703b558ea9c68c70cd8ce35d6b381145b519450ac861477002f956a071ec0`.
+- **Alba Solsona-Berga, Natalie Posdaljian, John A. Hildebrand
+  and Simone Baumann-Pickering** (2022), [Echolocation repetition
+  rate as a proxy to monitor population structure and dynamics of
+  sperm whales](https://doi.org/10.1002/rse2.278).
+  [Author PDF](https://www.cetus.ucsd.edu/docs/publications/SolsonaBergaRSEC2022.pdf)
+  SHA-256 `438b3a7a620bb66b9f6c1b6103a716fe6bcd5af2028494f0adc1d3d0139bb120`,
+  CC BY-NC, link only. Methods describe the day display and
+  interval groups annotated by Solsona-Berga and Posdaljian.
+  Use these as interpretation limits and note the MC move.
+  No assumption of exact correspondence to the later paper's labels.
 
 ## S174G Gulf trio
 
