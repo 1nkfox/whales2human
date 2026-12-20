@@ -4,6 +4,7 @@ Implements experiments/chorus-join-plan.md. Needs NumPy.
     python -I experiments/chorus_join.py "$D" [--shuffles 1000] [--details] [--cases F]
         [--diagnostics]   (post hoc review diagnostics, reported only, not scored)
         [--coverage-any]  (sensitivity: earlier coverage rule, any later coda proves y = 0)
+        [--zero-gaps-real] (sensitivity: earlier rule, a stored 0 ICI is a real 0 s gap)
     python -I experiments/chorus_join.py --self-test
 """
 import argparse
@@ -106,13 +107,19 @@ def iso(d):
     return f"{yy}-{int(mm):02d}-{int(dd):02d}"
 
 
-def read_gaps(r, n):
+ZERO_REAL = False  # sensitivity switch (--zero-gaps-real): earlier rule for stored 0 ICIs
+
+
+def read_gaps(r, n, zero_real=None):
     """Recoverable gaps ICI1..ICI(n-1); stops at the first gap that is not stored
-    (beyond ICI40, blank or NaN). Earlier version: missing gaps became 0."""
+    (beyond ICI40, blank or NaN). Earlier version: missing gaps became 0.
+    Post hoc (review fix 5): a stored 0 among ICI1..ICI(n-1) is a missing gap (a real
+    inter-click gap cannot be 0), so the coda's end is unknown. Earlier version: 0 s."""
+    zero_real = ZERO_REAL if zero_real is None else zero_real
     gaps = []
     for k in range(1, n):
         g = num(r.get(f"ICI{k}") or "nan") if k <= MAXICI else float("nan")
-        if math.isnan(g):
+        if math.isnan(g) or (g == 0 and not zero_real):
             break
         gaps.append(g)
     return gaps
@@ -479,7 +486,9 @@ def analyse(root, nshuf, details, cases_path=None, diag=False, cover_any=False):
     nflag = flag_duplicates(codas, tagdate)
     nflag_w = sum(c.flag and c.focal == 1 for c in codas)
     inc = [c for c in codas if not c.complete]
-    print(f"Incomplete gap vectors (nClicks - 1 > stored ICIs; end unknown): {len(inc)} rows"
+    print(f"Gap rule: {'EARLIER (a stored 0 ICI is a 0 s gap; sensitivity)' if ZERO_REAL else 'post hoc, a stored 0 ICI is missing'}")
+    print(f"Incomplete gap vectors (a needed ICI beyond ICI40, blank, NaN or stored as 0; end "
+          f"unknown): {len(inc)} rows ({sum(c.focal == 1 for c in inc)} wearer)"
           + "".join(f"\n  {c.tag} row {c.row} REC {c.rec} focal {c.focal} nClicks {c.n}, "
                     f"{len(c.gaps)} stored gaps, end in [{c.end:.4f}, {c.end_hi:.4f}]" for c in inc))
     print(f"Cross-view duplicate flags: {nflag} rows ({nflag_w} wearer rows, "
@@ -535,6 +544,15 @@ def analyse(root, nshuf, details, cases_path=None, diag=False, cover_any=False):
         print(f"\n{label}: {len(cs)} candidate non-wearer codas (incl. unlabelled tags)")
         for r in REASONS:
             print(f"  excluded {r}: {why[r]}")
+        # Attribution (post hoc, reported only): exclusions that rest solely on a non-wearer
+        # incomplete coda that started more than LOOK s before t0 (its end is unbounded).
+        far = sum(1 for c in cs if c["reason"] == "coda end unknown" and c["c"].complete
+                  and all(x.focal == 0 and c["t0"] - x.start > LOOK
+                          for x in streams[c["c"].tag, c["c"].rec]
+                          if x is not c["c"] and not x.complete and x.start <= c["t0"]
+                          and x.end_hi >= c["t0"] - LOOK))
+        print(f"    of which blocked only by a non-wearer incomplete coda that started more than "
+              f"{LOOK:g} s before t0 (unbounded end): {far}")
         print(f"  retained {len(kept)} ({len(o)} overlapped, {len(s)} single) = "
               f"{kn} known outcome + {len(kept) - kn} unknown outcome")
         print(f"  reconciled: {sum(why.values())} + {len(kept)} = {sum(why.values()) + len(kept)}")
@@ -725,6 +743,18 @@ def self_test():
     r54 = {f"ICI{k}": "0.1" for k in range(1, 41)}
     assert len(read_gaps(r54, 54)) == 40 and len(read_gaps(r54, 41)) == 40
     assert len(read_gaps(dict(r54, ICI7=""), 41)) == 6
+    # Post hoc fix 5: a stored 0 within ICI1..ICI(n-1) is missing; beyond n-1 it is padding.
+    assert len(read_gaps(dict(r54, ICI3="0.0"), 10)) == 2
+    assert len(read_gaps(dict(r54, ICI3="0.0"), 10, zero_real=True)) == 9  # earlier rule
+    assert len(read_gaps(dict(r54, ICI10="0"), 10)) == 9  # ICI10 not needed by 10 clicks
+    assert len(read_gaps(dict(r54, ICI40="0.0"), 54)) == 39  # like sw061b row 396
+    zr = dict({f"ICI{k}": "0.2" for k in range(1, 5)}, ICI3="0.0")
+    Cz = Coda(3, "t", "r", 0, 3.5, read_gaps(zr, 5), 5.0, n=5)
+    assert not Cz.complete and case(Cz, [W, D, Cz, R, Z])["reason"] == "coda end unknown"
+    Dz = Coda(2, "t", "r", 0, 3.0, read_gaps(zr, 5), 4.0, n=5)  # zero-gap partner
+    assert case(C, [W, Dz, C, R, Z])["reason"] == "coda end unknown"
+    Cr = Coda(3, "t", "r", 0, 3.5, read_gaps(zr, 5, zero_real=True), 5.0, n=5)
+    assert Cr.complete and case(Cr, [W, D, Cr, R, Z])["reason"] is None
     Cinc = Coda(3, "t", "r", 0, 3.5, [0.2] * 4, 5.0, n=9)  # 9 clicks, 4 gaps known
     assert not Cinc.complete and Cinc.end == C.end
     assert case(Cinc, [W, D, Cinc, R, Z])["reason"] == "coda end unknown"
@@ -786,7 +816,7 @@ def self_test():
             assert verdict(bd, ds, res, p, dom) == "evidence gap"
     print("self-test passed: selection path, look-ahead, partner screens, wearer rules, "
           "duplicates, coverage, features, incomplete gap vectors, wearer running into the cue, "
-          "exact IPI band edges, 30 s coverage rule, verdict direction")
+          "exact IPI band edges, 30 s coverage rule, stored 0 gaps, verdict direction")
 
 
 def main():
@@ -800,7 +830,11 @@ def main():
                     help="post hoc review diagnostics (reported only, not scored)")
     ap.add_argument("--coverage-any", action="store_true",
                     help="sensitivity: earlier coverage rule (any later coda in the REC)")
+    ap.add_argument("--zero-gaps-real", action="store_true",
+                    help="sensitivity: earlier rule, a stored 0 ICI is a real 0 s gap")
     a = ap.parse_args()
+    global ZERO_REAL
+    ZERO_REAL = a.zero_gaps_real
     if a.self_test:
         self_test()
         return

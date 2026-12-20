@@ -18,6 +18,9 @@ rational arithmetic (Fraction of the stored IPI strings, exact medians);
 Post hoc (review fix 4): y = 0 needs another annotated coda (any role) on the
 same tag and REC starting in (t0 + 3, t0 + 33] s; otherwise the outcome is
 unknown. --coverage-any reruns the earlier rule (any later coda in the REC).
+Post hoc (review fix 5): a stored 0 among ICI1..ICI(nClicks-1) is a missing gap
+(no real inter-click gap is 0), so the row is incomplete like a gap beyond ICI40.
+--zero-gaps-real reruns the earlier rule (0 kept as a 0 s gap).
 Other threshold comparisons use EPS = 1e-9 in the lenient direction; event-to-event
 comparisons (e.g. C.start < W.end) are exact.
 Shuffle null: random.Random(20261220); for each DEV date in order, the date's
@@ -97,11 +100,14 @@ def load(root):
     return rows
 
 
+ZERO_REAL = False  # sensitivity switch (--zero-gaps-real): earlier rule
+
+
 def gaps_of(r, n):
     out = []
     for i in range(1, n):
         v = fnum(r.get(f"ICI{i}")) if i <= 40 else math.nan
-        if math.isnan(v):
+        if math.isnan(v) or (v == 0 and not ZERO_REAL):
             break
         out.append(v)
     return out
@@ -367,6 +373,14 @@ def self_test():
     set_upper_ends([Wo, Wn, W])
     assert Wo["end_max"] == -40.0 and classify(C, [Wo, Wn, W, D, C, R, Z])[0] == "overlapped"
     assert not same_gaps(Ci, dict(Ci))
+    # fix 5: a stored 0 among the needed gaps is missing (unknown end)
+    global ZERO_REAL
+    assert len(gaps_of(dict(row, ICI2="0"), 10)) == 1 and len(gaps_of(dict(row, ICI9="0.0"), 9)) == 8
+    Cz = mk(3, "o", 3.5, gaps_of({"ICI1": "0.2", "ICI2": "0.0", "ICI3": "0.2", "ICI4": "0.2"}, 5), 5.0, n=5)
+    assert classify(Cz, [W, D, Cz, R, Z])[0] == "coda end unknown"
+    ZERO_REAL = True
+    assert len(gaps_of(dict(row, ICI2="0"), 10)) == 9
+    ZERO_REAL = False
     # fix 2: cue [3.0, 3.8], wearer coda [2.9, 4.9] already running
     C2 = mk(3, "o", 3.0, [0.2] * 4, 5.0)
     Wr = mk(6, "w", 2.9, [0.2] * 10)
@@ -389,7 +403,7 @@ def self_test():
         assert classify(C, [W, D, C, Zx])[1]["y"] == 0, zs
         COVER_ANY = False
     print("checker self-test passed: incomplete gap vectors, wearer running into the cue, "
-          "exact IPI band edges, 30 s coverage rule")
+          "exact IPI band edges, 30 s coverage rule, stored 0 gaps")
 
 
 def main():
@@ -402,9 +416,11 @@ def main():
                     help="sensitivity: earlier float + EPS close-voice rule")
     ap.add_argument("--coverage-any", action="store_true",
                     help="sensitivity: earlier coverage rule (any later coda in the REC)")
+    ap.add_argument("--zero-gaps-real", action="store_true",
+                    help="sensitivity: earlier rule, a stored 0 ICI is a real 0 s gap")
     a = ap.parse_args()
-    global FLOAT_IPI, COVER_ANY
-    FLOAT_IPI, COVER_ANY = a.float_ipi, a.coverage_any
+    global FLOAT_IPI, COVER_ANY, ZERO_REAL
+    FLOAT_IPI, COVER_ANY, ZERO_REAL = a.float_ipi, a.coverage_any, a.zero_gaps_real
     if a.self_test:
         self_test()
         return
@@ -422,6 +438,7 @@ def main():
     print(f"incomplete rows (end unknown): {len(inc)} "
           + " ".join(f"{r['tag']}:{r['row']}(n={r['n']},gaps={len(r['gaps'])})" for r in inc))
     print(f"close-voice band: {'float + EPS (sensitivity)' if FLOAT_IPI else 'exact Fraction'}")
+    print(f"gap rule: {'stored 0 ICI is a 0 s gap (earlier rule, sensitivity)' if ZERO_REAL else 'stored 0 ICI is missing (post hoc fix 5)'}")
     print(f"coverage rule: {'any later coda (earlier rule, sensitivity)' if COVER_ANY else 'a coda within 30 s after the horizon (post hoc fix 4)'}")
     print(f"flagged cross-view duplicate rows: {sum(r['flag'] for r in rows)}")
     for period, keep in (("development", lambda d: d in DEV), ("later (spent)", lambda d: d not in DEV)):

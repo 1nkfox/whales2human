@@ -2652,7 +2652,42 @@ python3 -I experiments/chorus_join_check.py --self-test
 Both self-tests cover the post hoc review fixes (see the
 [revisions](../theories/current/chorus-join.md#post-hoc-revisions-after-review)).
 
-**Current version (post hoc review fixes 1–4 applied).** Fix 4 (post
+**Current version (post hoc review fixes 1–5 applied).** Fix 5 (post
+hoc) treats a stored 0 among `ICI1`–`ICI(nClicks−1)` as a missing gap
+(unknown coda end). The scorer prints `Gap rule: post hoc, a stored 0
+ICI is missing`, 14 incomplete gap vectors (2 wearer; sw061b row 396
+now has 39 recoverable gaps), and the 30 s coverage comparison
+`development 1 (0 overlapped), later 0`. Development 1,876 = 1,670
+excluded (682 coda end unknown, of which 603 blocked only by a
+non-wearer incomplete coda that started more than 30 s before t0; 558
+no recent wearer coda; 185 cue overlaps wearer coda; 35 other voice
+still calling; 10 close voice; 0 partner overlaps wearer coda; 133
+wearer already calling; 66 + 1 duplicates) + 206 retained (14
+overlapped, 192 single; 193 known, 13 unknown), later 634 = 559 + 75
+(5 coda end unknown; 64 known). Known development cases: overlapped
+3/13 and single 61/180. Expect a date-mean Brier gain of −0.005826678
+(2/6 dates positive, coefficient positive in 1/6 folds), a
+tag-stratified MH difference of −0.084201633 (date bootstrap 95%
+−0.1895 to +0.2414; date-stratified −0.084029514), shuffle p = 0.9810,
+a dominant-date refit (2015-03-02, 75 cases) gain of −0.006908855 with
+MH +0.006205251, coverage bounds −0.003101100 / −0.080039787
+(unknown = 1) and −0.006087466 / −0.073589979 (unknown = 0), the
+close-succession class 12/17 (MH overlapped − close −0.468292683), the
+secondary later-date mean gain −0.001807486 and `VERDICT (development):
+evidence gap` (one date with ≥ 5/≥ 5; 13 overlapped known). The
+checker writes the same 2,510 dispositions and the same numbers to
+nine decimals; with `--shuffles 1000` it gives p = 0.981 (981/1000). Adding
+`--zero-gaps-real` to either script reruns the earlier gap rule and
+reproduces the after-fixes-1–4 dispositions and numbers below exactly.
+Diagnostics (`--diagnostics`): consecutive pairs 786, IPI difference
+> 0.10 ms in 419 (same `Whale` label 154/448, different 265/338); 193
+known cases on 121 anchors (13 overlaps on 7); first cue per anchor
+overlapped 0/4 vs single 47/117 (MH −0.453614710); position 1 single
+47/117; position ≥ 2 overlapped 3/13 vs single 14/63 (MH by tag
+−0.063195329, by tag × position −0.096590909).
+
+**Earlier version (after post hoc fixes 1–4, before fix 5; kept
+visible).** Fix 4 (post
 hoc) requires another annotated coda on the same tag and REC within
 30 s after the horizon for a known non-reply. The scorer prints
 `Coverage rule: post hoc, a coda within 30 s after the horizon. Known
