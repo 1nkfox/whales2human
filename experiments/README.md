@@ -467,6 +467,57 @@ peaks name the sensor, tick, RMS/background ratio and competing
 peak offset. Buoy lookup uses Tetra-A at 100 kHz on each recorder
 from 852 to 874 seconds, hashing little-endian float32 bytes.
 
+## Spectra across receivers
+
+[T-202](../theories/failed/sensor-shape.md) · [Plan](sensor-shape-plan.md)
+· [Scorer](sensor_shape.py). Use the original files outside the
+checkout. Tested with Python 3.14.7 and libsndfile 1.2.2.
+
+For [S04](../SOURCES.md#s04-may-recordings), take both the first-sheet
+workbooks and the corresponding mono FLACs in the linked public
+folders. Download `sw140a_Coda_{2,3,15,16}` and
+`sw140b_Coda_{19,21,26}`, one .xls and .flac per stem, to the same
+directory D. [Exact names and SHA-256](sensor-shape.sha256).
+Include the three b files omitted in the launch replay. The code
+matches rows automatically. Leave the worksheets in original order.
+
+```sh
+D="$HOME/whales2human-inputs/T202"
+mkdir -p "$D"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.3 scipy==1.18.1 soundfile==0.14.0 xlrd==2.0.2
+# Put the 14 S04 files in D before running this line.
+"$P" -I experiments/sensor_shape.py "$D" --details
+```
+
+For [S09](../SOURCES.md#s09-whalesonic), only two files from the
+[bottom manifest](bottom-pressure.sha256) are required (about
+614 MB). The two arms can run separately. Both verify hashes.
+
+```sh
+url=https://libdrive.ethz.ch/public.php/dav/files/teraP2NGnZWWSAi/BottomHydrophones/flac
+for day in 19 21; do
+  file="2023-12-$day--22-00-00.flac"
+  curl -fLsS --retry 2 "$url/$file" -o "$D/$file" || exit 1
+done
+"$P" -I experiments/sensor_shape.py "$D" --north --details
+```
+
+Expect 9 + 13 timing links. R compares the same click across sensors,
+C different clicks on one sensor, X exchanged links across sensors.
+The first `both primary` line gives 0/4 wins against each, median
+R/C 1.059975. Ignoring roles gives 2 and 1 wins in 10 comparisons.
+Norway gives 14/18 and 28/29 against C, 16/18 and 29/29 against X,
+equal-date R/C .756576. Strict and short are separate sensitivities.
+
+`link` prints files, one-based worksheet rows including the header,
+focal flags, length, worst gap discrepancy and onset residual in
+60 kHz ticks. `case` gives the two linked row pairs or path IDs
+and two triples of 50 kHz ticks from file start, rule and usable
+index count, then distances and ratios. `index` shows minimum peak
+to background ratio, clipping flag and shifted ratio.
+
 ## Clip boundary check
 
 [T-133](../theories/failed/window-timing.md) asks whether an isolated excerpt's length can give away a marked ending. Use the [S01 file](#start-with-one-file) and [S07 audio](../SOURCES.md#s07-wham-clips). This is a historical archive test. [First plan](window-check-plan.md) · [Length-blind lookup](window-identity-plan.md) · [Later challenges](window-guard-plan.md).
@@ -737,6 +788,12 @@ files for 14_114b, 14_119b, 15_061b, 15_078a, 15_085a, 15_090a and
 and [S58B](../SOURCES.md#s58b-spectral-labels) tables as follows.
 All inputs are SHA-256 checked. Tested on Python 3.14.8.
 
+## Sustained order
+
+[T02 · lead runs](lead-runs/README.md) tests the next two pairs after
+a switch, revisits the earlier entry forecast and audits source assignments
+on two receivers and in audio. [Verdict and limitations](../theories/failed/sustained-lead.md).
+
 ## Paired opening test
 
 [Plan](paired-opening-plan.md) · [analysis](paired_opening.py) · [results](../theories/current/paired-opening.md).
@@ -783,56 +840,65 @@ in seconds, baseline and updated quick probabilities, and Brier
 saving. Audio rows give recording, row pair, minimum within-series
 and maximum between-series correlations. Remote sheets have no header.
 
-## Spectra across receivers
+## Buzz peaks and pitch
 
-[T-202](../theories/failed/sensor-shape.md) · [Plan](sensor-shape-plan.md)
-· [Scorer](sensor_shape.py). Use the original files outside the
-checkout. Tested with Python 3.14.7 and libsndfile 1.2.2.
-
-For [S04](../SOURCES.md#s04-may-recordings), take both the first-sheet
-workbooks and the corresponding mono FLACs in the linked public
-folders. Download `sw140a_Coda_{2,3,15,16}` and
-`sw140b_Coda_{19,21,26}`, one .xls and .flac per stem, to the same
-directory D. [Exact names and SHA-256](sensor-shape.sha256).
-Include the three b files omitted in the launch replay. The code
-matches rows automatically. Leave the worksheets in original order.
+[T-119](../theories/failed/buzz-peaks.md) · [Plan and correction](buzz-peaks-plan.md)
+· [Clock check](buzz_clock_check.py) · [Forecast](buzz_peaks.py).
+Use [S101B](../SOURCES.md#s101b-buzz-tables) Data Sheet 1 for the model.
+Only the clock check needs [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+and the packages beyond NumPy. Both scripts check input hashes.
+Tested on macOS with Python 3.14.7. Run from the repository root.
 
 ```sh
-D="$HOME/whales2human-inputs/T202"
-mkdir -p "$D"
+D="$(mktemp -d)"
+curl -fsSL --retry 2 'https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1' -o "$D/buzz.zip"
+curl -fsSL --retry 2 'https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd' -o "$D/Manuscript_mtab_etab.Rd"
 python3 -m venv "$D/env"
 P="$D/env/bin/python"
-"$P" -m pip install numpy==2.5.3 scipy==1.18.1 soundfile==0.14.0 xlrd==2.0.2
-# Put the 14 S04 files in D before running this line.
-"$P" -I experiments/sensor_shape.py "$D" --details
+"$P" -m pip install numpy==2.5.5 rdata==1.1.0 pandas==3.1.2 xarray==2026.12.0
+"$P" -I experiments/buzz_clock_check.py "$D/buzz.zip" "$D/Manuscript_mtab_etab.Rd"
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --details
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --test --details
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --compare-clocks --details
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --test --details --attachment
 ```
 
-For [S09](../SOURCES.md#s09-whalesonic), only two files from the
-[bottom manifest](bottom-pressure.sha256) are required (about
-614 MB). The two arms can run separately. Both verify hashes.
+The clock check recovers one origin per tag by subtracting elapsed
+seconds from UTC in every minute row. Compare its `offset_s` with
+`CORRECTION` in the scorer. Expect −7200, −7200, −7200, −282, 0, 0, +5
+in printed tag order. Each of the last two columns sums the smaller
+of the two counts of starts per minute, divided by the number of
+covered buzz starts for that clock. Count only bins with known
+`nBUZZ`, including their left edge and excluding their right edge.
+For 186b expect 278/278 with the correction and 264/278 without it.
 
-```sh
-url=https://libdrive.ethz.ch/public.php/dav/files/teraP2NGnZWWSAi/BottomHydrophones/flac
-for day in 19 21; do
-  file="2023-12-$day--22-00-00.flac"
-  curl -fLsS --retry 2 "$url/$file" -o "$D/$file" || exit 1
-done
-"$P" -I experiments/sensor_shape.py "$D" --north --details
-```
+The first forecast command uses only 2005 (294 cases, peak slope
+−.00179401). The second includes the two previously scored 2017
+dates. Expect 202 test cases, context .01638285, peaks .01635811,
+101 closer and 101 worse, rotation tail .316. The hindsight bounds
+are 2.273664% and 0.000469%. The post hoc adjacency check has
+37 cases, 23 closer and rotation tail .400.
 
-Expect 9 + 13 timing links. R compares the same click across sensors,
-C different clicks on one sensor, X exchanged links across sensors.
-The first `both primary` line gives 0/4 wins against each, median
-R/C 1.059975. Ignoring roles gives 2 and 1 wins in 10 comparisons.
-Norway gives 14/18 and 28/29 against C, 16/18 and 29/29 against X,
-equal-date R/C .756576. Strict and short are separate sensitivities.
+Each `case` line gives clock shift in seconds (0 for primary), table
+IDs for B, previous B and A, seconds since A ended, observed square
+root of pitch variance, four forecasts and the last two squared errors.
+`skip` gives the first failed check for a B row. Hours past 23 continue
+from deployment midnight. For `case 0 sw17_182b_84` expect previous B
+`sw17_182b_83`, A `sw17_182a_78`, 89.5 s and .07189672 vs .07190250.
 
-`link` prints files, one-based worksheet rows including the header,
-focal flags, length, worst gap discrepancy and onset residual in
-60 kHz ticks. `case` gives the two linked row pairs or path IDs
-and two triples of 50 kHz ticks from file start, rule and usable
-index count, then distances and ratios. `index` shows minimum peak
-to background ratio, clipping flag and shifted ratio.
+`--compare-clocks` runs both selections. Each `donor` row gives the
+shift, B, status, old and new A, and both ages on corrected clocks.
+At shift zero expect 150 unchanged, 39 changed, 20 lost and 13 added
+on test dates. The last command reproduces the [superseded run](https://github.com/ildarshidullin-png/whales2human/blob/8887e3012578096a57d7defc939191bed4618267/theories/failed/buzz-peaks.md)
+(209 test cases, .01693465 vs .01694876, rotation tail .954).
+Omit `--details` for summaries.
+
+A separate Codex reconstruction used integer microseconds, SQL joins
+and augmented least squares. All 496 corrected primary triples matched.
+Outcomes and four forecasts agreed within 10⁻¹² at printed precision.
+The attachment replay matched the original detailed output byte for
+byte. These checks use the same recordings. The commands above run
+the published analysis.
 
 ## Contributions
 
