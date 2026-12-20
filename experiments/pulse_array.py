@@ -73,6 +73,11 @@ def channel(raw):
     return t, leading, y[t[:, None] + np.arange(-MS, 10*MS)]
 
 
+def similarity(a, b):
+    """Two 200-sample unit vectors, allowing ±64 samples relative delay."""
+    return abs(np.correlate(a, b, "full")[135:264]).max()
+
+
 def link(left, right, shift=0):
     """One-to-one matches based on the leading waveform, blind to pulse lags."""
     times, templates, _ = left
@@ -82,8 +87,7 @@ def link(left, right, shift=0):
         a, b = np.searchsorted(other, t + shift + np.array([-55, 55])*MS)
         if b <= a:
             continue
-        scores = [abs(np.correlate(templates[i], wave, "full")[135:264]).max()
-                  for wave in alternatives[a:b]]
+        scores = [similarity(templates[i], wave) for wave in alternatives[a:b]]
         j = int(np.argmax(scores))
         if scores[j] >= .70:
             matches.append((i, j+a, scores[j]))
@@ -208,7 +212,12 @@ def measure(times, waves, details, rotations):
             counts["persistent"] += 1
             if details:
                 print("persistent, samples", *times[i], "peak ms", *(1+peak/MS).round(4),
-                      "height", *height.round(4))
+                      "height", *height.round(5))
+                heads = waves[i, :, MS-100:MS+100]
+                a, b, d = heads / np.linalg.norm(heads, axis=1)[:, None]
+                print("leading similarity", round(float(similarity(a, b)), 4),
+                      round(float(similarity(a, d)), 4),
+                      "ch5 peak ms", round(float(1+main[0][i, 2]/MS), 4))
                 for wave, rival in zip(curves, peak[::-1]):
                     peaks = find_peaks(wave)[0]
                     near = peaks[abs(peaks-rival) <= .05*MS]
