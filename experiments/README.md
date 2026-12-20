@@ -120,15 +120,17 @@ The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 1
 
 ## Recipient latency (T-80)
 
-The exploratory recipient next-start test is documented in [the frozen plan](recipient-latency-plan.md) and [result](../theories/failed/recipient-latency.md). With the pinned S01 CSV outside the checkout:
+The retrospective recipient next-start test is documented in [the frozen plan](recipient-latency-plan.md) and [result](../theories/failed/recipient-latency.md). The observed 10-s return selects the recipient role; this is not a real-time forecast at click five. With the pinned S01 CSV outside the checkout:
 
 ```sh
 D="$HOME/whales2human-inputs"
 python3 -I experiments/recipient_latency.py "$D/S01/sperm-whale-dialogues.csv" --rows
+python3 -I experiments/recipient_latency.py "$D/S01/sperm-whale-dialogues.csv" --rows --exclude-disputed
 python3 -I experiments/recipient_latency.py --self-check
 ```
 
-Expected key results are 127 unique recipient starts, 24 fast and 103 slow cues, 63 starts within two seconds, an equal-date held-out gain of 0.046205 log², and a pooled fast coefficient of -0.669878. The result is inconclusive; see the result page for exclusions, uncertainty and counterexamples.
+The default preserves the original **127 unique recipient starts**, 24 fast and 103 slow cues, 63 starts within two seconds, gain 0.046205 log² and pooled coefficient -0.669878. The `--exclude-disputed` sensitivity excludes 41 cross-tag disputed wearer cues before pairing (only one reaches the candidate set), giving **126 unique starts**, 23/103 fast/slow, 62/126 short starts, gain 0.039539 log² and coefficient -0.601574. Both results are inconclusive; see the result page for exclusions, uncertainty and counterexamples.
+
 ## Third click forecast
 
 [T-88](../theories/failed/third-click.md) uses the [S01 file above](#start-with-one-file), checked by SHA-256. Use Python 3.11+ with the standard library. Run from the repository root, with `D` still set as above.

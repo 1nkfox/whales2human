@@ -7,6 +7,11 @@ Usage:
 The input is the pinned S01 release described in SOURCES.md. No packages or
 network access are needed. The plan and all frozen rules are in
 recipient-latency-plan.md.
+
+The analysis is retrospective: the first observed different-role return in the
+next 10 s selects the recipient role, and latest-cue deduplication also uses
+that return. It is not a real-time forecast at the fifth click. Use
+--exclude-disputed for the cross-tag wearer-assignment sensitivity.
 """
 import argparse
 import csv
@@ -28,6 +33,14 @@ TAG_DATE = {
     "sw085a": "2015-03-26",
     "sw090a": "2015-03-31",
 }
+# Load the other development views only to detect disputed cross-tag wearers.
+DEVELOPMENT_TAG_DATE = {
+    **TAG_DATE,
+    "sw106b": "2014-04-16", "sw114a": "2014-04-24",
+    "sw119b": "2014-04-29", "sw078b": "2015-03-19",
+    "sw078c": "2015-03-19", "sw090b": "2015-03-31",
+}
+DUPLICATE_GAP_TOLERANCE = .002
 
 
 def load_rows(path):
@@ -37,7 +50,7 @@ def load_rows(path):
     with path.open(encoding="utf-8-sig", newline="") as stream:
         for number, row in enumerate(csv.DictReader(stream), start=2):
             tag = row["REC"][:6]
-            if tag not in TAG_DATE:
+            if tag not in DEVELOPMENT_TAG_DATE:
                 continue
             n = int(row["nClicks"])
             gaps = [float(row[f"ICI{i}"]) for i in range(1, n)]
@@ -46,15 +59,34 @@ def load_rows(path):
             # Never let an annotated row end before its own annotated clicks.
             end = start + max(duration, sum(gaps))
             rows.append({
-                "date": TAG_DATE[tag], "tag": tag, "rec": row["REC"],
+                "date": DEVELOPMENT_TAG_DATE[tag], "tag": tag, "rec": row["REC"],
                 "row": number, "role": row["Whale"], "n": n,
                 "gaps": gaps, "start": start, "end": end,
             })
     return rows
 
 
+def disputed_wearer_rows(rows):
+    """Return row numbers with a cross-tag duplicate role-1 five-click view."""
+    by_date = defaultdict(list)
+    for row in rows:
+        if (row["role"] == "1" and row["n"] == 5
+                and len(row["gaps"]) == 4
+                and all(gap > 0 for gap in row["gaps"])):
+            by_date[row["date"]].append(row)
+    disputed = set()
+    for group in by_date.values():
+        for row in group:
+            if any(other["tag"] != row["tag"]
+                   and max(abs(a - b) for a, b in zip(row["gaps"], other["gaps"]))
+                   < DUPLICATE_GAP_TOLERANCE
+                   for other in group):
+                disputed.add(row["row"])
+    return disputed
+
+
 def candidates(rows):
-    """Build cue/recipient pairs and count each exclusion before deduplication."""
+    """Build retrospective pairs and count exclusions before deduplication."""
     by_recording = defaultdict(list)
     for row in rows:
         by_recording[row["rec"]].append(row)
@@ -113,8 +145,28 @@ def candidates(rows):
     return result, counts
 
 
+def candidates_with_disputed(rows, disputed_rows):
+    """Remove disputed role-1 cue rows without changing other cue logic."""
+    selected_disputed = {row["row"] for row in rows if row["row"] in disputed_rows}
+    result, counts = candidates(
+        [row for row in rows if row["row"] not in selected_disputed])
+    counts["role1_five"] += len(selected_disputed)
+    counts["disputed_wearer"] = len(selected_disputed)
+    return result, counts
+
+
+def analysis_pairs(rows, exclude_disputed, disputed_rows):
+    if not exclude_disputed:
+        return candidates(rows)
+    result, counts = candidates_with_disputed(rows, disputed_rows)
+    original_pairs, _ = candidates(rows)
+    print(f"Disputed wearer cues excluded before pairing: {counts['disputed_wearer']}; "
+          f"candidate pairs removed: {len(original_pairs) - len(result)}")
+    return result, counts
+
+
 def deduplicate(pairs):
-    """Keep the latest cue for each recipient start, never the shortest latency."""
+    """Retrospectively keep the latest cue for each observed recipient start."""
     latest = {}
     ordered = sorted(pairs, key=lambda pair: (
         pair["rec"], pair["recipient_row"], pair["fifth"], pair["cue_row"]
@@ -253,12 +305,26 @@ def self_check():
     ]
     unique, removed = deduplicate(candidates_)
     assert removed == 1 and unique[0]["cue_row"] == 3
-    print("self-check passed: regression recovery and latest-cue deduplication")
+    duplicate_rows = [
+        {"row": 1, "date": "d", "tag": "a", "role": "1", "n": 5,
+         "gaps": [.1, .1, .1, .1]},
+        {"row": 2, "date": "d", "tag": "b", "role": "1", "n": 5,
+         "gaps": [.1001, .1, .1, .1]},
+        {"row": 3, "date": "d", "tag": "c", "role": "1", "n": 5,
+         "gaps": [.2, .2, .2, .2]},
+    ]
+    assert disputed_wearer_rows(duplicate_rows) == {1, 2}
+    same_tag = [dict(duplicate_rows[0], row=4), dict(duplicate_rows[0], row=5)]
+    assert disputed_wearer_rows(same_tag) == set()
+    print("self-check passed: regression, deduplication and disputed-view detection")
 
 
-def analyze(path, show_rows=False):
-    rows = load_rows(path)
-    pairs, counts = candidates(rows)
+def analyze(path, show_rows=False, exclude_disputed=False):
+    all_rows = load_rows(path)
+    rows = [row for row in all_rows if row["tag"] in TAG_DATE]
+    disputed = disputed_wearer_rows(all_rows) if exclude_disputed else set()
+    print("Retrospective comparison: recipient role and latest-cue selection use the observed 10 s return.")
+    pairs, counts = analysis_pairs(rows, exclude_disputed, disputed)
     pairs, removed = deduplicate(pairs)
     counts["duplicate_targets_removed"] = removed
     counts["scored_unique_starts"] = len(pairs)
@@ -325,13 +391,15 @@ def main():
     parser.add_argument("dialogues", type=Path, nargs="?")
     parser.add_argument("--rows", action="store_true")
     parser.add_argument("--self-check", action="store_true")
+    parser.add_argument("--exclude-disputed", action="store_true",
+                        help="exclude cross-tag duplicate role-1 wearer cues before pairing")
     args = parser.parse_args()
     if args.self_check:
         self_check()
         return
     if not args.dialogues:
         parser.error("provide the S01 dialogue CSV or --self-check")
-    analyze(args.dialogues, args.rows)
+    analyze(args.dialogues, args.rows, args.exclude_disputed)
 
 
 if __name__ == "__main__":
