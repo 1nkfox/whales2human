@@ -144,7 +144,7 @@ def conditional(pairs):
     return expected, inside, tail
 
 
-def analyse(tags, tolerance=0.001, drop_ambiguous=True):
+def analyse(tags, tolerance=0.001, drop_ambiguous=True, *, dates=DATES):
     pairs, notes = [], []
     codes = sorted({tag[2:5] for tag in tags})
     for code in codes:
@@ -172,7 +172,7 @@ def analyse(tags, tolerance=0.001, drop_ambiguous=True):
                     any(min(u, v) < t < max(u, v) for t in starts[tag])
                     for tag, u, v in ((tag_a, x["t_a"], y["t_a"]), (tag_b, x["t_b"], y["t_b"])))
                 pairs.append({
-                    "date": DATES[code], "tag_a": tag_a, "tag_b": tag_b,
+                    "date": dates[code], "tag_a": tag_a, "tag_b": tag_b,
                     "x_row_a": x["row_a"], "x_row_b": x["row_b"], "y_row_a": y["row_a"], "y_row_b": y["row_b"],
                     "s_a_ms": f"{1000 * s_a:.1f}", "s_b_ms": f"{1000 * s_b:.1f}",
                     "first_gap_ms": f"{1000 * gap:.1f}", "d_diff_ms": f"{1000 * span:.1f}",
@@ -185,7 +185,7 @@ def analyse(tags, tolerance=0.001, drop_ambiguous=True):
                               / (2 * WINDOW + span)})
             removed = Counter(p["abstained"] for p in pairs[before:] if p["abstained"])
             clicks = sum(len(c["gaps_a"]) + 1 for c in calls)
-            notes.append(f"  {tag_a}+{tag_b} {DATES[code]}: offset {offset} s, {len(calls)} calls "
+            notes.append(f"  {tag_a}+{tag_b} {dates[code]}: offset {offset} s, {len(calls)} calls "
                          f"({clicks} clicks), {dropped} rows ambiguous, {len(pairs) - before} close pairs, "
                          f"abstained {dict(removed)}, matches at -30/+30 s: {decoys}")
     return pairs, notes
