@@ -151,3 +151,8 @@ how much good timing and average miscalibration contribute. Also
 summarize the fixed errors within the first continuous baseline block
 on both tags. S160W's mask can include post-exposure periods.
 No new fitted predictions, thresholds or changes to the decision.
+
+Also display the same errors among the 201 cases passing the existing
+100 m vertical proximity diagnostic. Separation may limit relevance.
+This post hoc subset can expose dependence on distant pairs, never
+rescue the prediction or establish hearing.
