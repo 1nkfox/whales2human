@@ -47,3 +47,12 @@ and beat the mean rotated loss. Nonpositive primary gain or failure to
 beat rotation retires the update given coverage. Other misses inconclusive.
 Report exclusions, individual errors, counterexamples, date sensitivity
 and a second calculation. No independent replication or causal claim.
+## Diagnostic after scoring
+
+The primary replay found 53 cases. Experiments 1 and 9 have no positive
+cue. Preserve the coverage verdict. Decompose the equal-experiment gain
+by flag, retaining the full denominator for each experiment. Also compare
+baseline and cue on experiments 3 and 8 alone, with the original fits.
+This asks whether the apparent saving comes from times with any observed
+buzz. It cannot rescue the hypothesis. Check how many ordered directions
+can change under rotation and enumerate the worst counterexample.
