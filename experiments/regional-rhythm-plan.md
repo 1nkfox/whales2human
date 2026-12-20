@@ -73,3 +73,22 @@ these retrospectively, without using future marks in probabilities.
 Run `python -I experiments/regional_rhythm.py INPUTS` for development,
 then add `--transfer` for the separate dates. Use the
 [launch hashes](inputs.sha256) and S19A hash. No source files in Git.
+
+## Before rates or forecasts · T-204
+
+Schema check after the plan found 36 Pacific rows dated only to 1992.
+Use the date field, keeping year-only rows for pooling alone. Row 24206
+has an extra positive interval but is labelled two clicks and ineligible
+either way. Use reported counts. Keep missing clan as a separate group.
+
+Use nanoseconds rounded per interval. A recent flag fraction includes
+only prefixes reaching five by issue. Audit conflicts for every start
+in the 20 s history through issue and B's entire target, using all marks
+in that recording. Challenge roles by matching to the S19A table on
+tag, start and all gaps within 1 ms for last B, cue and target. The
+match is retrospective. Report both directions of B's previous flag
+and evaluate persistence alone (75% for previous class). Use the T-37
+pressure and pitch indexing, last sample strictly before A. Fit the
+motion pair on complete windows only. Delete dates from scored means
+and separately refit without the largest development group. All
+challenges are descriptive and cannot promote a failed primary rule.
