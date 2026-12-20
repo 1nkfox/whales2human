@@ -28,6 +28,8 @@ PRIMARY_TAGS = {
     "2015-03-31": "sw090a",
 }
 DATE_BY_TAG = {tag: date for date, tag in PRIMARY_TAGS.items()}
+HERE = Path(__file__).resolve().parent
+MAY_ROLE_EXCLUSIONS = {"sw140b_Coda_27", "sw143a_Coda_8"}
 
 
 @dataclass(frozen=True)
@@ -139,6 +141,54 @@ def load_calls(source, path):
     return calls, counts
 
 
+def load_may(folder):
+    import xlrd
+
+    counts = Counter()
+    calls = []
+    manifest = HERE / "inputs.sha256"
+    entries = []
+    for line in manifest.read_text().splitlines():
+        checksum, name = line.split(maxsplit=1)
+        if name.startswith("S04/") and name.endswith(".xls"):
+            entries.append((checksum, name))
+    for checksum, name in sorted(entries):
+        path = folder / Path(name).name
+        if hashlib.sha256(path.read_bytes()).hexdigest() != checksum:
+            raise ValueError(f"{path.name} differs from the release in SOURCES.md")
+        counts["launch_sheets"] += 1
+        sheet = xlrd.open_workbook(str(path)).sheet_by_index(0)
+        roles = sheet.col_values(1)[1:]
+        if path.stem in MAY_ROLE_EXCLUSIONS or not set(roles) <= {0, 1}:
+            counts["excluded_role_screen_sheets"] += 1
+            counts["excluded_sheet_rows"] += sheet.nrows - 1
+            continue
+        counts["usable_sheets"] += 1
+        date = "2018-05-23" if path.stem.startswith("sw143") else "2018-05-20"
+        for index in range(1, sheet.nrows):
+            row = sheet.row_values(index)
+            counts["primary_rows"] += 1
+            times = tuple(Decimal(str(value)) for value in row[4:] if value != "")
+            if len(times) < 3:
+                counts["fewer_than_three_clicks"] += 1
+                continue
+            gaps = tuple(later - earlier for earlier, later in zip(times, times[1:]))
+            if any(gap <= 0 for gap in gaps):
+                counts["nonpositive_internal_gap"] += 1
+                continue
+            calls.append(Call(
+                row=index + 1,
+                date=date,
+                recording=path.stem,
+                role=str(int(row[1])),
+                onset=times[0],
+                gaps=gaps,
+                times=times,
+            ))
+            counts["usable_calls"] += 1
+    return calls, counts
+
+
 def opportunities(calls, counts):
     by_recording = defaultdict(list)
     for call in calls:
@@ -211,7 +261,7 @@ def match(exposed, controls, counts):
     return matches, abstained
 
 
-def summarize(matches):
+def summarize(matches, source):
     total = len(matches)
     hits = sum(match.exposed.outcome for match in matches)
     expected = sum((match.expected for match in matches), Fraction(0))
@@ -249,7 +299,15 @@ def summarize(matches):
         and all(value is not None and value > 0 for value in leave_one_out.values())
         and sign_flip_p < Fraction(1, 20)
     )
-    verdict = "candidate" if candidate else ("failed" if advantage <= 0 else "inconclusive")
+    if source == "may":
+        if advantage <= 0:
+            verdict = "failed_transfer"
+        elif total >= 10 and all(group["difference"] > 0 for group in dates.values()):
+            verdict = "directionally_consistent"
+        else:
+            verdict = "inconclusive"
+    else:
+        verdict = "candidate" if candidate else ("failed" if advantage <= 0 else "inconclusive")
     return {
         "n": total,
         "hits": hits,
@@ -263,7 +321,7 @@ def summarize(matches):
 
 
 def print_report(source, counts, exposed, controls, matches, abstained, details):
-    result = summarize(matches)
+    result = summarize(matches, source)
     print(f"Source: {source}; usable calls: {counts['usable_calls']}; focal calls: {counts['focal_calls']}")
     print(f"Exposed: {len(exposed)}; matched: {result['n']}; abstained: {len(abstained)}")
     print("Exclusions: " + ", ".join(f"{key}={value}" for key, value in sorted(counts.items())))
@@ -335,12 +393,13 @@ def main():
     inputs = parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument("--dominica", type=Path)
     inputs.add_argument("--birth", type=Path)
+    inputs.add_argument("--may", type=Path)
     parser.add_argument("--details", action="store_true")
     parser.add_argument("--csv", type=Path, help="Write every matched row and its controls")
     args = parser.parse_args()
-    source = "dominica" if args.dominica else "birth"
-    path = args.dominica or args.birth
-    calls, counts = load_calls(source, path)
+    source = "dominica" if args.dominica else ("birth" if args.birth else "may")
+    path = args.dominica or args.birth or args.may
+    calls, counts = load_may(path) if source == "may" else load_calls(source, path)
     exposed, controls = opportunities(calls, counts)
     matches, abstained = match(exposed, controls, counts)
     print_report(source, counts, exposed, controls, matches, abstained, args.details)

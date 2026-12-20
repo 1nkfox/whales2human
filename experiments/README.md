@@ -85,7 +85,7 @@ The script rotates outcomes cyclically within each recording, preserving their o
 
 ## Overlap entry and early endings
 
-[T-42](../theories/failed/overlap-ending.md) tested whether a different role entering an ongoing coda predicted at most two further focal clicks. The apparent unmatched excess disappeared beside controls matched on recording, role, click number, elapsed time, previous pace and feasible cue offset. Use the S01 and S05 files already identified above; the script checks their hashes and needs no third-party package.
+[T-42](../theories/failed/overlap-ending.md) tested whether a different role entering an ongoing coda predicted at most two further focal clicks. The apparent unmatched excess disappeared beside controls matched on recording, role, click number, elapsed time, previous pace and feasible cue offset. Use the S01, S04 and S05 files already identified above; the script checks their hashes. S01 and S05 need no third-party package. S04 needs `xlrd==2.0.2` in an isolated environment.
 
 ```sh
 python3.11 -I experiments/overlap_ending.py \
@@ -94,9 +94,13 @@ python3.11 -I experiments/overlap_ending.py \
 python3.11 -I experiments/overlap_ending.py \
   --birth "$D/S05/Haifa_annotations.csv" \
   --csv experiments/overlap-ending-birth.csv
+python3.11 -m venv "$D/t42-env"
+"$D/t42-env/bin/python" -m pip install xlrd==2.0.2
+"$D/t42-env/bin/python" -I experiments/overlap_ending.py \
+  --may "$D/S04" --csv experiments/overlap-ending-may.csv
 ```
 
-Expect **114/132 versus 114.8333 expected** in S01 and **558/612 versus 558.8333** in S05. The two committed manifests reproduce every matched focal row, outcome, expectation and control locator. Add `--details` for all misses and abstentions. The [frozen plan](overlap-ending-plan.md) preserves the decision thresholds and the later checksum correction.
+Expect **114/132 versus 114.8333 expected** in S01, **558/612 versus 558.8333** in S05 and **15/19 versus 15.0000** in S04. The three committed manifests reproduce every matched focal row, outcome, expectation and control locator. Add `--details` for all misses and abstentions. The [original plan](overlap-ending-plan.md) preserves the decision thresholds and checksum correction; the [May plan](overlap-ending-may-plan.md) froze the two-date transfer before scoring.
 
 ## Fourth click
 

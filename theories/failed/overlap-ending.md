@@ -10,8 +10,9 @@ At the first onset of a different local role strictly inside an ongoing focal co
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [S01](../../SOURCES.md#s01-dominica-dialogues), seven development dates | 156 / 132 | **114 / 132** | **114.83** | **−0.0063** | 131/156 vs 4,286/5,985 |
 | [S05](../../SOURCES.md#s05-birth-encounter), one 2023 encounter | 692 / 612 | **558 / 612** | **558.83** | **−0.0014** | 617/692 vs 9,828/12,920 |
+| [S04](../../SOURCES.md#s04-may-recordings), two May 2018 dates | 24 / 19 | **15 / 19** | **15.00** | **0.0000** | 19/24 vs 682/1,005 |
 
-The unmatched fractions suggested **12.36 percentage points** more early endings after entry in S01 and **13.09 points** in S05. The matched differences were instead **−0.63** and **−0.14 points**. The ordinary timing of a coda, rather than the entry, accounts for the apparent association in these annotations.
+The unmatched fractions suggested **12.36 percentage points** more early endings after entry in S01, **13.09 points** in S05 and **11.31 points** in S04. The matched differences were instead **−0.63**, **−0.14** and **0.00 points**. The ordinary timing of a coda, rather than the entry, accounts for the apparent association in these annotations.
 
 For S01, six dates contributed matched events. The one-sided exact whole-date sign-flip result was **p = 0.6875**. Leaving out each contributing date changed the advantage from **−0.0380 to +0.0013**; none met the preregistered candidate conditions. S05 has one encounter and no independent date-level uncertainty estimate.
 
@@ -26,6 +27,8 @@ For S01, six dates contributed matched events. The one-sided exact whole-date si
 
 The fourth development date, 2014-04-24, had no matched exposed event.
 
+The later [May transfer plan](../../experiments/overlap-ending-may-plan.md), commit `dc89003b65d23228969cd51743f32cdae436c7b2`, froze the same rule before reading S04 outcomes. May 20 gave **9/13 versus 9.00 expected** and May 23 **6/6 versus 6.00**. Leaving either date out preserves zero. Two dates cannot meet the original three-date candidate floor; this is a failed transfer under the preregistered `advantage <= 0` rule, not a significance claim.
+
 ## Frozen test and exclusions
 
 The [plan](../../experiments/overlap-ending-plan.md) was committed as `f8105fed0b2215c721370dd36c14bc8d449b84db` before outcome scoring. It fixed the following rules.
@@ -35,9 +38,9 @@ The [plan](../../experiments/overlap-ending-plan.md) was committed as `f8105fed0
 - Controls share recording, focal role and `k`; elapsed time differs by at most 100 ms and pace by at most 10 ms. A control has no different-role entry in its gap and lasts at least the exposed cue offset, allowing a pseudo-cue at the same point while it is ongoing. A control coda has no earlier exposed gap.
 - Rank by elapsed difference plus four times pace difference, then source row. Take the nearest three; without one, abstain. The primary score is observed early endings minus the mean matched expectation.
 
-S01 had 2,442 rows on the selected recorders: 2,435 usable calls and 2,401 eligible focal calls. Of 156 exposed gaps, **24 abstained** without a control, leaving 132. S05 had 5,731 rows: three had nonpositive internal gaps and one had fewer than three clicks, leaving 5,727 usable calls and 5,695 focal calls. Of 692 exposed gaps, **80 abstained**, leaving 612. Multiple comparisons and control reuse remain within recordings and dates; they are not independent trials.
+S01 had 2,442 rows on the selected recorders: 2,435 usable calls and 2,401 eligible focal calls. Of 156 exposed gaps, **24 abstained** without a control, leaving 132. S05 had 5,731 rows: three had nonpositive internal gaps and one had fewer than three clicks, leaving 5,727 usable calls and 5,695 focal calls. Of 692 exposed gaps, **80 abstained**, leaving 612. For S04, 10 of 27 launch sheets failed the frozen role screen, excluding 359 rows before scoring. The remaining 17 sheets supplied 399 usable calls and 396 focal calls. Of 24 exposed gaps, **five abstained**, leaving 19. Multiple comparisons and control reuse remain within recordings and dates; they are not independent trials.
 
-The [S01 manifest](../../experiments/overlap-ending-dominica.csv) and [S05 manifest](../../experiments/overlap-ending-birth.csv) list every matched focal row, entering row, outcome, exact expectation and all control rows and outcomes. They include all **18 S01 misses** and **54 S05 misses**. For example, S01 row 254 had more than two clicks remaining although all three matched controls (rows 239, 258 and 259) ended early. Row 3163 also missed while its control, row 3162, ended early. Source row numbers include the header as row one.
+The [S01 manifest](../../experiments/overlap-ending-dominica.csv), [S05 manifest](../../experiments/overlap-ending-birth.csv) and [S04 manifest](../../experiments/overlap-ending-may.csv) list every matched focal row, entering row, outcome, exact expectation and all control rows and outcomes. They include all **18 S01 misses**, **54 S05 misses** and **four S04 misses**. For example, S01 row 254 had more than two clicks remaining although all three matched controls (rows 239, 258 and 259) ended early. Row 3163 also missed while its control, row 3162, ended early. In S04 `sw140a_Coda_16`, row 3 continued although controls 7, 5 and 9 all continued too, illustrating a matched non-ending rather than a response. Source row numbers include the header as row one.
 
 No threshold or matching rule changed after scoring. The first detailed S01 report encountered a single-date leave-one-out formatting error; the reporting fix preceded the complete S05 run and did not change the score. CSV output was added to expose the row-level evidence.
 
@@ -45,7 +48,9 @@ No threshold or matching rule changed after scoring. The first detailed S01 repo
 
 A second standard-library implementation constructed the opportunities and controls from the frozen plan without reading the primary script. It matched every one of the **132 S01** and **612 S05** focal keys, including recording, date, click position, outcome, ordered control rows, control outcomes and reduced expected fractions. There were no one-sided keys.
 
-The first independent S05 run accidentally omitted each coda's final positive ICI and therefore produced only 304 matches. Correcting that parser gave the 612-row agreement above; the primary rule and result did not change. This check also detected the truncated checksum in the plan commit. The full value in `experiments/inputs.sha256` and the current plan matches the downloaded source. These are independent calculations on the same annotations, not new encounters.
+The first independent S05 run accidentally omitted each coda's final positive ICI and therefore produced only 304 matches. Correcting that parser gave the 612-row agreement above; the primary rule and result did not change. This check also detected the truncated checksum in the plan commit. The full value in `experiments/inputs.sha256` and the current plan matches the downloaded source.
+
+A separate May implementation agreed on all **19/19 matched focal keys**, entering rows, outcomes, ordered controls and exact expectations. Its initial unmatched pool retained 17 no-entry gaps that occurred after an earlier exposure. Removing them under the frozen no-earlier-exposure rule reconciled the secondary denominator to **1,005 controls, 682 early endings**; the primary zero advantage was unchanged. These are independent calculations on the same annotations, not new encounters.
 
 ## What this does not settle
 
@@ -55,7 +60,7 @@ A stronger future test needs independently assigned sources, documented recordin
 
 ## Reproduce
 
-Use Python 3.11 or newer and keep source material outside the checkout. The script checks the launch SHA-256 values and uses only the standard library.
+Use Python 3.11 or newer and keep source material outside the checkout. The script checks the launch SHA-256 values. S01 and S05 use only the standard library; S04 additionally requires `xlrd==2.0.2` in an isolated environment.
 
 ```sh
 D="$HOME/whales2human-inputs"
@@ -65,6 +70,10 @@ python3.11 -I experiments/overlap_ending.py \
 python3.11 -I experiments/overlap_ending.py \
   --birth "$D/S05/Haifa_annotations.csv" \
   --csv experiments/overlap-ending-birth.csv
+python3.11 -m venv "$D/t42-env"
+"$D/t42-env/bin/python" -m pip install xlrd==2.0.2
+"$D/t42-env/bin/python" -I experiments/overlap_ending.py \
+  --may "$D/S04" --csv experiments/overlap-ending-may.csv
 ```
 
 Expected primary lines:
@@ -72,6 +81,7 @@ Expected primary lines:
 ```text
 Matched primary: 114/132 vs 114.8333 expected; advantage=-0.006313; sign-flip p=0.687500; verdict=failed
 Matched primary: 558/612 vs 558.8333 expected; advantage=-0.001362; sign-flip p=1.000000; verdict=failed
+Matched primary: 15/19 vs 15.0000 expected; advantage=+0.000000; sign-flip p=1.000000; verdict=failed_transfer
 ```
 
-Add `--details` to print every matched and abstained exposed row. [S01 and S05 credits and original terms](../../SOURCES.md) apply; no source CSV is included here.
+Add `--details` to print every matched and abstained exposed row. [S01, S04 and S05 credits and original terms](../../SOURCES.md) apply; no source spreadsheet or CSV is included here.
