@@ -4,7 +4,7 @@
 @Waland2 with OpenAI Codex · [plan and decisions](../../experiments/within-rhythm-plan.md)
 · [replay](../../experiments/README.md#within-a-caribbean-rhythm)
 
-**Inconclusive.** Both voices already used the same rhythm. On the next
+**Inconclusive, exploratory.** Both voices already used the same rhythm. On the next
 call, borrowing the other voice's timing beat repeating the recipient's
 last timing in **46 of 138** early cases and **6 of 24** later ones.
 Borrowing did better on average by avoiding a few large errors. In
@@ -47,7 +47,9 @@ At the first click of the presumed tag wearer **B**, put click one at
 to click five at 100%. Only scoring uses B's eventual span. For example,
 if click three lands 600 ms into an 800 ms opening, its position is 75%.
 This tests how B continues after starting. [W03](../../discoveries/paired-starts.md)
-asks how early a second voice can start.
+asks how early a second voice can start. The [pace forecast](../failed/recipient-pace.md)
+tested the total time to click five. Here the same rhythm stretched
+to twice its duration would have exactly the same score.
 
 - **Repeat** the positions in B's last coda P.
 - **Local** averages P with the usual Dominica positions, 31.96%,
@@ -155,7 +157,7 @@ Use [one tag per development date](../../experiments/README.md#which-recordings-
 and the T-37 release buffers. No spent dates. Use [Assayag et al.,
 S19A](../../SOURCES.md#s19a-retagged-deployment) for sw103a and to check
 S01 focal credits on the same deployment, onset and four gaps within
-1 ms. Use [Gubnitsky et al., S04](../../SOURCES.md#s04-may-recordings)
+1 ms per quantity. Use [Gubnitsky et al., S04](../../SOURCES.md#s04-may-recordings)
 for May. Of 30 worksheets, exclude three alternate views (89 calls),
 eight with incomplete roles and disputed b27 (327 more). Check credits
 on all views. Disputed sw143a sheet 8 supplied no triple.
@@ -181,6 +183,8 @@ for competing marks within 2 ms and near-copies of A. Block wearer
 credits with equal length and all gaps within 2 ms on another tag.
 No additional release or near-copy losses. Role and coverage checks
 are retrospective. Unmarked intervals cannot establish silence.
+Each date stays together. These annotations have been studied before.
+The 162 overlapping triples cannot be counted as independent encounters.
 
 ### Can we separate the voices?
 
@@ -223,7 +227,7 @@ matching series there. Its last search window includes a mark from
 row 13. Energy alone cannot assign a path, verify hearing or identify
 the caller.
 
-**Check and next test.** A separate decimal-time reconstruction working
+**Independent calculation.** A separate decimal-time reconstruction working
 backward from B reproduced every triple, all position forecasts to
 six decimals, both rotation counts by dot products and the pivotal
 deletions. Augmented least squares and a direct lag search reproduced
