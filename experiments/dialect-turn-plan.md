@@ -1,0 +1,102 @@
+# Does a locally characteristic click order predict more turning?
+
+@Waland2 with OpenAI Codex · 2026-12-20 · exploratory · before scoring
+
+[W03](../discoveries/paired-starts.md) motivates asking what a listener
+could do **after** the rhythm is available. [#204](https://github.com/DenisSergeevitch/whales2human/pull/204)
+found mostly repetitions in a vocal matching test. Here the outcome is
+independent tag movement. [#13](https://github.com/DenisSergeevitch/whales2human/pull/13)
+and [#39](https://github.com/DenisSergeevitch/whales2human/pull/39)
+considered tempo or shortening and net turns. We test the order of the
+same four gaps and count turns back as well. A distinctive opening
+might precede a change of orientation. Shared activity, including a
+turn already underway, could predict both sound and movement.
+
+I have read earlier results including those above, inspected field
+names, date formats, deployment counts and sensor inventories. No
+regional scores or aligned movement outcomes computed here yet.
+These recordings have been studied. No independent confirmation claimed.
+
+## Fix the cue away from the movement sample
+
+Use every available first five clicks, even in longer series, with
+each gap in [15, 1000] ms. Label the two longest gaps by their positions
+(12, 13, 14, 23, 24 or 34). Call the order unresolved if their sum
+is <1.4 times the shorter pair's sum or the middle ranks differ by
+<2 ms. For each position pair compute its share of **all** eligible
+openings within date, then average dates equally. Score an opening by
+the Dominica share minus the Pacific share for its pair. Give unresolved
+order zero. This is a measure of regional repertoire, not a clan label.
+
+- References from [S01](../SOURCES.md#s01-dominica-dialogues) historical
+  catalogue keys 1–4930 (2005–12) and [S02](../SOURCES.md#s02-pacific-codas)
+  v2 before 2014. Collapse exact repeated four-gap vectors within date.
+- Check for a higher mean score on separate Caribbean recordings
+  (Vachon et al., [S28V](https://doi.org/10.6084/m9.figshare.19732274),
+  FULL, 2019–20, as located by [#28](https://github.com/DenisSergeevitch/whales2human/pull/28))
+  than [S03](../SOURCES.md#s03-galapagos-codas) Galápagos 2023.
+  Require a positive contrast after each single date deletion. Show
+  five-click-only sensitivity. No training on these checks. Regional
+  archive differences could reflect recording or annotation practice.
+
+## Forecast on the recipient's clock
+
+- Use [T-37](../theories/current/entry-motion.md)'s one tag per
+  [development date](README.md#which-recordings-count), release flags
+  minus 30 s and [S06](../SOURCES.md#s06-depth-and-posture) v2. A is
+  a nonwearer mark (>1) on B's tag in the S01 dialogues. Require one
+  [S19A](../SOURCES.md#s19a-retagged-deployment) non-focal match on
+  that tag within 2 ms in onset and each of four gaps. Exclude disputed
+  rows 2100 and 2152 and possible copies. Exclude competing arrivals
+  within 2 ms of any prefix click through the fifth, or another
+  completed prefix within 1 s with every gap within 2 ms. Do not use
+  the ending or later entries. Space accepted fifth arrivals ≥6 s.
+- At fifth arrival t predict how far B's forward axis turns over the
+  next 5 s. Convert S06 pitch and heading to unit vectors at the last
+  sample at or before t and t+1,…,t+5 s. Sum the five angles in degrees.
+  Score squared error on log(1 + sum). Require finite sensor coverage
+  through the outcome and back 20 s. Attitude and timing are estimates.
+  Marks can be retrospective. They do not prove reception or silence.
+- Compare ridge forecasts (penalty 10, training-only centering and
+  scaling, free intercept). Context gets prior log turning over the
+  last 1, 5 and preceding 5 s, current depth and pitch and five-second
+  changes, wearable and other start counts in 10 s, and the four sorted
+  log gaps, log span and resolved flag. Add only A's regional score.
+  Compare also with repeating B's last five seconds. Average within
+  date, then across dates. Hold out each whole date, including every
+  view. Refit without the biggest date. Report cases won and lost,
+  all exclusions, date sign flips and deletion sensitivity.
+- Require ≥100 development forecasts across ≥5 dates and at least
+  three dates with varying scores. Given support, a nonpositive
+  saving over context or nonpositive fully fitted slope retires the
+  more-turning rule. A candidate needs ≥1% lower loss, beating
+  persistence, positive deletion gains, positive slope, regional
+  validation and survival of the controls below. Otherwise inconclusive.
+
+## Challenges and stopping
+
+Rotate scores cyclically within tag and recording (999 draws with
+refits, require add-one upper tail ≤.05). Reverse A's gaps, keeping
+their lengths. Test the same movement windows 10 s earlier, before A,
+moving sensor histories too. Neither decoy may save as much. Check
+first-click motion, tag clock offsets ±1 s, ongoing activity, and
+separation by within-click pulse spacing. Inject a simulated effect to
+test sensitivity. Hearing, paths and exact source identity remain open.
+
+After locking the rule, fit only on development. Score S19A sw103a
+(12 April 2016, no S01 counterpart, require non-focal label) once.
+Require a gain there too for a candidate. Replay the six spent F04
+dates **separately** as sensitivity only, with views 091b, 097a, 100b,
+115b, 133b and 134a at their own sample rates. No tuning on these or
+on sw103a. Report missing coverage. Check the main score and decisive
+misses with a separate calculation on source locators. Preserve every
+attempt. A new biological test would need localized pairs and movement
+in multiple regions.
+
+Planned command from the checkout with original inputs outside it,
+verified by hash. Print the date table and a line per decision with
+row, measured turn, forecasts and errors. Add `--later` only after lock.
+
+```sh
+python3 -I experiments/dialect_turn.py "$D" --details
+```
