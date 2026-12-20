@@ -7,7 +7,11 @@ and **53 of 1,180** without a marked start (4.5%). Giving the buzz
 extra weight made the prediction worse on **three of four tag pairs**.
 The second whale's own history gave the lowest average error.
 
-Retire this specific adjustment. [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300)
+Retire this specific adjustment. The [continuous turn test](#does-the-other-whale-reverse-direction)
+below found five informative comparisons. Prior slowing made the same
+choices as the buzz in all five.
+
+[PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300)
 · @lazarevtill with OpenAI Codex · [plan and decisions](../../experiments/buzz-level-plan.md)
 · [commands and all misses](../../experiments/README.md#buzzes-during-vertical-travel).
 
@@ -242,3 +246,178 @@ On new paired tags, match the adult pulse train on the recipient's
 audio with clock and echo checks. Compare the original endpoint and
 maximum displacement over the whole minute with the same prior
 movement controls. [Replay](../../experiments/README.md#receiver-and-continuous-depth-check).
+
+## Does the other whale reverse direction?
+
+**The turn test is inconclusive.** In the Gulf of Mexico a whale
+turned in **4 of 49** minutes following another whale's possible
+feeding buzz, compared with **1 of 49** similar minutes without
+a visible mark. Only five comparisons distinguished the predictions.
+In all five, the whale's own slowing picked the same minute as the
+sound, including the wrong one. That simpler comparison was chosen
+after seeing the turns.
+
+The [two Dominica turns](#what-the-continuous-records-show) suggested
+the question. We [fixed the test](../../experiments/buzz-turn-plan.md)
+before scoring the Gulf, a different encounter already examined
+for [large rises](gulf-ascent.md) and [companion choice](trio-choice.md).
+One group on one day can suggest a test. It cannot establish that
+whales respond to one another.
+
+### What would count as a turn?
+
+At a minute boundary, take a whale at least 100 m deep that climbed or
+descended at least 20 m in each of the last two minutes. In the last
+15 seconds it must still have travelled at least 3 m that way and
+finished within 2 m of its furthest point in that direction. This
+screens out visible reversals. It allows a whale that has slowed.
+
+Follow every depth reading over the next minute. A descending whale
+must end at least **10 m above its deepest point** in that minute
+and climb at least 3 m in the final 15 seconds. Reverse the signs
+for a climbing whale. A whale can pass without crossing its starting
+depth. For example, the top whale at local minute 773 continued
+upward for about 21 s, then ended 14.3 m below its shallowest point.
+Its net change was only 8.4 m.
+
+### The Gulf comparison
+
+The [SWSS team, S174G](../../SOURCES.md#s174g-gulf-trio) plotted
+three tagged whales together on 11 September 2002. Use one marked
+companion during the minute beginning three minutes before prediction.
+The triangles may indicate feeding buzzes. The figure has no explicit
+key. A control has neither companion marked. A blank cannot establish
+silence. The two-minute gap leaves room for timing error. No paired
+pulse, direct path, caller audit or reception can be verified here.
+
+[Marques and Thomas, S300L](../../SOURCES.md#s300l-gulf-depth-series)
+provide a second plot with three-second depths. Its deployment date
+is inferred. Following [#344](https://github.com/DenisSergeevitch/whales2human/pull/344)
+and [#334](https://github.com/DenisSergeevitch/whales2human/pull/334),
+use top, middle and bottom as B, C and A and add 37,732 seconds.
+Each has 5,851 uninterrupted readings in the window used. Mean
+absolute depth disagreement with SWSS was 15.76 m in the alignment
+period and 16.41 m later, against 58.10 m later for the rival mapping.
+Use the SWSS curve only to check alignment. All movements come from
+the finer plot. The gap between plots warrants caution at a 10 m cutoff.
+
+Across the 269 shared minute boundaries per whale, 15 decisions lacked
+edge coverage, 138 were shallow, 409 failed sustained travel and eight
+failed the final movement check. Of 237 remaining, ten had two marked
+companions (one turn). Before matching, there were 4/53 turns with
+one marked companion and 10/174 with neither.
+
+Pair minutes of the same whale moving the same way, within 150 m in
+depth and the same broad exposure category. Favor similar recent
+movement, companion depths and movement, prior marks and proximity
+in time. No minute used twice within a whale. Four single-mark and
+125 no-mark minutes went unmatched. When just one minute of a pair
+has a turn, give the marked minute a 60% chance against a 50% tie.
+This tests which minute to favor, leaving the overall probability
+of turning unspecified.
+
+| Recipient panel | Matched pairs | Turn only after mark | Turn only in control | Neither |
+| --- | ---: | ---: | ---: | ---: |
+| Top | 17 | 2 | 0 | 15 |
+| Middle | 13 | 1 | 0 | 12 |
+| Bottom | 19 | 1 | 1 | 17 |
+| All | 49 | 4 | 1 | 44 |
+
+Mean squared probability error (Brier) fell from .25 to .20 on the
+five disagreements. Omitting any one recipient gave .16–.227. We
+required at least ten disagreements. Of 268 joint circular shifts
+of the three mark series, **40** matched or beat the observed
+6.12 percentage point difference after rematching. This preserves
+the pattern of marks but can break links to the dive phase.
+Shifts and overlapping minutes are dependent.
+
+### Could the whale's movement already tell us?
+
+The [additional check](../../experiments/buzz-turn-plan.md#decision-log-and-additional-falsification)
+favored the minute in which the last 15 s accounted for a smaller
+fraction of the previous minute's movement. The two fractions below
+use only past depths. Times are local minutes since midnight.
+
+| Recipient | Marked minute / control | Mark on | Final quarter shares | Which turned |
+| --- | --- | --- | --- | --- |
+| Top | 773 / 772 | Middle | 22% / 28% | Marked |
+| Top | 786 / 785 | Bottom | 8% / 29% | Marked |
+| Bottom | 814 / 847 | Top | 22% / 27% | Marked |
+| Middle | 823 / 826 | Top | 11% / 64% | Marked |
+| Bottom | 862 / 698 | Top | 18% / 27% | Control |
+
+- At 862 the bottom whale continued climbing another 24.2 m. In
+  control minute 698 it turned and ended 14.2 m deeper. Both rules
+  missed it. Slowing picked the marked side in 29/49 comparisons
+  overall and all five disagreements. Both scored .20. Combining
+  the two bets scored .1716 by increasing confidence to 69.2%.
+  Giving slowing alone that confidence gives the identical score
+  here. These examples cannot separate the two cues.
+- Two marked turns reached their extreme at the decision itself
+  (786 and 823). Their onset could already be underway. When the
+  two windows in a pair shared no interior (≥5 min apart), each
+  side turned once in 20 pairs. Both rules scored .26 and combining
+  them scored .287.
+- All four marked turns fell in the broad airgun experiment interval
+  (12:16 to before 14:20 local, including an interruption). Outside
+  it, only the control turned in 25 pairs. The interval does not
+  measure individual exposure. Shared prey and dive phase remain
+  possible explanations.
+- Moving the clock −30 s gave 3 vs 0 turns in 46 pairs. At +30 s
+  it was 1 vs 1 in 47. None of 21 alignments at 3 s intervals gave
+  more than six disagreements. Requiring 36 of 37 outline
+  pixels instead of 31 gave 4 vs 0 in 49. Removing the final speed test gave 4
+  vs 1 and requiring a 20 m return gave 3 vs 0.
+
+### The two calf records revisited
+
+Use [S300R](../../SOURCES.md#s300r-receiver-search) at 10 and 12.5 Hz.
+The cue minute must also fit. In April, 281 boundaries lost 5 to
+coverage, 137 to depth, 83 to travel and one to the last 15 s check.
+In May the corresponding counts were 272, 44, 204, 9 and 1.
+
+| Evidence on the calf clock | Turns after mark | No plotted mark |
+| --- | ---: | ---: |
+| April, adult buzz on calf A's tag | 0/4 | 1/51 |
+| May, corrected adult marks and calf J | 3/7 | 1/7 |
+| May, remove both motivating turns | 1/5 | 1/7 |
+| May, uncorrected marks | 1/4 | 3/10 |
+
+The two original turns were at calf seconds 4,980 and 15,240. The
+other marked turn was at 11,940 s. Moving marks five minutes earlier
+left no marked April minute and gave 1/3 in May. Moving them five
+minutes later gave 0/3 in April and 1/2 in May. April lacks an identified caller and continuous acoustic
+labels. May lacks confirmed reception. These are descriptive counts.
+
+### What if we only knew the endpoints?
+
+On the [original Norwegian pairs](#test-on-four-2019-deployments)
+we can ask a narrower question. Does the whale end at least 10 m
+past its starting depth in the opposite direction? This misses turns
+that finish near the start. Keep the original history model, eligibility,
+timing, 1.5 odds and weights. Refit for this target using only the
+[earlier deployments](#earlier-observations-and-limits). A single
+marked start suffices. This differs from the repeat test in
+[#179](https://github.com/DenisSergeevitch/whales2human/pull/179).
+
+| Pair | Net reversal with mark | Zero starts | Recipient log loss | Both histories | Add mark |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 241a/b | 25/229 | 43/479 | .255345 | .259041 | .258958 |
+| 244a/245a | 1/39 | 11/191 | .178612 | .184624 | .183861 |
+| 255b/c | 5/184 | 13/398 | .106327 | .111985 | .111562 |
+| 259a/b | 9/94 | 5/112 | .177841 | .186127 | .189032 |
+| Total counts, equal-pair loss | 40/546 | 72/1,180 | .179531 | .185444 | .185853 |
+
+The update improved three pairs slightly but **lost overall**. Omit
+259 and it saved .000423. Other omissions lost .000573–.000799.
+The recipient alone won on each pair. Prior to transfer, holding
+out each training pair gave 41 events in 621 trials and loss .363227
+to .366665. In 2019, hourly rotations matched or beat the update
+257/1,999 times. Without prior slowing it lost .001057 on 870 trials.
+Retire the fixed net reversal adjustment. This does not settle the
+continuous turn question.
+
+[Replay and independent checks](../../experiments/README.md#reversals-during-vertical-travel).
+Next, use new encounters with both pulse trains and continuous depth.
+Match on slowing measured before the buzz as well as at the decision,
+keep nonoverlapping windows and verify arrival before the turn.

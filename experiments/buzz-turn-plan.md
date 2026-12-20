@@ -120,3 +120,31 @@ Check all pairs separated by at least five minutes so their windows
 share no interior. Vary the LATTE alignment every 3 s over the already
 tested ±30 s. No new selection, fitted weights or upgrade of status.
 These checks explain the result on spent examples.
+
+### Final checks
+
+[Slowing plan](https://github.com/lazarevtill/whales2human/commit/6d83d4f57ee419e63a645bc1d4005fc2b9bf43af).
+Slowing and the mark each scored .20. They made the same five
+choices. The combination scored .171598. Requiring separate windows
+within pairs gave 1 vs 1 in 20 pairs, .26 for each rule and .286982
+combined. Every alignment had 2–6 disagreements. Keep the Gulf
+result inconclusive. The original thresholds stand.
+
+- [Recount](buzz_turn_check.py) reads LATTE rectangle operators
+  through pypdf, uses [#174](gulf_ascent.py) for marks in place
+  of [#199](trio_choice.py), tests ascending and descending cases
+  separately and forms a distance matrix per whale. All 237 cases
+  and 49 matches agreed. The two detectors share a symbol template.
+- Repeated the [independent Dominica extraction](buzz-arrival-plan.md#decision-record).
+  On calf seconds 10–16803 and 2342–16308 respectively, scan minutes
+  with room for the cue and follow-up. Test separate minimum and
+  maximum inequalities as in the Gulf recount. All 55 April decisions
+  and all 14 May decisions agreed, including both May symbol choices.
+- The [second Norwegian scorer](buzz_level_check.py) with `--turns`
+  checked all 2,347 row pairs and scores to 1e−8. Its first-block
+  diagnostic also lost (.165541 to .166215). Default mode reproduced
+  both original levelling scores. A clean code export in a fresh
+  environment with the pinned inputs reproduced the results.
+
+See [all results and limitations](../theories/failed/buzz-level.md#does-the-other-whale-reverse-direction)
+and the [replay commands](README.md#reversals-during-vertical-travel).

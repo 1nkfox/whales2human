@@ -2265,3 +2265,50 @@ small changes. May has 119 adult symbols, 79 in calf coverage after
 correction and one overlap with a loud adult strip. Of nine eligible
 proxy decisions, two end within 10 m and zero stay there. Times are
 seconds on the recipient file clock. The phase totals reuse events.
+
+### Reversals during vertical travel
+
+[T-300 reversal results](../theories/failed/buzz-level.md#does-the-other-whale-reverse-direction)
+· [Plan](buzz-turn-plan.md) · [Gulf credits](../SOURCES.md#s300l-gulf-depth-series).
+From the root, use Python 3.13 and the files downloaded in
+[Buzzes during vertical travel](#buzzes-during-vertical-travel) and
+[Receiver and continuous depth check](#receiver-and-continuous-depth-check).
+Those blocks use different values of `D`. Set `N` and `D` as below
+for their default locations. Keep inputs and output outside the repo.
+
+```sh
+N="$HOME/whales2human-inputs/T300"
+D="$HOME/whales2human-inputs/T300-arrival"
+G="$HOME/whales2human-inputs/T300-gulf"
+mkdir -p "$G"
+curl -fsSL --retry 3 'https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/7720/A_description_of_LATTE_outputs_with_appendices_V2.pdf?isAllowed=y&sequence=3' -o "$G/latte.pdf"
+curl -fsSL --retry 3 'https://espis.boem.gov/final%20reports/3041.pdf' -o "$G/swss.pdf"
+python3 -m venv "$G/env"
+P="$G/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 pymupdf==2.3 pypdf==7.4.2 pillow==13.0.0 rdata==1.1.0 pandas==3.1.2 xarray==2026.12.0 pyreadr==0.5.9
+"$P" -m experiments.buzz_turn "$G" "$D" "$N/Manuscript_mtab_etab.Rd" "$N/Supplementary_data.Rdata" --cases > "$G/turns.txt"
+grep -E '^(primary |separated |difference,|slowing |all cases)' "$G/turns.txt"
+"$P" -m experiments.buzz_turn_check "$G" "$G/turns.txt"
+"$P" -I experiments/buzz_level_check.py "$N" "$G/turns.txt" --turns
+```
+
+Expect 237 Gulf decisions, 49 matches and four marked vs one control
+turn. April and May retain 55 and 14 decisions. Norway gives 41/621
+and 112/1,726 net reversals. The final command uses an
+independent reader and solver for Norway. Ignore the same
+R time-class warnings as above. No manual case selection.
+
+- `gulf` and `calf` give source panels or flag, recipient, minute
+  (local since midnight or calf file), turn flag, depth, two prior
+  one-minute changes, prior 15 s change, net travel along the old
+  direction, distance back from the extreme, final 15 s movement
+  against the old direction (metres) and seconds to the first extreme.
+  Positive raw depth change means deeper. Use the last sample at or
+  before each boundary, including the half-sample offset at 12.5 Hz.
+- `match` gives panel, marked and control minutes, their outcomes
+  and matching cost. The two CSV sections use the earlier Norwegian
+  row locators with `y=1` now meaning at least 10 m net the other way.
+- Check Fig. 5.7.6 in SWSS against Fig. 1 on LATTE PDF page 379.
+  The mapping, triangle interpretation and April and May assignments
+  are research assumptions. The code checks hashes, counts and
+  calibration. These cannot confirm who heard a buzz.
