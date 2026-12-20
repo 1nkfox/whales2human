@@ -1,4 +1,4 @@
-# Generate review, experiment and source indexes from one card per PR
+# Draft the three required entries for a routine PR
 
 T-144 · [#144](https://github.com/DenisSergeevitch/whales2human/pull/144) · @ormeilu · 2026-12-20 · [#109](https://github.com/DenisSergeevitch/whales2human/pull/109) · [#136](https://github.com/DenisSergeevitch/whales2human/pull/136)
 
@@ -6,32 +6,32 @@ T-144 · [#144](https://github.com/DenisSergeevitch/whales2human/pull/144) · @o
 
 Propose an opt-in alternative for routine contributions. Preserve the existing ledgers and review obligations. Validate one card per PR and generate deterministic views of reviews, experiments and uses. Separate forecast outcome, support and replication. Require direct edits for changed discoveries, credits, corrections and ownership. Exercise malformed cards and out-of-order contributions.
 
-## Pilot for routine entries
+## Revision after review
 
-Use [records/144.json](../records/144.json) as a worked example. Copy to
-records/NUMBER.json after getting a PR number and replace every example value.
-Use the contribution date, owner, track and a repository-relative Markdown
-report. Supply the actual comparison, limitations, disposition and next step.
-List previously credited IDs with the exact use or leave the list empty and
-write “No new data or external material.” The report still links the source entries.
+The initial plan proposed an alternative to editing shared files. The
+current helper only drafts text. It cannot satisfy the submission rules
+by itself. The three public files remain the authoritative records.
 
-Allowed values are in [cards.py](cards.py). Separate forecast direction,
-support and replication. For example F05 would read failed, insufficient,
-same encounters. Each record declares no discovery change. Direct edits remain
-necessary for changes to claims, source credits, corrections, track ownership
-or historical rows. Existing records keep their original URLs and wording.
+For a routine contribution with no discovery change, copy the
+[example](../records/144.json) into a separate directory as NUMBER.json.
+Set discovery_changed to the boolean false and give a specific review_reason.
+Use the actual PR number, owner, date, track and relative Markdown report.
+List existing source IDs and explain their exact use. When none apply,
+use an empty list and “No new data or external material.” The validator
+rejects changed findings, missing reasons and unknown source IDs.
 
-Run the commands below from the root using Python 3.11+. The first prints
-three Markdown tables in date and numerical PR order, with paths relative
-to the repository root. The second runs two test groups. Avoid committing
-a generated aggregate on each branch. The records directory is the persistent
-index and reviewers can generate the tables locally. The initial #144 entry
-is also logged under the previous rules. Count it once by PR number.
+Run the first command below with --records PATH for a private draft folder.
+The example runs without arguments. Output includes a review sentence and
+rows matching both public tables. Review the wording, link the relevant
+source entries and check credits yourself. Commit all three edits in
+[DISCOVERY_REVIEWS.md](../DISCOVERY_REVIEWS.md), [LOG.md](../LOG.md) and
+[SOURCES.md](../SOURCES.md). Update the open track and owner. Keep older
+entries and edit the existing review when revising a PR. No card needs
+to be submitted. Follow [AGENTS.md](../AGENTS.md) directly for scientific
+changes, new credits or corrections.
 
-The maintainer checks the owner, PR number, actual evidence, links, source use
-and no-change decision against the diff. The schema checks shape and existing
-references. It cannot certify provenance or scientific judgments. Inspect
-code before running it in isolation.
+The tests cover invalid records, order, escaping, the explicit no-change
+decision, table widths and preservation of the public files.
 
 ## Check from the repository root
 

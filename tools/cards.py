@@ -1,4 +1,4 @@
-"""Validate contribution records and render read-only Markdown views on stdout."""
+"""Draft Markdown for routine entries. Edit and commit the three public files separately."""
 
 import argparse
 import html
@@ -15,6 +15,8 @@ FIELDS = {
     "track",
     "report",
     "question",
+    "discovery_changed",
+    "review_reason",
     "comparison",
     "forecast",
     "support",
@@ -51,7 +53,9 @@ def validate(record, path, known):
     pr = record["pr"]
     if type(pr) != int or pr <= 0 or path.name != f"{pr}.json":
         raise ValueError("Use the positive PR number as filename")
-    for k in FIELDS - {"pr", "sources"}:
+    if record["discovery_changed"] is not False:
+        raise ValueError("A changed discovery needs direct review and manual entries")
+    for k in FIELDS - {"pr", "sources", "discovery_changed"}:
         value = record[k]
         if not isinstance(value, str) or not value.strip() or not value.isprintable():
             raise ValueError(f"Expected one nonempty line in {k}")
@@ -84,7 +88,9 @@ def validate(record, path, known):
 
 def read(folder):
     headings = re.findall(
-        r"^## (S[0-9]+[A-Z]*) ", (ROOT / "SOURCES.md").read_text(), re.MULTILINE
+        r"^## (S(?:[0-9]+[A-Z]*|-[A-Z0-9]+)) ",
+        (ROOT / "SOURCES.md").read_text(),
+        re.MULTILINE,
     )
     if len(set(headings)) != len(headings):
         raise ValueError("Repeated source heading")
@@ -106,32 +112,31 @@ def escape(text):
 
 
 def render(records):
-    for title, keys in (
-        ("Discovery reviews", ["question"]),
-        (
-            "Experiment log",
-            ["question", "comparison", "forecast", "support", "replication", "next"],
-        ),
-        ("Source uses", ["sources", "use"]),
-    ):
-        print(f"## {title}\n")
-        print("| Date | PR | Owner | Track | " + " | ".join(keys) + " |")
-        print("| --- " * (4 + len(keys)) + "|")
-        for r in records:
-            pr = r["pr"]
-            row = [
-                r["date"],
-                f"[#{pr}](https://github.com/DenisSergeevitch/whales2human/pull/{pr})",
-                r["owner"],
-                f"[{escape(r['track'])}]({r['report']})",
-            ]
-            row.extend(
-                ", ".join(r[k]) if k == "sources" else escape(r[k]) for k in keys
-            )
-            if title == "Discovery reviews":
-                row[-1] = "No discovery changed. " + row[-1]
-            print("| " + " | ".join(row) + " |")
-        print()
+    print("Draft only. Review and commit all three entries and update the open track.")
+    for r in records:
+        pr = r["pr"]
+        link = f"[#{pr}](https://github.com/DenisSergeevitch/whales2human/pull/{pr})"
+        report = f"[{escape(r['track'])}]({r['report']})"
+        date, owner = r["date"], r["owner"]
+        sources = ", ".join(r["sources"])
+        verdict = ", ".join(
+            escape(r[k])
+            for k in ("forecast", "support", "replication")
+            if r[k] != "not applicable"
+        )
+        next_step = (verdict + ". " if verdict else "") + escape(r["next"])
+        print("\nDISCOVERY_REVIEWS.md")
+        print(
+            f"*Reviewed {date} in {link}. No discovery changed. {escape(r['review_reason'])} {report}.*"
+        )
+        print("\nLOG.md")
+        print(
+            f"| {date} | {report} | {owner} | {link} | {escape(r['question'])} | "
+            f"{escape(r['comparison'])} | {next_step} | {sources or 'None'} |"
+        )
+        print("\nSOURCES.md")
+        use = (sources + ". " if sources else "") + escape(r["use"])
+        print(f"| {date} | {owner} · {link} | {report} | {use} |")
 
 
 if __name__ == "__main__":

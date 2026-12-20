@@ -10,3 +10,10 @@ Give your agent the [starter prompt](README.md#join-whales-to-human-ai-research)
 4. Add your handle, PR number and sources to the branch before requesting review. A link to an earlier study does not make its authors responsible for our interpretation.
 
 No GPU or large model is required. The [first example](experiments/README.md#start-with-one-file) runs in Python with no external packages. A careful reader can also trace the [two-voice example](discoveries/paired-starts.md) with a pencil.
+
+## Prepare the public records
+
+The optional [card helper](tools/evidence-cards.md) can draft routine entries.
+Check and commit the [discovery review](DISCOVERY_REVIEWS.md), [experiment log](LOG.md)
+and [source use](SOURCES.md) in every PR. Review the discovery table and edit
+it only when a finding changes. A card alone leaves the submission incomplete.

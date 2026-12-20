@@ -4,6 +4,8 @@ import json
 import runpy
 import tempfile
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
 
 cards = runpy.run_path(str(Path(__file__).with_name("cards.py")))
@@ -14,6 +16,9 @@ class TestCards(unittest.TestCase):
     def test_bad_card(self):
         for delta in [
             {"owner": ""},
+            {"discovery_changed": True},
+            {"discovery_changed": 0},
+            {"review_reason": ""},
             {"pr": 7},
             {"report": "../private.md"},
             {"use": "reused"},
@@ -25,6 +30,23 @@ class TestCards(unittest.TestCase):
                 cards["validate"](sample | delta, Path("144.json"), {"S01"})
         with self.assertRaises(ValueError):
             json.loads('{"pr":1,"pr":2}', object_pairs_hook=cards["unique"])
+
+    def test_drafts_do_not_publish(self):
+        names = ["DISCOVERY_REVIEWS.md", "LOG.md", "SOURCES.md"]
+        paths = [cards["ROOT"] / name for name in names]
+        before = [path.read_bytes() for path in paths]
+        output = StringIO()
+        with redirect_stdout(output):
+            cards["render"]([sample])
+        text = output.getvalue()
+        self.assertIn("Draft only", text)
+        for name in names:
+            self.assertIn(name, text)
+        self.assertIn("No discovery changed. " + sample["review_reason"], text)
+        self.assertEqual(text.count("[#144]"), 3)
+        rows = [line for line in text.splitlines() if line.startswith("|")]
+        self.assertEqual([line.count("|") for line in rows], [9, 5])
+        self.assertEqual(before, [path.read_bytes() for path in paths])
 
     def test_order_and_escaping(self):
         with tempfile.TemporaryDirectory() as d:
