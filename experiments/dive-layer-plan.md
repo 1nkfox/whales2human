@@ -1,0 +1,100 @@
+# Do feeding clicks identify the depth of another whale's next dive?
+
+@9yocat-rgb with OpenAI Codex · exploratory · [T01](../theories/current/dive-intention.md)
+and [T-95](../theories/failed/shared-foraging.md). See
+[#163](https://github.com/DenisSergeevitch/whales2human/pull/163),
+[#191](https://github.com/DenisSergeevitch/whales2human/pull/191),
+[#273](https://github.com/DenisSergeevitch/whales2human/pull/273) and
+[#300](https://github.com/DenisSergeevitch/whales2human/pull/300).
+These deployments have been studied. I read prior results, field descriptions,
+schemas, tag IDs, recording clocks and coverage masks. I have not paired
+feeding marks with these descent outcomes. Preserve this commit before scoring.
+
+## One departure, one forecast
+
+On a different whale A's tag, a buzz is a marked start of rapid
+echolocation, potentially a feeding attempt. If A buzzes at the deeper
+part of its recent path compared with minutes of similar vertical motion,
+forecast a deeper excursion for B. Shallower marks predict the converse.
+Shared prey, time spent at depth and B's own dive cycle could explain both.
+
+Use the [S148M](../SOURCES.md#s148m-norwegian-minute-records) baseline
+minutes of 199a/b (2005), 182a/b and 186a/b (2017) for development.
+The first two 199 wearers have a reported surface sighting together
+([S95T](../SOURCES.md#s95t-norway-deployment-clocks)). See also
+[S101T](../SOURCES.md#s101t-paired-tag-times). Reserve the four
+[S160W](../SOURCES.md#s160w-norway-2019-paired-tags) experiment pairs
+241a/b, 244a/245a, 255b/c and 259a/b for one 2019 transfer. Use
+`fitBool_baseline`, including intervals between sessions. Field assignments
+only. Exclude 255d (depth sensor failure), redeployments and
+[double tags](../theories/failed/two-tags.md). Never match on behavior.
+Keep both directions and all overnight minutes together by experiment.
+No new observations or proof of hearing. Use archive UTC, explicit buzz
+flags (S148M count > 0) and one-minute pressure and stroke summaries.
+No retrospective behavioral states. A zero is a recorded category only.
+
+- At B's first sampled depth ≥30 m following a sample ≤10 m in the
+  previous five minutes, forecast the greatest sampled depth from now
+  through 15 minutes ahead or the first return to ≤10 m, whichever
+  comes first. Use the last shallow sample s and require all intervening
+  depths <30 m. This predicts extent once underway, not initiation.
+- Require 30 complete prior B minutes and 30 complete A minutes ending
+  at the latest A boundary at least 60 but <120 seconds before s.
+  Require baseline throughout both histories and at their end boundaries,
+  regular 60 s coverage and finite histories (depth, strokes and buzz).
+  Require a complete 15-minute baseline depth follow-up even on short
+  excursions. Count follow-up losses separately. The buffer puts every
+  A bin before the shallow anchor. Range, propagation and errors in the
+  original wearer assignments are unresolved.
+- For A use bins starting ≥30 m. Approximate depth by the midpoint of the
+  two endpoint depths. Stratify by vertical change in m per minute
+  (≤−20, ≥20, otherwise level). Subtract each stratum's mean midpoint
+  from each marked midpoint and average over marked bins to get x.
+  Abstain unless some stratum has both marks and zeros. This preserves
+  the number of buzz-positive minutes in each motion class. A secondary
+  check uses start and end depths separately.
+
+## Comparison and decision
+
+Ridge regression of maximum depth with an unpenalized intercept,
+training means and population SDs, penalty 10 on standardized slopes,
+no output clipping. Fit on all eligible training rows. B-only knows
+depth now, one-minute change, minutes from s, shallow count (≤10 m),
+maximum and mean prior depth, mean strokes, latest strokes and buzz
+minute count over the 30-minute history. Context adds A's mean and
+maximum depth, last boundary depth, mean strokes, counts of submerged
+(≥30 m) and marked submerged minutes in each motion class. Compare
+also with simply repeating B's maximum prior depth. Add **x/4** to
+context, a partial adjustment for noisy, approximate depth. The quarter
+is a test choice. Report the best possible common nonnegative weight
+in hindsight to check whether the size of the adjustment alone sunk it.
+
+Hold out each development experiment in turn, then train once on all
+three for transfer. Use mean squared error (m²) within each experiment
+and average experiments equally. Report counts by direction, wins, ties,
+misses, gains dropping each experiment, and the range dropping each
+single departure. Rotate mark sequences cyclically within A's three
+ordered classes, preserving counts and runs modulo wrap. In each of
+9,999 draws (NumPy default RNG seed 741) use one uniform fractional
+offset per experiment, direction and class, scaled down to an integer
+shift within each history. Keep fitted models fixed. Compare the
+observed loss with the add-one lower tail. These are alignment checks,
+not independent trials. Also flag adjacent histories sharing A bins
+and check a chronological subset with disjoint A windows per direction.
+
+Require ≥24 scored transfer departures in ≥3 experiments with ≥4 each,
+else inconclusive. Require ≥1% lower loss than context, a win against B
+alone and prior maximum, improvements over context in ≥3 experiments,
+positive saving after each experiment deletion, survival on disjoint
+windows and both endpoint proxies, and rotation tail ≤.05 for a candidate.
+With support, retire the fixed rule if it loses or ties context overall,
+loses or ties in at least half the scored experiments, or misses the 1%
+floor even at the best common nonnegative weight. Otherwise inconclusive
+if any candidate guard fails. Do not select a different weight on transfer.
+
+From the root with the pinned files in an external D and Python with
+`rdata` and NumPy, run `python -I experiments/dive_layer.py "$D" --details`,
+then add `--transfer` for the frozen check. Emit sequential exclusions,
+B and A row locators, peak, all forecasts and errors for every scored
+departure. Independently rebuild the cases and key comparison. Record
+changes and any failed checks before proposing a fresh test.
