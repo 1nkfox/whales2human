@@ -502,3 +502,37 @@ draws, seed 51220). Do the same for early prediction and for early
 retention. Do not assume dates contain different animals or per-call
 independence, nor interpret these intervals as causal. Show a separate
 date breakdown and explicitly mark small-sample and selection risk.
+
+## Two further challenges after examining the entry result and raw spans
+
+From the first pair alone we observed 13/59 early vs 4/58 late changes
+that persist for three pairs. On intact blocks this was 8/31 vs 1/38,
+but random shifts seldom recovered all the dates. Check directionality:
+from the same opening label, count the opposite voice leading each of
+the three *preceding* pairs. Retain exactly the original pair membership,
+no reversal inside pairs. Show matched centres with full past and future
+coverage, plus openings with previously established A first. Compare
+the forward entry gap on intact blocks to exact continuous shifts
+retaining per REC the observed numbers of four-pair early and late
+openings, without conditioning on changes. Integrate on the same
+breaks, move either role, and include rigid shifts. Report free blocks
+and conditioning mass. Show a less restrictive timing-only denominator
+that holds total opportunities by REC constant. No confirmation claim.
+
+All-rate exact overlap gives 1,029 connected components, seven separate
+two-clip March components and a maximum contiguous span of 9.72 s.
+Six groups of >=8 crops occur, all at 48 kHz. No non-120 kHz paired
+matches to S19A under the strict duration rule. The older S01
+DominicaCodas table contains 8,719 rows with ICIs and 3,014 nonzero IDNs
+but no starts. Do not infer time from file enumeration or row order.
+Try matching the six connected groups to that table. Before trusting
+any half-second crop-centre interpretation test for a transient within
+2 ms of both predicted edges (2–18 kHz, >=12 dB over a 100 ms background).
+Require total duration within 2 ms and >=4 clicks with all relative
+click offsets within 2 ms of transients. Show multi-row and multi-date
+ambiguity. Accept a date only if every different crop is matched with
+one globally consistent assignment on it, and no rival date works.
+Require nonzero IDs and stable order through timing uncertainty for an
+individual-level result. Keep negative results. Report time-gate
+feasibility even before identity filtering and say when crop centring
+or continuity of mark coverage cannot be known.
