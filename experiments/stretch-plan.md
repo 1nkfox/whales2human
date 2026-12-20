@@ -96,3 +96,27 @@ decision time for 300 s blocks. Score both sign checks before spacing
 on the acoustically screened links. “Isolated” applies #49's stricter
 test through the full two seconds. The existing reader verifies all
 12 tag files but only the six linked traces enter motion calculations.
+
+## After the first scores
+
+[Frozen run](https://github.com/Waland2/whales2human/commit/2ff4d0408e2a0c7329695e878a2064a9bd549b76)
+on 58 calls. History 6.400920°, adjusted 6.361162°, shifted tail .5052.
+Inconclusive by plan. A common multiplier chosen in hindsight saves
+at most 0.156121°. The 0.5° target now looks too large given these
+small adjustments. Keep the margin and show three post hoc limits.
+
+1. Average the absolute adjustments for the best possible gain with
+   **any** outcomes. Drop each forecast in turn to check leverage.
+2. Let each positive stretch have any nonnegative correction that
+   does not decrease with stretch. Leave other cases alone. Minimize
+   the same absolute loss on these outcomes as an upper bound. Also
+   apply the original fixed correction to the stronger last-turn
+   comparison. Neither calculation changes the rule.
+3. Check how many signs survive moving each of the four endpoints
+   by up to one sample at [S01's 120 kHz](../SOURCES.md#s01-dominica-dialogues).
+   Keep membership fixed. Audit caller support using the
+   [#90 pulse rule](https://github.com/KarimovDev/whales2human/blob/e8a561010713ce82a4bc7895291bb21c83cc9108/experiments/alignment-checks.md)
+   on our exact S19A joins. Use all other eligible S01 openings
+   with matching focal credits on each tag as references. I have
+   seen #90's limited support on overlapping cases. These are
+   measurement checks on the same records.
