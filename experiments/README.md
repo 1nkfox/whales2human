@@ -118,6 +118,30 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Third role after two starts
+
+[T-51](../theories/failed/thirdvoice.md) · [Plan](thirdvoice-plan.md) ·
+[Sharma et al., S01](../SOURCES.md#s01-dominica-dialogues).
+Use the original CSV and `D` from [Start with one file](#start-with-one-file).
+Python 3.11+ standard library only. No manual assignments.
+
+```sh
+python3 -I experiments/thirdvoice.py "$D/S01/sperm-whale-dialogues.csv" --details
+```
+
+Expect 201 forecasts and 188 scores on five dates, with outside roles
+in 29/56 close and 48/132 farther starts. Equal-date Brier rises from
+0.164423 to 0.166424 after adding the cutoff. The script prints every
+refit and shift, then a separate post hoc check without earlier outside
+clicks crossing the pair (150 scores, gain +0.001415).
+
+Omit `--details` for summaries. With it, `skip` gives the reason and
+source lines, counting the header as line 1. Each `case` gives the
+segment, three source lines, close and outside flags, prior appearance
+of C's label, clearance in ms, two probabilities, two squared errors
+and an earlier outside click flag. Recount by averaging each error
+column within deployment, then averaging the five means.
+
 ## Ongoing trains
 
 [T-11](../theories/failed/overlap.md) needs the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV from [Start with one file](#start-with-one-file), all 27 [S04](../SOURCES.md#s04-may-recordings) sheets and the [S05](../SOURCES.md#s05-birth-encounter) Haifa CSV from [Other recordings](#other-recordings) under the same external `D`. The script checks the launch hashes. With Python 3.11+ run from the root
@@ -254,29 +278,48 @@ Expect 72 pairs, four close forecasts at 26.455 ms MAE before and
 after shifting, 26/30 wider forecasts scored. Zero pairs on the other
 dates or with reversed channels.
 
-## Third role after two starts
+## Bottom pressure test
 
-[T-51](../theories/failed/thirdvoice.md) · [Plan](thirdvoice-plan.md) ·
-[Sharma et al., S01](../SOURCES.md#s01-dominica-dialogues).
-Use the original CSV and `D` from [Start with one file](#start-with-one-file).
-Python 3.11+ standard library only. No manual assignments.
+[Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).
+Use [S09](../SOURCES.md#s09-whalesonic). Set `D` to an empty directory
+outside the checkout. The ten original FLACs use about 3.1 GiB.
+Skip the downloads if the files and `channels.yaml` are already
+there. The optional [buoy check](bottom_buoys.py) uses public byte
+ranges via curl. Omit `--remote` to read the original HDF5 in `D`.
+Python 3.14.8, libsndfile 1.2.2. All sample hashes are checked.
 
 ```sh
-python3 -I experiments/thirdvoice.py "$D/S01/sperm-whale-dialogues.csv" --details
+python3 -m venv "$D/bottom-env"
+P="$D/bottom-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0 h5py==3.16.0
+url=https://libdrive.ethz.ch/public.php/dav/files/teraP2NGnZWWSAi/BottomHydrophones
+while read -r hash file; do
+  curl -fLsS --retry 2 "$url/flac/$file" -o "$D/$file" || exit 1
+done < experiments/bottom-pressure.sha256
+curl -fLsS "$url/channels.yaml" -o "$D/channels.yaml"
+"$P" -I experiments/bottom_pressure.py "$D" --transfer --details --audit
+"$P" -I experiments/bottom_pressure.py "$D" --next --details --audit
+"$P" -I experiments/bottom_pressure.py "$D" --extra --details --audit
+"$P" -I experiments/bottom_buoys.py "$D" --remote --bounds
 ```
 
-Expect 201 forecasts and 188 scores on five dates, with outside roles
-in 29/56 close and 48/132 farther starts. Equal-date Brier rises from
-0.164423 to 0.166424 after adding the cutoff. The script prints every
-refit and shift, then a separate post hoc check without earlier outside
-clicks crossing the pair (150 scores, gain +0.001415).
+The first command includes development. Expect 27/32 transfer
+forecasts verified, 20/26 on the next file and 43/55 on extra
+dates. The December 19 gain flips from +.001111 to −.006296
+under the alternative pulse check. Zero of four buoys corroborate
+the candidate. No manual pulse decisions needed for replay.
 
-Omit `--details` for summaries. With it, `skip` gives the reason and
-source lines, counting the header as line 1. Each `case` gives the
-segment, three source lines, close and outside flags, prior appearance
-of C's label, clearance in ms, two probabilities, two squared errors
-and an earlier outside click flag. Recount by averaging each error
-column within deployment, then averaging the five means.
+Trial lines give day (`next` means December 19 at 22:10), A and B
+path IDs, three A and three B arrival times, B period, number of
+sensors showing a rise on A, B and earlier A, baseline probability,
+status and observed gap (zero for missing). Times and gaps use
+50 kHz ticks from file start. The audit prints B reference time,
+candidate triplet, shifted sensor offset in ms in the shift field,
+timing errors and waveform correlations. On a `supported` line the
+shift follows the B reference tick and error is in ticks. Rejected
+peaks name the sensor, tick, RMS/background ratio and competing
+peak offset. Buoy lookup uses Tetra-A at 100 kHz on each recorder
+from 852 to 874 seconds, hashing little-endian float32 bytes.
 
 ## Spectral entry test
 
@@ -287,6 +330,17 @@ files for 14_114b, 14_119b, 15_061b, 15_078a, 15_085a, 15_090a and
 16_103a. Download the [S19A](../SOURCES.md#s19a-retagged-deployment)
 and [S58B](../SOURCES.md#s58b-spectral-labels) tables as follows.
 All inputs are SHA-256 checked. Tested on Python 3.14.8.
+
+## Paired opening test
+
+[Plan](paired-opening-plan.md) · [analysis](paired_opening.py) · [results](../theories/current/paired-opening.md).
+Use an external directory `D` with [S01](#start-with-one-file) and
+the 27 [S04](#other-recordings) sheets above. Put the [S19A](../SOURCES.md#s19a-retagged-deployment)
+file directly in `D`. For the second run add [S05](#other-recordings)
+and copy the 33 paired [S62R](../SOURCES.md#s62r-remote-codas) original
+WAV and XLS files to `$D/Remote`. Use the source files without spreadsheet
+conversion or renaming. See the [additional checksums](paired-opening.sha256).
+Tested with Python 3.14.8 and libsndfile 1.2.2.
 
 ```sh
 f=dswp-2014-2016-retagged-maor-2025.csv
@@ -306,6 +360,22 @@ and +.001589. Each trial line reports tag, recording, S19A rows
 (count the header), manual and automatic categories, type, seconds
 from anchor end to next start, observed switch, baseline and updated
 probabilities and Brier saving.
+
+python3 -m venv "$D/paired-env"
+P="$D/paired-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0 xlrd==2.0.2
+"$P" -I experiments/paired_opening.py "$D" --details
+"$P" -I experiments/paired_opening.py "$D" --anonymous --details
+```
+
+Expect 174 development and 75 transfer pairs, savings −.004097 and
++.000627. The second run gives 23 and 213 remote pairs with two and
+34 waveform passes respectively, and 2,203 birth pairs. Trial rows
+give day, recording, A and B rows (one-based including any header),
+roles (1 wearer, 0 pooled others, −1 unknown), lag, A and B gaps
+in seconds, baseline and updated quick probabilities, and Brier
+saving. Audio rows give recording, row pair, minimum within-series
+and maximum between-series correlations. Remote sheets have no header.
 
 ## Contributions
 
