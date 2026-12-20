@@ -84,3 +84,24 @@ Never count clicks or tags as independent dates.
    waveforms and worksheets. Document failure cases and all versions.
    If level and delay disagree, prioritize first-path localization on
    independent hydrophones before using either for assigning responses.
+
+## After the first score, before examining any other pairings
+
+At `0e68b4d` all ten blind pairs had signal. Seven agreed in sign,
+zero cleared both guards. There were 0/6 votes after the stricter
+screen too. The primary comparison is inconclusive. In the four
+opposing-credit pairs, the level changes all had the expected sign
+and exceeded 21 dB. Only three delay signs agreed. No credit pair
+cleared both margins. Keep all results and no new prediction.
+
+Was zero support a consequence of greedy pairing? Bound the coverage
+of *any* disjoint design on the same 22 links without changing either
+margin. Evaluate every unordered pair in each window, keep only pairs
+passing both guards, then count the maximum number simultaneously
+possible without reusing a link. Report the entire range of agreement
+counts among maximum matchings, separately also under the strict
+screen. Apply the same calculation to opposite-credit candidates.
+These are retrospective bounds with the answers visible, never
+replacements for the planned test. Show how many original pairs
+pass level alone or timing alone, and how the time budget separates
+the 1 ms allowance from the interval-dependent drift allowance.
