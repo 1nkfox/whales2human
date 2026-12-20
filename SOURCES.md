@@ -70,6 +70,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #188](https://github.com/DenisSergeevitch/whales2human/pull/188) | [T02](theories/current/guadeloupe.md) | [S188G](#s188g-guadeloupe-echoes) · Measure competing delayed matches and shared histories in 25 WAV files. Inject two synthetic trains separately. |
 | 2026-12-20 | @vezmenov · [PR #195](https://github.com/DenisSergeevitch/whales2human/pull/195) | [T-195](theories/failed/sparring-level.md) | [S130](#s130-mauritius-sparring) · Reuse four panels from [#137](https://github.com/DenisSergeevitch/whales2human/pull/137) for within-track level changes and a marker overlap check. |
 | 2026-12-20 | @TeaOwl [#199](https://github.com/DenisSergeevitch/whales2human/pull/199) | [T-199 Trio choice](theories/failed/trio-choice.md) | Reused [S23](#s23-norway-sonar-states) and [S95T](#s95t-norway-deployment-clocks) from [#100](https://github.com/DenisSergeevitch/whales2human/pull/100) for 199a/b/c depth, buzz flags and relative starts. Read [S174G](#s174g-gulf-trio) for the Gulf comparison. Forecast two simultaneous companions per source. Reused the same rows and depth changes for a rotation audit. |
+| 2026-12-20 | @Waland2 · [#287](https://github.com/DenisSergeevitch/whales2human/pull/287) | [T-287](theories/current/young-tilt.md) | Reuse [T-49](theories/current/convergence.md) and [T02](theories/failed/sustained-lead.md) sources. Match [S19A](#s19a-retagged-deployment) openings, roles, wearer IDs and pulse spacings against [S01](#s01-dominica-dialogues) starts, roles and intervals. Use [S06](#s06-depth-and-posture) v2 pitch, pressure and sample rates for [ten tags](experiments/young-tilt-files.txt), including both May tags. Extend [S-T18](#s-t18-tag-wearers) to five dates for field stages. Follow [#238](https://github.com/DenisSergeevitch/whales2human/pull/238) on the 133a time origin. No raw inputs included. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -379,6 +380,15 @@ our analysis and aggregate results are distributed.
 ## S-T18 Tag wearers
 
 **Pernille Tønnesen, Shane Gero, Michael Ladegaard, Mark Johnson and Peter T. Madsen**. [First-year sperm whale calves echolocate and perform long, deep dives](https://doi.org/10.1007/s00265-018-2570-y), Behavioral Ecology and Sociobiology (2018), [Table 1](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf#page=5). Deployment metadata for 1 April 2015. Copyright Springer-Verlag GmbH Germany. Cite only. The table establishes who carried tags without establishing who emitted a given coda.
+
+[T-287](theories/current/young-tilt.md) also uses Table 1 for
+29 April 2014, 19 and 31 March 2015, and 12 May 2016, alongside
+1 April 2015. [Author-hosted article](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf)
+SHA-256 `01387e071c0ba05f8888f8b0b9d69d581d850291fb56a184e8ef9ebfa49ea0cf`.
+Credit the Dominica Sperm Whale Project field team. We matched stages
+by date and wearer to [S19A](#s19a-retagged-deployment). Calf J is
+a conditional match following [#238](https://github.com/DenisSergeevitch/whales2human/pull/238).
+No paper or original tables redistributed.
 
 ## S-B25 Dialogue locators
 

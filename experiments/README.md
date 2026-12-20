@@ -288,6 +288,94 @@ coverage, leaving the same scored cases.
 
 [T-109](source-audit.md) compares two or more local copies of `SOURCES.md` without running contributor code. [Replay the first 99 PR ledgers](source-audit.md#reproduce-the-snapshot) with Python 3.11+ and the [pinned versions](source-heads.tsv). Four proposed IDs have differing titles, and one file hash has nine ID labels.
 
+## Young whales and tilt
+
+[T-287 evidence and counterexamples](../theories/current/young-tilt.md)
+· [plan](young-tilt-plan.md) · [scorer](young_tilt.py)
+· [independent check](young_tilt_check.py)
+
+From the repository root with curl and CPython 3.14.6, use an empty
+external directory. The data require about 500 MB. Do not use Python
+optimization (the checker uses assertions).
+
+```sh
+D="$(mktemp -d)"
+python3 -m venv "$D/env"
+PY="$D/env/bin/python"
+"$PY" -m pip install numpy==2.5.5 scipy==1.18.1
+"$PY" -IB experiments/young_tilt.py "$D" --fetch
+"$PY" -IB experiments/young_tilt.py "$D" > "$D/dev.txt"
+"$PY" -IB experiments/young_tilt.py "$D" --later > "$D/later.txt"
+"$PY" -IB experiments/young_tilt_check.py "$D" "$D/dev.txt" "$D/later.txt"
+```
+
+The first command after installation uses the [T02 fetcher](lead-runs/fetch.py).
+It verifies the [S01 and S19A hashes](lead-runs/inputs.tsv) and
+[ten S06 files](young-tilt-files.txt) (name, SHA-256, bytes, first
+and last byte within the v2 ZIP, alternate URL). For manual retrieval
+put S01 `sperm-whale-dialogues.csv` in D as `marks.csv`, the entire
+S19A retagged CSV as `roles.csv`, and the ten MAT files with their
+original names beside them. The full archive on [Mendeley](https://doi.org/10.17632/msvscjgtfp.2)
+is an alternative if individual downloads expire or the ZIP order
+changes. No notebooks, saved models or data from other PRs needed.
+
+**Manual check.** Compare the date, names and field stages in
+[Tønnesen et al. Table 1](../SOURCES.md#s-t18-tag-wearers) with
+`DEV` and `LATER` in the scorer. On 078 use Fork and Tweak, on 133
+Jocasta and presumed Calf J. The adult comparisons are Sally and TBB,
+Pinchy and Fork, TBB and Sam. The assignment of 133b is conditional.
+There is no hand selection of individual calls.
+
+### What entered the score
+
+Use [Assayag et al.](../SOURCES.md#s19a-retagged-deployment) rows
+for the two tagged views. Count clicks to the first nonpositive gap
+(line 3641 stops early). Match the first two intervals, each ≥15 ms
+and differing by ≤1 ms across recorders. Use the unique most common
+rounded second of onset difference with ≥5 links. Every anchored
+link was one-to-one. The decoys sum links at all 20 other integer
+offsets within ten seconds. Rows and clicks count both views,
+whereas links and scores count a call once.
+
+| Tags | Rows / clicks | Usable openings | Possible / anchored | Offset (s) | Decoys | Both / neither focal | Young caller | Other credit | Shared marks | Scored |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 119a/b | 189 / 951 | 189 | 81 / 76 | 1870 | 1 | 37 / 13 | 0 | 0 | 0 | 26 |
+| 078a/c | 240 / 1421 | 240 | 14 / 13 | 2467 | 0 | 0 / 4 | 3 | 0 | 4 | 2 |
+| 090a/b | 628 / 3603 | 624 | 244 / 201 | 1450 | 4 | 8 / 108 | 0 | 0 | 5 | 80 |
+| 091a/b | 247 / 1468 | 246 | 113 / 60 | 2000 | 1 | 6 / 2 | 0 | 4 | 2 | 46 |
+| 133a/b | 209 / 1176 | 209 | 14 / 10 | 109 | 0 | 0 / 0 | 0 | 0 | 0 | 10 |
+
+A needs role 1, Focal 1 and the adult's ID. B needs another role,
+ID zero and no positive flag. Cross-check [S01](../SOURCES.md#s01-dominica-dialogues)
+by REC, onset to 0.1 µs after the 133a correction, role and two
+intervals to 1 µs. Neither filter removed further cases. Screen all
+same-day tags including 078b for competing wearer credits on full
+sequences (equal length, all gaps <2 ms apart). This conservative
+screen can exclude similar calls at quite different times. Roles,
+duplicate screening and clock anchoring are retrospective. Remove
+marks shared to within 2 ms with any other row through local click
+three. Every remaining link had finite sensor coverage for the full
+history and follow-up. Do not infer silence from missing annotations.
+
+Use trailing one-second medians of pressure depth and pitch in degrees
+through A click one and B click three, indexed separately at 10 Hz
+(12.5 Hz on 133b). Apply the [W02](dive.py) release buffers.
+Compare the pair now with the same pair 10 to 180 seconds earlier
+in five-second steps. Use the [plan's scales](young-tilt-plan.md)
+and earlier recorded starts on each tag. The five closest states'
+outcomes all end at least six seconds before prediction. This is
+within-encounter history, with no fitting across dates.
+
+**Expected checks.** `case` gives S19A and S01 lines (header 1),
+tags, span, adult pitch, B pitch, H, Fixed, Pace, measured B pitch,
+Pace minus observation, saving and prior approach. `shared` gives
+excluded cases for sensitivity only. Expect 108 + 56 cases and 9 + 2
+shared. The scorer checks predictions again on truncated histories.
+The independent checker uses decimal timestamps, scalar medians,
+sorted distances and linear programming for the hindsight bounds.
+It checks every forecast, reports the two young savings −0.664384°
+and −1.069429°, and prints `young rotation tail 13 / 20`.
+
 ## Vertical gap
 
 [T-49 evidence](../theories/current/convergence.md) · [plan](convergence-plan.md) ·
