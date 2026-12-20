@@ -1212,6 +1212,48 @@ and two triples of 50 kHz ticks from file start, rule and usable
 index count, then distances and ratios. `index` shows minimum peak
 to background ratio, clipping flag and shifted ratio.
 
+## Level and delay on two tags
+
+[Question and result](../theories/failed/level-delay.md) · [plan](level-delay-plan.md)
+· [S04 credits and originals](../SOURCES.md#s04-may-recordings).
+Use the same [14 files](sensor-shape.sha256) as the [May spectrum
+test](#spectra-across-receivers) immediately above. Put the seven
+workbooks and their seven corresponding 60 kHz mono FLACs directly
+in `$D/S04`. The b clips 19, 21 and 26 are overlapping views for
+this measurement. Both programs verify these inputs. The first
+imports [#202](sensor_shape.py) for reading, matching, pairing
+and sampling windows, leaving its code and pins unchanged.
+
+Tested with Python 3.12.14 and FFmpeg 7.1.5 on PATH for the second
+decoder. From the repository root, with external input directory D
+
+```sh
+python3.12 -m venv "$D/level-env"
+P="$D/level-env/bin/python"
+"$P" -m pip install numpy==2.3.5 scipy==1.17.0 soundfile==0.14.0 xlrd==2.0.2
+export OPENBLAS_NUM_THREADS=1
+"$P" -I experiments/level_delay.py "$D/S04" --details > "$D/level.txt"
+grep -E '^(pair primary|total blind|bound|ppm|five pairs|rotation)' "$D/level.txt"
+"$P" -I experiments/level_delay_audit.py "$D/S04" "$D/level.txt"
+```
+
+The scorer first checks positive, negative and ambiguous synthetic
+examples under two gain and clock settings. For each `pair` read mode,
+selection, file stems, X rows a/b, Y rows a/b, positions used, positions
+with clipping, ΔL in dB, ΔD and time limit in ms, then the decision.
+A missing score means fewer than two usable positions. A vote
+requires both margins. Expect 7/10 blind sign agreements but no votes.
+The opposite-credit comparisons reuse four of these ten pairs.
+
+Each `bound` line gives the number of candidate pairs, signal-supported
+pairs, level and timing passes separately, joint passes, maximum disjoint
+joint passes and minimum and maximum correct among sets of that size.
+Expect zero joint passes in 36 and 78 choices. Both programs give
+54.00002 ppm to five decimals for the retrospective five-pair limit.
+The audit reconstructs the worksheet links from the original rows
+and checks the printed primary contrasts, including the repeated
+positions in the two panels. No manual pair selection.
+
 ## Clip boundary check
 
 [T-133](../theories/failed/window-timing.md) asks whether an isolated excerpt's length can give away a marked ending. Use the [S01 file](#start-with-one-file) and [S07 audio](../SOURCES.md#s07-wham-clips). This is a historical archive test. [First plan](window-check-plan.md) · [Length-blind lookup](window-identity-plan.md) · [Later challenges](window-guard-plan.md).
