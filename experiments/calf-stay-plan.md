@@ -116,3 +116,23 @@ events has not been measured here.
   Compare to 20 wrong alignments at ±1 through ±10 s. Count
   nearby competing marks. No link is evidence of missing
   corroboration only. Report individual 2016 exclusions.
+
+## Depth and travel after the history check
+
+Speed or >50 m on B alone gives 12/12. The two errors for B speed
+have pre-onset depths of 589 and 890 m. The gap between A and B
+depth at click five exceeds 450 m in both. Report the full range
+of in-sample separating depths at −1 s as a description only.
+Stress the fixed 50 m plus speed rule at ±1 s, ±5 s and ±30 s,
+holding original labels and cases fixed. Use both clock directions.
+Also check the 60 s progress by ten-second intervals.
+
+At both disputed calls, compare depth at A's first click with
+the closest B depth from the mapped first through fifth. At
+1,536 m/s as in Jacobs et al. S06 and a faster 1,600 m/s scenario,
+how much time is left before click five for a direct vertical path?
+Give the nominal shortfall and a sensitivity allowing 20 m less
+separation. Report the spread of acoustic offsets and how far the
+nearest anchors lie from this event. Do not equate a lag inferred
+from other calls with a synchronized emission clock. These are
+conditional scales, never proof that a click did not arrive.
