@@ -849,6 +849,55 @@ The attachment replay matched the original detailed output byte for
 byte. These checks use the same recordings. The commands above run
 the published analysis.
 
+## Recounting buzz peaks
+
+[T-119, PR #234](../theories/failed/buzz-recount.md) · [Plan](buzz-recount-plan.md)
+· [Analysis](buzz_recount.py) · [Tests](test_buzz_recount.py).
+Run at the checkout root. Use only [Isojunno and Miller's S101B](../SOURCES.md#s101b-buzz-tables)
+Data Sheet 1. Both CSVs are in this ZIP. The scripts check its SHA-256
+and use the [previously checked clocks](#buzz-peaks-and-pitch).
+No R objects, extra clock files or manual alignment needed. The commands
+use Python 3.12 or newer (tested on 3.14.6). For Python 3.11, substitute
+`numpy==2.3.5` below. That version reproduced the scores on 3.11.18.
+
+```sh
+D="$(mktemp -d)"
+curl -fLsS --retry 2 'https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1' -o "$D/buzz.zip"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+test -x "$P" || P="$D/env/Scripts/python.exe"
+"$P" -m pip install numpy==2.5.5
+"$P" -I experiments/test_buzz_recount.py
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --test
+"$P" -I experiments/buzz_recount.py "$D/buzz.zip" --details > "$D/recount.txt"
+```
+
+Omit `--details` for summaries or use `--audit-only` to stop before
+fitting. Expect four tests, 1,100 paired-tag checks, 1,960 separate
+checks and 3,060 matches to the start-of-decline rule. In `check`,
+the first number is a summary row and the two after the ID are bin
+rows, header counted. For `sw17_182a_59` expect 2520, 72264–72274,
+two reported peaks, zero interior peaks and two falls. `omit` gives
+measurement exclusions. `skip` gives the parent forecast exclusions.
+
+The parent scores 202. Look under `counts AP maximum original cases 201`
+for the primary recount. A is the other whale, P the recipient's
+preceding buzz. `case` follows [#119's format](#buzz-peaks-and-pitch).
+The `test` row gives cases, distinct A, repeat, history, context and
+augmented errors, gain, wins and losses. Expect 201, 87, .02442202,
+.01642718, .01677573, .01653491, +.00024082, 109 and 92. `cap`
+caps each earlier maximum at the highest full-bin rate. `full` always
+uses the highest full-bin rate.
+
+For an independent check, Codex scanned the original CSVs separately
+with integer nanoseconds, counted changes in the signs of successive
+rate differences, assigned donors with a forward scan on UTC times
+and solved the ridge fits by augmented least squares. All paired audit
+rows and all forecast triples agreed. Across the parent and sensitivity
+runs the largest discrepancy in printed predictions or squared errors
+was below 10⁻¹². The separate calculation also found 266/999 rotations
+as favorable. The commands above replay the published implementation.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).

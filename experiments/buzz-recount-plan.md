@@ -106,7 +106,7 @@ Before examining any other deployment, fix a separate check of this
 measurement definition on **all remaining tags** in the same ZIP,
 using only keys, times, rates and summary counts. Require exact agreement
 on every unambiguous complete series with ≥3 full bins and both summaries,
-or report the exceptions. This challenges a formula, not a forecast.
+or report the exceptions. This checks only the measurement formula.
 The paired sample and all forecast choices remain restricted to the
 seven planned tags. The other tags share processing and cannot replicate
 a listener effect.
@@ -145,3 +145,6 @@ btab row 1253 ends 0.0000000000016 s beyond the next start in the
 printed numbers. Applying the recorded tolerance at both search edges
 restored the 1,960 outside-tag comparisons, all exact matches. The
 29 ms overlap at 1250–1251 remains excluded.
+
+The [report](../theories/failed/buzz-recount.md) gives the negative
+decision, all alternatives and the [independent check](README.md#recounting-buzz-peaks).
