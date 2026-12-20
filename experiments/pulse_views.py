@@ -51,8 +51,9 @@ def linked(a, b):
 
 
 def main(root, files):
-    source, = verified(root, ["S19A"])
+    source, dialogue = verified(root, ["S19A", "S01"])
     calls = read(source, ADULTS.union(*[p.split() for p in PAIRS]))
+    original = read(dialogue, DEV)
     links = {}
     for group in PAIRS:
         for a, b in combinations(group.split(), 2):
@@ -74,8 +75,15 @@ def main(root, files):
         print("juvenile or flagged", [(n, links[n]) for n in rows if n in links and
               (rows[n] or any(t == "078c" for t, _ in links[n]))])
         audit = Counter()
+        echoes = []
         for tag in DEV + REPLAY:
+            wearer = [x for x in calls[tag] + original[tag] if x.wearer and len(x.gaps) >= 2]
             for c in calls[tag]:
+                if c.line in rows and any(
+                    0 < c.t - x.t <= SEC and abs(c.gaps[0] - x.gaps[0]) <= 2*MS
+                    and abs(c.gaps[1] - x.gaps[1]) <= 2*MS for x in wearer
+                ):
+                    echoes.append(c.line)
                 if c.line in selected:
                     later = [v for v in c.ipi[3:] if 1 <= v <= 5]
                     label = "unavailable" if not later else "crosses" if max(later) >= 2 else "stays short"
@@ -84,7 +92,7 @@ def main(root, files):
                         print("crosses", tag, c.line, len(later), max(later))
         if sum(audit.values()) != len(selected):
             raise ValueError("Unmatched row")
-        print(file.name, "later fields", dict(audit))
+        print(file.name, "later fields", dict(audit), "possible wearer copies", echoes)
 
 
 if __name__ == "__main__":

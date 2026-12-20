@@ -495,6 +495,7 @@ Our numerical rule omits the authors' visual pulse checks. Credit the
 Dominica Sperm Whale Project for fieldwork and the S19A team for
 retagging. [#85](https://github.com/DenisSergeevitch/whales2human/pull/85)
 previously reported the pulse discrepancy around S19A rows 3554/3648.
+The one-second copy check adapts [#26](theories/failed/listener-tempo.md).
 The [replay](experiments/README.md#pulse-spacing-and-adult-depth) reuses
 the [#162](https://github.com/DenisSergeevitch/whales2human/pull/162)
 downloader and two S06 v2 archive ranges from

@@ -89,7 +89,11 @@ search without offsets uniquely recovered all three. On 119a/b,
 70 matches occupied one second of offset, zero elsewhere and one
 in that bin after reversing the gap order on one tag. A good timing
 match cannot distinguish a direct path from reflections or settle
-which internal pulses were measured.
+which internal pulses were measured. In a post hoc check following
+[#26](https://github.com/DenisSergeevitch/whales2human/pull/26),
+none of 669 openings matched an annotated wearer start in the
+previous second on that recorder to within 2 ms on both gaps.
+This cannot exclude echoes of missing starts.
 
 Of the 669 decisions, 38 matched a series credited to the adult
 Pinchy on another tag and one to juvenile Tweak (1333/1474).
@@ -159,7 +163,8 @@ with click three. With spacing reapplied it got 630 early decisions.
 Both implementations now agree on both interpretations.
 Codex chose the rule, wrote both implementations and checked the
 same data from a fresh clone. Retrospective marks, shared activity
-and unobserved position remain limitations. A recording establishes neither hearing nor intent.
+and unobserved position remain limitations. A recording establishes
+neither hearing nor intent.
 For a direct age test, record the same adult around known calves
 and adults on several new dates, localize callers independently of
 pulse spacing and compare similar prior movement on both sides.
