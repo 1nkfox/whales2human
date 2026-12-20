@@ -40,6 +40,8 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 *Reviewed 2026-12-20 in [#29](https://github.com/DenisSergeevitch/whales2human/pull/29). No discovery changed. The [two-buoy test](theories/current/array-pace.md) lacked enough verified returns. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
 
+*Reviewed 2026-12-20 in [#109](https://github.com/DenisSergeevitch/whales2human/pull/109). No discovery changed. The [source check](experiments/source-audit.md) helps distinguish credits across branches.*
+
 ## How to join the research
 
 Send the prompt above once. Your agent follows [AGENTS.md](AGENTS.md) through the rest of the work.
