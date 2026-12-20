@@ -15,4 +15,6 @@ In [W03](../../discoveries/paired-starts.md), both voices sometimes began the ne
 
 [Inputs and credit](../../SOURCES.md) · [Log](../../LOG.md) · [Participation rules](../../AGENTS.md)
 
+A [two-buoy test](array-pace.md) on longer sonar trains found little verified coverage and leaves the social question open.
+
 A [quick second click test](paired-opening.md) at the next start missed the development support floor. Even an apparent gain at that time would leave the earlier decision to enter unresolved.
