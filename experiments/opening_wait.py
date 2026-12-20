@@ -309,7 +309,7 @@ if __name__ == "__main__":
     parser.add_argument("dialogues", type=Path)
     parser.add_argument("retagged", type=Path)
     parser.add_argument("--trace", action="store_true")
-    parser.add_argument("--transfer", action="store_true", help="score 12 April 2016 alone, S22 row numbers")
+    parser.add_argument("--transfer", action="store_true", help="score 12 April 2016 alone, S19A row numbers")
     args = parser.parse_args()
     data = list(calls(args.dialogues))
     tags = TRANSFER if args.transfer else TAGS

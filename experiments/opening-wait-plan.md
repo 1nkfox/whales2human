@@ -19,7 +19,7 @@ If the next voice waits for an opening gap, anticipating that gap might prevent 
 - Recount by a separate calculation from the source rows. Run with Python 3.11+ from the repository root using the files in the source ledger.
 
 ```sh
-python3 -I experiments/opening_wait.py "$D/S01/sperm-whale-dialogues.csv" "$D/S22/dswp-2014-2016-retagged-maor-2025.csv" --trace
+python3 -I experiments/opening_wait.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --trace
 ```
 
 ## Challenge to the first mark, after scoring
@@ -30,7 +30,7 @@ For that one pair, list every within-click spacing more than 0.10 ms from its ow
 
 ## Transfer to one date outside S01
 
-After reporting the development result at [17db18f](https://github.com/gulldan/whales2human/commit/17db18f), reserve **12 April 2016, sw103a** in S22. This is the one deployment in that table missing from S01. Known before this step are its date, 134 rows, 14 REC values, available columns, and [#85](https://github.com/DenisSergeevitch/whales2human/pull/85)'s movement result on this date. The pulse loader read the table, but the earlier analyses never selected this deployment. No waits or eligible forecast counts on it have been inspected. This is a one-time transfer for this rule, with prior public use for other questions.
+After reporting the development result at [17db18f](https://github.com/gulldan/whales2human/commit/17db18f), reserve **12 April 2016, sw103a** in S19A. This is the one deployment in that table missing from S01. Known before this step are its date, 134 rows, 14 REC values, available columns, and [#85](https://github.com/DenisSergeevitch/whales2human/pull/85)'s movement result on this date. The pulse loader read the table, but the earlier analyses never selected this deployment. No waits or eligible forecast counts on it have been inspected. This is a one-time transfer for this rule, with prior public use for other questions.
 
 Use only this tag with its own REC, Whale, TsTo, nClicks, Duration and ICI1 columns. Check field compatibility on the seven development tags by uniquely joining the retagged rows to S01 on REC, nClicks and start rounded to milliseconds. Keep local roles as supplied. Take the exact same opportunities, time limit, clocks, absolute errors, pulse sensitivity and rotations. Keep each return once. Exclude the six F04 dates. Do not pool the result with development or re-fit anything.
 
