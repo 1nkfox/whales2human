@@ -16,7 +16,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @DenisSergeevitch · launch | [F01](theories/failed/rapid-invitation.md) | [S08](#s08-hawaiian-array), [S09](#s09-whalesonic), [S10](#s10-crow-study) · Field audio and methodological inspiration |
 | 2026-12-20 | @DenisSergeevitch · launch | [Current theories](theories/current/) and [README](README.md) | S01–S10 as linked above, [S11](#s11-cover) for artwork |
 | 2026-12-20 | @DenisSergeevitch · direct maintainer update | [Agent instructions and cover](LOG.md#contributions) | [S11](#s11-cover) · Restored the illustration for high-density displays. [S12](#s12-autoresearch) · Adapted the research loop for agents. No new whale data. |
-| 2026-12-20 | @siriusfreak · [PR #86](https://github.com/DenisSergeevitch/whales2human/pull/86) | [T-86](discoveries/fourth-click-dominica.md) | [S22](#s22-retagged-dominica-codas) · Seven development dates for W04 and two type-label challenges; six F04 and six later dates for opening-only coverage with canonical same-date grouping. No source rows redistributed. |
+| 2026-12-20 | @siriusfreak · [PR #86](https://github.com/DenisSergeevitch/whales2human/pull/86) | [T-86](discoveries/fourth-click-dominica.md) | [S22](#s22-retagged-dominica-codas) · Seven development dates for W04 and two type-label challenges; six F04 and six later dates for opening-only coverage with canonical same-date grouping. [S14](#s14-eastern-caribbean-codas) · Exploratory reuse of the PR #28 transfer with `FVgrp` and `FVgvOLD` restrictions; all 24 cases and peer lists published, CC BY 4.0. No source rows redistributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -85,6 +85,12 @@ Udit Goenka, [Autoresearch v2.2.2](https://github.com/uditgoenka/autoresearch/tr
 **Maor Assayag, Shane Gero, Orr Paradise and Roee Diamant**, [Exploring statistical relations between coda sequences of Dominica sperm whale pairs](https://doi.org/10.1080/09524622.2026.2684665), *Bioacoustics* (2026). The underlying recordings and field context come from the Dominica Sperm Whale Project and the original data teams credited by the authors.
 
 The [analysis repository](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/tree/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93) supplies [`dataset/dswp-2014-2016-retagged-maor-2025.csv`](https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv), SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, Apache License 2.0. PR #86 uses the seven development dates, click counts, inter-click intervals and repertoire labels for W04 and its type-composition challenge. These encounters were not in previous W04 samples. No source CSV is bundled.
+
+## S14 Eastern Caribbean codas
+
+**Felicia Vachon, Taylor A. Hersh, Luke Rendell, Shane Gero and Hal Whitehead**. [Ocean nomads or island specialists? Culturally driven habitat partitioning contrasts in scale between geographically isolated sperm whale populations](https://doi.org/10.1098/rsos.211737), *Royal Society Open Science* 9:211737 (2022). [Figshare supplement](https://doi.org/10.6084/m9.figshare.19732274), CC BY 4.0. Collection credit belongs to the Whitehead lab, Dominica Sperm Whale Project and survey teams cited in the paper.
+
+`rsos211737_si_002.xlsx`, sheet `FULL`, figshare file 35056751, SHA-256 `0fbb7f496d866284b99a27c052cfd535a8c3b37e035f9a6851c63679c4ff63c8`. T-86 reuses the frozen PR #28 filtering and outcomes for an exploratory `FVgrp`/`FVgvOLD` sensitivity analysis. The source has no per-coda type labels. The workbook is not bundled; the derived 24-case manifest carries CC BY 4.0.
 
 ## Adding credit
 

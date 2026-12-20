@@ -21,6 +21,8 @@ For each sharp case, find up to three mild calls from the same date and collecti
 
 The [new Dominica transfer](fourth-click-dominica.md) passed its frozen date-robustness criteria. Its planned same-repertoire comparison then gave 13 observed versus exactly 13 expected on 45 testable cases. The transfer is real as scored, but its testable advantage does not exceed coda-type composition.
 
+An [exploratory S14 broad-group check](fourth-click-caribbean-repertoire.md) left the Caribbean transfer unchanged at **7/19 versus 1/3** under both `FVgrp` and `FVgvOLD`, with no changed peer list. S14 lacks per-coda type labels, so the exact Dominica repertoire explanation remains untested there.
+
 ## How the conclusion could change
 
 The Caribbean result uses many calls from one birth encounter. It is an exploratory comparison after inspecting the collections. The small Pacific advantage after matching is a reason to test local recording and repertoire differences. Most sharp Caribbean examples still stop before seven.
