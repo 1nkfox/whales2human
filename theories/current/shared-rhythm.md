@@ -26,3 +26,5 @@ A [quick second click test](paired-opening.md) at the next start missed the deve
 The [bottom pressure test](bottom-pressure.md) found two apparent breaks that depended on peak selection. Independent pulse marks remain essential.
 
 The [short lead test](close-lead.md) isolated only two close pairs with human species marks. Its January order reversal failed a waveform check.
+
+[Avoiding a projected overlap](../failed/hawaii-phase.md) raised error on all three October minutes of [Hawaii pace](hawaii-pace.md). Nine more dates yielded no eligible pairs.

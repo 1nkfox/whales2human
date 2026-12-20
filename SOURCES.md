@@ -44,6 +44,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #126](https://github.com/DenisSergeevitch/whales2human/pull/126) | [T-126](theories/current/coda-sonar.md) | [S62R](#s62r-remote-codas), [S120](#s120-dominica-pulse-intervals) · Join twelve names from [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) and [#120](https://github.com/DenisSergeevitch/whales2human/pull/120). Check raw forecasts, clip coverage, clocks and sample reuse. |
 | 2026-12-20 | @vezmenov · [PR #129](https://github.com/DenisSergeevitch/whales2human/pull/129) | [T-129](theories/current/role-free.md) | [S01](#s01-dominica-dialogues), [S05](#s05-birth-encounter), [S62R](#s62r-remote-codas) · Recount [#104](https://github.com/DenisSergeevitch/whales2human/pull/104) on development views. Compare uniform starts and whole-train shifts. Use [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) birth and Remote timestamps without labels. |
 | 2026-12-20 | @vezmenov · [PR #151](https://github.com/DenisSergeevitch/whales2human/pull/151) | [T-151](theories/failed/duration-before-entry.md) | [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings) · Audit linked pair availability, predict duration from earlier openings and history. Reuse T-58 views and T02 sheets. |
+| 2026-12-20 | @vezmenov · [PR #205](https://github.com/DenisSergeevitch/whales2human/pull/205) | [T02](theories/failed/hawaii-phase.md) | [S08](#s08-hawaiian-array) · Reuse @TeaOwl’s [#74](https://github.com/DenisSergeevitch/whales2human/pull/74) October detector, reconcile exclusions, measure phase and add 21 minutes from 11 other acoustic detections. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -109,6 +110,14 @@ Used the 1705 and 1706 Array sheets for spacing and odontocete detection
 sheets for encounter and species codes. No audio or survey tracks bundled.
 October 28 20:40 through 20:42 UTC overlaps both F01 sets (266).
 July 16 03:50 through 03:52 UTC matches three #55 hashes (53).
+
+[Phase avoidance](theories/failed/hawaii-phase.md) reuses the October
+files above and adds 21 minutes of 1705 audio, nine dates from the
+same release (accessed 2026-12-20). [IDs and selection](experiments/hawaii-phase-plan.md)
+· [24 FLAC checksums](experiments/hawaii-phase.sha256). Survey workbook as
+for #55. We use pulse delays and arrival times to forecast a return
+on the first receiver and compare the other end of the array.
+No recordings, tracks or survey rows redistributed.
 
 ## S09 WhaleSonic
 

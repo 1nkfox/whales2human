@@ -76,9 +76,11 @@ Minute sensitivity cannot estimate between-encounter uncertainty.
 
 October gave 3,179 matches on all six channels. Rival peaks removed
 494 and geometry removed 94. Of 2,591 retained arrivals, 88 were near
-file ends, 1,130 lacked B history, two lacked A, three resembled shifted
+file ends, 1,130 lacked B history, 27 lacked A, three resembled shifted
 copies, one return was already underway and 78 had no detected return.
-In 197 scored cases the next gap exceeded 1.5 times B's mean. Missed
+The [#205 count check](../failed/hawaii-phase.md#reconciliation-with-74)
+adds 25 one-second timeouts to the original two without A. All
+1,264 scored returns remain the same. In 197 scored cases the next gap exceeded 1.5 times B's mean. Missed
 clicks could inflate these errors. No inference of silence is possible.
 
 July gave 19, 55 and 86 six-channel matches. Rivals removed 10, 17 and
