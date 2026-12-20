@@ -113,3 +113,23 @@ replacement, ties earlier. Ten-minute blocks use floor(t/600).
 Report how much baseline support comes from far shallower observations
 and how old the last plotted depth was. A failure at adequate coverage
 retires only this fixed update on the two test dates.
+
+## After transfer
+
+[Frozen score](https://github.com/Waland2/whales2human/commit/f3abcad):
+R 2/7 and A 2/12. Brier loss rose .231110 → .247603 and
+.159091 → .202424. Retire the rule. But nearest comparisons gave only
+one and zero marks, reusing controls, and all 12 A alerts were deeper
+than J's reference. Two diagnostics on these same outcomes follow.
+
+1. Show the baseline probability at which +.10 breaks even. Compare
+   adding it to J's constant rate and, as a descriptive bound on
+   calibration, the fraction in that calf's unalerted windows. The
+   latter uses future data. Never treat it as a forecast.
+2. Remove reuse and require close controls. Keep identical binary
+   histories and the original depth and change scales as maximum
+   differences (100 m and 30 m). Across all maximum one-to-one
+   matchings, bound the excess of alert hits over control hits.
+   Report the time order at the four successes and whether the water
+   depth was already changing. This asks how well the comparison
+   separates the cue from dive phase. No new holdout or rescue test.
