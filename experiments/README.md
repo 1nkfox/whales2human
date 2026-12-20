@@ -1832,3 +1832,20 @@ in each and their difference. Expect 7/14, 1/3 and 4/13 with
 differences .17435897, 0 and .04210526. Drop lines count estimable
 and total deletions then give extrema. Clock lines show tag, number
 of estimable shifts, extrema and nearest negative settings in ms.
+
+## Buzz turn-back
+
+The [frozen plan](buzz-turnback-plan.md) tests whether a first marked minute after one clear minute predicts a turn *back toward the other whale's prior depth* in two minutes. [Result](../theories/failed/buzz-turnback.md). From the repository root, store the authors' archive and the environment **outside** the checkout:
+
+```sh
+D="${TMPDIR:-/tmp}/whales-turnback"
+mkdir -p "$D"
+curl -fLSs 'https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata' -o "$D/Supplementary_data.Rdata"
+python3 -m venv "$D/venv"
+P="$D/venv/bin/python"
+"$P" -m pip install rdata==1.1.0 numpy==2.3.5 pandas==3.1.2 scipy==1.17.0 xarray==2026.12.0
+"$P" -IB experiments/buzz_turnback.py "$D/Supplementary_data.Rdata"
+"$P" -IB experiments/buzz_turnback_check.py "$D/Supplementary_data.Rdata"
+```
+
+Tested with Python 3.12.16; both scripts verify the [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) SHA-256 `aba021b76f73f759ac98bc435e85faaca4320812a3526502917365b6cbdbd7b8`. The two rdata warnings about POSIXct/POSIXt returning underlying numeric seconds are expected. Forecasts: 443; holdout Brier .129757920 vs .131573238; 663/999 rotations at least match actual saving. Scorer `--details` prints each decision's 1-based mtab row IDs and outcome. The separate checker recomputes all rows, exposure, labels and models before calling the public scoring CLI to compare. Expected: no row or label discrepancies, maximum probability difference <2×10⁻⁶. No manual annotation, redistribution of source tables, or new field observations.
