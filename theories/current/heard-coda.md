@@ -53,9 +53,10 @@ On both sides, the largest contributions involve an unusually short wearer coda 
 
 ## Related work in progress
 
-Two drafts opened while this test ran reach compatible answers on the same archive with different controls.
+Work opened while this test ran reaches compatible answers on the same archive with different controls.
 
 - [PR 4](https://github.com/DenisSergeevitch/whales2human/pull/4) uses all S01 files and both directions. It compares the immediately preceding coda with an equally recent coda 10–40 s away, and reports no adjacency advantage.
+- [T-135](../failed/type-switch.md), now merged, asked whether a change of coda type spreads to the next caller. It found no spread. A placebo using the other whale's *next* coda, which could not have been heard, scored higher on the date average. That is the same reversed-time logic, applied to coda type, and it agrees with the 7/55 against 11/56 type counts here.
 - [PR 6](https://github.com/DenisSergeevitch/whales2human/pull/6) also uses the wearer as the listener, with the first-to-fifth click span and movement covariates. The cue added 1.7 ms against a 5 ms target.
 
 This test differs in its control. It uses the time-reversed mirror instead of distance or rotation, and it was validated on synthetic drift and following before scoring. It uses whole-coda duration and a fixed development/reused date split, and an independent implementation reproduced it. None of the three supports a listener following a specific coda beyond its own last coda and the shared situation.
