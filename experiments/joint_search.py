@@ -73,7 +73,7 @@ def read(path):
     return result
 
 
-def windows(day, data, shift=0, details=False):
+def windows(day, data, shift=0, details=False, phase=0):
     lo, hi = (v*1000 for v in SPAN[day])
     left = [m._replace(start=m.start+shift, end=m.end+shift) for m in data[day+"a"]]
     right = data[day+"b"]
@@ -86,7 +86,7 @@ def windows(day, data, shift=0, details=False):
                 continue
             near = any(b.end <= t <= b.end+1000 for t in buzzes)
             count["B"] += 1
-            for s in range(b.start+5000, b.end, 5000):
+            for s in range(b.start+5000+phase, b.end, 5000):
                 if b.start < lo or s+12000 > hi:
                     count["outside"] += 1
                     continue
@@ -112,7 +112,7 @@ def windows(day, data, shift=0, details=False):
                     print("trial", b.tag, b.key, a.key, s-b.start, s-a.start, cue, r.lag(),
                           r.block, int(near), int(a.quality and b.quality))
                 yield r
-        if not shift:
+        if not shift and not phase:
             print("selection", seq[0].tag, dict(count))
 
 
@@ -153,6 +153,38 @@ def score(rows, label=None, horizon=12000, depth=False, mode=None, details=False
     return diff
 
 
+def sensitivity(day, data, rows, obs, details):
+    pairs = list(matches(rows))
+    first = list({r.b.key: (r, group) for r, group in reversed(pairs)}.values())
+    for name, sub in (("all", pairs), ("first", first)):
+        effects = []
+        for r, group in sub:
+            by_train = defaultdict(list)
+            for c in group:
+                by_train[c.b.key].append(c.lag() <= 12000)
+            y = r.lag() <= 12000
+            effects.append((y-mean(c.lag() <= 12000 for c in group),
+                            y-mean(mean(v) for v in by_train.values())))
+        print(day, name, len(sub), *(round(mean(col), 8) for col in zip(*effects)))
+    lattice = all(m.start % 100 == m.end % 100 == 0 for k in "ab" for m in data[day+k])
+    phases, interior = [], []
+    assert lattice
+    for phase in range(0, 5000, 100):
+        cases = rows if not phase else [r for r in windows(day, data, phase=phase)
+                                        if r.lag() > 7000]
+        phases.append(score(cases))
+        # All tests are right-continuous in phase except coverage at the upper edge.
+        interior.append(score([r for r in cases if r.s+12000 < SPAN[day][1]*1000]))
+    assert phases[0] == obs
+    if details:
+        for i, v in enumerate(phases):
+            print("phase", day, i*100, v, interior[i])
+    print(day, "phases", lattice, sum(v > 0 for v in phases), min(phases), max(phases), mean(phases))
+    print(day, "interior", sum(v > 0 for v in interior), min(interior), max(interior),
+          mean(interior), "changed", sum(v != w for v, w in zip(phases, interior)))
+    return phases, interior
+
+
 def run(day, data, details):
     all_rows = list(windows(day, data, details=details))
     for cue in (True, False):
@@ -184,10 +216,12 @@ def run(day, data, details):
                 if details:
                     print("decoy", day, d, v)
     print(day, "shifts", len(shifted), sum(v >= obs-1e-12 for v in shifted))
-    return obs, shifted
+    return obs, shifted, sensitivity(day, data, rows, obs, details)
 
 
 if __name__ == "__main__":
     data = read(Path(sys.argv[1]))
-    (a, x), (b, y) = [run(day, data, "--rows" in sys.argv) for day in SPAN]
+    (a, x, p), (b, y, q) = [run(day, data, "--rows" in sys.argv) for day in SPAN]
     print("joint", (a+b)/2, sum(i+j >= a+b-1e-12 for i in x for j in y), len(x)*len(y))
+    for a1, b1 in zip(p, q):
+        print("both positive", sum(i > 0 and j > 0 for i, j in zip(a1, b1)))
