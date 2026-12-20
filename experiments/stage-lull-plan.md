@@ -119,7 +119,7 @@ links at ±1 through ±10 s for comparison. The second tag never adds a trial.
 ## After development, before the calf
 
 [Scorer](https://github.com/Waland2/whales2human/commit/916c636f69c2201b001aab76b2d1247725f1a647)
-and [checker](https://github.com/Waland2/whales2human/commit/fc95f8e)
+and [checker](https://github.com/Waland2/whales2human/commit/fc95f8e8a6f99fba16f0b90a08eac9764b196a0d)
 agreed on 983 adult and 28 juvenile cases. Tweak lost .049785 vs Common,
 3 wins and 16 losses. All four block deletions lost. The best increasing
 reduction saved .003271 in hindsight, entirely at the largest x (1493).
@@ -174,7 +174,13 @@ prediction or change in verdict.
 No primary cue credits a call to a wearer. The history counts nevertheless
 distinguish role 1 marks. Following [#5](../theories/failed/latest-gap.md#checking-both-tags),
 screen same-date S01 role 1 credits on different tags (equal length ≥2,
-every gap within 2 ms). Of 90 disputed rows, three 090a training histories
-included a suspect start. Remove every affected example without replacement
+every gap within 2 ms). Of 90 disputed rows, some supplied starts for
+three 090a training histories. Remove every affected example without replacement
 and refit. Keep original scores for comparison. Use whole calls for this
 retrospective audit only.
+
+Removing S01 histories at 2095, 2097 and 2262 left 980 adult cases.
+Error still rose on both young dates. The persistence check helped each
+adult more than the calf. The calf saving reversed with a +.5 s shift.
+Retire the extra reduction. The [report](../theories/failed/stage-lull.md)
+retains both comparisons, the exact counts and the limits on age.

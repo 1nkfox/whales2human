@@ -38,7 +38,7 @@ def select(files, tag):
     for t, i, v in possible:
         if t-prev < Decimal("2.6"):
             continue
-        pairs = [(j, r) for j, r, u in labels if len(u) == 4 and
+        pairs = [(j, r) for j, r, u in labels if len(u) == 4 and abs(u[0]-v[0]) <= Decimal(".00001") and
                  max(map(abs, (a-b for a, b in zip(u, v)))) <= Decimal(".00001")]
         if len(pairs) != 1:
             continue
@@ -156,6 +156,14 @@ def main():
             np.testing.assert_allclose(actual, expected, atol=6e-9, rtol=0, err_msg=str(key))
         print(tag, len(keys), "gain %.9f" % gain.mean())
         if tag == young:
+            # Independently refit without the three histories flagged by credit_audit.
+            audited = []
+            for rows, features, outcomes in train:
+                keep = [i not in (2095, 2097, 2262) for i, _, _ in rows]
+                audited.append((None, features[keep], outcomes[keep]))
+            residual = predict(audited, z, 14)-y
+            print("credit audit MSEs %.9f %.9f" %
+                  (np.mean(residual**2), np.mean((residual-x*log(1.25))**2)))
             # Every nondecreasing reduction is a nonnegative sum of upward steps.
             design = (x[:, None] >= np.unique(x[x > 0])).astype(float)
             steps, remaining = nnls(design, common-y)

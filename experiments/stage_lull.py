@@ -4,7 +4,7 @@ from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 import csv
 from dataclasses import dataclass
-from itertools import accumulate, product
+from itertools import accumulate, combinations, product
 from math import log, prod
 from pathlib import Path
 import sys
@@ -163,6 +163,7 @@ def sample(files, tag, shifts):
           "shortened", sum(c.x > 0 for c in selected))
     return selected, {s: np.array(rows) for s, rows in tables.items()}
 
+
 def fit(train, test, common=True):
     # Last two columns are shortening and target. Equal total weight per date.
     stop = -1 if common else -2
@@ -237,7 +238,7 @@ def report(tag, rows, samples, details):
           "win/loss/tie", *(np.sum(gain * sign > 0) for sign in (1, -1)), np.sum(gain == 0))
     x, y = test[:, -2], test[:, -1]
     raw_gain = y**2-(STEP*x-y)**2
-    print(tag, "persistence gain", fmt([raw_gain.mean()]))
+    print(tag, "persistence gain, flat MSE", fmt([raw_gain.mean(), np.mean((STEP*.5-y)**2)]))
     if details:
         for i, r in enumerate(rows):
             print("case", tag, r.row, r.other_row, int(r.decision//(300*S)),
@@ -311,6 +312,35 @@ def paired(path, young, rows, train, test):
               "gain", fmt([gain[used].mean()]) if used else "NA")
 
 
+def credit_audit(path, rows, samples, young):
+    """Retrospective duplicate screen on context, never used to pick a new cue."""
+    groups = defaultdict(list)
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        for i, r in enumerate(csv.DictReader(stream), 2):
+            tag, n = r["REC"][2:6], int(r["nClicks"])
+            if tag[:3] in {d[:3] for d in rows} and n >= 2 and r["Whale"] == "1":
+                g = [ns(r[f"ICI{j}"]) for j in range(1, n)]
+                groups[tag[:3], n].append((tag, ns(r["TsTo"]), i, g))
+    disputed = set()
+    for group in groups.values():
+        for a, b in combinations(group, 2):
+            if a[0] != b[0] and max(abs(x-y) for x, y in zip(a[3], b[3])) <= ns(.002):
+                disputed.update((a[:3], b[:3]))
+    clean, removed = {}, []
+    for tag, calls_on_tag in rows.items():
+        starts = [t for d, t, _ in disputed if d == tag]
+        keep = [not any(r.onset-10*S <= t < r.onset for t in starts) for r in calls_on_tag]
+        removed.extend(r.row for r, ok in zip(calls_on_tag, keep) if not ok)
+        clean[tag] = samples[tag][0][keep]
+    print("disputed", len(disputed), "remove S01 histories", removed)
+    for tag in rows:
+        test = clean[tag]
+        _, common, _, errors, gain = scores([clean[d] for d in ADULT if d != tag], test)
+        print("clean", tag, len(test), fmt([*errors.mean(0), gain.mean()]))
+        if tag == young:
+            hindsight(test[:, -2], common-test[:, -1])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
@@ -328,12 +358,15 @@ def main():
         print("case tag S01 S19A block x actual history common extra gain")
     gains = [report(t, rows[t], samples, args.cases) for t in tags]
     paired(files["S19A"], young, rows[young], [samples[d][0] for d in ADULT], samples[young][0])
+    credit_audit(files["S01"], rows, samples, young)
     print("adult mean gain %.9f, young minus adult %.9f" %
           (np.mean(gains[:-1]), gains[-1]-np.mean(gains[:-1])))
     for omit in ADULT:
         adults = [d for d in ADULT if d != omit]
+
         def refit(t):
             return scores([samples[d][0] for d in adults if t != d], samples[t][0])[-1].mean()
+
         a, b = np.mean([refit(d) for d in adults]), refit(young)
         print("omit", omit, "adult, young, contrast", fmt([a, b, b-a]))
 
