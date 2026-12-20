@@ -2,12 +2,15 @@
 
 Implements experiments/paired-stay-plan.md. Needs NumPy and SciPy:
 
-    python -I experiments/paired_stay.py "$D" [--test] [--full-row-eligibility]
+    python -I experiments/paired_stay.py "$D" [--test] [--full-row-eligibility] [--cue-window-only]
 
 --full-row-eligibility reproduces the first published version (PR #325 v1):
 the gap and conflicting-click checks then use every click of the row, including
 clicks after the fifth (the prediction time).  The default, added post hoc after
 review, checks only the first five clicks and the first four gaps.
+--cue-window-only reproduces v1's duplicate block, which missed a flagged cue
+row starting before the excursion start (an opening that begins at the end of a
+surface visit).  By default a flagged cue row is always blocked.
 
 D holds S01/, S19A/ and S06/ as listed in experiments/inputs.sha256.
 All times are seconds on each tag's own clock. Indexes are floor(10 t).
@@ -259,7 +262,7 @@ def by_date(cases, move="rec_desc"):
               f" {sum(c['fast'] == c['away'] for c in g):5d} {sum(c[move] == c['away'] for c in g):4d}")
 
 
-def select_callers(rows, tags, dates, pairs, clicks, flagged, full_row=False):
+def select_callers(rows, tags, dates, pairs, clicks, flagged, full_row=False, cue_window_only=False):
     """Caller-event selection (plan: 'Selecting caller events' and the
     duplicate block on A).  Return (dispositions, caller events, lost cases)."""
     disp = Counter()
@@ -300,7 +303,8 @@ def select_callers(rows, tags, dates, pairs, clicks, flagged, full_row=False):
     for r in chosen:
         T = tags[r["tag"]]
         lo = Decimal(r["exc"]) / FS
-        if touches(rows, flagged, r["tag"], lo, r["times"][4]):
+        cue_flagged = r["row"] in flagged and not cue_window_only
+        if cue_flagged or touches(rows, flagged, r["tag"], lo, r["times"][4]):
             disp["blocked: cross-view duplicate"] += 1
             lost_cases += len(pairs[dates[r["tag"]]]) - 1
             continue
@@ -356,8 +360,13 @@ def self_test():
     sel = selection_fixture()
     assert sel(False) == [2], sel(False)
     assert sel(True) == [3], sel(True)            # v1 let click 6 pick the cohort
+    # A flagged cue that starts in the last samples of a surface visit (before
+    # the excursion start) must still be blocked (v1 let it through).
+    assert sel.boundary(False) == [], sel.boundary(False)
+    assert sel.boundary(True) == [5], sel.boundary(True)
     print("self-test passed: samples after the cutoff never enter depth or descent; k() floors;"
-          " caller eligibility and cue selection ignore clicks after t5")
+          " caller eligibility and cue selection ignore clicks after t5;"
+          " flagged cues crossing the excursion start are blocked")
 
 
 def selection_fixture():
@@ -386,6 +395,18 @@ def selection_fixture():
         _, caller, _ = select_callers(rows, {"tst1": T}, {"tst1": d}, {d: ["tst1"]},
                                       clicks, set(), full_row)
         return [c["row"] for c in caller]
+
+    def boundary(cue_window_only):
+        # Visit ends at index 3100 (310.0 s). Row 5 starts at 309.95 s, fifth click
+        # at 310.35 s (deep): its excursion starts after its first click.
+        cue = row(5, "309.95", ["0.1"] * 4)
+        assert T.excursion_start(k(cue["times"][4])) == 3100
+        clicks = defaultdict(list)
+        clicks["tst1"].extend((t, 5) for t in cue["times"])
+        _, caller, _ = select_callers([cue], {"tst1": T}, {"tst1": d}, {d: ["tst1"]},
+                                      clicks, {5}, False, cue_window_only)
+        return [c["row"] for c in caller]
+    sel.boundary = boundary
     return sel
 
 
@@ -395,11 +416,17 @@ def main():
     ap.add_argument("--test", action="store_true")
     ap.add_argument("--full-row-eligibility", action="store_true",
                     help="earlier version: gap/conflict checks use clicks after t5")
+    ap.add_argument("--cue-window-only", action="store_true",
+                    help="earlier version: a flagged cue row that starts before the "
+                         "excursion start is not blocked")
     args = ap.parse_args()
     self_test()
     if args.test:
         return
+    ap_note = ("cue row blocked only if it starts after the excursion start (earlier version, v1)"
+               if args.cue_window_only else "flagged cue rows always blocked (correction)")
     full_row = args.full_row_eligibility
+    print("Duplicate block:", ap_note)
     print("Eligibility checks:", "full row (earlier version, v1)" if full_row
           else "first five clicks only (post hoc correction)")
     root = args.root
@@ -436,7 +463,8 @@ def main():
                 off[(a, b)], off[(b, a)] = o, -o
 
     # Caller candidates
-    disp, caller, lost_cases = select_callers(rows, tags, dates, pairs, clicks, flagged, full_row)
+    disp, caller, lost_cases = select_callers(rows, tags, dates, pairs, clicks, flagged, full_row,
+                                              args.cue_window_only)
     total = sum(disp.values())
     print("\nCaller candidates (role-1, >=5 clicks):")
     for kx, v in sorted(disp.items()):

@@ -1,11 +1,13 @@
 """Independent check for paired-stay-plan.md (written from the plan text only).
 
-Usage:  python -I experiments/paired_stay_check.py [--full-row-eligibility] "$D"
+Usage:  python -I experiments/paired_stay_check.py [--full-row-eligibility] [--cue-window-only] "$D"
         python -I experiments/paired_stay_check.py --test ["$D"]
 
 --full-row-eligibility reproduces the first published version (PR #325 v1),
 whose gap and conflicting-click checks also used clicks after the fifth.
 The default (post hoc, after review) uses only clicks 1-5 and gaps 1-4.
+--cue-window-only reproduces v1's duplicate block, which ignored a flagged cue
+row starting before the excursion start.  By default a flagged cue is blocked.
 
 D holds S01/, S19A/ and S06/ as listed (relative to D) in inputs.sha256.
 Every file read is verified against that manifest first.
@@ -308,8 +310,11 @@ def conflicting_rows(bytag, tags, full_row=False):
     return conflict, eq2
 
 
-def blocked_on_rows(rowmap, tag, lo, hi, fl):
-    """A flagged row on `tag` starts in [lo, hi]."""
+def blocked_on_rows(rowmap, tag, lo, hi, fl, cue=None):
+    """A flagged row on `tag` starts in [lo, hi], or the cue row itself is
+    flagged (whatever its start relative to lo; v1 omitted this: cue=None)."""
+    if cue is not None and (tag, cue.row) in fl:
+        return True
     return any(lo <= rowmap[rw].t1 <= hi for (tg, rw) in fl if tg == tag)
 
 
@@ -366,10 +371,12 @@ def select_events(caller_tags, tracks, bytag, conflict, dates, disp, block, full
 
 
 # ---------------------------------------------------------------- main run
-def run(root, full_row=False):
+def run(root, full_row=False, cue_window_only=False):
     sums, log = manifest(), []
     print("Eligibility checks:", "full row (earlier version, v1)" if full_row
           else "clicks 1-5 / gaps 1-4 only (post hoc correction)")
+    print("Duplicate block:", "cue only via window start (earlier version, v1)" if cue_window_only
+          else "flagged cue row always blocked (correction)")
     dates = tag_dates(root, sums, log)
     with verified(root, "S01/sperm-whale-dialogues.csv", sums, log).open(
             encoding="utf-8-sig", newline="") as fh:
@@ -491,7 +498,8 @@ def run(root, full_row=False):
                 disp[(tag, r.row)] = "excluded: clock disputed (133a/133b)"
     def block(tag, start, r):
         lo = Decimal(start) / TEN
-        return tuple(blocked_on(tag, lo, r.t5, f) for f in (flags, flags5, flags1))
+        cue = None if cue_window_only else r
+        return tuple(blocked_on_rows(rowmap, tag, lo, r.t5, f, cue) for f in (flags, flags5, flags1))
 
     events, floatdiff = select_events(caller_tags, tracks, bytag, conflict, dates, disp,
                                       block, full_row)
@@ -653,17 +661,27 @@ def selection_fixture():
             Row(4, rec("100.5005", ["0.3"], whale="2"))]   # hits click 6 of row 2
     bytag = {"tst1": rows}
 
-    def run_sel(full_row, flags=frozenset()):
+    def run_sel(full_row, flags=frozenset(), rows=rows, cue_window_only=False):
+        bytag = {"tst1": rows}
         conflict, _ = conflicting_rows(bytag, ["tst1"], full_row)
         rowmap = {r.row: r for r in rows}
 
         def block(tag, start, r):
-            b = blocked_on_rows(rowmap, tag, Decimal(start) / TEN, r.t5, flags)
+            b = blocked_on_rows(rowmap, tag, Decimal(start) / TEN, r.t5, flags,
+                                None if cue_window_only else r)
             return b, b, b
         ev, _ = select_events(["tst1"], {"tst1": tr}, bytag, conflict,
                               {"tst1": "2000-01-01"}, {}, block, full_row)
         return [e["row"] for e in ev if not e["blocked"]]
-    run_sel.rows = rows
+
+    def boundary(cue_window_only):
+        # Visit (raw 2 m) at samples 3000-3099; trailing depth is <=10 m through
+        # index 3101, so the excursion starts at 3102 (310.2 s). Row 5 starts at
+        # 310.0 s; its fifth click (310.4 s) is deep. The row is flagged.
+        cue = Row(5, rec("310.0", ["0.1"] * 4))
+        assert tr.excursion(kfloor(cue.t5))[1] == 3102
+        return run_sel(False, {("tst1", 5)}, [cue], cue_window_only)
+    run_sel.boundary = boundary
     return run_sel
 
 
@@ -710,6 +728,10 @@ def selftest(root=None):
     if first(False) != [2] or first(True) != [3]:
         fails += 1
     print(f"TEST,selection,click-6 collision ignored -> {first(False)}, v1 -> {first(True)}")
+    if first.boundary(False) != [] or first.boundary(True) != [5]:
+        fails += 1
+    print(f"TEST,boundary,flagged cue crossing excursion start -> {first.boundary(False)}, "
+          f"v1 -> {first.boundary(True)}")
     if root is not None:
         from scipy.io import loadmat
         sums, log = manifest(), []
@@ -726,7 +748,8 @@ if __name__ == "__main__":
         ok = selftest(Path(args[1]) if len(args) > 1 else None)
         sys.exit(0 if ok else 1)
     full_row = "--full-row-eligibility" in args
-    args = [a for a in args if a != "--full-row-eligibility"]
+    cue_window_only = "--cue-window-only" in args
+    args = [a for a in args if a not in ("--full-row-eligibility", "--cue-window-only")]
     if len(args) != 1:
         sys.exit(__doc__)
-    run(Path(args[0]), full_row)
+    run(Path(args[0]), full_row, cue_window_only)
