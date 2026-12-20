@@ -1871,3 +1871,37 @@ endpoint. `lag` is seconds since the cue bin ended. `prev`, `last` and
 a small net change, `z` a buzz start, and `q` its predicted probability.
 Filter `y=1` for all transfer misses at a 0.5 cutoff. Omit `--cases`
 for summaries or omit the second file to reproduce development alone.
+
+### Receiver and continuous depth check
+
+[T-300 follow-up](../theories/failed/buzz-level.md#what-the-continuous-records-show)
+· [Plan and recount](buzz-arrival-plan.md) ·
+[Sources](../SOURCES.md#s300r-receiver-search). Use Python 3.13
+and a fresh external directory. The four sensor files total about
+151 MB. If the archive returns a gateway page, the checksum check
+will stop. Retry or use the same named files from
+[Jacobs et al. v2](https://data.mendeley.com/datasets/msvscjgtfp/2).
+
+```sh
+D="$HOME/whales2human-inputs/T300-arrival"
+mkdir -p "$D"
+curl -fsSL --retry 3 https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf -o "$D/calves.pdf"
+curl -fsSL --retry 3 https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/s19.csv"
+base=https://elsevier.digitalcommonsdata.com/public-files/datasets/msvscjgtfp/files
+curl -fsSL --retry 3 "$base/5b2b1a48-48b8-428a-967f-c36a6641ec60/file_downloaded" -o "$D/sw16_115aprh10.mat"
+curl -fsSL --retry 3 "$base/92ff96cd-594c-4ec4-a3cd-61081fb17c0f/file_downloaded" -o "$D/sw16_115bprh10.mat"
+curl -fsSL --retry 3 "$base/d0af1f15-e019-4f98-baca-01ae7c4bf321/file_downloaded" -o "$D/sw16_133aprh10.mat"
+curl -fsSL --retry 3 "$base/b844b5a5-d3e9-494b-a6b0-780dfed8e99d/file_downloaded" -o "$D/sw16_133bprh13.mat"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 pymupdf==2.3
+"$P" -I experiments/buzz_arrival.py "$D"
+```
+
+Verify Table 1, Fig. 1a,c,d and Fig. 3i–p in Tønnesen et al. for the
+wearers, colours and axes. The pinned scorer reads the paths directly.
+Expect six April receiver clusters, four eligible movements and zero
+small changes. May has 119 adult symbols, 79 in calf coverage after
+correction and one overlap with a loud adult strip. Of nine eligible
+proxy decisions, two end within 10 m and zero stay there. Times are
+seconds on the recipient file clock. The phase totals reuse events.

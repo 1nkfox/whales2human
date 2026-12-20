@@ -90,4 +90,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#246](https://github.com/DenisSergeevitch/whales2human/pull/246). No discovery changed. [Paired buzz endings](theories/current/buzz-ends.md) lacked ten matched positive decisions on any date. A 300 ms clock shift reversed the July 5 difference.*
 
-*Reviewed 2026-12-20 in [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300). No discovery changed. A new [feeding buzz forecast](theories/failed/buzz-level.md) raised the error for another whale’s depth change on three of four pairs. The published five-click result concerns the caller.*
+*Reviewed 2026-12-20 in [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300). No discovery changed. A new [feeding buzz forecast](theories/failed/buzz-level.md) raised the error for another whale’s depth change on three of four pairs. The [two turns](theories/failed/buzz-level.md#what-the-continuous-records-show) limit this endpoint. The published five-click result concerns the caller.*

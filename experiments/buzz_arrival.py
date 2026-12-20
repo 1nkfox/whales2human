@@ -122,10 +122,12 @@ def may(fig, adult, origin, calf_window):
         dist = np.array([min(max(lo+a-x, x-hi-a, 0) for lo, hi in strips) for x in marks])
         print("May shift (pt), adult MAE, in record, overlapping, within 20 s, nearest (s)",
               shift, round(mae, 3), len(marks), sum(dist == 0), sum(dist <= 20), round(dist.min(), 1))
-        yield marks
+        print("May coincident marks, strips (calf file s)", np.round(marks[dist == 0], 2),
+              np.round(np.array(strips)+a, 2))
+        yield marks, marks[dist == 0]
 
 
-def screen(name, track, window, marks):
+def screen(name, track, window, marks, coincident=()):
     fs, p = track
     first, end = window
 
@@ -145,6 +147,9 @@ def screen(name, track, window, marks):
             else:
                 extent = np.max(abs(p[k:m+1]-p[k]))
                 counts[3:] += [1, abs(change) <= 10, extent <= 10]
+                if detail and abs(change) <= 10:
+                    print("start/max/end depth, time of maximum",
+                          np.round([p[k], p[k:m+1].max(), p[m], p[k:m+1].argmax()/fs], 3))
                 if detail:
                     print("eligible t, changes, extent, slowing", t,
                           np.round([prev, last, change, extent], 2), abs(last) < abs(prev))
@@ -154,12 +159,16 @@ def screen(name, track, window, marks):
         return np.ceil((times+120-phase)/60)*60 + phase
 
     print(name, "outside/shallow/travel/eligible/small/stayed")
+    for t in decisions(np.asarray(coincident)).astype(int):
+        levels = p[np.rint((t+np.array([-120, -60, 0, 60]))*fs).astype(int)]
+        print("coincidence decision and depths", t, np.round(levels, 2))
     print("all", count(np.arange(0, end+1, 60)))
     for shift in (0, -300, 300, -20, 20):
         shifted = marks+shift
         shifted = shifted[(shifted >= first) & (shifted <= end)]
         print("shift", shift, count(decisions(shifted), shift == 0))
     phases = np.array([count(decisions(marks, h)) for h in range(60)])
+    print("all phases, overlapping decisions", phases.sum(0))
     print("phase min/max", phases.min(0), phases.max(0), "phases with an event", sum(phases[:, 4] > 0))
 
 
@@ -183,8 +192,8 @@ def main(folder):
         fs, p = tracks["115b"]
         marks = april(fig, pdf[5].get_drawings(), ca[0], len(p)/fs)
         screen("April received", tracks["115a"], ca, marks)
-        for key, marks in zip(("literal", "corrected"), may(fig, tracks["133a"], adult[0], cj)):
-            screen("May source only " + key, tracks["133b"], cj, marks)
+        for key, (marks, match) in zip(("literal", "corrected"), may(fig, tracks["133a"], adult[0], cj)):
+            screen("May source only " + key, tracks["133b"], cj, marks, match)
 
 
 if __name__ == "__main__":

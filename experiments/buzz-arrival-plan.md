@@ -70,3 +70,29 @@ series to within 1 s. Check the hand-drawn connectors separately.
 For May compare each symbol with the two blue J strips, checking
 adult depth residuals as in #305. Record proxy controls and screen
 failures even if no mark can be verified on both tags.
+
+## Decision record
+
+[Plan](https://github.com/lazarevtill/whales2human/commit/f7d8135) ·
+[calibration](https://github.com/lazarevtill/whales2human/commit/2c598a7) ·
+[first screen](https://github.com/lazarevtill/whales2human/commit/0705422).
+No forecast qualified for both verified arrival and continuous tracking
+of the paired animals. April had 0/4 small changes against 2/56 across
+the track. May had 0/6 from literal centres and 2/9 after the published
+plot correction in #305, against 2/16 across the track. Neither of
+those two stayed within 10 m. Printed the trajectories at the two
+endpoints, the lone acoustic overlap and totals over phase shifts after
+this result. All original scores stayed fixed. No dates held in reserve.
+
+**Independent recount.** Codex also used pypdf 7.4.2 to accumulate the
+PDF translation operators (save/restore on q/Q) and take the midpoint
+of the extreme x endpoints of four-curve symbols. On p. 4, use the 119
+stroked .229 point circles. On p. 6, use the 1,358 blue filled points
+in the bottom panels. Use first coloured strokes on p. 4 and the same
+tick calibrations, file offsets and pressure inputs. All six first
+times agreed within 0.1 s. Instead of rounding a mark forward, scan
+each integer second t and keep it if any mark is in (t−180,t−120].
+Testing ordered depth inequalities and window extrema separately gave
+the same 4 and 9 fixed decisions and the same 244 and 492 overlapping
+decisions across the 60 phases. Different extraction and selection,
+same recordings and clock assumptions.

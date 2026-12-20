@@ -136,3 +136,109 @@ Four test pairs leave considerable uncertainty. Dive phase, prey or
 disturbance could affect both whales. A decisive follow-up needs new
 pairs with acoustic arrivals measured at B, prey depth and continuous
 tracks to distinguish a sustained change from a turn already underway.
+
+## What the continuous records show
+
+**Two apparent hits were turns.** On two occasions a calf finished the
+forecast minute within 10 m of its starting depth. In both minutes it first
+went over 23 m deeper. The original endpoint counts both as hits, so
+it cannot distinguish a turn from staying at one depth.
+
+This [follow-up plan](../../experiments/buzz-arrival-plan.md) checked
+two 2016 encounters off Dominica, new to T-300 and already used by
+[#291](https://github.com/DenisSergeevitch/whales2human/pull/291)
+and [#305](https://github.com/DenisSergeevitch/whales2human/pull/305).
+[Tønnesen et al., S-T18](../../SOURCES.md#s-t18-tag-wearers) supply
+acoustic marks and wearer information. [Jacobs et al., S06](../../SOURCES.md#s06-depth-and-posture)
+supply continuous pressure. **No buzz could be verified on both an
+identified caller and the recipient.** We could retest the motion
+criterion, but the original model needs complete histories, including
+strokes and observed zero-start minutes. We have no new log-loss score.
+The [release search](../../SOURCES.md#s300r-receiver-search) is bounded
+by what was publicly accessible.
+
+Use the first whole minute on the calf's file clock 120 to <180 s
+after each mark. This places the mark in a completed minute with a
+further minute of separation. Collapse duplicate decisions. Keep the
+two 20 m changes and 100 m threshold. Check every pressure sample
+from two minutes before to one minute after. Compare all eligible
+minutes on the same track, including marked ones. These overlapping
+comparisons cannot estimate the effect of receiving a buzz.
+
+| Mark used | Eligible decisions | Ended within 10 m | Stayed within 10 m at every sample | All travel minutes, small endpoints |
+| --- | ---: | ---: | ---: | ---: |
+| Apr 24, observed on calf A's tag | 4 | 0 | 0 | 2/56 |
+| May 12, adult tag, literal centres | 6 | 0 | 0 | 2/16 |
+| May 12, same marks, corrected | 9 | 2 | 0 | 2/16 |
+
+### April 24 · Sound on the calf's recorder
+
+The authors assigned buzzes using the pulse spacing of neighbouring
+clicks. Fig. 3m–p shows six blue clusters on the calf's recorder,
+at about **2823, 9228, 9411, 15487, 15564 and 15820 s** in 115a.
+Each has blue points in the corresponding angle panel. These are the
+same clicks plotted twice. The first visible point approximates
+receipt at the recorder. A direct path, exact first arrival, hearing
+and the adult's identity remain unresolved. Exclude two red calf buzzes.
+
+The second same-date file, 115b, lasts 9,494.8 s. The six clusters span
+12,997.8 s. At most five can fit under any constant time shift, even
+granting the entire file. [Assayag et al., S19A](../../SOURCES.md#s19a-retagged-deployment)
+has 45 coda rows for 115b and none for 115a to match across devices.
+There is no basis here to assign the six sounds to 115b.
+
+Two decisions lacked sustained travel. In the other four, the calf
+climbed **84.6, 99.1, 16.3 and 97.8 m** respectively. It was already
+slowing in the third case. Moving the marks five minutes earlier
+left no eligible movements, and five minutes later gave 0/3. Both
+±20 s checks gave 0/4. All 60 choices of integer minute phase gave
+zero small changes on four or five decisions. This one calf offers
+little power to test a rare event.
+
+### May 12 · Two wearers, uncertain reception
+
+Use Jocasta's adult marks and calf J's pressure. Nine cross-tag coda
+matches with four or more clicks and each gap within 2 ms place the
+adult clock 109.24–109.38 s ahead. Use 109 s as in #305. These codas
+cannot verify the path of a subsequent buzz. Moving Fig. 1d circles
+right and down by the .229 point stroke width reduced adult depth
+error from 8.08 to 0.23 m. It moved marks 16.2 s later. Of 119,
+78 literal or 79 corrected marks fall on the calf's record. The
+corrected marks give 69 unique decisions. Of these 57 are shallow
+and three fail prior travel, with full pressure coverage for the nine
+remaining. Literal centres give 71 decisions, 62 shallow and three
+failing travel.
+
+Just one corrected mark (2597 s) overlaps a loud adult search strip
+on the calf (2574–2629 and 2638–2774 s), even allowing 20 s.
+It cannot identify the caller. At the corresponding 2760 s decision
+the calf had descended 22.0 m then climbed 17.8 m, failing eligibility.
+Unmarked intervals do not establish absence of sound.
+
+| Decision, calf file s | Initial depth | Deepest point | Time to deepest | Final depth |
+| ---: | ---: | ---: | ---: | ---: |
+| 4980 | 262.40 m | 287.04 m | 30.16 s | 258.70 m |
+| 15240 | 124.18 m | 147.83 m | 33.92 s | 122.84 m |
+
+The corrected comparison gave 1/3 small endpoints five minutes earlier,
+0/3 five minutes later and 0/7 or 2/8 at −20 or +20 s. Only 22 of 60
+phase choices gave any small endpoint. Of 492 overlapping decisions
+across those choices, 40 had small endpoints and **none** stayed
+within 10 m throughout. These are repeated measurements on one day.
+
+### Clock checks and next test
+
+Fit each Fig. 1 trace to its own pressure by minimizing first-half
+mean absolute error over integer offsets 0–3500 s. Offsets were 10 s
+(115a, 10 Hz), 2342 s (133b, 12.5 Hz) and 1 s (133a, 10 Hz). Later
+errors were 2.30, 0.16 and 0.16 m. April is less precise. Allowing a
+linear rescaling of plotted depth fitted on the first half lowered
+its later error to 0.96 m. All decisions use the original sensor
+depths. The [independent recount](../../experiments/buzz-arrival-plan.md#decision-record)
+recovered the six April times within 0.1 s of the first extraction.
+This measures agreement reading the plot, not acoustic precision.
+
+On new paired tags, match the adult pulse train on the recipient's
+audio with clock and echo checks. Compare the original endpoint and
+maximum displacement over the whole minute with the same prior
+movement controls. [Replay](../../experiments/README.md#receiver-and-continuous-depth-check).

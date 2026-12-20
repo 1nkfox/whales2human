@@ -78,7 +78,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @TeaOwl [#236](https://github.com/DenisSergeevitch/whales2human/pull/236) | [T-236 Mid-buzz travel](theories/failed/mid-buzz.md) | Reuse [S101B](#s101b-buzz-tables) buzzes and half-second rates and depths on seven tags with [S101T](#s101t-paired-tag-times), [S95T](#s95t-norway-deployment-clocks) and [S148M](#s148m-norwegian-minute-records) offsets via [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). Match earlier rates to later vertical movement. |
 | 2026-12-20 | @weals-theater · [#242](https://github.com/DenisSergeevitch/whales2human/pull/242) | [One more mark](theories/failed/next-click-mark.md) | Reuse of [S01](#s01-dominica-dialogues) Sharma et al., DSWP and CETI, [S19A](#s19a-retagged-deployment) Assayag et al. (sw103a) and [S04](#s04-may-recordings) Gubnitsky et al. for local roles, click times and row boundaries. [#217](https://github.com/DenisSergeevitch/whales2human/pull/217) offsets for a retrospective check. No new encounters. |
 | 2026-12-20 | @TeaOwl [#246](https://github.com/DenisSergeevitch/whales2human/pull/246) | [T-246 Buzz endings](theories/current/buzz-ends.md) | Reuse [S101B](#s101b-buzz-tables), [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times), [S148M](#s148m-norwegian-minute-records) via [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). On the same seven tags use Isojunno and Miller btab start and duration for paired endings and IsojunnoMiller_2018_ltab.csv half-second rates and depths for prior-state checks (Table 2). Reuse published clock offsets only, without decoding S148M. |
-| 2026-12-20 | @lazarevtill · [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300) | [T-300](theories/failed/buzz-level.md) | Reuse [S148M](#s148m-norwegian-minute-records) (199a/b, 182a/b, 186a/b) and [S160W](#s160w-norway-2019-paired-tags) (241a/b, 244a/245a, 255b/c, 259a/b) for baseline windows, minute clocks, first depths, strokes and buzz starts. Fit on the former and score small net depth changes on the latter. [S95T](#s95t-norway-deployment-clocks) for field context, [S101T](#s101t-paired-tag-times) for 2017 cutoffs and [S164F](#s164f-double-deployments) via [#164](theories/failed/two-tags.md) for exclusions. |
+| 2026-12-20 | @lazarevtill · [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300) | [T-300](theories/failed/buzz-level.md) | Reuse [S148M](#s148m-norwegian-minute-records) (199a/b, 182a/b, 186a/b) and [S160W](#s160w-norway-2019-paired-tags) (241a/b, 244a/245a, 255b/c, 259a/b) for baseline windows, minute clocks, first depths, strokes and buzz starts. Fit on the former and score small net depth changes on the latter. [S95T](#s95t-norway-deployment-clocks) for field context, [S101T](#s101t-paired-tag-times) for 2017 cutoffs and [S164F](#s164f-double-deployments) via [#164](theories/failed/two-tags.md) for exclusions. [S300R](#s300r-receiver-search) reuses [S-T18](#s-t18-tag-wearers), [S06](#s06-depth-and-posture) and [S19A](#s19a-retagged-deployment) for the Dominica receiver, clock and within-minute movement checks. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -635,6 +635,46 @@ One 40 m recorder, 256 kHz, 9 March 2025 UTC. Use every tenth WAV from
 [T02](theories/current/guadeloupe.md) filters the sound, tests delayed
 copies and adds known synthetic pulses in memory for a separate control.
 No acoustic labels assumed. Publish only methods and measurements.
+
+## S300R Receiver search
+
+[T-300 follow-up](theories/failed/buzz-level.md#what-the-continuous-records-show),
+20 December 2026. Credit the Dominica Sperm Whale Project for field
+observations and the source teams below for acoustic assignments and
+pressure processing. [Input hashes](experiments/buzz_arrival.py) cover
+the PDF, four MAT files and CSV. No recordings or source rows included.
+
+- [S-T18](#s-t18-tag-wearers), Tønnesen et al. (2018), publisher
+  copyright. Use Table 1, Figs. 1a,c,d and 3i–p and the acoustic
+  methods for assignments, signal timing and plot calibration.
+  [S06](#s06-depth-and-posture), Jacobs et al. (2024) v2, CC BY 4.0.
+  Use p, fs and field inventories on sw16_115a/b and sw16_133a/b.
+  The 30 WAVs in the v2 root inventory are from an array in 2018.
+  [S19A](#s19a-retagged-deployment), Assayag et al., revision
+  aab40e2, conflicting repository terms as recorded above. Use
+  REC, TsTo, nClicks and gaps only for timing and coverage.
+- Credit @Waland2's [#291](https://github.com/Waland2/whales2human/blob/0ff73130a635009918a62ca30d79ff43c7da451d/theories/failed/calf-sonar.md)
+  for the calf pressure and colour checks and @vezmenov's
+  [#305](https://github.com/vezmenov/whales2human/blob/cd4a2d1cb638a290021db73a70184830476f48c6/theories/failed/jocasta.md)
+  for the two May clocks and symbol correction. Recomputed the
+  alignment and derived new timing and motion counts. No PR code run.
+
+**Other public releases screened for coverage only.** Search included
+DataCite titles for sperm whale tags, foraging and buzzes and the
+following article deposits. No additional scores or data redistribution.
+
+- Pernille Tønnesen (2020), [The long-range echo scene of the sperm whale biosonar](https://doi.org/10.5061/dryad.tqjq2bvwg),
+  Dryad, 12 August, CC0. The four data files concern sw17_196a alone.
+- Sergi Pérez-Jorge et al. (2024), [Azores dive metrics](https://doi.org/10.1594/PANGAEA.964726)
+  and Mariana P. Silva et al. (2024), [Azores foraging data](https://doi.org/10.1594/PANGAEA.968456),
+  PANGAEA, CC BY 4.0. Column inventories give dive or phase summaries.
+  Cláudia Oliveira et al. (2022), [Exposure to whale watching vessels affects dive ascents and resting behavior in sperm whales](https://doi.org/10.6084/m9.figshare.21355338.v2),
+  Figshare v2, per-dive CSV 38043915, no file licence assumed.
+- L. Zaffina, C. Monti, S. Poetto et al. (2026),
+  [Sperm whale foraging combines persistent search with flexible prey-capture tactics](https://doi.org/10.64898/2026.07.29.741536).
+  [Release scope](https://github.com/nplresearch/sperm-whale-foraging-tactics/tree/8ae26d84773c1748a65d23e0a3a6799161f6f79e),
+  v1.0.0, derived tables CC BY 4.0. The release omits raw audio
+  and the identity crosswalk. CETI 2024 supplies buzz-level validation.
 
 ## Adding credit
 
