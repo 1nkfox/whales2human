@@ -87,3 +87,28 @@ minimum lead and remove overlaps with B's earlier call. Check whether
 conditioning on B's prior rhythm or grouping by wearer changes the
 answer. Independently reconstruct the decisive rows and arithmetic.
 No optimizing on held-out cases or promotion without fresh observations.
+
+## Before development scoring · [#366](https://github.com/DenisSergeevitch/whales2human/pull/366)
+
+The historical means cleared the ordering check. Both EC2 unit means
+were near zero. Reversing the effect remains a prediction to test.
+Twelve selected S19A rows have short or zero-filled vectors. Block
+them as anchors, targets and histories. Use stored marks through the
+first invalid interval for collision checks. Apply the dual-credit
+screen to both S19A and S01 and block S19A wearer starts within 0.1 ms
+of a disputed S01 wearer onset on that tag. Use the catalogue at tag
+level, since some keys are absent or have revised boundaries. No
+catalogue gaps or full types enter the forecast.
+
+Use two indicators for previous role, zero for both with no history.
+Include earlier B clicks during A in the B clock. A click used from
+an older row also requires a clean source. Use the T-37 release stop
+minus 30 s where known, finite depth and pitch through the next start.
+For the rhythm control add the latest B contrast from a history start
+with four marks already available and a presence flag. Hold out all
+dates with the same wearer name together in a separate refit. Rotate
+within each recording on the scored slots, including zero shifts.
+Use the derivative of loss on fixed baseline predictions to bound
+the gain from any positive strength. This is a diagnostic ceiling
+on the observed data, never a new forecast.
+
