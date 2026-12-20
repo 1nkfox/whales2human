@@ -149,6 +149,23 @@ def cases_for(tag, d, e, rows, bad, deep, hist):
     return out, why
 
 
+def coda_audit(tag, d, e, rows, bad):
+    """Post hoc (after review of PR #362): wearer state at each unflagged coda's own
+    first and last click, index floor(10 t), deep (>= 50 m) and 304 <= i < e."""
+    c = defaultdict(int)
+    for r in rows:
+        if r["tag"] != tag or r["num"] in bad:
+            continue
+        for key in ("last", "first"):
+            i = math.floor(10 * r[key])
+            if i < 304 or i >= e or not (d[i] == d[i]) or d[i] < 50:
+                continue
+            v = (d[i] - d[i - 300]) / 30
+            s = "rising" if v < -0.1 else ("level" if v <= 0.3 else "descending")
+            c[(key, s, "own" if r["who"] == 1 else "other")] += 1
+    return c
+
+
 def solve(A, b):
     n = len(b)
     M = [row[:] + [b[r]] for r, row in enumerate(A)]
@@ -210,12 +227,15 @@ def main(root):
     runs = [("frozen 13 tags", TAGS, 50, 120), ("frozen 13 tags", TAGS, 20, 300),
             ("POST HOC added tags", ADDED, 50, 120), ("POST HOC all 16 tags", TAGS + ADDED, 50, 120)]
     for name, tags, deep, hist in runs:
-        allc, tot = [], defaultdict(int)
+        allc, tot, aud = [], defaultdict(int), defaultdict(int)
         for tag in tags:
             y, mth, dy = dates[tag]
             m = loadmat(verify(root, "S06/sw%02d_%sprh10.mat" % (y % 100, tag)), squeeze_me=True, variable_names=["p"])
             d = Depth(m["p"])
             cs, why = cases_for(tag, d, last_index(d, tag), rows, bad, deep, hist)
+            if deep == 50 and hist == 120:
+                for k_, v in coda_audit(tag, d, last_index(d, tag), rows, bad).items():
+                    aud[k_] += v
             for c in cs:
                 c["date"] = "%04d-%02d-%02d" % dates[tag]
             allc += cs
@@ -227,6 +247,11 @@ def main(root):
         print("  level", len(level), "level with cue", int(sum(c["cue"] for c in level)),
               "rises after cue", int(sum(c["y"] for c in allc if c["cue"])),
               "rises from level", int(sum(c["y"] for c in level)))
+        if aud:
+            for key in ("last", "first"):
+                print(f"  POST HOC coda-time audit at {key} click:",
+                      ", ".join(f"{st} {aud[(key, st, 'other')] + aud[(key, st, 'own')]}"
+                                f" (other {aud[(key, st, 'other')]})" for st in ("rising", "level", "descending")))
         for dd, g in brier_by_date(allc).items():
             print(f"  check {dd} gain {g:+.12f}")
 

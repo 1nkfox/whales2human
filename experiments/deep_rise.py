@@ -309,6 +309,41 @@ def state(v30):
     return "rising" if v30 < STILL else ("level" if v30 <= 0.3 else "descending")
 
 
+def coda_states(tags, tag_list, flagged, label):
+    """Post hoc audit (added after review of PR #362): the wearer's state at each
+    actual annotated coda time, not at the 10 s grid. Unflagged rows of any role.
+    The state is read at k(last click) and, separately, at k(first click); a time
+    counts if 304 <= i < coverage end and depth >= 50 m. Descriptive only."""
+    print(f"\nPOST HOC audit: wearer state at the annotated coda times themselves ({label})")
+    print("  unflagged S01 rows, depth >= 50 m, state from v30 at k(time)")
+    out = {}
+    for which in ("end", "start"):
+        c = Counter()
+        for tag in tag_list:
+            q = tags[tag]
+            d = q["depth"]
+            for r in q["rows"]:
+                if r["row"] in flagged:
+                    continue
+                i = k(r[which])
+                if i < 304 or i >= q["end"] or not np.isfinite(d[i]):
+                    c["uncovered"] += 1
+                elif d[i] < DEEP:
+                    c["shallow"] += 1
+                else:
+                    s_ = state((d[i] - d[i - 300]) / 30)
+                    c[s_] += 1
+                    c[s_ + ("_other" if r["role"] != 1 else "_own")] += 1
+        n = c["rising"] + c["level"] + c["descending"]
+        print(f"  at {'last' if which == 'end' else 'first'} click: {n} deep codas: "
+              f"rising {c['rising']} (other {c['rising_other']}, own {c['rising_own']}), "
+              f"level {c['level']} (other {c['level_other']}, own {c['level_own']}), "
+              f"descending {c['descending']} (other {c['descending_other']}, own {c['descending_own']}); "
+              f"shallow {c['shallow']}, outside coverage {c['uncovered']}")
+        out[which] = c
+    return out
+
+
 def describe(grid, tags, dates, rows_flagged):
     """Descriptive only, not part of the frozen decision."""
     print("\nState of the wearer at deep (>=50 m) grid times with recent annotation, rising check skipped")
@@ -333,6 +368,8 @@ def describe(grid, tags, dates, rows_flagged):
     c = tot
     print(f"  all         {c['rising']:5d} ({c['risingr']:4d})   {c['level']:5d} ({c['levelr']:3d})   "
           f"{c['descending']:5d} ({c['descendingr']:3d})        |  {c['risingc']:5d} {c['levelc']:5d} {c['descendingc']:5d}")
+    print("  (states at the 10 s grid times after each coda, not at the coda itself; see the audit below)")
+    coda_states(tags, TAGS, rows_flagged, "frozen 13 tags")
     print("\nAll deep (>=50 m) covered grid times regardless of annotation, by state (rise count)")
     print("  These include stretches without annotation; they say nothing about silence.")
     by = defaultdict(Counter)
@@ -456,7 +493,7 @@ def extension(root, cases13, tags13, rotations):
     print("POST HOC EXTENSION (not part of the frozen 13-tag result): tags", ", ".join(ADDED))
     print("  Same frozen rules; coverage ends at W02 release flags minus 30 s "
           f"({', '.join(f'{t} {FLAGS[t]}' for t in ADDED)}).")
-    grid, tags, _, dates = build(root, verbose=False, tag_list=ADDED)
+    grid, tags, flagged, dates = build(root, verbose=False, tag_list=ADDED)
     print("\nGrid times by tag and reason, added tags")
     cases = reason_table(grid, ADDED, dates)
     print("\n  tag   date        retained  other-cue  level  level+cue  rises  rises|cue  rises|level")
@@ -481,6 +518,7 @@ def extension(root, cases13, tags13, rotations):
     for c in ups:
         print(f"    {c['tag']} {c['t0']} {c['depth']:.2f} {c['v30']:+.3f} {c['v10']:+.3f} "
               f"{c['own']} {c['cue']} {state(c['v30'])}")
+    coda_states(tags, ADDED, flagged, "added tags")
     score(cases, label="Added tags alone (post hoc, no verdict)")
     print("\nFrozen decision rule on all 16 tags (post hoc scope)")
     return decide(cases13 + cases, {**tags13, **tags}, rotations,

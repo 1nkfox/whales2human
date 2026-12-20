@@ -2080,7 +2080,7 @@ times by state (84 rising, 0 level, 384 descending), all covered
 deep times on the main 10 s grid (3,987 level, 1,318 of them followed
 by a rise; 11,587 rising, equal to the rising exclusion; earlier
 off-grid version from sample 304: 3,989 level, 1,324 rises) and the
-depth and window sensitivity grid. The last table is the non-frozen
+depth and window sensitivity grid. A post hoc audit (added after review) reads the wearer's state at each unflagged coda's own last click: 604 deep codas, 149 rising, 0 level, 455 descending (first click: 151, 0, 453; 956 shallow, 59 outside coverage). The last table is the non-frozen
 20 m / 300 s model cross-check, with an equal-date gain of
 −0.00183963. The checker prints the same reason counts and per-date
 gains for the primary and 20 m / 300 s sets.
@@ -2090,7 +2090,7 @@ release flags (26830, 34260 and 23390 s). Expect 11,407 = 11,098
 excluded + 309 retained, 0 blocked times, 158 cue times and 12 rises.
 On 061b expect 229 retained, 145 cued, 40 level (all cued) and 12 rises
 (all cued, 11 from level) in three runs at 15760–15790, 15930–15960 and
-17780–17810 s. The frozen rule on all 16 tags gives 693 retained, 306
+17780–17810 s. The coda-time audit on the added tags gives 725 deep codas at the last click: 281 rising, 113 level (110 another voice), 331 descending. The frozen rule on all 16 tags gives 693 retained, 306
 cue, 12 rises, 1 scorable date (2015-03-02) and `VERDICT: evidence gap`.
 The checker prints the same counts and per-date gains for the added and
 16-tag sets.
