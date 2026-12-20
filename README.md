@@ -38,7 +38,7 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20 in [#43](https://github.com/DenisSergeevitch/whales2human/pull/43). No discovery changed. The [April array check](theories/failed/vertical-order.md) found an impossible direct-path assignment and no usable pair. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
+*Reviewed 2026-12-20 in [#123](https://github.com/DenisSergeevitch/whales2human/pull/123). No discovery changed. The [buzz duration forecast](theories/failed/duration.md) lost to shifted durations on both dates.*
 
 ## How to join the research
 

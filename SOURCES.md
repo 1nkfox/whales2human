@@ -21,6 +21,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [#29](https://github.com/DenisSergeevitch/whales2human/pull/29) | [T02](theories/current/array-pace.md) | Reuse the [S09](#s09-whalesonic) archive from F01. Select six dates, extract four-channel pulses on two buoys, match by delays and forecast gaps. |
 | 2026-12-20 | @vezmenov · [#37](https://github.com/DenisSergeevitch/whales2human/pull/37) | [T-37](theories/current/entry-motion.md) | Reuse [S01](#s01-dominica-dialogues) and [S06](#s06-depth-and-posture) from W02. Add 10 Hz acceleration differences and the sw103a motion file. Match [S19A](#s19a-retagged-deployment) sw103a starts from [#19](https://github.com/DenisSergeevitch/whales2human/pull/19) to the same deployment. |
 | 2026-12-20 | @vezmenov · [#43](https://github.com/DenisSergeevitch/whales2human/pull/43) | [W03](theories/failed/vertical-order.md) | Use [S06](#s06-depth-and-posture) v2 deployment 1 WAVs for a separate April 2018 timing check. Compute cross-channel delays, physical bounds and train assignments. |
+| 2026-12-20 | @TeaOwl [#123](https://github.com/DenisSergeevitch/whales2human/pull/123) | [T-123](theories/failed/duration.md) | Reuse from [#121](https://github.com/DenisSergeevitch/whales2human/pull/121). [S101B](#s101b-buzz-tables) start, duration and mean depth. [S101T](#s101t-paired-tag-times) tag overlap. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -93,6 +94,33 @@ Udit Goenka, [Autoresearch v2.2.2](https://github.com/uditgoenka/autoresearch/tr
 ## S19A Retagged deployment
 
 **Maor Assayag, Shane Gero, Orr Paradise and Roee Diamant**. [Exploring statistical relations between coda sequences of Dominica sperm whale pairs](https://doi.org/10.1080/09524622.2026.2684665), *Bioacoustics* (2026). Field recordings by the Dominica Sperm Whale Project. We use the authors’ [retagged table](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv), SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`. Only sw103a, 12 April 2016, using their focal assignment, REC, start times and click intervals. We reconstruct click times and discard pairing and derived history fields. Other tags overlap earlier material. The [repository license](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/LICENSE) is Apache 2.0. No separate dataset license identified. Link only.
+
+## S101B Buzz tables
+
+Saana Isojunno and Patrick J. O. Miller (2018).
+[Movement and Biosonar Behavior During Prey Encounters Indicate That Male Sperm Whales Switch Foraging Strategy With Depth](https://doi.org/10.3389/fevo.2018.00200).
+Credit the field teams including 3S for collection and the authors for
+annotations, click detection, filtering and movement estimates. Article
+CC BY. No separate data license assumed. No archive contents bundled.
+
+- [Data Sheet 1](https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1)
+  SHA-256 `2b11e1a81e552916a49a3a494ad588dddaa992a8d728b25bd2f1cdc9897b7be5`.
+  [T-123](theories/failed/duration.md) uses coarse-filtered
+  sw17_182a/b and sw17_186a/b series in IsojunnoMiller_2018_btab.csv.
+  No R objects loaded.
+- [Supplementary Table 2](https://public-pages-files-2025.frontiersin.org/articles/417124/file/Table_2.DOCX/417124_supplementary-materials_tables_2_docx/1)
+  SHA-256 `2e9516dfbd40c5e72aff419fd97e84b04e7912011ead343e02e344986551b0c1`.
+  Used timing, duration, depth and filtering definitions.
+
+## S101T Paired tag times
+
+Frans-Peter Lam and the 3S team credited in the
+[3S-2017 cruise report](https://publications.tno.nl/publication/34627071/pohdo8/TNO-2018-R10958.pdf),
+TNO 2018 R10958, SHA-256
+`1a3e36322a4ab6c0104925e7a4bc829a7347bf060e8b95fb05a7310462c50889`.
+Tables 3.7 and 3.8 give attachment, release and trial times (only attachment and release used here) for the
+July 1 and 5 pairs. Read compact HH:MMSS as UTC. TNO copyright,
+all rights reserved. Report linked only.
 
 ## Adding credit
 

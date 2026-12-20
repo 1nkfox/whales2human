@@ -1,0 +1,93 @@
+# Does a longer buzz predict a longer pursuit on the other tag?
+
+**T-123 failed on these two pairs.** When the last recorded depths
+were similar, using the intervening buzz beat the recipient's own
+history on July 1 only. Replacing it with other buzzes from the same
+animal gave slightly lower error on both dates.
+
+## Frozen plan
+
+[First commit](https://github.com/TeaOwl/whales2human/commit/aa1466e).
+
+@TeaOwl with Codex. Exploratory extension of
+[#121](https://github.com/DenisSergeevitch/whales2human/pull/121)
+and [#101](https://github.com/DenisSergeevitch/whales2human/pull/101).
+Same previously examined recordings and timing fields. New duration
+forecast, no independent holdout, no training or tuning.
+
+Use S101B Data Sheet 1 (SHA-256
+2b11e1a81e552916a49a3a494ad588dddaa992a8d728b25bd2f1cdc9897b7be5)
+coarse-filtered btab and S101T Tables 3.7-8 UTC offsets. Both directions
+of sw17_182 and 186, one group per deployment date across midnight.
+At each audited B buzz start forecast its duration to the annotated end
+(seconds, proxy for pursuit time). Require the two preceding B buzzes,
+each gap positive and at most 600 s. Require latest A buzz ending at
+least 30 s before target to have started after prior B ended. All four
+complete within tag overlap. Use published tag assignment, no silence
+inference. Abstain otherwise.
+
+Predict B's last two durations averaged. Shared prey layer rival:
+when latest B and A mean depths differ by at most 100 m, move that
+forecast 25% toward A duration. Compare on these near cases against
+history and against the same adjustment with A durations cyclically
+shifted by every nonzero offset within recipient (mean error across
+shifts). Also score distant cases separately and near cases where
+B was not already changing toward A (last minus older B times A
+minus last B nonpositive).
+
+Require mean absolute error at least 0.1 s lower than both comparators
+on each date (pool directions within date), with positive history gain
+in the trend guard. A loss rejects this rule, smaller gains or fewer
+than two near cases per direction inconclusive. Report date range,
+drop each distinct donor, show misses and exclusions. Independently
+rebuild assignments and errors. Run python3 -I experiments/duration.py ZIP.
+
+
+## Test and counterexamples
+
+[Replay](../../experiments/README.md#buzz-duration) with
+[Isojunno and Miller](../../SOURCES.md#s101b-buzz-tables) and
+[Lam et al.](../../SOURCES.md#s101t-paired-tag-times). Dates below
+are deployment starts in July 2017. Mean absolute errors in seconds.
+The gain range drops one cue at a time from history minus cue error.
+
+| Date and subset | Targets | History | Cue | Rotated | Cue beats history | Gain range |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 similar depth | 6 | 1.483 | 1.271 | 1.208 | 3 | +0.060 to +0.292 |
+| 5 similar depth | 5 | 11.080 | 12.870 | 12.840 | 1 | -4.153 to -0.716 |
+| 1 trend guard | 4 | 1.338 | 1.341 | 1.122 | 1 | -0.121 to +0.058 |
+| 5 trend guard | 3 | 6.633 | 10.142 | unavailable | 0 | -4.756 to -2.431 |
+| 1 greater depth difference | 9 | 7.700 | 6.525 | 6.730 | 4 | +0.625 to +1.661 |
+| 5 greater depth difference | 22 | 12.820 | 11.984 | 12.220 | 14 | +0.068 to +1.607 |
+
+For sw17_186b_248, using sw17_186a_185 increased error from 0.550
+to 6.638 s. Conversely sw17_186b_248 itself helped predict
+sw17_186a_186 (34.950 to 27.288 s). Roles reverse and histories
+overlap. The eleven target gaps contain eleven distinct selected cues,
+but only two date groups. Dropping either date leaves a loss to shifts.
+The larger depth difference group gained on both dates. This secondary
+result cannot rescue the similar-depth rule. Test it separately on fresh
+dates before attributing it to shared prey or acoustic information.
+
+Of 696 marked bouts, 178 failed history, then 476 lacked the required
+intervening timing, zero further failed overlap. All 42 retained targets
+had ends. Similar-depth counts by recipient a/b were 3/3 and 2/3.
+One July 5 guard direction had just one target. Rotations preserve
+the selected sequence circularly within each recipient and subset,
+breaking alignment, potentially crossing dive stages. They are offline
+controls. Codex independently checked all 42 assignments and seven
+guard repeats using decimal times, direct gap scans and explicit
+rotations. Errors agreed within 1e-8 s.
+
+This forecasts duration conditional on an annotated start. Detection
+in real time and movement during the bout remain untested. The
+[original study](https://doi.org/10.3389/fevo.2018.00200) uses audited
+buzzes as proxies for capture attempts and reports possible contamination
+of automated detections by other whales. We inherit per-tag assignments
+without checking raw clicks, echoes or direct paths. The 30 s margin
+separates marks but cannot establish clock accuracy or sound arrival.
+Depth averages come from different times and give no horizontal range.
+Shared dive phase, exposure to experimental trials and changes in
+movement before the start could all affect durations. Seek fresh
+pairs with localized sources, synchronized clocks and continuous motion
+to test whether pursuit movement changes after cue arrival.

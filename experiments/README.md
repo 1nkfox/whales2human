@@ -223,3 +223,20 @@ Rotations are informative only with at least two eligible series.
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
+
+## Buzz duration
+
+[T-123](../theories/failed/duration.md) requires the original
+[S101B Data Sheet 1 ZIP](../SOURCES.md#s101b-buzz-tables).
+Save it as "$D/feed1.zip" outside the checkout. The
+[S101T](../SOURCES.md#s101t-paired-tag-times) UTC times are transcribed
+in the script. No manual pairing, extraction or extra packages.
+
+```sh
+python3 -I experiments/duration.py "$D/feed1.zip"
+```
+
+Each case gives older B, last B, A, target B IDs then absolute errors
+in seconds for history, actual cue and average rotation. Near summaries
+should give 6 and 5 targets with cue errors 1.27083 and 12.87000 s.
+Guard repeats a subset. A singleton has no rotation (nan).
