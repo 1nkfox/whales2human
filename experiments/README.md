@@ -854,3 +854,33 @@ metres. Positive gain favors the buzz adjustment.
 
 For the [hour check](../theories/failed/buzz-depth.md#hour-labels), append --minus-two-hours
 to the buzz_depth.py command. Only hour labels should change.
+
+## Reverse pace
+
+[T-PRNUM](../theories/failed/reverse-pace.md) asks whether another voice's next coda-to-coda period follows the tag wearer's latest period. It uses only the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV at `$D/S01/sperm-whale-dialogues.csv`. The script checks SHA-256 against [inputs.sha256](inputs.sha256) and uses only the Python standard library. It involves no manual decisions. The [plan](reverse-pace-plan.md) fixes the tags, duplicate rule, eligibility, features and criteria. From the repository root:
+
+```sh
+python3 -I experiments/reverse_pace.py "$D"            # about 15 s with 1,000 shuffles
+python3 -I experiments/reverse_pace.py "$D" --details  # adds per-REC gains on 2015-03-02 and every event row
+```
+
+Tested with Python 3.12. Expected output:
+
+- **Duplicate flags** (role 1 against role 1 on another tag of the same date): 37 each on 119a/119b and 8 each on 090a/090b. Matches against any role on the other tag: 53 on each of 119a and 119b, 23 on 090a and 22 on 090b, and 5 on each of 078a and 078c.
+- **Reconciliation:** 3,840 rows = 2,453 development-tag + 577 sibling-tag (flagging only) + 810 unused. The 2,453 = 860 role 1 + 1,593 recipient codas. The 1,593 = 563 retained + 133 first + 43 previous period out of range + 113 no next + 1 early + 36 over 30 s + 693 no cue + 9 cue out of range + 2 duplicate-blocked. Retained by date: 23, 13, 1, 355, 53, 104 and 14.
+- **Leave one date out:** gain +0.001966, positive on 3/7 dates, positive coefficient in 6/7. Shuffle q95 +0.010499, with 809/1,000 at least as good. Without 2015-03-02: −0.003675, 2/6. `Verdict: FAIL`.
+- **Placebo** on 497 events: real +0.000921 (3/7) and future +0.005226 (6/7). **Third voice** on 176 events: wearer −0.006618 (1/3) and other −0.020758 (0/3).
+- **Power** with 25% injected: +0.026253 (6/7). **Any-role duplicate blocking:** 541 events, +0.000213 (2/6).
+- **Forward direction:** 491 retained, gain −0.000388, 4/7.
+- **Median T/P by date:** listed for faster vs slower-or-equal wearer pace.
+
+`--details` also prints the per-recording gains for 2 March 2015 (8 of 13 negative) and each event's S01 row (header = 1), date, recipient role, P, Q and T.
+
+The plan did not cover one-click recipient codas. The primary floors their zero duration at 1 ms. A sensitivity run excludes the one such coda (row 1908) instead. The separate recount, written from the plan without reading the scorer, uses the same exclusion:
+
+```sh
+python3 -I experiments/reverse_pace.py "$D" --drop-one-click
+python3 -I experiments/reverse_pace_check.py "$D/S01/sperm-whale-dialogues.csv"   # about 3 s, 200 shuffles
+```
+
+Both print 562 retained (one_click 1; 103 on 2015-03-26) and a gain of +0.001657 on 3/7 dates. Without 2015-03-02 the gain is −0.005613. The placebo gives +0.005315 against +0.000351 for the real cue on 496 events. Power gives +0.026561, and the any-role sensitivity −0.000445 on 540 events. The scorer reports 854/1,000 shuffles at least as good and the checker 87% of 200 (seed 12345).
