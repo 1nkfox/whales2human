@@ -247,12 +247,52 @@ def frozen_score(by_dev, dates_dev, cases):
     return logloss(mb, feats(cases, None), yy), logloss(mt, feats(cases, "cue"), yy)
 
 
+def power(by, cutoff=0.01994, sims=100, seed=SEED):
+    """POST HOC (added after the primary result). Plant a logit effect of
+    beta per SD of the cue on top of the pooled baseline fit, redraw every
+    outcome and apply the decision rule with the shuffle test replaced by
+    a fixed cutoff, the observed 95th percentile of the shuffled gains."""
+    rng = random.Random(seed + 1)
+    dev = [c for d in DEV for c in by[d]]
+    mb = fit(feats(dev, None), [c["y"] for c in dev])
+    cues = [c["cue"] for c in dev]
+    mu = sum(cues) / len(cues)
+    sd = math.sqrt(sum((v - mu) ** 2 for v in cues) / len(cues))
+    print("\n## POST HOC power (planted effect, %d simulations per size)" % sims)
+    for beta in (0.0, -0.5, -1.0):
+        support = 0
+        for _ in range(sims):
+            sim = {}
+            for d in DEV:
+                sim[d] = []
+                for c in by[d]:
+                    w, m, s_ = mb
+                    eta = w[0] + sum(w[j + 1] * (c["base"][j] - m[j]) / s_[j]
+                                     for j in range(5)) + beta * (c["cue"] - mu) / sd
+                    q = dict(c)
+                    q["y"] = int(rng.random() < 1 / (1 + math.exp(-eta)))
+                    sim[d].append(q)
+            try:
+                res = lodo(sim, DEV)
+            except (ZeroDivisionError, OverflowError):
+                continue
+            gs = eq_gain(res)
+            pos = sum(1 for (_, b, t) in res.values() if b - t > 0)
+            dv = [c for d in DEV for c in sim[d]]
+            coef = fit(feats(dv, "cue"), [c["y"] for c in dv])[0][-1]
+            support += gs > cutoff and pos >= 5 and coef < 0
+        print("planted %+.1f logit per SD of cue -> SUPPORT in %d/%d"
+              % (beta, support, sims))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("D")
     ap.add_argument("--s19a", default="S19A/roles.csv")
     ap.add_argument("--details", action="store_true")
     ap.add_argument("--shuffles", type=int, default=1000)
+    ap.add_argument("--power", action="store_true",
+                    help="post hoc: planted-effect simulation (added after scoring)")
     a = ap.parse_args()
     p01 = os.path.join(a.D, "S01", "sperm-whale-dialogues.csv")
     p19 = os.path.join(a.D, a.s19a)
@@ -346,6 +386,9 @@ def main():
     if lg:
         print("later equal-date gain %+.5f; positive on %d/%d"
               % (sum(lg) / len(lg), sum(x > 0 for x in lg), len(lg)))
+
+    if a.power:
+        power(by)
 
     if a.details:
         print("\n## Cases: tag,REC,rows(c1..c4; header=1),role,I1,I2,I3,cue,y")

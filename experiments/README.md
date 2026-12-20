@@ -1832,3 +1832,33 @@ in each and their difference. Expect 7/14, 1/3 and 4/13 with
 differences .17435897, 0 and .04210526. Drop lines count estimable
 and total deletions then give extrema. Clock lines show tag, number
 of estimable shifts, extrema and nearest negative settings in ms.
+
+## T-335 Caller acceleration
+
+[Plan](caller-acceleration-plan.md) · [analysis](caller_acceleration.py) ·
+[independent recount](caller_acceleration_check.py) ·
+[result](../theories/failed/caller-acceleration.md).
+Keep `D` outside the checkout with the [S01 CSV](#start-with-one-file)
+and the [S19A](../SOURCES.md#s19a-retagged-deployment) CSV saved as
+`$D/S19A/roles.csv`. Both are checked by SHA-256. The analysis uses
+the Python 3.11+ standard library. Tested with Python 3.13.18.
+
+```sh
+mkdir -p "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/roles.csv"
+python3 -I experiments/caller_acceleration.py "$D" --details
+python3 -I experiments/caller_acceleration.py "$D" --shuffles 0 --power
+python3 -m venv "$D/accel-env"
+"$D/accel-env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1
+"$D/accel-env/bin/python" -I experiments/caller_acceleration_check.py "$D"
+```
+
+Expect 204 development cases with 55 replies, equal-date gain
+**−0.00856** (3/7 dates), shuffle p = 0.5245 and verdict FAIL. The
+spent later dates give −0.00060 (1/5) and sw103a −0.00042 on 10 cases.
+The 1,000 shuffles take about 40 s. `--power` is a post hoc check
+(0/100, 26/100 and 68/100 SUPPORT at 0, −0.5 and −1.0 logit per SD).
+The recount expects the same counts and −0.00857. Each `--details`
+row gives tag, REC, the four S01 or S19A row numbers (header is row
+one), local role, I1–I3 in seconds, the cue and the outcome (1 if
+another role started within 10 s). No manual choices.
