@@ -93,6 +93,55 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Cumulative turning
+
+[T-59](../theories/failed/cumulative-turn.md) compares two forecasts of
+the tag wearer's next three seconds. See the [plan and decision log](cumulative-turn-plan.md)
+and [scorer](cumulative_turn.py). Run from the repo root. Use an external
+directory for the files (about 403 MB). Tested with Python 3.11.7.
+
+```sh
+D="$PWD/../turn-inputs"
+mkdir -p "$D/S01" "$D/S06" "$D/S59"
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.3.3 scipy==1.16.2
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+F=dswp-2014-2016-retagged-maor-2025.csv
+curl -fLsS "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$F" -o "$D/S59/$F"
+while read -r id file; do
+  curl -fLsS "https://data.mendeley.com/datasets/msvscjgtfp/2/files/$id/file_downloaded" -o "$D/S06/$file" || break
+done <<'FILES'
+2c31b89a-60b6-49cf-8d41-097e9b534d3e sw14_106aprh10.mat
+389922a9-6923-407e-8d69-f834061e4108 sw14_114bprh10.mat
+db0de7b4-56c8-41eb-826a-b4d0aa7cbc72 sw14_119aprh10.mat
+85d44da1-2cd0-4687-88bf-d35bede7abf4 sw15_061bprh10.mat
+db5224fd-a9de-4309-a43d-734e19d1a3d3 sw15_078aprh10.mat
+20d25476-9dbb-46b5-bffc-28552848707f sw15_085aprh10.mat
+47108743-c5e1-4ebc-a4c4-f35ef2bf8df0 sw15_090bprh10.mat
+7afdebfe-4510-4aac-b3ce-c891c653445e sw16_103aprh10.mat
+FILES
+"$D/env/bin/python" -I experiments/cumulative_turn.py "$D" --events --transfer
+```
+
+The two CSVs are from [Sharma et al. S01](../SOURCES.md#s01-dominica-dialogues)
+and [Assayag et al. S59](../SOURCES.md#s59-incoming-calls). If a direct tag
+download fails, save the eight files above from [Jacobs et al. S06 v2](https://data.mendeley.com/datasets/msvscjgtfp/2)
+under `$D/S06`. No manual calls to adjudicate. The script checks
+[launch hashes](inputs.sha256) and [two more hashes](cumulative-turn.sha256)
+before parsing. Omit `--transfer` to skip sw103a or `--events` for summaries.
+
+- Expect 528 development forecasts. Mean absolute error in degrees is
+  3.628527 without and 3.632023 with the pulse change. The rotation tail is
+  448/1000. Expect 22 transfer forecasts at 4.349179 and 4.349305.
+- Event lines give tag, current and previous S59 rows (header = 1), capped
+  contrast in milliseconds, prior and observed turns, both predictions and
+  both absolute errors in degrees. Pair lines give tag, larger and smaller
+  contrast rows, turn difference and difference after subtracting the baseline.
+  Each printed saving is baseline error minus extended error.
+- The [F02 timing check](../theories/failed/descent-command.md#timing-check)
+  uses S01 rows instead. It prints the zero-based start index, depth, pitch
+  and depth changes at 20 and 30 seconds. Expect +3.09 and +4.90 m on row 1784.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).

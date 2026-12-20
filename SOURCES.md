@@ -16,6 +16,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @DenisSergeevitch · launch | [F01](theories/failed/rapid-invitation.md) | [S08](#s08-hawaiian-array), [S09](#s09-whalesonic), [S10](#s10-crow-study) · Field audio and methodological inspiration |
 | 2026-12-20 | @DenisSergeevitch · launch | [Current theories](theories/current/) and [README](README.md) | S01–S10 as linked above, [S11](#s11-cover) for artwork |
 | 2026-12-20 | @DenisSergeevitch · direct maintainer update | [Agent instructions and cover](LOG.md#contributions) | [S11](#s11-cover) · Restored the illustration for high-density displays. [S12](#s12-autoresearch) · Adapted the research loop for agents. No new whale data. |
+| 2026-12-20 | @watchmesink · [#59](https://github.com/DenisSergeevitch/whales2human/pull/59) | [T-59](theories/failed/cumulative-turn.md), [F02 timing](theories/failed/descent-command.md#timing-check) | [S59](#s59-incoming-calls) pulse spacing, timing and labels. [S01](#s01-dominica-dialogues) opening and role checks. [S06](#s06-depth-and-posture) movement before and after the cue, including sw103a. S01 rows 932 and 1784 with S06 pressure and pitch for F02. [S59B](#s59b-pulse-variation) and [S59C](#s59c-orientation) for interpretation. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -78,6 +79,52 @@ The maintainer supplied the original 2688 × 1376 illustration. We used OpenAI i
 ## S12 Autoresearch
 
 Udit Goenka, [Autoresearch v2.2.2](https://github.com/uditgoenka/autoresearch/tree/050e30dc4ba0974b03f2873111b9901ec3211390/.agents/skills/autoresearch) (2026), [MIT license and copyright notice](.agents/skills/autoresearch/LICENSE). The [bundled skill](.agents/skills/autoresearch/SKILL.md) adapts the [Classic loop](https://github.com/uditgoenka/autoresearch/blob/050e30dc4ba0974b03f2873111b9901ec3211390/.agents/skills/autoresearch/autoresearch.md) for whale communication research. It derives the study design from the repository, records failed predictions, checks independent encounters and prepares a single contribution. Only the research workflow is included. This is a method credit.
+
+## S59 Incoming calls
+
+**Maor Assayag, Shane Gero, Orr Paradise and Roee Diamant**,
+[Exploring statistical relations between coda sequences of Dominica sperm whale pairs](https://doi.org/10.1080/09524622.2026.2684665),
+*Bioacoustics* (2026). Field recordings by the Dominica Sperm Whale Project.
+The [Sharma et al. methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC11076547/#Sec12)
+describe DTag annotation and the use of inter-pulse intervals alongside timing
+between channels and other acoustic cues to assign callers. [S01](#s01-dominica-dialogues)
+shares many of these observations. Use of the two tables does not independently
+validate those assignments.
+
+[Retagged CSV](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv)
+at `aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93`.
+[T-59](theories/failed/cumulative-turn.md) uses the seven development dates
+and 12 April 2016, converting starts and gaps to click times and comparing
+median `IPI1`–`IPI3` values between successive non-focal starts. Focal and
+local role fields define eligibility. Focal IDN groups repeat wearers for a
+sensitivity check. No publisher-supplied sequence or response labels are scored.
+The [README](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/README.md#license)
+names MIT while the [license file](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/LICENSE)
+contains Apache 2.0. Separate dataset terms are unclear. Retrieve at source.
+No data, code or notebook copied.
+
+The [replay](experiments/README.md#cumulative-turning) links the selected
+[Jacobs et al. v2](#s06-depth-and-posture) 10 Hz files. We converted pitch and
+heading to forward directions and estimated turns, depth and vertical speed.
+See [launch hashes](experiments/inputs.sha256) for S01 and seven S06 files,
+and [additional hashes](experiments/cumulative-turn.sha256) for S59 and the
+eighth S06 file, `sw16_103aprh10.mat`.
+
+## S59B Pulse variation
+
+**Anne Bøttcher, Shane Gero, Kristian Beedholm, Hal Whitehead and Peter T. Madsen**,
+[Variability of the inter-pulse interval in sperm whale clicks with implications for size estimation and individual identification](https://doi.org/10.1121/1.5047657),
+*Journal of the Acoustical Society of America* 144, 365–374 (2018).
+Published abstract, [PMID 30075661](https://pubmed.ncbi.nlm.nih.gov/30075661/).
+Background on variation within an individual. The 0.20 ms screen in T-59 is
+our working choice. We reuse no data, text or figures. Publisher terms apply.
+
+## S59C Orientation
+
+**Biologging Tools Project**, [Technical Explanation – Animal Orientation](https://animaltags.org/biologging-tools-project/metrics-computation/technicals/technical-explanation-animal-orientation/)
+(2022, revision 7 September 2024). We used the pitch and heading conventions,
+radian units and discussion of acceleration effects to interpret the sensor
+fields. Page reuse terms unclear. No code, data or illustrations copied.
 
 ## Adding credit
 
