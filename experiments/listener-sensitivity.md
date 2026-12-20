@@ -10,7 +10,8 @@ Exploratory diagnostic after seeing the four F05 date totals and both events. Co
 
 [Four scored days](../theories/failed/fast-listener.md) had 13, 5, 7 and 12 windows.
 Both events fell on the first. A constant zero forecast has equal-date Brier
-(2/13 + 0 + 0 + 0)/4 = 0.03846154. It misses both. History scored 0.05164771
+(2/13 + 0 + 0 + 0)/4 = 2/52 = 0.03846154. Pooling windows would give 2/37. Both summaries
+miss both events at the .5 threshold. History scored 0.05164771
 and history with tempo 0.05166356. This post hoc diagnostic uses published
 [S01](../SOURCES.md#s01-dominica-dialogues) and [S06](../SOURCES.md#s06-depth-and-posture)
 summaries. The original prediction failed here. Generalization lacks support.
@@ -29,7 +30,8 @@ adding one success and one failure to each estimate. Call a detection only
 when every training fold favors fast, the mean day Brier gain reaches .01,
 and the one-sided sign tail for positive daily gains excluding ties is ≤.05.
 This last screen is a heuristic because folds share training data. **It can
-never pass with four days** since even four positive signs give 1/16.
+never pass with four days** since even four positive signs give a one-sided tail of
+1/16 = .0625, above .05.
 The original F05 plan used rotations, not this sign screen.
 
 | Days | Detections at +0 / +.1 / +.3 | Unsupported at +0 / +.1 / +.3 |
