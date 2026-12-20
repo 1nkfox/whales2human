@@ -105,6 +105,8 @@ Structure only; no click of any case was counted.
   * **Cases and peers.** The 8 sharp cases of 2018 and their 15 peers, from 2018-03-21, 2018-05-13 and 2018-05-16: 0/23 found.
   
   The 2018 hits are not identifiably in this set.
+
+  *Added after freezing, structure only:* [`w04_recount_scout.py`](w04_recount_scout.py) reproduces these counts. Its "ordinary" set also excludes the 2018 peers, so the target-day rows read 6/96 and 2/51. The frozen text's 6/102 and 2/55 included 10 peers. Background (36/599), positive control (144/1,200) and cases (0/23) are unchanged.
 * **2018-05-13 `ST_` files, 2019 `DSWP19_` and 2019–2020 `yyyymmdd_codas` survey files** (decoys and unmatched cases only): no public audio found.
 * **S14 has no within-recording time column.** Even with the audio, codas must be located by click pattern unless the source team supplies click times.
 
