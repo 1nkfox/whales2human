@@ -73,3 +73,10 @@ constant positive step by convexity, without searching a grid. A negative
 slope leaves smaller steps open. Check the same argument from persistence
 alone and after each date deletion. This is a deterministic diagnostic on
 used data, never a new test set. Preserve the original score and decision.
+
+Both right slopes were negative (−0.7563 from baseline and −26.2986 from
+persistence). Small benefits remain possible. Bound the largest possible
+in-sample improvement over either origin by minimizing the same convex
+loss over a single shared nonnegative weight. Report the bound alongside
+the frozen 2 ms target, never as a new forecast or a fitted test score.
+No new subgroup or cutoff search.

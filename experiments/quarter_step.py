@@ -140,10 +140,30 @@ def summary(label, trials):
     return effects
 
 
+def slope(x, origin):
+    """Right derivative of |origin + w*(cue-origin) - target| at w=0."""
+    step = x.a.gap - origin
+    residual = round(origin - x.target.gap, 9)
+    if residual == 0:
+        return abs(step)
+    return step if residual > 0 else -step
+
+
+def diagnostics(daily):
+    print("date-weighted MAE: own, baseline, cue")
+    for f in (lambda x: x.b.gap, lambda x: x.base, lambda x: quarter(x.base, x.a.gap)):
+        print(round(mean(mean(x.loss(f(x)) for x in rows) for rows in daily.values()), 4))
+    for label, f in (("base", lambda x: x.base), ("own", lambda x: x.b.gap)):
+        rates = [mean(slope(x, f(x)) for x in rows) for rows in daily.values()]
+        print(label, "right slope", round(mean(rates), 4), "omit date",
+              {d: round((sum(rates)-v)/(len(rates)-1), 4) for d, v in zip(daily, rates)})
+
+
 def report(trials):
     clean = [x for x in trials if not x.disputed]
     print("sample n W/L/T own base cue pooled_gain date_gain (ms)")
     daily = groups(clean, lambda x: x.date)
+    diagnostics(daily)
     for date, rows in daily.items():
         summary(date, rows)
     effects = summary("primary", clean)
