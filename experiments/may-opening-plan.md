@@ -131,3 +131,8 @@ the following, still exploratory and without changing the main screen.
   for this nominal same-source comparison cautions against reading a
   pass as proof of two animals. Also tabulate passes without the two
   flags above. This cannot provide a true false-positive rate.
+
+The endpoint check at 9cdd5eb flags 52/59 windows. Describe this
+post hoc by position (A, returning B, any history), consecutive identical
+endpoint samples and the same ±50 ms offsets. Check with an independent
+PCM decoder. No new exclusions or change to any score.
