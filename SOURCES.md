@@ -36,6 +36,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @TeaOwl [#74](https://github.com/DenisSergeevitch/whales2human/pull/74) | [T02 Hawaii pace](theories/current/hawaii-pace.md) | Reused [S08](#s08-hawaiian-array), all three October minutes from [F01](theories/failed/rapid-invitation.md#hawaii) and three July minutes from [#55](experiments/pacific-arrival.sha256). No independent encounters added. Measured delays, assigned paths and compared periods. |
 | 2026-12-20 | @TeaOwl [#100](https://github.com/DenisSergeevitch/whales2human/pull/100) | [T01 buzz depth](theories/failed/buzz-depth.md) | [S23](#s23-norway-sonar-states) minute-level depth and buzz bins, [S95T](#s95t-norway-deployment-clocks) relative alignment of 199a/b/c. Reuse from [#95](https://github.com/DenisSergeevitch/whales2human/pull/95) for a two-minute movement forecast. |
 | 2026-12-20 | @TeaOwl [#100](https://github.com/DenisSergeevitch/whales2human/pull/100) | [T01 hour check](theories/failed/buzz-depth.md#hour-labels) | Reuse S23 and S95T above. Shift all starts by -7200 s following [#148](https://github.com/DenisSergeevitch/whales2human/pull/148) and [#157](https://github.com/DenisSergeevitch/whales2human/pull/157). No additional data. |
+| 2026-12-20 | @vezmenov · [PR #188](https://github.com/DenisSergeevitch/whales2human/pull/188) | [T02](theories/current/guadeloupe.md) | [S188G](#s188g-guadeloupe-echoes) · Measure competing delayed matches and shared histories in 25 WAV files. Inject two synthetic trains separately. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -212,6 +213,19 @@ attachment times for 199a, b and c in Table 1, the description
 of focal click detection and the visual observation limits. No
 separate open article license assumed. Only derived summaries
 and original timing and forecast code are included.
+
+## S188G Guadeloupe echoes
+
+**Yves Le Gall, Marie Ponchart and Eric Menut (IFREMER)**, 2025,
+[Acoustic dataset recorded during a technical trials campaign on the R/V
+L'Atalante, including numerous marine mammal sound emissions](https://doi.org/10.17882/107662).
+SEANOE [record](https://www.seanoe.org/data/00965/107662/), ZIP 121020,
+7,865,129,049 bytes, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+One 40 m recorder, 256 kHz, 9 March 2025 UTC. Use every tenth WAV from
+12:30 through 16:30 inclusive. [25 SHA-256 values](experiments/guadeloupe.sha256).
+[T02](theories/current/guadeloupe.md) filters the sound, tests delayed
+copies and adds known synthetic pulses in memory for a separate control.
+No acoustic labels assumed. Publish only methods and measurements.
 
 ## Adding credit
 

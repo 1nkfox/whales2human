@@ -187,6 +187,31 @@ def score(marks, runs, mode, label):
     return why, cases
 
 
+def audit(x, y, pairs, marks, runs, label):
+    """Post hoc diagnostics before the separation cut. No extra forecasts."""
+    uses = Counter(i for ids, _ in runs for i in ids)
+    shared = sum(any(uses[i] > 1 for i in ids) for ids, _ in runs)
+    print("history", label, len(uses), shared, max(uses.values(), default=0))
+    for j, (ib, b) in enumerate(runs):
+        tb, lb = marks[ib].T
+        for ia, a in runs[:j]:
+            ta, la = marks[ia].T
+            if tb[-1]-ta[-1] >= a:
+                continue
+            overlap = len(set(ib) & set(ia))
+            gap = max(min(lb)-max(la), min(la)-max(lb))
+            print("recent", label, ta[-1], tb[-1], a, b, overlap, gap)
+    if len(marks):
+        keep = set(marks[:, 0])
+        p, q, lag, cos = min((row for row in pairs if row[0] in keep), key=lambda r: r[3])
+        print("strongest", label, p, q, lag, round(cos, 7), end=" ")
+        for data in (x, y):
+            a = data[p-192:p+192].copy()
+            b = data[p+lag-192:p+lag+192].copy()
+            print(round(float(np.corrcoef(a, b)[0, 1]), 6), end=" ")
+        print()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
@@ -226,6 +251,8 @@ def main():
             totals[mode].update(tally)
             print(label, mode, dict(tally))
             if args.details:
+                if mode == "inverted":
+                    audit(x, y, pairs, marks, runs, label)
                 for p, q, lag, cos in pairs:
                     print("match", label, mode, p, q, lag, round(cos, 7))
                 for idx, period in runs:
