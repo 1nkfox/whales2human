@@ -5,6 +5,7 @@ import sys
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from itertools import groupby, pairwise, product
+from math import lcm
 from pathlib import Path
 from random import Random
 from statistics import mean, median
@@ -258,6 +259,21 @@ def bends(rows):
     return knots
 
 
+def exact_tail(movable, score):
+    """Count rotations by change from observed. Constant-label groups cancel."""
+    totals = Counter({0: 1})
+    for group in movable:
+        values = [sum(score(f) for i, f in enumerate(group) if group[i-k].case.sharp)
+                  for k in range(len(group))]
+        changes = Counter(x-values[0] for x in values)
+        updated = Counter()
+        for old, count in totals.items():
+            for delta, times in changes.items():
+                updated[old+delta] += count*times
+        totals = updated
+    return sum(n for delta, n in totals.items() if delta >= 0) / totals.total()
+
+
 def challenge(rows, sharp):
     if not sharp:
         return
@@ -293,6 +309,11 @@ def challenge(rows, sharp):
     observed = sum(len(f.case.a.gaps) >= 6 for f in sharp)
     print("Caller seven under shifts", round(mean(seven), 3),
           "add-one tail", 1+sum(x >= observed for x in seven), "/1000")
+    counts = Counter(f.case.a.date for f in sharp)
+    common = lcm(*counts.values())
+    tail = exact_tail(movable, lambda f: f.gain() * (common // counts[f.case.a.date]))
+    caller = exact_tail(movable, lambda f: len(f.case.a.gaps) >= 6)
+    print(f"Exact fractions tying or beating observed: return {tail:.7f}, seven {caller:.7f}")
     pairing_bound(groups.values(), sharp)
 
 
@@ -314,6 +335,10 @@ def report(rows, checks, details):
                               + 160000-f.case.a.gaps[2] >= 100000])
     summary("B before A", [f for f in sharp if f.case.p.start < f.case.a.start])
     summary("B during opening", [f for f in sharp if f.case.p.start >= f.case.a.start])
+    summary("Prior B continues past decision",
+            [f for f in sharp if f.case.p.start+sum(f.case.p.gaps) > f.case.now])
+    summary("No later mark in prior B",
+            [f for f in sharp if f.case.p.start+sum(f.case.p.gaps) <= f.case.now])
     summary("Source check pass", [f for f in sharp if checks[f][0] == "pass"])
     if details:
         print("case day rec prior A target roles sharp seven base_us wait_us "
@@ -334,6 +359,9 @@ if __name__ == "__main__":
     dev = select(*development(args.root))
     early = predict(dev, dev)
     report(early, focal_audit(args.root, early), args.details)
+    # W04 reconstructed S01 row 110. Check the effect of dropping this disputed call.
+    clean = [f for f in early if 110 not in (f.case.p.row, f.case.a.row, f.case.b.row)]
+    summary("Sharp without row 110", [f for f in clean if f.case.sharp])
     largest = Counter(f.case.a.date for f in early if f.case.sharp).most_common(1)[0][0]
     smaller = [q for q in dev if q.a.date != largest]
     print("Refit without", largest)
