@@ -51,13 +51,15 @@ def read(paths):
                         continue
                     focal = r["Whale"] == "1"
                 gaps = tuple(D(r[f"ICI{k}"]) for k in range(1, int(D(r["nClicks"]))))
+                if any(not gap.is_finite() or gap <= 0 for gap in gaps):
+                    raise ValueError((path.name, j))
                 if focal and gaps and not source:
                     pool = peers[tag[:3], len(gaps)]
                     for other, row, prev in pool:
                         if tag != other and all(abs(x-y) <= EPS for x, y in zip(gaps, prev)):
                             bad.update((j, row))
                     pool.append((tag, j, gaps))
-                if tag in DAYS:
+                if tag in (DAYS[-1:] if source else DAYS[:-1]):
                     groups[r["REC"]].append(Call(j, focal, D(r["TsTo"]), gaps))
     return groups, bad
 
@@ -87,11 +89,13 @@ def events(groups, bad, views=DAYS):
             if not 0 < a.start-b.start <= 8:
                 audit[day, "age"] += 1
                 continue
+            # Fix the identities before using A5. Report missingness after
+            # the prefix check, preserving the first replay's exclusion order.
+            returns = [c for c in calls[i+2:] if c.b and c.start-a.start <= 8]
             span = sum(a.gaps[:4])
             if len(a.gaps) < 4 or span > 1:
                 audit[day, "no_A5"] += 1
                 continue
-            returns = [c for c in calls[i+2:] if c.b and c.start-a.start <= 8]
             if not returns:
                 audit[day, "unknown"] += 1
                 continue
@@ -106,6 +110,10 @@ def events(groups, bad, views=DAYS):
             rows = tuple(c.row for c in trio)
             cell = (a.start-b.start < 2, sum(0 < a.start-c.start <= 8 for c in calls) < 3)
             later = next((c.row for c in returns if c.start > a.start+span), 0)
+            if target.start-a.start <= span and later:
+                alt = next(c for c in returns if c.row == later)
+                if starts[alt.start] != 1 or (day in DAYS[:-1] and alt.row in bad):
+                    audit[day, "ambiguous_alternate"] += 1
             audit[day, "kept"] += 1
             yield Trial(rec, rows, span, target.start-a.start, later,
                         bool(close.intersection(rows)), cell)
@@ -155,7 +163,7 @@ def compare(days, block=None, draws=0, offset=D(0)):
         print(d, round(obs[d], 6), round(null[d], 6), round(obs[d]-null[d], 6))
     print("means", mean(obs.values()), mean(null.values()), mean(delta))
     if len(delta) > 1:
-        print("drop one excess", [(sum(delta)-v)/(len(delta)-1) for v in delta])
+        print("drop one excess", {d: (sum(delta)-v)/(len(delta)-1) for d, v in zip(obs, delta)})
     if draws:
         rng = Random(20261220)
         extreme = 0
@@ -224,25 +232,34 @@ def challenge(days):
             continue
         print("pooled", *map(mean, zip(*(v for pairs in scored.values() for v in pairs))))
         gain = mean(a-b for a, b in per_day)
-        decks = []
-        for rec, group in groupby((x for x in pred if x.rec[2:6] in scored), key=lambda x: x.rec):
-            n = len(scored[rec[2:6]])*len(scored)
-            flags, weights = [], []
-            for x in group:
-                flags.append(x.span < HALF)
-                weights.append([(a-b)/n for a, b in
-                                [loss(x, pred[x], False), loss(x, pred[x], True)]])
-            decks.append((flags, weights))
-        rng = Random(20261220)
-        gains = []
-        for _ in range(9999):
-            total = 0.
-            for flags, weights in decks:
-                rng.shuffle(flags)
-                total += sum(w[f] for w, f in zip(weights, flags))
-            gains.append(total)
-        print("gain, shuffled, tail", gain, mean(gains),
-              (1+sum(g >= gain-1e-12 for g in gains))/10000)
+        for cells in (False, True):
+            strata = defaultdict(list)
+            for x in pred:
+                if x.rec[2:6] in scored:
+                    strata[x.rec, x.cell if cells else None].append(x)
+            decks, movable = [], Counter()
+            for (rec, _), group in strata.items():
+                day = rec[2:6]
+                n = len(scored[day])*len(scored)
+                flags, weights = [], []
+                for x in group:
+                    flags.append(x.span < HALF)
+                    weights.append([(a-b)/n for a, b in
+                                    [loss(x, pred[x], False), loss(x, pred[x], True)]])
+                if len(set(flags)) > 1:
+                    movable[day] += len(flags)
+                decks.append((flags, weights))
+            rng = Random(20261220)
+            gains = []
+            for _ in range(9999):
+                total = 0.
+                for flags, weights in decks:
+                    rng.shuffle(flags)
+                    total += sum(w[f] for w, f in zip(weights, flags))
+                gains.append(total)
+            print("cells", cells, "movable", dict(movable))
+            print("gain, shuffled, tail", gain, mean(gains),
+                  (1+sum(g >= gain-1e-12 for g in gains))/10000)
 
 
 def predict(days, verbose):
@@ -258,7 +275,8 @@ def predict(days, verbose):
                 losses.append(loss(x, p, x.span < HALF))
             if verbose:
                 print("row", day, x.rec, *x.rows, x.span, x.lag, x.later,
-                      x.close, x.cell, p, q)
+                      x.close, x.cell, p, q, "lost" if x.lag <= x.span else "ahead",
+                      (x.lag <= 3, *losses[-1]) if p is not None else "abstain")
         if losses:
             means = tuple(map(mean, zip(*losses)))
             print("brier", day, len(losses), sum(1 < x.lag <= 3 for x in trials),
@@ -295,4 +313,4 @@ if __name__ == "__main__":
     clean = {d: [x for x in xs if not x.close] for d, xs in days.items()}
     summarize(clean)
     compare(clean)
-    predict(clean, False)
+    predict(clean, args.rows)
