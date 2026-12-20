@@ -88,6 +88,17 @@ the gap between the two depths shrank by 1.368 m between seconds two
 and seven. The possible caller's rise accounted for 1.358 m of that
 change. All three tests share this one opening.
 
+There is a timing puzzle in that same call. The tags disagree on
+the total click count (nine and ten). To check a mark beyond the
+four gaps used for matching, subtract S01 row 1501 from 1350 in
+`ICI5` and `ICI6`, then multiply by 1,000 for milliseconds.
+The gap to click six differs by **+1.6645 ms** and the next by
+**−1.6785 ms**. The span from click five through seven differs
+by only **−0.0140 ms**. One displaced mark could produce that pattern.
+It takes the audio to distinguish a marking difference from a different
+sound path. This retrospective check leaves the forecast at click five
+unchanged.
+
 The five correct slow forecasts were 3517/3422, 2156/2441, 2171/2456,
 2182/2470 and 2210/2498. There were no missed onsets. With zero matched
 pairs, the planned rate difference and date sign test are undefined.
