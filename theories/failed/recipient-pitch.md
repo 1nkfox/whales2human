@@ -114,7 +114,7 @@ channel delay, spectrum and pulse spacing to distinguish focal and other
 calls ([S01 methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC11076547/)).
 We used W02's local wearer convention and treated the others as possible
 callers. All 42 openings have a unique non-focal match in the
-[Assayag table](../../SOURCES.md#s-assayag-role-check) within 2 ms of the
+[S19A Assayag table](../../SOURCES.md#s19a-retagged-deployment) within 2 ms of the
 start and each gap on the same tag. This checks coding on shared material.
 Two primary prefixes also match another tag that day within 2 ms per gap
 (2202/2490 and 2218/2506, offsets about −1,449.67 s). Both copies have
