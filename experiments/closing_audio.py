@@ -10,6 +10,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 from decimal import Decimal
 from itertools import accumulate, pairwise
+from math import log10
 from pathlib import Path
 from statistics import median, pstdev
 
@@ -226,6 +227,14 @@ def pcm(path, n, digest):
     return values[::2], values[1::2]
 
 
+def differences(channels):
+    pair = []
+    for channel in channels:
+        signal = [0] + [abs(b-a) for a, b in pairwise(channel)]
+        pair.append((signal, 8*median(signal[1:])))
+    return pair
+
+
 def detect(signal, cutoff, times):
     radius = FS//1000
     residuals, above = [], []
@@ -262,11 +271,7 @@ def recover(d, files, sizes, hashes, index, s01, calls, whole, roster):
                     jobs[i].append((label, c, start))
     control, held, links = False, {}, defaultdict(set)
     for i in sorted(files):
-        x = pcm(d / f"{i}.wav", sizes[i], hashes[i])
-        data = []
-        for channel in x:
-            signal = [0] + [abs(b-a) for a, b in pairwise(channel)]
-            data.append((signal, 8*median(signal[1:])))
+        data = differences(pcm(d / f"{i}.wav", sizes[i], hashes[i]))
         for label, c, start in jobs[i]:
             passed, flags, summary = timing(data, c, start)
             print("test", i, label, c.line, c.n, start, flags, *summary)
@@ -285,7 +290,106 @@ def recover(d, files, sizes, hashes, index, s01, calls, whole, roster):
         if unique and c.focal and why == "valid":
             recovered[line] = (i, held[line, i])
     print("control", int(control), "unique", len(recovered), "accepted", len(recovered) if control else 0)
-    return recovered if control else {}
+    return recovered, control
+
+
+def shift_check(i, data, c, start):
+    hits = []
+    for ms in range(-450, 451):
+        if abs(ms) < 5:
+            continue
+        ts = [start+t+ms*1000000 for t in c.relative]
+        if all(detect(x, cut, ts)[0] for x, cut in data):
+            hits.append(ms)
+    print("shift", i, c.line, len(hits), *hits)
+
+
+def signature(i, channels, data, row, start, rivals):
+    values, clean = [], True
+    for j, t in enumerate(row.relative, 1):
+        center = frames(start+t)
+        lo, hi = center-FS//1000, center+FS//1000+1
+        windows = [x[lo:hi] for x, _ in data]
+        lag = windows[1].index(max(windows[1])) - windows[0].index(max(windows[0]))
+        power = [sum(v*v for v in x) for x in windows]
+        balance = 10*log10(power[1]/power[0]) if min(power) else None
+        weak = not all(max(w) >= cut > 0 for w, (_, cut) in zip(windows, data))
+        rail = any(v in (-32768, 32767) for x in channels for v in x[lo-1:hi])
+        delta = min((abs(row.start+t-r) for r in rivals), default=None)
+        print("mark", i, row.line, j, f"{balance:.8f}" if balance is not None else "-",
+              lag, int(weak), int(rail), delta if delta is not None else "-")
+        clean &= not (rail or weak or balance is None)
+        if balance is not None:
+            values.append((balance, lag))
+        else:
+            values.append(None)
+    return values, clean
+
+
+def score(i, label, core, group):
+    def center(xs):
+        return tuple(map(median, zip(*(x for x in xs if x is not None))))
+    ref = center(core)
+    dev = [(abs(x[0]-ref[0]), abs(x[1]-ref[1])) for x in group if x and ref]
+    if not dev:
+        print("score", i, label, 0)
+        return None
+    value = median(a/3+b for a, b in dev)
+    print("score", i, label, len(dev), *(f"{x:.8f}" for x in (*center(dev), value)))
+    return value
+
+
+def contrast(i, channels, data, c, k, start, calls):
+    a = c.start-start
+    b = a+round(Decimal(len(channels[0]))*S/FS)
+    rivals = [r for r in calls if r.tag == c.tag and r.role != c.role and r.n >= 4
+              and len(r.gaps) == r.n-1 and min(r.gaps) > 0 and a+5000000 <= r.start
+              and r.start+sum(r.gaps)+5000000 <= b]
+    marks = [r.start+t for r in rivals for t in r.relative]
+    own = [c.start+t for t in c.relative]
+    values, clean = signature(i, channels, data, c, start, marks)
+    m = c.n-k
+    core = values[:k-m]
+    regular = score(i, "placebo", core, values[k-m:k])
+    tail = score(i, "tail", core, values[k:])
+    for r in rivals:
+        ok, flags, summary = timing(data, r, r.start-a)
+        print("contrast", i, r.line, flags, *summary)
+        other, good = signature(i, channels, data, r, r.start-a, own)
+        rival = score(i, r.line, core, other)
+        distance = min(abs(t-r.start-x) for t in own for x in r.relative)
+        eligible = clean and ok and good and distance > 2000000
+        print("pair", i, r.line, distance, int(eligible), int(eligible and distance > 40000000),
+              int(rival > regular) if eligible else "-", int(tail >= rival) if eligible else "-")
+
+
+def diagnostic(d, files, sizes, hashes, s01, calls, roster, provisional):
+    # Conditional on the seven provisional links. Never override the control failure.
+    by_file = {i: (line, start) for line, (i, start) in provisional.items()}
+    for i in sorted(files):
+        channels = pcm(d / f"{i}.wav", sizes[i], hashes[i])
+        cut = 13*FS//10
+        if len(channels[0]) < cut:
+            raise ValueError(f"Short prefix {i}")
+        prefix = differences([x[:cut] for x in channels])
+        hits, skipped = [], []
+        for line, (c, _, _) in roster.items():
+            if not c.intact():
+                continue
+            ts = [S//2+t for t in c.relative[:9]]
+            if frames(ts[-1])+FS//1000 >= cut:
+                skipped.append(line)
+            elif all(detect(x, floor, ts)[0] for x, floor in prefix):
+                hits.append(line)
+        print("prefix", i, len(hits), *hits, "outside", *skipped)
+        if i == 1219:
+            shift_check(i, differences(channels), s01[28], S//2)
+        if i in by_file:
+            line, start = by_file[i]
+            c, k, _ = roster[line]
+            data = differences(channels)
+            shift_check(i, data, c, start)
+            contrast(i, channels, data, c, k, start, calls)
 
 
 def main(args):
@@ -301,12 +405,15 @@ def main(args):
     roster = events(calls)
     whole, partial = options(calls, sizes, index, roster)
     files = choose(roster, sizes, whole, partial)
-    if args.audio:
-        recover(d / "S07", files, sizes, hashes, index, s01, calls, whole, roster)
+    if args.audio or args.contrast:
+        provisional, _ = recover(d / "S07", files, sizes, hashes, index, s01, calls, whole, roster)
+        if args.contrast:
+            diagnostic(d / "S07", files, sizes, hashes, s01, calls, roster, provisional)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data", type=Path)
     parser.add_argument("--audio", action="store_true")
+    parser.add_argument("--contrast", action="store_true", help="Include conditional diagnostics")
     main(parser.parse_args())
