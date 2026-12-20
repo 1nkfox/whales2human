@@ -150,7 +150,18 @@ predecessors are outside the W01 opening, 92 with positive intervals.
 Omitting that date gives 2,474 − 93 = **2,381**, but requires **six**
 dates and restoring the 11 rows. With both filters it gives 2,372.
 The original 2,397 positive controls alone exceed 2,381. Keep all seven
-dates; this coincidence suggests a worksheet check, not an exclusion.
+dates. Both April tags were included in the original analysis,
+as [@abarsegov confirmed](https://github.com/DenisSergeevitch/whales2human/issues/173#issuecomment-7894043154).
+That check also found a different seven-date subset with exactly
+2,381 raw rows. Matching the number does not identify a selection.
+
+**Update, 2026-12-21.** [@RenatBogdanov confirmed](https://github.com/DenisSergeevitch/whales2human/issues/173#issuecomment-7894328679)
+that 2,381 was a preliminary estimate. No worksheet or row list
+was saved. The original arithmetic remains unknown. Use **2,474
+eligible predecessors and 2,473 positive intervals** on all seven
+dates with the 11 restored for the like-for-like audit. The 2,473
+transitions below refer to a different set, before requiring
+three clicks and after both deletions.
 
 ### What the original checks cover
 
