@@ -3,7 +3,6 @@
 import argparse
 import sys
 from collections import Counter, defaultdict
-from dataclasses import dataclass
 from itertools import combinations, pairwise
 from pathlib import Path
 from statistics import mean
@@ -60,6 +59,18 @@ def check_pair(rec, a, b, audio, fields):
         controls = [common(locate(b, s)) for s in range(-100, 101, 10) if s]
         print("width_ms", width, first, second, "same", common(second),
               "decoys", dict(Counter(controls)))
+
+    for t, u in zip(a.clicks[-3:], b.clicks[-3:]):
+        i, j = sorted([round(t*FS), round(u*FS)])
+        mid = (i+j)//2
+        def strongest(start, end):
+            return int(start + np.argmax(abs(audio[start:end])))
+        x, y = [strongest(k-60, k+61) for k in (i, j)]
+        left = strongest(i-60, min(i+61, mid+1))
+        right = strongest(max(j-60, mid+1), j+61)
+        amps = abs(audio[[left, right]])
+        print("raw", i, j, "±1ms", x, y, "split", left, right,
+              "ratio", f"{min(amps)/max(amps):.4f}")
 
 
 def read(root, rec, audio, inventory):
@@ -164,6 +175,61 @@ def audit(root, rec, counts, inventory, diagnostics, groups, details):
                   "errors_ms", *(f"{x:.5f}" for x in case.errors()), reasons or "kept")
 
 
+def challenge(cases):
+    """Best possible deletion, even using the answers to choose what to discard."""
+    by_day = defaultdict(list)
+    for c in cases:
+        by_day[c.day].append(c)
+
+    def best_rows(group, column):
+        affected = defaultdict(set)
+        for i, c in enumerate(group):
+            for r in c.rows:
+                affected[c.record, r].add(i)
+        gains = [c.errors()[column] - c.errors()[3] for c in group]
+        # One representative per identical set of excluded forecasts suffices.
+        reps = {frozenset(ix): row for row, ix in affected.items()}
+        total = sum(gains)
+        best = [(total / len(group), 0, ())]
+        for n in (1, 2, 3):
+            winner = best[-1]
+            for choice in combinations(reps, n):
+                lost = frozenset.union(*choice)
+                if len(lost) == len(group):
+                    continue
+                gain = (total - sum(gains[i] for i in lost)) / (len(group) - len(lost))
+                if gain > winner[0]:
+                    winner = gain, len(lost), tuple(reps[key] for key in choice)
+            best.append(winner)
+        return best
+
+    for label, column in (("Context", 2), ("Last", 0)):
+        a, b = [best_rows(group, column) for group in by_day.values()]
+        for budget in (1, 2, 3):
+            gain, lost, rows = max(((x+y)/2, i+j, u+v)
+                                   for (x, i, u), (y, j, v)
+                                   in zip(a, b[budget::-1]))
+            print("best deletion vs", label, budget, "rows", rows,
+                  "removed", lost, "gain", f"{gain:+.4f}")
+
+    # At fixed retained counts, keep each date's largest Last minus Update gains.
+    a, b = [sorted((c.errors()[0] - c.errors()[3] for c in g), reverse=True)
+            for g in by_day.values()]
+    limits = {}
+    for i in range(1, len(a)+1):
+        for j in range(1, len(b)+1):
+            if i+j >= 20:
+                n = len(cases) - i - j
+                value = ((mean(a[:i]) + mean(b[:j])) / 2, i, j)
+                limits[n] = max(value, limits.get(n, value))
+    first = next((n for n in sorted(limits) if limits[n][0] > 0), None)
+    print("minimum arbitrary slots dropped to beat Last", first)
+    if first is not None:
+        for n in (first-1, first):
+            if n in limits:
+                print("dropped", n, "best gain and retained counts", limits[n])
+
+
 def report(name, cases):
     print("\n==", name)
     if not cases:
@@ -197,3 +263,4 @@ if __name__ == "__main__":
         print(day, dict(counter), dict(diagnostics[day]))
     for name in ("parent", "no overlap", "timing", "screen", "remeasured", "source", "lead"):
         report(name, groups[name])
+    challenge(groups["screen"])
