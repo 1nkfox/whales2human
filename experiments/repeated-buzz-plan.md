@@ -98,3 +98,15 @@ Print source locators, labels, probabilities and losses for every case.
 Independently reconstruct matches and scores. Record decisions here.
 The next decisive test needs new paired recordings with prey, relative
 positions, received clicks and finer movement through the turn.
+
+## T-179 · implementation details before scoring
+
+[PR #179](https://github.com/DenisSergeevitch/whales2human/pull/179).
+Use R row names, first depths, stroke counts and binary start flags,
+including for histories. All clock gates use exact stored seconds.
+The earlier check uses the last two whole B displacements ending by
+repeat onset with the same 10 m thresholds, without another depth gate.
+The two movement checks require same sign and nondecreasing absolute
+displacement respectively, each compared with the preceding minute.
+For clock checks reselect cases with shifted A timestamps, keeping
+training estimates fixed. Count rotation ties within 1e−12.
