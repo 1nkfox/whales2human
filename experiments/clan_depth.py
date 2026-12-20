@@ -2,6 +2,7 @@
 import argparse
 import csv
 import hashlib
+from bisect import bisect_right
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from itertools import accumulate, combinations
@@ -89,3 +90,302 @@ def validate(early, late):
         print(mode, "unit means EC1 EC2",
               *(round(np.mean([m for u, m in means.items() if (u in "KP") == k]), 5)
                 for k in (False, True)))
+
+
+@dataclass
+class Call:
+    row: int
+    rec: str
+    own: bool
+    clicks: tuple
+    gaps: tuple  # opening only, ns
+
+
+def calls(root, retag, transfer):
+    data = defaultdict(list)
+    name = "S19A/sw103a.csv" if retag else "S01/sperm-whale-dialogues.csv"
+    with checked(root, name).open(newline="") as f:
+        for i, r in enumerate(csv.DictReader(f), 2):
+            tag = r["REC"][2:6]
+            if tag[:3] not in {t[:3] for t in STOPS if t != TEST} and not (transfer and tag == TEST):
+                continue
+            start = round(float(r["TsTo"]) * S)
+            own = float(r["Focal"] if retag else r["Whale"]) == 1
+            gaps = []
+            for j in range(1, int(float(r["nClicks"]))):
+                v = float(r.get(f"ICI{j}") or 0)
+                if not v > 0:
+                    break
+                gaps.append(round(v * S))
+            marks = tuple(accumulate(gaps, initial=start))
+            data[tag].append(Call(i, r["REC"], own, marks, tuple(gaps[:4])))
+    return data
+
+
+def close(a, b, tol):
+    return len(b.gaps) == 4 and all(abs(x-y) <= tol for x, y in zip(a.gaps, b.gaps))
+
+
+def screen(a, series, labels, end):
+    """Only arrived click times. Labels supplied retrospectively by annotators."""
+    matches = [b for b in labels if abs(a.clicks[0]-b.clicks[0]) <= MS and close(a, b, MS)]
+    if len(matches) != 1 or matches[0].own:
+        return "credit"
+    for b in series:
+        if a is b or b.clicks[0] > end or b.clicks[-1] < a.clicks[0]-S:
+            continue
+        if any(abs(x-y) <= 2*MS for y in b.clicks if y <= end for x in a.clicks[:5]):
+            return "collision"
+        if close(a, b, 2*MS) and b.clicks[4] <= end and abs(b.clicks[0]-a.clicks[0]) <= S:
+            return "copy"
+    return None
+
+
+def sensors(root, tag):
+    year = "16" if tag == TEST else "14" if tag.startswith("1") else "15"
+    mat = loadmat(checked(root, f"S06/sw{year}_{tag}prh10.mat"), squeeze_me=True,
+                  variable_names=["fs", "p", "pitch"])
+    if mat["fs"] != 10 or mat["p"].shape != mat["pitch"].shape:
+        raise ValueError(tag)
+    stop = (STOPS[tag]-30)*10 if STOPS[tag] else None
+    return mat["p"][:stop], np.degrees(mat["pitch"][:stop])
+
+
+def motion(depth, pitch, k):
+    def d(i):
+        return np.median(depth[i-4:i+1])
+
+    def angle(i):
+        return pitch[i-9:i+1].mean()
+
+    now = d(k)
+    changes = [now-d(k-j) for j in (20, 50, 100)]
+    x = [now, *changes, *map(abs, changes), d(k-100)-d(k-200),
+         angle(k), angle(k)-angle(k-50)]
+    slowing = abs(changes[1]) < abs(d(k-50)-d(k-100))
+    return x, abs(d(k+100)-now), slowing
+
+
+@dataclass
+class Case:
+    tag: str
+    call: Call
+    x: list
+    y: float
+    slowing: bool
+    isolated: bool
+    before: tuple | None
+
+
+def history(series, t, gaps):
+    prior = [b.own for b in series if t-30*S <= b.clicks[0] < t]
+    return [prior.count(True), prior.count(False), sum(gaps)/S, np.std(gaps)/np.mean(gaps)]
+
+
+def sample(root, tag, series, labels, details):
+    depth, pitch = sensors(root, tag)
+    counts = Counter()
+    keep, pending = [], []
+    for a in series:
+        if a.own:
+            counts["wearer"] += 1
+        elif len(a.gaps) < 4:
+            counts["short"] += 1
+        else:
+            pending.append(a)
+    ready = 0
+    for a in sorted(pending, key=lambda a: (a.clicks[4], a.row)):
+        start, end = a.clicks[0], a.clicks[4]
+        k = end * 10 // S
+        reason = screen(a, series, labels, end)
+        if not reason:
+            if (k < 204 or k >= len(depth) or not np.isfinite(depth[k-204:k+1]).all()
+                    or not np.isfinite(pitch[k-59:k+1]).all()):
+                reason = "history"
+            elif k+100 >= len(depth) or not np.isfinite(depth[k+1:k+101]).all():
+                reason = "followup"
+            elif end < ready:
+                reason = "pending"
+            else:
+                x, y, slowing = motion(depth, pitch, k)
+                alone = not any(start <= t <= end for b in series if b is not a for t in b.clicks)
+                h = (start*10-1)//S - 100  # placebo ends strictly before first arrival
+                before = None
+                if (h >= 204 and np.isfinite(depth[h-204:h+101]).all()
+                        and np.isfinite(pitch[h-59:h+1]).all()):
+                    z, past, _ = motion(depth, pitch, h)
+                    before = (z + history(series, h*S//10, a.gaps), past)
+                keep.append(Case(tag, a, x + history(series, start, a.gaps),
+                                 y, slowing, alone, before))
+                ready = end + 10*S
+                reason = "used"
+        counts[reason] += 1
+        if details and reason != "used":
+            print("omit", tag, a.row, reason)
+    print(tag, "REC", len({a.rec for a in series}), "calls", len(series),
+          "clicks", sum(len(a.clicks) for a in series), dict(counts))
+    return keep
+
+
+def fit(x, y, train, test):
+    mu, sd = x[train].mean(axis=0), x[train].std(axis=0)
+    z = np.divide(x-mu, sd, out=np.zeros_like(x), where=sd > 1e-12)
+    w = z[train]
+    mean = y[train].mean()
+    beta = np.linalg.solve(w.T @ w + 5*np.eye(w.shape[1]), w.T @ (y[train]-mean))
+    return np.maximum(0, mean + z[test] @ beta), beta[-1]
+
+
+def evaluate(cases, cues, transfer, name, details=False, paired=None):
+    """One column per comparator. Keep the same eligible rows for all forecasts."""
+    tags = np.array([c.tag for c in cases])
+    x = np.array([c.x for c in cases])
+    y = np.array([c.y for c in cases])
+    dev = tags != TEST
+    target = ~dev if transfer else dev
+    if not target.any() or len(set(tags[dev])) < 2:
+        print(name, "insufficient")
+        return
+    plus = np.column_stack((x, cues))
+    base, extra = np.zeros(len(tags)), np.zeros(len(tags))
+    days = np.unique(tags[target])
+    gains = []
+    for day in days:
+        test = tags == day
+        train = dev & ~test
+        base[test], _ = fit(x, y, train, test)
+        extra[test], slope = fit(plus, y, train, test)
+        gains.append(np.mean(abs(y[test]-base[test]) - abs(y[test]-extra[test])))
+        if name == "actual":
+            print(day, "n", test.sum(), "REC", len({c.call.rec for c in cases if c.tag == day}),
+                  "cue sd", round(cues[test].std(), 5), "slope", round(slope, 6),
+                  "errors repeat/history/cue", *(round(abs(y[test]-p[test]).mean(), 6)
+                                                for p in (x[:, 6], base, extra)),
+                  "gain", round(gains[-1], 6))
+    def daily(a):
+        return np.mean([a[tags == day].mean() for day in days])
+
+    errors = [abs(y-p) for p in (x[:, 6], base, extra)]
+    gain = np.mean(gains)
+    if name:
+        print(name, "n", target.sum(), "days", len(days), "wins", sum((errors[2] < errors[1]) & target),
+              "MAE", *(round(daily(err), 7) for err in errors), "gain", round(gain, 7))
+    if name == "actual":
+        print("development slope", round(fit(plus, y, dev, ~dev)[1], 7))
+        saved = errors[1] - errors[2]
+        if paired is not None:
+            for day in days:
+                m = paired & (tags == day)
+                if m.any():
+                    print("paired", day, m.sum(), "MAE", round(errors[1][m].mean(), 6),
+                          round(errors[2][m].mean(), 6))
+        for flag in (True, False):
+            mask = target & np.array([c.slowing == flag for c in cases])
+            print("already slowing", flag, mask.sum(), "wins", sum(mask & (saved > 0)))
+        if details:
+            for i in np.flatnonzero(target):
+                c = cases[i]
+                print("case", c.tag, c.call.row, c.call.rec, int(c.slowing), int(c.isolated),
+                      *(f"{v:.9f}" for v in (cues[i], y[i], x[i, 6], base[i], extra[i], saved[i])))
+    return gain
+
+
+def links(cases, original, labels):
+    """Post hoc support for A on another tag. Use T-132's clock search."""
+    linked = defaultdict(set)
+    for tag in STOPS:
+        if tag == TEST:
+            continue
+        for other in original:
+            if tag == other or tag[:3] != other[:3]:
+                continue
+            pairs = sorted((b.clicks[0]-a.clicks[0], a.row, b.row)
+                           for a in original[tag] if len(a.gaps) == 4
+                           for b in original[other] if close(a, b, 2*MS))
+            offsets = [p[0] for p in pairs]
+            windows = [offsets[i:bisect_right(offsets, t+2*S)] for i, t in enumerate(offsets)]
+            best = max(windows, key=len, default=[])
+            if len(best) < 5:
+                continue
+            center = median(best)
+            focal = {b.row for b in original[other] if b.own and len(b.gaps) == 4
+                     and [v.own for v in labels[other]
+                          if abs(v.clicks[0]-b.clicks[0]) <= MS and close(b, v, MS)] == [True]}
+            print("clock", tag, other, len(best), round(center/S, 4))
+            for delta in (0, 30):
+                near = [(i, j) for t, i, j in pairs if abs(t-center-delta*S) <= S]
+                a_counts, b_counts = (Counter(p[k] for p in near) for k in (0, 1))
+                for i, j in near:
+                    if a_counts[i] == b_counts[j] == 1 and j in focal:
+                        linked[delta, i].add(j)
+    for shift in (0, 30):
+        mask = [len(linked[shift, c.call.row]) == 1 for c in cases]
+        print("unique focal counterparts", shift, sum(mask))
+        if not shift:
+            aligned = np.array(mask)
+    return aligned
+
+
+def challenge(cases, ref, transfer, details, paired):
+    sim = similarities(ref, [np.array(c.call.gaps)/S for c in cases])
+    cue = dialect(sim)
+    def score(z):
+        return evaluate(cases, z, transfer, "")
+
+    actual = evaluate(cases, cue, transfer, "actual", details, paired)
+    rivals = [score(dialect(sim, pair)) for pair in combinations(UNITS, 2) if pair != ("K", "P")]
+    print("partitions >= actual", sum(g >= actual for g in rivals), "/", len(rivals),
+          "range", round(min(rivals), 7), round(max(rivals), 7))
+    for t in STOPS:
+        if t != TEST:
+            mask = [c.tag != t for c in cases]
+            evaluate([c for c in cases if c.tag != t], cue[mask], transfer, "omit "+t)
+    for name, keep in (("isolated", [c.isolated for c in cases]),
+                       ("not slowing", [not c.slowing for c in cases])):
+        evaluate([c for c, k in zip(cases, keep) if k], cue[keep], transfer, name)
+    earlier = [Case(c.tag, c.call, *c.before, False, False, None) for c in cases if c.before]
+    evaluate(earlier, cue[[bool(c.before) for c in cases]], transfer, "earlier")
+
+    blocks = defaultdict(list)
+    for i, c in enumerate(cases):
+        if transfer == (c.tag == TEST):
+            blocks[c.tag, c.call.rec].append(i)
+    movable = [idx for idx in blocks.values() if np.ptp(cue[idx]) > 0]
+    biggest = max(blocks.values(), key=len)
+    mask = [i not in biggest for i in range(len(cases))]
+    print("largest REC", cases[biggest[0]].call.rec, len(biggest))
+    evaluate([c for c, k in zip(cases, mask) if k], cue[mask], transfer, "omit largest REC")
+    rng = np.random.default_rng(52)
+    gains = []
+    for _ in range(999):
+        shifted = cue.copy()
+        for idx in movable:
+            shifted[idx] = np.roll(cue[idx], rng.integers(len(idx)))
+        gains.append(score(shifted))
+    print("rotatable REC", len(movable), "rows", sum(map(len, movable)),
+          "mean gain", round(np.mean(gains), 7), ">= actual", sum(g >= actual for g in gains),
+          "tail", (1+sum(g >= actual for g in gains))/1000)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", type=Path)
+    parser.add_argument("--details", action="store_true")
+    parser.add_argument("--transfer", action="store_true")
+    args = parser.parse_args()
+    ref, late = catalogue(args.root)
+    validate(ref, late)
+    original = calls(args.root, False, False)
+    labels = calls(args.root, True, args.transfer)
+    cases = []
+    for tag in STOPS:
+        if tag == TEST and not args.transfer:
+            continue
+        view = labels if tag == TEST else original
+        cases.extend(sample(args.root, tag, view[tag], labels[tag], args.details))
+    paired = None if args.transfer else links(cases, original, labels)
+    challenge(cases, ref, args.transfer, args.details, paired)
+
+
+if __name__ == "__main__":
+    main()

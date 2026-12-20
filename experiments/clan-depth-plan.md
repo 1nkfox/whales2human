@@ -97,3 +97,24 @@ python3 -I experiments/clan_depth.py "$D" --transfer --details
 
 Use the [pinned files](../SOURCES.md) and S28V v1, file 35056751,
 SHA-256 `0fbb7f496d866284b99a27c052cfd535a8c3b37e035f9a6851c63679c4ff63c8`.
+
+## Implementation decisions before movement scoring
+
+The acoustic check at `f47f87b` gave unit means +2.897 / −3.723
+historically and +2.719 / −3.911 later (three vs one units).
+A shared-date exclusion leaves all ten other units represented each
+time. No cue tuning. Freeze the following implementation choices.
+
+- Count starts on the selected tag, across REC boundaries. Shift
+  both motion history and start counts for the placebo to the start
+  of the past window. Give both models the future opening's span
+  and variation in that deliberately backwards comparison.
+- For sensitivity subsets, retain original positions then subset
+  and refit. For the two-tag audit only, retain the primary fits
+  and inspect errors. Apply [T-132's clock search](pitch_delay.py)
+  on four-gap matches within 2 ms, ≥5 offsets in the densest two
+  seconds, ±1 s around their median and a +30 s decoy. Require
+  a one-to-one match and agreement of S01 and S19A on the other
+  wearer's focal label. These retrospective matches cannot prove identity.
+- Use population SD. Rotations include zero, refitting development
+  folds. On transfer rotate only the new recording scores.
