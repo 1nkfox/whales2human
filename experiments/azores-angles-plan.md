@@ -107,3 +107,15 @@ after for horizons. Require visible depth through the horizon.
 Count the most recent prior mark by midpoint in the closed window.
 Compare 999 independent within-tag rotations with zero allowed,
 seed 365. Show all the clock, exclusion and case counts.
+
+## Clock test before behavioral extraction
+
+Literal 8/39, factor five 36/39 with 8/8, 6/6, 10/12, 5/5,
+7/8 by tag. Moving the fivefold conversion by half an hour in
+either direction gives 3/39. Keep all five tags. The largest
+absolute paired residual of 9.52 min exceeds the six-minute buffer.
+Add a 10 min buffer with unchanged left boundary as a sensitivity
+check. No manual time shifts. Use 600 px width per angle panel
+(consistent to four pixels), 6 px interior clearance, issue time
+at the sampled column. Where clock support runs out before depth,
+keep only forecasts with full coverage through the outcome.
