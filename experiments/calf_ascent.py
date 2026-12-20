@@ -420,6 +420,6 @@ def run(pdf, directory):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pdf", type=Path)
-    parser.add_argument("--tags", type=Path, help="directory containing S06 day 115 files")
+    parser.add_argument("--tags", type=Path, help="directory containing S06 day 115 and 133 files")
     args = parser.parse_args()
     run(args.pdf, args.tags)

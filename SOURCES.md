@@ -70,6 +70,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #188](https://github.com/DenisSergeevitch/whales2human/pull/188) | [T02](theories/current/guadeloupe.md) | [S188G](#s188g-guadeloupe-echoes) · Measure competing delayed matches and shared histories in 25 WAV files. Inject two synthetic trains separately. |
 | 2026-12-20 | @vezmenov · [PR #195](https://github.com/DenisSergeevitch/whales2human/pull/195) | [T-195](theories/failed/sparring-level.md) | [S130](#s130-mauritius-sparring) · Reuse four panels from [#137](https://github.com/DenisSergeevitch/whales2human/pull/137) for within-track level changes and a marker overlap check. |
 | 2026-12-20 | @TeaOwl [#199](https://github.com/DenisSergeevitch/whales2human/pull/199) | [T-199 Trio choice](theories/failed/trio-choice.md) | Reused [S23](#s23-norway-sonar-states) and [S95T](#s95t-norway-deployment-clocks) from [#100](https://github.com/DenisSergeevitch/whales2human/pull/100) for 199a/b/c depth, buzz flags and relative starts. Read [S174G](#s174g-gulf-trio) for the Gulf comparison. Forecast two simultaneous companions per source. Reused the same rows and depth changes for a rotation audit. |
+| 2026-12-20 | @Waland2 · [#289](https://github.com/DenisSergeevitch/whales2human/pull/289) | [T-289](theories/current/calf-ascent.md) | Extend [S-T18](#s-t18-tag-wearers) from [#162](https://github.com/DenisSergeevitch/whales2human/pull/162) to pulse spacing, arrival angles, levels and calf dive plots. Reuse [S06](#s06-depth-and-posture) v2 for tag identification, pressure and pitch, and [S289C](#s289c-jonah-clock) for J's clock. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -118,6 +119,14 @@ We aligned 10 Hz pressure and orientation measurements with S01. We filtered dep
 The [W03 array test](theories/failed/vertical-order.md) uses the same team's separate vertical array in the v2 release, all 30 deployment 1 multichannel WAV files from 13 April 2018. [Input names and SHA-256](experiments/vertical.sha256). The published methods describe five hydrophones spaced at 20 m and use 1,536 m/s for propagation calculations. We use this as a nominal benchmark. Filtering, pulse matching, timing bounds and exclusions are ours. No source audio included.
 
 [T-58](theories/current/spectral-entry.md) uses pressure and pitch at 10 Hz for seven W02 development tags and `sw16_103aprh10.mat` from the same v2 archive, SHA-256 `5a6a8e10032a2e332dacbd10a29df5ffca0023308f6287500fb1381a1717171d`. We computed levels and two-second changes, aligned by file time.
+
+[T-289](theories/current/calf-ascent.md) uses the same v2 release.
+Read pressure at 10 Hz on 115a and 115b to identify the April 2016
+calf profile and check time origins. Use 115a pressure and pitch around
+the four warnings and 12.5 Hz pressure on 133b for the May calf.
+[Original names, hashes and ZIP ranges](experiments/calf_inputs.py).
+These are the same deployments as the [S-T18](#s-t18-tag-wearers)
+profiles. Only code and derived results are included.
 
 ## S07 WhAM clips
 
@@ -379,6 +388,23 @@ our analysis and aggregate results are distributed.
 ## S-T18 Tag wearers
 
 **Pernille Tønnesen, Shane Gero, Michael Ladegaard, Mark Johnson and Peter T. Madsen**. [First-year sperm whale calves echolocate and perform long, deep dives](https://doi.org/10.1007/s00265-018-2570-y), Behavioral Ecology and Sociobiology (2018), [Table 1](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf#page=5). Deployment metadata for 1 April 2015. Copyright Springer-Verlag GmbH Germany. Cite only. The table establishes who carried tags without establishing who emitted a given coda.
+
+[T-289](theories/current/calf-ascent.md) uses the same [author-hosted article](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf),
+SHA-256 `01387e071c0ba05f8888f8b0b9d69d581d850291fb56a184e8ef9ebfa49ea0cf`.
+Credit the field team and Dominica Sperm Whale Project for the tags and
+life stages, Tønnesen and colleagues for detection, review and source
+assessment. Read Table 1, methods and results, digitize the depth traces
+and acoustic overlays in Fig. 1a–c and measure pulse intervals, angles,
+levels and depths in Fig. 3. Calves R, A and J on 22 March 2015,
+24 April 2016 and 12 May 2016. No article, figures or series redistributed.
+
+## S289C Jonah clock
+
+@Waland2 with OpenAI Codex, [T-238, young recipients](https://github.com/Waland2/whales2human/blob/ffa44e9386b1e2fa47da3e263b9d9baeb25caec7/theories/failed/young-depth.md)
+(2026), [#238](https://github.com/DenisSergeevitch/whales2human/pull/238).
+Reuse the reported 2342.5 s origin on sw16_133b for the Fig. 1a check
+only. Original project work under MIT. External data retain their own
+terms. No PR code or coda marks used.
 
 ## S-B25 Dialogue locators
 
