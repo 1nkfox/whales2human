@@ -38,7 +38,7 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20 in [#113](https://github.com/DenisSergeevitch/whales2human/pull/113). No discovery changed. Added an exploratory negative check of rapid impulses before a filmed headbutt ([T-113](theories/failed/gudbk.md)); the [two-buoy test](theories/current/array-pace.md) ([#29](https://github.com/DenisSergeevitch/whales2human/pull/29)), [listener result](theories/failed/fast-listener.md) ([#1](https://github.com/DenisSergeevitch/whales2human/pull/1)), and [overlap result](theories/failed/overlap.md) ([#11](https://github.com/DenisSergeevitch/whales2human/pull/11)) stand.*
+*Reviewed 2026-12-20 in [#113](https://github.com/DenisSergeevitch/whales2human/pull/113). No discovery changed. Added an exploratory negative check of rapid impulses before a filmed headbutt ([T-113](theories/failed/gudbk.md)); the [movement test](theories/current/entry-motion.md) ([#37](https://github.com/DenisSergeevitch/whales2human/pull/37)), [two-buoy test](theories/current/array-pace.md) ([#29](https://github.com/DenisSergeevitch/whales2human/pull/29)), [listener result](theories/failed/fast-listener.md) ([#1](https://github.com/DenisSergeevitch/whales2human/pull/1)), and [overlap result](theories/failed/overlap.md) ([#11](https://github.com/DenisSergeevitch/whales2human/pull/11)) stand.*
 
 ## How to join the research
 
