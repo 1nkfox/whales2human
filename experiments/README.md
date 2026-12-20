@@ -284,6 +284,30 @@ from B history. Expect 32 development and 25 transfer cases, transfer
 MAE 45.340 → 45.955 ms, rotation tail .691. The optional reset changes
 coverage, leaving the same scored cases.
 
+## Interior click spacing
+
+[T-319](../theories/current/interference.md) compares interior clicks
+of overlapping five-click codas. Use Python 3.12 and the standard library.
+Set `D` outside the checkout and obtain [S01](#start-with-one-file) as
+above. Add [S19A](../SOURCES.md#s19a-retagged-deployment) under the name
+`retagged.csv`. Use fresh output paths. Both scripts check the input hashes.
+
+```sh
+mkdir -p "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/retagged.csv"
+python3 -IB experiments/test_interference.py
+python3 -IB experiments/test_interference_audit.py
+python3 -IB experiments/interference.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv" --out "$D/interference-run"
+python3 -IB experiments/interference_audit.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv" > "$D/audit.json"
+```
+
+Expect 13 passing tests. The [planned test](interference-plan.md) gave
+27/282 against 28.17 pairs within 10 ms, or 6.99% vs 8.63% by date
+(lower tail 0.0973, inconclusive). In the [later audit](interference-audit.md)
+20 minima were below 0.1 ms. The nearest indexed IPI matched in all 18
+linked pairs. Shared recordings cannot establish distinct clicks. No manual
+decisions. Keep detailed outputs private.
+
 ## Source checks across branches
 
 [T-109](source-audit.md) compares two or more local copies of `SOURCES.md` without running contributor code. [Replay the first 99 PR ledgers](source-audit.md#reproduce-the-snapshot) with Python 3.11+ and the [pinned versions](source-heads.tsv). Four proposed IDs have differing titles, and one file hash has nine ID labels.
