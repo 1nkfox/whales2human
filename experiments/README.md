@@ -2627,3 +2627,34 @@ separate May reader and enumerated training peers and local ratios
 again. It recovered all 77 primary rows and their four errors.
 A numerical search on each linear interval of each guard set checked
 the exact ceilings. All 24 April assignments were recounted.
+
+## Warning expiry
+
+[T02, #405](../theories/current/warning-expiry.md) · [Plan](warning-expiry-plan.md).
+Run from the root with Python 3.12 or 3.14, standard library only.
+Check the [S19A source terms](../SOURCES.md#s19a-retagged-deployment).
+The two scripts verify the original CSV checksum. Keep all local files
+outside the checkout.
+
+```sh
+O=$(mktemp -d)
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$O/retag.csv"
+python3 -IB experiments/warning_tests.py
+python3 -IB experiments/warning_expiry.py "$O/retag.csv" > "$O/main.tsv"
+python3 -IB experiments/warning_recount.py "$O/retag.csv" > "$O/check.tsv"
+wc -l "$O/main.tsv"
+cmp "$O/main.tsv" "$O/check.tsv"
+```
+
+Expect 11 synthetic cases and 402 identical rows. Summaries go to stderr.
+The programs reconstruct [the incoming decisions](https://github.com/yes-i-like-pina-coladas/whales2human/blob/51ba3e96236e517696ed08aed5ccad671e9d05a4/experiments/first_beat.py)
+and [first scored cue per return](https://github.com/yes-i-like-pina-coladas/whales2human/blob/51ba3e96236e517696ed08aed5ccad671e9d05a4/experiments/first_beat_alarm.py)
+from #398. Before click two expect 6/16 upcoming and 15/45 expired.
+The six-date mean difference is +0.129630 and the screened mean +0.044872.
+
+TSV fields are tag without sw, A line, earlier B, last B, next B
+(header line one), projected and observed time relative to decision
+in ns, group (U upcoming, E expired, L later), before click two,
+within 250 ms, ongoing B, intervening start and competing earlier
+B mark. An alert with a zero on the relevant endpoint is a false
+alarm. An L with a one is a miss.
