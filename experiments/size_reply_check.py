@@ -1,0 +1,384 @@
+"""Independent re-implementation of experiments/size-reply-plan.md.
+
+Pure standard library: own CSV parsing, own ridge-logistic Newton solver.
+Usage: python -I size_reply_check.py DATA_ROOT [--cases FILE]
+"""
+import hashlib
+import math
+import sys
+from collections import Counter, defaultdict
+
+S19A = "S19A/dswp-2014-2016-retagged-maor-2025.csv"
+S01 = "S01/DominicaCodas.csv"
+SHA = {S19A: "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856",
+       S01: "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45"}
+DEV = ["2014-04-16", "2014-04-24", "2014-04-29", "2015-03-02",
+       "2015-03-19", "2015-03-26", "2015-03-31"]
+TOL = 1e-9
+REASONS = ["no focal label", "no recent wearer coda", "cue overlaps wearer coda",
+           "wearer already calling", "no IPI", "voice close to wearer",
+           "duplicate in history", "duplicate in target"]
+
+
+# ---------------------------------------------------------------- CSV
+def split_line(line):
+    """Split one CSV line honouring double quotes (no embedded newlines)."""
+    out, cur, inq, i = [], [], False, 0
+    while i < len(line):
+        ch = line[i]
+        if inq:
+            if ch == '"':
+                if i + 1 < len(line) and line[i + 1] == '"':
+                    cur.append('"'); i += 1
+                else:
+                    inq = False
+            else:
+                cur.append(ch)
+        elif ch == '"':
+            inq = True
+        elif ch == ',':
+            out.append("".join(cur)); cur = []
+        else:
+            cur.append(ch)
+        i += 1
+    out.append("".join(cur))
+    return out
+
+
+def read_csv(path):
+    with open(path, "rb") as f:
+        raw = f.read()
+    text = raw.decode("utf-8-sig")
+    lines = text.split("\n")
+    if lines and lines[-1] == "":
+        lines.pop()
+    lines = [ln[:-1] if ln.endswith("\r") else ln for ln in lines]
+    header = split_line(lines[0])
+    rows = []
+    for k, ln in enumerate(lines[1:], start=2):  # header is line 1
+        vals = split_line(ln)
+        if len(vals) != len(header):
+            raise ValueError("bad field count at line %d of %s" % (k, path))
+        rows.append((k, dict(zip(header, vals))))
+    return rows
+
+
+def fnum(s):
+    try:
+        v = float(s)
+    except ValueError:
+        return float("nan")
+    return v
+
+
+def key_num(s):
+    v = fnum(s)
+    return int(v) if math.isfinite(v) and v == int(v) else s.strip()
+
+
+def median(v):
+    v = sorted(v); n = len(v)
+    return v[n // 2] if n % 2 else 0.5 * (v[n // 2 - 1] + v[n // 2])
+
+
+# ---------------------------------------------------------------- data
+class Coda:
+    pass
+
+
+def load(root):
+    for rel, h in SHA.items():
+        with open(root + "/" + rel, "rb") as f:
+            got = hashlib.sha256(f.read()).hexdigest()
+        if got != h:
+            sys.exit("SHA-256 mismatch for %s: %s" % (rel, got))
+    s01 = {}
+    for _, r in read_csv(root + "/" + S01):
+        d, m, y = r["Date"].strip().replace("-", "/").split("/")  # dd/mm/yyyy or dd-mm-yyyy
+        s01[key_num(r["codaNUM2018"])] = "%04d-%02d-%02d" % (int(y), int(m), int(d))
+    codas, tagdates = [], defaultdict(Counter)
+    for rid, r in read_csv(root + "/" + S19A):
+        c = Coda()
+        c.row, c.tag, c.rec = rid, r["Tag"], r["REC"]
+        c.focal = {"1.0": 1, "0.0": 0}.get(r["Focal"])
+        c.n = int(fnum(r["nClicks"]))
+        c.start = fnum(r["TsTo"])
+        gaps = []
+        for i in range(1, c.n):
+            g = fnum(r.get("ICI%d" % i, ""))  # columns stop at ICI40: missing -> 0
+            gaps.append(g if math.isfinite(g) else 0.0)
+        c.gaps = gaps
+        c.end = c.start + sum(gaps)
+        ipis = [fnum(r["IPI%d" % i]) for i in range(1, 41)]
+        ipis = [v for v in ipis if math.isfinite(v) and v > 0 and v != 65535]
+        c.ipi = median(ipis) if len(ipis) >= 3 else None
+        c.flag = False
+        k = key_num(r["codaNUM2018"])
+        if k in s01:
+            tagdates[c.tag][s01[k]] += 1
+        codas.append(c)
+    tagdate = {}
+    for t, cnt in tagdates.items():
+        best = max(cnt.values())
+        tagdate[t] = min(d for d, v in cnt.items() if v == best)  # tie: earliest
+    for c in codas:
+        c.date = tagdate.get(c.tag)
+    return codas
+
+
+def flag_duplicates(codas):
+    bydate = defaultdict(lambda: defaultdict(list))
+    for c in codas:
+        bydate[c.date][c.tag].append(c)
+    for tags in bydate.values():
+        for x in tags:
+            for y in tags:
+                if x == y:
+                    continue
+                for a in tags[x]:
+                    if a.focal != 1:
+                        continue
+                    for b in tags[y]:
+                        if a.n == b.n and all(abs(p - q) <= 0.002 + TOL
+                                              for p, q in zip(a.gaps, b.gaps)):
+                            a.flag = b.flag = True
+
+
+# ---------------------------------------------------------------- cases
+def build_cases(codas):
+    streams = defaultdict(list)
+    for c in codas:
+        streams[(c.tag, c.rec)].append(c)
+    for s in streams.values():
+        s.sort(key=lambda c: (c.start, c.row))
+    out = []
+    for c in codas:
+        if c.focal == 1:
+            continue
+        case = {"c": c, "label": None, "y": None}
+        out.append(case)
+        if c.focal is None:
+            case["label"] = "no focal label"; continue
+        s = streams[(c.tag, c.rec)]
+        t0 = c.end
+        fin_w = sorted((x for x in s if x.focal == 1 and x.end <= t0 and x is not c),
+                       key=lambda x: (x.end, x.row))
+        if not fin_w or t0 - fin_w[-1].end > 30 + TOL:
+            case["label"] = "no recent wearer coda"; continue
+        W = fin_w[-1]
+        if c.start < W.end:
+            case["label"] = "cue overlaps wearer coda"; continue
+        if any(x.focal == 1 and c.start <= x.start <= t0 for x in s):
+            case["label"] = "wearer already calling"; continue
+        with_ipi = [x.ipi for x in fin_w if x.ipi is not None][-5:]
+        if c.ipi is None or not with_ipi:
+            case["label"] = "no IPI"; continue
+        wipi = median(with_ipi)
+        delta = c.ipi - wipi
+        if abs(delta) <= 0.10 + TOL:
+            case["label"] = "voice close to wearer"; continue
+        if any(x.flag and x.start <= t0 and x.end >= t0 - 30 for x in s):
+            case["label"] = "duplicate in history"; continue
+        if any(x.flag and t0 < x.start <= t0 + 3 for x in s):
+            case["label"] = "duplicate in target"; continue
+        case["label"] = "larger" if delta > 0 else "smaller"
+        nw = sum(1 for x in s if x.focal == 1 and x.end <= t0 and x.end >= t0 - 30)
+        nn = 1 + sum(1 for x in s if x.focal == 0 and x is not c
+                     and x.end <= t0 and x.end >= t0 - 30)
+        case["x"] = [math.log10(t0 - W.end), math.log10(max(c.start - W.end, 0.001)),
+                     nw, nn, math.log10(c.n), wipi]
+        case["cue"] = 1 if delta > 0 else 0
+        if any(x.focal == 1 and t0 < x.start <= t0 + 3 for x in s):
+            case["y"] = 1
+        elif any(x.start > t0 + 3 for x in s):
+            case["y"] = 0
+        else:
+            case["y"] = "unknown"
+    return out
+
+
+# ---------------------------------------------------------------- model
+def solve(A, b):
+    n = len(b)
+    M = [row[:] + [b[i]] for i, row in enumerate(A)]
+    for k in range(n):
+        p = max(range(k, n), key=lambda i: abs(M[i][k]))
+        M[k], M[p] = M[p], M[k]
+        for i in range(k + 1, n):
+            f = M[i][k] / M[k][k]
+            if f:
+                for j in range(k, n + 1):
+                    M[i][j] -= f * M[k][j]
+    x = [0.0] * n
+    for i in range(n - 1, -1, -1):
+        x[i] = (M[i][n] - sum(M[i][j] * x[j] for j in range(i + 1, n))) / M[i][i]
+    return x
+
+
+def sigmoid(z):
+    if z >= 0:
+        return 1.0 / (1.0 + math.exp(-z))
+    e = math.exp(z)
+    return e / (1.0 + e)
+
+
+def fit(X, y):
+    m = len(X[0])
+    mu = [sum(r[j] for r in X) / len(X) for j in range(m)]
+    sd = []
+    for j in range(m):
+        v = math.sqrt(sum((r[j] - mu[j]) ** 2 for r in X) / len(X))
+        sd.append(v if v > 0 else 1.0)
+    Z = [[1.0] + [(r[j] - mu[j]) / sd[j] for j in range(m)] for r in X]
+    k = m + 1
+    w = [0.0] * k
+    for _ in range(200):
+        g = [0.0 if j == 0 else w[j] for j in range(k)]
+        H = [[(1.0 if (i == j and i > 0) else 0.0) for j in range(k)] for i in range(k)]
+        for z, t in zip(Z, y):
+            p = sigmoid(sum(a * b for a, b in zip(w, z)))
+            r, s = p - t, p * (1 - p)
+            for i in range(k):
+                g[i] += r * z[i]
+                si = s * z[i]
+                for j in range(i, k):
+                    H[i][j] += si * z[j]
+        for i in range(k):
+            for j in range(i):
+                H[i][j] = H[j][i]
+        step = solve(H, g)
+        w = [a - b for a, b in zip(w, step)]
+        if max(abs(v) for v in step) < 1e-10:
+            break
+    else:
+        raise RuntimeError("Newton did not converge")
+    return mu, sd, w
+
+
+def predict(model, X):
+    mu, sd, w = model
+    return [sigmoid(w[0] + sum(w[j + 1] * (r[j] - mu[j]) / sd[j] for j in range(len(mu))))
+            for r in X]
+
+
+def brier(p, y):
+    return sum((a - b) ** 2 for a, b in zip(p, y)) / len(y)
+
+
+def design(cs, cue):
+    return [c["x"] + ([c["cue"]] if cue else []) for c in cs]
+
+
+def score_date(train, test):
+    ytr, yte = [c["y"] for c in train], [c["y"] for c in test]
+    mb, mc = fit(design(train, False), ytr), fit(design(train, True), ytr)
+    bb = brier(predict(mb, design(test, False)), yte)
+    bc = brier(predict(mc, design(test, True)), yte)
+    return bb, bc, bb - bc, mc[2][-1]
+
+
+def lodo(cases, dates, show=True):
+    gains = []
+    for d in dates:
+        test = [c for c in cases if c["c"].date == d]
+        train = [c for c in cases if c["c"].date != d and c["c"].date in dates]
+        if not test or not train:
+            continue
+        bb, bc, g, coef = score_date(train, test)
+        gains.append(g)
+        if show:
+            print("  %s n=%d brier_base=%.9f brier_cue=%.9f gain=%.9f coef_cue=%.9f"
+                  % (d, len(test), bb, bc, g, coef))
+    mean = sum(gains) / len(gains) if gains else float("nan")
+    if show:
+        print("  date-mean gain = %.9f (%d dates)" % (mean, len(gains)))
+    return mean
+
+
+def mh_rd(cases, key):
+    strata = defaultdict(list)
+    for c in cases:
+        strata[key(c)].append(c)
+    num = den = 0.0
+    for cs in strata.values():
+        y1 = [c["y"] for c in cs if c["cue"] == 1]
+        y0 = [c["y"] for c in cs if c["cue"] == 0]
+        if not y1 or not y0:
+            continue
+        w = len(y1) * len(y0) / (len(y1) + len(y0))
+        num += w * (sum(y1) / len(y1) - sum(y0) / len(y0))
+        den += w
+    return num / den if den else float("nan")
+
+
+TAGKEY = lambda c: (c["c"].tag, c["c"].date)
+DATEKEY = lambda c: c["c"].date
+
+
+# ---------------------------------------------------------------- main
+def main(argv):
+    root, cases_file = argv[1], None
+    if "--cases" in argv:
+        cases_file = argv[argv.index("--cases") + 1]
+    codas = load(root)
+    flag_duplicates(codas)
+    cases = build_cases(codas)
+
+    for name, sel in (("development", lambda d: d in DEV), ("later", lambda d: d not in DEV)):
+        cs = [c for c in cases if sel(c["c"].date)]
+        cnt = Counter(c["label"] for c in cs)
+        print("%s: candidates=%d" % (name, len(cs)))
+        for r in REASONS:
+            print("  %-26s %d" % (r, cnt[r]))
+        for lab in ("larger", "smaller"):
+            yc = Counter(str(c["y"]) for c in cs if c["label"] == lab)
+            print("  %-26s %d (y=1 %d, y=0 %d, unknown %d)" % (
+                lab, cnt[lab], yc["1"], yc["0"], yc["unknown"]))
+        print("  reconciled: %d = %d" % (len(cs), sum(cnt.values())))
+
+    if cases_file:
+        with open(cases_file, "w") as f:
+            for c in sorted(cases, key=lambda c: c["c"].row):
+                y = "" if c["y"] is None else str(c["y"])
+                f.write("%s\t%d\t%s\t%s\t%s\n" % (c["c"].tag, c["c"].row, c["c"].date,
+                                                 c["label"], y))
+
+    labelled = [c for c in cases if c["label"] in ("larger", "smaller")]
+    known = [c for c in labelled if c["y"] in (0, 1)]
+    dev = [c for c in known if c["c"].date in DEV]
+
+    print("primary LODO (development, known):")
+    lodo(dev, DEV)
+    print("MH RD tag-view stratified = %.9f" % mh_rd(dev, TAGKEY))
+    print("MH RD date stratified     = %.9f" % mh_rd(dev, DATEKEY))
+    per = Counter(c["c"].date for c in dev)
+    dom = sorted(per, key=lambda d: (-per[d], d))[0]
+    print("dominant date dropped: %s (n=%d)" % (dom, per[dom]))
+    lodo(dev, [d for d in DEV if d != dom])
+
+    for fill in (1, 0):
+        bc = []
+        for c in labelled:
+            if c["c"].date in DEV:
+                d = dict(c)
+                if d["y"] == "unknown":
+                    d["y"] = fill
+                bc.append(d)
+        print("bound unknown=%d: date-mean gain = %.9f, tag MH RD = %.9f"
+              % (fill, lodo(bc, DEV, show=False), mh_rd(bc, TAGKEY)))
+
+    print("secondary (train all development, test later dates):")
+    later = sorted({c["c"].date for c in known if c["c"].date not in DEV}, key=str)
+    gains = []
+    for d in later:
+        test = [c for c in known if c["c"].date == d]
+        bb, bc_, g, coef = score_date(dev, test)
+        gains.append(g)
+        print("  %s n=%d brier_base=%.9f brier_cue=%.9f gain=%.9f"
+              % (d, len(test), bb, bc_, g))
+    if gains:
+        print("  later mean gain = %.9f (%d dates)" % (sum(gains) / len(gains), len(gains)))
+
+
+if __name__ == "__main__":
+    main(sys.argv)

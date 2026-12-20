@@ -516,10 +516,16 @@ def main():
     ap.add_argument("--details", action="store_true")
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--cases", help="write every candidate's disposition to this TSV")
+    ap.add_argument("--strict", action="store_true",
+                    help="post hoc sensitivity: exact float comparisons (tolerance 0)")
     a = ap.parse_args()
     if a.self_test:
         self_test()
         return
+    global EPS
+    if a.strict:
+        EPS = 0.0
+        print("SENSITIVITY: tolerance 0 on all threshold comparisons")
     analyse(a.root, a.shuffles, a.details, a.cases)
 
 
