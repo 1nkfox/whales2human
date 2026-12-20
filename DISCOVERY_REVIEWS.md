@@ -64,4 +64,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #174](https://github.com/DenisSergeevitch/whales2human/pull/174). No discovery changed. The [four-minute ascent forecast](theories/failed/gulf-ascent.md) worsened for all three whales on the Gulf plot.*
 
+*Reviewed 2026-12-20 in [PR #185](https://github.com/DenisSergeevitch/whales2human/pull/185). No discovery changed. [Two late peaks](theories/current/bahamas-echo.md) each fit two proposed paths in the Bahamas.*
+
 *Reviewed 2026-12-20 in [#170](https://github.com/DenisSergeevitch/whales2human/pull/170). No discovery changed. Only 11 [stroke restart forecasts](theories/current/stroke-restart.md) followed a marked buzz start. The detector recorded restarts in 6 of those 11 minutes and 27 of the other 42. Two pairs had no marked starts among eligible cases. The test remains inconclusive.*
