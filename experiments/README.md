@@ -93,6 +93,62 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Recipient turns
+
+[T-13](../theories/failed/recipient-turn.md) uses the [frozen plan](turn-plan.md)
+and [two follow-up checks](turn-checks.md). Get the S01 dialogue CSV as in
+[Start with one file](#start-with-one-file). From the [S06 v2 archive](https://doi.org/10.17632/msvscjgtfp.2)
+place the W02 `prh10.mat` files under `$D/S06`. The replay needs all except
+`sw15_078bprh10.mat`. If using Download All, unzip outside the checkout
+and place the eleven files directly in that folder. There is no need
+to open the audio. The script checks [SHA-256](inputs.sha256) on each
+input. There are no manual event selections.
+
+Run from the repository root with Python 3.12 (tested on 3.12.13).
+
+```sh
+python3.12 -m venv "$D/turn-env"
+"$D/turn-env/bin/python" -m pip install numpy==2.4.6 scipy==1.15.3
+"$D/turn-env/bin/python" -I experiments/recipient_turn.py "$D" --details > "$D/turn.txt"
+grep -E '^(Date means|Shift mean|Date jackknife|Slow larger)' "$D/turn.txt"
+awk '$1 == "primary" && $11 > $10' "$D/turn.txt"
+```
+
+The last command lists the 141 cases where adding tempo increased absolute
+error. Omit `--details` for summaries and matched pairs only. Expected
+date-averaged errors in degrees, in output order, are as follows.
+
+| Set | Forecasts | History | History and tempo | Saving |
+| --- | ---: | ---: | ---: | ---: |
+| Primary | 310 | 7.020983 | 7.261514 | −0.240531 |
+| Settled, refit | 157 | 7.010718 | 6.551424 | +0.459294 |
+| Alternate tags | 311 | 9.999844 | 10.197080 | −0.197237 |
+| Mixed dates, added after scoring | 291 | 7.767547 | 7.645964 | +0.121583 |
+
+The primary shift mean is −0.034193° with upper tail 0.993. The
+delete-date jackknife SE is 0.393100°. Expect 8/16 larger turns after
+the slow member of a local pair. The alternate run replaces 106a,
+119a, 078a and 090a with 106b, 119b, 078c and 090b respectively.
+
+Each detail line gives set, date, S01 row (header is row one), slow flag,
+previous ten-second turn, turn since click one, observed next turn,
+two forecasts, two absolute errors and a post hoc three-second pre-onset
+angle. The last column played no part in selection or prediction.
+For a direct check on row 1777 use the 085a file. At zero-based sample
+`i`, average the ten vectors through `i` with components
+`(cos(pitch) cos(head), cos(pitch) sin(head), sin(pitch))` in radians.
+The angle between the averages at 93983 and 94083 is 100.802413°.
+At 93948 and 93978, before the first click, it is 9.164939°.
+
+As an independent arithmetic check, a separate local implementation
+parsed the intervals as fractions, screened clicks by row ID, measured
+angles with the cross product and dot product, and solved augmented
+least squares with a free intercept. It agreed on all 310 primary row
+IDs, tempo flags, measured turns, forecasts and errors to the six
+decimals printed. The included [replay](recipient_turn.py) uses decimal
+times, sorted click counts, normalized dot products and a ridge solve.
+Both calculations reuse the published role assignments and recordings.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).

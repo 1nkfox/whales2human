@@ -13,8 +13,11 @@ import numpy as np
 from scipy.io import loadmat
 
 # One tag per date. Replace four instruments for a separate sensitivity check.
-PRIMARY = dict(zip("106a 114b 119a 061b 078a 085a 090a".split(),
-                   "2014-04-16 2014-04-24 2014-04-29 2015-03-02 2015-03-19 2015-03-26 2015-03-31".split()))
+PRIMARY = {
+    "106a": "2014-04-16", "114b": "2014-04-24", "119a": "2014-04-29",
+    "061b": "2015-03-02", "078a": "2015-03-19", "085a": "2015-03-26",
+    "090a": "2015-03-31",
+}
 ALTERNATE = {"106a": "106b", "119a": "119b", "078a": "078c", "090a": "090b"}
 RELEASE = {"061b": 26830, "078a": 35600, "085a": 34260, "090b": 32485,
            "106a": 30655, "106b": 32175, "114b": 23390, "119a": 33470, "119b": 31620}
@@ -72,6 +75,10 @@ class Forecast:
     history: tuple
     since_onset: float
     turn: float
+    fifth: Decimal
+    depth: float
+    before_onset: float
+    recent: float  # diagnostic, never used to fit or select
 
     @property
     def settled(self):
@@ -100,7 +107,7 @@ def select(root, tag, day, calls):
         # Exactly the five prefix marks may occur in this closed window.
         if bisect_right(marks, fifth) - bisect_left(marks, start - Decimal(".1")) != 5:
             audit["competing"] += 1
-        elif i < 210 or onset < 9:
+        elif i < 210 or onset < 109:
             audit["history"] += 1
         elif i + 100 >= len(depth):
             audit["followup"] += 1
@@ -114,7 +121,9 @@ def select(root, tag, day, calls):
                        pitch[i], abs(pitch[i]), np.log1p(max(0, depth[i])),
                        (depth[i] - depth[i-100])/10, activity[True], activity[False])
             events.append(Forecast(day, row, fifth-start >= Decimal(".5"), history,
-                                   angle(axis(onset), now), angle(now, axis(i+100))))
+                                   angle(axis(onset), now), angle(now, axis(i+100)),
+                                   fifth, depth[i], angle(axis(onset-100), axis(onset)),
+                                   angle(axis(onset-30), axis(onset))))
     audit["scored"] = len(events)
     return events, audit
 
@@ -153,14 +162,15 @@ def compare(events, label=None, details=False, shifts=False):
         for g, (a, b), slope in zip(groups, mae, slopes):
             print(f"{days[g[0]]} {len(g):3} {sum(slow[g]):4} {a:8.4f} {b:8.4f} {a-b:8.4f} {slope:9.4f}")
         print("Date means: %.6f %.6f saving %+.6f" % (*mae.mean(axis=0), saving))
-        print("Better/worse:", sum(errors[:, 0] > errors[:, 1]), sum(errors[:, 0] < errors[:, 1]))
+        print("Better/worse/tied:", sum(errors[:, 0] > errors[:, 1]),
+              sum(errors[:, 0] < errors[:, 1]), sum(errors[:, 0] == errors[:, 1]))
         for mask, tempo in [(~slow, "fast"), (slow, "slow")]:
             print(f"{tempo} mean before/after: {x[mask, 0].mean():.4f} {y[mask].mean():.4f}")
     if details:
-        print("set date row slow previous since_onset turn history cue err_history err_cue")
+        print("set date row slow previous since_onset turn history cue err_history err_cue pre3")
         for i, e in enumerate(events):
             print(label, e.day, e.row, int(e.slow), *(f"{v:.6f}" for v in
-                  (x[i, 0], e.since_onset, y[i], base[i], cue[i], *errors[i])))
+                  (x[i, 0], e.since_onset, y[i], base[i], cue[i], *errors[i], e.recent)))
     if shifts:
         rng = np.random.default_rng(0)
         null = []
@@ -173,6 +183,37 @@ def compare(events, label=None, details=False, shifts=False):
         tail = (1 + sum(s >= saving - 1e-10 for s in null)) / 1000
         print(f"Shift mean {np.mean(null):+.6f}, upper tail {tail:.3f}")
     return saving
+
+
+def support(events, details):
+    """Post-score diagnostics only. The forecast does not use these pairs."""
+    fast = [e for e in events if not e.slow]
+    slow = [e for e in events if e.slow]
+    mixed = {e.day for e in fast} & {e.day for e in slow}
+    compare([e for e in events if e.day in mixed], "mixed", details)
+
+    near = [(abs(f.fifth - s.fifth), f, s) for f in fast for s in slow
+            if f.day == s.day and abs(f.fifth - s.fifth) <= 120]
+    similar = [(dt, f, s) for dt, f, s in near if abs(f.depth - s.depth) <= 10
+               and abs(np.degrees(f.history[3] - s.history[3])) <= 15
+               and abs(f.history[0] - s.history[0]) <= 10]
+    print("Fast rows with nearby / also similar slow rows:",
+          len({f.row for _, f, _ in near}), len({f.row for _, f, _ in similar}))
+    print("date fast_row slow_row seconds_apart slow-fast_before slow-fast_after")
+    used = set()
+    pairs = Counter()
+    larger_before = larger_after = 0
+    for dt, f, s in sorted(similar, key=lambda v: (v[0], v[1].row, v[2].row)):
+        if f.row in used or s.row in used:
+            continue
+        used.update((f.row, s.row))
+        pairs[f.day] += 1
+        larger_before += int(s.before_onset > f.before_onset)
+        larger_after += int(s.turn > f.turn)
+        print(f.day, f.row, s.row, f"{dt:.3f}", f"{s.before_onset-f.before_onset:+.4f}",
+              f"{s.turn-f.turn:+.4f}")
+    print("Pairs by date:", dict(pairs))
+    print(f"Slow larger in {pairs.total()} pairs: before {larger_before}, after {larger_after}")
 
 
 def main(root, details):
@@ -192,11 +233,15 @@ def main(root, details):
         alternate.extend(events)
     print("Primary:", dict(counts))
     compare(primary, "primary", details, shifts=True)
+    omitted = []
     for day in PRIMARY.values():
         gain = compare([e for e in primary if e.day != day])
+        omitted.append(gain)
         print(f"Without {day}: {gain:+.6f}")
+    print("Date jackknife SE: %.6f" % (np.std(omitted) * np.sqrt(len(omitted)-1)))
     compare([e for e in primary if e.settled], "settled", details)
     compare(alternate, "alternate", details)
+    support(primary, details)
 
 
 if __name__ == "__main__":
