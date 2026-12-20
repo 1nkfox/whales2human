@@ -38,7 +38,7 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20 in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1). No discovery changed. The [short listener forecast](theories/failed/fast-listener.md) failed on the development recordings.*
+*Reviewed 2026-12-20 in [#102](https://github.com/DenisSergeevitch/whales2human/pull/102). No discovery changed. [One sustained depth record](theories/current/recipient-contrast.md) dominated the apparent advantage for one whale. The [listener result from PR #1](theories/failed/fast-listener.md) stands.*
 
 ## How to join the research
 
