@@ -8,13 +8,13 @@ import sys
 from .buzz_ends import ORIGIN, SPAN, Row, decisions, read, score
 
 
-def rebuild(day, marks, tag, shift):
+def rebuild(day, marks, offsets):
     """Sweep sampled times rather than scanning all A marks at each decision."""
     lo, hi = (1000*x for x in SPAN[day])
     streams = {}
     for k in ORIGIN:
         if k.startswith(day):
-            d = shift*1000 if k == tag else 0
+            d = offsets.get(k, 0)*1000
             streams[k] = [(s+d, e+d, key) for s, e, key in marks[k]]
     rows = []
     for k, seq in streams.items():
@@ -108,10 +108,42 @@ def tail(dists, target):
     return hits, total.total(), round(hits/total.total(), 7)
 
 
+def strict(marks, paired, details):
+    """Post-score check. Break every relative clock in the trio."""
+    trio = [k for k in ORIGIN if k.startswith("199")]
+    for fixed in trio:
+        a, b = sorted(set(trio)-{fixed})
+        for d in range(-150, 151):
+            if abs(d) < 30:
+                continue
+            values = compare(rebuild("199", marks, {a: d, b: -d}), False)
+            if details:
+                print("trio", fixed, d, *values)
+            paired["199"].append((fixed, d, values))
+    dists = []
+    states = {(0, 0, 0): (1, [])}
+    for day in SPAN:
+        dists.append(Counter(v[4]-v[5] for _, _, v in paired[day]))
+        nxt = {}
+        for tag, d, v in paired[day]:
+            if v[3]:
+                continue
+            for (w, a, dates), (count, path) in states.items():
+                key = min(6, w+v[2]), min(3, a+v[4]), min(2, dates+(v[2] > 0))
+                prev, example = nxt.get(key, (0, path+[(tag, d, v)]))
+                nxt[key] = prev+count, example
+        states = nxt
+    hits, total, fraction = tail(dists, 3)
+    print("all pairs", hits, total, fraction)
+    count, example = states.get((6, 3, 2), (0, []))
+    print("no losses", count, total, round(count/total, 7), example)
+
+
 def main(path, details):
     marks, bins = read(path)
     counts = defaultdict(Counter)
     actual = {}
+    paired = defaultdict(list)
     for day in SPAN:
         old, omitted = decisions(day, marks, bins)
         print("original", day, dict(omitted), score(old))
@@ -119,12 +151,14 @@ def main(path, details):
                     for d in range(-300, 301) if abs(d) >= 30]
         lo, hi = (1000*s for s in SPAN[day])
         for tag, d in [("-", 0)] + settings:
-            all_rows = rebuild(day, marks, tag, d)
+            all_rows = rebuild(day, marks, {tag: d})
             if not d:
                 assert sorted(r[:6] for r in old) == sorted(r[:6] for r, _, _ in all_rows)
             for margin in (0, 300):
                 rows = [x for x in all_rows if x[1] >= lo+1000*margin and x[2] <= hi-1000*margin]
                 values = compare(rows, not d)
+                if d and day != "199" and not margin:
+                    paired[day].append((tag, d, values))
                 if details or not d:
                     print("setting", day, tag, d, margin, *values)
                 n, ties, w, l, a, b, c, e = values
@@ -147,6 +181,7 @@ def main(path, details):
                     goal = sum(actual[k] for k in keys)
                     print("tail", margin, name, "+".join(days), goal,
                           *tail([counts[k] for k in keys], goal))
+    strict(marks, paired, details)
 
 
 if __name__ == "__main__":
