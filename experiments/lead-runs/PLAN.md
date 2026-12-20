@@ -403,3 +403,29 @@ of order for the last-five contrast. Check separating cases where no
 other tag on the same day verifies relative position. Missing S06
 coverage does not mean shallow. Use only as context, never attribute a
 movement response or name an emitter on that basis.
+
+## Look for unlabelled May counterexamples and continuous audio elsewhere
+
+The two fixed 2018 S04 comparison days have no labelled change with
+two complete follow-ups. Eight May 20 excerpts have 243 marked codas
+but no role at all. For these clips ignore speaker identity and enumerate
+any sequence of four adjacent time-pairs under exactly the fixed timing
+gates, starting at any mark. This is an upper bound on what could even be
+scored. If any can qualify, check their acoustic separability without
+using turn order, compare to labelled May, abstain on unresolved or
+additional callers. No inferred role enters the main counts. Report the
+ceiling for the rest of May and the longest available time runs too.
+
+The selected March session has usable overlapping clips within pairs
+but no known uninterrupted audio between them. Inspect the entire public
+S07 release (all 1,501 files) for any longer sequence, at any native
+rate. Connect clips only when at least 50 ms of non-silent, time-aligned
+PCM is identical on all channels. Search both orientations, including
+containment clips; test every shared sample before using any connection.
+Count continuous spans and unique clip-centre groupings. Look for
+continuous bridges across the March pairs, longer multi-call candidate
+sessions and an alternative-rate version of the April episode. To avoid
+dense-peak false positives, date matching requires the lengths and
+shared PCM of two neighbouring crops consistent with the marked calls,
+as above, allowing a maximum length mismatch of two native samples and
+<=0.35 ms between start offsets. Keep failures and give coverage limits.
