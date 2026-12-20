@@ -212,37 +212,55 @@ def usage(cases, readings):
             print()
 
 
-def refit(train, test, readings, recount, rate, details):
-    def change(b):
+def challenge(cases, models, losses):
+    for day in (parent.JUL1, parent.JUL5):
+        group = [c for c in cases if c.b.day == day]
+        uses = Counter(c.a.key for c in group)
+        for key, n in uses.items():
+            if n == max(uses.values()):
+                parent.report(f"omit {key} x{n}", cases, losses, lambda c: c.a.key != key)
+        for tag in parent.ON[day]:
+            parent.report("omit " + tag, cases, losses, lambda c: c.b.tag != tag)
+        # Reflect the *unclipped* update around the context forecast.
+        x = np.array([c.x() for c in group])
+        base, full = [a + x[:, :len(b)] @ b for a, b in models[1:]]
+        target = np.sqrt([c.b.pitch for c in group])
+        error = np.clip(2*base - full, 0, 1) - target
+        print("mirror", day, f"{parent.weights(group) @ (error**2):.10f}")
+    first = {}
+    for c in cases:
+        first.setdefault(c.a.key, c.b.key)
+    for label, keep in [("first", lambda c: c.b.key == first[c.a.key]),
+                        ("fine A", lambda c: c.a.fine),
+                        ("buffer P", lambda c: c.b.start - c.p.end >= 30),
+                        ("P after A", lambda c: c.p.start > c.a.end)]:
+        parent.report(label, cases, losses, keep)
+        for day in (parent.JUL1, parent.JUL5):
+            parent.report(label+" "+day, cases, losses, lambda c: c.b.day == day and keep(c))
+
+
+def refit(train, test, readings, roles, rate, details):
+    def change(b, role):
+        if role not in roles and rate == "original":
+            return b
         m = readings[b.key]
         maximum = {"original": b.rate, "cap": min(b.rate, m.maximum), "full": m.maximum}[rate]
-        return replace(b, peaks=m.peaks if recount else b.peaks, rate=maximum)
+        return replace(b, peaks=m.peaks if role in roles else b.peaks, rate=maximum)
 
     def revise(cases):
-        return [replace(c, p=change(c.p), a=change(c.a)) for c in cases]
+        return [replace(c, p=change(c.p, "P"), a=change(c.a, "A")) for c in cases]
 
-    print("counts", "recount" if recount else "original", "maximum", rate)
+    print("counts", roles or "original", "maximum", rate, "cases", len(test))
     training, cases = revise(train), revise(test)
     models = [parent.fit(training, n) for n in (10, 20, 21)]
     parent.report("train", training, parent.predict(training, models, details))
     losses = parent.predict(cases, models, details)
     parent.breakdown(cases, losses)
     parent.report("test", cases, losses)
-    if rate != "original":
-        return
-    parent.rotations(cases, models[-1], losses)
-    if recount:
-        for day in (parent.JUL1, parent.JUL5):
-            uses = Counter(c.a.key for c in cases if c.b.day == day)
-            for key, n in uses.items():
-                if n == max(uses.values()):
-                    parent.report(f"omit {key} x{n}", cases, losses, lambda c: c.a.key != key)
-        for label, keep in [("fine A", lambda c: c.a.fine),
-                            ("buffer P", lambda c: c.b.start - c.p.end >= 30),
-                            ("P after A", lambda c: c.p.start > c.a.end)]:
-            parent.report(label, cases, losses, keep)
-            for day in (parent.JUL1, parent.JUL5):
-                parent.report(label+" "+day, cases, losses, lambda c: c.b.day == day and keep(c))
+    if rate == "original":
+        parent.rotations(cases, models[-1], losses)
+        if roles == "AP":
+            challenge(cases, models, losses)
 
 
 def replay(records, readings, details):
@@ -252,11 +270,14 @@ def replay(records, readings, details):
     print("original T-119")
     models = [parent.fit(train, n) for n in (10, 20, 21)]
     parent.report("parent", test, parent.predict(test, models, details))
-    train, test = shared(train, readings), shared(test, readings)
-    usage(train + test, readings)
+    train, common = shared(train, readings), shared(test, readings)
+    usage(train + common, readings)
     for rate in ("original", "cap", "full"):
-        for recount in (False, True):
-            refit(train, test, readings, recount, rate, details)
+        for roles in ("", "AP"):
+            refit(train, common, readings, roles, rate, details)
+    for roles in ("A", "P"):
+        refit(train, common, readings, roles, "original", details)
+    refit(train, test, readings, "A", "original", details)
 
 
 if __name__ == "__main__":
