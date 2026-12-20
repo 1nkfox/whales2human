@@ -1448,7 +1448,9 @@ cross-view duplicates + 34 outside the span + 332 spacing**; date-mean
 Brier gain **−0.001344** (1/4 positive); pooled D **−0.0128**, 95%
 [−0.0754, +0.0449]; rotation p **0.710**; own-coda D +0.0579; verdict
 **FAILED**. `--details` lists each retained cue with its S01 row (header is
-row 1), REC, first and last click times and the four window outcomes. The
+row 1), REC, first and last click times, whether any wearer click is
+*annotated* from PRE to 2 s after the coda (S01 is partial, so 1 does not
+mean the wearer was silent) and the four window outcomes. The
 second implementation prints the same counts and contrasts; its Brier gains
 differ by under 0.0001 because it uses another optimizer. Tested with Python
 3.12.3, NumPy 2.2.2 and SciPy 1.15.2.

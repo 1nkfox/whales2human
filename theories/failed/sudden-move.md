@@ -44,7 +44,9 @@ last click.
 Every feature uses only sensor samples at or before the moment, indexed
 with `floor(t × 10)`, and only codas whose last click had already been recorded.
 A built-in test overwrites every sample after the moment and checks that no
-feature changes. Missing annotation is never treated as silence. The outcome
+feature changes. Missing annotation is never treated as silence: the one
+control that relies on the absence of annotated wearer clicks is labelled as
+such below. The outcome
 comes from the continuous sensor record, and PRE is defined by the coda itself
 ("not yet started"), not by a gap in the annotations.
 
@@ -79,9 +81,14 @@ level of activity. It does not identify that activity.
   [−0.009, +0.126], larger than for other whales' codas. Producing a coda, or
   the activity around it, is at least as closely associated with sudden movement
   as hearing one. Its forecast gain was also negative on three of four dates.
-- **Wearer quiet** (268 cues with no wearer click from PRE to 2 s after the
-  coda): D = 0.000, 95% [−0.061, +0.056]. Brier gain −0.002942, positive on
-  1 of 4 dates.
+- **No annotated wearer click** (the plan's "wearer quiet" control; 268 cues
+  with no *annotated* wearer click from PRE to 2 s after the coda):
+  D = 0.000, 95% [−0.061, +0.056]. Brier gain −0.002942, positive on 1 of 4
+  dates. S01 is a [partial annotation](../../experiments/README.md#which-recordings-count),
+  and the sensor-span checks establish sensor coverage, not complete vocal
+  annotation. These cues may still contain unannotated wearer codas or clicks,
+  so this subset does not show that the wearer was silent. An earlier version
+  of this page called it "no wearer click".
 - **Dominant date.** 2015-03-31 has 234 of 391 cues. Dropping it from
   training and testing and refitting gave gains of +0.000117, −0.002917 and
   −0.000254 (mean −0.001018, 1/3 positive), and D = +0.032, 95% [−0.056, +0.117].
@@ -132,10 +139,19 @@ replication.
 
 No threshold, window, feature or rule changed. After the plan commit the
 scorer was corrected to take the sensor file year from the S01 date (it had
-looked for a 2014 file for 100a), the omitted wearer-quiet forecast was added
+looked for a 2014 file for 100a), the omitted wearer-quiet (no annotated wearer click) forecast was added
 as the plan requires, and SHA-256 values for 091a, 091b, 100a, 100b and the
 S19A table were added to [inputs.sha256](../../experiments/inputs.sha256).
 Each run was the same single scoring.
+
+### Revisions after review
+
+- **Wearer-quiet label (post hoc wording, no number changed).** The plan's
+  "wearer quiet" subset is selected by the absence of *annotated* wearer
+  clicks. No offline source documents complete vocal annotation for these
+  tags, so the subset is now reported as "no annotated wearer click", and
+  the wearer may still have vocalized. The selection rule and all numbers are
+  unchanged.
 
 ## Limits
 

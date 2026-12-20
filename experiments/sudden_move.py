@@ -202,6 +202,10 @@ def build(root, rows, dates, flagged, tags, role_filter, level=95, log=None):
                 continue
             last = te
             wearer = [r for r in calls if r["role"] == 1 and r is not c]
+            # Plan's "wearer quiet" control. S01 is a partial annotation, so this
+            # only means no *annotated* wearer click in [m0, t_e + 2 s]; the
+            # sensor span checks do not establish vocal annotation coverage and
+            # unannotated wearer clicks remain possible.
             quiet = not any(ts - PRE <= t <= te + 2 for r in wearer for t in r["times"])
             out.append(dict(tag=name, date=dates[name], rec=c["rec"], row=c["row"],
                             ts=ts, te=te, quiet=quiet, **mom))
@@ -425,9 +429,9 @@ def main():
     print("\n== Paired contrast D = Y_post - Y_pre ==")
     md = summary("other-whale, development", dev)
     quiet = [c for c in dev if c["quiet"]]
-    summary("other-whale, development, wearer quiet", quiet)
+    summary("other-whale, development, no annotated wearer click (wearer may still have clicked)", quiet)
     gq = lodo(quiet)
-    print("  wearer-quiet LODO gains: " + "  ".join(f"{d} {v:+.6f}" for d, v in sorted(gq.items()))
+    print("  no-annotated-wearer-click LODO gains: " + "  ".join(f"{d} {v:+.6f}" for d, v in sorted(gq.items()))
           + f"  mean {np.mean(list(gq.values())):+.6f}  positive {sum(v > 0 for v in gq.values())}/{len(gq)}")
     summary("already underway (pre vs early)", dev, "pre", "early")
     summary("lingering (late vs pre)", dev, "late", "pre")
@@ -479,7 +483,7 @@ def main():
     print(f"\nVERDICT: {verdict}")
 
     if a.details:
-        print("\nrow tag date REC t_s t_e quiet Y_early Y_pre Y_post Y_late")
+        print("\nrow tag date REC t_s t_e no_annotated_wearer_click Y_early Y_pre Y_post Y_late")
         for c in sorted(dev, key=lambda c: (c["date"], c["tag"], c["ts"])):
             print(c["row"], c["tag"], c["date"], c["rec"], c["ts"], c["te"], int(c["quiet"]),
                   c["early"][1], c["pre"][1], c["post"][1], c["late"][1])

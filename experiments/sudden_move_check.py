@@ -358,7 +358,8 @@ def main():
     paired(ext, "lingering: LATE(t_e+4) - PRE", rng, ya="yl", yb="y0")
     paired(ext, "(same subset) POST - PRE", rng)
 
-    # wearer quiet
+    # plan's "wearer quiet" control: no *annotated* wearer click (S01 is a partial
+    # annotation; unannotated wearer clicks remain possible)
     wear = collections.defaultdict(list)
     for r in rows:
         if r["role"] == 1:
@@ -366,9 +367,9 @@ def main():
     wear = {t: np.array(v) for t, v in wear.items()}
     quiet = [it for it in items if not np.any((wear.get(it["tag"], np.array([])) >= it["r"]["ts"] - 2.1)
                                               & (wear.get(it["tag"], np.array([])) <= it["r"]["te"] + 2))]
-    print(f"\nWearer-quiet subset: {len(quiet)} of {len(items)} cues")
-    lodo(quiet, "wearer quiet")
-    paired(quiet, "wearer quiet POST-PRE", rng)
+    print(f"\nNo-annotated-wearer-click subset: {len(quiet)} of {len(items)} cues (wearer may still have clicked)")
+    lodo(quiet, "no annotated wearer click")
+    paired(quiet, "no annotated wearer click POST-PRE", rng)
 
     # dominant date
     cnt = collections.Counter(it["date"] for it in items)
