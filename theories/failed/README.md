@@ -9,6 +9,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [F03 · Exactly one click remains](one-click-left.md) | In the Pacific many sequences ended on the long gap itself. | The weaker forecast of zero to two more clicks transferred better. |
 | [F04 · Coda type and dive state replicate](dive-state.md) | The six later dates missed the prespecified significance threshold. | Keep the failed test visible and seek independent encounters. |
 | [F05 · Fast openings predict the listener moving deeper](fast-listener.md) | 0/9 fast vs 2/28 slower. No improvement over movement and activity. | Both movements occurred on one day. Check posture at the first arrival. |
-| [T02 · Use the latest non-focal opening](latest-gap.md) | The update lost on both May dates. | Repeating the wearer's own gap was more accurate on every date. |
+| [T02 · Use the latest non-focal opening](latest-gap.md) | The update lost on both May dates. | Repeating the last role-1 gap was more accurate on every date. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
