@@ -62,3 +62,34 @@ Let g1, g2, g3 be B minus A energy levels in dB for each window.
    Inspect one counterexample and cross-check counts from raw PCM.
    If stereo coverage is insufficient, freeze a separate stereo check
    before opening its outcomes.
+
+## After the paired replay
+
+The main tag errors fell from 2.95 to 0.81 and 2.82 to 0.97 dB.
+CETI22 gave 0.032 versus 0.035 dB. Its two channels had no useful
+headroom for this target. Both fully retained sevens had opposite
+classifications across tags. These results motivated three diagnostics
+on already examined sound. Keep the primary results unchanged.
+
+1. Could a typical decay replace the same click? Rotate A's third to
+   second ratio by one within each coda while retaining B's actual
+   second level. Also compare to B's next eligible third to second
+   ratio, an offline shape control. Compare absolute errors, centered
+   errors and individual sevens with the actual paired reconstruction.
+2. On the original 28 tag and 106 CETI23 sevens, compare window 3 to
+   window 2 instead of 1. Use the previously eligible fixed sample
+   without tuning. Keep the original segment mean for comparability
+   with the transfer test. Check against rotations and a 0.5 dB floor.
+   No direction inference. The tag score of 23/28 with 3 strong was
+   already known. This ratio changes the feature and cannot reconstruct
+   another receiver's first pulse from a single distant recording.
+3. Use the 219 stereo 120 kHz [S07](../SOURCES.md#s07-wham-clips) clips
+   as a separate technical check. No assigned callers, dates or sensor
+   separation. Use the strongest 0.25 ms channel-one segment within
+   [3 ms, duration minus 17 ms], the same timing on channel two, the
+   same rail and 6 dB rules on all three windows. Remove repeats by
+   exact 2 ms first-window PCM on channel one, first numeric ID wins.
+   Compare mean absolute error with common gain, also after removing
+   the largest individual advantage. Report identical channels and
+   gains smaller than 0.1 dB. One event per clip, no coda forecast.
+   No pooling or independent significance claim.
