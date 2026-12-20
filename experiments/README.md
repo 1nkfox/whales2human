@@ -854,3 +854,22 @@ metres. Positive gain favors the buzz adjustment.
 
 For the [hour check](../theories/failed/buzz-depth.md#hour-labels), append --minus-two-hours
 to the buzz_depth.py command. Only hour labels should change.
+
+## Pace following
+
+[T-PRNUM](../theories/failed/pace-following.md) uses the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV and the [S05](../SOURCES.md#s05-birth-encounter) Haifa CSV under the external directory `D`, as `$D/S01/` and `$D/S05/`. Both scripts check SHA-256 against [inputs.sha256](inputs.sha256) and use only the Python standard library. No manual decisions. From the repository root run
+
+```sh
+python3 -I experiments/pace_following.py "$D"          # about 15 s with 1,000 shuffles
+python3 -I experiments/pace_following_check.py "$D"    # separate recount, no shuffles
+```
+
+Tested with Python 3.12. The [plan](pace-following-plan.md) fixes the tags, eligibility, features and criteria. Expected output from `pace_following.py`:
+
+- Reconciliation: S01 3,840 rows = 1,387 unused-tag rows + 1,593 context-only codas + 860 role-1 codas. The 860 split into 494 retained, 71 first, 17 previous period out of range, 66 no next, 0 early, 17 over 30 s, 187 no caller and 8 caller period out of range. S05 5,731 = 3,561 retained + 103 + 270 + 47 + 0 + 138 + 1,270 + 342.
+- Leave-one-date-out: date-averaged gain −0.000423, positive on 4/7 dates, positive coefficient in 7/7 folds. Shuffle q95 +0.000721, 283/1,000 at least as good. Without 2015-03-02: −0.001422, 3/6 positive.
+- Placebo on 421 events: real +0.000396 (5/7), future +0.000597 (4/7). Power check with 25% injected following: +0.015891, 6/7.
+- S05: development-fit coefficient +0.020667, recording-averaged gain −0.001871, positive on 7/17.
+- Post hoc split: median T/P 0.927 vs 1.031 (+0.104), shuffled median +0.087, 123/1,000 at least as large. `VERDICT: fails`.
+
+`--details` lists every development event with its S01 row (header = 1), caller role, P, Q, T and the activity count. The checker prints the same counts, per-date MSEs and S05 gains to six decimals.
