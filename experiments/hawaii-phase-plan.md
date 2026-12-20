@@ -78,3 +78,13 @@ recomputing times and forecasts at phone 4 on the frozen cases.
 Recount from integer times separately. Lack of a detected return
 cannot establish silence. Publish the exact manifest, replay with
 `python -m experiments.hawaii_phase AUDIO` and preserve failures.
+
+## Accounting after scoring
+
+Development 387 near forecasts, 138.966 → 140.118 ms. No transfer
+pairs. The #74 iterator can break at the one-second limit without
+incrementing "no A". On November 26 this leaves 35 accepted arrivals
+unaccounted for. Add a diagnostic with the same history and direction
+tests, counting opportunities with no recent pulse, no separate pulse
+and no regular separate pulse. Check that the total reconciles with
+all other exclusions. Do not change membership, scores or controls.

@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .hawaii_pace import detect, pairs, same
+from .hawaii_pace import detect, history, pairs, same, separate
 
 DEV = "20171028"
 ADJACENT = {"20170905", "20171029", "20171106"}
@@ -24,6 +24,38 @@ def measure(a, b, target, receiver=1):
     expected = 2*tick(a[-1])-tick(a[-2])-tick(b[-1])
     last = tick(b[-1])-tick(b[-2])
     return expected, last, tick(target)-tick(b[-1])
+
+
+def audit_rejections(clicks, counts):
+    # pairs() can hit the one-second limit without incrementing "no A".
+    rejected = len(clicks) - sum(counts[k] for k in (
+        "edge", "no B history", "possible copy", "already started", "missing", "scored"))
+    if not rejected:
+        return
+    reasons = Counter()
+    for i, x in enumerate(clicks):
+        if x[0] > 5797000 or not (h := history(clicks[:i], x)):
+            continue
+        have = "no pulse"
+        for j in range(i-1, -1, -1):
+            y = clicks[j]
+            if x[0]-y[0] > 100000:
+                break
+            if have == "no pulse":
+                have = "no separation"
+            if not separate([y], h[0]):
+                continue
+            have = "no eligible sequence"
+            if any(same(y, z) for z in clicks[j+1:i]):
+                continue
+            a = history(clicks[:j], y)
+            if a and separate(a[0], h[0]):
+                have = None
+                break
+        if have:
+            reasons[have] += 1
+    assert reasons.total() == rejected
+    print("no eligible A including timeouts", rejected, dict(reasons))
 
 
 def minute(path, rng):
@@ -61,6 +93,7 @@ def minute(path, rng):
               int(clash), ea, lb, obs, *phone4)
         rows.append(("near", [*score, direction, x-a[-1][0], gap <= 1.5*mean,
                               not clash, gap-last, *phone4, move == direction]))
+    audit_rejections(clicks, counts)
     for k in ("near", "far"):
         if counts[k]:
             print("minute", path.stem, k, counts[k],
