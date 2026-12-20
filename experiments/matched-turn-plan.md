@@ -138,3 +138,27 @@ improve on older alone by ≥2% with latest alone and have a positive
 incremental effect in the joint fit. A tail above .05 limits evidence
 for specificity. Show these exploratory challenges separately from
 the original decision. No rescue by changing the horizon or threshold.
+
+## Final development checks
+
+At `a18263b` the original 245 forecasts repeated. Among 210 common
+cases the fixed latest match won 114 times (whole-REC tail .320).
+With equal refitting the latest gave .379235 vs older .380399,
+a 0.31% saving below 2%. Joint .380056 vs individual .395429.
+The specific link to the most recent call is weak. A second source
+calculation agreed on all 245 lines, controls and forecasts.
+
+Inspection of S19A Name shows one wearer on 078a, 085a and 090b.
+Repeat the primary comparison holding out all deployments of the
+test wearer together, group uncertainty by wearer and omit the
+three repeated dates entirely as an influence check. If 103a's
+wearer occurs in development, exclude that wearer from this
+sensitivity fit for transfer too. Keep date averages for comparison.
+
+Large improvements and losses include very unequal rhythms. A match
+could encode an unusual single opening that a linear model misses.
+Add six squared log gaps (in units of 100 ms) to **both** separate
+and match fits, leaving the usual date folds and all other features
+unchanged. Check whether this still improves by 2%. These are
+exploratory challenges, specified before checking their outcomes.
+No change to primary scores or verdict rules.
