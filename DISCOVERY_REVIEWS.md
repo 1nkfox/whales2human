@@ -132,4 +132,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#387](https://github.com/DenisSergeevitch/whales2human/pull/387). No discovery changed. [T-387](theories/current/gap-transfer.md) had only four usable April updates.*
 
-*Reviewed 2026-12-20 in [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM). No discovery changed. [T-PRNUM](theories/failed/size-reply.md) found no rise in wearer starts after larger callers (11/41 vs 94/228 after post hoc review fixes; first scored 13/52 vs 106/252). The earlier reversed association is no longer reliable.*
+*Reviewed 2026-12-20 in [#403](https://github.com/DenisSergeevitch/whales2human/pull/403). No discovery changed. [T-403](theories/failed/size-reply.md) found no rise in wearer starts after larger callers (11/41 vs 94/228 after post hoc review fixes; first scored 13/52 vs 106/252). The earlier reversed association is no longer reliable.*
