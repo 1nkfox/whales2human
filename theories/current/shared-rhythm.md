@@ -4,6 +4,8 @@
 
 In [W03](../../discoveries/paired-starts.md), both voices sometimes began the new pattern before the first new gap was complete. A pair could share a schedule, each continuing its own rhythm. [Rapid repetition alone](../failed/rapid-invitation.md) failed to distinguish the two explanations.
 
+A [five-click forecast](../failed/recipient-pace.md) on the Dominica development dates lost to repeating the wearer's own pace. Both W03 Dominica pairs already had wearer clicks by that cutoff. A forecast of the joint switch needs an earlier decision.
+
 ## Proposed test
 
 1. Choose a new encounter with independent evidence for two callers. Identify tracks by direction, waveform or tags, without using the timing match you want to test.

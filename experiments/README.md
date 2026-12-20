@@ -83,6 +83,55 @@ python3 -I experiments/paired_starts.py
 
 The script rotates outcomes cyclically within each recording, preserving their order. Expect **3/4 versus 0/15**, a mean of 0.98 among the four under rotation, and **3/8** at 300 ms. The rotation replay takes the acoustic analysis as input. A new interpretation of the tracks should preserve the original scoring alongside the proposed change.
 
+## Recipient pace
+
+[T02 · next marked opening](../theories/failed/recipient-pace.md) tests the
+[frozen forecast](recipient-pace-plan.md) and a later [hindsight bound](recipient-pace-check.md).
+Use the external `D` and [S01 dialogue CSV](#start-with-one-file) above.
+From [Jacobs et al., S06 v2](../SOURCES.md#s06-depth-and-posture) manually
+download the `prh10.mat` files in [inputs.sha256](inputs.sha256) except
+`sw15_078bprh10.mat` into `$D/S06/` with their original names. No audio or
+manual event selection. [recipient_pace.py](recipient_pace.py) checks all 12
+inputs before scoring. Tested on macOS with Python 3.14.11.
+
+```sh
+python3.14 -m venv "$D/pace-env"
+"$D/pace-env/bin/python" -m pip install numpy==2.4.4 scipy==1.17.1
+"$D/pace-env/bin/python" -I experiments/recipient_pace.py "$D" --details
+```
+
+Omit `--details` for just the counts and scores. With it, `cue` lines give
+one disposition per incoming start. The tables identify previous, incoming
+and next CSV rows (header = 1), arrival lag, interleaving flag, observed span,
+both predictions and absolute errors in ms. For a hand check sum `ICI1` to
+`ICI4` on rows 1759, 1760 and 1761: **1,178.30 / 171.20 / 1,178.43 ms**.
+The first five arrivals use `TsTo` plus cumulative gaps. A competing click
+must be on another row, within 2 ms and already marked at the cutoff; for
+outcome quality include the 2 ms after target click five. Cross-tag disputes
+are a retrospective source screen.
+
+For activity count starts in the preceding 16 s of that exact `REC`. Use
+only the immediately preceding spans for trend and other-voice history, with
+missing flags for unavailable openings. Sensor sample `i = floor(10 × TsTo) − 10`
+is zero based; take medians at `i−4…i` and `i−54…i−50`. Apply the release
+cuts in [dive.py](dive.py). Fit on other dates only. The final `hindsight`
+lines describe a separate calculation that uses outcomes.
+
+| Run | Scored | Repeat / history / with cue, ms | Best common blend saving vs repeat, ms |
+| --- | ---: | ---: | ---: |
+| First instrument per date | 114 | 51.1192 / 99.8016 / 98.1129 | 0.7694 |
+| Lag over 250 ms | 99 | 50.3745 / 97.9521 / 95.9743 | 0.5854 |
+| No interleaving | 102 | 46.4781 / 93.6742 / 94.1644 | 1.0082 |
+| Last instrument per date | 91 | 54.3801 / 118.8271 / 112.1562 | 1.8302 |
+
+Expect **19/128** whole-date flips and **492/1,000** local rotations at least
+as favorable, including the observation. A separate local check enumerated
+consecutive wearer starts with decimal timestamps, solved augmented least
+squares and bounded the blends by linear programming. All four row sets and
+predictions agreed to printed precision. The command above reproduces the
+published method; the second implementation was a calculation check on the
+same recordings.
+
 ## Fourth click
 
 [W04](../discoveries/fourth-click.md) comes with [counts by source and day](fourth-by-day.csv). Each row records the number of sharp and mild openings, the number in each group reaching seven, the matched subset and its reference. The reference is stored in sixths because a case can have one, two or three comparison calls. Divide the sum of `expected_sixths` by six.

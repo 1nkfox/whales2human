@@ -109,6 +109,7 @@ class Trial:
     target: Call
     history: list
     interleaved: bool
+    intervening: bool
 
 
 def select(day, tag, calls, sensors, disputed):
@@ -172,7 +173,8 @@ def select(day, tag, calls, sensors, disputed):
                     log[cue.row] = "ambiguous-target"
                 else:
                     log[cue.row] = "scored"
-                    trials.append(Trial(day, prev, cue, target, x, interleaved))
+                    intervening = any(cut < c.start < target.start for c in cues)
+                    trials.append(Trial(day, prev, cue, target, x, interleaved, intervening))
     assert len({r.target.row for r in trials}) == len(trials)
     return trials, log
 
@@ -214,6 +216,19 @@ def challenge(rows, x, change, dates, gain, history_mae):
           f"mean gain {np.mean(null):.4f}, tail {1+sum(g >= gain-1e-9 for g in null)}/1000")
 
 
+def blend_bound(x, change, dates):
+    """Post hoc ceiling on MAE savings, allowing the blend to see the answers."""
+    toward = x[:, -1] - x[:, 0]
+    distinct = toward != 0
+    cross = change[distinct] / toward[distinct]
+    weights = np.r_[0, 1, cross[(cross > 0) & (cross < 1)]]
+    errors = abs(change - weights[:, None] * toward)
+    daily = np.array([errors[:, dates == d].mean(axis=1) for d in sorted(set(dates))])
+    pooled = daily.mean(axis=0)
+    print(f"  hindsight: copy MAE={pooled[1]:.4f}, best savings vs repeat "
+          f"common={pooled[0]-pooled.min():.4f} by-date={pooled[0]-daily.min(axis=1).mean():.4f}")
+
+
 def score(label, rows, details=False, primary=False):
     dates = np.array([r.date for r in rows])
     days = sorted(set(dates))
@@ -233,16 +248,22 @@ def score(label, rows, details=False, primary=False):
     print(f"{label}: n={len(rows)} dates={len(days)} MAE repeat/history/cue "
           f"{persistence:.4f}/{history:.4f}/{cue:.4f} gain={gain:+.4f} "
           f"W/L/T={wins}/{losses}/{len(rows)-wins-losses} minSlope={min(slopes.values()):+.4f}")
+    calls = {c for r in rows for c in (r.previous, r.cue, r.target)}
+    print(f"  {len({c.rec for c in calls})} REC, {len(calls)} distinct rows, "
+          f"{sum(len(c.times) for c in calls)} marked clicks; "
+          f"{sum(r.intervening for r in rows)} with intervening starts; "
+          f"repeat closer than cue on {sum(errors[:, 0] < errors[:, 2])}/{len(rows)}")
+    blend_bound(x, change, dates)
     if details:
         print("date prev cue next lag_ms interleaved observed_ms history_ms cue_ms abs_history abs_cue")
         for i, r in enumerate(rows):
             lag = (r.target.start - r.cue.times[4]) / (SECOND / 1000)
             print(r.date, r.previous.row, r.cue.row, r.target.row, f"{lag:.4f}",
-                  int(r.interleaved), f"{r.target.span:.4f}", f"{x[i,0]+base[i]:.6f}",
-                  f"{x[i,0]+pred[i]:.6f}", f"{errors[i,1]:.6f}", f"{errors[i,2]:.6f}")
+                  int(r.interleaved), f"{r.target.span:.4f}", f"{x[i, 0]+base[i]:.6f}",
+                  f"{x[i, 0]+pred[i]:.6f}", f"{errors[i, 1]:.6f}", f"{errors[i, 2]:.6f}")
     if primary:
         for day, (p, h, c) in zip(days, per_day):
-            print(f"{day} n={sum(dates==day)} repeat={p:.4f} history={h:.4f} "
+            print(f"{day} n={sum(dates == day)} repeat={p:.4f} history={h:.4f} "
                   f"cue={c:.4f} gain={h-c:+.4f} slope={slopes[day]:+.4f}")
         gains = per_day[:, 1] - per_day[:, 2]
         flips = [np.mean(signs * gains) for signs in product((-1, 1), repeat=len(days))]
