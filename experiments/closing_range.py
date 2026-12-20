@@ -73,7 +73,8 @@ def cases(z, r, later, counts, lag=0, flat=False, stride=1):
             if past[-1] < 300 or min(past[-3:-1]) < 200:
                 counts["shallow"] += 1
                 continue
-            if past[-1]-past[-2] < 0 if flat else past[-1]-past[-2] <= -30:
+            change = past[-1]-past[-2]
+            if (flat and change < 0) or (not flat and change <= -30):
                 counts["rising"] += 1
                 continue
             candidates = []
