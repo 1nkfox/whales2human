@@ -108,58 +108,6 @@ python3 -I experiments/paired_starts.py
 
 The script rotates outcomes cyclically within each recording, preserving their order. Expect **3/4 versus 0/15**, a mean of 0.98 among the four under rotation, and **3/8** at 300 ms. The rotation replay takes the acoustic analysis as input. A new interpretation of the tracks should preserve the original scoring alongside the proposed change.
 
-## Fourth click
-
-[W04](../discoveries/fourth-click.md) comes with [counts by source and day](fourth-by-day.csv). Each row records the number of sharp and mild openings, the number in each group reaching seven, the matched subset and its reference. The reference is stored in sixths because a case can have one, two or three comparison calls. Divide the sum of `expected_sixths` by six.
-
-```sh
-python3 -I experiments/fourth.py
-```
-
-The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
-
-## Third click forecast
-
-[T-88](../theories/failed/third-click.md) uses the [S01 file above](#start-with-one-file), checked by SHA-256. Use Python 3.11+ with the standard library. Run from the repository root, with `D` still set as above.
-
-```sh
-python3 -I experiments/third_click.py "$D/S01/sperm-whale-dialogues.csv" --cases
-```
-
-Expect **509** forecasts on seven dates. Average each date's absolute errors equally. History misses by **22.951 ms** and adjusting for the other voice by **25.502 ms**. The best single weight in hindsight saves **0.144491 ms**. The [plan](third-click-plan.md) fixes the comparison. [Additional checks](third-click-challenge.md) are exploratory.
-
-The final CSV section gives every scored case. `p,a,b` are source row numbers counting the header as 1. Times there are microseconds. Add a quarter of `surprise_us` to `base_us` and compare with `actual_us`. The next two fields show absolute misses. `clear` flags the retrospective collision check. Omit `--cases` for totals only. No manual choices are needed to replay the annotations.
-
-### Third click on four other dates
-
-The [transfer](third-click-transfer-plan.md) needs the same S01 file plus the [27 S04 sheets and S05 CSV](#other-recordings), all outside the clone. Keep [S19A](../SOURCES.md#s19a-retagged-deployment) in the original replay folder `S88A`. This folder name predates the shared source ID adopted in [#37](https://github.com/DenisSergeevitch/whales2human/pull/37). For the optional waveform check, download the 13 FLACs in [this manifest](third-click-audio.sha256) from the [S04 audio folder](https://drive.google.com/drive/folders/1Q6jTnLI9OhtLmjRDMKodFG4sNUi2bCUE) into `$D/S04`. Keep the original bytes and filenames.
-
-```sh
-mkdir -p "$D/S88A"
-f=dswp-2014-2016-retagged-maor-2025.csv
-curl -fLsS "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f" -o "$D/S88A/$f"
-python3 -m venv "$D/third-env"
-P="$D/third-env/bin/python"
-"$P" -m pip install xlrd==2.0.2 numpy==2.4.6 soundfile==0.13.1
-"$P" -I experiments/third_click_transfer.py "$D" --audio --cases
-```
-
-Tested with Python 3.12.3. Without `--audio`, only xlrd is required. The inputs are checked against SHA-256. Expect **750** primary cases, **44.706 → 44.148 ms** against **41.873 ms** for repetition, and **29 of 84** waveform passes. The [report](../theories/failed/third-click.md#four-separate-dates) explains why the transfer failed.
-
-With `--cases`, the final table gives the recording, row numbers, timings in microseconds and displaced cue where available. For May, rows refer to sheet one. The last 20 cases (`sw140a`) are the separate alternate view. They never enter the primary score or its rotation. `within` is the weakest within-call waveform correlation and `margin` is P–B similarity minus the larger of P–A and A–B. Blank cells mean no comparison. No manual reassignment of marks is required.
-
-## Ongoing trains
-
-[T-11](../theories/failed/overlap.md) needs the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV from [Start with one file](#start-with-one-file), all 27 [S04](../SOURCES.md#s04-may-recordings) sheets and the [S05](../SOURCES.md#s05-birth-encounter) Haifa CSV from [Other recordings](#other-recordings) under the same external `D`. The script checks the launch hashes. With Python 3.11+ run from the root
-
-```sh
-python3 -m venv "$D/overlap-env"
-"$D/overlap-env/bin/python" -m pip install xlrd==2.0.2
-"$D/overlap-env/bin/python" -I experiments/overlap.py "$D" --details
-```
-
-[Plan and checks](overlap-plan.md). Expect 38 tagged pairs, 24 complete (12 vs 12 breaks) and 382 birth pairs, 181 complete (120 vs 125). Each `pair` line gives date, recording, recipient row, click number, entrant row, reference row, entrant lead in ms, exposed and reference outcomes, then the earlier check if possible. Rows include the header. One means a break. `end` and `conflict` are unknown. A separate local recount using full timestamp arrays and a direct match search agreed on all 420 pairs and their outcomes. No manual matching required.
-
 ## Split switch
 
 [T02](../theories/current/split-switch.md) tests the tag wearer's next opening
@@ -235,6 +183,100 @@ earlier row. Compare the checker's `motion` and `adjusted-screened` lines by
 prior, cue and target row. The last two columns are the paired probabilities.
 The [primary plan](split-switch-plan.md) and [later checks](split-switch-sensitivity.md)
 record what was known before each step.
+
+## Fourth click
+
+[W04](../discoveries/fourth-click.md) comes with [counts by source and day](fourth-by-day.csv). Each row records the number of sharp and mild openings, the number in each group reaching seven, the matched subset and its reference. The reference is stored in sixths because a case can have one, two or three comparison calls. Divide the sum of `expected_sixths` by six.
+
+```sh
+python3 -I experiments/fourth.py
+```
+
+The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
+
+## Third click forecast
+
+[T-88](../theories/failed/third-click.md) uses the [S01 file above](#start-with-one-file), checked by SHA-256. Use Python 3.11+ with the standard library. Run from the repository root, with `D` still set as above.
+
+```sh
+python3 -I experiments/third_click.py "$D/S01/sperm-whale-dialogues.csv" --cases
+```
+
+Expect **509** forecasts on seven dates. Average each date's absolute errors equally. History misses by **22.951 ms** and adjusting for the other voice by **25.502 ms**. The best single weight in hindsight saves **0.144491 ms**. The [plan](third-click-plan.md) fixes the comparison. [Additional checks](third-click-challenge.md) are exploratory.
+
+The final CSV section gives every scored case. `p,a,b` are source row numbers counting the header as 1. Times there are microseconds. Add a quarter of `surprise_us` to `base_us` and compare with `actual_us`. The next two fields show absolute misses. `clear` flags the retrospective collision check. Omit `--cases` for totals only. No manual choices are needed to replay the annotations.
+
+### Third click on four other dates
+
+The [transfer](third-click-transfer-plan.md) needs the same S01 file plus the [27 S04 sheets and S05 CSV](#other-recordings), all outside the clone. Keep [S19A](../SOURCES.md#s19a-retagged-deployment) in the original replay folder `S88A`. This folder name predates the shared source ID adopted in [#37](https://github.com/DenisSergeevitch/whales2human/pull/37). For the optional waveform check, download the 13 FLACs in [this manifest](third-click-audio.sha256) from the [S04 audio folder](https://drive.google.com/drive/folders/1Q6jTnLI9OhtLmjRDMKodFG4sNUi2bCUE) into `$D/S04`. Keep the original bytes and filenames.
+
+```sh
+mkdir -p "$D/S88A"
+f=dswp-2014-2016-retagged-maor-2025.csv
+curl -fLsS "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f" -o "$D/S88A/$f"
+python3 -m venv "$D/third-env"
+P="$D/third-env/bin/python"
+"$P" -m pip install xlrd==2.0.2 numpy==2.4.6 soundfile==0.13.1
+"$P" -I experiments/third_click_transfer.py "$D" --audio --cases
+```
+
+Tested with Python 3.12.3. Without `--audio`, only xlrd is required. The inputs are checked against SHA-256. Expect **750** primary cases, **44.706 → 44.148 ms** against **41.873 ms** for repetition, and **29 of 84** waveform passes. The [report](../theories/failed/third-click.md#four-separate-dates) explains why the transfer failed.
+
+With `--cases`, the final table gives the recording, row numbers, timings in microseconds and displaced cue where available. For May, rows refer to sheet one. The last 20 cases (`sw140a`) are the separate alternate view. They never enter the primary score or its rotation. `within` is the weakest within-call waveform correlation and `margin` is P–B similarity minus the larger of P–A and A–B. Blank cells mean no comparison. No manual reassignment of marks is required.
+
+## Ongoing trains
+
+[T-11](../theories/failed/overlap.md) needs the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV from [Start with one file](#start-with-one-file), all 27 [S04](../SOURCES.md#s04-may-recordings) sheets and the [S05](../SOURCES.md#s05-birth-encounter) Haifa CSV from [Other recordings](#other-recordings) under the same external `D`. The script checks the launch hashes. With Python 3.11+ run from the root
+
+```sh
+python3 -m venv "$D/overlap-env"
+"$D/overlap-env/bin/python" -m pip install xlrd==2.0.2
+"$D/overlap-env/bin/python" -I experiments/overlap.py "$D" --details
+```
+
+[Plan and checks](overlap-plan.md). Expect 38 tagged pairs, 24 complete (12 vs 12 breaks) and 382 birth pairs, 181 complete (120 vs 125). Each `pair` line gives date, recording, recipient row, click number, entrant row, reference row, entrant lead in ms, exposed and reference outcomes, then the earlier check if possible. Rows include the header. One means a break. `end` and `conflict` are unknown. A separate local recount using full timestamp arrays and a direct match search agreed on all 420 pairs and their outcomes. No manual matching required.
+
+## Recipient acceleration
+
+[T-18](../theories/failed/acceleration.md) tests a [fixed increase](acceleration-plan.md)
+in the forecast of movement by the whale wearing the tag. Use the
+[S01 download above](#start-with-one-file) and seven [Jacobs et al. S06
+version 2](../SOURCES.md#s06-depth-and-posture) files. In the archive's
+Files list download these individual MATLAB files into `$D/S06`.
+See [S18](../SOURCES.md#s18-tag-fields) for the acceleration fields.
+
+```text
+sw14_106aprh10.mat  sw14_114bprh10.mat  sw14_119aprh10.mat
+sw15_061bprh10.mat  sw15_078aprh10.mat  sw15_085aprh10.mat  sw15_090aprh10.mat
+```
+
+From the repository root, with `D` set as above, use a clean Python 3.13
+environment. Tested with 3.13.14. The [script](acceleration.py) checks all eight files against
+[inputs.sha256](inputs.sha256). No manual event selection is required.
+
+```sh
+python3.13 -m venv .venv
+.venv/bin/python -m pip install numpy==2.4.6 scipy==1.15.3
+.venv/bin/python -I experiments/acceleration.py "$D" --events
+```
+
+Both comparisons use mean squared log error averaged equally across dates.
+
+- **Fixed +25% adjustment, 64 fast openings.** The adjustment improved 26
+  forecasts and worsened 38. Error rose from **0.399618** with prior movement
+  and activity to **0.428788** with the adjustment.
+- **Fitted effect, all 376 eligible cases.** The sensitivity analysis estimated
+  the effect of a fast opening on the training dates and evaluated it on the
+  held-out date in each fold. Error was **0.393783** at baseline and
+  **0.393778** with the fitted effect.
+
+The rotation upper tail for the fixed rule is **0.5086**. Two further rotations
+challenge subsets on the same dates. Omit `--events` to hide the individual
+rows. Each row gives the S01 locator (header is row one), fast status, absence
+of nearby competing marks, whether all four gaps reach 15 ms, the recent to
+earlier activity ratio, observed log activity, three log forecasts and gain.
+Negative gain marks a loss. This reconstructs the test given the published
+role labels, processed sensors and W02 release cutoffs.
 
 ## Two-buoy pace test
 
@@ -488,6 +530,18 @@ in seconds since midnight July 18 UTC, cue, outcome and the six
 probabilities in the order of the forecast table. Donors are
 alphabetical excluding the recipient. All source hashes checked
 by the script for the input CSV.
+
+## Next opening
+
+[PR #5](https://github.com/DenisSergeevitch/whales2human/pull/5) uses the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV from [Start with one file](#start-with-one-file) and all 27 [S04](../SOURCES.md#s04-may-recordings) worksheets from [Other recordings](#other-recordings) under the external directory `D`. The script verifies their hashes. No audio or manual reassignment is needed. From the root with Python 3.11+ run
+
+```sh
+python3 -m venv "$D/gap-env"
+"$D/gap-env/bin/python" -m pip install xlrd==2.0.2
+"$D/gap-env/bin/python" -I experiments/next_gap.py "$D" --details
+```
+
+[Expected scores](../theories/failed/latest-gap.md) after the source audit are 213 returns at 46.4600 and 34.9210 ms (216 alternate). The script first prints 47 candidate links with 90 flagged rows across tags, then both original runs, both audited runs and the two unchanged May runs. Original scores are 215 returns with context and updated errors of 44.3280 and 32.8560 ms, then 61 May returns at 37.1698 and 44.6194 ms. Details include row numbers (header = 1), unscored issues, time from A2 to B1 and all errors. The [plan](next-gap-plan.md) includes the secondary checks. Only the first eligible cue after the previous wearer start counts, even when the five seconds elapse unscored. A separate recount by grouping on the next wearer start and computing errors directly from the five locators agreed across the four runs.
 
 ## Spectral entry test
 
