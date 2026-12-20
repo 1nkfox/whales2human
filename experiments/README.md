@@ -50,7 +50,7 @@ grep '  S04/' experiments/inputs.sha256 | (cd "$D" && shasum -a 256 -c -)
 
 The [Dominica dialogue file](../SOURCES.md#s01-dominica-dialogues) has 13 dates. Its development dates are 2014-04-16, 2014-04-24, 2014-04-29, 2015-03-02, 2015-03-19, 2015-03-26 and 2015-03-31. The six remaining dates from 2015-04-01 onward have already been scored. [F04](../theories/failed/dive-state.md) preserves the result. They cannot provide another unseen test. Do not select settings on them.
 
-One event can appear on multiple tags. W01 keeps the first view of equal-length Dominica or May sequences whose gaps differ by less than 2 ms on different recorders that day. A study assigning calls to wearers must instead exclude disputed credits. Never count multiple views as independent evidence. The dialogue table is a partial annotation. An empty interval cannot establish silence.
+One event can appear on multiple tags. W01 keeps the first view of equal-length Dominica or May sequences whose gaps differ by less than 2 ms on different recorders that day. A study assigning calls to wearers must instead exclude disputed credits. Never count multiple views as independent evidence. The [T02 follow-up](#opening-wait-and-voice-check) has also scored 12 April 2016 in S22, a date outside the dialogue file. The dialogue table is a partial annotation. An empty interval cannot establish silence.
 
 ## Dive forecasts
 
@@ -118,6 +118,12 @@ python3 -I experiments/opening_wait.py "$D/S01/sperm-whale-dialogues.csv" "$T" -
 - **Voice check.** Expect 21 of 37 pairs above the contrast threshold on both tags with agreeing copies. Of 73 within-call controls, 14 also cross the threshold comparing one tag to the other. Rows 2720/2721 and 2790/2791 have margins −30.317 and −34.614 ms. Moving Y to its second mark gives +50.262 and +45.978 ms.
 - **Forecast.** Expect 178 forecasts, 165 observed returns and 150 with rotation controls. On those 150, 15 improve and 13 worsen. Mean absolute errors in ms, averaging dates equally, are 2036.953 with Y alone, 1757.812 with both clocks, 1757.625 with the previous opening gap and 1758.180 after rotating gaps. The decision is inconclusive.
 - **Trace.** Each `forecast` line gives S01 rows for X, Y's return, the previous X and the two previous Y starts in time order, then the actual wait, Y-only, shared and gap forecasts, mean rotated **error** (all in ms), and the post-scoring pulse check. `None` means no other issued forecast in that recording. `unscored` gives X and the reason. `pair` gives X on A/B and Y on A/B, the pulse decision and the two X-minus-Y contrasts. Omit `--trace` for summaries.
+
+The separate transfer uses only sw103a on 12 April 2016 from S22. Run the same command with `--transfer`. Row numbers in this mode refer to **S22**, header included. Expect 2 issued, 1 observed, 0 changes. The observed wait of 109.5 ms gives 218.1 ms absolute error for both clocks together, the gap rule and the rotated control.
+
+```sh
+python3 -I experiments/opening_wait.py "$D/S01/sperm-whale-dialogues.csv" "$T" --transfer --trace
+```
 
 ## Contributions
 
