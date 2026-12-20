@@ -91,8 +91,7 @@ def annotations(root, tags):
 
 
 def sensors(root, tag):
-    year = 14 if tag[:3] in ("106", "114", "119") else 16 if tag in (
-        "103a", "115b", "133a") else 15
+    year = {"106": 14, "114": 14, "119": 14, "103": 16, "115": 16, "133": 16}.get(tag[:3], 15)
     path = checked(root, f"S06/sw{year}_{tag}prh10.mat")
     data = loadmat(path, variable_names=["fs", "p", "pitch"], squeeze_me=True)
     stop = (RELEASE[tag]-30)*10 if tag in RELEASE else None
@@ -117,10 +116,14 @@ class Trip:
     speed: float
     history: tuple
     earlier: tuple
-    away: bool
+    return_s: float | None  # start of sustained shallow visit, censored at 1,200 s
     later_deep: bool
     audit: str
-    reused: bool
+    caller_row: int | None
+
+    @property
+    def away(self):
+        return self.return_s is None
 
     @property
     def fast(self):
@@ -136,7 +139,7 @@ def select(tag, calls, audit, sensor, isolated, details):
     marks = sorted((t, i) for i, _, ts in calls for t in ts)
     with Path(__file__).with_name("dive-events.csv").open(encoding="utf-8") as f:
         old_rows = {int(r["dialogue_row"]) for r in csv.DictReader(f) if r["tag"] == "sw"+tag}
-    old_trips = {int(np.searchsorted(visits, ts[4] // SAMPLE))
+    old_trips = {int(np.searchsorted(visits, ts[4] // SAMPLE)): i
                  for i, _, ts in calls if i in old_rows}
 
     def other(i, start, end):
@@ -195,8 +198,9 @@ def select(tag, calls, audit, sensor, isolated, details):
                            (k-visits[j-1]-49)/1200)
             away = v == len(visits) or visits[v] >= b+12000
             later = np.any(depth[b+12050:] > 10)
-            trips.append(Trip(tag, i, fifth-t, speed, history, earlier, bool(away),
-                              bool(later), audit(tag, ts[:5]), v in old_trips))
+            return_s = None if away else (visits[v]-b)/10
+            trips.append(Trip(tag, i, fifth-t, speed, history, earlier, return_s,
+                              bool(later), audit(tag, ts[:5]), old_trips.get(v)))
             reason = "kept"
         counts[reason] += 1
         if details:
@@ -206,6 +210,7 @@ def select(tag, calls, audit, sensor, isolated, details):
 
 
 def baseline(e, library, earlier=False):
+    """Smooth the vote on other dates with one long and one short trip."""
     def features(x):
         return x.earlier if earlier else x.history
 
@@ -219,6 +224,7 @@ def baseline(e, library, earlier=False):
 
 
 def update(p, fast):
+    """Double or halve the odds of remaining submerged."""
     return 2*p/(1+p) if fast else p/(2-p)
 
 
@@ -232,6 +238,7 @@ def average(rows):
 
 
 def by_day(rows):
+    # Each run uses a single view per date, never two tags together.
     days = defaultdict(list)
     for e, p in rows:
         days[e.tag].append((e, p))
@@ -244,6 +251,7 @@ def scores(rows):
 
 
 def rotations(rows, conditional):
+    """Rotate tempo in time order. Keep histories, outcomes and date weights fixed."""
     blocks = defaultdict(list)
     days = by_day(rows)
     obs = scores(rows)
@@ -297,6 +305,21 @@ def describe(label, rows):
           f"history confidence {confidence:.6f} accuracy {sound:.6f} {motion:.6f}")
 
 
+def check_decisions(label, rows, early):
+    """Compare with the independent recount only after producing predictions."""
+    with Path(__file__).with_name("long-return.csv").open(encoding="utf-8") as f:
+        reference = [r[1:] for r in csv.reader(f) if r[0] == label]
+    # In all three recorded runs there are five neighbors, so p = (votes + 1)/7.
+    found = []
+    for e, p in rows:
+        values = (e.tag, e.row, e.caller_row or "", int(e.fast), int(e.down), int(e.away),
+                  round(7*p)-1, round(7*early[e.row])-1)
+        found.append(list(map(str, values)))
+    if found != reference:
+        raise ValueError(f"Check {label} against long-return.csv")
+    print(label, len(found), "decisions verified")
+
+
 def report(label, sample, training=None, details=False):
     library = training if training is not None else sample
     rows = [(e, baseline(e, library)) for e in sample]
@@ -305,25 +328,37 @@ def report(label, sample, training=None, details=False):
         return
     daily = by_day(rows)
     for tag, items in daily.items():
-        describe(tag, items)
+        if tag != label:
+            describe(tag, items)
     print("audit", dict(Counter(e.audit for e in sample)))
-    early = {e.row: baseline(e, library, earlier=True) > .5 for e in sample if e.earlier}
-    print("W02 overlap", sum(e.reused for e in sample),
+    early = {e.row: baseline(e, library, earlier=True) for e in sample if e.earlier}
+    print("W02 overlap", sum(e.caller_row is not None for e in sample),
           "history correct", sum((p > .5) == e.away for e, p in rows),
           "confidence differs", [e.row for e, p in rows if (p > .5) != e.fast])
     print("pre-call majority", len(early), "scored, misses",
-          [e.row for e in sample if e.earlier and early[e.row] != e.away])
-    for name, keep in [("agrees", lambda e: e.audit.startswith("other")),
-                       ("distinct", lambda e: e.audit == "other-far"),
+          [e.row for e in sample if e.earlier and (early[e.row] > .5) != e.away])
+    # Retrospective ranges only. Do not use these extrema to fit a new rule.
+    for away in (True, False):
+        speeds = [(e.speed, e.row) for e in sample if e.away == away]
+        if speeds:
+            print("long" if away else "short", "speed and row, min/max",
+                  "%.5f %d" % min(speeds), "%.5f %d" % max(speeds))
+    if label != "103a":  # 103a has only S19A, so there is no second label.
+        describe("agrees", [(e, p) for e, p in rows if e.audit.startswith("other")])
+    for name, keep in [("IPI difference", lambda e: e.audit == "other-far"),
                        ("later deep", lambda e: e.later_deep)]:
         describe(name, [(e, p) for e, p in rows if keep(e)])
     if details:
-        print("tag row span_ms speed fast down away p updated sound_miss motion_miss later audit W02 pre")
+        print("tag row span_ms speed fast down away p updated sound_miss motion_miss later audit"
+              " W02 pre pre_pitch_deg return_s")
         for e, p in rows:
+            prior = int(early[e.row] > .5) if e.earlier else -1
+            tilt = f"{e.earlier[2]*15:.2f}" if e.earlier else "NA"
+            follow = ">=1200" if e.away else f"{e.return_s:.1f}"
             print(e.tag, e.row, f"{e.span/10000:.4f}", f"{e.speed:.5f}",
                   int(e.fast), int(e.down), int(e.away), f"{p:.6f}", f"{update(p, e.fast):.6f}",
                   int(e.fast != e.away), int(e.down != e.away), int(e.later_deep), e.audit,
-                  int(e.reused), int(early.get(e.row, -1)))
+                  int(e.caller_row is not None), prior, tilt, follow)
     effects = [scores(items)[0] for items in daily.values()]
     flips = [mean(s*v for s, v in zip(signs, effects))
              for signs in product((-1, 1), repeat=len(effects))]
@@ -335,6 +370,8 @@ def report(label, sample, training=None, details=False):
             subset = [e for e in sample if e.tag != tag]
             ref = training if training is not None else subset
             print("omit", tag, "gains %.6f %.6f" % scores([(e, baseline(e, ref)) for e in subset]))
+    if label in ("primary", "103a", "spent"):
+        check_decisions(label, rows, early)
 
 
 def main():
@@ -347,6 +384,8 @@ def main():
     calls, audit = annotations(args.root, tags)
 
     def run(label, views, isolated=False, training=None):
+        if len({tag[:3] for tag in views}) != len(views):
+            raise ValueError("Multiple views of the same date")
         print("\n", label)
         sample = []
         for tag in views:
