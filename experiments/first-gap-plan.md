@@ -49,3 +49,14 @@ Report exclusions, individual errors and reuse. Recount with a
 separate implementation. Run python -I experiments/first_gap.py
 ../Supplement_data.csv --rows. Expect recording counts, trial
 locators, date errors, shift comparisons and deletion ranges.
+
+## Input check before any forecasts
+
+The first run stopped at the no-overlap assertion. In four tags
+43 RC rows round to zero duration with zero detections and no
+interval. Drop these empty rows. Eleven repeated positive-duration
+rows share tag, start, duration, depth, first gap and count with a
+previous row. Collapse each pair to its first CSV locator and
+retain the overlap assertion. The next-label field can differ and
+is never used. As a check abstain on any forecast touching a repeated
+train as target or anywhere in its seven history records.
