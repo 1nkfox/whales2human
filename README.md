@@ -34,9 +34,11 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 | [A slowdown near the end](discoveries/closing.md) | In fast sequences, a long gap from click nine onward often leaves at most two more clicks. The forecast worked in **154 of 162** Caribbean cases and **268 of 285** in the main Pacific sample. Counting alone explains part of that success. |
 | [Five clicks and a long dive](discoveries/dive.md) | After a fast opening, the tagged caller stayed below the top 10 m for at least 20 minutes on **19 of 20** trips. After a slower one, it did so on **2 of 25**. Earlier swimming speed predicted the outcome just as well. |
 | [Two voices change together](discoveries/paired-starts.md) | On two dates the later voice started a new rhythm **before the earlier voice's second click** reached the recorder. That rules out one simple explanation for how they coordinated, subject to the sound paths being direct. |
-| [A clue in the fourth click](discoveries/fourth-click.md) | After two long gaps, a sharper acceleration often led to a longer call. In matched Caribbean examples **48 of 99** reached seven clicks, against **12 expected** from similar openings. The Pacific comparison was much weaker. |
+| [A clue in the fourth click](discoveries/fourth-click.md) | After two long gaps, a sharper acceleration often led to a longer call. In matched Caribbean examples **48 of 99** reached seven clicks, against **12 expected** from similar openings. The Pacific comparison was much weaker. The Caribbean advantage [survives leaving out the birth encounter](discoveries/fourth-click-birth-robust.md). |
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
+
+*Reviewed 2026-12-20 in [#197](https://github.com/DenisSergeevitch/whales2human/pull/197). The [W04 Caribbean advantage survives leaving out the birth encounter](discoveries/fourth-click-birth-robust.md) (matched 38/78 vs 10.33) and is similar under manual and automatic annotation. No launch count changed.*
 
 *Reviewed 2026-12-20 in [PR #108](https://github.com/DenisSergeevitch/whales2human/pull/108). No discovery changed. [Early starts](theories/failed/early-entry.md) were harder to predict with a new entry on six of seven development dates.*
 

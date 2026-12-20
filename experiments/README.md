@@ -118,6 +118,34 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## W04 birth robustness
+
+[Plan](w04-birth-robust-plan.md) · [analysis](w04_birth_robust.py) · [independent check](w04_birth_robust_check.py) · [result](../discoveries/fourth-click-birth-robust.md).
+[T-197](https://github.com/DenisSergeevitch/whales2human/pull/197) asks whether the
+[W04](../discoveries/fourth-click.md) Caribbean advantage survives leaving out the
+birth encounter and is similar under manual vs automatic annotation. The W04 rule
+and launch matching are unchanged. Counts come from the published derived
+[fourth-by-day.csv](fourth-by-day.csv); the birth counts are independently
+regenerated from raw [S05](../SOURCES.md#s05-birth-encounter) under the external `D`
+(SHA-256 checked). Standard library only, Python 3.11+.
+
+```sh
+python3 -I experiments/w04_birth_robust.py --birth "$D/S05/Haifa_annotations.csv" \
+    --csv experiments/w04-birth-robust-by-date.csv --boot 10000 --seed 197
+python3 -I experiments/w04_birth_robust_check.py --birth "$D/S05/Haifa_annotations.csv"
+```
+
+Expect `launch Caribbean guard PASS` (sharp 51/107, matched 48/99 vs 12.00).
+Caribbean excluding birth: matched 38/78 vs 10.3333 (O−E +27.6667, per-case
++0.3547, date-bootstrap 95% CI [+7.8333, +57.8333], +13.5000 after the largest
+date, 8 dates up / 1 down), `robust (passes gate)`. Manual-vs-automatic per-case
+advantage Dominica +0.3545 vs birth +0.3968, `similar=True`. Raw S05 birth sharp
+10/22 matches the derived row; mild 609 vs 607 (trailing-zero handling, disclosed).
+Pacific stays weak (5/19 vs 4.00). The check prints `OK: independent recount agrees
+on every decisive count.` The derived [per-date table](w04-birth-robust-by-date.csv)
+holds the excluding-birth matched counts. No manual steps; no source rows
+republished.
+
 ## Third click forecast
 
 [T-88](../theories/failed/third-click.md) uses the [S01 file above](#start-with-one-file), checked by SHA-256. Use Python 3.11+ with the standard library. Run from the repository root, with `D` still set as above.
