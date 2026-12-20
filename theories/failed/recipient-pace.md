@@ -237,13 +237,14 @@ disputed. The chosen tags had 349 calls (2,053 clicks, 36 segments). Of
 Of 34 forecasts, 8 returns were missing and 2 ambiguous, leaving 24 in
 11 segments (60 distinct calls, 389 clicks).
 
-**Separate one-tag check.** [Assayag et al. (S14)](../../SOURCES.md#s14-retagged-dialogues)
-include `sw103a`, 2016-04-12, absent from S01 dialogues. Of 134 calls
+**Separate one-tag check.** [Assayag et al. (S19A)](../../SOURCES.md#s19a-retagged-deployment)
+include `sw103a`, 2016-04-12, absent from S01 dialogues. The frozen plan
+and replay call the same table `S14`. Of 134 calls
 (659 clicks, 14 segments), 87 were incoming. We excluded 38 short calls,
 1 with a competing mark, 10 with wearer activity, 30 without usable history
 and 2 repeat opportunities.
 Of six forecasts, four lacked a marked return and one return was short.
-The only scored triple (S14 lines 3209/3211/3212) gave **49.34 ms** error
+The only scored triple (S19A lines 3209/3211/3212) gave **49.34 ms** error
 repeating, **78.33** using history and **111.75** adding the cue. We count
 this date as used. One return cannot establish generalization.
 
@@ -258,16 +259,16 @@ and [@HiGal's earlier #79](https://github.com/DenisSergeevitch/whales2human/pull
 alerted us to two clocks for `sw133a`. Following our
 [check plan](../../experiments/recipient-pace-transfer.md#clock-check-for-2016-05-12--2026-12-21),
 we matched all 52 [S01](../../SOURCES.md#s01-dominica-dialogues) calls in
-eight segments one-to-one with [S14](../../SOURCES.md#s14-retagged-dialogues)
+eight segments one-to-one with [S19A](../../SOURCES.md#s19a-retagged-deployment)
 by recording, click count and every gap within 1 ms. Every S01 start
 was **7,446.3355 s later**. Starts minus the segment name's numerical
-suffix ranged from 7,450.13 to 7,503.66 s in S01 and 3.80 to 57.32 s in S14.
+suffix ranged from 7,450.13 to 7,503.66 s in S01 and 3.80 to 57.32 s in S19A.
 The last [S06](../../SOURCES.md#s06-depth-and-posture) sample deeper than
-20 m was at 23,709.3 s. On S01 time 45 starts came later; on S14 time
-none did. This favors S14 for movement. Neither check establishes the
+20 m was at 23,709.3 s. On S01 time 45 starts came later; on S19A time
+none did. This favors S19A for movement. Neither check establishes the
 release time or exact synchronization.
 
-For S01 lines 3620/3622/3624 (S14 3714/3716/3718), look up movement
+For S01 lines 3620/3622/3624 (S19A 3714/3716/3718), look up movement
 at cue time **20,279.5839** instead of **27,725.9194** s, using the
 same trailing windows. Depth and pitch are in metres and radians;
 changes span five seconds. The observed opening lasted 308.8333 ms.
@@ -275,7 +276,7 @@ changes span five seconds. The observed opening lasted 308.8333 ms.
 | Clock | Depth | Pitch | Depth change | Pitch change | History forecast (error), ms | With cue (error), ms |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | S01 | −0.10 | +1.108 | −0.02 | −0.0005 | 361.77 (52.93) | 365.50 (56.67) |
-| S14 | 99.74 | −1.361 | +5.23 | −0.0384 | 514.68 (205.85) | 529.63 (220.80) |
+| S19A | 99.74 | −1.361 | +5.23 | −0.0384 | 514.68 (205.85) | 529.63 (220.80) |
 
 Repetition predicted 319.14 ms (error 10.31) on both clocks. S01 roles,
 acoustic intervals, all exclusions, the other 23 returns, the `sw103a`
