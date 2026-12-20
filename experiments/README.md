@@ -2568,6 +2568,65 @@ A separate local reconstruction selected endpoints by binary search
 in the complete records and compared decimal cross products. It
 recovered all 96 matched keys and ranks and both differences at each
 of 121 clock settings.
+
+## T-384 Third gap
+
+[Plan](third-gap-plan.md) · [Results](../theories/failed/third-gap.md)
+
+Save the pinned [S19A table](../SOURCES.md#s19a-retagged-deployment)
+as roles.csv one level above the checkout. Standard Python 3.11+,
+from the repository root.
+
+```sh
+python -I experiments/third_gap.py ../roles.csv --details
+```
+
+SHA-256 checked. No manual labels. Expect 293 forecasts and 212
+updates over seven dates with errors 26.572, 27.148, 27.140 and
+164.223 ms for baseline, update, rotated and repeat. Trial rows
+give tag, B and A CSV rows (header 1), A4 lead over B3 in ms or
+a dash, update flag, target collision flag, target, base, updated
+forecast and mean rotated absolute error. Date lines give trials,
+updates, distinct updated A, wins, losses and four errors.
+Ceiling rows give sample size, distinct availability sets, weight
+candidates, best saving, weight, margin and best saving and weight
+at the original 20 ms margin. Expect joint bounds .786623 and
+.008048 ms with and without scoring B row 3311.
+
+A separate local reconstruction used decimal timestamps, direct
+mark comparisons and explicit peer rotations. It recovered the
+293 assignments and forecasts. A second enumeration generated
+breakpoints separately for each margin and reproduced both bounds.
+
+## T-387 Third gap transfer
+
+[Plan](gap-transfer-plan.md) · [Results](../theories/current/gap-transfer.md)
+
+Save [S19A](../SOURCES.md#s19a-retagged-deployment) as roles.csv
+and the 27 [S04 worksheets](#other-recordings) in S04 one level
+above the checkout. From the root in a fresh Python 3.11+ environment
+run
+
+```sh
+python -m pip install xlrd==2.0.2
+python -I experiments/gap_transfer.py ../roles.csv ../S04 --details
+```
+
+The script checks S19A and [S04 hashes](inputs.sha256). No manual
+classification. Expect 849 training prefixes, 12, 41 and 24 primary
+forecasts, and 4, 35 and 22 updates. Score rows give tag, guard,
+trials, updates, distinct A, singletons, wins, losses and four errors
+(base, cue, historical and rotation). Case rows give recording,
+B and A rows including header, usable A4 lead or dash, clear target
+flag, target, base and four absolute errors in ms. Expect equal-date
+64.403, 68.937, 64.030 and 68.501 ms. Bound lines give savings in ms,
+then weight and guard for the worst-date and mean objectives.
+
+A separate local pass used the earlier #384 prefix selector with a
+separate May reader and enumerated training peers and local ratios
+again. It recovered all 77 primary rows and their four errors.
+A numerical search on each linear interval of each guard set checked
+the exact ceilings. All 24 April assignments were recounted.
 ## Rare coda and turning
 
 T-369 tests whether a coda with a rare click count from another voice predicts the tag wearer's turning over the next 20 s. See the [frozen plan](rare-turn-plan.md) and the [result](../theories/failed/rare-turn.md). Put the [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` and `sperm-whale-dialogues.csv` in `$D/S01`, the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table in `$D/S19A`, and the [S06](../SOURCES.md#s06-depth-and-posture) v2 `prh` files for all 22 annotated tags in `$D/S06`: 106a, 106b, 114a, 114b, 119a, 119b, 061b, 078a, 078b, 078c, 085a, 090a, 090b, 091a, 091b, 097a, 100a, 100b, 115b, 133a, 133b and 134a (`sw16_133bprh13.mat` and `sw16_134aprh13.mat` are 12.5 Hz). Each input is checked against [inputs.sha256](inputs.sha256), [recipient/inputs.sha256](recipient/inputs.sha256), [paired-opening.sha256](paired-opening.sha256) or [rare-turn.sha256](rare-turn.sha256) (114a, pinned from its [S2D](../SOURCES.md#s2d-dive-eligibility) record). Tested with Python 3.12, NumPy 2.2.2 and SciPy 1.15.2.
