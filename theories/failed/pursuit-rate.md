@@ -1,10 +1,14 @@
 # T-101 · Fast pursuits did not reliably predict another whale's effort
 
-**The other whale's peak click rate helped on one of two new days.**
-On that day the error fell by 2.9% with the revised clock and 5.1%
-with the original timing. When the forecast also tracked
-the recipient's recent errors, the same cue made it worse on all three
-days. A positive timing signal is unproven.
+**With recent activity included, adding the other whale's peak click
+rate raised forecast error on both corrected dates.** On July 1 the
+mean squared log error went from .295847 to .297121 on **75** pursuits.
+On July 5 it went from .239622 to .251728 on **127**. Without recent
+errors the cue helped only on July 5, saving 2.9%.
+
+Use the recording clocks. The original attachment-based pairings
+are **superseded**. On July 1, 27 of the original 81 proposed cues
+had not finished at the time of prediction.
 
 A feeding buzz is a rapid series of echolocation clicks. In the
 [Isojunno and Miller data](../../SOURCES.md#s101b-buzz-tables),
@@ -101,6 +105,9 @@ limit leaves 74 on July 1 (.271640 → .273303) and all 127 on July 5.
 The original attachment analysis follows for comparison.
 
 ## Original results on the attachment clock
+
+**Superseded for the two 2017 deployments.** Retained to show what
+changed when we corrected the clocks.
 
 | Deployment | B series | Distinct A series | F wins vs C | Last | C | F | Opposite |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
