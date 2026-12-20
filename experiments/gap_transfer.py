@@ -4,7 +4,7 @@ import csv
 from collections import Counter, defaultdict
 from fractions import Fraction as F
 from hashlib import sha256
-from itertools import accumulate, combinations, groupby, pairwise
+from itertools import accumulate, combinations, groupby, pairwise, permutations
 from pathlib import Path
 from statistics import mean, median
 from typing import NamedTuple
@@ -186,6 +186,24 @@ def evaluate(tag, rows, guard=20, details=False):
     return avg
 
 
+def specificity(tag, rows):
+    active = [r for r in rows if r.lead >= 20*MS]
+    fixed = sum(r.error() for r in rows if r.lead < 20*MS)
+    others = [mean(r.error(v.a.ratio) for v in active if v != r) for r in active]
+    print("controls", tag, float((fixed+sum(others))/len(rows)),
+          float((fixed+sum(r.error(F(1)) for r in active))/len(rows)))
+    if tag == "103a":
+        observed = sum(r.error(r.a.ratio) for r in active)
+        totals = []
+        wins = 0
+        for order in permutations(active):
+            losses = [r.error(v.a.ratio) for r, v in zip(active, order)]
+            totals.append(sum(losses))
+            wins += all(e < r.error() for e, r in zip(losses, active))
+        print("assignments", len(totals), sum(t <= observed for t in totals), wins,
+              float((fixed+min(totals))/len(rows)), float((fixed+max(totals))/len(rows)))
+
+
 def bound(samples):
     # Each date gain is linear between successive knots. Its lower
     # envelope can also peak where two dates cross inside a segment.
@@ -254,3 +272,5 @@ if __name__ == "__main__":
                 other = evaluate("140a", alt)
                 print("alternate", *(float(mean(x)) for x in zip(daily[0], other, daily[2])))
     bound(samples)
+    for tag, rows in zip(TEST, samples):
+        specificity(tag, rows)
