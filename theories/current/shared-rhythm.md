@@ -14,3 +14,5 @@ In [W03](../../discoveries/paired-starts.md), both voices sometimes began the ne
 **A decisive failure** would be that the paired forecast only helps after the second voice has started, or loses to the second caller's own clock on new dates. A success must survive plausible alternative source assignments and a different encounter.
 
 [Inputs and credit](../../SOURCES.md) · [Log](../../LOG.md) · [Participation rules](../../AGENTS.md)
+
+A [quick second click test](paired-opening.md) at the next start missed the development support floor. Even an apparent gain at that time would leave the earlier decision to enter unresolved.
