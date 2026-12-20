@@ -53,6 +53,19 @@ class ReleaseChecks(unittest.TestCase):
         self.assertNotEqual(bad.returncode, 0)
         self.assertIn("S99", bad.stderr)
 
+    def test_only_launch_files_count_even_with_later_inputs_present(self):
+        self.pin("S06/launch.mat", b"launch")
+        for key in ("S06/sw16_103aprh10.mat", "S06/array.wav", "retagged.csv"):
+            (self.root / key).write_bytes(b"later")
+        for selection in ((), ("S06",)):
+            result = self.cli("check_inputs.py", self.root, *selection)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("1/1 launch", result.stdout)
+            self.assertIn("unlisted files ignored", result.stdout)
+        bad = self.cli("check_inputs.py", self.root, "S06/sw16_103aprh10.mat")
+        self.assertNotEqual(bad.returncode, 0)
+        self.assertIn("Unknown input selection", bad.stderr)
+
     def test_select_individual_file_and_group_without_unrelated_data(self):
         self.pin("retagged.csv", CSV)
         self.pin(DIALOGUES, CSV).unlink()

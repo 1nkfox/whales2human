@@ -65,7 +65,7 @@ def main():
         except ValueError as exc:
             print(exc, file=sys.stderr)
             failed += 1
-    print(f"{passed}/{passed+failed} inputs match inputs.sha256")
+    print(f"{passed}/{passed + failed} launch inputs match inputs.sha256 (unlisted files ignored)")
     return int(failed > 0)
 
 
