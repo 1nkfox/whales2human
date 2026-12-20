@@ -122,4 +122,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#358](https://github.com/DenisSergeevitch/whales2human/pull/358). No discovery changed. The [dialect forecast](theories/failed/clan-depth.md) increased error for a second whale's depth change. W02 concerns the caller and W03 concerns arrival order.*
 
+*Reviewed 2026-12-20 in [#366](https://github.com/DenisSergeevitch/whales2human/pull/366). No discovery changed. The [dialect rule](theories/failed/local-turn.md) improved the next-speaker forecast on only three of seven development dates and lost slightly on the sole EC2 date.*
+
 *Reviewed 2026-12-20 in [#295](https://github.com/DenisSergeevitch/whales2human/pull/295), author @antonakulov. No discovery changed. The [S01/S06 data-integrity and NTP rangefinder audit](theories/current/ntp-rangefinder-controls.md) documents a +7,446.3355 s S01 clock shift on sw133a (45/52 codas past final dive), two 12.5 Hz S06 tags, a cross-tag within-coda IPI drift null (r = +0.00298, n = 375), and close-formation NTP geometry limits (0/26 eligible above 25 m for the causal test; 13/26 meter-scale d < |dDepth| offsets).*
