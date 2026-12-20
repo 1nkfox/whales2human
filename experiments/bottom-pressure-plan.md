@@ -156,3 +156,34 @@ and zero with a simultaneous qualifying A. No outcomes or estimated
 development rate. The constant empirical comparison is undefined.
 Keep the fixed comparisons and detector unchanged for all four
 reserved excerpts. Do not select another development window.
+
+## After transfer, before checking for hidden pulses or extending coverage
+
+0e82024. Only December 19 had paired forecasts. 27 of 32 verified.
+One break in three rises, seven in 24 ordinary returns. Error
+.207778 to .206667, tail .415. Only one mixed minute. The one hit,
+B path 2578 at 575.76552 s, had a return at 2.229 times its median,
+just outside the doubled-interval guard. A's next observed interval
+also looked long. A missed intermediate arrival could erase the
+entire positive gain. December 29 also overlaps the simultaneous
+buoy data in [#68](https://github.com/DenisSergeevitch/whales2human/pull/68)
+from 17:20:53 to 17:22:53, with no paired case here.
+
+1. For **every** verified interval ≥1.6 times its median, look for a
+   separate intermediate arrival from .65 to 1.35 times the median
+   after B, leaving at least half the median until the observed return.
+   Use the same filter but require just 2.3 times local background and
+   maxima in ±3 ms. Seek simultaneous peaks within 3 ms of both
+   B delays. Challenge these matches by shifting one expected delay
+   by ±20 and ±40 ms. Keep every possible hit and show how the gain
+   changes omitting them, and omitting all ≥1.6 intervals. Do not
+   silently reattribute an arrival. Also delete each contributing path.
+2. On the original detector test all previously unexamined dates
+   within three days either side at the same clock minute, 22:00 UTC
+   December 16, 17, 20 and 21, 2023. Use each complete ten-minute
+   file. These are additional dates for the same instrument, without
+   a claim of confirmed species. Independently of this extension,
+   score the next ten minutes on December 19 from 22:10, resetting
+   the detector. This tests recurrence on the same date only. Keep
+   these analyses separate, with the original support criteria for
+   the four additional days. No additional tuning.
