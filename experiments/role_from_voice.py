@@ -7,7 +7,9 @@ whale's non-noise codas drawn without replacement (exact rarefaction).
 Standard library only. No downloads. Checks SHA-256 of every input.
 
   python3 -I experiments/role_from_voice.py --codas "$D/S01/DominicaCodas.csv" \
-      [--dialogues "$D/S01/sperm-whale-dialogues.csv" --roles-out DIR]
+      [--followup] [--dialogues "$D/S01/sperm-whale-dialogues.csv" --roles-out DIR]
+
+--followup adds an exploratory section written after the verdict was seen.
 
 The dialogue file is read only if the overall verdict is "supported for
 transfer"; otherwise no role label is written for any voice.
@@ -238,6 +240,8 @@ def main():
     ap.add_argument("--codas", type=Path, required=True, metavar="DominicaCodas.csv")
     ap.add_argument("--dialogues", type=Path, metavar="sperm-whale-dialogues.csv")
     ap.add_argument("--roles-out", type=Path, metavar="DIR")
+    ap.add_argument("--followup", action="store_true",
+                    help="also print the exploratory follow-up added after the verdict was seen")
     args = ap.parse_args()
     rows = load(args.codas)
 
@@ -371,6 +375,38 @@ def main():
         raise SystemExit("Transfer step: not implemented in this revision; see plan.")
     print("\nTransfer step not run: the plan writes role labels only when the verdict is "
           "'supported for transfer'. No role table is produced.")
+    if args.followup:
+        followup(rows)
+
+
+def followup(rows):
+    """Added AFTER the planned verdict was seen. Exploratory, not decisive.
+
+    Each labelled whale-year in the older era with >= 10 non-noise codas gets
+    R10. An immature whale-year is compared with the mean R10 of the adults of
+    its own unit in the same year, so unit and year repertoire are held fixed.
+    """
+    print("\n== FOLLOW-UP (exploratory, added after the verdict) · whale-year R10 vs same unit-year adults ==")
+    by = defaultdict(Counter)
+    for r in rows:
+        if r["era"] == OLD and r["idn"] in LABELS and LABELS[r["idn"]][2] and not r["noise"]:
+            by[(LABELS[r["idn"]][1], r["year"], r["idn"])][r["type"]] += 1
+    r10 = {k: rarefy(list(c.values()), DAY_DRAW) for k, c in by.items() if sum(c.values()) >= DAY_MIN}
+    tally = Counter()
+    for (u, y, idn), v in sorted(r10.items()):
+        if LABELS[idn][2] != I:
+            continue
+        ad = [w for (u2, y2, i2), w in r10.items() if u2 == u and y2 == y and LABELS[i2][2] == A]
+        if not ad:
+            print(f"  {u} {y} {idn} {LABELS[idn][0]}: R10 {v:.2f}, no adult of the unit with >= {DAY_MIN} codas that year")
+            continue
+        m = mean(ad)
+        res = "above" if v > m + 1e-9 else "below" if v < m - 1e-9 else "tie"
+        tally[res] += 1
+        top = ", ".join(f"{t} {n}" for t, n in by[(u, y, idn)].most_common(3))
+        print(f"  {u} {y} {idn} {LABELS[idn][0]:10} n {sum(by[(u, y, idn)].values()):3} R10 {v:.2f} "
+              f"vs adult mean {m:.2f} ({len(ad)} adults) -> {res}   [{top}]")
+    print(f"  immature whale-years: {dict(tally)}")
 
 
 if __name__ == "__main__":
