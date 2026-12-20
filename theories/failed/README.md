@@ -42,5 +42,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-204 · A regional rhythm predicts another](regional-rhythm.md) | All 59 early matches continued B’s rhythm. One uncertain switch drove most of the later gain. | Check contrasting histories on localized pairs in more than one region. |
 | [T-199 Trio choice](trio-choice.md) | A 10 m advantage for the nearer companion raised error on both dates. | Measure horizontal separation and prey layers. |
 | [T-213 Next marked turn](next-turn.md) | Only 35.8% of the delayed excess survived requiring adjacency by onset. | Separate starts already known by the last click. |
+| [T-216 · Regular activity on a second tag](regular-time.md) | Small gains against motion and feeding context lost to B history on two pairs. | Require measured range and enough low-activity minutes. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
