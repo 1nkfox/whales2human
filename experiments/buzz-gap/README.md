@@ -92,3 +92,20 @@ before interpreting it. Check how often the two available A cues
 disagree for the very same B decision in the trio. This concerns
 dependence and ambiguity in the original sample, with no change to
 the forecast or decision thresholds.
+
+In the B-only sensitivity 10,135,260,571 combinations also matched
+or beat the observed score. Hiding exact timing gave .258915 by
+direction and .259895 in ten-minute blocks. The two A cues disagreed
+at three of 11 shared B decisions (B rows 2011, 2015 and 4122).
+Two are the disputed binary labels themselves. Check all seven rows
+of each case, including A’s preceding minute, before treating the
+third contrast as secure.
+
+One further check of whether a change was already under way.
+Use [S101B](../../SOURCES.md#s101b-buzz-tables) marks with
+`start < t < start + duration` to identify a B buzz crossing the
+prediction boundary. Check the original errors on this subset.
+This question arose from the positive time in 12 gaps, so it is a
+retrospective audit only. Annotation endpoints use future data.
+Also count A marks spanning the end of a break, and tabulate use
+and attrition in the study minutes. No revised prediction.

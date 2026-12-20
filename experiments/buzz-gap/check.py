@@ -77,11 +77,13 @@ def verify(rows, x, bank, train_x, csv):
         rows["p" + key] = bank.gap.to_numpy()[near].mean(axis=1)
         rows["r" + key] = bank.cue.to_numpy()[near].mean(axis=1)
     lo = rows.p - rows.r / 10
+    b_lo = rows.p_B - rows.r_B / 10
     rows["adjusted"] = (lo + rows.cue / 10).clip(0, 1)
     forecasts = dict(B_only=rows.p_B, base=rows.p, actual=rows.adjusted,
                      loss0=lo.clip(0, 1), loss1=(lo + .1).clip(0, 1),
                      future=(lo + rows.later / 10).clip(0, 1),
-                     B_update=(rows.p_B + (rows.cue - rows.r_B) / 10).clip(0, 1))
+                     B_update=(b_lo + rows.cue / 10).clip(0, 1),
+                     B0=b_lo.clip(0, 1), B1=(b_lo + .1).clip(0, 1))
     for label, p in forecasts.items():
         rows[label] = (p - rows.gap) ** 2
 
@@ -90,11 +92,14 @@ def verify(rows, x, bank, train_x, csv):
         for _, seq in rows.groupby(keys):
             flags = np.stack([np.roll(seq.cue, k) for k in range(len(seq))])
             prob = np.clip(lo.loc[seq.index].to_numpy() + flags / 10, 0, 1)
+            b_prob = np.clip(b_lo.loc[seq.index].to_numpy() + flags / 10, 0, 1)
             y = seq.gap.to_numpy()
             rows.loc[seq.index, label] = (prob.mean(axis=0) - y) ** 2
+            rows.loc[seq.index, "B_" + label] = (b_prob.mean(axis=0) - y) ** 2
             if label == "rate":
-                alternatives = prob[1:] if len(seq) > 1 else prob
-                rows.loc[seq.index, "rotated"] = ((alternatives - y) ** 2).mean(axis=0)
+                for col, probs in [("rotated", prob), ("B_rotated", b_prob)]:
+                    alternatives = probs[1:] if len(seq) > 1 else probs
+                    rows.loc[seq.index, col] = ((alternatives - y) ** 2).mean(axis=0)
 
     ref = pd.read_csv(csv, dtype={"group": str})
     keys = ["group", "A", "B", "Brow", "Arow"]
@@ -102,13 +107,14 @@ def verify(rows, x, bank, train_x, csv):
                                   ref.set_index(keys).sort_index(), check_dtype=False,
                                   check_exact=False, atol=1e-12, rtol=0)
     print("verified", len(rows), "forecasts,", len(ref.columns), "fields")
-    cols = ["gap", "p", "adjusted", "B_only", "B_update", "base", "actual", "rotated", "rate", "local"]
+    cols = ["gap", "p", "adjusted", "base", "actual", "rotated", "rate", "local",
+            "B_only", "B_update", "B_rotated", "B_rate", "B_local"]
     summary = rows.groupby(["group", "Brow"])[cols].mean().groupby("group").mean()
     summary.loc["equal"] = summary.mean()
     print(summary.to_string(float_format=lambda value: f"{value:.8f}"))
 
 
-def phases(rows):
+def phases(rows, prefix="loss"):
     # All per-direction phases including the original. Integer arithmetic keeps ties.
     mult = rows.groupby("Brow").Brow.transform("size")
     count = rows.groupby("group").Brow.transform("nunique")
@@ -117,14 +123,14 @@ def phases(rows):
     for _, seq in rows.groupby(["A", "B"]):
         w = (scale // (mult * count)).loc[seq.index].to_numpy()
         # p and r are multiples of 1/25. Each clipped error is an integer / 250^2.
-        errors = np.rint(seq[["loss0", "loss1"]].to_numpy() * 62500).astype("int64")
+        errors = np.rint(seq[[prefix + "0", prefix + "1"]].to_numpy() * 62500).astype("int64")
         losses = [errors[np.arange(len(seq)), np.roll(seq.cue, k)] @ w for k in range(len(seq))]
         short = int(len(sides[1]) < len(sides[0]))
         sides[short] = np.add.outer(sides[short], losses).ravel()
     left, right = sides
     observed = left[0] + right[0]
     count = np.searchsorted(np.sort(right), observed - left, side="right").sum()
-    print("phases no worse", count, "/", len(left) * len(right), "including ties")
+    print(prefix, "phases no worse", count, "/", len(left) * len(right), "including ties")
 
 
 def influence(rows):
@@ -215,6 +221,9 @@ def main():
         rows, x = rebuild(args.folder, 1)
         verify(rows, x, bank, train_x, args.transfer)
         phases(rows)
+        phases(rows, "B")
+        doubles = rows[rows.Brow.duplicated(keep=False)].groupby("Brow")
+        print("two donors", len(doubles), "disagree on", doubles.cue.nunique().loc[lambda n: n > 1].index.tolist())
         for group, part in rows.groupby("group"):
             print(group, end=" ")
             phases(part)
