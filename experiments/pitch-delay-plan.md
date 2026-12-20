@@ -100,3 +100,37 @@ and sensor files in an external directory D.
 python3 -I experiments/pitch_delay.py "$D" --details
 python3 -I experiments/pitch_delay.py "$D" --transfer --details
 ```
+
+## T-132 · After development, before transfer
+
+[First plan](https://github.com/ildarshidullin-png/whales2human/commit/dbc04d912f3bd5d187d6310376f612d31f711ab2)
+· [PR #132](https://github.com/DenisSergeevitch/whales2human/pull/132).
+At 5b061e2 the delay improved 90/213 forecasts. Mean correlation
+.350118 → .349820, gain −.000297. All seven on 119b improved, but
+the delay also helped before those arrivals on average. All seven
+fitted the slowest allowed frequency. The 52 matched pairs gave
+−.055190 at calls vs +.042434 at reference times. No transfer outcomes
+seen. Keep the primary rule unchanged.
+
+- A second implementation agreed on every primary forecast but flagged
+  rows 3659, 996 and 2557. The IPI differences are exactly .10 ms.
+  Floating point admitted them in error (125 cases, +.020010).
+  Use decimal medians for the original strict test. The independent
+  result was 122 cases, +.017316. Also report it without 119b.
+- Could the delay compensate for fitting too fast? On **unchanged**
+  accepted rows split by original frequency (lower edge, interior,
+  upper edge). Extend only the lower limit to .15 Hz on the same .01 Hz
+  grid. Refit histories on the same 120 samples without reselecting.
+  Compare the two forecasts on all original cases and on 119b. Apply
+  these diagnostics on transfer as well. This cannot rescue the rule.
+- Check source assignment on 106a, 119b, 078a, 090b using the other
+  tag(s) recorded that day in S19A. Following
+  [#76](https://github.com/DenisSergeevitch/whales2human/pull/76),
+  link only complete equal-length series of ≥3 clicks with every gap
+  differing by <2 ms. Use the median onset offset in the densest
+  two-second window (earliest on ties, ≥5 pairs). Within ±1 s of it
+  require a unique match in both directions. Count B once if any
+  matching tag marks A focal, repeat with the IPI guard, and shift
+  the offset by +30 s for decoys. This uses later marks only to audit
+  source attribution. No new sensor files. A second tag can still
+  reflect the same assignment error. Keep all dates and misses visible.
