@@ -591,3 +591,38 @@ blocks over 0.008 at 32,768 positions, applying 0.008 to the refined
 distribution. This converged in each case. No biological criterion or
 analytic estimator changed. A separate check rebuilds the outcomes at
 every 127th grid point with the complete window builder.
+
+## Does the first coda add predictive information for sustained leadership?
+
+Earlier work on one return found no help from A's prefix. Every outcome
+in the present four-pair table is now known, including early vs late,
+moves without a switch and failures. This transfer of the feature set
+to another endpoint is exploratory. No setting selection on these data.
+Take the 117 complete S19A openings. Use all local positive voice
+numbers as anonymous labels, retain other callers in the timeline,
+never project a global identity. Target is B first on all next three
+pairs, 17 positives. Leave out a whole recording date at a time and
+compare mean Brier losses pooled, by date and on disjoint windows.
+Separately fit on the seven repository development dates through March
+2015 and evaluate later S19A and the nine May 2018 windows (no successes).
+Report baseline and errors. No empirical significance claim.
+
+At B+0.5 s compare a training prevalence, local history, history +
+entry lag and early flag, then add A's previously specified three
+prefix features. History = indicator of the two local role numbers in
+ascending order, per-voice own start age (16 s absent/cap divided by
+8), prior count in 16 s before A (cap eight divided by four), previous
+neighbour pair within 16 s and whether A was first in it. Entry lag
+in seconds. Prefix features as used before: count in first half second
+including first (cap ten divided by five), first gap capped at .5
+divided by .25, second gap minus first divided by .25 if observed
+by .5 else zero. Use sum logistic loss plus sum of squared slopes,
+free intercept. As separate checks, censor A at the earlier of B or
+0.5 s and evaluate only pairs where B has not started by A+0.5 s,
+using prior history at A, no entry features for that early landmark.
+These prefixes can be measured before any marked reply but the identity
+of a later partner and selection into a four-pair run are retrospective.
+Use no sensor values, post-entry durations or full-coda counts to fit.
+Require at least .01 gain on both pooled and date-average Brier loss,
+positive when any test date omitted, on disjoint windows and later
+dates, and >=8 later successes for a candidate, never confirmation.

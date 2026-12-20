@@ -42,7 +42,9 @@ def history(seq):
         report(key, [d[i] for i in shared])
     for i in sorted(shared):
         if fwd[i][1] or rev[i][1]:
-            print("bidirectional centre", by[i].loc, "past, future", rev[i][1], fwd[i][1])
+            print(
+                "bidirectional centre", by[i].loc, "past, future", rev[i][1], fwd[i][1]
+            )
     for name, flag in [("A", False), ("B", True)]:
         for n in (1, 2, 3):
 
