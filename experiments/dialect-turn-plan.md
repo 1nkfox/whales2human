@@ -100,3 +100,39 @@ row, measured turn, forecasts and errors. Add `--later` only after lock.
 ```sh
 python3 -I experiments/dialect_turn.py "$D" --details
 ```
+
+## Before computing the scores · implementation choices
+
+T-329 · [#329](https://github.com/DenisSergeevitch/whales2human/pull/329).
+S02 has one year/date disagreement (1987 vs 1986). Use the year column
+for the pre-2014 filter, date for grouping. Both qualify by year.
+Use the source decimals for ranks and ties. Five-only checks restrict
+the **validation** sets, retaining the original weights. Group dates
+across sites. Check each submitted input against its release hash.
+
+Require explicit S19A Focal 0 and Whale >1. A blank is unknown even if
+Whale >1 (all 157 sw133b rows have blank Focal). Use one-based CSV
+rows including the header. Keep disputed marks on the timeline but
+ignore them for activity counts. Count starts in [t−10,t) on B's tag,
+across file boundaries. Use the native sample rate, including 12.5 Hz
+where applicable. Check each integer second relative to t separately.
+If no W02 release flag, require recorded coverage and flag this limit.
+
+For source sensitivity require ≥3 usable pulse intervals among the first
+five clicks (0–10 ms exclusive) with median >0.10 ms from the median of
+at least three earlier such focal medians on B's tag, following the
+distinction in [#71](https://github.com/DenisSergeevitch/whales2human/pull/71).
+Use only unambiguous focal histories, without a same-day, other-tag
+focal match on the first four gaps within 2 ms. Treat this as a
+diagnostic, not proof of a different caller. Check isolated prefixes
+(no other annotated click from first to fifth), and B already turning
+by measuring the previous second at first arrival and at the fifth.
+Report scores for cases ≤5° at both. Keep primary fits for subsets.
+
+Refit both models for each date deletion, for earlier movement and for
+±1 s clock shifts. Use per-case training and equal-date evaluation.
+Rotate within each recording, including zero shift, with a fixed seed.
+Also try rotations within resolution status to preserve the known
+contrast. Inject a 50% increase in 1 + degrees after the highest-scoring
+order in development as a pipeline check, with histories unchanged.
+This cannot calibrate sensitivity to small natural responses.
