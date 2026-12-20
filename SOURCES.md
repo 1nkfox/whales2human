@@ -45,6 +45,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #126](https://github.com/DenisSergeevitch/whales2human/pull/126) | [T-126](theories/current/coda-sonar.md) | [S62R](#s62r-remote-codas), [S120](#s120-dominica-pulse-intervals) · Join twelve names from [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) and [#120](https://github.com/DenisSergeevitch/whales2human/pull/120). Check raw forecasts, clip coverage, clocks and sample reuse. |
 | 2026-12-20 | @vezmenov · [PR #129](https://github.com/DenisSergeevitch/whales2human/pull/129) | [T-129](theories/current/role-free.md) | [S01](#s01-dominica-dialogues), [S05](#s05-birth-encounter), [S62R](#s62r-remote-codas) · Recount [#104](https://github.com/DenisSergeevitch/whales2human/pull/104) on development views. Compare uniform starts and whole-train shifts. Use [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) birth and Remote timestamps without labels. |
 | 2026-12-20 | @vezmenov · [PR #151](https://github.com/DenisSergeevitch/whales2human/pull/151) | [T-151](theories/failed/duration-before-entry.md) | [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings) · Audit linked pair availability, predict duration from earlier openings and history. Reuse T-58 views and T02 sheets. |
+| 2026-12-20 | @vezmenov · [PR #226](https://github.com/DenisSergeevitch/whales2human/pull/226) | [T03](theories/current/birth-layers.md) | [S05](#s05-birth-encounter) · Export all rows of Supplementary Material 1 and compare to the pinned CSV. Recount W01 successor gaps on recorded and timing-only tracks. |
 | 2026-12-20 | @ildarshidullin-png · [#119](https://github.com/DenisSergeevitch/whales2human/pull/119) | [T-119](theories/failed/buzz-peaks.md) | Reuse [S101B](#s101b-buzz-tables), [S101T](#s101t-paired-tag-times) and [S95T](#s95t-norway-deployment-clocks) from [#101](https://github.com/DenisSergeevitch/whales2human/pull/101) and [#95](https://github.com/DenisSergeevitch/whales2human/pull/95). Correct attachment labels using [S148M](#s148m-norwegian-minute-records) via [#148](https://github.com/DenisSergeevitch/whales2human/pull/148). Reselect earlier buzzes and retest peak counts against pitch variation, timing controls and hindsight bounds. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
@@ -78,6 +79,12 @@ May 20 and 23, 2018. [Input inventory](experiments/README.md#other-recordings) i
 **Yaniv Aluma, Zethra Baron, Ricardo Barrett, Courtney Baumgartner, Gašper Beguš and colleagues**, Project CETI, the Dominica Sperm Whale Project and the University of Haifa annotation team. [Description of a collaborative sperm whale birth and shifts in coda vocal styles during key events](https://doi.org/10.1038/s41598-025-27438-3), *Scientific Reports*. [Full credits and supplements](https://pmc.ncbi.nlm.nih.gov/articles/PMC13022504/).
 
 The [Haifa annotation CSV](https://drive.google.com/file/d/15y5Yt0IKtH9wzFNWkyzNdDUnhp-a62Kn/view) corresponds to the first supplementary workbook. The 17 segments represent one encounter on 8 July 2023. SHA-256 `a5be2fc8c5f35efd3b5f815de7c9fcd4791e1e1e1e7eda8c116e399372f1e5b7`. The paper has a CC BY-NC-ND 4.0 notice. We link to the source files and report aggregate calculations.
+
+[Supplementary Material 1](https://pmc-oa-opendata.s3.amazonaws.com/PMC13022504.1/41598_2025_27438_MOESM1_ESM.xlsx),
+PMC13022504.1, SHA-256 `b186685bc3d0eee0c188c21e47a23f57044bf6b973e6759e2e2777db8ddf4625`.
+[T03](theories/current/birth-layers.md) checks an exact CSV export
+from row two onward and compares gaps using TfS, SegmentWhale,
+Recording and 39 interval fields. Same annotations and terms.
 
 ## S06 Depth and posture
 

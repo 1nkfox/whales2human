@@ -424,6 +424,37 @@ two chances of 1/5 each. A single observed overlap gives a ratio of
 endpoints, occupied-track sets and the same random uniforms matched
 the four distributions and threshold counts.
 
+## Birth layers
+
+[Plan](birth-layer-plan.md) · [Results](../theories/current/birth-layers.md) ·
+[S05](../SOURCES.md#s05-birth-encounter). From the repository root
+with Python 3.14.8 and an empty external directory D.
+
+```sh
+python3 -m venv "$D/layer-env"
+P="$D/layer-env/bin/python"
+"$P" -m pip install openpyxl==3.1.5
+curl -fsSL --retry 2 'https://pmc-oa-opendata.s3.amazonaws.com/PMC13022504.1/41598_2025_27438_MOESM1_ESM.xlsx' -o "$D/birth.xlsx"
+"$P" -m experiments.birth_layers "$D/birth.xlsx" --export "$D/birth.csv" > "$D/layers.txt"
+"$P" -m experiments.birth_layers "$D/birth.csv" | diff - "$D/layers.txt"
+"$P" -I experiments/closing.py --birth "$D/birth.csv"
+```
+
+The optional export requires a new file. Compare it with the Drive
+version using `cmp "$D/birth.csv" "$D/Haifa_annotations.csv"` if present.
+The CSV replay alone uses the standard library. Expect 79/84 in
+closing.py and no differences between the two layer reports. In
+layers.txt each lag tuple gives count, counts strictly below 0.3,
+0.6 and 1 s and median seconds. Segment and layer lines show hits,
+then comparisons, median ratio and ratio with that group removed.
+CSV row numbers include the header. Expect 68/77 and 49/77 identical
+successors. No manual matching.
+
+An independent check using positional fields from the Drive CSV,
+integer opening thresholds, a fixed list of candidate layer numbers
+and a search over all later starts agreed on all short counts,
+transition counts, switch totals, median ratios and successor totals.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).

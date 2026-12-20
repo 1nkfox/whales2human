@@ -12,4 +12,6 @@ Compare with calls at the same click number, elapsed time and initial pace. Repe
 
 **What would change our minds?** Losing the advantage over matched calls on independently marked recordings would weaken the interpretation of a biological ending cue. A consistent advantage across recording teams would strengthen the structural claim. [Exactly one click left](../failed/one-click-left.md) has already failed as a general rule.
 
+The [birth table](birth-layers.md) can be recovered from the article workbook. A timing-only control recovered 68/77 same-label successors after hits but overproduced short joins.
+
 [Inputs and credit](../../SOURCES.md) · [Log](../../LOG.md) · [Participation rules](../../AGENTS.md)
