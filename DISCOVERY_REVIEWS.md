@@ -94,4 +94,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#246](https://github.com/DenisSergeevitch/whales2human/pull/246). No discovery changed. [Paired buzz endings](theories/current/buzz-ends.md) lacked ten matched positive decisions on any date. A 300 ms clock shift reversed the July 5 difference.*
 
+*Reviewed 2026-12-20 in [#19](https://github.com/DenisSergeevitch/whales2human/pull/19). The [return clock](theories/current/return-clock.md) was inconclusive. No discovery changed. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
+
 *Reviewed 2026-12-20 in [#170](https://github.com/DenisSergeevitch/whales2human/pull/170). No discovery changed. Only 11 [stroke restart forecasts](theories/current/stroke-restart.md) followed a marked buzz start. The detector recorded restarts in 6 of those 11 minutes and 27 of the other 42. Two pairs had no marked starts among eligible cases. The test remains inconclusive.*
