@@ -2,7 +2,7 @@
 
 **Status:** Open methodology & benchmark tool (no recipient-behavior claim; supplies a calibrated millisecond-precision click/coda arrival picker and public broadband hydrophone hunting workflow for future multi-whale recipient tests).
 
-**Published weights (Apache-2.0, linked — not committed to Git):** [huggingface.co/crimeacs/PhaseHunter-Coda](https://huggingface.co/crimeacs/PhaseHunter-Coda)
+**Published weights (Apache-2.0, linked — not committed to Git):** [huggingface.co/crimeacs/PhaseHunter-Coda](https://huggingface.co/crimeacs/PhaseHunter-Coda) · **[Live ocean hydrophone demo (OOI 64 kHz & MBARI 256 kHz)](https://huggingface.co/spaces/crimeacs/PhaseHunter-Coda-Live)**
 - Primary checkpoint (`seed=137`, lowest validation loss `2.2216`): `phasehunter_coda_v3_seed137.pt`, SHA-256 `61b38c6ec5807aca82703f2a4a31b98aca81ff92e07f7adac7efefc8ca799e25`
 - Reproducibility seeds: `seed42` (`e41613a84b955a6c20f614dfcf89d5cf93be7015db68a0195815ad21a31b6c34`) and `seed2026` (`dd410af6d44301a75b81b5d162989079ad8f33b4032eed43caf4523d4a0f42fc`)
 
