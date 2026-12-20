@@ -96,3 +96,26 @@ for the displaced waveform control. For same polarity allow the same
 amplitude limits. Apply rotations to expected delays only within each
 track, retain all observed echo times. Report effects of one more
 decimal of timing precision only if original event times are found.
+
+## After scoring the attribution gate
+
+At fca1f7e there were 231 best inverted matches across 4,467 earlier
+peaks. The five track hit counts were 2, 0, 9, 0 and 6. No source
+passed, so there is no interval forecast. Two manual comparisons
+suggested the later wave near sample 44525690 and another near
+45855200 were each used by two tracks. Keep the failed gate unchanged.
+
+- For each primary hit map the fitted return back to its original
+  energy maximum within ±2 ms. Count shared maxima, across-track
+  reuses and any maximum also used as a direct candidate. At the two
+  apparent collisions, compare the difference of adjacent spacings
+  and the entire 4 ms snippets. Check each ten-second omission.
+- As a positive control for detection and timing, add artificial
+  inverted returns at half amplitude using the strongest existing
+  peak by differenced 1 ms energy within each two-second block of
+  track 3 (first second only). Give each a copy of the preceding
+  and following 2 ms at the nominal excess delay, rounded to one
+  sample. Work in memory on the differenced signal. Count recovered
+  planted pulses within 1 ms allowing no shift of the original peak.
+  Repeat the gate without changing any settings. Exact copies are
+  optimistic. This does not estimate wild detection probability.
