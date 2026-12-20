@@ -551,6 +551,38 @@ on 21 early targets and −.00390470 on 41 later ones. Rotation tails
 target fraction, five forecasts, saving, companion counts and number
 of unknown calls in shared recordings. No manual matching.
 
+## Caller identification across dates
+
+[T-182](../theories/failed/acoustic-id.md) · [Plan](acoustic-id-plan.md)
+· [Scorer](acoustic_id.py). Requires Python and NumPy ≥1.22
+(tested with Python 3.14.7 and NumPy 2.5.3).
+Read the [S19A](../SOURCES.md#s19a-retagged-deployment),
+[S58B](../SOURCES.md#s58b-spectral-labels) and
+[S182C](../SOURCES.md#s182c-click-spectra) terms first.
+Run from the repository root and keep originals outside the checkout.
+
+```sh
+D="$HOME/whales2human-inputs/T182"
+mkdir -p "$D"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/dswp-2014-2016-retagged-maor-2025.csv"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/coda-vowel-phonology/be751b8761c87813754dba10ad7068a9e71367c0/codamd.csv -o "$D/codamd.csv"
+curl -fLsS https://osf.io/download/eqvt5/ -o "$D/clickspec.csv"
+python3 -I experiments/acoustic_id.py "$D"
+python3 -I experiments/acoustic_id.py "$D" --later
+python3 -I experiments/acoustic_id.py "$D" --complete
+python3 -I experiments/acoustic_id.py "$D" --complete --later
+```
+
+The script verifies three SHA-256 digests. No manual matching.
+Expect full model PTS hits 26/297 and outsider names 22/657,
+then 0/87 and 21/137. Scores .5253 and .4011 vs pulse alone
+.4876 and .5150. The optional complete-index sensitivity scores
+.5253 and .3789. Add `--details` to print each eligible S19A
+row (header is 1), coda number, credited name, enrollment and
+all guesses. A dash means unknown. PTR shifts spectra within
+tags. Read `remove` on enrolled queries only. A missing rate
+or score (`nan`) means a group has no eligible cases.
+
 ## Close lead
 
 [Plan](close-lead-plan.md) · [analysis](close_lead.py) · [result](../theories/current/close-lead.md).
@@ -737,6 +769,12 @@ files for 14_114b, 14_119b, 15_061b, 15_078a, 15_085a, 15_090a and
 and [S58B](../SOURCES.md#s58b-spectral-labels) tables as follows.
 All inputs are SHA-256 checked. Tested on Python 3.14.8.
 
+## Sustained order
+
+[T02 · lead runs](lead-runs/README.md) tests the next two pairs after
+a switch, revisits the earlier entry forecast and audits source assignments
+on two receivers and in audio. [Verdict and limitations](../theories/failed/sustained-lead.md).
+
 ## Paired opening test
 
 [Plan](paired-opening-plan.md) · [analysis](paired_opening.py) · [results](../theories/current/paired-opening.md).
@@ -783,37 +821,65 @@ in seconds, baseline and updated quick probabilities, and Brier
 saving. Audio rows give recording, row pair, minimum within-series
 and maximum between-series correlations. Remote sheets have no header.
 
-## Caller identification across dates
+## Buzz peaks and pitch
 
-[T-182](../theories/failed/acoustic-id.md) · [Plan](acoustic-id-plan.md)
-· [Scorer](acoustic_id.py). Requires Python and NumPy ≥1.22
-(tested with Python 3.14.7 and NumPy 2.5.3).
-Read the [S19A](../SOURCES.md#s19a-retagged-deployment),
-[S58B](../SOURCES.md#s58b-spectral-labels) and
-[S182C](../SOURCES.md#s182c-click-spectra) terms first.
-Run from the repository root and keep originals outside the checkout.
+[T-119](../theories/failed/buzz-peaks.md) · [Plan and correction](buzz-peaks-plan.md)
+· [Clock check](buzz_clock_check.py) · [Forecast](buzz_peaks.py).
+Use [S101B](../SOURCES.md#s101b-buzz-tables) Data Sheet 1 for the model.
+Only the clock check needs [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+and the packages beyond NumPy. Both scripts check input hashes.
+Tested on macOS with Python 3.14.7. Run from the repository root.
 
 ```sh
-D="$HOME/whales2human-inputs/T182"
-mkdir -p "$D"
-curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/dswp-2014-2016-retagged-maor-2025.csv"
-curl -fLsS https://raw.githubusercontent.com/Project-CETI/coda-vowel-phonology/be751b8761c87813754dba10ad7068a9e71367c0/codamd.csv -o "$D/codamd.csv"
-curl -fLsS https://osf.io/download/eqvt5/ -o "$D/clickspec.csv"
-python3 -I experiments/acoustic_id.py "$D"
-python3 -I experiments/acoustic_id.py "$D" --later
-python3 -I experiments/acoustic_id.py "$D" --complete
-python3 -I experiments/acoustic_id.py "$D" --complete --later
+D="$(mktemp -d)"
+curl -fsSL --retry 2 'https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1' -o "$D/buzz.zip"
+curl -fsSL --retry 2 'https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd' -o "$D/Manuscript_mtab_etab.Rd"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 rdata==1.1.0 pandas==3.1.2 xarray==2026.12.0
+"$P" -I experiments/buzz_clock_check.py "$D/buzz.zip" "$D/Manuscript_mtab_etab.Rd"
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --details
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --test --details
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --compare-clocks --details
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --test --details --attachment
 ```
 
-The script verifies three SHA-256 digests. No manual matching.
-Expect full model PTS hits 26/297 and outsider names 22/657,
-then 0/87 and 21/137. Scores .5253 and .4011 vs pulse alone
-.4876 and .5150. The optional complete-index sensitivity scores
-.5253 and .3789. Add `--details` to print each eligible S19A
-row (header is 1), coda number, credited name, enrollment and
-all guesses. A dash means unknown. PTR shifts spectra within
-tags. Read `remove` on enrolled queries only. A missing rate
-or score (`nan`) means a group has no eligible cases.
+The clock check recovers one origin per tag by subtracting elapsed
+seconds from UTC in every minute row. Compare its `offset_s` with
+`CORRECTION` in the scorer. Expect −7200, −7200, −7200, −282, 0, 0, +5
+in printed tag order. Each of the last two columns sums the smaller
+of the two counts of starts per minute, divided by the number of
+covered buzz starts for that clock. Count only bins with known
+`nBUZZ`, including their left edge and excluding their right edge.
+For 186b expect 278/278 with the correction and 264/278 without it.
+
+The first forecast command uses only 2005 (294 cases, peak slope
+−.00179401). The second includes the two previously scored 2017
+dates. Expect 202 test cases, context .01638285, peaks .01635811,
+101 closer and 101 worse, rotation tail .316. The hindsight bounds
+are 2.273664% and 0.000469%. The post hoc adjacency check has
+37 cases, 23 closer and rotation tail .400.
+
+Each `case` line gives clock shift in seconds (0 for primary), table
+IDs for B, previous B and A, seconds since A ended, observed square
+root of pitch variance, four forecasts and the last two squared errors.
+`skip` gives the first failed check for a B row. Hours past 23 continue
+from deployment midnight. For `case 0 sw17_182b_84` expect previous B
+`sw17_182b_83`, A `sw17_182a_78`, 89.5 s and .07189672 vs .07190250.
+
+`--compare-clocks` runs both selections. Each `donor` row gives the
+shift, B, status, old and new A, and both ages on corrected clocks.
+At shift zero expect 150 unchanged, 39 changed, 20 lost and 13 added
+on test dates. The last command reproduces the [superseded run](https://github.com/ildarshidullin-png/whales2human/blob/8887e3012578096a57d7defc939191bed4618267/theories/failed/buzz-peaks.md)
+(209 test cases, .01693465 vs .01694876, rotation tail .954).
+Omit `--details` for summaries.
+
+A separate Codex reconstruction used integer microseconds, SQL joins
+and augmented least squares. All 496 corrected primary triples matched.
+Outcomes and four forecasts agreed within 10⁻¹² at printed precision.
+The attachment replay matched the original detailed output byte for
+byte. These checks use the same recordings. The commands above run
+the published analysis.
 
 ## Contributions
 
