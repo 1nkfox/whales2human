@@ -320,7 +320,9 @@ def main():
 
     G, D = fmean(gain), fmean(k)
     coverage = sum(len(v) >= 5 for v in dk.values())
-    if coverage < 3:
+    if not args.draws:
+        verdict = "not evaluated, because --draws 0 skips the rotation test"
+    elif coverage < 3:
         verdict = "coverage gap"
     elif D > 0 and hits / total <= .05 and all(x[1] > 0 for x in drops) and G > 0 and rot <= .05:
         verdict = "H1 supported"
