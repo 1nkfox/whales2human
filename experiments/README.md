@@ -514,6 +514,38 @@ probabilities in the order of the forecast table. Donors are
 alphabetical excluding the recipient. All source hashes checked
 by the script for the input CSV.
 
+## Early entry
+
+[T-108](../theories/failed/early-entry.md) · [Plan and checks](early-entry-plan.md).
+Put the [S01](../SOURCES.md#s01-dominica-dialogues) dialogues,
+[S05](../SOURCES.md#s05-birth-encounter) Haifa annotations and
+[S04](../SOURCES.md#s04-may-recordings) first sheets from
+[Other recordings](#other-recordings) under external D following
+[inputs.sha256](inputs.sha256). Place the matching mono FLACs in
+`D/S04` using [these stems](early-audio.sha256). Only sw140b_Coda_11
+and sw143a_Coda_4 are opened. Add the [S19A](../SOURCES.md#s19a-retagged-deployment)
+file below. Tested with Python 3.14.8.
+
+```sh
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -m venv "$D/early-env"
+"$D/early-env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0 xlrd==2.0.2
+"$D/early-env/bin/python" -I experiments/early_entry.py "$D" --details
+```
+
+Expect 433 development and 108 transfer rows, Brier savings −.0009315
+and +.0004855. A case line gives date, recording, anchor, next start,
+last qualifying entrant (row numbers include the header), outcome,
+history and updated probabilities, both with phase, older placebo
+probability and saving. Audio lines give A and B rows, outcome, gain,
+within and across similarities. No manual peak choices. A separate
+scan with explicit triples and Newton updates reproduced the row
+sets and all five probabilities to .0000002 on 2,513 cases including
+both birth versions. The first independent parser assumed a gap on
+every row and stopped at a singleton. Retaining that onset agreed
+with the primary code. Independent sample-by-sample peak searches
+and dot products reproduced the four similarity values.
+
 ## Next opening
 
 [PR #5](https://github.com/DenisSergeevitch/whales2human/pull/5) uses the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV from [Start with one file](#start-with-one-file) and all 27 [S04](../SOURCES.md#s04-may-recordings) worksheets from [Other recordings](#other-recordings) under the external directory `D`. The script verifies their hashes. No audio or manual reassignment is needed. From the root with Python 3.11+ run
