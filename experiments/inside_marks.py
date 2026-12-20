@@ -111,21 +111,35 @@ def detect(v, diff, cutoff):
 
 def locate(x):
     # Published lag and first gap in 60 kHz samples. Check all three distances.
-    points = sorted(k for k, _ in detect(x, True, .003))
+    levels = dict(detect(x, True, .003))
+    points = sorted(levels)
     for lag in (11675, 16296-11675):
-        matches = []
-        for a in points:
+        matches, complete = [], []
+        for k, a in enumerate(points):
             i = bisect_left(points, a+lag-240)
             j = bisect_left(points, a+16296-240)
             if i < len(points) and j < len(points):
                 b, c = points[i], points[j]  # 8 ms search windows < 20 ms separation
                 if max(abs(b-a-lag), abs(c-a-16296), abs(c-b-(16296-lag))) <= 240:
                     matches.append(a)
-        print("full file peaks", len(points), "lag samples", lag, "matched starts", matches)
+                    if (i, j) != (k+1, k+2) or k+10 > len(points):
+                        continue
+                    ten = sorted(((s, levels[s]) for s in points[k:k+10]), key=lambda v: -v[1])
+                    groups = divide(ten)
+                    if all(len(g) == 5 and split([s*50_000 for s in g], 0) for g in groups):
+                        first, other = sorted(groups)
+                        if (first[0], other[0], first[1]) == (a, b, c):
+                            complete.append(a)
+        print("full file peaks", len(points), "lag samples", lag, "triplets", len(matches),
+              "both split from samples", complete)
 
 
 def peaks(x, start, end, diff, cutoff):
     found = [(k+start*FS, v) for k, v in detect(x[start*FS:end*FS], diff, cutoff)]
+    return divide(found)
+
+
+def divide(found):
     ratios = [p/q for (_, p), (_, q) in pairwise(found)]
     cut = ratios.index(max(ratios)) + 1
     return [sorted(k for k, _ in g) for g in (found[:cut], found[cut:])]
