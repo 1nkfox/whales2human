@@ -68,4 +68,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #188](https://github.com/DenisSergeevitch/whales2human/pull/188). No discovery changed. All 27 [recent pairs](theories/current/guadeloupe.md) off Guadeloupe reused an arrival.
 
+*Reviewed 2026-12-20 in [PR #195](https://github.com/DenisSergeevitch/whales2human/pull/195). No discovery changed. [Following the partner’s recorded level](theories/failed/sparring-level.md) increased error on both primary plots.
+
 *Reviewed 2026-12-20 in [#121](https://github.com/DenisSergeevitch/whales2human/pull/121). No discovery changed. See the [T01 pursuit gap correction](theories/current/pursuit-gap.md#recording-origin-results) after #148. See [pursuit gap](theories/current/pursuit-gap.md). The corrected long-minus-short gain was +.05020 m/s on July 1 and -.00684 m/s on July 5.*
