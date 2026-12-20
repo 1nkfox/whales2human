@@ -1923,3 +1923,70 @@ in each and their difference. Expect 7/14, 1/3 and 4/13 with
 differences .17435897, 0 and .04210526. Drop lines count estimable
 and total deletions then give extrema. Clock lines show tag, number
 of estimable shifts, extrema and nearest negative settings in ms.
+
+## T-329 Regional rhythm and turning
+
+[Question and result](../theories/failed/dialect-turn.md) ·
+[Plan and changes](dialect-turn-plan.md) · [Scorer](dialect_turn.py)
+
+Run from the checkout in a POSIX shell. Tested with Python 3.14.6.
+Use original bytes outside the checkout. First check the regional
+comparison with [S01](../SOURCES.md#s01-dominica-dialogues),
+[S02 v2](../SOURCES.md#s02-pacific-codas),
+[S28V v1](../SOURCES.md#s28v-caribbean-codas) and
+[S03](../SOURCES.md#s03-galapagos-codas).
+
+```sh
+D="$(mktemp -d)"
+mkdir -p "$D/S01" "$D/S02" "$D/S03" "$D/S06"
+python3.14 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 openpyxl==3.1.5
+CETI=https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data
+curl -fsSL "$CETI/DominicaCodas.csv" -o "$D/S01/DominicaCodas.csv"
+curl -fsSL 'https://osf.io/download/9hwmj/?version=2' -o "$D/S02/pacific_coda_data.csv"
+curl -fsSL https://ndownloader.figshare.com/files/35056751 -o "$D/rsos211737_si_002.xlsx"
+curl -fsSL https://osf.io/download/tgn2u/ -o "$D/S03/codasp.galapagos.20260423.csv"
+"$P" -I experiments/dialect_turn.py "$D" --regional-only
+```
+
+Expect order 12 score +.4622229, 34 −.2075824 and Caribbean minus
+Galápagos +.2689003 (+.3241509 for five clicks only). Keep the same
+shell variables. Add the S01 dialogue, [S19A](../SOURCES.md#s19a-retagged-deployment)
+and 14 [S06 v2](../SOURCES.md#s06-depth-and-posture) files. Download
+the named MAT files individually (635 MB) or extract them as below
+from the full archive (about 3 GB).
+
+```sh
+curl -fsSL "$CETI/sperm-whale-dialogues.csv" -o "$D/S01/sperm-whale-dialogues.csv"
+F=dswp-2014-2016-retagged-maor-2025.csv
+curl -fsSL "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$F" -o "$D/$F"
+curl -fsSL --retry 2 https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2 -o "$D/jacobs.zip"
+for tag in 14_106a 14_114b 14_119b 15_061b 15_078a 15_085a 15_090b 16_103a 15_091b 15_097a 15_100b 16_115b; do
+    unzip -jn "$D/jacobs.zip" "*/sw${tag}prh10.mat" -d "$D/S06"
+done
+for tag in 16_133b 16_134a; do
+    unzip -jn "$D/jacobs.zip" "*/sw${tag}prh13.mat" -d "$D/S06"
+done
+OPENBLAS_NUM_THREADS=1 "$P" -I experiments/dialect_turn.py "$D" --later --details > "$D/turn.txt"
+grep -E '^(dev |transfer |spent |clock -10|103a unresolved|case (119b 3558|078a 1345) )' "$D/turn.txt"
+```
+
+No manual matching. SHA-256 checks use [launch hashes](inputs.sha256),
+[motion hashes](lead-runs/motion.tsv) and three additional pins in
+the scorer. Omit `--later` to use only the seven development tags
+through 090b. Omit `--details` for summaries. With both flags, expect
+2,441 `exclude` lines with first reason and 738 `case` rows plus a
+header. Row numbers count the CSV header. The first row locator is
+S01 except on 103a, where both are S19A. The second is always S19A.
+After the order come observed degrees, both predicted degrees, both
+squared log errors and subset flags. A larger second loss is a miss.
+
+| Group | Improved | Context → plus order | Earlier saving |
+| --- | ---: | ---: | ---: |
+| dev | 261/572 | .22084395 → .22185358 | +.00870149 |
+| transfer | 20/34 | .32624964 → .31382775 | −.00047340 |
+| spent | 60/132 | .15382491 → .15702199 | −.00359590 |
+
+On 103a the gain with scores zeroed should be .01223684 vs .01242189
+as recorded. The two fixed-fit rotation lists include the original first.

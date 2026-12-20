@@ -244,3 +244,11 @@ rules. These are sensitivity checks on the one encounter.
 The later runs evaluate a frozen forecast on previously studied
 deployments. A positive or negative backwards result would describe
 a control. It cannot rescue the forward prediction.
+
+## Decision
+
+At `bedf5dc`, zeroing the test scores retained .01223684 of .01242189
+on 103a. The original alignment ranked first of five or first of two
+with resolution held fixed. The independent calculation agreed.
+[Retire the forecast](../theories/failed/dialect-turn.md). These
+recordings cannot support a new test of a regional reversal.

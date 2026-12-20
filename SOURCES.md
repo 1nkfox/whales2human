@@ -79,6 +79,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @TeaOwl [#236](https://github.com/DenisSergeevitch/whales2human/pull/236) | [T-236 Mid-buzz travel](theories/failed/mid-buzz.md) | Reuse [S101B](#s101b-buzz-tables) buzzes and half-second rates and depths on seven tags with [S101T](#s101t-paired-tag-times), [S95T](#s95t-norway-deployment-clocks) and [S148M](#s148m-norwegian-minute-records) offsets via [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). Match earlier rates to later vertical movement. |
 | 2026-12-20 | @weals-theater · [#242](https://github.com/DenisSergeevitch/whales2human/pull/242) | [One more mark](theories/failed/next-click-mark.md) | Reuse of [S01](#s01-dominica-dialogues) Sharma et al., DSWP and CETI, [S19A](#s19a-retagged-deployment) Assayag et al. (sw103a) and [S04](#s04-may-recordings) Gubnitsky et al. for local roles, click times and row boundaries. [#217](https://github.com/DenisSergeevitch/whales2human/pull/217) offsets for a retrospective check. No new encounters. |
 | 2026-12-20 | @TeaOwl [#246](https://github.com/DenisSergeevitch/whales2human/pull/246) | [T-246 Buzz endings](theories/current/buzz-ends.md) | Reuse [S101B](#s101b-buzz-tables), [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times), [S148M](#s148m-norwegian-minute-records) via [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). On the same seven tags use Isojunno and Miller btab start and duration for paired endings and IsojunnoMiller_2018_ltab.csv half-second rates and depths for prior-state checks (Table 2). Reuse published clock offsets only, without decoding S148M. |
+| 2026-12-20 | @Waland2 [#329](https://github.com/DenisSergeevitch/whales2human/pull/329) | [T-329](theories/failed/dialect-turn.md) | Reuse [S01](#s01-dominica-dialogues) keys 1–4930 and [S02](#s02-pacific-codas) before 2014 for gap-order frequencies. Check on [S28V](#s28v-caribbean-codas) 2019–20 and [S03](#s03-galapagos-codas) 2023. Use S01 dialogues and [S19A](#s19a-retagged-deployment) for starts, attribution, competing marks, pulse checks and the extra date. Derive turns and motion histories from [S06](#s06-depth-and-posture). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -140,6 +141,13 @@ The [W03 array test](theories/failed/vertical-order.md) uses the same team's sep
 [T-58](theories/current/spectral-entry.md) uses pressure and pitch at 10 Hz for seven W02 development tags and `sw16_103aprh10.mat` from the same v2 archive, SHA-256 `5a6a8e10032a2e332dacbd10a29df5ffca0023308f6287500fb1381a1717171d`. We computed levels and two-second changes, aligned by file time.
 
 The [134 review windows](experiments/recipient/windows.csv) in [PR #2](https://github.com/DenisSergeevitch/whales2human/pull/2) are file-time intervals derived from S06 v2 pressure (10 or 12.5 Hz) with a finite pitch coverage check. We applied the release buffers where known, filtered depth, marked exits and merged overlapping or touching intervals. Credit Jacobs et al. (2024), [S06 v2](https://doi.org/10.17632/msvscjgtfp.2), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). No sound or raw traces included.
+
+[T-329](theories/failed/dialect-turn.md) uses pressure, pitch, heading
+and sample rates for [14 views](experiments/README.md#t-329-regional-rhythm-and-turning).
+We computed angles between successive one-second orientations.
+See [launch hashes](experiments/inputs.sha256) and [additional files](experiments/lead-runs/motion.tsv).
+The remaining file is `sw16_115bprh10.mat`, SHA-256
+`e15234d27247d4f55229e7116210c88b654761db105df60cff16fb31ef0fe274`.
 
 ## S07 WhAM clips
 
@@ -658,6 +666,28 @@ One 40 m recorder, 256 kHz, 9 March 2025 UTC. Use every tenth WAV from
 [T02](theories/current/guadeloupe.md) filters the sound, tests delayed
 copies and adds known synthetic pulses in memory for a separate control.
 No acoustic labels assumed. Publish only methods and measurements.
+
+## S28V Caribbean codas
+
+**Felicia Vachon, Taylor A. Hersh, Luke Rendell, Shane Gero and Hal
+Whitehead** (2022). [Ocean nomads or island specialists? Culturally
+driven habitat partitioning contrasts in scale between geographically
+isolated sperm whale populations](https://doi.org/10.1098/rsos.211737).
+[Acoustic data](https://doi.org/10.6084/m9.figshare.19732274.v1),
+The Royal Society, figshare v1, 9 May 2022,
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[Workbook](https://ndownloader.figshare.com/files/35056751)
+`rsos211737_si_002.xlsx`, SHA-256
+`0fbb7f496d866284b99a27c052cfd535a8c3b37e035f9a6851c63679c4ff63c8`.
+
+Credit the authors and Caribbean field and annotation teams including
+the Dominica Sperm Whale Project. Thanks to @vsem-azamat for identifying
+this archive in [#28](https://github.com/DenisSergeevitch/whales2human/pull/28).
+[T-329](theories/failed/dialect-turn.md) takes all 6,181 rows of
+`FULL` with calendar year 2019 or 2020, excluding the older years
+that overlap S01. This selection uses year regardless of survey.
+We used dates, click counts and the first four intervals to compute
+daily scores. We did not assign clans or redistribute the workbook.
 
 ## Adding credit
 
