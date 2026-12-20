@@ -130,4 +130,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#384](https://github.com/DenisSergeevitch/whales2human/pull/384). No discovery changed. [T-384](theories/failed/third-gap.md) failed both third-gap comparisons.*
 
+*Reviewed 2026-12-21 in [#387](https://github.com/DenisSergeevitch/whales2human/pull/387). No discovery changed. [T-387](theories/current/gap-transfer.md) had only four usable April updates.*
+
 *Reviewed 2026-12-20 in [#107](https://github.com/DenisSergeevitch/whales2human/pull/107). No discovery changed. [Moving the call boundary](theories/current/moved-boundary.md) left [W01](discoveries/closing.md) with +18.33 of its +19.33 gain in Dominica. The planned check could not pass as written, so the test gives no verdict. The birth labels cannot identify a continuing caller.*
