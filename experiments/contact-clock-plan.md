@@ -46,3 +46,13 @@ allowing the case set to change. Compare with all 121 integer shifts.
 No lag is selected to make a prediction. Independently check exact
 row membership and the common sweep with separate logic. No train/test
 split or claim about other dates. No new acoustic or visual labels.
+
+## Threshold check after the continuous sweep
+
+The largest History saving moved from .01804 on integer offsets to
+.02065 between them. Preserve the original discrete result. Check
+whether any common offset clears .02 against Last, History and All
+together. Report the total length of offsets that clear History,
+without treating length as probability. Inspect the maximum and
+individual subsecond flips. This can qualify the clock statement
+in #237 but cannot establish synchronization from the outcome.
