@@ -118,18 +118,26 @@ def select(day, tags, shift, details):
             print("selection", seq[0].tag, dict(counts))
 
 
-def score(rows, outcome, name=None, details=False):
+def mixed(rows, fine=False):
     cells = defaultdict(list)
     for r in rows:
-        cells[r.group()].append(r)
+        tag, age, depth = r.group()
+        if fine:
+            age = (r.a.start+2000-r.b.start)//5000
+        cells[tag, age, depth].append(r)
+    for key, cell in cells.items():
+        groups = [[r for r in cell if r.a.buzz == cue] for cue in (True, False)]
+        if all(groups):
+            yield key, groups
+
+
+def score(rows, outcome, name=None, details=False, fine=False):
     weight = 0
     sums = [0., 0.]
     counts = [0, 0, 0, 0]
-    for key, cell in cells.items():
-        groups = [[r for r in cell if r.a.buzz == cue] for cue in (True, False)]
-        if not all(groups):
-            continue
-        w = len(groups[0])*len(groups[1])/len(cell)
+    for key, groups in mixed(rows, fine):
+        n, m = map(len, groups)
+        w = n*m/(n+m)
         weight += w
         for i, group in enumerate(groups):
             hits = sum(map(outcome, group))
@@ -144,6 +152,53 @@ def score(rows, outcome, name=None, details=False):
         print(name, len(rows), *counts, *(round(v, 8) if v is not None else "-"
                                          for v in (*rates, diff)))
     return diff
+
+
+def label_tail(day, rows, cut):
+    # Fixed cell counts make the contrast numerator H_buzz - n_buzz*H_total/n.
+    dist, observed = {0: 1}, 0
+    for _, (buzz, regular) in mixed(rows):
+        a = sum(map(cut, buzz))
+        hits = a+sum(map(cut, regular))
+        observed += a
+        nxt = Counter()
+        for k in range(hits+1):
+            ways = math.comb(len(buzz), k)*math.comb(len(regular), hits-k)
+            for old, count in dist.items():
+                nxt[old+k] += count*ways
+        dist = nxt
+    tail = sum(v for k, v in dist.items() if k >= observed)
+    print(day, "labels", observed, tail, sum(dist.values()), tail/sum(dist.values()))
+
+
+def challenge(day, tags, rows, cut, details):
+    label_tail(day, rows, cut)
+    score(rows, cut, day+" fine", fine=True)
+    def moved(d):
+        return [r for r in select(day, tags, d, False) if r.lag() > 2000]
+
+    def endings(seq):
+        return {(r.b.key, r.a.key, int(r.a.buzz)) for _, groups in mixed(seq)
+                for group in groups for r in group if cut(r)}
+
+    if day == "186":
+        base, late = endings(rows), endings(moved(2000))
+        print(day, "lost", sorted(base-late), "added", sorted(late-base))
+    observed = score(rows, cut)
+    grid = [(d, score(moved(d), cut)) for d in range(-2000, 2001, 100)]
+    print(day, "grid", len(grid), sum(v > 0 for d, v in grid),
+          [(d, round(v, 7)) for d, v in grid if v <= 0])
+    shifts = []
+    for d in range(-120, 121):
+        if abs(d) >= 10:
+            value = score(moved(d*1000), cut)
+            assert value is not None
+            shifts.append(value)
+            if details:
+                print("shifted", day, d, value)
+    print(day, "decoys", sum(v >= observed-1e-12 for v in shifts), len(shifts),
+          min(shifts), max(shifts))
+    return observed, shifts
 
 
 def run(day, tags, details):
@@ -172,9 +227,10 @@ def run(day, tags, details):
     drops = [score([r for r in rows if r.block != k], cut) for k in {r.block for r in rows}]
     valid = [d for d in drops if d is not None]
     print(day, "drops", len(valid), len(drops), min(valid, default=None), max(valid, default=None))
+    return challenge(day, tags, rows, cut, details)
 
 
 if __name__ == "__main__":
     tags = read(Path(sys.argv[1]))
-    for day in SPAN:
-        run(day, tags, "--rows" in sys.argv)
+    (a, x), (b, y) = [run(day, tags, "--rows" in sys.argv) for day in SPAN]
+    print("joint", (a+b)/2, sum(i+j >= a+b-1e-12 for i in x for j in y), len(x)*len(y))
