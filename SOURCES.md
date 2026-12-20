@@ -28,6 +28,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [#70](https://github.com/DenisSergeevitch/whales2human/pull/70) | [T02](theories/current/bottom-pressure.md) | Reuse [S09](#s09-whalesonic) from F01. Match pulses from ten bottom recordings by two delays. Forecast irregular gaps and check competing waveforms, timing and buoy controls. |
 | 2026-12-20 | @vezmenov · [#82](https://github.com/DenisSergeevitch/whales2human/pull/82) | [T-82](theories/failed/later-repertoire.md) | Reuse [S01](#s01-dominica-dialogues) from W04 with [S82R](#s82r-recording-identifiers) to identify companions and forecast the next observed date, keys 1–4930. |
 | 2026-12-20 | @vezmenov · [#87](https://github.com/DenisSergeevitch/whales2human/pull/87) | [T02](theories/current/close-lead.md) | Reuse [S09](#s09-whalesonic) from F01 for synchronized peaks, station tracks and local lags. Match [S87M](#s87m-norway-annotations) WAV and human boxes to the original December file. |
+| 2026-12-20 | @vezmenov · [#95](https://github.com/DenisSergeevitch/whales2human/pull/95) | [T-95](theories/failed/shared-foraging.md) | Reuse [S23](#s23-norway-sonar-states) from [#89](https://github.com/DenisSergeevitch/whales2human/pull/89), fit on nine other tags, align three simultaneous tags with [S95T](#s95t-norway-deployment-clocks) and forecast terminal buzz indicators. |
 | 2026-12-20 | @vezmenov · [PR #101](https://github.com/DenisSergeevitch/whales2human/pull/101) | [T-101](theories/failed/pursuit-rate.md) | [S101B](#s101b-buzz-tables), [S101T](#s101t-paired-tag-times), [S95T](#s95t-norway-deployment-clocks) · Align baseline buzzes by tag-on, derive prior rate residuals and predict log activity on separate tags. The 2005 deployment clocks overlap [#95](https://github.com/DenisSergeevitch/whales2human/pull/95). |
 | 2026-12-20 | @vezmenov · [PR #101](https://github.com/DenisSergeevitch/whales2human/pull/101) | [T-101](theories/failed/pursuit-rate.md) | [S101C](#s101c-clock-comparison), [S101B](#s101b-buzz-tables), [S101T](#s101t-paired-tag-times) · Reissue the two 2017 groups with the offsets in #148 and count exposure to future cues. |
 | 2026-12-20 | @vezmenov · [PR #101](https://github.com/DenisSergeevitch/whales2human/pull/101) | [T-101](theories/failed/pursuit-rate.md) | [S101C](#s101c-clock-comparison) and [S101B](#s101b-buzz-tables) · Subsequently retrieved both releases and checked recorded start minutes across seven tags. |
@@ -161,6 +162,21 @@ for buoy tracks and pressure. Timing alignment, filtering, path
 matching and comparisons are our reanalysis. No positions, audio
 or annotation tables included.
 
+## S23 Norway sonar states
+
+**Saana Isojunno, Charlotte Curé, Petter H. Kvadsheim, Frans-Peter
+A. Lam, Peter L. Tyack, Paul J. Wensveen and Patrick J. O. Miller**.
+[Sperm whales reduce foraging effort during exposure to 1–2 kHz sonar and killer whale sounds](https://doi.org/10.1890/15-0040),
+*Ecological Applications* (2016). [Dryad release](https://doi.org/10.5061/dryad.241m4),
+[CC0](https://creativecommons.org/publicdomain/zero/1.0/),
+[Zenodo copy](https://zenodo.org/records/5014421).
+`spermwhale_sonar_state_series.csv` SHA-256
+`a799d02b8ef790b66005969f33911f926817a714216d50e3bd691a710e8e6797`.
+ID follows [#89](https://github.com/DenisSergeevitch/whales2human/pull/89).
+T-95 uses tag ID, seconds since attachment, depth, ODBA, exposure
+phase, RL and the team's binary buzz annotations. Hold out all
+three sw05_199 deployments. No estimated behavior states used.
+
 ## S95T Norway deployment clocks
 
 **Valeria Teloni, Mark P. Johnson, Patrick J. O. Miller and Peter
@@ -169,9 +185,10 @@ T. Madsen**, [Shallow food for deep divers. Dynamic foraging behavior of male sp
 [Author-hosted article](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/04/teloni_et_al_2008a.pdf)
 SHA-256 `2ff54b9186b8a87b1600a0ccba0c48468d2ebc3167c266f7e14f37c262860d5f`.
 Credit the 2005 field and click annotation team. Use the UTC
-attachment times for 199a, b and c in Table 1, reused from
-[PR #95](https://github.com/DenisSergeevitch/whales2human/pull/95).
-No separate open article license assumed. No figures or raw data included.
+attachment times for 199a, b and c in Table 1, the description
+of focal click detection and the visual observation limits. No
+separate open article license assumed. Only derived summaries
+and original timing and forecast code are included.
 
 ## S101B Buzz tables
 
