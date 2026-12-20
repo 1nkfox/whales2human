@@ -51,3 +51,20 @@ No inferential p-value. A genuine cue can persist into nearby shifts
 and shifting can change dive phase. This test cannot upgrade the
 original underpowered prediction. Check observed witnesses and
 shift distributions independently.
+
+## After the primary scores
+
+The observed surplus was three disjoint wins. 20.27% of combinations
+matched or exceeded it. Two objections remain. Leaving two clocks
+unchanged in 2005 preserves some interactions, and surplus alone
+does not require the original absence of losses.
+
+For the trio hold each tag fixed in turn and move the other two by
+opposite whole-second offsets ?30 through ?150 in both orders.
+Every pair then has a nonzero relative shift between 30 and 300 s.
+Combine with the original two-tag controls, original bounds only.
+Report the same surplus fraction. Also count combinations with
+at least six raw wins, at least three disjoint wins, wins on at
+least two dates and no raw losses anywhere. Give an explicit example
+if one exists. This is a descriptive check picked after seeing the
+outcomes and does not replace the planned decision.
