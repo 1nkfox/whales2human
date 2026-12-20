@@ -88,7 +88,7 @@ onset, identify when tilt began, or establish reception or communication.
   repeat, rotation tail ≤.05 and positive pooled gain on every challenge.
   Otherwise inconclusive. Keep all outcomes even if the slope fails.
   Independently check selections and scores. A next test needs synchronized
-  tracks, received clicks, prior heading traces and prey observations.
+  tracks, received clicks, prior pitch traces and prey observations.
 
 Replay from the root with Python 3.11+ and NumPy, external D.
 Run training first, freeze the code, then reveal both test dates together.
@@ -97,3 +97,26 @@ Run training first, freeze the code, then reveal both test dates together.
 python3 -I experiments/buzz_peaks.py "$D/buzz.zip" --details
 python3 -I experiments/buzz_peaks.py "$D/buzz.zip" --test --details
 ```
+
+## T-119 · After training and before either test date
+
+[First plan](https://github.com/ildarshidullin-png/whales2human/commit/4bb69472620f8ab3737eb105eac16a072fcc002a)
+· [PR #119](https://github.com/DenisSergeevitch/whales2human/pull/119).
+The 294 training cases gave a **negative** standardized slope
+(−.001794). Training error went from .01113279 to .01112226, an
+in-sample comparison. Two implementations agreed. Keep the forecast
+and failure rule exactly as written. Check whether learning the wrong
+sign on a single group could hide a positive relationship on both
+2017 dates.
+
+As a diagnostic only, fit the extra log count from context with the
+same ridge rule on training rows. Let R be observed minus fitted log
+count. Before clipping, the two nested ridge predictions differ by
+the raw peak coefficient times R (check this numerically). For each
+test day print the weighted means of R times the context error
+(outcome minus prediction) and R squared. For an **unclipped**
+adjustment kR the gain is twice k times the first mean minus k squared
+times the second. A nonpositive first mean would exclude a gain for
+**any** positive k on that day under this linear rule. Report clipping,
+and show the clipped forecast with the fitted sign reflected as a
+separate check. No fitting on test outcomes or additional candidate.
