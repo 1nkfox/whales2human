@@ -104,3 +104,18 @@ once. Test opportunities are repeated observations, not replications.
   this day. Other misses inconclusive. Another independent
   multi-tag day is required for biological replication. Verify
   timing and forecasts separately. Preserve all failures.
+
+## Data inventory before scoring
+
+Two training records have holes. In sw10_149a seconds since tag-on
+jump 44700→49800 (84 missing minutes), sw10_150a 40740→41520
+(12 missing). This qualifies the no-gap statement in #89's PR
+description. Its eligibility function already checks for individual
+missing minutes. Do not bridge either gap. One sw08_152a RL is
+missing. All target-tag timestamps are continuous. UTC hours extend
+past 23. Compare each alternative time window on its intersection
+with the primary. For exposure-free checks require RL zero on the
+last ten complete minutes ending by t on each tag. The future
+diagnostic uses the first two A bins starting at or after t+120 s.
+Use natural logs. A missing row on an earlier diagnostic window
+cannot disqualify an eligible primary forecast.
