@@ -121,11 +121,34 @@ def check(root, report, tags, roles, marks, strict):
             dates.append([mean(abs(v[i]*w-v[3]) for v in hits) for i,w in [(0,1),(0,.75),(1,1)]])
     print("verified", len(found), "flags", sum(key[3] for key, _ in found),
           "MAEs", *(round(mean(x), 7) for x in zip(*dates)))
+    return {k[1]: k[3] for k, v in found}
+
+
+def check_links(roles, marks, decisions):
+    # Re-find the three disputed calls and the juvenile by all four gaps
+    # without fitting or restricting the tag clocks.
+    for a, b in [(3550, 3644), (3554, 3648), (2692, 2762), (1333, 1474)]:
+        x, y = roles[a], roles[b]
+        def gaps(r):
+            return [D(r[f"ICI{j}"]) for j in range(1, 5)]
+        match = [i for i, r in roles.items() if r["Tag"] == y["Tag"] and int(r["nClicks"]) >= 5
+                 and all(abs(u-v) <= D(".001") for u, v in zip(gaps(x), gaps(r)))]
+        if match != [b]:
+            raise ValueError((a, match))
+        for r in (x, y):
+            assignments = [m["Whale"] for m in marks.values()
+                           if m["REC"][:6] == r["Tag"] and signature(m) == signature(r)]
+            if assignments != [r["Whale"]]:
+                raise ValueError((a, b, assignments))
+        print(a, b, "unique four-gap match", max(abs(u-v)*1000 for u,v in zip(gaps(x), gaps(y))),
+              "ms", screen(x), screen(y), "scored flags", decisions.get(a), decisions.get(b))
 
 
 if __name__ == "__main__":
     folder, dev, later = map(Path, sys.argv[1:4])
     strict = sys.argv[4:] == ["--strict"]
     source = load(folder/"roles.csv")
-    check(folder, dev, "114b 119b 061b 078a 085a 090b".split(), source, load(folder/"dialogues.csv"), strict)
+    marks = load(folder/"dialogues.csv")
+    issued = check(folder, dev, "114b 119b 061b 078a 085a 090b".split(), source, marks, strict)
     check(folder, later, ["103a"], source, source, strict)
+    check_links(source, marks, issued)

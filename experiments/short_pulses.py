@@ -4,7 +4,7 @@ import csv
 import sys
 from bisect import bisect_right
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from decimal import Decimal
 from itertools import accumulate
 from pathlib import Path
@@ -68,13 +68,19 @@ def history_time(series, t):
 
 
 class Track:
-    def __init__(self, tag, path, annotations):
+    def __init__(self, tag, path, annotations, shift):
         m = loadmat(path, squeeze_me=True, variable_names=["fs", "p", "pitch"])
         if m["fs"] != 10:
             raise ValueError("Expected 10 Hz")
         self.end = min(len(m["p"]), (END[tag]-30)*10)
         self.starts = [sorted(c.t for c in annotations if c.wearer == label) for label in [True, False]]
         self.depth, self.pitch = m["p"], np.degrees(m["pitch"])
+        if shift:  # Sensitivity only. Keep sound times and decisions fixed.
+            for field in (self.depth, self.pitch):
+                if shift == 1:
+                    field[:-1], field[-1] = field[1:].copy(), np.nan
+                else:
+                    field[1:], field[0] = field[:-1].copy(), np.nan
 
     def depths(self, indices):
         return np.maximum(0, np.median(self.depth[indices[..., None] - np.arange(10)], axis=-1))
@@ -120,8 +126,8 @@ class Case:
         return abs(self.history-self.actual) - abs((1-reduction)*self.history-self.actual)
 
 
-def score(tag, path, roles, annotations):
-    track = Track(tag, path, annotations)
+def score(tag, path, roles, annotations, strict, shift):
+    track = Track(tag, path, annotations, shift)
     links, marks = defaultdict(list), []
     for c in annotations:
         links[c.key].append(c)
@@ -143,8 +149,11 @@ def score(tag, path, roles, annotations):
             tick = (clicks[-1]+20*MS+STEP-1)//STEP
             pending.append((tick, c.line, c, clicks))
     for tick, _, c, clicks in sorted(pending):
-        other = [t for t, line in marks if line != links[c.key][0].line and c.t-2*MS <= t <= tick*STEP]
-        if any(abs(t-a) <= 2*MS for t in other for a in clicks):
+        window = [(t, line) for t, line in marks if c.t-2*MS <= t <= tick*STEP]
+        other = [t for t, line in window if line != links[c.key][0].line]
+        if strict and any(sum(abs(t-a) <= 2*MS for t, _ in window) > 1 for a in clicks):
+            reason = "collision"
+        elif any(abs(t-a) <= 2*MS for t in other for a in clicks):
             reason = "collision"
         elif cases and tick - cases[-1].tick < 50:
             reason = "spacing"
@@ -178,6 +187,9 @@ def avg(rows, metric=Case.gain):
 
 
 def summary(label, rows):
+    if not rows:
+        print(label, "no cases")
+        return
     h = avg(rows, lambda x: abs(x.history-x.actual))
     gain = avg(rows)
     wins = sum(x.gain() > 0 for x in rows)
@@ -185,9 +197,10 @@ def summary(label, rows):
     # MAE is linear between the points at which a prediction crosses the observation.
     knots = {0., 1.} | {1-x.actual/x.history for x in rows if 0 < x.actual < x.history}
     bound, amount = max((avg(rows, lambda x: x.gain(r)), r) for r in knots)
+    prior = [x for x in rows if np.isfinite(x.early)]
     print(f"{label} n={len(rows)} W/T={wins}/{ties} history={h:.7f} cue={h-gain:.7f} gain={gain:.7f}",
           f"repeat={avg(rows, lambda x: abs(x.repeat-x.actual)):.7f}",
-          f"early={avg([x for x in rows if np.isfinite(x.early)], lambda x: x.early):.7f}",
+          f"early={avg(prior, lambda x: x.early):.7f} ({len(prior)})" if prior else "",
           f"best={bound:.7f} at {amount:.5f}")
 
 
@@ -198,6 +211,14 @@ def challenge(rows):
     summary("equal dates", alerts)
     summary("no overlapping mark", [x for x in alerts if not x.overlap])
     summary("prior displacement <0.5 m", [x for x in alerts if abs(x.recent) < .5])
+    print("Additional checks. Controls get the same hypothetical reduction.")
+    if any(x.line == 3648 for x in alerts):
+        summary("omit 3648", [x for x in alerts if x.line != 3648])
+    summary("controls", [x for x in rows if not x.short])
+    summary("reduce Repeat", [replace(x, history=x.repeat, early=float("nan")) for x in alerts])
+    for sign, name in [(1, "already descending"), (-1, "already rising")]:
+        group = [x for x in alerts if sign*x.recent > 0]
+        print(name, len(group), "wins", sum(x.gain() > 0 for x in group), "gain", avg(group))
     for label, key in [("date", lambda x: x.tag), ("block", lambda x: (x.tag, x.tick//3000))]:
         groups = {key(x) for x in alerts}
         if len(groups) > 1:
@@ -219,14 +240,14 @@ def challenge(rows):
     print("rotations >= real", np.sum(null >= avg(alerts)-1e-12), "/", len(null), "mean", np.mean(null))
 
 
-def main(root, replay):
+def main(root, replay, strict, shift):
     tags = REPLAY if replay else DEV
     role_path, dialogue_path, *sensors = verified(root, ("S19A", "S01", *tags))
     calls = read(role_path, tags)
     marks = calls if replay else read(dialogue_path, tags)
     rows = []
     for tag, path in zip(tags, sensors, strict=True):
-        rows.extend(score(tag, path, calls[tag], marks[tag]))
+        rows.extend(score(tag, path, calls[tag], marks[tag], strict, shift))
     challenge(rows)
     print("case tag S19A-line tenth short overlap history repeat recent observed saving earlier-saving")
     for x in rows:
@@ -238,5 +259,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("--replay", action="store_true")
+    parser.add_argument("--strict", action="store_true", help="count within-row collisions too")
+    parser.add_argument("--shift", type=int, choices=(-1, 0, 1), default=0, help="sensor shift in ticks")
     args = parser.parse_args()
-    main(args.root, args.replay)
+    main(args.root, args.replay, args.strict, args.shift)
