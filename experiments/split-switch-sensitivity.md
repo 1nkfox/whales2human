@@ -33,3 +33,25 @@ survive the local rotation remains evidence against the specified model;
 small same-date denominators remain inconclusive. No further search over
 thresholds after scoring. If materially stronger evidence requires new
 recordings, stop with the original and expanded results and precise next test.
+
+## Post hoc check of the seven matches
+
+The results at [d36fc40](https://github.com/storozhukkk/whales2human/commit/d36fc40)
+are already known. The broader model gained .00116 overall but lost on both
+dates with split cues. All seven matches came from March 2. Only that date
+has mixed rotation blocks (19 returns in four blocks), so the planned
+multi-date rotation of fitted forecasts remains unavailable.
+
+As a descriptive check, count how many of those seven matches can actually
+change under the planned rotations. Use the identical broader sample and
+mixed blocks by REC, role and 200 ms span bin. Count split returns following
+split cues. Rotate the ordered binary cue sequence through every offset in
+each block independently, including zero. Keep all outcomes and histories
+fixed. Report each block, the observed and mean counts, and the fraction of
+offset combinations tying or beating the observed count. Verify the mean
+by summing the product of the two split counts divided by block size.
+
+If ordinary shifts match the alignment, the raw count gives little reason
+to single out the immediately preceding cue. This uses no fitted model,
+changes no eligibility rules and cannot alter the original verdict. One
+date cannot establish cross-encounter forecasting or causal direction.
