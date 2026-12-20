@@ -232,7 +232,6 @@ def evaluate(records, details, diagnostic=False):
         null.append(w @ (changed[:,0]-changed[:,1]))
     print("shuffle mean", np.mean(null), "tail", (1+sum(x >= gain-1e-12 for x in null))/1000)
 
-
     if AZ in dates:
         by_minute = defaultdict(list)
         for i in groups[0]:
@@ -260,10 +259,14 @@ def audio(root, calls):
         sos = butter(4, [2000, 15000], btype="bandpass", fs=fs, output="sos")
         state = np.zeros((len(sos), 2))
         peaks = defaultdict(float)
-        samples = 0
+        samples = skipped = 0
         for frame in file.decode(stream):
             assert frame.format.is_planar and frame.sample_rate == fs
-            assert abs(float(frame.time)-samples/fs) < 1/fs
+            # AAC timestamps advance by one extra sample every 500 frames.
+            # Bin on presentation time and filter the actual decoded signal.
+            assert frame.time_base*fs == 1 and frame.pts-samples in (0, 1)
+            skipped += frame.pts-samples
+            samples = frame.pts
             data, state = sosfilt(sos, frame.to_ndarray()[0], zi=state)
             i = 0
             while i < len(data):
@@ -272,7 +275,7 @@ def audio(root, calls):
                 peaks[at] = max(peaks[at], float(np.max(np.abs(data[i:i+n]))))
                 i += n
                 samples += n
-    print("sample rate", fs, "seconds", samples/fs)
+    print("sample rate", fs, "seconds", samples/fs, "unfilled ticks", skipped)
     for shift in (0, -1, 1):
         scores = defaultdict(list)
         for c in calls:
