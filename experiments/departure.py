@@ -1,0 +1,321 @@
+"""T01. Does a fast incoming opening improve a one-minute departure forecast?"""
+import argparse
+import csv
+import hashlib
+import random
+from bisect import bisect_left
+from collections import Counter, defaultdict
+from decimal import Decimal
+from itertools import accumulate, groupby, pairwise, product
+from math import dist, prod
+from pathlib import Path
+from statistics import mean
+from typing import NamedTuple
+
+import numpy as np
+from scipy.io import loadmat
+from scipy.ndimage import median_filter
+
+HERE = Path(__file__).resolve().parent
+EARLY = ("106ab", "114b", "119ab", "061b", "078abc", "085a", "090ab")
+LATE = ("091ab", "097a", "100ab", "115b", "133ab", "134a")
+# Seconds before the W02 release buffer is subtracted.
+RELEASE = {"061b": 26830, "078a": 35600, "085a": 34260, "090b": 32485,
+           "106a": 30655, "106b": 32175, "114b": 23390,
+           "119a": 33470, "119b": 31620}
+SEC = 10_000_000  # S01 records up to seven decimal places
+TOL = SEC // 500
+
+
+class Call(NamedTuple):
+    row: int
+    tag: str
+    role: int
+    times: tuple[int, ...]
+
+    @property
+    def gaps(self):
+        return tuple(b - a for a, b in pairwise(self.times[:5]))
+
+
+class Event(NamedTuple):
+    call: Call
+    features: tuple[float, ...]
+    fast: bool
+    left: bool
+    turning: bool
+
+
+def checked(root, name):
+    lines = (HERE / "inputs.sha256").read_text().splitlines()
+    hashes = {f: h for h, f in map(str.split, lines)}
+    path = root / name
+    with path.open("rb") as stream:
+        if hashlib.file_digest(stream, "sha256").hexdigest() != hashes[name]:
+            raise ValueError(f"Wrong input version: {name}")
+    return path
+
+
+def label_audit(root, early_only):
+    """A separate consistency check on overlapping labels, never a predictor."""
+    def rows(name):
+        with checked(root, name).open(newline="") as stream:
+            yield from csv.DictReader(stream)
+
+    clicks = Counter(r["codanum"] for r in rows("S13/clickspec.csv"))
+    focal = Counter((Decimal(r["Duration"]), clicks[r["codanum"]])
+                    for r in rows("S13/codamd.csv") if r["focal"] == "True")
+    print(f"{focal.total()} focal codas")
+    for phase in ([EARLY] if early_only else [EARLY, LATE]):
+        days = {day[:3] for day in phase}
+        calls = [(r["Whale"], (Decimal(r["Duration"]), int(r["nClicks"])))
+                 for r in rows("S01/sperm-whale-dialogues.csv") if r["REC"][2:5] in days]
+        seen = Counter(key for _, key in calls)
+        roles = Counter(role for role, key in calls if seen[key] == focal[key] == 1)
+        print(phase[0], "onwards, unique exact matches by role:", dict(roles), "of", len(calls))
+
+
+def dialogues(root, days):
+    groups = defaultdict(list)
+    with checked(root, "S01/sperm-whale-dialogues.csv").open(newline="") as stream:
+        for row, r in enumerate(csv.DictReader(stream), 2):
+            tag = r["REC"][2:6]
+            if tag[:3] not in days:
+                continue
+            fields = ["TsTo"] + [f"ICI{i}" for i in range(1, int(r["nClicks"]))]
+            times = tuple(accumulate(int(Decimal(r[k]) * SEC) for k in fields))
+            groups[tag].append(Call(row, tag, int(r["Whale"]), times))
+    return groups
+
+
+def similar(a, b):
+    return all(abs(x - y) < TOL for x, y in zip(a.gaps, b.gaps, strict=True))
+
+
+def sources(groups, tag):
+    """Retrospective audit only. Never selects events or changes predictions."""
+    claims = defaultdict(list)
+    for other, calls in groups.items():
+        if other == tag or other[:3] != tag[:3]:
+            continue
+        pairs = [(a, b, b.times[0] - a.times[0]) for a in groups[tag] if len(a.times) >= 5
+                 for b in calls if len(b.times) >= 5 and similar(a, b)]
+        for a, b, offset in pairs:
+            if b.role != 1:
+                continue
+            support = [(x.row, y.row) for x, y, delta in pairs
+                       if abs(delta - offset) <= SEC // 2 and x != a and y != b]
+            if len({x for x, y in support}) >= 2 and len({y for x, y in support}) >= 2:
+                claims[a.row].append(b.row)
+    return claims
+
+
+def conflict(call, marks, prefixes):
+    first, *_, decision = call.times[:5]
+    for t in call.times[:5]:
+        i = bisect_left(marks, (t - TOL,))
+        while i < len(marks) and marks[i][0] <= min(t + TOL, decision):
+            if marks[i][1] != call.row:
+                return True
+            i += 1
+    return any(abs(a.times[0] - first) <= SEC and similar(a, call) for a in prefixes
+               if a != call and a.times[4] <= decision)
+
+
+def sensor(root, tag):
+    day = int(tag[:3])
+    year = 14 if day in (106, 114, 119) else 15
+    if day in (115, 133, 134):
+        year = 16
+    suffix = "13" if tag in ("133b", "134a") else "10"
+    path = checked(root, f"S06/sw{year}_{tag}prh{suffix}.mat")
+    data = loadmat(path, squeeze_me=True, variable_names=["p", "fs", "pitch"])
+    fs = float(data["fs"])
+    if fs not in (10, 12.5):
+        raise ValueError(f"Unexpected rate on {tag}")
+    step = round(SEC / fs)
+    pressure = data["p"]
+    if tag in RELEASE:
+        pressure = pressure[:int((RELEASE[tag] - 30) * fs)]
+    pressure[0] = pressure[1]
+    # A centered window shifted two samples back ends exactly at i.
+    depth = median_filter(pressure, 5, origin=2, mode="nearest")
+    for i in np.flatnonzero(~np.isfinite(pressure)):
+        depth[i:i + 5] = np.nan
+    depth[:4] = np.nan
+    pitch = np.degrees(data["pitch"][:len(depth)])
+    return depth, pitch, step
+
+
+def departure(depth, decision, step):
+    """A real sample within 60 s reaches 30 m, then >20 m through 10 s."""
+    start = decision // step + 1
+    stop = (decision + 60 * SEC) // step + 1
+    for i in np.flatnonzero(depth[start:stop] >= 30) + start:
+        end = i + 10 * SEC // step
+        if end < len(depth) and np.all(depth[i:end+1] > 20):
+            return True
+    return False
+
+
+def opportunities(calls, trace, allow_turns):
+    depth, pitch, step = trace
+    marks = sorted((t, c.row) for c in calls for t in c.times)
+    prefixes = [c for c in calls if len(c.times) >= 5 and min(c.gaps) > 0]
+    counts = Counter(total=len(calls), wearer=sum(c.role == 1 for c in calls))
+    eligible = [c for c in prefixes if c.role > 1]
+    counts["short"] = len(calls) - counts["wearer"] - len(eligible)
+
+    def state(t):
+        i = t // step
+        j = (t - 5 * SEC) // step
+        speed = (depth[i] - depth[j]) / 5
+        angle = pitch[(t - SEC) // step + 1:i + 1].mean()
+        return speed, angle
+
+    events = []
+    available = 0
+    for c in sorted(eligible, key=lambda c: (c.times[4], c.row)):
+        onset, *_, t = c.times[:5]
+        i = t // step
+        lo, hi = (onset - 10 * SEC) // step, (t + 70 * SEC) // step
+        if conflict(c, marks, prefixes):
+            counts["conflict"] += 1
+            continue
+        if (lo < 4 or hi >= min(len(depth), len(pitch))
+                or not np.isfinite(depth[lo:hi+1]).all() or not np.isfinite(pitch[lo:hi+1]).all()):
+            counts["coverage"] += 1
+            continue
+        if depth[(onset - 5 * SEC) // step:i+1].max() > 10:
+            counts["deep"] += 1
+            continue
+        speed, angle = state(t)
+        prior_speed, prior_angle = state(onset)
+        turning = max(speed, prior_speed) >= .2 or min(angle, prior_angle) <= -5
+        if turning and not allow_turns:
+            counts["underway"] += 1
+            continue
+        if t < available:
+            counts["lockout"] += 1
+            continue
+
+        available = t + 70 * SEC
+        j = i
+        while j >= 4 and depth[j] <= 10 and (i - j) * step < 60 * SEC:
+            j -= 1
+        shallow = min(60, (i - j) * step / SEC)
+        history = [a.role for a in calls if onset - 30 * SEC <= a.times[0] < onset]
+        own = history.count(1)
+        features = (depth[i] / 5, speed / .5, angle / 15,
+                    (angle - state(t - 5 * SEC)[1]) / 15,
+                    shallow / 30, own / 5, (len(history) - own) / 5)
+        events.append(Event(c, features, t - onset < SEC // 2,
+                            departure(depth, t, step), turning))
+    counts["used"] = len(events)
+    return events, counts
+
+
+def forecast(train, event):
+    def rank(peer):
+        return dist(peer.features, event.features), peer.call.row
+
+    near = sorted(train, key=rank)[:10]
+    if not near:
+        raise ValueError("No training neighbors")
+    p = (sum(a.left for a in near) + .5) / (len(near) + 1)
+    return p, 2 * p / (1 + p)
+
+
+def rotation_test(gains):
+    """Each date is a unit. Rotate only its tempo flags, keeping outcomes fixed."""
+    observed = mean(row[0] for row in gains)
+    count = prod(map(len, gains))
+    if count <= 100_000:
+        better = sum(mean(x) >= observed - 1e-12 for x in product(*gains))
+    else:
+        rng = random.Random(1)
+        count = 10_000
+        better = 1 + sum(mean(rng.choice(g) for g in gains) >= observed - 1e-12
+                         for _ in range(count - 1))
+    return observed, better, count
+
+
+def compare(train, test, details):
+    if not (train and test):
+        print("Insufficient support for a forecast.")
+        return
+    baselines, gains = [], []
+    for tag, group in groupby(test, lambda e: e.call.tag):
+        rows = list(group)
+        losses, changes = [], []
+        for e in rows:
+            p, boosted = forecast(train, e)
+            losses.append((p - e.left)**2)
+            changes.append(losses[-1] - (boosted - e.left)**2)
+            if details:
+                q = boosted if e.fast else p
+                print(f"score {e.call.row}: y={int(e.left)} base={p:.6f} sound={q:.6f} "
+                      f"errors={(p-e.left)**2:.6f},{(q-e.left)**2:.6f}")
+        base = mean(losses)
+        shifts = [mean(change * rows[(i + k) % len(rows)].fast
+                       for i, change in enumerate(changes)) for k in range(len(rows))]
+        baselines.append(base)
+        gains.append(shifts)
+        print(f"{tag}  base={base:.6f} sound={base-shifts[0]:.6f} gain={shifts[0]:+.6f}")
+    gain, tail, n = rotation_test(gains)
+    base = mean(baselines)
+    print(f"Date mean: base={base:.6f} sound={base-gain:.6f} gain={gain:+.6f} "
+          f"rotation mean={mean(map(mean, gains)):+.6f} tail={tail}/{n}")
+    if len(gains) > 1:
+        drops = [mean(g[0] for g in gains[:i] + gains[i+1:]) for i in range(len(gains))]
+        print(f"Omit one date: {min(drops):+.6f} to {max(drops):+.6f}")
+
+
+def rates(events):
+    fast = [e.left for e in events if e.fast]
+    slow = [e.left for e in events if not e.fast]
+    return f"fast {sum(fast)}/{len(fast)} slow {sum(slow)}/{len(slow)}"
+
+
+def collect(root, groups, dates, first, turns, details):
+    result, paired = [], []
+    total = Counter()
+    for choices in dates:
+        tag = choices[:3] + (choices[3] if first else choices[-1])
+        events, counts = opportunities(groups[tag], sensor(root, tag), turns)
+        claims = sources(groups, tag)
+        disputed = [a.row for a in groups[tag] if a.role == 1 and a.row in claims]
+        print(tag, dict(counts), rates(events), "dual wearer credits", len(disputed))
+        total.update(counts)
+        result.extend(events)
+        for e in events:
+            matches = claims[e.call.row]
+            if len(matches) == 1:
+                paired.append(e)
+            if details:
+                print(f"case {e.call.row} fast={int(e.fast)} y={int(e.left)} "
+                      f"turn={int(e.turning)} other_wearer_rows={matches}")
+    print("Total", dict(total), rates(result))
+    print("Single cross-tag claimant:", rates(paired))
+    return result
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", type=Path)
+    parser.add_argument("--details", action="store_true")
+    parser.add_argument("--early-only", action="store_true")
+    parser.add_argument("--labels", action="store_true", help="only check role coding against S13")
+    args = parser.parse_args()
+    if args.labels:
+        label_audit(args.root, args.early_only)
+        raise SystemExit
+    dates = EARLY if args.early_only else EARLY + LATE
+    groups = dialogues(args.root, {day[:3] for day in dates})
+    for title, first, turns in (("Primary", False, False), ("Allow turns", False, True),
+                                ("First tag", True, False)):
+        print("\n" + title)
+        train = collect(args.root, groups, EARLY, first, turns, args.details)
+        if not args.early_only:
+            test = collect(args.root, groups, LATE, first, turns, args.details)
+            compare(train, test, args.details)
