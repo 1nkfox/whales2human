@@ -104,6 +104,8 @@ python3 -I experiments/two_tag_order.py "$D/S01/sperm-whale-dialogues.csv"
 
 Expect **319** matched calls, **37** close pairs, **36** abstentions and one pair inside the gap. The [original plan](https://github.com/gulldan/whales2human/blob/2b76f43/theories/current/two-tag-order.md) required at least 20 inside or just after the gap. The script checks [the derived table](two-tag-starts.csv) row by row. `--write` regenerates it. Row numbers include the header. `s_a_ms` and `s_b_ms` measure Y minus X on each tag. `d_diff_ms` is the absolute difference of those lags. Only the row with blank `abstained` enters the planned score.
 
+The first line is a synthetic check of the [lag correction](../theories/current/two-tag-order.md#correcting-the-chance-comparison). With a 2.2 ms contrast and 100 ms opening gaps, the source screen makes a just-after entry impossible. Even 20 inside entries on two simulated dates provide no support. For the observed pair expect `inside+reversed expected 0.2317` after screening, versus 0.06 unfiltered. The original and corrected inside-versus-after comparisons both give p = 1.
+
 ### Opening wait and voice check
 
 Keep the first script's checked table. Get the additional [Assayag et al. file](../SOURCES.md#s22-dswp-retagged-table) outside the checkout. These [follow-up checks](opening-wait-plan.md) reuse known recordings. Their pulse comparison uses the spacing of pulses **within** clicks. The forecast uses gaps **between** clicks and start times of calls.
