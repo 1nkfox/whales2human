@@ -149,3 +149,12 @@ the donor at a further ±60 s only for clock error, keeping primary
 coverage. Do not select any winning lag. This is post hoc and the
 shift distribution does not account for all questions asked in the
 project.
+
+## Timing label check following T-148 and T-101
+
+The minute archive uses a UTC origin exactly 7,200 s earlier than
+the Table 1 label for each of the three tags. Preserve the Table 1
+hours above. Repeat with all three origins shifted equally by −7,200 s
+before any pairing. Every within-day difference and integer-hour
+deletion group should be preserved. Confirm every probability and
+cue assignment. Do not select either origin using prediction scores.
