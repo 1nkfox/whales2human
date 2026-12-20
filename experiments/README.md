@@ -93,6 +93,17 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## W04 blind recount
+
+[T-63](../theories/current/w04-recount.md) has a [frozen plan](w04-blind-recount-plan.md) and no counter yet, because the audio of the seven W04 hits is not public. Only the availability check can be repeated:
+
+```bash
+python3 -I experiments/w04_recount_scout.py --vachon "$D/S14/rsos211737_si_002.xlsx" \
+  --dominica "$D/S01/DominicaCodas.csv" --hf "$D/S07/" --cases w04-transfer-cases.csv
+```
+
+`$D/S07/` holds the 1,501 `orrp/DSWP` files at revision `a2e5d6dd`. `w04-transfer-cases.csv` comes from [#28](https://github.com/DenisSergeevitch/whales2human/pull/28) (branch `mediterranean-transfer`). The script needs numpy and scipy and takes a few minutes. Expect found counts of **144/1,200** for the S01 positive control, **36/599** for the 1990 background (printed as 17/359 and 19/240 for its two dates), **6/96** and **2/51** for the 2018 target days and **0/23** for the 2018 cases and peers. It reports found or not found only, never a click count.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).

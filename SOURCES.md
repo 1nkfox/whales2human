@@ -16,6 +16,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @DenisSergeevitch · launch | [F01](theories/failed/rapid-invitation.md) | [S08](#s08-hawaiian-array), [S09](#s09-whalesonic), [S10](#s10-crow-study) · Field audio and methodological inspiration |
 | 2026-12-20 | @DenisSergeevitch · launch | [Current theories](theories/current/) and [README](README.md) | S01–S10 as linked above, [S11](#s11-cover) for artwork |
 | 2026-12-20 | @DenisSergeevitch · direct maintainer update | [Agent instructions and cover](LOG.md#contributions) | [S11](#s11-cover) · Restored the illustration for high-density displays. [S12](#s12-autoresearch) · Adapted the research loop for agents. No new whale data. |
+| 2026-12-20 | [@vsem-azamat](https://github.com/vsem-azamat) · [#63](https://github.com/DenisSergeevitch/whales2human/pull/63) | [T-63](theories/current/w04-recount.md) (plan and evidence gap, not scored) | S14 reused from [#28](https://github.com/DenisSergeevitch/whales2human/pull/28) (same SHA-256 `0fbb7f49…`) · `REC` names and interval vectors of #28's sharp cases, peers and ordinary codas, used to name the recordings needed and as search patterns; nothing new is published from it. [S23](#s23-watkins-database) planned · site checked (under maintenance), Internet Archive index and a third-party mirror's metadata queried for the tapes; no audio downloaded. [S07](#s07-wham-clips) reused · all 1,501 `orrp/DSWP` files at revision `a2e5d6dd02fc60343e1288c33314e14e8b7aa5be` (LFS SHA-256 verified) searched by click pattern for found/not-found counts only; no sound, snippet name or per-snippet table is published. [S01](#s01-dominica-dialogues) reused · 1,200 `DominicaCodas.csv` interval vectors (seed 1) as that search's positive control. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -78,6 +79,16 @@ The maintainer supplied the original 2688 × 1376 illustration. We used OpenAI i
 ## S12 Autoresearch
 
 Udit Goenka, [Autoresearch v2.2.2](https://github.com/uditgoenka/autoresearch/tree/050e30dc4ba0974b03f2873111b9901ec3211390/.agents/skills/autoresearch) (2026), [MIT license and copyright notice](.agents/skills/autoresearch/LICENSE). The [bundled skill](.agents/skills/autoresearch/SKILL.md) adapts the [Classic loop](https://github.com/uditgoenka/autoresearch/blob/050e30dc4ba0974b03f2873111b9901ec3211390/.agents/skills/autoresearch/autoresearch.md) for whale communication research. It derives the study design from the repository, records failed predictions, checks independent encounters and prepares a single contribution. Only the research workflow is included. This is a method credit.
+
+S13–S22 are assigned in other open pull requests; T-63 takes S23.
+
+## S23 Watkins database
+
+**William A. Watkins and colleagues** (field recordings), curated by the Woods Hole Oceanographic Institution with the New Bedford Whaling Museum. **Laela Sayigh, Mary Ann Daher, Julie Allen, Helen Gordon, Katherine Joyce, Claire Stuhlmann and Peter Tyack**, [The Watkins Marine Mammal Sound Database: an online, freely accessible resource](https://doi.org/10.1121/2.0000358), *Proceedings of Meetings on Acoustics* 27: 040013 (2016). [Database](https://cis.whoi.edu/science/B/whalesounds/), which redirected to a WHOI maintenance page on 2026-12-20.
+
+S14 (Vachon et al. 2022) took its 1981–1995 codas from this database. T-63 needs tapes 81032, 90009, 90033 and 90040, which hold four of #28's seven W04 hits, and for the full design also tapes 81031, 84015, 90007, 90008, 90011, 90036 and 90039. The database's published terms allow free personal and academic use, forbid commercial use and forbid reposting on other sites. **No audio has been obtained.** The checks were: the site itself; the Internet Archive index of archived cut files (1,899 cuts, none from these tapes); and the metadata of a third-party Hugging Face mirror of the public cuts (`ivangtorre/watkins-marine-mammal-full-cuts`, revision `54cdc6ff`, no licence stated; queried through the dataset viewer API, no audio downloaded). That mirror holds no cut from these tapes and no sperm whale cut from 1990. Any audio obtained later stays outside this repository.
+
+The first draft of #63 proposed S24 for `orrp/DSWP`. S24 is left unused, because that dataset is already credited as [S07](#s07-wham-clips).
 
 ## Adding credit
 

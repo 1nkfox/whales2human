@@ -128,6 +128,8 @@ This is a **check of the annotation behind an existing result on the same encoun
 * **S24** (new) Paradise, Muralikrishnan, Chen, Flores Garcia, Pardo, Diamant, Gruber, Gero & Goldwasser, *WhAM: Towards A Translative Model of Sperm Whale Vocalization*, NeurIPS 2025, arXiv:2512.02206; dataset `orrp/DSWP` on Hugging Face, revision `a2e5d6dd02fc60343e1288c33314e14e8b7aa5be`, CC BY 4.0. Collection by the Dominica Sperm Whale Project. Use: availability search only (counts above); no audio or derived per-snippet table is committed.
 * S01 `DominicaCodas.csv` (Sharma et al., reused) as the positive control of that search.
 
+*Added after freezing (source IDs only):* `orrp/DSWP` is already credited in the ledger as [S07](../SOURCES.md#s07-wham-clips), so this track records it as a reuse of S07 and leaves S24 unused. S23 is credited in [SOURCES.md](../SOURCES.md#s23-watkins-database). S14 is credited on [#28](https://github.com/DenisSergeevitch/whales2human/pull/28). The open question and the list of missing recordings are on the [T-63 page](../theories/current/w04-recount.md).
+
 ## Related
 
 [W04](../discoveries/fourth-click.md) · [#28](https://github.com/DenisSergeevitch/whales2human/pull/28) (the result checked) · [#25](https://github.com/DenisSergeevitch/whales2human/pull/25) and [#67](https://github.com/DenisSergeevitch/whales2human/pull/67) (other W04 tests, different data) · [T03](../theories/current/endings.md) and [#7](https://github.com/DenisSergeevitch/whales2human/pull/7) (annotation boundaries) · [#46](https://github.com/DenisSergeevitch/whales2human/pull/46).
