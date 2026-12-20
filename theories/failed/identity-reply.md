@@ -1,0 +1,113 @@
+# T-PRNUM · Does an identity coda bring the other whale's next coda sooner?
+
+**Retire this forecast.** Knowing that the caller had just produced the 1+1+3 rhythm did not help forecast when the whale it had been calling with would start its next coda. On seven development dates, adding the label changed the date-averaged error by **−0.0007 log10 units** (a slight loss). **349 of 1,000** within-recording label shuffles did at least as well. The fitted effect pointed the **wrong way** (slightly *later* replies after 1+1+3) in **all 7** folds. A 2023 encounter scored by an ICI-based label was flat. The mean gain across 17 recordings was +0.0002, and 9 of 17 were positive.
+
+@OWNER · #PRNUM · [Frozen plan](../../experiments/identity-reply-plan.md) · [Replay](../../experiments/README.md#identity-coda-reply)
+
+## The idea and its rival
+
+Dominica's EC1 clan uses the five-click 1+1+3 rhythm as a clan identity coda ([Gero, Whitehead and Rendell 2016](../../SOURCES.md#s24g-identity-cues)). Clan-marking codas have been argued to act as symbolic markers ([Hersh et al. 2022](../../SOURCES.md#s02-pacific-codas)). If a 1+1+3 is a social signal to a listener, a whale that has just been calling might answer it sooner than other coda types.
+
+The rival is shared activity. 1+1+3 codas could be concentrated in dense exchanges where every whale calls quickly regardless of what it hears. The baseline therefore uses only behaviour that had **finished** by the caller's last click (t0):
+
+- the recipient's time since its own last coda ended;
+- the recipient's last start-to-start interval;
+- the caller's coda duration;
+- whether the recipient's last coda was itself a 1+1+3.
+
+The full model adds the caller's 1+1+3 label. The outcome is log10 of the time from t0 to the recipient's next coda start, scored up to 10 s.
+
+The recipient is the other local role whose most recent coda had ended last before t0, at most 10 s earlier. Roles are local to a recording.
+
+## Result by date
+
+Leave one development date out ([S19A](../../SOURCES.md#s19a-retagged-deployment) labels and timing, one tag per [S01](../../SOURCES.md#s01-dominica-dialogues) development date). Mean absolute error is in log10 seconds. Gain = baseline − full, so positive values favour the identity cue. Coefficient is the fitted 1+1+3 term. Negative would mean faster replies.
+
+| Tag (date) | Scored | Baseline | With 1+1+3 | Gain | Coefficient |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| sw106a (2014-04-16) | 26 | 0.4969 | 0.5007 | −0.0038 | +0.0304 |
+| sw114b (2014-04-24) | 14 | 0.2919 | 0.2943 | −0.0024 | +0.0254 |
+| sw119b (2014-04-29) | 7 | 0.2350 | 0.2349 | +0.0001 | +0.0223 |
+| sw061b (2015-03-02) | 555 | 0.3054 | 0.3049 | +0.0005 | +0.0189 |
+| sw078a (2015-03-19) | 71 | 0.2897 | 0.2898 | −0.0001 | +0.0236 |
+| sw085a (2015-03-26) | 158 | 0.2688 | 0.2687 | +0.0002 | +0.0096 |
+| sw090b (2015-03-31) | 78 | 0.2707 | 0.2698 | +0.0009 | +0.0127 |
+| **Equal dates** | **909** | | | **−0.0007** | **0/7 negative** |
+
+The plan required all four of the following. All four failed.
+
+- (a) A positive gain above the shuffle 95th percentile. The 95th percentile was +0.0010, and the observed gain was −0.0007.
+- (b) A positive gain on at least 5 of 7 dates. Observed: 4.
+- (c) A negative coefficient in at least 5 folds. Observed: 0.
+- (d) Survival without 2 March 2015. Dropping sw061b from **training and testing** and refitting over the other six dates gave −0.0015, with 2/6 positive and 1/6 negative coefficients. 360/1,000 shuffles did at least as well.
+
+The size of the effect is negligible either way. A coefficient of +0.02 log10 is about a 5% longer wait.
+
+## Descriptive latencies by date
+
+These are not forecasts. "Unknown" means no recipient coda was annotated within 10 s. The tables are partial annotations, so an unknown is **not** silence and is never scored as a non-reply. The annotated rate is scored / (scored + unknown).
+
+| Tag | Coda rows | Scored 1+1+3 / other | Unknown 1+1+3 / other | Median s 1+1+3 / other | Annotated rate 1+1+3 / other |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| sw106a | 105 | 5 / 21 | 6 / 10 | 2.563 / 3.578 | 0.455 / 0.677 |
+| sw114b | 50 | 14 / 0 | 4 / 0 | 1.556 / NA | 0.778 / NA |
+| sw119b | 94 | 4 / 3 | 4 / 3 | 2.572 / 2.772 | 0.500 / 0.500 |
+| sw061b | 1,270 | 352 / 203 | 67 / 61 | 2.395 / 2.586 | 0.840 / 0.769 |
+| sw078a | 182 | 53 / 18 | 20 / 1 | 2.487 / 2.492 | 0.726 / 0.947 |
+| sw085a | 427 | 116 / 42 | 32 / 3 | 2.831 / 2.784 | 0.784 / 0.933 |
+| sw090b | 295 | 55 / 23 | 23 / 10 | 2.911 / 3.532 | 0.705 / 0.697 |
+
+Medians are shorter after 1+1+3 on five of six dates with both classes. The forecast nevertheless gains nothing once the recipient's own recency and pace are in the baseline. Pooled over dates, the mean log10 latency was actually **longer** after 1+1+3, at 0.3354 (n 599) versus 0.2996 (n 310). These are about 2.16 s and 1.99 s as geometric means. This pooled contrast is dominated by sw061b and is only a description. Medians and means disagree because the two latency distributions differ in shape, not by a simple shift.
+
+**Bound on missing annotation.** Placing every unknown at the 10 s horizon is a bound, not an estimate of silence. Under that bound the gain was −0.0012, and the coefficient was negative in only 1/7 folds.
+
+## Transfer and the 2023 encounter
+
+**Later dates, same archive.** The models were fitted once on all seven development dates. The 1+1+3 coefficient was +0.0228. Later dates qualified with at least 5 scored triggers of each class.
+
+| Tag | 1+1+3 / other | Baseline | With 1+1+3 | Gain |
+| --- | ---: | ---: | ---: | ---: |
+| sw091b | 7 / 39 | 0.4011 | 0.4005 | +0.0006 |
+| sw100b | 47 / 24 | 0.3034 | 0.3008 | +0.0026 |
+| sw133b | 32 / 12 | 0.3942 | 0.3942 | +0.0001 |
+| sw134a | 10 / 5 | 0.4159 | 0.4133 | +0.0026 |
+
+sw097a (2 / 9) and sw115b (0 / 16) did not qualify. These small gains come from a model that predicts **slower** replies after 1+1+3. They therefore do not support the proposed direction. These dates were already scored for other questions, so this is a transfer check, not an unseen test.
+
+**8 July 2023 ([S05](../../SOURCES.md#s05-birth-encounter)).** This encounter has a different year, recorder and annotation team, and it has no type labels. A five-click coda was called 1+1+3 when `min(ICI1, ICI2) / max(ICI3, ICI4) > 1.20`. That threshold was chosen only to match S19A labels on the development tags, which it did for 2,334 of 2,423 codas. No latency was consulted. Across 17 recordings there were 1,290 scored 1+1+3 triggers and 1,115 others. The development-fit model gained **+0.0002** on average and was positive on 9 of 17 recordings, ranging from −0.0023 to +0.0039. All 17 recordings are one encounter, which makes them one biological replicate.
+
+## Exclusions, reconciled
+
+Every coda row on a selected tag is either an event (scored or unknown) or excluded at its first failed check.
+
+| Sample | Coda rows | Events (scored + unknown) | No recipient | Recipient inactive > 10 s | Recipient history short | Recipient already calling (1+1+3 / other) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Development, 7 tags | 2,423 | 1,153 (909 + 244) | 290 | 348 | 174 | 307 / 151 |
+| Later, 6 tags | 589 | 253 (203 + 50) | 132 | 46 | 49 | 62 / 47 |
+| S05, 17 recordings | 5,731 | 2,931 (2,405 + 526) | 74 | 1,190 | 528 | 543 / 465 |
+
+The S19A table has 3,933 rows. In addition to the 3,012 rows above, 134 rows on sw103a (12 April 2016) carry no 1+1+3 label, so that date cannot be scored. The remaining 787 rows are alternate tag views of the same dates and are not used.
+
+On the development tags, the recipient had already started a coda during the caller's coda after 307 of 1,062 1+1+3 triggers (29%) and 151 of 549 others (28%). Those responses, if they are responses, had begun before t0 and are excluded rather than scored.
+
+The log terms needed a 1 ms floor 4 times across the S19A tags. In S05 the floor was needed 165 times, where a recipient coda ended within 1 ms of the caller's last click. In S05 that could reflect one coda marked on two tracks. The floor affects only the baseline features, and it is shared by both models.
+
+## What this cannot exclude
+
+- **Who heard what.** Latency is measured at one tag. The wearer may be the caller or the recipient, so travel time differs between cases. Medians split by role, pooled over the development dates, were 2.671 s after 1+1+3 versus 3.036 s otherwise when the wearer was the recipient (171 / 132). When another whale was the recipient they were 2.487 s versus 2.670 s (428 / 178). A recorder hearing a coda does not show that the recipient heard it.
+- **Roles are local** to a recording, and disputed wearer credits ([#21](https://github.com/DenisSergeevitch/whales2human/pull/21)) make identity unsafe. The test asks about the next coda of the *other local role*, not of a known individual.
+- **Missing annotation.** About a fifth of events had no annotated recipient coda within 10 s. The bound above does not change the verdict, but neither analysis can tell an unanswered coda from an unannotated one.
+- **Shared state.** The baseline is a linear model of the recipient's recent pace. A finer-scale shared state could still mask a real cue. Equally, the short raw medians after 1+1+3 are *consistent with* shared activity, but this comparison does not identify that as the cause.
+- **Seven development dates, one dominant.** sw061b contributes 555 of 909 scored triggers. The sensitivity run removing it agrees with the failure.
+
+## Independent check
+
+A second implementation, [`identity_reply_check.py`](../../experiments/identity_reply_check.py), was written by a separate agent from the plan text and a list of operational definitions, without reading the main script. It uses its own parser and brute-force loops. It reproduced every development and later-date count, every exclusion, every S05 recording count, the 1.20 threshold (2,334/2,423), all per-date mean absolute errors to five decimals, the fold coefficients and the sensitivity run without sw061b. It did not repeat the shuffle test.
+
+It flagged one input quirk. S19A row 394 (sw061b, `sw061b002_14375`) lists 54 clicks, but the table has only 40 interval columns. Both scripts use the 40 intervals present. Their sum of 3.0214 s matches the row's `Duration`.
+
+It also noted that sw114b has no scored trigger of the other class, so its fold tests only the shift in level. The check reuses the same recordings, so it is a calculation check, not a replication.
+
+## Next decisive test
+
+The test needs paired tags where both animals carry a tag and the recipient's own clicks are attributed without a local role label, on new dates with complete annotation windows. Compare the recipient's latency after 1+1+3 with latency after other codas *from the same caller in the same bout*. Then a whole-bout shared state cannot produce the contrast.

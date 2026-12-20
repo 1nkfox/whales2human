@@ -555,6 +555,25 @@ in seconds, baseline and updated quick probabilities, and Brier
 saving. Audio rows give recording, row pair, minimum within-series
 and maximum between-series correlations. Remote sheets have no header.
 
+## Identity coda reply
+
+[T-PRNUM](../theories/failed/identity-reply.md) uses [S19A](../SOURCES.md#s19a-retagged-deployment) (`dswp-2014-2016-retagged-maor-2025.csv`) and the [S05](../SOURCES.md#s05-birth-encounter) Haifa CSV under the external directory `D`, as `$D/S19A/` and `$D/S05/`. Both scripts check SHA-256 and use only the Python standard library. Neither needs manual decisions. From the repository root run
+
+```sh
+python3 -I experiments/identity_reply.py "$D"            # about 35 s with 1,000 shuffles
+python3 -I experiments/identity_reply_check.py "$D"      # separate recount, no shuffles
+```
+
+Tested with Python 3.12. The [plan](identity-reply-plan.md) fixes the tags, eligibility, features and the four failure criteria. Expected output from `identity_reply.py`:
+
+- Development reconciliation: 2,423 coda rows = 1,153 events + 1,270 excluded. That gives 599 scored 1+1+3 and 310 other triggers.
+- Leave-one-date-out: a date-averaged gain of −0.0007 that is positive on 4/7 dates, with negative coefficients in 0/7 folds. The shuffle 95th percentile is +0.0010, and 349/1,000 shuffles did at least as well.
+- Without sw061b: −0.0015, with 360/1,000. Bound with unknowns at 10 s: −0.0012. `VERDICT: fails`.
+- Later dates: gains of +0.0006, +0.0026, +0.0001 and +0.0026 on sw091b, sw100b, sw133b and sw134a. The development-fit coefficient is +0.0228.
+- S05: a ratio threshold of 1.20 (2,334/2,423), 5,731 rows = 2,931 events + 2,800 excluded, and a recording-averaged gain of +0.0002, positive on 9/17.
+
+`--details` lists every development event with its S19A row (header = 1), roles, label and latency or `unknown`. The checker prints the same per-tag counts and mean absolute errors to five decimals.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
