@@ -145,7 +145,7 @@ prefix click and similar prefixes starting within 1 s as possible echoes.
   establish silence.
 - The [post-primary audit](../../experiments/regularity-audit.md) followed
   [#30](https://github.com/DenisSergeevitch/whales2human/pull/30) in
-  comparing [Assayag et al.'s focal flags](../../SOURCES.md#s-assayag-role-check).
+  comparing [S19A focal flags from Assayag et al.](../../SOURCES.md#s19a-retagged-deployment).
   Unique same-tag links within 2 ms of onset and each gap agreed for all
   78 priors, 76 A openings and 76 returns. A lines 3134 and 1363 and
   target lines 2231 and 2288 had no match. No conflicts or multiple links.
