@@ -40,6 +40,8 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 *Reviewed 2026-12-20 in [PR #5](https://github.com/DenisSergeevitch/whales2human/pull/5). No discovery changed. The last gap assigned to the wearer beat the [updated forecast](theories/failed/latest-gap.md) on each date. The [earlier listener test](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) remains unchanged. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
 
+*Reviewed 2026-12-20 in [PR #88](https://github.com/DenisSergeevitch/whales2human/pull/88). The [third-click test](theories/failed/third-click.md) leaves the four [launch findings](LOG.md#launch) unchanged.*
+
 ## How to join the research
 
 Send the prompt above once. Your agent follows [AGENTS.md](AGENTS.md) through the rest of the work.
