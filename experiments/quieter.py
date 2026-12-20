@@ -57,7 +57,9 @@ def measure(t, level, clipped, order):
     delta = np.diff(level)[1:]
     last = gap[1:]
     peaks = level[2:]
-    if order != "primary":
+    if order == "1ms":
+        use &= np.abs(change) >= 10
+    elif order in ("before", "after"):
         # a,b,c,d: compare level(c)-level(b) against bc-ab or cd-bc.
         use = use[:-1] & use[1:]
         change = change[:-1] if order == "before" else change[1:]
@@ -80,6 +82,7 @@ class Buzz:
     depth: float
     speed: float
     effort: float
+    alone: bool
     prefix: Prefix | None
 
     def past(self, age):
@@ -95,24 +98,37 @@ def recordings(folder, days):
             rows[r["ind"]].append(r)
     for day in days:
         stem, clocks, _ = CLOCKS[day]
-        items = []
+        items, windows, matches = [], [], Counter()
+        for suffix, clock in zip("abc", clocks):
+            for r in rows[stem + suffix]:
+                start = round(seconds(clock) + float(r["sfromtot"]), 6)
+                windows.append((r, start, round(start + float(r["duration"]), 6)))
         with archive(folder, "clicks-2.zip" if day == TRAIN else "clicks-3.zip") as z:
-            for suffix, clock in zip("abc", clocks):
+            for suffix in "abc"[:len(clocks)]:
                 tag = stem + suffix
                 m = loadmat(io.BytesIO(z.read(f"C_table_{tag}.mat")), squeeze_me=True,
                             variable_names=["sfromtot", "ppeak", "clipped"])
                 t = m["sfromtot"]
                 if not np.all(np.diff(t) > 0):
                     raise ValueError(f"Check click order on {tag}")
-                for r in rows[tag]:
+                for r, start, end in windows:
+                    if r["ind"] != tag:
+                        continue
                     local = float(r["sfromtot"])
-                    start = round(seconds(clock) + local, 6)
-                    end = round(start + float(r["duration"]), 6)
-                    i, j = np.searchsorted(t, [local, local+4])
+                    i, j, k = np.searchsorted(t, [local, local+4, round(local+end-start, 6)])
+                    if r["ppeak_max"] == "NA" or k == i:
+                        matches["unavailable"] += 1
+                    elif abs(m["ppeak"][i:k].max()-float(r["ppeak_max"])) < 1e-5:
+                        matches["same"] += 1
+                    else:
+                        matches["different"] += 1
+                    alone = not any(o["ind"] != tag and a <= start+9 and b >= start-5
+                                    for o, a, b in windows)
                     values = [float(r[k]) if r[k] != "NA" else math.nan
                               for k in ("depth_mean", "vspeed_mean", "odba_rms")]
                     items.append((r[""], tag, start, end, r["filtBool1"] == "TRUE",
-                                  *values, t[i:j], m["ppeak"][i:j], m["clipped"][i:j]))
+                                  *values, alone, t[i:j], m["ppeak"][i:j], m["clipped"][i:j]))
+        print("whole-buzz peak check", day, dict(matches))
         yield day, sorted(items, key=lambda x: (x[2], x[0]))
 
 
@@ -206,9 +222,10 @@ def scores(name, cases, y, f, residual, indices):
     best = max(0., cross/norm) if norm else 0.
     delta = err[:, 3]**2 - err[:, 4]**2
     print(name, "B/A", len(indices), len({c.a.key for c in subset}),
+          "Q", f"{w @ y[indices]:.6f}",
           "mean repeat history context update", *(f"{v:.9f}" for v in loss),
           "gain", f"{loss[3]-loss[4]:+.9f}", "best_weight", f"{best:.5f}",
-          "max_save%", f"{100*best*cross/loss[3]:.4f}",
+          "max_save%", f"{100*best**2*norm/loss[3]:.4f}",
           "closer/worse", sum(delta > 0), sum(delta < 0))
 
 
@@ -259,7 +276,7 @@ def report(label, train, cases, detailed=False, primary=False):
     scores(label+" combined", cases, y, f, r, idx)
     if not primary:
         return
-    print("range", f.min(), f.max(), "distinct B clicks/triples",
+    print("range", f.min(), f.max(), "B detections/triples",
           sum(c.b.prefix.n for c in cases), sum(c.b.prefix.triples for c in cases))
     first = {}
     for i, c in enumerate(cases):
@@ -268,8 +285,13 @@ def report(label, train, cases, detailed=False, primary=False):
         ("first", list(first.values())),
         ("fine", [i for i, c in enumerate(cases) if c.b.fine and c.p.fine and c.a.fine]),
         ("intervening", [i for i, c in enumerate(cases) if c.p.end < c.a.end]),
+        ("buffer", [i for i, c in enumerate(cases) if c.b.start-c.p.end >= 30]),
+        ("alone", [i for i, c in enumerate(cases) if c.b.alone and c.p.alone and c.a.alone]),
     ]:
         scores(name, cases, y, f, r, sub)
+        for day in sorted({cases[i].b.tag[:-1] for i in sub}):
+            scores(name+" "+day, cases, y, f, r,
+                   [i for i in sub if cases[i].b.tag.startswith(day)])
     controls(cases, y, f, r)
     if detailed:
         print("case B P A age nB nP nA Qb Qp Qa mean repeat history context update SE0 SE1")
@@ -287,7 +309,7 @@ def main():
     args = parser.parse_args()
     data = dict(recordings(args.folder, [TRAIN] if args.train else CLOCKS))
     test = [TRAIN] if args.train else ["182", "186"]
-    for order in ("primary", "before", "after"):
+    for order in ("primary", "before", "after", "1ms"):
         train = select(TRAIN, data[TRAIN], order, details=args.details and order == "primary")
         for shift in ([0, -15, 15] if order == "primary" else [0]):
             main_run = order == "primary" and shift == 0
