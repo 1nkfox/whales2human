@@ -77,3 +77,33 @@ external. Run from the root with an external copy of the v1 PDF.
 ```sh
 python3 -I experiments/sparring_tempo.py "$PDF" --details
 ```
+
+## T-137 · Calibration before forecasting
+
+[PR #137](https://github.com/DenisSergeevitch/whales2human/pull/137).
+All four embedded RGB images in the pinned PDF are 1946 by 2149.
+With zero-based coordinates, use row 420 at columns 964 + [35, 835].
+Use #130's color basis (R−G, G−B) = (38, 30) orange, (−51, 14)
+teal. Local peaks of each coefficient with height ≥.16, prominence
+≥.10 and window five pixels recover all eight Table II totals on
+the first try. No inferred missing peaks. The auxiliary figures
+include a gap of 109 pixels in the secondary track in scene 4.
+Do not bridge it for a qualifying prefix or target.
+
+Read columns relative to 964 from tick marks at raster row 444.
+Use endpoint centers in the table for linear interpolation. Saw
+the plots and checked spacing ranges in pixels. No scores yet.
+
+| Scene | PDF page | Figure | Orange | Teal | First tick (column, s) | Last tick |
+| --- | ---: | --- | ---: | ---: | --- | --- |
+| 3 | 37 | 5b | 102 | 95 | 91.5, 34 | 834.5, 48 |
+| 8 | 16 | 3b | 82 | 53 | 38.5, 0 | 800, 22 |
+| 4 | 32 | S3b | 142 | 74 | 38.5, 48 | 766, 66 |
+| 9 | 34 | S5b | 79 | 49 | 91.5, 26 | 834.5, 40 |
+
+Report nonzero support per direction in both primary scenes. Only
+the earlier A clock is varied by the stale placebo. A's missing or
+ineligible stale trend gives the baseline v. Rotations compare v
+plus the assigned A adjustment against v, counting a tie as extreme.
+Rebuild all eligibility checks after jitter. Always split the two
+quality groups, even if a weaker scene has more usable forecasts.
