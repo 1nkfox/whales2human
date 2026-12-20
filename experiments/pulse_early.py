@@ -5,12 +5,12 @@ import sys
 
 import numpy as np
 from scipy.ndimage import uniform_filter1d
-from scipy.signal import sosfilt
+from scipy.signal import butter, sosfilt
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pulse_path import BAND, inputs, locate, predict, slide, snippet
 
-DEPTH = {"A": 10.2, "B": 19.1, "C": 19.4}
+DEPTH = {"A": 10.2, "B": 19.1, "C": 19.4, "D": 9.6}
 MANIFEST = Path(__file__).with_suffix(".sha256")
 GAPS = np.arange(150, 701)
 CUTS = (.65, .50, .75, None)
@@ -38,9 +38,34 @@ def agreement(waves, starts, extra):
                      weakest(extra, -1)])
 
 
-def measure(data, depth, details):
+def challenge(bands, t, first, lag, extra, counts):
+    """After scoring, allow the common gap to vary freely in either sign."""
+    starts = t+np.r_[0, first]
+    weak, free = [], []
+    for waves in bands:
+        # Lags 98..702. Maximize absolute value within ±2 before taking minimum.
+        dots = np.array([slide(y, s+400, -snippet(y, s), 302)[0]
+                         for y, s in zip(waves, starts)])
+        weak.append(min(dots[np.arange(4), lag-98+np.array([0, extra, extra, extra])]))
+        bank = np.lib.stride_tricks.sliding_window_view(abs(dots), 5, axis=1)
+        free.append(bank.max(axis=2).min(axis=0).max())
+    if min(weak) < .75:
+        return
+    counts[0] += 1
+    if max(free) >= .65:
+        return
+    counts[1] += 1
+    second = locate(bands[0], t+lag)
+    if second is None or min(second-first) < 5 or max(abs(second-first-extra)) > 2:
+        return
+    counts[2] += 1
+    print("case", t, lag, extra, *first, *second, *[f"{x:.6f}" for x in weak+free])
+
+
+def measure(data, depth, details, stress):
     waves = [sosfilt(BAND, row) for row in data]
     extra = np.rint(predict(GAPS, depth)).astype(int)
+    passed, bands = [0, 0, 0], [waves]
     n = matched = 0
     centers, scores, curves = [], [], []
     for t in triggers(waves[0]):
@@ -59,12 +84,19 @@ def measure(data, depth, details):
         best = signals[:, win].max(axis=1)
         scores.append(best)
         curves.append(signals[0])
+        at = np.argmax(signals[0, win])
+        if stress and best[0] >= .65:
+            if len(bands) == 1:
+                wide = butter(3, [2000, 35000], fs=100000, btype="bandpass", output="sos")
+                bands.append([sosfilt(wide, row) for row in data])
+            challenge(bands, t, first, GAPS[win][at], extra[win][at], passed)
         if details:
-            at = np.argmax(signals[0, win])
             print("early", t, *first, e, GAPS[win][at], extra[win][at],
                   *[f"{v:.7f}" for v in best], int(best[0] >= .65))
     k = len(scores)
     print("trigger matched issued", n, matched, k)
+    if stress:
+        print("two bands, free gap excluded, second located", *passed)
     if not k:
         return 0, None
     scores, curves = np.array(scores), np.array(curves)
@@ -83,11 +115,19 @@ def measure(data, depth, details):
     return k, np.array(out)
 
 
+def recordings(args):
+    if not args.reuse:
+        yield from inputs(args.root, False, args.download, MANIFEST, DEPTH)
+        return
+    for stem, pilot in [("pulse_path", False), ("pulse_path", True), ("pulse_direction", False)]:
+        yield from inputs(args.root, pilot, args.download, MANIFEST.with_name(stem+".sha256"), DEPTH)
+
+
 def run(args):
     days = {}
-    for day, buoy, data in inputs(args.root, False, args.download, MANIFEST, DEPTH):
+    for day, buoy, data in recordings(args):
         print(day, buoy, flush=True)
-        count, row = measure(data, DEPTH[buoy], args.details)
+        count, row = measure(data, DEPTH[buoy], args.details, args.challenge)
         if count >= 10:
             days.setdefault(day, []).append(row)
     if not days:
@@ -106,4 +146,6 @@ if __name__ == "__main__":
     parser.add_argument("root", type=Path)
     parser.add_argument("--download", action="store_true", help="retrieve missing S09 slices")
     parser.add_argument("--details", action="store_true", help="sample index, offsets, E, best gap, extra, scores and hit")
+    parser.add_argument("--challenge", action="store_true", help="stress test early hits after scoring")
+    parser.add_argument("--reuse", action="store_true", help="exploratory replay on the 15 earlier dates only")
     run(parser.parse_args())
