@@ -228,6 +228,30 @@ def ridge(train, test, y):
     return y.mean() + (test - center) @ (b / scale), b[-1] / scale[-1]
 
 
+def transfer_checks(trials, blocks, cue, errors, sound, y, slope):
+    """Post-hoc sensitivity of the fixed 2016 predictions to a single stretch."""
+    i = np.concatenate(blocks)
+    fastest = i[cue[i].argmax()]
+    keep = i[i != fastest]
+    means = errors[keep, 1:].mean(axis=0)
+    print(f"Omit row {trials[fastest].row}: cue SD {cue[keep].std():.4f}, "
+          f"gain {1-means[1]/means[0]:+.3%}")
+    gains = []
+    for block in blocks:
+        history, tempo = errors[np.setdiff1d(i, block), 1:].mean(axis=0)
+        gains.append(1 - tempo / history)
+    print(f"Omit one of {len(blocks)} stretches: {min(gains):+.3%} to {max(gains):+.3%}")
+    # Each cyclic order changes one term of the fitted linear predictor.
+    losses = []
+    for block in blocks:
+        e = sound[block] - y[block]
+        c = cue[block]
+        losses.append([np.sum((e + slope * (np.roll(c, k) - c))**2) for k in range(len(c))])
+    total = [sum(parts) for parts in product(*losses)]
+    tail = sum(loss <= total[0] + 1e-12 for loss in total)
+    print(f"Transfer-only rotations as good: {tail}/{len(total)}")
+
+
 def evaluate(trials, transfer, variant=0, draws=0, events=False, group_sender=False):
     """Fit on other wearer groups, or all development rows for a transfer."""
     tag = np.array([s.tag for s in trials])
@@ -316,6 +340,8 @@ def evaluate(trials, transfer, variant=0, draws=0, events=False, group_sender=Fa
     print(f"Local rotations: {sum(scored[g].sum() for g in runs)} scored in multi-case stretches, "
           f"mean MSE {np.mean(rotated):.8f}, as good {tail}/{draws}, "
           f"corrected tail {(1+tail)/(1+draws):.3f}")
+    if transfer:
+        transfer_checks(trials, [g for g in blocks if scored[g[0]]], cue, errors, sound, y, slope)
     if events:
         print("tag,row,tick,tempo_log2,s01,s01_clear,other_tag,partner_row,observed,persistence,history,with_tempo,"
               "history_sq_error,tempo_sq_error")
