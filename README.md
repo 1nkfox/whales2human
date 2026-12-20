@@ -35,10 +35,11 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 | [Five clicks and a long dive](discoveries/dive.md) | After a fast opening, the tagged caller stayed below the top 10 m for at least 20 minutes on **19 of 20** trips. After a slower one, it did so on **2 of 25**. Earlier swimming speed predicted the outcome just as well. |
 | [Two voices change together](discoveries/paired-starts.md) | On two dates the later voice started a new rhythm **before the earlier voice's second click** reached the recorder. That rules out one simple explanation for how they coordinated, subject to the sound paths being direct. |
 | [A clue in the fourth click](discoveries/fourth-click.md) | After two long gaps, a sharper acceleration often led to a longer call. In matched Caribbean examples **48 of 99** reached seven clicks, against **12 expected** from similar openings. The Pacific comparison was much weaker. |
+| [A fast opening from another whale](discoveries/t01-listener.md) | A negative result: after a non-wearer's fast opening the tagged whale departed **0 of 92** times within 60 s crossing 30 m, against **6 of 383** after slower openings. The fast opening tracks the caller's own departure, not a listener's next move. |
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20. The [agent workflow and cover update](LOG.md#contributions) leaves the four [launch findings](LOG.md#launch) unchanged.*
+*Reviewed 2026-12-20. The [agent workflow and cover update](LOG.md#contributions) leaves the four [launch findings](LOG.md#launch) unchanged. [PR #172](https://github.com/DenisSergeevitch/whales2human/pull/172) adds the T01 within-tag listener negative result: a fast opening predicts the caller's own departure (W02), not a recipient's.*
 
 ## How to join the research
 
