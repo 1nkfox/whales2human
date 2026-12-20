@@ -13,10 +13,10 @@ def read(path):
         return list(csv.DictReader(f))
 
 
-def write(path, rows):
+def write(path, rows, *, newline="\r\n"):
     path.parent.mkdir(exist_ok=True, parents=True)
     with path.open("x", newline="", encoding="utf-8") as stream:
-        w = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        w = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator=newline)
         w.writeheader()
         w.writerows(rows)
 
@@ -27,32 +27,44 @@ def group_summary(pairs):
                 neither=sum(not a and not b for a, b in pairs))
 
 
-def score(layout, labels):
+def ratings(layout, labels):
+    """Validate complete ID coverage, statuses and central-minute arrivals."""
     valid_ids = {r["clip_id"] for r in layout}
     if len(valid_ids) != len(layout):
         raise ValueError("Duplicate key")
     keyed = {r["clip_id"]: r for r in labels}
     if len(keyed) != len(labels) or set(keyed) != valid_ids:
         raise ValueError("The form must retain all original IDs exactly once")
-    cells = defaultdict(dict)
-    statuses = Counter()
     for job in layout:
         cid = job["clip_id"]
         row = keyed[cid]
         status = row["status"].strip()
         if status not in {"COMPLETE", "PENDING", "UNCLEAR", "NO_AUDIO"}:
             raise ValueError(f"{cid}: invalid status")
-        statuses[status] += 1
         if status != "COMPLETE":
             if row["fifths_s"].strip():
                 raise ValueError(f"{cid}: record marks only for COMPLETE clips")
+            yield job, status, []
             continue
         points = [D(x) for x in row["fifths_s"].split()]
         if any(not x.is_finite() or not D(5) <= x < D(65) for x in points):
             raise ValueError(f"{cid}: mark must be in [5, 65)")
-        retained = {int(x) for x in job["kept_seconds"].split()}
-        choice = any(int(x - 5) in retained for x in points)
-        cells[job["event"]][job["window"]] = (bool(points), choice)
+        yield job, status, points
+
+
+def in_mask(points, mask):
+    retained = set(map(int, mask.split()))
+    return any(int(x - 5) in retained for x in points)
+
+
+def score(layout, labels):
+    cells = defaultdict(dict)
+    statuses = Counter()
+    for job, status, points in ratings(layout, labels):
+        statuses[status] += 1
+        if status == "COMPLETE":
+            choice = in_mask(points, job["kept_seconds"])
+            cells[job["event"]][job["window"]] = (bool(points), choice)
 
     def compare(left, right, i):
         return group_summary([(d[left][i], d[right][i]) for d in cells.values()
