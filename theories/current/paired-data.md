@@ -6,7 +6,15 @@ T01 · [#147](https://github.com/DenisSergeevitch/whales2human/pull/147) · @orm
 
 Prepare a data request and a prospective test for T01. Separate useful array, video and simultaneous tag records. Specify a blinded coverage check, timing, outcome, history comparison, failure and withholding rules before new data. Existing F05 and W02 results are known. No new data access, contact or scoring. An owner could run the frozen check privately.
 
-## Proposed request to a data steward
+## Why screen before requesting outcomes?
+
+The [paired descent check](paired-descent.md) retained one fast and five
+slow windows. No date had both tempos after screening. The two 119 tags
+share a development date and cannot qualify as a fresh encounter.
+An array may help identify direct arrivals. A paired movement test also
+requires independent evidence of the source and both animals’ motion.
+
+## Draft request to a data steward (unsent)
 
 Could you share a blinded inventory of existing simultaneous recordings, or
 run a frozen analysis locally? One opaque group key per independent encounter
@@ -23,7 +31,7 @@ This is a draft request. No contact or field intervention has taken place.
 
 - [Jacobs et al. S06](../../SOURCES.md#s06-depth-and-posture) describes four further
   array deployments available on request. Check direct paths and match dates
-  to tag deployments first. Array data alone cannot establish listener depth.
+  to tag deployments first. Array access alone establishes neither the direct path nor listener depth.
 - [Adam et al. S147M](../../SOURCES.md#s147m-mauritius) describe 25 h 33 min of
   audio and video from 2017–18. Ask about onset annotations, visibility and
   acoustic attribution. Surface approaches could support a different outcome.
