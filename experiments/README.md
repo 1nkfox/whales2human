@@ -989,6 +989,49 @@ All inputs are SHA-256 checked. Tested on Python 3.14.8.
 a switch, revisits the earlier entry forecast and audits source assignments
 on two receivers and in audio. [Verdict and limitations](../theories/failed/sustained-lead.md).
 
+## Same or different caller
+
+[T-158](../theories/current/partner-switch.md) · [Plan](partner-switch-plan.md) ·
+[Post hoc checks](partner-switch-check.md) · [Code](partner_switch.py).
+Python 3.11+ standard library, tested with 3.14.7. Use an external
+`D` as in [Start with one file](#start-with-one-file). Only the two
+CSV files below are needed for development. For transfer also download
+the original [S05](../SOURCES.md#s05-birth-encounter) Haifa CSV as
+`$D/S05/Haifa_annotations.csv`. No manual labeling. The script checks
+the [S19A](../SOURCES.md#s19a-retagged-deployment),
+[S58B](../SOURCES.md#s58b-spectral-labels) and S05 hashes.
+
+```sh
+mkdir -p "$D/S05"
+f=dswp-2014-2016-retagged-maor-2025.csv
+curl -fLsS "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f" -o "$D/$f"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/coda-vowel-phonology/be751b8761c87813754dba10ad7068a9e71367c0/codamd.csv -o "$D/codamd.csv"
+python3 -I experiments/partner_switch.py "$D"
+python3 -I experiments/partner_switch.py "$D" --transfer --details > "$D/partners.txt"
+```
+
+Expect no direct tag contrasts. Mean same vs other absolute errors
+in ms are 35.283758 vs 40.355607 on 24 development comparisons.
+The additional 2016 tag gives zero and the birth recording gives
+57.446976 vs 55.022042 on 528. The last-answer exclusion leaves
+13 and 498. Of 76 pairs passing the strict clock check, just
+`sw078c001_780` rows 1478 and 1480 have two different local numbers.
+
+- `credit` reports cross-tag links. `label_audit` gives pair counts
+  per date, with absent keys zero. `split` lists each role conflict
+  and a close-pair flag. `clock` gives shift (s), receiving REC, two
+  receiving and two focal rows, split flag, other link count and
+  absolute residuals (ms). All rows include the header as row 1.
+- `flow` reports exclusions before matching. In `selection`, prior,
+  neither, only_same, only_other, unassigned and scored are mutually
+  exclusive. Pulse and reuse checks describe scored cases.
+- Each `case` gives test, date, REC, current A and B rows, last B,
+  same A and B, other A and B, target, four predictions then four
+  absolute errors (same, other, closest, repeat B) in ms. A miss
+  versus the other role has first error greater than second. Last
+  four flags indicate no recency advantage, 20 ms match, 500 ms
+  margin and pulse check (unavailable at birth). No model fitting.
+
 ## Paired opening test
 
 [Plan](paired-opening-plan.md) · [analysis](paired_opening.py) · [results](../theories/current/paired-opening.md).
