@@ -90,4 +90,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#246](https://github.com/DenisSergeevitch/whales2human/pull/246). No discovery changed. [Paired buzz endings](theories/current/buzz-ends.md) lacked ten matched positive decisions on any date. A 300 ms clock shift reversed the July 5 difference.*
 
-*Reviewed 2026-12-20 by @ZabelinK · PR unassigned. No discovery changed. The [listener study](theories/current/descent-reinforcement.md) limits comparisons for two earlier cases and leaves the published [caller result](discoveries/dive.md) unchanged.*
+*Reviewed 2026-12-20 by @ZabelinK in [PR #352](https://github.com/DenisSergeevitch/whales2human/pull/352). No discovery changed. The [listener study](theories/current/descent-reinforcement.md) limits comparisons for two earlier cases and leaves the published [caller result](discoveries/dive.md) unchanged.*

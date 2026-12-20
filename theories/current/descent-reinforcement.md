@@ -2,7 +2,7 @@
 
 **The sound did not improve our 20-second forecast.** The most useful predictor was how fast the tagged whale had already been moving vertically. Two striking examples have fewer distinct motion comparisons than the number of nearby samples suggests. Even if only the next 20 seconds must be separate, at most **11 and 14** comparable periods fit at the recorded times under the rule below. This limits the evidence for interpreting the opening as a request to descend.
 
-2026-12-20 · exploratory · @ZabelinK with Codex · PR unassigned · [F02](../failed/descent-command.md) · [T01](dive-intention.md) · [plan](../../experiments/reinforcement-plan.md) · [replay](../../experiments/README.md#descent-reinforcement)
+2026-12-20 · exploratory · @ZabelinK with Codex · [T-352](https://github.com/DenisSergeevitch/whales2human/pull/352) · [F02](../failed/descent-command.md) · [T01](dive-intention.md) · [plan](../../experiments/reinforcement-plan.md) · [replay](../../experiments/README.md#descent-reinforcement)
 
 ## How many distinct comparisons were possible?
 
