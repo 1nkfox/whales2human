@@ -46,5 +46,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-216 · Regular activity on a second tag](regular-time.md) | Small gains against motion and feeding context lost to B history on two pairs. | Require measured range and enough low-activity minutes. |
 | [T02 · One more mark](next-click-mark.md) | Neither phase nor pace improved continuation forecasts by 0.005. The small pace gain reversed on refitting without one day. | Separate an annotation boundary from an actual stop with independent continuous coverage. |
 | [T-236 Mid-buzz travel](mid-buzz.md) | Reducing the depth change forecast after a rise on another tag worsened error on all three dates. | Measure arrivals and follow movement past the end of the pursuit. |
+| [T-PRNUM · Paired stay-down](paired-stay.md) | After 8 fast openings by an identified caller, the other tagged whale stayed down 8 times. Its own descent already explained 10 of 12 cases (stratified p = 0.25). | Find recipients that are not yet descending when the call arrives. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

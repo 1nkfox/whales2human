@@ -77,6 +77,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @weals-theater with OpenAI Codex · [#227](https://github.com/DenisSergeevitch/whales2human/pull/227) | [T-227](theories/failed/vertical-pace.md) | Reuse [S01](#s01-dominica-dialogues) onsets, intervals and local roles, [S06](#s06-depth-and-posture) pressure and pitch, and [S19A](#s19a-retagged-deployment) focal flags on [T-49](theories/current/convergence.md) pairs. Forecast B’s depth from recent motion and A’s earlier pace. Same recordings. Check contested credits from [#71](https://github.com/DenisSergeevitch/whales2human/pull/71) separately. |
 | 2026-12-20 | @TeaOwl [#236](https://github.com/DenisSergeevitch/whales2human/pull/236) | [T-236 Mid-buzz travel](theories/failed/mid-buzz.md) | Reuse [S101B](#s101b-buzz-tables) buzzes and half-second rates and depths on seven tags with [S101T](#s101t-paired-tag-times), [S95T](#s95t-norway-deployment-clocks) and [S148M](#s148m-norwegian-minute-records) offsets via [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). Match earlier rates to later vertical movement. |
 | 2026-12-20 | @weals-theater · [#242](https://github.com/DenisSergeevitch/whales2human/pull/242) | [One more mark](theories/failed/next-click-mark.md) | Reuse of [S01](#s01-dominica-dialogues) Sharma et al., DSWP and CETI, [S19A](#s19a-retagged-deployment) Assayag et al. (sw103a) and [S04](#s04-may-recordings) Gubnitsky et al. for local roles, click times and row boundaries. [#217](https://github.com/DenisSergeevitch/whales2human/pull/217) offsets for a retrospective check. No new encounters. |
+| 2026-12-20 | @OWNER · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) | [T-PRNUM](theories/failed/paired-stay.md) | Reuse [S01](#s01-dominica-dialogues) dialogue roles, `TsTo`, click counts and gaps, with the `DominicaCodas.csv` `Date` column for tag dates. Reuse [S19A](#s19a-retagged-deployment) `Tag` and `codaNUM2018` only for the date join. Reuse [S06](#s06-depth-and-posture) v2 10 Hz pressure for 106a, 106b, 119a, 119b, 078a, 078b, 078c, 090a, 090b, 091a, 091b, 100a and 100b. [S18](#s18-tag-fields) is used to interpret `fs`. Derived: cross-tag clock offsets from coda links, trailing-median depth, descent flags, 20-min stay-down outcomes and 12 recipient cases. Checksums added for 091a, 091b, 100a, 100b and the S19A table. Same recordings, no new observations, no data redistributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -134,6 +135,8 @@ We aligned 10 Hz pressure and orientation measurements with S01. We filtered dep
 The [W03 array test](theories/failed/vertical-order.md) uses the same team's separate vertical array in the v2 release, all 30 deployment 1 multichannel WAV files from 13 April 2018. [Input names and SHA-256](experiments/vertical.sha256). The published methods describe five hydrophones spaced at 20 m and use 1,536 m/s for propagation calculations. We use this as a nominal benchmark. Filtering, pulse matching, timing bounds and exclusions are ours. No source audio included.
 
 [T-58](theories/current/spectral-entry.md) uses pressure and pitch at 10 Hz for seven W02 development tags and `sw16_103aprh10.mat` from the same v2 archive, SHA-256 `5a6a8e10032a2e332dacbd10a29df5ffca0023308f6287500fb1381a1717171d`. We computed levels and two-second changes, aligned by file time.
+
+[T-PRNUM](theories/failed/paired-stay.md) uses `p` and `fs` from the 13 pair-date 10 Hz files listed in the use log. It adds SHA-256 values for `sw15_091aprh10.mat`, `sw15_091bprh10.mat`, `sw15_100aprh10.mat` and `sw15_100bprh10.mat` to [inputs.sha256](experiments/inputs.sha256). The 2016 files `sw16_133aprh10.mat` and `sw16_133bprh13.mat` (12.5 Hz) were excluded before scoring. No sensor traces are included.
 
 ## S07 WhAM clips
 
@@ -236,6 +239,8 @@ SHA-256 `e3fc6b402eeafa94a168ed215255255ed3d3acbeef2d65abe54312526b42a899`,
 for coda number, focal flag and wearer name. No tables redistributed.
 
 [T-227](theories/failed/vertical-pace.md) reuses those six tag views and the T-49 joins (Tag, TsTo, nClicks, ICI1–4 and Focal). Keep 53 spaced links with one corroborated focal view and one corroborated non-focal view. No new sample or independent identity check.
+
+[T-PRNUM](theories/failed/paired-stay.md) uses only `Tag` and `codaNUM2018` from this table. It joins them to the S01 `DominicaCodas.csv` `Date` column to date each tag. Roles and times come from S01.
 
 ## S58B Spectral labels
 

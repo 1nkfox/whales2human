@@ -1811,3 +1811,27 @@ O="$D/mark-out"
 Both calculators check input fingerprints. Expect three synthetic tests and the prefix checks to pass. Expect 360 decisions with 185 continuations, probability differences below 1e-7, and 37/37 matching endpoints. In summary.txt the two changes and gains are phase then pace. On S01 expect 296 decisions with history Brier .052710, phase .053684 and pace .050554. The log includes sheet exclusions, counts of failed positions, all dated scores, reversals, refits and controls. In pairs.txt cue1 is phase and cue2 is pace.
 
 Join the two headerless tables by excerpt and B row. Fields are excerpt, B row, k, A row, A click index, continued (1 if yes), phase sign, pace sign, then probabilities from position, history, phase and pace, then clean prefix (1 if yes). Rows include the header and click indices start at one. For an optional historical check, append the cases TSV from the [#231 replay](https://github.com/weals-theater/whales2human/blob/111a49ee840b5cb2b0aebac48421f835f0f44fe0/experiments/README.md#one-click-inside-a-completed-gap) as a third argument to mark_verify.py. The main replay has no dependency on that branch.
+## Paired stay-down
+
+[T-PRNUM report](../theories/failed/paired-stay.md) · [plan](paired-stay-plan.md) ·
+[script](paired_stay.py) · [independent check](paired_stay_check.py)
+
+Keep the [S01 CSVs](#start-with-one-file) (`sperm-whale-dialogues.csv` and `DominicaCodas.csv`) in `$D/S01`. Put the [S19A table](../SOURCES.md#s19a-retagged-deployment) in `$D/S19A`. From [Jacobs et al. v2](../SOURCES.md#s06-depth-and-posture), download these 13 `prh10.mat` files manually to `$D/S06`: 106a, 106b, 119a, 119b (`sw14_`), and 078a, 078b, 078c, 090a, 090b, 091a, 091b, 100a, 100b (`sw15_`). Both scripts verify every input against [inputs.sha256](inputs.sha256). No manual steps. Tested with Python 3.12, NumPy 2.2.2 and SciPy 1.15.2.
+
+```sh
+python3 -m venv "$D/stay-env"
+"$D/stay-env/bin/python" -m pip install numpy==2.2.2 scipy==1.15.2
+"$D/stay-env/bin/python" -I experiments/paired_stay.py "$D"
+"$D/stay-env/bin/python" -I experiments/paired_stay_check.py "$D"
+```
+
+Expected output:
+
+- 109 flagged duplicate rows.
+- Offsets −1870.161 (119), −2466.838 (078a→c), −1449.714 (090) and −2000.202 s (091). 106, 078a→b, 078b→c and 100 have no anchor.
+- 665 caller candidates, 31 caller events and 9 blocked.
+- 38 recipient candidates, 12 scored.
+- Primary: fast 8/8 away and slower 0/4 away. Sound 12, descent 10. Within-tag p 0.1000000000, stratified p 0.2500000000.
+- Later-tag caller control: 9/10 against 6.3333, p 0.1111111111.
+
+`EVENT` lines give caller tag, S01 row (header is row 1), date, fast, descending and away. `CASE` lines give caller tag, row, recipient tag, fast, recipient descending, caller descending and recipient away. The check also prints the 10 duplicate-blocked cases (`blocked duplicate`) and exact fractions for each p value. `--test` runs only the built-in check that samples after the cutoff cannot change depth or the descent flag.
