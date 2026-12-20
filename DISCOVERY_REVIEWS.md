@@ -62,4 +62,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #164](https://github.com/DenisSergeevitch/whales2human/pull/164). No discovery changed. [Two instruments on one whale](theories/failed/two-tags.md) agreed on 558 of 558 overlapping minutes.*
 
+*Reviewed 2026-12-20 in [PR #174](https://github.com/DenisSergeevitch/whales2human/pull/174). No discovery changed. The [four-minute ascent forecast](theories/failed/gulf-ascent.md) worsened for all three whales on the Gulf plot.*
+
 *Reviewed 2026-12-20 in [#189](https://github.com/DenisSergeevitch/whales2human/pull/189). No discovery changed. The [T-189 identity-coda test](theories/failed/identity-reply.md) found that a 1+1+3 call did not help forecast when the other whale would call next (−0.0007 log10 error over seven dates, 349/1,000 shuffles as good). A post hoc review correction screens disputed wearer credits before splitting by wearer, and the verdict is unchanged.*

@@ -64,6 +64,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #137](https://github.com/DenisSergeevitch/whales2human/pull/137) | [T-137](theories/failed/sparring-tempo.md) | [S130](#s130-mauritius-sparring) · Reuse the two panels of [#130](https://github.com/DenisSergeevitch/whales2human/pull/130), add S3b and S5b, check both directions, gap changes and timing uncertainty. Compare scene 8 with the [reviewer’s timestamp result](https://github.com/DenisSergeevitch/whales2human/pull/137#pullrequestreview-6431635585). |
 | 2026-12-20 | @TeaOwl [#156](https://github.com/DenisSergeevitch/whales2human/pull/156) | [T-156](theories/failed/timing-risk.md) | Reused [S01](#s01-dominica-dialogues) as in [#88](https://github.com/DenisSergeevitch/whales2human/pull/88). Same seven development tags and triples. Converted gap errors to large misses and rotated risk flags within recording and role pair. No new data. |
 | 2026-12-20 | @vezmenov · [PR #164](https://github.com/DenisSergeevitch/whales2human/pull/164) | [T-95 source check](theories/failed/two-tags.md) | [S160W](#s160w-norway-2019-paired-tags), [S164F](#s164f-double-deployments) · Verify double deployments and flag overlapping minute labels in both directions. |
+| 2026-12-20 | @vezmenov · [PR #174](https://github.com/DenisSergeevitch/whales2human/pull/174) | [T-174](theories/failed/gulf-ascent.md) | [S160W](#s160w-norway-2019-paired-tags), [S174G](#s174g-gulf-trio) · Transfer Norwegian ascent forecasts to a 2002 SWSS trio using colored curves and candidate creak symbols. |
 | 2026-12-20 | @Takexito · [#189](https://github.com/DenisSergeevitch/whales2human/pull/189) | [T-189](theories/failed/identity-reply.md) | Reuse [S19A](#s19a-retagged-deployment) `Tag`, `REC`, `Whale`, `TsTo`, `nClicks`, intervals and `guy_coda_type` on one tag for each of the seven [S01](#s01-dominica-dialogues) development dates and six later dates. Local roles, last-click times and recipient latencies are computed by us. Reuse [S05](#s05-birth-encounter) Haifa `Recording`, `SegmentWhale`, `TfS` and intervals, with our ICI-ratio 1+1+3 label calibrated on S19A labels only. [S24G](#s24g-identity-cues) and [S02](#s02-pacific-codas) (Hersh et al.) are cited for the identity-coda premise. No S02 data used. No source rows redistributed. |
 | 2026-12-20 | @Takexito · [#189](https://github.com/DenisSergeevitch/whales2human/pull/189) | [T-189 wearer split](theories/failed/identity-reply.md#what-this-cannot-exclude) | Post hoc review correction. Reuse [S19A](#s19a-retagged-deployment) `Tag`, `Whale`, `nClicks` and intervals on **all** tag views, including the alternate views 106b, 114a, 119a, 078b, 078c, 090a, 091a, 100a and 133a, only to flag role-1 rows with equal length and all gaps within 2 ms across tags on a date. The method follows [latest-gap](theories/failed/latest-gap.md#checking-both-tags) ([#21](https://github.com/DenisSergeevitch/whales2human/pull/21)). No new external material. No source rows redistributed. |
 | 2026-12-20 | @Takexito · [#189](https://github.com/DenisSergeevitch/whales2human/pull/189) | [T-189 exclusion rule](theories/failed/identity-reply.md#exclusions-reconciled) | Post hoc review correction. Same [S19A](#s19a-retagged-deployment) and [S05](#s05-birth-encounter) columns and rows as the T-189 row above, rerun with the plan's step-3 exclusion rule as a sensitivity and with the extra conservative screen counted separately. No new external material. No source rows redistributed. |
@@ -460,6 +461,41 @@ Link only. No raw tracks, code or tables redistributed.
   depth_first, BUZZ_pres and both analysis masks for 241a/b, 244a and
   245a, 248a/b, 250a/b, 255b/c and 259a/b. Compare the nearest and
   completed minutes, keeping each paired deployment together.
+
+  Reuse [#160](https://github.com/DenisSergeevitch/whales2human/pull/160)
+  for [T-174](theories/failed/gulf-ascent.md). Use datetime, ind,
+  depth_first, BUZZ_pres and both analysis masks on 241a/b, 244a and
+  245a, 255b/c and 259a/b to train and check ascent predictions.
+
+## S174G Gulf trio
+
+- **Ann E. Jochens and Douglas C. Biggs** (eds., 2003), [Sperm Whale
+  Seismic Study in the Gulf of Mexico, Annual Report, Year 1](https://espis.boem.gov/final%20reports/3041.pdf),
+  OCS Study MMS 2003-069. Credit the SWSS field teams and **Peter
+  Tyack, Mark Johnson and Patrick Miller** at WHOI for the tagged
+  observations and analysis in §5.7. Table 3.2.2, text on pp. 115–116
+  and Figure 5.7.6 on p. 119 (PDF page 128). SHA-256
+  `d63abe59950191c69c88b3d9500b35614ffcc755d3626155e0e7b362204ed8e3`.
+  [T-174](theories/failed/gulf-ascent.md) reads three depth traces
+  and candidate creak symbols on 11 September 2002 from Im12, SHA-256
+  `9502e0911167d043dd2e4a719bbc9123f0108d2c0b50a43028877f582d7ba528`.
+- **Patrick J. O. Miller et al.** (2009), [Using at-sea experiments to
+  study the effects of airguns on the foraging behavior of sperm whales
+  in the Gulf of Mexico](https://doi.org/10.1016/j.dsr.2009.02.008).
+  [Author PDF](https://www.marinebioacoustics.com/files/2009/Miller_et_al_2009.pdf)
+  SHA-256 `3a0621d8abd590db467b40229a243eba8f4c9ee70bb5c5c414ccc4322e15b016`.
+  Table 1, experiment 2, for simultaneous devices and shared exposure
+  interval. Use local time. No track coordinates used.
+- **John Hildebrand et al.** (2012), [Passive acoustic monitoring of
+  cetaceans in the northern Gulf of Mexico during 2010–2011](https://www.cetus.ucsd.edu/docs/reports/HildebrandNRDA-July2012.pdf),
+  Scripps, WhaleAcoustics and St Andrews, July report #20105138.
+  SHA-256 `2ac583b3daf12801f219753bdebdc572f39524a7354894a5c5e0f49c2aa64669`.
+  Figure 8 and p. 11 reuse earlier SWSS records. Check simultaneous
+  assignment of 254a/b/c. Do not equate the report title with recording
+  dates or transfer time boundaries between plots.
+- Publicly readable reports and author copy. Separate figure and data
+  reuse rights unclear. Link only. No PDFs, images or digitized series
+  included.
 
 ## S164F Double deployments
 
