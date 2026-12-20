@@ -90,3 +90,26 @@ with full shifted support. Omit a date from the mean of predictions
 to check influence. Rotate on informative (both labels present)
 records only, since a constant sequence cannot change. Use unscaled
 differences of the archived tag A vectors.
+
+## After first score, before challenges
+
+Code 2ca6bff. Mean squared log error .267901 → .272095 in
+development and .253726 → .246641 on 15 transfer cases. Rotation
+tails .881 and .033. The latter includes refitting under changed
+development labels. Only three development dates had five of each
+label. Both one-second clock shifts reversed the transfer gain.
+No promotion. Investigate how much the single-date gain depends on
+one recording, and whether it is surprising conditional on training.
+
+1. With training and coefficients fixed, enumerate all possible
+   circular offsets of the transfer labels within each mixed REC,
+   including the original. Drop each transfer REC in turn and report
+   gain separately for fresh versus older.
+2. Keep the primary rows fixed. As retrospective attribution checks,
+   remove opportunities with an A lead ≤100 ms, and those whose B
+   series matches a same-day wearer series on another S01 tag (same
+   length, every gap within 2 ms), or whose A series has the same
+   pattern as a wearer mark within one second on this tag. Refit.
+   This uses full annotations solely for the sensitivity check.
+   Also leave out the largest development date entirely, refitting
+   for transfer. Keep all original scores.
