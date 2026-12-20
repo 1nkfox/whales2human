@@ -173,7 +173,30 @@ def intervals(name, rows, details, original=None):
     return observed
 
 
-def audit(dominica, birth, details):
+def package_fields(name, rows):
+    """Recount the eight EXPECT quantities using the package's narrower controls."""
+    groups = defaultdict(list)
+    for r in rows:
+        groups[r.rec, r.label].append(r)
+    ratios, lags, next_hits = [], [], []
+    for group in groups.values():
+        pairs = [(p, q, q.start-p.end) for p, q in pairwise(
+            sorted(group, key=lambda r: (r.start, r.line))) if q.start > p.end]
+        base = [t for p, q, t in pairs if p.state in ("out", "abstain") and len(p.gaps) >= 2]
+        comparison = median(base) if base else None
+        for p, q, t in pairs:
+            if p.state == "hit":
+                next_hits.append(q.state == "hit")
+                if comparison:
+                    lags.append(t)
+                    ratios.append(t/comparison)
+    print("package", name, "scored/above/ratio/lag_s/<300/<600/next_hit/next_total",
+          len(lags), sum(r > 1 for r in ratios), fmt(ratios), f"{median(lags)/NS:.7f}",
+          sum(t < 300_000_000 for t in lags), sum(t < 600_000_000 for t in lags),
+          sum(next_hits), len(next_hits))
+
+
+def audit(dominica, birth, details, package=False):
     s01, s05 = list(read(dominica, "dominica")), list(read(birth, "birth"))
     counts = Counter(r.tag for r in s01)
     views = defaultdict(list)
@@ -221,6 +244,10 @@ def audit(dominica, birth, details):
         intervals(key+"-cross", cross, details)
         reconstructed = intervals(key+"-both", both, details)
         if empty:
+            if package:
+                package_fields("S01", both)
+                package_fields("S01-restored", cross)
+                package_fields("S05", s05)
             for a, b in dropped:
                 print("window", a.line, b.line, len(a.gaps)+1,
                       "clearance ns", max(a.start, b.start)-min(a.end, b.end))
@@ -234,5 +261,6 @@ if __name__ == "__main__":
     parser.add_argument("dominica", type=Path)
     parser.add_argument("birth", type=Path)
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--package", action="store_true", help="Also print the #173 verifier fields")
     args = parser.parse_args()
-    audit(args.dominica, args.birth, args.details)
+    audit(args.dominica, args.birth, args.details, args.package)

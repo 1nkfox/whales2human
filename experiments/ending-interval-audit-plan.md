@@ -168,3 +168,21 @@ verified examples with recursive joining. Recompute the moved scores
 from the full assignments. Include a small local example if possible,
 and report how much each segment can change the total, holding peer
 sets fixed. Do not select or recommend an alternative labeling.
+
+## Which links would merit a blind check first?
+
+After scoring: the supplied score retains 144/179, the segment-total
+minimum is 73/179. A three-link change in segment 292 gives 138/179.
+Only segments 287, 292 and 294 can reduce the score, by at most 37,
+28 and 6 sixths respectively. Row 2742 appears as a peer 20 times
+and has net weight −37 sixths. Does the possibility of dropping to
+half depend on changing the short/long status of one particular row?
+
+For each nonfinal predecessor in those three segments with nonzero
+weight, keep only its original side of the 600 ms cutoff in addition
+to the existing segment-total constraints. Recompute the minimum
+retained score, leaving all other assignments free. Report all rows
+where that one restriction alone rules out reaching half, and whether
+it also protects 80%. Use the same recursive check and independent
+calculation. This is post hoc prioritization for audio review. A short
+link is an annotation property; listening may leave its meaning open.

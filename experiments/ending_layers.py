@@ -1,8 +1,8 @@
 """How many of S05's short links must follow W01 hits? See ending-interval-audit.md."""
 import argparse
 import importlib.util
-from collections import defaultdict
-from itertools import pairwise
+from collections import Counter, defaultdict
+from itertools import combinations, pairwise
 from pathlib import Path
 
 spec = importlib.util.spec_from_file_location("intervals", Path(__file__).with_name("ending_interval_audit.py"))
@@ -36,14 +36,14 @@ def counts(rows, edges, cutoff):
     return len(short), sum(rows[a].state == "hit" for a in short)
 
 
-def bounds(rows, edges, cutoff, fixed):
+def bounds(rows, edges, cutoff, fixed, weights):
     """Sweep successor starts. The only ends needing identities are recent unused ones."""
     starts = sorted(edges, key=lambda b: (rows[b].start, b))
     ends = sorted(edges.values(), key=lambda a: (rows[a].end, a))
     target, _ = counts(rows, edges, cutoff)
     horizon = 600*MS if fixed else cutoff
     # State: remaining recent ends, number of short links made. Each value holds
-    # the least and greatest hit counts and a path to each, using None for any old end.
+    # the least and greatest short-link weights and a path to each, using None for any old end.
     states = {((), 0): [(0, None, None)]*2}
     released = 0
     for used, b in enumerate(starts):
@@ -67,10 +67,10 @@ def bounds(rows, edges, cutoff, fixed):
                 if n > target or n+len(starts)-used-1 < target:
                     continue
                 key = (tuple(k for k in recent if k != a), n)
-                hit = int(gap < cutoff and rows[a].state == "hit")
+                reward = weights[a] if gap < cutoff else 0
                 best = following.setdefault(key, [None, None])
                 for j, path in enumerate(paths):
-                    score = path[0]+hit
+                    score = path[0]+reward
                     if best[j] is None or (score < best[j][0] if j == 0 else score > best[j][0]):
                         best[j] = (score, path, a)
         states = following
@@ -86,7 +86,9 @@ def bounds(rows, edges, cutoff, fixed):
         for b in starts:
             if assigned[b] is None:
                 assigned[b] = next(free)
-        if (set(assigned.values()) != set(ends) or counts(rows, assigned, cutoff) != (target, score)
+        earned = sum(weights[p] for b, p in assigned.items() if rows[b].start-rows[p].end < cutoff)
+        if (set(assigned.values()) != set(ends) or counts(rows, assigned, cutoff)[0] != target
+                or earned != score
                 or any(rows[p].end >= rows[b].start for b, p in assigned.items())
                 or fixed and any(band(rows[b].start-rows[p].end) != band(rows[b].start-rows[edges[b]].end)
                                  for b, p in assigned.items())):
@@ -108,19 +110,153 @@ def swaps(rows, edges):
                 yield a, b, c, d, *old, *new
 
 
+def forecasts(rows):
+    """Keep row numbers in closing.py's stable peer search, including repeat uses."""
+    group = {i: [round(x/10**9, 7) for x in r.gaps] for i, r in rows.items() if r.state != "out"}
+    pace = {i: audit.w01.opening(g) for i, g in group.items()}
+    for i, g in group.items():
+        k = next((j+1 for j in range(7, len(g)) if g[j] >= .1), None)
+        if k is None:
+            continue
+        near = []
+        for j, h in group.items():
+            if len(h) < k or max(h[7:k]) >= .1:
+                continue
+            dt = abs(sum(g[:k])-sum(h[:k]))
+            dp = abs(pace[i]-pace[j])
+            if dt <= .1 and dp <= .01:
+                near.append((dt+4*dp, j))
+        yield i, k, [j for _, j in sorted(near)[:3]]
+
+
+def rescore(rows, cases, links):
+    """Follow all short successors, even after three extra clicks. Expectation in sixths."""
+    nxt = {a: b for b, a in links.items() if rows[b].start-rows[a].end < 600*MS}
+
+    def hit(i, k):
+        left = len(rows[i].gaps)-k
+        while i in nxt:
+            i = nxt[i]
+            left += 1+len(rows[i].gaps)
+        return left <= 2
+
+    raw = matched = expected = 0
+    for i, k, peers in cases:
+        raw += hit(i, k)
+        if peers:
+            matched += hit(i, k)
+            expected += (6//len(peers))*sum(hit(j, k) for j in peers)
+    return raw, matched, expected, 6*matched-expected
+
+
+def three_links(rows, cases, edges):
+    """Post hoc, after the two-link search: replay a compact alternative in CETI23-292."""
+    # Key = successor. Change the predecessor of each of these three starts.
+    before = {4236: 4231, 4232: 4230, 4234: 4233}
+    after = {4232: 4231, 4234: 4230, 4236: 4233}
+    if (any(edges[b] != a for b, a in before.items()) or set(before) != set(after)
+            or set(before.values()) != set(after.values())
+            or any(rows[i].rec != "CETI23-292" for i in [*before, *before.values()])):
+        raise ValueError("Check example locators")
+    old, new = [], []
+    for b in sorted(before):
+        old.append(rows[b].start-rows[before[b]].end)
+        new.append(rows[b].start-rows[after[b]].end)
+        print("relink", b, before[b], after[b], old[-1], new[-1])
+    if min(new) <= 0 or sorted(map(band, old)) != sorted(map(band, new)):
+        raise ValueError("Example changes a segment total")
+    result = rescore(rows, cases, edges | after)
+    if result != (63, 56, 198, 138):
+        raise ValueError("Check three-link score")
+    print("three-link score", *result)
+
+
+def moved(segments, supplied, details):
+    rows = {i: v for group in segments.values() for i, v in group.items()}
+    edges = {b: a for group in supplied.values() for b, a in group.items()}
+    cases = list(forecasts(rows))
+    launch = rescore(rows, cases, {})
+    marked = rescore(rows, cases, edges)
+    if (len(cases), sum(bool(p) for _, _, p in cases), launch, marked) != (
+            84, 76, (79, 72, 253, 179), (64, 57, 198, 144)):
+        raise ValueError(f"Check #167 baseline: {launch} {marked}")
+    print("score: raw matched expected_sixths excess_sixths")
+    print("launch", *launch)
+    print("marked", *marked)
+    weights = Counter()
+    for i, k, peers in cases:
+        if details:
+            print("peers", i, k, *peers)
+        if peers:
+            if len(rows[i].gaps)-k <= 2:
+                weights[i] += 6
+            for j in peers:
+                if len(rows[j].gaps)-k <= 2:
+                    weights[j] -= 6//len(peers)
+    for name, group in segments.items():
+        for b in supplied[name]:
+            if len(group[b].gaps) < 2 and any(
+                    r.state != "out" and 0 < group[b].start-r.end < 600*MS for r in group.values()):
+                raise ValueError("A short successor may leave a success intact")
+    if sum(weights.values()) != launch[-1]:
+        raise ValueError("Check peer reuse")
+    for fixed in (False, True):
+        pairs = [{}, {}]
+        for name, group in sorted(segments.items()):
+            orig = supplied[name]
+            lost = sum(weights[a] for b, a in orig.items() if group[b].start-group[a].end < 600*MS)
+            changes = []
+            for side, (cost, assignment) in enumerate(bounds(group, orig, 600*MS, fixed, weights)):
+                pairs[side].update(assignment)
+                changes.append(lost-cost)
+                if details:
+                    for b in sorted(assignment):
+                        print("scorelink", name, int(fixed), side, assignment[b], b)
+            print("change_sixths", name, int(fixed), *reversed(changes))
+        for side, links in enumerate(pairs):
+            result = rescore(rows, cases, links)
+            delta = sum(weights[a] for b, a in links.items() if rows[b].start-rows[a].end < 600*MS)
+            if result[-1] != launch[-1]-delta:
+                raise ValueError("Mismatch with recursive joins")
+            print("moved", int(fixed), "min" if side else "max", *result,
+                  "retained %", f"{100*result[-1]/launch[-1]:.6f}")
+
+    # Is there a two-edge witness crossing 80% without changing any segment total?
+    witnesses = []
+    for name, group in sorted(segments.items()):
+        for (b, a), (d, c) in combinations(supplied[name].items(), 2):
+            if weights[a] == weights[c]:
+                continue
+            old = group[b].start-group[a].end, group[d].start-group[c].end
+            new = group[b].start-group[c].end, group[d].start-group[a].end
+            if min(new) <= 0 or not (min(old) < 600*MS <= max(old) and min(new) < 600*MS <= max(new)):
+                continue
+            if (old[0] < 600*MS) == (new[1] < 600*MS):
+                continue
+            result = rescore(rows, cases, {**edges, b: c, d: a})
+            if 5*result[-1] < 4*launch[-1]:
+                witnesses.append((name, a, b, c, d, *old, *new, *result))
+    print("two-edge reversals", len(witnesses))
+    if witnesses:
+        print("example", *min(witnesses))
+    three_links(rows, cases, edges)
+
+
 def run(path, details):
     segments = defaultdict(dict)
     for r in audit.read(path, "birth"):
         segments[r.rec][r.line] = r
+    supplied = {name: observed(rows) for name, rows in segments.items()}
     by_cut = defaultdict(list)
     print("segment cutoff_ms hit_links other_links short short_hit min max fixed_min fixed_max")
     for name, rows in sorted(segments.items()):
-        edges = observed(rows)
+        edges = supplied[name]
+        indicator = {a: int(rows[a].state == "hit") for a in edges.values()}
         nh = sum(rows[a].state == "hit" for a in edges.values())
         for ms in (300, 600):
             result = [nh, len(edges)-nh, *counts(rows, edges, ms*MS)]
             for fixed in (False, True):
-                for side, (score, links) in enumerate(bounds(rows, edges, ms*MS, fixed)):
+                for side, (score, links) in enumerate(bounds(rows, edges, ms*MS, fixed, indicator)):
                     result.append(score)
                     if details:
                         for b in sorted(links):
@@ -139,6 +275,7 @@ def run(path, details):
             # Percentage points, using fixed disjoint denominators.
             diff = [100*(k/h-(total-k)/other) for k in scores]
             print("omit" if omit else "all", omit or "-", ms, *values, "pp", *(f"{v:.6f}" for v in diff))
+    moved(segments, supplied, details)
 
 
 if __name__ == "__main__":
