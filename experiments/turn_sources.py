@@ -143,7 +143,7 @@ def compare(tag, other, hits, events, marks, refs, raw):
                 stress.append(rows[-1])
             print("reading", tag, a.row, b.row, x.row, y.row, e.cue, z, abs(e.cue - z), status)
             if (e.cue > 0.2) != (z > 0.2):
-                show_difference(a, b, x, y, raw)
+                show_difference(a, b, x, y, raw, refs)
     print("funnel", tag, dict(counts))
     best = max(bounds, default=None)
     print(
@@ -162,13 +162,16 @@ def compare(tag, other, hits, events, marks, refs, raw):
     return values, rows
 
 
-def show_difference(a, b, x, y, raw):
-    def change(q, r, n):
-        def spacing(c):
-            return median(float(raw[c.row][f"IPI{i}"]) for i in range(1, n + 1))
-
-        return round(abs(spacing(q) - spacing(r)), 7)
-
+def show_difference(a, b, x, y, raw, refs):
+    readings = [b, a, y, x]
+    matches = [refs[c.rec[2:6]].match(c, float("inf")) for c in readings]
+    pulses = [[float(raw[c.row][f"IPI{i}"]) for i in range(1, 6)] for c in readings]
+    print(
+        "S01 prefix rows, earlier first",
+        *[c.row if c else None for c in matches],
+        "max five-click spread",
+        round(max(max(v) - min(v) for v in pulses), 7),
+    )
     delay = abs((a.t - b.t) - (x.t - y.t)) / MS
     gap = max(abs(m - n) / MS for u, v in ((a, x), (b, y)) for m, n in zip(gaps(u), gaps(v)))
     print(
@@ -178,7 +181,11 @@ def show_difference(a, b, x, y, raw):
         gap,
         delay,
         "uncapped 3 then 5, A B",
-        *(change(u, v, n) for n in (3, 5) for u, v in ((a, b), (x, y))),
+        *(
+            round(abs(median(p[:n]) - median(q[:n])), 7)
+            for n in (3, 5)
+            for p, q in (pulses[:2], pulses[2:])
+        ),
     )
 
 
@@ -240,18 +247,23 @@ def refit_bound(base, y, test, cues):
     if den[0] <= 0:
         raise ValueError("No positive denominator bound")
     slopes = np.array([numerator - delta, numerator + delta])[:, None] / den
-    grid = np.linspace(slopes.min(), slopes.max(), 257)
 
     # Every test row shares one slope bin. Enlarge each prediction interval
     # to include all four products of a bin endpoint and a residual endpoint.
     r = mid[test] - h[test] @ u
     width = radius[test] + abs(h[test]) @ v
-    ends = grid[:, None] * (r - width), grid[:, None] * (r + width)
-    low, high = np.minimum(*ends), np.maximum(*ends)
-    a = np.expm1(f[test] + np.minimum(low[:-1], low[1:])).clip(0, 540)
-    b = np.expm1(f[test] + np.maximum(high[:-1], high[1:])).clip(0, 540)
-    floor = abs(y[test] - np.clip(y[test], a, b)).mean(axis=1).min()
-    gain = abs(y[test] - np.expm1(f[test]).clip(0, 540)).mean() - floor
+
+    def error_floor(bins):
+        grid = np.linspace(slopes.min(), slopes.max(), bins + 1)
+        ends = grid[:, None] * (r - width), grid[:, None] * (r + width)
+        low, high = np.minimum(*ends), np.maximum(*ends)
+        a = np.expm1(f[test] + np.minimum(low[:-1], low[1:])).clip(0, 540)
+        b = np.expm1(f[test] + np.maximum(high[:-1], high[1:])).clip(0, 540)
+        return abs(y[test] - np.clip(y[test], a, b)).mean(axis=1).min()
+
+    floors = {n_bins: error_floor(n_bins) for n_bins in (1, 256, 4096)}
+    assert floors[1] <= floors[256] + 1e-10 <= floors[4096] + 2e-10
+    base_error = abs(y[test] - np.expm1(f[test]).clip(0, 540)).mean()
 
     # Check the factorization against the original full fit, including mixed endpoints.
     rng = np.random.default_rng(20261220)
@@ -264,8 +276,9 @@ def refit_bound(base, y, test, cues):
         rebuilt = np.expm1(f[test] + slope * (z[test] - h[test] @ t)).clip(0, 540)
         np.testing.assert_allclose(slope, beta, atol=1e-9, rtol=0)
         np.testing.assert_allclose(rebuilt, fitted, atol=1e-9, rtol=0)
-        assert grid[0] - 1e-9 <= slope <= grid[-1] + 1e-9 and abs(y[test] - fitted).mean() >= floor - 1e-9
-    return float(gain)
+        assert slopes.min() - 1e-9 <= slope <= slopes.max() + 1e-9
+        assert abs(y[test] - fitted).mean() >= floors[4096] - 1e-9
+    return {k: float(base_error - loss) for k, loss in floors.items()}, float(den[0])
 
 
 def sensitivity(events, tag_values, audio_values, narrow):
@@ -324,7 +337,10 @@ def sensitivity(events, tag_values, audio_values, narrow):
             gain = errors - abs(fit - y)
             print("refit", name, turn.average(gain, days), turn.by_date(gain, days))
         limits = {s: refit_bound(base, y, days == s, cues) for s in turn.DEVELOP}
-        print("refit bound", mean(limits.values()), limits)
+        for bins in (1, 256, 4096):
+            by_tag = {s: bounds[bins] for s, (bounds, _) in limits.items()}
+            print("refit bound", bins, mean(by_tag.values()), by_tag)
+        print("minimum denominator bound", min(d for _, d in limits.values()))
     for day in np.unique(days):
         keep = days != day
         err = abs(turn.folds(base[keep], y[keep], days[keep]) - y[keep])

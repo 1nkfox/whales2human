@@ -192,8 +192,9 @@ curl -sS -fL --retry 3 --fail-early "$W/[1204-1422].wav" -o "$D/S07/#1.wav"
   the replacements, best possible covered and best possible unrestricted
   test inputs, then unrestricted bounds omitting the date. With audio,
   expect refit savings of −0.002046° and −0.004107°, and an upper bound of
-  0.032252° rounded up for selective refits. The code checks the bound
-  against direct fits including 200 seeded mixtures per date.
+  0.032252° rounded up for selective refits at 256 intervals. The replay
+  also prints bounds with 1 and 4,096 intervals and checks them against
+  direct fits including 200 seeded mixtures per date.
 
 ## Contributions
 
