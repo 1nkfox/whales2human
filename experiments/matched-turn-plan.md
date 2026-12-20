@@ -188,3 +188,14 @@ To check whether the original rotations broke local behavior, repeat
 them within REC and fixed 60-second tag-clock blocks of A4, same seed
 and fits. These diagnostics use the frozen predictions. They cannot
 upgrade the result.
+
+## Reading the misses
+
+Deleting each transfer REC left losses of .01435–.03156. MAE rose
+5.312° → 5.370°. Local rotation tails were .038 and .161. Inspecting
+the transfer misses showed that row 3219 starts on the wearer
+during the incoming opening at 3218. As a final descriptive check,
+restrict the fixed forecasts to cases with no placed S19A wearer
+click from A1 through A4 inclusive. This distinguishes an overlapping
+marked action from a response still to come. An empty annotation
+interval cannot establish silence.
