@@ -2,6 +2,7 @@
 
 Implements experiments/chorus-join-plan.md. Needs NumPy.
     python -I experiments/chorus_join.py "$D" [--shuffles 1000] [--details] [--cases F]
+        [--diagnostics]   (post hoc review diagnostics, reported only, not scored)
     python -I experiments/chorus_join.py --self-test
 """
 import argparse
@@ -128,6 +129,7 @@ def load(root):
             focal = {"1.0": 1, "0.0": 0}.get(r["Focal"])
             codas.append(Coda(row, r["Tag"], r["REC"], focal, float(r["TsTo"]), gaps, ipi, n,
                               ipi_x=ipi_x))
+            codas[-1].who = r.get("Whale", "")  # used only by the post hoc diagnostics
             if r["codaNUM2018"] in dates:
                 joined[r["Tag"]][dates[r["codaNUM2018"]]] += 1
     tagdate = {t: c.most_common(1)[0][0] for t, c in joined.items()}
@@ -243,8 +245,9 @@ def case(c, stream, exact=True):
         y = 0
     else:
         y = None
-    return dict(res, reason=None, cue=cue, x=feats, y=y, w=w, close=close,
-                unk_ipi=unk_ipi, partners=[x.row for x in real])
+    run = sum(1 for x in done if x.focal == 0 and x.start >= w.end) + 1  # incl. C
+    return dict(res, reason=None, cue=cue, x=feats, y=y, w=w, close=close, run=run,
+                unk_ipi=unk_ipi, partners=[x.row for x in real], pobj=real)
 
 
 def fit(X, y):
@@ -403,7 +406,65 @@ def table(cs):
     return o, s
 
 
-def analyse(root, nshuf, details, cases_path=None):
+def diagnostics(streams, allk, dates):
+    """Post hoc review diagnostics (#386 review): reported, not scored, no verdict."""
+    print("\nPost hoc diagnostics (not scored; added after review)")
+    # (a) IPI scatter within one caller: consecutive non-overlapping non-wearer codas
+    #     starting < 3 s after the previous one ended, both IPIs known.
+    n, big = Counter(), Counter()
+    for k in sorted(streams):
+        nw = sorted((c for c in streams[k] if c.focal == 0), key=lambda c: (c.start, c.row))
+        for a, b in zip(nw, nw[1:]):
+            if a.complete and a.end <= b.start < a.end + H and a.ipi_x is not None \
+                    and b.ipi_x is not None:
+                for g in ("all", "same S19A Whale label" if getattr(a, "who", "") == getattr(b, "who", "")
+                          else "different Whale label"):
+                    n[g] += 1
+                    big[g] += abs(a.ipi_x - b.ipi_x) > NEAR_EXACT
+    for g in ("all", "same S19A Whale label", "different Whale label"):
+        print(f"  (a) consecutive non-wearer codas < {H:g} s apart with both IPIs, {g}: {n[g]}; "
+              f"IPI difference > 0.10 ms in {big[g]} ({big[g] / n[g]:.3f})" if n[g] else "")
+    o = [c for c in allk if c["cue"]]
+    print("      overlapped known cases, |IPI(C) - IPI(partner)| in ms: "
+          + " ".join(f"{float(min(abs(c['c'].ipi_x - x.ipi_x) for x in c['pobj'])):.3f}"
+                     for c in o))
+    same = sum(any(getattr(x, "who", "") == getattr(c["c"], "who", "") for x in c["pobj"]) for c in o)
+    print(f"      overlapped known cases whose partner has the same S19A Whale label: {same}/{len(o)}")
+    # (b) effective sample size: distinct answered wearer codas (anchors); first cue each
+    anchors = defaultdict(list)
+    for c in allk:
+        anchors[c["w"].tag, c["w"].row].append(c)
+    oa = {k for k, cs in anchors.items() if any(c["cue"] for c in cs)}
+    print(f"  (b) known cases {len(allk)} on {len(anchors)} distinct anchors (answered wearer "
+          f"codas); overlapped cases {len(o)} on {len(oa)} anchors")
+    first = [min(cs, key=lambda c: (c["t0"], c["c"].row)) for cs in anchors.values()]
+    fo, fs = table(first)
+    bd = defaultdict(list)
+    for c in first:
+        bd[c["date"]].append(c)
+    ok = [d for d in dates if sum(c["cue"] for c in bd[d]) >= 5 and
+          sum(1 - c["cue"] for c in bd[d]) >= 5]
+    print(f"      first cue per anchor: overlapped {frac(fo) if fo else '0/0'}, single {frac(fs)}; "
+          f"tag-stratified MH {mh_groups(by_tag(first).values()):+.9f}; dates with >= 5/5: {len(ok)}")
+    # (c) position in the non-wearer run since the anchor (an overlap is always >= 2nd)
+    print("      run position (non-wearer codas finished since the anchor, incl. C):")
+    for lo, hi in ((1, 1), (2, 2), (3, 3), (4, 10 ** 9)):
+        cs = [c for c in allk if lo <= c["run"] <= hi]
+        co, cs_ = table(cs)
+        lab = f"{lo}" if lo == hi else f"{lo}+"
+        print(f"  (c) position {lab}: overlapped {frac(co) if co else '0/0'}, single "
+              f"{frac(cs_) if cs_ else '0/0'}")
+    late = [c for c in allk if c["run"] >= 2]
+    strata = defaultdict(list)
+    for c in late:
+        strata[c["date"], c["c"].tag, min(c["run"], 4)].append(c)
+    lo_, ls_ = table(late)
+    print(f"      position >= 2 only: overlapped {frac(lo_)}, single {frac(ls_)}; MH stratified "
+          f"by tag {mh_groups(by_tag(late).values()):+.9f}, by tag x position (2, 3, 4+) "
+          f"{mh_groups(strata.values()):+.9f}")
+
+
+def analyse(root, nshuf, details, cases_path=None, diag=False):
     codas, tagdate = load(root)
     print("Tag dates from S01 DominicaCodas.csv Date (via codaNUM2018):")
     for t in sorted(tagdate):
@@ -541,6 +602,8 @@ def analyse(root, nshuf, details, cases_path=None):
             print(d, len(cs), len(lo_), len(ls_), sum(c["y"] for c in lo_), sum(c["y"] for c in ls_),
                   f"{gain:+.9f}")
         print(f"  date-mean gain {statistics.mean(gl):+.9f}")
+    if diag:
+        diagnostics(streams, allk, dates)
     if details:
         print("\nOverlapped cases: tag row date y partner_rows")
         for c in dev + later:
@@ -709,11 +772,13 @@ def main():
     ap.add_argument("--details", action="store_true")
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--cases", help="write every candidate's disposition to this TSV")
+    ap.add_argument("--diagnostics", action="store_true",
+                    help="post hoc review diagnostics (reported only, not scored)")
     a = ap.parse_args()
     if a.self_test:
         self_test()
         return
-    analyse(a.root, a.shuffles, a.details, a.cases)
+    analyse(a.root, a.shuffles, a.details, a.cases, a.diagnostics)
 
 
 if __name__ == "__main__":

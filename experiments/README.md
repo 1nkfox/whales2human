@@ -2646,10 +2646,6 @@ python3 -m venv "$D/chorus-env"
 "$D/chorus-env/bin/python" -I experiments/chorus_join.py --self-test
 "$D/chorus-env/bin/python" -I experiments/chorus_join.py "$D" --details --cases cases.tsv
 python3 -I experiments/chorus_join_check.py "$D" --cases check.tsv --shuffles 0
-```
-
-```sh
-"$D/chorus-env/bin/python" -I experiments/chorus_join.py --self-test
 python3 -I experiments/chorus_join_check.py --self-test
 ```
 
@@ -2679,7 +2675,17 @@ prints `0 of 2510 dispositions differ` from the earlier float rule and
 259 overlapping pairs with both IPIs, 4 of them exactly 0.10 ms apart.
 `python3 -I experiments/chorus_join_check.py "$D" --cases checkf.tsv
 --shuffles 0 --float-ipi` reruns the float rule and writes the same
-dispositions.
+dispositions. With `--shuffles 1000` the checker's own shuffle gives
+p = 0.847 (847/1000).
+
+Post hoc diagnostics (reported, not scored, scorer only):
+`"$D/chorus-env/bin/python" -I experiments/chorus_join.py "$D" --shuffles 0 --diagnostics`
+prints consecutive non-wearer pairs < 3 s apart 789, IPI difference
+> 0.10 ms in 422 (same `Whale` label 155/449, different 267/340);
+343 known cases on 188 anchors (25 overlaps on 17); first cue per
+anchor overlapped 4/10 vs single 78/178 (MH −0.087889663); run
+position 1 single 78/178; position ≥ 2 overlapped 8/25 vs single
+23/140 (MH by tag +0.127813231, by tag × position +0.116839897).
 
 **Earlier version (first scored, before the post hoc fixes; kept
 visible).** The scorer prints the tag dates from the S01 `Date` column, 457

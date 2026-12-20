@@ -61,6 +61,7 @@ Retained development cases: 343 with a known outcome and 13 unknown (1 overlappe
 - Dominant date 2015-03-02 dropped from training and testing, then refit: gain −0.00568, tag-stratified difference +0.003, overlapped 2/8 vs single 34/120 (coefficient positive in 4/5 folds).
 - Coverage bounds: with unknowns counted as starts, gain −0.00064 and difference +0.012. With unknowns counted as no start, gain −0.00182 and difference +0.013.
 - **Rival class (descriptive).** Single codas that began within 2 s of the previous non-wearer coda's end were followed by a wearer start in **28/51** cases. Overlaps were followed by one in 8/25 cases. The tag-stratified difference is −0.213. In these data, a close succession of other whales' codas was followed by wearer calling at least as often as an overlap. This is consistent with a density or turn-taking explanation. It does not identify one.
+- Run position and anchors: see the [post hoc diagnostics](#post-hoc-diagnostics-reported-not-scored). Only 188 distinct wearer codas anchor the 343 known cases. Singles right after the wearer's coda drew far more wearer starts than later ones, and an overlap can never be first.
 - Every overlapped case had a measured IPI for both codas (0/25 unknown). Thirteen candidate overlaps were dropped because the two codas' IPIs were within 0.10 ms and might be a single voice.
 
 ## Counterexamples and ambiguity
@@ -96,6 +97,15 @@ A pre-publication review (reusing the findings on the closely related #386) foun
 | Close-succession class; MH overlapped − close | 31/54; −0.204 | 30/53; −0.228 | 28/51; −0.213 |
 | Verdict | evidence gap | evidence gap | evidence gap |
 
+### Post hoc diagnostics (reported, not scored)
+
+Also requested by the review, and chosen after the outcomes were known. They are descriptive, they do not enter the verdict, and they were not reproduced by the independent checker (`--diagnostics` in the scorer prints them).
+
+- **IPI scatter.** Of 789 consecutive, non-overlapping non-wearer codas starting less than 3 s after the previous one ended (both IPIs known), 422 (0.535) differ by more than 0.10 ms. Among the 449 pairs with the same S19A `Whale` label (a per-deployment role number, used only here) the share is 155/449 (0.345); among 340 pairs with different labels it is 267/340 (0.785). So even codas assigned to one caller often differ by more than the 0.10 ms band. The band is therefore a duplicate screen, not a voice identity rule; the two-voice reading of an overlap rests on the fact that one whale cannot overlap itself. All 25 known overlaps differ by at least 0.154 ms (median 0.400 ms), and none has a partner with the same `Whale` label.
+- **Effective sample size.** The 343 known cases hang on only **188 distinct answered wearer codas** (anchors); the 25 overlaps on **17** anchors. Keeping the first cue per anchor leaves overlapped 4/10 vs single 78/178 (tag-stratified MH −0.088), with one date meeting the 5/5 minimum.
+- **Position in the non-wearer run (competing explanation).** Count the non-wearer codas finished since the anchor, including the cue. An overlap is necessarily at position 2 or later. Wearer starts follow the first non-wearer coda after the anchor far more often (single 78/178 = 0.44) than later ones (single 23/140 = 0.16). Restricted to position ≥ 2, overlapped 8/25 vs single 23/140, MH +0.128 stratified by tag and +0.117 stratified by tag × position (2, 3, 4+). By position: 2: 4/10 vs 9/53; 3: 2/4 vs 7/29; 4+: 2/11 vs 7/58.
+- **Reading.** The frozen overlapped-vs-single contrast mixes run positions, and position alone moves the wearer-start rate by more than the overlap contrast. Within position, overlaps were followed by wearer starts more often. This comparison was chosen after seeing outcomes, rests on 25 overlaps on 17 anchors (17 overlaps on one tag), and cannot count as support. **The verdict stays an evidence gap.**
+
 ## Next decisive test
 
-Rerun the frozen scorer, unchanged, on new tag deployments annotated for all audible voices. Each of at least two independent dates needs five or more overlaps. Freeze the close-succession class as a second rival before scoring, because it was at least as strongly followed by wearer calling here.
+Rerun the scorer, with the post hoc fixes, on new tag deployments annotated for all audible voices. Each of at least two independent dates needs five or more overlaps. Before scoring, freeze two rivals: the close-succession class, because it was at least as strongly followed by wearer calling here, and a **run-position-matched** single comparison (position ≥ 2, stratified by position), because position strongly changed the wearer-start rate. Count anchors, not only cases.
