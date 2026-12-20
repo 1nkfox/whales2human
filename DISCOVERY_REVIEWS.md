@@ -122,4 +122,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#358](https://github.com/DenisSergeevitch/whales2human/pull/358). No discovery changed. The [dialect forecast](theories/failed/clan-depth.md) increased error for a second whale's depth change. W02 concerns the caller and W03 concerns arrival order.*
 
+*Reviewed 2026-12-20 in [#366](https://github.com/DenisSergeevitch/whales2human/pull/366). No discovery changed. The [dialect rule](theories/failed/local-turn.md) improved the next-speaker forecast on only three of seven development dates and lost slightly on the sole EC2 date.*
+
 *Reviewed 2026-12-20 in [#214](https://github.com/DenisSergeevitch/whales2human/pull/214). No discovery changed. The [T-214 pace test](theories/failed/pace-following.md) found that another whale's recent calling pace did not help forecast the wearer's next coda (a gain of −0.000388 in squared log error over seven dates, 261/1,000 shuffles as good, and a loss on the 2023 encounter). These figures follow a post hoc screen for codas credited to the wearer on two tags. The earlier, unscreened figures were −0.000423 and 283/1,000. Both versions fail.*
