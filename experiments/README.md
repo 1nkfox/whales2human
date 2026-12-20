@@ -264,6 +264,38 @@ from B history. Expect 32 development and 25 transfer cases, transfer
 MAE 45.340 → 45.955 ms, rotation tail .691. The optional reset changes
 coverage, leaving the same scored cases.
 
+## Vertical gap
+
+[T-49 evidence](../theories/current/convergence.md) · [plan](convergence-plan.md) ·
+[follow-up](convergence-checks.md) · [script](convergence.py)
+
+Keep the [S01 CSV](#start-with-one-file) and the 12 S06 files in
+[dive forecasts](#dive-forecasts) outside the checkout. Obtain the latter
+manually from [Jacobs et al. v2](../SOURCES.md#s06-depth-and-posture).
+The command below adds the [Assayag et al. role table](../SOURCES.md#s19a-retagged-deployment).
+The script verifies all inputs. Tested with Python 3.12.16, NumPy 2.3.5
+and SciPy 1.17.0.
+
+```sh
+D="$HOME/whales2human-inputs"
+python3 -m venv "$D/gap-env"
+"$D/gap-env/bin/python" -m pip install numpy==2.3.5 scipy==1.17.0
+mkdir -p "$D/Assayag"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/Assayag/roles.csv"
+"$D/gap-env/bin/python" -I experiments/convergence.py "$D" --details
+```
+
+Expect 263 links in the three supported offset bins, 127 forecasts
+(35 fast), 0.670960 m mean absolute error from matched history,
+0.647206 m with the fast adjustment and 0.445361 m from linear motion.
+Of 140 local shifts, 38 do at least as well. Remove 19 March and
+the primary saving changes from +0.023753 to −0.026870 m.
+`--details` prints paired S01 rows (header 1), local roles, agreement
+with both focal flags, tempo and overlap checks, prior closure,
+current gap, observed closure, three forecasts and the saving in metres.
+Negative savings are misses. Positive closure means a smaller gap.
+It also shows which tag moved on the 15 fast pairs with one focal label.
+
 ## Entry and movement
 
 [Plan](entry-motion-plan.md) · [analysis](entry_motion.py) · [results](../theories/current/entry-motion.md).
@@ -552,3 +584,24 @@ and maximum between-series correlations. Remote sheets have no header.
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
+
+## Opening gap change
+
+Use the unchanged S01 file from [Start with one file](#start-with-one-file).
+
+```sh
+python3 -I experiments/gap_change.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect 56 and 15 triples, then 42 and 13 with a 200 ms buffer.
+[Report and controls](../theories/failed/gap-change.md) | [Frozen plan](gap-change.md)
+
+For the separate five-date check use the same file.
+
+```sh
+python3 -I experiments/gap_change.py "$D/S01/sperm-whale-dialogues.csv" --multi
+```
+
+Expect no scorable dates under the two-wearer requirement. Excluding
+all cross-tag matches leaves 24 triples (20 with the buffer). Equal-date
+errors for repeat and halfway are 13.745 and 18.344 ms before the buffer.

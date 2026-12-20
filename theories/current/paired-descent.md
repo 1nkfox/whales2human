@@ -82,7 +82,11 @@ The only eligible fast prediction, rows **1350/1501**, was a false alarm.
 On the potential listener's tag (078c, row 1501), the first five clicks
 spanned 327.47 ms. Downward speed peaked at 0.135 m/s over our next 30 s,
 below the 0.9 m/s threshold. In #2's 60 s test the same wearer reached
-only 1.44 m. These two outcomes share one recording.
+only 1.44 m. The [paired-depth analysis](convergence.md#the-opening-that-changes-the-answer)
+in [#49](https://github.com/DenisSergeevitch/whales2human/pull/49) found
+the gap between the two depths shrank by 1.368 m between seconds two
+and seven. The possible caller's rise accounted for 1.358 m of that
+change. All three tests share this one opening.
 
 The five correct slow forecasts were 3517/3422, 2156/2441, 2171/2456,
 2182/2470 and 2210/2498. There were no missed onsets. With zero matched
