@@ -4,6 +4,8 @@
 
 In [W03](../../discoveries/paired-starts.md), both voices sometimes began the new pattern before the first new gap was complete. A pair could share a schedule, each continuing its own rhythm. [Rapid repetition alone](../failed/rapid-invitation.md) failed to distinguish the two explanations.
 
+[A related first-gap forecast](../failed/latest-gap.md) lost to the last opening assigned to the wearer. Whether both voices will change together remains open.
+
 ## Proposed test
 
 1. Choose a new encounter with independent evidence for two callers. Identify tracks by direction, waveform or tags, without using the timing match you want to test.
@@ -24,3 +26,7 @@ A [quick second click test](paired-opening.md) at the next start missed the deve
 The [bottom pressure test](bottom-pressure.md) found two apparent breaks that depended on peak selection. Independent pulse marks remain essential.
 
 The [short lead test](close-lead.md) isolated only two close pairs with human species marks. Its January order reversal failed a waveform check.
+
+The [Bahamas echo check](bahamas-echo.md) found two late peaks that each fit two candidate tracks. No pair passed the assignment test.
+
+Off [Guadeloupe](guadeloupe.md), 74 regular windows yielded no recent pair with disjoint arrivals. A single mark entered five windows.
