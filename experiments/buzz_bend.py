@@ -65,6 +65,7 @@ def read(path):
         times = sorted(bins[tag])
         for s, e, key in sorted(marks[tag]):
             ts = times[bisect_left(times, s):bisect_right(times, e-500)]
+            assert all(y-x == 500 for x, y in zip(ts, ts[1:]))
             result[tag].append(Mark(s, e, key, ts, [bins[tag][t][0] for t in ts],
                                     [bins[tag][t][1] for t in ts]))
     return result
@@ -160,6 +161,32 @@ def report(day, name, pairs):
     print(day, name, len(pairs), len({a for a, w, g in pairs}), x, y, x-y)
 
 
+def timing(data, day, details):
+    assert all(t % 10 == 0 for tag in data if tag.startswith(day)
+               for m in data[tag] for t in (m.start, m.end, *m.times))
+    samples = {}
+    for k in range(-1000, 1001, 5):
+        pairs = select(data, day, shift=k)
+        samples[k] = {(a, w.key): (a, w, g) for a, w, g in pairs}
+    common = sorted(set.intersection(*(set(s) for s in samples.values())))
+    print(day, "fixed", len(common), "rank changes",
+          sum(len({s[key][1].score() for s in samples.values()}) > 1 for key in common))
+    for label in ("all", "fixed"):
+        effects = {}
+        for k, s in samples.items():
+            selected = list(s.values()) if label == "all" else [s[key] for key in common]
+            if selected:
+                x, y = score(selected)
+                effects[k] = x-y
+                if details:
+                    print("timing", day, label, k, len(selected), x, y)
+        if effects:
+            changed = [k for k, v in effects.items() if k and v*effects[0] <= 1e-14]
+            first = min(map(abs, changed), default=None)
+            print(day, label, "range", min(effects.values()), max(effects.values()),
+                  "nominal", effects[0], "first", [k for k in changed if abs(k) == first])
+
+
 def run(data, day, details):
     pairs = select(data, day, details=details)
     report(day, "primary", pairs)
@@ -183,6 +210,7 @@ def run(data, day, details):
     report(day, "delay", select(data, day, delay=2000))
     for k in (-1000, 1000):
         report(day, str(k), select(data, day, clock=k))
+    timing(data, day, details)
     if len(pairs) < 5 or len(by_a) < 3:
         return None
     x, y = score(pairs)
