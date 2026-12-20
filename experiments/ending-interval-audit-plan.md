@@ -1,0 +1,58 @@
+# T03 · Which annotated intervals enter the comparison in #173?
+
+@aumkara · 2026-12-20 · exploratory source audit before counting.
+[Issue #173](https://github.com/DenisSergeevitch/whales2human/issues/173)
+describes a separate package without linking its files. We have read its
+reported counts and concerns, [W01](../discoveries/closing.md), the
+launch code and outcomes, [#149](https://github.com/DenisSergeevitch/whales2human/pull/149),
+[#159](https://github.com/DenisSergeevitch/whales2human/pull/159),
+[#107](https://github.com/DenisSergeevitch/whales2human/pull/107)
+and [#167](https://github.com/DenisSergeevitch/whales2human/pull/167).
+The agent has used S01 for timing forecasts, inspected both headers and
+checked both hashes. No new encounter, blind test or biological claim.
+
+The reported ratio below one on S01 might reflect a short subsequent
+interval. Equally, a few runs of similar calls on one day could drive
+it. Check which comparisons survive preserving the source rows and
+giving dates equal weight. This tests the interpretation of a summary.
+It does not test a recipient or join boundaries as in #107/#167.
+
+1. Use only the seven [development dates](README.md#which-recordings-count)
+   of [S01](../SOURCES.md#s01-dominica-dialogues) and the one
+   [S05](../SOURCES.md#s05-birth-encounter) encounter. Count rows per tag
+   and date. Show all S01 views for reconciliation, then use one tag per
+   date (most rows; alphabetic tie break) for the primary S01 analysis.
+   This avoids overlapping tag views. Show the alphabetically first tag
+   per day as a sensitivity. S05: all segments, no linking across them.
+   Compare the issue's 2,381 and 2,748 to the actual selections. Do not
+   search arbitrary subsets to reproduce those numbers.
+2. Keep every within-tag row. Separately flag equal-length calls in
+   different windows of the same tag with all gaps within 2 ms. Count
+   both pairs and distinct later rows. Check time separation using
+   `TsTo` and overlap of annotated spans before calling anything a copy.
+   Also check the published W01 count using its own cross-*tag* exclusion
+   before measuring follow-up. Keep that benchmark separate.
+3. Use the fixed [W01](closing.py) trigger, rounding and success (at most
+   two further clicks). A **hit** means success; all other annotated
+   calls are controls, including misses and abstentions. Report issued
+   forecasts separately. Classify retrospectively, at the annotated end.
+   Group by exact recording and local label, sort by start then CSV row.
+   Interval = next start minus this end (start plus sum of annotated gaps).
+   No successor means missing. Report overlaps separately; omit negative
+   intervals from lag comparisons but keep direct adjacency for transitions.
+   Count intervals under 0.3 and 0.6 s, list S01 hit row locators under
+   0.6 s and flag chains. No audio or identity inference.
+4. Divide each hit interval by the median non-hit interval in its same
+   recording and label; omit groups without a positive comparison median.
+   Show pooled median, contributing groups, per-date medians, equal-date
+   median of medians and leave-one-date-out pooled range. Also give
+   equal weight to each contributing recording-label median. No confidence
+   interval or significance claim: S05 supplies just one encounter.
+   The S01 shorthand “shorter” requires the pooled and equal-date ratios
+   and all leave-one-date-out ratios below one. Otherwise flag sensitivity.
+5. Show disjoint hit→hit and non-hit→hit transition counts divided by
+   all respective predecessors with a successor. Report longest runs.
+   Serial dependence rules out the proposed independent-trial test.
+   Verify independently from source locators. Explain discrepancies
+   rather than altering the filters. Leave any inaccessible package code,
+   verifier internals and unexplained plan counts explicitly unresolved.
