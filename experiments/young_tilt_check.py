@@ -72,6 +72,14 @@ def recount(rows, left, right, delta):
             continue
         assert int(rows[a]["IDN"]) == IDS[rows[a]["tag"]] and D(rows[a]["Focal"]) == 1
         assert int(rows[b]["IDN"]) == 0 and D(rows[b]["Focal"] or "0") == 0
+        # Conservative all-day exclusion, including similar calls in distant bouts.
+        caller = rows[a]
+        if any(other["Whale"] == "1" and other["tag"][:3] == x["tag"][:3]
+               and other["tag"] != caller["tag"] and other["nClicks"] == caller["nClicks"]
+               and all(abs(D(other[f"ICI{k}"]) - D(caller[f"ICI{k}"])) < D(".002")
+                       for k in range(1, int(caller["nClicks"]))) for other in rows.values()):
+            print("excluded full match", a, b)
+            continue
         shared = list(collisions(rows, a)) + list(collisions(rows, b))
         if right == "078c" and shared:
             print("S19A shared (row, click, other row, click, ms, same IPI)", shared)

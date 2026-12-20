@@ -104,3 +104,15 @@ supply evidence for a new forecast. No change to predictions, support
 or decision rules. Check all same-direction cyclic shifts across the
 two young dates jointly with each date weighted equally. Separately
 show the result of dropping each date, including the age contrast.
+
+## After the separate replay
+
+Frozen at `d5ae3c1`. Both later dates lost (091 by 1.092°, 133 by
+1.069°). The checker needed the all-day duplicate rule on four
+091 cases. The scorer already excluded them. No primary scores changed.
+On 133, S19A 3689/3751, H and both blended predictions exceeded 90°.
+Keep those errors. As diagnostics clip each delivered pitch to ±90°,
+then separately clip H before blending or use B's latest pitch as
+the anchor. Check the two calf stretches separately, check pulse
+spacing agreement, and replace future samples to test leakage.
+The young comparison remains under the planned support floor.
