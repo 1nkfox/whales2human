@@ -92,3 +92,23 @@ and xarray 2026.12.0. Freeze the implementation before transfer.
 python3 -I experiments/buzz_level.py "$D/Manuscript_mtab_etab.Rd"
 python3 -I experiments/buzz_level.py "$D/Manuscript_mtab_etab.Rd" "$D/Supplementary_data.Rdata" --cases
 ```
+
+## After development, before transfer
+
+[First plan](https://github.com/lazarevtill/whales2human/commit/605c6deadcaa563aa2b81035c8db723f4cc1472a)
+· [first scorer](https://github.com/lazarevtill/whales2human/commit/d699aa1).
+Held-out development losses B only / both / cue were .24086017 /
+.24764219 / .24842828. Three events in 96 marked minutes and 30 in
+525 others. The cue lost on all three pairs, even though 498 individual
+losses fell. Rotation tail .593. Keep the full rule and decision criteria.
+
+Successive predictions can refer to the same transit. Add a descriptive
+check on each run of consecutive eligible B minutes. Count runs and
+rescore just their first minutes with unchanged predictions. For an event
+with a forecast one minute earlier in that run, compare the two flags.
+How often is only the later window marked, versus only the earlier one?
+This compares B to itself during the same transit. It selects on the
+outcome and cannot establish direction of influence. Check influence by
+omitting each pair-hour in turn. No new claim or thresholds. Check each
+numeric field for finiteness separately to avoid an R missing-value
+warning during addition. Verify the original output is unchanged.

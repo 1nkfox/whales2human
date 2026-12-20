@@ -37,6 +37,8 @@ def load(path, test):
             t = np.rint(g[clock].to_numpy() * 1000).astype(np.int64)
             if not len(t) or not np.all(np.diff(t) == MINUTE):
                 raise ValueError(f"Unexpected minute grid on {name}")
+            if not np.all(np.diff(g.row.to_numpy()) == 1):
+                raise ValueError(f"Nonconsecutive source rows on {name}")
             use = g.use.fillna(False).to_numpy(dtype=bool)
             if year == "17":
                 end = "07-01T22:18" if name.startswith("182") else "07-06T04:12"
@@ -45,7 +47,7 @@ def load(path, test):
             if test and not np.isin(z[np.isfinite(z)], [0, 1]).all():
                 raise ValueError("Unexpected BUZZ_pres")
             d = np.where(use & np.isfinite(d), d, np.nan)
-            valid = np.isfinite(d + f + z) & (z >= 0) & (f >= 0)
+            valid = np.isfinite(d) & np.isfinite(f) & np.isfinite(z) & (z >= 0) & (f >= 0)
             # Five completed bins. Only the first depth is needed on the boundary row.
             ready = np.zeros(len(t), dtype=bool)
             ready[5:] = np.isfinite(d[5:]) & (np.convolve(valid[:-1], np.ones(5), "valid") == 5)
@@ -174,6 +176,20 @@ def rotate(df):
           "at least as good", n, "/ 1999, plus-one tail", (1+n)/2000)
 
 
+def transit_check(df):
+    # Each tag occupies consecutive original rows, one per minute.
+    prior = df.groupby("B").b_row.diff() == 1
+    summary("first of run", df[~prior])
+    change = (df.z - df.groupby("B").z.shift())[prior & df.y.eq(1)]
+    print("event vs preceding minute: later only / earlier only / same",
+          (change == 1).sum(), (change == -1).sum(), (change == 0).sum())
+    gains = []
+    for ix in df.groupby(["pair", "hour"]).groups.values():
+        keep = df.drop(index=ix)
+        gains.append(weights(keep) @ keep.saving)
+    print("omit one pair-hour: saving range", round(min(gains), 8), round(max(gains), 8))
+
+
 def report(df, details):
     for name, group in df.groupby("pair"):
         summary(name, group)
@@ -182,6 +198,7 @@ def report(df, details):
     for name in df.pair.unique():
         summary("omit " + name, df[df.pair != name])
     rotate(df)
+    transit_check(df)
     if details:
         print(df.to_csv(index=False, float_format="%.12g"), end="")
 
