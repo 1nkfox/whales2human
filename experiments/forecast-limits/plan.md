@@ -77,3 +77,18 @@ This is a stress level, not a measured timestamp uncertainty. Check the
 five-date requirement separately from the pooled margin. Also remove
 non-clear donors together with their targets and recompute. A change in
 eligibility or a different selector is outside this bound.
+
+## After the endpoint stress check
+
+With fixed inputs, no assignment won against context on more than four
+of seven dates. The 0.5 ms stress could change the mean decision but
+still allowed only four wins. Removing unclear targets and donors
+allowed the mean to clear 2 ms.
+
+The distance between #308's rowwise minimum and the one-to-one result
+was 9.23 ms. Separate two constraints in a descriptive check. First
+allow any available A gap in the block, reusing a donor if necessary.
+Then require one use per donor. Count rows for which no available cue can
+select the better B gap, and count groups where enforcing one use costs
+more. Keep the same 509 targets, weights and thresholds. Also omit
+each date from the #88 bound, holding its reference forecasts fixed.
