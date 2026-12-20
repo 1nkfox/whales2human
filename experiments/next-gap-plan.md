@@ -66,3 +66,24 @@ the two target arrivals. Exclude sw143a_8 in that stricter assignment
 check given the caution in [#3](https://github.com/DenisSergeevitch/whales2human/pull/3).
 Recompute on the same fixed windows without reissuing. These steps cannot
 rescue a failed forecast. No new holdout or change to the main score.
+
+## Before the revised source check
+
+The [maintainer's review](https://github.com/DenisSergeevitch/whales2human/pull/5#pullrequestreview-6430844941)
+identified two forecasts using conflicting role-1 labels on March 31.
+See [#21](https://github.com/DenisSergeevitch/whales2human/pull/21)
+and [#66](https://github.com/DenisSergeevitch/whales2human/pull/66).
+The original score at 5c3759b selected a view too soon.
+
+On all seven development dates, compare role-1 calls from **different**
+tags before choosing a view. Flag both rows for equal click count (at
+least two) and every corresponding gap within 2 ms. Use no start offset.
+This deliberately overexcludes possible coincidences. Keep the sequence
+and the first forecast slot intact. Abstain if either B history is flagged
+or if the otherwise scorable B target is flagged. Never substitute another
+call. Print every matched pair, lost window and original and revised date
+errors, deletions and challenges. Retain all other rules including May,
+check that May output is identical and recount independently. Full-call
+attribution is retrospective and cannot serve as a live feature. A
+surviving label still need not identify the wearer. This checks sensitivity
+on used outcomes and cannot restore a failed transfer.
