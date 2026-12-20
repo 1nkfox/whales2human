@@ -100,3 +100,51 @@ REC including identity, keep singletons fixed and compare the same
 date-average gain. Also rotate the transfer set with training fixed to ask
 if local alignment there matters. Date deletion refers to development.
 Missing support on the reserved date cannot rescue a development loss.
+
+## Development score and lock for 12 April 2016
+
+At `4866217`, 471 decisions across seven dates gave 0.30612979 baseline
+versus 0.30626067 with the cue. The upper rotation tail was 462/1000.
+This is a loss with adequate support. Freeze all coefficients by fitting on
+those same development rows. No change to the script except its name.
+Use `python3 -I experiments/pulse_turn_5s.py "$D" --details --transfer`.
+
+While scoring, two related drafts appeared in the queue.
+[#59](https://github.com/DenisSergeevitch/whales2human/pull/59) uses
+cumulative turning and [#60](https://github.com/DenisSergeevitch/whales2human/pull/60)
+uses a threshold. Both use three seconds. This five-second continuous
+test shares recordings. Rename both files to avoid colliding with their
+paths. Treat the shared material as reanalysis.
+
+## Independent measurement challenge before linking views
+
+The two three-second plans also rely on pulse spacing. Can we even recover
+the same **change** from different recorders? I have seen the primary scores,
+tag metadata and some pulse values, but have not matched calls across tags.
+This diagnostic uses other views on development dates only. It cannot change
+the forecast decision. Link by click timing alone, blind to IPI and role.
+
+- Use all tag pairs on each multi-tag development date. A candidate link
+  matches the first four positive inter-click gaps within 2 ms each. Require
+  unique matches in both directions within that tag pair. For a comparison
+  of two links require the same order, starts ≤15 s apart on each tag, the
+  same REC within each tag, and onset separations agreeing to 20 ms. Require
+  another unique link within 120 s of the first with offset within 0.10 s,
+  excluding both calls. Offsets may differ between deployments.
+- Use consecutive linked calls, first three IPIs valid and stable by the
+  original rule on both tags for both calls. Compare absolute median changes.
+  Show all matched rows, agreement on a ≥0.20 ms change (the screen in #60),
+  direction of signed changes and the largest discrepancy. Count pairs
+  straddling the threshold even with a 0.05 ms buffer on either side. Check
+  for identical readings and ambiguous role assignments. Report cases with
+  a non-focal pair in the actual forecast separately.
+- As a decoy, reverse the order of the four gaps on the second recorder
+  before matching, keeping the time and pulse structure intact. Also test
+  1 ms gap tolerance. A repeated rhythm, a copied annotation or different
+  paths may explain a match. These comparisons concern measurement only.
+  Treat reused rows or tags as dependent. No species-level test.
+- Extra forecast checks on development only, fixed before running them.
+  Hold out both dates from the same named wearer (078a and 085a) together,
+  and require independent agreement of opening marks with the overlapping
+  S01 release (both roles and starts and each gap within 2 ms, unique on
+  that tag). Refit on the subset. These are challenges to the failed score.
