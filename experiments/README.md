@@ -1259,6 +1259,22 @@ For duration.py and duration_motion.py append --attachment for the
 original scores or --strict to exclude nominal equality at 30 seconds.
 The lead line appears in duration.py. The transfer script is unchanged.
 
+## Timing risk
+
+[T-156](../theories/failed/timing-risk.md) uses the unmodified
+[S01 dialogue CSV](../SOURCES.md#s01-dominica-dialogues) outside the checkout.
+Run from the repository root with Python 3.11+ and the standard library.
+
+~~~sh
+python -I experiments/timing_risk.py /path/to/sperm-whale-dialogues.csv
+~~~
+
+The script checks the file hash and reuses the #88 selection. Expect 509
+rows with prior, other and target CSV line numbers, indicators, forecast
+probabilities, losses and the clarity check. Equal-date loss is 0.167958
+at baseline, 0.168675 with the flag and 0.175879 after rotation.
+No manual labeling is needed.
+
 ## Buzz bin comparison
 
 [T-181](../theories/current/buzz-bin.md) uses
