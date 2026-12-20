@@ -33,6 +33,7 @@ class Trial(NamedTuple):
     history: tuple
     base: float
     update: float
+    keys: tuple
 
     def loss(self, step):
         return abs(self.b.gap-max(0, self.base+step))
@@ -44,6 +45,7 @@ def read(path):
         raise ValueError("Expected MaskingIndicators Supplement_data.csv")
     trains, offsets = defaultdict(list), defaultdict(list)
     labels = Counter()
+    seen, repeated = {}, set()
     with path.open(encoding="utf8") as f:
         for r in csv.DictReader(f):
             tag = r["ind"][5:]
@@ -58,13 +60,24 @@ def read(path):
                 values = [float(r[k]) if r[k] not in ("NA", "") else math.nan
                           for k in ("ICI_first", "depth_first", "ClickN")]
                 end = t+round(float(r["duration"])*1000)
+                if t == end:
+                    assert r["ClickN"] == "0" and r["ICI_first"] == "NA"
+                    labels[tag, "empty"] += 1
+                    continue
+                key = (tag, t, end, r["depth_first"], r["ClickN"], r["ICI_first"])
+                if key in seen:
+                    repeated.add(seen[key])
+                    labels[tag, "duplicate"] += 1
+                    continue
+                seen[key] = r[""]
                 trains[tag].append(Train(r[""], t, end, *values))
     for tag, seq in trains.items():
         seq.sort(key=lambda r: r.start)
         assert all(x.end <= y.start for x, y in zip(seq, seq[1:]))
         print(tag, "clock ms", min(offsets[tag]), max(offsets[tag]))
     print("marks", labels)
-    return trains
+    assert len(set(seen.values())) == len(seen)
+    return trains, repeated
 
 
 def forecast(past, depth):
@@ -103,7 +116,8 @@ def select(day, trains, shift=0):
                 a = eligible[-1]
                 residual = a.gap-forecast(eligible[-4:-1], a.depth)
                 rows.append(Trial(day+tag, (t-lo)//600000, b, a, tuple(past),
-                                  forecast(past, b.depth), .25*residual))
+                                  forecast(past, b.depth), .25*residual,
+                                  tuple(r.key for r in past+eligible[-4:]+[b])))
                 counts["kept"] += 1
         if not shift:
             print(day+tag, dict(counts))
@@ -127,10 +141,11 @@ def report(label, rows):
 
 
 def main(path):
-    trains = read(path)
+    trains, repeated = read(path)
     for day in SPAN:
         rows = select(day, trains)
         report(day, rows)
+        report("no duplicates", [r for r in rows if repeated.isdisjoint(r.keys)])
         for k in "ab":
             report(day+k, [r for r in rows if r.tag.endswith(k)])
         for shift in (-2000, 2000):
