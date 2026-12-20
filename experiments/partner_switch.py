@@ -5,7 +5,7 @@ from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from hashlib import sha256
-from itertools import accumulate, product
+from itertools import accumulate, combinations, product
 from pathlib import Path
 from statistics import mean, median
 
@@ -129,6 +129,24 @@ def credit(day, calls):
               "links", dict(loose), "screened", sorted(strict.values()))
 
 
+def audit(calls, details):
+    """Post hoc diagnostic within one REC. Pairs can share calls."""
+    counts = Counter()
+    for a, b in combinations((c for c in calls if c.sender), 2):
+        if a.sender != b.sender or abs(a.t-b.t) > 180*S:
+            continue
+        tight = (abs(a.pulse-b.pulse) <= MS//20 and
+                 max(abs(x-y) for x, y in zip(a.gaps[:2], b.gaps[:2])) <= 50*MS)
+        counts["pairs"] += 1
+        counts["tight"] += int(tight)
+        if a.role != b.role:
+            counts["split"] += 1
+            counts["tight_split"] += int(tight)
+            if details:
+                print("split", a.rec, a.row, b.row, int(tight))
+    return counts
+
+
 @dataclass
 class Turn:
     a: Call
@@ -210,8 +228,15 @@ def predict(day, events, direct, flow, details):
         analogues = [x, y, min((x, y), key=rank)]
         predictions = [(prior.gap+r.b.gap)/2 for r in analogues] + [prior.gap]
         errors = [abs(p-b.gap) for p in predictions]
-        pulse = bool(a.pulse and x.a.pulse and y.a.pulse and
-                     abs(x.a.pulse-a.pulse) <= MS//20 and abs(y.a.pulse-a.pulse) >= MS//10)
+        near = bool(a.pulse and x.a.pulse and abs(x.a.pulse-a.pulse) <= MS//20)
+        far = bool(a.pulse and y.a.pulse and abs(y.a.pulse-a.pulse) >= MS//10)
+        pulse = near and far
+        if day != BIRTH:
+            flow["pulse_same_near"] += int(near)
+            flow["pulse_other_far"] += int(far)
+            flow["missing_pulse"] += int(not (a.pulse and x.a.pulse and y.a.pulse))
+        flow["reuse_same"] += int(prior is x.b)
+        flow["reuse_other"] += int(prior is y.b)
         guards = (x.b.t <= y.b.t, all(max(turn.distance(r)) <= 20*MS for r in (x, y)),
                   b.t-a.t-sum(a.gaps[:2]) >= 500*MS, pulse)
         flow["scored"] += 1
@@ -219,7 +244,7 @@ def predict(day, events, direct, flow, details):
             print("case", "tag" if direct else "role", day, b.rec, a.row, b.row, prior.row,
                   x.a.row, x.b.row, y.a.row, y.b.row, b.gap, *predictions,
                   *(round(e, 6) for e in errors), *map(int, guards))
-        yield day, b.rec, errors, guards
+        yield day, b.rec, errors, guards + (prior is not x.b and prior is not y.b,)
 
 
 def daily(data):
@@ -261,6 +286,10 @@ def report(label, data):
         selected = [c for c in data if c[3][k]]
         delta = savings(selected)
         print(guard, len(selected), len(delta), fmt([mean(delta)]) if delta else "-")
+    separate = [c for c in data if c[3][-1]]
+    if separate:
+        print("no_reuse", len(separate), fmt(map(mean, zip(*daily(separate).values()))),
+              "gain", fmt([mean(savings(separate))]))
 
 
 def main():
@@ -279,6 +308,10 @@ def main():
             groups = [calls for (d, _), calls in records.items() if d == day]
             if day != BIRTH:
                 credit(day, [c for calls in groups for c in calls])
+                check = Counter()
+                for calls in groups:
+                    check.update(audit(calls, args.details))
+                print("label_audit", day, dict(check))
             flow, counts = Counter(), defaultdict(Counter)
             for calls in groups:
                 if day in DEV.values() and calls[0].tag not in DEV:
