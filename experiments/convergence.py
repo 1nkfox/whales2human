@@ -143,11 +143,6 @@ def index(call):
     return call.t // (SEC//10) + 20
 
 
-def covered(trace, k):
-    # Earliest control median ends at t-200, plus two samples of clock guard.
-    return k >= 2011 and k+60 < len(trace) and np.isfinite(trace[k-2011:k+61]).all()
-
-
 def select(pairs, calls, labels, sensors):
     traces = {t: load_trace(sensors[t], t) for t in {x.tag for p in pairs for x in p}}
     degree = Counter(x.line for p in pairs for x in p)
@@ -163,8 +158,13 @@ def select(pairs, calls, labels, sensors):
             reason = "collision"
         elif copy:
             reason = "copy"
-        elif any(not covered(traces[x.tag], index(x)) for x in pair):
-            reason = "coverage"
+        # Earliest control median ends at t-200, plus two samples of clock guard.
+        elif any(index(x) < 2011 for x in pair):
+            reason = "short-history"
+        elif any(index(x)+60 >= len(traces[x.tag]) for x in pair):
+            reason = "short-followup"
+        elif any(not np.isfinite(traces[x.tag][index(x)-2011:index(x)+61]).all() for x in pair):
+            reason = "nonfinite"
         elif any(x.t - last.get(x.tag, -6*SEC) < 6*SEC for x in pair):
             reason = "spacing"
         else:
@@ -177,6 +177,18 @@ def select(pairs, calls, labels, sensors):
     for day, result in counts.items():
         print(DAY[day], "losses + retained (fast, slow)", " ".join(
             f"{r} {result[r, True]},{result[r, False]}" for r in sorted({r for r, _ in result})))
+    audit = Counter()
+    for a, b, _, _ in kept:
+        for x in (a, b):
+            found = labels[x.tag, x.t, x.ici[:4]]
+            if len(found) == 1:
+                audit["agree" if found[0] == (x.role == 1) else "disagree"] += 1
+            else:
+                audit["multiple" if found else "absent"] += 1
+    print("Assayag view audit", dict(audit))
+    differences = [max(abs(x-y) for x, y in zip(a.ici[:4], b.ici[:4])) for a, b, _, _ in kept]
+    print("Retained gap vectors identical / all gaps within <0.1 ms",
+          differences.count(0), sum(d < MS//10 for d in differences))
     return traces, kept
 
 
@@ -184,17 +196,28 @@ def select(pairs, calls, labels, sensors):
 LAGS = np.r_[0, 10:181:5]
 
 
+@dataclass
+class Movement:
+    now: np.ndarray
+    future: np.ndarray
+    linear: float
+    features: np.ndarray
+    before: np.ndarray
+
+
 def history(x, trace, starts, lookback, shift):
     k = index(x) - 10 * (LAGS+lookback) + shift
+
     def measure(offset, field=0):
         return np.median(trace[k[:, None]+offset-np.arange(10), field], axis=1)
+
     past, recent, now, future = (np.maximum(measure(o), 0) for o in (-100, -50, 0, 50))
     end = x.t - SEC*(LAGS+lookback)
     activity = np.searchsorted(starts, end) - np.searchsorted(starts, end-10*SEC)
     features = np.column_stack((now/5, (now-recent)/1.5, (recent-past)/1.5,
                                 measure(0, 1)/10, activity/3))
     closing_before = (measure(-70), measure(-20))
-    return now, future, max(0, 2*now[0]-recent[0]), features, np.maximum(closing_before, 0)[:, 0]
+    return Movement(now, future, max(0, 2*now[0]-recent[0]), features, np.maximum(closing_before, 0)[:, 0])
 
 
 @dataclass(frozen=True)
@@ -218,17 +241,17 @@ def forecast(kept, traces, starts, lookback=0, shift=0):
     for a, b, overlap, agreed in kept:
         p, q = (history(x, traces[x.tag], starts[x.tag], lookback, delta)
                 for x, delta in ((a, 0), (b, shift)))
-        gap = abs(p[0] - q[0])
-        closure = gap - abs(p[1] - q[1])
-        state = np.column_stack((p[3], q[3], gap/2))
+        gap = abs(p.now - q.now)
+        closure = gap - abs(p.future - q.future)
+        state = np.column_stack((p.features, q.features, gap/2))
         distances = abs(state[1:]-state[0]).sum(axis=1)
         nearest = 1 + np.argsort(distances, kind="stable")[:5]
         base = min(gap[0], np.median(closure[nearest]))
-        prior = abs(p[4]-q[4])
+        prior = abs(p.before-q.before)
         out.append(Trial(DAY[a.tag[:3]], (a.t+2*SEC)//(300*SEC), a.fast, not overlap,
                          agreed and ((a.role == 1) != (b.role == 1)), prior[0]-prior[1],
                          gap[0], closure[0], base, min(gap[0], base+.5),
-                         gap[0]-abs(p[2]-q[2]), f"{a.line}/{b.line}"))
+                         gap[0]-abs(p.linear-q.linear), f"{a.line}/{b.line}"))
     return out
 
 
@@ -244,10 +267,11 @@ def score(trials, label, verbose=False):
         print(label, "empty")
         return
     rows = np.array([np.mean(group, axis=0) for group in by_date.values()])
-    fmt = lambda row: " ".join(f"{x:.6f}" for x in [*row, row[0]-row[1]])
-    print(label, len(trials), sum(t.fast for t in trials), len(rows), fmt(rows.mean(axis=0)))
+    average = rows.mean(axis=0)
+    print(label, len(trials), sum(t.fast for t in trials), len(rows),
+          *(f"{x:.6f}" for x in [*average, average[0]-average[1]]))
     if verbose:
-        for d, row in zip(by_date, rows):
+        for d in by_date:
             group = [t for t in trials if t.day == d]
             score(group, d)
             for flag in [True, False]:
@@ -288,6 +312,55 @@ def rotations(trials):
           f"{tail}/{total} = {tail/total:.6f}")
 
 
+def follow_up(kept, trials, traces, details):
+    """Two additional diagnostics fixed in convergence-checks.md after scoring."""
+    def report(group, name):
+        differences = defaultdict(list)
+        for t in group:
+            old = errors(t)
+            linear_cue = min(t.gap, t.linear + .5*t.fast)
+            differences[t.day].append([old[0]-old[1], old[3], abs(linear_cue-t.actual)])
+        daily = [np.mean(v, axis=0) for v in differences.values()]
+        gain, linear, corrected = np.mean(daily, axis=0)
+        print(name, "n, fast", len(group), sum(t.fast for t in group),
+              f"history gain {gain:+.6f}, linear {linear:.6f} -> {corrected:.6f} ({linear-corrected:+.6f})")
+
+    print("Follow-up")
+    report(trials, "all")
+    focal = [t for t in trials if t.focal]
+    report(focal, "one focal")
+    for day in sorted({t.day for t in trials}):
+        report([t for t in trials if t.day != day], "omit "+day)
+        group = [t for t in focal if t.day == day]
+        if group:
+            report(group, "one focal "+day)
+
+    def depths(x):
+        return np.array([max(0, np.median(traces[x.tag][k-9:k+1, 0]))
+                         for k in index(x)+np.array([-70, -20, 0, 50])])
+
+    counts = Counter()
+    if details:
+        print("fast rows | focal and non-focal depths at t-7, -2, 0, +5 s | toward | order reversed")
+    for t, (a, b, _, _) in zip(trials, kept):
+        if not (t.fast and t.focal):
+            continue
+        f, n = (depths(a), depths(b)) if a.role == 1 else (depths(b), depths(a))
+        dz = f-n
+        toward = np.sign(dz[2]) * np.array([f[2]-f[3], n[3]-n[2]])
+        crossed = dz[2]*dz[3] < 0
+        counts["fast"] += 1
+        counts["crossed"] += int(crossed)
+        counts["already closer by t"] += int(abs(dz[2]) < abs(dz[1]))
+        if t.actual > 0:
+            counts["closed"] += 1
+            counts["focal toward"] += int(toward[0] > 0)
+            counts["non-focal toward"] += int(toward[1] > 0)
+        if details:
+            print(t.rows, *(f"{x:.6f}" for x in [*f, *n, *toward]), int(crossed))
+    print("single-focal fast (toward counts among cases that closed)", dict(counts))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
@@ -299,7 +372,7 @@ def main():
     trials = forecast(kept, traces, starts)
     print("Focal counts (role 1 views, labels agree)", Counter(
         ((a.role == 1)+(b.role == 1), ok) for a, b, _, ok in kept))
-    print("n fast days | MAE (m): history cue hold linear always | gain")
+    print("n fast days | MAE (m) history cue hold linear always | gain")
     score(trials, "all", True)
     rotations(trials)
     score([t for t in trials if t.fast], "fast")
@@ -310,8 +383,9 @@ def main():
     for shift in (-2, 2):
         score(forecast(kept, traces, starts, shift=shift), f"right {shift/10:+}s")
     score(forecast(kept, traces, starts, lookback=10), "past")
+    follow_up(kept, trials, traces, args.details)
     if args.details:
-        print("day rows roles confirmed fast clean prior gap closure history cue linear gain")
+        print("day rows roles matched fast clean prior gap closure history cue linear gain")
         for t, (a, b, _, ok) in zip(trials, kept):
             print(t.day, t.rows, f"{a.role}/{b.role}", int(ok), int(t.fast), int(t.clean),
                   *(f"{v:.8f}" for v in (t.prior, t.gap, t.actual, t.base,
