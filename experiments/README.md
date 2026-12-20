@@ -108,6 +108,23 @@ python3 -I experiments/paired_starts.py
 
 The script rotates outcomes cyclically within each recording, preserving their order. Expect **3/4 versus 0/15**, a mean of 0.98 among the four under rotation, and **3/8** at 300 ms. The rotation replay takes the acoustic analysis as input. A new interpretation of the tracks should preserve the original scoring alongside the proposed change.
 
+## Overlap and count repetition
+
+Use the S01 file from [Start with one file](#start-with-one-file). From the
+repository root, use a fresh output directory outside the checkout.
+
+```sh
+python3 -I experiments/overlap_repeat.py "$D/S01/sperm-whale-dialogues.csv" --pairs "$D/pairs.csv"
+```
+
+Omit `--pairs` for console output only. The optional private CSV identifies
+every match and miss by original row number. Use a new file each time.
+Python 3.11+ standard library only. Expect 172 comparisons with 151 vs 146
+repeats, +8.025785 percentage points averaged over six dates, and a
+whole-date upper tail of 20/64. See the [plan](overlap-repeat-plan.md),
+[follow-up checks](overlap-repeat-audit.md) and
+[report](../theories/current/overlap-repeat.md).
+
 ## Fourth click
 
 [W04](../discoveries/fourth-click.md) comes with [counts by source and day](fourth-by-day.csv). Each row records the number of sharp and mild openings, the number in each group reaching seven, the matched subset and its reference. The reference is stored in sixths because a case can have one, two or three comparison calls. Divide the sum of `expected_sixths` by six.
@@ -782,23 +799,6 @@ roles (1 wearer, 0 pooled others, −1 unknown), lag, A and B gaps
 in seconds, baseline and updated quick probabilities, and Brier
 saving. Audio rows give recording, row pair, minimum within-series
 and maximum between-series correlations. Remote sheets have no header.
-
-## Overlap and count repetition
-
-Use the S01 file from [Start with one file](#start-with-one-file). From the
-repository root, use a fresh output directory outside the checkout.
-
-```sh
-python3 -I experiments/overlap_repeat.py "$D/S01/sperm-whale-dialogues.csv" --pairs "$D/pairs.csv"
-```
-
-Omit `--pairs` for console output only. The optional private CSV identifies
-every match and miss by original row number. Use a new file each time.
-Python 3.11+ standard library only. Expect 172 comparisons with 151 vs 146
-repeats, +8.025785 percentage points averaged over six dates, and a
-whole-date upper tail of 20/64. See the [plan](overlap-repeat-plan.md),
-[follow-up checks](overlap-repeat-audit.md) and
-[report](../theories/current/overlap-repeat.md).
 
 ## Contributions
 
