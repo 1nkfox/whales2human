@@ -93,3 +93,17 @@ check of local prevalence, not a significance test, since consecutive
 forecasts can share a coda. Report the same diagnostics for transfer. Also
 flag each case where the prior label mismatches the outcome or the model's
 probability crosses the wrong side of 0.5 (predict i on ties).
+
+## After the manual transfer failed for lack of labels
+
+The [frozen run](https://github.com/DenisSamilton/whales2human/commit/772acc3c9e65f3be9c6eb50ed785f81c596f9efa)
+produced no transfer cases. All 47 focal IDs join, but all 47 manual labels
+are blank. Retain that missing result. Before inspecting the automatic
+classes for this date, plan one **exploratory measurement check** on these
+already identified calls. Run the same selection, split, features and models
+with automated `autovbycoda` for **both** prior and target on **all** dates,
+including training. Abstain on anything other than a or i. Do not impute or
+skip ahead. Report class coverage, every transfer forecast, both Brier scores
+and the original support rule. Compare development scores to describe how
+changing measurement affects the sample. This cannot validate the manual
+forecast. No further substitutions if this measurement also lacks support.
