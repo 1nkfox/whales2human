@@ -356,3 +356,27 @@ mistakes. For the detection diagnostic, require a per-click peak
 >=12 dB over a local 100 ms background median after a 2–35 kHz filter,
 first plus >=2/3 of marks, and compare the full train score (median
 dB) with 999 uniform circular shifts excluding +/-10 ms.
+
+## Challenge the stronger March run
+
+On 2 March five changes with two further pairs have two verified
+individual stereo crops for each pair; a sixth has none. The linked
+row-71 opening lasts 12.0 ms, after a 451.9 ms lead by the same role.
+The five following leads (all >197 ms) go to the other role. All
+14 crops pass the transient gate, full features and bands alone
+separate all 14 in a seven-pair leave-out. This could be tag proximity,
+click type, a few dominating clicks or annotation conventions. The
+second success (row 116) gives 9/10. These are selected cases.
+
+Score the pre-fixed features again using just the opening click per
+coda, then omitting it. Inspect every click in each window using
+training only on other pairs. Report close competing marks, first-
+click failures and intra-call inconsistency. Verify peak location
+and pulse shape at the 12 ms transition, test an echo alternative.
+Fit on disjoint earlier material when available. Keep negative controls.
+Test relative timing changes +/-10, 50 and 100 ms, indicating separately
+when the change moves earlier while the same role still opens the last
+five pairs. Show what an unassigned call would change. Recheck the
+initial order of all documented long runs, including nonoverlap of
+successive calls. Check depth of the single March tag (S06) for context
+under the same timing assumption. Do not identify the other individual.
