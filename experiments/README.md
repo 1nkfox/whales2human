@@ -298,6 +298,64 @@ other CSV rows (one-based with header), seconds since other start,
 observed log movement, baseline, update and squared-error saving.
 Offsets in samples label the earlier-motion and clock controls.
 
+## Pitch delay
+
+[T-132 result](../theories/failed/pitch-delay.md) · [Plan and checks](pitch-delay-plan.md)
+· [Script](pitch_delay.py). Tested with Python 3.14.7 on macOS.
+The synthetic counterexample needs no whale data.
+
+```sh
+D="$(mktemp -d)"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.3 scipy==1.18.1
+"$P" -I experiments/pitch_delay.py --synthetic
+```
+
+At .18 Hz with zero true delay, the delayed template wins **360/360**
+times under the .20 Hz lower limit and **0/360** under .15 Hz.
+At .30 Hz both choose the correct timing for all phases in both conditions.
+
+Use [S19A](../SOURCES.md#s19a-retagged-deployment) for arrival times
+and [S06 v2](../SOURCES.md#s06-depth-and-posture) for pitch and pressure.
+Download the eight indicated MAT files individually into D or use the
+full archive below (about 3 GB). The script checks SHA-256 against
+[inputs.sha256](inputs.sha256) and the two T-37 hashes for S19A and
+103a. No manual matching or audio interpretation required.
+
+```sh
+curl -fsSL --retry 2 'https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv' -o "$D/calls.csv"
+# Skip these archive steps if you already have the eight files.
+curl -fsSL --retry 2 'https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2' -o "$D/jacobs.zip"
+for tag in 14_106a 14_114b 14_119b 15_061b 15_078a 15_085a 15_090b 16_103a; do
+    unzip -jn "$D/jacobs.zip" "*/sw${tag}prh10.mat" -d "$D"
+done
+"$P" -I experiments/pitch_delay.py "$D" --details
+"$P" -I experiments/pitch_delay.py "$D" --transfer --details
+```
+
+Omit `--details` for summaries. Expect 90/213 delay wins, correlation
+.350118 → .349820, 52 matched pairs, 18 two-tag cases and 65/128 sign
+flips. Transfer alone gives 14/23, .388356 → .401037, no matches.
+The wider grid gives gains of −.085631 and −.092117. Both sets are used.
+
+Each `event` gives tag, CSV row (header = 1), last pre-arrival sample
+(zero-based), frequency, reference sample or dash, isolation and pulse
+flags, ordinary and delayed correlations, then gains on the actual,
+earlier, artificially shifted and reference windows. Last are extended
+frequency and gain. `skip` gives the first failed screen. `link` gives
+the other tag, offset shift in seconds (0 or 30) and the two CSV rows.
+For row 3634 expect k=16982, reference 16000, .20 → .18 Hz and
++.715189 → −.011540 gain.
+
+A separate Codex implementation used decimal times, direct scans,
+least squares at each frequency and a different time origin. It
+recovered all 236 forecast anchors, 52 control indices, two-tag
+counts, synthetic wins and primary correlations within 10⁻⁹. It caught
+three exactly .10 ms ties in the extra pulse screen. The
+[decision log](pitch-delay-plan.md) preserves the initial result.
+This checks the same measurements. The published commands run one implementation.
+
 ## Vertical array
 
 [Plan](vertical-plan.md) · [detector](vertical.py) · [independent check](vertical_check.py) · [result](../theories/failed/vertical-order.md).
@@ -737,6 +795,12 @@ files for 14_114b, 14_119b, 15_061b, 15_078a, 15_085a, 15_090a and
 and [S58B](../SOURCES.md#s58b-spectral-labels) tables as follows.
 All inputs are SHA-256 checked. Tested on Python 3.14.8.
 
+## Sustained order
+
+[T02 · lead runs](lead-runs/README.md) tests the next two pairs after
+a switch, revisits the earlier entry forecast and audits source assignments
+on two receivers and in audio. [Verdict and limitations](../theories/failed/sustained-lead.md).
+
 ## Paired opening test
 
 [Plan](paired-opening-plan.md) · [analysis](paired_opening.py) · [results](../theories/current/paired-opening.md).
@@ -783,63 +847,65 @@ in seconds, baseline and updated quick probabilities, and Brier
 saving. Audio rows give recording, row pair, minimum within-series
 and maximum between-series correlations. Remote sheets have no header.
 
-## Pitch delay
+## Buzz peaks and pitch
 
-[T-132 result](../theories/failed/pitch-delay.md) · [Plan and checks](pitch-delay-plan.md)
-· [Script](pitch_delay.py). Tested with Python 3.14.7 on macOS.
-The synthetic counterexample needs no whale data.
+[T-119](../theories/failed/buzz-peaks.md) · [Plan and correction](buzz-peaks-plan.md)
+· [Clock check](buzz_clock_check.py) · [Forecast](buzz_peaks.py).
+Use [S101B](../SOURCES.md#s101b-buzz-tables) Data Sheet 1 for the model.
+Only the clock check needs [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+and the packages beyond NumPy. Both scripts check input hashes.
+Tested on macOS with Python 3.14.7. Run from the repository root.
 
 ```sh
 D="$(mktemp -d)"
+curl -fsSL --retry 2 'https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1' -o "$D/buzz.zip"
+curl -fsSL --retry 2 'https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd' -o "$D/Manuscript_mtab_etab.Rd"
 python3 -m venv "$D/env"
 P="$D/env/bin/python"
-"$P" -m pip install numpy==2.5.3 scipy==1.18.1
-"$P" -I experiments/pitch_delay.py --synthetic
+"$P" -m pip install numpy==2.5.5 rdata==1.1.0 pandas==3.1.2 xarray==2026.12.0
+"$P" -I experiments/buzz_clock_check.py "$D/buzz.zip" "$D/Manuscript_mtab_etab.Rd"
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --details
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --test --details
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --compare-clocks --details
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --test --details --attachment
 ```
 
-At .18 Hz with zero true delay, the delayed template wins **360/360**
-times under the .20 Hz lower limit and **0/360** under .15 Hz.
-At .30 Hz both choose the correct timing for all phases in both conditions.
+The clock check recovers one origin per tag by subtracting elapsed
+seconds from UTC in every minute row. Compare its `offset_s` with
+`CORRECTION` in the scorer. Expect −7200, −7200, −7200, −282, 0, 0, +5
+in printed tag order. Each of the last two columns sums the smaller
+of the two counts of starts per minute, divided by the number of
+covered buzz starts for that clock. Count only bins with known
+`nBUZZ`, including their left edge and excluding their right edge.
+For 186b expect 278/278 with the correction and 264/278 without it.
 
-Use [S19A](../SOURCES.md#s19a-retagged-deployment) for arrival times
-and [S06 v2](../SOURCES.md#s06-depth-and-posture) for pitch and pressure.
-Download the eight indicated MAT files individually into D or use the
-full archive below (about 3 GB). The script checks SHA-256 against
-[inputs.sha256](inputs.sha256) and the two T-37 hashes for S19A and
-103a. No manual matching or audio interpretation required.
+The first forecast command uses only 2005 (294 cases, peak slope
+−.00179401). The second includes the two previously scored 2017
+dates. Expect 202 test cases, context .01638285, peaks .01635811,
+101 closer and 101 worse, rotation tail .316. The hindsight bounds
+are 2.273664% and 0.000469%. The post hoc adjacency check has
+37 cases, 23 closer and rotation tail .400.
 
-```sh
-curl -fsSL --retry 2 'https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv' -o "$D/calls.csv"
-# Skip these archive steps if you already have the eight files.
-curl -fsSL --retry 2 'https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2' -o "$D/jacobs.zip"
-for tag in 14_106a 14_114b 14_119b 15_061b 15_078a 15_085a 15_090b 16_103a; do
-    unzip -jn "$D/jacobs.zip" "*/sw${tag}prh10.mat" -d "$D"
-done
-"$P" -I experiments/pitch_delay.py "$D" --details
-"$P" -I experiments/pitch_delay.py "$D" --transfer --details
-```
+Each `case` line gives clock shift in seconds (0 for primary), table
+IDs for B, previous B and A, seconds since A ended, observed square
+root of pitch variance, four forecasts and the last two squared errors.
+`skip` gives the first failed check for a B row. Hours past 23 continue
+from deployment midnight. For `case 0 sw17_182b_84` expect previous B
+`sw17_182b_83`, A `sw17_182a_78`, 89.5 s and .07189672 vs .07190250.
 
-Omit `--details` for summaries. Expect 90/213 delay wins, correlation
-.350118 → .349820, 52 matched pairs, 18 two-tag cases and 65/128 sign
-flips. Transfer alone gives 14/23, .388356 → .401037, no matches.
-The wider grid gives gains of −.085631 and −.092117. Both sets are used.
+`--compare-clocks` runs both selections. Each `donor` row gives the
+shift, B, status, old and new A, and both ages on corrected clocks.
+At shift zero expect 150 unchanged, 39 changed, 20 lost and 13 added
+on test dates. The last command reproduces the [superseded run](https://github.com/ildarshidullin-png/whales2human/blob/8887e3012578096a57d7defc939191bed4618267/theories/failed/buzz-peaks.md)
+(209 test cases, .01693465 vs .01694876, rotation tail .954).
+Omit `--details` for summaries.
 
-Each `event` gives tag, CSV row (header = 1), last pre-arrival sample
-(zero-based), frequency, reference sample or dash, isolation and pulse
-flags, ordinary and delayed correlations, then gains on the actual,
-earlier, artificially shifted and reference windows. Last are extended
-frequency and gain. `skip` gives the first failed screen. `link` gives
-the other tag, offset shift in seconds (0 or 30) and the two CSV rows.
-For row 3634 expect k=16982, reference 16000, .20 → .18 Hz and
-+.715189 → −.011540 gain.
-
-A separate Codex implementation used decimal times, direct scans,
-least squares at each frequency and a different time origin. It
-recovered all 236 forecast anchors, 52 control indices, two-tag
-counts, synthetic wins and primary correlations within 10⁻⁹. It caught
-three exactly .10 ms ties in the extra pulse screen. The
-[decision log](pitch-delay-plan.md) preserves the initial result.
-This checks the same measurements. The published commands run one implementation.
+A separate Codex reconstruction used integer microseconds, SQL joins
+and augmented least squares. All 496 corrected primary triples matched.
+Outcomes and four forecasts agreed within 10⁻¹² at printed precision.
+The attachment replay matched the original detailed output byte for
+byte. These checks use the same recordings. The commands above run
+the published analysis.
 
 ## Contributions
 
