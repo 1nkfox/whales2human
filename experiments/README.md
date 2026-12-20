@@ -103,6 +103,8 @@ python3 -I experiments/endings_followup.py --dominica "$D/S01/sperm-whale-dialog
 
 Expect 115 eligible, 74 forecasts, 71/74 within two and 54 matched. 67 forecasts have a documented follow-up, 65 of them within two. Resumption within 0.3 s gives **0/43 versus 0.00** expected, and within 0.5 s **2/43 versus 1.50**.
 
+[endings_floor.py](endings_floor.py) follows the [floor plan](endings-floor-plan.md). It measures the interval from each call's end to the next start in the same file, by label and for any label. Expect S01 same label **0/3,429** in [0, 0.3 s) and S05 **524/5,628**. Any label gives 138/3,614 and 603/5,616.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).

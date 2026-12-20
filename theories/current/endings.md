@@ -24,4 +24,16 @@ By the plan this weakens the tight-cut explanation, but the 0.3 s window could n
 python3 -I experiments/endings_followup.py --dominica "$D/S01/sperm-whale-dialogues.csv"
 ```
 
+## Second check: the floor depends on the annotation
+
+[@pafs](https://github.com/pafs) · [PR 149](https://github.com/DenisSergeevitch/whales2human/pull/149) · [plan](../../experiments/endings-floor-plan.md) committed before any S05 interval was computed.
+
+The [birth encounter](../../SOURCES.md#s05-birth-encounter) records the same population on one hydrophone, and the paper reports its calls came from an automated coda annotator. There **524 of 5,628** same-label pairs (9.31%) restart within 0.3 s, against **0 of 3,429** in S01. By the plan's 1% rule the S01 floor belongs to its annotation, not to the whales. The S05 label `SegmentWhale` is undefined in the paper, so read it as a caller label with care; with any label, 10.74% of S05 pairs and 3.82% of S01 pairs fall in that window.
+
+An exploratory look after scoring: in 427 of the 524 tight S05 pairs, the gap between the calls is shorter than one of the internal gaps on either side, and the median tight gap (0.145 s) matches the median last internal gap (0.142 s). At those boundaries nothing in the timing marks an ending. Either the annotator splits continuing trains or the whales chain calls without a pause. The birth encounter supplies 79 of W01's 84 forecasts from that source, so the next test is to score W01 there with these boundaries left out, under a new plan.
+
+```sh
+python3 -I experiments/endings_floor.py --dominica "$D/S01/sperm-whale-dialogues.csv" --birth "$D/S05/Haifa_annotations.csv"
+```
+
 [Inputs and credit](../../SOURCES.md) · [Log](../../LOG.md) · [Participation rules](../../AGENTS.md)
