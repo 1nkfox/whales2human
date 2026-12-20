@@ -20,6 +20,9 @@ whether the wearer will call from this partial annotation.
   The adjustment increased the error from 0.54 to 88.07 ms. The incoming call
   had 19 clicks, the wearer calls five each. A blanket rule mixes very different
   forms. The eventual length of the incoming call was unavailable at click two.
+  [PR #6](https://github.com/DenisSergeevitch/whales2human/pull/6) uses these
+  same S01 rows but forecasts the first-to-fifth-click span; this test forecasts
+  only the first inter-click gap. The tests are not independent replications.
 - **Win, 2 March 2015.** Rows 871, 872 and 874. The error fell from 81.41
   to 18.97 ms. But a third role began at row 873 before the wearer's return.
   Even this large improvement is ambiguous.
