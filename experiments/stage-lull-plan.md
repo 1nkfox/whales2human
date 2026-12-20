@@ -133,3 +133,21 @@ mean error separately from Common and the adjusted forecast using each
 date's outcomes. This compares residual variances with both intercepts
 optimally corrected in hindsight. A benefit here alone cannot be used
 prospectively. No tuning, new cutoff or claim of fresh confirmation.
+
+## After both dates
+
+At [5f215ff](https://github.com/Waland2/whales2human/commit/5f215ff94b7f41408fc66ecc2cc430a565153a2e)
+the calf replay lost .102205 (15 wins, 86 losses). Even optimal monotone
+reductions saved zero. The independent calculation agreed. The rule
+failed on both young dates. Keep that verdict. But on the calf applying
+the correction to **persistence** saved .007227. On Tweak it cost .005724.
+
+Challenge that apparent rescue on these used cases. Compare to the same
+flat x=.5 change on persistence and rotate the correction as before.
+Compare residual variances after separate centering and show deletion of
+five-minute blocks, also the 10 s earlier windows. Check for sampling-rate
+effects on adult-to-young transfer by repeating the fits and scores with
+both rates reduced to one step every .4 s. Anchor those steps at k and start
+the outcome one such step later. Direct subsampling can alias faster motion.
+These are post hoc diagnostics only. Verify forecast inputs against future
+sensor replacement. Stop with this test.
