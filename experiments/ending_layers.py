@@ -273,7 +273,114 @@ def moved(segments, supplied, details):
     one_row(rows, cases, supplied, weights, worst, launch[-1], lower)
 
 
-def run(path, details):
+def reuse(segments, rule):
+    """Reconstruct #226 from the current end of each layer. Return forward links."""
+    links, labels = {}, {}
+    for group in segments.values():
+        last = {}
+        for r in sorted(group.values(), key=lambda r: (r.start, r.line)):
+            free = [j for j, prev in last.items() if prev.end <= r.start]
+            if not free:
+                layer = len(last)+1
+            else:
+                layer = min(free) if rule == "first" else min(free, key=lambda j: (-last[j].end, j))
+                links[last[layer].line] = r.line
+            labels[r.line] = layer
+            last[layer] = r
+    return links, labels
+
+
+def policy_score(rows, cases, links, touch):
+    """Rejoin from each forecast or peer; return a separate result for every use."""
+    outcome = {}
+    raw = matched = expected = 0
+    for i, k, peers in cases:
+        for p in [i]+peers:
+            r = rows[p]
+            decision = r.start+sum(r.gaps[:k])
+            left = len(r.gaps)-k
+            while r.line in links:
+                nxt = rows[links[r.line]]
+                gap = nxt.start-r.end
+                if gap < 0 or nxt.rec != r.rec:
+                    raise ValueError("Check layer overlap")
+                if (gap == 0 and not touch) or gap >= 600*MS:
+                    break
+                if nxt.start <= decision:
+                    raise ValueError("Check a start coincident with the forecast")
+                left += 1+len(nxt.gaps)
+                r = nxt
+            hit = int(left <= 2)
+            outcome[i, p] = hit
+            if p == i:
+                raw += hit
+                if peers:
+                    matched += hit
+            else:
+                expected += (6//len(peers))*hit
+    return (raw, matched, expected, 6*matched-expected), outcome
+
+
+def policies(segments, supplied, details):
+    rows = {r.line: r for group in segments.values() for r in group.values()}
+    recorded = {a: b for group in supplied.values() for b, a in group.items()}
+    links = {"recorded": recorded}
+    checks = {"recorded": (103, 0, 77, 77, 8, 15, 5546, 516, 939),
+              "first": (87, 2, 78, 68, 12, 20, 5559, 664, 1170),
+              "recent": (87, 3, 78, 49, 13, 21, 5558, 749, 1306)}
+    for rule in checks:
+        if rule == "recorded":
+            labels = {i: int(r.label) for i, r in rows.items()}
+        else:
+            links[rule], labels = reuse(segments, rule)
+        path = links[rule]
+        gaps = {a: rows[b].start-rows[a].end for a, b in path.items()}
+        hit = [i for i in path if gaps[i] > 0 and rows[i].state == "hit"]
+        other = [i for i in path if gaps[i] > 0 and rows[i].state in ("out", "abstain")
+                 and len(rows[i].gaps) >= 2]
+
+        def short(group, ms):
+            return sum(gaps[i] < ms*MS for i in group)
+
+        check = (len(rows)-len(path), sum(t == 0 for t in gaps.values()), len(hit),
+                 sum(path[i] == recorded.get(i) for i in hit), short(hit, 300),
+                 short(hit, 600), len(other), short(other, 300), short(other, 600))
+        if check != checks[rule] or min(gaps.values()) < 0:
+            raise ValueError(f"Check #226: {rule} {check}")
+        print("policy", rule, *check, "same_labels", sum(j == int(rows[i].label) for i, j in labels.items()))
+        if details:
+            for i in sorted(rows):
+                print("track", rule, i, labels[i], path.get(i, 0))
+
+    for omit in [None]+sorted(segments):
+        subset = {i: r for i, r in rows.items() if r.rec != omit}
+        cases = list(forecasts(subset))
+        base = rescore(subset, cases, {})
+        if not omit and (len(cases), sum(len(p) for _, _, p in cases), base) != (
+                84, 211, (79, 72, 253, 179)):
+            raise ValueError("Check unjoined counts")
+        if omit and details:
+            for i, k, peers in cases:
+                print("rebuild", omit, i, k, *peers)
+        reference = {}
+        for rule, path in links.items():
+            for touch in (True, False):
+                result, outcomes = policy_score(subset, cases, path, touch)
+                if rule == "recorded":
+                    reference[touch] = outcomes
+                    if not omit and result != (64, 57, 198, 144):
+                        raise ValueError("Check #167")
+                if not omit:
+                    for (i, p), value in outcomes.items():
+                        old = reference[touch][i, p]
+                        if details or value != old:
+                            print("use", rule, int(touch), i, p, old, value)
+                pct = f"{100*result[-1]/base[-1]:.6f}" if base[-1] else "-"
+                print("retained", omit or "all", rule, int(touch), len(cases),
+                      sum(bool(p) for _, _, p in cases), *base, *result, pct)
+
+
+def run(path, details, compare=False):
     segments = defaultdict(dict)
     for r in audit.read(path, "birth"):
         segments[r.rec][r.line] = r
@@ -307,11 +414,14 @@ def run(path, details):
             diff = [100*(k/h-(total-k)/other) for k in scores]
             print("omit" if omit else "all", omit or "-", ms, *values, "pp", *(f"{v:.6f}" for v in diff))
     moved(segments, supplied, details)
+    if compare:
+        policies(segments, supplied, details)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("birth", type=Path)
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--policies", action="store_true", help="Also compare #226 and #167")
     args = parser.parse_args()
-    run(args.birth, args.details)
+    run(args.birth, args.details, args.policies)

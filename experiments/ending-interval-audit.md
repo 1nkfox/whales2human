@@ -22,6 +22,9 @@ The same clicks and the same number of short gaps in every segment
 give either 80.45% or 77.09% of the original advantage. Keeping the
 gap category at each particular start fixes it at 80.45%. The [worked
 example](#three-links-change-the-score) identifies the extra assumption.
+Two [published rules for reusing tracks](#two-rules-that-never-see-the-score)
+give **68.16% and 64.80%**. Neither reaches 80% after omitting any
+one of the 17 segments. All are readings of a single encounter.
 
 @aumkara · 2026-12-20, extended 2026-12-21 · exploratory
 · [plan and amendments](ending-interval-audit-plan.md)
@@ -309,6 +312,64 @@ chains. A separate reverse-time implementation matched all 211 peer
 uses, 67,536 links across 12 assignments, both sets of bounds in all
 17 segments, the three-link example and all 31 one-row minima.
 
+## Two rules that never see the score
+
+After our bounds, [@vezmenov's #226](https://github.com/vezmenov/whales2human/blob/96148477563691255bff228b9b02aa65ccf084a7/theories/current/birth-layers.md)
+reported how often two rules chose the same next row as the original
+labels. We [specified](ending-interval-audit-plan.md#what-if-we-use-the-two-published-timing-rules)
+a comparison with #167 in `b02c6fd`. Both rules can change first
+and last rows and short-gap totals, so the fixed-total bounds above
+do not apply to them.
+
+Visit each segment in start then file order. Reuse an available
+track (its last click is at or before this start), creating the next
+number only when none is free. Take the lowest free number or the
+most recently freed track, ties to the lowest number. No W01 decision
+enters either assignment. The question is whether the marked ending
+still yields at most two further clicks under the same recursive
+600 ms joins, for both forecasts and their peers.
+
+| Assignment | Positive follow-ups after hits | Same next row / 77 | Under 600 ms | Raw hits / 84 | Matched / 76 | Expected | Excess retained |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Supplied | 77 | 77 | 15 | 64 | 57 | 33 | 144/179 = 80.45% |
+| First free | 78 | 68 | 20 | 59 | 52 | 31⅔ | 122/179 = 68.16% |
+| Recently freed | 78 | 49 | 21 | 58 | 51 | 31⅔ | 116/179 = 64.80% |
+
+Both rules give 87 tracks instead of 103. We reproduce #226's
+positive-interval counts. Two links have a zero gap for first free,
+three for recent reuse. Joining or breaking at these ties changes
+none of the scores. First free recovers 5,490 of 5,731 labels.
+That agreement still allows five matched successes to become misses.
+
+| S05 line | Supplied next | First free next | Recently freed next | What changes |
+| ---: | ---: | ---: | ---: | --- |
+| 4231 | 4236 | 4236 | 4232 | Recent only |
+| 4373 | 4379 | 4375 | 4375 | Both, also a peer for 2291 |
+| 4395 | 4398 | 4396 | 4396 | Both |
+| 4447 | 4450 | 4449 | 4449 | Both, also a peer for 4436, 4688 and 5668 |
+| 4545 | 4549 | 4548 | 4573 | First only |
+| 4961 | 4964 | 4964 | 4962 | Recent only |
+| 5662 | 5665 | 5664 | 5664 | Both |
+
+These are all the lines whose success changes as a forecast or
+peer. All are in CETI23-292 except 5662 in CETI23-294. In either
+rule four peer successes disappear, each worth one third. This
+offsets 1⅓ of the five or six lost hits. Line **4447** alone costs
+one observed and one expected hit, cancelling exactly. Line 2742
+keeps 2743 in all three readings. Its large effect in the bounds
+above requires a change these rules never make.
+
+**Removing a segment also changes the peer sets.** We rebuilt them
+for every omission. The supplied assignment retained 65.05–90.55%
+and reached 80% in 11/17 omissions. First free retained 54.37–78.05%
+and recent reuse 51.46–74.39%. Both stayed above half and below 80%
+in **every** omission. All three minima omit CETI23-287. Omitting
+CETI23-292 leaves 47 matched forecasts: 82/109 retained as supplied,
+76/109 under both other rules. One extra miss on 5662 remains.
+All denominators were positive. These are sensitivity checks, with
+no independent dates or evidence that one assignment is correct.
+Keep #167's no verdict and the original W01 count.
+
 ## Replay
 
 Use Python 3.11+ with the standard library, [S01](../SOURCES.md#s01-dominica-dialogues)
@@ -322,7 +383,7 @@ redistributed. Keep the optional `--details` output local.
 ```sh
 python3 -I experiments/ending_interval_audit.py \
   "$D/S01/sperm-whale-dialogues.csv" "$D/S05/Haifa_annotations.csv" --package
-python3 -I experiments/ending_layers.py "$D/S05/Haifa_annotations.csv"
+python3 -I experiments/ending_layers.py "$D/S05/Haifa_annotations.csv" --policies
 ```
 
 `primary` is the largest tag per day. `empty-both` is the reconstruction;
@@ -343,3 +404,15 @@ assignments. `link` lists segment, cutoff, per-start flag, side
 (0 minimum, 1 maximum), predecessor and successor. For `scorelink`
 the cutoff is 600 ms and the side refers to the **loss** of excess.
 `peers` gives the forecast line, number of gaps observed and peer lines.
+
+`--policies` appends the comparison with #226. `retained` gives the
+omitted segment or `all`, rule, join-at-zero flag, issued and matched
+counts, then two sets of four (raw hits, matched hits, expected and
+excess in sixths) before and after joining, and percent retained.
+`use` gives the rule, flag, forecast line, scored line (itself or a
+peer) and the two success indicators, supplied then reassigned.
+`--details` includes unchanged uses, each `track` assignment with
+successor (0 if absent) and all `rebuild` peer lists. An independent
+check assigned tracks with priority queues, ranked peers in integer
+time and counted remaining clicks directly. It matched 17,193 row
+assignments, 1,770 uses, 1,344 rebuilt forecasts and 108 score rows.
