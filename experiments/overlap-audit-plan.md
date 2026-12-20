@@ -85,3 +85,18 @@ only for this diagnostic. Such alternatives cannot both be trusted as
 a unique continuation. Verify the timestamp count with decimal sums
 rounded only after accumulation and check the release against the
 supplementary workbook if available.
+
+## Direct consequence for another use of the same marks
+
+After seeing the opposing break labels in rows 2005 and 2006, I
+noticed that these rows share a long ending as well. Before computing
+affected counts, trace this specific data problem through the linked
+[F03](../theories/failed/one-click-left.md) and W01 birth table.
+Keep the original scores. Count shared timestamps among forecast
+rows, including the same trigger and end. As a retrospective bound
+on dependence, withhold **all** rows sharing any time in the segment
+before eligibility and peer matching, as in the T-11 challenge.
+Recompute the birth counts and same-day comparison without changing
+the rule. No other recordings or new biological claims. This cannot
+change the Pacific test. This is a downstream data audit, not a new
+test of the ending hypothesis.
