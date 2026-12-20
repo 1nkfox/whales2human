@@ -236,6 +236,11 @@ loss and delete each recording from the actual scores. Distinguish
 the effect of fitting with a new variable from the effect of knowing
 its value in this particular encounter.
 
+Only five 103a forecasts can move under the unrestricted recording
+rotations, whose upper tail .042 includes **training** changes.
+Also enumerate every 103a rotation with **training fixed** under both
+rules. These are sensitivity checks on the one encounter.
+
 The later runs evaluate a frozen forecast on previously studied
 deployments. A positive or negative backwards result would describe
 a control. It cannot rescue the forward prediction.
