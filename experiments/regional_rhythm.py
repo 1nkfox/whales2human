@@ -11,7 +11,6 @@ from statistics import fmean
 
 import numpy as np
 from scipy.io import loadmat
-from scipy.optimize import minimize
 from scipy.special import expit
 
 S, MS = 10**9, 10**6
@@ -258,16 +257,17 @@ def predict(x, y, train):
     z = np.column_stack([np.ones(len(y)), z])
     u, v = z[train], y[train]
 
-    def objective(w):
-        eta = u @ w
-        loss = np.logaddexp(0, eta).sum()-eta @ v+5*(w[1:] @ w[1:])
-        return loss, u.T @ (expit(eta)-v)+10*np.r_[0, w[1:]]
-
-    result = minimize(objective, np.zeros(z.shape[1]), jac=True, method="L-BFGS-B",
-                      options={"ftol": 1e-14, "gtol": 1e-9})
-    if not result.success:
-        raise RuntimeError(result.message)
-    return expit(z @ result.x), result.x[-1]
+    w = np.zeros(z.shape[1])
+    penalty = np.eye(len(w))*10
+    penalty[0, 0] = 0
+    for _ in range(50):
+        p = expit(u @ w)
+        gradient = u.T @ (p-v) + penalty @ w
+        if np.max(np.abs(gradient)) < 1e-9:
+            return expit(z @ w), w[-1]
+        hessian = (u.T*(p*(1-p))) @ u + penalty
+        w -= np.linalg.solve(hessian, gradient)
+    raise RuntimeError("Fit did not converge")
 
 
 def evaluate(cases, label, details=False):
