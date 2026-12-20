@@ -97,8 +97,13 @@ def targets(segs, G, allow_overlap=False):
             A = turns[j - 1]
             t0 = t["start"]
             prevB = None
+            # Plan: B's previous turn is its most recent closed turn that ENDED before t0
+            # (end-time condition added in review of PR #161; earlier version omitted it).
             for k in range(j - 2, -1, -1):
                 if turns[k]["role"] == t["role"] and turns[k]["closed"]:
+                    if turns[k]["end"] >= t0:
+                        excl["(audit) closed B run skipped, still calling at t0"] += 1
+                        continue
                     prevB = turns[k]
                     break
             involved = [A, t] + ([turns[j - 2]] if j >= 2 else []) + \
@@ -210,10 +215,13 @@ def spearman(x, y):
 
 
 def report_excl(name, excl, ncand, n):
-    print(f"{name}: candidates {ncand} = retained {n} + excluded {sum(excl.values())}"
-          f" [{'ok' if ncand == n + sum(excl.values()) else 'MISMATCH'}]")
+    tot = sum(excl[r] for r in REASONS)
+    print(f"{name}: candidates {ncand} = retained {n} + excluded {tot}"
+          f" [{'ok' if ncand == n + tot else 'MISMATCH'}]")
     for r in REASONS:
         print(f"  excluded {r}: {excl[r]}")
+    print(f"  audit: earlier closed B runs skipped because still calling at t0: "
+          f"{excl['(audit) closed B run skipped, still calling at t0']}")
 
 
 def transfer(dev, s05rows, value_mae=False):

@@ -24,6 +24,8 @@ There was one tag per development date (sw14_106a, 114b, 119a, sw15_061b, 078a, 
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1,641 | **686** | 103 | 60 | 111 | 573 | 49 | 59 |
 
+*Review correction (PR #161).* The plan requires B's previous run to have **ended** before `t0`. The earlier version of the code only required it to be closed, so a closed B run that was still calling at `t0` could have been used (and, if it was the only earlier closed run, the local mean would have divided by zero). Both scripts now skip such runs and use B's most recent closed run that ended before `t0`. The condition never applied here: the script's audit count is 0 on S01 and S05, and every number on this page is unchanged.
+
 ## Result by date
 
 | Date | Targets | Segments | Mean `L_A` | Mean `L_B` | `L_B` = 1 | B ≥ 2 after A = 1 | B ≥ 2 after A ≥ 2 | Saving |

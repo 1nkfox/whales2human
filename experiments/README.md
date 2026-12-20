@@ -482,7 +482,8 @@ python3 -I experiments/turn_length.py "$D" --details
 python3 -I experiments/turn_length_check.py "$D"
 ```
 
-Expect 1,641 development candidates = 686 retained + 955 excluded,
+Expect 1,641 development candidates = 686 retained + 955 excluded
+(audit: 0 earlier closed B runs skipped for still calling at `t0`; the same on S05),
 date-mean saving −0.00077 (2/7 positive), shuffle p 0.9151, dominant
 date dropped −0.00327, future placebo +0.00038 against cue −0.00082 on 641,
 segment bootstrap interval −0.0618 to +0.1572. S05 gives 3,022 = 909 + 2,113,

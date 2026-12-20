@@ -73,7 +73,9 @@ def cases(codas):
             res.append(("nopre", None))
             continue
         a = T[k - 1]
-        pb = next((T[q] for q in reversed(range(k - 1)) if T[q]["role"] == t["role"] and T[q]["ok"]), None)
+        t0 = t["s"]
+        pb = next((T[q] for q in reversed(range(k - 1))
+                   if T[q]["role"] == t["role"] and T[q]["ok"] and T[q]["e"] < t0), None)
         near = [T[q] for q in (k - 2, k - 1, k, k + 1) if 0 <= q < len(T)] + ([pb] if pb else [])
         if any(x["bad"] for x in near):
             reason = "conflict"
@@ -90,7 +92,6 @@ def cases(codas):
         if reason != "ok":
             res.append((reason, None))
             continue
-        t0 = t["s"]
         loc = [len(x["m"]) for x in T[:k - 1] if x["ok"] and x["e"] < t0]
         act = len([c for c in codas if t0 - 60 <= c[3] < t0])
         res.append(("ok", (math.log(len(pb["m"])), math.log(sum(loc) / len(loc)),
