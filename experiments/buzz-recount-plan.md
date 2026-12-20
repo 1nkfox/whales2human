@@ -124,3 +124,24 @@ comparisons, require positive widths (allow a full first bin), reject a
 bin assigned twice and show all exclusions. In particular, ltab row
 30656 is in two audited intervals. This check does not change eligibility
 on the seven paired tags.
+
+## After the paired replay
+
+[Scorer](https://github.com/Waland2/whales2human/commit/4d6a6bbff78c325a15f1e290188b7c9e085fec32).
+All 294 training rows and 201/202 test rows remained. The slope changed
+from −.00179 to −.01260, with 0.84% and 2.52% savings on the two dates
+after recounting. The positive prediction failed. Dropping just the one
+B with short P also reversed the small July 5 loss for the original
+counts. Since changing P changes the baseline, isolate the cue by
+replacing **A alone** on all 202 and on the common 201. Also replace
+P alone on 201. Leave rates as published. Reflect the primary fitted
+adjustment around its context forecast, before clipping, as in #119.
+This checks the proposed sign on both dates without fitting a test
+weight. Report the effect of removing each recipient and keeping only
+the first eligible B per A. These post hoc checks cannot rescue the rule.
+
+An intermediate float conversion counted a second overlap because
+btab row 1253 ends 0.0000000000016 s beyond the next start in the
+printed numbers. Applying the recorded tolerance at both search edges
+restored the 1,960 outside-tag comparisons, all exact matches. The
+29 ms overlap at 1250–1251 remains excluded.
