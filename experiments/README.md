@@ -447,3 +447,19 @@ and maximum between-series correlations. Remote sheets have no header.
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
+
+## Timing risk
+
+[T-156](../theories/failed/timing-risk.md) uses the unmodified
+[S01 dialogue CSV](../SOURCES.md#s01-dominica-dialogues) outside the checkout.
+Run from the repository root with Python 3.11+ and the standard library.
+
+~~~sh
+python -I experiments/timing_risk.py /path/to/sperm-whale-dialogues.csv
+~~~
+
+The script checks the file hash and reuses the #88 selection. Expect 509
+rows with prior, other and target CSV line numbers, indicators, forecast
+probabilities, losses and the clarity check. Equal-date loss is 0.167958
+at baseline, 0.168675 with the flag and 0.175879 after rotation.
+No manual labeling is needed.
