@@ -80,11 +80,16 @@ divided by the weighted mean squared unexpected buzz, floored at zero
 to select the multiplier.
 
 The update improved 285 forecasts, worsened 264 and tied 25. Big misses
-mattered. In mtab file order (first row 1), 182b row 20950 preceded 182a
-row 19744 by 78.8 s from minute end to start. The forecast rose from
-5.745 to 6.197. The detector counted zero. For 186a row 22878 → 186b
-row 23604 it rose from 7.956 to 8.338 against four. It helped for
-186b row 23767 → 186a row 23045, moving 7.014 to 7.213 against twelve.
+mattered. In the first example the forecast rose above six strokes and
+the detector counted zero. Rows count from one in `mtab` file order.
+Lead measures the gap from the end of A's minute to the start of B's
+minute. The counts cannot tell us the latency from a buzz to a stroke.
+
+| A tag and row | B tag and row | Lead (s) | Shared forecast | With buzz | Detected strokes |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 182b 20950 | 182a 19744 | 78.8 | 5.745 | 6.197 | 0 |
+| 186a 22878 | 186b 23604 | 67 | 7.956 | 8.338 | 4 |
+| 186b 23767 | 186a 23045 | 53 | 7.014 | 7.213 | 12 |
 
 ## Attempts to overturn the loss
 
@@ -116,22 +121,32 @@ gives 16:55:53, **282 s earlier** than the [published attachment](../../SOURCES.
 at 17:00:35. In each of three sonar sessions the first minute with a
 reported exposure level starts 25 s before scheduled onset, so it
 contains onset. Adding elapsed seconds to attachment instead puts its
-start 257 s late. On 182b the two origins agree. The difference is
-+5 s on 186b, zero on 186a and a common −2 h in 2005, which cancels
-in that day's relative timing.
+start 257 s late. On 186b the recording origin is 23:08:58, **5 s later**
+than attachment at 23:08:53. The origins agree on 182b and 186a.
 
 The [clock audit](../../experiments/buzz_clock.py) assigns the
 [2018 buzz table's](../../SOURCES.md#s101b-buzz-tables) elapsed starts
 to the 2020 minutes. Count at most the published number of starts per
 minute. Of 142 starts on 182a, 141 had coverage. **141/141** matched by
-recording origin and **21/141** by attachment. These archives share
-observations. Agreement checks their clocks at minute resolution.
-It cannot independently verify a sound path. Using attachment for both
-tags put the cue minute's end in B's future on the recorded clock in
-118/213 July 1 comparisons (gain −.11280). Discard that alignment for
-forecasting. July 5 was unchanged. Any use of 182a elapsed times with
-other tags, including in [#101](https://github.com/DenisSergeevitch/whales2human/pull/101),
-needs this origin check. We did not rescore other studies.
+recording origin and **21/141** by attachment. On 186b the corresponding
+counts were **278/278** and **264/278**. The archives share observations.
+Agreement checks counts **at minute resolution**. It cannot establish
+sub-minute synchrony, identify individual clicks or verify a sound path.
+
+Using attachment for both tags put the cue minute's end in B's future
+on the recorded clock in 118/213 July 1 comparisons (gain −.11280).
+Discard that alignment for forecasting. July 5 forecast assignments
+were unchanged despite the difference in matched buzz counts.
+
+Use the [seven tag offsets and join instructions](../../experiments/README.md#norwegian-tag-clocks)
+when aligning elapsed times. See the 2017 timing corrections in
+[#101](https://github.com/DenisSergeevitch/whales2human/pull/101),
+[#121](https://github.com/DenisSergeevitch/whales2human/pull/121) and
+[#123](https://github.com/DenisSergeevitch/whales2human/pull/123).
+The common −2 h shift in 2005 cancels in relative timing within that
+day. See the [hour labels](buzz-depth.md#hour-labels) and the
+[depth check](https://github.com/DenisSergeevitch/whales2human/pull/157).
+We did not rescore other studies.
 
 ## Coverage and limits
 
