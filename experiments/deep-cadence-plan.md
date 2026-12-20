@@ -97,3 +97,12 @@ unique S19A row by onset within 1 ms and same number of clicks,
 then inspect the local roles. Compare to the median and median
 absolute deviation of wearer rows ending before the first eligible
 decision on that tag. Source audit only. No age or identity inference.
+
+## Input exception before selection
+
+The reader stopped on S19A row 396 (54 clicks with only 40
+available gap columns, also flagged in #58). In the secondary
+retagged check exclude it and other rows with missing or
+nonpositive required intervals. No invented endings. Report all
+affected lines. S19A is primary only on 103a, where the check
+found no such row. No decision or score had been computed.
