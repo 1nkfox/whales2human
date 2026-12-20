@@ -217,3 +217,36 @@ adjustment tied. No waveform scores yet.
   instead. Keep every original and alternative decision. Freeze
   this challenge for the four additional dates before inspecting
   them. Paths and carrier species remain uncertain.
+
+## Before looking at a separate instrument on December 19
+
+4e8366e. The 576.49962 s intermediate matched the anchor waveform
+on two channels. Including it reversed the gain. The extension
+gave 43 verified forecasts, 42 from December 21. Its only helpful
+rise also had a close intermediate match, at 54.91706 s. On both
+dates the third sensor dropped the intermediate because a nearby
+peak was stronger. No shifted control passed either date's dual
+check. We still cannot exclude an echo or other sound source.
+
+Can we reconstruct the December 19 timing on the independent buoy
+system? Check `2023-12-19--21-55-13--01-42-19.hdf5`, seconds
+[852, 874) of Tetra-A for each available recorder. File header,
+buoy descriptions and metadata seen, no pressure measurements yet.
+Use a 4–20 kHz filter and 0.5 ms RMS maxima over ±3 ms, ≥4× the
+slice median. Extract the four-pulse B history ending at 575.76552 s
+on the bottom and its original verified return, **excluding**
+the candidate. Search for their five-interval-endpoint pattern on
+each buoy within ±5 s of the nominal UTC times. Allow 4 ms
+discrepancy relative to the anchor for each other pulse. Choose
+the shift minimizing maximum absolute discrepancy, then total
+discrepancy. Count alternatives separated by >25 ms. Require
+a unique cluster before using a buoy as corroboration.
+
+Use the chosen shift to predict the intermediate arrival within
+±4 ms. Also check the same windows at ±20, ±40, ±60, ±80 and
+±100 ms. Require corroboration on at least two unambiguous buoys,
+with fewer than half the control windows occupied and stronger
+central peaks than the median control on each. Missing matches
+cannot exclude the intermediate. No equivalent simultaneous buoy
+recording is listed for December 21. Keep this same-encounter
+diagnostic separate from the forecast scores.
