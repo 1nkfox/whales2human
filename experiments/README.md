@@ -957,6 +957,55 @@ backward search and exact fractions reproduced every selection, role
 and probability within .000000051. A whole-signal direct-form filter,
 separate window selection and rank statistic matched all three results.
 
+## Remote voice test
+
+[T-166](../theories/failed/remote-voice.md) · [Plan](remote-voice-plan.md) ·
+[Post hoc checks](remote-voice-check.md) · [Code](remote_voice.py).
+Python 3.11+ standard library, tested with 3.14.7. From the repo root,
+place the two releases from [S19A](../SOURCES.md#s19a-retagged-deployment)
+and [S58B](../SOURCES.md#s58b-spectral-labels) outside the checkout.
+The script verifies both SHA-256 hashes. No manual matching.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D"
+f=dswp-2014-2016-retagged-maor-2025.csv
+curl -fLsS "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f" -o "$D/$f"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/coda-vowel-phonology/be751b8761c87813754dba10ad7068a9e71367c0/codamd.csv -o "$D/codamd.csv"
+python3 -I experiments/remote_voice.py "$D"
+python3 -I experiments/remote_voice.py "$D" --later --details > "$D/voice.txt"
+```
+
+Expect 9/18 recovered and 43/79 falsely named in development, then
+0/19 and 9/16 on the historical replay. The full reference library
+can return only ATWOOD and FORK. `flow` counts first exclusions.
+An omitted key is zero. Rates weight contributing dates equally.
+Dashes denote no prediction or an undefined rate.
+
+`case` gives date, receiving and focal S19A rows (header = 1),
+checked name, enrollment flag, three-click prediction, nearest,
+first click only, source view, correct name removed, prior dates
+only, tight match and missing IPI flags. Compare the prediction
+with the checked name when enrolled and with a dash otherwise.
+`focal_case` gives date, focal row, checked name, enrollment and
+prediction. `rival` lists closest library entries and distance.
+
+**Optional Italian check.** Transcribe Tables 1–2 of the
+[Pace et al. poster](../SOURCES.md#s166i-italian-photo-identification)
+into `$D/poster_ipi.txt` as 90 whitespace-separated rows, no header,
+one line per click. Keep only year, name (Norma or Brunone), selected
+click number and IPI in ms. Decimal commas and points both work.
+Ignore averages. The code checks a normalized digest. Run
+
+```sh
+python3 -I experiments/remote_voice.py "$D" --italy
+```
+
+Expect 15 single and 455 triple abstentions per held animal-year.
+The two final columns give forced-nearest hits and false names
+after removing the true template. The same 15 clicks supply each
+set of 455 triples.
+
 ## Early entry
 
 [T-108](../theories/failed/early-entry.md) · [Plan and checks](early-entry-plan.md).
