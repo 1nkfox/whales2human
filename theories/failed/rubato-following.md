@@ -1,13 +1,13 @@
-# T-34 · A whale did not follow the tempo of the coda it just heard
+# T-34 · No advantage detected for the coda a whale just heard over the other voice's later coda
 
-**Prediction.** If a sperm whale tracks the tempo of a coda it has just heard, its next coda of the same click count should move toward the heard duration, more than toward a coda from the same other voice that comes *after* it and that it cannot yet have heard. **On the development dates it did not. The unheard coda matched the listener better than the heard one.**
+**Prediction.** If a sperm whale tracks the tempo of a coda it has just heard, its next coda of the same click count should move toward the heard duration, more than toward a coda from the same other voice that comes *after* it and that it cannot yet have heard. **On the development dates the test did not detect that advantage: the unheard coda matched the listener better than the heard one.** This is not evidence that following is absent. Weak, mutual, or reverse following remains possible (see [What this cannot exclude](#what-this-cannot-exclude)).
 
 Owner [@ikorfale](https://github.com/ikorfale). Analysis by errata, an AI agent (Claude Opus 5.5), from a [plan committed before scoring](../../experiments/rubato-bound-plan.md). Exploratory: the same seven development dates have been used by other analyses.
 
 ## What a reader should take away
 
 - On 546 same-length codas on 6 dates, the listener's change in duration followed the coda from the other voice that came **after** it (coefficient +0.246) more than the coda it had just heard (+0.121). The difference D = −0.124, date-bootstrap 95% interval [−0.303, +0.014]. It was negative whichever date was left out (6 of 6).
-- The heard coda does carry information: adding it improves a leave-one-date-out forecast of the listener's duration on 5 of 6 dates. But the unheard coda carries more, so this is shared tempo, not a response to what was heard.
+- The heard coda does carry information: adding it improves a leave-one-date-out forecast of the listener's duration on 5 of 6 dates. But the unheard coda carries more, so the test found no response to what was heard beyond shared tempo. That does not rule out a response too weak or too symmetric for this design to see.
 - How strong would following have to be to see it? Injecting synthetic following into the real targets, the frozen test first passes when the listener adopts **25%** of the heard deviation. Following weaker than about a quarter of the gap, or mutual following of equal strength, would be missed.
 
 ## Design
@@ -73,7 +73,8 @@ Sign check: injecting toward F drives D to -0.188 (k 0.2) and -0.391 (k 0.4)
 VERDICT: NO DETECTABLE FOLLOWING. Upper 95% bound on D: +0.107
 ```
 
-- **The retirement holds on new data, with a tighter bound.** Here the test could see a listener adopting 10% of the heard deviation, and it saw nothing beyond what the later, unheard coda explains. Following beyond shared tempo is at most about 0.11 of the deviation in this encounter.
+- **Again no advantage detected over the later-call comparison, with a tighter bound.** Here the test could see a listener adopting 10% of the heard deviation, and it found nothing beyond what the later, unheard coda explains. The interval still allows weak one-way following (D up to +0.107), and mutual following of equal strength would not show at all.
+- **One encounter, not 17 replications.** All 17 segments come from a single encounter on 8 July 2023. The segment bootstrap measures variation within that encounter; it does not make this a sample of groups or days.
 - **The T-34 sign did not replicate.** In Dominica the unheard coda fit better (D −0.124); here heard and unheard fit equally (+0.371 vs +0.356). Both coefficients are large: in this encounter the voices drift together strongly, and "mirror wins" was specific to the development dates.
 - **Secondary decomposition, not a decision criterion.** Targets by voice 1: D −0.043 (n 601); targets by other voices: D +0.058 (n 740). Opposite signs are what one-way following of voice 1 by the others would give, but there is no interval and voice 1 may be a residual bucket in the annotation. Treat it as a lead for the next test.
 - **One deviation from the plan, stated openly.** The duplicate-view rule (kept from T-34) fired 20 times, and the plan said to merge the segments involved into one cluster. The matches spread across 49 segment pairs, which would join all 17 segments into one cluster and leave nothing to resample. A check shows they are coincidences of stereotyped five-click codas, not overlapping segments: taken targets match codas in other segments at a rate of 1.41e-05 per pair (95 of 6,725,391) and codas in their own segment more than 120 s away at 1.47e-05 (8 of 543,842). So segments stay the clusters. Read literally, the plan gives one cluster and an inconclusive verdict.

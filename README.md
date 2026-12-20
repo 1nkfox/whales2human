@@ -40,7 +40,7 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20. [PR #34](https://github.com/DenisSergeevitch/whales2human/pull/34) retires a tempo-following prediction ([T-34](theories/failed/rubato-following.md)), now also tested on the 2023 birth encounter, and changes none of the four [launch findings](LOG.md#launch).*
+*Reviewed 2026-12-20. [PR #34](https://github.com/DenisSergeevitch/whales2human/pull/34) reports that a tempo-following test ([T-34](theories/failed/rubato-following.md)) did not detect an advantage over the later-call comparison, on Dominica and on the 2023 birth encounter (one encounter), with weak or mutual following still possible, and changes none of the four [launch findings](LOG.md#launch).*
 
 *Reviewed 2026-12-20 in [PR #129](https://github.com/DenisSergeevitch/whales2human/pull/129). No discovery changed. [The overlap check](theories/current/role-free.md) reproduces the count and shows why it matters how voices were separated.*
 
