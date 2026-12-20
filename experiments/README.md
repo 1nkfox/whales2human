@@ -760,6 +760,38 @@ stale, own trend and both. Equal rows count scenes. Future columns
 are B, earlier A and future A. The code checks the PDF hash and
 track totals. No manual mark changes or figures written.
 
+## Regular click time
+
+[Report](../theories/failed/regular-time.md) · [Plan](regular-time-plan.md) ·
+[S148M](../SOURCES.md#s148m-norwegian-minute-records).
+From the root with an external D and Python 3.14.8.
+
+```sh
+python3 -m venv "$D/regular-env"
+P="$D/regular-env/bin/python"
+"$P" -m pip install rdata==1.1.0 pandas==3.1.2 numpy==2.5.5 xarray==2026.12.0
+F="$D/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$F"
+"$P" -I experiments/regular_time.py "$F" --transfer --details
+"$P" -I experiments/regular_time.py "$F" --transfer --details --own
+```
+
+Omit `--transfer` for the fit group only. The reader warns about R
+POSIX classes and supplies numeric seconds. The code checks the file
+digest, 60 s spacing, recording origins and duration bounds. Expect
+761 training rows, then 141 and 181. Primary MSE 119.979 → 119.432
+and 166.754 → 165.983. With `--own`, 117.274 → 116.540 and 165.387 →
+165.330. MSE columns give last, B only, baseline, updated, reverse
+and mean update. The baseline uses both whales unless `--own`.
+
+The two letters after the deployment day give donor then recipient.
+Row lines give A and B archive row names, A observed and expected,
+last and observed B, B-only prediction, baseline, updated prediction
+and squared error saved. An independent forward search from each A
+minute and augmented least squares with reordered features agreed on
+all 1,083 keys and both sets of predictions and savings within .00000051.
+A fresh environment reproduced the printed results. No manual joins.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).
