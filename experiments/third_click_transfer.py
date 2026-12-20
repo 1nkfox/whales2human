@@ -219,14 +219,18 @@ def check_birth_labels(selected, train, forecasts, csv_path):
     # Keep the scored set fixed. Only vary the marks supplied to reconstruction.
     by_row = {row: times for events in clocks.values() for _, row, times in events}
     differences = []
+    example = None
     for f in birth:
         b = f.case.b
         prefix = dict(birth_labels.reconstruct(clocks[b.rec], cutoff=by_row[b.row][1]))
         if prefix[b.row] != generated[b.row]:
             differences.append(b.row)
+            if example is None:
+                example = (f.case.a.row, prefix[f.case.a.row], b.row, prefix[b.row])
     print("Different number at B2:", len(differences), "of", len(birth),
           "first examples", differences[:5])
 
+    print("First changed example (A row, prefix number, B row, prefix number):", example)
     other = [f for f in forecasts if f.case.b.rec not in ranked]
     summary("Other dates", other)
     summary("Other B=1", [f for f in other if f.case.b.role == "1"])

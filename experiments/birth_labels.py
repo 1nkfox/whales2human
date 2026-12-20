@@ -15,17 +15,17 @@ def ns(text):
     return round(Decimal(text or "0") * 1_000_000_000)
 
 
-def timings(path):
+def timings(path, convert=ns):
     """Use full spans, including gaps after internal zeros, only for this audit."""
     if sha256(path.read_bytes()).hexdigest() != SHA:
         raise ValueError("Expected the pinned S05 Haifa CSV")
     recordings = defaultdict(list)
     with path.open(encoding="utf-8-sig", newline="") as stream:
         for row, d in enumerate(csv.DictReader(stream), 2):
-            gaps = [ns(d[f"ICI{i}"]) for i in range(1, 40)]
+            gaps = [convert(d[f"ICI{i}"] or "0") for i in range(1, 40)]
             while gaps and not gaps[-1]:
                 gaps.pop()
-            times = tuple(accumulate(gaps, initial=ns(d["TfS"])))
+            times = tuple(accumulate(gaps, initial=convert(d["TfS"])))
             recordings[d["Recording"]].append((times[0], row, times))
     return {rec: sorted(items) for rec, items in recordings.items()}
 
@@ -54,6 +54,12 @@ def audit(records, path):
             computed[touching, count] = labels(records, touching=touching, count=count)
     reverse = {rec: sorted(events, key=lambda x: (x[0], -x[1])) for rec, events in records.items()}
     reversed_ties = labels(reverse)
+    # Arithmetic sensitivity: retain the decimal tails, or round both endpoints.
+    full = timings(path, Decimal)
+    rounded = {rec: [(round(start, 6), row, (round(times[-1], 6),))
+                     for start, row, times in events] for rec, events in full.items()}
+    raw_labels = labels(full)
+    micro_labels = labels(rounded)
     # Read the comparison column only after generating the numbers.
     with path.open(encoding="utf-8-sig", newline="") as stream:
         marked = {row: int(d["SegmentWhale"]) for row, d in enumerate(csv.DictReader(stream), 2)}
@@ -61,6 +67,8 @@ def audit(records, path):
         misses = [i for i in marked if marked[i] != prediction[i]]
         print("count" if count else "max", "inclusive" if touching else "strict",
               "matches", len(marked)-len(misses), "of", len(marked), "first misses", misses[:5])
+    print("Unrounded decimal misses:", [i for i,k in marked.items() if raw_labels[i] != k])
+    print("Microsecond endpoint misses:", [i for i,k in marked.items() if micro_labels[i] != k])
     print("Reverse tied starts, matches:", sum(reversed_ties[i] == k for i, k in marked.items()))
 
 
