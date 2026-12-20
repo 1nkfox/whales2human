@@ -246,6 +246,34 @@ def report(label, y, cue, days, base, plus):
           "pooled", *(f"{loss.mean():.8f}" for loss in losses))
 
 
+def diagnostics(rows, blocks, x, y, cue, days, base):
+    """Post hoc tagged checks. Never used to fit the transfer models."""
+    for k in (1, 0):
+        print("A6", k, "expected B6 from baseline", f"{base[cue==k].sum():.4f}")
+
+    # Exact distribution of the number of pairs where both reach six.
+    # Each cyclic offset is equally weighted, including identical patterns.
+    ways = {0: 1}
+    for ix in blocks:
+        counts = Counter(int(y[ix] @ np.roll(cue[ix], k)) for k in range(len(ix)))
+        updated = Counter()
+        for n, weight in ways.items():
+            for added, freq in counts.items():
+                updated[n+added] += weight*freq
+        ways = updated
+    observed = int(y @ cue)
+    expected = sum(n*w for n, w in ways.items()) / ways.total()
+    tail = sum(w for n, w in ways.items() if n >= observed) / ways.total()
+    print("both sixths", observed, f"rotated {expected:.5f} range {min(ways)} {max(ways)}",
+          f"upper tail {tail:.5f}")
+
+    # Mask only B's shape. Membership still requires B to reach click five.
+    masked = np.delete(x, np.s_[7:14], axis=1)
+    for name, ix in (("masked", slice(None)), ("masked_early", [r.early for r in rows])):
+        pq = compare(masked[ix], y[ix], cue[ix], days[ix])
+        report(name, y[ix], cue[ix], days[ix], *pq)
+
+
 def rotations(rows, x, y, cue, days, base, plus):
     blocks = defaultdict(list)
     for i, r in enumerate(rows):
@@ -263,6 +291,7 @@ def rotations(rows, x, y, cue, days, base, plus):
     hits = sum(g >= observed-1e-12 for g in gains)
     print("mixed blocks", len(mixed), "movable", sum(map(len, mixed)),
           f"mean gain {np.mean(gains):+.8f} hits {hits}/999 tail {(hits+1)/1000:.3f}")
+    diagnostics(rows, blocks.values(), x, y, cue, days, base)
 
 
 def movement(root, rows):
