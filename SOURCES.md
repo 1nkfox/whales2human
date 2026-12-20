@@ -72,6 +72,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #195](https://github.com/DenisSergeevitch/whales2human/pull/195) | [T-195](theories/failed/sparring-level.md) | [S130](#s130-mauritius-sparring) · Reuse four panels from [#137](https://github.com/DenisSergeevitch/whales2human/pull/137) for within-track level changes and a marker overlap check. |
 | 2026-12-20 | @TeaOwl [#199](https://github.com/DenisSergeevitch/whales2human/pull/199) | [T-199 Trio choice](theories/failed/trio-choice.md) | Reused [S23](#s23-norway-sonar-states) and [S95T](#s95t-norway-deployment-clocks) from [#100](https://github.com/DenisSergeevitch/whales2human/pull/100) for 199a/b/c depth, buzz flags and relative starts. Read [S174G](#s174g-gulf-trio) for the Gulf comparison. Forecast two simultaneous companions per source. Reused the same rows and depth changes for a rotation audit. |
 | 2026-12-20 | @TeaOwl [#213](https://github.com/DenisSergeevitch/whales2human/pull/213) | [T-213 Next marked turn](theories/failed/next-turn.md) | Reuse [S19A](#s19a-retagged-deployment) sw103a and [S04](#s04-may-recordings) launch sheets from [#108](https://github.com/DenisSergeevitch/whales2human/pull/108). Rebuild local starts and endings, reproduce @Linklow's [#138](https://github.com/DenisSergeevitch/whales2human/pull/138) peak and classify intervening onsets after each shift. |
+| 2026-12-20 | @vezmenov · [PR #216](https://github.com/DenisSergeevitch/whales2human/pull/216) | [T-216](theories/failed/regular-time.md) | [S148M](#s148m-norwegian-minute-records), [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times) · Reuse the recording clock from [#148](https://github.com/DenisSergeevitch/whales2human/pull/148), check separate deployments and forecast regular activity on another tag. |
 | 2026-12-20 | @weals-theater · [#294](https://github.com/DenisSergeevitch/whales2human/pull/294) | [T-294](theories/failed/fixed-starts.md) | [S01](#s01-dominica-dialogues) | Reuse the [T-129 views](theories/current/role-free.md) of Sharma et al. for recording, start, role, click count and positive intervals. Reassign durations by role and bout with fixed starts. No source rows distributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
@@ -433,6 +434,17 @@ for the recording-time correction and checks.
   SHA-256 `966fe64865e55ed970cfd2e1cc54f271b9daa00dc8ae6b5764fcb9c5e06860bb`.
 - [Field definitions](https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434259/README.txt),
   SHA-256 `8606fbf638d88f5d49b99e3ed9c5ddeda60530c1aabe3a26ef2734bbcf49b1bd`.
+
+[T-216](theories/failed/regular-time.md) uses mtab row names,
+Tag_ID, Start_UTC, sfromtot, Session, depth_first, depth_mean,
+pitch_mean, fl_rate, nBUZZ, BUZZ_prop and RC_prop. Seven tags,
+sw05_199a/b/c, sw17_182a/b and sw17_186a/b. Derive time histories
+and forecast marked regular activity. The same minutes informed
+clock checks in [#101](https://github.com/DenisSergeevitch/whales2human/pull/101)
+and [#157](https://github.com/DenisSergeevitch/whales2human/pull/157).
+No source tables redistributed.
+Use S101T section 3.6 and Tables 3.7–8 to identify separate whales.
+The minute data supply timing for both 2017 pairs.
 
 For [#123](https://github.com/DenisSergeevitch/whales2human/pull/123), only the four derived 2017 recording offsets from
 [@Waland2 in #148](https://github.com/Waland2/whales2human/blob/ab7287907f9caadc40b7b5cbaecb8e9687e6e2b1/theories/failed/buzz-strokes.md#why-the-clock-matters) were used. No independent decoding of the minute archive for this test.

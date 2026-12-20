@@ -40,7 +40,8 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-174 · Another whale’s feeding clicks predict staying deep](gulf-ascent.md) | Small Norwegian improvement failed for three whales in the Gulf. | Verify creak symbols and dive phase on new independent tag groups. |
 | [T-195 · A partner’s level predicts the next three levels](sparring-level.md) | The update lost both ways and no cutoff cleared the marker-width check. | Use raw pulse levels and independent locations. |
 | [T-199 Trio choice](trio-choice.md) | A 10 m advantage for the nearer companion raised error on both dates. | Measure horizontal separation and prey layers. |
-| [T-294 · A gap tied to the actual ending](fixed-starts.md) | With starts fixed, 9.049 vs 9.366 per 100, lower tail .2268. | Separate pooled and equal-date comparisons. |
 | [T-213 Next marked turn](next-turn.md) | Only 35.8% of the delayed excess survived requiring adjacency by onset. | Separate starts already known by the last click. |
+| [T-294 · A gap tied to the actual ending](fixed-starts.md) | With starts fixed, 9.049 vs 9.366 per 100, lower tail .2268. | Separate pooled and equal-date comparisons. |
+| [T-216 · Regular activity on a second tag](regular-time.md) | Small gains against motion and feeding context lost to B history on two pairs. | Require measured range and enough low-activity minutes. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
