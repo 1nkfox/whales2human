@@ -20,3 +20,16 @@ S01 shares underlying records, so agreement cannot validate an identity.
 No change to the primary rule or decision thresholds. Insufficient coverage
 (fewer than four development dates or ten transfer events) takes precedence
 over a negative verdict.
+
+## After development, before transfer
+
+The independent implementation finished first. Both gave 633 windows
+and 4.410311° baseline versus 4.321174° with the cue. A small reduction,
+but the fitted coefficient was negative in every fold. Keep the primary
+rule frozen. One rival deserves a separate diagnostic. Acceleration is a
+ratio of parts of the very duration we adjust for. A linear term in log
+duration may leave curvature that the ratio can capture. Add only squared
+log duration to both models (before standardizing, same penalty), then
+check if the gain survives. Show development and the same reserved date
+alongside the primary result. No new threshold, no substitution or
+selection between models. Both analyses spend that date.

@@ -4,7 +4,7 @@ import csv
 import hashlib
 from bisect import bisect_left, bisect_right
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from decimal import Decimal
 from itertools import accumulate, product
 from math import acos, cos, degrees, log, sin
@@ -248,6 +248,15 @@ def main():
             report(groups, [TEST], args.events)
         else:
             print("No eligible transfer windows")
+
+    # Secondary diagnostic specified after development in bend-audit.md.
+    curved = {k: [replace(e, context=e.context + [e.context[-1]**2]) for e in g]
+              for k, g in groups.items()}
+    print("Squared log duration: development")
+    report(curved, dev)
+    if TEST in curved:
+        print("Squared log duration: transfer")
+        report(curved, [TEST])
 
 
 if __name__ == "__main__":
