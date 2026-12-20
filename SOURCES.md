@@ -70,6 +70,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #188](https://github.com/DenisSergeevitch/whales2human/pull/188) | [T02](theories/current/guadeloupe.md) | [S188G](#s188g-guadeloupe-echoes) · Measure competing delayed matches and shared histories in 25 WAV files. Inject two synthetic trains separately. |
 | 2026-12-20 | @vezmenov · [PR #195](https://github.com/DenisSergeevitch/whales2human/pull/195) | [T-195](theories/failed/sparring-level.md) | [S130](#s130-mauritius-sparring) · Reuse four panels from [#137](https://github.com/DenisSergeevitch/whales2human/pull/137) for within-track level changes and a marker overlap check. |
 | 2026-12-20 | @TeaOwl [#199](https://github.com/DenisSergeevitch/whales2human/pull/199) | [T-199 Trio choice](theories/failed/trio-choice.md) | Reused [S23](#s23-norway-sonar-states) and [S95T](#s95t-norway-deployment-clocks) from [#100](https://github.com/DenisSergeevitch/whales2human/pull/100) for 199a/b/c depth, buzz flags and relative starts. Read [S174G](#s174g-gulf-trio) for the Gulf comparison. Forecast two simultaneous companions per source. Reused the same rows and depth changes for a rotation audit. |
+| 2026-12-20 | @Waland2 · [#288](https://github.com/DenisSergeevitch/whales2human/pull/288) | [T-288](theories/failed/calf-contact.md) | Reuse [S-T18](#s-t18-tag-wearers) Fig. 1a–c and Table 1 for ages, acoustic intervals, contact marks and depth. Check three [S06](#s06-depth-and-posture) pressure files against the plots. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -379,6 +380,22 @@ our analysis and aggregate results are distributed.
 ## S-T18 Tag wearers
 
 **Pernille Tønnesen, Shane Gero, Michael Ladegaard, Mark Johnson and Peter T. Madsen**. [First-year sperm whale calves echolocate and perform long, deep dives](https://doi.org/10.1007/s00265-018-2570-y), Behavioral Ecology and Sociobiology (2018), [Table 1](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf#page=5). Deployment metadata for 1 April 2015. Copyright Springer-Verlag GmbH Germany. Cite only. The table establishes who carried tags without establishing who emitted a given coda.
+
+[T-288](theories/failed/calf-contact.md) uses [Fig. 1a–c](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf#page=4)
+and Table 1 for 22 March 2015 and 24 April and 12 May 2016.
+Author-hosted PDF SHA-256
+`01387e071c0ba05f8888f8b0b9d69d581d850291fb56a184e8ef9ebfa49ea0cf`.
+Credit the Dominica Sperm Whale Project field team and Tønnesen and
+colleagues for calf assignments, tag records, acoustic inspection and
+classification, dive profiles and signs of contact. We read vector
+marks and depth vertices for a two-minute forecast. No separate reuse
+license assumed for the figure. No figure or source series included.
+
+The [pressure check](experiments/README.md#calf-contact) reuses
+[Jacobs et al., S06 v2](#s06-depth-and-posture), CC BY 4.0, fields
+`p` and `fs` for 115a, 115b and 133b. [Input hashes and calculations](experiments/calf_contact.py).
+The last file and graph alignment idea overlap [#238](https://github.com/DenisSergeevitch/whales2human/pull/238).
+We estimated offsets and scale on the initial 2400 s. No new recordings.
 
 ## S-B25 Dialogue locators
 

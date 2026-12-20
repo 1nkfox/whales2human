@@ -1590,3 +1590,52 @@ groups, and mean control error minus actual error. Expect 465027 and
 201364 combinations at least as good as observed, then 168719 for the
 strict Gulf repeat. The three differences in metres give source-only
 minus observed, source-only minus grouped, and grouped minus observed.
+
+## Calf contact
+
+[T-288](../theories/failed/calf-contact.md) · [Plan](calf-contact-plan.md)
+· [S-T18](../SOURCES.md#s-t18-tag-wearers). From the repository root
+in a fresh Python 3.14 environment, keep the article outside the checkout.
+
+~~~sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D"
+curl -fLsS https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf -o "$D/T18.pdf"
+python -m pip install pymupdf==1.26.7 pypdf==7.4.2
+python -I experiments/calf_contact.py "$D/T18.pdf" --reference
+python -I experiments/calf_contact.py "$D/T18.pdf" --cases
+python -I experiments/calf_contact_check.py "$D/T18.pdf"
+~~~
+
+Both scripts verify the PDF hash. [The main analysis](calf_contact.py)
+uses page 4, Fig. 1a–c. The axis ticks, colors and panels were identified
+by inspection and are fixed in code. No manual decisions remain on
+replay. Expect J 16/90, then R 2/7 alerts and A 2/12. History → adjusted
+Brier .1951004 → .2250138 with equal weights on the two test dates.
+`--cases` prints all 269 test windows including misses. Columns give
+decision second, age of last depth point in seconds, depth and prior
+minute change in metres, three history flags (earlier rubbing, red,
+magenta), adult alert, new mark, original and adjusted probabilities,
+both losses and the matched control second and outcome. The prefix check
+hides later positions and sounds and reverses the target in each window.
+
+[The independent calculation](calf_contact_check.py) uses pypdf to read
+graphics operators, accumulates translations from the page bottom, bins
+marks and computes probabilities with fractions. It reproduces the
+19 decisions with alerts, their losses and 5422/17818 rotations.
+This checks arithmetic and extraction on the same recordings.
+
+For the optional [pressure diagnostic](../theories/failed/calf-contact.md#can-we-use-pressure-in-place-of-the-graph),
+download `sw16_115aprh10.mat`, `sw16_115bprh10.mat` and
+`sw16_133bprh13.mat` from [S06 version 2](https://data.mendeley.com/datasets/msvscjgtfp/2)
+into `$D/S06`. Preserve original filenames and bytes. The script checks
+all three hashes before using their pressure and sampling rates.
+
+~~~sh
+python -m pip install numpy==2.5.5 scipy==1.18.1
+python -I experiments/calf_contact.py "$D/T18.pdf" --pressure "$D/S06"
+~~~
+
+Expect A 115a remaining error 5.253 m, above the planned 5 m limit.
+115b ends early. The separate scale diagnostic gives A .2169421 →
+.2860331. The PDF alone suffices for all primary results.
