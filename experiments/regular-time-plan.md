@@ -98,3 +98,23 @@ The input assertion based on nanmin reported an all-NaN slice for
 Direct finite counts show 1,055 of 1,539 complete duration pairs.
 Validate bounds on complete pairs explicitly. Selection and fitting
 are unchanged. No scores were produced before this correction.
+
+## After the two transfer scores
+
+On 141 and 181 opportunities the adjustment reduced context MSE
+119.979 → 119.432 and 166.754 → 165.983. B history alone did
+better on both (117.274 and 165.387). Only three low minutes in
+the first sample, one losing direction in each, and a negative
+calibrated saving and block reversal in the second. The planned
+test fails to support a candidate. Keep it unchanged.
+
+Diagnostic only. Does the cue add anything to the stronger B-only
+forecast? Apply exactly the same update and reverse, constant,
+rotation, ten-minute deletion and calibration checks on that base.
+For each direction show the gain on the same no-buzz and active
+subsets. Also compute a hindsight ceiling on the *unclipped* fractional
+MSE saving from any common positive coefficient in place of .1.
+Fit one slope per date to the errors of the bounded B-only forecast
+using A’s residual, with equal weight by direction. This is not a
+new prediction, excludes clipping the final sum and cannot confirm
+anything in these samples. No new tuning or claims of replication.
