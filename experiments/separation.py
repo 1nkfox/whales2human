@@ -232,11 +232,14 @@ def sample(days, tags, shift=0):
                     x.call.role != b.call.role and abs(x.t-target) <= 8*MS for x in events)
                 offset = calibration(b, now, calls, bad)
                 if b.due + offset - STEP <= now:
+                    counts["calibration_fallback"] += 1
                     offset = 0
                 rows.append(Case(tag, a, b, now, a.call not in seen, offset, target, conflict))
                 seen.add(a.call)
                 counts["issued"] += 1
                 counts["unknown" if target is None else "scored"] += 1
+                if b.i + 1 == len(b.call.times):
+                    counts["at_annotated_end"] += 1
         if not shift:
             print(tag, "views", len(day), "files", len(records), dict(counts))
     return rows
