@@ -256,6 +256,38 @@ def diagnostic(data, signals, direction):
           (1+sum(v >= ref-1e-12 for v in rotated))/1000)
 
 
+def restrict(data, reference):
+    result = {}
+    for k, row in data.items():
+        mask = np.isin(row['t'], reference[k]['t'])
+        result[k] = {field: values[mask] for field, values in row.items() if field != 'indices'}
+        result[k]['indices'] = {a: j[mask] for a, j in row['indices'].items()}
+    return result
+
+
+def challenge(variants, signals):
+    older = variants['older'][0]
+    target = gain(older, signals, {})
+    rng = random.Random(94)
+    exceed = Counter()
+    for _ in range(999):
+        shifts = {a: rng.randrange(len(signals[a]['t'])) for a in sorted(ON)}
+        results = {name: gain(data, signals, shifts, direction=direction)
+                   for name, (data, direction) in variants.items()}
+        for name, value in results.items():
+            exceed[name] += value >= target-1e-12
+        exceed['any'] += max(results.values()) >= target-1e-12
+    print('older threshold exceeded', dict(exceed), 'family tail', (1+exceed['any'])/1000)
+    print('older leaving out each B', [round(mean_by_tag(
+        {k: r for k, r in older.items() if k != b}, 'gain'), 8) for b in older])
+    gains = []
+    for h in sorted({t//3600 for r in older.values() for t in r['t']}):
+        for r in older.values():
+            r['rest'] = r['t']//3600 != h
+        gains.append(mean_by_tag(older, 'gain', 'rest'))
+    print('older hour deletion range', min(gains), max(gains))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('csv', type=Path)
@@ -269,16 +301,15 @@ if __name__ == '__main__':
     clock(raw, main)
     print('opposite')
     diagnostic(main, forecasts, -1)
-    for lag, future in [(60, False), (-60, False), (600, False), (0, True)]:
-        other = trials(raw, forecasts, lag, future)
+    variants = {'main': (main, 1), 'opposite': (main, -1)}
+    for label, lag in [('earlier', 60), ('later', -60), ('older', 600), ('future', 0)]:
+        other = trials(raw, forecasts, lag, label == 'future')
         compare(other, forecasts, base)
-        print('lag seconds', lag, 'future', future, 'n primary alternative savings',
-              *matched(main, other))
-
-        if lag == 600:
-            for k, r in other.items():
-                mask = np.isin(r['t'], main[k]['t'])
-                for field in ('t', 'y', 'p', 'p loss'):
-                    r[field] = r[field][mask]
-                r['indices'] = {a: j[mask] for a, j in r['indices'].items()}
-            diagnostic(other, forecasts, 1)
+        print(label, 'n primary alternative savings', *matched(main, other))
+        variants[label] = (restrict(other, main), 1)
+    diagnostic(variants['older'][0], forecasts, 1)
+    challenge(variants, forecasts)
+    for lag in (540, 660):
+        other = trials(raw, forecasts, lag)
+        compare(other, forecasts, base)
+        print('older clock check', lag, *matched(main, other))

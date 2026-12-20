@@ -135,3 +135,17 @@ RL on any tag in their preceding ten complete bins, now also
 excluding the first and last 15 minutes of common coverage. Report
 the complete UTC separation between prior cues and targets. Do
 not choose any offsets by forecast score.
+
+## Challenge to the older window
+
+Its single-comparison shift tail was .042, with one recipient
+slightly worse. Treat it as a secondary observation. Hold the
+list of six comparisons fixed (primary, opposite, one minute older
+and newer, ten minutes older, future). For each joint shift take
+the largest saving over the six. Compare it to the observed older
+saving. Use each comparison's original intersection. Also check
+older after excluding each recipient and each UTC hour and compare
+the donor at a further ±60 s only for clock error, keeping primary
+coverage. Do not select any winning lag. This is post hoc and the
+shift distribution does not account for all questions asked in the
+project.
