@@ -23,6 +23,13 @@ below supports a match to the SWSS experiment on 11 September 2002.
 Treat it as the **same three animals**, without inferring which
 instrument serial numbers or field suffixes they carried.
 
+After scoring, I found the [field team's 2003 abstract](../../SOURCES.md#s344j-simultaneous-tags).
+Johnson, Miller and Tyack report over 11 hours of simultaneous
+recording on day 254 and describe estimating distances from the
+whales’ clicks recorded across tags. That supports the deployment
+and the use of acoustic ranging. It does not identify which of
+the plotted creaks reached a given tag or when.
+
 The 11.46 hours suggested the Norwegian trio at first, but the
 [S23](../../SOURCES.md#s23-norway-sonar-states) profiles reach over
 1,600 m on each tag. The LATTE maxima in Table 1 are 780–833 m.

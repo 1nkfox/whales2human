@@ -78,7 +78,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @TeaOwl [#236](https://github.com/DenisSergeevitch/whales2human/pull/236) | [T-236 Mid-buzz travel](theories/failed/mid-buzz.md) | Reuse [S101B](#s101b-buzz-tables) buzzes and half-second rates and depths on seven tags with [S101T](#s101t-paired-tag-times), [S95T](#s95t-norway-deployment-clocks) and [S148M](#s148m-norwegian-minute-records) offsets via [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). Match earlier rates to later vertical movement. |
 | 2026-12-20 | @weals-theater · [#242](https://github.com/DenisSergeevitch/whales2human/pull/242) | [One more mark](theories/failed/next-click-mark.md) | Reuse of [S01](#s01-dominica-dialogues) Sharma et al., DSWP and CETI, [S19A](#s19a-retagged-deployment) Assayag et al. (sw103a) and [S04](#s04-may-recordings) Gubnitsky et al. for local roles, click times and row boundaries. [#217](https://github.com/DenisSergeevitch/whales2human/pull/217) offsets for a retrospective check. No new encounters. |
 | 2026-12-20 | @TeaOwl [#246](https://github.com/DenisSergeevitch/whales2human/pull/246) | [T-246 Buzz endings](theories/current/buzz-ends.md) | Reuse [S101B](#s101b-buzz-tables), [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times), [S148M](#s148m-norwegian-minute-records) via [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). On the same seven tags use Isojunno and Miller btab start and duration for paired endings and IsojunnoMiller_2018_ltab.csv half-second rates and depths for prior-state checks (Table 2). Reuse published clock offsets only, without decoding S148M. |
-| 2026-12-20 | @vezmenov · [PR #344](https://github.com/DenisSergeevitch/whales2human/pull/344) | [T01](theories/failed/measured-companion.md) | [S174G](#s174g-gulf-trio), [S344L](#s344l-three-tag-distances), [S23](#s23-norway-sonar-states). Use S23 maxima to check another possible trio, then align S344L with S174G Fig. 5.7.6 and test estimated pair ranges in [#199](https://github.com/DenisSergeevitch/whales2human/pull/199). |
+| 2026-12-20 | @vezmenov · [PR #344](https://github.com/DenisSergeevitch/whales2human/pull/344) | [T01](theories/failed/measured-companion.md) | [S174G](#s174g-gulf-trio), [S344L](#s344l-three-tag-distances), [S23](#s23-norway-sonar-states). Use S23 maxima to check another possible trio, then align S344L with S174G Fig. 5.7.6. Check deployment and ranging against [S344J](#s344j-simultaneous-tags) and test estimated pair ranges in [#199](https://github.com/DenisSergeevitch/whales2human/pull/199). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -651,6 +651,19 @@ for original field and creak work. We read plotted points and check
 the clock, geometry and relative motion. No separate license found
 for the underlying data. Download the report from the repository.
 No original chart or reconstructed track files distributed.
+
+## S344J Simultaneous tags
+
+**M. Johnson, P. Miller and P. L. Tyack** (Woods Hole Oceanographic
+Institution), [Multiple simultaneous acoustic tagging of sperm whales
+(Physeter macrocephalus)](https://www.europeancetaceansociety.eu/sites/default/files/ECS%20Conference%20Proceedings%2017%202003.pdf#page=132),
+European Cetacean Society, 17th conference, 2003. Proceedings p. 128,
+PDF p. 132, SHA-256
+`dc0f0b85edab170166b375f7c5e39be04a7e6088a029b63ff32c3906dc530824`.
+[Measured companion](theories/failed/measured-companion.md) uses the
+description of tag overlap and range estimation on 2002 day 254,
+checked after scoring. Conference abstract, separate reuse terms
+unclear. Cite only.
 
 ## Adding credit
 
