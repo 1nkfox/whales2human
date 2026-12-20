@@ -7,6 +7,8 @@ Implements experiments/chorus-join-plan.md. Needs NumPy.
         [--zero-gaps-real] (sensitivity: earlier rule, a stored 0 ICI is a real 0 s gap)
         [--unbounded-end] (sensitivity: earlier rule, an unknown non-wearer coda end is unbounded)
         [--duration-end]  (sensitivity: a zero-gap coda ends at TsTo + S19A Duration)
+        [--positive-gaps] (post hoc sensitivity: restore a zero-gap coda from the first
+                           nClicks - 1 positive ICIs when they sum to S19A Duration)
     python -I experiments/chorus_join.py --self-test
 """
 import argparse
@@ -131,6 +133,28 @@ def iso(d):
 
 
 ZERO_REAL = False  # sensitivity switch (--zero-gaps-real): earlier rule for stored 0 ICIs
+# Post hoc sensitivity (--positive-gaps, after a review comment by @vezmenov on #416): a row
+# whose needed gaps contain a stored 0 is restored from the FIRST nClicks - 1 positive values
+# of ICI1..ICI40 in column order, if there are that many and they sum to S19A Duration within
+# DUR_TOL. On the pinned S19A this restores 11 of the 14 incomplete rows; sw061b 396 and
+# sw085a 1637 and 1802 have too few positive values and keep the abstention.
+POSITIVE_GAPS = False
+DUR_TOL = 1e-7
+
+
+def positive_gaps(r, n, dur):
+    """First n - 1 positive stored ICIs (column order), or None if fewer exist or their
+    sum differs from Duration by more than DUR_TOL (post hoc sensitivity)."""
+    pos = []
+    for k in range(1, MAXICI + 1):
+        g = num(r.get(f"ICI{k}") or "nan")
+        if math.isfinite(g) and g > 0:
+            pos.append(g)
+            if len(pos) == n - 1:
+                break
+    if len(pos) != n - 1 or not abs(sum(pos) - dur) <= DUR_TOL + EPS:
+        return None
+    return pos
 
 
 def read_gaps(r, n, zero_real=None):
@@ -158,6 +182,10 @@ def load(root):
         for row, r in enumerate(csv.DictReader(f), 2):
             n = int(r["nClicks"])
             gaps = read_gaps(r, n)
+            if POSITIVE_GAPS and len(gaps) < n - 1:
+                pg = positive_gaps(r, n, num(r.get("Duration") or "nan"))
+                if pg is not None:
+                    gaps = pg
             # --duration-end: only a zero-gap row (all needed gaps within ICI1..ICI40)
             dur = (float(r["Duration"]) if DURATION_END and len(gaps) < n - 1 and n - 1 <= MAXICI
                    else None)
@@ -522,6 +550,9 @@ def analyse(root, nshuf, details, cases_path=None, diag=False, cover_any=False):
           + ("EARLIER (non-wearer unbounded; sensitivity)" if UNBOUNDED
              else f"post hoc, at most {REACH:g} s after its start (wearer: also the next wearer start)")
           + ("; --duration-end: zero-gap rows end at TsTo + Duration (sensitivity)" if DURATION_END else ""))
+    if POSITIVE_GAPS:
+        print("Gap restoration: POST HOC SENSITIVITY --positive-gaps (first nClicks - 1 positive "
+              "ICIs, sum = Duration within 1e-7 s); rows short of that count keep the abstention")
     print(f"Cross-view duplicate flags: {nflag} rows ({nflag_w} wearer rows, "
           f"{nflag - nflag_w} matched rows on the other side)")
     streams = defaultdict(list)
@@ -833,6 +864,18 @@ def self_test():
         assert case(C, [Winc, D, C, R, Z])["reason"] == "coda end unknown"
         assert case(C, [W, Dinc, C, R, Z])["reason"] == "coda end unknown"
     UNBOUNDED = False
+    # Post hoc sensitivity --positive-gaps: first n - 1 positive ICIs in column order
+    rz = dict({f"ICI{k}": "0" for k in range(1, 41)}, ICI1="0.1", ICI2="0.2", ICI4="0.3",
+              ICI9="0.4", ICI40="6.95")
+    assert read_gaps(rz, 5) == [0.1, 0.2]                       # primary: stops at the 0
+    assert positive_gaps(rz, 5, 1.0) == [0.1, 0.2, 0.3, 0.4]    # skips the 0, not the 6.95
+    assert positive_gaps(rz, 5, 1.0 + 2e-7) is None             # Duration must agree
+    assert positive_gaps(rz, 7, 7.95) is None                   # too few positives (like 396)
+    assert positive_gaps(dict(rz, ICI3="nan"), 5, 1.0) == [0.1, 0.2, 0.3, 0.4]
+    Cp = Coda(3, "t", "r", 0, 3.5, positive_gaps(dict(rz, ICI1="0.2", ICI2="0.2", ICI4="0.2",
+                                                  ICI9="0.2"), 5, 0.8), 5.0, n=5)
+    assert Cp.complete and Cp.rhythm and abs(Cp.end - 4.3) < 1e-12
+    assert case(Cp, [W, D, Cp, R, Z])["reason"] is None
     # --duration-end: a zero-gap coda with a Duration has a known end but no rhythm match
     Cd = Coda(3, "t", "r", 0, 3.5, read_gaps(zr, 5), 5.0, n=5, dur=0.8)
     assert Cd.complete and not Cd.rhythm and abs(Cd.end - 4.3) < 1e-12
@@ -885,7 +928,7 @@ def self_test():
     print("self-test passed: selection path, look-ahead, partner screens, wearer rules, "
           "duplicates, coverage, features, incomplete gap vectors, wearer running into the cue, "
           "exact IPI band edges, 30 s coverage rule, stored 0 gaps, 10 s end bound (and the earlier "
-          "unbounded rule), Duration-end sensitivity, verdict direction")
+          "unbounded rule), Duration-end sensitivity, first-positive-gap sensitivity, verdict direction")
 
 
 def main():
@@ -905,9 +948,13 @@ def main():
                     help="sensitivity: earlier rule, an incomplete non-wearer coda's end is unbounded")
     ap.add_argument("--duration-end", action="store_true",
                     help="sensitivity: a zero-gap coda ends at TsTo + S19A Duration")
+    ap.add_argument("--positive-gaps", action="store_true",
+                    help="post hoc sensitivity: restore a zero-gap coda from the first "
+                         "nClicks - 1 positive ICIs when they sum to Duration (1e-7 s)")
     a = ap.parse_args()
-    global ZERO_REAL, UNBOUNDED, DURATION_END
+    global ZERO_REAL, UNBOUNDED, DURATION_END, POSITIVE_GAPS
     ZERO_REAL, UNBOUNDED, DURATION_END = a.zero_gaps_real, a.unbounded_end, a.duration_end
+    POSITIVE_GAPS = a.positive_gaps
     if a.self_test:
         self_test()
         return

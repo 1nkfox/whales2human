@@ -27,6 +27,11 @@ a wearer row also before the next wearer start. --unbounded-end reruns the
 earlier rule (non-wearer bound +inf). --duration-end (sensitivity): a zero-gap
 row (all needed gaps within ICI1..ICI40) ends at TsTo + Duration; its gaps
 still cannot match as an echo or duplicate.
+--positive-gaps (post hoc sensitivity, review comment by @vezmenov on #416): a
+row whose needed gaps hit a stored 0 takes as its gaps the first nClicks-1
+positive values of ICI1..ICI40 in column order, if that many exist and they sum
+to Duration within 1e-7 s; it is then complete (end and rhythm). Rows short of
+that count (sw061b 396, sw085a 1637 and 1802) stay incomplete.
 Other threshold comparisons use EPS = 1e-9 in the lenient direction; event-to-event
 comparisons (e.g. C.start < W.end) are exact.
 Shuffle null: random.Random(20261220); for each DEV date in order, the date's
@@ -75,6 +80,10 @@ def load(root):
         for line, r in enumerate(csv.DictReader(fh), start=2):
             n = int(float(r["nClicks"]))
             gaps = gaps_of(r, n)
+            if POSITIVE and len(gaps) < n - 1:
+                alt = first_positive(r, n)
+                if alt is not None and abs(sum(alt) - fnum(r["Duration"])) <= 1e-7 + EPS:
+                    gaps = alt
             ipis = [v for v in (fnum(r.get(f"IPI{i}")) for i in range(1, 41))
                     if math.isfinite(v) and v > 0 and v != 65535]
             qx = []
@@ -114,6 +123,7 @@ def load(root):
 ZERO_REAL = False  # sensitivity switch (--zero-gaps-real): earlier rule
 UNBOUNDED = False  # sensitivity switch (--unbounded-end): earlier rule
 DURATION_END = False  # sensitivity switch (--duration-end)
+POSITIVE = False  # post hoc sensitivity switch (--positive-gaps)
 REACH = 10.0
 
 
@@ -131,6 +141,12 @@ def gaps_of(r, n):
             break
         out.append(v)
     return out
+
+
+def first_positive(r, n):
+    vals = [fnum(r.get(f"ICI{i}")) for i in range(1, 41)]
+    pos = [v for v in vals if math.isfinite(v) and v > 0][:n - 1]
+    return pos if len(pos) == n - 1 else None
 
 
 def set_upper_ends(rows):
@@ -445,9 +461,14 @@ def self_test():
         COVER_ANY = True
         assert classify(C, [W, D, C, Zx])[1]["y"] == 0, zs
         COVER_ANY = False
+    # post hoc --positive-gaps: first n-1 positive ICIs in column order
+    pr = dict({f"ICI{i}": "0.0" for i in range(1, 41)}, ICI1="0.1", ICI2="0.2", ICI4="0.3",
+              ICI9="0.4", ICI40="6.95")
+    assert gaps_of(pr, 5) == [0.1, 0.2] and first_positive(pr, 5) == [0.1, 0.2, 0.3, 0.4]
+    assert first_positive(pr, 7) is None and first_positive(dict(pr, ICI40="NaN"), 6) is None
     print("checker self-test passed: incomplete gap vectors, wearer running into the cue, "
           "exact IPI band edges, 30 s coverage rule, stored 0 gaps, 10 s end bound "
-          "(and the earlier unbounded rule)")
+          "(and the earlier unbounded rule), first-positive-gap sensitivity")
 
 
 def main():
@@ -466,10 +487,15 @@ def main():
                     help="sensitivity: earlier rule, an incomplete non-wearer row's end is unbounded")
     ap.add_argument("--duration-end", action="store_true",
                     help="sensitivity: a zero-gap row ends at TsTo + S19A Duration")
+    ap.add_argument("--positive-gaps", action="store_true",
+                    help="post hoc sensitivity: restore a zero-gap row from the first "
+                         "nClicks-1 positive ICIs when they sum to Duration")
     a = ap.parse_args()
     global FLOAT_IPI, COVER_ANY, ZERO_REAL, UNBOUNDED, DURATION_END
     FLOAT_IPI, COVER_ANY, ZERO_REAL = a.float_ipi, a.coverage_any, a.zero_gaps_real
     UNBOUNDED, DURATION_END = a.unbounded_end, a.duration_end
+    global POSITIVE
+    POSITIVE = a.positive_gaps
     if a.self_test:
         self_test()
         return
@@ -490,6 +516,9 @@ def main():
     print(f"gap rule: {'stored 0 ICI is a 0 s gap (earlier rule, sensitivity)' if ZERO_REAL else 'stored 0 ICI is missing (post hoc fix 5)'}")
     print(f"end bound: {'non-wearer unbounded (earlier rule, sensitivity)' if UNBOUNDED else 'at most 10 s after the start (post hoc fix 6)'}"
           + ("; zero-gap rows end at TsTo + Duration (sensitivity)" if DURATION_END else ""))
+    if POSITIVE:
+        print("gap restoration: first nClicks-1 positive ICIs where they sum to Duration "
+              "(post hoc sensitivity --positive-gaps)")
     print(f"coverage rule: {'any later coda (earlier rule, sensitivity)' if COVER_ANY else 'a coda within 30 s after the horizon (post hoc fix 4)'}")
     print(f"flagged cross-view duplicate rows: {sum(r['flag'] for r in rows)}")
     for period, keep in (("development", lambda d: d in DEV), ("later (spent)", lambda d: d not in DEV)):

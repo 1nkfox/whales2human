@@ -2696,6 +2696,46 @@ position +0.140412621). Rerun for this revision with Python 3.12.3 and
 NumPy 2.2.2; the earlier-version numbers below reproduced exactly with
 that NumPy.
 
+**Post hoc sensitivity `--positive-gaps` (after a review comment by
+@vezmenov; not the primary rule).** Both scripts accept it, and both
+self-tests cover it:
+
+```sh
+"$D/chorus-env/bin/python" -I experiments/chorus_join.py "$D" --details --diagnostics --positive-gaps --cases cases_pg.tsv
+python3 -I experiments/chorus_join_check.py "$D" --cases check_pg.tsv --positive-gaps
+sort cases_pg.tsv | diff - <(sort check_pg.tsv)   # prints nothing
+```
+
+A row whose needed gaps contain a stored 0 takes the first
+nClicks − 1 positive values of `ICI1`–`ICI40` in column order. They
+must exist and sum to `Duration` within 1e-7 s. The restored row is
+then complete. On the pinned S19A this restores 11 of the 14
+incomplete rows. The scorer prints `Incomplete gap vectors ...: 3 rows
+(1 wearer)`: sw061b 396 and sw085a 1637 and 1802 keep the primary
+abstention and the 10 s bound. Across the table, 3,930 of 3,933 rows
+have nClicks − 1 positive values, and all 3,930 sums match
+`Duration`. Expect 70 of 2,510 dispositions different from the
+primary (65 development, 5 later, all leaving `coda end unknown`).
+Development 1,876 = 1,521 excluded (26 coda end unknown, 860 no recent
+wearer coda, 261 cue overlaps wearer coda, 66 other voice still
+calling, 13 close voice, 2 partner overlaps wearer coda, 225 wearer
+already calling, 67 + 1 duplicates) + 355 retained (26 overlapped, 329
+single; 339 known, 16 unknown). Later is 634 = 559 + 75. Known
+development cases are overlapped 8/25 and single 101/314. The
+date-mean Brier gain is −0.001845971 (3/6 dates positive, coefficient
+positive in 1/6 folds). The tag-stratified MH is +0.006031002 (date
+bootstrap 95% −0.0923 to +0.2424; date-stratified +0.002820790), with
+shuffle p = 0.8460 (checker 846/1000). The dominant-date refit
+(212 cases) gives gain −0.005583723 and MH −0.001642036. The coverage
+bounds are −0.000559441 / +0.000447680 (unknown = 1) and
+−0.001739937 / +0.012040244 (unknown = 0). The close class is 28/50
+(MH −0.223378045), and the secondary later-date mean gain is
+−0.000148214. The output ends with `VERDICT (development): evidence
+gap`. Diagnostics: 339 known cases on 187 anchors (25 overlaps on 17);
+position ≥ 2 overlapped 8/25 vs single 23/137 (MH by tag
++0.122200448, by tag × position +0.109804596). The primary output is
+byte-identical without the flag.
+
 **Earlier version (after post hoc fixes 1–5, before fix 6; kept
 visible).** Fix 5 (post
 hoc) treats a stored 0 among `ICI1`–`ICI(nClicks−1)` as a missing gap
