@@ -180,7 +180,44 @@ def rotations(rows, base, y):
           "/", losses.size, "mean loss", round(losses.mean(), 8))
 
 
-def score(rows, history, context, details=False, checks=True):
+def best_weight(c, diff, y, w):
+    """Best possible loss in retrospect along the fixed direction, after clipping."""
+    cuts = {0., 1.}
+    for level in (0., log1p(600)):
+        slopes = diff != 0
+        crossings = (level - c[slopes]) / diff[slopes]
+        cuts.update(k for k in crossings if 0 < k < 1)
+    points = sorted(cuts)
+    candidates = list(points)
+    for left, right in zip(points, points[1:]):
+        mid = c + (left + right) / 2 * diff
+        active = (mid > 0) & (mid < log1p(600))
+        denom = w[active] @ diff[active]**2
+        if denom:
+            k = (w[active] * diff[active]) @ (y - c)[active] / denom
+            if left < k < right:
+                candidates.append(k)
+    return min((w @ (clip(c + k * diff) - y)**2, k) for k in candidates)
+
+
+def diagnostics(rows, c, y, b_gap, train_mean, gain):
+    a_gap = np.array([r.pace for r in rows])
+    w = weights(rows)
+    for label, delta in [("A only", a_gap - train_mean), ("B only", train_mean - b_gap)]:
+        print(label, round(w @ (clip(c + 0.1 * delta) - y)**2, 8))
+    best, k = best_weight(c, a_gap - b_gap, y, w)
+    print("minimum loss", round(best, 8), "weight", round(k, 8))
+    hours = np.array([r.b.end // 3600000 for r in rows])
+    gains = []
+    for hour in sorted(set(hours)):
+        keep = hours != hour
+        if keep.any():
+            gains.append(weights([r for r, ok in zip(rows, keep) if ok]) @ gain[keep])
+    if gains:
+        print("hour deletions", len(gains), round(min(gains), 8), round(max(gains), 8))
+
+
+def score(rows, history, context, train_mean, details=False, checks=True):
     if not rows:
         return
     x, y = arrays(rows)
@@ -210,6 +247,7 @@ def score(rows, history, context, details=False, checks=True):
         show("omit " + key, [i for i, r in enumerate(rows) if r.a.key != key])
     show("earlier", [i for i, r in enumerate(rows) if r.earlier])
     rotations(rows, c - 0.1 * x[:, 0], y)
+    diagnostics(rows, c, y, x[:, 0], train_mean, gain)
     if details:
         for r, p, g in zip(rows, pred, gain):
             print("trial", r.b.key, r.a.key, r.previous_b.key, r.previous_a.key,
@@ -227,13 +265,14 @@ def main():
     train = select(series, "sw05_199")
     x, y = arrays(train)
     history, context = ridge(x[:, :5], y), ridge(x, y)
+    train_mean = np.mean([r.pace for r in train])
     for group in GROUPS:
         if group != "sw05_199" and not args.test:
             break
         rows = train if group == "sw05_199" else select(series, group)
-        score(rows, history, context, args.details)
+        score(rows, history, context, train_mean, args.details)
         for shift in (-10000, 10000):
-            score(select(series, group, shift), history, context, checks=False)
+            score(select(series, group, shift), history, context, train_mean, checks=False)
 
 
 if __name__ == "__main__":
