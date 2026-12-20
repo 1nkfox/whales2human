@@ -79,6 +79,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @TeaOwl [#236](https://github.com/DenisSergeevitch/whales2human/pull/236) | [T-236 Mid-buzz travel](theories/failed/mid-buzz.md) | Reuse [S101B](#s101b-buzz-tables) buzzes and half-second rates and depths on seven tags with [S101T](#s101t-paired-tag-times), [S95T](#s95t-norway-deployment-clocks) and [S148M](#s148m-norwegian-minute-records) offsets via [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). Match earlier rates to later vertical movement. |
 | 2026-12-20 | @weals-theater · [#242](https://github.com/DenisSergeevitch/whales2human/pull/242) | [One more mark](theories/failed/next-click-mark.md) | Reuse of [S01](#s01-dominica-dialogues) Sharma et al., DSWP and CETI, [S19A](#s19a-retagged-deployment) Assayag et al. (sw103a) and [S04](#s04-may-recordings) Gubnitsky et al. for local roles, click times and row boundaries. [#217](https://github.com/DenisSergeevitch/whales2human/pull/217) offsets for a retrospective check. No new encounters. |
 | 2026-12-20 | @TeaOwl [#246](https://github.com/DenisSergeevitch/whales2human/pull/246) | [T-246 Buzz endings](theories/current/buzz-ends.md) | Reuse [S101B](#s101b-buzz-tables), [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times), [S148M](#s148m-norwegian-minute-records) via [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). On the same seven tags use Isojunno and Miller btab start and duration for paired endings and IsojunnoMiller_2018_ltab.csv half-second rates and depths for prior-state checks (Table 2). Reuse published clock offsets only, without decoding S148M. |
+| 2026-12-21 | @TeaOwl [#350](https://github.com/DenisSergeevitch/whales2human/pull/350) | [T-350 Search endings](theories/current/search-stop.md) | [S299R](#s299r-regular-search-trains), [S101T](#s101t-paired-tag-times), [S101C](#s101c-clock-comparison). Reuse [#299](https://github.com/DenisSergeevitch/whales2human/pull/299) clocks and train boundaries on the two July 2017 pairs. Check previous activity and onset labels on eleven other tags. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -658,6 +659,31 @@ One 40 m recorder, 256 kHz, 9 March 2025 UTC. Use every tenth WAV from
 [T02](theories/current/guadeloupe.md) filters the sound, tests delayed
 copies and adds known synthetic pulses in memory for a separate control.
 No acoustic labels assumed. Publish only methods and measurements.
+
+## S299R Regular search trains
+
+Saana Isojunno, Alexander von Benda-Beckmann, Paul J. Wensveen,
+Petter H. Kvadsheim, Frans-Peter A. Lam, Kalliopi C. Gkikopoulou,
+Viivi Pöyhönen, Peter L. Tyack, Benjamin Benti, Ilias Foskolos,
+Jacqueline Bort, Miguel Neves, Nicoletta Biassoni and Patrick J. O.
+Miller, [Sperm whales exhibit variation in echolocation tactics with depth and sea state but not naval sonar exposures](https://doi.org/10.1111/mms.12890),
+Marine Mammal Science, online 2021. Credit the 3S teams for field
+collection and the authors for train audits, detection, manual
+review and movement processing.
+
+- [Methods](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/26546/IsojunnoEtAl2021.pdf?sequence=1),
+  lines 140-175 and 223-228, Table 2. Society for Marine Mammalogy
+  copyright. SHA-256
+  `24bd2ac99250df46ee44fd18dab0e268e7facf01eed902b00e1148b1f25c269f`.
+- [Isojunno, MaskingIndicators, Supplement_data.csv](https://raw.githubusercontent.com/Saana-I/MaskingIndicators/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv),
+  SHA-256 `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`.
+  Located via [#292](https://github.com/DenisSergeevitch/whales2human/pull/292).
+  Same release as [#299](https://github.com/DenisSergeevitch/whales2human/pull/299).
+  [T-350](theories/current/search-stop.md) uses elapsed starts,
+  durations, labels, initial depth and detection counts on sw17_182a/b
+  and sw17_186a/b. Audit timing and labels on the remaining eleven
+  tags. No separate data license identified. No tables, locations,
+  upstream code or PDF redistributed.
 
 ## Adding credit
 

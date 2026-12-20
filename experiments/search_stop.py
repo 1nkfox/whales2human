@@ -174,6 +174,52 @@ def label_tail(day, rows, cut):
     print(day, "labels", observed, tail, sum(dist.values()), tail/sum(dist.values()))
 
 
+def check_other_tags(path):
+    marks = defaultdict(dict)
+    counts = Counter()
+    with path.open(encoding="utf8") as src:
+        for r in csv.DictReader(src):
+            k = r["ind"]
+            if k.removeprefix("sw17_") in ORIGIN:
+                continue
+            s = round(1000*float(r["sfromtot"]))
+            width = round(1000*float(r["duration"]))
+            assert width >= 0 and r["label"] in ("RC", "BUZZ", "BUZZ?")
+            if not width:
+                counts["empty"] += 1
+                continue
+            key = (s, s+width, r["label"])
+            if key in marks[k]:
+                counts["repeat"] += 1
+            marks[k][key] = r[""]
+    for k in sorted(marks):
+        seq = sorted(marks[k])
+        ambiguous = {m for i, a in enumerate(seq) for b in seq[i+1:]
+                     if a[1] > b[0] for m in (a, b)}
+        counts["first"] += 1
+        tested = []
+        for p, m in pairwise(seq):
+            if "BUZZ?" in (p[2], m[2]):
+                counts["uncertain"] += 1
+            elif p in ambiguous or m in ambiguous:
+                counts["overlap"] += 1
+            elif m[1]-m[0] <= 2000:
+                counts["short"] += 1
+            else:
+                x = m[0]-1000
+                guess = any(lo <= x < hi and label == "RC" for lo, hi, label in seq)
+                if guess and m[2] == "RC":
+                    print("false alert", k, marks[k][p], marks[k][m])
+                tested.append((m[2] == "BUZZ", guess))
+        confusion(k, tested)
+    print("other exclusions", dict(counts))
+
+
+def confusion(label, tested):
+    print("earlier", label, len(tested),
+          *(tested.count((y, p)) for y in (True, False) for p in (True, False)))
+
+
 def predecessor(day, tags, rows, cut):
     prior = {}
     for k in "ab":
@@ -185,6 +231,13 @@ def predecessor(day, tags, rows, cut):
     score(known, cut, day+" predecessor", strata=prior)
     recent = {k: v == (False, True) for k, v in prior.items()}
     score(known, cut, day+" recent RC", strata=recent)
+    early = {r.a.key: any(not p.buzz and p.start <= r.a.start-1000 < p.end
+                          for p in tags[r.a.tag]) for r in known}
+    confusion(day, [(r.a.buzz, early[r.a.key]) for r in known])
+    for r in known:
+        if r.a.buzz != early[r.a.key]:
+            print("exception", day, r.b.key, r.a.key, r.lag())
+    score(known, cut, day+" earlier", strata=early)
 
 
 def challenge(day, tags, rows, cut, details):
@@ -249,5 +302,6 @@ def run(day, tags, details):
 
 if __name__ == "__main__":
     tags = read(Path(sys.argv[1]))
+    check_other_tags(Path(sys.argv[1]))
     (a, x), (b, y) = [run(day, tags, "--rows" in sys.argv) for day in SPAN]
     print("joint", (a+b)/2, sum(i+j >= a+b-1e-12 for i in x for j in y), len(x)*len(y))
