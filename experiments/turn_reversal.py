@@ -253,7 +253,11 @@ def score(label, cases, base, cue, details=False):
     show("continuing", np.array([c.continuing for c in cases]))
     show("distinct", np.array([c.distinct for c in cases]))
     if label == "development":
-        show("before click one", np.array([c.before for c in cases]))
+        before = np.array([c.before for c in cases])
+        show("before click one", before)
+        for tag, idx in dates.items():
+            if before[idx].any():
+                show("before " + tag, before & np.array([c.tag == tag for c in cases]))
     if details:
         print("tag,row,tick,step1,step2,signed_future,reversal,cue,continuing,distinct,base,with_cue,worse")
         for j, c in enumerate(cases):
@@ -267,8 +271,8 @@ def score(label, cases, base, cue, details=False):
 def develop(cases, details):
     dates = groups(cases)
     x, y = arrays(cases)
-    loss = score("development", cases, crossfit(x[:, :-1], y, dates),
-                 crossfit(x, y, dates), details)
+    cue = crossfit(x, y, dates)
+    loss = score("development", cases, crossfit(x[:, :-1], y, dates), cue, details)
     diff = loss[:, 0] - loss[:, 1]
     signs = np.array(list(product((-1, 1), repeat=len(diff))))
     print("date flips >= observed", np.sum(signs @ diff >= diff.sum()-1e-12), "of", len(signs))
@@ -295,13 +299,24 @@ def develop(cases, details):
     rng = np.random.default_rng(0)
     shifted = x.copy()
     null = []
+    before = np.array([c.before for c in cases])
+    strata = [idx[before[idx]] for idx in dates.values() if before[idx].any()]
+
+    def restricted(error):
+        return np.mean([error[idx].mean() for idx in strata])
+
+    observed = restricted((cue-y)**2)
+    restricted_null = []
     for _ in range(999):
         for idx in dates.values():
             shifted[idx, -1] = np.roll(x[idx, -1], rng.integers(len(idx)))
         err = (crossfit(shifted, y, dates)-y)**2
         null.append(np.mean([err[idx].mean() for idx in dates.values()]))
+        restricted_null.append(restricted(err))
     print(f"rotation mean={np.mean(null):.8f}, as good or better",
           np.sum(np.array(null) <= loss[:, 1].mean()+1e-12), "of", len(null))
+    print("before: same rotations as good or better",
+          np.sum(np.array(restricted_null) <= observed+1e-12), "of", len(null))
 
 
 if __name__ == "__main__":
