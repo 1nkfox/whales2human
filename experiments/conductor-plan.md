@@ -36,3 +36,14 @@ same-date role 1 tag), and greedily retaining only targets unused
 by earlier kept forecasts. Report every error. Recount independently.
 Next test identified trios. Run python3 -I experiments/conductor.py
 FILE on the pinned dialogue CSV.
+
+## After the support check
+
+18/58 versus 13/63. All 18 positive fast cases are on March 2.
+Excluding it leaves only 13 training cases, below 15. The primary
+test is inconclusive. Keep the 15-neighbor scores for supported
+folds only and run a separately labeled seven-neighbor sensitivity
+(half the original size rounded down), still requiring both outcomes.
+Do not average partial folds as a complete score. Report the two
+recipient outcomes separately and the frequency of exactly one faster
+return. This diagnostic cannot rescue the original forecast.
