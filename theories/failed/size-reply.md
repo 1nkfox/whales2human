@@ -10,19 +10,20 @@ We compared each non-wearer coda heard on a tag with the wearer's own
 IPI and asked whether a **larger** caller makes the wearer more likely to
 start a coda within 3 s. It does not. On the seven development dates the
 wearer started within 3 s after **11 of 41** larger-caller codas and
-**94 of 228** smaller-caller codas. The tag-stratified risk difference
-was **−0.144** (date bootstrap 95% −0.477 to +0.101). Adding the cue to a
+**94 of 226** smaller-caller codas. The tag-stratified risk difference
+was **−0.146** (date bootstrap 95% −0.477 to +0.098). Adding the cue to a
 timing and wearer-size baseline changed the date-mean Brier score by
 **−0.0026**, and the larger-caller coefficient was negative in 5 of 6
-folds.
+folds. (Earlier version, after three review fixes: 11/41 vs 94/228,
+−0.144, −0.477 to +0.101, gain −0.0026.)
 
 Under the frozen rule a gain ≤ 0 or a risk difference ≤ 0 is a failure,
 so the verdict is still **fails**. These are the revised numbers after
-three post hoc corrections made in review (see [Revision](#revision)). The
+four post hoc corrections made in review (see [Revision](#revision)). The
 first-scored version (13/52 vs 106/252, −0.185, interval −0.477 to
 −0.023) suggested a reliable **opposite** association. After the
 corrections the interval includes zero, and dropping one tag view
-(sw078a) gives +0.018. The data therefore show **no reliable association
+(sw078a) gives +0.015 (earlier version +0.018). The data therefore show **no reliable association
 in either direction**, not a reversed one.
 
 ## What was tested
@@ -44,8 +45,10 @@ in either direction**, not a reversed one.
 - **Prediction time.** The end of the cue coda (its last click).
 - **Outcome.** An annotated wearer coda starting within 3 s. "No start"
   requires the annotation of that recording to continue past the 3 s
-  horizon. Otherwise the outcome is unknown and is bounded, never coded
-  as silence.
+  horizon. Post hoc (review fix 4): another annotated coda (any role) on
+  the same tag and recording must start within 30 s after the horizon,
+  in (t0 + 3, t0 + 33] s. Otherwise the outcome is unknown and is
+  bounded, never coded as silence.
 - **Baseline (rivals).** Exchange timing: time since the wearer's last
   coda, the cue's delay after it, finished codas by each side in the last
   30 s and the cue's click count. Wearer size: the wearer's own IPI.
@@ -71,6 +74,21 @@ prediction time (the 30 s history plus 10 s, more than any coda
 candidates. With only the 54-click row marked (`--end-rule columns`), 20
 are removed.
 
+**Coverage of the horizon (post hoc, review fix 4).** The frozen plan
+coded "no start" whenever any annotated coda on the same tag and
+recording started after t0 + 3 s, however late. The table is a partial
+annotation, so a coda minutes later does not show that the 3 s window
+was annotated. A non-reply now needs another annotated coda starting
+within 30 s after the horizon. The 30 s bound is the plan's own
+active-exchange and history window, chosen before outcomes and not
+tuned. Across all tags, the start-to-start gap between consecutive codas
+in one tag and recording has a median of 3.5 s and a 99th percentile of
+13.2 s; 11 of 3,700 gaps exceed 30 s. So 30 s does not cut ordinary
+exchanges. This turned **2** known non-replies
+into unknowns, both smaller-caller cues on sw061b (rows 456 and 1176,
+next coda 65 s and 760 s after the horizon). No later-date outcome
+changed. The frozen rule is kept as a sensitivity (`--coverage any`).
+
 **Wearer already calling (post hoc).** This now also covers a wearer
 coda that started before the cue and was still running at the cue
 start, possibly past the prediction time. The first-scored rule missed
@@ -94,17 +112,18 @@ cases (first-scored version: 66 development cases, 65 history and 1 target).
 | Caller within 0.10 ms of the wearer | 128 | 152 |
 | Duplicate in history | 59 | 65 |
 | Duplicate in target | 1 | 1 |
-| **Retained** (known outcome + unknown) | **272** (269 + 3) | 307 (304 + 3) |
+| **Retained** (known outcome + unknown) | **272** (267 + 5) | 307 (304 + 3) |
 | **Total** | **1,876** | 1,876 |
 
 Later dates: 634 candidates = 50 retained (44 known, 6 unknown) + 157 on
 sw133b (no focal label) + 427 other exclusions (first-scored version: 54
 retained, 48 known).
 
-**Effective sample size (post hoc).** The 269 known development cases
-follow only **150 distinct wearer codas**. Six of those wearer codas are
+**Effective sample size (post hoc).** The 267 known development cases
+follow only **149 distinct wearer codas**. Six of those wearer codas are
 followed by cues of both classes. Keeping only the first cue after each
-wearer coda gives larger 9/23 vs smaller 68/127, tag-stratified −0.103.
+wearer coda gives larger 9/23 vs smaller 68/126, tag-stratified −0.106
+(earlier version: 269 cases, 150 wearer codas, 9/23 vs 68/127, −0.103).
 
 ## Result beside the comparison
 
@@ -113,7 +132,7 @@ wearer coda gives larger 9/23 vs smaller 68/127, tag-stratified −0.103.
 | 2014-04-16 sw106a | 3.029 | 0/7 | 1/6 | 0/10 vs 2/8 |
 | 2014-04-16 sw106b | 2.383 | 1/1 | – | 2/2 vs – |
 | 2014-04-24 sw114b | 3.462 | – | 4/6 | – vs 4/6 |
-| 2015-03-02 sw061b | 3.083 | 5/11 | 68/170 | 6/18 vs 79/192 |
+| 2015-03-02 sw061b | 3.083 | 5/11 | 68/168 | 6/18 vs 79/192 |
 | 2015-03-19 sw078a | 3.258 | 1/13 | 8/10 | 1/13 vs 8/10 |
 | 2015-03-19 sw078c | 2.958 | 1/1 | 1/2 | 1/1 vs 1/2 |
 | 2015-03-26 sw085a | 3.308 | 2/7 | 9/21 | 2/7 vs 9/21 |
@@ -128,16 +147,17 @@ four went the same way.
 
 | Check | Value | First-scored version |
 | --- | --- | --- |
-| Date-mean Brier gain (6 scored dates) | −0.002601, positive on 3/6 | −0.000030, positive on 5/6 |
-| Larger-caller coefficient | negative in 5/6 folds (+0.015 on 2015-03-19) | negative in 6/6 folds |
-| MH difference, tag-stratified | −0.144 (date bootstrap 95% −0.477 to +0.101) | −0.185 (−0.477 to −0.023) |
-| MH difference, date-stratified | −0.134 | −0.167 |
-| Within tag-and-REC shuffle | p = 0.884 | p = 0.829 |
-| Dominant date 2015-03-02 (181 cases) dropped, refit | gain −0.0080, coefficient negative in 5/5 folds, MH −0.276 | 210 cases; −0.0074, 5/5 negative, −0.290 |
-| Unknowns coded as starts / as no start | gain −0.0034 / −0.0018; MH −0.117 / −0.162 | −0.0015 / +0.0007; −0.163 / −0.199 |
+| Date-mean Brier gain (6 scored dates) | −0.002571, positive on 3/6 | −0.000030, positive on 5/6 |
+| Larger-caller coefficient | negative in 5/6 folds (+0.013 on 2015-03-19) | negative in 6/6 folds |
+| MH difference, tag-stratified | −0.146 (date bootstrap 95% −0.477 to +0.098) | −0.185 (−0.477 to −0.023) |
+| MH difference, date-stratified | −0.136 | −0.167 |
+| Within tag-and-REC shuffle | p = 0.880 | p = 0.829 |
+| Dominant date 2015-03-02 (179 cases) dropped, refit | gain −0.0080, coefficient negative in 5/5 folds, MH −0.276 | 210 cases; −0.0074, 5/5 negative, −0.290 |
+| Unknowns coded as starts / as no start | gain −0.0032 / −0.0018; MH −0.121 / −0.162 | −0.0015 / +0.0007; −0.163 / −0.199 |
 | Spent later dates (44 cases, 7 dates) | gain −0.0085, MH +0.364 on very small strata | 48 cases; −0.0166, +0.328 |
-| Post hoc, tag-stratified MH leaving out one tag view | sw106a −0.141, **sw061b −0.276**, **sw078a +0.018**, sw078c −0.161, sw085a −0.144, sw090b −0.178 | – |
-| Post hoc, MH stratified by tag view and position in the non-wearer run (first / later) | −0.166 (first: 7/20 vs 67/121; later: 4/21 vs 27/107) | – |
+| Post hoc, tag-stratified MH leaving out one tag view | sw106a −0.143, **sw061b −0.276**, **sw078a +0.015**, sw078c −0.163, sw085a −0.147, sw090b −0.180 | – |
+| Post hoc, MH stratified by tag view and position in the non-wearer run (first / later) | −0.169 (first: 7/20 vs 67/120; later: 4/21 vs 27/106) | – |
+| Post hoc, frozen coverage rule (`--coverage any`) | 269 known, 11/41 vs 94/228, gain −0.002601, MH −0.144, `fails` | – |
 
 The model's gains on three dates came from learning a negative sign.
 Under the frozen rule a gain earned in the opposite direction is not
@@ -152,27 +172,29 @@ first-scored float rule with a 1e-9 tolerance (`--ipi float`) give
 identical case labels. Only the wearer-IPI feature moves, by about 1e-8
 ms. Float comparison with zero tolerance (`--strict`) moves 6 pairs that
 lie exactly 0.10 ms apart out of the abstention band. It gives larger
-12/45 vs smaller 94/229, gain −0.002412 with the coefficient negative in
-6/6 folds, MH −0.144, verdict `fails`. Earlier version of `--strict`,
-before fixes 1 and 2: 14/56 vs 106/253, gain +0.000061, MH −0.182. The
+12/45 vs smaller 94/227, gain −0.002380 with the coefficient negative in
+6/6 folds, MH −0.146, verdict `fails`. Earlier versions of `--strict`:
+after fixes 1–3, 12/45 vs 94/229, gain −0.002412, MH −0.144; before
+fixes 1 and 2, 14/56 vs 106/253, gain +0.000061, MH −0.182. The
 exact comparison shows those 6 pairs do lie on the band edge, so the
 first-scored tolerance rule placed them as intended.
 
 A descriptive check (not scored): the first later annotated coda was
 another non-wearer start within 3 s after 10/41 larger-caller cues and
-83/228 smaller-caller cues (first-scored version 11/52 and 93/252).
+83/226 smaller-caller cues (first-scored version 11/52 and 93/252).
 
 ## Counterexamples and ambiguity
 
 - sw061b (2015-03-02), the dominant tag view, replied after 5 of 11
-  larger-caller codas and 68 of 170 smaller-caller codas. That is the
+  larger-caller codas and 68 of 168 smaller-caller codas. That is the
   predicted direction.
 - sw106b (2014-04-16), sw078c and sw090b each replied after their single
   larger-caller coda. (In the first-scored version, sw106b had two.)
 - The negative contrast depends on sw078a: 1/13 vs 8/10. There the 13
   larger-caller codas fall in only 2 caller IPI bins of 0.1 ms, so the
   cue may measure one or two individuals rather than size. Without
-  sw078a the tag-stratified difference is +0.018.
+  sw078a the tag-stratified difference is +0.015 (earlier version
+  +0.018).
 - **IPI scatter (post hoc).** Consecutive wearer codas less than 3 s
   apart differ by more than 0.10 ms in only 3 of 279 pairs (median
   0.008 ms). Consecutive non-wearer codas less than 3 s apart differ by
@@ -194,7 +216,9 @@ fixes were then applied to both scripts, each with its own synthetic
 self-test. After the fixes, both scripts still give the same disposition
 to all **2,510** candidate codas. Every Brier score, gain, coefficient,
 MH difference, bound and dominant-date value agrees to nine printed
-decimals. The checker does not repeat the post hoc review checks. This
+decimals. The fourth fix (coverage) was applied to both scripts the same way,
+with self-tests, and agreement was rechecked. The checker does not
+repeat the post hoc review checks. This
 checks the calculation on the same recordings. It is not a replication.
 
 ## What this cannot exclude
@@ -237,10 +261,19 @@ after each cumulative step:
 | 1. Unknown ends | 288 (285) | 11/46 | 98/239 | −0.193 (−0.477, −0.018) | −0.002317 | 6/6 | fails |
 | 2. Wearer coda running through the cue | 272 (269) | 11/41 | 94/228 | −0.144 (−0.477, +0.101) | −0.002601 | 5/6 | fails |
 | 3. Exact IPI band | 272 (269) | 11/41 | 94/228 | −0.144 (−0.477, +0.101) | −0.002601 | 5/6 | fails |
+| 4. Coverage within 30 s after the horizon (second review) | 272 (267) | 11/41 | 94/226 | −0.146 (−0.477, +0.098) | −0.002571 | 5/6 | fails |
 
 Step 3 changed no label. The gain differs from step 2 only in the
 twelfth decimal place, and the dominant-date gain moved from −0.007997327
 to −0.007997312. Sensitivities: with unknown ends marked only for the
 54-click row (`--end-rule columns`), 285 cases are retained (282
 known), larger 12/46 vs smaller 99/236, MH −0.158 (−0.473, +0.069),
-gain −0.000487, verdict `fails`.
+gain −0.000487, verdict `fails` (after fix 4: 280 known, 12/46 vs
+99/234, MH −0.160 (−0.473, +0.064), gain −0.000445, `fails`).
+
+A second automated review of this PR found further faults, fixed post
+hoc in both scripts with synthetic self-tests. Step 4: a non-reply was
+accepted from any later coda in the recording, however late. That does
+not show coverage of the 3 s window (see the coverage paragraph under
+[Who qualified](#who-qualified)). The frozen rule is the `--coverage any`
+sensitivity.

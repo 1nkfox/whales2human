@@ -40,6 +40,12 @@ GRID125 = {"sw115b", "sw133b", "sw134a"}
 NEAR_EXACT = Fraction(1, 10)
 IPI_MODE = "grid"
 END_RULE = "gaps"  # "columns" (sensitivity): only codas with more than 40 gaps
+# Post hoc (review fix 4): coverage of the horizon. The table is a partial annotation,
+# so a coda after t0 + H shows coverage only nearby. Y = 0 now needs an annotated coda
+# (any role, same tag and REC) starting in (t0 + H, t0 + H + COVER]. COVER = 30 s is the
+# pre-set ACTIVE/LOOK window, not tuned on outcomes. COVER = None is the frozen rule
+# (any later coda, however late), kept as a sensitivity (--coverage any).
+COVER = 30.0
 EPS, LAM, SEED = 1e-9, 1.0, 20261220
 REASONS = ["no focal label", "end unknown", "no recent wearer coda", "cue overlaps wearer coda",
            "wearer already calling", "no IPI",
@@ -203,16 +209,20 @@ def case(c, stream):
     later = [x for x in stream if x.start > t0]
     if any(x.focal == 1 and x.start <= t0 + H for x in later):
         y = 1
-    elif any(x.start > t0 + H for x in later):
+    elif any(t0 + H < x.start and (COVER is None or x.start <= t0 + H + COVER + EPS)
+             for x in later):
         y = 0
     else:
         y = None
+    nxt = [x.start for x in later if x.start > t0 + H]
+    next_gap = min(nxt) - t0 - H if nxt else None
+    y_any = 1 if y == 1 else (0 if any(x.start > t0 + H for x in later) else None)
     first = min(later, key=lambda x: (x.start, x.row)) if later else None
     other_next = int(first is not None and first.focal == 0 and first.start <= t0 + H)
     # post hoc (review): position of the cue in the non-wearer run since the wearer's last coda
     pos = 1 + sum(1 for x in done if x.focal == 0 and x.start >= w.end)
     return dict(res, reason=None, big=big, x=feats, y=y, w=w, wipi=wipi, d=d,
-                other_next=other_next, pos=pos)
+                other_next=other_next, pos=pos, y_any=y_any, next_gap=next_gap)
 
 
 def fit(X, y):
@@ -369,6 +379,15 @@ def analyse(root, nshuf, details, cases_path=None):
     streams = defaultdict(list)
     for c in codas:
         streams[c.tag, c.rec].append(c)
+    # post hoc (review fix 4): how far apart consecutive annotated codas usually start
+    gg = []
+    for s in streams.values():
+        s = sorted(s, key=lambda c: (c.start, c.row))
+        gg += [b.start - a.start for a, b in zip(s, s[1:])]
+    gg.sort()
+    print(f"Start-to-start gaps between consecutive codas in one tag and REC (all tags): "
+          f"n {len(gg)}, median {gg[len(gg) // 2]:.2f} s, 99th pct {gg[int(0.99 * len(gg))]:.2f} s, "
+          f"> {COVER} s: {sum(g > (COVER or math.inf) for g in gg)}")
     cases = []
     for k in sorted(streams):
         for e in build(streams[k]):
@@ -389,6 +408,12 @@ def analyse(root, nshuf, details, cases_path=None):
         for r in REASONS:
             print(f"  excluded {r}: {why[r]}")
         print(f"  retained {len(kept)} = {kn} known outcome + {len(kept) - kn} unknown outcome")
+        lost = [c for c in kept if c["y"] is None and c["y_any"] == 0]
+        print(f"  post hoc coverage: {len(lost)} non-replies under the frozen any-later-coda rule "
+              f"are unknown here (larger {sum(c['big'] for c in lost)}, smaller "
+              f"{sum(1 - c['big'] for c in lost)})"
+              + "".join(f"; {c['c'].tag} row {c['c'].row}: next coda {c['next_gap']:.1f} s after "
+                        "the horizon" for c in lost))
         print(f"  reconciled: {sum(why.values())} + {len(kept)} = {sum(why.values()) + len(kept)}")
     dev = [c for c in cases if not c["reason"] and c["date"] in DEV]
     later = [c for c in cases if not c["reason"] and c["date"] not in DEV]
@@ -583,6 +608,16 @@ def self_test():
     # 7. Unknown coverage is not coded as a non-reply.
     assert case(C, [A, W, C])["y"] is None
     assert case(C, [A, W, C, Z])["y"] == 0
+    # 7b. Post hoc fix 4: coverage must reach past the horizon within COVER s.
+    global COVER
+    far = _mk(5, 0, C.end + H + COVER + 1.0, ipi=4.0)
+    near = _mk(5, 0, C.end + H + COVER - 1.0, ipi=4.0)
+    assert case(C, [A, W, C, far])["y"] is None, "a far later coda coded a non-reply"
+    assert case(C, [A, W, C, near])["y"] == 0
+    assert case(C, [A, W, C, far, R])["y"] == 1
+    COVER = None  # frozen rule: any later coda
+    assert case(C, [A, W, C, far])["y"] == 0
+    COVER = 30.0
     # 8. Close voices and missing IPI abstain.
     assert case(_mk(3, 0, 3.0, ipi=3.05), [A, W])["reason"] == "voice close to wearer"
     assert case(_mk(3, 0, 3.0, ipi=2.95), [A, W])["reason"] == "voice close to wearer"
@@ -669,7 +704,7 @@ def self_test():
         got = verdict(bd, ds, res, p, dom)
         assert got == want, (sign, got)
     print("self-test passed: selection path, look-ahead, wearer IPI window, duplicates, "
-          "coverage, unknown ends, running wearer coda, exact band edges, verdict direction")
+          "coverage, bounded coverage, unknown ends, running wearer coda, exact band edges, verdict direction")
 
 
 def main():
@@ -685,6 +720,9 @@ def main():
     ap.add_argument("--ipi", choices=["grid", "decimal", "float"], default="grid",
                     help="post hoc: exact grid IPIs (default), exact stored decimals, "
                          "or the first-scored floats with tolerance 1e-9")
+    ap.add_argument("--coverage", choices=["bounded", "any"], default="bounded",
+                    help="post hoc: Y = 0 needs a coda within 30 s after the horizon "
+                         "(default) or any later coda (frozen first-scored rule)")
     ap.add_argument("--end-rule", choices=["gaps", "columns"], default="gaps",
                     help="post hoc sensitivity: 'columns' marks only codas with more "
                          "gaps than the 40 ICI columns as of unknown end")
@@ -692,8 +730,11 @@ def main():
     if a.self_test:
         self_test()
         return
-    global EPS, END_RULE, IPI_MODE
+    global EPS, END_RULE, IPI_MODE, COVER
     END_RULE = a.end_rule
+    if a.coverage == "any":
+        COVER = None
+        print("SENSITIVITY: Y = 0 from any later coda (frozen coverage rule)")
     IPI_MODE = "float" if a.strict else a.ipi
     if IPI_MODE != "grid":
         print(f"SENSITIVITY: IPI band compared as {IPI_MODE}")

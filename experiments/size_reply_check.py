@@ -1,7 +1,7 @@
 """Independent re-implementation of experiments/size-reply-plan.md.
 
 Pure standard library: own CSV parsing, own ridge-logistic Newton solver.
-Usage: python -I size_reply_check.py DATA_ROOT [--cases FILE]
+Usage: python -I size_reply_check.py DATA_ROOT [--cases FILE] [--coverage-any]
 """
 import hashlib
 import math
@@ -20,6 +20,9 @@ TOL = 1e-9
 GRID = {"sw115b": 125, "sw133b": 125, "sw134a": 125}  # all other tags: 120
 BAND = Fraction(1, 10)
 REACH = 10.0  # post hoc fix 1: reach of an incomplete coda of unknown end (s)
+# post hoc fix 4: y = 0 needs a coda (any role) starting in (t0 + 3, t0 + 3 + COVER];
+# COVER = None restores the frozen rule (any later coda)
+COVER = 30.0
 REASONS = ["no focal label", "end unknown", "no recent wearer coda", "cue overlaps wearer coda",
            "wearer already calling", "no IPI", "voice close to wearer",
            "duplicate in history", "duplicate in target"]
@@ -218,7 +221,8 @@ def build_cases(codas):
         case["cue"] = 1 if delta > 0 else 0
         if any(x.focal == 1 and t0 < x.start <= t0 + 3 for x in s):
             case["y"] = 1
-        elif any(x.start > t0 + 3 for x in s):
+        elif any(x.start > t0 + 3 and (COVER is None or x.start <= t0 + 3 + COVER + TOL)
+                 for x in s):
             case["y"] = 0
         else:
             case["y"] = "unknown"
@@ -394,6 +398,15 @@ def self_test():
     cc = mk(3, 0, 3.0, ipi=exact_ipi("1.32", "sw134a"), tag="sw134a")
     assert label_of(cc, [mk(2, 1, 1.5, ipi=w, tag="sw134a"), cc])["label"] == "voice close to wearer"
     assert exact_ipi("65535.0", "t") is None and exact_ipi("nan", "t") is None
+    # fix 4: a non-reply needs annotation within COVER s after the horizon
+    global COVER
+    Wc, Cc = mk(2, 1, 1.5), mk(3, 0, 3.0, ipi=3.52)
+    far, near = mk(5, 0, Cc.end + 3 + 31.0), mk(5, 0, Cc.end + 3 + 29.0)
+    assert label_of(Cc, [Wc, Cc, far])["y"] == "unknown"
+    assert label_of(Cc, [Wc, Cc, near])["y"] == 0
+    COVER = None
+    assert label_of(Cc, [Wc, Cc, far])["y"] == 0
+    COVER = 30.0
     print("checker self-test passed")
 
 
@@ -402,7 +415,11 @@ def main(argv):
     if "--self-test" in argv:
         self_test()
         return
+    global COVER
     root, cases_file = argv[1], None
+    if "--coverage-any" in argv:
+        COVER = None
+        print("SENSITIVITY: y = 0 from any later coda (frozen rule)")
     if "--cases" in argv:
         cases_file = argv[argv.index("--cases") + 1]
     codas = load(root)
