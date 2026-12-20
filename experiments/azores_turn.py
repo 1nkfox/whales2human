@@ -4,7 +4,7 @@ import csv
 import hashlib
 from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from itertools import accumulate
 from pathlib import Path
 
@@ -155,7 +155,7 @@ def windows(records):
     return calls, cases, groups
 
 
-def evaluate(records, details):
+def evaluate(records, details, diagnostic=False):
     calls, cases, groups = windows(records)
     idx = np.array([i for i, _ in cases], int)
     if not cases:
@@ -207,11 +207,15 @@ def evaluate(records, details):
         describe(d, dates == d)
     all_rows = np.ones(len(cases), bool)
     describe("total", all_rows)
+    if diagnostic:
+        return
     describe("disjoint", np.array(disjoint))
     describe("lag>=3", np.array([calls[i+1].t-calls[i].t >= 3*S for i in idx]))
     describe("past end", np.array([calls[i].end < calls[i+1].t for i in idx]))
     if AZ in dates:
         describe("singular", np.array([not (calls[i].plural or calls[i+1].plural) for i in idx]))
+        describe("short blocks", np.array([all(c.end-c.t <= S for c in calls[i:i+2])
+                                            for i in idx]))
     else:
         for d in np.unique(dates):
             print("omit", d, f"{weights(dates != d) @ (errors[:,0]-errors[:,1]):+.7f}")
@@ -227,6 +231,22 @@ def evaluate(records, details):
         _, changed = loss(shuffled)
         null.append(w @ (changed[:,0]-changed[:,1]))
     print("shuffle mean", np.mean(null), "tail", (1+sum(x >= gain-1e-12 for x in null))/1000)
+
+
+    if AZ in dates:
+        by_minute = defaultdict(list)
+        for i in groups[0]:
+            by_minute[calls[i].t//(60*S)].append(i)
+        observed = w @ (errors[:, 0]-errors[:, 2])
+        gains = []
+        for _ in range(999):
+            shuffled = roles.copy()
+            for v in by_minute.values():
+                shuffled[v] = rng.permutation(roles[v])
+            _, e = loss(shuffled)
+            gains.append(w @ (e[:, 0]-e[:, 2]))
+        print("post hoc persistence", observed, "within minute", np.mean(gains), "tail",
+              (1+sum(v >= observed-1e-12 for v in gains))/1000)
 
 
 def audio(root, calls):
@@ -275,5 +295,10 @@ if __name__ == "__main__":
     evaluate(tagged(args.root), args.details)
     clip = azores(args.root)
     evaluate([clip], args.details)
+    for label, barrier in [("block plural", lambda c: c.plural),
+                           ("block focal run", lambda c: 14 <= c.row <= 29)]:
+        print("post hoc", label)
+        evaluate([[replace(c, blocked=c.blocked or barrier(c)) for c in clip]],
+                 False, diagnostic=True)
     if args.audio:
         audio(args.root, clip)
