@@ -1,0 +1,90 @@
+# T01 · Will a shallow tag wearer leave within a minute?
+
+@astandrik · 20 December 2026 · exploratory, fixed before scoring
+
+At the arrival of another voice's fifth click I predict that a **fast** opening
+(first four gaps sum to **<0.500 s**) raises the chance of the tag wearer
+reaching **30 m in the next 60 s** and staying deeper than 20 m for the
+following 10 s. I will test a specific bet, **double the movement forecast's
+odds on fast openings**, leaving slower ones unchanged. The rival is that the
+wearer is already turning, or that both animals are in the same activity phase.
+
+## What I have seen
+
+[W02](../discoveries/dive.md), [F02](../theories/failed/descent-command.md),
+[F04](../theories/failed/dive-state.md), the launch summaries and the
+[plan in PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1)
+(short 3 m change over 20 s on seven dates). I inspected file structure,
+role counts, tag rates and early cross-tag prefix matches, including some
+conflicting attributions. A label check against [Beguš et al.](https://doi.org/10.17605/OSF.IO/A32KE)
+on early dates gave 1,058 mutually unique exact duration and click-count
+matches to focal calls, all role 1. I tried coarser precision first. This
+checks a convention on overlapping data. No recipient outcomes scored.
+
+## Frozen sample and clock
+
+- Train on the [seven development dates](README.md#which-recordings-count),
+  evaluate once on the six later dates already spent by F04. No setting
+  selection on those dates. Use [S01](../SOURCES.md#s01-dominica-dialogues)
+  and [S06 v2](../SOURCES.md#s06-depth-and-posture). Of the 12 W02 tags
+  and 9 corresponding later tags use the last suffix per date, fixed without
+  looking at motion (106b, 114b, 119b, 061b, 078c, 085a, 090b then 091b,
+  097a, 100b, 115b, 133b, 134a). One recorder per day, one target per
+  70 s, one vote per date. Never pool alternate views.
+- On the recipient's tag clock use S01 role >1, four positive gaps and
+  only the prefix through click five. Reject another marked click within
+  2 ms of a prefix click, or a second prefix with all four gaps within
+  2 ms starting within 1 s, using marks available by the decision.
+  A role can pool callers. No assertion of hearing, direct path or identity.
+  Audit cross-tag matches separately, never to form a predictor. Flag a
+  second tag claiming the call if its role is 1, all four gaps differ by
+  <2 ms and at least two other distinct prefix pairs support its clock
+  offset within 0.5 s. Report ambiguous credits and do not assign disputed
+  senders. Check whether this stricter subset has both tempos and events.
+- Use file seconds, pressure and pitch at or before each time at native
+  rate. Replace the first pressure sample as in W02, take a trailing
+  five-sample pressure median and respect W02 release buffers. Require
+  finite coverage from 10 s before onset through 70 s after the decision.
+  Require depth ≤10 m continuously from 5 s before onset through click
+  five. At **both** onset and click five exclude speed ≥0.2 m/s down
+  over 5 s or mean pitch over the last second ≤−5°. Accept the earliest
+  eligible fifth click then lock out the next 70 s. Use actual post-cue
+  samples for the endpoint. A missing annotation never codes silence.
+
+## Comparison, challenges and stop rule
+
+For each later opportunity find the ten nearest eligible early opportunities
+(or all if fewer), breaking ties by S01 row. Use Euclidean distance on
+decision depth, five-second speed, mean pitch over one second, its change
+over five seconds, continuous time shallow capped at 60 s, and counts of
+wearer and other annotated starts in the 30 s before onset. Divide by
+5 m, 0.5 m/s, 15°, 15°, 30 s, 5 and 5 respectively. The movement forecast
+is (departures + 0.5)/(neighbors + 1). The augmented probability for fast
+openings is 2p/(1+p). Sender motion and full group context are missing.
+No neighbors means no estimate.
+
+Use the mean of date-level mean squared probability errors (Brier).
+Positive gain = baseline minus augmented. Compare to all cyclic shifts
+of fast labels within each later tag in time order (including zero), using
+9,999 uniform draws with seed 1 and the plus-one tail if more than 100,000
+combinations. Report the date deletion range. A candidate needs ≥0.01
+gain, gains remaining positive after each later date deletion, rotation
+tail ≤0.05 and more departures after fast than after slow. Nonpositive
+gain defeats this specific forecast on the sample. Smaller or fragile
+gains are inconclusive. Require ≥3 later dates, both tempos on ≥2 and
+departures on ≥2 to discuss generalization. Low support overrides any
+claim about the population.
+
+Repeat separately allowing already-turning cases, and using the first
+available suffix on each date. Recount the primary cases from source
+independently. Report every exclusion category and every forecast with
+source row, outcome and errors, including fast failures and slow departures.
+Keep all thresholds if support is thin. Seek new synchronized paired
+deployments before making a biological claim.
+
+Planned replay from the project root with Python ≥3.11, NumPy and SciPy,
+with original files outside the checkout as in [the instructions](README.md).
+
+```sh
+python3 -I experiments/departure.py "$D" --details
+```
