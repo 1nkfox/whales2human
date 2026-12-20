@@ -71,3 +71,14 @@ of the information in acoustic ranging, not a directional signal.
 Verify the raw plotted positions and retained scores independently.
 Run python3 -I experiments/closing_range.py DATA/latte.pdf and
 publish both logs' expectations, original failures and limitations.
+
+Before scoring, fix the implementation details. Use the complete
+B time grid from the red PDF rectangles, raw ordinate ticks as
+in the second check of #344. Drop distances with absent endpoints.
+Earlier no-rise means strictly positive or zero depth change.
+Three-minute stride starts at grid minute zero. With delayed range
+keep both depth forecasts current, requiring current A history too.
+An impossible constant-slant projection gives no control update.
+Singleton shift groups retain their sole mark. Include the observed
+result when computing the lower tail. Publish every exclusion by
+first failed stage.
