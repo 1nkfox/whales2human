@@ -155,3 +155,42 @@ the leader in pair 2. Count a projected tie as failure to remain ahead.
 For every three- and four-pair window, display early failures and
 censoring separately. Shift null seed 51220, score whenever any paired
 continuation exists, and distinguish draws supporting all observed dates.
+
+## After initial counts, before broader tag matching
+
+Strict onset analysis gave 17/24 versus 64/93 after no change,
+12/18 in entirely two-label recordings. Splitting at tied calls
+gave 20/34. A second implementation independently found these counts.
+Repeating each voice's last interval predicts retention in all 24.
+This is automatic: on AB BA the previous period of B is shorter by
+the sum of the two leads, so this projection cannot discriminate.
+Report it and also project from intervals ending at the initial AB,
+measured within 16 s, once from AB and once restarting at BA. Compare
+BA extension with ordinary AA on the same horizon. Measure whether B
+actually makes faster returns over the subsequent two intervals.
+
+Only sw091b002_13142 starting at row 2754 passed the all-eight pulse
+screen. We had previously seen its first four starts on two receivers.
+The second reader found eight plausible consecutive counterparts with
+5.1 ms offset spread but similar gap fingerprints elsewhere make the
+strict single-call criterion fail. The second receiver also failed the
+pulse consistency rule; keep both failures. Check the full length of
+this episode without assuming a break after five pairs.
+
+As an exploratory alternative, match all same-date tags by two tests:
+(1) enumerate length 6, 8, 10 sets of corresponding calls without using
+roles, initiation or each pair's order. Allow within-pair swaps and
+test any globally feasible one-to-one matching of the fingerprints in
+an alternate consecutive span. Search the whole other deployment.
+Report collisions, before imposing the 20 ms offset-spread criterion.
+(2) For each primary window exclude all of its own calls. Predict the
+relative clock offset using unique same-count gap matches elsewhere in
+the deployment. Use the nearest within 60 s of either end if available,
+report counts and offset range. Require each tested match to be unique
+within +/-100 ms of the predicted offset, in both directions. Check for
+missing or extra marks, alternate greedy segmentation, partition up to
+permutation and opposing orders only after matching. Report wrong-date
+comparisons with the same set and offset-spread search. Use the same
+approach on nonchanges and changes. The pulse check is not a prerequisite
+for attempting the cross-tag challenge. These diagnostic checks cannot
+rescue the original single-call gate or prove separate animal identities.
