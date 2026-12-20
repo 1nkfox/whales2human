@@ -199,3 +199,7 @@ restrict the fixed forecasts to cases with no placed S19A wearer
 click from A1 through A4 inclusive. This distinguishes an overlapping
 marked action from a response still to come. An empty annotation
 interval cannot establish silence.
+
+At the end of the check 156 development cases remained (.37885 →
+.34139) and eight transfer cases (1.30658 → 1.32649). No change to
+the decision. See [all scores and limitations](../theories/failed/matched-turn.md).

@@ -1,6 +1,7 @@
 """T-232. At the fourth incoming click, predict the wearer's next five-second turn."""
 import argparse
 import csv
+from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from decimal import Decimal
@@ -150,6 +151,7 @@ class Case:
     context: tuple
     quiet: bool
     windows: list
+    no_wearer_mark: bool
 
     def distinct_pulses(self):
         # Do not count a rounding error at the strict 0.10 ms boundary.
@@ -188,6 +190,7 @@ def select(root, tag, data, original):
     used = []
     next_time = 0
     incoming = [a for a in calls if not a.own]
+    own_marks = sorted(t for r in calls if r.own for t in r.marks)
     count["short_A"] = sum(len(a.marks) < 4 for a in incoming)
     for a in sorted((a for a in incoming if len(a.marks) >= 4), key=lambda c: c.marks[3]):
         t = a.marks[3]
@@ -211,7 +214,8 @@ def select(root, tag, data, original):
                           and o.marks[3] + 100*MS <= b.start and not problem(o, t)), None)
             recent = Counter(r.own for r in past if a.start - r.start <= 10*NS)
             context = (recent[True], recent[False], (a.start - b.start) / NS)
-            used.append(Case(a, b, older, context, *m))
+            clear = bisect_left(own_marks, a.start) == bisect_right(own_marks, t)
+            used.append(Case(a, b, older, context, *m, clear))
             next_time = t + 5*NS
     if sum(count.values()) + len(used) != len(incoming):
         raise ValueError("Incomplete accounting")
@@ -316,7 +320,9 @@ def challenges(cases, tags, y, pred, slope):
     pulse = np.array([c.distinct_pulses() for c in cases])
     quiet = np.array([c.quiet for c in cases])
     prev = np.isfinite(old[:, 0])
-    for label, take in (("quiet", quiet), ("pulse", pulse), ("older subset", prev)):
+    clear = np.array([c.no_wearer_mark for c in cases])
+    for label, take in (("quiet", quiet), ("pulse", pulse), ("older subset", prev),
+                        ("no wearer mark", clear)):
         report(label, tags[take], losses[take])
     if prev.any():
         older = decoy(old)[prev]
