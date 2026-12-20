@@ -96,3 +96,16 @@ The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 1
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
+
+## Cross-voice tempo
+
+[T02 negative forecast](../theories/failed/tempo-forecast.md) tests the wearer's next opening, conditional on an annotated return. Use the same original S01 CSV and checksum as above. The [plan](tempo-plan.md) was committed locally before scoring. From the repository root, with external input directory `D` set as above:
+
+```sh
+python3 -I experiments/tempo_forecast.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --events "$D/tempo-events.csv"
+python3 -m venv "$D/tempo-verify-env"
+"$D/tempo-verify-env/bin/python" -m pip install numpy==2.0.2
+"$D/tempo-verify-env/bin/python" -I experiments/tempo_verify.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --events "$D/tempo-events.csv"
+```
+
+Expect 939 wearer starts, 55 scored on five of seven screened dates, equal-date RMSE .223584 history vs .221402 with cue vs .190398 persistence, p=.406250, 0/5 positive cue coefficients. The independently selected rows and forecasts agree to 1e-9. No model tuning or scoring of the six spent dates; errors and source row locators remain in the generated external manifest. See the report for guard checks and the forecast's limitations.
