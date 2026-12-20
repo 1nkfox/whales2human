@@ -144,3 +144,22 @@ two-tag check gave 18 cases on two days with opposite signs. Before
 revealing 103a show the extended fit in those same linked cases and
 repeat the known delay check under the extended fit. Report this
 alongside the original fixed test regardless of the transfer result.
+
+## After transfer at f10dec0
+
+The 23 transfer events gave +.012681 (14 wins) and no references.
+The earlier window gave +.100234. The IPI subset gave +.131257 on
+13 events. The extended delay lost on all eight dates and even the
+shifted measured target gave negative extended gain in both stages.
+No reserved data remain. Keep those failures.
+
+Two final diagnostics. Delete each REC in turn to assess dependence
+of the transfer gain and its IPI subset on one recording. And test
+the measurement itself with clean sinusoids. Use .18 Hz (the most
+frequent extended fit on 119b) and .30 Hz (center of the planned range),
+amplitude 3°, 360 evenly spaced phases, same history and score. Compare
+unchanged timing and an exact three-sample delay in the scored segment.
+Apply the original rhythm gate and compare both frequency grids on
+the same accepted synthetic cases. Can a fully continuous trace with
+no acoustic event reproduce an apparent advantage? This tests a
+possible artifact only. Do not equate synthetic gains with animal behavior.
