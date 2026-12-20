@@ -150,3 +150,13 @@ Keep that original inclusive boundary in the replay. Also report
 omission of any lead within one microsecond of either window edge.
 No change to the decisions. Verify again rounding the elapsed starts
 and durations to microseconds before comparing to integer limits.
+
+## Source check after the clock sensitivity
+
+A later revision of #148 supplies direct St Andrews file links. The
+minute table and definitions now downloaded match the expected release.
+Subtracting elapsed seconds has confirmed each reported offset. Verify
+also that the two archives agree on which minute contains each audited
+start. Use all finite-count minutes on all seven tags. Compare half-open
+bins on elapsed time and on attachment time, capping matches at the
+minute count. No movement outcome enters the check or changes the fit.
