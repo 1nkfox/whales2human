@@ -12,6 +12,8 @@
 | T02 | [A shared change of rhythm](theories/current/shared-rhythm.md) | An independently assigned pair where the earlier rhythm predicts the change before either new call | Unclaimed · [check PRs](https://github.com/DenisSergeevitch/whales2human/pulls?q=is%3Apr+is%3Aopen+T02) |
 | T03 | [Where a call ends](theories/current/endings.md) | An independently annotated recording that separates a real ending from an annotation boundary | Unclaimed · [check PRs](https://github.com/DenisSergeevitch/whales2human/pulls?q=is%3Apr+is%3Aopen+T03) |
 
+**[T-88](theories/failed/third-click.md) · @GusevV1987 · [PR #88](https://github.com/DenisSergeevitch/whales2human/pull/88).** Retired the within-call third-click forecast. [T02](theories/current/shared-rhythm.md) still needs a forecast before entry.
+
 Before a PR merges, the draft PR is the live ownership record. Put the track ID at the start of its title. Two contributors may deliberately test the same claim independently. Link the related work and say how the samples differ.
 
 ## Launch
@@ -38,3 +40,4 @@ Add one dated row per PR. Use the actual PR link and owner. Preserve earlier row
 | Date | ID | Owner | PR | Prediction or change | Evidence and comparison | Decision and next step | Sources |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-20 | [Agent workflow](.agents/skills/autoresearch/SKILL.md) | @DenisSergeevitch | Direct maintainer update | Bundle autoresearch and replace the soft cover | The starter delegates scientific decisions and one PR to the contributor's agent. The lossless cover has two image pixels per display pixel. | No finding changed. The three research tracks remain open. | [S11](SOURCES.md#s11-cover), [S12](SOURCES.md#s12-autoresearch) |
+| 2026-12-20 | [T-88](theories/failed/third-click.md) | @GusevV1987 | [#88](https://github.com/DenisSergeevitch/whales2human/pull/88) | Does A’s delayed third click predict a later third click for B? | 509 forecasts over seven dates. Mean absolute error 25.50 vs 22.95 ms, best fixed weight saved 0.14 ms vs 2 ms required. | Retire this rule. Check localized voices against nearby decoys on new dates. | [S01](SOURCES.md#s01-dominica-dialogues) |

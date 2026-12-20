@@ -9,7 +9,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 from decimal import Decimal
 from hashlib import sha256
-from itertools import groupby
+from itertools import groupby, product
 from pathlib import Path
 from statistics import mean, median
 
@@ -73,8 +73,9 @@ def read(path):
             if d["REC"][:6] in DAYS:
                 gaps = tuple(micros(d[f"ICI{k}"]) for k in range(1, int(d["nClicks"])))
                 recordings[d["REC"]].append(Call(row, d["REC"], d["Whale"], micros(d["TsTo"]), gaps))
-        print(f"{row-1} rows, {sum(map(len, recordings.values()))} selected on seven tags, "
-              f"{len(recordings)} REC groups")
+    selected = [c for calls in recordings.values() for c in calls]
+    print(f"{row-1} rows, {len(selected)} selected on seven tags, "
+          f"{len(recordings)} REC groups, {sum(1+len(c.gaps) for c in selected)} clicks")
     return recordings
 
 
@@ -111,6 +112,8 @@ def opportunities(recordings):
                 crowded = i+1 < len(calls) and calls[i+1].start < b.start + b.gaps[0]
                 cases.append(Case(p, a, b, recent, crowded))
                 counts["scorable"] += 1
+    for reason in ("no marked third", "outside horizon"):
+        counts.setdefault(reason, 0)
     print("First applicable reason:", dict(counts))
     return sorted(cases, key=lambda q: (q.day, q.b.rec, q.b.start, q.b.row))
 
@@ -121,9 +124,12 @@ class Forecast:
     base: int
     surprise: int
 
-    def error(self, weight=0, surprise=None):
+    def error(self, weight=0, surprise=None, clip=False):
         cue = self.surprise if surprise is None else surprise
-        return abs(self.base + weight * cue - self.case.b.gaps[1])
+        guess = self.base + weight * cue
+        if clip:
+            guess = min(600_000, max(15_000, guess))
+        return abs(guess - self.case.b.gaps[1])
 
 
 def predict(cases):
@@ -168,7 +174,9 @@ def report(cases, results):
     for day, block in groupby(results, lambda f: f.case.day):
         summary(day, list(block))
     summary("Equal dates", results)
-    print("Distinct scored REC groups:", len({f.case.b.rec for f in results}))
+    calls = {c for f in results for c in (f.case.p, f.case.a, f.case.b)}
+    print("Distinct scored REC groups, calls, clicks:", len({c.rec for c in calls}),
+          len(calls), sum(1 + len(c.gaps) for c in calls))
     sizes = Counter(f.case.day for f in results)
     for day in sizes:
         summary("No " + day, [f for f in results if f.case.day != day])
@@ -187,13 +195,56 @@ def report(cases, results):
     if subset:
         print("Shifted MAE (ms):", round(macro(subset, lambda f: f.error(.25, shifted[f])), 3))
 
-    # Absolute losses are linear between weights that make a forecast exact.
-    knots = {(f.case.b.gaps[1] - f.base) / f.surprise for f in results if f.surprise}
-    weights = sorted({0, 1} | {w for w in knots if 0 < w < 1})
-    best, w = min((macro(results, lambda f: f.error(k)), k) for k in weights)
-    gain = macro(results, lambda f: f.error()) - best
-    print(f"Hindsight only: {len(weights)} weights, best {w:.6f}, "
+    bound("Hindsight only", results)
+    challenges(results, groups)
+
+
+def bound(label, rows, clip=False):
+    # Absolute losses are linear between exact hits and any clipping points.
+    knots = {0, 1}
+    for f in rows:
+        if f.surprise:
+            points = [f.case.b.gaps[1]]
+            if clip:
+                points.extend([15_000, 600_000])
+            for target in points:
+                w = (target - f.base) / f.surprise
+                if 0 < w < 1:
+                    knots.add(w)
+    best, w = min((macro(rows, lambda f: f.error(k, clip=clip)), k) for k in knots)
+    gain = macro(rows, lambda f: f.error()) - best
+    print(f"{label}: {len(knots)} weights, best {w:.6f}, "
           f"MAE {best:.6f} ms, max saving {gain:.6f} ms")
+    return gain
+
+
+def challenges(rows, groups):
+    """Post-score diagnostics specified in third-click-challenge.md."""
+    print("Exploratory checks")
+    clipped = [f.case.b.row for f in rows if f.error(.25, clip=True) != f.error(.25)]
+    print("Clipped B rows:", clipped, "MAE (ms):",
+          round(macro(rows, lambda f: f.error(.25, clip=True)), 6))
+    bound("Clipped", rows, clip=True)
+    gains = [bound(day, list(block)) for day, block in groupby(rows, lambda f: f.case.day)]
+    print("Separate weights: max average saving (ms)", round(mean(gains), 6))
+    day = "2014-04-24"
+    bound("Omit April 24", [f for f in rows if f.case.day != day])
+
+    # All cyclic assignments, independently by REC and ordered role pair.
+    sets = [g for g in groups.values() if g[0].case.day == day]
+    losses = [[sum(f.error(.25, g[i-k].surprise) for i, f in enumerate(g))
+               for k in range(len(g))] for g in sets]
+    totals = [sum(parts) for parts in product(*losses)]
+    n = sum(map(len, sets))
+    for g, values in zip(sets, losses):
+        c = g[0].case
+        print("April 24 REC, roles, cases, tied shifts:", c.b.rec, c.a.role, c.b.role,
+              len(g), values.count(values[0]))
+    print("Shifts better/equal/worse than real (including real):",
+          sum(t < totals[0] for t in totals), totals.count(totals[0]),
+          sum(t > totals[0] for t in totals))
+    print("Best/real/worst MAE (ms):",
+          [round(t / n / 1000, 6) for t in (min(totals), totals[0], max(totals))])
 
 
 def show_cases(results):
