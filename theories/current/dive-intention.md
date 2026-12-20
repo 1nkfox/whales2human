@@ -8,6 +8,14 @@
 
 The [five-second pitch check](../failed/recipient-pitch.md) used the same development archive. One second after the first arrival it predicted the signed change in body angle over the next five seconds. Its 0.239° gain over history was below the planned 0.25° minimum. Holding the current angle constant did better. None of the lower endpoints began at or above horizontal and finished below it. A sustained departure test on independent paired tags remains open.
 
+## What two tags showed
+
+In the [paired descent check](paired-descent.md), all 28 windows with later
+downward movement came from four excursions on one date. The potential
+listener was already descending ten seconds before click one in each case.
+Only six openings qualified for the onset test. No date had both speeds,
+so there were **zero matched pairs**. The test still needs new encounters.
+
 ## Proposed test
 
 - Find independently identifiable callers and listeners with synchronized clocks and movement records. Document the uncertainty in role and propagation time. Use an existing observational recording.
