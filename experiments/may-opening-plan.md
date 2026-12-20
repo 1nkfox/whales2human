@@ -87,3 +87,26 @@ and require both clicks of all five openings for the timing screen.
 The lead check is cumulative after the correlation check. Rows and
 click positions start at 1, counting the header. No altered thresholds
 for the main test.
+
+## After the first replay at b2cbbb4
+
+The overlapping rows selected two common peaks (±2 ms) and affected
+one forecast. After screening, 59 remained, with errors of 33.9896 ms
+for Context and 41.9390 for Update. Only six passed the source check.
+A shifted mark cannot select a shared peak when the search windows
+are disjoint. Check the last three pairs with largest absolute raw
+sample within ±1 ms and **disjoint** nearest-mark windows (±1 ms,
+split at the midpoint). Report the weaker/stronger amplitude ratio,
+without claiming that a second peak identifies a second source.
+
+A few remaining assignment errors could still drive the loss. In a
+post hoc stress test let an adversary see all errors, then remove up
+to three more **worksheet rows** from the screened sample. Remove every
+forecast using any such row in any of its five positions, without
+replacement. For each budget maximize equal-date gains separately over
+Context and Last. Show the worst deletions and whether the sign survives.
+Also bound the minimum number of individual forecast exclusions for
+Update to beat Last by letting the adversary remove arbitrary slots per
+date, retaining both dates and ≥20 total. This is sensitivity to
+discarding data, not a rule to select cases or a bound on relabeling.
+Do not change the forecast or promote a selected improvement.
