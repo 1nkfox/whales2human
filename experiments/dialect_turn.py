@@ -237,6 +237,7 @@ class Event:
     isolated: bool
     pulse: bool | None
     clean: bool
+    prior_free: bool
 
 
 def select(root, tags, details):
@@ -302,7 +303,8 @@ def select(root, tags, details):
                     quiet = max(motion(x, fs, a.start)[1], at[0][1]) <= np.log1p(5.)
                     events.append(Event(a, b.row, at, context, order(g), order(g[::-1]),
                                         quiet, not other(a, a.start, t), distinct,
-                                        all(c.row not in blocked for c in h)))
+                                        all(c.row not in blocked for c in h),
+                                        not any(c.start <= t-5 for c in h)))
             count[reason] += 1
             if details and reason != "kept":
                 print("exclude", tag, a.row, reason)
@@ -434,12 +436,43 @@ def evaluate(events, weights, later=False, details=False):
             print("rotate", "resolved" if stratified else "all", label, "movable", len(moved),
                   "mean", round(np.mean(null[label]), 8), "upper", (1+ge)/1000)
 
-    # Positive control on the seven development days only.
-    artificial = y + dev * (cue == max(weights.values())) * np.log(1.5)
-    b, _ = folds(x, artificial)
-    u, _ = folds(x, artificial, cue)
-    base = average((b-artificial)**2, dev)
-    print("injected 50% dev", np.round([base, average((u-artificial)**2, dev)], 8))
+    # Development diagnostics only. No choices here affect the later forecasts.
+    for multiplier in (1.5, 1.2):
+        artificial = y + dev * (cue == max(weights.values())) * np.log(multiplier)
+        b, _ = folds(x, artificial)
+        u, _ = folds(x, artificial, cue)
+        base = average((b-artificial)**2, dev)
+        print("injected", multiplier, "dev", np.round([base, average((u-artificial)**2, dev)], 8))
+
+    unusual = dev & np.array([e.key not in ("12", "-") for e in events])
+    print("other resolved orders", unusual.sum(), "wins", sum(saved[unusual] > 0),
+          "gain", round(average(saved, unusual), 8))
+    resolved = x[:, -1]
+    for name, feature in [("duplicate", resolved), ("contrast", cue - weights["12"] * resolved)]:
+        u, _ = folds(x, y, feature)
+        print(name, "dev", round(average(error-(u-y)**2, dev), 8))
+
+    h, v = inputs(-10)
+    b, _ = folds(h, v)
+    u, _ = folds(h, v, cue)
+    before = (b-v)**2 - (u-v)**2
+    for tag in DEV:
+        k = dev & (tags != tag)
+        b, _ = folds(h, v, drop=tag)
+        u, _ = folds(h, v, cue, drop=tag)
+        print("earlier", tag, "gain, refit without",
+              np.round([before[tags == tag].mean(), average((b-v)**2 - (u-v)**2, k)], 8))
+    # Contribution to the original mean. Do not refit or reweight until deletion.
+    rec = np.array([e.call.rec for e in events])
+    totals = Counter(tags)
+    contribution = Counter()
+    for i in np.flatnonzero(dev):
+        contribution[rec[i]] += before[i]/(len(DEV)*totals[tags[i]])
+    leader, amount = contribution.most_common(1)[0]
+    clear = dev & np.array([e.prior_free for e in events])
+    print("earlier top REC, share and gain without", leader, round(amount, 8),
+          round(average(before, dev & (rec != leader)), 8))
+    print("earlier no marked start", clear.sum(), len(set(tags[clear])), round(average(before, clear), 8))
 
 
 def main():
