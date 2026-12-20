@@ -13,7 +13,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | [T-126 · Codas and first clicks](coda-sonar.md) | Uncut audio with time origins and separately identified whales. |
 | [T-129 · Overlap without roles](role-free.md) | Independent assignment before comparing observed and rotated starts. |
 | [T-158 · Same or different caller](partner-switch.md) | Compare replies to similar openings from two independently localized senders for the same recipient. |
-| [T-PRNUM · Pair distance](pair-range.md) | Credits verified independently of timing on two-tag codas, or three synchronized tags. No bout closed during calling (0 of 12), and opposite credits gave nearly equal delays. |
+| [T-297 · Pair distance](pair-range.md) | Credits verified independently of timing on two-tag codas, or three synchronized tags. No bout closed during calling (0 of 12), and opposite credits gave nearly equal delays. |
 | [T03 · May waveform audit](may-boundaries.md) | A search missed a marked continuation. Test recovery on independently localized calls. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

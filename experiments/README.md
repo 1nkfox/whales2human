@@ -1507,7 +1507,7 @@ No manual labeling is needed.
 
 ## Pair distance
 
-[T-PRNUM](../theories/current/pair-range.md) uses the
+[T-297](../theories/current/pair-range.md) uses the
 [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV and `DominicaCodas.csv`,
 the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table for date
 lookup and, optionally, eight [S06](../SOURCES.md#s06-depth-and-posture) v2
