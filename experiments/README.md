@@ -2179,7 +2179,7 @@ of estimable shifts, extrema and nearest negative settings in ms.
 
 [T-353 result and exclusions](../theories/failed/short-pulses.md) ·
 [Plan and revisions](short-pulses-plan.md) · [Scorer](short_pulses.py) ·
-[Source checks](pulse_views.py) · [Independent recount](pulse_recount.py)
+[Age checks on both outputs](short_pulse_age_check.py) · [Independent recount](pulse_recount.py)
 
 From the repository root with curl and CPython 3.14.6. Keep about
 360 MB for original files outside the checkout, plus the environment.
@@ -2195,7 +2195,7 @@ PY="$D/env/bin/python"
 "$PY" -IB experiments/short_pulses.py "$D" > "$D/dev.txt"
 "$PY" -IB experiments/short_pulses.py "$D" --replay > "$D/replay.txt"
 "$PY" -IB experiments/pulse_recount.py "$D" "$D/dev.txt" "$D/replay.txt"
-"$PY" -IB experiments/pulse_views.py "$D" "$D/dev.txt" "$D/replay.txt"
+"$PY" -IB experiments/short_pulse_age_check.py "$D" "$D/dev.txt" "$D/replay.txt"
 ```
 
 Expect 632 and 37 decisions, 39 and 10 flags. History, Cue and Repeat
