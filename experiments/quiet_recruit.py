@@ -485,7 +485,7 @@ def report(codas, tagdate, nrot, details, dump_path=None):
         b0 = float(np.mean((predict(m0, T0) - yt) ** 2))
         b1 = float(np.mean((predict(m1, T1) - yt) ** 2))
         f = [p for p in te if p["fresh"]]
-        print(f"{d} | n {len(te)} | fresh {len(f)} | starts {int(yt.sum())} | "
+        print(f"{d} | n {len(te)} | fresh {len(f)} | Y=1 points {int(yt.sum())} | "
               f"base {b0:.6f} | fresh {b1:.6f} | gain {b0 - b1:+.6f}")
     print(f"All-development fit fresh coefficient (standardized): {m1[2][-1]:+.4f}")
 

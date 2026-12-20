@@ -2722,3 +2722,46 @@ separate May reader and enumerated training peers and local ratios
 again. It recovered all 77 primary rows and their four errors.
 A numerical search on each linear interval of each guard set checked
 the exact ceilings. All 24 April assignments were recounted.
+
+## T-PRNUM Quiet-wearer recruitment
+
+[Plan](quiet-recruit-plan.md) · [Post-hoc amendment](quiet-recruit-posthoc.md) · [Results](../theories/current/quiet-recruit.md)
+
+Set `D` as in [Start with one file](#start-with-one-file). Place
+[S19A](../SOURCES.md#s19a-retagged-deployment)
+`dswp-2014-2016-retagged-maor-2025.csv` in `$D/S19A` and the
+[S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` in
+`$D/S01`. All scripts check SHA-256 before reading. No manual
+decisions. Tested with Python 3.12.3 and NumPy 2.2.2. The checker and
+the comparison need only the standard library.
+
+```sh
+python3 -m venv "$D/quiet-env"
+"$D/quiet-env/bin/python" -m pip install numpy==2.2.2
+"$D/quiet-env/bin/python" -I experiments/quiet_recruit.py --self-test
+"$D/quiet-env/bin/python" -I experiments/quiet_recruit.py "$D" --dump main.csv
+"$D/quiet-env/bin/python" -I experiments/quiet_recruit_posthoc.py "$D"
+python3 -I experiments/quiet_recruit_check.py "$D" --dump check.csv
+python3 -I experiments/quiet_recruit_compare.py main.csv check.csv
+```
+
+The scorer prints the tag dates from the S01 `Date` column, 457
+cross-view duplicate rows, and the reconciled grid: 9,654 retained +
+5,297 excluded = 14,951 candidates. Duplicates remove 347 points through
+history and 0 through the target. Development fresh-cue points with a
+start are 29/673 against 45/8,334 on sw061b and 3/12 against 7/16 on
+sw078a. Expect a date-mean Brier gain of +0.010493 (2/4 dates; the
+2015-03-02 fold has fresh coefficient −0.3151), a placebo gain of
+−0.003833, a tag-stratified MH difference of +0.0321 (date bootstrap 95%
+−0.0971 to +0.0373), rotation p = 0.1538, a dominant-date refit gain of
++0.000550, unknown-outcome bounds of +0.001054 and +0.004383, and
+`Verdict (development): EVIDENCE GAP`. The post-hoc script reports that
+stream `sw061b00` holds 8,977 of the 9,654 retained points. It is the
+only one of 233 `REC` labels that spans more than 600 s. At the actual
+start times, 11/17 quiet-wearer starts follow a non-wearer coda ending
+within 8 s (3.49 expected) and 9/17 follow one ending 10–18 s before
+(2.62 expected). The inside-date fresh gain is −0.001268 (rotation
+p = 0.5934). For 5 of 11 cue codas, the IPI is within 0.10 ms of the
+wearer's. The checker prints the same accounting and per-date Brier
+scores to 10 decimals. The comparison prints `disagreements 0` for all
+14,951 points.

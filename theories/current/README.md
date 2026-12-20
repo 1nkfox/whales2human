@@ -19,5 +19,6 @@ These are open questions. Each page proposes a test. No result has been counted 
 | [T03 · May waveform audit](may-boundaries.md) | A search missed a marked continuation. Test recovery on independently localized calls. |
 | [T-246 Buzz endings](buzz-ends.md) | New simultaneous tags with measured arrivals and enough matched endings in both directions. |
 | [T-387 Third gap transfer](gap-transfer.md) | All 24 cue assignments preserved the four April gains. Seek more independently localized turns per recording. |
+| [T-PRNUM · Quiet-wearer recruitment](quiet-recruit.md) | Tags annotated continuously for all voices while the wearer is quiet, on three or more dates. Here only two dates qualified, and one record label held 8,977 of 9,654 grid points. Starts after fresh and older codas were raised by similar ratios. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
