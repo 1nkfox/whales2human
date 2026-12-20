@@ -1,0 +1,77 @@
+# Does a late click on another path delay a return?
+
+@vezmenov · [T02](../theories/current/array-pace.md) · 20 December 2026 UTC.
+
+[#410](https://github.com/DenisSergeevitch/whales2human/pull/410)
+found no two eligible paths on drifters 23–28 even before
+checking another recorder. It also showed how a changing echo
+can defeat the two-device check. Try a single stereo array
+on drifts 18, 21 and 22 with a new guard against that failure.
+A might cause B to delay its next click. An echo or a detector
+missing B in a crowded scene can create the same pattern.
+Test only what is predictable at the receiver. Hearing and
+individuals are unknown. Unlike [#205](https://github.com/DenisSergeevitch/whales2human/pull/205)
+and [#411](https://github.com/DenisSergeevitch/whales2human/pull/411)
+the trigger is an actual late arrival relative to B's expected
+beat, without requiring alternation.
+
+## Sample and timing
+
+Use the NOAA [PASCAL archive](https://doi.org/10.25921/nbme-wn64),
+Keating et al. 2018 and [Adrift](https://github.com/SAEL-SWFSC/Adrift/tree/b2a26508f8e19e3606fb503770e9b51c05ca07d9).
+These stations supplied paired paths in [#285](https://github.com/DenisSergeevitch/whales2human/pull/285),
+a direction test. This selection favors active conditions. I
+have seen names, size, marker counts and results on other files
+including the September 4, 5, 9 and 23 files there. Set aside
+those four dates as development. Reserve all other dates in this
+selection. They may also overlap earlier work at other stations.
+Do not count neighboring files or separate channels as independent
+encounters. No new audio inspected yet.
+
+Take all stereo FLAC files at those stations with ≥25 Pm markers
+in nominal seconds [0,60), excluding all prior #285 and #410
+recordings. Expect 39. Score only for B's last click ≥60 s into
+the file and complete coverage through B+1.52 s. This avoids
+selecting the test outcomes with the activity screen. Keep quiet,
+ambiguous and unsupported dates visible. No substitutions.
+
+Use #410's local stereo detection, tracking and timing. Require
+four regular arrivals per path. Reject lag proximity, shared
+marks and echo copies as there. In addition, reject paths where
+any ordered triple on A matches any ordered triple on B up to
+a constant delay and a linear stretch from .98 to 1.02, with
+≤3 ms residual range. This is a conservative stress test for
+a moving echo, not a physical limit. Compare also without
+this additional veto. Keep the latest qualified A in the h
+before cutoff for each B, where h is B's median of three gaps.
+Cutoff B+.8h rounded to a sample. Require no B return by then.
+Issue 20 ms later, count returns in that processing interval
+as already in progress. Predict the first unambiguous same
+polarity B return by B+1.5 s. Count missing, ambiguous and
+already started outcomes separately.
+
+## Frozen comparison
+
+Own averages h and B's last gap. Shared adds one eighth of
+A's second minus first gap. Add 20 ms if A is less than .25h
+old at cutoff. Compare to Shared, Own, repeating B's latest
+gap, h, subtracting 20 ms instead, always adding it and
+adding it when A is at least .75h old. Primary score mean
+absolute error in milliseconds, pooled within each date then
+equal weight across scored dates. Give each date, file and
+missing-case bounds ±20 ms for warned cases. Rotate the warning
+mask independently within file (999 rotations including possible
+identity, seed 415), preserve the forecasts and outcomes.
+Report omission of each date and station.
+
+Require ≥10 warned and ≥10 other cases on each of ≥3 reserved
+dates spanning ≥2 drifters. Require ≥2 ms saved over Shared,
+lower error than every other comparison, positive on omitting
+any date and station, and rotation tail ≤.05. Retire on adequate
+support and nonpositive gain, otherwise inconclusive on any miss.
+Do not tune on reserved dates. Independently reconstruct the
+trials and errors. Test the changing echo and two-source controls
+from #410, verify assigned lags at native rate and check Pm
+support using a shift fitted on the first minute only. Inspect
+timing around damaging cases for competing arrivals. A clock fit
+cannot identify an animal. No raw material or positions in Git.
