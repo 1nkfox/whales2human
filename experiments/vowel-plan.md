@@ -79,3 +79,17 @@ also used focal metadata.
 - Independently reconstruct opportunities and scores. Replay from the root
   with Python, NumPy and SciPy using `python3 -I experiments/vowel.py "$D" --events`.
   Add `--transfer` to include the reserved date.
+
+## After development, before transfer
+
+The [development replay](https://github.com/DenisSamilton/whales2human/commit/c565bd371f5a833d1b9ace1ab40baa9b0933150c)
+gave 0.026433 vs 0.026861 on 104 cases. An independent recount also
+noticed 103 manual repeats. Keep the forecast and negative decision fixed.
+Describe this ceiling on accuracy. Compare repeating the prior label with
+the expected number of matches over **all** cyclic rotations of targets
+within each date and, separately, each 300 s block used above. Keep singleton
+and uniform groups. Count how many cases can change. This is a descriptive
+check of local prevalence, not a significance test, since consecutive
+forecasts can share a coda. Report the same diagnostics for transfer. Also
+flag each case where the prior label mismatches the outcome or the model's
+probability crosses the wrong side of 0.5 (predict i on ties).
