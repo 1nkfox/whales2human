@@ -2627,3 +2627,32 @@ separate May reader and enumerated training peers and local ratios
 again. It recovered all 77 primary rows and their four errors.
 A numerical search on each linear interval of each guard set checked
 the exact ceilings. All 24 April assignments were recounted.
+
+## T-390 Timely assignments
+
+[Plan](timely-plan.md) · [Results](../theories/failed/timely.md)
+
+Follow [T-384](#t-384-third-gap) for the same hash-checked
+[S19A](../SOURCES.md#s19a-retagged-deployment) input. Standard
+Python 3.11+ from root. No manual choices.
+
+```sh
+python -I experiments/timely.py ../roles.csv --details
+```
+
+Expect 374 late options among 7852 at 20 ms. Score lines give
+guard, tag, trial count, then absolute errors for base, actual,
+rotation, unrestricted, timely and reciprocal swaps, then timely
+minus actual. Overall uses the same error order (26.572, 27.148,
+27.140, 27.433, 27.336, 27.196 ms). Expect savings .189 and .437
+at 20 and 100 ms. Details give group size and permutation count,
+late slot and donor CSV rows (header 1), excess ms and unavoidable
+flag, and trial A and B rows with uses, swap choices including self,
+identity probability and six errors.
+
+A separate local check rebuilt assignments from decimal timestamps.
+For each allowed edge remove its row and column, sort remaining row
+sizes, subtract their zero-based ranks and multiply, returning zero
+if any factor is nonpositive. Divide by the original count to get
+the edge probability. This reproduced late edges, individual errors
+and date scores at both margins on the same observations.
