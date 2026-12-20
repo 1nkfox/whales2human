@@ -100,3 +100,15 @@ source tables outside the checkout. Python and openpyxl, from root.
 ```sh
 python3 -I experiments/later_repertoire.py "$D" --details
 ```
+
+## Implementation before scores
+
+For duplication compare all assigned calls that date across any
+recordings. Remove both members of every matching pair. Apply the
+same screen on each date independently to avoid looking forward.
+All plain four-digit codes have just one unit in these data. Include
+all IDN 0 calls in the exact shared recording on d for the ambient
+control. Use Python Random, sorted individual codes and uniform
+integer left shifts including zero. Count ties to within 1e-12.
+Recipient deletions exclude that recipient's forecasts without
+changing other recipients' histories.
