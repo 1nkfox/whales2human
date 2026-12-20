@@ -67,13 +67,16 @@ def label_audit(root, early_only):
     focal = Counter((Decimal(r["Duration"]), clicks[r["codanum"]])
                     for r in rows("S13/codamd.csv") if r["focal"] == "True")
     print(f"{focal.total()} focal codas")
-    for phase in ([EARLY] if early_only else [EARLY, LATE]):
+    phases = {"early": EARLY}
+    if not early_only:
+        phases["later"] = LATE
+    for label, phase in phases.items():
         days = {day[:3] for day in phase}
         calls = [(r["Whale"], (Decimal(r["Duration"]), int(r["nClicks"])))
                  for r in rows("S01/sperm-whale-dialogues.csv") if r["REC"][2:5] in days]
         seen = Counter(key for _, key in calls)
         roles = Counter(role for role, key in calls if seen[key] == focal[key] == 1)
-        print(phase[0], "onwards, unique exact matches by role:", dict(roles), "of", len(calls))
+        print(label, "unique exact matches by role:", dict(roles), "of", len(calls))
 
 
 def dialogues(root, days, name="S01/sperm-whale-dialogues.csv"):
@@ -100,7 +103,7 @@ def shared_onsets(root, groups):
     by_key = defaultdict(list)
     for r in records:
         by_key[r["Tag"][2:], int(Decimal(r["TsTo"]) * SEC)].append(r)
-    counts = Counter()
+    counts, missing = Counter(), Counter()
     for tag, calls in groups.items():
         onsets = Counter(c.times[0] for c in calls)
         for c in calls:
@@ -108,9 +111,11 @@ def shared_onsets(root, groups):
             if onsets[c.times[0]] == len(matches) == 1:
                 other = matches[0]
                 counts[other["Focal"]] += 1
+                if not other["Focal"]:
+                    missing[tag] += 1
                 if int(other["Whale"]) != c.role:
                     raise ValueError(f"Different role on S01 row {c.row}")
-    print("S01/S14 same tag, onset and role, by focal field:", dict(counts))
+    print("S01/S14 same tag, onset and role, by focal field:", dict(counts), "missing", dict(missing))
 
 
 def similar(a, b):
@@ -123,15 +128,24 @@ def sources(groups, tag):
     for other, calls in groups.items():
         if other == tag or other[:3] != tag[:3]:
             continue
-        pairs = [(a, b, b.times[0] - a.times[0]) for a in groups[tag] if len(a.times) >= 5
-                 for b in calls if len(b.times) >= 5 and similar(a, b)]
+        # Narrow candidates by gap one before comparing the other three.
+        keys = sorted((b.gaps[0], b) for b in calls if len(b.times) >= 5)
+        pairs = []
+        for a in groups[tag]:
+            if len(a.times) < 5:
+                continue
+            lo = bisect_left(keys, (a.gaps[0] - TOL,))
+            hi = bisect_left(keys, (a.gaps[0] + TOL,))
+            for _, b in keys[lo:hi]:
+                if similar(a, b):
+                    pairs.append((a, b, b.times[0] - a.times[0]))
         for a, b, offset in pairs:
             if b.role != 1:
                 continue
             support = [(x.row, y.row) for x, y, delta in pairs
                        if abs(delta - offset) <= SEC // 2 and x != a and y != b]
             if len({x for x, y in support}) >= 2 and len({y for x, y in support}) >= 2:
-                claims[a.row].append(b.row)
+                claims[a.row].append(b)
     return claims
 
 
@@ -143,15 +157,20 @@ def conflict(call, marks, prefixes):
             if marks[i][1] != call.row:
                 return True
             i += 1
-    return any(abs(a.times[0] - first) <= SEC and similar(a, call) for a in prefixes
-               if a != call and a.times[4] <= decision)
+    lo = bisect_left(prefixes, (first - SEC,))
+    hi = bisect_left(prefixes, (first + SEC + 1,))
+    return any(a != call and a.times[4] <= decision and similar(a, call)
+               for _, a in prefixes[lo:hi])
 
 
 def sensor(root, tag):
     day = int(tag[:3])
-    year = 14 if day in (106, 114, 119) else 15
-    if day in (103, 115, 133, 134):
+    if day in (106, 114, 119):
+        year = 14
+    elif day in (103, 115, 133, 134):
         year = 16
+    else:
+        year = 15
     suffix = "13" if tag in ("133b", "134a") else "10"
     path = checked(root, f"S06/sw{year}_{tag}prh{suffix}.mat")
     data = loadmat(path, squeeze_me=True, variable_names=["p", "fs", "pitch"])
@@ -172,23 +191,24 @@ def sensor(root, tag):
     return depth, pitch, step
 
 
-def departure(depth, decision, step):
+def crossing(depth, decision, step):
     """A real sample within 60 s reaches 30 m, then >20 m through 10 s."""
     start = decision // step + 1
     stop = (decision + 60 * SEC) // step + 1
     for i in np.flatnonzero(depth[start:stop] >= 30) + start:
         end = i + 10 * SEC // step
         if end < len(depth) and np.all(depth[i:end+1] > 20):
-            return True
-    return False
+            return int(i)
+    return None
 
 
-def opportunities(calls, trace, allow_turns, *, grid=False, audit=False):
+def opportunities(calls, trace, allow_turns, *, grid=False, audit=False, details=False):
     depth, pitch, step = trace
     marks = sorted((t, c.row) for c in calls for t in c.times)
-    prefixes = [c for c in calls if len(c.times) >= 5 and min(c.gaps) > 0]
+    starts = sorted((c.times[0], c.role) for c in calls)
+    prefixes = sorted((c.times[0], c) for c in calls if len(c.times) >= 5 and min(c.gaps) > 0)
     counts = Counter(total=len(calls), wearer=sum(c.role == 1 for c in calls))
-    eligible = [c for c in prefixes if c.role > 1]
+    eligible = [c for _, c in prefixes if c.role > 1]
     counts["short"] = len(calls) - counts["wearer"] - len(eligible)
 
     if grid:
@@ -209,7 +229,7 @@ def opportunities(calls, trace, allow_turns, *, grid=False, audit=False):
 
     events = []
     available = 0
-    positives = Counter()
+    positives, before_spacing = Counter(), Counter()
     for t, onset, c in schedule:
         i = t // step
         lo, hi = (onset - 10 * SEC) // step, (t + 70 * SEC) // step
@@ -234,9 +254,18 @@ def opportunities(calls, trace, allow_turns, *, grid=False, audit=False):
         counts[status] += 1
         if status != "used" and not audit:
             continue
-        left = departure(depth, t, step)
-        if left:
+        hit = crossing(depth, t, step)
+        fast = t - onset < SEC // 2
+        if hit is not None:
             positives[status] += 1
+        if status in ("used", "lockout"):
+            before_spacing["fast" if fast else "slow"] += 1
+        if details and c and (status == "used" or (status == "underway" and hit is not None)):
+            peak = depth[i+1:(t + 60 * SEC) // step + 1].max()
+            reached = "-" if hit is None else f"{hit * step / SEC:.2f}"
+            print(f"  {c.row} {status} fifth_s={t/SEC:.5f} span_ms={(t-onset)*1000/SEC:.4f} "
+                  f"prior_pitch={prior_angle:.4f} pitch5={angle:.4f} depth5={depth[i]:.3f} "
+                  f"peak60={peak:.3f} crossing_s={reached}")
         if status != "used":
             continue
 
@@ -245,14 +274,17 @@ def opportunities(calls, trace, allow_turns, *, grid=False, audit=False):
         while j >= 4 and depth[j] <= 10 and (i - j) * step < 60 * SEC:
             j -= 1
         shallow = min(60, (i - j) * step / SEC)
-        history = [a.role for a in calls if onset - 30 * SEC <= a.times[0] < onset]
+        lo = bisect_left(starts, (onset - 30 * SEC,))
+        hi = bisect_left(starts, (onset,))
+        history = [role for _, role in starts[lo:hi]]
         own = history.count(1)
         features = (depth[i] / 5, speed / .5, angle / 15,
                     (angle - state(t - 5 * SEC)[1]) / 15,
                     shallow / 30, own / 5, (len(history) - own) / 5)
-        events.append(Event(c, features, t - onset < SEC // 2, left, turning))
+        events.append(Event(c, features, fast, hit is not None, turning))
     if audit:
         print("  endpoint by stage", calls[0].tag, dict(positives))
+        print("  Before spacing (can overlap)", dict(before_spacing))
     return events, counts
 
 
@@ -324,9 +356,12 @@ def rates(events):
 def collect(root, groups, dates, first, turns, details):
     result, paired = [], []
     total = Counter()
+    clicks = 0
     for choices in dates:
         tag = choices[:3] + (choices[3] if first else choices[-1])
-        events, counts = opportunities(groups[tag], sensor(root, tag), turns, audit=not (first or turns))
+        clicks += sum(len(c.times) for c in groups[tag])
+        events, counts = opportunities(groups[tag], sensor(root, tag), turns,
+                                       audit=not (first or turns), details=details)
         claims = sources(groups, tag)
         disputed = [a.row for a in groups[tag] if a.role == 1 and a.row in claims]
         print(tag, dict(counts), rates(events), "dual wearer credits", len(disputed))
@@ -338,7 +373,12 @@ def collect(root, groups, dates, first, turns, details):
                 paired.append(e)
             if details:
                 print(f"case {e.call.row} fast={int(e.fast)} y={int(e.left)} "
-                      f"turn={int(e.turning)} other_wearer_rows={matches}")
+                      f"turn={int(e.turning)} other_wearer_rows={[b.row for b in matches]}")
+                for b in matches:
+                    delta = max(abs(x-y) for x, y in zip(e.call.gaps, b.gaps, strict=True))
+                    print(f"  pair {e.call.row}/{b.row} max_gap_difference_ms={delta*1000/SEC:.4f} "
+                          f"click_counts={len(e.call.times)}/{len(b.times)}")
+    print("Click marks:", clicks)
     print("Total", dict(total), rates(result))
     print("Single cross-tag claimant:", rates(paired))
     return result
@@ -346,9 +386,9 @@ def collect(root, groups, dates, first, turns, details):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("root", type=Path)
-    parser.add_argument("--details", action="store_true")
-    parser.add_argument("--early-only", action="store_true")
+    parser.add_argument("root", type=Path, help="directory containing S01, S06 and optional S13/S14")
+    parser.add_argument("--details", action="store_true", help="show rows, angles, crossings and errors")
+    parser.add_argument("--early-only", action="store_true", help="read only the seven early dates")
     parser.add_argument("--labels", action="store_true", help="only check role coding against S13")
     parser.add_argument("--extra", action="store_true", help="test S14 sw103a separately")
     args = parser.parse_args()
