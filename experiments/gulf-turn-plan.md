@@ -103,3 +103,20 @@ including ineligible times. Use all circular offsets including
 zero. For the one-warning check retain the first eligible issue
 for each end and recipient and evaluate unmarked cases unchanged.
 If several donor ends coincide, consume all at first use.
+
+## Alignment result and early scoring
+
+ABC has the smallest disagreement at the fixed clock in both
+parts and remains best at ±2 min, though the early margin
+shrinks below .02 when moving by −2 min. All profiles exceed
+770 m again after 21:45. This is inconsistent with one series
+ending at 21:45 under the assumed common clock. In 207 early
+ABC decisions there were 19 flags, four hits over three dives,
+and .116948 → .117927 error. No changes to the later forecast.
+Add a descriptive check of a possible common clock error. Find
+the smallest clock displacement needed just to end all three
+simultaneous depth histories by 21:45. Check if that offset
+can still match the early observations. Check apparent turn
+counts using dive labels and adjacent pairs. Keep the 60 s
+availability margin fixed. The primary reader emits object
+offset warnings in pypdf. Use a second PDF parser for validation.
