@@ -171,6 +171,8 @@ class Result:
     distinct: bool
     frequency: float
     extended: np.ndarray
+    extended_mock: np.ndarray
+    slower: bool
 
 
 def analyze(root, tag, series, details):
@@ -253,7 +255,8 @@ def analyze(root, tag, series, details):
         extended = cycle(k, pitch, depth, first=0)
         result = Result(tag, c.row, fit.scores(pitch), cycle(k-50, pitch, depth).scores(pitch),
                         fit.scores(pitch, 3), ref.scores(pitch) if ref else None,
-                        isolated, distinct, fit.f, extended.scores(pitch))
+                        isolated, distinct, fit.f, extended.scores(pitch),
+                        extended.scores(pitch, 3), extended.f < .20)
         results.append(result)
         if details:
             print("event", tag, c.row, k, f"{fit.f:.2f}", ref.k if ref else "-",
@@ -319,9 +322,13 @@ def summarize(results, matches, decoys):
     evaluate("extended ordinary", lambda r: r.extended[5])
     evaluate("extended delay", lambda r: r.extended[8])
     evaluate("extended gain", lambda r: gain(r.extended))
+    print("extended below .20", sum(r.slower for r in results),
+          "wins", sum(gain(r.extended) > 0 for r in results))
+    evaluate("extended shifted target", lambda r: gain(r.extended_mock))
     if matches is not None:
         evaluate("linked", lambda r: gain(r.scores) if r.row in matches else None)
         evaluate("linked IPI", lambda r: gain(r.scores) if r.row in matches and r.distinct else None)
+        evaluate("linked extended", lambda r: gain(r.extended) if r.row in matches else None)
         evaluate("decoy", lambda r: gain(r.scores) if r.row in decoys else None)
 
 
