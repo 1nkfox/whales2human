@@ -56,3 +56,18 @@ not of calls heard by another whale.
   times and critical counts separately. Replay with python3 -I
   experiments/glider.py FILE. Next step would need uncut audio
   and a source assignment independent of the tested rhythm.
+
+## After the first pass
+
+Only one forecast is flagged, a nominal miss at the fourth black
+mark. Removing cyan or black eliminates it. The next black mark
+looks close to the early boundary and the bound of seven in 300 ms
+also changes under jitter. Before interpreting either, use integer
+coordinates at half-pixel resolution for exact distances to both
+boundaries. Check the same colours with an independent component
+estimator using colour-pixel centroids at a stricter threshold.
+Try every single one-pixel horizontal displacement of a single
+marker with all others fixed. Compute the smallest uniform
+displacement budget under which *some* six-track relabeling with
+300 ms separation is feasible. Such relabelings ignore direction
+and cannot identify animals. No revision of the original forecast.
