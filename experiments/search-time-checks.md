@@ -23,3 +23,28 @@ checking the endpoints and interior minima between clipping points.
 These are diagnostics, never replacement forecasts. Delete one UTC
 hour of B ends at a time, keeping training fixed. No change to plan
 criteria or exclusions.
+
+## After both reserved scores
+
+At [23fbdb5](https://github.com/ormeilu/whales2human/commit/23fbdb50946701ab215add66e1f5a278aa583d34)
+the 2017 errors went from 2.55306639 to 2.75834081 on 58 cases and
+1.94858395 to 1.96323553 on 84. Both groups are spent. Keep that failure.
+
+Three post hoc checks on these same observations:
+
+- The [audit method](https://doi.org/10.3389/fevo.2018.00200) can use later
+  regular clicks to mark buzz ends. Refit H and C on the 2005 trials
+  with B's **previous** duration, depth and speed. At B's current marked
+  onset, keep the just-completed gap and A selection. Predict time to
+  B's next marked onset, including the current buzz, still capped at 600.
+  Apply the same update. This tests dependence on knowing B's current
+  end and movement. Keep the paired sample fixed, including retrospective
+  eligibility. It cannot certify live onset detection or filter latency.
+- The earlier subset improved on both test days. Delete each A mark in
+  turn there. The plan's parenthesis about prior pace was imprecise:
+  B's previous **end** predates A's start, but the B gap closes after A.
+- C beat H on both test days. Rotate A's duration, depth and velocity
+  jointly over distinct used buzzes within tag, recompute depth distance
+  and keep age fixed. Compare C to these decoys with the frozen fit.
+  This checks alignment of A's attributes conditional on its timing.
+  It cannot test the value of age itself or eliminate shared dive state.
