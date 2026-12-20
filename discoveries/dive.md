@@ -20,7 +20,7 @@ A second forecast asks only whether the tag was already descending at least 0.9 
 | 2 March 2015 | 1 | 2 | 232, 514, 1197 |
 | 31 March 2015 | 1 | 1 | 2472, 2552 |
 
-These are the trips a critic should examine first. A large raw association leaves little information about whether the sound adds anything once the animal's motion is known.
+These are the trips a critic should examine first. A large raw association leaves little information about whether the sound adds anything once the animal's motion is known. A [redundancy decomposition](dive-redundancy.md) (T-224, [PR #224](https://github.com/DenisSergeevitch/whales2human/pull/224)) quantifies this: the cues agree on 40/45 (89%), the fast cue's net unique value is −1, and an exact McNemar test on the 5 discordant pairs gives p = 1.0 — the acoustic cue adds nothing significant beyond prior descent.
 
 ## How we read the tag
 
@@ -30,4 +30,4 @@ These are the trips a critic should examine first. A large raw association leave
 
 The half-second rule and the 20-minute horizon were specified after earlier explorations of these dates. The longest short trip had 13.43 minutes remaining and the shortest long trip 36.44 minutes. A wide range of cutoffs would separate them. There is no basis for a precise time message. Repeated tags may capture the same exchange, and a tag label can misidentify the caller.
 
-[Sharma et al. dialogue records](../SOURCES.md#s01-dominica-dialogues) · [Jacobs et al. sensor data](../SOURCES.md#s06-depth-and-posture) · [The posture counterexample](../theories/failed/descent-command.md) · [How to test for a listener response](../theories/current/dive-intention.md)
+[Sharma et al. dialogue records](../SOURCES.md#s01-dominica-dialogues) · [Jacobs et al. sensor data](../SOURCES.md#s06-depth-and-posture) · [The posture counterexample](../theories/failed/descent-command.md) · [How to test for a listener response](../theories/current/dive-intention.md) · [Redundancy decomposition](dive-redundancy.md)

@@ -118,6 +118,29 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## W02 redundancy
+
+[Plan](w02-redundancy-plan.md) · [analysis](w02_redundancy.py) · [independent check](w02_redundancy_check.py) · [result](../discoveries/dive-redundancy.md).
+[T-224](https://github.com/DenisSergeevitch/whales2human/pull/224) decomposes the
+predictive value shared between the [W02](../discoveries/dive.md) fast-opening cue
+and prior descent, from the published derived [dive-events.csv](dive-events.csv)
+(45 events). Decisions and within-tag null unchanged. Standard library only,
+Python 3.11+; the input CSV is already in the repo (no external inputs).
+
+```sh
+python3 -I experiments/w02_redundancy.py --csv experiments/w02-redundancy-joint.csv
+python3 -I experiments/w02_redundancy_check.py
+```
+
+Expect `launch guard PASS` (sound 42, movement 43, within-tag 26.24; reaching 42:
+204/205752960; date-flip tail 1/32). Joint cells (fast,desc,n,away): (0,0,23,0),
+(0,1,2,2), (1,0,3,2), (1,1,17,17). Redundancy: both correct 40, fast-only 2,
+descending-only 3, neither 0; agreement 40/45 = 0.889; net unique −1. Exact McNemar
+p = 1.0 on 5 discordant. `DESCRIPTIVE verdict: largely redundant`. The check (own
+convolution and binomial) prints `OK: independent recount agrees on every decisive
+count.` The derived [joint table](w02-redundancy-joint.csv) holds the away rates. No
+manual steps; no source rows republished.
+
 ## Third click forecast
 
 [T-88](../theories/failed/third-click.md) uses the [S01 file above](#start-with-one-file), checked by SHA-256. Use Python 3.11+ with the standard library. Run from the repository root, with `D` still set as above.
