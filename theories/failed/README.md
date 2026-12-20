@@ -12,5 +12,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-11 · A new voice breaks an ongoing rhythm](overlap.md) | The same 12 breaks in 24 pairs. Only five dates gave complete pairs. | Match position and both previous intervals. Account for missing continuations. |
 | [T-137 · Tempo during sparring](sparring-tempo.md) | Four scenes lost to the last three intervals. Pixel uncertainty could reverse the small differences. | Require reliable pulse times and independent tracks. |
 | [W03 · Similar waves establish a direct path](vertical-order.md) | A high-correlation match exceeded the full array travel time. | Screen assignments against physical bounds before scoring responses. |
+| [T-82 · Today’s companion predicts later rhythm](later-repertoire.md) | The early advantage reversed, even in the same unit. | Check repeated short lags against both animals’ histories. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
