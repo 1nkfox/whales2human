@@ -122,3 +122,87 @@ def read(folder):
     print(f'{len(marks)} circles | vertical MAE {np.mean(check):.3f} m'
           f', maximum {max(check):.3f} m | adult minus calf {delta} s')
     return a, b, delta, marks
+
+
+def recent(times, marks):
+    i = np.searchsorted(marks, times-10) - 1
+    ages = times - marks[i]
+    return np.where((i >= 0) & (ages <= 70), ages, np.inf)
+
+
+def forecast(a, b, delta, marks, detail=False):
+    a0, b0 = a[0], b[0]
+    start, stop = max(a[1], b[1]+delta), min(a[2], b[2]+delta)
+    markers = marks[(marks >= start) & (marks < stop)]
+    grid = np.arange(30*int(np.ceil(start/30)), stop, 30, dtype=int)
+    t = grid[(grid >= start+90) & (grid+60 <= stop)]
+    u = t-delta
+    ok = np.isfinite(a0[t]+a0[t-60]+b0[u]+b0[u-30]+b0[u+60])
+    deep = ok & (b0[u] >= 20)
+    keep = deep & (a0[t] >= b0[u]+100)
+    if detail:
+        print(f'span {start}..{stop:.2f} s | {len(markers)} circles'
+              f' | {len(grid)} grid - {len(grid)-len(t)} edges - {sum(~ok)} missing'
+              f' - {sum(ok & ~deep)} shallow - {sum(deep & ~keep)} separation')
+    t, u = t[keep], u[keep]
+    above = b0 >= 20
+    group = np.maximum.accumulate(np.where(above & ~np.roll(above, 1),
+                                           np.arange(len(above)), 0))[u]
+    change = b0[u]-b0[u-30]
+    shared = change + np.clip((a0[t]-a0[t-60])/5, -10, 10)
+    ages = recent(t, markers)
+    cue = np.isfinite(ages)
+    truth = b0[u+60]
+    predictions = np.maximum(0, b0[u]+np.array([np.zeros_like(t), change,
+                                                change+10*cue, shared, shared+10*cue]))
+    errors = abs(truth-predictions)
+    gains = errors[3]-errors[4]
+    denominator = len(t)
+    shifts = np.arange(30, stop-start-30+1e-8, 30)
+    possible = errors[3]-abs(truth-np.maximum(0, b0[u]+shared+10))
+    controls = []
+    for step in shifts:
+        rotated = np.sort((markers+step-start) % (stop-start)+start)
+        controls.append(possible[np.isfinite(recent(t, rotated))].sum())
+    exceed = sum(np.asarray(controls) >= gains.sum()-1e-8)
+    n = int(cue.sum())
+    print(f'offset {delta:5} | {denominator} eligible, {n} cues, {denominator-n} unmarked'
+          f' | excursions {len(set(group[cue]))}/{len(set(group))}'
+          f' | all-grid gain {gains.mean():+.3f} | shifts {exceed}/{len(shifts)}'
+          f' inclusive {(exceed+1)/(len(shifts)+1):.3f}')
+    print('  marked MAE Last Motion Motion+ Shared Shared+',
+          ' '.join(f'{x:.3f}' for x in errors[:, cue].mean(axis=1)))
+    if not detail:
+        return
+    print('  all-grid MAE', ' '.join(f'{x:.3f}' for x in errors.mean(axis=1)))
+    print('  unmarked MAE', ' '.join(f'{x:.3f}' for x in errors[:, ~cue].mean(axis=1)))
+    print('  wins/ties/losses', sum(gains > 0), sum((gains == 0) & cue), sum(gains < 0))
+    for label, selection in [('going down', change > 0), ('other', change <= 0)]:
+        k = cue & selection
+        print(f'  {label} {sum(k)} marked gain {gains[k].mean():+.3f}')
+    print('  calf excursion start | marks/grid | mean gain | marked gain elsewhere')
+    for g in sorted(set(group)):
+        k, other = (group == g) & cue, (group != g) & cue
+        inside = f'{gains[k].mean():+.3f}' if any(k) else 'NA'
+        print(f'  {g} {sum(k)}/{sum(group == g)} {inside} {gains[other].mean():+.3f}')
+    print('  adult issue | latest age | outcome minus Shared and Shared+ (m)')
+    for i in np.flatnonzero(cue):
+        print(f'  {t[i]} {ages[i]:.2f} {truth[i]-predictions[3,i]:+.2f}'
+              f' {truth[i]-predictions[4,i]:+.2f}')
+    return ages[cue]
+
+
+def main(path):
+    a, b, delta, marks = read(path)
+    displacement = seconds(217.894+.229)
+    for offset in (0, displacement):
+        print(f'\nCircle correction {offset:.3f} s')
+        ages = forecast(a, b, delta, marks+offset, True)
+        if not offset:
+            print(f'latest after issue if corrected {sum(ages <= displacement)}/{len(ages)}')
+        for d in (delta-5, delta+5, a[1]-b[1]):
+            forecast(a, b, d, marks+offset)
+
+
+if __name__ == '__main__':
+    main(Path(sys.argv[1]))
