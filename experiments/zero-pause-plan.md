@@ -68,3 +68,24 @@ Use python -I experiments/zero_pause.py ../sheet.zip ../search.csv
 --rows. Report source IDs, omissions, forecasts, outcomes, date
 scores and individual counterexamples. Independently verify the
 linkage and gains.
+
+## After linking the two releases
+
+Among 1,176 zeros we saw 313 early and 67 late qualified returns.
+All 67 late cases have a zero-width RC mark exactly at the end.
+After the original 26 and 70 resolved trials lost .007404 and
+.012893 in Brier score, test the measurement explanation directly.
+
+Check whether all zero-width RC rows touching the 67 cases have
+zero detections. Require that no positive-duration RC begins at
+the same instant and report the minimum and maximum delay to the
+linked train. Compare against zeros with no empty mark at the
+boundary, by tag. Count delayed examples still beyond two seconds
+with .2 s extra allowance. Do not infer actual absence of clicks.
+
+For sensitivity, drop any paired trial with an empty RC at either
+B endpoint (previous or target) and repeat the same comparison.
+Also retain the original target filter but require the preceding
+B short/long history label to agree with a qualified return on
+that previous mark. Report sample sizes and unresolved cases.
+No changes to the primary rule or thresholds.
