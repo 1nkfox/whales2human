@@ -1465,6 +1465,49 @@ probabilities in the order of the forecast table. Donors are
 alphabetical excluding the recipient. All source hashes checked
 by the script for the input CSV.
 
+## Feeding buzzes after a gap
+
+[T-368 report](../theories/failed/buzz-direction.md) · [plan](buzz-direction/plan.md)
+· [decisions and correction](buzz-direction/decisions.md) · [scorer](buzz-direction/score.py)
+· [separate check](buzz-direction/check.py) · [sources](../SOURCES.md#s368p-buzz-direction-comparison).
+
+From the repository root in a POSIX shell, with curl and Python 3.13
+(tested with 3.13.13). Use an external directory for inputs and output.
+Download links, versions and terms are in [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+and [S160W](../SOURCES.md#s160w-norway-2019-paired-tags). The scorer
+checks SHA-256 before decoding either table. No R code or manual matching.
+
+```sh
+D=$(mktemp -d)
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install rdata==1.1.0 numpy==2.5.5 pandas==3.1.2 xarray==2026.12.0
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+"$P" -I experiments/buzz-direction/score.py "$D" --details > "$D/run.txt"
+"$P" -I experiments/buzz-direction/check.py "$D" "$D/run.txt"
+grep -E '^(audit pooled|screen|result|equal groups|shifts|RETIRE)' "$D/run.txt"
+```
+
+With `--synthetic` the scorer needs only the environment. With `--dev`
+it reads only S148M. The full run prints all 905 forecasts as `row`
+lines in the external file. The header gives A and B deployment IDs
+and original R row names, gap in seconds after A's minute, cue, target
+and later control (nan if missing), three probabilities for B, the
+context estimate *q* for A and log loss saved. Read in header order
+`own context q updated saved`. A negative saving means the update
+hurt. The checker uses the same decoder, scans from A in seconds
+instead of from B in tenths of a second and independently solves
+the regressions by weighted least squares. Expect `Verified 905 rows`
+to within 1e-9 and 11,050 exact transposes out of 11,795 forward
+pairs in the separate [#339](https://github.com/DenisSergeevitch/whales2human/pull/339)
+audit.
+
+Compare the [exclusions and earlier scores](buzz-direction/README.md).
+The 2019 log loss goes from .412978 to .402993 on 411 decisions
+with 51 starts. Expect 21/999 shifts matching or beating the observed
+saving, a gain on one of four pairs and the final line `RETIRE`.
+
 ## Return clock
 
 [Plan](return-clock-plan.md) · [analysis](return_clock.py) · [result](../theories/current/return-clock.md).
