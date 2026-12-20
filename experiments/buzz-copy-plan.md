@@ -4,7 +4,7 @@
 before any cross-whale statistic was computed. Parent tracks
 [T01](../theories/current/dive-intention.md) and
 [T-95](../theories/failed/shared-foraging.md). The PR number replaces `NEW`
-once the draft exists.
+once the draft exists. It is now [#339](https://github.com/DenisSergeevitch/whales2human/pull/339), track T-339.
 
 ## Why another buzz test
 
@@ -221,4 +221,21 @@ the primary setting.
 
 ## Decision log
 
-Nothing scored yet.
+1. **Before scoring, with the code written and tested on synthetic series
+   only.** No real cross-whale value had been computed.
+   - The planted copy overwrites every recipient minute that has a known
+     cue, not only baseline minutes, so the recipient's own history in the
+     strata stays consistent with what was planted.
+   - On two synthetic persistent series the score read 0.002 with no
+     copying, 0.022 at a copy fraction of .05 and 0.105 at .20. Because
+     the strata hold the recipient's own last two minutes, part of any
+     copying is already in its history. The score is therefore read
+     through the planted curve on the real recordings, as planned, and
+     never as the copy fraction itself.
+   - For two tags on one animal the lagged score is nearly undefined: the
+     recipient's own last minute is the cue. The same-animal reference is
+     the raw difference in buzz rate at the overlapping minute and at the
+     lagged minute. The same two raw differences are printed for separate
+     whales.
+   - The draft is [#339](https://github.com/DenisSergeevitch/whales2human/pull/339),
+     so the track is T-339.
