@@ -155,3 +155,17 @@ Two descriptive challenges, selected after seeing these scores.
    helps. Substitute L for D at the same weights for females. Compare
    with a flat quarter toward L for females too. Recheck the controls
    on April 1 without changing any settings. That day adds no male.
+
+## After both scores
+
+[Frozen stress test](https://github.com/Waland2/whales2human/commit/6aff501b829175a6e2c92050b3194c92444d4efb)
+on April 1 gave .821501 m versus 1.003994 (H), .846713 (flat) and
+.459699 (L). Its shift tail of .0341 is more favorable than development's
+.6956. L > 0 reproduced all 62 and 22 decisions. I also checked raw
+extrapolations locally around the two D = 0 cases. Check L > 0 across
+all retained cases at the planned clock shifts. Enumerate every rotation
+as an arithmetic check on the simulated tails. Compare rotated gains
+using the same weights on B's trend instead of A's and in the 10 s
+earlier control. Ask if actual spans favor A over B more than displaced
+spans do. These are retrospective diagnostics of why the original scores
+differ, with no new predictions or change to the decision rule.
