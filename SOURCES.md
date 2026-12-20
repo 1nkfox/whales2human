@@ -135,6 +135,7 @@ the guide are unclear. We link to it and use no toolbox code.
 T-58 uses focal assignment, local roles, REC, start times and click intervals for 106a, 114b, 119b, 061b, 078a, 085a, 090a and sw103a, plus simultaneous tags only to flag duplicate credits.
 
 [T-49](https://github.com/DenisSergeevitch/whales2human/pull/49) also uses sw119a, sw119b, sw078a, sw078c, sw090a and sw090b. Check both focal flags by tag, onset and four gaps at S01 precision. Of 254 views, 250 agree and four have no match. The primary comparison is undirected. These labels describe the same S01 recordings and add no independent encounters. The repository README mentions MIT, its LICENSE specifies Apache 2.0 and separate terms for the CSV are unclear. No source data are redistributed.
+
 [T-71](theories/current/voice-marker.md) ([#71](https://github.com/DenisSergeevitch/whales2human/pull/71)) uses the same file (same SHA-256) for all 23 tags. It reads `Tag`, `TsTo`, `REC`, `nClicks`, `ICI1`–`ICI40`, `Focal`, `Whale`, `Name`, `IDN`, `Date` and the per-click inter-pulse intervals `IPI1`–`IPI40`. `65535` is treated as missing, and Hebrew month names in `Date` as March and May. Counts and medians only. Earlier drafts of #71 called this file S19A; it is the same source and the same observations as the T-58 subset, so they are not independent samples.
 
 ## S58B Spectral labels
