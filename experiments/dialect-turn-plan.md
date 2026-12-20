@@ -219,6 +219,23 @@ feature and comparison. Print the earlier check per date, including
 later dates with no movement support. Never convert a missing
 one-second offset window to a primary miss.
 
+## After later evaluation · explain the reversal
+
+At `b5525fa` the locked 103a fit saved .01242189, but there were no
+12 openings, 32 unresolved orders and just two other orders. The six
+spent dates yielded 132 cases on five dates and cost .00319708.
+The earlier advantage also reversed on 103a and the spent average.
+All are used. A second implementation verified all 738 selected
+row pairs, orders, turns, predictions and losses within 10⁻⁸.
+
+One post hoc accounting check, no refitting or change of prediction.
+How much of the 103a gain is on unresolved calls? Set the regional
+score alone to zero on **all** 103a calls, keeping both fitted models,
+the resolution indicator and all other inputs fixed. Compare the
+loss and delete each recording from the actual scores. Distinguish
+the effect of fitting with a new variable from the effect of knowing
+its value in this particular encounter.
+
 The later runs evaluate a frozen forecast on previously studied
 deployments. A positive or negative backwards result would describe
 a control. It cannot rescue the forward prediction.
