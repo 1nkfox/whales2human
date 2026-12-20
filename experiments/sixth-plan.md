@@ -32,3 +32,7 @@ Preserve the verdict and the transfer exactly as defined. Two **post hoc diagnos
 2. Is the information already present in B's opening? Mask B's seven shape variables in both models and refit on the same tagged pairs, then repeat separately on the early subset with A's window resolved before B starts. Keep both A's prefix and the history. This deliberately weaker comparison still conditions on B reaching click five. It cannot establish a real-time forecast of entry.
 
 No further tuning. The score for S05 will use both prefixes and the fixed tagged fit, irrespective of the diagnostic results.
+
+## After both runs
+
+S05 scored 0.05385592 vs 0.05383498 (gain +0.00002094). It is now used. Four of the eight forecast pairs on the most influential date, sw106a, fall beyond the [W02 pressure stop](dive.py). All four were misses for the added cue relative to baseline. Because the wearer label there may be unreliable, do one post hoc audit of attribution. Keep both May dates and refit the tagged comparison excluding every S01 pair without pre-A movement coverage under the planned W02 rule. List those pairs and show both scores. This checks sensitivity to assignment, without changing the model, primary sample, transfer or decision.

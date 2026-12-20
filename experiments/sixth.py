@@ -254,8 +254,11 @@ def diagnostics(rows, blocks, x, y, cue, days, base):
     # Exact distribution of the number of pairs where both reach six.
     # Each cyclic offset is equally weighted, including identical patterns.
     ways = {0: 1}
+    varying = []
     for ix in blocks:
         counts = Counter(int(y[ix] @ np.roll(cue[ix], k)) for k in range(len(ix)))
+        if len(counts) > 1:
+            varying.extend(ix)
         updated = Counter()
         for n, weight in ways.items():
             for added, freq in counts.items():
@@ -266,6 +269,7 @@ def diagnostics(rows, blocks, x, y, cue, days, base):
     tail = sum(w for n, w in ways.items() if n >= observed) / ways.total()
     print("both sixths", observed, f"rotated {expected:.5f} range {min(ways)} {max(ways)}",
           f"upper tail {tail:.5f}")
+    print("in groups with variable joint count", len(varying), "both", y[varying] @ cue[varying])
 
     # Mask only B's shape. Membership still requires B to reach click five.
     masked = np.delete(x, np.s_[7:14], axis=1)
@@ -318,9 +322,15 @@ def movement(root, rows):
             if 54 <= i < len(p):
                 covered.append(r)
                 speeds.append((median(p[i-4:i+1]) - median(p[i-54:i-49])) / 5)
+            else:
+                print("outside pressure coverage", r.a.rec, r.a.row, r.b.row,
+                      "A onset seconds", r.a.start / 1e9)
     x, y, cue, days = arrays(covered)
     for label, features in [("S01", x), ("S01_speed", np.column_stack((x, speeds)))]:
         report(label, y, cue, days, *compare(features, y, cue, days))
+    # Post hoc attribution audit. Keep May in both fits, with no speed feature.
+    x, y, cue, days = arrays(covered + [r for r in rows if r.day in MAY])
+    report("covered_S01_plus_May", y, cue, days, *compare(x, y, cue, days))
 
 
 def evaluate(rows, details, transfer=None):
