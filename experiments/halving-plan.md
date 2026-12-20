@@ -51,3 +51,12 @@ its predecessor. Report missing or ineligible replicas and halving
 agreement including positive overlap among jointly eligible windows.
 These devices may share processing. Never count as two whales.
 Independently reconstruct primary matches and measurement counts.
+
+## After scoring
+
+Only experiment 1 reached both floors. All earlier differences were
+zero. To explain support, count available cues, then those with a
+control at least five minutes away on the same B, then add exact last
+count, buzz, direction and depth successively. For earlier halving
+show raw positives, maximum previous count and any prior decline at
+all among matched cases. These diagnostics cannot rescue the rule.
