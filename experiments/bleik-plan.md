@@ -144,3 +144,16 @@ relative copies .60 and .36, 20 sample channel lag. Retain the
 background, no suppression. Count detection in the intended
 band with availability ±15 ms from the planted time plus 60 ms.
 This checks visibility and the echo rival, not biological realism.
+
+## After later scores
+
+Later 38 passes, 7 eligible histories, no cue, 3 empty windows.
+Only one potentially flagged prefix even accepting every paired
+peak agreeing on band. Rebuild the peak screen using PCM samples
+and direct autocorrelation. At the sole possible prefix check the
+half-period competitor and the count of full-scale samples. Also
+repeat the prefix count without the observation end requirement
+to show how the clip boundary matters. Leave the fixed scores
+unchanged. Check if nominally empty trials could all be caused by
+the screen, including paired lower-confidence events, with no
+attempt to assert the cause of any particular gap.
