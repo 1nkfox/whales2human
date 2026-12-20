@@ -99,7 +99,7 @@ def prepare(raw):
 def level_free(seq, t):
     # Ten complete minutes immediately before the recipient boundary.
     end = t-(t-min(seq)) % 60
-    return all(seq[end-60*j][3] == 0 for j in range(1, 11))
+    return all(end-60*j in seq and seq[end-60*j][3] == 0 for j in range(1, 11))
 
 
 def trials(raw, signals, lag=0, future=False):
