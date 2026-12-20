@@ -4,7 +4,7 @@ import csv
 import hashlib
 from collections import Counter, defaultdict
 from datetime import datetime
-from itertools import accumulate, groupby
+from itertools import accumulate
 from math import dist, log
 from pathlib import Path
 from statistics import median, mean

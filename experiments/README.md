@@ -1610,3 +1610,7 @@ python3 -IB experiments/contact_longest.py "$D" "$H" "$O" > "$O/longest.log"
 Run the scripts in order. The first checks all 22 input hashes. Expect 136 distinct historical 5R1s in the two-caller comparison, 28 active returns, 41 paired calls and 7 first-gap maxima in eight eligible sw097a wearer calls. The checks script recalculates the caller scores, timed transitions and matched pairs by a second code path against the same source files. A separate clean replay gave identical tables and logs.
 
 In `identity.csv` filter `both=1` for the same-day pair comparison. Multiple rows can represent one call against different alternatives. In `duet.csv`, `source` and `other` are two views of a single event. Columns ending in `shape`, `second` and `duration` score correct as 1, incorrect as 0 and ties as 0.5. Empty cells mean no eligible comparison. In `longest.csv`, `name` identifies the tag wearer even when `wearer=False`. Filter `valid=True` and exclude zero (ties) for longest-gap counts. Never interpret nonwearer numbers as global IDs.
+
+## Borrowed rhythm
+
+[Replay the three-voice test](borrow-replay.md) with historical signatures, local roles and an audio check.
