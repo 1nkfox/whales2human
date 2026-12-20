@@ -72,3 +72,23 @@ gaps than columns), count trailing cells separately and round to S01's
 invalid row can erase real starts. Also check retaining each such start
 as one mark without inferring further clicks. None of these diagnostics
 can supply an independent test.
+
+## After the first replay
+
+S01 reproduced 0/9 fast and 2/28 slower (gain −.00001585). S19A
+gave 0/9 and 2/29 (−.00046824). The only extra forecast and only moved
+decision sample have tiny intervals (rows 106, 2459). In each case the
+extra gap equals the other table's duration minus its interval sum.
+The only fast/slow flip across usable five-click links also has this
+pattern. These observations prompted a post hoc check.
+
+Count unique valid links where deleting only S19A gaps ≤2 ms leaves
+the exact S01 interval sequence and their sum equals the S01 duration
+residual at 0.1 µs precision. Separately replay both tables collapsing
+within-row marks arriving ≤2 ms after the last retained mark, keeping
+the first time and every later retained time unchanged. This extends
+the original competing-mark tolerance to the same row. Rebuild all
+eligibility and histories. Use the original gain and guards. Do not
+infer which sound made a mark or tune the tolerance. Independently
+verify directly from both CSVs and the two decisive pressure traces
+(or timestamps on the same trace).
