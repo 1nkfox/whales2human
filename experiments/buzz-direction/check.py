@@ -93,6 +93,8 @@ def audit(data):
     for cells in keys.values():
         counts["mixed"] += int(cells[0] in mixed)
         counts["both mixed"] += int(len(cells) == 2 and set(cells) <= mixed)
+    example = keys[43960, 43661]
+    assert len(example) == 2 and set(example) <= mixed
     print("Physical pairs", counts, "missing transposes", why)
     print("Totals and adjusted differences", scores[:, 0], scores[:, 1]/scores[:, 2])
     assert tuple(scores[:, 0]) == (11795, 11771)
@@ -174,7 +176,7 @@ def gains(p, y, adjustment):
 def check(data, path):
     raw = [s.split() for s in path.read_text(encoding="utf-8-sig").splitlines() if s.startswith("row ")]
     rows = build(data)
-    assert len(rows) == len(raw) == len({s[5] for s in raw})
+    assert len(rows) == len(raw) == len({s[5] for s in raw}) == 905
     by_row = {int(s[5]): s for s in raw}
     assert set(rows) == set(by_row)
     for k, d in rows.items():
@@ -230,6 +232,9 @@ def check(data, path):
     loss, slope, saving = np.mean(scores, axis=0)
     cutoff = .01*loss/slope
     at_cut = np.array([gains(p, y, r*cutoff)[1].mean() for p, y, r in pieces])
+    np.testing.assert_allclose([loss, saving, slope], [.41297787, .00998488, .02890554],
+                               atol=5e-9, rtol=0)
+    assert sum(score[2] > 0 for score in scores) == 1
     print("mean saving, slope, necessary weight, savings there", saving, slope, cutoff, at_cut)
     print("decision-weighted gain", np.average(np.array(scores)[:, 2],
                                                 weights=[len(p) for p, _, _ in pieces]))
@@ -300,7 +305,13 @@ def strongest(data, cases, p, y, residual, saved):
         if d.y:
             steps = np.diff(data[d.b].z[d.i-4:d.i+1])
             trend = "down" if min(steps) > 10 else "up" if max(steps) < -10 else "mixed"
-            print("259 return", d.b, d.row, "four prior minutes", trend)
+            a = data[d.a]
+            last = d.j + int(d.rank[0] >= 60)  # remove the buffer for inspection only
+            lag = data[d.b].t[d.i] - a.t[last] - 60
+            assert a.u[last] and 0 <= lag < 60
+            print("259 return", d.b, d.row, "four prior minutes", trend,
+                  "A chosen/latest", a.row[d.j], a.row[last],
+                  "latest lag/flag", round(lag, 1), int(a.x[last]))
     # All cyclic rotations, including both unshifted, on this pair.
     shifts = []
     for name in ("259a", "259b"):

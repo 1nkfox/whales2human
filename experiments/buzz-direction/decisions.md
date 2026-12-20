@@ -177,3 +177,9 @@ by ordered pair instead of just A. Within and between terms went from
 .003595 and .002513 to .004141 and .001966. This changed no total,
 forecast, eligibility count or 2019 diagnostic. **Retire the fixed
 update.** Only a fresh paired sample could test the first-decision lead.
+
+As a final timing check, locate the newest fully completed A minute
+at each of those six starts on 259, without the 30 s buffer. In two
+cases (259b rows 44022 and 44140) the newer A minute was unmarked.
+Keep the planned labels. This check is conditional on B starting and
+cannot estimate an alternative forecast score.
