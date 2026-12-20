@@ -125,3 +125,19 @@ least one, otherwise add zero). No outcome crossing t. Compare both
 raw and centered updates under that control. Also delete the most
 reused donor series and show the maximum reuse. These are exploratory
 diagnostics and do not replace the first result.
+
+## Timing challenge after the original results · 20 December
+
+The S101B Table 2 description led me to add elapsed seconds to
+attachment time. [@Waland2's audit in #148](https://github.com/Waland2/whales2human/blob/7fbcc94450efcad3034e0a428fc84ae49cfcaf40/experiments/buzz-strokes-plan.md)
+reports a discrepancy with the UTC minute table and much better
+agreement of 182a starts under a recording origin. This matters even
+for a negative finding. Freeze a sensitivity analysis **before** its
+scores. Apply their offsets −282 s to 182a and +5 s to 186b throughout,
+no other 2017 change. A common −2 h on all 2005 tags leaves every
+relative lead unchanged. Keep UTC detachment and run boundaries fixed.
+Reissue all forecasts, controls and exclusions. Count original links
+now outside 30–600 s or still unfinished at B onset and the number
+retaining exactly the same donor. Keep all original scores as the
+attachment analysis. Withhold an absolute clock claim. This check is
+retrospective on both reserved dates.
