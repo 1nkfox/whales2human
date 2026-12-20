@@ -1727,8 +1727,9 @@ and target windows together and keeps the original fast labels.
 · [Scorer](buzz_copy.py) · [Independent recount](buzz_copy_check.py).
 Use [S148M](../SOURCES.md#s148m-norwegian-minute-records) and
 [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) in an empty external
-directory D. Tested with Python 3.14.4, NumPy 2.5.5, rdata 1.1.0,
-pandas 3.1.2 and xarray 2026.12.0. Both files are SHA-256 checked. No
+directory D. Tested with Python 3.14.4 and 3.14.7, NumPy 2.5.5,
+rdata 1.1.0, pandas 3.1.2 and xarray 2026.12.0. A fresh environment and
+fresh downloads reproduced the output byte for byte. Both files are SHA-256 checked. No
 manual steps.
 
 ```sh
