@@ -310,10 +310,6 @@ For the [activity forecast](theories/failed/pursuit-rate.md) use section 3.6 and
 
 **Gašper Beguš, Ronald Sprouse, Andrej Leban, Miles Silva and Shane Gero**. [Vowel- and Diphthong-Like Spectral Patterns in Sperm Whale Codas](https://doi.org/10.1162/OPMI.a.252), Open Mind (2025), [Table 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC12594577/#T3). Compare IDs of Pinchy's published dialogue against S19A on 31 March 2015. No figures or annotations copied. No separate data rights assumed.
 
-## S-LR Coverage search
-
-The [manual source search](experiments/lead-runs/search.md) identifies the papers, authors and relevant figures or releases for Mauritius, Tyler Schulz's dissertation and instrumentation leads. Inspected for availability of attributable consecutive social codas only, no material republished and no observations scored. Reuse [S08](#s08-hawaiian-array) and [S09](#s09-whalesonic) as archive leads. The [NOAA Ocean Service](https://oceanservice.noaa.gov/facts/sound.html) approximate speed of sound in water is used only to express a path difference at 1,500 m/s. Accessed 20 December 2026.
-
 ## S249M Mauritius juvenile intervals
 
 Maxence Ferrari, Marie Trinh, François Sarano, Véronique Sarano, Pascale
@@ -353,6 +349,10 @@ SHA-256 `9e52443864dee156527c97d5809a03172f48a2a585340fbf90f48d3acd40e031`.
 © Tyler Michael Schulz. Table 8.2, p. 163, supplies spatial separations
 for overlaps without named annual histories. Screening only, no scores
 or redistribution.
+
+## S-LR Coverage search
+
+The [manual source search](experiments/lead-runs/search.md) identifies the papers, authors and relevant figures or releases for Mauritius, Tyler Schulz's dissertation and instrumentation leads. Inspected for availability of attributable consecutive social codas only, no material republished and no observations scored. Reuse [S08](#s08-hawaiian-array) and [S09](#s09-whalesonic) as archive leads. The [NOAA Ocean Service](https://oceanservice.noaa.gov/facts/sound.html) approximate speed of sound in water is used only to express a path difference at 1,500 m/s. Accessed 20 December 2026.
 
 ## S148M Norwegian minute records
 
