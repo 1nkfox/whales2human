@@ -487,8 +487,13 @@ curl -fLsS 'https://public-pages-files-2025.frontiersin.org/articles/417124/file
 python3 -I experiments/pursuit_gap.py "$D/feed1.zip"
 ```
 
-Expect 197 cases and a pooled long-minus-short gain of 0.020551 m/s.
+Expect 188 cases and a pooled long-minus-short gain of 0.021679 m/s.
+Append --attachment for the superseded 197 cases and 0.020551 m/s.
 Trial rows give A previous and current IDs, B previous and target IDs,
 gap in seconds, depth direction, rate change sign, B previous and target
 velocity, pre-trial flag, then absolute errors for B, shared, cue and
 reverse in m/s. Each omit line drops the named most recent A buzz.
+
+Recording offsets from [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+are built in. The recording lead line gives date code, n, number below
+30 seconds, number below zero and minimum with cue and target IDs.

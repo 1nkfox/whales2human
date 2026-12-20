@@ -30,6 +30,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [#87](https://github.com/DenisSergeevitch/whales2human/pull/87) | [T02](theories/current/close-lead.md) | Reuse [S09](#s09-whalesonic) from F01 for synchronized peaks, station tracks and local lags. Match [S87M](#s87m-norway-annotations) WAV and human boxes to the original December file. |
 | 2026-12-20 | @vezmenov · [#95](https://github.com/DenisSergeevitch/whales2human/pull/95) | [T-95](theories/failed/shared-foraging.md) | Reuse [S23](#s23-norway-sonar-states) from [#89](https://github.com/DenisSergeevitch/whales2human/pull/89), fit on nine other tags, align three simultaneous tags with [S95T](#s95t-norway-deployment-clocks) and forecast terminal buzz indicators. |
 | 2026-12-20 | @TeaOwl [#121](https://github.com/DenisSergeevitch/whales2human/pull/121) | [T01 pursuit gap](theories/current/pursuit-gap.md) | Reuse from [#101](https://github.com/DenisSergeevitch/whales2human/pull/101). [S101B](#s101b-buzz-tables) peak rate, timing, mean depth and vertical velocity. [S101T](#s101t-paired-tag-times) overlap and trial windows. |
+| 2026-12-20 | @TeaOwl [#121](https://github.com/DenisSergeevitch/whales2human/pull/121) | [T01 pursuit gap correction](theories/current/pursuit-gap.md#recording-origin-results) | [S148M](#s148m-norwegian-minute-records) via #148. Apply four published clock differences to S101B elapsed times and audit cue order. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -213,6 +214,20 @@ attachment times for 199a, b and c in Table 1, the description
 of focal click detection and the visual observation limits. No
 separate open article license assumed. Only derived summaries
 and original timing and forecast code are included.
+
+## S148M Norwegian minute records
+
+Saana Isojunno (2020), [Sperm whale response to continous vs. pulsed sonar](https://doi.org/10.17630/73a5ddb2-78b0-4e99-a56b-6fc6c48e8a7b),
+University of St Andrews, CC BY 4.0. Credit the 3S field teams and
+[Isojunno et al.](https://doi.org/10.1242/jeb.219741) for annotation
+and exposure processing. The [variable definitions](https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434259/README.txt)
+(SHA-256 8606fbf638d88f5d49b99e3ed9c5ddeda60530c1aabe3a26ef2734bbcf49b1bd)
+define sfromtot relative to recording start. Reuse @Waland2's
+[#148 clock comparison](https://github.com/Waland2/whales2human/blob/ab7287907f9caadc40b7b5cbaecb8e9687e6e2b1/theories/failed/buzz-strokes.md#why-the-clock-matters)
+for 182a/b and 186a/b, derived from Manuscript_mtab_etab.Rd
+(SHA-256 966fe64865e55ed970cfd2e1cc54f271b9daa00dc8ae6b5764fcb9c5e06860bb
+as recorded in #148). Only derived offsets were used. No minute data
+redistributed or independently decoded here.
 
 ## Adding credit
 

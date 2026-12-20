@@ -11,6 +11,8 @@ from statistics import mean
 from typing import NamedTuple
 
 
+# Recording start minus attachment in seconds, from the #148 clock audit.
+OFFSET = {"182a": -282, "182b": 0, "186a": 0, "186b": 5}
 SHA = "2b11e1a81e552916a49a3a494ad588dddaa992a8d728b25bd2f1cdc9897b7be5"
 
 
@@ -35,7 +37,7 @@ class Buzz(NamedTuple):
     v: float
 
 
-def load(path):
+def load(path, attachment=False):
     if hashlib.sha256(path.read_bytes()).hexdigest() != SHA:
         raise ValueError("Expected original Data Sheet 1 ZIP")
     tags = {k: [] for k in TAGS}
@@ -46,6 +48,8 @@ def load(path):
                 if k not in tags:
                     continue
                 start = DATES[k[:3]][int(k[-1] == "b")] + float(r["sfromtot"])
+                if not attachment:
+                    start += OFFSET[k]
                 rate = math.nan if r["rMax"] == "NA" else float(r["rMax"])
                 tags[k].append(Buzz(r[""], start, start+float(r["duration"]), rate,
                                     float(r["depth_mean"]), float(r["vspeed_mean"])))
@@ -149,8 +153,20 @@ def summary(rows, label, details=True):
 
 
 if __name__ == "__main__":
-    tags = load(Path(sys.argv[1]))
+    if sys.argv[2:] not in ([], ["--attachment"]):
+        sys.exit("Expected ZIP [--attachment]")
+    tags = load(Path(sys.argv[1]), bool(sys.argv[2:]))
     rows = [r for k in TAGS for r in select(tags, k)]
+    by_id = {x.id: x for series in tags.values() for x in series}
+    for date in DATES:
+        leads = []
+        for r in rows:
+            if r.tag[:3] == date:
+                cue, target = by_id[r.ids[1]], by_id[r.ids[3]]
+                shift = OFFSET[r.tag] - OFFSET[cue.id[5:9]] if sys.argv[2:] else 0
+                leads.append((round(target.start-cue.end+shift, 6), cue.id, target.id))
+        print("recording lead", date, len(leads), sum(x[0] < 30 for x in leads),
+              sum(x[0] < 0 for x in leads), min(leads, default=None))
     print("n B shared cue reverse rotation gain (m/s)")
     print("contrast", summary(rows, "full"))
     print("guard", summary([r for r in rows if r.v*r.direction <= 0], "guard"))

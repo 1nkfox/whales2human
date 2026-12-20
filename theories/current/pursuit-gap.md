@@ -1,5 +1,46 @@
 # T01 | Is another whale's click rate more useful after a pause?
 
+## Recording origin results
+
+**Use these scores in place of the attachment-clock forecasts below.**
+The [#148 audit](https://github.com/Waland2/whales2human/blob/ab7287907f9caadc40b7b5cbaecb8e9687e6e2b1/theories/failed/buzz-strokes.md#why-the-clock-matters)
+reports that 141 of 141 covered 182a starts match minute counts on
+recording time versus 21 on attachment time. I used its offsets
+([S148M](../../SOURCES.md#s148m-norwegian-minute-records)) as inputs,
+without independently rederiving them. Apply -282, 0, 0 and +5 seconds
+respectively to the starts from the 182a, 182b, 186a and 186b attachment
+calculation. Keep coverage bounds fixed. Minute agreement cannot resolve
+subsecond order, travel time or identity. No independent encounters added.
+
+
+On July 1, 19 of 63 old cues ended after the target began. For example,
+sw17_182b_35 ended 247.8 s after sw17_182a_44 began. On July 5 another
+four of 134 had less than 30 s lead. Rebuilding from scratch gives 53
+and 135 targets with minimum leads 30.1 and 30.3 s. Of 696 starts,
+101 lacked B history, 335 lacked A, 62 lacked A history and ten failed
+field checks. A second decimal scan matched 188 tuples and direct losses.
+
+| Recipient | Short n | Short gain | Long n | Long gain | Long minus short |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 182a | 24 | -.00417 | 7 | .03692 | .04108 |
+| 182b | 12 | -.01931 | 10 | .04000 | .05931 |
+| 186a | 50 | .02045 | 18 | .00551 | -.01494 |
+| 186b | 54 | -.00741 | 13 | -.00615 | .00126 |
+
+Equal-recipient long-gap mean absolute errors in m/s were .54129 for
+B alone, .54989 shared, .53082 cue, .58869 reverse and .55916 rotated.
+The cue saved .01907 against shared. Short gaps cost .00261. The
+contrast was +.05020 on July 1 but -.00684 on July 5. **Inconclusive**
+under the [plan](../../experiments/pursuit_gap_plan.md). Only one day
+cleared the .01 contrast threshold. The prior movement guard gave
++.02988 overall. Baseline windows gave +.02355 but again reversed
+between dates. Dropping each of 84 donors gave +.01598 to +.02748.
+One donor appeared 11 times. Equal donor gains were .00158 short and
+.02297 long. For sw17_182a_5 the new cue increased error from .462
+to .562 m/s. Test on new paired deployments with synchronized arrivals.
+
+## Historical analysis using attachment times
+
 **Inconclusive across two days.** After a gap longer than two minutes,
 using a change in the other animal's peak click rate saved 0.0027 m/s
 over a forecast using both depths. The required gain was 0.01 m/s.
