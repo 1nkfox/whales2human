@@ -133,3 +133,30 @@ Compare on the chart's accepted cases and also reselect with continuous
 pressure. Include ±2 s relative shifts. This full-profile alignment is
 a retrospective check only. It cannot verify an independent acoustic
 clock or make the input prospective. R has no matching S06 day.
+
+## Later scores and post hoc challenges
+
+At [34a2291](https://github.com/Waland2/whales2human/commit/34a2291904f0ead7d0f127e53fc4735fc121efdb)
+A gave 15/19, 52.2254 → 54.2254 m (six better), J 1/2, 29.1700 →
+39.1700 (none better). Both the predeclared R and A failure conditions
+hold. J aligned with S06. A at +10.1 s missed the ≤2 m limit with
+2.622 m vertex error. I checked signed residuals and found larger
+positive differences at depth. No fitted scale or exception to the limit.
+
+After seeing all results, check the following on these same recordings.
+The best simple rival on R and A was holding depth, so add the same 10 m
+to that baseline too. Report already-descending cases. Within each calf
+group successive starts less than 600 s apart and score only the first
+mark in each group, retaining its original eligibility. Include gaps and
+overlapping paths in the audit. This tests dependence on clustered marks.
+
+Fig. 3 shows four enlarged A dives. I saw the plot, axes, connector
+positions and 2/5/4/8 blue path counts. Recalculate from these profiles
+on their own clocks, using the same history and forecast. Check start
+spacings and score shared cases. As a source sensitivity, count plotted
+pulse intervals above the authors' 2 ms boundary between each blue start
+and the decision. Require ≥3 above and a strict majority. Align each zoom
+via the left connector and the panel time ticks, then via the right
+connector instead. Use only the common supported marks. These checks of
+the same paper cannot independently localize the caller or change the
+primary verdict.
