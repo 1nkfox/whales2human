@@ -91,3 +91,12 @@ endpoint attribution. Same-day cross-tag checks are retrospective.
 Rotate within groups containing both labels. Keep raw one-hot
 indicators for type and previous role. Use sample k=floor(10t) from
 zero for 10 Hz sensor time, using no future measurements.
+
+## Input correction before the first score
+
+The first run stopped before selection at retagged row 396, 061b.
+It declares 54 clicks but the table has only 40 gap columns. Keep
+the start and supplied marks for conflict checks and past activity.
+Exclude as either endpoint like other incomplete series. Do not
+complete missing clicks or treat its 40 stored gaps as a shorter
+wearer pattern for the cross-tag check. Report stored click slots.

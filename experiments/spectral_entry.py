@@ -68,12 +68,13 @@ def inputs(root):
         tag = r["Tag"][2:]
         if tag[:3] not in {t[:3] for t in TAGS}:
             continue
-        gaps = [ns(r[f"ICI{k}"]) for k in range(1, int(float(r["nClicks"])))]
+        length = int(float(r["nClicks"]))
+        gaps = [ns(r[f"ICI{k}"]) for k in range(1, min(length, 41))]
         focal = r["Focal"] == "1.0"
         valid = (r["Focal"] in ("1.0", "0.0") and (int(r["Whale"]) == 1) == focal
-                 and min(gaps) > 0)
+                 and length <= 41 and min(gaps) > 0)
         call = Call(j, tag, r["REC"], code, focal, valid, ns(r["TsTo"]), gaps)
-        if focal:
+        if focal and length <= 41:
             wearers[tag[:3]].append(call)
         if tag in TAGS:
             data[tag, call.rec].append(call)
