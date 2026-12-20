@@ -1,0 +1,118 @@
+"""T-366. Check a --details stream and bound savings over cue reassignments."""
+
+import csv
+import hashlib
+import sys
+from collections import defaultdict
+from decimal import Decimal
+from itertools import pairwise
+from math import isclose, log2
+from pathlib import Path
+from statistics import mean
+
+
+def read(path, expected):
+    if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+        raise ValueError("Unexpected release of " + path.name)
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        return dict(enumerate(csv.DictReader(f), 2))
+
+
+def consecutive(data):
+    by_rec = defaultdict(list)
+    for i, r in data.items():
+        by_rec[r["REC"]].append(i)
+    for rec, indices in by_rec.items():
+        yield from ((rec, i, j) for i, j in pairwise(
+            sorted(indices, key=lambda k: Decimal(data[k]["TsTo"]))))
+
+
+def prefix(r):
+    return [Decimal(r["ICI"+str(j)]) for j in (1, 2, 3)]
+
+
+def agrees(pair, original):
+    a, b = pair
+    for c, d in original[a["REC"]]:
+        if (int(c["Whale"]) > 1 and (int(d["Whale"]) == 1) == (b["Focal"] == "1.0")
+                and all(abs(Decimal(u["TsTo"])-Decimal(v["TsTo"])) <= Decimal(".0001")
+                        for u, v in ((a, c), (b, d)))
+                and all(abs(g-h) <= Decimal(".002") for g, h in zip(prefix(a), prefix(c)))):
+            return True
+    return False
+
+
+def saving(y, p, x):
+    return y*x - log2(1-p+p*2**x)
+
+
+def audit(root, lines):
+    data = read(root/"dswp-2014-2016-retagged-maor-2025.csv",
+                "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856")
+    old = read(root/"S01/sperm-whale-dialogues.csv",
+               "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2")
+    pairs = {(i, j) for _, i, j in consecutive(data)}
+    original = defaultdict(list)
+    for rec, i, j in consecutive(old):
+        original[rec].append((old[i], old[j]))
+    result = defaultdict(lambda: defaultdict(list))
+    seen = set()
+    for line in lines:
+        if not line.startswith("turn "):
+            continue
+        _, tag, i, j, y, delay, _, p, q, gain = line.split()
+        i, j, y, p = int(i), int(j), int(y), float(p)
+        a, b = data[i], data[j]
+        g = prefix(a)
+        x = float((g[0]-g[2])/(g[0]+g[2])) * (-1 if tag == "103a" else 1)
+        lag = Decimal(b["TsTo"]) - Decimal(a["TsTo"]) - sum(g)
+        if (i in seen or (i, j) not in pairs or a["Tag"] != "sw"+tag
+                or a["Focal"] != "0.0" or float(b["Focal"]) != y
+                or not Decimal(".1") < lag <= 6 or abs(lag-Decimal(delay)) > Decimal("1e-7")
+                or not isclose(float(q), p*2**x/(1-p+p*2**x), abs_tol=1e-10)
+                or abs(float(gain)-saving(y, p, x)) > 1e-10):
+            raise ValueError(f"Check source pair {i}, {j}")
+        seen.add(i)
+        result[tag][a["REC"]].append((y, p, x, agrees((a, b), original)))
+    if not seen:
+        raise ValueError("Pipe the output of local_turn.py with --details")
+    return result
+
+
+def bounds(group):
+    """Min, max and mean summed saving over cyclic shifts, then unrestricted extrema."""
+    def total(slots, offsets):
+        return sum(saving(y, p, x) for (y, p, *_), x in zip(slots, offsets))
+
+    xs = [x for y, p, x, ok in group]
+    shifts = [total(group, xs[k:]+xs[:k]) for k in range(len(group))]
+    # The derivative y - updated_probability orders slots identically at every x.
+    order = sorted(group, key=lambda row: (row[0], -row[1]))
+    return (min(shifts), max(shifts), mean(shifts),
+            total(order, sorted(xs, reverse=True)), total(order, sorted(xs)))
+
+
+def report(data):
+    pooled, matched = [], []
+    print("tag n positive flips | cyclic min max mean | any min max | omit REC min max | S01 n gain")
+    for tag, records in data.items():
+        slots = sum(records.values(), [])
+        n = len(slots)
+        gains = [saving(y, p, x) for y, p, x, _ in slots]
+        pooled.extend(gains)
+        yes = [g for g, row in zip(gains, slots) if row[-1]]
+        if yes:
+            matched.append(mean(yes))
+        limits = [sum(v)/n for v in zip(*(bounds(r) for r in records.values()))]
+        drops = [(sum(gains)-sum(saving(y, p, x) for y, p, x, _ in r))/(n-len(r))
+                 for r in records.values() if len(r) < n]
+        print(tag, n, sum(x > 0 for _, _, x, _ in slots),
+              sum((p > .5) != (p*2**x > 1-p) for _, p, x, _ in slots),
+              *(f"{v:+.8f}" for v in limits),
+              f"{min(drops):+.8f} {max(drops):+.8f}" if drops else "- -",
+              len(yes), f"{mean(yes):+.8f}" if yes else "-")
+    print("pooled gain", mean(pooled), "S01 date mean", mean(matched) if matched else "-")
+
+
+if __name__ == "__main__":
+    report(audit(Path(sys.argv[1]), sys.stdin))
