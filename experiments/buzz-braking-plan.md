@@ -127,3 +127,18 @@ primary 60 s alerts only. They cannot rescue a discovery.
    pre-turn guard). Count changes on both sides, score both. Inspect
    the last few seconds of relative motion and assess the assumption
    that pitch sign is reliable on the published recording interval.
+
+## How much timing uncertainty actually matters?
+
+None of the 11 always-marked alerts turned under the ±20 s check.
+This stress scale may dwarf the timing error. Do not treat it as
+an estimate. For every identified change in a marked turn print the
+nominal proxy time and margins to both cue boundaries. Count the
+same supported labels and outcomes at ±1 s and ±5 s for scale.
+Check May's two hits under the measured coda clock differences
+(109.24–109.38 s instead of 109) and the earlier literal symbol
+centres. Those two clocks are not equally plausible. Give all six
+May outcomes and scores with both readings. For the three nominal
+marked hits show whether the interval between the **earliest**
+and **latest** visible dot or symbol stays inside the cue window
+where such a duration exists. No inferred pulse matches.
