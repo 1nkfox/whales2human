@@ -59,3 +59,33 @@ Otherwise fail the update for this recording or report insufficient
 coverage. Report the full funnel, errors by minute, decisive examples
 and leave-minute-out range when defined. Recount from source samples
 independently. No biological replication from a single hydrophone.
+
+## Detector lock
+
+After checking WAV format, before measuring any peaks. Use a causal
+fourth-order 4–30 kHz Butterworth bandpass, 0.25 ms energy blocks,
+a threshold 16 times the previous whole second's block median, and
+a ±3 ms local maximum. Ignore the first second. At the block center
+match 1.5 ms of filtered signal with ±0.5 ms registration. Keep the
+strongest absolute cosine match to each later peak in the specified
+lag window. Require negative sign and RMS ratio .07–1. Exclude
+multiple outward matches, shared reflections and peaks already
+matched as reflections. Controls independently use positive sign
+or inverted sign at 60–102 ms (allow 110 ms processing for this
+control only). Recount both signs even if no trains are recovered.
+
+Use the last four eligible distinct direct marks in a ±1 ms lag
+neighborhood, still requiring ≤1 ms total range. Reject histories
+whose paired times have offset range ≤3 ms. Take the next mark
+within ±1 ms of B's latest delay after the processing allowance.
+Reject a return already inside that allowance. Require the full 2 s
+plus processing before the minute ends. No choice from later peaks
+to repair a bad gap. Count reused histories.
+
+Add two synthetic pulse trains in the first minute only in a separate
+run at 3.000 and 3.170 s, periods 680 and 720 ms, 75 pulses each,
+inverted half-amplitude copies at 19 and 39 ms. Random tapered
+broadband waveforms (seed 188), scaled to 20 times first-second
+bandpassed RMS before filtering the mixture. Count recovered starts
+within .5 ms and delays within .05 ms. This checks sensitivity to
+exact copies. It cannot validate real reflections or identity.
