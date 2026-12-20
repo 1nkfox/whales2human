@@ -1,0 +1,87 @@
+# Do irregular intervals on A warn of a missed beat on B?
+
+@vezmenov · [T02](../theories/current/shared-rhythm.md) · 20 December 2026
+
+[Hawaii pace](hawaii-pace-plan.md) tested whether B's next arrival
+moved toward A's period. [#205](https://github.com/DenisSergeevitch/whales2human/pull/205)
+tested repulsion at projected near-collisions. Both analyses needed
+a detected return. They could miss a change in **predictability**
+rather than mean tempo. [F01](../theories/failed/rapid-invitation.md#hawaii)
+used rapid repetition and some hindsight to assess rhythm breaks.
+Here keep the missing returns and forecast a fixed window.
+
+## Freeze before linked scores
+
+Use [NOAA S08](../SOURCES.md#s08-hawaiian-array), 2017 DCLDE data.
+Read #74 and #205, including 1,264 scored October histories, spatial
+eligibility and some individual gaps. Checked the survey workbook,
+date lists, archive names and sizes and began downloading FLACs.
+No scoring of the new outcome. No new audio examined.
+
+- Development, three reused 1705 minutes in #74 on Oct 28, encounter
+  266 (sighting 108, species 46). Same animals potentially throughout.
+- Time check within the same encounter. Six new minutes starting
+  20:44, 45, 46, 50, 51, 52 UTC, skipping the earlier F01 excerpts.
+- Separate transfer. The 1706 detections with species 46, no linked
+  sighting, duration ≥3 minutes and UTC start date outside F01,
+  #55 and #205. Use the complete FLAC within each detection whose
+  midpoint is nearest the detection midpoint among files starting in
+  the midpoint hour. Checked in the [#55 workbook](pacific-arrival-plan.md).
+  Detections 35, 39, 41, 42, 45, 58, 60, 62, 63, 78, 79, 83, 85,
+  88, 90, 162, 163, 168, 169, 176, 187, 188, 191, 192, 236, 293
+  and 294. All 27, 14 dates, including days adjacent to previous
+  samples. Do not equate dates with independent populations. Report
+  each, excluding adjacent dates (July 15 and September 19) as a check.
+
+## Forecast
+
+Use the [#74 detector](hawaii_pace.py) unchanged. Keep both
+three-mark histories and its selection of the latest A within
+one second, spatial and near-copy guards and 57.97 s B limit.
+At B + 30 ms, predict **no accepted B-compatible pulse** in
+[0.8, 1.2] times B's preceding two-gap mean period after B. An
+earlier mark outside this window does not prevent an on-time one.
+We can observe this even with no return. A may be an echo, a
+neighbor on a crowded bearing, or a different species. An absence
+at the array could reflect changing orientation or masking. Two
+separate paths cannot demonstrate hearing, a behavioral switch
+or even two distinct animals. Use no information after the cutoff
+to assign the predictors.
+
+A's instability is |last gap − previous gap| / mean gap. The
+prediction is that larger instability raises B's miss risk. Fit
+three logistic regressions on development, with intercept, training
+standardization, penalty 10 times half the sum of squared slopes.
+No tuning. Check each development minute trained on the other two
+as a diagnostic. Report the full fit for both later sets unchanged.
+
+- Own uses B mean period, signed fractional gap change, instability,
+  the range of its three long-baseline delays and the count of
+  B-compatible marks in the prior 3 s.
+- Context adds A period, age, long-baseline spread, absolute
+  A–B long-baseline separation, time to nearest projected collision
+  (absolute difference of next scheduled pulses from the two
+  mean periods), and all accepted marks in the prior 3 s.
+- Risk adds A instability. Compare to a constant development rate,
+  setting the new coefficient's input to its training mean and
+  rotating the A instability by each nonzero offset within each
+  minute while keeping the fitted model and cases fixed.
+
+Primary score mean squared probability error (Brier), pooled
+within date then equal weight over dates. Require a positive
+coefficient, ≥0.001 savings over both Own and Context, lower
+error than mean replacement and the mean of rotations, ≥100
+opportunities on at least two minutes in the later October set,
+and ≥30 on each of at least two transfer dates. One date cannot
+replicate another by holding out minutes. Reject the specified
+forecast on a supported failure, otherwise withhold an unsupported
+transfer claim. Report omission of each minute and date.
+
+Challenge it on A leading B by over 200 ms, on less crowded windows
+(remove cases with an accepted A pulse within 25 ms of B's projected
+time, a retrospective masking control), with a B-compatible return
+within 2 s and on the same histories using phone 4 for the target
+time and period. Count very early and missing returns separately.
+Check the temporal joins and prediction scores independently. Publish
+the file manifest, exact replay and limitations even if no transfer
+pairs qualify. Keep all recordings external.
