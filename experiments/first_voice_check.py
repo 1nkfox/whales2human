@@ -4,6 +4,7 @@ import csv
 from collections import Counter, defaultdict
 from datetime import datetime
 from decimal import Decimal
+from fractions import Fraction
 from itertools import product
 from math import log10
 from pathlib import Path
@@ -18,6 +19,7 @@ def inputs(root):
         dates = {r["codaNUM2018"]: datetime.strptime(r["Date"].replace("/", "-"), "%d-%m-%Y")
                  .strftime("%Y%m%d") for r in csv.DictReader(f)}
     rows, by_tag, recs, votes = {}, defaultdict(list), defaultdict(list), defaultdict(Counter)
+    errors, values = defaultdict(list), defaultdict(list)
     with (root/"dswp-2014-2016-retagged-maor-2025.csv").open() as f:
         for i, r in enumerate(csv.DictReader(f), 2):
             tag = r["Tag"]
@@ -31,10 +33,16 @@ def inputs(root):
             good = [v for v in ipi if np.isfinite(v) and v > 0 and v != 65535]
             exact = [Decimal(r[f"IPI{j}"]) for j in range(1, 41)
                      if ipi[j-1] in good]
+            q = 125 if tag in {"sw115b", "sw133b", "sw134a"} else 120
+            values[tag].extend(exact)
+            ticks = [Fraction(round(x*q), q) for x in exact]
+            errors[q].extend(abs(120*x-round(x*120)) for x in exact)
+            assert all(abs(q*x-round(x*q)) <= Decimal(".0004") for x in exact)
             start = float(r["TsTo"])
             rows[i] = dict(start=start, end=start+sum(gaps), gaps=gaps,
                            voice=median(good) if len(good) >= 3 else None,
                            exact=median(exact) if len(exact) >= 3 else None,
+                           ticks=median(ticks) if len(ticks) >= 3 else None,
                            bad=not gaps or min(gaps) <= 0, length=float(r["Duration"]),
                            role=r["Focal"])
     day = {k: max(v, key=v.get) for k, v in votes.items()}
@@ -50,12 +58,22 @@ def inputs(root):
                 h = rows[j]["gaps"]
                 if len(g) == len(h) and all(abs(u-v) <= .002000001 for u, v in zip(g, h)):
                     duplicates.update([i, j])
+    for tag, v in sorted(values.items()):
+        rates = [k for k in range(1, 201) if all(abs(x*k-round(x*k)) <= Decimal(".0004")
+                                              for x in v)]
+        assert rates == ([125] if tag in {"sw115b", "sw133b", "sw134a"} else [120])
+        print("tag, grid, values", tag, rates[0], len(v))
+    for q, residuals in sorted(errors.items()):
+        print("grid, values, off 120, max error on 120", q, len(residuals),
+              sum(e > Decimal(".0004") for e in residuals), max(residuals))
     return rows, recs, day, duplicates
 
 
 def choices(data, first, clean, coverage=False, bands="planned"):
     small, large = {"planned": (.050000001, .100000001), "binary": (.05, .1),
+                    "ticks": (Fraction(1, 20), Fraction(1, 10)),
                     "exact": (Decimal(".05"), Decimal(".10"))}[bands]
+    field = bands if bands in ("exact", "ticks") else "voice"
     r, records, days, flags = data
     def start(i):
         return r[i]["start"]
@@ -82,7 +100,7 @@ def choices(data, first, clean, coverage=False, bands="planned"):
                     continue
                 if clean == "primary" and any(start(i) <= t < end(i) for i in wear):
                     continue
-                x, v, z = [r[i]["exact" if bands == "exact" else "voice"] for i in (a, w, c)]
+                x, v, z = [r[i][field] for i in (a, w, c)]
                 if None in (x, v, z) or min(abs(x-v), abs(z-v)) <= large:
                     continue
                 if small < abs(x-z) <= large:
@@ -180,7 +198,12 @@ if __name__ == "__main__":
             print("revised parent, extra removal", sorted(v[3] for v in items if v[3] in recent))
             compare(revised, False)
     main = choices(data, True, "primary")
-    for mode in ("binary", "exact"):
+    for mode in ("binary", "exact", "ticks"):
+        alternative = [v for v in choices(data, False, "parent", bands=mode)
+                       if v[3] not in nested | recent]
+        print(mode, "parent change", sorted({(x[3], x[4]) for x in alternative}
+                                           ^ {(x[3], x[4]) for x in revised}))
+        compare(alternative, False)
         other = choices(data, True, "primary", bands=mode)
         print(mode, "changed (cue, different)", sorted({(x[3], x[4]) for x in other}
                                                       ^ {(x[3], x[4]) for x in main}))

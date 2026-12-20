@@ -113,6 +113,28 @@ gives 32/87 vs 44/83 and difference +.161. Six such negatives
 remain among the 51 first clean cases before the active-wearer
 veto. The extra veto alone does not explain the sign change.
 
+## Follow-up to the revised parent
+
+The [revised comparison](https://github.com/Takexito/whales2human/blob/ecaf9341eb9bafde23b3e7751ffa747091134a1d/theories/failed/voice-reply.md)
+also omits cue 397 because of wearer 396. I recover 32/87 vs
+43/82 for that version. This is separate from rejecting entire
+recordings here. Its reported sensitivity to the .05 and .10 ms
+boundaries prompted an additional check.
+
+Among integer rates from 1 through 200 ticks/ms, each tag has
+one rate that puts every positive non-sentinel IPI within .0004
+tick of an integer. It is 120 on 20 tags (20,806 values) and 125
+on sw115b, sw133b and sw134a (231, 740 and 269). A single 120
+grid misses 1,179 of those 1,240 values. These are patterns in
+the stored measurements. They cannot establish sampling hardware.
+
+Comparing exact stored decimals or the medians of the nearest
+ticks as fractions recovers the same known cases as the 1e−9
+tolerance in the revised comparison. Direct binary comparisons
+without tolerance add distant 968 and lose similar 970, 1410
+and 1781 (167 development cases). All three versions preserve
+every one of our 45 and 13 first decisions and both scores.
+
 ## Check the failure
 
 Of 977 remaining incoming rows after whole-record exclusions,
