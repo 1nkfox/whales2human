@@ -48,3 +48,15 @@ earliest recipient history through its target and consecutive A minutes.
 The original shift uses the ordered post rows on each A. Also report
 shifts confined to each uninterrupted post run. State the original
 decision regardless of the sensitivity.
+
+## After primary scoring
+
+The primary result was 44/96 versus 53/96. The guard nearly coincides
+with a recipient boundary in some directions. To quantify timing
+sensitivity, recompute all 121 integer clock perturbations of b and c
+in [−5,+5] s relative to a. This is a stress range, not a clock error
+estimate. Report sign and range of the two comparisons. Also restrict
+the nominal analysis to target starts within 30 seconds of each other.
+Check only marked minutes with a negative previous A flag and,
+separately, weight each unique selected control once, comparing its
+rank to the average rank of cues using it. Leave the decision fixed.
