@@ -86,4 +86,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #237](https://github.com/DenisSergeevitch/whales2human/pull/237). No discovery changed. The [group contact forecast](theories/failed/newborn-contact.md) broke even with recent history on one filmed birth. W02 concerned the caller’s dive.*
 
+*Reviewed 2026-12-20 in [#242](https://github.com/DenisSergeevitch/whales2human/pull/242). No discovery changed. In [the continuation test](theories/failed/next-click-mark.md) neither phase nor pace reached the required gain over B’s history.*
+
+*Reviewed 2026-12-20 in [#246](https://github.com/DenisSergeevitch/whales2human/pull/246). No discovery changed. [Paired buzz endings](theories/current/buzz-ends.md) lacked ten matched positive decisions on any date. A 300 ms clock shift reversed the July 5 difference.*
+
 *Reviewed 2026-12-20 in [#83](https://github.com/DenisSergeevitch/whales2human/pull/83). No discovery changed. The [S07 audit](theories/failed/waveforms.md) found identical audio in parts of 793 of 1,501 files. Keep linked files together in training and test splits. The groups do not establish independent encounters.*
