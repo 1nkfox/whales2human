@@ -53,14 +53,15 @@ class Dive:
     tag: float       # corresponding red or blue start in Fig. 1c, seconds
     marks: list      # seconds from zoom origin, pulse interval in ms
 
-    def warn(self, threshold=2.0, since=-1):
+    def warn(self, threshold=2.0, since=-1, small=False):
         for j in range(4, len(self.marks)):
             group = self.marks[j-4:j+1]
             if group[0][0] < since:
                 continue
-            if group[-1][0] - group[0][0] <= 10 and min(p for t, p in group) > threshold:
+            matched = all((p < threshold if small else p > threshold) for t, p in group)
+            if group[-1][0] - group[0][0] <= 10 and matched:
                 return j, group[-1][0]
-        raise ValueError("no warning")
+        return None
 
 
 def layers(paths, low, high, left, right):
@@ -173,8 +174,8 @@ def bound(rows):
           f" MAE {mean(abs(x-shift) for x in residuals):.3f}")
 
 
-def sweep(at_shift):
-    grid = [at_shift(s) for s in range(-15, 16)]
+def sweep(at_shift, hz=1):
+    grid = [at_shift(s/hz) for s in range(-15*hz, 15*hz+1)]
     def gain(row):
         _, t, (_, y, h, u, _) = row
         return abs(y-h) - abs(y-u)
@@ -182,12 +183,13 @@ def sweep(at_shift):
     free = list(zip(*grid))
     common = [mean(map(gain, rows)) for rows in grid]
     print(f"gain across common shifts {min(common):+.2f} to {max(common):+.2f},"
-          f" nonpositive {sum(g <= 0 for g in common)}/31")
+          f" nonpositive {sum(g <= 0 for g in common)}/{len(grid)}")
     gaps = []
     for rows in grid:
         best = max(0, median(y-h for _, _, (_, y, h, _, _) in rows))
         gaps.append(mean(abs(y-h-best)-abs(y) for _, _, (_, y, h, _, _) in rows))
-    print(f"best fixed update minus hold MAE across shifts {min(gaps):+.3f} to {max(gaps):+.3f}")
+    print(f"best fixed update minus hold MAE across shifts {min(gaps):+.3f} to {max(gaps):+.3f},"
+          f" no better {sum(g >= 0 for g in gaps)}/{len(grid)}")
     print("independent shifts, gain range",
           *(f"{mean(fn(map(gain, cases)) for cases in free):+.2f}" for fn in (min, max)))
     print("maximum rise per dive", *(f"{max(r[2][1] for r in cases):.2f}" for cases in free))
@@ -257,6 +259,7 @@ def sensors(directory, dives, overview):
         show(f"Tag {delta:+d}", rows(delta))
     bound(rows(lag))
     sweep(lambda s: rows(lag+s))
+    sweep(lambda s: rows(lag+s), hz=10)
     for name, t, _ in rows(lag):
         i = round(t*10)
         g, = [g for g in episodes(p) if g[0] <= i <= g[-1]]
@@ -268,7 +271,25 @@ def sensors(directory, dives, overview):
               f" seconds to late maximum {(peak-i)/10:.1f}, to 100m {(last-i)/10:.1f}")
 
 
-def labelled(paths):
+def jonah(directory, profile, t):
+    import numpy as np
+    from scipy.io import loadmat
+
+    mat = directory / "sw16_133bprh13.mat"
+    if sha256(mat.read_bytes()).hexdigest() != "83efd20d38baf9c3dd0131ffb616bd80c40177200eba8d43f29887a542768cd3":
+        raise ValueError("unexpected 133b file")
+    p = loadmat(mat, variable_names=["p"])["p"].ravel()
+
+    def depth(s):
+        return p[int((2342.5+s)*12.5)]  # PR #238, clock origin measured in file seconds
+
+    err = [abs(depth(s)-interpolate(profile, s)) for s in range(1, int(profile[-1][0]))]
+    print(f"J median depth discrepancy {median(err):.2f} m")
+    for shift in (0, -15, 15, -120):
+        show(f"133b {shift:+d}", [("J1", t+shift, forecast(depth, t+shift))])
+
+
+def labelled(paths, directory):
     """Separate, retrospective check. First deep blue stroke per excursion in Fig. 1."""
     for name, left, top, scale in [("J", 217.895, 61.794, 400/53.794),
                                    ("R", 217.894, 131.482, 400/53.794),
@@ -285,6 +306,8 @@ def labelled(paths):
                 chosen.setdefault(bisect_right(down, t), t)
         print(f"\nFig. 1 {name}, excursions {len(down)}, blue strokes {len(starts)},"
               f" shallow {sum(depth(t) <= 50 for t in starts)}, selected {len(chosen)}")
+        if directory and name == "J":
+            jonah(directory, profile, chosen[1])
         for shift in (0, -120, -15, 15):
             rows = []
             for event, onset in chosen.items():
@@ -324,7 +347,17 @@ def run(pdf, directory):
     ]:
         show(label, plotted(**settings))
     sweep(plotted)
-    labelled(paths)
+    for label, threshold, small in [("Any", 0, False), ("Small", 2, True)]:
+        rows = []
+        for d in dives:
+            alarm = d.warn(threshold, small=small)
+            if alarm is None:
+                print(label, d.name, "no run")
+                continue
+            t = d.start + alarm[1]
+            rows.append((d.name, t, forecast(partial(interpolate, d.profile), t)))
+        show(label, rows)
+    labelled(paths, directory)
     if directory:
         sensors(directory, dives, overview)
 
