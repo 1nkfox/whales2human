@@ -540,6 +540,35 @@ Expect 41 matched and 8 unmatched windows, with matched errors of
 ratios respectively. Each `Target` lists the S19A rows used as substitutes.
 The original command and scores are unchanged.
 
+### Check the shared input list
+
+[T-39](../theories/current/fourth-turn.md) and
+[the pulse study](#pulse-spacing-and-turns) each need the 2016 tag.
+Adding it to the launch list made [#49](#vertical-gap) require a
+thirteenth tag and made [#85](#pulse-spacing-and-turns) reject the
+duplicate. [#418](https://github.com/DenisSergeevitch/whales2human/pull/418)
+restores the original list. Check the inventories from the repository
+root without downloading any source data.
+
+```sh
+python3 -I - <<'PY'
+from pathlib import Path
+
+def names(manifest):
+    rows = (Path("experiments") / manifest).read_text().splitlines()
+    paths = [row.split()[1] for row in rows if row.strip() and not row.startswith("#")]
+    assert len(paths) == len(set(paths)), manifest
+    return set(paths)
+
+launch = names("inputs.sha256")
+assert sum(path.startswith("S06/") for path in launch) == 12
+for study, table in [("bend", "retag.csv"), ("pulse_turn_5s", "retagged/codas.csv")]:
+    extra = names(study + ".sha256")
+    assert {table, "S06/sw16_103aprh10.mat"} <= extra
+    assert launch.isdisjoint(extra)
+PY
+```
+
 ## Sixth click
 
 [T-38](../theories/failed/sixth-click.md) tests whether the preceding voice's sixth mark improves a probability forecast for the next voice. See the [plan and later checks](sixth-plan.md). From a clone, set `D` to an external input directory as [above](#start-with-one-file). Acquire the original files manually. [sixth.py](sixth.py) checks their [SHA-256 hashes](inputs.sha256).
