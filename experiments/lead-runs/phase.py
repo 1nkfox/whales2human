@@ -49,7 +49,7 @@ def score(stream):
     return n, h, best, after, totalpairs
 
 
-def integrate(v, moving, mode):
+def integrate(v, moving, mode, scorer=score):
     fixed = [(2 * x.t, x.who) for x in v if x.who != moving]
     mobile = [(2 * x.t, x.who) for x in v if x.who == moving]
     period = (
@@ -82,7 +82,7 @@ def integrate(v, moving, mode):
             ]
         else:
             y = [(t + delta, r) for t, r in mobile]
-        dist[score(sorted(fixed + y))] += b - a
+        dist[scorer(sorted(fixed + y))] += b - a
     assert sum(dist.values()) == hi - lo
     return dist
 
