@@ -119,3 +119,19 @@ last ten complete minutes ending by t on each tag. The future
 diagnostic uses the first two A bins starting at or after t+120 s.
 Use natural logs. A missing row on an earlier diagnostic window
 cannot disqualify an eligible primary forecast.
+
+## Diagnostics after primary scores
+
+C .06676689, F .06695817, 1,964 forecasts. The opposite sign
+(.06667430) and 10-minute older signal (gain .00017082) were
+slightly better than C. No change to the forecast. Compare the
+opposite and older rule each to independent circular rotations and
+list their recipient gains. Check time alignment by counting the
+positive RL bins on each whale and the coincidences using nearest
+bin starts in the other series (including ±10 minute decoys).
+This cannot validate absolute timing on a whale with no common
+exposures. Repeat the main comparison on minutes with no positive
+RL on any tag in their preceding ten complete bins, now also
+excluding the first and last 15 minutes of common coverage. Report
+the complete UTC separation between prior cues and targets. Do
+not choose any offsets by forecast score.

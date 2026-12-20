@@ -156,10 +156,10 @@ def compare(data, signals, prevalence):
         r['gain'] = r['p loss']-r['F loss']
 
 
-def gain(data, signals, shifts, omit=None):
+def gain(data, signals, shifts, omit=None, direction=1):
     values = []
     for r in data.values():
-        q = expit(logit(r['p'])+.5*donor(r, shifts, signals, 'residual', omit))
+        q = expit(logit(r['p'])+direction*.5*donor(r, shifts, signals, 'residual', omit))
         values.append(np.mean(r['p loss']-(r['y']-q)**2))
     return fmean(values)
 
@@ -220,6 +220,42 @@ def report(data, signals, details):
           (1+sum(v >= ref-1e-12 for v in rotated))/1000)
 
 
+def clock(raw, main):
+    for i, a in enumerate(ON):
+        tag = raw[a]
+        print('RL positive', a, sum(row[3] > 0 for row in tag.values()))
+        for b in list(ON)[i+1:]:
+            nearby = raw[b]
+            out = []
+            for shift in (-600, 0, 600):
+                pairs = []
+                for t in tag:
+                    other = min(nearby)+(t+shift-min(nearby)+30)//60*60
+                    if other in nearby:
+                        pairs.append((tag[t][3] > 0, nearby[other][3] > 0))
+                out.append((sum(x and y for x, y in pairs), sum(x or y for x, y in pairs)))
+            print('RL intersection / union', a, b, out)
+    for b, r in main.items():
+        gaps = [r['t']-signals_time for a, j in r['indices'].items()
+                for signals_time in [min(raw[a])+(j+12)*60]]
+        print('last donor minute ends before target by', b,
+              min(map(min, gaps)), max(map(max, gaps)))
+        r['interior'] = (r['free'] & (r['t'] >= r['t'][0]+900)
+                         & (r['t'] <= r['t'][-1]-900))
+    print('interior without RL', sum(sum(r['interior']) for r in main.values()),
+          round(mean_by_tag(main, 'gain', 'interior'), 8))
+
+
+def diagnostic(data, signals, direction):
+    rng = random.Random(94)
+    ref = gain(data, signals, {}, direction=direction)
+    rotated = [gain(data, signals, {a: rng.randrange(len(signals[a]['t'])) for a in sorted(ON)},
+                    direction=direction) for _ in range(999)]
+    print('diagnostic by B', [round(gain({k: r}, signals, {}, direction=direction), 8)
+                              for k, r in data.items()], 'tail',
+          (1+sum(v >= ref-1e-12 for v in rotated))/1000)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('csv', type=Path)
@@ -230,8 +266,19 @@ if __name__ == '__main__':
     main = trials(raw, forecasts)
     compare(main, forecasts, base)
     report(main, forecasts, opt.details)
+    clock(raw, main)
+    print('opposite')
+    diagnostic(main, forecasts, -1)
     for lag, future in [(60, False), (-60, False), (600, False), (0, True)]:
         other = trials(raw, forecasts, lag, future)
         compare(other, forecasts, base)
         print('lag seconds', lag, 'future', future, 'n primary alternative savings',
               *matched(main, other))
+
+        if lag == 600:
+            for k, r in other.items():
+                mask = np.isin(r['t'], main[k]['t'])
+                for field in ('t', 'y', 'p', 'p loss'):
+                    r[field] = r[field][mask]
+                r['indices'] = {a: j[mask] for a, j in r['indices'].items()}
+            diagnostic(other, forecasts, 1)
