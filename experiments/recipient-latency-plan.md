@@ -33,7 +33,7 @@ The primary response is natural-log latency. Fit ordinary least squares on train
 - baseline: intercept + log(history) + activity;
 - acoustic: the same terms + `fast`.
 
-Use leave-one-date-out prediction for each of the seven dates. The primary score is the equal-date mean squared error of predicted log latency; lower is better. A useful acoustic gain is at least 0.01 log² (about 10% RMS latency), with a negative acoustic `fast` coefficient. Report each date's gain, the largest-date deletion, and a date-sign-flip uncertainty check. Also report the 2-second count and latency misses.
+Use leave-one-date-out prediction for each of the seven dates. The primary score is the equal-date mean squared error of predicted log latency; lower is better. A useful acoustic gain is at least 0.01 log² (about 10% RMS latency), with a negative acoustic `fast` coefficient. Report each date's gain, the largest-date deletion, and a date-sign-flip uncertainty check. Also report the 2-second count and latency misses. A miss is an absolute log-latency error greater than ln 2 (a factor-of-two error); list its cue and recipient source row numbers.
 
 **Comparison/control:** rotate `fast` labels within recording and recipient-role strata, preserving history, activity, outcomes and the number of fast cues. Repeat 2,000 times with seed zero and compare the pooled acoustic coefficient with this null. This breaks the proposed cue link without changing the recipient's own history or shared recording.
 
