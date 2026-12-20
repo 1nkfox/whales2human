@@ -1923,3 +1923,58 @@ in each and their difference. Expect 7/14, 1/3 and 4/13 with
 differences .17435897, 0 and .04210526. Drop lines count estimable
 and total deletions then give extrema. Clock lines show tag, number
 of estimable shifts, extrema and nearest negative settings in ms.
+
+## Within a Caribbean rhythm
+
+[T-338 evidence](../theories/current/within-rhythm.md) ·
+[plan and decisions](within-rhythm-plan.md) · [analysis](within_rhythm.py)
+
+From the repository root, use an external directory and Python 3.14
+(tested on 3.14.6). The [optional downloader](within_rhythm_fetch.py)
+uses curl and the [T-162 reader](lead-runs/fetch.py). The scorer reads
+local files only. No manual labels or downloaded code are needed.
+
+```sh
+D="$HOME/whales2human-inputs/within-rhythm"
+python3.14 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 xlrd==2.0.2
+"$P" -I experiments/within_rhythm_fetch.py "$D"
+"$P" -I experiments/within_rhythm.py "$D" --details
+"$P" -I experiments/within_rhythm.py "$D" --transfer --details
+```
+
+To include prior movement on development and pulse checks on transfer,
+add the following. The downloader reuses verified files. The larger
+sensor downloads use byte ranges of the original Mendeley v2 ZIP. If
+the archive changes order or a host restricts downloads, place the
+listed originals manually and rerun.
+
+```sh
+"$P" -m pip install scipy==1.18.1 soundfile==0.14.0
+"$P" -I experiments/within_rhythm_fetch.py "$D" --checks
+"$P" -I experiments/within_rhythm.py "$D" --details --checks
+"$P" -I experiments/within_rhythm.py "$D" --transfer --details --checks
+```
+
+| Files under D | Source and checksum |
+| --- | --- |
+| `S01/DominicaCodas.csv`, `S01/sperm-whale-dialogues.csv`, `S02/pacific_coda_data.csv` | [S01](../SOURCES.md#s01-dominica-dialogues) at 7228c8e and [S02](../SOURCES.md#s02-pacific-codas) v2, [launch hashes](inputs.sha256) |
+| `dswp-2014-2016-retagged-maor-2025.csv` | [S19A](../SOURCES.md#s19a-retagged-deployment) at aab40e2, [hash](paired-opening.sha256). Same full table as T-162's sw103a.csv. |
+| Transfer, `S04/` | [S04](../SOURCES.md#s04-may-recordings), 27 [launch XLS](inputs.sha256) and [three alternate views](sensor-shape.sha256) sw140b 19, 21 and 26 for credit checks only |
+| Checks, `S06/` | [S06](../SOURCES.md#s06-depth-and-posture) v2, [prh10.mat files](inputs.sha256) for sw14_114b, sw14_119b, sw15_061b, sw15_078a, sw15_085a, sw15_090b |
+| Checks, `S04/` | [May FLACs](may-audio.sha256) sw140a 2 and 15, sw140b 11, 13 and 25, sw143a 2 plus [sw140b 19](sensor-shape.sha256) |
+
+Expect 1,756/3,390 and 73/7,005 historical split fives. The `split`
+line reports 138 trials, Local 7.615660, Copy 5.558362. On transfer
+expect 24, 12.768157 and 5.699384. Rotations give 1,275/10,000 and
+8/900. `case` lines give recording, P/A/B row numbers including the
+header, pulse screen, time from A5 to B1 in ms, three observed
+positions, Local, Copy, savings against Local and Repeat, and P and A.
+Positive savings favor Copy. The early `other tag` lines should list
+only rows 3513–3515, with two complete links and one prefix match.
+Day codes use deployment day numbers,
+one per date in the [table](../theories/current/within-rhythm.md#the-forecast).
+Expect context losses 7.928624, 16.836862 and 9.112893, one audio pass
+(sw140a_Coda_15 rows 16/17/18) and 15 of 15 b19 windows with peaks
+at zero shift. The two offset controls give five and four.

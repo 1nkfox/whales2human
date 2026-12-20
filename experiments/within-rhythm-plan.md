@@ -199,3 +199,21 @@ unique matches in the same recording and order on that tag. Report the
 offsets if all three link. Count conflicting wearer credits at prefix
 length even if the complete calls differ. Same rows and forecasts, no
 new encounters or threshold search.
+
+**Outcome.** Just one of 31 triples with other tags that day linked at
+all. Its three openings linked once each with reciprocal roles. The
+extra sixth mark in S01 3514 prevents a full match. The [report](../theories/current/within-rhythm.md#can-we-separate-the-voices)
+keeps this case, with the independent recount and limitations.
+
+## Planning inputs outside the scores
+
+I also inspected column layouts for a second region with a timed
+recipient history. Neither [S03](../SOURCES.md#s03-galapagos-codas)
+nor [S28V](https://github.com/vsem-azamat/whales2human/blob/5f894f8cf2c8c41caa0830cf8cb80f3ec1f83967/SOURCES.md#s28v-eastern-caribbean-codas)
+provided that pairing. No rows from them entered a score. S28V is the
+[supplement](https://doi.org/10.6084/m9.figshare.19732274) to Felicia
+Vachon, Taylor A. Hersh, Luke Rendell, Shane Gero and Hal Whitehead
+(2022), [Ocean nomads or island specialists?](https://doi.org/10.1098/rsos.211737),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Workbook `rsos211737_si_002.xlsx`, SHA-256
+`0fbb7f496d866284b99a27c052cfd535a8c3b37e035f9a6851c63679c4ff63c8`.

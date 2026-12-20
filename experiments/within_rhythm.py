@@ -190,8 +190,8 @@ def read(root, transfer):
         for a, b in combinations(pool, 2):
             if a.tag != b.tag and near(a.g, b.g):
                 a.blocked = b.blocked = True
-    return groups([c for c in calls if c.rec not in omitted and (c.tag in DEV or transfer)],
-                  lambda c: (c.tag[:3], c.rec))
+    kept = [c for c in calls if c.rec not in omitted and (c.tag in DEV or transfer)]
+    return groups(kept, lambda c: (c.tag[:3], c.rec)), calls
 
 
 @dataclass
@@ -279,6 +279,28 @@ def disjoint(trials):
             used.update(keys)
 
 
+def other_tags(trials, calls):
+    """List all development prefix links, even when full lengths differ."""
+    by_day = groups(calls, lambda c: c.tag[:3])
+    coverage = Counter()
+    for t in trials:
+        peers = [v for v in by_day[t.day] if v.tag != t.b.tag]
+        if not peers:
+            continue
+        linked = 0
+        for c in (t.p, t.a, t.b):
+            hits = [v for v in peers if near(c.g[:4], v.g[:4])]
+            linked += bool(hits)
+            for v in hits:
+                worst = max(abs(x-y) for x, y in zip(c.g[:4], v.g[:4]))
+                print("other tag", *t.rows, "link", c.row, v.rec, v.row,
+                      "focal", c.focal, v.focal, "full", near(c.g, v.g),
+                      "offset and worst gap ms", fmt([(v.t[0]-c.t[0])/MS, worst/MS]),
+                      "median IPI", c.pulse, v.pulse)
+        coverage[linked] += 1
+    print("other tag available", sum(coverage.values()), "linked slots", dict(coverage))
+
+
 def arrays(trials, center):
     p, a, b = (np.array([shape(getattr(t, key).g) for t in trials]) for key in "pab")
     return p, a, b, (p+center)/2, (p+a)/2
@@ -301,7 +323,7 @@ def rotations(trials, center):
     else:
         rng = random.Random(763)
         null = [real]+[sum(rng.choice(v) for v in losses) for _ in range(9999)]
-    print("rotations", sum(len(v) > 1 for v in losses), "movable recordings",
+    print("rotations", sum(len(v) > 1 for v in losses), "of", len(losses), "movable recordings",
           f"{sum(v <= real+1e-10 for v in null)}/{len(null)}", "mean", fmt([np.mean(null)]))
 
 
@@ -319,10 +341,18 @@ def report(label, trials, center, full=False, details=False):
           fmt([*scores.mean(axis=0), saved.mean()]))
     if not full:
         return
+    calls = {(t.rec, c.row): len(c.t) for t in trials for c in (t.p, t.a, t.b)}
+    versus_repeat = costs[:, 0]-costs[:, 3]
+    print("unique series and marks", len(calls), sum(calls.values()),
+          "copy vs repeat wins ties losses", sum(versus_repeat > 0),
+          sum(versus_repeat == 0), sum(versus_repeat < 0))
     for (day, idx), line, g in zip(days.items(), scores, saved):
-        print("date", day, len(idx), "wins", sum(gain[idx] > 0), fmt([*line, g]))
+        print("date", day, len(idx), "wins vs local", sum(gain[idx] > 0),
+              "vs repeat", sum(versus_repeat[idx] > 0), fmt([*line, g]))
     if len(days) > 1:
         print("omit each date", fmt((saved.sum()-saved)/(len(days)-1)))
+        delta = scores[:, 0]-scores[:, 3]
+        print("omit each date vs repeat", fmt((delta.sum()-delta)/(len(days)-1)))
     # Cost of local + w*(copy-local) minus cost of local is q*w^2 - 2*r*w.
     q, r = [np.mean([m[idx].mean() for idx in days.values()])
             for m in ((copy-local)**2, (copy-local)*(b-local))]
@@ -332,9 +362,10 @@ def report(label, trials, center, full=False, details=False):
           "pulse", dict(Counter(t.support() for t in trials)))
     rotations(trials, center)
     if details:
-        for t, obs, pred, alt, delta in zip(trials, b, local, copy, gain):
+        for t, obs, pred, alt, delta, r, prior, cue in zip(trials, b, local, copy, gain, versus_repeat, p, a):
             print("case", t.rec, *t.rows, t.support(), "A5 lead ms", fmt([(t.b.t[0]-t.a.t[4])/MS]),
-                  "observed", fmt(obs), "local", fmt(pred), "copy", fmt(alt), "saved", fmt([delta]))
+                  "observed", fmt(obs), "local", fmt(pred), "copy", fmt(alt),
+                  "saved", fmt([delta]), "vs repeat", fmt([r]), "P", fmt(prior), "A", fmt(cue))
     report("P finished before A", [t for t in trials if t.p.t[-1] < t.a.t[0]], center)
     report("no reuse", list(disjoint(trials)), center)
     report("IPI support", [t for t in trials if t.support() == "support"], center)
@@ -405,11 +436,13 @@ def challenge(root, trials, center, transfer):
     print("absolute repeat local copy", fmt([score(abs(f-b)) for f in (p, local, copy)]))
     saved = (p-b)**2-(copy-b)**2
     for unit, ids in (("case", np.arange(len(day))), ("recording", rec)):
-        if len(set(ids)) < 2:
+        keys = np.unique(ids)
+        if len(keys) < 2:
             continue
-        drops = sorted((score(saved, ids != k), i) for i, k in enumerate(ids))
-        for value, i in (drops[0], drops[-1]):
-            print("saving vs repeat without", unit, rec[i], *trials[i].rows, fmt([value]))
+        drops = sorted((score(saved, ids != k), k) for k in keys)
+        for value, k in (drops[0], drops[-1]):
+            where = (rec[k], *trials[k].rows) if unit == "case" else (k,)
+            print("saving vs repeat without", unit, *where, fmt([value]))
     report("split targets only (hindsight)", [t for t in trials if form(t.b.g) == "split"], center)
 
     history, labels = [], {}
@@ -417,9 +450,8 @@ def challenge(root, trials, center, transfer):
         if 2005 <= int(r["Date"][-4:]) <= 2012:
             if r["nClicks"] == "5" and form(intervals(r, 5)) == "split":
                 history.append(r)
-        elif not transfer and r["Date"][-4:] in ("2014", "2015"):
-            if r["Date"].endswith("2014") or r["Date"].endswith("03/2015"):
-                labels[r["codaNUM2018"]] = r
+        elif not transfer and r["Date"].endswith(("2014", "03/2015")):
+            labels[r["codaNUM2018"]] = r
     span = np.array([sum(intervals(r, 5)) for r in history])
     shapes = np.array([shape(intervals(r, 5)) for r in history])
     for key in ("a", "p"):
@@ -466,17 +498,18 @@ def audio(root, trials):
 
     sos = signal.butter(4, [3000, 20000], fs=60000, btype="bandpass", output="sos")
 
-    def pulse(f, t, radius=120):
+    def pulse(f, t, radius):
+        """Return a pulse window and offset in ms from the expected arrival."""
         k = round(t*60000/S)
         if k < 1800 or k+1800 > len(f):
-            return None
+            return None, None
         f.seek(k-1800)
         wave = signal.sosfiltfilt(sos, f.read(3600))
         power = ndimage.uniform_filter1d(wave**2, 15)
         peak = 1800-radius+np.argmax(power[1800-radius:1801+radius])
         if power[peak] <= 0 or power[peak] < 16*np.median(power):
-            return None
-        return (peak-1800)/60 if radius == 600 else wave[peak-42:peak+42]
+            return None, None
+        return wave[peak-42:peak+42], float(peak-1800)/60
 
     def match(a, b):
         ref = a[12:-12]
@@ -497,7 +530,7 @@ def audio(root, trials):
         with sf.SoundFile(checked(root, f"S04/{t.rec}.flac")) as f:
             if f.samplerate != 60000 or f.channels != 1:
                 raise ValueError(t.rec)
-            waves = [[pulse(f, u) for u in c.t[:2]] for c in (t.p, t.a, t.b)]
+            waves = [[pulse(f, u, 120)[0] for u in c.t[:2]] for c in (t.p, t.a, t.b)]
         print("audio", t.rec, *t.rows, end=" ")
         if any(w is None for pair in waves for w in pair):
             print("weak")
@@ -520,10 +553,12 @@ def audio(root, trials):
     with sf.SoundFile(checked(root, "S04/sw140b_Coda_19.flac")) as f:
         if f.samplerate != 60000 or f.channels != 1:
             raise ValueError(f.name)
-        for c in first[-3:]:
+        for c in first:
+            if c.row not in (16, 17, 18):
+                continue
             for shift in (0, -50, 50):
                 times = [u+offset+shift*MS for u in c.t[:5]]
-                peaks = [pulse(f, u, 600) for u in times]
+                peaks = [pulse(f, u, 600)[1] for u in times]
                 marks = [[v.row for v in second if any(abs(m-u) <= 10*MS for m in v.t)]
                          for u in times]
                 print("b19", c.row, shift, [None if v is None else round(v, 3) for v in peaks], marks)
@@ -537,10 +572,13 @@ if __name__ == "__main__":
     parser.add_argument("--checks", action="store_true", help="add sensors or May audio")
     args = parser.parse_args()
     centers = reference(args.root)
-    sample = select(read(args.root, args.transfer))
+    recordings, calls = read(args.root, args.transfer)
+    sample = select(recordings)
     for kind, center in centers.items():
         report(kind, sample[kind], center, True, args.details)
     challenge(args.root, sample["split"], centers["split"], args.transfer)
+    if args.details and not args.transfer:
+        other_tags(sample["split"], calls)
     if args.checks:
         if args.transfer:
             audio(args.root, sample["split"])
