@@ -71,7 +71,7 @@ almost halfway between the first two projected beats of 174.22 ms each
 ## Four other dates went the other way
 
 Train once on all 40 S01 cases. No settings selected on these returns.
-Use [Assayag et al.](../../SOURCES.md#s105a-april-2016-retagged-calls) sw103a,
+Use [Assayag et al. (S19A)](../../SOURCES.md#s19a-retagged-deployment) sw103a only,
 [Gubnitsky et al.](../../SOURCES.md#s04-may-recordings) sw140b and sw143a, and
 [Aluma et al.](../../SOURCES.md#s05-birth-encounter) Haifa annotations.
 One recorder per May day. All 17 July segments represent one encounter.
