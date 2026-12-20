@@ -1,8 +1,15 @@
-# T-386 · The voice the wearer just answered does not bring a faster reply
+# T-386 · A coda whose IPI matches the answered coda did not bring a faster reply
 
-[T-386 · #386](https://github.com/DenisSergeevitch/whales2human/pull/386) · parent: the recipient goal in [AGENTS.md](../../AGENTS.md) and [T02 shared rhythm](../current/shared-rhythm.md) · @Takexito · 2026-12-20 · **exploratory, failed**
+[T-386 · #386](https://github.com/DenisSergeevitch/whales2human/pull/386) · parent: the recipient goal in [AGENTS.md](../../AGENTS.md) and [T02 shared rhythm](../current/shared-rhythm.md) · @Takexito · 2026-12-20 · **exploratory; evidence gap (conservative reading), failed only with a 1e-9 band-edge tolerance chosen after scoring**
 
-**The prediction failed, and the pooled association runs the other way.**
+**The prediction was not supported, and the verdict between "failed" and
+"evidence gap" turns on an unstated tolerance.** Read conservatively, the
+frozen minimum-data rule is not met, so this is an **evidence gap**. With
+the 1e-9 band-edge tolerance used by both scripts, the frozen rule returns
+**failed**. That tolerance was settled after scoring, so "failed" depends on
+it (see [Band edges](#band-edges-decide-failed-versus-evidence-gap)). The
+pooled association runs against the prediction under both readings. The
+earlier version of this page led with "failed".
 A tag wearer has just answered another whale's coda. A new coda by a non-wearer
 then arrives. We predicted that the wearer would more often start its own coda
 within 3 s when the new coda had the **same voice** as the one it had answered.
@@ -77,14 +84,30 @@ fewer starts after the same voice: 38% vs 56%, 40% vs 70% and 31% vs 50%.
 | Synthetic same-voice-lowers-replies data | classified `fails`, never `supported` (self-test) |
 | Exact float band edges (`--strict`, tolerance 0) | 10 labels change; 167 known cases, gain −0.0031, MH difference −0.131, shuffle p = 0.644; only 2 dates keep ≥ 5 of each kind → **evidence gap** |
 
-**The verdict depends on the band edges.** IPIs lie on a grid of about
-0.0083 ms. Some differences are therefore exactly 0.05 or 0.10 ms. The
-scorer and checker compare with a 1e-9 tolerance so that those
-differences fall where the plan's "≤ 0.05" puts them. Comparing raw floats
-moves 10 cases. 2015-03-19 then has only four same-voice cases, and the
-frozen rule returns an evidence gap instead of a failure. The direction
-remains opposite to the prediction under both readings. Neither reading
-supports the prediction.
+## Band edges decide failed versus evidence gap
+
+The frozen plan says: "Same voice: |ΔIPI| ≤ 0.05 ms. Different voice:
+|ΔIPI| > 0.10 ms. Between these bands: abstain", and "Minimum data: at
+least 3 development dates each with ≥ 5 same-voice and ≥ 5 different-voice
+cases. Otherwise **evidence gap**." It names no numerical tolerance and does
+not say how rounded values are compared. IPIs lie on a grid of 1/120 ms
+(about 0.0083 ms), but S19A stores them rounded to 3, 6 or 7 decimals
+(for example `3.158333` beside `3.1083333`). Some true differences are
+therefore exactly 0.05 or 0.10 ms, and their stored or floating-point
+versions fall a hair on either side. Even exact decimal arithmetic on the
+stored strings does not settle these cases. Any rule is a choice, and the
+1e-9 tolerance was chosen after scoring. The plan text therefore does not
+decide, and we lead with the conservative reading.
+
+| Reading | Labels changed | Known cases | Dates with ≥ 5 of each | Gain | MH difference | Shuffle p | Frozen-rule verdict |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Exact float comparison (`--strict`), **lead** | 10 | 167 | 2 (2015-03-19 has 4 same-voice cases) | −0.0031 | −0.131 | 0.644 | **evidence gap** |
+| 1e-9 tolerance (post hoc) | — | 169 | 3 | −0.0040 | −0.155 | 0.797 | failed |
+
+Neither reading supports the prediction, and the direction is opposite to
+it in both. The verdict of the earlier version was the same: failed with
+the tolerance (184 cases) and an evidence gap without it (182 cases). Only
+the order of presentation changed, following review by @siriusfreak.
 
 ## Counterexamples and ambiguous cases
 
