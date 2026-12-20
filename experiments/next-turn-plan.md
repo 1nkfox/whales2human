@@ -34,3 +34,16 @@ and removing anchors without a fully bounded window through the last
 annotated click. Shared bout rhythm and labeling are rival explanations.
 No fitting. Rebuild with a second implementation on the same inputs.
 Run python -I experiments/next_turn.py DATA --rows with xlrd 2.0.2.
+
+## Clock sensitivity after the adjacency result
+
+At 2f10ecd there were 44 adjacent hits versus 32.430, and 71 first
+B hits versus 48.185. In sw140b_Coda_25 row 28 followed both 26 and
+27 in the window, but row 25 started during 27. The onset rule can
+thus count a start already known at prediction time as intervening.
+On the same hits and every shifted hit, also count unique next onsets
+strictly after the last A click and first B after that click. Exclude
+tied target onsets from these counts. A start exactly at the last click
+is already known. Report total and date excesses against the same half
+threshold. A change of verdict limits the interpretation to the chosen
+clock. This sensitivity cannot replace the original onset test.
