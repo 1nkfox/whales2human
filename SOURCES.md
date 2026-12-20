@@ -46,6 +46,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #129](https://github.com/DenisSergeevitch/whales2human/pull/129) | [T-129](theories/current/role-free.md) | [S01](#s01-dominica-dialogues), [S05](#s05-birth-encounter), [S62R](#s62r-remote-codas) · Recount [#104](https://github.com/DenisSergeevitch/whales2human/pull/104) on development views. Compare uniform starts and whole-train shifts. Use [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) birth and Remote timestamps without labels. |
 | 2026-12-20 | @vezmenov · [PR #151](https://github.com/DenisSergeevitch/whales2human/pull/151) | [T-151](theories/failed/duration-before-entry.md) | [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings) · Audit linked pair availability, predict duration from earlier openings and history. Reuse T-58 views and T02 sheets. |
 | 2026-12-20 | @ildarshidullin-png · [#119](https://github.com/DenisSergeevitch/whales2human/pull/119) | [T-119](theories/failed/buzz-peaks.md) | Reuse [S101B](#s101b-buzz-tables), [S101T](#s101t-paired-tag-times) and [S95T](#s95t-norway-deployment-clocks) from [#101](https://github.com/DenisSergeevitch/whales2human/pull/101) and [#95](https://github.com/DenisSergeevitch/whales2human/pull/95). Correct attachment labels using [S148M](#s148m-norwegian-minute-records) via [#148](https://github.com/DenisSergeevitch/whales2human/pull/148). Reselect earlier buzzes and retest peak counts against pitch variation, timing controls and hindsight bounds. |
+| 2026-12-20 | @Waland2 · [#243](https://github.com/DenisSergeevitch/whales2human/pull/243) | [T-243](theories/failed/quieter.md) | [S243C](#s243c-individual-buzz-clicks) individual detections and [S101B](#s101b-buzz-tables) buzz history, movement, flags and half-second maxima. Forecast changes in level with consecutive gaps across tags. Reuse [T-119](theories/failed/buzz-peaks.md) [S148M](#s148m-norwegian-minute-records) origins and [S101T](#s101t-paired-tag-times) cutoffs. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -311,6 +312,31 @@ for the recording-time correction and checks.
   SHA-256 `966fe64865e55ed970cfd2e1cc54f271b9daa00dc8ae6b5764fcb9c5e06860bb`.
 - [Field definitions](https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434259/README.txt),
   SHA-256 `8606fbf638d88f5d49b99e3ed9c5ddeda60530c1aabe3a26ef2734bbcf49b1bd`.
+
+## S243C Individual buzz clicks
+
+**Saana Isojunno and Patrick J. O. Miller**,
+[Movement and Biosonar Behavior During Prey Encounters Indicate That Male Sperm Whales Switch Foraging Strategy With Depth](https://doi.org/10.3389/fevo.2018.00200),
+*Frontiers in Ecology and Evolution* (2018). Credit the field and
+data access teams in [S101B](#s101b-buzz-tables), including Mark
+Johnson, Peter Madsen and the 3S crews, and the authors for acoustic
+audits, individual detections and level measurements. Article CC BY.
+No separate license assumed for the supplements. Link only.
+
+- [Data Sheet 2](https://public-pages-files-2025.frontiersin.org/articles/417124/file/data_sheet_2.zip/417124_supplementary-materials_datasheets_2_zip/1),
+  SHA-256 `8570ec455897b00bd1295b0309d14320a253b2d0811f3d9b9708a76877c5a476`.
+  Training tags sw05_199a/b/c.
+- [Data Sheet 3](https://public-pages-files-2025.frontiersin.org/articles/417124/file/data_sheet_3.zip/417124_supplementary-materials_datasheets_3_zip/1),
+  SHA-256 `dd62b9ca0150e62d8506d0577e5868fa3eeacadb4135265ca11557a28b17b9c4`.
+  Test tags sw17_182a/b and sw17_186a/b.
+
+Use `C_table_<tag>.mat` fields `sfromtot`, `ppeak` and `clipped`
+to compare changes between gaps and levels. Reuse [Data Sheet 1
+and Table 2](#s101b-buzz-tables) for the same seven deployments,
+including unclassified marks. Align the btab summaries and check ltab
+half-second maxima against the individual detections. Use the corrected
+clocks [as reported in T-119](theories/failed/buzz-peaks.md#which-buzzes-were-actually-in-the-past)
+and S148M field definitions. No independent clock fit or new encounters.
 
 ## Adding credit
 

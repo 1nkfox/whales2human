@@ -920,3 +920,46 @@ metres. Positive gain favors the buzz adjustment.
 
 For the [hour check](../theories/failed/buzz-depth.md#hour-labels), append --minus-two-hours
 to the buzz_depth.py command. Only hour labels should change.
+
+## Click levels and gaps
+
+[T-243 report](../theories/failed/quieter.md) · [Plan](quieter-plan.md)
+· [Buzz tables](../SOURCES.md#s101b-buzz-tables)
+· [Click detections](../SOURCES.md#s243c-individual-buzz-clicks).
+From the repository root, use a POSIX shell and Python 3.14
+(tested with 3.14.6). Keep the three original archives outside the
+checkout. The scripts verify their SHA-256 values. No manual labeling.
+
+```sh
+D="$HOME/whales2human-inputs/quieter"
+mkdir -p "$D"
+base=https://public-pages-files-2025.frontiersin.org/articles/417124/file
+for i in 1 2 3; do
+  name="clicks-$i.zip"
+  if [ "$i" = 1 ]; then name=buzz.zip; fi
+  curl -fLsS --retry 2 "$base/data_sheet_${i}.zip/417124_supplementary-materials_datasheets_${i}_zip/1" -o "$D/$name" || exit 1
+done
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+"$P" -I experiments/quieter.py "$D" --train
+"$P" -I experiments/quieter.py "$D" --details > "$D/forecasts.txt"
+"$P" -I experiments/quieter_check.py "$D" < "$D/forecasts.txt"
+```
+
+[quieter.py](quieter.py) uses 315 training cases. The transfer log has
+one `skip` line per excluded mark and one `case` line per scored B in
+the primary run. These give B, previous B (P), earlier donor (A), age
+in seconds, triple counts, observed scores, five predictions and the
+last two squared errors. All IDs come from the first column of btab.
+Expect 62 and 134 forecasts, 81 closer and 115 worse. Equal-recipient
+then equal-deployment error rises from .008881438 to .009015196.
+
+[quieter_check.py](quieter_check.py) reads that log from standard input.
+It checks time differences and recounts the triples on all 278 distinct
+test prefixes directly from the click arrays, then recomputes losses
+from the printed forecasts. It also prints the example counts, the
+finite-peak check and 16 + 15 strict next starts. A separate development
+check rebuilt the pairs forward from A, used datetime clocks and solved
+ridge by augmented least squares. The 315 training and 196 transfer
+rows agreed within 1e−12. All checks use the same source observations.
