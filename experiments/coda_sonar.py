@@ -84,6 +84,8 @@ def examine(root, key, rows, details, diagnostic):
 
     if diagnostic:
         clock_diagnostic(name, rows, levels, fs, peak, codas)
+        if name == "CETI23-225":
+            reuse(rows, fs, peak, codas, audio, details)
 
     def clock(marks):
         test = [t for t, *_ in marks if t >= 52*MS and inside(t+2*MS)]
@@ -164,6 +166,52 @@ def examine(root, key, rows, details, diagnostic):
     return cases
 
 
+def reuse(rows, fs, peak, codas, audio, details):
+    """Compare only marks inside the selected excerpt. Never wrap them."""
+    t0 = 20*S
+    ticks = np.array([x for x, *_ in codas])
+    near, strong = Counter(), Counter()
+    seen, groups, offsets = set(), Counter(), Counter()
+    covered = []
+    times = []
+    raw_hits = 0
+
+    def raw_peak(t):
+        k = round(t*fs/S)
+        a = max(k-192, 0)
+        return a+np.argmax(np.abs(audio[a:k+193]))
+
+    for v, r, _ in rows:
+        t = v-t0
+        if not 0 <= t*fs < len(audio)*S:
+            continue
+        covered.append(t)
+        for dt in (-50, 0, 50):
+            offsets[dt] += int(np.any(np.abs(ticks-(t+dt*MS)) <= 2*MS))
+        x, i, j = codas[np.argmin(np.abs(ticks-t))]
+        if abs(x-t) > 2*MS:
+            continue
+        hit = peak(x) == peak(t)
+        for tolerance in (.5, 1, 2):
+            if abs(x-t) <= tolerance*MS:
+                near[tolerance] += 1
+                strong[tolerance] += int(hit)
+        raw_hits += int(raw_peak(x) == raw_peak(t))
+        if hit:
+            seen.add(peak(x))
+            groups[i] += 1
+            times.append(t/S)
+        if details:
+            print("reuse", r, i, j, t/S, (t-x)/MS, peak(x), peak(t),
+                  raw_peak(x), raw_peak(t))
+    print("aligned", len(covered), "near -50 0 +50", *[offsets[d] for d in (-50, 0, 50)],
+          "raw hits", raw_hits)
+    for k in (.5, 1, 2):
+        print("within", k, "ms", near[k], "identical", strong[k])
+    print("distinct peaks", len(seen), "series", len(groups), "range",
+          min(times, default=None), max(times, default=None), "top", groups.most_common(3))
+
+
 def clock_diagnostic(name, rows, levels, fs, peak, codas):
     """Post hoc audio diagnostics only. No offset feeds back into a forecast."""
     from scipy.ndimage import maximum_filter1d
@@ -173,6 +221,7 @@ def clock_diagnostic(name, rows, levels, fs, peak, codas):
     a = maximum_filter1d(levels, size=2*radius+1)
     offsets = np.arange(-5, 6)*(fs//20)
     candidates = []
+    c = np.array([x for x, *_ in codas])
     for sec in range(t[-1]//S+1):
         ticks = t-sec*S
         good = (ticks >= 252*MS) & ((ticks+252*MS)*fs < len(a)*S)
@@ -183,6 +232,10 @@ def clock_diagnostic(name, rows, levels, fs, peak, codas):
         winners[winners.sum(axis=1) > 1] = False
         train, test = winners[~odd].sum(axis=0), winners[odd].sum(axis=0)
         n, m = len(odd)-int(odd.sum()), int(odd.sum())
+        if name == "CETI23-225" and sec == 20:
+            far = np.all(np.abs(ticks[good, None]-c) > 2*MS, axis=1)
+            mask = odd & far
+            print("odd away", f"{winners[mask, 5].sum()}/{mask.sum()}")
         if sec == 0:
             print("at zero", name, f"{train[5]}/{n}", f"{test[5]}/{m}")
         if min(n, m) >= 10:
@@ -197,7 +250,6 @@ def clock_diagnostic(name, rows, levels, fs, peak, codas):
         print("crop", name, "no candidate")
     if name != "CETI23-225":
         return
-    c = np.array([x for x, *_ in codas])
     counts = []
     for sec in range(130):
         hits = 0
