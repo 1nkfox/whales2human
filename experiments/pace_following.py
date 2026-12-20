@@ -266,6 +266,31 @@ def main():
     s05_gain = sum(gains) / len(gains)
     print(f"S05 recording-averaged gain {s05_gain:+.6f}; positive {sum(g > 0 for g in gains)}/{len(gains)}")
 
+    print("\n== Post hoc (exploratory): pooled median T/P split by Q<P, observed vs within-REC shuffles")
+    def pooled(evs):
+        f = sorted(e["T"] / e["P"] for e in evs if e["Q"] < e["P"])
+        s = sorted(e["T"] / e["P"] for e in evs if e["Q"] >= e["P"])
+        return f[len(f)//2], s[len(s)//2]
+    allev = [e for v in dev.values() for e in v]
+    of, os_ = pooled(allev)
+    rng2 = random.Random(7)
+    sims = []
+    for _ in range(SHUFFLES):
+        byu = defaultdict(list)
+        for e in allev:
+            byu[e["unit"]].append(e)
+        sh = []
+        for es in byu.values():
+            qs = [e["Q"] for e in es]
+            rng2.shuffle(qs)
+            sh.extend(dict(e, Q=q) for e, q in zip(es, qs))
+        f, s_ = pooled(sh)
+        sims.append(s_ - f)
+    sims.sort()
+    print(f"observed faster {of:.3f} vs not {os_:.3f} (difference {os_-of:+.3f}); "
+          f"shuffled difference median {sims[SHUFFLES//2]:+.3f}, "
+          f"{sum(x >= os_-of for x in sims)}/{SHUFFLES} shuffles at least as large")
+
     if not (a and b):
         verdict = "fails"
     elif not (c and dd) or s05_gain <= 0:
