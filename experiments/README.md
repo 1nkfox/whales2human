@@ -743,6 +743,29 @@ minute and augmented least squares with reordered features agreed on
 all 1,083 keys and both sets of predictions and savings within .00000051.
 A fresh environment reproduced the printed results. No manual joins.
 
+## Glider overlap
+
+[Plan](glider-plan.md) · [Results and bounds](../theories/current/glider.md)
+· [S321G](../SOURCES.md#s321g-glider-field-example).
+Use Python 3.14.8 from the repository root. Set D to an empty
+external directory. No manual annotation.
+
+```sh
+mkdir -p "$D"
+curl -fLsS --retry 2 https://pmc-oa-opendata.s3.amazonaws.com/PMC13125230.1/PMC13125230.1.pdf -o "$D/glider.pdf"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 pymupdf==2.3 pillow==13.0.0
+"$P" -I experiments/glider.py "$D/glider.pdf" > "$D/glider.log"
+"$P" -m experiments.glider_check "$D/glider.pdf" > "$D/check.log"
+cat "$D/glider.log" "$D/check.log"
+```
+
+Expect 37 markers, 13 decisions, one warning, and 379 of 999 timing
+perturbations gaining over B alone. Per-decision index is one-based
+within colour, t and P are seconds. The check gives minimum radius
+11/10 pixels and one loss among 74 one-pixel moves.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).

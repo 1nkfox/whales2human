@@ -93,6 +93,10 @@ def run(path):
     tracks = groups(path)
     exact = {k: [round(2*t/UNIT)*UNIT/2 for t in v] for k, v in tracks.items()}
     verify(exact)
+    right = {k: v.copy() for k, v in exact.items()}
+    right['black'][4] += UNIT
+    print('black 5 right one pixel')
+    verify(right)
     six(sorted(x for s in exact.values() for x in s))
     second = centroids(path)
     print('centroid counts', {k: len(v) for k, v in second.items()})
@@ -110,7 +114,7 @@ def run(path):
                 label = 'tie' if abs(old-updated) < 1e-10 else 'gain' if old > updated else 'loss'
                 status[label] += 1
                 if label != 'gain':
-                    print('shift', k, i+1, step, n, flags, label)
+                    print('shift', k, i+1, step, n, flags, label, f'{old:.6f} {updated:.6f}')
     print('single-pixel outcomes', dict(status))
 
 

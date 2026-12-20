@@ -76,6 +76,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #216](https://github.com/DenisSergeevitch/whales2human/pull/216) | [T-216](theories/failed/regular-time.md) | [S148M](#s148m-norwegian-minute-records), [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times) · Reuse the recording clock from [#148](https://github.com/DenisSergeevitch/whales2human/pull/148), check separate deployments and forecast regular activity on another tag. |
 | 2026-12-20 | @weals-theater with OpenAI Codex · [#227](https://github.com/DenisSergeevitch/whales2human/pull/227) | [T-227](theories/failed/vertical-pace.md) | Reuse [S01](#s01-dominica-dialogues) onsets, intervals and local roles, [S06](#s06-depth-and-posture) pressure and pitch, and [S19A](#s19a-retagged-deployment) focal flags on [T-49](theories/current/convergence.md) pairs. Forecast B’s depth from recent motion and A’s earlier pace. Same recordings. Check contested credits from [#71](https://github.com/DenisSergeevitch/whales2human/pull/71) separately. |
 | 2026-12-20 | @TeaOwl [#236](https://github.com/DenisSergeevitch/whales2human/pull/236) | [T-236 Mid-buzz travel](theories/failed/mid-buzz.md) | Reuse [S101B](#s101b-buzz-tables) buzzes and half-second rates and depths on seven tags with [S101T](#s101t-paired-tag-times), [S95T](#s95t-norway-deployment-clocks) and [S148M](#s148m-norwegian-minute-records) offsets via [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). Match earlier rates to later vertical movement. |
+| 2026-12-20 | @vezmenov · [PR #321](https://github.com/DenisSergeevitch/whales2human/pull/321) | [T02](theories/current/glider.md) | [S321G](#s321g-glider-field-example) · Measure timing and group uncertainty in Figure 11 and test a missing-return warning. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -632,6 +633,22 @@ One 40 m recorder, 256 kHz, 9 March 2025 UTC. Use every tenth WAV from
 [T02](theories/current/guadeloupe.md) filters the sound, tests delayed
 copies and adds known synthetic pulses in memory for a separate control.
 No acoustic labels assumed. Publish only methods and measurements.
+
+## S321G Glider field example
+
+Roee Diamant, Yeshayahu Pewzner, Guy Gubnitsky, David F. Gruber,
+Dan Tchernov, Laurent Beguery and Jeremy Sitbon (2026).
+[Backseat driver architecture to passively follow sperm whales by their voices with an autonomous underwater glider](https://doi.org/10.1038/s41598-026-43138-y).
+Scientific Reports 16, 8738. Credit the authors and Project CETI
+glider team for the field recording, detection and grouping.
+[PMC13125230.1 PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC13125230.1/PMC13125230.1.pdf),
+SHA-256 `86f38fdd7b2184b583e3cb8eb38c6505adfd50d1085916cdada7d62a97340fed`.
+Table 1, signal processing methods and Fig. 11a,b, July 2024
+Dominica example. Article © the authors,
+[CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
+[Glider overlap](theories/current/glider.md) reads marker positions
+from a local PDF and computes forecast and sensitivity statistics.
+No figure, altered figure, extracted dataset or source audio included.
 
 ## Adding credit
 

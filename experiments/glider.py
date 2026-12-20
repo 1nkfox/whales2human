@@ -16,6 +16,7 @@ from scipy import ndimage
 SHA = '86f38fdd7b2184b583e3cb8eb38c6505adfd50d1085916cdada7d62a97340fed'
 PALETTE = dict(red='100', green='010', blue='001', cyan='011',
                magenta='101', yellow='110', black='000')
+EPS = 1e-12
 SEC = 3/577  # 0..3 s frame at x=127..704
 
 
@@ -43,7 +44,7 @@ def period(seq):
         return
     a, b, c = seq[-3:]
     p = (c-a)/2
-    if .30 <= min(b-a, c-b) and max(b-a, c-b) <= min(1.5, 1.2*p):
+    if .30-EPS <= min(b-a, c-b) and max(b-a, c-b) <= min(1.5, 1.2*p)+EPS:
         return p
 
 
@@ -55,7 +56,7 @@ def score(tracks, show=False):
             if p is None:
                 reasons['history'] += 1
                 continue
-            if t+1.2*p > 3:
+            if t+1.2*p > 3+EPS:
                 reasons['edge'] += 1
                 continue
             issue = t+.03
@@ -63,20 +64,20 @@ def score(tracks, show=False):
             for a, times in tracks.items():
                 if a == b:
                     continue
-                prev = [s for s in times if s <= issue]
+                prev = [s for s in times if s <= issue+EPS]
                 q = period(prev)
-                if q is not None and issue-prev[-1] <= q:
+                if q is not None and issue-prev[-1] <= q+EPS:
                     donors[a] = (prev[-1], q)
             if not donors:
                 reasons['no donor'] += 1
                 continue
 
             def flag(phase):
-                return any(issue < u+(n+phase)*q and abs(u+(n+phase)*q-t-p) <= .025
+                return any(issue+EPS < u+(n+phase)*q and abs(u+(n+phase)*q-t-p) <= .025+EPS
                            for u, q in donors.values() for n in (1, 2))
 
             hit, control = flag(0), flag(.5)
-            miss = not any(.8*p <= u-t <= 1.2*p for u in marks[i+1:])
+            miss = not any(.8*p-EPS <= u-t <= 1.2*p+EPS for u in marks[i+1:])
             base = .10 + abs(t-2*marks[i-1]+marks[i-2])/(2*p)
             trials.append((hit, miss, base, control))
             if show:

@@ -19,6 +19,8 @@ In [W03](../../discoveries/paired-starts.md), both voices sometimes began the ne
 
 A [two-buoy test](array-pace.md) on longer sonar trains found little verified coverage and leaves the social question open.
 
+In a [glider example](glider.md), a single pixel changed the only flagged return. Use original click times to test projected collisions.
+
 The [Hawaii sonar test](pacific-arrival.md) found four close forecasts in a single minute and no qualifying pair on either reserved date. The social question remains open.
 
 A [quick second click test](paired-opening.md) at the next start missed the development support floor. Even an apparent gain at that time would leave the earlier decision to enter unresolved.
