@@ -16,6 +16,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @DenisSergeevitch · launch | [F01](theories/failed/rapid-invitation.md) | [S08](#s08-hawaiian-array), [S09](#s09-whalesonic), [S10](#s10-crow-study) · Field audio and methodological inspiration |
 | 2026-12-20 | @DenisSergeevitch · launch | [Current theories](theories/current/) and [README](README.md) | S01–S10 as linked above, [S11](#s11-cover) for artwork |
 | 2026-12-20 | @DenisSergeevitch · direct maintainer update | [Agent instructions and cover](LOG.md#contributions) | [S11](#s11-cover) · Restored the illustration for high-density displays. [S12](#s12-autoresearch) · Adapted the research loop for agents. No new whale data. |
+| 2026-12-20 | Owner and PR unassigned | [Pitch motion](theories/failed/pitch-cycles.md) | [SP1](#sp1-retagged-openings) · Three-click timing, focal flags, wearer grouping and pulse-spacing audit. Reuse [S01](#s01-dominica-dialogues) for a role and competing-mark check and [S06](#s06-depth-and-posture) for prior movement and ten-second pitch windows, adding 103a. [SP2](#sp2-swimming-gaits) · Motivation. [SP3](#sp3-attribution-methods) · Attribution methods. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -55,6 +56,8 @@ The [Haifa annotation CSV](https://drive.google.com/file/d/15y5Yt0IKtH9wzFNWkyzN
 
 We aligned 10 Hz pressure and orientation measurements with S01. We filtered depth, estimated earlier descent speed and coded future shallow visits. [Dive decisions](experiments/dive-events.csv) are our derived classifications. No original sensor traces are included. The [replay instructions](experiments/README.md#dive-forecasts) identify the files and processing.
 
+The [pitch-motion replay](experiments/README.md#pitch-motion) uses pressure, pitch, roll and heading on seven of those tags and [`sw16_103aprh10.mat`](https://data.mendeley.com/datasets/msvscjgtfp/2/files/7afdebfe-4510-4aac-b3ce-c891c653445e) from the same version. [Checksums](experiments/inputs.sha256) cover all eight. We calculated the movement summaries and forecasts.
+
 ## S07 WhAM clips
 
 **Orr Paradise, Pranav Muralikrishnan, Liangyuan Chen, Hugo Flores García, Bryan Pardo, Roee Diamant, David F. Gruber, Shane Gero and Shafi Goldwasser**. [WhAM](https://arxiv.org/abs/2512.02206), NeurIPS 2025. Audio collected by the [Dominica Sperm Whale Project](https://www.thespermwhaleproject.org/). [DSWP dataset](https://huggingface.co/datasets/orrp/DSWP), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). W04 uses our reassignment of a quieter, overlapping series in stereo clip `1301.wav`. No sound is redistributed.
@@ -78,6 +81,23 @@ The maintainer supplied the original 2688 × 1376 illustration. We used OpenAI i
 ## S12 Autoresearch
 
 Udit Goenka, [Autoresearch v2.2.2](https://github.com/uditgoenka/autoresearch/tree/050e30dc4ba0974b03f2873111b9901ec3211390/.agents/skills/autoresearch) (2026), [MIT license and copyright notice](.agents/skills/autoresearch/LICENSE). The [bundled skill](.agents/skills/autoresearch/SKILL.md) adapts the [Classic loop](https://github.com/uditgoenka/autoresearch/blob/050e30dc4ba0974b03f2873111b9901ec3211390/.agents/skills/autoresearch/autoresearch.md) for whale communication research. It derives the study design from the repository, records failed predictions, checks independent encounters and prepares a single contribution. Only the research workflow is included. This is a method credit.
+
+## SP1 Retagged openings
+
+**Maor Assayag, Shane Gero, Orr Paradise and Roee Diamant**, [Exploring statistical relations between coda sequences of Dominica sperm whale pairs](https://doi.org/10.1080/09524622.2026.2684665), *Bioacoustics* (2026). Field recordings by the Dominica Sperm Whale Project. [2025 retagged annotations](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv), SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`. The paper is CC BY 4.0. The repository's [license](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/LICENSE) says Apache 2.0 and its README says MIT. Separate data terms are unclear. Retrieve the file from the authors.
+
+We used deployment, wearer and role fields, focal labels, start times and intervals between clicks and between pulses within clicks on the [eight dates](experiments/README.md#pitch-motion). We reconstructed the timing and checked simultaneous views without using the table's pairing or outcome fields. The same release appears in [#19](https://github.com/DenisSergeevitch/whales2human/pull/19) as S19A and [#71](https://github.com/DenisSergeevitch/whales2human/pull/71) as S22. No source rows or notebooks bundled.
+
+## SP2 Swimming gaits
+
+**Patrick J. O. Miller, Mark P. Johnson, Peter L. Tyack and Eugene A. Terray**, [Swimming gaits, passive drag and buoyancy of diving sperm whales](https://doi.org/10.1242/jeb.00993), *Journal of Experimental Biology* (2004), version of record. The reported difference between steady stroking and gliding motivated the question. We chose the pitch measure and frequency band ourselves. Citation only under the publisher's terms.
+
+## SP3 Attribution methods
+
+These are method credits to contributors to this project (2026). We read their reports or plans and implemented our own checks. No external analysis code or derived tables were copied.
+
+- **@yes-i-like-pina-coladas**, [T01 · The descent was visible ten seconds before the clicks](https://github.com/yes-i-like-pina-coladas/whales2human/blob/78bdb4847d9a1ed25706bf888ff733191114e9ba/theories/current/paired-descent.md), [#14](https://github.com/DenisSergeevitch/whales2human/pull/14). Four-gap matching, a modal clock offset and displaced bins. Our audit uses SP1 and requires both five-click prefixes by one second.
+- **@siriusfreak**, [voice marker plan](https://github.com/siriusfreak/whales2human/blob/ea8c3950f307bab4dff36d5f316ab4a79a23c40c/experiments/ipi-roles-plan.md) and [partner-call plan](https://github.com/siriusfreak/whales2human/blob/2a340957254c7efda38d66cf02344f58f6086c7b/experiments/partner-fluke-plan.md), [#71](https://github.com/DenisSergeevitch/whales2human/pull/71) and [#76](https://github.com/DenisSergeevitch/whales2human/pull/76). Within-click pulse timing, missing code and 0.10 ms tolerance. Our retrospective check compares opening triples with prior wearer triples on that recorder.
 
 ## Adding credit
 
