@@ -158,3 +158,26 @@ and an augmented least-squares fit recovered all 528 row pairs, both predictions
 and both errors within 10⁻⁸° of the printed values, and all 39 matched pairs.
 Lock `805a039` unchanged for the one 12 April 2016 check. No movement or cue
 scores from this tag have been used here. The earlier failure stands.
+
+## After transfer
+
+The [lock](https://github.com/watchmesink/whales2human/commit/dd181907e6d2c49b9f6c517fc344c74c63bcc91c)
+gave 22 cases, five over 0.20 ms. Error 4.349179° vs 4.349305° with the cue,
+9 better and 13 worse. The independent computation recovered all 550 forecasts.
+This date is spent. No changes to the forecasts or transfer sample.
+
+After scoring I found [#60](https://github.com/DenisSergeevitch/whales2human/pull/60),
+opened while this work was running. Their [plan](https://github.com/laruss/whales2human/blob/f4b5eb3470cbeb44e559170499c925aa2594a8ee/experiments/pulse-turn-plan.md)
+uses a threshold and net displacement of the forward axis, with 090a on 31 March.
+This analysis uses a continuous contrast and sums turns, with 090b. These are
+overlapping tests. To avoid a filename collision the replay is now
+`python3 -I experiments/cumulative_turn.py "$D" --events --transfer`.
+The original [plan](https://github.com/watchmesink/whales2human/blob/bfd95a591212479f4b81afb695d909ec62c4f47a/experiments/pulse-turn-plan.md)
+and [scorer](https://github.com/watchmesink/whales2human/blob/dd181907e6d2c49b9f6c517fc344c74c63bcc91c/experiments/pulse_turn.py) remain in history.
+
+Two final development diagnostics, fixed before running them. Following #60,
+hold out all dates of a named wearer together (S59 focal IDN 5151 occurs on
+078a, 085a and 090b). Keep date weighting. Also check the importance of the
+baseline itself by dropping all six movement features in the original date
+split and comparing against the baseline. This is a retrospective check of
+prediction from movement, with no new decision threshold or transfer fit.

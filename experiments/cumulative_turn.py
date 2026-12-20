@@ -25,7 +25,7 @@ S01 = "S01/sperm-whale-dialogues.csv"
 
 
 def checked(root, name):
-    for manifest in ("inputs.sha256", "pulse-turn.sha256"):
+    for manifest in ("inputs.sha256", "cumulative-turn.sha256"):
         for line in (HERE / manifest).read_text().splitlines():
             sha, filename = line.split()
             if filename == name:
