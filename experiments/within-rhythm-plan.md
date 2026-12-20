@@ -81,3 +81,28 @@ Planned replay from root on external files under D, Python 3.11+,
 `--transfer`. Record implementation choices, errors and further attacks
 before scoring them. Seek new simultaneous tags from distinct dialects
 with independent attribution for confirmation.
+
+## T-338 implementation decisions before scoring
+
+[First commit](https://github.com/Waland2/whales2human/commit/7bc3bf5c16d1c837008b5e4073381d71854c34cd).
+I checked the file hashes, formats and marginal counts, including missing
+S19A intervals. Use nanoseconds rounded per interval. Require a unique
+S19A match to each S01 opening on tag, onset and four gaps within 1 ms
+each, with agreeing focal status. Do not use incomplete vectors to infer
+absent clicks. Keep missing pulse measurements explicit. Flag support if
+each has ≥3 positive IPIs among clicks 1–5, P and B medians agree within
+0.10 ms and A differs from each by >0.10 ms. Also compare A with P and B
+on the May recordings using [#108](early_entry.py)'s two-click check.
+Keep its additional disputed sheet (143a_8) visible in the #62 sample
+but flag if used. Apply the release buffer through B5 and count missing
+and ambiguous targets separately. Break onset ties by row for sorting,
+reject competing marks. Take disjoint triples greedily by B onset.
+
+On development, fit the residual B minus local by ridge regression on
+the other scored dates only. Use P positions, P and A spans, time since
+P1 and A5, number of starts in the preceding 10 s, B depth, pitch and
+their 2 s changes just before A1. Standardize on training rows, unpenalized
+intercept, penalty 5 on summed squares. Add the same predicted residual to
+both forecasts. This checks movement and shared pace without choosing a
+new copying weight. Do not transfer this diagnostic. Directly check the
+labels and timing behind the largest errors.
