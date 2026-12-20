@@ -323,6 +323,74 @@ def report(events, details, transfer=False):
     rotate(events, plus, y, days, err0, obs)
 
 
+def challenges(root, events, details):
+    """Post-development source screens and same-recording pairs. No retuning."""
+    tags = np.array([e.tag for e in events])
+    y = np.array([e.turn for e in events])
+    x = np.array([e.baseline for e in events])
+    base = folds(x, y, tags)
+    error = abs(y-base)
+    augmented = folds(np.column_stack((x, [e.cue for e in events])), y, tags)
+    # Include other recorders only to remove potential same-day duplicates.
+    other = ("106b", "114a", "119b", "078b", "078c", "090a")
+    calls = read_calls(checked(root, S59), DEVELOP + other)
+    isolated, distinct, unique = [], [], []
+    for e in events:
+        local = calls[e.tag]
+        isolated.append(not any(c.row != r.row and r.t-100*MS <= t <= r.marks[2]+50*MS
+                                for r in (e.a, e.b) for c in local for t in c.marks))
+        focal = [c for c in local if c.role == 1 and e.b.t-60*T <= c.t < e.b.t
+                 and c.usable() and c.marks[2]+50*MS <= e.b.t]
+        distinct.append(bool(focal) and all(abs(median(focal[-1].pulses)-median(c.pulses)) > T//5
+                                            for c in (e.a, e.b)))
+        unique.append(not any(similar(r, c) for tag in other if tag[:3] == e.tag[:3]
+                              for c in calls[tag] for r in (e.a, e.b)))
+    for name, mask in (("isolated", isolated), ("separated", distinct),
+                       ("both", np.logical_and(isolated, distinct)), ("no lookalike", unique)):
+        idx = np.array(mask)
+        if idx.any():
+            print(name, sum(idx), "dates", len(set(tags[idx])), "large",
+                  sum(e.cue > .2 for e, keep in zip(events, mask) if keep),
+                  *(f"{average(v[idx], tags[idx]):.6f}" for v in (error, abs(y-augmented))))
+
+    ids = [{e.a.row, e.b.row} for e in events]
+    candidates = []
+    for i, a in enumerate(events):
+        if a.cue <= .2:
+            continue
+        for j, b in enumerate(events):
+            if b.cue > .2 or a.a.rec != b.a.rec or not ids[i].isdisjoint(ids[j]):
+                continue
+            dt = abs(a.cutoff-b.cutoff)
+            gap = abs(base[i]-base[j])
+            if dt <= 60*T and gap <= 1:
+                candidates.append((gap, dt, a.a.row, b.a.row, i, j))
+    used = set()
+    counts = defaultdict(lambda: np.zeros(3, dtype=int))
+    for _, _, hi, lo, i, j in sorted(candidates):
+        if used.intersection(ids[i] | ids[j]):
+            continue
+        used.update(ids[i] | ids[j])
+        diff = y[i]-y[j]
+        adjusted = diff-(base[i]-base[j])
+        counts[tags[i]] += [1, diff > 0, adjusted > 0]
+        if details:
+            print("pair", tags[i], hi, lo, f"{diff:.6f}", f"{adjusted:.6f}")
+    for tag in sorted(counts):
+        print("pairs, larger turn, larger residual", tag, *counts[tag])
+
+    for k in ("061b", "085a"):
+        r = 932 if k == "061b" else 1784
+        c = next(c for c in read_calls(checked(root, S01), [k])[k] if c.row == r)
+        path = checked(root, f"S06/sw15_{k}prh10.mat")
+        mat = loadmat(path, squeeze_me=True, variable_names=["p", "pitch"])
+        i = round(c.t/STEP)
+        p = mat["p"]
+        print("F02 row, index, depth, pitch, changes at 20/30 s", r, i,
+              f"{p[i]:.2f} {np.degrees(mat['pitch'][i]):.1f}",
+              *(f"{p[i+dt]-p[i]:.2f}" for dt in (200, 300)))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("inputs", type=Path)
@@ -334,6 +402,7 @@ def main():
     other = read_calls(checked(root, S01), DEVELOP)
     events = [e for tag in DEVELOP for e in cases(root, tag, calls[tag], other[tag])]
     report(events, args.events)
+    challenges(root, events, args.events)
     if args.transfer:
         print("Transfer")
         new = read_calls(checked(root, S59), [TRANSFER])
