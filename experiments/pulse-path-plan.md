@@ -223,3 +223,28 @@ same 0.38 m scale. Pin sample hashes before evaluating.
   Report the two other thresholds and mean weakest-channel similarity
   as sensitivities. A hit is a measurement of waveform agreement.
   This cannot distinguish a unique reflector or a particular source.
+
+## Post-score stress test
+
+At `98c340d` only December 1 qualified, 41.8% vs 10.7% unchanged
+and 28.3% rotated. Same sign beat inverted on A. The six-date result
+is inconclusive regardless of further checks. An oscillation near the
+first match could also line up well a few samples later. Give a fixed
+interval every advantage before using any individual counterexample.
+
+- Run the frozen early procedure on the 29 earlier slices too. These
+  are exploratory, including ten files used to develop the trigger.
+  Keep their totals separate. No threshold changes or new holdout.
+- Among early hits, require the weakest inverted match ≥0.75 on the
+  four sensors at the winning times, both as scored and filtering the
+  same pressure samples at 2–35 kHz instead of 4–22. Do not move those
+  times. Let the unchanged gap search **any** 1–7 ms interval with
+  either sign and ±2 samples of freedom independently on each sensor.
+  Require the best such minimum to be below 0.65 in both bands.
+- Also locate the second pulse using Top and the original ±36 sample
+  independent first-match procedure. Require every measured change
+  to be ≥5 samples and within 2 of the prediction. Report counts at
+  each step and the first survivor in date, recorder and sample order
+  in each set, if any. This can demonstrate a failure of the common
+  interval measurement on specific waveforms. It cannot prove what
+  produced them. Keep all prior scores.
