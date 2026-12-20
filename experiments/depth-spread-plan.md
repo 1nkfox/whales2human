@@ -51,3 +51,22 @@ four experiments. For each, the right derivative of average loss
 on marked trials at zero is .2 minus the fraction strictly above
 the baseline bound. Convexity rules out improvement if nonnegative.
 No new fitted width. Repeat the key scores with independent code.
+
+## After seeing the first results
+
+The +5 m update hurt in 3, 8 and 9. Experiment 1 improved from
+9.486607 to 9.296167 but widening every minute reached 8.904926.
+Check whether the apparent saving survives calibration on earlier
+minutes of the same deployment. This is a post hoc sensitivity
+analysis, with no tuning of the +5 m update or neighbor selection.
+
+For each B tag separately, take the first floor(n/2) scored trials.
+Multiply subsequent bounds by the nearest-rank 80th percentile of
+error / bound on that prefix. Require all original bounds positive.
+Leave one eligible trial out between calibration and test so that
+the last calibration target is already observed. On exactly the
+same later rows compare original and scaled forecasts, each with
+and without the fixed update, always wider and rotations as before.
+Keep directions separate in the calibration step. No new claims
+of replication. Require improvement over scaled alone and both
+controls on experiment 1 to retain its apparent timing advantage.
