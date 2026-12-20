@@ -197,3 +197,9 @@ without replacement, and refit all comparisons. Exclude disputed
 focal links from the secondary attribution check too. Screen the
 placebo's own count interval separately. Keep the original results
 reproducible. This is a retrospective correction on used outcomes.
+
+At `e31ab17` the guard removed three prior histories on 090b.
+The [final comparison](../theories/failed/clan-depth.md) still failed
+in both samples. The [replay](README.md#t-358-caribbean-dialect-and-depth)
+keeps the earlier version under `--original`. No unused test day remains
+in this design.
