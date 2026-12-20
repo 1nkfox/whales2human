@@ -96,3 +96,17 @@ comparison on the remaining nine S23 deployments, grouped by tag,
 with +/- one bin controls. Also report baseline-only S23 and the
 interior of the retained event span to expose mismatched coverage.
 No S101B absence is evidence of silence. No changes to the forecast.
+
+## Other-tag rate check
+
+Both 199a cases have the signature versus 0/37 scorable carry-only
+negatives (six unscored). Longer carry-ins allow more restarts. I have
+seen aggregate minute disagreements and overlap error counts for all
+tags and 196a example bins. Before reading the remaining carry rates,
+apply the exact same screen to carry-only bins on all nine other tags.
+Require positive scorable bins on at least two other dates, enrichment
+over negative carry-ins on each such date, and at least half of positive
+scorable bins with a hit. Otherwise do not generalize. Also compare
+opportunity counts and report negatives with at least 27 opportunities
+(the shorter disputed case). Summarize nonoverlapping positive flags
+without retained starts separately. Never infer an unmarked call.
