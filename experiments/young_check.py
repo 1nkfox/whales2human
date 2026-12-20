@@ -2,6 +2,7 @@
 import csv
 import sys
 from collections import Counter
+from datetime import time
 from decimal import Decimal as D
 from math import degrees, dist, isclose
 from pathlib import Path
@@ -111,7 +112,14 @@ def clocks(calls, labels):
         diff = Counter(left[k] - right[k] for k in left.keys() & right.keys()
                        if k[0][2:6] == tag and None not in (left[k], right[k]))
         print(tag, "one-to-one S01 minus S19A (s)",
-              [(str(d), diff[d]) for d in sorted(diff)])
+              [(f"{d:.4f}", diff[d]) for d in sorted(diff)])
+
+    def start(tag):
+        value, = {r["TagOnTime"] for r in labels.values() if r["Tag"] == tag}
+        t = time.fromisoformat(value)
+        return t.hour*3600 + t.minute*60 + t.second
+
+    print("Tweak minus Fork TagOnTime (s)", start("sw078c")-start("sw078a"))
 
 
 def links(calls, tag, used, decisions):
@@ -139,6 +147,9 @@ def links(calls, tag, used, decisions):
         both = {i for i, j in all_links if calls[i]["Whale"] != "1" and calls[j]["Whale"] != "1"}
         print(tag, other, "neither wearer", sorted(both), "of", len(all_links),
               "decisions with both calls", [(i, j) for i, j in decisions if {i, j} <= both])
+        by_time = sorted((D(calls[i]["TsTo"]), i) for i in both)
+        for (t, i), (u, j) in zip(by_time, by_time[1:]):
+            print(tag, i, j, "third to next first (s)", u-t-sum(gaps(calls[i], 2)))
         same = [(i, j) for i, j in all_links if i in used]
         opposite = [(i, j) for i, j in same if calls[j]["Whale"] == "1"]
         support.update(i for i, _ in opposite)

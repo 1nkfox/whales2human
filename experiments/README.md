@@ -1014,6 +1014,9 @@ against history. Expect 14 juvenile forecasts (.812547 to .827815 m) and
 checks 725 cases including 44 alternate and 44 reselected. Seven-date
 errors are .884428 m for history and .892750 m when updating only young
 whales. The alternate and reselected cases do not enter those means.
+The checker also counts calls attributed to neither wearer on pairs
+of tags. Expect 2 of 11 matches for Tweak and Fork and 0 of 9 for
+Jonah and Jocasta. No young decision had two such calls.
 
 The additional [clock audit](young_clock.py) uses the same directory.
 The second download command adds sw16_133aprh10.mat and the author-hosted

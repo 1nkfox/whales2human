@@ -70,6 +70,12 @@ everyone. On trend the same comparison was .388602 vs .363972 and
 seven dates lost against both baselines. The plan required a positive
 saving in each young whale, at least 5 cm each for a candidate.
 
+Holding depth fixed gave errors of 1.025 m for Tweak and 3.531 m for
+Jonah. Substituting a constant 0.4 s for the current opening gave .905
+and 2.330 m. The cue pointed toward the observed depth from history
+8/14 and 31/54 times. A step in the right direction can still overshoot.
+From trend it pointed the right way 8/14 and 25/54 times.
+
 ## Did one group or the adjustment size explain the loss?
 
 The table gives savings over history in centimetres. A negative number
@@ -106,11 +112,12 @@ means larger error. Smaller groups refer to the fixed forecasts.
 
 ## Whose clicks, whose clock?
 
-[Tønnesen et al., S-T18](../../SOURCES.md#s-t18-tag-wearers) identify
-the wearers and classify Tweak as juvenile. They inferred Jonah's age
-from field sightings. We used names and deployment dates in
-[Assayag et al., S19A](../../SOURCES.md#s19a-retagged-deployment), never
-voice alone. This differs from [#27](https://github.com/DenisSergeevitch/whales2human/pull/27)
+[Tønnesen et al., S-T18](../../SOURCES.md#s-t18-tag-wearers) list Tweak
+(6070) as a juvenile male. We matched their Calf J (6255, female) to
+JONAH in [Assayag et al., S19A](../../SOURCES.md#s19a-retagged-deployment)
+by deployment date and the unique calf profile alongside Jocasta. S19A
+has no positive caller ID for Jonah. Her age is inferred from sightings.
+We used field life stages. This differs from [#27](https://github.com/DenisSergeevitch/whales2human/pull/27)
 and the sex tests in [#196](https://github.com/DenisSergeevitch/whales2human/pull/196)
 and [#210](https://github.com/DenisSergeevitch/whales2human/pull/210).
 The intervals here are measured at the recipient's recorder.
@@ -134,7 +141,9 @@ the forecast times.
   end at file second 16,309.1. The paper counts seven deep dives.
   Figure 1a shows seven complete excursions past 50 m plus part of another.
 - Every Jocasta S01 onset was 7,446.3355 s later than its S19A counterpart.
-  All 157 shared Jonah starts agreed. S19A gave 25/52 and 31/52 when
+  All 157 shared Jonah starts agreed. Across the eight scored tags,
+  all 1,600 unique matches by REC and four gaps agreed on start time.
+  The releases can share errors. S19A gave 25/52 and 31/52 when
   displaced −30 and +30 s on Jocasta. This supports using the S19A
   times for the adult's movement. See also the pairing issue in
   [#244](https://github.com/DenisSergeevitch/whales2human/pull/244).
@@ -154,6 +163,27 @@ the forecast times.
   Caller movement, group activity, contact and tag position remain rivals.
   Tweak and Jonah are also different individuals of different sexes on
   different days. These dates cannot separate those factors from age.
+
+## Can two ages be compared on the same calls?
+
+None of the 68 young forecasts had both openings matched on an adult
+tag with both calls attributed away from **both** wearers. For Jonah
+and Jocasta, all nine matches were credited to Jocasta. For Tweak and
+Fork, two of 11 matched calls had neither wearer credited. On Tweak's
+tag the third click of 1503 preceded the first of 1509 by 30.241 s,
+outside the fixed 30 s limit. Each had a more recent reference credited
+to Fork (1502 and 1508). A third tag, 078b, had just four matches in
+the best offset bin, below the five required to use it. Shorter calls
+and missing annotations limit this check. The two young results compare
+forecasts within individuals. They cannot measure an age difference
+under identical exposure.
+
+The S19A tag-on times for Tweak and Fork differ by 6,066 s. Matching
+starts on the two files differ by about 2,467 s. The unexplained gap
+is almost an hour. As in [the earlier paired analysis](../current/convergence.md),
+use arrivals on each recorder for local timing. Neither matching the gaps
+nor agreement between the two releases verifies the movement clock
+on Tweak's tag independently.
 
 ## Selection and an attribution correction
 
@@ -188,7 +218,8 @@ Of the 471 first-three values, 64 read 65535 and one read 8.352.
 Requiring all six values in (2, 5] ms left **39** fixed forecasts,
 losing 3.60 cm. Applying that screen before choosing references and
 spacing gave 44 forecasts, 23 better and 21 worse, still losing
-2.95 cm against history and 5.49 cm against trend. The isolated
+2.95 cm against history and 5.49 cm against trend. Removing the longest
+run (11 of 44) left a loss of 3.73 cm against history. The isolated
 same-role subset of those 44 saved .035 cm on 21 and lost 2.74 cm
 against trend. This post-score screen borrows the field team's upper
 sonar limit for plausibility. It cannot assign a coda.
