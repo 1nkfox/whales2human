@@ -66,6 +66,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #164](https://github.com/DenisSergeevitch/whales2human/pull/164) | [T-95 source check](theories/failed/two-tags.md) | [S160W](#s160w-norway-2019-paired-tags), [S164F](#s164f-double-deployments) · Verify double deployments and flag overlapping minute labels in both directions. |
 | 2026-12-20 | @vezmenov · [PR #174](https://github.com/DenisSergeevitch/whales2human/pull/174) | [T-174](theories/failed/gulf-ascent.md) | [S160W](#s160w-norway-2019-paired-tags), [S174G](#s174g-gulf-trio) · Transfer Norwegian ascent forecasts to a 2002 SWSS trio using colored curves and candidate creak symbols. |
 | 2026-12-20 | @vezmenov · [PR #185](https://github.com/DenisSergeevitch/whales2human/pull/185) | [T02](theories/current/bahamas-echo.md) | [S185B](#s185b-bahamas-tracks) · Compare H1 inverted peaks to five surface delays, count reuse and test injected reflections in memory. |
+| 2026-12-20 | @vezmenov · [PR #188](https://github.com/DenisSergeevitch/whales2human/pull/188) | [T02](theories/current/guadeloupe.md) | [S188G](#s188g-guadeloupe-echoes) · Measure competing delayed matches and shared histories in 25 WAV files. Inject two synthetic trains separately. |
 | 2026-12-20 | @TeaOwl [#181](https://github.com/DenisSergeevitch/whales2human/pull/181) | [T-181](theories/current/buzz-bin.md) | Reuse [S23](#s23-norway-sonar-states) flags and depths and [S95T](#s95t-norway-deployment-clocks) relative offsets from [#95](https://github.com/DenisSergeevitch/whales2human/pull/95). Compare [S101B](#s101b-buzz-tables) starts and durations from [#123](https://github.com/DenisSergeevitch/whales2human/pull/123). Transfer from [S160W](#s160w-norway-2019-paired-tags) histories in [#175](https://github.com/DenisSergeevitch/whales2human/pull/175). |
 | 2026-12-20 | @TeaOwl [#181](https://github.com/DenisSergeevitch/whales2human/pull/181) | [T-181 correction](theories/current/buzz-bin.md#why-can-start-records-disagree) | Reuse [S23](#s23-norway-sonar-states) minute flags and [S101B](#s101b-buzz-tables) starts, durations and rate bins across all 12 shared tags. Check internal fast runs in carry-only minutes. |
 
@@ -542,6 +543,19 @@ all eight inputs are in the [scorer](experiments/bahamas_echo.py).
 No demo software executed. The page describes the data as public.
 No separate license identified. Link only. No audio, coordinates
 or trajectories redistributed.
+
+## S188G Guadeloupe echoes
+
+**Yves Le Gall, Marie Ponchart and Eric Menut (IFREMER)**, 2025,
+[Acoustic dataset recorded during a technical trials campaign on the R/V
+L'Atalante, including numerous marine mammal sound emissions](https://doi.org/10.17882/107662).
+SEANOE [record](https://www.seanoe.org/data/00965/107662/), ZIP 121020,
+7,865,129,049 bytes, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+One 40 m recorder, 256 kHz, 9 March 2025 UTC. Use every tenth WAV from
+12:30 through 16:30 inclusive. [25 SHA-256 values](experiments/guadeloupe.sha256).
+[T02](theories/current/guadeloupe.md) filters the sound, tests delayed
+copies and adds known synthetic pulses in memory for a separate control.
+No acoustic labels assumed. Publish only methods and measurements.
 
 ## Adding credit
 
