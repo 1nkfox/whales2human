@@ -78,3 +78,5 @@ started pursuing prey before A finished. On new synchronized pairs,
 check for both target classes and adequate training counts under the
 same rule before evaluating improvement. Seek independent acoustic
 assignments and information about prey and exposure.
+
+[Independent check by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/190#issuecomment-7892751817) reproduced all 40 forecasts and rebuilt the renewal labels from contiguous runs on the same recordings.
