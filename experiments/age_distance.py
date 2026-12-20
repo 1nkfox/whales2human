@@ -228,6 +228,33 @@ def rotations(cases):
     print("rotations <= observed", sum(x <= original + 1e-10 for x in values), "/", len(values))
 
 
+def ceiling(cases):
+    # Each loss is piecewise linear until the young projection hits zero.
+    # Between consecutive knots a minimizing block can slide to an endpoint.
+    knots = {0, .25}
+    groups = defaultdict(list)
+    hold_cue = []
+    for c in cases:
+        groups[c.cue.span].append(c)
+        hold_cue.append(fmean(abs(max(0, y.last - c.cue.reduction()) - a.last
+                                   - (y.actual - a.actual)) for y, a in c.pairs))
+        for y, a in c.pairs:
+            zero_error = y.project() - a.project() - (y.actual - a.actual)
+            knots.update(x for x in (zero_error, y.project()) if 0 < x < .25)
+    levels = sorted(knots)
+    best, free = [0.] * len(levels), 0.
+    # Longest span first. At a shorter span allow any previous level <= this one.
+    for span in sorted(groups, reverse=True):
+        costs = [0.] * len(levels)
+        for c in groups[span]:
+            loss = [c.scores(q)[2] for q in levels]
+            free += min(loss)
+            costs = [x + y for x, y in zip(costs, loss)]
+        best = [prior + cost for prior, cost in zip(accumulate(best, min), costs)]
+    print("hold + cue, monotone fit, free fit", round(fmean(hold_cue), 6),
+          round(min(best)/len(cases), 6), round(free/len(cases), 6))
+
+
 def report(cases, details):
     print("sample times pairs changed wins losses hold project cue constant both saved")
     show("all", cases)
@@ -251,6 +278,8 @@ def report(cases, details):
           "always helps", sum(lo > 1e-10 for lo, hi in limits),
           "always hurts", sum(hi < -1e-10 for lo, hi in limits))
     rotations(cases)
+    ceiling(cases)
+    show("no floor", subset(cases, lambda y, a: min(y.project(), a.project()) >= .25))
     if details:
         print("t file row span competing pairs saved lower upper")
         for c in cases:

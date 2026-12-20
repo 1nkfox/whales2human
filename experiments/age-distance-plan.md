@@ -109,3 +109,20 @@ the two ages by itself. At 1570 s inspect every changed pair, same
 frames and possible source exclusions. Verify the video calibration
 and the score separately. These are diagnostics of the original
 result, with no new test set or change in verdict.
+
+## After recount · time checks
+
+Using the S8D dots themselves for time rather than the fitted 4E
+axis changed the nearer frame around 1957 s (also 1687 s for short
+lead). The primary loss persisted, 0.952566 → 0.956525. With the
+original axis the separate calculation matched all 410 primary and
+409 short-lead contrasts. Monotone hindsight 0.955798 and unconstrained
+by tempo 0.925082 on the original 38. Preserve both clock readings.
+
+The −13 to −3 history is usually **after** the call. To check for
+closure before it, look back a further 140 s in the primary pairs
+(−153 and −143 s, same tolerance, check against the first click
+even at the earliest assumed offset). Report unavailable pairs
+and re-score by earlier direction. Check how often a positive
+adjustment is available at 1570 s across the existing clock shifts.
+These are retrospective descriptions only.
