@@ -40,6 +40,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @TeaOwl [#74](https://github.com/DenisSergeevitch/whales2human/pull/74) | [T02 Hawaii pace](theories/current/hawaii-pace.md) | Reused [S08](#s08-hawaiian-array), all three October minutes from [F01](theories/failed/rapid-invitation.md#hawaii) and three July minutes from [#55](experiments/pacific-arrival.sha256). No independent encounters added. Measured delays, assigned paths and compared periods. |
 | 2026-12-20 | @TeaOwl [#100](https://github.com/DenisSergeevitch/whales2human/pull/100) | [T01 buzz depth](theories/failed/buzz-depth.md) | [S23](#s23-norway-sonar-states) minute-level depth and buzz bins, [S95T](#s95t-norway-deployment-clocks) relative alignment of 199a/b/c. Reuse from [#95](https://github.com/DenisSergeevitch/whales2human/pull/95) for a two-minute movement forecast. |
 | 2026-12-20 | @TeaOwl [#100](https://github.com/DenisSergeevitch/whales2human/pull/100) | [T01 hour check](theories/failed/buzz-depth.md#hour-labels) | Reuse S23 and S95T above. Shift all starts by -7200 s following [#148](https://github.com/DenisSergeevitch/whales2human/pull/148) and [#157](https://github.com/DenisSergeevitch/whales2human/pull/157). No additional data. |
+| 2026-12-20 | @vezmenov · [PR #237](https://github.com/DenisSergeevitch/whales2human/pull/237) | [T-237](theories/failed/newborn-contact.md) | [S05](#s05-birth-encounter), [S237M](#s237m-newborn-contacts) · Pair the recorded group count in S8D with S05 fifth clicks, under approximate Figure 6 clocks from [#118](https://github.com/DenisSergeevitch/whales2human/pull/118) and shifted controls. Workbook export follows [#226](https://github.com/DenisSergeevitch/whales2human/pull/226). |
 | 2026-12-20 | @vezmenov · [PR #108](https://github.com/DenisSergeevitch/whales2human/pull/108) | [T-108](theories/failed/early-entry.md) | [S01](#s01-dominica-dialogues), [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings), [S05](#s05-birth-encounter) · Reuse the [#19](https://github.com/DenisSergeevitch/whales2human/pull/19) start tables with [#7](https://github.com/DenisSergeevitch/whales2human/pull/7) audio inventory. Forecast an early return, check two waveform pairs and test timing-only allocation on [T-11](theories/failed/overlap.md) segments. |
 | 2026-12-20 | @vezmenov · [PR #117](https://github.com/DenisSergeevitch/whales2human/pull/117) | [T-117](theories/failed/azores-turn.md) | [S01](#s01-dominica-dialogues), [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings), [S117A](#s117a-azores-audit) · Reuse the [#108](https://github.com/DenisSergeevitch/whales2human/pull/108) tagged views and screen. Score next roles on ten dates and the Azores audit. Compare peak levels on the film. |
 | 2026-12-20 | @vezmenov · [PR #126](https://github.com/DenisSergeevitch/whales2human/pull/126) | [T-126](theories/current/coda-sonar.md) | [S62R](#s62r-remote-codas), [S120](#s120-dominica-pulse-intervals) · Join twelve names from [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) and [#120](https://github.com/DenisSergeevitch/whales2human/pull/120). Check raw forecasts, clip coverage, clocks and sample reuse. |
@@ -78,6 +79,13 @@ May 20 and 23, 2018. [Input inventory](experiments/README.md#other-recordings) i
 **Yaniv Aluma, Zethra Baron, Ricardo Barrett, Courtney Baumgartner, Gašper Beguš and colleagues**, Project CETI, the Dominica Sperm Whale Project and the University of Haifa annotation team. [Description of a collaborative sperm whale birth and shifts in coda vocal styles during key events](https://doi.org/10.1038/s41598-025-27438-3), *Scientific Reports*. [Full credits and supplements](https://pmc.ncbi.nlm.nih.gov/articles/PMC13022504/).
 
 The [Haifa annotation CSV](https://drive.google.com/file/d/15y5Yt0IKtH9wzFNWkyzNdDUnhp-a62Kn/view) corresponds to the first supplementary workbook. The 17 segments represent one encounter on 8 July 2023. SHA-256 `a5be2fc8c5f35efd3b5f815de7c9fcd4791e1e1e1e7eda8c116e399372f1e5b7`. The paper has a CC BY-NC-ND 4.0 notice. We link to the source files and report aggregate calculations.
+
+[T-237](theories/failed/newborn-contact.md) uses the S05 CSV and
+Aluma et al. Figure 6 for approximate recording origins. The
+[workbook](https://pmc-oa-opendata.s3.amazonaws.com/PMC13022504.1/41598_2025_27438_MOESM1_ESM.xlsx)
+in PMC13022504.1 has SHA-256 `b186685bc3d0eee0c188c21e47a23f57044bf6b973e6759e2e2777db8ddf4625`.
+Export the active sheet after the title. Same file as
+[#226](https://github.com/DenisSergeevitch/whales2human/pull/226).
 
 ## S06 Depth and posture
 
@@ -278,6 +286,20 @@ for the July 1 and 5 pairs. Read compact UTC times as HH:MMSS.
 Appendix C describes the magnetometer concern that informed our choice
 of pitch. © TNO, all rights reserved. No reports or positions included.
 Same 2017 report as [#101](https://github.com/DenisSergeevitch/whales2human/pull/101).
+
+## S237M Newborn contacts
+
+**Alaa Maalouf, Joseph DelPreto, Maxime Lucas, Simone Poetto, Jacob Andreas, Antonio Torralba, Shane Gero, Giovanni Petri, Daniela Rus and David F. Gruber** (2026).
+[Cooperation by non-kin during birth underpins sperm whale social complexity](https://doi.org/10.1126/science.ady9280),
+*Science*. Credit Project CETI, the Dominica Sperm Whale Project
+and the authors for the field observations, image processing,
+identifications and contact definition. [Accepted manuscript](https://nul.repository.guildhe.ac.uk/id/eprint/2887/)
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
+SHA-256 `8362ef3aa5ee34d59798df95f318f57b873a36b1113f38ebe309c3f3eccd8df0`.
+[T-237](theories/failed/newborn-contact.md) extracts the smoothed
+counts and missing observations in Figure S8D, page 30 of the PDF.
+See Methods for the 20-pixel rule. Same 8 July 2023 birth as S05.
+No raw tracks, photographs or recordings included.
 
 ## S117A Azores audit
 
