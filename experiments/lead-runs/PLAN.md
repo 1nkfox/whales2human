@@ -562,3 +562,22 @@ Count the same tags on different days as a decoy comparison. Do not
 reinterpret two non-focals or a locally unmarked caller as two identified
 whales. Keep partial or contradictory readings even if the chronology
 of a few repeated starts does agree.
+
+## Whole context of the paired episode and high-confidence alternatives
+
+After first seeing an earlier five-pair sequence with the opposite leader
+on the same devices, inspect all 23 marks of sw091b002_13142 and its
+alternate view, and separately all 12 on sw091b002_13101. The raw clock
+gap between these blocks is about 13 seconds. Never bridge the two or
+skip the unpaired earlier call. Include the reciprocal ordinary four-pair
+March 31 sw090a001_5869 control. For each compare mark count, focal flags,
+inter-device first-click offsets, final-click offsets, local partitions,
+labels per pair and failures of a 20 ms offset spread. Explain precisely
+where the episode starts and where older context stops being continuous.
+
+For every S19A observed transition preserve a recipe for an auditable
+locator-level summary, separating previous leader, retention and time
+coverage; no original timing series in the public contribution. Verify
+the exact shifts by comparing the fast and full window builders at
+interior and edge phases, and the integrated expectation with midpoint
+quadrature that does not know analytical breakpoints.
