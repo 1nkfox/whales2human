@@ -45,6 +45,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #126](https://github.com/DenisSergeevitch/whales2human/pull/126) | [T-126](theories/current/coda-sonar.md) | [S62R](#s62r-remote-codas), [S120](#s120-dominica-pulse-intervals) · Join twelve names from [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) and [#120](https://github.com/DenisSergeevitch/whales2human/pull/120). Check raw forecasts, clip coverage, clocks and sample reuse. |
 | 2026-12-20 | @vezmenov · [PR #129](https://github.com/DenisSergeevitch/whales2human/pull/129) | [T-129](theories/current/role-free.md) | [S01](#s01-dominica-dialogues), [S05](#s05-birth-encounter), [S62R](#s62r-remote-codas) · Recount [#104](https://github.com/DenisSergeevitch/whales2human/pull/104) on development views. Compare uniform starts and whole-train shifts. Use [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) birth and Remote timestamps without labels. |
 | 2026-12-20 | @vezmenov · [PR #151](https://github.com/DenisSergeevitch/whales2human/pull/151) | [T-151](theories/failed/duration-before-entry.md) | [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings) · Audit linked pair availability, predict duration from earlier openings and history. Reuse T-58 views and T02 sheets. |
+| 2026-12-20 | @ildarshidullin-png · [#228](https://github.com/DenisSergeevitch/whales2human/pull/228) | [T-228](theories/failed/stroke-dip.md) | Reuse [S160W](#s160w-norway-2019-paired-tags) from [#160](https://github.com/DenisSergeevitch/whales2human/pull/160). Score brief stroke dips on four pairs, rotate earlier buzz cues and bound positive adjustments. |
 | 2026-12-20 | @ildarshidullin-png · [#119](https://github.com/DenisSergeevitch/whales2human/pull/119) | [T-119](theories/failed/buzz-peaks.md) | Reuse [S101B](#s101b-buzz-tables), [S101T](#s101t-paired-tag-times) and [S95T](#s95t-norway-deployment-clocks) from [#101](https://github.com/DenisSergeevitch/whales2human/pull/101) and [#95](https://github.com/DenisSergeevitch/whales2human/pull/95). Correct attachment labels using [S148M](#s148m-norwegian-minute-records) via [#148](https://github.com/DenisSergeevitch/whales2human/pull/148). Reselect earlier buzzes and retest peak counts against pitch variation, timing controls and hindsight bounds. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
@@ -294,6 +295,30 @@ Same 2017 report as [#101](https://github.com/DenisSergeevitch/whales2human/pull
 ## S-LR Coverage search
 
 The [manual source search](experiments/lead-runs/search.md) identifies the papers, authors and relevant figures or releases for Mauritius, Tyler Schulz's dissertation and instrumentation leads. Inspected for availability of attributable consecutive social codas only, no material republished and no observations scored. Reuse [S08](#s08-hawaiian-array) and [S09](#s09-whalesonic) as archive leads. The [NOAA Ocean Service](https://oceanservice.noaa.gov/facts/sound.html) approximate speed of sound in water is used only to express a path difference at 1,500 m/s. Accessed 20 December 2026.
+
+## S160W Norway 2019 paired tags
+
+Paul J. Wensveen, Saana Isojunno, Petter H. Kvadsheim, Frans-Peter
+A. Lam, Charlotte Curé, Alexander M. von Benda-Beckmann and Patrick
+J. O. Miller, [Distance matters to sperm whales. Behavioural disturbance in response to both sonar received level and source distance](https://doi.org/10.1016/j.marpolbul.2025.117742),
+*Marine Pollution Bulletin* 214 (2025), 117742.
+[Field methods and Tables 1–2](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/31812/Wensveen_2025_MPB_Distance-matters-to-sperm-whales_CC.pdf?sequence=1).
+Article CC BY 4.0. The 3S-2019-OPS teams deployed the tags and
+identified the animals. The study team audited buzz starts from
+recordings and spectrograms and derived depth, stroke and exposure
+measures. Credit @vezmenov in [#160](https://github.com/DenisSergeevitch/whales2human/pull/160)
+for the source ID, group selection and time convention.
+
+- [Supplementary_data.Rdata](https://github.com/PaulWens/sperm-whale-RL-v-Distance/blob/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata),
+  SHA-256 `aba021b76f73f759ac98bc435e85faaca4320812a3526502917365b6cbdbd7b8`.
+  [T-228](theories/failed/stroke-dip.md) uses `mtab` identifiers,
+  datetime, depth_first, fluken, BUZZ_pres, DW_2h, UPAS_2h, TS and
+  the fitBool_baseline mask for experiments 1, 3–6, 8 and 9.
+  We derive two-minute stroke changes and cross-tag probabilities.
+- [Field mapping](https://github.com/PaulWens/sperm-whale-RL-v-Distance/blob/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_code.R#L1-L23)
+  for reference only. No supplied code executed. Separate file
+  license unconfirmed. Only links, derived summaries and example
+  locators are included.
 
 ## S148M Norwegian minute records
 

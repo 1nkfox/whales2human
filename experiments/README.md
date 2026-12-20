@@ -789,6 +789,53 @@ in seconds, baseline and updated quick probabilities, and Brier
 saving. Audio rows give recording, row pair, minimum within-series
 and maximum between-series correlations. Remote sheets have no header.
 
+## Brief stroke dip
+
+[T-228](../theories/failed/stroke-dip.md) · [Plan and checks](stroke-dip-plan.md)
+· [Scorer](stroke_dip.py). Use only the [S160W archive](../SOURCES.md#s160w-norway-2019-paired-tags).
+From the root with Python 3.14.7 on macOS, no manual annotation.
+
+```sh
+D="$(mktemp -d)"
+curl -fsSL --retry 2 'https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata' -o "$D/Supplementary_data.Rdata"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install --only-binary=:all: rdata==1.1.0 numpy==2.5.5 pandas==3.1.2 xarray==2026.12.0
+"$P" -I experiments/stroke_dip.py "$D/Supplementary_data.Rdata"
+"$P" -I experiments/stroke_dip.py "$D/Supplementary_data.Rdata" --pairs --details
+```
+
+The first run uses only unpaired development records. Expect 201
+dips in 2,368 cases. The second includes the four paired experiments,
+all now used. The script checks the input digest, parses the table
+without running R and prints sequential exclusions per tag. The
+`scores` columns give training prevalence, development-only history,
+paired history, context and context with the buzz adjustment.
+
+For `test 0` expect 2,603 forecasts, 235 dips, 889 marked starts,
+Brier .081552180 → .081740145, 1,635 closer, 968 worse, rotation
+tail .446. `test -60` and `test 60` rebuild both directions with the
+donor clock shifted. The post hoc bound on the nominal rows gives
+a maximum saving below 0.000123% and the tighter check gives the
+minimum at zero weight.
+
+Omit `--details` to suppress individual forecasts. Each `case` line
+gives donor shift (seconds), experiment, B tag, B row and A row
+(one-based mtab positions in original order), seconds since the
+A minute ended, A flag, four B counts starting two minutes before
+prediction, event, development history forecast, paired history
+forecast, context, predicted flag probability, adjusted forecast
+and the two primary losses. At `case 0 1 241a 392 1726`, the counts
+are 10, 9, 7, 3. No dip with recovery. The adjustment raised the
+probability from .064282 to .078623.
+
+A second implementation used integer microseconds, calendar joins
+and iteratively reweighted least squares with augmented rows. All
+2,603 primary, 2,611 earlier-clock and 2,595 later-clock pairs
+matched, as did outcomes and five fitted probabilities within 10⁻¹².
+A separate rotation replay gave the same 445 of 999. These are checks
+on the same records. The commands run the published scorer.
+
 ## Buzz peaks and pitch
 
 [T-119](../theories/failed/buzz-peaks.md) · [Plan and correction](buzz-peaks-plan.md)

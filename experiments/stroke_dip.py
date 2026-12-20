@@ -209,7 +209,11 @@ def bound(d, tolerance=1e-7):
     w = weights(d)
     y, base, residual = d.y.to_numpy(), d.base.to_numpy(), d.resid.to_numpy()
     assert np.all(residual != 0)
-    left = (sigmoid(base)-y)**2
+
+    def loss(x):
+        return (sigmoid(base+x*residual)-y)**2
+
+    left = loss(0)
     right = (d.flag.to_numpy()-y)**2  # limit as coefficient goes to infinity
     best, at = min((w @ left, 0.), (w @ right, np.inf))
     lower = best
@@ -221,12 +225,40 @@ def bound(d, tolerance=1e-7):
             lower = min(lower, optimistic)
             continue
         mid = max(1., 2*a) if np.isinf(b) else (a+b)/2
-        lm = (sigmoid(base + mid*residual)-y)**2
+        lm = loss(mid)
         best, at = min((best, at), (w @ lm, mid))
         stack.extend([(mid, b, lm, lb), (a, mid, la, lm)])
     assert lower <= best + 1e-14 and best-lower <= tolerance + 1e-14
     print("hindsight loss", lower, best, "attained at", at,
           "max saving (%)", 100*(1-best/(w @ left)), 100*(1-lower/(w @ left)))
+
+    # Follow-up to the coarse enclosure. A logistic p has |p'| <= |r|/4
+    # and |p''| <= r²/4. Hence |((p-y)²)''| <= 5 r²/8 on the whole line.
+    p = sigmoid(base)
+    slope = (2 * w) @ ((p-y)*p*(1-p)*residual)
+    curvature = (0.625 * w) @ (residual**2)
+    if slope <= 0:
+        return
+    edge = slope/curvature  # increasing loss between zero and edge
+    stack = [(edge, np.inf, loss(edge), right)]
+    margin = np.inf
+    intervals = 0
+    reference = w @ left
+    while stack:
+        a, b, la, lb = stack.pop()
+        gap = w @ np.minimum(la, lb) - reference
+        if gap > 1e-11:
+            margin = min(margin, gap)
+            intervals += 1
+            continue
+        if b-a < 1e-12 or a > 1e6:
+            print("near-zero check inconclusive")
+            return
+        mid = max(1., 2*a) if np.isinf(b) else (a+b)/2
+        lm = loss(mid)
+        stack.extend([(mid, b, lm, lb), (a, mid, la, lm)])
+    print("slope", slope, "curvature bound", curvature, "edge", edge,
+          "remaining intervals", intervals, "minimum excess bound", margin)
 
 
 def main():
