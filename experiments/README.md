@@ -130,6 +130,66 @@ python3 -m venv "$D/overlap-env"
 
 [Plan and checks](overlap-plan.md). Expect 38 tagged pairs, 24 complete (12 vs 12 breaks) and 382 birth pairs, 181 complete (120 vs 125). Each `pair` line gives date, recording, recipient row, click number, entrant row, reference row, entrant lead in ms, exposed and reference outcomes, then the earlier check if possible. Rows include the header. One means a break. `end` and `conflict` are unknown. A separate local recount using full timestamp arrays and a direct match search agreed on all 420 pairs and their outcomes. No manual matching required.
 
+## Two-buoy pace test
+
+[Plan](array-pace-plan.md) · [analysis](array_pace.py) · [result](../theories/current/array-pace.md).
+Use [S09](../SOURCES.md#s09-whalesonic). Place the six original HDF5
+files named in the [sample manifest](array-pace.sha256) in an external
+directory `D`, or use the [optional range reader](array_download.py)
+below with curl. It requests selected chunks from ETH, stores about
+3.1 GB of decoded arrays outside the checkout and skips existing files.
+The analysis validates every slice. Tested on Python 3.14.8.
+
+```sh
+python3 -m venv "$D/array-env"
+P="$D/array-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 h5py==3.16.0
+# Omit both download commands if using complete local HDF5 files.
+"$P" -I experiments/array_download.py "$D"
+"$P" -I experiments/array_download.py "$D" --transfer
+"$P" -I experiments/array_pace.py "$D" --details
+"$P" -I experiments/array_pace.py "$D" --transfer --details
+"$P" -I experiments/array_pace.py "$D" --reset --details
+"$P" -I experiments/array_pace.py "$D" --transfer --reset --details
+```
+
+Manifest keys are the recording stem, recorder, start second and length
+in seconds. Hash the C-order little-endian float32 sample bytes, channel
+order Tetra-A, B, C, Top under `recorders/Rec-*/channels`, 100 kHz,
+before filtering and without an array header. Each `trial` line reports
+date, minute start in seconds, two local path IDs, latest A, B anchor,
+B return, two witness offsets, observed and baseline gaps, A and B
+fractional changes, full witness flag and witness return. Times and
+gaps after path IDs are sample indices or differences within the minute.
+Offsets are witness minus primary, measured at latest A and estimated
+from B history. Expect 32 development and 25 transfer cases, transfer
+MAE 45.340 → 45.955 ms, rotation tail .691. The optional reset changes
+coverage, leaving the same scored cases.
+
+## Entry and movement
+
+[Plan](entry-motion-plan.md) · [analysis](entry_motion.py) · [results](../theories/current/entry-motion.md).
+Keep `D` outside the checkout. Use the [S01 dialogues](#start-with-one-file).
+From [S06 v2](../SOURCES.md#s06-depth-and-posture) put eight MAT files
+in `$D/S06`. Their names are `sw14_106aprh10.mat` and the corresponding
+files for 14_114b, 14_119b, 15_061b, 15_078a, 15_085a, 15_090b and
+16_103a. Add the [S19A](../SOURCES.md#s19a-retagged-deployment) CSV.
+Every input is SHA-256 checked. Tested on Python 3.14.8.
+
+```sh
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -m venv "$D/motion-env"
+"$D/motion-env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1
+"$D/motion-env/bin/python" -I experiments/entry_motion.py "$D" --details
+```
+
+Expect 399 development and 15 transfer cases, savings −.004194
+and +.007085, refitted rotation tails .881 and .033. The conditional
+transfer tail is 2/10. Each `trial` line gives tag, REC, wearer and
+other CSV rows (one-based with header), seconds since other start,
+observed log movement, baseline, update and squared-error saving.
+Offsets in samples label the earlier-motion and clock controls.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
