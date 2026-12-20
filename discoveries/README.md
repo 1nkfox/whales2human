@@ -8,5 +8,6 @@ A **coda** is a short pattern of clicks. A **gap** is the interval from one clic
 | [W02](dive.md) | How long the caller stays submerged | Exploratory, seven dates | All 45 decisions, movement comparison and original sensor replay for the selected events |
 | [W03](paired-starts.md) | When two voices can start a different rhythm | A timing bound in selected cases | 19 derived pairs, an exception and rotations within recordings |
 | [W04](fourth-click.md) | Whether a call will reach seven clicks | Stronger in the Caribbean sample | Counts by date, coverage and matched openings |
+| [Galápagos cross-era](galapagos-cross-era.md) | Whether the short-coda signature is stable across 36 years and two teams | Structural (T-201), reanalysis | Length/pace by clan, clan-envelope test, W01 ceiling share in both eras |
 
 Some findings predict recorded structure. Others describe the caller's own behavior. The [recipient question](../theories/current/dive-intention.md) remains open. See [unsuccessful tests](../theories/failed/) before proposing a new experiment.

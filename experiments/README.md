@@ -118,6 +118,33 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Galapagos cross-era
+
+[Plan](galapagos-cross-era-plan.md) · [analysis](galapagos_cross_era.py) · [independent check](galapagos_cross_era_check.py) · [result](../discoveries/galapagos-cross-era.md).
+[T-201](https://github.com/DenisSergeevitch/whales2human/pull/201) compares
+[S02](../SOURCES.md#s02-pacific-codas) Galápagos (`GAL`, 1978–2014) with
+[S03](../SOURCES.md#s03-galapagos-codas) Galápagos (2023): is the short-coda
+signature stable, and is S03 within the S02 clan envelope? The W01 rule is unchanged.
+Both CSVs under the external `D`; SHA-256 checked. Standard library only, Python 3.11+.
+
+```sh
+python3 -I experiments/galapagos_cross_era.py --pacific "$D/S02/pacific_coda_data.csv" \
+    --galapagos "$D/S03/codasp.galapagos.20260423.csv" \
+    --csv experiments/galapagos-cross-era-by-group.csv --boot 10000 --seed 201
+python3 -I experiments/galapagos_cross_era_check.py --pacific "$D/S02/pacific_coda_data.csv" \
+    --galapagos "$D/S03/codasp.galapagos.20260423.csv"
+```
+
+Expect S02 GAL n=10959 (median 6 clicks, ≥9 fraction 0.136, median gap1 195.3 ms) and
+S03 n=687 (median 5, ≥9 0.083, gap1 114.4 ms). `Gate 1 ... True`; `frozen verdict:
+consistent with clan mix` (S03 median 5 ∈ [4,7], ≥9 0.083 ∈ [0.042,0.179], gap1
+114.4 ∈ [65.2,251.0]). Date-bootstrap S03−S02GAL ≥9 fraction diff −0.053, CI
+[−0.088,−0.018]. W01 cross-era: S02 GAL eligible 164, within-two 113/121, ≤11 ceiling
+pool 122/164 (74.4%); S03 eligible 18, within-two 10/13, ceiling pool 13/18 (72.2%).
+The check prints `OK: independent recount agrees on every decisive count.` The
+derived [per-group table](galapagos-cross-era-by-group.csv) holds the length/pace
+summaries. No manual steps; no source rows republished.
+
 ## Third click forecast
 
 [T-88](../theories/failed/third-click.md) uses the [S01 file above](#start-with-one-file), checked by SHA-256. Use Python 3.11+ with the standard library. Run from the repository root, with `D` still set as above.
