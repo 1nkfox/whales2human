@@ -16,6 +16,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @DenisSergeevitch · launch | [F01](theories/failed/rapid-invitation.md) | [S08](#s08-hawaiian-array), [S09](#s09-whalesonic), [S10](#s10-crow-study) · Field audio and methodological inspiration |
 | 2026-12-20 | @DenisSergeevitch · launch | [Current theories](theories/current/) and [README](README.md) | S01–S10 as linked above, [S11](#s11-cover) for artwork |
 | 2026-12-20 | @DenisSergeevitch · direct maintainer update | [Agent instructions and cover](LOG.md#contributions) | [S11](#s11-cover) · Restored the illustration for high-density displays. [S12](#s12-autoresearch) · Adapted the research loop for agents. No new whale data. |
+| 2026-12-20 | [@weals-theater](https://github.com/weals-theater) · [#83](https://github.com/DenisSergeevitch/whales2human/pull/83) | [T-83](experiments/waveforms-report.md), Q17–20 | [S07](#s07-wham-clips) · Searched 1,501 WAVs for identical samples, grouped overlaps, measured pulse shape and level, and tested returns using stereo delays. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -58,6 +59,8 @@ We aligned 10 Hz pressure and orientation measurements with S01. We filtered dep
 ## S07 WhAM clips
 
 **Orr Paradise, Pranav Muralikrishnan, Liangyuan Chen, Hugo Flores García, Bryan Pardo, Roee Diamant, David F. Gruber, Shane Gero and Shafi Goldwasser**. [WhAM](https://arxiv.org/abs/2512.02206), NeurIPS 2025. Audio collected by the [Dominica Sperm Whale Project](https://www.thespermwhaleproject.org/). [DSWP dataset](https://huggingface.co/datasets/orrp/DSWP), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). W04 uses our reassignment of a quieter, overlapping series in stereo clip `1301.wav`. No sound is redistributed.
+
+[T-83](experiments/waveforms-report.md) reuses 1301 and adds the remaining 1,500 files from the [pinned DSWP release](https://huggingface.co/datasets/orrp/DSWP/tree/a2e5d6dd02fc60343e1288c33314e14e8b7aa5be). The [replay](experiments/waveforms-report.md#reproduction-and-credit) verifies checksums and generates overlap groups. We excluded the shared 1301/1326 group from the three follow-up analyses. File dates and identities are unavailable.
 
 ## S08 Hawaiian array
 
