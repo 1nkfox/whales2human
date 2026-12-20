@@ -6,7 +6,7 @@ Standard library only. Times are in seconds. The plan is moved-boundary-plan.md.
 import argparse
 import importlib.util
 from bisect import bisect_right
-from collections import defaultdict
+from collections import Counter, defaultdict
 from csv import DictReader
 from decimal import Decimal
 from itertools import accumulate
@@ -207,6 +207,16 @@ def analyse(source, path, details):
     cut_forecasts = [(by_row[c.row], k, [by_row[p.row] for p in ps]) for c, k, ps in forecasts]
     show("planted cuts, before joining", score(cut_forecasts, lambda c, k: cut_tracks.remaining(c, k, 0)))
     show("planted cuts, joined at 600 ms", score(cut_forecasts, lambda c, k: cut_tracks.remaining(c, k, PRIMARY)))
+
+    slots = Counter(p for _, _, ps in forecasts for p in ps)
+    kept_share = {}
+    for drop in chosen:
+        fewer = match([c for c in chosen if c is not drop])
+        kept_share[drop] = score(fewer, same(PRIMARY))[5] / score(fewer, same(0))[5]
+    worst = min(kept_share, key=kept_share.get)
+    print(f"  reused peers (post hoc): {len(slots)} calls fill {slots.total()} places. Without row "
+          f"{worst.row} ({slots[worst]} places) the gain kept is {kept_share[worst]:.1%}. "
+          f"Below 80% in {sum(v < .8 - EPS for v in kept_share.values())} of {len(chosen)} deletions")
 
     silences = []
     for c, k, _ in forecasts:

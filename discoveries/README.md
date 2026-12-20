@@ -5,6 +5,7 @@ A **coda** is a short pattern of clicks. A **gap** is the interval from one clic
 | Record | Prediction | Status | What you can inspect |
 | --- | --- | --- | --- |
 | [W01](closing.md) | How soon a rapid sequence ends | Transferred across collections | Raw annotation replay, same-date controls, abstentions |
+| [T03](moved-boundary.md) | Whether W01 depends on where calls were cut | Holds in Dominica, unresolved at the birth | Rejoined rows, every flipped case, threshold sweep |
 | [W02](dive.md) | How long the caller stays submerged | Exploratory, seven dates | All 45 decisions, movement comparison and original sensor replay for the selected events |
 | [W03](paired-starts.md) | When two voices can start a different rhythm | A timing bound in selected cases | 19 derived pairs, an exception and rotations within recordings |
 | [W04](fourth-click.md) | Whether a call will reach seven clicks | Stronger in the Caribbean sample | Counts by date, coverage and matched openings |

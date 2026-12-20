@@ -39,4 +39,6 @@ The Pacific comparison shrinks to **86.3% versus 70.8%** when all 28 matched dat
 
 We can forecast how the annotation ends. Consistent rules for cutting a recording into calls could help generate the result. A tenth of a second is a useful threshold to test. We have no evidence for a strict biological boundary or a word meaning “finished.”
 
+[Rejoining rows](moved-boundary.md) less than 600 ms apart leaves gains over peers of +18.33 in Dominica (from +19.33) and +24.00 at the birth (from +29.83). The raw birth score falls from 79/84 to 64/84, and one reused comparison call decides whether the birth passes.
+
 [Run this from original tables](../experiments/README.md#start-with-one-file) · [Why the exact prediction failed](../theories/failed/one-click-left.md) · [Test the boundary](../theories/current/endings.md)

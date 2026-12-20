@@ -4,6 +4,8 @@
 
 This is a good first project for someone who has access to a new, independently annotated collection. The [fourth-click result](../../discoveries/fourth-click.md) is vulnerable to the same problem when two voices overlap.
 
+[Moving the boundary](../../discoveries/moved-boundary.md) in [PR #107](https://github.com/DenisSergeevitch/whales2human/pull/107) tested one part of this. W01 held in Dominica after rejoining rows less than 600 ms apart. The birth encounter is unresolved. Clicks that nobody marked remain untested.
+
 ## Proposed test
 
 Use the [100 ms rule](../../discoveries/closing.md#try-it-by-ear-or-by-hand) unchanged. Find a separate recording with enough sound after the supposed ending to establish whether another click belongs to the same train. Keep a second annotator blind to the rule and existing boundary. Record uncertainty, overlap and plausible echoes. If a click cannot be assigned, show the range of scores over the plausible readings.
