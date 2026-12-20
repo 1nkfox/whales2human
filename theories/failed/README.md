@@ -13,6 +13,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-88 · A late third click predicts another](third-click.md) | The best shared weight could save only 0.14 ms on seven development dates and 0.86 ms on four transfer dates. | Check whether a whole stretch runs late before inferring turn-by-turn following. |
 | [T-18 · Raise the movement forecast after five fast clicks](acceleration.md) | The fixed +25% adjustment improved 26 forecasts and worsened 38 across 64 fast openings. | Fitting the effect across all 376 eligible cases barely changed average error. |
 | [W03 · Similar waves establish a direct path](vertical-order.md) | A high-correlation match exceeded the full array travel time. | Screen assignments against physical bounds before scoring responses. |
+| [T-114 · The other voice helps fill a missing coda](masked.md) | Adding the other rhythms increased full-series error on all three transfer dates. | Test completed calls only against persistence. [#114](https://github.com/DenisSergeevitch/whales2human/pull/114) · @weals-theater |
 | [T-82 · Today’s companion predicts later rhythm](later-repertoire.md) | The early advantage reversed, even in the same unit. | Check repeated short lags against both animals’ histories. |
 | [T-95 · Other whales’ recent feeding buzzes improve a forecast](shared-foraging.md) | Error increased on two of three recipients and overall. | Independent tag clocks and a full minute between donor data and target. |
 | [T-189 · An identity coda brings the other whale's next coda sooner](identity-reply.md) | Adding the 1+1+3 label changed date-averaged log error by −0.0007 over seven dates (349/1,000 shuffles did as well). The fitted effect pointed the wrong way in all seven folds. The 2023 encounter was flat at +0.0002. | The recipient's own recency and pace already carry the short raw medians. Compare the same caller within one bout on paired tags. |
@@ -20,5 +21,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T02 - Follow the other opening](gap-change.md) | Moving halfway toward the other gap change raised error on both dates. | Compare with shrinking the prior change toward zero. |
 | [T01 · Follow the buzz depth](buzz-depth.md) | Error rose by 2.85 m on one day. | Keep the opposite result on the smallest recipient sample. |
 | [T-108 · Another entry predicts an early start](early-entry.md) | Brier error rose on six of seven development dates. Two qualifying transfer entries had uncertain sources. | Fix the horizon on the recipient’s clock and check assignment against timing-only labels. |
+| [T-117 · Another role comes in next](azores-turn.md) | The switch rule lost on nine Caribbean dates and on 21 Azores transitions. | Check pooled roles and long runs before attributing a turn to another animal. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
