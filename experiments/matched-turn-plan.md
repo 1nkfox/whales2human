@@ -116,3 +116,25 @@ both acoustic prefixes so it deliberately looks ahead. Compare
 absolute gains in squared log units. Print sign-flip tails for gains
 at least as large as observed. Overlapping training folds limit
 their interpretation.
+
+## After development, before 103a
+
+At `ab1ca34`, 245 forecasts on seven dates improved .43086919 →
+.39816914 (7.59%), rotation tail .012, sign tail .0391. All date
+deletions gained against separate openings, though without 061b both
+models lost to movement. Pulse-separated gain was just 1.49% (160
+cases). Of 210 cases with a second B, using that older match gave
+.39146340 against .38940641 for the latest. The gain over the older
+call is small compared with the apparent effect. Keep all rules.
+
+Challenge specificity on those common cases. First flip whole REC
+differences between the two fixed match errors (999 random sign
+patterns, seed 3802, one-sided add-one tail). Then give the older
+call equal opportunity to learn. On the common sample add its three
+log gaps to the separate model. Compare that baseline with adding
+the older similarity, adding the latest, or adding both, refitting
+each on the same folds. A latest-specific interpretation should
+improve on older alone by ≥2% with latest alone and have a positive
+incremental effect in the joint fit. A tail above .05 limits evidence
+for specificity. Show these exploratory challenges separately from
+the original decision. No rescue by changing the horizon or threshold.
