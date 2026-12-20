@@ -190,6 +190,36 @@ other CSV rows (one-based with header), seconds since other start,
 observed log movement, baseline, update and squared-error saving.
 Offsets in samples label the earlier-motion and clock controls.
 
+## Vertical array
+
+[Plan](vertical-plan.md) · [detector](vertical.py) · [independent check](vertical_check.py) · [result](../theories/failed/vertical-order.md).
+Download the `mergedwav` files from [S06 v2](../SOURCES.md#s06-depth-and-posture)
+into an external directory `D` with the [original names](vertical.sha256).
+The scripts check SHA-256 before opening audio. File 005 alone suffices
+for the short check. All 30 take about 5.15 GB. Tested on Python 3.14.8.
+
+```sh
+python3 -m venv "$D/vertical-env"
+P="$D/vertical-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+"$P" -I experiments/vertical_check.py "$D" --file 5
+"$P" -I experiments/vertical.py "$D" --file 5 --details
+# Full deployment
+"$P" -I experiments/vertical.py "$D" --details
+"$P" -I experiments/vertical_check.py "$D"
+"$P" -I experiments/vertical.py "$D" --details --without-geometry
+```
+
+Expect file 005 span 59.6701 ms at full rate, 59.6667 ms in the
+detector. Full run 28 files with channel 2 zero, 2,699 matches, 1,432
+geometry vetoes, one series, no pair. Ignoring geometry gives eight
+series, still no eligible pair. Peak indices and lag vectors in
+`train`, `wide` and `strong` rows are zero-based 72 kHz samples within
+file, channels 1, 3, 4, 5 relative to 3. The next entries are signs
+for 1, 4 and 5, minimum absolute correlation, largest absolute rival
+and span in milliseconds. Use `--file` only for individual checks.
+Rotations are informative only with at least two eligible series.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
