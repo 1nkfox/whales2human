@@ -48,6 +48,8 @@ grep '  S04/' experiments/inputs.sha256 | (cd "$D" && shasum -a 256 -c -)
 
 ## Which recordings count
 
+Check registered view keys and overlaps before scoring with the [encounter register](../tools/encounter-register.md). It covers a subset of known archives. Verify other dates against source records and open PRs.
+
 The [Dominica dialogue file](../SOURCES.md#s01-dominica-dialogues) has 13 dates. Its development dates are 2014-04-16, 2014-04-24, 2014-04-29, 2015-03-02, 2015-03-19, 2015-03-26 and 2015-03-31. The six remaining dates from 2015-04-01 onward have already been scored. [F04](../theories/failed/dive-state.md) preserves the result. They cannot provide another unseen test. Do not select settings on them.
 
 One event can appear on multiple tags. W01 keeps the first view of equal-length Dominica or May sequences whose gaps differ by less than 2 ms on different recorders that day. A study assigning calls to wearers must instead exclude disputed credits. Never count multiple views as independent evidence. The dialogue table is a partial annotation. An empty interval cannot establish silence.
