@@ -86,4 +86,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #237](https://github.com/DenisSergeevitch/whales2human/pull/237). No discovery changed. The [group contact forecast](theories/failed/newborn-contact.md) broke even with recent history on one filmed birth. W02 concerned the caller’s dive.*
 
+*Reviewed 2026-12-20 in [#242](https://github.com/DenisSergeevitch/whales2human/pull/242). No discovery changed. In [the continuation test](theories/failed/next-click-mark.md) neither phase nor pace reached the required gain over B’s history.*
+
+*Reviewed 2026-12-20 in [#246](https://github.com/DenisSergeevitch/whales2human/pull/246). No discovery changed. [Paired buzz endings](theories/current/buzz-ends.md) lacked ten matched positive decisions on any date. A 300 ms clock shift reversed the July 5 difference.*
+
 *Reviewed 2026-12-20 in [#131](https://github.com/DenisSergeevitch/whales2human/pull/131). No discovery changed. The [matched-reply](theories/failed/matched-reply.md) test is inconclusive after review. The annotations cannot show that the other whale was silent, so the earlier failed verdict is withdrawn. Nothing supports the hypothesis. Earlier: in [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) the [quick opening test](theories/current/paired-opening.md) lacked support across dates. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
