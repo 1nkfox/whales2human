@@ -1,0 +1,61 @@
+# Transfer the fixed movement forecast in #18 to six later dates
+
+@TeaOwl, exploratory. I read #18 including its negative development
+scores, inspected S01 labels and the S06 inventory, and know earlier
+project results including F04 and paired-tag checks. No movement
+scores for this transfer inspected. All dates are spent. The six
+later dates are disjoint from the training dates in #18.
+
+## Frozen comparison
+
+Use the [original rule](https://github.com/DenisSamilton/whales2human/blob/bd2eb29d43b1da9a8bc95af03e8b472b3f825f5e/experiments/acceleration-plan.md).
+Predict the natural log of population SD of acceleration magnitude
+on B from one to eleven seconds after A's fifth click arrives at B's
+tag. Add log(1.25) when the first four intervals sum to less than
+0.5 s. Shared activity and B already moving could explain any gain.
+
+Train once on all seven #18 tags 106a 114b 119a 061b 078a 085a
+090a. Check the 376-event leave-date-out development replay first.
+Freeze the program before later scoring. Use one view per subsequent
+S01 date, 091a 097a 100b 115b 133b 134a. Keep role 1 as presumed B,
+all other local roles as potential A. No inference about source
+identity or perception. Additional attribution check excludes test
+openings matching any role 1 five-click prefix on another tag that
+day within 2 ms per gap, independent of clock. This deliberately
+also removes possible real donors. Do not use other views as trials.
+
+Reconstruct S01 clicks by decimal addition. In fifth-arrival order
+then CSV order exclude other marks within 5 ms of any opening click
+observed by the fifth. Exclude earlier five-click openings starting
+within one second with all gaps within 2 ms. Take at most one
+forecast per 12 seconds before coverage checks. As in #18 use the
+release limits minus 30 s on training dates. On later dates require
+available sensor windows. Also check cases with pressure above 5 m
+at onset for tag attachment sensitivity.
+
+Use S06 native sampling rate and floor time times rate. Extend the
+10 Hz convention by rounding offsets to nearest sample (half up).
+Keep usable windows at nominal time and +/-0.5 s. Require finite
+features and positive SDs. Use log SD in two consecutive ten-second
+windows from 21 to 1 seconds before onset, mean pressure and pitch
+in each half of the latter window, plus counts of B and other
+annotated starts in the preceding [-21,-1) seconds. Standardize on
+training only. Ridge penalty 10 with unpenalized intercept.
+
+## Disproof
+
+Compare equal-date squared log error. Report date and event counts,
+wins, misses, exclusions, leave-one-date-out ranges and an individual
+counterexample. Require at least three dates with a fast opening
+and ten fast openings overall. Otherwise inconclusive. Retire the
+transfer for nonpositive savings at adequate coverage. A lead must
+also survive deleting each date, both clock shifts, attribution and
+attachment checks and beat the mean of all nonzero rotations of
+fast flags in time order per test date (singletons unchanged).
+Check SD growth before onset and repeat without already rising B
+activity. A single whale's body movement proxy cannot establish a
+response. Verify independently from source rows and sensors.
+
+Run python -I experiments/later_motion.py DATA --rows using S01
+and S06 v2 with NumPy and SciPy. Print training replay, test
+locators, errors, controls and omissions.
