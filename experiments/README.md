@@ -83,6 +83,25 @@ python3 -I experiments/paired_starts.py
 
 The script rotates outcomes cyclically within each recording, preserving their order. Expect **3/4 versus 0/15**, a mean of 0.98 among the four under rotation, and **3/8** at 300 ms. The rotation replay takes the acoustic analysis as input. A new interpretation of the tracks should preserve the original scoring alongside the proposed change.
 
+## Overlapping clicks
+
+[T-22](../theories/failed/click-separation.md) forecasts the next mark during overlapping calls. See the [original rule and later checks](separation-plan.md). From the repository root, use the [S01 CSV](#start-with-one-file) and all 27 [S04 worksheets](#other-recordings) above. For the separate encounter save the [S05 CSV](../SOURCES.md#s05-birth-encounter) as `$D/S05/Haifa_annotations.csv`. For the earlier movement check place the seven [S06](../SOURCES.md#s06-depth-and-posture) files for 106a, 114b, 119a, 061b, 078a, 085a and 090a in `$D/S06`. Keep original names and bytes. [separation.py](separation.py) checks each input against [inputs.sha256](inputs.sha256). The only manual step is acquiring the files.
+
+```sh
+python3 -m venv "$D/separation-env"
+"$D/separation-env/bin/python" -m pip install xlrd==2.0.2 numpy==2.4.6 scipy==1.15.3
+"$D/separation-env/bin/python" -I experiments/separation.py "$D" --details --movement --birth
+```
+
+Tested with Python 3.12.14. For tagged timing alone omit both `--movement` and `--birth` and install just xlrd. Expect these two `total` rows in the full run. Each row gives issued, scored, earlier, later, wins, ties, losses, mean absolute errors in ms for keep, away and toward, then gain for away.
+
+```text
+total 136 106 47 59 43 0 63 23.09264 24.82309 22.49572 -1.73045
+total 537 490 233 257 227 0 263 41.41971 41.82252 41.69826 -0.40281
+```
+
+`--details` lists all original predictions by file, source rows (including header), click numbers starting at one, projected times relative to forecast, signed step, observed time or unknown, gain and a flag for another role's mark within 8 ms of the outcome. It also prints scores after displacing the other voice. The movement split gives 18 scored in descent and 76 otherwise.
+
 ## Fourth click
 
 [W04](../discoveries/fourth-click.md) comes with [counts by source and day](fourth-by-day.csv). Each row records the number of sharp and mild openings, the number in each group reaching seven, the matched subset and its reference. The reference is stored in sixths because a case can have one, two or three comparison calls. Divide the sum of `expected_sixths` by six.
