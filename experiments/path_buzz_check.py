@@ -43,6 +43,10 @@ def read(folder, late):
         base = raw["fitBool_baseline"][i - 1] if late else x.Session == "Baseline"
         out[tag][round(t)] = Minute(i, x.depth_first, x.fluken if late else x.fl_rate,
                                     mark, bool(base))
+    for stream in out.values():
+        # A_cut - 20 through A_cut - 1 below refer to physical rows.
+        rows = [stream[t].row for t in sorted(stream)]
+        assert rows and all(y == x + 1 for x, y in zip(rows, rows[1:]))
     return out
 
 
@@ -136,7 +140,43 @@ def fit(train, size):
     return lambda v: (v[:size] - mu) @ beta[:-1] + beta[-1]
 
 
-def verify(folder, log, transfer):
+def hindsight(records):
+    """Maximum saving from subtracting any nondecreasing f(s) with f(0)=0."""
+    sizes = Counter(pair for pair, _, _ in records)
+    for sign in (-1, 1):
+        # On each side fit a nonnegative correction magnitude by |s|.
+        bins = {}
+        for pair, s, error in records:
+            if sign * s > 0:
+                bins.setdefault(abs(s), []).append((1 / (len(sizes) * sizes[pair]), sign * error))
+        if not bins:
+            continue
+        mass, total = [], []
+        blocks = []
+        for key in sorted(bins):
+            mass.append(sum(w for w, _ in bins[key]))
+            total.append(sum(w * e for w, e in bins[key]))
+            blocks.append((mass[-1], total[-1]))
+            while len(blocks) > 1:
+                a, b = blocks[-2]
+                c, d = blocks[-1]
+                if b / a <= d / c:
+                    break
+                blocks[-2:] = [(a + c, b + d)]
+        gain = sum(max(0, t) ** 2 / w for w, t in blocks)
+        # Reconstruct each fitted value by the max-min formula over
+        # contiguous intervals containing it. Check the actual loss drop.
+        w, t = np.cumsum([0] + mass), np.cumsum([0] + total)
+        check = 0.
+        for j, key in enumerate(sorted(bins)):
+            avg = ((t[j + 1:] - t[:j + 1, None]) / (w[j + 1:] - w[:j + 1, None]))
+            correction = max(0, avg.min(axis=1).max())
+            check += sum(v * (e ** 2 - (e - correction) ** 2) for v, e in bins[key])
+        assert abs(check - gain) < 1e-8
+        print("hindsight", sign, len(bins), "distinct magnitudes, saving", f"{gain:.6f}")
+
+
+def verify(folder, log, transfer, details):
     data = read(folder, False)
     if transfer:
         data.update(read(folder, True))
@@ -149,6 +189,9 @@ def verify(folder, log, transfer):
             saved[key] = np.array(rest, dtype=float)
     training = [s for p in TRAIN for s in samples(p, data)]
     rows = []
+    records = []
+    seen = set()
+    slower = Counter()
     error = 0.
     for pair in TEST if transfer else TRAIN:
         train = [s for s in training if s.group != pair]
@@ -160,16 +203,30 @@ def verify(folder, log, transfer):
             delta = 10 * s.check[5]
             cue = base - delta
             values = s.check + [own, base, cue, base - s.y, cue - s.y]
-            diff = saved.pop(s.key) - values
+            logged = saved.pop(s.key)
+            assert logged.shape == (len(values),), s.key
+            diff = logged - values
             assert np.isfinite(diff).all() and max(abs(diff)) < 1e-7, s.key
             error = max(error, max(abs(diff)))
             losses = [(p - s.y) ** 2 for p in
                       (s.x[2], s.x[2] - delta, own, own - delta, base, cue)]
             rows.append((pair, s.rigid, losses))
-    assert not saved
+            records.append((pair, s.check[5], base - s.y))
+            seen.update(range(s.key[2] - 20, s.key[2]))
+            side = "surplus" if delta > 0 else "deficit" if delta < 0 else "tie"
+            slower[side] += int(s.y < s.x[2])
+            if details:
+                print("bound", *s.key, s.rigid, "B direction", s.x[1],
+                      "A minutes/near/marked by motion", *s.x[17:26])
+    assert rows and not saved
     print("verified", len(rows), "forecasts, max difference", f"{error:.3g}")
+    pairs = TEST if transfer else TRAIN
+    labels = {m.row: m.mark for pair in pairs for tag in pair.split("/")
+              for m in data[tag].values()}
+    print("distinct A minutes", len(seen), "marked", sum(labels[k] for k in seen))
+    print("less progress than previous minute", dict(slower))
     print("MSE before and after adjustment for continuation, B alone and context")
-    for group in [*(TEST if transfer else TRAIN), "all", "fixed", "other"]:
+    for group in [*pairs, "all", "fixed", "other"]:
         selected = [(p, k, v) for p, k, v in rows if group == "all" or p == group
                     or group == "fixed" and k == "fixed" or group == "other" and k != "fixed"]
         per_pair = [np.mean([v for p, _, v in selected if p == pair], axis=0)
@@ -177,6 +234,8 @@ def verify(folder, log, transfer):
         if per_pair:
             print(group, len(selected), dict(Counter(k for _, k, _ in selected)),
                   len(per_pair), "pairs", *(f"{v:.6f}" for v in np.mean(per_pair, axis=0)))
+    if transfer:
+        hindsight(records)
 
 
 if __name__ == "__main__":
@@ -184,5 +243,6 @@ if __name__ == "__main__":
     parser.add_argument("folder", type=Path)
     parser.add_argument("log", type=Path)
     parser.add_argument("--transfer", action="store_true")
+    parser.add_argument("--details", action="store_true", help="Show sign checks for each case")
     args = parser.parse_args()
-    verify(args.folder, args.log, args.transfer)
+    verify(args.folder, args.log, args.transfer, args.details)

@@ -138,3 +138,8 @@ on the two sides. Report both sides and compare the optimum with
 1% and with B alone. Verify with a second method. This gives the
 curve access to every outcome. It is not a forecast and cannot change
 the decision. Do not select or propose a replacement curve here.
+
+[Bound specified after transfer](https://github.com/9yocat-rgb/whales2human/commit/1178a3daede4de4fe1063a9c42a4ceb9bb462f7a).
+Savings of 10.465579 m² on deficits and 3.343802 on surpluses give
+904.655021 m² combined. That clears 1% in hindsight but still trails
+B alone. The linear cap does not extend to every monotone rule.
