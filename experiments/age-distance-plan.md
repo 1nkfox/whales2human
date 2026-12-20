@@ -126,3 +126,16 @@ even at the earliest assumed offset). Report unavailable pairs
 and re-score by earlier direction. Check how often a positive
 adjustment is available at 1570 s across the existing clock shifts.
 These are retrospective descriptions only.
+
+## After the integer shifts · fractional seconds
+
+The guarded rule saved at most .01131 lengths at integer shifts,
+the short lead .02314. [T-322](https://github.com/DenisSergeevitch/whales2human/pull/322)
+found that integer shifts missed changes in the group-contact score.
+Check both of our windows at **every** common shift in [−60, +60] s
+by scoring each file and fifth-click boundary and one point between
+successive boundaries. Report coverage, the range of savings and
+duration reaching .02 against projection, also requiring a win
+against holding. Recheck eligibility and nonzero reductions at
+1570 s for the guarded rule. Keep the original verdict and clock.
+This is a sensitivity check using outcomes already seen.
