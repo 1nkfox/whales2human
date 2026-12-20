@@ -7,7 +7,7 @@ import csv
 import hashlib
 from collections import Counter, defaultdict
 from dataclasses import dataclass
-from itertools import accumulate, combinations, product, takewhile
+from itertools import accumulate, combinations, pairwise, product, takewhile
 from math import comb, prod
 from pathlib import Path
 from random import Random
@@ -28,12 +28,15 @@ GUARD = 200_000_000
 MATCH = 2_000_000
 
 
-def verified(root, name):
+def inventory():
     manifest = Path(__file__).with_name("inputs.sha256").read_text().splitlines()
-    hashes = {path: h for h, path in map(str.split, manifest)}
+    return {path: h for h, path in map(str.split, manifest)}
+
+
+def verified(root, name):
     path = root / name
     with path.open("rb") as f:
-        if hashlib.file_digest(f, "sha256").hexdigest() != hashes[name]:
+        if hashlib.file_digest(f, "sha256").hexdigest() != inventory()[name]:
             raise ValueError(f"Unexpected data version: {name}")
     return path
 
@@ -76,13 +79,37 @@ def read_marks(path, tags):
     return days
 
 
+def may_marks(root):
+    import xlrd
+
+    days = defaultdict(list)
+    omitted = Counter()
+    for path in inventory():
+        if not path.startswith("S04/"):
+            continue
+        rec = verified(root, path).stem
+        sheet = xlrd.open_workbook(str(root / path)).sheet_by_index(0)
+        if rec == "sw140b_Coda_27" or "" in sheet.col_values(1)[1:]:
+            omitted["disputed" if rec.endswith("_27") else "unlabelled"] += sheet.nrows - 1
+            continue
+        for i in range(1, sheet.nrows):
+            row = sheet.row_values(i)
+            times = [round(t * S) for t in row[4:] if t != ""]
+            gaps = tuple(b - a for a, b in pairwise(times))
+            if row[1] not in (0, 1) or not times or any(g <= 0 for g in gaps):
+                raise ValueError(f"Check {rec} row {i+1}")
+            days[rec[:5]].append(Mark(i+1, rec, 1 if row[1] else 2, times[0], gaps))
+    print("omitted May marks", dict(omitted))
+    return days
+
+
 def disputed(day):
     bad = set()
     for a, b in combinations((m for m in day if m.role == 1 and m.gaps), 2):
         if a.rec[:6] == b.rec[:6] or len(a.gaps) != len(b.gaps):
             continue
         if all(abs(x - y) < MATCH for x, y in zip(a.gaps, b.gaps)):
-            bad.update((a.row, b.row))
+            bad.update((a, b))
     return bad
 
 
@@ -147,7 +174,7 @@ def opportunities(marks, bad, before, counts):
             counts["tie"] += 1
         elif t - a.t > 8*S or not observed:
             counts["history"] += 1
-        elif any(m.row in bad for m in recent) or (prior and prior.row in bad):
+        elif any(m in bad for m in recent) or prior in bad:
             counts["disputed_history"] += 1
         elif t - a.t - observed[-1] < GUARD:
             counts["overlap"] += 1
@@ -157,7 +184,7 @@ def opportunities(marks, bad, before, counts):
             counts["short_prefix"] += 1
         elif b is None or b.t > deadline + 8*S:
             counts["unknown"] += 1
-        elif b.row in bad or times[b.t] > 1:
+        elif b in bad or times[b.t] > 1:
             counts["ambiguous_target"] += 1
         else:
             counts["scored"] += 1
@@ -178,8 +205,8 @@ def opportunities(marks, bad, before, counts):
             yield Trial(a, cue, b, history, before(t), flags)
 
 
-def sample(root, tags, name, sensors):
-    days = read_marks(verified(root, name), tags)
+def sample(root, tags, name, sensors=False):
+    days = may_marks(root) if name == "S04" else read_marks(verified(root, name), tags)
     trials = []
     for tag in tags:
         day = days[tag[:5]]
@@ -196,8 +223,8 @@ def sample(root, tags, name, sensors):
         assert counts.total() == sum(m.role == 1 for m in view)
         print(tag, "views/selected/RECs/clicks/disputed/anchors",
               len(day), len(view), len(recs), sum(len(m.gaps)+1 for m in view),
-              sum(m.row in bad for m in view), counts.total(), dict(sorted(counts.items())))
-    assert len({x.target.row for x in trials}) == len(trials)
+              sum(m in bad for m in view), counts.total(), dict(sorted(counts.items())))
+    assert len({x.target for x in trials}) == len(trials)
     return trials
 
 
@@ -325,10 +352,12 @@ def score(rows, *, movement=False, train=None, details=False, checks=False):
             report("exclude-" + omit_flags, np.array(keep))
         # Post-score check of influence from the two smallest development days.
         report("dates-with-more-than-two", np.array([(tags == t).sum() > 2 for t in tags]))
+    elif train is not None:
+        report("exclude-FCE", np.array([set(x.flags).isdisjoint("FCE") for x in rows]))
     if details:
-        print("tag prior cue return dense early p_history p_added flags errors")
+        print("recording prior cue return dense early p_history p_added flags errors")
         for r, d, outcome, (p, q), (e, f) in zip(rows, dense, y, pair, miss):
-            print(r.tag, r.prior.row, r.cue.row, r.target.row, d, outcome,
+            print(r.cue.rec, r.prior.row, r.cue.row, r.target.row, d, outcome,
                   f"{p:.8f} {q:.8f}", r.flags or "-", ("H"*int(e) + "A"*int(f)) or "-")
 
 
@@ -337,6 +366,7 @@ def main():
     parser.add_argument("root", type=Path)
     parser.add_argument("--details", action="store_true", help="print all forecasts and misses")
     parser.add_argument("--transfer", action="store_true", help="also evaluate sw103a")
+    parser.add_argument("--may", action="store_true", help="separate two-date S04 check")
     parser.add_argument("--sensors", action="store_true", help="also repeat with S06")
     args = parser.parse_args()
     dev = sample(args.root, DEV, "S01/sperm-whale-dialogues.csv", args.sensors)
@@ -354,6 +384,10 @@ def main():
         if args.sensors:
             print("2016 transfer with preceding movement")
             score(test, train=dev, movement=True, details=args.details)
+    if args.may:
+        print("2018 follow-up")
+        may = sample(args.root, ("sw140b", "sw143a"), "S04")
+        score(may, train=dev, details=args.details)
 
 
 if __name__ == "__main__":
