@@ -2627,3 +2627,30 @@ separate May reader and enumerated training peers and local ratios
 again. It recovered all 77 primary rows and their four errors.
 A numerical search on each linear interval of each guard set checked
 the exact ceilings. All 24 April assignments were recounted.
+
+## T-393 Rhythm at re-entry
+
+[Plan](bridge-plan.md) · [Results](../theories/failed/bridge.md)
+
+Follow [T-384](#t-384-third-gap) for the hash-checked
+[S19A](../SOURCES.md#s19a-retagged-deployment) roles.csv.
+Standard Python 3.11+ from root. No manual choices.
+
+```sh
+python -I experiments/bridge.py ../roles.csv
+```
+
+Trial lines give tag, P/A/B CSV rows (header 1), count of other
+eligible A in REC, pulse support, B dispute and B collision flags,
+three clipped ratios and errors for repeat, cue, typical and other
+A. Summary rows give trials, dates, the four mean errors and three
+savings of cue over the others in order. Expect 89 trials across
+seven dates, .08822, .08483, .09080 and .09152. Pulse support
+retains 49 with .07944 repeat and .07999 cue.
+
+For an independent local recount, parse decimal times and work
+backwards from every focal B to its two latest strictly earlier
+starts. Check tied onsets against the entire segment. Rebuild
+timing screens and pulse flags directly and score as P plus one
+quarter of the difference. This recovered all triples, flags,
+individual errors and primary and pulse means on the same data.

@@ -58,5 +58,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-358 · Caribbean dialect and depth](clan-depth.md) | Adding the opening's resemblance to EC1 raised ten-second depth displacement error on seven dates combined and on a separate day. | Check whether the new calls even fall within the training range. |
 | [T-372 Trio activity](trio-effort.md) | Nearer in depth ranked correctly 44/96 times after a feeding mark vs 53/96 controls. | Measure arrival and range to both companions on new days. |
 | [T-384 Third gap](third-gap.md) | The other third gap raised error from 26.572 to 27.148 ms. Even selecting time margin and weight in hindsight saved at most 0.787 ms. | Verify caller assignments on new paired openings. |
+| [T-393 Rhythm at re-entry](bridge.md) | At the first returning click, the intervening rhythm saved .00339 against repeating the wearer’s previous shape, below .01. | Localize alternating series on new dates. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
