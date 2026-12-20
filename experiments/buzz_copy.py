@@ -4,7 +4,7 @@ Pools every pair of separately tagged Norwegian sperm whales and places the
 result between whales tagged on different dates and two tags on one animal.
 Plan: experiments/buzz-copy-plan.md. Inputs stay outside the checkout.
 
-    python3 -I experiments/buzz_copy.py D [--details] [--fast]
+    python3 -I experiments/buzz_copy.py D [--details] [--explore] [--fast]
 
 D holds the unchanged S148M `Manuscript_mtab_etab.Rd` and S160W
 `Supplementary_data.Rdata`. Needs numpy and rdata.
@@ -121,12 +121,20 @@ def strata(b, z, depth=True):
     return code
 
 
+def depth_class(z):
+    """0 near the surface, 1 to 3 by thirds of the tag's own submerged depths."""
+    cut = np.nanquantile(z[z >= 20], [1 / 3, 2 / 3])
+    cls = np.where(z < 20, 0, 1 + np.searchsorted(cut, z))
+    return np.where(np.isnan(z), -1, cls)
+
+
 def view(a, b, lag=1, baseline=True, depth=True, rot=0, last3=False,
-         a_buzz=None, b_buzz=None):
+         a_buzz=None, b_buzz=None, cdepth=False):
     """Eligible targets of recipient b with cue from caller a.
 
     Returns stratum code, cue, outcome and the first failed reason per b row.
     rot rotates the caller's rows. b_buzz replaces the recipient's buzz series.
+    cdepth adds the caller's depth class at the cue minute to the strata.
     """
     ab = a.b if a_buzz is None else a_buzz
     abase = a.base
@@ -145,6 +153,11 @@ def view(a, b, lag=1, baseline=True, depth=True, rot=0, last3=False,
         x3 = np.stack([ab[jj], ab[jj - 1], ab[jj - 2]])
         x = np.where(np.isnan(x3).any(0), np.nan, x3.max(0))
         xbase = abase[jj] & abase[jj - 1] & abase[jj - 2]
+    if cdepth:
+        cls = depth_class(a.z)
+        cls = (np.roll(cls, rot) if rot else cls)[jj]
+        x = np.where(cls < 0, np.nan, x)
+        code = np.where(code < 0, -1, code * 4 + np.maximum(cls, 0))
     reason = np.full(b.n, 5)
     own_base = b.base.copy()
     own_base[1:] &= b.base[:-1]
@@ -159,8 +172,9 @@ def view(a, b, lag=1, baseline=True, depth=True, rot=0, last3=False,
     return code[ok], x[ok].astype(int), bb[ok].astype(int), reason
 
 
-def mh(code, x, y, size=24):
+def mh(code, x, y):
     """Mantel-Haenszel numerator and weight plus the 2 x 2 counts."""
+    size = int(code.max()) + 1 if len(code) else 1
     n1 = np.bincount(code[x == 1], minlength=size).astype(float)
     n0 = np.bincount(code[x == 0], minlength=size).astype(float)
     y1 = np.bincount(code[(x == 1) & (y == 1)], minlength=size).astype(float)
@@ -223,6 +237,26 @@ def null_draws(pairs, draws, seed, lags=(1,), **kw):
 
 def tail(null, obs):
     return (1 + int(np.sum(null >= obs - 1e-12))) / (1 + len(null))
+
+
+def synchrony(a, b, draws, seed):
+    """Depth correlation at overlapping baseline minutes and its rotation tail."""
+    j = cue_index(b.t, a.t[0], 0)
+    ok = (j >= 0) & (j < a.n)
+    jj = np.where(ok, j, 0)
+
+    def corr(rot):
+        az, ab = np.roll(a.z, rot)[jj], np.roll(a.base, rot)[jj]
+        use = ok & ab & b.base & ~np.isnan(az) & ~np.isnan(b.z)
+        if use.sum() < 30 or az[use].std() == 0 or b.z[use].std() == 0:
+            return np.nan, int(use.sum())
+        return float(np.corrcoef(az[use], b.z[use])[0, 1]), int(use.sum())
+
+    obs, n = corr(0)
+    rng = np.random.default_rng(seed)
+    null = np.array([corr(int(rng.integers(30, a.n - 29)))[0] for _ in range(draws)])
+    null = null[~np.isnan(null)]
+    return obs, n, (1 + int(np.sum(np.abs(null) >= abs(obs)))) / (1 + len(null))
 
 
 def planted(pairs, c, draws, seed):
@@ -290,6 +324,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("folder", type=Path)
     parser.add_argument("--details", action="store_true", help="per ordered pair and stratum")
+    parser.add_argument("--explore", action="store_true", help="post hoc checks, labeled")
     parser.add_argument("--fast", action="store_true", help="200 null and 100 planted draws")
     args = parser.parse_args()
     n_null, n_plant, n_side = (200, 100, 100) if args.fast else (2000, 500, 500)
@@ -478,6 +513,80 @@ def main():
     if obs < 0 and two <= 0.01:
         verdict += " (unpredicted reversal, exploratory)"
     print(verdict)
+
+    if not args.explore:
+        return 0
+    print("\n== EXPLORATORY, added after the first score. Not part of the frozen plan.")
+    print("-- do the two whales dive in step? depth correlation, overlapping baseline minutes")
+    print("date pair minutes depth_r rotation_p")
+    in_step = set()
+    done = set()
+    for date, a, b in pairs:
+        key = tuple(sorted((a.name, b.name)))
+        if key in done or "sw19_255d" in key:
+            continue
+        done.add(key)
+        r, n, pr = synchrony(a, b, n_side * 2, SEED + 21)
+        if r > 0 and pr <= 0.01:
+            in_step.add(date)
+        print(date, "+".join(key), n, f"{r:+.3f}", f"{pr:.4f}")
+    step = np.array([d in in_step for d in dates])
+    print("dates with a positive depth correlation at p <= .01:", sorted(in_step))
+
+    def block(label, sel, sub=None, **kw):
+        use_pairs = pairs if sub is None else sub
+        n1, d1, t1 = score(use_pairs, **kw)
+        o = ratio(n1[sel].sum(), d1[sel].sum())
+        nn, nd = null_draws(use_pairs, n_null, SEED + 31, **kw)
+        nl = nn[0][:, sel].sum(1) / nd[0][:, sel].sum(1)
+        print(f"{label}: targets {int(t1[sel].sum())} RD {o:+.4f} one-sided p {tail(nl, o):.4f} "
+              f"null sd {nl.std():.4f}")
+        return o, nl, n1, d1
+
+    print("-- split by diving in step")
+    block("dates diving in step", keep & step)
+    o_rest, nl_rest, _, _ = block("all other dates", keep & ~step)
+    rest_pairs = [pr_ for pr_ in pairs if pr_[0] not in in_step]
+    q95r = np.quantile(nl_rest, 0.95)
+    print("planted copy on the other dates only: copy_fraction mean_RD q05 detection")
+    upper = None
+    table = []
+    for k, c in enumerate(GRID):
+        r = planted(rest_pairs, c, n_plant, SEED + 2000 + k)
+        table.append((c, r.mean(), np.quantile(r, 0.05), float(np.mean(r > q95r))))
+        print(f"{c:.3f} {table[-1][1]:+.4f} {table[-1][2]:+.4f} {table[-1][3]:.3f}")
+    for k in range(len(GRID) - 1, -1, -1):
+        if o_rest < table[k][2]:
+            upper = GRID[k]
+        else:
+            break
+    print("95% upper bound on the copy fraction, other dates:",
+          "above the grid" if upper is None else f"{upper:.3f}")
+
+    print("-- add the caller's depth class at the cue minute to the strata (255d cannot call)")
+    deep_pairs = [pr_ for pr_ in pairs if pr_[1].name != "sw19_255d"]
+    _, _, n1, d1 = block("all dates", keep, deep_pairs, cdepth=True)
+    for i in np.flatnonzero(keep):
+        print(" ", dates[i], f"RD {ratio(n1[i], d1[i]):+.4f}")
+    block("dates diving in step", keep & step, deep_pairs, cdepth=True)
+    rn, rd_, _ = score(deep_pairs, cdepth=True, lag=-1)
+    print(f"time reversed with caller depth: all {ratio(rn[keep].sum(), rd_[keep].sum()):+.4f} "
+          f"in step {ratio(rn[keep & step].sum(), rd_[keep & step].sum()):+.4f}")
+    _, _, n0, d0 = block("same pairs without caller depth", keep, deep_pairs)
+
+    print("-- lag profile by date, baseline rows (RD; lag positive = caller earlier)")
+    print("lag", *dates)
+    for lag in range(-15, 16):
+        n1, d1, _ = score(pairs, lag=lag)
+        print(lag, *[f"{ratio(n1[i], d1[i]):+.3f}" for i in range(len(dates))])
+    with np.errstate(invalid="ignore", divide="ignore"):
+        print("null sd at lag 1 by date", *[f"{np.nanstd(nnum[0][:, i] / nden[0][:, i]):.3f}"
+                                             for i in range(len(dates))])
+    print("-- forward and time reversed by date")
+    print("date forward reversed")
+    for i in range(len(dates)):
+        print(dates[i], f"{ratio(num[i], den[i]):+.4f}", f"{ratio(rnum[i], rden[i]):+.4f}")
+    return 0
 
 
 if __name__ == "__main__":
