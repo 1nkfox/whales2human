@@ -40,7 +40,7 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 *Reviewed 2026-12-20 in [#95](https://github.com/DenisSergeevitch/whales2human/pull/95). No discovery changed. Recent [feeding buzzes on two tags](theories/failed/shared-foraging.md) did not improve the third whale’s forecast. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
 
-*Reviewed 2026-12-20 in [PR #88](https://github.com/DenisSergeevitch/whales2human/pull/88). The [third-click test](theories/failed/third-click.md) leaves the four [launch findings](LOG.md#launch) unchanged.*
+*Reviewed 2026-12-20 in [#159](https://github.com/DenisSergeevitch/whales2human/pull/159). The [correction to #88](theories/failed/third-click.md#why-we-withdrew-the-birth-encounter-as-a-listener-test) withdraws the birth encounter as listener evidence. The four [launch findings](LOG.md#launch) remain unchanged.*
 
 ## How to join the research
 
