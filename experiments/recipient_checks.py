@@ -104,7 +104,7 @@ def synthetic():
     assert not cue([0], 14*Q, 0, False) and not cue([0], 13*Q, 1, True)
     assert random_phase([0, 4*S], 0, 4*S) == .25
 
-    # Two independent metronomes with a common period and fixed initial phase.
+    # Two uncoupled metronomes with a common period and fixed initial phase.
     def ticks(extra):
         return sorted([Call(4*i*S, (4*i+1)*S+extra, 0, 2*i+1) for i in range(10)]
                       + [Call(4*i*S+Q, (4*i+1)*S+Q, 1, 2*i+2) for i in range(10)])
@@ -119,6 +119,23 @@ def synthetic():
     assert abs(sum(r[6][0] for r in rows)-2.13) < 1e-12
     assert sum(r[7]["age"][0] for r in rows if r[4]) == 9
     print("Shared period, no response: 9 delayed pairs, 2.13 rotated, 9 age-matched")
+
+    # The same marks are also compatible with a true response to A.
+    # Change A's pace, and the two mechanisms begin to disagree.
+    def following(steps):
+        starts = [0]
+        for delta in steps:
+            starts.append(starts[-1]+delta*S)
+        a = [Call(t, t+S, 0, 2*i+1) for i, t in enumerate(starts)]
+        reply = [Q]+[c.end+13*Q for c in a[:-1]]
+        return sorted(a+[Call(t, t+S, 1, 2*i+2) for i, t in enumerate(reply)])
+
+    assert following([4]*9) == ticks(0)
+    rows = [r for r in compare(following(range(4, 21, 2))) if r[1] == 1 and r[4]]
+    observed = sum(r[5][0] for r in rows)
+    clock = sum(r[7]["age"][0] for r in rows)
+    assert len(rows) == observed == 9 and clock == .25
+    print("Variable period, imposed response:", observed, "delayed pairs,", clock, "age-matched")
 
 
 if __name__ == "__main__":
