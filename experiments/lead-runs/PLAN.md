@@ -343,3 +343,16 @@ within each REC to all balanced, pair-wise label flips. No ICI or
 duration as input. Treat this as exploratory acoustic support only,
 never proof of source identity or communication. Keep unclassifiable
 examples and disagreements. Do not redistribute the recordings.
+
+For this prospective feature check on already known March outcomes
+use each call's median across its annotated clicks of normalized log
+power in 2-5, 5-10, 10-20, 20-35, 35-50 kHz, total dB, stereo dB
+difference and signed peak absolute correlation lag within +/-0.2 ms
+from +/-2 ms windows. Fit fold z-scales and two centroids to the other
+pairs in the same block, predict closest without joint constraints.
+Run exactly all pairwise flips on the test windows (when longer,
+freeze up to the first 8 pairs from one earlier pair); print individual
+mistakes. For the detection diagnostic, require a per-click peak
+>=12 dB over a local 100 ms background median after a 2–35 kHz filter,
+first plus >=2/3 of marks, and compare the full train score (median
+dB) with 999 uniform circular shifts excluding +/-10 ms.
