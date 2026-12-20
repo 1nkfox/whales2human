@@ -76,3 +76,28 @@ including any interruption.
   independently and replay from a clean checkout. Preserve failed
   versions. Command will be python3 -I experiments/gulf_ascent.py
   with external table and optional report paths.
+
+## Measurement choices before scoring · T-174
+
+[PR #174](https://github.com/DenisSergeevitch/whales2human/pull/174).
+No ascent outcomes tabulated. I first read 49, 50 and 50 symbol
+centers visually on the original JPEG, approximating crowded clusters.
+An RGB black threshold missed symbols against red. Comparing luminance
+cutoffs 45, 60 and 75 at 31, 34 and 36 outline hits, high cutoffs
+also detected the deep red trace. Use luminance below 45 at ≥31 of
+37 outline pixels. Each distinct matching x column supplies a potential
+mark. 147/149 manual centers lie within three pixels of a detection,
+185/193 detected columns within three of a manual center. This is
+calibration, not an independent annotation. Check a stricter 36-pixel
+version as well. Omit an anchor if any required depth column is
+unavailable. The two missing top minute depths are 730 and 917 minutes
+from midnight. For transfer sensitivity, shift all mark centers
+together relative to depth, keeping the forecast rule fixed.
+
+Use mask union throughout the required depth windows. Neither current
+nor future buzz labels are required. For exposure sensitivity, keep the
+model fixed, drop decisions touching an exposure in either required
+window and re-average available donors. Also delete each Gulf animal
+altogether, as recipient and donor. Use a single rotation per directed
+pair across all its eligible times, including gaps. Report per-recipient
+and encounter results even if support is low. No p-values for a species.
