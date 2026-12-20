@@ -145,7 +145,9 @@ The [W03 array test](theories/failed/vertical-order.md) uses the same team's sep
 
 T-85 uses twelve 10 Hz orientation and depth files for the [original and
 paired forecasts](experiments/README.md#pulse-spacing-and-turns), including
-the same 2016 tag used in [T-37](theories/current/entry-motion.md). In a separate [measurement check](experiments/README.md#pulse-lag-in-synchronized-audio)
+the same [2016 tag](experiments/pulse_turn_5s.sha256) used in
+[T-37](theories/current/entry-motion.md). In a separate
+[measurement check](experiments/README.md#pulse-lag-in-synchronized-audio)
 we filtered channels 3–5 of all 30 [W03 array files](experiments/vertical.sha256) from 13 April
 2018, matched leading sounds and compared autocorrelation peaks. Each
 file matched its v2 SHA-256. [Grouped digests](experiments/pulse_array.py)
@@ -262,7 +264,7 @@ T-58 uses focal assignment, local roles, REC, start times and click intervals fo
 [T-49](https://github.com/DenisSergeevitch/whales2human/pull/49) also uses sw119a, sw119b, sw078a, sw078c, sw090a and sw090b. Check both focal flags by tag, onset and four gaps at S01 precision. Of 254 views, 250 agree and four have no match. The primary comparison is undirected. These labels describe the same S01 recordings and add no independent encounters. The repository README mentions MIT, its LICENSE specifies Apache 2.0 and separate terms for the CSV are unclear. No source data are redistributed.
 
 [T-85](https://github.com/DenisSergeevitch/whales2human/pull/85) reuses
-this same table at `aab40e2` as [`retagged/codas.csv`](experiments/inputs.sha256).
+this same table at `aab40e2` as [`retagged/codas.csv`](experiments/pulse_turn_5s.sha256).
 The [turn forecast](theories/failed/pulse-turn-5s.md) uses sw106a, sw114b,
 sw119a, sw061b, sw078a, sw085a and sw090a on the seven S01 development
 dates, then sw103a on 12 April 2016. We use `Tag`, `REC`, `TsTo`, `Whale`,

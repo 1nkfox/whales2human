@@ -541,7 +541,12 @@ Offsets in samples label the earlier-motion and clock controls.
 Start with the [two-recorder check](../discoveries/pulse-views.md).
 Python 3.11+ and the [Assayag et al. annotations](../SOURCES.md#s19a-retagged-deployment)
 are enough. This is the same S19A file as in [Entry and movement](#entry-and-movement).
-Here its local name is `retagged/codas.csv`. Both scripts verify the [input hashes](inputs.sha256).
+Here its local name is `retagged/codas.csv`. The two-recorder check
+verifies the S19A table directly. The turn forecast checks each file
+it uses against the [launch checksums](inputs.sha256) and the
+[two additional checksums](pulse_turn_5s.sha256) for the S19A table
+and `S06/sw16_103aprh10.mat`. These additions leave the 12-tag
+[convergence replay](convergence.py) unchanged.
 
 ```sh
 D="$HOME/whales2human-inputs"

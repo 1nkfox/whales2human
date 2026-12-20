@@ -21,8 +21,13 @@ EPS = 1e-9  # seconds, to absorb decimal-to-binary rounding at tick boundaries
 
 
 def checked(root, name):
-    manifest = Path(__file__).with_name("inputs.sha256").read_text().splitlines()
-    digests = {file: sha for sha, file in map(str.split, manifest)}
+    digests = {}
+    for manifest in ("inputs.sha256", "pulse_turn_5s.sha256"):
+        for line in Path(__file__).with_name(manifest).read_text().splitlines():
+            sha, file = line.split()
+            if file in digests:
+                raise ValueError(f"Duplicate checksum entry for {file}")
+            digests[file] = sha
     path = root / name
     if hashlib.sha256(path.read_bytes()).hexdigest() != digests[name]:
         raise ValueError(f"Unexpected checksum for {name}")
