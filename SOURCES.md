@@ -145,9 +145,6 @@ T-58 uses focal assignment, local roles, REC, start times and click intervals fo
 **Project CETI, Dominica Sperm Whale Project and the University of Haifa annotation team**. [SpermWhales collection](https://drive.google.com/drive/folders/1HkGZcpYbrft3pGtqdt45bUZXVcrJVrdm), Remote, CETI22 and CETI23. Shared through Guy Gubnitsky and Roee Diamant, [Detecting the presence of sperm whales’ echolocation clicks in noisy environments](https://arxiv.org/abs/2401.00900) (2024). See also Guy Gubnitsky, Yaly Mevorach, Shane Gero, David F. Gruber and Roee Diamant, [Automatic detection and annotation of eastern Caribbean sperm whale codas](https://doi.org/10.1038/s41598-025-97009-z) (2025). Mudit Sinha and Sanika Chavan's [Rhythm of the Deep](https://arxiv.org/abs/2606.16084) (2026) helped locate the 33 remote files.
 
 [T02](theories/current/paired-opening.md) uses all 33 matching [WAVs](https://drive.google.com/drive/folders/1RIA6S_0DYRkJsUUiu6bs8XOVEV4TL_Ha) and [Haifa XLS sheets](https://drive.google.com/drive/folders/1NJU28rnhKiCd9mpvk9QwfXN3_TN_geH9) in the [input manifest](experiments/paired-opening.sha256). We ordered the first-sheet rows by time and checked channel-one pulse shapes around annotated openings. No persistent role inferred. No separate dataset license identified in these folders. Link only. Audio and annotation files remain with the source.
-## S23 Norway sonar states
-**Saana Isojunno, Charlotte Curé, Petter H. Kvadsheim, Frans-Peter A. Lam, Peter L. Tyack, Paul J. Wensveen and Patrick J. O. Miller**. [Sperm whales reduce foraging effort during exposure to 1–2 kHz sonar and killer whale sounds](https://doi.org/10.1890/15-0040), *Ecological Applications* (2016). Data: [doi:10.5061/dryad.241m4](https://doi.org/10.5061/dryad.241m4), version 1, [CC0](https://spdx.org/licenses/CC0-1.0.html). It is mirrored on [Zenodo record 5014421](https://zenodo.org/records/5014421), because Dryad's download endpoint refused automated requests. `spermwhale_sonar_state_series.csv`: MD5 `a1373c1f66e75b8287e298f1e1e8eb6a` (as listed by Dryad), SHA-256 `a799d02b8ef790b66005969f33911f926817a714216d50e3bd691a710e8e6797`. The 3S Norwegian–Dutch–French–UK research team collected the tag data, which the authors processed into per-minute states. We use `tagid`, `sfromtot`, `buzz`, `state` and `experiment` as a positive control for our own test design. No sperm whale coda data are involved.
-
 ## S82R Recording identifiers
 
 **Roee Diamant, David F. Gruber, Shane Gero and Gašper Beguš**,
@@ -201,6 +198,8 @@ ID follows [#89](https://github.com/DenisSergeevitch/whales2human/pull/89).
 T-95 uses tag ID, seconds since attachment, depth, ODBA, exposure
 phase, RL and the team's binary buzz annotations. Hold out all
 three sw05_199 deployments. No estimated behavior states used.
+
+[T-89](theories/failed/positive-control.md) ([#89](https://github.com/DenisSergeevitch/whales2human/pull/89)) uses `tagid`, `sfromtot`, `buzz`, `state` and `experiment` from the same file as a positive control for the repository's listener-response design. Counts only, no rows redistributed. No sperm whale coda data are involved.
 
 ## S95T Norway deployment clocks
 
