@@ -31,14 +31,14 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 | What we heard | What the evidence supports |
 | --- | --- |
-| [A slowdown near the end](discoveries/closing.md) | In fast sequences, a long gap from click nine onward often leaves at most two more clicks. The forecast worked in **154 of 162** Caribbean cases and **268 of 285** in the main Pacific sample. Counting alone explains part of that success. |
+| [A slowdown near the end](discoveries/closing.md) | In fast sequences, a long gap from click nine onward often leaves at most two more clicks. The forecast worked in **154 of 162** Caribbean cases and **268 of 285** in the main Pacific sample. Counting alone explains part of that success. *Scope note: for codas of ≤11 clicks the hit is guaranteed by construction (see [the ceiling check](discoveries/ending-2005-2012.md)); the rule carries information only for ≥12-click codas.* |
 | [Five clicks and a long dive](discoveries/dive.md) | After a fast opening, the tagged caller stayed below the top 10 m for at least 20 minutes on **19 of 20** trips. After a slower one, it did so on **2 of 25**. Earlier swimming speed predicted the outcome just as well. |
 | [Two voices change together](discoveries/paired-starts.md) | On two dates the later voice started a new rhythm **before the earlier voice's second click** reached the recorder. That rules out one simple explanation for how they coordinated, subject to the sound paths being direct. |
 | [A clue in the fourth click](discoveries/fourth-click.md) | After two long gaps, a sharper acceleration often led to a longer call. In matched Caribbean examples **48 of 99** reached seven clicks, against **12 expected** from similar openings. The Pacific comparison was much weaker. |
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20. The [agent workflow and cover update](LOG.md#contributions) leaves the four [launch findings](LOG.md#launch) unchanged.*
+*Reviewed 2026-12-20. The [agent workflow and cover update](LOG.md#contributions) leaves the four [launch findings](LOG.md#launch) unchanged. A pending [NEW ceiling and data-quality check](discoveries/ending-2005-2012.md) on the 2005–2012 DominicaCodas subset changes no finding; it qualifies W01's scope and flags two data-quality issues for the source team.*
 
 ## How to join the research
 
