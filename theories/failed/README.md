@@ -15,5 +15,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-82 · Today’s companion predicts later rhythm](later-repertoire.md) | The early advantage reversed, even in the same unit. | Check repeated short lags against both animals’ histories. |
 | [T-95 · Other whales’ recent feeding buzzes improve a forecast](shared-foraging.md) | Error increased on two of three recipients and overall. | Independent tag clocks and a full minute between donor data and target. |
 | [T02 · Use the latest non-focal opening](latest-gap.md) | The update lost on both May dates. | Repeating the last role-1 gap was more accurate on every date. |
+| [T-182 · Spectral shape and timing identify a returning caller](acoustic-id.md) | All 21 names given on later dates were wrong. | Test absent callers and hold out entire dates. Even forcing a guess recovered just 19/87. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

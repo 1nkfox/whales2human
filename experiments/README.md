@@ -481,6 +481,38 @@ in seconds, baseline and updated quick probabilities, and Brier
 saving. Audio rows give recording, row pair, minimum within-series
 and maximum between-series correlations. Remote sheets have no header.
 
+## Caller identification across dates
+
+[T-182](../theories/failed/acoustic-id.md) · [Plan](acoustic-id-plan.md)
+· [Scorer](acoustic_id.py). Requires Python and NumPy ≥1.22
+(tested with Python 3.14.7 and NumPy 2.5.3).
+Read the [S19A](../SOURCES.md#s19a-retagged-deployment),
+[S58B](../SOURCES.md#s58b-spectral-labels) and
+[S182C](../SOURCES.md#s182c-click-spectra) terms first.
+Run from the repository root and keep originals outside the checkout.
+
+```sh
+D="$HOME/whales2human-inputs/T182"
+mkdir -p "$D"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/dswp-2014-2016-retagged-maor-2025.csv"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/coda-vowel-phonology/be751b8761c87813754dba10ad7068a9e71367c0/codamd.csv -o "$D/codamd.csv"
+curl -fLsS https://osf.io/download/eqvt5/ -o "$D/clickspec.csv"
+python3 -I experiments/acoustic_id.py "$D"
+python3 -I experiments/acoustic_id.py "$D" --later
+python3 -I experiments/acoustic_id.py "$D" --complete
+python3 -I experiments/acoustic_id.py "$D" --complete --later
+```
+
+The script verifies three SHA-256 digests. No manual matching.
+Expect full model PTS hits 26/297 and outsider names 22/657,
+then 0/87 and 21/137. Scores .5253 and .4011 vs pulse alone
+.4876 and .5150. The optional complete-index sensitivity scores
+.5253 and .3789. Add `--details` to print each eligible S19A
+row (header is 1), coda number, credited name, enrollment and
+all guesses. A dash means unknown. PTR shifts spectra within
+tags. Read `remove` on enrolled queries only. A missing rate
+or score (`nan`) means a group has no eligible cases.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).

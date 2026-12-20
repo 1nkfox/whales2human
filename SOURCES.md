@@ -30,6 +30,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [#87](https://github.com/DenisSergeevitch/whales2human/pull/87) | [T02](theories/current/close-lead.md) | Reuse [S09](#s09-whalesonic) from F01 for synchronized peaks, station tracks and local lags. Match [S87M](#s87m-norway-annotations) WAV and human boxes to the original December file. |
 | 2026-12-20 | @vezmenov · [#95](https://github.com/DenisSergeevitch/whales2human/pull/95) | [T-95](theories/failed/shared-foraging.md) | Reuse [S23](#s23-norway-sonar-states) from [#89](https://github.com/DenisSergeevitch/whales2human/pull/89), fit on nine other tags, align three simultaneous tags with [S95T](#s95t-norway-deployment-clocks) and forecast terminal buzz indicators. |
 | 2026-12-20 | @vezmenov · [PR #5](https://github.com/DenisSergeevitch/whales2human/pull/5) | [T02 / #5](theories/failed/latest-gap.md) | Reuse [S01](#s01-dominica-dialogues) development dialogues and [S04](#s04-may-recordings) first worksheets from [W03](discoveries/paired-starts.md) sources. Score successive first gaps by local focal role, including alternate views and a disputed-sheet check. [Correction](theories/failed/latest-gap.md#checking-both-tags) checks complete gap vectors on both tags before choosing a view. May unchanged. No new external data. |
+| 2026-12-20 | @ildarshidullin-png · [#182](https://github.com/DenisSergeevitch/whales2human/pull/182) | [T-182](theories/failed/acoustic-id.md) | Reuse [S19A](#s19a-retagged-deployment) from [#19](https://github.com/DenisSergeevitch/whales2human/pull/19) across all tags for focal credits, duplicate screening, gaps and IPI1–3. Reuse [S58B](#s58b-spectral-labels) from [#58](https://github.com/DenisSergeevitch/whales2human/pull/58) for name and duration. Add [S182C](#s182c-click-spectra) for spectral shape and count checks. Fit by date and test caller rejection, following [#166](https://github.com/DenisSergeevitch/whales2human/pull/166). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -114,6 +115,27 @@ T-58 uses focal assignment, local roles, REC, start times and click intervals fo
 ## S58B Spectral labels
 
 **Gašper Beguš, Maksymilian Dąbkowski, Ronald L. Sprouse, David F. Gruber and Shane Gero**. [The phonology of sperm whale coda vowels](https://doi.org/10.1098/rspb.2025.2994), *Proceedings of the Royal Society B* (2026). Recordings by the Dominica Sperm Whale Project. [OSF deposit](https://osf.io/9t6qu/) and [field definitions at the pinned Project CETI revision](https://github.com/Project-CETI/coda-vowel-phonology/blob/be751b8761c87813754dba10ad7068a9e71367c0/README.9t6qu.md). [T-58](theories/current/spectral-entry.md) joins the eight S19A tags by coda number, checking wearer status and duration. We take timing type and human category from `codamd.csv` and automated category from `codasp.csv`. [SHA-256 and analysis](experiments/spectral_entry.py). No standalone dataset terms identified in the pinned repository or its metadata. Link only, no source tables redistributed.
+
+## S182C Click spectra
+
+**Gašper Beguš and Ronald L. Sprouse**, [Vowels and diphthongs in sperm whales](https://doi.org/10.17605/OSF.IO/A32KE) (OSF, 2024).
+[clickspec.csv](https://osf.io/download/eqvt5/), 2 April 2025
+revision, 7,168 click spectra, SHA-256
+`f9a0c5589022eb77c8947ed0b7db4c271ab4d8caa739cacf15fd7b6517ab1c60`.
+Field recording by the Dominica Sperm Whale Project. Spectral
+analysis by **Gašper Beguš, Ronald L. Sprouse, Andrej Leban, Miles
+Silva and Shane Gero**, [Vowel- and Diphthong-Like Spectral Patterns in Sperm Whale Codas](https://doi.org/10.1162/OPMI.a.252),
+*Open Mind* (2025). No standalone dataset license identified in
+the OSF project metadata. Retrieve from the original archive.
+
+[T-182](theories/failed/acoustic-id.md) joins the first three
+spectra to [S58B](#s58b-spectral-labels) `codamd.csv` (same
+SHA-256 as [the OSF copy](https://osf.io/download/8jmp7/),
+`e3fc6b402eeafa94a168ed215255255ed3d3acbeef2d65abe54312526b42a899`)
+and [S19A](#s19a-retagged-deployment) by coda number.
+We compute level-normalized log spectra from 1 to below 10 kHz
+and audit spectral indices against series length. No phase,
+waveforms, trained models or source rows redistributed.
 
 ## S62R Remote codas
 
