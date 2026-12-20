@@ -174,7 +174,10 @@ def build_cases(codas):
         W = fin_w[-1]
         if c.start < W.end:
             case["label"] = "cue overlaps wearer coda"; continue
-        if any(x.focal == 1 and c.start <= x.start <= t0 for x in s):
+        # post hoc fix 2: a wearer coda that started before the cue and still runs
+        # at the cue start counts as already calling
+        if any(x.focal == 1 and x is not c and x.start <= t0
+               and (x.start >= c.start or x.end > c.start) for x in s):
             case["label"] = "wearer already calling"; continue
         with_ipi = [x.ipi for x in fin_w if x.ipi is not None][-5:]
         if c.ipi is None or not with_ipi:
@@ -352,6 +355,14 @@ def self_test():
     Ri = mk(4, 1, C.end + 1.0, complete=False)
     k = label_of(C, [W, C, Ri, Z])
     assert k["label"] == "larger" and k["y"] == 1
+    # fix 2: cue [3.0, 3.8], wearer coda [2.9, 4.9] running through the cue
+    Cq = mk(3, 0, 3.0, ipi=3.52)
+    Wr = mk(6, 1, 2.9, n=11)
+    W0 = mk(2, 1, 0.5, n=3)
+    assert abs(Cq.end - 3.8) < 1e-12 and abs(Wr.end - 4.9) < 1e-12
+    assert label_of(Cq, [W0, Wr, Cq, Z])["label"] == "wearer already calling"
+    Wend = mk(6, 1, 2.2)  # [2.2, 3.0] ends exactly at the cue start: not calling
+    assert label_of(Cq, [W0, Wend, Cq, Z, mk(9, 1, Cq.end + 1.0)])["label"] == "larger"
     print("checker self-test passed")
 
 

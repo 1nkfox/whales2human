@@ -145,7 +145,10 @@ def case(c, stream):
         return dict(res, reason="no recent wearer coda")
     if c.start < w.end:
         return dict(res, reason="cue overlaps wearer coda")
-    if any(x.focal == 1 and c.start <= x.start <= t0 for x in stream):
+    # Post hoc (review fix 2): also a wearer coda that started before the cue and is
+    # still running at the cue start (it may run past t0); its start is known at t0.
+    if any(x.focal == 1 and x is not c and x.start <= t0
+           and (x.start >= c.start or x.end > c.start) for x in stream):
         return dict(res, reason="wearer already calling")
     wv = [x for x in sorted(wear, key=lambda x: (x.end, x.row)) if x.ipi is not None][-NWEAR:]
     if c.ipi is None or not wv:
@@ -501,6 +504,18 @@ def self_test():
     c = _mk(2, 0, 60.0, gap=0.205, tag="y")
     flag_duplicates([a, b, c], {"x": "d", "y": "d"})
     assert a.flag and b.flag and not c.flag
+    # 9b. Post hoc fix 2: a wearer coda that started before the cue and is still
+    #     running at the cue start (and past t0) also means "wearer already calling".
+    Cq = _mk(3, 0, 3.0, n=5, gap=0.2, ipi=3.52)           # cue [3.0, 3.8]
+    Wr = _mk(6, 1, 2.9, n=11, gap=0.2, ipi=3.0)           # wearer [2.9, 4.9]
+    assert abs(Cq.end - 3.8) < 1e-12 and abs(Wr.end - 4.9) < 1e-12
+    W0 = _mk(2, 1, 0.5, n=3, gap=0.2, ipi=3.0)            # earlier wearer coda [0.5, 0.9]
+    assert case(Cq, [W0, Wr, Cq, Z])["reason"] == "wearer already calling"
+    Ws = _mk(6, 1, 2.9, n=5, gap=0.2, ipi=3.0)            # [2.9, 3.7]: running at cue start
+    assert case(Cq, [W0, Ws, Cq, Z])["reason"] in ("cue overlaps wearer coda",
+                                                   "wearer already calling")
+    Wend = _mk(6, 1, 2.2, n=5, gap=0.2, ipi=3.0)          # [2.2, 3.0]: ends at cue start
+    assert case(Cq, [W0, Wend, Cq, Z, _mk(9, 1, Cq.end + 1.0)])["reason"] is None
     # 10. Post hoc fix 1: an incomplete gap vector means an unknown end. Such a coda
     #     cannot be the cue, the answered wearer coda or a finished coda in a count.
     Ci = Coda(3, "t", "r", 0, 3.0, [0.2] * 4, 3.52, complete=False)
@@ -535,7 +550,7 @@ def self_test():
         got = verdict(bd, ds, res, p, dom)
         assert got == want, (sign, got)
     print("self-test passed: selection path, look-ahead, wearer IPI window, duplicates, "
-          "coverage, unknown ends, verdict direction")
+          "coverage, unknown ends, running wearer coda, verdict direction")
 
 
 def main():
