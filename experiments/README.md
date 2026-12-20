@@ -1832,3 +1832,33 @@ in each and their difference. Expect 7/14, 1/3 and 4/13 with
 differences .17435897, 0 and .04210526. Drop lines count estimable
 and total deletions then give extrema. Clock lines show tag, number
 of estimable shifts, extrema and nearest negative settings in ms.
+
+## Age and rhythm
+
+[T-324 report](../theories/current/age-direction.md) · [plan](age-direction-plan.md)
+· [forecasts](age_direction.py) · [recount](age_recount.py).
+Use Python 3.11+ (tested on 3.14.6). From the repository root, set
+D to an external directory. Existing [T-82 inputs](#later-repertoire)
+and environment work unchanged. Both scripts check the source hashes.
+
+```sh
+D="$HOME/whales2human-inputs/age-direction"
+mkdir -p "$D/S01"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install openpyxl==3.1.5
+curl -fsSL --retry 2 https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv -o "$D/S01/DominicaCodas.csv"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/Project-CETI/Database-for-ship-noise/3c0fe9dc49c08c315995ae92e4de9045e07f2b82/Results.xlsx -o "$D/Results.xlsx"
+"$P" -I -B experiments/age_direction.py "$D" --sample F > "$D/F.txt"
+"$P" -I -B experiments/age_direction.py "$D" --sample JU > "$D/JU.txt"
+"$P" -I -B experiments/age_recount.py "$D" "$D/F.txt" "$D/JU.txt"
+```
+
+The field roster is the only manual classification. Each `case` line
+lists the unit, young and adult IDs, issue and target dates, recipient B,
+B's and A's shared counts today and B's later count (split/total),
+five forecasts and history minus cue squared error. Expect 7 and 14
+paired transitions. The workbook recount checks 42 directions, including
+all misses. Young gains +.01698791 and +.00527445, rotation counts
+6/8 and 34/144. The last lines identify 13 shared codas and six others
+on 4 May 2008. The timing rule accepts 0 and 6 respectively.

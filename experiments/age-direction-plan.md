@@ -149,4 +149,6 @@ reversed the young gain in J and U. I then found three dates used
 in F's background history with U observations on other recordings.
 No F pair was issued or scored on these dates. As a post hoc
 calendar check remove those dates from F's history entirely and
-recompute, leaving J and U alone.
+recompute, leaving J and U alone. This gave +.01698961 in the young
+direction and +.00704546 in reverse. No files crossed the split.
+The exact-fraction rotation recount reproduced 6/8 and 34/144.

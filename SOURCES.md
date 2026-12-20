@@ -78,6 +78,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @TeaOwl [#236](https://github.com/DenisSergeevitch/whales2human/pull/236) | [T-236 Mid-buzz travel](theories/failed/mid-buzz.md) | Reuse [S101B](#s101b-buzz-tables) buzzes and half-second rates and depths on seven tags with [S101T](#s101t-paired-tag-times), [S95T](#s95t-norway-deployment-clocks) and [S148M](#s148m-norwegian-minute-records) offsets via [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). Match earlier rates to later vertical movement. |
 | 2026-12-20 | @weals-theater · [#242](https://github.com/DenisSergeevitch/whales2human/pull/242) | [One more mark](theories/failed/next-click-mark.md) | Reuse of [S01](#s01-dominica-dialogues) Sharma et al., DSWP and CETI, [S19A](#s19a-retagged-deployment) Assayag et al. (sw103a) and [S04](#s04-may-recordings) Gubnitsky et al. for local roles, click times and row boundaries. [#217](https://github.com/DenisSergeevitch/whales2human/pull/217) offsets for a retrospective check. No new encounters. |
 | 2026-12-20 | @TeaOwl [#246](https://github.com/DenisSergeevitch/whales2human/pull/246) | [T-246 Buzz endings](theories/current/buzz-ends.md) | Reuse [S101B](#s101b-buzz-tables), [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times), [S148M](#s148m-norwegian-minute-records) via [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). On the same seven tags use Isojunno and Miller btab start and duration for paired endings and IsojunnoMiller_2018_ltab.csv half-second rates and depths for prior-state checks (Table 2). Reuse published clock offsets only, without decoding S148M. |
+| 2026-12-20 | @Waland2 · [#324](https://github.com/DenisSergeevitch/whales2human/pull/324) | [T-324](theories/current/age-direction.md) | Reuse [T-82](theories/failed/later-repertoire.md) keys 1–4930 in [S01](#s01-dominica-dialogues) and [S82R](#s82r-recording-identifiers). Match recording names, dates, units and IDs, derive split fives from both sets of gaps and check S01 CodaType separately. [S27G](#s27g-gero-thesis) and [S27K](#s27k-konrad-thesis) for field age groups. [S19A](#s19a-retagged-deployment) tag overlap and [S-T18](#s-t18-tag-wearers) calf coverage screened only. No added encounters. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -634,6 +635,32 @@ One 40 m recorder, 256 kHz, 9 March 2025 UTC. Use every tenth WAV from
 [T02](theories/current/guadeloupe.md) filters the sound, tests delayed
 copies and adds known synthetic pulses in memory for a separate control.
 No acoustic labels assumed. Publish only methods and measurements.
+
+## S27G Gero thesis
+
+**Shane Gero** (2012). [On the dynamics of social relationships and
+vocal communication between individuals and social units of sperm whales](https://dal.scholaris.ca/handle/10222/15852).
+PhD thesis, Dalhousie University. Credit the Dominica Sperm Whale
+Project for field collection and photo identification.
+[PDF](https://dal.scholaris.ca/server/api/core/bitstreams/10ee017e-2a29-430d-82e5-385bdcac78a3/content)
+SHA-256 `fbd637c567a8b8c0242071cd91404c6abda2a35a3c843e5bb3f1c8b89838c539`.
+T-324 checked names, unit membership, calf and juvenile status in
+the F, J and U accounts on pp. 24–27 and 79–84.
+ID and roster lead from @vsem-azamat in [#27](https://github.com/DenisSergeevitch/whales2human/pull/27).
+Author copyright, DalSpace distribution licence. Facts only.
+
+## S27K Konrad thesis
+
+**Christine M. Konrad** (2017). [Kinship in sperm whale society:
+effects on association, alloparental care and vocalizations](https://dal.scholaris.ca/handle/10222/73515).
+MSc thesis, Dalhousie University. Credit the Dominica Sperm Whale
+Project and Konrad for field and kinship work.
+[PDF](https://dal.scholaris.ca/server/api/core/bitstreams/78e4d6c0-0daf-4367-a254-b824921836e7/content)
+SHA-256 `b7b5a71ccaa267a36a8c89c6703be819f3c317786e7d0713a0d78239171518ed`.
+T-324 checked Thumb, Oedipus and Spoon in Table 3.1 (p. 58)
+and juvenile status of Canopener and Scar in §3.4 (p. 70).
+ID follows [#27](https://github.com/DenisSergeevitch/whales2human/pull/27).
+Author copyright, DalSpace distribution licence. Facts only.
 
 ## Adding credit
 

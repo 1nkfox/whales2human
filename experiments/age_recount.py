@@ -168,6 +168,7 @@ def main(root, reports):
     may = [row for row in cases if row[0][4:] == ("2008-05-04", "5978")]
     shared = set.union(*(r[-2] for r in may))
     for subset in (shared, may[0][-1] - shared):
+        print("May 4 recordings", sorted({data[k][2] for k in subset}))
         print("May 4 keys", sorted(subset), "strict/ratio/archive",
               *(len(subset & hits) for hits in (strict, ratio, label)))
     print("minimum of first two gaps across shared calls (us)",
