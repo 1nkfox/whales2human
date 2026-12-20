@@ -93,6 +93,19 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Timing within a coda
+
+[T-84](../theories/failed/syntax.md) tests four [planned forecasts](syntax-plan.md). Use the pinned [S01](../SOURCES.md#s01-dominica-dialogues) `S01/DominicaCodas.csv` and the S02, S03 and S05 CSVs in [Other recordings](#other-recordings). Set `D` to the external input directory. The [analysis](syntax.py) and [independent calculation](syntax_check.py) require NumPy and SciPy.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+details=$(mktemp)
+python3 -I experiments/syntax.py "$D" --details > "$details"
+python3 -I experiments/syntax_check.py "$D" "$details"
+```
+
+Expect 4,306 scored Pacific codas in Q15, with 60.30 ms error for the correction versus 56.61 ms for the opening beat. The checker should report a gain of −3.684110155 ms. Run the analysis without `--details` for summaries only.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
