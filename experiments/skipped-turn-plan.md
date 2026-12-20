@@ -28,3 +28,12 @@ No claims about hearing, identity or absence. Choosing C as next
 may itself select early returns. Recount independently. Next require
 localized tracks with verified follow-up. Run python3 -I
 experiments/skipped_turn.py FILE on the pinned S01 dialogue CSV.
+
+## Post-score diagnostic
+
+Seven bypasses, five before both slots. Mean date gain −179.14 ms.
+For each bypass report the signed lead over B's projected slot and
+the first subsequent B within the original eight-second horizon.
+Check how often B appears before C's projected slot and recompute
+the primary contrast dropping each bypass individually. Timing can
+exclude waiting for a particular deadline, not anticipation.
