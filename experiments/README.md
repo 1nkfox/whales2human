@@ -466,6 +466,51 @@ Expect 72 pairs, four close forecasts at 26.455 ms MAE before and
 after shifting, 26/30 wider forecasts scored. Zero pairs on the other
 dates or with reversed channels.
 
+## Sparring tempo
+
+[T-137](../theories/failed/sparring-tempo.md) · [Plan and calibration](sparring-tempo-plan.md).
+Put the [S130](../SOURCES.md#s130-mauritius-sparring) article in an
+external D. Tested with Python 3.14.8. The analysis verifies the PDF
+hash and all eight counts. No figures are saved or edited.
+
+```sh
+PDF="$D/berkenbaum-v1.pdf"
+curl -fLsS https://arxiv.org/pdf/2609.12593 -o "$PDF"
+python3 -m venv "$D/spar-env"
+P="$D/spar-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 pypdf==7.4.2
+"$P" -I experiments/sparring_tempo.py "$PDF" --details
+```
+
+For the [review](https://github.com/DenisSergeevitch/whales2human/pull/137#pullrequestreview-6431635585) discrepancy run
+`"$P" experiments/sparring_boundary.py "$PDF"` from the same directory.
+Expect Ali 44 excluded at 606.697 ms. Adding that case alone gives
+18.474 → 18.932 ms. This uses only the PDF and reviewer aggregates.
+
+Optional comparison if the [validated table](https://sabiod.lis-lab.fr/pub/CIANSCAPE/JASA_Physeter_VocalSparring/01_data/20230504_085452_validated_clicks.csv)
+is accessible. Filter to scene 8, sort T_H0 in seconds separately
+for tracks 8 and 9, export one value per line without headers to
+`$D/ali.txt` (82) and `$D/daren.txt` (53). Append
+`--times "$D/ali.txt" "$D/daren.txt"` to the boundary command to
+compare one-based case indices and errors. The file reader was checked
+with exported figure times, giving 48 cases with identical keys and
+scores. The reviewer reports 49 cases and 17.799 → 17.436 ms using
+the table. That step remains unverified locally.
+
+If the default version changes, use [v1](https://arxiv.org/pdf/2609.12593v1).
+Expect scenes 3 and 8, 205 forecasts, MAE 19.490539 to 19.837006 ms.
+Scenes 4 and 9, 143 forecasts, 23.640800 to 24.317877 ms. Each case
+gives scene, B name, A, B and stale A stem indices (one-based within
+each color, zero if absent), B clock seconds, clipped A change,
+observed mean gap, seven predictions in header order and saving (ms).
+
+Tick endpoints and colors are fixed from visual inspection. A second
+implementation used integer color contrasts and neighborhood comparisons
+at raster row 410, then rational clock differences and a backward
+history scan. It matched the 676 stem count, all 348 cases, targets and
+predictions within .00000051 ms and all four corrected sign subsets.
+The first sign subsets and reason for the change are in the plan.
+
 ## Duration at onset
 
 [PR #151](https://github.com/DenisSergeevitch/whales2human/pull/151)
@@ -1053,6 +1098,39 @@ The attachment replay matched the original detailed output byte for
 byte. These checks use the same recordings. The commands above run
 the published analysis.
 
+## Next buzz opening
+
+[T-280 result and counterexamples](../theories/failed/buzz-opening.md) ·
+[Plan](buzz-opening-plan.md) · [Additional checks](buzz-opening-checks.md).
+Run from the checkout with Python 3.11+ and NumPy. Tested with Python
+3.13.13 and NumPy 2.4.6. Use a fresh directory outside the clone for
+[Isojunno and Miller's Data Sheet 1](../SOURCES.md#s101b-buzz-tables)
+and the printed case table. Both programs verify the ZIP checksum and
+read only the two CSV members. The [T-119 clock correction](../theories/failed/buzz-peaks.md)
+is built in. No manual labels, R objects or other downloads are needed.
+
+```sh
+D="$(mktemp -d)"
+curl -fLsS --retry 2 'https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1' -o "$D/buzz.zip"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.4.6
+"$P" -I experiments/buzz_opening.py "$D/buzz.zip"
+"$P" -I experiments/buzz_opening.py "$D/buzz.zip" --test --details > "$D/cases.txt"
+"$P" -I experiments/buzz_opening_check.py "$D/buzz.zip" "$D/cases.txt"
+```
+
+Expect 291 training targets. In `cases.txt`, rows `182/0` and `186/0`
+give 78 and 133 targets, context → cue error 253.64766135 → 237.52028850
+and 84.89635408 → 84.34270458 Hz². Row `both/0` averages dates equally.
+Expect 593/999 rotations at least as good. Omit `--details` for the
+summary alone. Each `case` lists the previous B buzz P, the selected A,
+the next B, corresponding bin rows (header is row one), lead and wait
+in seconds, target and predictions in Hz, and both squared errors.
+Each `skip` gives the first failed condition for a P. The checker
+rebuilds 502 triples and the three date summaries independently.
+Its final sensitivity check excludes any bin ending after its mark.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
@@ -1175,36 +1253,3 @@ are built in. The recording lead line gives date code, n, number below
 For duration.py and duration_motion.py append --attachment for the
 original scores or --strict to exclude nominal equality at 30 seconds.
 The lead line appears in duration.py. The transfer script is unchanged.
-
-## Next buzz opening
-
-[T-280 result and counterexamples](../theories/failed/buzz-opening.md) ·
-[Plan](buzz-opening-plan.md) · [Additional checks](buzz-opening-checks.md).
-Run from the checkout with Python 3.11+ and NumPy. Tested with Python
-3.13.13 and NumPy 2.4.6. Use a fresh directory outside the clone for
-[Isojunno and Miller's Data Sheet 1](../SOURCES.md#s101b-buzz-tables)
-and the printed case table. Both programs verify the ZIP checksum and
-read only the two CSV members. The [T-119 clock correction](../theories/failed/buzz-peaks.md)
-is built in. No manual labels, R objects or other downloads are needed.
-
-```sh
-D="$(mktemp -d)"
-curl -fLsS --retry 2 'https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1' -o "$D/buzz.zip"
-python3 -m venv "$D/env"
-P="$D/env/bin/python"
-"$P" -m pip install numpy==2.4.6
-"$P" -I experiments/buzz_opening.py "$D/buzz.zip"
-"$P" -I experiments/buzz_opening.py "$D/buzz.zip" --test --details > "$D/cases.txt"
-"$P" -I experiments/buzz_opening_check.py "$D/buzz.zip" "$D/cases.txt"
-```
-
-Expect 291 training targets. In `cases.txt`, rows `182/0` and `186/0`
-give 78 and 133 targets, context → cue error 253.64766135 → 237.52028850
-and 84.89635408 → 84.34270458 Hz². Row `both/0` averages dates equally.
-Expect 593/999 rotations at least as good. Omit `--details` for the
-summary alone. Each `case` lists the previous B buzz P, the selected A,
-the next B, corresponding bin rows (header is row one), lead and wait
-in seconds, target and predictions in Hz, and both squared errors.
-Each `skip` gives the first failed condition for a P. The checker
-rebuilds 502 triples and the three date summaries independently.
-Its final sensitivity check excludes any bin ending after its mark.
