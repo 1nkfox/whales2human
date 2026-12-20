@@ -42,5 +42,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-199 Trio choice](trio-choice.md) | A 10 m advantage for the nearer companion raised error on both dates. | Measure horizontal separation and prey layers. |
 | [T-213 Next marked turn](next-turn.md) | Only 35.8% of the delayed excess survived requiring adjacency by onset. | Separate starts already known by the last click. |
 | [T-216 · Regular activity on a second tag](regular-time.md) | Small gains against motion and feeding context lost to B history on two pairs. | Require measured range and enough low-activity minutes. |
+| [T-311 · Hawaiian survey minutes rarely hold two separable sonar trains](hawaii-two-voices.md) | 1/23 minutes held two regular trains beating shuffled bearings; a planted second train was missed in 12/23. | Use closer, slower approaches or a detector with a validated miss rate before a listener test on S08. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
