@@ -25,7 +25,14 @@ EXPECTED = {
 }
 
 
-def guide_errors(text):
+def guide_errors(text, files=None):
+    def present(path):
+        return (
+            path.exists()
+            if files is None
+            else path.relative_to(ROOT).as_posix() in files
+        )
+
     section = ""
     shell = False
     errors = set()
@@ -44,7 +51,7 @@ def guide_errors(text):
             if shell:
                 errors.add("Heading inside shell block: " + section)
         for script in re.findall(r" -I experiments/([\w-]+\.py)", line):
-            if not shell or not (ROOT / "experiments" / script).is_file():
+            if not shell or not present(ROOT / "experiments" / script):
                 errors.add("Unfenced or missing command: " + script)
             elif needed.get(section) == script:
                 del needed[section]
@@ -52,7 +59,7 @@ def guide_errors(text):
             for link in re.findall(r"\]\(([^)# ]+)(?:#[^)]*)?\)", line):
                 if ":" not in link:
                     target = (ROOT / "experiments" / link).resolve()
-                    if not target.is_relative_to(ROOT) or not target.exists():
+                    if not target.is_relative_to(ROOT) or not present(target):
                         errors.add("Missing local link: " + link)
     if shell:
         errors.add("Unclosed shell block")
@@ -60,6 +67,11 @@ def guide_errors(text):
 
 
 def check(guide, base):
+    ids = re.findall(
+        r"^## (S[0-9]+[A-Z]*) ", (ROOT / "SOURCES.md").read_text(), re.MULTILINE
+    )
+    if not ids or len(ids) != len(set(ids)):
+        raise SystemExit("Missing or repeated source IDs in SOURCES.md")
     for name, expected in EXPECTED.items():
         out = subprocess.check_output(
             [sys.executable, "-I", str(ROOT / "experiments" / name)],
@@ -76,7 +88,10 @@ def check(guide, base):
         original = subprocess.check_output(
             ["git", "show", f"{base}:{GUIDE}"], cwd=ROOT, text=True
         )
-        existing = guide_errors(original)
+        files = subprocess.check_output(
+            ["git", "ls-tree", "-r", "-t", "--name-only", base], cwd=ROOT, text=True
+        ).splitlines()
+        existing = guide_errors(original, set(files))
         for problem in sorted(existing & problems):
             print("Already present on base:", problem)
         problems -= existing

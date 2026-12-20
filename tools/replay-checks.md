@@ -35,3 +35,10 @@ the manual review and isolated original-file replay in REVIEW.md.
 ```sh
 python3 -I tools/check_replays.py --base origin/main
 ```
+
+The command rejects duplicate S-number headings (including uppercase
+suffixes) in SOURCES.md. It cannot resolve aliases or conflicts across
+unmerged branches. The workflow also runs the contribution card validator
+and tests, encounter and paired inventory self-tests, and guide checks
+when the corresponding tools are present. All are optional for this PR.
+Run each script only after inspection, without secrets.

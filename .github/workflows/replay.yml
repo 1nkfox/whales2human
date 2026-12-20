@@ -16,3 +16,18 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -I tools/check_replays.py --base HEAD^1
+
+      - name: Run optional checks when installed
+        shell: bash
+        run: |
+          set -eu
+          if [[ -f tools/cards.py ]]; then
+            python -I tools/cards.py > /dev/null
+            python -I tools/test_cards.py
+          fi
+          for script in encounters check_pair_inventory; do
+            if [[ -f tools/$script.py ]]; then python -I "tools/$script.py" --self-test; fi
+          done
+          for script in check_whale_guides check_skill_sources; do
+            if [[ -f tools/$script.py ]]; then python -I "tools/$script.py"; fi
+          done
