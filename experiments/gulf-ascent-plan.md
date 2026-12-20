@@ -101,3 +101,10 @@ window and re-average available donors. Also delete each Gulf animal
 altogether, as recipient and donor. Use a single rotation per directed
 pair across all its eligible times, including gaps. Report per-recipient
 and encounter results even if support is low. No p-values for a species.
+
+Pre-score mask correction. The Norwegian exposure fit includes **all**
+13,126 baseline minutes among 14,953 rows. The preliminary loader would
+have given every eligible minute the same context. Use the difference
+of the masks as the nonbaseline flag, including controls and recovery.
+This is experimental context only, not a measured sound level. The
+Gulf flag is the scheduled experiment interval. Both are coarse.
