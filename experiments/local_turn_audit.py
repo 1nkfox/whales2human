@@ -69,6 +69,7 @@ def audit(root, lines, as_released):
         original[rec].append((old[i], old[j]))
     result = defaultdict(lambda: defaultdict(list))
     seen = set()
+    last = {}
     expected = None
     for line in lines:
         if line.startswith("mean "):
@@ -83,15 +84,18 @@ def audit(root, lines, as_released):
         g = prefix(a)
         x = float((g[0]-g[2])/(g[0]+g[2])) * (-1 if tag == "103a" else 1)
         lag = Decimal(b["TsTo"]) - Decimal(a["TsTo"]) - sum(g)
+        rec = a["REC"]
         if (i in seen or (i, j) not in pairs or a["Tag"] != "sw"+tag
-                or abs(float(offset)-x) > 1e-10
+                or (rec in last and Decimal(a["TsTo"]) <= last[rec])
+                or not 0 < p < 1 or not isclose(float(offset), x, rel_tol=0, abs_tol=1e-10)
                 or a["Focal"] != "0.0" or float(b["Focal"]) != y
                 or not Decimal(".1") < lag <= 6 or abs(lag-Decimal(delay)) > Decimal("1e-7")
-                or not isclose(float(q), p*2**x/(1-p+p*2**x), abs_tol=1e-10)
-                or abs(float(gain)-saving(y, p, x)) > 1e-10):
+                or not isclose(float(q), p*2**x/(1-p+p*2**x), rel_tol=0, abs_tol=1e-10)
+                or not isclose(float(gain), saving(y, p, x), rel_tol=0, abs_tol=1e-10)):
             raise ValueError(f"Check source pair {i}, {j}")
         seen.add(i)
-        result[tag][a["REC"]].append((y, p, x, agrees((a, b), original)))
+        last[rec] = Decimal(a["TsTo"])
+        result[tag][rec].append((y, p, x, agrees((a, b), original)))
     if not seen or len(seen) != expected:
         raise ValueError("Pipe the complete output of local_turn.py with --details")
     return result
@@ -130,6 +134,14 @@ def report(data):
               f"{min(drops):+.8f} {max(drops):+.8f}" if drops else "- -",
               len(yes), f"{mean(yes):+.8f}" if yes else "-")
     print("pooled gain", mean(pooled), "S01 date mean", mean(matched) if matched else "-")
+    turns = [r for day in data.values() for rec in day.values() for r in rec]
+    for sign in (1, -1):
+        group = [y for y, p, x, _ in turns if sign*x > 0]
+        print("offset sign", sign, "wearer starts / turns", sum(group), len(group))
+    for label, k in (("history", 0), ("updated", 1)):
+        picks = [y for y, p, x, _ in turns if p*2**(k*x) > 1-p]
+        print(label, "wearer picks, hits, false alarms, misses", len(picks), sum(picks),
+              len(picks)-sum(picks), sum(row[0] for row in turns)-sum(picks))
 
 
 if __name__ == "__main__":
