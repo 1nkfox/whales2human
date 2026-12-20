@@ -505,9 +505,7 @@ records. No separate reuse license assumed. Link only.
 
 Keep source IDs stable. Add the researchers or data stewards, title, year, persistent link, recording or table identifiers, revision or checksum, license or unresolved terms, and what you changed or measured. Link to the full author list when shortening it. Give separate credit for field collection, annotation, code and later reuse where appropriate. Log a correction in a new PR if attribution changes. The [project MIT license](LICENSE) applies to original project work and grants no new permission over third-party material.
 
-## S174G Gulf trio
-
-Ann E. Jochens and Douglas C. Biggs (eds., 2003),
+For [#199](https://github.com/DenisSergeevitch/whales2human/pull/199) use the GovInfo copy of
 [Sperm Whale Seismic Study in the Gulf of Mexico, Annual Report, Year 1](https://www.govinfo.gov/content/pkg/GOVPUB-I-655edc11032789b4b456bbb93b8fd9d6/pdf/GOVPUB-I-655edc11032789b4b456bbb93b8fd9d6.pdf#page=128),
 OCS Study MMS 2003-069. Credit SWSS field teams and Peter Tyack,
 Mark Johnson and Patrick Miller at WHOI for tag observations and
