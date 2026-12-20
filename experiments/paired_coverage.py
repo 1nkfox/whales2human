@@ -38,6 +38,32 @@ def possible(call, offset, radius, trace):
     return tuple(int(np.any(m)) for m in (covered, clear, onset))
 
 
+def opportunities(source, other, offset, calls, pairs, col, src, trace):
+    """Scan virtual first clicks, then count distinct beginnings of sustained runs."""
+    starts = [p[1-col].times[0] for p in pairs]
+    wearers = sorted(x.times[0]+offset for x in calls if x.wearer)
+    size, bad, deep, veto, run = trace
+    src_bad = prefix(~np.isfinite(src).all(axis=0))
+    blocks = np.flatnonzero(np.diff(run))
+    beginnings = blocks[np.diff(blocks, prepend=-2) > 1]
+    for duration in (4,8):
+        a = np.arange(max(154,154+10*offset), min(size-350-duration,src.shape[1]+10*offset))
+        s = a-10*offset
+        b = a+duration
+        valid = ((src_bad[s+1] == src_bad[s-100]) & (bad[b+351] == bad[a-100])
+                 & (deep[b+1] == deep[a]) & (veto[b+1] == veto[a-50]))
+        for span in ("all","between"):
+            if span == "between":
+                valid &= (a/10 >= min(starts)) & (a/10 <= max(starts))
+            first = a[valid & (run[b+301] > run[b+1])]
+            events = [j for j in beginnings if
+                      first.searchsorted(j-duration) > first.searchsorted(j-duration-300)]
+            assert bool(events) == bool(len(first))
+            distance = min((np.min(abs(first/10-x)) for x in wearers), default=None) if events else None
+            print("motion", source, other, span, duration/10, int(valid.sum()), len(first),
+                  len(events), first[0]/10 if events else "-", round(distance,4) if events else "-")
+
+
 def audit(root, details):
     calls, conflicts = test.read_calls(root)
     links, _ = test.link(calls, conflicts, .002)
@@ -47,6 +73,7 @@ def audit(root, details):
         for r in csv.DictReader(f):
             starts[r["REC"][2:6]].append(float(r["TsTo"]))
     records = []
+    print("motion source other span seconds clear_ticks positive_ticks runs first_s nearest_s")
     for a,b in sorted({tuple(sorted([x.tag,y.tag])) for x,y in links}):
         bins = defaultdict(list)
         for x,y in product(calls[a], calls[b]):
@@ -61,6 +88,7 @@ def audit(root, details):
             src = test.movement(root,source)
             dest = test.movement(root,other)
             trace = bounds(dest)
+            opportunities(source, other, offset, calls[source], pairs, col, src, trace)
             for x in calls[source]:
                 if not x.wearer:
                     continue

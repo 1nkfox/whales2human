@@ -22,3 +22,10 @@ establish silence. If runs exist, list the first opportunity for
 each direction and report how far the nearest marked wearer opening
 lies from any opportunity. If none exists, the absence of a positive
 cannot be informative about timing in that interval.
+
+After the first scan found candidate movement windows on 090 and 119
+and a nearest wearer opening over 41 s away, measure distance from
+those same windows to any S01 start on either instrument, ignoring
+role, length and linkability. This checks how much of the separation
+comes from the wearer and five-click requirements. Do not equate
+unmarked time with silent water.
