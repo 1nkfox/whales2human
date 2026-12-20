@@ -1082,3 +1082,39 @@ are built in. The recording lead line gives date code, n, number below
 For duration.py and duration_motion.py append --attachment for the
 original scores or --strict to exclude nominal equality at 30 seconds.
 The lead line appears in duration.py. The transfer script is unchanged.
+
+## T-276 Later movement
+
+[Plan](later-motion-plan.md), [evidence](../theories/failed/later-motion.md)
+and [file names and SHA-256](later-motion.sha256). Place the original
+[S01 dialogues](../SOURCES.md#s01-dominica-dialogues) and all 13 listed
+[S06 v2](../SOURCES.md#s06-depth-and-posture) MAT files directly in a
+directory outside the checkout. Keep the file names. No manual event
+choices. The seven development files come first. The last two test
+tags use 12.5 Hz. The scorer checks every input before using it.
+
+To find the MAT files, match filename in the [Mendeley v2 listing](https://data.mendeley.com/public-api/datasets/msvscjgtfp/files?folder_id=root&version=2).
+Use the archive download or request
+`https://data.mendeley.com/public-api/datasets/msvscjgtfp/files/FILE_ID/file_downloaded?version=2`
+with the top-level file id and fetch the returned URL. Retry transient
+archive errors. Use the published checksums to detect partial files.
+
+Tested with Python 3.12, NumPy 2.5.5 and SciPy 1.18.1.
+
+```sh
+python -m venv .venv
+.venv/bin/python -m pip install numpy==2.5.5 scipy==1.18.1
+.venv/bin/python -I experiments/later_motion.py "$D" --development
+.venv/bin/python -I experiments/later_motion.py "$D" --rows
+```
+
+Expect 376 development forecasts, 64 fast and 26 improved. Later
+dates give 132 forecasts, 68 fast and 39 improved. Fast errors are
+.50854748 and .51849088. Tag summaries give deployment, Hz, input
+rows and exclusions. Decision lines show tag, CSV line, fast flag,
+no matching wearer prefix on another tag, depth over 5 m, prior
+activity rise, baseline, observed log SD and squared error saved.
+Date scores give total, fast, wins, history loss, adjusted loss
+and mean saving for rotated flags. Fast summaries give both losses,
+saving, rotated saving and the range after leaving each date out.
+The final grid check repeats the two higher-rate tags at 10 Hz.

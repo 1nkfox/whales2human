@@ -83,23 +83,31 @@ class Event(NamedTuple):
     target: float
 
 
-def windows(tag, all_calls, root):
+def windows(tag, all_calls, root, grid=False):
     name, = [n for n in FILES if n[5:9] == tag]
     data = loadmat(checked(root, name), squeeze_me=True,
                    variable_names=["A", "fs", "p", "pitch"])
     fs = Decimal(str(data["fs"]))
     assert data["A"].shape == (len(data["p"]), 3)
     assert data["pitch"].shape == data["p"].shape
-    index = lambda t: int(t*fs)
-    offset = lambda s: int(Decimal(s)*fs+Decimal(".5"))
-    stop = index(TRAIN[tag]-30) if TRAIN.get(tag) else len(data["p"])
+    if grid:
+        assert fs == Decimal("12.5")
+        ids = np.arange(0, len(data["p"])*4, 5)//4
+        for k in ["A", "p", "pitch"]:
+            data[k] = data[k][ids]
+        fs = Decimal(10)
+
+    def offset(s):
+        return int(Decimal(s)*fs+Decimal(".5"))
+
+    stop = int((TRAIN[tag]-30)*fs) if TRAIN.get(tag) else len(data["p"])
     x = np.column_stack((np.linalg.norm(data["A"], axis=1),
                          data["p"], data["pitch"]))[:stop]
     other = [c for k in all_calls if k != tag and k[:3] == tag[:3]
              for c in all_calls[k] if c.wearer]
     count = Counter()
     for c, hist in openings(all_calls[tag], count):
-        a, b = index(c.times[0]), index(c.times[4])
+        a, b = int(c.times[0]*fs), int(c.times[4]*fs)
         variants = []
         for shift in (0, -offset(.5), offset(.5)):
             i, j = a+shift, b+shift
@@ -190,6 +198,11 @@ def main(root):
                                ("not_rising", lambda e: e.features[1] <= e.features[0])):
                 idx = [i for i, e in enumerate(rows) if keep(e)]
                 scores([rows[i] for i in idx], pred[idx], name)
+    remapped = {v[0].line: v[0] for k in TEST[-2:]
+                for v in windows(k, table, root, grid=True)}
+    assert set(remapped) == {e.line for e in test[0] if e.tag in TEST[-2:]}
+    rows = [remapped.get(e.line, e) for e in test[0]]
+    scores(rows, predict(dev, rows), "grid")
 
 
 if __name__ == "__main__":
