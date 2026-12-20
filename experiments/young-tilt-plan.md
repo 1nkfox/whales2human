@@ -65,3 +65,25 @@ in [SOURCES](../SOURCES.md), Python 3.14, NumPy 2.5.5 and SciPy 1.18.1.
 Run `python3 -I experiments/young_tilt.py "$D"`, then repeat with
 `--later` after the rule and checks are frozen. Print one line per
 decision with source lines, forecast errors and direction of the miss.
+
+## Assignment audit before any pitch scores
+
+Four of the six apparent Fork openings also use marks credited to a
+different role on her tag (S19A lines 1350, 1353, 1356, 1397). Removing
+them leaves at most two. Keep the original floor and verdict. As a
+separate sensitivity, hold recorded histories fixed and compute the
+range of savings including **every subset** of the collisions on
+each date. Also bound the largest possible saving from changing weights
+by the average absolute change in forecast. This last bound holds for
+any future pitch. Check the conflicting times, within-click pulse
+spacings and extra rows in the other release. Do not relabel a whale
+from its pulse spacing.
+
+Implementation conventions fixed here. One second means (t−1, t].
+Block by the left tag's third click in file minutes. Rotate separately
+by caller including zero, and move either or both sensor clocks.
+Compare B at onset and four seconds earlier with A's onset pitch.
+Keep only positive gaps up to the first invalid one. Check S01 by
+start, recording, role and opening gaps (1 µs gap tolerance). Reject
+duplicate wearer credits anywhere that day using the project's full
+gap rule. This last retrospective exclusion is separate from prediction.
