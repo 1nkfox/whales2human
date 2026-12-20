@@ -84,12 +84,23 @@ def measure(pcm, coda, marks, flags):
         if sum(abs(t-time) < .020 for t in marks) > 1:
             flags.add("close")
         mean = sum(samples) / len(samples)
-        p = [sum((x-mean)**2 for x in samples[k-60:k+60]) for k in centers]
+
+        def power(k, radius=60):
+            return sum((x-mean)**2 for x in samples[k-radius:k+radius])
+
+        p = [power(k) for k in centers]
         if min(p) <= 0:
             flags.add("zero")
             return None
         first, second, third = (10 * log10(v) for v in p)
-        values.append((third-first, second-first, third-second))
+        metrics = [third-first, second-first, third-second]
+        if len(coda.times) == 7:
+            offset = max(range(-30, 31), key=lambda d: power(180+d, 15))
+            if centers[-1] + offset + 60 > len(samples):
+                raise ValueError(f"Aligned window out of bounds for {coda.key}")
+            aligned = [power(k+offset) for k in centers]
+            metrics.extend([10 * log10(aligned[2]/aligned[0]), first, third])
+        values.append(metrics)
     return list(zip(*values))
 
 
@@ -128,6 +139,8 @@ def replay(root):
                    ("sw140b", 4), ("sw140b", 5), ("sw140b", 6)]:
         candidates = [c for c in rows if c.tag == tag and c.focal == 1 and len(c.times) == n]
         print(f"\n{tag} length {n}: {len(candidates)} candidates")
+        print("tag/file/row status first-minus-middle/last-minus-middle (dB) for",
+              "3/1 2/1 3/2", "aligned-3/1 first third" if n == 7 else "")
         old, raw, clean = [], [], []
         current = None
         for j, c in enumerate(candidates):
@@ -162,6 +175,13 @@ def replay(root):
         report("3/1", clean)
         report("2/1", clean, 1)
         report("3/2", clean, 2)
+        if n == 7 and clean:
+            levels = [v[0] for c, v in clean]
+            print("Median 3/1 relative to click one (dB):",
+                  *(f"{median(x[i]-x[0] for x in levels):+.2f}" for i in range(n)))
+            report("aligned 3/1", clean, 3)
+            report("first alone", clean, 4)
+            report("third alone", clean, 5)
         for file, count in Counter(c.file for c, v in clean).most_common():
             report(f"omit {file} ({count})", [(c, v) for c, v in clean if c.file != file])
 

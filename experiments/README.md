@@ -555,6 +555,38 @@ in seconds, baseline and updated quick probabilities, and Brier
 saving. Audio rows give recording, row pair, minimum within-series
 and maximum between-series correlations. Remote sheets have no header.
 
+## Third pulse energy
+
+[T-187](../theories/current/third-pulse.md) reuses [S04](../SOURCES.md#s04-may-recordings).
+Download the [27 original worksheets](#other-recordings) and the nine
+original FLAC files in [this manifest](third-pulse-audio.sha256) from
+the linked S04 folders. Keep the names under `$D/S04`, either together
+or in `labels/` and `data/` respectively. Keep the material outside the
+checkout. With FFmpeg on PATH and a Python 3.11 virtual environment
+active, run from the repository root
+
+```sh
+python -m pip install xlrd==2.0.2
+python -I experiments/third-pulse.py "$D/S04"
+```
+
+The script checks both SHA-256 manifests. Sheet one gives the Focal
+flag in B, spacing in ms in D and arrivals in seconds from E onward.
+Rows include the header as 1. Each line lists file and row, all exclusion
+flags and pairs of endpoint margins in dB. Positive on both sides
+counts as a hit. See the [plan](third-pulse-plan.md) for screens and
+controls. For the alternate tag and date the spacing must be 2–8 ms.
+No manual reassignment is needed. The old 23 are replayed by locator
+only. The new selection runs from scratch.
+
+Expect 22/23 for the old fixed windows, 39/47 before screening, 23/28
+vs 11.43 under rotations after screening, and 22/28 after alignment.
+Codex also recounted the main sample separately with NumPy, indexing
+all seven marks at once and checking the second-nearest mark for
+overlap. Both implementations found the same five misses, 80 hits in
+196 shifted sequences and 19 hits after reversing every sequence.
+This checks the calculation on the same sound.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
