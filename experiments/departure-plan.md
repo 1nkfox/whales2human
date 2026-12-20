@@ -88,3 +88,27 @@ with original files outside the checkout as in [the instructions](README.md).
 ```sh
 python3 -I experiments/departure.py "$D" --details
 ```
+
+## Addendum after early data only · 20 December 2026
+
+The frozen implementation at `6bdb4fd` found **0/10** early fast and
+**0/16** early slow departures. Allowing ongoing turns gave 0/14 and
+1/28 (row 223 already turning). First tags gave 0/5 and 0/19. No later
+outcomes examined. With no training positives all primary neighborhoods
+give 1/22. This cannot distinguish postures. Keep the original test and
+report it even if the following diagnostics look better.
+
+1. Audit where the opportunities went. On primary tags count the same
+   endpoints after every unconflicted incoming prefix with full coverage,
+   by first exclusion (too deep, turning, locked out, kept). These windows
+   can overlap. Do not treat them as additional trials.
+2. Change **only the training opportunities** in a separate sensitivity
+   check. Sample the seven primary training tags at multiples of 70 s
+   between the first and last annotated starts on each. Apply the same
+   sensor guards at t−0.5 s and t, same history and same endpoint, with
+   ties by training date then grid time. These are time samples regardless
+   of annotation, never assumed silent. Keep ten neighbors, smoothing,
+   odds rule, later primary cases, metrics and rotations fixed. Report the
+   number of positive grid windows and distinct later baseline probabilities.
+   Different sampling can change calibration. This checks dependence on
+   a constant forecast and cannot replace the original decision.
