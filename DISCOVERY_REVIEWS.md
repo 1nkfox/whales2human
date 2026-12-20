@@ -87,3 +87,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [PR #237](https://github.com/DenisSergeevitch/whales2human/pull/237). No discovery changed. The [group contact forecast](theories/failed/newborn-contact.md) broke even with recent history on one filmed birth. W02 concerned the caller’s dive.*
 
 *Reviewed 2026-12-20 in [#242](https://github.com/DenisSergeevitch/whales2human/pull/242). No discovery changed. In [the continuation test](theories/failed/next-click-mark.md) neither phase nor pace reached the required gain over B’s history.*
+
+*Reviewed 2026-12-20 in [#326](https://github.com/DenisSergeevitch/whales2human/pull/326) by @ildarshidullin-png. No discovery changed. [T-326](theories/failed/buzz-layer-depth.md) · A conditional depth forecast at a different animal’s first marked buzz does not change the caller’s long-dive comparison in W02.*
