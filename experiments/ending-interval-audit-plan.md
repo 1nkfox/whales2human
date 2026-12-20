@@ -220,3 +220,16 @@ and line numbers for every change. Keep the scores even if opposed.
    assignments and scores separately. Same S05 encounter, exploratory,
    no independent validation of any track or change to the no-verdict
    decision. A failure to match a prerequisite leaves this open.
+
+## Reconcile the follow-up count in #222 (2026-12-21)
+
+The [new recount](https://github.com/DenisSergeevitch/whales2human/issues/173#issuecomment-7892891692)
+reports 2,474 eligible predecessors before the disputed deletion and
+2,465 after it. Extend the original row check, with these numbers and
+our earlier transition counts already known. Require three clicks on
+the predecessor only. Find the immediate successor in the entire
+retained recording-label group, including short successors. Separate
+missing, nonpositive and positive intervals. Apply the same accounting
+to S05: the plan quotes 5,731 alongside 2,381 as total rows. Compare
+both readings of the unit without choosing filters to fit 2,381.
+Verify the counts independently. Keep the existing scores fixed.
