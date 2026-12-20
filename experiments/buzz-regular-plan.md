@@ -58,3 +58,24 @@ Preserve its original endpoint and our clock correction as reported.
    claim. Give witnesses, check independently from individual records
    and preserve all previous scores. Two deployments only, no evidence
    of source identity beyond tag labels, hearing, intent or replication.
+
+## After the first score: which early labels carry the comparison?
+
+The archive counts matched. Among 50 and 72 targets, 24 and 31 were
+unresolved. Even assigning all unknowns late, R−F was −.005918 and
+−.008272. This contradicts my expectation that the ranking would
+depend on missing outcomes. The first output counted tiny floating
+point differences as changes in the clock contrast. Use 1e−12 for
+the descriptive sign tally only; neither endpoint changed.
+
+Before testing fragility, keep fixed the forecasts, weights, rows and
+all earlier results. R ≥ F pointwise in probability. To maximize R−F
+loss, give every unknown a late outcome. How few *known early* labels
+must we withdraw to lose strict dominance? Rank their weighted swings
+`2w(R−F)` largest first, resolving ties by B key. Also withdraw whole
+groups sharing A, summing the swings. Give the shortest witness lists
+and check minimality. Withdrawing evidence leaves the targets in the
+denominator. Separately omit one A from the sample and reweight the
+remaining wearers before bounding R−F. Check both dates. This post hoc
+check is about sensitivity to missing evidence and repeated A uses.
+It does not allege errors in any label.
