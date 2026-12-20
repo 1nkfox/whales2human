@@ -127,3 +127,9 @@ Keep the failed primary result either way. Check timing independently,
 including the paper's caution about fluke counts near the surface.
 Report a retrospective ≥100 m subset for B's current and three preceding
 first depths, and Brier contributions by donor flag. No delay changes.
+
+The clean replay reproduced all scores but warned on subtracting
+the probability from missing labels outside the eligible rows when
+building the post hoc diagnostic. Calculate that vector only at
+usable indices. No affected element entered a score. The full
+detailed output must agree byte for byte with the first replay.

@@ -215,7 +215,8 @@ def challenge(groups, data, logits):
             level[run] = g[run, 7].mean()
         history = []
         submerged = []
-        errors = b.y-expit(logits[k])
+        errors = np.zeros(len(b.y))
+        errors[b.ok] = b.y[b.ok]-expit(logits[k][b.ok])
         for t in i:
             j = t
             while j > max(t-10, 0) and b.ok[j-1]:
