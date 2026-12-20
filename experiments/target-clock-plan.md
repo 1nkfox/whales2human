@@ -1,0 +1,65 @@
+# T02 · Which next start survives the fifth click?
+
+@raphaelorlev with Codex and GPT-6.3 Astra. Exploratory measurement audit.
+I reviewed the project log, methods, source ledger, PR titles and related
+reports, including #10, #40, #52, #80 and #141, and checked CSV headers
+and hashes. I have not scored this contrast. These dates have been used.
+Unlike the latency forecasts, freeze the **identity of the target row**
+before asking how long A takes. No claim that those PRs replaced targets.
+
+## Risk set
+
+Use [S01](../SOURCES.md#s01-dominica-dialogues) development views
+106a 114b 119b 061b 078a 085a 090b, then separately
+[S19A](../SOURCES.md#s19a-retagged-deployment) sw103a only as a
+single-day stress test. No spent S01 dates, pooling or fitting.
+Within REC, sort starts. B is role 1 (focal in S19A), A any other
+label. For each B start take **only the very next row**, if A within
+(0,8] seconds. The first subsequent B in (0,8] seconds from A is the
+target, regardless of intervening A calls. Never skip an ambiguous
+anchor, entrant or target to get another. Reject tied starts and disputed
+B credits (different tag same day, both role 1, same count and every
+gap within 2 ms inclusive in S01). As a guard rerun excluding triples
+where any mark in these three rows is within 2 ms of another row's mark
+in REC. This retrospective label check cannot supply predictor inputs.
+Treat no observed target in the window as unknown. No inference of silence.
+
+## Fixed contrasts
+
+Require A's fifth click by one second from A onset. Use decimal seconds.
+Fast means its first four gaps sum to <0.500 s, slow means [0.500,1].
+At A5 has B's original target already started (including equality)?
+Count these lost targets, and how many would have a **different** B
+available strictly after A5 within the original 8 s horizon. Show
+the same loss at common clocks +0.500 and +1.000 s. These are audits,
+not predictions from a future length.
+
+Primary statistic D = slow minus fast loss fraction at A5, averaged
+equally over development dates containing both classes. Expect D > 0.
+Longer exposure alone can produce this. Compute the exact mean D under
+all within-REC permutations of the observed A spans (including identity),
+keeping every start and both roles fixed. Report the excess and the
+upper tail from 9999 such shuffles, seed 20261220. Also use contiguous
+blocks of up to 5 scored events in each REC for a local schedule check.
+Do not interpret the shuffles as randomized treatment. Report date
+breakdowns and delete-one-date ranges. Require at least four informative
+dates and 20 targets per class overall. Call an excess a candidate only
+if ≥5 percentage points, upper tail ≤.05 in both controls, positive
+after every date deletion and in the mark guard. Otherwise retire that
+criterion if supported, or report insufficient coverage.
+
+Secondary forecast, on the identical original targets still ahead at
+A+1 s. Does fast imply earlier B (by A+3 s)? Compare within previous B
+age at A (<2 s vs ≥2 s) and number of other starts in [A−8 s,A)
+(<3 vs ≥3, counting all roles). Train each cell on other development
+dates only, (early+1)/(total+2). Compare with adding 0.10 for fast
+and subtracting 0.10 for slow, clipped to [0,1]. Use all development
+for sw103a. Report date-mean Brier loss, all errors by row on request.
+Retire the fixed update if no improvement on development. Even improvement
+needs another test with prior motion, individual assignments and coverage.
+
+Reproduce with Python 3.11+ from the root:
+`python3 -I experiments/target_clock.py S01.csv S19A.csv --rows`.
+Independently reconstruct the primary counts. Report counterexamples,
+exclusions and timing sensitivity. These are recorder times. Echoes,
+travel, pooling and common activity preclude an inference of hearing.
