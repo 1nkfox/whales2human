@@ -236,12 +236,17 @@ def ridge(x, y, train, test):
     return mean + z[test] @ w, w[-1] / scale[-1] if scale[-1] > 1e-12 else 0
 
 
-def forecast(cases, window=0):
+def features(cases, window):
     tags = np.array([c.a.rec[2:6] for c in cases])
     y, *motion_features = np.array([c.windows[window] for c in cases]).T
     movement = np.column_stack((*motion_features, [c.context for c in cases]))
     a = np.array([logs(c.a) for c in cases])
     b = np.array([logs(c.b) for c in cases])
+    return tags, y, movement, a, b
+
+
+def forecast(cases, window=0):
+    tags, y, movement, a, b = features(cases, window)
     history = np.column_stack((movement, a, b))
     full = np.column_stack((history, similarity(a, b)))
     pred = np.empty((len(cases), 4))
@@ -288,7 +293,17 @@ def challenges(cases, tags, y, pred, slope):
     for label, take in (("quiet", quiet), ("pulse", pulse), ("older subset", prev)):
         report(label, tags[take], losses[take])
     if prev.any():
-        print("older match MSE", daily(tags[prev], decoy(old)[prev]).mean())
+        older = decoy(old)[prev]
+        delta = older - losses[prev, 3]
+        print("older match MSE", daily(tags[prev], older).mean())
+        # Equal date weights. Flip every pair in a recording together.
+        records = np.array([c.a.rec for c in cases])[prev]
+        weights = np.array([1 / sum(tags[prev] == t) for t in tags[prev]])
+        totals = np.array([(delta*weights)[records == r].sum() for r in np.unique(records)])
+        signs = np.random.default_rng(3802).choice([-1, 1], (999, len(totals)))
+        hits = np.sum(signs @ totals >= totals.sum() - 1e-12)
+        print("latest vs older", len(totals), "REC, latest wins", sum(delta > 0),
+              "sign tail", (hits+1)/1000)
 
     groups = defaultdict(list)
     for i, c in enumerate(cases):
@@ -306,6 +321,27 @@ def challenges(cases, tags, y, pred, slope):
     hits = np.sum(rotated <= actual+1e-12)
     print("rotate movable", movable, "mean MSE", rotated.mean(), "as good", hits,
           "tail", (1+hits)/1000)
+
+
+def specificity(cases):
+    """Give the earlier prefix its own fitted weight on identical cases."""
+    sub = [c for c in cases if c.older]
+    tags, y, movement, a, b = features(sub, 0)
+    old = np.array([logs(c.older) for c in sub])
+    base = np.column_stack((movement, a, b, old))
+    earlier, latest = similarity(a, old), similarity(a, b)
+    fits = (base, np.c_[base, earlier], np.c_[base, latest], np.c_[base, earlier, latest])
+    errors = np.empty((len(sub), len(fits)))
+    print("Older-call refit: n, individual, older, latest, both, latest joint slope")
+    for tag in np.unique(tags):
+        test = tags == tag
+        train = ~test & (tags != TRANSFER)
+        for col, design in enumerate(fits):
+            guess, slope = ridge(design, y, train, test)
+            errors[test, col] = (y[test] - guess)**2
+        print(tag, test.sum(), *[f"{v:.8f}" for v in errors[test].mean(axis=0)], f"{slope:+.6f}")
+    dev = tags != TRANSFER
+    print("development", dev.sum(), *daily(tags[dev], errors[dev]).mean(axis=0))
 
 
 def main():
@@ -346,6 +382,7 @@ def main():
             if keep.any():
                 report("omit " + drop + (" transfer" if t[keep][0] == TRANSFER else ""),
                        t[keep], err[keep])
+    specificity(cases)
     if args.details:
         print("tag A B older index quiet pulse match observed_deg repeat movement separate match_deg gain")
         for i, c in enumerate(cases):
