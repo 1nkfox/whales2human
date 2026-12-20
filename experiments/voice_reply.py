@@ -14,6 +14,12 @@ A stored ICI of exactly 0 (physically impossible) is treated as a missing gap
 by default (post hoc, contributor self-review of #386 after #403): the coda's
 end is unknown, like the incomplete 54-click row. --zero-ici gap restores the
 earlier rule (0 used as a real gap), as a sensitivity.
+
+Coverage of a non-reply (post hoc, review of #386 after #403): Y = 0 needs another
+annotated coda (any role) on the same tag and REC that starts within 30 s after
+the horizon end, in (t0 + 3, t0 + 33]; otherwise the outcome is unknown. The
+frozen plan accepted any later coda in the REC, however far; --coverage any
+restores that rule as a sensitivity.
 """
 import argparse
 import csv
@@ -47,6 +53,9 @@ MODE = "exact"
 # Post hoc (self-review of #386): a stored ICI of exactly 0 is missing ("missing",
 # primary) or, as in the earlier version, a real zero-length gap ("gap").
 ZERO_ICI = "missing"
+# Post hoc (review of #386): a non-reply needs a coda starting in (t0 + H, t0 + H + COVER]
+# ("near", primary); "any" is the frozen plan's rule (any later coda in the REC).
+COVERAGE, COVER = "near", 30.0
 QSAME, QDIFF, QNEAR = Fraction(1, 20), Fraction(1, 10), Fraction(1, 10)
 GRID_TOL = Fraction(4, 10000)  # a stored value is on a grid if within 0.0004 tick of it
 REASONS = ["no focal label", "no recent wearer coda", "cue overlaps wearer coda",
@@ -258,16 +267,17 @@ def case(c, stream):
     later = [x for x in stream if x.start > t0]
     if any(x.focal == 1 and x.start <= t0 + H for x in later):
         y = 1
-    elif any(x.start > t0 + H for x in later):
+    elif any(x.start > t0 + H and (COVERAGE == "any" or x.start <= t0 + H + COVER) for x in later):
         y = 0
     else:
         y = None
+    y_any = y if y is not None or not any(x.start > t0 + H for x in later) else 0  # frozen-plan rule
     first = min(later, key=lambda x: (x.start, x.row)) if later else None
     other_next = int(first is not None and first.focal == 0 and first.start <= t0 + H)
     # Post hoc (review of #386): position of C in the non-wearer run since the wearer's
     # last coda (1 = first non-wearer coda after W), from codas finished by t0.
     pos = 1 + sum(1 for x in done if x.focal == 0 and x.start >= w.end)
-    return dict(res, reason=None, same=same, x=feats, y=y, a=a, w=w, d=d, other_next=other_next,
+    return dict(res, reason=None, same=same, x=feats, y=y, y_any=y_any, a=a, w=w, d=d, other_next=other_next,
                 pos=pos, delay=c.start - w.end)
 
 
@@ -392,6 +402,8 @@ def known(cases, bound=None):
 def analyse(root, nshuf, details, cases_path=None):
     codas, tagdate, rates = load(root)
     print(f"IPI band arithmetic: {MODE}")
+    print(f"Non-reply coverage: {COVERAGE}" + (f" (a coda within {COVER:g} s after the horizon)"
+                                               if COVERAGE == "near" else " (any later coda in the REC)"))
     print(f"Stored ICI of exactly 0: {ZERO_ICI}; incomplete rows (unknown end) "
           f"{sum(not c.complete for c in codas)}")
     print("IPI grid (integer ticks per ms on which every stored IPI of the tag lies, 1-200):")
@@ -428,6 +440,8 @@ def analyse(root, nshuf, details, cases_path=None):
             print(f"  excluded {r}: {why[r]}")
         print(f"  retained {len(kept)} = {kn} known outcome + {len(kept) - kn} unknown outcome")
         print(f"  reconciled: {sum(why.values())} + {len(kept)} = {sum(why.values()) + len(kept)}")
+        print(f"  non-reply coverage: {sum(c['y'] is None and c['y_any'] == 0 for c in kept)} known-0 outcomes "
+              f"under the frozen plan's rule are unknown under the 30 s rule")
     dev = [c for c in cases if not c["reason"] and c["date"] in DEV]
     later = [c for c in cases if not c["reason"] and c["date"] not in DEV]
     bd = known(dev)
@@ -672,6 +686,18 @@ def self_test():
     # 6. Unknown coverage is not coded as a non-reply.
     assert case(C, [A, W, C])["y"] is None
     assert case(C, [A, W, C, Z])["y"] == 0
+    # 6b. Post hoc (review of #386): a non-reply needs a coda within 30 s after the horizon.
+    global COVERAGE
+    edge = _mk(8, 0, C.end + H + COVER, ipi=4.0)
+    far0 = _mk(8, 0, C.end + H + COVER + 0.01, ipi=4.0)
+    assert case(C, [A, W, C, edge])["y"] == 0              # 30 s exactly: covered
+    assert case(C, [A, W, C, far0])["y"] is None           # beyond 30 s: unknown
+    assert case(C, [A, W, C, R, far0])["y"] == 1           # a reply needs no coverage check
+    COVERAGE = "any"
+    try:
+        assert case(C, [A, W, C, far0])["y"] == 0          # the frozen plan's rule
+    finally:
+        COVERAGE = "near"
     # 7. Ambiguous and wearer-close voices abstain.
     assert case(_mk(3, 0, 3.0, ipi=3.58), [A, W])["reason"] == "ambiguous voice"
     assert case(_mk(3, 0, 3.0, ipi=3.05), [A, W])["reason"] == "voice close to wearer"
@@ -753,7 +779,7 @@ def self_test():
     finally:
         MODE = saved
     print("self-test passed: selection path, look-ahead, duplicates, coverage, verdict direction, "
-          "incomplete codas, zero ICIs, exact IPI band edges, tick grids")
+          "non-reply coverage, incomplete codas, zero ICIs, exact IPI band edges, tick grids")
 
 
 def main():
@@ -770,12 +796,17 @@ def main():
     ap.add_argument("--zero-ici", choices=("missing", "gap"), default="missing",
                     help="a stored ICI of exactly 0: missing gap, unknown end (default; post hoc) "
                          "or a real gap (the earlier rule; sensitivity)")
+    ap.add_argument("--coverage", choices=("near", "any"), default="near",
+                    help="Y = 0 needs a coda within 30 s after the horizon (default; post hoc) "
+                         "or any later coda in the REC (the frozen plan's rule; sensitivity)")
     a = ap.parse_args()
     if a.self_test:
         self_test()
         return
-    global EPS, MODE, ZERO_ICI
-    MODE, ZERO_ICI = a.ipi, a.zero_ici
+    global EPS, MODE, ZERO_ICI, COVERAGE
+    MODE, ZERO_ICI, COVERAGE = a.ipi, a.zero_ici, a.coverage
+    if COVERAGE != "near":
+        print("SENSITIVITY: any later coda in the REC counts as coverage for Y = 0 (frozen plan's rule)")
     if ZERO_ICI != "missing":
         print("SENSITIVITY: stored ICI of 0 used as a real gap (earlier rule)")
     if a.strict:

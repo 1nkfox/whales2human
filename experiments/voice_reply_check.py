@@ -1,7 +1,7 @@
 """Independent checker for experiments/voice-reply-plan.md (standard library only).
 
 Usage: python3 -I voice_reply_check.py ROOT [--cases PATH] [--ipi exact|tick|tolerance|float]
-                                           [--zero-ici missing|gap]
+                                           [--zero-ici missing|gap] [--coverage near|any]
        python3 -I voice_reply_check.py --self-test
 
 Post hoc (review of #386): the IPI band edges are compared in exact rational
@@ -13,6 +13,11 @@ IPI bands.
 Post hoc (contributor self-review of #386): a stored ICI of exactly 0 is not a
 possible gap, so by default it ends the stored gaps and the coda's end is
 unknown (as for a NaN gap). "--zero-ici gap" is the earlier rule.
+
+Post hoc (review of #386 after #403): a non-reply (y = 0) needs an annotated coda
+of any role on the same tag and REC starting in (t0 + 3, t0 + 33]; otherwise
+the outcome is unknown. "--coverage any" is the frozen plan's rule (any later
+coda in the REC).
 """
 import csv
 import hashlib
@@ -27,6 +32,7 @@ DEV_DATES = ["2014-04-16", "2014-04-24", "2014-04-29", "2015-03-02",
              "2015-03-19", "2015-03-26", "2015-03-31"]
 TOL = 1e-9
 BAND = "exact"  # IPI band arithmetic, see module docstring
+COVER = "near"  # non-reply coverage: "near" (coda within 30 s after horizon) or "any" (plan)
 ZERO = "missing"  # a stored ICI of exactly 0: "missing" (default) or "gap" (earlier)
 HORIZON = 3.0
 LAM = 1.0
@@ -315,7 +321,8 @@ def build_cases(codas):
         res["same"] = same
         if any(t0 < x.start <= t0 + HORIZON + TOL for x in wear):
             y = 1
-        elif any(x.start > t0 + HORIZON + TOL for x in g):
+        elif any(x.start > t0 + HORIZON + TOL and (COVER == "any" or x.start <= t0 + HORIZON + 30 + TOL)
+                 for x in g):
             y = 0
         else:
             y = None
@@ -483,6 +490,14 @@ def self_test():
     far = mk(0, 1, C.end - 45.0, n=12, stored=4)
     assert one([far, A, W, C, R, Z], C)["reason"] is None
     # post hoc: a stored ICI of exactly 0 is a missing gap (unknown end)
+    # post hoc: non-reply coverage needs a coda within 30 s after the horizon
+    global COVER
+    assert one([A, W, C, mk(8, 0, C.end + 33.0, ipi=4.0)], C)["y"] == 0
+    assert one([A, W, C, mk(8, 0, C.end + 33.5, ipi=4.0)], C)["y"] is None
+    assert one([A, W, C, R, mk(8, 0, C.end + 33.5, ipi=4.0)], C)["y"] == 1
+    COVER = "any"
+    assert one([A, W, C, mk(8, 0, C.end + 33.5, ipi=4.0)], C)["y"] == 0
+    COVER = "near"
     assert gap_prefix(["0.2", "0.0", "0.3"], "missing") == [0.2]
     assert gap_prefix(["0.2", "0", "0.3"], "gap") == [0.2, 0.0, 0.3]
     assert gap_prefix(["0.2", "1e-07", "", "0.3"], "missing") == [0.2, 1e-07]
@@ -548,6 +563,13 @@ def main():
         del args[i:i + 2]
         if ZERO not in ("missing", "gap"):
             sys.exit("--zero-ici must be missing or gap")
+    global COVER
+    if "--coverage" in args:
+        i = args.index("--coverage")
+        COVER = args[i + 1]
+        del args[i:i + 2]
+        if COVER not in ("near", "any"):
+            sys.exit("--coverage must be near or any")
     root = args[0]
     codas, tag_date, rates = load(root)
     flag_duplicates(codas)
@@ -555,6 +577,7 @@ def main():
     print("checksums OK; rows %d; flagged duplicate rows %d" % (
         len(codas), sum(c.flag for c in codas)))
     print("IPI band arithmetic: %s" % BAND)
+    print("non-reply coverage: %s" % COVER)
     print("stored ICI of exactly 0: %s; incomplete rows %d" % (ZERO, sum(not c.complete for c in codas)))
     for r in sorted({v for v in rates.values()}, key=str):
         print("  IPI grid %s ticks/ms: %s" % (r, " ".join(sorted(t for t in rates if rates[t] == r))))
