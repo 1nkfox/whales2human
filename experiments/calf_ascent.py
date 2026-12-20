@@ -3,10 +3,11 @@
 import argparse
 from bisect import bisect_right
 from dataclasses import dataclass
+from functools import partial
 from hashlib import sha256
 from math import comb
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median
 
 import pymupdf
 
@@ -52,9 +53,11 @@ class Dive:
     tag: float       # corresponding red or blue start in Fig. 1c, seconds
     marks: list      # seconds from zoom origin, pulse interval in ms
 
-    def warn(self, threshold=2.0):
+    def warn(self, threshold=2.0, since=-1):
         for j in range(4, len(self.marks)):
             group = self.marks[j-4:j+1]
+            if group[0][0] < since:
+                continue
             if group[-1][0] - group[0][0] <= 10 and min(p for t, p in group) > threshold:
                 return j, group[-1][0]
         raise ValueError("no warning")
@@ -109,6 +112,7 @@ def extract(pdf):
               f" mark {j+1}, span {dt-marks[j-4][0]:.2f} s,"
               f" zoom end discrepancy {length-marks[-1][0]:+.2f} s,"
               f" start {start:.2f}, blue {first_blue:.2f}, tag {tag:.2f}")
+        source_check(b, zero, tick, seconds, dive, j)
         dives.append(dive)
     return dives, overview
 
@@ -142,23 +146,155 @@ def show(label, rows):
         print("omit I to IV", *(f"{(sum(gains)-g)/(len(gains)-1):+.3f}" for g in gains))
 
 
-def run(pdf):
+
+def source_check(paths, zero, tick, seconds, dive, index):
+    """Cross-check x positions using the other two rows of Fig. 3."""
+    when = [zero + t*(tick-zero)/seconds for t, _ in dive.marks[index-4:index+1]]
+    for label, y0, slope, base in [("angle", 557.145, -50/14.61, 0),
+                                    ("level", 618.686, -50/28.021, 150)]:
+        dots = []
+        for p in paths:
+            x, y, u, v = p["rect"]
+            if (p["type"] == "f" and len(p["items"]) == 4 and
+                    abs((y+v)/2-y0) < 29):
+                dots.append(((x+u)/2, base + ((y+v)/2-y0)*slope))
+        matches = [[value for pos, value in dots if abs(pos-x) <= .003] for x in when]
+        if any(len(m) != 1 for m in matches):
+            raise ValueError("ambiguous marker alignment")
+        values = [m[0] for m in matches]
+        print(f"  {label} range {min(values):.1f} to {max(values):.1f}")
+
+
+def bound(rows):
+    residuals = [y-h for name, t, (prev, y, h, u, last) in rows]
+    errors = [abs(y-15) for name, t, (prev, y, h, u, last) in rows]
+    shift = max(0, median(residuals))
+    print(f"hold + 15 MAE {mean(errors):.3f}, hindsight history + {shift:.3f}"
+          f" MAE {mean(abs(x-shift) for x in residuals):.3f}")
+
+
+def sweep(at_shift):
+    grid = [at_shift(s) for s in range(-15, 16)]
+    def gain(row):
+        _, t, (_, y, h, u, _) = row
+        return abs(y-h) - abs(y-u)
+
+    free = list(zip(*grid))
+    common = [mean(map(gain, rows)) for rows in grid]
+    print(f"gain across common shifts {min(common):+.2f} to {max(common):+.2f},"
+          f" nonpositive {sum(g <= 0 for g in common)}/31")
+    print("independent shifts, gain range",
+          *(f"{mean(fn(map(gain, cases)) for cases in free):+.2f}" for fn in (min, max)))
+    print("maximum rise per dive", *(f"{max(r[2][1] for r in cases):.2f}" for cases in free))
+
+
+def sensors(directory, dives, overview):
+    import numpy as np
+    from scipy.io import loadmat
+
+    def read(tag, digest):
+        path = directory / f"sw16_115{tag}prh10.mat"
+        if sha256(path.read_bytes()).hexdigest() != digest:
+            raise ValueError("unexpected S06 input " + path.name)
+        m = loadmat(path, variable_names=["p", "fs", "pitch"], squeeze_me=True)
+        if m["fs"] != 10:
+            raise ValueError("unexpected sample rate")
+        return m["p"], np.degrees(m["pitch"])
+
+    p, pitch = read("a", "e4defb825a88139d08d59353bf1c89cfd71f46edb02bfdf8225e3b7d9767514d")
+    other, _ = read("b", "e15234d27247d4f55229e7116210c88b654761db105df60cff16fb31ef0fe274")
+    sec = np.arange(1, int(overview[-1][0])+1)
+    depth = np.interp(sec, *zip(*overview))
+    start = np.flatnonzero(depth > 50)[0]
+    train = slice(start, start+600)
+    grid = np.arange(-180, 181)
+
+    def align(raw):
+        # Choose lag solely on the first descent. Permit a constant depth bias.
+        error = raw[10*(sec[train] + grid[:, None])] - depth[train]
+        mad = np.median(abs(error-np.median(error, axis=1)[:, None]), axis=1)
+        lag = int(grid[mad.argmin()])
+        print("lag", lag, "s, first descent MAD", round(float(min(mad)), 3))
+        for delta in (0, lag):
+            ok = (sec+delta > 1) & (10*(sec+delta) < len(raw))
+            sensor = raw[10*(sec[ok]+delta)]
+            print(f"  offset {delta}, seconds {sum(ok)},"
+                  f" corr {np.corrcoef(sensor, depth[ok])[0, 1]:.5f},"
+                  f" MAE {np.mean(abs(sensor-depth[ok])):.2f}")
+        return lag
+
+    def episodes(raw):
+        ids = np.flatnonzero(raw > 50)
+        return [g for g in np.split(ids, np.flatnonzero(np.diff(ids) > 1200)+1)
+                if len(g) > 100]
+
+    print("\nFig. 1c vs S06. Count >50 m episodes with >10 s of samples,"
+          " joining breaks up to 120 s.")
+    print("overview maxima", *(round(float(max(depth[g])), 1)
+                               for g in episodes(np.repeat(depth, 10))))
+    for tag, raw in (("115b", other), ("115a", p)):
+        print(tag, "maxima", *(round(float(max(raw[g])), 1) for g in episodes(raw)))
+        offset = align(raw)
+        if tag == "115a":
+            lag = offset
+
+    def rows(delta):
+        out = []
+        for d in dives:
+            t = d.tag + d.warn()[1] + delta
+            i = int(t*10)
+            if i < 600 or i+600 >= len(p):
+                raise ValueError("missing follow-up")
+            out.append((d.name, i/10, forecast(lambda dt: p[i + dt*10], 0)))
+        return out
+
+    for delta in dict.fromkeys([0, lag, lag-120, lag-15, lag+15]):
+        show(f"Tag {delta:+d}", rows(delta))
+    bound(rows(lag))
+    sweep(lambda s: rows(lag+s))
+    for name, t, _ in rows(lag):
+        i = round(t*10)
+        g, = [g for g in episodes(p) if g[0] <= i <= g[-1]]
+        peak = g[-1]-6000 + np.argmax(p[g[-1]-6000:g[-1]+1])
+        last = g[p[g] >= 100][-1]
+        print(f"{name} mean pitch last 15s {np.mean(pitch[i-149:i+1]):+.1f} deg,"
+              f" seconds to late maximum {(peak-i)/10:.1f}, to 100m {(last-i)/10:.1f}")
+
+
+def run(pdf, directory):
     dives, overview = extract(pdf)
-    for label, delta, cutoff in [
-        ("Primary", 0, 2), ("Earlier", -120, 2), ("-15s", -15, 2), ("+15s", 15, 2),
-        ("Past vertices", 0, 2), ("Low", 0, 1.99), ("High", 0, 2.01),
-        ("Blue onset", 0, 2),
-    ]:
+
+    def plotted(delta=0, cutoff=2, vertices=False, blue=None):
         rows = []
         for d in dives:
-            t = d.blue if label == "Blue onset" else d.start + d.warn(cutoff)[1] + delta
-            read = lambda s: interpolate(d.profile, s)
-            past = (lambda s: interpolate(d.profile, s, True)) if label == "Past vertices" else None
+            if blue == "onset":
+                t = d.blue
+            else:
+                j, offset = d.warn(cutoff, d.blue-d.start if blue else -1)
+                t = d.start + offset + delta
+            read = partial(interpolate, d.profile)
+            past = partial(read, past_only=True) if vertices else None
             rows.append((d.name, t, forecast(read, t, past)))
-        show(label, rows)
+        return rows
+
+    primary = plotted()
+    show("Primary", primary)
+    bound(primary)
+    for label, settings in [
+        ("Earlier", dict(delta=-120)), ("-15s", dict(delta=-15)), ("+15s", dict(delta=15)),
+        ("Past vertices", dict(vertices=True)), ("Low", dict(cutoff=1.99)),
+        ("High", dict(cutoff=2.01)), ("Blue onset", dict(blue="onset")),
+        ("Blue run", dict(blue="run")),
+    ]:
+        show(label, plotted(**settings))
+    sweep(plotted)
+    if directory:
+        sensors(directory, dives, overview)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pdf", type=Path)
-    run(parser.parse_args().pdf)
+    parser.add_argument("--tags", type=Path, help="directory containing S06 day 115 files")
+    args = parser.parse_args()
+    run(args.pdf, args.tags)
