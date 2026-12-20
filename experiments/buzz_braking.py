@@ -2,6 +2,7 @@
 import sys
 from collections import Counter
 from dataclasses import dataclass
+from itertools import combinations
 from pathlib import Path
 
 import numpy as np
@@ -135,6 +136,79 @@ def evaluate(day, rows, times, low, high, verbose):
     return gain
 
 
+def challenge(rows, times, low, high, tracks):
+    day = rows[0].day
+    base = np.array([a.base for a in rows])
+    extra = 1.5*base/(1+.5*base)-base
+    y = np.array([a.row.turn() for a in rows], bool)
+    marks = {k: x[(x >= low) & (x < high)] for k, x in times.items()}
+
+    def sources(r, off):
+        a, b = r.t-180-off, r.t-120-off
+        if a < low or b > high:
+            return None
+        return tuple(k for k, x in marks.items() if k != r.who and np.any((a <= x) & (x < b)))
+
+    loss = (base-y)**2
+    stable, shifts = [], []
+    initial = [sources(a.row, 0) for a in rows]
+    for off in range(-20, 21):
+        assignments = [sources(a.row, off) for a in rows]
+        use = np.array([k is not None and len(k) < 2 for k in assignments]) & np.isfinite(base)
+        marked = np.array([k is not None and len(k) == 1 for k in assignments]) & use
+        updated = base+extra*marked
+        shifts.append([use.sum(), marked.sum(), y[marked].sum(),
+                       np.mean((loss-(updated-y)**2)[use])])
+        stable.append([k == l for k, l in zip(assignments, initial)])
+        if off == 0:
+            test, cue, new = use, marked, updated
+    fixed = cue & np.all(stable, axis=0)
+    print('timing range', day, np.round(np.min(shifts, axis=0), 7),
+          np.round(np.max(shifts, axis=0), 7), 'fixed', fixed.sum(), y[fixed].sum())
+
+    def mse(p, target=y, sel=test):
+        return round(np.mean((p[sel]-target[sel])**2), 8)
+
+    delta = (new-base)[test].mean()
+    print('calibration', day, 'base, cue, all, spread', mse(base), mse(new),
+          mse(base+extra), mse(base+delta))
+    if day == 'May':
+        votes = Counter()
+        for choice in combinations(np.flatnonzero(test), int(cue.sum())):
+            label = np.zeros(len(y), bool)
+            label[list(choice)] = True
+            win = mse(base+extra*label) <= mse(new)
+            votes['any', win] += 1
+            if np.array_equal(sorted(base[label]), sorted(base[cue])):
+                votes['same risks', win] += 1
+        print('assignments', votes)
+        hits = np.flatnonzero(y & cue)
+        for n in range(1, len(hits)+1):
+            for group in combinations(hits, n):
+                keep = test.copy()
+                keep[list(group)] = False
+                print('omit hit', [rows[i].row.t for i in group], mse(base, sel=keep),
+                      mse(new, sel=keep))
+    advance = np.zeros(len(y))
+    for j in np.flatnonzero(y & test):
+        r = rows[j].row
+        p, fs, start = tracks[r.who]
+        def index(t):
+            return (t-start)//3 if start else int(t*fs)
+        i = index(r.t)
+        z = (p-p[i])*np.sign(r.last)
+        past, future = z[index(r.t-15):i+1], z[i:index(r.t+60)+1]
+        advance[j] = max(future)-max(past)
+        t0 = start+(index(r.t-15)+past.argmax())/fs
+        t1 = start+(i+future.argmax())/fs
+        print('extreme', day, r.who, r.t, initial[j], 'past, future, relative m, last 3 s',
+              np.round([t0, t1, past.max(), future.max(), advance[j], -z[index(r.t-3)]], 5))
+    for label, ok in [('new', advance > 0), ('2m', advance >= 2)]:
+        target = y & ok
+        print('fresh', day, label, 'turns, marked, base, cue', target[test].sum(),
+              target[cue].sum(), mse(base, target), mse(new, target))
+
+
 def replay(gulf, dominica):
     depths, columns, calves = origins.read(gulf, dominica)
     def clock(col):
@@ -151,6 +225,9 @@ def replay(gulf, dominica):
         changes = [(p[i]-p[i-m], np.median(pitch[i-m:i])) for i in range(m, len(p), m)
                    if abs(p[i]-p[i-m]) >= 20]
         print('pitch check', day, sum(d*v < 0 for d, v in changes), len(changes))
+        within = [(p[i]-p[i-m], np.median(pitch[i-m:i]))
+                  for i in range(int(lo*fs)+m, int(hi*fs)+1, m) if abs(p[i]-p[i-m]) >= 20]
+        print('pitch in plot', day, sum(d*v < 0 for d, v in within), len(within))
         marks[day] = ({'adult': times}, lo, hi)
         tracks.append((day, day, p, fs, 0, lo, hi, pitch))
     for spacing, guard in [(60, True), (300, True), (60, False)]:
@@ -161,6 +238,8 @@ def replay(gulf, dominica):
         for day, args in marks.items():
             subset = [a for a in rows if a.day == day]
             gains.append(evaluate(day, subset, *args, spacing == 60 and guard))
+            if spacing == 60 and guard:
+                challenge(subset, *args, {k: (p, fs, start) for _, k, p, fs, start, *_ in tracks})
             if day == 'May':
                 print('peak alarms', [a.row.t for a in subset if a.row.t <= 2727.52 <= a.row.t+60])
             if day == 'April':
