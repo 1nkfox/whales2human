@@ -141,6 +141,12 @@ def best_errors(values):
 
 def diagnostics(rows, keys, values):
     z, p, b, h, f, q, y = np.array(values).T[:7]
+    print("below 400 ms", int(sum(z < .4)), "of", len(z))
+    fork = np.array([rows[i]["IDN"] == "5151" for i, _ in keys])
+    if fork.any():
+        fixed, pace = abs(f - y)[fork], abs(q - y)[fork]
+        print("Fork", len(fixed), "spans", z[fork].min(), z[fork].max(),
+              "MAE fixed and pace", fixed.mean(), pace.mean(), "wins", sum(pace < fixed))
     print("outside +/-90 H, fixed, pace", [int(sum(abs(v) > 90)) for v in (h, f, q)])
     for name, base in [("clip output", h), ("clip history", np.clip(h, -90, 90)),
                        ("last only", b)]:

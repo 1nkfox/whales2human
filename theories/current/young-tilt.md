@@ -66,6 +66,14 @@ below the adult saving. Animals repeat across dates. Each young whale
 has a different caller, sex, date and stage of development. This
 comparison cannot separate those factors.
 
+**Hold the caller fixed.** Fork also called around the adult Pinchy
+on 31 March, twelve days after the juvenile encounter. Pace helped on
+5 of those 14 calls but increased mean error from 3.31° to 3.71°.
+For Tweak it helped on neither call. This post hoc check shows a loss
+with the same adult caller in both age groups. All of Fork's openings
+on Pinchy's recorder spanned 88–261 ms. The two days differ in pace,
+initial behavior and recipient as well as age.
+
 ## Why only two juvenile openings?
 
 Of six possible calls from Fork, four share marks on **her own
