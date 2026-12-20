@@ -14,7 +14,7 @@ from openpyxl import load_workbook
 from scipy.io import loadmat
 from scipy.spatial.distance import cdist
 
-UNITS = "ADFJNRTUVKP"
+UNITS = tuple("ADFJNRTUVKP")
 # T-37 views and suspected release seconds, before the 30 s buffer.
 STOPS = {"106a": 30655, "114b": 23390, "119b": 31620, "061b": 26830,
          "078a": 35600, "085a": 34260, "090b": 32485, "103a": None}
@@ -51,7 +51,7 @@ def catalogue(root, transfer):
             unit, target = r[5], late
         else:
             continue
-        if unit in list(UNITS):
+        if unit in UNITS:
             counts["named"] += 1
             if r[12] >= 5 and all(v and v > 0 for v in r[14:18]):
                 target.append((unit, r[6:9], r[14:18]))
@@ -107,11 +107,12 @@ class Call:
 
 def calls(root, retag, transfer):
     data = defaultdict(list)
+    days = {t[:3] for t in STOPS if t != TEST}
     name = "S19A/sw103a.csv" if retag else "S01/sperm-whale-dialogues.csv"
     with checked(root, name).open(newline="", encoding="utf-8-sig") as f:
         for i, r in enumerate(csv.DictReader(f), 2):
             tag = r["REC"][2:6]
-            if tag[:3] not in {t[:3] for t in STOPS if t != TEST} and not (transfer and tag == TEST):
+            if tag[:3] not in days and not (transfer and tag == TEST):
                 continue
             start = round(float(r["TsTo"]) * S)
             own = float(r["Focal"] if retag else r["Whale"]) == 1
@@ -125,6 +126,24 @@ def calls(root, retag, transfer):
             marks = tuple(accumulate(gaps, initial=start))
             data[tag].append(Call(i, r["REC"], own, marks, tuple(gaps[:4]), r.get("Unit", ""), count))
     return data
+
+
+def disputes(original):
+    """#19. Retrospective quality flag only, using all views before tag selection."""
+    by_day = defaultdict(list)
+    for tag, series in original.items():
+        for a in series:
+            if a.own and a.count >= 4:
+                by_day[tag[:3], a.count].append((tag, a.row, np.diff(a.clicks)))
+    flags = set()
+    pairs = 0
+    for calls_on_day in by_day.values():
+        for (t, i, g), (u, j, h) in combinations(calls_on_day, 2):
+            if t != u and max(abs(g-h)) <= 2*MS:
+                flags.update((i, j))
+                pairs += 1
+    print("double credits", pairs, "pairs", len(flags), "calls")
+    return flags
 
 
 def close(a, b, tol):
@@ -187,8 +206,13 @@ def history(series, t, gaps):
     return [prior.count(True), prior.count(False), sum(gaps)/S, np.std(gaps)/np.mean(gaps)]
 
 
-def sample(root, tag, series, labels, details):
+def sample(root, tag, series, labels, details, flags):
     depth, pitch = sensors(root, tag)
+    disputed = [a.clicks[0] for a in series if a.row in flags] if tag != TEST else []
+
+    def clear(t):
+        return not any(t-30*S <= u < t for u in disputed)
+
     counts = Counter()
     keep, pending = [], []
     for a in series:
@@ -211,12 +235,15 @@ def sample(root, tag, series, labels, details):
                 reason = "followup"
             elif end < ready:
                 reason = "pending"
+            elif not clear(start):
+                ready = end + 10*S  # keep the original slots, even when abstaining
+                reason = "disputed"
             else:
                 x, y, slowing = motion(depth, pitch, k)
                 alone = not any(start <= t <= end for b in series if b is not a for t in b.clicks)
                 h = (start*10-1)//S - 100  # placebo ends strictly before first arrival
                 before = None
-                if (h >= 204 and np.isfinite(depth[h-204:h+101]).all()
+                if (h >= 204 and clear(h*S//10) and np.isfinite(depth[h-204:h+101]).all()
                         and np.isfinite(pitch[h-59:h+1]).all()):
                     z, past, _ = motion(depth, pitch, h)
                     before = (z + history(series, h*S//10, a.gaps), past)
@@ -309,7 +336,7 @@ def evaluate(cases, cues, transfer, name, details=False, paired=None, groups=Non
     return gain
 
 
-def links(cases, original, labels):
+def links(cases, original, labels, flags):
     """Post hoc support for A on another tag. Use T-132's clock search."""
     linked = defaultdict(set)
     for tag in STOPS:
@@ -327,7 +354,7 @@ def links(cases, original, labels):
             if len(best) < 5:
                 continue
             center = median(best)
-            focal = {b.row for b in original[other] if b.own and len(b.gaps) == 4
+            focal = {b.row for b in original[other] if b.own and b.row not in flags and len(b.gaps) == 4
                      and [v.own for v in labels[other]
                           if abs(v.clicks[0]-b.clicks[0]) <= MS and close(b, v, MS)] == [True]}
             print("clock", tag, other, len(best), round(center/S, 4))
@@ -418,20 +445,22 @@ def main():
     parser.add_argument("root", type=Path)
     parser.add_argument("--details", action="store_true")
     parser.add_argument("--transfer", action="store_true")
+    parser.add_argument("--original", action="store_true", help="replay before the #19 credit audit")
     args = parser.parse_args()
     ref, late, audit = catalogue(args.root, args.transfer)
     validate(ref, late)
     original = calls(args.root, False, False)
+    flags = set() if args.original else disputes(original)
     labels = calls(args.root, True, args.transfer)
     cases = []
     for tag in STOPS:
         if tag == TEST and not args.transfer:
             continue
         view = labels if tag == TEST else original
-        cases.extend(sample(args.root, tag, view[tag], labels[tag], args.details))
+        cases.extend(sample(args.root, tag, view[tag], labels[tag], args.details, flags))
     if args.transfer:
         check_ee(audit, cases, labels[TEST], ref)
-    paired = None if args.transfer else links(cases, original, labels)
+    paired = None if args.transfer else links(cases, original, labels, flags)
     groups = {}
     for tag in dict.fromkeys(c.tag for c in cases):
         groups[tag], = {b.unit for b in labels[tag]}
