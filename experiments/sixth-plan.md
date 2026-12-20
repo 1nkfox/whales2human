@@ -21,3 +21,14 @@ Earlier work on these recordings is known, including [#4](https://github.com/Den
 - Require ≥5 scored dates, ≥20 examples each with and without A6, and ≥20 B6 positives and negatives. With that support retire the specific rule for nonpositive gain or a nonpositive full tagged cue coefficient. A candidate needs gain ≥0.005, improvement on ≥2/3 of scored dates, positive gain after every deletion and in each check, ≥20 movable cases, rotation tail ≤0.05 and positive transfer. Otherwise inconclusive. The separate encounter cannot rescue a failed tagged rule. No claim of hearing or causality. Independently reconstruct cases and scores.
 
 Replay from the repository root with Python 3.12, NumPy 2.4.6, SciPy 1.15.3 and xlrd 2.0.2. Run `python3 -I experiments/sixth.py "$D" --details --movement`, adding `--birth` for transfer. Use only the original [hash-checked inputs](inputs.sha256) outside the repository.
+
+## After tagged scores, before transfer
+
+The positive raw contrast (20/57 vs 37/289) did not improve held-out forecasts (0.12592253 vs 0.12946091 Brier). Retire the rule. Only 26/999 shifted versions did as well as the real cue. A disrupted cue may be worse than an unhelpful real one.
+
+Preserve the verdict and the transfer exactly as defined. Two **post hoc diagnostics on the tagged observations only** will examine this tension.
+
+1. For the raw count with both sixth marks, calculate the exact expectation and upper tail over the same file, A role and A span rotations. Show how much can move and the two cue groups' expected B6 totals from the original held-out baseline. This tests whether 20 is unusual in local context.
+2. Is the information already present in B's opening? Mask B's seven shape variables in both models and refit on the same tagged pairs, then repeat separately on the early subset with A's window resolved before B starts. Keep both A's prefix and the history. This deliberately weaker comparison still conditions on B reaching click five. It cannot establish a real-time forecast of entry.
+
+No further tuning. The score for S05 will use both prefixes and the fixed tagged fit, irrespective of the diagnostic results.
