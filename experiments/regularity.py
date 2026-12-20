@@ -283,7 +283,44 @@ def bound(rows, dates, change, baseline, augmented):
               f"fraction {steps[0]:.8f}" if k == 1 else f"max step {steps[-1]:.8f}")
 
 
-def score(rows, primary=False, details=False):
+def roles_check(path, rows, dates, errors):
+    """Optional post-primary coding check. Never used to select or fit."""
+    if hashlib.sha256(path.read_bytes()).hexdigest() != (
+        "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"
+    ):
+        raise ValueError("Expected the Assayag et al. CSV at aab40e2")
+    records = defaultdict(list)
+    with path.open(newline="", encoding="utf-8-sig") as f:
+        for row in csv.DictReader(f):
+            tag = row["Tag"][2:]
+            if tag in PRIMARY:
+                vector = [float(row[name]) for name in ("TsTo", "ICI1", "ICI2", "ICI3", "ICI4")]
+                records[tag].append((vector, row["Focal"]))
+
+    def match(call):
+        target = [call.t, *call.g]
+        links = [flag for vector, flag in records[call.tag]
+                 if all(abs(v*S-t) <= 2*MS + 1e-4 for v, t in zip(vector, target))]
+        if len(links) != 1:
+            return "multiple" if links else "missing"
+        return "agree" if links[0] and float(links[0]) == int(call.role == 1) else "conflict"
+
+    keep = np.ones(len(rows), bool)
+    for label in ("p", "a", "y"):
+        checks = Counter()
+        for i, trial in enumerate(rows):
+            call = getattr(trial, label)
+            result = match(call)
+            checks[result] += 1
+            if result != "agree":
+                print("role", call.line, result)
+                keep[i] = False
+        print("role audit", label, dict(checks))
+    if keep.any():
+        print("role agreements", keep.sum(), "MAE", by_date(errors[keep], dates[keep]).mean(0))
+
+
+def score(rows, primary=False, details=False, roles=None):
     x = np.array([r.predictors for r in rows], float)
     dates = np.array([r.a.date for r in rows])
     y = np.array([r.y.cv - r.p.cv for r in rows])
@@ -328,6 +365,8 @@ def score(rows, primary=False, details=False):
               "gain", restricted[1]-restricted[2])
         robust &= restricted[1] > restricted[2]
     bound(rows, dates, y, base, full)
+    if roles:
+        roles_check(roles, rows, dates, errors)
     adequate = len(rows) >= 40 and len(daily) >= 5
     failed = gain < .5 or overall[2] >= overall[0] or sum(slopes > 0) <= len(daily)/2
     return adequate, failed, robust
@@ -336,11 +375,12 @@ def score(rows, primary=False, details=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
+    parser.add_argument("--roles", type=Path, help="Optional Assayag et al. CSV for focal audit")
     parser.add_argument("--details", action="store_true")
     args = parser.parse_args()
     calls, sensors = inputs(args.folder)
     main = select(calls, sensors, PRIMARY, 20, args.details)
-    adequate, failed, robust = score(main, True, args.details)
+    adequate, failed, robust = score(main, True, args.details, args.roles)
     for tags, lower in ((PRIMARY, 30), (ALTERNATE, 20)):
         print("sensitivity", tags, lower, "ms")
         other = select(calls, sensors, tags, lower, args.details)

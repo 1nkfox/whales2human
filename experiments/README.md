@@ -96,3 +96,30 @@ The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 1
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
+
+## T-52 · Uneven spacing
+
+[Plan](regularity-plan.md) · [Result](../theories/failed/regularity.md) · [Code](regularity.py)
+· [Hindsight bound](regularity-bound.md) · [Focal audit](regularity-audit.md)
+
+Use the [S01 download](#start-with-one-file) and the S06 files under
+`$D/S06` from [Dive forecasts](#dive-forecasts). Of the 12 S06 files,
+all except `sw15_078bprh10.mat` are used. For the optional role check,
+save the raw [Assayag CSV](../SOURCES.md#s-assayag-role-check) as
+`$D/Assayag/roles.csv`. Omit the `--roles` option and path to skip only
+that audit. All inputs are hash checked. We used Python 3.12.16.
+
+```sh
+python3 -m venv "$D/regularity-env"
+"$D/regularity-env/bin/python" -m pip install numpy==2.3.5 scipy==1.17.0
+"$D/regularity-env/bin/python" -I experiments/regularity.py "$D" --details --roles "$D/Assayag/roles.csv"
+```
+
+Expect **145 issued, 78 scored**, six scored dates. Equal-date mean
+absolute errors in CV points are 4.505825 for repetition, 5.410871
+for history and 5.460498 with A's CV. Shift tail 670/1,000, upper
+bound on improvement by a monotone adjustment 0.210979. The role
+check gives 74 complete triples. Expect 76 returns at the stricter
+gap limit and 60 with alternate tags. `--details` prints each source
+line's disposition for A and the prior, A and return lines, predictions
+and errors for each scored case. No manual labels or external model.
