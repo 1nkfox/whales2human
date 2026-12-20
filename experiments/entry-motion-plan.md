@@ -78,3 +78,15 @@ python3 -I experiments/entry_motion.py "$D" --details
 Even a gain could reflect the wearer's own imminent call, overlapping
 annotations or shared behavior. A stronger test needs continuous audio
 and simultaneous independent movement records on new dates.
+
+## Implementation before scores
+
+[T-37](https://github.com/DenisSergeevitch/whales2human/pull/37).
+Discard the opportunity if any of the A starts counted in the window
+or the B anchor has a conflict within this REC at the forecast time.
+Use the four-second count and the last B within ten seconds of this
+REC. Apply the control shifts to sensors only, on eligible main rows
+with full shifted support. Omit a date from the mean of predictions
+to check influence. Rotate on informative (both labels present)
+records only, since a constant sequence cannot change. Use unscaled
+differences of the archived tag A vectors.
