@@ -93,6 +93,68 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Pulse spacing and turns
+
+Start with the [two-recorder check](../discoveries/pulse-views.md).
+Python 3.11+ and the [Assayag et al. annotations](../SOURCES.md#s-ipi-retagged-codas)
+are enough. Both scripts verify the [input hashes](inputs.sha256).
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/retagged" "$D/S01" "$D/S06"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retagged/codas.csv"
+python3 -I experiments/pulse_views.py "$D"
+```
+
+Expect 263 links and 183 usable pairs. Of 68 pairs with four non-focal
+marks, 13 cross 0.20 ms on one recorder and zero on both. The script prints
+every pair, then repeats the count at 1 ms, reverses the second recorder's
+gap order as a decoy and checks the [selected example](../discoveries/pulse-views.md#a-pair-you-can-check-by-hand).
+Row numbers in both scripts start at 2 for the first data row.
+
+For the [five-second turn forecast](../theories/failed/pulse-turn-5s.md),
+download these eight `prh10.mat` files from [Jacobs et al. v2](https://data.mendeley.com/datasets/msvscjgtfp/2)
+into `$D/S06` (about 387 MiB). Alternatively choose **Download All** and
+extract just these filenames into that folder. That archive also contains
+unrelated audio. See [S06](../SOURCES.md#s06-depth-and-posture) for credit.
+
+```text
+sw14_106aprh10.mat  sw14_114bprh10.mat  sw14_119aprh10.mat
+sw15_061bprh10.mat  sw15_078aprh10.mat  sw15_085aprh10.mat
+sw15_090aprh10.mat  sw16_103aprh10.mat
+```
+
+The extra [S01](../SOURCES.md#s01-dominica-dialogues) agreement check uses
+the same dialogue file as W01. From the root, keeping `D` as above, run
+these commands (tested with Python 3.12.14).
+
+```sh
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+python3 -m venv "$D/turn-env"
+P="$D/turn-env/bin/python"
+"$P" -m pip install numpy==2.3.5 scipy==1.17.0
+"$P" -I experiments/pulse_turn_5s.py "$D" --audit --details > "$D/development.txt"
+"$P" -I experiments/pulse_turn_5s.py "$D" --transfer --details > "$D/transfer.txt"
+"$P" -I experiments/pulse_views.py "$D" --forecasts "$D/development.txt"
+```
+
+Expect 471 development decisions (0.30612979 → 0.30626067 mean squared
+log error) and 22 on transfer (0.53740822 → 0.52352900). The transfer
+date is spent. Exact rotation counts are 3/800 within segments and 8/180
+when preserving speaker switches. The last command also identifies 43
+matched pairs used on the first tag. All exclusions, forecasts and losses
+are reproducible from the released tables and tag files. In the output,
+`tick` is the zero-based 10 Hz sample, `prior5_deg` ends just before onset,
+`prior1_deg` ends at issue and negative `gain` marks a worse forecast.
+
+[Plan and decision history](pulse-turn-5s-plan.md) ·
+[Forecast code](pulse_turn_5s.py) · [Matching code](pulse_views.py).
+The underlying audio annotation and sensor calibration are taken as given.
+A separate calculation using integer times, haversine angles and augmented
+least squares reproduced all 493 selections and primary forecasts to the
+printed precision. A distance matrix between opening gaps gave the same
+183 pairs and pulse changes. These are arithmetic checks on the same data.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
