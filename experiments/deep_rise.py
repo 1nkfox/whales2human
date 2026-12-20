@@ -77,6 +77,9 @@ def k(t):
 
 
 def tag_dates(root):
+    """Plan's join: S19A Tag -> codaNUM2018 -> Date in S01 DominicaCodas.csv, the file at
+    Project-CETI/sw-combinatoriality revision 7228c8eed2cc27ddd23b74c51aeccec9d762389e
+    (data/DominicaCodas.csv, SHA-256 53dd44fb...6b45, checked via inputs.sha256)."""
     dc = {}
     with checked(root, "S01/DominicaCodas.csv").open(encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
@@ -89,6 +92,23 @@ def tag_dates(root):
             if r["codaNUM2018"] in dc:
                 seen[r["Tag"][2:]].add(dc[r["codaNUM2018"]])
     return {t: next(iter(v)) for t, v in seen.items() if len(v) == 1}
+
+
+HEB_MONTHS = {"ינו": 1, "פבר": 2, "מרץ": 3, "אפר": 4, "מאי": 5, "יונ": 6,
+              "יול": 7, "אוג": 8, "ספט": 9, "אוק": 10, "נוב": 11, "דצמ": 12}
+
+
+def s19a_dates(root):
+    """Post hoc cross-check (after review of PR #362): the S19A table's own Date column
+    by tag. Months appear as numbers or as Hebrew abbreviations (e.g. 02-מרץ-2015)."""
+    seen = defaultdict(set)
+    with checked(root, "S19A/dswp-2014-2016-retagged-maor-2025.csv").open(
+            encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            d, m, y = r["Date"].strip().split("-")
+            m = int(m) if m.isdigit() else HEB_MONTHS[m.rstrip("׳'")[:3]]
+            seen[r["Tag"][2:]].add(date(int(y), m, int(d)))
+    return seen
 
 
 def dialogues(root):
@@ -305,6 +325,12 @@ def build(root, verbose=True, tag_list=TAGS, margin=MARGIN):
     counts = Counter(r["tag"] for r in rows)
     if verbose:
         print(f"S01 rows {len(rows)} on {len(counts)} tags. Cross-view role-1 duplicates flagged: {len(flagged)}")
+        alt = s19a_dates(root)
+        scored = TAGS + ADDED + ADDED2
+        agree = [t for t in scored if alt.get(t) == {dates[t]}]
+        print(f"Dates: DominicaCodas.csv join on {len(scored)} scored tags; POST HOC cross-check, "
+              f"S19A Date column gives one identical date on {len(agree)}/{len(scored)}"
+              + ("" if len(agree) == len(scored) else f" (differs: {sorted(set(scored) - set(agree))})"))
         print("Excluded tags before scoring:")
         for t, why in EXCLUDED.items():
             print(f"  {t}: {counts.get(t, 0)} S01 rows, {why}")

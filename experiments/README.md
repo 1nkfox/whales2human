@@ -2195,6 +2195,12 @@ python3 -m venv "$D/deep-env"
 "$D/deep-env/bin/python" -I experiments/deep_rise_check.py "$D"
 ```
 
+`DominicaCodas.csv` is the file at Project-CETI/sw-combinatoriality
+revision `7228c8eed2cc27ddd23b74c51aeccec9d762389e` credited under
+[S01](../SOURCES.md#s01-dominica-dialogues); it supplies the dates through
+the plan's `codaNUM2018` join. The scorer's second line is a post hoc
+cross-check against the S19A `Date` column: expect `19/19`.
+
 [Plan](deep-rise-plan.md) and [interpretation](../theories/current/deep-rise.md).
 The scorer runs its self-tests and then prints a table of grid times
 by tag and exclusion reason. Expect 47,207 = 46,823 excluded + 384
