@@ -34,6 +34,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #5](https://github.com/DenisSergeevitch/whales2human/pull/5) | [T02 / #5](theories/failed/latest-gap.md) | Reuse [S01](#s01-dominica-dialogues) development dialogues and [S04](#s04-may-recordings) first worksheets from [W03](discoveries/paired-starts.md) sources. Score successive first gaps by local focal role, including alternate views and a disputed-sheet check. [Correction](theories/failed/latest-gap.md#checking-both-tags) checks complete gap vectors on both tags before choosing a view. May unchanged. No new external data. |
 | 2026-12-20 | @TeaOwl [#61](https://github.com/DenisSergeevitch/whales2human/pull/61) | [T02](theories/failed/gap-change.md) | Reused [S01](#s01-dominica-dialogues) launch dialogues on March 2 and 26, 2015. Grouped local roles by recording, screened onset times and durations, compared changes between the first two gaps. On the other five development dates used all gaps to screen cross-tag matches and checked role assignments. |
 | 2026-12-20 | @TeaOwl [#74](https://github.com/DenisSergeevitch/whales2human/pull/74) | [T02 Hawaii pace](theories/current/hawaii-pace.md) | Reused [S08](#s08-hawaiian-array), all three October minutes from [F01](theories/failed/rapid-invitation.md#hawaii) and three July minutes from [#55](experiments/pacific-arrival.sha256). No independent encounters added. Measured delays, assigned paths and compared periods. |
+| 2026-12-20 | @Waland2 · [#183](https://github.com/DenisSergeevitch/whales2human/pull/183) | [T-11 / F03 / W01](theories/failed/overlap-audit.md) | Reuse [#11](theories/failed/overlap.md) starts, roles and intervals in [S01](#s01-dominica-dialogues), [S04](#s04-may-recordings) and [S05](#s05-birth-encounter). Compare shared marks, shifted trains and matched continuations. Check S05 against supplement 1, rebuild matches and repeat the [ending counts](discoveries/closing.md) without shared rows. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -63,9 +64,16 @@ May 20 and 23, 2018. [Input inventory](experiments/README.md#other-recordings) i
 
 ## S05 Birth encounter
 
-**Yaniv Aluma, Zethra Baron, Ricardo Barrett, Courtney Baumgartner, Gašper Beguš and colleagues**, Project CETI, the Dominica Sperm Whale Project and the University of Haifa annotation team. [Description of a collaborative sperm whale birth and shifts in coda vocal styles during key events](https://doi.org/10.1038/s41598-025-27438-3), *Scientific Reports*. [Full credits and supplements](https://pmc.ncbi.nlm.nih.gov/articles/PMC13022504/).
+**Yaniv Aluma, Zethra Baron, Ricardo Barrett, Courtney Baumgartner, Gašper Beguš and colleagues**, Project CETI, the Dominica Sperm Whale Project and the University of Haifa annotation team. [Description of a collaborative sperm whale birth and shifts in coda vocal styles during key events](https://doi.org/10.1038/s41598-025-27438-3), *Scientific Reports* (2026). [Full credits and supplements](https://pmc.ncbi.nlm.nih.gov/articles/PMC13022504/).
 
 The [Haifa annotation CSV](https://drive.google.com/file/d/15y5Yt0IKtH9wzFNWkyzNdDUnhp-a62Kn/view) corresponds to the first supplementary workbook. The 17 segments represent one encounter on 8 July 2023. SHA-256 `a5be2fc8c5f35efd3b5f815de7c9fcd4791e1e1e1e7eda8c116e399372f1e5b7`. The paper has a CC BY-NC-ND 4.0 notice. We link to the source files and report aggregate calculations.
+
+The [T-11 audit](theories/failed/overlap-audit.md) checked all 5,731 rows against
+[supplement 1](https://pmc-oa-opendata.s3.amazonaws.com/PMC13022504.1/41598_2025_27438_MOESM1_ESM.xlsx),
+SHA-256 `b186685bc3d0eee0c188c21e47a23f57044bf6b973e6759e2e2777db8ddf4625`.
+Segment, local number and reconstructed times agree. The two formats
+contain the same automated annotations. No separate workbook license
+assumed. No source rows or audio redistributed.
 
 ## S06 Depth and posture
 

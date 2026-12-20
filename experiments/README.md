@@ -160,6 +160,49 @@ python3 -m venv "$D/overlap-env"
 
 [Plan and checks](overlap-plan.md). Expect 38 tagged pairs, 24 complete (12 vs 12 breaks) and 382 birth pairs, 181 complete (120 vs 125). Each `pair` line gives date, recording, recipient row, click number, entrant row, reference row, entrant lead in ms, exposed and reference outcomes, then the earlier check if possible. Rows include the header. One means a break. `end` and `conflict` are unknown. A separate local recount using full timestamp arrays and a direct match search agreed on all 420 pairs and their outcomes. No manual matching required.
 
+### Shared click audit
+
+[T-11 audit](../theories/failed/overlap-audit.md) · [plan and later checks](overlap-audit-plan.md)
+· [code](overlap_audit.py). Python 3.11+ from the repository root.
+For the birth check alone use only the standard library. Download
+[S05](../SOURCES.md#s05-birth-encounter) outside the checkout.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S05"
+curl -fLsS 'https://drive.usercontent.google.com/download?id=15y5Yt0IKtH9wzFNWkyzNdDUnhp-a62Kn&export=download&confirm=t' -o "$D/S05/Haifa_annotations.csv"
+python3 -I experiments/overlap_audit.py "$D" --birth-only
+```
+
+Expect 629 times shared across rows, 140 pairs sharing at least three
+times and zero such pairs at each nonzero offset. Expect opposite
+break labels at CSV rows 2005 and 2006, 120 vs 125 breaks in 181
+complete pairs and 121 vs 126 in 183 after withholding all affected
+rows and rematching. The birth ending score goes from 79/84 to 74/79.
+
+For the full replay use the [same 29 inputs as #11](#ongoing-trains).
+The optional `--workbook` check needs the original supplementary file
+and openpyxl. Tested with Python 3.14.6. All inputs are hash checked.
+
+```sh
+f=41598_2025_27438_MOESM1_ESM.xlsx
+curl -fLsS "https://pmc-oa-opendata.s3.amazonaws.com/PMC13022504.1/$f" -o "$D/S05/$f"
+python3 -m venv "$D/audit-env"
+P="$D/audit-env/bin/python"
+"$P" -m pip install xlrd==2.0.2 openpyxl==3.1.5
+"$P" -I experiments/overlap.py "$D" --details
+"$P" -I experiments/overlap_audit.py "$D" --workbook --details
+```
+
+Expect 5,731 rows to agree and all 24 complete tagged pairs to
+survive, 12 breaks on each side. With `--details`, each `pair` line
+lists run, recording, B row, click number, A row, control row and
+the two break flags (1 or 0, `end` or `conflict` if unknown). Rows
+count the CSV or worksheet header as 1. Add one for the S05 workbook.
+`entry`, `strict` and `broad` filter the original pairs successively.
+The replay prints exclusions and both shifted and unshifted comparisons.
+No manual reassignment is needed.
+
 ## Recipient acceleration
 
 [T-18](../theories/failed/acceleration.md) tests a [fixed increase](acceleration-plan.md)

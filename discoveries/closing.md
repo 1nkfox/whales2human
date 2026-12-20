@@ -24,6 +24,14 @@ The exact [rule](../experiments/closing.py) uses the following steps.
 
 The Caribbean result is **154/162 forecasts** out of 223 eligible starts. One birth encounter supplies over half the forecasts. We chose the two-click allowance after seeing Caribbean outcomes. We fixed it before transferring it to the two Pacific collections. Both archives had been used for other questions.
 
+**Two birth rows count the same ending.** In [S05](../SOURCES.md#s05-birth-encounter)
+rows 2005 and 2006, the same gap crosses the threshold and both
+annotations end on the same next mark. The [shared-click audit](../theories/failed/overlap-audit.md#where-the-same-ending-counted-twice)
+withheld every birth row sharing any time with another row in its
+segment. This leaves **74/79** in that encounter and **149/157**
+across the Caribbean. The matched birth comparison becomes 69/73 vs
+38.83 expected. The original counts below are by annotation.
+
 ## Could a listener just count clicks?
 
 At the same click number, take up to three similar calls from the same date and collection. Their elapsed time must be within 100 ms and starting pace within 10 ms. They must not yet have crossed 100 ms from click nine onward. Rank them by the difference in elapsed time plus four times the pace difference. Use their fraction ending within two clicks as the expectation for each matched forecast.
