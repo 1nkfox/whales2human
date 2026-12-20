@@ -98,3 +98,22 @@ additive depth bias on the fit interval and report its validation
 error without changing the rule. Show a separate stress requiring
 a third range and triangle agreement. As in #199 exclude already
 leading trials by comparing the past two minutes of gap closure.
+
+## Further checks after seeing the negative result
+
+Primary MAE went from 40.425 to 41.054 m. Of 164 choices with a
+20 m vertical margin, 90 changed recipient under measured range.
+Check how much of this disagreement survives an extra guard.
+Re-read raw PDF operators, match dots by the complete B timeline
+and independently recalculate each primary trial. Also check those
+choices on the LATTE depth traces, and require the tighter three-way
+geometry condition below. Do not select among the results.
+
+On complete triangles calculate the horizontal component of each
+range from measured depth differences. For a conservative sensitivity
+give each range ±20 m and each animal's depth ±2 m. Require all
+horizontal triangle inequalities to be possible within these
+intervals. Require ordering to agree under the earlier 60 s range,
+and with an additional 50 m margin (100 m total), separately.
+This checks fragility. It cannot certify locations, calibrate
+propagation delays or supply missing marks.

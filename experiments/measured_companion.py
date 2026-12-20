@@ -1,8 +1,10 @@
 """Check whether an undated trio in LATTE can be joined to the Gulf panels."""
+from collections import Counter
 import hashlib
 from itertools import permutations
 from pathlib import Path
 import sys
+from typing import NamedTuple
 
 import numpy as np
 import pymupdf
@@ -101,6 +103,129 @@ def align(arr, gulf):
     return (perms[k], int(offsets[i])) if ok else None
 
 
+class Decision(NamedTuple):
+    a: int
+    minute: int
+    mark: int
+    near: int
+    near_range: float
+    far_range: float
+    order: int
+    past: float
+    forecast: float
+    actual: float
+
+
+def prior_check(arr, g, perm, offset):
+    for k, label in enumerate(PANELS):
+        measured = arr[perm[k], (CLOCK-offset-TIMES[0])//3]
+        delta = np.array([g[label][t][0] for t in CLOCK])-measured
+        bias = np.nanmedian(delta[TRAIN])
+        print("training bias and later MAE after removal", label, round(bias, 2),
+              round(np.nanmean(abs(delta[~TRAIN]-bias)), 2))
+    original = [row for a in g for row in trio_choice.cases(g, a)]
+    a = np.array([r[-3:] for r in original])
+    flags, pred, target = a.T
+    print("#199 n, marked, errors", len(a), int(flags.sum()),
+          np.mean(abs(target-pred)), np.mean(abs(target-pred-10*flags)))
+
+
+def decisions(arr, ranges, g, perm, offset, counts, fitting=False, lag=0,
+              guard=False, substitute=False, triple=False):
+    for a, label in enumerate(PANELS):
+        peers = [k for k in range(3) if k != a]
+        for minute in (range(675, 796) if fitting else range(796, 929)):
+            def index(step):
+                return ((minute+step)*60-offset-TIMES[0])//3
+
+            def depth(k, step):
+                if substitute:
+                    return arr[perm[k], index(step)]
+                return g[PANELS[k]][(minute+step)*60][0]
+
+            layer = (depth(a, -2)+depth(a, -1))/2
+            d = np.array([[depth(k, step) for step in range(-2, 3)] for k in peers])
+            if not np.isfinite(layer) or not np.isfinite(d).all():
+                counts["depth gaps"] += 1
+                continue
+            if min(layer, *d[:, 2]) < 50:
+                counts["shallow"] += 1
+                continue
+            j = index(0)-lag//3
+            # Range rows 0,1,2 correspond to AB, BC, AC (missing C, A, B).
+            r = ranges[[(perm[k]+1) % 3 for k in peers[::-1]], j]
+            if not np.isfinite(r).all() or (triple and not np.isfinite(ranges[:, j]).all()):
+                counts["range gap"] += 1
+                continue
+            if abs(r[0]-r[1]) < 50:
+                counts["range tie"] += 1
+                continue
+            i = int(r[1] < r[0])
+            old, now, later = d[[i, 1-i]][:, [0, 2, 4]].T
+            predict = np.maximum(0, now + (now-old)/2)
+            gap = abs(now-layer)
+            order = 0 if abs(gap[0]-gap[1]) < 20 else (1 if gap[0] < gap[1] else -1)
+
+            def contrast(z):
+                closure = gap-abs(z-layer)
+                return closure[0]-closure[1]
+
+            past = -contrast(old)
+            if guard and past > 0:
+                counts["already ahead"] += 1
+                continue
+            counts["used"] += 1
+            yield Decision(a, minute, g[label][(minute-2)*60][1], peers[i], r[i], r[1-i],
+                           order, past, contrast(predict), contrast(later))
+
+
+def errors(part):
+    values = []
+    for a in range(3):
+        group = [r for r in part if r.a == a]
+        if not group:
+            continue
+        flags = np.array([r.mark for r in group])
+        signed = np.array([r.forecast-r.actual for r in group])
+        order = np.array([r.order for r in group])
+        shifted = np.mean([abs(signed+10*np.roll(flags, j)) for j in range(1, len(flags))],
+                          axis=0) if len(flags) > 1 else abs(signed+10*flags)
+        values.extend(zip(abs(signed), abs(signed+10*flags), abs(signed+10), shifted,
+                          abs(signed+10*flags*order)))
+    return np.array(values)
+
+
+def summarize(name, part):
+    if not part:
+        print(name, "empty")
+        return
+    e = errors(part)
+    saved = e[:, 0]-e[:, 1]
+    print(name, len(part), sum(c.mark for c in part), np.round(e.mean(axis=0), 5),
+          "saved", round(np.mean(saved), 5), "wins losses", int(sum(saved > 0)),
+          int(sum(saved < 0)), "orders", dict(Counter(c.order for c in part)),
+          "marked", dict(Counter(c.order for c in part if c.mark)))
+
+
+def compare(arr, ranges, g, perm, offset):
+    prior_check(arr, g, perm, offset)
+    print("errors in m: motion, mark, always, shifted, vertical")
+    for run, options in (("primary", {}), ("training", dict(fitting=True)),
+                         ("earlier", dict(lag=60)), ("-30", dict(lag=30)),
+                         ("+30", dict(lag=-30)), ("guard", dict(guard=True)),
+                         ("LATTE", dict(substitute=True)), ("triples", dict(triple=True))):
+        counts = Counter()
+        rows = list(decisions(arr, ranges, g, perm, offset, counts, **options))
+        print(run, dict(counts))
+        summarize(run, rows)
+        if run == "primary":
+            for k, label in enumerate(PANELS):
+                summarize(label, [r for r in rows if r.a == k])
+                summarize("omit "+label, [r for r in rows if r.a != k])
+            for r in rows:
+                print("trial", *r)
+
+
 def main(root):
     path = root/"swss.pdf"
     assert hashlib.sha256(path.read_bytes()).hexdigest() == SWSS
@@ -108,8 +233,8 @@ def main(root):
     ranges = audit(arr)
     g = trio_choice.gulf(path)
     matched = align(arr, g)
-    if matched is None:
-        return
+    if matched is not None:
+        compare(arr, ranges, g, *matched)
 
 
 if __name__ == "__main__":
