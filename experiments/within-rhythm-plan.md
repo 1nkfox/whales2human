@@ -1,0 +1,83 @@
+# Do two voices share the fine timing of a Caribbean rhythm?
+
+@Waland2 with OpenAI Codex · exploratory · [T02](../theories/current/shared-rhythm.md)
+after [W03](../discoveries/paired-starts.md), [#204](https://github.com/DenisSergeevitch/whales2human/pull/204)
+and [#272](https://github.com/DenisSergeevitch/whales2human/pull/272).
+I read the published examples, counts, prior failures, competing PRs and
+input headers before this plan. No fine-timing scores yet. These dates
+have been studied. The later set is reserved here for one frozen replay.
+
+**Bet.** Given that both voices already use the distinctive long-long-short-short
+opening, does the next wearer coda follow the other voice's small variations
+within that form? A shared dialect and the wearer's own habits could
+produce apparent copying. [Gero, Whitehead and Rendell](../SOURCES.md#s82r-recording-identifiers)
+report highly stereotyped 1+1+3 codas. We test a timing proxy, with no
+inference about clan membership. [#329](https://github.com/DenisSergeevitch/whales2human/pull/329)
+tests physical turning on overlapping recordings.
+
+## Forecast
+
+- For gaps a,b,c,d use [#204](https://github.com/DenisSergeevitch/whales2human/pull/204)'s
+  proxy min(a,b) > max(c,d) and a+b ≥ 1.4(c+d). x is the positions of
+  clicks 2, 3 and 4 as percentages of the first-to-fifth span. Predict
+  the three positions **at the first mark of wearer B**. Future span
+  normalizes the outcome only. Score every measurable opening including
+  changes of type. No claim about initiation or unmarked calls.
+- Learn the usual shape M only on exact five-click examples of this form
+  in [S01](../SOURCES.md#s01-dominica-dialogues) DominicaCodas 2005–12.
+  Average x within date then across dates. Check prevalence and shape
+  against exact fives in [S02](../SOURCES.md#s02-pacific-codas) v2,
+  including by clan. Require higher date-average prevalence in Dominica
+  for the regional interpretation. Pacific data supply no response labels.
+- At each B onset use its last marked coda P within 16 s, finished before B.
+  A is the last nonwearer start in the preceding 8 s. Its fifth mark must
+  fall after P starts and ≥100 ms before B. Same REC or sheet. Require
+  both P and A to have the proxy among their first five, extra clicks
+  allowed. No skipping ineligible calls. Require five increasing marks
+  within 2 s, gaps ≥15 ms, for each opening. Missing B follow-up is
+  unscored. Record every exclusion and print every score with locators.
+- Compare **copy** (xP+xA)/2 with **local** (xP+M)/2, repeating P and M
+  alone. The same weight in the first two separates the particular
+  example from knowing the shared form. Score mean squared error over
+  positions, then cases within date, then dates equally. Report local
+  minus copy, wins, date deletions and the maximum possible saving on
+  the segment from local to copy, an in-sample bound only.
+
+## Evidence and attacks
+
+Use [seven development dates](README.md#which-recordings-count) with
+the [T-37](entry_motion.py) tags and release buffers only. S01 dialogues,
+role 1 as B, pool others as A. Check against [S19A](../SOURCES.md#s19a-retagged-deployment)
+focal credits. Transfer separately to S19A sw103a then the two
+[S04](../SOURCES.md#s04-may-recordings) May dates with [#62](paired_opening.py)'s
+sheet and role screen. No spent dates. Use published SHA-256s. Block
+disputed wearer credits on all views of that date (equal length, all
+gaps within 2 ms), competing marks within 2 ms on any first five, and
+possible copies (all four gaps within 2 ms between A and either B).
+Later marks used for quality audits only. Roles are provisional.
+Check prior/target pulse spacing against A where available and inspect
+May waveform consistency. Direct paths and hearing remain uncertain.
+
+Rotate entire A shapes cyclically within recording, keeping roles,
+activity, target sequence and local form fixed. Enumerate up to 100,000
+combinations, else 9,999 random rotations (seed 763, include observed).
+Check the subset with P finished before A starts and disjoint triples.
+Compare to regular openings (both P and A meet W03 regular, own historic
+template) as a specificity check. Challenge any gain with local history,
+pace and earlier [S06](../SOURCES.md#s06-depth-and-posture) motion on
+development. Independently reconstruct eligibility and scores.
+
+Retire the fixed copy rule for a nonpositive development saving with
+≥20 cases on ≥2 dates. Require ≥0.25 squared percentage points saved
+(a half-point error squared), beating both simpler alternatives,
+positive deletion gains and ≤5% rotations tying or beating copy on
+**both** sets for a candidate, with ≥8 later cases on ≥2 dates.
+A supported later loss defeats transfer. Sparse or mixed evidence
+is inconclusive. Require convincing source and control checks before
+attributing a signal to a second whale. No biological replication here.
+
+Planned replay from root on external files under D, Python 3.11+,
+`python3 -I experiments/within_rhythm.py "$D" --details`, then add
+`--transfer`. Record implementation choices, errors and further attacks
+before scoring them. Seek new simultaneous tags from distinct dialects
+with independent attribution for confirmation.
