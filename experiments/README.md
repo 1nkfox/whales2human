@@ -1693,3 +1693,12 @@ bounded codas and unique hit targets before any boundary filter, then
 observed / mean shifted counts. Expect 107 / 74.705 overall, 44 / 32.430
 adjacent by onset and 59 / 42.035 by end. The last lines show ranges
 when omitting one date or recording.
+
+## T-312 Zero pauses
+
+[Plan](zero-pause-plan.md) · [Results and input links](../theories/failed/zero-pause.md)
+
+Run `python -I experiments/zero_pause.py ../sheet.zip ../search.csv --rows`
+with S101B Data Sheet 1 and S299R Supplement_data.csv. Expect 67 late
+regular trains after zero pauses and higher Brier loss with A on 26
+and 70 resolved trials. No extra packages or manual joins.

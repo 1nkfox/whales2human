@@ -29,6 +29,7 @@ class Mark(NamedTuple):
 
 class Case(NamedTuple):
     b: Mark
+    previous: Mark
     a: Mark
     block: int
     base: float
@@ -99,8 +100,11 @@ def category(b):
 
 def audit(buzz, search, details):
     totals, empty = defaultdict(Counter), Counter()
+    waits = []
+    checks = Counter()
     for tag in sorted(search):
         counts = Counter()
+        split = Counter()
         zeros = {x.start for x in search[tag] if x.label == "RC" and x.start == x.end}
         for b in buzz[tag]:
             field = category(b)
@@ -108,12 +112,27 @@ def audit(buzz, search, details):
             totals[field][status] += 1
             counts[field, status] += 1
             empty[field] += b.end in zeros
+            if field == "zero":
+                kind = status if status in ("early", "late") else "unknown"
+                split[b.end in zeros, kind] += 1
+                if kind == "late":
+                    edge = [x for x in search[tag] if x.start == b.end and x.label == "RC"]
+                    checks["empty only"] += bool(edge) and all(
+                        x.count == 0 and x.start == x.end for x in edge)
+                    delay = next(x.start for x in search[tag] if x.key == key)-b.end
+                    waits.append(delay)
+                    if details:
+                        print("delay", b.key, key, delay, *(x.key for x in edge))
             if details:
                 print("link", b.key, field, status, key, int(b.end in zeros))
         print("tag", tag, len(buzz[tag]), counts["zero", "early"],
               sum(v for (f, _), v in counts.items() if f == "zero"))
+        print("split", tag, *(split[z, k] for z in (True, False)
+                              for k in ("early", "late", "unknown")))
     for field, counts in totals.items():
         print("archive", field, counts.total(), "empty", empty[field], dict(counts))
+    print("delays", len(waits), checks["empty only"], min(waits), max(waits),
+          sum(w > 2200 for w in waits))
 
 
 def forecast(day, buzz, search, details):
@@ -160,11 +179,11 @@ def forecast(day, buzz, search, details):
             sign = int(a.rate > q.rate)-int(a.rate < q.rate)
             status, key = link(b, search[tag], hi)
             y = {"early": 1, "late": 0}.get(status)
-            row = Case(b, a, (b.end-lo)//600000, base, sign, (b.rate-p.rate)*sign > 0, y)
+            row = Case(b, p, a, (b.end-lo)//600000, base, sign, (b.rate-p.rate)*sign > 0, y)
             rows.append(row)
             count[status] += 1
             if details:
-                print("case", b.key, p.key, a.key, q.key, key, status,
+                print("case", b.key, p.key, a.key, q.key, key, status.replace(" ", "_"),
                       category(b), base, sign, row.block, int(row.underway))
         print("selection", tag, len(buzz[tag]), dict(count))
     return rows
@@ -188,12 +207,21 @@ def report(label, rows, proxy=False):
 
 def main(buzz, search, details):
     audit(buzz, search, details)
+    zeros = {(m.tag, m.start) for seq in search.values() for m in seq
+             if m.label == "RC" and m.end == m.start}
     for day in BOUNDS:
         rows = forecast(day, buzz, search, details)
         report(day+" proxy", rows, True)
         known = [r for r in rows if r.outcome is not None]
         report(day+" proxy matched", known, True)
         report(day+" return", known)
+        no_empty = [r for r in rows if all((x.tag, x.end) not in zeros
+                                          for x in (r.b, r.previous))]
+        verified = [r for r in rows if link(r.previous, search[r.b.tag], r.b.start)[0]
+                    == ("early" if r.previous.pause < 2000 else "late")]
+        for label, subset in [("no empty", no_empty), ("checked history", verified)]:
+            report(day+" "+label+" proxy", subset, True)
+            report(day+" "+label, [r for r in subset if r.outcome is not None])
         for k in "ab":
             report(day+k, [r for r in known if r.b.tag.endswith(k)])
         report(day+" not underway", [r for r in known if not r.underway])
