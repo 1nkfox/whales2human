@@ -96,7 +96,14 @@ def fmt(values):
     return f"{median(values):.6f}" if values else "-"
 
 
-def intervals(name, rows, details):
+def check_counts(step, expected, *selections):
+    """Regression checks on the two pinned CSVs, after the first recount."""
+    actual = tuple(map(len, selections))
+    if actual != expected:
+        raise ValueError(f"{step}: got {actual}, expected {expected}")
+
+
+def intervals(name, rows, details, original=None):
     groups = defaultdict(list)
     for r in rows:
         groups[r.rec, r.label].append(r)
@@ -106,16 +113,26 @@ def intervals(name, rows, details):
     transitions = Counter()
     lags, by_day = defaultdict(list), defaultdict(list)
     ratios, group_medians = [], []
+    skips, comparison, observed = Counter(), Counter(), {}
     longest = 0
-    for key, group in sorted(groups.items()):
+    for _, group in sorted(groups.items()):
         group.sort(key=lambda r: (r.start, r.line))
         local = defaultdict(list)
-        run = 0
-        for r in group:
-            run = run+1 if r.state == "hit" else 0
-            longest = max(longest, run)
+        run = int(group[0].state == "hit")
+        longest = max(longest, run)
         for a, b in pairwise(group):
+            adjacent = original is None or original[a.line] == b.line
+            if not adjacent:
+                run = 0
+            run = run+1 if b.state == "hit" else 0
+            longest = max(longest, run)
             hit = a.state == "hit"
+            if not adjacent:
+                skips[hit, b.state == "hit"] += 1
+                if details:
+                    print("skip", name, a.line, original[a.line], b.line)
+                continue
+            observed[a.line] = b.line
             transitions[hit, b.state == "hit"] += 1
             gap = b.start-a.end
             if details:
@@ -123,6 +140,12 @@ def intervals(name, rows, details):
             if gap >= 0:
                 local[hit].append(gap)
                 lags[hit].append(gap)
+                if not hit and name in ("birth", "empty-both"):
+                    status = "miss" if a.state == "miss" else "short" if len(a.gaps) < 2 else "kept"
+                    comparison[status] += 1
+                    if status == "kept":
+                        comparison["<300"] += gap < 300_000_000
+                        comparison["<600"] += gap < 600_000_000
                 if hit and gap < 600_000_000 and a.tag != "birth":
                     print("review", name, a.line, b.line, gap)
         if local[True] and local[False] and (base := median(local[False])) > 0:
@@ -138,9 +161,16 @@ def intervals(name, rows, details):
               sum(x < 300_000_000 for x in v), sum(x < 600_000_000 for x in v))
     print(name, "longest_run/ratios/groups/pooled/group/day", longest, len(ratios),
           len(group_medians), fmt(ratios), fmt(group_medians), fmt([median(v) for v in by_day.values()]))
+    if original is not None:
+        print(name, "skipped/either_hit/both_hits", sum(skips.values()),
+              sum(skips.values())-skips[False, False], skips[True, True])
+    if name in ("birth", "empty-both"):
+        print(name, "posthoc miss/short/kept/<300/<600",
+              *(comparison[k] for k in ("miss", "short", "kept", "<300", "<600")))
     for day in sorted({r.day for r in rows}):
         leave = [x for d, v in by_day.items() if d != day for x in v]
         print(name, day, "n/ratio/omit", len(by_day[day]), fmt(by_day[day]), fmt(leave))
+    return observed
 
 
 def audit(dominica, birth, details):
@@ -153,8 +183,13 @@ def audit(dominica, birth, details):
         print(d, "rows", sum(counts[t] for t in tags), *(f"{t}:{counts[t]}" for t in tags))
     largest = {max(tags, key=counts.get) for tags in views.values()}
     first = {tags[0] for tags in views.values()}
-    for name, tags in (("primary", largest), ("first", first), ("all", set(counts))):
-        intervals(name, [r for r in s01 if r.tag in tags], details)
+    primary = [r for r in s01 if r.tag in largest]
+    alternate = [r for r in s01 if r.tag in first]
+    check_counts("source views", (3030, 7, 13, 2491, 2442, 5731),
+                 s01, views, counts, primary, alternate, s05)
+    intervals("primary", primary, details)
+    intervals("first", alternate, details)
+    original = intervals("all", s01, details)
     intervals("birth", s05, details)
 
     # A separate W01 benchmark using its floating-point cross-recorder filter.
@@ -176,13 +211,22 @@ def audit(dominica, birth, details):
         key = "empty" if empty else "gaps"
         cross, lost = shapes(s01, True, empty)
         both, dropped = shapes(cross, False, empty)
+        expected = (271, 2759, 11, 2748) if empty else (270, 2760, 9, 2751)
+        check_counts(key, expected, lost, cross, dropped, both)
         print(key, "cross-tag/cross-window removals", len(lost), len(dropped))
         if details:
             for stage, group in (("tag", lost), ("window", dropped)):
                 for a, b in group:
                     print("drop", key, stage, a.line, b.line)
         intervals(key+"-cross", cross, details)
-        intervals(key+"-both", both, details)
+        reconstructed = intervals(key+"-both", both, details)
+        if empty:
+            for a, b in dropped:
+                print("window", a.line, b.line, len(a.gaps)+1,
+                      "clearance ns", max(a.start, b.start)-min(a.end, b.end))
+            direct_cross = intervals("direct-cross", cross, details, original)
+            direct_both = intervals("direct-both", both, details, original)
+            check_counts("transitions", (2473, 2465, 2443), reconstructed, direct_cross, direct_both)
 
 
 if __name__ == "__main__":
