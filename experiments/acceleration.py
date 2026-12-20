@@ -222,12 +222,28 @@ def rotations(sample, residuals, observed):
           f"SD {simulations.std():.6f}, upper tail {tail:.4f}")
 
 
-def fixed_gain(sample):
+def fixed_gain(sample, eligible):
     dates = np.array([event.date for event in sample])
     fast = np.array([event.fast for event in sample])
     residuals = np.array([event.target for event in sample]) - predict(sample)
     gains = residuals ** 2 - (residuals - LOG_INCREASE) ** 2
-    return date_means(dates, gains, fast).mean()
+    return date_means(dates, gains, fast & eligible).mean()
+
+
+def challenge(sample, eligible, residuals):
+    """Restrict evaluation only. Keep the full training pool on other dates."""
+    dates = np.array([event.date for event in sample])
+    selected = eligible & [event.fast for event in sample]
+    gains = residuals ** 2 - (residuals - LOG_INCREASE) ** 2
+    print("date fast gain refit_without_date")
+    for date in sorted(set(dates)):
+        here = selected & (dates == date)
+        remaining = [event for event in sample if event.date != date]
+        dropped = fixed_gain(remaining, eligible[dates != date])
+        score = f"{gains[here].mean():+.6f}" if here.any() else "-"
+        print(date, here.sum(), score, f"{dropped:+.6f}")
+    subset = [event for event, keep in zip(sample, eligible) if keep]
+    rotations(subset, residuals[eligible], date_means(dates, gains, selected).mean())
 
 
 def report(groups, show_events):
@@ -241,23 +257,24 @@ def report(groups, show_events):
     losses = (targets[:, None] - np.column_stack((baseline, adjusted, learned))) ** 2
     gains = losses[:, 0] - losses[:, 1]
     helped = gains > 0
-    print("date fast helped baseline fixed learned gain refit_without_date")
+    print("date fast helped baseline fixed learned gain")
     for date in sorted(set(dates)):
         selected = fast & (dates == date)
-        dropped = fixed_gain([event for event in sample if event.date != date])
         if selected.any():
             scores = " ".join(f"{value:.6f}" for value in losses[selected].mean(axis=0))
             difference = f"{gains[selected].mean():+.6f}"
         else:
             scores, difference = "- - -", "-"
-        print(date, selected.sum(), helped[selected].sum(), scores, difference, f"{dropped:+.6f}")
+        print(date, selected.sum(), helped[selected].sum(), scores, difference)
 
+    everyone = np.ones(len(sample), dtype=bool)
+    isolated = np.array([event.isolated for event in sample])
+    stable = np.array([event.features[1] - event.features[0] <= LOG_INCREASE for event in sample])
     masks = {
-        "all": np.ones(len(sample), dtype=bool),
+        "all": everyone,
         "fast": fast,
-        "isolated fast": fast & [event.isolated for event in sample],
-        "no prior rise >25% fast": fast & [event.features[1] - event.features[0] <= LOG_INCREASE
-                                          for event in sample],
+        "isolated fast": fast & isolated,
+        "no prior rise >25% fast": fast & stable,
         "gaps >=15 ms fast": fast & [event.spaced for event in sample],
     }
     for label, selected in masks.items():
@@ -265,12 +282,15 @@ def report(groups, show_events):
         print(label, selected.sum(), helped[selected].sum(),
               *(f"{value:.6f}" for value in scores), f"{scores[0] - scores[1]:+.6f}")
     for shift in (-5, 5):
-        print(f"Shift {shift:+d} samples: {fixed_gain(groups[shift]):+.6f}")
+        print(f"Shift {shift:+d} samples: {fixed_gain(groups[shift], everyone):+.6f}")
 
     effects = date_means(dates, gains, fast)
     flipped = np.array(list(product((-1, 1), repeat=len(effects)))) @ effects / len(effects)
     print(f"Sign flips at least as favorable: {sum(flipped >= effects.mean()-1e-12)}/{len(flipped)}")
-    rotations(sample, targets - baseline, effects.mean())
+    for label, eligible in (("primary", everyone), ("isolated", isolated),
+                            ("no prior rise >25%", stable)):
+        print(label, "eligible:", eligible.sum())
+        challenge(sample, eligible, targets - baseline)
 
     if show_events:
         print("date row fast isolated spaced prior_ratio observed baseline fixed learned gain")
