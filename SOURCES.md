@@ -35,6 +35,9 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @DenisSamilton · [#18](https://github.com/DenisSergeevitch/whales2human/pull/18) | [T-18](theories/failed/acceleration.md) | Reuse [W02](discoveries/dive.md) sources. [S01](#s01-dominica-dialogues) roles, click times and recent starts aligned to [S06](#s06-depth-and-posture) acceleration, depth and pitch on [seven tags](experiments/README.md#recipient-acceleration). Tested the fixed +25% adjustment on 64 fast openings and fitted the effect using all 376 eligible cases. [S18](#s18-tag-fields) for field meanings. Replayed W02 on all 12 tags as a check. |
 | 2026-12-20 | @vezmenov · [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) | [T02](theories/current/paired-opening.md) | Use [S01](#s01-dominica-dialogues) development and [S04](#s04-may-recordings) launch sheets from W03 plus [S19A](#s19a-retagged-deployment) from [#19](https://github.com/DenisSergeevitch/whales2human/pull/19). Predict second clicks. Check anonymous starts in [S05](#s05-birth-encounter) from W01 and [S62R](#s62r-remote-codas), with a waveform check on S62R. |
 | 2026-12-20 | @vezmenov · [#70](https://github.com/DenisSergeevitch/whales2human/pull/70) | [T02](theories/current/bottom-pressure.md) | Reuse [S09](#s09-whalesonic) from F01. Match pulses from ten bottom recordings by two delays. Forecast irregular gaps and check competing waveforms, timing and buoy controls. |
+| 2026-12-20 | @aumkara · [PR #6](https://github.com/DenisSergeevitch/whales2human/pull/6) | [T02 · Recipient pace](theories/failed/recipient-pace.md) | Reuse of [S01](#s01-dominica-dialogues) dialogues (W03) for local roles, starts, click conflicts and four-gap spans on seven development dates. [S06](#s06-depth-and-posture) v2 (W02): trailing medians and five-second changes in pressure depth and pitch on [11 instruments](experiments/README.md#recipient-pace). Derived forecasts, rotations and hindsight bounds; no source files redistributed. |
+| 2026-12-20 | @aumkara · [PR #6](https://github.com/DenisSergeevitch/whales2human/pull/6) | [T02 · Two tags and later dates](theories/failed/recipient-pace.md#can-we-check-who-made-all-three-calls) | Reuse [S01](#s01-dominica-dialogues) across 13 dates for paired timing, including the six dates used in [F04](theories/failed/dive-state.md). Reuse [S06](#s06-depth-and-posture) v2 with ten additional files for earlier movement on both tags and fixed forecasts. Use [S19A](#s19a-retagged-deployment) for `sw103a` separately. [Files and replay](experiments/README.md#two-tags-and-later-dates). |
+| 2026-12-21 | @aumkara · [PR #6](https://github.com/DenisSergeevitch/whales2human/pull/6) | [T02 · May 12 clock check](theories/failed/recipient-pace.md#may-12-clock-check) | Match `sw133a` between [S01](#s01-dominica-dialogues) and [S19A](#s19a-retagged-deployment) by recording and intervals. Recompute [S06](#s06-depth-and-posture) v2 motion on S19A time after [#79](https://github.com/DenisSergeevitch/whales2human/pull/79) and [#295](https://github.com/DenisSergeevitch/whales2human/pull/295). |
 | 2026-12-20 | @GusevV1987 · [#133](https://github.com/DenisSergeevitch/whales2human/pull/133) | [T-133](theories/failed/window-timing.md) | Reuse [S07](#s07-wham-clips) from W04 for exact overlaps, pulse energy, cut positions and timing matches. Reuse [S01 dialogues](#s01-dominica-dialogues) from W03 for two paired starts, prefix timing and held-back endings. No original recordings or tables included. |
 | 2026-12-20 | @ildarshidullin-png · [#202](https://github.com/DenisSergeevitch/whales2human/pull/202) | [T-202](theories/failed/sensor-shape.md) | Reuse [S04](#s04-may-recordings) from W03 and [#88](https://github.com/DenisSergeevitch/whales2human/pull/88) plus three overlapping b views. Match annotated gaps and compare normalized spectra across tags. Reuse [S09](#s09-whalesonic) and [#70](https://github.com/DenisSergeevitch/whales2human/pull/70) paths for a separate three-receiver test. Follow [#182](https://github.com/DenisSergeevitch/whales2human/pull/182) with waveform data. |
 | 2026-12-20 | @vezmenov · [#82](https://github.com/DenisSergeevitch/whales2human/pull/82) | [T-82](theories/failed/later-repertoire.md) | Reuse [S01](#s01-dominica-dialogues) from W04 with [S82R](#s82r-recording-identifiers) to identify companions and forecast the next observed date, keys 1–4930. |
@@ -228,6 +231,19 @@ The repository README mentions MIT while LICENSE gives Apache 2.0.
 No source table redistributed. The same [S06](#s06-depth-and-posture)
 sensor files and checksums as T-37 supply 10 Hz pitch and pressure.
 We derived timing scores and controls. No raw tracks included.
+
+[T02 · Recipient pace](theories/failed/recipient-pace.md) reuses the table at
+`aab40e2` ([checksum](experiments/recipient-pace.sha256)). On `sw103a`
+(2016-04-12) we reconstructed arrivals and histories from `TsTo`, click
+counts, gaps, `REC` and local roles, checking the focal flag. We used no
+prepared pairs or models. The [clock check](theories/failed/recipient-pace.md#may-12-clock-check)
+uses `sw133a` starts to locate S06 movement samples and keeps S01 roles.
+Both tags overlap [#2](https://github.com/DenisSergeevitch/whales2human/pull/2).
+The [frozen plan](experiments/recipient-pace-transfer.md), replay paths
+and output labels call this same table `S14`. The paper is
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The
+[README at this revision](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/README.md#license)
+mentions MIT. Separate table terms remain unclear. We link to the original.
 
 T-58 uses focal assignment, local roles, REC, start times and click intervals for 106a, 114b, 119b, 061b, 078a, 085a, 090a and sw103a, plus simultaneous tags only to flag duplicate credits.
 
