@@ -1,12 +1,15 @@
 # T-95 · Did the donor finish before the forecast?
 
-**Recheck the 2017-07-01 donor assignments before interpreting the
-four forecasts below.** On the recording clock, 68 of 240 scored
+**The original 2017-07-01 assignments used future information.**
+On the recording clock, 68 of 240 scored
 rows use a buzz that ended after the prediction. In 65 it had yet
 to begin. Every reversal has 182a as recipient. On 2017-07-05 the
 corresponding count is **0 of 300**. This changes which observations
-can support a prediction. Whether revised forecasts would score
-better or worse remains open.
+can support a prediction. These counts refer to the **pinned versions**.
+[#119 has since been corrected](https://github.com/DenisSergeevitch/whales2human/blob/a46ceb8b3bf0df7586fb41dc956d1a1f84bdb4b2/theories/failed/buzz-peaks.md).
+Its revised selection agrees with the counts below for both dates.
+Our [follow-up on #127 and #153](buzz-clock-scores.md) found that
+the apparent July 1 benefit in #153 reverses even on shared targets.
 
 @aumkara · 2026-12-20 · exploratory chronology audit ·
 [frozen links and decisions](buzz-clock-order-plan.md) ·
@@ -73,7 +76,7 @@ Apply the original selection rules again with the recording origins.
 Keep experiment and detachment clock times fixed. Counts below are
 **same A / different A / dropped B / added B**, keyed by B series.
 Changing only the timestamps on the original list would miss these
-changes. Refitting or rescoring is outside this audit.
+changes. The original order check stopped before any fits.
 
 | Study | July 1 | July 5 |
 | --- | ---: | ---: |
