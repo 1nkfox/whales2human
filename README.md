@@ -36,11 +36,11 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 | [Two voices change together](discoveries/paired-starts.md) | On two dates the later voice started a new rhythm **before the earlier voice's second click** reached the recorder. That rules out one simple explanation for how they coordinated, subject to the sound paths being direct. |
 | [A clue in the fourth click](discoveries/fourth-click.md) | After two long gaps, a sharper acceleration often led to a longer call. In matched Caribbean examples **48 of 99** reached seven clicks, against **12 expected** from similar openings. The Pacific comparison was much weaker. |
 
+*Reviewed 2026-12-20 in [#109](https://github.com/DenisSergeevitch/whales2human/pull/109). No discovery changed. The [source check](experiments/source-audit.md) helps distinguish credits across branches.*
+
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20 in [#29](https://github.com/DenisSergeevitch/whales2human/pull/29). No discovery changed. The [two-buoy test](theories/current/array-pace.md) lacked enough verified returns. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
-
-*Reviewed 2026-12-20 in [#109](https://github.com/DenisSergeevitch/whales2human/pull/109). No discovery changed. The [source check](experiments/source-audit.md) helps distinguish credits across branches.*
+*Reviewed 2026-12-20 in [#37](https://github.com/DenisSergeevitch/whales2human/pull/37). No discovery changed. The [movement test](theories/current/entry-motion.md) was inconclusive. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
 
 ## How to join the research
 

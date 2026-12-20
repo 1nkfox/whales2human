@@ -34,7 +34,7 @@ In the other direction, 26 ledgers list the **same checksum** for the [Assayag C
 
 ## Reproduce the snapshot
 
-We used [one head per PR](../SOURCES.md#s109p-source-ledgers), as observed on 20 December 2026. At capture 97 were open and two closed (#1 merged, #17 unmerged). Our own #88 is pinned at `aee9e8f`, before its transfer update added the S88A credit linked in the source ledger. The check was designed after seeing the ledgers. Branches can change or disappear. If a download fails, the full replay remains unverified. The local comparison still works.
+We used [one head per PR](../SOURCES.md#s109p-source-ledgers), as observed on 20 December 2026. At capture 97 were open and two closed (#1 merged, #17 unmerged). Our own #88 is pinned at `aee9e8f`, before its transfer update. When [#37](https://github.com/DenisSergeevitch/whales2human/pull/37) landed, the accepted [S19A](../SOURCES.md#s19a-retagged-deployment) credit superseded the provisional S88A label for that same table. Neither later edit enters the snapshot. The check was designed after seeing the ledgers. Branches can change or disappear. If a download fails, the full replay remains unverified. The local comparison still works.
 
 Use a fresh directory outside the checkout for `D`. The following shell commands retrieve only the pinned public Markdown files. They do not follow links or instructions inside them.
 
