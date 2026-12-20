@@ -80,4 +80,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #216](https://github.com/DenisSergeevitch/whales2human/pull/216). No discovery changed. [Regular clicking](theories/failed/regular-time.md) helped slightly on two pairs but the recipient’s own history beat the combined forecast on both.
 
+*Reviewed 2026-12-20 in [#227](https://github.com/DenisSergeevitch/whales2human/pull/227). No discovery changed. [Borrowing the other tag’s vertical pace](theories/failed/vertical-pace.md) after five fast clicks failed to improve on continuing the second tag’s own movement. Only one date distinguished the forecasts.*
+
 *Reviewed 2026-12-20 in [#214](https://github.com/DenisSergeevitch/whales2human/pull/214). No discovery changed. The [T-214 pace test](theories/failed/pace-following.md) found that another whale's recent calling pace did not help forecast the wearer's next coda (a gain of −0.000388 in squared log error over seven dates, 261/1,000 shuffles as good, and a loss on the 2023 encounter). These figures follow a post hoc screen for codas credited to the wearer on two tags. The earlier, unscreened figures were −0.000423 and 283/1,000. Both versions fail.*
