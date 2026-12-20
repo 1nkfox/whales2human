@@ -40,4 +40,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#14](https://github.com/DenisSergeevitch/whales2human/pull/14). No discovery changed. The [paired descent test](theories/current/paired-descent.md) found all 28 descents already underway and no matched comparison for a new start.*
 
+*Reviewed 2026-12-20 in [#89](https://github.com/DenisSergeevitch/whales2human/pull/89), author @siriusfreak. No discovery changed. The [positive control](theories/failed/positive-control.md) did not pass: the usual listener-response design kept only 1 of 31 known sonar and killer-whale exposures, so it is inconclusive about sensitivity.*
+
 *Reviewed 2026-12-20 in [PR #137](https://github.com/DenisSergeevitch/whales2human/pull/137). No discovery changed. [The partner tempo rule](theories/failed/sparring-tempo.md) lost in four scenes measured from figures. [Review with author timestamps](https://github.com/DenisSergeevitch/whales2human/pull/137#pullrequestreview-6431635585) reverses scene 8, saving 0.363 ms, below the 2 ms target.*
