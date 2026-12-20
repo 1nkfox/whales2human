@@ -81,6 +81,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @weals-theater · [#242](https://github.com/DenisSergeevitch/whales2human/pull/242) | [One more mark](theories/failed/next-click-mark.md) | Reuse of [S01](#s01-dominica-dialogues) Sharma et al., DSWP and CETI, [S19A](#s19a-retagged-deployment) Assayag et al. (sw103a) and [S04](#s04-may-recordings) Gubnitsky et al. for local roles, click times and row boundaries. [#217](https://github.com/DenisSergeevitch/whales2human/pull/217) offsets for a retrospective check. No new encounters. |
 | 2026-12-20 | @TeaOwl [#246](https://github.com/DenisSergeevitch/whales2human/pull/246) | [T-246 Buzz endings](theories/current/buzz-ends.md) | Reuse [S101B](#s101b-buzz-tables), [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times), [S148M](#s148m-norwegian-minute-records) via [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). On the same seven tags use Isojunno and Miller btab start and duration for paired endings and IsojunnoMiller_2018_ltab.csv half-second rates and depths for prior-state checks (Table 2). Reuse published clock offsets only, without decoding S148M. |
 | 2026-12-20 | @vezmenov · [#19](https://github.com/DenisSergeevitch/whales2human/pull/19) | [T02](theories/current/return-clock.md) | Reuse [S01](#s01-dominica-dialogues) development dialogues and [S04](#s04-may-recordings) launch sheets from W03. Add [S19A](#s19a-retagged-deployment) sw103a. Convert marked clicks and role labels to conditional next-start forecasts. [Correction](theories/current/return-clock.md#two-tag-correction) matches focal S01 gap vectors before selecting a view and refits with disputed histories withheld. |
+| 2026-12-20 | @Waland2 · [#353](https://github.com/DenisSergeevitch/whales2human/pull/353) | [T-353](theories/failed/short-pulses.md) | Reuse [S19A](#s19a-retagged-deployment) from [T-166](theories/failed/remote-voice.md) for internal pulse spacing, tag assignments and paired gaps. [S01](#s01-dominica-dialogues) supplies development roles, competing marks and activity. [S06](#s06-depth-and-posture) supplies pressure and tilt on [seven tags](experiments/README.md#short-pulses-and-adult-depth). [S-T18](#s-t18-tag-wearers) supplies ages, durations and the motivation for the 2 ms screen. No new observations. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -469,6 +470,18 @@ No raw tracks, photographs or recordings included.
 ## S-T18 Tag wearers
 
 **Pernille Tønnesen, Shane Gero, Michael Ladegaard, Mark Johnson and Peter T. Madsen**. [First-year sperm whale calves echolocate and perform long, deep dives](https://doi.org/10.1007/s00265-018-2570-y), Behavioral Ecology and Sociobiology (2018), [Table 1](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf#page=5). Deployment metadata for 1 April 2015. Copyright Springer-Verlag GmbH Germany. Cite only. The table establishes who carried tags without establishing who emitted a given coda.
+
+[T-353](theories/failed/short-pulses.md) also uses Table 1 across
+2014–2016 and the Codas methods for the first-year calf comparison.
+Our numerical rule omits the authors' visual pulse checks. Credit the
+Dominica Sperm Whale Project for fieldwork and the S19A team for
+retagging. [#85](https://github.com/DenisSergeevitch/whales2human/pull/85)
+previously reported the pulse discrepancy around S19A rows 3554/3648.
+The [replay](experiments/README.md#short-pulses-and-adult-depth) reuses
+the [#162](https://github.com/DenisSergeevitch/whales2human/pull/162)
+downloader and two S06 v2 archive ranges from
+[#287](https://github.com/DenisSergeevitch/whales2human/pull/287).
+No paper images, source tables or sensor traces included.
 
 ## S-B25 Dialogue locators
 
