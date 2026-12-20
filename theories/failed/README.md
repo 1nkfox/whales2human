@@ -41,6 +41,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-195 · A partner’s level predicts the next three levels](sparring-level.md) | The update lost both ways and no cutoff cleared the marker-width check. | Use raw pulse levels and independent locations. |
 | [T-199 Trio choice](trio-choice.md) | A 10 m advantage for the nearer companion raised error on both dates. | Measure horizontal separation and prey layers. |
 | [T-213 Next marked turn](next-turn.md) | Only 35.8% of the delayed excess survived requiring adjacency by onset. | Separate starts already known by the last click. |
+| [T-216 · Regular activity on a second tag](regular-time.md) | Small gains against motion and feeding context lost to B history on two pairs. | Require measured range and enough low-activity minutes. |
 | [T-131 · Matched replies keep the other whale calling](matched-reply.md) (inconclusive after review, not a demonstrated failure) | The test could not be scored. Silence cannot be inferred from partial annotation. If unannotated time is counted as silence, B continued after 192/243 matches vs 180/223 mismatches, but the worst-case range is −0.229 to +0.178. The earlier verdict was "failed". | Document annotation coverage of B before scoring silence. An older-coda placebo did as well as the real cue under the earlier rule. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
