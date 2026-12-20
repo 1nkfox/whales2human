@@ -13,5 +13,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-88 · A late third click predicts another](third-click.md) | The best shared weight could save only 0.14 ms on seven development dates and 0.86 ms on four transfer dates. | Check whether a whole stretch runs late before inferring turn-by-turn following. |
 | [W03 · Similar waves establish a direct path](vertical-order.md) | A high-correlation match exceeded the full array travel time. | Screen assignments against physical bounds before scoring responses. |
 | [T-82 · Today’s companion predicts later rhythm](later-repertoire.md) | The early advantage reversed, even in the same unit. | Check repeated short lags against both animals’ histories. |
+| [T-95 · Other whales’ recent feeding buzzes improve a forecast](shared-foraging.md) | Error increased on two of three recipients and overall. | Independent tag clocks and a full minute between donor data and target. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
