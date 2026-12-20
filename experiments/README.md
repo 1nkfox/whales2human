@@ -529,6 +529,44 @@ Each JSON line begins with `{`. Times are elapsed seconds after the first
 click, which is omitted. The four flank IDs give previous B, next B,
 previous A and next A in that order. See [the extra comparison](masked-checks.md).
 
+## Three earlier codas
+
+[T-152](../theories/failed/dialogue-history.md) · [Plan](dialogue-history-plan.md) ·
+[Post hoc check](dialogue-history-check.md). Keep `D` outside the checkout.
+Use the S01 dialogue CSV from [Start with one file](#start-with-one-file).
+For transfer, manually download all 27 original S04 spreadsheets and the
+S05 CSV as in [Other recordings](#other-recordings), plus the S19A CSV
+below. No manual labeling. The [script](dialogue_history.py) verifies
+[launch hashes](inputs.sha256) and the [S19A hash](../SOURCES.md#s19a-retagged-deployment)
+before use. Tested with Python 3.14.7 from the repo root.
+
+```sh
+python3 -m venv "$D/dialogue-env"
+py="$D/dialogue-env/bin/python"
+"$py" -I -m pip install numpy==2.5.3 xlrd==2.0.2
+"$py" -I experiments/dialogue_history.py "$D"
+f=dswp-2014-2016-retagged-maor-2025.csv
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f -o "$D/$f"
+"$py" -I experiments/dialogue_history.py "$D" --transfer --details > "$D/dialogue.txt"
+"$py" -I experiments/dialogue_history.py "$D" --transfer --project
+```
+
+Expect 184 development, 45 transfer and 600 birth cases. Latest minus
+ordered squared error averages −.176595, −.730342 and −.210614.
+With `--project` expect −.063856, −.144594 and −.181538. All development
+and transfer dates are scored once per case within a run. Replays use
+the same data.
+
+`flow` lists first exclusions per date (missing entries are zero).
+`check` gives contributing records, cases with distinct older vectors
+and counts of invalid predictions in model order. Each `case` gives
+date, recording, three A rows oldest first, prior B row, target B row
+(one-based with header), four observed additional counts, 24 predictions
+and six squared errors in repeat, own, latest, mean, ordered, swapped
+order, possible echo flag and lag in seconds. A miss relative to latest
+has fifth error greater than third. The echo and 500 ms checks filter
+test cases only. Leave-one-record ranges keep all dates represented.
+
 ## Later repertoire
 
 [Plan](later-repertoire-plan.md) · [analysis](later_repertoire.py) · [results](../theories/failed/later-repertoire.md).
@@ -737,6 +775,12 @@ files for 14_114b, 14_119b, 15_061b, 15_078a, 15_085a, 15_090a and
 and [S58B](../SOURCES.md#s58b-spectral-labels) tables as follows.
 All inputs are SHA-256 checked. Tested on Python 3.14.8.
 
+## Sustained order
+
+[T02 · lead runs](lead-runs/README.md) tests the next two pairs after
+a switch, revisits the earlier entry forecast and audits source assignments
+on two receivers and in audio. [Verdict and limitations](../theories/failed/sustained-lead.md).
+
 ## Paired opening test
 
 [Plan](paired-opening-plan.md) · [analysis](paired_opening.py) · [results](../theories/current/paired-opening.md).
@@ -783,43 +827,65 @@ in seconds, baseline and updated quick probabilities, and Brier
 saving. Audio rows give recording, row pair, minimum within-series
 and maximum between-series correlations. Remote sheets have no header.
 
-## Three earlier codas
+## Buzz peaks and pitch
 
-[T-152](../theories/failed/dialogue-history.md) · [Plan](dialogue-history-plan.md) ·
-[Post hoc check](dialogue-history-check.md). Keep `D` outside the checkout.
-Use the S01 dialogue CSV from [Start with one file](#start-with-one-file).
-For transfer, manually download all 27 original S04 spreadsheets and the
-S05 CSV as in [Other recordings](#other-recordings), plus the S19A CSV
-below. No manual labeling. The [script](dialogue_history.py) verifies
-[launch hashes](inputs.sha256) and the [S19A hash](../SOURCES.md#s19a-retagged-deployment)
-before use. Tested with Python 3.14.7 from the repo root.
+[T-119](../theories/failed/buzz-peaks.md) · [Plan and correction](buzz-peaks-plan.md)
+· [Clock check](buzz_clock_check.py) · [Forecast](buzz_peaks.py).
+Use [S101B](../SOURCES.md#s101b-buzz-tables) Data Sheet 1 for the model.
+Only the clock check needs [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+and the packages beyond NumPy. Both scripts check input hashes.
+Tested on macOS with Python 3.14.7. Run from the repository root.
 
 ```sh
-python3 -m venv "$D/dialogue-env"
-py="$D/dialogue-env/bin/python"
-"$py" -I -m pip install numpy==2.5.3 xlrd==2.0.2
-"$py" -I experiments/dialogue_history.py "$D"
-f=dswp-2014-2016-retagged-maor-2025.csv
-curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f -o "$D/$f"
-"$py" -I experiments/dialogue_history.py "$D" --transfer --details > "$D/dialogue.txt"
-"$py" -I experiments/dialogue_history.py "$D" --transfer --project
+D="$(mktemp -d)"
+curl -fsSL --retry 2 'https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1' -o "$D/buzz.zip"
+curl -fsSL --retry 2 'https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd' -o "$D/Manuscript_mtab_etab.Rd"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 rdata==1.1.0 pandas==3.1.2 xarray==2026.12.0
+"$P" -I experiments/buzz_clock_check.py "$D/buzz.zip" "$D/Manuscript_mtab_etab.Rd"
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --details
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --test --details
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --compare-clocks --details
+"$P" -I experiments/buzz_peaks.py "$D/buzz.zip" --test --details --attachment
 ```
 
-Expect 184 development, 45 transfer and 600 birth cases. Latest minus
-ordered squared error averages −.176595, −.730342 and −.210614.
-With `--project` expect −.063856, −.144594 and −.181538. All development
-and transfer dates are scored once per case within a run. Replays use
-the same data.
+The clock check recovers one origin per tag by subtracting elapsed
+seconds from UTC in every minute row. Compare its `offset_s` with
+`CORRECTION` in the scorer. Expect −7200, −7200, −7200, −282, 0, 0, +5
+in printed tag order. Each of the last two columns sums the smaller
+of the two counts of starts per minute, divided by the number of
+covered buzz starts for that clock. Count only bins with known
+`nBUZZ`, including their left edge and excluding their right edge.
+For 186b expect 278/278 with the correction and 264/278 without it.
 
-`flow` lists first exclusions per date (missing entries are zero).
-`check` gives contributing records, cases with distinct older vectors
-and counts of invalid predictions in model order. Each `case` gives
-date, recording, three A rows oldest first, prior B row, target B row
-(one-based with header), four observed additional counts, 24 predictions
-and six squared errors in repeat, own, latest, mean, ordered, swapped
-order, possible echo flag and lag in seconds. A miss relative to latest
-has fifth error greater than third. The echo and 500 ms checks filter
-test cases only. Leave-one-record ranges keep all dates represented.
+The first forecast command uses only 2005 (294 cases, peak slope
+−.00179401). The second includes the two previously scored 2017
+dates. Expect 202 test cases, context .01638285, peaks .01635811,
+101 closer and 101 worse, rotation tail .316. The hindsight bounds
+are 2.273664% and 0.000469%. The post hoc adjacency check has
+37 cases, 23 closer and rotation tail .400.
+
+Each `case` line gives clock shift in seconds (0 for primary), table
+IDs for B, previous B and A, seconds since A ended, observed square
+root of pitch variance, four forecasts and the last two squared errors.
+`skip` gives the first failed check for a B row. Hours past 23 continue
+from deployment midnight. For `case 0 sw17_182b_84` expect previous B
+`sw17_182b_83`, A `sw17_182a_78`, 89.5 s and .07189672 vs .07190250.
+
+`--compare-clocks` runs both selections. Each `donor` row gives the
+shift, B, status, old and new A, and both ages on corrected clocks.
+At shift zero expect 150 unchanged, 39 changed, 20 lost and 13 added
+on test dates. The last command reproduces the [superseded run](https://github.com/ildarshidullin-png/whales2human/blob/8887e3012578096a57d7defc939191bed4618267/theories/failed/buzz-peaks.md)
+(209 test cases, .01693465 vs .01694876, rotation tail .954).
+Omit `--details` for summaries.
+
+A separate Codex reconstruction used integer microseconds, SQL joins
+and augmented least squares. All 496 corrected primary triples matched.
+Outcomes and four forecasts agreed within 10⁻¹² at printed precision.
+The attachment replay matched the original detailed output byte for
+byte. These checks use the same recordings. The commands above run
+the published analysis.
 
 ## Contributions
 
