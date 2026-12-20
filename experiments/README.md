@@ -2446,7 +2446,7 @@ those inputs without importing the scorer. Expect exclusions 2383, 2550,
 2554 and `matched 461` with maximum discrepancy below 10⁻⁸.
 ## Voice and reply
 
-T-PRNUM asks whether a coda in the voice the tag wearer just answered makes a wearer start within 3 s more likely than a different voice. Voice is the median within-click pulse interval. See the [frozen plan](voice-reply-plan.md) and the [result](../theories/failed/voice-reply.md). Put the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table in `$D/S19A` and [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` in `$D/S01`. Both scripts verify SHA-256. Tested with Python 3.12 and NumPy 2.2.2. The checker uses only the standard library.
+T-386 asks whether a coda in the voice the tag wearer just answered makes a wearer start within 3 s more likely than a different voice. Voice is the median within-click pulse interval. See the [frozen plan](voice-reply-plan.md) and the [result](../theories/failed/voice-reply.md). Put the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table in `$D/S19A` and [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` in `$D/S01`. Both scripts verify SHA-256. Tested with Python 3.12 and NumPy 2.2.2. The checker uses only the standard library.
 
 ```sh
 python3 -m venv "$D/voice-env"

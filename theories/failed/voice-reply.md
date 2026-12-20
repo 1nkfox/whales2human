@@ -1,6 +1,6 @@
-# T-PRNUM · The voice the wearer just answered does not bring a faster reply
+# T-386 · The voice the wearer just answered does not bring a faster reply
 
-[T-PRNUM · #PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · parent: the recipient goal in [AGENTS.md](../../AGENTS.md) and [T02 shared rhythm](../current/shared-rhythm.md) · @OWNER · 2026-12-20 · **exploratory, failed**
+[T-386 · [#386](https://github.com/DenisSergeevitch/whales2human/pull/386)](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · parent: the recipient goal in [AGENTS.md](../../AGENTS.md) and [T02 shared rhythm](../current/shared-rhythm.md) · @Takexito · 2026-12-20 · **exploratory, failed**
 
 **The prediction failed, and the pooled association runs the other way.**
 A tag wearer has just answered another whale's coda. A new coda by a non-wearer
