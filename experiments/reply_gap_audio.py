@@ -1,4 +1,4 @@
-"""Usage: python3 -I experiments/reply_gap_audio.py DATA_DIR [--gate | --sensitivity | --cases | --posthoc]
+"""Usage: python3 -I experiments/reply_gap_audio.py DATA_DIR [--gate | --sensitivity | --cases | --posthoc | --pair]
 
 Checks the S04 audio for loud, unmarked wearer codas after another whale's coda (T-404).
 DATA_DIR holds S04/*.xls and the matching S04/*.flac, and t124/ with T-124's reply_direction_2018.py,
@@ -14,6 +14,7 @@ import io
 import random
 import sys
 from bisect import bisect_left
+from collections import Counter
 from functools import lru_cache
 from pathlib import Path
 
@@ -33,6 +34,9 @@ T124 = {
 RECORDINGS = ([f"sw140a_Coda_{n}" for n in (2, 3, 15, 16)]
               + [f"sw140b_Coda_{n}" for n in (11, 12, 13, 14, 25, 27)]
               + [f"sw143a_Coda_{n}" for n in range(1, 10)])
+# The 20 May 2018 clips recorded on both tags (#202); used only by --pair.
+PAIR_A = [f"sw140a_Coda_{n}" for n in (2, 3, 15, 16)]
+PAIR_B = [f"sw140b_Coda_{n}" for n in (19, 21, 26)]
 SEED = 20261221
 BAND = (2000, 24000)
 WINDOW = 0.002
@@ -271,15 +275,45 @@ def decision(passed, quick, p, oe, high):
     return "inconclusive"
 
 
+def pair_inventory(s04):
+    """20 May 2018 tag pair: clip pairs that share codas, and own-tag codas inside each overlap."""
+    manifest = Path(__file__).with_name("sensor-shape.sha256").read_text().split()
+    digests = dict(zip(manifest[1::2], manifest[0::2]))
+    sheets = {}
+    for name in PAIR_A + PAIR_B:
+        verify(s04 / f"{name}.xls", digests[f"{name}.xls"])
+        sheets[name] = [(focal, clicks) for focal, _, clicks in worksheet(s04 / f"{name}.xls") if focal is not None]
+    for a in PAIR_A:
+        for b in PAIR_B:
+            links = [(cb[0] - ca[0], fa, fb) for fa, ca in sheets[a] for fb, cb in sheets[b]
+                     if len(ca) == len(cb) >= 3
+                     and all(abs((y - x) - (v - u)) <= 0.002 for x, y, u, v in zip(ca, ca[1:], cb, cb[1:]))]
+            if len(links) < 3:
+                continue
+            mode = Counter(round(d) for d, _, _ in links).most_common(1)[0][0]
+            links = [link for link in links if abs(link[0] - mode) <= 3]
+            shift = float(np.median([d for d, _, _ in links]))  # tag-b time minus tag-a time
+            lo = max(min(c[0] for _, c in sheets[a]), min(c[0] for _, c in sheets[b]) - shift)
+            hi = min(max(c[-1] for _, c in sheets[a]), max(c[-1] for _, c in sheets[b]) - shift)
+            own_a = sum(1 for f, c in sheets[a] if f and lo <= c[0] <= hi)
+            own_b = sum(1 for f, c in sheets[b] if f and lo <= c[0] - shift <= hi)
+            spread = max(d for d, _, _ in links) - min(d for d, _, _ in links)
+            print(f"{a} / {b}: {len(links)} shared codas, {sum(fa and fb for _, fa, fb in links)} credited to both "
+                  f"wearers, offset spread {spread * 1000:.0f} ms; overlap {hi - lo:.1f} s holds {own_a} sw140a and "
+                  f"{own_b} sw140b wearer codas")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0],
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("data_dir", type=Path)
     modes = parser.add_mutually_exclusive_group()
-    for mode in ("gate", "sensitivity", "cases", "posthoc"):
+    for mode in ("gate", "sensitivity", "cases", "posthoc", "pair"):
         modes.add_argument(f"--{mode}", action="store_true")
     args = parser.parse_args()
     data = args.data_dir
+    if args.pair:
+        return pair_inventory(data / "S04")
     t124 = load_t124(data / "t124")
 
     def build(voice):
