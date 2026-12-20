@@ -380,3 +380,26 @@ five pairs. Show what an unassigned call would change. Recheck the
 initial order of all documented long runs, including nonoverlap of
 successive calls. Check depth of the single March tag (S06) for context
 under the same timing assumption. Do not identify the other individual.
+
+## Exploratory context after discovering two descents
+
+We learned from S06 that the sw061b row-71 and sw091b row-2754
+sequences occur during a descent on their respective tag clocks.
+The sw061b 114–123 example instead sits near 4 m. Other audio checks
+include mixed marks in row 69, local 14/14 vs 7/14 from earlier clips,
+and 9/10 in 114–123. We knew launch dive summaries and which tags
+have motion records. No new dates will be secured by adding sensor
+variables. Check the other recordings before describing any association.
+
+Read all 13 primary deployments that have any complete four-pair
+window, and the S06 April alternate. No need to load sw115b (none).
+Use each original sensor frequency, seconds from log start as in W02,
+flag known tag-off limits. At pair 2's second start +0.5 s assess
+depth >10 m and prior descent speed >=0.9 m/s from five seconds ending
+one second ago as in W02. Show complete later leads by state, split
+switch/no switch and by date, any descent (positive speed), leave out
+March 2 and April 1 together, origin +/-10 s. Require 6 pairs regardless
+of order for the last-five contrast. Check separating cases where no
+other tag on the same day verifies relative position. Missing S06
+coverage does not mean shallow. Use only as context, never attribute a
+movement response or name an emitter on that basis.
