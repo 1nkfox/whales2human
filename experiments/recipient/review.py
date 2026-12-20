@@ -64,6 +64,8 @@ def score(layout, labels):
 
 
 def make(jobs, out):
+    if not jobs:
+        return
     random.Random(20261220).shuffle(jobs)
     layout = [dict(clip_id=f"W{i:04d}", **job) for i, job in enumerate(jobs, 1)]
     cuts = [{k: r[k] for k in ("clip_id", "tag", "start_s", "end_s")} for r in layout]

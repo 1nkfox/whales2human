@@ -33,7 +33,7 @@ def match(depth, step, down, up, width=10, far=False):
 
 
 def jobs_for(row, down, up, aligned, limit):
-    """Two clips per crossing. The central minute is scored, with 5 s handles."""
+    """Emit each 70 s clip only if the central minute and both 5 s handles fit."""
     masks = defaultdict(list)
     for x, y in aligned:
         masks["down_post"].append((x-down)//S)
@@ -44,7 +44,8 @@ def jobs_for(row, down, up, aligned, limit):
         for phase, offset in (("pre", 65), ("post", 5)):
             lo = center - offset*S
             if lo < 0 or lo + 70*S > limit:
-                raise ValueError("Clip outside the sensor file")
+                # A missing handle must not change the ±60 s timing comparison.
+                continue
             name = side + "_" + phase
             yield dict(event=f"{row['tag']}_{row['t']}", window=name, tag=row["tag"],
                        start_s=f"{lo/S:.2f}", end_s=f"{lo/S+70:.2f}",
