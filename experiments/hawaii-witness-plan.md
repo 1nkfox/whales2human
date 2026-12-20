@@ -60,3 +60,17 @@ from unverified pairs.
   mark, acoustic reception or timing inference from a missing mark.
   Replay with python3 -I experiments/hawaii_witness.py DIR and
   publish the hashes and all decisions.
+
+## After the strict screen
+
+The 124° run ends 6.72773 s before the 112° run starts. None of the
+other five minutes has a strict run. This resolves the question for
+the two selected histories. To check for omitted coactivity count all
+accepted rear marks in the opposite nominal 8° window during each
+run, including isolated marks. Reapply the same front tests. Do not
+turn isolated hits into new regular histories or infer a listener.
+For the native check, remeasure 4 to 6 at 500 kHz using the original
+2 ms bandpassed snippet around each pick, and check 4 to 5 against
+the recorded 0.96 to 1.96 spacing ratio to within 100 µs. Independently
+enumerate regular windows using the rear candidate list and integer
+gap inequalities. Check for clear departures and retain them.
