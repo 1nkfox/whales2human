@@ -189,12 +189,15 @@ class Case:
     def error(self, adjustment=0):
         return abs(self.b.due + adjustment - self.target) / MS
 
-    def gain(self, step=None, calibrated=False):
-        base = self.offset if calibrated else 0
-        return self.error(base) - self.error(base + (self.step if step is None else step))
+    def gain(self, step=None):
+        return self.error() - self.error(self.step if step is None else step)
+
+    def near(self):
+        t = self.a.following(self.now)
+        return t is not None and abs(t - self.b.due) <= 25*MS
 
 
-def sample(days, tags):
+def sample(days, tags, shift=0):
     rows = []
     for tag in tags:
         birth = tag == "birth"
@@ -205,6 +208,8 @@ def sample(days, tags):
             if birth or c.rec[:6] == tag:
                 if not c.times or any(g <= 0 for g in c.gaps):
                     raise ValueError(f"Invalid clicks at {c.rec} row {c.row}")
+                if shift and c.role != 1:
+                    c = Call(c.rec, c.row, c.role, tuple(t + shift*MS for t in c.times))
                 records[c.rec].append(c)
         counts = Counter()
         for rec, calls in sorted(records.items()):
@@ -223,11 +228,14 @@ def sample(days, tags):
                 conflict = target is not None and any(
                     x.call.role != b.call.role and abs(x.t-target) <= 8*MS for x in events)
                 offset = calibration(b, now, calls, bad)
+                if b.due + offset - STEP <= now:
+                    offset = 0
                 rows.append(Case(tag, a, b, now, a.call not in seen, offset, target, conflict))
                 seen.add(a.call)
                 counts["issued"] += 1
                 counts["unknown" if target is None else "scored"] += 1
-        print(tag, "views", len(day), "files", len(records), dict(counts))
+        if not shift:
+            print(tag, "views", len(day), "files", len(records), dict(counts))
     return rows
 
 
@@ -240,6 +248,30 @@ def grouped(rows, key):
 
 def by_date(rows):
     return grouped(rows, lambda x: x.day)
+
+
+def displaced(days, rows, details):
+    """Post hoc control. Move A's clock before selecting opportunities."""
+    shifts = [s for s in range(-500, 501, 50) if s]
+    samples = {0: rows}
+    for s in shifts:
+        samples[s] = sample(days, TAGS+MAY, shift=s)
+    common = set.intersection(*({x.day for x in group if x.target is not None}
+                                for group in samples.values()))
+    print("displacement common dates", sorted(common))
+    results = {}
+    for s, group in samples.items():
+        kept = [x for x in group if x.day in common and x.target is not None]
+        results[s] = [mean(mean(x.gain(k*x.step) for x in d) for d in by_date(kept))
+                      for k in (1, -1)]
+        if details:
+            summary(f"shift_{s}", kept)
+    for i, name in enumerate(("away", "toward")):
+        real = results[0][i]
+        decoys = [results[s][i] for s in shifts]
+        print(name, f"real {real:+.5f} displaced mean {mean(decoys):+.5f}",
+              f"range {min(decoys):+.5f} {max(decoys):+.5f}",
+              "as good", sum(g >= real-1e-10 for g in decoys), "/", len(shifts))
 
 
 def summary(label, rows):
@@ -297,11 +329,11 @@ def evaluate(rows, details, birth=False):
     print("unique issued A", len({x.a.call for x in rows}), "scored files",
           len({x.b.call.rec for x in scored}), "pooled gain", f"{mean(x.gain() for x in scored):+.5f}")
     print("calibrated nonzero", sum(x.offset != 0 for x in scored),
-          "keep/away", *(f"{mean(mean(x.error(x.offset+k*x.step) for x in d) for d in dates):.5f}"
-                         for k in (0, 1)))
-    a_next = [(x.a.following(x.now), x.b.due) for x in scored]
-    print("A continuation in range", sum(t is not None for t, _ in a_next),
-          "near B projection", sum(t is not None and abs(t-s) <= 25*MS for t, s in a_next))
+          "keep/away/toward", *(f"{mean(mean(x.error(x.offset+k*x.step) for x in d) for d in dates):.5f}"
+                               for k in (0, 1, -1)))
+    print("A continuation among issued/scored",
+          *(sum(x.a.following(x.now) is not None for x in group) for group in (rows, scored)))
+    summary("A_near", [x for x in rows if x.near()])
     for sign in (-1, 1):
         bound = mean(mean(sign * 5 if x.target is None else x.gain() for x in d)
                      for d in by_date(rows))
@@ -328,6 +360,8 @@ if __name__ == "__main__":
     parser.add_argument("--details", action="store_true", help="all predictions in ms from forecast")
     args = parser.parse_args()
     data = load(args.root, args.birth)
-    evaluate(sample(data, TAGS+MAY), args.details)
+    tagged = sample(data, TAGS+MAY)
+    evaluate(tagged, args.details)
+    displaced(data, tagged, args.details)
     if args.birth:
         evaluate(sample(data, ("birth",)), args.details, birth=True)
