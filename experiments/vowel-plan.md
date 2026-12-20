@@ -107,3 +107,14 @@ skip ahead. Report class coverage, every transfer forecast, both Brier scores
 and the original support rule. Compare development scores to describe how
 changing measurement affects the sample. This cannot validate the manual
 forecast. No further substitutions if this measurement also lacks support.
+
+## Post-score source audit
+
+Two provenance issues merit checks on the same development rows. First,
+sw078a and sw085a share a named wearer in the metadata. Hold them out
+together for predictions on either date, scoring dates equally as before.
+Second, the annotated click count differs from the length of the spectral
+string for eight joined focal IDs across the eight tags. One of these (5092)
+is a scored endpoint. Remove affected prior or target rows and refit using
+the original date split. Report each check separately for both measurements.
+These diagnostics cannot change the primary decision or supply transfer data.
