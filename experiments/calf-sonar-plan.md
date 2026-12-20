@@ -1,0 +1,86 @@
+# Does loud adult sonar precede extra descent in first-year calves?
+
+@Waland2 with OpenAI Codex · exploratory extension of [T01](../theories/current/dive-intention.md)
+and [F02](../theories/failed/descent-command.md).
+[PR #238](https://github.com/DenisSergeevitch/whales2human/pull/238)
+used coda tempo in a juvenile and a calf. Here use adult **echolocation**,
+a minute horizon and all three presumed first-year calves in
+[Tønnesen et al., S-T18](../SOURCES.md#s-t18-tag-wearers).
+Test a prediction within this life stage. No adult listener comparison
+or ordering by exact age is justified.
+
+## Before scoring
+
+Use the author-hosted 2018 PDF, SHA-256
+`01387e071c0ba05f8888f8b0b9d69d581d850291fb56a184e8ef9ebfa49ea0cf`,
+Fig. 1a–c and Table 1. The study separates nearby adult from calf
+clicks using pulse spacing, arrival angle and level. A blue period on
+the calf tag identifies a received class of sounds. Its left edge
+need not be a first emission. No identity of the adult, direct path,
+perception or intention inferred. Exclude panel d (adult wearer).
+
+I read the paper's text, #238 including some J movements and other
+project results. I inspected S01 and S19A label and timing metadata,
+S06 inventory and tag file structure while looking for simultaneous tags.
+I checked figure axes, vertex spacing and path counts (R 16, A 19, J 2
+blue paths), before viewing the rendered profiles or calculating outcomes.
+R (22 March 2015) is development. Freeze the implementation before
+scoring A (24 April 2016) and J (12 May 2016) together. These are
+different units and dates but overlap previously studied deployments,
+including spent S01 dates. No tuning on them, no fresh confirmation.
+No fitting across animals. Keep each complete recording together.
+
+## Decision and rival
+
+For each distinct blue path in time order, issue a forecast 15 s after
+its left edge. Use only the start. Skip decisions less than 60 s after
+an accepted decision. Predict positive-down depth 60 s later. If a calf
+follows a diving adult, this mark should predict more descent than the
+calf's trajectory already implies. The alternative is persistence and
+shared dive phase. Changing range and orientation can make sonar loud
+without any response.
+
+- Use the black depth path scaled from tick marks. At decision time take
+  the last available vertex (age ≤30 s), estimate speed from there back
+  60 s by linear interpolation within that prefix, extrapolate to the
+  target and bound below at 0 m. Add **10 m** after the bound for the
+  cue forecast, a modest extra 1/6 m/s for a minute. Also show holding
+  depth fixed. Evaluate against interpolated target depth. Abstain on
+  missing history or follow-up or a target bracket wider than 60 s.
+  List all starts, skips, forecasts, outcomes and paired misses.
+- Describe descent already underway by the same trailing speed at the
+  mark (>0.2 m/s, following F05), including a separate result excluding
+  those cases. Challenge the size choice by bounding savings over all
+  nonnegative constant additions under absolute loss.
+- As a timing control move the entire set of starts together by each
+  nonzero whole minute around the same deployment. Reapply the rules.
+  Compare mean savings among shifts retaining ≥80% of the original
+  count. Also pair each scored start to a different time on that calf
+  (minute grid, at least two minutes away, no blue onset within 60 s).
+  Match on preceding depth, vertical speed, local time and recent calf
+  clicks and coda marks. Specify distance before scoring. Compare the
+  same +10 m update at these decoys. Unmarked time need not be quiet.
+- Check sensitivity to ±15 s displacement, a decision one minute
+  earlier, omitting each ten-minute block and each calf. Verify the
+  key numbers with a second reading of the original vector commands.
+  Check the chart against independent processing of the same pressure
+  measurements in [S06 v2](../SOURCES.md#s06-depth-and-posture) where
+  deployment and time base can be established. Keep this diagnostic
+  separate. Figure compression can depend on later samples. This is a
+  retrospective forecast on a plot, with no claim of live detection.
+
+## Verdict
+
+Use mean absolute error in metres per calf. Savings = history minus
+updated error. Report each calf and equal-calf results. With ≥6 scored
+starts in each of R and A, retire this fixed rule if either has
+nonpositive savings. Otherwise require ≥2 m saved on both, positive
+gain after each block deletion, beating matched decoys and ≥95% of
+eligible shifts on each, and a positive gain without prior descent
+(≥3 per calf) for a candidate. Else inconclusive. J is a sparse check
+only. Shifts describe timing sensitivity. Three dates cannot support
+a population test.
+
+Planned replay from the root with Python 3.11+ and PyMuPDF using
+`python3 -I experiments/calf_sonar.py "$D/ages.pdf"` and then
+`--later`. Keep all inputs outside the clone. Record any changes here.
