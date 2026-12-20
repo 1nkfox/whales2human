@@ -74,3 +74,26 @@ errors and exclusions. Independently reconstruct the decisive cases.
 If this fails, distinguish an excessively large adjustment from an
 incorrectly timed one. A new biological test needs separate tagged
 calves with continuous, independently assigned arrivals and motion.
+
+## Before computing the movement scores
+
+The IPI plots have two tied x positions in dive III. Preserve paint
+order, use marker centres, round pulse spacings to .001 ms and check
+±.01 ms. I inspected counts, the first few spacings, first qualifying
+indices and trace geometry. There is an early run in III during the
+red portion of the dive. Keep it, also show the first blue start for
+each dive as a retrospective assignment check. Calibrate from the
+printed ticks. Flatten cubic segments before linear interpolation.
+As interpolating at the warning can use the next vertex, repeat with
+the last available vertex as the present depth. Check the tag at
+or before each sample time as a stricter alternative.
+
+Use the Fig. 1c clock at the first coloured point for each dive plus
+the same within-panel seconds. On the 115a candidate check zero offset
+and derive a single correction from the first descent alone (least
+median absolute depth discrepancy, accounting for a constant vertical
+bias, first 600 s from the first 50 m descent, integer offsets within
+±180 s). Check all six deep excursions against the other tag and
+against the printed trace. Check ±15 s, prior tilt and the agreement
+of the two figure clocks before interpreting an onset. S06 v2 pressure
+and pitch only, no additional encounters.
