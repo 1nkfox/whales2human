@@ -38,7 +38,11 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20 with [#63](https://github.com/DenisSergeevitch/whales2human/pull/63). Its blind recount of the W04 transfer hits ([T-63](theories/current/w04-recount.md)) is frozen but blocked on unreleased audio and changes no discovery. The [agent workflow and cover update](LOG.md#contributions) also left the four [launch findings](LOG.md#launch) unchanged.*
+*Reviewed 2026-12-20 in [#63](https://github.com/DenisSergeevitch/whales2human/pull/63). No discovery changed. The [blind recount of the W04 transfer hits](theories/current/w04-recount.md) is frozen but has located no target call in public audio yet, so it neither confirms nor weakens [W04](discoveries/fourth-click.md).*
+
+*Reviewed 2026-12-20 in [#95](https://github.com/DenisSergeevitch/whales2human/pull/95). No discovery changed. Recent [feeding buzzes on two tags](theories/failed/shared-foraging.md) did not improve the third whale’s forecast. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
+
+*Reviewed 2026-12-20 in [PR #88](https://github.com/DenisSergeevitch/whales2human/pull/88). The [third-click test](theories/failed/third-click.md) leaves the four [launch findings](LOG.md#launch) unchanged.*
 
 ## How to join the research
 

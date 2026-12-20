@@ -2,7 +2,7 @@
 
 **Status: open, waiting for audio.** No clip has been cut and nothing has been counted. The [frozen plan](../../experiments/w04-blind-recount-plan.md) runs unchanged once the recordings below arrive. Owner [@vsem-azamat](https://github.com/vsem-azamat) · [#63](https://github.com/DenisSergeevitch/whales2human/pull/63) (draft).
 
-**Question.** [#28](https://github.com/DenisSergeevitch/whales2human/pull/28) scored the frozen [W04](../../discoveries/fourth-click.md) rule on Caribbean encounters it had never seen (Vachon et al. 2022, S14 in #28). **7 of 19** matched sharp openings reached seven clicks, against **0.33 expected** from mild peers. Each of those seven is a row in an annotation table. Are they single codas of at least seven clicks from one caller? A row could also be two codas run together, a coda plus another whale's clicks, or a coda plus echoes. If the hits are boundary artefacts, the transfer measures where an annotator closed a coda ([T03](endings.md)).
+**Question.** [#28](https://github.com/DenisSergeevitch/whales2human/pull/28) scored the frozen [W04](../../discoveries/fourth-click.md) rule on Caribbean encounters it had never seen (Vachon et al. 2022, S28V in #28). **7 of 19** matched sharp openings reached seven clicks, against **0.33 expected** from mild peers. Each of those seven is a row in an annotation table. Are they single codas of at least seven clicks from one caller? A row could also be two codas run together, a coda plus another whale's clicks, or a coda plus echoes. If the hits are boundary artefacts, the transfer measures where an annotator closed a coda ([T03](endings.md)).
 
 ## What is missing and who holds it
 
@@ -10,10 +10,10 @@ The audio behind every one of the 19 matched cases is not public. This was check
 
 | Needed | Cases | Why it is not available | Holder |
 | --- | --- | --- | --- |
-| Watkins tapes **81032, 90009, 90033, 90040** (as digitised for S14) | 4 hits: 19810347, 19900339, 19900686, 19900668 | The [Watkins database](../../SOURCES.md#s23-watkins-database) site redirects to a WHOI maintenance page. The Internet Archive and a third-party mirror of the public cuts hold no cut from these tapes, and no 1990 sperm whale cut at all. | Watkins database curators (WHOI) and the S14 authors (F. Vachon, H. Whitehead, Dalhousie University) |
+| Watkins tapes **81032, 90009, 90033, 90040** (as digitised for S28V) | 4 hits: 19810347, 19900339, 19900686, 19900668 | The [Watkins database](../../SOURCES.md#s63w-watkins-database) site redirects to a WHOI maintenance page. The Internet Archive and a third-party mirror of the public cuts hold no cut from these tapes, and no 1990 sperm whale cut at all. | Watkins database curators (WHOI) and the S28V authors (F. Vachon, H. Whitehead, Dalhousie University) |
 | DSWP files **`DSWP18_20180321_175626_478_ds48kHz`, `DSWP18_20180516_193406_652_ds48kHz`, `DSWP18_20180516_194325_671_ds48kHz`** | 3 hits: 20180873, 20181060, 20181071 | Not released. The public [`orrp/DSWP` snippets](../../SOURCES.md#s07-wham-clips) do not identifiably contain them: 0 of 23 cases and peers from 2018 were found by click pattern, while target-day ordinary codas were found at the background rate (6/96 and 2/51, against 36/599 for 1990 codas that cannot be in the set). | Dominica Sperm Whale Project (S. Gero) |
-| The other 12 matched cases and the 41 peers | Non-hits and the recounted expectation | Tapes 81031, 84015, 90007, 90008, 90011, 90036, 90039; DSWP files from 2018-03-21, 2018-05-13 (`ST_`) and 2018-05-16; 2019–2020 survey files. None public. | Same holders; the 2019–2020 surveys are the S14 authors' own |
-| Per-click times behind S14 | All | S14 has no within-recording time column, so codas must otherwise be located by click pattern | S14 authors |
+| The other 12 matched cases and the 41 peers | Non-hits and the recounted expectation | Tapes 81031, 84015, 90007, 90008, 90011, 90036, 90039; DSWP files from 2018-03-21, 2018-05-13 (`ST_`) and 2018-05-16; 2019–2020 survey files. None public. | Same holders; the 2019–2020 surveys are the S28V authors' own |
+| Per-click times behind S28V | All | S28V has no within-recording time column, so codas must otherwise be located by click pattern | S28V authors |
 
 The minimum for a verdict is **5 of the 7 hits**. The full design needs all 25 recordings that hold a target or a peer. The request is for local analysis only. Clips would stay outside the repository, and only per-case verdicts and aggregate counts would be published, with credit.
 

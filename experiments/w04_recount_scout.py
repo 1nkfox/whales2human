@@ -2,7 +2,7 @@
 
 Plan: experiments/w04-blind-recount-plan.md. This script answers one structural
 question and counts nothing about the cases' click numbers: does a click pattern
-annotated in S14 (Vachon et al. 2022) appear in any of the 1,501 Hugging Face
+annotated in S28V (Vachon et al. 2022) appear in any of the 1,501 Hugging Face
 `orrp/DSWP` snippets? It reports found/not found counts only.
 
 A coda is "found" in a snippet if detected click peaks reproduce every one of its
@@ -10,7 +10,7 @@ annotated gaps within TOL seconds, chaining from one peak. Peaks: channel 1,
 2-20 kHz band-pass, Hilbert envelope smoothed over 1 ms, peaks above
 max(median + 6 MAD, 0.15 x max), at least 15 ms apart.
 
-  --vachon    S14 rsos211737_si_002.xlsx (sheet FULL), read as zipped XML
+  --vachon    S28V rsos211737_si_002.xlsx (sheet FULL), read as zipped XML
   --dominica  S01 DominicaCodas.csv (positive control: codas known to be DSWP)
   --hf        directory with the 1,501 orrp/DSWP wav files (revision a2e5d6dd)
   --cases     #28 experiments/w04-transfer-cases.csv (branch mediterranean-transfer)
@@ -146,9 +146,9 @@ def main():
 
     report("Positive control, S01 DominicaCodas 5-6-click codas (sample of 1,200, seed 1), by year",
            control, search(snippets, control))
-    report("S14 5-6-click codas other than the 24 sharp cases, by day (1990 = background)",
+    report("S28V 5-6-click codas other than the 24 sharp cases, by day (1990 = background)",
            ordinary, search(snippets, ordinary))
-    report("S14 2018 sharp cases of #28 and their peers, by day", targets, search(snippets, targets))
+    report("S28V 2018 sharp cases of #28 and their peers, by day", targets, search(snippets, targets))
 
 
 if __name__ == "__main__":
