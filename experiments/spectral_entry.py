@@ -199,18 +199,23 @@ def evaluate(name, rows, details=False, label="manual", primary=False):
     print(name, len(rows), "forecasts", len(set(r.rec for r in rows)), "recordings")
     folds = []
     base = np.empty(len(rows))
-    for day in TAGS:
-        test = tags == day
-        train = (~test) & (tags != "103a")
-        if not any(test):
-            print(day, "no cases")
-            continue
+
+    def baseline(train):
         mu, sd = raw[train].mean(0), raw[train].std(0)
         cols = []
         for field in ("kind", "previous"):
             val = np.array([getattr(r, field) for r in rows])
             cols.extend(val == k for k in np.unique(val[train]))
         x = np.column_stack([np.ones(len(rows)), (raw-mu)/np.where(sd > 0, sd, 1), *cols])
+        return x
+
+    for day in TAGS:
+        test = tags == day
+        train = (~test) & (tags != "103a")
+        if not any(test):
+            print(day, "no cases")
+            continue
+        x = baseline(train)
         base[test], _ = probabilities(x, y, train, test)
         folds.append((day, train, test, x))
 
@@ -243,6 +248,13 @@ def evaluate(name, rows, details=False, label="manual", primary=False):
     print("development / transfer" if transfer else "development", avg, "savings", savings)
     if not primary:
         return
+    dev = tags != "103a"
+    _, beta = probabilities(np.column_stack((baseline(dev), cue)), y, dev, ~dev)
+    print("full development beta", round(float(beta), 6))
+    for k in (0, 1):
+        chosen = dev & (cue == k)
+        print("development", ("a", "i")[k], int(sum(y[chosen])), "of", sum(chosen),
+              "baseline mean", round(float(base[chosen].mean()), 6))
     g = loss[:n, 0]-loss[:n, 1]
     print("omit one test day", (g.sum()-g)/(len(g)-1))
     groups = defaultdict(list)

@@ -114,3 +114,12 @@ identical join and eligibility, own grouped refits and rotations.
 This changes the inclusion rule after examining label availability.
 Do not fill any manual value, move another date into its place or
 promote the automated transfer as confirmation.
+
+## Reporting after scores
+
+e5431e2. Manual development lost .000420 Brier. Its transfer remained
+empty. The secondary analysis lost .000939 in development and gained
+.001589 on seven returns. Show the planned coefficient on all seven
+dates together, including when transfer is empty. Also print the
+pooled development fractions and corresponding held-out baseline
+means to explain the descriptive contrast. No fit or score change.
