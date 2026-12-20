@@ -1,4 +1,4 @@
-# T-PRNUM · A whale did not follow the tempo of the coda it just heard
+# T-34 · A whale did not follow the tempo of the coda it just heard
 
 **Prediction.** If a sperm whale tracks the tempo of a coda it has just heard, its next coda of the same click count should move toward the heard duration, more than toward a coda from the same other voice that comes *after* it and that it cannot yet have heard. **On the development dates it did not. The unheard coda matched the listener better than the heard one.**
 

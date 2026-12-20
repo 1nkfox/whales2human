@@ -38,7 +38,7 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20. The [agent workflow and cover update](LOG.md#contributions) leaves the four [launch findings](LOG.md#launch) unchanged.*
+*Reviewed 2026-12-20. [PR #34](https://github.com/DenisSergeevitch/whales2human/pull/34) retires a tempo-following prediction ([T-34](theories/failed/rubato-following.md)) and changes none of the four [launch findings](LOG.md#launch).*
 
 ## How to join the research
 
