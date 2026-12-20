@@ -17,5 +17,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-95 · Other whales’ recent feeding buzzes improve a forecast](shared-foraging.md) | Error increased on two of three recipients and overall. | Independent tag clocks and a full minute between donor data and target. |
 | [T-179 · A second minute of feeding buzzes predicts a vertical reversal](repeated-buzz.md) | Error increased overall and on two of four pairs. | Two consecutive reversals accounted for the apparent gain at similar depths. |
 | [T02 · Use the latest non-focal opening](latest-gap.md) | The update lost on both May dates. | Repeating the last role-1 gap was more accurate on every date. |
+| [T02 - Follow the other opening](gap-change.md) | Moving halfway toward the other gap change raised error on both dates. | Compare with shrinking the prior change toward zero. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
