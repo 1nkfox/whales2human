@@ -152,3 +152,32 @@ It says nothing about relearning on corrected training data, a different
 reader for previous spacing, missing opportunities or a new predictor.
 The comparisons exploit retrospective matching and cannot count as new
 forecasts. Do not reopen sw103a.
+
+## Before replacing training values
+
+[Replay at af9675d](https://github.com/watchmesink/whales2human/commit/af9675d)
+gave −0.00391° with the second-tag and 1–8 ms readings substituted
+at test time. Even choosing the best possible test contrast in every row
+saved only 0.09503° for the seven existing fits. A post hoc check showed
+that dropping a date and retraining moved that upper limit above 0.10°
+(0.112° to 0.535°). That makes the scope of the bound important.
+
+Keep the same seven folds and all other features. Refit after substituting
+the 74 paired and 15 audio contrasts, using each audio search in turn,
+with the same replacements in training and evaluation. Compare with
+the same baseline. This is retrospective sensitivity only.
+
+Also try to bound how much a selective correction could buy. In each of
+the 89 affected rows, allow *any* contrast between the smallest and largest
+of the original and the alternative readings (include both audio searches).
+Keep other contrasts unchanged. Give the analyst foreknowledge of all
+outcomes and allow choices to vary by fold. Write the added log prediction
+as a shared slope times the contrast residual after ridge regression on
+the baseline. Bound the slope numerator, denominator and test residuals
+over these intervals, allowing even incompatible extremes. Use a tangent
+lower bound on the positive quadratic denominator and an upper curvature
+bound. Split the allowed slope into 256 equal intervals so one fold has
+one slope interval. Report the resulting optimistic bound against 0.10°
+even if inconclusive. Check the algebra against direct refits, including
+mixed replacements. Do not generalize to other possible pulse values,
+changes to the comparison model or to a refit on different dates.
