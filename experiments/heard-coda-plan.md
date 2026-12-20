@@ -73,3 +73,7 @@ Planned replay from the repository root, no third-party packages:
 ```sh
 python3 -I experiments/heard_coda.py "$D/S01/sperm-whale-dialogues.csv" --details
 ```
+
+## Deviations recorded after this commit
+
+- **One-click rows (recorded before any outcome was computed).** The first run stopped because eight rows have one click and `Duration` 0 (rows 187, 866, 1481, 1667, 1908, 2114, 2581, 3652). A single click has no tempo. They are dropped before eligibility. The eligible counts above were computed with them included. The scored counts are reported by the script.
