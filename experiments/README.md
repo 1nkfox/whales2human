@@ -269,6 +269,48 @@ python3 -I experiments/paired_starts.py
 
 The script rotates outcomes cyclically within each recording, preserving their order. Expect **3/4 versus 0/15**, a mean of 0.98 among the four under rotation, and **3/8** at 300 ms. The rotation replay takes the acoustic analysis as input. A new interpretation of the tracks should preserve the original scoring alongside the proposed change.
 
+## Click order on two tags
+
+[T02 result](../theories/failed/click-order.md) · [plan](click-order-plan.md)
+· [source recount](click_order_audit.py). Run from the repository root
+using an external directory `$D`. Put the single [S01 dialogue
+CSV](#start-with-one-file) in `$D/S01`. From [S04](../SOURCES.md#s04-may-recordings)
+place the seven `.xls` files listed in [the #202 manifest](sensor-shape.sha256)
+directly in `$D/S04`. They cover sw140a clips 2, 3, 15, 16 and sw140b
+19, 21, 26. Keep the overlapping views. For `--audio` also put
+`sw140a_Coda_16.flac` and `sw140b_Coda_21.flac` there and install FFmpeg
+(tested with 7.1.5 on PATH). Omit that flag to replay the timing alone.
+The main script verifies only the files used, with the existing
+[dialogue](inputs.sha256) and #202 pins. No S06 files or manual pair selection.
+
+```sh
+python3.12 -m venv "$D/order-env"
+P="$D/order-env/bin/python"
+"$P" -m pip install numpy==2.3.5 scipy==1.17.0 xlrd==2.0.2
+export OPENBLAS_NUM_THREADS=1
+"$P" -I experiments/click_order.py "$D" --details --stress --audio > "$D/order.txt"
+grep -E '^(error|position|shift|audio|tight bound|raw sign)' "$D/order.txt"
+"$P" -I experiments/click_order_audit.py "$D" "$D/order.txt"
+```
+
+Tested with Python 3.12.14. Expect 263 + 22 links, 28 pairs, zero
+clear reversals, 66 possible A clicks on either count, and nine starts
+before A2 on both tags. At +50 ms expect six pairs reversing after
+checks. The shifted audio comparison gives 17/18 hits against 18/18
+at marks. Expect `identical 695 28` and one speed exception only at
+0.25 ms. The second script rebuilds the position comparisons from the
+same files without importing the scorer.
+
+Each `test` line gives date, recording names, four row/role locators
+(A then B on tag one, then A and B on tag two), one-based positions,
+two B minus A intervals in 1/30,000,000 s, four flags and the speed
+lower bound in m/s. The flags require no other mark within 2 ms and
+a unique match with the position hidden, first for A then B. `1111`
+passes. A day with no pair prints empty date totals. `omit` gives
+pairs, surviving reversals and surviving speed exceptions after leaving
+out that date. All output, including source locators, can stay outside
+the checkout.
+
 ## Recipient pace
 
 [T02 · next marked opening](../theories/failed/recipient-pace.md) tests the
