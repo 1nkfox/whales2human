@@ -155,3 +155,29 @@ An inverted copy alone was insufficient. No retuning by buoy or date.
   fixed rules and report a worked example and miss. No claim of a
   unique physical explanation. A first pulse chosen incorrectly, channels
   not sharing a direct wave, array tilt and reflection roughness remain.
+
+## After scoring nine dates
+
+The selector at `64ac678` was inconclusive. On eight supported dates
+the gain was 0.0387 over zero, below 0.05. Do not retune it. Measure
+two exploratory challenges on the same output. Rotate decisions within
+each file and half-millisecond Top gap bin (singletons fixed). Compare
+with the better fixed rule chosen with hindsight in each bin. Repeat
+the original comparisons above a 1.50 ms minimum gap so no first-match
+search can overlap a target snippet. These cannot upgrade the result.
+
+The top repeat is already known to the selector. Can we instead
+**anticipate an inverted wavefront before seeing any repetition**?
+Start with strong isolated first arrivals that match all sides. Use
+their vertical component to predict a later window, then test how
+closely all four waveforms in that window match inverted copies of
+the originals, with the predicted delay on the lower sensors. Compare
+with unchanged spacing, the opposite change and windows predicted by
+other events on the same recorder. A same-path repeat can be strong
+even if there is no separate arrival from above.
+
+Develop on the spent data only. Reserve the remaining nontechnical
+dates mentioning sperm whales in the overview. First three minutes
+of December 1, 3, 10, 14 (first file mentioning sperm whales), 21,
+2023 and January 5, 2024. Freeze trigger, comparisons, channel list
+and verdict before scoring. No assignments to animals or species.
