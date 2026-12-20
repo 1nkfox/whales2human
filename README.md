@@ -38,7 +38,7 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20. The [agent workflow and cover update](LOG.md#contributions) leaves the four [launch findings](LOG.md#launch) unchanged.*
+*Reviewed 2026-12-20. [T-51](theories/failed/thirdvoice.md) in [#51](https://github.com/DenisSergeevitch/whales2human/pull/51) found no improvement from a 250 ms cutoff for predicting a third role. The four [launch findings](LOG.md#launch) are unchanged.*
 
 ## How to join the research
 
