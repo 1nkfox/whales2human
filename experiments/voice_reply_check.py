@@ -1,6 +1,7 @@
 """Independent checker for experiments/voice-reply-plan.md (standard library only).
 
 Usage: python3 -I voice_reply_check.py ROOT [--cases PATH] [--ipi exact|tick|tolerance|float]
+                                           [--zero-ici missing|gap]
        python3 -I voice_reply_check.py --self-test
 
 Post hoc (review of #386): the IPI band edges are compared in exact rational
@@ -8,6 +9,10 @@ arithmetic on the stored decimal strings (default). "tick" first moves each
 stored IPI to the nearest tick of its tag's grid; "tolerance" is the earlier
 binary-float rule with 1e-9; "float" is binary floats with no tolerance on the
 IPI bands.
+
+Post hoc (contributor self-review of #386): a stored ICI of exactly 0 is not a
+possible gap, so by default it ends the stored gaps and the coda's end is
+unknown (as for a NaN gap). "--zero-ici gap" is the earlier rule.
 """
 import csv
 import hashlib
@@ -22,6 +27,7 @@ DEV_DATES = ["2014-04-16", "2014-04-24", "2014-04-29", "2015-03-02",
              "2015-03-19", "2015-03-26", "2015-03-31"]
 TOL = 1e-9
 BAND = "exact"  # IPI band arithmetic, see module docstring
+ZERO = "missing"  # a stored ICI of exactly 0: "missing" (default) or "gap" (earlier)
 HORIZON = 3.0
 LAM = 1.0
 
@@ -57,6 +63,18 @@ def fnum(s):
         return float(s)
     except ValueError:
         return None
+
+
+def gap_prefix(raw, zero=None):
+    """Stored gaps (strings) up to the first missing one: empty/unparsable, or 0 unless zero == "gap"."""
+    zero = ZERO if zero is None else zero
+    out = []
+    for s in raw:
+        v = fnum(s)
+        if v is None or math.isnan(v) or (v == 0.0 and zero != "gap"):
+            break
+        out.append(v)
+    return out
 
 
 def dec(s):
@@ -158,16 +176,11 @@ def load(root):
             c.rec = rec[ix["REC"]].strip()
             c.start = float(rec[ix["TsTo"]])
             c.n = int(float(rec[ix["nClicks"]]))
-            gaps = []
             # only ICI1..ICI40 exist. Post hoc (review of #386): a row whose declared
             # clicks need more gaps than it stores is incomplete; its end is unknown and
-            # c.end is only the end of the stored prefix.
+            # c.end is only the end of the stored prefix. A stored 0 counts as missing.
             need = max(c.n - 1, 0)
-            for k in range(min(need, 40)):
-                v = fnum(rec[ici[k]])
-                if v is None:
-                    break
-                gaps.append(v)
+            gaps = gap_prefix([rec[ici[k]] for k in range(min(need, 40))])
             c.gaps = gaps
             c.complete = len(gaps) == need
             c.end = c.start + sum(gaps)
@@ -469,6 +482,16 @@ def self_test():
     # incomplete coda well before the history window does not block
     far = mk(0, 1, C.end - 45.0, n=12, stored=4)
     assert one([far, A, W, C, R, Z], C)["reason"] is None
+    # post hoc: a stored ICI of exactly 0 is a missing gap (unknown end)
+    assert gap_prefix(["0.2", "0.0", "0.3"], "missing") == [0.2]
+    assert gap_prefix(["0.2", "0", "0.3"], "gap") == [0.2, 0.0, 0.3]
+    assert gap_prefix(["0.2", "1e-07", "", "0.3"], "missing") == [0.2, 1e-07]
+    Cz = mk(3, 0, 3.0, ipi=3.52, n=5, stored=len(gap_prefix(["0.2", "0.0", "0.2", "0.2"], "missing")))
+    assert one([A, W, Cz, R, Z], Cz)["reason"] == "incomplete coda"
+    Wz = mk(2, 1, 1.5, n=5, stored=len(gap_prefix(["0.2", "0.2", "0.2", "0"], "missing")))
+    assert one([A, Wz, C, R, Z], C)["reason"] == "incomplete coda"
+    Wg = mk(2, 1, 1.5, n=5, stored=len(gap_prefix(["0.2", "0.2", "0.2", "0"], "gap")))
+    assert one([A, Wg, C, R, Z], C)["reason"] is None
     # wearer coda [2.9, 4.9] already running when the cue [3.0, 3.8] starts
     Cs = mk(3, 0, 3.0, ipi=3.52)
     Wp = mk(7, 1, 2.9, gap=0.5)
@@ -518,6 +541,13 @@ def main():
         del args[i:i + 2]
         if BAND not in ("exact", "tick", "tolerance", "float"):
             sys.exit("--ipi must be exact, tick, tolerance or float")
+    global ZERO
+    if "--zero-ici" in args:
+        i = args.index("--zero-ici")
+        ZERO = args[i + 1]
+        del args[i:i + 2]
+        if ZERO not in ("missing", "gap"):
+            sys.exit("--zero-ici must be missing or gap")
     root = args[0]
     codas, tag_date, rates = load(root)
     flag_duplicates(codas)
@@ -525,6 +555,7 @@ def main():
     print("checksums OK; rows %d; flagged duplicate rows %d" % (
         len(codas), sum(c.flag for c in codas)))
     print("IPI band arithmetic: %s" % BAND)
+    print("stored ICI of exactly 0: %s; incomplete rows %d" % (ZERO, sum(not c.complete for c in codas)))
     for r in sorted({v for v in rates.values()}, key=str):
         print("  IPI grid %s ticks/ms: %s" % (r, " ".join(sorted(t for t in rates if rates[t] == r))))
     print("tag dates:")

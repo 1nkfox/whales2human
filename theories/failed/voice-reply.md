@@ -1,6 +1,6 @@
 # T-386 · A coda whose IPI matches the answered coda did not bring a faster reply
 
-[T-386 · #386](https://github.com/DenisSergeevitch/whales2human/pull/386) · parent: the recipient goal in [AGENTS.md](../../AGENTS.md) and [T02 shared rhythm](../current/shared-rhythm.md) · @Takexito · 2026-12-20 · **exploratory; failed (frozen rule, band edges compared exactly on the stored IPI values)**
+[T-386 · #386](https://github.com/DenisSergeevitch/whales2human/pull/386) · parent: the recipient goal in [AGENTS.md](../../AGENTS.md) and [T02 shared rhythm](../current/shared-rhythm.md) · @Takexito · 2026-12-20 · **exploratory; failed (frozen rule, band edges compared exactly on the stored IPI values, stored zero gaps treated as missing)**
 
 **The prediction failed.** The plan's bands ("|ΔIPI| ≤ 0.05 ms", "> 0.10 ms")
 are now compared in exact arithmetic on the decimal values that S19A stores.
@@ -19,7 +19,9 @@ as such. **The headline changed twice.** The first version said "failed".
 The previous revision led with "evidence gap (conservative reading)",
 because it wrongly held that exact decimal arithmetic could not settle the
 edge cases. This revision returns to "failed". The pooled association runs
-against the prediction under every reading.
+against the prediction under every reading. A fourth post hoc correction
+(stored gaps of exactly 0 are missing, so those codas have an unknown end)
+removes ten known cases and leaves the verdict at **failed**.
 
 A tag wearer has just answered another whale's coda. A new coda by a non-wearer
 then arrives. We predicted that the wearer would more often start its own coda
@@ -30,14 +32,15 @@ voice") than when it was **more than 0.10 ms away** ("distant IPI", the plan's
 caller. Review diagnostics below show that much of the contrast may be IPI
 scatter within one caller, so this page names the cue by what it measures.
 On the seven development dates the wearer started within 3 s after **32 of
-87** matched-IPI codas and **43 of 82** distant-IPI codas. The date-stratified risk
-difference was **−0.155** (date bootstrap 95% −0.212 to +0.070). Adding the
+85** matched-IPI codas and **39 of 74** distant-IPI codas. The date-stratified risk
+difference was **−0.150** (date bootstrap 95% −0.216 to +0.088). Adding the
 matched-IPI cue to a timing baseline changed the date-mean Brier score by
-**−0.0040** (worse). Its coefficient was negative in all six folds. These
-numbers follow two post hoc case-construction corrections from review
-(see [Revisions](#revisions-after-review)); the earlier version had
-32/91 vs 47/93, −0.157 and −0.0068. The third, post hoc change, exact band
-edges, leaves every number unchanged.
+**−0.0099** (worse). Its coefficient was negative in all six folds. These
+numbers follow three post hoc case-construction corrections
+(see [Revisions](#revisions-after-review)). Earlier versions, kept visible:
+the first version had 32/91 vs 47/93, −0.157 and −0.0068; the previous
+revision (before zero gaps were treated as missing) had 32/87 vs 43/82,
+−0.155 and −0.0040. The exact band edges change no number.
 
 [Frozen plan](../../experiments/voice-reply-plan.md) · [Scorer](../../experiments/voice_reply.py) · [Independent check](../../experiments/voice_reply_check.py) · [Replay](../../experiments/README.md#voice-and-reply)
 
@@ -58,7 +61,8 @@ edges, leaves every number unchanged.
   then. The one exception is the "wearer already calling" check, which uses
   codas that had already started, including (post hoc) a wearer coda that
   began before the cue and had not finished by the prediction time. A row
-  that declares more clicks than it stores gaps for has no known end; it
+  that declares more clicks than it stores gaps for, or that stores a gap of
+  exactly 0 (physically impossible, read as missing), has no known end; it
   cannot be a cue and blocks any case whose history it may touch (post hoc).
 - **Outcome:** an annotated wearer coda starting within 3 s. A case counts as
   "no annotated wearer start" only if annotation of that recording continued
@@ -76,34 +80,39 @@ edges, leaves every number unchanged.
 
 | Date (S01 `Date`) | Tags | REC | Matched IPI: started / cases | Distant IPI: started / cases | Unknown (matched, distant) | Brier gain | Matched-IPI coef. |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2014-04-16 | 2 | 4 | 1/4 | 0/4 | 1, 0 | −0.0267 | −0.356 |
-| 2014-04-24 | 1 | 1 | 4/6 | 0/0 | 1, 0 | −0.0332 | −0.355 |
+| 2014-04-16 | 2 | 3 | 1/2 | 0/2 | 1, 0 | −0.0627 | −0.368 |
+| 2014-04-24 | 1 | 1 | 4/6 | 0/0 | 1, 0 | −0.0298 | −0.355 |
 | 2014-04-29 | 0 | 0 | 0/0 | 0/0 | 0, 0 | not scored | — |
-| 2015-03-02 | 1 | 8 | 20/53 | 32/57 | 1, 0 | +0.0072 | −0.138 |
-| 2015-03-19 | 2 | 4 | 2/5 | 7/10 | 0, 1 | +0.0109 | −0.296 |
-| 2015-03-26 | 1 | 9 | 4/13 | 4/8 | 1, 0 | +0.0076 | −0.324 |
-| 2015-03-31 | 2 | 2 | 1/6 | 0/3 | 0, 0 | +0.0101 | −0.328 |
-| **All** | 9 | 28 | **32/87** | **43/82** | 4, 1 | **−0.0040** | 0/6 positive |
+| 2015-03-02 | 1 | 8 | 20/53 | 28/51 | 1, 0 | +0.0089 | −0.169 |
+| 2015-03-19 | 2 | 4 | 2/5 | 7/10 | 0, 1 | +0.0125 | −0.287 |
+| 2015-03-26 | 1 | 9 | 4/13 | 4/8 | 1, 0 | +0.0070 | −0.329 |
+| 2015-03-31 | 2 | 2 | 1/6 | 0/3 | 0, 0 | +0.0048 | −0.320 |
+| **All** | 9 | 27 | **32/85** | **39/74** | 4, 1 | **−0.0099** | 0/6 positive |
+
+Earlier version (previous revision, zero gaps used as real gaps): 2014-04-16
+had 4 REC, 1/4 vs 0/4, gain −0.0267; 2015-03-02 had 20/53 vs 32/57, gain
++0.0072; all dates 28 REC, 32/87 vs 43/82, gain −0.0040.
 
 The gain was positive on four dates. The model gained there only by learning
 the **opposite** sign, that matched IPI means fewer starts. The
 plan counts that as a failure, not support. Three dates met the minimum of five
 cases of each kind: 2015-03-02, 2015-03-19 and 2015-03-26. All three show
-fewer starts after matched IPI: 38% vs 56%, 40% vs 70% and 31% vs 50%.
+fewer starts after matched IPI: 38% vs 55%, 40% vs 70% and 31% vs 50%.
 
 | Check | Result |
 | --- | --- |
-| Within-REC shuffle of voice labels (1000) | null mean −0.0020, 95th percentile +0.0035, p = 0.797 |
-| Dominant date 2015-03-02 removed from training and testing, refit | date-mean gain −0.0181, coefficient positive in 1/5 folds |
-| Unknown outcomes all coded as starts (imputation sensitivity, not a bound) | gain −0.0048, MH difference −0.134 |
-| Unknown outcomes all coded as no start (imputation sensitivity, not a bound) | gain −0.0027, MH difference −0.159 |
-| All 32 completions of the five unknown outcomes, computed by both scripts with every model refitted (post hoc) | MH difference −0.1664 to −0.1260; date-mean gain −0.0064 to −0.0005 (negative in every completion). Earlier version, @vezmenov's enumeration from the published counts: MH −0.1670 to −0.1282 |
+| Within-REC shuffle of voice labels (1000) | null mean −0.0045, 95th percentile −0.0010, p = 0.974 (previous revision: −0.0020, +0.0035, p = 0.797) |
+| Dominant date 2015-03-02 removed from training and testing, refit | date-mean gain −0.0230, coefficient positive in 1/5 folds (previous revision −0.0181) |
+| Unknown outcomes all coded as starts (imputation sensitivity, not a bound) | gain −0.0084, MH difference −0.130 (previous revision −0.0048, −0.134) |
+| Unknown outcomes all coded as no start (imputation sensitivity, not a bound) | gain −0.0071, MH difference −0.154 (previous revision −0.0027, −0.159) |
+| All 32 completions of the five unknown outcomes, computed by both scripts with every model refitted (post hoc) | MH difference −0.1625 to −0.1214; date-mean gain −0.0101 to −0.0047 (negative in every completion). Previous revision: MH −0.1664 to −0.1260, gain −0.0064 to −0.0005. Earlier version, @vezmenov's enumeration from the published counts: MH −0.1670 to −0.1282 |
 | Spent later dates, model trained on development (secondary) | 24 cases on 5 dates; only 2015-04-01 has both kinds (1/1 vs 1/1) |
 | Synthetic matched-IPI-lowers-replies data | classified `fails`, never `supported` (self-test) |
-| Band edges in exact arithmetic on the stored decimal strings (primary since this revision, post hoc) | all 2,510 labels as with the 1e-9 tolerance; 169 known cases, the numbers above → **failed** |
+| Band edges in exact arithmetic on the stored decimal strings (primary since the second review revision, post hoc) | all 2,510 labels as with the 1e-9 tolerance; 159 known cases, the numbers above → **failed** |
 | Band edges after rounding each stored IPI to its tag's tick grid (`--ipi tick`, post hoc sensitivity) | all 2,510 labels as above → **failed** |
 | Binary floats with the 1e-9 tolerance (`--ipi tolerance`, the earlier primary) | all 2,510 labels as above → **failed** |
-| Binary floats with no tolerance (`--ipi float` or `--strict`, sensitivity) | 10 labels change; 167 known cases, gain −0.0031, MH difference −0.131, shuffle p = 0.644; only 2 dates keep ≥ 5 of each kind → **evidence gap** |
+| Binary floats with no tolerance (`--ipi float` or `--strict`, sensitivity) | 10 labels change; 157 known cases, gain −0.0078, MH difference −0.124, shuffle p = 0.922; only 2 dates keep ≥ 5 of each kind → **evidence gap** (previous revision: 167, −0.0031, −0.131, p = 0.644) |
+| Stored zero gaps used as real gaps (`--zero-ici gap`, the earlier rule, sensitivity) | reproduces the previous revision exactly: 169 known cases, 32/87 vs 43/82, gain −0.0040, MH −0.155, p = 0.797 → **failed** |
 
 <a id="band-edges-decide-failed-versus-evidence-gap"></a>
 
@@ -148,10 +157,15 @@ result, so it removed floating-point error and did not select cases.
 
 | Reading | Labels changed vs exact | Known cases | Dates with ≥ 5 of each | Gain | MH difference | Shuffle p | Frozen-rule verdict |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Exact fractions of the stored strings, **primary** (post hoc) | — | 169 | 3 | −0.0040 | −0.155 | 0.797 | **failed** |
-| Nearest tick of the tag's grid, exact (`--ipi tick`) | 0 | 169 | 3 | −0.0040 | −0.155 | 0.797 | failed |
-| Binary floats, 1e-9 tolerance (`--ipi tolerance`, earlier primary) | 0 | 169 | 3 | −0.0040 | −0.155 | 0.797 | failed |
-| Binary floats, no tolerance (`--ipi float` = `--strict`) | 10 | 167 | 2 (2015-03-19 has 4 matched-IPI cases) | −0.0031 | −0.131 | 0.644 | evidence gap |
+| Exact fractions of the stored strings, **primary** (post hoc) | — | 159 | 3 | −0.0099 | −0.150 | 0.974 | **failed** |
+| Nearest tick of the tag's grid, exact (`--ipi tick`) | 0 | 159 | 3 | −0.0099 | −0.150 | 0.974 | failed |
+| Binary floats, 1e-9 tolerance (`--ipi tolerance`, earlier primary) | 0 | 159 | 3 | −0.0099 | −0.150 | 0.974 | failed |
+| Binary floats, no tolerance (`--ipi float` = `--strict`) | 10 | 157 | 2 (2015-03-19 has 4 matched-IPI cases) | −0.0078 | −0.124 | 0.922 | evidence gap |
+
+All rows use the current zero-gap rule. In the previous revision (zero gaps
+used as real gaps) the same four rows had 169, 169, 169 and 167 known cases,
+gains −0.0040 (three rows) and −0.0031, MH −0.155 and −0.131, p = 0.797 and
+0.644, with the same verdicts.
 
 No reading supports the prediction, and the direction is opposite to it in
 all of them. **Earlier versions, kept visible:** the first version led
@@ -172,10 +186,10 @@ only as a diagnostic, never to build or score a case.*
 | --- | ---: |
 | Non-wearer codas within 0.10 ms of their tag wearer's median IPI | 841/2,337 (36.0%) |
 | …on sw106b, sw115b, sw134a and sw090b | 85%, 79%, 76% and 60% |
-| Consecutive non-wearer codas less than 3 s apart, IPIs within 0.05 ms | 221/820 (27%) |
+| Consecutive non-wearer codas less than 3 s apart, IPIs within 0.05 ms | 221/816 (27%) (previous revision 221/820) |
 | Consecutive wearer codas less than 3 s apart, IPIs within 0.05 ms | 138/156 (88%) |
-| Annotators' `Whale` label of cue equals answered coda's, matched IPI | 71/87 |
-| Annotators' `Whale` label of cue equals answered coda's, distant IPI | 53/82 |
+| Annotators' `Whale` label of cue equals answered coda's, matched IPI | 70/85 (previous revision 71/87) |
+| Annotators' `Whale` label of cue equals answered coda's, distant IPI | 52/74 (previous revision 53/82) |
 
 The wearer's own back-to-back codas almost always agree within 0.05 ms.
 Back-to-back non-wearer codas mostly do not. Annotators' labels call the cue
@@ -191,27 +205,30 @@ not "the voice the wearer just answered".
 *Post hoc, descriptive; requested in review by @siriusfreak. Printed by the
 scorer under "Post hoc effective sample size".*
 
-The 169 known cases are not 169 independent trials.
+The 159 known cases are not 159 independent trials.
 
-| Unit | Count |
+| Unit | Count (previous revision) |
 | --- | ---: |
-| Known cases | 169 |
-| Distinct answered codas (anchors) | 106 |
-| Anchors carrying 2–7 cases | 26 (89 cases) |
-| Tag-REC streams | 28 |
-| Cases on the dominant date, 2015-03-02 | 110 |
-| …of which one REC, sw061b `sw061b00` | 69 |
-| Dates with known cases | 6 |
+| Known cases | 159 (169) |
+| Distinct answered codas (anchors) | 102 (106) |
+| Anchors carrying 2–7 cases | 24, 81 cases (26, 89) |
+| Tag-REC streams | 27 (28) |
+| Cases on the dominant date, 2015-03-02 | 104 (110) |
+| …of which one REC, sw061b `sw061b00` | 63 (69) |
+| Dates with known cases | 6 (6) |
 
 | Contrast | Matched: started / cases | Distant: started / cases | MH difference | 95% interval |
 | --- | ---: | ---: | ---: | --- |
-| All known cases (primary) | 32/87 | 43/82 | −0.155 | −0.212 to +0.070 (dates resampled) |
-| First cue per anchor only | 26/51 | 35/55 | −0.116 | — |
-| All known cases, RECs resampled within each date (2000, seed 20261220) | | | −0.155 | −0.260 to +0.088 |
+| All known cases (primary) | 32/85 | 39/74 | −0.150 | −0.216 to +0.088 (dates resampled) |
+| First cue per anchor only | 26/50 | 34/52 | −0.132 | — |
+| All known cases, RECs resampled within each date (2000, seed 20261220) | | | −0.150 | −0.260 to +0.085 |
+
+Previous revision: 32/87 vs 43/82 (−0.155, −0.212 to +0.070), first cue per
+anchor 26/51 vs 35/55 (−0.116), REC resampling −0.260 to +0.088.
 
 Keeping one cue per anchor shrinks the difference. Resampling recordings
 within dates widens the interval, and zero stays inside it. The effective
-sample is closer to about a hundred anchors on 28 recordings, most of them
+sample is closer to about a hundred anchors on 27 recordings, most of them
 from one recording on one date. On the earlier case set, the same code
 gives 117 anchors (29 with several cases), 26/54 vs 37/63 for the first
 cue per anchor and an interval of −0.253 to +0.074. @siriusfreak's separate
@@ -239,8 +256,9 @@ The plan did not predict the reversal, so it should not be treated as a
 finding. It is consistent with turn-taking: a whale that has just been
 answered might keep its turn. A descriptive check gives no support for
 this. The first later coda was another non-wearer start within 3 s after
-26/87 matched-IPI cues and 31/82 distant-IPI cues. The difference is
-also concentrated on one date, which supplies 110 of the 169 cases.
+26/85 matched-IPI cues and 26/74 distant-IPI cues (previous revision 26/87
+and 31/82). The difference is
+also concentrated on one date, which supplies 104 of the 159 cases.
 Its confidence interval includes zero when dates are resampled.
 
 **Turn structure is a competing explanation** (post hoc, descriptive;
@@ -251,47 +269,53 @@ baseline has the cue's delay but no position term.
 
 | | Matched IPI | Distant IPI |
 | --- | ---: | ---: |
-| Second or later in the non-wearer run | 44/87 | 31/82 |
-| Median delay after the wearer's last coda | 3.42 s | 2.77 s |
-| Wearer started within 3 s, cue first in run | 24/43 | 33/51 |
-| Wearer started within 3 s, cue later in run | 8/44 | 10/31 |
+| Second or later in the non-wearer run | 43/85 | 26/74 |
+| Median delay after the wearer's last coda | 3.38 s | 2.74 s |
+| Wearer started within 3 s, cue first in run | 24/42 | 32/48 |
+| Wearer started within 3 s, cue later in run | 8/43 | 7/26 |
 
 | Within position | MH difference (matched − distant) |
 | --- | ---: |
-| Cue first in run | −0.062 |
-| Cue later in run | −0.162 |
-| Baseline plus a "later in run" term, then matched IPI added (LODO) | gain −0.0030, coefficient negative in 6/6 folds |
+| Cue first in run | −0.079 |
+| Cue later in run | −0.102 |
+| Baseline plus a "later in run" term, then matched IPI added (LODO) | gain −0.0091, coefficient negative in 6/6 folds |
+
+Previous revision: second or later 44/87 vs 31/82 (3.42 s, 2.77 s); first in
+run 24/43 vs 33/51 (−0.062); later in run 8/44 vs 10/31 (−0.162); position
+term gain −0.0030.
 
 Starts are much rarer after a cue that comes later in a non-wearer run
-(18/75) than after the first one (57/94). Matched-IPI cues come later more
+(15/69) than after the first one (56/90). Matched-IPI cues come later more
 often. That fits a non-wearer caller who keeps going, with the wearer
 waiting, rather than an effect of the caller's voice. Within each position
 the direction is still against the prediction, but among first-in-run cues
-the difference shrinks to −0.06. The reversal stays descriptive and is not
+the difference shrinks to −0.08. The reversal stays descriptive and is not
 a finding.
 
 ## Exclusions (reconciled)
 
 Development, 1,876 candidate non-wearer codas:
 
-| Excluded or retained | Codas |
+| Excluded or retained | Codas (previous revision) |
 | --- | ---: |
-| No recent wearer coda (none within 30 s) | 863 |
-| Cue overlaps the wearer's last coda | 262 |
-| Wearer already calling (cue start to t0, or a wearer coda still running at t0) | 248 |
-| No answered voice | 63 |
-| No IPI | 1 |
-| Voice within 0.10 ms of the wearer | 169 |
-| Ambiguous voice | 41 |
-| Cross-view duplicate in history | 32 |
-| Cross-view duplicate in target | 1 |
-| Incomplete coda in the cue or its history (row 396, sw061b) | 22 |
-| **Retained** (169 known + 5 unknown) | **174** |
-| **Total** (1,702 excluded + 174 retained) | **1,876** |
+| No recent wearer coda (none within 30 s) | 847 (863) |
+| Cue overlaps the wearer's last coda | 243 (262) |
+| Wearer already calling (cue start to t0, or a wearer coda still running at t0) | 232 (248) |
+| No answered voice | 59 (63) |
+| No IPI | 1 (1) |
+| Voice within 0.10 ms of the wearer | 164 (169) |
+| Ambiguous voice | 38 (41) |
+| Cross-view duplicate in history | 32 (32) |
+| Cross-view duplicate in target | 1 (1) |
+| Incomplete coda in the cue or its history (row 396 and, post hoc, the rows with a stored zero gap) | 95 (22) |
+| **Retained** (159 known + 5 unknown) | **164** (174) |
+| **Total** (1,712 excluded + 164 retained) | **1,876** |
 
-The later dates had 634 candidates. Of these, 157 came from sw133b, which has
-no focal label, 450 were excluded for other reasons and 27 were retained (24
-known and 3 unknown).
+The "incomplete coda" check runs first, so the 73 newly blocked candidates
+leave the other reasons. The later dates had 634 candidates. Of these, 157 came from sw133b, which has
+no focal label, 450 were excluded for other reasons (now including 5
+incomplete codas, previously 0) and 27 were retained (24 known and 3
+unknown).
 
 **Cross-view duplicates.** On each date we compared every wearer coda with
 every coda on the other tags. An equal click count with every gap within
@@ -300,7 +324,7 @@ every case whose history or 3 s target touched a flagged row removed
 **33 development cases** (32 history, 1 target) and **21 later cases**
 (20 and 1). (Earlier version: 38 development cases; five of them are now
 excluded first as "wearer already calling".) The incomplete row 396 is not
-used for duplicate matching.
+used for duplicate matching, nor are the rows with a stored zero gap.
 
 ## Independent check
 
@@ -313,8 +337,9 @@ the summed log-loss and an unpenalized intercept. Its dispositions of all
 coefficient, imputation sensitivity, completion range and dominant-date value agrees to all nine printed decimals,
 so the remaining difference is below 1e-9. The checker does not repeat the
 shuffle or bootstrap, nor the post hoc effective-size, voice and run-position
-blocks added after review. It does repeat both review corrections and the
-32-completion range, and its self-test covers both corrections. Since this
+blocks added after review. It does repeat the case-construction corrections (including the zero-gap
+rule and its `--zero-ici gap` sensitivity) and the
+32-completion range, and its self-test covers them. Since this
 revision it also reads the IPI strings with its own exact decimal parser
 and has its own grid search (post hoc). In all four `--ipi` modes (exact,
 tick, tolerance, float) its dispositions of all 2,510 candidates match the
@@ -324,7 +349,7 @@ a replication.
 
 ## Revisions after review
 
-All three corrections below are **post hoc**: they were made after the outcomes
+All four corrections below are **post hoc**: they were made after the outcomes
 were scored, in response to review of #386. They are not in the frozen plan,
 which is unchanged. Both close gaps in the plan's own intent: "Checks 1–6
 use only codas that have finished by t0", which needs a known end, and the
@@ -355,22 +380,36 @@ use only codas that have finished by t0", which needs a known end, and the
    comparison gives **failed**, and the no-tolerance float run is now a
    labelled sensitivity. The previous revision's lead, "evidence gap", is
    kept visible in the last row.
+4. **Stored zero gaps** (contributor self-review, post hoc; found while
+   fixing the sibling result #403). Besides row 396, 13 S19A rows store a
+   gap of exactly 0 among their first `nClicks` − 1 ICIs (14 rows in all,
+   counting row 396, whose 40th gap is 0). A gap of 0 is physically
+   impossible, so it is read as missing, exactly like row 396: the coda has
+   no known end, its stored gaps stop before the zero, and the same
+   abstention applies. The earlier rule (0 used as a real gap) stays
+   available as `--zero-ici gap` in both scripts and reproduces the previous
+   revision exactly. 78 of the 2,510 candidate dispositions change (73
+   development, 5 later). Ten known development cases are removed:
+   sw061b rows 465–469 and 566 and sw106b rows 3376 and 3378 (distant IPI;
+   four started), and sw106a row 3314 and sw106b row 3379 (matched IPI;
+   neither started). Rows with gaps that are tiny but not 0 (for example
+   1e-7 s) are left as stored. **The verdict does not change: failed.**
 
-| Development, known outcomes | Earlier version (published) | After correction 1 | After corrections 1 + 2 (current) |
-| --- | ---: | ---: | ---: |
-| Cases | 184 | 183 | 169 |
-| Matched IPI: started / cases | 32/91 | 32/91 | 32/87 |
-| Distant IPI: started / cases | 47/93 | 47/92 | 43/82 |
-| Date-mean Brier gain | −0.006758 | −0.006705 | −0.004013 |
-| Coefficient > 0 | 0/6 | 0/6 | 0/6 |
-| MH difference (date bootstrap 95%) | −0.157 (−0.212 to +0.077) | −0.152 (−0.209 to +0.077) | −0.155 (−0.212 to +0.070) |
-| Shuffle p | 0.937 | 0.934 | 0.797 |
-| Dominant date removed, gain | −0.0206 | −0.0206 | −0.0181 |
-| `--strict` known cases, gain, verdict | 182, −0.0056, evidence gap | — | 167, −0.0031, evidence gap |
-| MH over all 32 unknown-outcome completions | −0.1670 to −0.1282 | — | −0.1664 to −0.1260 |
-| Verdict with 1e-9 tolerance | fails | fails | fails |
-| Verdict with exact band edges (correction 3) | — | — | **fails** (identical labels) |
-| Headline verdict on this page | failed | — | evidence gap (previous revision) → **failed** (this revision) |
+| Development, known outcomes | Earlier version (published) | After correction 1 | After corrections 1 + 2 (+ 3) | After corrections 1–4 (current) |
+| --- | ---: | ---: | ---: | ---: |
+| Cases | 184 | 183 | 169 | 159 |
+| Matched IPI: started / cases | 32/91 | 32/91 | 32/87 | 32/85 |
+| Distant IPI: started / cases | 47/93 | 47/92 | 43/82 | 39/74 |
+| Date-mean Brier gain | −0.006758 | −0.006705 | −0.004013 | −0.009883 |
+| Coefficient > 0 | 0/6 | 0/6 | 0/6 | 0/6 |
+| MH difference (date bootstrap 95%) | −0.157 (−0.212 to +0.077) | −0.152 (−0.209 to +0.077) | −0.155 (−0.212 to +0.070) | −0.150 (−0.216 to +0.088) |
+| Shuffle p | 0.937 | 0.934 | 0.797 | 0.974 |
+| Dominant date removed, gain | −0.0206 | −0.0206 | −0.0181 | −0.0230 |
+| `--strict` known cases, gain, verdict | 182, −0.0056, evidence gap | — | 167, −0.0031, evidence gap | 157, −0.0078, evidence gap |
+| MH over all 32 unknown-outcome completions | −0.1670 to −0.1282 | — | −0.1664 to −0.1260 | −0.1625 to −0.1214 |
+| Verdict with 1e-9 tolerance | fails | fails | fails | fails |
+| Verdict with exact band edges (correction 3) | — | — | **fails** (identical labels) | **fails** |
+| Headline verdict on this page | failed | — | evidence gap (previous revision) → **failed** | **failed** (unchanged by correction 4) |
 
 ## Limits
 
@@ -382,9 +421,12 @@ use only codas that have finished by t0", which needs a known end, and the
   by themselves create a consistent reversal.
 - A tag records what reached it. It does not show that the wearer heard or
   attended to the cue.
-- One date dominates. The other six supply 59 known cases. One recording
-  (sw061b `sw061b00`) supplies 69 of the 169, and the cases share only 106
+- One date dominates. The other six supply 55 known cases. One recording
+  (sw061b `sw061b00`) supplies 63 of the 159, and the cases share only 102
   answered-coda anchors.
+- Missing ICIs are recognised only as empty, NaN or exactly 0. Near-zero
+  stored gaps (for example 1e-7 s) are kept as stored; they are equally
+  implausible as click intervals but were not part of the post hoc rule.
 
 ## Next test
 

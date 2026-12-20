@@ -9,6 +9,11 @@ stored decimal strings by default (--ipi exact). Sensitivities: --ipi tick
 (nearest tick of the tag's own IPI grid), --ipi tolerance (binary floats with
 the earlier 1e-9 tolerance) and --ipi float or --strict (binary floats, no
 tolerance).
+
+A stored ICI of exactly 0 (physically impossible) is treated as a missing gap
+by default (post hoc, contributor self-review of #386 after #403): the coda's
+end is unknown, like the incomplete 54-click row. --zero-ici gap restores the
+earlier rule (0 used as a real gap), as a sensitivity.
 """
 import argparse
 import csv
@@ -39,6 +44,9 @@ EPS, LAM, SEED = 1e-9, 1.0, 20261220
 # "float": binary floats, no tolerance (the earlier --strict).
 IPI_MODES = ("exact", "tick", "tolerance", "float")
 MODE = "exact"
+# Post hoc (self-review of #386): a stored ICI of exactly 0 is missing ("missing",
+# primary) or, as in the earlier version, a real zero-length gap ("gap").
+ZERO_ICI = "missing"
 QSAME, QDIFF, QNEAR = Fraction(1, 20), Fraction(1, 10), Fraction(1, 10)
 GRID_TOL = Fraction(4, 10000)  # a stored value is on a grid if within 0.0004 tick of it
 REASONS = ["no focal label", "no recent wearer coda", "cue overlaps wearer coda",
@@ -125,6 +133,17 @@ def num(s):
         return float("nan")
 
 
+def stored_gaps(vals, zero=None):
+    """Stored ICIs up to the first missing one (NaN/empty; also 0 unless zero == "gap")."""
+    zero = ZERO_ICI if zero is None else zero
+    gaps = []
+    for g in vals:
+        if math.isnan(g) or (g == 0 and zero != "gap"):
+            break  # stored gaps end here; the coda's end is unknown
+        gaps.append(g)
+    return gaps
+
+
 def iso(d):
     d = d.replace("/", "-")
     dd, mm, yy = d.split("-")
@@ -140,12 +159,7 @@ def load(root):
     with checked(root, S19A).open(encoding="utf-8-sig", newline="") as f:
         for row, r in enumerate(csv.DictReader(f), 2):
             n = int(r["nClicks"])
-            gaps = []
-            for k in range(1, n):
-                g = num(r.get(f"ICI{k}") or "nan")
-                if math.isnan(g):
-                    break  # stored gaps end here; the coda's end is unknown
-                gaps.append(g)
+            gaps = stored_gaps([num(r.get(f"ICI{k}") or "nan") for k in range(1, n)])
             ipi = voice([num(r.get(f"IPI{k}") or "nan") for k in range(1, 41)])
             qraw = [qnum(r.get(f"IPI{k}") or "") for k in range(1, 41)]
             focal = {"1.0": 1, "0.0": 0}.get(r["Focal"])
@@ -378,6 +392,8 @@ def known(cases, bound=None):
 def analyse(root, nshuf, details, cases_path=None):
     codas, tagdate, rates = load(root)
     print(f"IPI band arithmetic: {MODE}")
+    print(f"Stored ICI of exactly 0: {ZERO_ICI}; incomplete rows (unknown end) "
+          f"{sum(not c.complete for c in codas)}")
     print("IPI grid (integer ticks per ms on which every stored IPI of the tag lies, 1-200):")
     for r in sorted(set(rates.values()), key=str):
         print(f"  {r}: " + " ".join(sorted(t for t in rates if rates[t] == r)))
@@ -695,6 +711,16 @@ def self_test():
     assert case(C, [far, A, W, C, R, Z])["reason"] is None  # too old to touch history
     late_i = Coda(9, "t", "r", 1, C.end + 1.0, [0.2] * 4, 3.0, n=12)
     assert case(C, [A, W, C, late_i, Z])["y"] == 1  # an incomplete reply still has a start
+    # 10b. Post hoc (self-review of #386): a stored ICI of exactly 0 is a missing gap.
+    assert stored_gaps([0.2, 0.0, 0.3], "missing") == [0.2]
+    assert stored_gaps([0.2, 0.0, 0.3], "gap") == [0.2, 0.0, 0.3]
+    assert stored_gaps([0.2, 1e-7, float("nan"), 0.3], "missing") == [0.2, 1e-7]
+    Cz = Coda(3, "t", "r", 0, 3.0, stored_gaps([0.2, 0.0, 0.2, 0.2], "missing"), 3.52, n=5)
+    assert not Cz.complete and case(Cz, [A, W, Cz, R, Z])["reason"] == "incomplete coda"
+    Wz = Coda(2, "t", "r", 1, 1.5, stored_gaps([0.2, 0.2, 0.2, 0.0], "missing"), 3.0, n=5)
+    assert case(C, [A, Wz, C, R, Z])["reason"] == "incomplete coda"
+    Wg = Coda(2, "t", "r", 1, 1.5, stored_gaps([0.2, 0.2, 0.2, 0.0], "gap"), 3.0, n=5)
+    assert Wg.complete and case(C, [A, Wg, C, R, Z])["reason"] is None  # earlier rule
     # 11. Post hoc (review of #386): exact band edges on stored decimal strings.
     global MODE
     saved = MODE
@@ -727,7 +753,7 @@ def self_test():
     finally:
         MODE = saved
     print("self-test passed: selection path, look-ahead, duplicates, coverage, verdict direction, "
-          "incomplete codas, exact IPI band edges, tick grids")
+          "incomplete codas, zero ICIs, exact IPI band edges, tick grids")
 
 
 def main():
@@ -741,12 +767,17 @@ def main():
                     help="IPI band arithmetic (default exact; the others are sensitivities)")
     ap.add_argument("--strict", action="store_true",
                     help="sensitivity: binary floats with tolerance 0 everywhere (= --ipi float)")
+    ap.add_argument("--zero-ici", choices=("missing", "gap"), default="missing",
+                    help="a stored ICI of exactly 0: missing gap, unknown end (default; post hoc) "
+                         "or a real gap (the earlier rule; sensitivity)")
     a = ap.parse_args()
     if a.self_test:
         self_test()
         return
-    global EPS, MODE
-    MODE = a.ipi
+    global EPS, MODE, ZERO_ICI
+    MODE, ZERO_ICI = a.ipi, a.zero_ici
+    if ZERO_ICI != "missing":
+        print("SENSITIVITY: stored ICI of 0 used as a real gap (earlier rule)")
     if a.strict:
         EPS, MODE = 0.0, "float"
         print("SENSITIVITY: tolerance 0 on all threshold comparisons")
