@@ -254,6 +254,19 @@ Expect 72 pairs, four close forecasts at 26.455 ms MAE before and
 after shifting, 26/30 wider forecasts scored. Zero pairs on the other
 dates or with reversed channels.
 
+## May waveform audit
+
+For [T03](../theories/current/may-boundaries.md) put the 27 May worksheets from [Other recordings](#other-recordings) and the [matching FLAC files](may-audio.sha256) from [S04](../SOURCES.md#s04-may-recordings) together under `$D/S04`. Use the same stems and skip the three duplicate excerpts. The script checks SHA-256. From the root with Python 3.14.8 run
+
+```sh
+python3 -m venv "$D/pulse-env"
+"$D/pulse-env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0 xlrd==2.0.2
+"$D/pulse-env/bin/python" -I experiments/closing.py --may "$D/S04"
+"$D/pulse-env/bin/python" -I experiments/boundary.py "$D"
+```
+
+The [plan](boundary-plan.md) fixes the windows and thresholds. Expect 12 eligible calls, eight abstentions, four annotation hits. At .70 expect zero triples in the four forecast windows, recovery of 2/3 marked triples in the matched set and 5/6 in the broader set. The sets overlap. Read each line as time in ms from the anchor and second-highest absolute normalized waveform match. An asterisk means a mark from another row within 2 ms. Row numbers include the header. Search uses the same two-pass fourth-order Butterworth bandpass on templates and candidates, no hand corrections. A separate computation with explicit sample windows and dot products matched all 19 searches and 19 shifted windows.
+
 ## Spectral entry test
 
 [Plan](spectral-entry-plan.md) · [analysis](spectral_entry.py) · [results](../theories/current/spectral-entry.md).
@@ -263,6 +276,17 @@ files for 14_114b, 14_119b, 15_061b, 15_078a, 15_085a, 15_090a and
 16_103a. Download the [S19A](../SOURCES.md#s19a-retagged-deployment)
 and [S58B](../SOURCES.md#s58b-spectral-labels) tables as follows.
 All inputs are SHA-256 checked. Tested on Python 3.14.8.
+
+## Paired opening test
+
+[Plan](paired-opening-plan.md) · [analysis](paired_opening.py) · [results](../theories/current/paired-opening.md).
+Use an external directory `D` with [S01](#start-with-one-file) and
+the 27 [S04](#other-recordings) sheets above. Put the [S19A](../SOURCES.md#s19a-retagged-deployment)
+file directly in `D`. For the second run add [S05](#other-recordings)
+and copy the 33 paired [S62R](../SOURCES.md#s62r-remote-codas) original
+WAV and XLS files to `$D/Remote`. Use the source files without spreadsheet
+conversion or renaming. See the [additional checksums](paired-opening.sha256).
+Tested with Python 3.14.8 and libsndfile 1.2.2.
 
 ```sh
 f=dswp-2014-2016-retagged-maor-2025.csv
@@ -283,18 +307,21 @@ and +.001589. Each trial line reports tag, recording, S19A rows
 from anchor end to next start, observed switch, baseline and updated
 probabilities and Brier saving.
 
-## May waveform audit
-
-For [T03](../theories/current/may-boundaries.md) put the 27 May worksheets from [Other recordings](#other-recordings) and the [matching FLAC files](may-audio.sha256) from [S04](../SOURCES.md#s04-may-recordings) together under `$D/S04`. Use the same stems and skip the three duplicate excerpts. The script checks SHA-256. From the root with Python 3.14.8 run
-
-```sh
-python3 -m venv "$D/pulse-env"
-"$D/pulse-env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0 xlrd==2.0.2
-"$D/pulse-env/bin/python" -I experiments/closing.py --may "$D/S04"
-"$D/pulse-env/bin/python" -I experiments/boundary.py "$D"
+python3 -m venv "$D/paired-env"
+P="$D/paired-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0 xlrd==2.0.2
+"$P" -I experiments/paired_opening.py "$D" --details
+"$P" -I experiments/paired_opening.py "$D" --anonymous --details
 ```
 
-The [plan](boundary-plan.md) fixes the windows and thresholds. Expect 12 eligible calls, eight abstentions, four annotation hits. At .70 expect zero triples in the four forecast windows, recovery of 2/3 marked triples in the matched set and 5/6 in the broader set. The sets overlap. Read each line as time in ms from the anchor and second-highest absolute normalized waveform match. An asterisk means a mark from another row within 2 ms. Row numbers include the header. Search uses the same two-pass fourth-order Butterworth bandpass on templates and candidates, no hand corrections. A separate computation with explicit sample windows and dot products matched all 19 searches and 19 shifted windows.
+Expect 174 development and 75 transfer pairs, savings −.004097 and
++.000627. The second run gives 23 and 213 remote pairs with two and
+34 waveform passes respectively, and 2,203 birth pairs. Trial rows
+give day, recording, A and B rows (one-based including any header),
+roles (1 wearer, 0 pooled others, −1 unknown), lag, A and B gaps
+in seconds, baseline and updated quick probabilities, and Brier
+saving. Audio rows give recording, row pair, minimum within-series
+and maximum between-series correlations. Remote sheets have no header.
 
 ## Contributions
 
