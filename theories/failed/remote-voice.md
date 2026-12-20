@@ -2,10 +2,11 @@
 
 [T-166 · #166](https://github.com/DenisSergeevitch/whales2human/pull/166) · [T02](../current/shared-rhythm.md) · @ildarshidullin-png · 2026-12-20 · exploratory
 
-**Retire this identification rule.** When the correct name was
-absent, it assigned a name to 43 of 79 series. Averaging the two
-dates equally gives a 34.1% false identification rate, above the
-planned 10% limit. All 43 errors came from one animal on one day.
+**Retire this identification rule.** When the reference library
+lacked the caller's name, the rule issued 43 false names in 79
+development series. Averaging 0/16 and 43/63 equally by date gives
+34.1%, above the planned 10% limit. All 43 errors involve one focal
+label, Pinchy, on one day. The label is a proxy for the caller.
 Evidence about recognizing returning animals was too sparse for
 a verdict. The result limits a particular use of pulse spacing.
 It cannot tell us whether whales recognize each other.
@@ -76,13 +77,16 @@ Fork wore the receiving tag, so even ruling out its wearer would
 leave at least the 35 other errors. On April 1 all nine names
 assigned to Sam were Atwood.
 
-- On March 31, remote row 2152 matched focal row 2440 and recovered
-  Fork. Remote row 2463 matched 2176 but returned Jocasta for Pinchy.
-- The [#158 case](https://github.com/DenisSergeevitch/whales2human/pull/158)
-  at row 1478 matched 1350. The closest name was Fork but the rule
-  abstained. On April 1 row 2700 matched 2609. Its nearest name
-  was Tweak and the rule abstained on TBB. All four passed the
-  tighter timing check.
+All four examples passed the tighter timing check. The gap differences
+measure agreement between recordings. Caller labels come from the
+focal rows.
+
+| Date in 2015 | Remote / focal rows | Largest gap difference | Focal label | Nearest name | Decision |
+| --- | --- | ---: | --- | --- | --- |
+| March 19 · [#158 case](https://github.com/DenisSergeevitch/whales2human/pull/158) | 1478 / 1350 | .1245 ms | Fork | Fork | Unknown |
+| March 31 | 2152 / 2440 | .1335 ms | Fork | Fork | Fork |
+| March 31 | 2463 / 2176 | .0834 ms | Pinchy | Jocasta | Jocasta |
+| April 1 | 2700 / 2609 | .1457 ms | TBB | Tweak | Unknown |
 
 ## Could a different recorder explain all the errors?
 
