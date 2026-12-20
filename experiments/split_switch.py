@@ -128,7 +128,7 @@ def history(calls, prior, cue):
     return (prior.span, cue.start - prior.start, *counts, *fractions, cue.span)
 
 
-def select(calls, flagged, chosen, margin=.25):
+def select(calls, flagged, chosen, margin=.25, broaden=False):
     cases, exclusions = [], defaultdict(Counter)
     for rec, group in sorted(grouped(calls, lambda c: c.rec).items()):
         tag = rec[:6]
@@ -145,8 +145,9 @@ def select(calls, flagged, chosen, margin=.25):
                 stats["last wearer start (no within-file follow-up)"] += 1
                 continue
             target = wearer[i+1]
-            if not prior.regular or not all(math.isfinite(g) and g > 0 for g in prior.gaps):
-                stats["prior not regular/invalid"] += 1
+            eligible = prior.valid if broaden else prior.regular
+            if not eligible or not all(math.isfinite(g) and g > 0 for g in prior.gaps):
+                stats["prior ineligible/invalid"] += 1
                 continue
             cue = next((c for c in group if c.role != "1" and c.valid
                         and prior.end < c.start < target.start and c.start <= prior.start + 16), None)
@@ -166,7 +167,10 @@ def select(calls, flagged, chosen, margin=.25):
             if not target.valid:
                 stats["target fewer than five positive clicks"] += 1
                 continue
-            cases.append(Case(prior, cue, target, history(group, prior, cue)))
+            features = history(group, prior, cue)
+            if broaden:
+                features += (int(prior.regular), int(prior.split))
+            cases.append(Case(prior, cue, target, features))
             stats["scored"] += 1
     return cases, exclusions
 
@@ -210,7 +214,7 @@ def gain(scores):
     return np.mean([a - b for a, b in scores.values()])
 
 
-def summarize(label, cases, details=False):
+def summarize(label, cases, details=False, broaden=False):
     print(f"\n{label}: {len(cases)} scored returns on {len({c.cue.day for c in cases})} dates")
     for day, group in sorted(grouped(cases, lambda c: c.cue.day).items()):
         values = []
@@ -221,6 +225,17 @@ def summarize(label, cases, details=False):
     for split in (True, False):
         exposure = [c for c in cases if c.cue.split == split]
         print(f"  {'Split' if split else 'Other'} overall: {sum(c.target.split for c in exposure)}/{len(exposure)}")
+    if broaden:
+        for prior_split in (False, True):
+            counts = []
+            for cue_split in (True, False):
+                group = [c for c in cases if c.prior.split == prior_split and c.cue.split == cue_split]
+                counts.append(f"{sum(c.target.split for c in group)}/{len(group)}")
+            print(f"  Prior {'split' if prior_split else 'non-split'}: {' vs '.join(counts)}")
+        date_errors = [np.mean([c.prior.split != c.target.split for c in group])
+                       for group in grouped(cases, lambda c: c.cue.day).values()]
+        if date_errors:
+            print(f"  Equal-date persistence Brier {np.mean(date_errors):.8f}")
     if len({c.cue.day for c in cases}) < 2:
         print("  Insufficient dates to fit a held-date model.")
         return
@@ -271,6 +286,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dialogues", type=Path)
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--sensitivity", action="store_true", help="Also score the broadened prior-opening rule")
     args = parser.parse_args()
     calls = read_calls(args.dialogues)
     flags = ambiguity(calls)
@@ -287,6 +303,22 @@ def main():
         for alt in tags[1:]:
             substitute, _ = select(calls, flags, (primary - {tags[0]}) | {alt})
             summarize(f"Substitute {alt} for {tags[0]}", substitute)
+    if args.sensitivity:
+        wider, exclusions = select(calls, flags, primary, broaden=True)
+        print("\nBroadened exclusions:")
+        for tag, stats in sorted(exclusions.items()):
+            print(tag, dict(stats))
+        summarize("Broadened prior", wider, args.details, broaden=True)
+        rotation(wider)
+        switches = [c for c in wider if not c.prior.split]
+        summarize("Broadened non-split prior", switches, args.details, broaden=True)
+        rotation(switches)
+        stricter, _ = select(calls, flags, primary, margin=1, broaden=True)
+        summarize("Broadened one-second margin", stricter, broaden=True)
+        for tags in TAGS.values():
+            for alt in tags[1:]:
+                substitute, _ = select(calls, flags, (primary - {tags[0]}) | {alt}, broaden=True)
+                summarize(f"Broadened substitute {alt} for {tags[0]}", substitute, broaden=True)
 
 
 if __name__ == "__main__":
