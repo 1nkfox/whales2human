@@ -128,38 +128,43 @@ def select(root, tag, day, calls):
     return events, audit
 
 
+def ridge(x, y, test):
+    """Fit scales and an unpenalized intercept using the training rows only."""
+    center, scale = x.mean(axis=0), x.std(axis=0)
+    scale[scale == 0] = 1
+    a = (x - center) / scale
+    intercept = y.mean()
+    beta = np.linalg.solve(a.T @ a + 10*np.eye(x.shape[1]), a.T @ (y - intercept))
+    pred = intercept + ((test - center) / scale) @ beta
+    return np.clip(pred, 0, 180), beta[-1]/scale[-1]
+
+
 def predict(x, y, days):
-    """Fit train-only scales and an unpenalized intercept in each fold."""
     out = np.empty(len(y))
-    slopes = []
+    slopes = {}
     for day in np.unique(days):
         train = days != day
-        center, scale = x[train].mean(axis=0), x[train].std(axis=0)
-        scale[scale == 0] = 1
-        z = (x - center) / scale
-        a = z[train]
-        intercept = y[train].mean()
-        beta = np.linalg.solve(a.T @ a + 10*np.eye(x.shape[1]), a.T @ (y[train] - intercept))
-        out[~train] = np.clip(intercept + z[~train] @ beta, 0, 180)
-        slopes.append(beta[-1]/scale[-1])
+        out[~train], slopes[day] = ridge(x[train], y[train], x[~train])
     return out, slopes
 
 
-def compare(events, label=None, details=False, shifts=False):
+def compare(events, label=None, details=False, shifts=False, folds=None):
     days = np.array([e.day for e in events])
+    split = days if folds is None else np.array([folds[d] for d in days])
     x = np.array([e.history for e in events])
     slow = np.array([e.slow for e in events])
     y = np.array([e.turn for e in events])
     groups = [np.flatnonzero(days == d) for d in np.unique(days)]
-    base, _ = predict(x, y, days)
-    cue, slopes = predict(np.column_stack((x, slow)), y, days)
+    base, _ = predict(x, y, split)
+    cue, slopes = predict(np.column_stack((x, slow)), y, split)
     errors = np.abs(np.column_stack((base, cue)) - y[:, None])
     mae = np.array([errors[g].mean(axis=0) for g in groups])
     saving = mae[:, 0].mean() - mae[:, 1].mean()
     if label:
         print(f"\n{label}: {len(y)} forecasts, {sum(slow)} slow, {sum(~slow)} fast")
         print("date         n slow  history    +cue   saving  slow_coef")
-        for g, (a, b), slope in zip(groups, mae, slopes):
+        for g, (a, b) in zip(groups, mae):
+            slope = slopes[split[g[0]]]
             print(f"{days[g[0]]} {len(g):3} {sum(slow[g]):4} {a:8.4f} {b:8.4f} {a-b:8.4f} {slope:9.4f}")
         print("Date means: %.6f %.6f saving %+.6f" % (*mae.mean(axis=0), saving))
         print("Better/worse/tied:", sum(errors[:, 0] > errors[:, 1]),
@@ -178,7 +183,7 @@ def compare(events, label=None, details=False, shifts=False):
             shifted = slow.copy()
             for g in groups:
                 shifted[g] = np.roll(slow[g], rng.integers(len(g)))
-            pred, _ = predict(np.column_stack((x, shifted)), y, days)
+            pred, _ = predict(np.column_stack((x, shifted)), y, split)
             null.append(mae[:, 0].mean() - np.mean([np.abs(pred[g] - y[g]).mean() for g in groups]))
         tail = (1 + sum(s >= saving - 1e-10 for s in null)) / 1000
         print(f"Shift mean {np.mean(null):+.6f}, upper tail {tail:.3f}")
@@ -216,7 +221,98 @@ def support(events, details):
     print(f"Slow larger in {pairs.total()} pairs: before {larger_before}, after {larger_after}")
 
 
-def main(root, details):
+def extra_annotations(root):
+    """Only deployment-level wearer grouping on the seven original dates."""
+    wearers = defaultdict(set)
+    calls, rec = [], {}
+    path = checked(root, "S13A/dswp-2014-2016-retagged-maor-2025.csv")
+    with path.open(newline="", encoding="utf-8-sig") as stream:
+        for row, r in enumerate(csv.DictReader(stream), 2):
+            tag = r["Tag"].removeprefix("sw")
+            if tag in PRIMARY and r["Focal"] == "1.0":
+                wearers[PRIMARY[tag]].add(r["IDN"])
+            if tag != "103a":
+                continue
+            role = int(r["Whale"])
+            if not ((role == 1 and r["Focal"] == "1.0") or
+                    (role > 1 and r["Focal"] == "0.0" and r["IDN"] == "0")):
+                raise ValueError(f"Inconsistent 103a roles on row {row}")
+            gaps = [Decimal(r[f"ICI{k}"]) for k in range(1, int(r["nClicks"]))]
+            calls.append((row, role, list(accumulate(gaps, initial=Decimal(r["TsTo"])))))
+            rec[row] = r["REC"]
+    if len(wearers) != 7 or any(len(ids) != 1 for ids in wearers.values()):
+        raise ValueError("Check development wearer groups")
+    return {day: next(iter(ids)) for day, ids in wearers.items()}, calls, rec
+
+
+def trajectory(root, calls, primary, details):
+    """Check the entire preceding path on the original settled subset."""
+    kept = []
+    print("date settled crossed before_first retained")
+    for tag, day in PRIMARY.items():
+        _, _, axis = sensors(root, tag, day)
+        starts = {row: times[0] for row, _, times in calls[tag]}
+        subset = [e for e in primary if e.day == day and e.settled]
+        crossed = before = 0
+        for e in subset:
+            last = int(10*e.fifth)
+            ticks = range(last-100, last+1)
+            path = np.array([axis(k) for k in ticks])
+            dots = path @ path.T
+            n = sum(k < 10*starts[e.row] for k in ticks)
+            span = np.degrees(np.arccos(np.clip(dots.min(), -1, 1)))
+            early = np.degrees(np.arccos(np.clip(dots[:n, :n].min(), -1, 1)))
+            before += int(early >= 10)
+            if span >= 10:
+                crossed += 1
+            else:
+                kept.append(e)
+            if details:
+                print("path", day, e.row, f"{span:.6f} {early:.6f}")
+        print(day, len(subset), crossed, before, len(subset)-crossed)
+    compare(kept, "strict", details)
+    for day in PRIMARY.values():
+        gain = compare([e for e in kept if e.day != day])
+        print(f"Strict without {day}: {gain:+.6f}")
+
+
+def transfer(root, primary, calls, rec, details):
+    test, audit = select(root, "103a", "2016-04-12", calls)
+    print("Transfer 103a:", dict(audit))
+    if not test:
+        return
+    x = np.array([e.history for e in primary])
+    y = np.array([e.turn for e in primary])
+    z = np.array([e.history for e in test])
+    target = np.array([e.turn for e in test])
+    slow = np.array([e.slow for e in test])
+    labels = np.array([rec[e.row] for e in test])
+    base, _ = ridge(x, y, z)
+    # Score both cue values with the same training fit, then rotate only test labels.
+    train = np.column_stack((x, [e.slow for e in primary]))
+    both, slope = ridge(train, y, np.vstack([np.column_stack((z, np.full(len(z), bit)))
+                                           for bit in (0, 1)]))
+    fast_pred, slow_pred = np.split(both, 2)
+    cue = np.where(slow, slow_pred, fast_pred)
+    a, b = np.abs(base-target), np.abs(cue-target)
+    gain = a-b
+    print(f"Fast {sum(~slow)} slow {sum(slow)} slope {slope:.6f}")
+    print(f"Transfer MAE {a.mean():.6f} {b.mean():.6f} saving {gain.mean():+.6f}")
+    print("Better/worse/tied:", sum(a > b), sum(a < b), sum(a == b))
+    if details:
+        print("set row rec slow previous since_onset turn history cue err_history err_cue")
+        for i, e in enumerate(test):
+            print("transfer", e.row, labels[i], int(e.slow), *(f"{v:.6f}" for v in
+                  (e.history[0], e.since_onset, target[i], base[i], cue[i], a[i], b[i])))
+    if len(set(labels)) > 1:
+        for label in sorted(set(labels)):
+            print(f"Without {label} (n={sum(labels == label)}): {gain[labels != label].mean():+.6f}")
+    shifts = [np.where(np.roll(slow, k), slow_pred, fast_pred) for k in range(1, len(test))]
+    ties_or_better = sum(np.mean(abs(p-target)) <= b.mean()+1e-10 for p in shifts)
+    print(f"Offsets as good {ties_or_better}/{len(shifts)}, tail {(1+ties_or_better)/len(test):.4f}")
+
+
+def main(root, details, followup):
     calls = dialogues(root)
     primary = []
     alternate = []
@@ -242,11 +338,17 @@ def main(root, details):
     compare([e for e in primary if e.settled], "settled", details)
     compare(alternate, "alternate", details)
     support(primary, details)
+    if followup:
+        folds, incoming, rec = extra_annotations(root)
+        compare(primary, "wearer", details, folds=folds)
+        trajectory(root, calls, primary, details)
+        transfer(root, primary, incoming, rec, details)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("inputs", type=Path)
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--followup", action="store_true", help="add path, wearer and 103a checks")
     args = parser.parse_args()
-    main(args.inputs, args.details)
+    main(args.inputs, args.details, args.followup)

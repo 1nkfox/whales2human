@@ -66,3 +66,13 @@ deployment is separate from our training data but already used by others.
    data fails again. Neither one date nor the stricter screen can overturn
    the initial verdict. Replay with `--followup --details` and check
    selection, angles and errors separately.
+
+### Development result and transfer lock
+
+The check at `2ec91e3` found 37/157 paths spanning ≥10°, including 35
+already across that boundary before onset. On the retained 120 forecasts,
+date-mean error fell from 4.394317° to 4.319137°. Two dates had just
+one case each. Show the sensitivity to leaving out each date and refitting
+as in the original plan. Holding out each known wearer on all 310 gave
+7.063876° versus 7.322409°. No change to the separation of the 2016
+deployment, the primary training set, or the forecast.
