@@ -93,3 +93,25 @@ A tag arrival does not establish a direct path or hearing. Vibration,
 rotation, annotation, clock error and different sample rates all matter.
 The next decisive sample needs identified callers and multiple age classes
 recorded together with independent movement and clock checks.
+
+## Implementation decisions before motion scoring
+
+Plan [418a3ec](https://github.com/Waland2/whales2human/commit/418a3ec7d3480b99f41acac228959a9335da1289).
+The click-only screen left 28 juvenile and 108 calf openings before checking
+sensors, with x>0 on 19 and 101. Because almost all calf forecasts change,
+also apply the same flat reduction at x=.5 everywhere. Compare with this
+simple calibration adjustment before attributing any gain to timing. This
+is an additional challenge, no change to the primary decision.
+
+Use nanoseconds rounded per input field, population scales with the same
+weights as the loss, S01 starts across the tag, release flags from
+[dive.py](dive.py) where available. Exclude earlier copies among valid
+non-wearer prefixes completed by decision. Test sensor shifts on the
+young tags with the adult fits frozen. For the earlier placebo shift both
+motion and prior start counts back 10 s, retaining the acoustic inputs.
+Report rotations separately per young date. Also show control performance
+on openings linked to a second recorder where attribution can be checked.
+For this retrospective check use S19A times on both tags (#295), require
+valid first three gaps within 1 ms each, unique modal rounded second of
+offset with ≥5 links and a unique focal match both ways in that bin. Count
+links at ±1 through ±10 s for comparison. The second tag never adds a trial.
