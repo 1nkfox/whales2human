@@ -1,0 +1,75 @@
+# Do feeding clicks mark where a second whale will slow down?
+
+@9yocat-rgb with OpenAI Codex · exploratory plan before joining movements
+to buzz locations. Follow [T01](../theories/current/dive-intention.md)
+and [T-95](../theories/failed/shared-foraging.md). I read earlier scores,
+including [#273](https://github.com/DenisSergeevitch/whales2human/pull/273),
+[#300](https://github.com/DenisSergeevitch/whales2human/pull/300) and
+[#331](https://github.com/DenisSergeevitch/whales2human/pull/331), checked
+file hashes, columns, clocks, tag overlap, session and position availability.
+The recordings are reused. I have not scored this prediction. Test **where**
+A buzzed at fixed activity against B's **next minute of progress** during
+a sustained rise or descent. Both could simply be slowing in a prey layer.
+
+## Freeze the decision
+
+- Use [S148M](../SOURCES.md#s148m-norwegian-minute-records) baseline,
+  199a/b in 2005 and 182a/b and 186a/b in 2017, leaving each pair out
+  once for development. Fit all three to predict four
+  [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) baseline pairs in
+  2019 once, 241a/b, 244a with 245a, 255b/c and 259a/b. Both directions
+  and midnight crossings stay together. Use one pair per experiment
+  (199a/b have a reported proximity sighting, 255d has a sensor failure).
+  Exclude [double deployments](../theories/failed/two-tags.md). Use the
+  teams' wearer marks, without claiming verified arrivals or hearing.
+- At B's minute boundary t require depth d ≥100 m and two consecutive
+  changes of ≥20 m each in the same direction. Call the last change v,
+  positive down. Forecast sign(v) × (depth at t + 60 s minus d) in metres.
+  A reversal gives negative progress. Require five complete prior B minutes
+  and 20 complete A minutes ending at the last A boundary at least 60 s
+  before t. Use recorded UTC, checked consecutive minutes and baseline
+  through each cut. Require measured depth edges, prior stroke counts and
+  explicit buzz start flags (nBUZZ > 0 or BUZZ_pres). No imputation.
+  Require a finite next depth as follow-up only.
+- Take A's midpoint between each minute's two depth readings as the
+  depth proxy. Count it as near if in B's projected path from d to d + v,
+  extended 50 m at each end for coarse sampling. Within each A motion
+  class (up ≥20 m, down ≥20 m, other) expect the same fraction marked
+  near as in that class overall. Let **s** be observed minus expected
+  marked minutes near, divided by all near minutes. Abstain unless some
+  class has both marks and zeros and visits both near and outside. Keep
+  exact ties. This contrast lets A spend longer near the path without
+  automatically increasing the cue.
+
+## Predictions and challenges
+
+Fit standardized ridge (sum of squares, penalty 20, free intercept,
+training rows only, all covered transits before abstention). Use B depth,
+direction, recent signed movement, strokes and buzzes. Add A depth and
+movement, relative depth, strokes, lag, time spent and buzz counts by
+motion class and expected near marks. **Subtract 10 × s metres** from this
+context forecast. A half-point excess predicts 5 m less progress. Also
+compare B alone and continuing |v|. Freeze exact columns in code before
+any scores. Compare mean squared errors on the same supported minutes,
+averaging within deployment pair then equally across pairs.
+
+For transfer require ≥30 supported decisions, ≥10 distinct directional
+runs of travel, ≥2 pairs with ≥5 decisions each, ≥5 of each sign of s.
+Below that report insufficient support. With support retire this rule
+on no mean gain, or if even the best common nonnegative multiplier of
+s in hindsight cannot save 1% of context error. A candidate needs ≥1%
+saved at 10, improvement on ≥3 pairs and over B alone and continuation,
+positive gain after each pair deletion and excluding already slowing B
+(|v| below previous speed). Require better than 95% of within-motion
+circular reassignments of A's marks in the same histories. Otherwise
+inconclusive. These shifts check specificity, without an independence
+assumption for minutes. Check the first opportunity per run, depth at
+minute start instead of midpoint and marking the deepest minutes first.
+
+Run `python -I experiments/path_buzz.py "$D" --details` with the ledger
+files in D, then add `--transfer` for 2019. Print exclusions, cases,
+signed errors, changed forecasts, deployments and omission ranges.
+Independently reconstruct the joins, weights and scores from both files.
+Preserve failed checks and the first score. A different set of simultaneous
+recordings with measured arrivals, range and prey depth would be needed
+to distinguish shared foraging from a response.
