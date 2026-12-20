@@ -124,3 +124,15 @@ Later data enter only this diagnostic. Finally weight each
 distinct donor index equally within recipient and each direction
 equally within scene to challenge repeated use of the same A.
 These retrospective subsets cannot rescue the original rule.
+
+## Precision correction from the independent check
+
+The separate scan at raster row 410 and exact fractions matched
+all 348 forecast keys, targets and predictions to printed precision.
+However, equal pixel spans can produce a tiny nonzero trend after
+conversion to floating seconds. The first trend-subset counts
+(3, 8, 4, 9) were 70, 19, 36, 39 with gains +.57342, −.28040,
++.58967, −.81738 ms. Exact arithmetic gave 71, 20, 37, 39.
+Treat absolute fractional changes below 1e−12 as zero for the sign
+test only. This resolves numerical ties far below a pixel. No score,
+eligibility or timing threshold of the primary test changes.
