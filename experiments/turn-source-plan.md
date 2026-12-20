@@ -69,3 +69,60 @@ false matches using displaced or reordered timing patterns. Freeze a waveform
 test before comparing pulse estimates or perspective. Record failed routes.
 A clip match alone cannot identify the emitter. Recount from source locators
 and include the exact commands for any retained result.
+
+## After matching, before stricter checks or blind pulse reads
+
+The first run at `3a5811f` linked 266 calls and kept 74 of the original
+pairs. Only four of 89 large changes had two readings, all on 31 March.
+This misses the support rule. No distance bound was positive. The 29 April
+rows 3550→3551 and 3644→3645 differed by about 0.008 vs 1.975 ms before
+capping. I inspected those openings and other large discrepancies.
+
+Try to break that example. Require unique four-gap matches in both
+directions across the two whole deployments at 0.10 ms per gap, no more
+than 10 ms drift between the two start offsets and distinct readings.
+Recheck marks against [S01](../SOURCES.md#s01-dominica-dialogues) on both
+sides, including competing clicks. Compare all five pulses per call as
+well as the first three. Report losses, other disagreements, shared calls
+and what survives deleting that segment. This is post hoc. Two tags can
+still share a picking error.
+
+I screened S07 file sizes and formats. Take the contiguous 120 kHz stereo
+block 1204–1422 inclusive. Subtracting one second from clip length gives
+37 possible forecast pairs on 2 March within one sample per duration.
+For timing development I inspected peak offsets in 1204, 1205, 1210, 1250,
+1270, 1300, 1301, 1319, 1384, 1400 and 1422. I have yet to estimate pulse
+spacings or stereo delays. These are exploratory measurement checks on
+reused observations. Never add anything from the clip to a forecast.
+
+1. Match against all S59 tags on our seven dates. Require duration within
+   one sample of the padded clip, ≥4 clicks, all gaps ≥15 ms and a unique
+   reciprocal match. Locate each mark at 0.5 s plus accumulated gaps.
+   Require a peak in the ±2 ms window at least 20 dB over median clip
+   energy, using 0.2 ms stereo power smoothed after a 2–30 kHz bandpass.
+   Require the offsets to span ≤1 ms. Try reversing and rotating the
+   gaps by one as decoys with the same endpoints. Abstain on any passing
+   decoy or on clip 1301. Report the retrieval funnel and both decoys.
+2. On qualifying forecast pairs, measure pulse spacing without the
+   annotated values. Adapt the [Bøttcher et al. envelope method](../SOURCES.md#s59b-pulse-variation).
+   Second-order 3 kHz high-pass, Hilbert magnitude, peak within ±3 ms,
+   strongest subsequent peak at 1–8 ms. Compare with the paper's 2–5 ms
+   search as a sensitivity. Estimate each channel separately. Use the
+   median over the first three clicks then average the two channels per
+   call. Compare absolute differences capped at 0.5 ms against recorded
+   changes and within-segment rotations, as above. Show threshold flips,
+   disagreement between channels, leave-one-segment-out range and support.
+   A peak can be a reflection. This cannot tell which method is correct.
+3. Check spatial consistency without pulse spacing. At each first-three
+   power peak, compare 0.6 ms of signal centred there between channels.
+   Choose the integer delay maximizing normalized correlation over ±10
+   samples. Abstain at a boundary, coefficient <0.7 or a range >2 samples
+   within the opening. Use the median. Compare the absolute shift between
+   openings with a within-call control (first versus third), separately
+   above and below the recorded 0.20 ms rule. Lags may vary with path,
+   tag pose and source movement. The clips lack an independent calibration
+   from the wearer's usual clicks. Do not assign a caller from a lag.
+4. Require ≥10 usable two-call readings, including ≥3 large and ≥3 small
+   and more than one segment per class, to discuss an aggregate contrast
+   in either check. Less is a coverage gap. No new biological claim,
+   regardless of the result. Recheck decisive examples independently.
