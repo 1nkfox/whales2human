@@ -587,3 +587,24 @@ and maximum between-series correlations. Remote sheets have no header.
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
+
+## Opening gap change
+
+Use the unchanged S01 file from [Start with one file](#start-with-one-file).
+
+```sh
+python3 -I experiments/gap_change.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect 56 and 15 triples, then 42 and 13 with a 200 ms buffer.
+[Report and controls](../theories/failed/gap-change.md) | [Frozen plan](gap-change.md)
+
+For the separate five-date check use the same file.
+
+```sh
+python3 -I experiments/gap_change.py "$D/S01/sperm-whale-dialogues.csv" --multi
+```
+
+Expect no scorable dates under the two-wearer requirement. Excluding
+all cross-tag matches leaves 24 triples (20 with the buffer). Equal-date
+errors for repeat and halfway are 13.745 and 18.344 ms before the buffer.
