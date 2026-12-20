@@ -180,3 +180,20 @@ range. Separately reverse their sign to ask what the same forecast
 would do if EE's own repertoire were the reference instead. This
 last contrast uses a retrospective group assignment and cannot
 validate a new forecast. No other model search.
+
+## Final credit guard after upstream #19
+
+At `33faa9b` all 27 test prefixes had one match to EE and all 42
+eligible wearer openings scored negative. Capping cost .012516 m.
+Reversing saved .000480 m in hindsight. Neither changes the failure.
+
+After syncing [#19](https://github.com/DenisSergeevitch/whales2human/pull/19)
+I noticed that my two-tag screen checked A but left possible double
+credits in the 30-second activity counts. B's pressure never needs a
+vocal label. Its count does. Apply #19's same-date double-credit flag
+to all development views (focal, equal length ≥4 clicks, every gap
+within 2 ms). Exclude fixed forecasts with any such start counted,
+without replacement, and refit all comparisons. Exclude disputed
+focal links from the secondary attribution check too. Screen the
+placebo's own count interval separately. Keep the original results
+reproducible. This is a retrospective correction on used outcomes.
