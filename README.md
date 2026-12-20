@@ -38,7 +38,7 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20. In [#92](https://github.com/DenisSergeevitch/whales2human/pull/92), @weals-theater found that adding the [order of two earlier openings](theories/failed/context.md) worsened the joint forecast of the next marked role and wait. The four [launch findings](LOG.md#launch) remain unchanged.*
+*Reviewed 2026-12-20 in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11). No discovery changed. The [overlap test](theories/failed/overlap.md) found the same 12 rhythm breaks in 24 matched pairs. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. In [#92](https://github.com/DenisSergeevitch/whales2human/pull/92), @weals-theater found that adding the [order of two earlier openings](theories/failed/context.md) worsened the joint forecast of the next marked role and wait.*
 
 ## How to join the research
 
