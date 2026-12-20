@@ -1812,6 +1812,20 @@ Both calculators check input fingerprints. Expect three synthetic tests and the 
 
 Join the two headerless tables by excerpt and B row. Fields are excerpt, B row, k, A row, A click index, continued (1 if yes), phase sign, pace sign, then probabilities from position, history, phase and pace, then clean prefix (1 if yes). Rows include the header and click indices start at one. For an optional historical check, append the cases TSV from the [#231 replay](https://github.com/weals-theater/whales2human/blob/111a49ee840b5cb2b0aebac48421f835f0f44fe0/experiments/README.md#one-click-inside-a-completed-gap) as a third argument to mark_verify.py. The main replay has no dependency on that branch.
 
+## T-342 · First buzz after sonar
+
+[T-342](../theories/current/sonar-restart.md) · [Plan](sonar-restart/plan.md) · [Analysis](sonar-restart/restart.py) · [Check](sonar-restart/check.py)
+
+Put both [S148M](../SOURCES.md#s148m-norwegian-minute-records) and [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) files directly in an external `D` directory. Tested with Python 3.14.7, rdata 1.1.0, NumPy 2.5.5, pandas 3.1.2 and xarray 2026.12.0.
+
+```sh
+F=experiments/sonar-restart
+python3 -I "$F/restart.py" "$D/Manuscript_mtab_etab.Rd" "$D/Supplementary_data.Rdata" --details
+python3 -I "$F/check.py" "$D/Manuscript_mtab_etab.Rd" "$D/Supplementary_data.Rdata"
+```
+
+11 common active sessions, five eligible pauses, four ordered cues and one subsequent start. Equal-experiment Brier .235254 → .236236. Window totals are 108, 116 and 100 at the nominal end, one minute earlier and one minute later. Each analysis has only four ordered cues.
+
 ## T-246 Buzz endings
 
 Download [S101B Data Sheet 1](../SOURCES.md#s101b-buzz-tables) as
