@@ -82,4 +82,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#227](https://github.com/DenisSergeevitch/whales2human/pull/227). No discovery changed. [Borrowing the other tag’s vertical pace](theories/failed/vertical-pace.md) after five fast clicks failed to improve on continuing the second tag’s own movement. Only one date distinguished the forecasts.*
 
+*Reviewed 2026-12-20 in [#236](https://github.com/DenisSergeevitch/whales2human/pull/236). No discovery changed. [Reducing the two-second forecast](theories/failed/mid-buzz.md) after a rise on another tag increased error on both adequately covered dates. July 1 had only eight cases.*
+
+*Reviewed 2026-12-20 in [PR #237](https://github.com/DenisSergeevitch/whales2human/pull/237). No discovery changed. The [group contact forecast](theories/failed/newborn-contact.md) broke even with recent history on one filmed birth. W02 concerned the caller’s dive.*
+
 *Reviewed 2026-12-20 in [#295](https://github.com/DenisSergeevitch/whales2human/pull/295), author @antonakulov. No discovery changed. The [S01/S06 data-integrity and NTP rangefinder audit](theories/current/ntp-rangefinder-controls.md) documents a +7,446.3355 s S01 clock shift on sw133a (45/52 codas past final dive), two 12.5 Hz S06 tags, a cross-tag within-coda IPI drift null (r = +0.00298, n = 375), and close-formation NTP geometry limits (0/26 eligible above 25 m for the causal test; 13/26 meter-scale d < |dDepth| offsets).*
