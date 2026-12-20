@@ -99,3 +99,42 @@ single date removal, at least 1,000 usable shifts with upper tail <=.05,
 and a robust source and travel audit. Otherwise keep the timing examples
 or report the coverage failure. This tests an observable sequence, never
 conscious turn yielding. Commit any new tests before scoring.
+
+## Mauritius and annotation amendment (before extracting results)
+
+Candidate figures are Viethen (2024) Fig 18, 2023-05-19 GX011654, and
+Giraudet & Besnehard (CIAN slides) 2023-05-20 GX011684 and 2019-03-26
+GOPR4048. Known: Caroline and Delphine are attributed via external IPI
+estimates and visual context, the first text/caption reports different
+counts, some slides include uncertain and third callers. These are
+author-selected illustrations. Retain all such panels accessible at
+adequate resolution and check for reused material. Treat them as a
+separate challenge to the presence of runs, never pool with DSWP.
+
+Calibrate each time axis by labelled ticks. Recover first-click marks
+from the displayed waveform or ICI panel if traceable. Confirm by a
+second read. Use at least +/-50 ms per onset or 2 pixels of time,
+whichever is larger, plus extra ambiguity visible on the plot. Require
+stable ordering and pairing throughout admissible intervals for a
+timing result. Show possible chains and failed readings. Simultaneous
+or CD, missing and uncertain calls break a chain unless individually
+attributed with readable timing. A sequence without clear time can test
+the necessary eight-label pattern only, with all adjacent starts and
+without skipping ambiguous marks. No transcription from prose alone.
+If a mark is missing from an illustration or if some calls are
+unlabelled, absence of a pattern is not evidence of absence in audio.
+Require direct source/triangulated attribution to claim high confidence
+in both individual emitters. IPI alone is supporting evidence.
+
+For the DSWP main analysis, fixed deployment choice uses the number of
+raw S19A rows. Reject blocks with any tied times, and treat an invalid
+or incomplete row as a hard boundary. For an 8-call chain define
+eligibility from the actual 4 pairs, then score the same 4 pairs on
+the alternate receiver with at least four clicks per call, unique
+reciprocal same-count gap matching within 2 ms per gap in the corresponding
+pair of blocks, common offset spread <=20 ms, exactly contiguous,
+same local partition up to renaming, re-extract without a fixed alignment.
+Report stricter global uniqueness separately. Inspect shorter and longer
+chains with the same rules as diagnostics. No retiming by alignment to
+the desired answer. A second independent rendering of an annotation
+table or a label in a different table is not a different hydrophone.
