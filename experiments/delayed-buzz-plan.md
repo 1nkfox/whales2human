@@ -92,3 +92,21 @@ buzz labels or depth values inspected. No launch recordings.
   Even a successful transfer cannot establish that the whales were
   close or heard each other. A decisive next recording needs actual
   sound arrivals and contemporaneous prey measurements.
+
+## Before the single 2019 paired run
+
+Training supplies 3,499 complete minutes with 1,090 positive
+minutes (one binary flag per minute). A separate root solution of the
+penalized score agreed within 3e−8 probability. Tested endpoint
+inclusion at zero, millisecond and one-minute offsets. For a plumbing
+check only, artificially overlaid two training deployments from
+different days. The synthetic fit is not evidence from a pair.
+Use millisecond times, 60 s steps and one-based source positions.
+Require all A bins from the earliest history through the last complete
+minute to have valid baseline inputs. First stretch refers to consecutive
+true baseline mask values starting at the first one on each tag. Last
+complete donor lag is in [660,720) seconds. A current stroke count and
+buzz flag are coverage requirements on B, never predictors. Masks can
+condition on information collected later. Interpret as a retrospective
+evaluation at a known valid start. Histories use prior-minute flags.
+No tuning on the four reserved groups.
