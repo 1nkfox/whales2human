@@ -32,6 +32,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #88](https://github.com/DenisSergeevitch/whales2human/pull/88). The [third-click test](theories/failed/third-click.md) leaves the four [launch findings](LOG.md#launch) unchanged.*
 
+*Reviewed 2026-12-20 in [#38](https://github.com/DenisSergeevitch/whales2human/pull/38). No discovery changed. A [sixth annotated mark](theories/failed/sixth-click.md) did not reliably improve forecasts on new dates. Close marks and uncertain tag attachment limit interpretation.*
+
 *Reviewed 2026-12-20 in [#133](https://github.com/DenisSergeevitch/whales2human/pull/133). The [clip boundary check](theories/failed/window-timing.md) leaves the launch findings unchanged.*
 
 *Reviewed 2026-12-20. The [paired-depth forecast](theories/current/convergence.md) in [#49](https://github.com/DenisSergeevitch/whales2human/pull/49) was inconclusive and leaves the four [launch findings](LOG.md#launch) unchanged.*
@@ -93,5 +95,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#242](https://github.com/DenisSergeevitch/whales2human/pull/242). No discovery changed. In [the continuation test](theories/failed/next-click-mark.md) neither phase nor pace reached the required gain over B’s history.*
 
 *Reviewed 2026-12-20 in [#246](https://github.com/DenisSergeevitch/whales2human/pull/246). No discovery changed. [Paired buzz endings](theories/current/buzz-ends.md) lacked ten matched positive decisions on any date. A 300 ms clock shift reversed the July 5 difference.*
+
+*Reviewed 2026-12-20 in [#19](https://github.com/DenisSergeevitch/whales2human/pull/19). The [return clock](theories/current/return-clock.md) was inconclusive. No discovery changed. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
 
 *Reviewed 2026-12-20 in [#27](https://github.com/DenisSergeevitch/whales2human/pull/27). No discovery changed. The [life-stage test](theories/current/role-from-voice.md) was inconclusive and labels no voice by age. The planned pooled comparison ranked young whales above adults in 32 of 45 pairs; the same-unit count of 12/15 is a separate descriptive check. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) and the [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) are unchanged.*
