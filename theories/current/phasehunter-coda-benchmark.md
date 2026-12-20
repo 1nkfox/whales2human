@@ -20,7 +20,7 @@ Adapted from [PhaseHunter 1.0](https://github.com/crimeacs/PhaseHunter) (`2.67M`
 
 All neural models (`PhaseHunter-Coda` ×3 seeds and `Bermant-CNN`) trained for an identical `2,400`-step budget on strictly tag/date/SHA-256-grouped splits (`S04` `sw140b` `14` files / `498` human-annotated codas + deduplicated `S07` WhAM + MBARI `256 kHz` `yn_audit=0` noise + OOI `64 kHz` `1.2235 s` instrument pings + synthetic echolocation negatives) and scored once on four held-out benchmarks ([phasehunter_coda_results.json](../../experiments/phasehunter_coda_results.json), verified by [phasehunter_verdict.py](../../experiments/phasehunter_verdict.py)):
 
-| Model | `S04` Human Coda-Start F1 | `S04` Human Coda-Start MAE | `S04` Human Click F1 | `S04` All-Clicks Capture | `S04` ≥80%-Clicks Capture | `S07` Dedup Coda-Start F1 | `S07` Dedup Click F1 | `OOI Ping + MBARI + Echo` Rejection | `S09` Zero-Analyst Tetra `|dt|` |
+| Model | `S04` Human Coda-Start F1 | `S04` Human Coda-Start MAE | `S04` Human Click F1 | `S04` All-Clicks Capture | `S04` ≥80%-Clicks Capture | `S07` Dedup Coda-Start F1 | `S07` Dedup Click F1 | `OOI Ping + MBARI + Echo` Rejection | `S09` Zero-Analyst Tetra `dt` |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | **PhaseHunter-Coda `v3` (3-seed mean)** | **0.7664** (`0.760–0.778`) | **0.48 ms** (`0.39–0.55`) | **0.9552** (`0.948–0.962`) | **90.87%** (`88.2–93.4%`) | **93.56%** (`90.8–96.8%`) | **0.7613** (`0.745–0.773`) | **0.9391** (`0.933–0.948`) | **100.0%** | **0.108 ms** (`79.7%` coh) |
 | **PhaseHunter-Coda `v3` (`seed=137`, best val)** | **0.7781** | **0.55 ms** | **0.9615** | **91.07%** | **93.08%** | **0.7613** | **0.9481** | **100.0%** | **0.113 ms** (`79.3%` coh) |
