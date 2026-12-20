@@ -39,7 +39,8 @@ class Series:
         return self.times[0]
 
 
-def load(root):
+def load(root, extra=None):
+    tags = EARLY | (extra or {})
     pins = {
         f: h for h, f in (line.split() for line in (HERE / "inputs.sha256").read_text().splitlines())
     }
@@ -61,7 +62,7 @@ def load(root):
             for i, r in enumerate(csv.DictReader(f), 2):
                 rec = r["REC"]
                 d = (
-                    EARLY.get(rec[2:6])
+                    tags.get(rec[2:6])
                     if "Tag" not in r
                     else (LATER[0] if r["Tag"] == "sw103a" else None)
                 )
