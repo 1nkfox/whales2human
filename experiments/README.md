@@ -192,6 +192,26 @@ contains the aggregate and per-date checks. `witnesses.json` lists four
 source rows per selected pair. `transfer_pairs.csv` lists the original-rule
 matches on the transfer date. A solver failure leaves the audit unresolved.
 
+### Suspected tag release
+
+The [post-review sensitivity check](../theories/current/overlap-repeat.md#suspected-tag-release)
+uses the S01 input and packages above. It preserves both published
+analyses. Use a fresh private output path.
+
+```sh
+python3 -IB experiments/test_release_check.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -IB experiments/release_check.py "$D/S01/sperm-whale-dialogues.csv" > "$D/release225.json"
+```
+
+Expect four tests. The JSON reports the original scores and two cutoffs
+(`flag` and `early`, 30 seconds before the flag). Each contains a fixed
+recorder check and a full reselection. Counts list comparisons, repeats
+after overlap, repeats in controls and distinct controls. One original
+pair is affected. Holding the recorders fixed gives 171 pairs and −0.31
+percentage points by date. Reselecting gives 176 and +8.03. See the
+[matching bounds](../theories/current/repeat-bounds.md#after-the-release-check).
+The flags are hypotheses about attachment, not verified emitter labels.
+
 ## Fourth click
 
 [W04](../discoveries/fourth-click.md) comes with [counts by source and day](fourth-by-day.csv). Each row records the number of sharp and mild openings, the number in each group reaching seven, the matched subset and its reference. The reference is stored in sixths because a case can have one, two or three comparison calls. Divide the sum of `expected_sixths` by six.
