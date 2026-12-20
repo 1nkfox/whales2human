@@ -79,7 +79,8 @@ def read_calls(root, tags, automated_only):
         if tag[:5] not in days:
             continue
         focal = row["Focal"] == "1.0"
-        if row["Focal"] not in ("0.0", "1.0") or focal != (int(row["Whale"]) == 1):
+        role = int(row["Whale"])
+        if row["Focal"] not in ("0.0", "1.0") or role < 1 or focal != (role == 1):
             raise ValueError(f"Conflicting roles at {number}")
         duration = ticks(row["Duration"])
         hand = machine = ""
@@ -123,7 +124,7 @@ class Forecast:
     tag: str
     prior: Call
     cue: Call
-    target: Call
+    target: Call | None
     features: tuple
 
     @property
@@ -131,7 +132,7 @@ class Forecast:
         return self.cue.gaps[0] >= 200 * MILLISECOND
 
 
-def select(calls, tag, sensors):
+def select(calls, tag, sensors, unscored=None):
     group = calls[tag]
     conflicts = disputed(calls, tag)
     focal = [call for call in group if call.focal]
@@ -194,15 +195,16 @@ def select(calls, tag, sensors):
         if (position == len(focal) or focal[position].recording != cue.recording
                 or focal[position].start > cutoff + 10 * SECOND):
             counts["followup"] += 1
-            continue
-        target = focal[position]
-        if target.number in conflicts:
+        elif focal[position].number in conflicts:
             counts["disputed_target"] += 1
-        elif target.label not in ("a", "i"):
+        elif focal[position].label not in ("a", "i"):
             counts["unlabelled"] += 1
         else:
             counts["scored"] += 1
-            yield Forecast(tag, prior, cue, target, features)
+            yield Forecast(tag, prior, cue, focal[position], features)
+            continue
+        if unscored is not None:
+            unscored.append(Forecast(tag, prior, cue, None, features))
     labels = Counter(call.label for call in focal)
     print(tag, len(group), len(marks), len(focal), len(others), dict(labels), dict(counts))
 
@@ -351,9 +353,16 @@ def main(root, events, transfer, automated_only):
         controls(sample, observed)
     if transfer:
         print("Reserved transfer")
-        reserved = list(select(calls, TRANSFER, movement(root, TRANSFER)))
+        unscored = []
+        reserved = list(select(calls, TRANSFER, movement(root, TRANSFER), unscored))
         compare(sample + reserved, (TRANSFER,), report=True, events=True)
         persistence(reserved)
+        if unscored:
+            baseline, _ = predict(sample, unscored, False)
+            augmented, _ = predict(sample, unscored, True)
+            for row, first, second in zip(unscored, baseline, augmented):
+                print("Unscored prior and cue", row.prior.number, row.cue.number,
+                      f"long={int(row.long)} P(i) {first:.6f} {second:.6f}")
 
 
 if __name__ == "__main__":
