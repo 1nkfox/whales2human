@@ -2024,3 +2024,36 @@ in each and their difference. Expect 7/14, 1/3 and 4/13 with
 differences .17435897, 0 and .04210526. Drop lines count estimable
 and total deletions then give extrema. Clock lines show tag, number
 of estimable shifts, extrema and nearest negative settings in ms.
+
+## T-PRNUM Deep rise
+
+Set `D` as in [Start with one file](#start-with-one-file). Place the
+[S01](../SOURCES.md#s01-dominica-dialogues) dialogue and
+`DominicaCodas.csv` files in `$D/S01`, the
+[S19A](../SOURCES.md#s19a-retagged-deployment) table in `$D/S19A`
+and 13 [S06](../SOURCES.md#s06-depth-and-posture) v2 10 Hz files in
+`$D/S06`: 106a, 106b, 119a, 119b, 078a, 078b, 078c, 090a, 090b,
+091a, 091b, 100a and 100b. Both scripts check every input against
+[inputs.sha256](inputs.sha256). No manual decisions. Tested with
+Python 3.12.3, NumPy 2.2.2 and SciPy 1.15.2.
+
+```sh
+python3 -m venv "$D/deep-env"
+"$D/deep-env/bin/python" -m pip install numpy==2.2.2 scipy==1.15.2
+"$D/deep-env/bin/python" -I experiments/deep_rise.py "$D"
+"$D/deep-env/bin/python" -I experiments/deep_rise_check.py "$D"
+```
+
+[Plan](deep-rise-plan.md) and [interpretation](../theories/current/deep-rise.md).
+The scorer runs its self-tests and then prints a table of grid times
+by tag and exclusion reason. Expect 47,207 = 46,823 excluded + 384
+retained, 109 flagged duplicate rows and 97 blocked times. The
+primary table follows: 148 cue times, 0 rises, a 30 s speed range of
++0.80 to +1.73 m/s (all descending), no scorable date and
+`VERDICT: evidence gap`. The descriptive tables give deep annotated
+times by state (84 rising, 0 level, 384 descending), all covered
+deep times (3,989 level, 1,324 of them followed by a rise) and the
+depth and window sensitivity grid. The last table is the non-frozen
+20 m / 300 s model cross-check, with an equal-date gain of
+−0.00183963. The checker prints the same reason counts and per-date
+gains for the primary and 20 m / 300 s sets.

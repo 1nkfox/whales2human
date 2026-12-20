@@ -399,6 +399,8 @@ def main(root, details=False, rotations=999):
           f"(would otherwise have passed every earlier check)")
 
     prim = score(cases, label="Primary")
+    print(f"  retained v30 range {min(c['v30'] for c in cases):+.2f} to {max(c['v30'] for c in cases):+.2f} m/s; "
+          f"largest |per-date gain| {max(abs(q['gain']) for q in prim['per'].values()):.1e}")
     if prim["scorable"] < 3:
         verdict = "evidence gap"
         print("  rotations not run: fewer than 3 scorable dates")
