@@ -85,3 +85,26 @@ Repeat at both horizontal edges, with a 0.1 ms IPI margin on both
 classes, and requiring ≥154 dB on A too. Print pre-cue trend strata
 and hindsight optima for a constant delay and a fixed fraction of P.
 No new biological prediction or parameter learning.
+
+## After the first score
+
+At [5dbdfc9](https://github.com/Waland2/whales2human/commit/5dbdfc930ef1dd02fa5a00a582b3b5bcdee3f7ad)
+the delay lost 11/11, 15.43 → 79.64 ms, six runs. One unscored
+trigger on III (453). Left edges lost 47.88 ms, right 64.39 ms.
+Keep the rule retired. Check the remaining interpretation as follows.
+
+1. Rebuild all decisions using PyMuPDF drawing boxes in place of the
+   original PDF operators. Test whether the same joins can be made
+   from prefixes alone and whether other IPI marks can share support.
+2. Check for a surface reflection of any of the last three B clicks.
+   Approximate depth by the nearest vertex of the black curve, mapping
+   the lower panel between the two connector origins. Flag delays
+   within 80 ms of twice that depth divided by 1,500 m/s (a stress
+   allowance for position, chart resolution and depth error). Also
+   check for another long IPI from a similar angle (±15°) 0.28–0.90 s
+   before A. These retrospective filters cannot verify direct paths.
+3. Bound improvement if the missing return perfectly favored the cue
+   and if horizontal coordinates moved by half a drawing increment
+   (±0.0005 point), holding the scored assignments fixed. Check for a
+   smaller shift relative to matched histories and show the latest-gap
+   baseline with the same delay challenge. No new test dates.
