@@ -54,10 +54,13 @@ def read(root):
             if not offsets.between(-1000, 1000).all():
                 raise ValueError("Check GMT stamps for " + tag)
             history = minutes(rows, calls)
+            known = history.y_count.notna()
             print(tag, "origin", pd.Timestamp(origin, unit="ms"), "GMT delta ms",
                   offsets.min(), offsets.max(), "trains", len(calls),
-                  "nBUZZ vs timed", int(history.y_count.sum()), history.timed.sum(),
-                  "bins disagree", (history.y_count != history.timed).sum())
+                  "known bins", known.sum(), "missing", history.loc[~known, "row"].tolist(),
+                  "nBUZZ vs timed in known bins", int(history.y_count.sum()), history.timed[known].sum(),
+                  "disagree", (known & (history.y_count != history.timed)).sum(),
+                  "unique timed in file", calls.loc[calls.label == "BUZZ", "start"].nunique())
             data[pair + suffix] = (history, calls)
     return data
 
@@ -145,7 +148,7 @@ def decide(data, pair, recipient, shift=0, show=False):
     return result
 
 
-def logit(train, test, columns):
+def logit(train, test, columns, clip=False):
     """Ridge on the sum of losses, training scale only. Omit constants."""
     raw = train[columns].to_numpy(float)
     sd = raw.std(axis=0)
@@ -153,6 +156,8 @@ def logit(train, test, columns):
 
     def design(rows):
         z = (rows[columns].to_numpy(float) - raw.mean(axis=0))[:, selected] / sd[selected]
+        if clip:
+            z = np.clip(z, -2, 2)
         return np.column_stack([np.ones(len(rows)), z])
 
     x, y = design(train), train.y.to_numpy(float)
@@ -225,23 +230,29 @@ def best(r, weights):
 
 def ranges(data, r):
     """Diagnostic only. Nearest B mark to A onset within a minute, either side."""
-    distances = pd.Series(np.nan, index=r.index)
+    geometry = pd.DataFrame(index=r.index, columns=["km", "chord", "b_time", "b_line"], dtype=float)
     for b, group in r.groupby("B"):
         a = group.A.iloc[0]
         cols = ["start", "Lat_whale", "Lon_whale", "depth_first"]
         left = data[a][1].set_index("line").loc[group.line, cols].copy()
         left.index = group.index
         left["case"] = left.index
-        right = data[b][1][cols].sort_values("start")
+        right = data[b][1][cols + ["line"]].sort_values("start", kind="stable")
+        right["b_time"] = right.start
+        # merge_asof prefers the earlier mark on a tie. Do not fill missing positions.
         near = pd.merge_asof(left.sort_values("start"), right, on="start",
                              direction="nearest", tolerance=MINUTE)
         lat1, lat2, lon1, lon2 = (np.radians(near[k]) for k in
                                   ("Lat_whale_x", "Lat_whale_y", "Lon_whale_x", "Lon_whale_y"))
         h = np.sin((lat2 - lat1)/2)**2 + np.cos(lat1)*np.cos(lat2)*np.sin((lon2 - lon1)/2)**2
         horizontal = 12742 * np.arcsin(np.sqrt(h))
-        distances.loc[near.case] = np.hypot(horizontal,
-            (near.depth_first_x - near.depth_first_y)/1000).to_numpy()
-    return distances
+        dx, dy = near.depth_first_x, near.depth_first_y
+        geometry.loc[near.case, "km"] = np.hypot(horizontal, (dx - dy)/1000).to_numpy()
+        chord2 = (dx - dy)**2 + 4 * (6371000 - dx) * (6371000 - dy) * h
+        geometry.loc[near.case, "chord"] = np.sqrt(chord2).to_numpy()
+        geometry.loc[near.case, "b_time"] = near.b_time.to_numpy()
+        geometry.loc[near.case, "b_line"] = near.line.to_numpy()
+    return geometry
 
 
 def scores(label, r):
@@ -253,6 +264,54 @@ def scores(label, r):
               (gain > 0).sum(), (gain < 0).sum())
     else:
         print(label, "empty")
+
+
+def challenges(train, r):
+    """Exploratory checks decided after the primary scores. No new encounters."""
+    print("post-score checks: rates observed, context, updated",
+          np.round([r.y.mean(), expit(r.context).mean(), expit(r.plus).mean()], 6))
+    print("Brier B, context, plus",
+          np.round([((expit(z) - r.y)**2).mean() for z in (r.own, r.context, r.plus)], 7))
+    print("at p >= .5, false alarms and misses for B, context, plus",
+          [(int(((z >= 0) & (r.y == 0)).sum()), int(((z < 0) & (r.y == 1)).sum()))
+           for z in (r.own, r.context, r.plus)])
+    p = train.y.mean()
+    for name, own, z in [
+        ("constant", np.log(p / (1-p)), np.log(p / (1-p))),
+        ("clipped", logit(train, r, OWN, True), logit(train, r, CONTEXT, True))
+    ]:
+        scores(name, r.assign(own=own, context=z, plus=z + r.cue))
+    scores("lead >=60s", r[r.lag >= 60])
+    blocks = r.groupby(r.t // HOUR).gain.agg(["sum", "size"]).to_numpy()
+    rng = np.random.default_rng(2920)
+    totals = blocks[rng.integers(len(blocks), size=(10000, len(blocks)))].sum(axis=1)
+    print("hour resample gain", np.round(np.quantile(totals[:, 0] / totals[:, 1], [.025, .975]), 7))
+
+
+def travel(data, r, position):
+    """Could sound from the annotated end have reached B by decision time?"""
+    marked = position.chord.notna()
+    late = position.chord > 1500 * r.lag
+    # Allow B motion from its mark to any receipt between A end and t.
+    drift = np.maximum(abs(r.t - position.b_time), abs(r.end - position.b_time)) / 1000
+    slack = position.chord - 10 * (r.duration + drift + 4) - 1600 * (r.lag + 2)
+    print("nominal delay > lead", late.sum(), "/", marked.sum(), "still late with",
+          "favorable assumptions", (slack > 10000).sum(), "of which buzzes",
+          r.y[slack > 10000].sum())
+    scores("nominal timely", r[marked & ~late])
+    i = slack.idxmax()
+    print("largest conflict B row, A/B lines, chord m, lag, A duration, B allowance s, margin m",
+          r.row[i], int(r.line[i]), int(position.b_line[i]), round(position.chord[i]), r.lag[i],
+          round(r.duration[i], 3), round(drift[i], 3), round(slack[i]))
+    # A late arrival at t need not be late at the actual first marked buzz.
+    for j, case in r[late & (r.y == 1)].iterrows():
+        calls = data[case.B][1]
+        hits = calls[(calls.label == "BUZZ") & calls.start.between(
+            case.t, case.t + MINUTE, inclusive="left")]
+        buzz = hits.loc[hits.start.idxmin()]
+        print("late at decision: B row, buzz line, nominal arrival and buzz lag (s)",
+              case.row, int(buzz.line), round(position.chord[j]/1500 - case.lag, 3),
+              (buzz.start - case.t)/1000)
 
 
 def report(data, x):
@@ -272,7 +331,8 @@ def report(data, x):
             ("timed starts", r.assign(y=(r.timed > 0).astype(int)))
         ]:
             scores(name, sub)
-        d = ranges(data, r)
+        position = ranges(data, r)
+        d = position.km
         print("range proxy n, min/median/max km", d.count(), np.round(d.quantile([0, .5, 1]).values, 2))
         scores("within 5 km", r[d <= 5])
         scores("over 5 km", r[d > 5])
@@ -283,6 +343,8 @@ def report(data, x):
               int(r.drop_duplicates("line").ClickN.sum()), "B starts", int(r.y_count.sum()))
         null.append(rotate(r, rng))
         best(r, None)
+        challenges(x[x.pair != pair], r)
+        travel(data, r, position)
     print("equal-pair tail", tail(np.mean(null, axis=0), x.groupby("pair").gain.mean().mean()))
     best(x, 1 / x.groupby("pair").t.transform("size"))
     for shift in [-10, 10]:
