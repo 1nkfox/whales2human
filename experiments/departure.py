@@ -39,7 +39,7 @@ class Call(NamedTuple):
 
 
 class Event(NamedTuple):
-    call: Call
+    call: Call | None  # time-grid training examples have no call
     features: tuple[float, ...]
     fast: bool
     left: bool
@@ -158,13 +158,22 @@ def departure(depth, decision, step):
     return False
 
 
-def opportunities(calls, trace, allow_turns):
+def opportunities(calls, trace, allow_turns, *, grid=False, audit=False):
     depth, pitch, step = trace
     marks = sorted((t, c.row) for c in calls for t in c.times)
     prefixes = [c for c in calls if len(c.times) >= 5 and min(c.gaps) > 0]
     counts = Counter(total=len(calls), wearer=sum(c.role == 1 for c in calls))
     eligible = [c for c in prefixes if c.role > 1]
     counts["short"] = len(calls) - counts["wearer"] - len(eligible)
+
+    if grid:
+        # Training-only time samples. Do not infer silence from missing marks.
+        last = max(c.times[0] for c in calls)
+        schedule = [(t, t - SEC // 2, None) for t in range(70 * SEC, last + 1, 70 * SEC)
+                    if t >= marks[0][0]]
+        counts = Counter(total=len(schedule))
+    else:
+        schedule = sorted((c.times[4], c.times[0], c) for c in eligible)
 
     def state(t):
         i = t // step
@@ -175,28 +184,35 @@ def opportunities(calls, trace, allow_turns):
 
     events = []
     available = 0
-    for c in sorted(eligible, key=lambda c: (c.times[4], c.row)):
-        onset, *_, t = c.times[:5]
+    positives = Counter()
+    for t, onset, c in schedule:
         i = t // step
         lo, hi = (onset - 10 * SEC) // step, (t + 70 * SEC) // step
-        if conflict(c, marks, prefixes):
+        if c and conflict(c, marks, prefixes):
             counts["conflict"] += 1
             continue
         if (lo < 4 or hi >= min(len(depth), len(pitch))
                 or not np.isfinite(depth[lo:hi+1]).all() or not np.isfinite(pitch[lo:hi+1]).all()):
             counts["coverage"] += 1
             continue
-        if depth[(onset - 5 * SEC) // step:i+1].max() > 10:
-            counts["deep"] += 1
-            continue
         speed, angle = state(t)
         prior_speed, prior_angle = state(onset)
         turning = max(speed, prior_speed) >= .2 or min(angle, prior_angle) <= -5
-        if turning and not allow_turns:
-            counts["underway"] += 1
+        if depth[(onset - 5 * SEC) // step:i+1].max() > 10:
+            status = "deep"
+        elif turning and not allow_turns:
+            status = "underway"
+        elif t < available:
+            status = "lockout"
+        else:
+            status = "used"
+        counts[status] += 1
+        if status != "used" and not audit:
             continue
-        if t < available:
-            counts["lockout"] += 1
+        left = departure(depth, t, step)
+        if left:
+            positives[status] += 1
+        if status != "used":
             continue
 
         available = t + 70 * SEC
@@ -209,15 +225,16 @@ def opportunities(calls, trace, allow_turns):
         features = (depth[i] / 5, speed / .5, angle / 15,
                     (angle - state(t - 5 * SEC)[1]) / 15,
                     shallow / 30, own / 5, (len(history) - own) / 5)
-        events.append(Event(c, features, t - onset < SEC // 2,
-                            departure(depth, t, step), turning))
-    counts["used"] = len(events)
+        events.append(Event(c, features, t - onset < SEC // 2, left, turning))
+    if audit:
+        print("  endpoint by stage", calls[0].tag, dict(positives))
     return events, counts
 
 
 def forecast(train, event):
     def rank(peer):
-        return dist(peer.features, event.features), peer.call.row
+        # Stable sort keeps date and grid order for training without calls.
+        return dist(peer.features, event.features), peer.call.row if peer.call else 0
 
     near = sorted(train, key=rank)[:10]
     if not near:
@@ -244,12 +261,13 @@ def compare(train, test, details):
     if not (train and test):
         print("Insufficient support for a forecast.")
         return
-    baselines, gains = [], []
+    baselines, gains, levels = [], [], set()
     for tag, group in groupby(test, lambda e: e.call.tag):
         rows = list(group)
         losses, changes = [], []
         for e in rows:
             p, boosted = forecast(train, e)
+            levels.add(p)
             losses.append((p - e.left)**2)
             changes.append(losses[-1] - (boosted - e.left)**2)
             if details:
@@ -264,6 +282,7 @@ def compare(train, test, details):
         print(f"{tag}  base={base:.6f} sound={base-shifts[0]:.6f} gain={shifts[0]:+.6f}")
     gain, tail, n = rotation_test(gains)
     base = mean(baselines)
+    print(f"Baseline levels: {len(levels)}")
     print(f"Date mean: base={base:.6f} sound={base-gain:.6f} gain={gain:+.6f} "
           f"rotation mean={mean(map(mean, gains)):+.6f} tail={tail}/{n}")
     if len(gains) > 1:
@@ -282,7 +301,7 @@ def collect(root, groups, dates, first, turns, details):
     total = Counter()
     for choices in dates:
         tag = choices[:3] + (choices[3] if first else choices[-1])
-        events, counts = opportunities(groups[tag], sensor(root, tag), turns)
+        events, counts = opportunities(groups[tag], sensor(root, tag), turns, audit=not (first or turns))
         claims = sources(groups, tag)
         disputed = [a.row for a in groups[tag] if a.role == 1 and a.row in claims]
         print(tag, dict(counts), rates(events), "dual wearer credits", len(disputed))
@@ -319,3 +338,14 @@ if __name__ == "__main__":
         if not args.early_only:
             test = collect(args.root, groups, LATE, first, turns, args.details)
             compare(train, test, args.details)
+        if not first and not turns:
+            print("\nTime-grid training control")
+            grid = []
+            for day in EARLY:
+                tag = day[:3] + day[-1]
+                rows, counts = opportunities(groups[tag], sensor(args.root, tag), False, grid=True)
+                print(tag, dict(counts), "departures", sum(e.left for e in rows))
+                grid.extend(rows)
+            print("Grid departures:", sum(e.left for e in grid), "/", len(grid))
+            if not args.early_only:
+                compare(grid, test, args.details)
