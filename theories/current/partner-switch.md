@@ -4,10 +4,11 @@
 
 **The individual question remains open.** No receiving tag supplied
 two distinct senders under our matching rules. Local voice numbers
-gave 24 comparisons on two dates, 23 of them on one day. Simply
-repeating B's last gap beat the prediction using the same voice
-number. We also found two different numbers consistent with **one**
-tagged caller in a single bout.
+gave 24 comparisons, 23 on March 2 alone. Repeating B's last gap
+beat the forecast using the same local number on both dates (29.555
+vs 35.284 ms mean absolute error with dates weighted equally). The 528 birth
+comparisons came from one encounter. In a separate check, two
+different numbers fit **one** possible tagged caller in a single bout.
 
 [Plan](../../experiments/partner-switch-plan.md) ·
 [Additional checks](../../experiments/partner-switch-check.md) ·
@@ -181,7 +182,10 @@ time conversion and an exhaustive earlier-turn search. All 552
 sets of row keys, 2,208 predictions, errors and guard flags
 matched to within 10⁻⁹ ms for numeric values. It separately
 reproduced the tag counts, conflicting pair and clock residuals.
-This verifies calculations on shared data.
+[@siriusfreak's independent check with Kimi](https://github.com/DenisSergeevitch/whales2human/pull/158#issuecomment-7891770572)
+also reproduced all 552 cases and 2,208 errors at printed precision,
+including the reversal after excluding reused answers in development.
+Both checks verify calculations on the same recordings.
 
 **Next test.** On new dates with at least three independently
 localized callers, require the same B to follow matched openings
