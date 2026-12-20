@@ -34,6 +34,8 @@ class Reading:
     peaks: int          # A rise and fall, complete half-seconds only.
     maximum: float      # Largest rate in a complete half-second.
     one_click: bool     # The published maximum comes from one click in 10 ms.
+    steps: int          # Falls after a flat stretch in a decline.
+    edge: int           # A fall from the initial full-bin level.
 
 
 def rows(archive, table):
@@ -89,11 +91,12 @@ def measure(row, bins, stats):
     # reached by a decline. Only the latter has a higher full bin on its left.
     runs = [(level, len(list(group))) for level, group in groupby(x)]
     step = sum(a > b > c and length > 1 for (a, _), (b, length), (c, _) in triples(runs))
-    edge = (len(runs) > 1 and runs[0][0] > runs[1][0]
-            and (runs[0][1] > 1 or (len(z) > len(x) and z[0] <= x[0])))
+    edge = int(len(runs) > 1 and runs[0][0] > runs[1][0]
+               and (runs[0][1] > 1 or (len(z) > len(x) and z[0] <= x[0])))
     if falls(z) != interior + edge + step:
         raise ValueError(f"Unaccounted peak at {row['']}")
-    one = rate > top and near(bins[0].width, .01) and near(z[0], rate) and near(rate*.01, 1)
+    one = (rate > top and near(bins[0].width, .01) and near(z[0], rate)
+           and near(z[0] * bins[0].width, 1))
     clean = all(b.good for b in bins)
     stats.update(
         reported=count, peaks=interior, edge=edge, steps=step, with_steps=step > 0,
@@ -107,10 +110,11 @@ def measure(row, bins, stats):
         same_max=near(rate, top), above=rate > top, below=rate < top,
         from_partial=rate > top and near(rate, z[0]), one_click=one,
         fine_one=one and row["filtBool1"] == "TRUE",
-        good_above=any(b.good and b.rate > rate + 1e-6 for b in bins),
+        good_above=any(b.good and b.rate > rate + EPS for b in bins),
         all_bad_lower=rate < top and not any(b.good for b in bins),
+        clean_max=clean and near(rate, max(z)), clean_full=clean and near(rate, top),
         bins_used=len(bins), clicks=sum(round(b.width*b.rate) for b in bins))
-    return Reading(interior, top, one)
+    return Reading(interior, top, one, step, edge)
 
 
 def audit(path, details):
@@ -132,6 +136,10 @@ def audit(path, details):
     print("btab empty rows", skipped)
     if streams.keys() != events.keys():
         raise ValueError("Different tag inventories")
+    if details:
+        print("check btab id ltab_first ltab_last reported peaks falls rMax full_max "
+              "one_click steps edge all_good no_rise")
+    print("tag buzzes bins absent short missing checked agree falls same_max above below")
     readings = {}
     totals = defaultdict(Counter)
     for tag in sorted(events):
@@ -167,16 +175,21 @@ def audit(path, details):
                 continue
             if any(not near(b.width*b.rate, round(b.width*b.rate)) for b in series):
                 raise ValueError(f"Nonintegral detection count at {i}")
+            if key in readings:
+                raise ValueError(f"Repeated buzz ID at {i}")
             m = readings[key] = measure(row, series, stats)
             shifted.append((reported, falls(z), float(row["rMax"]), m.maximum))
             if details:
                 print("check", i, key, series[0].row, series[-1].row, reported, m.peaks,
-                      falls(z), f"{float(row['rMax']):.4f}", m.maximum, int(m.one_click))
+                      falls(z), f"{float(row['rMax']):.4f}", m.maximum, int(m.one_click),
+                      m.steps, m.edge, int(all(b.good for b in series)),
+                      int(all(a >= b for a, b in pairwise(z))))
         for a, b in zip(shifted, shifted[1:] + shifted[:1]):
             stats["decoy_count"] += a[0] == b[1]
             stats["decoy_max"] += near(a[2], b[3])
         if paired:
-            print(tag, dict(stats))
+            print(tag, *(stats[k] for k in ("buzzes", "bins", "absent", "short", "missing",
+                                           "checked", "agree", "falls", "same_max", "above", "below")))
         totals["paired" if paired else "other"].update(stats)
     for label, stats in totals.items():
         print(label, dict(stats))
@@ -196,6 +209,7 @@ def shared(cases, readings):
 
 
 def usage(cases, readings):
+    print("usage day role uses unique (each following pair also shows uses and unique buzzes)")
     for day in sorted({c.b.day for c in cases}):
         group = [c for c in cases if c.b.day == day]
         for role, marks in [("A", [c.a for c in group]), ("P", [c.p for c in group])]:
@@ -203,6 +217,7 @@ def usage(cases, readings):
             print("usage", day, role, len(marks), len(counts), end="")
             for label, condition in [
                 ("peaks", lambda b, m: b.peaks != m.peaks),
+                ("steps", lambda b, m: m.steps > 0),
                 ("max", lambda b, m: b.rate != m.maximum),
                 ("above", lambda b, m: b.rate > m.maximum),
                 ("one_click", lambda b, m: m.one_click),
@@ -210,6 +225,9 @@ def usage(cases, readings):
                 keys = {b.key for b in marks if condition(b, readings[b.key])}
                 print("", label, sum(counts[k] for k in keys), len(keys), end="")
             print()
+        both = sum(c.a.peaks != readings[c.a.key].peaks and c.p.peaks != readings[c.p.key].peaks
+                   for c in group)
+        print("both counts changed", day, both)
 
 
 def challenge(cases, models, losses):
