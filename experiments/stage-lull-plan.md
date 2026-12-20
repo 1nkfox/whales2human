@@ -1,0 +1,95 @@
+# Does a speed-up at click four predict a lull in a young whale's movement?
+
+20 December 2026 · @Waland2 with OpenAI Codex · exploratory
+
+[W04](../discoveries/fourth-click.md) uses a change in spacing to anticipate
+more clicks from A. A young B might briefly reduce movement when that change
+occurs. Shared activity, including a lull already underway that makes clicks
+easier to detect, could produce the same association. Test the next two
+seconds of B's tag motion even when B makes no marked call. This extends
+[T-37](../theories/current/entry-motion.md) and
+[T-18](../theories/failed/acceleration.md). [#238](https://github.com/DenisSergeevitch/whales2human/pull/238)
+and [#287](https://github.com/DenisSergeevitch/whales2human/pull/287) asked
+about depth and pitch on overlapping tags.
+
+## What is known
+
+I read earlier reports, inspected roles, pulse fields, opening distributions
+(including ratios below .5 and .75) and cross-tag coverage in S19A.
+Only two four-click matches on 078a/c and none near the clock offset on
+133a/b had neither wearer credited. A same-call age test has too little
+support. No motion outcomes computed. No inference of age from sounds.
+
+Use [S-T18 Table 1](../SOURCES.md#s-t18-tag-wearers) for stages and one
+[S06 v2](../SOURCES.md#s06-depth-and-posture) tag per date. Five adult females
+(114b Jocasta and 119b TBB in 2014, 061b Atwood, 085a Fork and 090a Pinchy
+in 2015) supply reference fits, holding out whole dates when testing adults.
+Score juvenile male Tweak (078c, 19 March 2015) in development. Freeze code
+before a separate replay on presumed first-year female calf J (133b, 12 May
+2016, JONAH by date and roster). This date is [spent](README.md#which-recordings-count).
+Never tune on it. Exclude all other spent dates. No biological replication or
+separation of age from individual, sex, gear and encounter.
+
+## Freeze before scoring
+
+- Use local [S01](../SOURCES.md#s01-dominica-dialogues) arrival times.
+  A is a marked non-wearer (Whale >1), B the wearer. Require a unique
+  [S19A](../SOURCES.md#s19a-retagged-deployment) counterpart by tag, start
+  and first three gaps within 0.01 ms each, also non-wearer with IDN 0
+  and Focal 0 (accept known blanks only on 133b). These overlapping
+  assignments are retrospective. At least 15 ms per gap, at most 2 s total.
+  At arrival four reject any competing mark within 2 ms of any prefix click
+  already observed on the tag, or an earlier similar opening (start within
+  1 s, all three gaps within 2 ms). Order by decision, then row. Require
+  2.6 s between accepted decisions. No inferences from unmarked intervals.
+- At click four set x = max(0, 1 − 2g3/(g1+g2)). Half the earlier average
+  spacing gives x=.5. Use all such openings, without W04's long-gap screen
+  or sharp/mild cut. Stronger shortening predicts less movement in young B.
+  On B's file clock take k=floor(time × fs). Read actual fs (12.5 Hz on
+  133b). Movement is log RMS Euclidean change between consecutive three-axis
+  acceleration samples over two seconds (floor RMS at 1e−6), as in T-37.
+  Use differences starting at k+round(.5 fs), for 2 fs steps. Target the
+  change from the two seconds ending at k. Check finite history and follow-up,
+  stop 30 s before known release flags, keep 133b inside file seconds
+  2343–16309 per #238. Count all exclusions and missing outcomes.
+- Fit adult ridge regressions with unpenalized intercept, per-training-set
+  z scores (constant scale 1), equal adult date weights summing to one,
+  penalty .1 on sum of squared slopes. History uses log movement in the
+  last three disjoint 2 s windows, depth, pitch, their changes over 2 s
+  and 6 s, wearer and other marked starts 10 s before onset, log g1 and
+  log g2. Common adds x. Neither fit uses a young outcome. Stage adds
+  x log(.8) to Common for young B only. This tests an additional roughly
+  10% reduction at x=.5. Compare also no change from recent movement and
+  applying the same adjustment on held-out adults.
+- Primary score is Common minus Stage mean squared error on log change,
+  per date, then equally across the two young dates. At least ten forecasts,
+  five with x>0 per young date, and three adult dates with ten forecasts
+  each. If covered, nonpositive gain for either young wearer retires this
+  rule. A candidate needs ≥2% reduction on average, lower error than History
+  and persistence, larger gain than applying the adjustment to adults, and
+  the checks below. Otherwise inconclusive. No species-level test.
+- Rotate x cyclically within five-minute blocks on each young tag, keeping
+  Common fixed to test just the extra adjustment. Enumerate or sample
+  9,999 shifts with seed 4104 and add one. Require upper tail ≤.05, positive
+  gains after deleting each occupied block, and more gain than using the
+  same cue to forecast motion 10 s earlier (diagnostic only). Check the
+  age contrast without each adult date. Also report ±.5 s sensor shifts,
+  prior movement not already falling, no interleaved marks and plausible
+  pulse spacings (all first four in (2,5] ms, no proof of caller).
+- Could the size alone defeat this idea? Bound the saving possible in
+  hindsight for **any** extra reduction nondecreasing in x, zero at x=0.
+  Fit nonnegative isotonic least squares to Common minus actual on each
+  young date, pooling ties. Check prefixes of largest x for counterexamples.
+  Never substitute this bound for a forecast.
+
+## Recount
+
+From the root, with pinned originals outside the checkout, run
+`python -I experiments/stage_lull.py "$D" --cases`, then add `--calf`
+for the separate date. Print source rows, contributions and misses.
+Independently rebuild decisive scores from the originals and test that
+replacing future samples cannot change forecasts. Log any changes here.
+A tag arrival does not establish a direct path or hearing. Vibration,
+rotation, annotation, clock error and different sample rates all matter.
+The next decisive sample needs identified callers and multiple age classes
+recorded together with independent movement and clock checks.
