@@ -20,6 +20,11 @@ DEV = dict(zip("106a 114b 119b 061b 078a 085a 090b".split(),
 RETAG = "dswp-2014-2016-retagged-maor-2025.csv"
 HASH = {f: h for name in ("inputs.sha256", "paired-opening.sha256", "may-audio.sha256")
         for h, f in (line.split() for line in Path(__file__).with_name(name).read_text().splitlines())}
+EXTRA = {f"sw140b_Coda_{i}" for i in (19, 21, 26)}
+for line in Path(__file__).with_name("sensor-shape.sha256").read_text().splitlines():
+    digest, filename = line.split()
+    if Path(filename).stem in EXTRA:
+        HASH["S04/"+filename] = digest
 
 
 def checked(root, name):
@@ -121,6 +126,19 @@ def near(g, h, tolerance=2*MS):
     return len(g) == len(h) and all(abs(a-b) <= tolerance for a, b in zip(g, h))
 
 
+def sheet_calls(root, name):
+    import xlrd
+
+    path = checked(root, name)
+    sheet = xlrd.open_workbook(str(path)).sheet_by_index(0)
+    omit = (path.stem in EXTRA or path.stem == "sw140b_Coda_27"
+            or not set(sheet.col_values(1)[1:]) <= {0, 1})
+    for i in range(1, sheet.nrows):
+        row = sheet.row_values(i)
+        times = tuple(ns(t) for t in row[4:] if t != "")
+        yield Call(i+1, path.stem[2:6], path.stem, row[1] == 1, times, blocked=omit)
+
+
 def read(root, transfer):
     """Resolve credits before selecting one view per development date."""
     calls, omitted = [], set()
@@ -142,23 +160,15 @@ def read(root, transfer):
         c.catalog_id = r["codaNUM2018"]
         retag[tag].append(c)
     if transfer:
-        import xlrd
         calls.extend(retag["103a"])
         for name in sorted(HASH):
             if not (name.startswith("S04/") and name.endswith(".xls")):
                 continue
-            path = checked(root, name)
-            sheet = xlrd.open_workbook(str(path)).sheet_by_index(0)
-            omit = path.stem == "sw140b_Coda_27" or not set(sheet.col_values(1)[1:]) <= {0, 1}
-            if omit:
-                omitted.add(path.stem)
-                print("omit", path.stem, sheet.nrows-1)
-            for i in range(1, sheet.nrows):
-                row = sheet.row_values(i)
-                times = tuple(ns(t) for t in row[4:] if t != "")
-                # Omitted sheets can still contest wearer credits.
-                calls.append(Call(i+1, path.stem[2:6], path.stem, row[1] == 1, times,
-                                  blocked=omit))
+            rows = list(sheet_calls(root, name))
+            if rows[0].blocked:
+                omitted.add(rows[0].rec)
+                print("omit", rows[0].rec, len(rows))
+            calls.extend(rows)  # Even omitted sheets can contest wearer credits.
     else:
         for j, r in table(root, "S01/sperm-whale-dialogues.csv"):
             tag = r["REC"][2:6]
@@ -456,17 +466,17 @@ def audio(root, trials):
 
     sos = signal.butter(4, [3000, 20000], fs=60000, btype="bandpass", output="sos")
 
-    def pulse(f, t):
+    def pulse(f, t, radius=120):
         k = round(t*60000/S)
         if k < 1800 or k+1800 > len(f):
             return None
         f.seek(k-1800)
         wave = signal.sosfiltfilt(sos, f.read(3600))
         power = ndimage.uniform_filter1d(wave**2, 15)
-        peak = 1680+np.argmax(power[1680:1921])
+        peak = 1800-radius+np.argmax(power[1800-radius:1801+radius])
         if power[peak] <= 0 or power[peak] < 16*np.median(power):
             return None
-        return wave[peak-42:peak+42]
+        return (peak-1800)/60 if radius == 600 else wave[peak-42:peak+42]
 
     def match(a, b):
         ref = a[12:-12]
@@ -474,9 +484,16 @@ def audio(root, trials):
         norms = np.linalg.norm(ref)*np.linalg.norm(windows, axis=1)
         return np.max(abs(windows@ref)/np.maximum(norms, 1e-18))
 
+    alt = [c for rec in sorted(EXTRA) for c in sheet_calls(root, f"S04/{rec}.xls")]
     for t in trials:
         if t.day == "103":
             continue
+        if t.rec.startswith("sw140a"):
+            for c in (t.p, t.a, t.b):
+                for v in alt:
+                    if near(c.g[:4], v.g[:4]):
+                        print("prefix link", c.rec, c.row, v.rec, v.row,
+                              "focal", v.focal, "full", near(c.g, v.g))
         with sf.SoundFile(checked(root, f"S04/{t.rec}.flac")) as f:
             if f.samplerate != 60000 or f.channels != 1:
                 raise ValueError(t.rec)
@@ -488,7 +505,28 @@ def audio(root, trials):
         p, a, b = waves
         within = min(match(*pair) for pair in waves)
         across = max(match(x, y) for x in a for y in p+b)
-        print(fmt([within, across]), "pass" if within >= .65 and across < .55 else "uncertain")
+        passed = within >= .65 and across < .55
+        print(fmt([within, across]), "pass" if passed else "uncertain")
+        if passed:
+            print("P vs B", fmt([match(x, y) for x in p for y in b]))
+
+    # Post hoc coverage check around the sole waveform pass (a15).
+    first = list(sheet_calls(root, "S04/sw140a_Coda_15.xls"))
+    second = [c for c in alt if c.rec == "sw140b_Coda_19"]
+    links = [(c, v) for c in first if c.row not in (16, 17, 18) and len(c.t) >= 4
+             for v in second if near(c.g, v.g)]
+    offset = median(v.t[0]-c.t[0] for c, v in links)
+    print("b19 anchors", [(c.row, v.row) for c, v in links], "offset ms", offset/MS)
+    with sf.SoundFile(checked(root, "S04/sw140b_Coda_19.flac")) as f:
+        if f.samplerate != 60000 or f.channels != 1:
+            raise ValueError(f.name)
+        for c in first[-3:]:
+            for shift in (0, -50, 50):
+                times = [u+offset+shift*MS for u in c.t[:5]]
+                peaks = [pulse(f, u, 600) for u in times]
+                marks = [[v.row for v in second if any(abs(m-u) <= 10*MS for m in v.t)]
+                         for u in times]
+                print("b19", c.row, shift, [None if v is None else round(v, 3) for v in peaks], marks)
 
 
 if __name__ == "__main__":
