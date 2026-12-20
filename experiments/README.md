@@ -2541,3 +2541,30 @@ Run the [independent check](clan_depth_check.py) after the two corrected
 runs have verified the inputs. It rebuilds cases and both forecasts from
 those inputs without importing the scorer. Expect exclusions 2383, 2550,
 2554 and `matched 461` with maximum discrepancy below 10⁻⁸.
+
+## T-372 Trio activity
+
+[Plan](trio-effort-plan.md) · [Results](../theories/failed/trio-effort.md)
+
+Save [S23](../SOURCES.md#s23-norway-sonar-states) outside the checkout.
+Run with Python 3.11+ standard library from the repository root.
+
+```sh
+curl -fLsS https://zenodo.org/api/records/5014421/files/spermwhale_sonar_state_series.csv/content -o ../spermwhale_sonar_state_series.csv
+python -I experiments/trio_effort.py ../spermwhale_sonar_state_series.csv --details
+```
+
+SHA-256 checked. No manual coding. Expect all 97 45 96 44 53 51 45
+51 9, rotation counts 84 and 91 of 110 and both 0. Summary columns
+are marks, correct, matched, marked and control hits, earlier marked
+and control hits, distinct controls, maximum reuse and paired ranks.
+Each cue and control line lists roles in A, nearer, farther order,
+A source key and five keys per recipient (last completed, previous,
+target and two pre-cue bins latest first), outcome, earlier outcome
+and two activity ratios. Clock rows give b and c offsets, matches
+and advantages over chance and control.
+
+A separate local reconstruction selected endpoints by binary search
+in the complete records and compared decimal cross products. It
+recovered all 96 matched keys and ranks and both differences at each
+of 121 clock settings.
