@@ -103,3 +103,16 @@ forecasts with any common trip. Count components, show their lines,
 and report overlap with #211 on each side. Keep all original scores.
 For the detailed motion comparison also print each of the 20 offset
 bin counts; #325's nearest bins and #14's wider decoys differ in scope.
+
+## Consistency check after the vote
+
+The vote recovered all 12, but omitting day 061 changed 2061 to a
+miss. The two extra hits exceed every reference depth. We also know
+[#332's report](https://github.com/vezmenov/whales2human/blob/e9899663cb664e7479c18b68e3bb072d5a0697b0/theories/current/calf-stay.md)
+on speed or depth and [the revision of #325](https://github.com/Takexito/whales2human/blob/0f7851627499ae1914bec4d4e2c87e581997877e/theories/failed/paired-stay.md#revisions-after-review-post-hoc).
+Keep the original row dispositions. Recheck the new first-five
+conflict and flagged-cue rules against them. Expect exactly two
+changes to shallow (1411, 3015), no changes to any forecasts.
+Stop the comparison if the excursion set changes. Print the eligible
+maximum depth and the identity behind each largest fifth distance
+so the extrapolation checks can be repeated directly.

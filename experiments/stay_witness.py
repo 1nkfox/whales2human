@@ -18,7 +18,7 @@ STEP = SECOND // 10
 TOL = 2_000_000
 PAIRS = ("106ab", "119ab", "078abc", "090ab", "091ab", "100ab")
 STOP = {"106a": 30655, "106b": 32175, "119a": 33470, "119b": 31620,
-        "078a": 35600, "090b": 32485}
+        "078a": 35600, "090b": 32485, "114b": 23390, "061b": 26830, "085a": 34260}
 EXTRA = {
     "S06/sw15_091aprh10.mat": "f8a49612a76605918ee1876c7d5b16911c81ad5a3e2c3ced080f019aa879d82e",
     "S06/sw15_091bprh10.mat": "b7baa5cc481c90b2492d3cb0ade81c56fd33735ef0a8d885e965e5388c059853",
@@ -85,7 +85,7 @@ def duplicate_times(calls):
 
 class Track:
     def __init__(self, root, tag):
-        year = "14" if tag[:3] in ("106", "119") else "15"
+        year = "14" if tag[:3] in ("106", "114", "119") else "15"
         data = loadmat(checked(root, f"S06/sw{year}_{tag}prh10.mat"),
                        variable_names=["fs", "p", "pitch"], squeeze_me=True)
         p = data["p"]
@@ -118,6 +118,15 @@ class Track:
 
     def away(self, j):
         return int(not any(j <= s < j+12000 for s, e in self.visits))
+
+    def earlier(self, k):
+        """#211 uses the last of 50 shallow samples, possibly during a longer visit."""
+        last = max((min(k, e-1) for s, e in self.visits if s+49 <= k), default=None)
+        if last is None or k < 54 or k >= self.end:
+            return None
+        x = (self.speed[k]/.5, self.depth[k]/30, self.pitch[k-9:k+1].mean()/15,
+             (k-last)/1200)
+        return tuple(map(float, x)) if np.isfinite(x).all() else None
 
     def prior(self, i):
         speed, pitch = self.speed[i-50:i], self.pitch[i-50:i]
@@ -155,8 +164,9 @@ def match(calls, pairs, tol, same_count):
         offsets = [dt for x, y, dt in bins[k]]
         lo, mid, hi = min(offsets), int(median(offsets)), max(offsets)
         shifts[a, b], shifts[b, a] = (lo, mid, hi), (-hi, -mid, -lo)
-        print(kind, a, b, k, largest, lo, mid, hi,
-              sum(len(bins[z]) for z in range(k-10, k+11) if z != k))
+        decoys = [len(bins[z]) for z in range(k-10, k+11) if z != k]
+        print(kind, a, b, k, largest, lo, mid, hi, sum(decoys))
+        print("decoys", kind, a, b, *decoys)
         for x, y, _ in bins[k]:
             linked[x].append(y)
             linked[y].append(x)
@@ -233,6 +243,99 @@ def witness(c, tag, links, conflict):
     return "ok", r
 
 
+def shared_trips(cases, tracks, reference):
+    """Keep A and B identities separate but count any excursion used in both roles."""
+    groups = []
+    for c, tag, i, j in cases:
+        x = c.tag, tracks[c.tag].excursion(c.time[4]//STEP)
+        y = tag, tracks[tag].excursion(j)
+        print("trips", c.line, *x, *y, *(",".join(map(str, reference[t])) or "-" for t in (x, y)))
+        edges, lines = {x, y}, {c.line}
+        for pair in groups.copy():
+            if pair[0] & edges:
+                edges.update(pair[0])
+                lines.update(pair[1])
+                groups.remove(pair)
+        groups.append((edges, lines))
+    for edges, lines in sorted(groups, key=lambda group: min(group[1])):
+        print("component", len(edges), *sorted(lines))
+
+
+@dataclass(frozen=True)
+class Trip:
+    tag: str
+    line: int
+    x: tuple | None
+    away: int
+
+
+def nearest(target, library):
+    distances = [(sum((u-v)**2 for u, v in zip(target.x, r.x)), r.tag, r.line, r)
+                 for r in library if r.tag[:3] != target.tag[:3] and r.x]
+    best = sorted(distances)[:5]
+    if len(best) < 5:
+        raise ValueError("Too few reference trips")
+    peers = [p[-1] for p in best]
+    return (sum(p.away for p in peers), len({p.tag[:3] for p in peers}),
+            ",".join(str(p.line) for p in peers), best[-1][0])
+
+
+def prior_votes(root, cases, tracks, shifts, by_id, manifest, details):
+    library, expected = [], {}
+    for row in manifest:
+        if row["sample"] != "primary":
+            continue
+        c = by_id[int(row["source_row"])]
+        if c.tag not in tracks:
+            tracks[c.tag] = Track(root, c.tag)
+        t = tracks[c.tag]
+        k, j = round(c.time[0]/STEP)-10, c.time[4]//STEP
+        x = t.earlier(k)
+        flags = c.fast(), int(t.speed[k] >= .9), t.away(j)
+        if (c.role == 1 or c.tag != row["tag"] or not x or t.depth[j] <= 10
+                or j+12050 > t.end or flags != tuple(int(row[key]) for key in ("fast", "down", "away"))):
+            raise ValueError(f"Check #211 source line {c.line}")
+        library.append(Trip(c.tag, c.line, x, flags[2]))
+        expected[c.line] = int(row["pre_votes"])
+    days = sorted({r.tag[:3] for r in library})
+    if len(library) != 34 or len(expected) != 34 or len(days) != 7:
+        raise ValueError("Check #211 sample")
+    for r in library:
+        n, dates, ids, d = nearest(r, library)
+        if n != expected[r.line]:
+            raise ValueError(f"Check #211 vote {r.line}")
+        if details:
+            print("reference", r.line, r.tag, r.away, n, dates, ids, f"{d:.6f}")
+    print("verified", len(library), len(days), sum((expected[r.line] >= 3) == r.away for r in library))
+    for c, tag, i, j in cases:
+        t = tracks[tag]
+        k = round((c.time[0]+shifts[c.tag, tag][1])/STEP)-10
+        test = Trip(tag, c.line, t.earlier(k), t.away(j))
+        if not test.x:
+            print("abstain", c.line, tag, k)
+            continue
+        eligible = [r for r in library if r.tag[:3] != tag[:3]]
+        outside = [key for key, value, col in zip(("speed", "depth", "pitch", "age"),
+                                                   test.x, zip(*(r.x for r in eligible)))
+                   if not min(col) <= value <= max(col)]
+        ceiling = max(nearest(r, eligible)[-1] for r in eligible)
+        n, dates, ids, d = nearest(test, eligible)
+        print("vote", c.line, tag, k, len(eligible), test.away, int(t.speed[i-10] >= .9),
+              n, dates, ids, f"{d:.6f}", f"{ceiling:.6f}", ",".join(outside) or "-", int(d > ceiling))
+        if details:
+            print("features", c.line, *(f"{value:.8f}" for value in test.x))
+        omissions = []
+        for day in days:
+            if day == tag[:3]:
+                continue
+            m, nd, peers, _ = nearest(test, [r for r in eligible if r.tag[:3] != day])
+            omissions.append(m)
+            if details:
+                print("remove", c.line, day, m, nd, peers)
+        print("range", c.line, min(omissions), max(omissions), len(omissions),
+              sum((m >= 3) == test.away for m in omissions))
+
+
 def run(root, details):
     calls, conflict = read_calls(root)
     blocks = duplicate_times(calls)
@@ -245,14 +348,15 @@ def run(root, details):
     reference = defaultdict(list)
     by_id = {c.line: c for rows in calls.values() for c in rows}
     with checked(root, "T211/long-return.csv").open() as f:
-        for row in csv.DictReader(f):
-            # #211's five 103a locators refer to S19A. Only S01 pairs can overlap.
-            if row["tag"] not in tracks:
-                continue
-            r = by_id[int(row["source_row"])]
-            if r.tag != row["tag"]:
-                raise ValueError("Check #211 locator")
-            reference[r.tag, tracks[r.tag].excursion(r.time[4]//STEP)].append(r.line)
+        manifest = list(csv.DictReader(f))
+    for row in manifest:
+        # #211's five 103a locators refer to S19A. Only S01 pairs can overlap.
+        if row["tag"] not in tracks:
+            continue
+        r = by_id[int(row["source_row"])]
+        if r.tag != row["tag"]:
+            raise ValueError("Check #211 locator")
+        reference[r.tag, tracks[r.tag].excursion(r.time[4]//STEP)].append(r.line)
     results = []
     for c, tag, i, j in cases:
         t = tracks[tag]
@@ -293,6 +397,8 @@ def run(root, details):
             or Counter((r[1], r[3]) for r in results) != {
                 ("119", 0): 1, ("078", 1): 1, ("090", 1): 4, ("090", 0): 3, ("091", 1): 3}):
         raise ValueError("Check #325 dates or predictions")
+    shared_trips(cases, tracks, reference)
+    prior_votes(root, cases, tracks, shifts, by_id, manifest, details)
 
 
 if __name__ == "__main__":
