@@ -128,3 +128,5 @@ This revision is **not blind**. The original `--details` output listed every sig
 - The disputed-reply guard still looks at the reply coda's cross-tag credit. It filters ambiguous labels and enters no forecast.
 
 Run with `--no-reply-yet` on the scorer and the checker.
+
+**Erratum, added after the Revision 1 score.** The example under "What was wrong" names the wrong locators. The incoming coda and Fork's reply are CSV lines 1556 and 1557 of `sperm-whale-dialogues.csv` (header = line 1), as printed by `--details` and cited in review, not "data rows 1556–1557 (CSV lines 1557–1558)". The times and the rule are unchanged.

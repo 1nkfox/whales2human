@@ -471,25 +471,19 @@ and maximum between-series correlations. Remote sheets have no header.
 
 ## Listener identity
 
-[T-26](../theories/failed/listener-tempo.md) asks whether a tag wearer's reply delays on other days improve the forecast of its reply delay today. It uses both [S01](../SOURCES.md#s01-dominica-dialogues) files and the [frozen plan](listener-identity-plan.md).
+[Plan and Revision 1](listener-identity-plan.md) · [scorer](listener_identity.py) · [check](listener_identity_check.py) · [result](../theories/failed/listener-tempo.md).
+[T-26](../theories/failed/listener-tempo.md) asks whether a tag wearer's reply delays on other days improve the forecast of its reply delay today. It uses both [S01](../SOURCES.md#s01-dominica-dialogues) files, standard library only. Both scripts check the SHA-256 values.
 
 ```sh
-python3 -I experiments/listener_identity.py "$D/S01/sperm-whale-dialogues.csv" "$D/S01/DominicaCodas.csv"
+python3 -I experiments/listener_identity.py "$D/S01/sperm-whale-dialogues.csv" "$D/S01/DominicaCodas.csv" --no-reply-yet
+python3 -I experiments/listener_identity_check.py "$D/S01/sperm-whale-dialogues.csv" "$D/S01/DominicaCodas.csv" --no-reply-yet --oracle
 ```
 
-The script checks both SHA-256 values and runs in about 6 s with the standard library. Expect **595 eligible turns** on 11 development tag-dates from 9 whales, Fork's gains **−0.019, −0.017 and −0.062 s**, **T = −0.0326 s**, **p = 81/129 = 0.6279** and `PRIMARY VERDICT: IDENTITY ADDS NOTHING (fail)`. The secondary label shuffle, with seed 26, gives p = 9647/10000. Add `--details` to list every turn and exclusion by CSV line number. Add `--followup` for the exploratory checks written after the verdict. The planned output is byte-identical with or without that flag.
+**Revision 1, the forecast** (requested in review, written after the original outcome was known). Replies must start strictly after the incoming end. The scorer runs in about 4 s. Expect `drop_already_replied 248`, `drop_reply_disputed 8`, `abstain_horizon 5`, `eligible 351`, then 9 tag-dates with 344 turns, Fork's gains **+0.000, +0.000 and +0.056 s**, **T = +0.0188 s** against 0.0743, **p = 20/63 = 0.3175** and `REVISED PRIMARY VERDICT: IDENTITY ADDS NOTHING (fail)`. The power check gives oracle T +0.0557 with 5/63, and the sensitivity block gives T −0.0040 to +0.0289. The reused-date shuffle gives p = 6727/10000. The checker runs in about 11 s and prints `eligible 351`, `T = 0.0188 threshold 0.0743`, `>=T 20, p=0.3175`, `S = -0.0383, positive 4/7`, `p=0.6713` and oracle `5 / 63`. Its revised path was added by the agent that wrote the revision, so it checks consistency only.
 
-With `--details`, the same-cue secondary also prints the median delay to Pinchy's (+2.411 s, n 24) and Fork's (+2.554 s, n 5) next codas. That summary line was added after the verdict and appears only with `--details`.
+**Original frozen plan, now a retrospective comparison of signed delays.** Omit `--no-reply-yet`. 244 of its 595 replies had started before the decision time. Expect **595 eligible turns** on 11 development tag-dates from 9 whales, Fork's gains **−0.019, −0.017 and −0.062 s**, **T = −0.0326 s**, **p = 81/129 = 0.6279** and `PRIMARY VERDICT: IDENTITY ADDS NOTHING (fail)`. The label shuffle gives p = 9647/10000. `--followup` adds the exploratory checks written after that verdict without changing the planned output. With `--details`, the same-cue secondary prints the median delay to Pinchy's (+2.411 s, n 24) and Fork's (+2.554 s, n 5) next codas. The checker without `--no-reply-yet` prints `eligible 595`, `T = -0.0326 threshold 0.0840`, `>=T 81, p=0.6279`, `S = -0.1623, positive 2/10`, `p=0.9675` and, with `--oracle`, `T 0.0195`, `38 / 129` and `29/129`. A checking agent wrote that path from the frozen plan before reading the scorer.
 
-The independent check is a second implementation that a checking agent wrote from the frozen plan before reading the scorer:
-
-```sh
-python3 -I experiments/listener_identity_check.py "$D/S01/sperm-whale-dialogues.csv" "$D/S01/DominicaCodas.csv" --oracle
-```
-
-It prints both SHA-256 values and runs in about 20 s. Expect `DEV totals: ... 'other->wearer': 612, 'reply_disputed': 12, 'horizon': 5 ... eligible 595`, `T = -0.0326 threshold 0.0840`, `pseudo-whale sets 129, >=T 81, p=0.6279`, `S = -0.1623, positive 2/10` and a label shuffle of `p=0.9675`. That differs from the scorer's 0.9647 only because the two draw random numbers differently. `--oracle` adds the power check written after the verdict. Expect oracle gains `[0.017, 0.016, 0.026] T 0.0195`, `38 / 129`, and with the prior alone `oracle T 0.1501 rank>= 29/129`.
-
-The wearer names come from the closest-row join described on the theory page. Cross-tag credits use a clock offset estimated from the data. No step is manual.
+`--details` lists every turn and exclusion by CSV line number, header = line 1, in either mode. Wearer names come from the closest-row join described on the result page. Cross-tag credits use a clock offset estimated from the data. No step is manual.
 
 ## Contributions
 
