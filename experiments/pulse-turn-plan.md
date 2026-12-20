@@ -106,3 +106,40 @@ buffer to the entire span including placebo history. Use the same retained
 events for both forecasts. Report the quiet subset of held-out errors without
 refitting. Count a tie within 10⁻⁹ degrees. The extra controls use the recorded
 role numbers, which may themselves reflect pulse measurements.
+
+## After development, before challenges or transfer
+
+At `5caea98` there were 528 forecasts including 89 contrasts above 0.20 ms on
+five dates. Equal-date error increased from 3.628527° to 3.632023°. The fitted
+slope was −0.000373 per ms. All seven refitted deletions lost and 448/1000
+rotation scores equalled or beat this one. **The directional rule failed.**
+The earlier-motion, quiet and augmented-control savings were −0.010351°,
+−0.012871° and −0.000033°. Only 2 March supplied >20 large changes. Rows 235
+and 328 show opposite outcomes. I also looked at counts of repeated rows and
+role changes. Keep the primary models and transfer test frozen.
+
+On development only, try to expose two ways the rule could have failed.
+These are exploratory checks of the same prediction.
+
+1. **Source quality.** Keep the original held-out errors, first excluding
+   interference (any other row's mark from 100 ms before click one through
+   50 ms after click three for either prefix). Separately require a usable
+   focal triple in the 60 s before the earlier of the two calls, using the
+   latest completed one, with median IPI >0.20 ms from both. Report their
+   intersection. This tests separation under the release's own labels.
+   It cannot independently establish identity. As a different check, drop
+   any case where either prefix matches both gaps within 2 ms on any other
+   same-day tag, irrespective of label or clock. Expect false exclusions.
+2. **Large changes.** A straight slope might miss a step. Pair each case
+   above 0.20 ms with one at or below 0.20 ms in the same REC within 60 s.
+   Require baseline forecasts within 1°, disjoint source rows across and
+   within pairs. Greedily take smallest forecast distance, then time distance,
+   then large and small row numbers. Do not select on outcomes. Count pairs
+   where the larger contrast has the larger turn and where it has the larger
+   signed residual (observed minus baseline). Report dates and a counterexample.
+   This retrospective comparison cannot change the forecast verdict.
+
+Also verify the alignment against [F02](../theories/failed/descent-command.md),
+and reconstruct eligibility and the fitted forecasts independently. Score
+sw103a only after these checks. If an implementation error appears, log the
+correction and both results.
