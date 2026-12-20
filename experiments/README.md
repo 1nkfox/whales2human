@@ -489,6 +489,9 @@ python3 -I experiments/buzz_depth.py "$D/spermwhale_sonar_state_series.csv"
 Expect 211 informative minutes with mean absolute errors of 40.5349 m
 (shared) and 43.3892 m (cue). Cases print all single positives, including
 low contrast. CSV row numbers count the header. Positive index 0 or 1
-selects the other tags in alphabetical order. Hour 24 is midnight UTC.
+selects the other tags in alphabetical order. Hour 24 is midnight on the Table 1 scale.
 Shifts are seconds added to the other clocks. Contrast and errors are in
 metres. Positive gain favors the buzz adjustment.
+
+For the [hour check](../theories/failed/buzz-depth.md#hour-labels), append --minus-two-hours
+to the buzz_depth.py command. Only hour labels should change.

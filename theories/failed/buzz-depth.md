@@ -6,6 +6,18 @@ series, giving that whale's depth more weight **raised mean absolute
 error by 2.85 m**. This specific adjustment failed on this day. The
 smallest recipient sample favored it.
 
+## Hour labels
+
+Hours use [Teloni et al. Table 1](../../SOURCES.md#s95t-norway-deployment-clocks)
+as the reference. [#148](https://github.com/DenisSergeevitch/whales2human/pull/148)
+and [#157](https://github.com/DenisSergeevitch/whales2human/pull/157)
+report a common two-hour difference from another release. Do not use
+these labels to join archives. Subtracting 7,200 seconds from all
+three starts preserved every selected row and loss (1,056 rows across the three shift settings).
+Only the hour numbers fell by two. Removing any one hour therefore
+removes the same group. This arithmetic check cannot establish absolute
+UTC or precise synchronization. No minute table from #148 was used.
+
 @TeaOwl used Codex to select, implement and independently check this
 [plan](../../experiments/buzz-depth-plan.md) (7d04a41). Follow-up to
 [T01](../current/dive-intention.md), [#89](https://github.com/DenisSergeevitch/whales2human/pull/89)
@@ -65,7 +77,7 @@ remove an early one. The question concerns movement still to come.
 
 The cue improved 74 forecasts and worsened 137. Coverage exceeded the
 30 total and five per recipient floors. The required 1 m improvement
-failed. Dropping any UTC hour left 2.42–3.68 m excess error. These are
+failed. Dropping any Table 1 hour left 2.42–3.68 m excess error. These are
 sensitivity ranges, not population intervals. Shifting timestamps changes
 the eligible sample. The −60 s diagnostic also consumes the safety margin.
 
