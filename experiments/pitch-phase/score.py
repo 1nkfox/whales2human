@@ -187,6 +187,9 @@ def balance(rows):
     print("flags", dict(sorted(Counter(f for r in rows for f in r.pair.flags).items())))
     summarize("tight", tight)
     summarize("interior", interior)
+    summarize("similar_activity", [r for r in rows
+                                    if abs(r.pair.x[0, 9] - r.pair.x[1, 9]) <= 5
+                                    and abs(r.pair.x[0, 8] - r.pair.x[1, 8]) <= np.log(2) + 1e-12])
     for flag in ("clean", "distinct", "linked", "clean+linked", "clean+distinct"):
         summarize(flag, [r for r in rows if set(flag.split("+")) <= r.pair.flags])
     summarize("unlinked", [r for r in rows if "linked" not in r.pair.flags])

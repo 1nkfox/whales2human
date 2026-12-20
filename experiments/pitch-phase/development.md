@@ -34,3 +34,20 @@ the [same audit](checks.md), then refit and evaluate. Apply the same
 exclusion separately to any later test dates. This challenges transfer
 across recording conditions. Lack of a conflict can mean lack of a
 second view. Keep this sensitivity separate from the primary analysis.
+
+[00eef47](https://github.com/9yocat-rgb/whales2human/commit/00eef47d098fc2816edfc96ec2fa665e0a57050e)
+gave **positive** gains of +.011831 and +.024887 for 114 pairs over
+five dates (59 arrival wins, three positive dates, 6/32 swaps as good).
+This makes the sign sensitive to which groups we accept. Both excluded
+dates also provided partner-tag evidence for some incoming calls.
+
+## Check of calling activity, chosen after development
+
+The matched moments were similar in cycle phase (median gap 10.84°),
+yet the preceding mark was 12.75 s more recent at arrivals on average
+by date. This could let the correction exploit differences in activity.
+Inspect only original pairs whose capped time since last start differs
+by ≤5 s and whose 1 + start counts in 30 s differ by at most a factor
+of two. Use the original held-out forecasts, with no rematching or new
+fit. This uses only prior features and keeps the emphasis on movement.
+Use the same check in the historical replay.
