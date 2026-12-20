@@ -304,14 +304,37 @@ def evaluate(name, keys, y, x, prob, writer):
             writer.writerow([name, *key, a, "".join(map(str, b)), q])
 
 
+def training_check(tx, ty, donors, X, A, y, groups, marks):
+    """Post-score check proposed by vezmenov on PR 374. Keep every test row."""
+    z = contrasts(marks) / L
+    for omit in (("248b",), ("250a",), ("253b", "253c")):
+        keep = ~np.isin(donors, omit)
+        offset = fit(tx[keep], ty[keep], 0, X)
+        p = np.rint(P * paired(offset, A, y, groups)).clip(1, P - 1) / P
+        eta = logit(p)
+        slopes = (y[groups == 9] - p[groups == 9]) @ z[groups == 9] / (groups == 9).sum()
+        print(
+            "Training omission",
+            omit,
+            "kept",
+            keep.sum(),
+            "group 9 slopes x 10000",
+            np.round(10000 * slopes, 4),
+        )
+        for name, u in (("Fixed", log(1.25) * z[:, 0]), ("Hindsight", 0.01 * z[:, 6])):
+            gains = loss(eta, y) - loss(eta + u, y)
+            print(name, "log savings", np.array([gains[groups == g].mean() for g in PAIRS]))
+
+
 def run(path, writer=None):
     rec = load(path)
-    train = []
+    train, donors = [], []
     for tag in TRAIN:
         for t, v in sorted(rec[tag].items()):
             xx = b_features(rec[tag], t)
             if xx is not None and v[0] in (0, 1):
                 train.append((xx, v[0]))
+                donors.append(tag)
     tx, ty = map(np.array, zip(*train))
     print("B training", len(ty), "marked", int(ty.sum()))
     assert len(ty) == 3499
@@ -324,6 +347,7 @@ def run(path, writer=None):
         if name == "primary":
             evaluate("B only", keys, y, x, expit(offset), writer)
             evaluate("training mixture", keys, y, x, blend(offset, A, y, g, full), writer)
+            training_check(tx, ty, donors, X, A, y, g, x)
 
 
 def test():

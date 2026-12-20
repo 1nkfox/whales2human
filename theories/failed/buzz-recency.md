@@ -9,8 +9,8 @@ the reverse.
 
 **The comparison matters.** Starting from B's history alone gave
 lower average loss and leaves room for a gain on all four pairs.
-Even removing one of two particular minutes can change what is
-possible. This is a limit on one family of predictions on existing
+Removing one training animal or either of two individual
+forecast minutes can change what is possible. This is a limit on one family of predictions on existing
 recordings. It cannot tell us whether a whale heard or responded to
 another.
 
@@ -119,6 +119,25 @@ positive step.
   Choose the share on the other three experiments, leaving each out
   in turn during training. This too allows a favorable weighting.
   Loss before reweighting was .370160.
+
+## Does it matter which animals supplied training data?
+
+Yes. [Vezmenov’s independent check](https://github.com/DenisSergeevitch/whales2human/pull/374#issuecomment-7895336769)
+reproduced the primary losses and proposed dropping each training
+animal. The [3S cruise report, Table 3.11](../../SOURCES.md#s164f-double-deployments)
+links 253b and 253c to the same whale. We repeated the check after
+the initial result. We kept every evaluation minute, fitted
+B's model again after standardizing on the remaining training
+records and refitted the paired comparison in every fold.
+
+Omitting both 253 deployments removes 477 + 902 training minutes,
+leaving 2,120. In experiment 9, the slopes for the newest four,
+seven and eight minutes turn positive. Adding 0.01 times z(7)
+saves 0.00000011, 0.00001020, 0.00001096 and 0.00000108 nats per
+minute in experiments 1, 3, 8 and 9 respectively. These tiny gains
+were found in hindsight. Dropping 248b alone or 250a alone leaves
+all nine slopes on 9 negative. The fixed update still loses on
+1, 3 and 9 in all three refits.
 
 The result concerns monotone, count-preserving adjustments to fixed
 log odds. It leaves delayed peaks, nonlinear effects and a change of
