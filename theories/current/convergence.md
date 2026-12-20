@@ -130,7 +130,7 @@ Following [#21](https://github.com/DenisSergeevitch/whales2human/pull/21),
 we assign **no direction** in the primary test. Role 1 appears twice
 in 15 pairs, once in 54 and never in 58. A third whale could be calling.
 As in [#30](https://github.com/DenisSergeevitch/whales2human/pull/30),
-we checked [Assayag et al.](../../SOURCES.md#s-assayag-role-check)
+we checked [Assayag et al., S19A](../../SOURCES.md#s19a-retagged-deployment)
 by tag, onset and four gaps at S01 precision. Of 254 views, 250 matched
 uniquely and agreed on the focal flag, four were missing. The 53 pairs
 with exactly one corroborated focal and one corroborated non-focal
