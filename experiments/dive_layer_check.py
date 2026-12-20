@@ -69,15 +69,18 @@ def reconstruct(a, b):
         for (_, p, _, z), (_, q, _, _) in zip(ah, ah[1:]):
             if p >= 30:
                 group = 0 if q <= p - 20 else 2 if q >= p + 20 else 1
-                pools[group].append(((p + q) / 2, int(z > 0)))
-        totals = [(len(pool), sum(mark for _, mark in pool)) for pool in pools]
+                pools[group].append(((p + q) / 2, int(z > 0), q - p))
+        totals = [(len(pool), sum(mark for _, mark, _ in pool)) for pool in pools]
         if not any(0 < m < n for n, m in totals):
             continue
         # Same contrast from deviations of the flags instead of depths.
+        count = sum(m for n, m in totals)
         x = sum(p * (mark - m/n) for pool, (n, m) in zip(pools, totals)
-                for p, mark in pool) / sum(m for n, m in totals)
+                for p, mark, _ in pool) / count
+        slope = sum(delta * (mark - m/n) for pool, (n, m) in zip(pools, totals)
+                    for _, mark, delta in pool) / count
         deepest = sum(p * ((rank < m) - m/n) for pool, (n, m) in zip(pools, totals)
-                      for rank, (p, _) in enumerate(sorted(pool, reverse=True))) / sum(m for n, m in totals)
+                      for rank, (p, _, _) in enumerate(sorted(pool, reverse=True))) / count
         ad = [r[1] for r in ah[:-1]]
         bd = [r[1] for r in bh]
         features = [depth, depth - bd[-1], (t - anchor) // STEP, sum(p <= 10 for p in bd),
@@ -91,7 +94,7 @@ def reconstruct(a, b):
             if p > y:
                 peak, y = row, p
         info = (ah[0][0], ah[-1][0], b[anchor][0], loc, peak, (anchor - u)/10)
-        yield loc, features, info, x, deepest, y
+        yield loc, features, info, x, slope, deepest, y
 
 
 def refit(training, n):
@@ -105,16 +108,32 @@ def refit(training, n):
     return lambda v: beta[0] + (v[:n] - mu) / sigma @ beta[1:]
 
 
+def loss_curve(error, shift, slope):
+    # Polynomial in (fraction - .5), summed over a single direction.
+    r = error + shift
+    return np.polynomial.Polynomial([r @ r, 2 * (r @ slope), slope @ slope])
+
+
+def fractions(curve):
+    return [float(z.real + .5) for z in curve.roots() if np.isreal(z) and -.5 <= z.real <= .5]
+
+
 def challenge(cases):
     """Post hoc transfer checks. One group holds both ordered directions."""
     null = np.zeros(1)
     all_scores, later = [], []
+    timing = np.polynomial.Polynomial([0.])
     for group, directions in cases.items():
         total = sum(len(rows) for rows in directions.values())
         scores, next_only = [], []
-        for recipient, rows in directions.items():
-            issue, e, q, deep = np.array(rows).T  # e = context minus peak
+        change = np.polynomial.Polynomial([0.])
+        for rows in directions.values():
+            issue, e, q, deep, slope = np.array(rows).T  # e = context minus peak
             assert np.all(np.diff(issue) > 15)  # previous follow-up already known
+            actual = loss_curve(e, q, slope)
+            constant = loss_curve(e, q.mean(), np.full_like(slope, slope.mean()))
+            change += (actual - (e @ e)) / total
+            timing += (constant - actual) / (total * len(cases))
             # Every offset of q over departures. Aggregating by group keeps
             # both directions on the same weight per departure.
             shifted = [np.sum((e + np.roll(q, k))**2) / total for k in range(len(q))]
@@ -125,14 +144,17 @@ def challenge(cases):
                 next_only.extend(zip(e[1:]**2, (e[1:]+q[1:])**2, (e[1:]+past)**2))
         all_scores.append(np.mean(scores, axis=0))
         later.append(np.mean(next_only, axis=0))
+        print(group, "fractions tying context", fractions(change))
         print(group, "bias/context/actual/constant/deepest", np.round(all_scores[-1], 3),
               "later n/context/actual/running", len(next_only), np.round(later[-1], 3))
-    bias, base, cue, constant, deep = np.mean(all_scores, axis=0)
+    _, base, cue, constant, deep = np.mean(all_scores, axis=0)
     null /= len(cases)
-    print("exact shifts at least as good", int(sum(null <= cue + 1e-8)), "of", len(null),
+    print("exact shifts at least as good", int(np.count_nonzero(null <= cue + 1e-8)), "of", len(null),
           "mean", round(null.mean(), 3))
     print("saving from constant / variation", np.round([base-constant, constant-cue], 3),
           "deepest MSE", round(deep, 3), "later MSE", np.round(np.mean(later, axis=0), 3))
+    candidates = [0., 1.] + fractions(timing.deriv())
+    print("fraction and saving vs constant", [(f, round(float(timing(f-.5)), 3)) for f in candidates])
 
 
 def verify(directory, report, transfer):
@@ -157,7 +179,7 @@ def verify(directory, report, transfer):
         sq = []
         for (a, b), rows in groups[pair].items():
             last = 0
-            for loc, f, info, x, deepest, y in rows:
+            for loc, f, info, x, slope, deepest, y in rows:
                 # The supplied tables order a wearer's consecutive minutes consecutively.
                 separate = int(info[0] >= last)
                 if separate:
@@ -167,7 +189,7 @@ def verify(directory, report, transfer):
                 line = printed.pop(("sw" + a, "sw" + b, loc))
                 target = [*info, separate, x, y, *pred, *err, err[2]**2 - err[3]**2]
                 np.testing.assert_allclose(line, target, atol=1e-6, rtol=0)
-                cases[pair][b].append((loc, err[2], x / 4, deepest / 4))
+                cases[pair][b].append((loc, err[2], x / 4, deepest / 4, slope / 4))
                 sq.append(err ** 2)
                 seen += 1
         if sq:

@@ -205,3 +205,10 @@ the direction-specific constant (recomputed at each fraction) by
 checking the endpoints and interior optimum of the quadratic. This
 tests a family of depth proxies. A common fraction cannot recover
 actual event times, within-minute turns or hearing.
+
+The [measurement check](https://github.com/9yocat-rgb/whales2human/commit/64fcecd9df33b6560b6a9027998db2d00594941b)
+gave a single crossover at 0.403274 in 244/245. The saving against
+the constant ranged from −586.08 to −429.42 m². Even the best common
+fraction lost to that retrospective comparison. Recounting from the
+rounded report with integer cross-products gave 115277 strictly better
+whole shifts and one tie. No new forecast or change to the verdict.
