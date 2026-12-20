@@ -1,5 +1,6 @@
 """T-309. Forecast a signed heading change, conditional on paired openings."""
 import argparse
+import csv
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from itertools import product
@@ -70,12 +71,17 @@ def trials(pairs, tracks, earlier=0, shift=0, separate=0, validate=False):
         uv = predictors(ta, tb, ka, kb, separate)
         if validate:
             assert uv == predictors(ta[:ka+1], tb[:kb+1], ka, kb, separate)
-            shifted = predictors(ta + [1.15, 0], tb - [2.4, 0], ka, kb, separate)
+            shifted = predictors(ta[:ka+1] + [1.15, 0], tb[:kb+1] - [2.4, 0], ka, kb, separate)
             assert (uv is None) == (shifted is None)
             if uv is not None:
                 np.testing.assert_allclose(wrap(np.subtract(uv, shifted)), 0, atol=1e-9)
         if uv is None:
             losses["prior"] += 1
+            if validate:
+                windows = [ta[ka-89:ka-79], ta[ka-39:ka-29],
+                           tb[kb-59-separate:kb-49-separate], tb[kb-9-separate:kb+1-separate]]
+                print("abstain", a.line, b.line, "peak absolute pitch",
+                      max(np.max(abs(x[:, 1])) for x in windows))
             continue
         h, ok = window(tb, kb)
         future, strong = window(tb, kb+50)
@@ -149,6 +155,39 @@ def bounds(rows):
         print("max gain vs", label, f"at same weight {grid[j]:.9f} gain {gain[j]:.9f}")
 
 
+def challenge(rows, use, tracks, root):
+    """Post hoc sensitivity to intermediate pitch, one recording and weighting."""
+    with (root / "S01/sperm-whale-dialogues.csv").open(newline="") as stream:
+        rec = {i: x["REC"] for i, x in enumerate(csv.DictReader(stream), 2)}
+    lookup = {f"{a.line}/{b.line}": (a, b) for a, b, _ in use}
+    stable, other_rec = [], []
+    for r in rows:
+        a, b = lookup[r.lines]
+        ka, kb = link.index(a), link.index(b)
+        before = tracks[a.tag][ka-89:ka-29]
+        recent = tracks[b.tag][kb-59:kb+1]
+        if all(np.all(abs(t[:, 1]) < 60) for t in (before, recent)):
+            stable.append(r)
+        else:
+            print("intermediate pitch screen excludes", r.lines)
+        if rec[3510] not in (rec[a.line], rec[b.line]):
+            other_rec.append(r)
+        if a.line == 3510:
+            step = abs(wrap(np.degrees(np.diff(before[:, 0]))))
+            pitch = before[:, 1]
+            print("3510 max step, starting tick", max(step), ka-89+np.argmax(step))
+            print("absolute pitch maxima at ends, full pitch range",
+                  max(abs(pitch[:10])), max(abs(pitch[-10:])), min(pitch), max(pitch))
+        if not r.cue:
+            print("cue off", r.lines, "U minus V", r.u-r.v,
+                  "always minus cue", r.errors()[2]-r.errors()[-1])
+    gains = [r.errors()[2]-r.errors()[-1] for r in rows]
+    print("always minus cue, by event and by date", np.mean(gains), weights(rows) @ gains)
+    for name, sample in [("prior-pitch", stable), ("omit-record", other_rec)]:
+        show(name, sample)
+        bounds(sample)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
@@ -201,6 +240,8 @@ def main():
         print("gain omit one", name, min(omit), max(omit))
     rotations(rows)
     bounds(rows)
+    print("post hoc")
+    challenge(rows, use, tracks, args.root)
     if args.details:
         print("case pair lines cue clean agrees reliable U V Y | errors in score order")
         for r in rows:
