@@ -82,6 +82,25 @@ def calf_grid(phase, name, fs, p, low, high, marks):
     return name, stop-first+1, passed, rows, flags
 
 
+def novel(t, phase):
+    return all(abs(60*(t-known)+phase) >= 300 for known in (83, 254))
+
+
+def subsets(phase, grid):
+    name, total, passed, rows, flags = grid
+    yield grid
+    for drop in {'Gulf': ['top', 'mid', 'low'], 'May': ['known'], 'April': []}[name]:
+        ids = [i for i, (r, _, _) in enumerate(rows)
+               if (novel(r.t, phase) if drop == 'known' else r.who != drop)]
+
+        def reduced(k, ids=ids):
+            labels = flags(k)
+            return [labels[i] for i in ids]
+
+        # First two counts describe the grid before the omission.
+        yield name+'-'+drop, total, passed, [rows[i] for i in ids], reduced
+
+
 def difference(errors):
     if not errors:
         return None
@@ -108,8 +127,7 @@ def score(phase, grid, shift, details, windows):
         errors.append((p-a.turn())**2)
         if rank == -1:
             opposing['mark' if a.turn() else 'pace'] += 1
-        if name == 'May' and all(abs(60*(r.t-known)+phase) >= 300
-                                 for r in (a, b) for known in (83, 254)):
+        if name == 'May' and novel(a.t, phase) and novel(b.t, phase):
             omit.append(errors[-1])
         winner = a if a.turn() else b
         windows[name, shift, winner.who].add(60*winner.t+phase)
@@ -131,9 +149,11 @@ def contrast(gains, opposing):
             print('gain vs shift', date, k, Counter(np.sign(delta).astype(int).tolist()))
         print('both phases better', date, sum(base.get(i, 0) > 0 and base.get(i+30, 0) > 0
                                               for i in range(30)))
-    positive = {i for i in range(60) if gains['Gulf', 0].get(i, 0) > 0
-                and gains['May', 0].get(i, 0) > 0}
-    print('both dates better', sorted(positive), 'also opposite', sorted(positive & {i-30 for i in positive}))
+    for other in ('May', 'May-known'):
+        positive = {i for i in range(60) if gains['Gulf', 0].get(i, 0) > 0
+                    and gains[other, 0].get(i, 0) > 0}
+        print('both dates better', other, sorted(positive), 'also opposite',
+              sorted(positive & {i-30 for i in positive}))
 
 
 def replay(gulf, dominica, passes, details):
@@ -144,8 +164,8 @@ def replay(gulf, dominica, passes, details):
     for j in passes:
         print('pass', j, flush=True)
         for phase in (j-1, j+29):
-            for grid in [gulf_grid(phase, tracks, columns),
-                         *(calf_grid(phase, *d) for d in calves)]:
+            original = [gulf_grid(phase, tracks, columns), *(calf_grid(phase, *d) for d in calves)]
+            for grid in (g for date in original for g in subsets(phase, date)):
                 for shift in (0, -5, 5):
                     sign, gain, votes, omit = score(phase, grid, shift, details, windows)
                     name = grid[0]
