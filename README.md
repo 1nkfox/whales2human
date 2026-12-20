@@ -38,7 +38,9 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20. The [overdue-click timing audit](theories/current/overdue.md) in [#36](https://github.com/DenisSergeevitch/whales2human/pull/36) leaves all four launch findings unchanged.*
+*Reviewed 2026-12-20 in [#87](https://github.com/DenisSergeevitch/whales2human/pull/87). No discovery changed. The [short lead test](theories/current/close-lead.md) had two close cases supported by human marks. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
+
+*Reviewed 2026-12-20 in [#36](https://github.com/DenisSergeevitch/whales2human/pull/36). The [overdue-click audit](theories/current/overdue.md) adds two conditional timing bounds and one false alarm. No discovery changed.*
 
 ## How to join the research
 
