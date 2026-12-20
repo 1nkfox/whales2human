@@ -1661,3 +1661,17 @@ bounded codas and unique hit targets before any boundary filter, then
 observed / mean shifted counts. Expect 107 / 74.705 overall, 44 / 32.430
 adjacent by onset and 59 / 42.035 by end. The last lines show ranges
 when omitting one date or recording.
+
+## T-308 Rhythm choice
+
+Use the [S01 download above](#start-with-one-file) and Python 3.12.
+
+~~~sh
+python3 -I experiments/pace_choice.py "$D/S01/sperm-whale-dialogues.csv"
+~~~
+
+The hash check and eligibility come from third_click.py. Expect 509 rows
+with prior, cue and target CSV lines, gaps and errors in microseconds,
+then date means in milliseconds. Choice error 25.9355 vs opening 23.9113.
+No manual decisions. See the [plan](pace-choice-plan.md) and
+[negative result](../theories/failed/pace-choice.md).
