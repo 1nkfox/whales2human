@@ -1,6 +1,7 @@
 """Audit the May T02 opening forecasts against the mono recordings."""
 
 import argparse
+import hashlib
 import sys
 from collections import Counter, defaultdict
 from itertools import combinations, pairwise
@@ -19,7 +20,7 @@ import next_gap as parent
 FS = 60_000
 FILTER = signal.butter(4, [3000, 20000], fs=FS, btype="bandpass", output="sos")
 AUDIO = Path(__file__).with_name("early-audio.sha256")
-parent.FILES.update({path: sha for sha, path in map(str.split, AUDIO.read_text().splitlines())})
+HASH = {path: sha for sha, path in map(str.split, AUDIO.read_text().splitlines())}
 
 
 def pulse(audio, t, width=2):
@@ -60,20 +61,28 @@ def check_pair(rec, a, b, audio, fields):
         print("width_ms", width, first, second, "same", common(second),
               "decoys", dict(Counter(controls)))
 
+    def strongest(start, end):
+        return int(start + np.argmax(abs(audio[start:end])))
+
     for t, u in zip(a.clicks[-3:], b.clicks[-3:]):
         i, j = sorted([round(t*FS), round(u*FS)])
         mid = (i+j)//2
-        def strongest(start, end):
-            return int(start + np.argmax(abs(audio[start:end])))
         x, y = [strongest(k-60, k+61) for k in (i, j)]
         left = strongest(i-60, min(i+61, mid+1))
         right = strongest(max(j-60, mid+1), j+61)
         amps = abs(audio[[left, right]])
-        print("raw", i, j, "±1ms", x, y, "split", left, right,
+        print("raw", i, j, "+/-1ms", x, y, "split", left, right,
               "ratio", f"{min(amps)/max(amps):.4f}")
 
 
-def read(root, rec, audio, inventory):
+def read(root, rec, inventory):
+    path = f"S04/{rec}.flac"
+    with (root / path).open("rb") as f:
+        if hashlib.file_digest(f, "sha256").hexdigest() != HASH[path]:
+            raise ValueError(f"Check release of {path}")
+    info = sf.info(root / path)
+    if (info.samplerate, info.channels, info.subtype) != (FS, 1, "PCM_16"):
+        raise ValueError(f"Expected 60 kHz mono PCM16 for {rec}")
     sheet = xlrd.open_workbook(str(parent.checked(root, f"S04/{rec}.xls"))).sheet_by_index(0)
     fields = {i+1: sheet.row_values(i) for i in range(1, sheet.nrows)}
     calls = {}
@@ -86,7 +95,7 @@ def read(root, rec, audio, inventory):
             bad[row].add("size/order")
         for t in ts:
             k = round(t * FS)
-            if not 0 <= k < len(audio):
+            if not 0 <= k < info.frames:
                 bad[row].add("range")
             samples[k].append(row)
     for rows in samples.values():
@@ -98,7 +107,7 @@ def read(root, rec, audio, inventory):
     for a, b in combinations((c for c in calls.values() if c.wearer), 2):
         if max(a.start, b.start) < min(a.clicks[-1], b.clicks[-1]):
             overlap.update([a.row, b.row])
-            check_pair(rec, a, b, audio, fields)
+            check_pair(rec, a, b, sf.read(root / path)[0], fields)
     inventory["overlap_rows"] += len(overlap)
     return calls, fields, bad, overlap
 
@@ -111,12 +120,43 @@ def remeasure(case, peaks):
                            case.bounded, case.isolated)
 
 
-def audit(root, rec, counts, inventory, diagnostics, groups, details):
+def distinguish(peaks, first, second):
+    a, b, x, y = [peaks[r, i][1] for r in (first, second) for i in (1, 2)]
+    within = min(match(a, b), match(x, y))
+    across = max(match(s, t) for s in (a, b) for t in (x, y))
+    return within >= .65 and across < .55, within, across
+
+
+def other_views(catalog):
+    """Conservative #5-style screen for 140a vs 140b, before excluding any sheets."""
+    tags = defaultdict(list)
+    for rec, (calls, *_) in catalog.items():
+        for r, c in calls.items():
+            tags[rec[:6]].append((rec, r, np.diff(c.clicks)))
+    flagged = set()
+    for rec, r, a in tags["sw140a"]:
+        for other, j, b in tags["sw140b"]:
+            if len(a) == len(b) and np.max(abs(a-b)) <= .002 + 1e-9:
+                print("cross-tag", rec, r, other, j)
+                flagged.update([(rec, r), (other, j)])
+    return flagged
+
+
+def remaining_checks(groups):
+    for label in ("screen", "unflagged"):
+        cases = groups[label]
+        print("distinct-shape test", label, "cases", len(cases),
+              "A-B", sum(c in groups["source"] for c in cases),
+              "B-B", sum(c in groups["same"] for c in cases),
+              "both", sum(c in groups["same"] and c in groups["source"] for c in cases))
+    for tag in ("sw140a", "sw140b"):
+        groups[tag] = [c for c in groups["screen"]
+                       if c.day == "20180523" or c.record.startswith(tag)]
+
+
+def audit(root, rec, data, cross, counts, inventory, diagnostics, groups, details):
     day = "20180523" if rec.startswith("sw143") else "20180520"
-    audio, fs = sf.read(parent.checked(root, f"S04/{rec}.flac"))
-    if fs != FS or audio.ndim != 1:
-        raise ValueError(f"Expected 60 kHz mono for {rec}")
-    calls, fields, bad, overlap = read(root, rec, audio, inventory)
+    calls, fields, bad, overlap = data
     if not {d[1] for d in fields.values()} <= {0, 1}:
         inventory["blank_rows"] += len(calls)
         return
@@ -127,6 +167,8 @@ def audit(root, rec, counts, inventory, diagnostics, groups, details):
     if not cases:
         return
 
+    audio, _ = sf.read(root / f"S04/{rec}.flac")
+    limits = set()
     marks = {(r, i): t for r, c in calls.items() for i, t in enumerate(c.clicks, 1)}
     peaks = {key: pulse(audio, t) for key, t in marks.items()}
     multiplicity = Counter(k for k, _ in peaks.values() if k is not None)
@@ -138,7 +180,12 @@ def audit(root, rec, counts, inventory, diagnostics, groups, details):
                 bad[r].add(f"weak{i}")
             elif multiplicity[k] > 1:
                 bad[r].add(f"shared{i}")
-            diagnostics[day]["openings_marks"] += 1
+            center = round(marks[r, i]*FS)
+            raw = audio[center-120:center+121]
+            if min(raw) == -1 or max(raw) == 32767/32768:
+                limits.add(r)
+                diagnostics[day]["at_limit"] += 1
+            diagnostics[day]["opening_marks"] += 1
             diagnostics[day]["located"] += int(k is not None)
             diagnostics[day]["shared"] += int(k is not None and multiplicity[k] > 1)
             for ms in (-50, 50):
@@ -161,15 +208,23 @@ def audit(root, rec, counts, inventory, diagnostics, groups, details):
         if not reasons:
             groups["screen"].append(case)
             groups["remeasured"].append(remeasure(case, peaks))
-            a, b, x, y = [peaks[r, i][1] for r in rows[-2:] for i in (1, 2)]
-            within = min(match(a, b), match(x, y))
-            across = max(match(s, t) for s in (a, b) for t in (x, y))
-            if within >= .65 and across < .55:
+            at_limit = bool(limits.intersection(rows))
+            matched = any((rec, r) in cross for r in rows)
+            diagnostics[day]["limit_cases"] += int(at_limit)
+            diagnostics[day]["cross_cases"] += int(matched)
+            if not (at_limit or matched):
+                groups["unflagged"].append(case)
+            if distinguish(peaks, rows[1], rows[-1])[0]:
+                groups["same"].append(case)
+            passes, within, across = distinguish(peaks, *rows[-2:])
+            if passes:
                 groups["source"].append(case)
                 if case.lag > 100 + 1e-8:
                     groups["lead"].append(case)
             if details:
-                print("correlation", rec, *rows[-2:], f"{within:.4f}", f"{across:.4f}")
+                print("correlation", rec, *rows[-2:], f"{within:.4f}", f"{across:.4f}",
+                      "A-B", passes, "B-B", case in groups["same"],
+                      "limit", at_limit, "cross", matched)
         if details:
             print("slot", day, rec, *rows, "lead_ms", f"{case.lag:.3f}",
                   "errors_ms", *(f"{x:.5f}" for x in case.errors()), reasons or "kept")
@@ -255,12 +310,16 @@ if __name__ == "__main__":
     counts, diagnostics = defaultdict(Counter), defaultdict(Counter)
     inventory = Counter()
     groups = defaultdict(list)
-    for path in sorted(parent.FILES):
-        if path.startswith("S04/") and path.endswith(".xls"):
-            audit(args.root, Path(path).stem, counts, inventory, diagnostics, groups, args.details)
+    catalog = {Path(p).stem: read(args.root, Path(p).stem, inventory)
+               for p in sorted(parent.FILES) if p.startswith("S04/") and p.endswith(".xls")}
+    cross = other_views(catalog)
+    for rec, data in catalog.items():
+        audit(args.root, rec, data, cross, counts, inventory, diagnostics, groups, args.details)
+    remaining_checks(groups)
     print("inventory", dict(inventory))
     for day, counter in sorted(counts.items()):
         print(day, dict(counter), dict(diagnostics[day]))
-    for name in ("parent", "no overlap", "timing", "screen", "remeasured", "source", "lead"):
+    for name in ("parent", "no overlap", "timing", "screen", "remeasured", "source", "lead",
+                 "unflagged", "sw140a", "sw140b"):
         report(name, groups[name])
     challenge(groups["screen"])
