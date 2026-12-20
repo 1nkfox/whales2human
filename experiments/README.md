@@ -221,7 +221,7 @@ curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relation
 
 Fit once on the same 114 turns (cue coefficient **+0.053707**). The
 six later S01 dates are already used; S14 `103a` is reported separately.
-Read `Whale` and check `Focal` on that tag only. At 12.5 Hz, take six
+Use S14 roles for forecasting on that tag only. At 12.5 Hz, take six
 samples ending at `floor(12.5 × (TsTo − lag))` for each lag of 1 and 6 s.
 The additional sensor files have no release flag. We require finite data
 and assume that the tag was still attached. We checked the following
@@ -232,6 +232,17 @@ values independently with decimal times and augmented least squares.
 | Later S01 | 24 | 18.3169 / 102.5896 / 95.3036 |
 | Within those 24, two-tag candidates | 5 | 6.7564 / 181.2990 / 181.8061 |
 | S14 only | 1 | 49.3361 / 78.3278 / 111.7538 |
+
+For the [revised movement comparison](../theories/failed/recipient-pace.md#may-12-clock-check),
+add `--s14-clock` to the transfer command. This requires the same files.
+The 52 `clock` lines give REC, S01 and S14 line numbers and starts in
+seconds. Check `Focal` against `Whale` on both S14 tags. Keep S01 roles
+on `sw133a`; subtract **7,446.3355 s** for its 10 Hz sensor lookup only.
+`motion` gives cue line, clock, depth, pitch and both changes. Expect
+**18.3169 / 133.1726 / 128.1301** on the same 24. A separate calculation
+translated all `sw133a` clicks to S14 time, rebuilt successive wearer
+starts and matched the predictions and all five date omissions. Both
+`133b` and `134a` already used their recorded 12.5 Hz rates.
 
 `link` shows the three S01 lines and their matches as `line:role` or `-`.
 For each anchored pair, `displaced` counts matches in bins −10 to −1 and

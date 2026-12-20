@@ -154,7 +154,7 @@ def competing(calls):
     return collisions
 
 
-def select(day, tag, calls, sensors, disputed):
+def select(day, tag, calls, sensors, disputed, motion_offset=0):
     """Issue at most once per wearer start, before checking follow-up."""
     by_rec, collisions = defaultdict(list), competing(calls[tag])
 
@@ -182,7 +182,7 @@ def select(day, tag, calls, sensors, disputed):
                 log[cue.row] = "no-history"
             elif not clean(recent[-1], t - 1) or alike(recent[-1], cue):
                 log[cue.row] = "ambiguous-history"
-            elif (motion := movement(sensors[tag], t)) is None:
+            elif (motion := movement(sensors[tag], t - motion_offset)) is None:
                 log[cue.row] = "no-motion"
             elif recent[-1].row in used:
                 log[cue.row] = "repeat"
@@ -409,14 +409,15 @@ def audit_pairs(rows, cohort, calls, sensors, disputed, details):
     return passed["margin"]
 
 
-def collect(label, cohort, index, inputs, details):
+def collect(label, cohort, index, inputs, details, offsets=None):
     calls, sensors, disputed = inputs
     chosen = [c for tags in cohort.values() for c in calls[tags[index]]]
     print(f"{label}: {len(chosen)} calls, {sum(len(c.times) for c in chosen)} clicks, "
           f"{len({c.rec for c in chosen})} REC, {sum(c.role == 1 for c in chosen)} wearer")
     rows, log = [], {}
     for day, tags in cohort.items():
-        cases, decisions = select(day, tags[index], calls, sensors, disputed)
+        offset = (offsets or {}).get(tags[index], 0)
+        cases, decisions = select(day, tags[index], calls, sensors, disputed, offset)
         rows.extend(cases)
         log.update(decisions)
         print(day, tags[index], len(decisions), "other starts:", len(cases), "scored")
@@ -427,18 +428,56 @@ def collect(label, cohort, index, inputs, details):
     return rows
 
 
-def sample(root, label, cohort, source, details):
+def clock_check(root, inputs, details):
+    """Match without using starts or roles, then check the offset reported in #79 and #295."""
+    calls, sensors, _ = inputs
+    table, _, _ = read_inputs(root, {"2016-05-12": ("133a",)}, RETAGGED, audit=True)
+    original, retagged = calls["133a"], table["133a"]
+    trace, rate2 = sensors["133a"]
+    last = np.flatnonzero(trace[:, 0] > 20)[-1] * (2 * SECOND) // rate2
+    print("133a/133b Hz", rate2 / 2, sensors["133b"][1] / 2, "last >20 m", last / SECOND)
+    pairs = {}
+    for c in original:
+        candidates = [r for r in retagged if c.rec == r.rec and len(c.times) == len(r.times)
+                      and all(abs((b-a) - (v-u)) <= SECOND // 1000
+                              for a, b, u, v in zip(c.times, c.times[1:], r.times, r.times[1:]))]
+        if len(candidates) != 1:
+            raise ValueError(f"Ambiguous clock match: {c.row}")
+        pairs[c] = candidates[0]
+        if details:
+            print("clock", c.rec, c.row, pairs[c].row, f"{c.start / SECOND:.4f}",
+                  f"{pairs[c].start / SECOND:.4f}")
+    offsets = {c.start - r.start for c, r in pairs.items()}
+    if not (len(pairs) == len(set(pairs.values())) == len(retagged) == 52
+            and offsets == {74_463_355_000}):
+        raise ValueError("Check sw133a alignment")
+    for label, rows in (("S01", original), ("S14", retagged)):
+        elapsed = [c.start / SECOND - int(c.rec.split("_")[-1]) for c in rows]
+        print(label, "starts after last >20 m", sum(c.start > last for c in rows),
+              f"start minus REC suffix {min(elapsed):.4f} to {max(elapsed):.4f} s")
+    print("sw133a: 52 unique matches; subtract 7446.3355 s for movement only")
+    return {"133a": offsets.pop()}
+
+
+def sample(root, label, cohort, source, details, s14_clock=False):
     inputs = read_inputs(root, cohort, source, audit=True)
-    calls, _, disputed = inputs
+    calls, sensors, disputed = inputs
     print(label, sum(map(len, calls.values())), "calls;", len(disputed), "disputed wearer rows")
-    rows = collect("selected", cohort, 0, inputs, details)
+    offsets = clock_check(root, inputs, details) if s14_clock else {}
+    rows = collect("selected", cohort, 0, inputs, details, offsets)
+    for r in rows:
+        tag = r.cue.rec[2:6]
+        if tag in offsets:
+            original = movement(sensors[tag], r.cue.start)
+            for name, motion in (("S01", original), ("S14", r.history[-4:])):
+                print("motion", r.cue.row, name, *(f"{v:.8f}" for v in motion))
     paired = audit_pairs(rows, cohort, *inputs, details) if source == DIALOGUES else set()
     return rows, paired
 
 
-def transfer(root, details):
+def transfer(root, details, s14_clock=False):
     train, _ = sample(root, "development", TAGS, DIALOGUES, details)
-    later, paired = sample(root, "spent", SPENT, DIALOGUES, details)
+    later, paired = sample(root, "spent", SPENT, DIALOGUES, details, s14_clock)
     extra, _ = sample(root, "S14", EXTRA, RETAGGED, details)
     if len(train) != 114:
         raise ValueError("Unexpected change to the training set")
@@ -479,8 +518,11 @@ if __name__ == "__main__":
     parser.add_argument("root", type=Path, help="directory containing S01/ and S06/")
     parser.add_argument("--details", action="store_true", help="show row decisions and errors")
     parser.add_argument("--transfer", action="store_true", help="audit pairs and test later dates; needs S14")
+    parser.add_argument("--s14-clock", action="store_true", help="use S14 time for sw133a movement only")
     args = parser.parse_args()
+    if args.s14_clock and not args.transfer:
+        parser.error("--s14-clock requires --transfer")
     if args.transfer:
-        transfer(args.root, args.details)
+        transfer(args.root, args.details, args.s14_clock)
     else:
         main(args.root, args.details)

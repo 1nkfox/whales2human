@@ -210,7 +210,9 @@ in these inputs.
 We fitted both models once on the 114 original returns, then applied them
 unchanged. The six [previously scored dates](dive-state.md) in S01 were
 used here only as a stress test. Five supplied a measurable return.
-The five paired turns above are part of the 24.
+The five paired turns above are part of the 24. This table preserves
+the original S01 time lookup. **Use the [clock check](#may-12-clock-check)
+below for the revised movement comparison.**
 
 | Date | Turns | Repeat | History | History + cue | Saving vs history | Saving omitting date |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -244,6 +246,44 @@ Of six forecasts, four lacked a marked return and one return was short.
 The only scored triple (S14 lines 3209/3211/3212) gave **49.34 ms** error
 repeating, **78.33** using history and **111.75** adding the cue. We count
 this date as used. One return cannot establish generalization.
+
+### May 12 clock check
+
+**One return carries an entire date.** Changing which movement samples
+we read for that return raised the cue model's mean error from 95.30 to
+128.13 ms. Repeating the previous opening still gave 18.32 ms.
+
+After scoring, [@antonakulov in #295](https://github.com/DenisSergeevitch/whales2human/pull/295)
+and [@HiGal's earlier #79](https://github.com/DenisSergeevitch/whales2human/pull/79)
+alerted us to two clocks for `sw133a`. Following our
+[check plan](../../experiments/recipient-pace-transfer.md#clock-check-for-2016-05-12--2026-12-21),
+we matched all 52 [S01](../../SOURCES.md#s01-dominica-dialogues) calls in
+eight segments one-to-one with [S14](../../SOURCES.md#s14-retagged-dialogues)
+by recording, click count and every gap within 1 ms. Every S01 start
+was **7,446.3355 s later**. Starts minus the segment name's numerical
+suffix ranged from 7,450.13 to 7,503.66 s in S01 and 3.80 to 57.32 s in S14.
+The last [S06](../../SOURCES.md#s06-depth-and-posture) sample deeper than
+20 m was at 23,709.3 s. On S01 time 45 starts came later; on S14 time
+none did. This favors S14 for movement. Neither check establishes the
+release time or exact synchronization.
+
+For S01 lines 3620/3622/3624 (S14 3714/3716/3718), look up movement
+at cue time **20,279.5839** instead of **27,725.9194** s, using the
+same trailing windows. Depth and pitch are in metres and radians;
+changes span five seconds. The observed opening lasted 308.8333 ms.
+
+| Clock | Depth | Pitch | Depth change | Pitch change | History forecast (error), ms | With cue (error), ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| S01 | −0.10 | +1.108 | −0.02 | −0.0005 | 361.77 (52.93) | 365.50 (56.67) |
+| S14 | 99.74 | −1.361 | +5.23 | −0.0384 | 514.68 (205.85) | 529.63 (220.80) |
+
+Repetition predicted 319.14 ms (error 10.31) on both clocks. S01 roles,
+acoustic intervals, all exclusions, the other 23 returns, the `sw103a`
+check and both training fits stayed fixed. Equal-date history error rose
+from 102.59 to 133.17 ms; adding the cue saved **5.04 ms** (8/32 flips).
+Omitting 2016-05-12 still saves 10.04 ms; omitting 2016-05-13 now saves
+only 0.18 ms. The same 23/24 turns favor repetition. This sensitivity
+check on a spent date leaves the transfer inconclusive.
 
 **Next test:** on new encounters with synchronized tags and independently
 tracked callers, freeze a forecast before the second start. Test separately
