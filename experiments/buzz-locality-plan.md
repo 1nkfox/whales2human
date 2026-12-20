@@ -99,3 +99,18 @@ Transfer uses the original training fit throughout. A synthetic pair
 confirmed the 60 s lead boundary, missing histories, uniform flags and
 exclusion of B's current strokes and later A marks. The constant-logit
 check with three starts in four returned the expected log(3) optimum.
+
+## After development and before 2019
+
+[First scorer](https://github.com/Waland2/whales2human/commit/25e9f347878afc7245d96a1082aa6f0a3dab7193).
+96/660 starts, equal-group log loss .46539136 B alone, .46823922 context,
+.47157741 cue. All three groups lost. Deepest-first .47364445.
+7,563/8,000 offsets tied or beat alignment. The longer gap, ending depth
+and older A checks also lost on average. Keep all criteria and forecasts.
+
+One extra diagnostic because rotating across all twenty minutes can
+disagree with the buzz totals the baseline knows. Cycle within the first
+three five-minute blocks and within the first four minutes of the last
+block, leaving the last start flag fixed. Use offsets 0–19 modulo each
+length, shared within experiment. This preserves every A start summary
+in context. It can still break runs and is descriptive only.

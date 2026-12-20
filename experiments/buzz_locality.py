@@ -89,12 +89,17 @@ def context(a, j, depth):
 
 def contrast(depths, flags, depth):
     k = 1 / (1 + ((depths - depth) / 100)**2)
-    # One row per cyclic offset. Last row is a separate depth-only decoy.
+    # Same offset across all windows of an experiment in each control.
     index = np.arange(20)
     shifted = flags[(index - index[:, None]) % 20]
+    # Preserve all the buzz predictors already in context. Rotate 5,5,5,4,1.
+    local = shifted.copy()
+    for start, size in [(0, 5), (5, 5), (10, 5), (15, 4), (19, 1)]:
+        offsets = (np.arange(size) - index[:, None]) % size
+        local[:, start:start+size] = flags[start + offsets]
     deepest = np.zeros(20)
     deepest[np.argsort(-depths, kind="stable")[:int(flags.sum())]] = 1
-    marks = np.vstack([shifted, deepest])
+    marks = np.vstack([shifted, local, deepest])
     return marks @ k / flags.sum() - (1 - marks) @ k / (20 - flags.sum())
 
 
@@ -229,12 +234,13 @@ def score(train, test, details=False):
     print("overall", bound(z, c, y, weights / len(table)))
     gains = np.array(table)[:, 1] - np.array(table)[:, 2]
     print("gain dropping each", np.round((gains.sum() - gains) / (len(gains)-1), 8))
-    null = np.array([0.])
-    for part in shifts:
-        null = np.add.outer(null, part).ravel()
-    null /= len(shifts)
-    print("rotations <= real", sum(null <= cue + 1e-14), "/", len(null),
-          "loss quantiles", np.round(np.quantile(null, [.025, .5, .975]), 8))
+    for label, start in [("rotations", 0), ("within blocks", 20)]:
+        null = np.array([0.])
+        for part in shifts:
+            null = np.add.outer(null, part[start:start+20]).ravel()
+        null /= len(shifts)
+        print(label, "<= real", sum(null <= cue + 1e-14), "/", len(null),
+              "loss quantiles", np.round(np.quantile(null, [.025, .5, .975]), 8))
 
 
 if __name__ == "__main__":
