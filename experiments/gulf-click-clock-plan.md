@@ -78,3 +78,24 @@ to this test. Never split by device within an encounter.
   Do not reinterpret a failed clock as evidence about interaction.
   Reproduce with python3 -I experiments/gulf_click_clock.py using
   the two external PDFs (Hildebrand and Miller).
+
+## Timing audit, before forecasts · T-180
+
+[PR #180](https://github.com/DenisSergeevitch/whales2human/pull/180).
+Reading native JPEG rows using green channel predominance and a dark
+scanline within each band gives 12, 9 and 10 runs on 254a/b/c,
+10 and 17 on 165a/b. Only 254b/c and 165b pass the boundaries.
+The five red 165b bouts agree within five minutes at all ten edges.
+165a has no plotted black ink anywhere in the experiment. Split at
+17:31 after the 30-minute ramp. Thus there cannot be **two** eligible
+dates. Keep the 254b/c comparison and the failed-clock stress tests.
+
+Restrict primary coverage also to the intersection with actual field
+bounds. Treat a clipped opening as left censored. Do not shift the
+field bounds to recover cases. Use the complete plotted bars for the
+two original stress tests. Shift only the donor when checking ±1 pixel.
+Require nonblack right boundary inside B's five-column horizon even
+if the whale starts again. Use direct joint coverage at prediction
+time. Report a scan threshold sensitivity via luminances 64 and
+100 around the primary 80, with ages retrained in each. Assess the
+effect of edges from the diagram, not sensor resolution.
