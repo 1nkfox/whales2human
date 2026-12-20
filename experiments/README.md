@@ -767,7 +767,9 @@ layers.txt each lag tuple gives count, counts strictly below 0.3,
 0.6 and 1 s and median seconds. Segment and layer lines show hits,
 then comparisons, median ratio and ratio with that group removed.
 CSV row numbers include the header. Expect 68/77 and 49/77 identical
-successors. No manual matching.
+successors for first free and recent reuse. Both follow-up rules give
+77/77 and 15/77 below 0.6 s. Highest active plus one including touches
+gives 5,731/5,731 labels vs 5,729 under strict overlap. No manual matching.
 
 An independent check using positional fields from the Drive CSV,
 integer opening thresholds, a fixed list of candidate layer numbers

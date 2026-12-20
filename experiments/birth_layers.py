@@ -87,6 +87,10 @@ def label(rows, policy):
     for r in rows:
         if policy == "recorded":
             k = r.label
+        elif policy in ("highest", "strict"):
+            # Follow-up to #159. Lower gaps in the numbering remain unused.
+            minimum = r.start + (policy == "strict")
+            k = 1 + max((j for j, t in ends.items() if t >= minimum), default=0)
         else:
             free = [j for j in ends if ends[j] <= r.start]
             if not free:
@@ -180,5 +184,5 @@ if __name__ == "__main__":
             out.write(data)
     segments = parse(data)
     original = score(segments, "recorded")
-    for policy in ("first", "recent"):
+    for policy in ("first", "recent", "highest", "strict"):
         compare(original, score(segments, policy))

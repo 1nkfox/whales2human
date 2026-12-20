@@ -1,6 +1,13 @@
 # T03 · How much can timing tell us about the next marked call?
 
-**Timing alone recovers 68 of 77 next rows, but too many short gaps.**
+**One timing rule reproduces all 77 successors and all 15 short gaps.**
+The planned first-free rule recovered only 68 of the 77 successors.
+A review follow-up reproduces @GusevV1987’s earlier
+[#159](https://github.com/DenisSergeevitch/whales2human/pull/159)
+on the same rows. The annotations cannot independently verify
+continuing caller identity.
+
+## Planned first-free comparison
 After a correctly forecast ending, the recorded track resumed in less
 than 0.6 seconds in 15/77 cases. Assigning each call to the first free
 track gave 20/78. The difference of 6.16 percentage points fails the
@@ -13,9 +20,9 @@ The [S05 workbook](../../SOURCES.md#s05-birth-encounter) from Yaniv
 Aluma and colleagues exports to the **exact** Haifa CSV bytes. Skip
 the title, keep every column and write the active sheet as CSV with
 CRLF. [Replay](../../experiments/README.md#birth-layers) works without
-Drive. We obtained both files and checked equality. This supplies
-the S05 calculation left open in the [#222 draft](https://github.com/DenisSergeevitch/whales2human/pull/222).
-It does not check that draft's S01 results.
+Drive. We obtained both files and checked equality. [#222](https://github.com/DenisSergeevitch/whales2human/pull/222)
+now reports the same S05 counts, 15/77 and 939/5,546. This check
+covers only S05.
 
 One birth encounter on 8 July 2023, 17 separate recording segments,
 5,731 rows. No independent date, no training or held-out test.
@@ -29,7 +36,7 @@ to measure the subsequent gap, so this is a retrospective audit.
 ## Which track gets reused?
 
 Follow the next row with the same SegmentWhale in the same segment.
-Recalculate twice ignoring every label. In start and CSV row order,
+The plan tried two rules ignoring every label. In start and CSV row order,
 use the lowest free track number, or the track freed most recently,
 creating one only when all are busy. Both controls see complete
 annotated spans, including any echoes or conflicting marks. The first
@@ -57,7 +64,7 @@ number of answers.
 
 Comparison anchors have at least three clicks and no issued W01
 forecast. Exclude five forecast misses and one shorter row. Across
-all rows the three assignments leave 103, 87 and 87 track ends
+all rows the three original assignments leave 103, 87 and 87 track ends
 and exclude 0, 2 and 3 nonpositive gaps respectively. Do not bridge
 those gaps. Divide each followed hit's gap by the median comparison
 gap on that track in that segment. Every such hit had a reference.
@@ -67,7 +74,31 @@ The first-free control clears the common-score (77 ≥ 50), successor
 (88% ≥ 80%) and ratio (difference 0.026 ≤ 0.10) tests. Recent reuse
 also misses the successor and ratio limits.
 
-## Where the count changes
+## Follow-up after review
+
+We had described 68/77 as a limit of timing alone. That describes
+only first free. As [#159](https://github.com/DenisSergeevitch/whales2human/pull/159)
+showed for the labels, process each recording in onset order with CSV
+row as tie-breaker. Round starts and individual intervals to nanoseconds.
+Assign **one more than the highest still-active number**, defaulting
+to 1 if none are active. A call ending exactly at the new start is
+still active. For example, if only track 2 remains active, first free
+assigns 1 and this rule assigns 3. Use complete marked spans.
+
+| Follow-up | Identical labels | Same successors | Short gaps under 0.6 s | Median ratio |
+| --- | ---: | ---: | ---: | ---: |
+| Highest active + 1 | 5,731/5,731 | 77/77 | 15/77 | 1.01886 |
+| Exclude touching ends | 5,729/5,731 | 77/77 | 15/77 | 1.01886 |
+
+The review supplied the expected result. The exact reconstruction
+also preserves all 78 switch decisions and the two censored hits.
+A separate scan over all previous rows, using integer thresholds
+and comparing to the labels only afterwards, confirmed both counts.
+Strict overlap changed CSV rows 639 and 4091. This is a retrospective
+property of the table. It cannot establish how the marks were made
+or whether the next marked row came from the same whale.
+
+## Where the planned first-free count changes
 
 - In CETI23-292, CSV row 4373 leads to row 4379 after 3.36261 s
   under the recorded label and to row 4375 after 0.22950 s under
