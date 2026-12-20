@@ -117,11 +117,13 @@ At a one-second margin the gain reverses to −.00272153. The separate
 prints four blocks, 19 returns and 1 match vs 1.333333 under rotation.
 Only one block can change that count. Of 270 offset combinations, 240
 tie or beat it. The planned multi-date model rotation remains unavailable.
-The independent
-checker reproduces both sets of triples and probabilities using Decimal
-timestamps and an augmented least-squares design. All detailed rows are
-locators in the original dataset (header is row one), followed by derived
-labels and probabilities. Both tests are exploratory on reused dates.
+The independent checker reproduces both sets of triples and probabilities
+using Decimal timestamps and an augmented least-squares design. It also
+shifts the returns instead of the cues and combines the four frequency
+tables. Expect `1 observed, 4/3 expected, 240/270 tied or higher`. The
+checker verifies the overall mean from the split counts in each group.
+Detailed case rows give source locators (header is row one), derived labels
+and probabilities. Both tests are exploratory on reused dates.
 
 ## Contributions
 

@@ -7,8 +7,9 @@ the primary implementation. Run with the same pinned S01 CSV.
 import csv
 import hashlib
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from decimal import Decimal as D
+from fractions import Fraction
 from itertools import combinations
 from pathlib import Path
 
@@ -33,8 +34,38 @@ def opening(g):
     return 'other'
 
 
+def check_alignments(blocks):
+    """Shift the returns, then combine frequency tables across mixed blocks."""
+    totals = Counter({0: 1})
+    expected = Fraction()
+    observed = 0
+    for (rec, role, start), block in sorted(blocks.items()):
+        _, _, cues, returns = zip(*sorted(block))
+        if len(set(cues)) < 2:
+            continue
+        n = len(block)
+        expected += Fraction(sum(cues) * sum(returns), n)
+        hits = [sum(a and b for a, b in zip(cues, returns[k:] + returns[:k]))
+                for k in range(n)]
+        observed += hits[0]
+        frequency = Counter(hits)
+        print(f'  {rec} role {role} bin {start}s observed {hits[0]}, '
+              f'offsets by match count {dict(sorted(frequency.items()))}')
+        combined = Counter()
+        for count, ways in totals.items():
+            for extra, shifts in frequency.items():
+                combined[count + extra] += ways * shifts
+        totals = combined
+    mean = Fraction(sum(k * v for k, v in totals.items()), totals.total())
+    if mean != expected:
+        raise ValueError('Rotation mean disagrees with the marginal split counts')
+    tail = sum(v for k, v in totals.items() if k >= observed)
+    print(f'Post hoc: {observed} observed, {expected} expected, {tail}/{totals.total()} tied or higher')
+
+
 def check(path):
-    assert hashlib.sha256(path.read_bytes()).hexdigest() == '1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2'
+    if hashlib.sha256(path.read_bytes()).hexdigest() != '1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2':
+        raise ValueError('S01 bytes do not match SOURCES.md')
     records, by_tag = defaultdict(list), defaultdict(list)
     with path.open(newline='', encoding='utf-8-sig') as f:
         for number, row in enumerate(csv.DictReader(f), 2):
@@ -69,6 +100,7 @@ def check(path):
                     if b[3] == '1' and b[7] is not None and similar(a,b):
                         bad.update((a[0],b[0]))
     print(f'Flagged {len(bad)}; cross-REC same-tag duplicate rows {len(same_tag_duplicates)}')
+    blocks = defaultdict(list)
     for broaden in (False, True):
         rows = []
         for rec, calls in records.items():
@@ -99,6 +131,9 @@ def check(path):
                 feature += counts+fractions+[cue[6]-cue[4]]
                 if broaden:
                     feature += [prior[7]=='regular',prior[7]=='split']
+                    bin_start = ((cue[6] - cue[4]) // D('.2')) * D('.2')
+                    blocks[rec, cue[3], bin_start].append(
+                        (cue[4], cue[0], cue[7] == 'split', target[7] == 'split'))
                 rows.append((GROUP[cue[2]],prior[0],cue[0],target[0],cue[7]=='split',target[7]=='split',feature))
         print(f'\n{"Broadened" if broaden else "Primary"}: {len(rows)} cases; duplicate rows used '
               f'{len({r[i] for r in rows for i in (1,2,3)} & same_tag_duplicates)}')
@@ -128,6 +163,7 @@ def check(path):
             print(f'  Brier {np.mean(errors):.8f}')
         for r,p,q in zip(rows,*predictions):
             print(f'case {r[1]} {r[2]} {r[3]} {int(r[4])} {int(r[5])} {p:.8f} {q:.8f}')
+    check_alignments(blocks)
 
 
 if __name__ == '__main__':
