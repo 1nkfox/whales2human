@@ -29,6 +29,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [#82](https://github.com/DenisSergeevitch/whales2human/pull/82) | [T-82](theories/failed/later-repertoire.md) | Reuse [S01](#s01-dominica-dialogues) from W04 with [S82R](#s82r-recording-identifiers) to identify companions and forecast the next observed date, keys 1–4930. |
 | 2026-12-20 | @vezmenov · [#87](https://github.com/DenisSergeevitch/whales2human/pull/87) | [T02](theories/current/close-lead.md) | Reuse [S09](#s09-whalesonic) from F01 for synchronized peaks, station tracks and local lags. Match [S87M](#s87m-norway-annotations) WAV and human boxes to the original December file. |
 | 2026-12-20 | @vezmenov · [#95](https://github.com/DenisSergeevitch/whales2human/pull/95) | [T-95](theories/failed/shared-foraging.md) | Reuse [S23](#s23-norway-sonar-states) from [#89](https://github.com/DenisSergeevitch/whales2human/pull/89), fit on nine other tags, align three simultaneous tags with [S95T](#s95t-norway-deployment-clocks) and forecast terminal buzz indicators. |
+| 2026-12-20 | @ormeilu · [#147](https://github.com/DenisSergeevitch/whales2human/pull/147) | [T01](theories/current/paired-data.md) | [S06](#s06-depth-and-posture), [S01](#s01-dominica-dialogues), [S147M](#s147m-mauritius), [S147C](#s147c-logger), [S05](#s05-birth-encounter) Reviewed archive coverage, F05 and the Mauritius and CETI methods for a paired-data protocol. No new recordings or outcomes. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -186,6 +187,14 @@ attachment times for 199a, b and c in Table 1, the description
 of focal click detection and the visual observation limits. No
 separate open article license assumed. Only derived summaries
 and original timing and forecast code are included.
+
+## S147M Mauritius
+
+**Olivier Adam, Adrien Yernaux, Marie Sauvêtre, Justine Ngosso Macky, Gregory Nuel and colleagues**, [Study of behaviours and emitted codas during sperm whales social interactions](https://doi.org/10.48465/fa.2020.1088), Forum Acusticum 2020, pp. 3225–3227, [HAL-03230838, submitted 26 May 2021](https://www.unoceandevie.com/wp-content/uploads/2025/04/6-Studyofbehavioursandemittedcodasduringsperm.pdf). Collection by MMCO, Longitude 181 and Label Bleu, behavioral coding by the study team. Methods only for the 2017–18 inventory question. Recording and annotation terms unverified. No redistribution.
+
+## S147C Logger
+
+**D. M. Vogt, J. DelPreto, M. Salino-Hugg and colleagues**, [An open-source bio-logger for studying cetacean behavior and communication](https://doi.org/10.1371/journal.pone.0337093), PLOS ONE 20, e0337093 (2025), published article, CC BY. Cited for audio and motion synchronization capabilities only. No claim about public access to paired deployments or reuse rights for any field data.
 
 ## Adding credit
 
