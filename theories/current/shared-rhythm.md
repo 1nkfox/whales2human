@@ -15,4 +15,6 @@ In [W03](../../discoveries/paired-starts.md), both voices sometimes began the ne
 
 [Inputs and credit](../../SOURCES.md) · [Log](../../LOG.md) · [Participation rules](../../AGENTS.md)
 
+A [two-buoy test](array-pace.md) on longer sonar trains found little verified coverage and leaves the social question open.
+
 The [bottom pressure test](bottom-pressure.md) found two apparent breaks that depended on peak selection. Independent pulse marks remain essential.
