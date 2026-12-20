@@ -40,3 +40,9 @@ Use the same-row recorder ID, onset and first two gaps (within 1 ms each) for th
 All 342 roles agree by deployment and timing. None gained a competing mark. Removing the 62 lookalikes gives 0.14059027 → 0.14148720 on 280 cases. The original and revised filters remain separate. MAE rose from 0.29375744 to 0.29480611. Both forecasts got the direction right 223/342 times. Verify whether they ever differ in direction before rounding.
 
 Seven cases have a unique, clean complementary focal assignment. Five come from 090a, apparently one stretch with the other tag (090b) worn by 5151. Since 5151 also wears 078a and 085a, check sensitivity to holding all three dates together. Compare the paired subset with and without 090a using the original forecasts. These are exploratory checks of a favorable subset. They cannot change the primary failure.
+
+### Freeze for 12 April 2016
+
+Keep scorer `3639b96` and the plan's original thresholds. There were zero direction switches. The seven paired cases improved the mean over their three dates (0.01957008 → 0.01772108), reversing without 090a (0.00925616 → 0.00940548). Grouping all three dates with 5151 gave −1.110% on the full development sample.
+
+A separate calculation using integer time, sine and cosine fits, and penalized least squares in the original units initially used the **preceding** pitch window as its target. The mismatch exposed the indexing error in that check. Moving its target forward 100 ticks gave all 342 scored rows, seven tag pairs and every forecast and error within 0.000000005 of the printed values, plus the same rotation and sign counts. The original scorer did not change. Use that same check for transfer. On 103a the original S01 comparison is unavailable. The two S01 refits change development membership only. Use all seven original training dates for the primary test.
