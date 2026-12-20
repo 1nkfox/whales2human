@@ -31,6 +31,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [#87](https://github.com/DenisSergeevitch/whales2human/pull/87) | [T02](theories/current/close-lead.md) | Reuse [S09](#s09-whalesonic) from F01 for synchronized peaks, station tracks and local lags. Match [S87M](#s87m-norway-annotations) WAV and human boxes to the original December file. |
 | 2026-12-20 | @vezmenov · [#95](https://github.com/DenisSergeevitch/whales2human/pull/95) | [T-95](theories/failed/shared-foraging.md) | Reuse [S23](#s23-norway-sonar-states) from [#89](https://github.com/DenisSergeevitch/whales2human/pull/89), fit on nine other tags, align three simultaneous tags with [S95T](#s95t-norway-deployment-clocks) and forecast terminal buzz indicators. |
 | 2026-12-20 | @vezmenov · [PR #5](https://github.com/DenisSergeevitch/whales2human/pull/5) | [T02 / #5](theories/failed/latest-gap.md) | Reuse [S01](#s01-dominica-dialogues) development dialogues and [S04](#s04-may-recordings) first worksheets from [W03](discoveries/paired-starts.md) sources. Score successive first gaps by local focal role, including alternate views and a disputed-sheet check. [Correction](theories/failed/latest-gap.md#checking-both-tags) checks complete gap vectors on both tags before choosing a view. May unchanged. No new external data. |
+| 2026-12-20 | @Waland2 · [#179](https://github.com/DenisSergeevitch/whales2human/pull/179) | [T-179](theories/failed/repeated-buzz.md) | Reuse [S148M](#s148m-norwegian-minute-records) from [#148](https://github.com/DenisSergeevitch/whales2human/pull/148), [S95T](#s95t-norway-deployment-clocks) for 2005 clock context and [S101T](#s101t-paired-tag-times) for 2017 cutoffs. Train on prior movement and buzz starts. Test vertical reversals and nearby matches on [S160W](#s160w-norway-2019-paired-tags) from [#160](https://github.com/DenisSergeevitch/whales2human/pull/160). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -197,6 +198,61 @@ attachment times for 199a, b and c in Table 1, the description
 of focal click detection and the visual observation limits. No
 separate open article license assumed. Only derived summaries
 and original timing and forecast code are included.
+
+## S101T Paired tag times
+
+**Frans-Peter Lam and the [3S-2017 cruise report team](https://publications.tno.nl/publication/34627071/pohdo8/TNO-2018-R10958.pdf)**,
+*The 3S-2017 Cruise report*, TNO 2018 R10958 (2018), all rights reserved.
+SHA-256 `1a3e36322a4ab6c0104925e7a4bc829a7347bf060e8b95fb05a7310462c50889`.
+[T-179](theories/failed/repeated-buzz.md) reuses the 182 and 186 pairs
+and the two first no-sonar session starts in Table 3.8 as training
+cutoffs. Follow [#101](https://github.com/DenisSergeevitch/whales2human/pull/101)
+for the ID and [#148](https://github.com/DenisSergeevitch/whales2human/pull/148)
+for the distinction between attachment and recording clocks. Link only.
+
+## S148M Norwegian minute records
+
+**Saana Isojunno**, [Sperm whale response to continous vs. pulsed sonar](https://doi.org/10.17630/73a5ddb2-78b0-4e99-a56b-6fc6c48e8a7b),
+University of St Andrews (2020), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Credit the [2005 field team](#s95t-norway-deployment-clocks), 3S crews,
+**Saana Isojunno, Paul J. Wensveen, Frans-Peter A. Lam, Petter H.
+Kvadsheim, Alexander M. von Benda-Beckmann, Lucía M. Martín López,
+Lars Kleivane, Eilidh M. Siegal and Patrick J. O. Miller** for collection,
+acoustic audits and sensor processing. [When the noise goes on](https://doi.org/10.1242/jeb.219741),
+*Journal of Experimental Biology* (2020).
+
+- [Field definitions](https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434259/README.txt)
+  SHA-256 `8606fbf638d88f5d49b99e3ed9c5ddeda60530c1aabe3a26ef2734bbcf49b1bd`.
+- [Manuscript_mtab_etab.Rd](https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd)
+  SHA-256 `966fe64865e55ed970cfd2e1cc54f271b9daa00dc8ae6b5764fcb9c5e06860bb`.
+  Reuse [#148](https://github.com/DenisSergeevitch/whales2human/pull/148)
+  for [T-179](theories/failed/repeated-buzz.md). Use mtab row names,
+  tag ID, Start_UTC, first depth, fl_rate and nBUZZ on sw05_199a/b/c
+  and sw17_182a/b and 186a/b. Align minutes, binarize starts, derive
+  histories and reversals, and fit the three training models.
+
+## S160W Norway 2019 paired tags
+
+**Paul J. Wensveen, Saana Isojunno, Petter H. Kvadsheim, Frans-Peter A.
+Lam, Charlotte Curé, Alexander M. von Benda-Beckmann and Patrick J. O.
+Miller**, [Distance matters to sperm whales](https://doi.org/10.1016/j.marpolbul.2025.117742),
+*Marine Pollution Bulletin* 214 (2025), 117742. Credit 3S-2019-OPS
+for deployments and identification and the study team for wearer
+click audits and movement processing. [Methods and Tables 1–2](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/31812/Wensveen_2025_MPB_Distance-matters-to-sperm-whales_CC.pdf?sequence=1),
+article [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+[Study release](https://github.com/PaulWens/sperm-whale-RL-v-Distance/tree/0a36e4c7cccc514bf19796b3ae5f087bda9d4904),
+`Supplementary_data.Rdata` SHA-256
+`aba021b76f73f759ac98bc435e85faaca4320812a3526502917365b6cbdbd7b8`.
+Checked field names against `Supplementary_code.R` at that revision.
+No separate repository license identified. Use original links only.
+[T-179](theories/failed/repeated-buzz.md) reuses the four experiments
+from [#160](https://github.com/DenisSergeevitch/whales2human/pull/160)
+and [#163](https://github.com/DenisSergeevitch/whales2human/pull/163).
+Use mtab row names, ind, datetime, depth_first, fluken, BUZZ_pres and
+fitBool_baseline for 241a/b, 244a/245a, 255b/c and 259a/b. The repeat
+classification, matches, reversal forecasts and controls are ours.
+No location data, source tables or third-party code redistributed.
 
 ## Adding credit
 

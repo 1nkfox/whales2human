@@ -164,3 +164,9 @@ maximal run of consecutive eligible rows on one B at a time, including
 singletons. Preserve all eight recipients or report the deletion as
 unsupported. Show the deletion containing 41869 and the full range.
 Use the same diagnostic on the primary sample.
+
+[Run deletion check](https://github.com/Waland2/whales2human/commit/4da47b6).
+Removing 41869–70 changed the subgroup gain to −.002843. All 339
+full-sample deletions lost. First baseline blocks gave −.003206.
+[Report](../theories/failed/repeated-buzz.md) the failure, including
+the sign change after dropping experiment 9. No further tuning.
