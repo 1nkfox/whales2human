@@ -58,3 +58,30 @@ Run `python3 -I experiments/overlap.py "$D" --details` then
 and pair dispositions, including missed breaks. Any further analyses
 will be logged separately. The next test needs independent source
 assignments and blind continuation marks on new days.
+
+## After the fixed-pair screen, before rematching
+
+All 24 and 181 complete pairs survived. In S05 I found 140 row pairs
+sharing ≥3 times at zero offset, none at the 20 decoy offsets. Six
+rows have the same five times. Such rows can remove one another
+*before* matching, by making each prefix look crowded. Stress-test
+selection on S05 only. Rerun the same matcher separately after
+
+- keeping the first, then the last row per identical full time vector
+  in each segment (different label choices),
+- withholding every row sharing any timestamp with another row.
+
+Keep the original labels, even when a number is skipped. Count changed
+complete matches and both break totals. To isolate the dependence on
+the label column, also ignore role numbers for S05 on the **original**
+rows. Use any other row's start and match controls irrespective of
+label. Compare to a one-second earlier shift of starts within each
+segment. No post hoc check can qualify as a new recipient test.
+
+As a check on the endpoint itself, count pairs with identical starts
+and ≥3 identical initial clicks whose first divergent next gaps give
+opposite break labels after a regular prefix. Ignore other rows' marks
+only for this diagnostic. Such alternatives cannot both be trusted as
+a unique continuation. Verify the timestamp count with decimal sums
+rounded only after accumulation and check the release against the
+supplementary workbook if available.
