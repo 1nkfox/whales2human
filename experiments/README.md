@@ -93,6 +93,49 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Bottom pressure test
+
+[Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).
+Use [S09](../SOURCES.md#s09-whalesonic). Set `D` to an empty directory
+outside the checkout. The ten original FLACs use about 3.1 GiB.
+Skip the downloads if the files and `channels.yaml` are already
+there. The optional [buoy check](bottom_buoys.py) uses public byte
+ranges via curl. Omit `--remote` to read the original HDF5 in `D`.
+Python 3.14.8, libsndfile 1.2.2. All sample hashes are checked.
+
+```sh
+python3 -m venv "$D/bottom-env"
+P="$D/bottom-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0 h5py==3.16.0
+url=https://libdrive.ethz.ch/public.php/dav/files/teraP2NGnZWWSAi/BottomHydrophones
+while read -r hash file; do
+  curl -fLsS --retry 2 "$url/flac/$file" -o "$D/$file" || exit 1
+done < experiments/bottom-pressure.sha256
+curl -fLsS "$url/channels.yaml" -o "$D/channels.yaml"
+"$P" -I experiments/bottom_pressure.py "$D" --transfer --details --audit
+"$P" -I experiments/bottom_pressure.py "$D" --next --details --audit
+"$P" -I experiments/bottom_pressure.py "$D" --extra --details --audit
+"$P" -I experiments/bottom_buoys.py "$D" --remote --bounds
+```
+
+The first command includes development. Expect 27/32 transfer
+forecasts verified, 20/26 on the next file and 43/55 on extra
+dates. The December 19 gain flips from +.001111 to −.006296
+under the alternative pulse check. Zero of four buoys corroborate
+the candidate. No manual pulse decisions needed for replay.
+
+Trial lines give day (`next` means December 19 at 22:10), A and B
+path IDs, three A and three B arrival times, B period, number of
+sensors showing a rise on A, B and earlier A, baseline probability,
+status and observed gap (zero for missing). Times and gaps use
+50 kHz ticks from file start. The audit prints B reference time,
+candidate triplet, shifted sensor offset in ms in the shift field,
+timing errors and waveform correlations. On a `supported` line the
+shift follows the B reference tick and error is in ticks. Rejected
+peaks name the sensor, tick, RMS/background ratio and competing
+peak offset. Buoy lookup uses Tetra-A at 100 kHz on each recorder
+from 852 to 874 seconds, hashing little-endian float32 bytes.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
