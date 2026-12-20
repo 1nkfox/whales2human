@@ -104,24 +104,31 @@ def run_simulation(
 
 
 def run_self_test() -> None:
-    """Verify null calibration under 30-day temporal drift on a synthetic 6-date group."""
+    """Verify null calibration under 30-day drift and monotone power drop with missing companions."""
     g = ("1001", "F", "4D", 4)
-    dates = [date(2010, 3, d) for d in (1, 4, 8, 15, 22, 29)]
+    dates = [date(2010, 3, d) for d in (1, 4, 8, 12, 16, 20, 24, 28)]
     H = {g: dates}
     A = {
         (g, dates[0]): {"1002"},
-        (g, dates[1]): {"1002"},
-        (g, dates[2]): {"1002", "1003"},
-        (g, dates[3]): {"1003"},
-        (g, dates[4]): {"1003", "1004"},
-        (g, dates[5]): {"1004"},
+        (g, dates[1]): {"1003"},
+        (g, dates[2]): {"1002", "1004"},
+        (g, dates[3]): {"1003", "1004"},
+        (g, dates[4]): {"1002"},
+        (g, dates[5]): {"1003"},
+        (g, dates[6]): {"1004"},
+        (g, dates[7]): {"1002", "1003"},
     }
     res = run_simulation(H, A, seed=20261220, n_perm=199, n_trials=400, verbose=False)
-    null_drift_rate = res[1][5]
-    signal_full_rate = res[2][5]
-    assert null_drift_rate <= 0.10, f"drift-controlled null inflated: {null_drift_rate}"
-    assert signal_full_rate > null_drift_rate, "1 SD signal should beat null"
-    print(f"companion_power self-test PASSED (drift null={null_drift_rate}, 1SD={signal_full_rate})")
+    null_indep, null_drift, sig_100, sig_70, sig_35 = [r[5] for r in res]
+    assert null_indep <= 0.09, f"independent null inflated: {null_indep}"
+    assert null_drift <= 0.09, f"drift-controlled null inflated: {null_drift}"
+    assert sig_100 > sig_70 > sig_35 > null_drift, (
+        f"expected monotone power drop: {sig_100}, {sig_70}, {sig_35}, null={null_drift}"
+    )
+    print(
+        f"companion_power self-test PASSED (indep={null_indep}, drift={null_drift}, "
+        f"1SD@100%={sig_100}, 70%={sig_70}, 35%={sig_35})"
+    )
 
 
 def main() -> int:
