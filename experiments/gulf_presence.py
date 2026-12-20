@@ -34,7 +34,9 @@ def read(path, later):
                 n = int(v.findtext("Count"))
                 fields = {a.tag: a.text for a in v.find("./Parameters/UserDefined")}
                 assert all((k in fields) == (n > 0) for k in FIELDS)
-                c = sum(int(fields.get(k, 0)) << i for i, k in enumerate(FIELDS))
+                values = [fields.get(k, "0") for k in FIELDS]
+                c = (sum(int(v) << i for i, v in enumerate(values))
+                     if all(v in ("0", "1") for v in values) else -1)
                 full = float(fields["Bin_Effort_sec"]) == 300
                 rows.append((site, day, slot, n, c, full))
     if digest.hexdigest() != PIN:
@@ -58,10 +60,10 @@ def context(site, day, slot, count, code, full, later, reverse=False, zeros=Fals
     same = (np.diff(day) == 0) & (np.diff(site) == 0)
     duplicate = same & (np.diff(slot) == 0)
     observed = (full == 1) & ~np.r_[False, duplicate] & ~np.r_[duplicate, False]
-    valid = observed & (count > 0)
+    valid = observed & (count > 0) & (code >= 0)
     connected = np.r_[False, same & (np.diff(slot) == delta)] & np.roll(valid, 1)
     left = connected & valid
-    right = np.roll(connected & (observed if zeros else valid), -1)
+    right = np.roll(connected & (observed & (code >= 0) if zeros else valid), -1)
     test = (year >= 2014) == later
     b, middle, a = [(code & (1 << k)) != 0 for k in range(3)]
     run = np.arange(len(day))
@@ -107,7 +109,8 @@ def context(site, day, slot, count, code, full, later, reverse=False, zeros=Fals
     print("rows, repeated slots, full unique, positive full, history, with target, no recent A",
           test.sum(), duplicate[test[1:]].sum(), (test & observed).sum(), (test & valid).sum(),
           (test & history).sum(), eligible.sum(), (test & clean).sum())
-    print("combinations positive", np.bincount(code[test & (count > 0)], minlength=8))
+    print("combinations positive", np.bincount(code[test & (count > 0) & (code >= 0)], minlength=8),
+          "unknown", (test & (code < 0)).sum())
     print("joint full, with history, with target, entry, first", (test & valid & b & a).sum(),
           (test & history & a).sum(), (eligible & a).sum(), len(first), len(w))
     print("all", len(ix), "breaks", y[ix].sum(), "dates", len(np.unique(day[ix])),

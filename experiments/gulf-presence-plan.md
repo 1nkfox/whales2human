@@ -136,3 +136,10 @@ Exclude zero or partial effort from all primary scores and from
 known negatives. A separate reader should verify all warnings,
 including location within the archive, and their probabilities
 without using the first extraction or model code.
+
+The first later run stopped on NaN while parsing, before any
+forecast. A field audit found missing effort and eight missing
+values per flag in the later XMLs. Treat any unknown flag in
+a positive bin as unavailable for inputs and outcomes in all
+tests, breaking continuity. Missing effort cannot equal 300.
+Do not treat missing values as zeros. Rerun both periods.
