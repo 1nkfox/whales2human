@@ -173,3 +173,34 @@ map both the inter-click and the inter-pulse intervals between recorders?
 This is a selected measurement example. It cannot identify the correct
 pulse, the cause of the difference or a particular animal. Repeat the count
 over pairs marked non-focal throughout and over pairs used for forecasting.
+
+## Two recipients of the same calls, before loading the other sensors
+
+An exploratory diagnostic after the failed forecast, the two-tag matching
+and the recorded-audio checks. A receiver-specific change might still
+predict which wearer turns more. I know the 68 matched pairs, their pulse
+values, some first-tag outcomes, and the available instrument names. I have
+not inspected the counterpart motion records on these three dates. Dates
+and recordings are reused. This cannot promote or rescue the original rule.
+
+- Score each tag separately by the original procedure. Add S06 119b,
+  078b, 078c and 090b for evaluation only, using the same release buffers.
+  Intersect decisions with the 68 matched pairs marked incoming on both
+  tags, requiring **both** the previous and current rows to match on each
+  side. Report all attrition. The retrospective matching uses later clicks,
+  so it defines a diagnostic subset only. It cannot enter any prediction.
+- For each date train the original two models on the other six development
+  dates only. Score the difference in log turns between wearers against
+  the difference in their predictions. Compare mean squared error with
+  movement and context, with each tag's own cue, and with the two cues
+  swapped for just that pair at prediction time. Average within date then
+  equally across dates. Repeat for movement before onset. Count whether the
+  larger change went with the larger residual from the baseline. Report
+  each date and delete each date from the evaluation in turn.
+- A local cue should beat baseline and the swap on each date, with less
+  relative gain for prior turns. A loss defeats this explanation here.
+  Few paired decisions, inconsistent gains or unresolved source assignments
+  preclude confirmation. Report prior and subsequent five-second angles
+  for all seven buffered disagreements with coverage, flagging pairs
+  excluded from prediction. Shared calls and overlapping movement windows
+  make these examples dependent. No identity or hearing inferred.
