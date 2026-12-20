@@ -68,6 +68,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #185](https://github.com/DenisSergeevitch/whales2human/pull/185) | [T02](theories/current/bahamas-echo.md) | [S185B](#s185b-bahamas-tracks) · Compare H1 inverted peaks to five surface delays, count reuse and test injected reflections in memory. |
 | 2026-12-20 | @vezmenov · [PR #188](https://github.com/DenisSergeevitch/whales2human/pull/188) | [T02](theories/current/guadeloupe.md) | [S188G](#s188g-guadeloupe-echoes) · Measure competing delayed matches and shared histories in 25 WAV files. Inject two synthetic trains separately. |
 | 2026-12-20 | @vezmenov · [PR #195](https://github.com/DenisSergeevitch/whales2human/pull/195) | [T-195](theories/failed/sparring-level.md) | [S130](#s130-mauritius-sparring) · Reuse four panels from [#137](https://github.com/DenisSergeevitch/whales2human/pull/137) for within-track level changes and a marker overlap check. |
+| 2026-12-20 | @TeaOwl [#199](https://github.com/DenisSergeevitch/whales2human/pull/199) | [T-199 Trio choice](theories/failed/trio-choice.md) | Reused [S23](#s23-norway-sonar-states) and [S95T](#s95t-norway-deployment-clocks) from [#100](https://github.com/DenisSergeevitch/whales2human/pull/100) for 199a/b/c depth, buzz flags and relative starts. Read [S174G](#s174g-gulf-trio) for the Gulf comparison. Forecast two simultaneous companions per source. Reused the same rows and depth changes for a rotation audit. |
 | 2026-12-20 | @TeaOwl [#102](https://github.com/DenisSergeevitch/whales2human/pull/102) | [T01 recipient contrast](theories/current/recipient-contrast.md) | Reuse from [#100](https://github.com/DenisSergeevitch/whales2human/pull/100). [S23](#s23-norway-sonar-states) depths and buzz labels on 199a/b/c, [S95T](#s95t-norway-deployment-clocks) alignment. Compared movement groups, rotated labels and reweighted stretches. |
 | 2026-12-20 | @TeaOwl [#102](https://github.com/DenisSergeevitch/whales2human/pull/102) | [T01 hour check](theories/current/recipient-contrast.md#hour-labels) | Reuse S23 and S95T above. Shift all starts by -7200 s following [#148](https://github.com/DenisSergeevitch/whales2human/pull/148) and [#157](https://github.com/DenisSergeevitch/whales2human/pull/157). No additional data. |
 
@@ -495,6 +496,19 @@ Link only. No raw tracks, code or tables redistributed.
 - Publicly readable reports and author copy. Separate figure and data
   reuse rights unclear. Link only. No PDFs, images or digitized series
   included.
+
+For [#199](https://github.com/DenisSergeevitch/whales2human/pull/199) use the GovInfo copy of
+[Sperm Whale Seismic Study in the Gulf of Mexico, Annual Report, Year 1](https://www.govinfo.gov/content/pkg/GOVPUB-I-655edc11032789b4b456bbb93b8fd9d6/pdf/GOVPUB-I-655edc11032789b4b456bbb93b8fd9d6.pdf#page=128),
+OCS Study MMS 2003-069. Credit SWSS field teams and Peter Tyack,
+Mark Johnson and Patrick Miller at WHOI for tag observations and
+analysis in section 5.7. Used only Figure 5.7.6 on p. 119 (PDF 128),
+11 September 2002. GovInfo Im12 SHA-256
+`9502e0911167d043dd2e4a719bbc9123f0108d2c0b50a43028877f582d7ba528`.
+The image matches the digest in [#174](https://github.com/DenisSergeevitch/whales2human/pull/174).
+Credit @vezmenov for finding the figure, panel calibration and symbol
+screen. Independently implemented template extraction, depth sampling
+and paired forecasts. Public report, separate reuse terms unclear.
+No figure or digitized tracks included.
 
 ## S164F Double deployments
 
