@@ -626,3 +626,20 @@ metres. Positive gain favors the buzz adjustment.
 
 For the [hour check](../theories/failed/buzz-depth.md#hour-labels), append --minus-two-hours
 to the buzz_depth.py command. Only hour labels should change.
+
+## T-190 Early renewal
+
+Download the unmodified [S101B Data Sheet 1](../SOURCES.md#s101b-buzz-tables)
+outside the checkout as sheet.zip. Python 3.10+ standard library only.
+
+```sh
+python -I experiments/renew.py ../sheet.zip --rows
+```
+
+See the [plan](renew-plan.md) and [result](../theories/current/renew.md).
+Expect 8, 12, 9 and 11 cases. Each detail line gives tag, target, prior,
+donor, their flags in that order, baseline and adjusted probabilities,
+and reduction in squared error. Recipient counts use (donor, target).
+Date rows show day, donor shift in seconds, first-use restriction, count,
+baseline Brier loss, gain and mean rotated gain. Both dates have zero
+baseline loss and gain about -0.000451. No manual labels required.
