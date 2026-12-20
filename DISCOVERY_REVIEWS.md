@@ -122,4 +122,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#358](https://github.com/DenisSergeevitch/whales2human/pull/358). No discovery changed. The [dialect forecast](theories/failed/clan-depth.md) increased error for a second whale's depth change. W02 concerns the caller and W03 concerns arrival order.*
 
+*Reviewed 2026-12-20 in [#366](https://github.com/DenisSergeevitch/whales2human/pull/366). No discovery changed. The [dialect rule](theories/failed/local-turn.md) improved the next-speaker forecast on only three of seven development dates and lost slightly on the sole EC2 date.*
+
 *Reviewed 2026-12-20 in [#168](https://github.com/DenisSergeevitch/whales2human/pull/168). ([vowel matching](theories/current/vowel-match.md)). No discovery changed. An evidence gap: 27 units on two dates. Recipients kept their own vowel 27/27.*
