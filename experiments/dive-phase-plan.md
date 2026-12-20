@@ -4,7 +4,7 @@
 before any cycle length was compared with the other whale's timing. Parent
 tracks [T01](../theories/current/dive-intention.md) and T-339
 ([#339](https://github.com/DenisSergeevitch/whales2human/pull/339), open).
-The PR number replaces `NEW` once the draft exists.
+The PR number replaces `NEW` once the draft exists. It is now [#373](https://github.com/DenisSergeevitch/whales2human/pull/373), track T-373.
 
 ## Why this question
 
@@ -204,4 +204,24 @@ and both error sums at the primary setting.
 
 ## Decision log
 
-Nothing scored yet.
+1. **Before scoring, with the code written and tested on synthetic clocks
+   only.** No real cycle length had been compared with the other whale's
+   timing. The draft is [#373](https://github.com/DenisSergeevitch/whales2human/pull/373),
+   so the track is T-373.
+   - **Coverage rule made explicit.** A case also needs the caller's
+     record to cover the prediction time. The plan relied on the
+     1.5-period rule to catch a record that had ended, but for a short
+     while after the end a stale reference would have passed. The count
+     of eligible cases is printed by the scorer and may fall below the
+     144 counted for the plan.
+   - The following check uses B's rows that are shallower than 20 m and
+     requires baseline for B's row and the next. It does not screen the
+     caller's rows for baseline.
+   - On two synthetic independent clocks the skill was +0.003 with a sine
+     coefficient of −0.6 minutes. With a built-in pull of 3 and 8 minutes
+     the skill was +0.109 and +0.429 and the sine coefficient −3.1 and
+     −9.3. A pull of 5 minutes planted afterwards on independent clocks
+     gave +0.218 and −5.2.
+   - The caller's reference was checked to ignore the caller's future:
+     removing all of its later dives left the reference and the period
+     unchanged.

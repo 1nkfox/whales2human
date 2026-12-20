@@ -1,0 +1,513 @@
+"""T-373 · Does a whale time its next dive by another whale's dive rhythm?
+
+Forecasts the length of a tagged sperm whale's next dive cycle from where it
+stands in another tagged whale's cycle, against its own clock. Each date is
+held out in turn. Plan: experiments/dive-phase-plan.md.
+
+    python3 -I experiments/dive_phase.py D [--details] [--explore] [--fast]
+
+D holds the unchanged S148M `Manuscript_mtab_etab.Rd` and S160W
+`Supplementary_data.Rdata`. Needs numpy and rdata.
+"""
+import argparse
+import hashlib
+import sys
+import warnings
+from pathlib import Path
+
+import numpy as np
+
+FILES = {
+    "S148M": ("Manuscript_mtab_etab.Rd",
+              "966fe64865e55ed970cfd2e1cc54f271b9daa00dc8ae6b5764fcb9c5e06860bb"),
+    "S160W": ("Supplementary_data.Rdata",
+              "aba021b76f73f759ac98bc435e85faaca4320812a3526502917365b6cbdbd7b8"),
+}
+DATES = [
+    ("2005-07-18", "S148M", ["sw05_199a", "sw05_199b", "sw05_199c"]),
+    ("2017-07-01", "S148M", ["sw17_182a", "sw17_182b"]),
+    ("2017-07-05", "S148M", ["sw17_186a", "sw17_186b"]),
+    ("2019-08-29", "S160W", ["sw19_241a", "sw19_241b"]),
+    ("2019-09-02", "S160W", ["sw19_244a", "sw19_245a"]),
+    ("2019-09-12", "S160W", ["sw19_254a", "sw19_255b", "sw19_255c"]),
+    ("2019-09-16", "S160W", ["sw19_259a", "sw19_259b"]),
+]
+SKIP = {"sw19_255d"}            # depth sensor failed
+SEED = 20261221
+GRID = [0, 1, 2, 3, 5, 8, 12]   # planted largest shift per cycle, minutes
+FLOOR = 8                       # cases for a date to score
+EPS = 1e-6
+REASONS = ["fewer than two earlier cycles", "depth missing", "caller not recording",
+           "no caller reference", "caller period unknown", "caller off rhythm",
+           "not baseline", "eligible"]
+BANDS = [2, 4, 6, 9, 13, 21]    # minutes since surfacing, upper edges
+
+
+def submergences(z):
+    """First row and length of each run at 20 m or deeper that follows a known shallow row."""
+    deep = z >= 20
+    known_shallow = z < 20
+    start = np.flatnonzero(deep[1:] & known_shallow[:-1]) + 1
+    stop = np.flatnonzero(deep[:-1] & ~deep[1:]) + 1
+    stop = np.append(stop, len(z)) if deep[-1] else stop
+    length = np.array([stop[np.searchsorted(stop, i, "right")] - i for i in start], int)
+    return start, length
+
+
+class Tag:
+    """One deployment on its own 60 s grid."""
+
+    def __init__(self, name, t, depth, base, clicks=None):
+        order = np.argsort(t)
+        self.name = name
+        self.t = np.asarray(t, float)[order]
+        self.z = np.asarray(depth, float)[order]
+        self.base = np.asarray(base, bool)[order]
+        self.rc = None if clicks is None else np.asarray(clicks, float)[order]
+        if np.any(np.abs(np.diff(self.t) - 60.0) > 0.5):
+            raise ValueError(f"{name}: rows are not on a 60 s grid")
+        self.n = len(self.t)
+        self.date = np.datetime64(int(self.t[0]), "s").astype("datetime64[D]")
+
+    def moved(self, seconds):
+        return Tag(self.name, self.t + seconds, self.z, self.base)
+
+
+class Caller:
+    """The other whale's submergences, for looking up its phase at any time."""
+
+    def __init__(self, tag, rot=0):
+        z, base = (np.roll(tag.z, rot), np.roll(tag.base, rot)) if rot else (tag.z, tag.base)
+        first, length = submergences(z)
+        self.t0, self.t1 = tag.t[0], tag.t[-1] + 60.0
+        self.base = base
+        long = length >= 10
+        self.ls, self.lrow = tag.t[first[long]], first[long]
+        self.ss, self.srow = tag.t[first[~long]], first[~long]
+        self.se = self.ss + 60.0 * length[~long]
+        gaps = np.diff(self.ls) / 60.0
+        self.period = np.full(len(self.ls) + 1, np.nan)
+        for m in range(2, len(self.ls) + 1):
+            self.period[m] = np.median(gaps[max(0, m - 4):m - 1])
+
+    def reference(self, u):
+        """Latest submergence start at or before u that lasted ten rows or is under way,
+        the period known at u, the reference row and whether the record covers u."""
+        u = np.atleast_1d(np.asarray(u, float))
+        a = np.full(len(u), -np.inf)
+        row = np.full(len(u), -1)
+        if len(self.ls):
+            j = np.searchsorted(self.ls, u + EPS, "right") - 1
+            a = np.where(j >= 0, self.ls[np.maximum(j, 0)], a)
+            row = np.where(j >= 0, self.lrow[np.maximum(j, 0)], row)
+        if len(self.ss):
+            j = np.searchsorted(self.ss, u + EPS, "right") - 1
+            k = np.maximum(j, 0)
+            on = (j >= 0) & (self.se[k] > u + EPS) & (self.ss[k] > a)
+            a = np.where(on, self.ss[k], a)
+            row = np.where(on, self.srow[k], row)
+        confirmed = np.searchsorted(self.ls, u - 600.0 + EPS, "right")
+        covered = (u >= self.t0 - EPS) & (u < self.t1 + EPS)
+        return a, self.period[confirmed], row, covered
+
+
+class Recipient:
+    """One whale's dive starts, cycle lengths and own clock."""
+
+    def __init__(self, tag, own="median3", starts=None):
+        first, length = submergences(tag.z)
+        long = length >= 10
+        self.rows, self.len = first[long], length[long]
+        self.d = tag.t[self.rows] if starts is None else starts
+        self.surf = self.d + 60.0 * self.len
+        self.cycle = np.diff(self.d) / 60.0
+        self.wait = (self.d[1:] - self.surf[:-1]) / 60.0
+        n = len(self.cycle)
+        nan = np.concatenate([[0], np.cumsum(np.isnan(tag.z))])
+        off = np.concatenate([[0], np.cumsum(~tag.base)])
+        r = self.rows
+        self.clean = np.array([i >= 2 and nan[r[i + 1]] == nan[r[max(i - 2, 0)]] for i in range(n)], bool)
+        self.early = np.arange(n) < 2
+        self.base_cycle = np.array([off[r[i + 1]] == off[r[i]] for i in range(n)], bool)
+        self.base_wait = np.array([off[r[i + 1]] == off[r[i] + self.len[i]] for i in range(n)], bool)
+        self.own = self.clock(self.cycle, own)
+        self.own_wait = self.clock(self.wait, own)
+
+    @staticmethod
+    def clock(x, own):
+        out = np.full(len(x), np.nan)
+        for i in range(2, len(x)):
+            out[i] = x[i - 1] if own == "last" else np.median(x[max(0, i - 3):i])
+        return out
+
+
+def build(caller, rec, baseline=True, when="dive"):
+    """Cases for one ordered pair: outcome y, phase and the first failed reason per cycle."""
+    n = len(rec.cycle)
+    u = rec.d[:-1] if when == "dive" else rec.surf[:-1]
+    y = (rec.cycle - rec.own) if when == "dive" else (rec.wait - rec.own_wait)
+    a, period, row, covered = caller.reference(u) if n else (np.zeros(0),) * 4
+    lag = (u - a) / 60.0
+    reason = np.full(n, 7)
+    if baseline:
+        own_base = rec.base_cycle if when == "dive" else rec.base_wait
+        reason[~(own_base & caller.base[np.maximum(row, 0)])] = 6
+    with np.errstate(invalid="ignore"):
+        reason[lag > 1.5 * period + EPS] = 5
+    reason[np.isnan(period)] = 4
+    reason[~np.isfinite(a)] = 3
+    reason[~covered] = 2
+    reason[~rec.clean] = 1
+    reason[rec.early] = 0
+    ok = reason == 7
+    phase = 2 * np.pi * lag[ok] / period[ok]
+    return y[ok], phase, reason, (u[ok], lag[ok], period[ok])
+
+
+def planted_starts(caller, rec, k):
+    """Rebuild the recipient's dive starts with a pull of up to k minutes per cycle
+    toward diving together with the caller."""
+    d = np.empty(len(rec.d))
+    d[0] = rec.d[0]
+    for i, c in enumerate(rec.cycle):
+        a, period, _, covered = caller.reference(d[i])
+        shift = 0.0
+        if covered[0] and np.isfinite(a[0]) and not np.isnan(period[0]):
+            lag = (d[i] - a[0]) / 60.0
+            if lag <= 1.5 * period[0]:
+                shift = k * np.sin(2 * np.pi * lag / period[0])
+        d[i + 1] = d[i] + 60.0 * max(c - shift, 1.0)
+    return d
+
+
+def held_out(g, y, phase, groups, drop=None):
+    """Squared and absolute errors per date with each date predicted from the others.
+
+    Returns arrays [date, 4]: SSE without phase, SSE with phase, SAE without, SAE with,
+    plus the count of cases where phase brought the forecast closer and where it did not.
+    """
+    out = np.zeros((groups, 4))
+    wins = np.zeros((groups, 2), int)
+    keep = np.ones(len(y), bool) if drop is None else g != drop
+    x = np.column_stack([np.ones(len(y)), np.sin(phase), np.cos(phase)])
+    for d in range(groups):
+        test = keep & (g == d)
+        train = keep & (g != d)
+        if not test.any() or train.sum() < 10:
+            continue
+        coef, *_ = np.linalg.lstsq(x[train], y[train], rcond=None)
+        e0 = y[test] - y[train].mean()
+        e1 = y[test] - x[test] @ coef
+        out[d] = [np.sum(e0 ** 2), np.sum(e1 ** 2), np.sum(np.abs(e0)), np.sum(np.abs(e1))]
+        wins[d] = [np.sum(np.abs(e1) < np.abs(e0)), np.sum(np.abs(e1) > np.abs(e0))]
+    return out, wins
+
+
+def skill(errors, sel=None):
+    e = errors if sel is None else errors[sel]
+    return float(1 - e[:, 1].sum() / e[:, 0].sum()) if e[:, 0].sum() > 0 else float("nan")
+
+
+def gather(pairs, callers, recs, **kw):
+    """Stack cases over ordered pairs. pairs holds (date index, caller name, recipient name)."""
+    g, y, ph = [], [], []
+    for d, a, b in pairs:
+        yy, pp, _, _ = build(callers[a], recs[b], **kw)
+        g.append(np.full(len(yy), d))
+        y.append(yy)
+        ph.append(pp)
+    return np.concatenate(g), np.concatenate(y), np.concatenate(ph)
+
+
+def load(folder):
+    import rdata
+    tags = {}
+    for source, (name, digest) in FILES.items():
+        path = Path(folder) / name
+        if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            raise ValueError(f"{name}: unexpected SHA-256")
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            data = rdata.conversion.convert(rdata.parser.parse_file(path))
+        m = data["mtab"]
+        if source == "S148M":
+            who = m["Tag_ID"].astype(str).to_numpy()
+            t = m["Start_UTC"].to_numpy(float)
+            base = m["Session"].astype(str).to_numpy() == "Baseline"
+            rc = m["RC_prop"].to_numpy(float)
+        else:
+            who = m["ind"].astype(str).to_numpy()
+            t = m["datetime"].to_numpy(float)
+            base = np.asarray(data["fitBool_baseline"]).astype(bool)
+            rc = None
+        z = m["depth_first"].to_numpy(float)
+        for tag in sorted(set(who) - SKIP):
+            pick = who == tag
+            tags[tag] = (source, Tag(tag, t[pick], z[pick], base[pick],
+                                     None if rc is None else rc[pick]))
+    return tags
+
+
+def follow_cells(caller, tag, rec, baseline, reverse):
+    """Rows where B is shallow between dives. Did B dive at the next row, by whether A's
+    reference began in the last three minutes (or A's next dive starts in the three after)?"""
+    cells = {}
+    for i in range(len(rec.cycle)):
+        first, last = rec.rows[i] + rec.len[i], rec.rows[i + 1] - 1
+        r = np.arange(first, last + 1)
+        if not len(r) or np.isnan(tag.z[r]).any():
+            continue
+        r = r[tag.z[r] < 20]
+        u = tag.t[r]
+        if reverse:
+            j = np.searchsorted(caller.ls, u + 60.0 - EPS, "left")
+            nxt = np.where(j < len(caller.ls), caller.ls[np.minimum(j, len(caller.ls) - 1)], np.inf) \
+                if len(caller.ls) else np.full(len(u), np.inf)
+            x = nxt < u + 240.0 - EPS
+            ok = (u + 240.0 < caller.t1) & (u >= caller.t0)
+        else:
+            a, _, _, covered = caller.reference(u)
+            x = a > u - 180.0 + EPS
+            ok = covered & (u - 180.0 >= caller.t0)
+        if baseline:
+            ok &= tag.base[r] & tag.base[np.minimum(r + 1, tag.n - 1)]
+        y = r == last
+        band = np.searchsorted(BANDS, r - first, "right")
+        for bb, xx, yy in zip(band[ok], x[ok], y[ok]):
+            c = cells.setdefault(int(bb), [0, 0, 0, 0])
+            c[0 if xx else 2] += 1
+            c[1 if xx else 3] += int(yy)
+    return cells
+
+
+def mantel_haenszel(cell_sets):
+    num = den = 0.0
+    table = np.zeros(4)
+    for cells in cell_sets:
+        for n1, y1, n0, y0 in cells.values():
+            table += [y1, n1 - y1, y0, n0 - y0]
+            if n1 and n0:
+                w = n1 * n0 / (n1 + n0)
+                num += w * (y1 / n1 - y0 / n0)
+                den += w
+    return (num / den if den else float("nan")), table
+
+
+def tail(null, obs):
+    null = null[~np.isnan(null)]
+    return (1 + int(np.sum(null >= obs - 1e-12))) / (1 + len(null))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("folder", type=Path)
+    parser.add_argument("--details", action="store_true", help="every scored case")
+    parser.add_argument("--explore", action="store_true", help="post hoc checks, labeled")
+    parser.add_argument("--fast", action="store_true", help="fewer draws, different tails")
+    args = parser.parse_args()
+    n_null, n_plant, n_side = (200, 60, 100) if args.fast else (2000, 500, 500)
+    tags = load(args.folder)
+    dates = [d[0] for d in DATES]
+    G = len(dates)
+    names = [n for _, _, both in DATES for n in both]
+    pairs = [(i, a, b) for i, (_, _, both) in enumerate(DATES) for b in both for a in both if a != b]
+    callers = {n: Caller(tags[n][1]) for n in names}
+    recs = {n: Recipient(tags[n][1]) for n in names}
+
+    def rotated(rng):
+        return {n: Caller(tags[n][1], int(rng.integers(30, tags[n][1].n - 29))) for n in names}
+
+    print(f"{len(pairs)} ordered pairs")
+    print("== inventory of recipient cycles by first failed check")
+    print("date", *[r.replace(" ", "_") for r in REASONS])
+    total = np.zeros(8, int)
+    for i, date in enumerate(dates):
+        count = np.zeros(8, int)
+        for d, a, b in pairs:
+            if d == i:
+                count += np.bincount(build(callers[a], recs[b])[2], minlength=8)
+        total += count
+        print(date, *count)
+    print("all", *total)
+
+    g, y, ph = gather(pairs, callers, recs)
+    err, wins = held_out(g, y, ph, G)
+    count = np.bincount(g, minlength=G)
+    scoring = count >= FLOOR
+    print("\n== primary: next cycle length at a dive start, baseline rows, each date held out")
+    print("date cases rmse_own rmse_phase mae_own mae_phase closer farther skill status")
+    for i, date in enumerate(dates):
+        c = max(count[i], 1)
+        print(date, count[i], f"{np.sqrt(err[i, 0] / c):.3f}", f"{np.sqrt(err[i, 1] / c):.3f}",
+              f"{err[i, 2] / c:.3f}", f"{err[i, 3] / c:.3f}", *wins[i],
+              f"{skill(err[[i]]):+.4f}", "scores" if scoring[i] else "below floor")
+    obs = skill(err)
+    n = len(y)
+    print("pooled", n, f"{np.sqrt(err[:, 0].sum() / n):.3f}", f"{np.sqrt(err[:, 1].sum() / n):.3f}",
+          f"{err[:, 2].sum() / n:.3f}", f"{err[:, 3].sum() / n:.3f}", *wins.sum(0), f"{obs:+.4f}")
+    print(f"own clock alone: mean outcome {y.mean():+.3f} min, sd {y.std():.3f} min")
+
+    if args.details:
+        print("\n== cases: date caller recipient dive_start_utc cycle_min own_clock_min "
+              "lag_min caller_period_min phase_deg")
+        for d, a, b in pairs:
+            yy, pp, _, (u, lag, per) = build(callers[a], recs[b])
+            for k in range(len(yy)):
+                own = recs[b].own[np.searchsorted(recs[b].d[:-1], u[k])]
+                print("case", dates[d], a, b, np.datetime64(int(u[k]), "s"), f"{yy[k] + own:.0f}",
+                      f"{own:.1f}", f"{lag[k]:.1f}", f"{per[k]:.1f}", f"{np.degrees(pp[k]) % 360:.0f}")
+
+    rng = np.random.default_rng(SEED)
+    null = np.zeros(n_null)
+    null_drop = np.zeros((G, n_null))
+    for r in range(n_null):
+        gg, yy, pp = gather(pairs, rotated(rng), recs)
+        null[r] = skill(held_out(gg, yy, pp, G)[0])
+        for d in np.flatnonzero(scoring):
+            null_drop[d, r] = skill(held_out(gg, yy, pp, G, drop=d)[0])
+    p = tail(null, obs)
+    q95 = np.nanquantile(null, 0.95)
+    print(f"\n== shared-day null, {n_null} rotations")
+    print(f"null mean {np.nanmean(null):+.4f} sd {np.nanstd(null):.4f} "
+          f"q5 {np.nanquantile(null, .05):+.4f} q95 {q95:+.4f}")
+    print(f"observed {obs:+.4f} one-sided p {p:.4f}")
+
+    positive = int(sum(skill(err[[i]]) > 0 for i in np.flatnonzero(scoring)))
+    print(f"\n== consistency: {int(scoring.sum())} dates score, {positive} with positive held-out skill")
+    drop_ok = True
+    for d in np.flatnonzero(scoring):
+        o = skill(held_out(g, y, ph, G, drop=d)[0])
+        pd_ = tail(null_drop[d], o)
+        drop_ok &= o > 0 and pd_ <= 0.05
+        print(f"without {dates[d]} skill {o:+.4f} p {pd_:.4f}")
+
+    print("\n== strangers: callers recorded at least two days away, same clock time")
+    sg, sy, sp = [], [], []
+    n_str = 0
+    for i, (_, source, both) in enumerate(DATES):
+        for b in both:
+            tb = tags[b][1]
+            for aname, (asource, ta) in sorted(tags.items()):
+                if asource != source or abs((ta.date - tb.date).astype(int)) < 2:
+                    continue
+                days = np.round(((tb.t[0] + tb.t[-1]) - (ta.t[0] + ta.t[-1])) / 2 / 86400.0)
+                yy, pp, _, _ = build(Caller(ta.moved(days * 86400.0)), recs[b])
+                if len(yy):
+                    n_str += 1
+                    sg.append(np.full(len(yy), i))
+                    sy.append(yy)
+                    sp.append(pp)
+    sg, sy, sp = map(np.concatenate, (sg, sy, sp))
+    stranger = skill(held_out(sg, sy, sp, G)[0])
+    print(f"{n_str} stranger pairs, {len(sy)} cases, skill {stranger:+.4f}")
+
+    print(f"\n== planted coupling on rotated callers, {n_plant} draws each")
+    print("largest_shift_min mean_skill q05 q95 detection")
+    rows = []
+    for j, k in enumerate(GRID):
+        rngp = np.random.default_rng(SEED + 1000 + j)
+        out = np.zeros(n_plant)
+        for r in range(n_plant):
+            rot = rotated(rngp)
+            gg, yy, pp = [], [], []
+            for d, a, b in pairs:
+                fake = Recipient(tags[b][1], starts=planted_starts(rot[a], recs[b], k))
+                v, w, _, _ = build(rot[a], fake)
+                gg.append(np.full(len(v), d))
+                yy.append(v)
+                pp.append(w)
+            out[r] = skill(held_out(*map(np.concatenate, (gg, yy, pp)), G)[0])
+        rows.append((k, np.nanmean(out), np.nanquantile(out, .05), np.nanquantile(out, .95),
+                     float(np.nanmean(out > q95))))
+        print(k, f"{rows[-1][1]:+.4f}", f"{rows[-1][2]:+.4f}", f"{rows[-1][3]:+.4f}", f"{rows[-1][4]:.3f}")
+    k_up = None
+    for j in range(len(GRID) - 1, -1, -1):
+        if obs < rows[j][2]:
+            k_up = GRID[j]
+        else:
+            break
+    limit = next((k for k, *_, det in rows if k > 0 and det >= 0.8), None)
+    det3 = rows[GRID.index(3)][4]
+    print("95% upper bound on the largest shift:",
+          "above the grid" if k_up is None else f"{k_up} min")
+    print(f"detection at 3 min: {det3:.3f}; smallest grid value detected at 0.80 or more: {limit}")
+
+    print("\n== listed in advance, not used for the verdict")
+
+    def side(label, sel_dates=None, own="median3", **kw):
+        rr = recs if own == "median3" else {n: Recipient(tags[n][1], own) for n in names}
+        use = [pr for pr in pairs if sel_dates is None or pr[0] in sel_dates]
+        gg, yy, pp = gather(use, callers, rr, **kw)
+        o = skill(held_out(gg, yy, pp, G)[0])
+        rngs = np.random.default_rng(SEED + 7)
+        nl = np.array([skill(held_out(*gather(use, rotated(rngs), rr, **kw), G)[0])
+                       for _ in range(n_side)])
+        print(f"{label}: cases {len(yy)} skill {o:+.4f} one-sided p {tail(nl, o):.4f} "
+              f"null q95 {np.nanquantile(nl, .95):+.4f}")
+
+    side("all rows, sonar periods included", baseline=False)
+    side("without 2005-07-18", sel_dates=set(range(1, G)))
+    side("at surfacing, wait until the next dive", when="surface")
+    side("own clock = last cycle", own="last")
+
+    x = np.column_stack([np.ones(n), np.sin(ph), np.cos(ph)])
+    coef, *_ = np.linalg.lstsq(x, y, rcond=None)
+    amp = float(np.hypot(coef[1], coef[2]))
+    short = float(np.degrees(np.arctan2(coef[1], coef[2]) + np.pi) % 360)
+    print(f"fit on all cases: sin {coef[1]:+.3f} cos {coef[2]:+.3f} min, largest shift "
+          f"{amp:.3f} min, cycle shortest at phase {short:.0f} deg (90 = a quarter cycle after the caller)")
+
+    for label, reverse in (("caller began a dive in the last three minutes", False),
+                           ("caller's next dive starts in the three minutes after", True)):
+        def rd(cl, base=True):
+            return mantel_haenszel([follow_cells(cl[a], tags[b][1], recs[b], base, reverse)
+                                    for _, a, b in pairs])
+        o, table = rd(callers)
+        rngf = np.random.default_rng(SEED + 9)
+        nl = np.array([rd(rotated(rngf))[0] for _ in range(n_side)])
+        t = table.astype(int)
+        print(f"following, {label}: after it B dived {t[0]} of {t[0] + t[1]} rows, otherwise "
+              f"{t[2]} of {t[2] + t[3]}, risk difference {o:+.4f} one-sided p {tail(nl, o):.4f}")
+
+    print("phase locking by ordered pair (mean resultant length of phase, shared-day tail)")
+    rngl = np.random.default_rng(SEED + 11)
+    rots = [rotated(rngl) for _ in range(n_side)]
+    for d, a, b in pairs:
+        pp = build(callers[a], recs[b])[1]
+        if len(pp) < 4:
+            continue
+        lock = float(np.abs(np.exp(1j * pp).mean()))
+        nl = np.array([np.abs(np.exp(1j * q).mean()) if len(q) >= 4 else np.nan
+                       for q in (build(rr[a], recs[b])[1] for rr in rots)])
+        print(" ", dates[d], a, b, len(pp), f"{lock:.3f}", f"{tail(nl, lock):.3f}")
+
+    hit = tot = 0
+    for name in names:
+        tag = tags[name][1]
+        if tag.rc is None:
+            continue
+        for row in recs[name].rows:
+            v = tag.rc[row:row + 2]
+            if not np.isnan(v).any():
+                tot += 1
+                hit += int((v > 0).any())
+    print(f"clicks at the dive start, 2005 and 2017 tags: regular clicking in the start "
+          f"minute or the next for {hit} of {tot} dives with known values")
+
+    print("\n== verdict by the frozen rule")
+    supported = (obs > 0 and p <= 0.01 and scoring.sum() >= 4
+                 and positive >= 2 * scoring.sum() / 3 and drop_ok and stranger < q95)
+    if supported:
+        verdict = "COUPLING SUPPORTED"
+    elif k_up is not None and k_up <= 3 and det3 >= 0.8:
+        verdict = "REFUTED AT 3 MINUTES"
+    elif k_up is not None and limit is not None and det3 < 0.8 and k_up <= limit:
+        verdict = f"REFUTED AT {limit} MINUTES"
+    else:
+        verdict = "INCONCLUSIVE"
+    print(verdict)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
