@@ -33,3 +33,7 @@ Three dates in total. S04 was used by other PRs for other questions; these recor
 ## Power, before scoring
 
 Synthetic recipients from the holdout's own B sequences after one random rotation, plus an added start uniformly inside the hypothesised window after each A coda with probability 0.3 (end-anchored, start-anchored, or none). 100 sets each. The rule must detect the end-anchored case in at least 80% of sets for a failure of P1 or P2 to count as evidence against. Otherwise a failure is reported as underpowered.
+
+## Power result, committed before scoring
+
+Holdout after exclusions: 21 recordings, 588 codas, `m` = 1.1609 s. Twelve S04 sheets lack two `Focal` values; eight recordings are short or single-role. 100 synthetic sets each: end-anchored peak, "P1 and P2 supported" 100/100. Start-anchored peak, "P1 supported, P2 fails" 100/100. Null: 61 "P1 fails", 37 inconclusive, 1 inconclusive P2, 1 false "P1 and P2 supported". The rule is adequately powered for an effect of this size.
