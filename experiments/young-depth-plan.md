@@ -199,3 +199,15 @@ with at least five links for support as in [#49](../theories/current/convergence
 Report other-tag wearer marks, not independent voices or additional cases.
 Check exclusion of the dominant run among the stricter cases. These
 are all checks on spent material.
+
+### Which adult clock? Post-score source audit
+
+The four-gap check at f7121c0 found nine candidates on Jocasta's tag
+including seven marks used as current or prior calls. Her S01 starts
+are about 7446 s later than S19A. To test whether the tag file itself
+has leading time, repeat the Fig. 1 pressure-only check on panel d
+(0–7600 s range, same step). Compare the marks in each release as
+file seconds and as time after attachment against the plotted bouts.
+Do not refit Jonah's forecast. Check unique links, nearby offsets and
+whether both openings have other-tag wearer support. Use this only
+to audit source assignment and clocks on the same cases.
