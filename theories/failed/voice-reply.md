@@ -97,9 +97,16 @@ The frozen plan says: "Same voice: |ΔIPI| ≤ 0.05 ms. Different voice:
 |ΔIPI| > 0.10 ms. Between these bands: abstain", and "Minimum data: at
 least 3 development dates each with ≥ 5 same-voice and ≥ 5 different-voice
 cases. Otherwise **evidence gap**." It names no numerical tolerance and does
-not say how rounded values are compared. IPIs lie on a grid of 1/120 ms
-(about 0.0083 ms), but S19A stores them rounded to 3, 6 or 7 decimals
-(for example `3.158333` beside `3.1083333`). Some true differences are
+not say how rounded values are compared. On all 13 development tags
+(and seven of the ten later ones) the stored IPIs lie on a grid of 1/120 ms (about
+0.0083 ms). Three later tags, sw115b, sw133b and sw134a (231, 740 and 269
+values), lie on a 1/125 ms grid instead, and a 1/120 grid misses 1,179 of
+their 1,240 values. Each tag has exactly one integer rate from 1 to 200 ticks
+per ms that puts every positive, non-sentinel stored value within 0.0004 tick
+of a tick. This describes the stored values, not the recording hardware
+(post hoc check, following @vezmenov in
+[#388](https://github.com/DenisSergeevitch/whales2human/pull/388)). S19A stores the values rounded to 3, 6 or
+7 decimals (for example `3.158333` beside `3.1083333`). Some true differences are
 therefore exactly 0.05 or 0.10 ms, and their stored or floating-point
 versions fall a hair on either side. Even exact decimal arithmetic on the
 stored strings does not settle these cases. Any rule is a choice, and the
