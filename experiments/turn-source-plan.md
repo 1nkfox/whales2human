@@ -126,3 +126,29 @@ reused observations. Never add anything from the clip to a forecast.
    and more than one segment per class, to discuss an aggregate contrast
    in either check. Less is a coverage gap. No new biological claim,
    regardless of the result. Recheck decisive examples independently.
+
+## After the first audio pass, before testing forecast sensitivity
+
+The timing gate at `42da1a1` left 169 candidate clips and 15 complete
+pairs. Row 201 was the only large contrast (1.475 ms in S59, 0.083 ms
+with the broad envelope search, 0.450 ms with the narrower search).
+There is insufficient support for the aggregate contrast. Keep those
+results. For that case show how the channels, pulse search and competing
+peaks affect the discrepancy. Check the click-to-noise ratio (−0.2 to
++0.8 ms about the envelope peak versus −5 to −2 ms) and clipping.
+A threshold crossing is evidence about the reader, not the cause.
+
+Could *any* correction to these measurements change the decision for
+the fitted rule? Freeze the original seven held-out fits. Vary only the
+test contrast, holding every other feature fixed. In each covered case
+allow even an oracle that knows the future turn to choose any value in
+[0, 0.5] ms. A monotone fitted response gives the entire prediction
+interval from its endpoints. Compute the best possible error by clipping
+the true turn to this interval. Also score the actual alternative readings
+(B or wide envelope), then allow the oracle on all 528 rows as a stress
+test. Compare with the original 0.10° screen, show every date and separate
+the two audit sets. This bounds changing inputs at prediction time only.
+It says nothing about relearning on corrected training data, a different
+reader for previous spacing, missing opportunities or a new predictor.
+The comparisons exploit retrospective matching and cannot count as new
+forecasts. Do not reopen sw103a.
