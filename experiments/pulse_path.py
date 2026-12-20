@@ -20,16 +20,15 @@ def predict(lag, depth, side=EDGE):
     return lag * side * np.sqrt(2/3) / depth
 
 
-def inputs(root, pilot, download):
-    manifest = Path(__file__).with_suffix(".sha256").read_text().splitlines()
-    for line in manifest:
+def inputs(root, pilot, download, manifest=Path(__file__).with_suffix(".sha256"), depths=DEPTH):
+    for line in manifest.read_text().splitlines():
         digest, file, buoy = line.split()
         day = file[:10]
         if (day == PILOT) != pilot:
             continue
         path = root / f"{day}{buoy}.npy"
         if download and not path.exists():
-            data = fetch(file, buoy)
+            data = fetch(file, buoy, depths[buoy])
         else:
             data = np.load(path, allow_pickle=False, mmap_mode="r")
         if (data.shape != (4, 18000000) or data.dtype != "<f4" or
@@ -42,7 +41,7 @@ def inputs(root, pilot, download):
         yield day, buoy, data
 
 
-def fetch(file, buoy):
+def fetch(file, buoy, depth):
     import h5py
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from lead_download import Archive  # S09 byte-range reader from T-87
@@ -51,7 +50,7 @@ def fetch(file, buoy):
     with h5py.File(archive, "r") as f:
         g = f["recorders/Rec-" + buoy]
         if (float(g.attrs["array_side_length (m)"]) != .5 or
-                float(g.attrs["array_depth_m"]) != DEPTH[buoy] or
+                float(g.attrs["array_depth_m"]) != depth or
                 float(f.attrs["sample_rate_hz"]) != 100000):
             raise ValueError("Unexpected array or sampling rate")
         return np.array([archive.piece(g["channels/Tetra-" + k], 0, 180)
