@@ -60,3 +60,15 @@ of exchange. Measuring a completed A can also look ahead into B's series.
   `python3 -I experiments/duration_before_entry.py "$D" --details`.
   Verify the scored locators and predictions with separate arithmetic.
   The decisive next test needs independent source tracks and a clock at B.
+
+## Implementation before the first score
+
+As in T-58 mark lengths over 41 unusable because the table stops
+at ICI40. Require positive intervals and at least three clicks for
+openings. Count a conflicting mark from a separate series in the
+closed 2 ms up to B onset, including ties. Use the T-62 May rule
+as written. Also remove sw143a_Coda_8 in a separate check given
+the competing assignments flagged in [#11](https://github.com/DenisSergeevitch/whales2human/pull/11).
+[#152](https://github.com/DenisSergeevitch/whales2human/pull/152)
+asks about three prior openings and future click counts. Here the
+target is elapsed duration and the update is a single early prefix.
