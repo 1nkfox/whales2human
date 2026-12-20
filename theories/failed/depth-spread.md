@@ -10,6 +10,10 @@ score with these baseline forecasts. The one apparent success was
 also the experiment where the baseline underestimated errors in
 both marked and unmarked minutes.
 
+[@siriusfreak independently reconstructed the forecasts](https://github.com/DenisSergeevitch/whales2human/pull/318#issuecomment-7894037075)
+on the same recordings. All 2,833 trial assignments and allowances
+matched, as did the eight calibration factors below.
+
 ## What was predictable at the minute boundary?
 
 Suppose B keeps moving vertically at the pace of its last minute,
