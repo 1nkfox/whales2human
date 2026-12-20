@@ -95,13 +95,16 @@ def choose(old, new, width):
     return min(pairs)[2:] if pairs else "separation"
 
 
-def build(arrays, width, shift):
+def build(arrays, width, shift, strict=True):
+    def eligible(values):
+        return values[values < -5] if strict else values
+
     angles, black, grey = arrays
     reasons = Counter()
     rows = []
     for t in range(1380+shift, 3961+shift, 20):
         old, recent = [window(angles, t-d) for d in (60, 40)]
-        pair = choose(old, recent, width)
+        pair = choose(eligible(old), eligible(recent), width)
         if isinstance(pair, str):
             reasons[pair] += 1
             continue
@@ -116,10 +119,11 @@ def build(arrays, width, shift):
                     return -1
                 return inside(window(src, base), expected, 12)
             support = [matches(black, d) for d in (0, -300, 300)]
-            count = inside(window(angles, t), y, width)
+            count = inside(eligible(window(angles, t)), y, width)
             own = max(0, v+(v-u)/2)
             rows.append((t, j, x, y, u, v, count, own, own*common, *support,
-                         matches(grey, 0), inside(recent, -y, 10)))
+                         matches(grey, 0), inside(recent, -y, 10),
+                         inside(eligible(window(angles, t-20)), y, width)))
     print("grid", width, shift, "paired", len(rows)//2, "excluded", dict(reasons))
     return np.array(rows)
 
@@ -127,7 +131,7 @@ def build(arrays, width, shift):
 def score(rows, verbose):
     if not len(rows):
         return
-    t, rank, x, y, past, last, obs, own, shared, black, left, right, grey, echo = rows.T
+    t, rank, x, y, past, last, obs, own, shared, black, left, right, grey, echo, gap = rows.T
     thin = np.maximum(0, 1-last/past)
     donor = thin[np.arange(len(thin)) ^ 1]
     pred = shared*(1-donor/2)
@@ -156,5 +160,13 @@ def score(rows, verbose):
 
 if __name__ == "__main__":
     data = read(Path(sys.argv[1]))
-    for w, delta in [(4, 0), (3, 0), (5, 0), (4, 1)]:
-        score(build(data, w, delta), w == 4 and delta == 0)
+    once = np.unique(data[0], axis=1), *data[1:]
+    for strict in (True, False):
+        print("strict", strict)
+        for w, delta in [(4, 0), (3, 0), (5, 0), (4, 1), (4, -.5), (4, .5)]:
+            # Shift 0.5 s by moving the clock, preserving integer issue labels.
+            shifted = tuple(np.array([t-delta, v]) for t, v in data)
+            print("issue shift", delta)
+            score(build(shifted, w, 0, strict), w == 4 and delta == 0)
+        print("unique plotted centers")
+        score(build(once, 4, 0, strict), False)

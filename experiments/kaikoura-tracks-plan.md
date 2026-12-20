@@ -127,3 +127,21 @@ coincident deep/shallow arrivals, ±0.5 s timing, mirror
 ambiguity and count each exactly repeated marker center once
 as a sensitivity. Explain why counts in each interpretation
 may move even for a continually clicking animal.
+
+## After both counts
+
+The strict reading gives 13.25 → 11.22125 against persistence
+11. In both warned cases the recipient count has already fallen
+in the intervening 20 s. No rule changes. An additional
+attribution check uses Miller Figure 4.7. Its time-delay
+series are for the target whale on the same date, and I have
+seen the symbol counts, axes and legend. For each of its six
+series compare times of deep and shallow marks at 00:44:40
+to 00:46:20 with a generous ±0.5 s tolerance for the two
+plots' rounding and shifts ±10, ±20 and ±30 s. Use maximum
+one-to-one matches. Look for an excess in one direction only.
+Compare to surface-delay evidence. This may fail because
+subsecond matching of frequent clicks saturates. Also inspect
+raw overlap with the guarded histories and whether the same
+two bands remain in a one-second offset. It cannot change
+the forecast or establish which click either whale received.
