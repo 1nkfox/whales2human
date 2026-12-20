@@ -65,6 +65,15 @@ def examine(root, key, rows, details):
     starts.sort()
     rows.sort()
 
+    # Coverage ceiling over any contiguous excerpt of the same length.
+    lo = best = 0
+    for hi, (t, _, _) in enumerate(rows):
+        while (t-rows[lo][0])*fs >= len(audio)*S:
+            lo += 1
+        best = max(best, hi-lo+1)
+    print("span", name, len(audio)/fs, rows[0][0]/S, rows[-1][0]/S,
+          "minimum outside", len(rows)-best)
+
     def inside(t):
         return 0 <= t*fs < len(audio)*S
 

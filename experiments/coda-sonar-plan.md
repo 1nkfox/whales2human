@@ -77,3 +77,20 @@ workbook. No audio or source tables in git.
 python3 -I experiments/coda_sonar.py "$D" --split dev --details
 python3 -I experiments/coda_sonar.py "$D" --split reserve --details
 ```
+
+## T-126 · Before opening reserve
+
+[PR #126](https://github.com/DenisSergeevitch/whales2human/pull/126).
+The five development WAVs ended before all 466 IPI timestamps.
+The clock check favored coda times in 300/302 tests. The forecast
+had zero eligible cases. Keep that failure, the 40–300 ms rule and
+the no-lag-search restriction. Matching names might link different
+windows of a source file. To distinguish an offset of the entire
+table from missing coverage, additionally print first and last B time,
+WAV duration and the number of B rows that **must** be outside even
+if the WAV starts anywhere. Bound this by counting the largest group
+of B timestamps spanning less than one WAV duration. This uses no
+audio alignment and gives no offset to the forecast. Report the same
+bound for all seven reserve files, without reference to cue outcomes.
+Attribution remains unresolved, even for an in-range timestamp. Do
+not retune the rule if clocks fail. Seek the original extraction log.
