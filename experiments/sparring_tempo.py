@@ -92,7 +92,11 @@ def cases(a, b, label="", details=False, check=None):
               "A marks", len(set(i)), "older", int(use.sum()))
     if check and len(j):
         pixel, subsets, balanced = check
-        subsets["not under way"].extend(errors[(cue != 0) & (cue*own <= 0)])
+        # Equal three-gap spans are exactly flat in pixel units.
+        def sign(x):
+            return np.where(np.abs(x) < 1e-12, 0, np.sign(x))
+
+        subsets["not under way"].extend(errors[(sign(cue) != 0) & (sign(cue)*sign(own) <= 0)])
 
         def isolated(t, other, start, end):
             return np.min(np.abs(t[start:end, None]-other)) > pixel+1e-10
