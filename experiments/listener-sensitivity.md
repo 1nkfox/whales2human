@@ -70,3 +70,26 @@ other trials separately. Check a no-positive training fold and compare a
 strong synthetic control to listener.py. This extension conditions on the
 existing selection counts. It cannot evaluate recording quality, realistic
 motion or the original selection procedure.
+
+### F05 gates on four synthetic days
+
+Run `python3 -I experiments/listener_ridge_check.py` from the root with NumPy
+and SciPy (tested on Python 3.14, NumPy 2.5.5 and SciPy 1.18.1). Hold fast
+counts fixed here. There are no all-slow days in this check. Earlier draws
+and the sign rule are not reused. Stop at the first failed gate. Only trials
+passing the gain, slope and date-deletion checks require rotations.
+
+| Added risk | All gates pass | Supported, did not pass | Unsupported |
+| --- | ---: | ---: | ---: |
+| 0 | 0 | 85 | 115 |
+| .1 | 10 | 125 | 65 |
+| .3 | 44 | 137 | 19 |
+
+Each row totals 200, including unsupported trials. The pass rates at .1 and
+.3 were 5% and 22% (Monte Carlo SE 1.54 and 2.93 percentage points).
+Zero passes under the null still allows a one-sided 95% upper bound of
+1 − .05^(1/200), about 1.49%. The no-positive training fold forecast zero.
+An artificial target equal to the fast flag passed with rotation tail .001,
+matching the original score function. These rates are conditional on the
+simulated design. Selection, movement histories and missing sensor data
+would need separate calibration before planning a new field-data test.
