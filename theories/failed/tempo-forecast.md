@@ -66,3 +66,32 @@ Example: source rows 3135/3136 (2014-04-16; CSV header is row 1). Other-role spa
 Run the [steps](../../experiments/README.md#cross-voice-tempo). The primary pure Python implementation and a second forward cue-first implementation (NumPy augmented least squares, separately reconstructing source rows) agree on all 55 event locators and both models' predictions to 1e-9. Tested with Python 3.9.6 and NumPy 2.0.2; primary script requires only the standard library and can be run under repo-recommended Python 3.11+. The two calculations do not constitute biological replication. No source dataset, model, or the generated event manifest is redistributed.
 
 The failure is specific to this feature, this sample and this model. Unmeasured movement, shared activity, variable call type, source assignment and selection on positive annotated returns are major limitations. The hypothesis does not establish present or absent communication. A decisive next test would use independent simultaneous tags, known distinct callers and recorded movement/coverage, freeze a call-type-matched forecast before the recipient starts, and compare to recipient history and a locally shifted cue. Keep [T02](../current/shared-rhythm.md) open for that test, not for refitting the spent dates.
+
+
+## Follow-up: controlling for opening regularity (same PR, same data)
+
+A plausible objection is that the original failure mixes different coda shapes. We froze a [separate sensitivity plan](../../experiments/tempo-shape-plan.md) before calculating this comparison (local plan commit `c389d5b1fa251547fa3f4487736fb7191ab625e0`, implementation `1eb109be4c85c36fd4d7ddbbae310a9c6e8454ed`). It reuses exactly the 55 original opportunities, and the overall outcomes were already known. The publication history mirrors the local plan and code after scoring; this is not a fresh preregistered confirmation.
+
+For the three historical openings and the current non-focal opening, add one flag each: longest of the first four gaps is at most 1.5 times the shortest. This retains the scale-independent regularity component of [W03](../../discoveries/paired-starts.md#how-often-did-both-change) without truncating the tempo range. The flags include current cue shape in **both** models, so the comparison isolates added tempo conditional on coarse shape. It does not identify true coda types or fully control shape ordering. No future target shape, later cue clicks, new thresholds or additional dates are used. Same leave-date-out standardized ridge, same target, same exclusions.
+
+| Held date | n | History + shape RMSE | History + shape + tempo RMSE | Persistence RMSE | Added slope | Both regular |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2014-04-16 | 5 | .051454 | .093185 | .072361 | −.113108 | 1 |
+| 2015-03-02 | 23 | .397562 | .397054 | .391035 | −.006090 | 0 |
+| 2015-03-19 | 9 | .150458 | .161572 | .085805 | −.101366 | 0 |
+| 2015-03-26 | 9 | .394050 | .350987 | .028955 | −.085728 | 2 |
+| 2015-03-31 | 9 | .148066 | .135191 | .122110 | −.081193 | 0 |
+| **Equal date weight** | **55** | **.268529** | **.258422** | **.190398** | **0/5 positive** | **3** |
+
+The 3.76% improvement over history + shape misses the frozen 5% threshold, both models lose to persistence, and all five added coefficients have the opposite sign. Three dates improve; descriptive date-level sign-flip p = .343750 (11/32). The original comparison (.223584 vs .221402) remains unchanged. Adding the shape flags worsens absolute forecasting error, consistent with sparse shape categories and small training samples, not proof that shape is irrelevant.
+
+| Check | n / dates | RMSE comparison (lower better) |
+| --- | ---: | --- |
+| Largest date omitted, fits unchanged | 32 / 4 | .224991 history + shape vs .209915 + tempo vs .084184 persistence |
+| Margin >= 1 s, fits unchanged | 41 / 5 | .305542 vs .293735 vs .225431 persistence |
+| Shift cue span within REC and same regularity class | 42 / 5 | .250830 actual vs .246396 decoy; .100185 persistence |
+| Latest wearer and current cue both regular, fits unchanged | 3 / 2 | .437545 vs .420608 vs .028079 persistence |
+
+Only 6 older wearer, 5 latest wearer, 10 previous other and 12 current other openings are regular; just three meet both-current-and-latest-wearer regularity. Thirteen events are unscorable in the shape-preserving decoy because the REC/shape stratum is a singleton. The both-regular analysis is **underpowered**, not a meaningful matched-type test. The strongest incremental miss is cue/target rows 1336/1337: the target log span is .211847, history + shape forecast .039654 and adding tempo predicts −.006643. The original example 3135/3136 also worsens. Every prediction is in the optional generated manifest.
+
+The operational shape-controlled forecast **fails**. Original cue-first verification and an independently implemented NumPy check from the raw source locators reproduce all 55 events, all flags, both held-date forecasts and all 42 decoys to 1e-9; see [replay steps](../../experiments/README.md#cross-voice-tempo-shape-sensitivity). This is independent arithmetic, not biological replication. No additional source data or waveform reassignment was used. A proper matched-call-type test needs new recordings with enough same-type exchanges, individual identity, direct-path and movement checks; the public dialogue sample cannot supply those guards. Keep the open theory and all original failures visible.
