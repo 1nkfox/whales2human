@@ -1,7 +1,7 @@
 # Review-window coverage by local role
 
-**Status:** exploratory methodological addendum to PR #2, planned 20 December 2026.  
-**Base:** `origin/main` at `797ff6b6f8d7798e043879f7a396632f7cf1ff09`, not the older recipient-latency branch.  
+**Status:** exploratory methodological addendum to PR #2, planned 20 December 2026.<br>
+**Base:** `origin/main` at `797ff6b6f8d7798e043879f7a396632f7cf1ff09`, not the older recipient-latency branch.<br>
 **Prior viewing:** S01/S05 and the published PR #2 report were inspected before this plan. This is therefore not independent biological replication.
 
 ## Question and rival explanations
