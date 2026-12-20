@@ -48,6 +48,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #151](https://github.com/DenisSergeevitch/whales2human/pull/151) | [T-151](theories/failed/duration-before-entry.md) | [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings) · Audit linked pair availability, predict duration from earlier openings and history. Reuse T-58 views and T02 sheets. |
 | 2026-12-20 | @ildarshidullin-png · [#119](https://github.com/DenisSergeevitch/whales2human/pull/119) | [T-119](theories/failed/buzz-peaks.md) | Reuse [S101B](#s101b-buzz-tables), [S101T](#s101t-paired-tag-times) and [S95T](#s95t-norway-deployment-clocks) from [#101](https://github.com/DenisSergeevitch/whales2human/pull/101) and [#95](https://github.com/DenisSergeevitch/whales2human/pull/95). Correct attachment labels using [S148M](#s148m-norwegian-minute-records) via [#148](https://github.com/DenisSergeevitch/whales2human/pull/148). Reselect earlier buzzes and retest peak counts against pitch variation, timing controls and hindsight bounds. |
 | 2026-12-20 | @vezmenov · [PR #7](https://github.com/DenisSergeevitch/whales2human/pull/7) | [T03 / #7](theories/current/may-boundaries.md) | Reuse [S04](#s04-may-recordings) W01 worksheets with 27 [audio counterparts](experiments/may-audio.sha256) for suffix-blind waveform searches, marked recovery and shifted controls. No audio redistributed. |
+| 2026-12-20 | @Waland2 · [#273](https://github.com/DenisSergeevitch/whales2human/pull/273) | [T-273](theories/failed/buzz-locality.md) | Reuse [S148M](#s148m-norwegian-minute-records) from [#119](https://github.com/DenisSergeevitch/whales2human/pull/119) for training and [S160W](#s160w-norway-2019-paired-tags) from [#160](https://github.com/DenisSergeevitch/whales2human/pull/160) for transfer. Align marked buzz starts to depths, forecast another wearer's next start and rotate marks within each earlier path. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -315,6 +316,38 @@ for the recording-time correction and checks.
   SHA-256 `966fe64865e55ed970cfd2e1cc54f271b9daa00dc8ae6b5764fcb9c5e06860bb`.
 - [Field definitions](https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434259/README.txt),
   SHA-256 `8606fbf638d88f5d49b99e3ed9c5ddeda60530c1aabe3a26ef2734bbcf49b1bd`.
+
+[T-273](theories/failed/buzz-locality.md) reuses the same seven S148M
+tags (199a/b/c, 182a/b, 186a/b). Use Tag_ID, Start_UTC, Session,
+depth_first, fl_rate and nBUZZ in the baseline rows of `mtab`. Reduce
+the count to presence of a start. Use the linked field definitions.
+The analysis and any errors are ours.
+
+## S160W Norway 2019 paired tags
+
+**Paul J. Wensveen, Saana Isojunno, Petter H. Kvadsheim, Frans-Peter
+A. Lam, Charlotte Curé, Alexander M. von Benda-Beckmann and Patrick
+J. O. Miller** (2025). [Distance matters to sperm whales](https://doi.org/10.1016/j.marpolbul.2025.117742),
+*Marine Pollution Bulletin* 214, 117742. Credit the 3S-2019-OPS crews
+for fieldwork and the authors for identifying wearer click trains and
+buzz starts from audio and spectrograms and processing tag motion.
+[Methods and Tables 1–2](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/31812/Wensveen_2025_MPB_Distance-matters-to-sperm-whales_CC.pdf?sequence=1).
+The article is CC BY 4.0. Separate data terms unclear in the
+[study repository](https://github.com/PaulWens/sperm-whale-RL-v-Distance/tree/0a36e4c7cccc514bf19796b3ae5f087bda9d4904).
+Link only. No original tables, positions, sounds or external code included.
+
+Same source ID and revision as [#160](https://github.com/DenisSergeevitch/whales2human/pull/160).
+[T-273](theories/failed/buzz-locality.md) uses experiments 1, 3, 8
+and 9, tags 241a/b, 244a/245a, 255b/c and 259a/b. See the duplicate
+deployment check in [#164](https://github.com/DenisSergeevitch/whales2human/pull/164).
+
+- [Supplementary_data.Rdata](https://github.com/PaulWens/sperm-whale-RL-v-Distance/blob/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata),
+  SHA-256 `aba021b76f73f759ac98bc435e85faaca4320812a3526502917365b6cbdbd7b8`.
+  Use fitBool_baseline and `mtab` ind, datetime, depth_first, fluken,
+  BUZZ_pres. Compare the observed placement to shifted flags and block counts.
+- [Supplementary_code.R](https://github.com/PaulWens/sperm-whale-RL-v-Distance/blob/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_code.R),
+  SHA-256 `7efd135b7988da9f5cefd0d56b668ff2feb0027a632e03b51668dde9fd87f9be`.
+  Read field mapping and time convention only. No R code executed.
 
 ## Adding credit
 

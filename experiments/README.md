@@ -957,6 +957,41 @@ toward A, last B, rotated). Expect 1,264 October cases and 356 buffered,
 zero in July. No manual labeling. To check metadata separately, use the
 UTC intervals and sheets listed in S08.
 
+## Feeding depth and the next buzz
+
+[T-273](../theories/failed/buzz-locality.md) · [Plan and decisions](buzz-locality-plan.md)
+· [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+· [S160W](../SOURCES.md#s160w-norway-2019-paired-tags).
+From the repository root with a new external input directory.
+Tested on Python 3.14.6. No R installation or manual assignments.
+The [script](buzz_locality.py) checks the two file hashes before
+reading the respective tables.
+
+```sh
+D="$HOME/whales2human-inputs/buzz-locality"
+mkdir -p "$D"
+curl -fsSL --retry 3 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 3 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+python3.14 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install rdata==1.1.0 numpy==2.5.5 scipy==1.18.1 pandas==3.1.2 xarray==2026.12.0
+"$P" -I experiments/buzz_locality.py "$D"
+"$P" -I experiments/buzz_locality.py "$D" --transfer --details
+```
+
+Expect 96/660 development starts and equal-group log losses .465391,
+.468239, .471577 (B alone, context, cue). For 2019 expect **146/837**,
+.392039, .400423, .396534 and rotation counts 4,002 and 152,179 of
+160,000. In the post hoc placement check the context forecast with
+block counts scores .395001. Both commands include sensitivity checks.
+
+Add `--details` to either run for every primary forecast. Each
+`case` line gives B tag and row, A tag and inclusive first and last
+rows (one-based positions in source `mtab`), seconds from A window
+end to B decision, B start flag, depth contrast, the three probabilities
+in the order above and context loss minus cue loss. Negative values
+identify worse forecasts. All inputs stay outside the repository.
+
 ## Buzz and depth
 
 [Plan](buzz-depth-plan.md) · [Report](../theories/failed/buzz-depth.md) ·
