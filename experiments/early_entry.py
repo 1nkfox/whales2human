@@ -237,3 +237,58 @@ def score(cases, details):
     print("movable", len(move), sum(map(len, move)), "null", np.mean(null),
           "tail", (1+sum(v >= w @ gain-1e-12 for v in null))/1000)
     return gain
+
+
+def audio(root, data, cases, gain):
+    sos = signal.butter(4, [3000, 20000], fs=60000, btype="bandpass", output="sos")
+
+    def pulse(f, t):
+        k = round(t*60000/S)
+        if k < 1800 or k+1800 > len(f):
+            return None
+        f.seek(k-1800)
+        wave = signal.sosfiltfilt(sos, f.read(3600))
+        power = ndimage.uniform_filter1d(wave**2, 15)
+        peak = 1680+np.argmax(power[1680:1921])
+        if power[peak] <= 0 or power[peak] < 16*np.median(power):
+            return None
+        return wave[peak-42:peak+42]
+
+    def match(a, b):
+        window = np.lib.stride_tricks.sliding_window_view(b, 60)
+        ref = a[12:-12]
+        norm = np.linalg.norm(ref)*np.linalg.norm(window, axis=1)
+        return np.max(abs(window @ ref)/np.maximum(norm, 1e-18))
+
+    for c, g in zip(cases, gain):
+        if not c.day.startswith("2018") or not c.entrant:
+            continue
+        with sf.SoundFile(checked(root, f"S04/{c.rec}.flac")) as f:
+            assert f.samplerate == 60000 and f.channels == 1
+            rows = data[c.day, c.rec]
+            waves = [pulse(f, t) for j in (c.entrant, c.target) for t in rows[j][1][:2]]
+        print("audio", c.rec, c.entrant, c.target, int(c.y), f"{g:+.6f}", end=" ")
+        if len(waves) != 4 or any(v is None for v in waves):
+            print("weak")
+            continue
+        a, b, d, e = waves
+        within = min(match(a, b), match(d, e))
+        across = max(match(x, z) for x in (a, b) for z in (d, e))
+        print(f"{within:.4f}", f"{across:.4f}", "pass" if within >= .65 and across < .55 else "uncertain")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", type=Path)
+    parser.add_argument("--details", action="store_true")
+    args = parser.parse_args()
+    data, flagged = read(args.root)
+    counts = defaultdict(Counter)
+    cases = []
+    for (day, rec), calls in sorted(data.items()):
+        omit = flagged if day in DAYS.values() else set()
+        cases.extend(select(day, rec, calls, omit, counts[day]))
+    for d, c in sorted(counts.items()):
+        print(d, dict(c))
+    gain = score(cases, args.details)
+    audio(args.root, data, cases, gain)
