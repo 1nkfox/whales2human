@@ -122,4 +122,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#358](https://github.com/DenisSergeevitch/whales2human/pull/358). No discovery changed. The [dialect forecast](theories/failed/clan-depth.md) increased error for a second whale's depth change. W02 concerns the caller and W03 concerns arrival order.*
 
+*Reviewed 2026-12-20 in [#366](https://github.com/DenisSergeevitch/whales2human/pull/366). No discovery changed. The [dialect rule](theories/failed/local-turn.md) improved the next-speaker forecast on only three of seven development dates and lost slightly on the sole EC2 date.*
+
 *Reviewed 2026-12-20 in [#107](https://github.com/DenisSergeevitch/whales2human/pull/107). No discovery changed. [Moving the call boundary](theories/current/moved-boundary.md) left [W01](discoveries/closing.md) with +18.33 of its +19.33 gain in Dominica. The planned check could not pass as written, so the test gives no verdict. The birth labels cannot identify a continuing caller.*
