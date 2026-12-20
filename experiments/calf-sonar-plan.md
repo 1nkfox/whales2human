@@ -84,3 +84,30 @@ a population test.
 Planned replay from the root with Python 3.11+ and PyMuPDF using
 `python3 -I experiments/calf_sonar.py "$D/ages.pdf"` and then
 `--later`. Keep all inputs outside the clone. Record any changes here.
+
+## Implementation details before the first score
+
+The rendered R panel shows clustered marks. I inspected the tick positions
+and path types in all panels. Use the outer labelled ticks and round
+coordinates to .001 page point. Use line and curve **endpoints** for
+linear interpolation. Keep the last depth at a tied time. Do not use
+a future vertex to complete the decision history. A decision with
+sufficient history locks the next 60 s even if scoring is impossible.
+At each real or shifted mark check prior descent with the same history
+requirements. Report unknown separately. Shift modulo profile duration.
+
+For a decoy, use a 60 s grid of pseudo-starts from tag-on with the same
+15 s delay, history and coverage rules. Match with replacement within
+the calf. Require no real onset within 60 s of the pseudo-start and
+≥120 s separation from its partner. Minimize the sum of absolute
+differences in decision depth / 50 m, trailing speed / 0.2 m/s and
+elapsed time / 1800 s, plus one per mismatch in presence of a calf
+echolocation start or coda start in the preceding 120 s. Break ties
+towards earlier times. The decoy depth for matching is the latest
+vertex as in the forecast. Use only the common pairs to compare gains.
+Report also a strict screen dropping blue starts inside a red calf
+segment. Rolls of the complete start series preserve its clustering,
+apart from wraparound and eligibility. Use the inclusive upper tail
+with the observed series added once. Ten-minute blocks start at tag-on
+and group by onset. If either test calf has sparse coverage the wording
+of the verdict will stay limited to the available cases.
