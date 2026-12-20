@@ -4,12 +4,13 @@ import csv
 import hashlib
 from collections import Counter, defaultdict
 from dataclasses import dataclass
-from itertools import accumulate, pairwise
+from itertools import accumulate, product
 from pathlib import Path
 
 import numpy as np
 
 TAGS = "106a 114b 119b 061b 078a 085a 090a".split()
+DAYS = {tag[:3] for tag in TAGS}
 NS = 10**9
 MS = NS//1000
 HASHES = ("1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2",
@@ -25,6 +26,7 @@ class Series:
     gaps: tuple
     complete: bool
     clean: bool
+    stated: int
 
     @property
     def end(self):
@@ -45,7 +47,7 @@ def load(path, source):
     with path.open(encoding="utf-8-sig", newline="") as stream:
         for i, r in enumerate(csv.DictReader(stream), 2):
             tag = r["REC"][2:6]
-            if tag[:3] not in {d[:3] for d in TAGS}:
+            if tag[:3] not in DAYS:
                 continue
             n = int(r["nClicks"])
             gaps = tuple(round(float(r[f"ICI{k}"])*NS) for k in range(1, min(n, 41)))
@@ -54,7 +56,8 @@ def load(path, source):
             clean = valid and (not source or r["Focal"] == str(float(role == 1)))
             if source and r["Tag"] != "sw"+tag:
                 raise ValueError(f"Check recorder on line {i}")
-            rows[i] = Series(tag, r["REC"], role, round(float(r["TsTo"])*NS), gaps, valid, clean)
+            rows[i] = Series(tag, r["REC"], role, round(float(r["TsTo"])*NS), gaps, valid, clean,
+                             round(float(r["Duration"])*NS))
     return rows
 
 
@@ -208,6 +211,54 @@ def compare(name, mapping, ids, rows, other, features, outcome, dates, pred, det
         print(name, "inconclusive: lost date")
 
 
+def follow_up(ids, rows, original, links, forecast, dates, pred):
+    """Keep predictions fixed; each target may use either of its two durations."""
+    if not all(i in links and original[links[i]].complete for i in ids):
+        raise ValueError("Check coverage before computing the bound")
+    choices = []
+    keep = np.array([i != 3608 for i in ids])
+    for label, src, index in (("S19A", rows, ids), ("S01", original, [links[i] for i in ids])):
+        y = np.array([src[j].duration for j in index])
+        losses = errors(pred, y)
+        choices.append(losses[:, 1:3])
+        scores("omit 3608 "+label, dates[keep], losses[keep])
+        print(label, "scored Duration conflicts >1ms",
+              [j for j in index if abs(sum(src[j].gaps)-src[j].stated) > MS])
+    h, u = np.array(choices).transpose(2, 0, 1)
+    best = mean_date(np.max(.95*h-u, axis=0), dates)
+    print("best 0.95 H - U", f"{best:.12f}")
+    # Only twelve distinct choices. Hold every other loss constant.
+    changed = [k for k, i in enumerate(ids)
+               if sum(rows[i].gaps) != sum(original[links[i]].gaps)]
+    if len(changed) != 12:
+        raise ValueError("Check endpoint count before enumeration")
+    weights = np.array([1/(len(set(dates))*sum(dates == tag)) for tag in dates])
+    base = weights @ choices[0]
+    deltas = (choices[1]-choices[0])[changed]*weights[changed, None]
+    combinations = np.array(list(product((0, 1), repeat=len(changed))))
+    history, update = (base+combinations @ deltas).T
+    ratio = 100*(1-update/history)
+    if abs(max(.95*history-update)-best) > 1e-12:
+        raise ValueError("Endpoint enumeration disagrees with bound")
+    print("combinations", len(ratio), "saving % range", f"{min(ratio):.6f}", f"{max(ratio):.6f}",
+          "reach 5%", sum(ratio >= 5))
+    a, b = rows[3608], original[links[3608]]
+    for j, c in ((3608, a), (links[3608], b)):
+        print("endpoint", j, "n", len(c.gaps)+1, "Duration/sum", c.stated/NS, c.duration)
+    print("same onset and first four gaps", (a.t, a.gaps[:4]) == (b.t, b.gaps[:4]))
+    missed, late = [], []
+    for i in ids:
+        j = forecast[i][0]
+        if j not in links or not original[links[j]].complete:
+            missed.append((i, j))
+            continue
+        lead = rows[i].t-rows[j].t-sum(original[links[j]].gaps)
+        if lead < 400*MS:
+            late.append((i, j, links[j], (rows[i].t-rows[j].end)/NS, lead/NS))
+    print("P unavailable", missed)
+    print("P below 400 ms: B/P/alternate P/old lead/new lead", late)
+
+
 def main(args):
     rows = load(args.retagged, 1)
     forecast, status = cases(rows)
@@ -245,6 +296,7 @@ def main(args):
     for label, pairs in (("prefix", links), ("onset", match(rows, original, onset=True))):
         print(label, "all links", len(pairs))
         compare(label, pairs, ids, rows, original, features, y, dates, pred, args.details)
+    follow_up(ids, rows, original, links, forecast, dates, pred)
 
 
 if __name__ == "__main__":
