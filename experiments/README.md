@@ -687,6 +687,30 @@ cosine, raw and filtered correlations. With --plant only, expect
 150/150 recovered and 19 scored cases in the first minute. No manual
 assignments. No measurements from injected signals enter the field test.
 
+## Sparring level
+
+[T-195](../theories/failed/sparring-level.md) · [Plan](sparring-level-plan.md) ·
+[S130](../SOURCES.md#s130-mauritius-sparring). Use an empty external D,
+Python 3.14.8 and curl from the repository root.
+
+```sh
+curl -fsSL --retry 2 https://arxiv.org/pdf/2609.12593v1 -o "$D/berkenbaum.pdf"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 pypdf==7.4.2
+"$P" -I experiments/sparring_level.py "$D/berkenbaum.pdf" --details
+"$P" -I experiments/sparring_level.py "$D/berkenbaum.pdf" --bottom
+```
+
+Check scenes 3 and 8, 135 and 50 forecasts, mean absolute dB error
+1.659183 → 1.838120 weighted equally by scene. With --bottom expect
+1.892784 → 2.056275. No clear cutoffs. The two stress scenes give
+150 cases. Case lines give scene, B name, one-based A and B ends,
+B minus target, A adjustment, then residuals for last, six, reversed,
+stale, own trend and both. Equal rows count scenes. Future columns
+are B, earlier A and future A. The code checks the PDF hash and
+track totals. No manual mark changes or figures written.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).
@@ -1480,3 +1504,38 @@ rows with prior, other and target CSV line numbers, indicators, forecast
 probabilities, losses and the clarity check. Equal-date loss is 0.167958
 at baseline, 0.168675 with the flag and 0.175879 after rotation.
 No manual labeling is needed.
+
+## T-199 Trio choice
+
+Use a Python environment with NumPy, Pillow and pypdf (tested with
+Python 3.14, NumPy 2.4.6, Pillow 13.0.0 and pypdf 6.19.0). Store the
+[S23 CSV](../SOURCES.md#s23-norway-sonar-states) and
+[S174G report](../SOURCES.md#s174g-gulf-trio) outside the repository.
+
+```sh
+curl -fLsS https://zenodo.org/records/5014421/files/spermwhale_sonar_state_series.csv -o ../norway.csv
+curl -fLsS https://www.govinfo.gov/content/pkg/GOVPUB-I-655edc11032789b4b456bbb93b8fd9d6/pdf/GOVPUB-I-655edc11032789b4b456bbb93b8fd9d6.pdf -o ../swss.pdf
+python experiments/trio_choice.py ../norway.csv ../swss.pdf --rows
+```
+
+The script checks the CSV and raw Im12 hashes. The same JPEG stream
+from PDF page 128 can replace the PDF with a .jpg suffix. Use get_data()
+on the Im12 XObject without re-encoding it. No manual mark selection.
+Read the [plan](trio-choice-plan.md) and [result](../theories/failed/trio-choice.md).
+
+Each row shows source and cue locator, nearer then farther tag and
+starting locator, flag, projected and observed closure contrasts and
+absolute error saved in metres. Locators are CSV lines including header
+or plot minutes after midnight. Summary rows give label (or mark shift
+in minutes and prior-motion filter), trials, marked count, mean absolute
+errors for motion, update, unconditional update and rotation, then
+marked wins and losses. Expect 368 trials in Norway and 378 in the Gulf,
+with error rising by 0.162 and 0.857 m. The strict symbol repeat prints
+its own Gulf rows.
+
+Append `--audit` for the [rotation check](../theories/failed/trio-choice.md#why-did-actual-timing-beat-the-average-shift).
+Cell rows show source, mixed and total groups, trials and marks in mixed
+groups, and mean control error minus actual error. Expect 465027 and
+201364 combinations at least as good as observed, then 168719 for the
+strict Gulf repeat. The three differences in metres give source-only
+minus observed, source-only minus grouped, and grouped minus observed.
