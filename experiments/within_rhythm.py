@@ -110,6 +110,7 @@ class Call:
     t: tuple
     pulse: float | None = None
     blocked: bool = False
+    catalog_id: str | None = None
 
     @property
     def g(self):
@@ -138,6 +139,7 @@ def read(root, transfer):
         c = Call(j, tag, r["REC"], float(r["Focal"]) == 1,
                  tuple(accumulate(g, initial=ns(r["TsTo"]))),
                  median(measured) if len(measured) >= 3 else None)
+        c.catalog_id = r["codaNUM2018"]
         retag[tag].append(c)
     if transfer:
         import xlrd
@@ -168,6 +170,7 @@ def read(root, transfer):
             peers = [p for p in retag[tag] if abs(p.t[0]-t[0]) <= MS and near(g[:4], p.g[:4], MS)]
             if len(peers) == 1 and peers[0].focal == c.focal:
                 c.pulse = peers[0].pulse
+                c.catalog_id = peers[0].catalog_id
             else:
                 c.blocked = True
             calls.append(c)
@@ -361,14 +364,84 @@ def motion(root, trials, center):
     for day in sorted(set(days)):
         train = days != day
         z = (x-x[train].mean(axis=0))/np.maximum(x[train].std(axis=0), 1e-9)
-        intercept = residual[train].mean(axis=0)
-        beta = np.linalg.solve(z[train].T@z[train]+5*np.eye(z.shape[1]),
-                               z[train].T@(residual[train]-intercept))
-        correction = intercept+z[~train]@beta
+
+        def adjust(errors):
+            intercept = errors[train].mean(axis=0)
+            beta = np.linalg.solve(z[train].T@z[train]+5*np.eye(z.shape[1]),
+                                   z[train].T@(errors[train]-intercept))
+            return intercept+z[~train]@beta
+
+        correction = adjust(residual)
         costs = [np.mean((v[~train]+correction-b[~train])**2) for v in (local, copy)]
+        costs.append(np.mean((copy[~train]+adjust(b-copy)-b[~train])**2))
         print("context", day, fmt(costs))
         rows.append(costs)
-    print("context local copy", fmt(np.mean(rows, axis=0)))
+    print("context local copy separately-adjusted-copy", fmt(np.mean(rows, axis=0)))
+
+
+def challenge(root, trials, center, transfer):
+    """Post-development sensitivities. None replace the original scores."""
+    if not trials:
+        return
+    p, a, b, local, copy = arrays(trials, center)
+    day = np.array([t.day for t in trials])
+    rec = np.array([t.rec for t in trials])
+
+    def score(matrix, mask=None):
+        if mask is None:
+            mask = np.ones(len(day), dtype=bool)
+        return np.mean([matrix[(day == d) & mask].mean() for d in sorted(set(day[mask]))])
+
+    print("absolute repeat local copy", fmt([score(abs(f-b)) for f in (p, local, copy)]))
+    saved = (p-b)**2-(copy-b)**2
+    for unit, ids in (("case", np.arange(len(day))), ("recording", rec)):
+        if len(set(ids)) < 2:
+            continue
+        drops = sorted((score(saved, ids != k), i) for i, k in enumerate(ids))
+        for value, i in (drops[0], drops[-1]):
+            print("saving vs repeat without", unit, rec[i], *trials[i].rows, fmt([value]))
+    report("split targets only (hindsight)", [t for t in trials if form(t.b.g) == "split"], center)
+
+    history, labels = [], {}
+    for _, r in table(root, "S01/DominicaCodas.csv"):
+        if 2005 <= int(r["Date"][-4:]) <= 2012:
+            if r["nClicks"] == "5" and form(intervals(r, 5)) == "split":
+                history.append(r)
+        elif not transfer and r["Date"][-4:] in ("2014", "2015"):
+            if r["Date"].endswith("2014") or r["Date"].endswith("03/2015"):
+                labels[r["codaNUM2018"]] = r
+    span = np.array([sum(intervals(r, 5)) for r in history])
+    shapes = np.array([shape(intervals(r, 5)) for r in history])
+    matched = [shapes[np.argsort(abs(span-sum(t.a.g[:4])), kind="stable")[:25]].mean(axis=0)
+               for t in trials]
+    print("placebo matched on span", fmt([score(((p+matched)/2-b)**2)]))
+    named = groups([r for r in history if r["CodaType"] == "1+1+3"], lambda r: r["Date"])
+    mu = np.mean([np.mean([shape(intervals(r, 5)) for r in rows], axis=0)
+                  for rows in named.values()], axis=0)
+    print("historical types", dict(Counter(r["CodaType"] for r in history)))
+    print("historical 1+1+3", len(named), fmt(mu), "local loss", fmt([score(((p+mu)/2-b)**2)]))
+    if transfer:
+        return
+
+    def label(c):
+        r = labels.get(c.catalog_id)
+        if r and int(r["nClicks"]) == len(c.t) and near(intervals(r, 5), c.g[:4], MS):
+            return r["CodaType"]
+        return "unverified"
+
+    print("labels P A B", [dict(Counter(label(getattr(t, key)) for t in trials)) for key in "pab"])
+    report("P and A labelled 1+1+3", [t for t in trials if label(t.p) == label(t.a) == "1+1+3"], center)
+    earlier = {}
+    for i, t in enumerate(trials):
+        peers = [j for j in range(i) if rec[i] == rec[j] and
+                 t.a.t[0]-60*S <= trials[j].a.t[0] and trials[j].a.t[-1] < t.a.t[0]]
+        if peers:
+            earlier[i] = peers[-1]
+    if earlier:
+        mask = np.isin(np.arange(len(day)), list(earlier))
+        decoy = (p+a[[earlier.get(i, i) for i in range(len(day))]])/2
+        print("earlier A", len(earlier), "dates", len(set(day[mask])), "repeat local copy decoy",
+              fmt([score((f-b)**2, mask) for f in (p, local, copy, decoy)]))
 
 
 def audio(root, trials):
@@ -424,6 +497,7 @@ if __name__ == "__main__":
     sample = select(read(args.root, args.transfer))
     for kind, center in centers.items():
         report(kind, sample[kind], center, True, args.details)
+    challenge(args.root, sample["split"], centers["split"], args.transfer)
     if args.checks:
         if args.transfer:
             audio(args.root, sample["split"])
