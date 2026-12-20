@@ -1554,6 +1554,52 @@ backward search and exact fractions reproduced every selection, role
 and probability within .000000051. A whole-signal direct-form filter,
 separate window selection and rank statistic matched all three results.
 
+## Pulse repeat
+
+[T-192](../theories/failed/pulse-repeat.md) tests a warning on two
+different IPI fields from the ones that produced it. Run with Python
+3.11+ and the standard library from the repository root. The script
+verifies both SHA-256 values against the pinned releases of
+[Sharma et al., S01](../SOURCES.md#s01-dominica-dialogues) and
+[Assayag et al., S19A](../SOURCES.md#s19a-retagged-deployment).
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S01" "$D/S19A"
+A="$D/S01/sperm-whale-dialogues.csv"
+B="$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$A"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$B"
+python3 -I experiments/pulse_repeat.py "$A" "$B" --details
+python3 -B -m unittest discover -s experiments -p 'test_pulse_repeat.py'
+```
+
+Start from 2,442 S01 calls in 98 REC labels on the seven
+[planned tags](pulse-repeat-plan.md). Of 2,253 consecutive triples
+exclude 1,389 other role patterns, five ties and eight returns over
+16 seconds. Of 851 candidates, 287 lack a matching REC and decimal
+start for at least one A and seven lack valid opening IPIs. No
+ambiguous links, first-gap mismatches or unseen second clicks remove
+additional cases. Require a unique match on each end, identical
+positive first gaps and IPI fields in [1, 7] ms. Of 557 decisions,
+421 abstain at or below 0.10 ms. For scoring, both versions must
+reach click four with matching positive second and third gaps and
+valid IPIs in slots 3 and 4. Of 421 unflagged cases, eight are short
+and six fail gap agreement, leaving 407 potential controls alongside
+the 127 scorable warnings.
+
+Expect 60/127 hits from 136 warnings, 54/115 with substitutes,
+29/57 without reuse, 23/45 with stable openings and 21/34 with strict
+marks. The [post hoc direction check](pulse-repeat-control.md) gives
+44/65. All five tests should pass. No manual choices. The optional
+`--details` lists each S01 endpoint pair, its status, both changes
+when measurable, substitute hits/count for scored warnings and the
+[#176](https://github.com/DenisSergeevitch/whales2human/pull/176)
+disagreement marker. Row numbers start at one after the header.
+The script checks the earlier 144-window digest, 75 full matches and
+27 distinct disagreements only after scoring. A pulse difference alone
+cannot justify changing a caller label.
+
 ## Remote voice test
 
 [T-166](../theories/failed/remote-voice.md) · [Plan](remote-voice-plan.md) ·
