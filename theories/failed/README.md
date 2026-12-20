@@ -10,5 +10,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [F04 · Coda type and dive state replicate](dive-state.md) | The six later dates missed the prespecified significance threshold. | Keep the failed test visible and seek independent encounters. |
 | [F05 · Fast openings predict the listener moving deeper](fast-listener.md) | 0/9 fast vs 2/28 slower. No improvement over movement and activity. | Both movements occurred on one day. Check posture at the first arrival. |
 | [T-11 · A new voice breaks an ongoing rhythm](overlap.md) | The same 12 breaks in 24 pairs. Only five dates gave complete pairs. | Match position and both previous intervals. Account for missing continuations. |
+| [T-120 · A longer pulse spacing delays the next return](pulse-order.md) | The signed 5% shift increased date-averaged error by 5.633 ms on 537 returns. | A pulse-spacing difference alone cannot identify two whales. Verify both source paths. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

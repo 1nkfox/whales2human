@@ -190,6 +190,35 @@ other CSV rows (one-based with header), seconds since other start,
 observed log movement, baseline, update and squared-error saving.
 Offsets in samples label the earlier-motion and clock controls.
 
+## Pulse spacing and return time
+
+[T-120](../theories/failed/pulse-order.md) uses the [S120 workbook](../SOURCES.md#s120-dominica-pulse-intervals)
+from Mevorach et al. Python 3.11.9 and openpyxl 3.1.5 were used. In a
+virtual environment, from the checkout, keep the original bytes outside
+the repository. The script verifies SHA-256 before opening the workbook.
+
+```sh
+D="$HOME/whales2human-inputs/S120"
+mkdir -p "$D"
+python3 -m pip install openpyxl==3.1.5
+curl -fLsS --retry 2 https://raw.githubusercontent.com/Project-CETI/Predicting-Mesoscale-Movements-of-Sperm-Whale-Units-in-the-Caribbean-Through-Social-Dynamics/547f93d41a4d0c8fc4fa2dc1bd36a9dd1d3aef0c/IPI_dataset.xlsx -o "$D/IPI_dataset.xlsx"
+python3 -I experiments/pulse_order.py "$D/IPI_dataset.xlsx" --year 2022
+python3 -I experiments/pulse_order.py "$D/IPI_dataset.xlsx" --year 2023 --details
+```
+
+Systematic development gives 130/206 scored, own vs signed absolute
+error 293.318 vs 306.316 ms. Reserve gives 537/796, 331.393 vs 337.026 ms
+over 23 dates. The separate 2023 first-click check gives 102/138,
+198.969 vs 210.179 ms. Both years are spent. No manual assignments.
+
+With `--details`, each `case` gives date, sheet/file, four workbook row
+numbers (two earlier marks, B, A), sign, estimator agreement flag and
+the baseline in ms. The end is either `missing` or the first return
+row, observed gap and both absolute errors in ms. The date rows show
+positive returns only in the error columns. For dates with none, only
+forecast, missing and scored counts appear. The agreement block reuses
+the flagged cases. Keep any detailed output local.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
