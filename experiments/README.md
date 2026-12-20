@@ -82,6 +82,14 @@ python3 -I experiments/birth_w04_context.py \
 
 Expected scores are **10/21 vs 5/3** ordinary, **10/21 vs 1/3** within whale and **8/18 vs 1/2** within recording. The context controls do not attenuate the association; exact coda type is unavailable.
 
+## May 20 W04 encounter
+
+Use the 18 pinned `sw140a`/`sw140b` worksheets and `xlrd==2.0.2`. The frozen W04 rule gives **3/9 versus 1/3** under ordinary and same-tag matching on this separate encounter; this remains exploratory because there is only one date.
+
+```sh
+python3 -I experiments/may20_w04.py "$D/S04" --csv experiments/may20-w04-cases.csv
+```
+
 ## Which recordings count
 
 The [Dominica dialogue file](../SOURCES.md#s01-dominica-dialogues) has 13 dates. Its development dates are 2014-04-16, 2014-04-24, 2014-04-29, 2015-03-02, 2015-03-19, 2015-03-26 and 2015-03-31. The six remaining dates from 2015-04-01 onward have already been scored. [F04](../theories/failed/dive-state.md) preserves the result. They cannot provide another unseen test. Do not select settings on them.

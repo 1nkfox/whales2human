@@ -27,6 +27,8 @@ The [Pacific exact-type check](fourth-click-pacific-repertoire.md) changed the w
 
 The [birth-encounter context check](fourth-click-birth-context.md) did not attenuate its result: same-`SegmentWhale` controls gave **10/21 versus 1/3**, and same-recording controls **8/18 versus 1/2**. Exact coda type is unlabelled in that source.
 
+A [separate May 20 encounter](fourth-click-may20.md) gives **3/9 versus 1/3** under both ordinary and same-tag matching. This is a positive new-encounter association, but remains exploratory because all cases share one date and two tag views.
+
 ## How the conclusion could change
 
 The Caribbean result uses many calls from one birth encounter. It is an exploratory comparison after inspecting the collections. The small Pacific advantage after matching is a reason to test local recording and repertoire differences. Most sharp Caribbean examples still stop before seven.

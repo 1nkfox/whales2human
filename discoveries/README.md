@@ -11,5 +11,6 @@ A **coda** is a short pattern of clicks. A **gap** is the interval from one clic
 | [W04 repertoire sensitivity](fourth-click-caribbean-repertoire.md) | Whether broad Caribbean group labels explain the transfer | No score or peer-list change; exact type remains untested | 24 cases under three matching modes |
 | [W04 Pacific type sensitivity](fourth-click-pacific-repertoire.md) | Whether exact type explains the weak Pacific remainder | 2/14 vs 2 within type; 4/18 vs 3 within clan | All 24 sharp cases and peer lists |
 | [W04 birth context sensitivity](fourth-click-birth-context.md) | Whether whale or recording labels explain the birth result | No attenuation: 10/21 vs 1/3 within whale | All 22 sharp cases and context-matched peers |
+| [W04 May 20 encounter](fourth-click-may20.md) | Whether W04 transfers to a separate May date | **3/9 vs 1/3** under ordinary and same-tag controls | One date and two tag views; not a confirmed transfer |
 
 Some findings predict recorded structure. Others describe the caller's own behavior. The [recipient question](../theories/current/dive-intention.md) remains open. See [unsuccessful tests](../theories/failed/) before proposing a new experiment.
