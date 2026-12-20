@@ -97,3 +97,26 @@ the two reports outside the repo. Planned command
 Emit decision locators, failures and pairings. Recount decisive cases
 from PDF operators and sensor samples separately. No fresh dates
 held back. Seek simultaneous pulse matches and pressure on new dates.
+
+## Decision log and additional falsification
+
+[Plan](https://github.com/lazarevtill/whales2human/commit/600c8f9a83d3effd07f861688095596c17ae5413)
+· [First scorer](https://github.com/lazarevtill/whales2human/commit/b8edb3c45e909e6d1f0a2d6ddb1f0f56186d5012).
+The Gulf gave 4 marked vs 1 control turn in 49 pairs, Brier .20 vs
+.25. Only five pairs disagree. Forty of 268 shifts tie or beat it.
+All four marked turns lie in the broad exposure window. The Norway
+proxy lost overall (.18544418 to .18585310). May gave 3/7 vs 1/7,
+with the two motivating examples included. April gave 0/4 vs 1/51.
+
+**After seeing all five discordant pairs**, I noticed the marked
+recipient often slowed more than its control, and two controls were
+the immediately preceding minute. Test if the sound changes the
+ranking at all against this rival. Prefer the minute with smaller
+absolute movement in the last 15 s as a fraction of absolute movement
+in the last 60 s, at the same .60 confidence (.50 if equal). Add
+the same 1.5 odds for the marked side, with opposing bets cancelling.
+Report rankings across all matches and errors on discordant ones.
+Check all pairs separated by at least five minutes so their windows
+share no interior. Vary the LATTE alignment every 3 s over the already
+tested ±30 s. No new selection, fitted weights or upgrade of status.
+These checks explain the result on spent examples.
