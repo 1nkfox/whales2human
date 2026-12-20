@@ -625,17 +625,15 @@ Link only. No raw tracks, code or tables redistributed.
   depth_first, BUZZ_pres and both analysis masks on 241a/b, 244a and
   245a, 255b/c and 259a/b to train and check ascent predictions.
 
-- [Supplementary_code.R](https://github.com/PaulWens/sperm-whale-RL-v-Distance/blob/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_code.R)
-  SHA-256 `7efd135b7988da9f5cefd0d56b668ff2feb0027a632e03b51668dde9fd87f9be`.
-  Consulted for the field names. No supplied R code executed.
-
   Use mtab datetime, ind, BUZZ_pres, depth_first, fluken, DW_2h,
   UPAS_2h and TS with fitBool_baseline. Fit experiments 4–6, compare
   earlier buzz residuals and subsequent starts across tags on experiments
   1, 3, 8 and 9 with the exclusions in [T-95](theories/failed/delayed-buzz.md).
+
 - [Supplementary_code.R](https://github.com/PaulWens/sperm-whale-RL-v-Distance/blob/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_code.R)
   SHA-256 `7efd135b7988da9f5cefd0d56b668ff2feb0027a632e03b51668dde9fd87f9be`.
-  Read variable mapping and GMT convention. No supplied code executed.
+  Consulted for the field names. No supplied R code executed.
+  Also checked the GMT convention for the [delayed forecast](theories/failed/delayed-buzz.md).
 
 ## S174G Gulf trio
 
