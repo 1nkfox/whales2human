@@ -181,3 +181,17 @@ one slope interval. Report the resulting optimistic bound against 0.10°
 even if inconclusive. Check the algebra against direct refits, including
 mixed replacements. Do not generalize to other possible pulse values,
 changes to the comparison model or to a refit on different dates.
+
+## Decision
+
+[The check at d2b0796](https://github.com/watchmesink/whales2human/commit/d2b0796)
+gave savings of −0.00205° and −0.00411° on replacement and an optimistic
+upper bound of 0.03226° with selective replacements. Six threshold
+disagreements on paired tags included two that survived the strict checks.
+The audio comparison had only one eligible large change. See the
+[report, misses and derivation](turn-measurement.md) and
+[exact replay](README.md#checking-the-measurements). Keep the original
+prediction retired. This answers the remeasurement question for the
+readings in hand. Recutting these clips would not create independent
+evidence of who made a call or which way the listener turned relative
+to it. Seek independent localization on new encounters.

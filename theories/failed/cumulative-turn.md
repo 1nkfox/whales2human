@@ -105,6 +105,23 @@ That date has now been scored.
   matches on another tag
   left 414 cases and cost 0.00396°. These screens cannot prove caller identity.
 
+## Could better pulse readings help?
+
+We [remeasured the change](../../experiments/turn-measurement.md) for
+74 forecasts with a second tag and 15 with public audio. Two readings can
+disagree sharply. On 29 April, the gaps between clicks in two calls matched
+within 0.050 ms across tags. Yet one tag gave a change of **0.008 ms**
+within clicks and the other **1.975 ms** before capping.
+
+Only **five of 89 large changes** had an alternative reading. Replacing
+all available contrasts and retraining under two peak searches cost
+0.00205° and 0.00411°. Even allowing each contrast to vary over its
+measured range with knowledge of the outcome, the
+[best possible saving was below 0.033°](../../experiments/turn-measurement.md#why-the-refit-bound-works).
+This holds for these seven folds and this one added input. It leaves 439
+unchecked contrasts and the original movement and acoustic controls fixed.
+The extra measurements could not establish who made the sounds.
+
 ## What counted
 
 We used one recorder per date and skipped all six [F04](dive-state.md) dates.

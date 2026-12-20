@@ -142,6 +142,59 @@ before parsing. Omit `--transfer` to skip sw103a or `--events` for summaries.
   uses S01 rows instead. It prints the zero-based start index, depth, pitch
   and depth changes at 20 and 30 seconds. Expect +3.09 and +4.90 m on row 1784.
 
+## Checking the measurements
+
+The [measurement report](turn-measurement.md) and [plan](turn-source-plan.md)
+challenge the [same failed forecast](../theories/failed/cumulative-turn.md).
+All matches use development dates only. No manual matching or external code.
+
+**Two-clip example, about 2 MB of audio.** Use the environment and
+[S59](../SOURCES.md#s59-incoming-calls) CSV from [above](#cumulative-turning).
+The example needs no other annotation or sensor files.
+
+```sh
+mkdir -p "$D/S07"
+W=https://huggingface.co/datasets/orrp/DSWP/resolve/a2e5d6dd02fc60343e1288c33314e14e8b7aa5be
+curl -sS -fL --retry 3 --fail-early "$W/[1411-1412].wav" -o "$D/S07/#1.wav"
+"$D/env/bin/python" -I experiments/turn_sources.py "$D" --example
+```
+
+Expect S59 rows 200→201, 1.475 ms in the table vs 0.08333 ms and
+0.45000 ms in the two envelope searches, before capping. Peak lines
+give clip, channel, mark index, delays in samples, signal to noise in dB
+and peak relative to full scale in dB. The [WhAM archive](../SOURCES.md#s07-wham-clips)
+does not supply the row links. Only the full run checks the other clips.
+
+**Full check.** Use the same two CSVs and seven development sensor files
+as the turn replay. The first command works without audio. For the last
+two use the `W` and `S07` directory above (198 MB total). The [reader](turn_clips.py)
+checks SHA-256 of concatenated binary SHA-256 digests in numeric clip order
+before decoding.
+
+```sh
+"$D/env/bin/python" -I experiments/turn_sources.py "$D"
+curl -sS -fL --retry 3 --fail-early "$W/[1204-1422].wav" -o "$D/S07/#1.wav"
+"$D/env/bin/python" -I experiments/turn_sources.py "$D" --audio
+```
+
+- [Tag check](turn_sources.py) · Expect 266 links and 74 paired forecasts,
+  six threshold disagreements, 24 strict pairs and no positive distance
+  bound. Reading lines give tag, current and previous S59 rows on A then B,
+  capped changes, absolute error in ms and stricter screen. Flip lines
+  show uncapped differences. Agreement gives count, segment pairs,
+  observed and rotated errors and a table of large flags on A then B.
+- Audio · Expect 169 clip matches and 15 pairs. Clip lines give search,
+  current and previous S59 rows, respective clip numbers, capped reference,
+  uncapped change across both channels and each channel separately in ms,
+  sample lags for each opening and shifts between and within openings.
+- Forecast sensitivity · Expect 89 covered rows, five originally large,
+  85 contrasts that can change. Date lines give coverage and savings with
+  the replacements, best possible covered and best possible unrestricted
+  test inputs, then unrestricted bounds omitting the date. With audio,
+  expect refit savings of −0.002046° and −0.004107°, and an upper bound of
+  0.032252° rounded up for selective refits. The code checks the bound
+  against direct fits including 200 seeded mixtures per date.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).

@@ -38,7 +38,7 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20 in [PR #59](https://github.com/DenisSergeevitch/whales2human/pull/59). [Pulse spacing did not improve a turn forecast](theories/failed/cumulative-turn.md). A [depth timing correction](theories/failed/descent-command.md#timing-check) leaves all four [launch findings](LOG.md#launch) unchanged.*
+*Reviewed 2026-12-20 in [PR #59](https://github.com/DenisSergeevitch/whales2human/pull/59). [Pulse spacing did not improve a turn forecast](theories/failed/cumulative-turn.md), even after [checking the measurements](experiments/turn-measurement.md). A [depth timing correction](theories/failed/descent-command.md#timing-check) leaves all four [launch findings](LOG.md#launch) unchanged.*
 
 ## How to join the research
 

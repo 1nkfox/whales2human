@@ -17,6 +17,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @DenisSergeevitch · launch | [Current theories](theories/current/) and [README](README.md) | S01–S10 as linked above, [S11](#s11-cover) for artwork |
 | 2026-12-20 | @DenisSergeevitch · direct maintainer update | [Agent instructions and cover](LOG.md#contributions) | [S11](#s11-cover) · Restored the illustration for high-density displays. [S12](#s12-autoresearch) · Adapted the research loop for agents. No new whale data. |
 | 2026-12-20 | @watchmesink · [#59](https://github.com/DenisSergeevitch/whales2human/pull/59) | [T-59](theories/failed/cumulative-turn.md), [F02 timing](theories/failed/descent-command.md#timing-check) | [S59](#s59-incoming-calls) pulse spacing, timing and labels. [S01](#s01-dominica-dialogues) opening and role checks. [S06](#s06-depth-and-posture) movement before and after the cue, including sw103a. S01 rows 932 and 1784 with S06 pressure and pitch for F02. [S59B](#s59b-pulse-variation) and [S59C](#s59c-orientation) for interpretation. |
+| 2026-12-20 | @watchmesink · [#59](https://github.com/DenisSergeevitch/whales2human/pull/59) | [T-59 measurement check](experiments/turn-measurement.md) | [S59](#s59-incoming-calls) and [S01](#s01-dominica-dialogues) linked openings across tags, same seven [S06](#s06-depth-and-posture) dates. [S04](#s04-may-recordings) availability check. [S07](#s07-wham-clips) timing, pulses and channel delays. Methods informed by [S59B](#s59b-pulse-variation) and [S59D](#s59d-stereo-timing). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -60,6 +61,14 @@ We aligned 10 Hz pressure and orientation measurements with S01. We filtered dep
 
 **Orr Paradise, Pranav Muralikrishnan, Liangyuan Chen, Hugo Flores García, Bryan Pardo, Roee Diamant, David F. Gruber, Shane Gero and Shafi Goldwasser**. [WhAM](https://arxiv.org/abs/2512.02206), NeurIPS 2025. Audio collected by the [Dominica Sperm Whale Project](https://www.thespermwhaleproject.org/). [DSWP dataset](https://huggingface.co/datasets/orrp/DSWP), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). W04 uses our reassignment of a quieter, overlapping series in stereo clip `1301.wav`. No sound is redistributed.
 
+[T-59](experiments/turn-measurement.md) screened file sizes and WAV
+headers at [revision a2e5d6d](https://huggingface.co/datasets/orrp/DSWP/tree/a2e5d6dd02fc60343e1288c33314e14e8b7aa5be).
+We matched clips 1204–1422 using duration and click times, excluding 1301
+from measurement. We calculated envelope peaks and stereo delays on 22
+openings. [Checksums](experiments/turn_clips.py) cover the block and the
+two-clip example. Links to the annotation rows are our inferences. The
+archive supplies no deployment IDs per clip. No audio redistributed.
+
 ## S08 Hawaiian array
 
 **NOAA Pacific Islands Fisheries Science Center**. [Hawaiian Islands Cetacean and Ecosystem Assessment Survey 2017, towed array data](https://doi.org/10.25921/e12p-gj65), edited and annotated for the 2022 DCLDE workshop in Oʻahu. [Dataset, citation and detection records](https://www.soest.hawaii.edu/ore/dclde/dataset/). F01 uses six-channel recordings from field encounters 121, 196, 264 and 266. [Sample times](theories/failed/rapid-invitation.md#hawaii). Follow the archive's attribution and reuse guidance. We report counts only.
@@ -101,7 +110,13 @@ sensitivity check. No publisher-supplied sequence or response labels are scored.
 The [README](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/README.md#license)
 names MIT while the [license file](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/LICENSE)
 contains Apache 2.0. Separate dataset terms are unclear. Retrieve at source.
-No data, code or notebook copied.
+No source data, code or notebook copied.
+
+The [measurement check](experiments/turn-measurement.md) adds the same-day
+S59 and S01 views 106b, 114a, 119b, 078b, 078c and 090a to the original
+seven tags for alignment. It compares opening gaps across recorders, uses
+fourth and fifth pulse spacings for a sensitivity check, and uses duration
+and all consecutive gaps for retrospective clip searches.
 
 The [replay](experiments/README.md#cumulative-turning) links the selected
 [Jacobs et al. v2](#s06-depth-and-posture) 10 Hz files. We converted pitch and
@@ -116,8 +131,10 @@ eighth S06 file, `sw16_103aprh10.mat`.
 [Variability of the inter-pulse interval in sperm whale clicks with implications for size estimation and individual identification](https://doi.org/10.1121/1.5047657),
 *Journal of the Acoustical Society of America* 144, 365–374 (2018).
 Published abstract, [PMID 30075661](https://pubmed.ncbi.nlm.nih.gov/30075661/).
-Background on variation within an individual. The 0.20 ms screen in T-59 is
-our working choice. We reuse no data, text or figures. Publisher terms apply.
+Background on variation within an individual. T-59 adapts the envelope
+and signal-to-noise calculations in [Methods, section II.C](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/07/bottcher_etal_2018.pdf#page=3).
+The 1–8 ms search and 0.20 ms screen are our working choices. We reuse
+no data, text or figures. Publisher terms apply.
 
 ## S59C Orientation
 
@@ -125,6 +142,17 @@ our working choice. We reuse no data, text or figures. Publisher terms apply.
 (2022, revision 7 September 2024). We used the pitch and heading conventions,
 radian units and discussion of acceleration effects to interpret the sensor
 fields. Page reuse terms unclear. No code, data or illustrations copied.
+
+## S59D Stereo timing
+
+**Cláudia Oliveira, Magnus Wahlberg, Mónica A. Silva, Mark Johnson,
+Ricardo Antunes, Danuta M. Wisniewska, Andrea Fais, João Gonçalves and
+Peter T. Madsen**. [Sperm whale codas may encode individuality as well as clan identity](https://doi.org/10.1121/1.4949478),
+*Journal of the Acoustical Society of America* 139 (2016).
+[Methods and Figure 1](https://www.marinebioacoustics.com/files/2016/Oliveira_etal_2016.pdf#page=3)
+motivate the T-59 lag check. The study could compare with nearby usual
+clicks. We lack that calibration and do not infer bearings or ownership.
+Publisher terms apply. No text, data or figures reused.
 
 ## Adding credit
 
