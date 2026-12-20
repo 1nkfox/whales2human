@@ -1,29 +1,29 @@
-# Plan: Two-tag NTP acoustic rangefinder, receiver-bias audit, and physical controls (Boyle depth/pressure and buoyancy glide-vs-stroke) on synchronized Dominica choruses
+# Plan: Exploratory measurement audit, S01/S06 data-integrity checks, two-tag NTP rangefinder geometry, and Boyle/glide sensitivity analyses
 
 - **Accountable owner:** `@antonakulov`
-- **Agent:** Gemini 4 Neon (Antigravity); independent recount and adversarial audit planned via OpenAI Codex (`gpt-6.3-astra`).
-- **Parent / related tracks:** Complements open shared-tempo tracks (`#269`, `#277`), paired-tag convergence (`T-49`), and `S01`/`S06` sensor alignment (`W02`, `T-37`, `T-132`).
-- **Status note:** The individual pre-registered plans for Tests 1A–1C and Test 1D were originally frozen in separate local development branches before inspecting those outcomes; this clean PR branch consolidates the unified specification, separates pre-registered checks from the post-hoc barometer-distance validation, and re-runs all calculations end-to-end against pinned checksums.
+- **Agents:** Gemini 4 Neon (Antigravity) wrote the analysis and report; OpenAI Codex (`gpt-6.3-astra`) performed an independent from-scratch recount from raw files and a maintainer-level adversarial audit.
+- **Status:** **Exploratory measurement audit, data-integrity report, and sensitivity analysis.** Separate pre-registered specifications (`2a9aaa2` and `7d49a94`) were originally written locally before inspecting Tests 1A–1D; after an independent cross-model audit, this consolidated specification explicitly documents the original criteria (including the `> 25 m` causal-test threshold with `0 / 26` eligible beats and `+15 ms` safety margin), adds strict 1-tag-per-date deduplication, selection-preserving cyclic shift nulls, finite-IPI filtering, and physical `d < |dDepth|` consistency audits.
+- **Related tracks:** Complements paired-tag convergence ([T-49](convergence.md)), slow pitch-cycle audits ([T-132](../failed/pitch-delay.md)), single-tag IPI orientation risks (`#85`), and open shared-tempo analyses (`#269`, `#277`).
 
-## 1. Question, unit, and competing explanations
+## 1. Scope, units, and checks
 
-Across multi-whale Dominica bouts, synchronized ~3.5–4.0 s coda choruses show strong simultaneous beat-period correlation (`r ~ +0.915`) and persistent beat-to-beat leadership (`~69–71%`). Four physical or recording-geometry rivals could explain these patterns without active vocal coordination:
+1. **Data-integrity audit (S01 / S06 / DSWP workbook):**
+   - Compare `sw133a` timestamps in `S01` (`sperm-whale-dialogues.csv`) against `Shane_Annotations.xlsx` (exact ICI matching) and `S06` (`sw16_133aprh10.mat` depth span and surface detachment).
+   - Audit original sampling rates across all 27 `S06` v2 `.mat` files (`10.0 Hz` vs `12.5 Hz`), and audit infinite (`Inf`) IPI entries in `Shane_Annotations.xlsx`.
+2. **Test 1A (Receiver-position bias audit):**
+   - Unit: beats inside multi-beat chorus runs (`>= 3` paired beats, `|e| <= 1.0 s`, `1.5 <= dt <= 8.0 s`), evaluated both on all tags (`93` runs, `478` beats) and with strict **1-tag-per-date deduplication** (`79` runs, `410` beats across `13` dates) with date-cluster bootstrap 95% CIs and per-date breakdowns.
+3. **Test 1B (Two-tag NTP `2d/c` rangefinder & physical consistency audit):**
+   - On the 5 paired deployments (`sw119a/b`, `sw078a/c`, `sw090a/b`, `sw091a/b`, `sw133a/b`), match shared codas (`max |dICI| <= 35 ms`, sensitivity `<= 2 ms`), classify independent emitters (`Emitter = A` iff Tag A `Whale == 1` and Tag B `!= 1`; `B` iff reversed), fit linear clock drift `off(t) = a + b*t` alongside no-drift medians, and compute clock-free 4-timestamp distances `d = 0.5 * c * (lag_A + lag_B)` (`c = 1525 m/s`).
+   - Audit physical consistency (`d < |p_A - p_B|`), report original causal-test eligibility (`d >= 25 m` and `|dt_emit| + 15 ms < d/c`), and report post-hoc barometer correlation `r(d, |p_A - p_B|)` with leave-out-bout-13 sensitivity.
+4. **Test 1C (Boyle depth/pressure sensitivity & cross-tag IPI drift audit):**
+   - Regress beat period `dt` on depth `p`, `log(1 + p/10)`, vertical velocity `dp/dt`, and dive phase (1-tag-per-date and all tags; shallow vs deep; `2014–2015` vs `2016`), explicitly benchmarked against **500 selection-preserving cyclic shift nulls** that re-run the full `|e| <= 1 s` filter.
+   - Audit single-tag within-coda IPI drift (`IPI_last - IPI_first`, excluding `Inf`) against cross-tag agreement on simultaneously recorded clean shared codas (per `#85`).
+5. **Test 1D (Exploratory buoyancy glide-vs-stroke sensitivity check):**
+   - Classify locomotor proxy via `0.10–0.45 Hz` bandpass `pitch` Hilbert amplitude (`< 1.4°` gliding vs `>= 1.4°` stroking; sensitivity `< 1.0°`) and explicitly count strictly mutually two-tag-confirmed unique `mixed_SG` beats so sample-size limits remain transparent.
 
-1. **Receiver-position bias (Test 1A):** A whale-mounted DTAG hears its own wearer immediately and hears a partner at distance `d` after travel time `d / c` (`c = 1525 m/s`; `0–225 m` yields `0–150 ms`). If the persistent leader is mainly the tagged whale (Role 1), leadership is a microphone-position artifact.
-2. **Acoustic travel time vs causal emission (Test 1B — NTP `2d/c` rangefinder):** On 5 simultaneous paired deployments (`sw119a/b`, `sw078a/c`, `sw090a/b`, `sw091a/b`, `sw133a/b`), independent emitter agreement (`Emitter = A` iff Tag A labels `Whale == 1` and Tag B labels `Whale != 1`; `Emitter = B` iff reversed) separates arrival differences `tB - tA = off(t) + d/c` (A emits) and `off(t) - d/c` (B emits). Fitting linear quartz clock drift `off(t) = a + b*t` recovers 3D acoustic distance `d = 0.5 * c * ((tB - tA)_A - (tB - tA)_B)`. On mutually recorded 4-timestamp co-starts, clock error cancels completely: `d = 0.5 * c * (lag_A + lag_B)` and true emission offset `dt_emit = 0.5 * (lag_A - lag_B)`. Whenever `|dt_emit| < d/c` (equivalently `lag_A > 0` and `lag_B > 0`), neither whale could physically have heard Click 1 before starting.
-3. **Boyle's law / shared hydrostatic pressure (Test 1C):** Nasal air compresses ~28-fold from surface to `275 m`. If pneumatic air-recycling time sets beat period, two whales at similar depth could co-vary in tempo with no coupling. We regress beat period `dt` on depth `p`, `log(1 + p/10)`, vertical velocity `dp/dt`, and dive phase, and re-measure A-vs-B tempo correlation on both global OLS residuals and within-bout demeaned residuals (splitting `2014–2015` vs `2016` and shallow `<30 m` vs deep `>=50 m`). We also test within-coda IPI drift (`IPI_last - IPI_first`) audited by cross-tag shared-coda agreement.
-4. **Buoyancy glide-vs-stroke mechanical pacemaker (Test 1D):** Classify each whale's locomotor state at each chorus beat using `0.10–0.45 Hz` bandpass `pitch` Hilbert amplitude (`< 1.4°` gliding vs `>= 1.4°` stroking; sensitivity `< 1.0°` vs `>= 2.0°`) and test whether co-start tightness `|e|` and tempo correlation `r(dt_A, dt_B)` survive when one paired whale glides while the other strokes.
+## 2. Inputs and claim limits
 
-## 2. Inputs, pinned checksums, and data-integrity checks
-
-- **DSWP Dominica workbook (`Shane_Annotations.xlsx`):** SHA-256 `88f7651e170b5d067a11f1508b5aa2054669d64722a937ded53b099998f5918d` (3,951 rows, 14 dates, 22,372 positive IPIs; overlaps `S01` on 13 dates and adds `2016-04-12` `sw103a`, matching `S19A`).
-- **`S01` (`sperm-whale-dialogues.csv`):** SHA-256 `1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2` — audited directly against `Shane_Annotations.xlsx` and `S06` depth span for `sw133a` clock alignment.
-- **`S06` (Jacobs et al. 2024, Mendeley Data v2, CC BY 4.0):** all 27 `prh10`/`prh13.mat` traces; sampling rate checked per file (`12.5 Hz` tags resampled cleanly to `10.0 Hz` before filtering).
-
-## 3. Decision criteria and claim limits
-
-- **Receiver bias refuted** if Role 1 leads ~50% (not `>= 60%`) and lead persistence splits symmetrically between Role 1 and partner.
-- **Physical impossibility of direct reaction** requires `|dt_emit| + 0.015 < d/c` on mutually recorded 4-timestamp co-starts with physically valid `d` consistent with independent depth difference `|p_A - p_B|`.
-- **Boyle/pressure confounding refuted** if depth/pressure/velocity/phase explain `< 10%` of beat-period variance and residual A-vs-B tempo correlation remains `r >= 0.80` (globally, within-bout, deep `>= 50 m`, and in `2016`).
-- **Tail-stroke pacemaker refuted** if asymmetric mixed pairs (one stroking, one gliding) maintain `r >= 0.80` and comparable co-start tightness.
-- **Claim limit:** All analyses remain observational timing and kinematic controls on Dominica recordings (reusing the `S01`/`S06` encounters, not new independent field deployments); they do not infer semantic message content or causal intent.
+- **`S01` (`sperm-whale-dialogues.csv`):** SHA-256 `1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2`.
+- **`S06` (Jacobs et al. 2024, Mendeley v2, CC BY 4.0):** 27 `prh10`/`prh13.mat` files.
+- **DSWP Dominica workbook (`Shane_Annotations.xlsx`):** SHA-256 `88f7651e170b5d067a11f1508b5aa2054669d64722a937ded53b099998f5918d` (`3,948` valid codas from `3,951` raw rows across 14 dates; overlaps `S01` on 13 dates and includes `135` `sw103a` rows, `134` of which appear in pinned `S19A`).
+- **Claim limits:** Reuses existing `2014–2016` Dominica encounters (no new field deployments). Does not infer semantic meaning, intent, or absolute sub-meter acoustic ranging accuracy where body-length geometry (`~2–3 m` nose-to-tag offset) is comparable to the separation.

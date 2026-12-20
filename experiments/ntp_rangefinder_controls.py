@@ -1,8 +1,9 @@
-"""Two-tag NTP acoustic rangefinder (2d/c), independent barometer validation,
-receiver-position bias audit, S01/S06 clock & sampling-rate integrity checks,
-Boyle's law depth/pressure control, and buoyancy glide-vs-stroke natural experiment.
+"""Exploratory measurement audit, S01/S06 data-integrity checks, two-tag NTP
+rangefinder (2d/c) geometry audit, receiver-bias check, Boyle depth/pressure
+sensitivity analysis, cross-tag IPI drift audit, and buoyancy glide-vs-stroke check.
 
-Implements experiments/ntp-rangefinder-boyle-plan.md.
+Implements experiments/ntp-rangefinder-boyle-plan.md with full 1-tag-per-date
+deduplication, selection-preserving shift nulls, and physical consistency checks.
 """
 import argparse
 import csv
@@ -10,6 +11,7 @@ import datetime
 import hashlib
 import json
 import math
+import random
 import zipfile
 import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
@@ -19,11 +21,11 @@ from statistics import mean, median
 import numpy as np
 from scipy.io import loadmat
 from scipy.signal import butter, hilbert, sosfiltfilt
-from scipy.stats import pearsonr, spearmanr, wilcoxon
+from scipy.stats import pearsonr, wilcoxon
 
 SHANE_SHA256 = "88f7651e170b5d067a11f1508b5aa2054669d64722a937ded53b099998f5918d"
 S01_SHA256 = "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2"
-C_SOUND = 1525.0  # m/s in Caribbean seawater off Dominica (~1510-1535 m/s over 0-275 m)
+C_SOUND = 1525.0  # m/s in Caribbean seawater off Dominica (~1510-1535 m/s over 0-276 m)
 
 PAIRED_TAGS = [
     ("2014-04-29", "sw119a", "sw119b", -1870.161),
@@ -62,6 +64,8 @@ def load_shane_xlsx(path: Path):
             raw.append(vals)
     hdr = raw[0]
     codas = []
+    n_pos_ipi_total = 0
+    n_pos_ipi_inf = 0
     for row_idx, r in enumerate(raw[1:], start=2):
         d = {hdr[k]: v for k, v in r.items() if k in hdr}
         tag = d.get("Tag", ""); bt = d.get("Bout", ""); wh = d.get("Whale", "")
@@ -80,74 +84,139 @@ def load_shane_xlsx(path: Path):
             v = d.get(f"ICI{k}", "")
             if v:
                 fv = float(v)
-                if fv > 0:
+                if math.isfinite(fv) and fv > 0:
                     icis.append(fv)
         ipis_ms = []
+        has_inf_ipi = False
         for k in range(1, nc + 1):
             v = d.get(f"IPI{k}", "")
             if v:
-                fv = float(v)
+                try:
+                    fv = float(v)
+                except ValueError:
+                    continue
                 if fv > 0:
-                    ipis_ms.append(fv * 1000.0 if fv < 0.1 else fv)
+                    n_pos_ipi_total += 1
+                    if not math.isfinite(fv):
+                        n_pos_ipi_inf += 1
+                        has_inf_ipi = True
+                    else:
+                        ipis_ms.append(fv * 1000.0 if fv < 0.1 else fv)
         codas.append({
             "row_idx": row_idx, "date": dt, "tag": tag, "bout": bt,
             "name": d.get("Name", ""), "whale": wh, "t0": float(ts),
             "dur": max(float(dur), 0.01), "nClicks": nc,
-            "icis": icis, "ipis_ms": ipis_ms,
+            "icis": icis, "ipis_ms": ipis_ms, "has_inf_ipi": has_inf_ipi,
             "med_ipi": median(ipis_ms) if ipis_ms else None,
         })
-    return codas
+    return codas, {"n_rows_raw": len(raw) - 1, "n_codas": len(codas),
+                   "n_pos_ipi_total": n_pos_ipi_total, "n_pos_ipi_inf": n_pos_ipi_inf,
+                   "n_pos_ipi_finite": n_pos_ipi_total - n_pos_ipi_inf}
 
 
-def extract_chorus_runs(codas):
+def extract_runs_from_bout(w1, wo, dt, tag, bt, max_e=1.0):
+    if len(w1) < 2 or len(wo) < 2:
+        return []
+    cands = sorted(
+        (abs(c1["t0"] - co["t0"]), i, j)
+        for i, c1 in enumerate(w1) for j, co in enumerate(wo)
+        if abs(c1["t0"] - co["t0"]) <= max_e
+    )
+    u1, uo, pairs = set(), set(), []
+    for _, i, j in cands:
+        if i not in u1 and j not in uo:
+            u1.add(i); uo.add(j)
+            pairs.append({
+                "c_w1": w1[i], "c_wo": wo[j],
+                "t_w1": w1[i]["t0"], "t_wo": wo[j]["t0"],
+                "t_mid": 0.5 * (w1[i]["t0"] + wo[j]["t0"]),
+                "e": w1[i]["t0"] - wo[j]["t0"],
+            })
+    pairs.sort(key=lambda x: x["t_mid"])
+    if not pairs:
+        return []
+    runs, cur = [], [pairs[0]]
+    for p in pairs[1:]:
+        d1 = p["t_w1"] - cur[-1]["t_w1"]
+        do = p["t_wo"] - cur[-1]["t_wo"]
+        if 1.5 <= d1 <= 8.0 and 1.5 <= do <= 8.0:
+            cur.append(p)
+        else:
+            if len(cur) >= 3:
+                runs.append({"date": dt, "tag": tag, "bout": bt, "name": w1[0]["name"], "beats": cur})
+            cur = [p]
+    if len(cur) >= 3:
+        runs.append({"date": dt, "tag": tag, "bout": bt, "name": w1[0]["name"], "beats": cur})
+    return runs
+
+
+def extract_chorus_runs(codas, one_tag_per_date=False, max_e=1.0):
     grouped = defaultdict(list)
     for c in codas:
         grouped[(c["date"], c["tag"], c["bout"])].append(c)
-    runs = []
+    all_runs = []
     for (dt, tag, bt), lst in sorted(grouped.items()):
         lst.sort(key=lambda x: (x["t0"], x["row_idx"]))
         w1 = [x for x in lst if x["whale"] == "1"]
         wo = [x for x in lst if x["whale"] != "1"]
-        if len(w1) < 2 or len(wo) < 2:
-            continue
-        cands = sorted(
-            (abs(c1["t0"] - co["t0"]), i, j)
-            for i, c1 in enumerate(w1) for j, co in enumerate(wo)
-            if abs(c1["t0"] - co["t0"]) <= 1.0
-        )
-        u1, uo, pairs = set(), set(), []
-        for _, i, j in cands:
-            if i not in u1 and j not in uo:
-                u1.add(i); uo.add(j)
-                pairs.append({
-                    "c_w1": w1[i], "c_wo": wo[j],
-                    "t_w1": w1[i]["t0"], "t_wo": wo[j]["t0"],
-                    "t_mid": 0.5 * (w1[i]["t0"] + wo[j]["t0"]),
-                    "e": w1[i]["t0"] - wo[j]["t0"],
-                })
-        pairs.sort(key=lambda x: x["t_mid"])
-        if not pairs:
-            continue
-        cur = [pairs[0]]
-        for p in pairs[1:]:
-            d1 = p["t_w1"] - cur[-1]["t_w1"]
-            do = p["t_wo"] - cur[-1]["t_wo"]
-            if 1.5 <= d1 <= 8.0 and 1.5 <= do <= 8.0:
-                cur.append(p)
-            else:
-                if len(cur) >= 3:
-                    runs.append({"date": dt, "tag": tag, "bout": bt, "name": w1[0]["name"], "beats": cur})
-                cur = [p]
-        if len(cur) >= 3:
-            runs.append({"date": dt, "tag": tag, "bout": bt, "name": w1[0]["name"], "beats": cur})
-    return runs
+        all_runs.extend(extract_runs_from_bout(w1, wo, dt, tag, bt, max_e=max_e))
+    if not one_tag_per_date:
+        return all_runs
+    # Strict 1-tag-per-date deduplication: pick alphabetically first tag with qualifying runs on each date
+    first_tag_by_date = {}
+    for r in all_runs:
+        if r["date"] not in first_tag_by_date:
+            first_tag_by_date[r["date"]] = r["tag"]
+    return [r for r in all_runs if r["tag"] == first_tag_by_date[r["date"]]]
+
+
+def selection_preserving_shift_null(codas, one_tag_per_date=False, n_reps=300, seed=20261221):
+    """Evaluate mechanical correlation induced purely by the run-selection filter (|e|<=1s,
+    1.5<=dt<=8s) by cyclically shifting partner timestamps inside each bout and re-running
+    the full greedy pairing and run extraction."""
+    grouped = defaultdict(list)
+    for c in codas:
+        grouped[(c["date"], c["tag"], c["bout"])].append(c)
+    if one_tag_per_date:
+        orig_runs = extract_chorus_runs(codas, one_tag_per_date=True)
+        keep_tags = {(r["date"], r["tag"]) for r in orig_runs}
+        grouped = {k: v for k, v in grouped.items() if (k[0], k[1]) in keep_tags}
+
+    bouts = []
+    for (dt, tag, bt), lst in sorted(grouped.items()):
+        lst.sort(key=lambda x: (x["t0"], x["row_idx"]))
+        w1 = [x for x in lst if x["whale"] == "1"]
+        wo = [x for x in lst if x["whale"] != "1"]
+        if len(w1) >= 2 and len(wo) >= 2:
+            t_min = min(x["t0"] for x in lst)
+            t_max = max(x["t0"] for x in lst) + 1.0
+            if t_max > t_min + 2.0:
+                bouts.append((dt, tag, bt, w1, wo, t_min, t_max - t_min))
+
+    rng = random.Random(seed)
+    null_rs, null_ns = [], []
+    for _ in range(n_reps):
+        dt1, dto = [], []
+        for dt, tag, bt, w1, wo, t0, span in bouts:
+            sh = rng.uniform(0.0, span)
+            wo_sh = sorted(
+                [{**c, "t0": t0 + ((c["t0"] - t0 + sh) % span)} for c in wo],
+                key=lambda x: x["t0"],
+            )
+            for r in extract_runs_from_bout(w1, wo_sh, dt, tag, bt):
+                bs = r["beats"]
+                for m in range(len(bs) - 1):
+                    dt1.append(bs[m + 1]["t_w1"] - bs[m]["t_w1"])
+                    dto.append(bs[m + 1]["t_wo"] - bs[m]["t_wo"])
+        if len(dt1) > 10:
+            null_rs.append(float(pearsonr(dt1, dto)[0]))
+            null_ns.append(len(dt1))
+    return null_rs, null_ns
 
 
 def load_s06_kinematics(s06_dir: Path):
-    """Load all S06 .mat files, reporting original sampling rates and resampling 12.5 Hz -> 10.0 Hz."""
     tag_to_mat = {"sw" + fp.name[5:9]: fp for fp in sorted(s06_dir.glob("*.mat"))}
-    orig_fs = {}
-    kin = {}
+    orig_fs, kin = {}, {}
     for t, fp in sorted(tag_to_mat.items()):
         m = loadmat(fp, squeeze_me=True, variable_names=["p", "pitch", "fs"])
         fs0 = float(m["fs"])
@@ -168,8 +237,7 @@ def load_s06_kinematics(s06_dir: Path):
                 arr[~g] = np.interp(idx[~g], idx[g], arr[g])
         dpdt = np.gradient(p, 1.0 / fs)
         sos_fl = butter(4, [0.10, 0.45], btype="bandpass", fs=fs, output="sos")
-        pitch_bp = sosfiltfilt(sos_fl, pitch)
-        pitch_amp_deg = np.degrees(np.abs(hilbert(pitch_bp)))
+        pitch_amp_deg = np.degrees(np.abs(hilbert(sosfiltfilt(sos_fl, pitch))))
         kin[t] = {
             "file": fp.name, "orig_fs": fs0, "fs": fs, "dur": len(p) / fs,
             "p": p, "dpdt": dpdt, "pitch_amp_deg": pitch_amp_deg,
@@ -178,18 +246,17 @@ def load_s06_kinematics(s06_dir: Path):
 
 
 def audit_sw133a_s01_shift(s01_path: Path, shane_codas, kin):
-    """Compare sw133a timestamps in S01 against Shane_Annotations.xlsx and physical S06 depth."""
     verify_sha256(s01_path, S01_SHA256, "sperm-whale-dialogues.csv")
     s01_133a = []
     with open(s01_path, encoding="utf-8-sig") as f:
         for row in csv.DictReader(f):
             if row.get("REC", "").strip().startswith("sw133a"):
                 nc = int(float(row["nClicks"]))
-                icis = [float(row[f"ICI{k}"]) for k in range(1, nc) if row.get(f"ICI{k}", "").strip() and float(row[f"ICI{k}"]) > 0]
+                icis = [float(row[f"ICI{k}"]) for k in range(1, nc)
+                        if row.get(f"ICI{k}", "").strip() and float(row[f"ICI{k}"]) > 0]
                 s01_133a.append({"t0": float(row["TsTo"]), "nClicks": nc, "icis": icis})
     sh_133a = [c for c in shane_codas if c["tag"] == "sw133a"]
-    shifts = []
-    used = set()
+    shifts, used = [], set()
     for a in s01_133a:
         for j, b in enumerate(sh_133a):
             if j in used or a["nClicks"] != b["nClicks"] or len(a["icis"]) != len(b["icis"]):
@@ -199,23 +266,19 @@ def audit_sw133a_s01_shift(s01_path: Path, shane_codas, kin):
                 shifts.append(a["t0"] - b["t0"])
                 break
     k133 = kin["sw133a"]
-    diving_idx = np.where(k133["p"] > 20.0)[0]
-    dive_end_s = float(diving_idx[-1] / k133["fs"]) if len(diving_idx) else 0.0
-    tail_p = k133["p"][int(23800 * k133["fs"]):]
+    dive_end_s = float(np.where(k133["p"] > 20.0)[0][-1] / k133["fs"])
+    tail_med_p = float(np.median(k133["p"][int(23800 * k133["fs"]):]))
     s01_min, s01_max = min(x["t0"] for x in s01_133a), max(x["t0"] for x in s01_133a)
     sh_min, sh_max = min(x["t0"] for x in sh_133a), max(x["t0"] for x in sh_133a)
-    past_last_dive = sum(1 for x in s01_133a if x["t0"] > dive_end_s)
     return {
         "n_s01": len(s01_133a), "n_shane": len(sh_133a), "n_exact_ici_match": len(shifts),
-        "med_shift_s": round(median(shifts), 4) if shifts else None,
-        "shift_min_s": round(min(shifts), 4) if shifts else None,
-        "shift_max_s": round(max(shifts), 4) if shifts else None,
+        "med_shift_s": round(median(shifts), 4), "shift_min_s": round(min(shifts), 4),
+        "shift_max_s": round(max(shifts), 4),
         "s01_range_s": [round(s01_min, 1), round(s01_max, 1)],
         "shane_range_s": [round(sh_min, 1), round(sh_max, 1)],
-        "s06_dur_s": round(k133["dur"], 1),
-        "s06_last_dive_20m_s": round(dive_end_s, 1),
-        "s06_post_23800_med_p_m": round(float(np.median(tail_p)), 2),
-        "s01_past_last_dive_count": past_last_dive,
+        "s06_dur_s": round(k133["dur"], 1), "s06_last_dive_20m_s": round(dive_end_s, 1),
+        "s06_post_23800_med_p_m": round(tail_med_p, 2),
+        "s01_past_last_dive_count": sum(1 for x in s01_133a if x["t0"] > dive_end_s),
         "s01_past_last_dive_max_s": round(s01_max - dive_end_s, 1),
     }
 
@@ -256,141 +319,32 @@ def match_shared_codas(codas_a, codas_b, coarse_off, max_dt_res=0.6, max_ici_err
     return matches
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--shane", type=Path, required=True, help="Path to Shane_Annotations.xlsx")
-    ap.add_argument("--s01", type=Path, required=True, help="Path to S01 sperm-whale-dialogues.csv")
-    ap.add_argument("--s06", type=Path, required=True, help="Directory containing S06 prh10/prh13 .mat files")
-    ap.add_argument("--export-json", type=Path, default=None)
-    args = ap.parse_args()
-
-    codas = load_shane_xlsx(args.shane)
-    runs = extract_chorus_runs(codas)
-    by_tag = defaultdict(list)
-    for c in codas:
-        by_tag[c["tag"]].append(c)
-    kin, orig_fs = load_s06_kinematics(args.s06)
-
-    # =========================================================================
-    # 0. DATA-INTEGRITY AUDIT (S01 sw133a CLOCK SHIFT + S06 12.5 Hz TAGS)
-    # =========================================================================
-    sw133_audit = audit_sw133a_s01_shift(args.s01, codas, kin)
-    non_10hz = {fn: fs for fn, fs in sorted(orig_fs.items()) if abs(fs - 10.0) > 1e-3}
-    print("=== 0. DATA-INTEGRITY AUDIT (S01 CLOCK SHIFT & S06 SAMPLING RATES) ===")
-    print(f"  sw133a exact ICI matches S01 vs Shane: {sw133_audit['n_exact_ici_match']}/{sw133_audit['n_s01']} | shift = {sw133_audit['med_shift_s']:+.4f} s (min {sw133_audit['shift_min_s']:+.4f}, max {sw133_audit['shift_max_s']:+.4f})")
-    print(f"  sw133a S01 range: {sw133_audit['s01_range_s']} s | Shane range: {sw133_audit['shane_range_s']} s | S06 sensor dur: {sw133_audit['s06_dur_s']} s (last dive >20m: {sw133_audit['s06_last_dive_20m_s']} s)")
-    print(f"  sw133a S01 rows past last dive (>20 m, 23709.3 s, post-23800s med depth={sw133_audit['s06_post_23800_med_p_m']} m): {sw133_audit['s01_past_last_dive_count']}/{sw133_audit['n_s01']} (up to +{sw133_audit['s01_past_last_dive_max_s']} s past last dive)")
-    print(f"  S06 files loaded: {len(orig_fs)} | non-10 Hz files: {non_10hz}")
-
-    # =========================================================================
-    # 1A. RECEIVER-POSITION BIAS AUDIT ON PERSISTENT LEADER
-    # =========================================================================
-    all_e = []
-    w1_leads, wo_leads, ties = 0, 0, 0
-    run_w1_maj, run_wo_maj, run_tie = 0, 0, 0
+def summarize_boyle_and_lead(runs, kin, label):
+    all_e, w1_l, wo_l, ties = [], 0, 0, 0
     pers_w1, pers_wo, pers_tot = 0, 0, 0
+    by_date_lead = defaultdict(lambda: [0, 0])
     for r in runs:
         bs = r["beats"]
-        c1 = sum(1 for b in bs if b["e"] < 0)
-        co = sum(1 for b in bs if b["e"] > 0)
-        if c1 > co: run_w1_maj += 1
-        elif co > c1: run_wo_maj += 1
-        else: run_tie += 1
         for k, b in enumerate(bs):
             all_e.append(b["e"])
-            if b["e"] < 0: w1_leads += 1
-            elif b["e"] > 0: wo_leads += 1
+            if b["e"] < 0: w1_l += 1; by_date_lead[r["date"]][0] += 1
+            elif b["e"] > 0: wo_l += 1; by_date_lead[r["date"]][1] += 1
             else: ties += 1
             if k > 0 and bs[k - 1]["e"] != 0 and b["e"] != 0:
                 pers_tot += 1
                 if bs[k - 1]["e"] < 0 and b["e"] < 0: pers_w1 += 1
                 elif bs[k - 1]["e"] > 0 and b["e"] > 0: pers_wo += 1
-    print(f"\n=== 1A. RECEIVER-POSITION BIAS AUDIT ({len(all_e)} beats, {len(runs)} runs, {len({r['date'] for r in runs})} dates) ===")
-    print(f"  Role 1 (tagged whale) leads: {w1_leads}/{len(all_e)} ({100*w1_leads/len(all_e):.1f}%) | Partner leads: {wo_leads}/{len(all_e)} ({100*wo_leads/len(all_e):.1f}%) | ties: {ties}")
-    print(f"  Median (t_w1 - t_wo): {1000*median(all_e):+.1f} ms | Run majority: Role 1={run_w1_maj}, Partner={run_wo_maj}, Tie={run_tie}")
-    print(f"  Beat-to-beat lead persistence: {pers_w1+pers_wo}/{pers_tot} ({100*(pers_w1+pers_wo)/pers_tot:.1f}%) = Role1 ({pers_w1}) + Partner ({pers_wo})")
+    # Date-cluster bootstrap 95% CI for Role-1 lead share
+    rng = random.Random(20261221)
+    dts = sorted(by_date_lead)
+    boot = []
+    for _ in range(2000):
+        samp = [dts[rng.randrange(len(dts))] for _ in range(len(dts))]
+        a = sum(by_date_lead[d][0] for d in samp)
+        b = sum(by_date_lead[d][1] for d in samp)
+        boot.append(100.0 * a / max(1, a + b))
+    ci_lo, ci_hi = float(np.percentile(boot, 2.5)), float(np.percentile(boot, 97.5))
 
-    # =========================================================================
-    # 1B. NTP 2-TAG RANGEFINDER (2d/c) + BAROMETER VALIDATION
-    # =========================================================================
-    print("\n=== 1B. NTP 2-TAG ACOUSTIC RANGEFINDER & BAROMETER VALIDATION ===")
-    pair_out = {}
-    all_4ts = []
-    for dt, ta, tb, off in PAIRED_TAGS:
-        matches = match_shared_codas(by_tag[ta], by_tag[tb], off)
-        em_A = [m for m in matches if m["emitter"] == "A"]
-        em_B = [m for m in matches if m["emitter"] == "B"]
-        name_A = Counter(c["name"] for c in by_tag[ta] if c["whale"] == "1").most_common(1)[0][0]
-        name_B = Counter(c["name"] for c in by_tag[tb] if c["whale"] == "1").most_common(1)[0][0]
-        ipi_A = [m["ca"]["med_ipi"] for m in em_A if m["ca"]["med_ipi"] is not None]
-        ipi_B = [m["cb"]["med_ipi"] for m in em_B if m["cb"]["med_ipi"] is not None]
-
-        drift_ms_hr, global_d = None, None
-        if len(em_A) >= 2 and len(em_B) >= 2:
-            ab = em_A + em_B
-            tv = np.array([m["tA"] for m in ab]); tref = np.mean(tv)
-            yv = np.array([m["diff"] for m in ab])
-            sv = np.array([1.0 if m["emitter"] == "A" else -1.0 for m in ab])
-            beta, *_ = np.linalg.lstsq(np.column_stack([np.ones(len(ab)), tv - tref, sv]), yv, rcond=None)
-            drift_ms_hr = float(beta[1] * 3600.0 * 1000.0)
-            global_d = float(beta[2] * C_SOUND)
-
-        # Single-beat 4-timestamp NTP (zero clock parameter required!)
-        used_B = set()
-        beats_4 = []
-        for mA in em_A:
-            best_j, best_gap = None, 1.01
-            for j, mB in enumerate(em_B):
-                if j in used_B: continue
-                g = abs(mB["tA"] - mA["tA"])
-                if g < best_gap:
-                    best_gap = g; best_j = j
-            if best_j is not None:
-                used_B.add(best_j)
-                mB = em_B[best_j]
-                lag_A = mB["tA"] - mA["tA"]
-                lag_B = mA["tB"] - mB["tB"]
-                tau = 0.5 * (lag_A + lag_B)
-                dist_m = tau * C_SOUND
-                dt_emit = 0.5 * (lag_A - lag_B)
-                ka, kb = kin[ta], kin[tb]
-                pA = float(ka["p"][int(round(mA["tA"] * 10))])
-                pB = float(kb["p"][int(round(mB["tB"] * 10))])
-                rec = {
-                    "pair": f"{ta}+{tb}", "bout": mA["ca"]["bout"], "tA": round(mA["tA"], 2),
-                    "dist_m": dist_m, "tau_ms": 1000 * tau,
-                    "dt_emit_ms": 1000 * dt_emit, "abs_dt_emit_ms": 1000 * abs(dt_emit),
-                    "pA": pA, "pB": pB, "abs_dp": abs(pA - pB),
-                    "causal_violation": bool(lag_A > 0 and lag_B > 0),
-                }
-                beats_4.append(rec); all_4ts.append(rec)
-
-        lbl = f"{dt} {ta}+{tb} ({name_A}+{name_B})"
-        r_bar, p_bar = (pearsonr([x["dist_m"] for x in beats_4], [x["abs_dp"] for x in beats_4])
-                        if len(beats_4) >= 5 else (None, None))
-        d_str = f"{global_d:.1f} m" if global_d is not None else "n/a"
-        dr_str = f"{drift_ms_hr:+.1f} ms/hr" if drift_ms_hr is not None else "n/a"
-        print(f"  {lbl}: shared={len(matches)} (A={len(em_A)}, B={len(em_B)}) | drift={dr_str} | global NTP d={d_str} | 4-ts beats={len(beats_4)} | causal viol={sum(x['causal_violation'] for x in beats_4)}/{len(beats_4)}")
-        if r_bar is not None:
-            print(f"    Post-hoc barometer validation (n={len(beats_4)}): NTP d vs |dDepth| r = {r_bar:+.4f} (p = {p_bar:.2e})")
-        pair_out[lbl] = {
-            "n_shared": len(matches), "nA": len(em_A), "nB": len(em_B),
-            "ipi_A_med": round(median(ipi_A), 3) if ipi_A else None,
-            "ipi_B_med": round(median(ipi_B), 3) if ipi_B else None,
-            "drift_ms_hr": round(drift_ms_hr, 2) if drift_ms_hr is not None else None,
-            "global_d_m": round(global_d, 1) if global_d is not None else None,
-            "n_4ts": len(beats_4), "r_barometer": round(float(r_bar), 4) if r_bar is not None else None,
-            "p_barometer": float(p_bar) if p_bar is not None else None,
-        }
-
-    r_bar_all, p_bar_all = pearsonr([x["dist_m"] for x in all_4ts], [x["abs_dp"] for x in all_4ts])
-    print(f"  POOLED 4-ts beats (n={len(all_4ts)}): med d={median(x['dist_m'] for x in all_4ts):.1f} m (IQR {np.percentile([x['dist_m'] for x in all_4ts], 25):.1f}..{np.percentile([x['dist_m'] for x in all_4ts], 75):.1f} m) | causal violations: {sum(x['causal_violation'] for x in all_4ts)}/{len(all_4ts)}")
-    print(f"  POOLED post-hoc barometer validation (n={len(all_4ts)}): NTP d vs |dDepth| r = {r_bar_all:+.4f} (p = {p_bar_all:.2e})")
-
-    # =========================================================================
-    # 1C. BOYLE'S LAW / DEPTH CONTROL + CROSS-TAG IPI DRIFT CONTROL
-    # =========================================================================
-    print("\n=== 1C. BOYLE'S LAW DEPTH/PRESSURE CONTROL & CROSS-TAG IPI DRIFT ===")
     iv_rows = []
     for r in runs:
         t = r["tag"]
@@ -405,14 +359,13 @@ def main():
             atm = 1.0 + p_m / 10.0
             phase = "surface" if p_m < 15.0 else ("descent" if v_m > 0.3 else ("ascent" if v_m < -0.3 else "deep_level"))
             i1, i2 = int(round(t1 * 10)), int(round(t2 * 10))
-            amp_deg = float(np.median(k["pitch_amp_deg"][i1:i2 + 1]))
             iv_rows.append({
                 "date": r["date"], "tag": t, "bout": r["bout"], "year": int(r["date"][:4]),
                 "dt1": t2 - t1, "dto": bs[m + 1]["t_wo"] - bs[m]["t_wo"],
                 "abs_e_ms": abs(bs[m]["e"]) * 1000.0,
-                "p": p_m, "log_atm": math.log(atm), "v": v_m, "phase": phase, "amp_deg": amp_deg,
+                "p": p_m, "log_atm": math.log(atm), "v": v_m, "phase": phase,
+                "amp_deg": float(np.median(k["pitch_amp_deg"][i1:i2 + 1])),
             })
-
     dt1 = np.array([x["dt1"] for x in iv_rows])
     dto = np.array([x["dto"] for x in iv_rows])
     p_a = np.array([x["p"] for x in iv_rows])
@@ -423,7 +376,7 @@ def main():
     b1, *_ = np.linalg.lstsq(X_b, dt1, rcond=None)
     bo, *_ = np.linalg.lstsq(X_b, dto, rcond=None)
     res1 = dt1 - X_b @ b1; reso = dto - X_b @ bo
-    r2_boyle = 1.0 - float(np.var(res1) / np.var(dt1))
+    r2 = 1.0 - float(np.var(res1) / np.var(dt1))
 
     by_bt = defaultdict(list)
     for i, x in enumerate(iv_rows): by_bt[(x["date"], x["tag"], x["bout"])].append(i)
@@ -433,54 +386,166 @@ def main():
             m1, mo = np.mean(res1[idxs]), np.mean(reso[idxs])
             for ii in idxs:
                 wb1.append(res1[ii] - m1); wbo.append(reso[ii] - mo)
-
-    r_raw = float(pearsonr(dt1, dto)[0])
-    r_ols = float(pearsonr(res1, reso)[0])
-    r_wb = float(pearsonr(wb1, wbo)[0])
-    r_sh = float(pearsonr(res1[p_a < 30], reso[p_a < 30])[0])
-    r_dp = float(pearsonr(res1[p_a >= 50], reso[p_a >= 50])[0])
     y16 = np.array([x["year"] == 2016 for x in iv_rows])
-    r_1415 = float(pearsonr(res1[~y16], reso[~y16])[0])
-    r_2016 = float(pearsonr(res1[y16], reso[y16])[0])
-    print(f"  Intervals (n={len(iv_rows)}, 13 dates, 2..273 m): depth r={pearsonr(p_a, dt1)[0]:+.3f} (p={pearsonr(p_a, dt1)[1]:.3f}) | log(atm) r={pearsonr(la, dt1)[0]:+.3f} (p={pearsonr(la, dt1)[1]:.3f}) | Boyle+phase R^2={100*r2_boyle:.2f}%")
-    print(f"  Tempo r: raw={r_raw:+.4f} -> after Boyle OLS={r_ols:+.4f} -> within-bout={r_wb:+.4f} (n={len(wb1)})")
-    print(f"  Splits: shallow(<30m, n={int(np.sum(p_a<30))})={r_sh:+.4f}, deep(>=50m, n={int(np.sum(p_a>=50))})={r_dp:+.4f} | 2014-15 (n={int(np.sum(~y16))})={r_1415:+.4f}, 2016 (n={int(np.sum(y16))})={r_2016:+.4f}")
 
-    # Cross-tag IPI drift control
-    w1_drifts = [c["ipis_ms"][-1] - c["ipis_ms"][0] for c in codas if c["whale"] == "1" and len(c["ipis_ms"]) >= 3]
+    print(f"\n=== [{label}] ({len(all_e)} beats, {len(runs)} runs, {len(dts)} dates) ===")
+    print(f"  1A Role 1 leads: {w1_l}/{len(all_e)} ({100*w1_l/len(all_e):.1f}%, date-boot 95% CI {ci_lo:.1f}-{ci_hi:.1f}%) | Partner: {wo_l}/{len(all_e)} ({100*wo_l/len(all_e):.1f}%) | ties: {ties} | med e={1000*median(all_e):+.1f} ms")
+    print(f"  1A Lead persistence: {pers_w1+pers_wo}/{pers_tot} ({100*(pers_w1+pers_wo)/pers_tot:.1f}%) = Role1 ({pers_w1}) + Partner ({pers_wo})")
+    print(f"  1C Intervals (n={len(iv_rows)}, depth {float(np.min(p_a)):.2f}-{float(np.max(p_a)):.2f} m): depth r={pearsonr(p_a, dt1)[0]:+.3f} (p={pearsonr(p_a, dt1)[1]:.3f}) | log(atm) r={pearsonr(la, dt1)[0]:+.3f} (p={pearsonr(la, dt1)[1]:.3f}) | Boyle+phase R^2={100*r2:.2f}%")
+    print(f"  1C Tempo r: raw={pearsonr(dt1, dto)[0]:+.4f} -> after Boyle OLS={pearsonr(res1, reso)[0]:+.4f} -> within-bout={pearsonr(wb1, wbo)[0]:+.4f} (n={len(wb1)})")
+    print(f"  1C Splits: shallow(<30m, n={int(np.sum(p_a<30))})={pearsonr(res1[p_a<30], reso[p_a<30])[0]:+.4f}, deep(>=50m, n={int(np.sum(p_a>=50))})={pearsonr(res1[p_a>=50], reso[p_a>=50])[0]:+.4f} | 2014-15 (n={int(np.sum(~y16))})={pearsonr(res1[~y16], reso[~y16])[0]:+.4f}, 2016 (n={int(np.sum(y16))})={pearsonr(res1[y16], reso[y16])[0]:+.4f}")
+    return iv_rows, by_date_lead, float(pearsonr(dt1, dto)[0])
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--shane", type=Path, required=True, help="Path to Shane_Annotations.xlsx")
+    ap.add_argument("--s01", type=Path, required=True, help="Path to S01 sperm-whale-dialogues.csv")
+    ap.add_argument("--s06", type=Path, required=True, help="Directory containing S06 prh10/prh13 .mat files")
+    ap.add_argument("--null-reps", type=int, default=300, help="Selection-preserving cyclic shift replicates")
+    ap.add_argument("--export-json", type=Path, default=None)
+    args = ap.parse_args()
+
+    codas, meta = load_shane_xlsx(args.shane)
+    by_tag = defaultdict(list)
+    for c in codas: by_tag[c["tag"]].append(c)
+    kin, orig_fs = load_s06_kinematics(args.s06)
+
+    # 0. DATA-INTEGRITY AUDIT
+    sw133_audit = audit_sw133a_s01_shift(args.s01, codas, kin)
+    non_10hz = {fn: fs for fn, fs in sorted(orig_fs.items()) if abs(fs - 10.0) > 1e-3}
+    print("=== 0. DATA-INTEGRITY AUDIT (WORKBOOK, S01 CLOCK SHIFT, S06 SAMPLING RATES) ===")
+    print(f"  Shane_Annotations.xlsx: {meta['n_codas']} valid codas ({meta['n_rows_raw']} raw rows), {meta['n_pos_ipi_finite']} finite positive IPIs ({meta['n_pos_ipi_inf']} Inf excluded)")
+    print(f"  sw133a exact ICI matches S01 vs Shane: {sw133_audit['n_exact_ici_match']}/{sw133_audit['n_s01']} | shift = {sw133_audit['med_shift_s']:+.4f} s (min {sw133_audit['shift_min_s']:+.4f}, max {sw133_audit['shift_max_s']:+.4f})")
+    print(f"  sw133a S01 range: {sw133_audit['s01_range_s']} s | Shane range: {sw133_audit['shane_range_s']} s | S06 sensor dur: {sw133_audit['s06_dur_s']} s (last dive >20 m: {sw133_audit['s06_last_dive_20m_s']} s, post-23800 s med depth={sw133_audit['s06_post_23800_med_p_m']} m)")
+    print(f"  sw133a S01 rows past last dive (>20 m): {sw133_audit['s01_past_last_dive_count']}/{sw133_audit['n_s01']} (up to +{sw133_audit['s01_past_last_dive_max_s']} s)")
+    print(f"  S06 files loaded: {len(orig_fs)} | non-10 Hz files: {non_10hz}")
+
+    # 1A & 1C: BOTH ALL-TAGS AND STRICT 1-TAG-PER-DATE DEDUPLICATED
+    runs_all = extract_chorus_runs(codas, one_tag_per_date=False)
+    runs_1pd = extract_chorus_runs(codas, one_tag_per_date=True)
+    iv_all, bd_all, r_raw_all = summarize_boyle_and_lead(runs_all, kin, "ALL TAGS")
+    iv_1pd, bd_1pd, r_raw_1pd = summarize_boyle_and_lead(runs_1pd, kin, "1 TAG PER DATE DEDUP")
+
+    # Selection-preserving cyclic shift null (measures mechanical correlation from |e|<=1s run filter!)
+    null_all, n_null_all = selection_preserving_shift_null(codas, False, n_reps=args.null_reps)
+    null_1pd, n_null_1pd = selection_preserving_shift_null(codas, True, n_reps=args.null_reps)
+    p_sel_all = (1 + sum(x >= r_raw_all for x in null_all)) / (len(null_all) + 1)
+    p_sel_1pd = (1 + sum(x >= r_raw_1pd for x in null_1pd)) / (len(null_1pd) + 1)
+    print(f"\n=== SELECTION-PRESERVING CYCLIC SHIFT NULL ({args.null_reps} reps; re-runs full |e|<=1s filter) ===")
+    print(f"  All tags:  obs r={r_raw_all:+.4f} (n={len(iv_all)}) vs shift null med={median(null_all):+.4f} [95% {np.percentile(null_all,2.5):.3f}-{np.percentile(null_all,97.5):.3f}], med n={int(median(n_null_all))}, p={p_sel_all:.4f}")
+    print(f"  1 tag/day: obs r={r_raw_1pd:+.4f} (n={len(iv_1pd)}) vs shift null med={median(null_1pd):+.4f} [95% {np.percentile(null_1pd,2.5):.3f}-{np.percentile(null_1pd,97.5):.3f}], med n={int(median(n_null_1pd))}, p={p_sel_1pd:.4f}")
+
+    # Per-date Role-1 lead table (1-tag-per-date)
+    print("\n=== PER-DATE BREAKDOWN (1-TAG-PER-DATE DEDUP) ===")
+    for dt in sorted(bd_1pd):
+        a, b = bd_1pd[dt]
+        d_ivs = [x for x in iv_1pd if x["date"] == dt]
+        r_d = f"{pearsonr([x['dt1'] for x in d_ivs], [x['dto'] for x in d_ivs])[0]:+.3f}" if len(d_ivs) >= 4 else "  n/a"
+        print(f"  {dt}: Role1={a:3d}, Partner={b:3d} ({100*a/max(1,a+b):5.1f}%) | ivs={len(d_ivs):3d}, med depth={median(x['p'] for x in d_ivs):5.1f}m | tempo r={r_d}")
+
+    # 1B. NTP 2-TAG RANGEFINDER + PHYSICAL CONSISTENCY AUDIT
+    print("\n=== 1B. NTP 2-TAG ACOUSTIC RANGEFINDER & GEOMETRY AUDIT ===")
+    all_4ts = []
+    for dt, ta, tb, off in PAIRED_TAGS:
+        matches = match_shared_codas(by_tag[ta], by_tag[tb], off)
+        em_A = [m for m in matches if m["emitter"] == "A"]
+        em_B = [m for m in matches if m["emitter"] == "B"]
+        em_both1 = [m for m in matches if m["emitter"] == "BOTH_1"]
+        name_A = Counter(c["name"] for c in by_tag[ta] if c["whale"] == "1").most_common(1)[0][0]
+        name_B = Counter(c["name"] for c in by_tag[tb] if c["whale"] == "1").most_common(1)[0][0]
+
+        drift_ms_hr, global_d, nodrift_d = None, None, None
+        if len(em_A) >= 2 and len(em_B) >= 2:
+            ab = em_A + em_B
+            tv = np.array([m["tA"] for m in ab]); tref = np.mean(tv)
+            yv = np.array([m["diff"] for m in ab])
+            sv = np.array([1.0 if m["emitter"] == "A" else -1.0 for m in ab])
+            beta, *_ = np.linalg.lstsq(np.column_stack([np.ones(len(ab)), tv - tref, sv]), yv, rcond=None)
+            drift_ms_hr = float(beta[1] * 3600.0 * 1000.0)
+            global_d = float(beta[2] * C_SOUND)
+            nodrift_d = 0.5 * C_SOUND * (median(m["diff"] for m in em_A) - median(m["diff"] for m in em_B))
+
+        used_B, beats_4 = set(), []
+        for mA in em_A:
+            best_j, best_gap = None, 1.01
+            for j, mB in enumerate(em_B):
+                if j in used_B: continue
+                g = abs(mB["tA"] - mA["tA"])
+                if g < best_gap: best_gap = g; best_j = j
+            if best_j is not None:
+                used_B.add(best_j); mB = em_B[best_j]
+                lag_A = mB["tA"] - mA["tA"]; lag_B = mA["tB"] - mB["tB"]
+                tau = 0.5 * (lag_A + lag_B); dist_m = tau * C_SOUND
+                dt_emit = 0.5 * (lag_A - lag_B)
+                ka, kb = kin[ta], kin[tb]
+                pA = float(ka["p"][int(round(mA["tA"] * 10))])
+                pB = float(kb["p"][int(round(mB["tB"] * 10))])
+                # Simultaneous depth difference at Tag A's clock (tA, tA+off)
+                pB_sim = float(kb["p"][int(round((mA["tA"] + off) * 10))])
+                rec = {
+                    "pair": f"{ta}+{tb}", "bout": mA["ca"]["bout"], "tA": mA["tA"],
+                    "dist_m": dist_m, "abs_dp": abs(pA - pB), "abs_dp_sim": abs(pA - pB_sim),
+                    "ici_err_max": max(mA["ici_err"], mB["ici_err"]),
+                    "causal_viol": bool(lag_A > 0 and lag_B > 0),
+                    "eligible_25m": bool(dist_m >= 25.0),
+                }
+                beats_4.append(rec); all_4ts.append(rec)
+
+        d_lt_dp = sum(1 for x in beats_4 if x["dist_m"] < x["abs_dp"])
+        strict_2ms = sum(1 for x in beats_4 if x["ici_err_max"] <= 0.002)
+        d_s = f"{global_d:.1f} m (no-drift {nodrift_d:.1f} m)" if global_d is not None else "n/a"
+        dr_s = f"{drift_ms_hr:+.1f} ms/hr" if drift_ms_hr is not None else "n/a"
+        print(f"  {dt} {ta}+{tb} ({name_A}+{name_B}): shared={len(matches)} (A={len(em_A)}, B={len(em_B)}, both1={len(em_both1)}) | drift={dr_s} | global NTP={d_s} | 4-ts={len(beats_4)} (d<|dP|:{d_lt_dp}, ICI<=2ms:{strict_2ms})")
+        if len(beats_4) >= 5:
+            rb, pb = pearsonr([x["dist_m"] for x in beats_4], [x["abs_dp"] for x in beats_4])
+            print(f"    Post-hoc barometer r (n={len(beats_4)}) = {rb:+.4f} (p={pb:.2e})")
+
+    r_bar_all, p_bar_all = pearsonr([x["dist_m"] for x in all_4ts], [x["abs_dp"] for x in all_4ts])
+    no_b13 = [x for x in all_4ts if not (x["pair"] == "sw091a+sw091b" and x["bout"] == "13")]
+    r_bar_nob13, p_bar_nob13 = pearsonr([x["dist_m"] for x in no_b13], [x["abs_dp"] for x in no_b13])
+    print(f"  POOLED 4-ts (n={len(all_4ts)}): med d={median(x['dist_m'] for x in all_4ts):.2f} m (IQR {np.percentile([x['dist_m'] for x in all_4ts],25):.2f}-{np.percentile([x['dist_m'] for x in all_4ts],75):.2f} m)")
+    print(f"    Physical consistency audit: d < |dDepth| on {sum(x['dist_m']<x['abs_dp'] for x in all_4ts)}/{len(all_4ts)} beats (simultaneous clock: {sum(x['dist_m']<x['abs_dp_sim'] for x in all_4ts)}/{len(all_4ts)}) | ICI<=2ms subset: {sum(x['ici_err_max']<=0.002 for x in all_4ts)}/{len(all_4ts)}")
+    print(f"    Causal test (>25 m eligible): {sum(x['eligible_25m'] for x in all_4ts)}/{len(all_4ts)} eligible | raw |dt_emit|<d/c: {sum(x['causal_viol'] for x in all_4ts)}/{len(all_4ts)}")
+    print(f"    Post-hoc barometer r = {r_bar_all:+.4f} (p={p_bar_all:.2e}) | excluding sw091 bout 13 (n={len(no_b13)}): r = {r_bar_nob13:+.4f} (p={p_bar_nob13:.4f})")
+
+    # 1C-2. FINITE CLEAN CROSS-TAG IPI DRIFT (PR #85 CONTROL)
+    w1_dr = [c["ipis_ms"][-1] - c["ipis_ms"][0] for c in codas
+             if c["whale"] == "1" and (not c["has_inf_ipi"]) and len(c["ipis_ms"]) >= 3]
     xt_a, xt_b, xt_ma, xt_mb = [], [], [], []
     for dt, ta, tb, off in PAIRED_TAGS:
         for m in match_shared_codas(by_tag[ta], by_tag[tb], off):
+            if m["ca"]["has_inf_ipi"] or m["cb"]["has_inf_ipi"]:
+                continue
             ia, ib = m["ca"]["ipis_ms"], m["cb"]["ipis_ms"]
             if len(ia) >= 3 and len(ib) >= 3:
                 ma, mb = median(ia), median(ib)
                 da, db = ia[-1] - ia[0], ib[-1] - ib[0]
                 if 1.5 <= ma <= 8.0 and 1.5 <= mb <= 8.0 and abs(da) < 1.5 and abs(db) < 1.5:
                     xt_a.append(da); xt_b.append(db); xt_ma.append(ma); xt_mb.append(mb)
-    r_xt_med, p_xt_med = pearsonr(xt_ma, xt_mb)
-    r_xt_dr, p_xt_dr = pearsonr(xt_a, xt_b)
-    print(f"  IPI within-coda drift: single-tag Role 1 (n={len(w1_drifts)}) med={median(w1_drifts):+.4f} ms (Wilcoxon p={wilcoxon(w1_drifts).pvalue:.3g}) | cross-tag check (n={len(xt_a)}): med IPI r={r_xt_med:+.3f} (p={p_xt_med:.2e}), drift r={r_xt_dr:+.4f} (p={p_xt_dr:.4f})")
+    print(f"\n=== 1C-2. FINITE IPI DRIFT & PR #85 CROSS-TAG CONTROL ===")
+    print(f"  Single-tag finite Role-1 codas (n={len(w1_dr)}): med(IPI_last-IPI_first)={median(w1_dr):+.4f} ms (Wilcoxon p={wilcoxon(w1_dr).pvalue:.3g})")
+    print(f"  Cross-tag clean finite shared codas (n={len(xt_a)}): med IPI r={pearsonr(xt_ma, xt_mb)[0]:+.4f} (p={pearsonr(xt_ma, xt_mb)[1]:.2e}) | drift r={pearsonr(xt_a, xt_b)[0]:+.5f} (p={pearsonr(xt_a, xt_b)[1]:.4f})")
 
-    # =========================================================================
-    # 1D. BUOYANCY GLIDE-VS-STROKE NATURAL EXPERIMENT
-    # =========================================================================
-    print("\n=== 1D. BUOYANCY GLIDE-VS-STROKE NATURAL EXPERIMENT ===")
-    for label, cond in [
-        ("Single glide (<1.4°)", lambda x: x["amp_deg"] < 1.4),
-        ("Single stroke (>=1.4°)", lambda x: x["amp_deg"] >= 1.4),
-        ("Single strict glide (<1.0°)", lambda x: x["amp_deg"] < 1.0),
-    ]:
-        sub = [x for x in iv_rows if cond(x)]
-        print(f"  {label:28s} (n={len(sub):3d}, med depth={median(x['p'] for x in sub):5.1f}m): med |e|={median(x['abs_e_ms'] for x in sub):5.1f} ms | tempo r={pearsonr([x['dt1'] for x in sub], [x['dto'] for x in sub])[0]:+.4f}")
+    # 1D. EXPLORATORY GLIDE-VS-STROKE CHECK (WITH DEDUP & MUTUAL CONFIRMATION AUDIT)
+    print("\n=== 1D. EXPLORATORY GLIDE-VS-STROKE SENSITIVITY CHECK (1-TAG-PER-DATE & MUTUAL CONFIRMATION) ===")
+    for lbl_s, cond in [("1-tag/day glide (<1.4°)", lambda x: x["amp_deg"] < 1.4),
+                        ("1-tag/day stroke (>=1.4°)", lambda x: x["amp_deg"] >= 1.4),
+                        ("1-tag/day strict glide (<1.0°)", lambda x: x["amp_deg"] < 1.0)]:
+        sub = [x for x in iv_1pd if cond(x)]
+        print(f"  {lbl_s:32s} (n={len(sub):3d}, med depth={median(x['p'] for x in sub):5.1f}m): med |e|={median(x['abs_e_ms'] for x in sub):5.1f} ms | tempo r={pearsonr([x['dt1'] for x in sub], [x['dto'] for x in sub])[0]:+.4f}")
 
+    # Mutual two-tag confirmed unique mixed_SG count on paired tags
     paired_reg = defaultdict(list)
-    mid_runs = []
+    mutual_mixed_times = set()
     for dt, ta, tb, off in PAIRED_TAGS:
         ka, kb = kin[ta], kin[tb]
-        for r in runs:
+        ms = match_shared_codas(by_tag[ta], by_tag[tb], off)
+        confirmed_A_t = {round(m["tA"], 2) for m in ms if m["emitter"] == "A"}
+        confirmed_B_tA = {round(m["tA"], 2) for m in ms if m["emitter"] == "B"}
+        for r in runs_1pd:
             if r["tag"] not in (ta, tb): continue
             bs = r["beats"]
-            st_r = []
             for m, b in enumerate(bs):
                 tA = b["t_w1"] if r["tag"] == ta else b["t_w1"] - off
                 tB = tA + off
@@ -492,29 +557,17 @@ def main():
                 d1 = (bs[m + 1]["t_w1"] - b["t_w1"]) if m < len(bs) - 1 else None
                 do = (bs[m + 1]["t_wo"] - b["t_wo"]) if m < len(bs) - 1 else None
                 paired_reg[reg].append((abs(b["e"]) * 1000.0, d1, do))
-                st_r.append((sA, sB, abs(b["e"]) * 1000.0))
-            if len(st_r) >= 4 and any(x[0] == "S" and x[1] == "S" for x in st_r) and any(x[0] != x[1] for x in st_r):
-                mid_runs.append((mean(x[2] for x in st_r if x[0] == "S" and x[1] == "S"),
-                                 mean(x[2] for x in st_r if x[0] != x[1])))
+                if reg == "mixed_SG":
+                    t_wo_A = b["t_wo"] if r["tag"] == ta else b["t_wo"] - off
+                    if any(abs(tA - x) < 0.05 for x in confirmed_A_t) and any(abs(t_wo_A - x) < 0.05 for x in confirmed_B_tA):
+                        mutual_mixed_times.add((dt, round(tA, 1)))
     for reg in ("both_stroke", "mixed_SG", "both_glide"):
         lst = paired_reg[reg]
         ivs = [(x[1], x[2]) for x in lst if x[1] is not None and x[2] is not None]
         if lst:
-            r_v = pearsonr([x[0] for x in ivs], [x[1] for x in ivs])[0] if len(ivs) > 4 else float("nan")
-            print(f"  Paired {reg:12s} (n={len(lst):2d} beats, {len(ivs):2d} ivs): med |e|={median(x[0] for x in lst):5.1f} ms | tempo r={r_v:+.4f}")
-        else:
-            print(f"  Paired {reg:12s} (n= 0 beats)")
-    print(f"  Mid-run switches both-stroke <-> one-gliding (n={len(mid_runs)} runs): mean |e| {mean(x[0] for x in mid_runs):.1f} ms -> {mean(x[1] for x in mid_runs):.1f} ms")
-
-    if args.export_json:
-        args.export_json.write_text(json.dumps({
-            "sw133a_audit": sw133_audit, "non_10hz": non_10hz,
-            "pairs": pair_out, "pooled_r_barometer": round(float(r_bar_all), 4), "pooled_p_barometer": float(p_bar_all),
-            "boyle": {"n": len(iv_rows), "r2_pct": round(100 * r2_boyle, 2), "r_raw": round(r_raw, 4),
-                      "r_ols": round(r_ols, 4), "r_within_bout": round(r_wb, 4),
-                      "r_shallow": round(r_sh, 4), "r_deep": round(r_dp, 4),
-                      "r_2014_2015": round(r_1415, 4), "r_2016": round(r_2016, 4)},
-        }, indent=2))
+            rv = pearsonr([x[0] for x in ivs], [x[1] for x in ivs])[0] if len(ivs) > 4 else float("nan")
+            print(f"  Paired 1-tag/day {reg:12s} (n={len(lst):2d} beats, {len(ivs):2d} ivs): med |e|={median(x[0] for x in lst):5.1f} ms | tempo r={rv:+.4f}")
+    print(f"  Strictly mutually two-tag-confirmed unique mixed_SG beats (underpowered): {len(mutual_mixed_times)}")
 
 
 if __name__ == "__main__":
