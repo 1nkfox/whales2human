@@ -82,3 +82,22 @@ observations, forecasts, squared losses and exclusions. Develop with
 `--train` alone. Freeze code before the single transfer run. Keep changes,
 misses and checks here or in the linked report. The next decisive
 experiment needs independent pairs, measured arrivals and prey tracks.
+
+## After training, before transfer
+
+[Training version](https://github.com/Waland2/whales2human/commit/4c516333a2f340f3ad2e50b199b9d69b88f96d84)
+gave 315 forecasts in sample. Context .006650305, update .006780170,
+135 closer and 180 worse. The fine subset (77) reversed to .006922360
+versus .006908281. Neither that nor any other control replaces the rule.
+The unweighted training mean Q was only .439. Check whether tiny timing
+changes drive it by excluding gap changes under 1 ms, refitting on 2005
+and reporting both dates. Report Q in both time orders as well as loss.
+
+For attribution check agreement between whole-buzz peak maxima in the
+raw detections and source summaries. Also score the original predictions
+on a subset excluding any A, P or B prefix within 5 s of another tag's
+marked buzz, and a subset with neither history buzz ending in the last
+30 s to limit smoothing across the forecast. Report cases with P ending
+before A ends (already computed on 2005), plus losses by hour deletion.
+These are diagnostic subsets. Rotate among distinct donors with nonzero
+offsets, NumPy seed 243. No change to primary weights, filters or tests.
