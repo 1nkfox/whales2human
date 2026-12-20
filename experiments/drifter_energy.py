@@ -63,5 +63,26 @@ def run(folder):
                     print(kind, name, d, q, *fitted(r, ms, split), flush=True)
 
 
+def wide(folder):
+    times = markers(folder/'AllDetections_wGPS.csv')
+    for d, name, _, _ in catalog():
+        ms = np.array([round(1000*(t-start(name))) for t in times[d]
+                       if 11 <= t-start(name) < 108])
+        if len(ms) < 10:
+            print("sparse", name, d, len(ms))
+            continue
+        r = ranks(folder/name, 5)
+        fit, test = np.split(ms, [len(ms)//2])
+        for ch in [0, 1]:
+            offsets = np.arange(-10000, 10001)
+            scores = np.median(r[fit[:, None]+offsets, ch], axis=0)
+            delta = min(offsets[scores == max(scores)], key=lambda d: (abs(d), d))
+            def value(k):
+                return np.median(r[test+k, ch])
+            print("wide", name, d, ch+1, len(ms), delta,
+                  *(round(float(q), 4) for q in (max(scores), value(0), value(delta),
+                          max(value(delta+k) for k in (-500, -250, 250, 500)))), flush=True)
+
+
 if __name__ == '__main__':
-    run(Path(sys.argv[1]))
+    (wide if '--wide' in sys.argv else run)(Path(sys.argv[1]))

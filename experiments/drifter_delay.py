@@ -1,6 +1,5 @@
 """Descriptive cross-check of the three overlapping matches between 24 and 25."""
 import csv
-from datetime import datetime
 import math
 from pathlib import Path
 import sys

@@ -101,6 +101,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @TeaOwl [#372](https://github.com/DenisSergeevitch/whales2human/pull/372) | [T-372 Trio activity](theories/failed/trio-effort.md) | [S23](#s23-norway-sonar-states), [S95T](#s95t-norway-deployment-clocks). Reuse [#199](https://github.com/DenisSergeevitch/whales2human/pull/199) Norwegian clocks and S23 sw05_199a/b/c keys, elapsed seconds, phase, depth, buzz flags and ODBA to rank relative activity changes in two companions. |
 | 2026-12-21 | @TeaOwl [#384](https://github.com/DenisSergeevitch/whales2human/pull/384) | [T-384 Third gap](theories/failed/third-gap.md) | [S19A](#s19a-retagged-deployment). Reuse [#158](https://github.com/DenisSergeevitch/whales2human/pull/158) development tag selection. Read Tag, REC, Focal, Whale, TsTo, nClicks, ICI fields and IPI1–3 on 13 views to check prefix credits, timing, gap forecasts and pulse separation. No pairing or history columns used. |
 | 2026-12-21 | @TeaOwl [#387](https://github.com/DenisSergeevitch/whales2human/pull/387) | [T-387 Third gap transfer](theories/current/gap-transfer.md) | [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings). Reuse [#384](https://github.com/DenisSergeevitch/whales2human/pull/384) development prefixes and [#88](https://github.com/DenisSergeevitch/whales2human/pull/88) transfer inventory. Use S19A roles, starts and gaps including sw103a and S04 first-sheet focal labels and click times on 140a/b and 143a. Check assignments and third-gap errors. |
+| 2026-12-20 | @vezmenov · [PR #410](https://github.com/DenisSergeevitch/whales2human/pull/410) | [T02 / #410](theories/failed/paired-drifters.md) | [S285P](#s285p-pascal-recordings), [S285A](#s285a-adrift-markers) · 31 new stereo files from drifts 23–28, fractional start logs, Pm marker timing and one inter-drifter distance. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -815,6 +816,57 @@ and the EC1 comparison. Published versions, [CC BY 4.0](https://creativecommons.
 Credit the original Dominica teams for field and acoustic attribution.
 Use only the group names and historical contrast for T-358. All scored
 intervals come from S28V, S01 or S19A.
+
+## S285P PASCAL recordings
+
+**NOAA Southwest Fisheries Science Center** (2025). [Passive Acoustics
+Survey of Cetacean Abundance Levels (PASCAL-2016) Raw Audio](https://doi.org/10.25921/nbme-wn64).
+NOAA National Centers for Environmental Information. Accessed 20 December
+2026. Principal investigator Shannon Rankin. Use the
+[public collection under NCEI distribution, citation and liability terms](https://data.noaa.gov/waf/NOAA/NESDIS/NGDC/MGG/passive_acoustic/iso/xml/SWFSC-PASCAL_Raw_Audio.xml).
+[Station, file, generation, size and SHA-256](https://github.com/vezmenov/whales2human/blob/059e1dfc9295593c99e0e051eb18501238b95a0d/experiments/pascal-files.sha256)
+for 21 stereo recordings from August and September 2016.
+[T02](https://github.com/vezmenov/whales2human/blob/059e1dfc9295593c99e0e051eb18501238b95a0d/theories/current/pascal-directions.md) measures relative
+arrival times, including independent comparisons at native rate.
+
+[Paired drifters](theories/failed/paired-drifters.md) adds
+[31 recordings](experiments/paired-drifters.sha256) for two
+dates in September 2016, same archive and terms. Consult
+companion instrument logs for channel start metadata only.
+For the 17:45 example the SHA-256 values are
+`4395622dee14fe958ca3baf229b0ca5bb0f369c5f84cd59b672163d2c7c43acc`
+at drift 24 and
+`77791d325c5cd4a8b78a43b9dafdd972f0dbf71ecb5461f62dd3a4c37fed3671`
+at drift 25. [Retrieval](experiments/README.md#paired-drifters).
+
+**Jennifer L. Keating, Jay Barlow, Emily T. Griffiths and Jeffrey E.
+Moore** (2018). [PASCAL-2016 final report](https://www.boem.gov/sites/default/files/environmental-stewardship/Environmental-Studies/Pacific-Region/Studies/BOEM-2018-025.pdf),
+OCS Study BOEM 2018-025, SHA-256
+`4a1e5653c007b4d82b3e71a2fc228ed052a252ab9210cabae91a55f8d1312adb`.
+Credit the DASBR crews and reviewers. Sections 2.1, 2.3, 3.1 and
+discussion of multipath on pp. 20–21 inform geometry, screening
+and limitations. US government report, no separate license assumed.
+No audio, locations or report content redistributed.
+
+## S285A Adrift markers
+
+**S. Rankin, K. Burger, C. Hom-Weaver, K. Palmer, T. Sakai and
+A. Simonis** (2024). [Final Report for Adrift in the California
+Current Survey](https://github.com/SAEL-SWFSC/Adrift/tree/b2a26508f8e19e3606fb503770e9b51c05ca07d9),
+OCS Study BOEM 2024-047 per the compendium citation.
+[CC0 1.0](https://github.com/SAEL-SWFSC/Adrift/blob/b2a26508f8e19e3606fb503770e9b51c05ca07d9/LICENSE).
+AllDetections_wGPS.csv SHA-256
+`4722f87af5fb01470adfab5a3a988a8ac84a95f44df38029fee2d720b0698386`.
+In [#285](https://github.com/DenisSergeevitch/whales2human/pull/285) use UTC, species and DriftName only, PASCAL Pm rows for
+[selection and subsequent clock checks](https://github.com/vezmenov/whales2human/blob/059e1dfc9295593c99e0e051eb18501238b95a0d/experiments/pascal_check.py).
+Thanks to @GusevV1987 for the compendium lead in
+[#279](https://github.com/DenisSergeevitch/whales2human/pull/279),
+which uses a separate 2018 survey. No original table included.
+
+In [#410](https://github.com/DenisSergeevitch/whales2human/pull/410)
+use those same fields to select overlaps and compare marker
+times with raw audio. Use two positions internally to estimate
+a separation for the travel time check. No coordinates included.
 
 ## Adding credit
 
