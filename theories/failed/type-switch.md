@@ -1,4 +1,4 @@
-# Does one whale's change of coda type spread to the next caller?
+# T-135 · Does one whale's change of coda type spread to the next caller?
 
 **No, not on the development dates.** Whale A ended a coda of a different
 type from its own previous one, and then another role B called. B's coda was
@@ -10,7 +10,7 @@ scored higher on the planned date average. That edge comes from an 8-case
 date, and pooled over cases both cue and placebo lose. The 2023 birth encounter shows a raw
 association, but more than half of it also appears with that placebo.
 
-[Plan, frozen before scoring](../../experiments/type-switch-plan.md) ·
+@Takexito · [PR #135](https://github.com/DenisSergeevitch/whales2human/pull/135) · [Plan, frozen before scoring](../../experiments/type-switch-plan.md) ·
 [analysis](../../experiments/type_switch.py) ·
 [how to repeat](../../experiments/README.md#type-switching) ·
 sources [S01](../../SOURCES.md#s01-dominica-dialogues),
