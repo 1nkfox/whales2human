@@ -62,3 +62,19 @@ A second, loop-based implementation recounts O and E for the development sample 
 ## Already examined
 
 Per-tag row counts and duration deciles in S01; the summaries of #104 and #124. No cross-role timing.
+
+## Revision v2, committed before scoring any real cross-role timing
+
+The frozen power check failed. On the development sample, synthetic H_end recipients met the v1 rule in **44/100** sets and H_start in **79/100** (null: 100/100 "no shortage"). The later sample gave 43/100 and 65/100. By the v1 rule, a negative development verdict would have been uninformative. Only rotated, link-broken sequences were used to diagnose this. No observed B start was compared with an A coda.
+
+Diagnosis: the two windows overlap heavily, so most counts are shared, and the 95% interval across seven dates (one of which, 2015-03-02, holds most codas) is the binding criterion. The sign of D was right in 30 of 30 inspected synthetic sets.
+
+Changes, all decided on synthetic data:
+
+1. **Statistic.** Count only where the hypotheses differ: the end window minus its overlap with the start window, against the start window minus that overlap. `D = O/E(start only) − O/E(end only)`. Same direction rules.
+2. **Primary sample.** All 13 S01 dates, one tag per date (the seven development tags plus 091b, 097a, 100b, 115b, 133b, 134a). Every one of these dates has been used before for other questions, so the result stays **exploratory with respect to encounters**. Development and later dates are reported separately as a split check.
+3. **Leave-one-date-out.** D must share the sign in at least 12 of 13 fits (all but one), with the other criteria unchanged (O/E ≤ 0.8 in the hypothesised window, date-bootstrap 95% interval excluding 0).
+
+Power of v2 on the 13-date sample, 100 synthetic sets each: null 94 "no shortage", 2 inconclusive, 1 false H_end, 3 false H_start; H_end detected **86/100**; H_start detected **89/100**. On the seven development dates alone v2 detects 63/100 and 66/100, so that split is reported but cannot decide.
+
+The v1 rule is kept in the script (`--v1`) and will be scored and reported once alongside v2. S05 remains the different-annotation transfer, scored with the frozen v2 rule and a recording-block interval.
