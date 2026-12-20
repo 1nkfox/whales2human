@@ -113,9 +113,39 @@ def refit(x, y, z):
     return scale(z) @ fit.x
 
 
+def breakdown(tags, df):
+    """Post hoc diagnostics of the same 2019 errors, with no refitting."""
+    end = {}
+    for tag, rows in tags.items():
+        valid = np.array([r.valid for r in rows])
+        # First ineligible R row after the first block of true flags.
+        i = int(np.flatnonzero(valid)[0])
+        while i < len(rows) and valid[i]:
+            i += 1
+        end[tag] = START[tag] + i
+    early = ((df.index+1 < df.B.map(end)) & (df.repeat_row+1 < df.A.map(end)))
+    for label, keep in [("first blocks", early), ("within 100 m", df.gap.abs() <= 100)]:
+        v = df[keep]
+        print(label, len(v), "reversals", v.y.sum(), "wearers", v.B.nunique())
+        means = v.groupby(["group", "B"]).gain.mean().groupby(level=0).mean()
+        print(means.to_dict(), "mean", means.mean())
+
+    # Derivative of log-loss saving at 0 = mean((y-C)*(repeat-q)).
+    for label, part in [*df.groupby("group"), ("all", df)]:
+        terms = []
+        for _, g in part.groupby("B"):
+            u, v = g.y - g.C, g.repeat - g.q
+            terms.append([u.mean()*v.mean(), ((u-u.mean())*(v-v.mean())).mean()])
+        print(label, "mean product, within-B covariance", np.mean(terms, axis=0))
+
+
 def verify(folder, details, transfer):
     train, x = rebuild(read(folder, False), DEV)
-    df, z = rebuild(read(folder, True), TEST) if transfer else (train, x)
+    if transfer:
+        tags = read(folder, True)
+        df, z = rebuild(tags, TEST)
+    else:
+        df, z = train, x
     text = details.read_text(encoding="utf-8-sig")
     original = pd.read_csv(io.StringIO(text[text.index("group,B,row,"):]), index_col="row")
     assert original.index.is_unique and sorted(original.index) == sorted(df.index)
@@ -138,6 +168,8 @@ def verify(folder, details, transfer):
         np.testing.assert_allclose(loss, original["loss_"+name], atol=1e-6, rtol=0)
         print(name, pd.Series(loss).groupby([original.group.to_numpy(), original.B.to_numpy()])
               .mean().groupby(level=0).mean().mean())
+    if transfer:
+        breakdown(tags, original)
 
 
 if __name__ == "__main__":

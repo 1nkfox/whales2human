@@ -156,3 +156,11 @@ Also display the same errors among the 201 cases passing the existing
 100 m vertical proximity diagnostic. Separation may limit relevance.
 This post hoc subset can expose dependence on distant pairs, never
 rescue the prediction or establish hearing.
+
+The 201-case breakdown saved .001373 nats, with only four cases
+and no repeats in experiment 3. Both reversals in experiment 8 were
+consecutive on 255b. To test dependence on one stretch, delete each
+maximal run of consecutive eligible rows on one B at a time, including
+singletons. Preserve all eight recipients or report the deletion as
+unsupported. Show the deletion containing 41869 and the full range.
+Use the same diagnostic on the primary sample.
