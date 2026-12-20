@@ -112,3 +112,14 @@ outcome and cannot establish direction of influence. Check influence by
 omitting each pair-hour in turn. No new claim or thresholds. Check each
 numeric field for finiteness separately to avoid an R missing-value
 warning during addition. Verify the original output is unchanged.
+
+## After transfer
+
+[Transfer scorer](https://github.com/lazarevtill/whales2human/commit/e927cdb).
+On 1,726 minutes, loss rose from .19916268 to .19941080. Three pairs
+lost. Retire the specified adjustment. First minutes gained .00130990
+against both-tag history but lost to B alone. The overall slope at
+zero was slightly negative. Report a hindsight bound for any positive
+weight, compare pooled minutes, and check first minutes without the
+largest pair. These diagnostics use spent outcomes. They cannot
+select another rule. No further encounters held in reserve.

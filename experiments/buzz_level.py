@@ -190,6 +190,33 @@ def transit_check(df):
     print("omit one pair-hour: saving range", round(min(gains), 8), round(max(gains), 8))
 
 
+def hindsight(df):
+    """Diagnostics chosen after transfer. Never use for fitting a forecast."""
+    print("pooled B/history/cue", *df[["B_only_loss", "history_loss", "cue_loss"]].mean().round(8))
+    first = df.groupby("B").b_row.diff() != 1
+    largest = df.pair.value_counts().idxmax()
+    summary("first excluding " + largest, df[first & (df.pair != largest)])
+    w = weights(df)
+    x = df.z - df.q
+
+    def slope(a):
+        return w @ ((logistic(df.base + a*x) - df.y)*x)
+
+    # Convex loss. On these data the nonnegative minimum is in [0, 1].
+    lo, hi = 0., 1.
+    if slope(hi) <= 0:
+        raise ArithmeticError("Minimum outside bracket")
+    for _ in range(45):
+        mid = (lo+hi)/2
+        if slope(mid) < 0:
+            lo = mid
+        else:
+            hi = mid
+    value = df.base + lo*x
+    gain = w @ (df.history_loss - np.logaddexp(0, value) + df.y*value)
+    print("hindsight weight, saving", round(lo, 8), round(gain, 8))
+
+
 def report(df, details):
     for name, group in df.groupby("pair"):
         summary(name, group)
@@ -199,6 +226,7 @@ def report(df, details):
         summary("omit " + name, df[df.pair != name])
     rotate(df)
     transit_check(df)
+    hindsight(df)
     if details:
         print(df.to_csv(index=False, float_format="%.12g"), end="")
 
