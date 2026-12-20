@@ -4,7 +4,9 @@
 
 [W02](../../discoveries/dive.md) tested the caller after it was already submerged. [F02](../failed/descent-command.md) shows why even a listener whose depth is nearly constant might already be turning. A useful next test needs observations before departure.
 
-[T01 pitch cycles](../failed/pitch-cycles.md) tested ongoing movement. A fast opening failed to predict more regular pitch in the next ten-second window. The separate date had no eligible fast opening. The departure test below remains open.
+[F05](../failed/fast-listener.md) tested a shorter movement on the same development dates. The fast opening added no forecast benefit and both qualifying movements came from one date. The independent departure test remains open.
+
+[T01 pitch cycles](../failed/pitch-cycles.md) tested ongoing movement. A fast opening failed to predict more regular pitch in a ten-second window. The separate date had no eligible fast opening.
 
 ## Proposed test
 

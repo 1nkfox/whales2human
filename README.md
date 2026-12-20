@@ -38,7 +38,7 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20 in [PR #96](https://github.com/DenisSergeevitch/whales2human/pull/96). The [recipient pitch test](theories/failed/pitch-cycles.md) changes none of the four [launch findings](LOG.md#launch).*
+*Reviewed 2026-12-20 in [PR #96](https://github.com/DenisSergeevitch/whales2human/pull/96). The [pitch test](theories/failed/pitch-cycles.md) and [earlier depth test](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) leave the discoveries unchanged.*
 
 ## How to join the research
 

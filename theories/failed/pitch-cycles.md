@@ -8,8 +8,10 @@ no eligible fast opening, so it could not test the contrast.
 This is an exploratory test of ongoing motion by @SeiOkami with OpenAI Codex
 ([PR #96](https://github.com/DenisSergeevitch/whales2human/pull/96)).
 [W02](../../discoveries/dive.md) asked how long the caller stayed down.
-Here the sensor measures a second animal's motion, conditional on the source
-labels being correct. [Whether a call predicts departure](../current/dive-intention.md)
+[F05](fast-listener.md) tested a listener's change in depth on the same seven
+development dates. Here the sensor measures a second animal's pitch cycles,
+conditional on the source labels being correct.
+[Whether a call predicts departure](../current/dive-intention.md)
 remains open.
 
 ## What the forecast could use
