@@ -90,3 +90,48 @@ verified source positions and independent monitoring of B's returns.
 ```sh
 python3 -I experiments/bottom_pressure.py "$D" --details
 ```
+
+## Pulse audit before forecasting
+
+[#70](https://github.com/DenisSergeevitch/whales2human/pull/70).
+On December 29 the first 90 s at five times background yielded
+124, 96, 79 peaks in triangle A vs 0, 1, 1 in triangle B (20 ms
+minimum spacing). On A the first two minutes had repeated offsets
+around 100/121 ms and 178 ms relative to A1. Some peaks appeared
+20–30 ms after a louder one. The last two minutes also had repeated
+64 ms offsets. Only signal quality, delay counts and examples of
+single arrivals inspected, no paired forecast or transfer screening.
+
+- Use A1 as reference with A2 and A3. Each selected excerpt starts
+  fresh. Filter 4–20 kHz causally, order four, retain every fourth
+  sample at 50 kHz. Use 0.5 ms RMS maxima over ±25 ms to suppress
+  repeated lobes. Require ≥2.8 times the trailing one-second median
+  updated every 0.1 s. Ignore the first 1.1 s and final 0.1 s
+  for peak detection. Use 221, 200, 207 ms as pairwise limits
+  (nominal 281, 251, 261 m sides divided by 1,400 m/s plus ~20 ms
+  for clock and geometry uncertainty). The longest search including
+  peak confirmation fits by 250 ms.
+- Keep triple matches as tentative paths, with both offsets within
+  3 ms of the last pair on a path, age ≤2 s. Require unambiguous
+  matching to extend. Retire competing paths. Prefer the longest
+  matching history if alternate triples share peaks and reject ties
+  between established paths. No matching to the predicted return
+  time. Separate paths by ≥12 ms on at least one offset throughout
+  their last four pulses. Require distinct peaks on all three
+  sensors across histories. Reject three historical reference
+  pulses consistent with a fixed delay within 8 ms. Require
+  distinct first same-path returns, reporting lost tracks, search
+  edges and early events.
+- Use only observed history at the decision. End forecasts 2.5 s
+  before the excerpt ends. The fixed baseline is .10 plus .10 for
+  any last-three deviation >5%, .10 for a last B peak under 5×
+  background on any receiver, .10 when ≥6 other reference peaks
+  appear in the preceding 2 s. These bounds are assumptions.
+  Report B and one-step-back A adjustments separately (no rise
+  if the older window is unavailable), and compare score against
+  a constant empirical development break rate if there are scores.
+  Use chronological rotations within reference-minute blocks and
+  report how many blocks have both values. For the all-three
+  challenge keep the same cases but require all three increases.
+  In the missed-click check exclude returns at 1.8–2.2 periods.
+  Keep date-level means undefined when no returns are verified.
