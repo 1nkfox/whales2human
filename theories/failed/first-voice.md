@@ -1,0 +1,167 @@
+# T-386 · A different voice on the first opportunity
+
+**Retire the fixed prediction.** On the first incoming call after
+a tagged whale's turn, a change in the sound of the caller made
+our three-second forecast worse. Later the score improved, but
+no recording in that test had both kinds of sound. Even a constant
+one-half chance beat both timing forecasts on each set.
+
+[Plan and decisions](../../experiments/first-voice-plan.md) ·
+[Replay](../../experiments/README.md#first-voice) ·
+[@Takexito's original comparison](https://github.com/DenisSergeevitch/whales2human/pull/386)
+
+## How many separate chances did we see?
+
+Use the Dominica Sperm Whale Project recordings as retagged by
+[Assayag et al., S19A](../../SOURCES.md#s19a-retagged-deployment),
+with dates by the most frequent match per tag in
+[Sharma et al., S01](../../SOURCES.md#s01-dominica-dialogues).
+All dates previously examined. No additional recordings.
+The original question favored a faster return to a similar voice.
+Its observed rates suggested the opposite, which motivated this
+exploratory test.
+
+Let W be the last completed tag wearer coda and A the last
+nonwearer ending in the ten seconds before W starts. C is an
+incoming nonwearer coda starting after W ends, finishing within
+30 s of W's end. At C's last click, predict a **new marked wearer
+start** within the next three seconds. A negative needs at least
+one later onset past the horizon in the same recording. That
+does not guarantee uninterrupted coverage. Hearing, authorship of
+each pulse, travel time and behavior between marks are unresolved.
+
+Counting all qualifying C as in the original comparison reproduced
+184 known outcomes plus five unknowns. The 184 came from **118 W**
+histories. Ninety had one chance, 15 had two, four had three, two
+had four, one had five and three each had six or seven. The 79
+hits credited **71 returns**. Six were counted twice, one three
+times. A long pause lets a single history contribute many trials.
+
+## A decision before the response
+
+Take the first C to finish, breaking ties by file order, even
+if it fails a later test. No second choice. Reject an intervening
+wearer start, a wearer still calling, and recordings with missing
+or nonpositive required click gaps. Flag both copies of same-date
+cross-tag matches involving the wearer, same count and every gap
+within 2 ms. Exclude flags overlapping the history from the earlier
+of A's start and 30 s before issue through three seconds after
+issue. Whole-record quality, duplicate and follow-up checks are
+retrospective sample restrictions. They cannot be applied live.
+
+Use the median spacing of pulses **within** clicks, at least
+three positive measurements excluding 65535. Require A and C
+each more than .10 ms from W. A and C within .05 ms count as
+similar, over .10 ms as different. Skip the middle. These are
+voice proxies. One caller could change spacing and two callers
+could share it.
+
+Predict the return using time since W ended, delay to C's start
+(floor 1 ms), counts of completed wearer and other codas in 30 s
+and C's click count. Log base ten for both intervals and click
+count. Fit logistic regression with unit ridge penalty on
+standardized slopes, free intercept, on other development dates.
+Add .10 for different and subtract .10 for similar, clipping to
+[0,1]. Score mean squared probability error within each date and
+average dates equally. Keep all views of a date together.
+
+**When does W finish?** Sum exactly the required nClicks−1
+positive finite gaps from onset. On S19A CSV line 396 there are
+54 clicks and 39 positive gaps among at most 40 fields. Their
+sum matches Duration to the printed precision, but cannot
+verify the last click. This W has no usable end. The entire
+sw061b002_14375 recording goes, including all 77 nonwearers
+in 108 rows. Never restart a history there. Only the original
+audit and exploratory masks keep the zero-padded clock. First
+choice in the primary test is consumed before checking for an
+active wearer, even when the wearer began before C.
+
+## What changes the direction?
+
+The difference below is different minus similar, averaged with
+date weights proportional to the product of category sizes divided
+by their sum. Days with just one category have zero weight there
+but still count in the score. Refit for each sample. The first
+six rows retain the original veto on wearer starts during C.
+
+| Development selection | Similar | Different | Difference | Timing → adjusted error |
+| --- | ---: | ---: | ---: | ---: |
+| All, original | 32/91 | 47/93 | +.157 | .23984 → .24754 |
+| First, original | 24/47 | 35/58 | +.080 | .31273 → .32000 |
+| All, complete record | 12/36 | 12/37 | +.018 | .26234 → .27722 |
+| First, complete record | 10/23 | 10/28 | −.086 | .33335 → .34373 |
+| First, local gaps only | 24/46 | 31/52 | +.069 | .33122 → .34168 |
+| Same, negative witness by 30 s | 24/45 | 31/52 | +.054 | .33606 → .34684 |
+| **First, complete, no active wearer** | **10/21** | **10/24** | **−.100** | **.35768 → .36299** |
+
+Taking the first opportunity alone roughly halves the contrast.
+Excluding whole recordings changes its sign. Fourteen rows have
+bad gaps across the release. Rejecting their entire recordings
+removes 899 of 1,876 incoming development rows before any other
+screen. One such recording has 838 total rows. The local check
+masks only bad rows intersecting the history or outcome, extending
+their duration to the larger of measured and summed available
+gaps. This sensitivity makes the raw direction unsafe to interpret.
+Giving each W equal weight within date in the original score
+also loses, .27248 → .28073.
+
+**A wearer can be calling even without a start during C.**
+On CSV line 40, C runs from 220.069 to 221.000 s inside wearer
+line 39 at 219.892–221.080 s. The full original comparison admits
+14 such development cases and two later. Removing just these
+gives 32/87 vs 44/83 and difference +.161. Six such negatives
+remain among the 51 first clean cases before the active-wearer
+veto. The extra veto alone does not explain the sign change.
+
+## Check the failure
+
+Of 977 remaining incoming rows after whole-record exclusions,
+629 lacked appropriate W history, 127 were later choices, 94
+had a competing start or active wearer, 17 lacked A, 48 missed
+the spacing requirements, 15 had history flags, one a future
+flag and one unknown outcome. The 45 decisions have 20 distinct
+positive targets. Five dates have both categories. April 29
+contributes none.
+
+| Date | Similar | Different | Error saved |
+| --- | ---: | ---: | ---: |
+| 2014-04-16 | 0/1 | 0/1 | +.01722 |
+| 2014-04-24 | 4/5 | 0/0 | −.08246 |
+| 2015-03-02 | 2/4 | 2/6 | −.01918 |
+| 2015-03-19 | 1/1 | 5/8 | +.05082 |
+| 2015-03-26 | 2/5 | 3/6 | +.01128 |
+| 2015-03-31 | 1/5 | 0/3 | −.00951 |
+
+The reverse adjustment scores .37015. Dropping each date from
+scoring spans −.01653 to +.01012 saved. Also removing March 2
+from fitting saves .00954 and removing April 24 instead saves
+.01406. Within-record shuffles of the voice flags tie or beat
+the adjustment with upper tail .8312 (9,999 draws with plus-one
+correction). Adding the same rule to a constant .5 gives .25000
+→ .26997. Requiring the first three spacings in 1–7 ms within
+a .30 ms range, following [T-176](../current/alternating-voices.md),
+leaves 9/20 vs 3/8 and .32369 → .32605. Allowing the first
+eligible C instead gives 10/22 vs 11/26 and .35266 → .35871.
+
+## Why the apparent transfer gain is weak evidence
+
+Fit on development and use the previously studied later dates.
+Of the original 26 known cases, the first clean test leaves 13
+known and three unknown outcomes among the qualifying histories.
+Similar gives 4/11 and different 2/2. Error drops .34436 → .29197.
+Only April 1 has both categories and both are hits. April 7,
+April 10 and May 12 have only similar (0/2, 3/7, 0/1). April 12,
+2016 has one different hit. May 12 is also in 2016, the other
+three dates in 2015. No recording has both categories. Every
+within-record shuffle therefore reproduces the gain. Even with
+zero different cases in the strict check, reducing all eight
+forecasts saves .07195. Changing .5 by voice gives .19714, but
+a recording-specific adjustment can make the identical predictions.
+
+The fixed rule failed the planned development test with sufficient
+support. A better test needs new dates with both categories in
+the same recording, independent caller verification, coverage
+through the horizon and an identified recipient's prior activity.
+A second reader starts at W and solves the logistic fits by
+Newton steps. It reproduced all 58 decision keys, labels and
+timing probabilities to within 0.000001.

@@ -1118,6 +1118,37 @@ minute and augmented least squares with reordered features agreed on
 all 1,083 keys and both sets of predictions and savings within .00000051.
 A fresh environment reproduced the printed results. No manual joins.
 
+## First voice
+
+[Plan and decisions](first-voice-plan.md) · [Results and controls](../theories/failed/first-voice.md)
+· [S01](../SOURCES.md#s01-dominica-dialogues), [S19A](../SOURCES.md#s19a-retagged-deployment).
+From the repository root with Python 3.14.8 and D set to an empty
+external directory. Leave both source files and logs there.
+
+```sh
+mkdir -p "$D"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv -o "$D/DominicaCodas.csv"
+file=dswp-2014-2016-retagged-maor-2025.csv
+curl -fsSL --retry 2 "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$file" -o "$D/$file"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+"$P" -I experiments/first_voice.py "$D" > "$D/dev.log"
+"$P" -I experiments/first_voice.py "$D" --later > "$D/later.log"
+"$P" -I experiments/first_voice_check.py "$D" "$D/dev.log" "$D/later.log"
+grep -v '^trial ' "$D/dev.log" "$D/later.log"
+```
+
+Expect 184 known and five unknown development cases in the original
+audit. Main decisions give 45 development and 13 later. Trial rows
+give date, CSV lines for A, W and C, different flag, target line
+(zero for no marked start with later follow-up) and timing forecast.
+The three errors compare timing, adjusted and opposite. The second
+reader gives hits and totals for similar then different, date-adjusted
+difference and six errors for timing, adjustment, always subtract,
+always add, .5 and .5 with adjustment. It verifies all 58 first
+choices and checks that line 396 excludes its whole recording.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).

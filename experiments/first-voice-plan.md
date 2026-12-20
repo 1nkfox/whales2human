@@ -133,3 +133,22 @@ and got six extra development cases. Each C sits inside a longer
 wearer call which began before C. Use the strict rule for the
 independent verification. Retain the original rule in the two
 factor comparison. No changes to the first implementation.
+
+For the parent comparison also enumerate cues wholly inside a
+wearer call on all 184 and 26 known rows. This review check was
+added after finding the six inside the first, complete subset.
+
+## Completion audit for review
+
+At [review](https://github.com/DenisSergeevitch/whales2human/pull/388#pullrequestreview-6432872222)
+the initial plan was still the public head. The completion rule
+in 8f109ce predates scoring. A row is complete only if the
+required nClicks−1 intervals are present, finite and strictly
+positive. W ends at onset plus their sum. Otherwise the entire
+(tag, REC) is ineligible for primary scoring. Line 396 never
+supplies a W end. The history is never resumed in that REC.
+C is consumed at its first completion before vetoing a wearer
+onset in [C.start, C.end] or a wearer active at C.end. In
+particular, a C entirely inside a longer wearer interval
+cannot pass and is never replaced. Verify line 396 and all
+excluded records explicitly in the second implementation.
