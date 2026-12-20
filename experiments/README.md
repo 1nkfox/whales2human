@@ -387,3 +387,16 @@ python3 -I experiments/duration_transfer.py "$D/feed1.zip" --backfill
 
 Expect 36 far targets and cue MAE 4.14618 s. The second command
 recreates the initial overlapping-cue substitution (37, 4.06824 s).
+
+### Duration and motion
+
+Use the same S101B ZIP with all three duration scripts together.
+
+```sh
+python3 -I experiments/duration_motion.py "$D/feed1.zip"
+```
+
+Motion rows give older B, last B, A and target B IDs, signed update
+before flooring, guard membership and absolute errors for history,
+cue and rotations. Expect 15, 27 and 47 targets with cue MAE .554878,
+.225458 and .358753 m/s. Subsets reuse the original rotations.

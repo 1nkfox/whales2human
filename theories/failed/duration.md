@@ -192,3 +192,37 @@ history gain in each trend check and after dropping each recipient.
 A loss on any date with at least ten targets fails the rule. Smaller
 gains or insufficient support are inconclusive. No tuning or training.
 Recount independently. Run python3 -I experiments/duration_motion.py ZIP.
+
+## Movement result
+
+[Plan 46237b1](https://github.com/TeaOwl/whales2human/commit/46237b1)
+failed on July 1. This secondary outcome uses the same assignments
+and exclusions as above. All 90 selected triples of B measurements
+were complete. The same single unpaired 2005 target was excluded.
+The 89 forecasts share histories and represent only three dates.
+
+| Deployment | Targets | History MAE | Cue MAE | Shift MAE | History gain in guard (n) | History gain after omitting one recipient |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2017 July 1 | 15 | .49366 | .55488 | .53811 | -.07500 (8) | -.07500 to -.04546 |
+| 2017 July 5 | 27 | .22889 | .22546 | .24817 | +.00507 (14) | -.03589 to +.05258 |
+| 2005 July 18 | 47 | .37021 | .35875 | .37573 | +.02065 (23) | -.00336 to +.02403 |
+
+All values in m/s. Positive gain means lower error. Only July 18
+cleared both .01 thresholds. Removing recipient 199b reversed its
+gain against history. For example, at sw05_199a_75 the predicted
+slowing raised error from .1624 to .2624 m/s.
+
+After scoring we separated longer and shorter cues. The slowing
+adjustment improved 1/5, 7/8 and 13/22 longer cases in date order
+above. All eight on July 5 belonged to recipient 186b. Shorter cues
+improved 2/10, 7/19 and 13/25. No ties. Splitting by the observed
+cue changes the comparison, so these are descriptive counts.
+
+[Replay](../../experiments/README.md#duration-and-motion) uses
+[S101B](../../SOURCES.md#s101b-buzz-tables) vspeed_mean.
+A decimal calculation on the previously checked assignments reproduced
+all 89 losses and guard flags with explicit shifts (errors within
+1e-9 m/s). Opposing vertical movements can cancel in a bout average.
+This cannot reveal instantaneous slowing, horizontal speed or motion
+on arrival. The guard only checks earlier marked bouts. A stronger
+test needs continuous movement and verified received pulses.

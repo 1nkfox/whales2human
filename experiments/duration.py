@@ -27,6 +27,7 @@ class Bout:
     start: float
     duration: float
     depth: float
+    speed: float
 
     @property
     def end(self):
@@ -46,7 +47,9 @@ def read(path, starts=None, prefix="sw17_"):
             if key in tags:
                 offset = starts[key]
                 tags[key].append(Bout(row[""], offset + float(row["sfromtot"]),
-                                      float(row["duration"]), float(row["depth_mean"])))
+                                      float(row["duration"]), float(row["depth_mean"]),
+                                      abs(float(row["vspeed_mean"])) if row["vspeed_mean"] != "NA"
+                                      else math.nan))
     for rows in tags.values():
         rows.sort(key=lambda x: x.start)
     return tags
