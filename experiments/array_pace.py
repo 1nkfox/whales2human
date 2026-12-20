@@ -42,7 +42,7 @@ def distance(p, q):
     return np.linalg.norm(p.direction-q.direction)
 
 
-def pulses(samples, counts):
+def pulses(samples, counts, reset):
     sos = signal.butter(4, (3000, 20000), "bandpass", fs=HZ, output="sos")
     x = signal.sosfilt(sos, samples)
     rms = np.sqrt(np.maximum(ndimage.uniform_filter1d(x[0]**2, 30), 0))
@@ -79,6 +79,9 @@ def pulses(samples, counts):
             p.path = near[0].path
         else:
             counts["ambiguous" if near else "new"] += 1
+            if reset:
+                for q in near:
+                    del latest[q.path]
         latest[p.path] = p
         out.append(p)
     counts["pulses"] += len(out)
@@ -244,13 +247,13 @@ def report(day, rows, details, rng, bounds):
     return scores.mean(1), np.array(null)
 
 
-def run(root, dev, details):
+def run(root, dev, details, reset):
     manifest = Path(__file__).with_name("array-pace.sha256")
     inputs = {key: sha for sha, key in (s.split() for s in manifest.read_text().splitlines())}
     groups = defaultdict(list)
     results = []
     bounds = defaultdict(list)
-    for key in sorted(inputs):
+    for key in sorted(inputs, key=lambda k: (k.split("_")[0], int(k.split("_")[2]))):
         stem, buoy, start, _ = key.split("_")
         day = stem[:10]
         if buoy != "B" or (day == DEV) != dev:
@@ -258,8 +261,8 @@ def run(root, dev, details):
         witness_id = "A" if day == "2023-12-01" else "D"
         second = key.replace("_B_", f"_{witness_id}_")
         cb, cd, counts = Counter(), Counter(), Counter()
-        p = pulses(load(root, key, inputs[key]), cb)
-        q = pulses(load(root, second, inputs[second]), cd)
+        p = pulses(load(root, key, inputs[key]), cb, reset)
+        q = pulses(load(root, second, inputs[second]), cd, reset)
         groups[day].extend(trials(int(start), p, q, counts, bounds[day]))
         print(day, start, "B", dict(cb), witness_id, dict(cd), "flow", dict(counts), flush=True)
     rng = np.random.default_rng(23)
@@ -281,5 +284,6 @@ if __name__ == "__main__":
     parser.add_argument("root", type=Path)
     parser.add_argument("--transfer", action="store_true")
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--reset", action="store_true", help="post hoc path reset")
     args = parser.parse_args()
-    run(args.root, not args.transfer, args.details)
+    run(args.root, not args.transfer, args.details, args.reset)
