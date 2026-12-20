@@ -1,9 +1,7 @@
 # Discovery reviews
 
 *Reviewed 2026-12-20 in [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). No discovery changed. The [corrected pursuit forecast](theories/failed/buzz-peaks.md) missed the required improvement on both dates.*
-Dated review records for pull requests, newest last. The README discovery table changes only when a finding changes.
 
-## 2026-12-20 · [#161](https://github.com/DenisSergeevitch/whales2human/pull/161)
+*Reviewed 2026-12-20 in [#162](https://github.com/DenisSergeevitch/whales2human/pull/162). No discovery changed. In the [sustained-order test](https://github.com/Bzunami/whales2human/blob/fefe20532d3795c50b3f7fdc601788fe420f1175/theories/failed/sustained-lead.md#what-the-forecast-had-to-beat), the new first voice started both following pairs in 17/24 complete cases, compared with 64/93 after unchanged order. The difference was small and uncertain, and no May change had two complete follow-up pairs.*
 
-- **Reason:** No discovery changed. The [turn-length forecast](theories/failed/turn-length.md) failed: a whale's run of codas did not predict the length of the next whale's run on S01 development dates.
-- **Evidence:** [turn-length.md](theories/failed/turn-length.md)
+*Reviewed 2026-12-20 in [#161](https://github.com/DenisSergeevitch/whales2human/pull/161). No discovery changed. The [turn-length forecast](theories/failed/turn-length.md) failed: a whale's run of codas did not predict the length of the next whale's run on S01 development dates.*
