@@ -21,9 +21,10 @@
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [S01](../../SOURCES.md#s01-dominica-dialogues) development, 7 dates (one tag each) | 466 | 192/243 | 180/223 | −0.051 by date | −0.00583 bits (2/5 dates positive, sign-flip p 0.84) |
 | Same, click count only | 466 | 210/265 | 162/201 | −0.043 | −0.00896 (0/5) |
-| [S05](../../SOURCES.md#s05-birth-encounter) birth encounter, 17 segments, scored once | 856 | 339/515 | 202/341 | +0.066 pooled, +0.033 by segment (exploratory) | −0.00073 bits |
+| [S05](../../SOURCES.md#s05-birth-encounter) birth encounter, 17 segments, scored once | 856 | 339/515 | 202/341 | +0.066 pooled, +0.033 by segment (exploratory; see note) | −0.00073 bits |
 | S01 later dates (spent by F04), scored once | 116 | 68/74 | 36/42 | +0.046 | −0.00233 bits |
 
+- **S05 stratification note.** The script now stratifies S05 by segment (`Recording`) and prints both values. In the earlier version it grouped S05 by its single date, so the documented command printed only the pooled +0.066 under the stratified label. The numbers in the table did not change.
 - **Development uncertainty.**
   - A bootstrap over 48 recordings puts the pooled difference between −0.100 and +0.077.
   - One tag date, 2 March 2015, holds 318 of the 466 opportunities. Without it the mean gain is −0.0007 bits. Without any other single date it is −0.0064 to −0.0077.

@@ -176,10 +176,11 @@ def summarize(gains, label):
     return mean, pos, tail/2**len(used)
 
 
-def strat(ops, feat="m"):
+def strat(ops, feat="m", key="day"):
+    """Mantel-Haenszel risk difference stratified by `key` ("day" or "rec")."""
     by = defaultdict(lambda: [0, 0, 0, 0])  # y|m1, n|m1, y|m0, n|m0
     for o in ops:
-        c = by[o["day"]]
+        c = by[o[key]]
         if o[feat]:
             c[0] += o["y"]; c[1] += 1
         else:
@@ -193,7 +194,9 @@ def strat(ops, feat="m"):
             den += w
     tot = [sum(c[i] for c in by.values()) for i in range(4)]
     rd = num/den if den else float("nan")
-    print(f"  total match {tot[0]}/{tot[1]}, mismatch {tot[2]}/{tot[3]}, MH risk difference {rd:+.4f}")
+    pooled = tot[0]/tot[1] - tot[2]/tot[3] if tot[1] and tot[3] else float("nan")
+    print(f"  pooled difference {pooled:+.4f}")
+    print(f"  total match {tot[0]}/{tot[1]}, mismatch {tot[2]}/{tot[3]}, MH risk difference by {key} {rd:+.4f}")
     return rd, tot
 
 
@@ -214,7 +217,7 @@ def boot_rd(ops, reps=2000, seed=1):
     return vals[int(.025*len(vals))], vals[int(.975*len(vals))], len(recs)
 
 
-def transfer(train, test, label):
+def transfer(train, test, label, key="day"):
     base = fit([o["x"] for o in train], [o["y"] for o in train])
     aug = fit([design(o, "m") for o in train], [o["y"] for o in train])
     if not test:
@@ -224,7 +227,7 @@ def transfer(train, test, label):
     la = sum(bits(prob(aug, design(o, "m")), o["y"]) for o in test)/len(test)
     print(f"{label}: n {len(test)}, baseline {lb:.5f}, +match {la:.5f}, gain {lb-la:+.5f} bits; "
           f"match coefficient (std units) {aug[2][-1]:+.4f}")
-    strat(test)
+    strat(test, key=key)
 
 
 def main():
@@ -254,7 +257,7 @@ def main():
         c2 = Counter()
         s05 = opportunities(load_s05(a.root), c2, a.count_only)
         print("S05", dict(c2))
-        transfer(ops, s05, "S05 transfer")
+        transfer(ops, s05, "S05 transfer", key="rec")  # one date, 17 segments
         c3 = Counter()
         later = opportunities(load_s01(a.root, LATER), c3, a.count_only)
         print("S01 later", dict(c3))
