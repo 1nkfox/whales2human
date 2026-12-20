@@ -172,10 +172,11 @@ def evaluate(source, marks):
     return trials, counts, paths, groups
 
 
-def substitutes(t, trials):
+def substitutes(t, trials, large_only=False):
     """One outcome per alternative pair, irrespective of its opening direction."""
     return [verdict(t.early, s.late) == "hit" for s in trials
-            if t.rec == s.rec and t.role == s.role and set(t.ends).isdisjoint(s.ends)]
+            if t.rec == s.rec and t.role == s.role and set(t.ends).isdisjoint(s.ends)
+            and (not large_only or abs(s.late) > LIMIT)]
 
 
 def disjoint(trials):
@@ -212,6 +213,11 @@ def rates(name, flags, controls=None):
         print("substitute", f"{mean(scores) - mean(gains):.6f}")
 
 
+def visible_before(x, y, deadline):
+    visible = [t for t in accumulate(gaps(x), initial=onset(x)) if t <= deadline]
+    return len(visible) >= 2 and visible[-1] < onset(y)
+
+
 def prior_flags(source, marks, groups):
     """Reconstruct #176 after scoring, including its original whole-call selection."""
     windows, linked, old = [], 0, set()
@@ -227,11 +233,7 @@ def prior_flags(source, marks, groups):
             deadline = onset(c) + gap(c, 1)
             if onset(c) - onset(a) > 16 or not 0 < onset(d) - deadline <= 5:
                 continue
-            def clear(x, y):
-                visible = [t for t in accumulate(gaps(x), initial=onset(x)) if t <= deadline]
-                return len(visible) >= 2 and visible[-1] < onset(y)
-
-            if not clear(a, b) or not clear(b, c):
+            if not visible_before(a, b, deadline) or not visible_before(b, c, deadline):
                 continue
             windows.append(key)
             medians = []
@@ -259,24 +261,32 @@ def prior_flags(source, marks, groups):
 def run(dialogues, retagged, details):
     source = dict(rows(dialogues, S01))
     marks = defaultdict(list)
-    structure = Counter()
     for _, r in rows(retagged, S19A):
         marks[r["REC"], onset(r)].append(r)
-        structure["rows"] += 1
-        structure["overrun"] += overrun(r)
     trials, counts, paths, groups = evaluate(source, marks)
     flags = [t for t in trials if t.flag]
     controls = {t: substitutes(t, trials) for t in flags}
-    print("S01", len(source), "REC", len(groups), "S19A", dict(structure))
+    all_marks = [r for group in marks.values() for r in group]
+    print("S01", len(source), "REC", len(groups), "S19A", len(all_marks),
+          "overruns", sum(map(overrun, all_marks)))
     print("Screen", dict(counts))
     print("Candidates", len(paths), "scorable", len(trials), "flags touching overrun",
           sum(t.overrun for t in flags))
+    print("date candidates issued scorable-flags")
+    for tag, day in DATES.items():
+        labels = [p for (i, _), p in paths.items() if source[i]["REC"][:6] == tag]
+        print(day, len(labels), sum(p.startswith("flag/") for p in labels),
+              sum(t.day == day for t in flags))
     print("Outcomes", dict(Counter(verdict(t.early, t.late) for t in flags)))
+    n, hits = counts["flag"], sum(t.hit for t in flags)
+    print(f"Pooled bounds with missing flags {hits}/{n} to {hits + n - len(flags)}/{n}")
     rates("Primary", flags)
     rates("Same REC and role", [t for t in flags if controls[t]], controls)
     rates("No reuse", [t for t in disjoint(trials) if t.flag])
     rates("Stable", [t for t in flags if t.spread <= D("0.30")])
     rates("Strict marks", [t for t in flags if t.strict])
+    large = {t: substitutes(t, trials, large_only=True) for t in flags if abs(t.late) > LIMIT}
+    rates("Post hoc direction only", [t for t in large if large[t]], large)
     old = prior_flags(source, marks, groups)
     print("#176", dict(Counter(paths[k] for k in sorted(old))))
     if details:
