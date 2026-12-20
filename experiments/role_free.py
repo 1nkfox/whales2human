@@ -13,7 +13,7 @@ import xlrd
 
 DEV = set("106 114 119 061 078 085 090".split())
 HERE = Path(__file__).parent
-FILES = {f: h for name in ("inputs", "role-free")
+FILES = {f: h for name in ("inputs", "paired-opening")
          for h, f in (line.split() for line in (HERE/(name+".sha256")).read_text().splitlines())}
 S = 10**9
 
@@ -66,7 +66,7 @@ def datasets(root):
     for series in ("CETI22", "CETI23"):
         data = {}
         for f in sorted(FILES):
-            if not f.startswith("Remote/"+series):
+            if not f.startswith("Remote/"+series) or not f.endswith(".xls"):
                 continue
             name = Path(f).stem
             sheet = xlrd.open_workbook(str(checked(root, f))).sheet_by_index(0)
@@ -169,11 +169,54 @@ def describe(sample, subset, table):
             print(d, c["n"], *(f"{c[a+'_o']}/{c[a+'_e']:.3f}" for a in ("kept", "cross", "all", "track")))
 
 
+def retain(starts, lengths, roles, size):
+    free = [0]*size
+    out = []
+    for t, d, k in zip(starts, lengths, roles):
+        if free[k] > t:
+            for k, end in enumerate(free):
+                if end <= t:
+                    break
+            else:
+                k = len(free)
+                free.append(t+d)
+        out.append(k)
+        free[k] = t+d
+    return out
+
+
+def rotate(records):
+    """Shift each role's whole train, then discard labels and count all starts."""
+    rng = np.random.default_rng(129)
+    total = np.zeros(999, int)
+    for name in sorted(records):
+        marks, span = records[name]
+        roles, inverse = np.unique([m.role for m in marks], return_inverse=True)
+        if len(roles) == 1:
+            # Supplied S01 tracks never overlap themselves. Check before skipping.
+            assert all(b.t >= a.t+a.d or b.t == a.t for a, b in zip(marks, marks[1:]))
+            continue
+        lo = marks[0].t
+        t = np.array([m.t-lo for m in marks])
+        d = np.array([m.d for m in marks])
+        shifts = rng.integers(span, size=(len(total), len(roles)))
+        x = (t+shifts[:, inverse]) % span
+        for i, starts in enumerate(x):
+            z = np.sort(starts)
+            z = np.concatenate((z, z+span))
+            hi = np.searchsorted(z, starts+d)
+            lower = np.searchsorted(z, starts, side="right")
+            total[i] += np.maximum(0, hi-lower).sum()
+    print("rotated", total.mean(), np.quantile(total, [.025, .5, .975]),
+          "at least 665", int(sum(total >= 665)), "of", len(total))
+
+
 def simulate(records):
     """Uniform independent starts on circles. Assign tracks after cutting at zero."""
     rng = np.random.default_rng(104)
     trials = 999
-    observed = np.zeros((3, trials))
+    observed = np.zeros((4, trials))
+    changes = size = 0
     expected = np.zeros_like(observed)
     for name in sorted(records):
         marks, span = records[name]
@@ -186,7 +229,12 @@ def simulate(records):
         order = np.argsort(u, axis=1)
         x = np.take_along_axis(u, order, axis=1)
         d = lengths[order]
-        r = roles[order]
+        ids, codes = np.unique(roles, return_inverse=True)
+        r = codes[order]
+        partial = np.array([retain(a, b, c, len(ids)) for a, b, c in
+                            zip(x.tolist(), d.tolist(), r.tolist())])
+        changes += np.count_nonzero(partial != r)
+        size += r.size
         labels = np.array([track_ids(a, b) for a, b in zip(x.tolist(), d.tolist())])
 
         # Count forward neighbors on a doubled circle. Durations never exceed one lap.
@@ -200,13 +248,16 @@ def simulate(records):
             observed[0] += inside.sum(axis=1)
             observed[1] += (inside & (r != r[:, j])).sum(axis=1)
             observed[2] += (inside & (labels != labels[:, j])).sum(axis=1)
+            observed[3] += (inside & (partial != partial[:, j])).sum(axis=1)
         expected[0] += (n-1)*lengths.sum()
         expected[1] += sum(a*(n-b) for a, b in
                            zip(lengths, np.bincount(roles)[roles]))
-        for k in range(labels.max()+1):
-            mask = labels == k
-            expected[2] += (d*mask).sum(axis=1)*(n-mask.sum(axis=1))
-    for label, obs, exp in zip(["all", "supplied", "allocated"], observed, expected):
+        for i, names in enumerate((labels, partial), 2):
+            for k in range(names.max()+1):
+                mask = names == k
+                expected[i] += (d*mask).sum(axis=1)*(n-mask.sum(axis=1))
+    print("changed", changes, "of", size, "non-singletons")
+    for label, obs, exp in zip(["all", "supplied", "allocated", "retain"], observed, expected):
         v = obs/exp
         print("simulation", label, "mean counts", obs.mean(), exp.mean(),
               "quantiles", np.quantile(v, [.025, .5, .975]), ">=1.77", int(sum(v >= 1.77)), trials)
@@ -222,7 +273,10 @@ def analyze(sample, records, details):
             continue
         reference[name] = marks, span
         copies, close = disputed(marks)
-        groups["full"][day].update(measure(marks, span, copies, details, name))
+        counts = measure(marks, span, copies, details, name)
+        groups["full"][day].update(counts)
+        if sample == "S01" and counts["multirole"]:
+            groups.setdefault("multi", defaultdict(Counter))[day].update(counts)
         if sample == "S01":
             clean = [m for m in marks if m.row not in copies]
             groups["both"][day].update(measure(clean, span, {}, False, name))
@@ -235,6 +289,7 @@ def analyze(sample, records, details):
             describe(sample, label, table)
     if sample == "S01":
         simulate(reference)
+        rotate(reference)
 
 
 if __name__ == "__main__":
