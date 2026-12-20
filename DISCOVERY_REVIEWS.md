@@ -58,4 +58,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#156](https://github.com/DenisSergeevitch/whales2human/pull/156). No discovery changed. The [timing warning](theories/failed/timing-risk.md) worsened probability forecasts on four of seven dates. With equal weight per date, Brier loss rose from .167958 to .168675 across 509 forecasts.*
 
-*Reviewed 2026-12-20 in [#127](https://github.com/DenisSergeevitch/whales2human/pull/127). No discovery changed. The [feeding pace test](theories/failed/search-time.md) concerns times between feeding buzzes, outside the four launch findings.*
+*Reviewed 2026-12-20 in [#127](https://github.com/DenisSergeevitch/whales2human/pull/127). No discovery changed. The [feeding pace adjustment](theories/failed/search-time.md#recording-origins) still raised forecast error on both days after correcting recording times.*

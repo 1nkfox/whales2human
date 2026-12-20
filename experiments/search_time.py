@@ -13,7 +13,7 @@ import numpy as np
 
 
 DIGEST = "2b11e1a81e552916a49a3a494ad588dddaa992a8d728b25bd2f1cdc9897b7be5"
-# UTC from midnight on deployment day, continuing through the next day.
+# Printed attachment labels and fixed UTC windows. Hours >23 continue past midnight.
 GROUPS = {
     "sw05_199": (["13:05:47", "14:43:15", "16:57:12"], [("00:00:00", "48:00:00")]),
     "sw17_182": (["17:00:35", "17:17:16"], [
@@ -22,6 +22,11 @@ GROUPS = {
     "sw17_186": (["17:03:51", "23:08:53"], [
         ("23:40:00", "28:12:00"), ("28:52:01", "32:32:00"),
         ("33:12:01", "34:33:00")]),
+}
+# S148M Start_UTC minus sfromtot, relative to the labels above (seconds).
+OFFSETS = {
+    "sw05_199a": -7200, "sw05_199b": -7200, "sw05_199c": -7200,
+    "sw17_182a": -282, "sw17_182b": 0, "sw17_186a": 0, "sw17_186b": 5,
 }
 
 
@@ -45,7 +50,7 @@ class Buzz:
         return log((self.end - self.start) / 1000), self.depth, self.speed
 
 
-def read(path, test):
+def read(path, test, attachment=False):
     if hashlib.sha256(path.read_bytes()).hexdigest() != DIGEST:
         raise ValueError("Expected Data Sheet 1 ZIP from S101B")
     series = defaultdict(list)
@@ -55,6 +60,8 @@ def read(path, test):
             if tag[:-1] not in GROUPS or (not test and not tag.startswith("sw05")):
                 continue
             origin = clock(GROUPS[tag[:-1]][0]["abc".index(tag[-1])])
+            if not attachment:
+                origin += 1000 * OFFSETS[tag]
             t, d = float(row["sfromtot"]), float(row["duration"])
             if not (isfinite(t) and isfinite(d) and d > 0):
                 raise ValueError(row[""])
@@ -94,11 +101,11 @@ class Trial:
                 abs(motion.depth - self.a.depth), log1p(self.age / 1000)]
 
 
-def select(series, group, shift=0):
+def select(series, group, shift=0, *, audit=False):
     clocks, windows = GROUPS[group]
     tags = [group + letter for letter in "abc"[:len(clocks)]]
     periods = [(clock(s), clock(e)) for s, e in windows]
-    excluded = Counter()
+    excluded = {}
     trials = []
     for tag in tags:
         others = [(a, j) for name in tags if name != tag
@@ -106,40 +113,66 @@ def select(series, group, shift=0):
         for i, b in enumerate(series[tag]):
             period = next(((s, e) for s, e in periods if s <= b.start and b.end < e), None)
             if period is None:
-                excluded["outside"] += 1
+                excluded[b.key] = "outside"
                 continue
             lo, hi = period
             prev = series[tag][i - 1] if i else None
             if not prev or prev.start < lo or not 0 < b.start - prev.end <= 600000:
-                excluded["B_history"] += 1
+                excluded[b.key] = "B_history"
                 continue
             pair = min(((a, j) for a, j in others
                         if 30000 <= b.start - (a.end + shift) <= 600000),
                        key=lambda item: (-item[0].end, item[0].tag), default=None)
             if pair is None:
-                excluded["no_A"] += 1
+                excluded[b.key] = "no_A"
                 continue
             a, j = pair
             old = series[a.tag][j - 1] if j else None
             if not old or old.start + shift < lo or not 0 < a.start - old.end <= 600000:
-                excluded["A_history"] += 1
+                excluded[b.key] = "A_history"
                 continue
             if not all(map(isfinite, (a.depth, a.speed, b.depth, b.speed))):
-                excluded["sensors"] += 1
+                excluded[b.key] = "sensors"
                 continue
             # Only now look for a mark to score. Missing follow-up is not a long wait.
             if i + 1 == len(series[tag]):
-                excluded["last"] += 1
+                excluded[b.key] = "last"
                 continue
             after = series[tag][i + 1]
             if after.start >= hi or after.start <= b.end:
-                excluded["boundary" if after.start >= hi else "overlap"] += 1
+                excluded[b.key] = "boundary" if after.start >= hi else "overlap"
                 continue
             trials.append(Trial(b, a, prev, old, after, b.start - a.end - shift,
                                 prev.end < a.start + shift))
-    print(group, shift, "inventory", sum(len(series[t]) for t in tags), dict(excluded),
+    if audit:
+        return {r.b.key: r for r in trials}, excluded
+    print(group, shift, "inventory", sum(len(series[t]) for t in tags), dict(Counter(excluded.values())),
           "scored", len(trials), "capped", sum(r.wait > 600 for r in trials))
     return trials
+
+
+def compare_clocks(path):
+    """Track every original and newly eligible B, re-timing the old A even if dropped."""
+    original = read(path, True, attachment=True)
+    corrected = read(path, True)
+    marks = {b.key: b for events in corrected.values() for b in events}
+    print("B,change,old_A,new_A,old_lead_s,old_A_to_start_s,old_A_to_end_s,new_lead_s,exclusion")
+    for group in ("sw17_182", "sw17_186"):
+        before, old_excluded = select(original, group, audit=True)
+        after, new_excluded = select(corrected, group, audit=True)
+        for key in sorted(before.keys() | after.keys(), key=lambda k: (marks[k].start, k)):
+            old, new = before.get(key), after.get(key)
+            if old and new:
+                change = "same" if old.a.key == new.a.key else "replaced"
+            else:
+                change = "lost" if old else "added"
+            old_end = marks[old.a.key].end if old else None
+            print(key, change, old.a.key if old else "", new.a.key if new else "",
+                  old.age / 1000 if old else "",
+                  (marks[key].start - old_end) / 1000 if old else "",
+                  (marks[key].end - old_end) / 1000 if old else "",
+                  new.age / 1000 if new else "",
+                  new_excluded.get(key, old_excluded.get(key, "")), sep=",")
 
 
 def arrays(rows, onset=False):
@@ -231,6 +264,10 @@ def diagnostics(rows, c, y, b_gap, train_mean, gain):
             gains.append(weights([r for r, ok in zip(rows, keep) if ok]) @ gain[keep])
     if gains:
         print("hour deletions", len(gains), round(min(gains), 8), round(max(gains), 8))
+        for hour, reduced in zip(sorted(set(hours)), gains):
+            if reduced * (w @ gain) < 0:
+                print("sign change omitting UTC hour from deployment midnight", hour,
+                      "gain", round(reduced, 8))
 
 
 def score(rows, history, context, train_mean, details=False, checks=True, onset=False):
@@ -288,8 +325,15 @@ def main():
     parser.add_argument("archive", type=Path)
     parser.add_argument("--test", action="store_true")
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--attachment", action="store_true", help="replay the superseded labels")
+    parser.add_argument("--compare-clocks", action="store_true", help="write the 2017 pair audit as CSV")
     args = parser.parse_args()
-    series = read(args.archive, args.test)
+    if args.compare_clocks:
+        if args.attachment or args.details or args.test:
+            parser.error("Use --compare-clocks alone for the two 2017 groups")
+        compare_clocks(args.archive)
+        return
+    series = read(args.archive, args.test, args.attachment)
     train = select(series, "sw05_199")
     x, y = arrays(train)
     history, context = ridge(x[:, :5], y), ridge(x, y)

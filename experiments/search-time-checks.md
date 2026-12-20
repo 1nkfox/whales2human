@@ -84,3 +84,15 @@ Compare by B key and report both A keys, original and revised leads,
 loss of eligibility and new entries. Check future cues at B start
 and B end separately. Keep the original replay. This corrects the
 time convention without reserving any new evidence.
+
+The [corrected report](../theories/failed/search-time.md#recording-origins)
+supersedes the attachment results above. Of 142 forecasts, 103 kept
+the same A, 22 changed A and 17 were lost. Nine entered. Thirteen
+old A ends were later than forecast time. Training was unchanged.
+On July 1 error went from 2.04953054 to 2.16587545 (50 cases), on
+July 5 from 1.95648492 to 1.97220127 (84). The earlier subsets now
+lose on both days. One hour deletion reverses the July 5 loss.
+
+A separate SQL join and QR fit matched all 385 corrected trials,
+the rotation counts and all 151 rows in the [pair comparison](search-time-pairs.csv).
+The old-clock detailed replay matched the original byte for byte.

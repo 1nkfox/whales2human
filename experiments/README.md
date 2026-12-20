@@ -1184,44 +1184,71 @@ the published analysis.
 [T-127 result](../theories/failed/search-time.md) · [Plan](search-time-plan.md)
 · [Decision log](search-time-checks.md) · [Analysis](search_time.py)
 
-From the repository root, use a fresh external directory. Tested with
+Run from the root using a fresh external directory. Tested with
 CPython 3.12.13 and NumPy 2.4.6. The script checks the
 [S101B](../SOURCES.md#s101b-buzz-tables) archive digest and reads only
 the buzz CSV. The [S95T](../SOURCES.md#s95t-norway-deployment-clocks)
-and [S101T](../SOURCES.md#s101t-paired-tag-times) UTC offsets and exclusions
-are transcribed in the plan and code. No manual matching or audio
-interpretation is needed to reproduce the scores.
+and [S101T](../SOURCES.md#s101t-paired-tag-times) attachment labels and
+UTC experiment windows are in the original plan. The default applies
+[recording offsets](../theories/failed/search-time.md#recording-origins)
+before selecting any pair. No manual matching required.
 
 ```sh
 D="$(mktemp -d)"
 curl -fLsS --retry 2 'https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1' -o "$D/feed1.zip"
 python3 -m venv "$D/env"
-"$D/env/bin/python" -m pip install numpy==2.4.6
-"$D/env/bin/python" -I experiments/search_time.py "$D/feed1.zip" --test --details
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.4.6
+"$P" -I experiments/search_time.py "$D/feed1.zip" --test --details
+"$P" -I experiments/search_time.py "$D/feed1.zip" --test --details --attachment
+"$P" -I experiments/search_time.py "$D/feed1.zip" --compare-clocks > "$D/pairs.csv"
+cmp "$D/pairs.csv" experiments/search-time-pairs.csv
 ```
 
 Omit `--test` for 2005 only and `--details` for summaries. Expect
-251 training cases and 58 and 84 test cases. Context and pace losses
-are 1.02043887 and 1.08584651 in training, 2.55306639 and 2.75834081
-on 182, 1.94858395 and 1.96323553 on 186. Each `trial` line gives
-source keys for B, A, previous B, previous A and next B, then the
-earlier-order flag, uncapped observed wait, H, C, F and opposite
-forecasts in seconds, and C minus F squared log error. Negative means
-the update hurt. Shifts are milliseconds. Group numbers refer to
-deployment days, including the following hours after midnight.
+251 training cases and 50 and 84 test cases. Context and pace losses
+are 1.02043887 and 1.08584651 in training, 2.04953054 and 2.16587545
+on 182, 1.95648492 and 1.97220127 on 186. The superseded
+`--attachment` run gives 2.55306639 and 2.75834081 on 58, then
+1.94858395 and 1.96323553 on 84. Each `trial` line gives source
+keys for B, A, previous B, previous A and next B, then the earlier-order
+flag, uncapped observed wait, H, C, F and opposite forecasts in seconds,
+and C minus F squared log error. Negative means the update hurt.
+Shifts are milliseconds. Groups continue through midnight.
+
+The [comparison CSV](search-time-pairs.csv) joins by B across both
+clocks. It covers the 142 original forecasts and nine additions.
+The first lead uses the original clock. The next two re-time the old
+A end relative to B start and B end, even for lost forecasts. Negative
+means A finished later. The final lead uses the reselected A and
+corrected B start. Exclusions refer to the clock missing that B.
+`no_A` means no end in range and `A_history` means the selected
+sender failed the preceding-buzz or period check.
 
 For a spot check find `sw17_182a_39` and `sw17_182b_32` in the
-CSV's first column. Subtract the preceding row's start and duration
-within each tag from the current start. The gaps are 2.8 and 471.4
-seconds. The update takes the context forecast of 51.969134545 seconds
-to `(1 + 51.969134545) * (472.4 / 3.8)**0.1 - 1`, or 84.798 seconds.
-The next start (a_40) comes after only 1.4 seconds.
+CSV's first column. Subtract the preceding start and duration within
+each tag from the current start. The gaps are 2.8 and 471.4 seconds.
+With the corrected 289.2 s lead, the context forecast of 53.777197959
+seconds becomes `(1 + 53.777197959) * (472.4 / 3.8)**0.1 - 1`, or
+87.726 seconds. The next start (a_40) comes after only 1.4 seconds.
 
-A second implementation used decimal UTC arithmetic, SQL joins and QR
-least squares. It reproduced every five-key match, wait, order flag
-and prediction to the displayed precision. It also checked the rotation
-counts and minimum loss over weights. This verifies arithmetic on the
-same marks. The command above runs the published implementation only.
+To verify all seven origins directly, reuse the [T-119 reader](buzz_clock_check.py)
+on the [S148M archive](../SOURCES.md#s148m-norwegian-minute-records).
+Only this check requires the extra packages.
+
+```sh
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
+"$P" -m pip install rdata==1.1.0 pandas==3.1.2 xarray==2026.12.0
+"$P" -I experiments/buzz_clock_check.py "$D/feed1.zip" "$D/Manuscript_mtab_etab.Rd"
+```
+
+Expect −7200 s on all three 199 tags, −282 s on 182a and +5 s on
+186b, zero elsewhere. A second implementation using decimal UTC times,
+SQL joins and QR least squares reproduced the corrected matches,
+waits, order flags, forecasts and rotation counts. It checked the
+weight bound and the old and new assignments in the comparison CSV.
+These checks use the same observations. The commands run the published
+implementation only.
 
 ## Contributions
 
