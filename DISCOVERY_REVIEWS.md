@@ -40,4 +40,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#14](https://github.com/DenisSergeevitch/whales2human/pull/14). No discovery changed. The [paired descent test](theories/current/paired-descent.md) found all 28 descents already underway and no matched comparison for a new start.*
 
+*Reviewed 2026-12-20 in [#89](https://github.com/DenisSergeevitch/whales2human/pull/89), author @siriusfreak. No discovery changed. The [positive control](theories/failed/positive-control.md) did not pass: the usual listener-response design kept only 1 of 31 known sonar and killer-whale exposures, so it is inconclusive about sensitivity.*
+
 *Reviewed 2026-12-20 in [#175](https://github.com/DenisSergeevitch/whales2human/pull/175). No discovery changed. The [buzz gap forecast](theories/current/paired-lull.md) improved on two of four deployments. The test required three. These shared encounters leave the prediction inconclusive.*
