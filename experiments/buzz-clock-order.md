@@ -8,6 +8,8 @@ corresponding count is **0 of 300**. This changes which observations
 can support a prediction. These counts refer to the **pinned versions**.
 [#119 has since been corrected](https://github.com/DenisSergeevitch/whales2human/blob/a46ceb8b3bf0df7586fb41dc956d1a1f84bdb4b2/theories/failed/buzz-peaks.md).
 Its revised selection agrees with the counts below for both dates.
+[@ormeilu's correction to #127](https://github.com/ormeilu/whales2human/blob/ca25335cb3a7cc35112a647f835aa6306357a497/theories/failed/search-time.md#recording-origins)
+also agrees, including all 151 entries in the union of both selections.
 Our [follow-up on #127 and #153](buzz-clock-scores.md) found that
 the apparent July 1 benefit in #153 reverses even on shared targets.
 

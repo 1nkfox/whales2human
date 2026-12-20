@@ -158,6 +158,35 @@ def bounds(label, rows, target, p, q, details, old=None):
             print("unknown", label, rows[i].b.key, fmt([zero[i], one[i], span[i]]))
 
 
+def challenge(day, rows, pred, target):
+    """Keep unknowns late. Withdraw information, or omit rows and recompute weights."""
+    raised, signed = pred[:, 3], pred[:, 2]
+    if np.any(raised < signed):
+        raise ValueError("Check clipped forecasts")
+    y = (target == 1).astype(int)
+    w = replay["weights"](rows)
+    gain = (raised-y)**2-(signed-y)**2
+    swing = 2*w*(raised-signed)*y
+    for kind in ("B", "A"):
+        groups = defaultdict(float)
+        for r, value in zip(rows, swing):
+            groups[r.b.key if kind == "B" else r.a.key] += value
+        upper = float(w@gain)
+        # Round only the sorting key to break numerical ties reproducibly.
+        order = sorted(groups, key=lambda key: (-round(groups[key], 14), key))
+        for n, key in enumerate(order, 1):
+            if upper >= 0:
+                break
+            upper += groups[key]
+            print("withdraw", day, kind, n, key, fmt([groups[key], upper]))
+        if upper < 0:
+            raise ValueError("Even all-late labels favor R")
+    for a in sorted({r.a.key for r in rows}):
+        ids = [i for i, r in enumerate(rows) if r.a.key != a]
+        weights = replay["weights"]([rows[i] for i in ids])
+        print("drop", day, a, len(ids), fmt([weights@gain[ids]]))
+
+
 def study(day, both, models, links, origins, details):
     old, new = both
     shared = sorted(old.keys() & new.keys())
@@ -199,6 +228,7 @@ def study(day, both, models, links, origins, details):
     for donor in sorted({r.a.key for r in rows}):
         keep = np.array([r.a.key != donor for r in rows])
         report(day+".omit."+donor, [r for r in rows if r.a.key != donor], pred[keep], target[keep], False)
+    challenge(day, rows, pred, target)
 
     idx = [i for i, r in enumerate(rows) if r.b.key in old]
     common = [rows[i] for i in idx]

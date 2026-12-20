@@ -37,6 +37,10 @@ correction there are **39 misses either way**. July 5 went from
 46 either way to 47 either way. No corrected decision crossed .50.
 All 39/50 and 47/72 short outcomes were recorded as zero. An audit of
 ordinary clicks on the waveform is needed to interpret those zeros.
+The [regular-train comparison](buzz-regular.md) checks those same
+122 forecasts against the second annotation release used in #312.
+Of 86 zeros, 31 have a qualifying early train, four a later one
+and 51 remain unresolved.
 
 ## Scores by deployment
 
@@ -109,6 +113,13 @@ on the same B outcomes. It does not isolate a causal effect.
 ### Which of the 142 original #127 pairs changed?
 
 **103 unchanged IDs, 22 replacements, 17 dropped, 9 entrants.**
+After our replay at `fac1afb`, we compared the outputs with
+[@ormeilu's corrected ledger](https://github.com/ormeilu/whales2human/blob/ca25335cb3a7cc35112a647f835aa6306357a497/experiments/search-time-pairs.csv).
+All 151 B keys agree, including both A assignments or the reason for
+exclusion, all 142 original leads on each clock and 134 new leads.
+The [corrected report](https://github.com/ormeilu/whales2human/blob/ca25335cb3a7cc35112a647f835aa6306357a497/theories/failed/search-time.md#where-the-prediction-missed)
+also gives the same H, C and F errors and win counts on both dates.
+
 Here are the affected B series by tag. Suffixes after `_` identify
 the original rows. `--details` prints both A IDs or the first failed
 screen for every target in either sample.
