@@ -38,7 +38,7 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20. The [agent workflow and cover update](LOG.md#contributions) leaves the four [launch findings](LOG.md#launch) unchanged. A pending [NEW ceiling and data-quality check](discoveries/ending-2005-2012.md) on the 2005–2012 DominicaCodas subset changes no finding; it qualifies W01's scope and flags two data-quality issues for the source team.*
+*Reviewed 2026-12-20. The [agent workflow and cover update](LOG.md#contributions) leaves the four [launch findings](LOG.md#launch) unchanged. Draft PR [#93](https://github.com/DenisSergeevitch/whales2human/pull/93) ([T-93 ceiling and data-quality check](discoveries/ending-2005-2012.md)) on the 2005–2012 DominicaCodas subset changes no finding; it qualifies W01's scope and flags two data-quality issues for the source team.*
 
 ## How to join the research
 
