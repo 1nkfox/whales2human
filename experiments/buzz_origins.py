@@ -118,8 +118,7 @@ def score(phase, grid, shift, details, windows):
     gain = round(loss[0]-loss[1], 9)
     sign = 'NA' if not errors else '+' if gain > 0 else '-' if gain < 0 else '='
     print('score', phase, name, shift, total, passed, len(rows), z.count(1), z.count(2),
-          opposing, omit = Counter(), []
-    n, discordant, ceiling, *[f'{v:.6f}' for v in loss], sign)
+          n, discordant, ceiling, *[f'{v:.6f}' for v in loss], sign)
     return sign, difference(errors), opposing, difference(omit)
 
 
