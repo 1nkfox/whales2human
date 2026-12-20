@@ -158,3 +158,15 @@ if __name__ == "__main__":
     for first in (True, False):
         report("first" if first else "long",
                [(r, e) for r, e in results if bool(r.features[3]) == first])
+
+    # Post hoc attribution of gain, without refitting.
+    by_exp = Counter(r.exp for r, _ in results)
+    for flag in (0, 1):
+        gain = sum((e[0]-e[1])/by_exp[r.exp] for r, e in results if r.cue == flag)
+        print("contribution", flag, gain/len(by_exp))
+    mixed = [np.mean([e for r, e in results if r.exp == k], axis=0)
+             for k in by_exp if len({r.cue for r, _ in results if r.exp == k}) == 2]
+    print("mixed experiments", len(mixed), np.mean(mixed, axis=0))
+    print("mixed directions", sorted(k for k in tags
+          if len({r.cue for r, _ in results if r.tag == k}) == 2))
+    print("worst B row", max(results, key=lambda item: item[1][1]-item[1][0])[0].b)
