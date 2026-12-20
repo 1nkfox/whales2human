@@ -1246,6 +1246,31 @@ mkdir -p "$D/S23"
 curl -fLsS https://zenodo.org/api/records/5014421/files/spermwhale_sonar_state_series.csv/content -o "$D/S23/spermwhale_sonar_state_series.csv"
 python3 -I experiments/positive_control.py "$D/S23/spermwhale_sonar_state_series.csv" --explore
 The [plan](positive-control-plan.md) was frozen before any outcome. Expect 31 exposure and 4 control period starts; **1 exposure and 1 control scored**; verdict *FAILS* for both outcomes. Lines after `EXPLORATORY` were added afterwards. They show 5 of 6 whales with a lower buzz share during exposure, and the looser design at **5 cues, O 4, E 1.93, p 0.0683**. A second implementation written only from the plan reproduced the planned counts.
+## Other voice count
+
+[T-298](../theories/failed/other-count.md) tests the other voice's last
+count and a separate rhythm cue for changes. Set `D` and obtain
+[S01](#start-with-one-file) as above. Add the [S19A](../SOURCES.md#s19a-retagged-deployment)
+file. Use Python 3.12 with NumPy 2.3.5 and new output paths outside the checkout.
+
+```sh
+mkdir -p "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/retagged.csv"
+python3 -IB experiments/test_other_count.py
+python3 -IB experiments/other_count.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv" --out "$D/other-run"
+python3 -IB experiments/other_count_audit.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv" > "$D/other-audit.json"
+python3 -IB experiments/other_count_frequency.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv" > "$D/frequency.json"
+python3 -IB experiments/test_other_shape.py
+python3 -IB experiments/other_shape.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv" --out "$D/shape"
+```
+
+Expect 12 passing tests. The [count](other-count-plan.md) and
+[displacement](other-shape-plan.md) verdicts are both `failed`. Adding the
+other count saved 0.003165 clicks on 264 turns but the slope was negative.
+On 204 turns the change Brier score rose from 0.089779 to 0.092698.
+The [constant weights](other-count-checks.md) and [frequency check](other-count-frequency.md)
+followed the primary score. Keep detailed outputs private. No manual matching.
+
 ## Type switching
 
 [Plan](type-switch-plan.md) · [analysis](type_switch.py) · [result](../theories/failed/type-switch.md).
