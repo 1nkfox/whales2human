@@ -159,6 +159,12 @@ path, sound travel time or hearing. For 103a the same table supplies
 the original labels. We lack reliable paired caller movement and
 cannot separate shared dive phase from communication.
 
+**Rounding correction.** An independent decimal check found one pulse
+spacing tie in the isolated run. Row 950 differed by exactly 0.10 ms.
+Binary floating point originally put it above the boundary (sound 18/20,
+speed 20/20 in that subset). Exact decimals give 17/19 and 19/19. No
+forecast, primary count or other audit assignment changed.
+
 **Decision.** Retire this fixed accuracy prediction. The probability
 gain depends on the comparison. Seek new paired tags where independently
 identified callers produce both tempos at similar listener speeds and

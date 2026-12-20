@@ -122,8 +122,10 @@ For full reconstruction use [S01](../SOURCES.md#s01-dominica-dialogues),
 [S19A](../SOURCES.md#s19a-retagged-deployment) and the 18 S06 files in
 [inputs.sha256](inputs.sha256) and [long-return.sha256](long-return.sha256)
 combined. Download the named MAT files from [Jacobs et al. v2](https://data.mendeley.com/datasets/msvscjgtfp/2)
-to `$D/S06` (813 MB), or use the public file index below. Existing files
-are checked and reused. Tested with Python 3.14.6.
+to `$D/S06` (813 MB), or use the optional public file index below.
+The index intermittently returned a gateway error during verification.
+If unavailable, use the named files from the linked archive. Existing
+MAT files are checked locally. Tested with Python 3.14.6.
 
 ```sh
 D="$HOME/whales2human-inputs"
@@ -136,19 +138,30 @@ import hashlib, json, subprocess, sys
 from pathlib import Path
 base = "https://data.mendeley.com/public-api/datasets/msvscjgtfp/files"
 def get(url):
-    return subprocess.check_output(["curl", "-fLsS", "--retry", "3", "--proto", "=https", url])
-index = {r["filename"]: r["id"] for r in json.loads(get(base+"?folder_id=root&version=2"))}
+    return subprocess.check_output(["curl", "-fLsS", "--retry", "3", "--proto", "=https", "--", url])
+index = None
 for manifest in ("inputs.sha256", "long-return.sha256"):
     for line in Path("experiments", manifest).read_text().splitlines():
         digest, name = line.split()
         if not name.startswith("S06/"):
             continue
         path = Path(sys.argv[1], name)
-        if not path.exists():
-            link = json.loads(get(base+"/"+index[path.name]+"/file_downloaded"))["url"]
-            path.write_bytes(get(link))
-        if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+        if path.exists():
+            data = path.read_bytes()
+        else:
+            if index is None:
+                info = json.loads(get(base+"?folder_id=root&version=2"))
+                if not isinstance(info, list):
+                    raise SystemExit("File index unavailable. Download S06 manually.")
+                index = {r["filename"]: r["id"] for r in info}
+            link = json.loads(get(base+"/"+index[path.name]+"/file_downloaded")).get("url")
+            if not link:
+                raise SystemExit("Download unavailable for "+name)
+            data = get(link)
+        if hashlib.sha256(data).hexdigest() != digest:
             raise ValueError(name)
+        if not path.exists():
+            path.write_bytes(data)
 PY
 python3 -m venv "$D/return-env"
 P="$D/return-env/bin/python"
@@ -175,6 +188,9 @@ checks all 48 primary and later rows against that table after prediction.
 `long_votes` and `pre_votes` count long trips among five neighbors at
 click five and before the call, respectively. The latter uses motion only.
 The separate calculation checks reproducibility on the same recordings.
+An independent decimal recount of the pulse audit also caught an exact tie
+on row 950. After correction all 117 classifications across the five
+overlapping runs agree.
 
 ## Paired starts
 

@@ -61,7 +61,8 @@ def annotations(root, tags):
                         raise ValueError((tag, row))
                     focal = float(r["Focal"]) == 1
                     if n >= 5:
-                        ipi = [float(r[f"IPI{k}"] or 0) for k in range(1, 6)]
+                        # Preserve exact ties at 0.10 ms (e.g. isolated row 950).
+                        ipi = [Decimal(r[f"IPI{k}"] or "0") for k in range(1, 6)]
                         valid = [v for v in ipi if 0 < v < 65535]
                         voice = median(valid) if len(valid) >= 3 else None
                         labels[tag, ts[:5]].append((focal, voice))
@@ -85,7 +86,7 @@ def annotations(root, tags):
         ref = voices[tag]
         if voice is None or len(ref) < 5:
             return "other-unknown"
-        return "other-far" if abs(voice - median(ref)) > .10 else "other-near"
+        return "other-far" if abs(voice - median(ref)) > Decimal(".10") else "other-near"
 
     return calls, audit
 
