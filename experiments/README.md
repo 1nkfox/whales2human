@@ -164,6 +164,30 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Coda continuation
+
+[T-281](../theories/failed/partner-bits.md) tests whether the preceding
+voice's first two gaps add predictive value once the next voice has
+begun. Use Python 3.12 with NumPy 2.3.5. Set `D` and download
+[S01](#start-with-one-file) as above. Add the pinned [S19A](../SOURCES.md#s19a-retagged-deployment)
+file and keep all output outside the checkout.
+
+```sh
+mkdir -p "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/retagged.csv"
+python3 -IB experiments/test_partner_bits.py
+python3 -IB experiments/partner_bits.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv" --out "$D/bits-run"
+python3 -IB experiments/partner_bits_marks.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv"
+python3 -IB experiments/partner_bits_audit.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv"
+```
+
+Expect six passing tests. The [planned](partner-bits-plan.md) verdict
+is `failed` with 364 eligible turns and a gain of −0.120433 bits per
+turn. S19A sw103a gains 0.694703 on 15 turns. The [post-result checks](partner-bits-checks.md)
+find a 4 µs gap in both tables and a gain of −0.043756 after removal
+of the affected pair and refitting. Use a fresh output folder and keep
+both the per-decision CSV and diagnostic logs private.
+
 ## Third click forecast
 
 [T-88](../theories/failed/third-click.md) uses the [S01 file above](#start-with-one-file), checked by SHA-256. Use Python 3.11+ with the standard library. Run from the repository root, with `D` still set as above.
