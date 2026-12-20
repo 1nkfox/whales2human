@@ -59,3 +59,22 @@ other tags including sequential retagging and a depth sensor failure.
 - Rebuild from source timestamps with an independent join. Replay
   `python3 -I experiments/two_tags.py "$D/Supplementary_data.Rdata" --details`.
   Document exact commands, IDs, credits and effects on previous claims.
+
+## After the primary comparison
+
+At 03261ce, nearest flags agreed 558/558 at zero offset on 248,
+but disagreed on 133/1,144 for 250 with A starting 24.8 s later.
+Completed and guarded comparisons lost most of the apparent gain.
+The guarded rate still beats own by 2.15 points for 248. Do not
+claim literal disappearance of every advantage.
+
+Check whether offsets alone could explain the 250 mismatches. For
+each full B bin with a positive flag, require valid binary flags for
+all A bins it overlaps and full temporal coverage. Count a contradiction
+if all those A flags are zero. Repeat both ways on all six pairs
+without the previous-history requirement. For a common set of starts
+with perfect annotation this is necessary, and sufficient for binary
+flags if one allows arbitrary starts in each positive intersection.
+Test only logical compatibility. Flag one contradictory row if present.
+Do not infer independent detection from compatibility. No change to
+the forecast rule, selection or field assignment.
