@@ -93,6 +93,27 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Return clock
+
+[Plan](return-clock-plan.md) · [analysis](return_clock.py) · [result](../theories/current/return-clock.md).
+Use the S01 dialogues and all 27 S04 worksheets [above](#other-recordings).
+Keep `D` outside the checkout. Add the [S19A](../SOURCES.md#s19a-retagged-deployment)
+table. All inputs are checksum checked. Tested on Python 3.14.8.
+
+```sh
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -m venv "$D/clock-env"
+"$D/clock-env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1 xlrd==2.0.2
+"$D/clock-env/bin/python" -I experiments/return_clock.py "$D" --details
+```
+
+Expect 523 development returns (+.0058412 bits), 133 transfer returns
+(+.0288154 bits), shift tail .010. Last digits can vary with math libraries.
+Each `trial` line gives date, recording, 1-based anchor and return rows
+(including the header), seconds, flag for A within 100 ms before return,
+baseline bits, updated bits and savings. Post hoc checks follow. Use
+`--development-only` to skip transfer and diagnostics.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).

@@ -14,3 +14,5 @@ In [W03](../../discoveries/paired-starts.md), both voices sometimes began the ne
 **A decisive failure** would be that the paired forecast only helps after the second voice has started, or loses to the second caller's own clock on new dates. A success must survive plausible alternative source assignments and a different encounter.
 
 [Inputs and credit](../../SOURCES.md) · [Log](../../LOG.md) · [Participation rules](../../AGENTS.md)
+
+The [return clock](return-clock.md) tested time until the next marked start. It missed two criteria and leaves the joint pattern question open.
