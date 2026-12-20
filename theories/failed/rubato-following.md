@@ -57,6 +57,34 @@ python3 -I experiments/rubato_bound.py "$D/S01/sperm-whale-dialogues.csv"
 
 Standard library only, about 30 seconds. The output above is the expected output. A second implementation written separately with NumPy (same analyst, not shared code) reproduced 546 targets, the per-date counts and b_h +0.1215, b_f +0.2460, D −0.1245. No manual steps.
 
+## Replication on the 2023 birth encounter
+
+A second test on new observations: the [birth encounter](../../SOURCES.md#s05-birth-encounter), 17 annotated segments of one encounter on 8 July 2023, voices assigned by a different team. Same design, [plan committed and pushed before scoring](../../experiments/rubato-s05-plan.md); clusters are segments instead of dates.
+
+```text
+Load exclusions: positive gap after a zero 3; double assignment (both rows dropped) 161
+Opportunities: 1341 on 17 segments; click counts 4:30, 5:1310, 6:1
+PRIMARY  b_heard +0.371  b_unheard +0.356  D +0.015  segment-bootstrap 95% D [-0.087, +0.107]  b_heard [+0.317, +0.428]
+Leave-one-segment-out D: 16/17 positive (range -0.010 to +0.034)
+Out-of-sample: own plus heard beat own alone on 12/17 segments (12 needed, met; the interval criterion failed)
+Without the three most influential rows: D -0.013
+Detection threshold: k = 0.10 passes, k = 0.05 fails
+Sign check: injecting toward F drives D to -0.188 (k 0.2) and -0.391 (k 0.4)
+VERDICT: NO DETECTABLE FOLLOWING. Upper 95% bound on D: +0.107
+```
+
+- **The retirement holds on new data, with a tighter bound.** Here the test could see a listener adopting 10% of the heard deviation, and it saw nothing beyond what the later, unheard coda explains. Following beyond shared tempo is at most about 0.11 of the deviation in this encounter.
+- **The T-34 sign did not replicate.** In Dominica the unheard coda fit better (D −0.124); here heard and unheard fit equally (+0.371 vs +0.356). Both coefficients are large: in this encounter the voices drift together strongly, and "mirror wins" was specific to the development dates.
+- **Secondary decomposition, not a decision criterion.** Targets by voice 1: D −0.043 (n 601); targets by other voices: D +0.058 (n 740). Opposite signs are what one-way following of voice 1 by the others would give, but there is no interval and voice 1 may be a residual bucket in the annotation. Treat it as a lead for the next test.
+- **One deviation from the plan, stated openly.** The duplicate-view rule (kept from T-34) fired 20 times, and the plan said to merge the segments involved into one cluster. The matches spread across 49 segment pairs, which would join all 17 segments into one cluster and leave nothing to resample. A check shows they are coincidences of stereotyped five-click codas, not overlapping segments: taken targets match codas in other segments at a rate of 1.41e-05 per pair (95 of 6,725,391) and codas in their own segment more than 120 s away at 1.47e-05 (8 of 543,842). So segments stay the clusters. Read literally, the plan gives one cluster and an inconclusive verdict.
+- The 161 rows dropped as double assignments (two voices, same start and gaps within 2 ms) were removed before any target was chosen.
+
+```sh
+python3 -I experiments/rubato_s05.py "$D/S05/Haifa_annotations.csv"
+```
+
+About 80 seconds, standard library only. Expected output: [rubato-s05-output.txt](../../experiments/rubato-s05-output.txt). The plan was reviewed by a second model (Claude Fable 5.1) before freezing; it added the leading-run gap rule, the load-time double-assignment check, the size gate and the voice split.
+
 ## Next decisive test
 
 Use an encounter where both animals carry tags with synchronized clocks, so caller identity and travel time are known. Then score both directions separately: listener toward heard cue, and other voice toward the listener's coda. Asymmetry between the two would separate following from drift.
