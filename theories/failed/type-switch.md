@@ -6,7 +6,8 @@ no more likely to change type from B's own previous coda than when A had
 kept its type. Adding A's switch to B's history and the shared bout state
 *worsened* the held-out forecast, by 0.0038 bits per opportunity averaged
 over dates. A placebo using A's *next* coda, which B could not yet have heard,
-did better than the real cue. The 2023 birth encounter shows a raw
+scored higher on the planned date average. That edge comes from an 8-case
+date, and pooled over cases both cue and placebo lose. The 2023 birth encounter shows a raw
 association, but more than half of it also appears with that placebo.
 
 [Plan, frozen before scoring](../../experiments/type-switch-plan.md) ·
@@ -64,8 +65,10 @@ six dates. 2014-04-29 had none.
 | Rotation tail, MH log OR +0.039 | ≤ 0.05 | 0.43 |
 | Without 2015-03-02 | > 0 | −0.0031 |
 
-The verdict is **refuted** on two planned conditions: the date-mean gain is at
-most zero, and the placebo beats the cue. One date (2015-03-02) supplies 68% of
+The verdict is **refuted**. The decisive condition is that the cue's own
+date-mean gain is at most zero. The placebo condition also fails as planned,
+but it is fragile. 2014-04-16, with 8 cases, gives the placebo +0.174 bits.
+Pooled over cases the placebo is −0.0217 and the cue −0.0059. Neither one helps. One date (2015-03-02) supplies 68% of
 the cases. There, B switched 26% of the time after A switched and 24% after A
 kept its type.
 
