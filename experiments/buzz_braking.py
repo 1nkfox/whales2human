@@ -166,6 +166,16 @@ def challenge(rows, times, low, high, tracks):
     print('timing range', day, np.round(np.min(shifts, axis=0), 7),
           np.round(np.max(shifts, axis=0), 7), 'fixed', fixed.sum(), y[fixed].sum())
 
+    for s in (1, 5, 20):
+        support = cue & np.all(stable[20-s:21+s], axis=0)
+        print('stable', day, s, support.sum(), y[support].sum())
+    for j in np.flatnonzero(cue):
+        t = rows[j].row.t
+        for x in marks[initial[j][0]]:
+            if t-180 <= x < t-120:
+                print('margin', day, rows[j].row.who, t, int(y[j]), initial[j][0],
+                      np.round([x, x-t+180, t-120-x], 3))
+
     def mse(p, target=y, sel=test):
         return round(np.mean((p[sel]-target[sel])**2), 8)
 
@@ -173,6 +183,11 @@ def challenge(rows, times, low, high, tracks):
     print('calibration', day, 'base, cue, all, spread', mse(base), mse(new),
           mse(base+extra), mse(base+delta))
     if day == 'May':
+        # Translating circle centres by .229 PDF point shifts all onsets equally.
+        # Every May alarm uses an interior cue window on either reading.
+        for label, off in [('literal', -.229*21600/305.8), ('short', -.24), ('long', -.38)]:
+            flagged = np.array([bool(sources(a.row, off)) for a in rows])
+            print('clock', label, 'labels and loss', flagged.astype(int), mse(base+extra*flagged))
         votes = Counter()
         for choice in combinations(np.flatnonzero(test), int(cue.sum())):
             label = np.zeros(len(y), bool)
