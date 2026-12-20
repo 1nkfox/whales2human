@@ -69,3 +69,27 @@ key scores from source records before reporting.
 ```sh
 python3 -IB experiments/short_pulses.py "$D"
 ```
+
+## T-353 implementation decisions before scoring
+
+S19A includes some malformed long tails (even 54 clicks for 40 gap
+fields). Use S01 for competing marks and counts on development
+including singletons, S19A on 103a. Match (tag, start, two gaps)
+at 0.1 µs precision. Discard duplicated three-click attributions.
+Count starts in (t−10,t], including the index start. Use the same
+trailing median for pitch as for pressure. Sample zero is file
+time zero. End coverage 30 s before the shorter of the Table 1
+duration and the repo's release estimate where available. Use the
+last complete earlier state if a longer lag lacks data (always five
+nearest valid states). Compare only paired complete placebo windows.
+Rotate by all offsets including zero for a single date. For several
+dates draw 19,999 independent tuples (seed 353) and include identity.
+Use 300 s blocks from file zero. The cutoff and forecast stay fixed.
+
+For the age check, compare first-three pulse screens on same-day
+openings within 1 ms per gap for the first three gaps. Require
+unique links in a unique modal one-second onset-offset bin with
+at least four matches. Check a fourth gap and alternative bins.
+Use both labels, including focal, for this diagnostic. Also check
+all the later available pulse fields for each flagged forecast.
+These retrospective checks cannot change a forecast.
