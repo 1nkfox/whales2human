@@ -93,6 +93,18 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Two tags
+
+```sh
+python3 -I experiments/two_tag_order.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+The [two-tag check](../theories/current/two-tag-order.md) needs the dialogue file from [the first example](#start-with-one-file) and no package. It checks the file's SHA-256, finds calls that two tags recorded on the same day and reads the order of close starts on each tag.
+
+Expect **319 calls on both tags** in five tag pairs and **37 close pairs**. The plan abstains on 36 of them because the tags cannot separate the sources. **One** pair remains, inside the gap, so the decision rule prints inconclusive. The lines marked exploratory were added after the planned count.
+
+The script rebuilds the [37 pairs](two-tag-starts.csv) from the source rows and stops if they differ. `--write` regenerates the table. `s_a_ms` and `s_b_ms` are the later start minus the earlier start on each tag. `d_diff_ms` is how far apart the two calls' arrival differences are. `abstained` is empty for the pair the plan scores. Row numbers count the header as row one.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).

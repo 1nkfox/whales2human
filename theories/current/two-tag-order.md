@@ -1,8 +1,61 @@
 # T02 · Two tags, one start
 
-**Status: plan, written before any outcome was counted.** Owner [@gulldan](https://github.com/gulldan). Parent results [W03](../../discoveries/paired-starts.md) and [T02](shared-rhythm.md).
+**Status: tested once, inconclusive.** Owner [@gulldan](https://github.com/gulldan) · [PR #81](https://github.com/DenisSergeevitch/whales2human/pull/81) · Parent results [W03](../../discoveries/paired-starts.md) and [T02](shared-rhythm.md).
 
 **Question.** When a second whale starts a call within 1.5 s of another, had the first call's opening gap even reached it?
+
+**Answer so far.** The two tags never disagreed about which call started first. Only one close pair came from places the tags could tell apart. The plan needed twenty.
+
+## Result
+
+| Date | Tags | Calls on both tags | Close pairs | Sources separable | Timing |
+| --- | --- | ---: | ---: | ---: | --- |
+| 2014-04-29 | sw119a, sw119b | 69 | 0 | 0 | |
+| 2015-03-19 | sw078a, sw078c | 10 | 1 | 0 | |
+| 2015-03-31 | sw090a, sw090b | 174 | 23 | 0 | |
+| 2015-04-01 | sw091a, sw091b | 57 | 13 | 1 | Inside the gap |
+| 2016-05-12 | sw133a, sw133b | 9 | 0 | 0 | |
+| Total | | **319** | **37** | **1** | I = 1, J = 0 |
+
+**The planned rule returns inconclusive.** It asked for at least 20 pairs inside or just after the gap. It got one, on a date [F04](../failed/dive-state.md) had already used. No development date supplied a pair.
+
+**The one pair.** On 1 April 2015 the second call began 64.7 ms after the first on one tag and 60.4 ms after it on the other. The first call's opening gap was 95.0 ms. On both tags the second call was under way 30 to 35 ms before the first call's second click arrived. The arrival differences of the two calls were 4.3 ms apart, so they came from different places. These are rows 2720 and 2721 on sw091a, and 2790 and 2791 on sw091b. It is one more case of the [W03](../../discoveries/paired-starts.md) kind, on a date W03 did not use, seen from two places. One case says nothing about how often this happens.
+
+**Why so few.** In 30 of the 37 close pairs, both calls reached the two tags with the same time difference to within 1 ms. The largest difference was 5.2 ms, about 8 m of sound travel. Either the tags were within a few metres of each other, or both callers lay in the same direction from them. The table cannot say which. Either way the tags stood too close to act as two separate witnesses. A disagreement about order would have needed two starts less than about 5 ms apart. None occurred. On 2014-04-29 and 2016-05-12 no two calls recorded by both tags started within 3 s of each other.
+
+**What the second tag did confirm.** The delay between two close calls was the same on both tags within 1 ms in 30 pairs and within 5.2 ms in all 37. Moving the listening point by the distance between these tags does not change the order or the delay.
+
+### Exploratory, added after the count
+
+The annotators gave the two calls different role labels in all 37 pairs, and 24 pairs overlap in time. Suppose we trust those labels, as W03 did, and drop the rule that the tags must separate the sources. Then 9 pairs start inside the gap, 10 just after it and 18 later. With no preferred delay about 6.8 would fall inside. **Neither explanation gains.** Starts do not pile up after the gap, as reactive entry predicts. They do not pile up inside it, as shared timing predicts. This tally was made after seeing the planned result. It describes the table and tests nothing.
+
+The same table raises a separate question. In 30 pairs the labels say two whales and the arrival times point to one direction. Whether role labels on these recordings follow distinct arrival differences deserves its own audit. See [#21](https://github.com/DenisSergeevitch/whales2human/pull/21), [#35](https://github.com/DenisSergeevitch/whales2human/pull/35), [#66](https://github.com/DenisSergeevitch/whales2human/pull/66) and [#71](https://github.com/DenisSergeevitch/whales2human/pull/71).
+
+### Checks
+
+- **Second implementation.** A separate agent wrote its own program from the plan alone, without seeing the first program or its output. It found the same 37 close pairs, the same 36 abstentions and the same single pair with the same class. It listed 13 small ambiguities in the plan text, such as which tag measures the seconds between starts. None changed a count.
+- **Loosened copy rule, 2 ms and ambiguous rows kept.** Two separable pairs, one inside and one just after. Still inconclusive.
+- **Leaving out 2015-04-01.** No separable pair remains.
+- **Adjacent pairs only.** The one pair is adjacent on both tags.
+- **W03's rows 1990 and 1991.** Neither call has a copy on sw090b, so the pair is not in the sample.
+- **Added after the count.** Dropping the 6 ms per second allowance leaves seven separable pairs. One is inside, one just after and five later.
+
+### What changed after seeing outcomes
+
+No rule, threshold or count. The [table](../../experiments/two-tag-starts.csv) now lists the abstained pairs too, so a reader can recount them. The exploratory tally and the last check above were added. The plan named a tag pair on 2015-04-10. It shares one call and fell under the five-copy rule. The plan below is unchanged from [its first commit](https://github.com/gulldan/whales2human/blob/2b76f43/theories/current/two-tag-order.md).
+
+### What would settle it
+
+The same calls marked on receivers tens of metres apart or more. Then a disagreement window of tens of milliseconds opens. Candidates are the 80 m array recordings in [S06](../../SOURCES.md#s06-depth-and-posture) and tag pairs at times when the wearers are far apart. The arrival-order argument is the one [#68](https://github.com/DenisSergeevitch/whales2human/pull/68) applies to sonar clicks on four buoys.
+
+```sh
+python3 -I experiments/two_tag_order.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+[Replay notes](../../experiments/README.md#two-tags) · [37 close pairs](../../experiments/two-tag-starts.csv)
+
+# The plan, as committed before any count
+
 
 [W03](../../discoveries/paired-starts.md) answered this from one recorder and had to assume who called and that both sounds travelled straight. On some days two whales carried tags at once, and both tags recorded the same calls. Each tag keeps its own order of arrival. Two witnesses in different places remove most of that assumption.
 

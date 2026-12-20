@@ -1,0 +1,220 @@
+"""T02 two-tag check. Had the first call's opening gap arrived before a close second start?
+
+Follows theories/current/two-tag-order.md as committed before any count.
+Standard library only. Row numbers count the header as row one.
+
+    python3 -I experiments/two_tag_order.py DIALOGUES.csv            # report and compare with the table
+    python3 -I experiments/two_tag_order.py DIALOGUES.csv --write    # regenerate the table
+"""
+import argparse
+import csv
+import hashlib
+from collections import Counter, defaultdict
+from itertools import combinations
+from math import comb
+from pathlib import Path
+
+TABLE = Path(__file__).with_name("two-tag-starts.csv")
+SHA = "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2"
+DATES = {"106": "2014-04-16", "114": "2014-04-24", "119": "2014-04-29", "061": "2015-03-02",
+         "078": "2015-03-19", "085": "2015-03-26", "090": "2015-03-31", "091": "2015-04-01",
+         "097": "2015-04-07", "100": "2015-04-10", "115": "2016-04-24", "133": "2016-05-12",
+         "134": "2016-05-13"}
+LATER = {"2015-04-01", "2015-04-07", "2015-04-10", "2016-04-24", "2016-05-12", "2016-05-13"}
+WINDOW = 1.5   # seconds between starts, from W03
+EDGE = 0.001   # seconds; closer than this to a boundary is unresolved
+FIELDS = ["date", "tag_a", "tag_b", "x_row_a", "x_row_b", "y_row_a", "y_row_b",
+          "s_a_ms", "s_b_ms", "first_gap_ms", "d_diff_ms", "adjacent", "class", "abstained"]
+W03_ROWS = {1990, 1991}
+
+
+def load(path):
+    if hashlib.sha256(path.read_bytes()).hexdigest() != SHA:
+        raise SystemExit("Row numbers refer to the S01 release pinned in SOURCES.md")
+    tags = defaultdict(list)
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        for number, row in enumerate(csv.DictReader(stream), start=2):
+            n = int(row["nClicks"])
+            tags[row["REC"][:6]].append({
+                "row": number, "t": float(row["TsTo"]),
+                "gaps": [float(row[f"ICI{k}"]) for k in range(1, n)]})
+    return tags
+
+
+def copies(a_rows, b_rows, tolerance, drop_ambiguous):
+    """Match rows of one call across two tags. Returns (offset, calls, rows dropped)."""
+    close = [(a, b) for a in a_rows for b in b_rows
+             if len(a["gaps"]) == len(b["gaps"]) >= 3
+             and all(abs(p - q) < tolerance for p, q in zip(a["gaps"], b["gaps"]))]
+    if not close:
+        return None, [], 0
+    offset, shared = Counter(round(b["t"] - a["t"]) for a, b in close).most_common(1)[0]
+    if shared < 5:
+        return offset, [], 0
+    near = [(a, b) for a, b in close if abs(b["t"] - a["t"] - offset) <= WINDOW]
+    per_a = Counter(a["row"] for a, _ in near)
+    per_b = Counter(b["row"] for _, b in near)
+    if drop_ambiguous:
+        kept = [(a, b) for a, b in near if per_a[a["row"]] == per_b[b["row"]] == 1]
+        dropped = len({a["row"] for a, _ in near}) + len({b["row"] for _, b in near}) - 2 * len(kept)
+    else:  # sensitivity only: best gap agreement first, each row used once
+        kept, used_a, used_b = [], set(), set()
+        for a, b in sorted(near, key=lambda ab: sum(abs(p - q) for p, q in zip(ab[0]["gaps"], ab[1]["gaps"]))):
+            if a["row"] not in used_a and b["row"] not in used_b:
+                kept.append((a, b))
+                used_a.add(a["row"])
+                used_b.add(b["row"])
+        dropped = 0
+    calls = [{"row_a": a["row"], "row_b": b["row"], "t_a": a["t"], "t_b": b["t"],
+              "gaps_a": a["gaps"], "gaps_b": b["gaps"], "d": b["t"] - a["t"] - offset}
+             for a, b in kept]
+    return offset, sorted(calls, key=lambda c: c["t_a"]), dropped
+
+
+def classify(p, q):
+    """Return (class, x, y, s_a, s_b, first gap of x on the deciding tag)."""
+    s_a, s_b = q["t_a"] - p["t_a"], q["t_b"] - p["t_b"]
+    if s_a >= EDGE and s_b >= EDGE:
+        x, y = p, q
+    elif s_a <= -EDGE and s_b <= -EDGE:
+        x, y, s_a, s_b = q, p, -s_a, -s_b
+    elif abs(s_a) >= EDGE and abs(s_b) >= EDGE:
+        # The tags disagree. Call x the one that tag A heard first.
+        if s_a < 0:
+            p, q, s_a, s_b = q, p, -s_a, -s_b
+        return "disagreement", p, q, s_a, s_b, p["gaps_a"][0]
+    else:
+        return "unresolved", p, q, s_a, s_b, p["gaps_a"][0]
+    s, gap = min((s_a, x["gaps_a"][0]), (s_b, x["gaps_b"][0]))
+    if abs(s - gap) < EDGE or abs(s - 2 * gap) < EDGE:
+        return "unresolved", x, y, s_a, s_b, gap
+    label = "inside" if s < gap else "after" if s < 2 * gap else "later"
+    return label, x, y, s_a, s_b, gap
+
+
+def analyse(tags, tolerance=0.001, drop_ambiguous=True):
+    pairs, notes = [], []
+    codes = sorted({tag[2:5] for tag in tags})
+    for code in codes:
+        for tag_a, tag_b in combinations(sorted(t for t in tags if t[2:5] == code), 2):
+            offset, calls, dropped = copies(tags[tag_a], tags[tag_b], tolerance, drop_ambiguous)
+            if not calls:
+                continue
+            starts = {tag_a: sorted(r["t"] for r in tags[tag_a]), tag_b: sorted(r["t"] for r in tags[tag_b])}
+            before = len(pairs)
+            for p, q in combinations(calls, 2):
+                apart = max(abs(q["t_a"] - p["t_a"]), abs(q["t_b"] - p["t_b"]))
+                if min(abs(q["t_a"] - p["t_a"]), abs(q["t_b"] - p["t_b"])) > WINDOW:
+                    continue
+                abstained = ""
+                if abs(p["d"] - q["d"]) < 0.002 + 0.006 * apart:
+                    abstained = "one source"
+                if len(p["gaps_a"]) == len(q["gaps_a"]) and all(
+                        abs(u - v) < 0.002 for u, v in zip(p["gaps_a"], q["gaps_a"])):
+                    abstained = "same rhythm"
+                label, x, y, s_a, s_b, gap = classify(p, q)
+                between = any(
+                    any(min(u, v) < t < max(u, v) for t in starts[tag])
+                    for tag, u, v in ((tag_a, x["t_a"], y["t_a"]), (tag_b, x["t_b"], y["t_b"])))
+                span = abs(x["d"] - y["d"])
+                pairs.append({
+                    "date": DATES[code], "tag_a": tag_a, "tag_b": tag_b,
+                    "x_row_a": x["row_a"], "x_row_b": x["row_b"], "y_row_a": y["row_a"], "y_row_b": y["row_b"],
+                    "s_a_ms": f"{1000 * s_a:.1f}", "s_b_ms": f"{1000 * s_b:.1f}",
+                    "first_gap_ms": f"{1000 * gap:.1f}", "d_diff_ms": f"{1000 * span:.1f}",
+                    "adjacent": int(not between), "class": label, "abstained": abstained,
+                    # chance of a disagreement or an inside start if no lag were preferred
+                    "chance": (sum(x["gaps_a"][:1] + x["gaps_b"][:1] + y["gaps_a"][:1] + y["gaps_b"][:1]) / 2 + span)
+                              / (2 * WINDOW + span)})
+            removed = Counter(p["abstained"] for p in pairs[before:] if p["abstained"])
+            notes.append(f"  {tag_a}+{tag_b} {DATES[code]}: offset {offset} s, {len(calls)} calls on both tags, "
+                         f"{dropped} rows ambiguous, {len(pairs) - before} close pairs, abstained {dict(removed)}")
+    return pairs, notes
+
+
+def two_sided(i, j):
+    n, low = i + j, min(i, j)
+    return min(1.0, 2 * sum(comb(n, k) for k in range(low + 1)) / 2 ** n) if n else 1.0
+
+
+def tally(pairs):
+    return Counter(p["class"] for p in pairs)
+
+
+def line(label, pairs):
+    c = tally(pairs)
+    scored = [p for p in pairs if p["class"] != "unresolved"]
+    return (f"  {label}: disagreement {c['disagreement']}, inside {c['inside']}, after {c['after']}, "
+            f"later {c['later']}, unresolved {c['unresolved']} | "
+            f"disagreement+inside {c['disagreement'] + c['inside']} vs {sum(p['chance'] for p in scored):.2f} "
+            f"with no preferred lag | inside vs after p={two_sided(c['inside'], c['after']):.4f}")
+
+
+def verdict(pairs):
+    c = tally(pairs)
+    by_date = [tally([p for p in pairs if p["date"] == d]) for d in sorted({p["date"] for p in pairs})]
+    big = [d for d in by_date if d["inside"] + d["after"] >= 10]
+    if c["inside"] + c["after"] < 20:
+        return "inconclusive, fewer than 20 pairs inside or just after the gap"
+    strong = len(big) >= 2 and two_sided(c["inside"], c["after"]) < 0.01
+    if strong and all(d["inside"] > d["after"] for d in big):
+        return "shared timing supported"
+    if strong and all(d["inside"] < d["after"] for d in big):
+        return "reactive entry supported"
+    return "inconclusive"
+
+
+def report(close, notes):
+    pairs = [p for p in close if not p["abstained"]]
+    print("Calls recorded on two tags")
+    print("\n".join(notes))
+    print("Planned count, pairs whose sources the two tags can separate")
+    for date in sorted({p["date"] for p in pairs}):
+        print(line(date + (" (later)" if date in LATER else ""), [p for p in pairs if p["date"] == date]))
+    print(line("development dates", [p for p in pairs if p["date"] not in LATER]))
+    print(line("later dates", [p for p in pairs if p["date"] in LATER]))
+    print(line("all dates", pairs))
+    print(f"Decision rule: {verdict(pairs)}")
+    print("Planned checks")
+    print(line("adjacent pairs only", [p for p in pairs if p["adjacent"]]))
+    print(line("without W03 rows 1990/1991", [p for p in pairs if {p["x_row_a"], p["y_row_a"]} != W03_ROWS]))
+    for date in sorted({p["date"] for p in pairs}):
+        rest = [p for p in pairs if p["date"] != date]
+        print(line(f"leaving out {date}", rest) + f" | {verdict(rest)}")
+    print("Disagreements between tags (x is first on tag A, y is first on tag B)")
+    for p in pairs:
+        if p["class"] == "disagreement":
+            print(f"  {p['date']} {p['tag_a']} rows {p['x_row_a']},{p['y_row_a']} / {p['tag_b']} rows "
+                  f"{p['x_row_b']},{p['y_row_b']}: y after x by {p['s_a_ms']} ms on A and {p['s_b_ms']} ms on B")
+    print("Exploratory, added after the planned count: every close pair, sources not separated")
+    kept = [p for p in close if p["abstained"] != "same rhythm"]
+    for date in sorted({p["date"] for p in kept}):
+        print(line(date, [p for p in kept if p["date"] == date]))
+    print(line("all dates", kept))
+    print(line("arrival differences at least 2 ms apart", [p for p in kept if float(p["d_diff_ms"]) >= 2]))
+    spread = [abs(float(p["s_a_ms"]) - float(p["s_b_ms"])) for p in close]
+    print(f"  The two tags' lags differ by under 1 ms in {sum(v < 1 for v in spread)}/{len(close)} close pairs, "
+          f"at most {max(spread):.1f} ms. Tags disagreeing on order: "
+          f"{sum(p['class'] == 'disagreement' for p in close)}.")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("dialogues", type=Path)
+    parser.add_argument("--write", action="store_true", help="regenerate the derived table")
+    args = parser.parse_args()
+    tags = load(args.dialogues)
+    found, lines = analyse(tags)
+    report(found, lines)
+    loose = [p for p in analyse(tags, tolerance=0.002, drop_ambiguous=False)[0] if not p["abstained"]]
+    print(line("Planned check, copy rule loosened to 2 ms and ambiguous rows kept", loose) + f" | {verdict(loose)}")
+    table = [{k: str(p[k]) for k in FIELDS} for p in found]
+    if args.write:
+        with TABLE.open("w", newline="", encoding="utf-8") as handle:
+            writer = csv.DictWriter(handle, FIELDS, lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(table)
+    else:
+        with TABLE.open(newline="", encoding="utf-8") as handle:
+            assert list(csv.DictReader(handle)) == table, "The derived table no longer matches the source rows"
+        print(f"The {len(table)} close pairs match {TABLE.name}.")
