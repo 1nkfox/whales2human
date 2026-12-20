@@ -95,3 +95,22 @@ Monte Carlo proportions. Flag unresolved numerical precision wherever
 the interval straddles the yardstick. These intervals address simulation
 error alone. Do not select a preferred seed, subgroup or threshold.
 Validate the batched fit against individual fits. No other change.
+
+## Interval eligibility, after the precision check
+
+The [review of #269](https://github.com/DenisSergeevitch/whales2human/pull/269#discussion_r4994618659)
+points out that a different role can start before the cue and finish
+inside it. This violates the written no-overlap condition. We read the
+review and revision `1242fcc` after computing the 1,000-draw counts
+and the precision checks (7, 177, 48, 103). Preserve that replay.
+
+Before counting affected cases, repeat the same development audit
+under one change: exclude any other-role interval intersecting the
+closed cue interval, including a shared endpoint. No replacement cue
+or reply. List newly excluded pairs and count them by date. Compare
+the original gain on the remaining pairs at fixed fits with a full
+refit on those pairs; keep the same folds, controls, precision check,
+single-reply bounds and descriptive yardstick. Check whether any
+date loses its entire sample (inconclusive) or changes sign. No
+transfer or further screen. The independent check will use integer
+endpoints and the actual recorded start order.

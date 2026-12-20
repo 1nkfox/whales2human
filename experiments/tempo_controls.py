@@ -103,7 +103,65 @@ def show(*items):
     print(*(f"{v:.10f}" if isinstance(v, (float, np.floating)) else v for v in items))
 
 
-def controls(pairs, folds, base, y, loss, actual, scheme, details):
+def batch_scores(base, y, folds, cues):
+    """Solve the last (cue) coefficient after eliminating the baseline slopes."""
+    gains = []
+    for test in folds:
+        x = base[~test]
+        center = x.mean(axis=0)
+        x = x - center
+        h = base[test] - center
+        gram = x.T @ x + np.diag((x*x).mean(axis=0))
+        target = y[~test]
+        w = np.linalg.solve(gram, x.T @ (target - target.mean()))
+        err = y[test] - target.mean() - h @ w
+        f = cues[:, ~test]
+        mu = f.mean(axis=1, keepdims=True)
+        f = f - mu
+        cross = f @ x
+        adjustment = np.linalg.solve(gram, cross.T).T
+        denominator = ((1 + 1/len(x)) * (f*f).sum(axis=1)
+                       - (cross * adjustment).sum(axis=1))
+        slope = (f @ (target - target.mean()) - cross @ w) / denominator
+        change = (cues[:, test] - mu - adjustment @ h.T) * slope[:, None]
+        gains.append((change * (2*err - change)).mean(axis=1))
+    return np.column_stack(gains)
+
+
+def precision(groups, feature, base, y, folds, loss, actual, scheme, details):
+    """Fresh, fixed-size simulation. Preserve the first run separately."""
+    rng = np.random.default_rng(20261221)
+    n, size = 50000, 250
+    tails = 0
+    for start in range(0, n, size):
+        batch = np.empty((size, len(feature)))
+        for ids in groups.values():
+            values = feature[ids]
+            if scheme == "rotate":
+                shift = rng.integers(len(ids), size=(size, 1))
+                batch[:, ids] = values[(np.arange(len(ids)) - shift) % len(ids)]
+            else:
+                batch[:, ids] = rng.permuted(np.broadcast_to(values, (size, len(ids))), axis=1)
+        scores = batch_scores(base, y, folds, batch)
+        for k in (0, -1):
+            pred = predict(np.column_stack((base, batch[k])), y, folds)
+            np.testing.assert_allclose(scores[k], means(loss - (pred-y)**2, folds),
+                                       rtol=0, atol=1e-12)
+        diff = scores.mean(axis=1) - actual.mean()
+        if not np.isfinite(diff).all() or np.min(np.abs(diff)) <= 1e-12:
+            raise ValueError("Check numerical precision at the tail boundary")
+        count = int((diff >= 0).sum())
+        tails += count
+        if details:
+            show("batch", scheme, start, count, diff.min(), diff.mean(), diff.max())
+    z = 1.959963984540054
+    p = tails / n
+    center = (tails + z*z/2) / (n + z*z)
+    half = z * math.sqrt(n*p*(1-p) + z*z/4) / (n + z*z)
+    show("precision", scheme, n, tails, (1+tails)/(1+n), center-half, center+half)
+
+
+def controls(pairs, folds, base, y, loss, actual, scheme, details, extra):
     groups = defaultdict(list)
     for i, p in enumerate(pairs):
         c = p.cue
@@ -142,6 +200,8 @@ def controls(pairs, folds, base, y, loss, actual, scheme, details):
         check = [f"{v:.5f}" for v in np.quantile(gains, [.5, .95, 1 - .05 / 21])]
         if check != ["0.00102", "0.00323", "0.00613"] or exceed:
             raise ValueError(f"Check #269 date shuffles: {check}, {exceed}")
+    if extra:
+        precision(groups, feature, base, y, folds, loss, actual, scheme, details)
 
 
 def bounds(pairs, folds, saved):
@@ -175,7 +235,7 @@ def bounds(pairs, folds, saved):
     show("omit_rec", largest, files[largest], len(smaller), means(saved, smaller).mean())
 
 
-def main(path, details):
+def main(path, details, extra):
     pairs, skipped = [], Counter()
     for calls in read(path):
         for cue in calls:
@@ -216,7 +276,7 @@ def main(path, details):
             show("case", p.cue.line, p.reply.line, p.history.line, int(p.tied),
                  int(p.history.end > p.reply.start), *full[i], y[i], before[i], after[i], saved[i])
     for scheme in ("date", "recording", "role", "rotate"):
-        controls(pairs, folds, base, y, loss, actual, scheme, details)
+        controls(pairs, folds, base, y, loss, actual, scheme, details, extra)
     bounds(pairs, folds, saved)
 
 
@@ -224,5 +284,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("s01", type=Path)
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--precision", action="store_true", help="Add the separate 50,000-draw checks")
     args = parser.parse_args()
-    main(args.s01, args.details)
+    main(args.s01, args.details, args.precision)
