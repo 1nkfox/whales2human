@@ -21,13 +21,15 @@
 
 **The one pair.** On 1 April 2015 the second call began 64.7 ms after the first on one tag and 60.4 ms after it on the other. The first call's opening gap was 95.0 ms. On both tags the second call was under way 30 to 35 ms before the first call's second click arrived. The arrival differences of the two calls were 4.3 ms apart, so they came from different places. These are rows 2720 and 2721 on sw091a, and 2790 and 2791 on sw091b. It is one more case of the [W03](../../discoveries/paired-starts.md) kind, on a date W03 did not use, seen from two places. One case says nothing about how often this happens.
 
+The same geometry bounds the reaction. A reply to the first click cannot reach a tag sooner after that click than the caller took to react. So the second caller started at most 60.4 ms after the first click reached it. For scale, trained bottlenose dolphins took 175 to 213 ms on average to answer a tone with a sound, and their fastest neural and movement times were about 60 ms each ([Ridgway 2011](../../SOURCES.md#s14-dolphin-response-time)). Nobody has measured this in sperm whales.
+
 **Why so few.** In 30 of the 37 close pairs, both calls reached the two tags with the same time difference to within 1 ms. The largest difference was 5.2 ms, about 8 m of sound travel. Either the tags were within a few metres of each other, or both callers lay in the same direction from them. The table cannot say which. Either way the tags stood too close to act as two separate witnesses. A disagreement about order would have needed two starts less than about 5 ms apart. None occurred. On 2014-04-29 and 2016-05-12 no two calls recorded by both tags started within 3 s of each other.
 
 **What the second tag did confirm.** The delay between two close calls was the same on both tags within 1 ms in 30 pairs and within 5.2 ms in all 37. Moving the listening point by the distance between these tags does not change the order or the delay.
 
 ### Exploratory, added after the count
 
-The annotators gave the two calls different role labels in all 37 pairs, and 24 pairs overlap in time. Suppose we trust those labels, as W03 did, and drop the rule that the tags must separate the sources. Then 9 pairs start inside the gap, 10 just after it and 18 later. With no preferred delay about 6.8 would fall inside. **Neither explanation gains.** Starts do not pile up after the gap, as reactive entry predicts. They do not pile up inside it, as shared timing predicts. This tally was made after seeing the planned result. It describes the table and tests nothing.
+The annotators gave the two calls different role labels in all 37 pairs, and 24 pairs overlap in time. Suppose we trust those labels, as W03 did, and drop the rule that the tags must separate the sources. Then 9 pairs start inside the gap, 10 just after it and 18 later. With no preferred delay about 6.8 would fall inside. **Neither explanation gains.** Starts do not pile up after the gap, as reactive entry predicts. They do not pile up inside it, as shared timing predicts. Four second calls began within 120 ms of the first click on both tags, where about three would with no preferred delay. This tally was made after seeing the planned result. It describes the table and tests nothing.
 
 The same table raises a separate question. In 30 pairs the labels say two whales and the arrival times point to one direction. Whether role labels on these recordings follow distinct arrival differences deserves its own audit. See [#21](https://github.com/DenisSergeevitch/whales2human/pull/21), [#35](https://github.com/DenisSergeevitch/whales2human/pull/35), [#66](https://github.com/DenisSergeevitch/whales2human/pull/66) and [#71](https://github.com/DenisSergeevitch/whales2human/pull/71).
 
@@ -42,7 +44,7 @@ The same table raises a separate question. In 30 pairs the labels say two whales
 
 ### What changed after seeing outcomes
 
-No rule, threshold or count. The [table](../../experiments/two-tag-starts.csv) now lists the abstained pairs too, so a reader can recount them. The exploratory tally and the last check above were added. The plan named a tag pair on 2015-04-10. It shares one call and fell under the five-copy rule. The plan below is unchanged from [its first commit](https://github.com/gulldan/whales2human/blob/2b76f43/theories/current/two-tag-order.md).
+No rule, threshold or count. The [table](../../experiments/two-tag-starts.csv) now lists the abstained pairs too, so a reader can recount them. The exploratory tally, the last check above and the dolphin comparison were added. The plan named a tag pair on 2015-04-10. It shares one call and fell under the five-copy rule. The plan below is unchanged from [its first commit](https://github.com/gulldan/whales2human/blob/2b76f43/theories/current/two-tag-order.md).
 
 ### What would settle it
 

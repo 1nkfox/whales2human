@@ -15,7 +15,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @DenisSergeevitch · launch | [W04](discoveries/fourth-click.md) | [S01](#s01-dominica-dialogues)–[S05](#s05-birth-encounter), [S07](#s07-wham-clips) · Openings, lengths and an overlapping call correction |
 | 2026-12-20 | @DenisSergeevitch · launch | [F01](theories/failed/rapid-invitation.md) | [S08](#s08-hawaiian-array), [S09](#s09-whalesonic), [S10](#s10-crow-study) · Field audio and methodological inspiration |
 | 2026-12-20 | @DenisSergeevitch · launch | [Current theories](theories/current/) and [README](README.md) | S01–S10 as linked above, [S11](#s11-cover) for artwork |
-| 2026-12-20 | @gulldan · [#81](https://github.com/DenisSergeevitch/whales2human/pull/81) | [T02 two-tag check](theories/current/two-tag-order.md) | [S01](#s01-dominica-dialogues) · Reuse of the dialogue table from the [launch record](#use-log). Start times and gaps of calls that two tags recorded on the same day, and our [37 derived pairs](experiments/two-tag-starts.csv). [S13](#s13-coda-overlap-study) · New credit, background for the expected direction. No new data. |
+| 2026-12-20 | @gulldan · [#81](https://github.com/DenisSergeevitch/whales2human/pull/81) | [T02 two-tag check](theories/current/two-tag-order.md) | [S01](#s01-dominica-dialogues) · Reuse of the dialogue table from the [launch record](#use-log). Start times and gaps of calls that two tags recorded on the same day, and our [37 derived pairs](experiments/two-tag-starts.csv). [S13](#s13-coda-overlap-study) · New credit, background for the expected direction. [S14](#s14-dolphin-response-time) · New credit, a published response time quoted for scale. No new data. |
 | 2026-12-20 | @DenisSergeevitch · direct maintainer update | [Agent instructions and cover](LOG.md#contributions) | [S11](#s11-cover) · Restored the illustration for high-density displays. [S12](#s12-autoresearch) · Adapted the research loop for agents. No new whale data. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
@@ -83,6 +83,10 @@ Udit Goenka, [Autoresearch v2.2.2](https://github.com/uditgoenka/autoresearch/tr
 ## S13 Coda overlap study
 
 **Tyler M. Schulz, Hal Whitehead, Shane Gero and Luke Rendell**. [Overlapping and matching of codas in vocal interactions between sperm whales: insights into communication function](https://doi.org/10.1016/j.anbehav.2008.07.032), *Animal Behaviour* (2008). Background for the expected direction in the [two-tag check](theories/current/two-tag-order.md). We designed the arrival-order test. No data, figures or code from the paper were used.
+
+## S14 Dolphin response time
+
+**Sam H. Ridgway**. [Neural time and movement time in choice of whistle or pulse burst responses to different auditory stimuli by dolphins](https://doi.org/10.1121/1.3523431), *Journal of the Acoustical Society of America* 129, 1073–1080 (2011). The [two-tag check](theories/current/two-tag-order.md) quotes two figures from its abstract for scale. They describe three trained bottlenose dolphins and are not a sperm whale measurement. No data, figures or code were used.
 
 ## Adding credit
 
