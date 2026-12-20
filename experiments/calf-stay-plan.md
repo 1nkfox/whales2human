@@ -86,3 +86,33 @@ inclusive ≤2 ms duplicate rule. For prefix eligibility repeat the
 selection using only each candidate's first five marks and
 competing marks through its fifth. Duplicate and offset checks
 remain retrospective. No posture or new pair forecast examined.
+
+## Challenge after the first score
+
+I recovered all 12 results. Posture missed both. Either animal's
+speed sufficed for 12/12. Only six of the 12 cues had an apparent
+non-wearer prefix on B and neither disagreement did. At 2061, B
+was actually moving up at 1.04 m/s and pitched +42°. No 2016
+recipient qualified. The immediate pressure path at the disputed
+events has not been measured here.
+
+- For each disagreement report A and B depths and B's shallowest
+  trailing depth in the first minute from the fifth click. Find
+  the first ≥5 s run of B speed ≥0.9 m/s (trailing five-second
+  change) starting within that minute. Include the most recent
+  preceding five-second shallow visit and nearest S01 onset on
+  B. A prior departure may already have occurred. Inspect the
+  10 m boundary by checking all 12 outcomes at 5 and 15 m, with
+  original selection fixed. No alternate primary threshold.
+- Can B alone identify a long excursion before the cue? Without
+  fitting, check three obvious indicators on all 12. B already
+  deeper than 50 m, or ≥60 s since B left its last five-second
+  shallow visit, or its peak depth over the previous minute
+  exceeded 50 m. Use only samples through one second before
+  the first click and abstain if a history is missing. Report
+  each alone and with B speed. Do not select among them.
+- Check reception with the six matched prefixes separately,
+  substituting B's own marked times and gap sums where possible.
+  Compare to 20 wrong alignments at ±1 through ±10 s. Count
+  nearby competing marks. No link is evidence of missing
+  corroboration only. Report individual 2016 exclusions.
