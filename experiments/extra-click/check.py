@@ -90,6 +90,8 @@ def recount(table, flags, log):
             assert row[7:9] == [kind, str(first.id) if first else "-"]
             after = kind == "other" and first.t > a.clicks[-1]
             wearer = after and first.role == 1
+            if wearer and past:
+                print("possible wearer change", i, first.id, a.tag, "after", first.t-a.t)
             dates[a.tag].update(dict(flags=1, no_past=int(not past), no_gap=int(not gap),
                                      change=int(kind != "none"), other_after=int(after),
                                      wearer=int(wearer), with_past=int(wearer and past)))
@@ -254,14 +256,14 @@ def predict(days, train_tags, tests, keep=None):
 def checks(days, pred, alt, flags):
     retag = defaultdict(list)
     for x in alt.values():
-        retag[x.rec, x.role].append(x)
+        retag[x.tag, x.role].append(x)
 
-    def match(a, limit=D("Infinity")):
+    def match(a, limit=D("Infinity"), same_rec=True):
         def seen(c):
             return [d for d, v in zip(c.gaps, c.clicks[1:]) if v <= limit]
         return sum(abs(x.t-a.t) <= D(".0001") and len(seen(x)) == len(seen(a)) and
                    all(abs(i-j) <= D(".0001") for i, j in zip(seen(x), seen(a)))
-                   for x in retag[a.rec, a.role]) == 1
+                   for x in retag[a.tag, a.role] if not same_rec or x.rec == a.rec) == 1
 
     rng = np.random.default_rng(392)
     rotated, no_cue = [], []
@@ -277,6 +279,8 @@ def checks(days, pred, alt, flags):
             similar = all(abs(d-g)*5 <= g for d, g in zip(e.a.gaps, e.p.gaps[:n-1]))
             counts["exactly_one"] += single
             counts["similar_single"] += single and similar
+            if single and similar:
+                print("one similar extension", e.p.id, e.a.id, e.b.id, "flip", e.y)
             counts["flag"] += e.a.id in flags
             counts["both"] += e.a.id in flags and e.ext
         print("overlap", tag, dict(counts))
@@ -287,13 +291,18 @@ def checks(days, pred, alt, flags):
             k = rng.integers(len(ids), size=(999, 1))
             shifted[:, ids] = cue[ids][(np.arange(len(ids))-k) % len(ids)]
         rotated.append((loss(y, base) - loss(y, base+w*(shifted-q))).mean(1))
-        ok = [match(e.p, e.a.t-D(".0000001")) and match(e.a, e.cut)
-              and all(match(x) for x in [*e.hist, e.b]) for e in events]
+        def agreed(e, by_rec, partial=True):
+            limits = (e.a.t-D(".0000001"), e.cut) if partial else (D("Infinity"),)*2
+            return (match(e.p, limits[0], by_rec) and match(e.a, limits[1], by_rec)
+                    and all(match(x, same_rec=by_rec) for x in [*e.hist, e.b]))
+
         for key, include in {
             "all": [True]*len(y),
             "without_3514": [e.a.id != 3514 for e in events],
             "away_from_2": [abs(e.b.t-e.a.t-2) > D(".1") for e in events],
-            "prefix_agreement": ok
+            "prefix_agreement": [agreed(e, True) for e in events],
+            "tag_prefix": [agreed(e, False) for e in events],
+            "tag_full": [agreed(e, False, False) for e in events],
         }.items():
             if any(include):
                 check[key].append((sum(include), cue[include].sum(), gain[include].mean()))

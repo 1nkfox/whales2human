@@ -256,6 +256,25 @@ def decide(a, series, before):
     return p, b, cutoff, prior, int(len(marks) > n), own, own + more
 
 
+def check_clock(a, series, before, result):
+    """Rebuild the decision after erasing all clicks and onsets after the cutoff."""
+    end = result[2]
+    censored = [Call(c.row, c.rec, c.role, c.t,
+                     tuple(g for g, t in zip(c.gaps, c.clicks[1:]) if t <= end))
+                for c in series if c.t <= end]
+    cue = next(c for c in censored if c.row == a.row)
+    repeat = decide(cue, censored, before)
+
+    def signature(r):
+        if isinstance(r, str):
+            return r
+        p, receivers, *features = r
+        return p.row, [c.row for c in receivers], features
+
+    if signature(repeat) != signature(result):
+        raise ValueError(f"Decision changed after censoring at row {a.row}")
+
+
 def select(calls, disputed, corroborated, before, rows):
     trials, count = [], Counter()
     for rec, block in groupby(sorted(calls, key=lambda a: (a.rec, a.t)), key=lambda a: a.rec):
@@ -271,6 +290,7 @@ def select(calls, disputed, corroborated, before, rows):
             if isinstance(result, str):
                 count[result] += 1
                 continue
+            check_clock(a, series, before, result)
             p, history, t, prior, ext, own, context = result
             b = next((x for x in series if x.role == 1 and t < x.t <= a.t+10*S), None)
             lock = b.t if b else a.t+10*S
@@ -287,6 +307,7 @@ def select(calls, disputed, corroborated, before, rows):
             trials.append(Trial(a, p, b, t, prior, ext, flip, own, context, checks))
             count["scored"] += 1
     assert sum(count.values()) == sum(a.role != 1 for a in calls)
+    assert len({r.b.row for r in trials}) == len(trials)
     print("screen", calls[0].tag, "REC", len({a.rec for a in calls}), "calls", len(calls),
           "clicks", sum(a.n for a in calls), "A", sum(count.values()), dict(count))
     return sorted(trials, key=lambda r: r.a.t)
@@ -364,8 +385,9 @@ def evaluate(days, predictions, rows=False, verbose=True):
             for i, t in enumerate(samples):
                 print("trial", tag, t.previous.row, t.a.row, t.b.row, t.cutoff/S,
                       (t.b.t-t.a.t)/S, t.prior, t.extended, t.flip,
-                      fmt([expit(own[i]), expit(base[i]), q[i], expit(changed[i]),
-                           savings[i]]), "".join(str(int(v)) for v in t.checks))
+                      *(f"{v:.16g}" for v in (expit(own[i]), expit(base[i]), q[i],
+                                              expit(changed[i]), savings[i])),
+                      "".join(str(int(v)) for v in t.checks))
 
         # Rotate residuals, preserving REC, specific A role and their cyclic order.
         groups = defaultdict(list)
@@ -392,10 +414,11 @@ def evaluate(days, predictions, rows=False, verbose=True):
     if not verbose:
         return total
     print("equal-date", fmt(total))
-    boot = rng.choice(np.array(results)[:, 3], (10000, len(results))).mean(axis=1)
+    if len(results) > 1:
+        boot = rng.choice(np.array(results)[:, 3], (10000, len(results))).mean(axis=1)
+        print("95% date range", fmt(np.quantile(boot, [.025, .975])))
     null = np.mean(shifts, axis=0)
-    print("95% date range", fmt(np.quantile(boot, [.025, .975])),
-          "rotations >= gain", sum(null >= total[3] - 1e-13), "/999",
+    print("rotations >= gain", sum(null >= total[3] - 1e-13), "/999",
           "mean", fmt([np.mean(null)]))
     for k, v in sensitivity.items():
         n, e, gains = np.array(v).T

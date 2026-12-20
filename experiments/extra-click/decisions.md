@@ -119,3 +119,27 @@ For the two selected flags with a prior reference and a subsequent
 first change on the wearer, give both earlier and later B delays.
 I have inspected those cases. Check directly that censoring the input
 at the decision leaves each selected forecast unchanged.
+
+## After resolving the label mismatch
+
+Matching the same local role on the same tag without requiring identical
+REC strings retains 191 prefixes (+0.032196) or 190 full sequences
+(+0.001388). The strict checks stand. Erasing all observations after the
+decision changed no live decision.
+
+**Two-tag check on development.** Row 3514 has an apparent counterpart
+on 119a. I have seen its timing and local labels. Check all development
+trials for that level of support, without refitting. On a second tag
+on the same date, require both A series credited to its wearer and
+the B return to a non-wearer. Match every A interval through its
+reference or decision cutoff, and all gaps of the B return (equal
+count, at least three clicks), to 2 ms. Require three distinct rows
+in the same REC in order. Admit a unique triple with start offsets
+spanning ≤10 ms across the three series. This is a local clock
+consistency check. Compare with moving the B offset alone by ±1 through
+±5 whole seconds. Do not select or align on favorable outcomes.
+
+The two May 2018 [S04](../../SOURCES.md#s04-may-recordings) dates
+lack matching movement files in the S06 release. A binary non-wearer
+label alone would also pool possible partners. Do not substitute those
+data into this same-role, movement-adjusted forecast.
