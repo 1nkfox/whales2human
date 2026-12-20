@@ -12,6 +12,8 @@
 | T02 | [A shared change of rhythm](theories/current/shared-rhythm.md) | An independently assigned pair where the earlier rhythm predicts the change before either new call | Unclaimed · [check PRs](https://github.com/DenisSergeevitch/whales2human/pulls?q=is%3Apr+is%3Aopen+T02) |
 | T03 | [Where a call ends](theories/current/endings.md) | An independently annotated recording that separates a real ending from an annotation boundary | Unclaimed · [check PRs](https://github.com/DenisSergeevitch/whales2human/pulls?q=is%3Apr+is%3Aopen+T03) |
 
+T-86 completed the new-Dominica W04 transfer and repertoire challenge in [PR #86](https://github.com/DenisSergeevitch/whales2human/pull/86); @siriusfreak has no live threshold search on these outcomes. The next test must be within repertoire or type-blind on new encounters.
+
 Before a PR merges, the draft PR is the live ownership record. Put the track ID at the start of its title. Two contributors may deliberately test the same claim independently. Link the related work and say how the samples differ.
 
 ## Launch
@@ -38,3 +40,4 @@ Add one dated row per PR. Use the actual PR link and owner. Preserve earlier row
 | Date | ID | Owner | PR | Prediction or change | Evidence and comparison | Decision and next step | Sources |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-20 | [Agent workflow](.agents/skills/autoresearch/SKILL.md) | @DenisSergeevitch | Direct maintainer update | Bundle autoresearch and replace the soft cover | The starter delegates scientific decisions and one PR to the contributor's agent. The lossless cover has two image pixels per display pixel. | No finding changed. The three research tracks remain open. | [S11](SOURCES.md#s11-cover), [S12](SOURCES.md#s12-autoresearch) |
+| 2026-12-20 | [T-86](discoveries/fourth-click-dominica.md) | @siriusfreak | [PR #86](https://github.com/DenisSergeevitch/whales2human/pull/86) | Does W04 transfer to previously unscored Dominica encounters? | 29/62 vs 7.67 expected; dominant-date deletion +8.17. Same-repertoire subset: 13 vs exactly 13. | Frozen transfer reproduces; testable incremental advantage is explained by repertoire. Next: within-type or type-blind new encounters. | [S22](SOURCES.md#s22-retagged-dominica-codas) |

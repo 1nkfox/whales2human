@@ -15,8 +15,11 @@ Require each of the first two gaps to last at least 220 ms. Require the third to
 | **Caribbean total** | **51 / 107** | **34 / 1,293** | **48 / 99 vs 12** |
 | [Main Pacific](../SOURCES.md#s02-pacific-codas) | 9 / 24 | 9 / 87 | 5 / 19 vs 4 |
 | [Separate Galápagos sample](../SOURCES.md#s03-galapagos-codas) | 0 / 2 | 0 / 5 | No matches |
+| [New Dominica encounters](../SOURCES.md#s22-retagged-dominica-codas) | 29 / 62 | 20 / 364 | 29 / 62 vs 7.67; repertoire null |
 
 For each sharp case, find up to three mild calls from the same date and collection. For each of the first two gaps, the larger value divided by the smaller must be at most 1.15. Rank by summed squared log differences of those two gaps. Sum the peers' fractions reaching seven to get the expected count. Round only after summing.
+
+The [new Dominica transfer](fourth-click-dominica.md) passed its frozen date-robustness criteria. Its planned same-repertoire comparison then gave 13 observed versus exactly 13 expected on 45 testable cases. The transfer is real as scored, but its testable advantage does not exceed coda-type composition.
 
 ## How the conclusion could change
 

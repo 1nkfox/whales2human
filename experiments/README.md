@@ -93,6 +93,18 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Dominica fourth-click transfer
+
+[T-86](../discoveries/fourth-click-dominica.md) tests W04 on previously unscored Dominica encounters using the [retagged table](../SOURCES.md#s22-retagged-dominica-codas). Python 3.11+ standard library only:
+
+```sh
+python3.11 -I experiments/retagged_w04.py \
+  "$D/S22/dswp-2014-2016-retagged-maor-2025.csv" \
+  --csv experiments/retagged-w04-cases.csv --details
+```
+
+Expect **29/62 versus 7.6667 expected**, verdict **reproduces**, and the exploratory same-repertoire comparison **13 versus 13.0000 on 45 cases**. The [plan](retagged-w04-plan.md) predates length outcomes. The primary transfer and the repertoire limitation must be reported together.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
