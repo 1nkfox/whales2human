@@ -30,7 +30,7 @@ The tag wearer's own codas are the best-attributed calls in the
 makes the wearer the most reliable *caller* available in the table. Here
 the recipient is each other local voice (role 2, 3 or 4) in its own
 recording. The companion PR [#214](https://github.com/DenisSergeevitch/whales2human/pull/214)
-([pace following](pace-following.md) once merged) tested the opposite direction, with the wearer as recipient. That forecast also
+tested the opposite direction, with the wearer as recipient. That forecast also
 failed. This page covers only the reverse direction.
 
 - **Prediction time** τ: the end of the recipient's current coda.
