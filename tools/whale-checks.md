@@ -21,7 +21,7 @@ The [April counterexample](../theories/failed/vertical-order.md) fails the
 nominal path bound even with highly similar waveforms. A listener already
 tilting before a cue cannot establish initiation at that cue.
 
-The standard-library check verifies local routing and file links only. Review
+The standard-library check verifies routing, file links and nine worked examples of overlap, coverage, prior movement and bounded arrival order. The examples assume the supplied encounter keys and path decisions. Review
 these cases by hand when changing the guides. No extra permissions, software
 or field contact are needed.
 
