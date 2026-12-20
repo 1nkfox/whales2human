@@ -125,6 +125,67 @@ five could shape both calls. The sender's movement is unobserved.
   45.12 ms. Timestamp digits indicate CSV resolution only; a positive lead at
   one tag cannot establish arrival at the animal or time to react.
 
+## Can we check who made all three calls?
+
+**No complete two-wearer sequence survived on the original dates.** In
+the [follow-up plan](https://github.com/aumkara/whales2human/blob/b3b5d1ff2f61b8fec6c23b109e3e42f9d47e00c5/experiments/recipient-pace-transfer.md)
+we kept the scores above fixed. We searched for second views in S01 after
+[#14](https://github.com/DenisSergeevitch/whales2human/pull/14) linked calls
+across tags and [#21](https://github.com/DenisSergeevitch/whales2human/pull/21)
+showed why a role number alone can mislead.
+
+Match a call to itself on two recorders by its four gaps (each within
+2 ms) and a common clock offset, without using roles. Count a turn once.
+The offset is the most populated one-second bin, unique with at least five
+matches. Require a unique partner in each direction. On the original dates
+273 pairs fell in the three winning bins, against two matches in total in
+60 neighboring bins. On the later dates the counts were 69 and three in
+40 neighboring bins. We chose the peaks on these data.
+
+| [S01](../../SOURCES.md#s01-dominica-dialogues) turns remaining | Original | Later |
+| --- | ---: | ---: |
+| Scored on the designated tag | 114 | 24 |
+| Incoming opening linked on a second tag | 6 | 10 |
+| Credited to that wearer without a disputed prefix | 2 | 9 |
+| All three openings linked on that same tag | 0 | 9 |
+| Same other role on both sides, in order in one segment | 0 | 9 |
+| No competing marks on either tag | 0 | 9 |
+| Prior depth and pitch available on both | 0 | 9 |
+| Arrival margin above 2 ms | **0** | **5** |
+
+For example, the roles for lines 2284/2286/2288 are 1/2/1. Their matches
+2572/2574/2576 are 3/2/2. The second view does not identify its wearer
+as the sender, and the two flanking labels disagree. The dispute screen
+can also discard a coincidence: line 2740 matches wearer line 2735 on
+gaps alone, but their 9,320 s offset is far from the 2,000 s peak.
+
+For each linked call subtract the onset time at the proposed sender's tag
+from the onset at the recipient's tag. Subtract the interpolated offset
+between the two flanking calls from the incoming call's offset. This
+cancels a constant clock difference and linear drift. With direct paths
+and tags at the emitters the result should be positive, since sound
+travels the other way on the flanks. Tag position, motion, annotation
+error and reflected paths could change the result. The 2 ms guard is
+a design choice, not a measured error bar.
+
+All five candidates are **one sequence on 2015-04-01**, spanning less
+than 22 seconds from the first prior start to the last return start.
+Four returns serve again as history. Both [S06](../../SOURCES.md#s06-depth-and-posture)
+depths were already increasing by about 6 m per five seconds. Across
+these five, repeating the previous opening had **6.76 ms** mean error,
+history **181.30 ms** and history plus cue **181.81 ms**. Repetition won
+all five. These are descriptive errors within one shared descent.
+
+### Measurement check planned after seeing the margins
+
+The smallest passing first-click margin is 2.3105 ms (cue 2722), yet one
+corresponding gap differs by 1.9653 ms between tags. Before checking how
+much the margin changes across clicks, specify this diagnostic: for all
+nine triples with movement, repeat the clock subtraction using position
+2, 3, 4 and 5 in all three calls in place of position 1. Show all margins
+and whether the original 2 ms comparison changes. The same calls and
+gaps were used for matching. No new trials, reclassification or refitting.
+
 **Next test:** on new encounters with synchronized tags and independently
 tracked callers, freeze a forecast before the second start. Test separately
 whether the wearer changes pace and when it enters. Include both animals'

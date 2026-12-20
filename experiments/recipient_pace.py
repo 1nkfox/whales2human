@@ -4,7 +4,7 @@ import csv
 import hashlib
 from collections import Counter, defaultdict
 from dataclasses import dataclass
-from itertools import accumulate, product
+from itertools import accumulate, combinations, product
 from pathlib import Path
 from random import Random
 
@@ -19,6 +19,14 @@ TAGS = {
     "2015-03-19": ("078a", "078b", "078c"), "2015-03-26": ("085a",),
     "2015-03-31": ("090a", "090b"),
 }
+SPENT = {
+    "2015-04-01": ("091a", "091b"), "2015-04-07": ("097a",),
+    "2015-04-10": ("100a", "100b"), "2016-04-24": ("115b",),
+    "2016-05-12": ("133a", "133b"), "2016-05-13": ("134a",),
+}
+EXTRA = {"2016-04-12": ("103a",)}
+DIALOGUES = "S01/sperm-whale-dialogues.csv"
+RETAGGED = "S14/dswp-2014-2016-retagged-maor-2025.csv"
 RELEASE = {"061b": 26830, "078a": 35600, "085a": 34260, "090b": 32485,
            "106a": 30655, "106b": 32175, "114b": 23390, "119a": 33470, "119b": 31620}
 SECOND = 10_000_000  # integer ticks at the precision of the CSV
@@ -47,9 +55,20 @@ def alike(a, b):
                for i in range(1, 5))
 
 
-def read_inputs(root):
-    inventory = Path(__file__).with_name("inputs.sha256")
-    hashes = {p: h for h, p in (line.split() for line in inventory.read_text().splitlines())}
+def views(tags):
+    # 114a has a single annotation and is not one of the W02 sensor files.
+    return tags + ("114a",) if "114b" in tags else tags
+
+
+def read_inputs(root, cohort=TAGS, source=DIALOGUES, audit=False):
+    inventories = ["inputs.sha256"]
+    if audit:
+        inventories.append("recipient-pace.sha256")
+    hashes = {}
+    for name in inventories:
+        for line in Path(__file__).with_name(name).read_text().splitlines():
+            h, p = line.split()
+            hashes[p] = h
 
     def checked(name):
         path = root / name
@@ -58,11 +77,14 @@ def read_inputs(root):
         return path
 
     calls = defaultdict(list)
-    with checked("S01/sperm-whale-dialogues.csv").open(newline="", encoding="utf-8-sig") as f:
+    included = {tag for tags in cohort.values() for tag in views(tags)}
+    with checked(source).open(newline="", encoding="utf-8-sig") as f:
         for row, r in enumerate(csv.DictReader(f), 2):
             tag = r["REC"][2:6]
-            if not any(tag in tags for tags in TAGS.values()) and tag != "114a":
+            if tag not in included:
                 continue
+            if source == RETAGGED and float(r["Focal"]) != (int(r["Whale"]) == 1):
+                raise ValueError(f"Inconsistent focal label at row {row}")
             start = round(float(r["TsTo"]) * SECOND)
             gaps = [round(float(r[f"ICI{k}"]) * SECOND) for k in range(1, int(r["nClicks"]))]
             if any(g <= 0 for g in gaps):
@@ -71,31 +93,36 @@ def read_inputs(root):
             calls[tag].append(Call(row, r["REC"], int(r["Whale"]), times))
 
     sensors, disputed = {}, set()
-    for day, tags in TAGS.items():
-        views = tags if day != "2014-04-24" else ("114a", "114b")
-        for tag in views:
+    for day, tags in cohort.items():
+        for tag in views(tags):
             for a in calls[tag]:
                 if a.role == 1 and len(a.times) >= 5 and any(
                     b.role == 1 and len(b.times) >= 5 and alike(a, b)
-                    for other in views if other != tag for b in calls[other]
+                    for other in views(tags) if other != tag for b in calls[other]
                 ):
                     disputed.add(a.row)
-        for tag in dict.fromkeys((tags[0], tags[-1])):
-            path = checked(f"S06/sw{day[2:4]}_{tag}prh10.mat")
+        for tag in (tags if audit else dict.fromkeys((tags[0], tags[-1]))):
+            rate = 12.5 if tag in ("133b", "134a") else 10
+            suffix = "13" if rate == 12.5 else "10"
+            path = checked(f"S06/sw{day[2:4]}_{tag}prh{suffix}.mat")
             data = loadmat(path, squeeze_me=True, variable_names=["fs", "p", "pitch"])
-            if data["fs"] != 10:
+            if data["fs"] != rate:
                 raise ValueError(f"Unexpected sensor rate: {tag}")
             trace = np.column_stack((data["p"], data["pitch"])).astype(float)
             trace[0, 0] = trace[1, 0]
-            sensors[tag] = trace[:10 * (RELEASE[tag] - 30)] if tag in RELEASE else trace
+            if tag in RELEASE:
+                trace = trace[:10 * (RELEASE[tag] - 30)]
+            sensors[tag] = (trace, int(2 * rate))
     return calls, sensors, disputed
 
 
-def movement(trace, onset):
-    i = onset * 10 // SECOND - 10
-    if i < 54 or i >= len(trace):
+def movement(sensor, onset):
+    trace, twice_rate = sensor
+    width = twice_rate // 4
+    ends = [(onset - lag * SECOND) * twice_rate // (2 * SECOND) for lag in (1, 6)]
+    if ends[1] < width - 1 or ends[0] >= len(trace):
         return None
-    samples = np.array([trace[j-4:j+1] for j in (i, i-50)])
+    samples = np.array([trace[j+1-width:j+1] for j in ends])
     if np.isfinite(samples).all():
         now, before = np.median(samples, axis=1)
         return [*now, *(now - before)]
@@ -112,10 +139,9 @@ class Trial:
     intervening: bool
 
 
-def select(day, tag, calls, sensors, disputed):
-    """Issue at most once per wearer start, before checking follow-up."""
-    by_rec, collisions = defaultdict(list), {}
-    marks = sorted((t, c.row) for c in calls[tag] for t in c.times)
+def competing(calls):
+    collisions = {}
+    marks = sorted((t, c.row) for c in calls for t in c.times)
     for i, (t, row) in enumerate(marks):
         for j in range(i + 1, len(marks)):
             u, other = marks[j]
@@ -124,6 +150,12 @@ def select(day, tag, calls, sensors, disputed):
             if row != other:
                 collisions.setdefault((t, row), u)
                 collisions.setdefault((u, other), t)
+    return collisions
+
+
+def select(day, tag, calls, sensors, disputed):
+    """Issue at most once per wearer start, before checking follow-up."""
+    by_rec, collisions = defaultdict(list), competing(calls[tag])
 
     def clean(c, until):
         return (c.row not in disputed and len(c.times) >= 5 and c.times[4] <= until
@@ -179,20 +211,23 @@ def select(day, tag, calls, sensors, disputed):
     return trials, log
 
 
+def ridge(x, change, test):
+    train = x[~test]
+    sd = train.std(axis=0)
+    z = np.divide(x - train.mean(axis=0), sd, where=sd > 1e-12, out=np.zeros_like(x))
+    y = change[~test]
+    b = np.linalg.solve(z[~test].T @ z[~test] + 10 * np.eye(x.shape[1]),
+                        z[~test].T @ (y - y.mean()))
+    return y.mean() + z[test] @ b, b[-1] / sd[-1] if sd[-1] > 1e-12 else 0
+
+
 def forecast(x, change, dates):
     """Leave a date out; predict change from the previous wearer opening."""
     pred = np.empty_like(change)
     slopes = {}
     for day in sorted(set(dates)):
         test = dates == day
-        train = x[~test]
-        sd = train.std(axis=0)
-        z = np.divide(x - train.mean(axis=0), sd, where=sd > 1e-12, out=np.zeros_like(x))
-        y = change[~test]
-        b = np.linalg.solve(z[~test].T @ z[~test] + 10 * np.eye(x.shape[1]),
-                            z[~test].T @ (y - y.mean()))
-        pred[test] = y.mean() + z[test] @ b
-        slopes[day] = b[-1] / sd[-1] if sd[-1] > 1e-12 else 0
+        pred[test], slopes[day] = ridge(x, change, test)
     return pred, slopes
 
 
@@ -229,16 +264,14 @@ def blend_bound(x, change, dates):
           f"common={pooled[0]-pooled.min():.4f} by-date={pooled[0]-daily.min(axis=1).mean():.4f}")
 
 
-def score(label, rows, details=False, primary=False):
+def report(label, rows, base, pred, slopes, details, primary=False, fixed=False):
     dates = np.array([r.date for r in rows])
     days = sorted(set(dates))
-    if len(days) < 2:
-        print(f"{label}: insufficient dates")
+    if not days:
+        print(f"{label}: no scored turns")
         return
     x = np.array([[*r.history, r.cue.span] for r in rows])
     change = np.array([r.target.span - r.previous.span for r in rows])
-    base, _ = forecast(x[:, :-1], change, dates)
-    pred, slopes = forecast(x, change, dates)
     errors = abs(np.column_stack((change, base - change, pred - change)))
     per_day = np.array([errors[dates == day].mean(axis=0) for day in days])
     persistence, history, cue = per_day.mean(axis=0)
@@ -253,43 +286,179 @@ def score(label, rows, details=False, primary=False):
           f"{sum(len(c.times) for c in calls)} marked clicks; "
           f"{sum(r.intervening for r in rows)} with intervening starts; "
           f"repeat closer than cue on {sum(errors[:, 0] < errors[:, 2])}/{len(rows)}")
-    blend_bound(x, change, dates)
+    if not fixed:
+        blend_bound(x, change, dates)
     if details:
-        print("date prev cue next lag_ms interleaved observed_ms history_ms cue_ms abs_history abs_cue")
+        print("date prev cue next lag_ms interleaved observed_ms history_ms cue_ms abs_history abs_cue"
+              + (" repeat_ms abs_repeat" if fixed else ""))
         for i, r in enumerate(rows):
             lag = (r.target.start - r.cue.times[4]) / (SECOND / 1000)
             print(r.date, r.previous.row, r.cue.row, r.target.row, f"{lag:.4f}",
                   int(r.interleaved), f"{r.target.span:.4f}", f"{x[i, 0]+base[i]:.6f}",
-                  f"{x[i, 0]+pred[i]:.6f}", f"{errors[i, 1]:.6f}", f"{errors[i, 2]:.6f}")
-    if primary:
+                  f"{x[i, 0]+pred[i]:.6f}", f"{errors[i, 1]:.6f}", f"{errors[i, 2]:.6f}"
+                  + (f" {x[i, 0]:.4f} {errors[i, 0]:.4f}" if fixed else ""))
+    if primary or fixed:
         for day, (p, h, c) in zip(days, per_day):
             print(f"{day} n={sum(dates == day)} repeat={p:.4f} history={h:.4f} "
                   f"cue={c:.4f} gain={h-c:+.4f} slope={slopes[day]:+.4f}")
+        if len(days) < 2:
+            return
         gains = per_day[:, 1] - per_day[:, 2]
         flips = [np.mean(signs * gains) for signs in product((-1, 1), repeat=len(days))]
         print(f"date flips: {sum(v >= gain-1e-9 for v in flips)}/{len(flips)} at least as favorable")
+        if fixed:
+            for i, day in enumerate(days):
+                p, h, c = np.delete(per_day, i, axis=0).mean(axis=0)
+                print(f"omit {day}: MAE {p:.4f}/{h:.4f}/{c:.4f} gain={h-c:+.4f}")
+            return
         challenge(rows, x, change, dates, gain, history)
         for day in days:
             score(f"omit {day}", [r for r in rows if r.date != day])
 
 
+def score(label, rows, details=False, primary=False):
+    dates = np.array([r.date for r in rows])
+    if len(set(dates)) < 2:
+        print(f"{label}: insufficient dates")
+        return
+    x = np.array([[*r.history, r.cue.span] for r in rows])
+    change = np.array([r.target.span - r.previous.span for r in rows])
+    base, _ = forecast(x[:, :-1], change, dates)
+    pred, slopes = forecast(x, change, dates)
+    report(label, rows, base, pred, slopes, details, primary)
+
+
+def links(left, right, calls):
+    """Align corresponding arrivals using gaps and offsets alone, before role checks."""
+    bins = defaultdict(list)
+    for a, b in product(calls[left], calls[right]):
+        if min(len(a.times), len(b.times)) >= 5 and alike(a, b):
+            bins[(a.start - b.start + SECOND // 2) // SECOND].append((a, b))
+    sizes = Counter({k: len(v) for k, v in bins.items()})
+    peaks = sizes.most_common(2)
+    if not peaks or peaks[0][1] < 5 or (len(peaks) > 1 and peaks[0][1] == peaks[1][1]):
+        print(left, right, "no anchor; matches", sum(sizes.values()))
+        return {}
+    offset, count = peaks[0]
+    degree = Counter(c for pair in bins[offset] for c in pair)
+    paired = {a: b for a, b in bins[offset] if degree[a] == degree[b] == 1}
+    displaced = [sizes[offset + i] for i in range(-10, 11) if i]
+    print(left, right, "matches", sum(sizes.values()), "bin", offset, "peak", count,
+          "unique", len(paired), "displaced", *displaced)
+    return paired
+
+
+def audit_pairs(rows, cohort, calls, sensors, disputed, details):
+    """Retrospective checks. No change to the forecast sample or inputs."""
+    stages = ("linked", "other-wearer", "triple", "roles-order", "clean", "motion", "margin")
+    passed = {stage: set() for stage in stages}
+    collisions = {tag: competing(group) for tag, group in calls.items()}
+    for day, tags in cohort.items():
+        for left, right in combinations(views(tags), 2):
+            match = links(left, right, calls)
+            if left != tags[0]:
+                continue  # show every pair, but score only the designated recorder
+            for r in rows:
+                if r.date != day or r.cue not in match:
+                    continue
+                p, c, t = r.previous, r.cue, r.target
+                a, b, d = (match.get(call) for call in (p, c, t))
+                if details:
+                    print("link", day, left, p.row, c.row, t.row, right,
+                          *(f"{v.row}:{v.role}" if v else "-" for v in (a, b, d)),
+                          "disputed" if b.row in disputed else "unflagged")
+                passed["linked"].add(c)
+                if b.role != 1 or b.row in disputed:
+                    continue
+                passed["other-wearer"].add(c)
+                if not a or not d:
+                    continue
+                passed["triple"].add(c)
+                if not (a.role == d.role != 1 and a.start < b.start < d.start
+                        and a.rec == b.rec == d.rec):
+                    continue
+                passed["roles-order"].add(c)
+                if any((u, v.row) in collisions[tag] for tag, group in
+                       ((left, (p, c, t)), (right, (a, b, d))) for v in group for u in v.times[:5]):
+                    continue
+                passed["clean"].add(c)
+                if right not in sensors or (other := movement(sensors[right], b.start)) is None:
+                    continue
+                passed["motion"].add(c)
+                # Integer comparison to avoid rounding a near-threshold difference.
+                length = t.start - p.start
+                excess = ((c.start - b.start) * length - (p.start - a.start) * (t.start - c.start)
+                          - (t.start - d.start) * (c.start - p.start))
+                print("timing", day, p.row, c.row, t.row, "vs", a.row, b.row, d.row,
+                      f"margin_ms={1000*excess/(SECOND*length):.6f}",
+                      "depth/pitch/change on each tag", *(f"{v:.6f}" for v in r.history[-4:] + other))
+                if excess > TOL * length:
+                    passed["margin"].add(c)
+    print("two tags:", len(rows), "turns;", *(f"{s}={len(v)}" for s, v in passed.items()))
+    for day, tags in cohort.items():
+        print(day, sum(r.date == day for r in rows), "turns;",
+              *(sum(c.rec[2:6] == tags[0] for c in v) for v in passed.values()))
+    return passed["margin"]
+
+
+def collect(label, cohort, index, inputs, details):
+    calls, sensors, disputed = inputs
+    chosen = [c for tags in cohort.values() for c in calls[tags[index]]]
+    print(f"{label}: {len(chosen)} calls, {sum(len(c.times) for c in chosen)} clicks, "
+          f"{len({c.rec for c in chosen})} REC, {sum(c.role == 1 for c in chosen)} wearer")
+    rows, log = [], {}
+    for day, tags in cohort.items():
+        cases, decisions = select(day, tags[index], calls, sensors, disputed)
+        rows.extend(cases)
+        log.update(decisions)
+        print(day, tags[index], len(decisions), "other starts:", len(cases), "scored")
+    print("dispositions:", sorted(Counter(log.values()).items()))
+    if details:
+        for row, decision in sorted(log.items()):
+            print("cue", row, decision)
+    return rows
+
+
+def sample(root, label, cohort, source, details):
+    inputs = read_inputs(root, cohort, source, audit=True)
+    calls, _, disputed = inputs
+    print(label, sum(map(len, calls.values())), "calls;", len(disputed), "disputed wearer rows")
+    rows = collect("selected", cohort, 0, inputs, details)
+    paired = audit_pairs(rows, cohort, *inputs, details) if source == DIALOGUES else set()
+    return rows, paired
+
+
+def transfer(root, details):
+    train, _ = sample(root, "development", TAGS, DIALOGUES, details)
+    later, paired = sample(root, "spent", SPENT, DIALOGUES, details)
+    extra, _ = sample(root, "S14", EXTRA, RETAGGED, details)
+    if len(train) != 114:
+        raise ValueError("Unexpected change to the training set")
+    rows = train + later + extra
+    test = np.arange(len(rows)) >= len(train)
+    x = np.array([[*r.history, r.cue.span] for r in rows])
+    change = np.array([r.target.span - r.previous.span for r in rows])
+    base, _ = ridge(x[:, :-1], change, test)
+    pred, slope = ridge(x, change, test)
+    print(f"fixed cue slope={slope:+.6f}")
+    for label, cases, part in (("spent", later, slice(len(later))),
+                               ("S14", extra, slice(len(later), None))):
+        report(label, cases, base[part], pred[part], {r.date: slope for r in cases},
+               details, fixed=True)
+    # Descriptive subset of the same predictions; no re-fitting or extra trials.
+    keep = [i for i, r in enumerate(later) if r.cue in paired]
+    if keep:
+        subset = [later[i] for i in keep]
+        report("paired within spent", subset, base[keep], pred[keep],
+               {r.date: slope for r in subset}, False, fixed=True)
+
+
 def main(root, details):
-    calls, sensors, disputed = read_inputs(root)
+    inputs = read_inputs(root)
+    calls, _, disputed = inputs
     print(f"development: {sum(map(len, calls.values()))} calls; {len(disputed)} disputed wearer rows")
     for label, index in [("primary", 0), ("alternate", -1)]:
-        rows, log = [], {}
-        selected = [c for tags in TAGS.values() for c in calls[tags[index]]]
-        print(f"{label}: {len(selected)} calls, {sum(len(c.times) for c in selected)} clicks, "
-              f"{len({c.rec for c in selected})} REC, {sum(c.role == 1 for c in selected)} wearer")
-        for day, tags in TAGS.items():
-            cases, decisions = select(day, tags[index], calls, sensors, disputed)
-            rows.extend(cases)
-            log.update(decisions)
-            print(day, tags[index], len(decisions), "other starts:", len(cases), "scored")
-        print("dispositions:", sorted(Counter(log.values()).items()))
-        if details:
-            for row, decision in sorted(log.items()):
-                print("cue", row, decision)
+        rows = collect(label, TAGS, index, inputs, details)
         score(label, rows, details, index == 0)
         if index == 0:
             score("lag >250 ms", [r for r in rows if r.target.start - r.cue.times[4] > SECOND // 4],
@@ -301,5 +470,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path, help="directory containing S01/ and S06/")
     parser.add_argument("--details", action="store_true", help="show row decisions and errors")
+    parser.add_argument("--transfer", action="store_true", help="audit pairs and test later dates; needs S14")
     args = parser.parse_args()
-    main(args.root, args.details)
+    if args.transfer:
+        transfer(args.root, args.details)
+    else:
+        main(args.root, args.details)
