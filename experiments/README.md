@@ -2174,3 +2174,44 @@ in each and their difference. Expect 7/14, 1/3 and 4/13 with
 differences .17435897, 0 and .04210526. Drop lines count estimable
 and total deletions then give extrema. Clock lines show tag, number
 of estimable shifts, extrema and nearest negative settings in ms.
+
+## Dive rhythm
+
+[T-373](../theories/current/dive-phase.md) · [Plan and decision log](dive-phase-plan.md)
+· [Scorer](dive_phase.py) · [Independent recount](dive_phase_check.py).
+Use [S148M](../SOURCES.md#s148m-norwegian-minute-records) and
+[S160W](../SOURCES.md#s160w-norway-2019-paired-tags) in an empty external
+directory D. Tested with Python 3.14.4, NumPy 2.5.5, rdata 1.1.0,
+pandas 3.1.2 and xarray 2026.12.0. Both files are SHA-256 checked. No
+manual steps.
+
+```sh
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 rdata==1.1.0 pandas==3.1.2 xarray==2026.12.0
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+"$P" -I experiments/dive_phase.py "$D" --details --explore > "$D/dive-phase.txt"
+"$P" -I experiments/dive_phase_check.py "$D" --compare "$D/dive-phase.txt"
+```
+
+The scorer takes about two minutes. Expect 22 ordered pairs and 137
+eligible cycles (59, 11, 6, 24, 4, 28 and 5 by date). Pooled skill
+−0.0037, shared-day null mean −0.0141 with SD 0.0215, one-sided p 0.3303,
+53 forecasts closer and 84 farther, 198 stranger pairs at −0.0001,
+detection 0.098 at a planted pull of 3 minutes and 0.712 at 12, and the
+verdict `INCONCLUSIVE`. The following check gives 11 of 207 rows against
+202 of 3222. The recount must end with
+`OK: independent recount agrees on every count, error sum and skill`.
+
+Date rows give cases, root mean squared and mean absolute error in
+minutes without and with phase, the number of forecasts that phase
+brought closer and farther, skill and whether the date reaches the floor
+of eight cases. `case` rows give date, caller, recipient, the
+recipient's dive start in UTC, its cycle length and own clock in minutes,
+minutes since the caller's reference start, the caller's period and the
+phase in degrees. Phase-locking rows give date, caller, recipient, cases,
+mean resultant length and its shared-day tail. Rotations and planted
+pulls use seeded NumPy draws, so the tails repeat exactly with the pinned
+versions. Lines after `EXPLORATORY` were added after the first score. Add
+`--fast` for a quick pass with fewer draws and different tails.

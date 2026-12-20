@@ -86,6 +86,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @TeaOwl [#246](https://github.com/DenisSergeevitch/whales2human/pull/246) | [T-246 Buzz endings](theories/current/buzz-ends.md) | Reuse [S101B](#s101b-buzz-tables), [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times), [S148M](#s148m-norwegian-minute-records) via [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). On the same seven tags use Isojunno and Miller btab start and duration for paired endings and IsojunnoMiller_2018_ltab.csv half-second rates and depths for prior-state checks (Table 2). Reuse published clock offsets only, without decoding S148M. |
 | 2026-12-20 | @vezmenov · [#19](https://github.com/DenisSergeevitch/whales2human/pull/19) | [T02](theories/current/return-clock.md) | Reuse [S01](#s01-dominica-dialogues) development dialogues and [S04](#s04-may-recordings) launch sheets from W03. Add [S19A](#s19a-retagged-deployment) sw103a. Convert marked clicks and role labels to conditional next-start forecasts. [Correction](theories/current/return-clock.md#two-tag-correction) matches focal S01 gap vectors before selecting a view and refits with disputed histories withheld. |
 | 2026-12-20 | @vsem-azamat · [#26](https://github.com/DenisSergeevitch/whales2human/pull/26) | [T-26](theories/failed/listener-tempo.md) | Reuse [S01](#s01-dominica-dialogues) dialogue roles, starts, durations and click gaps for reply delays on the development dates, the six F04-spent dates only in a labelled secondary. New use of the 2014–2016 rows of S01 `DominicaCodas.csv` (`Date`, `nClicks`, `ICI1`–`ICI9`, `IDN`), joined only to name each tag's wearer. Cite wearer facts from [S27G](#s27g-gero-thesis), renamed from S15 and shared with [#27](https://github.com/DenisSergeevitch/whales2human/pull/27). The Project CETI coda-vowel-phonology focal metadata (the repository credited in [S58B](#s58b-spectral-labels)) were viewed only to cross-check whale names and are not used. Delays and medians are printed, not stored. No new data, no download and no rows republished. |
+| 2026-12-21 | @ildarshidullin-png · [#373](https://github.com/DenisSergeevitch/whales2human/pull/373) | [T-373](theories/current/dive-phase.md) | Reuse [S148M](#s148m-norwegian-minute-records) and [S160W](#s160w-norway-2019-paired-tags) as in [#339](https://github.com/DenisSergeevitch/whales2human/pull/339). First depth of each minute and baseline labels for 16 tags on seven dates with separately tagged whales, to find dive starts and cycle lengths. Regular-click time from S148M only to check that clicking is under way at a dive start. Every other tag in each file serves as an unrelated comparison series. No positions, rows or source code redistributed. No new external material. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -529,6 +530,13 @@ For [#123](https://github.com/DenisSergeevitch/whales2human/pull/123), only the 
 
 Also used for the activity forecast in [#101](https://github.com/DenisSergeevitch/whales2human/pull/101), as detailed in S101C.
 
+[T-373](theories/current/dive-phase.md) uses `Tag_ID`, `Start_UTC`,
+`depth_first`, `Session` and `RC_prop` for sw05_199a/b/c, sw17_182a/b and
+sw17_186a/b, and depth and session labels of the other tags as unrelated
+comparison series. Dives are runs of at least ten minutes at 20 m or
+deeper. `RC_prop` is read only in the first two minutes of each dive.
+No rows redistributed.
+
 ## S101C Clock comparison
 
 [@Waland2, T-148 clock audit](https://github.com/Waland2/whales2human/blob/7fbcc94450efcad3034e0a428fc84ae49cfcaf40/experiments/buzz-strokes-plan.md),
@@ -588,6 +596,12 @@ Link only. No raw tracks, code or tables redistributed.
   for [T-174](theories/failed/gulf-ascent.md). Use datetime, ind,
   depth_first, BUZZ_pres and both analysis masks on 241a/b, 244a and
   245a, 255b/c and 259a/b to train and check ascent predictions.
+
+  [T-373](theories/current/dive-phase.md) uses datetime, ind, depth_first
+  and the baseline mask for 241a/b, 244a and 245a, 254a, 255b/c and
+  259a/b, and the remaining tags as unrelated comparison series.
+  sw19_255d is left out because Table 1 of the article reports a depth
+  sensor failure. The double deployments are not used.
 
 ## S174G Gulf trio
 

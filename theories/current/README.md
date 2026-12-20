@@ -16,5 +16,6 @@ These are open questions. Each page proposes a test. No result has been counted 
 | [T-158 · Same or different caller](partner-switch.md) | Compare replies to similar openings from two independently localized senders for the same recipient. |
 | [T03 · May waveform audit](may-boundaries.md) | A search missed a marked continuation. Test recovery on independently localized calls. |
 | [T-246 Buzz endings](buzz-ends.md) | New simultaneous tags with measured arrivals and enough matched endings in both directions. |
+| [T-373 · Dive rhythm](dive-phase.md) | About ten times more baseline dive cycles on paired tags, or positions for both whales. The frozen test could not detect even a 12-minute pull per cycle. Following within three minutes is capped at one dive start in five. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
