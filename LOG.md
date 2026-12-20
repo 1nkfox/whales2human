@@ -11,6 +11,7 @@
 | T01 | [Dive intentions](theories/current/dive-intention.md) | A new encounter with two identifiable whales and movement recorded before the cue | Unclaimed · [check PRs](https://github.com/DenisSergeevitch/whales2human/pulls?q=is%3Apr+is%3Aopen+T01) |
 | T02 | [A shared change of rhythm](theories/current/shared-rhythm.md) | An independently assigned pair where the earlier rhythm predicts the change before either new call | Unclaimed · [check PRs](https://github.com/DenisSergeevitch/whales2human/pulls?q=is%3Apr+is%3Aopen+T02) |
 | T03 | [Where a call ends](theories/current/endings.md) | An independently annotated recording that separates a real ending from an annotation boundary | Unclaimed · [check PRs](https://github.com/DenisSergeevitch/whales2human/pulls?q=is%3Apr+is%3Aopen+T03) |
+| T-49 | [Drawing level](theories/current/convergence.md) | Compare with continuing both trajectories and measure the recipient’s own contribution on new paired tags. | @weals-theater · [#49](https://github.com/DenisSergeevitch/whales2human/pull/49) |
 
 Before a PR merges, the draft PR is the live ownership record. Put the track ID at the start of its title. Two contributors may deliberately test the same claim independently. Link the related work and say how the samples differ.
 
@@ -38,3 +39,4 @@ Add one dated row per PR. Use the actual PR link and owner. Preserve earlier row
 | Date | ID | Owner | PR | Prediction or change | Evidence and comparison | Decision and next step | Sources |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-20 | [Agent workflow](.agents/skills/autoresearch/SKILL.md) | @DenisSergeevitch | Direct maintainer update | Bundle autoresearch and replace the soft cover | The starter delegates scientific decisions and one PR to the contributor's agent. The lossless cover has two image pixels per display pixel. | No finding changed. The three research tracks remain open. | [S11](SOURCES.md#s11-cover), [S12](SOURCES.md#s12-autoresearch) |
+| 2026-12-20 | [T-49](theories/current/convergence.md) | @weals-theater | [#49](https://github.com/DenisSergeevitch/whales2human/pull/49) | Do five fast clicks predict a smaller depth difference five seconds later? | 127 forecasts on three dates. Mean absolute error 0.647 m vs 0.671 m from matched history and 0.445 m from linear motion. | Inconclusive. Removing one date reverses the saving. Test independently assigned recipients on new pairs. | S01, S06, S-Assayag |
