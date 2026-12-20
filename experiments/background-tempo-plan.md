@@ -73,3 +73,14 @@ and ask the separate question below. Preserve both answers.
   waveform screen applied to the most recent older A and B target.
   Report a concrete win and loss, data attrition, and independently
   check joins and scores. No silence or response claims.
+
+## Recount before the new test
+
+Found 1,018 pairs but 897 distinct target rows. The reported gains
+reproduce (+.0074877 vs +.0000713). Keep the first plan. For the
+new unit stop at any invalid or contested prior start even within
+the half-second buffer. Count all nonfocal roles as A. Retain the
+literal role for the one-role sensitivity. Use a single shared
+training fit for all three later dates. Report deleting each
+test date or file at fixed fits plus initial refits without each
+date. Controls and subset scores reuse primary predictions.
