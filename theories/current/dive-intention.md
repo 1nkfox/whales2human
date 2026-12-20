@@ -4,6 +4,8 @@
 
 [W02](../../discoveries/dive.md) tested the caller after it was already submerged. [F02](../failed/descent-command.md) shows why even a listener whose depth is nearly constant might already be turning. A useful next test needs observations before departure.
 
+[T01 pitch cycles](../failed/pitch-cycles.md) tested ongoing movement. A fast opening failed to predict more regular pitch in the next ten-second window. The separate date had no eligible fast opening. The departure test below remains open.
+
 ## Proposed test
 
 - Find independently identifiable callers and listeners with synchronized clocks and movement records. Document the uncertainty in role and propagation time. Use an existing observational recording.
