@@ -413,6 +413,44 @@ probabilities in the order of the forecast table. Donors are
 alphabetical excluding the recipient. All source hashes checked
 by the script for the input CSV.
 
+## Movement toward a buzz
+
+[T-163](../theories/failed/buzz-layer.md) · [plan](buzz-layer-plan.md) ·
+[Wensveen et al., S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+
+From the repo root with Python 3.14 (tested on 3.14.6). Store the
+original file and detailed output outside the checkout. No manual
+pairing. The first run checks the SHA-256 before reading the R data.
+The two rdata warnings about POSIXct and POSIXt are expected. It
+returns Unix seconds, checked against attachment times and minute steps.
+
+```sh
+D="$(mktemp -d)"
+curl -fLsS https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+python3.14 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 pandas==3.1.2 rdata==1.1.0 pyreadr==0.5.9
+"$P" -I experiments/buzz_layer.py "$D/Supplementary_data.Rdata" --details > "$D/layer.txt"
+head -n 52 "$D/layer.txt"
+"$P" -I experiments/buzz_layer_check.py "$D/Supplementary_data.Rdata" "$D/layer.txt"
+```
+
+The [scorer](buzz_layer.py) prints exclusions and squared errors in
+m². Expect 1,737 forecasts, 778 buzz minutes, H 1286.462786,
+C 1323.685817, F 1328.552055, saving −4.866237 and rotation tail .565.
+Omit `--details` for summaries alone. In the final CSV, `b,i` identify
+the recipient tag and R row name, `a,j` the source tag and cue row.
+`gap` is seconds since the cue bin ended. `clear` excludes overlapping
+recipient buzz starts. `s` is the direction to the layer, `y` the
+observed depth change, `p` the estimated buzz probability and `u`
+the signed correction before scaling. Negative `saved` marks a loss.
+
+The [second implementation](buzz_layer_check.py) uses pyreadr, integer
+tenths of seconds, forward joins from A and augmented least squares.
+It checks every match and primary forecast against the saved output,
+then prints the four deletion and two timing checks. Expect
+`All primary matches and forecasts verified`.
+
 ## Spectral entry test
 
 [Plan](spectral-entry-plan.md) · [analysis](spectral_entry.py) · [results](../theories/current/spectral-entry.md).

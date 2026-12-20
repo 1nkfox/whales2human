@@ -14,5 +14,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [W03 · Similar waves establish a direct path](vertical-order.md) | A high-correlation match exceeded the full array travel time. | Screen assignments against physical bounds before scoring responses. |
 | [T-82 · Today’s companion predicts later rhythm](later-repertoire.md) | The early advantage reversed, even in the same unit. | Check repeated short lags against both animals’ histories. |
 | [T-95 · Other whales’ recent feeding buzzes improve a forecast](shared-foraging.md) | Error increased on two of three recipients and overall. | Independent tag clocks and a full minute between donor data and target. |
+| [T-163 · Swim toward the depth of a feeding buzz](buzz-layer.md) | Three of four pairs lost accuracy. Even the best common positive adjustment could not help overall. | Check the direction before the buzz and compare both whales’ motion. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
