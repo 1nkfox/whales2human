@@ -1,6 +1,6 @@
 # T02 · A missed slow click can look like a pause
 
-**Only one potential warning survived even a generous count.**
+**There was no warning in any of the seven later forecasts.**
 We asked if a second male's slow click just before another's next
 expected click predicted a delay. In five reserved minutes there
 were seven forecasts and **no warnings** under the fixed rule.
@@ -98,6 +98,18 @@ time. Times below are seconds on the availability clock.
 | Later | 314766 | none | no same-band pair in window |
 | Later | 510762 | +26 ms | five samples near full scale on one phone |
 
+## Could a different filter produce five warnings?
+
+| Later screen | Number of warnings | Interpretation |
+| --- | ---: | --- |
+| Fixed rule | 0 in 7 decisions | Forecasts scored above |
+| Relax correlation and spacing agreement within a band, retain clipping exclusion | At most 0 | Search over possible subsets |
+| Also admit peaks near full scale | At most 1 | Search over possible subsets |
+
+The last two rows are bounds on possible counts. Neither adds
+a decision to the first row. The second row is a review check
+using the same veto on all three peaks.
+
 Dropping the correlation, agreement and clipping filters leaves
 16 and 59 paired marks agreeing on band. Enumerate **every** pair
 of these marks in the same band 2–4 s apart with complete history
@@ -106,7 +118,7 @@ subset of this list must use one of those prefixes. Ten pilot and
 28 later prefixes are possible. Zero and one respectively admit
 even a single other-band mark in the cue interval.
 
-The sole later opportunity uses 4743.220 and the clipped 4745.927 s
+Only the last row admits a triple. It uses 4743.220 and 4745.927 s
 as B history. The putative A at 4747.511 s has a stronger correlation
 at half the chosen spacing on **both** phones (.199 vs .151 and
 .208 vs .197). Without requiring complete follow-up three more

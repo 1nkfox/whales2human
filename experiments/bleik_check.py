@@ -57,6 +57,11 @@ def audit(wav, log, start, duration):
             truth.append(tuple(map(int, p[3:8])))
     assert main == all_pairs
     check, upper, flags, outside = [], 0, 0, 0
+    clean_flags = 0
+
+    def unsaturated(t):
+        return all(x[2] == 0 for x in wide[t])
+
     for u, t in combinations(sorted(wide), 2):
         band = wide[t][0][0]
         if wide[u][0][0] != band or not (4200 <= t-u <= 8400) or t < 23226:
@@ -71,6 +76,8 @@ def audit(wav, log, start, duration):
         upper += 1
         if candidates:
             flags += 1
+            if unsaturated(u) and unsaturated(t) and any(map(unsaturated, candidates)):
+                clean_flags += 1
             for s in candidates:
                 print("possible", start, u, t, s, "near-scale counts",
                       [int(x[2]) for x in wide[t]], "half, full correlations",
@@ -88,6 +95,9 @@ def audit(wav, log, start, duration):
                   [(round((s-due)/2.1, 2), round(float(min(a[5], b[5])), 2))
                    for s, (a, b) in wide.items() if a[0] == band and issue < s <= end])
     assert sorted(check) == sorted(truth)
+    print("fixed warnings, relaxed ceiling keeping the clipping veto, fully relaxed ceiling",
+          sum(v[-1] for v in check), clean_flags, flags)
+    assert (sum(v[-1] for v in check), clean_flags, flags) == (0, 0, int(start == 4500))
     print("verified pairs, passes, decisions, upper prefixes, flags, extra flags beyond end",
           len(main), len(tight), len(check), upper, flags, outside)
 

@@ -157,3 +157,11 @@ to show how the clip boundary matters. Leave the fixed scores
 unchanged. Check if nominally empty trials could all be caused by
 the screen, including paired lower-confidence events, with no
 attempt to assert the cause of any particular gap.
+
+## Review of the clipping exclusion
+
+Following [review](https://github.com/DenisSergeevitch/whales2human/pull/382#pullrequestreview-6432846981)
+also count possible triples with the original near-full-scale
+exclusion left on all three peaks. This bound was known from the
+single candidate's five near-scale samples. Keep it separate from
+the scored rule. No detector, prediction or outcome changed.
