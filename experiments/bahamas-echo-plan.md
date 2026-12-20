@@ -82,3 +82,17 @@ A loss rejects the update. A failed gate leaves an evidence gap.
 Verify cases from the source with a separate calculation. Reproduce
 from clean inputs with python3 -I experiments/bahamas_echo.py and
 an external data directory. No raw tracks or locations in the PR.
+
+## Before the lag test · #185
+
+The short WAV patches matched the soundtrack with correlations .670 and
+.691 at offsets differing by 37 samples. The initial loader found 4,467
+candidate peaks and 12,276 pairs. No echo or lag scores yet. Use a
+1 ms grid for peak proposal, zero-based file time rounded to the
+nearest chart second for the proposed direct path. Center direct
+snippets on the selected millisecond. Use correlation maxima within
+the stated return amplitude range. Use the same candidate pair times
+for the displaced waveform control. For same polarity allow the same
+amplitude limits. Apply rotations to expected delays only within each
+track, retain all observed echo times. Report effects of one more
+decimal of timing precision only if original event times are found.
