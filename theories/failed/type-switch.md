@@ -8,7 +8,9 @@ kept its type. Adding A's switch to B's history and the shared bout state
 over dates. A placebo using A's *next* coda, which B could not yet have heard,
 scored higher on the planned date average. That edge comes from an 8-case
 date, and pooled over cases both cue and placebo lose. The 2023 birth encounter shows a raw
-association, but more than half of it also appears with that placebo.
+association. A weaker association also appears with that placebo. This is
+consistent with shared bout state but does not show it, because A's next coda
+can itself respond to B.
 
 @Takexito · [PR #135](https://github.com/DenisSergeevitch/whales2human/pull/135) · [Plan, frozen before scoring](../../experiments/type-switch-plan.md) ·
 [analysis](../../experiments/type_switch.py) ·
@@ -91,8 +93,9 @@ usually because B called twice in a row.
 | Without 2015-03-02 | > 0 | −0.0031 |
 
 The verdict is **refuted**. The decisive condition is that the cue's own
-date-mean gain is at most zero. The placebo condition also fails as planned,
-but it is fragile. 2014-04-16, with 8 cases, gives the placebo +0.174 bits.
+date-mean gain is at most zero. That condition does not depend on the
+placebo. The placebo condition also fails as planned, but it is fragile, and
+it does not identify a cause (see below). 2014-04-16, with 8 cases, gives the placebo +0.174 bits.
 Pooled over cases the placebo is −0.0217 and the cue −0.0059. Neither one helps. One date (2015-03-02) supplies 68% of
 the cases. There, B switched 26% of the time after A switched and 24% after A
 kept its type.
@@ -117,12 +120,35 @@ it missed the +0.005 floor and lost to the placebo, so it also fails.
   - The frozen forecast gained only +0.0031 bits (95% bootstrap over 17
     recordings −0.0004 to +0.0087). Gains were positive in 9 of 17 recordings.
   - A post-hoc check that was not in the plan: on the 284 cases with a future
-    A coda, the cue's log OR was +0.70 and the placebo's +0.42. Most of the
-    association is therefore shared state, not something B could have heard.
+    A coda, the cue's log OR was +0.70 and the placebo's +0.42. The placebo
+    association is consistent with shared bout state, but it does not show
+    how much of the cue's association is shared state. The first version of
+    this page said "most of the association is therefore shared state". That
+    claim is withdrawn, for the reasons below.
   - This is one encounter.
 - **Six later S01 dates (spent by F04, sensitivity only).** 93 cases, gain
   +0.0057 bits, but the log OR was −0.32 (rotation tail 0.87). The direction
   disagrees with S05.
+
+## What the future placebo can and cannot show
+
+A's "future" coda is A's first coda that starts at or after the start of
+`X_B`. A may therefore be answering B. It can even begin and end while B is
+still clicking. If B's switch makes A's next coda more likely to switch, the
+placebo is associated with B's outcome without any shared drift. The arrow
+then runs from B to A, which is the reverse of the tested direction. Two
+log odds ratios computed separately are also not additive shares of one
+association. So +0.42 against +0.70 does not mean that 60% of the link is
+shared state.
+
+The frozen plan reads a placebo that gains as much as the cue as "shared state
+explains the link". That reading is too strong, and this page no longer uses
+it. The planned decision rule is applied unchanged. Condition 4 still counts
+as failed. The verdict does not depend on it, because condition 1 fails
+first. What remains is narrower. On these data, the heard cue did not
+forecast better than a coda B could not have heard. Shared state and
+reply-to-B both remain open explanations for the S05 association, and so
+does a real effect of A on B.
 
 ## Independent check
 
@@ -159,6 +185,8 @@ The logistic gains were not reimplemented.
 ## Next decisive test
 
 Use new encounters with independently localized callers, for example other
-CETI 2023 recordings with Haifa-style annotation on different days. Pre-register the
-placebo as a primary comparison. A real contagion should make the
-heard cue beat A's future coda on each new day.
+CETI 2023 recordings with Haifa-style annotation on different days. Pre-register a
+control that B's own outcome cannot cause, for example A's switches at a
+matched position in another recording from the same day.
+Keep the future placebo too, but only as a secondary check. A real contagion
+should make the heard cue beat these controls on each new day.
