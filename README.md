@@ -38,7 +38,7 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20 in [#150](https://github.com/DenisSergeevitch/whales2human/pull/150). No discovery changed. [Peak timing](theories/current/peak-position.md) improved a forecast slightly, but rotating the cues helped more. A [companion forecast](theories/failed/later-repertoire.md) in [#82](https://github.com/DenisSergeevitch/whales2human/pull/82) improved in 2005 and lost on later dates. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) and [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) stand.*
+*Reviewed 2026-12-20 in [#150](https://github.com/DenisSergeevitch/whales2human/pull/150). No discovery changed. [Peak timing](theories/current/peak-position.md) improved a forecast slightly, but rotating the cues helped more. The [short lead test](theories/current/close-lead.md) in [#87](https://github.com/DenisSergeevitch/whales2human/pull/87) had two close cases supported by human marks. A [companion forecast](theories/failed/later-repertoire.md) in [#82](https://github.com/DenisSergeevitch/whales2human/pull/82) improved in 2005 and lost on later dates. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) and [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) stand.*
 
 ## How to join the research
 
