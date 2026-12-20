@@ -362,6 +362,30 @@ Expect 72 pairs, four close forecasts at 26.455 ms MAE before and
 after shifting, 26/30 wider forecasts scored. Zero pairs on the other
 dates or with reversed channels.
 
+## Sparring level
+
+[T-195](../theories/failed/sparring-level.md) · [Plan](sparring-level-plan.md) ·
+[S130](../SOURCES.md#s130-mauritius-sparring). Use an empty external D,
+Python 3.14.8 and curl from the repository root.
+
+```sh
+curl -fsSL --retry 2 https://arxiv.org/pdf/2609.12593v1 -o "$D/berkenbaum.pdf"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 pypdf==7.4.2
+"$P" -I experiments/sparring_level.py "$D/berkenbaum.pdf" --details
+"$P" -I experiments/sparring_level.py "$D/berkenbaum.pdf" --bottom
+```
+
+Check scenes 3 and 8, 135 and 50 forecasts, mean absolute dB error
+1.659183 → 1.838120 weighted equally by scene. With --bottom expect
+1.892784 → 2.056275. No clear cutoffs. The two stress scenes give
+150 cases. Case lines give scene, B name, one-based A and B ends,
+B minus target, A adjustment, then residuals for last, six, reversed,
+stale, own trend and both. Equal rows count scenes. Future columns
+are B, earlier A and future A. The code checks the PDF hash and
+track totals. No manual mark changes or figures written.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).
