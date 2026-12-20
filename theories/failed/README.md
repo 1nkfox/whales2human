@@ -4,6 +4,7 @@ A failed prediction rules out a particular explanation under particular conditio
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T02 · New repeats after overlap](repeat-direction.md) | The prior match advantage exceeded the forward one. | Check both time directions and shared calls. |
 | [F01 · A fast repeat brings the other whale in](rapid-invitation.md) | Similar break rates after ordinary clicks. One apparent reply reached another buoy before the proposed cue. | Verify arrival order and compare the other whale's own pace. |
 | [F02 · A change of call initiates a dive](descent-command.md) | In two compelling examples the listener had already tilted downward. | Look for earlier cues and measure posture as well as depth. |
 | [F03 · Exactly one click remains](one-click-left.md) | In the Pacific many sequences ended on the long gap itself. | The weaker forecast of zero to two more clicks transferred better. |
