@@ -26,6 +26,7 @@ class Call:
     n: int
     gaps: tuple
     track: tuple
+    duration: str
 
     @property
     def day(self):
@@ -53,7 +54,8 @@ def read(path, source):
             if tag in TAGS:
                 n = int(row["nClicks"])
                 gaps = tuple(D(v) if (v := row.get(f"ICI{k}")) else None for k in range(1, n))
-                data[i] = Call(tag, D(row["TsTo"]), n, gaps, (row["REC"], row["Whale"]))
+                data[i] = Call(tag, D(row["TsTo"]), n, gaps, (row["REC"], row["Whale"]),
+                               row["Duration"])
     return data
 
 
@@ -311,6 +313,62 @@ def boundaries(left, right, tests, details):
                   "common prefix agrees", compare_at(seq, 0, stretch[:n]))
 
 
+def inspect_rows(left, right):
+    """Keep row-internal continuations separate from the two published scores."""
+    for i, j in ((400, 401), (401, 402), (1362, 1363)):
+        end = left[i].clicks()[-1]
+        starts = [k for k, c in right.items()
+                  if c.tag == left[i].tag and end < c.start < left[j].start]
+        print("S19A starts inside S01 interval", i, j, starts)
+    for j in (396, 3228):
+        c = right[j]
+        times = c.clicks()
+        print("duration", j, "declared/usable clicks", c.n, len(times),
+              "prefix span minus Duration", times[-1]-times[0]-D(c.duration))
+
+    # Post hoc: do the two seven-click rhythms occur elsewhere at another time?
+    ref = left[3134].clicks()+left[3135].clicks()
+    for name, pattern in (("forward", [t-ref[0] for t in ref]),
+                          ("reverse", [ref[-1]-t for t in reversed(ref)])):
+        count = local = 0
+        matches = []
+        for j, c in right.items():
+            seq = c.clicks()
+            for start in range(len(seq)-len(ref)+1):
+                count += 1
+                local += c.tag == left[3134].tag
+                if compare_at(seq, start, pattern, -seq[start]):
+                    offsets = [seq[start+k]-(ref[0]+t) for k, t in enumerate(pattern)]
+                    matches.append(j)
+                    print("pattern", name, c.tag, j, "first click", start+1,
+                          "offset range", min(offsets), max(offsets))
+        print("pattern", name, "blocks on tag/all", local, count, "matches", matches)
+
+
+def check_manifest(path, data, tests):
+    """Compare by CSV line number; the external file never enters case selection."""
+    digest = "ee783a379d4b8877cd6f3abce9f791b6db8666daa8a461b964eb21d571e71e3e"
+    if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+        raise ValueError("Check the #78 manifest at a92a3d9")
+    pending = set(tests)
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        for row in csv.DictReader(stream):
+            i = int(row["source_row"])
+            if i not in pending:
+                raise ValueError(f"Unexpected or repeated manifest row {i}")
+            pending.remove(i)
+            t = tests[i]
+            expected = Fraction(int(row["expected_numerator"]), int(row["expected_denominator"]))
+            if (row["date"] != data[i].day or row["tag"] != data[i].tag or
+                    (int(row["k"]), int(row["remaining"]), int(row["hit"])) != (t.k, t.left, t.hit) or
+                    row["control_rows"] != ";".join(map(str, t.controls)) or
+                    row["control_remaining"] != ";".join(map(str, t.remaining)) or expected != t.expected):
+                raise ValueError(f"Manifest disagrees on S19A row {i}")
+    if pending:
+        raise ValueError(f"Missing cases: {sorted(pending)}")
+    print("S19A manifest: all", len(tests), "cases agree")
+
+
 def main(args):
     a, b = read(args.dialogues, 0), read(args.retagged, 1)
     pairs = link(a, b)
@@ -344,11 +402,15 @@ def main(args):
     print("S01 all views before duplicate screen: issued/hits", len(all_tests),
           sum(t.hit for t in all_tests.values()))
     boundaries(a, b, all_tests, args.details)
+    inspect_rows(a, b)
+    if args.manifest:
+        check_manifest(args.manifest, b, y)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dialogues", type=Path)
     parser.add_argument("retagged", type=Path)
+    parser.add_argument("--manifest", type=Path, help="check the optional #78 case list after scoring")
     parser.add_argument("--details", action="store_true")
     main(parser.parse_args())
