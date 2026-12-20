@@ -678,6 +678,44 @@ Each JSON line begins with `{`. Times are elapsed seconds after the first
 click, which is omitted. The four flank IDs give previous B, next B,
 previous A and next A in that order. See [the extra comparison](masked-checks.md).
 
+## Three earlier codas
+
+[T-152](../theories/failed/dialogue-history.md) · [Plan](dialogue-history-plan.md) ·
+[Post hoc check](dialogue-history-check.md). Keep `D` outside the checkout.
+Use the S01 dialogue CSV from [Start with one file](#start-with-one-file).
+For transfer, manually download all 27 original S04 spreadsheets and the
+S05 CSV as in [Other recordings](#other-recordings), plus the S19A CSV
+below. No manual labeling. The [script](dialogue_history.py) verifies
+[launch hashes](inputs.sha256) and the [S19A hash](../SOURCES.md#s19a-retagged-deployment)
+before use. Tested with Python 3.14.7 from the repo root.
+
+```sh
+python3 -m venv "$D/dialogue-env"
+py="$D/dialogue-env/bin/python"
+"$py" -I -m pip install numpy==2.5.3 xlrd==2.0.2
+"$py" -I experiments/dialogue_history.py "$D"
+f=dswp-2014-2016-retagged-maor-2025.csv
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f -o "$D/$f"
+"$py" -I experiments/dialogue_history.py "$D" --transfer --details > "$D/dialogue.txt"
+"$py" -I experiments/dialogue_history.py "$D" --transfer --project
+```
+
+Expect 184 development, 45 transfer and 600 birth cases. Latest minus
+ordered squared error averages −.176595, −.730342 and −.210614.
+With `--project` expect −.063856, −.144594 and −.181538. All development
+and transfer dates are scored once per case within a run. Replays use
+the same data.
+
+`flow` lists first exclusions per date (missing entries are zero).
+`check` gives contributing records, cases with distinct older vectors
+and counts of invalid predictions in model order. Each `case` gives
+date, recording, three A rows oldest first, prior B row, target B row
+(one-based with header), four observed additional counts, 24 predictions
+and six squared errors in repeat, own, latest, mean, ordered, swapped
+order, possible echo flag and lag in seconds. A miss relative to latest
+has fifth error greater than third. The echo and 500 ms checks filter
+test cases only. Leave-one-record ranges keep all dates represented.
+
 ## Later repertoire
 
 [Plan](later-repertoire-plan.md) · [analysis](later_repertoire.py) · [results](../theories/failed/later-repertoire.md).
