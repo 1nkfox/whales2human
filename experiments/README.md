@@ -98,6 +98,33 @@ python3 -m venv "$D/listener-env"
 
 For a direct spot check, take dialogue rows 420, 904 and 466 on `sw15_061bprh10.mat`. Set `i = floor(10 * (TsTo + ICI1 + ICI2 + ICI3 + ICI4))`. With zero-based indices, subtract the median of pressure samples `i-4` through `i` from the median of `i+196` through `i+200`. Expect **+3.4735, +5.2650 and −4.1724 m**, respectively. A separate local recount using sliding medians, direct timestamp searches and augmented least squares matched all six sets of rows, depth changes and forecasts at printed precision. This is a calculation check on the same data. The command above runs the published analysis only.
 
+## Listener annotation audit
+
+[F05 comparisons](../theories/failed/listener-clock.md) · [plan](listener-clock-plan.md) · [script](listener_clock.py).
+Use the [listener setup](#listener-depth) with just the seven primary
+[S06 v2](../SOURCES.md#s06-depth-and-posture) files in `$D/S06` and
+[S01 dialogues](#start-with-one-file). The filenames in [inputs.sha256](inputs.sha256)
+end in `106aprh10.mat`, `114bprh10.mat`, `119bprh10.mat`, `061bprh10.mat`,
+`078aprh10.mat`, `085aprh10.mat` and `090bprh10.mat`. Keep the year prefixes.
+Add the [S19A table](../SOURCES.md#s19a-retagged-deployment) directly in D.
+Tested with Python 3.14.6, NumPy 2.5.5 and SciPy 1.18.1.
+
+```sh
+f=dswp-2014-2016-retagged-maor-2025.csv
+curl -fsSL "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f" -o "$D/$f"
+"$D/listener-env/bin/python" -I experiments/listener_clock.py "$D" --details
+```
+
+Hashes are checked before analysis. Expect 2,417 unique links, 25 rows
+with 31 extra gaps matching duration residuals, 37 S01 and 38 S19A
+forecasts, 37 each after collapsing close marks. Brier savings then
+−.00001585 and −.00033782. Each `==` starts a fresh selection.
+`residual` prints S01 row, S19A row and extra intervals in µs.
+`history change` gives both rows and the two prior (wearer, other)
+counts. CSV rows include the header, sensor samples start at zero.
+See [listener depth](#listener-depth) for the forecast and error columns.
+No manual row edits.
+
 ## Paired starts
 
 ```sh
