@@ -65,9 +65,11 @@ coverage and shared activity can still influence both series.
 No date had a second annotated tag in the selected input stream.
 No control shortage. Exclude terminal continuous time ≤10 m and
 stop 30 s before the 061b release flag at 26830 s. The four dates
-outside #362's 16 tags yield **130** covered times after other
+outside #362's first 16 tags yield **130** covered times after other
 calls, none both deep and level. These dates have prior uses in
-the project. There is no independent replication of the score.
+the project. The [later 19-tag version of #362](https://github.com/DenisSergeevitch/whales2human/pull/362#issuecomment-7895236112)
+also includes 097a and 115b. The remaining two dates contribute
+90 of the 130 times. There is no independent replication of the score.
 
 ## All five increases
 
