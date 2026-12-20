@@ -98,6 +98,22 @@ python3 -m venv "$D/listener-env"
 
 For a direct spot check, take dialogue rows 420, 904 and 466 on `sw15_061bprh10.mat`. Set `i = floor(10 * (TsTo + ICI1 + ICI2 + ICI3 + ICI4))`. With zero-based indices, subtract the median of pressure samples `i-4` through `i` from the median of `i+196` through `i+200`. Expect **+3.4735, +5.2650 and −4.1724 m**, respectively. A separate local recount using sliding medians, direct timestamp searches and augmented least squares matched all six sets of rows, depth changes and forecasts at printed precision. This is a calculation check on the same data. The command above runs the published analysis only.
 
+## T-341 · Following a turn
+
+[T-341](../theories/current/paired-turn-cue.md) · [Plan](paired-turn-cue/plan.md) · [Analysis](paired-turn-cue/turn.py) · [Check](paired-turn-cue/check.py)
+
+Use an external `D` directory and the original [S01](../SOURCES.md#s01-dominica-dialogues) and [S19A](../SOURCES.md#s19a-retagged-deployment) tables below. Put the [S06](../SOURCES.md#s06-depth-and-posture) v2 `prh10.mat` files for 14_119a/b, 15_078a/c and 15_090a/b in `$D/S06`. Tested with Python 3.14.7, NumPy 2.5.3 and SciPy 1.18.1.
+
+```sh
+F=experiments/paired-turn-cue
+S="$D/S01/sperm-whale-dialogues.csv"
+R="$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -I "$F/turn.py" "$S" "$R" "$D/S06" --details
+python3 -I "$F/check.py" "$S" "$R" "$D/S06"
+```
+
+Seven of 112 paired openings qualified. None accelerated. One recipient turned with the caller, one turned against and five were neutral. The broad screen kept two accelerations out of 20, both from one pair on one date.
+
 ## Paired descent
 
 [T01](../theories/current/paired-descent.md) uses the [plan](paired-descent-plan.md)
