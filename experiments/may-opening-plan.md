@@ -69,3 +69,21 @@ Python 3.14, xlrd, NumPy, SciPy and SoundFile.
 ```sh
 python3 -I experiments/may_opening.py "$D" --details
 ```
+
+## After checking worksheet structure, before pulse searches or rescoring
+
+Rows 52 and 54 of sw140b_Coda_25 are the sole overlapping pair of
+wearer labels. They end within 1 ms. [#19](https://github.com/DenisSergeevitch/whales2human/pull/19)
+mentions the return from 54 to 56. Check all marks of both rows using
+the planned detector. Compare their last three peaks, repeating with
+±1 and ±5 ms searches and shifting the second row by each nonzero
+multiple of 10 ms up to ±100 ms. Shared peaks challenge counting
+independent evidence, without establishing the number of animals.
+Show the parent score dropping only the overlapping pair's windows.
+
+Use nearest sample (round seconds × 60,000), no interpolation. Check
+opening peaks against **all** marks on that clip, including later ones,
+and require both clicks of all five openings for the timing screen.
+The lead check is cumulative after the correlation check. Rows and
+click positions start at 1, counting the header. No altered thresholds
+for the main test.
