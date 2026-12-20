@@ -1,6 +1,6 @@
-# NEW · Does a whale follow the coda it just heard?
+# T-12 · Does a whale follow the coda it just heard?
 
-**Status: inconclusive.** The frozen rule passed narrowly. The pass rests on one exchange, so we do not list it as a discovery. Owner [@kotlyarovsa](https://github.com/kotlyarovsa). The track ID becomes T-<PR number> once the draft PR exists. [Plan, frozen before scoring](../../experiments/heard-coda-plan.md) · [Replay](../../experiments/README.md#heard-coda)
+**Status: inconclusive.** The frozen rule passed narrowly. The pass rests on one exchange, so we do not list it as a discovery. Owner [@kotlyarovsa](https://github.com/kotlyarovsa). Pull request [#12](https://github.com/DenisSergeevitch/whales2human/pull/12). [Plan, frozen before scoring](../../experiments/heard-coda-plan.md) · [Replay](../../experiments/README.md#heard-coda)
 
 ## The question
 
