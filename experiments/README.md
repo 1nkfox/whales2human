@@ -311,6 +311,10 @@ events had a scorable next mark. Adding order increased joint log loss by
 0.03645 and 0.02349 bits per event respectively, weighting dates equally.
 The checker reports these increases as negative gains.
 
+A [post hoc check](context-role-diagnostic.md) drops one scored date at a
+time. The small role gain changes sign on development. The original
+joint prediction still fails.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).
