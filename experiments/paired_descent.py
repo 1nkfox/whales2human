@@ -45,26 +45,28 @@ class Opening:
 
 def read_calls(root):
     calls, clicks = defaultdict(list), defaultdict(list)
+    records = 0
     tags = {d[:3] + s for d in DATES for s in d[3:]}
     with checked(root, "S01/sperm-whale-dialogues.csv").open(newline="") as stream:
         for i, r in enumerate(csv.DictReader(stream), 2):
             tag = r["REC"][2:6]
             if tag not in tags:
                 continue
+            records += 1
             gaps = tuple(float(r[f"ICI{k}"]) for k in range(1, int(r["nClicks"])))
             ts = tuple(accumulate(gaps, initial=float(r["TsTo"])))
             clicks[tag].extend((t, i) for t in ts)
             if len(gaps) >= 4 and min(gaps[:4]) > 0:
                 calls[tag].append(Opening(i, tag, r["Whale"] == "1", gaps[:4], ts[:5]))
-    print("Development tags, clicks, openings:", len(clicks), sum(map(len, clicks.values())),
-          sum(map(len, calls.values())))
+    print("Tags, rows, clicks, openings:", len(clicks), records,
+          sum(map(len, clicks.values())), sum(map(len, calls.values())))
     ambiguous = {c.row for tag in calls for c in calls[tag]
                  if any(i != c.row and abs(u-t) < .002 for t in c.times for u, i in clicks[tag])}
     return calls, ambiguous
 
 
 def link(calls, ambiguous, tol):
-    linked, extras, counts = [], [], Counter()
+    linked, directed, contested, counts = [], [], [], Counter()
     for day in DATES:
         for l, r in combinations(day[3:], 2):
             a, b = day[:3]+l, day[:3]+r
@@ -92,11 +94,12 @@ def link(calls, ambiguous, tol):
             counts["tempo conflict"] += 1
         elif x.row in ambiguous or y.row in ambiguous:
             counts["competing mark"] += 1
+            contested.append((x, y) if x.wearer else (y, x))
         else:
             counts["directed"] += 1
-            extras.append((x, y) if x.wearer else (y, x))
+            directed.append((x, y) if x.wearer else (y, x))
     print("Link dispositions", dict(counts))
-    return sorted(extras, key=lambda p: (p[1].tag, p[1].times[0], p[1].row))
+    return directed, contested
 
 
 def movement(root, tag):
@@ -115,10 +118,10 @@ def movement(root, tag):
     return np.array([depth, speed, pitch])
 
 
-def screen(c, data, listener):
-    first, fifth = (floor(c.times[k]*10) for k in (0, 4))
+def screen(c, data, listener, shift):
+    first, fifth = (floor(c.times[k]*10)+shift for k in (0, 4))
     end = fifth + (350 if listener else 0)
-    if first < 104 or end >= data.shape[1] or not np.isfinite(data[:, first-100:end+1]).all():
+    if first < 154 or end >= data.shape[1] or not np.isfinite(data[:, first-100:end+1]).all():
         return None
     depth, speed, pitch = data
     prior = tuple(data[:, first])
@@ -138,25 +141,25 @@ class Trial:
     caller: Opening
     listener: Opening
     features: tuple
-    start: bool
+    hit: bool
 
     @property
     def ids(self):
         return self.caller.row, self.listener.row
 
 
-def select(links, traces, details):
+def select(links, traces, details=False, shift=0):
     selected, broad = [], []
     last = defaultdict(lambda: -float("inf"))
     ledger = Counter()
-    for x, y in links:
-        prior = screen(x, traces[x.tag], False)
-        result = screen(y, traces[y.tag], True)
+    for x, y in sorted(links, key=lambda p: (p[1].tag, p[1].times[0], p[1].row)):
+        prior = screen(x, traces[x.tag], False, shift)
+        result = screen(y, traces[y.tag], True, shift)
         if prior is None or result is None:
             ledger["coverage", y.fast] += 1
             continue
-        history, shallow, motion, start = result
-        trial = Trial(x, y, prior+history, start)
+        history, shallow, motion, hit = result
+        trial = Trial(x, y, prior + history, hit)
         broad.append(trial)
         status = "deep" if not shallow else motion
         if status == "clear":
@@ -168,7 +171,7 @@ def select(links, traces, details):
         ledger[status, y.fast] += 1
         if details:
             print(x.tag, y.tag, *trial.ids, "fast" if y.fast else "slow", status,
-                  motion, "start" if start else "no-start",
+                  motion, "hit" if hit else "no-hit",
                   *(f"{v:.2f}" for v in trial.features))
     print("Selection (status, fast)", dict(ledger))
     for label, rows in [("All covered", broad), ("Forecast", selected)]:
@@ -177,9 +180,9 @@ def select(links, traces, details):
             for fast in [True, False]:
                 group = [p for p in rows if p.listener.fast == fast and
                          (day == "total" or p.listener.tag[:3] == day)]
-                scores.append(f"{sum(p.start for p in group)}/{len(group)}")
+                scores.append(f"{sum(p.hit for p in group)}/{len(group)}")
             print(label, day, "fast, slow", *scores)
-    return selected
+    return selected, broad
 
 
 def match(trials):
@@ -191,15 +194,16 @@ def match(trials):
             continue
         if abs(f.listener.times[4] - s.listener.times[4]) > 900:
             continue
-        d = [abs(a-b)/lim for a, b, lim in zip(f.features, s.features, (10,.4,10,3,.4,10))]
+        limits = (10, .4, 10, 3, .4, 10)
+        d = [abs(a-b)/lim for a, b, lim in zip(f.features, s.features, limits)]
         if max(d) <= 1:
             possible.append((sum(d), f.ids, s.ids, f, s))
     for _, _, _, f, s in sorted(possible):
         if f.ids in used or s.ids in used:
             continue
         used.update((f.ids, s.ids))
-        dates[f.listener.tag[:3]].append(int(f.start)-int(s.start))
-        print("Matched", f.ids, s.ids, f.start, s.start)
+        dates[f.listener.tag[:3]].append(int(f.hit)-int(s.hit))
+        print("Matched", f.ids, s.ids, f.hit, s.hit)
     print("Matched pairs", len(used)//2, "dates", len(dates))
     if dates:
         effects = {k: mean(v) for k, v in dates.items()}
@@ -212,6 +216,83 @@ def match(trials):
             print("Without", largest, mean(v for k, v in effects.items() if k != largest))
 
 
+def reciprocal(links):
+    # Removing a common clock offset does not require UTC synchronization.
+    deltas = defaultdict(list)
+    for (a, b), (y, x) in product(links, repeat=2):
+        if a.tag >= b.tag or (a.tag, b.tag) != (x.tag, y.tag):
+            continue
+        if abs(a.times[0]-x.times[0]) <= 30:
+            diff = (b.times[0]-a.times[0]) - (y.times[0]-x.times[0])
+            deltas[a.tag].append(1000*diff)
+            if diff <= 0:
+                print("Check direction", a.row, b.row, y.row, x.row, round(diff*1000, 2))
+    for tag, ds in deltas.items():
+        print(tag, "reciprocal comparisons, positive, ms range",
+              len(ds), sum(d > 0 for d in ds), round(min(ds), 2), round(max(ds), 2))
+
+
+def compare(rows, traces, lag):
+    errors, disagreements = [], []
+    for p in rows:
+        t = p.listener
+        i = floor(t.times[0]*10) - lag*10
+        moving = traces[t.tag][1, i] >= .9
+        if moving != p.hit:
+            errors.append(p.ids)
+        if moving != t.fast:
+            disagreements.append(p.ids)
+    print("Seconds before", lag, "correct / total", len(rows)-len(errors), len(rows),
+          "movement errors", errors, "disagreements", disagreements)
+
+
+def challenge(rows, traces):
+    # The broad endpoint includes continuations. Compare prior speed directly.
+    print("Sound errors", [p.ids for p in rows if p.listener.fast != p.hit])
+    positive, negative = [], []
+    for p in rows:
+        c = p.listener
+        i = floor(c.times[0]*10)
+        before = traces[c.tag][1, i-100:i+1]
+        if p.hit:
+            positive.append((p.features[3], before[0], min(before)))
+        else:
+            negative.append(before[0])
+    if positive and negative:
+        print("Hits: depth at click one, speed at -10 s, minimum speed through click one",
+              np.min(positive, axis=0).round(3), np.max(positive, axis=0).round(3))
+        print("Non-hits: max speed at -10 s", round(float(max(negative)), 3))
+    for lag in (0, 1, 10):
+        compare(rows, traces, lag)
+    for p in rows:
+        if p.caller.row == 2472:
+            for c in (p.caller, p.listener):
+                print(c.row, "depth speed pitch at -1 s",
+                      traces[c.tag][:, floor(c.times[0]*10)-10].round(3))
+
+    # Group by last completed shallow visit on each instrument. Each link
+    # supplies a local time on both. No offset estimate enters this step.
+    visits = {}
+    for tag, data in traces.items():
+        near = data[0] <= 10
+        visits[tag] = np.flatnonzero(np.convolve(near, np.ones(50, int), "valid") == 50) + 49
+
+    def episode(c):
+        return c.tag, visits[c.tag].searchsorted(floor(c.times[4]*10), side="right")
+
+    first, fixed = {}, Counter()
+    for p in rows:
+        c = p.listener
+        if traces[c.tag][0, floor(c.times[4]*10)] > 10:
+            first.setdefault(episode(c), p)
+        if p.hit:
+            fixed[episode(min((c, p.caller), key=lambda x: x.tag))] += 1
+    print("Hits per excursion on alphabetically first tag",
+          [(tag, fixed[tag, n]) for tag, n in sorted(fixed)])
+    print("First deep openings", [(p.ids, p.listener.fast, p.hit) for p in first.values()])
+    compare(first.values(), traces, 1)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("inputs", type=Path)
@@ -221,8 +302,19 @@ if __name__ == "__main__":
     traces = {}
     for tol in (.002, .001):
         print("Gap tolerance", tol)
-        links = link(calls, ambiguous, tol)
-        for tag in sorted({c.tag for pair in links for c in pair}):
+        links, contested = link(calls, ambiguous, tol)
+        for tag in sorted({c.tag for pair in links + contested for c in pair}):
             if tag not in traces:
                 traces[tag] = movement(args.inputs, tag)
-        match(select(links, traces, args.details))
+        selected, covered = select(links, traces, args.details)
+        match(selected)
+        if tol == .002:
+            reciprocal(links)
+            challenge(covered, traces)
+            for shift in (-10, 10):
+                print("Move sensor samples by", shift)
+                select(links, traces, shift=shift)
+            print("Reverse roles")
+            select([(y, x) for x, y in links], traces)
+            print("Include competing marks")
+            select(links+contested, traces)
