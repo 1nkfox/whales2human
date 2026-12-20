@@ -39,4 +39,6 @@ The Pacific comparison shrinks to **86.3% versus 70.8%** when all 28 matched dat
 
 We can forecast how the annotation ends. Consistent rules for cutting a recording into calls could help generate the result. A tenth of a second is a useful threshold to test. We have no evidence for a strict biological boundary or a word meaning “finished.”
 
-[Run this from original tables](../experiments/README.md#start-with-one-file) · [Why the exact prediction failed](../theories/failed/one-click-left.md) · [Test the boundary](../theories/current/endings.md)
+A [length decomposition](closing-ceiling.md) (T-184, [PR #184](https://github.com/DenisSergeevitch/whales2human/pull/184)) finds that **85% of the Pacific matched advantage comes from ≤11-click codas where the forecast is guaranteed to hit**; on ≥12-click codas the Pacific signal is weak and underpowered, while the Caribbean development advantage is genuinely on long codas. See also the [ceiling algebra](https://github.com/DenisSergeevitch/whales2human/pull/93).
+
+[Run this from original tables](../experiments/README.md#start-with-one-file) · [Why the exact prediction failed](../theories/failed/one-click-left.md) · [Test the boundary](../theories/current/endings.md) · [Pacific ceiling qualification](closing-ceiling.md)

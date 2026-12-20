@@ -8,5 +8,6 @@ A **coda** is a short pattern of clicks. A **gap** is the interval from one clic
 | [W02](dive.md) | How long the caller stays submerged | Exploratory, seven dates | All 45 decisions, movement comparison and original sensor replay for the selected events |
 | [W03](paired-starts.md) | When two voices can start a different rhythm | A timing bound in selected cases | 19 derived pairs, an exception and rotations within recordings |
 | [W04](fourth-click.md) | Whether a call will reach seven clicks | Stronger in the Caribbean sample | Counts by date, coverage and matched openings |
+| [W01 ceiling](closing-ceiling.md) | How much of the Pacific ending advantage is a counting ceiling | Qualification (T-184), reanalysis | Length decomposition of the launch matched row, restricted long-coda test, independent recount |
 
 Some findings predict recorded structure. Others describe the caller's own behavior. The [recipient question](../theories/current/dive-intention.md) remains open. See [unsuccessful tests](../theories/failed/) before proposing a new experiment.

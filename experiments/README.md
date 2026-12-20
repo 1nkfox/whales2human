@@ -118,6 +118,35 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## W01 long codas
+
+[Plan](w01-long-plan.md) · [analysis](w01_long.py) · [independent check](w01_long_check.py) · [result](../discoveries/closing-ceiling.md).
+[T-184](https://github.com/DenisSergeevitch/whales2human/pull/184) asks whether the
+[W01](../discoveries/closing.md) ending cue survives on codas long enough to fail
+(≥12 clicks), removing the [counting ceiling](https://github.com/DenisSergeevitch/whales2human/pull/93)
+that guarantees success on ≤11-click codas. The W01 rule is unchanged. Use
+[S02](../SOURCES.md#s02-pacific-codas) and [S01](../SOURCES.md#s01-dominica-dialogues)
+under the external `D`; both SHA-256 are checked through `closing.py`. Standard
+library only, Python 3.11+.
+
+```sh
+python3 -I experiments/w01_long.py --pacific "$D/S02/pacific_coda_data.csv" \
+    --dominica "$D/S01/sperm-whale-dialogues.csv" --csv experiments/w01-long-by-date.csv
+python3 -I experiments/w01_long_check.py --pacific "$D/S02/pacific_coda_data.csv" \
+    --dominica "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect the launch full Pacific guard to pass (354 eligible, 268/285, matched
+123/129 vs 105.17). The Pacific length decomposition (full peer pool) gives
+`trivial_le11` 105/105 vs 89.83 (O−E +15.1667) and `long_ge12` 18/24 vs 15.33
+(O−E +2.6667). The restricted Pacific long pool gives 96 eligible, 46/63, matched
+18/22 vs 13.33 and `PRIMARY verdict: inconclusive (underpowered)`. Dominica dev
+long gives matched 49/51 vs 30.00 (O−E +19.00), `not merely a ceiling`. The
+non-trivial descriptive subset (`len − k ≥ 3`) is 0/17 Pacific and 0/3 Dominica.
+The check prints `OK: independent recount agrees on every decisive count.` The
+derived [per-date table](w01-long-by-date.csv) holds Pacific long matched counts
+and expectations. No manual steps; no source rows are republished.
+
 ## Third click forecast
 
 [T-88](../theories/failed/third-click.md) uses the [S01 file above](#start-with-one-file), checked by SHA-256. Use Python 3.11+ with the standard library. Run from the repository root, with `D` still set as above.

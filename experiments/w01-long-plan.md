@@ -96,3 +96,15 @@ scoring.
   that must agree on every published count and expectation.
 - Inputs stay outside the checkout. Only derived aggregate counts and the analysis
   scripts are committed. No source rows are republished.
+
+## Addendum after the primary score (no gate change)
+
+The restricted Pacific long pool scored **inconclusive (underpowered: 22 matched
+< 30)** under the frozen gates. That verdict is kept. To locate where the launch
+Pacific advantage lives, a **descriptive** decomposition was then added: keep the
+full launch peer pool and split the matched advantage by the forecast's length
+class (≤11 vs ≥12). This is an arithmetic partition of the published launch row
+(105+18=123 observed; 105+24=129 matched; 89.83+15.33=105.17 expected), not a new
+prediction and not a decision gate. No threshold, allowance, matching tolerance or
+gate was changed after scoring. The outcome-dependent `len − k ≥ 3` subset remains
+descriptive only.
