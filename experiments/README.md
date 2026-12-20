@@ -227,7 +227,10 @@ Offsets in samples label the earlier-motion and clock controls.
 ```sh
 python3 -I experiments/waveforms.py "$D" --groups > "$D/groups.csv"
 python3 -I experiments/waveforms_grid.py "$D" > "$D/grid.txt"
+python3 -I experiments/waveforms_copy.py "$D" "$D/groups.csv" --details > "$D/copy.txt"
 ```
+
+The [prefix lookup](waveforms-report.md#can-a-lookup-copy-the-next-100-ms) recovered 434/1,501 hidden continuations by filename. It could issue no predictions after grouping. The [follow-up plan](waveforms-copy-plan.md) fixes the split and controls.
 
 The CSV assigns files to 1,029 groups including 708 singletons. Keep each group together when splitting data. These groups cannot establish the number of independent encounters. The second search should report 599 overlapping pairs touching 793 files. For all four tests and individual pulse choices use `python3 -I experiments/waveforms.py "$D" --details`.
 

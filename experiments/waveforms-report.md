@@ -32,6 +32,26 @@ The second pair shares 2.0234 s across both channels. [W04](../discoveries/fourt
 
 We added an activity check after finding the overlaps. Run the detector below separately in both files, require the same peak sample at the verified offset with 70 ms earlier and 10 ms later in the shared interval. Of 599 pairs, 89 had no such peak, 72 had one, 48 had two and 390 had at least three (595 distinct files). Detector peaks include noise and reflections. Exact shared audio remains a data-splitting issue regardless of what produced it.
 
+### Can a lookup copy the next 100 ms?
+
+**434 of 1,501 hidden continuations (28.9%) were recoverable byte for byte by looking in other files.** This is a constructed five-fold test of the [S07](../SOURCES.md#s07-wham-clips) split warning. We already knew the Q17 overlaps when we [fixed the lookup and controls](https://github.com/weals-theater/whales2human/blob/82160d717622220faaf2e9493bca4e6fe3945706/experiments/waveforms-copy-plan.md). No particular model's split was examined. The earlier 45.2% concerns overlap anywhere under random file assignment. Here we demand an exact continuation at one fixed time.
+
+At 500 ms, search the other four folds for a frame-aligned copy of the preceding 100 ms with space for another 100 ms. Restrict matches to the same rate and channel count. Copy the next 100 ms from the lowest numbered qualifying file, taking its first qualifying offset. Only then compare against the query's 500–600 ms window, across all channels. [Code](waveforms_copy.py) batches searches using eight-byte keys and verifies the entire prefix. Fold restrictions apply before choosing the donor. The file arm has no access to overlap labels for this choice.
+
+| Rule for the candidate files | Exact | Wrong | No prediction |
+| --- | ---: | ---: | ---: |
+| Five folds by filename | 434 | 0 | 1,067 |
+| Same folds, remove donors in the query's Q17 group | 0 | 0 | 1,501 |
+| Five folds by Q17 group | 0 | 0 | 1,501 |
+
+All 1,501 clips had sufficient duration. Seven prefixes failed the 16-value minimum. There were 373 queries with one eligible location, 52 with two and nine with three in the file arm. Neither repeating the prefix nor rotating the copied audio by 10 ms matched any of the 434 recovered windows. Repeating the prefix alone matched four zero-filled windows in files 377–380, outside that set. Q17's detector marked a peak between 500 and 590 ms in 273 of the 434 recovered windows. A peak can be noise or a reflection.
+
+- In `18.wav`, frames 17,640–22,049 match the prefix in `26.wav` starting at 13,918. The next 4,410 frames in 26 starting at 18,328 recover the hidden target. In `1301.wav`, copy both channels of `1326.wav` starting at frame 106,488 after matching at 94,488. Frame offsets start at zero.
+- The five file folds yielded 78/284, 84/305, 90/307, 92/302 and 90/303 recoveries. In the format order above the counts were 100/368, 7/26, 239/846, 6/42 and 82/219. Omitting 48 kHz stereo leaves 195/655. Omitting the W04 group leaves 432/1,499. Removing each contributing group's queries in turn leaves 425–433 recoveries across 227 such groups.
+- A separate frame search and the Q17 grid alignments agreed on 661 candidate locations before fold filtering. Independent scoring agreed on all 4,503 file-by-rule decisions, including donor choice, offsets and controls. Changing a synthetic hidden target left its donor unchanged.
+
+Both safeguards removed every opportunity for this exact lookup. Their zero counts are abstentions. The component map uses complete recordings offline, so this tests a split safeguard on the same archive. It cannot exclude transformed copies, establish independent encounters or show how one whale responded to another. The verdict on W04 stands.
+
 ## Q18–20 · What survives after grouping?
 
 We retained the lowest file number per group after excluding the entire previously interpreted 1301/1326 group. That leaves 1,028 files, including 759 stereo. The [DSWP release](https://huggingface.co/datasets/orrp/DSWP/tree/a2e5d6dd02fc60343e1288c33314e14e8b7aa5be) spans 2005–2018 in Dominica without per-file dates, behavioral context, caller IDs or recorder geometry. It may include previously scored dates. No model was trained across clips. Format and file-order checks cannot replace encounter holdouts. Tests are exploratory.
@@ -91,6 +111,7 @@ export OPENBLAS_NUM_THREADS=1
 python3 -I experiments/waveforms.py "$D" --details > "$D/waveforms.txt"
 python3 -I experiments/waveforms.py "$D" --groups > "$D/groups.csv"
 python3 -I experiments/waveforms_grid.py "$D" > "$D/grid.txt"
+python3 -I experiments/waveforms_copy.py "$D" "$D/groups.csv" --details > "$D/copy.txt"
 ```
 
 Omit `--details` for the short replay. It prints scores and sensitivity ranges. Details include every direct pair, all peak positions and lags, choices, matched pairs, path eligibility and individual return errors. The CSV contains one row per file. The independent grid replay indexes 10 ms blocks at fixed positions in one file and searches the other at any frame. It can miss quiet blocks. Its 599 pairs, offsets and lengths agreed exactly. A synthetic shifted copy recovered 5,679 frames and a reversed decoy 6,000 at 48 kHz. A separate direct-form filter and sliding-window calculation rechecked the 80 shape-versus-level decisions, five paired outcomes and ten exposed return errors from source WAVs at the reported cases. These checks use the same recordings.
