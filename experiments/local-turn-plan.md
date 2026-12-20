@@ -159,3 +159,16 @@ increasing baseline probability within each outcome, and vice versa.
 Also inspect the same consecutive onset pairs in S01 (within 0.1 ms,
 same roles and first three cue gaps within 2 ms) where available.
 No refit or change to the transfer decision.
+
+## Recording correction after the audit
+
+[cd9bad6](https://github.com/Waland2/whales2human/commit/cd9bad6)
+found only 120/468 matches on 061b when requiring identical REC
+strings. S19A's `sw061b00` covers 838 starts, uniquely matched
+to S01 **recording IDs** at ±0.1 ms even at four tied rows.
+The two gaps between S01 sections exceed 600 s. The original
+forecast cannot span those breaks, but the rotation and first-cue
+controls can. Restore these three IDs and repeat only as a correction
+on already used data. Keep the first pass reproducible. The other
+dates, including the 114b and 090b permutation bounds and 103a,
+do not have this truncation.
