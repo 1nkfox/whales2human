@@ -27,10 +27,12 @@
 - **S05 stratification note.** The script now stratifies S05 by segment (`Recording`) and prints both values. In the earlier version it grouped S05 by its single date, so the documented command printed only the pooled +0.066 under the stratified label. The numbers in the table did not change.
 - **Development uncertainty.**
   - A bootstrap over 48 recordings puts the pooled difference between −0.100 and +0.077.
-  - One tag date, 2 March 2015, holds 318 of the 466 opportunities. Without it the mean gain is −0.0007 bits. Without any other single date it is −0.0064 to −0.0077.
+  - One tag date, 2 March 2015, holds 318 of the 466 opportunities. Removing it from the data and rerunning leave-one-date-out on the other six dates gives a mean gain of **−0.0044 bits**, positive on 3 of 4 scored dates. Removing any other single date gives −0.0041 to −0.0087.
+  - *Earlier version:* −0.0007 without 2 March and −0.0064 to −0.0077 without any other date. Those values only dropped the omitted date's test score; the remaining dates were still scored by models trained on it, so they were not an analysis without that date.
   - Two dates were not scored (fewer than 10 opportunities). On 24 April 2014 all eight opportunities were matches.
 - **Placebo.**
   - 243 opportunities had an older B coda to compare. On that subset the real cue gained +0.012 bits and the placebo +0.010.
+  - Refitting without 2 March leaves two scored dates on this subset: real −0.0146, placebo −0.0472. Both subset gains depend on that one date.
   - The placebo, which cannot carry a reply, does about as well. That points to shared repertoire and bout state, not the coda just heard.
 - **Exclusions in development.**
   - 1,519 cross-role adjacent pairs, of which 631 overlapped, 34 started more than 8 s later and 6 had fewer than 3 clicks.

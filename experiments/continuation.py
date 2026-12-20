@@ -171,9 +171,23 @@ def summarize(gains, label):
     print(f"{label}: mean per-date gain {mean:+.5f} bits, positive {pos}/{len(used)}, "
           f"sign-flip p {tail}/{2**len(used)} = {tail/2**len(used):.4f}")
     print("  per date", {d: (round(g, 5), gains[d][1]) for d, g in used.items()})
-    if len(used) > 1:
-        print("  omit-one", {d: round((mean*len(used)-g)/(len(used)-1), 5) for d, g in used.items()})
     return mean, pos, tail/2**len(used)
+
+
+def omit_refit(ops, feat, label):
+    """Dominant-group sensitivity: drop each scored date entirely, then rerun LODO.
+
+    The earlier version averaged the remaining dates' test gains, whose models had
+    still been trained on the omitted date. That was not an analysis without it.
+    """
+    gains = lodo(ops, feat)
+    out = {}
+    for d in sorted(d for d, (g, n) in gains.items() if n >= 10):
+        rest = lodo([o for o in ops if o["day"] != d], feat)
+        used = [g for g, n in rest.values() if n >= 10]
+        out[d] = (round(sum(used)/len(used), 5), sum(g > 0 for g in used), len(used)) if used else None
+    print(f"{label} omit-date refit (mean gain, positive, scored dates)", out)
+    return out
 
 
 def strat(ops, feat="m", key="day"):
@@ -248,10 +262,13 @@ def main():
     lo, hi, nr = boot_rd(ops)
     print(f"  pooled difference, recording bootstrap over {nr} recordings: 95% {lo:+.4f} to {hi:+.4f}")
     summarize(lodo(ops, "m"), "primary LODO")
+    omit_refit(ops, "m", "  primary")
     both = [o for o in ops if o["p"] is not None]
     print(f"placebo subset n {len(both)}")
     summarize(lodo(both, "m"), "  real on subset")
+    omit_refit(both, "m", "  real on subset")
     summarize(lodo(both, "p"), "  placebo on subset")
+    omit_refit(both, "p", "  placebo on subset")
     strat(both, "p")
     if a.transfer:
         c2 = Counter()
