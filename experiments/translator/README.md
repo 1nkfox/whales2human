@@ -1,93 +1,42 @@
-# Coda translator — exploratory audio → six-language readout
+# T-207 · Первая пауза и предшествующее движение носителя метки
 
-> **Research in progress / исследование продолжается.** This is an exploratory tool and synthesis, **not** a new
-> recipient-behaviour discovery and not a proven translation of whale language. The four launch findings are unchanged.
+**First gap and prior wearer motion.** Date-held-out cutoffs classify **951/1,300** annotated codas correctly, compared with **711** for training majority and **879** for complete duration. Using fixed cutoffs on the same rows gives **955**, a descriptive score. [Review and English methods](https://github.com/DenisSergeevitch/whales2human/pull/207) · [Sources](../../SOURCES.md#s207r-artifact-audit) · [Related W02](../../discoveries/dive.md).
 
-**Model, trainer code, utilities, weights and data notes live in a separate public repository:**
-https://github.com/neurogen-dev/whale-coda-translator
+При втором щелчке измеряем первую паузу в разметке. По ней оцениваем, в каком направлении носитель метки **уже двигался до начала коды**. Единица счёта — аннотация. За 13 дат получено 1 300 наблюдений с 21 метки и 15 обозначениями носителей, включая UNID. Одни и те же животные встречаются многократно. Число независимых встреч неизвестно. Адресат и его реакция не измерялись.
 
-## What the tool does
+## Replay
 
-One sperm-whale coda WAV is mapped to a structured acoustic interpretation and a short text readout in:
+Из корня репозитория в чистом окружении Python 3.12 выполните две команды. Нужен доступ к GitHub и Mendeley Data. Данные обрабатываются в памяти.
 
-**Русский · English · Português · Español · العربية · 中文**
-
-The readout reports a coda-type guess (19 frequent types) with confidence/top-3, estimated depth/state,
-vowel-like quality (a/i/mixed), movement direction, behavioural register, social-context heuristic and a
-six-language sentence with an explicit uncertainty disclaimer.
-
-## Architecture
-
-- **Coda type**: log-mel 64×124 → small CNN encoder (64-d) → logistic linear probe (released `audio_cnn_final.pt` + `cnn_probe.joblib`).
-- **Depth, vowel, direction**: frozen **AST** AudioSet embeddings (768-d; `MIT/ast-finetuned-audioset-10-10-0.4593`) →
-  Ridge/logistic probes (`ast_aux_probes.joblib`), fitted on 94 ATWOOD clips with S06 depth.
-- **Fallback**: duration rule from Codex (<0.5 s descent; >1.4 s ascent) when AST direction confidence <0.6.
-- **Register/social**: heuristic mapping of predicted coda type from our behavioural analysis.
-
-The AST base model is downloaded by `transformers` and is not redistributed; original whale data are not bundled.
-
-## Evidence and limitations
-
-| Item | Result | Status |
-|---|---|---|
-| CNN type classifier trained from scratch (19 classes, 1,360 clips) | StratifiedKFold acc **0.651**, balanced acc **0.235**; GroupKFold by unit acc 0.430, balanced 0.101 | Honest CV (encoder retrained per fold); weak on imbalanced classes |
-| Released type head (CNN encoder + logistic probe) | probe CV acc **0.679**, balanced **0.594** | **Optimistic**: encoder trained on all clips |
-| AST depth probe | log10-depth CV R² **0.884** | 94 ATWOOD clips, one session — same-session only |
-| AST shallow/deep; vowel; direction probes | acc **0.989**; **0.914**; 3-class acc **0.989** | Same-session CV, one individual; not cross-session evidence |
-| First-interval rule (Codex) | **951/1300 = 73.2%** held-out vs 54.7% majority; lead check 75.5% on 934 rows | Descriptive; not a command/word |
-| Codex AST audit (2026-12-21) | length only 95/108; zeros with old file length **85/108**; full file 107/108 random vs 99/108 time-block | High AST scores are inflated by duration/silence/background/session |
-
-**Important latest update by Codex (2026-12-21).** Codex independently retrained/audited the signal models and
-found that a classifier using only file length or silence with the old length already reaches 85–95/108 correct;
-therefore the AST auxiliary probe metrics above (depth R² .884; acc .989) are **within-session and inflated**,
-not proof of decoding. Codex also advanced the acoustic models:
-
-- **Click detector v3** adds phase-coherence features (0.5–2, 2–4, 4–8 kHz): recall 435/599 unchanged, accepted >0.5
-  rises 325/382 → **379/436** (86.9%), weighted MSE 0.1825 → 0.1487. **v4** adds noise/contrast features and
-  noise-augmented training: originals **441/599**, mixtures **387/599**; accepted 389/449 and 338/398. Default v3;
-  v4 via `wav --robust`.
-- **Two-regime first pause**: <60 ms + 8–10 clicks → 38/39 descent (median 73.5 m); <60 ms + ≥12 clicks → all 44
-  at surface (0.1–5.91 m, median 3.63 m). Extended rule: **998/1300 = 76.8%** vs 955/1300.
-- **Echo-based depth without pressure**: 75/104 within 5 m (86/104 incl. head position), 92/104 within 10 m,
-  median absolute error **1.98 m**; automatic abstention retains 91/196, 86/91 within 10 m.
-- **S05 correction**: the earlier S05 role-transfer gain was an artifact of a trivial next-number rule
-  (3782/3794); `SegmentWhale` cannot identify individuals.
-- Echoes are strong and source-specific (own codas 49/50 positive after direct click, 29/29 additional);
-  48 kHz towed files have an unresolved alignment issue; a 32.5 Hz periodic array artifact appears in 250/255
-  very fast windows. These are context/path effects, not demonstrated intentional coding.
-
-## Wider decoded layers (exploratory synthesis)
-
-- **Resonance ↔ depth/state**: `f1pk ≈ 3829 + 1108·ln(P_atm)` (R²=.604); Spearman(f1pk, depth)=+.808 (n=904);
-  a vs i median depth 71.7 vs 6.95 m; raw-audio peak–depth correlation +.597 on 94 ATWOOD clips.
-- **Duration ↔ movement direction**: Spearman(duration, speed)=−.653; duration-only AUC 0.892–0.961.
-- **Clan/unit dialect**: rhythm → clan acc .773 (balanced .708), MI=2.016 bits (rq3); ETP acc .864.
-- **A–B–A motif**: P(a=c | a≠b,b≠c)=.520 vs Markov-1 surrogate .293 (Assayag per whale);
-  ETP .301 vs .121; survives depth control. Inserted B usually longer (70% vs 46%, p=.0009).
-- **Listener-response semantics**: after partner fast coda focal acceleration +0.105 m/s (p=.002);
-  type-specific addressivity beyond depth/duration/tag p=9e−8; consecutive response latencies anti-correlate
-  (Spearman −.301, ABAB −.384; S01 replication −.311/−.384).
-- **Not decoded**: lexicon/grammar ≥2, proof of command use, sex differences (coda datasets are all female),
-  significant age effects (small n), amplitude/binaural semantics (mostly rig).
-
-## Reproducing
-
-```bash
-git clone https://github.com/neurogen-dev/whale-coda-translator
-cd whale-coda-translator
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-python whale_translator.py /path/to/clip.wav --lang ru,en
-python whale_translator.py /path/to/clip.wav --json
+```sh
+python -m pip install numpy==2.5.5 pandas==3.1.2 scipy==1.18.1 requests==2.34.2
+python -I experiments/translator/replay.py
 ```
 
-Training/retraining scripts and exact commands are in the model repository (`build_mel_dataset.py`,
-`train_cnn_type.py`, `train_ast_probes.py`, `evaluate_cv.py`). Example output: `examples.json`.
-Raw audio and primary annotation tables are not redistributed here; sources are credited in the [source ledger](../../SOURCES.md)
-and in the model repository's `docs/SOURCES.md`.
+[Скрипт](replay.py) проверяет SHA-256 перед чтением. Для автономного повтора сохраните вне репозитория в одной папке две исходные таблицы [S01](../../SOURCES.md#s01-dominica-dialogues) (`sperm-whale-dialogues.csv`) и [S19A](../../SOURCES.md#s19a-retagged-deployment) (`dswp-2014-2016-retagged-maor-2025.csv`), а также [22 исходных MAT](sensors.sha256) из [S06 v2](../../SOURCES.md#s06-depth-and-posture). Передайте путь к папке через `--local`. В этом режиме программа не обращается к сети. Модели, аудио и производные CSV для повтора не нужны.
 
-## Claim limit
+## Отбор
 
-The model outputs probabilistic acoustic interpretations; it does not translate a lexicon, prove intent or replace
-an independent listener experiment. Its value is as a reproducible, inspectable baseline for searching new
-acoustics and as a collection point for the decoded layers. **Research continues.**
+1. У Sharma и соавторов (S01) 1 394 строки с `Whale == 1` из 3 840. В расчёте используются разметка и часы Assayag и соавторов (S19A), 1 423 строки с `Focal == 1` из 3 933. Разность по меткам для S19A относительно S01 составляет +47 на sw103a и −6, −1, −5, −4, −1, −1 на sw061b, sw078a, sw078b, sw085a, sw090b, sw133b соответственно. Это сверка численности по меткам. Построчное равенство таблиц не предполагается.
+2. До отбора ролей для каждой пары меток одной даты ищем взаимно однозначные совпадения с равным числом щелчков и максимальным различием одноимённых пауз <2 мс. Пустые ICI заполняются нулями. Когда обе записи приписывают сигнал своему носителю, исключаем обе. Получено 8 таких пар на sw090, 3 на sw091 и 35 на sw119. Программа печатает все 92 исключённых номера. Сходство ритма может объединить разные сигналы или пропустить дубли. Это фильтр конфликтов, без установления истинного источника по направлению звука.
+3. В исходном расчёте исключена sw133a. Для 52 строк при сортировке по началу совпадает последовательность REC, но время S01 позже S19A примерно на 7 446,3355 с. На sw133a 31 фокальная запись, на sw133b в S19A ни одной. Итого 1 423 − 92 − 31 = **1 300**. В дополнительном расчёте используем шкалу S19A для sw133a. Это ранее доступные записи той же программы наблюдений. [Ранее обсуждавшаяся проверка часов](../../theories/failed/recipient-pace.md#may-12-clock-check).
+4. По глубине Jacobs и соавторов (S06) берём предшествующий отсчёт на сетке 10 Гц, включая исходные 12,5 Гц. Заменяем первый отсчёт вторым и применяем скользящую медиану последних пяти значений. При `i = floor(10 × TsTo)` оцениваем скорость как `(p[i−10] − p[i−60]) / 5`. Выше 0,5 м/с — спуск (428), ниже −0,5 — подъём (161), между ними включительно — малая вертикальная скорость (711). Горизонтальная скорость неизвестна. Все отобранные строки имеют историю и положительную первую паузу.
+
+## Сравнения
+
+Все метки одной даты удерживаются вместе. В этой версии первые пять символов Tag однозначно задают дату. На остальных датах отдельно для первой паузы и для полной длительности максимизируем среднюю полноту трёх классов. При равенстве берём первую пару в порядке возрастания. Границы для паузы в мс — 50–290 и 300–490 с шагом 10. Для длительности — 100–700 с шагом 25 и 800–1 750 с шагом 50. Ниже нижней границы прогнозируем спуск, выше верхней подъём, иначе малую скорость. Полная длительность доступна только по окончании коды. Все даты ранее изучались, включая [уже использованные тестовые даты](../README.md#which-recordings-count).
+
+| Selection | Dates | N | Train majority | First gap | Full duration | Fixed 230/450 ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 13 | 1300 | 711 | **951** | 879 | 955 |
+| Add sw133a on S19A clock | 14 | 1331 | 711 | **982** | 919 | 986 |
+| Same 14, remove training dates sharing any test name | 14 | 1331 | 434 | 807 | **848** | 986 |
+| Same 14, drop all three conflict dates | 11 | 1018 | 546 | 613 | **642** | 724 |
+
+**Почему разница в четыре.** Только для 2 марта 2015 года (sw061) первая граница при переобучении становится 220 вместо 230 мс. Меняются шесть прогнозов. Фиксированная граница исправляет 5163, 5164, 6111, 6112, 6113 и добавляет ошибку на 5398. Чистая разница +4. Прежние 998/1300 дополнительно использовали число щелчков после просмотра данных. Эту оценку снимаем с рассмотрения как проверку по датам.
+
+При одинаковом весе дат преимущество над большинством в исходном расчёте составляет 36,67 процентного пункта, 10 из 13 дат в пользу паузы. Двусторонняя перестановка знаков 13 парных разностей по всем 8 192 комбинациям даёт p = 0,0071 при предположении симметрии и независимости по датам. Повторные животные и выбор анализа после просмотра ограничивают интерпретацию. На sw085 пауза даёт 155/199 против 177/199 по большинству. На sw103 верны лишь 12/47. Программа печатает все разбиения, пороги и числа верных прогнозов.
+
+В проверке по именам убираем целые даты с общим именем, считая UNID одной группой. Большинство обучающей части меняется. Постоянная малая скорость даёт 711/1331. В этой проверке полная длительность выигрывает у первой паузы. Темп, длительность, состояние и особенности животного остаются конкурирующими объяснениями. Связь со скоростью до сигнала не доказывает предсказание следующего действия, реакцию слушателя или значение сигнала.
+
+[Прежняя версия](https://github.com/neurogen-dev/whales2human/blob/7e48678ff08351c99a5d9787260fdf9df35a1dcc/experiments/translator/README.md) сохранена для истории. Перемешивание клипов одной сессии ATWOOD оставляет подсказки в длине записи и фоне. Оценки AST относятся только к этой сессии. Источники и ограничения на распространение указаны в [реестре](../../SOURCES.md#s207r-artifact-audit).
