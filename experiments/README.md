@@ -558,3 +558,20 @@ guard, baseline and cue probabilities, then baseline, cue and rotation
 losses. Count the CSV header as 1 and mtab positions from 1.
 Expect 451 training cases and 102 versus 98 transfer cases. Mean cue
 Brier is .185013 versus .188561 on different target sets.
+
+### Internal rate changes
+
+Use the two original files above and standard Python.
+
+~~~sh
+python3 -I experiments/buzz_carry.py "$D/minutes.csv" "$D/feed.zip"
+~~~
+
+Expect 2 positive hits and 37 scorable negative misses on the trio.
+The remaining tags give 11 hits among 13 scorable positives and 5
+among 128 scorable negatives. Each carry line gives the tag, S23 CSV
+row counting the header, S23 flag, S101B event ID, possible placements
+and pairs of elapsed milliseconds and ltab IDs. Unscored means zero
+placements. Long means at least 27. Totals labeled span restrict to
+whole minutes between the first and last retained starts, independently
+of the baseline subset. A missing baseline group has no eligible rows.

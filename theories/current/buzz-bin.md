@@ -32,7 +32,8 @@ none of those 32 results.
 ## What counts as a buzz?
 
 The [S23 release](https://doi.org/10.5061/dryad.241m4) describes
-presence. S101B supplies filtered events. Compare by tag and elapsed
+presence. The study scored that presence by start time (see correction below).
+S101B supplies filtered events. Compare by tag and elapsed
 time in half-open minutes before joining whales. The overlap column
 includes any retained event crossing into a bin.
 
@@ -52,6 +53,77 @@ interior minutes the start comparison misses twice, versus 392 and
 The archive definitions are not interchangeable. This cannot tell us
 whether filtering, boundaries or another annotation decision caused a
 particular discrepancy. A blank minute cannot establish silence.
+
+## Why can start records disagree?
+
+**Correction to the field interpretation at [5433666](https://github.com/TeaOwl/whales2human/commit/5433666).**
+The [S23 paper, p. 79](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1890/15-0040#page=4)
+says the minute indicator was based on buzz starts. I originally
+relied on the broader archive description of presence. Both releases
+encode starts. An ongoing event alone does not explain a positive
+S23 flag. All earlier scores stand.
+
+One possibility is that an annotator treats a renewed burst of fast
+clicks as a new start while another retains one longer event. A
+[second plan](https://github.com/TeaOwl/whales2human/commit/27f5477)
+tested for the acoustic pattern inside the overlapping event. In the
+[S101B](../../SOURCES.md#s101b-buzz-tables) rate table require two
+bins above 5 Hz, then at some later point two consecutive bins at
+most 5 Hz immediately followed by two above 5 Hz. The first renewed
+fast bin must begin in the minute of interest. Use contiguous bins
+within the same event. The 5 Hz reference comes from the
+[acoustic methods](https://doi.org/10.3389/fevo.2018.00200).
+Our two-bin criterion cannot reproduce an audit of amplitude and
+spectrum from raw audio.
+
+Both disputed minutes pass. In row 1792 the first fast bins begin at
+34,282.91 and 34,289.91 seconds. In row 1796 the fast run begins
+**0.31 seconds into the minute**. Rate bins 9262–9265 give 2, 2, 6,
+26 Hz. This places a plausible second onset close enough to the
+boundary that small timing differences matter. Of the 43 comparison
+minutes with an ongoing event, no retained start and a zero S23 flag,
+37 were scorable and none passed. Six lacked a complete test window.
+
+### Other recordings
+
+After seeing the trio, I [froze the same check](https://github.com/TeaOwl/whales2human/commit/4a230db)
+on the other nine tags shared by S23 and S101B. I already knew
+aggregate discrepancies. Across 7,302 minutes there were 19 S23-only
+positives and one S101B-only start. Differences persisted on the
+baseline subset (13/4,425) and in complete bins between the first
+and last retained starts (19/7,227). Comparing the 7,280 bins with
+both neighbors gave 20 mismatches versus 1,085 and 1,101 at offsets
+of one minute. Six S23-only positives on sw09_141a had no overlapping
+retained event. The remaining 13 could be tested for renewed rates.
+
+Among minutes containing part of an earlier event and no retained
+start, the counts below show rate signatures per scorable minute.
+Each row with positive S23 flags is a different deployment date.
+
+| Tag | S23 positive | S23 negative |
+| --- | ---: | ---: |
+| sw05_196a | 3/4 | 0/32 |
+| sw09_142a | 1/1 | 2/7 |
+| sw09_160a | 3/3 | 0/19 |
+| sw10_147a | 3/4 | 0/17 |
+| sw10_149a | 1/1 | 0/14 |
+| Four others | 0/0 | 3/39 |
+| Total | 11/13 | 5/128 |
+
+Another 27 negatives lacked a complete window. All 13 positives had
+at least 27 possible placements of the renewed fast pair, as many as
+the shorter original example. Restricting negatives to that minimum
+gave 4/49. Longer events still offer more chances. Rows 1134 and
+7432 are positive without the pattern. Row 4614 shows the reverse.
+A second implementation using event-to-minute indexing and a binary
+sequence search reproduced the crosswalk and all 213 carry-only
+screens across both samples, including unscorable minutes.
+
+The direction held on all five informative dates. This supports a
+link between internal rate changes and differences in start labels.
+It does not identify the original decisions, account for all missing
+events or supply new paired evidence of a response. The one-minute
+forecast reversal remains sensitive to which start definition is used.
 
 ## Transfer test
 

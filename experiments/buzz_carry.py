@@ -34,7 +34,7 @@ def read(minutes, events):
             with z.open("IsojunnoMiller_2018_"+name+".csv") as raw:
                 for r in csv.DictReader(io.TextIOWrapper(raw)):
                     k = r["ind"]
-                    if k not in (bins if name == "btab" else TRIO):
+                    if k not in bins:
                         continue
                     t = ms(r)
                     rate = r.get("clickrate", "NA")
@@ -70,9 +70,11 @@ def screen(t, event, rates):
 
 
 def audit(bins, marks, rates):
-    screens = Counter()
+    screens = defaultdict(Counter)
+    summaries = defaultdict(Counter)
     for k, series in sorted(bins.items()):
         events = sorted(marks[k])
+        local = sorted(rates[k])
         first, last = events[0][0], events[-1][0]
         starts = {t: int(any(t <= x < t+MINUTE for x, *_ in events)) for t in series}
         totals = defaultdict(Counter)
@@ -91,15 +93,25 @@ def audit(bins, marks, rates):
                     c["interior"] += 1
                     for offset in (-1, 0, 1):
                         c[offset] += flag != starts[t+offset*MINUTE]
-            if k in TRIO and overlap and not starts[t]:
+            group = "trio" if k in TRIO else "other"
+            if flag and not overlap:
+                print("no overlap", k, i, t)
+            if overlap and not starts[t]:
                 assert len(overlap) == 1
-                n, hits = screen(t, overlap[0], sorted(rates[k]))
-                screens[flag, "hit" if hits else "miss" if n else "unscored"] += 1
+                n, hits = screen(t, overlap[0], local)
+                for kind in (group, k):
+                    screens[kind][flag, "hit" if hits else "miss" if n else "unscored"] += 1
+                    if n >= 27:
+                        screens[kind][flag, "long"] += 1
+                        screens[kind][flag, "long hit"] += int(bool(hits))
                 print("carry", k, i, flag, overlap[0][2], n, hits)
         for label, c in totals.items():
-            print("bins", k, label, *(c[key] for key in (
-                "n", "flag only", "start only", "overlap errors", "interior", -1, 0, 1)))
-    print("screen", dict(screens))
+            summaries[group, label].update(c)
+            print("bins", k, label, dict(c))
+    for key, counts in summaries.items():
+        print("total", *key, dict(counts))
+    for key, counts in screens.items():
+        print("screen", key, dict(counts))
 
 
 if __name__ == "__main__":
