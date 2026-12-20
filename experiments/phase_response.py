@@ -114,8 +114,11 @@ def load(root, sample):
     return out, excl
 
 
+PLACEBO = {"on": False}  # post hoc: cue taken from B's next cycle, which cannot affect T
+
+
 def cycles(calls):
-    """Eligible B cycles: (role, row of b_k, b_k, e_k, P, T)."""
+    """Eligible B cycles: (role, row of b_k, b_k, e_k, P, T); with PLACEBO the window is the next cycle."""
     by = defaultdict(list)
     for row, who, s, e in calls:
         by[who].append((row, s, e))
@@ -125,7 +128,12 @@ def cycles(calls):
             P = seq[k][1] - seq[k - 1][1]
             T = seq[k + 1][1] - seq[k][1]
             if P_MIN <= P <= P_MAX and 0 < T <= T_MAX:
-                out.append((who, seq[k][0], seq[k][1], seq[k][2], P, T))
+                if PLACEBO["on"]:
+                    nxt = seq[k + 2][1] if k + 2 < len(seq) else float("inf")
+                    # shift the window to start at b_{k+1}; the cue must precede b_{k+2}; outcome stays T
+                    out.append((who, seq[k][0], seq[k + 1][1], seq[k + 1][2], P, T, nxt - seq[k + 1][1]))
+                else:
+                    out.append((who, seq[k][0], seq[k][1], seq[k][2], P, T, T))
     return out
 
 
@@ -149,15 +157,15 @@ def collect(data, shift=None, details=None):
         other = {b: sorted(c[2] for c in calls if c[1] != b) for b in roles}
         offs = [5.0 + j * (span - 10.0) / N_ROT for j in range(N_ROT)]
         rot = {b: [sorted(t0 + (t - t0 + d) % span for t in other[b]) for d in offs] for b in roles}
-        for who, row, b, e, P, T in cyc:
+        for who, row, b, e, P, T, lim in cyc:
             r = math.log(T / P)
-            ph = cue(other[who], b, e, P, T)
+            ph = cue(other[who], b, e, P, lim)
             if ph is not None:
                 obs[day].append((ph, r))
                 if details is not None:
                     details.append((day, rec, row, who, round(P, 3), round(T, 3), round(ph, 3), round(r, 4)))
             for j in range(N_ROT):
-                q = cue(rot[who][j], b, e, P, T)
+                q = cue(rot[who][j], b, e, P, lim)
                 if q is not None:
                     cell = null[day][j]
                     if q >= 0.5:
@@ -227,7 +235,10 @@ def main():
     ap.add_argument("--sample", choices=["dev", "confirm", "birth"], default="dev")
     ap.add_argument("--power", action="store_true", help="injection check on null rotations")
     ap.add_argument("--details", action="store_true")
+    ap.add_argument("--placebo", action="store_true", help="post hoc future-cue control")
+    ap.add_argument("--contrast", action="store_true", help="post hoc: real minus placebo, date bootstrap")
     a = ap.parse_args()
+    PLACEBO["on"] = a.placebo
     data, excl = load(a.root, a.sample)
     print(f"sample {a.sample}: {len(data)} recordings, {sum(len(c) for c, _, _ in data.values())} codas, "
           f"{excl} recordings excluded (single role or under {MIN_SPAN:.0f} s)")
@@ -259,6 +270,22 @@ def main():
             print(f"power delta {delta:.2f}: rule passed in {passes}/100 null worlds")
         return
 
+    if a.contrast:
+        real = day_cells(*collect(data))
+        PLACEBO["on"] = True
+        plac = day_cells(*collect(data))
+        PLACEBO["on"] = False
+        days = sorted(real)
+        def diff(ks, part):
+            r, q = deltas([real[k] for k in ks]), deltas([plac[k] for k in ks])
+            return r[part] - q[part]
+        rng = random.Random(SEED)
+        for part, name in ((0, "late"), (1, "early")):
+            v = sorted(diff([rng.choice(days) for _ in days], part) for _ in range(2000))
+            v = [x for x in v if x == x]
+            print(f"contrast {name}: real minus placebo {diff(days, part):+.4f} "
+                  f"[{v[int(.025 * len(v))]:+.4f}, {v[int(.975 * len(v)) - 1]:+.4f}]")
+        return
     det = [] if a.details else None
     obs, null = collect(data, details=det)
     cells = day_cells(obs, null)
