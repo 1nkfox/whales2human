@@ -7,6 +7,8 @@ from pathlib import Path
 
 import numpy as np
 from scipy.io import loadmat
+from scipy.sparse import csr_matrix
+from scipy.sparse.csgraph import maximum_bipartite_matching
 
 from . import buzz_origins as origins
 from . import buzz_slowing as slow
@@ -136,6 +138,31 @@ def evaluate(day, rows, times, low, high, verbose):
     return gain
 
 
+def ranks(rows, test, cue, y, base, new):
+    # All edges are diagnostic. Matching only bounds support.
+    day = rows[0].day
+    for together, gap in [(False, 0), (False, 300), (True, 0)]:
+        edges = np.zeros((len(rows), len(rows)), bool)
+        wins = 0
+        for i in np.flatnonzero(cue):
+            for j in np.flatnonzero(test & ~cue):
+                a, b = rows[i].row, rows[j].row
+                if (a.who != b.who and not together) or abs(a.t-b.t) < gap:
+                    continue
+                if a.last*b.last > 0 and base[i] == base[j] and y[i] != y[j]:
+                    edges[i, j] = True
+                    wins += int(y[i])
+                    if not together and not gap:
+                        print('tied risk', day, a.who, a.t, b.t, int(y[i]), round(base[i], 6))
+        bound = (maximum_bipartite_matching(csr_matrix(edges)) >= 0).sum()
+        print('rank', day, 'across recipients', together, 'gap', gap,
+              'marked, blank, ceiling', wins, edges.sum()-wins, bound)
+    if day == 'May':
+        for p in (base, new):
+            d = p[test & y, None]-p[test & ~y]
+            print('May rank wins, ties, losses', (d > 0).sum(), (d == 0).sum(), (d < 0).sum())
+
+
 def challenge(rows, times, low, high, tracks):
     day = rows[0].day
     base = np.array([a.base for a in rows])
@@ -179,6 +206,7 @@ def challenge(rows, times, low, high, tracks):
     def mse(p, target=y, sel=test):
         return round(np.mean((p[sel]-target[sel])**2), 8)
 
+    ranks(rows, test, cue, y, base, new)
     delta = (new-base)[test].mean()
     print('calibration', day, 'base, cue, all, spread', mse(base), mse(new),
           mse(base+extra), mse(base+delta))
