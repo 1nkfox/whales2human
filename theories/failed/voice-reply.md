@@ -1,15 +1,25 @@
 # T-386 · A coda whose IPI matches the answered coda did not bring a faster reply
 
-[T-386 · #386](https://github.com/DenisSergeevitch/whales2human/pull/386) · parent: the recipient goal in [AGENTS.md](../../AGENTS.md) and [T02 shared rhythm](../current/shared-rhythm.md) · @Takexito · 2026-12-20 · **exploratory; evidence gap (conservative reading), failed only with a 1e-9 band-edge tolerance chosen after scoring**
+[T-386 · #386](https://github.com/DenisSergeevitch/whales2human/pull/386) · parent: the recipient goal in [AGENTS.md](../../AGENTS.md) and [T02 shared rhythm](../current/shared-rhythm.md) · @Takexito · 2026-12-20 · **exploratory; failed (frozen rule, band edges compared exactly on the stored IPI values)**
 
-**The prediction was not supported, and the verdict between "failed" and
-"evidence gap" turns on an unstated tolerance.** Read conservatively, the
-frozen minimum-data rule is not met, so this is an **evidence gap**. With
-the 1e-9 band-edge tolerance used by both scripts, the frozen rule returns
-**failed**. That tolerance was settled after scoring, so "failed" depends on
-it (see [Band edges](#band-edges-decide-failed-versus-evidence-gap)). The
-pooled association runs against the prediction under both readings. The
-earlier version of this page led with "failed".
+**The prediction failed.** The plan's bands ("|ΔIPI| ≤ 0.05 ms", "> 0.10 ms")
+are now compared in exact arithmetic on the decimal values that S19A stores.
+Under that comparison the frozen minimum-data rule is met on three dates, and
+the frozen rule returns **failed**: the gain is ≤ 0 and the risk difference
+is ≤ 0. The comparison gives exactly the same labels as the earlier 1e-9
+tolerance, for all 2,510 candidates, and so does rounding each value to its
+tag's tick grid. The tolerance was therefore only removing binary-float
+error. It did not choose cases. Only plain binary floats without tolerance
+drop three matched-IPI cues that lie exactly 0.05 ms from their answered
+coda (and admit one that lies exactly 0.10 ms away as distant). That leaves
+only two dates with enough cases, an evidence gap (see
+[Band edges](#band-edges-decide-failed-versus-evidence-gap)). Exact
+arithmetic was adopted after scoring, in review (post hoc), and is labelled
+as such. **The headline changed twice.** The first version said "failed".
+The previous revision led with "evidence gap (conservative reading)",
+because it wrongly held that exact decimal arithmetic could not settle the
+edge cases. This revision returns to "failed". The pooled association runs
+against the prediction under every reading.
 
 A tag wearer has just answered another whale's coda. A new coda by a non-wearer
 then arrives. We predicted that the wearer would more often start its own coda
@@ -26,7 +36,8 @@ matched-IPI cue to a timing baseline changed the date-mean Brier score by
 **−0.0040** (worse). Its coefficient was negative in all six folds. These
 numbers follow two post hoc case-construction corrections from review
 (see [Revisions](#revisions-after-review)); the earlier version had
-32/91 vs 47/93, −0.157 and −0.0068.
+32/91 vs 47/93, −0.157 and −0.0068. The third, post hoc change, exact band
+edges, leaves every number unchanged.
 
 [Frozen plan](../../experiments/voice-reply-plan.md) · [Scorer](../../experiments/voice_reply.py) · [Independent check](../../experiments/voice_reply_check.py) · [Replay](../../experiments/README.md#voice-and-reply)
 
@@ -89,9 +100,14 @@ fewer starts after matched IPI: 38% vs 56%, 40% vs 70% and 31% vs 50%.
 | All 32 completions of the five unknown outcomes, computed by both scripts with every model refitted (post hoc) | MH difference −0.1664 to −0.1260; date-mean gain −0.0064 to −0.0005 (negative in every completion). Earlier version, @vezmenov's enumeration from the published counts: MH −0.1670 to −0.1282 |
 | Spent later dates, model trained on development (secondary) | 24 cases on 5 dates; only 2015-04-01 has both kinds (1/1 vs 1/1) |
 | Synthetic matched-IPI-lowers-replies data | classified `fails`, never `supported` (self-test) |
-| Exact float band edges (`--strict`, tolerance 0) | 10 labels change; 167 known cases, gain −0.0031, MH difference −0.131, shuffle p = 0.644; only 2 dates keep ≥ 5 of each kind → **evidence gap** |
+| Band edges in exact arithmetic on the stored decimal strings (primary since this revision, post hoc) | all 2,510 labels as with the 1e-9 tolerance; 169 known cases, the numbers above → **failed** |
+| Band edges after rounding each stored IPI to its tag's tick grid (`--ipi tick`, post hoc sensitivity) | all 2,510 labels as above → **failed** |
+| Binary floats with the 1e-9 tolerance (`--ipi tolerance`, the earlier primary) | all 2,510 labels as above → **failed** |
+| Binary floats with no tolerance (`--ipi float` or `--strict`, sensitivity) | 10 labels change; 167 known cases, gain −0.0031, MH difference −0.131, shuffle p = 0.644; only 2 dates keep ≥ 5 of each kind → **evidence gap** |
 
-## Band edges decide failed versus evidence gap
+<a id="band-edges-decide-failed-versus-evidence-gap"></a>
+
+## Band edges: exact comparison of the stored values gives failed
 
 The frozen plan says: "Same voice: |ΔIPI| ≤ 0.05 ms. Different voice:
 |ΔIPI| > 0.10 ms. Between these bands: abstain", and "Minimum data: at
@@ -106,22 +122,45 @@ per ms that puts every positive, non-sentinel stored value within 0.0004 tick
 of a tick. This describes the stored values, not the recording hardware
 (post hoc check, following @vezmenov in
 [#388](https://github.com/DenisSergeevitch/whales2human/pull/388)). S19A stores the values rounded to 3, 6 or
-7 decimals (for example `3.158333` beside `3.1083333`). Some true differences are
-therefore exactly 0.05 or 0.10 ms, and their stored or floating-point
-versions fall a hair on either side. Even exact decimal arithmetic on the
-stored strings does not settle these cases. Any rule is a choice, and the
-1e-9 tolerance was chosen after scoring. The plan text therefore does not
-decide, and we lead with the conservative reading.
+7 decimals (for example `3.158333` beside `3.1083333`). Some differences
+between stored medians are therefore exactly 0.05 ms.
 
-| Reading | Labels changed | Known cases | Dates with ≥ 5 of each | Gain | MH difference | Shuffle p | Frozen-rule verdict |
+*Post hoc (this revision, prompted by @vezmenov's recount in
+[#388](https://github.com/DenisSergeevitch/whales2human/pull/388)).* Both
+scripts now read every stored IPI string as an exact fraction and take
+medians exactly, so "|ΔIPI| ≤ 0.05 ms" is evaluated on the stored decimal
+values with no rounding. The previous revision of this page said that exact
+decimal arithmetic did not settle the edge cases. That was wrong. Take
+S19A rows 1405 and 1410 (sw078a, 19 March 2015; row numbers count the header
+as row 1). Their stored medians are `3.4666667` and `3.4166667`, exactly
+0.05 apart. Binary floating point makes the difference 0.05 + 2.6e-16 and
+pushes the pair out of the band. The same happens to rows 965/970 (sw061b) and
+1776/1781 (sw085a), whose stored medians are also exactly 0.05 apart. Row 968
+(sw061b) is exactly 0.10 from its answered coda, so it abstains ("ambiguous")
+and is not a distant-IPI case. All four are negatives (no wearer start). The
+other six label changes under plain floats (four development rows, two
+later rows) only move a cue from one abstention reason to another (near
+the wearer, ambiguous, duplicate in history). None of them reaches a case. A second exact reading first moves each stored value to
+the nearest tick of its tag's grid. It gives the same labels. Choosing the
+arithmetic after scoring is still a post hoc choice. But it is the literal
+reading of the plan on the stored values. The 1e-9 tolerance gave the same
+result, so it removed floating-point error and did not select cases.
+
+| Reading | Labels changed vs exact | Known cases | Dates with ≥ 5 of each | Gain | MH difference | Shuffle p | Frozen-rule verdict |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Exact float comparison (`--strict`), **lead** | 10 | 167 | 2 (2015-03-19 has 4 matched-IPI cases) | −0.0031 | −0.131 | 0.644 | **evidence gap** |
-| 1e-9 tolerance (post hoc) | — | 169 | 3 | −0.0040 | −0.155 | 0.797 | failed |
+| Exact fractions of the stored strings, **primary** (post hoc) | — | 169 | 3 | −0.0040 | −0.155 | 0.797 | **failed** |
+| Nearest tick of the tag's grid, exact (`--ipi tick`) | 0 | 169 | 3 | −0.0040 | −0.155 | 0.797 | failed |
+| Binary floats, 1e-9 tolerance (`--ipi tolerance`, earlier primary) | 0 | 169 | 3 | −0.0040 | −0.155 | 0.797 | failed |
+| Binary floats, no tolerance (`--ipi float` = `--strict`) | 10 | 167 | 2 (2015-03-19 has 4 matched-IPI cases) | −0.0031 | −0.131 | 0.644 | evidence gap |
 
-Neither reading supports the prediction, and the direction is opposite to
-it in both. The verdict of the earlier version was the same: failed with
-the tolerance (184 cases) and an evidence gap without it (182 cases). Only
-the order of presentation changed, following review by @siriusfreak.
+No reading supports the prediction, and the direction is opposite to it in
+all of them. **Earlier versions, kept visible:** the first version led
+with "failed" (1e-9 tolerance, 184 cases; 182 cases and an evidence gap
+without it). The previous revision, following review by @siriusfreak, led
+with "evidence gap" from the no-tolerance float reading (167 cases),
+because that reading looked like the conservative one. Exact arithmetic
+shows that it is a floating-point artefact. The headline is back to
+"failed".
 
 ## What the cue measures
 
@@ -275,12 +314,17 @@ coefficient, imputation sensitivity, completion range and dominant-date value ag
 so the remaining difference is below 1e-9. The checker does not repeat the
 shuffle or bootstrap, nor the post hoc effective-size, voice and run-position
 blocks added after review. It does repeat both review corrections and the
-32-completion range, and its self-test covers both corrections. This is a calculation check on the same data. It is not
+32-completion range, and its self-test covers both corrections. Since this
+revision it also reads the IPI strings with its own exact decimal parser
+and has its own grid search (post hoc). In all four `--ipi` modes (exact,
+tick, tolerance, float) its dispositions of all 2,510 candidates match the
+scorer's, and its self-test puts a pair exactly 0.05 ms apart inside the
+band. This is a calculation check on the same data. It is not
 a replication.
 
 ## Revisions after review
 
-Both corrections below are **post hoc**: they were made after the outcomes
+All three corrections below are **post hoc**: they were made after the outcomes
 were scored, in response to review of #386. They are not in the frozen plan,
 which is unchanged. Both close gaps in the plan's own intent: "Checks 1–6
 use only codas that have finished by t0", which needs a known end, and the
@@ -302,6 +346,15 @@ use only codas that have finished by t0", which needs a known end, and the
    slipped through: it was neither finished nor "starting during the cue". It
    now counts as "wearer already calling". 14 more development cases are
    removed (four matched IPI, ten distant).
+3. **Exact band edges** (review by @vezmenov,
+   [#388](https://github.com/DenisSergeevitch/whales2human/pull/388)). The
+   band test now uses exact fractions of the stored IPI strings instead of
+   binary floats with a 1e-9 tolerance. No case label changes (all 2,510
+   candidates, in both scripts), so every number in the table below stays the
+   same. What changes is the reading of the verdict: the plan-faithful
+   comparison gives **failed**, and the no-tolerance float run is now a
+   labelled sensitivity. The previous revision's lead, "evidence gap", is
+   kept visible in the last row.
 
 | Development, known outcomes | Earlier version (published) | After correction 1 | After corrections 1 + 2 (current) |
 | --- | ---: | ---: | ---: |
@@ -316,6 +369,8 @@ use only codas that have finished by t0", which needs a known end, and the
 | `--strict` known cases, gain, verdict | 182, −0.0056, evidence gap | — | 167, −0.0031, evidence gap |
 | MH over all 32 unknown-outcome completions | −0.1670 to −0.1282 | — | −0.1664 to −0.1260 |
 | Verdict with 1e-9 tolerance | fails | fails | fails |
+| Verdict with exact band edges (correction 3) | — | — | **fails** (identical labels) |
+| Headline verdict on this page | failed | — | evidence gap (previous revision) → **failed** (this revision) |
 
 ## Limits
 

@@ -3,6 +3,12 @@
 Implements experiments/voice-reply-plan.md. Needs NumPy.
     python -I experiments/voice_reply.py "$D" [--shuffles 1000] [--details]
     python -I experiments/voice_reply.py --self-test
+
+IPI band edges (post hoc, review of #386) use exact rational arithmetic on the
+stored decimal strings by default (--ipi exact). Sensitivities: --ipi tick
+(nearest tick of the tag's own IPI grid), --ipi tolerance (binary floats with
+the earlier 1e-9 tolerance) and --ipi float or --strict (binary floats, no
+tolerance).
 """
 import argparse
 import csv
@@ -12,6 +18,7 @@ import random
 import statistics
 import sys
 from collections import Counter, defaultdict
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
@@ -25,6 +32,15 @@ DEV = ["2014-04-16", "2014-04-24", "2014-04-29", "2015-03-02", "2015-03-19",
 H, LOOK, ACTIVE, ANSWER = 3.0, 30.0, 30.0, 10.0
 SAME, DIFF, NEAR_WEARER, DUP = 0.05, 0.10, 0.10, 0.002
 EPS, LAM, SEED = 1e-9, 1.0, 20261220
+# Post hoc (review of #386): how IPI band edges are compared. "exact" (primary):
+# medians of the stored decimal strings as exact fractions. "tick": each stored
+# value moved to the nearest tick of its tag's grid (integer ticks per ms), then
+# exact. "tolerance": binary floats, edges widened by EPS (the earlier primary).
+# "float": binary floats, no tolerance (the earlier --strict).
+IPI_MODES = ("exact", "tick", "tolerance", "float")
+MODE = "exact"
+QSAME, QDIFF, QNEAR = Fraction(1, 20), Fraction(1, 10), Fraction(1, 10)
+GRID_TOL = Fraction(4, 10000)  # a stored value is on a grid if within 0.0004 tick of it
 REASONS = ["no focal label", "no recent wearer coda", "cue overlaps wearer coda",
            "wearer already calling", "no answered voice", "no IPI",
            "voice close to wearer", "ambiguous voice", "duplicate in history",
@@ -42,6 +58,10 @@ class Coda:
         self.end = start + sum(gaps)
         self.flag = False
         self.whale = ""
+        # Exact median IPI of the stored strings (synthetic codas: the decimal written).
+        self.q = None if ipi is None else Fraction(repr(ipi))
+        self.qtick = self.q  # median after moving each value to its tag's grid
+        self.qraw = []     # stored IPI values as Fractions (positive, not 65535)
 
 
 def checked(root, rel):
@@ -54,6 +74,48 @@ def checked(root, rel):
 def voice(vals):
     v = [x for x in vals if math.isfinite(x) and x > 0 and x != 65535]
     return statistics.median(v) if len(v) >= 3 else None
+
+
+def qnum(s):
+    """Exact value of a stored decimal string, or None (no float rounding)."""
+    try:
+        x = Fraction(s.strip())
+    except (ValueError, ZeroDivisionError):
+        return None
+    return x if x > 0 and x != 65535 else None
+
+
+def qvoice(vals):
+    v = [x for x in vals if x is not None]
+    return statistics.median(v) if len(v) >= 3 else None
+
+
+def tag_rates(codas):
+    """Integer ticks per ms (1-200) on which every stored IPI of a tag lies; None if not unique."""
+    vals = defaultdict(list)
+    for c in codas:
+        vals[c.tag].extend(c.qraw)
+    out = {}
+    for t, xs in vals.items():
+        ok = [r for r in range(1, 201) if all(abs(x * r - round(x * r)) <= GRID_TOL for x in xs)]
+        out[t] = ok[0] if len(ok) == 1 else None
+    return out
+
+
+def ipi_of(c):
+    return {"exact": c.q, "tick": c.qtick}.get(MODE, c.ipi)
+
+
+def close(u, v, lim):
+    """|u - v| <= lim ms for two IPI values of the current MODE (Fraction lim)."""
+    if MODE in ("exact", "tick"):
+        return abs(u - v) <= lim
+    return abs(u - v) <= float(lim) + (EPS if MODE == "tolerance" else 0.0)
+
+
+def within(x, y, lim):
+    """|IPI(x) - IPI(y)| <= lim ms, in the arithmetic chosen by MODE."""
+    return close(ipi_of(x), ipi_of(y), lim)
 
 
 def num(s):
@@ -85,13 +147,20 @@ def load(root):
                     break  # stored gaps end here; the coda's end is unknown
                 gaps.append(g)
             ipi = voice([num(r.get(f"IPI{k}") or "nan") for k in range(1, 41)])
+            qraw = [qnum(r.get(f"IPI{k}") or "") for k in range(1, 41)]
             focal = {"1.0": 1, "0.0": 0}.get(r["Focal"])
             codas.append(Coda(row, r["Tag"], r["REC"], focal, float(r["TsTo"]), gaps, ipi, n))
             codas[-1].whale = r.get("Whale", "")  # review diagnostic only; never used in a case
+            codas[-1].qraw = [x for x in qraw if x is not None]
+            codas[-1].q = qvoice(qraw)
             if r["codaNUM2018"] in dates:
                 joined[r["Tag"]][dates[r["codaNUM2018"]]] += 1
     tagdate = {t: c.most_common(1)[0][0] for t, c in joined.items()}
-    return codas, tagdate
+    rates = tag_rates(codas)
+    for c in codas:
+        r = rates.get(c.tag)
+        c.qtick = qvoice([Fraction(round(x * r), r) for x in c.qraw]) if r and c.q is not None else None
+    return codas, tagdate, rates
 
 
 def flag_duplicates(codas, tagdate):
@@ -155,14 +224,14 @@ def case(c, stream):
     if not ans:
         return dict(res, reason="no answered voice")
     a = max(ans, key=lambda x: (x.end, x.row))
-    if c.ipi is None or a.ipi is None or w.ipi is None:
+    if ipi_of(c) is None or ipi_of(a) is None or ipi_of(w) is None:
         return dict(res, reason="no IPI")
-    if abs(c.ipi - w.ipi) <= NEAR_WEARER + EPS or abs(a.ipi - w.ipi) <= NEAR_WEARER + EPS:
+    if within(c, w, QNEAR) or within(a, w, QNEAR):
         return dict(res, reason="voice close to wearer")
-    d = abs(c.ipi - a.ipi)
-    if SAME + EPS < d <= DIFF + EPS:
+    d = abs(c.ipi - a.ipi)  # float, for printing only
+    if not within(c, a, QSAME) and within(c, a, QDIFF):
         return dict(res, reason="ambiguous voice")
-    same = 1 if d <= SAME + EPS else 0
+    same = 1 if within(c, a, QSAME) else 0
     lo = min(a.start, t0 - LOOK)
     if any(x.flag and x.start <= t0 and x.end >= lo for x in stream):
         return dict(res, reason="duplicate in history")
@@ -307,7 +376,11 @@ def known(cases, bound=None):
 
 
 def analyse(root, nshuf, details, cases_path=None):
-    codas, tagdate = load(root)
+    codas, tagdate, rates = load(root)
+    print(f"IPI band arithmetic: {MODE}")
+    print("IPI grid (integer ticks per ms on which every stored IPI of the tag lies, 1-200):")
+    for r in sorted(set(rates.values()), key=str):
+        print(f"  {r}: " + " ".join(sorted(t for t in rates if rates[t] == r)))
     print("Tag dates from S01 DominicaCodas.csv Date (via codaNUM2018):")
     for t in sorted(tagdate):
         print(f"  {t} {tagdate[t]}")
@@ -482,18 +555,18 @@ def voice_diagnostics(codas, bd, dates):
     print("\nPost hoc voice diagnostics (descriptive, not in the frozen plan)")
     wmed = {}
     for t in {c.tag for c in codas}:
-        v = [c.ipi for c in codas if c.tag == t and c.focal == 1 and c.ipi is not None]
+        v = [ipi_of(c) for c in codas if c.tag == t and c.focal == 1 and ipi_of(c) is not None]
         if v:
             wmed[t] = statistics.median(v)
-    nw = [c for c in codas if c.focal == 0 and c.ipi is not None and c.tag in wmed]
-    near = [c for c in nw if abs(c.ipi - wmed[c.tag]) <= NEAR_WEARER + EPS]
+    nw = [c for c in codas if c.focal == 0 and ipi_of(c) is not None and c.tag in wmed]
+    near = [c for c in nw if close(ipi_of(c), wmed[c.tag], QNEAR)]
     print(f"  non-wearer codas within 0.10 ms of their tag wearer's median IPI: "
           f"{len(near)}/{len(nw)} ({100 * len(near) / len(nw):.1f}%)")
     per = []
     for t in sorted(wmed):
         a = [c for c in nw if c.tag == t]
         if len(a) >= 20:
-            per.append((sum(abs(c.ipi - wmed[t]) <= NEAR_WEARER + EPS for c in a) / len(a), t, len(a)))
+            per.append((sum(close(ipi_of(c), wmed[t], QNEAR) for c in a) / len(a), t, len(a)))
     print("  highest tags: " + ", ".join(f"{t} {100 * f:.0f}% of {n}" for f, t, n in sorted(per)[::-1][:4]))
     streams = defaultdict(list)
     for c in codas:
@@ -502,9 +575,9 @@ def voice_diagnostics(codas, bd, dates):
     for st in streams.values():
         st = sorted(st, key=lambda c: (c.start, c.row))
         for x, y in zip(st, st[1:]):
-            if (x.focal == y.focal and x.focal in (0, 1) and x.ipi is not None and y.ipi is not None
-                    and x.complete and y.start - x.end < H):
-                pairs[x.focal][0] += abs(x.ipi - y.ipi) <= SAME + EPS
+            if (x.focal == y.focal and x.focal in (0, 1) and ipi_of(x) is not None
+                    and ipi_of(y) is not None and x.complete and y.start - x.end < H):
+                pairs[x.focal][0] += within(x, y, QSAME)
                 pairs[x.focal][1] += 1
     for f, lab in ((0, "non-wearer"), (1, "wearer")):
         k, n = pairs[f]
@@ -536,6 +609,12 @@ def run_position(bd, dates):
 
 def _mk(row, focal, start, n=5, gap=0.2, ipi=3.0, tag="t", rec="r"):
     return Coda(row, tag, rec, focal, start, [gap] * (n - 1), ipi)
+
+
+def _q(c, s_):
+    """Give a synthetic coda the exact stored IPI string s_."""
+    c.q = c.qtick = Fraction(s_)
+    return c
 
 
 def self_test():
@@ -616,8 +695,39 @@ def self_test():
     assert case(C, [far, A, W, C, R, Z])["reason"] is None  # too old to touch history
     late_i = Coda(9, "t", "r", 1, C.end + 1.0, [0.2] * 4, 3.0, n=12)
     assert case(C, [A, W, C, late_i, Z])["y"] == 1  # an incomplete reply still has a start
+    # 11. Post hoc (review of #386): exact band edges on stored decimal strings.
+    global MODE
+    saved = MODE
+    try:
+        def sc(cue, ans, wearer="2.0", mode="exact"):
+            global MODE
+            MODE = mode
+            mk = lambda row, focal, start, s_: _q(_mk(row, focal, start, ipi=float(s_)), s_)
+            A_, W_, C_ = mk(1, 0, 0.0, ans), mk(2, 1, 1.5, wearer), mk(3, 0, 3.0, cue)
+            return case(C_, [A_, W_, C_, _mk(4, 1, C_.end + 1.0, ipi=2.0), _mk(5, 0, C_.end + 10, ipi=9.0)])
+        # Stored medians exactly 0.05 ms apart (S19A rows 1405 and 1410): inside the band.
+        assert Fraction("3.4666667") - Fraction("3.4166667") == Fraction(1, 20)
+        assert sc("3.4666667", "3.4166667")["same"] == 1
+        assert abs(3.4666667 - 3.4166667) > 0.05  # binary floats put the pair outside
+        assert sc("3.4666667", "3.4166667", mode="float")["reason"] == "ambiguous voice"
+        assert sc("3.4666667", "3.4166667", mode="tolerance")["same"] == 1
+        assert sc("3.4666668", "3.4166667")["reason"] == "ambiguous voice"  # just outside
+        assert sc("3.5", "3.4")["reason"] == "ambiguous voice"              # 0.10 exactly: not distant
+        assert sc("3.5000001", "3.4")["same"] == 0                          # beyond 0.10: distant
+        assert sc("3.1", "3.5", wearer="3.0")["reason"] == "voice close to wearer"  # 0.10 to wearer
+        # Exact medians of strings, including an even count.
+        assert qvoice([Fraction("3.1"), Fraction("3.2"), Fraction("3.3"), Fraction("3.5")]) == Fraction("3.25")
+        assert qnum("65535") is None and qnum("nan") is None and qnum("") is None
+        # Tick grid: a 1/120 ms grid stored with 7 decimals maps back to whole ticks.
+        t = Coda(1, "g", "r", 0, 0.0, [0.2], None)
+        t.qraw = [Fraction("3.1083333"), Fraction("3.158333"), Fraction("2.95")]
+        u = Coda(2, "h", "r", 0, 0.0, [0.2], None)
+        u.qraw = [Fraction("3.104"), Fraction("3.16"), Fraction("2.952")]
+        assert tag_rates([t, u]) == {"g": 120, "h": 125}
+    finally:
+        MODE = saved
     print("self-test passed: selection path, look-ahead, duplicates, coverage, verdict direction, "
-          "incomplete codas")
+          "incomplete codas, exact IPI band edges, tick grids")
 
 
 def main():
@@ -627,16 +737,21 @@ def main():
     ap.add_argument("--details", action="store_true")
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--cases", help="write every candidate's disposition to this TSV")
+    ap.add_argument("--ipi", choices=IPI_MODES, default="exact",
+                    help="IPI band arithmetic (default exact; the others are sensitivities)")
     ap.add_argument("--strict", action="store_true",
-                    help="sensitivity: exact float comparisons (tolerance 0)")
+                    help="sensitivity: binary floats with tolerance 0 everywhere (= --ipi float)")
     a = ap.parse_args()
     if a.self_test:
         self_test()
         return
-    global EPS
+    global EPS, MODE
+    MODE = a.ipi
     if a.strict:
-        EPS = 0.0
+        EPS, MODE = 0.0, "float"
         print("SENSITIVITY: tolerance 0 on all threshold comparisons")
+    elif MODE != "exact":
+        print(f"SENSITIVITY: IPI band arithmetic {MODE}")
     analyse(a.root, a.shuffles, a.details, a.cases)
 
 

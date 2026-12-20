@@ -1,19 +1,27 @@
 """Independent checker for experiments/voice-reply-plan.md (standard library only).
 
-Usage: python3 -I voice_reply_check.py ROOT [--cases PATH]
+Usage: python3 -I voice_reply_check.py ROOT [--cases PATH] [--ipi exact|tick|tolerance|float]
        python3 -I voice_reply_check.py --self-test
+
+Post hoc (review of #386): the IPI band edges are compared in exact rational
+arithmetic on the stored decimal strings (default). "tick" first moves each
+stored IPI to the nearest tick of its tag's grid; "tolerance" is the earlier
+binary-float rule with 1e-9; "float" is binary floats with no tolerance on the
+IPI bands.
 """
 import csv
 import hashlib
 import math
 import sys
 from collections import Counter, defaultdict
+from fractions import Fraction
 
 S19A_SHA = "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"
 S01_SHA = "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45"
 DEV_DATES = ["2014-04-16", "2014-04-24", "2014-04-29", "2015-03-02",
              "2015-03-19", "2015-03-26", "2015-03-31"]
 TOL = 1e-9
+BAND = "exact"  # IPI band arithmetic, see module docstring
 HORIZON = 3.0
 LAM = 1.0
 
@@ -51,6 +59,60 @@ def fnum(s):
         return None
 
 
+def dec(s):
+    """Exact rational value of a plain decimal string such as '3.4666667' or '2.5e-1'."""
+    s = s.strip().lower()
+    if not s:
+        return None
+    exp = 0
+    if "e" in s:
+        s, e = s.split("e", 1)
+        try:
+            exp = int(e)
+        except ValueError:
+            return None
+    neg = s.startswith("-")
+    s = s.lstrip("+-")
+    ip, _, fp = s.partition(".")
+    if not (ip + fp).isdigit():
+        return None
+    v = Fraction(int(ip + fp), 10 ** len(fp)) * Fraction(10) ** exp
+    return -v if neg else v
+
+
+def mid(vals):
+    vals = sorted(vals)
+    m = len(vals)
+    return vals[m // 2] if m % 2 else (vals[m // 2 - 1] + vals[m // 2]) / 2
+
+
+def grid_rate(xs):
+    """The unique integer ticks/ms in 1..200 putting every value within 0.0004 tick of a tick."""
+    hits = []
+    for rate in range(1, 201):
+        ok = True
+        for x in xs:
+            t = x * rate
+            if abs(t - math.floor(t + Fraction(1, 2))) > Fraction(1, 2500):
+                ok = False
+                break
+        if ok:
+            hits.append(rate)
+    return hits[0] if len(hits) == 1 else None
+
+
+def band_ipi(c):
+    return {"exact": c.ipq, "tick": c.ipt}.get(BAND, c.ipi)
+
+
+def within(x, y, lim):
+    """|IPI(x) - IPI(y)| <= lim, lim a decimal string, in the BAND arithmetic."""
+    u, v = band_ipi(x), band_ipi(y)
+    if BAND in ("exact", "tick"):
+        return abs(u - v) <= dec(lim)
+    return abs(u - v) <= float(lim) + (TOL if BAND == "tolerance" else 0.0)
+
+
 def norm_date(s):
     s = s.strip()
     for sep in ("/", "-"):
@@ -63,7 +125,7 @@ def norm_date(s):
 
 class Coda:
     __slots__ = ("row", "tag", "rec", "start", "end", "n", "gaps", "focal",
-                 "ipi", "flag", "date", "num", "complete")
+                 "ipi", "flag", "date", "num", "complete", "ipq", "ipt", "raw")
 
 
 def load(root):
@@ -111,11 +173,15 @@ def load(root):
             c.end = c.start + sum(gaps)
             fo = rec[ix["Focal"]].strip()
             c.focal = None if fo == "" else (1 if float(fo) == 1.0 else 0)
-            vals = []
+            vals, raw = [], []
             for k in ipi:
                 v = fnum(rec[k])
                 if v is not None and math.isfinite(v) and v > 0 and v != 65535:
                     vals.append(v)
+                    raw.append(dec(rec[k]))
+            c.raw = raw
+            c.ipq = mid(raw) if len(raw) >= 3 else None
+            c.ipt = None
             if len(vals) >= 3:
                 vals.sort()
                 m = len(vals)
@@ -137,7 +203,15 @@ def load(root):
         tag_date[t] = min(d for d, v in cnt.items() if v == best)
     for c in codas:
         c.date = tag_date.get(c.tag)
-    return codas, tag_date
+    by_tag = defaultdict(list)
+    for c in codas:
+        by_tag[c.tag].extend(c.raw)
+    rates = {t: grid_rate(xs) for t, xs in by_tag.items()}
+    for c in codas:
+        r = rates[c.tag]
+        if r and c.ipq is not None:
+            c.ipt = mid([Fraction(math.floor(x * r + Fraction(1, 2)), r) for x in c.raw])
+    return codas, tag_date, rates
 
 
 def flag_duplicates(codas):
@@ -207,17 +281,16 @@ def build_cases(codas):
             res["reason"] = "no answered voice"
             continue
         A = max(ac, key=lambda x: (x.end, x.row))
-        if c.ipi is None or A.ipi is None or W.ipi is None:
+        if band_ipi(c) is None or band_ipi(A) is None or band_ipi(W) is None:
             res["reason"] = "no IPI"
             continue
-        if abs(c.ipi - W.ipi) <= 0.10 + TOL or abs(A.ipi - W.ipi) <= 0.10 + TOL:
+        if within(c, W, "0.10") or within(A, W, "0.10"):
             res["reason"] = "voice close to wearer"
             continue
-        d = abs(c.ipi - A.ipi)
-        if 0.05 + TOL < d <= 0.10 + TOL:
+        if within(c, A, "0.10") and not within(c, A, "0.05"):
             res["reason"] = "ambiguous voice"
             continue
-        same = 1 if d <= 0.05 + TOL else 0
+        same = 1 if within(c, A, "0.05") else 0
         lo = min(A.start, t0 - 30)
         if any(x.flag and x.start <= t0 and x.end >= lo for x in g):
             res["reason"] = "duplicate in history"
@@ -370,6 +443,8 @@ def mh(by_date, dates):
 def mk(row, focal, start, n=5, gap=0.2, ipi=3.0, stored=None, tag="t", rec="r"):
     c = Coda()
     c.row, c.tag, c.rec, c.focal, c.start, c.n, c.ipi = row, tag, rec, focal, start, n, ipi
+    c.ipq = c.ipt = None if ipi is None else dec(repr(ipi))
+    c.raw = []
     c.gaps = [gap] * (n - 1 if stored is None else stored)
     c.complete = len(c.gaps) == n - 1
     c.end = start + sum(c.gaps)
@@ -398,6 +473,31 @@ def self_test():
     Cs = mk(3, 0, 3.0, ipi=3.52)
     Wp = mk(7, 1, 2.9, gap=0.5)
     assert one([A, W, Wp, Cs, R, Z], Cs)["reason"] == "wearer already calling"
+    # post hoc (review of #386): exact band edges on stored strings
+    global BAND
+
+    def edge(cue, ans, wearer="2.0", band="exact"):
+        global BAND
+        BAND = band
+        xs = []
+        for row, fo, st, sv in ((1, 0, 0.0, ans), (2, 1, 1.5, wearer), (3, 0, 3.0, cue)):
+            x = mk(row, fo, st, ipi=float(sv))
+            x.ipq = x.ipt = dec(sv)
+            xs.append(x)
+        cue_c = xs[2]
+        out = one(xs + [mk(4, 1, cue_c.end + 1.0, ipi=2.0), mk(5, 0, cue_c.end + 10.0, ipi=9.0)], cue_c)
+        BAND = "exact"
+        return out
+    assert dec("3.4666667") - dec("3.4166667") == dec("0.05")
+    assert edge("3.4666667", "3.4166667")["same"] == 1            # exactly 0.05 apart: inside
+    assert edge("3.4666667", "3.4166667", "2.0", "float")["reason"] == "ambiguous voice"
+    assert edge("3.4666668", "3.4166667")["reason"] == "ambiguous voice"
+    assert edge("3.5", "3.4")["reason"] == "ambiguous voice"      # exactly 0.10: not distant
+    assert edge("3.5000001", "3.4")["same"] == 0
+    assert edge("3.1", "3.5", "3.0")["reason"] == "voice close to wearer"
+    assert mid([dec("3.1"), dec("3.2"), dec("3.3"), dec("3.5")]) == dec("3.25")
+    assert grid_rate([dec("3.1083333"), dec("3.158333"), dec("2.95")]) == 120
+    assert grid_rate([dec("3.104"), dec("3.16"), dec("2.952")]) == 125
     print("checker self-test passed")
 
 
@@ -411,12 +511,22 @@ def main():
         i = args.index("--cases")
         cases_path = args[i + 1]
         del args[i:i + 2]
+    global BAND
+    if "--ipi" in args:
+        i = args.index("--ipi")
+        BAND = args[i + 1]
+        del args[i:i + 2]
+        if BAND not in ("exact", "tick", "tolerance", "float"):
+            sys.exit("--ipi must be exact, tick, tolerance or float")
     root = args[0]
-    codas, tag_date = load(root)
+    codas, tag_date, rates = load(root)
     flag_duplicates(codas)
     res = build_cases(codas)
     print("checksums OK; rows %d; flagged duplicate rows %d" % (
         len(codas), sum(c.flag for c in codas)))
+    print("IPI band arithmetic: %s" % BAND)
+    for r in sorted({v for v in rates.values()}, key=str):
+        print("  IPI grid %s ticks/ms: %s" % (r, " ".join(sorted(t for t in rates if rates[t] == r))))
     print("tag dates:")
     for t in sorted(tag_date):
         print("  %s %s" % (t, tag_date[t]))
