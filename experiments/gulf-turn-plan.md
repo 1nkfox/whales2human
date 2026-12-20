@@ -77,3 +77,29 @@ timing perturbations, beating 95% of rotations. Retire on adequate
 support and nonpositive gain, else inconclusive. Require new
 dates before confirmation. Independently check the clock and
 forecast counts from the published sources. Keep data external.
+
+## Details before either comparison
+
+Use the nearest native pixel center for alignment, restricted
+to green coverage. Use the same times for all permutations.
+For 254a−60 the late overlap may be shorter, so compare to
+unshifted on that same intersection. For forecasting, available
+means pixel center time plus half a pixel width plus 60 s,
+with chart shifts added. A recent end is available in (t−4,t]
+minutes. Exclude cases without the required plotted depths.
+Use uninterrupted depth >50 m to define a dive, counting one
+positive cluster per B dive. Analyze LATTE A/B/C as recipient
+labels. A permutation gives the depth label for each of the
+three Figure 8 rows in lower-case a,b,c order.
+
+Use Euclidean distance with depth scale 200 m, changes over
+2 and 4 minutes scaled by 100 and 200 m respectively, length
+of the current black run in pixels scaled by 10. Training pool
+is all early choices at least ten minutes away regardless of
+recipient. Break ties by time then LATTE index. A rotation
+shifts the binary warning by the same number of two-minute
+grid steps for all three whales over the entire later grid,
+including ineligible times. Use all circular offsets including
+zero. For the one-warning check retain the first eligible issue
+for each end and recipient and evaluate unmarked cases unchanged.
+If several donor ends coincide, consume all at first use.
