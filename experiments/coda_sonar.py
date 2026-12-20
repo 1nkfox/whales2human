@@ -48,7 +48,7 @@ def first_clicks(root, split):
     return records
 
 
-def examine(root, key, rows, details):
+def examine(root, key, rows, details, diagnostic):
     day, name, unit = key
     audio, fs = sf.read(checked(root, f"Remote/{name}.WAV"))
     assert fs == 96000 and audio.ndim == 1
@@ -81,6 +81,9 @@ def examine(root, key, rows, details):
         mid = round(t*fs/S)
         a, b = max(0, mid-192), min(len(levels), mid+193)
         return a+np.argmax(levels[a:b])
+
+    if diagnostic:
+        clock_diagnostic(name, rows, levels, fs, peak, codas)
 
     def clock(marks):
         test = [t for t, *_ in marks if t >= 52*MS and inside(t+2*MS)]
@@ -161,6 +164,52 @@ def examine(root, key, rows, details):
     return cases
 
 
+def clock_diagnostic(name, rows, levels, fs, peak, codas):
+    """Post hoc audio diagnostics only. No offset feeds back into a forecast."""
+    from scipy.ndimage import maximum_filter1d
+
+    t = np.array([r[0] for r in rows])
+    radius = fs//500
+    a = maximum_filter1d(levels, size=2*radius+1)
+    offsets = np.arange(-5, 6)*(fs//20)
+    candidates = []
+    for sec in range(t[-1]//S+1):
+        ticks = t-sec*S
+        good = (ticks >= 252*MS) & ((ticks+252*MS)*fs < len(a)*S)
+        odd = t[good]//S % 2 == 1
+        mids = np.rint(ticks[good]*fs/S).astype(int)
+        heights = a[mids[:, None]+offsets]
+        winners = heights == heights.max(axis=1, keepdims=True)
+        winners[winners.sum(axis=1) > 1] = False
+        train, test = winners[~odd].sum(axis=0), winners[odd].sum(axis=0)
+        n, m = len(odd)-int(odd.sum()), int(odd.sum())
+        if sec == 0:
+            print("at zero", name, f"{train[5]}/{n}", f"{test[5]}/{m}")
+        if min(n, m) >= 10:
+            candidates.append(((train[5]-n/11)/np.sqrt(n), -sec, train[5], n,
+                               test[5], m, np.delete(test, 5).max()))
+    if candidates:
+        _, neg, h, n, k, m, rival = max(candidates)
+        print("crop", name, "tried", len(candidates), "start", -neg,
+              "even odd rival", f"{h}/{n}", f"{k}/{m}", rival,
+              "pass", bool(2*h >= n and 2*k >= m and k > rival))
+    else:
+        print("crop", name, "no candidate")
+    if name != "CETI23-225":
+        return
+    c = np.array([x for x, *_ in codas])
+    counts = []
+    for sec in range(130):
+        hits = 0
+        for x in (t[(0 <= t) & (t < 130*S)]+sec*S) % (130*S):
+            i = np.argmin(np.abs(c-x))
+            if abs(c[i]-x) <= 2*MS and peak(c[i]) == peak(x):
+                hits += 1
+        counts.append(hits)
+    print("shared at zero", counts[0], "other offsets", dict(Counter(counts[1:])),
+          "at least observed", sum(h >= counts[0] for h in counts[1:]), "/129")
+
+
 def score(label, cases):
     if not cases:
         print(label, "no cases")
@@ -213,10 +262,11 @@ if __name__ == "__main__":
     parser.add_argument("root", type=Path)
     parser.add_argument("--split", choices=["dev", "reserve"], required=True)
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--diagnostic", action="store_true")
     args = parser.parse_args()
     all_cases = []
     for key, rows in sorted(first_clicks(args.root, args.split).items()):
-        all_cases.extend(examine(args.root, key, rows, args.details))
+        all_cases.extend(examine(args.root, key, rows, args.details, args.diagnostic))
     for label, subset in [("raw", all_cases), ("time", [c for c in all_cases if c[-2]]),
                           ("guard", [c for c in all_cases if c[-1]])]:
         score(label, subset)
