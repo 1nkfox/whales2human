@@ -40,6 +40,11 @@ There is no training set or independent test date.
 
 ## What did the level add?
 
+The [Norway study](../current/bottom-pressure.md) tested whether a loud
+pulse predicted an irregular gap in another acoustic path. Here the
+prediction is directional. A rise in one named whale’s peak level
+should predict **more** clicks from the other over a fixed interval.
+
 We digitized the two energy panels in the [preprint](https://arxiv.org/pdf/2609.12593v1),
 Figures 5b and 3b. The raw archive links were unavailable to us. We counted
 the colored stems and read changes in height of the loudest teal marker
