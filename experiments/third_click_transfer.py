@@ -3,6 +3,7 @@ import argparse
 import csv
 import sys
 from collections import Counter, defaultdict
+from dataclasses import replace
 from decimal import Decimal
 from hashlib import sha256
 from itertools import groupby, pairwise
@@ -11,10 +12,10 @@ from statistics import median
 
 import xlrd
 
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))  # Allow the sibling module in isolated mode.
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # Sibling module in isolated mode.
 from third_click import Call, bound, macro, micros, opportunities, predict, read, summary
 
+HERE = Path(__file__).resolve().parent
 MAY = {"sw140a": "2018-05-20", "sw140b": "2018-05-20", "sw143a": "2018-05-23"}
 APRIL = "S88A/dswp-2014-2016-retagged-maor-2025.csv"
 BIRTH = "S05/Haifa_annotations.csv"
@@ -155,6 +156,62 @@ def evaluate(rows):
     return shift
 
 
+def check_birth_labels(selected, train, forecasts):
+    """Post-score challenge from PR #104. Keep the original rows and reset flags."""
+    ranked = defaultdict(list)
+    runs = {}
+    higher = near = tied = adjacent = equal = 0
+    expected = 0.0
+    for rec, calls in selected.items():
+        if calls[0].date != "2023-07-08":
+            continue
+        counts = Counter(int(c.role) for c in calls)
+        # Under a uniform permutation of this file's labels, any occurrence
+        # of k > 1 has probability count[k-1] / n of immediately following k-1.
+        expected += sum(counts[k] * counts[k-1] for k in counts if k > 1) / len(calls)
+        seen = {}
+        rank = 0
+        last = reset = None
+        for c in sorted(calls, key=lambda x: (x.start, x.row)):
+            k = int(c.role)
+            if k == 1:
+                rank, reset = 0, c.row
+            else:
+                higher += 1
+                adjacent += last == k-1
+                if k-1 in seen and c.start - seen[k-1] <= 7_000_000:
+                    near += 1
+                    tied += c.start == seen[k-1]
+            if reset is None:
+                raise ValueError("No starting label 1 in " + rec)
+            rank += 1
+            equal += k == rank
+            runs[c.row] = reset
+            ranked[rec].append(replace(c, role=str(rank)))
+            seen[k], last = c.start, k
+
+    birth = [f for f in forecasts if f.case.b.rec in ranked]
+    print("S05 labels >1, predecessor within 7 s (inclusive), tied:", higher, near, tied)
+    print("Adjacent k-1, permutation expectation:", adjacent, round(expected, 2))
+    print("Equal to rank, total rows, runs:", equal, len(runs), len(set(runs.values())))
+    crossed = sum(runs[f.case.p.row] != runs[f.case.b.row] for f in birth)
+    print("P and B cross a reset:", crossed, "of", len(birth))
+    recoded = predict(opportunities(ranked), train)
+    summary("Rank only", recoded)
+
+    def keyed(rows):
+        return {(f.case.p.row, f.case.a.row, f.case.b.row):
+                (f.base, f.surprise, f.case.b.gaps[1]) for f in rows}
+
+    old, new = keyed(birth), keyed(recoded)
+    print("Identical triples and forecasts, lost, new:",
+          len(old.items() & new.items()), len(old.keys()-new.keys()), len(new.keys()-old.keys()))
+    other = [f for f in forecasts if f.case.b.rec not in ranked]
+    summary("Other dates", other)
+    summary("Other B=1", [f for f in other if f.case.b.role == "1"])
+    print("Other dates: fewer than four. Recipient transfer inconclusive.")
+
+
 def details(rows, shift, checks):
     writer = csv.writer(sys.stdout, lineterminator="\n")
     writer.writerow("day rec p a b base_us surprise_us actual_us base_error_us cue_error_us "
@@ -179,7 +236,9 @@ def main(args):
               sum(len(c.gaps)+1 for g in recs.values() for c in g), "prefix clicks")
         cases.extend(opportunities(recs))
     forecasts = predict(cases, train)
+    print("Original score including the S05 annotation stress test")
     shift = evaluate(forecasts)
+    check_birth_labels(selected, train, forecasts)
     print("Separate alternate tag, 20 May")
     alt = predict(opportunities(alternate), train)
     summary("sw140a", alt)
