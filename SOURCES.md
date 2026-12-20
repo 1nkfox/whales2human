@@ -92,6 +92,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @TeaOwl [#246](https://github.com/DenisSergeevitch/whales2human/pull/246) | [T-246 Buzz endings](theories/current/buzz-ends.md) | Reuse [S101B](#s101b-buzz-tables), [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times), [S148M](#s148m-norwegian-minute-records) via [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). On the same seven tags use Isojunno and Miller btab start and duration for paired endings and IsojunnoMiller_2018_ltab.csv half-second rates and depths for prior-state checks (Table 2). Reuse published clock offsets only, without decoding S148M. |
 | 2026-12-20 | @vezmenov · [#19](https://github.com/DenisSergeevitch/whales2human/pull/19) | [T02](theories/current/return-clock.md) | Reuse [S01](#s01-dominica-dialogues) development dialogues and [S04](#s04-may-recordings) launch sheets from W03. Add [S19A](#s19a-retagged-deployment) sw103a. Convert marked clicks and role labels to conditional next-start forecasts. [Correction](theories/current/return-clock.md#two-tag-correction) matches focal S01 gap vectors before selecting a view and refits with disputed histories withheld. |
 | 2026-12-20 | @vsem-azamat · [#26](https://github.com/DenisSergeevitch/whales2human/pull/26) | [T-26](theories/failed/listener-tempo.md) | Reuse [S01](#s01-dominica-dialogues) dialogue roles, starts, durations and click gaps for reply delays on the development dates, the six F04-spent dates only in a labelled secondary. New use of the 2014–2016 rows of S01 `DominicaCodas.csv` (`Date`, `nClicks`, `ICI1`–`ICI9`, `IDN`), joined only to name each tag's wearer. Cite wearer facts from [S27G](#s27g-gero-thesis), renamed from S15 and shared with [#27](https://github.com/DenisSergeevitch/whales2human/pull/27). The Project CETI coda-vowel-phonology focal metadata (the repository credited in [S58B](#s58b-spectral-labels)) were viewed only to cross-check whale names and are not used. Delays and medians are printed, not stored. No new data, no download and no rows republished. |
+| 2026-12-21 | @Waland2 · [#371](https://github.com/DenisSergeevitch/whales2human/pull/371) | [T-371](theories/failed/calf-gap.md) | Reuse [S-T18](#s-t18-tag-wearers), Table 1 and Fig. 3, calf A. Match within-click pulse spacing to arrival angles and levels, forecast the next calf-like mark, check surface delays against depth. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -502,6 +503,17 @@ No raw tracks, photographs or recordings included.
 ## S-T18 Tag wearers
 
 **Pernille Tønnesen, Shane Gero, Michael Ladegaard, Mark Johnson and Peter T. Madsen**. [First-year sperm whale calves echolocate and perform long, deep dives](https://doi.org/10.1007/s00265-018-2570-y), Behavioral Ecology and Sociobiology (2018), [Table 1](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf#page=5). Deployment metadata for 1 April 2015. Copyright Springer-Verlag GmbH Germany. Cite only. The table establishes who carried tags without establishing who emitted a given coda.
+
+[T-371](theories/failed/calf-gap.md) uses Table 1, the age and source
+methods and [Figure 3](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf#page=6)
+for calf A's four magnified dives on 24 April 2016. Author copy SHA-256
+`01387e071c0ba05f8888f8b0b9d69d581d850291fb56a184e8ef9ebfa49ea0cf`.
+Credit the Dominica Sperm Whale Project and Tønnesen and colleagues
+for field observations, tag recordings, click detection, visual checks
+and measurements. Same plots as [#289](https://github.com/DenisSergeevitch/whales2human/pull/289),
+which supplies the earlier mark count for comparison. The joins, forecasts
+and echo screen at the paper's nominal 1,500 m/s are our reanalysis.
+Publisher copyright as above. No PDF, traces or source tables redistributed.
 
 ## S-B25 Dialogue locators
 

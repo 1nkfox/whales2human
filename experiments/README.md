@@ -846,6 +846,40 @@ history scan. It matched the 676 stem count, all 348 cases, targets and
 predictions within .00000051 ms and all four corrected sign subsets.
 The first sign subsets and reason for the change are in the plan.
 
+## Calf click timing
+
+[T-371 result](../theories/failed/calf-gap.md) · [Plan](calf-gap-plan.md) ·
+[Tønnesen et al. 2018, S-T18](../SOURCES.md#s-t18-tag-wearers).
+From the root with Python 3.11+, keep the paper outside the checkout.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D"
+curl -fLsS https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf -o "$D/calves.pdf"
+python3 -I experiments/calf_gap.py "$D/calves.pdf"
+```
+
+Standard library only. Expect 7,894 marks with pulse spacing in Fig. 3.
+The output lists all 12 triggers by panel, one-based mark numbers and
+control anchors. The 11 scored returns gave mean absolute errors of
+15.43 ms from the calf's pace and 79.64 ms with delay. No delay wins.
+The script also clips all three panels at each decision and inserts
+a synthetic delayed return as a positive control.
+
+Run the separate recount and surface reflection check with Python 3.12.
+
+```sh
+python3 -m venv "$D/calf-check"
+"$D/calf-check/bin/python" -m pip install pymupdf==2.3
+"$D/calf-check/bin/python" -I experiments/calf_gap_check.py "$D/calves.pdf"
+```
+
+On Windows use `Scripts/python.exe` in the environment. Expect the same
+decisions, 15.39 vs 79.69 ms from path boxes, four returns outside the
+echo band. Both programs check the paper hash. Tick calibrations and
+the ends of connector lines were read from the drawing and are fixed
+in code. No manual click selection or audio required.
+
 ## Two tags on one whale
 
 [Source check](../theories/failed/two-tags.md) · [Plan](two-tags-plan.md) ·
