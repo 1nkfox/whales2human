@@ -200,26 +200,37 @@ def report_timing(audit):
                           f"start minus fifth {(target.start - cue.fifth)*1000:+.3f} ms")
 
 
+def arrivals(call):
+    return tuple(accumulate(call.gaps, initial=call.start))
+
+
+def conflicts(calls, recording):
+    """Flag competing click assignments and overlap within one role."""
+    flags = set()
+    for call in calls:
+        opening = arrivals(call)[:5]
+        for other in recording:
+            if other.row == call.row or other.end < call.start - .002 or other.start > call.end + .002:
+                continue
+            pair = f"{min(call.row, other.row)}/{max(call.row, other.row)}"
+            if call.role == other.role and call.start < other.end and other.start < call.end:
+                flags.add(f"overlap:{pair}")
+            if any(abs(t-u) <= .002 for t in opening for u in arrivals(other)):
+                flags.add(f"mark:{pair}")
+    return flags
+
+
 def within_call(audit, calls):
     """Could the first short gap have waited for the incoming fifth click?"""
     by_rec = grouped(calls, lambda c: c.rec)
-    marks = {c.row: tuple(accumulate(c.gaps, initial=c.start)) for c in calls}
     rows = []
     print("\nUnderway split pairs, signed margins in ms (B = role 1)")
     print("  Date REC prior A B prior_form B2-A5 B3-A5 B4-A5 B5-A5 B3-A4 flags")
     for prior, a, b in audit["underway"]:
         if not (a.split and b.split):
             continue
-        flags = set()
-        for call in (a, b):
-            for other in by_rec[call.rec]:
-                if other.row == call.row:
-                    continue
-                if call.role == other.role and call.start < other.end and other.start < call.end:
-                    flags.add(f"overlap:{other.row}")
-                if any(abs(t - u) <= .002 for t in marks[call.row][:5] for u in marks[other.row]):
-                    flags.add(f"mark:{other.row}")
-        x, y = marks[a.row], marks[b.row]
+        flags = conflicts((a, b), by_rec[a.rec])
+        x, y = arrivals(a), arrivals(b)
         margins = [1000 * (t - x[4]) for t in y[1:5]] + [1000 * (y[2] - x[3])]
         form = "regular" if prior.regular else "split" if prior.split else "other"
         print(f"  {a.day} {a.rec} {prior.row} {a.row} {b.row} {form}",
@@ -410,7 +421,8 @@ def refit_without_date(cases):
         print(f"    {day} {gain(losses(remainder, base, plus)):+.8f}")
 
 
-def motion_control(primary, wider, folder, details):
+def motion_control(primary, wider, folder, details, calls, flagged):
+    by_rec = grouped(calls, lambda c: c.rec)
     history = read_motion(wider, folder)
     for name, sample in (("Primary", primary), ("Broadened", wider)):
         matched = [c for c in sample if c.cue.row in history]
@@ -419,6 +431,20 @@ def motion_control(primary, wider, folder, details):
         motion = [replace(c, features=c.features + history[c.cue.row]) for c in matched]
         summarize(name + " with motion", motion, details)
         refit_without_date(motion)
+
+        keep = set()
+        for c in matched:
+            group = by_rec[c.cue.rec]
+            flags = conflicts((c.prior, c.cue, c.target), group)
+            flags.update(f"history:{r.row}" for r in group
+                         if r.row in flagged and c.cue.start - 16 <= r.start < c.cue.start)
+            if flags:
+                print(f"  Exclude cue {c.cue.row}:", *sorted(flags))
+            else:
+                keep.add(c.cue.row)
+        for label, rows in (("without motion", matched), ("with motion", motion)):
+            screened = [c for c in rows if c.cue.row in keep]
+            summarize(f"{name} screened {label}", screened, details)
 
 
 def main():
@@ -460,7 +486,7 @@ def main():
         if args.details:
             within_call(audit, calls)
         if args.tags:
-            motion_control(cases, wider, args.tags, args.details)
+            motion_control(cases, wider, args.tags, args.details, calls, flags)
         switches = [c for c in wider if not c.prior.split]
         summarize("Broadened non-split prior", switches, args.details, broaden=True)
         rotation(switches)

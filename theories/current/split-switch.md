@@ -10,9 +10,12 @@ In a broader sample, the tagged whale used the split rhythm after 7 of 24
 split openings and 10 of 81 other openings. Five of those seven matches
 repeated the tagged whale's own last rhythm. Adding the cue to a forecast
 based on recent calls and tempo **worsened predictions on both dates where
-the two kinds of cue could be compared**. Both tests
-reuse the dialogues annotated by Sharma et al., Project CETI and the Dominica
-Sperm Whale Project ([S01](../../SOURCES.md#s01-dominica-dialogues)).
+the two kinds of cue could be compared**. With earlier movement included, the
+[cue still gave no reliable gain](#does-prior-movement-explain-the-forecast-gain).
+In [five overlapping repeats](#could-the-fifth-click-guide-a-call-already-in-progress),
+the first short gap ended before the other voice's fifth click arrived.
+The tests reuse the dialogues annotated by Sharma et al., Project CETI and
+the Dominica Sperm Whale Project ([S01](../../SOURCES.md#s01-dominica-dialogues)).
 
 Owner @storozhukkk · [PR #16](https://github.com/DenisSergeevitch/whales2human/pull/16) ·
 [T02 parent](shared-rhythm.md) · [W03](../../discoveries/paired-starts.md).
@@ -225,6 +228,91 @@ can differ in tempo and activity, so these counts cannot measure an effect
 of waiting longer. The [replay](../../experiments/README.md#split-switch)
 lists the excluded matches and independently checks the timing counts.
 
+## Could the fifth click guide a call already in progress?
+
+**Five pairs rule out waiting until click five to complete the first short
+gap**, conditional on the labels and direct paths. In all five the second voice
+repeated its prior rhythm. They tell us about timing during repeats. They cannot explain
+a change of rhythm.
+
+We [planned this check](https://github.com/storozhukkk/whales2human/commit/9435d51)
+after seeing the 23 early matches. Call the incoming voice A and role 1 B.
+In the annotated split pattern B3 completes the two long gaps, B4 completes
+the first short gap and B5 the second. If A5 guided B4, the sound travelling
+via B to the recorder could arrive no sooner than A5 arriving directly.
+We counted B4 earlier by more than 2 ms. We use the annotation screening
+tolerance for every column. Actual timing uncertainty is unknown.
+
+| Matches already underway | B2 before A5 | B3 before A5 | B4 before A5 | B5 before A5 | B3 before A4 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| All 23 | 19 | 14 | 7 | 0 | 6 |
+| 15 after screening | 11 | 10 | 5 | 0 | 5 |
+| 3 screened outside March 2 | 3 | 3 | 1 | 0 | 1 |
+
+We excluded eight pairs with an opening click within 2 ms of a mark in a
+different coda in the same recording. No further pair had overlapping calls
+assigned to the same role. For instance, A5 and B5 at rows 1787/1788 differ
+by only 0.0072 ms. We cannot tell whether this is one click marked twice.
+
+| Date in 2015 | B4 early / screened matches | A/B rows and lead in ms |
+| --- | ---: | --- |
+| March 2 | 4/12 | 521/522 (87.28), 781/782 (35.30), 783/784 (46.53), 789/790 (49.02) |
+| March 19 | 0/1 | None |
+| March 26 | 1/2 | 1923/1924 (35.26) |
+
+The same five had B3 before A4. Neither of the two screened changes from a
+non-split prior had B4 before A5. In the [W03](../../discoveries/paired-starts.md)
+example 1784/1785, B3 came **35.30 ms before** A5 but B4 came **126.65 ms
+after**. An adjustment to the first short gap remains possible there.
+Every scored return starts after A5 by design. We keep these 23 overlapping
+pairs outside both forecast models. Overlapping histories, uncertain
+attribution and unverified paths preclude a population frequency estimate.
+
+## Does prior movement explain the forecast gain?
+
+**Adding the split indicator slightly increased error after accounting for
+motion.** The original individual sensor requests failed (HTTP 403/401).
+We later retrieved seven processed tags from [Jacobs et al., S06 v2](../../SOURCES.md#s06-depth-and-posture)
+via the archive. We [froze the motion comparison](https://github.com/storozhukkk/whales2human/commit/43ad5e9)
+before calculating these scores. The [S01](../../SOURCES.md#s01-dominica-dialogues)
+outcomes were known. This tests a rival explanation on the same dates.
+
+Each model now also knows the recipient tag's depth, vertical speed, pitch and
+pitch change. Use trailing medians of five 10 Hz samples ending one and six
+seconds before the first incoming click. See the [alignment and coverage rules](../../experiments/split-switch-sensitivity.md#does-the-cue-add-anything-over-prior-motion).
+The input series are processed. Filter lag and alignment to the tag clock
+remain uncertain. Role 1 is a working assumption, especially given the
+[cross-tag warning in #21](https://github.com/DenisSergeevitch/whales2human/pull/21).
+The tag measures one animal's motion. It cannot establish who heard the cue.
+
+All seven primary cases survived, still with no split outcomes. Three broader
+cues (3231, 3233, 3235) fell after the suspected release of tag sw106a.
+They remain in the earlier S01 analysis. On the remaining 102
+returns, 7/24 versus 10/78 were split. Each row compares identical returns
+with and without the split indicator. Positive gain means less error.
+
+| Broader sample | Baseline Brier | Plus cue | Gain | Date sign flips at least as favorable |
+| --- | ---: | ---: | ---: | ---: |
+| 102 covered | .07945199 | .07886328 | +.00058871 | 46/128 |
+| Same 102 with motion | .07107497 | .07200714 | −.00093217 | 68/128 |
+| 80 screened | .09260061 | .09047303 | +.00212758 | 38/128 |
+| Same 80 with motion | .08694207 | .08698232 | −.00004024 | 68/128 |
+
+On the two dates with both cue types among the 102 returns, gain with motion was −.00867
+(April 29) and −.02056 (March 2). Across seven refits dropping one date it
+ranged from −.01576 to +.00487, including −.00129 without March 2. The sign
+is unstable. The data cannot establish that motion accounts for the effect.
+
+A [final attribution check](https://github.com/storozhukkk/whales2human/commit/f563cc8)
+extended the same click and role checks to all three calls. It removed
+21 triples with competing marks. Two histories contained flagged starts
+(cues 918 and 971), one already excluded, for 22 exclusions in total. This left 6 primary cases
+(0/2 vs 0/4) and 80 broader cases (6/20 vs 6/60). Of the two apparent
+switches, 581/583/586 lost eligibility because rows 585 and 586 have
+competing marks. In the remaining 613/615/616, the cue helped (probability .26 to
+.39 with motion), but at 994/996/997 it raised the probability from .10 to
+.29 before a non-split return. No comparison met the planned .01 gain and support rules.
+
 ## Reproduce and move the question forward
 
 [Replay commands](../../experiments/README.md#split-switch) regenerate the
@@ -236,13 +324,11 @@ decimal places. It also found no equal-gap, same-tag duplicate rows within
 directly. The detailed scorer prints every eligible triple, lag, binary
 outcome and both predictions. No source data are bundled.
 
-There is little support for the planned effect in this archive. The small
-improvement in the broader evaluation could reflect the prior repertoire or
-shared activity, and physical motion was unavailable. An attempted download
-of the S06 sensor file returned HTTP 403 and the documented API required
-authentication (401). No sensor data were scored. The next decisive test is
-to freeze the regular-to-split forecast on new independently assigned paired
-tag recordings, with both cue classes occurring in multiple comparable
-encounters, direct-path uncertainty, movement history, and independent coverage
-of the wearer's positive and absent returns. Retain W03's timing constraint
+The independent implementation also agreed on all 115 signed margins
+to 0.001 ms, the eight disputed pairs and both motion-adjusted predictions
+to eight decimals for every covered and screened return. These are checks
+on the same recordings. The next decisive test would apply the frozen
+regular-to-split forecast to new paired tags with independently identified
+callers. It needs both cue types across encounters, sound-path checks,
+prior movement and verified coverage even when the wearer stays quiet. Retain W03's timing constraint
 and its original examples. No new discovery is proposed.

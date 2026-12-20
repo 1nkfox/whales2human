@@ -63,21 +63,26 @@ def check_alignments(blocks):
     print(f'Post hoc: {observed} observed, {expected} expected, {tail}/{totals.total()} tied or higher')
 
 
+def marks(row):
+    return [row[4] + sum(row[8][:k]) for k in range(len(row[8]) + 1)]
+
+
+def disputed(c, records):
+    for other in records[c[1]]:
+        if c == other or other[4] > c[5]+D('.002') or c[4] > other[5]+D('.002'):
+            continue
+        if c[3] == other[3] and max(c[4], other[4]) < min(c[5], other[5]):
+            return True
+        if min(abs(x-y) for x in marks(c)[:5] for y in marks(other)) <= D('.002'):
+            return True
+    return False
+
+
 def check_order(pairs, records):
     """Rebuild each click from the onset plus the corresponding prefix sum."""
-    def marks(row):
-        return [row[4] + sum(row[8][:k]) for k in range(len(row[8]) + 1)]
-
     screened = []
     for prior, a, b in pairs:
-        conflict = False
-        for c in (a, b):
-            for other in records[c[1]]:
-                if c == other or other[4] > c[5]+D('.002') or c[4] > other[5]+D('.002'):
-                    continue
-                overlap = c[3] == other[3] and max(c[4], other[4]) < min(c[5], other[5])
-                nearest = min(abs(x-y) for x in marks(c)[:5] for y in marks(other))
-                conflict |= overlap or nearest <= D('.002')
+        conflict = disputed(a, records) or disputed(b, records)
         x, y = marks(a), marks(b)
         margins = [1000*(t-x[4]) for t in y[1:5]] + [1000*(y[2]-x[3])]
         print('order', prior[0], a[0], b[0], *margins, 'flagged' if conflict else 'kept')
@@ -241,6 +246,16 @@ def check(path, folder):
             adjusted = add_motion(rows, calls_by_row, folder)
             print(f'Motion check, {len(adjusted)} of {len(rows)}')
             verify(adjusted, 'motion')
+            retained = []
+            for row in adjusted:
+                cue = calls_by_row[row[2]]
+                flagged = any(c[0] in bad and 0 < cue[4]-c[4] <= 16 for c in records[cue[1]])
+                if not flagged and not any(disputed(calls_by_row[i], records) for i in row[1:4]):
+                    retained.append(row)
+            ids = {r[2] for r in retained}
+            print(f'Screened motion check, {len(retained)} of {len(adjusted)}')
+            verify([r for r in rows if r[2] in ids], 'screened')
+            verify(retained, 'adjusted-screened')
     check_order(pairs, records)
     check_alignments(blocks)
 

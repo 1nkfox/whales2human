@@ -132,6 +132,43 @@ valid prior, expect 23/30 vs 11/88 among returns already underway and
 1/6 vs 5/12 in the next 250 ms. The checker recounts each band separately.
 The scores above exclude both early groups.
 
+### Prior motion and click order
+
+The same detailed S01 command prints all 23 early matches. Read B4−A5 as
+the time the second voice finished its first short gap minus the time of the
+first voice's fifth click. Seven leads exceeded 2 ms, five of 15 after
+screening. The checker recomputes signed margins using decimal prefix sums.
+
+To add the [motion comparison](../theories/current/split-switch.md#does-prior-movement-explain-the-forecast-gain),
+use Python 3.12 (tested with 3.12.16). Keep `D` as above. Retrieve the seven
+`prh10.mat` files below from [Jacobs et al., S06 version 2](../SOURCES.md#s06-depth-and-posture).
+The following uses the public **Download All** ZIP (about 3 GB) and extracts
+only those files (about 328 MiB). Skip downloading and extracting if the
+files already exist in `$D/S06`. Both programs check the [pinned hashes](inputs.sha256).
+
+```sh
+mkdir -p "$D/S06"
+curl -fLsS https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2 -o "$D/S06-v2.zip"
+for tag in sw14_106a sw14_114b sw14_119a sw15_061b sw15_078a sw15_085a sw15_090b
+do
+    unzip -jn "$D/S06-v2.zip" "*/${tag}prh10.mat" -d "$D/S06"
+done
+python3 -m venv "$D/motion-env"
+P="$D/motion-env/bin/python"
+"$P" -m pip install numpy==2.3.5 scipy==1.17.0
+"$P" -I experiments/split_switch.py "$D/S01/sperm-whale-dialogues.csv" --details --sensitivity --tags "$D/S06"
+"$P" -I experiments/split_switch_check.py "$D/S01/sperm-whale-dialogues.csv" --tags "$D/S06"
+```
+
+Expect 7/7 primary and 102/105 broader returns with coverage. For the 102,
+motion-adjusted Brier is .07107497 vs .07200714. Excluding 22 triples with
+competing marks or disputed history gives .08694207 vs .08698232. Read
+`mark` as two CSV rows with near-coincident clicks and `history` as a flagged
+earlier row. Compare the checker's `motion` and `adjusted-screened` lines by
+prior, cue and target row. The last two columns are the paired probabilities.
+The [primary plan](split-switch-plan.md) and [later checks](split-switch-sensitivity.md)
+record what was known before each step.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).

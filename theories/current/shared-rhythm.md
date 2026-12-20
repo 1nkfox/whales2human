@@ -21,8 +21,9 @@ seven usable development cases, there were no switches. The
 [one match among earlier starts](split-switch.md#had-the-return-already-started)
 began 569 ms before click five arrived. A broader history-adjusted
 forecast gained only 0.00116 Brier points over the comparison, with insufficient
-support across dates. The [result and replay](split-switch.md) preserve both
-scores. The original joint-change question still needs independent paired-tag
-encounters.
+support across dates. With prior movement included, the cue increased
+error by 0.00093 on 102 covered returns. In [five overlapping repeats](split-switch.md#could-the-fifth-click-guide-a-call-already-in-progress)
+the first short gap ended before the other voice's fifth arrival. The original
+joint-change question still needs independent paired-tag encounters.
 
 [Inputs and credit](../../SOURCES.md) · [Log](../../LOG.md) · [Participation rules](../../AGENTS.md)
