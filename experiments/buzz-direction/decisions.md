@@ -151,3 +151,18 @@ whether any single decision changes the sign, split savings between
 starts and zeros, and show earlier groups too. Reuse all original
 probabilities. No refit or new claim. Verification will reconstruct
 the first decisions by a second, chronological scan.
+
+Deleting one decision on 241, 245 or 255 reverses that pair's first-only
+saving. B alone beats the update on 241 and 255. Of 999 rotations, 14
+match or exceed the equal-pair saving. One earlier group loses outright.
+The separate chronological scan agreed on all counts and savings.
+That check also revealed sustained prior movement on the six 259
+returns. No inference of a movement triggered by the clicks.
+
+Two final checks of context on the same issued scores. The S160W
+control mask includes some post-session minutes (Wensveen et al.,
+§2, Table 3). Show the subset before the first break in either tag's
+initial baseline run. On 259 count returns with the same signed trend
+(above 10 m down or up) in each of the four completed minutes on B.
+The earliest ends before A's cue begins. This window was picked after
+seeing the six movements and is descriptive only.

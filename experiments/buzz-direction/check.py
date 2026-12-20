@@ -138,7 +138,7 @@ def build(data):
                 k = first(src, dst.t[i]+90)
                 later = src.x[k] if k < len(src.t) and src.u[k] else np.nan
                 chosen[key] = SimpleNamespace(
-                    rank=(lag, a), group=group, a=a, b=b, j=j, i=i, own=bx,
+                    rank=(lag, a), group=group, a=a, b=b, j=j, i=i, row=key, own=bx,
                     both=bx + ax + [lag, abs(dst.z[i] - src.z[j+1])],
                     x=src.x[j], y=dst.x[i], later=later)
     return chosen
@@ -183,7 +183,7 @@ def check(data, path):
         np.testing.assert_allclose([d.rank[0], d.x, d.y, d.later], list(map(float, s[6:10])),
                                    atol=1e-6, rtol=0, equal_nan=True)
 
-    scores, pieces, largest = [], [], 0.
+    scores, pieces, first_null, largest = [], [], [], 0.
     for g, label in enumerate(SAMPLES):
         ids = sorted(k for k, d in rows.items() if d.group == g)
         cases = [rows[k] for k in ids]
@@ -215,9 +215,11 @@ def check(data, path):
         else:
             scores.append([loss, slope, saved.mean()])
             pieces.append((p, y, r))
-            stretches(data, cases, saved)
+        keep = stretches(data, cases, saved)
+        first_null.append(first_check(cases, keep, own, p, q, saved))
         if g == 6:
             strongest(data, cases, p, y, r, saved)
+    print("first transfer rotations >= actual", (np.mean(first_null[3:], axis=0) >= -1e-14).sum())
     print("Verified", len(rows), "rows, max discrepancy", largest)
 
     # Concavity gives an upper bound on the improvement at EVERY positive weight.
@@ -254,6 +256,33 @@ def stretches(data, cases, saved):
           *(int(sum(v[j] for j in keep)) for v in (
               [d.x*d.y for d in cases], [d.x for d in cases], [d.y for d in cases])),
           "saving", saved[keep].mean())
+    return keep
+
+
+def first_check(cases, take, own, p, q, saved):
+    """Same predictions. Only the first eligible decision in each gap contributes."""
+    sel = [cases[i] for i in take]
+    x, y, later = (np.array([getattr(d, name) for d in sel]) for name in ("x", "y", "later"))
+    own, p, q, s = own[take], p[take], q[take], saved[take]
+    hit = y == 1
+    own_gain = np.log(np.where(hit, p/own, (1-p)/(1-own))).mean() + s.mean()
+    omit = (s.sum()-s)/(len(s)-1)
+    ok = np.isfinite(later)
+    future = gains(p[ok], y[ok], math.log(1.5)*(later[ok]-q[ok]))[1]
+    print("first gain vs own", own_gain, "sum on starts/zeros", s[hit].sum(),
+          s[~hit].sum(), "omit one", omit.min(), omit.max(), "worst omission B",
+          sel[omit.argmin()].b, "row", sel[omit.argmin()].row)
+    print("first common/observed/future", ok.sum(), s[ok].mean(), future.mean())
+    rng = np.random.default_rng(20261220 + sel[0].group)
+    r = np.zeros((999, len(s)))
+    for a, b in sorted({(d.a, d.b) for d in sel}):
+        ix = np.array([d.a == a and d.b == b for d in sel])
+        diff = (x-q)[ix]
+        choices = rng.integers(1, len(diff), len(r)) if len(diff) > 1 else np.zeros(len(r), int)
+        r[:, ix] = np.stack([np.roll(diff, k) for k in choices])
+    null = gains(p, y, math.log(1.5)*r)[1].mean(axis=1)
+    print("first rotations >= actual", (null >= s.mean()-1e-14).sum(), "of 999")
+    return null-s.mean()
 
 
 def strongest(data, cases, p, y, residual, saved):
