@@ -118,3 +118,34 @@ time. No cue tuning. Freeze the following implementation choices.
   wearer's focal label. These retrospective matches cannot prove identity.
 - Use population SD. Rotations include zero, refitting development
   folds. On transfer rotate only the new recording scores.
+
+## After development, before transfer
+
+The first movement run stopped on a Windows CSV decoding error
+before scoring. Explicit UTF-8 in `f2b8207` fixed that. On 437 forecasts
+MAE rose from .6352075 to .6383004 m. Three of seven dates improved,
+21 of 54 alternative splits did at least as well, 703/999 rotations
+matched or beat the gain. All day deletions lost. Retire the update
+regardless of transfer.
+
+Only five printed scores were nonpositive, all on 061b. S19A Unit
+is constant per selected development tag but A and U recur across
+dates. Add these descriptive challenges before 103a.
+
+1. Report signs by date and repeat on strictly positive scores
+   only. This diagnoses whether the few opposite or neutral cases
+   alone explain the failure.
+2. Hold whole S19A Unit labels out of motion training. Separately
+   strip all development units from the historical EC1 reference,
+   retaining the date folds. Neither assumes a particular caller
+   belongs to the group on the annotation.
+3. Could we just scale the forecast change? Compute a hindsight
+   upper bound on MAE savings by multiplying (cue forecast minus
+   history forecast) by any one nonnegative number shared by all
+   predictions, allowing even negative predicted distances on this
+   line. Minimize absolute error at zero or at a residual crossing.
+   Keep the original nonnegative forecasts as the only scored rule.
+   This diagnostic addresses a wrong update size, not other models.
+
+Keep the same primary forecasts and thresholds. Score 103a once,
+including those diagnostics, and independently check the arithmetic.
