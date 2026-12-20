@@ -59,3 +59,20 @@ both roles ±1 and ±2 s. Compare against offsets ±10 through ±120 s
 in one-second steps. Require fewer than 5% of estimable shift pairs
 reaching the equal-date mean. Give examples both ways and verify
 the eligibility, matching and primary scores independently.
+
+## After scoring the original grid
+
+The first day gave −0.26 points and the second +2.64. The original
+rule fails on the first day. To check grid dependence, start sampling
+each B train at five seconds plus a common offset from 0 to 4.9 s
+in 100 ms steps. Keep all definitions and thresholds fixed. Report
+ranges, signs and the mean over offsets, plus the fraction of shared
+offsets positive on both dates. If all starts and ends lie on a
+100 ms lattice, establish whether these offsets cover every
+continuous phase. Otherwise describe only a sampled sensitivity.
+
+For repeated activity check the first matched switch per B train
+and compare with weighting each distinct control B train equally
+within each switch's matched set. Also show both restrictions
+together. Keep the existing grid and do not tune it. No change
+to the primary decision.
