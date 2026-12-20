@@ -15,7 +15,8 @@ SHA = {S19A: "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856",
 DEV = ["2014-04-16", "2014-04-24", "2014-04-29", "2015-03-02",
        "2015-03-19", "2015-03-26", "2015-03-31"]
 TOL = 1e-9
-REASONS = ["no focal label", "no recent wearer coda", "cue overlaps wearer coda",
+REACH = 10.0  # post hoc fix 1: reach of an incomplete coda of unknown end (s)
+REASONS = ["no focal label", "end unknown", "no recent wearer coda", "cue overlaps wearer coda",
            "wearer already calling", "no IPI", "voice close to wearer",
            "duplicate in history", "duplicate in target"]
 
@@ -108,7 +109,9 @@ def load(root):
             g = fnum(r.get("ICI%d" % i, ""))  # columns stop at ICI40: missing -> 0
             gaps.append(g if math.isfinite(g) else 0.0)
         c.gaps = gaps
-        c.end = c.start + sum(gaps)
+        c.end = c.start + sum(gaps)  # lower bound if the gap vector is incomplete
+        # post hoc fix 1: only 40 ICI columns exist and stored zeros mean missing gaps
+        c.complete = c.n - 1 <= 40 and all(g > 0 for g in gaps)
         ipis = [fnum(r["IPI%d" % i]) for i in range(1, 41)]
         ipis = [v for v in ipis if math.isfinite(v) and v > 0 and v != 65535]
         c.ipi = median(ipis) if len(ipis) >= 3 else None
@@ -161,6 +164,9 @@ def build_cases(codas):
             case["label"] = "no focal label"; continue
         s = streams[(c.tag, c.rec)]
         t0 = c.end
+        if not c.complete or any(
+                x is not c and not x.complete and t0 - 30 - REACH <= x.start <= t0 for x in s):
+            case["label"] = "end unknown"; continue
         fin_w = sorted((x for x in s if x.focal == 1 and x.end <= t0 and x is not c),
                        key=lambda x: (x.end, x.row))
         if not fin_w or t0 - fin_w[-1].end > 30 + TOL:
@@ -315,8 +321,45 @@ TAGKEY = lambda c: (c["c"].tag, c["c"].date)
 DATEKEY = lambda c: c["c"].date
 
 
+# ---------------------------------------------------------------- self-test
+def mk(row, focal, start, n=5, gap=0.2, ipi=3.0, complete=True, tag="t"):
+    c = Coda()
+    c.row, c.tag, c.rec, c.focal, c.date = row, tag, "r", focal, "d"
+    c.n, c.start, c.gaps, c.ipi, c.flag = n, start, [gap] * (n - 1), ipi, False
+    c.end = start + sum(c.gaps)
+    c.complete = complete
+    return c
+
+
+def label_of(target, codas):
+    return [k for k in build_cases(codas) if k["c"] is target][0]
+
+
+def self_test():
+    W = mk(2, 1, 1.5)
+    C = mk(3, 0, 3.0, ipi=3.52)
+    R = mk(4, 1, C.end + 1.0)
+    Z = mk(5, 0, C.end + 10.0, ipi=4.0)
+    base = label_of(C, [W, C, R, Z])
+    assert base["label"] == "larger" and base["y"] == 1, base
+    # fix 1: incomplete gap vectors have an unknown end
+    Ci = mk(3, 0, 3.0, ipi=3.52, complete=False)
+    assert label_of(Ci, [W, Ci, R, Z])["label"] == "end unknown"
+    Wi = mk(2, 1, 1.5, complete=False)
+    assert label_of(C, [Wi, C, R, Z])["label"] == "end unknown"
+    old = mk(7, 1, C.end - 30 - REACH - 1, complete=False)
+    assert label_of(C, [old, W, C, R, Z])["label"] == "larger"
+    Ri = mk(4, 1, C.end + 1.0, complete=False)
+    k = label_of(C, [W, C, Ri, Z])
+    assert k["label"] == "larger" and k["y"] == 1
+    print("checker self-test passed")
+
+
 # ---------------------------------------------------------------- main
 def main(argv):
+    if "--self-test" in argv:
+        self_test()
+        return
     root, cases_file = argv[1], None
     if "--cases" in argv:
         cases_file = argv[argv.index("--cases") + 1]

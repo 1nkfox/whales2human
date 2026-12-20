@@ -24,18 +24,27 @@ DEV = ["2014-04-16", "2014-04-24", "2014-04-29", "2015-03-02", "2015-03-19",
        "2015-03-26", "2015-03-31"]
 H, LOOK, ACTIVE, NWEAR = 3.0, 30.0, 30.0, 5
 NEAR_WEARER, DUP = 0.10, 0.002
+# Post hoc (review fix 1): S19A stores at most 40 ICIs. A coda whose gap vector is
+# incomplete has an unknown end. Abstain if it is the cue or if it started within
+# LOOK + REACH s before t0, so its end could fall in the history window or after t0.
+# REACH = 10 s exceeds every coda Duration in S19A (max 3.45 s).
+NICI, REACH = 40, 10.0
+END_RULE = "gaps"  # "columns" (sensitivity): only codas with more than 40 gaps
 EPS, LAM, SEED = 1e-9, 1.0, 20261220
-REASONS = ["no focal label", "no recent wearer coda", "cue overlaps wearer coda",
+REASONS = ["no focal label", "end unknown", "no recent wearer coda", "cue overlaps wearer coda",
            "wearer already calling", "no IPI",
            "voice close to wearer", "duplicate in history",
            "duplicate in target"]
 
 
 class Coda:
-    def __init__(self, row, tag, rec, focal, start, gaps, ipi):
+    def __init__(self, row, tag, rec, focal, start, gaps, ipi, complete=True):
         self.row, self.tag, self.rec, self.focal = row, tag, rec, focal
         self.start, self.gaps, self.ipi = start, gaps, ipi
+        # For an incomplete gap vector `end` is only the end of the recoverable
+        # prefix (a lower bound) and `complete` is False: the true end is unknown.
         self.end = start + sum(gaps)
+        self.complete = complete
         self.n = len(gaps) + 1
         self.flag = False
 
@@ -76,9 +85,12 @@ def load(root):
             n = int(r["nClicks"])
             gaps = [num(r.get(f"ICI{k}") or "0") for k in range(1, n)]
             gaps = [0.0 if math.isnan(g) else g for g in gaps]
+            # complete only if every one of the n - 1 gaps is stored and positive
+            complete = n - 1 <= NICI and (END_RULE == "columns" or all(g > 0 for g in gaps))
             ipi = voice([num(r.get(f"IPI{k}") or "nan") for k in range(1, 41)])
             focal = {"1.0": 1, "0.0": 0}.get(r["Focal"])
-            codas.append(Coda(row, r["Tag"], r["REC"], focal, float(r["TsTo"]), gaps, ipi))
+            codas.append(Coda(row, r["Tag"], r["REC"], focal, float(r["TsTo"]), gaps, ipi,
+                              complete))
             if r["codaNUM2018"] in dates:
                 joined[r["Tag"]][dates[r["codaNUM2018"]]] += 1
     tagdate = {t: c.most_common(1)[0][0] for t, c in joined.items()}
@@ -120,6 +132,10 @@ def build(stream):
 def case(c, stream):
     t0 = c.end
     res = dict(c=c, t0=t0)
+    if not c.complete:
+        return dict(res, reason="end unknown")
+    if any(x is not c and not x.complete and t0 - LOOK - REACH <= x.start <= t0 for x in stream):
+        return dict(res, reason="end unknown")
     done = [x for x in stream if x is not c and x.end <= t0]
     wear = [x for x in done if x.focal == 1]
     if not wear:
@@ -485,7 +501,20 @@ def self_test():
     c = _mk(2, 0, 60.0, gap=0.205, tag="y")
     flag_duplicates([a, b, c], {"x": "d", "y": "d"})
     assert a.flag and b.flag and not c.flag
-    # 10. Verdict direction: synthetic forward is supported, reverse is not.
+    # 10. Post hoc fix 1: an incomplete gap vector means an unknown end. Such a coda
+    #     cannot be the cue, the answered wearer coda or a finished coda in a count.
+    Ci = Coda(3, "t", "r", 0, 3.0, [0.2] * 4, 3.52, complete=False)
+    assert case(Ci, [A, W, Ci, R, Z])["reason"] == "end unknown"
+    Wi = Coda(2, "t", "r", 1, 1.5, [0.2] * 4, 3.0, complete=False)
+    assert case(C, [A, Wi, C, R, Z])["reason"] == "end unknown"
+    Ai = Coda(1, "t", "r", 0, 0.0, [0.2] * 4, 3.5, complete=False)
+    assert case(C, [Ai, W, C, R, Z])["reason"] == "end unknown"
+    old = Coda(7, "t", "r", 1, C.end - LOOK - REACH - 1, [0.2] * 4, 3.0, complete=False)
+    assert case(C, [old, A, W, C, R, Z])["reason"] is None  # far older than the window
+    Ri = Coda(4, "t", "r", 1, C.end + 1.0, [0.2] * 4, 3.0, complete=False)
+    e10 = case(C, [A, W, C, Ri, Z])  # a start is known even when the end is not
+    assert e10["reason"] is None and e10["y"] == 1
+    # 11. Verdict direction: synthetic forward is supported, reverse is not.
     for sign, want in ((+1, "supported"), (-1, "fails")):
         rng = random.Random(1)
         bd = {}
@@ -506,7 +535,7 @@ def self_test():
         got = verdict(bd, ds, res, p, dom)
         assert got == want, (sign, got)
     print("self-test passed: selection path, look-ahead, wearer IPI window, duplicates, "
-          "coverage, verdict direction")
+          "coverage, unknown ends, verdict direction")
 
 
 def main():
@@ -518,11 +547,17 @@ def main():
     ap.add_argument("--cases", help="write every candidate's disposition to this TSV")
     ap.add_argument("--strict", action="store_true",
                     help="post hoc sensitivity: exact float comparisons (tolerance 0)")
+    ap.add_argument("--end-rule", choices=["gaps", "columns"], default="gaps",
+                    help="post hoc sensitivity: 'columns' marks only codas with more "
+                         "gaps than the 40 ICI columns as of unknown end")
     a = ap.parse_args()
     if a.self_test:
         self_test()
         return
-    global EPS
+    global EPS, END_RULE
+    END_RULE = a.end_rule
+    if END_RULE != "gaps":
+        print("SENSITIVITY: unknown end only for codas with more than 40 gaps")
     if a.strict:
         EPS = 0.0
         print("SENSITIVITY: tolerance 0 on all threshold comparisons")
