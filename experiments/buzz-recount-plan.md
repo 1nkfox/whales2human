@@ -91,3 +91,22 @@ above-full maxima by the full-bin maximum in A and P. Separately
 replace all A and P maxima by full-bin maxima. Preserve the primary
 peak-count comparison, original sample and all failures. List repeated
 uses of affected measurements. No tuning on forecast outcomes.
+
+## Lock the source check separately
+
+The count of triples of consecutive rates with `left <= middle > right`,
+including the leading partial bin, matched 533/533 on the 2005 tags and
+567/567 on the 2017 tags. The opposite rule `left < middle >= right`
+matched 197 and 183. Split extra counts into drops from the first
+full-rate level and drops after a pause in a decline. Look for examples
+with no rate increase at all. Displace within comparable rows by one
+position cyclically in tag order, without skipping ties.
+
+Before examining any other deployment, fix a separate check of this
+measurement definition on **all remaining tags** in the same ZIP,
+using only keys, times, rates and summary counts. Require exact agreement
+on every unambiguous complete series with ≥3 full bins and both summaries,
+or report the exceptions. This challenges a formula, not a forecast.
+The paired sample and all forecast choices remain restricted to the
+seven planned tags. The other tags share processing and cannot replicate
+a listener effect.
