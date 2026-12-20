@@ -39,4 +39,6 @@ The Pacific comparison shrinks to **86.3% versus 70.8%** when all 28 matched dat
 
 We can forecast how the annotation ends. Consistent rules for cutting a recording into calls could help generate the result. A tenth of a second is a useful threshold to test. We have no evidence for a strict biological boundary or a word meaning “finished.”
 
-[Run this from original tables](../experiments/README.md#start-with-one-file) · [Why the exact prediction failed](../theories/failed/one-click-left.md) · [Test the boundary](../theories/current/endings.md)
+A [per-clan length decomposition](closing-clan-ceiling.md) (T-193, [PR #193](https://github.com/DenisSergeevitch/whales2human/pull/193)) finds the clan difference is largely a coda-length-mix difference: PALI's advantage is the ≤11-click counting ceiling (it ties peers on ≥12-click codas), while SH carries a genuine long-coda signal. See also the [pooled ceiling finding](https://github.com/DenisSergeevitch/whales2human/pull/184) and the [ceiling algebra](https://github.com/DenisSergeevitch/whales2human/pull/93).
+
+[Run this from original tables](../experiments/README.md#start-with-one-file) · [Why the exact prediction failed](../theories/failed/one-click-left.md) · [Test the boundary](../theories/current/endings.md) · [Clan ceiling qualification](closing-clan-ceiling.md)

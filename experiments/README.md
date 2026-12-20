@@ -118,6 +118,33 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## W01 clan ceiling
+
+[Plan](w01-clan-ceiling-plan.md) · [analysis](w01_clan_ceiling.py) · [independent check](w01_clan_ceiling_check.py) · [result](../discoveries/closing-clan-ceiling.md).
+[T-193](https://github.com/DenisSergeevitch/whales2human/pull/193) asks whether the
+[W01](../discoveries/closing.md) clan difference (#46) is a coda-length-mix
+difference, synthesizing the pooled [ceiling finding](https://github.com/DenisSergeevitch/whales2human/pull/184).
+The W01 rule and launch matching are unchanged. Use
+[S02](../SOURCES.md#s02-pacific-codas) under the external `D`; SHA-256 checked.
+Standard library only, Python 3.11+.
+
+```sh
+python3 -I experiments/w01_clan_ceiling.py --pacific "$D/S02/pacific_coda_data.csv" \
+    --csv experiments/w01-clan-ceiling-by-date.csv --boot 10000 --seed 193
+python3 -I experiments/w01_clan_ceiling_check.py --pacific "$D/S02/pacific_coda_data.csv"
+```
+
+Expect `pooled guard PASS` (matched 123/129 vs 105.17; trivial O−E +15.1667, long
++2.6667). Per clan: PALI `ceiling-only` (trivial 75/75 vs 65.00, long 9/9 vs 9.00,
+long bootstrap CI [0.00, 0.00]); SH `genuine long-coda signal` (trivial 8/8 vs
+4.83, long 5/9 vs 1.00, long bootstrap CI [−1.00, +9.00]); RI `inconclusive`
+(1 long matched). Each clan's trivial+long reproduces its #46 total (PALI 84/84 vs
+74.00, SH 13/17 vs 5.83, RI 17/18 vs 17.00). The matching-sensitivity grid keeps
+PALI long ≈0 and SH long +3.5…+6.7. The check prints `OK: independent recount
+agrees on every decisive count.` (26 counts). The derived
+[per-date table](w01-clan-ceiling-by-date.csv) holds per-clan trivial/long matched
+counts and expectations. No manual steps; no source rows republished.
+
 ## Third click forecast
 
 [T-88](../theories/failed/third-click.md) uses the [S01 file above](#start-with-one-file), checked by SHA-256. Use Python 3.11+ with the standard library. Run from the repository root, with `D` still set as above.
