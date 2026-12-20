@@ -77,3 +77,34 @@ unchanged for the four S160W pairs. Run without `--dev` once. The
 2019 comparison and the full #339 overlap count have not been opened.
 A separate implementation will check the selected rows, direction
 overlap and forecasts. Replays are verification only.
+
+## Transfer and correction
+
+[Transfer freeze](https://github.com/9yocat-rgb/whales2human/commit/743f2f82f23392e4603e6a426e66a7e3ea23039f).
+51 starts in 411 forecasts. Context .41297787, cue .40299300, but
+only 259 improved. Leaving it out gives −.00147595 saving. Retire
+the prediction under the plan. Keep this score.
+
+My **separate #339 reconstruction** did not reproduce its denominator.
+The first version gave 13,516 forward pairs and 12,223 reversed,
+11,050 in common, differences +.02822478 and +.02689420. Its first
+three groups alone gave 5,551 common out of 5,874 forward as recorded
+above. Those audit numbers are invalid. An insertion search can return
+the last or first bin when the required grid minute lies beyond the
+deployment. Limit the start-to-start separation to [60, 120) seconds
+in that reconstruction, exactly the intended slot. The new forecast
+already requires both the A end boundary and a lag in [30, 90)
+seconds. Check byte equality of the forecast section.
+
+The corrected reconstruction now gives 11,795 forward pairs, 11,771
+backward and 11,050 in common. Both differences round to #339's
++.0265 and +.0247. The corrected earlier groups shared 5,551 of
+5,562. The output from the first `screen 199` line to the verdict,
+including all 905 forecasts, remained byte-identical.
+
+Additional diagnostics after opening the result, without selecting a
+new rule. Check how the result changes when weighting decisions equally.
+For 259 inspect both directions, blocks, prior activity and timing
+against nearby shifts. Use the derivative to bound the possible
+benefit of changing the weight in hindsight. These checks cannot
+overturn the decision.

@@ -96,6 +96,9 @@ def contrast(tags, names, future=False):
             j = locate(rec.t[i], 0)
             if not (0 <= j < len(donor.t) and donor.base[j] and rec.base[i-2:i+1].all()):
                 continue
+            # A boundary observation cannot stand in for a grid slot outside the record.
+            if not MIN <= abs(donor.t[j] - rec.t[i]) < 2*MIN:
+                continue
             x, y = donor.mark[j], rec.mark[i]
             z, step = rec.z[i], rec.z[i] - rec.z[i-1]
             last, prev = rec.mark[i-1], rec.mark[i-2]
