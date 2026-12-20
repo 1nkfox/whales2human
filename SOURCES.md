@@ -16,6 +16,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @DenisSergeevitch · launch | [F01](theories/failed/rapid-invitation.md) | [S08](#s08-hawaiian-array), [S09](#s09-whalesonic), [S10](#s10-crow-study) · Field audio and methodological inspiration |
 | 2026-12-20 | @DenisSergeevitch · launch | [Current theories](theories/current/) and [README](README.md) | S01–S10 as linked above, [S11](#s11-cover) for artwork |
 | 2026-12-20 | @DenisSergeevitch · direct maintainer update | [Agent instructions and cover](LOG.md#contributions) | [S11](#s11-cover) · Restored the illustration for high-density displays. [S12](#s12-autoresearch) · Adapted the research loop for agents. No new whale data. |
+| 2026-12-20 | @DenisSamilton · [#56](https://github.com/DenisSergeevitch/whales2human/pull/56) | [T-56](theories/failed/next-vowel.md) | Checked [S01](#s01-dominica-dialogues) deployment overlap. Joined [S56A](#s56a-dialogue-timings) openings and focal IDs to [S56B](#s56b-spectral-labels) manual and automated labels. Reused [W02](discoveries/dive.md) pressure records and release cuts from [S06](#s06-depth-and-posture), adding pitch and [sw103a](https://data.mendeley.com/datasets/msvscjgtfp/2/files/7afdebfe-4510-4aac-b3ce-c891c653445e) for the transfer attempt. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -78,6 +79,34 @@ The maintainer supplied the original 2688 × 1376 illustration. We used OpenAI i
 ## S12 Autoresearch
 
 Udit Goenka, [Autoresearch v2.2.2](https://github.com/uditgoenka/autoresearch/tree/050e30dc4ba0974b03f2873111b9901ec3211390/.agents/skills/autoresearch) (2026), [MIT license and copyright notice](.agents/skills/autoresearch/LICENSE). The [bundled skill](.agents/skills/autoresearch/SKILL.md) adapts the [Classic loop](https://github.com/uditgoenka/autoresearch/blob/050e30dc4ba0974b03f2873111b9901ec3211390/.agents/skills/autoresearch/autoresearch.md) for whale communication research. It derives the study design from the repository, records failed predictions, checks independent encounters and prepares a single contribution. Only the research workflow is included. This is a method credit.
+
+## S56A Dialogue timings
+
+**Maor Assayag, Shane Gero, Orr Paradise and Roee Diamant**.
+[Exploring statistical relations between coda sequences of Dominica sperm whale pairs](https://doi.org/10.1080/09524622.2026.2684665),
+*Bioacoustics* (2026). Field recordings by the Dominica Sperm Whale Project.
+[Retagged CSV](https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv)
+at `aab40e2`. We used 2014–15 development deployments, other tags on
+those dates for disputed credits, and sw103a on 12 April 2016. We computed
+arrival times from TsTo and the available intervals, retained local roles
+and linked focal calls by codaNUM2018. Development encounters overlap
+[S01](#s01-dominica-dialogues). The paper is CC BY 4.0. The repository
+README says MIT and the LICENSE says Apache 2.0. Separate data terms are
+unclear. We link to the original CSV.
+
+## S56B Spectral labels
+
+**Gašper Beguš, Maksymilian Dąbkowski, Ronald L. Sprouse, David F. Gruber
+and Shane Gero**, Project CETI and the Dominica Sperm Whale Project.
+[The phonology of sperm whale coda vowels](https://doi.org/10.1098/rspb.2025.2994),
+*Proceedings of the Royal Society B* (2026). [OSF deposit](https://doi.org/10.17605/OSF.IO/9T6QU)
+and [versioned files and dictionary](https://github.com/Project-CETI/coda-vowel-phonology/tree/be751b8761c87813754dba10ad7068a9e71367c0).
+For the S56A deployments we linked `codamd.csv` and `codasp.csv` by
+codanum, checked focal flags, durations, names and click counts and used
+handv and autovbycoda as alternative measurements. Both files match the OSF
+bytes. The paper is CC BY 4.0. We found no separate dataset license and
+redistribute neither file. [Checksums](experiments/inputs.sha256) and
+[replay](experiments/README.md#next-coda-spectrum) cover both releases and S06.
 
 ## Adding credit
 

@@ -38,7 +38,7 @@ For the optional May replay, use `xlrd==2.0.2` in a virtual environment. The fir
 - `sw140b` numbers 7, 8, 11, 12, 13, 14, 25, 27, 28, 30, 31, 33, 36, 38
 - `sw143a` numbers 1 through 9
 
-We omit `sw140b` numbers 19, 21 and 26 as overlapping views. The [input checksums](inputs.sha256) are relative to `$D` and cover all 27 spreadsheets, the five source CSVs and the 12 W02 tag files. They identify the launch inputs. The scripts do not fetch or execute source code.
+We omit `sw140b` numbers 19, 21 and 26 as overlapping views. The [input checksums](inputs.sha256) are relative to `$D` and cover all 27 spreadsheets, the five launch CSVs and the 12 W02 tag files. [T-56](#next-coda-spectrum) adds three CSVs and one more tag. The scripts do not fetch or execute source code.
 
 To compare checksums for the files you have, run this from the checkout on macOS or Linux. Change the source prefix to the collection you are checking.
 
@@ -92,6 +92,54 @@ python3 -I experiments/fourth.py
 ```
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
+
+## Next coda spectrum
+
+[T-56](../theories/failed/next-vowel.md) joins [Assayag et al.](../SOURCES.md#s56a-dialogue-timings)
+to [Beguš et al.](../SOURCES.md#s56b-spectral-labels) on the same recordings.
+From the repository root, download the pinned CSVs outside the checkout.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/vowel" "$D/S06"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/vowel/dswp-2014-2016-retagged-maor-2025.csv"
+for name in codamd codasp; do
+  curl -fLsS "https://raw.githubusercontent.com/Project-CETI/coda-vowel-phonology/be751b8761c87813754dba10ad7068a9e71367c0/$name.csv" -o "$D/vowel/$name.csv"
+done
+```
+
+In the [Jacobs et al. v2 archive](https://data.mendeley.com/datasets/msvscjgtfp/2),
+download these individual files to `$D/S06`. This is the only manual data
+step. The script verifies all inputs against [inputs.sha256](inputs.sha256).
+
+```text
+sw14_106aprh10.mat  sw14_114bprh10.mat  sw14_119aprh10.mat
+sw15_061bprh10.mat  sw15_078aprh10.mat  sw15_085aprh10.mat  sw15_090aprh10.mat
+sw16_103aprh10.mat
+```
+
+Tested with Python 3.13.14. Use a fresh environment.
+
+```sh
+python3.13 -m venv .venv
+.venv/bin/python -m pip install numpy==2.4.6 scipy==1.15.3
+.venv/bin/python -I experiments/vowel.py "$D" --events --transfer
+.venv/bin/python -I experiments/vowel.py "$D" --events --transfer --automated
+```
+
+Expect `all 104 5 0.026433 0.026861 -0.000428` for manual labels and
+`all 90 6 0.015631 0.018813 -0.003182` for the automated sensitivity check.
+Columns give cases, dates, baseline and augmented Brier scores, then gain.
+The manual run also rescores the same predictions against 91 unambiguous
+automatic targets. The separate automated run changes both labels and training.
+Both print `sw103a no scored forecast`. That date has been examined. Omit
+`--transfer` for development only.
+
+Each `event` gives tag, three coda IDs (prior, cue, target), long-gap flag,
+prior and target labels, automated target, delay from cutoff in ms, overlap,
+two probabilities of *i* and gain. Negative gain means the gap increased
+error. A `miss` marks an incorrect category from persistence or either model.
+The [plan](vowel-plan.md) distinguishes original tests from later checks.
 
 ## Contributions
 

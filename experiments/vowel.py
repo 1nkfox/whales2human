@@ -73,6 +73,8 @@ def read_calls(root, tags, automated_only):
     manual = table(root, "codamd", "codanum")
     automated = table(root, "codasp", "codanum")
     calls = defaultdict(list)
+    discrepancies = set()
+    wearers = defaultdict(set)
     days = {selected[:5] for selected in tags}
     for number, row in timings.items():
         tag = row["Tag"]
@@ -90,13 +92,18 @@ def read_calls(root, tags, automated_only):
                     or abs(ticks(label["Duration"]) - duration) > MILLISECOND):
                 raise ValueError(f"Disputed join at {number}")
             hand, machine = label["handv"], automated[number]["autovbycoda"]
+            if tag in tags:
+                if label["whale"]:
+                    wearers[tag].add(label["whale"])
+                if len(automated[number]["autovpkcodastr"]) != int(row["nClicks"]):
+                    discrepancies.add(number)
         # Only 40 intervals are supplied. Preserve internal zeros for mark screening.
         gaps = tuple(ticks(row[f"ICI{index}"]) for index in range(1, min(int(row["nClicks"]), 41)))
         calls[tag].append(Call(number, row["REC"], focal, ticks(row["TsTo"]), duration,
                                gaps, machine if automated_only else hand, machine))
     for group in calls.values():
         group.sort(key=lambda call: call.start)
-    return calls
+    return calls, discrepancies, wearers
 
 
 def disputed(calls, tag):
@@ -257,14 +264,15 @@ def persistence(sample):
         print(period, "expected repeats", f"{expected:.3f}", "movable", movable)
 
 
-def compare(sample, tags, report=False, events=False):
+def compare(sample, tags, report=False, events=False, wearers=None):
     """Give each date with evaluable targets the same weight."""
     gains = []
     errors = defaultdict(list)
     counts = Counter()
     for tag in tags:
         testing = [row for row in sample if row.tag == tag]
-        training = [row for row in sample if row.tag != tag]
+        training = [row for row in sample if row.tag != tag
+                    and (wearers is None or wearers[tag].isdisjoint(wearers[row.tag]))]
         if not testing:
             if report:
                 print(tag, "no scored forecast")
@@ -340,7 +348,7 @@ def controls(sample, observed):
 
 def main(root, events, transfer, automated_only):
     tags = DEVELOPMENT + ((TRANSFER,) if transfer else ())
-    calls = read_calls(root, tags, automated_only)
+    calls, discrepancies, wearers = read_calls(root, tags, automated_only)
     print("Automated-only sensitivity" if automated_only else "Manual labels")
     print("tag calls available_marks focal other focal_labels exclusions_and_scored")
     sample = [row for tag in DEVELOPMENT for row in select(calls, tag, movement(root, tag))]
@@ -351,6 +359,14 @@ def main(root, events, transfer, automated_only):
     persistence(sample)
     if not automated_only:
         controls(sample, observed)
+    # Post-score diagnostics leave the primary folds and transfer model intact.
+    consistent = [row for row in sample if row.prior.number not in discrepancies
+                  and row.target.number not in discrepancies]
+    print("Click count discrepancies", sorted(discrepancies))
+    print("Count-consistent cases", len(consistent), "gain",
+          f"{compare(consistent, DEVELOPMENT).mean():+.6f}")
+    print("Holding shared wearers out together, gain",
+          f"{compare(sample, DEVELOPMENT, wearers=wearers).mean():+.6f}")
     if transfer:
         print("Reserved transfer")
         unscored = []
