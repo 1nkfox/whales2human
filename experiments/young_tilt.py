@@ -159,7 +159,8 @@ def links(calls, originals, pair):
             reason = "collision"
         else:
             reason = "linked"
-            yield a, b
+        if reason in {"collision", "linked"}:
+            yield a, b, reason == "collision"
         counts[reason] += 1
     print("assignment", dict(counts))
 
@@ -292,26 +293,48 @@ def challenges(rows, left, sensors):
             shifted = [score(r.a, r.b, sensors, da, db) for r in rows]
             summarize(f"shift A {da / SEC} B {db / SEC}", [r for r in shifted if r])
 
+def bounds(rows, contested):
+    """Keep clean calls, allow any subset of the disputed ones, holding histories fixed."""
+    gains, limits = [], []
+    for mask in product((0, 1), repeat=len(contested)):
+        group = rows + [r for flag, r in zip(mask, contested) if flag]
+        if group:
+            gains.append(errors(group)[-1])
+            limits.append(np.mean([abs((r.weight - .25) * (r.p - r.h)) for r in group]))
+    if gains:
+        print(f"{len(gains)} subsets: savings {min(gains):.6f} .. {max(gains):.6f},"
+              f" all admitted {gains[-1]:.6f}, maximum possible {max(limits):.6f},"
+              f" primary bound {limits[0]:.6f}")
+
+
 def run(root, pair, paths):
     left, right = pair[:2]
     calls = read(root / "roles.csv", left[:3])
     originals = read(root / "marks.csv", left[:3], original=True)
     sensors = {k: Tag(paths[k], k, calls) for k in (left, right)}
     linked = list(links(calls, originals, pair))
-    rows = [r for a, b in linked if (r := score(a, b, sensors))]
-    print("no coverage", len(linked) - len(rows))
+    rows, contested = [], []
+    for a, b, shared in linked:
+        r = score(a, b, sensors)
+        if r is None:
+            print("missing", a.line, b.line, "shared", shared)
+        else:
+            (contested if shared else rows).append(r)
+    print("no coverage", len(linked) - len(rows) - len(contested))
     print("S19A A B, S01 A B, tags, span, P, last, H, fixed, pace, outcome,"
           " signed pace error, saving, already approaching")
-    for r in rows:
+    for r in rows + contested:
         fixed = r.h + .25 * (r.p - r.h)
         pace = r.h + r.weight * (r.p - r.h)
-        print("case", r.a.line, r.b.line, source_line(r.a, originals),
+        print("shared" if r in contested else "case", r.a.line, r.b.line,
+              source_line(r.a, originals),
               source_line(r.b, originals), r.a.tag, r.b.tag,
               *(f"{v:.8f}" for v in (r.b.span / SEC, r.p, r.now, r.h, fixed, pace,
                                       r.target, pace - r.target, r.saving)),
               int(r.approaching))
     print("n | MAE last, history, fixed, pace | fixed minus pace (degrees)")
     summarize(left[:3], rows)
+    bounds(rows, contested)
     if rows:
         challenges(rows, left, sensors)
 
