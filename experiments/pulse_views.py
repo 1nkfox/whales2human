@@ -3,7 +3,7 @@ import argparse
 import csv
 import hashlib
 from collections import Counter
-from itertools import combinations, pairwise
+from itertools import combinations, dropwhile, pairwise, product
 from pathlib import Path
 from statistics import median
 
@@ -47,7 +47,7 @@ def pulse(call):
         return median(values)
 
 
-def compare(tags, tol=.002, decoy=False, details=False):
+def compare(tags, tol=.002, decoy=False, details=False, forecasts=None):
     counts = Counter()
     results = []
     for date in DATES:
@@ -82,17 +82,57 @@ def compare(tags, tol=.002, decoy=False, details=False):
                 roles = "/".join(c[3]["Whale"] for c in (u, w, v, z))
                 results.append((a, b, u[1], w[1], v[1], z[1], roles, x, y, round(hi - lo, 7)))
     print(f"{tol*1000:g} ms, reversed={decoy}", dict(counts))
+    if results:
+        report("All", results)
+        report("Four non-focal marks", [r for r in results if "1" not in r[6].split("/")])
+        if forecasts:
+            with forecasts.open() as stream:
+                start = dropwhile(lambda line: not line.startswith("tag,prev,row,"), stream)
+                pairs = {(int(v["prev"]), int(v["row"])) for v in csv.DictReader(start)
+                         if v["row"] and v["row"].isdigit()}
+                if not pairs:
+                    raise ValueError("Expected the development --details output")
+            report("Scored on first tag", [r for r in results if r[2:4] in pairs])
+        for tag in sorted(set(r[0][:3] for r in results)):
+            report(tag, [r for r in results if r[0].startswith(tag)])
     if details:
         print("tag1,tag2,prev1,row1,prev2,row2,roles,delta1_ms,delta2_ms,absolute_discrepancy_ms")
         for row in sorted(results, key=lambda r: -r[-1]):
             print(*row, sep=",")
 
 
+def report(label, rows):
+    flags = Counter((abs(r[-3]) >= .20, abs(r[-2]) >= .20) for r in rows)
+    counts = [flags[i, j] for i, j in product([False, True], repeat=2)]
+    wide = sum(min(abs(r[-3]), abs(r[-2])) <= .15 and
+               max(abs(r[-3]), abs(r[-2])) >= .25 for r in rows)
+    print(label, "n", len(rows), "neither, second only, first only, both:", *counts, "buffered:", wide)
+
+
+def example(tags):
+    # Selected after matching. Check a scored pair even using all five clicks.
+    rows = {c[1]: c for tag in ("119a", "119b") for c in tags[tag]}
+    u, w, v, z = (rows[i] for i in (3554, 3555, 3648, 3649))
+    print(f"Start separations (s): {w[0]-u[0]:.4f} {z[0]-v[0]:.4f}")
+    for a, b in ((u, v), (w, z)):
+        gaps = list(zip(a[2], b[2]))
+        ratios = [j/i for i, j in gaps]
+        print(a[1], b[1], f"max gap difference (ms)={1000*max(abs(i-j) for i,j in gaps):.4f}",
+              f"gap ratios={min(ratios):.6f} to {max(ratios):.6f}",
+              f"pulse ratio={pulse(b)/pulse(a):.6f}")
+    for a, b in ((u, w), (v, z)):
+        def five(c):
+            return median(float(c[3][f"IPI{k}"]) for k in range(1, 6))
+        print(a[1], b[1], f"change in ms, three={pulse(b)-pulse(a):.7f} five={five(b)-five(a):.7f}")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
+    parser.add_argument("--forecasts", type=Path, help="development --details output")
     args = parser.parse_args()
     data = load(args.root)
-    compare(data, details=True)
-    compare(data, tol=.001)
+    compare(data, details=True, forecasts=args.forecasts)
+    compare(data, tol=.001, forecasts=args.forecasts)
     compare(data, decoy=True)
+    example(data)

@@ -130,7 +130,11 @@ def sensors(root, code, flag):
 
 def motion(values, tick, before, pre=False):
     if pre:
-        tick, before = before - 50, before - 50 - (tick - before)
+        # Translate every movement feature by the same amount. The placebo
+        # outcome ends at the last sample strictly before the incoming call.
+        lag = tick - before
+        tick = before - 50
+        before = tick - lag
 
     def vector(i):
         _, pitch, head = values[i]
@@ -238,7 +242,8 @@ def agree_with_dialogues(events, root):
     agree = set()
     for code, calls in annotations(root, DEVELOPMENT).items():
         for c in calls:
-            matches = [r for r in source["sw" + code[3:]] if abs(float(r["TsTo"]) - c.start) <= .002 + EPS]
+            matches = [r for r in source["sw" + code[3:]]
+                       if abs(float(r["TsTo"]) - c.start) <= .002 + EPS]
             if len(matches) != 1 or len(c.clicks) < 3:
                 continue
             m = matches[0]
@@ -256,8 +261,12 @@ def evaluate(events, transfer, view="main", details=False, by_wearer=False):
     tags = np.array([e.tag for e in rows])
     target = np.isin(tags, list(TRANSFER)) if transfer else np.ones(len(y), dtype=bool)
     dates = sorted(set(tags[target]))
-    units = np.where(tags == "15_085a", "15_078a", tags) if by_wearer else tags
-    folds = [(units != units[tags == d][0], tags == d) for d in dates]
+    folds = []
+    for d in dates:
+        train = tags != d
+        if by_wearer and d in ("15_078a", "15_085a"):
+            train = ~np.isin(tags, ["15_078a", "15_085a"])
+        folds.append((train, tags == d))
     if not dates or any(not train.any() for train, _ in folds):
         print("insufficient dates")
         return
@@ -283,6 +292,8 @@ def evaluate(events, transfer, view="main", details=False, by_wearer=False):
     fit = ~target if transfer else target
     slope = predict(np.column_stack((x, cue)), y, fit, target)[1]
     print(f"full training slope per SD={slope:+.8f}")
+    used = {n for i in np.flatnonzero(target) for n in (rows[i].prev, rows[i].row)}
+    print(f"distinct openings={len(used)}")
     for d, (train, test), g in zip(dates, folds, daily):
         print(d, f"n={test.sum()} wins={(gain[test] > 0).sum()} losses={(gain[test] < 0).sum()}"
               f" base={err[test].mean():.8f} cue={err[test].mean()-g:.8f} gain={g:+.8f}")
@@ -307,11 +318,13 @@ def evaluate(events, transfer, view="main", details=False, by_wearer=False):
     if transfer:
         exact_transfer(rows, y, target, cue, slope, pred, gain)
     if details == "all":
-        print("tag,prev,row,tick,angle_deg,baseline_log,cue_log,baseline_loss,cue_loss,gain")
+        print("tag,prev,row,tick,angle_deg,baseline_log,cue_log,baseline_loss,cue_loss,gain,"
+              "role_switch,change_ms,prior5_deg,prior1_deg")
         for i in np.flatnonzero(target):
             e = rows[i]
             print(f"{e.tag},{e.prev},{e.row},{e.tick},{np.expm1(y[i]):.6f},{base[i]:.8f},"
-                  f"{pred[i]:.8f},{err[i]:.8f},{err[i]-gain[i]:.8f},{gain[i]:+.8f}")
+                  f"{pred[i]:.8f},{err[i]:.8f},{err[i]-gain[i]:.8f},{gain[i]:+.8f},"
+                  f"{int(not e.same)},{e.cue:.7f},{x[i,2]:.6f},{x[i,0]:.6f}")
 
 
 def run(root, transfer, details, audit):
