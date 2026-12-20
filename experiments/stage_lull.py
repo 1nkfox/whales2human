@@ -143,8 +143,20 @@ def sample(files, tag, shifts):
                 raise ValueError("Check sensitivity coverage")
             onset = call.onset - 10*S if shift == -10 else call.onset
             prior = [b for t, b in starts if onset-10*S <= t < onset]
-            z = features(sensor, fs, k, [sum(prior), len(prior)-sum(prior)], call.gaps)
+            counts_before = [sum(prior), len(prior)-sum(prior)]
+            z = features(sensor, fs, k, counts_before, call.gaps)
             tables[shift].append(np.r_[z, call.x, outcome(sensor, fs, k)-z[0]])
+            if shift == 0:
+                # Replace every future sensor value in the available window.
+                chunk = sensor[lo:hi+1].copy()
+                chunk[k-lo+1:] = np.nan
+                frozen = features(chunk, fs, k-lo, counts_before, call.gaps)
+                np.testing.assert_array_equal(frozen, z)
+                # Post hoc common-rate check. The last history sample is always k.
+                stride = round(.4*fs)
+                coarse = sensor[lo:hi+1:stride]
+                v = features(coarse, 2.5, 15, counts_before, call.gaps)
+                tables["coarse"].append(np.r_[v, call.x, outcome(coarse, 2.5, 15)-v[0]])
         else:
             selected.append(call)
     print(tag, "fs", fs, dict(counts), "scored", len(selected),
@@ -244,6 +256,16 @@ def report(tag, rows, samples, details):
     print("omit largest x", [r.row for i, r in enumerate(rows) if x[i] == x.max()])
     keep = x < x.max()
     hindsight(x[keep], (common-y)[keep])
+    # Post hoc: was the apparent benefit over persistence timing-specific?
+    raw_gain = y**2-(STEP*x-y)**2
+    leave = [raw_gain[blocks != b].mean() for b in np.unique(blocks)]
+    early = samples[tag][-10][:, -1]
+    print("persistence: flat MSE, gain, centered gain, deletion range, earlier gain",
+          fmt([np.mean((STEP*.5-y)**2), raw_gain.mean(), y.var()-(STEP*x-y).var(),
+               min(leave), max(leave), np.mean(early**2-(STEP*x-early)**2)]))
+    rotate(x, -y, blocks, raw_gain.mean())
+    slow = scores([samples[d]["coarse"] for d in ADULT], samples[tag]["coarse"])
+    print("common rate MSE and gain", fmt([*slow[-2].mean(0), slow[-1].mean()]))
     return gain.mean()
 
 

@@ -151,3 +151,13 @@ both rates reduced to one step every .4 s. Anchor those steps at k and start
 the outcome one such step later. Direct subsampling can alias faster motion.
 These are post hoc diagnostics only. Verify forecast inputs against future
 sensor replacement. Stop with this test.
+
+## Precision of the rotation check
+
+The persistence comparison gave .316086 vs .323313 for the calf and
+.319370 with a flat reduction. The 9,999 draws plus observation gave
+522/10,000 at least as good. Keep the simulation. To remove sampling
+error near .05, also count **every** shift combination for both calf
+comparisons, adding block scores in two halves. This refines the same
+diagnostic on one date. The .05 candidate gate applies to the primary
+comparison, with no selection decision on the persistence check.
