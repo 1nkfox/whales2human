@@ -95,6 +95,63 @@ five seconds before onset.
   **before** onset with earlier motion raised error 0.71% and 3.02%.
   This backward check cannot establish when a turn began.
 
+## Two wearers and the same calls
+
+Could each whale's own recording still be useful when the tags disagree?
+In [one matched example](../../discoveries/pulse-views.md#a-pair-you-can-check-by-hand)
+the tag showing a 1.367 ms change was on the whale that turned **20.71°**.
+The other recorded no change and a **7.59°** turn. An earlier pair in the same
+sequence showed the opposite pattern. A 1.900 ms change on B went with **1.82°**
+and a 0.025 ms change on A went with **7.12°**.
+
+We [specified a paired check](../../experiments/pulse-turn-5s-plan.md#two-recipients-of-the-same-calls-before-loading-the-other-sensors)
+before loading four other tags. This is exploratory. We knew the matches,
+some outcomes and the overall loss. On 68 pairs marked as incoming on
+both tags, apply the original decision rule separately to each wearer.
+Only the first qualified on five pairs, only the second on four and
+neither on 30. Both qualified on **29**. Matching uses later clicks to
+identify the subset retrospectively. Each forecast still uses only its
+own first three clicks and history.
+
+For each date train on the other six original dates. Predict the difference
+between the two log turns. Score squared errors using the baseline, adding
+each wearer's own cue, then exchanging just the two cues at prediction.
+Repeat with the five seconds ending before onset as the outcome and move
+the motion features earlier. The last three columns are a backward check.
+
+| Date | Pairs | Baseline | Own | Swapped | Prior baseline | Prior own | Prior swapped |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2014-04-29 | 6 | 0.455617 | 0.441584 | 0.477960 | 0.755453 | 0.668933 | 0.878373 |
+| 2015-03-19 | 1 | 1.207746 | 1.212798 | 1.210738 | 0.470920 | 0.469537 | 0.471588 |
+| 2015-03-31 | 22 | 0.934407 | 0.932603 | 0.934693 | 1.142538 | 1.140982 | 1.141876 |
+| **Mean by date** | **29** | **0.865923** | **0.862328** | **0.874464** | **0.789637** | **0.759817** | **0.830612** |
+
+The larger measured change went with the larger excess over baseline
+15 times, the smaller 12 times, with two ties. Own cues saved **0.42%**
+on the next turn, lost on one date and saved **3.78%** on movement that
+preceded the call. Omitting April 2014 reversed the forward gain
+(1.071077 → 1.072700). The other two omissions left gains of 1.14%
+and 0.54%. There are only three dates, one with a single decision.
+Earlier movement or changing recording geometry remain plausible. This
+comparison cannot isolate a response to a call.
+
+All seven [buffered disagreements](../../discoveries/pulse-views.md#how-often-did-that-matter)
+had sensor coverage. Angles below are degrees from [S06](../../SOURCES.md#s06-depth-and-posture),
+from the five seconds before onset and the five seconds after issue. B recorded the larger
+change in each. Rows refer to the later call in [S-IPI](../../SOURCES.md#s-ipi-retagged-codas).
+Only the three marked yes entered the paired score. Adjacent examples can
+share calls or overlap in time.
+
+| A / B rows | A before → after | B before → after | Both qualified |
+| --- | ---: | ---: | --- |
+| 3544 / 3638 | 8.31 → 15.06 | 2.44 → 2.50 | No |
+| 3549 / 3643 | 8.36 → 7.57 | 2.54 → 2.00 | No |
+| 3550 / 3644 | 4.01 → 7.12 | 0.30 → 1.82 | Yes |
+| 3551 / 3645 | 2.62 → 3.12 | 2.74 → 2.25 | No |
+| 3554 / 3648 | 18.42 → 11.44 | 5.55 → 13.35 | Yes |
+| 3555 / 3649 | 10.31 → 7.59 | 13.39 → 20.71 | Yes |
+| 2184 / 2471 | 4.35 → 7.70 | 25.41 → 8.55 | No |
+
 ## Which observations count
 
 Use [Assayag et al.](../../SOURCES.md#s-ipi-retagged-codas) non-focal

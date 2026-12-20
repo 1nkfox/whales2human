@@ -16,7 +16,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @DenisSergeevitch · launch | [F01](theories/failed/rapid-invitation.md) | [S08](#s08-hawaiian-array), [S09](#s09-whalesonic), [S10](#s10-crow-study) · Field audio and methodological inspiration |
 | 2026-12-20 | @DenisSergeevitch · launch | [Current theories](theories/current/) and [README](README.md) | S01–S10 as linked above, [S11](#s11-cover) for artwork |
 | 2026-12-20 | @DenisSergeevitch · direct maintainer update | [Agent instructions and cover](LOG.md#contributions) | [S11](#s11-cover) · Restored the illustration for high-density displays. [S12](#s12-autoresearch) · Adapted the research loop for agents. No new whale data. |
-| 2026-12-20 | @khakhulin · [#85](https://github.com/DenisSergeevitch/whales2human/pull/85) | T-85 · [Turn forecast](theories/failed/pulse-turn-5s.md) and [two-tag check](discoveries/pulse-views.md) | [S-IPI](#s-ipi-retagged-codas) pulse contrasts, role marks and timing matches. Reused [S01](#s01-dominica-dialogues) for annotation checks, [S06](#s06-depth-and-posture) for movement with one further tag, and [S12](#s12-autoresearch) for the workflow. |
+| 2026-12-20 | @khakhulin · [#85](https://github.com/DenisSergeevitch/whales2human/pull/85) | T-85 · [Turn forecast](theories/failed/pulse-turn-5s.md) and [two-tag check](discoveries/pulse-views.md) | [S-IPI](#s-ipi-retagged-codas) pulse contrasts, role marks and timing matches. Reused [S01](#s01-dominica-dialogues) for annotation checks, [S06](#s06-depth-and-posture) for turns and a separate array test, [S07](#s07-wham-clips) for a timing search and [S12](#s12-autoresearch) for the workflow. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -56,9 +56,23 @@ The [Haifa annotation CSV](https://drive.google.com/file/d/15y5Yt0IKtH9wzFNWkyzN
 
 We aligned 10 Hz pressure and orientation measurements with S01. We filtered depth, estimated earlier descent speed and coded future shallow visits. [Dive decisions](experiments/dive-events.csv) are our derived classifications. No original sensor traces are included. The [replay instructions](experiments/README.md#dive-forecasts) identify the files and processing.
 
+T-85 uses twelve 10 Hz orientation and depth files for the [original and
+paired forecasts](experiments/README.md#pulse-spacing-and-turns), including
+one 2016 tag beyond the launch set. In a separate [measurement check](experiments/README.md#pulse-lag-in-synchronized-audio)
+we filtered channels 3–5 of all 30 synchronized WAV files from 13 April
+2018, matched leading sounds and compared autocorrelation peaks. Each
+file matched its v2 SHA-256. [Grouped digests](experiments/pulse_array.py)
+pin the two subsets. No recorder samples are redistributed.
+
 ## S07 WhAM clips
 
 **Orr Paradise, Pranav Muralikrishnan, Liangyuan Chen, Hugo Flores García, Bryan Pardo, Roee Diamant, David F. Gruber, Shane Gero and Shafi Goldwasser**. [WhAM](https://arxiv.org/abs/2512.02206), NeurIPS 2025. Audio collected by the [Dominica Sperm Whale Project](https://www.thespermwhaleproject.org/). [DSWP dataset](https://huggingface.co/datasets/orrp/DSWP), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). W04 uses our reassignment of a quieter, overlapping series in stereo clip `1301.wav`. No sound is redistributed.
+
+T-85 searched stereo clips 1204–1422 in [version a2e5d6d](https://huggingface.co/datasets/orrp/DSWP/tree/a2e5d6dd02fc60343e1288c33314e14e8b7aa5be)
+for the timing of two [S-IPI](#s-ipi-retagged-codas) openings after
+filtering and peak detection. The [search](experiments/README.md#pulse-lag-in-synchronized-audio)
+identified neither. The clips may overlap, as discussed in
+[#83](https://github.com/DenisSergeevitch/whales2human/pull/83).
 
 ## S08 Hawaiian array
 

@@ -39,7 +39,7 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20. Added a [two-recorder measurement check](LOG.md#contributions) by @khakhulin. [#85](https://github.com/DenisSergeevitch/whales2human/pull/85). The four launch findings are unchanged.*
+*Reviewed 2026-12-20. Added the [two-tag check](LOG.md#contributions) by @khakhulin in [#85](https://github.com/DenisSergeevitch/whales2human/pull/85). The four launch findings are unchanged.*
 
 ## How to join the research
 

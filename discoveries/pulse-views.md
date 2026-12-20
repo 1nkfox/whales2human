@@ -10,6 +10,13 @@ in pulse spacing. The other measured a change of 1.37 milliseconds.**
 Treating the change measured at one recorder as a property shared by all
 listeners would give conflicting answers in this example.
 
+Could the local measurement still matter to each wearer? On 29 matched
+comparisons it cut error in the [predicted difference between their turns](../theories/failed/pulse-turn-5s.md#two-wearers-and-the-same-calls)
+by just 0.42%. It cut error by 3.78% for turns that **preceded** the
+call. We also found [competing peaks](#two-possible-delays-in-one-click)
+in separate synchronized audio. The cause of the original discrepancy
+remains open.
+
 ## A pair you can check by hand
 
 On 29 April 2014 off Dominica, the two call starts were **5.0663 seconds
@@ -28,7 +35,8 @@ Across all eight gaps, the largest difference between recorders is just
 [Sharma et al.](../SOURCES.md#s01-dominica-dialogues) list the same starts
 and local roles in rows 3460–3461 and 3554–3555 of their dialogue CSV.
 The two tables share observations. Neither tag assigned either call to
-its wearer. Only sw119a supplied a movement forecast.
+its wearer. Only sw119a entered the original forecast. A later paired
+check used both wearers.
 
 Could a difference in clock rate stretch one measurement? For the earlier
 call, dividing each gap on B by its counterpart on A gives ratios between
@@ -85,6 +93,51 @@ a general rate or a tendency for whales to receive opposite signals.
   at least one zero in 29. The largest absolute discrepancy was 1.967 ms
   (3550 → 3551 against 3644 → 3645). We chose the example above after
   matching because the click timing agreed closely and it entered the forecast.
+
+## Two possible delays in one click
+
+We could not identify these particular calls in [Paradise et al.'s
+clips](../SOURCES.md#s07-wham-clips). We then asked a narrower question
+on a separate [Jacobs et al. recording](../SOURCES.md#s06-depth-and-posture)
+from 13 April 2018. If a computer picks the strongest repeating interval
+in a click, can two microphones favor different intervals even when both
+intervals are present at each microphone?
+
+Yes, for this estimator. Here is the first example that survived a longer
+window in the reserved audio. In file 013, start at zero-based samples
+598655, 595264 and 602915 on channels 3, 4 and 5 respectively. The leading
+waveform on channel 3 matched the others with absolute correlations of
+0.974 and 0.930. A separate calculation measured how strongly each
+waveform resembled a delayed copy of itself. Larger values win.
+
+| Microphone | Shorter delay, ms | Strength | Longer delay, ms | Strength |
+| --- | ---: | ---: | ---: | ---: |
+| 3 | 2.896 | **0.13868** | 3.226 | 0.11413 |
+| 4 | 2.858 | 0.14153 | 3.222 | **0.15198** |
+
+Microphone 5 favored 2.899 ms. The first two winners remained different
+when the window ended 10 ms after the leading peak instead of 8 ms.
+
+We [fixed the comparison](../experiments/pulse-audio-plan.md#lock-before-files-011030)
+on the first ten minutes. In the remaining 19 minutes 48 seconds,
+1,110 clicks in six-click groups had strong peaks on both microphones.
+In 278 their winners differed by at least 0.30 ms. In **31 of those 278**
+each had a second peak near the other's winner, at least 80% as strong
+as its own winner. **25** persisted in the longer window across eight
+files. Moving the target delays by half a millisecond gave 0/107 and
+0/226. Pairing neighboring clicks instead gave at most 1.73% under
+[five further comparisons](../experiments/README.md#pulse-lag-in-synchronized-audio).
+
+Does this explain changes between groups of clicks? **Inconclusive.**
+Only 12 of 300 groups passed the stability screen on both microphones.
+None changed by 0.20 ms on either. One disagreement appeared only in the
+longer window. For its fourth click, two peaks less than 0.0006 apart in
+strength traded places. Such a close choice can change which groups pass.
+
+This was one deployment. The matches can include echoes or other sources.
+We cannot classify these trains as social calls, recover the true interval
+inside the whale's head or reconstruct how the earlier pulses were marked.
+The example shows how picking one peak can discard a shared alternative.
 
 The next decisive check is to mark pulses blind on synchronized waveforms
 of these same calls, distinguish direct arrivals from echoes and localize
