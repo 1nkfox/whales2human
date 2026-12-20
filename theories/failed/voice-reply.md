@@ -197,6 +197,33 @@ this. The first later coda was another non-wearer start within 3 s after
 also concentrated on one date, which supplies 110 of the 169 cases.
 Its confidence interval includes zero when dates are resampled.
 
+**Turn structure is a competing explanation** (post hoc, descriptive;
+raised in review by @siriusfreak; printed by the scorer under "Post hoc run
+position"). Position counts the non-wearer codas that finished after the
+wearer's last coda and before the cue, so it is known at t0. The frozen
+baseline has the cue's delay but no position term.
+
+| | Matched IPI | Distant IPI |
+| --- | ---: | ---: |
+| Second or later in the non-wearer run | 44/87 | 31/82 |
+| Median delay after the wearer's last coda | 3.42 s | 2.77 s |
+| Wearer started within 3 s, cue first in run | 24/43 | 33/51 |
+| Wearer started within 3 s, cue later in run | 8/44 | 10/31 |
+
+| Within position | MH difference (matched − distant) |
+| --- | ---: |
+| Cue first in run | −0.062 |
+| Cue later in run | −0.162 |
+| Baseline plus a "later in run" term, then matched IPI added (LODO) | gain −0.0030, coefficient negative in 6/6 folds |
+
+Starts are much rarer after a cue that comes later in a non-wearer run
+(18/75) than after the first one (57/94). Matched-IPI cues come later more
+often. That fits a non-wearer caller who keeps going, with the wearer
+waiting, rather than an effect of the caller's voice. Within each position
+the direction is still against the prediction, but among first-in-run cues
+the difference shrinks to −0.06. The reversal stays descriptive and is not
+a finding.
+
 ## Exclusions (reconciled)
 
 Development, 1,876 candidate non-wearer codas:

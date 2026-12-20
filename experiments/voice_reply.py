@@ -181,7 +181,11 @@ def case(c, stream):
         y = None
     first = min(later, key=lambda x: (x.start, x.row)) if later else None
     other_next = int(first is not None and first.focal == 0 and first.start <= t0 + H)
-    return dict(res, reason=None, same=same, x=feats, y=y, a=a, w=w, d=d, other_next=other_next)
+    # Post hoc (review of #386): position of C in the non-wearer run since the wearer's
+    # last coda (1 = first non-wearer coda after W), from codas finished by t0.
+    pos = 1 + sum(1 for x in done if x.focal == 0 and x.start >= w.end)
+    return dict(res, reason=None, same=same, x=feats, y=y, a=a, w=w, d=d, other_next=other_next,
+                pos=pos, delay=c.start - w.end)
 
 
 def fit(X, y):
@@ -400,6 +404,7 @@ def analyse(root, nshuf, details, cases_path=None):
         print(f"  {lab}: {sum(c['other_next'] for c in cs)}/{len(cs)} ({by})")
     effective_size(bd, dates)
     voice_diagnostics(codas, bd, dates)
+    run_position(bd, dates)
     v = verdict(bd, dates, res, p if nshuf else 0.0, dres)
     print(f"\nVERDICT (development): {v}" + ("" if nshuf else " [shuffle skipped: p treated as 0]"))
     # Secondary: train on all development cases, test each spent date once.
@@ -508,6 +513,23 @@ def voice_diagnostics(codas, bd, dates):
         cs = [c for d in dates for c in bd[d] if c["same"] == sv]
         k = sum(c["c"].whale == c["a"].whale for c in cs)
         print(f"  annotators' Whale label of cue equals answered coda's ({lab}, diagnostic only): {k}/{len(cs)}")
+
+
+def run_position(bd, dates):
+    """Post hoc (review of #386): is the contrast a turn-structure effect?"""
+    print("\nPost hoc run position (descriptive, not in the frozen plan)")
+    cs = [c for d in dates for c in bd[d]]
+    for lab, sv in (("same", 1), ("different", 0)):
+        g = [c for c in cs if c["same"] == sv]
+        print(f"  {lab}: second or later in the non-wearer run {sum(c['pos'] > 1 for c in g)}/{len(g)}; "
+              f"median delay after the wearer's last coda {statistics.median(c['delay'] for c in g):.2f} s")
+    for lab, sel in (("first in run", lambda c: c["pos"] == 1), ("later in run", lambda c: c["pos"] > 1)):
+        sub = {d: [c for c in bd[d] if sel(c)] for d in dates}
+        print(f"  {lab}: {contrast([c for d in dates for c in sub[d]])}, MH RD {mh(sub, dates):+.9f}")
+    ext = {d: [dict(c, x=c["x"] + [float(c["pos"] > 1)]) for c in bd[d]] for d in dates}
+    r = lodo(ext, dates)
+    print(f"  baseline + 'later in run' term, then matched-IPI cue: date-mean gain {mean_gain(r):+.9f}; "
+          f"coef > 0 in {sum(v['coef'] > 0 for v in r.values())}/{len(r)} folds")
 
 
 # ---------------------------------------------------------------- self-tests
