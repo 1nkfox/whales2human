@@ -2915,7 +2915,7 @@ folder containing the 27 [S04](../SOURCES.md#s04-may-recordings)
 workbooks in [inputs.sha256](inputs.sha256). Keep both private.
 
 ```sh
-python -I experiments/phase-forecast.py "$CSV" "$SHEETS" --details
+python -I experiments/phase-forecast.py "$CSV" "$SHEETS" --details --review
 ```
 
 Read the first May worksheet, focal flag in column two and times from
@@ -2926,14 +2926,39 @@ wearer tag, each gap within 2 ms). Require consecutive starts in a file
 and bout 50 ms to 6 s apart. Exclude adjacent equal-length calls with
 every gap within 2 ms. Never bridge a rejected mark.
 
+The [selection table](../theories/failed/phase-forecast.md#coverage-and-limits)
+lists tags, sheet exclusions and order. Validate S19A Whale against
+binary Focal before finding prefixes. May blank labels interrupt a
+sequence. Apply mark and bout checks to the five-mark history before
+adjacent links, then require Y1 to end strictly before X2. For the
+immediate next row repeat mark, bout and link checks before testing
+whether the wearer returned. The cross-tag dispute check uses the full
+inventory before any subset comparison.
+
 Expect 54, 13 and 23 scored windows. Date lines give day, count and
 mean absolute errors for own period, midpoint, quarter, eighth and last
 lag in ms. Event lines give file, target row including header, actual
 delay and five predicted delays in the same order. The retrospective
 lines use later starts only to illustrate the selected sequence.
 
+The optional review run reports overlap groups, grid comparisons and
+alternate sheet and tag selections. A group connects windows sharing
+any mark, transitively. Within each sample and comparison, Python's
+Random(409) draws one phase fraction per unit in first-seen order
+(source file order, then starts in time order). For 20,000 draws
+report sorted ranks 500, 10000 and 19500 and counts at or below the
+anchored error. Expect 14576, 8167 and 8897 for the group comparison.
+Common shifts change dependence but preserve the expected loss.
+The script also integrates this expectation exactly. To integrate
+absolute error, use z times its absolute value divided by two as a
+primitive, with z the signed error. Subtract the triangular excess
+below zero delay before dividing by the step width.
+
 Codex rebuilt the selector from the original tables and compared all
 90 file and row keys, targets and predictions against an earlier
 implementation using stored windows and a separate lag calculation.
-This verifies the arithmetic on the same recordings. No manual timing
-or role corrections were made.
+For the review checks, a separate calculation connected windows by
+sets of source rows and used modular residuals to verify all nine sets
+of quantiles and counts. Numerical integration on 20,000 equally spaced
+midpoints matched all three exact means within 0.001 ms. These checks
+use the same recordings. No manual timing or role corrections were made.

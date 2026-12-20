@@ -142,4 +142,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#15](https://github.com/DenisSergeevitch/whales2human/pull/15). No discovery changed. The [click-count forecast](theories/failed/count-copy.md) lost to repeating the wearer’s own count, 82 to 104 correct in 114 cases.*
 
-*Reviewed 2026-12-21 in [#409](https://github.com/DenisSergeevitch/whales2human/pull/409). No discovery changed. [Quarter-cycle rounding](theories/failed/phase-forecast.md) worsened conditional forecasts without changing the observed order of arrivals.*
+*Reviewed 2026-12-21 in [#409](https://github.com/DenisSergeevitch/whales2human/pull/409). No discovery changed. [Quarter-cycle rounding](theories/failed/phase-forecast.md) worsened conditional forecasts and showed no clear advantage over randomly shifted grids. This does not test phase locking.*

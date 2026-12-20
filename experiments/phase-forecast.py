@@ -7,6 +7,7 @@ from hashlib import sha256
 from itertools import pairwise
 from math import floor
 from pathlib import Path
+from random import Random
 from statistics import mean
 
 import xlrd
@@ -147,17 +148,24 @@ def trials(seq, counts):
             counts["other"] += 1
             continue
         counts["scored"] += 1
-        yield y, 1000*lag, [1000*v for v in pred]
+        yield y, 1000*lag, [1000*v for v in pred], i+1, 250*(last_x.start-history[2].start)
 
 
-def report(name, data, tags, details):
+def report(name, data, tags, details, review):
     counts = Counter()
     errors = defaultdict(list)
     used = set()
+    windows = []
     for seq in data.values():
         if seq[0].tag not in tags:
             continue
-        for y, target, pred in trials(seq, counts):
+        previous = -6
+        for y, target, pred, end, step in trials(seq, counts):
+            # Sorted six-mark windows overlap iff their endpoints differ by < 6.
+            if end-previous >= 6:
+                cluster = (y.file, end)
+            previous = end
+            windows.append(Window(y.day, cluster, target, pred[1], pred[2], step))
             used.add(y.file)
             errors[y.day].append([abs(t-target) for t in pred])
             if details:
@@ -177,6 +185,94 @@ def report(name, data, tags, details):
     diffs = {d: v[2]-v[1] for d, v in daily.items()}
     loo = [mean(v for d, v in diffs.items() if d != omit) for omit in daily]
     print("quarter minus midpoint, omit one date", round(min(loo), 2), round(max(loo), 2))
+    if review:
+        controls(windows)
+
+
+@dataclass
+class Window:
+    day: str
+    cluster: tuple
+    target: float
+    lag: float
+    rounded: float
+    step: float  # Q/4 in ms
+
+
+def noise_loss(w):
+    """Expected absolute error after uniform +/- half-step noise and flooring."""
+    lo, hi = w.lag - w.step/2, w.lag + w.step/2
+    a, b = lo - w.target, hi - w.target
+    # Below zero the error is constant, so subtract that triangular excess.
+    return (b*abs(b) - a*abs(a) - min(0, lo)**2) / (2*w.step)
+
+
+def controls(windows):
+    sizes = Counter(w.cluster for w in windows)
+    days = Counter(w.day for w in windows)
+    groups = Counter()
+    for day, cluster in {(w.day, w.cluster) for w in windows}:
+        groups[day] += 1
+    print("clusters", len(sizes), "by day", sorted(groups.items()),
+          "additional overlapping windows", len(windows)-len(sizes))
+    for equal_clusters in (False, True):
+        weights = [1 / (len(days) * (groups[w.day]*sizes[w.cluster]
+                   if equal_clusters else days[w.day])) for w in windows]
+        errors = [sum(a * abs(getattr(w, field)-w.target)
+                      for a, w in zip(weights, windows)) for field in ("lag", "rounded")]
+        print("cluster" if equal_clusters else "window", "within date",
+              "continuous and anchored", *(round(e, 3) for e in errors))
+        if not equal_clusters:
+            anchored = errors[1]
+            expected = sum(a * noise_loss(w) for a, w in zip(weights, windows))
+            print("exact random mean", round(expected, 3), "increase", round(expected-errors[0], 3))
+            for unit in ("cluster", "day", "window"):
+                simulate(windows, weights, unit, anchored, expected)
+
+
+def simulate(windows, weights, unit, anchored, expected):
+    # Reset for each comparison so each sample is reproducible in isolation.
+    rng = Random(409)
+    keys = {}
+    terms = []
+    for i, (w, weight) in enumerate(zip(windows, weights)):
+        key = i if unit == "window" else getattr(w, unit)
+        j = keys.setdefault(key, len(keys))
+        terms.append((j, w.lag/w.step, w.step, w.target, weight))
+    draws = []
+    for _ in range(20000):
+        u = [rng.random() for _ in keys]
+        score = 0
+        for j, x, step, target, weight in terms:
+            grid = floor(x-u[j]+.5) + u[j]
+            score += weight * abs(max(0, step*grid)-target)
+        draws.append(score)
+    draws.sort()
+    print(unit, "null 2.5/50/97.5", *(round(draws[k], 3) for k in (499, 9999, 19499)),
+          "at or below", sum(x <= anchored for x in draws), "of", len(draws),
+          "mean minus exact", round(mean(draws)-expected, 3))
+
+
+def alternatives(files, sheets):
+    complete = [seq for seq in sheets.values() if all(c.voice > 0 for c in seq)]
+    print("May sheets", len(sheets), "complete", len(complete), "both roles",
+          sum(len({c.voice for c in seq}) == 2 for seq in complete))
+    skip = {"sw140b_Coda_27", "sw143a_Coda_8"}
+    for label, records, tags, omitted in (
+        ("119a", files, (set(DEV)-{"119b"}) | {"119a"}, set()),
+        ("no 140a", sheets, {"140b", "143a"}, set()),
+        ("no 27 or 8", sheets, {"140a", "140b", "143a"}, skip),
+        ("both cuts", sheets, {"140b", "143a"}, skip),
+    ):
+        by_day = defaultdict(list)
+        counts = Counter()
+        for f, seq in records.items():
+            if seq[0].tag in tags and f not in omitted:
+                for y, target, pred, _, _ in trials(seq, counts):
+                    by_day[y.day].append([abs(v-target) for v in pred[1:3]])
+        print(label, counts["scored"], "windows", len(by_day), "dates",
+              *(round(mean(mean(v[k] for v in rows) for rows in by_day.values()), 2)
+                for k in range(2)))
 
 
 def example(seq):
@@ -192,10 +288,14 @@ if __name__ == "__main__":
     parser.add_argument("csv", type=Path)
     parser.add_argument("sheets", type=Path)
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--review", action="store_true", help="Replay random grids and selection checks")
     args = parser.parse_args()
     files = screen(dominica(args.csv))
     if args.details:
         example(files["sw061b00"])
-    report("development", files, DEV, args.details)
-    report("later", files, LATER, args.details)
-    report("May", screen(may(args.sheets)), ["140a", "140b", "143a"], args.details)
+    sheets = screen(may(args.sheets))
+    report("development", files, DEV, args.details, args.review)
+    report("later", files, LATER, args.details, args.review)
+    report("May", sheets, ["140a", "140b", "143a"], args.details, args.review)
+    if args.review:
+        alternatives(files, sheets)
