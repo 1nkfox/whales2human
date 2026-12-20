@@ -2,7 +2,12 @@
 
 Implements experiments/paired-stay-plan.md. Needs NumPy and SciPy:
 
-    python -I experiments/paired_stay.py "$D" [--test]
+    python -I experiments/paired_stay.py "$D" [--test] [--full-row-eligibility]
+
+--full-row-eligibility reproduces the first published version (PR #325 v1):
+the gap and conflicting-click checks then use every click of the row, including
+clicks after the fifth (the prediction time).  The default, added post hoc after
+review, checks only the first five clicks and the first four gaps.
 
 D holds S01/, S19A/ and S06/ as listed in experiments/inputs.sha256.
 All times are seconds on each tag's own clock. Indexes are floor(10 t).
@@ -107,7 +112,17 @@ class Tag:
                     variable_names=["p", "fs"])
         if float(m["fs"]) != FS:
             raise ValueError(name)
-        self.depth = trailing_depth(m["p"])
+        self._setup(name, trailing_depth(m["p"]))
+
+    @classmethod
+    def from_depth(cls, name, depth):
+        """Tag built from a depth array (self-test)."""
+        t = cls.__new__(cls)
+        t._setup(name, np.asarray(depth, float))
+        return t
+
+    def _setup(self, name, depth):
+        self.depth = depth
         n = len(self.depth)
         end = n
         if name in FLAGS:
@@ -154,6 +169,19 @@ class Tag:
             return None
         v = (self.depth[a] - self.depth[b]) / 5
         return None if not np.isfinite(v) else int(v >= .9)
+
+
+def eligibility_problem(r, tag_clicks, full_row=False):
+    """Annotation checks on a caller row.  By default only what exists at the
+    prediction time t5: the first four gaps and the first five clicks.
+    full_row=True is the first published version (all gaps, all clicks)."""
+    gaps = r["gaps"] if full_row else r["gaps"][:4]
+    times = r["times"] if full_row else r["times"][:5]
+    if any(g <= 0 for g in gaps):
+        return "non-positive gap"
+    if any(j != r["row"] and abs(u - t) < TOL for t in times for u, j in tag_clicks):
+        return "conflicting click"
+    return None
 
 
 def offsets(rows, a, b):
@@ -231,6 +259,66 @@ def by_date(cases, move="rec_desc"):
               f" {sum(c['fast'] == c['away'] for c in g):5d} {sum(c[move] == c['away'] for c in g):4d}")
 
 
+def select_callers(rows, tags, dates, pairs, clicks, flagged, full_row=False):
+    """Caller-event selection (plan: 'Selecting caller events' and the
+    duplicate block on A).  Return (dispositions, caller events, lost cases)."""
+    disp = Counter()
+    events = []
+    for r in rows:
+        if r["role"] != 1 or r["n"] < 5:
+            continue
+        if r["tag"] in DISPUTED and r["tag"] in dates:
+            disp["clock disputed (133a/133b)"] += 1
+            continue
+        if r["tag"] not in tags:
+            continue
+        T = tags[r["tag"]]
+        t1, t5 = r["times"][0], r["times"][4]
+        i5 = k(t5)
+        if eligibility_problem(r, clicks[r["tag"]], full_row):
+            why = eligibility_problem(r, clicks[r["tag"]], full_row)
+        elif not (4 <= i5 < T.end and T.covered(i5)) or T.descending(t1) is None:
+            why = "coverage"
+        elif not T.deep(i5):
+            why = "shallow at t5"
+        else:
+            why = None
+        if why:
+            disp[why] += 1
+            continue
+        r = dict(r, i5=i5, exc=T.excursion_start(i5))
+        events.append(r)
+    events.sort(key=lambda r: (r["tag"], r["times"][0]))
+    first = {}
+    for r in events:
+        first.setdefault((r["tag"], r["exc"]), r)
+    chosen = [r for r in events if first[(r["tag"], r["exc"])] is r]
+    disp["not first in excursion"] += len(events) - len(chosen)
+
+    caller = []
+    lost_cases = 0
+    for r in chosen:
+        T = tags[r["tag"]]
+        lo = Decimal(r["exc"]) / FS
+        if touches(rows, flagged, r["tag"], lo, r["times"][4]):
+            disp["blocked: cross-view duplicate"] += 1
+            lost_cases += len(pairs[dates[r["tag"]]]) - 1
+            continue
+        disp["caller event"] += 1
+        caller.append(dict(tag=r["tag"], row=r["row"], date=str(dates[r["tag"]]),
+                           fast=int(sum(r["gaps"][:4]) < Decimal("0.5")),
+                           desc=T.descending(r["times"][0]),
+                           desc_round=T.descending(r["times"][0], rounding=True),
+                           away=T.away(r["i5"]), t1=r["times"][0], t5=r["times"][4],
+                           lo=lo, raw=r))
+    return disp, caller, lost_cases
+
+
+def touches(rows, flagged, tag, lo, hi):
+    """A flagged row on `tag` starts between lo and hi."""
+    return any(x["tag"] == tag and x["row"] in flagged and lo <= x["times"][0] <= hi for x in rows)
+
+
 def self_test():
     rng = np.random.default_rng(1)
     p = rng.uniform(0, 30, 400)
@@ -252,17 +340,68 @@ def self_test():
     t.depth = trailing_depth(q)
     assert Tag.descending(t, t1) == before
     assert k(Decimal("0.19999")) == 1 and k(Decimal("0.2")) == 2 and k(Decimal("0.29")) == 2
-    print("self-test passed: samples after the cutoff never enter depth or descent; k() floors")
+    # Caller eligibility uses nothing after the fifth click: a collision or a
+    # non-positive gap on click 6+ must not reject the row (it did in v1).
+    row = dict(row=10, times=[Decimal(x) for x in ("1.0", "1.1", "1.2", "1.3", "1.4", "1.5")],
+               gaps=[Decimal("0.1")] * 4 + [Decimal("0.1")])
+    other = [(Decimal("1.5005"), 11)]                       # hits click 6 only
+    assert eligibility_problem(row, other) is None
+    assert eligibility_problem(row, other, full_row=True) == "conflicting click"
+    assert eligibility_problem(row, [(Decimal("1.4005"), 11)]) == "conflicting click"
+    row6 = dict(row, gaps=[Decimal("0.1")] * 4 + [Decimal("0")])
+    assert eligibility_problem(row6, []) is None
+    assert eligibility_problem(row6, [], full_row=True) == "non-positive gap"
+    # Same property through the whole cue-selection path: one excursion, two
+    # role-1 openings; a role-2 click hits only click 6 of the first opening.
+    sel = selection_fixture()
+    assert sel(False) == [2], sel(False)
+    assert sel(True) == [3], sel(True)            # v1 let click 6 pick the cohort
+    print("self-test passed: samples after the cutoff never enter depth or descent; k() floors;"
+          " caller eligibility and cue selection ignore clicks after t5")
+
+
+def selection_fixture():
+    """Synthetic tag for the self-test: 50 m throughout except a 10-s surface visit
+    at 300-310 s (index 3000-3100), 30 min long."""
+    depth = np.full(18000, 50.0)
+    depth[:4] = np.nan
+    depth[3000:3100] = 2.0
+    T = Tag.from_depth("tst1", depth)
+    d = date(2000, 1, 1)
+
+    def row(i, t1, gaps, role=1):
+        gaps = [Decimal(g) for g in gaps]
+        times = [Decimal(t1)]
+        for g in gaps:
+            times.append(times[-1] + g)
+        return dict(row=i, tag="tst1", role=role, n=len(times), gaps=gaps, times=times)
+
+    rows = [row(2, "100", ["0.1"] * 5), row(3, "120", ["0.2"] * 4),
+            row(4, "100.5005", ["0.3"], role=2)]      # hits click 6 of row 2 (t=100.5)
+
+    def sel(full_row):
+        clicks = defaultdict(list)
+        for r in rows:
+            clicks[r["tag"]].extend((t, r["row"]) for t in r["times"])
+        _, caller, _ = select_callers(rows, {"tst1": T}, {"tst1": d}, {d: ["tst1"]},
+                                      clicks, set(), full_row)
+        return [c["row"] for c in caller]
+    return sel
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("root", type=Path)
     ap.add_argument("--test", action="store_true")
+    ap.add_argument("--full-row-eligibility", action="store_true",
+                    help="earlier version: gap/conflict checks use clicks after t5")
     args = ap.parse_args()
     self_test()
     if args.test:
         return
+    full_row = args.full_row_eligibility
+    print("Eligibility checks:", "full row (earlier version, v1)" if full_row
+          else "first five clicks only (post hoc correction)")
     root = args.root
     dates = tag_dates(root)
     rows = dialogues(root)
@@ -297,62 +436,7 @@ def main():
                 off[(a, b)], off[(b, a)] = o, -o
 
     # Caller candidates
-    disp = Counter()
-    events = []
-    detail = []
-    for r in rows:
-        if r["role"] != 1 or r["n"] < 5:
-            continue
-        if r["tag"] in DISPUTED and r["tag"] in dates:
-            disp["clock disputed (133a/133b)"] += 1
-            continue
-        if r["tag"] not in tags:
-            continue
-        T = tags[r["tag"]]
-        t1, t5 = r["times"][0], r["times"][4]
-        i5 = k(t5)
-        if any(g <= 0 for g in r["gaps"]):
-            why = "non-positive gap"
-        elif any(j != r["row"] and abs(u - t) < TOL for t in r["times"] for u, j in clicks[r["tag"]]):
-            why = "conflicting click"
-        elif not (4 <= i5 < T.end and T.covered(i5)) or T.descending(t1) is None:
-            why = "coverage"
-        elif not T.deep(i5):
-            why = "shallow at t5"
-        else:
-            why = None
-        if why:
-            disp[why] += 1
-            continue
-        r["i5"] = i5
-        r["exc"] = T.excursion_start(i5)
-        events.append(r)
-    events.sort(key=lambda r: (r["tag"], r["times"][0]))
-    first = {}
-    for r in events:
-        first.setdefault((r["tag"], r["exc"]), r)
-    chosen = [r for r in events if first[(r["tag"], r["exc"])] is r]
-    disp["not first in excursion"] += len(events) - len(chosen)
-
-    def touches(tag, lo, hi):
-        return any(x["tag"] == tag and x["row"] in flagged and lo <= x["times"][0] <= hi for x in rows)
-
-    caller = []
-    lost_cases = 0
-    for r in chosen:
-        T = tags[r["tag"]]
-        lo = Decimal(r["exc"]) / FS
-        if touches(r["tag"], lo, r["times"][4]):
-            disp["blocked: cross-view duplicate"] += 1
-            lost_cases += len(pairs[dates[r["tag"]]]) - 1
-            continue
-        disp["caller event"] += 1
-        caller.append(dict(tag=r["tag"], row=r["row"], date=str(dates[r["tag"]]),
-                           fast=int(sum(r["gaps"][:4]) < Decimal("0.5")),
-                           desc=T.descending(r["times"][0]),
-                           desc_round=T.descending(r["times"][0], rounding=True),
-                           away=T.away(r["i5"]), t1=r["times"][0], t5=r["times"][4],
-                           lo=lo, raw=r))
+    disp, caller, lost_cases = select_callers(rows, tags, dates, pairs, clicks, flagged, full_row)
     total = sum(disp.values())
     print("\nCaller candidates (role-1, >=5 clicks):")
     for kx, v in sorted(disp.items()):
@@ -378,7 +462,7 @@ def main():
             t1b, t5b, lob = c["t1"] + o, c["t5"] + o, c["lo"] + o
             B = tags[b]
             i5 = k(t5b)
-            if touches(b, lob, t5b):
+            if touches(rows, flagged, b, lob, t5b):
                 rdisp["blocked: cross-view duplicate"] += 1
                 continue
             if not (4 <= i5 < B.end and B.covered(i5)) or B.descending(t1b) is None:

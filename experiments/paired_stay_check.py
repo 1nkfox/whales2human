@@ -1,7 +1,11 @@
 """Independent check for paired-stay-plan.md (written from the plan text only).
 
-Usage:  python -I experiments/paired_stay_check.py "$D"
+Usage:  python -I experiments/paired_stay_check.py [--full-row-eligibility] "$D"
         python -I experiments/paired_stay_check.py --test ["$D"]
+
+--full-row-eligibility reproduces the first published version (PR #325 v1),
+whose gap and conflicting-click checks also used clicks after the fifth.
+The default (post hoc, after review) uses only clicks 1-5 and gaps 1-4.
 
 D holds S01/, S19A/ and S06/ as listed (relative to D) in inputs.sha256.
 Every file read is verified against that manifest first.
@@ -282,9 +286,90 @@ def scores(cases, prefix, move_key, strat=True, tag_key="rectag"):
     return res
 
 
+def conflicting_rows(bytag, tags, full_row=False):
+    """Rows with a click (1-5 only unless full_row) within 2 ms of any click of
+    another S01 row on the same tag.  Returns (set of rows, exact-2-ms pairs)."""
+    import bisect
+    conflict, eq2 = set(), 0
+    for tag in tags:
+        allc = sorted((t, r.row) for r in bytag[tag] for t in r.clicks)
+        times = [t for t, _ in allc]
+        for r in bytag[tag]:
+            for t in (r.clicks if full_row else r.clicks[:5]):
+                lo = bisect.bisect_left(times, t - MS2)
+                hi = bisect.bisect_right(times, t + MS2)
+                for j in range(lo, hi):
+                    u, rr = allc[j]
+                    if rr != r.row:
+                        if abs(u - t) < MS2:
+                            conflict.add(r.row)
+                        elif abs(u - t) == MS2:
+                            eq2 += 1
+    return conflict, eq2
+
+
+def blocked_on_rows(rowmap, tag, lo, hi, fl):
+    """A flagged row on `tag` starts in [lo, hi]."""
+    return any(lo <= rowmap[rw].t1 <= hi for (tg, rw) in fl if tg == tag)
+
+
+def gap_ok(r, full_row=False):
+    return min(r.gaps if full_row else r.gaps[:4]) > 0
+
+
+def select_events(caller_tags, tracks, bytag, conflict, dates, disp, block, full_row=False):
+    """First eligible role-1 opening per excursion on each caller tag.
+    block(tag, excursion_start_index, row) -> (blocked, blocked5, blocked1)."""
+    floatdiff = [0]
+    events = []
+    for tag in caller_tags:
+        tr = tracks[tag]
+        cand = sorted((r for r in bytag[tag] if r.whale == "1" and r.n >= 5),
+                      key=lambda r: (r.t1, r.row))
+        taken = set()
+        for r in cand:
+            k5 = kfloor(r.t5)
+            if floor(10 * float(r.t5)) != k5 or floor(10 * float(r.t1 - 1)) != kfloor(r.t1 - 1) \
+                    or floor(10 * float(r.t1 - 6)) != kfloor(r.t1 - 6):
+                floatdiff[0] += 1
+            if not gap_ok(r, full_row):
+                disp[(tag, r.row)] = "excluded: non-positive gap"
+                continue
+            if r.row in conflict:
+                disp[(tag, r.row)] = "excluded: conflicting click"
+                continue
+            st = tr.window_status(k5)
+            if st == "coverage_t5":
+                disp[(tag, r.row)] = "excluded: t5 outside coverage"
+                continue
+            if st == "shallow":
+                disp[(tag, r.row)] = "excluded: caller not deeper than 10 m at t5"
+                continue
+            if st == "coverage_window":
+                disp[(tag, r.row)] = "excluded: coverage"
+                continue
+            ex, start = tr.excursion(k5)
+            if ex in taken:
+                disp[(tag, r.row)] = "excluded: not first in excursion"
+                continue
+            taken.add(ex)
+            desc, dok = descending(tr.depth, r.t1)
+            ev = {"tag": tag, "row": r.row, "r": r, "date": dates[tag], "fast": r.fast,
+                  "descending": desc, "desc_ok": dok, "away": tr.away(k5), "k5": k5,
+                  "exc": ex, "exc_start": start,
+                  "desc_round": descending_round(tr.depth, float(r.t1)),
+                  "rectag": tag}
+            ev["blocked"], ev["blocked5"], ev["blocked1"] = block(tag, start, r)
+            disp[(tag, r.row)] = "caller event" + (" (blocked duplicate on caller tag)" if ev["blocked"] else "")
+            events.append(ev)
+    return events, floatdiff[0]
+
+
 # ---------------------------------------------------------------- main run
-def run(root):
+def run(root, full_row=False):
     sums, log = manifest(), []
+    print("Eligibility checks:", "full row (earlier version, v1)" if full_row
+          else "clicks 1-5 / gaps 1-4 only (post hoc correction)")
     dates = tag_dates(root, sums, log)
     with verified(root, "S01/sperm-whale-dialogues.csv", sums, log).open(
             encoding="utf-8-sig", newline="") as fh:
@@ -363,23 +448,7 @@ def run(root):
     print("Link boundary cases (exact 2 ms gap diff, half-second bin):", dict(boundary))
 
     # ---- conflicting clicks (any other S01 row on the same tag)
-    conflict = set()
-    eq2 = 0
-    for tag in set(caller_tags) | set(DISPUTED):
-        allc = sorted((t, r.row) for r in bytag[tag] for t in r.clicks)
-        times = [t for t, _ in allc]
-        import bisect
-        for r in bytag[tag]:
-            for t in r.clicks:
-                lo = bisect.bisect_left(times, t - MS2)
-                hi = bisect.bisect_right(times, t + MS2)
-                for j in range(lo, hi):
-                    u, rr = allc[j]
-                    if rr != r.row:
-                        if abs(u - t) < MS2:
-                            conflict.add(r.row)
-                        elif abs(u - t) == MS2:
-                            eq2 += 1
+    conflict, eq2 = conflicting_rows(bytag, set(caller_tags) | set(DISPUTED), full_row)
     print("Click pairs exactly 2 ms apart (not counted as conflict):", eq2)
 
     # ---- cross-view duplicate flags (role-1 vs role-1, other tag, same date)
@@ -410,61 +479,22 @@ def run(root):
         flagged_rows[tag].append(next(r for r in bytag[tag] if r.row == row))
 
     def blocked_on(tag, lo, hi, fl):
-        return any(lo <= r.t1 <= hi for (tg, rw) in fl if tg == tag
-                   for r in [rowmap[rw]])
+        return blocked_on_rows(rowmap, tag, lo, hi, fl)
     rowmap = {r.row: r for r in rows}
 
     # ---- candidate rows and caller selection
     disp = {}
-    floatdiff = 0
     print("\nCANDIDATE ROWS (role 1, >=5 clicks, caller tags):")
     for tag in DISPUTED:
         for r in bytag[tag]:
             if r.whale == "1" and r.n >= 5:
                 disp[(tag, r.row)] = "excluded: clock disputed (133a/133b)"
-    events = []
-    for tag in caller_tags:
-        tr = tracks[tag]
-        cand = sorted((r for r in bytag[tag] if r.whale == "1" and r.n >= 5),
-                      key=lambda r: (r.t1, r.row))
-        taken = set()
-        for r in cand:
-            k5 = kfloor(r.t5)
-            if floor(10 * float(r.t5)) != k5 or floor(10 * float(r.t1 - 1)) != kfloor(r.t1 - 1) \
-                    or floor(10 * float(r.t1 - 6)) != kfloor(r.t1 - 6):
-                floatdiff += 1
-            if min(r.gaps) <= 0:
-                disp[(tag, r.row)] = "excluded: non-positive gap"
-                continue
-            if r.row in conflict:
-                disp[(tag, r.row)] = "excluded: conflicting click"
-                continue
-            st = tr.window_status(k5)
-            if st == "coverage_t5":
-                disp[(tag, r.row)] = "excluded: t5 outside coverage"
-                continue
-            if st == "shallow":
-                disp[(tag, r.row)] = "excluded: caller not deeper than 10 m at t5"
-                continue
-            if st == "coverage_window":
-                disp[(tag, r.row)] = "excluded: coverage"
-                continue
-            ex, start = tr.excursion(k5)
-            if ex in taken:
-                disp[(tag, r.row)] = "excluded: not first in excursion"
-                continue
-            taken.add(ex)
-            desc, dok = descending(tr.depth, r.t1)
-            ev = {"tag": tag, "row": r.row, "r": r, "date": dates[tag], "fast": r.fast,
-                  "descending": desc, "desc_ok": dok, "away": tr.away(k5), "k5": k5,
-                  "exc": ex, "exc_start": start,
-                  "desc_round": descending_round(tr.depth, float(r.t1)),
-                  "rectag": tag}
-            ev["blocked"] = blocked_on(tag, Decimal(start) / TEN, r.t5, flags)
-            ev["blocked5"] = blocked_on(tag, Decimal(start) / TEN, r.t5, flags5)
-            ev["blocked1"] = blocked_on(tag, Decimal(start) / TEN, r.t5, flags1)
-            disp[(tag, r.row)] = "caller event" + (" (blocked duplicate on caller tag)" if ev["blocked"] else "")
-            events.append(ev)
+    def block(tag, start, r):
+        lo = Decimal(start) / TEN
+        return tuple(blocked_on(tag, lo, r.t5, f) for f in (flags, flags5, flags1))
+
+    events, floatdiff = select_events(caller_tags, tracks, bytag, conflict, dates, disp,
+                                      block, full_row)
     tally = Counter(disp.values())
     for (tag, row), v in sorted(disp.items()):
         print(f"ROW,{tag},{row},{v}")
@@ -609,6 +639,34 @@ def run(root):
 
 
 # ---------------------------------------------------------------- test
+def selection_fixture():
+    """Synthetic tag: 50 m for 30 min except a 10-s visit to 2 m at 300 s."""
+    p = np.full(18000, 50.0)
+    p[3000:3100] = 2.0
+    tr = Track("tst1", p)
+
+    def rec(t1, gaps, whale="1"):
+        r = {"REC": "swtst1", "Whale": whale, "nClicks": str(len(gaps) + 1), "TsTo": t1}
+        r.update({f"ICI{j}": g for j, g in enumerate(gaps, 1)})
+        return r
+    rows = [Row(2, rec("100", ["0.1"] * 5)), Row(3, rec("120", ["0.2"] * 4)),
+            Row(4, rec("100.5005", ["0.3"], whale="2"))]   # hits click 6 of row 2
+    bytag = {"tst1": rows}
+
+    def run_sel(full_row, flags=frozenset()):
+        conflict, _ = conflicting_rows(bytag, ["tst1"], full_row)
+        rowmap = {r.row: r for r in rows}
+
+        def block(tag, start, r):
+            b = blocked_on_rows(rowmap, tag, Decimal(start) / TEN, r.t5, flags)
+            return b, b, b
+        ev, _ = select_events(["tst1"], {"tst1": tr}, bytag, conflict,
+                              {"tst1": "2000-01-01"}, {}, block, full_row)
+        return [e["row"] for e in ev if not e["blocked"]]
+    run_sel.rows = rows
+    return run_sel
+
+
 def selftest(root=None):
     rng = np.random.default_rng(1)
     fails = 0
@@ -646,6 +704,12 @@ def selftest(root=None):
     for fs in combinations(range(len(aw)), 3):
         brute[sum((i in fs) == (a == 1) for i, a in enumerate(aw))] += 1
     assert dict(dist) == dict(brute), (dist, brute)
+    # cue-selection path: a role-2 click colliding only with click 6 of the
+    # first opening must not hand the excursion to the later opening.
+    first = selection_fixture()
+    if first(False) != [2] or first(True) != [3]:
+        fails += 1
+    print(f"TEST,selection,click-6 collision ignored -> {first(False)}, v1 -> {first(True)}")
     if root is not None:
         from scipy.io import loadmat
         sums, log = manifest(), []
@@ -661,6 +725,8 @@ if __name__ == "__main__":
     if args and args[0] == "--test":
         ok = selftest(Path(args[1]) if len(args) > 1 else None)
         sys.exit(0 if ok else 1)
+    full_row = "--full-row-eligibility" in args
+    args = [a for a in args if a != "--full-row-eligibility"]
     if len(args) != 1:
         sys.exit(__doc__)
-    run(Path(args[0]))
+    run(Path(args[0]), full_row)

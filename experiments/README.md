@@ -1850,9 +1850,11 @@ Expected output:
 
 - 109 flagged duplicate rows.
 - Offsets −1870.161 (119), −2466.838 (078a→c), −1449.714 (090) and −2000.202 s (091). 106, 078a→b, 078b→c and 100 have no anchor.
-- 665 caller candidates, 31 caller events and 9 blocked.
+- 665 caller candidates, 31 caller events and 9 blocked. Of the excluded candidates, 152 are at ≤10 m at the fifth click and 71 have a conflicting click among clicks 1–5.
 - 38 recipient candidates, 12 scored.
 - Primary: fast 8/8 away and slower 0/4 away. Sound 12, descent 10. Within-tag p 0.1000000000, stratified p 0.2500000000.
 - Later-tag caller control: 9/10 against 6.3333, p 0.1111111111.
 
-`EVENT` lines give caller tag, S01 row (header is row 1), date, fast, descending and away. `CASE` lines give caller tag, row, recipient tag, fast, recipient descending, caller descending and recipient away. The check also prints the 10 duplicate-blocked cases (`blocked duplicate`) and exact fractions for each p value. `--test` runs only the built-in check that samples after the cutoff cannot change depth or the descent flag.
+`EVENT` lines give caller tag, S01 row (header is row 1), date, fast, descending and away. `CASE` lines give caller tag, row, recipient tag, fast, recipient descending, caller descending and recipient away. The check also prints the 10 duplicate-blocked cases (`blocked duplicate`) and exact fractions for each p value. `--test` runs only the built-in checks: samples after the cutoff cannot change depth or the descent flag, and a collision on click 6 cannot change which opening is selected (synthetic tag).
+
+Earlier version (post hoc correction after review): add `--full-row-eligibility` to either script to check gaps and conflicting clicks on every click of a row, as first published. It gives 150 shallow and 73 conflicting-click exclusions. Every other number is unchanged.

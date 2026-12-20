@@ -47,8 +47,8 @@ The p values are exact one-sided probabilities of at least the observed number c
 
 - **Caller candidates.** 665 role-1 rows with ≥5 clicks on the pair-date tags and 133a/133b. Retained as caller events: **31**. Excluded:
   - 354 not first in their excursion;
-  - 150 at ≤10 m at the fifth click;
-  - 73 with a click within 2 ms of another row's click;
+  - 152 at ≤10 m at the fifth click (earlier version: 150);
+  - 71 with one of clicks 1–5 within 2 ms of another row's click (earlier version: 73, counting every click of the row; see [Revisions after review](#revisions-after-review-post-hoc));
   - 31 on 133a/133b (clock disputed);
   - 17 lacking coverage;
   - **9 blocked as cross-view duplicates**.
@@ -75,6 +75,12 @@ The p values are exact one-sided probabilities of at least the observed number c
 2. **One date carries most of the evidence.** 2015-03-31 supplies 7 of 12 cases. Without it, the stratified test has a single disagreement (p = 1.000).
 3. **The caller and recipient shared a dive schedule.** Fast openings came mostly from callers that were already descending, and every slower one came from a caller that was not. In the two fast cases where the caller was not descending, the recipient was. This is consistent with both whales leaving together, whatever was said. It does not show that B responded to the call.
 4. **The positive control fell short.** The W02 caller rule was right on 9 of 10 later caller events. The within-tag shuffle reached that score with probability 0.111, short of the planned 0.05. B's descent was equally accurate (9/10). The control does not contradict W02, but it is not a transfer at the planned level. The power of this design to detect a recipient effect on these tags is low.
+
+## Revisions after review (post hoc)
+
+These corrections were made after the outcomes were known. The [frozen plan](../../experiments/paired-stay-plan.md) is unchanged, so each one is a recorded deviation from it. The earlier version stays reproducible with the flag given.
+
+1. **Caller eligibility uses only clicks 1–5.** The plan and the first published scripts rejected a row when *any* of its gaps was non-positive or *any* of its clicks was within 2 ms of another row's click. Clicks after the fifth come after the prediction time. A collision there could reject an opening and hand its excursion to a later call. Both scripts now check only the first four gaps and the first five clicks. The self-tests now run the cue-selection path on a synthetic tag where only click 6 collides. Effect on these data: 2 rows (078a row 1411, 100b row 3015) are no longer conflicting clicks. Both were at ≤10 m at the fifth click, so they still drop out. No caller event, case, score or p value changed. Earlier version: `--full-row-eligibility`.
 
 ## Claim limit
 
