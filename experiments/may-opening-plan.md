@@ -110,3 +110,24 @@ Update to beat Last by letting the adversary remove arbitrary slots per
 date, retaining both dates and ≥20 total. This is sensitivity to
 discarding data, not a rule to select cases or a bound on relabeling.
 Do not change the forecast or promote a selected improvement.
+
+## Final checks on the same slots, after c445353
+
+Even deleting three worksheet rows optimally left a loss of 0.63 ms
+against Context and 10.34 ms against Last. This does not test systematic
+measurement errors. [#3](https://github.com/DenisSergeevitch/whales2human/pull/3)
+mentions recording limits, [#48](https://github.com/DenisSergeevitch/whales2human/pull/48)
+uses alternate May tags and #5 checked cross-tag matches on S01. Check
+the following, still exploratory and without changing the main screen.
+
+- Flag any opening with a PCM16 endpoint (−32768 or 32767) within ±2 ms
+  of either mark. This is a risk of clipping. Also compare all 140a/140b
+  rows in the 27 files by equal length and every gap within 2 ms, ignoring
+  labels and clock offset. This may flag chance matches. No pooling of
+  matched views. Show the screened score excluding all windows touched by
+  either flag. Check the two May 20 tag choices separately with May 23.
+- As a specificity check, apply exactly the same correlation thresholds
+  to the last B and returning B, in place of A and returning B. A pass
+  for this nominal same-source comparison cautions against reading a
+  pass as proof of two animals. Also tabulate passes without the two
+  flags above. This cannot provide a true false-positive rate.
