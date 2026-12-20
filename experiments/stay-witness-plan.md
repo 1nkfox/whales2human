@@ -56,3 +56,50 @@ an earlier tilt alone cannot predict a 20-minute absence.
    arithmetic. Two recorders cannot establish identity or hearing.
    A missing annotation cannot establish absence. The next decisive
    test needs independently timed sound and motion on new encounters.
+
+## After linkage: can movement on other dates distinguish these trips?
+
+The first attempt read #211's 103a locators as S01 and stopped.
+They are S19A on a tag outside #325. Checking tag eligibility first
+recovered the 12 cases. Six share an excursion with #211 and three
+share a marked opening. Neither extra win has an opening match. B at
+1532 was at 589 m, pitched down; at 2061 it was at 890 m, rising.
+During the reconstruction I found [@vezmenov's #332](https://github.com/vezmenov/whales2human/blob/7ae291eede5b1ea0fcaec900bc796a7089af12db/experiments/calf-stay-plan.md).
+The six matches and the disagreement at 2061 were known from that
+plan before our first successful run. Credit that overlap. They
+check posture cutoffs, a 2016 pair and deep or long excursions.
+
+Use the **published prior-motion vote** from
+[@Waland2's #211](https://github.com/Waland2/whales2human/blob/c641318259bf452743d501aa2f6e9a0bb1eeff18/experiments/long-return-control.md).
+Can it recover both extra hits **without creating new errors**?
+I expect it to find the deep cases but risk losing shallow ones.
+One miss on the 12 defeats perfect recovery; a missing history leaves
+the claim unresolved unless a miss already disproves it. This is a
+post hoc transfer of a fixed comparator. No new sample or model choice.
+
+- Use only the 34 primary #211 rows as neighbors. Verify their outcomes,
+  flags and all earlier-motion votes against the CSV. Exclude every
+  observation on the target date, including the other tag. No later
+  training. Use the same `round(10 t1)−10` index as #211, five-second
+  speed, depth, trailing ten-sample mean pitch in degrees and seconds
+  since the last completed five-second visit. Divide by .5, 30, 15
+  and 120 respectively. Abstain if that visit or motion is missing.
+- Rank squared Euclidean distances, breaking ties by tag then line.
+  Predict a long trip by majority of the closest five. Report the
+  five peers, date count, individual errors and disagreements against
+  #325's fixed speed rule. Report dates separately. Track extrapolation:
+  does any coordinate lie outside the other dates' ranges? Is the
+  fifth distance larger than every leave-date-out fifth distance
+  within that same eligible library? Name the two wins even on failure.
+- Remove each training date and reselect peers. Independently repeat
+  the ranking. A vote outside the reference range can be a poor
+  comparison even if correct. Keep #325 retired; no gain claim.
+
+Count shared excursions in **either** role as a further dependence
+check. #211's row 2386 names #325 caller 2398 as a W02 counterpart.
+The same trip could contribute one forecast as B and one as A.
+Use `(tag, end of preceding shallow visit)` for both sides. Connect
+forecasts with any common trip. Count components, show their lines,
+and report overlap with #211 on each side. Keep all original scores.
+For the detailed motion comparison also print each of the 20 offset
+bin counts; #325's nearest bins and #14's wider decoys differ in scope.
