@@ -169,10 +169,13 @@ def compare(rows, flags, detail=True):
                 print('edge', a.who, a.t, b.t, winner, slower)
         print('all discordant edges by turn, slower', outcomes)
     bounds = []
-    for need_close, need_apart in [(1, 1), (0, 1), (1, 0), (0, 0)][:4 if detail else 1]:
+    requirements = [(True, True)]
+    if detail:
+        requirements.extend([(False, True), (True, False), (False, False)])
+    for need_close, need_apart in requirements:
         graph = np.zeros((len(rows), len(rows)), bool)
         for _, _, _, i, j, close, apart in edges:
-            if close >= need_close and apart >= need_apart:
+            if (close or not need_close) and (apart or not need_apart):
                 graph[i, j] = rows[i][0].turn() != rows[j][0].turn()
         bounds.append(int(sum(maximum_bipartite_matching(csr_matrix(graph)) >= 0)))
     if detail:
@@ -189,12 +192,13 @@ def gulf(folder):
     plots, tracks = trio_choice.gulf(path), turn.latte(folder/'latte.pdf')
     turn.align(tracks, plots)
     lookup = dict(zip(plots, 'BCA'))
-    for offset in [37732, 37702, 37762]:
-        out, signals, first = turn.gulf_trials(tracks, plots, offset)
+
+    def assess(offset, depths, rotations=False):
+        out, signals, first = turn.gulf_trials(depths, plots, offset)
         rows = []
         for r in out:
             i = (r.t*60-offset-2450)//3
-            f = before(r, tracks[lookup[r.who]], i, 1/3)
+            f = before(r, depths[lookup[r.who]], i, 1/3)
             if f:
                 rows.append((r, *f))
         print('offset, pre excluded', offset, len(out)-len(rows))
@@ -203,9 +207,20 @@ def gulf(folder):
             return [sum(int(z[(r.t-3-first-k) % len(z)]) for who, z in signals.items()
                         if who != r.who) for r, _, _ in rows]
         compare(rows, flags(0))
-        if offset == 37732:
+        if rotations:
             null = [compare(rows, flags(k), False) for k in range(1, len(signals['top']))]
             print('shifts, max pairs, max discordant, max ceiling', len(null), np.max(null, axis=0))
+
+            late = {r.t: (r.last, now) for r, _, now in rows if r.who == 'low'}
+            print('metres to tie at 766', late[766][0]*(late[766][1]-late[810][1]))
+
+    for offset in [37732, 37702, 37762]:
+        assess(offset, tracks, rotations=offset == 37732)
+    for change in [.1, -.1]:
+        print('depth perturbation (m)', change)
+        bottom = tracks['A'].copy()
+        bottom[(766*60-15-37732-2450)//3] += change
+        assess(37732, dict(tracks, A=bottom))
 
 
 if __name__ == '__main__':
