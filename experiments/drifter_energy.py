@@ -11,8 +11,8 @@ from .drifter_audio import catalog
 from .drifter_pairs import markers, start
 
 
-def ranks(path):
-    # Native rate. Take the peak smoothed energy in each ms, then ±3 bins.
+def ranks(path, bins=7):
+    # Native rate. Take the peak smoothed energy in each ms, then ±3 bins by default.
     data = []
     with sf.SoundFile(path) as f:
         assert f.samplerate == 288000 and f.channels == 2
@@ -23,7 +23,7 @@ def ranks(path):
             power = uniform_filter1d(x*x, 86, axis=0)
             n = len(raw)//288
             data.append(power[:n*288].reshape(n, 288, 2).max(1))
-    peak = maximum_filter1d(np.vstack(data), 7, axis=0)
+    peak = maximum_filter1d(np.vstack(data), bins, axis=0)
     r = np.empty_like(peak)
     for i in range(0, len(peak), 1000):
         for j in range(2):

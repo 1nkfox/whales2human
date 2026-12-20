@@ -183,3 +183,25 @@ effect of collapsing Pm marks within 20 ms. Give a propagation
 bound using 1450 and 1500 m/s, nominal positions only. No
 change to paired eligibility. This diagnostic can support
 shared detection, never a response on its own.
+
+## Large offset diagnostic
+
+The wider fit on the 17:45 pair found −2460 ms for both channels
+of 24 and −4012 and −4152 ms on 25. On 24 the remaining 21
+marks had median local percentile .9975 on both channels,
+versus .3375 and .4555 at the filename clock. On 25 the second
+channel got .9915 versus .4722 on 26 test marks. The first
+channel's different peak could be a reflection or unrelated
+energy. Do not equate any fit to a true UTC correction.
+
+Independently count transients within 3 ms of these times versus
+±250/500 ms controls using a 6–24 kHz zero-phase filter, local
+100 microsecond power maxima, at least 8 times the preceding
+250 ms median. Check both channels of 25 at both offsets.
+Separate calibration and remaining marks. Check whether the wider
+fit is consistent across the other files by plotting the offsets
+against recorder time. Keep this exploratory. Any clock model
+using these results requires new observations. Count all 20
+collapsed marker matches again with integer arithmetic. Show
+how a single shared source can transfer rhythm without a second
+whale.
