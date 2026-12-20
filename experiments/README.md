@@ -362,6 +362,34 @@ Expect 72 pairs, four close forecasts at 26.455 ms MAE before and
 after shifting, 26/30 wider forecasts scored. Zero pairs on the other
 dates or with reversed channels.
 
+## Duration at onset
+
+[PR #151](https://github.com/DenisSergeevitch/whales2human/pull/151)
+· [Plan](duration-before-entry-plan.md) · [Results](../theories/failed/duration-before-entry.md).
+Set D to an external directory containing the 27 [May worksheets](#other-recordings)
+in S04. Fetch [S19A](../SOURCES.md#s19a-retagged-deployment) as below.
+The script checks [May](inputs.sha256) and [CSV](paired-opening.sha256)
+hashes. From the repository root with Python 3.14.8 run
+
+```sh
+f=dswp-2014-2016-retagged-maor-2025.csv
+curl -fLsS "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f" -o "$D/$f"
+python3 -m venv "$D/duration-env"
+P="$D/duration-env/bin/python"
+"$P" -m pip install numpy==2.5.5 xlrd==2.0.2
+"$P" -I experiments/duration_before_entry.py "$D" --details
+"$P" -I experiments/duration_before_entry.py "$D" --details --transfer
+```
+
+Expect 402 of 839 diagnostic pairs with A still ending or continuing
+at B's start. For the main forecast expect 554 and 164 starts,
+History → Update .05012739 → .04849269 and .04890792 → .04753146.
+Detail rows give day, file, P (0 in diagnostic), A, B, B role, B duration,
+train mean and full A prediction, then Last, History and Update for
+the main cases. Times in seconds, source rows count headers. No manual
+matching. A separate decimal-time enumeration with augmented least squares
+checked all 1,557 row selections and predictions including diagnostics.
+
 ## Overlap without roles
 
 [T-129](../theories/current/role-free.md) · [Plan and checks](role-free-plan.md).
@@ -438,6 +466,37 @@ shift follows the B reference tick and error is in ticks. Rejected
 peaks name the sensor, tick, RMS/background ratio and competing
 peak offset. Buoy lookup uses Tetra-A at 100 kHz on each recorder
 from 852 to 874 seconds, hashing little-endian float32 bytes.
+
+## Clip boundary check
+
+[T-133](../theories/failed/window-timing.md) asks whether an isolated excerpt's length can give away a marked ending. Use the [S01 file](#start-with-one-file) and [S07 audio](../SOURCES.md#s07-wham-clips). This is a historical archive test. [First plan](window-check-plan.md) · [Length-blind lookup](window-identity-plan.md) · [Later challenges](window-guard-plan.md).
+
+Use a fresh external directory `D` as at the top of this page. The following download gets the 1,501 original WAVs (585 MB) from the pinned public release. Skip the loop if you have those files already. Keep filenames and bytes unchanged.
+
+```sh
+mkdir -p "$D/S07"
+(
+  set -e
+  u=https://huggingface.co/datasets/orrp/DSWP/resolve/a2e5d6dd02fc60343e1288c33314e14e8b7aa5be
+  i=1
+  while [ "$i" -le 1501 ]; do
+    curl -fLsS --retry 3 "$u/$i.wav" -o "$D/S07/$i.wav"
+    i=$((i+1))
+  done
+)
+uv venv --no-project --python 3.12 "$D/window-env"
+P="$D/window-env/bin/python"
+uv pip install --python "$P" numpy==2.4.6 scipy==1.15.3
+"$P" -I experiments/window_check.py "$D" --cases > "$D/window.txt"
+"$P" -I experiments/window_identity.py "$D"
+```
+
+Tested with Python 3.12.3 and uv 0.13.9. A Python environment with the same NumPy and SciPy versions also works. Each script verifies S01 and the combined WAV checksum. No network calls or manual labels in the scoring code.
+
+1. In `window.txt`, expect 599 shared pairs and 118/880 primary end hits against 363/31,680 displaced positions. The score is the difference in percentage points. Each shifted position competes against all 36 others, including the original prediction. The W03 search gives 12 decoy matches across three overlap groups and no true pattern. `--cases` adds two CSV sections. The first gives identical runs in zero-based PCM frames. The second gives every channel's component and winning offset in milliseconds, 0 for a central hit, `none` for no qualifying peak and `abstain` for incomplete coverage.
+2. The second command rebuilds the 120 kHz components and matches one-second excerpts. It prints both channel counts, links missing exactly one mark, and every concordant row including misses. Expect 398 reference patterns, 13 links and **10/12** duration hits vs **0/132** displaced. The alternative gap reading gives 9/10. The sensitivity table gives signed error in samples, competing headers and flags for unseen endpoints and reverse matches.
+
+The first run stopped at CSV export because of a missing import. Fixing the import left all scores and 599 overlap rows unchanged. Separate implementations checked all 2,634 channel rows, the duplicate grouping and the timing links. The independent grid check initially verified only three pairs because of an implementation error. After correction, it agreed with the peak search on all 599. A separate search using direct window sums and offset intersections reproduced all W03 detections.
 
 ## Missing coda
 
