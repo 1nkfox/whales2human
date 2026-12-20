@@ -85,3 +85,22 @@ that are soft whether or not A is soft. This probes target
 measurement and calibration only. No replacement score or threshold
 search. Use GMTtime and fractional elapsed seconds to verify the
 joins and independently recompute probabilities.
+
+## After the paired recount, check the measurement pattern away from the pairs
+
+The direct check found 36 soft targets among 37 cued decisions
+removed by the count and rate gate (seven plus thirty removed).
+Across both cue states it found 120/124 soft vs 171/688 retained.
+Check whether low-count and high-rate records also concentrate soft
+openings on the 11 other tags, without using any other animal as
+a predictor. I have seen marginal summaries and the paper but no
+soft-conditional tallies there. For each of those tags use file
+seconds alone, same latest six qualifying history rule on B, cut
+relative to the most recent five, exclude missing zpeak0, nonpositive
+durations and duplicate keys. No pair or exposure filters. Report
+each tag, excluding groups with no contrasts from sign counts.
+Require at least five failed and five passing trains per tag and
+higher soft fractions among failures on at least 80% of eligible
+tags for a recurring measurement warning. Also remove every 2017
+tag. This checks only a property of the measured outcome elsewhere.
+It cannot validate a cross-whale effect. Do not revise the forecast.
