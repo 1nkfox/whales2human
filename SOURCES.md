@@ -425,6 +425,13 @@ Link only. No raw tracks, code or tables redistributed.
   245a, 248a/b, 250a/b, 255b/c and 259a/b. Compare the nearest and
   completed minutes, keeping each paired deployment together.
 
+For [#175](https://github.com/DenisSergeevitch/whales2human/pull/175), credit the original team for stroke detection and baseline selection.
+  Use mtab datetime, ind, depth_first, BUZZ_pres and fluken with
+  fitBool_baseline for 241a/b, 244a, 245a, 255b/c and 259a/b.
+- Supplementary_code.R, SHA-256
+  `7efd135b7988da9f5cefd0d56b668ff2feb0027a632e03b51668dde9fd87f9be`.
+  Read field mapping and GMT setting only. No upstream code executed.
+
 ## S164F Double deployments
 
 **Petter H. Kvadsheim, Frans-Peter A. Lam and the 3S-2019-OPS cruise
@@ -439,22 +446,3 @@ records. No separate reuse license assumed. Link only.
 ## Adding credit
 
 Keep source IDs stable. Add the researchers or data stewards, title, year, persistent link, recording or table identifiers, revision or checksum, license or unresolved terms, and what you changed or measured. Link to the full author list when shortening it. Give separate credit for field collection, annotation, code and later reuse where appropriate. Log a correction in a new PR if attribution changes. The [project MIT license](LICENSE) applies to original project work and grants no new permission over third-party material.
-
-## S160W Norway 2019 paired tags
-Paul J. Wensveen, Saana Isojunno, Petter H. Kvadsheim, Frans-Peter A.
-Lam, Charlotte Curé, Alexander M. von Benda-Beckmann and Patrick J. O.
-Miller (2025). [Distance matters to sperm whales: Behavioural disturbance
-in response to both sonar received level and source distance](https://doi.org/10.1016/j.marpolbul.2025.117742).
-Credit the 3S-2019-OPS field teams for tagging and identifying whales
-and the authors for acoustic audits, stroke detection and baseline
-selection. [Methods and Tables 1 and 2](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/31812/Wensveen_2025_MPB_Distance-matters-to-sperm-whales_CC.pdf?sequence=1).
-Article CC BY 4.0. No separate license found for the
-[release](https://github.com/PaulWens/sperm-whale-RL-v-Distance/tree/0a36e4c7cccc514bf19796b3ae5f087bda9d4904).
-No source files redistributed.
-- Supplementary_data.Rdata, SHA-256
-  `aba021b76f73f759ac98bc435e85faaca4320812a3526502917365b6cbdbd7b8`.
-  Use mtab datetime, ind, depth_first, BUZZ_pres and fluken with
-  fitBool_baseline for 241a/b, 244a, 245a, 255b/c and 259a/b.
-- Supplementary_code.R, SHA-256
-  `7efd135b7988da9f5cefd0d56b668ff2feb0027a632e03b51668dde9fd87f9be`.
-  Read field mapping and GMT setting only. No upstream code executed.
