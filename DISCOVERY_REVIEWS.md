@@ -18,6 +18,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#61](https://github.com/DenisSergeevitch/whales2human/pull/61). No discovery changed. See [opening gaps](theories/failed/gap-change.md). The halfway forecast lost on two dates. The separate two-wearer check had no eligible triples.*
 
+*Reviewed 2026-12-20 in [PR #284](https://github.com/DenisSergeevitch/whales2human/pull/284). No discovery changed. The [second past count](theories/failed/count-order.md) did not improve the equal-date forecast. Frequent repetition within one role leaves listener behavior unresolved. [After screening for suspected tag release](theories/failed/count-order.md#suspected-tag-release), a second class still cost 0.01636 bits per target. The advantage of one past class over a common repeat rate fell to 0.00406 bits.*
+
 *Reviewed 2026-12-20 in [#152](https://github.com/DenisSergeevitch/whales2human/pull/152). No discovery changed. [Three previous calls](theories/failed/dialogue-history.md) did worse than the latest opening on the planned transfer. The result depends on one sheet.*
 
 *Reviewed 2026-12-20 in [PR #5](https://github.com/DenisSergeevitch/whales2human/pull/5). No discovery changed. The last gap assigned to the wearer beat the [updated forecast](theories/failed/latest-gap.md) on each date. The [earlier listener test](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) remains unchanged. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
@@ -33,8 +35,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [PR #151](https://github.com/DenisSergeevitch/whales2human/pull/151). No discovery changed. [An early opening](theories/failed/duration-before-entry.md) lost to repeating the recipient’s last duration on transfer.*
 
 *Reviewed 2026-12-20 in [#114](https://github.com/DenisSergeevitch/whales2human/pull/114). No discovery changed. Adding other voices increased the error when reconstructing a [missing coda](theories/failed/masked.md) on each of three transfer dates.*
-
-*Reviewed 2026-12-20 in [PR #284](https://github.com/DenisSergeevitch/whales2human/pull/284). No discovery changed. The [second past count](theories/failed/count-order.md) did not improve the equal-date forecast. Frequent repetition within one role leaves listener behavior unresolved. [After screening for suspected tag release](theories/failed/count-order.md#suspected-tag-release), a second class still cost 0.01636 bits per target. The advantage of one past class over a common repeat rate fell to 0.00406 bits.*
 
 *Reviewed 2026-12-20 in [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). No discovery changed. The [corrected pursuit forecast](theories/failed/buzz-peaks.md) missed the required improvement on both dates.*
 
