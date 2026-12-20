@@ -228,10 +228,12 @@ def ridge(train, test, y):
     return y.mean() + (test - center) @ (b / scale), b[-1] / scale[-1]
 
 
-def evaluate(trials, transfer, variant=0, draws=0, events=False):
+def evaluate(trials, transfer, variant=0, draws=0, events=False, group_sender=False):
     """Fit on other wearer groups, or all development rows for a transfer."""
     tag = np.array([s.tag for s in trials])
     group = np.array([s.group for s in trials])
+    if group_sender:
+        group[tag == "090a"] = "078a"  # 5151 wore a second tag on 31 March
     cue = np.array([s.cue for s in trials])
     x = np.array([s.x[variant] for s in trials])
     y = np.array([s.y[variant] for s in trials])
@@ -264,6 +266,8 @@ def evaluate(trials, transfer, variant=0, draws=0, events=False):
         correct = ((prediction > x[:, 0]) == up)[scored].sum()
         print(f"{label} MAE={mae:.8f} direction={correct}/{scored.sum()} "
               f"({up[scored].sum()} increases)")
+    changed = (base > x[:, 0]) != (sound > x[:, 0])
+    print("Direction changed", changed[scored].sum(), "of", scored.sum())
     print("tag   n cue_sd   persistence   history      +tempo       helped hurt tied")
     for d, m in by_date.items():
         delta = errors[m, 1] - errors[m, 2]
@@ -283,11 +287,18 @@ def evaluate(trials, transfer, variant=0, draws=0, events=False):
         print(f"Supported wearer groups {supported}/{len(contributions)}, sign flips {tail}/{len(flips)}")
         # Keep the original out-of-group forecasts. This is a retrospective subset.
         paired = np.array([s.partner > 0 for s in trials])
+        subsets = []
         for d, m in by_date.items():
             idx = m & paired
             if idx.any():
-                print("Paired", d, idx.sum(), "history and tempo MSE",
-                      *(f"{v:.8f}" for v in errors[idx, 1:].mean(axis=0)))
+                mse = errors[idx, 1:].mean(axis=0)
+                subsets.append((d, mse))
+                print("Paired", d, idx.sum(), "history and tempo MSE", *(f"{v:.8f}" for v in mse))
+        for omit in (None, "090a"):
+            paired_dates = [e for d, e in subsets if d != omit]
+            if paired_dates:
+                print("Paired date means", "all" if not omit else "without 090a",
+                      *(f"{v:.8f}" for v in np.mean(paired_dates, axis=0)))
     blocks = []
     for j, s in enumerate(trials):
         if j == 0 or s.tag != trials[j-1].tag or s.tick - trials[j-1].tick > 1200:
@@ -341,6 +352,9 @@ def main():
              args.transfer)
     print("Revised check: matching deployment and role, no S01 competition or other-tag lookalike")
     evaluate([s for s in trials if s.tag == TEST or (s.clear and not s.similar)], args.transfer)
+    if not args.transfer:
+        print("Hold out 078a, 085a and 090a together")
+        evaluate(trials, False, group_sender=True)
 
 
 if __name__ == "__main__":
