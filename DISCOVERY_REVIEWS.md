@@ -79,3 +79,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#213](https://github.com/DenisSergeevitch/whales2human/pull/213). No discovery changed. [Adjacent starts](theories/failed/next-turn.md) accounted for 35.8% of the delayed excess from onset and 52.5% from the last click. The latter fell below half without two disputed sheets.*
 
 *Reviewed 2026-12-20 in [#212](https://github.com/DenisSergeevitch/whales2human/pull/212). No discovery changed. [Timing the same clicks on two tags](theories/current/stretch.md) predicted turns less accurately than repeating the recipient's last turn.*
+
+*Reviewed 2026-12-20 in [PR #216](https://github.com/DenisSergeevitch/whales2human/pull/216). No discovery changed. [Regular clicking](theories/failed/regular-time.md) helped slightly on two pairs but the recipient’s own history beat the combined forecast on both.
