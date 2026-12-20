@@ -75,3 +75,14 @@ the gates above are fixed independently.
   aggregation and own raw birth parser; imports neither the analysis nor closing.py)
   that must agree on every published count.
 - Inputs outside the checkout; only derived aggregates and scripts committed.
+
+## Addendum after review (cause of the mild discrepancy corrected)
+
+The exploratory scouting above attributed the 609-vs-607 mild difference to
+"trailing-zero handling". @siriusfreak's independent verification (PR #197) correctly
+noted the scripts did not establish that cause. Investigation confirmed it is **not**
+trailing-zero handling (Decimal and float extraction give identical 609): it is a
+**boundary-tolerance convention** at gap3 = 160 ms. The strict W04 rule (gap3 < 160 ms)
+reproduces the derived 607 exactly; a +1e-9 tolerance admits two codas with gap3 exactly
+160.0 ms — dialogue rows **418 and 1581**. The scripts now use the strict boundary and
+report these rows. No gate, sharp count, primary aggregate or verdict changed.

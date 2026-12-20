@@ -61,9 +61,14 @@ inconclusive; the comparison is descriptive.)
 
 ### Independent raw birth check
 
-Regenerating birth from raw S05 ICIs gives sharp **10/22** (matches the derived row
-exactly) and mild 7/**609** vs the derived 7/**607** — a difference of 2 mild codas
-from trailing-zero handling, disclosed. No sharp case changes.
+Regenerating birth from raw S05 ICIs with the **strict** W04 boundaries (gap3 < 160 ms)
+reproduces the derived row **exactly**: sharp **10/22** and mild **7/607**. The earlier
+recomputation reported mild 609 because it used a +1e-9 tolerance on the gap3 < 160 ms
+boundary, which admits two codas whose gap3 is **exactly 160.0 ms** — dialogue rows
+**418 and 1581** (verified; Decimal and float extraction agree, so this is a
+boundary-tolerance convention, **not** trailing-zero handling). No sharp case changes;
+the primary aggregate and gates are unaffected. (Identified after @siriusfreak's
+independent verification flagged the unverified cause.)
 
 ## What this changes, and what it does not
 

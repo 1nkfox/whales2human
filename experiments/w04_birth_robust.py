@@ -88,26 +88,35 @@ def boot_ci(ms, boot, seed):
 
 
 def birth_raw(path):
-    """Regenerate birth sharp/mild and reach-seven from raw S05 ICIs."""
+    """Regenerate birth sharp/mild and reach-seven from raw S05 ICIs using the
+    strict W04 boundaries (gap1,gap2 >= 220 ms; 15 ms <= gap3 < 160 ms). Also
+    return the row numbers whose gap3 is exactly 160 ms and that a +1e-9 tolerance
+    would admit (the source of the 609-vs-607 mild discrepancy)."""
     sharp = sh7 = mild = mi7 = 0
+    boundary = []
     with path.open(encoding="utf-8-sig", newline="") as f:
-        for row in csv.DictReader(f):
+        for idx, row in enumerate(csv.DictReader(f), start=2):
             g = [round(Decimal(row[f"ICI{i}"]) * 10**9) / 10**9 for i in range(1, 40)]
             while g and g[-1] == 0:
                 g.pop()
             if len(g) < 3:
                 continue
             g1, g2, g3 = g[0], g[1], g[2]
-            if g1 < .220 - 1e-9 or g2 < .220 - 1e-9:
+            if g1 < .220 or g2 < .220:
                 continue
-            if g3 < .015 - 1e-9 or g3 >= .160 + 1e-9:
+            if g3 < .015:
+                continue
+            mild_shape = g3 / ((g1 + g2) / 2) >= 1 / 3
+            if g3 == .160 and mild_shape:
+                boundary.append(idx)
+            if g3 >= .160:
                 continue
             seven = (len(g) + 1) >= 7
-            if g3 / ((g1 + g2) / 2) < 1 / 3:
+            if not mild_shape:
                 sharp += 1; sh7 += seven
             else:
                 mild += 1; mi7 += seven
-    return sharp, sh7, mild, mi7
+    return sharp, sh7, mild, mi7, boundary
 
 
 def report(name, rows, boot, seed, show_dates=False):
@@ -175,14 +184,16 @@ def main():
     print(f"\nManual-vs-automatic per-case advantage: Dominica {dm_adv:+.4f}, "
           f"birth {bi_adv:+.4f}; similar={similar}")
 
-    # Independent raw birth recomputation.
-    sh, sh7, mi, mi7 = birth_raw(args.birth)
+    # Independent raw birth recomputation (strict W04 boundaries).
+    sh, sh7, mi, mi7, boundary = birth_raw(args.birth)
     db = aggregate(by_src["birth"])
-    print(f"\nRaw S05 birth recomputation: sharp {sh7}/{sh}, mild {mi7}/{mi}")
-    print(f"Derived birth row:           sharp {db['sharp_seven']}/{db['sharp']}, "
+    print(f"\nRaw S05 birth recomputation (strict): sharp {sh7}/{sh}, mild {mi7}/{mi}")
+    print(f"Derived birth row:                    sharp {db['sharp_seven']}/{db['sharp']}, "
           f"mild {db['mild_seven']}/{db['mild']}")
     print(f"  sharp match: {sh == db['sharp'] and sh7 == db['sharp_seven']}; "
-          f"mild count diff: {mi - db['mild']} (trailing-zero handling)")
+          f"mild match: {mi == db['mild'] and mi7 == db['mild_seven']}")
+    print(f"  gap3==160 ms boundary rows a +1e-9 tolerance would admit: {boundary} "
+          f"(explains the 609-vs-607 mild count; not trailing-zero handling)")
 
     if args.csv:
         with args.csv.open("w", newline="", encoding="utf-8") as f:

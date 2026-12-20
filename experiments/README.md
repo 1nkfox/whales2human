@@ -139,8 +139,9 @@ Expect `launch Caribbean guard PASS` (sharp 51/107, matched 48/99 vs 12.00).
 Caribbean excluding birth: matched 38/78 vs 10.3333 (O−E +27.6667, per-case
 +0.3547, date-bootstrap 95% CI [+7.8333, +57.8333], +13.5000 after the largest
 date, 8 dates up / 1 down), `robust (passes gate)`. Manual-vs-automatic per-case
-advantage Dominica +0.3545 vs birth +0.3968, `similar=True`. Raw S05 birth sharp
-10/22 matches the derived row; mild 609 vs 607 (trailing-zero handling, disclosed).
+advantage Dominica +0.3545 vs birth +0.3968, `similar=True`. Raw S05 birth with strict
+W04 boundaries reproduces the derived row exactly (sharp 10/22, mild 7/607); a +1e-9
+tolerance would admit rows 418 and 1581 (gap3 == 160 ms), giving mild 609.
 Pacific stays weak (5/19 vs 4.00). The check prints `OK: independent recount agrees
 on every decisive count.` The derived [per-date table](w04-birth-robust-by-date.csv)
 holds the excluding-birth matched counts. No manual steps; no source rows

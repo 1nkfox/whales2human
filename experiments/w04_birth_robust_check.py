@@ -40,9 +40,9 @@ def birth_raw(path):
             if len(g) < 3:
                 continue
             a, b, c = g[0], g[1], g[2]
-            if a < .220 - 1e-9 or b < .220 - 1e-9:
+            if a < .220 or b < .220:
                 continue
-            if c < .015 - 1e-9 or c >= .160 + 1e-9:
+            if c < .015 or c >= .160:
                 continue
             seven = (len(g) + 1) >= 7
             if c / ((a + b) / 2) < 1 / 3:
@@ -95,12 +95,13 @@ def main():
     check("matched", mm, 21); check("matched_seven", mms, 10)
     check("expected_sixths", ex, 10)
 
-    print("Raw S05 birth recomputation:")
+    print("Raw S05 birth recomputation (strict W04 boundaries):")
     sh, sh7, mi, mi7 = birth_raw(Path(args.birth))
     check("raw sharp", sh, 22); check("raw sharp_seven", sh7, 10)
     check("raw mild_seven", mi7, 7)
-    # mild count differs by 2 from derived (607) due to trailing-zero handling.
-    check("raw mild within 2 of derived", abs(mi - 607) <= 2, True)
+    # Strict gap3 < 160 ms reproduces the derived 607 exactly; a +1e-9 tolerance
+    # would admit rows 418 and 1581 (gap3 == 160 ms), giving 609.
+    check("raw mild (strict)", mi, 607)
 
     if fails:
         print(f"\nFAIL: {len(fails)} checks disagreed: {fails}")
