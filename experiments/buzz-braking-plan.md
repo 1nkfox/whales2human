@@ -90,3 +90,40 @@ timing controls and omissions. There is no independent replication.
 
 Replay from the root with the same pinned environment and external inputs,
 `python -m experiments.buzz_braking GULF DOMINICA`.
+
+## Challenge the apparent May gain
+
+[First plan](https://github.com/lazarevtill/whales2human/commit/e5eb162c7d59e5cc6f31f6f64712d751916a6e2a)
+· [first scorer](https://github.com/lazarevtill/whales2human/commit/ca6226465df6f8439bb1b1eaa03440d7926bfa5c).
+Of 97 scored alerts 22 were marked. Gulf and April worsened,
+May improved and the equal-date saving was .008837. Two of four
+marked and one of two unmarked May windows turned. The apparent
+gain could simply come from raising forecasts that are too low
+throughout that date. The following checks are post hoc on the
+primary 60 s alerts only. They cannot rescue a discovery.
+
+1. Raise odds everywhere by 1.5 without reading a mark. Also
+   spread the original total increase in probability equally over
+   the date's scorable alerts. This latter diagnostic knows the
+   day's total and is no prospective rule. Enumerate all ways to
+   place four marks on the six May alerts, then restrict to keeping
+   the same number at each base risk. Measure the fraction matching
+   or improving on the actual gain. The alerts are correlated. This
+   is a count of rival assignments, not a probability of chance.
+2. The 2728 s alarm came just after the previous maximum at
+   2727.52 s, and 11935 is near file minute 199, also seen. Exclude
+   each marked May hit and then both from scoring, without refitting.
+   On each date vary all cue times together from −20 to +20 s in
+   whole seconds, retaining the original plot and pressure coverage.
+   Exclude alarms whose shifted cue windows are not covered. Count
+   alerts with the same single source on every shift. This is a
+   sensitivity scale as before, not an error bound.
+3. At each marked turn measure the largest previous 15 s excursion
+   beyond the alarm depth and the time and excess of the next
+   extreme relative to that earlier one, oriented along travel.
+   Require a strictly new extreme in the future as a diagnostic of
+   a fresh turn. Keep the original forecasts unchanged. Also ask
+   what remains after requiring a further 2 m (same scale as the
+   pre-turn guard). Count changes on both sides, score both. Inspect
+   the last few seconds of relative motion and assess the assumption
+   that pitch sign is reliable on the published recording interval.
