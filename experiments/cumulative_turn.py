@@ -321,16 +321,11 @@ def report(events, details, transfer=False):
         errors = [abs(outcome-folds(z, outcome, days)) for z in (x, np.column_stack((x, cue)))]
         print(name, *(f"{average(v, days):.6f}" for v in (*errors, errors[0]-errors[1])))
     rotate(events, plus, y, days, err0, obs)
+    return tag, y, base, p0, err0, err1
 
 
-def challenges(root, events, details):
+def challenges(root, events, details, tags, y, x, base, error, augmented_error):
     """Post-development source screens and same-recording pairs. No retuning."""
-    tags = np.array([e.tag for e in events])
-    y = np.array([e.turn for e in events])
-    x = np.array([e.baseline for e in events])
-    base = folds(x, y, tags)
-    error = abs(y-base)
-    augmented = folds(np.column_stack((x, [e.cue for e in events])), y, tags)
     # Include other recorders only to remove potential same-day duplicates.
     other = ("106b", "114a", "119b", "078b", "078c", "090a")
     calls = read_calls(checked(root, S59), DEVELOP + other)
@@ -351,7 +346,7 @@ def challenges(root, events, details):
         if idx.any():
             print(name, sum(idx), "dates", len(set(tags[idx])), "large",
                   sum(e.cue > .2 for e, keep in zip(events, mask) if keep),
-                  *(f"{average(v[idx], tags[idx]):.6f}" for v in (error, abs(y-augmented))))
+                  *(f"{average(v[idx], tags[idx]):.6f}" for v in (error, augmented_error)))
 
     ids = [{e.a.row, e.b.row} for e in events]
     candidates = []
@@ -390,6 +385,22 @@ def challenges(root, events, details):
               f"{p[i]:.2f} {np.degrees(mat['pitch'][i]):.1f}",
               *(f"{p[i+dt]-p[i]:.2f}" for dt in (200, 300)))
 
+    # Post-transfer diagnostics on the seven development dates only.
+    wearer = {}
+    with checked(root, S59).open(encoding="utf-8-sig", newline="") as stream:
+        for r in csv.DictReader(stream):
+            tag = r["Tag"][2:]
+            if tag in DEVELOP and float(r["Focal"]) == 1:
+                if wearer.setdefault(tag, r["IDN"]) != r["IDN"] or r["IDN"] in ("", "0"):
+                    raise ValueError(f"Uncertain wearer for {tag}")
+    groups = np.array([wearer[t] for t in tags])
+    plus = np.column_stack((x, [e.cue for e in events]))
+    print("hold out wearer", len(set(groups)), "groups",
+          *(f"{average(abs(y-folds(z, y, groups)), tags):.6f}" for z in (x, plus)))
+    without = abs(y-folds(x[:, 6:], y, tags))
+    print(f"without earlier movement {average(without, tags):.6f}",
+          "savings from including movement by date", by_date(without-error, tags))
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -401,8 +412,8 @@ def main():
     calls = read_calls(checked(root, S59), DEVELOP)
     other = read_calls(checked(root, S01), DEVELOP)
     events = [e for tag in DEVELOP for e in cases(root, tag, calls[tag], other[tag])]
-    report(events, args.events)
-    challenges(root, events, args.events)
+    development = report(events, args.events)
+    challenges(root, events, args.events, *development)
     if args.transfer:
         print("Transfer")
         new = read_calls(checked(root, S59), [TRANSFER])
