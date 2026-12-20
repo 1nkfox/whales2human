@@ -36,9 +36,13 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 | [Two voices change together](discoveries/paired-starts.md) | On two dates the later voice started a new rhythm **before the earlier voice's second click** reached the recorder. That rules out one simple explanation for how they coordinated, subject to the sound paths being direct. |
 | [A clue in the fourth click](discoveries/fourth-click.md) | After two long gaps, a sharper acceleration often led to a longer call. In matched Caribbean examples **48 of 99** reached seven clicks, against **12 expected** from similar openings. The Pacific comparison was much weaker. |
 
+*Reviewed 2026-12-20 in [#109](https://github.com/DenisSergeevitch/whales2human/pull/109). No discovery changed. The [source check](experiments/source-audit.md) helps distinguish credits across branches.*
+
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
 *Reviewed 2026-12-20 in [PR #7](https://github.com/DenisSergeevitch/whales2human/pull/7). No discovery changed. The [May waveform check](theories/current/may-boundaries.md) remains inconclusive. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
+
+*Reviewed 2026-12-20 in [PR #108](https://github.com/DenisSergeevitch/whales2human/pull/108). No discovery changed. [Early starts](theories/failed/early-entry.md) were harder to predict with a new entry on six of seven development dates.*
 
 *Reviewed 2026-12-20 in [#100](https://github.com/DenisSergeevitch/whales2human/pull/100). No discovery changed. [Hour labels](theories/failed/buzz-depth.md#hour-labels) clarified after #157. See [buzz depth](theories/failed/buzz-depth.md). The adjustment increased depth error on one deployment day.*
 
