@@ -104,7 +104,7 @@ class Call:
 def calls(root, retag, transfer):
     data = defaultdict(list)
     name = "S19A/sw103a.csv" if retag else "S01/sperm-whale-dialogues.csv"
-    with checked(root, name).open(newline="") as f:
+    with checked(root, name).open(newline="", encoding="utf-8-sig") as f:
         for i, r in enumerate(csv.DictReader(f), 2):
             tag = r["REC"][2:6]
             if tag[:3] not in {t[:3] for t in STOPS if t != TEST} and not (transfer and tag == TEST):
