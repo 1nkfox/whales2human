@@ -1,0 +1,68 @@
+# T03 · How many W01 comparisons use the same clicks twice?
+
+@aumkara · 2026-12-20 · exploratory source audit.
+[W01](../discoveries/closing.md) · [endings](../theories/current/endings.md) ·
+[@siriusfreak's #78](https://github.com/DenisSergeevitch/whales2human/pull/78)
+([plan](https://github.com/siriusfreak/whales2human/blob/443f0226dcf6a856a06113d470f9c5ecf32f1965/experiments/retagged-closing-plan.md),
+[comparison](https://github.com/siriusfreak/whales2human/blob/a92a3d9d40c2ca3f463e4182afe35b0a4a16e239/discoveries/closing-retagged.md)).
+
+Prior access: 52/54 versus 32.67 expected in the launch data, 49/51
+versus 31.17 in #78, both methods and #78's misses, the first two
+manifest entries and the maintainer's reviews. We have used both tables
+for rhythm and role tests and examined short joins for
+[#173](https://github.com/DenisSergeevitch/whales2human/issues/173).
+We have not compared the two W01 lists case by case. #78 already
+identifies shared encounters. Do the two lists also use the **same
+target and all the same comparison calls**, down to their final clicks?
+
+## Freeze the link without looking at the ending
+
+Use the pinned [S01](../SOURCES.md#s01-dominica-dialogues) dialogues
+and [S19A](../SOURCES.md#s19a-retagged-deployment) on the seven
+[development dates](README.md#which-recordings-count) only. Match all
+rows with two usable initial gaps, before any W01 screen or duplicate
+removal. Same six-character recorder, start and both initial gaps each
+within 1 ms, as in [#114](../theories/failed/masked.md). Require a
+unique candidate in both directions. Count ambiguity, missing links,
+and matches shifting S19A starts by 30 seconds in either direction.
+Challenge the link using onset alone at the same tolerance.
+
+Rebuild both original comparisons separately. W01 predicts at most
+two clicks still to come at the first qualifying 100 ms gap ending at
+click nine or later in a rapid series. Retain the launch opening,
+cross-recorder filter, order, date grouping, matching and rounding.
+Respect #78's missing and nonpositive gap exclusions. Confirm both
+benchmarks and check #78 against its pinned case manifest separately.
+Inspect how many rows are lost at each stage.
+
+## Compare targets and their controls
+
+- On each link compare click counts and **every absolute click time**
+  computed from the onset and cumulative intervals. Count exact decimal
+  agreement, and agreement through the last click within 1 ms. Neither
+  count nor final time is used for linking. A truncated or invalid list
+  cannot establish agreement. Compare trigger index and outcome.
+- Primary denominator: all 51 matched S19A forecasts. Require the
+  corresponding S01 forecast at the same gap and the same set of
+  control rows after mapping, with complete target and control click
+  agreement within 1 ms. Check control order and remaining counts too.
+  Expect a majority to meet this test. Half or fewer refutes that
+  expectation. With decoy links among matched targets, flag the evidence
+  as ambiguous and inspect them. Report every discrepancy, including
+  unmatched forecasts in either direction. Separate changed targets
+  from changed peers. No inference of how the tables were produced.
+- Partition observed minus expected hits into shared and other
+  comparisons using each study's own rows. Count distinct controls,
+  dates and reuses. Show results by date and omitting each date.
+  Do not pool the studies or treat reuse as replication. For the three
+  short intervals in our #173 reconstruction, inspect 400→401→402 and
+  1362→1363 in S01 (header line 1). Do the linked rows have the same
+  click boundaries? Report intervening starts on the recorder.
+
+An alternate annotation could move boundaries, or differences could
+come from missing gaps, changed precision, selection and peer ranking.
+Compare two independent calculations on the same tables. This audit
+cannot check direct paths, rule out competing voices, identify a whale,
+or demonstrate a real pause. No audio, new observations or threshold
+search. Independent continuous recording and blind annotation remain
+the test for a biological ending.
