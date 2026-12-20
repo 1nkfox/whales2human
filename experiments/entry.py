@@ -29,8 +29,14 @@ MATCH = 2_000_000
 
 
 def inventory():
-    manifest = Path(__file__).with_name("inputs.sha256").read_text().splitlines()
-    return {path: h for h, path in map(str.split, manifest)}
+    entries = {}
+    for name in ("inputs.sha256", "entry-transfer.sha256"):
+        manifest = Path(__file__).with_name(name).read_text().splitlines()
+        for digest, path in map(str.split, manifest):
+            if path in entries:
+                raise ValueError(f"Duplicate input path {path} in {name}")
+            entries[path] = digest
+    return entries
 
 
 def verified(root, name):
