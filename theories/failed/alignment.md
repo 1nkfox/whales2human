@@ -119,11 +119,11 @@ offsets is retrospective. We assume direct arrivals and use local fifth
 clicks because clock differences and sound travel are confounded.
 Coincident echoes, incorrect labels and unmarked sources remain possible.
 
-The later audit matched [Assayag et al.](../../SOURCES.md#s13a-retagged-dialogues)
+The later audit matched [Assayag et al.](../../SOURCES.md#s19a-retagged-deployment)
 by onset, four gaps and focal status, then compared pulse spacing within
 clicks to other focal openings on each tag. The two examples above were
 the only ones supporting A under the [specified cutoffs](../../experiments/alignment-checks.md)
-(S13A rows 1474/1333 and 1336/1477). Reference medians were too similar
+(S19A rows 1474/1333 and 1336/1477). Reference medians were too similar
 in 60 cases, two lacked sufficient pulse data and two lacked an agreed
 match. Shared annotations, viewing angle and possible prior use of pulse
 spacing preclude independent identification. See

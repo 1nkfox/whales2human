@@ -22,9 +22,9 @@ RELEASE = {"119a": 33470, "119b": 31620, "078a": 35600, "090b": 32485}
 TOL = Decimal(".002")
 
 
-def checked(root, name):
+def checked(root, name, inventory="inputs.sha256"):
     path = root / name
-    manifest = Path(__file__).with_name("inputs.sha256").read_text()
+    manifest = Path(__file__).with_name(inventory).read_text()
     hashes = {f: h for h, f in map(str.split, manifest.splitlines())}
     with path.open("rb") as stream:
         if hashlib.file_digest(stream, "sha256").hexdigest() != hashes[name]:
@@ -188,7 +188,7 @@ def pulse_check(root, chosen):
     """Retrospective audit. No pulse, focal template or outcome changes the sample."""
     tags = {c.tag for pair in chosen for c in pair}
     marks = defaultdict(list)
-    path = checked(root, "S13A/dswp-2014-2016-retagged-maor-2025.csv")
+    path = checked(root, "dswp-2014-2016-retagged-maor-2025.csv", "paired-opening.sha256")
     with path.open(newline="", encoding="utf-8-sig") as f:
         for row, r in enumerate(csv.DictReader(f), 2):
             tag = r["Tag"].removeprefix("sw")
@@ -250,7 +250,7 @@ def diagnostics(root, chosen, days, scores, data, calls, details):
               sum(closer), sum(closer & (listener[:, 4] < 0)), sum(idx & robust),
               sum(idx & robust & supported))
     if details:
-        print("audit A B robust joint_min/max B_start_min/max B_end_min/max status S13A_rows pulses refs")
+        print("audit A B robust joint_min/max B_start_min/max B_end_min/max status S19A_rows pulses refs")
         for (a, b), ok, values, (label, info) in zip(chosen, robust, bounds, labels):
             print("audit", a.row, b.row, int(ok), *(f"{v:.6f}" for v in values), label,
                   *info[:2], *("NA" if v is None else f"{v:.6f}" for v in info[2:]))
