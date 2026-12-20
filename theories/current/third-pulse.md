@@ -8,6 +8,11 @@ gave 11.43 expected hits. Letting it run forward or backward gave 21.
 An interior dip survives a broader selection, but the direction of
 the sequence adds little. The source of the dip remains open.
 
+**The [remote transfer test](../../experiments/third-pulse-transfer.md)
+failed.** CETI23 gave 32/106 versus 33.14 expected under rotations.
+The recordings have no individual assignments. Whether the same calls
+would show the dip at different receivers remains open.
+
 | Click number | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Median change in ratio from click one, dB | 0 | −0.68 | −0.67 | −1.27 | −1.93 | −1.49 | −1.09 |

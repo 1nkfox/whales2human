@@ -8,7 +8,7 @@ import wave
 
 import numpy as np
 from scipy.ndimage import uniform_filter1d
-from scipy.signal import butter, sosfiltfilt
+from scipy.signal import butter, resample_poly, sosfiltfilt
 import xlrd
 
 HERE = Path(__file__).resolve().parent
@@ -81,6 +81,8 @@ def cases(root, may=False):
                     result = measure(x, bg, fs)
                     if result is None:
                         flags.append("zero")
+                    else:
+                        result.update(signal=x, background=bg, rate=fs)
             yield group, path.stem, i, ",".join(flags), result
 
 
@@ -168,6 +170,8 @@ def run(root, may=False):
                 print(label, mode, summary(subset, mode))
         if not rows:
             continue
+        levels = np.stack([v["fixed"] for _, _, v in rows])
+        print("median change since click one (dB)", np.round(np.median(levels-levels[:, :1], axis=0), 2))
         files = Counter(f for f, _, _ in rows)
         for file in files:
             print(file, summary([r for r in rows if r[0] == file]))
@@ -181,6 +185,39 @@ def run(root, may=False):
             print("omit largest file's stem", summary([r for r in rows if stem(r[0]) != stem(largest)]))
         if group == "CETI23":
             print("omit 222-225", summary([r for r in rows if not 222 <= int(stem(r[0])[-3:]) <= 225]))
+    return eligible
+
+
+def background_control(tag, remote):
+    """Repeat known calls over measured earlier windows. All arrays are 96 kHz."""
+    def center(x):
+        return x - x.mean(axis=-1, keepdims=True)
+
+    def early(x):
+        return np.linalg.norm(x[..., 192:384], axis=-1, keepdims=True)
+
+    def score(x):
+        ratio = np.linalg.norm(x[..., 835:1027], axis=-1) / early(x)[..., 0]
+        # Linear amplitudes: the geometric mean is the mean in dB.
+        ok = np.minimum(ratio, np.roll(ratio, 1, axis=1))**2 > (
+            np.roll(ratio, -3, axis=1) * np.roll(ratio, -4, axis=1))
+        return np.array([ok[:, 0].mean(), ok.mean()])
+
+    if any(v["rate"] != 96000 for _, _, v in remote):
+        raise ValueError("Background control requires 96 kHz")
+    originals = np.stack([v["signal"] for _, _, v in tag]).astype(float)
+    calls = center(resample_poly(originals, 8, 5, axis=-1))
+    print("resampled hit and rotation rates", score(calls))
+    normalized = calls / early(calls)
+    by_file = defaultdict(list)
+    for f, i, v in remote:
+        if v["background"] is not None:
+            mixed = normalized * early(center(v["signal"])) + center(v["background"])
+            by_file[f].append(score(mixed))
+    for f, results in by_file.items():
+        print("mix", f, len(results), np.mean(results, axis=0))
+    complete = np.concatenate(list(by_file.values()))
+    print("mix all", len(complete), complete.mean(axis=0))
 
 
 if __name__ == "__main__":
@@ -188,6 +225,7 @@ if __name__ == "__main__":
     parser.add_argument("remote", type=Path)
     parser.add_argument("--may", type=Path)
     args = parser.parse_args()
-    run(args.remote)
+    remote = run(args.remote)
     if args.may:
-        run(args.may, True)
+        may = run(args.may, True)
+        background_control(may["Focal1"], remote["CETI23"])

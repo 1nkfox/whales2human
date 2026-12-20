@@ -587,6 +587,10 @@ overlap. Both implementations found the same five misses, 80 hits in
 196 shifted sequences and 19 hits after reversing every sequence.
 This checks the calculation on the same sound.
 
+The [remote transfer check](third-pulse-transfer.md#reproduction) adds
+S62R, adaptive spacing and a measured-background control. The original
+contrast failed to carry over to the boat recordings.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).

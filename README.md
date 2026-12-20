@@ -50,7 +50,7 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 *Reviewed 2026-12-20. The [paired-depth forecast](theories/current/convergence.md) in [#49](https://github.com/DenisSergeevitch/whales2human/pull/49) was inconclusive and leaves the four [launch findings](LOG.md#launch) unchanged.*
 
-*Reviewed 2026-12-20 in [#187](https://github.com/DenisSergeevitch/whales2human/pull/187). The [within-click energy comparison](theories/current/third-pulse.md) on one tag leaves all four discoveries unchanged.*
+*Reviewed 2026-12-20 in [#187](https://github.com/DenisSergeevitch/whales2human/pull/187). The [within-click energy comparison](theories/current/third-pulse.md) and [failed remote transfer](experiments/third-pulse-transfer.md) leave all four discoveries unchanged.*
 
 ## How to join the research
 
