@@ -1,12 +1,12 @@
-# Short pulses did not predict an adult holding depth
+# Close pulse spacing did not predict an adult holding depth
 
 T-353 · [#353](https://github.com/DenisSergeevitch/whales2human/pull/353)
 · @Waland2 with OpenAI Codex · exploratory
 · [Plan and decisions](../../experiments/short-pulses-plan.md)
-· [Reproduce](../../experiments/README.md#short-pulses-and-adult-depth)
+· [Reproduce](../../experiments/README.md#pulse-spacing-and-adult-depth)
 
 **Retire the 25% reduction.** On a separate recording date, using
-short pulses in another voice's clicks increased the adult's five-second
+closely spaced pulses in another voice's clicks increased the adult's five-second
 forecast error from **0.847 to 1.600 m**. Repeating its recent movement
 missed by **0.228 m**. The small early advantage over one comparison
 depended on a call that got opposite classifications on two recorders.
@@ -98,8 +98,8 @@ None of the 49 alerts had independent confirmation of a calf caller.
 Even nine series credited to adult wearers passed the short screen
 (1,218 longer, 31 unusable). Those credits can be wrong too.
 Eight of 42 alerts with later usable pulse fields reached ≥2 ms
-during the same series. This rules out a dependable age assignment
-from these three numbers alone. See the [earlier identity problem](remote-voice.md).
+during the same series. We cannot assign an age from these three
+numbers alone. See the [earlier identity problem](remote-voice.md).
 
 ## Could timing or one dive explain the loss?
 
@@ -108,7 +108,10 @@ seconds on all ten alerts. All six descents worsened. In row 3184
 B had descended 6.480 m and then moved 6.624 m. History predicted
 6.298 m, Cue just 4.723 m. Three of four rises improved, including
 3225 (8.676 to 6.507 m for 6.876 m observed). Reducing Repeat instead
-hurt **all ten**, raising error to 1.626 m.
+hurt **all ten**, raising error to 1.626 m. Even choosing the best
+common reduction to Repeat after seeing these ten outcomes saved
+only 0.0012 m at a reduction of 0.49%. Shifting the motion record
+one sample later left zero possible improvement in this comparison.
 
 | Challenge | Development saving (m) | April replay saving (m) |
 | --- | ---: | ---: |
@@ -135,7 +138,9 @@ on an incoming opening. They reuse field observations. S01 provided
 2,346 series and 13,174 click marks for the competing-mark and
 activity checks. Replay used S19A alone (659 marks). The six spent
 S01 dates contributed no motion scores. Later labels enter the
-separate source audit only.
+separate source audit only. Timing uses each recorder's own clock,
+assuming the sensor file starts at zero. The one-sample checks
+cannot exclude larger offsets or filtering in the source traces.
 
 | Sequential screen | Development | Replay |
 | --- | ---: | ---: |
@@ -152,8 +157,9 @@ The [separate recount](../../experiments/pulse_recount.py) initially
 counted same-row collisions too. Three fourth marks nearly coincided
 with click three. With spacing reapplied it got 630 early decisions.
 Both implementations now agree on both interpretations.
-Retrospective marks, shared activity and unobserved position remain
-limitations. A recording establishes neither hearing nor intent.
+Codex chose the rule, wrote both implementations and checked the
+same data from a fresh clone. Retrospective marks, shared activity
+and unobserved position remain limitations. A recording establishes neither hearing nor intent.
 For a direct age test, record the same adult around known calves
 and adults on several new dates, localize callers independently of
 pulse spacing and compare similar prior movement on both sides.

@@ -100,4 +100,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#19](https://github.com/DenisSergeevitch/whales2human/pull/19). The [return clock](theories/current/return-clock.md) was inconclusive. No discovery changed. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
 
-*Reviewed 2026-12-20 in [#353](https://github.com/DenisSergeevitch/whales2human/pull/353). No discovery changed. [Short internal pulses](theories/failed/short-pulses.md) worsened the adult recipient forecast on replay. W02 concerns the caller's own dive.*
+*Reviewed 2026-12-20 in [#353](https://github.com/DenisSergeevitch/whales2human/pull/353). No discovery changed. [Using internal pulse spacing](theories/failed/short-pulses.md) worsened the adult recipient forecast on replay. W02 concerns the caller's own dive.*

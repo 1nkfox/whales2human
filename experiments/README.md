@@ -2159,7 +2159,7 @@ differences .17435897, 0 and .04210526. Drop lines count estimable
 and total deletions then give extrema. Clock lines show tag, number
 of estimable shifts, extrema and nearest negative settings in ms.
 
-## Short pulses and adult depth
+## Pulse spacing and adult depth
 
 [T-353 result and exclusions](../theories/failed/short-pulses.md) ·
 [Plan and revisions](short-pulses-plan.md) · [Scorer](short_pulses.py) ·
