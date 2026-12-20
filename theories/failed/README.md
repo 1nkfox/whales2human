@@ -11,6 +11,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | [F04 · Coda type and dive state replicate](dive-state.md) | The six later dates missed the prespecified significance threshold. | Keep the failed test visible and seek independent encounters. |
 | [F05 · Fast openings predict the listener moving deeper](fast-listener.md) | 0/9 fast vs 2/28 slower. No improvement over movement and activity. | Both movements occurred on one day. Check posture at the first arrival. |
 | [T-11 · A new voice breaks an ongoing rhythm](overlap.md) | The same 12 breaks in 24 pairs. Only five dates gave complete pairs. | Match position and both previous intervals. Account for missing continuations. |
+| [T-22 · Overlapping voices leave room for the next click](click-separation.md) | Shifting the forecast 5 ms away from the other projected click increased error on six of seven scored dates. | Compare with how the same voice usually changes pace at that point in a call. |
 | [T-88 · A late third click predicts another](third-click.md) | The best shared weight could save only 0.14 ms on seven development dates and 0.86 ms on four transfer dates. | Check whether a whole stretch runs late before inferring turn-by-turn following. |
 | [T-18 · Raise the movement forecast after five fast clicks](acceleration.md) | The fixed +25% adjustment improved 26 forecasts and worsened 38 across 64 fast openings. | Fitting the effect across all 376 eligible cases barely changed average error. |
 | [W03 · Similar waves establish a direct path](vertical-order.md) | A high-correlation match exceeded the full array travel time. | Screen assignments against physical bounds before scoring responses. |
@@ -26,6 +27,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-117 · Another role comes in next](azores-turn.md) | The switch rule lost on nine Caribbean dates and on 21 Azores transitions. | Check pooled roles and long runs before attributing a turn to another animal. |
 | [T-151 · Duration at onset](duration-before-entry.md) | The early opening lost to repeating the last duration on transfer. | Check how much of the previous series was available. |
 | [T-119 · More peaks in one whale's buzz predict more variable tilt in another](buzz-peaks.md) | After clock correction, error fell 0.24% on July 1 and rose on July 5. The learned effect was negative. | Track received clicks, prey depth and prior tilt continuously. |
-| [T-22 · Overlapping voices leave room for the next click](click-separation.md) | Shifting the forecast 5 ms away from the other projected click increased error on six of seven scored dates. | Compare with how the same voice usually changes pace at that point in a call. |
+| [T-101 · A high peak rate predicts more pursuit effort on another tag](pursuit-rate.md) | Losing on two days, the update gained on July 5 only until more history was included. | Check recording origins. The attachment clock places 27 suspected future cues before B. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
