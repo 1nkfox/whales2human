@@ -66,3 +66,21 @@ under their source directories and S19A CSV directly under D.
 ```sh
 python3 -I experiments/fourth_return.py "$D" --details
 ```
+
+## Diagnostic after development, before May
+
+The first command stopped on Windows CSV decoding. Explicit UTF-8
+gave 20 wins in 27 sharp returns, 40.362 ms saved against history but
+39.066 ms under shifts (add-one tail .358). The original specificity
+requirement failed. The 100 ms rule, data and decision stay fixed.
+
+Is this a weak control, or can it distinguish a forecast on these
+very calls? Compare A reaching seven under the identical 999 shifts.
+For each recording and ordered role pair the exact expected weight
+at every position is its fraction sharp. Use that expectation to
+bound the extra saving from the correct pairing over all common delays
+in [0,300] ms. Check every hit and cap point, including mild positions.
+Repeat without the largest sharp development day in training and
+scoring, and show how many sharp opportunities get lost at each step.
+These are exploratory checks, with no new cutoff or fitted delay.
+Keep May separate.

@@ -30,7 +30,7 @@ def development(root):
     records, credits = defaultdict(list), defaultdict(list)
     disputed, skipped = set(), Counter()
     name = "S01/sperm-whale-dialogues.csv"
-    with checked(root / name, PINS[name]).open(newline="") as f:
+    with checked(root / name, PINS[name]).open(newline="", encoding="utf-8-sig") as f:
         for i, r in enumerate(csv.DictReader(f), 2):
             rec = r["REC"]
             day = DAYS.get(rec[:5])
@@ -82,7 +82,7 @@ def transfer(root):
 def focal_audit(root, forecasts):
     """Check the three labels without replacing, selecting or predicting any row."""
     labels = defaultdict(list)
-    with checked(root / LABELS, PINS[LABELS]).open(newline="") as f:
+    with checked(root / LABELS, PINS[LABELS]).open(newline="", encoding="utf-8-sig") as f:
         for r in csv.DictReader(f):
             if r["Tag"] in TAGS:
                 key = tuple(micros(r[k]) for k in ("TsTo", "ICI1", "ICI2"))
