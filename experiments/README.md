@@ -1118,6 +1118,36 @@ minute and augmented least squares with reordered features agreed on
 all 1,083 keys and both sets of predictions and savings within .00000051.
 A fresh environment reproduced the printed results. No manual joins.
 
+## Gulf turn
+
+[Plan](gulf-turn-plan.md) · [Results and clock conflict](../theories/failed/gulf-turn.md)
+· [S174G](../SOURCES.md#s174g-gulf-trio)
+· [S344L](../SOURCES.md#s344l-three-tag-distances).
+Python 3.14.8 at the repository root with D an empty external
+directory. Hashes checked on read. pypdf reports object offsets
+in the Hildebrand file. Keep the diagnostics. The check uses
+MuPDF and independent clock and neighbor calculations.
+
+```sh
+mkdir -p "$D"
+curl -fsSL --retry 2 'https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/7720/A_description_of_LATTE_outputs_with_appendices_V2.pdf?isAllowed=y&sequence=3' -o "$D/latte.pdf"
+curl -fsSL --retry 2 'https://www.cetus.ucsd.edu/docs/reports/HildebrandNRDA-July2012.pdf' -o "$D/hildebrand.pdf"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 pymupdf==2.3 pypdf==7.4.2 pillow==13.0.0
+"$P" -I experiments/gulf_turn.py "$D" > "$D/early.log" 2> "$D/early-parse.log"
+"$P" -I experiments/gulf_turn.py "$D" --later > "$D/later.log" 2> "$D/later-parse.log"
+"$P" -I experiments/gulf_turn_check.py "$D" "$D/early.log" "$D/later.log"
+grep '^score ' "$D/early.log" "$D/later.log"
+```
+
+Expect 207 early and 164 later ABC trials, 4/19 and 3/3 hits.
+Errors in order are Own, Shared, Shared plus, Shared minus,
+Own plus. Trials give mapping, later flag, local minute, LATTE
+recipient (0–2), warning, rise, Shared and Own numerators over
+12, dive ID and first-only retention. Clock interpretation
+uses published times as described in the report. No hand tracing.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).

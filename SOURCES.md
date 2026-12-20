@@ -101,6 +101,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @TeaOwl [#372](https://github.com/DenisSergeevitch/whales2human/pull/372) | [T-372 Trio activity](theories/failed/trio-effort.md) | [S23](#s23-norway-sonar-states), [S95T](#s95t-norway-deployment-clocks). Reuse [#199](https://github.com/DenisSergeevitch/whales2human/pull/199) Norwegian clocks and S23 sw05_199a/b/c keys, elapsed seconds, phase, depth, buzz flags and ODBA to rank relative activity changes in two companions. |
 | 2026-12-21 | @TeaOwl [#384](https://github.com/DenisSergeevitch/whales2human/pull/384) | [T-384 Third gap](theories/failed/third-gap.md) | [S19A](#s19a-retagged-deployment). Reuse [#158](https://github.com/DenisSergeevitch/whales2human/pull/158) development tag selection. Read Tag, REC, Focal, Whale, TsTo, nClicks, ICI fields and IPI1–3 on 13 views to check prefix credits, timing, gap forecasts and pulse separation. No pairing or history columns used. |
 | 2026-12-21 | @TeaOwl [#387](https://github.com/DenisSergeevitch/whales2human/pull/387) | [T-387 Third gap transfer](theories/current/gap-transfer.md) | [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings). Reuse [#384](https://github.com/DenisSergeevitch/whales2human/pull/384) development prefixes and [#88](https://github.com/DenisSergeevitch/whales2human/pull/88) transfer inventory. Use S19A roles, starts and gaps including sw103a and S04 first-sheet focal labels and click times on 140a/b and 143a. Check assignments and third-gap errors. |
+| 2026-12-20 | @vezmenov · [PR #400](https://github.com/DenisSergeevitch/whales2human/pull/400) | [T01 / #400](theories/failed/gulf-turn.md) | [S174G](#s174g-gulf-trio), [S344L](#s344l-three-tag-distances), [S180C](#s180c-gulf-clocks), [S400M](#s400m-air-gun-timing). Match Hildebrand Figure 8 rows to LATTE Figure 1 depth, test 254a timing against Ward, Miller and Madsen and forecast a rise following a companion’s last marked period. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -815,6 +816,51 @@ and the EC1 comparison. Published versions, [CC BY 4.0](https://creativecommons.
 Credit the original Dominica teams for field and acoustic attribution.
 Use only the group names and historical contrast for T-358. All scored
 intervals come from S28V, S01 or S19A.
+
+## S344L Three-tag distances
+
+**Tiago A. Marques and Len Thomas**, University of St Andrews,
+[A description of LATTE outputs](https://hdl.handle.net/10023/7720)
+(30 October 2015), [appendices V2](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/7720/A_description_of_LATTE_outputs_with_appendices_V2.pdf?isAllowed=y&sequence=3#page=377),
+SHA-256 `764f42ccabc5e98badad5d228d0218704b97c6f7f75de16ca23ab0a7522da963`.
+“Exploratory analysis of a simultaneous multi animal DTAG data”
+(28 June 2011), PDF pages 377–382, Figure 1 and Table 1.
+The appendix credits Mark Johnson with providing the measurements.
+[The match to the SWSS field team](https://github.com/DenisSergeevitch/whales2human/pull/344)
+is our inference from the depth series. See [S174G](#s174g-gulf-trio)
+for original field and creak work. We read plotted points and check
+the clock, geometry and relative motion. No separate license found
+for the underlying data. Download the report from the repository.
+No original chart or reconstructed track files distributed.
+
+## S180C Gulf clocks
+
+- **Ann E. Jochens and Douglas C. Biggs** (2004), [Sperm Whale Seismic
+  Study in the Gulf of Mexico, Annual Report, Year 2](https://espis.boem.gov/final%20reports/3005.pdf),
+  OCS Study MMS 2004-067. Credit SWSS 2003 D-tag and visual teams.
+  Tables 3.2.6 and 3.2.8 with §3.2 text for the 14 June pair, release
+  notes and initial association. SHA-256
+  `e83acec155f7d1a2d080ae07022168100d26d3f245fa28a5d46cee2b23008c11`.
+- **Jessica Ward et al.** (2012), [Passive acoustic density estimation
+  of sperm whales in the Tongue of the Ocean, Bahamas](https://doi.org/10.1111/j.1748-7692.2011.00560.x),
+  *Marine Mammal Science* 28, [Table 1, p. E451](https://www.academia.edu/22760087/Passive_acoustic_density_estimation_of_sperm_whales_in_the_Tongue_of_the_Ocean_Bahamas).
+  Compare tag-on times for the Gulf reference records 254a/b/c and
+  165a. No Bahamas hydrophone records used.
+- [T-180](https://github.com/DenisSergeevitch/whales2human/pull/180) uses published times
+  only. Researcher and publisher terms apply. No separate license
+  identified. No figures or tag series included.
+
+## S400M Air-gun timing
+
+**P. T. Madsen, M. Johnson, P. J. O. Miller, N. Aguilar Soto,
+J. Lynch and P. Tyack** (2006), [Quantitative measures of air-gun
+pulses recorded on sperm whales (Physeter macrocephalus) using
+acoustic tags during controlled exposure experiments](https://doi.org/10.1121/1.2229287).
+[Table I, PDF page 3](https://cetaceos.webs.ull.es/papers/2006/Madsen%20et%20al%202006.pdf#page=3)
+SHA-256 `323a3a9731fb1e4b5b35eafd8b5f6342d12f7e4aee646a7c897f9a7e6c081d13`.
+Check reported 254a times against [S174G](#s174g-gulf-trio).
+Same SWSS encounter. Publisher terms apply. No separate data
+license identified. Link only.
 
 ## Adding credit
 

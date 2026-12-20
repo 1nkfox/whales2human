@@ -98,7 +98,9 @@ def study(z, lines, order, shift, later):
         return age, np.flatnonzero((~line) & (np.roll(age, 1) >= 3))
     runs = [history(lines[order.index(i)][2]) for i in range(3)]
     depth = z > 50
-    dives = np.cumsum(depth & ~np.roll(depth, 1, axis=1), axis=1)
+    starts = depth.copy()
+    starts[:, 1:] &= ~depth[:, :-1]
+    dives = np.cumsum(starts, axis=1)
     trials = []
     exclusion = Counter()
     warnings = {}

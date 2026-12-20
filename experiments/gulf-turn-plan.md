@@ -120,3 +120,15 @@ can still match the early observations. Check apparent turn
 counts using dive labels and adjacent pairs. Keep the 60 s
 availability margin fixed. The primary reader emits object
 offset warnings in pypdf. Use a second PDF parser for validation.
+
+## Post-score verification
+
+The three later ABC warnings were hits on one recipient in two
+dives. No changes to the forecasts. During independent reading
+I found the initial dive ID used the final depth via circular
+indexing. Start at the first point, so a series starting deep
+gets dive number one even if it ends deep. IDs are only used
+to count distinct hits. Verify only IDs change. Check the last
+simultaneously visible point rather than the right edge of the
+plot. Give an optimistic bound on any upward adjustment just
+for these three times, keeping the shared baseline elsewhere.
