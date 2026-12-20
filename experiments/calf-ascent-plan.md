@@ -1,0 +1,76 @@
+# Does a run of adult-like clicks warn of a calf's ascent?
+
+@Waland2 with OpenAI Codex · exploratory · first plan before scoring
+
+[Tønnesen et al.](../SOURCES.md#s-t18-tag-wearers) describe loud adult
+echolocation just before presumed first-year calf A (Aurora) ascended
+on four deep dives on 24 April 2016. Can a rule that waits for evidence
+of an older animal actually forecast a rise **in the next minute**, or
+is the calf already rising or still busy at depth? This is a test of
+one age pairing. It cannot estimate how a calf differs from an adult
+recipient. [F02](../theories/failed/descent-command.md) motivates the
+prior movement check. [#238](https://github.com/DenisSergeevitch/whales2human/pull/238)
+looked at coda tempo on other young tags. Here use echolocation and
+within-click spacing on a different calf.
+
+I have seen the paper, including the four selected profiles, click
+plots and authors' interpretation, related PRs, figure structure and
+[S06](../SOURCES.md#s06-depth-and-posture) file inventories, depth ranges
+and counts of deep episodes (four on 115a, one on 115b). No paired
+forecast scores yet. This is one previously studied day, also spent
+under [F04](README.md#which-recordings-count). No fitting, tuning,
+holdout or independent replication.
+
+## Freeze
+
+1. Take all four dives I–IV in Fig. 3. Assign the recipient from
+   Table 1. The caller is a putative nearby adult, potentially several.
+   Use the first **five consecutive plotted pulse intervals above 2 ms
+   within 10 s** in each of e–h. Decide at the fifth mark. The threshold
+   follows the paper, the run aims to reject stray high readings during
+   calf trains. Use only marks through decision, no interpolation of
+   missing labels from later clicks. Audit the angle and level panels,
+   the authors' blue assignments and near-threshold marks. No inference
+   of silence, direct path, parentage, intent or reception.
+2. Read vector coordinates from the [paper](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf),
+   SHA-256 `01387e071c0ba05f8888f8b0b9d69d581d850291fb56a184e8ef9ebfa49ea0cf`.
+   Use seconds on the magnified panels, zero at the start of the
+   highlighted click series on the corresponding a–d minute axis.
+   Verify the scale and join with the far end, colour transitions and
+   Fig. 1c. Use linearly interpolated black depth profiles a–d.
+   Guard against drawing and clock error by moving decisions ±15 s.
+   Check against independent extraction and raw S06 v2 pressure and
+   pitch if a trace can be identified by the full dive pattern.
+   Never align to forecast skill. Flag clock conflicts, do not silently
+   choose a more favourable time.
+3. For each first warning with 60 s history and 60 s follow-up within
+   the profile, predict metres risen over the next 60 s, positive up.
+   Abstain and explain on missing coverage, no qualifying run or
+   unreadable axes. Continue the average of the prior 15 and 60 s
+   vertical speeds for one minute. With the cue add 15 m (a sustained
+   extra 0.25 m/s). Compare also holding depth and continuing just the
+   last 15 s. The dive, calf, depth and recent motion are the same for
+   both forecasts. This conditional test gives no false alarm rate in
+   unplotted water. Shared dive phase and proximity could explain any
+   gain. No prey or adult motion observed.
+4. Report both errors, wins, misses and mean absolute error (MAE) per
+   warning, equal dives. Repeat the same update **120 s earlier**
+   in each dive as a timing decoy. List leave-one-dive-out gains.
+   Separately count rises ≥30 m, flag those already rising ≥10 m in
+   the preceding 30 s and repeat without these. A forecast of ongoing
+   motion is weak evidence for a new ascent.
+5. Require ≥3 eligible dives. Nonpositive MAE saving or losses on
+   a majority retire this update here. A promising result needs ≥5 m
+   saved, positive savings deleting any dive and shifting either way,
+   better than both simple alternatives and greater saving than at
+   the earlier decoys, plus two hits without an underway flag. Otherwise
+   inconclusive. Unresolved clock or source ambiguity limits the verdict
+   to the plotted associations. Four dives from one recording give no
+   population uncertainty estimate.
+
+Run `python3 -I experiments/calf_ascent.py "$D/calf.pdf"` from the root.
+Print every decision with the cue and motion times, actual rise, forecasts,
+errors and exclusions. Independently reconstruct the decisive cases.
+If this fails, distinguish an excessively large adjustment from an
+incorrectly timed one. A new biological test needs separate tagged
+calves with continuous, independently assigned arrivals and motion.
