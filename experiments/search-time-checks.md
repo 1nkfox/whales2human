@@ -96,3 +96,55 @@ lose on both days. One hour deletion reverses the July 5 loss.
 A separate SQL join and QR fit matched all 385 corrected trials,
 the rotation counts and all 151 rows in the [pair comparison](search-time-pairs.csv).
 The old-clock detailed replay matched the original byte for byte.
+
+## Can 20 forecasts use distinct marks?
+
+No. In a post hoc check of the [corrected forecasts](../theories/failed/search-time.md#recording-origins),
+I allowed each buzz to appear only once across all five roles, including
+the outcome. Even the largest possible subsets have 14 of 50 trials on
+July 1 and 15 of 84 on July 5. Both miss the [plan's](search-time-plan.md)
+20 per date under this extra restriction. These are counts of disjoint
+trials. They still share encounters.
+
+To see how selection affects the score, scan each date by B end time
+and keep a trial whenever none of its five keys has been used. Repeat
+backwards, starting with an empty set. Keep the forecasts fixed and
+average squared log errors equally across recipients as before.
+
+| Date | Order | Trials by recipient a / b | Context C | Pace F |
+| --- | --- | --- | --- | --- |
+| July 1 | Forward | 6 / 8 | 0.87272 | 0.94907 |
+| July 1 | Backward | 7 / 7 | 2.12862 | 2.19765 |
+| July 5 | Forward | 11 / 3 | 1.46394 | 1.56598 |
+| July 5 | Backward | 5 / 9 | 1.32933 | 1.29207 |
+
+The July 5 comparison flips with scan order. Neither order has enough
+cases for a verdict under the restriction. The original failure stands.
+
+To reproduce the upper bound after [setup](README.md#time-to-the-next-buzz),
+take the larger of two exhaustive branches at each step. Either skip
+the first trial or keep it and remove every trial sharing a mark.
+
+```sh
+"$P" -I experiments/search_time.py "$D/feed1.zip" --test --details > "$D/trials.txt"
+"$P" -I - "$D/trials.txt" <<'PY'
+from functools import cache
+from pathlib import Path
+import sys
+
+lines = Path(sys.argv[1]).read_text().splitlines()
+for group in ("sw17_182", "sw17_186"):
+    rows = [set(t[1:6]) for t in map(str.split, lines)
+            if t and t[0] == "trial" and t[1].startswith(group)]
+    overlap = [{j for j, b in enumerate(rows) if a & b} for a in rows]
+
+    @cache
+    def maximum(pool):
+        if not pool:
+            return 0
+        i = min(pool)
+        return max(maximum(pool - {i}), 1 + maximum(pool - overlap[i]))
+
+    print(group, len(rows), maximum(frozenset(range(len(rows)))))
+PY
+```
