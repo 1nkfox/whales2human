@@ -64,8 +64,11 @@ def select(tags, shift=0, audit=False):
                 if i+1 == len(tb) or br[i+1] != br[i] or not np.isfinite(B[i+1, 0]):
                     counts["B endpoint"] += 1
                     continue
-                j = np.searchsorted(ta, t-120, side="right") - 1 + shift
-                if j < 5 or j+1 >= len(ta) or not ar[j] or ar[j-5] != ar[j+1] or ar[j-5] != ar[j]:
+                # Shift the query time. Shifting a saturated index would reuse
+                # the last donor minute after the end of a shorter deployment.
+                j = np.searchsorted(ta, t-120 + 60*shift, side="right") - 1
+                if (j < 5 or j+1 >= len(ta) or not ar[j]
+                        or ar[j-5] != ar[j+1] or ar[j-5] != ar[j]):
                     counts["A coverage"] += 1
                     continue
                 gap = t - ta[j+1]
