@@ -2390,3 +2390,88 @@ in each and their difference. Expect 7/14, 1/3 and 4/13 with
 differences .17435897, 0 and .04210526. Drop lines count estimable
 and total deletions then give extrema. Clock lines show tag, number
 of estimable shifts, extrema and nearest negative settings in ms.
+
+## T-358 Caribbean dialect and depth
+
+[Plan and decisions](clan-depth-plan.md) · [Results](../theories/failed/clan-depth.md)
+· [Scorer](clan_depth.py). Run from the repository root with Python
+3.11+ and curl. The example pins the versions used with Python 3.14.
+Use a new directory outside the checkout.
+
+```sh
+D="$HOME/whales2human-inputs/t358"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 openpyxl==3.1.5
+"$P" -I experiments/clan_depth_inputs.py "$D"
+"$P" -I experiments/clan_depth.py "$D" --details > "$D/dates.txt"
+"$P" -I experiments/clan_depth.py "$D" --transfer --details > "$D/transfer.txt"
+"$P" -I experiments/clan_depth_check.py "$D" "$D/dates.txt" "$D/transfer.txt"
+```
+
+The [downloader](clan_depth_inputs.py) reuses the reviewed
+[lead-runs reader](lead-runs/fetch.py) for public ZIP ranges and
+SHA-256 checks. To supply files yourself use these exact paths.
+
+- [S28V](../SOURCES.md#s28v-caribbean-repertoires) file 35056751 as
+  `vachon.xlsx`. Use FULL. No spreadsheet recalculation.
+- [S01](../SOURCES.md#s01-dominica-dialogues)
+  `S01/sperm-whale-dialogues.csv` and the complete
+  [S19A](../SOURCES.md#s19a-retagged-deployment) CSV as
+  `S19A/sw103a.csv` (historical cache name).
+- [S06](../SOURCES.md#s06-depth-and-posture) v2 in `S06/`.
+  Use `sw14_106aprh10.mat`, `sw14_114bprh10.mat`, `sw14_119bprh10.mat`,
+  `sw15_061bprh10.mat`, `sw15_078aprh10.mat`, `sw15_085aprh10.mat`,
+  `sw15_090bprh10.mat` and for transfer `sw16_103aprh10.mat`.
+  If the individual links fail use the [v2 ZIP](https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2).
+
+The scorer verifies [launch hashes](inputs.sha256) and three further
+digests in `checked`. No manual annotation. The EE interpretation
+requires reading [Figure 1](../SOURCES.md#s28v-caribbean-repertoires).
+It is absent from the fitted forecasts. Each `case` line gives tag,
+CSV row (header 1), recording, already slowing flag, isolated flag,
+cue score, measured absolute depth change, repeat, history, augmented
+forecast and absolute error saved (metres). `omit` lines identify
+rejected prefixes. Adding `--original` to the two `clan_depth.py` commands
+restores the analysis before screening prior starts for double credit.
+Keep those outputs separate from the corrected run.
+
+Expect `actual` lines with 434 forecasts over seven dates, 199 wins,
+and mean absolute errors .7227443 / .6371415 / .6406820 m in order
+of repeat, history and history with cue. On transfer expect 27 forecasts,
+10 wins and .9487147 / .7063806 / .7416489 m. The last decimal may vary.
+Run the [independent check](clan_depth_check.py) after the two corrected
+runs have verified the inputs. It rebuilds cases and both forecasts from
+those inputs without importing the scorer. Expect exclusions 2383, 2550,
+2554 and `matched 461` with maximum discrepancy below 10⁻⁸.
+
+## Return deadline
+
+[T02, #381](../theories/failed/return-deadline.md) compares role forecasts
+under the [fixed plan](return-deadline-plan.md). Run at the repository
+root with Python 3.11+ and the standard library (tested with 3.14.6).
+Use a fresh external directory. Check the source terms for
+[S01](../SOURCES.md#s01-dominica-dialogues) and
+[S19A](../SOURCES.md#s19a-retagged-deployment). Both programs require
+the pinned SHA-256 of each file.
+
+```sh
+D=$(mktemp -d)
+mkdir -p "$D/S01" "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/retag.csv"
+python3 -IB experiments/return_deadline_tests.py
+python3 -IB experiments/return_deadline.py "$D"
+python3 -IB experiments/return_deadline.py "$D" --cases > "$D/primary.tsv"
+python3 -IB experiments/return_deadline_check.py "$D" > "$D/independent.tsv"
+wc -l "$D/primary.tsv"
+cmp "$D/primary.tsv" "$D/independent.tsv"
+```
+
+Expect 24 synthetic boundary cases, a 37.682899% drop ratio and
+1,430 rows with no difference. The independent program writes its
+rational-arithmetic summaries to stderr. Tab-separated fields are
+view, current A, prior A, prior B and immediate next line (header is
+line one), B next, direction (+1 B first, −1 A first, 0 unchanged),
+count and projected probabilities, E, W, P, Full and lag in nanoseconds.
+WP is W and P. Keep the local decision tables outside the checkout.
