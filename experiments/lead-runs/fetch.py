@@ -67,7 +67,7 @@ def obtain(job):
             # The central directory or storage order of the ZIP can change.
             data = download(url, size)
     else:
-        data = download(url, 12_000_000)
+        data = download(url, 30_000_000)
     if sha256(data).hexdigest() != digest:
         raise ValueError("wrong checksum: " + dest.name)
     dest.parent.mkdir(exist_ok=True, parents=True)
@@ -98,10 +98,21 @@ def jobs(root, which):
             ):
                 raise ValueError(name)
             yield (root / "S06" / name, digest, url, (size, i, j))
-    if "audio" in which:
-        for line in (HERE / "clips.sha256").read_text().splitlines():
+    if "may" in which:
+        for key, digest, name, url in manifest("may-mono.tsv"):
+            if key != "S04" or not re.fullmatch(
+                r"S04/sw140b_Coda_[123][0-9]\.flac", name
+            ):
+                raise ValueError(name)
+            if not url.startswith("https://drive.usercontent.google.com/download?"):
+                raise ValueError(name)
+            yield (root / name, digest, url, None)
+    for dataset, file in [("audio", "clips.sha256"), ("more", "more.sha256")]:
+        if dataset not in which:
+            continue
+        for line in (HERE / file).read_text().splitlines():
             digest, name = line.split()
-            if not re.fullmatch(r"S07/1[234][0-9]{2}\.wav", name):
+            if not re.fullmatch(r"S07/[0-9]{1,4}\.wav", name):
                 raise ValueError(name)
             yield (root / name, digest, HF + Path(name).name, None)
 
@@ -109,7 +120,9 @@ def jobs(root, which):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root", type=Path)
-    p.add_argument("sets", nargs="+", choices=["tables", "sensors", "audio"])
+    p.add_argument(
+        "sets", nargs="+", choices=["tables", "sensors", "audio", "may", "more"]
+    )
     args = p.parse_args()
     with ThreadPoolExecutor(3) as pool:
         list(pool.map(obtain, jobs(args.root, args.sets)))
