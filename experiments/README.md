@@ -854,3 +854,52 @@ metres. Positive gain favors the buzz adjustment.
 
 For the [hour check](../theories/failed/buzz-depth.md#hour-labels), append --minus-two-hours
 to the buzz_depth.py command. Only hour labels should change.
+
+## Recipient sex
+
+[T-210 report](../theories/current/recipient-sex.md) · [plan and changes](recipient-sex-plan.md) ·
+[forecasts](recipient_sex.py) · [independent calculation](recipient_sex_check.py)
+
+Use an external directory `D` with [S01](../SOURCES.md#s01-dominica-dialogues)
+and [S19A](../SOURCES.md#s19a-retagged-deployment) below. From the
+[Jacobs et al. v2 archive](https://doi.org/10.17632/msvscjgtfp.2)
+download just the following eight files into `$D/S06`. No WAVs needed.
+
+- Development uses `sw14_119aprh10.mat`, `sw14_119bprh10.mat`,
+  `sw15_078aprh10.mat`, `sw15_078cprh10.mat`, `sw15_090aprh10.mat`
+  and `sw15_090bprh10.mat`.
+- The separate [previously scored date](#which-recordings-count)
+  uses `sw15_091aprh10.mat` and `sw15_091bprh10.mat`.
+
+Run from the checkout. Tested with Python 3.14.6. The only manual
+classification is the [fixed roster](recipient-sex-plan.md#before-scoring)
+from [Tønnesen et al.](../SOURCES.md#s196t-tag-inventory).
+The scorer checks the input hashes and the name, ID and date join.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S01" "$D/Assayag" "$D/S06"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/Assayag/roles.csv"
+python3 -m venv "$D/sex-env"
+P="$D/sex-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+"$P" -I experiments/recipient_sex.py "$D" --details > "$D/development.txt"
+"$P" -I experiments/recipient_sex_check.py "$D" < "$D/development.txt"
+"$P" -I experiments/recipient_sex.py "$D" --spent --details > "$D/april.txt"
+"$P" -I experiments/recipient_sex_check.py "$D" --spent < "$D/april.txt"
+```
+
+Expect **62 pairs**, mean absolute error .351094 m from history (H),
+.317583 using sex, .368701 updating everyone, .302958 for a flat
+female weight. April 1 alone gives **22 pairs**, respectively 1.003994,
+.821501, .821501 and .846713 m. On each run the `L>0` surface rule
+matches every prediction using sex. The checker rebuilds the selected
+pairs at the reported offsets and the eight predictions, donor depth
+and observed value on each row to nine printed decimals.
+
+`exclude` gives S01 lines in tag order, `case` gives caller then recipient
+(header is line 1), pulse support, prior convergence flag, three-click
+span in seconds, depths and saving in metres. Negative gain means a
+miss versus H. D projects the caller's vertical change onto B, L projects
+B's own change. The exact shift counts include the original arrangement.

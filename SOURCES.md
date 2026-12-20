@@ -44,6 +44,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #126](https://github.com/DenisSergeevitch/whales2human/pull/126) | [T-126](theories/current/coda-sonar.md) | [S62R](#s62r-remote-codas), [S120](#s120-dominica-pulse-intervals) · Join twelve names from [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) and [#120](https://github.com/DenisSergeevitch/whales2human/pull/120). Check raw forecasts, clip coverage, clocks and sample reuse. |
 | 2026-12-20 | @vezmenov · [PR #129](https://github.com/DenisSergeevitch/whales2human/pull/129) | [T-129](theories/current/role-free.md) | [S01](#s01-dominica-dialogues), [S05](#s05-birth-encounter), [S62R](#s62r-remote-codas) · Recount [#104](https://github.com/DenisSergeevitch/whales2human/pull/104) on development views. Compare uniform starts and whole-train shifts. Use [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) birth and Remote timestamps without labels. |
 | 2026-12-20 | @vezmenov · [PR #151](https://github.com/DenisSergeevitch/whales2human/pull/151) | [T-151](theories/failed/duration-before-entry.md) | [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings) · Audit linked pair availability, predict duration from earlier openings and history. Reuse T-58 views and T02 sheets. |
+| 2026-12-20 | @Waland2 · [#210](https://github.com/DenisSergeevitch/whales2human/pull/210) | [T-210](theories/current/recipient-sex.md) | Reuse [S01](#s01-dominica-dialogues), [S06](#s06-depth-and-posture) and [S19A](#s19a-retagged-deployment) from [T-49](theories/current/convergence.md) for paired openings, motion and roles. Add within-click pulse checks and the separate 091a/b comparison. Join [S196T](#s196t-tag-inventory) wearer sex and age by deployment date, ID and name. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -242,6 +243,30 @@ and original timing and forecast code are included.
 ## S117A Azores audit
 
 **Alec Burslem, Marga Cerdà, Txema Brotons, Luke Rendell, Mónica A. Silva and Rui Prieto**. [Headbutting Behavior Between Sperm Whales Documented Using Unoccupied Aerial Vehicles](https://doi.org/10.1111/mms.70153), *Marine Mammal Science* (2026). Field observations, acoustic and visual annotations and synchronized film by the original team. [Supplementary deposit](https://doi.org/10.17605/OSF.IO/GUDBK), Case 1, 12 August 2020, version 1. [T-117](theories/failed/azores-turn.md) orders CODA(S) blocks from [Aco_audit_case1.csv](https://osf.io/download/y3htf/?version=1) and computes channel-zero peak ranks from [Case1.mp4](https://osf.io/download/fvwcd/?version=1). Both SHA-256 values are in the [analysis](experiments/azores_turn.py). The [visual audit](https://osf.io/download/56b7j/?version=1), SHA-256 `fdbebdd5783435a92a66c69b2ad4a3f0e144d52d6d441ff7c020679cc95a8ef6`, was inspected for context only. Located via [#113](https://github.com/DenisSergeevitch/whales2human/pull/113). No separate data license identified in the deposit metadata. Link only. No original files redistributed.
+
+## S196T Tag inventory
+
+**Pernille Tønnesen, Shane Gero, Michael Ladegaard, Mark Johnson and Peter T. Madsen**.
+[First-year sperm whale calves echolocate and perform long, deep dives](https://doi.org/10.1007/s00265-018-2570-y),
+*Behavioral Ecology and Sociobiology* 72, 165 (2018).
+[Published Table 1](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf#page=5).
+Source ID follows [#196](https://github.com/DenisSergeevitch/whales2human/pull/196).
+Springer copyright. Use field facts only. No table reproduced.
+
+[T-210](theories/current/recipient-sex.md) matches sex and age class to
+[these eight deployments](experiments/recipient-sex-plan.md#before-scoring)
+of six whales. Fieldwork and attribution by the Dominica Sperm Whale
+Project and collaborating teams. Use [S19A](#s19a-retagged-deployment)
+for tag, name, ID, date, tag-on time, starts, intervals, focal flags
+and pulse spacing. Use [S01](#s01-dominica-dialogues) dialogue rows
+and [S06](#s06-depth-and-posture) v2 pressure and pitch, including
+`sw15_091aprh10.mat` and `sw15_091bprh10.mat` on the separate comparison
+date. The [script](experiments/recipient_sex.py) and
+[manifest](experiments/inputs.sha256) pin SHA-256 values.
+See [#71](https://github.com/DenisSergeevitch/whales2human/pull/71)
+and [#76](https://github.com/DenisSergeevitch/whales2human/pull/76)
+for the pulse check precedent. We calculated the pairings, forecasts
+and diagnostic comparisons. No source files included.
 
 ## Adding credit
 
