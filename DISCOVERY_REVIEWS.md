@@ -128,4 +128,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#372](https://github.com/DenisSergeevitch/whales2human/pull/372). No discovery changed. [T-372](theories/failed/trio-effort.md) missed both activity comparisons on one day.*
 
+*Reviewed 2026-12-21 in [#384](https://github.com/DenisSergeevitch/whales2human/pull/384). No discovery changed. [T-384](theories/failed/third-gap.md) failed both third-gap comparisons.*
+
+*Reviewed 2026-12-21 in [#387](https://github.com/DenisSergeevitch/whales2human/pull/387). No discovery changed. [T-387](theories/current/gap-transfer.md) had only four usable April updates.*
+
 *Reviewed 2026-12-20 in [#362](https://github.com/DenisSergeevitch/whales2human/pull/362). No discovery changed. [The deep-rise test](theories/current/deep-rise.md) is an evidence gap on the 13 frozen tags. There, annotated codas at 50 m or deeper never fell in a level bottom phase, and 0 of 384 retained descents rose. Revised after review: a [post hoc extension](theories/current/deep-rise.md#post-hoc-extension-three-tags-added-after-review) adds 061b, 085a and 114b. On 061b, 40 level times all followed a cue, and 12 rises came in three runs on one date with no uncued comparison. The 16-tag verdict is still an evidence gap, with 1 scorable date. Revised again after a recount by @siriusfreak: adding 097a, 114a and 115b (62 more descents, no rise) gives 755 retained on 19 tags, 12/346 rises after a cue vs 0/409 otherwise and still 1 scorable date, so the [19-tag verdict](theories/current/deep-rise.md#second-post-hoc-extension-097a-114a-and-115b) is an evidence gap.*
