@@ -13,7 +13,7 @@ The plan fixed the following rules in advance.
 * **Qualifies:** at least 15 matched forecasts on at least 4 dates. This qualifies Palindrome (PALI), Rapid-Increasing (RI) and Short (SH).
 * **Holds:** observed minus expected (D) is at least 2, D stays above zero without the best date, and more dates favour the forecast than the peers.
 * **Fails:** D ≤ 0.
-* **Shared:** all three clans hold. **Dialect-specific:** at least one holds and one fails.
+* **Shared:** all three clans hold. **Dialect-specific:** at least one holds and one fails. This is a decision label of the plan; when the failing clan's comparator sits near its ceiling (the plan flags expected per forecast above 0.9), the label does not establish a difference between clans.
 
 ## What happened
 
@@ -29,7 +29,7 @@ First, the script reproduced the launch Pacific row exactly: 354 eligible, 268/2
 | Unassigned, descriptive | 30 | 21 / 22 | 5 / 5 | 5.00 | 0.00 | 1.00 | 0 / 1 / 0 | below support |
 | PO, SI | 0 | — | — | — | — | — | — | no eligible opening |
 
-**Frozen answer: dialect-specific.** PALI and SH hold. RI fails because the forecast exactly ties its same-clan peers. Thus the frozen prediction that W01 beats its peers inside every measurable clan is **not supported**.
+**Frozen answer: dialect-specific, a label that here rests on an RI comparator near its ceiling** (expected 17.00 on 18 matched forecasts, 0.94 per forecast, so even 18/18 would give D = +1.00, below the frozen +2 needed to hold), **so it records the frozen decision rule and is not an established difference between clans.** PALI and SH hold. RI fails because the forecast exactly ties its same-clan peers. Thus the frozen prediction that W01 beats its peers inside every measurable clan is **not supported**.
 
 The plan's uncertainty measures were reported but did not gate the verdict. PALI: D +1.67 without its best date, leave-one-date-out range +1.67 to +10.00, and a 95% date bootstrap interval of 0.00 to 26.67. SH: D +4.00 without its best date, and a bootstrap interval of 2.00 to 14.33. RI: every date ties, so every interval is zero.
 

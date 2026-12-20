@@ -292,6 +292,16 @@ def report(args):
     else:
         pattern = "INCONCLUSIVE"
     print(f"PALI {core[0]} · RI {core[1]} · SH {core[2]}  ->  {pattern}")
+    # Ceiling flag named in the plan (secondary check 1); it never changes the label.
+    for c in ("PALI", "RI", "SH"):
+        ds = dates_by_clan.get(c)
+        if verdicts.get(c) == "FAILS" and ds:
+            n_c = sum(x[0] for x in ds)
+            e_c = sum((x[2] for x in ds), Fraction(0))
+            if n_c and e_c / n_c > Fraction(9, 10):
+                print(f"Ceiling flag: failing clan {c} has expected per forecast "
+                      f"{float(e_c / n_c):.2f} > 0.90, so its comparator is near its ceiling "
+                      f"and the label is not an established difference between clans.")
 
     print("\n== Uncertainty per qualifying clan (reported, does not gate) ==")
     for c, ds in dates_by_clan.items():

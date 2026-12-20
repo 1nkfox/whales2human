@@ -60,7 +60,7 @@ No S02 date carries two clan labels. A per-clan comparison is therefore an exact
 | RI · SI | 0 · 0 | 0 · 0 | 0 · 0 | 0 |
 | Mediterranean dialects (PR #28) | 1 opening in 5,291 codas | | 0 | |
 
-Other candidate data add nothing usable. Vachon et al. 2022 (planned in PR #28 as S14) has no clan column; its EC2-unit rows are the same 949 Dominica codas, and it keeps at most 12 clicks, so a W01 forecast on any shorter coda succeeds by construction. The Mediterranean collection of Hersh et al. 2026 (PR #28) keeps 3–10 clicks and has one W04 opening, so both rules abstain there.
+Other candidate data add nothing usable. Vachon et al. 2022 (planned in PR #28 as S28V) has no clan column; its EC2-unit rows are the same 949 Dominica codas, and it keeps at most 12 clicks, so a W01 forecast on any shorter coda succeeds by construction. The Mediterranean collection of Hersh et al. 2026 (PR #28) keeps 3–10 clicks and has one W04 opening, so both rules abstain there.
 
 **Consequence.** W04 cannot be compared within any clan except EC1, which supplied its development data. W01 can be scored within three Pacific clans. The decisive test is therefore **W01 within PALI, RI and SH**, with EC1 from the launch as the reference clan.
 
@@ -112,7 +112,7 @@ Thresholds will not change after scoring. Any further cut is labelled explorator
 ## Data already seen
 
 * **Launch, public:** pooled Pacific W01 outcomes (268/285; matched 123/129 vs 105.17; 9 dates favoured the forecast, 18 tied, 1 favoured peers) and the pooled remaining-click table in F03. PALI holds 84 of the 129 matched forecasts, so the pooled advantage already constrains PALI strongly. The new information is mostly in RI and SH. All Caribbean W01 and W04 launch rows come from EC1 units where unit labels exist (S01 dialogue tags: units A, F, J, N, S, U). We have not verified the clan of the S04 and S05 groups and do not re-score them.
-* **Other tracks, read before freezing:** PR #25 (ungated W04 ratio reverses in Pacific REG and the 2023 birth encounter); PR #28 and its board result (W04 on unseen Caribbean S14 years, pooled, 7/19 vs 0.33); the LISTEN and ROLE results on S01 (individual-level questions, not timing by clan). None scored W01 by clan.
+* **Other tracks, read before freezing:** PR #25 (ungated W04 ratio reverses in Pacific REG and the 2023 birth encounter); PR #28 and its board result (W04 on unseen Caribbean S28V years, pooled, 7/19 vs 0.33); the LISTEN and ROLE results on S01 (individual-level questions, not timing by clan). None scored W01 by clan.
 * **This planning agent:** the structural counts above, including which W01 forecasts were issued (the position of the first ≥ 100 ms gap), but no outcome and no peer fraction.
 
 ## Inputs, terms and reproduction
@@ -122,3 +122,5 @@ Thresholds will not change after scoring. Any further cut is labelled explorator
 * No new source is needed. Inputs stay under `$D`, outside the repository. The derived per-date table (clan, date, region, year, O, E as sixths, forecasts) is our own summary of S02 intervals.
 * Planned command, standard library only: `python3 -I experiments/clan_timing.py --pacific "$D/S02/pacific_coda_data.csv" --dominica "$D/S01/DominicaCodas.csv"`.
 * Independent check: a second implementation written from this plan, without reading the first, must reproduce every per-clan O, E, date count and verdict.
+
+*Post-freeze edit in review (2026-12-20): the source ID S14 was renamed S28V to match main's ledger. No other change; the frozen text is at `846d29c`.*
