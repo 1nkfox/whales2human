@@ -52,8 +52,20 @@ describes elapsed times relative to tag-on. I interpreted that as
 attachment in the cruise report. In [a separate audit](../../SOURCES.md#s101c-clock-comparison),
 @Waland2 reported a much closer match between 182a starts and recorded
 minute counts using a clock starting **282 seconds earlier**. This
-exceeds the 30 s safety margin. I used the reported offsets as a timing
-challenge, without verifying the underlying minute table or absolute UTC.
+exceeds the 30 s safety margin. I first used the offsets as a timing
+challenge, then obtained the [minute archive](../../SOURCES.md#s101c-clock-comparison)
+via #148 and checked them independently.
+
+Subtract elapsed seconds from every minute timestamp to recover the
+recording start. The difference from the attachment clock is constant
+on each tag. At millisecond precision, bin the audited buzz starts
+within each minute, left edge included. Count at most the recorded
+number of starts in that minute. All **1,220** starts in minutes with
+available counts can be matched on the recording clock, out of 1,282
+audited starts in these groups. On 182a the comparison is **141/141
+versus 21/141** on the attachment clock. On 186b it is **278/278
+versus 264/278**. This checks internal agreement across releases,
+not absolute time in the field. The recordings overlap.
 
 Recalculate with −282 s for 182a and +5 s for 186b, holding the pairing
 rules, fits and run times fixed. The reported common two-hour shift on

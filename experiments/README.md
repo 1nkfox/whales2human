@@ -411,7 +411,7 @@ clock correction. Expect 27 unfinished July 1 cues, 75 + 127 revised
 cases and .2793596 → .2755740 with tail .394. No minute file needed.
 The original commands retain 294 development and 81 + 128 reserved series. Expected reserved
 MSE .2776124 → .2744747 with tail .224. Each detail line gives B, its
-history and A row keys, B UTC seconds from deployment midnight, lead,
+history and A row keys, B clock seconds from deployment midnight, lead,
 A peak Hz, observed log activity, C, update, shared adjustment and
 squared error saving. The last two model checks are labeled post hoc.
 The archive hash is checked before reading the CSV. The only manual
@@ -419,6 +419,20 @@ inputs are the cited clock and run times. An independent recount used
 calendar datetimes, decimal seconds, sorted end-time lookup and augmented
 least squares. All 503 selections, C values, updates and the recent-history
 errors agreed to the reported precision.
+
+For a direct check on [the minute archive](../SOURCES.md#s101c-clock-comparison)
+using the same environment and D, run
+
+```sh
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
+"$D/env/bin/python" -m pip install rdata==1.1.0 pandas==3.1.2 xarray==2026.12.0
+"$D/env/bin/python" -I experiments/pursuit_origins.py "$D/Manuscript_mtab_etab.Rd" "$D/feed1.zip"
+```
+
+Expect 182a offset −282 s, 141/141 versus 21/141, and 186b
++5 s, 278/278 versus 264/278. The reader warns about POSIX time
+classes and returns numeric seconds. The script checks the implied
+origin on every minute against the reported offsets.
 
 ## Spectral entry test
 
