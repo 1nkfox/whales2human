@@ -99,3 +99,17 @@ if the whale starts again. Use direct joint coverage at prediction
 time. Report a scan threshold sensitivity via luminances 64 and
 100 around the primary 80, with ages retrained in each. Assess the
 effect of edges from the diagram, not sensor resolution.
+
+## After the primary run
+
+At ab4e6ab only three of 73 decisions carried a cue, none followed
+by an exit in five columns. The translated comparison worsened
+Brier despite a .038 shift tail. These are different comparisons.
+The 165b check shows up to 4.63 minutes of edge discrepancy, larger
+than one pixel. Add only a timing diagnostic for 254b/c. Move the
+**whole 254c series** by each integer shift −3 to +3 columns, with
+opposite relative shifts in opposite directions and eligibility
+rechecked. Report every version, no new threshold. Count how often
+a plotted A end occurred when B had already been marked for at least
+three columns and was still in this same bout. Do not select any
+shift as a better alignment.
