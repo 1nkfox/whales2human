@@ -477,3 +477,28 @@ transit time is always shorter than the cross path to the same receiver.
 For the single March receiver report the maximum allowed excess cross
 delay that still preserves the five later starts. Do not infer a measured
 distance, identity, shared timestamp, reaction time or direct-path status.
+
+## Return to a prediction available before any change
+
+Known in S19A: 13/18 retention after a change following <=500 ms early
+entry vs 4/6 later. These condition on a change already having occurred.
+Known complete transitions 17/24 vs 64/93 without that change. Do not
+use them to claim a prospective early signal. Use all four-pair windows
+to test the original question from AB alone. At B + 0.5 s use only its
+entry lag to forecast B first in the next THREE pairs. Do not wait
+for the second pair. Require full four-pair coverage, show attrition
+for every opening and break down switch occurrence separately. Compare
+early to late, date by date, the pooled gap after every single date
+omission, and equal-weight date differences where both groups occur.
+Repeat for non-overlapping eight-mark windows greedily retained by
+earliest onset, split-tie sensitivity, S01 and both May days. Finally
+compare to 4,999 phase shifts on intact two-label recordings, preserving
+both trains and rebuilding all windows, report support. Use seed 51220
+as before, compare with coverage by day. Treat as exploratory.
+
+Estimate uncertainty in the primary descriptive difference by exhaustive
+leave-one-date-out and whole-date resampling over 14 deployments (50,000
+draws, seed 51220). Do the same for early prediction and for early
+retention. Do not assume dates contain different animals or per-call
+independence, nor interpret these intervals as causal. Show a separate
+date breakdown and explicitly mark small-sample and selection risk.
