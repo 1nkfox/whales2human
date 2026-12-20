@@ -105,3 +105,42 @@ particular signal. Require more paired events within a band
 than in any of 20 controls shifting channel 2 ±1 through ±10 s
 before treating it as supported. Also show the full unfiltered
 paired list. Lock the score before reading the later block.
+
+## Before the later five minutes
+
+Pilot with the fixed detector gives 397 and 526 peaks, 80 pairs
+and eight passes, all in the longest band. Shift maximum one.
+No cross-band pilot comparison. I saw two conspicuous returns
+on both phones in apparent gaps, at availability times 4364.364
+and 4372.387. For every empty window in both blocks check for a
+rejected pair in the same band on both phones within 150 ms of
+the predicted time, with both levels ≥10× local median. These
+are competitors only. Do not reclock or fit to them.
+
+Use all passed marks as available, no future screening of bands.
+Use the shifted maxima as a condition on interpretation only.
+For a context baseline use (empty + 1)/(n + 2) on up to ten
+nearest earlier pilot trials (only outcomes already completed,
+all pilot trials for the later block). Match P, same and other
+mark counts in the ten seconds ending at issue and natural log
+of B geometric relative level in squared distance scaled by .5 s,
+2, 2 and 1 respectively. Use .5 before any history. Shift the
+whole other-mark train circularly in one-second steps across
+the block, keeping baseline and B returns fixed. A arrival in
+(issue−1.10, issue−.10] on the availability clock. Report the
+unadjusted and updated score even on a shortfall. No possibility
+of a lead without the planned support. If scarce, use a generous
+upper count that allows every paired same-band return regardless
+of clipping, correlation or agreement to serve as A or B. Count
+all possible B prefixes, not just consecutive ones, and check if
+these could even have supported a comparison. Retain the actual
+empty labels only for the fixed detector.
+
+Plant one three-pulse event every second from second 2 on each
+block, cycling the three IPIs, as well as a one-pulse and a
+two-pulse replica control at these same instants. Use a short
+3 kHz Gaussian pulse, fixed amplitudes .30/.15 across channels,
+relative copies .60 and .36, 20 sample channel lag. Retain the
+background, no suppression. Count detection in the intended
+band with availability ±15 ms from the planted time plus 60 ms.
+This checks visibility and the echo rival, not biological realism.
