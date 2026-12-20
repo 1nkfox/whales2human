@@ -217,12 +217,71 @@ def summary(label, targets, err=None):
     return gain, k
 
 
+def challenge(targets, k, err, later, kl, el, views):
+    """Post hoc. Written after the frozen decision had been printed once."""
+    print("\nPost hoc challenges (added after seeing the frozen result, not part of the decision)")
+    rows = lambda t: "/".join(str(t[c].row) for c in ("wm", "h", "w", "u", "wp"))
+    order = sorted(range(len(k)), key=lambda i: -k[i])
+    total = sum(k)
+    print(f"  a. Targets with k > 0: {sum(v > 0 for v in k)}, k < 0: {sum(v < 0 for v in k)}, "
+          f"sum {total:+.4f}")
+    for i in order[:3] + order[-3:]:
+        t = targets[i]
+        print(f"     {t['date']} {t['tag']} rows {rows(t)} clicks "
+              + "/".join(str(t[c].n) for c in ("wm", "h", "w", "u", "wp"))
+              + f" k {k[i]:+.4f} ({k[i] / total:+.0%} of the sum)")
+    for drop in (1, 2, 3):
+        keep = [t for j, t in enumerate(targets) if j not in order[:drop]]
+        g2, k2 = contrasts(keep, lodo(keep, ["B", "H", "B'", "U'"]))
+        hh, nn = sign_flip_tail(keep, k2)
+        print(f"  b. Without the {drop} largest positive target(s), refitted: "
+              f"G {fmean(g2):+.5f}, Δ {fmean(k2):+.5f}, sign-flip {hh}/{nn}")
+    worst = []
+    for j in range(len(targets)):
+        keep = targets[:j] + targets[j + 1:]
+        worst.append(fmean(contrasts(keep, lodo(keep, ["B", "H", "B'", "U'"]))[1]))
+    print(f"  c. Dropping any one target, Δ ranges {min(worst):+.5f} to {max(worst):+.5f}")
+    ae = {m: [math.sqrt(e) for e in err[m]] for m in ("B", "H", "B'", "U'")}
+    ga, ka = contrasts(targets, ae)
+    ha, na = sign_flip_tail(targets, ka)
+    print(f"  d. Absolute instead of squared error: G {fmean(ga):+.5f}, Δ {fmean(ka):+.5f}, "
+          f"sign-flip {ha}/{na}")
+    lo = sorted(range(len(kl)), key=lambda i: -kl[i])
+    for i in lo[:2]:
+        t = later[i]
+        print(f"  e. Reused-date top target {t['date']} {t['tag']} rows {rows(t)} clicks "
+              + "/".join(str(t[c].n) for c in ("wm", "h", "w", "u", "wp"))
+              + f" k {kl[i]:+.4f} of sum {sum(kl):+.4f}")
+    ae_l = {m: [math.sqrt(e) for e in el[m]] for m in ("B", "H", "B'", "U'")}
+    kal = contrasts(later, ae_l)[1]
+    hl, nl = sign_flip_tail(later, kal)
+    print(f"     Reused dates without the top target: Δ {fmean(kl[i] for i in lo[1:]):+.5f}; "
+          f"absolute error Δ {fmean(kal):+.5f}, sign-flip {hl}/{nl}; "
+          f"targets with k > 0: {sum(v > 0 for v in kl)}, k < 0: {sum(v < 0 for v in kl)}")
+    # Exploratory, coda type by click count: does the wearer switch to the type
+    # it just heard more often than to the type that comes after it?
+    for label, group in (("development", targets), ("reused", later)):
+        f_sw = [t for t in group if t["h"].n != t["wm"].n]
+        m_sw = [t for t in group if t["u"].n != t["wp"].n]
+        print(f"  f. {label}: heard type differs from w⁻ in {len(f_sw)}; w takes the heard type "
+              f"{sum(t['w'].n == t['h'].n for t in f_sw)}, keeps w⁻ type {sum(t['w'].n == t['wm'].n for t in f_sw)}. "
+              f"Mirror: u differs from w⁺ in {len(m_sw)}; w has u's type {sum(t['w'].n == t['u'].n for t in m_sw)}, "
+              f"w⁺ type {sum(t['w'].n == t['wp'].n for t in m_sw)}")
+    fw = [t for tag in PRIMARY for t in views[tag][3] if t["h"].n != t["wm"].n]
+    mr = [t for tag in PRIMARY for t in views[tag][4] if t["u"].n != t["wp"].n]
+    print(f"     unpaired development: forward {sum(t['w'].n == t['h'].n for t in fw)}/{len(fw)} take the heard type, "
+          f"{sum(t['w'].n == t['wm'].n for t in fw)} keep their own; mirror {sum(t['w'].n == t['u'].n for t in mr)}/{len(mr)} "
+          f"share the later type, {sum(t['w'].n == t['wp'].n for t in mr)} share w⁺")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("dialogues", type=Path, help="S01 sperm-whale-dialogues.csv")
     ap.add_argument("--details", action="store_true", help="print every eligible target")
     ap.add_argument("--draws", type=int, default=999, help="rotation draws (default 999)")
     ap.add_argument("--targets-csv", type=Path, help="write row locators of all scored targets")
+    ap.add_argument("--challenge", action="store_true",
+                    help="post hoc checks added after the frozen result was seen")
     args = ap.parse_args()
     files = load(args.dialogues)
 
@@ -309,6 +368,9 @@ def main():
     print(f"     sign-flip tail {hl}/{nl}")
     for d, v in by_date(later, kl).items():
         print(f"     {d}  n {len(v):3d}  G {fmean(by_date(later, gl)[d]):+.5f}  Δ {fmean(v):+.5f}")
+
+    if args.challenge:
+        challenge(targets, k, err, later, kl, el, views)
 
     if args.details:
         print("\nEvery primary target: date tag rows w⁻ h w u w⁺ | squared errors B H B' U' | k")
