@@ -1832,3 +1832,49 @@ in each and their difference. Expect 7/14, 1/3 and 4/13 with
 differences .17435897, 0 and .04210526. Drop lines count estimable
 and total deletions then give extrema. Clock lines show tag, number
 of estimable shifts, extrema and nearest negative settings in ms.
+
+## T-331 Dive depth after feeding clicks
+
+[Plan and decisions](dive-layer-plan.md) · [Scorer](dive_layer.py) ·
+[Independent calculation](dive_layer_check.py).
+Use a new directory outside the checkout for [Isojunno's minute records](../SOURCES.md#s148m-norwegian-minute-records)
+and [Wensveen et al.'s supplementary data](../SOURCES.md#s160w-norway-2019-paired-tags).
+We ran Python 3.13.13. These commands use curl and a POSIX shell from
+the repository root.
+
+```sh
+D="$HOME/whales2human-inputs/T-331"
+mkdir -p "$D"
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install rdata==1.1.0 numpy==2.5.5 pandas==3.1.2 xarray==2026.12.0
+"$P" -I experiments/dive_layer.py "$D" --details > "$D/early.txt"
+"$P" -I experiments/dive_layer_check.py "$D" "$D/early.txt"
+"$P" -I experiments/dive_layer.py "$D" --transfer --details > "$D/test.txt"
+"$P" -I experiments/dive_layer_check.py "$D" "$D/test.txt" --transfer
+```
+
+On Windows use the virtual environment's `Scripts/python.exe`.
+Both scripts check the input SHA-256 values before reading. The warnings
+about POSIX classes indicate that the reader returns numeric epoch seconds.
+The programs use the teams' acoustic labels. No manual joins or new
+annotation are needed.
+
+Each `case` gives A, B, first A row, exclusive end A row, B shallow,
+issue and peak rows (one-based positions in that file's `mtab`), seconds
+from A end to the shallow sample, disjoint flag, depth contrast, observed
+peak, four forecasts, four signed errors (forecast minus observed, m)
+and squared error saved against context (m²). The order is prior maximum,
+B alone, context, context plus a quarter of the contrast. Summary columns
+also give the start and end depth sensitivities. The independent script
+checks all case columns against the original files to 0.000001.
+
+Expect 49 early forecasts with mean squared error increasing from
+108143.45 to 117653.27 m². In [the four 2019 pairs](../theories/failed/dive-layer.md),
+50 forecasts give 107499.35 to 100779.01, with 27 closer but only two
+pairs improving. The checker uses a forward scan and augmented least
+squares. On transfer it also prints the [post hoc checks](dive-layer-plan.md#transfer-and-challenge-after-scoring).
+Expect 115278 of 229320 shifts at least as accurate and a tie with
+context at fraction 0.403274 for 244a/245a.

@@ -89,3 +89,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#242](https://github.com/DenisSergeevitch/whales2human/pull/242). No discovery changed. In [the continuation test](theories/failed/next-click-mark.md) neither phase nor pace reached the required gain over B’s history.*
 
 *Reviewed 2026-12-20 in [#246](https://github.com/DenisSergeevitch/whales2human/pull/246). No discovery changed. [Paired buzz endings](theories/current/buzz-ends.md) lacked ten matched positive decisions on any date. A 300 ms clock shift reversed the July 5 difference.*
+
+*Reviewed 2026-12-20 in [#331](https://github.com/DenisSergeevitch/whales2human/pull/331). No discovery changed. [Feeding depth on another tag](theories/failed/dive-layer.md) improved the forecast on only two of four pairs. W02 concerns the caller's own dive after a social coda.*
