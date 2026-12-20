@@ -1,4 +1,4 @@
-# Would our listener test detect a response we know happened?
+# T-89 · Would our listener test detect a response we know happened?
 
 **No, not at the sample sizes we use.** We applied the listener-response design common in this repository to sperm whales exposed to sounds with documented effects: naval sonar and killer-whale playbacks. Under the frozen rules **1 of 31** exposures could be scored, and the control **failed**. A looser version, chosen after seeing that result, scored 5 exposures. It leaned in the documented direction (4 foraging stops against 1.93 expected) without reaching significance. That is nearly the same pattern as the partner-call test in [#76](https://github.com/DenisSergeevitch/whales2human/pull/76): 5 calls, 3 onsets against 1.17 expected.
 
