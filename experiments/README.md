@@ -93,6 +93,18 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Historical IDcall fourth-click check
+
+[T-72](../discoveries/fourth-click-idcall.md) applies the frozen W04 rule and PR #28 decision thresholds to the historical Caribbean IDcall annotations. Download [IDcall version 2](../SOURCES.md#s19-idcall-watkins-and-balearic-codas) into `$D/idcall`; the replay checks its hash and uses only the Python standard library.
+
+```sh
+python3.11 -I experiments/idcall_w04.py \
+  "$D/idcall/IDcallR_SpermWhaleCodas.csv" \
+  --csv experiments/idcall-w04-cases.csv --details
+```
+
+Expect **3/9 versus 0.3333 expected**, verdict **underpowered**. The manifest contains every sharp case, outcome, ordered peers and exact expectation, including the one abstention. The [plan](idcall-w04-plan.md) was committed before eligible length outcomes were read.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).

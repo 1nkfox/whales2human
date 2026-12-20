@@ -15,6 +15,7 @@ Require each of the first two gaps to last at least 220 ms. Require the third to
 | **Caribbean total** | **51 / 107** | **34 / 1,293** | **48 / 99 vs 12** |
 | [Main Pacific](../SOURCES.md#s02-pacific-codas) | 9 / 24 | 9 / 87 | 5 / 19 vs 4 |
 | [Separate Galápagos sample](../SOURCES.md#s03-galapagos-codas) | 0 / 2 | 0 / 5 | No matches |
+| [Historical IDcall annotations](../SOURCES.md#s19-idcall-watkins-and-balearic-codas) | 3 / 10 | 8 / 253 | 3 / 9 vs 0.33; underpowered |
 
 For each sharp case, find up to three mild calls from the same date and collection. For each of the first two gaps, the larger value divided by the smaller must be at most 1.15. Rank by summed squared log differences of those two gaps. Sum the peers' fractions reaching seven to get the expected count. Round only after summing.
 
@@ -23,5 +24,7 @@ For each sharp case, find up to three mild calls from the same date and collecti
 The Caribbean result uses many calls from one birth encounter. It is an exploratory comparison after inspecting the collections. The small Pacific advantage after matching is a reason to test local recording and repertoire differences. Most sharp Caribbean examples still stop before seven.
 
 The development sample excludes disputed duplicate assignments. Row 110 uses a nine-click reconstruction from [WhAM clip 1301](../SOURCES.md#s07-wham-clips). We left out the May file that inspired this comparison, `sw143a_Coda_8`. Later checks suggested at least one apparent seven could combine two shorter calls. We retain the original score and flag the ambiguity.
+
+The [historical IDcall check](fourth-click-idcall.md) preserved PR #28's frozen rules and found the same direction, but one sharp case lacked a peer. Nine matched cases missed the ten-case support floor, so it is not a positive transfer or an independent encounter sample.
 
 [Counts by date and how to add them](../experiments/README.md#fourth-click) · [Test the ending against independent annotations](../theories/current/endings.md)

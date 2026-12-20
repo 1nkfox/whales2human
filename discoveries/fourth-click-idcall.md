@@ -1,0 +1,55 @@
+# T-72 · W04 direction in IDcall, but an underpowered formal test
+
+**Three of nine matched sharp openings reached seven clicks versus 0.333 expected from mild peers.** The direction agrees with [W04](fourth-click.md), but the frozen requirement was at least ten matched sharp cases. One of the ten sharp openings had no eligible peer, so the preregistered verdict is **underpowered**, not a successful reproduction.
+
+## Frozen comparison
+
+The [plan](../experiments/idcall-w04-plan.md), commit `15b617938d6f46398e6b8777f3f005912e725287`, was committed before reading eligible coda-length outcomes. It preserved the W04 and PR #28 rules: two initial gaps of at least 220 ms, gap three in `[15,160)` ms, sharp below one third of the initial mean, up to three same-date mild peers within factor 1.15 on each initial gap, and a seven-click outcome.
+
+The source is the [IDcall historical Caribbean subset](../SOURCES.md#s19-idcall-watkins-and-balearic-codas), OSF version 2. Filtering `CAR` rows through 1995 gave 1,551 archive rows and 1,542 valid calls with at least four clicks. Opening-only screening found ten sharp and 253 mild cases before outcomes were scored.
+
+| Result | Sharp reaching seven | Matched expectation | Difference |
+| --- | ---: | ---: | ---: |
+| Matched primary, 9 cases on 4 dates | **3 / 9** | **0.3333** | **+2.6667** |
+| Raw sharp | **3 / 10** | — | — |
+| Raw mild | **8 / 253** | — | — |
+
+| Date | Observed | Expected | Difference | Leave-date-out difference |
+| --- | ---: | ---: | ---: | ---: |
+| 1981-11-20 | 1 | 0 | +1.0000 | +1.6667 |
+| 1984-03-20 | 0 | 0 | 0 | +2.6667 |
+| 1990-04-02 | 1 | 0 | +1.0000 | +1.6667 |
+| 1990-10-14 | 1 | 0.3333 | +0.6667 | +2.0000 |
+
+The descriptive whole-date bootstrap interval was **+1.00 to +4.00**, seed `20261220`; it does not repair the support failure or establish independent encounters. Three dates had positive differences and one was zero. The largest-date deletion remained positive.
+
+## Why this is not a positive transfer
+
+The frozen decision first required **10 matched sharp cases on at least four dates**. Only nine matched. Sharp row **19785**, `10/14/1990:57:WAT1497`, had five clicks and no mild peer and was not replaced or imputed. The observed difference of 2.6667 also remained below the separate reproduction threshold of three. No opening, peer tolerance or decision threshold changed after scoring.
+
+The [case manifest](../experiments/idcall-w04-cases.csv) lists all ten sharp source rows, archive keys, outcomes, ordered peers and exact expectations. It includes the abstention and seven misses. Reproduce with Python 3.11+ standard library:
+
+```sh
+D="$HOME/whales2human-inputs"
+python3.11 -I experiments/idcall_w04.py \
+  "$D/idcall/IDcallR_SpermWhaleCodas.csv" \
+  --csv experiments/idcall-w04-cases.csv --details
+```
+
+Expected primary line:
+
+```text
+Primary: 3/9 vs 0.3333 expected; O-E=+2.6667; verdict=underpowered
+```
+
+## Independent check
+
+A second standard-library implementation reproduced the source counts, 9-case matched result, four date values, raw fractions, repertoire groups and bootstrap interval without reading the primary script. It then agreed on **all 10/10 sharp keys**, source rows, outcomes, ordered peer rows, peer outcomes and reduced expected fractions, including the empty-peer abstention. There were no one-sided or mismatched cases.
+
+## Claim limit and next test
+
+This is a different annotation release of historical Watkins material, potentially describing encounters also used by PR #28. It checks cross-annotation reproducibility, not new biological encounters. Both releases can inherit coda-boundary conventions and repertoire composition. Dates and `grpvar` labels are not identified whales. No recipient, hearing, intention or silence is inferred.
+
+The useful next evidence is a new encounter sample with at least ten matched sharp cases; further threshold searches or unmatched-case imputation on this archive would not supply it.
+
+[Original W04](fourth-click.md) · [Plan](../experiments/idcall-w04-plan.md) · [PR #72](https://github.com/DenisSergeevitch/whales2human/pull/72)

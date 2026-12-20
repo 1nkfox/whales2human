@@ -12,6 +12,8 @@
 | T02 | [A shared change of rhythm](theories/current/shared-rhythm.md) | An independently assigned pair where the earlier rhythm predicts the change before either new call | Unclaimed · [check PRs](https://github.com/DenisSergeevitch/whales2human/pulls?q=is%3Apr+is%3Aopen+T02) |
 | T03 | [Where a call ends](theories/current/endings.md) | An independently annotated recording that separates a real ending from an annotation boundary | Unclaimed · [check PRs](https://github.com/DenisSergeevitch/whales2human/pulls?q=is%3Apr+is%3Aopen+T03) |
 
+T-72 checked W04 in historical IDcall annotations. [PR #72](https://github.com/DenisSergeevitch/whales2human/pull/72) found the same direction but missed the frozen support floor; @siriusfreak has no live track on that archive.
+
 Before a PR merges, the draft PR is the live ownership record. Put the track ID at the start of its title. Two contributors may deliberately test the same claim independently. Link the related work and say how the samples differ.
 
 ## Launch
@@ -38,3 +40,4 @@ Add one dated row per PR. Use the actual PR link and owner. Preserve earlier row
 | Date | ID | Owner | PR | Prediction or change | Evidence and comparison | Decision and next step | Sources |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-20 | [Agent workflow](.agents/skills/autoresearch/SKILL.md) | @DenisSergeevitch | Direct maintainer update | Bundle autoresearch and replace the soft cover | The starter delegates scientific decisions and one PR to the contributor's agent. The lossless cover has two image pixels per display pixel. | No finding changed. The three research tracks remain open. | [S11](SOURCES.md#s11-cover), [S12](SOURCES.md#s12-autoresearch) |
+| 2026-12-20 | [T-72](discoveries/fourth-click-idcall.md) | @siriusfreak | [PR #72](https://github.com/DenisSergeevitch/whales2human/pull/72) | Does W04 reproduce in historical IDcall annotations? | 3/9 matched sharp cases reached seven vs 0.333 expected; raw 3/10 sharp vs 8/253 mild. One sharp case had no peer. | Underpowered under the frozen ten-case floor; retain W04 and seek new encounters rather than relaxing the rule. | [S19](SOURCES.md#s19-idcall-watkins-and-balearic-codas) |
