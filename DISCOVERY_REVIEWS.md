@@ -78,4 +78,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#213](https://github.com/DenisSergeevitch/whales2human/pull/213). No discovery changed. [Adjacent starts](theories/failed/next-turn.md) accounted for 35.8% of the delayed excess from onset and 52.5% from the last click. The latter fell below half without two disputed sheets.*
 
+*Reviewed 2026-12-20 in [PR #216](https://github.com/DenisSergeevitch/whales2human/pull/216). No discovery changed. [Regular clicking](theories/failed/regular-time.md) helped slightly on two pairs but the recipient’s own history beat the combined forecast on both.
+
 *Reviewed 2026-12-20 in [#248](https://github.com/DenisSergeevitch/whales2human/pull/248). No discovery changed. [Pooled roles and local numbers](theories/failed/hidden-turns.md) give opposite forecast rankings on disjoint pairs. Neither identifies individual callers independently.*
