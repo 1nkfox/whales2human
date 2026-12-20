@@ -84,4 +84,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#236](https://github.com/DenisSergeevitch/whales2human/pull/236). No discovery changed. [Reducing the two-second forecast](theories/failed/mid-buzz.md) after a rise on another tag increased error on both adequately covered dates. July 1 had only eight cases.*
 
+*Reviewed 2026-12-20 in [PR #237](https://github.com/DenisSergeevitch/whales2human/pull/237). No discovery changed. The [group contact forecast](theories/failed/newborn-contact.md) broke even with recent history on one filmed birth. W02 concerned the caller’s dive.*
+
 *Reviewed 2026-12-20 in [PR #292](https://github.com/DenisSergeevitch/whales2human/pull/292). No discovery changed. [Search-click spacing](theories/failed/search-gap.md) failed to improve the next-minute buzz forecast on either tag pair. The test concerns foraging sonar and cannot establish reception.*
