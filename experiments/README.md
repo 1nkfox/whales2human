@@ -46,6 +46,22 @@ To compare checksums for the files you have, run this from the checkout on macOS
 grep '  S04/' experiments/inputs.sha256 | (cd "$D" && shasum -a 256 -c -)
 ```
 
+## Moved-boundary replay (T03)
+
+This is an exploratory sensitivity analysis of [W01](../discoveries/closing.md), implementing the frozen plan in [PR #107](https://github.com/DenisSergeevitch/whales2human/pull/107); the result is in [PR #167](https://github.com/DenisSergeevitch/whales2human/pull/167). It reuses the same S01 development encounters and the single S05 birth encounter, so it is **not biological replication**. The scripts use only the standard library and the tracked `closing.py`; raw CSVs remain outside the checkout. The S05 [Haifa annotation CSV](../SOURCES.md#s05-birth-encounter) must be downloaded manually from its credited source and hashed before use.
+
+```sh
+D="$HOME/whales2human-inputs"
+python3 -I experiments/moved_boundary_independent.py --dominica "$D/S01/sperm-whale-dialogues.csv" --birth "$D/S05/Haifa_annotations.csv" --baseline-only
+python3 -I experiments/moved_boundary_independent.py --dominica "$D/S01/sperm-whale-dialogues.csv" --birth "$D/S05/Haifa_annotations.csv" --details --sweep --deletions
+python3 -I experiments/moved_boundary_check.py --dominica "$D/S01/sperm-whale-dialogues.csv" --birth "$D/S05/Haifa_annotations.csv"
+python3 -I experiments/moved_boundary_independent.py --self-check
+```
+
+The unjoined baseline must match W01: Dominica **71/74**, **52/54 vs 32.67**, O−E **+19.33**; birth **79/84**, **72/76 vs 42.17**, O−E **+29.83**. At the frozen 600 ms threshold, joined O−E is **+18.33** (94.8% retained) for Dominica and **+24.00** (80.4%) for birth. Any-voice O−E is **+13.67** and **+18.67**, respectively. The score rule says `survives`, but the final verdict is **`no verdict`**: literal trigger-gap cuts abstain in **74/74** and **84/84** forecasts. A separate post-forecast control recovers **66/66** and **69/69**, but does not validate trigger-gap detection. Birth is one encounter and recording deletion gives **6/17** within-deletion retention ratios below 80% (minimum **65.0%**). The first half-launch threshold on the sweep grid is approximately **2.30 s** for Dominica and **1.55 s** for birth.
+
+For S05, `SegmentWhale` is an **overlap index**, not a proven caller; any-voice joining is a sensitivity control, and a recurring number does not establish continuity of caller. The independent checker reproduces the full report, including coverage, short-call, planted-cut, hit-to-miss, deletion, sweep and verdict logic, without importing either project module. The [results record](moved-boundary-results.md#review-comparison) includes both implementations’ counts, all 18 changed cases and all 24 date/recording omissions with omitted-forecast counts. These are calculation checks on reused encounters, not independent biological replication or uncertainty intervals.
+
 ## Which recordings count
 
 The [Dominica dialogue file](../SOURCES.md#s01-dominica-dialogues) has 13 dates. Its development dates are 2014-04-16, 2014-04-24, 2014-04-29, 2015-03-02, 2015-03-19, 2015-03-26 and 2015-03-31. The six remaining dates from 2015-04-01 onward have already been scored. [F04](../theories/failed/dive-state.md) preserves the result. They cannot provide another unseen test. Do not select settings on them.

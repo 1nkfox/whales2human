@@ -42,6 +42,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#114](https://github.com/DenisSergeevitch/whales2human/pull/114). No discovery changed. Adding other voices increased the error when reconstructing a [missing coda](theories/failed/masked.md) on each of three transfer dates.*
 
+*Reviewed 2026-12-20 in [#167](https://github.com/DenisSergeevitch/whales2human/pull/167). No discovery changed. The [moved-boundary sensitivity replay](experiments/moved-boundary-results.md#review-comparison) reproduces the score-rule survival in both implementations, but literal trigger-gap cuts abstain in 74/74 and 84/84 forecasts, so the plan-compliant verdict is `no verdict`. S05 `SegmentWhale` is treated as an overlap index, not caller continuity; the next step is blind annotation on new encounters with continuous post-ending coverage.*
+
 *Reviewed 2026-12-20 in [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). No discovery changed. The [corrected pursuit forecast](theories/failed/buzz-peaks.md) missed the required improvement on both dates.*
 
 *Reviewed 2026-12-20 in [#132](https://github.com/DenisSergeevitch/whales2human/pull/132). No discovery changed. A [300 ms delay](theories/failed/pitch-delay.md) lost on the seven-date test. A continuing slow pitch cycle can mimic it.*
