@@ -1480,3 +1480,15 @@ rows with prior, other and target CSV line numbers, indicators, forecast
 probabilities, losses and the clarity check. Equal-date loss is 0.167958
 at baseline, 0.168675 with the flag and 0.175879 after rotation.
 No manual labeling is needed.
+
+## PhaseHunter-Coda benchmark and how-to
+
+[Plan](phasehunter-coda-plan.md) · [verdict verifier](phasehunter_verdict.py) · [3-seed summary](phasehunter_coda_results.json) · [methodology & how-to](../theories/current/phasehunter-coda-benchmark.md).
+Published weights (Apache-2.0, linked — not bundled in Git): [crimeacs/PhaseHunter-Coda](https://huggingface.co/crimeacs/PhaseHunter-Coda) (`seed137` SHA-256 `61b38c6ec5807aca82703f2a4a31b98aca81ff92e07f7adac7efefc8ca799e25`).
+
+```sh
+python3 -I experiments/phasehunter_verdict.py --self-test
+python3 -I experiments/phasehunter_verdict.py
+```
+
+Expect all four release gates to pass (`all_gates_passed: true`, `strict_wins: 3`, `all_seeds_ahead_count: 5`): `S04` human held-out Coda-Start F1 `0.7664` (`0.760–0.778` vs `Bermant-CNN` `0.4141`, `PAMGuard` `0.1895`, `TKEO-DSP` `0.1404`), Click F1 `0.9552` (`0.948–0.962` vs `0.9371`), Coda-Start MAE `0.48 ms` (`0.39–0.55 ms` vs `TKEO-DSP` `0.64 ms`), `S07` deduplicated Click F1 `0.9391` and Coda-Start F1 `0.7613`, `100.0%` rejection on unseen MBARI `256 kHz` `yn_audit=0` noise and OOI `64 kHz` `1.2235 s` instrument pings, and `0.086–0.124 ms` zero-analyst `S09` tetrahedral `Top↔A` consistency.
