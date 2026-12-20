@@ -80,3 +80,21 @@ last sample at or before each grid point. Keep training unchanged.
 Require identical selected rows and show the two date scores. This
 cannot undo hardware differences or identify an effect of sample
 rate separately from date. Preserve the primary result.
+
+## Attribution audit after seeing all outcomes
+
+S19A has 157 rows for sw133b with Focal blank throughout. On the
+five other test tags the Focal counts by local role agree with
+the working convention. I already know the sign reverses without
+133b. This is a sensitivity analysis of the original transfer.
+
+Join each retained S01 decision to S19A using REC, nClicks, onset
+and first four gaps to the nearest microsecond. Require one match
+and Focal equal to zero. Report missing, ambiguous, blank, focal
+and nonfocal separately. Keep all original training rows and fit
+unchanged. Score supported decisions, then also require no matching
+role 1 prefix on a different recorder. Check both against the same
+rotation and date deletion rules. Show the contributions of dates
+where flags can actually move. Do not infer a wearer from a blank
+or assume the two tables are independent. Recheck the join with
+tag, time and all intervals separately.
