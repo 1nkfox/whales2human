@@ -36,13 +36,15 @@ def checked(root, name):
     return root / name
 
 
-def catalogue(root):
+def catalogue(root, transfer):
     book = load_workbook(checked(root, "vachon.xlsx"), read_only=True, data_only=True)
-    early, late = [], []
+    early, late, audit = [], [], []
     counts = Counter()
     for r in book["FULL"].iter_rows(min_row=2, max_col=18, values_only=True):
         counts["rows"] += 1
         year = r[6]
+        if transfer and r[6:9] == (2016, 4, 12) and str(r[1]).startswith("sw103a"):
+            audit.append((r[1], r[2], r[5], r[11], r[12], r[14:18]))
         if year and 2005 <= year <= 2012:
             unit, target = r[2], early
         elif year in (2019, 2020):
@@ -55,7 +57,7 @@ def catalogue(root):
                 target.append((unit, r[6:9], r[14:18]))
     book.close()
     print("S28V", dict(counts), "eligible", len(early), len(late))
-    return early, late
+    return early, late, audit
 
 
 def similarities(ref, x):
@@ -100,6 +102,7 @@ class Call:
     clicks: tuple
     gaps: tuple  # opening only, ns
     unit: str
+    count: int
 
 
 def calls(root, retag, transfer):
@@ -113,13 +116,14 @@ def calls(root, retag, transfer):
             start = round(float(r["TsTo"]) * S)
             own = float(r["Focal"] if retag else r["Whale"]) == 1
             gaps = []
-            for j in range(1, int(float(r["nClicks"]))):
+            count = int(float(r["nClicks"]))
+            for j in range(1, count):
                 v = float(r.get(f"ICI{j}") or 0)
                 if not v > 0:
                     break
                 gaps.append(round(v * S))
             marks = tuple(accumulate(gaps, initial=start))
-            data[tag].append(Call(i, r["REC"], own, marks, tuple(gaps[:4]), r.get("Unit", "")))
+            data[tag].append(Call(i, r["REC"], own, marks, tuple(gaps[:4]), r.get("Unit", ""), count))
     return data
 
 
@@ -279,6 +283,7 @@ def evaluate(cases, cues, transfer, name, details=False, paired=None, groups=Non
         saved = errors[1] - errors[2]
         # Hindsight only. Piecewise linear loss bends at residual crossings.
         step = extra - base
+        print("increases", sum(target & (step > 0)), "ties", sum(target & (saved == 0)))
         moving = target & (step != 0)
         ratios = (y[moving]-base[moving])/step[moving]
         weights = np.zeros(len(y))
@@ -340,6 +345,21 @@ def links(cases, original, labels):
     return aligned
 
 
+def check_ee(audit, cases, labels, ref):
+    """Explanatory only. S28V FULL and S19A can contain the same calls."""
+    print("S28V sw103a", Counter((s, u, g) for _, s, u, g, _, _ in audit))
+    matches = Counter()
+    for c in cases:
+        if c.tag == TEST:
+            a = c.call
+            matches[sum(r == a.rec and n == a.count and
+                        all(abs(round(x*S)-y) <= 1000 for x, y in zip(g, a.gaps))
+                        for r, _, _, _, n, g in audit)] += 1
+    wearer = [np.array(a.gaps)/S for a in labels if a.own and len(a.gaps) == 4]
+    z = dialect(similarities(ref, wearer))
+    print("matches per cue", dict(matches), "wearer negative", sum(z < 0), "of", len(z))
+
+
 def challenge(cases, ref, transfer, details, paired, groups):
     sim = similarities(ref, [np.array(c.call.gaps)/S for c in cases])
     cue = dialect(sim)
@@ -347,6 +367,12 @@ def challenge(cases, ref, transfer, details, paired, groups):
         return evaluate(cases, z, transfer, "")
 
     actual = evaluate(cases, cue, transfer, "actual", details, paired)
+    if transfer:
+        test = np.array([c.tag == TEST for c in cases])
+        low, high = cue[~test].min(), cue[~test].max()
+        print("training range", low, high, "below", sum(cue[test] < low), "above", sum(cue[test] > high))
+        evaluate(cases, np.clip(cue, low, high), True, "retrospective clip")
+        evaluate(cases, np.where(test, -cue, cue), True, "retrospective reversal")
     print("recording labels", groups)
     if not transfer:
         evaluate(cases, cue, transfer, "group holdout", groups=groups)
@@ -393,7 +419,7 @@ def main():
     parser.add_argument("--details", action="store_true")
     parser.add_argument("--transfer", action="store_true")
     args = parser.parse_args()
-    ref, late = catalogue(args.root)
+    ref, late, audit = catalogue(args.root, args.transfer)
     validate(ref, late)
     original = calls(args.root, False, False)
     labels = calls(args.root, True, args.transfer)
@@ -403,6 +429,8 @@ def main():
             continue
         view = labels if tag == TEST else original
         cases.extend(sample(args.root, tag, view[tag], labels[tag], args.details))
+    if args.transfer:
+        check_ee(audit, cases, labels[TEST], ref)
     paired = None if args.transfer else links(cases, original, labels)
     groups = {}
     for tag in dict.fromkeys(c.tag for c in cases):
