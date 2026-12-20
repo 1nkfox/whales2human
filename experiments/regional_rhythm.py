@@ -5,7 +5,7 @@ import hashlib
 from bisect import bisect_right
 from collections import Counter, defaultdict
 from dataclasses import dataclass
-from itertools import accumulate, combinations, islice, pairwise
+from itertools import accumulate, islice, pairwise
 from pathlib import Path
 from statistics import fmean
 
@@ -109,6 +109,7 @@ def near(a, b, tol):
 def recordings(root, transfer):
     records, peers, recoded = defaultdict(list), defaultdict(list), defaultdict(list)
     disputes = set()
+    incomplete = []
     for name in ("S01/sperm-whale-dialogues.csv", EXTRA):
         for i, r in rows(root, name):
             tag = r["REC"][2:6]
@@ -116,6 +117,10 @@ def recordings(root, transfer):
                     transfer and name == EXTRA and tag == "103a"):
                 continue
             n = int(float(r["nClicks"]))
+            if name == EXTRA and tag != "103a" and any(
+                    float(r.get(f"ICI{k}") or 0) <= 0 for k in range(1, n)):
+                incomplete.append(i)
+                continue
             b = float(r["Focal"] if name == EXTRA else r["Whale"]) == 1
             c = Call(i, b, tuple(accumulate(intervals(r, n), initial=ns(r["TsTo"]))))
             if tag == "103a":
@@ -132,6 +137,7 @@ def recordings(root, transfer):
                 if tag in DAYS:
                     records[DAYS[tag], r["REC"]].append(c)
     print("double credit rows before tag selection", len(disputes))
+    print("incomplete S19A audit rows", incomplete)
     if transfer:
         import xlrd
         for name in sorted(HASH):
