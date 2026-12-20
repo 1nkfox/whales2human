@@ -81,3 +81,22 @@ Run from the root with NumPy and SciPy using
 `python3 -I experiments/pulse_turn.py "$D" --details` for development,
 adding `--transfer` for the reserved score. Check source hashes, independently
 rebuild the decisive cases and report misses. Keep inputs outside the tree.
+
+## Implementation decisions before opening sensor traces
+
+Some development rows have zero gaps inside the stated click count. Read
+consecutive positive gaps up to the first missing or nonpositive entry,
+ignoring total count. Check competing marks across the entire deployment,
+including other REC labels. Count ties on either start, and require the
+prior triple to be complete strictly before the current start. Use the last
+sensor tick strictly before onset for pre-call angles. At the decision use
+raw depth, pitch in radians and signed five-second depth change per second.
+For the pre-call check move all motion features back to the beginning of
+that pre-call window. Clock checks move the entire sensor timeline and keep
+the same cases with coverage. Refit each sensitivity separately.
+
+Use population SD for scaling. For rotations, draw independently for each
+REC including identity, keep singletons fixed and compare the same
+date-average gain. Also rotate the transfer set with training fixed to ask
+if local alignment there matters. Date deletion refers to development.
+Missing support on the reserved date cannot rescue a development loss.
