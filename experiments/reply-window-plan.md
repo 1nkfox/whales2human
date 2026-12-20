@@ -80,3 +80,28 @@ gain after excluding later A continuations. Fail a loss or missed
 saving at adequate coverage. Otherwise label unresolved for sparse
 support or failed controls. Recount independently. A positive result
 still needs new date groups and assignment independent of timing.
+
+## After the primary run
+
+The full profile lost on all three later dates (3.813640 →
+3.872988 bits). Only three development dates reached ten trials.
+Keep that verdict. Dip alone was better on all three later dates
+and averaged 3.786938. A simpler explanation is overprediction
+of quick returns from an oversmoothed distribution. Before scoring
+additional contrasts, test this secondary observation as follows.
+
+- Replace A age in **dip only** by a constant one second, B's own
+  latest age, A onset age minus one second, or a rotation among
+  eligible cases. Keep the original weights and support. Also
+  use the actual dip on top of the constant dip and on top of
+  B's dip. Record active cases and signed losses by date.
+- Separate a frequency excess from a forecast gain. Compare the
+  actual number in each A-relative window against expected counts
+  obtained by integrating the unadjusted forecast in that window,
+  conditional on the eligible risk set. Use exact return times
+  for the count, bins for the forecast.
+- Replace .5 by .05 pseudo-count per bin to challenge smoothing.
+  Repeat the original and dip-only comparisons. No refit on test
+  dates or replacement of primary results. Treat the secondary
+  idea as unresolved if any simple control beats it in either
+  group, accounting for overall differences in calibration.
