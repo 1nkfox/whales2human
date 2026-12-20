@@ -6,10 +6,11 @@ import random
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from decimal import Decimal
+from fractions import Fraction
 from hashlib import sha256
 from itertools import accumulate, combinations, pairwise
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median
 
 HERE = Path(__file__).resolve().parent
 MS = 1_000_000  # integer nanoseconds
@@ -217,7 +218,7 @@ def report(label, cases):
           wins, ties, len(cases)-wins-ties)
 
 
-def shifts(cases):
+def shifts(cases, whole=False):
     # Exactly compare date-weighted errors by clearing the denominators.
     blocks = defaultdict(list)
     n = Counter(c.b.tag for c in cases)
@@ -226,15 +227,124 @@ def shifts(cases):
     scale = math.lcm(*n.values())
     options, movable = [], 0
     for v in blocks.values():
-        if len({c.lag for c in v}) > 1:
-            movable += len(v)
         weight = scale // n[v[0].b.tag]
-        options.append([weight * sum(c.errors(v[i-k].lag)[2] for i, c in enumerate(v))
-                        for k in range(len(v))])
+        losses, changed = [], set()
+        for k in range(len(v)):
+            lags = [v[i-k].a.gap - c.elapsed if whole else v[i-k].lag
+                    for i, c in enumerate(v)]
+            if min(lags) <= EPS:
+                continue
+            changed.update(i for i, c in enumerate(v) if lags[i] != c.lag)
+            losses.append(weight * sum(c.errors(lag)[2] for c, lag in zip(v, lags)))
+        movable += len(changed)
+        options.append(losses)
     rng = random.Random(233)
     observed = sum(x[0] for x in options)
     tail = 1 + sum(sum(rng.choice(x) for x in options) <= observed for _ in range(9999))
-    print("lag rotations", len(blocks), "blocks", movable, "movable", tail, "/ 10000")
+    print("whole" if whole else "lag", "rotations", len(blocks), "blocks",
+          movable, "movable", tail, "/ 10000")
+
+
+def ceiling(cases):
+    # With a floor, the absolute loss can bend both ways. Check every
+    # intersection with the observation or floor, as well as both endpoints.
+    n = Counter(c.b.tag for c in cases)
+    weights = {Fraction(0), Fraction(1)}
+    for c in cases:
+        if c.a.gap != c.q.gap:
+            for point in (c.elapsed, c.b.gap):
+                w = Fraction(point - c.q.gap, c.a.gap - c.q.gap)
+                if 0 < w < 1:
+                    weights.add(w)
+
+    def error(w):
+        loss = 0
+        for c in cases:
+            guess = c.q.gap + w * (c.a.gap - c.q.gap)
+            loss += abs(max(guess, c.elapsed) - c.b.gap) / n[c.b.tag]
+        return loss / (len(n) * MS)
+
+    best, w = min((error(w), w) for w in weights)
+    print(f"hindsight weight {float(w):.6f} error {float(best):.6f} "
+          f"saved {float(error(Fraction(0))-best):.6f}")
+
+
+def pulse_check(root, tags, cases, details):
+    """Require a four-call match, no partial or nearest-neighbor substitutions."""
+    rows, sheets = defaultdict(list), {}
+    sources = {"S19A"} if tags == DEV else {"S19A", "S04"}
+    for source, path in files(root, sources):
+        if source == "S04":
+            import xlrd
+            sheet = xlrd.open_workbook(str(path)).sheet_by_index(0)
+            for i, x in enumerate(sheet.col_values(3, 1), 2):
+                if isinstance(x, float) and 1 <= x <= 8:
+                    sheets[path.stem, i] = Decimal(str(x))
+        else:
+            with path.open(encoding="utf-8-sig", newline="") as stream:
+                for i, r in enumerate(csv.DictReader(stream), 2):
+                    tag = r["Tag"][2:]
+                    if tag not in tags:
+                        continue
+                    n = int(r["nClicks"])
+                    if n > 40:  # row 396 claims 54 clicks, beyond the columns
+                        continue
+                    pulse = [Decimal(r[f"IPI{j}"]) for j in range(1, n+1) if r[f"IPI{j}"]]
+                    ipi = [x for x in pulse if x.is_finite() and 1 <= x <= 8]
+                    gaps = tuple(ns(r[f"ICI{j}"]) for j in range(1, n))
+                    rows[tag, n].append((i, ns(r["TsTo"]), gaps, r["Focal"], ipi))
+
+    def value(c):
+        if c.tag in {"140b", "143a"}:
+            return sheets.get((c.rec, c.row))
+        matches = [(i, focal, ipi) for i, t, gaps, focal, ipi in rows[c.tag, len(c.times)]
+                   if abs(t - c.start) <= EPS and all(abs(y-x-g) <= EPS
+                   for (x, y), g in zip(pairwise(c.times), gaps))]
+        if len(matches) == 1:
+            i, focal, ipi = matches[0]
+            if (c.tag != "103a" or i == c.row) and focal and float(focal) == int(c.role == 1):
+                return median(ipi) if len(ipi) >= 2 else None
+
+    counts, passed = Counter(), []
+    for c in cases:
+        p, q, a, b = map(value, (c.p, c.q, c.a, c.b))
+        if None in (p, q, a, b):
+            status = "unresolved"
+        elif max(abs(p-a), abs(q-b)) > Decimal(".05"):
+            status = "history"
+        elif min(abs(x-y) for x in (p, a) for y in (q, b)) <= Decimal(".10"):
+            status = "separation"
+        else:
+            status = "pass"
+            passed.append(c)
+        counts[status] += 1
+        if details:
+            print("pulse", c.a.rec, c.a.row, c.b.row, p, q, a, b, status)
+    print("IPI screen", dict(counts))
+    report("pulse-separated", passed)
+
+
+def checks(root, tags, cases, details):
+    shifts(cases, whole=True)
+    ceiling(cases)
+    print("pooled MAE", doubled(*(mean(v) for v in zip(*(c.errors() for c in cases)))))
+    used, disjoint = set(), []
+    for c in cases:
+        calls = {c.p, c.q, c.a, c.b}
+        if not calls & used:
+            used.update(calls)
+            disjoint.append(c)
+    report("disjoint", disjoint)
+    if tags == DEV:
+        report("minus-two", [c for c in cases if c.a.row not in (1784, 1917)])
+    changes = []
+    for i, c in enumerate(cases):
+        if len(cases) > 1:
+            last, both, new = scores(cases[:i] + cases[i+1:])
+            changes.append((last-new, c.a.rec, c.a.row, c.b.row, both-new))
+    if changes:
+        print("single deletion extremes vs repeat", min(changes), max(changes))
+    pulse_check(root, tags, cases, details)
 
 
 def run(root, tags, details):
@@ -253,6 +363,7 @@ def run(root, tags, details):
     report("outside-W03-hits", [c for c in cases if c.b.tag not in {"085a", "140b"}])
     report("50ms", [c for c in cases if min(c.q.gap, c.b.gap) - c.elapsed >= 50*MS])
     shifts(cases)
+    checks(root, tags, cases, details)
     if details:
         print("tag REC prevA prevB A B roleA roleB lag elapsed oldA oldB A_gap B_gap "
               "until_old_B until_B2 repeat shared updated err_repeat err_shared err_updated (ms)")

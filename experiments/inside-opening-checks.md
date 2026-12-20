@@ -70,3 +70,25 @@ or a simple echo, not a test of population frequency. Check sensitivity
 to other groupings of the earlier calls, since S19A joins some S01
 histories into longer rows. No new predictions or adjustments to the
 primary scoring rule.
+
+## After peak assignment
+
+All ten difference peaks persisted across thresholds. Their louder and
+quieter sets both met the split definition. Two of 126 partitions in
+May and four in each March pair do this. In S01 1784–85 two partitions
+reverse the crucial order. S19A groups the previous B call into a longer
+row in both March examples.
+
+To challenge whether level in May tracks anything stable, remove level
+and order from a second comparison. For 16 ms of pressure centered on
+each difference peak, subtract the mean, normalize to unit norm and use
+maximum absolute cross-correlation within ±6 ms (zero padding).
+Rank the level partition among all 126 by mean within-group similarity
+minus mean across. Independently assign each later pulse to whichever
+earlier group (19–22 s) averages higher similarity. Repeat the check
+with pressure peaks. This descriptive test uses the same waveform twice,
+not a new caller label. Show the prior clocks with reversed labels too.
+
+The full-row pulse check skips S19A row 396 (54 clicks, only 40 IPI
+columns). An initial attempt to read a 41st field stopped with an error.
+No scored S01 sequence has that length. The primary replay is unchanged.
