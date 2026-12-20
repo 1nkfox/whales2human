@@ -743,6 +743,49 @@ minute and augmented least squares with reordered features agreed on
 all 1,083 keys and both sets of predictions and savings within .00000051.
 A fresh environment reproduced the printed results. No manual joins.
 
+## Measured companion
+
+[Plan](measured-companion-plan.md) · [Results and clock](../theories/failed/measured-companion.md)
+· [S344L](../SOURCES.md#s344l-three-tag-distances)
+· [S174G](../SOURCES.md#s174g-gulf-trio). Use Python 3.14.8 from the
+root with D set outside the clone. The two PDFs supply the forecast.
+No manual marks. The separate S23 inventory below is optional.
+
+```sh
+mkdir -p "$D"
+curl -fsSL --retry 2 'https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/7720/A_description_of_LATTE_outputs_with_appendices_V2.pdf?isAllowed=y&sequence=3' -o "$D/latte.pdf"
+curl -fsSL --retry 2 'https://espis.boem.gov/final%20reports/3041.pdf' -o "$D/swss.pdf"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 pymupdf==2.3 pypdf==7.4.2 pillow==13.0.0
+"$P" -m experiments.measured_companion "$D" > "$D/range.log"
+"$P" -I experiments/measured_check.py "$D" "$D/range.log"
+grep -v '^trial ' "$D/range.log"
+```
+
+Expect permutation (1, 2, 0), local minus LATTE 37732 s, 261 cases,
+89 marked, MAE 40.42529 → 41.05364 m. Trial fields are source panel
+(0 top, 1 middle, 2 bottom), local minute, mark, nearer panel, two
+ranges in ascending order, vertical order (+1 agrees, 0 tie), prior
+relative closure, projected and observed relative closure in metres.
+The second script checks retained rows using PDF drawing commands.
+It reports 90 opposite, 74 agreeing and 97 tied vertical orders.
+
+To check the initial Norway exclusion only, use the
+[S23 file](../SOURCES.md#s23-norway-sonar-states) as in
+[shared foraging](#shared-foraging). Expect 1600.74, 1858.46 and
+1808.07 m, well outside the three LATTE depth spans.
+
+```sh
+python3 - "$D/spermwhale_sonar_state_series.csv" <<'PYTHON'
+import csv, sys
+with open(sys.argv[1]) as f:
+    data = list(csv.DictReader(f))
+for k in 'abc':
+    print(max(float(r['depth']) for r in data if r['tagid']=='sw05_199'+k and r['depth']!='NA'))
+PYTHON
+```
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).
