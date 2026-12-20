@@ -259,6 +259,14 @@ On the pinned inputs the blank form should give **350 pending, zero completed pa
 
 The [audio audit](../theories/current/annotation-coverage.md) uses the 47 [WhAM placements](recipient/wham.csv) to check coverage. Follow [the two replay paths](recipient/README.md) to verify the unmarked ascents from the tables or rebuild the audio links from all 1,501 WAVs. The separate [56-clip operator list](recipient/blind-cuts.csv) requires continuous recordings for new ratings.
 
+## Rebuild tagged paired starts
+
+[W03 / W02 check and limits](source-replay.md) · [#139](https://github.com/DenisSergeevitch/whales2human/pull/139). 13/13 tagged pairs matched. On 45 fixed trips sound scored 42 vs 43 for movement, or 40 vs 41 excluding two disputed calls.
+
+```sh
+python3 -I experiments/source_replay.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
 ## Paired starts
 
 ```sh
@@ -592,6 +600,14 @@ P="$D/third-env/bin/python"
 Tested with Python 3.12.3. Without `--audio`, only xlrd is required. The inputs are checked against SHA-256. The original **750** annotation cases give **44.706 → 44.148 ms** against **41.873 ms** for repetition, and **29 of 84** waveform passes. The [label check](../theories/failed/third-click.md#why-we-withdrew-the-birth-encounter-as-a-listener-test) reproduces 640 of 644 birth forecasts from position after a reset and all 644 from timing and row order. With the birth set aside, the remaining 106 cases fall short of the required four dates. The recipient test is inconclusive.
 
 With `--cases`, the final table gives the recording, row numbers, timings in microseconds and displaced cue where available. For May, rows refer to sheet one. The last 20 cases (`sw140a`) are the separate alternate view. They never enter the primary score or its rotation. `within` is the weakest within-call waveform correlation and `margin` is P–B similarity minus the larger of P–A and A–B. Blank cells mean no comparison. No manual reassignment of marks is required.
+
+## Audit preliminary decisions at B1
+
+[T02 check and limits](prefix-audit.md) · [#141](https://github.com/DenisSergeevitch/whales2human/pull/141). 194 candidates vs 174 scored pairs. All retained row IDs match #62.
+
+```sh
+python3 -I experiments/prefix_audit.py "$D"
+```
 
 ## Ongoing trains
 
@@ -2366,6 +2382,77 @@ The attachment replay matched the original detailed output byte for
 byte. These checks use the same recordings. The commands above run
 the published analysis.
 
+## Time to the next buzz
+
+[T-127 result](../theories/failed/search-time.md) · [Plan](search-time-plan.md)
+· [Decision log](search-time-checks.md) · [Analysis](search_time.py)
+
+Run from the root using a fresh external directory. Tested with
+CPython 3.12.13 and NumPy 2.4.6. The script checks the
+[S101B](../SOURCES.md#s101b-buzz-tables) archive digest and reads only
+the buzz CSV. The [S95T](../SOURCES.md#s95t-norway-deployment-clocks)
+and [S101T](../SOURCES.md#s101t-paired-tag-times) attachment labels and
+UTC experiment windows are in the original plan. The default applies
+[recording offsets](../theories/failed/search-time.md#recording-origins)
+before selecting any pair. No manual matching required.
+
+```sh
+D="$(mktemp -d)"
+curl -fLsS --retry 2 'https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1' -o "$D/feed1.zip"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.4.6
+"$P" -I experiments/search_time.py "$D/feed1.zip" --test --details
+"$P" -I experiments/search_time.py "$D/feed1.zip" --test --details --attachment
+"$P" -I experiments/search_time.py "$D/feed1.zip" --compare-clocks > "$D/pairs.csv"
+cmp "$D/pairs.csv" experiments/search-time-pairs.csv
+```
+
+Omit `--test` for 2005 only and `--details` for summaries. Expect
+251 training cases and 50 and 84 test cases. Context and pace losses
+are 1.02043887 and 1.08584651 in training, 2.04953054 and 2.16587545
+on 182, 1.95648492 and 1.97220127 on 186. The superseded
+`--attachment` run gives 2.55306639 and 2.75834081 on 58, then
+1.94858395 and 1.96323553 on 84. Each `trial` line gives source
+keys for B, A, previous B, previous A and next B, then the earlier-order
+flag, uncapped observed wait, H, C, F and opposite forecasts in seconds,
+and C minus F squared log error. Negative means the update hurt.
+Shifts are milliseconds. Groups continue through midnight.
+
+The [comparison CSV](search-time-pairs.csv) joins by B across both
+clocks. It covers the 142 original forecasts and nine additions.
+The first lead uses the original clock. The next two re-time the old
+A end relative to B start and B end, even for lost forecasts. Negative
+means A finished later. The final lead uses the reselected A and
+corrected B start. Exclusions refer to the clock missing that B.
+`no_A` means no end in range and `A_history` means the selected
+sender failed the preceding-buzz or period check.
+
+For a spot check find `sw17_182a_39` and `sw17_182b_32` in the
+CSV's first column. Subtract the preceding start and duration within
+each tag from the current start. The gaps are 2.8 and 471.4 seconds.
+With the corrected 289.2 s lead, the context forecast of 53.777197959
+seconds becomes `(1 + 53.777197959) * (472.4 / 3.8)**0.1 - 1`, or
+87.726 seconds. The next start (a_40) comes after only 1.4 seconds.
+
+To verify all seven origins directly, reuse the [T-119 reader](buzz_clock_check.py)
+on the [S148M archive](../SOURCES.md#s148m-norwegian-minute-records).
+Only this check requires the extra packages.
+
+```sh
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
+"$P" -m pip install rdata==1.1.0 pandas==3.1.2 xarray==2026.12.0
+"$P" -I experiments/buzz_clock_check.py "$D/feed1.zip" "$D/Manuscript_mtab_etab.Rd"
+```
+
+Expect −7200 s on all three 199 tags, −282 s on 182a and +5 s on
+186b, zero elsewhere. A second implementation using decimal UTC times,
+SQL joins and QR least squares reproduced the corrected matches,
+waits, order flags, forecasts and rotation counts. It checked the
+weight bound and the old and new assignments in the comparison CSV.
+These checks use the same observations. The commands run the published
+implementation only.
+
 ## Listener identity
 
 [Plan and Revision 1](listener-identity-plan.md) · [scorer](listener_identity.py) · [check](listener_identity_check.py) · [result](../theories/failed/listener-tempo.md).
@@ -2903,6 +2990,24 @@ separate May reader and enumerated training peers and local ratios
 again. It recovered all 77 primary rows and their four errors.
 A numerical search on each linear interval of each guard set checked
 the exact ceilings. All 24 April assignments were recounted.
+
+## Call endings
+
+[T03](../theories/current/endings.md) asks whether a W01 ending hides a continuing train. [endings_followup.py](endings_followup.py) loads `closing.py` for its eligibility, duplicate removal and peer matching, then measures how soon the same local `Whale` label resumes in the same file. It follows the [plan](endings-followup-plan.md) committed before scoring.
+
+```sh
+python3 -I experiments/endings_followup.py --dominica "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect 115 eligible, 74 forecasts, 71/74 within two and 54 matched. 67 forecasts have a documented follow-up, 65 of them within two. Resumption within 0.3 s gives **0/43 versus 0.00** expected, and within 0.5 s **2/43 versus 1.50**.
+
+[endings_floor.py](endings_floor.py) follows the [floor plan](endings-floor-plan.md). It measures the interval from each call's end to the next start in the same file, by label and for any label. Expect S01 same label **0/3,429** in [0, 0.3 s) and S05 **524/5,628**. Any label gives 138/3,614 and 603/5,616; pairs with tied starts are skipped, 98 of them in S05. S05 `SegmentWhale` is reproduced by overlap order alone ([#159](https://github.com/DenisSergeevitch/whales2human/pull/159)), so its same-label count is not a same-caller figure. [label_order.py](label_order.py) replays that rule on both tables: expect S05 5,730/5,731 as released and 5,731/5,731 with gaps rounded to 1 ns, and S01 1,470/3,840. It also counts overlapping same-label pairs against 20 seeded within-file shuffles: S01 1/3,429 against a mean of 383.0 (351 to 405), S05 0/5,628 against 975.0.
+
+```sh
+python3 -I experiments/label_order.py --dominica "$D/S01/sperm-whale-dialogues.csv" --birth "$D/S05/Haifa_annotations.csv"
+```
+
+[endings_rescore.py](endings_rescore.py) follows the [rescore plan](endings-rescore-plan.md). It replays `closing.py --birth` as annotated, with suspect calls excluded and with each suspect call merged with its single next same-layer call. Expect 79/84, **71/76** and 71/84 within two, and matched 72/76 vs 42.17, **64/68 vs 32.33** and 64/76 vs 42.17.
 
 ## Third pulse energy
 
