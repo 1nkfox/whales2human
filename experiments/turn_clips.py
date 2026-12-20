@@ -28,6 +28,7 @@ def retrieve(paths, raw):
         durations[round(FS * float(r["Duration"])) + FS].append(k)
     tally = Counter()
     hits = []
+    stage = defaultdict(int)
     for n, path in paths.items():
         rate, x = read(path)
         if rate != FS or x.shape[1] != 2 or x.dtype != np.int16:
@@ -36,6 +37,7 @@ def retrieve(paths, raw):
         power = uniform_filter1d((sig**2).sum(axis=1), 24)
         floor = 100 * np.median(power)
         for k in (q for b in (-1, 0, 1) for q in durations[len(x) + b]):
+            stage[k] = 1
             r = raw[k]
             gaps = [float(r.get(f"ICI{i}") or 0) for i in range(1, int(r["nClicks"]))]
             if len(gaps) < 3 or min(gaps) < 0.015:
@@ -47,6 +49,7 @@ def retrieve(paths, raw):
             trials = [arrival(power, floor, p) for p in (stamps, reverse, rotated)]
             key = tuple(t is not None for t in trials)
             tally[key] += 1
+            stage[k] = 3 if key[0] else 2
             if key == (True, False, False) and n != 1301:
                 hits.append((k, n, stamps[:3], trials[0][:3]))
     rs, ns = (Counter(t[i] for t in hits) for i in (0, 1))
@@ -58,7 +61,9 @@ def retrieve(paths, raw):
         len(found),
         dict(Counter(raw[k]["Tag"] for k in found)),
     )
-    return found
+    for k in found:
+        stage[k] = 4
+    return found, stage
 
 
 def delay(sig, t):
@@ -100,18 +105,29 @@ def measure(root, raw, events, agreement, example=False):
     digest = sha256(b"".join(sha256(path.read_bytes()).digest() for path in paths.values()))
     if digest.hexdigest() != (PAIR if example else BLOCK):
         raise ValueError("Check S07 files against the pinned revision")
-    found = retrieve(paths, raw)
+    found, stage = retrieve(paths, raw)
+    if events:
+        gate = Counter((min(stage[e.current.row], stage[e.previous.row]), e.cue > 0.20) for e in events)
+        print("clip gates (0 no match, 1 short, 2 weak, 3 ambiguous, 4 pass) by large", dict(gate))
     pairs = [
         (e.current.row, e.previous.row, e.cue)
         for e in events
         if e.current.row in found and e.previous.row in found
     ]
     if example:
-        pairs = [(201, 200, None)]
+
+        def pulse(k):
+            return median(float(raw[k][f"IPI{j}"]) for j in (1, 2, 3))
+
+        print("S59 change, uncapped ms", round(abs(pulse(201) - pulse(200)), 7))
+        pairs = [(201, 200, min(0.5, round(abs(pulse(201) - pulse(200)), 7)))]
     used = sorted({k for i, j, _ in pairs for k in (i, j)})
-    readings = {k: opening(paths[n], s, w, k in (200, 201)) for k in used for n, s, w in [found[k]]}
+    readings = {}
+    for k in used:
+        n, s, w = found[k]
+        readings[k] = opening(paths[n], s, w, k in (200, 201))
     print("clip pairs", len(pairs), "distinct calls", len(used))
-    values = {}
+    values = [{}, {}]
     for col, name in enumerate(("1–8", "2–5")):
         data, stereo = [], []
         for i, j, c in pairs:
@@ -120,10 +136,25 @@ def measure(root, raw, events, agreement, example=False):
             z = abs(int(a[:, col].sum() - b[:, col].sum())) / 240
             sides = abs(a[:, col] - b[:, col]) / 120
             shifts = (abs(median(u) - median(v)), abs(u[0] - u[2]), abs(v[0] - v[2])) if u and v else None
-            print("clip", name, i, j, found[i][0], found[j][0], c, z, *sides, "lags", u, v, shifts)
-            if col == 0:
-                values[i] = min(0.5, z)
-            if c is not None:
+            print(
+                "clip",
+                name,
+                i,
+                j,
+                found[i][0],
+                found[j][0],
+                "S59 capped",
+                c,
+                "envelope",
+                z,
+                *sides,
+                "lags",
+                u,
+                v,
+                shifts,
+            )
+            values[col][i] = min(0.5, z)
+            if not example:
                 data.append((raw[i]["REC"], c, min(0.5, z)))
                 stereo.append((min(sides) <= 0.2 < max(sides), abs(sides[0] - sides[1])))
         if data:

@@ -3,8 +3,8 @@ import argparse
 import csv
 from collections import Counter, defaultdict
 from pathlib import Path
-from statistics import median, mean
 from runpy import run_path
+from statistics import mean, median
 from types import SimpleNamespace
 
 import numpy as np
@@ -202,13 +202,74 @@ def peers(events, calls, refs, raw):
             readings.extend(rows)
             daily.append(agreement(rows)[2:4])
             values.update(d)
+    print(
+        "paired rows",
+        len({c.row for e in events if e.current.row in values for c in (e.current, e.previous)}),
+    )
     print("date means", *np.mean(daily, axis=0))
     print("without April cluster", *agreement([r for r in readings if r[0][0] != raw[3551]["REC"]]))
     return values
 
 
-def sensitivity(events, tag_values, audio_values):
-    """What could correcting only the held-out contrast buy? No future-aware refitting."""
+def refit_bound(base, y, test, cues):
+    """Upper bound on the gain of *any* refit using contrasts in the measured ranges."""
+    train = ~test
+    n = sum(train)
+    center = base[train].mean(axis=0)
+    scale = base[train].std(axis=0)
+    x = (base - center) / np.where(scale > 1e-12, scale, 1.0)
+    # H maps a training response to its ridge fit on all rows, with an unpenalized mean.
+    h = 1 / n + x @ np.linalg.solve(x[train].T @ x[train] + 10 * np.eye(x.shape[1]), x[train].T)
+    ylog = np.log1p(y[train])
+    f = h @ ylog
+    residual = ylog - f[train]
+    radius = np.ptp(cues, axis=0) / 2
+    mid = cues.min(axis=0) + radius
+    u, v = mid[train], radius[train]
+
+    def k(z):
+        # The penalty on the raw slope is 10 times the *training* variance.
+        return z - h[train] @ z + 10 / n * (z - z.mean())
+
+    numerator = u @ residual
+    delta = v @ abs(residual)
+    ku = k(u)
+    d = u @ ku
+    spread = 2 * (v @ abs(ku))
+    den = np.array([d - spread, d + spread + (1 + 10 / n) * (v @ v)])
+    if den[0] <= 0:
+        raise ValueError("No positive denominator bound")
+    slopes = np.array([numerator - delta, numerator + delta])[:, None] / den
+    grid = np.linspace(slopes.min(), slopes.max(), 257)
+
+    # Every test row shares one slope bin. Enlarge each prediction interval
+    # to include all four products of a bin endpoint and a residual endpoint.
+    r = mid[test] - h[test] @ u
+    width = radius[test] + abs(h[test]) @ v
+    ends = grid[:, None] * (r - width), grid[:, None] * (r + width)
+    low, high = np.minimum(*ends), np.maximum(*ends)
+    a = np.expm1(f[test] + np.minimum(low[:-1], low[1:])).clip(0, 540)
+    b = np.expm1(f[test] + np.maximum(high[:-1], high[1:])).clip(0, 540)
+    floor = abs(y[test] - np.clip(y[test], a, b)).mean(axis=1).min()
+    gain = abs(y[test] - np.expm1(f[test]).clip(0, 540)).mean() - floor
+
+    # Check the factorization against the original full fit, including mixed endpoints.
+    rng = np.random.default_rng(20261220)
+    mixed = [mid + radius * rng.choice([-1, 1], len(mid)) for _ in range(100)]
+    mixed += [mid + radius * rng.uniform(-1, 1, len(mid)) for _ in range(100)]
+    for z in [*cues, mid, mid - radius, mid + radius, *mixed]:
+        fitted, beta = turn.ridge(np.column_stack((base, z)), y, train, test)
+        t = z[train]
+        slope = t @ residual / (t @ k(t))
+        rebuilt = np.expm1(f[test] + slope * (z[test] - h[test] @ t)).clip(0, 540)
+        np.testing.assert_allclose(slope, beta, atol=1e-9, rtol=0)
+        np.testing.assert_allclose(rebuilt, fitted, atol=1e-9, rtol=0)
+        assert grid[0] - 1e-9 <= slope <= grid[-1] + 1e-9 and abs(y[test] - fitted).mean() >= floor - 1e-9
+    return float(gain)
+
+
+def sensitivity(events, tag_values, audio_values, narrow):
+    """Contrast corrections in fixed fits, then separate sensitivity to retraining."""
     days = np.array([e.tag for e in events])
     y = np.array([e.turn for e in events])
     base = np.array([e.baseline for e in events])
@@ -237,14 +298,33 @@ def sensitivity(events, tag_values, audio_values):
     assert np.all(best <= original + 1e-10)
     print("original error", turn.average(errors, days), turn.average(original, days))
     print("set, n, savings with observed alternatives, perfect covered inputs, perfect all")
-    for label, d in (("tag", tag_values), ("clips", audio_values), ("union", tag_values | audio_values)):
-        if not d:
-            continue
+
+    def contrasts(d):
+        return np.array([d.get(e.current.row, e.cue) for e in events])
+
+    def report(label, d):
         changed = np.array([e.current.row in d for e in events])
-        values = np.array([d.get(e.current.row, e.cue) for e in events])
+        values = contrasts(d)
         alt = abs(predict(values, all_rows) - y)
         scores = [errors - v for v in [alt, np.where(changed, best, original), best]]
         print(label, len(d), *(f"{turn.average(s,days):.9f}" for s in scores))
+        return changed, scores
+
+    joint = tag_values | audio_values
+    if audio_values:
+        report("tag", tag_values)
+        report("clips", audio_values)
+    changed, scores = report("union" if audio_values else "tag", joint)
+    print("covered large", sum(changed & (x[:, -1] > 0.2)), "of", sum(x[:, -1] > 0.2))
+    if narrow:
+        cues = np.array([x[:, -1], contrasts(joint), contrasts(tag_values | narrow)])
+        print("contrasts that can move", sum(np.ptp(cues, axis=0) > 0))
+        for name, z in zip(("1–8", "2–5"), cues[1:]):
+            fit = turn.folds(np.column_stack((base, z)), y, days)
+            gain = errors - abs(fit - y)
+            print("refit", name, turn.average(gain, days), turn.by_date(gain, days))
+        limits = {s: refit_bound(base, y, days == s, cues) for s in turn.DEVELOP}
+        print("refit bound", mean(limits.values()), limits)
     for day in np.unique(days):
         keep = days != day
         err = abs(turn.folds(base[keep], y[keep], days[keep]) - y[keep])
@@ -277,8 +357,8 @@ def main():
     refs = turn.read_calls(turn.checked(root, turn.S01), TAGS)
     events = [e for tag in turn.DEVELOP for e in turn.cases(root, tag, calls[tag], refs[tag])]
     tag_values = peers(events, calls, refs, raw)
-    audio_values = sibling("turn_clips.py").measure(root, raw, events, agreement) if args.audio else {}
-    sensitivity(events, tag_values, audio_values)
+    audio = sibling("turn_clips.py").measure(root, raw, events, agreement) if args.audio else ({}, {})
+    sensitivity(events, tag_values, *audio)
 
 
 if __name__ == "__main__":
