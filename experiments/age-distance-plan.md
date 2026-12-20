@@ -66,3 +66,27 @@ acoustic locators, inspect exceptions and log changes before rescoring.
 
 Planned replay from the root with external inputs:
 `python3 -I experiments/age_distance.py "$D/birth.pdf" "$D/Haifa.csv" --details`.
+
+## Before scoring · reading the time axis
+
+Figure 4E prints rounded minute labels. Its ticks are not exact
+whole minutes (23, 25, 27, 28 at nearly equal spacing). Anchor the
+first visible point of each stretch to the first corresponding
+visible marker on Figure S8D's linear clock as read in
+[T-237](newborn-contact-plan.md). Use the common scale from the
+first stretch and check all other times. Use the closed span of
+plotted points in each stretch for the grid. Closest mark per whale,
+earlier on ties. Ignore missing rows. Define "already closing"
+as a reduction in young minus older distance over the history.
+Report the count with both whales observed at exactly the same
+sample indices. Omit each individual from the existing comparisons
+without replacing it or reapplying the two-per-class floor.
+
+Also report the primary rule with each acoustic origin shifted
+together by every integer second from −60 to +60. These reissue
+the rule under other clocks, whereas the primary keeps its specific
+cues even if their true lead varies. Inspect the short lead the same
+way. Shifts and shorter leads test sensitivity, never select a clock.
+Recheck removing the pilot-whale encounter minute (24:32 after
+delivery, Aluma et al.) and test timing shifts of the video grid.
+No contact values used, no joined score seen.
