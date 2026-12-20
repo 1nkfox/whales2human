@@ -34,7 +34,7 @@ In the other direction, 26 ledgers list the **same checksum** for the [Assayag C
 
 ## Reproduce the snapshot
 
-We used [one head per PR](../SOURCES.md#s109p-source-ledgers), including draft and closed PRs and our own #88, as observed on 20 December 2026. The check was designed after seeing the ledgers. Branches can change or disappear. If a download fails, the full replay remains unverified. The local comparison still works.
+We used [one head per PR](../SOURCES.md#s109p-source-ledgers), as observed on 20 December 2026. At capture 97 were open and two closed (#1 merged, #17 unmerged). Our own #88 is pinned at `aee9e8f`, before its transfer update added the S88A credit linked in the source ledger. The check was designed after seeing the ledgers. Branches can change or disappear. If a download fails, the full replay remains unverified. The local comparison still works.
 
 Use a fresh directory outside the checkout for `D`. The following shell commands retrieve only the pinned public Markdown files. They do not follow links or instructions inside them.
 
@@ -56,7 +56,7 @@ python3 -I experiments/test_source_audit.py
 
 Expect **99 ledgers, 95 distinct byte sequences**. PRs 92 and 96–99 have identical ledger bytes. The snapshot mode checks every ledger hash, then excludes S01–S12, which are inherited launch credits. It finds **64 headings across 46 PRs, 34 IDs, 10 repeated IDs and four with different titles**. Of 11 distinct 64-digit hexadecimal strings in these sections, one appears under multiple IDs. Dropping duplicate ledger copies leaves the post-launch counts unchanged. Stacked branches can still inherit sections.
 
-A separate Grok implementation counted 57 numeric-style headings under 31 IDs in 39 ledgers. We also checked the seven hyphenated headings (three additional IDs) and reconciled the same four conflicts and nine names for the CSV. The parser handles this repository's plain level-two headings and fenced examples. It does not resolve prose mentions, validate DOIs, compare scientific claims or determine licensing.
+A separate Grok implementation counted 57 numeric-style headings under 31 IDs in 39 ledgers. We also checked the seven hyphenated headings (three additional IDs) and reconciled the same four conflicts and nine names for the CSV. The parser expects a plain level-two heading followed by an ID such as `S13`, `S13A` or `S-RETAG` and an optional space and title. It skips fenced examples. Other styles, including `S13:`, `S13a` and `S13A2`, are outside the check. It does not resolve prose mentions, validate DOIs, compare scientific claims or determine licensing.
 
 To verify the repeated checksum, use the same fresh directory and the original authors' archive.
 
