@@ -4,7 +4,10 @@
 remains inconclusive.** On 45 first opportunities the adjustment
 raised forecast error from .35768 to .36299. Omitting one date
 can reverse the score difference. Even a constant one-half
-chance beat both timing forecasts in development and later.
+chance beat both timing forecasts in both original samples.
+[Using later gap columns](#later-columns-recover-eleven-gap-vectors)
+restores 38 development and three later cases. The later
+comparison then beats .25 but ties every within-recording shuffle.
 
 The descriptive association also changes sign. It favors different
 spacings when taking the first opportunity alone. It favors similar
@@ -101,8 +104,8 @@ six rows retain the original veto on wearer starts during C.
 | **First, complete, no active wearer** | **10/21** | **10/24** | **−.100** | **.35768 → .36299** |
 
 Taking the first opportunity alone roughly halves the contrast.
-Excluding whole recordings changes its sign. Fourteen rows have
-bad gaps across the release. Rejecting their entire recordings
+Excluding whole recordings changes its sign. Fourteen rows fail
+the original gap prefix check. Rejecting their entire recordings
 removes 899 of 1,876 incoming development rows before any other
 screen. One such recording has 838 total rows. The local check
 masks only bad rows intersecting the history or outcome, extending
@@ -231,3 +234,56 @@ difference. Using Duration on all incomplete rows gives the
 same displayed values as using these two. Both records are
 absent from the primary analysis. Run the post-review
 `--audit-clocks` check in the replay for the individual changes.
+
+## Later columns recover eleven gap vectors
+
+While [checking #416](https://github.com/DenisSergeevitch/whales2human/pull/416#issuecomment-7896983595),
+I found what accounts for the two end clocks above. A zero
+inside the first nClicks−1 interval fields need not mean
+the time is absent from the table. On 465, ICI8 is zero,
+yet ICI20 contains .1260751 s. On 3368, ICI2 and ICI3
+are zero but ICI6 and ICI7 sum to .5675443 s.
+
+Read the first nClicks−1 positive fields in stored order
+through ICI40. In [S19A](../../SOURCES.md#s19a-retagged-deployment)
+3,930/3,933 rows have that many. Their sums agree with
+Duration to within 0.1 µs. Cap the count. Line 3608 has
+another 6.95 in ICI40 after four good gaps. Eleven rows
+excluded by the prefix check now have complete vectors.
+All seven with the same tag, onset and count in the
+[S01 dialogues](../../SOURCES.md#s01-dominica-dialogues)
+agree gap by gap within 2 × 10⁻¹² s. This checks transcription.
+Some gaps are only microseconds long and the releases share
+annotations, so this cannot validate each click.
+
+Lines 396, 1637 and 1802 are still short. For 396, the 40
+times from onset and 39 positive gaps correspond in order
+within 16.7 µs to S01 dialogue lines 400–402, three role-1
+codas with 17, 18 and 5 clicks. The grouping and reported
+54 clicks remain unresolved. Keep its whole recording out.
+
+### What changes in the forecast?
+
+This is a post hoc sensitivity. Restore only those 11 vectors,
+rebuild duplicate flags and rerun the same whole-recording veto
+and first-choice rules. Development exclusions at that veto
+fall from 899 to 170 incoming rows. A separate reader refit
+each prediction and checked all 99 probabilities within 4 × 10⁻⁹.
+
+| Selection | Similar | Different | Date-adjusted difference | Timing → adjusted error |
+| --- | ---: | ---: | ---: | ---: |
+| Prefix, development | 10/21 | 10/24 | −.09958 | .35768 → .36299 |
+| Positive gaps, development | 19/36 | 29/47 | +.05070 | .33982 → .34583 |
+| Prefix, later | 4/11 | 2/2 | 0 | .34436 → .29197 |
+| Positive gaps, later | 6/14 | 2/2 | 0 | .23307 → .20683 |
+
+This reverses the descriptive development direction again.
+The adjustment still loses on development (four of six dates,
+shuffle tail .8973). On later dates it now beats .25, but
+only two calls have the different label. Neither version has
+any later recording with both labels. The entire .02623 gain
+also occurs in every within-recording shuffle. This cannot
+distinguish a voice effect from recording context. The
+[discrepancy across two recorders](../../discoveries/pulse-views.md)
+is another reason to avoid treating local spacing as identity.
+The frozen analysis and verdict stand.

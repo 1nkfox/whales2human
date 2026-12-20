@@ -45,7 +45,7 @@ def read(path, pin):
         yield from csv.DictReader(stream)
 
 
-def load(folder):
+def load(folder, recover=False):
     dates, votes, records = {}, defaultdict(Counter), defaultdict(list)
     for row in read(folder/"DominicaCodas.csv", S01):
         d, m, y = row["Date"].replace("/", "-").split("-")
@@ -56,6 +56,12 @@ def load(folder):
             votes[tag][dates[row["codaNUM2018"]]] += 1
         gaps = tuple(float(row.get(f"ICI{k}") or 0) for k in range(1, int(row["nClicks"])))
         gaps = tuple(g if isfinite(g) else 0. for g in gaps)
+        if recover and 0 in gaps:
+            tail = [float(row[f"ICI{k}"]) for k in range(1, 41)]
+            positive = tuple(v for v in tail if v > 0)[:len(gaps)]
+            if len(positive) == len(gaps) and abs(sum(positive)-float(row["Duration"])) < 1e-7:
+                print("restored", i, len(gaps), round(sum(positive)-sum(gaps), 8))
+                gaps = positive
         ipi = tuple(float(row[f"IPI{k}"] or "nan") for k in range(1, 41))
         t = float(row["TsTo"])
         records[tag, row["REC"]].append(
@@ -237,11 +243,12 @@ if __name__ == "__main__":
     ap.add_argument("folder", type=Path)
     ap.add_argument("--later", action="store_true")
     ap.add_argument("--audit-clocks", action="store_true")
+    ap.add_argument("--recover", action="store_true")
     args = ap.parse_args()
     if args.audit_clocks:
         clock_check(args.folder)
         raise SystemExit
-    data = load(args.folder)
+    data = load(args.folder, args.recover)
     for name in ("audit", "first", "strict", "eligible"):
         sample = cases(*data, name)
         score(sample, name, args.later, detail=name == "first")

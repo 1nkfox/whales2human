@@ -1414,6 +1414,11 @@ P="$D/env/bin/python"
 "$P" -I experiments/first_voice.py "$D" --later > "$D/later.log"
 "$P" -I experiments/first_voice_check.py "$D" "$D/dev.log" "$D/later.log"
 "$P" -I experiments/first_voice.py "$D" --audit-clocks
+curl -fLsS --retry 2 https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/sperm-whale-dialogues.csv"
+"$P" -I experiments/first_voice_gaps.py "$D"
+"$P" -I experiments/first_voice.py "$D" --recover > "$D/positive.log"
+"$P" -I experiments/first_voice.py "$D" --recover --later > "$D/positive-later.log"
+"$P" -I experiments/first_voice_check.py "$D" "$D/positive.log" "$D/positive-later.log" --recover
 grep -v '^trial ' "$D/dev.log" "$D/later.log"
 ```
 
@@ -1426,6 +1431,9 @@ reader gives hits and totals for similar then different, date-adjusted
 difference and six errors for timing, adjustment, always subtract,
 always add, .5 and .5 with adjustment. It verifies all 58 first
 choices and checks that line 396 excludes its whole recording.
+The optional positive-gap sensitivity also needs S01 dialogues.
+Expect 3,930 count-complete rows and a second check of 83 and 16
+predictions. All source line numbers count the header as one.
 
 ## Bottom pressure test
 

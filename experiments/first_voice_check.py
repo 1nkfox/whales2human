@@ -14,7 +14,7 @@ import numpy as np
 from scipy.special import expit
 
 
-def inputs(root):
+def inputs(root, recover=False):
     with (root/"DominicaCodas.csv").open(encoding="utf-8-sig") as f:
         dates = {r["codaNUM2018"]: datetime.strptime(r["Date"].replace("/", "-"), "%d-%m-%Y")
                  .strftime("%Y%m%d") for r in csv.DictReader(f)}
@@ -29,6 +29,12 @@ def inputs(root):
             by_tag[tag].append(i)
             recs[tag, r["REC"]].append(i)
             gaps = [float(r.get(f"ICI{j}") or 0) for j in range(1, int(r["nClicks"]))]
+            if recover:
+                valid = [Decimal(r[f"ICI{j}"]) for j in range(1, 41)
+                         if Decimal(r[f"ICI{j}"]) > 0][:len(gaps)]
+                assert abs(sum(valid)-Decimal(r["Duration"])) < Decimal("1e-7")
+                if len(valid) == len(gaps):
+                    gaps = list(map(float, valid))
             ipi = [float(r[f"IPI{j}"] or 0) for j in range(1, 41)]
             good = [v for v in ipi if np.isfinite(v) and v > 0 and v != 65535]
             exact = [Decimal(r[f"IPI{j}"]) for j in range(1, 41)
@@ -170,8 +176,22 @@ if __name__ == "__main__":
     ap.add_argument("folder", type=Path)
     ap.add_argument("dev", type=Path)
     ap.add_argument("later", type=Path)
+    ap.add_argument("--recover", action="store_true")
     args = ap.parse_args()
-    data = inputs(args.folder)
+    data = inputs(args.folder, args.recover)
+    if args.recover:
+        r, recs, *_ = data
+        assert [i for i in r if r[i]["bad"]] == [396, 1637, 1802]
+        print("retained as incomplete", 396, 1637, 1802)
+        print("excluded nonwearers", sum(r[i]["role"] == "0.0" for ix in recs.values()
+                                         if any(r[j]["bad"] for j in ix) for i in ix))
+        main = choices(data, True, "primary")
+        compare(main, False, args.dev)
+        compare(main, True, args.later)
+        later = [v for v in main if v[0] >= "20150401"]
+        print("later mixed recordings", sum(len({v[4] for v in later if v[-1] == rec}) > 1
+                                             for rec in {r[-1] for r in later}))
+        raise SystemExit
     for first, clean in product((False, True), ("parent", "whole", "local")):
         print("first, mask", first, clean)
         items = choices(data, first, clean)
