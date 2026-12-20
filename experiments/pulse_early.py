@@ -5,7 +5,7 @@ import sys
 
 import numpy as np
 from scipy.ndimage import uniform_filter1d
-from scipy.signal import butter, sosfilt
+from scipy.signal import butter, resample_poly, sosfilt
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pulse_path import BAND, inputs, locate, predict, slide, snippet
@@ -38,6 +38,20 @@ def agreement(waves, starts, extra):
                      weakest(extra, -1)])
 
 
+def fractional(waves, starts):
+    """Allow a common 1–7 ms gap and independent ±20 µs jitter on a 1 µs grid."""
+    curves = []
+    for y, s in zip(waves, starts):
+        block = resample_poly(y[s:s+800], 10, 1)
+        # Sample each 60-point window at the original rate, varying its origin.
+        windows = np.lib.stride_tricks.sliding_window_view(block, 591)[680:6721, ::10]
+        ref = snippet(y, s)
+        norm = np.linalg.norm(windows, axis=1)*np.linalg.norm(ref)
+        corr = abs(windows @ ref)/np.maximum(norm, 1e-18)
+        curves.append(np.lib.stride_tricks.sliding_window_view(corr, 41).max(axis=1))
+    return np.min(curves, axis=0).max()
+
+
 def challenge(bands, t, first, lag, extra, counts):
     """After scoring, allow the common gap to vary freely in either sign."""
     starts = t+np.r_[0, first]
@@ -59,7 +73,8 @@ def challenge(bands, t, first, lag, extra, counts):
     if second is None or min(second-first) < 5 or max(abs(second-first-extra)) > 2:
         return
     counts[2] += 1
-    print("case", t, lag, extra, *first, *second, *[f"{x:.6f}" for x in weak+free])
+    fine = [fractional(waves, starts) for waves in bands]
+    print("case", t, lag, extra, *first, *second, *[f"{x:.6f}" for x in weak+free+fine])
 
 
 def measure(data, depth, details, stress):
