@@ -104,3 +104,35 @@ Check directly with decimal arithmetic. Require a surviving counterexample
 for a timing exclusion, otherwise leave it unresolved. A shared schedule or
 adjustment to an earlier cue remains possible either way. Compare with the
 original scored returns, which by design start after A5. Do not pool them.
+
+## Does the cue add anything over prior motion?
+
+[S06 v2](../SOURCES.md#s06-depth-and-posture) is accessible through the whole
+archive. The S01 forecasts and gaps in support above are known. File metadata,
+the launch reports and related PRs have been seen, but no motion-adjusted
+score. This is a post hoc rival-explanation check on the **same** returns.
+An animal's posture and dive phase may shape both calls. Use the tag as a
+proxy for the recipient's activity, conditional on the role assignment.
+
+Keep the original two samples, pre-cue features, date folds, ridge penalty,
+Brier comparisons and support rules. Add to **both** forecasts the tag's
+depth, vertical speed, pitch and pitch change measured before the incoming
+first click. Following [W02](../discoveries/dive.md) and
+[F02](../theories/failed/descent-command.md), take trailing five-sample
+medians of pressure and pitch ending at floor(10 × (onset − 1 s)) and
+50 samples earlier, on the tag clock with index zero at zero seconds.
+Use the later depth and pitch, depth difference divided by five and pitch
+difference. Require finite history from the earlier window through the later
+one, exclude the first sample and require tag coverage through B5 before
+the same release cutoffs as dive.py. Verify every tag hash. List losses of
+coverage and rerun the original fits on exactly the covered subset.
+Use --tags with the seven primary files. Print every forecast with --details,
+date losses, sign flips, and gains after deleting and refitting each date.
+Independently reselect, extract motion and solve for the probabilities.
+
+Expect a positive gain of at least .01 if the split cue offers material
+information beyond activity. Reversal or loss of the gain when dropping a
+date challenges that interpretation. Keep the original verdict if support
+is insufficient, regardless of gain. No alternate settings or new outcomes.
+The physical path, clock alignment and local role convention are assumptions.
+Processed tag series can have filter lag. No source assignment by movement.
