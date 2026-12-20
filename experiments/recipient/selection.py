@@ -24,9 +24,14 @@ def clock(t):
     return f"{cs//360000:02d}:{cs//6000%60:02d}:{cs//100%60:02d}.{cs%100:02d}"
 
 
+def recording_date(tag):
+    year = 2000 + int(sensor_name(tag)[2:4])
+    return date(year, 1, 1) + timedelta(days=int(tag[:3])-1)
+
+
 def append_windows(windows, tag, cuts, stop):
     name = sensor_name(tag)
-    day = date(2000 + int(name[2:4]), 1, 1) + timedelta(days=int(tag[:3])-1)
+    day = recording_date(tag)
     for a, b in cuts:
         windows.append(dict(window_id=f"R{len(windows)+1:03d}", recording_date=day, tag=tag,
                             sensor_file=name, start_seconds=a/S, end_seconds_exclusive=b/S,

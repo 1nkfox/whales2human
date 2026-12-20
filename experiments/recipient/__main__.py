@@ -11,8 +11,22 @@ from comparison import clock, reference
 from forecast import EARLY, LATE, EXTRA, SEC as S, dialogues, sensor
 from movement import evaluate, exits, runs
 from review import make, write
-from selection import append_windows, audit_tag, schedule, summary
+from selection import append_windows, audit_tag, recording_date, schedule, summary
 from timing import paired, project
+
+
+def by_date(tags, exits_kept, dives):
+    """Keep the all-minute count separate from the depth-matched subset."""
+    table = []
+    for tag in tags:
+        day = [r for r in dives if r["tag"] == tag]
+        timing = paired(day, "any_30m")
+        depth = paired(day, "depth")
+        table.append(dict(date=recording_date(tag), tag=tag,
+                          exits=sum(r["tag"] == tag for r in exits_kept), reached=len(day),
+                          before=timing.get("first"), after=timing.get("second"),
+                          paired=depth["n"], down=depth.get("second"), up=depth.get("first")))
+    return table
 
 
 def panel(root, groups, tags, keys, out=None, trim=False):
@@ -65,6 +79,7 @@ def panel(root, groups, tags, keys, out=None, trim=False):
             write(out / (target + ".csv"), predictions)
 
     if out:
+        write(out / "daily.csv", by_date(tags, rows, dives))
         write(out / "exits.csv", rows)
         write(out / "excluded.csv", omitted)
         write(out / "yield.csv", yields["expanded"])
