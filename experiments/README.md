@@ -528,6 +528,40 @@ two chances of 1/5 each. A single observed overlap gives a ratio of
 endpoints, occupied-track sets and the same random uniforms matched
 the four distributions and threshold counts.
 
+## Background tempo
+
+[Plan](background-tempo-plan.md) · [Results and checks](../theories/failed/background-tempo.md)
+· [Code](background_tempo.py). Use Python 3.11+ (tested with
+3.14.8). Set D to an external directory containing [S04](../SOURCES.md#s04-may-recordings)
+under S04 as in [Other recordings](#other-recordings). For
+`--audio` add [matching FLACs](early-audio.sha256) for sw140a
+2, 3, 15, 16, sw140b 11, 12, 13, 25 and sw143a 2, 3, 5, 7.
+From the root retrieve [S01](../SOURCES.md#s01-dominica-dialogues)
+and [S19A](../SOURCES.md#s19a-retagged-deployment).
+
+```sh
+mkdir -p "$D/S01"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -m venv "$D/tempo-env"
+"$D/tempo-env/bin/python" -m pip install numpy==2.5.5 xlrd==2.0.2 scipy==1.18.1 soundfile==0.14.0
+"$D/tempo-env/bin/python" -m experiments.background_tempo "$D" --details --audio
+```
+
+All inputs verified against hashes. Expect 1,018 pairs for #269
+and 897 distinct targets, then 487 and 133 wearer starts. Omit
+`--audio` and add `--dev` for S01 alone. Loss columns give Repeat,
+Own, Latest, Older, Background and the retrospective constant.
+The rotatable subset also gives average rotated error. `case`
+prints date, file, target row, A and B row lists (including header,
+ordered by onset), observed log tempo, first five predictions and
+squared error of Latest minus that of Background. `audio` prints
+file, earlier A row, B target, whether B sped up, same saving,
+within and across similarities and status, or weak. Join pass
+lines to cases by file and target. Average their savings by day,
+then repeat without keys listed as `contested`. Expect 15 and
+12 cases. No manual annotation required.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).

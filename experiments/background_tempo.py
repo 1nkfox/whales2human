@@ -88,6 +88,7 @@ class Call:
     role: int
     marks: list
     blocked: bool = False
+    contested: bool = False
 
     @property
     def t(self):
@@ -148,6 +149,11 @@ def read(root, dev):
             if (len(gaps) < 2 or not 0 < min(gaps) <= max(gaps) <= S
                     or any(j != c.row and abs(t-c.t) <= 2*MS for t, j in marks)):
                 c.blocked = True
+            if day.startswith("2018"):
+                c.contested = any(j != c.row and abs(u-t) <= 2*MS for t, j in marks for u in c.marks)
+                if c.role == 1 and any(z.role == 1 and z is not c and
+                                       max(c.t, z.t) <= min(c.marks[-1], z.marks[-1]) for z in calls):
+                    c.contested = True
         yield day, rec, sorted(calls, key=lambda c: (c.t, c.row))
 
 
@@ -278,6 +284,8 @@ def report(train, cases, details, root, refit=False):
             print("case", c.day, c.rec, c.target.row, ",".join(str(k.row) for k in c.a),
                   ",".join(str(k.row) for k in c.b), c.target.tempo, *preds[i], gains[i])
         if root and c.day.startswith("2018"):
+            if any(k.contested for k in c.a+c.b+[c.target]):
+                print("contested", c.rec, c.target.row)
             older = c.a[-2]
             for k in (older, c.target):
                 data[c.day, c.rec][k.row] = (k.role == 1, k.marks)
