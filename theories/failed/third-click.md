@@ -81,7 +81,7 @@ This gives **5,731 of 5,731** labels and reproduces **all 644** original birth p
 | One plus number of active calls, counting touches | 5,493 / 5,731 |
 | Maximum rule, reversing row order for equal starts | 5,542 / 5,731 |
 
-Rows 639 and 4091 are the two strict-overlap misses. The code rounds starts and each interval to nanoseconds for stable arithmetic. That precision does not describe the recorder. Rounding the two endpoints to microseconds also recovers every label. Retaining every decimal digit gives one miss, row 4091. The sum for row 4089 falls short of that start by 2 × 10⁻¹⁵ seconds in the CSV. We checked the recording, number and start fields against the journal supplement. A separate longest-path calculation on the timings also reproduced every number.
+Rows 639 and 4091 are the two strict-overlap misses. The code rounds starts and each interval to nanoseconds for stable arithmetic. That precision does not describe the recorder. Rounding the two endpoints to microseconds also recovers every label. Retaining every decimal digit gives one miss, row 4091. The sum for row 4089 falls short of that start by 2 × 10⁻¹⁵ seconds in the CSV. We checked the recording, label, start and interval fields against the journal supplement. A separate longest-path calculation on the timings also reproduced every number.
 
 **Availability matters.** Recompute the numbers using only the marks up to B2, ending each call at its latest mark so far. B's number changes in 13 of 644 cases. In rows 176/177, B begins at 252.064375 s and B2 arrives at 252.212375 s. The preceding call's last mark so far was at 252.047075 s, before B began. Its next mark at 252.302475 s extends it across B's start, changing B's reconstructed number from 1 to 2. Without the later mark both A and B would be numbered 1 in this example, so even the different-label eligibility check would change. This is a retrospective reconstruction. It does not prove that a particular detector used future information.
 
@@ -101,7 +101,7 @@ Could the original failure be peculiar to those seven dates? We committed the [t
 | [8 Jul 2023](../../SOURCES.md#s05-birth-encounter) | 644 | 53.53 | 50.17 | 48.37 | 371 |
 | **Equal dates** | **750** | **44.71** | **44.15** | **41.87** | **418** |
 
-**One encounter changes the sign.** The birth supplied 644 label-based cases on one date. Without it, the adjustment raised error from 41.76 to 42.14 ms. Across the four date omissions, savings ranged from −0.38 to +1.11 ms. This is a sensitivity range, not a confidence interval. On 716 cases with a same-recording, same-direction shift, the real pairing missed by 42.63 ms and the displaced one by 41.80 ms. On the 643 cases clear of the specified collisions the adjustment saved 1.30 ms, still below target.
+**One encounter changes the sign.** The birth supplied 644 label-based cases on one date. Without it, the adjustment raised error from 41.76 to 42.14 ms. Across the four date omissions, savings ranged from −0.38 to +1.12 ms. This is a sensitivity range, not a confidence interval. On 716 cases with a same-recording, same-direction shift, the real pairing missed by 42.63 ms and the displaced one by 41.80 ms. On the 643 cases clear of the specified collisions the adjustment saved 1.30 ms, still below target.
 
 Using the development optimum unchanged gave 44.46 ms. Choosing a single weight with hindsight on these four dates could save at most **0.86 ms** (weight 0.184945), with or without clipping. This is a different bound from the original seven-date calculation.
 
