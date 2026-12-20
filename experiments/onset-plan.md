@@ -52,3 +52,43 @@ the largest date. No threshold tuning on transfer. Recount independently.
 
 Run python -I experiments/onset.py D with D/dialogues.csv, D/roles.csv
 and D/S04/ per the repository ledger and launch checksums.
+
+## Second plan, after seven development dates, before any transfer
+
+At 0d4c302 development lost .004932 bits per return, 4/7 better,
+101/999 shifts at least as good. The 100 ms delay lost .020827.
+Retire this full age model regardless of transfer. The consistent
+positive log odds term in the first 200 ms motivates one narrower
+test. This choice is exploratory. Preserve both scores. No other
+candidates on these dates.
+
+At an actual A onset between 1 and 9.8 s after B, given no B return
+yet, predict B's next mark within 200 ms. Use the same eligible
+intervals. Allow multiple A opportunities, keep recording and date
+clusters. A simultaneous B never qualifies. A predictive relationship
+at this latency could be co-starting or shared annotation, not a
+reaction. Compare the existing fitted history hazards at A time and
+100 ms later conditional on no intervening new information (freeze
+the click prefix and use A history just before the cue, omitting the
+trigger itself from both steps). Map off-grid times to the preceding
+100 ms tick for elapsed features. Combine hazards via survival.
+Multiply odds by 1.5 after A, a conservative version of the early
+slope. Score Brier by date, show raw hits vs expected, every miss
+and pooled counts. Also evaluate placing the same warning 1 s after
+each A provided B has not returned, recomputing history including A.
+Check whether the positive result survives dropping hits within 20 ms
+(keep trials, count only later hits). This is a stress test, not
+a physical echo bound. Report gains after dropping each date.
+
+Use 999 controls randomly delaying each A uniformly from 0.5 to 2 s,
+discarding delays outside the same risk set, evaluating the change
+against history at each new time. Report how many gains match or
+exceed actual. These delayed controls condition on survival and may
+favor lower hazard. No significance claim. Require ≥5 opportunities
+per date, positive average and pooled Brier gain, positive mean after
+every date deletion, at least 5/7 and 2/3 dates improved respectively,
+a better average gain than the 1 s control and ≥975/999 random delays,
+and positive mean in the 20 ms stress test. Call a positive result
+only if these checks pass separately on development and transfer.
+Nonpositive average fails. Other shortfalls inconclusive. Keep the
+original rule and the new one frozen even if both fail.
