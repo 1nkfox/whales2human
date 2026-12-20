@@ -9,7 +9,7 @@ the original voice started twice, it also started both subsequent pairs
 A 16-coda example survives a two-receiver check. Individual emitters and
 a mechanism for handing over the initiative remain unverified.
 
-Local follow-up by @Bzunami with Codex. The first commit `7493b8f`
+Follow-up by @Bzunami with Codex. The first commit `7493b8f`
 records the design, previous exposure and failure criteria. Subsequent
 commits retain lower scores, amendments, exploratory tests and corrections.
 This branch can be read independently of the earlier local one-pair
