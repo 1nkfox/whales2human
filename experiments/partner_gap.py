@@ -5,6 +5,8 @@ import hashlib
 import math
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from decimal import Decimal
+from itertools import accumulate
 from pathlib import Path
 from statistics import mean
 
@@ -19,9 +21,18 @@ DAYS = {"sw106a": "2014-04-16", "sw114a": "2014-04-24",
 class Call:
     row: int       # 1 = first data row after header
     role: int      # local to this recording
-    start: float
-    duration: float
-    gap: float     # first ICI; zero means unavailable
+    clicks: tuple[Decimal, ...]  # absolute recorder times, including the start
+
+    @property
+    def start(self):
+        return self.clicks[0]
+
+    @property
+    def gap(self):
+        return self.clicks[1] - self.start if len(self.clicks) >= 2 else None
+
+    def through(self, time):
+        return Call(self.row, self.role, tuple(t for t in self.clicks if t <= time))
 
 
 def read(path):
@@ -36,82 +47,98 @@ def read(path):
                 raw_counts["other tags/dates"] += 1
                 continue
             raw_counts["selected rows"] += 1
-            gap = float(r["ICI1"]) if int(r["nClicks"]) >= 2 else 0
-            c = Call(i, int(r["Whale"]), float(r["TsTo"]), float(r["Duration"]), gap)
-            if not all(map(math.isfinite, (c.start, c.duration, c.gap))):
-                raise ValueError(f"nonfinite time on line {i + 1}")
+            # Decode the annotation once. nClicks separates real ICIs from padding.
+            intervals = [Decimal(r[f"ICI{j}"]) for j in range(1, int(r["nClicks"]))]
+            start = Decimal(r["TsTo"])
+            if not start.is_finite() or any(not g.is_finite() or g <= 0 for g in intervals):
+                raise ValueError(f"invalid S01 mark on line {i + 1}")
+            c = Call(i, int(r["Whale"]), tuple(accumulate(intervals, initial=start)))
             groups[DAYS[tag], r["REC"]].append(c)
     return groups, raw_counts
 
 
+def issue(ordered, i, counts):
+    """Use only marks through the cue's second click. Return status and log predictions."""
+    if i < 2:
+        return "lack history", None
+    old, b, a = ordered[i-2:i+1]
+    if not (old.role == a.role != b.role and min(a.role, b.role) > 0):
+        return "role sequence", None
+    # All three starts are already known, so ties at those starts are visible.
+    if a.gap is None or any(counts[c.start] > 1 for c in (old, b, a)):
+        return "ambiguous history or cue", None
+    t = a.clicks[1]
+    old, b = old.through(t), b.through(t)
+    if old.gap is None or b.gap is None:
+        return "ambiguous history or cue", None
+    # An unseen continuation cannot veto a forecast. Equality counts as overlap.
+    if old.clicks[-1] >= b.start or b.clicks[-1] >= a.start:
+        return "visible history overlap", None
+    if a.start - old.start > 16:
+        return "history too old", None
+    if i + 1 < len(ordered) and ordered[i+1].start <= t:
+        return "next start by landmark", None
+    logb, loga, logo = map(math.log, (b.gap, a.gap, old.gap))
+    return "issued", (logb, (logb + loga) / 2, (logb + logo) / 2)
+
+
 def gaps(calls):
-    """One output status per annotated start. A scored status has paired errors."""
+    """Classify the immediate next start only after freezing all three predictions."""
     ordered = sorted(calls, key=lambda c: (c.start, c.row))
-    cnt = Counter(c.start for c in ordered)
+    counts = Counter(c.start for c in ordered)
     for i, a in enumerate(ordered):
-        if i < 2:
-            yield "lack history", None
+        status, preds = issue(ordered, i, counts)
+        if preds is None:
+            yield status, None
             continue
         old, b = ordered[i-2:i]
-        if not (old.role == a.role != b.role and min(a.role, b.role) > 0):
-            yield "role sequence", None
-            continue
-        if min(old.gap, b.gap, a.gap) <= 0 or any(cnt[c.start] > 1 for c in (old,b,a)):
-            yield "ambiguous history or cue", None
-            continue
-        if (old.duration < old.gap - 1e-4 or b.duration < b.gap - 1e-4
-                or old.start + old.duration >= b.start or b.start + b.duration >= a.start):
-            yield "history incomplete or overlapping", None
-            continue
-        if a.start - old.start > 16:
-            yield "history too old", None
-            continue
-        landmark = a.start + a.gap
         nxt = ordered[i+1] if i+1 < len(ordered) else None
-        if nxt and nxt.start <= landmark:
-            yield "next start by landmark", None
-            continue
         if nxt is None:
             yield "issued: record ends", None
-        elif nxt.start - landmark > 5:
+        elif nxt.start - a.clicks[1] > 5:
             yield "issued: beyond five seconds", None
         elif nxt.role != b.role:
             yield "issued: different role", None
-        elif cnt[nxt.start] > 1 or nxt.gap <= 0:
+        elif counts[nxt.start] > 1 or nxt.gap is None:
             yield "issued: ambiguous return", None
         else:
-            # Predict at click two; target is used only below as the score.
-            logb, loga, logo, logy = map(math.log, (b.gap, a.gap, old.gap, nxt.gap))
-            preds = (logb, (logb + loga) / 2, (logb + logo) / 2)
+            logy = math.log(nxt.gap)
             errs = tuple(abs(p-logy) for p in preds)
             yield "scored", (errs, (old.row, b.row, a.row, nxt.row),
-                             (old.gap, b.gap, a.gap, nxt.gap))
+                             tuple(float(c.gap) for c in (old, b, a, nxt)))
 
 
 def run(path):
     groups, source = read(path)
     sums = Counter()
+    issued = Counter()
     dates = defaultdict(list)
     records = defaultdict(set)
     for (day, rec), calls in sorted(groups.items()):
         for status, observation in gaps(calls):
             sums[status] += 1
+            if status.startswith("issued:") or status == "scored":
+                issued[day] += 1
             if observation is not None:
                 dates[day].append(observation)
                 records[day].add(rec)
     print("Selected rows, other rows:", source["selected rows"], source["other tags/dates"])
     print("Status (one per selected row):", dict(sorted(sums.items())))
-    print("date  records  returns  own  current-blend  previous-blend (mean absolute log error)")
+    print("Issued, scored, distinct scored REC:", sum(issued.values()), sums["scored"],
+          sum(map(len, records.values())))
+    print("date  records  issued  returns  own  current-blend  previous-blend (mean absolute log error)")
     day_means = []
     for day in sorted(DAYS.values()):
         obs = dates[day]
         if not obs:
-            print(day, 0, 0, "NA"); continue
+            print(day, 0, issued[day], 0, "NA")
+            continue
         vals = tuple(mean(o[0][j] for o in obs) for j in range(3))
         day_means.append(vals)
-        print(day, len(records[day]), len(obs), *(f"{v:.5f}" for v in vals))
+        print(day, len(records[day]), issued[day], len(obs), *(f"{v:.5f}" for v in vals))
     if not day_means:
-        print("No scored dates"); return
+        print("No scored dates")
+        return
     print("Macro:", *(f"{mean(col):.5f}" for col in zip(*day_means)))
     # Gains > 0 favor the current caller over that comparator.
     gains = [(p-c,h-c) for p,c,h in day_means]
