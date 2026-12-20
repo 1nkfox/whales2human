@@ -109,3 +109,13 @@ any depth between them, independently. Score the unchanged midpoint
 forecast separately where the sign is forced. This is a measurement
 sensitivity on the same histories. It assumes no overshoot, and fits
 no parameters. Neither check can promote a failed primary prediction.
+
+The [planned checks](https://github.com/9yocat-rgb/whales2human/commit/9b5e6f41126231880532b5bd455e8f302bc719b4)
+gave 533.975794 → 545.059087 for continuation, 553.640104 → 558.885098
+for B alone and 486.910815 → 488.399026 for context on 131 fixed signs.
+The [separate calculation](path_buzz_check.py) agreed on all 178 cases.
+The 2019 [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) baseline
+includes post-session minutes (paper p. 5), unlike the earlier session
+filter. Before opening the transfer scores, add a final descriptive
+check up to the first interruption of either 2019 baseline series.
+Keep the original fit and thresholds.

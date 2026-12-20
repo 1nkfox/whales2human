@@ -97,6 +97,7 @@ def location(edges, marks, d, v, start=False):
     sham = (deepest - float(expected)) / scale
     return counts + [float(expected)], supported, switches, sham, int(near.sum()), hit
 
+
 @dataclass
 class Trial:
     pair: str
@@ -200,6 +201,27 @@ def forecast(tags, transfer, start=False):
             scored.extend(test)
     return scored
 
+
+def first_period(tags, rows):
+    """Stop at the first break after either tag entered the 2019 baseline."""
+    end = {}
+    for pair in LATE:
+        limits = []
+        for key in pair.split():
+            a = tags[key]
+            began = np.flatnonzero(a.base)[0]
+            breaks = np.flatnonzero(~a.base[began:])
+            if breaks.size:
+                limits.append(a.time[began + breaks[0]])
+        end[pair[:3]] = min(limits, default=np.inf)
+    keep = []
+    for r in rows:
+        b = tags[r.direction.split(">")[1]]
+        if b.time[np.searchsorted(b.row, r.cut_b)] < end[r.pair]:
+            keep.append(r)
+    return keep
+
+
 def summary(label, rows):
     if not rows:
         print(label, "no support")
@@ -267,6 +289,7 @@ def run(folder, transfer, details):
     summary("first", list(first.values()))
     summary("start-depth", forecast(tags, transfer, start=True))
     if transfer:
+        summary("first-period", first_period(tags, rows))
         if not enough:
             print("Insufficient support")
         elif cue >= ctx or cap < .01 * ctx:
