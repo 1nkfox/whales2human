@@ -78,6 +78,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @TeaOwl [#236](https://github.com/DenisSergeevitch/whales2human/pull/236) | [T-236 Mid-buzz travel](theories/failed/mid-buzz.md) | Reuse [S101B](#s101b-buzz-tables) buzzes and half-second rates and depths on seven tags with [S101T](#s101t-paired-tag-times), [S95T](#s95t-norway-deployment-clocks) and [S148M](#s148m-norwegian-minute-records) offsets via [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). Match earlier rates to later vertical movement. |
 | 2026-12-20 | @weals-theater · [#242](https://github.com/DenisSergeevitch/whales2human/pull/242) | [One more mark](theories/failed/next-click-mark.md) | Reuse of [S01](#s01-dominica-dialogues) Sharma et al., DSWP and CETI, [S19A](#s19a-retagged-deployment) Assayag et al. (sw103a) and [S04](#s04-may-recordings) Gubnitsky et al. for local roles, click times and row boundaries. [#217](https://github.com/DenisSergeevitch/whales2human/pull/217) offsets for a retrospective check. No new encounters. |
 | 2026-12-20 | @TeaOwl [#246](https://github.com/DenisSergeevitch/whales2human/pull/246) | [T-246 Buzz endings](theories/current/buzz-ends.md) | Reuse [S101B](#s101b-buzz-tables), [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times), [S148M](#s148m-norwegian-minute-records) via [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). On the same seven tags use Isojunno and Miller btab start and duration for paired endings and IsojunnoMiller_2018_ltab.csv half-second rates and depths for prior-state checks (Table 2). Reuse published clock offsets only, without decoding S148M. |
+| 2026-12-20 | @Waland2 · [#320](https://github.com/DenisSergeevitch/whales2human/pull/320) | [T-320](theories/failed/age-distance.md) | Reuse [T-237](theories/failed/newborn-contact.md) inputs and clock estimates. [S05](#s05-birth-encounter) field ages and five-click spans on 282, 283 and 292 against [S237M](#s237m-newborn-contacts) individual distances (4E) and sample times (S8D). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -123,6 +124,14 @@ Aluma et al. Figure 6 for approximate recording origins. The
 in PMC13022504.1 has SHA-256 `b186685bc3d0eee0c188c21e47a23f57044bf6b973e6759e2e2777db8ddf4625`.
 Export the active sheet after the title. Same file as
 [#226](https://github.com/DenisSergeevitch/whales2human/pull/226).
+
+[T-320](theories/failed/age-distance.md) reuses Aluma et al. (2026),
+[family history, Figure 2 and post-birth timeline](https://pmc.ncbi.nlm.nih.gov/articles/PMC13022504/#Fig2)
+for age classes, birth time and pilot-whale context. Use Figure 6 via
+[T-237](experiments/newborn-contact-plan.md) for approximate origins.
+Use the same workbook and CSV above, Recording, TfS and up to 39 gaps in
+CETI23-282, 283 and 292 to reconstruct prefixes and flag competing
+marks. No separate workbook license assumed. No source rows included.
 
 ## S06 Depth and posture
 
@@ -435,6 +444,13 @@ SHA-256 `8362ef3aa5ee34d59798df95f318f57b873a36b1113f38ebe309c3f3eccd8df0`.
 counts and missing observations in Figure S8D, page 30 of the PDF.
 See Methods for the 20-pixel rule. Same 8 July 2023 birth as S05.
 No raw tracks, photographs or recordings included.
+
+[T-320](theories/failed/age-distance.md) reads filled markers
+from Figure 4E (page 16) for the projected distance of each named
+whale to the newborn and Figure S8D (page 30) for the video time
+scale. [Calibration and independent check](experiments/README.md#age-and-distance-to-a-newborn).
+Same accepted version and encounter as T-237. Only derived errors
+and selected examples are reported.
 
 ## S117A Azores audit
 

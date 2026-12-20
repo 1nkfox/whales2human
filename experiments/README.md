@@ -1832,3 +1832,55 @@ in each and their difference. Expect 7/14, 1/3 and 4/13 with
 differences .17435897, 0 and .04210526. Drop lines count estimable
 and total deletions then give extrema. Clock lines show tag, number
 of estimable shifts, extrema and nearest negative settings in ms.
+
+## Age and distance to a newborn
+
+[T-320](../theories/failed/age-distance.md) · [Plan](age-distance-plan.md) ·
+[S05](../SOURCES.md#s05-birth-encounter) · [S237M](../SOURCES.md#s237m-newborn-contacts).
+Run from the root in a POSIX shell, Python 3.14. Keep inputs and output
+outside the checkout. The export follows [T-237](#newborn-contact).
+
+```sh
+D="$(mktemp -d)"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install pymupdf==2.3 openpyxl==3.1.5 pypdf==7.4.2
+curl -fsSL --retry 2 'https://nul.repository.guildhe.ac.uk/id/eprint/2887/1/Science_Maalouf_sperm-whale-birth-nonkin-cooperation.pdf' -o "$D/birth.pdf"
+curl -fsSL --retry 2 'https://pmc-oa-opendata.s3.amazonaws.com/PMC13022504.1/41598_2025_27438_MOESM1_ESM.xlsx' -o "$D/birth.xlsx"
+"$P" - "$D" <<'PY'
+import csv, openpyxl, sys
+from pathlib import Path
+d = Path(sys.argv[1])
+book = openpyxl.load_workbook(d / "birth.xlsx", read_only=True, data_only=True)
+with (d / "Haifa.csv").open("x", encoding="utf-8", newline="") as out:
+    csv.writer(out).writerows(book.active.iter_rows(min_row=2, values_only=True))
+book.close()
+PY
+"$P" -I experiments/age_distance.py "$D/birth.pdf" "$D/Haifa.csv" --details > "$D/results.txt"
+"$P" -I experiments/check_age_distance.py "$D/birth.pdf" "$D/birth.xlsx" "$D/results.txt"
+```
+
+The [scorer](age_distance.py) reports the guarded lead first. Expect
+38 times, 410 comparisons, projected error .963124 → .967379, 794/900
+rotations at least as good. Short lead 37 times, 409 comparisons,
+.951106 → .948982. Omit `--details` for a short report to the terminal.
+The full output lists time since birth in seconds, file suffix, CSV
+line (header 1), span in seconds, competing mark, pair count, saving
+and caller bounds. Each `pair` line gives time, younger and older
+whales, observed contrast, projected and updated contrasts, then
+absolute errors for holding, projecting, updating the young, constant
+reduction and updating both. Fruit and Lady abbreviate Fruit Salad
+and Lady Oracle. YoY is the young of year.
+
+The [checker](check_age_distance.py) reads PDF operators and workbook
+rows independently. It checks both sets of printed cases and repeats
+the hindsight fit in integer steps. Expect 4,229 individual points,
+543 plotted times and 542 matches to Figure S8D. Figure 4E on PDF
+page 16 uses the 0–10 ticks (6.429 points apart) and filled marker
+centres. Time labels are rounded. Anchor x = 94.232 and 248.654 pt
+to 1416.363 and 10473.915 s from S8D on page 30. The first stretch
+spans 117.420 pt in 652.076 s, giving .18007 pt/s. The checker also
+uses S8D times directly in plotted order. Only the final 4E point
+lacks a corresponding time and falls outside all scored windows.
+Age grouping, panel labels and approximate audio origins are fixed
+in the plan. No manual marking or original drone tracks needed.
