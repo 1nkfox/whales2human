@@ -102,3 +102,22 @@ the annotated end. Keep usable prefixes. Count declared and timed clicks
 separately. Round times to the nearest ns for comparisons. In the past
 control move the activity window back too. Use the same recorded span
 and imbalance as a placebo. Keep these choices through transfer.
+
+## Development challenge after 5bc0157
+
+The 433 forecasts saved 0.402 ms vs 10 required, with 209 wins.
+Interior maxima alone lost 2.066 ms. Removing April 29 reversed the
+gain. Keep all thresholds and the original forecast for transfer.
+
+1. Was the 10 ms bar reachable? Bound the mean saving by mean absolute
+   displacement. Also compute the best score if we knew which cases
+   to send back to history in advance. Keep the full denominator. Run
+   these arithmetic checks in both sets.
+2. A pulse difference cannot confirm a caller. On development only,
+   look for exactly one same-day counterpart on another tag with both
+   starts within 5 s by TagOnTime plus TsTo and all gaps within 2 ms.
+   Require complete equal lengths of at least four clicks and a unique
+   match back to this tag. Require a non-disputed focal counterpart.
+   Count matching displacement signs. Repeat with the reference clock
+   moved 30 s as a decoy. Report errors on the original predictions.
+   This uses future marks retrospectively and cannot add test dates.
