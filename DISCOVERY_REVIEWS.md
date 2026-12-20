@@ -83,3 +83,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#227](https://github.com/DenisSergeevitch/whales2human/pull/227). No discovery changed. [Borrowing the other tag’s vertical pace](theories/failed/vertical-pace.md) after five fast clicks failed to improve on continuing the second tag’s own movement. Only one date distinguished the forecasts.*
 
 *Reviewed 2026-12-20 in [#233](https://github.com/DenisSergeevitch/whales2human/pull/233). No discovery changed. The [second-click forecast](theories/failed/inside-opening.md) failed against the later voice’s own pace. The [timing check](discoveries/paired-starts.md#could-the-later-voice-still-change-its-second-click) retains W03’s three original margins and tests alternative assignments.*
+
+*Reviewed 2026-12-20 in [#236](https://github.com/DenisSergeevitch/whales2human/pull/236). No discovery changed. [Reducing the two-second forecast](theories/failed/mid-buzz.md) after a rise on another tag increased error on both adequately covered dates. July 1 had only eight cases.*
+
+*Reviewed 2026-12-20 in [PR #237](https://github.com/DenisSergeevitch/whales2human/pull/237). No discovery changed. The [group contact forecast](theories/failed/newborn-contact.md) broke even with recent history on one filmed birth. W02 concerned the caller’s dive.*
