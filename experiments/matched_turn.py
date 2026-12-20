@@ -113,7 +113,8 @@ def sensors(root, tag):
     d = loadmat(path, squeeze_me=True, variable_names=fields + ["fs"])
     if d["fs"] != 10:
         raise ValueError("Expected 10 Hz")
-    return np.column_stack([d[f] for f in fields])[:10*(release-30) if release else None]
+    end = 10*(release-30) if release else None
+    return np.column_stack([d[f] for f in fields])[:end]
 
 
 def motion(x, onset, decision):
@@ -140,6 +141,7 @@ def motion(x, onset, decision):
     quiet = max(turn(i-50, i), turn(i, j)) <= 5
     return quiet, [window(k) for k in (j, j-5, j+5, i-50)]
 
+
 @dataclass
 class Case:
     a: Call
@@ -155,6 +157,7 @@ class Case:
 
 
 def select(root, tag, data, original):
+    """Order by decision time. A poor B prefix disqualifies the case, with no fallback."""
     calls = data[tag]
     raw = original.get(tag, [])
     bad = disputed(data, tag)
@@ -227,6 +230,7 @@ def similarity(a, b):
 
 
 def ridge(x, y, train, test):
+    """Return predictions and the last coefficient in original feature units."""
     center = x[train].mean(axis=0)
     scale = x[train].std(axis=0)
     z = (x-center) / np.where(scale > 1e-12, scale, 1)
@@ -259,8 +263,9 @@ def forecast(cases, window=0, by_wearer=False, curved=False):
     for group in np.unique(groups):
         test = groups == group
         train = ~test & (tags != TRANSFER)
-        for j, x in enumerate((movement, history, full), 1):
-            pred[test, j], slope[test] = ridge(x, y, train, test)
+        pred[test, 1], _ = ridge(movement, y, train, test)
+        pred[test, 2], _ = ridge(history, y, train, test)
+        pred[test, 3], slope[test] = ridge(full, y, train, test)
     _, coef = ridge(full, y, tags != TRANSFER, tags == TRANSFER)
     return tags, y, pred, slope, coef
 
@@ -280,7 +285,24 @@ def report(label, tags, losses):
     else:
         print(label, "no cases")
 
+
+def rotate(groups, tags, b, decoy, actual):
+    rng = np.random.default_rng(3801)
+    idx = np.tile(np.arange(len(tags)), (999, 1))
+    movable = 0
+    for group in groups.values():
+        if len(group) >= 2:
+            movable += len(group)
+            offset = rng.integers(len(group), size=(999, 1))
+            idx[:, group] = np.array(group)[(np.arange(len(group))-offset) % len(group)]
+    rotated = daily(tags, decoy(b[idx]).T).mean(axis=0)
+    hits = np.sum(rotated <= actual+1e-12)
+    print("movable", movable, "mean MSE", rotated.mean(), "as good", hits,
+          "tail", (1+hits)/1000)
+
+
 def challenges(cases, tags, y, pred, slope):
+    """Replace only the similarity term. Retain the real gaps and all fitted weights."""
     a = np.array([logs(c.a) for c in cases])
     b = np.array([logs(c.b) for c in cases])
     old = np.array([logs(c.older) for c in cases])
@@ -302,29 +324,28 @@ def challenges(cases, tags, y, pred, slope):
         print("older match MSE", daily(tags[prev], older).mean())
         # Equal date weights. Flip every pair in a recording together.
         records = np.array([c.a.rec for c in cases])[prev]
-        weights = np.array([1 / sum(tags[prev] == t) for t in tags[prev]])
+        sizes = Counter(tags[prev])
+        weights = np.array([1 / sizes[t] for t in tags[prev]])
         totals = np.array([(delta*weights)[records == r].sum() for r in np.unique(records)])
         signs = np.random.default_rng(3802).choice([-1, 1], (999, len(totals)))
         hits = np.sum(signs @ totals >= totals.sum() - 1e-12)
         print("latest vs older", len(totals), "REC, latest wins", sum(delta > 0),
               "sign tail", (hits+1)/1000)
 
-    groups = defaultdict(list)
+    print("MAE in degrees", *daily(tags, abs(np.expm1(pred)-np.expm1(y[:, None]))).mean(axis=0))
+    groups, local = defaultdict(list), defaultdict(list)
     for i, c in enumerate(cases):
         groups[c.a.rec].append(i)
-    rng = np.random.default_rng(3801)
-    idx = np.tile(np.arange(len(tags)), (999, 1))
-    movable = 0
-    for group in groups.values():
-        if len(group) >= 2:
-            movable += len(group)
-            offset = rng.integers(len(group), size=(999, 1))
-            idx[:, group] = np.array(group)[(np.arange(len(group))-offset) % len(group)]
+        local[c.a.rec, c.a.marks[3] // (60*NS)].append(i)
     actual = daily(tags, losses[:, 3]).mean()
-    rotated = daily(tags, decoy(b[idx]).T).mean(axis=0)
-    hits = np.sum(rotated <= actual+1e-12)
-    print("rotate movable", movable, "mean MSE", rotated.mean(), "as good", hits,
-          "tail", (1+hits)/1000)
+    print("rotate", end=" ")
+    rotate(groups, tags, b, decoy, actual)
+    print("local", end=" ")
+    rotate(local, tags, b, decoy, actual)
+    if tags[0] == TRANSFER and len(groups) > 1:
+        for rec, rows in groups.items():
+            remaining = np.delete(losses, rows, axis=0)
+            print("omit", rec, "gain", (remaining[:, 2]-remaining[:, 3]).mean())
 
 
 def specificity(cases):
@@ -351,17 +372,21 @@ def specificity(cases):
 def stress_tests(cases):
     by_day = {c.a.rec[2:6]: c.a.wearer for c in cases if c.a.rec[2:6] != TRANSFER}
     counts = Counter(by_day.values())
-    for label, kwargs in (("curved", {"curved": True}), ("wearer", {"by_wearer": True})):
+
+    def compare(label, **kwargs):
         tags, y, p, _, _ = forecast(cases, **kwargs)
         loss = (y[:, None]-p)**2
         dev = tags != TRANSFER
         report(label, tags[dev], loss[dev])
         if (~dev).any():
             report(label + " transfer", tags[~dev], loss[~dev])
+        return tags[dev], loss[dev, 2]-loss[dev, 3]
+
+    compare("curved", curved=True)
+    tags, gains = compare("wearer", by_wearer=True)
     # Cluster the equal-date differences in the wearer-held-out fit.
-    gains = (loss[:, 2]-loss[:, 3])[dev]
     totals = Counter()
-    for t, effect in zip(np.unique(tags[dev]), daily(tags[dev], gains)):
+    for t, effect in zip(np.unique(tags), daily(tags, gains)):
         totals[by_day[t]] += effect
     signs = np.array(list(product((-1, 1), repeat=len(totals))))
     print("wearers", len(totals), "sign tail",
