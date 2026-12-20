@@ -15,7 +15,8 @@ from scipy.io import loadmat
 from scipy.ndimage import median_filter
 
 # One view per date, in descending order of non-focal five-click counts.
-VIEWS = ("106ab", "114b", "119ba", "061b", "078acb", "085a", "090ba")
+VIEWS = (("106a", "106b"), ("114b",), ("119b", "119a"), ("061b",),
+         ("078a", "078c", "078b"), ("085a",), ("090b", "090a"))
 # Seconds, as in dive.py. Allow another 30 s before suspected release.
 FLAGS = {"061b": 26830, "078a": 35600, "085a": 34260, "090b": 32485,
          "106a": 30655, "106b": 32175, "114b": 23390, "119b": 31620}
@@ -43,7 +44,7 @@ def ticks(value):
 
 def dialogues(root):
     calls = defaultdict(list)
-    tags = {v[:3] + letter for v in VIEWS for letter in v[3:]}
+    tags = {tag for group in VIEWS for tag in group}
     with checked(root, "S01/sperm-whale-dialogues.csv").open(newline="") as stream:
         for i, r in enumerate(csv.DictReader(stream), 2):
             tag = r["REC"][2:6]
@@ -54,6 +55,10 @@ def dialogues(root):
                 raise ValueError(f"Check annotation at row {i}")
             times = list(accumulate(gaps, initial=ticks(r["TsTo"])))
             calls[tag].append((i, int(r["Whale"]), times))
+    for group in VIEWS:
+        counts = [sum(w > 1 and len(c) >= 5 for _, w, c in calls[tag]) for tag in group]
+        if counts != sorted(counts, reverse=True) or min(counts) == 0:
+            raise ValueError(f"Check tag ranking: {group}")
     return calls
 
 
@@ -79,26 +84,42 @@ class Event:
     fast: bool
     features: tuple
     delta: float
-    underway: bool
+    state: str
+    fifth: int
 
 
-def select(root, tag, calls, relaxed, details):
+def select(root, tag, calls, relaxed, details, isolated):
     day, d, p = sensors(root, tag)
     marks = sorted((t, i) for i, _, ts in calls for t in ts)
+
     # Only marks already arrived by click five can veto a forecast.
     def conflict(row, ts):
+        if isolated:
+            a = bisect_left(marks, (ts[0],))
+            b = bisect_right(marks, (ts[4], float("inf")))
+            if any(i != row for _, i in marks[a:b]):
+                return True
         for t in ts[:5]:
             a = bisect_left(marks, (t - MS2,))
             b = bisect_right(marks, (min(ts[4], t + MS2), float("inf")))
             if any(i != row for _, i in marks[a:b]):
                 return True
+        gaps = np.diff(ts[:5])
         for i, _, other in calls:
             if (i != row and len(other) >= 5 and other[4] <= ts[4]
                     and abs(other[0] - ts[0]) <= SECOND
-                    and max(abs(x-y) for x, y in zip(np.diff(ts[:5]),
-                                                     np.diff(other[:5]))) <= MS2):
+                    and np.max(np.abs(gaps - np.diff(other[:5]))) <= MS2):
                 return True
         return False
+
+    def pitch(k):
+        return p[k-9:k+1].mean()
+
+    def speed(k):
+        return (d[k] - d[k-50]) / 5
+
+    def turning(k):
+        return speed(k) >= .2 or pitch(k) <= -5
 
     count = Counter()
     events = []
@@ -111,6 +132,7 @@ def select(root, tag, calls, relaxed, details):
             count["short"] += 1
         else:
             candidates.append((ts[4], i, ts))
+
     for fifth, i, ts in sorted(candidates):
         a, b = (t // (SECOND // 10) for t in (ts[0], fifth))
         if conflict(i, ts):
@@ -121,14 +143,8 @@ def select(root, tag, calls, relaxed, details):
         elif d[a-50:b+1].max() > 10:
             reason = "deep"
         else:
-            def pitch(k):
-                return p[k-9:k+1].mean()
-
-            def speed(k):
-                return (d[k] - d[k-50]) / 5
-
-            turning = any(speed(k) >= .2 or pitch(k) <= -5 for k in (a, b))
-            if turning and not relaxed:
+            state = "first" if turning(a) else "fifth" if turning(b) else "clear"
+            if state != "clear" and not relaxed:
                 reason = "underway"
             elif fifth < ready:
                 reason = "overlap"
@@ -139,7 +155,7 @@ def select(root, tag, calls, relaxed, details):
                 features = (d[b], speed(b), pitch(b), pitch(b)-pitch(b-50),
                             shallow, prior.count(1), len(prior)-prior.count(1))
                 events.append(Event(day, tag, i, fifth-ts[0] < SECOND//2,
-                                    features, d[b+200]-d[b], turning))
+                                    features, d[b+200]-d[b], state, fifth))
                 ready = fifth + 20*SECOND
                 reason = "kept"
         count[reason] += 1
@@ -160,7 +176,23 @@ def forecast(x, y, train):
     return np.clip(intercept + z[~train] @ beta, 0, 1), beta[-1]
 
 
-def score(events, details=False, controls=True):
+def local_blocks(events):
+    # Post hoc control only. Keep the order within each bout and movement state.
+    blocks = defaultdict(list)
+    for i, e in enumerate(events):
+        if i == 0 or e.day != events[i-1].day or e.fifth-events[i-1].fifth > 120*SECOND:
+            bout = i
+        blocks[bout, e.state].append(i)
+    for state in ("first", "fifth", "clear"):
+        for speed in (True, False):
+            sub = [e.delta >= 3 for e in events if e.state == state and e.fast == speed]
+            print(state, "fast" if speed else "slow", f"{sum(sub)}/{len(sub)}")
+    mixed = [b for b in blocks.values() if len({events[i].fast for i in b}) > 1]
+    print("mixed blocks", len(mixed), "of", len(blocks), "movable rows", sum(map(len, mixed)))
+    return list(blocks.values())
+
+
+def score(events, details=False, controls=True, local=False):
     dates = np.array([e.day for e in events])
     groups = [dates == day for day in np.unique(dates)]
     if len(groups) < 2:
@@ -174,6 +206,8 @@ def score(events, details=False, controls=True):
     for g in groups:
         base[g], _ = forecast(x, y, ~g)
         full[g], slope = forecast(np.column_stack((x, fast)), y, ~g)
+        if not controls:
+            continue
         print(dates[g][0], "fast, slow (deeper/total)", end=" ")
         for m in (g & fast, g & ~fast):
             print(f"{y[m].sum()}/{m.sum()}", end=" ")
@@ -183,29 +217,38 @@ def score(events, details=False, controls=True):
     weights = np.zeros(len(y))
     for g in groups:
         weights[g] = 1 / (len(groups)*g.sum())
-    loss = lambda pred: weights @ ((pred-y)**2)
+
+    def loss(pred):
+        return weights @ ((pred-y)**2)
+
     gain = loss(base) - loss(full)
     print("deeper/total", int(y.sum()), len(y), "fast", int(y[fast].sum()), int(fast.sum()),
           f"Brier {loss(base):.8f} {loss(full):.8f} gain {gain:+.8f}")
     if details:
-        print("tag row fast underway delta_m deeper base full base_miss full_miss")
+        print("tag row fast state delta_m deeper base full base_miss full_miss")
         for e, target, b, f in zip(events, y, base, full):
-            print(e.tag, e.row, int(e.fast), int(e.underway), f"{e.delta:.4f}",
+            print(e.tag, e.row, int(e.fast), e.state, f"{e.delta:.4f}",
                   int(target), f"{b:.6f}", f"{f:.6f}", int((b >= .5) != target),
                   int((f >= .5) != target))
     if not controls:
         return
-    rng = np.random.default_rng(0)
-    rotated = np.empty_like(fast)
-    null = []
-    for _ in range(999):
-        for g in groups:
-            rotated[g] = np.roll(fast[g], rng.integers(g.sum()))
-        for g in groups:
-            full[g], _ = forecast(np.column_stack((x, rotated)), y, ~g)
-        null.append(loss(base) - loss(full))
-    tail = (1 + sum(n >= gain-1e-12 for n in null)) / 1000
-    print(f"rotation gain mean {np.mean(null):+.8f} tail {tail:.3f}")
+    # The history-only fit does not depend on the rotated variable.
+    rotations = {"day": [np.flatnonzero(g) for g in groups]}
+    if local:
+        rotations["local"] = local_blocks(events)
+    for kind, blocks in rotations.items():
+        rng = np.random.default_rng(0)
+        rotated = np.empty_like(fast)
+        null = []
+        for _ in range(999):
+            for block in blocks:
+                rotated[block] = np.roll(fast[block], rng.integers(len(block)))
+            predictors = np.column_stack((x, rotated))
+            for g in groups:
+                full[g], _ = forecast(predictors, y, ~g)
+            null.append(loss(base) - loss(full))
+        tail = (1 + sum(n >= gain-1e-12 for n in null)) / 1000
+        print(f"{kind} rotation gain mean {np.mean(null):+.8f} tail {tail:.3f}")
     for day in np.unique(dates):
         print("omit", day)
         score([e for e in events if e.day != day], controls=False)
@@ -217,10 +260,17 @@ if __name__ == "__main__":
     parser.add_argument("--details", action="store_true")
     args = parser.parse_args()
     source = dialogues(args.root)
-    for mode in ("primary", "allow underway", "alternate view"):
-        print("==", mode)
+    for name, relaxed, alternate, isolated in (
+        ("primary", False, False, False),
+        ("allow underway", True, False, False),
+        ("alternate view", False, True, False),
+        ("alternate allowing underway", True, True, False),
+        ("isolated", False, False, True),
+        ("isolated allowing underway", True, False, True),
+    ):
+        print("==", name)
         sample = []
-        for v in VIEWS:
-            tag = v[:3] + v[4 if mode == "alternate view" and len(v) > 4 else 3]
-            sample.extend(select(args.root, tag, source[tag], mode == "allow underway", args.details))
-        score(sample, args.details)
+        for group in VIEWS:
+            tag = group[1] if alternate and len(group) > 1 else group[0]
+            sample.extend(select(args.root, tag, source[tag], relaxed, args.details, isolated))
+        score(sample, args.details, local=(name == "allow underway"))
