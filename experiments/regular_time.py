@@ -20,7 +20,10 @@ def load(frame, key):
     x = rows[FIELDS].to_numpy(dtype=float, na_value=np.nan)
     assert np.all(np.diff(times) == MIN)
     assert np.ptp(times-1000*rows.sfromtot.to_numpy()) < .01
-    assert np.nanmin(x[:, -2:]) >= 0 and np.nanmax(x[:, -2:].sum(1)) <= 60.000001
+    # Filter R missing values before reductions on duration fields.
+    durations = x[:, -2:]
+    complete = durations[np.isfinite(durations).all(axis=1)]
+    assert complete.min() >= 0 and complete.sum(1).max() <= 60.000001
     base = (rows.Session == "Baseline").to_numpy(dtype=bool)
     good = base & np.isfinite(x).all(axis=1)
     return times, x, base, good, rows.index.to_numpy()

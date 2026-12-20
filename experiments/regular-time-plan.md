@@ -90,3 +90,11 @@ and to A minutes with one. Do not tune on test outcomes. Rebuild
 the pairing and scores independently. Report all losses, abstentions
 and example rows. Replay with a pinned external minute archive
 and `python experiments/regular_time.py FILE`.
+
+## Before the first score
+
+The input assertion based on nanmin reported an all-NaN slice for
+199a. Its R missing values have a different NaN representation.
+Direct finite counts show 1,055 of 1,539 complete duration pairs.
+Validate bounds on complete pairs explicitly. Selection and fitting
+are unchanged. No scores were produced before this correction.
