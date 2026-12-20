@@ -1,0 +1,86 @@
+# When the louder tag changes, does the earlier tag change with it?
+
+[T02](../theories/current/shared-rhythm.md) · @khakhulin with OpenAI Codex
+· 20 December 2026 · exploratory, one date
+
+To test a response we first need a way to separate the caller from the
+recipient. A closer direct path should usually be shorter and stronger.
+I predict that a relative rise in level at tag a across two series goes
+with a relative advance in arrival at a. This is a within-recording
+measurement test available after matching both complete series. It
+cannot assign animals by itself. No forecast of a subsequent turn, no
+training set and no fresh validation date.
+
+I read [#202](../theories/failed/sensor-shape.md), which removed level
+to compare spectral shapes, [#215](../theories/failed/spectral-change.md),
+the tag clock work in [#297](https://github.com/DenisSergeevitch/whales2human/pull/297)
+and [#293](https://github.com/DenisSergeevitch/whales2human/pull/293).
+I saw counts, clipping and timing examples. In [#383](https://github.com/DenisSergeevitch/whales2human/pull/383)
+I measured click order and peak relative to background in one eligible
+May pair, including an ineffective shifted-window check. I have not
+scored changes of level ratio against changes of delay. One fixed
+recorder gain and clock offset cancel within a pair. Changing gain,
+directional emission, clipping, multipath, clock drift, marks tracking
+a dominant late pulse and motion of a single caller could defeat or
+imitate the prediction. Loudness may itself inform the credits.
+
+## Keep the pair list fixed
+
+Use Gubnitsky et al. [S04](../SOURCES.md#s04-may-recordings) on 20 May
+2018, all 14 [#202 files](sensor-shape.sha256). Use its unmodified
+one-to-one timing links (22 expected) and ten disjoint label-blind
+pairs in two clip pairs. Match full corresponding gaps at 2 ms with
+at least four marks and a leave-one-out 15 ms start-offset check
+within clips with at least four links. Pair links greedily by proximity
+on tag a as in #202, then call the earlier on a X and the later Y.
+No swapping in alternatives after exclusions. Unit is one pair of
+series recorded twice. Report each pair and leave each window out.
+Never count clicks or tags as independent dates.
+
+## Score
+
+- First three positions. Require all four views free of another
+  series' mark within 5 ms and peak ≥3 times background. Use the #202
+  peak, maximum absolute deviation from the local mean within ±2 ms
+  of a mark, and standard deviation 20–5 ms before. Require ≥2 common
+  positions. Flag near-full scale (absolute sample ≥0.999 in 3.5 ms
+  around peak). Keep clipped observations in the first score.
+- At each position form L = 20 log10(peak a / peak b) and
+  D = marked time b minus marked time a in ms. Compare the medians
+  across usable positions of L(Y) − L(X) and D(Y) − D(X). Predict
+  the sign of the latter from the former. A positive change means a
+  gains relative to b. Neither tag has to cross absolute equality.
+  Compare with the opposite prediction. Count zero margins separately.
+- A vote needs an absolute level change >3 dB and an absolute delay
+  change >1 ms plus 0.2 ms per second of separation. Use the maximum
+  elapsed separation across retained positions and tags. This allows
+  0.25 ms per mark and 100 ppm on each clock, both assumptions.
+  Report the unguarded signs too. Fewer than five votes or only one
+  window is inconclusive. Otherwise require ≥75% agreement, a strict
+  majority in each window and a higher net score (right minus wrong)
+  than the median of the rotations below. Retire this rule if any
+  criterion fails. A pass remains exploratory and requires replication.
+
+## Try to break it
+
+1. Rotate the ordered series of two-tag level observations by every
+   nonzero step within each window, with its signal and collision flags.
+   Keep the pairs, marked times and delay differences in place. Take
+   all combinations across windows. Reapply the guards. Report
+   abstentions and the number reaching the observed net score.
+   This destroys correspondence while keeping local level patterns.
+2. Recalculate after removing clipped indices, requiring peak ≥5 and
+   every matched gap within 1 ms as in #202. Separately allow 1 ms
+   per mark instead of 0.25. Replace marks with local peak times,
+   replace peaks with centered RMS within ±2 ms, and shift signal
+   windows +30 ms against the original timing. Change one feature
+   at a time. Do not retune any guard.
+3. Separately take the four disjoint opposite-credit pairs from #202.
+   Orient X as credited to b and Y as credited to a. Report whether
+   both differences are positive, which pass the guards and whether
+   signs survive clipping checks. This reuses some primary cases.
+   No identity reference, hearing or behavior is independently verified.
+4. Recalculate decisive differences independently from the original
+   waveforms and worksheets. Document failure cases and all versions.
+   If level and delay disagree, prioritize first-path localization on
+   independent hydrophones before using either for assigning responses.
