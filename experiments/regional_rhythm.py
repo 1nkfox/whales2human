@@ -5,7 +5,7 @@ import hashlib
 from bisect import bisect_right
 from collections import Counter, defaultdict
 from dataclasses import dataclass
-from itertools import accumulate, islice, pairwise
+from itertools import accumulate, islice, pairwise, product
 from pathlib import Path
 from statistics import fmean, median
 
@@ -18,8 +18,8 @@ DAYS = dict(zip("106a 114b 119b 061b 078a 085a 090b".split(),
                 "20140416 20140424 20140429 20150302 20150319 20150326 20150331".split()))
 RELEASE = dict(zip(DAYS, [30655, 23390, 31620, 26830, 35600, 34260, 32485]))
 EXTRA = "dswp-2014-2016-retagged-maor-2025.csv"
-HASH = {name: sha for sha, name in
-        (s.split() for s in Path(__file__).with_name("inputs.sha256").read_text().splitlines())}
+HASH = {name: sha for manifest in ("inputs.sha256", "early-audio.sha256")
+        for sha, name in (s.split() for s in Path(__file__).with_name(manifest).read_text().splitlines())}
 HASH[EXTRA] = "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"
 
 
@@ -90,6 +90,7 @@ def regions(root):
                       "drop one", *(f"{(sum(rates)-v)/(len(rates)-1):.6f}"
                                     for v in [max(rates), min(rates)]))
 
+
 @dataclass(frozen=True)
 class Call:
     row: int
@@ -144,7 +145,7 @@ def recordings(root, transfer):
     if transfer:
         import xlrd
         for name in sorted(HASH):
-            if not name.startswith("S04/"):
+            if not name.startswith("S04/") or not name.endswith(".xls"):
                 continue
             path = checked(root, name)
             sheet = xlrd.open_workbook(str(path)).sheet_by_index(0)
@@ -158,6 +159,13 @@ def recordings(root, transfer):
                 ts = tuple(ns(t) for t in r[4:] if t != "")
                 assert all(a < b for a, b in pairwise(ts))
                 records[day, path.stem].append(Call(i+1, r[1] == 1, ts))
+        # May 20 has two tags. Check for overlap even after the launch omissions.
+        def may(tag):
+            return [c.g for (_, rec), calls in records.items() if rec.startswith(tag)
+                    for c in calls if len(c.t) >= 4]
+        for left, right in product(may("sw140a"), may("sw140b")):
+            if near(left, right, 2*MS):
+                raise ValueError("Possible duplicate across May tags")
     return records, disputes, recoded
 
 
@@ -227,6 +235,7 @@ def opportunities(root, transfer):
             return "unclear"
 
         for j, p in enumerate(bs):
+            # Anchor on B. A blocked first fifth cannot be replaced by a later cue.
             b = bs[j+1] if j+1 < len(bs) else None
             a = next((c for c in cues if c.t[4] > p.t[0]), None)
             if not a or (b and b.t[0] <= a.t[4]):
@@ -337,8 +346,9 @@ def evaluate(cases, label, details=False):
         if label != "primary":
             continue
         used = [c for c, keep in zip(cases, mask) if keep]
-        print("records, unique triple rows", len({c.rec for c in used}),
-              len({(c.rec, k.row) for c in used for k in (c.prior, c.cue, c.target)}))
+        unique = {(c.rec, k.row): len(k.t) for c in used for k in (c.prior, c.cue, c.target)}
+        print("records, unique triple rows, marks", len({c.rec for c in used}),
+              len(unique), sum(unique.values()))
         report("on flags", mask & cue)
         report("previous flag", mask & (x[:, 0] == 1))
         report("no previous flag", mask & (x[:, 0] == 0))
@@ -348,6 +358,9 @@ def evaluate(cases, label, details=False):
         if name == "dev":
             report("recode agrees", mask & [c.audit != "unmatched" for c in cases])
             report("pulse support", mask & [c.audit == "cue" for c in cases])
+        else:
+            omit = [c.rec == "sw143a_Coda_4" and c.cue.row == 5 for c in cases]
+            report("without May switch", mask & ~np.array(omit))
         print("pooled", *np.round(errors[mask].mean(axis=0), 7))
         conflicts = mask & (x[:, 0] != cue)
         first = {}
@@ -368,17 +381,67 @@ def evaluate(cases, label, details=False):
             groups[cases[j].day, cases[j].rec].append(j)
         gains = errors[:, 0]-(2*baseline/(1+baseline)-y)**2
         rotated = np.zeros(999)
-        mixed = movable = 0
+        options = []
+        fixed = movable = 0
         for indices in groups.values():
             f = cue[indices]
+            effect = weights[indices]*gains[indices]
             if f.any() and not f.all():
-                mixed += 1
+                options.append([effect @ np.roll(f, k) for k in range(len(f))])
                 movable += len(f)
+            else:
+                fixed += effect @ f
             shifts = rng.integers(len(f), size=999)
             labels = f[(np.arange(len(f))[:, None]-shifts) % len(f)]
-            rotated += (weights[indices]*gains[indices]) @ labels
-        print("mixed records, cases, rotation tail", mixed, movable,
+            rotated += effect @ labels
+        print("mixed records, cases, rotation tail", len(options), movable,
               (1+sum(rotated >= gain.mean()-1e-12))/1000)
+        exact = [fixed+sum(draw) for draw in product(*options)]
+        print("exact tail", sum(v >= gain.mean()-1e-12 for v in exact), "/", len(exact))
+
+
+def waveforms(root, cases):
+    """Post hoc. Reuse the T-108 peak and lag conventions on each triple."""
+    import soundfile as sf
+    from scipy import ndimage, signal
+
+    sos = signal.butter(4, [3000, 20000], fs=60000, btype="bandpass", output="sos")
+
+    def pulse(stream, time):
+        k = round(time*60000/S)
+        if k < 1800 or k+1800 > len(stream):
+            return None
+        stream.seek(k-1800)
+        wave = signal.sosfiltfilt(sos, stream.read(3600))
+        power = ndimage.uniform_filter1d(wave**2, 15)
+        i = 1680+np.argmax(power[1680:1921])
+        if power[i] <= 0 or power[i] < 16*np.median(power):
+            return None
+        return wave[i-42:i+42]
+
+    def match(a, b):
+        x = a[12:-12]
+        y = np.lib.stride_tricks.sliding_window_view(b, 60)
+        norm = np.linalg.norm(x)*np.linalg.norm(y, axis=1)
+        return np.max(abs(y @ x)/np.maximum(norm, 1e-18))
+
+    print("audio file cue within A-prior A-next prior-next supported")
+    for c in cases:
+        if not c.day.startswith("2018"):
+            continue
+        with sf.SoundFile(checked(root, f"S04/{c.rec}.flac")) as stream:
+            assert stream.channels == 1 and stream.samplerate == 60000
+            triples = [[pulse(stream, t) for t in call.t[:2]]
+                       for call in (c.prior, c.cue, c.target)]
+        if any(len(w) != 2 or any(x is None for x in w) for w in triples):
+            print("audio", c.rec, c.cue.row, "weak")
+            continue
+        within = min(match(*w) for w in triples)
+        p, a, b = triples
+        ap, ab, pb = [max(match(x, y) for x, y in product(left, right))
+                      for left, right in [(a, p), (a, b), (p, b)]]
+        print("audio", c.rec, c.cue.row, *(f"{v:.4f}" for v in (within, ap, ab, pb)),
+              "yes" if within >= .65 and max(ap, ab) < .55 and pb >= .65 else "no")
 
 
 def main():
@@ -386,9 +449,10 @@ def main():
     parser.add_argument("root", type=Path)
     parser.add_argument("--transfer", action="store_true")
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--audio", action="store_true", help="include transfer and May audio audit")
     args = parser.parse_args()
     regions(args.root)
-    cases = list(opportunities(args.root, args.transfer))
+    cases = list(opportunities(args.root, args.transfer or args.audio))
     evaluate(cases, "primary", args.details)
     covered = [c for c in cases if c.motion and c.target.t[-1] < (RELEASE[c.rec[2:6]]-30)*S]
     for c in cases:
@@ -398,6 +462,8 @@ def main():
     evaluate(covered, "motion")
     largest = Counter(c.day for c in cases if c.day in DAYS.values()).most_common(1)[0][0]
     evaluate([c for c in cases if c.day != largest], f"without {largest}")
+    if args.audio:
+        waveforms(args.root, cases)
 
 
 if __name__ == "__main__":
