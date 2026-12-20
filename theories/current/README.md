@@ -10,6 +10,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | [T-49 · Drawing level](convergence.md) | Synchronized tag pairs with both tempos and evidence separating the caller’s movement from the recipient’s. |
 | [T02 · Split openings](split-switch.md) | Test both cue types on independent paired tags. The two split trials came from one recording and the movement check was inconclusive. |
 | [T-37 · Entry and movement](entry-motion.md) | Independent clocks, movement and background noise at the start of a wearer series. |
+| [T-392 · Extra clicks](extra-click.md) | Test whether adding one click to a repeated rhythm predicts the tagged whale switching between prompt and later starts on new dates. |
 | [T-58 · Spectrum and the next voice](spectral-entry.md) | A new pair with both roles measured and independently assigned spectral categories. |
 | [T-126 · Codas and first clicks](coda-sonar.md) | Uncut audio with time origins and separately identified whales. |
 | [T-129 · Overlap without roles](role-free.md) | Independent assignment before comparing observed and rotated starts. |

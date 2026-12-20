@@ -655,6 +655,14 @@ current gap, observed closure, three forecasts and the saving in metres.
 Negative savings are misses. Positive closure means a smaller gap.
 It also shows which tag moved on the 15 fast pairs with one focal label.
 
+## Extra clicks and the next start
+
+[Instructions and date scores](extra-click/) · [Plan](extra-click/plan.md)
+· [T-392](../theories/current/extra-click.md). Reproduce the S01
+change counts, then use a past-only count with S06 movement and S19A
+checks. The [independent calculation](extra-click/check.py) should
+recover all 232 scored and 58 withheld decisions.
+
 ## Entry and movement
 
 [Plan](entry-motion-plan.md) · [analysis](entry_motion.py) · [results](../theories/current/entry-motion.md).

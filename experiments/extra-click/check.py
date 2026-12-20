@@ -291,6 +291,7 @@ def checks(days, pred, alt, flags):
             k = rng.integers(len(ids), size=(999, 1))
             shifted[:, ids] = cue[ids][(np.arange(len(ids))-k) % len(ids)]
         rotated.append((loss(y, base) - loss(y, base+w*(shifted-q))).mean(1))
+
         def agreed(e, by_rec, partial=True):
             limits = (e.a.t-D(".0000001"), e.cut) if partial else (D("Infinity"),)*2
             return (match(e.p, limits[0], by_rec) and match(e.a, limits[1], by_rec)
@@ -315,6 +316,41 @@ def checks(days, pred, alt, flags):
     print("cue rotations >= gain", sum(null >= actual-1e-13), "/999 mean", null.mean())
 
 
+def two_tags(days, table):
+    """Seek one mirror of both A prefixes and the entire B return on a second tag."""
+    for tag in DEV:
+        others = [x for x in table.values() if x.tag[:3] == tag[:3] and x.tag != tag]
+        if not others:
+            continue
+
+        def candidates(call, limit=None):
+            n = len(call.gaps) if limit is None else sum(t <= limit for t in call.clicks[1:])
+            return [x for x in others if (x.role == 1) == (limit is not None)
+                    and (len(x.gaps) >= n if limit is not None else len(x.gaps) == n)
+                    and n >= 2 and all(abs(x.gaps[j]-call.gaps[j]) <= TOL for j in range(n))]
+
+        counts = Counter()
+        for e in days[tag]:
+            matches = defaultdict(list)
+            for p in candidates(e.p, e.a.t-D(".0000001")):
+                for a in candidates(e.a, e.cut):
+                    if p.rec != a.rec or p.t >= a.t:
+                        continue
+                    for b in candidates(e.b):
+                        if b.rec != p.rec or b.t <= a.t:
+                            continue
+                        for shift in range(-5, 6):
+                            delta = [p.t-e.p.t, a.t-e.a.t, b.t-e.b.t+shift]
+                            spread = max(delta)-min(delta)
+                            if spread <= D(".01"):
+                                matches[shift].append((p.id, a.id, b.id, spread*1000))
+            counts.update(k for k, v in matches.items() if len(v) == 1)
+            if matches[0]:
+                print("reciprocal", tag, e.p.id, e.a.id, e.b.id, e.ext, e.y, matches[0])
+        print("unique by offset", tag, len(days[tag]), "shifts -5 to 5",
+              *(counts[j] for j in range(-5, 6)))
+
+
 def main(folder, transcript):
     log = defaultdict(list)
     for line in transcript.read_text(encoding="utf-8-sig").splitlines():
@@ -336,6 +372,7 @@ def main(folder, transcript):
     days = {t: rebuild(other if t == "103a" else primary, t, movement(folder, t), keep, withheld)
             for t in DEV+LATER+["103a"]}
     checks(days, predict(days, DEV, DEV, keep), other, flags)
+    two_tags(days, primary)
     for omit in DEV:
         tags = [t for t in DEV if t != omit]
         print("omit", omit, end=" ")
