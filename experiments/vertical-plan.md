@@ -121,3 +121,23 @@ download finished the header of file 030 showed 48 s, which the
 shape check will reject. The other 29 have 60 s as expected. Keep
 the edge rule and rotate over [1, duration−2) s. Verify earlier file
 counts against the partial run. No thresholds changed.
+
+## After scoring, before the physical challenges
+
+8382fd9, all 30 files. Channel 2 entirely zero in 28 files. Of
+2,699 waveform matches, 1,432 failed nominal geometry, 143 exceeded
+even the slower span with slack. One three-pulse chain, zero pairs.
+File 005 near 39.196 s has a 59.667 ms span with all three absolute
+correlations ≥.925. A separate original-rate check with a 2 ms
+template reproduced all five strongest wide spans within .01 ms.
+The widest five by span alone included file 020, which changed
+substantially in the recheck. Keep that failure.
+
+Implement a full-rate verification of all ten examples in the replay.
+As an additional challenge to the 005 assignment, look for a rival
+pulse within the allowed delay difference from the channel 4 match,
+and then hold channel 1 fixed and repeat for channel 4. Use absolute
+normalized correlation to 3, 10% minimum RMS and ±68 ms, nominal
+80/1536 s plus 1 ms. Check the effect of allowing one polarity flip.
+Also remove only the geometry veto in a separate diagnostic to see
+whether it alone prevents pairing. Never promote those matches.
