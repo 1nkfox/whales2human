@@ -169,3 +169,31 @@ A row mismatch defeats exact agreement even if totals match. Reconstruct
 later eligibility separately from their stated rule. Those later keys
 are not in that table. Keep the date breakdown and do not pool tag views.
 This is an accounting check, with no new forecast or biological test.
+
+## Annotation audit and related samples · 20 December 2026
+
+**Exploratory.** We already knew the 21 vs 11 marked sides on 81 paired
+dives. Local checks then placed WhAM excerpts on two already marked
+sides of different dives. We saw 6 vs 7 in the 55 pairs with the same
+status for nearby marks before trying alternate tags and boundaries.
+These are checks of annotation support, with no change to the forecast.
+A separate local sampling plan fixed 17 of 70 unmarked ascents before
+any new ratings. No complete source audio for those minutes or new
+ratings were available. Keep that analysis conditional.
+
+**Checks specified before the additional joins in this revision.**
+[PR #172](https://github.com/DenisSergeevitch/whales2human/pull/172)
+reports six slower positives among 475 early cues. Its file has recording
+segments, local roles and rounded speeds but no unique S01 row numbers.
+Reconstruct eligible cues from S01 and S06, then compare the multiset
+of those fields, tempo and endpoint with the published table at
+`b035137d`. Check whether the positives can be assigned uniquely
+to our six screened windows. Report collisions or discrepancies.
+
+[PR #155](https://github.com/DenisSergeevitch/whales2human/pull/155)
+reports 78 scoreable dives and 63 abstentions. Its design uses longer
+surface stays and 120 s matched controls. Reconstruct only eligibility
+at `39e5befe`. Check tag and first 30 m times against our 94
+crossings and 81 paired dives. Use at most 1 s difference because we
+smooth pressure. Require one-to-one matches. Separate excluded or
+unmatched cases. Neither overlap count is an independent replication.
