@@ -105,3 +105,13 @@ additional contrasts, test this secondary observation as follows.
   dates or replacement of primary results. Treat the secondary
   idea as unresolved if any simple control beats it in either
   group, accounting for overall differences in calibration.
+
+## Why check the two adjustments together
+
+A-only dip lost narrowly to B-only in both date groups. But B plus A
+improved over B by .0228 and .0178 bits. Both penalize fast returns.
+Test whether a second **generic** penalty explains the combined gain
+by using B twice, B plus fixed one-second age, B plus onset approximation,
+and B plus a rotated A. Report all, including B plus A on the light
+smoother. This is post hoc on the same data. The full rule is retired
+on the three later dates regardless. Do not select a new winner.
