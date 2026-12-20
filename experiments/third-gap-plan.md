@@ -59,3 +59,11 @@ trial in scoring only, leaving base forecasts unchanged. Report the
 best possible saving at the original guard too. Enumerate all
 distinct availability sets and piecewise linear loss breakpoints.
 These are hindsight bounds and cannot select a new forecast.
+
+## Source check after the ceiling
+
+I inspected IPI1–4 on 3310/3311. Their first-three medians differ by
+more than 0.10 ms. Check all 212 updates with #176's first-three
+screen, all three within 1–7 ms, range ≤0.30 ms on each prefix,
+medians separated by >0.10 ms. Report support and frozen errors on
+that subset. This post hoc diagnostic cannot establish identity.
