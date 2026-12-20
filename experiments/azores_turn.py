@@ -227,3 +227,53 @@ def evaluate(records, details):
         _, changed = loss(shuffled)
         null.append(w @ (changed[:,0]-changed[:,1]))
     print("shuffle mean", np.mean(null), "tail", (1+sum(x >= gain-1e-12 for x in null))/1000)
+
+
+def audio(root, calls):
+    """Check level rank on the published soundtrack. No clips saved."""
+    import av
+    from scipy.signal import butter, sosfilt
+
+    with av.open(str(checked(root, "Case1.mp4"))) as file:
+        stream = file.streams.audio[0]
+        fs = stream.codec_context.sample_rate
+        sos = butter(4, [2000, 15000], btype="bandpass", fs=fs, output="sos")
+        state = np.zeros((len(sos), 2))
+        peaks = defaultdict(float)
+        samples = 0
+        for frame in file.decode(stream):
+            assert frame.format.is_planar and frame.sample_rate == fs
+            assert abs(float(frame.time)-samples/fs) < 1/fs
+            data, state = sosfilt(sos, frame.to_ndarray()[0], zi=state)
+            i = 0
+            while i < len(data):
+                at = samples//fs
+                n = min(len(data)-i, fs-samples % fs)
+                peaks[at] = max(peaks[at], float(np.max(np.abs(data[i:i+n]))))
+                i += n
+                samples += n
+    print("sample rate", fs, "seconds", samples/fs)
+    for shift in (0, -1, 1):
+        scores = defaultdict(list)
+        for c in calls:
+            k = c.t//S+shift
+            if (c.blocked or c.plural or k < 0 or k >= samples//fs
+                    or any(v is not c and v.t <= k*S <= v.end for v in calls)):
+                continue
+            scores[c.b].append(peaks[k])
+        a, b = scores[0], scores[1]
+        print("level", shift, "nf", len(a), "f", len(b), "P(f>nf)",
+              np.mean([int(y > x)+.5*(y == x) for x in a for y in b]) if a and b else "NA")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", type=Path)
+    parser.add_argument("--details", action="store_true")
+    parser.add_argument("--audio", action="store_true")
+    args = parser.parse_args()
+    evaluate(tagged(args.root), args.details)
+    clip = azores(args.root)
+    evaluate([clip], args.details)
+    if args.audio:
+        audio(args.root, clip)
