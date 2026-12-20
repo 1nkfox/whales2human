@@ -24,6 +24,8 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [#55](https://github.com/DenisSergeevitch/whales2human/pull/55) | [T02](theories/current/pacific-arrival.md) | Reuse [S08](#s08-hawaiian-array) from F01 on nine other dates. Match the survey workbook to 29 one-minute files, assign paths by delay and forecast acoustic arrivals. |
 | 2026-12-20 | @vezmenov · [#58](https://github.com/DenisSergeevitch/whales2human/pull/58) | [T-58](theories/current/spectral-entry.md) | Reuse [S06](#s06-depth-and-posture) from W02 and [S19A](#s19a-retagged-deployment) from [#19](https://github.com/DenisSergeevitch/whales2human/pull/19). Match [S58B](#s58b-spectral-labels) labels and timing types to pressure, pitch and starts on eight dates. |
 | 2026-12-20 | @vezmenov · [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) | [T02](theories/current/paired-opening.md) | Use [S01](#s01-dominica-dialogues) development and [S04](#s04-may-recordings) launch sheets from W03 plus [S19A](#s19a-retagged-deployment) from [#19](https://github.com/DenisSergeevitch/whales2human/pull/19). Predict second clicks. Check anonymous starts in [S05](#s05-birth-encounter) from W01 and [S62R](#s62r-remote-codas), with a waveform check on S62R. |
+| 2026-12-20 | @vezmenov · [#70](https://github.com/DenisSergeevitch/whales2human/pull/70) | [T02](theories/current/bottom-pressure.md) | Reuse [S09](#s09-whalesonic) from F01. Match pulses from ten bottom recordings by two delays. Forecast irregular gaps and check competing waveforms, timing and buoy controls. |
+| 2026-12-20 | @vezmenov · [#82](https://github.com/DenisSergeevitch/whales2human/pull/82) | [T-82](theories/failed/later-repertoire.md) | Reuse [S01](#s01-dominica-dialogues) from W04 with [S82R](#s82r-recording-identifiers) to identify companions and forecast the next observed date, keys 1–4930. |
 | 2026-12-20 | @Takexito · [#135](https://github.com/DenisSergeevitch/whales2human/pull/135) | [T-135](theories/failed/type-switch.md) | Reuse [S01](#s01-dominica-dialogues) dialogue roles, starts and click gaps on the seven development tags and six later dates. Reuse [S05](#s05-birth-encounter) Haifa segment roles and times for one frozen transfer. Click counts and gap positions define types. No new data or external material. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
@@ -86,6 +88,8 @@ The [W03 array test](theories/failed/vertical-order.md) uses the same team's sep
 
 For [T02](theories/current/array-pace.md) we used the archive’s recording overview and the first minute on 15 December 2023, first three minutes on December 1, 7 and 24, January 1 and 11 (2024). [Sample hashes](experiments/array-pace.sha256) identify the exact recording names, buoys and slices. Rec-B and Rec-D except Rec-A replaces D on December 1. We filtered the pressure samples, estimated relative delays and scored local paths. All assignments are ours. No audio, coordinates or third-party code included. The dated F01 example is separate. Its other Norway windows are unspecified.
 
+[T02](theories/current/bottom-pressure.md) uses [ten bottom FLAC files](experiments/bottom-pressure.sha256) from nine dates and the simultaneous 19 December 2023 buoy file `2023-12-19--21-55-13--01-42-19.hdf5` (SHA-256 `7b5d85bd830bd8f319fc897bfac1aa5ef3e458f15f73628a507adff4d34ce254`). [Buoy slices and channel layout hashes](experiments/bottom_buoys.py). We selected the original periods with `Recordings/recording_overview.xlsx` (SHA-256 `813576277097ad2489b29be07b93de081e599902fb86f7b4f4fd67e232e7726d`) and used archive timing documentation. The [plan](experiments/bottom-pressure-plan.md) lists excerpt times. Filtered peaks, path assignments, levels relative to recent history, timing and forecast comparisons are our calculations. No coordinates or recordings included.
+
 ## S10 Crow study
 
 **Maddie Cusimano, Benjamin Hoffman, Carlos Guzón-García and colleagues**. [Repertoire-behavior mapping reveals signal functions in cooperatively breeding crows](https://sciety.org/articles/activity/10.64898/2026.04.02.715916), [preprint](https://doi.org/10.64898/2026.04.02.715916) (2026). The inspiration for F01 was pairing a vocal signal with an independently measured action. We designed the whale-specific rhythm test. No crow data, figures or code were used.
@@ -113,6 +117,26 @@ T-58 uses focal assignment, local roles, REC, start times and click intervals fo
 **Project CETI, Dominica Sperm Whale Project and the University of Haifa annotation team**. [SpermWhales collection](https://drive.google.com/drive/folders/1HkGZcpYbrft3pGtqdt45bUZXVcrJVrdm), Remote, CETI22 and CETI23. Shared through Guy Gubnitsky and Roee Diamant, [Detecting the presence of sperm whales’ echolocation clicks in noisy environments](https://arxiv.org/abs/2401.00900) (2024). See also Guy Gubnitsky, Yaly Mevorach, Shane Gero, David F. Gruber and Roee Diamant, [Automatic detection and annotation of eastern Caribbean sperm whale codas](https://doi.org/10.1038/s41598-025-97009-z) (2025). Mudit Sinha and Sanika Chavan's [Rhythm of the Deep](https://arxiv.org/abs/2606.16084) (2026) helped locate the 33 remote files.
 
 [T02](theories/current/paired-opening.md) uses all 33 matching [WAVs](https://drive.google.com/drive/folders/1RIA6S_0DYRkJsUUiu6bs8XOVEV4TL_Ha) and [Haifa XLS sheets](https://drive.google.com/drive/folders/1NJU28rnhKiCd9mpvk9QwfXN3_TN_geH9) in the [input manifest](experiments/paired-opening.sha256). We ordered the first-sheet rows by time and checked channel-one pulse shapes around annotated openings. No persistent role inferred. No separate dataset license identified in these folders. Link only. Audio and annotation files remain with the source.
+
+## S82R Recording identifiers
+
+**Roee Diamant, David F. Gruber, Shane Gero and Gašper Beguš**,
+[Evidence for the influence of shipping underwater radiated noise on sperm whale coda structure](https://doi.org/10.1016/j.ecoinf.2026.103881)
+(2026). Project CETI [Results.xlsx](https://github.com/Project-CETI/Database-for-ship-noise/blob/3c0fe9dc49c08c315995ae92e4de9045e07f2b82/Results.xlsx),
+SHA-256 `eafc86ec9aa42ecdfee20407cf0fd3b76e8719639d92e3a7e447365044d7bd29`.
+Use the recording identifiers in `allcodas` for historical
+[S01](#s01-dominica-dialogues) codas and check the keys, units,
+dates, individual codes, click counts and first gaps. The independent
+calculation uses the workbook intervals. No noise estimates used.
+No separate license found in this repository at the linked revision.
+Use original links only. Neither dataset is redistributed.
+
+Credit the Dominica Sperm Whale Project for field collection and
+attribution. For methods and limitations see **Shane Gero, Hal
+Whitehead and Luke Rendell**, [Individual, unit and vocal clan level identity cues in sperm whale codas](https://doi.org/10.1098/rsos.150372)
+(2016). Used for attribution context only. Sharma et al. and
+Diamant et al. provide the two linked releases. The cross-day
+comparison is our reanalysis.
 
 ## Adding credit
 
