@@ -93,6 +93,28 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Later repertoire
+
+[Plan](later-repertoire-plan.md) · [analysis](later_repertoire.py) · [results](../theories/failed/later-repertoire.md).
+Set D to an empty directory outside this checkout. Python 3.14.8
+and curl. The script checks the hashes of [S01](../SOURCES.md#s01-dominica-dialogues)
+and [S82R](../SOURCES.md#s82r-recording-identifiers).
+
+```sh
+mkdir -p "$D/S01"
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install openpyxl==3.1.5
+curl -fsSL --retry 2 https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv -o "$D/S01/DominicaCodas.csv"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/Project-CETI/Database-for-ship-noise/3c0fe9dc49c08c315995ae92e4de9045e07f2b82/Results.xlsx -o "$D/Results.xlsx"
+"$D/env/bin/python" -I experiments/later_repertoire.py "$D" --details
+```
+
+Expect 80 issued, 18 without later observations. Savings .00417042
+on 21 early targets and −.00390470 on 41 later ones. Rotation tails
+.006 and .924. Details give unit, recipient, both dates, counts,
+target fraction, five forecasts, saving, companion counts and number
+of unknown calls in shared recordings. No manual matching.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
