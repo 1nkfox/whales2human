@@ -143,3 +143,30 @@ lost 5.075 ms to the median. All near adjustments were later, so
 rotating signs is uninformative. The support floor has already been
 missed. Apply the same rule unchanged to both other group dates and
 the two single sightings. Keep every failure.
+
+## After an empty transfer, before an independent coverage extension
+
+9845cf4. Both reserved dates and both single sightings gave zero
+two-path opportunities. The primary transfer error is undefined.
+A diagnostic of the first ten seconds of September 18 found 809
+strong peaks on 5 against 8–12 on each other sensor (3.5 times
+ten-second median, 6 ms peak spacing). Strong one-channel noise
+is a rival to biological sparsity.
+
+1. Repeat the same detector on the original dates with sensor
+   order reversed, using 2 as reference and workbook spacings
+   changed accordingly. Keep the 25 ms allowance and the asymmetric
+   search limit. This is post hoc and potentially loses the other
+   direction. Show its support and errors separately.
+2. Seek further support with the *original* detector on all other
+   S08 species-46 encounters lasting ≥100 minutes without linked
+   visual sightings. Require six distances in the workbook. Exclude
+   1706 encounter 236 (September 1, missing the second triplet).
+   Use three files starting at beam minute if in range or midpoint
+   minute otherwise, by filename UTC. August 19 18:36 (1706 #168),
+   September 4 21:41 (1705 #98), October 25 21:33 (1705 #246),
+   November 7 01:06 (1705 #306). These four dates have not been
+   heard or scored here. Only survey metadata seen. No substitution.
+   Apply the same 15-case floor per date, compare near and far,
+   report missing, mixed and negative results. Never pool with the
+   planned comparison or count sightings on these dates.
