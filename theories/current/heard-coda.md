@@ -51,6 +51,15 @@ On both sides, the largest contributions involve an unusually short wearer coda 
 - Pooled roles and role errors. A role number is local to a tag. The echo guard (repeat within 1 s, every gap within 2 ms) excluded no coda.
 - Reception is not attention. The tag hearing a coda does not show that the wearer used it.
 
+## Related work in progress
+
+Two drafts opened while this test ran reach compatible answers on the same archive with different controls.
+
+- [PR 4](https://github.com/DenisSergeevitch/whales2human/pull/4) uses all S01 files and both directions. It compares the immediately preceding coda with an equally recent coda 10–40 s away, and reports no adjacency advantage.
+- [PR 6](https://github.com/DenisSergeevitch/whales2human/pull/6) also uses the wearer as the listener, with the first-to-fifth click span and movement covariates. The cue added 1.7 ms against a 5 ms target.
+
+This test differs in its control. It uses the time-reversed mirror instead of distance or rotation, and it was validated on synthetic drift and following before scoring. It uses whole-coda duration and a fixed development/reused date split, and an independent implementation reproduced it. None of the three supports a listener following a specific coda beyond its own last coda and the shared situation.
+
 ## The next decisive test
 
 Freeze a version that fragments cannot dominate before seeing new data. Use per-coda signs of the mirror contrast with absolute error. Score type changes and tempo within a type separately. Name the fragment rule in advance. Then score it once on **tagged encounters outside S01**, with at least 100 eligible wearer codas from at least five deployments. A consistent majority of codas favouring the heard coda would support following. Parity would leave drift or symmetric copying sufficient. Reusing these 13 dates can only check reproducibility.
