@@ -37,5 +37,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-95 · Two tag suffixes mean two whales](two-tags.md) | Two pairs were double deployments. Nearest minutes overlap. | Check both assignment and time before scoring. |
 | [T-53 · Adjust the odds of a shallow return by tempo](resurfacing.md) | Movement and activity gave lower probability error across seven dates. All nine fast forecasts were already at the minimum. | Compare both tempos at similar depths, speeds and pitch on new paired tags. |
 | [T-174 · Another whale’s feeding clicks predict staying deep](gulf-ascent.md) | Small Norwegian improvement failed for three whales in the Gulf. | Verify creak symbols and dive phase on new independent tag groups. |
+| [T-195 · A partner’s level predicts the next three levels](sparring-level.md) | The update lost both ways and no cutoff cleared the marker-width check. | Use raw pulse levels and independent locations. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
