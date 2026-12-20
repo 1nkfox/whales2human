@@ -546,6 +546,38 @@ probabilities in the order of the forecast table. Donors are
 alphabetical excluding the recipient. All source hashes checked
 by the script for the input CSV.
 
+## Azores turns
+
+[T-117](../theories/failed/azores-turn.md) · [Plan](azores-turn-plan.md).
+Put [S01](../SOURCES.md#s01-dominica-dialogues) dialogues and all 27
+[S04](../SOURCES.md#s04-may-recordings) first sheets from
+[Other recordings](#other-recordings) under external D following
+[inputs.sha256](inputs.sha256). Add [S19A](../SOURCES.md#s19a-retagged-deployment)
+and [S117A](../SOURCES.md#s117a-azores-audit) as below. Tested with
+Python 3.14.8. The last two commands add the optional soundtrack
+check (1.10 GB). All hashes are checked on read.
+
+```sh
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/dswp-2014-2016-retagged-maor-2025.csv"
+curl -fLsS 'https://osf.io/download/y3htf/?version=1' -o "$D/Aco_audit_case1.csv"
+python3 -m venv "$D/turn-env"
+"$D/turn-env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1 av==19.1.0 xlrd==2.0.2
+"$D/turn-env/bin/python" -I experiments/azores_turn.py "$D" --details
+curl -fLsS 'https://osf.io/download/fvwcd/?version=1' -o "$D/Case1.mp4"
+"$D/turn-env/bin/python" -I experiments/azores_turn.py "$D" --audio
+```
+
+Expect 1,582 and 21 forecasts with savings −.0183766 and −.0325946.
+Each case gives day, file, anchor and next row including header, seconds
+apart, roles (1 = focal), history rows, four probabilities in report
+order and saving. The first soundtrack pass stopped because 62 one-tick
+steps break exact continuity at 44.1 kHz. Filter the decoded signal
+continuously and bin peaks by frame presentation times without padding.
+Expect .656, .607, .828 in offset order 0, −1, +1 seconds. A separate
+backward search and exact fractions reproduced every selection, role
+and probability within .000000051. A whole-signal direct-form filter,
+separate window selection and rank statistic matched all three results.
+
 ## Early entry
 
 [T-108](../theories/failed/early-entry.md) · [Plan and checks](early-entry-plan.md).
