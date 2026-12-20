@@ -140,3 +140,12 @@ Two challenges motivated by development, diagnostic only.
    count contrast before the cue on pairs covered at both times.
    A minute may occur in two comparisons. These are descriptive,
    without additional tests or a change to the verdict.
+
+## Before transfer · development checks
+
+The recipient-only update also lost in development (.692324 versus
+.691090). At 228 adjacent switches the single increase occurred on
+the buzz side only 45 times, versus 61 on the zero side only.
+[Development amendment](https://github.com/Waland2/whales2human/commit/6a4823bc7b4c0f322aabd75a3600a3c4840967f9).
+Forward joins using a second reader for the measurements and an
+independent distance calculation recovered all 1,745 forecasts.

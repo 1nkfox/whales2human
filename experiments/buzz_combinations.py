@@ -156,6 +156,7 @@ def predict(train, test):
         r = f.cue.to_numpy() - q
         step = c.min(axis=1) * r
         updated = c + 0.25 * step[:, None] * MOVE
+        h_update = h + 0.25 * (h.min(axis=1) * r)[:, None] * MOVE
         reverse = 2*c - updated
         for p in (updated, reverse):
             assert (p > 0).all()
@@ -170,7 +171,8 @@ def predict(train, test):
         # Same saving when forecasting just the event "exactly one increase".
         np.testing.assert_allclose(lc - lu, error**2 - (error - step/2)**2, atol=1e-14)
         out = f.drop(columns="x").assign(q=q, r=r, small=c.min(axis=1), one=one, p=prob,
-                                         H=np.square(h-y).sum(axis=1), C=lc, F=lu,
+                                         H=np.square(h-y).sum(axis=1),
+                                         H_cue=np.square(h_update-y).sum(axis=1), C=lc, F=lu,
                                          reverse=np.square(reverse-y).sum(axis=1),
                                          gain=lc-lu, binary=error**2,
                                          updated=(error-step/2)**2,
@@ -198,10 +200,24 @@ def score(f, name, full=False):
         earlier = part[part.before >= 0]
         print(" cue", flag, cells.tolist(), "prior to cue",
               earlier.before.isin([1, 2]).sum(), "/", len(earlier))
-    metrics = ["H", "C", "F", "reverse", "binary", "updated", "linear", "penalty"]
+    metrics = ["H", "H_cue", "C", "F", "reverse", "binary", "updated", "linear", "penalty"]
     print(" ", " ".join("%s=%.9f" % (key, w @ f[key]) for key in metrics))
     print(" wins", (f.gain > 0).sum(), "losses", (f.gain < 0).sum(),
           "best weight %.6f gain %.9f" % (best, best*a-best**2*b))
+    print(" gain contributions (zero, buzz)", *(w @ (f.gain * (f.cue == j)) for j in (0, 1)))
+
+
+def switches(f, name):
+    # Adjacent clocks on both tags, holding recipient fixed.
+    same = (f.B == f.B.shift()) & (f.row.diff() == 1) & (f.cue_row.diff() == 1)
+    pre = f.before.isin([1, 2]).astype(int).where(f.before >= 0)
+    for sign in (1, -1):
+        select = same & (f.cue.diff() == sign)
+        after = sign * f.one.diff()[select]
+        earlier = sign * pre.diff()[select].dropna()
+        print("switch", name, "on" if sign == 1 else "off",
+              "buzz only, zero only, tied", *(int((after == k).sum()) for k in (1, -1, 0)),
+              "earlier", *(int((earlier == k).sum()) for k in (1, -1, 0)))
 
 
 def rotations(f):
@@ -239,7 +255,9 @@ def main():
     print("lag range", f.lag.min(), f.lag.max(), "distinct cue rows", f.cue_row.nunique())
     for group, part in f.groupby("group"):
         score(part, group, full=True)
+        switches(part, group)
     score(f, "overall", full=True)
+    switches(f, "all")
     for b, part in f.groupby("B"):
         score(part, b)
     rotations(f)
