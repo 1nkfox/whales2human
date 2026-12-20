@@ -115,3 +115,21 @@ April 1 alone. Print exclusions, outcomes and errors by S01 line pair.
 Rebuild decisive cases from the original files using a separate calculation.
 If this contrast cannot resolve sex, seek independently sexed, age-matched
 companions of both sexes recorded with the same caller on the same days.
+
+## Implementation choices before movement scores
+
+Use T-49's four-gap eligibility for clock calibration. Count a competing
+prefix only if complete by the local 1.5 s screen. For spacing, first
+exclude male callers. For the pre-call check compare the two consecutive
+five-second changes on both tags ending at first arrival. Keep the same
+annotation features when shifting just B's sensors. For the earlier
+control, shift both state and target windows, including activity.
+
+Following [#71](https://github.com/DenisSergeevitch/whales2human/pull/71)
+and [#76](https://github.com/DenisSergeevitch/whales2human/pull/76),
+compare median pulse intervals within the first three clicks (≥2 values
+in 1–6 ms) against the tag medians from unlinked, agreeing wearer calls.
+Require ≥3 such references per tag, ≥0.20 ms between medians and both
+views within 0.10 ms of one reference alone to support that assignment.
+This retrospective check uses the same recordings and may share evidence
+with the labels. It never sets a prediction.
