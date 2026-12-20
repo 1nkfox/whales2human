@@ -140,6 +140,22 @@ We cannot classify these trains as social calls, recover the true interval
 inside the whale's head or reconstruct how the earlier pulses were marked.
 The example shows how picking one peak can discard a shared alternative.
 
+## Could a reflection change the measured gap?
+
+In a separate [Norway array](../SOURCES.md#s09-whalesonic), the first
+arrival gave a way to predict when an inverted copy might reach four
+microphones. On the one qualifying date the prediction matched all four
+in 41.8% of trials vs 10.7% with unchanged spacing and 28.3% with
+shuffled windows. We needed three dates. The [test was inconclusive](../experiments/pulse-path.md).
+
+The strongest warning came from checking the time resolution. On December 1
+all three lower sensors showed exactly the expected 50 µs increase.
+[Allowing peaks between recorded samples](../experiments/pulse-path.md#can-one-gap-fit-all-four-sensors)
+also let a common gap fit above the cutoff. In four exploratory examples
+on earlier recordings the common gap still fell short. These differences
+were small and the sources unassigned. They cannot establish that an echo
+caused the earlier disagreement off Dominica.
+
 The next decisive check is to mark pulses blind on synchronized waveforms
 of these same calls, distinguish direct arrivals from echoes and localize
 the caller independently. Receiver-specific measurements could still matter

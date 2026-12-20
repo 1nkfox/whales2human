@@ -454,6 +454,19 @@ last triple's range from 104 to 45 samples, crossing the 0.30 ms limit.
 A second implementation using direct-form filtering and time-domain
 products reproduced the evaluation counts and all 25 persistent locators.
 
+## First arrivals and pulse spacing
+
+[Results and exact replay](pulse-path.md#replay) · [Plans and failures](pulse-path-plan.md)
+· [T-85 measurement question](../discoveries/pulse-views.md#could-a-reflection-change-the-measured-gap)
+
+Three [S09](../SOURCES.md#s09-whalesonic) tests use 40 three-minute
+buoy slices. [Fixed reflection](pulse_path.py) lost to unchanged timing
+on five dates. [First direction](pulse_direction.py) improved mean
+similarity by .039 on eight qualifying dates, below the .050 target.
+[Forecast before any repeat](pulse_early.py) had only one qualifying
+date out of six. Its optional challenge gives a common gap either sign
+and finer time resolution. Run the stages separately or together.
+
 ## Vertical array
 
 [Plan](vertical-plan.md) · [detector](vertical.py) · [independent check](vertical_check.py) · [result](../theories/failed/vertical-order.md).
