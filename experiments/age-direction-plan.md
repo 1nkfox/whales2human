@@ -95,3 +95,29 @@ openpyxl 3.1.5, inputs as for [T-82](README.md#later-repertoire).
 python3 -I experiments/age_direction.py "$D" --sample F
 python3 -I experiments/age_direction.py "$D" --sample JU
 ```
+
+## After F, before J and U
+
+[First scorer](https://github.com/Waland2/whales2human/commit/27cf054)
+on F gave 7 transitions over 4 target dates. Young H → Q was
+.05617126 → .03918335, adult .02066133 → .01363978. The contrast
+was +.00996635. Six of eight shifts equalled or beat the young gain.
+Only one adult cue contained any split fives. Three forecasts came
+from the first day with a .5 starting rate. Removing it left
++.00168777 saved for young. Some later calls counted in two pairs.
+
+Keep all forecasts, cutoffs and the verdict rule. Add these diagnostic
+checks before the transfer scores, each on the same observations.
+
+- Keep A's count but replace its split count with zero, or use the
+  expected count at the shared context rate c. Can simple shrinkage
+  explain the gain without A's rhythm?
+- Exclude first unit dates. Separately require that the target is
+  **both** whales' next dated observation (no intervening roster
+  calls by either). As a stage check, stop Scar after 2005 and
+  Oedipus after 2008 as in #27, retaining only transitions ending by
+  those dates. These are restrictions on scoring, no refitting.
+- Report distinct shared target calls and count reuse. Where pair
+  forecasts share a target date, check keeping only one pair per date
+  over **all** possible choices. This tests multiplicity, with the
+  same choice for both directions.

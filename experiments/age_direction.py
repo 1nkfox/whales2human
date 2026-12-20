@@ -3,6 +3,7 @@ import argparse
 import sys
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from datetime import date
 from itertools import product
 from pathlib import Path
 from statistics import fmean, median
@@ -40,19 +41,21 @@ class Forecast:
     unit: str
     young: str
     adult: str
-    issue: object
+    issue: date
     recipient: str
     shared: tuple
     source: tuple
     prior: float
     own: float
-    local: float
+    context: float
+    has_history: bool
 
     def predictions(self, source=None, weight=1):
-        h = .75 * self.local + .25 * self.prior
-        current = update(self.prior, 5, source or self.source)
+        local = .8 * self.own + .2 * self.context
+        h = .75 * local + .25 * self.prior
+        current = update(self.prior, 5, self.source if source is None else source)
         q = h + .25 * weight * (current - self.prior)
-        return self.shared[0] / self.shared[1], self.own, self.local, h, q
+        return self.shared[0] / self.shared[1], self.own, local, h, q
 
 
 def issue(unit, young, adult, day, past, today, common):
@@ -66,15 +69,16 @@ def issue(unit, young, adult, day, past, today, common):
         own[i] = update(prior[i], 4, counts([c for c in today if c.whale == i]))
         pairs[i] = counts([c for c in shared if c.whale == i])
     return tuple(Forecast(unit, young, adult, day, b, pairs[b], pairs[a],
-                          prior[a], own[b], .8 * own[b] + .2 * context)
+                          prior[a], own[b], context, bool(past))
                  for b, a in ((young, adult), (adult, young)))
 
 
 @dataclass(frozen=True)
 class Trial:
     f: Forecast
-    target: object
+    target: date
     observed: tuple
+    next_for_both: bool
 
     def errors(self, **kwargs):
         y = self.observed[0] / self.observed[1]
@@ -94,6 +98,7 @@ def trials(calls, sample):
             if c.unit == unit and c.whale in young + adults:
                 calendar[c.day].append(c)
         pending, past, used, files = {}, [], set(), set()
+        targets = Counter()
         n = 0
         for day, today in sorted(calendar.items()):
             rec = defaultdict(set)
@@ -107,8 +112,11 @@ def trials(calls, sample):
                 used.update(c for c in today if c.whale in (y, a) and c.rec in common)
                 new = issue(unit, y, a, day, past, today, common)
                 if (y, a) in pending:
+                    previous = pending[y, a][0].issue
+                    both = not any(c.day > previous and c.whale in (y, a) for c in past)
+                    targets.update(c for c in today if c.whale in (y, a) and c.rec in common)
                     for side, old in enumerate(pending[y, a]):
-                        groups[side].append(Trial(old, day, new[side].shared))
+                        groups[side].append(Trial(old, day, new[side].shared, both))
                 pending[y, a] = new
                 n += 1
             past.extend(today)
@@ -116,6 +124,7 @@ def trials(calls, sample):
               len({(c.day, c.rec) for c in past}), "shared calls/clicks/dates/files",
               len(used), sum(1 + len(c.gaps) for c in used), len({c.day for c in used}),
               len(files), "issued/unresolved", n, len(pending))
+        print(unit, "target calls distinct/with reuse", len(targets), targets.total())
         for (y, a), pair in pending.items():
             print("no later shared date", unit, y, a, pair[0].issue)
     return groups
@@ -163,6 +172,28 @@ def compare(label, groups, keep=lambda t: True):
           f"{y:+.8f} {a:+.8f} {y-a:+.8f}")
 
 
+def checks(groups):
+    for side, ts in zip(("young", "adult"), groups):
+        def decoy(t, rate):
+            n = t.f.source[1]
+            return t.errors(source=(n * rate, n))[-1]
+        print(side, "MSE zero / context",
+              f"{mean_by_date(ts, lambda t: decoy(t, 0)):.8f}",
+              f"{mean_by_date(ts, lambda t: decoy(t, t.f.context)):.8f}")
+    compare("past available", groups, lambda t: t.f.has_history)
+    compare("next for both", groups, lambda t: t.next_for_both)
+    compare("strict stage", groups,
+            lambda t: t.target.year <= {"5727": 2005, "5978": 2008}.get(t.f.young, 2012))
+    days = defaultdict(list)
+    for y, a in zip(*groups, strict=True):
+        days[y.target].append((y.gain(), y.gain() - a.gain()))
+    configs = list(product(*days.values()))
+    for i, field in enumerate(("young", "contrast")):
+        values = [fmean(pair[i] for pair in choice) for choice in configs]
+        print("one pair per target date", field, "positive / total / min / max",
+              sum(x > 0 for x in values), len(values), min(values), max(values))
+
+
 def report(groups):
     for side, ts in zip(("young", "adult"), groups):
         print(side, "unit young adult issue target B today A_today observed repeat own local H Q gain")
@@ -188,6 +219,7 @@ def report(groups):
             if field in ("unit", "target"):
                 compare(f"{field} {value}", groups, lambda t: key(t) == value)
             compare(f"omit {field} {value}", groups, lambda t: key(t) != value)
+    checks(groups)
 
 
 if __name__ == "__main__":
