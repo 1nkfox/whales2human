@@ -118,6 +118,37 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+### Fourth click and the other voice
+
+[T-209](../theories/failed/fourth-return.md) · [Plan and diagnostic](fourth-return-plan.md).
+Place [S01](#start-with-one-file) under `$D/S01` and
+[S19A](../SOURCES.md#s19a-retagged-deployment) directly under `$D`
+with the command below. For May, download the
+[27 S04 sheets](#other-recordings) and four [S04 audio files](../SOURCES.md#s04-may-recordings)
+into `$D/S04`. Use `sw140b_Coda_11.flac`, `sw140b_Coda_13.flac`,
+`sw140b_Coda_25.flac` and `sw143a_Coda_7.flac` from the
+[audio manifest](third-click-audio.sha256). The replay checks the
+original bytes. No manual relabeling. Tested on Python 3.14.6.
+
+```sh
+D="$HOME/whales2human-inputs"
+f=dswp-2014-2016-retagged-maor-2025.csv
+curl -fLsS "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f" -o "$D/$f"
+python3 -m venv "$D/return-env"
+py="$D/return-env/bin/python"
+"$py" -m pip install xlrd==2.0.2 numpy==2.5.5 soundfile==0.14.0
+"$py" -I experiments/fourth_return.py "$D" --details
+```
+
+Append `--dev-only` to omit May and its inputs. Expect 185 early and 28
+May triples. On the 27 and seven sharp cases, the delay saves 40.362
+and 37.842 ms, with exact rotation tails .36955 and 1. Each `case`
+line locates previous B, A and returning B by row including header,
+then gives A/B roles, sharp and seven flags, history forecast, wait,
+two absolute errors and saving in µs, followed by the source check.
+Mild rows show the hypothetical delay as a control. Summary errors
+weight dates equally and are in ms.
+
 ## Third click forecast
 
 [T-88](../theories/failed/third-click.md) uses the [S01 file above](#start-with-one-file), checked by SHA-256. Use Python 3.11+ with the standard library. Run from the repository root, with `D` still set as above.
