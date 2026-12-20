@@ -146,7 +146,10 @@ def main():
     ap.add_argument("--power", type=int, default=0)
     ap.add_argument("--skip", nargs="*", default=[], help="S04 sheet stems to drop (sensitivity)")
     ap.add_argument("--details", action="store_true")
+    ap.add_argument("--window", nargs=2, type=float, default=[2.5, 3.5],
+                    help="seconds after the reference; other values are sensitivity checks only")
     a = ap.parse_args()
+    g.LO, g.HI = a.window
 
     dropped = []
     if a.sample in ("holdout", "may", "103a"):

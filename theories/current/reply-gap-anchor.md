@@ -1,6 +1,8 @@
 # T-138 · Is the reply gap timed from the end of a coda or from its start?
 
-**Short answer: we could not tell.** After one whale's coda, another voice starts less often than chance for a second or two. On 13 Dominica dates, that shortage was about as deep whether we measured it from the coda's last click or from its first click. The two halves of the data pointed in opposite directions. On a 2023 encounter annotated by a different team there was no shortage at all.
+**Update after a preregistered holdout test.** After a coda, another voice is unusually unlikely to start for about two seconds. It is then unusually likely to start 2.5–3.5 s later. Both parts held on three dates that were not used to find them (2016 and 2018, partly a different annotation pipeline): a shortage of 0.59 and a delayed excess of 1.43 times chance. Whether this rhythm counts from the coda's last click or its first click is still unresolved. See [the follow-up](#follow-up-a-delayed-reply-on-untouched-dates).
+
+**Original short answer: we could not tell.** After one whale's coda, another voice starts less often than chance for a second or two. On 13 Dominica dates, that shortage was about as deep whether we measured it from the coda's last click or from its first click. The two halves of the data pointed in opposite directions. On a 2023 encounter annotated by a different team there was no shortage at all.
 
 Owner [@Linklow](https://github.com/Linklow) · [PR #138](https://github.com/DenisSergeevitch/whales2human/pull/138) · Agent: Claude Opus 5.5 (Claude Code) following the bundled [autoresearch skill](../../.agents/skills/autoresearch/SKILL.md) · [Plan](../../experiments/reply-gap-anchor-plan.md) · [Analysis](../../experiments/reply_gap_anchor.py) · [Independent recount](../../experiments/reply_gap_anchor_check.py)
 
@@ -70,6 +72,32 @@ A test of the delayed peak needs a new plan and recordings that no one has used 
 
 Use new paired-tag recordings with independently assigned callers and many codas of both lengths on several dates. Freeze in advance the timing of the **delayed reply peak** relative to the last click and the first click. Score both on recordings no one has used for this question. The [S04](../../SOURCES.md#s04-may-recordings) May 2018 sheets have not been scored for this question but cover only two dates.
 
+## Follow-up: a delayed reply on untouched dates
+
+[Plan](../../experiments/reply-peak-plan.md) committed before scoring, with a [power check](../../experiments/reply-peak-plan.md#power-result-committed-before-scoring) also committed before scoring · [Analysis](../../experiments/reply_peak.py) · [Independent recount](../../experiments/reply_peak_check.py)
+
+The post hoc profile above suggested a delayed excess 2.5–3.5 s after the last click. That turns the question into a forecast. **P1:** other-voice starts exceed B's own rhythm in that window. **P2:** the excess is tied to the last click rather than the first (`D = O/E(end-only) − O/E(start-only) > 0`). The sources come from outside the 13 S01 dates and S05. One is [S04](../../SOURCES.md#s04-may-recordings), the May 2018 worksheets from Gubnitsky et al. (20 and 23 May 2018, `Focal` 1 = tag wearer, 0 = others pooled). The other is [S19A](../../SOURCES.md#s19a-retagged-deployment) tag sw103a (12 April 2016, Assayag et al.), which is absent from S01. After exclusions that leaves 21 recordings and 588 codas. Twelve sheets lack two `Focal` values and eight recordings are short or single-role. The interval comes from resampling recordings within dates. In synthetic tests the rule detected an end-anchored excess in 100/100 sets and a start-anchored one in 100/100, with 1/100 false calls.
+
+| Window after A's last click | Observed / expected | O/E [95%] |
+| --- | ---: | ---: |
+| **2.5–3.5 s (P1, planned)** | **107 / 74.70** | **1.432 [1.171, 1.725]** |
+| By date: 2016-04-12 · 2018-05-20 · 2018-05-23 | 23/12.84 · 64/44.83 · 20/17.04 | 1.79 · 1.43 · 1.17 |
+| Without the largest sheet `sw140b_Coda_27` (planned) | 98 / 68.49 | 1.431 [1.154, 1.780] |
+| 0.25–2.0 s (the T-138 shortage, planned sensitivity) | 79 / 134.79 | 0.586 [0.386, 0.726] |
+| 0.5–1.5 s (post hoc) | 37 / 77.18 | 0.479 |
+| 1.5–2.5 s (post hoc) | 77 / 74.67 | 1.031 |
+| 3.5–4.5 s (post hoc) | 84 / 75.51 | 1.112 |
+| 4.5–5.5 s (post hoc) | 57 / 75.00 | 0.760 |
+| 6–8 s (post hoc) | 161 / 143.38 | 1.123 |
+
+**P1 supported.** There are more starts than expected on each of the three dates. **P2 fails.** The end-only part gave 25/24.85 and the start-only part 20/18.07, so D = −0.101 [−0.764, +0.307]. The excess fits the first click as well as the last.
+
+**What this shows.** Relative to another voice's coda, a second voice's starts follow an alternating pattern on independent dates: fewer than chance for about two seconds, more than chance around three seconds, fewer again around five. If the two voices called independently, rotating one against the other would remove such structure. This pattern matches the roughly two-second turn gaps reported for sperm whales in the cross-species review by [Pika et al. 2018](https://doi.org/10.1098/rspb.2018.0598). It is a **timing association between local voices**. It does not show who responds to whom. The same profile would arise if A were timing its codas from B's. It is not tied to the end of the coda, and it was absent at the 2023 birth encounter.
+
+**Limits.** Three dates. The S04 sheets pool all non-wearers into one role. Annotation coverage can still shape what counts as a start. The first S01 pattern was found post hoc, and only this holdout counts as a test.
+
+**Next test.** Use paired tags with directional or waveform assignment to ask which voice's timing shifts when the other's coda arrives early or late. The peak window should be frozen at 2.5–3.5 s.
+
 ## Reproduce
 
 ```sh
@@ -80,6 +108,11 @@ python3 -I experiments/reply_gap_anchor.py "$D" --sample dev            # also: 
 python3 -I experiments/reply_gap_anchor.py "$D" --sample s01 --power 100
 python3 -I experiments/reply_gap_anchor.py "$D" --sample dev --profile  # post hoc
 python3 -I experiments/reply_gap_anchor_check.py "$D" --sample s01      # independent recount
+# follow-up holdout: S04 sheets under $D/S04 and the S19A table directly in $D, xlrd==2.0.2
+python3 -I experiments/reply_peak.py "$D" --details
+python3 -I experiments/reply_peak.py "$D" --power 100
+python3 -I experiments/reply_peak.py "$D" --window 0.25 2.0
+python3 -I experiments/reply_peak_check.py "$D"
 ```
 
 Standard library only, Python 3.11+ (run with 3.12.10 on Windows). Inputs are SHA-256 checked. The independent recount uses its own parser and brute-force loops. It reproduces every observed count exactly and every expected count to within 0.01. Run time is under a minute per sample. The power runs take a few minutes.

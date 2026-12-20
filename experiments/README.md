@@ -492,6 +492,15 @@ no shortage. `--power 100` repeats the synthetic check (about 86/100 and
 header), A and B roles, A duration in seconds and B starts in the end window.
 `--profile` is post hoc. No manual steps.
 
+Holdout follow-up ([plan](reply-peak-plan.md), [analysis](reply_peak.py), [recount](reply_peak_check.py)). Put the 27 [S04](../SOURCES.md#s04-may-recordings) sheets in `$D/S04` and the [S19A](../SOURCES.md#s19a-retagged-deployment) CSV directly in `$D`. Needs `xlrd==2.0.2`.
+
+```sh
+python3 -I experiments/reply_peak.py "$D" --details
+python3 -I experiments/reply_peak_check.py "$D"
+```
+
+Expect 21 recordings, 588 codas, `m` 1.1609 s. End window 107/74.70 = 1.432 [1.171, 1.725], D −0.101, verdict "P1 supported, P2 fails". The recount prints 107/74.71 and 102/67.93. `--window LO HI` repeats the sensitivity rows on the result page.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
