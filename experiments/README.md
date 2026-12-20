@@ -93,6 +93,33 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Previous openings
+
+[T-92](../theories/failed/context.md) · @weals-theater with OpenAI Codex · [#92](https://github.com/DenisSergeevitch/whales2human/pull/92) · [Plan](context-plan.md)
+
+Use the external directory `D` above. The [forecast](context.py) checks the
+[pinned inputs](inputs.sha256) before reading them.
+
+- [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV and all 27 [S04](../SOURCES.md#s04-may-recordings) worksheets listed under [Other recordings](#other-recordings). The script screens sheets and duplicate views.
+- [S06](../SOURCES.md#s06-depth-and-posture) `prh10.mat` files under `S06/` for 106a, 114b, 119a, 061b, 078a, 085a and 090a.
+- [S-Assayag](../SOURCES.md#s-assayag-role-check) retagged CSV as `Assayag/roles.csv`. Both scripts check the ledger hash.
+
+From the repository root in a Python 3.12 virtual environment, keep detailed
+output outside the checkout. The [independent check](context_check.py)
+rebuilds the primary forecasts from the source files.
+
+```sh
+python3 -m pip install numpy==2.3.5 scipy==1.17.0 xlrd==2.0.1
+python3 -I experiments/context.py "$D" --details --transfer > "$D/context-details.txt"
+python3 -I experiments/context_check.py "$D" --transfer --check "$D/context-details.txt"
+```
+
+Expect **206** issued forecasts with matching IDs, dates, targets and
+probabilities within 0.000001. Of these, 142 development and 42 transfer
+events had a scorable next mark. Adding order increased joint log loss by
+0.03645 and 0.02349 bits per event respectively, weighting dates equally.
+The checker reports these increases as negative gains.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
