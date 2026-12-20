@@ -3,7 +3,7 @@
 import argparse
 import hashlib
 from bisect import bisect_right
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from fractions import Fraction
 from itertools import product
 from pathlib import Path
@@ -102,10 +102,11 @@ class Window:
         return (min(1, self.p + delta) - self.outcome) ** 2
 
 
-def windows(track, phase=0):
+def windows(track, phase=0, starts=None):
     rows = []
     end = int(track.depth[-1][0])
-    for t in range(120+phase, end-119, 120):
+    grid = range(120+phase, end-119, 120)
+    for t in grid if starts is None else starts:
         def marked(lo, hi):
             return any(lo < r <= hi for r in track.rub)
 
@@ -164,11 +165,44 @@ def rotations(rows):
             for k in range(len(rows))]
 
 
+def timing(track, ref):
+    def alerts(tr, phase=0):
+        rows = [w for w in windows(tr, phase) if w.adult]
+        predict(rows, ref)
+        return rows
+
+    for dt in (-15, 15):
+        shifted = alerts(replace(track, rub=[r+dt for r in track.rub]))
+        print(f"  yellow {dt:+d} s: {sum(w.outcome for w in shifted)}/{len(shifted)} "
+              f"gain {saving(shifted):+.7f}")
+    gains = [saving(a) for i in range(120) if (a := alerts(track, i))]
+    if gains:
+        print(f"  phases with gain {sum(g > 0 for g in gains)}/{len(gains)} "
+              f"range {min(gains):+.7f} to {max(gains):+.7f}")
+    # A path start is usable after 120 s without another blue segment.
+    starts = sorted(a for a, b in track.adult
+                    if not any(x < a and y > a-120 for x, y in track.adult))
+    ready = [round(a+15, 1) for a in starts if a >= 120 and a+135 <= track.depth[-1][0]]
+    rows = windows(track, starts=ready)
+    predict(rows, ref)
+    print(f"  starts {len(starts)}, covered {len(ready)}, free of recent mark {len(rows)}, "
+          f"hits {sum(w.outcome for w in rows)}, gain {saving(rows):+.7f}")
+    for w in rows:
+        print(f"    decision {w.t:.1f} mark {int(w.outcome)} p {w.p:.6f}")
+
+
 def evaluate(track, rows, ref, cases):
     predict(rows, ref)
     alerted = [w for w in rows if w.adult]
     others = [w for w in rows if not w.adult]
+    if not alerted or not others:
+        print("  No contrast")
+        return []
     matches = [w.nearest(others)[0] for w in alerted]
+    print("  depth beyond J range, >100 m deeper than nearest J, oldest vertex s:",
+          sum(w.depth > max(v.depth for v in ref) for w in alerted),
+          sum(w.depth - w.nearest(ref)[0].depth > 1000 for w in alerted),
+          f"{max(w.age for w in alerted):.1f}")
     print(f"  paired hits {sum(w.outcome for w in alerted)}/{len(alerted)} "
           f"vs {sum(w.outcome for w in matches)} on {len(set(w.t for w in matches))} unique controls")
     rate = mean(w.outcome for w in ref)
@@ -223,8 +257,14 @@ def main():
         track = extract(paths, name)
         rows = windows(track)
         describe(name, track, rows)
-        samples.append(evaluate(track, rows, ref, args.cases))
+        timing(track, ref)
+        sample = evaluate(track, rows, ref, args.cases)
+        if not sample:
+            continue
+        samples.append(sample)
         shifts.append(rotations(rows))
+    if len(samples) < 2:
+        return
     actual = sum(s[0] for s in shifts)
     tail = sum(x+y >= actual for x, y in product(*shifts))
     pairs = len(shifts[0])*len(shifts[1])

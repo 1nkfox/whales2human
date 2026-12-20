@@ -86,3 +86,30 @@ linked PDF outside the checkout, run
 Report counts of paths, marks, excluded windows and misses by animal,
 with decision seconds, forecast, outcome and errors. Record any changes
 before running the transfer. Keep this revision.
+
+## After J, before R and A
+
+[Reference run](https://github.com/Waland2/whales2human/commit/4734810)
+from [the first plan](https://github.com/Waland2/whales2human/commit/9338790).
+J gave 16 positives in 90 eligible windows. Both blue paths overlapped
+alert windows with prior marks (t = 360, 480), leaving **zero** eligible
+alerts. J supplies only the movement and context baseline. There is no
+fitted blue effect. The +.10 and all decision criteria stay fixed.
+
+The grid could hide early events. As diagnostics, show all 120 integer
+grid origins with the original J reference, then replace the grid with
+a decision 15 s after the start of a blue path preceded by 120 s without
+blue. Require complete history through the start, the same recent-mark
+gate at decision and full follow-up. This contrasts starts with ongoing
+bouts and allows direct inspection of lost cases. Repeated phases are
+the same data. No selection among them.
+
+Use 0–4 h ticks x = 217.895–421.761 pt, time rounded to 0.1 s and
+depth to 0.1 m for bookkeeping. These decimals do not imply field
+precision. Shift the yellow centers ±15 s as a separate check of both
+the gate and target on test dates. Future blue placebo uses
+(t+15, t+120]. The nearest within-calf control is one per alert with
+replacement, ties earlier. Ten-minute blocks use floor(t/600).
+Report how much baseline support comes from far shallower observations
+and how old the last plotted depth was. A failure at adequate coverage
+retires only this fixed update on the two test dates.
