@@ -87,3 +87,12 @@ Replay with external inputs in the [#49 layout](README.md#vertical-gap).
 ```sh
 python3 -I experiments/stretch.py "$D" --details
 ```
+
+Implementation choices before scoring · [T-212](https://github.com/DenisSergeevitch/whales2human/pull/212).
+Count starts in [end−10 s, end) on each tag, with A's end at onset
+and B's at decision. Derive pitch from the smoothed axis. The B clock
+perturbations shift sensors only. Use B time for 30 s brackets, and
+decision time for 300 s blocks. Score both sign checks before spacing
+on the acoustically screened links. “Isolated” applies #49's stricter
+test through the full two seconds. The existing reader verifies all
+12 tag files but only the six linked traces enter motion calculations.
