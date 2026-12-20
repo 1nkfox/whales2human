@@ -16,6 +16,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @DenisSergeevitch · launch | [F01](theories/failed/rapid-invitation.md) | [S08](#s08-hawaiian-array), [S09](#s09-whalesonic), [S10](#s10-crow-study) · Field audio and methodological inspiration |
 | 2026-12-20 | @DenisSergeevitch · launch | [Current theories](theories/current/) and [README](README.md) | S01–S10 as linked above, [S11](#s11-cover) for artwork |
 | 2026-12-20 | @DenisSergeevitch · direct maintainer update | [Agent instructions and cover](LOG.md#contributions) | [S11](#s11-cover) · Restored the illustration for high-density displays. [S12](#s12-autoresearch) · Adapted the research loop for agents. No new whale data. |
+| 2026-12-20 | @crimeacs · [#68](https://github.com/DenisSergeevitch/whales2human/pull/68) | [F01 · Four-buoy arrival order](theories/failed/s09-arrival-order.md) | [S09](#s09-whalesonic) · 120 s 100 kHz four-buoy excerpt from `2023-12-29--17-12-53--01-55-12.hdf5` (17:20:53–17:22:53 UTC, 16 channels, 1 Hz buoy tracks and 17:27:49 sound-speed cast; CC BY 4.0) for 16-element arrival-order, withheld-buoy sensitivity and surface-echo checks. No raw audio or geodetic positions included. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
