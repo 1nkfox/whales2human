@@ -143,3 +143,14 @@ lacks D. Keep these dates empty as planned.
    and by checking for earlier candidate return pulses using the
    3× detector without spectral cuts after B. Shift tests and
    omissions are diagnostics. No threshold selection from scores.
+
+Use B, C and D top channels (A reserved). The spectral cut is
+applied to B also for the human-supported version. Report all
+spectrally selected opportunities separately. For returns and
+earlier alternative peaks use candidates in the analysis windows,
+allowing positive delays past the 280 ms forecast cutoff. The
+alternative peak search is a conservative warning based on the
+two individual delay tolerances, without a new species decision.
+Times for the annotated and adjacent window are sample offsets
+from HDF5 second 1310. No period information for selecting a
+continuation. Use only a single qualifying history at each anchor.
