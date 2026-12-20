@@ -854,3 +854,27 @@ metres. Positive gain favors the buzz adjustment.
 
 For the [hour check](../theories/failed/buzz-depth.md#hour-labels), append --minus-two-hours
 to the buzz_depth.py command. Only hour labels should change.
+
+## T-218 Fixed starts
+
+Use the 27 unchanged [S04 launch worksheets](#other-recordings) in
+S04 under an external directory D. Download the pinned [S01](../SOURCES.md#s01-dominica-dialogues)
+and [S19A](../SOURCES.md#s19a-retagged-deployment) files there. Python
+3.11+ with xlrd 2.0.2. No manual labels or repository dependencies
+beyond inputs.sha256. The later sample reader follows #213.
+
+```sh
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/dialogues.csv"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/roles.csv"
+python -I experiments/fixed_starts.py "$D" --rows
+```
+
+See [plan](fixed-starts-plan.md) and [result](../theories/failed/fixed-starts.md).
+Pair lines give date or tag, recording, two source rows including
+header, observed role change and exact change probability. Date and
+total lines give recordings, codas, eligible pairs, variable pairs,
+observed changes, expected changes and the add-one upper tail.
+Ordered lines give recordings permitting only zero shift, variable
+pairs and mean changes. Expect 107 vs 134.5814 later and 672 vs
+922.9556 on development dates at zero buffer. The script repeats
+with 0.2 s clearance and without two disputed sheets.

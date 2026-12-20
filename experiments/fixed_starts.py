@@ -113,6 +113,28 @@ def probability(pools, left, right):
     return 1-Fraction(same, total)
 
 
+def ordered(calls, slots, pairs):
+    """Rotate all labels together, respecting every within-block equality."""
+    seq = sorted(calls, key=lambda c: (c.start, c.row))
+    indices = {slots[c.row]: i for i, c in enumerate(seq)}
+    labels = [c.role for c in seq]
+    constraints = [(i-j+a, i, pattern[a] == pattern[j])
+                   for (pattern, _, j), i in indices.items() for a in range(j)]
+    indices_pairs = [(indices[x], indices[y]) for x, y in pairs]
+    counts = [0]*len(pairs)
+    valid = 0
+    for i in range(len(labels)):
+        shifted = labels[i:]+labels[:i]
+        if any((shifted[x] == shifted[y]) != same for x, y, same in constraints):
+            continue
+        valid += 1
+        for k, (x, y) in enumerate(indices_pairs):
+            counts[k] += shifted[x] != shifted[y]
+    return Counter(locked=int(valid == 1), changing=sum(0 < n < valid for n in counts),
+                   ordered=Fraction(sum(counts), valid))
+
+
+
 def measure(key, calls, rng, buffer):
     pools, slots = layout(calls, buffer)
     pairs = []
@@ -129,6 +151,7 @@ def measure(key, calls, rng, buffer):
             pairs.append((left, right))
             if "--rows" in sys.argv:
                 print("pair", *key, a.row, b.row, actual, expected)
+    stats.update(ordered(calls, slots, pairs))
     simulated = []
     if pairs:
         for _ in range(1999):
@@ -147,6 +170,7 @@ def report(label, records):
     tail = (1+sum(x >= stats["observed"] for x in sims))/2000
     print(label, *(stats[k] for k in ("recordings", "calls", "pairs", "variable", "observed")),
           round(float(stats["expected"]), 4), "tail", tail)
+    print("ordered", label, stats["locked"], stats["changing"], round(float(stats["ordered"]), 4))
     return stats["observed"]-stats["expected"]
 
 
