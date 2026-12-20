@@ -142,3 +142,24 @@ May outcomes and scores with both readings. For the three nominal
 marked hits show whether the interval between the **earliest**
 and **latest** visible dot or symbol stays inside the cue window
 where such a duration exists. No inferred pulse matches.
+
+## A ranking check independent of the size of the boost
+
+The May alarms were assigned just two probabilities from motion.
+Both higher-risk alerts turned and were marked. At the lower risk
+neither marked alert turned and one blank did. Thus the gain may
+only correct low base probabilities. I have seen all five reversals
+and the forecasts. This final challenge is retrospective.
+
+Enumerate all pairs of primary alerts on the **same recipient**,
+same direction, same risk from movement, with exactly one mark and
+one turn. Count the winning side and the maximum number without
+reuse. Repeat with ≥300 s separation and, as a diagnostic, allowing
+all recipients on a date. Do not pair across dates. Test whether
+**any** fixed conditional probability above .5 for the marked
+member could beat a fair tie on each date. Report undefined cases.
+For May also measure every turn vs non-turn rank at the original
+1.5 multiplier with half credit for ties, including unequal risks,
+and check how any upward boost could change the ordering. These
+are bounds on this finite sample, not population claims or a
+new probability model. Independently recount the ranks.
