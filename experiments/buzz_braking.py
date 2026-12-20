@@ -24,7 +24,7 @@ class Alarm:
     base: float = np.nan
 
 
-def alarms(day, name, p, fs, start, low, high, pitch, spacing, guard):
+def alarms(day, name, p, fs, start, low, high, pitch, spacing, guard, *, trigger="Quarter"):
     # Absolute seconds on the chart or seconds from the start of the calf file.
     step = 3 if start else 1
     first = low+240+(-(low+240-start)) % step
@@ -44,10 +44,18 @@ def alarms(day, name, p, fs, start, low, high, pitch, spacing, guard):
         d = p[i]-p[i-m]
         j = t-step
         prior = p[tick(j)]-p[tick(j-60)]
-        if (abs(prior) < 20 or prior*d <= 0 or
-                4*abs(p[tick(j)]-p[tick(j-15)]) < abs(prior) or
-                4*abs(p[i]-p[i-q]) >= abs(d)):
-            continue
+        if trigger == 'Quarter':
+            if (abs(prior) < 20 or prior*d <= 0 or
+                    4*abs(p[tick(j)]-p[tick(j-15)]) < abs(prior) or
+                    4*abs(p[i]-p[i-q]) >= abs(d)):
+                continue
+        elif trigger == 'Minute':
+            earlier = p[tick(j-60)]-p[tick(j-120)]
+            if (min(abs(prior), abs(earlier)) < 20 or min(prior*d, earlier*d) <= 0
+                    or abs(prior) < abs(earlier) or abs(d) >= abs(p[i-m]-p[i-2*m])):
+                continue
+        elif trigger != 'Travel':
+            raise ValueError(trigger)
         counts['crossings'] += 1
         r = turn.travel(name, t, p, i, fs, counts, quarter=q)
         if not r:
