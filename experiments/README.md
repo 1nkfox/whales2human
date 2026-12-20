@@ -604,6 +604,29 @@ toward A, last B, rotated). Expect 1,264 October cases and 356 buffered,
 zero in July. No manual labeling. To check metadata separately, use the
 UTC intervals and sheets listed in S08.
 
+## Buzz and depth
+
+[Plan](buzz-depth-plan.md) · [Report](../theories/failed/buzz-depth.md) ·
+[S23](../SOURCES.md#s23-norway-sonar-states) · [S95T](../SOURCES.md#s95t-norway-deployment-clocks).
+Python standard library only. No manual assignments.
+
+```sh
+D="$HOME/whales2human-inputs/S23"
+mkdir -p "$D"
+curl -fLsS https://zenodo.org/records/5014421/files/spermwhale_sonar_state_series.csv -o "$D/spermwhale_sonar_state_series.csv"
+python3 -I experiments/buzz_depth.py "$D/spermwhale_sonar_state_series.csv"
+```
+
+Expect 211 informative minutes with mean absolute errors of 40.5349 m
+(shared) and 43.3892 m (cue). Cases print all single positives, including
+low contrast. CSV row numbers count the header. Positive index 0 or 1
+selects the other tags in alphabetical order. Hour 24 is midnight on the Table 1 scale.
+Shifts are seconds added to the other clocks. Contrast and errors are in
+metres. Positive gain favors the buzz adjustment.
+
+For the [hour check](../theories/failed/buzz-depth.md#hour-labels), append --minus-two-hours
+to the buzz_depth.py command. Only hour labels should change.
+
 ## Paired lulls
 
 [T-175](../theories/current/paired-lull.md) uses [S160W](../SOURCES.md#s160w-norway-2019-paired-tags).
