@@ -70,3 +70,25 @@ these alternatives one at a time on the same cases.
 
 Use a separate implementation to reconstruct windows, probabilities and
 losses. No sensitivity result can upgrade the primary verdict.
+
+## Verification log
+
+[Follow-up plan](https://github.com/9yocat-rgb/whales2human/commit/433faff982cbe22b121b8ef9e2455ecea792d68f).
+The second implementation agreed on every row and all 22 exported
+fields in both runs within 1e−12. With exact timing hidden by direction
+the transfer loss was .283859, within ten minutes .284210. Of
+17,374,694,400 combinations of shifts including identity, 8,434,138,082
+had error at most as low as the observed order. The most influential
+block on a smaller day changed the primary saving to +.018468.
+Discarding cases touching a disputed binary flag kept 110 decisions
+(.294614 → .287676). The independent interval recount agreed on all
+16 and 12 positive-time windows. No forecast crossed out of the
+initial baseline on either tag.
+
+Applying the break adjustment to B-only neighbors raised error in the
+2019 replay (.103509 → .104060) but lowered it on transfer
+(.265351 → .262202). Apply the same timing controls to this sensitivity
+before interpreting it. Check how often the two available A cues
+disagree for the very same B decision in the trio. This concerns
+dependence and ambiguity in the original sample, with no change to
+the forecast or decision thresholds.
