@@ -1,6 +1,6 @@
 # T-386 · The voice the wearer just answered does not bring a faster reply
 
-[T-386 · [#386](https://github.com/DenisSergeevitch/whales2human/pull/386)](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · parent: the recipient goal in [AGENTS.md](../../AGENTS.md) and [T02 shared rhythm](../current/shared-rhythm.md) · @Takexito · 2026-12-20 · **exploratory, failed**
+[T-386 · #386](https://github.com/DenisSergeevitch/whales2human/pull/386) · parent: the recipient goal in [AGENTS.md](../../AGENTS.md) and [T02 shared rhythm](../current/shared-rhythm.md) · @Takexito · 2026-12-20 · **exploratory, failed**
 
 **The prediction failed, and the pooled association runs the other way.**
 A tag wearer has just answered another whale's coda. A new coda by a non-wearer
@@ -64,8 +64,9 @@ fewer starts after the same voice: 35% vs 54%, 40% vs 70% and 31% vs 50%.
 | --- | --- |
 | Within-REC shuffle of voice labels (1000) | null mean −0.0024, 95th percentile +0.0018, p = 0.937 |
 | Dominant date 2015-03-02 removed from training and testing, refit | date-mean gain −0.0206, coefficient positive in 1/5 folds |
-| Unknown outcomes coded as starts (bound) | gain −0.0068, MH difference −0.135 |
-| Unknown outcomes coded as no start (bound) | gain −0.0052, MH difference −0.160 |
+| Unknown outcomes all coded as starts (sensitivity) | gain −0.0068, MH difference −0.135 |
+| Unknown outcomes all coded as no start (sensitivity) | gain −0.0052, MH difference −0.160 |
+| All 32 completions of the five unknown outcomes, by cell (@vezmenov's enumeration from the published counts) | MH difference −0.1670 to −0.1282; descriptive only, does not bound refitted Brier gains |
 | Spent later dates, model trained on development (secondary) | 26 cases on 5 dates; only 2015-04-01 has both voices (1/1 vs 1/1) |
 | Synthetic same-voice-lowers-replies data | classified `fails`, never `supported` (self-test) |
 | Exact float band edges (`--strict`, tolerance 0) | 10 labels change; 182 known cases, gain −0.0056, MH difference −0.136, shuffle p = 0.90; only 2 dates keep ≥ 5 of each kind → **evidence gap** |
