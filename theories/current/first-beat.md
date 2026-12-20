@@ -4,11 +4,13 @@
 
 T02, open test by @yes-i-like-pina-coladas with Codex. [Plan](../../experiments/first-beat-plan.md) · [Run instructions and sources](../../experiments/first-beat-replay.md). Codex wrote the analyses. Separate implementations rebuilt event eligibility, checked the model predictions and reproduced the matched pairs using integer times.
 
+This extends the [return timing test](return-clock.md) and [target selection audit](../failed/target-clock.md). We set the decision time at the opening click plus 10 ms and hold the next marked return fixed across comparisons. Related analyses test [overdue returns](https://github.com/DenisSergeevitch/whales2human/pull/394) and [two-tag arrival order](https://github.com/DenisSergeevitch/whales2human/pull/383). The new comparison matches cycles at the same elapsed time and tests whether the first pulse adds information. The recordings overlap earlier work.
+
 ## What could we predict in advance?
 
 Imagine B starts every four seconds. At B’s last start we can pencil in the next one four seconds ahead. Now A starts. At **10 ms after A’s first click**, ask whether B is already overdue or is due within the next 250 ms. Only past starts and marks through the decision are available. We learn A’s actual second-click time afterwards.
 
-From Assayag et al.’s [Dominica annotations](../../experiments/first-beat-replay.md#inputs), take the first eligible forecast for each of 402 different recorded returns by the tag wearer B. A is another local role. B starts before click two on 42 occasions.
+From Assayag et al.’s [Dominica annotations](../../SOURCES.md#s19a-retagged-deployment), take the first eligible forecast for each of 402 different recorded returns by the tag wearer B. A is another local role. B starts before click two on 42 occasions.
 
 | B’s projected start | Before click two | At or after click two | Early fraction |
 | --- | ---: | ---: | ---: |
@@ -53,7 +55,7 @@ For the last six turns we averaged B’s projected delay (floored at 10 ms) and 
 
 ## What about the sound?
 
-The original test scored every eligible decision, including repeated forecasts for a return. On 493 wearer returns, projecting B’s previous interval with a floor at the decision gave 663 ms date-averaged absolute error. A fixed training wait gave 1,754 ms and a regression with both histories gave 992 ms. Across 633 intervals chosen independently of A’s arrival, repeating B’s period gave 581 ms versus 575 ms using an ordinary training interval. A steady tempo alone can explain much of the predictability.
+The original test scored every eligible decision, including repeated forecasts for a return. On 493 forecasts of wearer returns, projecting B’s previous interval with a floor at the decision gave 663 ms date-averaged absolute error. A fixed training wait gave 1,754 ms and a regression with both histories gave 992 ms. Across 633 intervals chosen independently of A’s arrival, repeating B’s period gave 581 ms versus 575 ms using an ordinary training interval. A steady tempo alone can explain much of the predictability.
 
 | Change to the timing model | Trials | Error before | Error after |
 | --- | ---: | ---: | ---: |
@@ -61,9 +63,9 @@ The original test scored every eligible decision, including repeated forecasts f
 | Add first-click pulse spacing, predicting the wearer | 488 | 996 ms | 1,002 ms |
 | Add first-pulse spectrum for a wearer calling first | 402 | 1,070 ms | 1,094 ms |
 
-None met the planned 20 ms improvement with consistent gains across date groups. Beguš et al.’s first-pulse spectra cover a retrospectively selected set of wearer calls with 3–10 clicks. The spectrum also worsened the probability forecast of beating click two (Brier score 0.1250 to 0.1287). Roles can themselves depend on the full waveform.
+None met the planned 20 ms improvement with consistent gains across date groups. [Beguš et al.’s first-pulse spectra](../../SOURCES.md#s182c-click-spectra) cover a retrospectively selected set of wearer calls with 3–10 clicks. The spectrum also worsened the probability forecast of beating click two (Brier score 0.1250 to 0.1287). Roles can themselves depend on the full waveform.
 
-In a [separate raw audio test](../../experiments/first-beat-wave/README.md) using Gubnitsky et al.’s nine May 2018 recordings, we stopped six milliseconds into click one. Of 228 decisions, 23 had the other role start before click two. Timing error increased on both dates when we added the waveform features, from 645 to 681 ms on average. This test uses root mean squared error and caps waits at two seconds. Only three of the 23 passed a conservative pulse separation check. In three March 2 examples with overlapping archived audio, shared samples agree on the time offsets but neither channel passes separation in any case. The tests leave other hearing cues open.
+In a [separate raw audio test](../../experiments/first-beat-wave/README.md) using [Gubnitsky et al.’s nine May 2018 recordings](../../SOURCES.md#s04-may-recordings), we stopped six milliseconds into click one. Of 228 decisions, 23 had the other role start before click two. Timing error increased on both dates when we added the waveform features, from 645 to 681 ms on average. This test uses root mean squared error and caps waits at two seconds. Only three of the 23 passed a conservative pulse separation check. In three March 2 examples with [overlapping archived audio](../../SOURCES.md#s07-wham-clips), shared samples agree on the time offsets but neither channel passes separation in any case. The tests leave other hearing cues open.
 
 ## What would distinguish the explanations?
 
