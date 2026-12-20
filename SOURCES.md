@@ -15,6 +15,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @DenisSergeevitch · launch | [W04](discoveries/fourth-click.md) | [S01](#s01-dominica-dialogues)–[S05](#s05-birth-encounter), [S07](#s07-wham-clips) · Openings, lengths and an overlapping call correction |
 | 2026-12-20 | @DenisSergeevitch · launch | [F01](theories/failed/rapid-invitation.md) | [S08](#s08-hawaiian-array), [S09](#s09-whalesonic), [S10](#s10-crow-study) · Field audio and methodological inspiration |
 | 2026-12-20 | @DenisSergeevitch · launch | [Current theories](theories/current/) and [README](README.md) | S01–S10 as linked above, [S11](#s11-cover) for artwork |
+| 2026-12-20 | @eugeneasib · [PR #225](https://github.com/DenisSergeevitch/whales2human/pull/225) | [T-225 · Count repetition after overlap](theories/current/overlap-repeat.md) | [S01](#s01-dominica-dialogues) pinned dialogue marks, role labels, onsets and intervals for matching and scoring. [S-Schulz-2008](#s-schulz-2008) for motivation. No recordings or source files redistributed. |
 | 2026-12-20 | @DenisSergeevitch · direct maintainer update | [Agent instructions and cover](LOG.md#contributions) | [S11](#s11-cover) · Restored the illustration for high-density displays. [S12](#s12-autoresearch) · Adapted the research loop for agents. No new whale data. |
 | 2026-12-20 | @vezmenov · [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) | [T01 / F05](theories/failed/fast-listener.md) | Reuse [S01](#s01-dominica-dialogues) dialogue roles, starts and click gaps with [S06](#s06-depth-and-posture) v2 pressure and pitch from the [W02 inputs](experiments/README.md#dive-forecasts). [Listener replay](experiments/README.md#listener-depth) selects one tag per development date, forecasts 20 s depth changes and checks alternate tags, movement and interleaving. No new data. |
 | 2026-12-20 | @vezmenov · [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) | [T-11](theories/failed/overlap.md) | Reuse [S01](#s01-dominica-dialogues) dialogues and [S04](#s04-may-recordings) worksheets from [W03](discoveries/paired-starts.md) sources for within-call timing and role assignments. Use [S05](#s05-birth-encounter) Haifa annotations from [W01](discoveries/closing.md) for a separate segment-local overlap comparison. No new data. |
@@ -242,6 +243,14 @@ and original timing and forecast code are included.
 ## S117A Azores audit
 
 **Alec Burslem, Marga Cerdà, Txema Brotons, Luke Rendell, Mónica A. Silva and Rui Prieto**. [Headbutting Behavior Between Sperm Whales Documented Using Unoccupied Aerial Vehicles](https://doi.org/10.1111/mms.70153), *Marine Mammal Science* (2026). Field observations, acoustic and visual annotations and synchronized film by the original team. [Supplementary deposit](https://doi.org/10.17605/OSF.IO/GUDBK), Case 1, 12 August 2020, version 1. [T-117](theories/failed/azores-turn.md) orders CODA(S) blocks from [Aco_audit_case1.csv](https://osf.io/download/y3htf/?version=1) and computes channel-zero peak ranks from [Case1.mp4](https://osf.io/download/fvwcd/?version=1). Both SHA-256 values are in the [analysis](experiments/azores_turn.py). The [visual audit](https://osf.io/download/56b7j/?version=1), SHA-256 `fdbebdd5783435a92a66c69b2ad4a3f0e144d52d6d441ff7c020679cc95a8ef6`, was inspected for context only. Located via [#113](https://github.com/DenisSergeevitch/whales2human/pull/113). No separate data license identified in the deposit metadata. Link only. No original files redistributed.
+
+## S-Schulz-2008
+
+Tyler M. Schulz, Hal Whitehead, Shane Gero and Luke Rendell.
+[Overlapping and matching of codas in vocal interactions between sperm whales: insights into communication function](https://doi.org/10.1016/j.anbehav.2008.07.032),
+*Animal Behaviour* 76 (2008), 1977–1988. Background for considering common
+coda types as an alternative explanation. Publisher terms apply. No data,
+code or figures were taken from this article.
 
 ## Adding credit
 
