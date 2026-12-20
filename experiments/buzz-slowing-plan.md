@@ -114,3 +114,32 @@ only the bottom whale's depth 15 s before minute 766 by +0.10 m
 and −0.10 m. Recompute eligibility, matching and both scores. Report
 the perturbation needed for a tie. This post hoc example tests
 sensitivity to precision. It does not estimate instrument error.
+
+## Recount and decision
+
+[Alternatives and precision plan](https://github.com/lazarevtill/whales2human/commit/ef532409a67022e314f69f47b6ce9bdd76d5dfd0).
+At nominal alignment the six informative Gulf comparisons reduce to
+two without reuse. May offers four, at most three without reuse.
+The one May win against a contrary movement choice uses a known
+example. Moving the Gulf sample by +.10 m reversed the movement
+ranking. Subtracting .10 m kept it. No score based on verified arrivals.
+[Report](../theories/failed/buzz-level.md#does-the-buzz-add-anything-beyond-prior-slowing).
+
+Codex separately read the CSVs with pandas, joined integer microseconds,
+checked containment by comparing each interval to every same-tag
+interval and grouped consecutive rows by time differences. All four
+counts and maximum runs agreed. Using the [second Gulf reader](buzz_turn_check.py)
+and [independent calf extraction](buzz-arrival-plan.md#decision-record),
+recalculate the two fractions by separate upward and downward
+inequalities. Mask a matrix of pairwise absolute differences with the
+matching criteria and successively remove the cheapest row and column.
+The initial check included three May pairs in the last Gulf log block.
+Separating the logs by date recovered all 18, 18 and 21 Gulf matches
+(0, −30, +30 s) and the three May pairs. No scorer change. The depth
+change for a tie agreed to 0.1 mm between readings. Branching on each
+possible partner or none on the smaller side independently recovered
+the simultaneous limits for all four sets of constraints. Scanning
+the calf's whole track gave eligible April decisions at 9561–9591 s
+for mark three and none for the other five marks. All three nominal
+sets of possible comparisons agreed. A clean export reproduced the log
+byte for byte with the original pinned inputs.

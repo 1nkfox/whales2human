@@ -101,7 +101,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @TeaOwl [#372](https://github.com/DenisSergeevitch/whales2human/pull/372) | [T-372 Trio activity](theories/failed/trio-effort.md) | [S23](#s23-norway-sonar-states), [S95T](#s95t-norway-deployment-clocks). Reuse [#199](https://github.com/DenisSergeevitch/whales2human/pull/199) Norwegian clocks and S23 sw05_199a/b/c keys, elapsed seconds, phase, depth, buzz flags and ODBA to rank relative activity changes in two companions. |
 | 2026-12-21 | @TeaOwl [#384](https://github.com/DenisSergeevitch/whales2human/pull/384) | [T-384 Third gap](theories/failed/third-gap.md) | [S19A](#s19a-retagged-deployment). Reuse [#158](https://github.com/DenisSergeevitch/whales2human/pull/158) development tag selection. Read Tag, REC, Focal, Whale, TsTo, nClicks, ICI fields and IPI1–3 on 13 views to check prefix credits, timing, gap forecasts and pulse separation. No pairing or history columns used. |
 | 2026-12-21 | @TeaOwl [#387](https://github.com/DenisSergeevitch/whales2human/pull/387) | [T-387 Third gap transfer](theories/current/gap-transfer.md) | [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings). Reuse [#384](https://github.com/DenisSergeevitch/whales2human/pull/384) development prefixes and [#88](https://github.com/DenisSergeevitch/whales2human/pull/88) transfer inventory. Use S19A roles, starts and gaps including sw103a and S04 first-sheet focal labels and click times on 140a/b and 143a. Check assignments and third-gap errors. |
-| 2026-12-20 | @lazarevtill · [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300) | [T-300](theories/failed/buzz-level.md) | Reuse [S148M](#s148m-norwegian-minute-records) (199a/b, 182a/b, 186a/b) and [S160W](#s160w-norway-2019-paired-tags) (241a/b, 244a/245a, 255b/c, 259a/b) for baseline windows, minute clocks, first depths, strokes and buzz starts. Fit on the former and score small net depth changes on the latter. [S95T](#s95t-norway-deployment-clocks) for field context, [S101T](#s101t-paired-tag-times) for 2017 cutoffs and [S164F](#s164f-double-deployments) via [#164](theories/failed/two-tags.md) for exclusions. [S300R](#s300r-receiver-search) reuses [S-T18](#s-t18-tag-wearers), [S06](#s06-depth-and-posture) and [S19A](#s19a-retagged-deployment) for the Dominica receiver, clock and within-minute movement checks. For [turns](theories/failed/buzz-level.md#does-the-other-whale-reverse-direction) reuse those pressure records and marks, both Norwegian inputs for net reversals, [S174G](#s174g-gulf-trio) for candidate creaks, exposure and alignment, and [S300L](#s300l-gulf-depth-series) for three-second depths and matched comparisons. |
+| 2026-12-20 | @lazarevtill · [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300) | [T-300](theories/failed/buzz-level.md) | Reuse [S148M](#s148m-norwegian-minute-records) (199a/b, 182a/b, 186a/b) and [S160W](#s160w-norway-2019-paired-tags) (241a/b, 244a/245a, 255b/c, 259a/b) for baseline windows, minute clocks, first depths, strokes and buzz starts. Fit on the former and score small net depth changes on the latter. [S95T](#s95t-norway-deployment-clocks) for field context, [S101T](#s101t-paired-tag-times) for 2017 cutoffs and [S164F](#s164f-double-deployments) via [#164](theories/failed/two-tags.md) for exclusions. [S300R](#s300r-receiver-search) reuses [S-T18](#s-t18-tag-wearers), [S06](#s06-depth-and-posture) and [S19A](#s19a-retagged-deployment) for the Dominica receiver, clock and within-minute movement checks. For [turns](theories/failed/buzz-level.md#does-the-other-whale-reverse-direction) reuse those pressure records and marks, both Norwegian inputs for net reversals, [S174G](#s174g-gulf-trio) for candidate creaks, exposure and alignment, and [S300L](#s300l-gulf-depth-series) for three-second depths and matched comparisons. [S300A](#s300a-buzz-arrival-audit) compares the 3S labels to [S101B](#s101b-buzz-tables) and checks the same Gulf and Dominica decisions against pre-cue slowing. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -881,6 +881,70 @@ Read the original reports directly. Reuse @TeaOwl's
 [#174 detector](experiments/gulf_ascent.py) for the check, both
 from this repo. No external PR code run. These are the same three
 animals across the two plots if the match is correct.
+
+## S300A Buzz arrival audit
+
+[T-300](theories/failed/buzz-level.md#does-the-buzz-add-anything-beyond-prior-slowing),
+20 December 2026. **Saana Isojunno et al.**, [Sperm whales exhibit
+variation in echolocation tactics with depth and sea state but not
+naval sonar exposures](https://doi.org/10.1111/mms.12890), online
+2021, *Marine Mammal Science* (2022). Credit 3S for fieldwork, the
+authors for stereo click audits and summaries. Use §2.2 and Table 3
+in the [accepted manuscript](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/26546/IsojunnoEtAl2021.pdf?sequence=1#page=38),
+SHA-256 `24bd2ac99250df46ee44fd18dab0e268e7facf01eed902b00e1148b1f25c269f`.
+[MaskingIndicators, Supplement_data.csv](https://github.com/Saana-I/MaskingIndicators/blob/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv),
+SHA-256 `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`.
+Separate data reuse terms unclear. No coordinates, source records,
+waveforms or plots redistributed.
+
+Count ind, Focal and label over 9,391 trains (7,466 RC, 1,924 BUZZ,
+one uncertain). On the four July 2017 tags match BUZZ sfromtot and
+duration to [S101B](#s101b-buzz-tables) btab and count uninterrupted
+finite 500 ms depth bins in ltab. Same input as S299R in
+[#299](https://github.com/DenisSergeevitch/whales2human/pull/299).
+Credit [#292](https://github.com/DenisSergeevitch/whales2human/pull/292)
+and [#385](https://github.com/DenisSergeevitch/whales2human/pull/385)
+for timing context. Reuse the [S300R](#s300r-receiver-search) calf
+times and pressure and [S300L](#s300l-gulf-depth-series) depths with
+[S174G](#s174g-gulf-trio) candidate marks for matching and controls.
+
+### Search scope
+
+Screened PR titles and descriptions across all states through #398,
+including every submission after #370, with separate reads of relevant
+plans. No external PR code executed. To repeat, page through the
+[all-state inventory](https://api.github.com/repos/DenisSergeevitch/whales2human/pulls?state=all&sort=created&direction=desc&per_page=100).
+Branches and counts can change.
+
+- #372–375 reuse Norwegian dive or minute summaries. #377 and
+  [#379](https://github.com/DenisSergeevitch/whales2human/pull/379)
+  use feeding intervals. #385 and [#396](https://github.com/DenisSergeevitch/whales2human/pull/396)
+  use the 2017 train table. #378 and #382 study slow clicks.
+- #371 reuses the April calf. #376, #380–381, #383–384,
+  #386–395 and #398 address call timing, identity, movement or
+  rhythm. In particular, [#383](https://github.com/DenisSergeevitch/whales2human/pull/383)
+  and [#395](https://github.com/DenisSergeevitch/whales2human/pull/395)
+  examine cross-recorder timing of calls. #397 uses Gulf monitoring
+  stations. None supplied verified paired feeding arrivals and pressure.
+
+Also checked [DataCite](https://api.datacite.org/dois) dataset metadata.
+Use resource-type-id=dataset. Search titles.title for “sperm whale”,
+“sperm whales” or “Physeter macrocephalus” (457 records), then
+descriptions.description for the same terms combined with DTAG, DTAGs,
+“acoustic tags”, “buzzes” or “on-animal” (8 records). These counts
+include versions. This is a metadata screen, not a census of recordings.
+In addition to [the previous search](#s300r-receiver-search), examples
+checked for coverage only were the following.
+
+- Ermis Tatsis et al. (2026), [How the forehead shapes echolocation
+  and social clicks, receiver data v2.6](https://doi.org/10.5281/zenodo.25462167),
+  Zenodo, CC BY 4.0 data. Simulated receiver traces.
+- Ladd M. Irvine et al. (2019), [Sperm whale dive behavior from
+  intermediate-duration archival tags](https://doi.org/10.5441/001/1.rj857167),
+  Movebank, CC0. Depth and locations, no paired sound identified.
+- Lucía Martina Martín López et al. (2021), [Overall dynamic body
+  acceleration, v5](https://doi.org/10.5061/dryad.ns1rn8prc),
+  Dryad, CC0. Stroke blocks, no paired buzz arrival identified.
 
 ## Adding credit
 

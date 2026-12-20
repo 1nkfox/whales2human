@@ -9,7 +9,8 @@ The second whale's own history gave the lowest average error.
 
 Retire this specific adjustment. The [continuous turn test](#does-the-other-whale-reverse-direction)
 below found five informative comparisons. Prior slowing made the same
-choices as the buzz in all five.
+choices as the buzz in all five. [Matching on earlier slowing](#does-the-buzz-add-anything-beyond-prior-slowing)
+left one informative comparison in 18 pairs.
 
 [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300)
 · @lazarevtill with OpenAI Codex · [plan and decisions](../../experiments/buzz-level-plan.md)
@@ -421,3 +422,118 @@ continuous turn question.
 Next, use new encounters with both pulse trains and continuous depth.
 Match on slowing measured before the buzz as well as at the decision,
 keep nonoverlapping windows and verify arrival before the turn.
+
+## Does the buzz add anything beyond prior slowing?
+
+**Still unresolved.** The [new search](../../SOURCES.md#s300a-buzz-arrival-audit)
+yielded no new paired recording with a verified buzz arrival and
+continuous depth. We cannot score the requested arrival forecast.
+On the existing records, the only informative Gulf comparison went
+against the buzz. In May off Dominica the mark agreed with the
+whale's movement. Neither comparison establishes reception.
+
+### Why 328 nonfocal buzzes do not supply 328 arrivals
+
+The [3S click-train release](../../SOURCES.md#s300a-buzz-arrival-audit)
+has a field called `Focal`. It stays constant within each of 15 tags.
+Table 3 in Isojunno et al. marks two *whales* as nonfocal in the
+exposure study. Their 328 BUZZ rows could be mistaken for sounds from
+other whales. Compare elapsed starts and durations to the same tag's
+[earlier buzz table](../../SOURCES.md#s101b-buzz-tables).
+
+| 2017 tag | Focal | BUZZ rows | Same start | Also same duration | Longest continuous half-second depth series |
+| --- | --- | ---: | ---: | ---: | ---: |
+| July 1, 182a | No | 141 | 141 | 141 | 58 s |
+| July 1, 182b | Yes | 87 | 87 | 87 | 41.5 s |
+| July 5, 186a | No | 187 | 183 | 179 | 80 s |
+| July 5, 186b | Yes | 279 | 278 | 277 | 24.5 s |
+
+**Every one of the 694 intervals fits inside a buzz on the same
+tag**, allowing 1 μs at the end for numerical precision. Differing
+splits account for some apparent extra starts. For example, entries
+20682 and 20684 both fit in 186a buzz 61. The records lack a
+cross-tag pulse match. Even counting every contiguous full 500 ms
+depth bin, no tag supplies the 300 s required here. Calculated travel
+time in [#385](https://github.com/DenisSergeevitch/whales2human/pull/385)
+can challenge an impossible order. It cannot establish an arrival.
+
+### Compare similar movement before the mark
+
+The [plan](../../experiments/buzz-slowing-plan.md) preserves the
+[turn definition](#what-would-count-as-a-turn) and changes how
+minutes are matched. For each minute of prior travel, divide the
+absolute change over the final 15 s by the absolute change over
+60 s. Steady speed gives .25. A lower fraction suggests slowing.
+
+Compare the minute immediately **before** the possible buzz window
+and the minute immediately before the forecast. Require sustained
+travel in the same direction at both times. Match fractions within
+.10 at both times. Keep the original depth, direction and exposure
+criteria and separate the two five-minute windows in each match.
+Movement after the possible buzz could already include a response.
+We ask what the buzz adds at decision time, without estimating cause.
+
+Given one turn in a pair, favor the minute with the smaller final
+fraction at 60%. Then multiply the marked minute's odds by 1.5.
+Lower Brier error is better. Keep the dates separate.
+
+| Existing record | One mark / no mark / two marks | Pairs | Different outcomes | Slowing alone | Add mark |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Gulf](../../SOURCES.md#s300l-gulf-depth-series), possible creaks | 24 / 104 / 5 | 18 | 1 | .160 | .250 |
+| [April](../../SOURCES.md#s300r-receiver-search), unknown adult on calf recorder | 0 / 30 / 0 | 0 | 0 | — | — |
+| [May](../../SOURCES.md#s300r-receiver-search), adult tag only | 4 / 4 / 0 | 3 | 1 | .160 | .0947 |
+
+In the Gulf, 104 of 237 previously eligible minutes failed the added
+travel check. Exclude five double marks. The top, middle and bottom
+whales supplied 3, 4 and 11 matched pairs. All but one pair had no
+turn on either side. In April and May the extra minute of coverage
+leaves 55 and 13 otherwise eligible decisions. The travel check
+removes 25 and 5 respectively. One May pair turned on both sides
+and one on neither.
+
+- **Gulf, bottom whale.** After the middle whale's mark, the bottom
+  whale continued downward at minute 766. It turned in unmarked
+  minute 810. The fractions before the cue window were .2140 and
+  .2143 and by prediction time were .1824 and .1796. The buzz
+  cancelled a correct preference for 810. A change of just 7.9 cm
+  to one prior sample would tie the preferences. Adding 10 cm to
+  the depth 15 s before 766 reversed the movement ranking. The
+  errors became .360 and .479. Subtracting 10 cm left them unchanged.
+  This is a sensitivity check, not a calibration estimate.
+- **May, calf J.** File minute 199 turned and control 82 did not.
+  Both rules favored 199 (.2462 vs .3251). Raising confidence from
+  60% to 69.2% produced the entire apparent gain. The comparison
+  provides no evidence for choosing a different minute.
+- **April, calf A.** Allowing every whole-second decision consistent
+  with the six received marks rescued only the third event, near
+  file second 9411. None of its 31 overlapping windows turned. Shifting
+  all marks by −20 or +20 s gave 11 or 37 eligible windows for that
+  same event, again without a turn. The caller remains unknown.
+
+### Could the matching algorithm have hidden a benefit?
+
+Enumerate **all** allowable pairs with different outcomes, even if
+a minute appears more than once. In the Gulf, all six favor the
+unmarked minute and slowing picks it each time. Five reuse minute
+810 and the sixth uses 730. The single marked turn (top, 786) has
+no qualifying control. The largest possible set without reuse is
+**two**, well below the planned ten, even if we choose pairs with
+knowledge of the outcome. Dropping the fraction limits increases
+the maximum to three. Dropping separation alone leaves two.
+
+There are four such May comparisons, at most three without reuse.
+The only one where the mark beats a contrary movement prediction
+uses minute 83 against 198. Minute 83 is **one of the two turns
+that suggested the hypothesis**. Removing that example leaves
+no such win on the nominal clocks.
+
+The Gulf conclusion about *which side turned* is sensitive to the
+clock. Subtracting 30 s gave one marked turn in 18 matches, adding
+30 s one control turn in 21. None of 268 joint timing shifts could
+supply more than four informative comparisons without reuse.
+The lack of support persists. [Replay and independent recount](../../experiments/README.md#buzzes-beyond-prior-slowing).
+
+A decisive test needs fresh paired audio with the same pulse train
+identified on both instruments, measured arrival before the turn,
+continuous pressure, audited comparison windows and enough separate
+turns for the two forecasts to disagree across dates.

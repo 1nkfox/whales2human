@@ -2747,3 +2747,34 @@ R time-class warnings as above. No manual case selection.
   The mapping, triangle interpretation and April and May assignments
   are research assumptions. The code checks hashes, counts and
   calibration. These cannot confirm who heard a buzz.
+
+### Buzzes beyond prior slowing
+
+[Report](../theories/failed/buzz-level.md#does-the-buzz-add-anything-beyond-prior-slowing)
+· [Plan and independent checks](buzz-slowing-plan.md)
+· [Source search](../SOURCES.md#s300a-buzz-arrival-audit).
+Keep `G`, `D` and the Python 3.13 environment `P` from
+[the reversal replay](#reversals-during-vertical-travel). No Norwegian
+minute files needed for this step. Only the two CSV members of the ZIP
+are opened. Keep all downloads and output outside the checkout.
+
+```sh
+U="$HOME/whales2human-inputs/T300-slowing"
+mkdir -p "$U"
+curl -fsSL --retry 3 'https://raw.githubusercontent.com/Saana-I/MaskingIndicators/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv' -o "$U/masking.csv"
+curl -fsSL --retry 3 'https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1' -o "$U/sheets.zip"
+"$P" -m experiments.buzz_slowing "$U" "$G" "$D" > "$U/slowing.txt"
+grep -E '^sw17_|^pairs,|^metres to tie|^shifts,|^depth perturbation' "$U/slowing.txt"
+```
+
+Expect 694 same-tag containments, longest depth run 80 s. The
+Gulf blocks use nominal time, −30 s, +30 s, then the two depth
+perturbations. April and May follow. The nominal dates have 18, 0
+and 3 pairs. Each `pair` gives recipient, marked and control minutes,
+two pre-window and two final fractions, then the two turn flags.
+An `edge` is an allowable disagreement, with the side that turned
+and the one preferred by slowing. The four upper bounds keep all
+rules, drop fraction limits, drop separation, then drop both.
+They use outcomes only to count possible comparisons.
+Verify the nonfocal asterisks against Isojunno et al. Table 3.
+No manual case choices. The archive search is time dependent.
