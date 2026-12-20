@@ -1590,3 +1590,78 @@ groups, and mean control error minus actual error. Expect 465027 and
 201364 combinations at least as good as observed, then 168719 for the
 strict Gulf repeat. The three differences in metres give source-only
 minus observed, source-only minus grouped, and grouped minus observed.
+
+## Calf sonar
+
+[T-291 results and limits](../theories/failed/calf-sonar.md) ·
+[Plan](calf-sonar-plan.md) · [Scorer](calf_sonar.py) ·
+[Independent calculation](calf_check.py)
+
+Tested with Python 3.14.6 and curl. Use a fresh external directory.
+Only [Tønnesen et al., S-T18](../SOURCES.md#s-t18-tag-wearers) is needed
+for all chart scores. Keep the original PDF bytes. From the repo root run
+
+```sh
+D="$(mktemp -d)"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install pymupdf==2.3 numpy==2.5.5 pypdf==7.4.2 scipy==1.18.1
+curl -fsSL --retry 3 https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf -o "$D/ages.pdf"
+"$P" -I experiments/calf_sonar.py "$D/ages.pdf" --csv "$D/r.csv"
+"$P" -I experiments/calf_check.py "$D/ages.pdf" "$D/r.csv"
+"$P" -I experiments/calf_sonar.py "$D/ages.pdf" --later --audit --csv "$D/all.csv"
+"$P" -I experiments/calf_check.py "$D/ages.pdf" "$D/all.csv" --later
+```
+
+The first pair runs R. The second includes A and J. Use a new CSV name
+on each run. Check Table 1, Fig. 1a–c and Fig. 3a–h visually for the age
+classes, colour key, tick choices and zoom connectors. No manual clicks
+or trace files are needed. The main program reads PyMuPDF paths. The
+checker accumulates PDF translations with pypdf, finds black and cyan
+strokes and recalculates decisions with NumPy. It requires matching
+status, onset within 0.1 s and forecasts and target within 0.1 m.
+
+- Expect 11/16, 15/19 and 1/2 scored. History → adjusted mean absolute
+  errors in metres are 23.6619 → 31.5099, 52.2254 → 54.2254 and
+  29.1700 → 39.1700. Each CSV line locates a start by calf and seconds
+  since tag-on. `age` is seconds since the last depth vertex. `prior`
+  and `speed` are m/s at onset and decision. Empty means unavailable.
+  `decoy` is the matched pseudo-start time. All gains are metres saved.
+- `--audit` adds post hoc checks including the larger A plots. Compare
+  the two readings on 14 common cases. Expect 11 supported under
+  both pulse-spacing alignments, five improvements. Printed IPI pairs
+  count dots above 2 ms and all plotted dots in the first 15 s.
+
+For the pressure check put `sw16_115aprh10.mat` and
+`sw16_133bprh13.mat` from [Jacobs et al., S06 v2](../SOURCES.md#s06-depth-and-posture)
+directly in `$D`. Alternatively retrieve just those two files from the
+v2 ZIP with these byte ranges. If the archive order changes, use the
+[named files](https://data.mendeley.com/datasets/msvscjgtfp/2) instead.
+
+```sh
+"$P" -I - "$D" <<'PY'
+import hashlib, struct, subprocess, sys, zlib
+from pathlib import Path
+root = Path(sys.argv[1])
+url = "https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2"
+for name, span, digest in [
+    ("sw16_115aprh10.mat", "1064377699-1109480838",
+     "e4defb825a88139d08d59353bf1c89cfd71f46edb02bfdf8225e3b7d9767514d"),
+    ("sw16_133bprh13.mat", "977426384-1025820905",
+     "83efd20d38baf9c3dd0131ffb616bd80c40177200eba8d43f29887a542768cd3"),
+]:
+    data = subprocess.check_output(["curl", "-fsSL", "--max-filesize", "50000000",
+                                    "--retry", "2", "--range", span, url])
+    n, m = struct.unpack_from("<HH", data, 26)
+    raw = zlib.decompressobj(-15).decompress(data[30+n+m:], 53000000)
+    if hashlib.sha256(raw).hexdigest() != digest:
+        raise ValueError("Archive changed, use the v2 files by name")
+    with (root / name).open("xb") as f:
+        f.write(raw)
+PY
+"$P" -I experiments/calf_check.py "$D/ages.pdf" "$D/all.csv" --later --sensors "$D"
+```
+
+Expect J origin +2342.5 s (12.5 Hz), chart disagreement 0.116 m
+and two reselected forecasts, 23.2225 → 33.2225 m. Expect abstention
+for A (+10.1 s, 10 Hz, 2.622 m). No R pressure file used.

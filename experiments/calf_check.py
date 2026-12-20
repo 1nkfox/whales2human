@@ -124,6 +124,11 @@ def pressure(folder, name, times, depth, starts, rows):
     print(f"  {fs:g} Hz, origin {offset:.1f}s, chart MAE {error(offset):.3f} m,"
           f" outside 30s {other:.3f} m")
     if error(offset) > 2 or other < error(offset) + 3:
+        residual = at(times + offset) - depth
+        for lo, hi in [(0, 100), (500, 600)]:
+            part = residual[(depth > lo) & (depth < hi)]
+            if len(part):
+                print(f"  {lo}-{hi} m median tag minus plot {np.median(part):.3f} m")
         print("  abstain on alignment")
         return
     issued = [s for s, r in zip(starts, rows, strict=True) if r["status"] == "ok"]

@@ -25,11 +25,11 @@ PANELS = {
 
 @dataclass
 class Record:
-    time: list
-    depth: list
-    adult: list
-    calf: list
-    codas: list
+    time: list[float]
+    depth: list[float]
+    adult: list[float]
+    calf: list[tuple[float, float]]
+    codas: list[tuple[float, float]]
 
     def interpolate(self, t, limit=math.inf):
         i = bisect_right(self.time, t) - 1
@@ -77,7 +77,8 @@ def read(pdf, name):
                  (0.75, 0, 0.75): codas}.get(rgb)
         if marks is not None:
             marks.append((seconds(path["rect"].x0), seconds(path["rect"].x1)))
-    if len(adult) != count:
+    if len(adult) != count or (len(calf), len(codas)) != {
+            "A": (49, 17), "J": (2, 14), "R": (1, 76)}[name]:
         raise ValueError("Check mark extraction and PyMuPDF version")
     return Record(list(series), list(series.values()), sorted(a for a, b in adult),
                   sorted(calf), sorted(codas))
@@ -87,17 +88,17 @@ def read(pdf, name):
 class Trial:
     onset: float
     status: str = "ok"
-    depth: float = None
-    age: float = None
-    speed: float = None
-    prior: float = None
-    repeat: float = None
-    history: float = None
-    cue: float = None
-    target: float = None
+    depth: float | None = None
+    age: float | None = None  # seconds from the last depth vertex to the decision
+    speed: float | None = None
+    prior: float | None = None
+    repeat: float | None = None
+    history: float | None = None
+    cue: float | None = None
+    target: float | None = None
     overlap: bool = False
-    decoy: float = None
-    decoy_gain: float = None
+    decoy: float | None = None
+    decoy_gain: float | None = None
 
     def gain(self, step=10):
         residual = self.target - self.history
@@ -161,10 +162,90 @@ def summary(rows):
         return "0 scored"
     errors = [mean(abs(getattr(r, key) - r.target) for r in rows)
               for key in ("repeat", "history", "cue")]
-    wins = [sum(sign(r.gain()) for r in rows)
-            for sign in (lambda x: x > 0, lambda x: x < 0, lambda x: x == 0)]
+    gains = [r.gain() for r in rows]
+    wins = [sum(g > 0 for g in gains), sum(g < 0 for g in gains), gains.count(0)]
     return (f"n={len(rows)} hold/history/cue=" + "/".join(f"{v:.4f}" for v in errors)
             + f" gain={saving(rows):+.4f} W/L/T={wins}")
+
+
+def challenges(rec, rows):
+    """Post hoc. Vary the reference motion and thin clustered starts."""
+    print("already descending", summary([r for r in rows if r.prior is not None and r.prior > .2]))
+    held = [r.target - r.repeat for r in rows]
+    print(f"hold plus 10 m={mean(abs(x - 10) for x in held):.4f}"
+          f" improved={sum(x > 5 for x in held)}")
+    first = {s for i, s in enumerate(rec.adult) if i == 0 or s - rec.adult[i-1] >= 600}
+    print(len(first), "clusters, first only", summary([r for r in rows if r.onset in first]))
+    print("latest depth range", min(r.depth for r in rows), max(r.depth for r in rows))
+
+
+def dives(pdf, original):
+    """Post hoc. Fig. 3a–h. Each panel has a different horizontal scale."""
+    with pymupdf.open(pdf) as doc:
+        paths = doc[5].get_drawings()
+    # Depth path, last mark, 0–30 min ticks, IPI frame, final time tick (x, s),
+    # left connector. The preceding path is its corresponding right connector.
+    specs = [
+        (13, 15, 121.879, 203.905, 121, 184.999, 100, 29526),
+        (28, 48, 220.880, 298.354, 430, 289.842, 1000, 29524),
+        (61, 99, 319.884, 379.100, 2702, 405.253, 2000, 29522),
+        (112, 120, 418.886, 493.807, 6961, 503.257, 600, 29520),
+    ]
+    main = list(forecast(original, original.adult))
+    reread, same, supported = [], [], []
+    start = 0
+    for i, (k, end, x0, x30, frame, xlast, sec, left) in enumerate(specs, 1):
+        def seconds(x):
+            return (round(x, 3) - x0) * 1800 / (x30 - x0)
+
+        lines = paths[k]["items"]
+        points = [lines[0][1]] + [v[-1] for v in lines]
+        trace = {seconds(p.x): (round(p.y, 3) - 382.999) * 600 / 46.915 for p in points}
+        blue = sorted((seconds(x["rect"].x0), seconds(x["rect"].x1))
+                      for x in paths[k+1:end+1] if x["color"][2] > .9)
+        if len(blue) != (2, 5, 4, 8)[i-1]:
+            raise ValueError("Unexpected number of strokes on a dive")
+        print("  shortest gap between strokes", min(b[0] - a[1] for a, b in zip(blue, blue[1:])))
+        rec = Record(list(trace), list(trace.values()), [a for a, b in blue], [], [])
+        trials = list(forecast(rec, rec.adult))
+        other = main[start:start + len(blue)]
+        start += len(blue)
+        drift = [r.onset - o.onset for r, o in zip(trials, other, strict=True)]
+        print(f"dive {i} offset range {max(drift) - min(drift):.3f}s", summary(scored(trials)))
+
+        # Circle centers in the IPI panel. The 2 ms tick is at y=499.31.
+        origin = paths[frame]["rect"].x0
+        factor = sec / (xlast - origin)
+        clocks = []
+        for link in (left, left - 1):
+            _, top, base = paths[link]["items"][0]
+            clocks.append(seconds(top.x) - (base.x - origin) * factor)
+        print(f"  connector difference {abs(clocks[0] - clocks[1]):.2f}s")
+        dots = []
+        for x in paths[frame+1:]:
+            if x["fill"] == (1, 1, 1):
+                break
+            if x["fill"] == (0, 0, 0) and x["items"][0][0] == "c":
+                rect = x["rect"]
+                dots.append(((rect.x0 + rect.x1) / 2, (rect.y0 + rect.y1) / 2))
+        for r, o in zip(trials, other, strict=True):
+            votes = []
+            for clock in clocks:
+                above = [y < 499.31 for x, y in dots
+                         if r.onset <= clock + (x - origin) * factor <= r.onset + 15]
+                votes.append((sum(above), len(above)))
+            ok = all(a >= 3 and 2 * a > b for a, b in votes)
+            print(f"  {o.onset:.2f} -> {r.onset:.2f}s IPI {votes} supported={ok} {r.status}")
+            if r.status == o.status == "ok":
+                same.append(o)
+                reread.append(r)
+                if ok:
+                    supported.append(r)
+    if start != len(main):
+        raise ValueError("Different number of starts in Fig. 3")
+    print("common Fig. 1", summary(same))
+    print("common Fig. 3", summary(reread))
+    print("common, IPI supported Fig. 3", summary(supported))
 
 
 def evaluate(rec, name, writer):
@@ -216,6 +297,7 @@ def main():
     ap.add_argument("pdf", type=Path)
     ap.add_argument("--later", action="store_true", help="include the two 2016 profiles")
     ap.add_argument("--csv", type=Path, help="new local audit file outside checkout")
+    ap.add_argument("--audit", action="store_true", help="also run post hoc checks")
     args = ap.parse_args()
     out = args.csv.open("x", newline="", encoding="utf8") if args.csv else None
     try:
@@ -224,8 +306,17 @@ def main():
             writer.writerow(["calf", *Trial.__annotations__])
         results = {}
         for name in ("RAJ" if args.later else "R"):
-            results[name] = evaluate(read(args.pdf, name), name, writer)
+            rec = read(args.pdf, name)
+            results[name] = evaluate(rec, name, writer)
+            if args.audit:
+                challenges(rec, results[name])
+                if name == "A":
+                    dives(args.pdf, rec)
         if args.later and all(results.values()):
+            for key in ("history", "cue"):
+                print("equal calf", key, round(mean(
+                    mean(abs(r.target - getattr(r, key)) for r in rows)
+                    for rows in results.values()), 4))
             for omit in ("none", *results):
                 groups = [rs for name, rs in results.items() if name != omit]
                 print("omit", omit, "equal calf gain", round(mean(map(saving, groups)), 4))
