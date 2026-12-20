@@ -14,5 +14,6 @@ These are open questions. Each page proposes a test. No result has been counted 
 | [T-129 · Overlap without roles](role-free.md) | Independent assignment before comparing observed and rotated starts. |
 | [T-158 · Same or different caller](partner-switch.md) | Compare replies to similar openings from two independently localized senders for the same recipient. |
 | [T03 · May waveform audit](may-boundaries.md) | A search missed a marked continuation. Test recovery on independently localized calls. |
+| [T-261 · Is an uncommon coda answered with an uncommon coda](rare-answers-rare.md) | Freeze this rule for independent encounters. Gain +0.00147 (7/7 dates), p = 0.5984 vs 0.0024 for the series. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
