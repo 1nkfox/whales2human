@@ -96,3 +96,23 @@ python3 -I experiments/surface_buzz.py "$D" --transfer --details
 
 Record development decisions and failures here. A future test needs
 independent encounters with received audio and posture through departure.
+
+## Development decisions before the 2019 test
+
+[Plan e9fd1e6](https://github.com/Waland2/whales2human/commit/e9fd1e6fa8e40565f36b6995f228220c99651266)
+and [scorer edd66ed](https://github.com/Waland2/whales2human/commit/edd66ed3a8afd0b6b2179a836cbed611c1566439).
+Synthetic histories checked missing data, the minute boundary, depth gates,
+clock shifts, odds and spells. Training on 839 minutes gave 28 departures.
+In sample, the order rule raised error from .046476 to .047232 on 164
+forecasts (7 departures). Only the 2005 group improved. Keep the rule.
+
+Add three challenges to diagnose this result, with no change to the
+decision. First, 164 forecasts used 112 positive minutes. Greedily
+retain the earliest scored window on each B then skip any overlapping
+two-minute window on A. Second, there were no departures in the first
+five shallow samples. Compare with the departure rate at each exact
+shallow count in training (cap 11, add half a hit and half a miss).
+Third, [Wensveen et al.](https://doi.org/10.1016/j.marpolbul.2025.117742)
+flag unreliable surface stroke rates. Refit C without B stroke features.
+For the different donor check also substitute only 254a's order, keeping
+the original C. Use the 1-based positions in the released tables.

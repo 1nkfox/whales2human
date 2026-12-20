@@ -193,6 +193,21 @@ def describe(r, details):
         print(r[cols].astype({"a1": int, "a2": int, "order": int}).to_csv(index=False, lineterminator="\n"), end="")
 
 
+def diagnostics(train, r):
+    # Adjacent forecasts may have the same positive minute on opposite sides.
+    keep, last = [], {}
+    for i, b, first, second in zip(r.index, r.B, r.a1, r.a2):
+        if first > last.get(b, 0):
+            keep.append(i)
+            last[b] = second
+    summary("Disjoint A windows", r.loc[keep])
+    rates = train.groupby("age").y.agg(["size", "sum"])
+    p = r.age.map((rates["sum"] + 0.5) / (rates["size"] + 1))
+    print("Age alone", ((p - r.y) ** 2).groupby(r.group).mean().mean())
+    no_strokes = logistic(train, [x for x in C if x not in ("last", "strokes")])
+    summary("Omit B strokes from C and F", forecast(r, logistic(train, H), no_strokes))
+
+
 def challenge(tracks, r, h, c):
     rotations(r)
     for key in ["group", "spell"]:
@@ -207,6 +222,10 @@ def challenge(tracks, r, h, c):
     common = r.loc[(r.group == 8) & r.row.isin(other.row), "row"]
     summary("8 with original A", r[r.row.isin(common)])
     summary("8 with 254a", other[other.row.isin(common)])
+    joint = r[r.row.isin(common)]
+    if len(joint):
+        same = joint.order == joint.row.map(other.set_index("row").order)
+        print("Orders agree", same.sum(), "Substitute order only", joint.F.where(same, joint.reverse).mean())
 
 
 def main():
@@ -223,9 +242,12 @@ def main():
         r = forecast(sample(tracks, LATE), h, c)
         describe(r, args.details)
         challenge(tracks, r, h, c)
+        diagnostics(train, r)
     else:
         print("In sample only")
-        describe(forecast(train, h, c), args.details)
+        r = forecast(train, h, c)
+        describe(r, args.details)
+        diagnostics(train, r)
 
 
 if __name__ == "__main__":
