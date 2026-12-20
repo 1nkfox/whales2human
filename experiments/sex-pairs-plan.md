@@ -81,3 +81,18 @@ Print eligibility, missing follow-up, group counts, scores and each
 forecast with its target count and errors. Independently rebuild key scores
 from the workbook. No extra cutoffs after scoring. A stronger test needs
 timed calls from age-matched males and females with known recipients.
+## After development, before later scores
+
+[Scorer](https://github.com/Waland2/whales2human/commit/827bab1b277c8d3fc5e42da1af262452e1f0ac52)
+with `--early-only` gave .06670986 versus .06727841 all and .07042672
+prior (21 targets, 12 dates). Removing 18 February flipped the all comparison.
+Neither improved forecast on that date used a new same-sex call.
+
+Keep every decision above. To distinguish following a same-sex companion
+from ignoring all new information, break out savings by which companions
+are present, against both all and prior. Delete each issue date too.
+Bound a potential objection to the hard exclusion by computing the best
+possible saving over all convex mixtures of all and sex, separately by
+era. Minimize the weighted quadratic even allowing knowledge of outcomes.
+This is an optimistic bound on that family, never a fitted forecast.
+Show results within unit. No additional data or changes to thresholds.

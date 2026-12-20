@@ -35,8 +35,11 @@ class Forecast:
 
     def gated(self, labels, same=True):
         # Retain each excluded companion's own prior and its original weight.
-        return self.mix(self.r[a] if ((a in labels) == (self.b in labels)) == same
-                        else self.q[a] for a in self.q)
+        def use_today(a):
+            matches_b = (a in labels) == (self.b in labels)
+            return matches_b == same
+
+        return self.mix(self.r[a] if use_today(a) else self.q[a] for a in self.q)
 
     def predictions(self):
         before, after = self.mix(self.q.values()), self.mix(self.r.values())
@@ -138,6 +141,32 @@ def summary(group, name):
           f"{mean_save(group):+.8f}", "MSE", " ".join(f"{k}={v:.8f}" for k, v in scores.items()))
 
 
+def challenge(group):
+    # Bound improvements from partially retaining cross-sex updates.
+    # For all + x*(sex-all), saving = 2*x*linear - x*x*quadratic.
+    linear = quadratic = 0.
+    by_context = defaultdict(list)
+    for w, t in zip(weights(group), group):
+        f = t.forecast
+        step = t.predictions["sex"] - t.predictions["all"]
+        linear += w * step * (t.hits / t.n - t.predictions["all"])
+        quadratic += w * step**2
+        match = {f.same_sex(a) for a in f.q}
+        context = "both" if len(match) == 2 else ("same" if True in match else "other")
+        by_context[context].append(t)
+    x = max(0., min(1., linear / quadratic)) if quadratic else 0.
+    print(f"oracle fraction {x:.8f} max gain {2*x*linear - x*x*quadratic:.8f}")
+    for context, subset in sorted(by_context.items()):
+        summary(subset, context)
+    for unit, ids in UNITS.items():
+        subset = [t for t in group if t.forecast.b in ids]
+        if subset:
+            summary(subset, unit)
+    drops = [(mean_save([t for t in group if t.forecast.day != d]), d.isoformat())
+             for d in {t.forecast.day for t in group}]
+    print("without issue date, extremes", min(drops), max(drops))
+
+
 def report(group, details):
     summary(group, "primary")
     lags = [(t.target - t.forecast.day).days for t in group]
@@ -167,6 +196,7 @@ def report(group, details):
             keep = [t for t in group if key(t) == k]
             rest = [t for t in group if key(t) != k]
             print(label, k, len(keep), f"gain {mean_save(keep):+.8f} without {mean_save(rest):+.8f}")
+    challenge(group)
     relabel(group)
     summary([t for t in group if (t.target-t.forecast.day).days <= 30], "short")
     if details:
