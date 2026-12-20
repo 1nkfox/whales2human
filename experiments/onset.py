@@ -198,6 +198,81 @@ def score(sets,block,delay,transfer,details):
               "shifts >= actual",sum(sims>=means.mean()-1e-12),"mean",sims.mean())
 
 
+def triggers(sets,block,transfer,details):
+    ids,h,z,end = collect(sets,block,0)
+    kept = set(ids)
+    days = np.array([i[0] for i in ids])
+    bin_days = np.repeat(days,np.diff(np.r_[0,end]))
+    lookup = {(d,r,n):t for (d,r),calls in sets.items() for t,n,_,_ in calls}
+    y = np.zeros(len(h))
+    y[end-1] = [lookup[d,r,m]-lookup[d,r,n] <= 9900000 for d,r,n,m in ids]
+    rng = np.random.default_rng(20261221)
+    for group in [DEV]+([LATER] if transfer else []):
+        all_scores = []
+        for day in group:
+            train = np.isin(bin_days,DEV) & (bin_days!=day)
+            w = fit(h[train],y[train])
+            penalty = removed = 0
+            scores = np.zeros((5,1001))
+            for (d,rec),calls in sorted(sets.items()):
+                if d!=day:
+                    continue
+                B = sorted((t,n,c) for t,n,b,c in calls if b)
+                A = sorted((t,n) for t,n,b,_ in calls if not b and
+                           not any(abs(t-x)<=2000 for _,j,_,marks in calls if j!=n for x in marks))
+                times = np.array([t for t,_ in A],dtype=int)
+                starts = [t for t,_,_ in B]
+                for i,(t,n,clicks) in enumerate(B[:-1]):
+                    target,m,_ = B[i+1]
+                    if (day,rec,n,m) not in kept:
+                        continue
+                    k = bisect_left(starts,t-20*S)
+                    prior = (t-starts[i-1])/S if k<i else 0
+                    for a,j in A:
+                        if not t+S <= a < target or a>t+9800000:
+                            continue
+                        q = a+np.r_[0,S,rng.integers(500000,2000001,size=999)]
+                        keep = (q<target)&(q<=t+9800000)
+                        now = q[keep]
+                        # Freeze observed history at decision, not at the second step.
+                        count = np.searchsorted(clicks,now)
+                        last = np.asarray(clicks)[count-1]
+                        lim = np.searchsorted(times,now)
+                        prob = np.zeros(len(now))
+                        for step in (0,100000):
+                            tick = (now+step-t)//100000
+                            dt = tick/10
+                            recent = np.minimum(lim,np.searchsorted(times,now+step-5*S))
+                            older = np.searchsorted(times,now+step-20*S)
+                            logit = (w[0]+w[1+tick*2//5-4]+w[-9]*prior/5+w[-8]*(prior==0)
+                                     +w[-7]*np.minimum(4,abs(dt-prior))+w[-6]*(abs(dt-prior)<.5)
+                                     +w[-5]*(i-k)+w[-4]*count/5+w[-3]*np.minimum(4,(now+step-last)/S)
+                                     +w[-2]*(lim-recent)+w[-1]*(recent-older))
+                            prob += (1-prob)*expit(logit)
+                        update = 1.5*prob/(1+.5*prob)
+                        hit = (target-now<=200000).astype(float)
+                        scores[:,keep] += np.stack([np.ones(len(now)),hit,prob,
+                                                    (prob-hit)**2,(update-hit)**2])
+                        if details:
+                            print('trigger',day,rec,n,j,m,target-a,int(hit[0]),prob[0],update[0])
+                        if target-a<=20000:
+                            removed += 1
+                            penalty += 2*(update[0]-prob[0])
+            gain = np.divide(scores[3]-scores[4],scores[0],out=np.full(1001,np.nan),where=scores[0]!=0)
+            print('immediate',day,'N hits expected',scores[:3,0],'loss',scores[3:,0]/scores[0,0],
+                  '1s',scores[:3,1],gain[1],'within20',removed,'gain',gain[0],
+                  'stress',gain[0]-penalty/scores[0,0])
+            all_scores.append((scores,gain,penalty))
+        sums = sum(r[0] for r in all_scores)
+        table = np.stack([r[1] for r in all_scores])
+        av = table.mean(0)
+        stress = np.mean([g[0]-pen/s[0,0] for s,g,pen in all_scores])
+        print('immediate total',group,sums[:,0], 'date gain',av[0],
+              'omit',(table[:,0].sum()-table[:,0])/(len(group)-1),'stress',stress,
+              '1s',av[1],'random >= actual',sum(av[2:]>=av[0]),'valid',np.isfinite(av[2:]).sum(),
+              'random mean',np.nanmean(av[2:]))
+
+
 if __name__ == '__main__':
     arg = argparse.ArgumentParser()
     arg.add_argument('d',type=Path)
@@ -207,3 +282,4 @@ if __name__ == '__main__':
     sets,block = read(args.d,args.transfer)
     for delay in (0,100000):
         score(sets,block,delay,args.transfer,args.details)
+    triggers(sets,block,args.transfer,args.details)
