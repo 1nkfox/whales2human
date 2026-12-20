@@ -21,7 +21,7 @@ The lags differ by 4.3 ms, above the screen's 2.39 ms allowance. Across all five
 
 A click contains several pulses. Their spacing offers another check on the two sources. We used [Assayag et al.'s table](../../SOURCES.md#s19a-retagged-deployment) of the same recordings, following the idea in [#71](https://github.com/DenisSergeevitch/whales2human/pull/71) and the 0.10 ms contrast in [#77](https://github.com/DenisSergeevitch/whales2human/pull/77). Here Y's median pulse spacing exceeded X's by **0.225 ms** on A and **0.208 ms** on B. The two views of each call agree within 0.01 ms. The opening gaps of X and Y also differ by over 14 ms on both tags, against the 2 ms screen for a simple echo.
 
-There is a problem at the very mark that matters. Y's **first** pulse spacing on A and X's **last** on B differ by over 0.10 ms from their own call medians. This prompted the [last-column check](../../experiments/opening-wait-plan.md#challenge-to-the-first-mark-after-scoring). Discarding A's suspect start still leaves the negative margin on B. Discard the corresponding mark on B too and both margins turn positive. This alternative would also break the original five-click assignment. We have no waveforms tied to these four rows to settle the first arrivals. Neither tag establishes what a whale heard.
+There is a problem at the very mark that matters. Y's **first** pulse spacing on A and X's **last** on B differ by over 0.10 ms from their own call medians. This prompted the [last-column check](../../experiments/opening-wait-plan.md#challenge-to-the-first-mark-after-scoring). Discarding A's suspect start still leaves the negative margin on B. Discard the corresponding mark on B too and both margins turn positive. This alternative would also break the original five-click assignment. We have no waveforms tied to these four rows to settle the first arrivals. Neither tag establishes what a whale heard. The [audio search](#can-we-check-the-first-click-on-audio) and [May replay](#replay-on-20-may-2018) leave the April interpretation conditional.
 
 ## How many chances did we have?
 
@@ -83,9 +83,62 @@ The forecasts assume the annotated role is available at onset. They do not use t
 
 The 134 calls (659 clicks) in 14 segments supplied 70 X marks. We excluded 40 with insufficient history, 15 repeats and 13 overlapping earlier calls. Both remaining forecasts came from one segment. At S19A row 3201 Y next appeared beyond 16 s. At rows 3199/3200 the observed wait was **109.5 ms**. Y's own clock predicted 400.4 ms. Both clocks together predicted 327.6 ms, already above the previous gap of 297.0 ms. The gap rule and rotation both left the **218.1 ms** error unchanged. This pair passed the pulse check. Zero changed forecasts with follow-up against ten required leaves the transfer inconclusive. This date is now used. It contributes nothing to the seven-date estimates or the two-tag count.
 
+## Can we check the first click on audio?
+
+**April remains unverified.** [Sharma et al.](../../SOURCES.md#s01-dominica-dialogues) explain the [access restrictions on 2014–2016 tag audio](https://www.nature.com/articles/s41467-024-47221-8#data-availability). The public [tag folder](../../SOURCES.md#s81a-april-annotations) had one workbook. The two day-091 files in [Jacobs et al.](../../SOURCES.md#s06-depth-and-posture) are processed motion records. Their WAVs are from a different deployment in 2018.
+
+We tried to find the exchange without relying on the disputed pulse. The [search plan](https://github.com/gulldan/whales2human/commit/24f88a4) required peaks at all five X times and at least three of Y's **last four** times. We scanned 1,501 [WhAM clips](../../SOURCES.md#s07-wham-clips), 2,634 channels, separately for each tag's pattern. The control moved Y by +30 ms.
+
+| Tolerance | A pattern / shifted | B pattern / shifted |
+| --- | ---: | ---: |
+| ±1 ms, possible offsets | 21,981 / 22,017 | 22,088 / 22,189 |
+| ±1 ms, distinct clips | 155 / 177 | 150 / 162 |
+| ±0.15 ms, possible offsets | 0 / 0 | 0 / 0 |
+
+The wide scan could not identify a recording. The [tighter follow-up](https://github.com/gulldan/whales2human/commit/6f23017) still recovered both known single-call controls near 0.5 s on both channels (S01 rows 56 and 58, clips 1258 and 1260). Several offsets fit each. The only 120 kHz clip within 1 ms of either call's duration plus a second was 1338. [Earlier placements](../../experiments/recipient/wham.csv) link it to 061b row 139. [Clip length](../failed/window-timing.md) can mislead. A quiet second series, cropping or different pulse choices could defeat the search.
+
+### What survives without a waveform
+
+The [earlier workbook](../../SOURCES.md#s81a-april-annotations) agrees with S01 on all four starts and intervals and with [S19A](../../SOURCES.md#s19a-retagged-deployment) on the pulse spacing. In X, Y order the workbook rows are 2693, 2705 on A and 2775, 2764 on B. Y1 on A already has the surprising **1.725 ms** spacing against **3.100 ms** on B. The first B−A offsets differ from their own median offsets over clicks 2–5 by −0.012 ms for X and −0.029 ms for Y. Swapping the two medians gives +4.271 and −4.312 ms. This is consistent timing within related annotations. [The longer run in #162](../failed/sustained-lead.md) starts with these same calls.
+
+[Beguš et al.](../../SOURCES.md#s2b-click-spectra) provide spectra for X on A (7622) and Y on B (7693). Neither opposite view (7704, 7634) is covered. Using the [#215 frequency range](../failed/spectral-change.md), we measured the distance from click one's normalized log spectrum to the mean of clicks 2–5. For X, none of 47 other five-click series on the same tag had a tail as close (2.599 vs median 8.979). For Y, **2 of 50** did (7679 and 7700, own distance 3.187 vs median 5.612). Thus even the covered Y1 fits other series. A spectrum supplies no independent arrival time.
+
+## Replay on 20 May 2018
+
+**No pair passed the original rule.** The [S04 audio and sheets](../../SOURCES.md#s04-may-recordings) give a different date from the April example. These are the same two overlapping windows studied for other purposes in [#202](../failed/sensor-shape.md) and [#215](../failed/spectral-change.md). We used their seven clips, including three duplicate views excluded at launch. We align local times by matching calls. The recorders have no assumed common time zero.
+
+| May 20, A/B clips | Linked calls, gaps within 1 ms | Within 2 ms | Starts within 1.5 s at either setting |
+| --- | ---: | ---: | ---: |
+| 15/19 | 7 | 9 | 0 |
+| 16/21 | 13 | 13 | 1 |
+| Other ten file pairs | 0 | 0 | 0 |
+
+Of 177 worksheet series (987 marks), one had fewer than four clicks. The primary rule linked 20 calls (96 click positions, 40 worksheet rows), leaving 136 long enough but unmatched. With the wider tolerance 22 calls linked (111 positions). No ambiguous reuses or ±30 s decoy links. Only one adjacent pair was close. X has four clicks, Y five. Each sheet credits its own wearer for a different series.
+
+| Tag and rows X → Y | Y1 − X1 | Y1 − X2 by marks | By nearby peaks | Use Y2 instead |
+| --- | ---: | ---: | ---: | ---: |
+| a16 · 22 → 21 | 845.300 ms | +592.933 ms | +592.883 ms | +718.867 ms |
+| b21 · 18 → 17 | 845.900 ms | +593.567 ms | +593.600 ms | +719.600 ms |
+
+Y began after all four X marks. The lags differ by **0.600 ms**, below the **7.075 ms** source threshold. The flags cannot override that failure. With zero eligible pairs there is no conditional comparison to score. Dropping this date leaves no replay. Nothing here shows Y waited or heard X.
+
+The strongest and earliest qualifying peaks within ±2 ms give the same margins. All six marks passed the local energy check. **All six displaced by +30 ms passed too.** Each also had another peak 2–10 ms away. This detector alone cannot validate first arrivals.
+
+### Predicting one recorder's first mark from the other
+
+After this failure we [matched on later clicks](https://github.com/gulldan/whales2human/commit/9f3d0b1). For equally long series, withhold click one on both files. Use the remaining median inter-tag offset to project each first mark onto the other waveform. This is a retrospective annotation check. It uses future clicks. Of 22 equal-length links, 21 agreed within 1 ms. In 43 of 44 directions the filtered peak within ±0.25 ms of the projection beat all 20 nearby shifts. Both misses concern a15/b19 rows 18/14, with a +1.050 ms residual and a stronger shifted peak on B. The two directions share one event.
+
+Allowing a missing leading mark gave one extra link, **a15 row 14 and b19 row 12**, with no extra close pair. All 23 links disappear with ±1 s clock shifts. Seven clicks agree to within one sample of a 71,443-sample offset. Removing any one leaves the median unchanged. A's additional mark at 141.483367 s projects to **142.674083 s** on B, 356.767 ms before B's first label. No other mark on B is closer.
+
+That projected narrow window beats the 20 shifts, but [widening the search](https://github.com/gulldan/whales2human/commit/f3b2ea5) exposes a problem. Within ±2 ms both raw and filtered maxima on B are 0.417 ms later. Within ±50 ms, stronger filtered peaks occur **3.433 ms earlier on A and 2.867 ms earlier on B**. Some later pulses reach the recording limit, a concern also raised in [#389](https://github.com/DenisSergeevitch/whales2human/pull/389). Both sheets credit their own wearer for this series. A second pulse, a reflection or a separate sound remains possible. We leave the extra mark unassigned and preserve the original counts.
+
+[Recorded decisions](../../experiments/two-tag-audio-plan.md) · [Replay the audio checks](../../experiments/README.md#first-mark-audit)
+
 ## Verification and next test
 
 Claude Code prepared the original plan and timing analysis. Codex independently reconstructed the matches in integer time units from the plan, then checked all 37 row sets, classes and 36 abstentions. Using the shorter lag in the source allowance also gave the same decisions. Codex designed the follow-up and compared its Python replay with a separate SQL reconstruction of all 178 opportunities, including the 165 targets, predictions and control errors. The same check recovered both transfer opportunities and the one error. Hiding every mark after cue onset and masking the cue duration, length and gaps preserved the development predictions. These checks verify calculations on shared annotations.
+
+Codex separately counted May matches from the original sheets in whole samples and recomputed the decisive peak locations with a direct-form filter on local audio cuts. A separate calculation of spectral distances with Python's math library recovered both alternative tails. The checks use the same observations.
 
 Seek an independent exchange with synchronized waveforms, known receiver positions, measurable differences in travel times for the two sources and caller assignments made before scoring. Check direct paths blind to the order, measure the listener's prior activity, and repeat the frozen forecasts and displaced controls. See [related role conflicts](https://github.com/DenisSergeevitch/whales2human/pull/21) and a [four-buoy order test](https://github.com/DenisSergeevitch/whales2human/pull/68).
 

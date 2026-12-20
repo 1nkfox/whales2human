@@ -2663,3 +2663,42 @@ The separate transfer uses only sw103a on 12 April 2016 from S19A. Run the same 
 ```sh
 python3 -I experiments/opening_wait.py "$D/S01/sperm-whale-dialogues.csv" "$T" --transfer --trace
 ```
+
+### First mark audit
+
+[Question and results](../theories/current/two-tag-order.md#can-we-check-the-first-click-on-audio) · [Search and replay decisions](two-tag-audio-plan.md) · @gulldan · [#81](https://github.com/DenisSergeevitch/whales2human/pull/81)
+
+Keep the S01 and S19A files above. For May alone, download the seven [S04 recordings and seven sheets](../SOURCES.md#s04-may-recordings) named in [sensor-shape.sha256](sensor-shape.sha256) into `$D/S04/`. Use the original FLAC and XLS files. Run in Bash from the repo root.
+
+```bash
+D="$HOME/whales2human-inputs"
+P=(uv run --python 3.12 --with numpy==2.5.5 --with scipy==1.18.1 --with soundfile==0.14.0 --with xlrd==2.0.2 --with openpyxl==3.1.5 --with pyarrow==26.0.1 python -IB)
+"${P[@]}" experiments/two_tag_audio.py "$D" --may-only
+```
+
+Expect 20 linked calls (22 at 2 ms), one close pair at both settings, zero retained. The `margins` are in ms. Strongest and earliest peaks give +592.883 and +593.600. The +30 ms control also passes 6/6. The `tail` lines give A/B worksheet rows including the header, the projected first-mark error and two peak ranks (1 beats all 20 shifts). Expect 10 and 13 links, one projected start on B at 142.674083 s and no new close pair. Offsets for that candidate are in samples at 60 kHz. No manual reassignment.
+
+For the [workbook](../SOURCES.md#s81a-april-annotations) and [spectra](../SOURCES.md#s2b-click-spectra), use the original workbook download and the two OSF CSVs. Inspect the [S06 version 2 inventory](https://doi.org/10.17632/msvscjgtfp.2) for `sw15_091` to verify the day-091 filenames. No sensor download needed.
+
+```bash
+mkdir -p "$D/S04" "$D/S2B"
+curl -fLsS 'https://drive.usercontent.google.com/download?id=1inSyh4nKBb7OMDxmoIfLDGprkYoWH37f&export=download&confirm=t' -o "$D/S04/Shane_Annotations.xlsx"
+curl -fLsS https://osf.io/download/8jmp7/ -o "$D/S2B/codamd.csv"
+curl -fLsS https://osf.io/download/eqvt5/ -o "$D/S2B/clickspec.csv"
+"${P[@]}" experiments/april_marks.py "$D"
+```
+
+Expect four timing matches, Y on A at 1.725 ms, first-offset residuals −0.01175 and −0.02875 ms, and 0/47 and 2/50 other tails at least as close. Two opposite views lack spectra. The spectrum comparison uses only the same tag's five-click calls with complete focal spectra, log values centered per click over 1 kHz to below 10 kHz.
+
+For the [WhAM search](../SOURCES.md#s07-wham-clips), use the two public Parquet parts below and a fresh `$D/S07/wav` path. If that directory already holds the 1,501 pinned numbered WAVs, skip the downloads and omit `--unpack`. The [existing unpacker](recipient/clips.py) verifies the part hashes before writing and the search checks the combined WAV hash. If packaging changes use the original WAVs at the linked revision.
+
+```bash
+mkdir -p "$D/S07/parts"
+for i in 0 1
+do
+  curl -fLsS "https://huggingface.co/api/datasets/orrp/DSWP/parquet/default/train/$i.parquet" -o "$D/S07/parts/$i.parquet"
+done
+"${P[@]}" experiments/two_tag_audio.py "$D" --unpack
+```
+
+Expect 2,634 channels, both controls within 1 ms of 0.5 s, 21,981 and 22,088 possible broad placements (22,017 and 22,189 shifted) and zero tight placements. The same command repeats May. Both audio checks use the absolute output of a forward-backward third-order Butterworth bandpass from 2 to 18 kHz. The ±1 ms local maxima for WhAM must exceed six times the channel median. May uses the local median within ±50 ms. See [the plan](two-tag-audio-plan.md) for the distinct matching and control windows.
