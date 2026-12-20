@@ -67,6 +67,7 @@ def load(folder, transfer):
             # rdata 1.1.0 gives POSIXct as Unix seconds, including fractions.
             time, z, strokes, buzz = g[fields].to_numpy(dtype=float, na_value=np.nan).T
             assert len(g) > 5 and np.all(np.diff(time) == 60)
+            assert np.all(np.diff(g.index) == 1)
             assert datetime.fromtimestamp(time[0], UTC).strftime("%j") == name[:3]
             use = g.use.to_numpy(dtype=bool)
             if group in STOP:
@@ -124,7 +125,7 @@ def cases(tags, groups, offset=0):
                                     repeat_row=A.row[j-1], hour=int(t // 3600),
                                     lag=round(t - A.time[j] - offset, 3),
                                     prior=d0, last=d1, change=change, repeat=int(A.buzz[j-1]),
-                                    y=reversal(d1, change), pre=pre, X=x))
+                                    y=reversal(d1, change), pre=pre, gap=gap, X=x))
                 drop["kept"] += 1
         assert sum(drop.values()) == sum(len(tags[n].time) for n in names)
         if not offset:
@@ -223,6 +224,29 @@ def rotations(df, w):
           np.quantile(draws, [.025, .5, .975]), ">= actual", hits, "tail", (hits+1)/2000)
 
 
+def matched(df):
+    """Disjoint, nearby contrasts without using either movement outcome to match."""
+    pairs = []
+    for _, g in df.groupby("B"):
+        edges = []
+        for a in g[g.repeat == 1].itertuples():
+            for b in g[g.repeat == 0].itertuples():
+                speed, minutes = abs(a.last - b.last), abs(a.row - b.row)
+                if a.last * b.last > 0 and minutes <= 30 and speed <= 10:
+                    edges.append((speed, minutes, a.row, b.row, a.Index, b.Index))
+        used = set()
+        for _, _, _, _, i, j in sorted(edges):
+            if i not in used and j not in used:
+                pairs.append((i, j))
+                used.update((i, j))
+    print("within 100 m vertically", int((df.gap.abs() <= 100).sum()))
+    print("matches (repeat, single)", dict(Counter((int(df.y[i]), int(df.y[j]))
+                                                   for i, j in pairs)))
+    df["matched_row"] = pd.Series(index=df.index, dtype="Int64")
+    for i, j in pairs:
+        df.loc[i, "matched_row"], df.loc[j, "matched_row"] = df.row[j], df.row[i]
+
+
 def report(df):
     for key, g in [*df.groupby("B"), *df.groupby("group"), ("all", df)]:
         w = weights(g)
@@ -253,6 +277,7 @@ def report(df):
                      ("not slowing", df[df["last"].abs() >= df.prior.abs()])]:
         print(label, len(v), "reversals", v.y.sum(), "gain", weights(v) @ v.gain)
     rotations(df, w)
+    matched(df)
 
 
 def main():

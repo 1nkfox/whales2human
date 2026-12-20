@@ -110,3 +110,22 @@ The two movement checks require same sign and nondecreasing absolute
 displacement respectively, each compared with the preceding minute.
 For clock checks reselect cases with shifted A timestamps, keeping
 training estimates fixed. Count rotation ties within 1e−12.
+
+## Development decision before transfer
+
+At [fe6dcc9](https://github.com/Waland2/whales2human/commit/fe6dcc9)
+the 178 training cases had only 17 reversals (6/88 repeat, 11/90
+single). In-sample log loss C .281093, F .290136, worse on all three
+groups. Rotation tail .990. Shifting A by +20 s flipped the gain.
+Keep the rule, thresholds and controls unchanged.
+
+With so few training events the absolute risks may transfer poorly.
+Add one diagnostic without a fitted model. Within B, pair a repeat
+with a nonrepeat in the same vertical direction within 30 minutes and
+10 m/min of the previous signed displacement. Use the closest in speed
+first, then closest in time, then repeat and nonrepeat R row names.
+Greedily take disjoint pairs. Show reversals only after repeats versus
+only after nonrepeats and all ties. This checks observable local
+movement, with no claim of full matching. Show the number within
+100 m of A vertically as a proximity diagnostic only. No change in
+selection or primary verdict.
