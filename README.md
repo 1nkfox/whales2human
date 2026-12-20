@@ -38,7 +38,7 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20 in [#29](https://github.com/DenisSergeevitch/whales2human/pull/29). No discovery changed. The [two-buoy test](theories/current/array-pace.md) lacked enough verified returns. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
+*Reviewed 2026-12-20 in [#37](https://github.com/DenisSergeevitch/whales2human/pull/37). No discovery changed. The [movement test](theories/current/entry-motion.md) was inconclusive. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
 
 *Reviewed 2026-12-20 in [PR #88](https://github.com/DenisSergeevitch/whales2human/pull/88). The [third-click test](theories/failed/third-click.md) leaves the four [launch findings](LOG.md#launch) unchanged.*
 

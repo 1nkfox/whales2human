@@ -62,7 +62,7 @@ Could the original failure be peculiar to those seven dates? We committed the [t
 
 | Recording date | Cases | History (ms) | With A3 | Repeat | Wins over history |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [12 Apr 2016](../../SOURCES.md#s88a-retagged-dialogues) | 22 | 36.56 | 35.86 | 18.62 | 10 |
+| [12 Apr 2016](../../SOURCES.md#s19a-retagged-deployment) | 22 | 36.56 | 35.86 | 18.62 | 10 |
 | [20 May 2018](../../SOURCES.md#s04-may-recordings) | 51 | 64.27 | 65.39 | 68.88 | 23 |
 | [23 May 2018](../../SOURCES.md#s04-may-recordings) | 33 | 24.46 | 25.18 | 31.63 | 14 |
 | [8 Jul 2023](../../SOURCES.md#s05-birth-encounter) | 644 | 53.53 | 50.17 | 48.37 | 371 |
