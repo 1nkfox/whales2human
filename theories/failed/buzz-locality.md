@@ -3,12 +3,12 @@
 T-273 · @Waland2 with OpenAI Codex · [#273](https://github.com/DenisSergeevitch/whales2human/pull/273)
 · [Plan](../../experiments/buzz-locality-plan.md) · [Replay](../../experiments/README.md#feeding-depth-and-the-next-buzz)
 
-**The minute-by-minute forecast failed.** On four Norwegian tag pairs,
-a second whale was more than twice as likely to start a rapid series
-of clicks when its depth was closer to where the first whale had
-buzzed. But the forecast lost to the second whale's own history.
-On **all four pairs** it did better when we hid the order of the
-first whale's buzzes inside short blocks and kept their counts.
+**The minute-by-minute forecast failed.** Across the test minutes,
+the second whale started a buzz more often when it was closer in depth
+to the first whale's earlier buzzes (25.9% vs 11.5%). Its own history
+gave a better forecast on average. On **all four pairs**, hiding the
+order of the first whale's marks inside short blocks while keeping
+their counts improved the two-whale forecast.
 
 A buzz here means a rapid increase in click rate associated with a
 possible prey capture attempt. We predict a marked start, with no
@@ -63,8 +63,9 @@ experiments. On the September 1–2 pair it ran the other way.
 | Sep 16 · 259a/b | 18/28 | 5/51 | .436236 | .449331 | .435031 | .439497 |
 | Equal experiments | | | **.392039** | **.400423** | **.396534** | **.401509** |
 
-All four passed the support floor. The update helped 526 minutes and
-hurt 311. It beat context on three pairs and beat assigning the same
+All four had ≥50 forecasts, ≥5 starts and both signs of *C*. Compared
+with context, the update helped 526 minutes and hurt 311.
+It beat context on three pairs and beat assigning the same
 number of marks to A's deepest minutes overall. But it saved **0.97%**
 against context and **lost 1.15%** against B alone. The
 [plan](https://github.com/Waland2/whales2human/commit/9b16dff04b36e80221d729218d12478715123091)
@@ -87,7 +88,7 @@ after 255c rows 15296–15315, yet a start followed. Conversely at 241b
 row 2427 one mark on 241a among rows 1069–1088 raised the forecast
 from .145 to .237 and a start followed.
 
-## How a convincing timing result disappeared
+## Why shifting marks gave two answers
 
 We rotated A's marks relative to its depth path, keeping the context
 forecast fixed. Each experiment used one shared offset for every
@@ -102,7 +103,7 @@ including the actual alignment.
 The first comparison often moves marks between busy and quiet blocks,
 contradicting activity summaries the baseline already knows. In the
 [second comparison](https://github.com/Waland2/whales2human/commit/157337bee3f58763113b2ebdff3229037d88b8e0),
-added after development **before** testing 2019, rotate within blocks
+added after development and **before** testing 2019, rotate within blocks
 of 5, 5, 5, 4 and 1 minutes. This fixes the latest flag. It can break
 runs at block edges. Both controls operate inside each rolling window
 and need not define a consistent replacement timeline across windows.
@@ -146,7 +147,9 @@ Seven of eight individual directions also preferred *M*. For recipient
 For [Isojunno, S148M](../../SOURCES.md#s148m-norwegian-minute-records)
 we held out each deployment group in turn. In the 2005 trio B = a,
 b, c used A = b, c, a respectively, so no B minute counted twice.
-The cue lost on all three. Of 8,000 rotations, 7,563 whole-window and
+The raw split was much smaller here, 44/296 (14.9%) with positive *C*
+against 52/364 (14.3%) with negative *C*. The cue lost on all three.
+Of 8,000 rotations, 7,563 whole-window and
 5,254 within blocks did as well. We then trained once on all 660
 minutes for 2019.
 
