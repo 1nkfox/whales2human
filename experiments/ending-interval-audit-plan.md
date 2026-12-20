@@ -186,3 +186,37 @@ where that one restriction alone rules out reaching half, and whether
 it also protects 80%. Use the same recursive check and independent
 calculation. This is post hoc prioritization for audio review. A short
 link is an annotation property; listening may leave its meaning open.
+
+## What if we use the two published timing rules?
+
+2026-12-21, after `4f1ccb2`. [#226](https://github.com/vezmenov/whales2human/blob/96148477563691255bff228b9b02aa65ccf084a7/theories/current/birth-layers.md)
+now reports 68/77 unchanged next rows under first-free assignment,
+49/77 under most recently freed. It counts 20/78 and 21/78 short
+links after hits, versus 15/77 supplied. I read the results and
+rules. These assignments also change track counts and segment totals.
+They lie outside our fixed-total experiment. Do they put
+[#167's matched score](https://github.com/zom-2018/whales2human/blob/64c6a04c0dcd1dda92169b8740ede5759dd11f24/experiments/moved-boundary-results.md)
+below 80% without choosing links to minimize it?
+
+I expect both to fall below 80%. A fall in expected hits from
+repeated peers could offset lost forecast hits. Keep the 600 ms
+cutoff and the same launch forecasts and peers. Show both contributions
+and line numbers for every change. Keep the scores even if opposed.
+
+1. Reconstruct the two rules in start then file order within segment.
+   Reuse a track if its last end is no later than the new start; take
+   the lowest available number or the latest such end with ties to
+   the lowest number. Otherwise create the next number. Check #226's
+   follow-up counts on positive intervals, including losses at ties.
+2. Score each using #167's recursive joins (each additional call must
+   start after the forecast; include touching endpoints). Repeat
+   breaking links at zero as in #226's lag counts. Account for all 84
+   forecasts and 211 peer uses, including each row's own contribution
+   and repeated use as a peer. Check both ratios against 80% and half.
+3. Omit each segment and its peer rows in turn, rebuilding the nearest
+   peer lists for all three readings before scoring. Report the range,
+   any undefined ratios, and omission of CETI23-292 specifically:
+   #226 locates eight of its nine first-free changes there. Verify the
+   assignments and scores separately. Same S05 encounter, exploratory,
+   no independent validation of any track or change to the no-verdict
+   decision. A failure to match a prerequisite leaves this open.
