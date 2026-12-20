@@ -1693,3 +1693,14 @@ bounded codas and unique hit targets before any boundary filter, then
 observed / mean shifted counts. Expect 107 / 74.705 overall, 44 / 32.430
 adjacent by onset and 59 / 42.035 by end. The last lines show ranges
 when omitting one date or recording.
+
+## T-259
+
+[Does a long first gap in a coda invite a reply?](../theories/failed/opening-pause-invites.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
+
+```sh
+python3 -I experiments/opening_pause_invites.py "$D/S01/sperm-whale-dialogues.csv" --power
+python3 -I experiments/opening_pause_invites_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect an equal-date gain of **−0.00062** (4/7 dates), p = 0.9431, verdict `FAIL`, and −0.00014 on the later dates. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
