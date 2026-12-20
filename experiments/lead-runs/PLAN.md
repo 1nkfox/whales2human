@@ -138,3 +138,20 @@ Report stricter global uniqueness separately. Inspect shorter and longer
 chains with the same rules as diagnostics. No retiming by alignment to
 the desired answer. A second independent rendering of an annotation
 table or a label in a different table is not a different hydrophone.
+
+## Inventory before scoring
+
+3,933 S19A rows. A shortened REC label combines 838 rows on 2015-03-02.
+Five blocks have at least one tied timestamp, including one 37-row
+Pinchy block. Thirteen rows have invalid gaps and one has 54 clicks
+beyond the available columns. For the main calculation reject a tied REC
+then split at incomplete or nonpositive ICI. For sensitivity split at
+each tied group instead, never connect over any member. Show onset-only
+sensitivity using valid first times with any n>=2. Cross-check one view
+of S01 selected by the same fixed S19A tags. Screen repeat periods by
+using the immediately preceding same-role onset for each (the AB to BA
+intervals) and comparing their next two projected start orders with
+the leader in pair 2. Count a projected tie as failure to remain ahead.
+For every three- and four-pair window, display early failures and
+censoring separately. Shift null seed 51220, score whenever any paired
+continuation exists, and distinguish draws supporting all observed dates.
