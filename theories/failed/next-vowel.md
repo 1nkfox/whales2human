@@ -11,7 +11,7 @@ persistent local pattern.
 
 ## What was predicted
 
-[Beguš et al.](../../SOURCES.md#s56b-spectral-labels) describe two patterns in
+[Beguš et al.](../../SOURCES.md#s58b-spectral-labels) describe two patterns in
 the frequency spectrum of a group of clicks, or coda. They call the pattern
 with one prominent band *a* and the one with two *i*. These are acoustic
 labels. The authors found *i* more often in some rhythms than others within
@@ -78,7 +78,7 @@ about what predicts a switch.
 
 ## Could it transfer to April 12, 2016?
 
-**Unknown.** This [additional recording](../../SOURCES.md#s56a-dialogue-timings)
+**Unknown.** This [additional recording](../../SOURCES.md#s19a-retagged-deployment)
 is absent from [S01](../../SOURCES.md#s01-dominica-dialogues). We
 [froze the code](https://github.com/DenisSamilton/whales2human/commit/772acc3c9e65f3be9c6eb50ed785f81c596f9efa)
 before checking it. All 47 focal IDs joined, but every manual label was blank.
@@ -104,8 +104,8 @@ scores are undefined. Treat this date as examined.
 
 ## Sample and checks
 
-We combined [Assayag et al.](../../SOURCES.md#s56a-dialogue-timings) timing
-and focal flags, [Beguš et al.](../../SOURCES.md#s56b-spectral-labels)
+We combined [Assayag et al.](../../SOURCES.md#s19a-retagged-deployment) timing
+and focal flags, [Beguš et al.](../../SOURCES.md#s58b-spectral-labels)
 spectral judgments and [Jacobs et al.](../../SOURCES.md#s06-depth-and-posture)
 pressure and pitch on one tag per [development date](../../experiments/README.md#which-recordings-count).
 All six previously scored later dates stayed out. Of 2,462 calls (14,007

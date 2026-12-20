@@ -7,6 +7,7 @@ from bisect import bisect_left
 from collections import Counter, defaultdict
 from dataclasses import dataclass, replace
 from decimal import Decimal
+from functools import cache
 from itertools import accumulate, product
 from pathlib import Path
 
@@ -26,9 +27,22 @@ SECOND = 10**9
 MILLISECOND = 10**6
 
 
+@cache
+def input_hashes():
+    """Combine the launch checksums and the four extra T-56 inputs once."""
+    hashes = {}
+    for manifest in ("inputs.sha256", "vowel.sha256"):
+        with Path(__file__).with_name(manifest).open(encoding="utf-8") as entries:
+            for line in entries:
+                digest, name = line.split()
+                if name in hashes:
+                    raise ValueError(f"Duplicate checksum entry for {name}")
+                hashes[name] = digest
+    return hashes
+
+
 def verified(root, relative):
-    inventory = Path(__file__).with_name("inputs.sha256").read_text(encoding="utf-8")
-    hashes = {name: digest for digest, name in map(str.split, inventory.splitlines())}
+    hashes = input_hashes()
     path = root / relative
     with path.open("rb") as stream:
         if hashlib.file_digest(stream, "sha256").hexdigest() != hashes[relative]:
