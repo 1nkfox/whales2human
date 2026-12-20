@@ -38,10 +38,11 @@ def possible(call, offset, radius, trace):
     return tuple(int(np.any(m)) for m in (covered, clear, onset))
 
 
-def opportunities(source, other, offset, calls, pairs, col, src, trace):
+def opportunities(source, other, offset, calls, starts, pairs, col, src, trace, details):
     """Scan virtual first clicks, then count distinct beginnings of sustained runs."""
-    starts = [p[1-col].times[0] for p in pairs]
+    anchors = [p[1-col].times[0] for p in pairs]
     wearers = sorted(x.times[0]+offset for x in calls if x.wearer)
+    either = [t+offset for t in starts[source]] + starts[other]
     size, bad, deep, veto, run = trace
     src_bad = prefix(~np.isfinite(src).all(axis=0))
     blocks = np.flatnonzero(np.diff(run))
@@ -54,14 +55,23 @@ def opportunities(source, other, offset, calls, pairs, col, src, trace):
                  & (deep[b+1] == deep[a]) & (veto[b+1] == veto[a-50]))
         for span in ("all","between"):
             if span == "between":
-                valid &= (a/10 >= min(starts)) & (a/10 <= max(starts))
+                valid &= (a/10 >= min(anchors)) & (a/10 <= max(anchors))
             first = a[valid & (run[b+301] > run[b+1])]
             events = [j for j in beginnings if
                       first.searchsorted(j-duration) > first.searchsorted(j-duration-300)]
             assert bool(events) == bool(len(first))
-            distance = min((np.min(abs(first/10-x)) for x in wearers), default=None) if events else None
+            def distance(onsets):
+                if not events:
+                    return "-"
+                return round(min(float(np.min(abs(first/10-x))) for x in onsets), 4)
             print("motion", source, other, span, duration/10, int(valid.sum()), len(first),
-                  len(events), first[0]/10 if events else "-", round(distance,4) if events else "-")
+                  len(events), first[0]/10 if events else "-", distance(wearers), distance(either))
+            if details and span == "between":
+                for j in events:
+                    hits = first[(first+duration < j) & (first+duration+300 >= j)]
+                    for part in np.split(hits, 1+np.flatnonzero(np.diff(hits) > 1)):
+                        print("inspect", source, other, duration/10, j/10, part[0]/10,
+                              part[-1]/10, (part[0]-10*offset)/10, (part[-1]-10*offset)/10)
 
 
 def audit(root, details):
@@ -73,7 +83,9 @@ def audit(root, details):
         for r in csv.DictReader(f):
             starts[r["REC"][2:6]].append(float(r["TsTo"]))
     records = []
-    print("motion source other span seconds clear_ticks positive_ticks runs first_s nearest_s")
+    if details:
+        print("inspect source other seconds run_s other_from other_to source_from source_to")
+    print("motion source other span seconds clear_ticks positive_ticks runs first_s wearer_s either_s")
     for a,b in sorted({tuple(sorted([x.tag,y.tag])) for x,y in links}):
         bins = defaultdict(list)
         for x,y in product(calls[a], calls[b]):
@@ -88,7 +100,7 @@ def audit(root, details):
             src = test.movement(root,source)
             dest = test.movement(root,other)
             trace = bounds(dest)
-            opportunities(source, other, offset, calls[source], pairs, col, src, trace)
+            opportunities(source, other, offset, calls[source], starts, pairs, col, src, trace, details)
             for x in calls[source]:
                 if not x.wearer:
                     continue

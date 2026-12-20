@@ -124,6 +124,26 @@ windows. Each detail row lists caller and listener tags, their S01 rows
 depth (m), speed (m/s), pitch (degrees) for each tag at its first click.
 Each section names its filter or time shift. A 0/0 means no opportunity.
 
+The [coverage audit](paired-coverage-plan.md) and [sensor scan](paired-time-plan.md)
+use the same files. We also verified this replay on Python 3.12.14,
+NumPy 2.3.5 and SciPy 1.17.0.
+
+```sh
+python3 -IB experiments/paired_coverage.py "$D" --details
+```
+
+For each timing radius, `bracket 0` covers all 385 wearer openings.
+`bracket 1` restricts the source to the span of matched starts. The
+categories are original links kept, disputed credits or competing
+clicks, a nearby start without a matching opening, and no nearby start.
+At ±1 s expect 317 covered, 85 possibly clear and zero possible onsets.
+In the separate motion scan `between` restricts the other tag to the
+span of its matched starts. `inspect` lists the run start on that tag
+and each inclusive interval of hypothetical first clicks in seconds
+on both tag clocks. The source times use the rounded offset. Multiple
+intervals may predict one run. These are targets for checking original
+recordings. No sound is imputed.
+
 ## Paired starts
 
 ```sh

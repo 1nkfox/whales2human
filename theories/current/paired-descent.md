@@ -141,4 +141,51 @@ same records. The next test needs new pairs recorded **before** either
 whale turns, independent source checks from the audio, synchronized
 movement and enough fast and slow examples on the same dates.
 
+## What did the two-tag requirement leave out?
+
+Could a missing annotation on the second tag hide all the useful
+examples? In this [exploratory check](../../experiments/paired-coverage-plan.md),
+start from **every wearer-labelled opening** on the six anchored
+instruments in S01. Of 385, we kept 97. Another 107 had conflicting
+credits or competing clicks, 34 had an onset within half a second
+of the projected time but no matching opening, and 147 had no such
+onset. Counting in both directions can count one sound twice.
+
+Give every one of the 385 a chance on the other tag. Ignore the
+second annotation, source disputes, spacing between forecasts and
+matching to controls. Shift by the modal whole-second offset and
+let clicks one and five each move up to one more second independently,
+in order. Even choose the timing after seeing both traces. Keep the
+original S06 coverage, shallow depth, motion and follow-up checks.
+
+| Date and tags | Wearer openings | Covered | Could qualify, fast / slow | Possible positive |
+|---|---:|---:|---:|---:|
+| 29 Apr 2014 · 119a/b | 111 | 111 | 0 / 5 | 0 |
+| 19 Mar 2015 · 078a/c | 93 | 74 | 7 / 39 | 0 |
+| 31 Mar 2015 · 090a/b | 181 | 132 | 0 / 34 | 0 |
+
+Even at ±2 s the 85 possible openings rise only to 91, still with
+zero qualifying runs. All seven potentially eligible fast openings
+are on March 19. **Recovering marks only on the second tag cannot
+meet the original comparison minimum under these assumptions.**
+We cannot bound missing series on the source tag, the 68 uncovered
+openings, unanchored pairs or larger clock errors.
+
+We then [searched the movement traces first](../../experiments/paired-time-plan.md).
+Between the first and last matched starts, slide a hypothetical 0.4 s
+opening through every sensor tick. The original checks could have
+captured one run each on 119a and 119b, six on 090a, four on 090b
+and none on 078a/c. The 0.8 s check gives the same counts. These
+are per-instrument opportunities and can include a shared dive.
+Across both scans the closest annotated start of **any** role or
+length on either tag was still 41.0 s away on these nominal clocks.
+An independent search backward from sustained runs confirmed the
+counts and distances.
+
+For example, check 119b at **2,507.1–2,530.9 s** and 119a at
+**4,377.1–4,400.9 s** for the same interval. A 0.4 s opening there
+could precede the run beginning at 2,537.5 s on 119b. Continuous
+audio and independent annotation could distinguish missing calls
+from quiet water. The timing gap alone cannot.
+
 [Replay and inputs](../../experiments/README.md#paired-descent) · [Log](../../LOG.md#contributions) · [PR #14](https://github.com/DenisSergeevitch/whales2human/pull/14)
