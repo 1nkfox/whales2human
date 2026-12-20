@@ -1,5 +1,6 @@
 """T-366. Check a --details stream and bound savings over cue reassignments."""
 
+import argparse
 import csv
 import hashlib
 import sys
@@ -46,27 +47,44 @@ def saving(y, p, x):
     return y*x - log2(1-p+p*2**x)
 
 
-def audit(root, lines):
+def audit(root, lines, as_released):
     data = read(root/"dswp-2014-2016-retagged-maor-2025.csv",
                 "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856")
     old = read(root/"S01/sperm-whale-dialogues.csv",
                "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2")
-    pairs = {(i, j) for _, i, j in consecutive(data)}
     original = defaultdict(list)
+    if not as_released:
+        # Rebuild section membership from disjoint S01 ranges, not the scoring join.
+        spans = defaultdict(list)
+        for r in old.values():
+            if r["REC"] in {"sw061b002", "sw061b003", "sw061b004"}:
+                spans[r["REC"]].append(Decimal(r["TsTo"]))
+        for r in data.values():
+            if r["REC"] == "sw061b00":
+                t = Decimal(r["TsTo"])
+                r["REC"], = [k for k, times in spans.items()
+                              if min(times)-Decimal(".0001") <= t <= max(times)+Decimal(".0001")]
+    pairs = {(i, j) for _, i, j in consecutive(data)}
     for rec, i, j in consecutive(old):
         original[rec].append((old[i], old[j]))
     result = defaultdict(lambda: defaultdict(list))
     seen = set()
+    expected = None
     for line in lines:
+        if line.startswith("mean "):
+            if expected is not None:
+                raise ValueError("Audit one run at a time")
+            expected = int(line.split()[1])
         if not line.startswith("turn "):
             continue
-        _, tag, i, j, y, delay, _, p, q, gain = line.split()
+        _, tag, i, j, y, delay, offset, p, q, gain = line.split()
         i, j, y, p = int(i), int(j), int(y), float(p)
         a, b = data[i], data[j]
         g = prefix(a)
         x = float((g[0]-g[2])/(g[0]+g[2])) * (-1 if tag == "103a" else 1)
         lag = Decimal(b["TsTo"]) - Decimal(a["TsTo"]) - sum(g)
         if (i in seen or (i, j) not in pairs or a["Tag"] != "sw"+tag
+                or abs(float(offset)-x) > 1e-10
                 or a["Focal"] != "0.0" or float(b["Focal"]) != y
                 or not Decimal(".1") < lag <= 6 or abs(lag-Decimal(delay)) > Decimal("1e-7")
                 or not isclose(float(q), p*2**x/(1-p+p*2**x), abs_tol=1e-10)
@@ -74,8 +92,8 @@ def audit(root, lines):
             raise ValueError(f"Check source pair {i}, {j}")
         seen.add(i)
         result[tag][a["REC"]].append((y, p, x, agrees((a, b), original)))
-    if not seen:
-        raise ValueError("Pipe the output of local_turn.py with --details")
+    if not seen or len(seen) != expected:
+        raise ValueError("Pipe the complete output of local_turn.py with --details")
     return result
 
 
@@ -115,4 +133,8 @@ def report(data):
 
 
 if __name__ == "__main__":
-    report(audit(Path(sys.argv[1]), sys.stdin))
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("root", type=Path)
+    cli.add_argument("--as-released", action="store_true")
+    args = cli.parse_args()
+    report(audit(args.root, sys.stdin, args.as_released))

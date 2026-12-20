@@ -4,7 +4,7 @@ import argparse
 import csv
 import hashlib
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime
 from itertools import accumulate, combinations, groupby
 from math import log
@@ -121,7 +121,7 @@ def disputed(calls):
     return bad
 
 
-def sources(root, tags, lookup):
+def sources(root, tags, lookup, as_released):
     days = {t[:3] for t in tags}
     old = [parse(i, r, True) for i, r in rows(root, "S01/sperm-whale-dialogues.csv")
            if r["REC"][2:5] in days]
@@ -155,12 +155,17 @@ def sources(root, tags, lookup):
     for c in all_calls:
         if c.tag not in tags:
             continue
-        by_tag[c.tag].append(c)
         a = audit[c.tag]
         if not c.valid:
             bad.add(c.row)
             a["invalid"] += 1
         matches = [p for p in streams[c.tag] if abs(p.start - c.start) <= MS//10]
+        if c.rec == "sw061b00" and not as_released:
+            # A tied start may have two labels but must identify a single REC.
+            rec, = {p.rec for p in matches}
+            c = replace(c, rec=rec)
+            a[rec] += 1
+        by_tag[c.tag].append(c)
         if len(matches) == 1:
             a["matched"] += 1
             if c.b != matches[0].b:
@@ -259,12 +264,12 @@ def choose(group, j, bad, motion, name):
                 contrast(g), int(nxt.b), data, rhythm)
 
 
-def trials(root, transfer, details):
+def trials(root, transfer, details, as_released=False):
     lookup = catalogue(root)
     tags = [tag for tag in VIEWS if transfer or tag != TRANSFER]
     selected = []
     total = Counter()
-    for tag, name, calls, bad in sources(root, tags, lookup):
+    for tag, name, calls, bad in sources(root, tags, lookup, as_released):
         motion = sensors(root, tag)
         count = Counter(rows=len(calls), marks=sum(len(c.marks) for c in calls))
         calls.sort(key=lambda c: (c.rec, c.start, c.row))
@@ -432,6 +437,7 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("root", type=Path)
     cli.add_argument("--details", action="store_true")
+    cli.add_argument("--as-released", action="store_true", help="keep the truncated sw061b00 REC")
     cli.add_argument("--transfer", action="store_true", help="score only 103a, trained on development")
     args = cli.parse_args()
-    run(trials(args.root, args.transfer, args.details), args.transfer, args.details)
+    run(trials(args.root, args.transfer, args.details, args.as_released), args.transfer, args.details)
