@@ -31,15 +31,28 @@ The 26 dives with unequal surroundings contribute **15 vs 4**. The other 55 cont
 
 The [WhAM release](../../SOURCES.md#s07-wham-clips) contains selected excerpts without per-file recorder IDs. We inferred placements by timing, shared waveform samples and [published click spectra](../../SOURCES.md#s2b-click-spectra). The [47-file index](../../experiments/recipient/wham.csv) points to **061b on 2 March 2015**. All times below are estimated on the recorder clock. Overlapping excerpts count once.
 
-| Interval | Union of recovered audio | In the depth comparison |
+| Interval | Union within interval (47-file index) | In the depth comparison |
 | --- | ---: | ---: |
 | R029, 396.50–606.50 s | 26.41 s | 7.01 of 42 s on descent |
 | R030, 4,175.20–4,385.20 s | 12.69 s | 0 of 39 s on descent |
-| Ascent of the R030 dive, 7,247.70–7,307.70 s | 17.88 s in this minute | 17.88 of 39 s on ascent |
+| Ascent of the R030 dive, 7,247.70–7,307.70 s | 19.95 s in this minute | 17.88 of 39 s on ascent |
 
 The first two rows give **39.10 s of 28,583.4 s** in the 134 broad windows. The return in the third row falls outside them. The last column gives **24.89 s of 6,924 s** on two already positive sides of *different* dives. Neither a whole pair nor a single complete 70 s review clip was recovered. Extra calls in this material cannot turn any unmarked ascent positive.
 
 Individual spectra corroborate the first five clicks of nine series in those seconds. The [S01](../../SOURCES.md#s01-dominica-dialogues) rows are 57, 58, 59 and 61 down, and 208, 209, 210, 212 and 214 up. Files 1262 and 1273 share row 61. A separate check hid each of 14 marked series in turn. The main peak detector recovered all five times in 11 cases, but only six as consecutive peaks. A looser threshold produced four overlapping candidates on one already marked ascent. Repeated pulses and echoes remain plausible. We assigned no new labels. This selected material cannot calibrate sensitivity in unmarked audio.
+
+### Recheck the two intersections
+
+[The independent check by abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/2#issuecomment-7892248865) reproduced the 47 proposed placements to within one sample. [The follow-up](https://github.com/DenisSergeevitch/whales2human/pull/2#issuecomment-7892604242) caught a duplicated value in the ascent row. The ten indexed WAVs cover 19.9498584 s of that minute before depth matching. The earlier table put the matched duration in both columns.
+
+To check the last column from [wham.csv](../../experiments/recipient/wham.csv) alone, merge overlapping intervals on 061b, then intersect them with these half-open intervals in recorder seconds. They come from the two matched jobs in the original pressure replay. They reveal no new ratings.
+
+| Job | Retained intervals | Covered seconds |
+| --- | --- | ---: |
+| W0270 · R029 descent | [499.80, 541.80) | 7.0090667 |
+| W0124 · R030 ascent | [7263.70, 7270.70), [7271.70, 7277.70), [7278.70, 7291.70), [7292.70, 7299.70), [7301.70, 7307.70) | 17.8844834 |
+
+Together these yield **24.8935501 s**. This arithmetic checks the intersection given the pressure-derived intervals. It cannot establish the absolute clock alignment, find omitted WAVs or measure silence.
 
 ## What a blind check could settle
 
