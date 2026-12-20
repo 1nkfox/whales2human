@@ -202,13 +202,16 @@ def report(name, cases):
 
 def run(tables, label, details=False, near=False, baseline_only=False, **options):
     records = align(tables, **options)
+    if label == "main":
+        latest = {v.key: v.frac for group in align(tables, last=True).values() for v in group}
     results, drops = [], []
     for pair in WINDOWS:
         linked, counts = forecast(records, pair, baseline_only)
         rows = [c for c, reason in linked if reason == "usable"
                 and (not near or abs(c.recent.depth - c.donor.depth) <= 100)]
         if label == "main":
-            print(pair, dict(counts))
+            print(pair, dict(counts), "target peak ties",
+                  sum(c.target.frac != latest[c.target.key] for c in rows))
             if details:
                 print("window older recent donor target lag_s history% adjusted%",
                       "observed% errors(history adjusted last opposite midpoint)")
