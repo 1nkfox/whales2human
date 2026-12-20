@@ -188,8 +188,9 @@ class Case(NamedTuple):
     both: list
 
 
-def cases(data, day, low, high, lag, sessions):
+def cases(data, day, low, high, lag, sessions, offset=0):
     for k, j in ("ab", "ba"):
+        shift = 1000 * (offset if k == "a" else -offset)
         callers, recipients = data[day+k], data[day+j]
         at = [r.start for r in callers]
         bt = [r.start for r in recipients]
@@ -199,6 +200,8 @@ def cases(data, day, low, high, lag, sessions):
                 continue
             a = callers[i]
             if not (a.kind == "RC" and low <= a.start <= s-5000 and s < a.stop):
+                continue
+            if a.start + shift < low or max(s, s + shift) + 7000 > high:
                 continue
             buzz = 0
             if a.stop <= s+5000:
@@ -219,7 +222,7 @@ def cases(data, day, low, high, lag, sessions):
                 delay = round(distance / 1500)
             else:
                 delay = lag
-            t = s + 7000 + delay * 1000
+            t = s + shift + 7000 + delay * 1000
             pos = bisect_right(bt, t) - 1
             if t + 5000 > high or pos < 0:
                 continue
@@ -320,28 +323,62 @@ def detections(path, data):
     return counts
 
 
-def within_pair(data, day, delay, rows, both, early_hits):
+def cells_for(rows, events, delay, offset=0):
+    def band(e, now):
+        age = sum(now - e.start >= t for t in (15000, 30000, 60000, 120000))
+        return age, int(e.depth // 200)
+
+    cells = defaultdict(list)
+    for c in rows:
+        tag, t, b, a, cue, y = c.key
+        shift = offset if tag.endswith("b") else -offset
+        s = t - (7 + delay + shift) * 1000
+        key = tag, band(events[a], s), band(events[b], t), *c.own[-2:]
+        cells[key].append((t // 3600000, b, bool(cue), y))
+    return [cell for cell in cells.values() if len({v[2] for v in cell}) == 2]
+
+
+def contrast(cells, day=None, skip=None, hour=None):
+    """Compare like cells with each label receiving the same total weight."""
+    totals = np.zeros(2)
+    n = np.zeros((2, 2), int)
+    mass = 0
+    for cell in cells:
+        ys = [[y for h, b, cue, y in cell if b != skip and h != hour and cue == flag]
+              for flag in (False, True)]
+        m, k = map(len, ys)
+        if not m or not k:
+            continue
+        w = m * k / (m + k)
+        mass += w
+        for j, outcomes in enumerate(ys):
+            n[j] += (sum(outcomes), len(outcomes))
+            totals[j] += w * sum(outcomes) / len(outcomes)
+    rates = totals / mass if mass else np.full(2, np.nan)
+    if day:
+        print("matched", day, "cells/B", len(cells), len({v[1] for c in cells for v in c}),
+              "controls then warnings", n.tolist(), "rates", rates, "delta", rates[1] - rates[0])
+    hits, warned = n[1]
+    supported = hits >= 3 and warned - hits >= 30 and n[0, 1] >= 30
+    return rates[1] - rates[0], supported
+
+
+def within_pair(data, day, delay, rows, both, early_hits, lo, hi, sessions):
     """Post hoc comparisons. Never modify the training rows or predictions."""
     events = {m.row: m for seq in data.values() for m in seq}
     to_buzz = {m.row for seq in data.values() for m, n in zip(seq, seq[1:])
                if n.kind == "BUZZ" and 0 <= n.start - m.stop <= 1000}
-    ended = [(b, a) for c in rows for _, _, b, a, cue, y in [c.key] if cue and y]
+    ended = [(b, a) for _, _, b, a, cue, y in (c.key for c in rows) if cue and y]
     for label, links in (("short", early_hits), ("delayed", ended)):
         print("end_type", day, label, "ends/to_B_buzz/pass_RC", len(links),
               sum(b in to_buzz for b, a in links),
               sum(events[b].regular_screen and (a is None or events[a].regular_screen)
                   for b, a in links))
 
-    def band(e, now):
-        age = sum(now - e.start >= t for t in (15000, 30000, 60000, 120000))
-        return age, int(e.depth // 200)
-
-    cells = defaultdict(list)
     same, arrived = set(), set()
     for i, c in enumerate(rows):
         tag, t, b, a, cue, y = c.key
         s = t - (7 + delay) * 1000
-        cells[tag, band(events[a], s), band(events[b], t), *c.own[-2:]].append(c.key)
         if cue and events[b].start <= s - 5000:
             same.add(i)
         if cue and chord(events[cue], events[b]) / 1500 <= (t - events[cue].start) / 1000:
@@ -350,35 +387,29 @@ def within_pair(data, day, delay, rows, both, early_hits):
         loc = sorted(ix)
         if loc:
             calibration(day, label, [rows[i] for i in loc], both[loc])
+    for tag in "ab":
+        kept = sorted(i for i in same & arrived if rows[i].key[0] == day + tag)
+        if kept:
+            calibration(day+tag, "both_tag", [rows[i] for i in kept], both[kept])
 
-    def contrast(skip=None):
-        totals = np.zeros(2)
-        n = np.zeros((2, 2), int)
-        ids = set()
-        mass = groups = 0
-        for cell in cells.values():
-            ys = [[v[-1] for v in cell if v[2] != skip and bool(v[4]) == flag]
-                  for flag in (False, True)]
-            m, k = map(len, ys)
-            if not m or not k:
-                continue
-            groups += 1
-            ids.update(v[2] for v in cell if v[2] != skip)
-            w = m * k / (m + k)
-            mass += w
-            for j, outcomes in enumerate(ys):
-                n[j] += (sum(outcomes), len(outcomes))
-                totals[j] += w * sum(outcomes) / len(outcomes)
-        rates = totals / mass if mass else np.full(2, np.nan)
-        if skip is None:
-            print("matched", day, "cells/B", groups, len(ids), "controls then warnings",
-                  n.tolist(), "rates", rates, "delta", rates[1] - rates[0])
-        return rates[1] - rates[0], ids
-
-    _, ids = contrast()
-    drops = [contrast(k)[0] for k in ids]
-    if drops:
-        print("matched_omit_B", day, len(drops), min(drops), max(drops))
+    cells = cells_for(rows, events, delay)
+    actual, _ = contrast(cells, day)
+    ids = {v[1] for cell in cells for v in cell}
+    hours = {v[0] for cell in cells for v in cell}
+    for label, drops in (("B", [contrast(cells, skip=k)[0] for k in ids]),
+                         ("hour", [contrast(cells, hour=k)[0] for k in hours])):
+        print("matched_omit_" + label, day, len(drops), min(drops), max(drops))
+    before = cases(data, day, lo, hi, -12, sessions)
+    contrast(cells_for(before, events, -12), day + "_before")
+    null = []
+    for dx in range(-300, 301, 5):
+        if dx:
+            shifted = cases(data, day, lo, hi, delay, sessions, dx)
+            null.append(contrast(cells_for(shifted, events, delay, dx)))
+    assert all(math.isfinite(z) for z, ok in null)
+    print("matched_shifts", day, "at_least/N/support/median",
+          sum(z >= actual - 1e-12 for z, ok in null), len(null),
+          sum(ok for z, ok in null), np.median([z for z, ok in null]))
 
 
 def main(path, sheet, detail, clicks):
@@ -408,7 +439,7 @@ def main(path, sheet, detail, clicks):
                     print("opening", k, group, status)
             print("detections", day, label, sum(counted[k].sum() for k in keys), dict(classes))
 
-    records, varied, early_ends = {}, {}, {}
+    records, varied, early_ends, settings = {}, {}, {}, {}
     for day, low, high, delay, sessions in [
         ("182", "17:17:16", "30:00:52", 30, [("22:18:00", "22:58:01"),
           ("24:54:00", "25:34:01"), ("27:28:00", "28:08:19"), ("29:39:00", "30:19:01")]),
@@ -416,6 +447,7 @@ def main(path, sheet, detail, clicks):
           ("32:32:00", "33:12:01"), ("34:33:00", "35:13:19"), ("36:37:00", "37:17:01")])
     ]:
         lo, hi = 1000*sec(low), 1000*sec(high)
+        settings[day] = delay, lo, hi, sessions
         early_ends[day] = [(b, None) for tag, b, _, buzz, _, hit in matches_seen
                            if tag[:3] == day and buzz and hit]
         timing(data, day, lo, hi, starts, fast, three, matches_seen, paths)
@@ -449,7 +481,8 @@ def main(path, sheet, detail, clicks):
             calibration(day, "rapid", how_many, fit(how_many))
         calibration(day, "local_delay", varied[day], fit(varied[day]))
         support(data, day, train, test, both)
-        within_pair(data, day, 30 if day == "182" else 38, test, both, early_ends[day])
+        delay, lo, hi, sessions = settings[day]
+        within_pair(data, day, delay, test, both, early_ends[day], lo, hi, sessions)
     assert not forecasts
 
 

@@ -246,3 +246,19 @@ t = s−5. Count shifts reaching the observed difference. Report
 sensitivity to deleting each hour of decisions, and the same-train
 plus arrival subset by recipient. These are checks on a post hoc
 contrast. Regardless of their outcome the primary rule stays retired.
+
+39/120 and 51/120 shifts reached the observed differences. The
+pre-switch differences were larger on both dates (+2.66 and +5.14
+points). Deleting an hour left the nominal contrasts positive.
+In the small same-train plus arrival subset the gain has opposite
+signs between recipients on each date. A separate local recount
+using the original scorer's decisions and exact fractional weights
+recovered both contrasts, pre-switch comparisons and shift counts.
+
+**Decision.** Retire the five-point warning and the immediate
+response reading conditional on the path estimates. Stop here.
+The two dates have been used throughout. A new prediction would
+need new observations. To document coverage, list missing position
+IDs and count the openings overlapping active runs, since the
+[S299R methods](../../SOURCES.md#s299r-regular-search-trains)
+warn of detector problems during sonar. No exclusions or new fits.
