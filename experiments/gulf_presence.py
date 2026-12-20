@@ -47,6 +47,11 @@ def means(d, vals):
     return np.bincount(j, vals)/np.bincount(j)
 
 
+def mid_warnings(eligible, a, middle, run):
+    ix = np.flatnonzero(eligible & ~a & ~np.roll(a, 1) & middle & ~np.roll(middle, 1))
+    return ix[np.unique(run[ix], return_index=True)[1]]
+
+
 def context(site, day, slot, count, code, full, later, reverse=False, zeros=False):
     year = day//10000
     delta = -1 if reverse else 1
@@ -107,6 +112,18 @@ def context(site, day, slot, count, code, full, later, reverse=False, zeros=Fals
           (test & history & a).sum(), (eligible & a).sum(), len(first), len(w))
     print("all", len(ix), "breaks", y[ix].sum(), "dates", len(np.unique(day[ix])),
           "errors", score(ix, (0, .1*flag, .1, -.1*flag)))
+    both = test & valid & b & a
+    print("joint with <2, <4 counts, smallest", (both & (count < 2)).sum(),
+          (both & (count < 4)).sum(), int(min(count[both], default=0)))
+    for i in np.flatnonzero(both & (count < 4))[:3]:
+        print("few", SITES[site[i]], day[i], slot[i], count[i], code[i])
+    print("all mixed, <two marks per group")
+    for value in (3, 5, 6, 7):
+        multi = test & valid & (code == value)
+        print(value, multi.sum(), (multi & (count < 2*value.bit_count())).sum())
+    report("retained slow", w[a[w+1]])
+    report("lost slow", w[~a[w+1]])
+    report("middle entry", mid_warnings(eligible, a, middle, run))
     for k in sorted(set(year[test])):
         report(str(k), w[year[w] == k])
     for k, label in enumerate(SITES):
