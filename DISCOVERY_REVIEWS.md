@@ -74,4 +74,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#199](https://github.com/DenisSergeevitch/whales2human/pull/199). No discovery changed. [Giving the nearer companion a 10 m advantage](theories/failed/trio-choice.md) after a feeding mark raised error in both trios despite beating the average shifted forecast.*
 
+*Reviewed 2026-12-20 in [#213](https://github.com/DenisSergeevitch/whales2human/pull/213). No discovery changed. [Adjacent starts](theories/failed/next-turn.md) accounted for 35.8% of the delayed excess from onset and 52.5% from the last click. The latter fell below half without two disputed sheets.*
+
 *Reviewed 2026-12-20 in [#288](https://github.com/DenisSergeevitch/whales2human/pull/288). No discovery changed. [Adult echolocation](theories/failed/calf-contact.md) worsened the fixed contact forecast for both test calves. This tests a different outcome from the caller's dive.*
