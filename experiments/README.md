@@ -52,6 +52,20 @@ The [Dominica dialogue file](../SOURCES.md#s01-dominica-dialogues) has 13 dates.
 
 One event can appear on multiple tags. W01 keeps the first view of equal-length Dominica or May sequences whose gaps differ by less than 2 ms on different recorders that day. A study assigning calls to wearers must instead exclude disputed credits. Never count multiple views as independent evidence. The dialogue table is a partial annotation. An empty interval cannot establish silence.
 
+## Next-role forecast
+
+[T02](../theories/failed/next-role.md) uses the same [S01](../SOURCES.md#s01-dominica-dialogues) CSV and the seven development dates described above. The six later dates remain excluded. The [frozen plan](next-role-plan.md) defines the cue, four-second horizon, history features, date-wise logistic scoring, deletion sensitivity and cyclic rotation control.
+
+```sh
+python3 -I experiments/next_role.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+The command verifies the source SHA-256 before reading. Expect **1,503** candidate nonwearer rows, **230** issued opportunities, **174** scored opportunities on six dates and **56** censored rows: 51 with no marked start, two tied starts and three ambiguous targets. The date 2014-04-24 has no scored opportunities.
+
+The primary equal-date Brier comparison is **0.210774** for history alone versus **0.219640** after adding the split flag, a gain of **−0.008866**. All six evaluable date gains are negative. The 999-draw rotation control reports mean null gain −0.000805, upper tail **0.983**, 165 movable opportunities across 25 movable blocks, 95 of them in 8 mixed blocks. A complete run also prints per-date fold scores, date-deletion scores, source-row locators, predictions, misses and counterexamples.
+
+The first backward reselection incorrectly counted 175 scored rows because it missed the cross-role tied history at rows 1998/1999 before cue 2001. The corrected gate-2 result above is the expected output. This replay checks the same annotated recordings; it is not biological replication.
+
 ## Dive forecasts
 
 [W02](../discoveries/dive.md) has two levels of reproduction.
