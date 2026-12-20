@@ -54,11 +54,12 @@ def may_inputs(root):
             if len(t) == r[0] and np.all(np.diff(t) > 0) and r[1] in (0, 1):
                 calls[name].append(Call(name, i+1, int(r[1]), t))
         print("input", name, "rows", sheet.nrows-1, "valid", len(calls[name]),
-              "4+", sum(len(c.marks) >= 4 for c in calls[name]))
+              "4+", sum(len(c.marks) >= 4 for c in calls[name]),
+              "clicks", sum(len(c.marks) for c in calls[name]))
     return calls, audio
 
 
-def links(calls):
+def links(calls, details):
     source = [c for k, seq in calls.items() if k.startswith("sw140a") for c in seq]
     other = [c for k, seq in calls.items() if k.startswith("sw140b") for c in seq]
     hits, degree = defaultdict(list), Counter()
@@ -76,6 +77,10 @@ def links(calls):
             continue
         residuals = [x-median(offsets[:i]+offsets[i+1:]) for i, x in enumerate(offsets)]
         kept = [pair for pair, r in zip(one, residuals) if abs(r) <= 900]
+        if details:
+            for (a, b, error), residual in zip(one, residuals):
+                print("link", a.file, b.file, a.row, b.row, a.role, b.role,
+                      len(a.marks), int(error), float(residual))
         print("clock (-1,0,+1 s)", [sum(abs(r+s*60000) <= 900 for r in residuals)
                                      for s in (-1, 0, 1)], "roles",
               dict(Counter((a.role, b.role) for a, b, _ in kept)))
@@ -203,7 +208,7 @@ def summarize(panels, north):
 
 def dominica(root, details):
     calls, audio = may_inputs(root)
-    windows = list(links(calls))
+    windows = list(links(calls, details))
     for blind in (False, True):
         panels = {}
         for (f, g), group in windows:
