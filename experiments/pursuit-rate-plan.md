@@ -1,0 +1,82 @@
+# Does an unusually fast pursuit predict more effort on another tag?
+
+@vezmenov · exploratory · 2026-12-20
+
+At B's annotated terminal buzz onset t, predict log RMS overall dynamic
+body acceleration (ODBA) over that buzz. A's peak click rate above what
+its depth and movement suggest should predict **higher** B activity, even
+given B's previous effort. Use separate tags, no matching on response.
+This conditional prediction cannot detect a buzz before onset. Shared prey
+or dive stage could drive both whales. We do not know they heard one another.
+
+This extends [T01](../theories/current/dive-intention.md) to movement during
+a pursuit. [#95](https://github.com/DenisSergeevitch/whales2human/pull/95)
+and [#100](https://github.com/DenisSergeevitch/whales2human/pull/100)
+use one 2005 deployment day and minute bins to forecast buzz presence and
+depth respectively. Here use a different end point with two new paired days.
+Prior exposure includes 2005 tag histories, the above reports, 2018 study
+aggregates, headers, early 196a training rows, file inventories, data report
+and tag times. No aligned buzz-level scores or reserved day outcomes seen.
+
+## Inputs and split
+
+[Isojunno and Miller (2018)](https://doi.org/10.3389/fevo.2018.00200),
+Data Sheet 1 ZIP SHA-256
+`2b11e1a81e552916a49a3a494ad588dddaa992a8d728b25bd2f1cdc9897b7be5`,
+btab CSV, Table 2 supplement. Use audited coarse-filtered baseline series.
+Only train on deployments outside the following three whole groups.
+
+- Development on sw05_199a/b/c, UTC 13:05:47, 14:43:15, 16:57:12
+  on July 18 per [Teloni et al., Table 1](https://doi.org/10.1016/j.jembe.2007.10.010).
+- Reserve both 2017 groups through midnight. sw17_182a/b on July 1
+  at 17:00:35 and 17:17:16 and sw17_186a/b on July 5 at 17:03:51
+  and 23:08:53 per [Lam et al., Tables 3.7–8](https://publications.tno.nl/publication/34627071/pohdo8/TNO-2018-R10958.pdf).
+  Use the earlier detachment in each pair as the end for B onsets.
+  The two 134 tags in [2016](https://publications.tno.nl/publication/34627070/Q3bPWP/TNO-2018-R10802.pdf)
+  did not overlap. Keep those in training.
+
+## Locked comparisons
+
+- Within B require its immediately preceding annotated buzz to end
+  in [t−600,t). Select one latest other-tag buzz ending in
+  [t−600,t−30] across the other tags. Add sfromtot to UTC attachment
+  and duration for end. Require finite inputs, positive duration,
+  activity and rate. No substitutions, inferred silence or use of
+  subsequent labels for prediction. The buffer allows propagation and
+  clock error but cannot establish reception.
+- Fit ridge regressions with intercept and standardized columns
+  (population SD, penalty 10 excluding intercept). Predict log B effort
+  from B's preceding log effort, peak rate, log duration, depth, depth
+  squared, vertical speed and log(1 + seconds since end). This is C.
+  Also estimate peak rate conditional on same-buzz log effort, log
+  duration, depth and depth squared and vertical speed in training.
+  Apply the latter only to **completed** A series to get deviations.
+  F = C + 0.1 times A deviation in training residual SD units, clipped
+  to ±2 SD. Thus depth, duration and activity predictable components of
+  the A cue are stripped out. Include Last (previous B log effort),
+  opposite update, and as a separate shared-context comparison also
+  add 0.1 times the standardized A log effort (clipped at ±2) to both
+  C and F. No tuning.
+- Mean squared log error per recipient then equal recipients per day
+  and equal days. Report all exclusions, losses, wins, exact examples
+  and donor reuse. Rotate deviations circularly among all valid buzzes
+  on each A tag within depth bands <300, 300–799, ≥800 m, preserving
+  repeated use, times, effort and B series. 999 draws, seed 42, plus-one
+  tail for gain. Check ±15 s donor clock offsets, all three series
+  fine-filtered, B history ending after A ends (recent activity already
+  observed), and delete each donor and each UTC hour of B starts.
+- Require ≥20 scores and ≥5 distinct donors' buzzes per day, both
+  directions on each reserved pair. Candidate only for ≥5% reduction
+  vs C on development and **each** new day, beating Last and opposite,
+  positive shared-context and sensitivity gains, surviving deletions
+  and reserved rotation tail ≤.05. Nonpositive primary gain on a
+  supported group fails the rule. Otherwise insufficient evidence if
+  any guard fails. Report all tests even after failure. Verify independently
+  and score the two reserved days once after fixing the implementation.
+
+Replay with Python 3 and NumPy from the root, using an external ZIP.
+
+```sh
+python3 -I experiments/pursuit_rate.py "$D/feed1.zip" --details
+python3 -I experiments/pursuit_rate.py "$D/feed1.zip" --transfer --details
+```
