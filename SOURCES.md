@@ -90,14 +90,6 @@ For a new entry use the date, owner, linked PR number, experiment ID, linked sou
 - [DominicaCodas.csv](https://github.com/Project-CETI/sw-combinatoriality/blob/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv) supplies the older 2005–2012 subset in W04. SHA-256 `53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45`.
 - The paper carries CC BY 4.0. We found no standalone license in this code repository at that revision. We link to its files and do not bundle them. The replay scripts use the seven development dates in [the methods](experiments/README.md#which-recordings-count). F04 preserves the original one-time score on six later dates.
 
-## S-Schulz-2008
-
-Tyler M. Schulz, Hal Whitehead, Shane Gero and Luke Rendell.
-[Overlapping and matching of codas in vocal interactions between sperm whales: insights into communication function](https://doi.org/10.1016/j.anbehav.2008.07.032),
-*Animal Behaviour* 76 (2008), 1977–1988. Background for considering common
-coda types as an alternative explanation. Publisher terms apply. No data,
-code or figures were taken from this article.
-
 ## S02 Pacific codas
 
 **Taylor A. Hersh, Shane Gero, Luke Rendell, Maurício Cantor, Lindy Weilgart and colleagues**, including the Pacific field and archive teams credited in [Evidence from sperm whale clans of symbolic marking in non-human cultures](https://doi.org/10.1073/pnas.2201692119), *PNAS* (2022). See the [complete author and contributor list](https://pmc.ncbi.nlm.nih.gov/articles/PMC9478646/).
@@ -452,6 +444,14 @@ No raw tracks, photographs or recordings included.
 ## S-T18 Tag wearers
 
 **Pernille Tønnesen, Shane Gero, Michael Ladegaard, Mark Johnson and Peter T. Madsen**. [First-year sperm whale calves echolocate and perform long, deep dives](https://doi.org/10.1007/s00265-018-2570-y), Behavioral Ecology and Sociobiology (2018), [Table 1](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf#page=5). Deployment metadata for 1 April 2015. Copyright Springer-Verlag GmbH Germany. Cite only. The table establishes who carried tags without establishing who emitted a given coda.
+
+## S-Schulz-2008
+
+Tyler M. Schulz, Hal Whitehead, Shane Gero and Luke Rendell.
+[Overlapping and matching of codas in vocal interactions between sperm whales: insights into communication function](https://doi.org/10.1016/j.anbehav.2008.07.032),
+*Animal Behaviour* 76 (2008), 1977–1988. Background for considering common
+coda types as an alternative explanation. Publisher terms apply. No data,
+code or figures were taken from this article.
 
 ## S-B25 Dialogue locators
 
