@@ -1244,15 +1244,20 @@ with clipping, ΔL in dB, ΔD and time limit in ms, then the decision.
 A missing score means fewer than two usable positions. A vote
 requires both margins. Expect 7/10 blind sign agreements but no votes.
 The opposite-credit comparisons reuse four of these ten pairs.
+The `no_clip` screen removes clipped positions alone. Expect seven
+supported pairs from two windows and one vote from one window,
+versus ten pairs from two windows and no votes in the primary test.
+Both recording windows belong to the same date.
 
 Each `bound` line gives the number of candidate pairs, signal-supported
 pairs, level and timing passes separately, joint passes, maximum disjoint
 joint passes and minimum and maximum correct among sets of that size.
-Expect zero joint passes in 36 and 78 choices. Both programs give
+Expect zero primary joint passes in 36 and 78 choices and one
+clipping-only pass at a15/b19 rows 13/10 and 18/14. Both programs give
 54.00002 ppm to five decimals for the retrospective five-pair limit.
 The audit reconstructs the worksheet links from the original rows
-and checks the printed primary contrasts, including the repeated
-positions in the two panels. No manual pair selection.
+and checks the primary and clipping-only contrasts, including the
+repeated comparisons in the two panels. No manual pair selection.
 
 ## Clip boundary check
 

@@ -55,7 +55,7 @@ def links(stamps):
 
 
 def amplitudes(files, paths, stamps, pairs):
-    db = {}
+    db, clean = {}, {}
     for tag, file in enumerate(files):
         raw = subprocess.check_output(
             [
@@ -89,11 +89,14 @@ def amplitudes(files, paths, stamps, pairs):
             if np.any(peak < 3 * background.std(axis=1)):
                 raise ValueError("weak signal")
             db[key] = 20 * np.log10(peak)
-    return db
+            center = t + np.argmax(abs(pulse - pulse.mean(axis=1, keepdims=True)), axis=1) - 120
+            values = data[center[:, None] + np.arange(-105, 105)]
+            clean[key] = np.max(abs(values), axis=1) < 0.999 * 2**31
+    return db, clean
 
 
 def audit(stamps, paths, files, pairs, expected):
-    db = amplitudes(files, paths, stamps, pairs)
+    db, clean = amplitudes(files, paths, stamps, pairs)
     counts = Counter()
     limits = []
     for i, j in itertools.combinations(range(len(pairs)), 2):
@@ -109,15 +112,49 @@ def audit(stamps, paths, files, pairs, expected):
         )
         if abs(level) > 3 and abs(delay) > 1:
             limits.append(((1 << i) | (1 << j), float((abs(delay) - 1) * 500 / span)))
+        mask = clean[a] & clean[b] & clean[c] & clean[d]
+        if mask.sum() >= 2:
+            uncut = np.median((db[c] - db[d] - db[a] + db[b])[mask])
+            gap = np.median((bx - ax)[mask]) / 60
+            t = max(max(abs(ax[mask])), max(abs(bx[mask]))) / 60000
+            counts["no_clip supported"] += 1
+            if abs(uncut) > 3 and abs(gap) > 1 + t / 5:
+                err = max(max(abs(np.diff(stamps[v] - stamps[u]))) for u, v in ((a, b), (c, d)))
+                print(
+                    "no_clip vote",
+                    *files,
+                    a[1],
+                    b[1],
+                    c[1],
+                    d[1],
+                    "positions",
+                    np.flatnonzero(mask) + 1,
+                    "level",
+                    uncut,
+                    "delay",
+                    gap,
+                    "excess",
+                    abs(gap) - 1 - t / 5,
+                    "max gap error ms",
+                    err / 60,
+                )
+                counts["no_clip eligible"] += 1
         for x, y, sign in [((a, b), (c, d), 1), ((c, d), (a, b), -1)]:
             loc = (*files, x[0][1], x[1][1], y[0][1], y[1][1])
-            if loc in expected:
-                target = expected.pop(loc)
-                if not np.allclose(
-                    [sign * level, sign * delay, 1 + span / 5], target, rtol=0, atol=0.000051
+            for mode in ("primary", "no_clip"):
+                if (mode, loc) not in expected:
+                    continue
+                target = expected.pop((mode, loc))
+                if mode == "no_clip" and mask.sum() < 2:
+                    if target is not None:
+                        raise ValueError(loc)
+                    continue
+                obs = (uncut, gap, t) if mode == "no_clip" else (level, delay, span)
+                if target is None or not np.allclose(
+                    [sign * obs[0], sign * obs[1], 1 + obs[2] / 5], target, rtol=0, atol=0.000051
                 ):
                     raise ValueError(loc)
-                counts["matched lines"] += 1
+                counts[mode + " comparisons checked"] += 1
     # Enumerate edge subsets. Popcount detects reuse without a graph search.
     best = []
     for k in range(1, 5):
@@ -141,17 +178,17 @@ def main():
     expected = {}
     labels = set()
     for line in args.details.read_text().splitlines():
-        if line.startswith("pair primary "):
+        if line.startswith(("pair primary ", "pair no_clip ")):
             v = line.split()
-            key = v[3], v[4], *map(int, v[5:9])
-            values = list(map(float, v[11:14]))
+            key = v[1], (v[3], v[4], *map(int, v[5:9]))
+            values = None if v[9] == "no" else list(map(float, v[11:14]))
             if key in expected and values != expected[key]:
                 raise ValueError("Panel disagreement")
             expected[key] = values
             labels.add((v[2], key))
     stamps, paths = originals(args.root)
     a, b = [audit(stamps, paths, files, pairs, expected) for files, pairs in links(stamps)]
-    if expected or Counter(k[0] for k in labels) != {"blind": 10, "credit": 4}:
+    if expected or Counter(k[0] for k in labels) != {"blind": 20, "credit": 8}:
         raise ValueError("Missing comparisons")
     print("five-pair limit", max(min(a[i - 1], b[4 - i]) for i in range(1, 5)))
 

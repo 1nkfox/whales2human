@@ -249,7 +249,7 @@ def run(root, details):
         readings = measure(group, calls, audio)
         for blind in (True, False):
             panel = "blind" if blind else "credit"
-            for variant in ("primary", "strict"):
+            for variant in ("primary", "no_clip", "strict"):
                 counts, limits = coverage(group, readings, variant, blind, details)
                 print("bound", *files, panel, variant, *counts)
                 if blind and variant == "primary":
