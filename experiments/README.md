@@ -2052,7 +2052,7 @@ of estimable shifts, extrema and nearest negative settings in ms.
 
 ## Rare coda and turning
 
-T-PRNUM tests whether a coda with a rare click count from another voice predicts the tag wearer's turning over the next 20 s. See the [frozen plan](rare-turn-plan.md) and the [result](../theories/failed/rare-turn.md). Put the [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` and `sperm-whale-dialogues.csv` in `$D/S01`, the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table in `$D/S19A`, and the [S06](../SOURCES.md#s06-depth-and-posture) v2 `prh` files for 106a, 106b, 119a, 119b, 078a, 078b, 078c, 090a, 090b, 091a, 091b, 100a, 100b, 133a and 133b in `$D/S06`. Each input is checked against [inputs.sha256](inputs.sha256), [recipient/inputs.sha256](recipient/inputs.sha256) or [paired-opening.sha256](paired-opening.sha256). Tested with Python 3.12, NumPy 2.2.2 and SciPy 1.15.2.
+T-369 tests whether a coda with a rare click count from another voice predicts the tag wearer's turning over the next 20 s. See the [frozen plan](rare-turn-plan.md) and the [result](../theories/failed/rare-turn.md). Put the [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` and `sperm-whale-dialogues.csv` in `$D/S01`, the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table in `$D/S19A`, and the [S06](../SOURCES.md#s06-depth-and-posture) v2 `prh` files for 106a, 106b, 119a, 119b, 078a, 078b, 078c, 090a, 090b, 091a, 091b, 100a, 100b, 133a and 133b in `$D/S06`. Each input is checked against [inputs.sha256](inputs.sha256), [recipient/inputs.sha256](recipient/inputs.sha256) or [paired-opening.sha256](paired-opening.sha256). Tested with Python 3.12, NumPy 2.2.2 and SciPy 1.15.2.
 
 ```sh
 python3 -m venv "$D/rare-env"

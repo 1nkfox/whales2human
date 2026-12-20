@@ -1,8 +1,8 @@
-# T-PRNUM · A rare coda did not predict that the listener turns
+# T-369 · A rare coda did not predict that the listener turns
 
 **Knowing that another whale's coda had an unusual number of clicks did not improve the forecast of how much the tag wearer turned in the next 20 seconds.** On 37 cases from three later dates, adding click-count rarity to the wearer's own recent turning and posture *raised* forecast error. The MSE gain was **−0.0081**: 0.3521 versus 0.3441 in ln(1 + degrees). Rarity did no better than shuffled cues: the 95th percentile of 200 within-tag permutations was +0.0157. The prediction fails three of its four frozen criteria. Rarity marked the turning on development dates, but that did not transfer.
 
-Owner @OWNER · [PR #PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · [Frozen plan](../../experiments/rare-turn-plan.md) · [Scorer](../../experiments/rare_turn.py) · [Independent check](../../experiments/rare_turn_check.py) · Exploratory: these recordings were scored before for other cues and outcomes.
+Owner @Takexito · [PR [#369](https://github.com/DenisSergeevitch/whales2human/pull/369)](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · [Frozen plan](../../experiments/rare-turn-plan.md) · [Scorer](../../experiments/rare_turn.py) · [Independent check](../../experiments/rare_turn_check.py) · Exploratory: these recordings were scored before for other cues and outcomes.
 
 ## What was tested
 
