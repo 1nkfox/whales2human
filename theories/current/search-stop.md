@@ -158,3 +158,9 @@ hearing here. Next use synchronized paired tags with verified
 arrivals and compare alternative continuations after the same
 preceding activity on A. Require enough transitions in both
 directions before testing whether B changes its search.
+
+[Independent replay by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/350#issuecomment-7895880215)
+recovered the 4.88 percentage point mean and 1,604 of 49,284
+paired rotations reaching it. The replay also confirmed both
+negative sensitivity results on day 186 using the same July
+2017 encounters.
