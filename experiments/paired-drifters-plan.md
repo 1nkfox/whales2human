@@ -81,3 +81,43 @@ and no gain. Otherwise inconclusive. Require new independent
 encounters for confirmation. Independently reselect the files
 from timestamps, recheck lag assignments and count all losses.
 Keep all raw data, positions and intermediate detections external.
+
+## Details before audio
+
+Use #285's exact 96 kHz tracking functions, resampling by rational
+ratio if required. The forward processing margin remains 20 ms.
+The data cutoff is B+.8h rounded to the closest sample. Issue
+20 ms later. A ends in (cutoff−h, cutoff], with latest qualifying
+A chosen, and is late if its age is strictly less than .25h.
+The early control uses age ≥.75h. Baseline clarification:
+use the penultimate A gap less the median of the two gaps before
+A's last arrival (the two available gaps), times .25 added to
+Own. No B-gate arrival up to cutoff. Count a detected return
+in the following 20 ms as already in progress, not a forecast.
+Condition on a *detected* unambiguous return. Require common
+nominal coverage from the earliest click of either history to
+B+1.52 s within one paired intersection. Count once for each
+local B, choose the longest intersection if more than one,
+then smaller second station. The primary evidence is the
+subset with both paths matched on that same second device.
+Report unverified cases separately.
+
+At the other recorder enumerate all local regular histories.
+Require each corresponding pulse's offset relative to the file
+clocks to be within ±12 s, and the range of the four offsets
+to be ≤12 ms. This allows kilometre-scale travel and clock
+error as well as a few ms of drift across a train. The two
+paths need not share an offset. They must pass the same
+between-path separation screen on each device. If a local
+history has more than one candidate reject it. As a control
+displace the third arrival of each query by +70 ms only,
+leaving the other recorder intact. Also count matches over
+all local regular histories in paired time. Show how often
+source sharing might survive a looser echo screen. Check for
+echoes using controlled copies. Verify stereo lag measurements
+by a separate native-rate calculation. For each file rotate
+the warning mask by an independently chosen circular shift
+including zero, 999 repeats, seed 410, pool cases within date.
+Score missing-case limits by ±20 ms. No parameter tuning
+on the second date. Keep the two dates separate even if
+only a subset of the verification is possible.
