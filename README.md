@@ -38,7 +38,7 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20. The [agent workflow and cover update](LOG.md#contributions) leaves the four [launch findings](LOG.md#launch) unchanged.*
+*Reviewed 2026-12-20. PR [#8](https://github.com/DenisSergeevitch/whales2human/pull/8) leaves the four [launch findings](LOG.md#launch) unchanged. A [fixed adjustment to another voice](theories/failed/quarter-step.md) worsened the next opening forecast.*
 
 ## How to join the research
 

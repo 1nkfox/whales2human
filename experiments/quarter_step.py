@@ -84,7 +84,7 @@ class Trial:
 
 def select(calls):
     trials, counts = [], Counter()
-    for day, daily in groups(calls, lambda c: DATES[c.rec[2:5]]).items():
+    for day, daily in sorted(groups(calls, lambda c: DATES[c.rec[2:5]]).items()):
         tags = groups(daily, lambda c: c.rec[:6])
         tag = min(tags, key=lambda k: (-len(tags[k]), k))
         rivals = [c for c in daily if c.role == "1" and c.rec[:6] != tag]
@@ -149,21 +149,40 @@ def slope(x, origin):
     return step if residual > 0 else -step
 
 
+def ceiling(daily, f):
+    """Minimize the date-weighted sum of absolute deviations by weighted median."""
+    points = []
+    for rows in daily.values():
+        for x in rows:
+            step = x.a.gap - f(x)
+            if step:
+                points.append(((x.target.gap - f(x)) / step, abs(step) / len(rows)))
+    half = sum(mass for _, mass in points) / 2
+    for weight, mass in sorted(points):
+        half -= mass
+        if half <= 0:
+            w = max(0, weight)
+            return mean(mean(x.loss(f(x)) - x.loss(f(x) + w * (x.a.gap - f(x)))
+                             for x in rows) for rows in daily.values())
+    return 0.0
+
+
 def diagnostics(daily):
     print("date-weighted MAE: own, baseline, cue")
     for f in (lambda x: x.b.gap, lambda x: x.base, lambda x: quarter(x.base, x.a.gap)):
         print(round(mean(mean(x.loss(f(x)) for x in rows) for rows in daily.values()), 4))
     for label, f in (("base", lambda x: x.base), ("own", lambda x: x.b.gap)):
         rates = [mean(slope(x, f(x)) for x in rows) for rows in daily.values()]
+        print(label, "in-sample gain ceiling", round(ceiling(daily, f), 6))
         print(label, "right slope", round(mean(rates), 4), "omit date",
               {d: round((sum(rates)-v)/(len(rates)-1), 4) for d, v in zip(daily, rates)})
 
 
 def report(trials):
     clean = [x for x in trials if not x.disputed]
-    print("sample n W/L/T own base cue pooled_gain date_gain (ms)")
     daily = groups(clean, lambda x: x.date)
     diagnostics(daily)
+    print("sample n W/L/T own base cue pooled_gain date_gain (ms)")
     for date, rows in daily.items():
         summary(date, rows)
     effects = summary("primary", clean)
@@ -189,19 +208,23 @@ def report(trials):
                 null[x.b.row] = mean(x.loss(quarter(x.base, y.a.gap)) for y in block)
     summary("rotatable", movable)
     if movable:
-        print("rotatable date-weighted MAE, actual vs rotated",
-              *(round(mean(mean(f(x) for x in rows)
-                           for rows in groups(movable, lambda x: x.date).values()), 4)
-                for f in (lambda x: x.loss(quarter(x.base, x.a.gap)), lambda x: null[x.b.row])))
+        print("rotatable date-weighted MAE: baseline, actual, rotated")
+        blocks = groups(movable, lambda x: x.date)
+        for loss in (lambda x: x.loss(x.base), lambda x: x.loss(quarter(x.base, x.a.gap)),
+                     lambda x: null[x.b.row]):
+            print(round(mean(mean(loss(x) for x in rows) for rows in blocks.values()), 4))
 
-    print("opposing cues: n own toward_scene toward_A (ms)")
-    opposed = [x for x in clean if (x.scene-x.b.gap)*(x.a.gap-x.b.gap) < 0]
-    for date, rows in [*groups(opposed, lambda x: x.date).items(), ("pooled", opposed)]:
+    print("opposing cues: n own toward_scene toward_A (ms) A_wins/losses/ties")
+    opposed = [x for x in clean if (x.scene - x.b.gap) * (x.a.gap - x.b.gap) < 0]
+    by_day = groups(opposed, lambda x: x.date)
+    for date, rows in [*by_day.items(), ("pooled", opposed)]:
         if rows:
-            print(date, len(rows), *(round(mean(x.loss(f(x)) for x in rows), 4)
-                  for f in (lambda x: x.b.gap, lambda x: x.base, lambda x: quarter(x.b.gap, x.a.gap))))
-            diff = [round(x.loss(x.base)-x.loss(quarter(x.b.gap, x.a.gap)), 9) for x in rows]
-            print("A wins/losses/ties", sum(d > 0 for d in diff), sum(d < 0 for d in diff), diff.count(0))
+            own = [x.loss(x.b.gap) for x in rows]
+            scene = [x.loss(x.base) for x in rows]
+            cue = [x.loss(quarter(x.b.gap, x.a.gap)) for x in rows]
+            diff = [round(a - b, 9) for a, b in zip(scene, cue)]
+            print(date, len(rows), *(round(mean(v), 4) for v in (own, scene, cue)),
+                  sum(d > 0 for d in diff), sum(d < 0 for d in diff), diff.count(0))
 
 
 if __name__ == "__main__":
