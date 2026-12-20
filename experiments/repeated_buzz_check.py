@@ -113,6 +113,22 @@ def refit(x, y, z):
     return scale(z) @ fit.x
 
 
+def delete_runs(v):
+    """Delete one consecutive stretch while keeping all eight wearers."""
+    total = v.groupby("B").gain.mean().mean()
+    gains, skipped = [], 0
+    for _, g in v.sort_index().groupby("B"):
+        for _, block in g.groupby(g.index.to_series().diff().ne(1).cumsum()):
+            if len(g) == len(block):
+                skipped += 1
+                continue
+            rest = (g.gain.sum()-block.gain.sum()) / (len(g)-len(block))
+            gains.append(total + (rest-g.gain.mean())/8)
+            if 41869 in block.index:
+                print("omit", block.index.min(), block.index.max(), "gain", gains[-1])
+    print("run deletions", len(gains), "range", min(gains), max(gains), "skipped", skipped)
+
+
 def breakdown(tags, df):
     """Post hoc diagnostics of the same 2019 errors, with no refitting."""
     end = {}
@@ -124,11 +140,17 @@ def breakdown(tags, df):
             i += 1
         end[tag] = START[tag] + i
     early = ((df.index+1 < df.B.map(end)) & (df.repeat_row+1 < df.A.map(end)))
+    print("all cases")
+    delete_runs(df)
     for label, keep in [("first blocks", early), ("within 100 m", df.gap.abs() <= 100)]:
         v = df[keep]
         print(label, len(v), "reversals", v.y.sum(), "wearers", v.B.nunique())
         means = v.groupby(["group", "B"]).gain.mean().groupby(level=0).mean()
         print(means.to_dict(), "mean", means.mean())
+        if label == "within 100 m":
+            print(v.groupby("group").agg(n=("y", "size"), repeats=("repeat", "sum"),
+                                         reversals=("y", "sum")))
+            delete_runs(v)
 
     # Derivative of log-loss saving at 0 = mean((y-C)*(repeat-q)).
     for label, part in [*df.groupby("group"), ("all", df)]:
