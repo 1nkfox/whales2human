@@ -55,3 +55,28 @@ Use the uniform mean over admissible offsets in each recording.
 Report how many pairs can still vary, how many recordings have only
 identity, and date signs. Treat under half variable pairs as weak
 coverage. Keep the original decision even if this check disagrees.
+
+## Compare nearby delays without moving a single mark
+
+After the ordered control at 176ad9c only 38/285 and 164/1522 pairs
+could vary. I know the primary outcomes and the pooled neighboring
+window ratios reported by #138. This is an exploratory diagnostic on
+the same recordings. Keep the primary result and both prior controls.
+
+Ask if the fraction of cross-role starts in (2.5,3.5] s exceeds that
+at the neighboring delays (1.5,2.5] and (3.5,4.5] combined. Keep the
+entire role sequence and times intact. For every central pair use all
+flank pairs in the same recording with the same anchor role and same
+number of intervening onsets since the anchor started. Thus compare
+the same rank of return after the same role. Drop tied endpoints.
+Average the control fraction over supported central pairs, allowing
+reuse. Also require both flanks represented and average the two sides
+equally as a sensitivity. Report counts of unsupported pairs, distinct
+controls, date results, range dropping one recording and the #108
+sheet exclusion. No independence test for reused controls.
+
+Require at least half of central pairs supported per sample and
+positive differences on all three later dates and five of seven
+development dates before calling the local contrast consistent.
+A control involving future onsets tests specificity retrospectively.
+It cannot forecast a start or replace the fixed-time test.
