@@ -126,4 +126,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#366](https://github.com/DenisSergeevitch/whales2human/pull/366). No discovery changed. The [dialect rule](theories/failed/local-turn.md) improved the next-speaker forecast on only three of seven development dates and lost slightly on the sole EC2 date.*
 
+*Reviewed 2026-12-21 in [#372](https://github.com/DenisSergeevitch/whales2human/pull/372). No discovery changed. [T-372](theories/failed/trio-effort.md) missed both activity comparisons on one day.*
+
 *Reviewed 2026-12-20 in [#63](https://github.com/DenisSergeevitch/whales2human/pull/63). No discovery changed. The [blind recount of the W04 transfer hits](theories/current/w04-recount.md) located none of the 7 hits in the public audio checked under its frozen rule, so it neither confirms nor weakens [W04](discoveries/fourth-click.md). It stays open for audio or click times.*
