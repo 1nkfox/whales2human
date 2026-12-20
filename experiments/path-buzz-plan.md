@@ -73,3 +73,19 @@ Independently reconstruct the joins, weights and scores from both files.
 Preserve failed checks and the first score. A different set of simultaneous
 recordings with measured arrivals, range and prey depth would be needed
 to distinguish shared foraging from a response.
+
+## Before development scoring
+
+[First plan](https://github.com/9yocat-rgb/whales2human/commit/3e0cbb971d075e62ad9d1b60c215613e45b83719)
+· [T-375](https://github.com/DenisSergeevitch/whales2human/pull/375).
+The [scorer](path_buzz.py) fixes the columns in `inputs`. Fit one row
+per covered minute. A travel run is contiguous movement of ≥20 m per
+minute in the same direction. Group by recipient and start of run.
+For shifts, rotate each class's ordered flags by the same fraction of
+its length rounded down. Integrate exactly over a common fraction
+between zero and one across all windows. A label can move differently
+in overlapping windows. This tests the placement within histories.
+It is a reference distribution, not a population test.
+
+Synthetic ascents, descents, a reversal, missing history and follow-up,
+and poisoning future samples checked the cuts. No outcomes used.
