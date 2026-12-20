@@ -111,3 +111,22 @@ within each recording on the scored slots, including zero shifts.
 Use the derivative of loss on fixed baseline predictions to bound
 the gain from any positive strength. This is a diagnostic ceiling
 on the observed data, never a new forecast.
+
+## After development, before transfer
+
+[d414386](https://github.com/Waland2/whales2human/commit/d414386)
+gave 0.55110248 → 0.53960115 bits on 870 turns. Only three of seven
+dates improved. Rotating the cue within REC did at least as well
+488/999 times. The 19 cases on 114b saved .08457 each on average.
+Deleting that date and refitting left +.00146 overall. These results
+cannot qualify as a candidate. Keep the original rule and tests.
+
+One extra comparison on these same predictions can distinguish a
+recording-wide adjustment from the specific cue. Carry the first
+scored contrast in each REC forward unchanged. On the first turn the
+forecasts coincide. Count the later turns separately. As a diagnostic
+interpolate on the log-odds scale from that first value to the actual
+one, using the same ceiling calculation. Also compute the exact mean
+over cyclic placements in each REC. No refitting, new cutoffs or
+replacement decision rule. Check on development then freeze for 103a.
+This addition is exploratory.
