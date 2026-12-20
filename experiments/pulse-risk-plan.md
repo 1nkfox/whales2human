@@ -85,3 +85,15 @@ time and period. Count very early and missing returns separately.
 Check the temporal joins and prediction scores independently. Publish
 the file manifest, exact replay and limitations even if no transfer
 pairs qualify. Keep all recordings external.
+
+## Archive exception before scoring the later sets
+
+The download of detection 42's nearest file,
+`1706_20170715_184922_540.flac`, matches the archive MD5 but
+has only 12,047,872 frames of the required 30,000,000
+(SHA-256 `6555f7fcd8f0e7ff16ee36ddc2a019cb8cc58625a1f3742123d3a86f3cb08127`).
+Retain the complete-minute criterion. Take the next nearest complete
+file in the same detection and midpoint hour or abstain if none.
+The development diagnostics, one later October extraction and
+the first three 1706 extractions were available when the length
+assertion stopped the run. No selection on the new outcomes.
