@@ -65,6 +65,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @TeaOwl [#156](https://github.com/DenisSergeevitch/whales2human/pull/156) | [T-156](theories/failed/timing-risk.md) | Reused [S01](#s01-dominica-dialogues) as in [#88](https://github.com/DenisSergeevitch/whales2human/pull/88). Same seven development tags and triples. Converted gap errors to large misses and rotated risk flags within recording and role pair. No new data. |
 | 2026-12-20 | @vezmenov · [PR #164](https://github.com/DenisSergeevitch/whales2human/pull/164) | [T-95 source check](theories/failed/two-tags.md) | [S160W](#s160w-norway-2019-paired-tags), [S164F](#s164f-double-deployments) · Verify double deployments and flag overlapping minute labels in both directions. |
 | 2026-12-20 | @vezmenov · [PR #174](https://github.com/DenisSergeevitch/whales2human/pull/174) | [T-174](theories/failed/gulf-ascent.md) | [S160W](#s160w-norway-2019-paired-tags), [S174G](#s174g-gulf-trio) · Transfer Norwegian ascent forecasts to a 2002 SWSS trio using colored curves and candidate creak symbols. |
+| 2026-12-20 | @vezmenov · [PR #185](https://github.com/DenisSergeevitch/whales2human/pull/185) | [T02](theories/current/bahamas-echo.md) | [S185B](#s185b-bahamas-tracks) · Compare H1 inverted peaks to five surface delays, count reuse and test injected reflections in memory. |
 | 2026-12-20 | @TeaOwl [#181](https://github.com/DenisSergeevitch/whales2human/pull/181) | [T-181](theories/current/buzz-bin.md) | Reuse [S23](#s23-norway-sonar-states) flags and depths and [S95T](#s95t-norway-deployment-clocks) relative offsets from [#95](https://github.com/DenisSergeevitch/whales2human/pull/95). Compare [S101B](#s101b-buzz-tables) starts and durations from [#123](https://github.com/DenisSergeevitch/whales2human/pull/123). Transfer from [S160W](#s160w-norway-2019-paired-tags) histories in [#175](https://github.com/DenisSergeevitch/whales2human/pull/175). |
 | 2026-12-20 | @TeaOwl [#181](https://github.com/DenisSergeevitch/whales2human/pull/181) | [T-181 correction](theories/current/buzz-bin.md#why-can-start-records-disagree) | Reuse [S23](#s23-norway-sonar-states) minute flags and [S101B](#s101b-buzz-tables) starts, durations and rate bins across all 12 shared tags. Check internal fast runs in carry-only minutes. |
 
@@ -518,6 +519,29 @@ SHA-256 `204ab773f3a29f212563e7c801afc54b4640a433c03f39f147d762a3b3a0ec07`.
 Use Table 3.1 note 1 and Figures 3.8 and 3.9 for device-to-whale
 assignment in experiments 4 and 5. Credit the field team for deployment
 records. No separate reuse license assumed. Link only.
+
+## S185B Bahamas tracks
+
+**AUTEC and the US Naval Undersea Warfare Center** recorded and
+distributed the Bahamas benchmark for the 2005 Monaco workshop.
+**Hervé Glotin, Frédéric Caudal and Pascale Giraudet**, [Whale
+cocktail party, real-time multiple tracking and signal analyses](https://glotin.univ-tln.fr/oncet/GLOTIN_etal_Whale_Cocktail_Party_Int_JOURN_CANADIAN_ACOUSTICS_spring2008.pdf),
+*Canadian Acoustics* 36 (2008), D1, Figures 6–7. SHA-256
+`577a5434a95607b575a3d55d0cb0f02ae4d62e4f89cded0922116656d6a5daad`.
+The paper dates the recordings to March 2002. Credit the Toulon
+[ONCET team](https://glotin.univ-tln.fr/oncet/) for the demonstrations
+and estimated tracks.
+
+[T02](theories/current/bahamas-echo.md) reads only the first audio
+channel of [B2](https://glotin.univ-tln.fr/PIMC/DEMO/VIDEO/PIMCTRACK_V30_Bahamas_demo_NORMAL_hydro1.mp4)
+after a stereo similarity check. Compare the short H1 WAV and use
+relative H1 geometry and all five position tables from the
+[B3 data directory](https://glotin.univ-tln.fr/PIMC/DEMO/demo_3d/data/)
+to predict direct versus reflected delays. Exact SHA-256 values for
+all eight inputs are in the [scorer](experiments/bahamas_echo.py).
+No demo software executed. The page describes the data as public.
+No separate license identified. Link only. No audio, coordinates
+or trajectories redistributed.
 
 ## Adding credit
 
