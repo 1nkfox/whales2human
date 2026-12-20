@@ -281,14 +281,14 @@ def planned_checks(path, recordings, items):
     print(f"  leaving out 2015-04-01: {scored([i for i in fine if i['key'][0] != '2015-04-01'], 5)[0]}")
     print("Added after the planned count: the tag motion allowance of #81, 2 ms plus 6 ms per second apart")
     moving = analyse(recordings, drift=tto.DRIFT)
-    print(f"  {sum(i['informative'] for i in moving)} informative recordings: {text(pool(moving))}")
+    print(f"  recordings with a pair beyond it: {sum(i['informative'] for i in moving)} | {text(pool(moving))}")
     for item in moving:
         for i, j, beyond, apart in item["pairs"]:
             if beyond > SEPARATED:
                 p, q = item["calls"][i], item["calls"][j]
                 print(f"  {item['key'][0]} rows {p['row_a']}/{p['row_b']} and {q['row_a']}/{q['row_b']}: "
                       f"{kind(item['labels'][i], item['labels'][j])}, {apart:.2f} s apart, "
-                      f"{beyond / 10:.1f} ms beyond the allowance")
+                      f"{(beyond - SEPARATED) / 10:.1f} ms beyond the allowance")
 
 
 if __name__ == "__main__":
