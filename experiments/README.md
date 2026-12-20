@@ -130,6 +130,37 @@ python3 -m venv "$D/overlap-env"
 
 [Plan and checks](overlap-plan.md). Expect 38 tagged pairs, 24 complete (12 vs 12 breaks) and 382 birth pairs, 181 complete (120 vs 125). Each `pair` line gives date, recording, recipient row, click number, entrant row, reference row, entrant lead in ms, exposed and reference outcomes, then the earlier check if possible. Rows include the header. One means a break. `end` and `conflict` are unknown. A separate local recount using full timestamp arrays and a direct match search agreed on all 420 pairs and their outcomes. No manual matching required.
 
+## Missing coda
+
+[T-114](../theories/failed/masked.md) · @weals-theater with OpenAI Codex · [#114](https://github.com/DenisSergeevitch/whales2human/pull/114) · [Plan](masked-plan.md)
+
+In the external directory `D`, place the [S01 dialogue CSV](#start-with-one-file),
+[all 27 S04 worksheets and the S05 Haifa CSV](#other-recordings) and the
+[S19A retagged CSV](../SOURCES.md#s19a-retagged-deployment) as `Assayag/roles.csv`.
+Keep the original bytes. The [script](masked.py) checks the
+[launch hashes](inputs.sha256) and the retagged file's hash.
+
+Run from the repository root in a Python 3.12 virtual environment.
+
+```sh
+python3 -m pip install numpy==2.3.5 xlrd==2.0.1
+python3 -I experiments/masked.py "$D" --transfer --details > "$D/masked.txt"
+python3 -I experiments/masked_check.py "$D" "$D/independent.jsonl" --transfer --check "$D/masked.txt"
+python3 -I experiments/masked_audit.py "$D"
+```
+
+Expect 326 development and 63 transfer windows. The 2023 birth recording
+adds 1,419 masks from one encounter. The [independent replay](masked_check.py)
+checks 1,808 trains to within 1e-8. [Additional checks](masked_audit.py)
+enumerate rotation combinations and report count and rapid-train controls.
+Compare the date-averaged
+edit loss with and without the other voice's rhythms. A positive difference
+(base minus augmented) favors adding those rhythms. The detailed output
+keeps individual reconstructions and source rows outside the checkout.
+Each JSON line begins with `{`. Times are elapsed seconds after the first
+click, which is omitted. The four flank IDs give previous B, next B,
+previous A and next A in that order. See [the extra comparison](masked-checks.md).
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
