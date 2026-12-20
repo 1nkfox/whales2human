@@ -144,3 +144,28 @@ population, and one day alone cannot support replication.
   for a retrospective check of S01 by tag and exact onset, including
   missing focal labels. This can corroborate the coding convention, not
   independently reassign the sounds. Replay with `--extra --details`.
+
+## Review addendum · 20 December 2026
+
+**Exploratory follow-up on these same observations.** The call-first forecast,
+its failed rule and all its exclusions stay fixed. A separate local plan
+specified counting all pressure exits, comparing marked fifths on either
+side of a sustained 30 m crossing, and testing pitch over pressure before
+tallying those endpoints. That plan was local. Its results (5/94 before,
+27/94 after, pitch gain −.007078) were known when adding this section.
+The return comparison, depth matching, wider review windows and their
+yield checks followed those counts. They cannot confirm them independently.
+
+**Comparison still to run at this revision.** [PR #94](https://github.com/DenisSergeevitch/whales2human/pull/94)
+reports 1/87 fast before and 16/87 fast after a 10 m exit. We already
+matched its 87 early pressure keys and know that 54 of our 55 early
+primary crossings share an exit with that list. On those **same 54**,
+keep S01, the wearer and the excursion fixed. Compare minutes [−60, 0)
+and [0, 60) at 10 m and at the first sustained 30 m sample. Report
+any fifth, fast, other-role, fast other-role and the original eligible
+prefixes separately. Compare both fast flags for all 87 keys with the
+[pinned table](https://github.com/sliday/whales2human/blob/bde65b8804d73c7b022271f80384abaf8b9737cd/experiments/departure-events.csv).
+A row mismatch defeats exact agreement even if totals match. Reconstruct
+later eligibility separately from their stated rule. Those later keys
+are not in that table. Keep the date breakdown and do not pool tag views.
+This is an accounting check, with no new forecast or biological test.
