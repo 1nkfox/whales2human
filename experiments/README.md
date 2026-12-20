@@ -118,6 +118,30 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## T01 deeper endpoint
+
+[Plan](t01-deeper-endpoint-plan.md) · [analysis](listener_dive.py) · [independent check](listener_dive_check.py) · [result](../discoveries/t01-deeper-endpoint.md).
+[T-239](https://github.com/DenisSergeevitch/whales2human/pull/239) tests whether the
+[T01](../theories/current/dive-intention.md)-proposed sustained-dive endpoint (≥30 m
+within 60 s) is measurable, building on [F05](../theories/failed/fast-listener.md).
+Reuses F05's published processing (listener.py) unchanged. Requires the external
+[S06](../SOURCES.md#s06-depth-and-posture) v2 sensor files (12 `prh10.mat`, SHA-256 in
+[inputs.sha256](inputs.sha256); download from Mendeley DOI 10.17632/msvscjgtfp.2 with
+a browser User-Agent) and [S01](../SOURCES.md#s01-dominica-dialogues) under `D`.
+NumPy + SciPy.
+
+```sh
+python3 -I experiments/listener_dive.py "$D"
+python3 -I experiments/listener_dive_check.py "$D"
+```
+
+Expect `F05 primary guard: 37 windows, 2 deeper>=3m in 20s`; deeper endpoint `37
+windows with coverage, 0 excluded ... 0 dive outcomes`; depth diagnostic within 60 s
+median 7.4 m max 27.2 m reach>=30 m 0, within 120 s reach>=30 m 3, within 300 s
+reach>=30 m 4 and >=100 m 4; `VERDICT: underpowered`. The check (independent endpoint
+and diagnostic logic) prints `OK: independent recount agrees on every decisive
+count.` No source rows republished; sensor files deleted after analysis.
+
 ## Third click forecast
 
 [T-88](../theories/failed/third-click.md) uses the [S01 file above](#start-with-one-file), checked by SHA-256. Use Python 3.11+ with the standard library. Run from the repository root, with `D` still set as above.

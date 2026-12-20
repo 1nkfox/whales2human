@@ -38,6 +38,8 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
+*Reviewed 2026-12-20 in [#239](https://github.com/DenisSergeevitch/whales2human/pull/239). On the real S06 sensor data, the [T01 proposed sustained-dive endpoint has zero outcomes](discoveries/t01-deeper-endpoint.md) on the development dates (listeners reach ≤27.2 m within 60 s; dives at 120–300 s). F05's 37-window sample reproduced. No launch count changed.*
+
 *Reviewed 2026-12-20 in [PR #108](https://github.com/DenisSergeevitch/whales2human/pull/108). No discovery changed. [Early starts](theories/failed/early-entry.md) were harder to predict with a new entry on six of seven development dates.*
 
 *Reviewed 2026-12-20 in [#100](https://github.com/DenisSergeevitch/whales2human/pull/100). No discovery changed. [Hour labels](theories/failed/buzz-depth.md#hour-labels) clarified after #157. See [buzz depth](theories/failed/buzz-depth.md). The adjustment increased depth error on one deployment day.*

@@ -4,7 +4,7 @@
 
 [W02](../../discoveries/dive.md) tested the caller after it was already submerged. [F02](../failed/descent-command.md) shows why even a listener whose depth is nearly constant might already be turning. A useful next test needs observations before departure.
 
-[F05](../failed/fast-listener.md) tested a shorter movement on the same development dates. The fast opening added no forecast benefit and both qualifying movements came from one date. The independent departure test remains open.
+[F05](../failed/fast-listener.md) tested a shorter movement on the same development dates. The fast opening added no forecast benefit and both qualifying movements came from one date. The independent departure test remains open. A [deeper-endpoint check](../../discoveries/t01-deeper-endpoint.md) (T-239, [PR #239](https://github.com/DenisSergeevitch/whales2human/pull/239)) on the real sensor data finds the proposed sustained-dive endpoint (≥30 m within 60 s) has **zero outcomes** on these dates: listeners reach at most 27.2 m within 60 s and dive only at 120–300 s. The proposed test is not measurable here without new paired tags.
 
 ## Proposed test
 
