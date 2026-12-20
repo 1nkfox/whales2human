@@ -165,6 +165,25 @@ def echo(g):
     return any(similar(a, b) for a in pairwise(g.a.gaps) for b in pairwise(g.b.gaps))
 
 
+def sensitivity(scores, forecasts):
+    """Exploratory checks specified in midpoint-checks.md after primary scoring."""
+    daily, bounds = [], []
+    for day in groups(scores, lambda g: g.b.day).values():
+        daily.append(mean(abs(g.y - adjust(g, g.p, g.x/g.p)) for g in day))
+    for day in groups(forecasts, lambda g: g.b.day).values():
+        observed = radius = 0
+        for g in day:
+            base, moved = forecasts[g]["history"], forecasts[g]["midpoint"]
+            if g.y is None or g.y > 500_000:
+                radius += abs(base - moved)
+            else:
+                observed += abs(base - g.y) - abs(moved - g.y)
+        bounds.append(((observed - radius)/len(day), (observed + radius)/len(day)))
+    print("adjusted repetition MAE, ms", f"{mean(daily)/1000:.4f}")
+    print("gain bounds if all forecastable calls continued, ms", len(forecasts),
+          *(f"{mean(column)/1000:.4f}" for column in zip(*bounds)))
+
+
 def evaluate(targets, training, cases):
     scores, forecasts = [], {}
     status = Counter()
@@ -218,6 +237,7 @@ def evaluate(targets, training, cases):
     flips = sum(sum(s*d for s, d in zip(signs, gains)) >= sum(gains)-1e-10
                 for signs in product((-1, 1), repeat=len(gains)))
     print("sign flips at least observed", flips, "of", 2**len(gains))
+    sensitivity(scores, forecasts)
     if cases:
         out = csv.writer(sys.stdout, lineterminator="\n")
         models = ["history", "midpoint", "reverse", "repeat", "rotated"]
