@@ -99,3 +99,27 @@ observations, probabilities, both losses and individual misses.
   `python -I experiments/stroke_dip.py "$D/Supplementary_data.Rdata"`
   then add `--pairs --details` once frozen. A decisive follow-up would
   measure incoming sound and time individual strokes on fresh pairs.
+
+## After development, before scoring any pair · T-228
+
+[First plan](https://github.com/ildarshidullin-png/whales2human/commit/c1d68caea5f33999e8dcf973777ddf7daa5c04f3)
+· [#228](https://github.com/DenisSergeevitch/whales2human/pull/228).
+Development found 75/808, 55/708 and 71/852 dips. Equal experiment
+Brier .077500 constant and .077362 H. H lost on experiment 4.
+An independent implementation agreed. Keep both controls.
+
+One additional diagnostic addresses whether a strong fixed update
+could hide a helpful small one. With paired context probability p,
+outcome y, residual r = flag − q and **unchanged** predictions, compute
+the weighted mean of r(y − p). This is the derivative of log-score
+saving at zero. If nonpositive, no positive common multiplier of r
+can improve mean log loss because that loss is convex in the multiplier.
+Report separately from the Brier decision. No change to the primary
+forecast, threshold or verdict rules.
+
+Use deciseconds for joins, physical one-based mtab positions for
+locators, and zero-based within-tag indices for parity. Include both
+cue classes when comparing cases. A dip miss here means a non-event,
+with no binary decision threshold. An overlapping future is a B start
+one minute after another scored B start. A and B may also be used in
+reverse, so the paired experiment remains the unit of replication.
