@@ -34,3 +34,12 @@ otherwise positive but inconclusive. No biological confirmation here.
 Run `python3 -I experiments/count.py "$D/S01/sperm-whale-dialogues.csv" --rows`
 after the [download](README.md#start-with-one-file). Independently recount
 before reporting. Keep failures; no window search.
+
+## After primary scoring: one stricter quality screen
+
+82 vs 104 hits in 114. One retained single-click mark (line 187) and
+potential boundary jitter motivate a post hoc robustness check, not a new
+forecast. Require all three marks to have >=2 clicks, no click within 2 ms
+of a count boundary and no start separation within 2 ms of a timing cutoff.
+Separately show dates with just one development tag, avoiding cross-tag
+ambiguity altogether. Neither check can promote or rescue the rule.
