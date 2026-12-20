@@ -253,6 +253,16 @@ separation and observed gap at the opposite end of the array.
 Expect 72 pairs, four close forecasts at 26.455 ms MAE before and
 after shifting, 26/30 wider forecasts scored. Zero pairs on the other
 dates or with reversed channels.
+## Matched replies
+
+[The matched-reply test](../theories/failed/matched-reply.md) uses the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV from [Start with one file](#start-with-one-file) and the [S05](../SOURCES.md#s05-birth-encounter) Haifa CSV from [Other recordings](#other-recordings) under the same external `D`. It needs only the Python 3.11+ standard library and checks the launch hashes. The [plan](continuation-plan.md) was committed before scoring.
+
+```sh
+python3 -I experiments/continuation.py "$D" --transfer
+python3 -I experiments/continuation.py "$D" --count-only --transfer
+```
+
+Expect 466 development opportunities: 192/243 continuations after a match vs 180/223 after a mismatch, with a stratified difference of −0.0512. The mean leave-one-date-out gain is −0.00583 bits (2/5 dates positive). Placebo subset 243: real +0.01229 vs placebo +0.01009. With `--transfer`, S05 gives 856 opportunities (339/515 vs 202/341), gain −0.00073 bits. The later S01 dates give 116 (68/74 vs 36/42), gain −0.00233. `--details` prints one `op` line per opportunity: date, recording, row of A's coda (with the header), match, placebo match and whether B continued. A separate SQLite recount reproduced all 466 development rows and both transfer tables. No manual steps.
 
 ## Contributions
 
