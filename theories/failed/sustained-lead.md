@@ -11,7 +11,7 @@ continue to call. No intent or identity follows from starting first.
 
 ## What the forecast had to beat
 
-On [S19A](../../SOURCES.md#s19a-retagged-dialogues), start from AB then BA.
+On [S19A](../../SOURCES.md#s19a-retagged-deployment), start from AB then BA.
 At the second onset of BA plus 0.5 s, forecast two further BA pairs.
 Compare AB AB followed by AB AB with identical future coverage.
 The four-pair comparison uses at most 8 s for each return, with no

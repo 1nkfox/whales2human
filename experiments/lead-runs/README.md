@@ -1,6 +1,6 @@
 # Does a new first voice keep starting first?
 
-[T02 verdict](../../theories/failed/sustained-lead.md) · [decision log](PLAN.md) · [archive search](search.md) · [researcher credits](../../SOURCES.md#s19a-retagged-dialogues)
+[T02 verdict](../../theories/failed/sustained-lead.md) · [decision log](PLAN.md) · [archive search](search.md) · [researcher credits](../../SOURCES.md#s19a-retagged-deployment)
 
 **Exploratory.** Among 24 observable changes of order, the second voice
 started three consecutive pairs 17 times, including the change. After

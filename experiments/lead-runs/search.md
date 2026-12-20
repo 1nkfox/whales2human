@@ -9,7 +9,7 @@ consecutive eight-coda sequence was recovered from the sources below.
 
 ## Scored material
 
-- [S19A](../../SOURCES.md#s19a-retagged-dialogues), all 23 tag streams
+- [S19A](../../SOURCES.md#s19a-retagged-deployment), all 23 tag streams
   for alignment. One tag on each of 14 dates for estimation. Compare
   the [S01](../../SOURCES.md#s01-dominica-dialogues) annotation without
   adding observations. The longer Pinchy dialogue in
@@ -46,6 +46,12 @@ consecutive eight-coda sequence was recovered from the sources below.
 These are search leads only. No figure, waveform, success count or
 individual label from these leads enters the estimates.
 
+- [S05](../../SOURCES.md#s05-birth-encounter), the long 8 July 2023
+  encounter, has [visual tracking](https://doi.org/10.1126/science.ady9280)
+  and [annotation material](https://doi.org/10.7910/DVN/SWIHAN).
+  SegmentWhale labels on a separate hydrophone could not be mapped to
+  stable individually tracked emitters for this purpose. This encounter
+  had been examined before. No new score or raw file used here.
 - Mauritius, [Salomé Viethen, 2024, Fig. 18](https://sabiod.lis-lab.fr/pub/S-VIETHEN_Maurice2023_Rapport_Stage-2024.pdf#page=24).
   The indexed text describes Caroline and Delphine on 19 May 2023,
   GX011654, duration 1:51. Caption and prose differ (18 codas vs 15
