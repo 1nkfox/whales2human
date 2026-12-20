@@ -1693,3 +1693,14 @@ bounded codas and unique hit targets before any boundary filter, then
 observed / mean shifted counts. Expect 107 / 74.705 overall, 44 / 32.430
 adjacent by onset and 59 / 42.035 by end. The last lines show ranges
 when omitting one date or recording.
+
+## T-274
+
+[Is a longer coda followed by a longer pause before the reply?](../theories/current/long-coda-long-pause.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
+
+```sh
+python3 -I experiments/long_coda_long_pause.py "$D/S01/sperm-whale-dialogues.csv" --power
+python3 -I experiments/long_coda_long_pause_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect an equal-date gain of **+0.00513** (5/7 dates), p = 0.0340, verdict `INCONCLUSIVE`, and +0.03762 on the later dates. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
