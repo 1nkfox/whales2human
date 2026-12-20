@@ -1832,3 +1832,42 @@ in each and their difference. Expect 7/14, 1/3 and 4/13 with
 differences .17435897, 0 and .04210526. Drop lines count estimable
 and total deletions then give extrema. Clock lines show tag, number
 of estimable shifts, extrema and nearest negative settings in ms.
+
+## T-345 S58B vowel depth and S82R URN audit
+
+[T-345](../theories/current/ship-noise-vowel-audit.md) (plan:
+[ship-noise-vowel-depth-plan.md](ship-noise-vowel-depth-plan.md)) uses
+[S82R](../SOURCES.md#s82r-recording-identifiers) (`Results.xlsx` and
+`codasp_w_urn.csv` at commit `3c0fe9dc...`),
+[S58B](../SOURCES.md#s58b-spectral-labels) (`codamd.csv`), and
+[S06 v2](../SOURCES.md#s06-depth-and-posture) `.mat` files stored outside
+the checkout. Run from the repository root with Python 3.11+, `numpy`, and
+`scipy` (no third-party Excel package required).
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Project-CETI/Database-for-ship-noise/3c0fe9dc49c08c315995ae92e4de9045e07f2b82/Results.xlsx -o "$D/S82R/Results.xlsx"
+curl -fsSL https://raw.githubusercontent.com/Project-CETI/Database-for-ship-noise/3c0fe9dc49c08c315995ae92e4de9045e07f2b82/codasp_w_urn.csv -o "$D/S82R/codasp_w_urn.csv"
+curl -fsSL https://raw.githubusercontent.com/Project-CETI/coda-vowel-phonology/be751b8761c87813754dba10ad7068a9e71367c0/codamd.csv -o "$D/S58B/codamd.csv"
+python3 -I experiments/ship_noise_vowel_audit.py \
+  --results-xlsx "$D/S82R/Results.xlsx" \
+  --codasp-urn "$D/S82R/codasp_w_urn.csv" \
+  --s06 "$D/S06" \
+  --s58b "$D/S58B/codamd.csv" \
+  --boot-reps 1000
+```
+
+The script checks SHA-256 digests of `Results.xlsx`, `codasp_w_urn.csv`,
+and `codamd.csv` and verifies `1,375/1,375` exact parity between `S82R`
+and `S58B`. Expect `a` vs `i` median depth `82.4` vs `6.8 m` (`p = 5.01e-101`),
+depth-only LODO accuracy `78.4%` pooled (`83.4%` equal-date), strictly
+`1+1+3` shallow-to-deep transition `35.5%` to `95.4%` (`p = 5.49e-53`;
+`URN=0` `35.3%` to `95.0%`; `5/5` tags), `8/8` tags (`6` named whales),
+`URN=1` median `82.7 m` / `1.077 m/s` vs `URN=0` `15.9 m` / `0.253 m/s`
+(`p = 1.75e-36`), pooled `M2` `p = 0.844` (date-boot `p = 0.888`, bout-boot
+`p = 0.998`), `autovbycoda` null across `M2`/`M3` (`p = 0.238-0.288`),
+manual `M3` bout-boot `p = 0.132` vs date-boot `p = 0.012`, `<= 15 s`
+cross-tag `URN` split (`BOTH_1` `6/51`, `kappa = +0.764`; distinct calls
+`34/50`, `kappa = -0.206`), and `1-hour` `TagOnTime` offsets on `sw078a/c`
+(`-3,599.2 s`) and `sw090a/b` (`+3,599.7 s`, shared coda `6998/7284`).
+OpenAI Codex (`gpt-6.3-astra`) independently reproduced all headline metrics
+from the raw files. No manual labeling needed.
