@@ -154,3 +154,14 @@ two individual delay tolerances, without a new species decision.
 Times for the annotated and adjacent window are sample offsets
 from HDF5 second 1310. No period information for selecting a
 continuation. Use only a single qualifying history at each anchor.
+
+## Development before transfer
+
+The WAV offsets were identical across channels in seven checks.
+On the 12 scored manual-supported pairs the fixed update lost
+1.44167 ms. Only two close pairs, both misses. On 15 automated
+pairs it lost 1.33333 ms. The subsequent five minutes gave one
+non-close pair. No forecast or eligibility changes. Keep the low
+support visible, especially given the failed positive control of
+a different small-sample design in [#89](https://github.com/DenisSergeevitch/whales2human/pull/89).
+Proceed to the separate windows once with the frozen rule.
