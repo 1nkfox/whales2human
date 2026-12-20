@@ -2,18 +2,13 @@
 import argparse
 import csv
 import hashlib
-import importlib.util
 import math
 from collections import Counter, defaultdict
 from dataclasses import dataclass
-from decimal import Decimal
 from fractions import Fraction
 from itertools import pairwise
 from pathlib import Path
 
-SPEC = importlib.util.spec_from_file_location("launch_closing", Path(__file__).with_name("closing.py"))
-LAUNCH = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(LAUNCH)
 PARTS = {
     "sw140a": [2, 3, 15, 16],
     "sw140b": [7, 8, 11, 12, 13, 14, 25, 27, 28, 30, 31, 33, 36, 38],
@@ -69,45 +64,34 @@ def verify_sources(folder):
 def load(folder):
     import xlrd
     verify_sources(folder)
-    locators = defaultdict(list)
+    seen = defaultdict(list)
+    counts = Counter()
+    calls = []
     for tag, parts in PARTS.items():
         for part in sorted(parts, key=str):
             name = f"{tag}_Coda_{part}.xls"
             sheet = xlrd.open_workbook(str(folder / name)).sheet_by_index(0)
             for index in range(1, sheet.nrows):
                 times = [float(value) for value in sheet.row_values(index)[4:] if value != ""]
-                gaps = tuple(b - a for a, b in pairwise(times))
-                if len(gaps) < 3:
+                raw = tuple(b - a for a, b in pairwise(times))
+                if len(raw) < 3:
                     continue
-                locators["2018-05-20", tag, gaps].append((name, index + 1))
-    used = Counter()
-    seen = defaultdict(list)
-    counts = Counter()
-    calls = []
-    for day, tag, raw in LAUNCH.may_rows(folder):
-        if day != "2018-05-20" or len(raw) < 3:
-            continue
-        key = day, tag, tuple(raw)
-        sheet, row = locators[key][used[key]]
-        used[key] += 1
-        previous = seen[day, len(raw)]
-        if any(tag != other and max(abs(a - b) for a, b in zip(raw, old)) < .002
-               for other, old in previous):
-            counts["duplicate_views"] += 1
-            continue
-        previous.append((tag, raw))
-        gaps = tuple(round(value, 7) for value in raw)
-        if any(value <= 0 for value in gaps):
-            counts["nonpositive"] += 1
-            continue
-        first, second, third = gaps[:3]
-        if first < .220 or second < .220 or not .015 <= third < .160:
-            continue
-        sharp = third / ((first + second) / 2) < 1 / 3
-        counts["sharp" if sharp else "mild"] += 1
-        calls.append(Coda(sheet, row, day, tag, gaps, len(gaps) + 1, sharp))
-    if any(used[key] != len(values) for key, values in locators.items()):
-        raise ValueError("Locator extraction differs from launch may_rows")
+                previous = seen[len(raw)]
+                if any(tag != other and max(abs(a - b) for a, b in zip(raw, old)) < .002
+                       for other, old in previous):
+                    counts["duplicate_views"] += 1
+                    continue
+                previous.append((tag, raw))
+                gaps = tuple(round(value, 7) for value in raw)
+                if any(value <= 0 for value in gaps):
+                    counts["nonpositive"] += 1
+                    continue
+                first, second, third = gaps[:3]
+                if first < .220 or second < .220 or not .015 <= third < .160:
+                    continue
+                sharp = third / ((first + second) / 2) < 1 / 3
+                counts["sharp" if sharp else "mild"] += 1
+                calls.append(Coda(name, index + 1, "2018-05-20", tag, gaps, len(gaps) + 1, sharp))
     return calls, counts
 
 

@@ -133,6 +133,19 @@ def main():
         changed = sum([p.source_row for p in c.peers["ordinary"][0]] != [p.source_row for p in c.peers[mode][0]]
                       for c in cases)
         print(f"Changed ordinary peer list under {mode}: {changed}/{len(cases)}")
+    type_matched = [c for c in cases if c.peers["type"][0]]
+    ordinary_expected = sum((c.peers["ordinary"][1] for c in type_matched), Fraction(0, 1))
+    changed_matched = sum([p.source_row for p in c.peers["ordinary"][0]] !=
+                          [p.source_row for p in c.peers["type"][0]] for c in type_matched)
+    print(f"Same 14 cases, ordinary reference: {sum(c.seven for c in type_matched)}/{len(type_matched)} "
+          f"vs {ordinary_expected} = {float(ordinary_expected):.4f}; "
+          f"changed peers={changed_matched}")
+    type_lengths = defaultdict(set)
+    for codas in groups.values():
+        for coda in codas:
+            type_lengths[coda.coda_type].add(coda.clicks)
+    print("Answer-conditioned coda_type click counts:",
+          {name: sorted(lengths) for name, lengths in sorted(type_lengths.items())})
     if args.details:
         for c in cases:
             print(c.source_row, c.date, c.loc, c.number, c.clicks, c.coda_type, c.clan,

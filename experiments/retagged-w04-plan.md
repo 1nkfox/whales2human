@@ -1,6 +1,6 @@
 # Plan · W04 on previously unscored Dominica encounters
 
-**Correction added after scoring:** the independence premise in this frozen plan was wrong. S19A reuses the seven S01 development encounters under different annotations. The numeric score remains a cross-annotation reproduction, not a new-encounter transfer. The original plan is preserved below for audit.
+**Correction added after scoring:** the independence premise in this frozen plan was wrong. S19A reuses the seven S01 development encounters under different annotations. The numeric score remains a cross-annotation reproduction, not a new-encounter transfer. Maintainer review also corrected the reserve map: six F04-spent dates give 12 sharp/49 mild, seven ordinary and one tree match; only sw103a is additional and has no opening. Full-call type subsets are answer-conditioned descriptions, not a repertoire explanation. The original plan is preserved below for audit.
 
 Owner: `@siriusfreak`. Frozen before reading any eligible retagged coda-length outcome.
 

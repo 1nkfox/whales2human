@@ -15,15 +15,15 @@ Require each of the first two gaps to last at least 220 ms. Require the third to
 | **Caribbean total** | **51 / 107** | **34 / 1,293** | **48 / 99 vs 12** |
 | [Main Pacific](../SOURCES.md#s02-pacific-codas) | 9 / 24 | 9 / 87 | 5 / 19 vs 4 |
 | [Separate Galápagos sample](../SOURCES.md#s03-galapagos-codas) | 0 / 2 | 0 / 5 | No matches |
-| [Retagged S01 development encounters](../SOURCES.md#s19a-retagged-deployment) | 29 / 62 | 20 / 364 | 29 / 62 vs 7.67; repertoire null |
+| [Retagged S01 development encounters](../SOURCES.md#s19a-retagged-deployment) | 29 / 62 | 20 / 364 | 29 / 62 vs 7.67; descriptive full-call-label subsets |
 
 For each sharp case, find up to three mild calls from the same date and collection. For each of the first two gaps, the larger value divided by the smaller must be at most 1.15. Rank by summed squared log differences of those two gaps. Sum the peers' fractions reaching seven to get the expected count. Round only after summing.
 
-The [retagged Dominica reanalysis](fourth-click-dominica.md) passed its numeric cross-annotation criteria on the **same S01 development encounters**, not new biological encounters. Its planned same-repertoire comparison gave 13 observed versus exactly 13 expected on 45 testable cases. Annotation reproduction does not add biological replication, and the testable advantage does not exceed coda-type composition.
+The [retagged Dominica reanalysis](fourth-click-dominica.md) passed its numeric cross-annotation criteria on the **same S01 development encounters**, not new biological encounters. Its same-repertoire subset gave 13 observed versus 13 expected on 45 cases, but `guy_coda_type` and `decision_tree_coda_type` are assigned from complete codas. These are answer-conditioned descriptive breakdowns, not fair forecasting controls or proof that repertoire explains the advantage.
 
-An [exploratory S14 broad-group check](fourth-click-caribbean-repertoire.md) left the Caribbean transfer unchanged at **7/19 versus 1/3** under both `FVgrp` and `FVgvOLD`, with no changed peer list. S14 lacks per-coda type labels, so the exact Dominica repertoire explanation remains untested there.
+An [exploratory S14 broad-group check](fourth-click-caribbean-repertoire.md) left the Caribbean transfer unchanged at **7/19 versus 1/3** under both `FVgrp` and `FVgvOLD`, with no changed peer list. Because the restrictions change nothing, they cannot distinguish explanations. S14 lacks per-coda type labels; 6/24 sharp and 23 mild location keys are blank and explicitly flagged.
 
-The [Pacific exact-type check](fourth-click-pacific-repertoire.md) changed the weak remainder from **5/19 versus 4** to **2/14 versus 2**; the broader clan control remained **4/18 versus 3**. Thus the small Pacific advantage also disappears on cases testable within exact coda type.
+The [Pacific type breakdown](fourth-click-pacific-repertoire.md) changed the weak remainder from **5/19 versus 4** to **2/14 versus 2**; the broader clan subset remained **4/18 versus 3**. On the same 14 type-matched cases the ordinary reference is **2 versus 1.5**, and only one peer list changes. Types 48/412 always have four clicks and 83/87 always eight, so exact type conditions on the answer and cannot establish a repertoire explanation.
 
 The [birth-encounter context check](fourth-click-birth-context.md) did not attenuate its result: same-`SegmentWhale` controls gave **10/21 versus 1/3**, and same-recording controls **8/18 versus 1/2**. Exact coda type is unlabelled in that source.
 

@@ -14,7 +14,7 @@ The July 2023 birth encounter is a large part of the original Caribbean W04 resu
 
 The implementation check reproduces **22 sharp and 607 mild** openings. One sharp case has no ordinary peer. Same-whale matching retains all 21 ordinarily matched cases but changes 18 of 22 peer lists. Same-recording matching retains 18 and changes 20 of 22 lists. The expectation falls rather than rises under both restrictions.
 
-**Interpretation:** the recorded whale label and recording segment do not explain the birth-encounter association. The effect remains on the cases testable within those contexts. This differs from the exact-coda-type attenuation in the [retagged Dominica](fourth-click-dominica.md) and [Pacific](fourth-click-pacific-repertoire.md) samples.
+**Descriptive result:** the association remains on cases testable within the recorded whale label and recording segment. These source-local controls do not establish absence of other context effects. The answer-conditioned [Dominica](fourth-click-dominica.md) and [Pacific](fourth-click-pacific-repertoire.md) type breakdowns answer a different, non-causal question.
 
 ## Limits
 
@@ -30,7 +30,7 @@ python3 -I experiments/birth_w04_context.py \
   --csv experiments/birth-w04-context-cases.csv
 ```
 
-The script verifies SHA-256 `a5be2fc8c5f35efd3b5f815de7c9fcd4791e1e1e1e7eda8c116e399372f1e5b7` and must print **10/21 vs 5/3**, **10/21 vs 1/3**, and **8/18 vs 1/2**. The [manifest](../experiments/birth-w04-context-cases.csv) publishes all 22 sharp cases and all three ordered peer lists with exact expectations. The plan is preserved at `experiments/birth-w04-context-plan.md`.
+The script verifies SHA-256 `a5be2fc8c5f35efd3b5f815de7c9fcd4791e1e1e1e7eda8c116e399372f1e5b7` and must print **10/21 vs 5/3**, **10/21 vs 1/3**, and **8/18 vs 1/2**. The [manifest](../experiments/birth-w04-context-cases.csv) publishes all 22 sharp cases and all three ordered peer lists with exact expectations. Consistent with S05's aggregate-only permission, it publishes source-row locators and click counts but **no per-call ICI values**. The plan is preserved at `experiments/birth-w04-context-plan.md`.
 
 A second implementation reproduced all three scores and agreed on **22/22 cases**, every ordered peer source-row list, peer outcome and reduced expectation, with zero differences.
 

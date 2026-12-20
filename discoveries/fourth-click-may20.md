@@ -24,7 +24,7 @@ python3 -I experiments/may20_w04.py \
   "$D/S04" --csv experiments/may20-w04-cases.csv --details
 ```
 
-The script verifies every worksheet against `experiments/inputs.sha256` and must print **3/9 versus 1/3** for both comparisons. The [manifest](../experiments/may20-w04-cases.csv) publishes every sharp case, worksheet row, outcome and both ordered peer lists. The [plan](../experiments/may20-w04-plan.md) was committed before scoring.
+The script verifies and opens only the 18 documented May 20 worksheets; the nine `sw143a` files are not required. It must print **9 sharp / 65 mild**, **3 duplicate-view exclusions**, then **3/9 versus 1/3** for both comparisons. The [manifest](../experiments/may20-w04-cases.csv) publishes every sharp case, worksheet row, outcome and both ordered peer lists. The [plan](../experiments/may20-w04-plan.md) was committed before scoring and now records the subset-only dependency correction.
 
 A second independent implementation agreed on **9/9 cases**, both ordered peer lists and exact expectations. Its first score incorrectly required seven additional clicks after the opening; direct worksheet counts of 9, 7 and 9 total clicks restored the frozen total-length outcome and the **3/9 versus 1/3** result without changing any case or peer.
 

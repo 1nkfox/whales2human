@@ -2,6 +2,8 @@
 
 Track [T-86](https://github.com/DenisSergeevitch/whales2human/pull/86) · owner @siriusfreak · planned 2026-12-20 after the published birth-encounter score was already known.
 
+**Review correction:** S05 is aggregate-only for this use. The public manifest retains source-row locators, click counts and matched outcomes but no per-call ICI fields; scores and peer lists are unchanged.
+
 ## Status and question
 
 This is **exploratory sensitivity analysis**, not a new confirmation. The original July 2023 birth-encounter result is **10/21 matched sharp cases reaching seven versus 5/3 expected**. The source has no coda-type field. It does contain `SegmentWhale` and `Recording`; the new question is whether the result survives matching within the same recorded whale label or recording segment.

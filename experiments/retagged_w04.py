@@ -16,14 +16,12 @@ LAUNCH = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(LAUNCH)
 DATES = LAUNCH.DATES
 F04_DATES = {
-    "sw069b": "2014-04-13", "sw071a": "2014-04-18", "sw075a": "2014-04-26",
-    "sw078b": "2015-03-20", "sw080a": "2015-03-27", "sw091a": "2015-04-01",
-}
-LATER_DATES = {
+    "sw091a": "2015-04-01", "sw091b": "2015-04-01",
     "sw097a": "2015-04-07", "sw100a": "2015-04-10", "sw100b": "2015-04-10",
-    "sw103a": "2016-04-12", "sw115b": "2016-04-24",
-    "sw133a": "2016-05-12", "sw133b": "2016-05-12", "sw134a": "2016-05-13",
+    "sw115b": "2016-04-24", "sw133a": "2016-05-12", "sw133b": "2016-05-12",
+    "sw134a": "2016-05-13",
 }
+LATER_DATES = {"sw103a": "2016-04-12"}
 SHA256 = "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"
 
 
@@ -216,8 +214,8 @@ def main():
     parser.add_argument("csv_input", type=Path)
     parser.add_argument("--csv", type=Path)
     parser.add_argument("--details", action="store_true")
-    parser.add_argument("--coverage", action="store_true", help="Opening-only F04-date coverage")
-    parser.add_argument("--later-coverage", action="store_true", help="Opening-only later-date coverage")
+    parser.add_argument("--coverage", action="store_true", help="Opening-only coverage on the six F04-spent dates")
+    parser.add_argument("--later-coverage", action="store_true", help="Opening-only coverage on additional sw103a")
     args = parser.parse_args()
     if args.coverage or args.later_coverage:
         date_map = LATER_DATES if args.later_coverage else F04_DATES

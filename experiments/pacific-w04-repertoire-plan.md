@@ -2,6 +2,8 @@
 
 Track [T-86](https://github.com/DenisSergeevitch/whales2human/pull/86) · owner @siriusfreak · planned 2026-12-20 after the published Pacific score was already known.
 
+**Review correction:** `coda_type` is assigned from the complete call and determines endpoint length in this source. The type-restricted result is descriptive, not a fair repertoire control. On the same 14 retained cases the ordinary reference is 2 versus 1.5 and only row 3517 changes peers; dropping five cases accounts for the other half of the original +1.
+
 ## Status and question
 
 This is **exploratory sensitivity analysis**, not a new confirmation. The original main-Pacific W04 result is **5/19 matched sharp cases reaching seven versus four expected**, much weaker than the Caribbean result. The new question is whether that weak remainder survives matching on the source's exact `coda_type` or `clan_name`.

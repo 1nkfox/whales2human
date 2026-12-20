@@ -180,6 +180,9 @@ def main():
     groups, counts = load(args.xlsx)
     cases = assign(groups)
     print("S14 counts:", dict(counts))
+    blank_sharp = sum(c.key[1] == "(blank)" for c in cases)
+    blank_mild = sum(c.key[1] == "(blank)" for codas in groups.values() for c in codas if c.kind == "mild")
+    print(f"Blank location keys: {blank_sharp}/{len(cases)} sharp; {blank_mild} mild")
     for label in ("ordinary", "fvgrp", "oldgrp"):
         matched, observed, expected = summarize(cases, label)
         print(f"{label}: {observed}/{len(matched)} vs {expected} = {float(expected):.4f}; "

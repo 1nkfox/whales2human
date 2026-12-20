@@ -2,6 +2,8 @@
 
 Track [T-86](https://github.com/DenisSergeevitch/whales2human/pull/86) · owner @siriusfreak · planned 2026-12-20 after the original transfer and its independent reproduction.
 
+**Review correction:** both group restrictions change zero peer lists, so the comparison cannot distinguish explanations. Blank location keys affect 6/24 sharp and 23 mild cases and are explicitly flagged.
+
 ## Status and question
 
 This is **exploratory sensitivity analysis**, not a new confirmation. PR #28 already scored the frozen W04 rule at **7/19 versus one-third expected**, and a second implementation reproduced all 24 sharp cases. The new question is narrower: does that score survive when mild controls must also share the source's broad repertoire-group labels?

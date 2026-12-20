@@ -84,7 +84,7 @@ def summarize(cases, mode):
 
 
 def write_csv(path, cases):
-    fields = ["source_row", "recording", "whale", "coda", "nclicks", "seven", "gap1", "gap2", "gap3"]
+    fields = ["source_row", "recording", "whale", "coda", "nclicks", "seven"]
     for mode in ("ordinary", "whale", "recording"):
         fields += [mode + "_peers", mode + "_peer_outcomes", mode + "_expected"]
     with path.open("w", newline="", encoding="utf-8") as stream:
@@ -92,8 +92,7 @@ def write_csv(path, cases):
         writer.writeheader()
         for c in cases:
             row = {"source_row": c.source_row, "recording": c.recording, "whale": c.whale, "coda": c.number,
-                   "nclicks": c.clicks, "seven": int(c.seven),
-                   "gap1": c.gaps[0], "gap2": c.gaps[1], "gap3": c.gaps[2]}
+                   "nclicks": c.clicks, "seven": int(c.seven)}
             for mode in ("ordinary", "whale", "recording"):
                 peers, expected = c.peers[mode]
                 row[mode + "_peers"] = ";".join(str(p.source_row) for p in peers)

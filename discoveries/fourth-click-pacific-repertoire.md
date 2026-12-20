@@ -1,8 +1,8 @@
-# W04 · Exact coda type removes the small Pacific remainder
+# W04 · Pacific type and clan labels give answer-conditioned descriptive breakdowns
 
-**Status:** exploratory sensitivity analysis · [T-86](https://github.com/DenisSergeevitch/whales2human/pull/86) · owner @siriusfreak.
+**Status:** exploratory descriptive analysis · [T-86](https://github.com/DenisSergeevitch/whales2human/pull/86) · owner @siriusfreak.
 
-The original main-Pacific W04 comparison was weak: **5/19 matched sharp cases reached seven clicks versus four expected**. This analysis asks whether exact `coda_type` or broader `clan_name` matching changes that already-published result. It is not a new encounter test or a new transfer verdict.
+The original main-Pacific W04 comparison was weak: **5/19 matched sharp cases reached seven clicks versus four expected**. This analysis describes how exact `coda_type` and broader `clan_name` matching partition that already-published result. It is not a new encounter test, a real-time repertoire control or evidence that type explains the forecast.
 
 ## Result
 
@@ -11,14 +11,17 @@ The original main-Pacific W04 comparison was weak: **5/19 matched sharp cases re
 | Ordinary same-date rule | **5/19** | **4** | **+1** |
 | Same `coda_type` | **2/14** | **2** | **0** |
 | Same nonmissing `clan_name` | **4/18** | **3** | **+1** |
+| Ordinary reference on the same 14 type-matched cases | **2/14** | **1.5** | **+0.5** |
 
-The opening-only implementation check reproduces **24 sharp and 87 mild** cases. Five ordinary sharp cases have no peer. Ten have no same-type peer; six have no same-clan peer when empty and `#N/A` clan labels are treated as missing. Type restriction changes six of 24 peer lists; clan restriction changes one.
+The opening-only implementation check reproduces **24 sharp and 87 mild** cases. Five ordinary sharp cases have no peer. Ten have no same-type peer; six have no same-clan peer when empty and `#N/A` labels are missing. Type restriction changes six of 24 peer lists, but **only one—source row 3517—changes among the 14 type-matched cases**.
 
-**Interpretation:** exact coda type accounts for the small remaining Pacific advantage on the 14 cases that can be tested. The broader clan comparison preserves the original +1 on 18 cases. This does not refute the frozen W04 rule or show that every original sharp/mild difference is a type difference. It does mean the weak Pacific remainder is not independent evidence beyond the source's coda-type composition.
+Thus half of the original +1 disappears in the full type-conditioned table because five ordinarily matched cases are dropped. On the retained 14, the ordinary reference gives **2 versus 1.5**, while type restriction gives **2 versus 2**; only one peer list changes. These are different selected comparisons, not one controlled estimate.
 
-## Limits and relation to Caribbean checks
+## Why this cannot establish a repertoire explanation
 
-The original outcomes were already public, so this is a sensitivity analysis. Ten sharp cases cannot contribute to the exact-type score. No new threshold, p-value or success verdict is introduced. The result is consistent with the [Dominica exact-type attenuation](fourth-click-dominica.md), while the [Caribbean broad-group check](fourth-click-caribbean-repertoire.md) could not test exact type because S14 lacks those labels.
+`coda_type` is an answer-conditioned full-call label. In the opening-filtered source, types **48 and 412 always have four clicks**, while **83 and 87 always have eight**. The other observed labels likewise map to fixed click counts in this source. Conditioning on such a label therefore uses the endpoint being predicted.
+
+The **2 versus 2** result is descriptive. It cannot show that an early four-click rhythm adds nothing beyond repertoire, because repertoire was not supplied as information available at click four. Clan labels and the **4/18 versus 3** comparison are also exploratory source annotations, not a validated real-time alternative.
 
 ## Reproduce
 
@@ -30,8 +33,8 @@ python3 -I experiments/pacific_w04_repertoire.py \
   --csv experiments/pacific-w04-repertoire-cases.csv
 ```
 
-The script verifies SHA-256 `96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf` and must print **5/19 vs 4**, **2/14 vs 2**, and **4/18 vs 3**. The [manifest](../experiments/pacific-w04-repertoire-cases.csv) publishes every sharp case, outcome, type/clan label and all three ordered peer lists with exact expectations. The plan is preserved at `experiments/pacific-w04-repertoire-plan.md`.
+The script verifies SHA-256 `96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf` and prints the three original scores, the same-14 ordinary reference **2 versus 1.5**, one changed retained peer list and the answer-conditioned type/click mapping. The [manifest](../experiments/pacific-w04-repertoire-cases.csv) publishes every sharp case, outcome, labels and ordered peer lists with exact expectations. The plan is preserved at `experiments/pacific-w04-repertoire-plan.md`.
 
-A second implementation reproduced all three scores and agreed on **24/24 cases**, every ordered peer list, peer outcome and reduced expectation after applying the frozen two-gap filter and ranking. Its initial exploratory version used only ICI1, which created 11 peer-list differences; the documented two-gap rule resolved all of them without changing any source opening or outcome.
+A second implementation reproduced the original scores and all 24 rows. The paired-14 diagnostic and type-length mapping were added after maintainer review; they do not alter any original case, peer or outcome.
 
 [Original W04](fourth-click.md) · [Source credit](../SOURCES.md#s02-pacific-codas) · [PR #86](https://github.com/DenisSergeevitch/whales2human/pull/86)

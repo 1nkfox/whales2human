@@ -172,9 +172,9 @@ python3.11 -I experiments/retagged_w04.py \
   --csv experiments/retagged-w04-cases.csv --details
 ```
 
-Expect **29/62 versus 7.6667 expected**, numeric verdict **reproduces**, and the exploratory same-`guy_coda_type` comparison **13 versus 13.0000 on 45 cases**. The alternative decision-tree labels give **23 versus 21.5000 on 56 cases**. The [plan](retagged-w04-plan.md) predates length outcomes but contains a corrected, mistaken independence premise. Report this only as cross-annotation reproduction together with the repertoire limitation.
+Expect **29/62 versus 7.6667 expected**, numeric verdict **reproduces**, and the descriptive same-`guy_coda_type` subset **13 versus 13.0000 on 45 cases**. The alternative decision-tree labels give **23 versus 21.5000 on 56 cases**. Both labels use complete codas and condition on the answer; neither is a fair click-four control or proof of a repertoire explanation. The [plan](retagged-w04-plan.md) predates length outcomes but contains a corrected, mistaken independence premise. Report only cross-annotation reproduction plus descriptive label breakdowns.
 
-`python3.11 -I experiments/retagged_w04.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --coverage` checks the six F04 dates without scoring endings: only **one sharp and two mild openings**, with no match. `--later-coverage` checks the six genuinely later dates: **7 sharp and 43 mild**, three ordinary matches on one date and **no same-type match** under either label system. Neither reserve can resolve the type-controlled question.
+`python3.11 -I experiments/retagged_w04.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --coverage` checks the six F04-spent dates without scoring endings: **12 sharp and 49 mild**, seven ordinary matches and one same-decision-tree match (rows 2787 and 2774), after grouping simultaneous views. `--later-coverage` checks only additional `sw103a`: **127 rows and no eligible opening**. Neither command scores an ending; the reserves cannot resolve the type-blind question.
 
 ## Ongoing trains
 
