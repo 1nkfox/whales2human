@@ -1,4 +1,4 @@
-"""Predict an overlapping coda's final mark from the first three B clicks and A's opening.
+"""T-50. Predict an overlapping coda's final mark from the first three B clicks and A's opening.
 
 See offset-plan.md. Inputs are the launch S01 dialogue CSV and selected S06
 pressure files. No download. All event times for selection are in 0.1 µs ticks.
@@ -95,12 +95,18 @@ def contested(c, marks, until, radius, times):
                for q, stamp in marks for t in times)
 
 
-def issue(b, rec, other_tags, marks, used):
+def screen(b, other_tags):
     if len(b.gap) < 2 or not all(15*T <= g <= 600*T for g in b.gap[:2]):
         return "prefix"
     if any(len(q.gap) >= 2 and all(abs(x-y) <= 2*T for x, y in zip(b.gap[:2], q.gap[:2]))
            for q in other_tags):
         return "credit"
+
+
+def issue(b, rec, other_tags, marks, used):
+    bad = screen(b, other_tags)
+    if bad:
+        return bad
     starts = [c for c in rec if c.role != 1 and 10*T <= abs(c.t[0]-b.t[0]) <= 500*T
               and c.t[0] < b.t[2]]
     if not starts:
@@ -139,7 +145,7 @@ def collect(root, calls):
             records[c.rec].append(c)
     events, used = [], set()
     print("Development", len(calls), "rows, selected", sum(map(len, records.values())),
-          "rows in", len(records), "REC")
+          "rows in", len(records), "REC,", sum(len(c.t) for rec in records.values() for c in rec), "marks")
     total = Counter()
     for tag in TAGS:
         raw = pressure(root, tag)
@@ -199,7 +205,7 @@ def ridge(x, y, train, test):
     return np.clip(intercept + z[test] @ beta, 0, 2000), beta[-1]
 
 
-def folds(events, project, omit=None, motion=False):
+def folds(events, project, omit=None, motion=False, own=None):
     # Build A projections once. Each local swap stays within date, so it
     # only permutes these projections and never changes training membership.
     x = np.array([e.base + (e.motion if motion else []) for e in events], dtype=float)
@@ -214,14 +220,15 @@ def folds(events, project, omit=None, motion=False):
         train = scored & ~test
         cue, center = np.array([project(e.a.gap[0], frozenset((omit, day, e.b.tag)))
                                 for e in events]).T
-        base, _ = ridge(x, y, train, test)
-        data.append((train, test, cue, center, base))
+        design = x if own is None else np.column_stack([x, own(day)])
+        base, _ = ridge(design, y, train, test)
+        data.append((train, test, cue, center, base, design))
 
     def predict(order=None):
         output = np.zeros((len(y), 5))
-        for train, test, cue, center, base in data:
+        for train, test, cue, center, base, design in data:
             shifted = cue if order is None else cue[order]
-            augmented, slope = ridge(np.column_stack([x, shifted]), y, train, test)
+            augmented, slope = ridge(np.column_stack([design, shifted]), y, train, test)
             output[test] = np.column_stack([base, augmented, shifted[test], center[test],
                                             np.full(test.sum(), slope)])
         return output
@@ -308,6 +315,36 @@ def swap_test(events, scored, predict, real):
     return matches
 
 
+def own_check(calls, events, project):
+    """Post hoc comparison frozen separately in offset-check.md."""
+    donors = []
+    for tag in TAGS:
+        other = [c for c in calls if c.tag[:5] == tag[:5] and c.tag != tag and c.role == 1]
+        donors.extend(c for c in calls if c.tag == tag and c.role == 1 and not screen(c, other)
+                      and 0 < c.t[-1] - c.t[2] <= 2000*T)
+
+    def lookup(b, day):
+        candidates = [c for c in donors if c.tag not in (day, b.tag)]
+        assert len(candidates) >= 15
+
+        def distance(c):
+            return ((b.gap[0]-c.gap[0])**2 + (b.gap[1]-c.gap[1])**2, c.row)
+
+        nearest = sorted(candidates, key=distance)[:15]
+        return np.median([(c.t[-1]-c.t[2])/T for c in nearest])
+
+    def own(day):
+        return np.array([lookup(e.b, day) for e in events])
+
+    direct = [np.mean([abs(e.y-lookup(e.b, tag)) for e in events if e.b.tag == tag]) for tag in TAGS]
+    print("Post hoc: B lookup alone by date", np.round(direct, 5), "equal-date", round(np.mean(direct), 5))
+    summarize("B lookup added to both", events, folds(events, project, own=own)(),
+              np.ones(len(events), bool))
+    print("A ended by B3", sum(e.a.t[-1] <= e.b.t[2] for e in events),
+          "median absolute start and end separation (ms)",
+          *[np.median([abs(e.b.t[k]-e.a.t[k])/T for e in events]) for k in (0, -1)])
+
+
 def main(root, details):
     calls = read(root)
     events = collect(root, calls)
@@ -323,6 +360,7 @@ def main(root, details):
         kept = [e for e, ok in zip(events, scored) if ok and e.b.tag != omit]
         summarize("omit "+omit, kept, folds(kept, project, omit)(), np.ones(len(kept), bool))
     covered = [e for e, ok in zip(events, scored) if ok and e.motion is not None]
+    print("No motion coverage, B rows", [e.b.row for e, ok in zip(events, scored) if ok and e.motion is None])
     for motion in (False, True):
         summarize("motion" if motion else "covered", covered, folds(covered, project, motion=motion)(),
                   np.ones(len(covered), bool))
@@ -332,6 +370,12 @@ def main(root, details):
                          ("A starts first", lambda e: e.a.t[0] < e.b.t[0]),
                          ("B starts first", lambda e: e.a.t[0] > e.b.t[0])]:
         summarize(label, events, p, scored & [check(e) for e in events])
+    selected = [e for e, ok in zip(events, scored) if ok]
+    print("Scored A+B marks", sum(len(e.a.t)+len(e.b.t) for e in selected),
+          "B marks after B3", sum(len(e.b.t)-3 for e in selected))
+    print("B2 before A2", sum(e.b.t[1] < e.a.t[1] for e in selected),
+          "A3 observed by B3", sum(len(e.a.t) >= 3 and e.a.t[2] <= e.b.t[2] for e in selected))
+    own_check(calls, selected, project)
     if details:
         partners = {i: events[j].b.row for u, v in matches for i, j in ((u, v), (v, u))}
         print("tag Arow Brow lag A2lead Aprojected Aactual Bremaining base augmented gain clean swapBrow")
