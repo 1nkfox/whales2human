@@ -15,6 +15,10 @@ SPEC = importlib.util.spec_from_file_location("launch_closing", Path(__file__).w
 LAUNCH = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(LAUNCH)
 DATES = LAUNCH.DATES
+F04_DATES = {
+    "sw069b": "2014-04-13", "sw071a": "2014-04-18", "sw075a": "2014-04-26",
+    "sw078b": "2015-03-20", "sw080a": "2015-03-27", "sw091a": "2015-04-01",
+}
 SHA256 = "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"
 
 
@@ -24,6 +28,7 @@ class Coda:
     date: str
     tag: str
     repertoire: str
+    decision_tree: str
     unit: str
     nclicks: int
     gaps: tuple[float, ...]
@@ -41,7 +46,7 @@ class Case:
     expected: Fraction
 
 
-def load(path):
+def load(path, date_map=DATES):
     if hashlib.sha256(path.read_bytes()).hexdigest() != SHA256:
         raise ValueError("Retagged CSV differs from the pinned Assayag et al. release")
     counts = Counter()
@@ -50,7 +55,7 @@ def load(path):
     with path.open(newline="", encoding="utf-8-sig") as stream:
         for row_number, row in enumerate(csv.DictReader(stream), 2):
             tag = row["REC"][:6]
-            if tag not in DATES or int(row["nClicks"]) < 4:
+            if tag not in date_map or int(row["nClicks"]) < 4:
                 continue
             counts["rows_ge4"] += 1
             nclicks = int(row["nClicks"])
@@ -61,7 +66,7 @@ def load(path):
             if any(gap <= 0 for gap in gaps):
                 counts["nonpositive_internal_gap"] += 1
                 continue
-            date = DATES[tag]
+            date = date_map[tag]
             previous = seen[date, len(gaps)]
             if any(tag != other and max(abs(a - b) for a, b in zip(gaps, old)) < .002
                    for other, old in previous):
@@ -72,7 +77,8 @@ def load(path):
                 continue
             sharp = 3 * gaps[2] < (gaps[0] + gaps[1]) / 2
             counts["sharp" if sharp else "mild"] += 1
-            groups[date].append(Coda(row_number, date, tag, row["guy_coda_type"], row["Unit"],
+            groups[date].append(Coda(row_number, date, tag, row["guy_coda_type"],
+                                     row["decision_tree_coda_type"], row["Unit"],
                                      nclicks, tuple(gaps), sharp))
     return groups, counts
 
@@ -95,13 +101,28 @@ def match(groups):
     return cases, mild
 
 
-def repertoire_challenge(groups, cases):
+def opening_coverage(groups):
+    counts = Counter()
+    for date, codas in sorted(groups.items()):
+        for sharp in (coda for coda in codas if coda.sharp):
+            for same_type in (False, True):
+                peers = [peer for peer in codas if not peer.sharp and
+                         (not same_type or peer.repertoire == sharp.repertoire) and
+                         all(sharp.gaps[i] / 1.15 <= peer.gaps[i] <= sharp.gaps[i] * 1.15
+                             for i in (0, 1))]
+                if peers:
+                    counts["same_type_matched" if same_type else "matched"] += 1
+                    counts[("same_type_" if same_type else "") + date] += 1
+    return counts
+
+
+def repertoire_challenge(groups, cases, field="repertoire"):
     matched = []
     for case in cases:
         sharp = case.sharp
         peers = sorted(
             (peer for peer in groups[sharp.date] if not peer.sharp and
-             peer.repertoire == sharp.repertoire and
+             getattr(peer, field) == getattr(sharp, field) and
              all(sharp.gaps[i] / 1.15 <= peer.gaps[i] <= sharp.gaps[i] * 1.15 for i in (0, 1))),
             key=lambda peer: (sum(math.log(sharp.gaps[i] / peer.gaps[i]) ** 2 for i in (0, 1)), peer.row),
         )[:3]
@@ -157,11 +178,11 @@ def bootstrap(differences):
 
 
 def write_csv(path, cases):
-    fields = ["source_row", "date", "tag", "repertoire", "unit", "nclicks", "reached7",
+    fields = ["source_row", "date", "tag", "repertoire", "decision_tree_coda_type", "unit", "nclicks", "reached7",
               "gap1", "gap2", "gap3", "peer_rows", "peer_outcomes",
               "expected_numerator", "expected_denominator"]
     with path.open("w", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         for case in cases:
             writer.writerow({
@@ -169,6 +190,7 @@ def write_csv(path, cases):
                 "date": case.sharp.date,
                 "tag": case.sharp.tag,
                 "repertoire": case.sharp.repertoire,
+                "decision_tree_coda_type": case.sharp.decision_tree,
                 "unit": case.sharp.unit,
                 "nclicks": case.sharp.nclicks,
                 "reached7": int(case.sharp.reached7),
@@ -187,7 +209,12 @@ def main():
     parser.add_argument("csv_input", type=Path)
     parser.add_argument("--csv", type=Path)
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--coverage", action="store_true", help="Opening-only F04-date coverage")
     args = parser.parse_args()
+    if args.coverage:
+        groups, counts = load(args.csv_input, F04_DATES)
+        print(f"F04-date opening-only coverage: {dict(counts)}; matches={dict(opening_coverage(groups))}")
+        return
     groups, counts = load(args.csv_input)
     cases, mild = match(groups)
     matched, observed, expected, difference, dates, differences, verdict, sign_flip = summarize(cases)
@@ -228,6 +255,9 @@ def main():
     secondary, secondary_observed, secondary_expected = repertoire_challenge(groups, cases)
     print(f"Exploratory same-repertoire matches: {len(secondary)}/{len(cases)}; "
           f"observed={secondary_observed}; expected={float(secondary_expected):.4f}")
+    tree_secondary, tree_observed, tree_expected = repertoire_challenge(groups, cases, "decision_tree")
+    print(f"Exploratory same-decision-tree-type matches: {len(tree_secondary)}/{len(cases)}; "
+          f"observed={tree_observed}; expected={float(tree_expected):.4f}")
     if args.details:
         for case in cases:
             print(f"CASE {case.sharp.row}; {case.sharp.date}; {case.sharp.tag}; "

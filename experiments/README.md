@@ -103,7 +103,9 @@ python3.11 -I experiments/retagged_w04.py \
   --csv experiments/retagged-w04-cases.csv --details
 ```
 
-Expect **29/62 versus 7.6667 expected**, verdict **reproduces**, and the exploratory same-repertoire comparison **13 versus 13.0000 on 45 cases**. The [plan](retagged-w04-plan.md) predates length outcomes. The primary transfer and the repertoire limitation must be reported together.
+Expect **29/62 versus 7.6667 expected**, verdict **reproduces**, and the exploratory same-`guy_coda_type` comparison **13 versus 13.0000 on 45 cases**. The alternative decision-tree labels give **23 versus 21.5000 on 56 cases**. The [plan](retagged-w04-plan.md) predates length outcomes. The primary transfer and the repertoire limitation must be reported together.
+
+`python3.11 -I experiments/retagged_w04.py "$D/S22/dswp-2014-2016-retagged-maor-2025.csv" --coverage` checks the other six dates without scoring endings: only **one sharp and two mild openings**, with no match, so they cannot resolve the type-controlled question.
 
 ## Contributions
 

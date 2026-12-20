@@ -14,7 +14,8 @@ Opening-only screening found **62 sharp and 364 mild openings on six dates**. Ev
 | Raw sharp | **29 / 62** | — |
 | Raw mild | **20 / 364** | — |
 | Equal-date fractions | **55.25%** | **19.11% expected** |
-| Same-repertoire secondary, exploratory | **13 / 45** | **13.0000 expected** |
+| Same-`guy_coda_type` secondary, exploratory | **13 / 45** | **13.0000 expected** |
+| Same-decision-tree-type secondary, exploratory | **23 / 56** | **21.5000 expected** |
 
 The primary O−E was **+21.3333**. It exceeded the frozen `O >= 2E` and `O-E >= 3` thresholds. Five dates were positive, one was zero and none was negative. Exact whole-date sign flips gave **p=0.03125**; the 10,000-resample whole-date bootstrap interval was **+4.8333 to +45.6667**.
 
@@ -50,6 +51,8 @@ The planned secondary comparison repeated the same date and gap matching while a
 
 This secondary analysis is exploratory and does not change the frozen primary verdict. Also, `guy_coda_type` is assigned from the complete coda and is not available at click four, so it is an explanatory decomposition, not a fair real-time forecasting alternative. It directly challenges an interpretation that the early rhythm adds predictive information beyond repertoire membership.
 
+The source's second `decision_tree_coda_type` field gives the same direction of caution without an exact null: **56 of 62** sharp cases had same-type peers, with **23 observed versus 21.50 expected**. Thus the alternative type system reduces O−E from +21.33 to +1.50 rather than eliminating it. Neither secondary result supports a strong type-independent claim.
+
 ## Reproduce
 
 Python 3.11+ standard library:
@@ -66,18 +69,28 @@ Expected lines:
 ```text
 Matched sharp: 29/62 vs 7.6667 expected; O-E=+21.3333; sign-flip p=0.031250; verdict=reproduces
 Exploratory same-repertoire matches: 45/62; observed=13; expected=13.0000
+Exploratory same-decision-tree-type matches: 56/62; observed=23; expected=21.5000
 ```
 
-The [manifest](../experiments/retagged-w04-cases.csv) publishes every sharp source row, opening, outcome, ordered mild peers and exact expectation. All 33 misses remain visible.
+Opening-only coverage on the six other Dominica dates is reproducible without reading their length outcomes:
+
+```sh
+python3.11 -I experiments/retagged_w04.py \
+  "$D/S22/dswp-2014-2016-retagged-maor-2025.csv" --coverage
+```
+
+It finds only **one sharp and two mild openings**, with no ordinary or same-type match. These dates cannot supply the next within-repertoire test. The 129 rows with at least four clicks comprise 119 from `sw091a` and ten from `sw078b`. The source labels `sw078b` as 2015-03-19 while the launch recorder map assigns 2015-03-20; coverage preserves the frozen launch map, records the discrepancy and scores no endings.
+
+The [manifest](../experiments/retagged-w04-cases.csv) publishes every sharp source row, both type labels, opening, outcome, ordered mild peers and exact expectation. All 33 misses remain visible.
 
 ## Independent check
 
-A second standard-library implementation reproduced all primary counts, date values, the 45-case same-repertoire null and the frozen verdict. It then agreed on **all 62/62 sharp rows**, outcomes, ordered peers and reduced expectations. Its first descriptive table used `decision_tree_coda_type` rather than `guy_coda_type`; correcting that field gave the repertoire table above without changing either score. Its initial bootstrap used the 95th rather than 97.5th percentile upper index; the frozen interval calculation then matched **+4.8333 to +45.6667** exactly.
+A second standard-library implementation reproduced all primary counts, date values, the 45-case same-repertoire null and the frozen verdict. It then agreed on **all 62/62 sharp rows**, outcomes, ordered peers and reduced expectations. Its first descriptive table used `decision_tree_coda_type` rather than `guy_coda_type`; separating the fields gave the repertoire table above without changing the primary score. Its initial bootstrap used the 95th rather than 97.5th percentile upper index; the frozen interval calculation then matched **+4.8333 to +45.6667** exactly. The follow-up independently confirmed **56 cases, 23 observed and 21.50 expected** for decision-tree controls, all 62 rows including both labels, and the **129-row, 1-sharp, 2-mild, zero-match** coverage result. It separately confirmed the `sw078b` source/launch date-label discrepancy.
 
 ## Claim limit and next test
 
 This is a new-encounter result within one Caribbean population, not a new population. It predicts an annotated seven-click boundary, not a recipient response, hearing, intention or biological silence. Repertoire and annotation convention remain the strongest explanations for the matched advantage.
 
-The next decisive test should freeze a **within-repertoire or type-blind comparison on new encounters** before treating the fourth-click rhythm as more than a marker of known coda forms. The present data cannot support that stronger claim for the 17 cases without same-repertoire controls.
+The next decisive test should freeze a **within-repertoire or type-blind comparison on new encounters** before treating the fourth-click rhythm as more than a marker of known coda forms. The present data cannot support that stronger claim for the 17 cases without same-`guy_coda_type` controls, and the six remaining dates lack the openings needed for a new test.
 
 [Original W04](fourth-click.md) · [Source credit](../SOURCES.md#s22-retagged-dominica-codas) · [PR #86](https://github.com/DenisSergeevitch/whales2human/pull/86)
