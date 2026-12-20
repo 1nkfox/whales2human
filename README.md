@@ -38,7 +38,7 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20 in [#25](https://github.com/DenisSergeevitch/whales2human/pull/25). Qualified [W04](discoveries/fourth-click.md) with the failed ungated fourth-click extension; the published gated W04 comparison and the other three [launch findings](LOG.md#launch) remain unchanged.*
+*Reviewed 2026-12-20 in [#25](https://github.com/DenisSergeevitch/whales2human/pull/25). Qualified [W04](discoveries/fourth-click.md) with the failed ungated fourth-click extension; the published gated W04 comparison, the [two-buoy test](theories/current/array-pace.md) ([#29](https://github.com/DenisSergeevitch/whales2human/pull/29)), [listener result](theories/failed/fast-listener.md) ([#1](https://github.com/DenisSergeevitch/whales2human/pull/1)), and [overlap result](theories/failed/overlap.md) ([#11](https://github.com/DenisSergeevitch/whales2human/pull/11)) stand.*
 
 ## How to join the research
 

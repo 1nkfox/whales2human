@@ -73,6 +73,31 @@ python3 -m venv .venv
 
 We ran the pressure replay with NumPy 2.4.6 and SciPy 1.15.3. It reconstructs the three decisions on all 45 original rows. It replaces the first pressure sample, stops before possible tag release, and requires complete coverage. This run keeps the sample fixed. It cannot test the original caller assignments or independently reselect the excursions. The medians in the report come from the original continuous-time analysis.
 
+## Listener depth
+
+[F05](../theories/failed/fast-listener.md) uses the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV from [Start with one file](#start-with-one-file) and the [S06](../SOURCES.md#s06-depth-and-posture) v2 tag files from [Dive forecasts](#dive-forecasts). Download the listed files manually to the same external `D` directory. The listener script checks SHA-256 against [inputs.sha256](inputs.sha256). It reads eleven of the twelve sensor files. The third-ranked 078b contributes only to the annotation inventory. No manual row selection or audio interpretation is needed to reproduce these calculations.
+
+From the root with those inputs, run the following in a fresh virtual environment. Tested with Python 3.14.8 on macOS.
+
+```sh
+python3 -m venv "$D/listener-env"
+"$D/listener-env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1
+"$D/listener-env/bin/python" -I experiments/listener.py "$D" --details
+```
+
+[listener.py](listener.py) prints exclusions and, with `--details`, the disposition of each non-focal opening, the two predictions and both error flags at 0.5. Row numbers include the header. `first` and `fifth` indicate the first failed motion check. Positive `delta_m` means deeper. The [plan](listener-plan.md) defines the ridge fits and date split. [Further controls](listener-checks.md) reuse these dates. Expect the following before the date deletion checks for each run.
+
+| Run | Deeper / scored | Brier gain from adding fast |
+| --- | ---: | ---: |
+| Primary | 2/37 | −.00001585 |
+| Allow underway | 14/77 | +.01454037 |
+| Alternate view | 2/35 | +.00111044 |
+| Alternate allowing underway | 14/73 | +.00050714 |
+| Isolated | 1/32 | +.00123607 |
+| Isolated allowing underway | 5/58 | +.01338635 |
+
+For a direct spot check, take dialogue rows 420, 904 and 466 on `sw15_061bprh10.mat`. Set `i = floor(10 * (TsTo + ICI1 + ICI2 + ICI3 + ICI4))`. With zero-based indices, subtract the median of pressure samples `i-4` through `i` from the median of `i+196` through `i+200`. Expect **+3.4735, +5.2650 and −4.1724 m**, respectively. A separate local recount using sliding medians, direct timestamp searches and augmented least squares matched all six sets of rows, depth changes and forecasts at printed precision. This is a calculation check on the same data. The command above runs the published analysis only.
+
 ## Paired starts
 
 ```sh
@@ -93,6 +118,53 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Ongoing trains
+
+[T-11](../theories/failed/overlap.md) needs the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV from [Start with one file](#start-with-one-file), all 27 [S04](../SOURCES.md#s04-may-recordings) sheets and the [S05](../SOURCES.md#s05-birth-encounter) Haifa CSV from [Other recordings](#other-recordings) under the same external `D`. The script checks the launch hashes. With Python 3.11+ run from the root
+
+```sh
+python3 -m venv "$D/overlap-env"
+"$D/overlap-env/bin/python" -m pip install xlrd==2.0.2
+"$D/overlap-env/bin/python" -I experiments/overlap.py "$D" --details
+```
+
+[Plan and checks](overlap-plan.md). Expect 38 tagged pairs, 24 complete (12 vs 12 breaks) and 382 birth pairs, 181 complete (120 vs 125). Each `pair` line gives date, recording, recipient row, click number, entrant row, reference row, entrant lead in ms, exposed and reference outcomes, then the earlier check if possible. Rows include the header. One means a break. `end` and `conflict` are unknown. A separate local recount using full timestamp arrays and a direct match search agreed on all 420 pairs and their outcomes. No manual matching required.
+
+## Two-buoy pace test
+
+[Plan](array-pace-plan.md) · [analysis](array_pace.py) · [result](../theories/current/array-pace.md).
+Use [S09](../SOURCES.md#s09-whalesonic). Place the six original HDF5
+files named in the [sample manifest](array-pace.sha256) in an external
+directory `D`, or use the [optional range reader](array_download.py)
+below with curl. It requests selected chunks from ETH, stores about
+3.1 GB of decoded arrays outside the checkout and skips existing files.
+The analysis validates every slice. Tested on Python 3.14.8.
+
+```sh
+python3 -m venv "$D/array-env"
+P="$D/array-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 h5py==3.16.0
+# Omit both download commands if using complete local HDF5 files.
+"$P" -I experiments/array_download.py "$D"
+"$P" -I experiments/array_download.py "$D" --transfer
+"$P" -I experiments/array_pace.py "$D" --details
+"$P" -I experiments/array_pace.py "$D" --transfer --details
+"$P" -I experiments/array_pace.py "$D" --reset --details
+"$P" -I experiments/array_pace.py "$D" --transfer --reset --details
+```
+
+Manifest keys are the recording stem, recorder, start second and length
+in seconds. Hash the C-order little-endian float32 sample bytes, channel
+order Tetra-A, B, C, Top under `recorders/Rec-*/channels`, 100 kHz,
+before filtering and without an array header. Each `trial` line reports
+date, minute start in seconds, two local path IDs, latest A, B anchor,
+B return, two witness offsets, observed and baseline gaps, A and B
+fractional changes, full witness flag and witness return. Times and
+gaps after path IDs are sample indices or differences within the minute.
+Offsets are witness minus primary, measured at latest A and estimated
+from B history. Expect 32 development and 25 transfer cases, transfer
+MAE 45.340 → 45.955 ms, rotation tail .691. The optional reset changes
+coverage, leaving the same scored cases.
 ## Fourth click extension
 
 [The extension failed](../theories/failed/fourth-click-universal.md) when we removed the opening restrictions. See the [exploratory plan and date corrections](fourth-extension-plan.md). Use Python 3.11+ with the standard library. Keep the four files listed above for Dominica, Pacific, Galápagos and birth, plus [S01 DominicaCodas.csv](../SOURCES.md#s01-dominica-dialogues) in `S01/`. The script verifies all five against [inputs.sha256](inputs.sha256) and downloads nothing.
