@@ -259,6 +259,14 @@ On the pinned inputs the blank form should give **350 pending, zero completed pa
 
 The [audio audit](../theories/current/annotation-coverage.md) uses the 47 [WhAM placements](recipient/wham.csv) to check coverage. Follow [the two replay paths](recipient/README.md) to verify the unmarked ascents from the tables or rebuild the audio links from all 1,501 WAVs. The separate [56-clip operator list](recipient/blind-cuts.csv) requires continuous recordings for new ratings.
 
+## Rebuild tagged paired starts
+
+[W03 / W02 check and limits](source-replay.md) · [#139](https://github.com/DenisSergeevitch/whales2human/pull/139). 13/13 tagged pairs matched. On 45 fixed trips sound scored 42 vs 43 for movement, or 40 vs 41 excluding two disputed calls.
+
+```sh
+python3 -I experiments/source_replay.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
 ## Paired starts
 
 ```sh
