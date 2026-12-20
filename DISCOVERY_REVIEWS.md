@@ -74,4 +74,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#199](https://github.com/DenisSergeevitch/whales2human/pull/199). No discovery changed. [Giving the nearer companion a 10 m advantage](theories/failed/trio-choice.md) after a feeding mark raised error in both trios despite beating the average shifted forecast.*
 
+*Reviewed 2026-12-20 in [#213](https://github.com/DenisSergeevitch/whales2human/pull/213). No discovery changed. [Adjacent starts](theories/failed/next-turn.md) accounted for 35.8% of the delayed excess from onset and 52.5% from the last click. The latter fell below half without two disputed sheets.*
+
 *Reviewed 2026-12-20 in [#170](https://github.com/DenisSergeevitch/whales2human/pull/170). No discovery changed. Only 11 [stroke restart forecasts](theories/current/stroke-restart.md) followed a marked buzz start. The detector recorded restarts in 6 of those 11 minutes and 27 of the other 42. Two pairs had no marked starts among eligible cases. The test remains inconclusive.*
