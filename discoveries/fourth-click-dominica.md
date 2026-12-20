@@ -1,10 +1,10 @@
 # T-86 · W04 reproduced across Dominica annotations, but repertoire explained the testable advantage
 
-**Correction:** S22 contains retagged versions of the same seven S01 development encounters, not new biological encounters. The earlier “new-encounter transfer” wording was wrong. **The numeric cross-annotation result remains 29 of 62 sharp openings reaching seven clicks versus 7.67 expected from matched mild openings.** The planned repertoire challenge found **13 observed versus exactly 13.00 expected** among 45 cases with same-repertoire controls. This is annotation reproduction, not independent biological transfer, and the testable advantage does not exceed coda-type composition.
+**Correction:** S19A contains retagged versions of the same seven S01 development encounters, not new biological encounters. The earlier “new-encounter transfer” wording was wrong. **The numeric cross-annotation result remains 29 of 62 sharp openings reaching seven clicks versus 7.67 expected from matched mild openings.** The planned repertoire challenge found **13 observed versus exactly 13.00 expected** among 45 cases with same-repertoire controls. This is annotation reproduction, not independent biological transfer, and the testable advantage does not exceed coda-type composition.
 
 ## Frozen numeric comparison
 
-The [plan](../experiments/retagged-w04-plan.md), commit `ecc1ba61d8a2d5704a034fc38f38156b4309434a`, was committed before reading seven-click outcomes and preserved PR #28's opening, peer matching and decision thresholds. Its independence statement was incorrect: the S22 rows reuse the seven S01 development deployments under a different annotation release. The score checks reproducibility across annotations of the same encounters; it cannot add biological replication.
+The [plan](../experiments/retagged-w04-plan.md), commit `ecc1ba61d8a2d5704a034fc38f38156b4309434a`, was committed before reading seven-click outcomes and preserved PR #28's opening, peer matching and decision thresholds. Its independence statement was incorrect: the S19A rows reuse the seven S01 development deployments under a different annotation release. The score checks reproducibility across annotations of the same encounters; it cannot add biological replication.
 
 Opening-only screening found **62 sharp and 364 mild openings on six dates**. Every sharp case had a same-date mild control. The filters excluded 262 duplicate views, 12 rows with nonpositive internal gaps and one row with a missing required ICI field from 2,950 rows with at least four clicks.
 
@@ -60,7 +60,7 @@ Python 3.11+ standard library:
 ```sh
 D="$HOME/whales2human-inputs"
 python3.11 -I experiments/retagged_w04.py \
-  "$D/S22/dswp-2014-2016-retagged-maor-2025.csv" \
+  "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" \
   --csv experiments/retagged-w04-cases.csv --details
 ```
 
@@ -76,7 +76,7 @@ Opening-only coverage on the six other Dominica dates is reproducible without re
 
 ```sh
 python3.11 -I experiments/retagged_w04.py \
-  "$D/S22/dswp-2014-2016-retagged-maor-2025.csv" --coverage
+  "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --coverage
 ```
 
 It finds only **one sharp and two mild openings**, with no ordinary or same-type match. These dates cannot supply the next within-repertoire test. The 129 rows with at least four clicks comprise 119 from `sw091a` and ten from `sw078b`. The source labels `sw078b` as 2015-03-19 while the launch recorder map assigns 2015-03-20; coverage preserves the frozen launch map, records the discrepancy and scores no endings.
@@ -95,4 +95,4 @@ This is a cross-annotation result on reused Caribbean encounters, not a new popu
 
 The next decisive test should freeze a **within-repertoire or type-blind comparison on new encounters** before treating the fourth-click rhythm as more than a marker of known coda forms. The present data cannot support that stronger claim for the 17 cases without same-`guy_coda_type` controls, and none of the remaining dates supplies a sufficiently powered type-controlled sample.
 
-[Original W04](fourth-click.md) · [Source credit](../SOURCES.md#s22-retagged-dominica-codas) · [PR #86](https://github.com/DenisSergeevitch/whales2human/pull/86)
+[Original W04](fourth-click.md) · [Source credit](../SOURCES.md#s19a-retagged-deployment) · [PR #86](https://github.com/DenisSergeevitch/whales2human/pull/86)

@@ -1,6 +1,6 @@
 # Plan · W04 on previously unscored Dominica encounters
 
-**Correction added after scoring:** the independence premise in this frozen plan was wrong. S22 reuses the seven S01 development encounters under different annotations. The numeric score remains a cross-annotation reproduction, not a new-encounter transfer. The original plan is preserved below for audit.
+**Correction added after scoring:** the independence premise in this frozen plan was wrong. S19A reuses the seven S01 development encounters under different annotations. The numeric score remains a cross-annotation reproduction, not a new-encounter transfer. The original plan is preserved below for audit.
 
 Owner: `@siriusfreak`. Frozen before reading any eligible retagged coda-length outcome.
 
@@ -37,7 +37,7 @@ Python 3.11+ standard library:
 
 ```sh
 python3.11 -I experiments/retagged_w04.py \
-  "$D/S22/dswp-2014-2016-retagged-maor-2025.csv" \
+  "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" \
   --csv experiments/retagged-w04-cases.csv --details
 ```
 
