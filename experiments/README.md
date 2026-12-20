@@ -699,6 +699,49 @@ python3 -m venv "$D/gap-env"
 
 [Expected scores](../theories/failed/latest-gap.md) after the source audit are 213 returns at 46.4600 and 34.9210 ms (216 alternate). The script first prints 47 candidate links with 90 flagged rows across tags, then both original runs, both audited runs and the two unchanged May runs. Original scores are 215 returns with context and updated errors of 44.3280 and 32.8560 ms, then 61 May returns at 37.1698 and 44.6194 ms. Details include row numbers (header = 1), unscored issues, time from A2 to B1 and all errors. The [plan](next-gap-plan.md) includes the secondary checks. Only the first eligible cue after the previous wearer start counts, even when the five seconds elapse unscored. A separate recount by grouping on the next wearer start and computing errors directly from the five locators agreed across the four runs.
 
+## May opening audit
+
+[PR #198](https://github.com/DenisSergeevitch/whales2human/pull/198)
+· [Plan and follow-ups](may-opening-plan.md)
+· [Report](../theories/failed/may-opening.md)
+· [Code](may_opening.py)
+
+For the May part of [#5](#next-opening), download the 27 matching
+**XLS and FLAC pairs** from the [S04 folders](../SOURCES.md#s04-may-recordings)
+into `$D/S04` with original names. Use the [worksheet list](#other-recordings),
+excluding sw140b 19, 21 and 26. Both [worksheet](inputs.sha256) and
+[audio](early-audio.sha256) hashes are checked. No other data or manual
+scoring. Tested with Python 3.14.6 from the repository root.
+
+```sh
+D="$HOME/whales2human-inputs"
+python3 -m venv "$D/may-env"
+"$D/may-env/bin/python" -m pip install xlrd==2.0.2 numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0
+"$D/may-env/bin/python" -I experiments/may_opening.py "$D" --details
+```
+
+Look for 61 original slots, one overlapping pair (sw140b 25 rows
+52 and 54), two weak first marks, 59 retained slots, 33.9896 vs
+41.9390 ms Context vs Update, and six passing the shape check.
+`slot` prints worksheet rows for B's two prior calls, the previous
+other call, current cue and return, followed by lead time, four errors
+(Last, Own, Context, Update) and exclusion reasons. Numbers start at
+one for worksheet rows including headers and zero for audio samples.
+The final lines give the best possible gains after discarding rows
+and the 16-forecast bound against Last. The optional `checks=False`
+argument to [#5's report](next_gap.py) skips its extra subset tables
+here. The original replay retains its default output.
+
+Follow [#108](#early-entry) for pulse shapes. Round each mark to
+the nearest 60 kHz sample. Filter 60 ms centered on it with a fourth-order
+3–20 kHz Butterworth bandpass forward and backward. The largest 15-sample
+mean square within ±2 ms must be positive and at least 16 times the
+window median of this power. For each comparison, slide a central
+1 ms waveform over the other by up to ±0.2 ms. Require absolute
+normalized correlation ≥.65 within each opening and <.55 for all four
+cue-to-return pairs. This checks distinct shapes only. Preserve all
+forecast slots and apply all audio screens after scoring.
+
 ## Spectral entry test
 
 [Plan](spectral-entry-plan.md) · [analysis](spectral_entry.py) · [results](../theories/current/spectral-entry.md).

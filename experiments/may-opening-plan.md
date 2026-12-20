@@ -107,8 +107,8 @@ replacement. For each budget maximize equal-date gains separately over
 Context and Last. Show the worst deletions and whether the sign survives.
 Also bound the minimum number of individual forecast exclusions for
 Update to beat Last by letting the adversary remove arbitrary slots per
-date, retaining both dates and ≥20 total. This is sensitivity to
-discarding data, not a rule to select cases or a bound on relabeling.
+date, retaining both dates and ≥20 total. This only addresses discarding
+data. It cannot bound the effect of relabeling.
 Do not change the forecast or promote a selected improvement.
 
 ## Final checks on the same slots, after c445353
