@@ -118,3 +118,25 @@ skipped missing cues and outcomes and kept future values out of histories.
 Making the cue equal the single-increase indicator improved all 125
 forecasts. Complementing it worsened all 125. A deliberately extreme
 check of the calculation only.
+
+## Development decision before opening 2019
+
+[First scorer](https://github.com/Waland2/whales2human/commit/f057797bf1ad9c7ea93ebff3703d195f3c413303)
+gave 1,745 forecasts. H .691090, C .723918, updated .725116.
+969 improved, 776 worsened. C beat the update in 2005 and on 182,
+with a .000053 gain on 186. Rotation tail .681. Even in hindsight
+the best nonnegative weight was zero. Keep all criteria as planned.
+
+Two challenges motivated by development, diagnostic only.
+
+1. H beat C on every deployment. Apply the same update to H using
+   H's smallest cell and C's cue probability. Split the primary
+   saving by flag to see whether numerous small wins with no buzz
+   mask bigger errors with one.
+2. To reduce confounding by slowly changing activity, compare
+   consecutive B forecasts when A's start flag switches. Separately
+   for off→on and on→off, count single increases on the buzz side
+   only versus the zero side only. Show ties and the single-increase
+   count contrast before the cue on pairs covered at both times.
+   A minute may occur in two comparisons. These are descriptive,
+   without additional tests or a change to the verdict.
