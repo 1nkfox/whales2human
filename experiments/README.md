@@ -2390,6 +2390,60 @@ in each and their difference. Expect 7/14, 1/3 and 4/13 with
 differences .17435897, 0 and .04210526. Drop lines count estimable
 and total deletions then give extrema. Clock lines show tag, number
 of estimable shifts, extrema and nearest negative settings in ms.
+
+## T-358 Caribbean dialect and depth
+
+[Plan and decisions](clan-depth-plan.md) · [Results](../theories/failed/clan-depth.md)
+· [Scorer](clan_depth.py). Run from the repository root with Python
+3.11+ and curl. The example pins the versions used with Python 3.14.
+Use a new directory outside the checkout.
+
+```sh
+D="$HOME/whales2human-inputs/t358"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 openpyxl==3.1.5
+"$P" -I experiments/clan_depth_inputs.py "$D"
+"$P" -I experiments/clan_depth.py "$D" --details > "$D/dates.txt"
+"$P" -I experiments/clan_depth.py "$D" --transfer --details > "$D/transfer.txt"
+"$P" -I experiments/clan_depth_check.py "$D" "$D/dates.txt" "$D/transfer.txt"
+```
+
+The [downloader](clan_depth_inputs.py) reuses the reviewed
+[lead-runs reader](lead-runs/fetch.py) for public ZIP ranges and
+SHA-256 checks. To supply files yourself use these exact paths.
+
+- [S28V](../SOURCES.md#s28v-caribbean-repertoires) file 35056751 as
+  `vachon.xlsx`. Use FULL. No spreadsheet recalculation.
+- [S01](../SOURCES.md#s01-dominica-dialogues)
+  `S01/sperm-whale-dialogues.csv` and the complete
+  [S19A](../SOURCES.md#s19a-retagged-deployment) CSV as
+  `S19A/sw103a.csv` (historical cache name).
+- [S06](../SOURCES.md#s06-depth-and-posture) v2 in `S06/`.
+  Use `sw14_106aprh10.mat`, `sw14_114bprh10.mat`, `sw14_119bprh10.mat`,
+  `sw15_061bprh10.mat`, `sw15_078aprh10.mat`, `sw15_085aprh10.mat`,
+  `sw15_090bprh10.mat` and for transfer `sw16_103aprh10.mat`.
+  If the individual links fail use the [v2 ZIP](https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2).
+
+The scorer verifies [launch hashes](inputs.sha256) and three further
+digests in `checked`. No manual annotation. The EE interpretation
+requires reading [Figure 1](../SOURCES.md#s28v-caribbean-repertoires).
+It is absent from the fitted forecasts. Each `case` line gives tag,
+CSV row (header 1), recording, already slowing flag, isolated flag,
+cue score, measured absolute depth change, repeat, history, augmented
+forecast and absolute error saved (metres). `omit` lines identify
+rejected prefixes. Adding `--original` to the two `clan_depth.py` commands
+restores the analysis before screening prior starts for double credit.
+Keep those outputs separate from the corrected run.
+
+Expect `actual` lines with 434 forecasts over seven dates, 199 wins,
+and mean absolute errors .7227443 / .6371415 / .6406820 m in order
+of repeat, history and history with cue. On transfer expect 27 forecasts,
+10 wins and .9487147 / .7063806 / .7416489 m. The last decimal may vary.
+Run the [independent check](clan_depth_check.py) after the two corrected
+runs have verified the inputs. It rebuilds cases and both forecasts from
+those inputs without importing the scorer. Expect exclusions 2383, 2550,
+2554 and `matched 461` with maximum discrepancy below 10⁻⁸.
 ## Pair distance
 
 [T-297](../theories/current/pair-range.md) uses the
