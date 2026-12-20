@@ -104,7 +104,7 @@ When reporting a discrepancy, give the source release, command, environment, obs
 [S06 v2](../SOURCES.md#s06-depth-and-posture) files in
 [inputs.sha256](inputs.sha256). Follow [Dive forecasts](#dive-forecasts)
 to place them outside the checkout. Also save the
-[Assayag et al. CSV](../SOURCES.md#s-assayag-role-check) with its original
+[S19A CSV from Assayag et al.](../SOURCES.md#s19a-retagged-deployment) with its original
 bytes as `$D/Assayag/roles.csv`. All fourteen hashes are checked. Tested
 on Python 3.12.16 with NumPy 2.3.5 and SciPy 1.17.0.
 
