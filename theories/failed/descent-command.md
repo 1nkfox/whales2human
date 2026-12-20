@@ -23,6 +23,11 @@ we read pressure directly on the [S06](../../SOURCES.md#s06-depth-and-posture)
 `p[i+200] − p[i]` gives **+3.09 m**. The original value matches
 `p[i+300] − p[i]`, **30 s** after onset. The same [replay](../../experiments/README.md#cumulative-turning)
 recovers both starting depths and pitches and +7.10 m at 20 s for row 932.
+
+[The maintainer's check](https://github.com/DenisSergeevitch/whales2human/pull/59#pullrequestreview-6431063615) reproduced +3.09154 m at 20 s
+and +4.89811 m at 30 s on row 1784, and +7.10 m at 20 s on row 932.
+These are depth changes from S01 onsets, separate from the
+[seven observed turns](cumulative-turn.md#movement-check) timed from S19A.
 Both cases still clear three metres and both whales were already tilted down.
 This check does not reconstruct the 20 matched controls per event.
 

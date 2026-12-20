@@ -20,9 +20,9 @@ should recover a similar change for the same two openings. Orientation,
 interference or annotation could instead make the change specific to one
 receiver. The tags need not be the two callers.
 
-- Use the original 528 windows, [S59](../SOURCES.md#s59-incoming-calls) and
+- Use the original 528 windows, [S19A](../SOURCES.md#s19a-retagged-deployment) and
   the same [replay](cumulative_turn.py). On each date, compare that day's
-  selected tag A with every other S59 tag B. Here A and B label recorders.
+  selected tag A with every other S19A tag B. Here A and B label recorders.
   Match without roles, IPIs, motion or scores. Require four opening gaps
   each ≥15 ms and within 2 ms of their counterpart. Use the most populated
   0.5 s interval of observed A minus B start times (earliest on ties).
@@ -63,7 +63,7 @@ receiver. The tags need not be the two callers.
 I inspected archive sizes and eight WAV headers. Some files are stereo
 120 kHz. W04 already linked clip 1301 to a disputed sequence. Search that
 format in S07 revision `a2e5d6dd02fc60343e1288c33314e14e8b7aa5be`
-for S59 openings. Use click timing for retrieval, never the pulse values,
+for S19A openings. Use click timing for retrieval, never the pulse values,
 movement or direction of the forecast error. Develop the detector and reject
 false matches using displaced or reordered timing patterns. Freeze a waveform
 test before comparing pulse estimates or perspective. Record failed routes.
@@ -95,7 +95,7 @@ For timing development I inspected peak offsets in 1204, 1205, 1210, 1250,
 spacings or stereo delays. These are exploratory measurement checks on
 reused observations. Never add anything from the clip to a forecast.
 
-1. Match against all S59 tags on our seven dates. Require duration within
+1. Match against all S19A tags on our seven dates. Require duration within
    one sample of the padded clip, ≥4 clicks, all gaps ≥15 ms and a unique
    reciprocal match. Locate each mark at 0.5 s plus accumulated gaps.
    Require a peak in the ±2 ms window at least 20 dB over median clip
@@ -130,7 +130,7 @@ reused observations. Never add anything from the clip to a forecast.
 ## After the first audio pass, before testing forecast sensitivity
 
 The timing gate at `42da1a1` left 169 candidate clips and 15 complete
-pairs. Row 201 was the only large contrast (1.475 ms in S59, 0.083 ms
+pairs. Row 201 was the only large contrast (1.475 ms in S19A, 0.083 ms
 with the broad envelope search, 0.450 ms with the narrower search).
 There is insufficient support for the aggregate contrast. Keep those
 results. For that case show how the channels, pulse search and competing

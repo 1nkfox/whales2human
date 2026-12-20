@@ -23,7 +23,7 @@ is on the whale whose movement we forecast. B is another tag on that date.
 The recordings can differ because of angle, reflections, interference or
 which pulse was marked. We cannot tell which tag gave a better reading.
 
-We linked four opening gaps within 2 ms each in [Assayag et al. S59](../SOURCES.md#s59-incoming-calls).
+We linked four opening gaps within 2 ms each in [Assayag et al. S19A](../SOURCES.md#s19a-retagged-deployment).
 No roles, pulses, movement or forecast scores entered the match. The
 [densest half-second of clock differences](turn-source-plan.md#measure-the-same-change-twice)
 gave 266 one-to-one links. The 20 displaced windows per tag pair gave
@@ -51,7 +51,7 @@ five-click calls agree to 0.050 ms. The two inter-tag start offsets differ by
 0.300 ms. Yet the changes disagree even using all five clicks. These are
 absolute shifts in the median, before capping. Rows include the header.
 
-| S59 rows on A / B | First three on A | First three on B | Five on A | Five on B |
+| S19A rows on A / B | First three on A | First three on B | Five on A | Five on B |
 | --- | ---: | ---: | ---: | ---: |
 | 3550→3551 / 3644→3645 | 0.008 ms | 1.975 ms | 0.008 ms | 1.883 ms |
 | 3554→3555 / 3648→3649 | 0.000 ms | 1.367 ms | 0.000 ms | 1.342 ms |
@@ -88,7 +88,7 @@ after flooring (best signed margin −7.22 m). No comparison excluded the
 
 [WhAM S07](../SOURCES.md#s07-wham-clips) provides audio without deployment
 IDs. We searched 219 stereo clips at 120 kHz, matching length to the nearest
-sample of each S59 duration plus one second, with ±1 sample tolerance.
+sample of each S19A duration plus one second, with ±1 sample tolerance.
 Of 231 candidate links, 22 failed click count or minimum gap and 27 failed
 the [timing test](turn-source-plan.md#after-matching-before-stricter-checks-or-blind-pulse-reads).
 182 passed in order, 10 in reverse and five with one gap moved from first
@@ -103,13 +103,13 @@ then the largest amplitude 1–8 ms later or, separately, 2–5 ms later.
 Take the three-click median per channel, average the channels per call,
 then difference the calls. Keep the 0.5 ms cap for scoring.
 
-| Peak search | Mean error vs S59 | Rotated | Error omitting each segment | Threshold flips vs S59 | Channel flips |
+| Peak search | Mean error vs S19A | Rotated | Error omitting each segment | Threshold flips vs S19A | Channel flips |
 | --- | ---: | ---: | ---: | --- | ---: |
 | 1–8 ms | 0.0964 ms | 0.0907 ms | 0.0161–0.1142 ms | 201, 202, 215, 217 | 1/15 |
 | 2–5 ms | 0.1183 ms | 0.1490 ms | 0.0482–0.1417 ms | 122, 202, 203, 215, 217 | 4/15 |
 
-**Only one large S59 change qualified.** On rows 200→201, clips 1411→1412,
-the uncapped change is 1.475 ms in S59, 0.083 ms for 1–8 ms and 0.450 ms
+**Only one large S19A change qualified.** On rows 200→201, clips 1411→1412,
+the uncapped change is 1.475 ms in S19A, 0.083 ms for 1–8 ms and 0.450 ms
 for 2–5 ms. The latter is 0.900 ms on channel one and zero on channel two.
 On the second call, channel one favors peaks around 3.8 ms and channel
 two around 2.7 ms in that narrower search. All six clicks on both channels

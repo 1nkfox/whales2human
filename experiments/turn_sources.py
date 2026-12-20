@@ -360,10 +360,10 @@ def main():
     parser.add_argument("inputs", type=Path)
     opt = parser.add_mutually_exclusive_group()
     opt.add_argument("--audio", action="store_true", help="also measure S07 clips 1204–1422")
-    opt.add_argument("--example", action="store_true", help="only S59 and clips 1411–1412")
+    opt.add_argument("--example", action="store_true", help="only S19A and clips 1411–1412")
     args = parser.parse_args()
     root = args.inputs
-    path = turn.checked(root, turn.S59)
+    path = turn.checked(root, turn.S19A)
     with path.open(encoding="utf-8-sig", newline="") as stream:
         raw = {i: r for i, r in enumerate(csv.DictReader(stream), 2) if r["Tag"][2:] in TAGS}
     if args.example:

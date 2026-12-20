@@ -4,6 +4,24 @@
 
 [W02](../../discoveries/dive.md) tested the caller after it was already submerged. [F02](../failed/descent-command.md) shows why even a listener whose depth is nearly constant might already be turning. A useful next test needs observations before departure.
 
+[F05](../failed/fast-listener.md) tested a shorter movement on the same development dates. The fast opening added no forecast benefit and both qualifying movements came from one date. The independent departure test remains open.
+
+## What two tags showed
+
+In the [paired descent check](paired-descent.md), all 28 windows with later
+downward movement came from four excursions on one date. The potential
+listener was already descending ten seconds before click one in each case.
+Only six openings qualified for the onset test. No date had both speeds,
+so there were **zero matched pairs**. The test still needs new encounters.
+
+## What the one-minute test added
+
+In the [one-minute forecast](one-minute-departure.md), six shallow windows ended in just two 30 m crossings on one date. The wearer had already tilted down before the first click in all six. The forecast missed its target. All six eligible openings on the later primary tags were slow, and the one fast opening on the alternate tags had no departure.
+
+The two studies share [one fast opening on 19 March 2015](one-minute-departure.md#a-fast-opening-on-two-tags), S01 rows 1350 and 1501. The [paired test](paired-descent.md) found no new descent in 30 s. The same wearer reached only 1.44 m in 60 s. These are two measurements of one encounter.
+
+The [review index](dive-windows.md) compares 10 m and 30 m crossings on the same dives. The [available clips](annotation-coverage.md) cover none of the 70 ascents without a marked fifth click. Checking for missed calls requires continuous audio for the [blind review](../../experiments/recipient/README.md#blind-audit).
+
 ## Proposed test
 
 - Find independently identifiable callers and listeners with synchronized clocks and movement records. Document the uncertainty in role and propagation time. Use an existing observational recording.

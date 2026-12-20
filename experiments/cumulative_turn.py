@@ -20,7 +20,7 @@ DEVELOP = ("106a", "114b", "119a", "061b", "078a", "085a", "090b")
 TRANSFER = "103a"
 # First possible tag releases in seconds, from the W02 pressure replay.
 STOP = dict(zip(DEVELOP, (30655, 23390, 33470, 26830, 35600, 34260, 32485)))
-S59 = "S59/dswp-2014-2016-retagged-maor-2025.csv"
+S19A = "S19A/retag.csv"
 S01 = "S01/sperm-whale-dialogues.csv"
 
 
@@ -382,7 +382,7 @@ def challenges(root, events, details, base, augmented):
     error, augmented_error = abs(y - base), abs(y - augmented)
     # Include other recorders only to remove potential same-day duplicates.
     other = ("106b", "114a", "119b", "078b", "078c", "090a")
-    calls = read_calls(checked(root, S59), DEVELOP + other)
+    calls = read_calls(checked(root, S19A), DEVELOP + other)
     isolated, distinct, unique = [], [], []
     for e in events:
         local = calls[e.tag]
@@ -489,7 +489,7 @@ def alignment(root):
 def diagnostics(root, events, tags, y, error):
     """Post-transfer diagnostics on the seven development dates only."""
     wearer = {}
-    with checked(root, S59).open(encoding="utf-8-sig", newline="") as stream:
+    with checked(root, S19A).open(encoding="utf-8-sig", newline="") as stream:
         for r in csv.DictReader(stream):
             tag = r["Tag"][2:]
             if tag in DEVELOP and float(r["Focal"]) == 1:
@@ -520,14 +520,14 @@ def main():
     parser.add_argument("--transfer", action="store_true", help="also score 12 April 2016")
     args = parser.parse_args()
     root = args.inputs
-    calls = read_calls(checked(root, S59), DEVELOP)
+    calls = read_calls(checked(root, S19A), DEVELOP)
     other = read_calls(checked(root, S01), DEVELOP)
     events = [e for tag in DEVELOP for e in cases(root, tag, calls[tag], other[tag])]
     development = report(events, args.events)
     challenges(root, events, args.events, *development)
     if args.transfer:
         print("Transfer")
-        new = read_calls(checked(root, S59), [TRANSFER])
+        new = read_calls(checked(root, S19A), [TRANSFER])
         hold = cases(root, TRANSFER, new[TRANSFER], None)
         report(events + hold, args.events, transfer=True)
 

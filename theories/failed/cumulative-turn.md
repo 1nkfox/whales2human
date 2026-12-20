@@ -23,7 +23,7 @@ wearer's recent turns, pitch, depth and vertical speed, call activity and
 opening durations. Both also knew the previous median pulse spacing and how
 much the spacing varied within each opening. We added just the absolute
 difference between the two three-click medians, capped at 0.5 ms, from
-[Assayag et al. S59](../../SOURCES.md#s59-incoming-calls).
+[Assayag et al. S19A](../../SOURCES.md#s19a-retagged-deployment).
 
 Half a second after the forecast, rounded up to the next tag sample, we started
 adding up three one-second changes of forward direction. We used pitch and
@@ -73,7 +73,7 @@ pairs. That is **19/28** on 2 March and **4/11** on the remaining three
 represented dates. Subtracting the baseline forecast gave **22/39**.
 
 Two pairs illustrate the problem. Row numbers include the header of
-[Assayag et al. S59](../../SOURCES.md#s59-incoming-calls).
+[Assayag et al. S19A](../../SOURCES.md#s19a-retagged-deployment).
 
 | Date | Large / small row | Baseline predictions | Observed turns |
 | --- | --- | ---: | ---: |
@@ -86,6 +86,17 @@ to 17.53° helped because the turn was only 9.21°. Both contrasts reached
 the cap. On the [separate date](https://github.com/watchmesink/whales2human/commit/dd181907e6d2c49b9f6c517fc344c74c63bcc91c),
 both models predicted about 2.41° on row 3224. The wearer turned 11.40°.
 That date has now been scored.
+
+### Movement check
+
+In [review of #59](https://github.com/DenisSergeevitch/whales2human/pull/59#pullrequestreview-6431063615), @DenisSergeevitch independently
+reproduced the seven **observed** turns above from the [S06 sensors](../../SOURCES.md#s06-depth-and-posture)
+at [S19A](../../SOURCES.md#s19a-retagged-deployment) rows 412, 379, 2569,
+2575, 328, 235 and 3224. For example, 11.40° is the measured turn at
+3224. About 2.41° is what each model predicted. The review checks the
+movement calculation on those examples. The forecast comparison uses
+all 528 development cases and 22 separate cases in the
+[replay](../../experiments/README.md#cumulative-turning).
 
 ## Challenges to the interpretation
 

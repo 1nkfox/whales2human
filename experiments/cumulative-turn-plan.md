@@ -176,7 +176,7 @@ The original [plan](https://github.com/watchmesink/whales2human/blob/bfd95a59121
 and [scorer](https://github.com/watchmesink/whales2human/blob/dd181907e6d2c49b9f6c517fc344c74c63bcc91c/experiments/pulse_turn.py) remain in history.
 
 Two final development diagnostics, fixed before running them. Following #60,
-hold out all dates of a named wearer together (S59 focal IDN 5151 occurs on
+hold out all dates of a named wearer together (S19A focal IDN 5151 occurs on
 078a, 085a and 090b). Keep date weighting. Also check the importance of the
 baseline itself by dropping all six movement features in the original date
 split and comparing against the baseline. This is a retrospective check of

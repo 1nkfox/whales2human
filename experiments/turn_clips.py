@@ -119,7 +119,7 @@ def measure(root, raw, events, agreement, example=False):
         def pulse(k):
             return median(float(raw[k][f"IPI{j}"]) for j in (1, 2, 3))
 
-        print("S59 change, uncapped ms", round(abs(pulse(201) - pulse(200)), 7))
+        print("S19A change, uncapped ms", round(abs(pulse(201) - pulse(200)), 7))
         pairs = [(201, 200, min(0.5, round(abs(pulse(201) - pulse(200)), 7)))]
     used = sorted({k for i, j, _ in pairs for k in (i, j)})
     readings = {}
@@ -143,7 +143,7 @@ def measure(root, raw, events, agreement, example=False):
                 j,
                 found[i][0],
                 found[j][0],
-                "S59 capped",
+                "S19A capped",
                 c,
                 "envelope",
                 z,
