@@ -147,3 +147,12 @@ missing. Require at least four A pulses to evaluate a rise and five
 to look one pulse earlier. Use the same A and B regularity criteria.
 Compare the first verified return on B at the reference after the
 250 ms decision, checking cue-before-return order at all three.
+
+## Development before transfer
+
+9665ff7. The December 29 excerpt has 973 reference peaks, 71 paths
+with at least two matches, 99 regular B histories before the edge
+and zero with a simultaneous qualifying A. No outcomes or estimated
+development rate. The constant empirical comparison is undefined.
+Keep the fixed comparisons and detector unchanged for all four
+reserved excerpts. Do not select another development window.
