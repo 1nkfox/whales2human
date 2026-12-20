@@ -152,4 +152,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #136](https://github.com/DenisSergeevitch/whales2human/pull/136). No discovery changed. Restored and checked the [spectral](experiments/README.md#spectral-entry-test) and [paired](experiments/README.md#paired-opening-test) replay instructions.*
 
+*Reviewed 2026-12-20 in [#107](https://github.com/DenisSergeevitch/whales2human/pull/107). No discovery changed. [Moving the call boundary](theories/current/moved-boundary.md) left [W01](discoveries/closing.md) with +18.33 of its +19.33 gain in Dominica. The planned check could not pass as written, so the test gives no verdict. The birth labels cannot identify a continuing caller.*
+
 *Reviewed 2026-12-20 in [PR #388](https://github.com/DenisSergeevitch/whales2human/pull/388). No discovery changed. [A first incoming voice change](theories/failed/first-voice.md) lost on development even restoring 11 gap vectors. No later recording contained both categories.*
