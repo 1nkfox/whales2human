@@ -31,6 +31,7 @@ def read(path):
             black.append(mid)
         elif 3.78 < w < 3.84 and 4.91 < h < 5.00:
             grey.append(mid)
+    assert (len(plus), len(cross), len(black), len(grey)) == (6846, 13692, 2936, 2997)
     print("counts including legend", *(len(x) for x in (plus, cross, black, grey)))
     print("plus vs diagonals", np.abs(np.repeat(plus, 2, axis=0)-np.array(cross)).max(axis=0))
     print("distinct centers", len(set(plus)), "unique x", len(set(x for x, _ in plus)))
@@ -95,14 +96,14 @@ def choose(old, new, width):
     return min(pairs)[2:] if pairs else "separation"
 
 
-def build(arrays, width, shift, strict=True):
+def build(arrays, width, strict=True):
     def eligible(values):
         return values[values < -5] if strict else values
 
     angles, black, grey = arrays
     reasons = Counter()
     rows = []
-    for t in range(1380+shift, 3961+shift, 20):
+    for t in range(1380, 3961, 20):
         old, recent = [window(angles, t-d) for d in (60, 40)]
         pair = choose(eligible(old), eligible(recent), width)
         if isinstance(pair, str):
@@ -124,7 +125,7 @@ def build(arrays, width, shift, strict=True):
             rows.append((t, j, x, y, u, v, count, own, own*common, *support,
                          matches(grey, 0), inside(recent, -y, 10),
                          inside(eligible(window(angles, t-20)), y, width)))
-    print("grid", width, shift, "paired", len(rows)//2, "excluded", dict(reasons))
+    print("grid width", width, "paired", len(rows)//2, "excluded", dict(reasons))
     return np.array(rows)
 
 
@@ -164,9 +165,9 @@ if __name__ == "__main__":
     for strict in (True, False):
         print("strict", strict)
         for w, delta in [(4, 0), (3, 0), (5, 0), (4, 1), (4, -.5), (4, .5)]:
-            # Shift 0.5 s by moving the clock, preserving integer issue labels.
+            # Move the clock, preserving integer issue labels.
             shifted = tuple(np.array([t-delta, v]) for t, v in data)
             print("issue shift", delta)
-            score(build(shifted, w, 0, strict), w == 4 and delta == 0)
+            score(build(shifted, w, strict), w == 4 and delta == 0)
         print("unique plotted centers")
-        score(build(once, 4, 0, strict), False)
+        score(build(once, 4, strict), False)

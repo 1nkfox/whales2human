@@ -101,6 +101,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @TeaOwl [#372](https://github.com/DenisSergeevitch/whales2human/pull/372) | [T-372 Trio activity](theories/failed/trio-effort.md) | [S23](#s23-norway-sonar-states), [S95T](#s95t-norway-deployment-clocks). Reuse [#199](https://github.com/DenisSergeevitch/whales2human/pull/199) Norwegian clocks and S23 sw05_199a/b/c keys, elapsed seconds, phase, depth, buzz flags and ODBA to rank relative activity changes in two companions. |
 | 2026-12-21 | @TeaOwl [#384](https://github.com/DenisSergeevitch/whales2human/pull/384) | [T-384 Third gap](theories/failed/third-gap.md) | [S19A](#s19a-retagged-deployment). Reuse [#158](https://github.com/DenisSergeevitch/whales2human/pull/158) development tag selection. Read Tag, REC, Focal, Whale, TsTo, nClicks, ICI fields and IPI1–3 on 13 views to check prefix credits, timing, gap forecasts and pulse separation. No pairing or history columns used. |
 | 2026-12-21 | @TeaOwl [#387](https://github.com/DenisSergeevitch/whales2human/pull/387) | [T-387 Third gap transfer](theories/current/gap-transfer.md) | [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings). Reuse [#384](https://github.com/DenisSergeevitch/whales2human/pull/384) development prefixes and [#88](https://github.com/DenisSergeevitch/whales2human/pull/88) transfer inventory. Use S19A roles, starts and gaps including sw103a and S04 first-sheet focal labels and click times on 140a/b and 143a. Check assignments and third-gap errors. |
+| 2026-12-20 | @vezmenov · [PR #406](https://github.com/DenisSergeevitch/whales2human/pull/406) | [T02 / #406](theories/failed/kaikoura-tracks.md) | [S406K](#s406k-kaikoura-array) · New 2007 Kaikoura encounter. Derive guarded two-direction counts and test target timing against six plotted delay series. Exclude the May 2008 movie. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -815,6 +816,30 @@ and the EC1 comparison. Published versions, [CC BY 4.0](https://creativecommons.
 Credit the original Dominica teams for field and acoustic attribution.
 Use only the group names and historical contrast for T-358. All scored
 intervals come from S28V, S01 or S19A.
+
+## S406K Kaikoura array
+
+**Brian S. Miller**, University of Otago, [Acoustically derived
+growth rates and three-dimensional localisation of sperm whales
+(Physeter macrocephalus) in Kaikoura, New Zealand](https://hdl.handle.net/10523/2173).
+Doctoral thesis dated 28 March 2010. The archive display name
+includes 2012. [Public PDF](https://ourarchive.otago.ac.nz/view/pdfCoverPage?instCode=64OTAGO_INST&filePid=13397087190001891&download=true)
+SHA-256 `e46fc879b7ada5218bbc9f8af4084707c1e12df963960ce07e486b9fc9bda020`.
+Use Chapter 4 pp. 66–71 and 79–80, Figures 4.5 and 4.7 on PDF
+pages 85 and 94, Table 4.1 and Appendix A Table A.1. Read vector
+markers as times, directions and surface delays. Compare to the
+target's delay series for a source check. One stereo deployment
+on 30 October 2007 UTC. Credit Miller for recordings, detection,
+analysis and figures, Stephen Dawson for funding and hydrophones,
+Hamish Bowman for array engineering, Miranda Van Der Linde and
+Elanor Hutchison for field assistance and Ross Vennell for the
+hyperbolic localisation code. See division of labour, p. viii.
+
+The same collection's [multiWhale3d.mpg](https://ourarchive.otago.ac.nz/view/fileRedirect?instCode=64OTAGO_INST&filePid=13397087150001891&download=true)
+SHA-256 `3efeba85bb5d28d0711dae8f3b0bd4884f89278e1d8e1a5fbfde133a527e5328`
+was checked for overlap only. Different date and no audio stream.
+University repository, open access, all rights reserved. No
+recordings, plotted series, movie frames or figures distributed.
 
 ## Adding credit
 
