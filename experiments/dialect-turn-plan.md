@@ -136,3 +136,19 @@ Also try rotations within resolution status to preserve the known
 contrast. Inject a 50% increase in 1 + degrees after the highest-scoring
 order in development as a pipeline check, with histories unchanged.
 This cannot calibrate sensitivity to small natural responses.
+
+## After the regional check, before movement
+
+At `fce5fdb` the held-apart regional difference was +.2689003
+(+.3241509 with five clicks only). The largest weight was +.4622229
+for order 12. No change to the rule. Expect possible redundancy
+between the score and knowing whether any order is resolved.
+Report the actual order counts and preserve the reverse-order comparison.
+The tag analysis also excludes matches to the two disputed S01 rows
+on the first three gaps within 1 ms following [T-114](../theories/failed/masked.md).
+Flag both copies of same-date, equal-length wearer calls matching all
+gaps within 2 ms following [T02](../theories/failed/latest-gap.md#checking-both-tags).
+These are retrospective attribution checks. Repeat evaluation on windows
+with no flagged history. A synthetic 178° to −176° turn via −179° and
+back measured 12° at both sampling rates. Changing all future headings
+did not alter the histories.
