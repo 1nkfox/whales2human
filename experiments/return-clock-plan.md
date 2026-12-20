@@ -75,3 +75,21 @@ python3 -I experiments/return_clock.py "$D" --details
 
 If timing transfers, the next test needs waveform-confirmed onsets from
 new paired tags with independent motion and continuous call coverage.
+
+## Logged after first transfer, before diagnostics
+
+Code dc6ea7f. Development saved .0058412 bits, transfer .0288154 bits
+(.07085, .04205, −.02646 by date). Shift tail .010. Removing returns up
+to 100 ms after an entry left .02845. The development floor and consistent
+direction failed. The largest positive log-odds coefficient is actually in
+the first 250 ms, contrary to the proposed short wait.
+
+Probe common phase on those same cases only. Supply both models with an
+additional clock that repeats only the A pattern in B's previous interval,
+using the same six age bins. Project the pattern forward modulo the last
+B period, using no new A times in this projection. Test the extra gain
+from real timing alongside that rival. Also break down first-bin outcomes
+(age <250 ms), report forecast changes per transfer recording, and
+recompute the original score excluding returns within 250 ms of an A
+start on either side. Use this last filter as a diagnostic only. Do not
+change any decision criterion or use these cases as unseen again.
