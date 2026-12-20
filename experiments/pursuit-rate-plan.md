@@ -80,3 +80,18 @@ Replay with Python 3 and NumPy from the root, using an external ZIP.
 python3 -I experiments/pursuit_rate.py "$D/feed1.zip" --details
 python3 -I experiments/pursuit_rate.py "$D/feed1.zip" --transfer --details
 ```
+
+## T-101 · File interpretation before fitting
+
+[PR #101](https://github.com/DenisSergeevitch/whales2human/pull/101).
+The CSV has 99,579 rows without a tag and also real audited rows that
+lack a buzztype. The latter include the seven initial 196a series, zero
+rates, and rows with missing effort. Use a present state label **only**
+as the marker of study inclusion in the coarse set. Check the paper's
+3,150 total and 1,891 fine rows on full import. No HMM class as a predictor.
+Count every row first. Keep intervening unclassified series in chronology
+as barriers to using an older B history or donor. A sensitivity blocks
+any window that crosses a reported 2017 experimental run (Tables 3.7–8).
+Selection based on full records means these are conditional forecasts
+on a curated sample. No continuous coverage implied. Use population
+mean and SD on the training rate-model rows for the extra effort control.
