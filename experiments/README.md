@@ -93,6 +93,17 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Heard coda
+
+[The heard-coda test](../theories/current/heard-coda.md) uses the Dominica dialogue file from [Start with one file](#start-with-one-file). It needs no third-party package and runs in about a second. The [plan](heard-coda-plan.md) was committed before scoring. [heard-coda-targets.csv](heard-coda-targets.csv) lists the source rows of the previous, heard, target, unheard and next coda for all 169 scored wearer codas.
+
+```sh
+python3 -I experiments/heard_coda.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/heard_coda.py "$D/S01/sperm-whale-dialogues.csv" --challenge --details
+```
+
+Expect **131 eligible wearer codas** on the seven development dates. The mirror contrast is **Δ = +0.01402**, with a date sign-flip share of **6/128** and a rotation tail of 0.001 for the gain of +0.01494. The frozen rule prints `H1 supported`. The same-click-count subset gives G −0.00019, Δ −0.00003. The six reused dates give 38 codas, with Δ +0.01180 and 3/64. `--challenge` shows Δ = +0.00256 and 58/128 without the largest single contribution. The same option prints the coda-type counts and the absolute-error version. These checks were written after the frozen result was seen. They explain why the page calls the result inconclusive.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).

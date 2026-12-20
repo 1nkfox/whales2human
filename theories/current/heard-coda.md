@@ -1,0 +1,58 @@
+# NEW · Does a whale follow the coda it just heard?
+
+**Status: inconclusive.** The frozen rule passed narrowly. The pass rests on one exchange, so we do not list it as a discovery. Owner [@kotlyarovsa](https://github.com/kotlyarovsa). The track ID becomes T-<PR number> once the draft PR exists. [Plan, frozen before scoring](../../experiments/heard-coda-plan.md) · [Replay](../../experiments/README.md#heard-coda)
+
+## The question
+
+A tagged whale hears another whale's coda, then makes its own. Can the coda it heard tell us how long the tagged whale's next coda will be, beyond what its own previous coda already tells us?
+
+We chose the **tag wearer as the listener**. The tag sits on its body, so the moment another whale's clicks reach the tag is close to the moment they reach the listener. That is the closest this archive gets to knowing what a recipient heard.
+
+A forecast that works is not yet evidence of listening. Two whales in the same situation can speed up and slow down together without either following the other. That **shared drift looks the same if you play time backwards**. Following does not: a whale can follow what came before, never what comes after.
+
+So each forecast has a **mirror image**. The forward forecast predicts the wearer's coda from its previous coda and the coda it had just heard. The mirror predicts the same coda from the wearer's next coda and the other whale's coda that arrived *after* it, which the wearer could not have heard. If the heard coda is no more useful than its mirror image, hearing cannot take the credit.
+
+On synthetic sequences this contrast averaged +0.002 under shared drift, +0.057 when the wearer followed and −0.043 when the other whale followed. It cannot separate drift from **two whales copying each other equally**, because that also looks the same in reverse.
+
+## What happened
+
+[Sharma et al. dialogues](../../SOURCES.md#s01-dominica-dialogues), one tag per date, wearer codas with a heard coda, an unheard coda from the same role and both neighbouring wearer codas. Score: squared error in log duration on a date the model never saw. Δ is the heard coda's gain minus its mirror image's gain.
+
+| Sample | Wearer codas / dates | Gain from the heard coda | Mirror contrast Δ | Exact date sign-flip |
+| --- | ---: | ---: | ---: | ---: |
+| Seven development dates | 131 / 7 | +0.0149 | **+0.0140** | 6/128 = 0.047 |
+| Six reused dates, frozen models | 38 / 6 | +0.0082 | +0.0118 | 3/64 = 0.047 |
+| Development, same click count throughout | 63 / 6 | −0.0002 | −0.00003 | 35/64 |
+
+The frozen rule asked for Δ > 0 with a sign-flip share ≤ 0.05, Δ > 0 after dropping any date, and a gain whose rotation tail is ≤ 0.05 (it was 0.001). All four held. An [independent implementation](../../experiments/heard-coda-plan.md#deviations-recorded-after-this-commit) written from the plan alone reproduced every number.
+
+## Why it is not a discovery
+
+- **One exchange carries the result.** Of 131 development codas, 69 favoured the heard coda and 62 the mirror. A single coda (row 3419, 29 April 2014) supplies 67% of the summed advantage. Removing it gives Δ = +0.0026 with a sign-flip share of 58/128. Removing the top three gives −0.0039. The reused dates behave the same way: one coda (row 2994) supplies 0.40 of the 0.45 total.
+- **Within a coda type the heard coda adds nothing.** When all five codas in the comparison have the same number of clicks, the heard coda does not improve the forecast at all. This was a planned check. Whatever predictive value exists comes from rare large changes in coda length.
+- **The wearer did not adopt the heard type more often than the mirror predicts.** In 55 cases the heard coda had a different click count from the wearer's previous one. The wearer's next coda took the heard count 7 times and kept its own 29 times. The mirror gives 11 of 56. Reused dates gave 2 of 14 against 2 of 13. This count was added after seeing the result.
+- **Mixed robustness.** Absolute instead of squared error, also added afterwards, gives Δ = +0.017 with a sign-flip share of 12/128 on the development dates. On the reused dates it gives +0.044 with 1/64. With squared error, 24 of 38 reused codas favour the heard coda. A real but weak effect remains possible.
+
+## The cases a critic should examine
+
+| Rows (previous / heard / target / unheard / next) | Clicks | What happened | Share of Δ |
+| --- | --- | --- | ---: |
+| sw119a 3416 / 3418 / **3419** / 3420 / 3421 | 3 / 5 / 5 / 5 / 5 | After two brief three-click codas (0.13–0.15 s), the wearer joined the other whale's five-click rhythm. This could be following, or a return to the rhythm it used 14 minutes earlier. | +67% |
+| sw061b 402 / 403 / **404** / 405 / 407 | 5 / 4 / 18 / 4 / 18 | **Counterexample to the method.** The wearer went back to its own 18-click train after a 0.19 s fragment. The heard four-click coda only "predicted" it because its duration happened to be similar. | +41% |
+| sw061b 740 / 741 / **742** / 744 / 745 | 5 / 5 / 5 / 5 / 4 | The mirror wins because the wearer's next coda was an irregular 0.42 s four-click fragment. | −28% |
+| sw100b 2991 / 2993 / **2994** / 2995 / 2996 | 5 / 5 / 5 / 5 / 5 | On a reused date the wearer switched from 0.72 s to the 0.30 s tempo that two other roles were already using. It is the clearest case of convergence, and a single one. | 89% of the reused sum |
+
+On both sides, the largest contributions involve an unusually short wearer coda next to the target. Where these fragments fall decides the sign. That is a reason to change the metric, not a sign of following.
+
+## What this cannot exclude
+
+- Two whales copying each other equally. Time reversal cannot tell that apart from drift.
+- Overlapping duets. The heard coda had to end before the wearer began, so overlapping choruses are outside this test. The [paired starts](../../discoveries/paired-starts.md) show that overlap matters.
+- Pooled roles and role errors. A role number is local to a tag. The echo guard (repeat within 1 s, every gap within 2 ms) excluded no coda.
+- Reception is not attention. The tag hearing a coda does not show that the wearer used it.
+
+## The next decisive test
+
+Freeze a version that fragments cannot dominate before seeing new data. Use per-coda signs of the mirror contrast with absolute error. Score type changes and tempo within a type separately. Name the fragment rule in advance. Then score it once on **tagged encounters outside S01**, with at least 100 eligible wearer codas from at least five deployments. A consistent majority of codas favouring the heard coda would support following. Parity would leave drift or symmetric copying sufficient. Reusing these 13 dates can only check reproducibility.
+
+[Inputs and credit](../../SOURCES.md) · [Log](../../LOG.md) · [Participation rules](../../AGENTS.md)
