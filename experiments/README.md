@@ -160,6 +160,48 @@ python3 -m venv "$D/overlap-env"
 
 [Plan and checks](overlap-plan.md). Expect 38 tagged pairs, 24 complete (12 vs 12 breaks) and 382 birth pairs, 181 complete (120 vs 125). Each `pair` line gives date, recording, recipient row, click number, entrant row, reference row, entrant lead in ms, exposed and reference outcomes, then the earlier check if possible. Rows include the header. One means a break. `end` and `conflict` are unknown. A separate local recount using full timestamp arrays and a direct match search agreed on all 420 pairs and their outcomes. No manual matching required.
 
+## Recipient acceleration
+
+[T-18](../theories/failed/acceleration.md) tests a [fixed increase](acceleration-plan.md)
+in the forecast of movement by the whale wearing the tag. Use the
+[S01 download above](#start-with-one-file) and seven [Jacobs et al. S06
+version 2](../SOURCES.md#s06-depth-and-posture) files. In the archive's
+Files list download these individual MATLAB files into `$D/S06`.
+See [S18](../SOURCES.md#s18-tag-fields) for the acceleration fields.
+
+```text
+sw14_106aprh10.mat  sw14_114bprh10.mat  sw14_119aprh10.mat
+sw15_061bprh10.mat  sw15_078aprh10.mat  sw15_085aprh10.mat  sw15_090aprh10.mat
+```
+
+From the repository root, with `D` set as above, use a clean Python 3.13
+environment. Tested with 3.13.14. The [script](acceleration.py) checks all eight files against
+[inputs.sha256](inputs.sha256). No manual event selection is required.
+
+```sh
+python3.13 -m venv .venv
+.venv/bin/python -m pip install numpy==2.4.6 scipy==1.15.3
+.venv/bin/python -I experiments/acceleration.py "$D" --events
+```
+
+Both comparisons use mean squared log error averaged equally across dates.
+
+- **Fixed +25% adjustment, 64 fast openings.** The adjustment improved 26
+  forecasts and worsened 38. Error rose from **0.399618** with prior movement
+  and activity to **0.428788** with the adjustment.
+- **Fitted effect, all 376 eligible cases.** The sensitivity analysis estimated
+  the effect of a fast opening on the training dates and evaluated it on the
+  held-out date in each fold. Error was **0.393783** at baseline and
+  **0.393778** with the fitted effect.
+
+The rotation upper tail for the fixed rule is **0.5086**. Two further rotations
+challenge subsets on the same dates. Omit `--events` to hide the individual
+rows. Each row gives the S01 locator (header is row one), fast status, absence
+of nearby competing marks, whether all four gaps reach 15 ms, the recent to
+earlier activity ratio, observed log activity, three log forecasts and gain.
+Negative gain marks a loss. This reconstructs the test given the published
+role labels, processed sensors and W02 release cutoffs.
+
 ## Two-buoy pace test
 
 [Plan](array-pace-plan.md) · [analysis](array_pace.py) · [result](../theories/current/array-pace.md).
@@ -388,87 +430,6 @@ later, zero primary transfer and three additional. The nine
 extra channels in the [local check](lead_local.py) give no buoy
 passing all criteria. No manual matching.
 
-## Shared foraging
-
-[Plan](shared-foraging-plan.md) · [analysis](shared_foraging.py) · [results](../theories/failed/shared-foraging.md).
-Use [S23](../SOURCES.md#s23-norway-sonar-states) and [S95T](../SOURCES.md#s95t-norway-deployment-clocks).
-Use an empty external directory D, Python 3.14.8 and curl.
-Table 1 clock values are in the script. No manual matching.
-
-```sh
-python3 -m venv "$D/env"
-P="$D/env/bin/python"
-"$P" -m pip install numpy==2.5.5 scipy==1.18.1
-file=spermwhale_sonar_state_series.csv
-curl -fsSL --retry 2 "https://zenodo.org/api/records/5014421/files/$file/content" -o "$D/$file"
-"$P" -I experiments/shared_foraging.py "$D/$file" --details
-```
-
-Expect 7,182 training rows and 654, 652 and 658 target minutes.
-Brier .06676689 to .06695817, shift tail .864. The ten-minute
-alternative saves .00017082 and the joint upper tail is .194.
-Each minute line prints tag, target and two donor window starts
-in seconds since midnight July 18 UTC, cue, outcome and the six
-probabilities in the order of the forecast table. Donors are
-alphabetical excluding the recipient. All source hashes checked
-by the script for the input CSV.
-
-## Spectral entry test
-
-[Plan](spectral-entry-plan.md) · [analysis](spectral_entry.py) · [results](../theories/current/spectral-entry.md).
-Set `D` outside the checkout. Put eight [S06 v2](../SOURCES.md#s06-depth-and-posture)
-sensor files under `$D/S06`. Use `sw14_106aprh10.mat` and corresponding
-files for 14_114b, 14_119b, 15_061b, 15_078a, 15_085a, 15_090a and
-16_103a. Download the [S19A](../SOURCES.md#s19a-retagged-deployment)
-and [S58B](../SOURCES.md#s58b-spectral-labels) tables as follows.
-All inputs are SHA-256 checked. Tested on Python 3.14.8.
-
-## Paired opening test
-
-[Plan](paired-opening-plan.md) · [analysis](paired_opening.py) · [results](../theories/current/paired-opening.md).
-Use an external directory `D` with [S01](#start-with-one-file) and
-the 27 [S04](#other-recordings) sheets above. Put the [S19A](../SOURCES.md#s19a-retagged-deployment)
-file directly in `D`. For the second run add [S05](#other-recordings)
-and copy the 33 paired [S62R](../SOURCES.md#s62r-remote-codas) original
-WAV and XLS files to `$D/Remote`. Use the source files without spreadsheet
-conversion or renaming. See the [additional checksums](paired-opening.sha256).
-Tested with Python 3.14.8 and libsndfile 1.2.2.
-
-```sh
-f=dswp-2014-2016-retagged-maor-2025.csv
-curl -fLsS "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f" -o "$D/$f"
-for f in codamd.csv codasp.csv; do
-  curl -fLsS "https://raw.githubusercontent.com/Project-CETI/coda-vowel-phonology/be751b8761c87813754dba10ad7068a9e71367c0/$f" -o "$D/$f"
-done
-python3 -m venv "$D/spectrum-env"
-P="$D/spectrum-env/bin/python"
-"$P" -m pip install numpy==2.5.5 scipy==1.18.1
-"$P" -I experiments/spectral_entry.py "$D" --details
-```
-
-Expect 464 manual forecasts, development savings −.000420, transfer
-unavailable. Automatic selection gives 407 plus seven, savings −.000939
-and +.001589. Each trial line reports tag, recording, S19A rows
-(count the header), manual and automatic categories, type, seconds
-from anchor end to next start, observed switch, baseline and updated
-probabilities and Brier saving.
-
-python3 -m venv "$D/paired-env"
-P="$D/paired-env/bin/python"
-"$P" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0 xlrd==2.0.2
-"$P" -I experiments/paired_opening.py "$D" --details
-"$P" -I experiments/paired_opening.py "$D" --anonymous --details
-```
-
-Expect 174 development and 75 transfer pairs, savings −.004097 and
-+.000627. The second run gives 23 and 213 remote pairs with two and
-34 waveform passes respectively, and 2,203 birth pairs. Trial rows
-give day, recording, A and B rows (one-based including any header),
-roles (1 wearer, 0 pooled others, −1 unknown), lag, A and B gaps
-in seconds, baseline and updated quick probabilities, and Brier
-saving. Audio rows give recording, row pair, minimum within-series
-and maximum between-series correlations. Remote sheets have no header.
-
 ## Midpoint forecast
 
 [T-91](../theories/failed/midpoint.md) reuses only the [S01 dialogues](../SOURCES.md#s01-dominica-dialogues).
@@ -559,6 +520,99 @@ midpoint 25.1698 ms. To locate the missing excerpts, append
 This writes all 48 row pairs across 21 REC groups in seconds on the S01
 clock, with 100 ms of padding around the required history and follow-up.
 The recording team would need to confirm the mapping to raw sample times.
+
+## Shared foraging
+
+[Plan](shared-foraging-plan.md) · [analysis](shared_foraging.py) · [results](../theories/failed/shared-foraging.md).
+Use [S23](../SOURCES.md#s23-norway-sonar-states) and [S95T](../SOURCES.md#s95t-norway-deployment-clocks).
+Use an empty external directory D, Python 3.14.8 and curl.
+Table 1 clock values are in the script. No manual matching.
+
+```sh
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+file=spermwhale_sonar_state_series.csv
+curl -fsSL --retry 2 "https://zenodo.org/api/records/5014421/files/$file/content" -o "$D/$file"
+"$P" -I experiments/shared_foraging.py "$D/$file" --details
+```
+
+Expect 7,182 training rows and 654, 652 and 658 target minutes.
+Brier .06676689 to .06695817, shift tail .864. The ten-minute
+alternative saves .00017082 and the joint upper tail is .194.
+Each minute line prints tag, target and two donor window starts
+in seconds since midnight July 18 UTC, cue, outcome and the six
+probabilities in the order of the forecast table. Donors are
+alphabetical excluding the recipient. All source hashes checked
+by the script for the input CSV.
+
+## Next opening
+
+[PR #5](https://github.com/DenisSergeevitch/whales2human/pull/5) uses the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV from [Start with one file](#start-with-one-file) and all 27 [S04](../SOURCES.md#s04-may-recordings) worksheets from [Other recordings](#other-recordings) under the external directory `D`. The script verifies their hashes. No audio or manual reassignment is needed. From the root with Python 3.11+ run
+
+```sh
+python3 -m venv "$D/gap-env"
+"$D/gap-env/bin/python" -m pip install xlrd==2.0.2
+"$D/gap-env/bin/python" -I experiments/next_gap.py "$D" --details
+```
+
+[Expected scores](../theories/failed/latest-gap.md) after the source audit are 213 returns at 46.4600 and 34.9210 ms (216 alternate). The script first prints 47 candidate links with 90 flagged rows across tags, then both original runs, both audited runs and the two unchanged May runs. Original scores are 215 returns with context and updated errors of 44.3280 and 32.8560 ms, then 61 May returns at 37.1698 and 44.6194 ms. Details include row numbers (header = 1), unscored issues, time from A2 to B1 and all errors. The [plan](next-gap-plan.md) includes the secondary checks. Only the first eligible cue after the previous wearer start counts, even when the five seconds elapse unscored. A separate recount by grouping on the next wearer start and computing errors directly from the five locators agreed across the four runs.
+
+## Spectral entry test
+
+[Plan](spectral-entry-plan.md) · [analysis](spectral_entry.py) · [results](../theories/current/spectral-entry.md).
+Set `D` outside the checkout. Put eight [S06 v2](../SOURCES.md#s06-depth-and-posture)
+sensor files under `$D/S06`. Use `sw14_106aprh10.mat` and corresponding
+files for 14_114b, 14_119b, 15_061b, 15_078a, 15_085a, 15_090a and
+16_103a. Download the [S19A](../SOURCES.md#s19a-retagged-deployment)
+and [S58B](../SOURCES.md#s58b-spectral-labels) tables as follows.
+All inputs are SHA-256 checked. Tested on Python 3.14.8.
+
+## Paired opening test
+
+[Plan](paired-opening-plan.md) · [analysis](paired_opening.py) · [results](../theories/current/paired-opening.md).
+Use an external directory `D` with [S01](#start-with-one-file) and
+the 27 [S04](#other-recordings) sheets above. Put the [S19A](../SOURCES.md#s19a-retagged-deployment)
+file directly in `D`. For the second run add [S05](#other-recordings)
+and copy the 33 paired [S62R](../SOURCES.md#s62r-remote-codas) original
+WAV and XLS files to `$D/Remote`. Use the source files without spreadsheet
+conversion or renaming. See the [additional checksums](paired-opening.sha256).
+Tested with Python 3.14.8 and libsndfile 1.2.2.
+
+```sh
+f=dswp-2014-2016-retagged-maor-2025.csv
+curl -fLsS "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f" -o "$D/$f"
+for f in codamd.csv codasp.csv; do
+  curl -fLsS "https://raw.githubusercontent.com/Project-CETI/coda-vowel-phonology/be751b8761c87813754dba10ad7068a9e71367c0/$f" -o "$D/$f"
+done
+python3 -m venv "$D/spectrum-env"
+P="$D/spectrum-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+"$P" -I experiments/spectral_entry.py "$D" --details
+```
+
+Expect 464 manual forecasts, development savings −.000420, transfer
+unavailable. Automatic selection gives 407 plus seven, savings −.000939
+and +.001589. Each trial line reports tag, recording, S19A rows
+(count the header), manual and automatic categories, type, seconds
+from anchor end to next start, observed switch, baseline and updated
+probabilities and Brier saving.
+
+python3 -m venv "$D/paired-env"
+P="$D/paired-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0 xlrd==2.0.2
+"$P" -I experiments/paired_opening.py "$D" --details
+"$P" -I experiments/paired_opening.py "$D" --anonymous --details
+```
+
+Expect 174 development and 75 transfer pairs, savings −.004097 and
++.000627. The second run gives 23 and 213 remote pairs with two and
+34 waveform passes respectively, and 2,203 birth pairs. Trial rows
+give day, recording, A and B rows (one-based including any header),
+roles (1 wearer, 0 pooled others, −1 unknown), lag, A and B gaps
+in seconds, baseline and updated quick probabilities, and Brier
+saving. Audio rows give recording, row pair, minimum within-series
+and maximum between-series correlations. Remote sheets have no header.
 
 ## Contributions
 
