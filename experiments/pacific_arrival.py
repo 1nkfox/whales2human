@@ -13,9 +13,16 @@ from scipy import ndimage, signal
 DEV = "20170716"
 TRANSFER = ("20170918", "20171201")
 CONTROL = ("20170811", "20170917")
+EXTRA = ("20170819", "20170904", "20171025", "20171107")
 # Separation of sensors 1 and 5, and of 4 and 6, from the S08 survey.
 DIST = {DEV: (39.26, 1.96), "20170918": (43.82, 1.96), "20171201": (30.11, 1.95),
-        "20170811": (39.50, 1.96), "20170917": (43.82, 1.96)}
+        "20170811": (39.50, 1.96), "20170917": (43.82, 1.96),
+        "20170819": (39.50, 1.96), "20170904": (24.59, 2.02),
+        "20171025": (30.11, 1.95), "20171107": (30.11, 1.95)}
+# Reversed 6-to-2 span, opposing 3 and 1 spacing and local 6-to-5/4 distances.
+REVERSE = {DEV: (39.28, 1.98, 1., 1.96), "20170918": (43.84, 1.98, 1., 1.96),
+           "20171201": (30.12, 1.98, .99, 1.95), "20170811": (39.52, 1.98, 1., 1.96),
+           "20170917": (43.84, 1.98, 1., 1.96)}
 MS = 100  # analysis samples per millisecond
 
 
@@ -52,8 +59,13 @@ class Pulse:
     retired: tuple
 
 
-def detect(x, day, count):
-    span, short = DIST[day]
+def detect(x, day, count, reverse):
+    if reverse:
+        x = x[::-1]
+        span, short, near, far = REVERSE[day]
+    else:
+        span, short = DIST[day]
+        near, far = .98, 1.98
     limit = int(span/1400*100000)
     rms = np.sqrt(np.maximum(ndimage.uniform_filter1d(x[4]**2, 28), 0))
     floor = [np.median(rms[i:i+50000]) for i in range(0, len(rms)-50000, 5000)]
@@ -77,7 +89,7 @@ def detect(x, day, count):
             continue
         a, r1 = match(ref, x[0], lo, hi)
         slope = (v-u)/short
-        b, c = a+round(.98*slope), a+round(1.98*slope)
+        b, c = a+round(near*slope), a+round(far*slope)
         _, r2 = match(ref, x[1], b-10, b+10)
         _, r3 = match(ref, x[2], c-15, c+15)
         if r1 < .60 or max(r2, r3) < .60:
@@ -236,19 +248,21 @@ def summarize(rows, rng):
     return gain.mean(), np.array(null)
 
 
-def run(root, dev, details):
+def run(root, days, details, reverse):
     manifest = Path(__file__).with_name("pacific-arrival.sha256")
     by_day, files = defaultdict(list), Counter()
     for line in manifest.read_text().splitlines():
         digest, name = line.split()
         day = name.split("_")[1]
-        if (day == DEV) != dev:
+        if day not in days:
             continue
         count = Counter()
-        p = detect(filtered(root/name, digest), day, count)
+        p = detect(filtered(root/name, digest), day, count, reverse)
         by_day[day].extend(trials(name, p, count))
         files[day] += 1
         print(name, dict(count), flush=True)
+    if set(by_day) != set(days):
+        raise ValueError("Check input manifest")
     rng = np.random.default_rng(43)
     scored = []
     for day in sorted(by_day):
@@ -272,7 +286,15 @@ def run(root, dev, details):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
-    parser.add_argument("--transfer", action="store_true")
+    split = parser.add_mutually_exclusive_group()
+    split.add_argument("--transfer", action="store_true")
+    split.add_argument("--extra", action="store_true")
+    parser.add_argument("--reverse", action="store_true")
     parser.add_argument("--details", action="store_true")
     args = parser.parse_args()
-    run(args.root, not args.transfer, args.details)
+    if args.extra and args.reverse:
+        parser.error("The additional dates use the original detector only.")
+    dates = EXTRA if args.extra else TRANSFER+CONTROL if args.transfer else (DEV,)
+    if args.reverse:
+        print("reversed sensor indices: 5 means original 2 and 1 means original 6")
+    run(args.root, dates, args.details, args.reverse)
