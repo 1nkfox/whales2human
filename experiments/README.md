@@ -46,6 +46,20 @@ To compare checksums for the files you have, run this from the checkout on macOS
 grep '  S04/' experiments/inputs.sha256 | (cd "$D" && shasum -a 256 -c -)
 ```
 
+## The same cue on two tags
+
+[Plan](phase-witness-plan.md) · [T02 results](../theories/failed/phase-witness.md) · [#303](https://github.com/DenisSergeevitch/whales2human/pull/303)
+
+Use only the [S01 dialogue CSV](#start-with-one-file) under the external directory D. Both scripts check its hash. Use Python 3.11 or later from the repository root. No third-party packages or manual matches are required.
+
+```sh
+python3 -I experiments/phase_witness.py "$D" > "$D/witness.tsv" 2> "$D/witness.txt"
+python3 -I experiments/witness_recount.py "$D" > "$D/other.tsv" 2> "$D/other.txt"
+python3 -I experiments/check_phase_witness.py "$D/witness.tsv" "$D/other.tsv"
+```
+
+Expect 37 B pairs, 17 matched A prefixes and 16 full recoveries. The first log lists every failure by row, counts by recording, clock perturbations, controls and mean absolute errors in ms. Both headerless tables give left and right B rows, k, left A row and j, left sign, right local A row and j, right sign, matched A flag, full match flag and left and right next B gaps in ns. Rows count the header and click indices start at one. Positive means late. NA means the right local gate failed or the following mark was unavailable. Optionally pass the [#242 pairs.txt file](https://github.com/weals-theater/whales2human/blob/717942eee96888c376759d7b9f6ca59cef028a72/experiments/README.md#one-more-mark) as the third argument to check_phase_witness.py to check all B keys and continuation flags.
+
 ## Which recordings count
 
 The [Dominica dialogue file](../SOURCES.md#s01-dominica-dialogues) has 13 dates. Its development dates are 2014-04-16, 2014-04-24, 2014-04-29, 2015-03-02, 2015-03-19, 2015-03-26 and 2015-03-31. The six remaining dates from 2015-04-01 onward have already been scored. [F04](../theories/failed/dive-state.md) preserves the result. They cannot provide another unseen test. Do not select settings on them.
