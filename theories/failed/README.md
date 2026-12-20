@@ -12,6 +12,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | [F05 · Fast openings predict the listener moving deeper](fast-listener.md) | 0/9 fast vs 2/28 slower. No improvement over movement and activity. | Both movements occurred on one day. Check posture at the first arrival. |
 | [T-11 · A new voice breaks an ongoing rhythm](overlap.md) | The same 12 breaks in 24 pairs. Only five dates gave complete pairs. | Match position and both previous intervals. Account for missing continuations. |
 | [T-88 · A late third click predicts another](third-click.md) | At best 0.14 ms saved on development. After the [birth-label correction](third-click.md#why-we-withdrew-the-birth-encounter-as-a-listener-test), three other dates cannot settle transfer. | Check whether a whole stretch runs late before inferring turn-by-turn following. |
+| [T-38 · A sixth click predicts a sixth in the next voice](sixth-click.md) | Twenty pairs both reached six, versus 20.8 expected under local rotations. The added cue missed the forecast threshold. | Verify attachment and mark continuations independently. Four uncertain pairs changed the sign of the gain. |
 | [T-18 · Raise the movement forecast after five fast clicks](acceleration.md) | The fixed +25% adjustment improved 26 forecasts and worsened 38 across 64 fast openings. | Fitting the effect across all 376 eligible cases barely changed average error. |
 | [T-132 · A coda delays the next pitch cycle](pitch-delay.md) | 90 of 213 forecasts improved. A slow synthetic wave with no interruption favored delay at every tested phase. | Check whether the prior rhythm hits the model's frequency limit. |
 | [T-137 · Tempo during sparring](sparring-tempo.md) | Four figure estimates lost. The timestamp check in review saved 0.363 ms in scene 8. | Require reliable pulse times and independent tracks. |
@@ -44,6 +45,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-213 Next marked turn](next-turn.md) | Only 35.8% of the delayed excess survived requiring adjacency by onset. | Separate starts already known by the last click. |
 | [T-227 · Follow the caller’s earlier vertical pace](vertical-pace.md) | On 53 paired openings the five-second depth error rose from 0.28119 to 0.28250 m. | Separate shared motion before the first click from a later change by the second animal. |
 | [T-216 · Regular activity on a second tag](regular-time.md) | Small gains against motion and feeding context lost to B history on two pairs. | Require measured range and enough low-activity minutes. |
+| [T02 · One more mark](next-click-mark.md) | Neither phase nor pace improved continuation forecasts by 0.005. The small pace gain reversed on refitting without one day. | Separate an annotation boundary from an actual stop with independent continuous coverage. |
 | [T-236 Mid-buzz travel](mid-buzz.md) | Reducing the depth change forecast after a rise on another tag worsened error on all three dates. | Measure arrivals and follow movement past the end of the pursuit. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
