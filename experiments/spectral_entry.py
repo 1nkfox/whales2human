@@ -113,7 +113,7 @@ class Trial:
     features: list
 
 
-def select(root):
+def select(root, automated=False):
     data, disputed = inputs(root)
     manual, auto = table(root, "codamd.csv"), table(root, "codasp.csv")
     events = []
@@ -138,12 +138,14 @@ def select(root):
                 n["wearer"] += 1
                 m = manual.get(a.code, (None, {}))[1]
                 u = auto.get(a.code, (None, {}))[1]
+                alg = u.get("autovbycoda") if u.get("focal") == "True" else None
+                label = alg if automated else m.get("handv")
                 end = a.start+sum(a.gaps)
                 now = end+400_000_000
                 k = now//(S//10)
                 if not a.valid or disputed(a) or conflict(a, now):
                     n["anchor"] += 1
-                elif (m.get("focal") != "True" or m.get("handv") not in ("a", "i")
+                elif (m.get("focal") != "True" or label not in ("a", "i")
                       or abs(ns(m["Duration"])-sum(a.gaps)) > 1_000_000):
                     n["no label"] += 1
                 elif i+1 == len(calls) or calls[i+1].start > now+6*S:
@@ -165,7 +167,6 @@ def select(root):
                     gaps = np.array(a.gaps)/S
                     feats.extend((len(gaps)+1, gaps.sum(), gaps[0], gaps[-1], gaps.std()))
                     previous = ("wearer" if calls[i-1].focal else "other") if i else "none"
-                    alg = u.get("autovbycoda") if u.get("focal") == "True" else None
                     events.append(Trial(tag, rec, a.row, b.row, b.start-end,
                                         m["handv"], alg, m["codatype"], previous,
                                         not b.focal, feats))
@@ -227,21 +228,22 @@ def evaluate(name, rows, details=False, label="manual", primary=False):
                       f"beta {beta:+.5f} Brier {b:.7f} {v:.7f}")
         if verbose and details:
             for r, old, new in zip(rows, base, updated):
-                print("trial", r.tag, r.rec, r.anchor, r.target, r.manual, r.auto, r.kind,
+                print("trial", r.tag, r.rec, r.anchor, r.target, r.manual or "-", r.auto, r.kind,
                       r.lead/S, int(r.other), f"{old:.9f} {new:.9f}",
                       f"{(old-r.other)**2-(new-r.other)**2:+.9f}")
         return np.array(losses)
 
-    if folds[-1][0] != "103a":
+    transfer = folds[-1][0] == "103a"
+    if not transfer:
         print("transfer unavailable")
-        return
     loss = scores(cue, True)
-    avg = np.stack((loss[:-1].mean(0), loss[-1]))
+    n = len(folds)-int(transfer)
+    avg = np.vstack((loss[:n].mean(0), loss[n:]))
     savings = avg[:, 0]-avg[:, 1]
-    print("development / transfer", avg, "savings", savings)
+    print("development / transfer" if transfer else "development", avg, "savings", savings)
     if not primary:
         return
-    g = loss[:-1, 0]-loss[:-1, 1]
+    g = loss[:n, 0]-loss[:n, 1]
     print("omit one test day", (g.sum()-g)/(len(g)-1))
     groups = defaultdict(list)
     for i, r in enumerate(rows):
@@ -249,14 +251,14 @@ def evaluate(name, rows, details=False, label="manual", primary=False):
     mixed = [v for v in groups.values() if len(set(cue[v])) > 1]
     print("mixed type/day groups", len(mixed), "rows", sum(map(len, mixed)))
     rng = np.random.default_rng(57)
-    extreme = np.zeros(2, int)
+    extreme = np.zeros(len(avg), int)
     for _ in range(999):
         rot = cue.copy()
         for v in mixed:
             rot[v] = np.roll(cue[v], rng.integers(len(v)))
         null = scores(rot)
         delta = null[:, 0]-null[:, 1]
-        extreme += np.array([delta[:-1].mean(), delta[-1]]) >= savings-1e-12
+        extreme += np.r_[delta[:n].mean(), delta[n:]] >= savings-1e-12
     print("rotation tails", (1+extreme)/1000)
 
 
@@ -274,3 +276,5 @@ if __name__ == "__main__":
     evaluate("one second", [r for r in trials if r.lead >= S])
     largest = Counter(r.tag for r in trials if r.tag != "103a").most_common(1)[0][0]
     evaluate("refit without "+largest, [r for r in trials if r.tag != largest])
+    print("secondary automated selection")
+    evaluate("automatic only", select(args.root, True), args.details, label="auto", primary=True)

@@ -100,3 +100,17 @@ the start and supplied marks for conflict checks and past activity.
 Exclude as either endpoint like other incomplete series. Do not
 complete missing clicks or treat its 40 stored gaps as a shorter
 wearer pattern for the cross-tag check. Report stored click slots.
+
+## Empty manual transfer before seeing forecast scores
+
+7f91268 selected 464 development opportunities, 404 with both labels.
+The code stopped each comparison before reporting any forecast
+because sw103a had no manual labels. All 47 matched focal rows have
+empty handv, although 12 have an automatic a, nine i, 26 uncertain.
+Keep manual development and paired checks as planned and report
+manual transfer unavailable. Make a separate secondary analysis
+using only automated a/i labels for both training and transfer, with
+identical join and eligibility, own grouped refits and rotations.
+This changes the inclusion rule after examining label availability.
+Do not fill any manual value, move another date into its place or
+promote the automated transfer as confirmation.
