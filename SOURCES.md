@@ -16,6 +16,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @DenisSergeevitch · launch | [F01](theories/failed/rapid-invitation.md) | [S08](#s08-hawaiian-array), [S09](#s09-whalesonic), [S10](#s10-crow-study) · Field audio and methodological inspiration |
 | 2026-12-20 | @DenisSergeevitch · launch | [Current theories](theories/current/) and [README](README.md) | S01–S10 as linked above, [S11](#s11-cover) for artwork |
 | 2026-12-20 | @DenisSergeevitch · direct maintainer update | [Agent instructions and cover](LOG.md#contributions) | [S11](#s11-cover) · Restored the illustration for high-density displays. [S12](#s12-autoresearch) · Adapted the research loop for agents. No new whale data. |
+| 2026-12-20 | @vsem-azamat · [#28](https://github.com/DenisSergeevitch/whales2human/pull/28) | [W04 on new encounters](discoveries/fourth-click-new-encounters.md) (T-28) | [S14](#s14-eastern-caribbean-codas) · New input. Frozen W04 rule scored on sheet `FULL` rows from 1981–1995 and 2018–2020 (all 2005–2016 rows dropped); derived [per-case](experiments/w04-transfer-cases.csv) and [per-date](experiments/w04-transfer-by-date.csv) tables, CC BY 4.0. [S13](#s13-mediterranean-dialects) · New input. Structural counts only (codas, click counts, eligible W01/W04 openings); no outcome scored; counts shared under CC BY-SA 4.0. [S01](#s01-dominica-dialogues) · Reuse of `DominicaCodas.csv` 2005–2012 rows to check our W04 reimplementation against the published row (4/11, 6/271, 4/7 vs 1). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -78,6 +79,22 @@ The maintainer supplied the original 2688 × 1376 illustration. We used OpenAI i
 ## S12 Autoresearch
 
 Udit Goenka, [Autoresearch v2.2.2](https://github.com/uditgoenka/autoresearch/tree/050e30dc4ba0974b03f2873111b9901ec3211390/.agents/skills/autoresearch) (2026), [MIT license and copyright notice](.agents/skills/autoresearch/LICENSE). The [bundled skill](.agents/skills/autoresearch/SKILL.md) adapts the [Classic loop](https://github.com/uditgoenka/autoresearch/blob/050e30dc4ba0974b03f2873111b9901ec3211390/.agents/skills/autoresearch/autoresearch.md) for whale communication research. It derives the study design from the repository, records failed predictions, checks independent encounters and prepares a single contribution. Only the research workflow is included. This is a method credit.
+
+## S13 Mediterranean dialects
+
+**Taylor A. Hersh, Paraskevi Alexiadou, José María Brotons, Margalida Cerdà, Enrico Pirotta, Alexandros Frantzis and Luke Rendell**. *Dialect variation in Mediterranean sperm whales shows evidence of cultural evolution in an isolated population*, *Proceedings of the Royal Society B* (2026), [doi:10.1098/rspb.2026.0165](https://doi.org/10.1098/rspb.2026.0165). Data and code: [OSF registration w39rm](https://osf.io/w39rm/), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Field recordings were collected by the Balearic and Hellenic Trench research teams credited in the paper.
+
+- `data_MedSpermWhales_RawCodas.csv`, SHA-256 `6e8ddf2e64ec3082e7075de11d49690a6c6d62af62cdb3d1e6dac6ecd94437b7`: 5,291 codas (Balearic 2,752, Hellenic 2,539), 3–10 clicks only.
+- `data_MedSpermWhales_MedCarib_AnalysedCodas.csv`, SHA-256 `a8298ae9d3523b4f6e05d7b24298bcab36c615313597df7941d046e7c7fe2ebd`: inspected for structure only (it merges S13 with a capped copy of S14).
+- [T-28](discoveries/fourth-click-new-encounters.md#why-not-the-mediterranean) counts codas, click counts and eligible W01 and W04 openings to show that neither rule can be scored on this collection. No outcome was computed. Those derived counts carry CC BY-SA 4.0. No source file is included here.
+
+## S14 Eastern Caribbean codas
+
+**Felicia Vachon, Taylor A. Hersh, Luke Rendell, Shane Gero and Hal Whitehead**. [Ocean nomads or island specialists? Culturally driven habitat partitioning contrasts in scale between geographically isolated sperm whale populations](https://doi.org/10.1098/rsos.211737), *Royal Society Open Science* 9: 211737 (2022), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Supplement on figshare, [doi:10.6084/m9.figshare.19732274](https://doi.org/10.6084/m9.figshare.19732274).
+
+- Collection credit, as stated in the paper's methods: 1981–1995 recordings from the Watkins Marine Mammal Sound Database (Woods Hole Oceanographic Institution; Sayigh et al. 2016, [doi:10.1121/2.0000358](https://doi.org/10.1121/2.0000358)) (off Dominica, Canouan, Bequia and St Lucia); 2005–2018 recordings from the [Dominica Sperm Whale Project](https://www.thespermwhaleproject.org/); 2019–2020 recordings from the authors' own Eastern Caribbean sailing surveys. The table does not say who marked the clicks in each recording.
+- `rsos211737_si_002.xlsx`, sheet `FULL`, SHA-256 `0fbb7f496d866284b99a27c052cfd535a8c3b37e035f9a6851c63679c4ff63c8`: 18,063 codas, 1981–2020, with recording, unit, date, location and up to 40 inter-click intervals. The authors excluded codas with more than 11 clicks and day repertoires with fewer than 25 codas before release.
+- [T-28](discoveries/fourth-click-new-encounters.md) uses only the 1981–1995 and 2018–2020 rows (9,438 untouched rows) and drops all 2005–2016 rows because they overlap the Dominica collection behind S01. Derived files: [w04-transfer-cases.csv](experiments/w04-transfer-cases.csv) (24 sharp openings with their peers) and [w04-transfer-by-date.csv](experiments/w04-transfer-by-date.csv); both carry CC BY 4.0, credit Vachon et al. 2022. The spreadsheet itself is not included here.
 
 ## Adding credit
 

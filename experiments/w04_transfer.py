@@ -10,6 +10,13 @@ sources is executed. Run with python3 -I.
               "Older Dominica 2005-2012" W04 subset (does not gate the result)
   --med       S13 data_MedSpermWhales_RawCodas.csv: structural counts only
   --cases / --by-date  optional CSV outputs (derived from S14, CC BY 4.0)
+
+Implementation choices the plan text leaves open. The independent recount (T-28)
+tested each and none changes any count: (1) opening() rounds gaps to 7 decimals
+before comparing with the cut-offs; (2) a duplicate view needs every gap within
+strictly < 2 ms (<= 2 ms, 2.1 ms and 5 ms give the same 11 duplicates and score);
+(3) the S01 implementation check applies no row checks (with them it is still
+4/11, 6/271, 4/7 vs 1).
 """
 import argparse
 import csv
@@ -267,7 +274,12 @@ def report_vachon(path, cases_out=None, by_date_out=None):
     for k in mk:
         print(f"  without {k[0]} {k[1]}: {o - e - diffs[k]:+.2f}")
     probs = [p for v in per.values() for p in v["probs"]]
-    print(f"Poisson-binomial P(X >= {o}) from peer fractions (descriptive): {poisson_binomial_tail(probs, o):.4f}")
+    nonzero = sum(p > 0 for p in probs)
+    print(f"Poisson-binomial P(X >= {o}) from peer fractions: {poisson_binomial_tail(probs, o):.4f} "
+          f"(degenerate: only {nonzero} of {len(probs)} cases have a nonzero peer fraction, "
+          f"so X can be at most {nonzero}; not evidence)")
+    slots = Counter(p["clicks"] for cs in groups.values() for c in cs if c["kind"] == "sharp" for p in c["peers"])
+    print("Peer slots by click count:", ", ".join(f"{k} clicks {v}" for k, v in sorted(slots.items())))
 
     for label, f in (("era", era), ("location", lambda k: k[1])):
         print(f"\nBy {label}:")
@@ -360,6 +372,27 @@ def report_followups(path):
     obs = sum(per[k]["matched_seven"] / per[k]["matched"] for k in mk) / len(mk)
     ref = sum(per[k]["expected"] / per[k]["matched"] for k in mk) / len(mk)
     print(f"C. Equal weight per matched date key ({len(mk)}): {obs:.1%} vs {ref:.1%}")
+    # D. Recording source, read from the REC file name (added at the finalizing stage
+    #    after the independent check flagged that all 2018-2020 hits are DSWP18 files).
+    def source(c):
+        if era(c["key"]) == "1981-1995":
+            return "1981-1995 numeric REC"
+        return "DSWP18 files" if c["rec"].startswith("DSWP18") else "other 2018-2020 (survey, ST_, DSWP19)"
+    split = defaultdict(Counter)
+    for codas in groups.values():
+        for c in codas:
+            if c["kind"] != "sharp":
+                continue
+            s = split[source(c)]
+            s["sharp"] += 1
+            s["sharp_seven"] += c["seven"]
+            if c["peers"]:
+                s["matched"] += 1
+                s["matched_seven"] += c["seven"]
+                s["expected"] += sum(p["seven"] for p in c["peers"]) / len(c["peers"])
+    print("D. By recording source (sharp seven/n, matched seven/n vs E):")
+    for name, s in sorted(split.items()):
+        print(f"  {name:38s} {s['sharp_seven']}/{s['sharp']}  {s['matched_seven']}/{s['matched']} vs {s['expected']:.2f}")
 
 
 def report_dominica(path):
