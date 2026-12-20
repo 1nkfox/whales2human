@@ -84,6 +84,8 @@ class Forecast:
     cue: float
     lag: float
     target: float
+    bounded: bool
+    isolated: bool
 
     def errors(self):
         update = (2*self.own + self.cue)/3
@@ -143,8 +145,13 @@ def predict(day, rec, calls, counts, details):
             else:
                 reason = "scored"
                 rows = (b[j-2].row, b[j-1].row, prior.row, a.row, b[j].row)
-                yield Forecast(day, rec, rows, *(v*1000 for v in
-                      (b[j-1].gap, own, context, a.gap, starts[j]-now, b[j].gap)))
+                values = (b[j-1].gap, own, context, a.gap, starts[j]-now, b[j].gap)
+                bounded = all(.015-1e-9 <= c.gap <= .5+1e-9
+                              for c in (b[j-2], b[j-1], prior, a, b[j]))
+                isolated = rec != "sw143a_Coda_8" and not any(
+                    c.start <= t <= c.clicks[1] and row != c.row
+                    for c in (a, b[j]) for t, row in marks)
+                yield Forecast(day, rec, rows, *(v*1000 for v in values), bounded, isolated)
             counts[reason] += 1
             if details and reason != "scored":
                 print("unscored", day, rec, a.row, reason)
@@ -155,6 +162,9 @@ def report(rows, details=False, rotations=True):
         print("No outcomes")
         return
     by_day, by_rec = defaultdict(list), defaultdict(list)
+    if details:
+        print("case date recording B_old B_last A_prior A_now B_next lead cue target "
+              "error_last error_own error_context error_updated")
     for r in rows:
         by_day[r.day].append(r)
         by_rec[r.record].append(r)
@@ -187,6 +197,12 @@ def report(rows, details=False, rotations=True):
         null.append(avg[2]-error)
     print("movable", movable, f"null gain {mean(null):+.4f}",
           "tail", (1+sum(v >= gain-1e-8 for v in null))/1000)
+    print("updated beats last / context (ties excluded from wins)",
+          *(sum(r.errors()[3] < r.errors()[i]-1e-8 for r in rows) for i in (0, 2)))
+    print("post hoc: five gaps 15 to 500 ms")
+    report([r for r in rows if r.bounded], rotations=False)
+    print("post hoc: isolated, omit 143a_8")
+    report([r for r in rows if r.isolated], rotations=False)
     print("lead >100 ms")
     report([r for r in rows if r.lag > 100+1e-8], rotations=False)
 
