@@ -53,3 +53,16 @@ python3 -I experiments/next_gap.py "$D" --details
 
 If the specific current gap adds little, test synchronization on new paired
 tags with independently localized senders and explicitly marked coverage.
+
+## After the frozen run, before sensitivity checks
+
+At b295d7c, C → U saved 11.4721 ms on S01 (215 returns) but lost 7.4496 ms
+on May (61). Repeating B alone beat U on both. May sheet 25 rows 52–56
+and May 23 sheet 7 rows 21–26 include extreme gaps. As a post hoc
+stress test, retain only rows with all five gaps from 15 to 500 ms
+(including the target, so diagnostic only). Separately require no other
+marked click between the two cue arrivals and no other mark between
+the two target arrivals. Exclude sw143a_8 in that stricter assignment
+check given the caution in [#3](https://github.com/DenisSergeevitch/whales2human/pull/3).
+Recompute on the same fixed windows without reissuing. These steps cannot
+rescue a failed forecast. No new holdout or change to the main score.
