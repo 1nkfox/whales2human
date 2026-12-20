@@ -13,6 +13,7 @@ from decimal import Decimal
 from itertools import accumulate, product
 from math import ceil, log2
 from pathlib import Path
+from statistics import median
 
 import numpy as np
 from scipy.io import loadmat
@@ -100,6 +101,7 @@ class Trial:
     similar: bool
     clear: bool
     partner: int
+    distinct: bool | None
     x: tuple
     y: tuple
 
@@ -122,6 +124,28 @@ def competing(marks, row, start, tick):
     lo = bisect_left(marks, (start - Decimal(".1"),))
     hi = bisect_right(marks, (Decimal(tick) / 10, float("inf")))
     return any(j != row for _, j in marks[lo:hi])
+
+
+def pulse_check(calls):
+    """Audit only. Compare pulse spacing inside the first three clicks, in ms."""
+    starts = {}
+    focal = {}
+    for i, r, t, gaps in calls:
+        if len(gaps) < 2:
+            continue
+        ipis = [Decimal(r[f"IPI{k}"] or 0) for k in (1, 2, 3)]
+        valid = [a for a in ipis if a > 0 and a != 65535]
+        if len(valid) >= 2:
+            starts[i] = (t, median(valid))
+            if r["Focal"] == "1.0":
+                focal[i] = (t + sum(gaps[:2]), median(valid))
+    flags = {}
+    for i, (t, ipi) in starts.items():
+        refs = [v for end, v in focal.values() if end < t]
+        if len(refs) >= 10:
+            flags[i] = abs(ipi - median(refs)) > Decimal(".10")
+    checked_focal = [flags[i] for i in focal if i in flags]
+    return flags, sum(checked_focal), len(checked_focal)
 
 
 def partners(calls):
@@ -168,11 +192,12 @@ def select(folder, tags):
     original = rows(folder, "S01/sperm-whale-dialogues.csv", TRAIN)
     paired = partners(calls)
     trials = []
-    print("tag   starts role_excluded prefix competing coverage spacing scored REC_labels")
+    print("tag   starts role_excluded prefix competing coverage spacing scored REC_labels focal_flag/check")
     for tag in tags:
         sensor = tag_data(folder, tag)
         marks = click_index(calls[tag])
         old_marks = click_index(original[tag])
+        flags, unusual, eligible = pulse_check(calls[tag])
         starts = [(t * 10, i, r["Focal"] == "1.0") for i, r, t, _ in calls[tag]]
         other = [g for alt in calls if alt != tag and alt[:3] == tag[:3]
                  for _, _, _, g in calls[alt]]
@@ -215,10 +240,10 @@ def select(folder, tags):
             y = tuple(motion(sensor[k+1:k+101, 1], half) for k, half in windows)
             trials.append(Trial(tag, i, tick, -log2(float(sum(g[:2]))),
                                 agreement if tag != TEST else "NA", similar, clear,
-                                paired.get(i, 0), x, y))
+                                paired.get(i, 0), flags.get(i), x, y))
         print(tag, len(starts), *(dropped[k] for k in ("role", "prefix", "competing",
                                                        "coverage", "spacing")),
-              len(starts) - dropped.total(), len(recordings))
+              len(starts) - dropped.total(), len(recordings), f"{unusual}/{eligible}")
     return trials
 
 
@@ -305,6 +330,12 @@ def evaluate(trials, transfer, variant=0, draws=0, events=False, group_sender=Fa
               f"({up[scored].sum()} increases)")
     changed = (base > x[:, 0]) != (sound > x[:, 0])
     print("Direction changed", changed[scored].sum(), "of", scored.sum())
+    distinct = scored & np.array([s.distinct is True for s in trials])
+    subset = [errors[m & distinct, 1:].mean(axis=0) for m in by_date.values() if (m & distinct).any()]
+    available = sum(s.distinct is not None for s, keep in zip(trials, scored) if keep)
+    if subset:
+        print(f"Pulse flag {distinct.sum()}/{available} checked across {len(subset)} dates, "
+              "history and tempo MSE", *(f"{v:.8f}" for v in np.mean(subset, axis=0)))
     print("tag   n cue_sd   persistence   history      +tempo       helped hurt tied")
     for d, m in by_date.items():
         delta = errors[m, 1] - errors[m, 2]
@@ -324,6 +355,7 @@ def evaluate(trials, transfer, variant=0, draws=0, events=False, group_sender=Fa
         print(f"Supported wearer groups {supported}/{len(contributions)}, sign flips {tail}/{len(flips)}")
         # Keep the original out-of-group forecasts. This is a retrospective subset.
         paired = np.array([s.partner > 0 for s in trials])
+        print(f"Paired cases with pulse flag {(paired & distinct).sum()}/{paired.sum()}")
         subsets = []
         for d, m in by_date.items():
             idx = m & paired
@@ -352,11 +384,13 @@ def evaluate(trials, transfer, variant=0, draws=0, events=False, group_sender=Fa
     if transfer:
         transfer_checks(trials, [g for g in blocks if scored[g[0]]], cue, errors, sound, y, slope)
     if events:
-        print("tag,row,tick,tempo_log2,s01,s01_clear,other_tag,partner_row,observed,persistence,history,with_tempo,"
+        print("tag,row,tick,tempo_log2,s01,s01_clear,other_tag,partner_row,pulse_flag,"
+              "observed,persistence,history,with_tempo,"
               "history_sq_error,tempo_sq_error")
         for j in np.flatnonzero(scored):
             s = trials[j]
             print(s.tag, s.row, s.tick, f"{s.cue:.8f}", s.agreement, int(s.clear), int(s.similar), s.partner,
+                  "NA" if s.distinct is None else int(s.distinct),
                   *(f"{v:.8f}" for v in (y[j], x[j, 0], base[j], sound[j], *errors[j, 1:])), sep=",")
 
 
