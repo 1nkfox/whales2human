@@ -405,6 +405,37 @@ peaks name the sensor, tick, RMS/background ratio and competing
 peak offset. Buoy lookup uses Tetra-A at 100 kHz on each recorder
 from 852 to 874 seconds, hashing little-endian float32 bytes.
 
+## Missing coda
+
+[T-114](../theories/failed/masked.md) · @weals-theater with OpenAI Codex · [#114](https://github.com/DenisSergeevitch/whales2human/pull/114) · [Plan](masked-plan.md)
+
+In the external directory `D`, place the [S01 dialogue CSV](#start-with-one-file),
+[all 27 S04 worksheets and the S05 Haifa CSV](#other-recordings) and the
+[S19A retagged CSV](../SOURCES.md#s19a-retagged-deployment) as `Assayag/roles.csv`.
+Keep the original bytes. The [script](masked.py) checks the
+[launch hashes](inputs.sha256) and the retagged file's hash.
+
+Run from the repository root in a Python 3.12 virtual environment.
+
+```sh
+python3 -m pip install numpy==2.3.5 xlrd==2.0.1
+python3 -I experiments/masked.py "$D" --transfer --details > "$D/masked.txt"
+python3 -I experiments/masked_check.py "$D" "$D/independent.jsonl" --transfer --check "$D/masked.txt"
+python3 -I experiments/masked_audit.py "$D"
+```
+
+Expect 326 development and 63 transfer windows. The 2023 birth recording
+adds 1,419 masks from one encounter. The [independent replay](masked_check.py)
+checks 1,808 trains to within 1e-8. [Additional checks](masked_audit.py)
+enumerate rotation combinations and report count and rapid-train controls.
+Compare the date-averaged
+edit loss with and without the other voice's rhythms. A positive difference
+(base minus augmented) favors adding those rhythms. The detailed output
+keeps individual reconstructions and source rows outside the checkout.
+Each JSON line begins with `{`. Times are elapsed seconds after the first
+click, which is omitted. The four flank IDs give previous B, next B,
+previous A and next A in that order. See [the extra comparison](masked-checks.md).
+
 ## Later repertoire
 
 [Plan](later-repertoire-plan.md) · [analysis](later_repertoire.py) · [results](../theories/failed/later-repertoire.md).
