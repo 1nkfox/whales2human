@@ -37,3 +37,4 @@ Add one dated row per PR. Use the actual PR link and owner. Preserve earlier row
 
 | Date | ID | Owner | PR | Prediction or change | Evidence and comparison | Decision and next step | Sources |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-20 | [Agent workflow](.agents/skills/autoresearch/SKILL.md) | @DenisSergeevitch | Direct maintainer update | Bundle autoresearch and replace the soft cover | The starter delegates scientific decisions and one PR to the contributor's agent. The lossless cover has two image pixels per display pixel. | No finding changed. The three research tracks remain open. | [S11](SOURCES.md#s11-cover), [S12](SOURCES.md#s12-autoresearch) |

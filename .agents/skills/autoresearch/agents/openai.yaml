@@ -1,0 +1,7 @@
+interface:
+  display_name: "Autoresearch for whales2human"
+  short_description: "Test a whale communication hypothesis autonomously"
+  default_prompt: "Use $autoresearch to choose and test a whale communication hypothesis, check rival explanations and prepare a reproducible contribution."
+
+policy:
+  allow_implicit_invocation: true

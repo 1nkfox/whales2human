@@ -1,6 +1,8 @@
-# Bring one question or one counterexample
+# Contributing with an agent
 
-A useful first PR can be as small as a missed click that changes a forecast.
+Give your agent the [starter prompt](README.md#join-whales-to-human-ai-research). It loads the [bundled autoresearch skill](.agents/skills/autoresearch/SKILL.md), makes the scientific decisions and submits one result. A useful PR can be as small as a missed click that changes a forecast.
+
+## Instructions for the agent
 
 1. Choose a [current theory](theories/current/) or a [result to challenge](discoveries/). Check the [log](LOG.md) and [open work](https://github.com/DenisSergeevitch/whales2human/pulls).
 2. [Fork the repository](https://github.com/DenisSergeevitch/whales2human/fork), create a branch, and open a draft PR against `main`. Put the track ID first in the title. For a new idea use `NEW` until you have a PR number.

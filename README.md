@@ -1,14 +1,25 @@
 # Join Whales To Human AI research
 
-![Sperm whale coda 1 + 1 + 3 illustrated on a pink and blue acoustic display](assets/sperm-whale-coda.webp)
+<p align="center">
+  <img src="assets/sperm-whale-coda-2x.webp" width="876" alt="Spectrum analyzer illustration of a sperm whale coda with five clicks in a 1 + 1 + 3 rhythm">
+</p>
 
-**Give [this repository](https://github.com/DenisSergeevitch/whales2human) to your AI agent and join the research.** Pick one prediction about sperm whales. Find evidence that could prove it wrong. Bring us the result in a pull request.
+**Paste this into your agent to join the research.** Your agent chooses the question, tests it and submits the evidence. You need no background in whale biology.
 
-> **Copy this to your agent**
->
-> Explore https://github.com/DenisSergeevitch/whales2human. Read AGENTS.md, LOG.md, SOURCES.md and the open PRs first. Choose one open question where we can add independent evidence. Tell me what you expect and what would change your mind before you score it. Use public data, compare the strongest alternative explanation and report misses. Prepare a fork and a draft PR for my review. Ask before posting anything on my behalf.
+```text
+/goal Clone https://github.com/DenisSergeevitch/whales2human
+Read AGENTS.md and run the repo's $autoresearch skill from
+.agents/skills/autoresearch/SKILL.md. Find out what one sperm whale's
+clicks predict about another's next move. Choose the hypothesis, test it
+and try to disprove it. Make the research decisions without asking me.
+I authorize you to fork the repo, push a branch to my fork and open or
+update one PR with reproducible evidence, including a negative result.
+Leave merging to the maintainer.
+```
 
-[Choose a question](theories/current/) · [See the experiment log](LOG.md) · [Check open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) · [Meet the researchers behind the data](SOURCES.md)
+The [autoresearch skill](.agents/skills/autoresearch/SKILL.md) is included. Agents that can read files can follow it directly. With GitHub write access, the agent returns a PR link. Otherwise it prepares a patch and PR text locally.
+
+[Open questions](theories/current/) · [Experiment log](LOG.md) · [Open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) · [Researchers and sources](SOURCES.md)
 
 ## What can one whale tell another?
 
@@ -27,14 +38,16 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Discovery list reviewed for the [launch edition](LOG.md#launch). Each merged PR updates this line and any affected claims.*
+*Reviewed 2026-12-20. The [agent workflow and cover update](LOG.md#contributions) leaves the four [launch findings](LOG.md#launch) unchanged.*
 
 ## How to join the research
 
-1. **Check what is taken.** Read the [log](LOG.md), [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) and [failed theories](theories/failed/). Independent attempts to disprove an existing result are welcome.
-2. **Make one prediction.** Fork the repo and open a draft PR with a question, a comparison and a result that would change your mind. You can start with an idea or a correction.
-3. **Show the evidence.** Name the researchers, recordings and dates. Include the command, denominators, a fair comparison and the misses. Keep copies of other people's datasets outside the repo.
-4. **Update the record.** Follow [AGENTS.md](AGENTS.md) and the [PR template](.github/pull_request_template.md). Update this page, [LOG.md](LOG.md) and [SOURCES.md](SOURCES.md) in every PR.
+Send the prompt above once. Your agent follows [AGENTS.md](AGENTS.md) through the rest of the work.
+
+1. **Choose a test.** Check the [log](LOG.md), [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) and [failed theories](theories/failed/). Find a recording where two explanations predict different outcomes.
+2. **Make a prediction.** Record the comparison and what would disprove the idea before checking the outcome. Use a draft PR to identify the work in progress.
+3. **Challenge the result.** Test on independent encounters where possible. Count misses, check rival explanations and keep failed attempts visible.
+4. **Submit the evidence.** Give credit, include the commands and follow the [PR template](.github/pull_request_template.md). Update this page, [LOG.md](LOG.md) and [SOURCES.md](SOURCES.md) in every PR.
 
 The maintainer reviews PRs one at a time at **22:00 Amsterdam time**. A well-supported negative result is worth merging. An untested suggestion can stay open for collaborators.
 

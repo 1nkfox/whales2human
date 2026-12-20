@@ -2,7 +2,7 @@
 
 - Track or finding ID and parent link
 - Accountable GitHub owner and collaborators
-- Agent or model used, and which work a person checked
+- Agent or model used, what it did and how the evidence was independently checked
 - Type of contribution and requested decision
 - One sentence a reader should believe after this PR
 
