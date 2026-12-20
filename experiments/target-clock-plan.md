@@ -63,3 +63,30 @@ Reproduce with Python 3.11+ from the root:
 Independently reconstruct the primary counts. Report counterexamples,
 exclusions and timing sensitivity. These are recorder times. Echoes,
 travel, pooling and common activity preclude an inference of hearing.
+
+## Second lock · after development, before opening S04
+
+A5 lost 24/142 targets. The observed excess was −5.04 points against
+the REC shuffle. The secondary Brier loss fell .196864 → .180396 on
+103 marked returns. March 31 contributed only two forecasts. S19A
+yielded zero. The primary test is over. Challenge the secondary gain.
+
+1. On development, remove each date and refit all remaining folds.
+   Report pooled loss too. Holding fixed the forecasts from history,
+   permute fast flags among survivors within each REC (9999 draws,
+   seed 20261220). Does the observed gain exceed the shuffle mean
+   with upper tail ≤.05? If not, the ordering within a recording
+   adds no convincing evidence over differences between recordings.
+2. On [S04](../SOURCES.md#s04-may-recordings), unseen here except
+   for published work and the manifest, replay the same rule once.
+   Follow the [May subset](third-click-transfer-plan.md) of #88.
+   One sheet per REC, sw140b and sw143a only, omit 27 and 8 respectively
+   and nonbinary sheets. B is focal 1. Use first-sheet click seconds
+   in column five onward, requiring positive consecutive prefix gaps.
+   No cross-tag veto available. Train history cells only on all S01
+   development survivors. Report all errors and the same near-mark
+   check. Demand ≥10 forecasts on each date with both speeds, lower
+   loss on both and positive development gains under every refit and
+   the shuffle check before suggesting transfer. Otherwise label sparse
+   transfer inconclusive or retire a failed directional forecast.
+   No pooling, imputation, retuning or substitute May views.
