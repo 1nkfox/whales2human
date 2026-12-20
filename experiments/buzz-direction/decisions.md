@@ -166,3 +166,14 @@ initial baseline run. On 259 count returns with the same signed trend
 (above 10 m down or up) in each of the four completed minutes on B.
 The earliest ends before A's cue begins. This window was picked after
 seeing the six movements and is descriptive only.
+
+Initial baseline only leaves 39, 64, 134 and 24 decisions, with savings
++.018581, −.010580, −.002188 and +.044367. All six 259 returns had
+four minutes of steady travel by that definition, three up, three down.
+One local recount initially stopped on arithmetic with a missing value.
+Checking each input for missingness first allowed the recount to finish.
+In the checker I also corrected the descriptive 199 slope split to group
+by ordered pair instead of just A. Within and between terms went from
+.003595 and .002513 to .004141 and .001966. This changed no total,
+forecast, eligibility count or 2019 diagnostic. **Retire the fixed
+update.** Only a fresh paired sample could test the first-decision lead.

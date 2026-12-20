@@ -54,7 +54,7 @@ def audit(data):
                 j = first(right, t + 60)
                 if j < 0 or j >= len(right.t):
                     continue
-                if not (left.u[i] and right.u[j] and np.isfinite(left.x[i] + right.x[j])):
+                if not (left.u[i] and right.u[j] and np.isfinite(left.x[i]) and np.isfinite(right.x[j])):
                     continue
                 cells = []
                 for side, (name, rec, k, cue) in enumerate((
@@ -201,8 +201,8 @@ def check(data, path):
         loss = -np.log(np.where(y, p, 1-p)).mean()
         slope = (r*(y-p)).mean()
         between = 0.
-        for a in label.split():
-            pick = np.array([d.a == a for d in cases])
+        for a, b in sorted({(d.a, d.b) for d in cases}):
+            pick = np.array([d.a == a and d.b == b for d in cases])
             if pick.any():
                 between += pick.mean()*r[pick].mean()*(y-p)[pick].mean()
         print(label, "N", len(ids), "loss", loss, "gain", saved.mean(),
@@ -215,6 +215,10 @@ def check(data, path):
         else:
             scores.append([loss, slope, saved.mean()])
             pieces.append((p, y, r))
+            initial = np.array([first_run(data[d.a], d.j) and first_run(data[d.b], d.i)
+                                for d in cases])
+            print("initial baseline n, starts, gain", initial.sum(), int(y[initial].sum()),
+                  saved[initial].mean() if initial.any() else "NA")
         keep = stretches(data, cases, saved)
         first_null.append(first_check(cases, keep, own, p, q, saved))
         if g == 6:
@@ -230,6 +234,11 @@ def check(data, path):
     print("decision-weighted gain", np.average(np.array(scores)[:, 2],
                                                 weights=[len(p) for p, _, _ in pieces]))
     assert slope > 0 and (at_cut < 0).sum() >= 2
+
+
+def first_run(tag, index):
+    start = int(np.argmax(tag.u))
+    return start <= index and tag.u[start:index+1].all()
 
 
 def stretches(data, cases, saved):
@@ -253,8 +262,8 @@ def stretches(data, cases, saved):
     print("stretches/with both cues/with starts/starts in mixed", len(deep), len(mixed),
           len(events), sum(events[k] for k in mixed), "motion before starts", bands)
     print("first in gap", len(keep), "joint/marked/starts",
-          *(int(sum(v[j] for j in keep)) for v in (
-              [d.x*d.y for d in cases], [d.x for d in cases], [d.y for d in cases])),
+          int(sum(cases[j].x*cases[j].y for j in keep)),
+          int(sum(cases[j].x for j in keep)), int(sum(cases[j].y for j in keep)),
           "saving", saved[keep].mean())
     return keep
 
@@ -286,7 +295,13 @@ def first_check(cases, take, own, p, q, saved):
 
 
 def strongest(data, cases, p, y, residual, saved):
-    # Exploratory. All cyclic rotations, including both unshifted, on this pair.
+    # Exploratory. The first of four B intervals ends before the earliest possible cue.
+    for d in cases:
+        if d.y:
+            steps = np.diff(data[d.b].z[d.i-4:d.i+1])
+            trend = "down" if min(steps) > 10 else "up" if max(steps) < -10 else "mixed"
+            print("259 return", d.b, d.row, "four prior minutes", trend)
+    # All cyclic rotations, including both unshifted, on this pair.
     shifts = []
     for name in ("259a", "259b"):
         ix = np.array([d.a == name for d in cases])
