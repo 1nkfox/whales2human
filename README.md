@@ -38,7 +38,7 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20 in [PR #101](https://github.com/DenisSergeevitch/whales2human/pull/101). No discovery changed. [Pursuit rate](theories/failed/pursuit-rate.md) helped on one new date until recent activity was included.*
+*Reviewed 2026-12-20 in [PR #101](https://github.com/DenisSergeevitch/whales2human/pull/101). No discovery changed. The [clock correction](theories/failed/pursuit-rate.md) changes 53 July 1 pairings or exclusions. Recent activity still beats adding peak rate.*
 
 ## How to join the research
 

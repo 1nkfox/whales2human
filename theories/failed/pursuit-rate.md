@@ -1,7 +1,8 @@
 # T-101 · Fast pursuits did not reliably predict another whale's effort
 
 **The other whale's peak click rate helped on one of two new days.**
-On that day the error fell by 5.1%. When the forecast also tracked
+On that day the error fell by 2.9% with the revised clock and 5.1%
+with the original timing. When the forecast also tracked
 the recipient's recent errors, the same cue made it worse on all three
 days. A positive timing signal is unproven.
 
@@ -43,7 +44,51 @@ the clicks. Each B series gets at most one prediction.
   squared log errors within B, equally across recipients, then equally
   across deployment dates. Smaller is better.
 
-## Results
+## Correction after the clock audit in #148
+
+**Do not use the attachment times below to infer which whale went
+first.** The [Table 2 supplement](../../SOURCES.md#s101b-buzz-tables)
+describes elapsed times relative to tag-on. I interpreted that as
+attachment in the cruise report. In [a separate audit](../../SOURCES.md#s101c-clock-comparison),
+@Waland2 reported a much closer match between 182a starts and recorded
+minute counts using a clock starting **282 seconds earlier**. This
+exceeds the 30 s safety margin. I used the reported offsets as a timing
+challenge, without verifying the underlying minute table or absolute UTC.
+
+Recalculate with −282 s for 182a and +5 s for 186b, holding the pairing
+rules, fits and run times fixed. The reported common two-hour shift on
+the 2005 tags leaves their relative timing intact. The original 2005
+hour labels should be read as attachment-clock hours.
+
+- On July 1 only 37/81 original donors still ended 30–600 seconds
+  before B. Fifteen ended too early and two too recently. **27 ended
+  after B started**, including 26 that had yet to begin. For 182a_41 the
+  example donor 182b_34 now ends 52.3 s **after** onset. The revised
+  donor is 182b_33, ending 30.3 s before onset. Keep 28 original links,
+  replace 34, drop 19 and add 13. The no-recent-donor count rises to 36.
+- July 5 keeps 122/128, replaces five and drops one, raising the no-donor
+  count to 169. Two former cues end too recently and one too early.
+  All other exclusion counts on both dates stay fixed.
+
+| Reissued | B series | Distinct A | Wins | C | F | Recent C | Recent F |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| July 1 | 75 | 36 | 38 | .270443 | .271235 | .295847 | .297121 |
+| July 5 | 127 | 51 | 62 | .288276 | .279913 | .239622 | .251728 |
+
+The combined error falls from .279360 to .275574, rotation tail .394.
+July 1 still loses. July 5 savings fall to 2.9% and now disagree across
+directions (+.02127 and −.00454). Both days lose after accounting for
+B's five recent residuals. This is a retrospective correction on the
+same two days. The claim still fails.
+
+An independent decimal check exposed one rounding edge. For 182a_64,
+182b_65's printed duration puts its end 1.5 trillionths of a second
+inside the guard. Rounding inputs to microseconds recovers all 202
+pairs and predictions. Dropping leads within a microsecond of either
+limit leaves 74 on July 1 (.271640 → .273303) and all 127 on July 5.
+The original attachment analysis follows for comparison.
+
+## Original results on the attachment clock
 
 | Deployment | B series | Distinct A series | F wins vs C | Last | C | F | Opposite |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

@@ -247,6 +247,7 @@ def clock_check(rows, models):
         counts = Counter()
         for r in before:
             lead = (r.b.start+shifts.get(r.b.tag, 0)) - (r.a.end+shifts.get(r.a.tag, 0))
+            counts["future_start"] += r.a.start+shifts.get(r.a.tag, 0) > r.b.start+shifts.get(r.b.tag, 0)
             counts["unfinished" if lead < 0 else "too_close" if lead < 30
                    else "too_old" if lead > 600 else "in_window"] += 1
             counts["lost" if r.b.key not in issued else "unchanged"
@@ -271,6 +272,9 @@ def run(rows, days, details, recording=False):
             if tag.startswith(day):
                 describe(tag, [r for r in cases if r.b.tag == tag], cue)
         describe(day, cases, cue)
+        if recording:
+            describe("away from edges", [r for r in cases
+                     if 30.000001 < r.b.start-r.a.end < 599.999999], cue)
         if details:
             for r in cases:
                 print("case", r.b.key, r.p.key, r.a.key, *(f"{v:.9f}" for v in

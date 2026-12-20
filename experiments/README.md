@@ -311,10 +311,14 @@ python3 -m venv "$D/env"
 "$D/env/bin/python" -m pip install numpy==2.5.5
 "$D/env/bin/python" -I experiments/pursuit_rate.py "$D/feed1.zip" --details
 "$D/env/bin/python" -I experiments/pursuit_rate.py "$D/feed1.zip" --transfer --details
+"$D/env/bin/python" -I experiments/pursuit_rate.py "$D/feed1.zip" --transfer --recording --details
 ```
 
 [Plan and changes](pursuit-rate-plan.md) · [Results](../theories/failed/pursuit-rate.md).
-Check 294 development and 81 + 128 reserved series. Expected reserved
+The last command checks the [S101C](../SOURCES.md#s101c-clock-comparison)
+clock correction. Expect 27 unfinished July 1 cues, 75 + 127 revised
+cases and .2793596 → .2755740 with tail .394. No minute file needed.
+The original commands retain 294 development and 81 + 128 reserved series. Expected reserved
 MSE .2776124 → .2744747 with tail .224. Each detail line gives B, its
 history and A row keys, B UTC seconds from deployment midnight, lead,
 A peak Hz, observed log activity, C, update, shared adjustment and
