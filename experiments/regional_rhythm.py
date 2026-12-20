@@ -7,7 +7,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 from itertools import accumulate, islice, pairwise
 from pathlib import Path
-from statistics import fmean
+from statistics import fmean, median
 
 import numpy as np
 from scipy.io import loadmat
@@ -95,6 +95,7 @@ class Call:
     row: int
     b: bool
     t: tuple
+    ipi: float | None = None
 
     @property
     def g(self):
@@ -109,10 +110,11 @@ def recordings(root, transfer):
     records, peers, recoded = defaultdict(list), defaultdict(list), defaultdict(list)
     disputes = set()
     incomplete = []
+    days = {k[:3] for k in DAYS}
     for name in ("S01/sperm-whale-dialogues.csv", EXTRA):
         for i, r in rows(root, name):
             tag = r["REC"][2:6]
-            if tag[:3] not in {k[:3] for k in DAYS} and not (
+            if tag[:3] not in days and not (
                     transfer and name == EXTRA and tag == "103a"):
                 continue
             n = int(float(r["nClicks"]))
@@ -125,7 +127,9 @@ def recordings(root, transfer):
             if tag == "103a":
                 records["20160412", r["REC"]].append(c)
             elif name == EXTRA:
-                recoded[tag, n].append(c)
+                values = [float(r.get(f"IPI{k}") or 0) for k in range(1, n+1)]
+                good = [v for v in values if 2 <= v <= 7]
+                recoded[tag, n].append(Call(i, b, c.t, median(good) if len(good) >= 3 else None))
             else:
                 if b and n >= 4:
                     group = peers[tag[:3], n]
@@ -173,7 +177,7 @@ class Case:
     target: Call
     x: list
     motion: list
-    agree: bool
+    audit: str
 
     @property
     def lead(self):
@@ -196,17 +200,31 @@ def opportunities(root, transfer):
         marks = sorted((t, c.row) for c in calls for t in c.t)
         bad = {}
         for j, (t, row) in enumerate(marks):
-            for u, other in marks[j+1:]:
+            for i in range(j+1, len(marks)):
+                u, other = marks[i]
                 if u-t > 2*MS:
                     break
                 if other != row:
                     bad.setdefault(row, t)
                     bad.setdefault(other, u)
 
-        def agrees(c):
-            match = [d.b for d in recoded[tag, len(c.t)] if abs(d.t[0]-c.t[0]) <= MS
-                     and near(d.g, c.g, MS)]
-            return match == [c.b]
+        def audit(triple):
+            if not dev:
+                return "-"
+            pulses = []
+            for c in triple:
+                match = [d for d in recoded[tag, len(c.t)] if abs(d.t[0]-c.t[0]) <= MS
+                         and near(d.g, c.g, MS)]
+                if len(match) != 1 or match[0].b != c.b:
+                    return "unmatched"
+                pulses.append(match[0].ipi)
+            if None in pulses:
+                return "sparse"
+            for k, alone in enumerate(("prior", "cue", "target")):
+                u, v, w = pulses[k], pulses[k-1], pulses[k-2]
+                if abs(v-w) <= .10+1e-9 and min(abs(u-v), abs(u-w)) >= .20-1e-9:
+                    return alone
+            return "unclear"
 
         for j, p in enumerate(bs):
             b = bs[j+1] if j+1 < len(bs) else None
@@ -245,7 +263,7 @@ def opportunities(root, transfer):
                     data = motion[tag]
                     if 20 <= k < len(data) and np.isfinite(data[k-20:k+1]).all():
                         z = [*data[k], *(data[k]-data[k-20])]
-                yield Case(day, rec, p, a, b, x, z, dev and all(map(agrees, (p, a, b))))
+                yield Case(day, rec, p, a, b, x, z, audit((p, a, b)))
     for day, counts in sorted(totals.items()):
         print(day, dict(counts))
 
@@ -289,10 +307,10 @@ def evaluate(cases, label, details=False):
     errors = (np.column_stack([baseline, updated, fitted, .25+.5*x[:, 0]])-y[:, None])**2
     saving = errors[:, 0]-errors[:, 1]
     if details:
-        print("day file prior cue target priorFlag cueFlag outcome lead agreement base update fitted saving")
+        print("day file prior cue target priorFlag cueFlag outcome lead isolated base update fitted saving")
         for j, c in enumerate(cases):
             print(c.day, c.rec, c.prior.row, c.cue.row, c.target.row, int(x[j, 0]),
-                  int(cue[j]), y[j], f"{c.lead:.6f}", int(c.agree) if dev[j] else "-",
+                  int(cue[j]), y[j], f"{c.lead:.6f}", c.audit,
                   *(f"{v:.9f}" for v in (baseline[j], updated[j], fitted[j], saving[j])))
 
     def report(name, mask):
@@ -313,11 +331,14 @@ def evaluate(cases, label, details=False):
         if not mask.any():
             continue
         gain = report(name, mask)
-        if label != "primary":
-            continue
-        if len(gain) > 1:
+        if len(gain) > 1 and label in ("primary", "covered", "motion"):
             deleted = (gain.sum()-gain)/(len(gain)-1)
             print("drop date", f"{deleted.min():+.7f}", f"{deleted.max():+.7f}")
+        if label != "primary":
+            continue
+        used = [c for c, keep in zip(cases, mask) if keep]
+        print("records, unique triple rows", len({c.rec for c in used}),
+              len({(c.rec, k.row) for c in used for k in (c.prior, c.cue, c.target)}))
         report("on flags", mask & cue)
         report("previous flag", mask & (x[:, 0] == 1))
         report("no previous flag", mask & (x[:, 0] == 0))
@@ -325,7 +346,19 @@ def evaluate(cases, label, details=False):
         report("at least five", mask & [len(c.target.t) >= 5 for c in cases])
         report("distinct", mask & [not near(c.cue.g[:4], c.target.g[:4], 2*MS) for c in cases])
         if name == "dev":
-            report("recode agrees", mask & [c.agree for c in cases])
+            report("recode agrees", mask & [c.audit != "unmatched" for c in cases])
+            report("pulse support", mask & [c.audit == "cue" for c in cases])
+        print("pooled", *np.round(errors[mask].mean(axis=0), 7))
+        conflicts = mask & (x[:, 0] != cue)
+        first = {}
+        for j in np.flatnonzero(conflicts):
+            first.setdefault(cases[j].rec, j)
+        separate = [c.prior.t[-1] < c.cue.t[0] and c.cue.t[-1] < c.target.t[0] for c in cases]
+        for subset, use in (("all", mask), ("conflict", conflicts),
+                            ("first conflict", np.isin(np.arange(len(cases)), list(first.values()))),
+                            ("separate conflict", conflicts & separate)):
+            print(subset, "n, repeat, copy", use.sum(), (y[use] == x[use, 0]).sum(),
+                  (y[use] == cue[use]).sum(), dict(Counter(c.audit for c in np.array(cases)[use])))
         # Each column moves a recording's cue labels together around a circle.
         rng = np.random.default_rng(20261220)
         weights = np.zeros(len(cases))
@@ -357,7 +390,12 @@ def main():
     regions(args.root)
     cases = list(opportunities(args.root, args.transfer))
     evaluate(cases, "primary", args.details)
-    evaluate([c for c in cases if c.motion], "motion")
+    covered = [c for c in cases if c.motion and c.target.t[-1] < (RELEASE[c.rec[2:6]]-30)*S]
+    for c in cases:
+        if c.day in DAYS.values() and c not in covered:
+            print("outside motion screen", c.rec, c.cue.row, c.cue.t[0]/S)
+    evaluate(covered+[c for c in cases if c.day not in DAYS.values()], "covered")
+    evaluate(covered, "motion")
     largest = Counter(c.day for c in cases if c.day in DAYS.values()).most_common(1)[0][0]
     evaluate([c for c in cases if c.day != largest], f"without {largest}")
 
