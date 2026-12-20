@@ -1,0 +1,380 @@
+"""Independent checker for experiments/chorus-join-plan.md (standard library only).
+
+Written from the plan alone. Usage:
+  python3 -I experiments/chorus_join_check.py INPUT_ROOT --cases OUT.tsv [--shuffles N]
+
+Conventions: row = 1-based CSV line (header = 1). Gaps = ICI1..ICI(nClicks-1)
+(blank/NaN -> 0; columns beyond ICI40 do not exist and are omitted).
+end = TsTo + sum(gaps). Streams = (Tag, REC), sorted by (start, row).
+Threshold comparisons use EPS = 1e-9 in the lenient direction; event-to-event
+comparisons (e.g. C.start < W.end) are exact.
+Shuffle null: random.Random(20261220); for each DEV date in order, the date's
+known cases sorted by (tag, REC, start, row), groups (tag, REC) taken in order
+of first appearance, and the overlapped labels of each group shuffled in place
+with rng.shuffle; then the LODO date-mean gain is refitted.
+"""
+import argparse, csv, hashlib, math, os, random, statistics, sys
+from collections import Counter, defaultdict
+
+EPS = 1e-9
+S19A = ("S19A/dswp-2014-2016-retagged-maor-2025.csv",
+        "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856")
+S01 = ("S01/DominicaCodas.csv",
+       "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45")
+DEV = ["2014-04-16", "2014-04-24", "2014-04-29", "2015-03-02", "2015-03-19",
+       "2015-03-26", "2015-03-31"]
+REASONS = ["no focal label", "no recent wearer coda", "cue overlaps wearer coda",
+           "other voice still calling at t0", "overlap may be echo",
+           "overlap with close voice", "partner overlaps wearer coda",
+           "wearer already calling", "duplicate in history", "duplicate in target"]
+
+
+def fnum(s):
+    try:
+        v = float(s)
+    except (TypeError, ValueError):
+        return math.nan
+    return v
+
+
+def load(root):
+    for rel, digest in (S19A, S01):
+        with open(os.path.join(root, rel), "rb") as fh:
+            got = hashlib.sha256(fh.read()).hexdigest()
+        if got != digest:
+            sys.exit(f"checksum mismatch for {rel}: {got}")
+    s01 = {}
+    with open(os.path.join(root, S01[0]), encoding="utf-8-sig", newline="") as fh:
+        for r in csv.DictReader(fh):
+            d, m, y = r["Date"].strip().replace("-", "/").split("/")  # dd/mm/yyyy or dd-mm-yyyy
+            s01[int(float(r["codaNUM2018"]))] = f"{y}-{m.zfill(2)}-{d.zfill(2)}"
+    rows = []
+    with open(os.path.join(root, S19A[0]), encoding="utf-8-sig", newline="") as fh:
+        for line, r in enumerate(csv.DictReader(fh), start=2):
+            n = int(float(r["nClicks"]))
+            gaps = []
+            for i in range(1, n):
+                v = fnum(r.get(f"ICI{i}", "0"))
+                gaps.append(0.0 if math.isnan(v) else v)
+            ipis = [v for v in (fnum(r.get(f"IPI{i}")) for i in range(1, 41))
+                    if math.isfinite(v) and v > 0 and v != 65535]
+            start = float(r["TsTo"])
+            focal = {"1.0": "w", "0.0": "o"}.get(r["Focal"].strip(), None)
+            num = r["codaNUM2018"].strip()
+            rows.append(dict(row=line, tag=r["Tag"], rec=r["REC"], n=n, gaps=gaps,
+                             start=start, end=start + sum(gaps), role=focal,
+                             ipi=statistics.median(ipis) if len(ipis) >= 3 else None,
+                             num=int(float(num)) if num else None, flag=False))
+    by_tag = defaultdict(Counter)
+    for r in rows:
+        if r["num"] in s01:
+            by_tag[r["tag"]][s01[r["num"]]] += 1
+    # most common date; ties broken by earliest date
+    tag_date = {t: sorted(c.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+                for t, c in by_tag.items()}
+    for r in rows:
+        r["date"] = tag_date.get(r["tag"], "unknown")
+    return rows
+
+
+def same_gaps(a, b):
+    return a["n"] == b["n"] and all(abs(x - y) <= 0.002 + EPS
+                                    for x, y in zip(a["gaps"], b["gaps"]))
+
+
+def flag_duplicates(rows):
+    by_date = defaultdict(list)
+    for r in rows:
+        by_date[r["date"]].append(r)
+    for rs in by_date.values():
+        for a in rs:
+            if a["role"] != "w":
+                continue
+            for b in rs:
+                if b["tag"] != a["tag"] and same_gaps(a, b):
+                    a["flag"] = b["flag"] = True
+
+
+def build_cases(rows):
+    streams = defaultdict(list)
+    for r in rows:
+        streams[(r["tag"], r["rec"])].append(r)
+    for s in streams.values():
+        s.sort(key=lambda r: (r["start"], r["row"]))
+    out = []
+    for r in sorted(rows, key=lambda r: r["row"]):
+        if r["role"] == "w":
+            continue
+        c = dict(tag=r["tag"], rec=r["rec"], row=r["row"], date=r["date"],
+                 start=r["start"], label=None, y=None)
+        out.append(c)
+        if r["role"] is None:
+            c["label"] = "no focal label"
+            continue
+        c["label"], info = classify(r, streams[(r["tag"], r["rec"])])
+        c.update(info)
+    return out
+
+
+def classify(C, s):
+    t0 = C["end"]
+    W = None
+    for x in s:
+        if x["role"] == "w" and x["end"] <= t0 and (W is None or x["end"] >= W["end"]):
+            W = x
+    if W is None or t0 - W["end"] > 30 + EPS:
+        return "no recent wearer coda", {}
+    if C["start"] < W["end"]:
+        return "cue overlaps wearer coda", {}
+    nw = [x for x in s if x["role"] == "o" and x is not C]
+    if any(x["start"] < t0 < x["end"] for x in nw):
+        return "other voice still calling at t0", {}
+    P0 = [x for x in nw if x["end"] <= t0 and x["end"] > C["start"]]
+    P = [x for x in P0 if not same_gaps(x, C)]
+    if P0 and not P:
+        return "overlap may be echo", {}
+    if any(x["ipi"] is not None and C["ipi"] is not None
+           and abs(x["ipi"] - C["ipi"]) <= 0.10 + EPS for x in P):
+        return "overlap with close voice", {}
+    s0 = min([C["start"]] + [x["start"] for x in P])
+    if s0 < W["end"]:
+        return "partner overlaps wearer coda", {}
+    if any(x["role"] == "w" and s0 <= x["start"] <= t0 for x in s):
+        return "wearer already calling", {}
+    if any(x["flag"] and x["start"] <= t0 and x["end"] >= t0 - 30 - EPS for x in s):
+        return "duplicate in history", {}
+    if any(x["flag"] and t0 < x["start"] <= t0 + 3 + EPS for x in s):
+        return "duplicate in target", {}
+    if any(x["role"] == "w" and t0 < x["start"] <= t0 + 3 + EPS for x in s):
+        y = 1
+    elif any(x["start"] > t0 + 3 + EPS for x in s):
+        y = 0
+    else:
+        y = "unknown"
+    prev = [x for x in nw if x["end"] <= C["start"]]
+    close = bool(prev) and C["start"] - max(x["end"] for x in prev) <= 2 + EPS
+    feats = [math.log10(t0 - W["end"]), math.log10(max(s0 - W["end"], 0.001)),
+             sum(1 for x in s if x["role"] == "w" and t0 - 30 - EPS <= x["end"] <= t0),
+             sum(1 for x in s if x["role"] == "o" and t0 - 30 - EPS <= x["end"] <= t0),
+             sum(1 for x in nw if t0 - 10 - EPS <= x["end"] <= t0),
+             math.log10(C["n"])]
+    ov = 1 if P else 0
+    return ("overlapped" if ov else "single"), dict(
+        y=y, x=feats, ov=ov, close=close,
+        ipi_unknown=ov and (C["ipi"] is None or any(x["ipi"] is None for x in P)))
+
+
+# ---------- ridge logistic regression (Gaussian elimination + Newton) ----------
+def solve(A, b):
+    n = len(b)
+    M = [row[:] + [b[i]] for i, row in enumerate(A)]
+    for k in range(n):
+        p = max(range(k, n), key=lambda i: abs(M[i][k]))
+        M[k], M[p] = M[p], M[k]
+        for i in range(k + 1, n):
+            f = M[i][k] / M[k][k]
+            for j in range(k, n + 1):
+                M[i][j] -= f * M[k][j]
+    x = [0.0] * n
+    for i in range(n - 1, -1, -1):
+        x[i] = (M[i][n] - sum(M[i][j] * x[j] for j in range(i + 1, n))) / M[i][i]
+    return x
+
+
+def sigmoid(z):
+    return 1 / (1 + math.exp(-z)) if z >= 0 else math.exp(z) / (1 + math.exp(z))
+
+
+def fit(X, y, lam=1.0):
+    k = len(X[0])
+    mu = [sum(r[j] for r in X) / len(X) for j in range(k)]
+    sd = [math.sqrt(sum((r[j] - mu[j]) ** 2 for r in X) / len(X)) or 1.0 for j in range(k)]
+    Z = [[1.0] + [(r[j] - mu[j]) / sd[j] for j in range(k)] for r in X]
+    w = [0.0] * (k + 1)
+    for _ in range(200):
+        p = [sigmoid(sum(a * b for a, b in zip(z, w))) for z in Z]
+        g = [sum((p[i] - y[i]) * Z[i][j] for i in range(len(Z))) + (lam * w[j] if j else 0)
+             for j in range(k + 1)]
+        H = [[sum(p[i] * (1 - p[i]) * Z[i][a] * Z[i][b] for i in range(len(Z)))
+              + (lam if a == b and a else 0) for b in range(k + 1)] for a in range(k + 1)]
+        step = solve(H, g)
+        w = [a - b for a, b in zip(w, step)]
+        if max(abs(v) for v in step) < 1e-10:
+            break
+    return mu, sd, w
+
+
+def predict(m, r):
+    mu, sd, w = m
+    return sigmoid(w[0] + sum(wj * (v - a) / s for wj, v, a, s in zip(w[1:], r, mu, sd)))
+
+
+def brier(m, X, y):
+    return sum((predict(m, r) - t) ** 2 for r, t in zip(X, y)) / len(y)
+
+
+def score(train, test):
+    """Return (Brier baseline, Brier cue, cue coefficient in standardized space)."""
+    yb = [c["yy"] for c in train]
+    mb = fit([c["x"] for c in train], yb)
+    mc = fit([c["x"] + [c["ovv"]] for c in train], yb)
+    yt = [c["yy"] for c in test]
+    return (brier(mb, [c["x"] for c in test], yt),
+            brier(mc, [c["x"] + [c["ovv"]] for c in test], yt), mc[2][-1])
+
+
+def lodo(cases):
+    dates = [d for d in DEV if any(c["date"] == d for c in cases)]
+    folds = []
+    for d in dates:
+        bb, bc, coef = score([c for c in cases if c["date"] != d],
+                             [c for c in cases if c["date"] == d])
+        folds.append((d, bb, bc, bb - bc, coef))
+    return folds, sum(f[3] for f in folds) / len(folds)
+
+
+def mh(cases, key):
+    num = den = 0.0
+    strata = defaultdict(list)
+    for c in cases:
+        strata[key(c)].append(c)
+    for cs in strata.values():
+        n1 = sum(c["ovv"] for c in cs)
+        n0 = len(cs) - n1
+        if n1 == 0 or n0 == 0:
+            continue
+        a = sum(c["yy"] for c in cs if c["ovv"])
+        b = sum(c["yy"] for c in cs if not c["ovv"])
+        N = len(cs)
+        num += (a * n0 - b * n1) / N
+        den += n1 * n0 / N
+    return num / den if den else math.nan
+
+
+def prep(cases, fill=None):
+    out = []
+    for c in cases:
+        y = c["y"] if c["y"] != "unknown" else fill
+        if y is not None:
+            out.append(dict(c, yy=y, ovv=c["ov"]))
+    return out
+
+
+def report_lodo(name, cases):
+    folds, mean = lodo(cases)
+    print(f"\n{name}")
+    for d, bb, bc, g, coef in folds:
+        print(f"  {d}  n={sum(c['date'] == d for c in cases):4d}  brier_base={bb:.9f}"
+              f"  brier_cue={bc:.9f}  gain={g:.9f}  cue_coef={coef:.9f}")
+    print(f"  date-mean gain = {mean:.9f}")
+    print(f"  MH RD tag-stratified = {mh(cases, lambda c: c['tag']):.9f}")
+    print(f"  MH RD date-stratified = {mh(cases, lambda c: c['date']):.9f}")
+    return folds, mean
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("root")
+    ap.add_argument("--cases", required=True)
+    ap.add_argument("--shuffles", type=int, default=1000)
+    a = ap.parse_args()
+    rows = load(a.root)
+    flag_duplicates(rows)
+    cases = build_cases(rows)
+    with open(a.cases, "w", encoding="utf-8") as fh:
+        for c in cases:
+            y = "" if c["y"] is None else str(c["y"])
+            fh.write(f"{c['tag']}\t{c['row']}\t{c['date']}\t{c['label']}\t{y}\n")
+
+    print(f"flagged cross-view duplicate rows: {sum(r['flag'] for r in rows)}")
+    for period, keep in (("development", lambda d: d in DEV), ("later (spent)", lambda d: d not in DEV)):
+        cs = [c for c in cases if keep(c["date"])]
+        cnt = Counter(c["label"] for c in cs)
+        print(f"\n{period}: candidates = {len(cs)}")
+        for r in REASONS + ["overlapped", "single"]:
+            print(f"  {r:34s} {cnt[r]}")
+        ret = [c for c in cs if c["label"] in ("overlapped", "single")]
+        unk = sum(c["y"] == "unknown" for c in ret)
+        exc = sum(cnt[r] for r in REASONS)
+        print(f"  excluded {exc} + retained {len(ret)} (known {len(ret) - unk}, unknown {unk})"
+              f" = {exc + len(ret)}  reconciled={exc + len(ret) == len(cs)}")
+
+    dev = [c for c in cases if c["date"] in DEV and c["label"] in ("overlapped", "single")]
+    known = prep(dev)
+    print("\nknown development cases per date (n, replies):")
+    for d in DEV:
+        o = [c for c in known if c["date"] == d and c["ov"]]
+        s = [c for c in known if c["date"] == d and not c["ov"]]
+        print(f"  {d}  overlapped {len(o):3d} ({sum(c['yy'] for c in o):3d})"
+              f"  single {len(s):4d} ({sum(c['yy'] for c in s):4d})")
+    print(f"  overlapped cases with unknown partner/C IPI: {sum(bool(c['ipi_unknown']) for c in known)}")
+    close = [c for c in known if c["ov"] or c["close"]]
+    print(f"  descriptive: overlapped vs close-succession singles"
+          f" (n_close={sum(not c['ov'] for c in close)}) tag-stratified MH ="
+          f" {mh(close, lambda c: c['tag']):.9f}")
+
+    folds, gain = report_lodo("PRIMARY LODO (known development cases)", known)
+    mh_tag = mh(known, lambda c: c["tag"])
+
+    per_date = Counter(c["date"] for c in known)
+    dom = max(per_date, key=lambda d: (per_date[d], d))
+    dfolds, dgain = report_lodo(f"DOMINANT-DATE DROP (without {dom}, {per_date[dom]} known cases)",
+                                [c for c in known if c["date"] != dom])
+    print(f"  cue coefficient signs: {['+' if f[4] > 0 else '-' for f in dfolds]}")
+
+    for fill in (1, 0):
+        report_lodo(f"COVERAGE BOUND (unknown = {fill})", prep(dev, fill))
+
+    if a.shuffles:
+        rng = random.Random(20261220)
+        hits = 0
+        for _ in range(a.shuffles):
+            sh = []
+            for d in DEV:
+                cs = sorted([c for c in known if c["date"] == d],
+                            key=lambda c: (c["tag"], c["rec"], c["start"], c["row"]))
+                groups = defaultdict(list)
+                for c in cs:
+                    groups[(c["tag"], c["rec"])].append(c)
+                for g in groups.values():          # insertion order = first appearance
+                    labels = [c["ovv"] for c in g]
+                    rng.shuffle(labels)
+                    sh += [dict(c, ovv=v) for c, v in zip(g, labels)]
+            hits += lodo(sh)[1] >= gain
+        p = hits / a.shuffles
+        print(f"\nshuffle null: {hits}/{a.shuffles} >= observed, p = {p:.6f}")
+    else:
+        p = 0.0
+        print("\nshuffle null: not run (--shuffles 0); p treated as 0 for the verdict")
+
+    dates_ok = sum(1 for d in DEV
+                   if sum(c["ov"] for c in known if c["date"] == d) >= 5
+                   and sum(1 - c["ov"] for c in known if c["date"] == d) >= 5)
+    n_ov = sum(c["ov"] for c in known)
+    if dates_ok < 2 or n_ov < 20:
+        verdict = "evidence gap"
+    elif gain <= 0 or mh_tag <= 0:
+        verdict = "fails"
+    elif (sum(f[3] > 0 for f in folds) * 2 > len(folds) and all(f[4] > 0 for f in folds)
+          and p <= 0.05 and dgain > 0 and all(f[4] > 0 for f in dfolds)):
+        verdict = "supported"
+    else:
+        verdict = "inconclusive"
+    print(f"minimum data: {dates_ok} dates with >=5/>=5, {n_ov} overlapped known")
+    print(f"VERDICT: {verdict}")
+
+    later = [c for c in prep([c for c in cases if c["date"] not in DEV
+                              and c["label"] in ("overlapped", "single")])]
+    print("\nSECONDARY later (spent) dates, trained on all development known cases:")
+    gains = []
+    for d in sorted({c["date"] for c in later}):
+        t = [c for c in later if c["date"] == d]
+        bb, bc, _ = score(known, t)
+        gains.append(bb - bc)
+        print(f"  {d}  n={len(t):4d} overlapped={sum(c['ov'] for c in t)}  gain={bb - bc:.9f}")
+    if gains:
+        print(f"  date-mean gain = {sum(gains) / len(gains):.9f}")
+
+
+if __name__ == "__main__":
+    main()

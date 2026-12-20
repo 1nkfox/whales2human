@@ -2627,3 +2627,42 @@ separate May reader and enumerated training peers and local ratios
 again. It recovered all 77 primary rows and their four errors.
 A numerical search on each linear interval of each guard set checked
 the exact ceilings. All 24 April assignments were recounted.
+
+## T-PRNUM Chorus join
+
+[Plan](chorus-join-plan.md) · [Results](../theories/current/chorus-join.md)
+
+Set `D` as in [Start with one file](#start-with-one-file). Place
+[S19A](../SOURCES.md#s19a-retagged-deployment)
+`dswp-2014-2016-retagged-maor-2025.csv` in `$D/S19A` and the
+[S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` in
+`$D/S01`. Both scripts check SHA-256 before reading. No manual
+decisions. Tested with Python 3.12.3 and NumPy 2.5.5. The checker
+needs only the standard library.
+
+```sh
+python3 -m venv "$D/chorus-env"
+"$D/chorus-env/bin/python" -m pip install numpy==2.5.5
+"$D/chorus-env/bin/python" -I experiments/chorus_join.py --self-test
+"$D/chorus-env/bin/python" -I experiments/chorus_join.py "$D" --details --cases cases.tsv
+python3 -I experiments/chorus_join_check.py "$D" --cases check.tsv --shuffles 0
+```
+
+The scorer prints the tag dates from the S01 `Date` column, 457
+flagged cross-view duplicate rows (281 wearer rows), then the
+reconciled exclusions: development 1,876 = 1,491 excluded + 385
+retained (27 overlapped, 358 single; 371 known, 14 unknown), later
+634 = 544 + 90 (0 overlapped). Known development cases: overlapped
+9/26 and single 111/345. Expect a date-mean Brier gain of −0.001899360
+(3/6 dates positive, coefficient positive in 1/6 folds), a
+tag-stratified MH difference of +0.028264982 (date bootstrap 95%
+−0.0872 to +0.2279), shuffle p = 0.8620, a dominant-date refit gain
+of −0.004891161 with MH −0.004888268, coverage bounds −0.000844488 /
++0.026801306 (unknown = 1) and −0.001847497 / +0.029827113 (unknown =
+0), the descriptive close-succession class 31/54 (MH overlapped −
+close −0.204160000) and `VERDICT (development): evidence gap`. Only
+2015-03-02 has five or more overlapped known cases. The checker writes
+the same 2,510 dispositions (`sort cases.tsv | diff - <(sort check.tsv)`
+prints nothing) and the same gains, coefficients and MH values to nine
+decimals. With `--shuffles 1000` the checker's own shuffle also gives
+p = 0.862.
