@@ -38,7 +38,6 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/) · [Discovery review history](DISCOVERY_REVIEWS.md)
 
-[PR #72](https://github.com/DenisSergeevitch/whales2human/pull/72) also leaves the four [launch findings](LOG.md#launch) unchanged; its underpowered IDcall check is recorded separately.
 
 ## How to join the research
 
