@@ -99,6 +99,7 @@ class Call:
     own: bool
     clicks: tuple
     gaps: tuple  # opening only, ns
+    unit: str
 
 
 def calls(root, retag, transfer):
@@ -118,7 +119,7 @@ def calls(root, retag, transfer):
                     break
                 gaps.append(round(v * S))
             marks = tuple(accumulate(gaps, initial=start))
-            data[tag].append(Call(i, r["REC"], own, marks, tuple(gaps[:4])))
+            data[tag].append(Call(i, r["REC"], own, marks, tuple(gaps[:4]), r.get("Unit", "")))
     return data
 
 
@@ -236,7 +237,7 @@ def fit(x, y, train, test):
     return np.maximum(0, mean + z[test] @ beta), beta[-1]
 
 
-def evaluate(cases, cues, transfer, name, details=False, paired=None):
+def evaluate(cases, cues, transfer, name, details=False, paired=None, groups=None):
     """One column per comparator. Keep the same eligible rows for all forecasts."""
     tags = np.array([c.tag for c in cases])
     x = np.array([c.x for c in cases])
@@ -253,11 +254,14 @@ def evaluate(cases, cues, transfer, name, details=False, paired=None):
     for day in days:
         test = tags == day
         train = dev & ~test
+        if groups is not None:
+            train &= np.array([groups[t] != groups[day] for t in tags])
         base[test], _ = fit(x, y, train, test)
         extra[test], slope = fit(plus, y, train, test)
         gains.append(np.mean(abs(y[test]-base[test]) - abs(y[test]-extra[test])))
         if name == "actual":
             print(day, "n", test.sum(), "REC", len({c.call.rec for c in cases if c.tag == day}),
+                  "positive", sum(cues[test] > 0), "negative", sum(cues[test] < 0),
                   "cue sd", round(cues[test].std(), 5), "slope", round(slope, 6),
                   "errors repeat/history/cue", *(round(abs(y[test]-p[test]).mean(), 6)
                                                 for p in (x[:, 6], base, extra)),
@@ -273,6 +277,16 @@ def evaluate(cases, cues, transfer, name, details=False, paired=None):
     if name == "actual":
         print("development slope", round(fit(plus, y, dev, ~dev)[1], 7))
         saved = errors[1] - errors[2]
+        # Hindsight only. Piecewise linear loss bends at residual crossings.
+        step = extra - base
+        moving = target & (step != 0)
+        ratios = (y[moving]-base[moving])/step[moving]
+        weights = np.zeros(len(y))
+        for day in days:
+            weights[tags == day] = 1 / ((tags == day).sum()*len(days))
+        optimum = max((weights @ (errors[1] - abs(y-base-a*step)), a)
+                      for a in [0, *ratios[ratios > 0]])
+        print("best gain, multiplier", *np.round(optimum, 8))
         if paired is not None:
             for day in days:
                 m = paired & (tags == day)
@@ -326,13 +340,19 @@ def links(cases, original, labels):
     return aligned
 
 
-def challenge(cases, ref, transfer, details, paired):
+def challenge(cases, ref, transfer, details, paired, groups):
     sim = similarities(ref, [np.array(c.call.gaps)/S for c in cases])
     cue = dialect(sim)
     def score(z):
         return evaluate(cases, z, transfer, "")
 
     actual = evaluate(cases, cue, transfer, "actual", details, paired)
+    print("recording labels", groups)
+    if not transfer:
+        evaluate(cases, cue, transfer, "group holdout", groups=groups)
+    stripped = {u: v for u, v in sim.items() if u not in {groups[t] for t in groups if t != TEST}}
+    evaluate(cases, dialect(stripped), transfer, "reference excluding development units")
+    evaluate([c for c, z in zip(cases, cue) if z > 0], cue[cue > 0], transfer, "positive only")
     rivals = [score(dialect(sim, pair)) for pair in combinations(UNITS, 2) if pair != ("K", "P")]
     print("partitions >= actual", sum(g >= actual for g in rivals), "/", len(rivals),
           "range", round(min(rivals), 7), round(max(rivals), 7))
@@ -384,7 +404,10 @@ def main():
         view = labels if tag == TEST else original
         cases.extend(sample(args.root, tag, view[tag], labels[tag], args.details))
     paired = None if args.transfer else links(cases, original, labels)
-    challenge(cases, ref, args.transfer, args.details, paired)
+    groups = {}
+    for tag in dict.fromkeys(c.tag for c in cases):
+        groups[tag], = {b.unit for b in labels[tag]}
+    challenge(cases, ref, args.transfer, args.details, paired, groups)
 
 
 if __name__ == "__main__":
