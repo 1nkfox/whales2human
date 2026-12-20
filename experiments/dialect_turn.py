@@ -329,6 +329,34 @@ def ridge(x, y, train, test):
     return mu + z[test] @ beta, beta[-1]
 
 
+def transfer_check(x, y, dev, test, rec, cue, error, saved):
+    """Post hoc. Hold training fixed and erase or rotate only 103a's score."""
+    def gain(values):
+        z = np.column_stack((x, cue))
+        z[test, -1] = values
+        forecast, _ = ridge(z, y, dev, test)
+        return (error[test] - (forecast - y[test])**2).mean()
+
+    v = cue[test]
+    ids = rec[test]
+    actual = saved[test]
+    print("103a unresolved gain / total, zero-score gain",
+          np.round([actual[v == 0].sum(), actual.sum(), gain(0)], 8))
+    drop = [actual[ids != r].mean() for r in np.unique(ids)]
+    print("103a omit one REC", np.round([min(drop), max(drop)], 8))
+    for preserve in (False, True):
+        groups = [np.flatnonzero((ids == r) & ((v != 0) if preserve else True))
+                  for r in np.unique(ids)]
+        mixed = [g for g in groups if len(set(v[g])) > 1]
+        scores = []
+        for shifts in product(*(range(len(g)) for g in mixed)):
+            new = v.copy()
+            for g, shift in zip(mixed, shifts):
+                new[g] = np.roll(v[g], shift)
+            scores.append(gain(new))
+        print("103a fixed", "resolved" if preserve else "all", np.round(scores, 8))
+
+
 def evaluate(events, weights, later=False, details=False):
     tags = np.array([e.call.tag for e in events])
     days = list(dict.fromkeys(tags))
@@ -492,6 +520,8 @@ def evaluate(events, weights, later=False, details=False):
     print("earlier top REC, contribution and gain without", leader, round(amount, 8),
           round(average(before, dev & (rec != leader)), 8))
     print("earlier no marked start", clear.sum(), len(set(tags[clear])), round(average(before, clear), 8))
+    if later:
+        transfer_check(x, y, dev, pop["transfer"], rec, cue, error, saved)
 
 
 def main():
