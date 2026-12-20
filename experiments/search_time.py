@@ -38,6 +38,8 @@ class Buzz:
     end: int
     depth: float
     speed: float
+    classified: bool
+    fine: bool
 
     def features(self):
         return log((self.end - self.start) / 1000), self.depth, self.speed
@@ -59,7 +61,8 @@ def read(path, test):
             series[tag].append(Buzz(row[""], tag, origin + round(t * 1000),
                                     origin + round((t + d) * 1000),
                                     float(row["depth_mean"].replace("NA", "nan")),
-                                    float(row["vspeed_mean"].replace("NA", "nan"))))
+                                    float(row["vspeed_mean"].replace("NA", "nan")),
+                                    row["buzztype"] != "NA", row["filtBool1"] == "TRUE"))
     for events in series.values():
         events.sort(key=lambda b: b.start)
         assert len({b.start for b in events}) == len(events)
@@ -259,6 +262,9 @@ def score(rows, history, context, train_mean, details=False, checks=True, onset=
     for key in sorted(k for k in reuse if reuse[k] == max(reuse.values())):
         show("omit " + key, [i for i, r in enumerate(rows) if r.a.key != key])
     show("earlier", [i for i, r in enumerate(rows) if r.earlier])
+    show("classified", [i for i, r in enumerate(rows) if all(b.classified for b in
+                        (r.previous_a, r.a, r.previous_b, r.b, r.following))])
+    print("both fine", sum(r.a.fine and r.b.fine for r in rows))
     rotations(rows, c - 0.1 * x[:, 0], y)
     diagnostics(rows, c, y, x[:, 0], train_mean, gain)
     if details:

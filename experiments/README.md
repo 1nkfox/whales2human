@@ -310,6 +310,50 @@ in seconds, baseline and updated quick probabilities, and Brier
 saving. Audio rows give recording, row pair, minimum within-series
 and maximum between-series correlations. Remote sheets have no header.
 
+## Time to the next buzz
+
+[T-127 result](../theories/failed/search-time.md) · [Plan](search-time-plan.md)
+· [Decision log](search-time-checks.md) · [Analysis](search_time.py)
+
+From the repository root, use a fresh external directory. Tested with
+CPython 3.12.13 and NumPy 2.4.6. The script checks the
+[S101B](../SOURCES.md#s101b-buzz-tables) archive digest and reads only
+the buzz CSV. The [S95T](../SOURCES.md#s95t-norway-deployment-clocks)
+and [S101T](../SOURCES.md#s101t-paired-tag-times) UTC offsets and exclusions
+are transcribed in the plan and code. No manual matching or audio
+interpretation is needed to reproduce the scores.
+
+```sh
+D="$(mktemp -d)"
+curl -fLsS --retry 2 'https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1' -o "$D/feed1.zip"
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.4.6
+"$D/env/bin/python" -I experiments/search_time.py "$D/feed1.zip" --test --details
+```
+
+Omit `--test` for 2005 only and `--details` for summaries. Expect
+251 training cases and 58 and 84 test cases. Context and pace losses
+are 1.02043887 and 1.08584651 in training, 2.55306639 and 2.75834081
+on 182, 1.94858395 and 1.96323553 on 186. Each `trial` line gives
+source keys for B, A, previous B, previous A and next B, then the
+earlier-order flag, uncapped observed wait, H, C, F and opposite
+forecasts in seconds, and C minus F squared log error. Negative means
+the update hurt. Shifts are milliseconds. Group numbers refer to
+deployment days, including the following hours after midnight.
+
+For a spot check find `sw17_182a_39` and `sw17_182b_32` in the
+CSV's first column. Subtract the preceding row's start and duration
+within each tag from the current start. The gaps are 2.8 and 471.4
+seconds. The update takes the context forecast of 51.969134545 seconds
+to `(1 + 51.969134545) * (472.4 / 3.8)**0.1 - 1`, or 84.798 seconds.
+The next start (a_40) comes after only 1.4 seconds.
+
+A second implementation used decimal UTC arithmetic, SQL joins and QR
+least squares. It reproduced every five-key match, wait, order flag
+and prediction to the displayed precision. It also checked the rotation
+counts and minimum loss over weights. This verifies arithmetic on the
+same marks. The command above runs the published implementation only.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).

@@ -60,3 +60,8 @@ had fine-filter flags on both current marks. Report a retrospective
 restriction to the classified five-mark sets with forecasts fixed.
 Never use class values as features or skip over excluded marks. The
 fine subset is too small to resolve attribution.
+
+On the classified subsets C to F was 1.04688 to 1.10672 (226 training
+cases), 2.55324 to 2.75033 and 1.88156 to 1.90845. No threshold or
+primary score changed. The [report](../theories/failed/search-time.md)
+retains the failed rule and the counterexamples.

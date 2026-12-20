@@ -24,6 +24,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [#55](https://github.com/DenisSergeevitch/whales2human/pull/55) | [T02](theories/current/pacific-arrival.md) | Reuse [S08](#s08-hawaiian-array) from F01 on nine other dates. Match the survey workbook to 29 one-minute files, assign paths by delay and forecast acoustic arrivals. |
 | 2026-12-20 | @vezmenov · [#58](https://github.com/DenisSergeevitch/whales2human/pull/58) | [T-58](theories/current/spectral-entry.md) | Reuse [S06](#s06-depth-and-posture) from W02 and [S19A](#s19a-retagged-deployment) from [#19](https://github.com/DenisSergeevitch/whales2human/pull/19). Match [S58B](#s58b-spectral-labels) labels and timing types to pressure, pitch and starts on eight dates. |
 | 2026-12-20 | @vezmenov · [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) | [T02](theories/current/paired-opening.md) | Use [S01](#s01-dominica-dialogues) development and [S04](#s04-may-recordings) launch sheets from W03 plus [S19A](#s19a-retagged-deployment) from [#19](https://github.com/DenisSergeevitch/whales2human/pull/19). Predict second clicks. Check anonymous starts in [S05](#s05-birth-encounter) from W01 and [S62R](#s62r-remote-codas), with a waveform check on S62R. |
+| 2026-12-20 | @ormeilu · [#127](https://github.com/DenisSergeevitch/whales2human/pull/127) | [T-127](theories/failed/search-time.md) | Reuse [S101B](#s101b-buzz-tables) buzz times and tag motion from [#101](https://github.com/DenisSergeevitch/whales2human/pull/101). Align seven tags with [S95T](#s95t-norway-deployment-clocks) and [S101T](#s101t-paired-tag-times) clocks, exclude 2017 runs and forecast the next recorded start. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -112,6 +113,50 @@ T-58 uses focal assignment, local roles, REC, start times and click intervals fo
 **Project CETI, Dominica Sperm Whale Project and the University of Haifa annotation team**. [SpermWhales collection](https://drive.google.com/drive/folders/1HkGZcpYbrft3pGtqdt45bUZXVcrJVrdm), Remote, CETI22 and CETI23. Shared through Guy Gubnitsky and Roee Diamant, [Detecting the presence of sperm whales’ echolocation clicks in noisy environments](https://arxiv.org/abs/2401.00900) (2024). See also Guy Gubnitsky, Yaly Mevorach, Shane Gero, David F. Gruber and Roee Diamant, [Automatic detection and annotation of eastern Caribbean sperm whale codas](https://doi.org/10.1038/s41598-025-97009-z) (2025). Mudit Sinha and Sanika Chavan's [Rhythm of the Deep](https://arxiv.org/abs/2606.16084) (2026) helped locate the 33 remote files.
 
 [T02](theories/current/paired-opening.md) uses all 33 matching [WAVs](https://drive.google.com/drive/folders/1RIA6S_0DYRkJsUUiu6bs8XOVEV4TL_Ha) and [Haifa XLS sheets](https://drive.google.com/drive/folders/1NJU28rnhKiCd9mpvk9QwfXN3_TN_geH9) in the [input manifest](experiments/paired-opening.sha256). We ordered the first-sheet rows by time and checked channel-one pulse shapes around annotated openings. No persistent role inferred. No separate dataset license identified in these folders. Link only. Audio and annotation files remain with the source.
+
+## S95T Norway deployment clocks
+
+Valeria Teloni, Mark P. Johnson, Patrick J. O. Miller and Peter T. Madsen,
+[Shallow food for deep divers. Dynamic foraging behavior of male sperm whales in a high latitude habitat](https://doi.org/10.1016/j.jembe.2007.10.010)
+(2008), including the Norwegian field recordings and click annotations.
+[Author-hosted article](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/04/teloni_et_al_2008a.pdf),
+SHA-256 `2ff54b9186b8a87b1600a0ccba0c48468d2ebc3167c266f7e14f37c262860d5f`.
+[T-127](theories/failed/search-time.md) reuses the 199a/b/c UTC attachment
+times in Table 1 from [#95](https://github.com/DenisSergeevitch/whales2human/pull/95).
+Article linked only. No redistribution rights assumed.
+
+## S101B Buzz tables
+
+Saana Isojunno and Patrick J. O. Miller (2018),
+[Movement and Biosonar Behavior During Prey Encounters Indicate That Male Sperm Whales Switch Foraging Strategy With Depth](https://doi.org/10.3389/fevo.2018.00200).
+Field collection by the Norwegian tagging teams including the 3S crews.
+The authors audited buzz boundaries and supplied click detection,
+classification, filtering and movement summaries. Article CC BY.
+Separate data terms unclear. Retrieve the original supplements from
+Frontiers. Source IDs follow [#101](https://github.com/DenisSergeevitch/whales2human/pull/101).
+
+- [Data Sheet 1 ZIP](https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1),
+  SHA-256 `2b11e1a81e552916a49a3a494ad588dddaa992a8d728b25bd2f1cdc9897b7be5`.
+  [T-127](theories/failed/search-time.md) uses only
+  `IsojunnoMiller_2018_btab.csv` for sw05_199a/b/c, sw17_182a/b and
+  sw17_186a/b. Reconstruct gaps from start and duration, use depth
+  and speed for context, check classification availability and fine
+  filtering afterward. No R objects opened or source tables redistributed.
+- [Supplementary Table 2](https://public-pages-files-2025.frontiersin.org/articles/417124/file/Table_2.DOCX/417124_supplementary-materials_tables_2_docx/1),
+  SHA-256 `2e9516dfbd40c5e72aff419fd97e84b04e7912011ead343e02e344986551b0c1`.
+  Definitions of tag time, movement and quality flags.
+
+## S101T Paired tag times
+
+Frans-Peter Lam, Petter H. Kvadsheim, Saana Isojunno and colleagues
+credited in [The 3S-2017 Cruise report](https://publications.tno.nl/publication/34627071/pohdo8/TNO-2018-R10958.pdf),
+TNO 2018 R10958 (2018), SHA-256
+`1a3e36322a4ab6c0104925e7a4bc829a7347bf060e8b95fb05a7310462c50889`.
+[T-127](theories/failed/search-time.md) reuses Tables 3.7 and 3.8
+from [#101](https://github.com/DenisSergeevitch/whales2human/pull/101)
+to identify separately tagged animals, align the 182 and 186 pairs by
+UTC attachment and omit tagging and experimental runs. Read 17:0035
+as 17:00:35. TNO retains all rights. Report linked only.
 
 ## Adding credit
 
