@@ -153,3 +153,33 @@ markers alone at the same tolerance. Compare regular sequences
 with the deformed third-arrival control. No relaxation can
 change the original result. Retain all sparse stations and
 verify the two other files before drawing conclusions.
+
+## A marker train worth checking, after the second date
+
+The later day has six regular histories but still no A. The
+independent loose screen found three four-mark Pm alignments
+in *one* earlier pair at 17:45 on 25 September, stations 24
+and 25. The 25 markers trail the 24 markers by 3.141–3.145 s.
+The stations are roughly 5.7 km apart according to the first
+positions. One shared train is plausible. This is post hoc.
+Neither nominal file gives a strong same-station held-out
+energy result with the original ±500 ms search. Some instrument
+logs have different per-channel lengths and fractional starts.
+Do not infer a corrected absolute clock from them. Check for
+a larger error before writing these recordings off.
+
+Use the 17:45 pair only for the added waveform challenge.
+Fit one shift per channel for the 24 timestamps and separately
+the 25 timestamps, testing ±10 s in 1 ms bins with ±2 ms
+tolerance, median percentile as before. Use the first half of
+the timestamps of each selected set to fit. Compare the second
+half (only timestamps ≥11 s from both edges) with nearby decoys,
+and check if the two sets imply the same correction after
+allowing for the 3.14 s difference. Search separately on the
+other drifter. Check timing of all distinct Pm matches in
+the overlap under a linear delay from the earliest to latest
+of these four-mark alignments. Test deliberate shifts and the
+effect of collapsing Pm marks within 20 ms. Give a propagation
+bound using 1450 and 1500 m/s, nominal positions only. No
+change to paired eligibility. This diagnostic can support
+shared detection, never a response on its own.
