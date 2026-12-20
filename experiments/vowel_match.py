@@ -248,7 +248,9 @@ def report(rows, label):
     print(f"forward MH OR {orf(orr)} CI {fmt(ci)} | mirror MH OR {orf(mo)} CI {fmt(mci)}")
     ex = exchanges(rows)
     dis = [u for u in rows if u["a"]["vowel"] != u["p"]["vowel"]]
-    print(f"exchanges (caller codas chained within 60 s): {len(ex)}, sizes {[len(e) for e in ex]}")
+    print("exchanges (caller codas chained within 60 s): " + str(len(ex)) + "; date:units:disagreements:span_s "
+          + ", ".join(f"{e[0]['date']}:{len(e)}:{sum(u['a']['vowel'] != u['p']['vowel'] for u in e)}:"
+                      f"{e[-1]['b']['t1'] - e[0]['p']['t0']:.0f}" for e in ex))
     print(f"A differs from B's previous vowel: {len(dis)} units in "
           f"{len(exchanges(dis))} exchanges; B kept its own vowel {sum(u['b']['vowel'] == u['p']['vowel'] for u in dis)}"
           f", took A's {sum(u['b']['vowel'] == u['a']['vowel'] for u in dis)}")
@@ -317,8 +319,17 @@ def main():
     print("labels:", "automatic" if a.auto else "manual", "| min gap", a.gap)
     for x, y, off, n in clocks:
         print(f"clock {x}/{y}: offset {'none' if off is None else f'{off:+.3f} s'} from {n} matches")
+    seen = set()
     bad = sum(c["joinfail"] for t in calls.values() for c in t)
     print(f"S19A rows whose S58B duration differs by > 1 ms (label dropped): {bad}")
+    for x, y in PAIRS:
+        for t in (x, y):
+            if t in seen:
+                continue
+            seen.add(t)
+            w = [c for c in calls[t] if c["focal"]]
+            print(f"  {t}: wearer codas {len(w)}, labelled {sum(c['vowel'] is not None for c in w)}, "
+                  f"disputed {sum(c['disputed'] for c in w)}")
     print(f"candidates {cand} = retained {len(rows)} + excluded {sum(excluded.values())}")
     for k, v in excluded.most_common():
         print(f"  excluded {v:4d}  {k}")
@@ -336,11 +347,12 @@ def main():
         o, c = mh(s, lambda u: u["a"]["vowel"])
         print(f"{lab}: n {len(s)} MH OR {orf(o)} CI {fmt(c)}")
     if a.details:
-        print("\ndir p_row a_row b_row p a b mirror lag_s a_type b_type")
-        for u in rows:
-            print(u["dir"], u["p"]["row"], u["a"]["row"], u["b"]["row"], u["p"]["vowel"],
+        print("\nexchange t_s dir p_row a_row b_row p a b mirror lag_s a_type b_type")
+        for k, e in enumerate(exchanges(rows), 1):
+            for u in e:
+                print(k, f"{u['a']['t1'] - e[0]['a']['t1']:.1f}", u["dir"], u["p"]["row"], u["a"]["row"], u["b"]["row"], u["p"]["vowel"],
                   u["a"]["vowel"], u["b"]["vowel"], u["mirror"] or "-",
-                  f"{u['b']['t0'] - u['a']['t1']:.3f}", u["a"]["type"], u["b"]["type"])
+                      f"{u['b']['t0'] - u['a']['t1']:.3f}", u["a"]["type"], u["b"]["type"])
 
 
 if __name__ == "__main__":
