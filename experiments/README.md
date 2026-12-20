@@ -273,6 +273,10 @@ from B history. Expect 32 development and 25 transfer cases, transfer
 MAE 45.340 → 45.955 ms, rotation tail .691. The optional reset changes
 coverage, leaving the same scored cases.
 
+## Source checks across branches
+
+[T-109](source-audit.md) compares two or more local copies of `SOURCES.md` without running contributor code. [Replay the first 99 PR ledgers](source-audit.md#reproduce-the-snapshot) with Python 3.11+ and the [pinned versions](source-heads.tsv). Four proposed IDs have differing titles, and one file hash has nine ID labels.
+
 ## Vertical gap
 
 [T-49 evidence](../theories/current/convergence.md) · [plan](convergence-plan.md) ·
@@ -436,6 +440,37 @@ peaks name the sensor, tick, RMS/background ratio and competing
 peak offset. Buoy lookup uses Tetra-A at 100 kHz on each recorder
 from 852 to 874 seconds, hashing little-endian float32 bytes.
 
+## Missing coda
+
+[T-114](../theories/failed/masked.md) · @weals-theater with OpenAI Codex · [#114](https://github.com/DenisSergeevitch/whales2human/pull/114) · [Plan](masked-plan.md)
+
+In the external directory `D`, place the [S01 dialogue CSV](#start-with-one-file),
+[all 27 S04 worksheets and the S05 Haifa CSV](#other-recordings) and the
+[S19A retagged CSV](../SOURCES.md#s19a-retagged-deployment) as `Assayag/roles.csv`.
+Keep the original bytes. The [script](masked.py) checks the
+[launch hashes](inputs.sha256) and the retagged file's hash.
+
+Run from the repository root in a Python 3.12 virtual environment.
+
+```sh
+python3 -m pip install numpy==2.3.5 xlrd==2.0.1
+python3 -I experiments/masked.py "$D" --transfer --details > "$D/masked.txt"
+python3 -I experiments/masked_check.py "$D" "$D/independent.jsonl" --transfer --check "$D/masked.txt"
+python3 -I experiments/masked_audit.py "$D"
+```
+
+Expect 326 development and 63 transfer windows. The 2023 birth recording
+adds 1,419 masks from one encounter. The [independent replay](masked_check.py)
+checks 1,808 trains to within 1e-8. [Additional checks](masked_audit.py)
+enumerate rotation combinations and report count and rapid-train controls.
+Compare the date-averaged
+edit loss with and without the other voice's rhythms. A positive difference
+(base minus augmented) favors adding those rhythms. The detailed output
+keeps individual reconstructions and source rows outside the checkout.
+Each JSON line begins with `{`. Times are elapsed seconds after the first
+click, which is omitted. The four flank IDs give previous B, next B,
+previous A and next A in that order. See [the extra comparison](masked-checks.md).
+
 ## Later repertoire
 
 [Plan](later-repertoire-plan.md) · [analysis](later_repertoire.py) · [results](../theories/failed/later-repertoire.md).
@@ -521,6 +556,70 @@ in seconds since midnight July 18 UTC, cue, outcome and the six
 probabilities in the order of the forecast table. Donors are
 alphabetical excluding the recipient. All source hashes checked
 by the script for the input CSV.
+
+## Azores turns
+
+[T-117](../theories/failed/azores-turn.md) · [Plan](azores-turn-plan.md).
+Put [S01](../SOURCES.md#s01-dominica-dialogues) dialogues and all 27
+[S04](../SOURCES.md#s04-may-recordings) first sheets from
+[Other recordings](#other-recordings) under external D following
+[inputs.sha256](inputs.sha256). Add [S19A](../SOURCES.md#s19a-retagged-deployment)
+and [S117A](../SOURCES.md#s117a-azores-audit) as below. Tested with
+Python 3.14.8. The last two commands add the optional soundtrack
+check (1.10 GB). All hashes are checked on read.
+
+```sh
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/dswp-2014-2016-retagged-maor-2025.csv"
+curl -fLsS 'https://osf.io/download/y3htf/?version=1' -o "$D/Aco_audit_case1.csv"
+python3 -m venv "$D/turn-env"
+"$D/turn-env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1 av==19.1.0 xlrd==2.0.2
+"$D/turn-env/bin/python" -I experiments/azores_turn.py "$D" --details
+curl -fLsS 'https://osf.io/download/fvwcd/?version=1' -o "$D/Case1.mp4"
+"$D/turn-env/bin/python" -I experiments/azores_turn.py "$D" --audio
+```
+
+Expect 1,582 and 21 forecasts with savings −.0183766 and −.0325946.
+Each case gives day, file, anchor and next row including header, seconds
+apart, roles (1 = focal), history rows, four probabilities in report
+order and saving. The first soundtrack pass stopped because 62 one-tick
+steps break exact continuity at 44.1 kHz. Filter the decoded signal
+continuously and bin peaks by frame presentation times without padding.
+Expect .656, .607, .828 in offset order 0, −1, +1 seconds. A separate
+backward search and exact fractions reproduced every selection, role
+and probability within .000000051. A whole-signal direct-form filter,
+separate window selection and rank statistic matched all three results.
+
+## Early entry
+
+[T-108](../theories/failed/early-entry.md) · [Plan and checks](early-entry-plan.md).
+Put the [S01](../SOURCES.md#s01-dominica-dialogues) dialogues,
+[S05](../SOURCES.md#s05-birth-encounter) Haifa annotations and
+[S04](../SOURCES.md#s04-may-recordings) first sheets from
+[Other recordings](#other-recordings) under external D following
+[inputs.sha256](inputs.sha256). Place the matching mono FLACs in
+`D/S04` using [these stems](early-audio.sha256). Only sw140b_Coda_11
+and sw143a_Coda_4 are opened. Add the [S19A](../SOURCES.md#s19a-retagged-deployment)
+file below. Tested with Python 3.14.8.
+
+```sh
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -m venv "$D/early-env"
+"$D/early-env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0 xlrd==2.0.2
+"$D/early-env/bin/python" -I experiments/early_entry.py "$D" --details
+```
+
+Expect 433 development and 108 transfer rows, Brier savings −.0009315
+and +.0004855. A case line gives date, recording, anchor, next start,
+last qualifying entrant (row numbers include the header), outcome,
+history and updated probabilities, both with phase, older placebo
+probability and saving. Audio lines give A and B rows, outcome, gain,
+within and across similarities. No manual peak choices. A separate
+scan with explicit triples and Newton updates reproduced the row
+sets and all five probabilities to .0000002 on 2,513 cases including
+both birth versions. The first independent parser assumed a gap on
+every row and stopped at a singleton. Retaining that onset agreed
+with the primary code. Independent sample-by-sample peak searches
+and dot products reproduced the four similarity values.
 
 ## Next opening
 
@@ -638,3 +737,26 @@ start, direction order, delay vectors and absolute errors in ms (B mean,
 toward A, last B, rotated). Expect 1,264 October cases and 356 buffered,
 zero in July. No manual labeling. To check metadata separately, use the
 UTC intervals and sheets listed in S08.
+
+## Buzz and depth
+
+[Plan](buzz-depth-plan.md) · [Report](../theories/failed/buzz-depth.md) ·
+[S23](../SOURCES.md#s23-norway-sonar-states) · [S95T](../SOURCES.md#s95t-norway-deployment-clocks).
+Python standard library only. No manual assignments.
+
+```sh
+D="$HOME/whales2human-inputs/S23"
+mkdir -p "$D"
+curl -fLsS https://zenodo.org/records/5014421/files/spermwhale_sonar_state_series.csv -o "$D/spermwhale_sonar_state_series.csv"
+python3 -I experiments/buzz_depth.py "$D/spermwhale_sonar_state_series.csv"
+```
+
+Expect 211 informative minutes with mean absolute errors of 40.5349 m
+(shared) and 43.3892 m (cue). Cases print all single positives, including
+low contrast. CSV row numbers count the header. Positive index 0 or 1
+selects the other tags in alphabetical order. Hour 24 is midnight on the Table 1 scale.
+Shifts are seconds added to the other clocks. Contrast and errors are in
+metres. Positive gain favors the buzz adjustment.
+
+For the [hour check](../theories/failed/buzz-depth.md#hour-labels), append --minus-two-hours
+to the buzz_depth.py command. Only hour labels should change.
