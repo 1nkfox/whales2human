@@ -83,3 +83,15 @@ disagree. Check the closest possible comparison by removing any
 matched May pair whose five-minute history and outcome interval
 overlaps that of a known example at 83 or 254 min. No rematching
 for the omission. These descriptive checks cannot promote a claim.
+
+## Try to recover the apparent gain
+
+The post-match omission above left zero May gains, 34 losses and 26
+undefined. But it also discarded potentially useful controls. Drop
+overlapping windows **before** matching on May and rebuild every pair
+at each origin, with both shifts as before. Report all three versions.
+Do the same analysis separately omitting each Gulf recipient. Its
+matches are already within recipient. Could one animal account for
+the gains? Keep a count of improvements that survive both halves of
+each pass in the Gulf and in this reduced May set. As before, one
+of these outcomes would still be too few. No change to the criterion.
