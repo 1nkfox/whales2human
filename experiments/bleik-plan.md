@@ -63,3 +63,45 @@ each minute and uncertain assignments. With adequate support retire
 if context ties or wins. Otherwise insufficient. Recount decisive
 cases independently. Do not turn a pilot gain or a detector failure
 into a biological conclusion.
+
+## Pilot inspection on 4320–4500 only
+
+I have seen the loudest times, including a roughly 2.7 s run
+starting near pilot second 33, plus strong peaks near 10 ms,
+shorter-lag competitors and three near-full-scale samples on
+channel 1. No cross-band forecast computed. Initial diagnostic
+used 21-sample RMS, 1–12 kHz fourth-order Butterworth, local
+one-second medians including future samples and peak suppression
+over 165 RMS frames. With a 6× median cutoff and matches within
+15 frames, 46 paired peaks. Require the strongest normalized
+autocorrelation at 177–495 samples in the same planned band on
+both channels and >.12 on each. In 2100 samples starting 100
+before the peak frame, 10 passed on raw, 10 filtered, 8 at 2–8 kHz,
+12 on a smoothed absolute envelope. All in the largest band.
+The envelope alone gave high correlations even for background
+peaks. Varying the envelope gate from 3.5 to 6 times the median
+showed a pileup at the 4 ms lower search boundary. Those
+diagnostics cannot be used for a prospective decision.
+
+## Fix a bounded-delay detector
+
+Preserve the planned bands. Use raw waveform correlation to
+keep sign and avoid the envelope floor. Allow 5 times the
+trailing one-second median RMS with 1–12 kHz filtering because
+the second phone is often much quieter. Peak within ±40 ms.
+Separate the peak frames by ≤7.2 ms across channels. Same band
+on each, both >.12 normalized correlation, lag estimates within
+.35 ms. Reject clips reaching .999 full scale on either channel
+in the measurement window. Treat an event as observed 60 ms
+after the later peak frame starts. Both 40 ms peak lookahead and
+the 2,000 following samples fit in this allowance. Drop candidates
+too near block edges. Use availability times in the forecast.
+
+Check a single-pulse rival, a delayed copy, doubled IPI,
+channel swaps in time and synthetic multipulse series on the
+actual background. No assumption of exact geometry, source
+level, date-to-date comparability or of a receiver hearing a
+particular signal. Require more paired events within a band
+than in any of 20 controls shifting channel 2 ±1 through ±10 s
+before treating it as supported. Also show the full unfiltered
+paired list. Lock the score before reading the later block.
