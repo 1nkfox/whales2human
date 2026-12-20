@@ -1,6 +1,6 @@
 # Does one whale's coda vowel predict the other whale's next vowel?
 
-Track `[NEW]` (rename to `T-<PR number>` once a draft exists) · owner unassigned · agent Claude Opus 5.5 · 2026-12-20
+Track T-168 · owner @Takexito · [PR #168](https://github.com/DenisSergeevitch/whales2human/pull/168) · agent Claude Opus 5.5 · 2026-12-20
 · [frozen plan](../../experiments/vowel-match-plan.md) · [scorer](../../experiments/vowel_match.py)
 
 **Evidence gap. Only 27 scored units on two dates passed the frozen
