@@ -139,3 +139,54 @@ Independently reconstruct the design and check fits and prior scores.
 A gain tied to ongoing B clicks may simply reflect how annotators
 divide calls. Travel time, echoes, concurrent marks and inconsistent
 labels prevent inferring a particular whale's decision.
+
+## Scores at `a188eb7` and further checks, set before the checks
+
+All 54,425 bin keys and three original probabilities matched #359
+to the ten printed decimals. In nats per interval, fixed → own
+saved 0.135103 earlier (7/7 dates), 0.030945 later (2/3). April 2016
+lost 0.015476. This improvement missed the consistency requirement.
+Starts → clicks **cost** 0.009433 and 0.002344. Of 199 rotations,
+25 matched or beat it. Retire this update. Omitting the busy date
+from training gave the opposite sign later (+0.008342 saved), so
+keep the instability visible.
+
+In the original ladder the starts model beat fixed on all ten dates.
+This is a **post hoc** observation, not a test that met a frozen
+criterion. Account for selecting one stage among several. Probe that
+particular model without tuning it or changing the verdicts above.
+
+1. Separate the incremental timing of A entries from simple counts
+   and coverage. Refit the starts comparator without the five
+   nonoverlapping onset bands, keeping both the number of entries
+   since B began and the 30 s history flag. Also compare fixed plus
+   the starts block alone, without B's new pace and clicks. Compare
+   the full starts model to both on the same dates. Show recording
+   deletions and examples of gains and misses. Check if early starts
+   or very short-lag entries alone drive the pattern by summarizing
+   bins with no A entry in (issue − 0.5 s, issue]. This subgroup
+   analysis is descriptive.
+2. Compare the fixed, own, starts and clicks scores separately for
+   B role 1 versus all other local streams on later dates. Check
+   whether restricting to B role 1, removing disputed S04 sheets
+   and excluding intervals where the anchor or next B series has
+   a competing annotated click within 2 ms from a different series
+   in that recording changes the comparison. Use the whole recording
+   for context, never join across a discarded interval. This is an
+   evaluation filter using later information. No verified identity.
+3. Use the [spent F04 dates](../theories/failed/dive-state.md) only
+   as a separate sensitivity check of the **unchanged** fitted
+   models. They were excluded from the primary comparison and fit.
+   I saw earlier analyses and inspected available tag counts. No
+   selection or fitting on these dates and no claim of fresh evidence.
+   Apply the same eligibility rules to one S01 recording stream per
+   date, choosing the tag with more marked series (091b, 097a, 100b,
+   115b, 133b, 134a). Report all seven model scores by date, also
+   switching to the other tag wherever one exists (091a, 100a,
+   133a). Never pool the two views. Use nominal differences within
+   each recorder only. Report unsupported dates explicitly. Treat
+   even a reversal as informative about transfer. Score no other
+   model versions on F04.
+
+These checks cannot establish that A elicited a response. Compare
+the new forecasts with the earlier one and look for when they fail.
