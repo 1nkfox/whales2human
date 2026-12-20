@@ -34,7 +34,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#114](https://github.com/DenisSergeevitch/whales2human/pull/114). No discovery changed. Adding other voices increased the error when reconstructing a [missing coda](theories/failed/masked.md) on each of three transfer dates.*
 
-*Reviewed 2026-12-20 in [PR #284](https://github.com/DenisSergeevitch/whales2human/pull/284). No discovery changed. The [second past count](theories/failed/count-order.md) did not improve the equal-date forecast. Frequent repetition within one role leaves listener behavior unresolved.*
+*Reviewed 2026-12-20 in [PR #284](https://github.com/DenisSergeevitch/whales2human/pull/284). No discovery changed. The [second past count](theories/failed/count-order.md) did not improve the equal-date forecast. Frequent repetition within one role leaves listener behavior unresolved. [After screening for suspected tag release](theories/failed/count-order.md#suspected-tag-release), a second class still cost 0.01636 bits per target. The advantage of one past class over a common repeat rate fell to 0.00406 bits.*
 
 *Reviewed 2026-12-20 in [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). No discovery changed. The [corrected pursuit forecast](theories/failed/buzz-peaks.md) missed the required improvement on both dates.*
 
