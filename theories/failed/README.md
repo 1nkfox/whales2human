@@ -27,6 +27,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-151 · Duration at onset](duration-before-entry.md) | The early opening lost to repeating the last duration on transfer. | Check how much of the previous series was available. |
 | [T-119 · More peaks in one whale's buzz predict more variable tilt in another](buzz-peaks.md) | After clock correction, error fell 0.24% on July 1 and rose on July 5. The learned effect was negative. | Track received clicks, prey depth and prior tilt continuously. |
 | [T-101 · A high peak rate predicts more pursuit effort on another tag](pursuit-rate.md) | Losing on two days, the update gained on July 5 only until more history was included. | Check recording origins. The attachment clock places 27 suspected future cues before B. |
+| [T-123 Intervening buzz predicts duration](duration.md) | Shifted durations had lower error on both dates and in the 2005 transfer. | The vertical movement forecast also failed across dates. |
 | [T-135 · A change of coda type spreads to the next caller](type-switch.md) | Held-out gain −0.0038 bits over 299 cases, and A's future coda did better than the heard cue. | The birth encounter showed 33/82 vs 47/237. A future-coda placebo was weaker but positive, which does not separate shared state from A replying to B. Pre-register the placebo on new days. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
