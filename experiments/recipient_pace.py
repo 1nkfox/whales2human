@@ -1,0 +1,284 @@
+"""T02: forecast the wearer's next annotated opening at another role's fifth click."""
+import argparse
+import csv
+import hashlib
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+from itertools import accumulate, product
+from pathlib import Path
+from random import Random
+
+import numpy as np
+from scipy.io import loadmat
+
+
+# Development dates only. The middle view of 078 is used for attribution only.
+TAGS = {
+    "2014-04-16": ("106a", "106b"), "2014-04-24": ("114b",),
+    "2014-04-29": ("119a", "119b"), "2015-03-02": ("061b",),
+    "2015-03-19": ("078a", "078b", "078c"), "2015-03-26": ("085a",),
+    "2015-03-31": ("090a", "090b"),
+}
+RELEASE = {"061b": 26830, "078a": 35600, "085a": 34260, "090b": 32485,
+           "106a": 30655, "106b": 32175, "114b": 23390, "119a": 33470, "119b": 31620}
+SECOND = 10_000_000  # integer ticks at the precision of the CSV
+TOL = SECOND // 500
+WINDOW = 16 * SECOND
+
+
+@dataclass(frozen=True)
+class Call:
+    row: int
+    rec: str
+    role: int
+    times: tuple
+
+    @property
+    def start(self):
+        return self.times[0]
+
+    @property
+    def span(self):
+        return (self.times[4] - self.start) / (SECOND / 1000)
+
+
+def alike(a, b):
+    return all(abs((a.times[i] - a.times[i-1]) - (b.times[i] - b.times[i-1])) <= TOL
+               for i in range(1, 5))
+
+
+def read_inputs(root):
+    inventory = Path(__file__).with_name("inputs.sha256")
+    hashes = {p: h for h, p in (line.split() for line in inventory.read_text().splitlines())}
+
+    def checked(name):
+        path = root / name
+        if hashlib.sha256(path.read_bytes()).hexdigest() != hashes[name]:
+            raise ValueError(f"Unexpected SHA-256: {name}")
+        return path
+
+    calls = defaultdict(list)
+    with checked("S01/sperm-whale-dialogues.csv").open(newline="", encoding="utf-8-sig") as f:
+        for row, r in enumerate(csv.DictReader(f), 2):
+            tag = r["REC"][2:6]
+            if not any(tag in tags for tags in TAGS.values()) and tag != "114a":
+                continue
+            start = round(float(r["TsTo"]) * SECOND)
+            gaps = [round(float(r[f"ICI{k}"]) * SECOND) for k in range(1, int(r["nClicks"]))]
+            if any(g <= 0 for g in gaps):
+                raise ValueError(f"Invalid click order at row {row}")
+            times = tuple(accumulate(gaps, initial=start))
+            calls[tag].append(Call(row, r["REC"], int(r["Whale"]), times))
+
+    sensors, disputed = {}, set()
+    for day, tags in TAGS.items():
+        views = tags if day != "2014-04-24" else ("114a", "114b")
+        for tag in views:
+            for a in calls[tag]:
+                if a.role == 1 and len(a.times) >= 5 and any(
+                    b.role == 1 and len(b.times) >= 5 and alike(a, b)
+                    for other in views if other != tag for b in calls[other]
+                ):
+                    disputed.add(a.row)
+        for tag in dict.fromkeys((tags[0], tags[-1])):
+            path = checked(f"S06/sw{day[2:4]}_{tag}prh10.mat")
+            data = loadmat(path, squeeze_me=True, variable_names=["fs", "p", "pitch"])
+            if data["fs"] != 10:
+                raise ValueError(f"Unexpected sensor rate: {tag}")
+            trace = np.column_stack((data["p"], data["pitch"])).astype(float)
+            trace[0, 0] = trace[1, 0]
+            sensors[tag] = trace[:10 * (RELEASE[tag] - 30)] if tag in RELEASE else trace
+    return calls, sensors, disputed
+
+
+def movement(trace, onset):
+    i = onset * 10 // SECOND - 10
+    if i < 54 or i >= len(trace):
+        return None
+    samples = np.array([trace[j-4:j+1] for j in (i, i-50)])
+    if np.isfinite(samples).all():
+        now, before = np.median(samples, axis=1)
+        return [*now, *(now - before)]
+
+
+@dataclass
+class Trial:
+    date: str
+    previous: Call
+    cue: Call
+    target: Call
+    history: list
+    interleaved: bool
+
+
+def select(day, tag, calls, sensors, disputed):
+    """Issue at most once per wearer start, before checking follow-up."""
+    by_rec, collisions = defaultdict(list), {}
+    marks = sorted((t, c.row) for c in calls[tag] for t in c.times)
+    for i, (t, row) in enumerate(marks):
+        for j in range(i + 1, len(marks)):
+            u, other = marks[j]
+            if u - t > TOL:
+                break
+            if row != other:
+                collisions.setdefault((t, row), u)
+                collisions.setdefault((u, other), t)
+
+    def clean(c, until):
+        return (c.row not in disputed and len(c.times) >= 5 and c.times[4] <= until
+                and all(collisions.get((t, c.row), until + 1) > until for t in c.times[:5]))
+
+    for c in sorted(calls[tag], key=lambda c: (c.start, c.row)):
+        by_rec[c.rec].append(c)
+    trials, log, used = [], {}, set()
+    for group in by_rec.values():
+        wearer = [c for c in group if c.role == 1]
+        cues = [c for c in group if c.role != 1]
+        for c in cues:
+            if len(c.times) < 5:
+                log[c.row] = "short-cue"
+        for cue in sorted((c for c in cues if len(c.times) >= 5), key=lambda c: c.times[4]):
+            t, cut = cue.start, cue.times[4]
+            recent = [c for c in wearer if t - WINDOW <= c.start < t]
+            if not clean(cue, cut):
+                log[cue.row] = "competing-cue"
+            elif any(t <= u <= cut for c in wearer for u in c.times):
+                log[cue.row] = "wearer-active"
+            elif not recent or len(recent[-1].times) < 5 or recent[-1].times[4] >= t:
+                log[cue.row] = "no-history"
+            elif not clean(recent[-1], t - 1) or alike(recent[-1], cue):
+                log[cue.row] = "ambiguous-history"
+            elif (motion := movement(sensors[tag], t)) is None:
+                log[cue.row] = "no-motion"
+            elif recent[-1].row in used:
+                log[cue.row] = "repeat"
+            else:
+                prev = recent[-1]
+                used.add(prev.row)
+                others = [c for c in cues if t - WINDOW <= c.start < t]
+                trend = len(recent) >= 2 and clean(recent[-2], t - 1)
+                other = bool(others) and clean(others[-1], t - 1)
+                x = [prev.span, prev.span - recent[-2].span if trend else 0, int(trend),
+                     (t - prev.start) / SECOND, len(recent), len(others),
+                     others[-1].span if other else 0, int(other), *motion]
+                interleaved = any(t <= u <= cut for c in cues if c != cue for u in c.times)
+                # Only here inspect the next start. Never replace a short or disputed target.
+                target = next((c for c in wearer if cut < c.start <= cut + WINDOW), None)
+                if target is None:
+                    log[cue.row] = "missing"
+                elif len(target.times) < 5:
+                    log[cue.row] = "short-target"
+                elif not clean(target, target.times[4] + TOL) or alike(target, cue):
+                    log[cue.row] = "ambiguous-target"
+                else:
+                    log[cue.row] = "scored"
+                    trials.append(Trial(day, prev, cue, target, x, interleaved))
+    assert len({r.target.row for r in trials}) == len(trials)
+    return trials, log
+
+
+def forecast(x, change, dates):
+    """Leave a date out; predict change from the previous wearer opening."""
+    pred = np.empty_like(change)
+    slopes = {}
+    for day in sorted(set(dates)):
+        test = dates == day
+        train = x[~test]
+        sd = train.std(axis=0)
+        z = np.divide(x - train.mean(axis=0), sd, where=sd > 1e-12, out=np.zeros_like(x))
+        y = change[~test]
+        b = np.linalg.solve(z[~test].T @ z[~test] + 10 * np.eye(x.shape[1]),
+                            z[~test].T @ (y - y.mean()))
+        pred[test] = y.mean() + z[test] @ b
+        slopes[day] = b[-1] / sd[-1] if sd[-1] > 1e-12 else 0
+    return pred, slopes
+
+
+def challenge(rows, x, change, dates, gain, history_mae):
+    groups = defaultdict(list)
+    for i, r in enumerate(rows):
+        groups[r.cue.rec, r.cue.role, r.cue.start // (60 * SECOND)].append(i)
+    blocks = [sorted(g, key=lambda i: rows[i].cue.start) for g in groups.values() if len(g) > 1]
+    rng = Random(20261220)
+    shuffled = x.copy()
+    null = []
+    masks = [dates == d for d in sorted(set(dates))]
+    for _ in range(999):
+        for g in blocks:
+            k = rng.randrange(len(g))
+            shuffled[g, -1] = x[g[k:] + g[:k], -1]
+        pred, _ = forecast(shuffled, change, dates)
+        err = abs(pred - change)
+        null.append(history_mae - np.mean([err[m].mean() for m in masks]))
+    print(f"rotations: {sum(map(len, blocks))} movable in {len(blocks)} blocks, "
+          f"mean gain {np.mean(null):.4f}, tail {1+sum(g >= gain-1e-9 for g in null)}/1000")
+
+
+def score(label, rows, details=False, primary=False):
+    dates = np.array([r.date for r in rows])
+    days = sorted(set(dates))
+    if len(days) < 2:
+        print(f"{label}: insufficient dates")
+        return
+    x = np.array([[*r.history, r.cue.span] for r in rows])
+    change = np.array([r.target.span - r.previous.span for r in rows])
+    base, _ = forecast(x[:, :-1], change, dates)
+    pred, slopes = forecast(x, change, dates)
+    errors = abs(np.column_stack((change, base - change, pred - change)))
+    per_day = np.array([errors[dates == day].mean(axis=0) for day in days])
+    persistence, history, cue = per_day.mean(axis=0)
+    gain = history - cue
+    diff = errors[:, 1] - errors[:, 2]
+    wins, losses = sum(diff > 1e-9), sum(diff < -1e-9)
+    print(f"{label}: n={len(rows)} dates={len(days)} MAE repeat/history/cue "
+          f"{persistence:.4f}/{history:.4f}/{cue:.4f} gain={gain:+.4f} "
+          f"W/L/T={wins}/{losses}/{len(rows)-wins-losses} minSlope={min(slopes.values()):+.4f}")
+    if details:
+        print("date prev cue next lag_ms interleaved observed_ms history_ms cue_ms abs_history abs_cue")
+        for i, r in enumerate(rows):
+            lag = (r.target.start - r.cue.times[4]) / (SECOND / 1000)
+            print(r.date, r.previous.row, r.cue.row, r.target.row, f"{lag:.4f}",
+                  int(r.interleaved), f"{r.target.span:.4f}", f"{x[i,0]+base[i]:.6f}",
+                  f"{x[i,0]+pred[i]:.6f}", f"{errors[i,1]:.6f}", f"{errors[i,2]:.6f}")
+    if primary:
+        for day, (p, h, c) in zip(days, per_day):
+            print(f"{day} n={sum(dates==day)} repeat={p:.4f} history={h:.4f} "
+                  f"cue={c:.4f} gain={h-c:+.4f} slope={slopes[day]:+.4f}")
+        gains = per_day[:, 1] - per_day[:, 2]
+        flips = [np.mean(signs * gains) for signs in product((-1, 1), repeat=len(days))]
+        print(f"date flips: {sum(v >= gain-1e-9 for v in flips)}/{len(flips)} at least as favorable")
+        challenge(rows, x, change, dates, gain, history)
+        for day in days:
+            score(f"omit {day}", [r for r in rows if r.date != day])
+
+
+def main(root, details):
+    calls, sensors, disputed = read_inputs(root)
+    print(f"development: {sum(map(len, calls.values()))} calls; {len(disputed)} disputed wearer rows")
+    for label, index in [("primary", 0), ("alternate", -1)]:
+        rows, log = [], {}
+        selected = [c for tags in TAGS.values() for c in calls[tags[index]]]
+        print(f"{label}: {len(selected)} calls, {sum(len(c.times) for c in selected)} clicks, "
+              f"{len({c.rec for c in selected})} REC, {sum(c.role == 1 for c in selected)} wearer")
+        for day, tags in TAGS.items():
+            cases, decisions = select(day, tags[index], calls, sensors, disputed)
+            rows.extend(cases)
+            log.update(decisions)
+            print(day, tags[index], len(decisions), "other starts:", len(cases), "scored")
+        print("dispositions:", sorted(Counter(log.values()).items()))
+        if details:
+            for row, decision in sorted(log.items()):
+                print("cue", row, decision)
+        score(label, rows, details, index == 0)
+        if index == 0:
+            score("lag >250 ms", [r for r in rows if r.target.start - r.cue.times[4] > SECOND // 4],
+                  details)
+            score("no interleaving", [r for r in rows if not r.interleaved], details)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", type=Path, help="directory containing S01/ and S06/")
+    parser.add_argument("--details", action="store_true", help="show row decisions and errors")
+    args = parser.parse_args()
+    main(args.root, args.details)
