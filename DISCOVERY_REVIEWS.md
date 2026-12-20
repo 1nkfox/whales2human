@@ -79,3 +79,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#213](https://github.com/DenisSergeevitch/whales2human/pull/213). No discovery changed. [Adjacent starts](theories/failed/next-turn.md) accounted for 35.8% of the delayed excess from onset and 52.5% from the last click. The latter fell below half without two disputed sheets.*
 
 *Reviewed 2026-12-20 in [#211](https://github.com/DenisSergeevitch/whales2human/pull/211). No discovery changed. For [another whale's time underwater](theories/failed/long-return.md), five clicks predicted 30 of 34 trips correctly and the whale's earlier descent speed predicted 32.*
+
+*Reviewed 2026-12-20 in [PR #216](https://github.com/DenisSergeevitch/whales2human/pull/216). No discovery changed. [Regular clicking](theories/failed/regular-time.md) helped slightly on two pairs but the recipient’s own history beat the combined forecast on both.
