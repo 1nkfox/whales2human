@@ -7,3 +7,7 @@ The [plan](roll-plan.md) at 1c6b912 failed in ad6f020. There were 13/33 fast and
 3. Separately count primary openings with a single reciprocal one-to-one partner among all modal links, credited to role 1 on that second tag, no disputed credit, same tempo and no other mark within 10 ms of its opening through five. Use no disputed histories. Show event rates, errors of the original held-out forecasts and locators, even if too few for a tempo comparison. A second recording can corroborate an opening while role errors and echoes remain possible. No new encounters.
 
 [PR #32](https://github.com/DenisSergeevitch/whales2human/pull/32) opened alongside this work. It studies change in four-click rhythm and continuous roll on overlapping recordings. Here the cue is the absolute duration to click five, the target a binary net change. The analyses cannot independently confirm each other.
+
+## Final benchmark after 89fb5dd
+
+The simpler ridge also lost to a constant half (0.27663146 to 0.27771302). The two-tag subset contained only slow openings (3/8 events). To check whether the failure depends on fitting a multivariable linear model, tabulate a frequency benchmark on the original rows. For each held-out date use the fraction of events in all training windows with the same prior five-second roll flag (≥10°), then subdivide by tempo. Pool training counts in each cell, score with equal weight per test date as before. Report cell support and abstain for empty training cells. This retrospective benchmark ignores other context. It cannot change the primary verdict.
