@@ -68,3 +68,12 @@ at least six raw wins, at least three disjoint wins, wins on at
 least two dates and no raw losses anywhere. Give an explicit example
 if one exists. This is a descriptive check picked after seeing the
 outcomes and does not replace the planned decision.
+
+## Opportunity denominator
+
+After seeing 1.47% with no losses, give a denominator that ignores
+direction. Count all fully shifted settings with at least six
+discordances on at least two dates in total and at least three
+disjoint discordances of either sign combined. Report the fraction
+of these that are all wins and the mirror fraction with all losses.
+No changes to the original or first follow-up verdict.
