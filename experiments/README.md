@@ -1693,3 +1693,14 @@ bounded codas and unique hit targets before any boundary filter, then
 observed / mean shifted counts. Expect 107 / 74.705 overall, 44 / 32.430
 adjacent by onset and 59 / 42.035 by end. The last lines show ranges
 when omitting one date or recording.
+
+## T-251
+
+[When the recipient changes its coda length, does it move toward the caller's?](../theories/failed/count-direction.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
+
+```sh
+python3 -I experiments/count_direction.py "$D/S01/sperm-whale-dialogues.csv" --power
+python3 -I experiments/count_direction_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect an equal-date gain of **−0.00703** (1/6 dates), p = 0.9710, verdict `FAIL`, and +0.00341 on the later dates. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
