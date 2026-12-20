@@ -75,3 +75,25 @@ settings will be chosen on them. Keep one view per date.
 - Independently verify the counts and selected predictions. Keep
   errors, timing limitations, wins, misses and every attempted
   date. No animal experiment, no raw files redistributed.
+
+## Details before scoring
+
+All five S06 files downloaded and match the v2 inventory. 134a
+has 12.5 Hz, the others 10 Hz. Use trailing pitch medians in
+degrees, five native samples like depth. Compare the 30 s counts
+before a decision to those before each earlier control. Require
+complete depth and pitch history and finite depth follow-up.
+Number grid from zero, skip t=30 because the trailing median at
+zero is incomplete. Keep full ten-second spacing in the main
+analysis and the first case then at least 60 s apart for thinning.
+The one-second guard changes the cue only. Count overlapping
+coda rows once each. If any click of a contributing A row is
+within 2 ms of another row's click through t, omit that case
+in the collision check. Test within-run cyclic rotations including
+zero offset (9999 draws, seed 370) and omissions of each run.
+For IPI use the median of the first three positive within-click
+measurements in each S19A row having three. Match S01 rows to a
+unique S19A row by onset within 1 ms and same number of clicks,
+then inspect the local roles. Compare to the median and median
+absolute deviation of wearer rows ending before the first eligible
+decision on that tag. Source audit only. No age or identity inference.
