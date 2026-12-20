@@ -396,6 +396,7 @@ def analyse(root, nshuf, details, cases_path=None):
         by = ", ".join(f"{d} {sum(c['other_next'] for c in bd[d] if c['same'] == sv)}/"
                        f"{sum(1 for c in bd[d] if c['same'] == sv)}" for d in dates)
         print(f"  {lab}: {sum(c['other_next'] for c in cs)}/{len(cs)} ({by})")
+    effective_size(bd, dates)
     v = verdict(bd, dates, res, p if nshuf else 0.0, dres)
     print(f"\nVERDICT (development): {v}" + ("" if nshuf else " [shuffle skipped: p treated as 0]"))
     # Secondary: train on all development cases, test each spent date once.
@@ -420,6 +421,52 @@ def analyse(root, nshuf, details, cases_path=None):
         for c in dev + later:
             print(c["c"].tag, c["c"].row, c["date"], c["same"], c["y"], f"{c['d']:.4f}",
                   f"{c['c'].ipi:.4f} {c['a'].ipi:.4f} {c['w'].ipi:.4f}")
+
+
+def contrast(cs):
+    s = [c for c in cs if c["same"]]
+    o = [c for c in cs if not c["same"]]
+    return f"{sum(c['y'] for c in s)}/{len(s)} vs {sum(c['y'] for c in o)}/{len(o)}"
+
+
+def effective_size(bd, dates):
+    """Post hoc (review of #386): how many independent-ish units carry the contrast."""
+    cs = [c for d in dates for c in bd[d]]
+    anchors = defaultdict(list)
+    for c in cs:
+        anchors[c["a"].tag, c["a"].row].append(c)
+    multi = [v for v in anchors.values() if len(v) > 1]
+    print("\nPost hoc effective sample size (descriptive, not in the frozen plan)")
+    print(f"  {len(cs)} known cases share {len(anchors)} answered-coda anchors; "
+          f"{len(multi)} anchors carry 2-{max(map(len, multi)) if multi else 1} cases "
+          f"({sum(map(len, multi))} cases)")
+    recs = Counter((c["c"].tag, c["c"].rec, c["date"]) for c in cs)
+    (t, r, d), n = recs.most_common(1)[0]
+    print(f"  {len(recs)} tag-REC streams; largest {t} {r} ({d}) with {n} of {len(bd[d])} cases on its date")
+    first = defaultdict(list)
+    for v in anchors.values():
+        c = min(v, key=lambda c: (c["t0"], c["c"].row))
+        first[c["date"]].append(c)
+    fd = [d for d in dates if first.get(d)]
+    print(f"  first cue per anchor: {sum(len(v) for v in first.values())} cases, "
+          f"{contrast([c for d in fd for c in first[d]])}, MH RD {mh(first, fd):+.9f}")
+    rng = random.Random(SEED)
+    byrec = {d: defaultdict(list) for d in dates}
+    for d in dates:
+        for c in bd[d]:
+            byrec[d][c["c"].tag, c["c"].rec].append(c)
+    vals = []
+    for _ in range(2000):
+        nb = {}
+        for d in dates:
+            ks = list(byrec[d])
+            nb[d] = [c for _k in ks for c in byrec[d][rng.choice(ks)]]
+        v = mh(nb, dates)
+        if not math.isnan(v):
+            vals.append(v)
+    vals.sort()
+    print(f"  REC-within-date bootstrap of MH RD (2000, seed {SEED}): "
+          f"{vals[int(0.025 * len(vals))]:+.4f} to {vals[int(0.975 * len(vals)) - 1]:+.4f}")
 
 
 # ---------------------------------------------------------------- self-tests

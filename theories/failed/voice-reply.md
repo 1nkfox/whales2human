@@ -109,6 +109,38 @@ it in both. The verdict of the earlier version was the same: failed with
 the tolerance (184 cases) and an evidence gap without it (182 cases). Only
 the order of presentation changed, following review by @siriusfreak.
 
+## How many independent units?
+
+*Post hoc, descriptive; requested in review by @siriusfreak. Printed by the
+scorer under "Post hoc effective sample size".*
+
+The 169 known cases are not 169 independent trials.
+
+| Unit | Count |
+| --- | ---: |
+| Known cases | 169 |
+| Distinct answered codas (anchors) | 106 |
+| Anchors carrying 2–7 cases | 26 (89 cases) |
+| Tag-REC streams | 28 |
+| Cases on the dominant date, 2015-03-02 | 110 |
+| …of which one REC, sw061b `sw061b00` | 69 |
+| Dates with known cases | 6 |
+
+| Contrast | Same: started / cases | Different: started / cases | MH difference | 95% interval |
+| --- | ---: | ---: | ---: | --- |
+| All known cases (primary) | 32/87 | 43/82 | −0.155 | −0.212 to +0.070 (dates resampled) |
+| First cue per anchor only | 26/51 | 35/55 | −0.116 | — |
+| All known cases, RECs resampled within each date (2000, seed 20261220) | | | −0.155 | −0.260 to +0.088 |
+
+Keeping one cue per anchor shrinks the difference. Resampling recordings
+within dates widens the interval, and zero stays inside it. The effective
+sample is closer to about a hundred anchors on 28 recordings, most of them
+from one recording on one date. On the earlier case set, the same code
+gives 117 anchors (29 with several cases), 26/54 vs 37/63 for the first
+cue per anchor and an interval of −0.253 to +0.074. @siriusfreak's separate
+recount reported 118 anchors (28 with several), 26/55 vs 37/63 and
+−0.252 to +0.076. The one-anchor difference was not traced.
+
 ## Counterexamples and ambiguous cases
 
 - **Same voice followed by a start.** On sw078a, 19 March 2015, rows 1301
@@ -228,7 +260,9 @@ was meant to prevent.
   by themselves create a consistent reversal.
 - A tag records what reached it. It does not show that the wearer heard or
   attended to the cue.
-- One date dominates. The other six supply 59 known cases.
+- One date dominates. The other six supply 59 known cases. One recording
+  (sw061b `sw061b00`) supplies 69 of the 169, and the cases share only 106
+  answered-coda anchors.
 
 ## Next test
 
