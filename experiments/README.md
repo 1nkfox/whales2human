@@ -629,11 +629,27 @@ to the buzz_depth.py command. Only hour labels should change.
 
 ## W04 blind recount
 
-[T-63](../theories/current/w04-recount.md) has a [frozen plan](w04-blind-recount-plan.md) and no counter yet, because the audio of the seven W04 hits is not public. Only the availability check can be repeated:
+[T-63](../theories/current/w04-recount.md) has a [frozen plan](w04-blind-recount-plan.md) and no counter yet. Under the frozen identification rule no target could be located in public audio, so no clip exists. Two checks can be repeated. Both need numpy and scipy and were tested with Python 3.14.10, numpy 2.5.5, scipy 1.18.1 and flac 1.5.0. `w04-transfer-cases.csv` comes from [#28](https://github.com/DenisSergeevitch/whales2human/pull/28) (branch `mediterranean-transfer`). Put the [S28V](../SOURCES.md#s28v-eastern-caribbean-codas) workbook in `$D/S28V/`.
+
+**2018 hits in `orrp/DSWP`.** `$D/S07/` holds the 1,501 `orrp/DSWP` files at revision `a2e5d6dd`.
 
 ```bash
 python3 -I experiments/w04_recount_scout.py --vachon "$D/S28V/rsos211737_si_002.xlsx" \
   --dominica "$D/S01/DominicaCodas.csv" --hf "$D/S07/" --cases w04-transfer-cases.csv
 ```
 
-`$D/S07/` holds the 1,501 `orrp/DSWP` files at revision `a2e5d6dd`. `w04-transfer-cases.csv` comes from [#28](https://github.com/DenisSergeevitch/whales2human/pull/28) (branch `mediterranean-transfer`). The script needs numpy and scipy and takes a few minutes. Expect found counts of **144/1,200** for the S01 positive control, **36/599** for the 1990 background (printed as 17/359 and 19/240 for its two dates), **6/96** and **2/51** for the 2018 target days and **0/23** for the 2018 cases and peers. It reports found or not found only, never a click count.
+It takes about 2 minutes. Expect found counts of **144/1,200** for the S01 positive control, **36/599** for the 1990 background (printed as 17/359 and 19/240 for its two dates), **6/96** and **2/51** for the 2018 target days and **0/23** for the 2018 cases and peers. It reports found or not found only, never a click count.
+
+**1990 targets in the public Watkins cuts.** The 44 channel cuts of tapes 90007, 90008, 90009, 90011, 90033 and 90039 come from the Internet Archive copy [S63W](../SOURCES.md#s63w-watkins-database) and are listed with SHA-1 in [w04-recount-cuts.sha1](w04-recount-cuts.sha1) (about 340 MB). Keep them outside the clone and do not repost them.
+
+```bash
+mkdir -p "$D/S63W/flac" "$D/S63W/wav"
+for f in $(awk '{print $2}' experiments/w04-recount-cuts.sha1); do
+  curl -fLsS "https://archive.org/download/wmmsdb/$f" -o "$D/S63W/flac/$f"; done
+(cd "$D/S63W/flac" && sha1sum -c -) < experiments/w04-recount-cuts.sha1
+for f in "$D"/S63W/flac/*.flac; do flac -s -d "$f" -o "$D/S63W/wav/$(basename "${f%.flac}").wav"; done
+python3 -I experiments/w04_recount_locate.py --vachon "$D/S28V/rsos211737_si_002.xlsx" \
+  --cases w04-transfer-cases.csv --cuts "$D/S63W/wav"
+```
+
+It takes about 2 minutes. Expect `Hits located: 0/7`, `Matched cases located: 0/19` and `Clip plan: 0 codas`. The four matched cases on these tapes print `NOT LOCATED (no fit)`, and the other 15 print `NO PUBLIC CUT`. The decoy check prints impossible 5-click codas located on 162, 1,283, 899, 1,399, 562 and 599 of 4,389 searches per tape. Own codas are located on 5/80, 22/84, 10/48, 30/83, 14/80 and 6/33. With `--whole-file` (one threshold per file) the targets are again 0/19. Add `--explore-scale` for the exploratory time-scale check, which takes about 5 minutes. It prints the scales 1.070, 1.060, 1.075, 1.075, 1.095 and 1.055 and the counts in the [T-63 table](../theories/current/w04-recount.md#which-audio-we-could-not-obtain-or-align). `--clips DIR --key FILE` would cut blind clips and a sealed key for located targets only. With nothing located it writes nothing. No step needs a manual choice.

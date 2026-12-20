@@ -38,7 +38,7 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20 in [#63](https://github.com/DenisSergeevitch/whales2human/pull/63). No discovery changed. The [blind recount of the W04 transfer hits](theories/current/w04-recount.md) is frozen but has located no target call in public audio yet, so it neither confirms nor weakens [W04](discoveries/fourth-click.md).*
+*Reviewed 2026-12-20 in [#63](https://github.com/DenisSergeevitch/whales2human/pull/63). No discovery changed. The [blind recount of the W04 transfer hits](theories/current/w04-recount.md) located none of the 7 hits in public audio under its frozen rule, so it neither confirms nor weakens [W04](discoveries/fourth-click.md).*
 
 *Reviewed 2026-12-20 in [#100](https://github.com/DenisSergeevitch/whales2human/pull/100). No discovery changed. [Hour labels](theories/failed/buzz-depth.md#hour-labels) clarified after #157. See [buzz depth](theories/failed/buzz-depth.md). The adjustment increased depth error on one deployment day.*
 
