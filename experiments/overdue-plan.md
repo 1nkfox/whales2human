@@ -27,3 +27,10 @@ timing sensitivity. These are scenarios, not physiological estimates.
 Passing means possible only. Report by day and remove March 26.
 No generalization from one positive date. Recount independently.
 Run python3 -I experiments/overdue.py PATH_TO_S01_DIALOGUES_CSV.
+
+## After scoring · sensitivity only
+
+The primary timer hit 2/3, first-gap 2/7. Inspection of 1915 showed a
+sixth click. Challenge the opening-only definition by timing out at the
+longest gap anywhere in the previous coda. Same rows, known outcomes,
+no new claim. This deliberately includes long tails outside W03's opening.
