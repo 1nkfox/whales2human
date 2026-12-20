@@ -90,3 +90,29 @@ Use the local synthetic view in #410, with time origin moved by
 60 s after detection. Check the first-minute marker clock as in
 #285, ±500 ms in .5 ms steps using peaks within 3 ms, retaining
 literal and ±.25 and .50 s decoys. This does not select trials.
+
+## Development results before the remaining nine dates
+
+The additional veto took the moving copy from 53 scored cases
+to zero, leaving 33/34 and 48/49 in two-source controls.
+In 19 new files there were 1,112 scored cases on four dates.
+Date mean error in ms was 66.529407 → 66.605426 versus
+64.354370 repeating B. Savings were positive on the 4th and
+5th and negative on the 9th and 23rd. Without the additional
+veto there were 1,119 scored, 66.401976 → 66.468307. A separate
+implementation confirmed the histories and every trial.
+No change to the forecast or the support requirement.
+
+For assignment diagnostics require all nine native lags to
+agree within 25 µs, as for #285. Also report when all nine
+correlations have the same sign, the lags have the same sign
+and magnitude of correlations ≥.85. Check the A trigger and
+B return for Pm timing support separately and together. Use
+the 1–59 s first channel clock fit from #285. Check a stricter
+challenge to attribution among warned cases. Look for an
+earlier unassigned first-channel peak in B's lag gate between
+issue and the chosen hit, with waveform agreement ≥.60 and
+second-channel power ≥5 times background, ignoring secondary
+correlation peaks. Treat any such earlier candidate as an
+alternative return for a sensitivity bound. Do not select
+parameters on the outcome.
