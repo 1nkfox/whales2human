@@ -58,3 +58,13 @@ both controls in both codings and positive history gain for every B
 and the two-positive subset to retain as a candidate. Other outcomes
 inconclusive. Report errors, exclusions, counterexamples and a second
 calculation. The archive comparison stands regardless of coverage.
+
+## After seeing the two discrepancies
+
+Rows 1792 and 1796 of S23 were positive without a retained S101B
+start. Both intersected ongoing events. I saw the effects on row
+2756 and the recipient-level signs. For attribution change just one
+discrepant flag at a time to the retained-start indicator. Then mask
+both rows from any history, cue or outcome and rerun. Compare individual
+history gains with the original flags, especially for 199b. Keep the
+same 2019 neighbors rule. This sensitivity cannot promote a transfer.
