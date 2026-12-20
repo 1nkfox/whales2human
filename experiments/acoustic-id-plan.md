@@ -82,3 +82,16 @@ Run `python3 -I experiments/acoustic_id.py "$D"` (NumPy, three CSVs
 outside the tree), then add `--later` for replay. Use `--details`
 for every row locator, label and decision. Independently rebuild
 the comparison from source.
+
+## Alignment audit after replay · T-182
+
+The [frozen scorer](https://github.com/ildarshidullin-png/whales2human/commit/468febb798de1b22c73552738e7b1ae7a7f3ec84)
+gave 26/297 known hits and 22/657 outsiders named in development,
+then 0/87 and 21/137. A separate code review flagged ten series
+where S19A length differs from the number of published spectra.
+All had clicks 1–3. The reviewer already tried excluding them
+and reported 0/87 and 24/135 on replay. Make this **post hoc**
+sensitivity reproducible with `--complete`. Require exactly the
+indices 1 through the reported length in both training and scoring,
+refit the unchanged model and retain the original result. No threshold
+selection or new test set.
