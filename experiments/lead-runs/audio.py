@@ -3,7 +3,7 @@
 import sys
 from pathlib import Path
 from hashlib import sha256
-from collections import defaultdict
+from collections import defaultdict, Counter
 from itertools import accumulate, combinations
 import numpy as np
 from scipy.ndimage import maximum_filter1d
@@ -64,7 +64,7 @@ def scan(pk, ref, first, times):
             break
 
 
-def main(root, folder):
+def main(root, folder, output=None):
     raw = read(root, "S19A")
     indexed = {c.row: name for name, v in raw.items() for c in v}
     ref = sorted(
@@ -89,6 +89,10 @@ def main(root, folder):
         for j, w in enumerate(q.T):
             for c, t, err in scan(peaks(w), ref, first, ts):
                 hits.append((f.stem, j, t, c, err))
+    if output:
+        with Path(output).open("w") as f:
+            for wav, j, t, c, err in hits:
+                print(wav, j, t, c.row, round(err, 5), file=f)
     for tol in [1.01, 12, 42]:
         good = [z for z in hits if z[-1] <= tol]
         g = defaultdict(list)
@@ -111,7 +115,9 @@ def main(root, folder):
         )
         print("target files", sorted({f for f, n in unique if n in TARGET})[:30])
         if tol == 1.01:
-            print("sample matches", sorted((f, n, indexed[n]) for f, n in unique)[:60])
+            print(
+                "sample matches", sorted(Counter(indexed[n] for f, n in unique).items())
+            )
         # Record multi-call checks at 2 ms timing tolerance without re-using a peak train.
         pairs = set()
         for (f, j), marks in g.items():
@@ -120,6 +126,8 @@ def main(root, folder):
                     continue
                 if abs((x - y) - (c.t - d.t) * FS / S) <= FS * 0.002:
                     pairs.add((f, *sorted((c.row, d.row))))
+        if tol == 1.01:
+            print("one-sample linked", sorted(pairs))
         print(
             "same REC pairs",
             len(pairs),

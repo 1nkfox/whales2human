@@ -310,3 +310,36 @@ interleaving from simple onset order. Do not replace the primary gate.
 For the one-pair April opening also describe the immediately preceding
 ordered marks and the effect of deleting a single mark and of treating
 a lone earlier coda as an interruption. Never infer continuous dominance.
+
+## Independent sound check on 2 March
+
+S07 exact-scale matches are all in sw061b. File lengths around
+1267–1283 and 1302–1332 suggest centred individual coda crops with
+half a second on each side. The two AA-to-BBB timing successes at
+rows 71 and 116 and three fully followed misses at 16, 42 and 112
+come from this date. Several 4-click calls were outside the initial
+>=5-click audio search. Row 69 appears to contain unusually short
+gaps. No new date or unchanged hypothesis is claimed.
+
+Before checking sound at the marked starts, use this hypothesis to
+search all 219 clips. Require durations to agree with the click spans
+to within two samples and the two clips within a pair to share an
+identical stretch of stereo PCM >=50 ms at the annotation-predicted
+offset within +/-0.35 ms. Require unique candidate pair links and
+check alternatives among all templates regardless of dates, voices
+and order. A PCM overlap identifies two crops of *one* recorder.
+Check that the same order is read from the offset of the overlapping
+sound. Confirm central first clicks and train coverage by looking for
+transients at predicted positions within +/-2 ms; report weaker, late
+or contaminated clicks. Compare against shifted decoys and inspect
+opposing leading orders. Check the immediately preceding pair and
+extend to the end of each qualifying run. No connecting silent
+intervals, no reallocation of marks. Count any uncropped partner.
+
+Check independent sound features including stereo delay, relative
+level, waveform or spectrum, without time order to challenge source
+identity. Compare a leave-pair-out classifier of the two local sources
+within each REC to all balanced, pair-wise label flips. No ICI or
+duration as input. Treat this as exploratory acoustic support only,
+never proof of source identity or communication. Keep unclassifiable
+examples and disagreements. Do not redistribute the recordings.
