@@ -507,8 +507,12 @@ python3.12 -m venv "$HOME/whales2human-inputs/bend-env"
 
 Manually download these eight original files from [Jacobs et al. v2](https://data.mendeley.com/datasets/msvscjgtfp/2)
 into the S06 folder above. If using the full archive, extract just these
-files without the enclosing directory. The script checks [SHA-256](inputs.sha256)
-before reading. No manual annotation or matching is required.
+files without the enclosing directory. The script checks the
+[launch hashes](inputs.sha256) and [two T-39 hashes](bend.sha256)
+before reading. Keep `retag.csv` and `S06/sw16_103aprh10.mat` in the
+T-39 manifest. [Convergence](convergence.py) reads every launch S06
+entry and [the pulse study](pulse_turn_5s.py) already checks the
+transfer tag separately. No manual annotation or matching is required.
 
 - `sw14_106aprh10.mat`, `sw14_114bprh10.mat`, `sw14_119aprh10.mat`
 - `sw15_061bprh10.mat`, `sw15_078aprh10.mat`, `sw15_085aprh10.mat`, `sw15_090aprh10.mat`

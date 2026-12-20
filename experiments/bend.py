@@ -19,9 +19,23 @@ TEST = "103a"
 FLAGS = {"106a": 30655, "114b": 23390, "119a": 33470, "061b": 26830,
          "078a": 35600, "085a": 34260}
 TOL = Decimal(".002")
-HASHES = {name: digest for digest, name in
-          (line.split() for line in Path(__file__).with_name("inputs.sha256")
-           .read_text().splitlines() if line.strip() and not line.startswith("#"))}
+
+
+def load_hashes():
+    # Other studies enumerate all S06 entries in the launch manifest.
+    hashes = {}
+    for manifest in ("inputs.sha256", "bend.sha256"):
+        for line in Path(__file__).with_name(manifest).read_text().splitlines():
+            if not line.strip() or line.startswith("#"):
+                continue
+            digest, name = line.split()
+            if name in hashes:
+                raise ValueError(f"Duplicate checksum entry for {name}")
+            hashes[name] = digest
+    return hashes
+
+
+HASHES = load_hashes()
 
 
 def checked(root, name):
