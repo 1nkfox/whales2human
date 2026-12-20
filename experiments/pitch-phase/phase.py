@@ -271,8 +271,8 @@ def analyze(root, tag, data, details):
     links = audit_links(tag, data, details)
     own = [c.ipi for c in rows if c.role == 1 and c.ipi is not None]
     by_row = {c.row: c for c in rows}
-    print("roles", tag, "focal_with_focal_link",
-          sum(c.role == 1 and bool(links[c.row, 0]) for c in rows))
+    conflicts = sum(c.role == 1 and bool(links[c.row, 0]) for c in rows)
+    print("roles", tag, "focal_with_focal_link", conflicts)
     for pair in pairs:
         c = by_row[pair.row]
         f = pair.flags
@@ -286,6 +286,8 @@ def analyze(root, tag, data, details):
             f.add("copy")
         if not f:
             f.add("clean")
+        if conflicts:
+            f.add("disputed_date")
         if len(own) >= 10 and c.ipi is not None:
             f.add("pulse_known")
             if abs(c.ipi - median(own)) > Decimal(".10"):

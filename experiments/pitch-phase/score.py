@@ -210,6 +210,10 @@ def report(pairs, dev_tags, replay, details):
         print("daily", tag, "loss", fmt(mean(group, losses)), "d", fmt(group[0].d),
               "residuals", fmt(mean(group, lambda r: r.residual)))
     omissions(dev, later)
+    kept = [p for p in dev if "disputed_date" not in p.flags]
+    tests = [p for p in later if "disputed_date" not in p.flags] if replay else None
+    if len(days(kept)) >= 2 and tests != []:
+        swapped("exclude_disputed_dates", kept, tests)
     bound(rows, "paired", lambda r: r.residual[0] - r.residual[1])
     bound(rows, "arrival", lambda r: 2 * r.residual[0])
     balance(rows)
