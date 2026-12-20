@@ -78,6 +78,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @TeaOwl [#236](https://github.com/DenisSergeevitch/whales2human/pull/236) | [T-236 Mid-buzz travel](theories/failed/mid-buzz.md) | Reuse [S101B](#s101b-buzz-tables) buzzes and half-second rates and depths on seven tags with [S101T](#s101t-paired-tag-times), [S95T](#s95t-norway-deployment-clocks) and [S148M](#s148m-norwegian-minute-records) offsets via [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). Match earlier rates to later vertical movement. |
 | 2026-12-20 | @weals-theater · [#242](https://github.com/DenisSergeevitch/whales2human/pull/242) | [One more mark](theories/failed/next-click-mark.md) | Reuse of [S01](#s01-dominica-dialogues) Sharma et al., DSWP and CETI, [S19A](#s19a-retagged-deployment) Assayag et al. (sw103a) and [S04](#s04-may-recordings) Gubnitsky et al. for local roles, click times and row boundaries. [#217](https://github.com/DenisSergeevitch/whales2human/pull/217) offsets for a retrospective check. No new encounters. |
 | 2026-12-20 | @TeaOwl [#246](https://github.com/DenisSergeevitch/whales2human/pull/246) | [T-246 Buzz endings](theories/current/buzz-ends.md) | Reuse [S101B](#s101b-buzz-tables), [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times), [S148M](#s148m-norwegian-minute-records) via [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). On the same seven tags use Isojunno and Miller btab start and duration for paired endings and IsojunnoMiller_2018_ltab.csv half-second rates and depths for prior-state checks (Table 2). Reuse published clock offsets only, without decoding S148M. |
+| 2026-12-20 | @vezmenov · [PR #332](https://github.com/DenisSergeevitch/whales2human/pull/332) | [T01](theories/current/calf-stay.md) | [S01](#s01-dominica-dialogues), [S06](#s06-depth-and-posture), [S19A](#s19a-retagged-deployment), [S-T18](#s-t18-tag-wearers). Recheck [#325](https://github.com/DenisSergeevitch/whales2human/pull/325) with prior posture and depth. Check arrival evidence and the May 12 2016 deployments. [17 input hashes](experiments/calf-stay.sha256). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -135,6 +136,13 @@ We aligned 10 Hz pressure and orientation measurements with S01. We filtered dep
 The [W03 array test](theories/failed/vertical-order.md) uses the same team's separate vertical array in the v2 release, all 30 deployment 1 multichannel WAV files from 13 April 2018. [Input names and SHA-256](experiments/vertical.sha256). The published methods describe five hydrophones spaced at 20 m and use 1,536 m/s for propagation calculations. We use this as a nominal benchmark. Filtering, pulse matching, timing bounds and exclusions are ours. No source audio included.
 
 [T-58](theories/current/spectral-entry.md) uses pressure and pitch at 10 Hz for seven W02 development tags and `sw16_103aprh10.mat` from the same v2 archive, SHA-256 `5a6a8e10032a2e332dacbd10a29df5ffca0023308f6287500fb1381a1717171d`. We computed levels and two-second changes, aligned by file time.
+
+[Prior depth and a long stay](theories/current/calf-stay.md) uses 15 of
+the same team's v2 records for 2014–16, including 12.5 Hz pressure
+on 133b. [Files and hashes](experiments/calf-stay.sha256). Read p,
+fs and pitch where available. We estimate excursions, vertical motion,
+pitch summaries and time scales using the published nominal sound speed.
+S01 provides coda times and roles, S19A checks corrected starts on 133a/b.
 
 ## S07 WhAM clips
 
@@ -443,6 +451,10 @@ No raw tracks, photographs or recordings included.
 ## S-T18 Tag wearers
 
 **Pernille Tønnesen, Shane Gero, Michael Ladegaard, Mark Johnson and Peter T. Madsen**. [First-year sperm whale calves echolocate and perform long, deep dives](https://doi.org/10.1007/s00265-018-2570-y), Behavioral Ecology and Sociobiology (2018), [Table 1](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf#page=5). Deployment metadata for 1 April 2015. Copyright Springer-Verlag GmbH Germany. Cite only. The table establishes who carried tags without establishing who emitted a given coda.
+
+[T01](theories/current/calf-stay.md) also uses Table 1 for the May 12
+2016 adult and calf assignments, as in
+[#305](https://github.com/DenisSergeevitch/whales2human/pull/305).
 
 ## S-B25 Dialogue locators
 

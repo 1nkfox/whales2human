@@ -50,6 +50,8 @@ def main(root, report):
     decoy = np.zeros(21, int)
     linked = []
     visited = set()
+    strata = {True: [], False: []}
+    stress = {k: 0 for k in (-30, -5, -1, 0, 1, 5, 30)}
     for line in report.read_text().splitlines():
         if not line.startswith("case "):
             continue
@@ -63,10 +65,11 @@ def main(root, report):
         right = {i: r for i, r in rows.items() if r["REC"][2:6] == b}
         # Recover just the published modal bin, independently of the first program.
         mode = round(D(onset)/10**9-D(x["TsTo"]))
-        offsets = [D(v["TsTo"])-D(u["TsTo"]) for v in right.values() for u in left
+        anchors = [(D(u["TsTo"]), D(v["TsTo"])-D(u["TsTo"])) for v in right.values() for u in left
                    if v["nClicks"] == u["nClicks"] and
                    round(D(v["TsTo"])-D(u["TsTo"])) == mode and
                    max(abs(gap(u, k)-gap(v, k)) for k in range(1, 5)) < D(".002")]
+        offsets = [d for t, d in anchors]
         assert len(offsets) >= 5
         shift = median(offsets)
         times = list(series(x))
@@ -85,6 +88,10 @@ def main(root, report):
         away = wait == 1200
         assert wait == min(float(delay), 1200)
         own = v >= .9
+        strata[away].append(d[i-10])
+        for h in stress:
+            k = i+10*h
+            stress[h] += int((speed(d, k) >= .9 or d[k-10] > 50) == away)
         recent = d[i-609:i-9]
         assert len(recent) == 600
         # Has a complete visit ended at or before the last pre-cue sample?
@@ -120,8 +127,20 @@ def main(root, report):
             print("copy", row, k, "A minus B mapped fifth ms", float(1000*(t5-z[4])),
                   "competitors", sorted(competing), "B depth", round(d[l], 2))
             linked.append([acoustic == target, (speed(d, m) >= .9) == target,
-                           (v >= .9 or theta <= -45) == target])
+                           (speed(d, m) >= .9 or
+                            np.rad2deg(median(pitch[m-19:m-9])) <= -45) == target,
+                           (speed(d, m) >= .9 or d[m-10] > 50) == target])
         if row in ("1532", "2061"):
+            span = float(t5-t1)
+            dz = float(min(abs(d[i:j+1]-p[u])))
+            nearest = min(anchors, key=lambda a: abs(a[0]-times[0]))
+            print("path", row, "first depth", p[u], "dz", dz, "interval", span,
+                  "shortfall ms", [round(1000*((dz-h)/c-span), 3)
+                                   for c in (1536, 1600) for h in (0, 20)])
+            print("anchor", row, "distance s", float(nearest[0]-times[0]),
+                  "range ms relative to median", float(1000*(min(offsets)-shift)),
+                  float(1000*(max(offsets)-shift)))
+            print("depth each 10 s", row, np.round(d[j:j+601:100], 2).tolist())
             near = min(right, key=lambda k: abs(D(right[k]["TsTo"])-t1))
             delta = D(right[near]["TsTo"])-t1
             minute = d[j:j+600]
@@ -131,6 +150,8 @@ def main(root, report):
                   "min", min(minute), "at", np.argmin(minute)/10,
                   "descent", onset[0]/10 if len(onset) else None,
                   "nearest", near, float(delta))
+    print("speed or 50m stress", stress)
+    print("highest return, lowest stay", max(strata[False]), min(strata[True]))
     print("wrong and true alignments", decoy.tolist())
     print("on B", len(linked), np.sum(linked, axis=0).tolist())
     print("correct", hits.tolist(), "of", total.tolist())

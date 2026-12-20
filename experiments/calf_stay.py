@@ -190,6 +190,11 @@ def decisions(tags, rows, tracks, offsets, blocked, early, stress, a_count, b_co
             dt = offsets[a, b] + stress*S
             u, v = first+dt, fifth+dt
             why = tracks[b].status(u, v)
+            if a.startswith("133") and not early and not stress:
+                t = tracks[b]
+                print("2016", c.row, a, b, "duration", (fifth-first)/S,
+                      "time", v/S, "usable through", t.end*t.step/S,
+                      "depth", t.depth[v//t.step] if 0 <= v < t.end*t.step else None, why)
             if any(x.row in blocked and lo+dt <= x.clicks[0] <= v for x in rows[b]):
                 b_count["duplicate"] += 1
             elif why:

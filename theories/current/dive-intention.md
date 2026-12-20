@@ -14,6 +14,10 @@ listener was already descending ten seconds before click one in each case.
 Only six openings qualified for the onset test. No date had both speeds,
 so there were **zero matched pairs**. The test still needs new encounters.
 
+A [20-minute stay check](calf-stay.md) found the potential recipients
+already 589 and 890 m deep in both cases where tempo beat their speed.
+The 12 outcomes also matched a forecast from prior depth and speed.
+
 ## Proposed test
 
 - Find independently identifiable callers and listeners with synchronized clocks and movement records. Document the uncertainty in role and propagation time. Use an existing observational recording.
