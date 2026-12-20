@@ -92,3 +92,46 @@ checks will help interpret these numbers:
   including five misses. Show the same accounting on both tables, as
   an explicitly post hoc arithmetic explanation only. Keep the primary
   comparison untouched. Do not claim to know the package's filters.
+
+## Can the S05 track assignment determine which endings look short?
+
+Follow-up after `de39d85` and [#149's correction](https://github.com/DenisSergeevitch/whales2human/pull/149)
+at `311d4d01`. Following [#159](https://github.com/DenisSergeevitch/whales2human/pull/159),
+the S05 labels can be reconstructed by overlap order. Treat them as
+layers. The earlier analysis gave **8/77** after a W01 hit versus
+**516/5,551** after another call below 300 ms, and **15/77** versus
+**940/5,551** below 600 ms. I know these counts and the 20 quick
+follow-ups of any label among 96 eligible rows reported by #149.
+No alternative links have yet been scored here.
+
+Can the direction reverse with all the same calls, endings, follow-up
+coverage and short-interval totals? I expect a reversal to be possible
+for each threshold separately. The rival explanation is that timing
+alone forces the apparent excess. Keep every click and W01 decision
+fixed. This is a retrospective check of the comparison in #173, never
+a forecast of a return, a proposed reassignment of animals or a
+change to W01's boundaries.
+
+1. Use all 17 segments of S05 separately. For each, keep the same set
+   of first rows and the same set of last rows of the published layers.
+   Each other start must get exactly one predecessor, each nonfinal
+   row exactly one successor, within the segment. Require strict time
+   order: previous last click before next first click, in integer ns
+   as above. Check that the supplied tracks are feasible. New tracks
+   need not have the same lengths, numbers or first-to-last pairing.
+2. **Primary:** for each cutoff, also keep the exact number of short
+   links in each segment. Minimize and maximize how many follow W01
+   hits. Compare fractions with the fixed hit and other denominators.
+   Count a reversal only if the hit fraction can be strictly lower.
+   Report separately for 300 and 600 ms; witnesses need not coincide.
+3. **Stronger control:** keep *each successor start* in its original
+   interval bin (<300 ms, 300 to <600 ms, or ≥600 ms) simultaneously.
+   Give the same bounds. Look for an explicit small example by swapping
+   two successors within a segment, keeping these bins and both links
+   valid. Failure to find a swap alone would not prove invariance.
+4. Report by segment, omit each in turn and check the extremes with
+   another calculation. Retain the supplied counts, even if they lie
+   at an extreme. A failure to reconstruct the tracks or to verify
+   the bounds leaves the comparison open. A single encounter gives
+   no estimate of between-encounter variation. No S01 reassignment,
+   tests on new dates, cutoffs chosen from the outcome or audio claims.
