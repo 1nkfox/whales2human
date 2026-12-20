@@ -93,6 +93,40 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Recipient acceleration
+
+[T-18](../theories/failed/acceleration.md) tests a [fixed increase](acceleration-plan.md)
+in the forecast of movement by the whale wearing the tag. Use the
+[S01 download above](#start-with-one-file) and seven [Jacobs et al. S06
+version 2](../SOURCES.md#s06-depth-and-posture) files. In the archive's
+Files list download these individual MATLAB files into `$D/S06`.
+
+```text
+sw14_106aprh10.mat  sw14_114bprh10.mat  sw14_119aprh10.mat
+sw15_061bprh10.mat  sw15_078aprh10.mat  sw15_085aprh10.mat  sw15_090aprh10.mat
+```
+
+From the repository root, with `D` set as above, use a clean Python 3.13
+environment. Tested with 3.13.14. The script verifies all eight files against
+[inputs.sha256](inputs.sha256). No manual event selection is required.
+
+```sh
+python3.13 -m venv .venv
+.venv/bin/python -m pip install numpy==2.4.6 scipy==1.15.3
+.venv/bin/python -I experiments/acceleration.py "$D" --events
+```
+
+Expect **376 forecasts, 64 fast, 26 helped**. On fast openings the mean
+squared log errors are **0.399618** for prior movement and activity,
+**0.428788** for the 25% increase and **0.399056** for the learned effect.
+The first rotation upper tail is **0.5086**. The two subsequent rotations
+challenge subsets on the same dates. Omit `--events` to hide the individual
+rows. Each row gives the S01 locator (header is row one), fast status, absence
+of nearby competing marks, whether all four gaps reach 15 ms, the recent to
+earlier activity ratio, observed log activity, three log forecasts and gain.
+Negative gain marks a loss. This reconstructs the test given the published
+role labels, processed sensors and W02 release cutoffs.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
