@@ -34,6 +34,8 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #5](https://github.com/DenisSergeevitch/whales2human/pull/5) | [T02 / #5](theories/failed/latest-gap.md) | Reuse [S01](#s01-dominica-dialogues) development dialogues and [S04](#s04-may-recordings) first worksheets from [W03](discoveries/paired-starts.md) sources. Score successive first gaps by local focal role, including alternate views and a disputed-sheet check. [Correction](theories/failed/latest-gap.md#checking-both-tags) checks complete gap vectors on both tags before choosing a view. May unchanged. No new external data. |
 | 2026-12-20 | @TeaOwl [#61](https://github.com/DenisSergeevitch/whales2human/pull/61) | [T02](theories/failed/gap-change.md) | Reused [S01](#s01-dominica-dialogues) launch dialogues on March 2 and 26, 2015. Grouped local roles by recording, screened onset times and durations, compared changes between the first two gaps. On the other five development dates used all gaps to screen cross-tag matches and checked role assignments. |
 | 2026-12-20 | @TeaOwl [#74](https://github.com/DenisSergeevitch/whales2human/pull/74) | [T02 Hawaii pace](theories/current/hawaii-pace.md) | Reused [S08](#s08-hawaiian-array), all three October minutes from [F01](theories/failed/rapid-invitation.md#hawaii) and three July minutes from [#55](experiments/pacific-arrival.sha256). No independent encounters added. Measured delays, assigned paths and compared periods. |
+| 2026-12-20 | @TeaOwl [#100](https://github.com/DenisSergeevitch/whales2human/pull/100) | [T01 buzz depth](theories/failed/buzz-depth.md) | [S23](#s23-norway-sonar-states) minute-level depth and buzz bins, [S95T](#s95t-norway-deployment-clocks) relative alignment of 199a/b/c. Reuse from [#95](https://github.com/DenisSergeevitch/whales2human/pull/95) for a two-minute movement forecast. |
+| 2026-12-20 | @TeaOwl [#100](https://github.com/DenisSergeevitch/whales2human/pull/100) | [T01 hour check](theories/failed/buzz-depth.md#hour-labels) | Reuse S23 and S95T above. Shift all starts by -7200 s following [#148](https://github.com/DenisSergeevitch/whales2human/pull/148) and [#157](https://github.com/DenisSergeevitch/whales2human/pull/157). No additional data. |
 | 2026-12-20 | @TeaOwl [#121](https://github.com/DenisSergeevitch/whales2human/pull/121) | [T01 pursuit gap](theories/current/pursuit-gap.md) | Reuse from [#101](https://github.com/DenisSergeevitch/whales2human/pull/101). [S101B](#s101b-buzz-tables) peak rate, timing, mean depth and vertical velocity. [S101T](#s101t-paired-tag-times) overlap and trial windows. |
 | 2026-12-20 | @TeaOwl [#121](https://github.com/DenisSergeevitch/whales2human/pull/121) | [T01 pursuit gap correction](theories/current/pursuit-gap.md#recording-origin-results) | [S148M](#s148m-norwegian-minute-records) via #148. Apply four published clock differences to S101B elapsed times and audit cue order. |
 
@@ -186,13 +188,11 @@ for buoy tracks and pressure. Timing alignment, filtering, path
 matching and comparisons are our reanalysis. No positions, audio
 or annotation tables included.
 ## S101B Buzz tables
-
 Saana Isojunno and Patrick J. O. Miller (2018).
 [Movement and Biosonar Behavior During Prey Encounters Indicate That Male Sperm Whales Switch Foraging Strategy With Depth](https://doi.org/10.3389/fevo.2018.00200).
 Credit the field teams including 3S for collection and the authors for
 annotations, click detection, filtering and movement estimates. Article
 CC BY. No separate data license assumed. No archive contents bundled.
-
 - [Data Sheet 1](https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1)
   SHA-256 `2b11e1a81e552916a49a3a494ad588dddaa992a8d728b25bd2f1cdc9897b7be5`.
   [Pursuit gap](theories/current/pursuit-gap.md) uses coarse-filtered
@@ -201,9 +201,7 @@ CC BY. No separate data license assumed. No archive contents bundled.
 - [Supplementary Table 2](https://public-pages-files-2025.frontiersin.org/articles/417124/file/Table_2.DOCX/417124_supplementary-materials_tables_2_docx/1)
   SHA-256 `2e9516dfbd40c5e72aff419fd97e84b04e7912011ead343e02e344986551b0c1`.
   Used timing, rate, movement and filtering definitions.
-
 ## S101T Paired tag times
-
 Frans-Peter Lam and the 3S team credited in the
 [3S-2017 cruise report](https://publications.tno.nl/publication/34627071/pohdo8/TNO-2018-R10958.pdf),
 TNO 2018 R10958, SHA-256
@@ -211,7 +209,6 @@ TNO 2018 R10958, SHA-256
 Tables 3.7 and 3.8 give attachment, release and trial times for the
 July 1 and 5 pairs. Read compact HH:MMSS as UTC. TNO copyright,
 all rights reserved. Report linked only.
-
 ## S23 Norway sonar states
 
 **Saana Isojunno, Charlotte Curé, Petter H. Kvadsheim, Frans-Peter
