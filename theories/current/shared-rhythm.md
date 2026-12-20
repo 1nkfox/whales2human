@@ -4,6 +4,12 @@
 
 In [W03](../../discoveries/paired-starts.md), both voices sometimes began the new pattern before the first new gap was complete. A pair could share a schedule, each continuing its own rhythm. [Rapid repetition alone](../failed/rapid-invitation.md) failed to distinguish the two explanations.
 
+[A related first-gap forecast](../failed/latest-gap.md) lost to the last opening assigned to the wearer. Whether both voices will change together remains open.
+
+A [five-click forecast](../failed/recipient-pace.md) on the Dominica development dates lost to repeating the wearer's own pace. Both W03 Dominica pairs already had wearer clicks by that cutoff. A forecast of the joint switch needs an earlier decision.
+
+The [two-tag check](../failed/recipient-pace.md#can-we-check-who-made-all-three-calls) found five candidate turns within 22 seconds on 2015-04-01. The two animals were already descending. A new test needs multiple encounters and motion history for both animals.
+
 ## Proposed test
 
 1. Choose a new encounter with independent evidence for two callers. Identify tracks by direction, waveform or tags, without using the timing match you want to test.
@@ -12,6 +18,19 @@ In [W03](../../discoveries/paired-starts.md), both voices sometimes began the ne
 4. Score timing error and the actual joint pattern separately. Rotate whole outcomes within comparable stretches. Publish denominators, ordinary repeats, missed entries and uncertain assignments. Resolve missing clicks on the waveform without dropping mistakes.
 
 **A decisive failure** would be that the paired forecast only helps after the second voice has started, or loses to the second caller's own clock on new dates. A success must survive plausible alternative source assignments and a different encounter.
+
+## Exploratory switch forecast
+
+[PR #16](https://github.com/DenisSergeevitch/whales2human/pull/16) tests whether
+a split opening predicts the wearer's next opening after a regular call. In the
+seven usable development cases, there were no switches. The
+[one match among earlier starts](split-switch.md#had-the-return-already-started)
+began 569 ms before click five arrived. A broader history-adjusted
+forecast gained only 0.00116 Brier points over the comparison, with insufficient
+support across dates. With prior movement included, the cue increased
+error by 0.00093 on 102 covered returns. In [five overlapping repeats](split-switch.md#could-the-fifth-click-guide-a-call-already-in-progress)
+the first short gap ended before the other voice's fifth arrival. The original
+joint-change question still needs independent paired-tag encounters.
 
 [Inputs and credit](../../SOURCES.md) · [Log](../../LOG.md) · [Participation rules](../../AGENTS.md)
 
@@ -22,3 +41,11 @@ The [Hawaii sonar test](pacific-arrival.md) found four close forecasts in a sing
 A [quick second click test](paired-opening.md) at the next start missed the development support floor. Even an apparent gain at that time would leave the earlier decision to enter unresolved.
 
 The [bottom pressure test](bottom-pressure.md) found two apparent breaks that depended on peak selection. Independent pulse marks remain essential.
+
+The [short lead test](close-lead.md) isolated only two close pairs with human species marks. Its January order reversal failed a waveform check.
+
+The [Bahamas echo check](bahamas-echo.md) found two late peaks that each fit two candidate tracks. No pair passed the assignment test.
+
+Off [Guadeloupe](guadeloupe.md), 74 regular windows yielded no recent pair with disjoint arrivals. A single mark entered five windows.
+
+The [return clock](return-clock.md) tested time until the next marked start. It missed two criteria and leaves the joint pattern question open.
