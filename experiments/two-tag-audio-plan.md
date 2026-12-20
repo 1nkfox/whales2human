@@ -28,3 +28,7 @@ The workbook already has the unusual 1.725 ms value. S2B covers 7622 (X on A) an
 ## Challenge to the extra link
 
 Hiding the first mark added a15 row 14 (eight marks) and b19 row 12 (seven), both flagged focal. The projected B window beat its 20 shifts. It could be a pulse of some other call, an echo or part of the same train classified differently. Before looking at the sample-level peaks, compare each of A's eight marks shifted by the seven-click median with the strongest filtered peak within ±2 ms on B. Record sample errors and peak ranks, compare the unfiltered maximum, and measure the closest competing annotation on each file. Check whether any single tail click drives the prediction by leaving each out. Inspect ±50 ms for stronger pulses on B. Retain the label “unassigned” even if these checks agree. Do not change the worksheets.
+
+## Boundary arithmetic
+
+A replay that accumulated the same published intervals in a different order changed the broad B counts from 22,088/22,189 to 22,085/22,186. The tight search stayed empty. Use integer cross-products of sample rate and the published times in 0.1 microsecond units for the inclusive comparison. Tabular precision is not measurement accuracy.

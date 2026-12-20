@@ -38,10 +38,14 @@ def residuals(points, rate, pattern):
     """Nearest peak distance (ms) for each offset and mark."""
     if not len(points):
         return np.empty((0, len(pattern)))
-    targets = points[:, None] + pattern * rate
+    # S01 gives at most seven fractional digits for these times. Compare
+    # cross-products so a peak exactly 1 ms away is always included.
+    points = points * 10_000_000
+    ticks = np.rint(pattern * 10_000_000).astype(np.int64)
+    targets = points[:, None] + ticks * rate
     i = np.searchsorted(points, targets)
     padded = np.r_[-np.inf, points, np.inf]
-    return np.minimum(targets - padded[i], padded[i + 1] - targets) * (1000 / rate)
+    return np.minimum(targets - padded[i], padded[i + 1] - targets) / (10_000 * rate)
 
 
 def april(root, unpack):
