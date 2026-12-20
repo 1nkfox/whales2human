@@ -18,5 +18,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-189 · An identity coda brings the other whale's next coda sooner](identity-reply.md) | Adding the 1+1+3 label changed date-averaged log error by −0.0007 over seven dates (349/1,000 shuffles did as well). The fitted effect pointed the wrong way in all seven folds. The 2023 encounter was flat at +0.0002. | The recipient's own recency and pace already carry the short raw medians. Compare the same caller within one bout on paired tags. |
 | [T02 · Use the latest non-focal opening](latest-gap.md) | The update lost on both May dates. | Repeating the last role-1 gap was more accurate on every date. |
 | [T02 - Follow the other opening](gap-change.md) | Moving halfway toward the other gap change raised error on both dates. | Compare with shrinking the prior change toward zero. |
+| [T01 · Follow the buzz depth](buzz-depth.md) | Error rose by 2.85 m on one day. | Keep the opposite result on the smallest recipient sample. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
