@@ -210,8 +210,11 @@ def fit(X, y):
         eta = Z1 @ w
         ll = np.sum(np.logaddexp(0, eta) - y * eta)
         g = Z1.T @ (1 / (1 + np.exp(-eta)) - y)
-        pen = LAM * np.sum(w[1:] ** 2)
-        gp = np.concatenate([[0], 2 * LAM * w[1:]])
+        # 0.5 * LAM * sum(slope^2): the same objective as the scorer's Newton fit
+        # (gradient + LAM * w). An earlier version used LAM * sum(slope^2),
+        # i.e. twice the scorer's penalty.
+        pen = 0.5 * LAM * np.sum(w[1:] ** 2)
+        gp = np.concatenate([[0], LAM * w[1:]])
         return ll + pen, g + gp
     res = minimize(obj, np.zeros(Z1.shape[1]), jac=True, method="L-BFGS-B",
                    options=dict(maxiter=5000, gtol=1e-10))
@@ -287,7 +290,7 @@ def leakage_test(items):
 
 # ---------------- main ----------------
 def main():
-    print(f"seed={SEED}; ridge: summed log loss + {LAM}*sum(standardized slope^2), intercept unpenalized; L-BFGS-B")
+    print(f"seed={SEED}; ridge: summed log loss + 0.5*{LAM}*sum(standardized slope^2), intercept unpenalized; L-BFGS-B")
     print("dates:", {t: str(tag_date(t)) for t in DEV + TRANSFER + ABSENT})
     print(f"\nCross-view duplicates: {len(flagged)} role-1 rows flagged")
     fc = collections.Counter(rows[i]["tag"] for i in flagged)

@@ -1451,6 +1451,10 @@ Brier gain **−0.001344** (1/4 positive); pooled D **−0.0128**, 95%
 row 1), REC, first and last click times, whether any wearer click is
 *annotated* from PRE to 2 s after the coda (S01 is partial, so 1 does not
 mean the wearer was silent) and the four window outcomes. The
-second implementation prints the same counts and contrasts; its Brier gains
-differ by under 0.0001 because it uses another optimizer. Tested with Python
+second implementation prints the same counts and contrasts. It minimizes
+the same ridge objective, `log loss + 0.5 × 1.0 × Σ slope²`, with L-BFGS-B
+instead of Newton steps. Its Brier gains agree with the scorer's within
+0.000003 (date mean −0.001343). An earlier version penalized twice as hard;
+its gains differed by up to 0.0005 (date mean −0.001333). Its bootstrap
+intervals differ slightly because it uses another seed. Tested with Python
 3.12.3, NumPy 2.2.2 and SciPy 1.15.2.

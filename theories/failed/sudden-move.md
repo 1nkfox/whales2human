@@ -130,10 +130,23 @@ A separate agent wrote [sudden_move_check.py](../../experiments/sudden_move_chec
 from the plan alone, without reading the scorer. It used its own fitting
 routine (L-BFGS-B) and random seeds. It reproduced every date, flag, threshold,
 exclusion count and retained cue (391 development, 163 transfer, 242 own-coda),
-and every paired-contrast point estimate to four decimals (bootstrap intervals differ slightly with the seed). Its Brier gains agree within
-0.00008 (date mean −0.001333 vs −0.001344, 1/4 positive), and its rotation p
-was 0.704. This is a check of the calculation on the same data. It is not a
+and every paired-contrast point estimate to four decimals (bootstrap intervals differ slightly with the seed). Its Brier gains, after its
+ridge objective was aligned with the scorer's (see below), agree with the
+scorer's within 0.000003 on every score (date mean −0.001343 vs −0.001344,
+1/4 positive), and its rotation p was 0.704. This is a check of the calculation on the same data. It is not a
 replication.
+
+An earlier version of the check penalized `1.0 × Σ slope²`, twice the
+scorer's `0.5 × 1.0 × Σ slope²` (the scorer's Newton step adds `1.0 × w` to
+the gradient). The plan's "penalty 1.0" does not fix the factor of ½. With
+the doubled penalty the check reported a date mean of −0.001333 and gaps of
+up to 0.0005 on single dates (for example 0.000490 at the 99th percentile
+on 2014-04-16). This page said they agreed "within 0.00008". That held for
+the primary forecast (largest gap 0.000076) but not for the other
+forecasts. The differences came from the different penalty, not from the
+optimizer. With matched objectives, the remaining differences
+(≤ 0.000003) are consistent with L-BFGS-B stopping on its relative-reduction
+criterion. No count, contrast or scorer number changed.
 
 ### Changes after the plan
 
@@ -152,6 +165,10 @@ Each run was the same single scoring.
   tags, so the subset is now reported as "no annotated wearer click", and
   the wearer may still have vocalized. The selection rule and all numbers are
   unchanged.
+- **Checker penalty.** The independent check's ridge penalty was halved to
+  match the scorer's objective (see [Independent check](#independent-check)).
+  This is a correction to the check, not a new analysis choice. Scorer
+  results and the verdict are unchanged.
 
 ## Limits
 
