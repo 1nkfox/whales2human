@@ -73,3 +73,21 @@ the more crowded windows. No biological identity claim.
    tag and REC 9999 times, seed 386. Check excluding the dominant
    2 March date from training and scoring. Independently rebuild
    the main decisions and results from source.
+
+## File details before scoring
+
+The parent pads missing ICI fields with zero. Preserve that for
+the audit only. In primary and strict samples reject the entire
+REC if any coda has missing, nonpositive or unavailable required
+gaps. No artificial completions. Preserve original duplicate
+masking across views before rejection. A simultaneous competing
+wearer start at the issue time vetoes the case. Apply the parent's
+overlap screen and also exclude an ongoing wearer coda if it
+started earlier than C. No skipping the first completion for W
+because its pulse spacing is ambiguous. In first-eligible mode
+choose after the voice and history screens but before inspecting
+the target block or response. Equal-W scoring uses the original
+all-cue timing forecasts and weights each known case by inverse
+multiplicity of W within date. For the check dropping 2 March
+exclude it from both the fit and evaluation. Shuffle flags on
+known first decisions, leaving the timing fit fixed.
