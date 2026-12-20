@@ -59,3 +59,7 @@ Run exactly, with `D` the external input root and raw files outside the reposito
 ```sh
 python3.12 -I experiments/next_role_transfer.py "$D/S01/sperm-whale-dialogues.csv" "$D/S04"
 ```
+
+## Header correction · 2026-12-20, after one diagnostic pilot and before batch scoring
+
+The literal header check in [ee88366](https://github.com/ilyavyukhin/whales2human/commit/ee88366) would reject all 27 hash-verified files. A separate header-only read confirmed identical outer spaces on the first, third and fifth labels in every workbook. Strip only leading and trailing whitespace from each of the five header cells before exact comparison. Keep every other rule and the original file hashes. The independent diagnostic pilot had already examined `sw140b_Coda_11:10→11` (other role next) using this normalization. Keep that case in the exploratory transfer and disclose this exposure. No outcome informed a threshold or panel change.
