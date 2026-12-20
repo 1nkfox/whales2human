@@ -1,5 +1,5 @@
 """Usage: python3 -I experiments/identified_floor.py DATA_DIR
-       [--counts | --power | --confirm | --sensitivity | --cases]
+       [--counts | --power | --confirm | --sensitivity | --cases | --audit]
 
 Inputs: the frozen S19A CSV and, for confirmation or counts when present,
 S04 XLS worksheets under DATA_DIR. SHA-256 digests are checked before parsing.
@@ -89,14 +89,14 @@ def read_s19a(directory, tags, *, report_notes=False):
     return records
 
 
-def read_s04(directory):
+def read_s04(directory, skip=()):
     import xlrd
 
     manifest = Path(__file__).with_name("inputs.sha256").read_text().splitlines()
     hashes = {name: digest for digest, name in (line.split() for line in manifest if "  S04/" in line)}
     records = {tag: {} for tag in S04_RECS}
     for tag, numbers in S04_RECS.items():
-        for number in numbers:
+        for number in (n for n in numbers if (tag, n) not in skip):
             name = f"S04/{tag}_Coda_{number}.xls"
             path = directory / name
             verify(path, hashes[name])
@@ -135,7 +135,7 @@ class Cue:
 
 
 def collect(records, tags, direction, *, counts_only=False, full_history=False,
-            pooled=False, outcome_blind=False):
+            pooled=False, outcome_blind=False, censor_fix=False, skip_rows=frozenset()):
     rows = []
     for tag, date in tags.items():
         recs = records[tag]
@@ -170,6 +170,9 @@ def collect(records, tags, direction, *, counts_only=False, full_history=False,
                 if end + 10 > starts[-1]:
                     counts["no_coverage"] += 1
                     continue
+                if (tag, event.row) in skip_rows:
+                    counts["disputed"] += 1
+                    continue
                 cutoff = start - 30
                 if full_history and cutoff < starts[0]:
                     continue
@@ -179,8 +182,14 @@ def collect(records, tags, direction, *, counts_only=False, full_history=False,
                 caller = callers[0 if pooled else event.role]
                 value = bisect_left(caller, start) - bisect_left(caller, cutoff)
                 listener_count = before - bisect_left(listeners, cutoff)
-                since = min(60, start - listeners[before - 1]) if before else 60
-                baseline = [math.log1p(since), listener_count]
+                elapsed = min(60, start - starts[0])
+                if censor_fix:
+                    # Audit after scoring: no earlier listener coda means "unknown since", not 60 s.
+                    since = min(60, start - listeners[before - 1]) if before else elapsed
+                    baseline = [math.log1p(since), listener_count, int(before > 0), math.log1p(elapsed)]
+                else:
+                    since = min(60, start - listeners[before - 1]) if before else 60
+                    baseline = [math.log1p(since), listener_count]
                 if direction == "D1" and not pooled:
                     baseline.append(bisect_left(starts, start) - bisect_left(starts, cutoff) - value - listener_count)
                 group = click_class(event.clicks)
@@ -375,16 +384,19 @@ def power(rows, dates, direction):
     print(f"{direction} power elapsed={time.perf_counter() - started:.2f}s")
 
 
-def confirm(dev, validation, dates, direction):
-    print(f"{direction} confirmation")
+def confirm(dev, validation, dates, direction, *, audit=False):
+    if not audit:
+        print(f"{direction} confirmation")
     scorable = []
     for date, mask in dates_and_masks(validation, dates):
         n = np.count_nonzero(mask)
         if n >= 10:
             scorable.append(date)
-        else:
+        elif not audit:
             print(f"  {date}: n={n} unscorable (<10)")
     if not scorable:
+        if audit:
+            return "confirmation: no scorable dates"
         print("  positive=0/0 verdict=fail (no scorable dates)")
         return False
     validation = [row for row in validation if row.date in scorable]
@@ -407,7 +419,8 @@ def confirm(dev, validation, dates, direction):
     for date, mask in masks:
         y = ytest[mask]
         base, enhanced = brier(base_prob[mask], y), brier(cue_prob[mask], y)
-        print_date(date, y, base, enhanced)
+        if not audit:
+            print_date(date, y, base, enhanced)
         baseline.append(base)
         gains.append(base - enhanced)
     gain, positive = np.mean(gains), np.count_nonzero(np.array(gains) > 0)
@@ -419,6 +432,14 @@ def confirm(dev, validation, dates, direction):
         exceeded += np.count_nonzero(shuffled_gains >= gain)
     p = (1 + exceeded) / 1001
     passed = gain > 0 and 2 * positive > len(scorable) and p <= ALPHA
+    if audit:
+        # Outcomes drawn from the frozen baseline: a null in which the cue carries nothing.
+        draws = np.random.default_rng(SEED).random((1000, len(ytest))) < base_prob
+        null = np.mean([brier(base_prob[mask], draws[:, mask]) - brier(cue_prob[mask], draws[:, mask])
+                        for _, mask in masks], axis=0)
+        bernoulli = (1 + np.count_nonzero(null >= gain)) / 1001
+        return (f"confirmation gain={gain:.6f} positive={positive}/{len(scorable)} "
+                f"shuffle p={p:.6f} baseline-Bernoulli p={bernoulli:.6f} cues={len(ytest)}")
     print(f"  equal-date gain={gain:.6f} positive={positive}/{len(scorable)} "
           f"shuffle p={p:.6f} verdict={'pass' if passed else 'fail'}")
     return passed
@@ -454,6 +475,62 @@ def sensitivity(records, tags, direction, label, **options):
           f"positive={np.count_nonzero(gains > 0)}/{len(gains)} coefficient={study.coefficient(y):.6f}{note}")
 
 
+def duplicated_wearer_rows(directory):
+    """Development wearer codas that also carry the wearer flag on a same-date tag.
+
+    A match has equal click count and every gap within 1 ms; the pair's clock offset is
+    the modal 0.1 s offset of all matches, and matches within 0.5 s of it count.
+    """
+    paired = {"sw106a": ("sw106b",), "sw119a": ("sw119b",), "sw078a": ("sw078b", "sw078c"),
+              "sw090a": ("sw090b",)}
+    wanted = {*paired, *(t for ts in paired.values() for t in ts)}
+    wearer = defaultdict(list)
+    with (directory / S19A).open(newline="", encoding="utf-8-sig") as handle:
+        for number, row in enumerate(csv.DictReader(handle), 2):
+            if row["Tag"] in wanted and row["Whale"] == "1":
+                gaps = tuple(float(row[f"ICI{i}"] or "nan") for i in range(1, min(int(row["nClicks"]), 41)))
+                wearer[row["Tag"]].append((float(row["TsTo"]), number, gaps))
+    rows = set()
+    for tag, partners in paired.items():
+        for partner in partners:
+            matches = [(b[0] - a[0], a[1]) for a in wearer[tag] for b in wearer[partner]
+                       if len(a[2]) >= 2 and len(a[2]) == len(b[2])
+                       and all(abs(x - y) <= 0.001 for x, y in zip(a[2], b[2]))]
+            if not matches:
+                continue
+            offset, count = Counter(round(d, 1) for d, _ in matches).most_common(1)[0]
+            hits = {number for d, number in matches if abs(d - offset) <= 0.5}
+            print(f"audit duplicates {tag}/{partner}: offset={offset:.1f}s matches={count} rows={len(hits)}")
+            rows |= {(tag, number) for number in hits}
+    return frozenset(rows)
+
+
+def audit(directory):
+    """Post-scoring audit; not part of the frozen plan."""
+    tags = {**DEVELOPMENT, **CONFIRMATION}
+    records = read_s19a(directory, tags)
+    records.update(read_s04(directory))
+    clean = read_s19a(directory, tags)
+    clean.update(read_s04(directory, skip={("sw143a", 8)}))
+    disputed = duplicated_wearer_rows(directory)
+    dates = {**CONFIRMATION, **S04_DATES}
+    variants = (("original", records, {}),
+                ("censor fix", records, {"censor_fix": True}),
+                ("30 s history both splits", records, {"full_history": True}),
+                ("clean assignments", clean, {"skip_rows": disputed}),
+                ("censor fix + clean", clean, {"censor_fix": True, "skip_rows": disputed}))
+    for label, data, options in variants:
+        for direction in DIRECTIONS:
+            dev = collect(data, DEVELOPMENT, direction, **options)
+            y = outcomes(dev)
+            study = Lodo(dev, {row.date for row in dev})
+            gains = study.baseline_scores(y) - study.cue_scores(study.cue, y)
+            result = confirm(dev, collect(data, dates, direction, **options), dates.values(), direction, audit=True)
+            print(f"audit {label} {direction}: development gain={gains.mean():.6f} "
+                  f"positive={np.count_nonzero(gains > 0)}/{len(gains)} coefficient={study.coefficient(y):.6f} "
+                  f"cues={len(dev)} | {result}")
+
+
 def cases(rows):
     threshold = np.percentile([row.value for row in rows], 90)
     print(f"D1 development counterexamples: cue >= {threshold:.6f}")
@@ -468,9 +545,11 @@ def main():
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("data_dir", type=Path)
     modes = parser.add_mutually_exclusive_group()
-    for mode in ("counts", "power", "confirm", "sensitivity", "cases"):
+    for mode in ("counts", "power", "confirm", "sensitivity", "cases", "audit"):
         modes.add_argument(f"--{mode}", action="store_true")
     args = parser.parse_args()
+    if args.audit:
+        return audit(args.data_dir)
     alt = {ALTERNATES.get(tag, tag): date for tag, date in DEVELOPMENT.items()}
     tags = dict(DEVELOPMENT)
     if args.counts or args.confirm:

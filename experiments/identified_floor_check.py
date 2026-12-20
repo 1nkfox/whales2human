@@ -3,6 +3,7 @@
 import argparse
 import csv
 import hashlib
+from collections import Counter, defaultdict
 from pathlib import Path
 from typing import NamedTuple
 
@@ -26,6 +27,10 @@ S04_SELECTION = {
     "2018-05-23": ("sw143a", range(1, 10)),
 }
 CLICK_DUMMIES = np.eye(5)
+DUPLICATE_PAIRS = (
+    ("sw119a", "sw119b"), ("sw090a", "sw090b"), ("sw106a", "sw106b"),
+    ("sw078a", "sw078b"), ("sw078a", "sw078c"),
+)
 
 
 class Coda(NamedTuple):
@@ -50,21 +55,46 @@ def verify(path, expected):
         raise ValueError(f"SHA-256 mismatch: {path.name}")
 
 
-def read_s19a(path):
+def read_s19a(path, assignments=None):
     tag_date = DEVELOPMENT | CONFIRMATION
     recordings = {date: {} for date in tag_date.values()}
+    match_tags = {tag for pair in DUPLICATE_PAIRS for tag in pair} if assignments is not None else set()
     with path.open(encoding="utf-8-sig", newline="") as source:
         for row in csv.DictReader(source):
-            if row["Tag"] not in tag_date:
+            tag = row["Tag"]
+            if tag not in tag_date and not (tag in match_tags and row["Whale"] == "1"):
                 continue
-            date = tag_date[row["Tag"]]
             clicks = int(float(row["nClicks"]))
             # A truncated coda is not a cue, but its available gaps give its annotated end.
             cells = (row[f"ICI{k}"].strip() for k in range(1, min(clicks, 41)))
             gaps = [np.nan if value in ("", "NA") else float(value) for value in cells]
             coda = make_coda(float(row["TsTo"]), row["Whale"], clicks, gaps)
-            recordings[date].setdefault(row["REC"], []).append(coda)
+            if tag in match_tags and coda.role == "1":
+                assignments[tag][clicks].append((coda, np.asarray(gaps)))
+            if tag in tag_date:
+                recordings[tag_date[tag]].setdefault(row["REC"], []).append(coda)
     return recordings
+
+
+def disputed_assignments(assignments):
+    disputed = set()
+    for primary, partner in DUPLICATE_PAIRS:
+        matches = []
+        for clicks, rows in assignments[primary].items():
+            other = assignments[partner].get(clicks)
+            if not other:
+                continue
+            other_gaps = np.asarray([gaps for _, gaps in other])
+            for coda, gaps in rows:
+                for j in np.flatnonzero(np.all(np.abs(other_gaps - gaps) <= 0.001, axis=1)):
+                    matches.append((coda, other[j][0].start - coda.start))
+        offsets = Counter(round(offset, 1) for _, offset in matches)
+        modal = offsets.most_common(1)[0][0] if offsets else None
+        retained = {id(coda) for coda, offset in matches if abs(offset - modal) <= 0.5}
+        disputed.update(retained)
+        print(f"S19A {primary}/{partner}: candidate_matches={len(matches)} "
+              f"modal_offset_s={modal if modal is not None else 'NA'} matched_rows={len(retained)}")
+    return disputed
 
 
 def read_s04(data_dir):
@@ -103,7 +133,8 @@ def read_s04(data_dir):
     return recordings
 
 
-def extract(starts, roles, clicks, durations, valid, d1):
+def extract(starts, roles, clicks, durations, valid, d1, *, censor=False, full_history=False,
+            disputed=None):
     wearer = roles == "1"
     listener = wearer if d1 else ~wearer
     listener_starts = starts[listener]
@@ -112,7 +143,7 @@ def extract(starts, roles, clicks, durations, valid, d1):
     # A coda with an unknown end still counts as a start, but cannot establish overlap.
     prior_max_end = np.maximum.accumulate(np.r_[-np.inf, np.where(np.isnan(listener_ends), -np.inf, listener_ends)])
     callers = np.unique(roles[~wearer]) if d1 else ("1",)
-    excluded = np.zeros(3, dtype=int)
+    excluded = np.zeros(3 + (disputed is not None) + full_history, dtype=int)
     batches = []
     for role in callers:
         caller = roles == role
@@ -130,6 +161,13 @@ def extract(starts, roles, clicks, durations, valid, d1):
         excluded[1] += np.count_nonzero(busy)
         excluded[2] += np.count_nonzero(~busy & without_coverage)
         keep = ~(busy | without_coverage)
+        if disputed is not None:
+            excluded[3] += np.count_nonzero(keep & disputed[cues])
+            keep &= ~disputed[cues]
+        if full_history:
+            short_history = start - 30 < starts[0]
+            excluded[-1] += np.count_nonzero(keep & short_history)
+            keep &= ~short_history
         cues, start, end = cues[keep], start[keep], end[keep]
         if not len(cues):
             continue
@@ -138,7 +176,13 @@ def extract(starts, roles, clicks, durations, valid, d1):
         listener_count = before - listener_starts.searchsorted(oldest)
         caller_starts = starts[caller]
         cue_count = caller_starts.searchsorted(start) - caller_starts.searchsorted(oldest)
-        history = [np.log1p(np.minimum(60, start - prior_start[before])), listener_count]
+        elapsed = start - prior_start[before]
+        if censor:
+            since_first = np.minimum(60, start - starts[0])
+            elapsed = np.where(before > 0, elapsed, since_first)
+        history = [np.log1p(np.minimum(60, elapsed)), listener_count]
+        if censor:
+            history.extend((before > 0, np.log1p(since_first)))
         if d1:
             all_count = starts.searchsorted(start) - starts.searchsorted(oldest)
             history.append(all_count - listener_count - cue_count)
@@ -150,19 +194,23 @@ def extract(starts, roles, clicks, durations, valid, d1):
     return batches, excluded
 
 
-def recount_date(recordings):
+def recount_date(recordings, *, censor=False, full_history=False, disputed=None):
     batches = ([], [])
-    excluded = np.zeros((2, 3), dtype=int)
+    excluded = np.zeros((2, 3 + (disputed is not None) + full_history), dtype=int)
     for codas in recordings.values():
         if not codas:
             continue
         # Stable sorts retain input row order for tied timestamps.
-        events = tuple(np.asarray(column) for column in zip(*sorted(codas, key=lambda c: c.start)))
+        ordered = sorted(codas, key=lambda c: c.start)
+        events = tuple(np.asarray(column) for column in zip(*ordered))
+        flagged = None if disputed is None else np.array([id(coda) in disputed for coda in ordered])
         for index in range(2):
-            rows, counts = extract(*events, d1=index == 0)
+            rows, counts = extract(*events, d1=index == 0, censor=censor, full_history=full_history,
+                                   disputed=(flagged if index else np.zeros_like(flagged))
+                                   if flagged is not None else None)
             batches[index].extend(rows)
             excluded[index] += counts
-    return tuple((np.concatenate(rows) if rows else np.empty((0, 11 - index)), excluded[index])
+    return tuple((np.concatenate(rows) if rows else np.empty((0, 11 - index + 2 * censor)), excluded[index])
                  for index, rows in enumerate(batches))
 
 
@@ -200,9 +248,13 @@ def fit_pair(rows):
     return tuple(fit(rows[:, :stop], rows[:, -1]) for stop in (-2, -1))
 
 
-def briers(models, rows):
-    return tuple(np.mean((sigmoid(design(rows[:, :len(mean)], mean, scale) @ coef) - rows[:, -1]) ** 2)
+def probabilities(models, rows):
+    return tuple(sigmoid(design(rows[:, :len(mean)], mean, scale) @ coef)
                  for mean, scale, coef in models)
+
+
+def briers(models, rows):
+    return tuple(np.mean((p - rows[:, -1]) ** 2) for p in probabilities(models, rows))
 
 
 def date_score(models, rows):
@@ -216,42 +268,98 @@ def summary(gains):
     return f"equal_date_gain={average} positives={sum(gain > 0 for gain in gains)}/{len(gains)}"
 
 
-def report(direction, dates):
+def bernoulli_p(models, rows_by_date, observed):
+    baseline, cue = probabilities(models, np.concatenate(rows_by_date))
+    draws = np.random.default_rng(20261220).random((1000, len(baseline))) < baseline
+    boundaries = np.cumsum([len(rows) for rows in rows_by_date])[:-1]
+    base_briers = np.split((baseline - draws) ** 2, boundaries, axis=1)
+    cue_briers = np.split((cue - draws) ** 2, boundaries, axis=1)
+    equal_date = np.mean([b.mean(axis=1) - c.mean(axis=1) for b, c in zip(base_briers, cue_briers)], axis=0)
+    return (1 + np.count_nonzero(equal_date >= observed)) / 1001
+
+
+def report(direction, dates, *, audit=False, clean=False):
     dev_dates = tuple(DEVELOPMENT.values())
     dev_rows = [dates[date][0] for date in dev_dates]
-    print(f"D{direction} development")
+    if not audit:
+        print(f"D{direction} development")
     gains = []
     for i, (date, rows) in enumerate(zip(dev_dates, dev_rows)):
         if not len(rows):
+            if audit:
+                continue
             raise ValueError(f"D{direction} has no eligible development cues on {date}")
         train = np.concatenate(dev_rows[:i] + dev_rows[i + 1:])
         score, gain = date_score(fit_pair(train), rows)
         gains.append(gain)
-        invalid, busy, no_coverage = dates[date][1]
-        print(f"{date} n={len(rows)} invalid={invalid} busy={busy} no_coverage={no_coverage} "
-              f"y1={int(rows[:, -1].sum())} {score}")
+        if not audit:
+            invalid, busy, no_coverage = dates[date][1]
+            print(f"{date} n={len(rows)} invalid={invalid} busy={busy} no_coverage={no_coverage} "
+                  f"y1={int(rows[:, -1].sum())} {score}")
     pooled = fit_pair(np.concatenate(dev_rows))
-    print(f"Development {summary(gains)} pooled_cue_coef={pooled[1][2][-1]:.6f}")
+    development = f"Development {summary(gains)} pooled_cue_coef={pooled[1][2][-1]:.6f}"
+    if audit:
+        development = f"D{direction} {development} n={sum(map(len, dev_rows))}"
+        if clean:
+            development += f" disputed={sum(dates[date][1][3] for date in dev_dates)}"
+    print(development)
 
-    print(f"D{direction} confirmation")
+    if not audit:
+        print(f"D{direction} confirmation")
     gains = []
+    scorable = []
     for date in (*CONFIRMATION.values(), *S04_SELECTION):
         rows = dates[date][0]
         counts = f"{date} n={len(rows)} y1={int(rows[:, -1].sum())}"
         if len(rows) < 10:
-            print(f"{counts} unscored (n < 10)")
+            if not audit:
+                print(f"{counts} unscored (n < 10)")
             continue
         score, gain = date_score(pooled, rows)
         gains.append(gain)
-        print(f"{counts} {score}")
-    print(f"Confirmation {summary(gains)}")
+        if audit:
+            scorable.append(rows)
+        else:
+            print(f"{counts} {score}")
+    confirmation = f"Confirmation {summary(gains)}"
+    if audit:
+        p = f"{bernoulli_p(pooled, scorable, np.mean(gains)):.6f}" if scorable else "NA"
+        confirmation = f"D{direction} {confirmation} n={sum(map(len, scorable))} baseline_bernoulli_p={p}"
+    print(confirmation)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data_dir", type=Path, metavar="DATA_DIR")
-    data_dir = parser.parse_args().data_dir
+    parser.add_argument("--audit", action="store_true", help="run robustness variants")
+    args = parser.parse_args()
+    data_dir = args.data_dir
     verify(data_dir / S19A, S19A_HASH)
+    if args.audit:
+        assignments = defaultdict(lambda: defaultdict(list))
+        s19a = read_s19a(data_dir / S19A, assignments)
+        disputed = disputed_assignments(assignments)
+        original_s04 = read_s04(data_dir)
+        clean_s04 = {
+            date: {rec: codas for rec, codas in recs.items() if rec != "S04/sw143a_Coda_8.xls"}
+            for date, recs in original_s04.items()
+        }
+        for name, censor, full_history, clean in (
+            ("original", False, False, False),
+            ("censor fix", True, False, False),
+            ("30 s history both splits", False, True, False),
+            ("clean assignments", False, False, True),
+            ("censor fix + clean", True, False, True),
+        ):
+            print(f"\n{name}")
+            recordings = s19a | (clean_s04 if clean else original_s04)
+            dates = {date: recount_date(recs, censor=censor, full_history=full_history,
+                                        disputed=disputed if clean else None)
+                     for date, recs in recordings.items()}
+            for index in range(2):
+                report(index + 1, {date: counts[index] for date, counts in dates.items()},
+                       audit=True, clean=clean)
+        return
     recordings = read_s19a(data_dir / S19A)
     recordings.update(read_s04(data_dir))
     dates = {date: recount_date(recs) for date, recs in recordings.items()}
