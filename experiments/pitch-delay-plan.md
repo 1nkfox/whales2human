@@ -134,3 +134,13 @@ seen. Keep the primary rule unchanged.
   the offset by +30 s for decoys. This uses later marks only to audit
   source attribution. No new sensor files. A second tag can still
   reflect the same assignment error. Keep all dates and misses visible.
+
+## Last development check
+
+With the lower limit at .15 Hz the ordinary forecast outscored the
+delayed one on all seven development dates. 65/213 fits moved below
+.20 Hz. On 119b the gain reversed from +.297249 to −.031960. The
+two-tag check gave 18 cases on two days with opposite signs. Before
+revealing 103a show the extended fit in those same linked cases and
+repeat the known delay check under the extended fit. Report this
+alongside the original fixed test regardless of the transfer result.

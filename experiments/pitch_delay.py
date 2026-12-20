@@ -5,6 +5,7 @@ import hashlib
 from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from decimal import Decimal
 from functools import lru_cache
 from itertools import product
 from math import atan2, cos, log2, pi, sin
@@ -22,7 +23,8 @@ DAYS = {"106a": ("2014-04-16", 30655), "114b": ("2014-04-24", 23390),
         "090b": ("2015-03-31", 32485), "103a": ("2016-04-12", None)}
 NS, TICK = 10**9, 10**8
 LAGS = np.arange(-5, 6)  # 100 ms units
-FREQ = np.arange(20, 41) / 100
+FREQ = np.arange(15, 41) / 100  # primary starts at index 5
+PARTNERS = {"106a": ["106b"], "119b": ["119a"], "078a": ["078b", "078c"], "090b": ["090a"]}
 
 
 def checked(root, name):
@@ -43,7 +45,7 @@ class Call:
     focal: bool
     t: int
     marks: list
-    ipi: float | None
+    ipi: Decimal | None
     short: bool
 
 
@@ -61,12 +63,46 @@ def read_calls(root, tags):
                 if not gap > 0:
                     break
                 marks.append(marks[-1] + round(gap*NS))
-            pulses = [float(r[f"IPI{j}"] or 0) for j in range(1, 41)]
+            pulses = [Decimal(r[f"IPI{j}"] or 0) for j in range(1, 41)]
             valid = [v for v in pulses if 0 < v < 10]
             ipi = median(valid) if len(valid) >= 3 else None
             data[tag].append(Call(i, r["REC"], float(r["Focal"]) == 1, marks[0],
                                   marks, ipi, len(marks) < n))
     return data
+
+
+def linked(rows, partners, details):
+    """Audit the original local assignments after scoring. Never pool tag views."""
+    matches = set()
+    decoys = set()
+    for tag, others in partners.items():
+        pairs = []
+        for b in rows:
+            if b.short or len(b.marks) < 3:
+                continue
+            gaps = np.diff(b.marks)
+            for a in others:
+                if a.short or len(a.marks) != len(b.marks):
+                    continue
+                if max(abs(gaps - np.diff(a.marks))) < 2_000_000:
+                    pairs.append((a.t-b.t, b.row, a.row, a.focal))
+        pairs.sort()
+        offsets = [p[0] for p in pairs]
+        windows = [offsets[i:bisect_right(offsets, t+2*NS)] for i, t in enumerate(offsets)]
+        best = max(windows, key=len, default=[])
+        print("offset", tag, len(best), median(best)/NS if len(best) >= 5 else "-")
+        if len(best) < 5:
+            continue
+        for shift, keep in [(0, matches), (30*NS, decoys)]:
+            near = [p for p in pairs if abs(p[0]-median(best)-shift) <= NS]
+            left = Counter(p[1] for p in near)
+            right = Counter(p[2] for p in near)
+            for _, b, a, focal in near:
+                if focal and left[b] == right[a] == 1:
+                    keep.add(b)
+                    if details:
+                        print("link", tag, shift//NS, b, a)
+    return matches, decoys
 
 
 def detrend(x):
@@ -112,11 +148,11 @@ class Cycle:
         return (templates @ actual) / (norm * np.linalg.norm(templates, axis=1))
 
 
-def cycle(k, pitch, depth):
+def cycle(k, pitch, depth, first=5):
     y = detrend(pitch[k-119:k+1])
     coeff = INVERSE @ y
     errors = ((y - np.einsum("ij,ijk->ik", coeff, BASIS))**2).sum(axis=1)
-    j = np.argmin(errors)
+    j = first + np.argmin(errors[first:])
     a, b = coeff[j]
     fraction = 1 - errors[j]/(y@y) if y@y > 1e-20 else 0
     return Cycle(k, FREQ[j], atan2(-b, a), np.hypot(a, b), fraction,
@@ -133,6 +169,8 @@ class Result:
     ref: np.ndarray | None
     isolated: bool
     distinct: bool
+    frequency: float
+    extended: np.ndarray
 
 
 def analyze(root, tag, series, details):
@@ -210,17 +248,20 @@ def analyze(root, tag, series, details):
         ref = match(fit)
         isolated = (not other(c, c.t, c.t+NS//2)
                     and not any(a.focal and abs(a.t-c.t) <= 5*NS for a in series))
-        distinct = len(own) >= 10 and c.ipi is not None and abs(c.ipi - median(own)) > .10
+        distinct = (len(own) >= 10 and c.ipi is not None
+                    and abs(c.ipi - median(own)) > Decimal(".10"))
+        extended = cycle(k, pitch, depth, first=0)
         result = Result(tag, c.row, fit.scores(pitch), cycle(k-50, pitch, depth).scores(pitch),
                         fit.scores(pitch, 3), ref.scores(pitch) if ref else None,
-                        isolated, distinct)
+                        isolated, distinct, fit.f, extended.scores(pitch))
         results.append(result)
         if details:
             print("event", tag, c.row, k, f"{fit.f:.2f}", ref.k if ref else "-",
                   int(isolated), int(distinct), *(f"{v:.10f}" for v in
                   [result.scores[5], result.scores[8], gain(result.scores),
                    gain(result.pre), gain(result.mock)]),
-                  f"{gain(result.ref):.10f}" if ref else "-")
+                  f"{gain(result.ref):.10f}" if ref else "-",
+                  f"{extended.f:.2f}", f"{gain(result.extended):.10f}")
     print("inventory", day, tag, dict(count), "scored_recs", len(recs))
     return results
 
@@ -229,7 +270,7 @@ def gain(scores):
     return scores[8] - scores[5]
 
 
-def summarize(results):
+def summarize(results, matches, decoys):
     groups = defaultdict(list)
     for r in results:
         groups[r.tag].append(r)
@@ -271,6 +312,17 @@ def summarize(results):
     evaluate("shifted target", lambda r: gain(r.mock))
     evaluate("isolated", lambda r: gain(r.scores) if r.isolated else None)
     evaluate("distinct IPI", lambda r: gain(r.scores) if r.distinct else None)
+    evaluate("IPI without 119b", lambda r: gain(r.scores) if r.distinct and r.tag != "119b" else None)
+    evaluate("lower", lambda r: gain(r.scores) if r.frequency == .20 else None)
+    evaluate("interior", lambda r: gain(r.scores) if .20 < r.frequency < .40 else None)
+    evaluate("upper", lambda r: gain(r.scores) if r.frequency == .40 else None)
+    evaluate("extended ordinary", lambda r: r.extended[5])
+    evaluate("extended delay", lambda r: r.extended[8])
+    evaluate("extended gain", lambda r: gain(r.extended))
+    if matches is not None:
+        evaluate("linked", lambda r: gain(r.scores) if r.row in matches else None)
+        evaluate("linked IPI", lambda r: gain(r.scores) if r.row in matches and r.distinct else None)
+        evaluate("decoy", lambda r: gain(r.scores) if r.row in decoys else None)
 
 
 def main():
@@ -280,11 +332,18 @@ def main():
     parser.add_argument("--details", action="store_true")
     args = parser.parse_args()
     tags = [t for t in DAYS if (t == "103a") == args.transfer]
-    series = read_calls(args.directory, tags)
+    views = [] if args.transfer else [t for other in PARTNERS.values() for t in other]
+    series = read_calls(args.directory, tags + views)
     results = []
+    matches, decoys = set(), set()
     for tag in tags:
         results.extend(analyze(args.directory, tag, series[tag], args.details))
-    summarize(results)
+        if tag in PARTNERS:
+            partners = {t: series[t] for t in PARTNERS[tag]}
+            actual, shifted = linked(series[tag], partners, args.details)
+            matches.update(actual)
+            decoys.update(shifted)
+    summarize(results, None if args.transfer else matches, decoys)
 
 
 if __name__ == "__main__":
