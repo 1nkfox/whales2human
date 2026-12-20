@@ -277,7 +277,7 @@ def main():
     def status(cid):
         r = by_id[cid]
         if r["rec"] in NO_PUBLIC_CUT or r["rec"] not in SEGMENTS:
-            return "NO PUBLIC CUT", []
+            return "NO CUT IN COPIES CHECKED", []
         s, ev = own_status[cid]
         if s == "LOCATED" and false[r["rec"]].get(r["n"], 1.0) >= FALSE_MAX:
             return "LOCATED, UNRELIABLE", ev

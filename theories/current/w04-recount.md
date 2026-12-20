@@ -1,12 +1,12 @@
 # T-63 · Are the seven W04 transfer hits real seven-click codas?
 
-**Status: open. No target located, no clip cut, nothing counted.** The [frozen plan](../../experiments/w04-blind-recount-plan.md) is unchanged. Under its identification rule, none of the four matched cases on tapes with public cuts was located, and five of the seven hits have no public audio. Owner [@vsem-azamat](https://github.com/vsem-azamat) · [#63](https://github.com/DenisSergeevitch/whales2human/pull/63) (draft).
+**Status: open. No target located, no clip cut, nothing counted.** The [frozen plan](../../experiments/w04-blind-recount-plan.md) is unchanged. Under its identification rule, none of the four matched cases on tapes with public cuts was located, and five of the seven hits were not identified in the public audio checked. Owner [@vsem-azamat](https://github.com/vsem-azamat) · [#63](https://github.com/DenisSergeevitch/whales2human/pull/63) (draft).
 
 **Question.** [#28](https://github.com/DenisSergeevitch/whales2human/pull/28) scored the frozen [W04](../../discoveries/fourth-click.md) rule on Caribbean encounters outside the published W04 comparison ([Vachon et al. 2022](../../SOURCES.md#s28v-eastern-caribbean-codas)). **7 of 19** matched sharp openings reached seven clicks, against **0.33 expected** from mild peers. Each of those seven is a row in an annotation table, with 7–10 annotated clicks. Are they single codas of at least seven clicks from one caller? A row could also be two codas run together, a coda plus another whale's clicks, or a coda plus echoes. If the hits are boundary artefacts, the transfer measures where an annotator closed a coda ([T03](endings.md)). This audits the annotation of #28's encounters. Any novelty belongs to the published W04 comparison, not to this check.
 
 ## Which audio we could not obtain or align
 
-On 2026-12-20, five of the seven hits had no public audio. For the other two hits, the public cuts could not be aligned with the annotation under the frozen rule. The [plan](../../experiments/w04-blind-recount-plan.md#locating-targets-in-the-public-watkins-cuts-review-revision) explains how each was checked.
+On 2026-12-20, five of the seven hits were not identified in the public audio we checked. No holder has confirmed whether those recordings were released. For the other two hits, the public cuts could not be aligned with the annotation under the frozen rule. The [plan](../../experiments/w04-blind-recount-plan.md#locating-targets-in-the-public-watkins-cuts-review-revision) explains how each was checked.
 
 | Hit (coda#) | Recording in S28V | Public audio | Located by the frozen rule? |
 | --- | --- | --- | --- |
@@ -14,13 +14,13 @@ On 2026-12-20, five of the seven hits had no public audio. For the other two hit
 | 19900339 | Watkins tape 90009 | 2 segments (7:31.8–10:42.2 and 20:44.0–24:23.2), 4 channel cuts each, including 90009007 | **No.** No fit within 3 ms |
 | 19900668 | Watkins tape 90040 | No cut from this tape | Not attempted |
 | 19900686 | Watkins tape 90033 | 1 segment (20:40.0–26:03.0), 4 channel cuts, including 90033002 | **No.** No fit within 3 ms |
-| 20180873 | `DSWP18_20180321_175626_478_ds48kHz` | Not released. Not identifiable in the public [`orrp/DSWP` snippets](../../SOURCES.md#s07-wham-clips) | Not attempted |
+| 20180873 | `DSWP18_20180321_175626_478_ds48kHz` | Not identified in the public [`orrp/DSWP` snippets](../../SOURCES.md#s07-wham-clips) checked (0/23 cases and peers found). Release status not confirmed by the holder | Not attempted |
 | 20181060 | `DSWP18_20180516_193406_652_ds48kHz` | As above | Not attempted |
 | 20181071 | `DSWP18_20180516_194325_671_ds48kHz` | As above | Not attempted |
 
 The WHOI site still redirected to a maintenance page on 2026-12-20. That alone does not show that a recording is unreleased. The table therefore rests on the checked copies of the public cuts. The Wayback Machine holds one cut from these tapes (90039006, a decoy tape). The Hugging Face mirror `ivangtorre/watkins-marine-mammal-full-cuts` holds none from 1990. The three 2018 hits are absent from the `orrp/DSWP` snippets by click pattern: 0 of 23 cases and peers were found. Ordinary codas from the target days were found at the background rate, 6/96 and 2/51, against 36/599 for 1990 codas that cannot be in the set.
 
-**All matched cases.** Of the 19 matched cases, 4 are on tapes with public cuts: hits 19900339 and 19900686, and non-hits 19900296 (90007) and 19900153 (90033). **None was located: 0 of 4, so 0 of 7 hits and 0 of 19 matched cases.** The other 15 are on recordings with no public cut: tapes 81031, 81032, 84015 and 90040, the `DSWP18_` and `ST_` files, and the 2020 survey files. Of the 41 peers, 31 have no public cut. Eight of the other ten had no fit, 19900036 fit twice (ambiguous) and 19900041 fit once. That last fit is unreliable, because 29 % of impossible 5-click decoys were also located on tape 90008. None of the 5 unmatched sharp cases has a public cut.
+**All matched cases.** Of the 19 matched cases, 4 are on tapes with public cuts: hits 19900339 and 19900686, and non-hits 19900296 (90007) and 19900153 (90033). **None was located: 0 of 4, so 0 of 7 hits and 0 of 19 matched cases.** The other 15 are on recordings with no cut in the public copies checked: tapes 81031, 81032, 84015 and 90040, the `DSWP18_` and `ST_` files, and the 2020 survey files. Of the 41 peers, 31 have no cut in the copies checked. Eight of the other ten had no fit, 19900036 fit twice (ambiguous) and 19900041 fit once. That last fit is unreliable, because 29 % of impossible 5-click decoys were also located on tape 90008. None of the 5 unmatched sharp cases has a cut in the copies checked.
 
 **Why the cuts did not align (decoy check).** S28V codas from 1981, 1984 and 2019–2020 cannot be on 1990 tapes. Searched with the same rule, impossible 5-click decoys were located on 3.7–32 % of searches per tape. Each tape's own 5-click codas were located at similar rates, at most 1.7 times the decoy rate. On tape 90009, 10 of 47 own 5-click codas were located, against 899 of 4,389 impossible decoys (20 %). At 7 or more clicks the rule is selective, with at most 11 of 294 decoys located on any tape. Even so, none of the 8 own codas with 7–12 clicks on tape 90033 was located. With a per-file threshold instead of 10 s blocks, again 0 of 4 targets were located.
 
@@ -39,9 +39,9 @@ At scale 1 the same counts were 5/78 against 25/400, 12/46 against 99/400, 15/77
 
 | Still needed | Why | Holder |
 | --- | --- | --- |
-| Tapes 81032 and 90040 (hits), and 81031, 84015, 90036 for the full design, as digitised for S28V | No public cut | Watkins database curators (WHOI) and the S28V authors |
+| Tapes 81032 and 90040 (hits), and 81031, 84015, 90036 for the full design, as digitised for S28V | No cut in the public copies checked | Watkins database curators (WHOI) and the S28V authors |
 | The time base or click times behind the S28V 1990 annotation | The public cuts of 90009 and 90033 differ in time base. The frozen rule did not locate their targets | S28V authors |
-| The three `DSWP18_` files of the hits, the `ST_` and 2019–2020 files for the full design | Not released | Dominica Sperm Whale Project; the 2019–2020 surveys are the S28V authors' own |
+| The three `DSWP18_` files of the hits, the `ST_` and 2019–2020 files for the full design | Not identified in the public snippets checked | Dominica Sperm Whale Project; the 2019–2020 surveys are the S28V authors' own |
 
 A verdict needs at least **5 of the 7 hits** located. The request is for local analysis only. Clips would stay outside the repository, and only per-case verdicts and aggregate counts would be published, with credit.
 
