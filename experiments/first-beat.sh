@@ -13,3 +13,4 @@ python3 -IB experiments/first_beat_advance.py "$O/recount" > "$O/recount/advance
 python3 -IB experiments/first_beat_audit.py "$D" "$O/evidence" > "$O/evidence/audit.log"
 python3 -IB experiments/first_beat_control.py "$D" "$O/evidence" "$M"
 python3 -IB experiments/first_beat_alarm.py "$D" "$O/evidence" > "$O/evidence/alarm.log"
+python3 -IB experiments/first_beat_match.py "$D" "$O/evidence" > "$O/evidence/match.log"
