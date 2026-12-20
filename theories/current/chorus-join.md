@@ -31,42 +31,42 @@ Each non-wearer coda on a tag is one candidate. Exclusions in the frozen order, 
 | Overlap may be an echo (same rhythm) | 0 | 0 |
 | Overlap with a voice within 0.10 ms IPI | 13 | 1 |
 | Overlap partner overlaps a wearer coda | 2 | 0 |
-| Wearer already calling | 201 | 46 |
-| Cross-view duplicate in history | 71 | 40 |
+| Wearer already calling (post hoc fix 2 adds a wearer coda still running at the episode start) | 228 | 61 |
+| Cross-view duplicate in history | 67 | 40 |
 | Cross-view duplicate in target | 1 | 1 |
-| **Retained** (overlapped + single) | **379** (26 + 353) | **90** (0 + 90) |
+| **Retained** (overlapped + single) | **356** (26 + 330) | **75** (0 + 75) |
 | **Total** | **1,876** | **634** |
 
-Retained development cases: 365 with a known outcome and 14 unknown (1 overlapped, 13 single).
+Retained development cases: 343 with a known outcome and 13 unknown (1 overlapped, 12 single).
 
-**Cross-view duplicates.** On each date we compared every wearer coda with every coda on the other tags. Equal click counts with every gap within 2 ms flagged 457 rows on both sides, 281 of them wearer rows. Blocking every case whose history or 3 s target touched a flagged row removed **72 development cases** (71 history, 1 target) and 41 later cases. The target block is the only eligibility check that looks past the prediction time. It is counted separately.
+**Cross-view duplicates.** On each date we compared every wearer coda with every coda on the other tags. Equal click counts with every gap within 2 ms flagged 457 rows on both sides, 281 of them wearer rows. Blocking every case whose history or 3 s target touched a flagged row removed **68 development cases** (67 history, 1 target; 72 in the first-scored version) and 41 later cases. The target block is the only eligibility check that looks past the prediction time. It is counted separately.
 
 | Date | Known cases | Overlapped (wearer started / n) | Single (wearer started / n) |
 | --- | ---: | ---: | ---: |
-| 2014-04-16 | 41 | 0/3 | 5/38 |
+| 2014-04-16 | 37 | 0/3 | 4/34 |
 | 2014-04-24 | 6 | 0/0 | 4/6 |
 | 2014-04-29 | 0 | – | – |
-| 2015-03-02 | 231 | 6/17 | 71/214 |
-| 2015-03-19 | 29 | 1/1 | 9/28 |
-| 2015-03-26 | 42 | 1/4 | 13/38 |
+| 2015-03-02 | 215 | 6/17 | 67/198 |
+| 2015-03-19 | 28 | 1/1 | 9/27 |
+| 2015-03-26 | 41 | 1/4 | 13/37 |
 | 2015-03-31 | 16 | 0/0 | 4/16 |
-| **All** | **365** | **8/25** | **106/340** |
+| **All** | **343** | **8/25** | **101/318** |
 
 2015-03-02 has a single tag view (sw061b), which carries 17 of the 25 known overlaps. The later, already spent dates supplied **no** retained overlap at all. Before freezing the plan we counted about 78 development overlaps by prevalence alone (no outcomes). After the screens, 26 remained (27 in the first-scored version). Each of the 66 "still in progress" exclusions is the earlier-ending member of an overlap. By design, only the later-ending member can be a case. Other overlaps fell to the wearer-timing, close-voice and duplicate rules.
 
 ## What the numbers show (not a verdict)
 
-- Raw contrast, stratified by tag view: overlapped − single **+0.013** (date bootstrap 95% −0.087 to +0.228). The date-stratified value is +0.013.
-- Leave-one-date-out Brier gain from adding the overlap: **−0.00189**. It was positive on 3/6 dates, and the overlap coefficient was positive in only 1/6 folds. Within tag-and-recording shuffle: p = 0.867 (1,000 shuffles).
-- Dominant date 2015-03-02 dropped from training and testing, then refit: gain −0.00489, tag-stratified difference −0.005, overlapped 2/8 vs single 35/126.
-- Coverage bounds: with unknowns counted as starts, gain −0.00086 and difference +0.013. With unknowns counted as no start, gain −0.00187 and difference +0.016.
-- **Rival class (descriptive).** Single codas that began within 2 s of the previous non-wearer coda's end were followed by a wearer start in **30/53** cases. Overlaps were followed by one in 8/25 cases. The tag-stratified difference is −0.228. In these data, a close succession of other whales' codas was followed by wearer calling at least as often as an overlap. This is consistent with a density or turn-taking explanation. It does not identify one.
+- Raw contrast, stratified by tag view: overlapped − single **+0.011** (date bootstrap 95% −0.085 to +0.242). The date-stratified value is +0.008.
+- Leave-one-date-out Brier gain from adding the overlap: **−0.00181**. It was positive on 2/6 dates, and the overlap coefficient was positive in only 2/6 folds. Within tag-and-recording shuffle: p = 0.847 (1,000 shuffles).
+- Dominant date 2015-03-02 dropped from training and testing, then refit: gain −0.00568, tag-stratified difference +0.003, overlapped 2/8 vs single 34/120 (coefficient positive in 4/5 folds).
+- Coverage bounds: with unknowns counted as starts, gain −0.00064 and difference +0.012. With unknowns counted as no start, gain −0.00182 and difference +0.013.
+- **Rival class (descriptive).** Single codas that began within 2 s of the previous non-wearer coda's end were followed by a wearer start in **28/51** cases. Overlaps were followed by one in 8/25 cases. The tag-stratified difference is −0.213. In these data, a close succession of other whales' codas was followed by wearer calling at least as often as an overlap. This is consistent with a density or turn-taking explanation. It does not identify one.
 - Every overlapped case had a measured IPI for both codas (0/25 unknown). Thirteen candidate overlaps were dropped because the two codas' IPIs were within 0.10 ms and might be a single voice.
 
 ## Counterexamples and ambiguity
 
 - sw078c row 1504, 2015-03-19: the only overlap on that tag, and the wearer started within 3 s.
-- sw106a, 2014-04-16: the wearer did not start after any of its three overlaps (0/3), against 2/27 after single codas.
+- sw106a, 2014-04-16: the wearer did not start after any of its three overlaps (0/3), against 1/24 after single codas.
 - On sw061b, consecutive rows such as 460/461 and 465/466 are short overlapping pairs. A tag cannot show whether both sources were near the wearer, or whether one was distant.
 
 ## Limits
@@ -82,16 +82,18 @@ Retained development cases: 365 with a known outcome and 14 unknown (1 overlappe
 A pre-publication review (reusing the findings on the closely related #386) found three defects in both the scorer and the checker. They were fixed **after the first scoring**, so every change below is post hoc. The frozen plan is unchanged; these are recorded deviations from it. Each fix has a synthetic self-test in both scripts.
 
 1. **Incomplete gap vectors.** S19A stores at most `ICI1`–`ICI40`. One row, sw061b CSV line 396 (a 54-click wearer coda, REC sw061b002_14375), needs 53 gaps; the first version set the 13 missing gaps to 0, so its end was only the end of the recoverable prefix (its stored `ICI40` is itself 0). Such a coda now has an unknown end, bounded below by the prefix end and, for a wearer coda only, above by the next wearer start on the same tag and REC (one whale cannot overlap itself). A case abstains as `coda end unknown` if the cue is incomplete or if any other incomplete coda had started by t0 and could end at or after t0 − 30 s. Incomplete codas can no longer match as echoes or cross-view duplicates. This removed 18 development candidates (6 previously retained: 1 overlapped, 5 single; all on sw061b, 2015-03-02).
+2. **Wearer already calling.** The frozen check 6 only caught a wearer coda *starting* in [episode start, t0]. A wearer coda that started earlier and was still running at the episode start (so at the cue start, or even at t0) is not "finished by t0", so check 2 never saw it either, and the case was kept although the wearer was calling during the cue. Such a coda now also triggers `wearer already calling` (self-test: cue [3.0, 3.8] s with a wearer coda [2.9, 4.9] s). This moved 27 development candidates (23 previously retained singles, 4 previously `duplicate in history`) and 15 later ones to this exclusion. No overlapped case changed.
 
-| Development number | First scored | After fix 1 |
-| --- | ---: | ---: |
-| Retained (overlapped + single) | 385 (27 + 358) | 379 (26 + 353) |
-| Known: overlapped / single wearer starts | 9/26 · 111/345 | 8/25 · 106/340 |
-| Tag-stratified MH difference | +0.028 | +0.013 |
-| Date-mean Brier gain (dates positive) | −0.00190 (3/6) | −0.00189 (3/6) |
-| Shuffle p | 0.862 | 0.867 |
-| Close-succession class; MH overlapped − close | 31/54; −0.204 | 30/53; −0.228 |
-| Verdict | evidence gap | evidence gap |
+| Development number | First scored | After fix 1 | After fixes 1–2 |
+| --- | ---: | ---: | ---: |
+| Retained (overlapped + single) | 385 (27 + 358) | 379 (26 + 353) | 356 (26 + 330) |
+| Known: overlapped / single wearer starts | 9/26 · 111/345 | 8/25 · 106/340 | 8/25 · 101/318 |
+| Tag-stratified MH difference | +0.028 | +0.013 | +0.011 |
+| Date-mean Brier gain (dates positive) | −0.00190 (3/6) | −0.00189 (3/6) | −0.00181 (2/6) |
+| Shuffle p | 0.862 | 0.867 | 0.847 |
+| Dominant-date refit: gain; MH | −0.00489; −0.005 | −0.00489; −0.005 | −0.00568; +0.003 |
+| Close-succession class; MH overlapped − close | 31/54; −0.204 | 30/53; −0.228 | 28/51; −0.213 |
+| Verdict | evidence gap | evidence gap | evidence gap |
 
 ## Next decisive test
 

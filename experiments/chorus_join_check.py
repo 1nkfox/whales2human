@@ -171,7 +171,9 @@ def classify(C, s):
     s0 = min([C["start"]] + [x["start"] for x in P])
     if s0 < W["end"]:
         return "partner overlaps wearer coda", {}
-    if any(x["role"] == "w" and s0 <= x["start"] <= t0 for x in s):
+    # post hoc fix 2: a wearer coda that began earlier but is still running at s0
+    if any(x["role"] == "w" and x["start"] <= t0 and (x["start"] >= s0 or x["end"] > s0)
+           for x in s):
         return "wearer already calling", {}
     if any(x["flag"] and x["start"] <= t0 and x["end"] >= t0 - 30 - EPS for x in s):
         return "duplicate in history", {}
@@ -334,7 +336,14 @@ def self_test():
     set_upper_ends([Wo, Wn, W])
     assert Wo["end_max"] == -40.0 and classify(C, [Wo, Wn, W, D, C, R, Z])[0] == "overlapped"
     assert not same_gaps(Ci, dict(Ci))
-    print("checker self-test passed: incomplete gap vectors")
+    # fix 2: cue [3.0, 3.8], wearer coda [2.9, 4.9] already running
+    C2 = mk(3, "o", 3.0, [0.2] * 4, 5.0)
+    Wr = mk(6, "w", 2.9, [0.2] * 10)
+    assert abs(C2["end"] - 3.8) < 1e-12 and abs(Wr["end"] - 4.9) < 1e-12
+    assert classify(C2, [W, C2, Z])[0] == "single"
+    assert classify(C2, [W, Wr, C2, Z])[0] == "wearer already calling"
+    assert classify(C, [W, mk(6, "w", 2.95, [0.2] * 9), D, C, R, Z])[0] == "wearer already calling"
+    print("checker self-test passed: incomplete gap vectors, wearer running into the cue")
 
 
 def main():

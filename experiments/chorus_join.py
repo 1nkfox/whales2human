@@ -187,7 +187,11 @@ def case(c, stream):
     s0 = min([c.start] + [x.start for x in real])
     if s0 < w.end:
         return dict(res, reason="partner overlaps wearer coda")
-    if any(x.focal == 1 and s0 <= x.start <= t0 for x in stream):
+    # Post hoc (review fix 2): also a wearer coda that started before the episode and
+    # is still running at its start (and so at the cue start, or at t0). Earlier
+    # version: only wearer starts in [s0, t0].
+    if any(x.focal == 1 and (s0 <= x.start <= t0 or (x.start < s0 and x.end > s0))
+           for x in stream):
         return dict(res, reason="wearer already calling")
     if any(x.flag and x.start <= t0 and x.end >= t0 - LOOK for x in stream):
         return dict(res, reason="duplicate in history")
@@ -544,6 +548,19 @@ def self_test():
     Wd2 = _mk(6, 1, 4.2, n=3, gap=0.4)  # wearer starts during C, still calling at t0
     assert case(C, [W, D, C, Wd2, R, Z])["reason"] == "wearer already calling"
     assert case(_mk(3, 0, 40.0, ipi=5.0), [W, Z])["reason"] == "no recent wearer coda"
+    # Post hoc fix 2: cue [3.0, 3.8] with a wearer coda [2.9, 4.9] that started before
+    # the cue and is still running at the cue start and at t0.
+    C2 = _mk(3, 0, 3.0, ipi=5.0)
+    Wrun = _mk(6, 1, 2.9, n=11)
+    assert (C2.start, C2.end, Wrun.start, Wrun.end) == (3.0, 3.8, 2.9, 4.9)
+    assert case(C2, [W, C2, Z])["reason"] is None
+    assert case(C2, [W, Wrun, C2, Z])["reason"] == "wearer already calling"
+    # ... also when it started before an overlap partner and runs into the episode
+    Wrun2 = _mk(6, 1, 2.9, n=3)  # 2.9-3.3, running at D's start 3.0, finished by t0
+    assert case(C, [W, Wrun2, D, C, R, Z])["reason"] in ("partner overlaps wearer coda",
+                                                         "wearer already calling")
+    Wrun3 = _mk(6, 1, 2.95, n=10)  # 2.95-4.75: still running at t0 = 4.3
+    assert case(C, [W, Wrun3, D, C, R, Z])["reason"] == "wearer already calling"
     # 6. Flagged rows block the case wherever they sit (history or target), and the
     #    flag is never overridden by window boundaries.
     for who in ("W", "D", "C"):
@@ -614,7 +631,8 @@ def self_test():
                     c_["cue"] = 0
             assert verdict(bd, ds, res, p, dom) == "evidence gap"
     print("self-test passed: selection path, look-ahead, partner screens, wearer rules, "
-          "duplicates, coverage, features, incomplete gap vectors, verdict direction")
+          "duplicates, coverage, features, incomplete gap vectors, wearer running into the cue, "
+          "verdict direction")
 
 
 def main():
