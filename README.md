@@ -38,7 +38,11 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20 in [#138](https://github.com/DenisSergeevitch/whales2human/pull/138). No discovery changed. The shortage of replies just after a coda could not be tied to its [last or first click](theories/current/reply-gap-anchor.md), and it was absent at the 2023 birth encounter. Earlier review in [#70](https://github.com/DenisSergeevitch/whales2human/pull/70): two apparent [sonar breaks](theories/current/bottom-pressure.md) depend on which pulse is counted. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
+*Reviewed 2026-12-20 in [#138](https://github.com/DenisSergeevitch/whales2human/pull/138). No discovery changed. The shortage of replies just after a coda could not be tied to its [last or first click](theories/current/reply-gap-anchor.md), and it was absent at the 2023 birth encounter.*
+
+*Reviewed 2026-12-20 in [#95](https://github.com/DenisSergeevitch/whales2human/pull/95). No discovery changed. Recent [feeding buzzes on two tags](theories/failed/shared-foraging.md) did not improve the third whale’s forecast. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
+
+*Reviewed 2026-12-20 in [PR #88](https://github.com/DenisSergeevitch/whales2human/pull/88). The [third-click test](theories/failed/third-click.md) leaves the four [launch findings](LOG.md#launch) unchanged.*
 
 ## How to join the research
 
