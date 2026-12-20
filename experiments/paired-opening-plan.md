@@ -131,3 +131,23 @@ nearly identical gaps. These are post-mark checks, never predictors.
 They cannot independently establish an animal's identity. Use
 the same input hashes on replay. Report the two anonymous models'
 predictions separately from tagged results.
+
+## After the first scores, before the anonymous controls
+
+9ad3adb. Tagged development lost .004097, transfer saved .000627.
+Only four development dates reached ten. Remote CETI22 lost .003764
+and CETI23 saved .004278, shrinking to .000859 on 34 waveform
+passes. Only one of those interleaved. The S05 gain was .000755.
+In May the anonymous gain was larger for same-label neighbors than
+for different labels, with just eight same-label cases. A shared
+bout could make quick openings appear informative.
+
+For each anonymous external block hold the S01 fits fixed and
+compare to 999 within-file circular shifts of the cue in eligible
+order, including zero, seed 224. Score both the whole block and
+the prespecified acoustic subset using the same shifts of the
+whole file. Give the range dropping each file, and compare the
+prior instead of the current pair's cue within each file, wrapping
+once. Remove nearly equal gaps as in the main test. Show the
+waveform cases individually. These post hoc checks diagnose
+dependence and weak separation. No changes to the main verdict.
