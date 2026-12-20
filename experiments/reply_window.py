@@ -134,6 +134,7 @@ def challenge(days, data):
           "fixed+A B+A light-history light-full light-dip")
     scores = []
     windows = []
+    doubles = []
     for day in days:
         rows = data[day]
         if not rows:
@@ -159,6 +160,12 @@ def challenge(days, data):
                                 cost(light), cost(light*profile(age)), cost(light*dip)])
         gains = loss[:, 0]-loss[:, 1]
         scores.append(loss.mean(axis=0))
+        double = np.column_stack([cost(p*own), cost(p*own*dip), cost(p*own**2),
+                                  cost(p*own*fixed), cost(p*own*onset),
+                                  rotate_loss(p*own, dip, rows, y),
+                                  cost(light*own), cost(light*own*dip)])
+        doubles.append(double.mean(axis=0))
+        print("double", day, *doubles[-1].round(6))
         print("dip", day, sum(age < 2), sum(gains > 1e-10), sum(gains < -1e-10),
               *scores[-1].round(6))
         offset = np.array([r.lag+r.age for r in rows])
@@ -166,6 +173,7 @@ def challenge(days, data):
                         sum((offset >= 2.5) & (offset < 3.5)), np.sum(p*(peak-1)/.432)])
         print("windows", day, *np.round(windows[-1], 4))
     print("challenge", days[0], *np.mean(scores, axis=0).round(6))
+    print("double mean", days[0], *np.mean(doubles, axis=0).round(6))
     print("counts dip peak", days[0], *np.sum(windows, axis=0).round(4))
 
 
