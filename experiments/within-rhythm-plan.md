@@ -106,3 +106,37 @@ intercept, penalty 5 on summed squares. Add the same predicted residual to
 both forecasts. This checks movement and shared pace without choosing a
 new copying weight. Do not transfer this diagnostic. Directly check the
 labels and timing behind the largest errors.
+
+## After development, before later scoring
+
+The first input audit hit a missing ICI41 column on S19A row 396
+(54 reported clicks). Development needs only the first four S19A
+intervals. Read that prefix for matching and use full S01 marks.
+[Scorer](https://github.com/Waland2/whales2human/commit/d8c0ca5)
+gave 138 split cases, local 7.615660, copy 5.558362, repeat 5.990541.
+The rotation tail .1275 misses .05. The same context correction
+gives 7.928624 vs 16.836862. That correction was trained for local
+and could overcorrect copy. Omitting sw061b002_14375 reverses the
+edge over repeat. Rows 391/397/398 contain the only non-split target.
+The historical proxy includes 289 labelled 5R1 and 52 noise cases.
+I checked available fields, label frequencies and key uniqueness.
+
+Keep the original verdict gates. Additional **diagnostics**, no new
+prediction selected on these outcomes, before running transfer once:
+
+- Both samples. Compare equal-date mean absolute errors and deletion
+  of individual cases and whole recordings versus repeat. Show the
+  influence of selecting only split targets as a hindsight diagnostic.
+  Replace M by the historical mean of the 25 split fives closest to
+  A in span (absolute time difference, break ties by file order).
+  Also use the date-balanced mean of historical splits labelled
+  1+1+3. These check the tempo mix and the broad proxy.
+- Development only. Match S19A coda numbers to S01 catalogue labels
+  with count and four gaps checked. Show results where **both prior**
+  labels are 1+1+3. Compare to the nearest earlier accepted A from
+  the same recording within 60 s that finished before this A started.
+  Check whether local or copy wins if each receives its own separately
+  trained ridge correction with identical features, penalty and folds.
+- Audit the 391/397/398 switch and any later pivotal case at source.
+  A changed error after deleting a surprise is influence, never a
+  reason to discard the observed target.
