@@ -37,16 +37,18 @@ The plan's uncertainty measures were reported but did not gate the verdict. PALI
 
 Read the RI failure as a lack of room, not as a counterexample. On 17 of the 18 matched RI forecasts, every peer also ended within two clicks, so the forecast could at best tie. Sixteen of them did. Only two RI forecasts differ from their peers, and both come from one date in Galápagos in 1985. One succeeded where a peer ran on. The other was a 13-click call that continued four clicks after the trigger, while all three peers ended. The two cancel. The plan named this ceiling as a rival (expected per forecast above 0.9) but did not let it change the verdict. We keep the verdict and report the reason.
 
-The same ceiling explains much of PALI. Its 40 matched forecasts from Spain in 2000 score 40/40 against 40.00. Its whole advantage comes from Galápagos in 2013, with 42/42 against 32.00. SH draws all of its advantage from Ogasawara, Japan, in 2007–2008, with 8/11 against 0.83. Its other matched field efforts score 5/6 against 5.00. Outside those two field efforts, the three clans together score 64/66 against 64.00.
+The same ceiling explains much of PALI. Its 40 matched forecasts from 2000 in region `ESP` (offshore eastern tropical Pacific, about 5° S 107° W) score 40/40 against 40.00. Its whole advantage comes from Galápagos in 2013, with 42/42 against 32.00. SH draws all of its advantage from Ogasawara, Japan (`JPN_Og`), in 2007–2008, with 8/11 against 0.83. Its other matched field efforts score 5/6 against 5.00. Outside those two field efforts, the three clans together score 64/66 against 64.00.
 
 | Clan | Field effort (region, year) | Matched within two | Expected |
 | --- | --- | ---: | ---: |
-| PALI | Spain 2000 | 40 / 40 | 40.00 |
+| PALI | `ESP` 2000 | 40 / 40 | 40.00 |
 | PALI | Galápagos 2013 | 42 / 42 | 32.00 |
 | PALI | Galápagos 2014 | 2 / 2 | 2.00 |
-| RI | Galápagos 1985 · Society Is. 1999 · Japan (Kumano) 2007 and 2008 | 17 / 18 | 17.00 |
+| RI | Galápagos 1985 · `SOC` 1999 (Gulf of California, about 27° N 111° W) · `JPN_Ku` 2007 and 2008 (off Japan, about 34° N 136° E) | 17 / 18 | 17.00 |
 | SH | Japan (Ogasawara) 2007 and 2008 | 8 / 11 | 0.83 |
 | SH | Five other region-years | 5 / 6 | 5.00 |
+
+Region codes are those of S02. Where we add a place name or approximate position, it comes from the archive's latitude and longitude columns.
 
 Three further checks point the same way.
 
@@ -56,7 +58,7 @@ Three further checks point the same way.
 
 ## Counterexamples
 
-Six matched forecasts ran three or more clicks past the trigger. Four come from SH: Ogasawara on 15 October 2007 (16 clicks), 23 September 2008 (17) and 25 September 2008 (23), and Midway on 22 May 2013 (14). The others are RI from Galápagos on 16 April 1985 (13 clicks) and FP from Galápagos on 10 April 2013 (12). All are long calls. In the three Ogasawara examples, the peers also ran on.
+Six matched forecasts ran three or more clicks past the trigger. Four come from SH: Ogasawara on 15 October 2007 (16 clicks), 23 September 2008 (17) and 25 September 2008 (23), and region `MID` (about 27° N 173° W) on 22 May 2013 (14). The others are RI from Galápagos on 16 April 1985 (13 clicks) and FP from Galápagos on 10 April 2013 (12). All are long calls. In the three Ogasawara examples, the peers also ran on.
 
 ## Rivals we cannot exclude
 
