@@ -66,4 +66,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #185](https://github.com/DenisSergeevitch/whales2human/pull/185). No discovery changed. [Two late peaks](theories/current/bahamas-echo.md) each fit two proposed paths in the Bahamas.*
 
+*Reviewed 2026-12-20 in [PR #188](https://github.com/DenisSergeevitch/whales2human/pull/188). No discovery changed. All 27 [recent pairs](theories/current/guadeloupe.md) off Guadeloupe reused an arrival.
+
 *Reviewed 2026-12-20 in [#107](https://github.com/DenisSergeevitch/whales2human/pull/107). No discovery changed. [Moving the call boundary](theories/current/moved-boundary.md) left [W01](discoveries/closing.md) with +18.33 of its +19.33 gain in Dominica. The planned check could not pass as written, so the test gives no verdict. The birth labels cannot identify a continuing caller.*
