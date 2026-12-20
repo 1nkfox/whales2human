@@ -90,3 +90,13 @@ yielded zero. The primary test is over. Challenge the secondary gain.
    the shuffle check before suggesting transfer. Otherwise label sparse
    transfer inconclusive or retire a failed directional forecast.
    No pooling, imputation, retuning or substitute May views.
+
+## Post hoc diagnostic after May
+
+Both May scores worsened, with too few opportunities on the second date.
+The development shuffle tail of .0014 warrants checking how much of
+the gain is specific to A's tempo once the forecast history cells are
+fixed too. On identical survivors permute speeds within REC × history
+cell (same seed and draws). Report how many forecasts can change,
+including dates on which every sign is constant. This is a diagnostic
+of an existing score, with no new success threshold or claim.
