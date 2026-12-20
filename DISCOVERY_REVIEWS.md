@@ -1,0 +1,5 @@
+# Discovery reviews
+
+*Reviewed 2026-12-20 in [#36](https://github.com/DenisSergeevitch/whales2human/pull/36). No discovery changed. The [overdue-click audit](https://github.com/Bzunami/whales2human/blob/d6dc458ab6ea848bd5fa825e5218e4fe6f04c3a8/theories/current/overdue.md#two-races-against-the-clock) gives conditional upper bounds of 16.80 and 71.33 ms for extra travel plus reaction under direct paths and correct source assignments. The timer also produced a false alarm at S01 row 1297. Both hits came from one date.*
+
+*Reviewed 2026-12-20 in [#162](https://github.com/DenisSergeevitch/whales2human/pull/162). No discovery changed. In the [sustained-order test](https://github.com/Bzunami/whales2human/blob/fefe20532d3795c50b3f7fdc601788fe420f1175/theories/failed/sustained-lead.md#what-the-forecast-had-to-beat), the new first voice started both following pairs in 17/24 complete cases, compared with 64/93 after unchanged order. The difference was small and uncertain, and no May change had two complete follow-up pairs.*
