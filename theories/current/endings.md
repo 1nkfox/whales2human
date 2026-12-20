@@ -4,6 +4,8 @@
 
 This is a good first project for someone who has access to a new, independently annotated collection. The [fourth-click result](../../discoveries/fourth-click.md) is vulnerable to the same problem when two voices overlap.
 
+The [May waveform audit](may-boundaries.md) found no clear contradiction but missed one of three marked continuations in matched windows. The boundary question remains open.
+
 In [T-38](../failed/sixth-click.md), a sixth mark in the preceding voice did not reliably improve forecasts of a sixth in the next one. Both outcomes depended on where the annotations stopped. That leaves the independent check below open.
 
 ## Proposed test

@@ -1,12 +1,12 @@
 # T-38 · Does a sixth click predict a sixth in the next voice?
 
-**Retire this forecast.** After a call with a sixth click, the next voice also had a sixth in **20/57 pairs (35%)**, compared with **37/289 (13%)** otherwise. But similar calls within the same recordings gave about **21** double sixths under rearrangement. Adding the first voice's sixth mark to a forecast based on both openings and recent activity did not reliably improve prediction on other dates.
+**Retire this forecast.** After a call with a sixth annotated mark, the next voice also had a sixth in **20/57 pairs (35%)**, compared with **37/289 (13%)** otherwise. But similar calls within the same recordings gave about **21** double sixths under rearrangement. Adding the first voice's sixth mark to a forecast based on both openings and recent activity did not reliably improve prediction on other dates.
 
 20 December 2026 · @vicistomin with OpenAI Codex · [#38](https://github.com/DenisSergeevitch/whales2human/pull/38) · [Plan before scoring](https://github.com/vicistomin/whales2human/blob/fa4f9e859f906a8994f6c6bf95c7bf07497b93b7/experiments/sixth-plan.md) · [Replay](../../experiments/README.md#sixth-click)
 
 ## What was predictable at click five?
 
-Call the earlier voice A and the next one B. Take consecutive starts in the same file from different local roles, 50 ms to 6 s apart. Never skip an intervening start. Both calls must reach five marks. A sixth means a mark in the same call within 400 ms of its fifth. Predict at **B's fifth click**, only when A's window has already closed by at least 100 ms. A negative outcome means no such mark in the annotation. Recording coverage, call boundaries and missed clicks remain uncertain.
+Call the earlier voice A and the next one B. Take consecutive starts in the same file from different local roles, 50 ms to 6 s apart. Never skip an intervening start. Both calls must reach five marks. A sixth means a mark in the same call within 400 ms of its fifth. Predict at **B's fifth annotated mark**, only when A's window has already closed by at least 100 ms. A negative outcome means no such mark in the annotation. Recording coverage, call boundaries and missed clicks remain uncertain.
 
 [W04](../../discoveries/fourth-click.md) showed why B's own acceleration matters. Our baseline uses the first four gaps, elapsed time, last gap relative to the earlier three and W04 sharp opening for **each** voice. It also knows the onset lag, local activity in the 20 seconds before A and B's recent frequency of reaching six over the preceding minute. The second model adds one bit, whether A reached six in time. Neither model uses B's eventual length.
 
@@ -31,10 +31,12 @@ The full tagged fit put a positive coefficient on A's sixth (+0.082 per training
 
 We required at least five dates and 20 examples of each cue and outcome value. There were 57 positives and 289 negatives for each. The planned rule fails on nonpositive gain. A candidate also needed ≥0.005 gain and improvements on at least six dates. **The sign is fragile.** Removing one date and rerunning all fits gave −0.00936 to +0.00014. Omitting either 16 April or 2 March turned the gain slightly positive.
 
-Two examples, with headers counted as row 1, illustrate both directions.
+These examples count the header as row 1. The replay counts annotated marks. The timings alone cannot establish that every mark is a distinct click.
 
-- In [S04](../../SOURCES.md#s04-may-recordings) `sw140b_Coda_25`, rows 38 → 39, A reached six and B did not. The forecast went from 46.1% to 56.2%, increasing squared error by 0.1033.
-- In [S01](../../SOURCES.md#s01-dominica-dialogues) `sw085a001_1851`, rows 1685 → 1686, both reached six. The forecast went from 32.4% to 34.0%, decreasing error by 0.0217.
+- In [S04](../../SOURCES.md#s04-may-recordings) `sw140b_Coda_25`, rows 38 → 39, A's sixth mark followed the fifth by 122.4 ms. B had only five marks. The forecast went from 46.1% to 56.2%, increasing squared error by 0.1033.
+- In [S01](../../SOURCES.md#s01-dominica-dialogues) `sw106a002_9999`, rows 3132 → 3133, the first five gaps in each row were at least 37.95 ms. The sixth marks followed the fifth by 38.46 ms for A and 44.57 ms for B. A's window closed 244.89 ms before B started. The forecast went from 85.3% to 87.5%, decreasing squared error by 0.0060.
+
+**A near-coincidence.** In S01 `sw085a001_1851`, rows 1685 → 1686, both reached six as annotated. The forecast went from 32.4% to 34.0%, decreasing squared error by 0.0217. Row 1685 starts with a **0.000004 s (4 µs)** gap. Counting both marks puts the end of A's five-mark prefix 106.8730 ms after onset. Keeping only the earlier mark would move the prefix end and the 400 ms window deadline 46.7375 ms later. The original seventh mark would then count as the sixth, still inside the window. The cue would stay positive, but the opening features would change. The reported probabilities use the original annotations.
 
 ## Trying to disprove the result
 
@@ -42,7 +44,7 @@ Two examples, with headers counted as row 1, illustrate both directions.
 
 **Why did the raw counts look promising?** In [follow-up checks](../../experiments/sixth-plan.md#after-tagged-scores-before-transfer), the baseline alone expected 16.31 and 34.65 positives in the two groups. Across all combinations of those same rotations the expected joint count was 20.80, range 16–27, with 77.9% at or above the observed 20. Only 100 pairs accounting for six of the 20 joint marks were in groups whose joint count could vary. Removing B's opening features from both models still gave negative gains overall (−0.00300) and on the 240 early pairs refit separately (−0.00594).
 
-**Timing and marks.** B had already started before A's window closed in 97 pairs. Rescoring only the 240 where it closed ≥100 ms before B started gave −0.00185. Requiring a mark in another call at or after B's deadline gave −0.00301 (332). Removing pairs with any defining mark within 8 ms of another role's mark gave −0.00499 (274). The last two checks look ahead and cannot certify continuous coverage or rule out echoes.
+**Timing and marks.** B had already started before A's window closed in 97 pairs. Rescoring only the 240 where it closed ≥100 ms before B started gave −0.00185. Requiring a mark in another call at or after B's deadline gave −0.00301 (332). Removing pairs with any defining mark within 8 ms of another role's mark gave −0.00499 (274). This check compares roles and leaves within-row gaps like the 4 µs interval above untouched. The last two checks look ahead and cannot certify continuous coverage or rule out echoes.
 
 **Movement and attribution.** On 300 S01 pairs with [Jacobs et al. pressure data, S06](../../SOURCES.md#s06-depth-and-posture), refitting gave −0.00074 without speed and −0.00077 with prior downward speed in both models. Use the [W02](../../discoveries/dive.md) trailing medians one and six seconds before A starts.
 
