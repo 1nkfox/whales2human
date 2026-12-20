@@ -2,7 +2,7 @@
 from bisect import bisect_right
 from collections import Counter
 from hashlib import sha256
-from math import isfinite
+from math import ceil, isfinite
 from pathlib import Path
 import sys
 from typing import NamedTuple
@@ -133,6 +133,21 @@ def score(rows, label):
     return result
 
 
+def calibration(forecasts):
+    for e, pair in PAIRS.items():
+        raw, scaled = [], []
+        for tag in pair:
+            seq = [(r, w) for r, w in forecasts if r.tag == tag]
+            assert all(w > 0 for r, w in seq)
+            n = len(seq)//2
+            factor = sorted(r.error/w for r, w in seq[:n])[ceil(.8*n)-1]
+            print("prefix", tag, n, round(factor, 6))
+            raw.extend(seq[n+1:])
+            scaled.extend((r, factor*w) for r, w in seq[n+1:])
+        score(raw, "later"+str(e))
+        score(scaled, "scaled"+str(e))
+
+
 def main(path, details):
     tags = read(path)
     trials = [row for e, pair in PAIRS.items() for k in (0, 1)
@@ -147,6 +162,7 @@ def main(path, details):
         print("equal", guard, np.mean(scores, axis=0).round(7))
         print("drop", guard, [round(float(np.mean(np.delete(
             np.array(scores)[:, 0]-np.array(scores)[:, 1], i))), 7) for i in range(4)])
+    calibration(forecasts)
 
 
 if __name__ == "__main__":
