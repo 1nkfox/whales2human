@@ -46,6 +46,15 @@ To compare checksums for the files you have, run this from the checkout on macOS
 grep '  S04/' experiments/inputs.sha256 | (cd "$D" && shasum -a 256 -c -)
 ```
 
+## IDcall W04 broad-group sensitivity
+
+Use S19 version 2. The ordinary command reproduces the frozen **3/9 versus 1/3** result and underpowered verdict. Add `--group` to require each mild peer to share the sharp case's `grpvar`; all ten peer lists and the score remain unchanged.
+
+```sh
+python3 -I experiments/idcall_w04.py "$D/idcall/IDcallR_SpermWhaleCodas.csv" --csv experiments/idcall-w04-cases.csv
+python3 -I experiments/idcall_w04.py "$D/idcall/IDcallR_SpermWhaleCodas.csv" --group --csv experiments/idcall-w04-group-cases.csv
+```
+
 ## Which recordings count
 
 The [Dominica dialogue file](../SOURCES.md#s01-dominica-dialogues) has 13 dates. Its development dates are 2014-04-16, 2014-04-24, 2014-04-29, 2015-03-02, 2015-03-19, 2015-03-26 and 2015-03-31. The six remaining dates from 2015-04-01 onward have already been scored. [F04](../theories/failed/dive-state.md) preserves the result. They cannot provide another unseen test. Do not select settings on them.

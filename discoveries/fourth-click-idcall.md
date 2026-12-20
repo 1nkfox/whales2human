@@ -42,9 +42,21 @@ Expected primary line:
 Primary: 3/9 vs 0.3333 expected; O-E=+2.6667; verdict=underpowered
 ```
 
+## Broad-group sensitivity
+
+Restricting every mild peer to the sharp case's `grpvar` leaves **all ten peer lists unchanged**. The score remains **3/9 versus 1/3**, with the same four date values and underpowered verdict. This exploratory comparison reuses the known outcomes; it shows that the broad source grouping does not explain the direction, but does not supply an exact coda-type control or new encounters.
+
+```sh
+python3.11 -I experiments/idcall_w04.py \
+  "$D/idcall/IDcallR_SpermWhaleCodas.csv" \
+  --group --csv experiments/idcall-w04-group-cases.csv --details
+```
+
+Expected line: `Same-grpvar sensitivity: 3/9 vs 0.3333 expected; O-E=+2.6667; verdict=underpowered`. The [group manifest](../experiments/idcall-w04-group-cases.csv) and [frozen plan](../experiments/idcall-w04-group-plan.md) publish the comparison.
+
 ## Independent check
 
-A second standard-library implementation reproduced the source counts, 9-case matched result, four date values, raw fractions, repertoire groups and bootstrap interval without reading the primary script. It then agreed on **all 10/10 sharp keys**, source rows, outcomes, ordered peer rows, peer outcomes and reduced expected fractions, including the empty-peer abstention. There were no one-sided or mismatched cases.
+A second standard-library implementation reproduced the source counts, 9-case matched result, four date values, raw fractions, repertoire groups and bootstrap interval without reading the primary script. It then agreed on **all 10/10 sharp keys**, source rows, outcomes, ordered peer rows, peer outcomes and reduced expected fractions, including the empty-peer abstention. There were no one-sided or mismatched cases. A separate group-control implementation independently reproduced **3/9 versus 1/3** and agreed on **10/10 ordinary and 10/10 same-`grpvar` manifest rows**, with zero changed peer lists.
 
 ## Claim limit and next test
 

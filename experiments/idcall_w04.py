@@ -97,14 +97,14 @@ def load(path):
     return codas, counts
 
 
-def match(codas):
+def match(codas, same_group=False):
     sharp = sorted((coda for coda in codas if coda.sharp), key=lambda coda: coda.row)
     mild = [coda for coda in codas if not coda.sharp]
     cases = []
     for case in sharp:
         options = []
         for peer in mild:
-            if peer.date != case.date:
+            if peer.date != case.date or (same_group and peer.group != case.group):
                 continue
             if any(max(a, b) / min(a, b) > PEER_FACTOR
                    for a, b in zip(case.gaps[:2], peer.gaps[:2])):
@@ -188,15 +188,17 @@ def main():
     parser.add_argument("csv_input", type=Path)
     parser.add_argument("--csv", type=Path)
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--group", action="store_true", help="Require mild peers to share grpvar")
     args = parser.parse_args()
     codas, counts = load(args.csv_input)
-    cases = match(codas)
+    cases = match(codas, same_group=args.group)
     matched, observed, expected, difference, dates, differences, verdict = summarize(cases)
     low, high = bootstrap_interval(differences)
     print(f"Archive: {counts['archive_rows']} rows; valid={counts['valid_calls']}; "
           f"sharp={counts['sharp']}; mild={counts['mild']}; exclusions={dict(counts)}")
     print(f"Matched sharp: {len(matched)}/{len(cases)} on {len(dates)} dates; abstained={len(cases)-len(matched)}")
-    print(f"Primary: {observed}/{len(matched)} vs {float(expected):.4f} expected; "
+    label = "Same-grpvar sensitivity" if args.group else "Primary"
+    print(f"{label}: {observed}/{len(matched)} vs {float(expected):.4f} expected; "
           f"O-E={float(difference):+.4f}; verdict={verdict}")
     print(f"Whole-date bootstrap 95% descriptive interval: [{float(low):+.4f}, {float(high):+.4f}]")
     for date in sorted(dates):
