@@ -203,6 +203,12 @@ def score(cases, models, full=False, details=False):
             steps.append(np.clip(optimum, left, right))
     best = min((mean((np.clip(base + k * signs, 0, 1) - y)**2), k) for k in steps)
     print("hindsight step", best[1], "max saving", mean(errors[:, 1]) - best[0])
+    # Post hoc controls for the shift in recorded pause lengths.
+    repeat = np.array([.75 if c.p.pause < 2000 else .25 for c in cases])
+    controls = np.column_stack([update(1), repeat, repeat + .05 * signs])
+    print("always raise, repeat, repeat with cue", mean((controls - y[:, None])**2))
+    zero = np.array([c.b.pause == 0 for c in cases])
+    print("zeros", zero.sum(), "of", int(y.sum()), "short. Nonzero gain", mean(gain, ~zero))
     if details:
         print("case Bprev B Aprev A sign short H C F C_loss F_loss")
         for i, c in enumerate(cases):
