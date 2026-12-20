@@ -191,16 +191,20 @@ def schedule(indices, cases, saved):
     result = []
     for sign in (-1, 1):
         best = [(0, 0., ())]
+        ways = [1]
         for j, i in enumerate(ids):
             prev = bisect_right(finishes, cases[i].end, 0, j)
             n, score, chosen = best[prev]
+            # Include and exclude are distinct families; count both on size ties.
+            old = best[-1][0]
+            ways.append((ways[-1] if old >= n+1 else 0) + (ways[prev] if old <= n+1 else 0))
             best.append(max(best[-1], (n+1, score + sign*saved[i], chosen + (i,))))
         picked = best[-1][2]
         if len(picked) != len(greedy) or any(cases[k].end + 10 > cases[l].end
                                              for k, l in zip(picked, picked[1:])):
             raise ValueError("Invalid disjoint selection")
         result.append(picked)
-    return result[0], greedy, result[1]
+    return (result[0], greedy, result[1]), ways[-1]
 
 
 def main(args):
@@ -240,8 +244,10 @@ def main(args):
     simulate(b, a, y, days, forced, args.details)
     omitted = []
     selected = np.zeros((3, len(y)), bool)
+    alternatives = {}
     for rec, ids in files.items():
-        for k, chosen in enumerate(schedule(ids, cases, saved)):
+        schedules, alternatives[rec] = schedule(ids, cases, saved)
+        for k, chosen in enumerate(schedules):
             selected[k, list(chosen)] = True
             if args.details:
                 show("schedule", rec, k, *(cases[i].line for i in chosen))
@@ -258,6 +264,8 @@ def main(args):
     for tag, ix in zip(TRANSFER, days):
         scores.append([saved[ix[mask[ix]]].mean() for mask in selected])
         show("disjoint", tag, selected[0, ix].sum(), *scores[-1])
+        show("choices", tag, math.prod(v for r, v in alternatives.items() if r.startswith(tag)))
+    show("combinations", math.prod(alternatives.values()))
     show("bounds", "min/greedy/max", *np.mean(scores, axis=0))
     show("positive_dates", *np.sum(np.array(scores) > 0, axis=0))
     for i in (saved.argmin(), saved.argmax()):
