@@ -96,3 +96,14 @@ The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 1
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
+
+## Opening gap change
+
+Use the unchanged S01 file from [Start with one file](#start-with-one-file).
+
+```sh
+python3 -I experiments/gap_change.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect 56 and 15 triples, then 42 and 13 with a 200 ms buffer.
+[Report and controls](../theories/failed/gap-change.md) | [Frozen plan](gap-change.md)
