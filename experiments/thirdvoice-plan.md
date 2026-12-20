@@ -83,3 +83,14 @@ python3 -I experiments/thirdvoice.py "$D/S01/sperm-whale-dialogues.csv" --detail
 Next test on independent, continuously monitored three-source encounters
 with blinded acoustic localization, calibrated paths and a listener's
 own pre-cue activity. Freeze before measuring that listener's return.
+
+## Diagnostic after the frozen run
+
+The primary run failed (0.164423 baseline, 0.166424 with the flag).
+Lines 1182–1185 show that a role outside the supposed duet was already
+clicking across A. Before counting this across cases, freeze one further
+diagnostic. Drop scored pairs if **any earlier outside row** in the same
+REC has a click in [A start, B + 1 s]. Refit the same models by date.
+Report both rates, losses and retained support. This tests sensitivity to
+a multi-role burst already in progress. It cannot change the verdict or
+establish when any whale actually heard the pair.
