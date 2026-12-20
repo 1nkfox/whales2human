@@ -173,3 +173,29 @@ published bars allowing 1 s, against ±30 and ±60 s displacements. This
 checks gross registration only. No shift of the forecast timestamps.
 Flag any decisions beyond the plotted end and report a restriction to
 the plot interior if necessary.
+
+## After the one May score at 0da7ef1
+
+Jonah H 2.146311 m vs cue 2.189296 on 54. Trend .527827 vs .589615.
+No changes to the forecast or decision. All follow-up ends before the
+estimated plot endpoint (16309.1 s). Figure alignment supports the coarse
+clock, not exact synchrony. The last pressure excursion extends past the
+plot. Its tail cannot be assumed to be on the animal.
+
+**Correction to the pulse check.** The planned literal >2 ms comparison
+returned 50 cases, saving −.062910 m. Inspecting the misses revealed
+65535, impossible here. Among the first three IPI fields of 157 S19A
+rows, 64 of 471 read 65535 and one reads 8.352. Retain the arithmetic
+as a warning only. For a conservative sensitivity require every one of
+the six values in (2, 5] ms, borrowing S-T18's upper screen for sonar
+as a plausibility check only. Show the result on the original cases and
+with this restriction **before** picking references and spacing windows.
+Report trend comparisons too. No setting chosen for its score.
+
+Also check the two young wearers' selected calls and references for a
+match on any other S01 tag that day. Compare four gaps within 1 ms
+each, only where available. Require a unique modal nearest-second offset
+with at least five links for support as in [#49](../theories/current/convergence.md).
+Report other-tag wearer marks, not independent voices or additional cases.
+Check exclusion of the dominant run among the stricter cases. These
+are all checks on spent material.
