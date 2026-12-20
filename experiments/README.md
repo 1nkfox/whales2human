@@ -105,7 +105,7 @@ When reporting a discrepancy, give the source release, command, environment, obs
 Use the [S01 download](#start-with-one-file) and the S06 files under
 `$D/S06` from [Dive forecasts](#dive-forecasts). Of the 12 S06 files,
 all except `sw15_078bprh10.mat` are used. For the optional role check,
-save the raw [Assayag CSV](../SOURCES.md#s-assayag-role-check) as
+save the raw [S19A Assayag CSV](../SOURCES.md#s19a-retagged-deployment) as
 `$D/Assayag/roles.csv`. Omit the `--roles` option and path to skip only
 that audit. All inputs are hash checked. We used Python 3.12.16.
 
