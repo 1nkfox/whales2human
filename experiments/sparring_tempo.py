@@ -62,7 +62,7 @@ def trend(t, idx):
     return v, np.clip(v/u-1, -.25, .25)
 
 
-def cases(a, b, label="", details=False):
+def cases(a, b, label="", details=False, check=None):
     """Stop at the first exclusion. Indices count stems from the left."""
     j = np.arange(len(b))
     i = np.searchsorted(a, b-.100, side="right")-1
@@ -90,6 +90,17 @@ def cases(a, b, label="", details=False):
     if label:
         print("exclude", label, len(b), dict(counts), "eligible", len(j),
               "A marks", len(set(i)), "older", int(use.sum()))
+    if check and len(j):
+        pixel, subsets, balanced = check
+        subsets["not under way"].extend(errors[(cue != 0) & (cue*own <= 0)])
+
+        def isolated(t, other, start, end):
+            return np.min(np.abs(t[start:end, None]-other)) > pixel+1e-10
+
+        for z, (x, k) in enumerate(zip(i, j)):
+            if isolated(a, b, x-6, x+1) and isolated(b, a, k-6, k+4):
+                subsets["separated"].append(errors[z])
+        balanced.append(np.mean([errors[i == k].mean(axis=0) for k in np.unique(i)], axis=0))
     if details:
         for z, k in enumerate(j):
             print("case", label, i[z]+1, k+1, h[z]+1 if use[z] else 0,
@@ -115,9 +126,12 @@ def analyze(plots, selected, details):
     for scene in selected:
         t = {k: times(scene, x) for k, x in plots[scene].items()}
         all_errors, separate, shifted = [], [], []
+        subsets, balanced = {"not under way": [], "separated": []}, []
+        step = float(np.diff(times(scene, np.array([0, 1])))[0])
         for recipient, partner in [("Ali", "Daren"), ("Daren", "Ali")]:
             label = f"{scene} {recipient}"
-            j, y, v, cue, err = cases(t[partner], t[recipient], label, details)
+            j, y, v, cue, err = cases(t[partner], t[recipient], label, details,
+                                      (step, subsets, balanced))
             summarize(label, err)
             if not len(j):
                 continue
@@ -136,6 +150,9 @@ def analyze(plots, selected, details):
         n = len(all_errors)
         summarize(f"scene {scene}", np.array(all_errors))
         summarize(f"separate {scene}", np.array(separate))
+        for key, rows in subsets.items():
+            summarize(f"post hoc {scene} {key}", np.array(rows))
+        print("post hoc", scene, "donor balanced", np.mean(balanced, axis=0)[:2])
         scores.append(np.mean(all_errors, axis=0))
         disjoint.append(np.mean(separate, axis=0))
         rotations.append(sum(rng.choice(x, size=RUNS) for x in shifted)/n)
