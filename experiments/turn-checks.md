@@ -25,3 +25,44 @@ a retrospective overlap diagnostic, with no new forecast or decision cutoff.
 Separately replay the primary score using only dates with both tempos
 in training and evaluation. This tests the leverage of the two one-tempo
 dates. Neither check can promote a reverse relationship on these same data.
+
+## Follow-up frozen before reading the 2016 turns
+
+@KarimovDev · T-13. Keep the failure at `f626070`. I saw the 310
+predictions, the row 1777 counterexample, tag metadata, annotation schema
+and related reports [#39](https://github.com/DenisSergeevitch/whales2human/pull/39),
+[#59](https://github.com/DenisSergeevitch/whales2human/pull/59),
+[#60](https://github.com/DenisSergeevitch/whales2human/pull/60) and
+[#75](https://github.com/DenisSergeevitch/whales2human/pull/75). They
+use related movement outcomes or different cues. One additional
+deployment is separate from our training data but already used by others.
+
+1. **Check movement in progress.** The original settled screen compared
+   endpoints. A turn followed by a return can pass it. For each of the
+   157 cases, require every pair of the 101 trailing one-second axis
+   estimates in the ten seconds through click five to differ by less than
+   the same 10°. Keep the original 5° condition, sample and lockouts.
+   Count how many cross 10° entirely before click one, using only ticks
+   strictly before onset. Refit the original two forecasts on the stricter
+   subset by date. This is an exploratory sensitivity, with no new target.
+   Separately, keep March 19 and 26 together in training or evaluation
+   on the original 310 rows. The extra table identifies the same wearer
+   on both dates. Retain equal date weights.
+2. **Transfer the original models.** Fit the unchanged [plan](turn-plan.md)
+   on all 310 S01 forecasts. Freeze the implementation before scoring the
+   [Assayag et al. table](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv)
+   (S13A, sw103a only for new calls) with S06 v2 on 12 April 2016.
+   Require role >1, Focal 0 and IDN 0 for incoming calls. Use all marks
+   for conflict screening. Same prediction time, coverage, activity
+   counts, exclusions and ten-second turn as before. No F04 dates.
+   Require at least ten forecasts and three per tempo to assess transfer,
+   otherwise inconclusive. Report both mean absolute errors, all misses
+   and the range of savings deleting each recording label (REC) in turn.
+   Rotate only the test tempo through all nonzero cyclic offsets against
+   fixed histories and models. Count offsets matching or beating the
+   observed saving. A useful result would need ≥1° saved, positive slow
+   slope, positive savings under each deletion and an upper tail ≤.05
+   including the observed alignment. A wrong sign or <1° with sufficient
+   data fails again. Neither one date nor the stricter screen can overturn
+   the initial verdict. Replay with `--followup --details` and check
+   selection, angles and errors separately.
