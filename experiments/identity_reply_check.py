@@ -16,6 +16,12 @@ for path, want in SHA.items():
 print("checksums OK")
 
 
+# Same time precision as identity_reply.py: math.fsum(start, ICIs) rounded to
+# 1 ns (9 decimals); equal rounded times are ties (end == t0 counts as finished).
+def clock(st, ici):
+    return round(st, 9), round(math.fsum([st] + ici), 9)
+
+
 def num(s):
     try:
         v = float(s)
@@ -33,11 +39,12 @@ with open(S19A, newline="") as f:
         n = int(float(r["nClicks"]))
         ici = [float(r["ICI%d" % k]) for k in range(1, n) if "ICI%d" % k in r]
         if len(ici) < n - 1:
-            print("note: row %d %s nClicks=%d but only %d ICI columns; using those (sum %.4f, Duration %s)"
-                  % (i, r["Tag"], n, len(ici), sum(ici), r["Duration"]))
-        st = float(r["TsTo"])
+            print("note: zero-based data index %d (CSV row %d, header = 1) %s nClicks=%d but only %d ICI "
+                  "columns; using those (sum %.4f, Duration %s)"
+                  % (i, i + 2, r["Tag"], n, len(ici), math.fsum(ici), r["Duration"]))
+        st, en = clock(float(r["TsTo"]), ici)
         s19.setdefault(r["Tag"], []).append(dict(
-            row=i, rec=r["REC"], role=r["Whale"], start=st, end=st + sum(ici),
+            row=i, rec=r["REC"], role=r["Whale"], start=st, end=en,
             ici=ici, lab=(r["guy_coda_type"] == "1+1+3")))
 
 
@@ -69,10 +76,10 @@ with open(S05, newline="") as f:
             if v is None or v == 0:
                 break
             ici.append(v)
-        st = float(r["TfS"])
+        st, en = clock(float(r["TfS"]), ici)
         s05.setdefault(r["Recording"], []).append(dict(
             row=i, rec=r["Recording"], role=r["SegmentWhale"], start=st,
-            end=st + sum(ici), ici=ici, lab=ratio_pred(ici, best_T)))
+            end=en, ici=ici, lab=ratio_pred(ici, best_T)))
 
 
 def events(codas, rule="conservative"):

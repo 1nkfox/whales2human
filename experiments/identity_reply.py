@@ -21,6 +21,13 @@ LATER = "sw091b sw097a sw100b sw115b sw133b sw134a".split()
 UNSCORED = ["sw103a"]
 ACTIVE, HISTORY, HORIZON = 10.0, 30.0, 10.0
 FLOOR = 0.001  # seconds, guards log10 of zero; counted when used
+# Time precision (post hoc, review of #189). Start and end times are computed
+# as math.fsum(start, intervals) and rounded to 1 ns, below the 0.1 us resolution of S19A times and
+# far above the ~1e-14 s float noise in S05 intervals. Times that are equal
+# after rounding are ties: a coda ending exactly at t0 counts as finished, a
+# coda starting exactly at t0 does not start after t0, and among tied recipient
+# ends the later CSV row is the recipient. identity_reply_check.py does the same.
+DIGITS = 9
 DOMINANT = "sw061b"
 
 
@@ -35,8 +42,9 @@ class Coda:
     __slots__ = ("row", "role", "start", "end", "ident", "clicks")
 
     def __init__(self, row, role, start, gaps, ident):
-        self.row, self.role, self.start = row, role, start
-        self.end = start + sum(gaps)
+        self.row, self.role = row, role
+        self.start = round(start, DIGITS)
+        self.end = round(math.fsum([start, *gaps]), DIGITS)
         self.ident, self.clicks = ident, len(gaps) + 1
 
 
@@ -415,9 +423,12 @@ def main():
         m0, m1 = mae(b0, rows, False), mae(b1, rows, True)
         print(d, k1, k0, f"{m0:.4f}", f"{m1:.4f}", f"{m0 - m1:+.4f}")
 
-    # Independent encounter: S05.
+    # S05 (2023): annotation-consistency check only. SegmentWhale numbers are
+    # reconstructed from timing and row order (#159), not independent speaker
+    # identities, so this is not recipient or transfer evidence.
     thr, hit, n5 = calibrate(labels)
-    print(f"\n== independent encounter S05 (2023): ratio threshold {thr:.2f} matches "
+    print(f"\n== S05 (2023) annotation-consistency check only, not recipient evidence: "
+          f"ratio threshold {thr:.2f} matches "
           f"{hit}/{n5} S19A development labels")
     s05 = load_s05(a.root, thr)
     tags05 = sorted({t for t, _ in s05})
