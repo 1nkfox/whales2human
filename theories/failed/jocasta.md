@@ -18,6 +18,12 @@ and [#304](https://github.com/DenisSergeevitch/whales2human/pull/304)
 in other waters. [#287](https://github.com/DenisSergeevitch/whales2human/pull/287)
 uses codas and tilt, [#297](https://github.com/DenisSergeevitch/whales2human/pull/297)
 uses paired travel. These tags overlap that work.
+In particular, [@Waland2's #291](https://github.com/DenisSergeevitch/whales2human/pull/291)
+already tested a 10 m adjustment over 60 s using loud adult
+echolocation **on the calf's tag**, with one eligible case for J.
+Here we use the feeding buzzes **on the adult's tag** and two
+movement histories. The corrected 33 decisions cannot establish
+that the buzzes were loud or detectable on the calf's tag.
 
 ## Which seconds?
 
