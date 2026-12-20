@@ -21,3 +21,9 @@ If the next voice waits for an opening gap, anticipating that gap might prevent 
 ```sh
 python3 -I experiments/opening_wait.py "$D/S01/sperm-whale-dialogues.csv" "$D/S22/dswp-2014-2016-retagged-maor-2025.csv" --trace
 ```
+
+## Challenge to the first mark, after scoring
+
+The follow-up gave 1757.625 ms versus 1757.812 and 1758.180 on 150 returns. The original timing result remains 1 vs 0. The pulse medians agree for each retained call across tags, but the **first** pulse spacing of the second call is inconsistent across its two views. The last mark of the first call also looks unusual. This was seen while checking the source rows.
+
+For that one pair, list every within-click spacing more than 0.10 ms from its own call median by click index. Show the bound if we discard the first marked Y click on the questionable tag, then on both tags. This last case is a deliberately adverse assumption even if the second tag agrees with its own median. Compare each revised first arrival with the same X click two. The sequence lengths and time references are already known. This is a sensitivity calculation, with no rescoring of either test.
