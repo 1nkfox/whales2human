@@ -372,6 +372,40 @@ python3 -I experiments/continuation.py "$D" --count-only --transfer
 
 Expect 466 development opportunities: 192/243 continuations after a match vs 180/223 after a mismatch, with a stratified difference of −0.0512. The mean leave-one-date-out gain is −0.00583 bits (2/5 dates positive). Placebo subset 243: real +0.01229 vs placebo +0.01009. The `omit-date refit` lines drop each scored date from the data and rerun leave-one-date-out: primary −0.00438 without 2015-03-02 (3/4 positive) and −0.00413 to −0.00867 without any other date; placebo subset without 2015-03-02 real −0.01456, placebo −0.04717. The earlier version printed `omit-one` values (−0.00065 without 2015-03-02) that only removed that date's test score while keeping it in training. With `--transfer`, S05 gives 856 opportunities (339/515 vs 202/341), gain −0.00073 bits, pooled difference +0.0659 and a risk difference stratified by segment (`Recording`) of +0.0332. The earlier version of the script stratified S05 by its single date, so its `MH risk difference` line printed the pooled +0.0659; the +0.033 by segment on the result page was not reproduced by the documented command until this correction. The later S01 dates give 116 (68/74 vs 36/42), gain −0.00233. Post hoc, after review: no source documents exhaustive annotation of B, so `coverage bounds` lines treat `y = 0` as unknown. Development: unknown 51 + 43, stratified −0.0512 if unannotated = silent, worst-case bounds −0.2287 to +0.1775, sign reversed by a 6.2 % relative annotation shortfall in the match arm. S05 by segment: +0.0332, bounds −0.3539 to +0.3870, 5.2 %. Later dates: +0.0458, bounds −0.0990 to +0.1448, 8.9 %. With `--count-only`: development −0.0430, −0.2260 to +0.1830, 5.3 %. The frozen-rule numbers above assume unannotated = silent. `--details` prints one `op` line per opportunity: date, recording, row of A's coda (with the header), match, placebo match and whether B continued. A separate SQLite recount reproduced all 466 development rows and both transfer tables. No manual steps.
 
+## Overlap without roles
+
+[T-129](../theories/current/role-free.md) · [Plan and checks](role-free-plan.md).
+In external D use the [S01](../SOURCES.md#s01-dominica-dialogues) dialogues
+and [S05](../SOURCES.md#s05-birth-encounter) Haifa CSV from
+[Other recordings](#other-recordings) following [inputs.sha256](inputs.sha256).
+Add only the 33 [S62R](../SOURCES.md#s62r-remote-codas) Remote XLS files
+from [paired-opening.sha256](paired-opening.sha256). Python 3.14.8.
+
+```sh
+python3 -m venv "$D/roles-env"
+P="$D/roles-env/bin/python"
+"$P" -m pip install numpy==2.5.5 xlrd==2.0.2
+"$P" -I experiments/role_free.py "$D" --details
+```
+
+Expect 663/374.72542 after the directional screen, 665/653.72198
+without labels or screening. The first free track crosses 1.77 in
+999/999 draws, keeping original roles where possible in 1/999.
+Each pair line gives file, earlier and later rows (including CSV
+headers, XLS without header), labels (zero for anonymous), elapsed
+seconds and whether retained for the directional comparison. File
+lines give group, day or name, file, mark count, span in seconds
+and counts of possible copies and close starts. For anonymous data
+the directional comparison is unused.
+
+A separate directed-pair enumeration using exact fractions for
+the expectations matched all 3,047 pairs across the tables. For a
+hand check, two equal one-second marks in a five-second segment have
+two chances of 1/5 each. A single observed overlap gives a ratio of
+2.5 if assigned different tracks. A separate simulation using sorted
+endpoints, occupied-track sets and the same random uniforms matched
+the four distributions and threshold counts.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).
@@ -531,6 +565,42 @@ in seconds since midnight July 18 UTC, cue, outcome and the six
 probabilities in the order of the forecast table. Donors are
 alphabetical excluding the recipient. All source hashes checked
 by the script for the input CSV.
+
+## Coda and first-click clocks
+
+[T-126](../theories/current/coda-sonar.md) · [Plan and checks](coda-sonar-plan.md).
+In external D put the 12 [Haifa](../SOURCES.md#s62r-remote-codas) WAV and
+XLS pairs under Remote, as in [coda-sonar.sha256](coda-sonar.sha256).
+Use the original files without spreadsheet conversion. Add the
+[IPI workbook](../SOURCES.md#s120-dominica-pulse-intervals) at the root of D.
+Tested under Python 3.14.8 and libsndfile 1.2.2.
+
+```sh
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/Predicting-Mesoscale-Movements-of-Sperm-Whale-Units-in-the-Caribbean-Through-Social-Dynamics/547f93d41a4d0c8fc4fa2dc1bd36a9dd1d3aef0c/IPI_dataset.xlsx -o "$D/IPI_dataset.xlsx"
+python3 -m venv "$D/sonar-env"
+P="$D/sonar-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0 openpyxl==3.1.5 xlrd==2.0.2
+"$P" -I experiments/coda_sonar.py "$D" --split dev --details --diagnostic
+"$P" -I experiments/coda_sonar.py "$D" --split reserve --details --diagnostic
+```
+
+Expect 0 and 165 raw forecasts, none with verified clocks. Only
+CETI23-225 passes the separate crop check (20 s, 86/92 odd wins,
+56 shared peaks). Each case gives March day, name, IPI sheet, three
+IPI rows, recent and older coda rows (zero absent), next gap in ms,
+outcome, probabilities, no shared marks, stable phase IPI and clock
+flags. Match lines give file, sheet, IPI row, coda row and click,
+absolute difference in ms, equality and both sample indices. Reuse
+lines for the 20 s diagnostic give IPI row, coda row and click,
+excerpt time, signed difference in ms, both filtered and both raw
+sample indices. Rows include any header, samples start at zero.
+
+A separate calculation read PCM with the standard wave module,
+bounded coverage by exhaustive windows, evaluated the 165 triples
+with exact fractions and checked all 164 rotations. A direct-form
+filter with explicit sample windows matched the odd and even counts
+on 225 at 0 and 20 s and all 56 pairs of raw and filtered peaks.
+No manual selection or audio export.
 
 ## Azores turns
 
