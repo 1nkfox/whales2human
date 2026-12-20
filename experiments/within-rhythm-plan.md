@@ -186,3 +186,16 @@ full-length links (exclude these three rows). Search ±10 ms, compare
 Show all candidate deviations from this offset and competing marks.
 A peak supports coverage, not a unique source. This retrospective
 audit cannot change the forecast or certify a direct path.
+
+## Development source check after the scores
+
+The [two-tag correction](../theories/current/return-clock.md#two-tag-correction)
+and [gap check](../theories/failed/gap-change.md#can-two-tags-corroborate-the-pair)
+suggest a stricter question than avoiding double credit. Can *any*
+scored S01 triple be followed on another tag with A marked as that
+tag's wearer and both P and B as nonwearers? List all candidate links
+by the same 2 ms rule for the four opening gaps. Check full sequences,
+unique matches in the same recording and order on that tag. Report the
+offsets if all three link. Count conflicting wearer credits at prefix
+length even if the complete calls differ. Same rows and forecasts, no
+new encounters or threshold search.
