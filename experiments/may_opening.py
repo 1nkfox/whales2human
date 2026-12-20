@@ -4,7 +4,7 @@ import argparse
 import hashlib
 import sys
 from collections import Counter, defaultdict
-from itertools import combinations, pairwise
+from itertools import combinations, groupby, pairwise
 from pathlib import Path
 from statistics import mean
 
@@ -154,6 +154,17 @@ def remaining_checks(groups):
                        if c.day == "20180523" or c.record.startswith(tag)]
 
 
+def check_limit(audio, t, stats, offset=0):
+    """SoundFile scales signed PCM16 to exact multiples of 1/32768."""
+    k = round(t * FS)
+    raw = audio[k-120:k+121]
+    run = max((len(list(g)) for v, g in groupby(raw) if v in (-1, 32767/32768)),
+              default=0)
+    stats[f"limit_{offset}ms"] += int(run > 0)
+    stats[f"consecutive_{offset}ms"] += int(run >= 2)
+    return run > 0
+
+
 def audit(root, rec, data, cross, counts, inventory, diagnostics, groups, details):
     day = "20180523" if rec.startswith("sw143") else "20180520"
     calls, fields, bad, overlap = data
@@ -180,20 +191,18 @@ def audit(root, rec, data, cross, counts, inventory, diagnostics, groups, detail
                 bad[r].add(f"weak{i}")
             elif multiplicity[k] > 1:
                 bad[r].add(f"shared{i}")
-            center = round(marks[r, i]*FS)
-            raw = audio[center-120:center+121]
-            if min(raw) == -1 or max(raw) == 32767/32768:
+            if check_limit(audio, marks[r, i], diagnostics[day]):
                 limits.add(r)
-                diagnostics[day]["at_limit"] += 1
             diagnostics[day]["opening_marks"] += 1
             diagnostics[day]["located"] += int(k is not None)
             diagnostics[day]["shared"] += int(k is not None and multiplicity[k] > 1)
             for ms in (-50, 50):
                 t = marks[r, i] + ms/1000
                 diagnostics[day][ms] += int(pulse(audio, t)[0] is not None)
+                check_limit(audio, t, diagnostics[day], ms)
         if details:
             print("row", rec, r, "wearer", int(calls[r].wearer), "ipi", fields[r][3],
-                  "peaks", peaks[r, 1][0], peaks[r, 2][0], sorted(bad[r]))
+                  "peaks", peaks[r, 1][0], peaks[r, 2][0], sorted(bad[r]), "limit", r in limits)
     for case in cases:
         rows = case.rows
         groups["parent"].append(case)
@@ -211,6 +220,9 @@ def audit(root, rec, data, cross, counts, inventory, diagnostics, groups, detail
             at_limit = bool(limits.intersection(rows))
             matched = any((rec, r) in cross for r in rows)
             diagnostics[day]["limit_cases"] += int(at_limit)
+            diagnostics[day]["limit_history"] += int(bool(limits.intersection(rows[:3])))
+            diagnostics[day]["limit_cue"] += int(rows[3] in limits)
+            diagnostics[day]["limit_target"] += int(rows[4] in limits)
             diagnostics[day]["cross_cases"] += int(matched)
             if not (at_limit or matched):
                 groups["unflagged"].append(case)
@@ -258,6 +270,8 @@ def challenge(cases):
             best.append(winner)
         return best
 
+    print("screened forecasts", len(cases), "distinct worksheet rows",
+          len({(c.record, r) for c in cases for r in c.rows}))
     for label, column in (("Context", 2), ("Last", 0)):
         a, b = [best_rows(group, column) for group in by_day.values()]
         for budget in (1, 2, 3):
@@ -290,8 +304,7 @@ def report(name, cases):
     if not cases:
         print("No outcomes")
         return
-    # The first report block includes #5's cue rotations and date deletions.
-    parent.report(cases)
+    parent.report(cases, checks=False)
     days = sorted({c.day for c in cases})
     gains = []
     for rec in sorted({c.record for c in cases}):
@@ -299,7 +312,8 @@ def report(name, cases):
         if all(by_day):
             gains.append((mean(mean(c.errors()[2]-c.errors()[3] for c in g) for g in by_day), rec))
     if gains:
-        print("omit one recording, dates preserved", min(gains), max(gains))
+        for label, (gain, rec) in (("min", min(gains)), ("max", max(gains))):
+            print("omit one recording, dates preserved", label, rec, f"{gain:+.4f}")
 
 
 if __name__ == "__main__":
@@ -319,6 +333,7 @@ if __name__ == "__main__":
     print("inventory", dict(inventory))
     for day, counter in sorted(counts.items()):
         print(day, dict(counter), dict(diagnostics[day]))
+    print("Slot order: B_old B_last A_prior A_now B_next. Errors: Last Own Context Update.")
     for name in ("parent", "no overlap", "timing", "screen", "remeasured", "source", "lead",
                  "unflagged", "sw140a", "sw140b"):
         report(name, groups[name])
