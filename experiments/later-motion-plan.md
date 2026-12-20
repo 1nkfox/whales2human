@@ -70,3 +70,13 @@ Fit each clock variant on correspondingly shifted training data.
 Use floor indices and round each offset independently at native
 rate. Subdivide the earlier 20 seconds using offsets -21, -11, -6
 and -1 seconds. Onset pressure is the sample at floor(onset * fs).
+
+## After transfer scoring
+
+The error rose from .50854748 to .51849088 on 68 fast cases.
+Removing either 12.5 Hz date changes the sign. To check sample
+density, map both of those series to a 10 Hz grid by taking the
+last sample at or before each grid point. Keep training unchanged.
+Require identical selected rows and show the two date scores. This
+cannot undo hardware differences or identify an effect of sample
+rate separately from date. Preserve the primary result.
