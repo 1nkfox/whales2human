@@ -123,3 +123,22 @@ Score peak absolute amplitude within ±1 ms relative to median absolute
 amplitude 5–20 ms either side. Require a ratio ≥8. Apply the same test
 30 ms later. This is a diagnostic of local signal only. It cannot
 recover which animal produced the sound or separate arrival paths.
+
+## After the first run, before testing sensitivity to injected delay
+
+At `62c1807` the prediction failed on 28 eligible pairs from three
+dates. There were zero clear reversals among 695 comparisons,
+644 passing both checks. Both views left 66 A clicks possibly
+available. One speed flag emerged only at ±0.25 ms. One pair swapped
+signs inside the exclusion zone. Keep those outcomes.
+
+Could these specific rhythms even expose different paths? As a
+diagnostic only, shift all of B on the second tag by −50, −20, −10,
+−5, +5, +10, +20 and +50 ms in turn, one pair at a time. These are
+stress tests, with no assumed distribution of animal positions.
+Reapply selection including the clock anchor, competing marks and
+omission tests. Count the original pairs retained, those with a
+reversal before and after checks and those with one at B's entry.
+Report the measurement precision needed for the exceptional speed
+case under the original model. No change to the primary sample,
+criterion or decision. The planned May audio check is still pending.
