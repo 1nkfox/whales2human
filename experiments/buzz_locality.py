@@ -100,7 +100,14 @@ def contrast(depths, flags, depth):
     deepest = np.zeros(20)
     deepest[np.argsort(-depths, kind="stable")[:int(flags.sum())]] = 1
     marks = np.vstack([shifted, local, deepest])
-    return marks @ k / flags.sum() - (1 - marks) @ k / (20 - flags.sum())
+    n = flags.sum()
+    result = marks @ k / n - (1 - marks) @ k / (20 - n)
+    # The local mean is reproducible without the within-block order.
+    parts = np.split(flags, [5, 10, 15, 19])
+    fraction = np.concatenate([np.full(len(x), x.mean()) for x in parts])
+    pooled = fraction @ k / n - (1 - fraction) @ k / (20 - n)
+    assert abs(pooled - result[20:40].mean()) < 1e-12
+    return result
 
 
 @dataclass
@@ -123,6 +130,7 @@ def select(tags, groups, gap=2, older=0, end=False):
     for names in groups:
         ring = names.split()
         counts = Counter()
+        marked = set()
         for bn, an in zip(ring, ring[1:] + ring[:1]):
             b, a = tags[bn], tags[an]
             for i, t in enumerate(b.time):
@@ -151,11 +159,12 @@ def select(tags, groups, gap=2, older=0, end=False):
                     assert 60 <= lead - 60*older < 120
                     own = history(b, i)
                     both = own + context(a, j, b.depth[i])
+                    marked.update(a.row[j-20:j][a.buzz[j-20:j] == 1])
                     c = contrast(a.depth[j-20+end:j+end], a.buzz[j-20:j], b.depth[i])
                     cases.append(Case(ring[0][:3], bn, b.row[i], an, a.row[j-20],
                                       a.row[j-1], lead, own, both, c, b.buzz[i]))
                     counts["used"] += 1
-        print(names, dict(counts))
+        print(names, dict(counts), "distinct marked A minutes", len(marked))
     return cases
 
 
@@ -201,10 +210,39 @@ def bound(z, c, y, weights):
     return f"slope={slope(0):+.8f} best_weight={best:.6f} best_loss={optimum:.8f}"
 
 
-def score(train, test, details=False):
+def placement(rows, own, both):
+    """Post hoc: does the exact minute help beyond local counts?"""
+    y = np.array([r.y for r in rows])
+    c = np.array([r.c[0] for r in rows])
+    coarse = np.array([r.c[20:40].mean() for r in rows])
+    groups = np.array([r.group for r in rows])
+    wearers = np.array([r.b for r in rows])
+    disjoint = np.zeros(len(y), dtype=bool)
+    last = {}
+    for i, r in enumerate(rows):
+        if r.first > last.get(r.b, 0):
+            disjoint[i] = True
+            last[r.b] = r.last
+    print("placement: subset starts/n, then baseline, counts, exact, optimum on remainder")
+    masks = [(g, groups == g) for g in sorted(set(groups))]
+    masks += [(b, wearers == b) for b in sorted(set(wearers))]
+    masks += [("all", np.ones(len(y), dtype=bool)), ("disjoint", disjoint)]
+    for name, take in masks:
+        ids = groups[take]
+        sizes = Counter(ids)
+        w = np.array([1 / (len(sizes) * sizes[g]) for g in ids])
+        print(name, int(y[take].sum()), "/", len(ids))
+        for label, z in [("own", own), ("context", both)]:
+            avg = z + WEIGHT * coarse
+            values = [w @ loss(v[take], y[take]) for v in (z, avg, z + WEIGHT*c)]
+            print(" ", label, *(f"{v:.8f}" for v in values),
+                  bound(avg[take], (c - coarse)[take], y[take], w))
+
+
+def score(train, test, details=False, explain=False):
     """With no separate test, hold out one training experiment at a time."""
     sample = train if test is None else test
-    table, shifts, all_rows = [], [], []
+    table, shifts, all_rows, ordered = [], [], [], []
     print("group n starts C+ starts+ C- starts- own context cue deepest gain")
     for g in sorted({r.group for r in sample}):
         rows = [r for r in sample if r.group == g]
@@ -227,11 +265,17 @@ def score(train, test, details=False):
                       f"{loss(p, r.y) - loss(p + WEIGHT*q, r.y):+.12f}")
         table.append(stats)
         shifts.append(losses[:-1].mean(axis=1))
-        all_rows.append(np.stack([z, c, y, np.full(len(y), 1 / len(y))]))
+        ordered.extend(rows)
+        all_rows.append(np.stack([z, c, y, np.full(len(y), 1 / len(y)), z0]))
     own, base, cue, decoy = np.mean(table, axis=0)
     print("equal groups", *(f"{v:.8f}" for v in (own, base, cue, decoy, base-cue)))
-    z, c, y, weights = np.hstack(all_rows)
+    z, c, y, weights, z0 = np.hstack(all_rows)
     print("overall", bound(z, c, y, weights / len(table)))
+    errors = [(expit(v) - y)**2 for v in (z0, z, z + WEIGHT*c)]
+    print("Brier own/context/cue", np.round(np.array(errors) @ weights / len(table), 8))
+    print("improved/worse", sum((2*y-1)*c > 0), sum((2*y-1)*c < 0))
+    print("lead s", round(min(r.lead for r in ordered), 1),
+          round(max(r.lead for r in ordered), 1))
     gains = np.array(table)[:, 1] - np.array(table)[:, 2]
     print("gain dropping each", np.round((gains.sum() - gains) / (len(gains)-1), 8))
     for label, start in [("rotations", 0), ("within blocks", 20)]:
@@ -241,6 +285,8 @@ def score(train, test, details=False):
         null /= len(shifts)
         print(label, "<= real", sum(null <= cue + 1e-14), "/", len(null),
               "loss quantiles", np.round(np.quantile(null, [.025, .5, .975]), 8))
+    if explain:
+        placement(ordered, z0, z)
 
 
 if __name__ == "__main__":
@@ -257,7 +303,8 @@ if __name__ == "__main__":
                           ("end depths", dict(end=True)), ("older A", dict(older=1))]:
         print(name)
         if args.transfer:
-            score(training, select(tags, trial[2], **options), args.details and not options)
+            score(training, select(tags, trial[2], **options),
+                  args.details and not options, explain=not options)
         else:
             sample = select(tags, trial[2], **options) if options else training
-            score(sample, None, args.details and not options)
+            score(sample, None, args.details and not options, explain=not options)
