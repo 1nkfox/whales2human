@@ -38,7 +38,7 @@ For the optional May replay, use `xlrd==2.0.2` in a virtual environment. The fir
 - `sw140b` numbers 7, 8, 11, 12, 13, 14, 25, 27, 28, 30, 31, 33, 36, 38
 - `sw143a` numbers 1 through 9
 
-We omit `sw140b` numbers 19, 21 and 26 as overlapping views. The [input checksums](inputs.sha256) are relative to `$D` and cover all 27 spreadsheets, the five source CSVs and the 12 W02 tag files. They identify the launch inputs. The scripts do not fetch or execute source code.
+We omit `sw140b` numbers 19, 21 and 26 as overlapping views. The [input checksums](inputs.sha256) are relative to `$D` and cover all 27 spreadsheets, the five source CSVs and the 12 W02 tag files. These identify the launch inputs. T-39 adds the retagged table and one more S06 tag to the same manifest. The scripts do not fetch or execute source code.
 
 To compare checksums for the files you have, run this from the checkout on macOS or Linux. Change the source prefix to the collection you are checking.
 
@@ -92,6 +92,46 @@ python3 -I experiments/fourth.py
 ```
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
+
+## Fourth click and turns
+
+[T-39 report](../theories/current/fourth-turn.md) · [Plan](bend-plan.md) · [Checks and timing of decisions](bend-audit.md) · [Replay](bend.py)
+
+Keep all inputs outside the checkout. The commands below use the same
+input directory as [Start with one file](#start-with-one-file). Tested with
+CPython 3.12.13, NumPy 2.4.6 and SciPy 1.15.3.
+
+```sh
+mkdir -p "$HOME/whales2human-inputs/S01" "$HOME/whales2human-inputs/S06"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$HOME/whales2human-inputs/S01/sperm-whale-dialogues.csv"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$HOME/whales2human-inputs/retag.csv"
+python3.12 -m venv "$HOME/whales2human-inputs/bend-env"
+"$HOME/whales2human-inputs/bend-env/bin/python" -m pip install numpy==2.4.6 scipy==1.15.3
+```
+
+Manually download these eight original files from [Jacobs et al. v2](https://data.mendeley.com/datasets/msvscjgtfp/2)
+into the S06 folder above. If using the full archive, extract just these
+files without the enclosing directory. The script checks [SHA-256](inputs.sha256)
+before reading. No manual annotation or matching is required.
+
+- `sw14_106aprh10.mat`, `sw14_114bprh10.mat`, `sw14_119aprh10.mat`
+- `sw15_061bprh10.mat`, `sw15_078aprh10.mat`, `sw15_085aprh10.mat`, `sw15_090aprh10.mat`
+- `sw16_103aprh10.mat` for transfer
+
+```sh
+"$HOME/whales2human-inputs/bend-env/bin/python" -I experiments/bend.py "$HOME/whales2human-inputs" --transfer --events
+```
+
+Expect 633 development windows, equal-date mean absolute errors
+4.410311°, 4.321174° and 4.403827° (baseline, added ratio, shifted ratio).
+The 49 transfer windows give 3.837690°, 3.806647° and 3.810388°.
+Omit `--events` for summaries or `--transfer` for development only.
+Each detail row gives the [S39](../SOURCES.md#s39-retagged-codas) CSV
+line including header, log ratio, prior angle, quiet and isolation flags,
+[S01](../SOURCES.md#s01-dominica-dialogues) agreement (dash when unavailable),
+measured angle, three forecasts and two absolute errors. The last two
+sections with squared log duration are a separate sensitivity check.
+The 2016 date is now spent for this question.
 
 ## Contributions
 

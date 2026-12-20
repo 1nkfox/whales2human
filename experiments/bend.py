@@ -45,6 +45,7 @@ class Call:
 
 
 def read_calls(path, tags, width):
+    # Day-of-year codes uniquely identify dates in these pinned subsets.
     days = {tag[:3] for tag in tags}
     calls = []
     with path.open(encoding="utf-8-sig", newline="") as stream:
@@ -53,8 +54,8 @@ def read_calls(path, tags, width):
             if tag[:3] not in days:
                 continue
             role = int(r["Whale"])
-            focal = role == 1
-            if "Focal" in r and (float(r["Focal"]) != focal or
+            focal = float(r["Focal"]) if "Focal" in r else int(role == 1)
+            if "Focal" in r and (focal != (role == 1) or
                                  (int(r["IDN"]) != 0) != focal or role < 1):
                 raise ValueError(f"Check source assignment at {i}")
             gaps = []
@@ -64,7 +65,7 @@ def read_calls(path, tags, width):
                     break
                 gaps.append(gap)
             clicks = list(accumulate(gaps, initial=Decimal(r["TsTo"])))
-            calls.append(Call(i, tag, role, focal, clicks))
+            calls.append(Call(i, tag, role, bool(focal), clicks))
     return calls
 
 
@@ -89,6 +90,7 @@ def sensors(root, tag):
 
 
 def angle(data, i, j):
+    """Angle between the two forward unit vectors, including near vertical."""
     _, p, h = data[i]
     _, q, k = data[j]
     dot = sin(p)*sin(q) + cos(p)*cos(q)*cos(h-k)
@@ -106,11 +108,12 @@ class Event:
 
 
 def select(tag, calls, audit, data):
+    """Apply attribution and coverage vetoes before spacing forecasts."""
     local = [c for c in calls if c.tag == tag]
     other = [c for c in calls if c.tag != tag and c.tag[:3] == tag[:3]]
     earlier = [c for c in audit if c.tag[:3] == tag[:3]]
     marks = sorted((x, c.row) for c in local for x in c.clicks)
-    counts = Counter(rows=len(local), marks=len(marks), other_tag=len(other))
+    counts = Counter()
     queue = []
     for c in local:
         if c.focal:
@@ -135,6 +138,7 @@ def select(tag, calls, audit, data):
                  b.clicks[3] <= t for b in nearby):
             counts["echo"] += 1
         elif any(similar(c, b) for b in other):
+            # Retrospective duplicate screen only. Recorder clocks can differ.
             counts["cross"] += 1
         else:
             s, i = int(10*start), int(10*t)
@@ -156,7 +160,9 @@ def select(tag, calls, audit, data):
                                 all(b.clicks[0] < start-1 for b in nearby),
                                 supported(c, earlier)))
     counts["scored"] = len(chosen)
-    print(tag, dict(counts))
+    if counts.total() != len(local):
+        raise ValueError(f"{tag}: unaccounted calls")
+    print(tag, len(local), "rows", len(marks), "marks", len(other), "other-tag rows", dict(counts))
     return chosen
 
 
@@ -189,6 +195,7 @@ def alignment(tag, test, predict):
 
 
 def matrix(group, mode):
+    # Columns: baseline context, optional cue, measured turn.
     cue = np.array([e.cue for e in group])
     x = np.array([e.context for e in group])
     if mode != "base":
@@ -222,7 +229,8 @@ def report(groups, targets, details=False, diagnose=False):
             if any(mask):
                 subsets[name].append(errors[mask])
         print(tag, len(group), "MAE base/cue/shift", *(f"{v:.6f}" for v in losses[-1]),
-              f"slope {coefficient:.6f}", "cue wins", sum(errors[:, 1] < errors[:, 0]))
+              f"slope {coefficient:.6f}", "cue wins", sum(errors[:, 1] < errors[:, 0]),
+              "losses", sum(errors[:, 1] > errors[:, 0]))
         if details:
             print("row log_ratio prior5 quiet isolated S01 actual base cue shift abs_base abs_cue")
             for i, e in enumerate(group):
@@ -231,6 +239,9 @@ def report(groups, targets, details=False, diagnose=False):
                       *(f"{v:.6f}" for v in [e.turn, *np.array(preds)[:, i], *errors[i, :2]]))
     base, cue, shift = np.mean(losses, axis=0)
     print(f"Equal dates: {base:.6f} {cue:.6f} {shift:.6f} gain {base-cue:+.6f}")
+    if diagnose:
+        ratios = [np.exp(e.cue) for tag in targets for e in groups[tag]]
+        print(f"{len(ratios)} windows, pooled median ratio {np.median(ratios):.6f}")
     for name, values in subsets.items():
         if values:
             b, c, _ = np.mean([v.mean(axis=0) for v in values], axis=0)
