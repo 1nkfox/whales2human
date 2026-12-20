@@ -70,6 +70,18 @@ python3 -I experiments/pacific_w04_repertoire.py \
 
 Expected scores are **5/19 vs 4** ordinary, **2/14 vs 2** within exact type and **4/18 vs 3** within clan. The small original advantage therefore disappears on the 14 type-testable cases.
 
+## Birth-encounter W04 context controls
+
+This exploratory analysis restricts mild peers to the same `SegmentWhale` or `Recording`:
+
+```sh
+python3 -I experiments/birth_w04_context.py \
+  "$D/S05/Haifa_annotations.csv" \
+  --csv experiments/birth-w04-context-cases.csv
+```
+
+Expected scores are **10/21 vs 5/3** ordinary, **10/21 vs 1/3** within whale and **8/18 vs 1/2** within recording. The context controls do not attenuate the association; exact coda type is unavailable.
+
 ## Which recordings count
 
 The [Dominica dialogue file](../SOURCES.md#s01-dominica-dialogues) has 13 dates. Its development dates are 2014-04-16, 2014-04-24, 2014-04-29, 2015-03-02, 2015-03-19, 2015-03-26 and 2015-03-31. The six remaining dates from 2015-04-01 onward have already been scored. [F04](../theories/failed/dive-state.md) preserves the result. They cannot provide another unseen test. Do not select settings on them.

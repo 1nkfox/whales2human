@@ -25,6 +25,8 @@ An [exploratory S14 broad-group check](fourth-click-caribbean-repertoire.md) lef
 
 The [Pacific exact-type check](fourth-click-pacific-repertoire.md) changed the weak remainder from **5/19 versus 4** to **2/14 versus 2**; the broader clan control remained **4/18 versus 3**. Thus the small Pacific advantage also disappears on cases testable within exact coda type.
 
+The [birth-encounter context check](fourth-click-birth-context.md) did not attenuate its result: same-`SegmentWhale` controls gave **10/21 versus 1/3**, and same-recording controls **8/18 versus 1/2**. Exact coda type is unlabelled in that source.
+
 ## How the conclusion could change
 
 The Caribbean result uses many calls from one birth encounter. It is an exploratory comparison after inspecting the collections. The small Pacific advantage after matching is a reason to test local recording and repertoire differences. Most sharp Caribbean examples still stop before seven.
