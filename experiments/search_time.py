@@ -1,0 +1,240 @@
+"""T-127. Forecast the next marked feeding buzz. See search-time-plan.md."""
+import argparse
+from collections import Counter, defaultdict
+import csv
+from dataclasses import dataclass
+import hashlib
+import io
+from math import isfinite, log, log1p
+from pathlib import Path
+from zipfile import ZipFile
+
+import numpy as np
+
+
+DIGEST = "2b11e1a81e552916a49a3a494ad588dddaa992a8d728b25bd2f1cdc9897b7be5"
+# UTC from midnight on deployment day, continuing through the next day.
+GROUPS = {
+    "sw05_199": (["13:05:47", "14:43:15", "16:57:12"], [("00:00:00", "48:00:00")]),
+    "sw17_182": (["17:00:35", "17:17:16"], [
+        ("17:36:00", "22:18:00"), ("22:58:01", "24:54:00"),
+        ("25:34:01", "27:28:00"), ("28:08:19", "29:39:00")]),
+    "sw17_186": (["17:03:51", "23:08:53"], [
+        ("23:40:00", "28:12:00"), ("28:52:01", "32:32:00"),
+        ("33:12:01", "34:33:00")]),
+}
+
+
+def clock(text):
+    h, m, s = map(int, text.split(":"))
+    return ((h * 60 + m) * 60 + s) * 1000
+
+
+@dataclass(frozen=True)
+class Buzz:
+    key: str
+    tag: str
+    start: int
+    end: int
+    depth: float
+    speed: float
+
+    def features(self):
+        return log((self.end - self.start) / 1000), self.depth, self.speed
+
+
+def read(path, test):
+    if hashlib.sha256(path.read_bytes()).hexdigest() != DIGEST:
+        raise ValueError("Expected Data Sheet 1 ZIP from S101B")
+    series = defaultdict(list)
+    with ZipFile(path) as archive, archive.open("IsojunnoMiller_2018_btab.csv") as f:
+        for row in csv.DictReader(io.TextIOWrapper(f)):
+            tag = row["ind"]
+            if tag[:-1] not in GROUPS or (not test and not tag.startswith("sw05")):
+                continue
+            origin = clock(GROUPS[tag[:-1]][0]["abc".index(tag[-1])])
+            t, d = float(row["sfromtot"]), float(row["duration"])
+            if not (isfinite(t) and isfinite(d) and d > 0):
+                raise ValueError(row[""])
+            series[tag].append(Buzz(row[""], tag, origin + round(t * 1000),
+                                    origin + round((t + d) * 1000),
+                                    float(row["depth_mean"].replace("NA", "nan")),
+                                    float(row["vspeed_mean"].replace("NA", "nan"))))
+    for events in series.values():
+        events.sort(key=lambda b: b.start)
+        assert len({b.start for b in events}) == len(events)
+    return series
+
+
+@dataclass(frozen=True)
+class Trial:
+    b: Buzz
+    a: Buzz
+    previous_b: Buzz
+    previous_a: Buzz
+    following: Buzz
+    age: int
+    earlier: bool
+
+    @property
+    def wait(self):
+        return (self.following.start - self.b.end) / 1000
+
+    @property
+    def pace(self):
+        return log1p((self.a.start - self.previous_a.end) / 1000)
+
+    def inputs(self):
+        return [log1p((self.b.start - self.previous_b.end) / 1000),
+                *self.b.features(), self.b.depth**2, *self.a.features(),
+                abs(self.b.depth - self.a.depth), log1p(self.age / 1000)]
+
+
+def select(series, group, shift=0):
+    clocks, windows = GROUPS[group]
+    tags = [group + letter for letter in "abc"[:len(clocks)]]
+    periods = [(clock(s), clock(e)) for s, e in windows]
+    excluded = Counter()
+    trials = []
+    for tag in tags:
+        others = [(a, j) for name in tags if name != tag
+                  for j, a in enumerate(series[name])]
+        for i, b in enumerate(series[tag]):
+            period = next(((s, e) for s, e in periods if s <= b.start and b.end < e), None)
+            if period is None:
+                excluded["outside"] += 1
+                continue
+            lo, hi = period
+            prev = series[tag][i - 1] if i else None
+            if not prev or prev.start < lo or not 0 < b.start - prev.end <= 600000:
+                excluded["B_history"] += 1
+                continue
+            pair = min(((a, j) for a, j in others
+                        if 30000 <= b.start - (a.end + shift) <= 600000),
+                       key=lambda item: (-item[0].end, item[0].tag), default=None)
+            if pair is None:
+                excluded["no_A"] += 1
+                continue
+            a, j = pair
+            old = series[a.tag][j - 1] if j else None
+            if not old or old.start + shift < lo or not 0 < a.start - old.end <= 600000:
+                excluded["A_history"] += 1
+                continue
+            if not all(map(isfinite, (a.depth, a.speed, b.depth, b.speed))):
+                excluded["sensors"] += 1
+                continue
+            # Only now look for a mark to score. Missing follow-up is not a long wait.
+            if i + 1 == len(series[tag]):
+                excluded["last"] += 1
+                continue
+            after = series[tag][i + 1]
+            if after.start >= hi or after.start <= b.end:
+                excluded["boundary" if after.start >= hi else "overlap"] += 1
+                continue
+            trials.append(Trial(b, a, prev, old, after, b.start - a.end - shift,
+                                prev.end < a.start + shift))
+    print(group, shift, "inventory", sum(len(series[t]) for t in tags), dict(excluded),
+          "scored", len(trials), "capped", sum(r.wait > 600 for r in trials))
+    return trials
+
+
+def arrays(rows):
+    return np.array([r.inputs() for r in rows]), np.log1p([min(600, r.wait) for r in rows])
+
+
+def ridge(x, y):
+    center, sd = x.mean(axis=0), x.std(axis=0)
+    scale = np.where(sd > 0, sd, 1)
+    z = (x - center) / scale
+    coef = np.linalg.solve(z.T @ z + 10 * np.eye(z.shape[1]), z.T @ (y - y.mean()))
+    return lambda v: y.mean() + ((v - center) / scale) @ coef
+
+
+def clip(v):
+    return np.clip(v, 0, log1p(600))
+
+
+def weights(rows):
+    counts = Counter(r.b.tag for r in rows)
+    return np.array([1 / (len(counts) * counts[r.b.tag]) for r in rows])
+
+
+def rotations(rows, base, y):
+    # Each sender contributes a vector of weighted losses, one per offset.
+    # Combine by addition so even the three-tag development group is exact.
+    losses = np.zeros(1)
+    w = weights(rows)
+    for tag in sorted({r.a.tag for r in rows}):
+        idx = [i for i, r in enumerate(rows) if r.a.tag == tag]
+        values = {rows[i].a: rows[i].pace for i in idx}
+        order = sorted(values, key=lambda a: a.start)
+        ids = {a: i for i, a in enumerate(order)}
+        positions = [ids[rows[i].a] for i in idx]
+        gaps = np.array([values[a] for a in order])
+        loss = []
+        for k in range(len(order)):
+            pred = clip(base[idx] + 0.1 * np.roll(gaps, k)[positions])
+            loss.append(w[idx] @ (pred - y[idx])**2)
+        losses = np.add.outer(losses, loss).ravel()
+    print("rotation tail", np.count_nonzero(losses <= losses[0] + 1e-12),
+          "/", losses.size, "mean loss", round(losses.mean(), 8))
+
+
+def score(rows, history, context, details=False, checks=True):
+    if not rows:
+        return
+    x, y = arrays(rows)
+    c = context(x)
+    change = 0.1 * (np.array([r.pace for r in rows]) - x[:, 0])
+    pred = clip(np.column_stack([history(x[:, :5]), c, c + change, c - change]))
+    error = (pred - y[:, None])**2
+    gain = error[:, 1] - error[:, 2]
+
+    def show(label, idx):
+        if not idx:
+            print(label, "no cases")
+            return
+        mse = weights([rows[i] for i in idx]) @ error[idx]
+        print(label, len(idx), *(f"{v:.8f}" for v in mse),
+              "gain", f"{mse[1] - mse[2]:+.8f}", "wins/losses",
+              sum(gain[idx] > 1e-12), sum(gain[idx] < -1e-12))
+
+    show("H C F opposite", list(range(len(rows))))
+    if not checks:
+        return
+    for tag in sorted({r.b.tag for r in rows}):
+        show(tag, [i for i, r in enumerate(rows) if r.b.tag == tag])
+    reuse = Counter(r.a.key for r in rows)
+    print("distinct A", len(reuse), "max reuse", max(reuse.values()))
+    for key in sorted(k for k in reuse if reuse[k] == max(reuse.values())):
+        show("omit " + key, [i for i, r in enumerate(rows) if r.a.key != key])
+    show("earlier", [i for i, r in enumerate(rows) if r.earlier])
+    rotations(rows, c - 0.1 * x[:, 0], y)
+    if details:
+        for r, p, g in zip(rows, pred, gain):
+            print("trial", r.b.key, r.a.key, r.previous_b.key, r.previous_a.key,
+                  r.following.key, int(r.earlier), f"{r.wait:.3f}",
+                  *(f"{v:.9f}" for v in np.expm1(p)), f"{g:+.9f}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("archive", type=Path)
+    parser.add_argument("--test", action="store_true")
+    parser.add_argument("--details", action="store_true")
+    args = parser.parse_args()
+    series = read(args.archive, args.test)
+    train = select(series, "sw05_199")
+    x, y = arrays(train)
+    history, context = ridge(x[:, :5], y), ridge(x, y)
+    for group in GROUPS:
+        if group != "sw05_199" and not args.test:
+            break
+        rows = train if group == "sw05_199" else select(series, group)
+        score(rows, history, context, args.details)
+        for shift in (-10000, 10000):
+            score(select(series, group, shift), history, context, checks=False)
+
+
+if __name__ == "__main__":
+    main()
