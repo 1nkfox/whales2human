@@ -1869,5 +1869,5 @@ manual `M3` bout-boot `p = 0.132` vs date-boot `p = 0.012`, `<= 15 s`
 cross-tag `URN` split (`BOTH_1` `6/51`, `kappa = +0.764`; distinct calls
 `34/50`, `kappa = -0.206`), and `1-hour` `TagOnTime` offsets on `sw078a/c`
 (`-3,599.2 s`) and `sw090a/b` (`+3,599.7 s`, shared coda `6998/7284`).
-OpenAI Codex (`gpt-6.3-astra`) independently reproduced all headline metrics
-from the raw files. No manual labeling needed.
+OpenAI Codex (`gpt-6.3-astra`) and Claude Opus 5.5 independently verified
+all headline metrics directly from the raw files. No manual labeling needed.
