@@ -123,6 +123,26 @@ def rotations(p):
     return np.mean(draws, axis=0)
 
 
+def floored_limit(p, column):
+    """Minimize the equal-pair quadratic on each interval of constant active set."""
+    base, y = p[column].to_numpy(), p.y.to_numpy()
+    z = (p.x * p.flag).to_numpy()
+    w = 1 / (p.groupby("group").y.transform("size").to_numpy() * p.group.nunique())
+    edges = np.unique(np.r_[0, -base[z < 0] / z[z < 0], np.inf])
+
+    def loss(k):
+        return w @ (y - np.maximum(0, base + k*z))**2
+
+    best = (loss(0), 0.)
+    for lo, hi in zip(edges, edges[1:]):
+        mid = (lo + hi) / 2 if np.isfinite(hi) else lo + 1
+        active = w * (base + mid*z > 0)
+        denom = active @ (z*z)
+        k = np.clip((active*z) @ (y-base) / denom, lo, hi) if denom else lo
+        best = min(best, (loss(k), k))
+    print(column, "MSE at .10, best weight, best MSE", loss(.1), best[1], best[0])
+
+
 def report(rows, cases):
     p = predict(rows)
     by, counts = scores(p)
@@ -147,6 +167,11 @@ def report(rows, cases):
     weight = max(0, cross.mean() / square.mean())
     print("cross", cross.to_list(), "mean square", square.mean(),
           "best weight", weight, "saving", weight**2 * square.mean())
+    floored_limit(p, "context")
+    floored_limit(p, "own")
+    for group in by.index:
+        print("drop scores", group, end=" ")
+        floored_limit(p[p.group != group], "context")
     if cases:
         for r in p.itertuples():
             print("case", r.donor, r.A, r.B, int(r.flag), r.x, r.prior,

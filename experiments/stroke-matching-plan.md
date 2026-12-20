@@ -94,3 +94,11 @@ pair by removing its scores without refitting. These are hindsight
 limits on this specific rule. No replacement forecast or new validation.
 Independently join the original clocks from A forward and solve the
 primary regressions by augmented least squares.
+
+## Sensitivity result
+
+At 696b6d2 the follow-up was fixed. With the floor the best common
+weight was zero for both baselines. Adding 0.10 x on marked minutes
+to B alone gave 3.835388. Dropping 241's scores allowed a saving of
+0.001019 on context. Keep the retirement. The [report](../theories/failed/stroke-matching.md)
+gives exclusions, misses, controls and the independent check.
