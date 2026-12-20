@@ -82,3 +82,25 @@ Count exclusions. Never pool them or count blank regions as silence.
 
 Planned replay from the root, Python 3.13, external directories,
 `python -m experiments.buzz_slowing ARCHIVES GULF DOMINICA`.
+
+## Decisions after the first run
+
+[Plan](https://github.com/lazarevtill/whales2human/commit/f9bab67c9b5e584f74efdbdbc857154dcefa1e61)
+· [scorer](https://github.com/lazarevtill/whales2human/commit/eff4f296885592c86ce52ba6c89fc0b3bc132f9d).
+No qualified arrival sample. All 328 nonfocal BUZZ intervals fit
+inside same-tag S101B intervals. The longest depth run was 80 s.
+The Gulf yielded 18 proxy pairs and May three, each with only one
+discordance. Brier .160 to .250 and .160 to .094675 respectively.
+The corresponding maximum numbers of informative pairs were two
+and three. April yielded none. Keep the result inconclusive.
+
+Two possible objections on these spent data. Could the greedy
+algorithm hide cases in which the mark beats slowing? Enumerate
+every admissible discordant edge before enforcing non-reuse. Count
+which predictor picks the turning minute, with ties separate.
+Could the arbitrary file-minute phase exclude the six April
+recorder events? Repeat the eligibility check on every whole
+second consistent with each event, and separately shift all six
+by 20 s each way for the plot uncertainty. Count starts that
+qualify at least once and turns, keeping repeated views together.
+Use the same limits and no new forecast or claim of replication.
