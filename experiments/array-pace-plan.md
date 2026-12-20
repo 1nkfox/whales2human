@@ -35,3 +35,16 @@ reject this rule if covered, or label insufficient coverage inconclusive.
 Shared activity, echoes and missing clicks could mimic a change.
 Replay with python experiments/array_pace.py DIR and pinned file hashes.
 Check row arithmetic independently and retain failed detector versions.
+
+## Detector freeze
+
+The first October minute gave 972 six-channel candidates in a pilot
+using the strongest 1000 local peaks over 2.5 times median. No forecast
+scored. Discard that noncausal ranking. Use the previous second's median
+times three and 5 ms local maxima. Exact detector and eligibility in the
+accompanying code. Require correlations >=0.55 and margin >=0.035 outside
+60 us. Both short baselines must differ across trains by at least 120 us
+in the same direction, the long one by 2.5 ms. Require all nine comparisons.
+Reject three nearly fixed offsets spanning at most 5 ms. Report direction
+by delay ordering. Exclude returns already detected by 30 ms. Freeze
+both dates now, with the first second for background and 30 ms edge guard.
