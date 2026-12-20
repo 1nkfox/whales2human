@@ -19,6 +19,11 @@ F04_DATES = {
     "sw069b": "2014-04-13", "sw071a": "2014-04-18", "sw075a": "2014-04-26",
     "sw078b": "2015-03-20", "sw080a": "2015-03-27", "sw091a": "2015-04-01",
 }
+LATER_DATES = {
+    "sw097a": "2015-04-07", "sw100a": "2015-04-10", "sw100b": "2015-04-10",
+    "sw103a": "2016-04-12", "sw115b": "2016-04-24",
+    "sw133a": "2016-05-12", "sw133b": "2016-05-12", "sw134a": "2016-05-13",
+}
 SHA256 = "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"
 
 
@@ -105,14 +110,16 @@ def opening_coverage(groups):
     counts = Counter()
     for date, codas in sorted(groups.items()):
         for sharp in (coda for coda in codas if coda.sharp):
-            for same_type in (False, True):
+            for mode in ("ordinary", "guy", "tree"):
                 peers = [peer for peer in codas if not peer.sharp and
-                         (not same_type or peer.repertoire == sharp.repertoire) and
+                         (mode == "ordinary" or
+                          (mode == "guy" and peer.repertoire == sharp.repertoire) or
+                          (mode == "tree" and peer.decision_tree == sharp.decision_tree)) and
                          all(sharp.gaps[i] / 1.15 <= peer.gaps[i] <= sharp.gaps[i] * 1.15
                              for i in (0, 1))]
                 if peers:
-                    counts["same_type_matched" if same_type else "matched"] += 1
-                    counts[("same_type_" if same_type else "") + date] += 1
+                    counts[mode + "_matched"] += 1
+                    counts[mode + "_" + date] += 1
     return counts
 
 
@@ -210,10 +217,15 @@ def main():
     parser.add_argument("--csv", type=Path)
     parser.add_argument("--details", action="store_true")
     parser.add_argument("--coverage", action="store_true", help="Opening-only F04-date coverage")
+    parser.add_argument("--later-coverage", action="store_true", help="Opening-only later-date coverage")
     args = parser.parse_args()
-    if args.coverage:
-        groups, counts = load(args.csv_input, F04_DATES)
-        print(f"F04-date opening-only coverage: {dict(counts)}; matches={dict(opening_coverage(groups))}")
+    if args.coverage or args.later_coverage:
+        date_map = LATER_DATES if args.later_coverage else F04_DATES
+        label = "Later-date" if args.later_coverage else "F04-date"
+        groups, counts = load(args.csv_input, date_map)
+        sharp_by_date = {date: sum(coda.sharp for coda in codas) for date, codas in sorted(groups.items())}
+        print(f"{label} opening-only coverage: {dict(counts)}; matches={dict(opening_coverage(groups))}; "
+              f"sharp_by_date={sharp_by_date}")
         return
     groups, counts = load(args.csv_input)
     cases, mild = match(groups)
