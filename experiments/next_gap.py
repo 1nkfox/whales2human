@@ -5,6 +5,7 @@ import hashlib
 from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from decimal import Decimal
 from itertools import accumulate
 from pathlib import Path
 from random import Random
@@ -42,18 +43,42 @@ class Call:
         return self.clicks[1] - self.start if len(self.clicks) > 1 else 0
 
 
-def records(root, tags, disputed):
+def development(root, details):
+    """Audit the original, unthinned tables. Do not realign clocks by the outcome."""
+    recs, credits = defaultdict(list), defaultdict(list)
+    flagged = set()
+    pairs = Counter()
+    with checked(root, "S01/sperm-whale-dialogues.csv").open(newline="") as file:
+        for n, r in enumerate(csv.DictReader(file), 2):
+            name = r["REC"]
+            day, tag = name[2:5], name[2:6]
+            if day not in DATES:
+                continue
+            gaps = [Decimal(r[f"ICI{k}"]) for k in range(1, int(r["nClicks"]))]
+            ts = list(accumulate(map(float, gaps), initial=float(r["TsTo"])))
+            call = Call(n, r["Whale"] == "1", ts)
+            recs[name].append(call)
+            if call.wearer and gaps:
+                group = credits[day, len(gaps)]
+                for other, row, prev in group:
+                    if tag == other:
+                        continue
+                    worst = max(abs(x-y) for x, y in zip(gaps, prev))
+                    if worst <= Decimal("0.002"):
+                        flagged.update((n, row))
+                        pairs[day] += 1
+                        if details:
+                            print("pair", day, other, row, tag, n, "max_ms", worst*1000)
+                group.append((tag, n, gaps))
+    print("double credits", dict(pairs), "unique rows", len(flagged))
+    return recs, flagged
+
+
+def records(root, tags, disputed, recs):
     if tags:
-        recs = defaultdict(list)
-        with checked(root, "S01/sperm-whale-dialogues.csv").open(newline="") as file:
-            for n, r in enumerate(csv.DictReader(file), 2):
-                if r["REC"][2:6] not in tags:
-                    continue
-                gaps = [float(r[f"ICI{k}"]) for k in range(1, int(r["nClicks"]))]
-                ts = list(accumulate(gaps, initial=float(r["TsTo"])))
-                recs[r["REC"]].append(Call(n, r["Whale"] == "1", ts))
         for name, calls in sorted(recs.items()):
-            yield DATES[name[2:5]], name, calls
+            if name[2:6] in tags:
+                yield DATES[name[2:5]], name, calls
     else:
         for path in sorted(FILES):
             if not path.startswith("S04/"):
@@ -92,7 +117,7 @@ class Forecast:
         return [abs(v-self.target) for v in (self.last, self.own, self.context, update)]
 
 
-def predict(day, rec, calls, counts, details):
+def predict(day, rec, calls, counts, details, flagged):
     calls.sort(key=lambda c: (c.start, c.row))
     marks = sorted((t, c.row) for c in calls for t in c.clicks)
     counts.update(calls=len(calls), clicks=len(marks), wearer=sum(c.wearer for c in calls))
@@ -134,7 +159,9 @@ def predict(day, rec, calls, counts, details):
             used.add(j)
             own = (b[j-1].gap+b[j-2].gap)/2
             context = (2*own+prior.gap)/3
-            if j == len(b) or starts[j] > now+5:
+            if b[j-2].row in flagged or b[j-1].row in flagged:
+                reason = "disputed_history"
+            elif j == len(b) or starts[j] > now+5:
                 reason = "unobserved"
             elif j+1 < len(b) and starts[j] == starts[j+1]:
                 reason = "tied"
@@ -142,6 +169,8 @@ def predict(day, rec, calls, counts, details):
                 reason = "incomplete_return"
             elif disputed(b[j], float("inf")):
                 reason = "target_conflict"
+            elif b[j].row in flagged:
+                reason = "disputed_return"
             else:
                 reason = "scored"
                 rows = (b[j-2].row, b[j-1].row, prior.row, a.row, b[j].row)
@@ -212,13 +241,17 @@ if __name__ == "__main__":
     parser.add_argument("root", type=Path)
     parser.add_argument("--details", action="store_true")
     args = parser.parse_args()
-    for name, tags, disputed in (("S01", PRIMARY, False), ("alternate", OTHER, False),
-                                   ("May", None, False), ("May+27", None, True)):
+    recs, flagged = development(args.root, args.details)
+    for name, tags, disputed, omit in (
+            ("S01", PRIMARY, False, set()), ("alternate", OTHER, False, set()),
+            ("S01-audited", PRIMARY, False, flagged),
+            ("alternate-audited", OTHER, False, flagged),
+            ("May", None, False, set()), ("May+27", None, True, set())):
         print("==", name)
         counts = defaultdict(Counter)
         events = []
-        for day, rec, calls in records(args.root, tags, disputed):
-            events.extend(predict(day, rec, calls, counts[day], args.details))
+        for day, rec, calls in records(args.root, tags, disputed, recs):
+            events.extend(predict(day, rec, calls, counts[day], args.details, omit))
         for day, c in sorted(counts.items()):
             print(day, dict(c))
         print("all", dict(sum(counts.values(), Counter())))
