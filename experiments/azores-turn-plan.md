@@ -77,3 +77,18 @@ external to git, archive hashes and commands in the replay notes.
 ```sh
 python3 -I experiments/azores_turn.py "$D" --details --audio
 ```
+
+## T-117 · Challenge after the table run
+
+[PR #117](https://github.com/DenisSergeevitch/whales2human/pull/117).
+At d5a5b27, 21 eligible Azores transitions gave .2082540 → .2408485,
+with 11 successive focal repeats from CSV rows 14–29. This could be a
+single activity phase. The four CODAS f rows include background notes
+and broad blocks can combine several animals. Before looking at audio
+or new scores, repeat after blocking all plural rows (including for
+history), then separately block the entire longest focal run (rows
+14–29 inclusive). Also keep only rows lasting ≤1 s as anchors and
+targets, without removing them from history. Finally compare the
+persistence rival with within-minute label permutations, where fixed
+roles in single-role minutes cannot be informative. Keep the primary
+run intact. All additional checks are retrospective.
