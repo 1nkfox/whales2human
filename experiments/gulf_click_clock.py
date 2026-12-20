@@ -150,7 +150,7 @@ def restrict(tag, key):
 
 
 def evaluate(label, bars, probs, keys, details=False, move=0, drop=False,
-             translate=False, primary=False, verbose=False):
+             translate=False, primary=False, verbose=False, clock=0):
     rng = np.random.default_rng(165)
     groups = []
     for date, (start, end) in PHASE.items():
@@ -160,6 +160,8 @@ def evaluate(label, bars, probs, keys, details=False, move=0, drop=False,
             continue
         offsets = {k: round((FIELD[k][0]-WARD.get(k, FIELD[k][0]))/STEP)
                    if translate else 0 for k in tags}
+        if clock:
+            offsets["254c"] += clock
         # One rotation per tag in each draw. First row keeps observed alignment.
         shifts = {}
         for k, tag in tags.items():
@@ -170,6 +172,7 @@ def evaluate(label, bars, probs, keys, details=False, move=0, drop=False,
         for b, tag in tags.items():
             rejected = Counter()
             rows = []
+            shared = 0
             for t, age, y in decisions(tag, rejected):
                 if age not in probs:
                     rejected["sparse age"] += 1
@@ -178,6 +181,7 @@ def evaluate(label, bars, probs, keys, details=False, move=0, drop=False,
                     rejected["phase"] += 1
                     continue
                 cues, names = [], []
+                together = False
                 for a, other in tags.items():
                     if a == b:
                         continue
@@ -186,11 +190,16 @@ def evaluate(label, bars, probs, keys, details=False, move=0, drop=False,
                         continue
                     i = u-other.lo
                     f = shifts[a][:, i-6:i-1].max(axis=1)
+                    # A's first blank j follows three inked columns.
+                    # Did B's current bout already cover all three?
+                    for j in np.flatnonzero(shifts[a][0, i-6:i-1])+t-6:
+                        together |= j-3 >= t-age+1
                     names.append(f"{a}={int(f[0])}")
                     cues.append(f)
                 if not cues:
                     rejected["no donor"] += 1
                     continue
+                shared += int(together)
                 p = probs[age]
                 high = min(.99, p+.15)
                 q = p+(high-p)*np.mean(cues, axis=0)
@@ -209,6 +218,9 @@ def evaluate(label, bars, probs, keys, details=False, move=0, drop=False,
                       len(rows), int(block[:, 0].sum()), int(block[:, 1].sum()),
                       int(block[:, 0]@block[:, 1]), *block[:, 2:4].sum(0).astype(int),
                       "base always cue", *means[:3].round(6), dict(rejected))
+            if label.startswith("clock"):
+                print(label, b, "n cues together exits_after_cue", len(rows),
+                      int(block[:, 1].sum()), shared, int(block[:, 0]@block[:, 1]))
             per_tag.append(means)
         if per_tag:
             groups.append(np.mean(per_tag, axis=0))
@@ -240,6 +252,8 @@ def main():
     for cutoff in (64, 100):
         alt = extract(args.hildebrand, cutoff)
         evaluate(f"ink{cutoff}", alt, train(alt, False), good, primary=True)
+    for delta in range(-3, 4):
+        evaluate(f"clock{delta:+d}", bars, probs, good, primary=True, clock=delta)
     evaluate("plotted", bars, probs, FIELD, args.details, verbose=True)
     evaluate("translated", bars, probs, FIELD, args.details, translate=True, verbose=True)
 
