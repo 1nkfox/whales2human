@@ -4,7 +4,7 @@
 
 This is a good first project for someone who has access to a new, independently annotated collection. The [fourth-click result](../../discoveries/fourth-click.md) is vulnerable to the same problem when two voices overlap.
 
-[Moving the boundary](../../discoveries/moved-boundary.md) in [PR #107](https://github.com/DenisSergeevitch/whales2human/pull/107) tested one part of this. W01 held in Dominica after rejoining rows less than 600 ms apart. The birth encounter is unresolved. Clicks that nobody marked remain untested.
+[Moving the boundary](moved-boundary.md) in [PR #107](https://github.com/DenisSergeevitch/whales2human/pull/107) rejoined rows less than 600 ms apart on the old recordings. W01 kept most of its Dominica advantage, but the test gives no verdict. Clicks that nobody marked remain untested.
 
 ## Proposed test
 

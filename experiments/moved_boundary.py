@@ -141,7 +141,10 @@ def show(label, result):
 
 
 def planted(calls, chosen):
-    """Cut each qualifying call at its first 100 ms gap from click nine."""
+    """Cut each qualifying call one gap after its first 100 ms gap from click nine.
+
+    The plan says to cut at that gap, which leaves W01 nothing to forecast.
+    """
     chosen, out = set(chosen), []
     for call in calls:
         k = next((i + 1 for i in range(7, len(call.prefix)) if call.prefix[i] >= .100), None) \
@@ -156,6 +159,18 @@ def planted(calls, chosen):
     return out
 
 
+def overlap_labels(calls):
+    """Count labels that timing alone rebuilds: one more than the highest active label."""
+    rebuilt, active = 0, defaultdict(list)
+    ns = lambda t: round(t * 1e9)
+    for c in sorted(calls, key=lambda c: (c.group, ns(c.clicks[0]), c.row)):
+        active[c.group] = [(end, n) for end, n in active[c.group] if end >= ns(c.clicks[0])]
+        label = 1 + max((n for _, n in active[c.group]), default=0)
+        active[c.group].append((ns(c.clicks[-1]), label))
+        rebuilt += label == int(c.voice[1])
+    return rebuilt
+
+
 def analyse(source, path, details):
     calls = list(load(source, path))
     chosen = eligible(source, calls)
@@ -165,15 +180,17 @@ def analyse(source, path, details):
     loose = lambda t: lambda c, k: anyone.remaining(c, k, t)
 
     print(f"\n{source}: {len(chosen)} eligible, {len(forecasts)} forecasts")
+    if source == "birth":
+        print(f"  labels rebuilt from timing alone (post hoc): {overlap_labels(calls)}/{len(calls)}")
     launch = score(forecasts, same(0))
     want = {"dominica": (71, 74, 52, 54, 32.67), "birth": (79, 84, 72, 76, 42.17)}[source]
     if launch[:4] + (round(launch[4], 2),) != want:
         raise SystemExit(f"Launch score not reproduced: {launch}")
     primary, harsh = score(forecasts, same(PRIMARY)), score(forecasts, loose(PRIMARY))
     show("launch", launch)
-    show("same voice, 600 ms (primary)", primary)
+    show("same label, 600 ms (primary)", primary)
     show("any voice, 600 ms", harsh)
-    show("no boundaries, 1.0 s, same voice", score(forecasts, voice.window))
+    show("no boundaries, 1.0 s, same label", score(forecasts, voice.window))
 
     followed = [(c, k, [p for p in ps if anyone.followed(p)])
                 for c, k, ps in forecasts if anyone.followed(c)]
@@ -193,7 +210,7 @@ def analyse(source, path, details):
         print(f"    {g}: {score(kept, same(PRIMARY))[5]:+.2f} / {score(kept, same(0))[5]:+.2f}")
 
     grid = [i / 20 for i in range(2, 101)]
-    for name, rule in (("same voice", same), ("any voice", loose)):
+    for name, rule in (("same label", same), ("any voice", loose)):
         gains = [(t, score(forecasts, rule(t))[5]) for t in grid]
         lost = next((t for t, g in gains if g <= launch[5] / 2), None)
         print(f"  sweep, {name}: half lost at {lost} s. " +
@@ -205,8 +222,10 @@ def analyse(source, path, details):
     for c in cut:
         by_row.setdefault(c.row, c)
     cut_forecasts = [(by_row[c.row], k, [by_row[p.row] for p in ps]) for c, k, ps in forecasts]
-    show("planted cuts, before joining", score(cut_forecasts, lambda c, k: cut_tracks.remaining(c, k, 0)))
-    show("planted cuts, joined at 600 ms", score(cut_forecasts, lambda c, k: cut_tracks.remaining(c, k, PRIMARY)))
+    literal = sum(any(g >= .100 for g in c.prefix[7:k - 1]) for c, k, _ in forecasts)
+    print(f"  planted cuts at the 100 ms gap, as planned: {literal}/{len(forecasts)} forecasts remain")
+    show("cut one gap later, before joining", score(cut_forecasts, lambda c, k: cut_tracks.remaining(c, k, 0)))
+    show("cut one gap later, 600 ms", score(cut_forecasts, lambda c, k: cut_tracks.remaining(c, k, PRIMARY)))
 
     slots = Counter(p for _, _, ps in forecasts for p in ps)
     kept_share = {}
@@ -218,15 +237,15 @@ def analyse(source, path, details):
           f"{worst.row} ({slots[worst]} places) the gain kept is {kept_share[worst]:.1%}. "
           f"Below 80% in {sum(v < .8 - EPS for v in kept_share.values())} of {len(chosen)} deletions")
 
-    silences = []
+    pauses = []
     for c, k, _ in forecasts:
         nxt = next(voice.later(c, c.clicks[k]), None)
         if nxt:
-            silences.append(nxt.clicks[0] - c.clicks[-1])
-    silences.sort()
-    print(f"  silence after forecast calls, same voice: n={len(silences)} min={silences[0]:.3f} "
-          f"median={silences[len(silences)//2]:.3f} under 0.6={sum(s < .6 for s in silences)}")
-    for name, rule in (("same voice", same), ("any voice", loose)):
+            pauses.append(nxt.clicks[0] - c.clicks[-1])
+    pauses.sort()
+    print(f"  unmarked time after forecast calls, same label: n={len(pauses)} min={pauses[0]:.3f} "
+          f"median={pauses[len(pauses)//2]:.3f} under 0.6={sum(s < .6 for s in pauses)}")
+    for name, rule in (("same label", same), ("any voice", loose)):
         for c, k, ps in forecasts:
             before, after = same(0)(c, k), rule(PRIMARY)(c, k)
             if before <= 2 < after:
@@ -235,7 +254,7 @@ def analyse(source, path, details):
         for c, k, ps in forecasts:
             print("  row", c.row, "click", k + 1, "remaining", same(0)(c, k), same(PRIMARY)(c, k),
                   loose(PRIMARY)(c, k), voice.window(c, k), "peers", [p.row for p in ps])
-    return launch[5], primary[5], harsh[5]
+    return launch[5], primary[5], harsh[5], literal == len(forecasts)
 
 
 if __name__ == "__main__":
@@ -245,10 +264,11 @@ if __name__ == "__main__":
     parser.add_argument("--details", action="store_true")
     a = parser.parse_args()
     gains = [analyse(s, p, a.details) for s, p in (("dominica", a.dominica), ("birth", a.birth))]
-    if any(p <= l / 2 for l, p, _ in gains):
+    if any(p <= l / 2 for l, p, *_ in gains):
         verdict = "FAILS"
-    elif all(p >= .8 * l and h > l / 2 for l, p, h in gains):
+    elif all(p >= .8 * l and h > l / 2 for l, p, h, _ in gains):
         verdict = "SURVIVES"
     else:
         verdict = "QUALIFIED"
-    print("\nFrozen verdict:", verdict)
+    print("\nScore rule alone:", verdict)
+    print("Plan verdict:", verdict if all(g[3] for g in gains) else "NO VERDICT (planted-cut check not met)")
