@@ -264,6 +264,71 @@ python3 -I experiments/continuation.py "$D" --count-only --transfer
 
 Expect 466 development opportunities: 192/243 continuations after a match vs 180/223 after a mismatch, with a stratified difference of −0.0512. The mean leave-one-date-out gain is −0.00583 bits (2/5 dates positive). Placebo subset 243: real +0.01229 vs placebo +0.01009. The `omit-date refit` lines drop each scored date from the data and rerun leave-one-date-out: primary −0.00438 without 2015-03-02 (3/4 positive) and −0.00413 to −0.00867 without any other date; placebo subset without 2015-03-02 real −0.01456, placebo −0.04717. The earlier version printed `omit-one` values (−0.00065 without 2015-03-02) that only removed that date's test score while keeping it in training. With `--transfer`, S05 gives 856 opportunities (339/515 vs 202/341), gain −0.00073 bits, pooled difference +0.0659 and a risk difference stratified by segment (`Recording`) of +0.0332. The earlier version of the script stratified S05 by its single date, so its `MH risk difference` line printed the pooled +0.0659; the +0.033 by segment on the result page was not reproduced by the documented command until this correction. The later S01 dates give 116 (68/74 vs 36/42), gain −0.00233. Post hoc, after review: no source documents exhaustive annotation of B, so `coverage bounds` lines treat `y = 0` as unknown. Development: unknown 51 + 43, stratified −0.0512 if unannotated = silent, worst-case bounds −0.2287 to +0.1775, sign reversed by a 6.2 % relative annotation shortfall in the match arm. S05 by segment: +0.0332, bounds −0.3539 to +0.3870, 5.2 %. Later dates: +0.0458, bounds −0.0990 to +0.1448, 8.9 %. With `--count-only`: development −0.0430, −0.2260 to +0.1830, 5.3 %. The frozen-rule numbers above assume unannotated = silent. `--details` prints one `op` line per opportunity: date, recording, row of A's coda (with the header), match, placebo match and whether B continued. A separate SQLite recount reproduced all 466 development rows and both transfer tables. No manual steps.
 
+## Bottom pressure test
+
+[Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).
+Use [S09](../SOURCES.md#s09-whalesonic). Set `D` to an empty directory
+outside the checkout. The ten original FLACs use about 3.1 GiB.
+Skip the downloads if the files and `channels.yaml` are already
+there. The optional [buoy check](bottom_buoys.py) uses public byte
+ranges via curl. Omit `--remote` to read the original HDF5 in `D`.
+Python 3.14.8, libsndfile 1.2.2. All sample hashes are checked.
+
+```sh
+python3 -m venv "$D/bottom-env"
+P="$D/bottom-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0 h5py==3.16.0
+url=https://libdrive.ethz.ch/public.php/dav/files/teraP2NGnZWWSAi/BottomHydrophones
+while read -r hash file; do
+  curl -fLsS --retry 2 "$url/flac/$file" -o "$D/$file" || exit 1
+done < experiments/bottom-pressure.sha256
+curl -fLsS "$url/channels.yaml" -o "$D/channels.yaml"
+"$P" -I experiments/bottom_pressure.py "$D" --transfer --details --audit
+"$P" -I experiments/bottom_pressure.py "$D" --next --details --audit
+"$P" -I experiments/bottom_pressure.py "$D" --extra --details --audit
+"$P" -I experiments/bottom_buoys.py "$D" --remote --bounds
+```
+
+The first command includes development. Expect 27/32 transfer
+forecasts verified, 20/26 on the next file and 43/55 on extra
+dates. The December 19 gain flips from +.001111 to −.006296
+under the alternative pulse check. Zero of four buoys corroborate
+the candidate. No manual pulse decisions needed for replay.
+
+Trial lines give day (`next` means December 19 at 22:10), A and B
+path IDs, three A and three B arrival times, B period, number of
+sensors showing a rise on A, B and earlier A, baseline probability,
+status and observed gap (zero for missing). Times and gaps use
+50 kHz ticks from file start. The audit prints B reference time,
+candidate triplet, shifted sensor offset in ms in the shift field,
+timing errors and waveform correlations. On a `supported` line the
+shift follows the B reference tick and error is in ticks. Rejected
+peaks name the sensor, tick, RMS/background ratio and competing
+peak offset. Buoy lookup uses Tetra-A at 100 kHz on each recorder
+from 852 to 874 seconds, hashing little-endian float32 bytes.
+
+## Later repertoire
+
+[Plan](later-repertoire-plan.md) · [analysis](later_repertoire.py) · [results](../theories/failed/later-repertoire.md).
+Set D to an empty directory outside this checkout. Python 3.14.8
+and curl. The script checks the hashes of [S01](../SOURCES.md#s01-dominica-dialogues)
+and [S82R](../SOURCES.md#s82r-recording-identifiers).
+
+```sh
+mkdir -p "$D/S01"
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install openpyxl==3.1.5
+curl -fsSL --retry 2 https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv -o "$D/S01/DominicaCodas.csv"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/Project-CETI/Database-for-ship-noise/3c0fe9dc49c08c315995ae92e4de9045e07f2b82/Results.xlsx -o "$D/Results.xlsx"
+"$D/env/bin/python" -I experiments/later_repertoire.py "$D" --details
+```
+
+Expect 80 issued, 18 without later observations. Savings .00417042
+on 21 early targets and −.00390470 on 41 later ones. Rotation tails
+.006 and .924. Details give unit, recipient, both dates, counts,
+target fraction, five forecasts, saving, companion counts and number
+of unknown calls in shared recordings. No manual matching.
+
 ## Spectral entry test
 
 [Plan](spectral-entry-plan.md) · [analysis](spectral_entry.py) · [results](../theories/current/spectral-entry.md).

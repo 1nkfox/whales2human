@@ -11,6 +11,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | [F05 · Fast openings predict the listener moving deeper](fast-listener.md) | 0/9 fast vs 2/28 slower. No improvement over movement and activity. | Both movements occurred on one day. Check posture at the first arrival. |
 | [T-11 · A new voice breaks an ongoing rhythm](overlap.md) | The same 12 breaks in 24 pairs. Only five dates gave complete pairs. | Match position and both previous intervals. Account for missing continuations. |
 | [W03 · Similar waves establish a direct path](vertical-order.md) | A high-correlation match exceeded the full array travel time. | Screen assignments against physical bounds before scoring responses. |
+| [T-82 · Today’s companion predicts later rhythm](later-repertoire.md) | The early advantage reversed, even in the same unit. | Check repeated short lags against both animals’ histories. |
 | [T-131 · Matched replies keep the other whale calling](matched-reply.md) (inconclusive after review, not a demonstrated failure) | The test could not be scored. Silence cannot be inferred from partial annotation. If unannotated time is counted as silence, B continued after 192/243 matches vs 180/223 mismatches, but the worst-case range is −0.229 to +0.178. The earlier verdict was "failed". | Document annotation coverage of B before scoring silence. An older-coda placebo did as well as the real cue under the earlier rule. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
