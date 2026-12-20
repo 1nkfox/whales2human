@@ -139,3 +139,23 @@ placement saved .00732759 versus first, but just .00009174 versus the
 exact rotation mean. Independent decimal timing and a separate fit
 agreed on all 870 turns. Freeze this implementation for the one
 103a evaluation, including the unchanged EC1 sign as a rival.
+
+## After the one transfer evaluation
+
+[b461e5b](https://github.com/Waland2/whales2human/commit/b461e5b)
+gave 0.59673391 → 0.59679391 bits on 51, a supported loss. Retire
+the fixed rule. The prior-rhythm control changed the sign to +.000031.
+An independent reconstruction matched all 921 decisions. Looking at
+pooled turns instead of dates flipped the development sign, and
+leaving out one REC could flip transfer. Checking the range of cyclic
+shifts suggested that even the worst placement would save .08373
+on 114b and the best would lose .02108 on 090b.
+
+A stronger **post hoc** challenge, before computing these new limits,
+is to allow *any* permutation of the offsets within each REC. Keep
+all histories and predictions fixed. Check the extremes by assigning
+the largest offsets first to B hits then to misses, in order of
+increasing baseline probability within each outcome, and vice versa.
+Also inspect the same consecutive onset pairs in S01 (within 0.1 ms,
+same roles and first three cue gaps within 2 ms) where available.
+No refit or change to the transfer decision.
