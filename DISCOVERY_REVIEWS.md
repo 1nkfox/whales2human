@@ -14,6 +14,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#100](https://github.com/DenisSergeevitch/whales2human/pull/100). No discovery changed. [Hour labels](theories/failed/buzz-depth.md#hour-labels) clarified after #157. See [buzz depth](theories/failed/buzz-depth.md). The adjustment increased depth error on one deployment day.*
 
+*Reviewed 2026-12-20 in [PR #271](https://github.com/DenisSergeevitch/whales2human/pull/271). No discovery changed. The [rhythm-change forecast](theories/failed/partner-shape.md) raised error by 2.04% across seven development dates. [After screening for suspected tag release](theories/failed/partner-shape.md#suspected-tag-release), the increase was 2.90% on 94 turns.*
+
 *Reviewed 2026-12-20 in [#74](https://github.com/DenisSergeevitch/whales2human/pull/74). No discovery changed. See [Hawaii pace](theories/current/hawaii-pace.md). October error rose and July had no eligible paths. Both encounters were reused.*
 
 *Reviewed 2026-12-20 in [#61](https://github.com/DenisSergeevitch/whales2human/pull/61). No discovery changed. See [opening gaps](theories/failed/gap-change.md). The halfway forecast lost on two dates. The separate two-wearer check had no eligible triples.*
@@ -29,8 +31,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20. The [paired-depth forecast](theories/current/convergence.md) in [#49](https://github.com/DenisSergeevitch/whales2human/pull/49) was inconclusive and leaves the four [launch findings](LOG.md#launch) unchanged.*
 
 *Reviewed 2026-12-20 in [PR #151](https://github.com/DenisSergeevitch/whales2human/pull/151). No discovery changed. [An early opening](theories/failed/duration-before-entry.md) lost to repeating the recipient’s last duration on transfer.*
-
-*Reviewed 2026-12-20 in [PR #271](https://github.com/DenisSergeevitch/whales2human/pull/271). No discovery changed. The [rhythm-change forecast](theories/failed/partner-shape.md) raised error by 2.04% across seven development dates. [After screening for suspected tag release](theories/failed/partner-shape.md#suspected-tag-release), the increase was 2.90% on 94 turns.*
 
 *Reviewed 2026-12-20 in [#114](https://github.com/DenisSergeevitch/whales2human/pull/114). No discovery changed. Adding other voices increased the error when reconstructing a [missing coda](theories/failed/masked.md) on each of three transfer dates.*
 
