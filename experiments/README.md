@@ -93,6 +93,16 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Birth listeners
+
+[T-64](../theories/current/birth-listeners.md) has a [frozen plan](birth-listeners-plan.md) and no scorer yet, because the birth audio cannot be placed on the drone clock. Only the onset count can be repeated:
+
+```bash
+python3 -I experiments/birth_onsets.py "$D/S05/Haifa_annotations.csv"
+```
+
+Expect **5,731 codas in 17 recordings, 121 onsets, 45 in `CETI23-277` … `283`**. The script checks the [S05](../SOURCES.md#s05-birth-encounter) SHA-256 and prints per-recording counts only.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).

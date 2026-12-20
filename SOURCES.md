@@ -16,6 +16,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @DenisSergeevitch · launch | [F01](theories/failed/rapid-invitation.md) | [S08](#s08-hawaiian-array), [S09](#s09-whalesonic), [S10](#s10-crow-study) · Field audio and methodological inspiration |
 | 2026-12-20 | @DenisSergeevitch · launch | [Current theories](theories/current/) and [README](README.md) | S01–S10 as linked above, [S11](#s11-cover) for artwork |
 | 2026-12-20 | @DenisSergeevitch · direct maintainer update | [Agent instructions and cover](LOG.md#contributions) | [S11](#s11-cover) · Restored the illustration for high-density displays. [S12](#s12-autoresearch) · Adapted the research loop for agents. No new whale data. |
+| 2026-12-20 | [@vsem-azamat](https://github.com/vsem-azamat) · [#64](https://github.com/DenisSergeevitch/whales2human/pull/64) | [T-64](theories/current/birth-listeners.md) (plan and evidence gap, not scored) | [S05](#s05-birth-encounter) reused · Haifa CSV at the same SHA-256: `Recording` and `TfS` only, to count codas and bout onsets per recording (aggregates only, no rows republished); Table S1 and Fig. 6 of the paper read for recording start times and the event timeline. [S21](#s21-birth-drone-tracks) planned · dataset metadata and file list read through the Dataverse API; no data file downloaded (guestbook). [S22](#s22-birth-cooperation) new · code read as text to learn the file layout and timing fields; nothing copied or run. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -78,6 +79,20 @@ The maintainer supplied the original 2688 × 1376 illustration. We used OpenAI i
 ## S12 Autoresearch
 
 Udit Goenka, [Autoresearch v2.2.2](https://github.com/uditgoenka/autoresearch/tree/050e30dc4ba0974b03f2873111b9901ec3211390/.agents/skills/autoresearch) (2026), [MIT license and copyright notice](.agents/skills/autoresearch/LICENSE). The [bundled skill](.agents/skills/autoresearch/SKILL.md) adapts the [Classic loop](https://github.com/uditgoenka/autoresearch/blob/050e30dc4ba0974b03f2873111b9901ec3211390/.agents/skills/autoresearch/autoresearch.md) for whale communication research. It derives the study design from the repository, records failed predictions, checks independent encounters and prepares a single contribution. Only the research workflow is included. This is a method credit.
+
+S13–S20 are assigned in other open pull requests; T-64 takes the next free IDs.
+
+## S21 Birth drone tracks
+
+**Joseph DelPreto, Alaa Maalouf, Maxime Lucas, Simone Poetto, Jacob Andreas, Antonio Torralba, Giovanni Petri, Shane Gero, Daniela Rus and David Gruber**, Project CETI. *Project CETI Sperm Whale Birth Videos with Segmentations and Annotations*, Harvard Dataverse, version 1.0, released 23 December 2025. [doi:10.7910/DVN/SWIHAN](https://doi.org/10.7910/DVN/SWIHAN). Drone footage of the same 8 July 2023 Dominica birth as [S05](#s05-birth-encounter). Dataset contact: David Gruber. [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
+
+T-64 plans to use the 17 `*_segmentations.hdf5` files (per-frame centroids, orientations with confidence, presence flags, and per-whale names, ID numbers and species) and `droneVideoFrames_timestamps_telemetry_cameraSettings.hdf5` (per-frame timestamps, GPS, altitude). No video. Every file download requires a Dataverse guestbook entry. So far only the public dataset metadata and file list have been read; **no data file has been downloaded or opened**. Under the no-derivatives terms we would publish only our own code and aggregate statistics, never frames, masks or per-frame derived tables.
+
+## S22 Birth cooperation
+
+**Alaa Maalouf, Joseph DelPreto, Maxime Lucas, Simone Poetto, Jacob Andreas, Antonio Torralba, Shane Gero, Giovanni Petri, Daniela Rus and David Gruber**. [Cooperation by non-kin during birth underpins sperm whale social complexity](https://doi.org/10.1126/science.ady9280), *Science* 391(6792): 1355–1360 (2026). This is the paper the S21 dataset accompanies.
+
+Code, read as text only and never run: [Project-CETI/whale-birth-data-and-analysis-suite at `440ccab6c877b757a44e358330eaecb01fa42494`](https://github.com/Project-CETI/whale-birth-data-and-analysis-suite/tree/440ccab6c877b757a44e358330eaecb01fa42494) ([Zenodo archive](https://doi.org/10.5281/zenodo.18016792); no licence file at that revision) and [Project-CETI/segmentations_infrastructure at `22772d5ba39ee99f527462ff0612ebc79cd76c24`](https://github.com/Project-CETI/segmentations_infrastructure/tree/22772d5ba39ee99f527462ff0612ebc79cd76c24) (MIT, copyright 2026 Joseph DelPreto and MIT CSAIL / Project CETI). T-64 used them to learn the HDF5 layout, that orientations are in image coordinates, that the loader reads no drone yaw, and that the analysis refers to internal coda tables with absolute `coda_start_times_s` that are not public. No code, figures or data from the paper or repositories are included here.
 
 ## Adding credit
 
