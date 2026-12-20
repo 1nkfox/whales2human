@@ -115,3 +115,49 @@ enumerated eligible vector draws. Every one of 1,807 observed labels
 and exact pair probabilities agreed. Direct enumeration of admissible
 label rotations also reproduced both ordered means. This checks
 calculation on the same recordings.
+
+## Nearby delays with every role and time intact
+
+The ordered comparison above had little freedom to change. We therefore
+[specified a different comparison](../../experiments/fixed-starts-plan.md#compare-nearby-delays-without-moving-a-single-mark)
+at 48d9005 after seeing the results. This exploratory check changes
+the reference pairs. It keeps the entire observed order and all times.
+
+For each pair in the central window, find pairs in the same recording
+starting from the same local role with the same number of intervening
+onsets. Use delays of (1.5, 2.5] or (3.5, 4.5] s from the anchor's
+last click. Each supported central pair gets one vote. Compare its
+observed role change to the fraction of changes among its matches.
+This is a comparison of fractions conditional on a start already
+occurring. The number of intervening onsets is unknown at the last
+click, so this cannot serve as a prospective forecast.
+
+| Sample | Supported central pairs | Distinct comparison pairs | Observed changes | Matched mean count | Difference in percentage points |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 12 Apr 2016 | 50/56 | 35 | 21 | 26.976 | -11.95 |
+| 20 May 2018 | 157/168 | 197 | 56 | 56.765 | -0.49 |
+| 23 May 2018 | 57/61 | 49 | 19 | 22.214 | -5.64 |
+| Later | 264/285 | 281 | 96 | 105.955 | -3.77 |
+| Development | 1400/1522 | 1316 | 609 | 731.139 | -8.72 |
+
+**The central window had a smaller share of role changes on all three
+later dates.** On development dates only 085a, 090a and 119a had positive
+contrasts, short of the five required. Seven central pairs and 16
+comparison candidates on development dates had tied endpoints and
+were excluded. Of the remaining central pairs, 115 had no match.
+On later dates there were no endpoint ties and 21 unmatched pairs.
+
+In sw103a001_3479 rows 3099 to 3100 and 3102 to 3103 both repeat
+the same role. Both use rows 3096 to 3097 as their one comparison,
+a role change. Reuse means the pairs are dependent. Omitting one
+recording at a time left differences of -5.29 to -2.35 percentage
+points later and -9.53 to -3.91 earlier. Without the two disputed
+sheets, 193 of 213 pairs qualified and the pooled difference was
+-4.15 points, though May 20 changed sign to +0.21.
+
+Requiring both neighboring windows and weighting the sides equally
+left 171 later pairs (-7.45 points) and 936 earlier (-10.19).
+An independent scan counted intervening onsets directly and reproduced
+the supported counts, distinct controls and contrasts on all ten dates
+under both rules. Local roles may still combine whales. These
+comparisons do not identify which animal initiated an exchange.

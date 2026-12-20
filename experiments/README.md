@@ -878,3 +878,13 @@ Ordered lines give recordings permitting only zero shift, variable
 pairs and mean changes. Expect 107 vs 134.5814 later and 672 vs
 922.9556 on development dates at zero buffer. The script repeats
 with 0.2 s clearance and without two disputed sheets.
+
+For [nearby delays](../theories/failed/fixed-starts.md#nearby-delays-with-every-role-and-time-intact)
+append `--nearby` to the same command. Cell lines list date, recording,
+matching rule, anchor role, intervening count, early, central and late
+lists of (anchor row, target row, role change), then the exact control
+fraction. Summary columns after the rule are central pairs after ties,
+central and neighboring tie exclusions, supported pairs, distinct
+controls, observed changes, matched mean count and difference in
+fractions. Expect 96 versus 105.95522 on 264 later pairs and 609
+versus 731.13930 on 1,400 earlier pairs with either side allowed.

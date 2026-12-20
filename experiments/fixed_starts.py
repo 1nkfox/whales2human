@@ -134,7 +134,6 @@ def ordered(calls, slots, pairs):
                    ordered=Fraction(sum(counts), valid))
 
 
-
 def measure(key, calls, rng, buffer):
     pools, slots = layout(calls, buffer)
     pairs = []
@@ -174,6 +173,62 @@ def report(label, records):
     return stats["observed"]-stats["expected"]
 
 
+def nearby(calls, key, details):
+    """Match central pairs to nearby delays at the same ordinal distance."""
+    seq = sorted(calls, key=lambda c: c.start)
+    multiplicity = Counter(c.start for c in seq)
+    cells = defaultdict(lambda: [[], [], []])
+    counts = Counter()
+    for i, a in enumerate(seq):
+        for j in range(i+1, len(seq)):
+            b = seq[j]
+            if b.start > a.end+4.5:
+                break
+            if b.start <= a.end+1.5:
+                continue
+            side = int(b.start > a.end+2.5)+int(b.start > a.end+3.5)
+            if multiplicity[a.start] > 1 or multiplicity[b.start] > 1:
+                counts["tie" if side == 1 else "flank_tie"] += 1
+                continue
+            cells[a.role, j-i-1][side].append((a.row, b.row, int(a.role != b.role)))
+    for (role, rank), (early, middle, late) in cells.items():
+        if not middle:
+            continue
+        counts["central"] += len(middle)
+        for mode in ("either", "both"):
+            if not (early or late) or (mode == "both" and not (early and late)):
+                continue
+            parts = [early, late] if mode == "both" else [early+late]
+            expected = sum(Fraction(sum(r[2] for r in part), len(part))
+                           for part in parts)/len(parts)
+            counts[mode, "controls"] += len(early)+len(late)
+            counts[mode, "used"] += len(middle)
+            counts[mode, "changes"] += sum(r[2] for r in middle)
+            counts[mode, "expected"] += expected*len(middle)
+            if details:
+                print("cell", *key, mode, role, rank, early, middle, late, expected)
+    return counts
+
+
+def contrast(records):
+    def show(label, counts, mode):
+        n = counts[mode, "used"]
+        obs, exp = counts[mode, "changes"], counts[mode, "expected"]
+        diff = float((obs-exp)/n) if n else float("nan")
+        if label:
+            print(label, mode, counts["central"], counts["tie"], counts["flank_tie"],
+                  n, counts[mode, "controls"], obs, round(float(exp), 5), round(diff, 5))
+        return diff
+
+    for mode in ("either", "both"):
+        for day in sorted({k[0] for k in records}):
+            show(day, sum((v for k, v in records.items() if k[0] == day), Counter()), mode)
+        pool = sum(records.values(), Counter())
+        show("total", pool, mode)
+        drop = [(show(None, pool-v, mode), k) for k, v in records.items()]
+        print("omit", min(drop), max(drop))
+
+
 def run(groups, buffer, disputed=False):
     rng = random.Random(213)
     records = {}
@@ -185,7 +240,12 @@ def run(groups, buffer, disputed=False):
             if not buffer and not disputed:
                 print("exclude", *key, len(calls), round(span, 3))
             continue
-        records[key] = measure(key, calls, rng, buffer)
+        if "--nearby" in sys.argv:
+            records[key] = nearby(calls, key, "--rows" in sys.argv)
+        else:
+            records[key] = measure(key, calls, rng, buffer)
+    if "--nearby" in sys.argv:
+        return contrast(records)
     for day in sorted({k[0] for k in records}):
         report(day, {k: v for k, v in records.items() if k[0] == day})
     gap = report("total", records)
@@ -197,7 +257,7 @@ if __name__ == "__main__":
     root = Path(sys.argv[1])
     later = read(root)
     for sample, groups in (("later", later), ("development", development(root))):
-        for buffer in (0, .2):
+        for buffer in ([0] if "--nearby" in sys.argv else [0, .2]):
             print(sample, buffer)
             run(groups, buffer)
     print("later omit disputed")
