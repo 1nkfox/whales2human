@@ -61,3 +61,22 @@ continuous source-localized recordings with blinded continuation labels.
 ```sh
 python3 -I experiments/overlap.py "$D" --details
 ```
+
+## After the primary run, before robustness checks
+
+At 2af208f all 24 complete tagged pairs agreed (12 breaks each, no
+discordance). This misses both the direction and planned 30-pair floor.
+S05 gave 120 vs 125 in 181 pairs. Check whether a binary threshold hides
+different amounts of disruption. On those exact complete pairs compare
+absolute fractional departure from the mean of the last two gaps,
+averaging differences by date. This is diagnostic only.
+
+Then remove tagged pairs if either wearer row also matches a focal
+assignment on another tag that day (same length ≥4, all intervals within
+2 ms, deliberately conservative without clock alignment). For May use
+the 27 launch sheets. Report this post hoc subset without rematching.
+As a placebo rerun matching with non-focal starts placed one second
+earlier within the same recording, keeping actual click conflicts and
+wearer trains fixed. This uses future data solely to test the matcher's
+behavior. Finally rerun the birth sensitivity excluding the three rows
+with internal zero intervals. No alternate criterion can rescue the rule.
