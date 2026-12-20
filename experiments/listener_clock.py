@@ -8,6 +8,7 @@ from decimal import Decimal
 from hashlib import sha256
 from itertools import accumulate
 from pathlib import Path
+from statistics import median
 
 import numpy as np
 from scipy.io import loadmat
@@ -77,7 +78,14 @@ def read(root, retagged):
                 print("S19A" if retagged else "S01", i, *flags, "declared", n,
                       "positive slots", sum(x > 0 for x in slots),
                       "residual ms", (sum(c.gaps)-c.duration)/MS)
-    print(path.name, len(calls), "invalid", sum(not c.valid for c in calls.values()))
+    valid = [c for c in calls.values() if c.valid]
+    # Sharma et al. report 120 kHz DTag audio. This tests the table's
+    # resolution, not whether times were interpolated between samples.
+    tiny = [(c.row, k) for c in valid for k, g in enumerate(c.gaps, 1)
+            if g * 120_000 < f05.SECOND]
+    print(path.name, len(calls), "invalid", len(calls)-len(valid),
+          "sub-sample gaps", len(tiny), "in rows", len({i for i, _ in tiny}),
+          "row and interval", tiny)
     return calls
 
 
@@ -128,6 +136,42 @@ def audit(a, b, details):
     return links
 
 
+def residuals(a, b, links, details):
+    counts = Counter()
+    by_tag = Counter()
+    for i, j in links.items():
+        x, y = a[i], b[j]
+        if not (x.valid and y.valid and y.count > x.count):
+            continue
+        counts["longer"] += 1
+        extra = [g for g in y.gaps if g <= f05.MS2]
+        if tuple(g for g in y.gaps if g > f05.MS2) != x.gaps:
+            continue
+        counts["exact sequence"] += 1
+        if sum(extra) == x.duration - sum(x.gaps):
+            counts["exact residual"] += 1
+            counts["extra marks"] += len(extra)
+            by_tag[x.rec[:6]] += 1
+            if details:
+                print("residual", i, j, "extra us", [g * 1000/MS for g in extra])
+    print("residual test", dict(counts), "rows by tag", dict(by_tag))
+
+
+def collapse(calls):
+    # No look-ahead. Keep the original arrival times, including after a close mark.
+    out = {}
+    for i, c in calls.items():
+        if not c.valid:
+            continue
+        kept = [c.start]
+        for t in c.times[1:]:
+            if t - kept[-1] > f05.MS2:
+                kept.append(t)
+        gaps = tuple(v-u for u, v in zip(kept, kept[1:]))
+        out[i] = replace(c, gaps=gaps, count=len(kept))
+    return out
+
+
 def joined(a, b):
     out = a.copy()
     for group, j in [((400, 401, 402), 396), ((902, 903), 892)]:
@@ -156,6 +200,15 @@ def check_sensors(root, a, b):
         length = len(data["p"])
         if not all(np.isfinite(data[key]).all() for key in ("p", "pitch")):
             raise ValueError(f"Nonfinite raw samples on {tag}")
+        if tag == "061b":
+            # Direct check at the published misses and the +1 s replacement.
+            for i in (420, 904, 930):
+                for shift in (0, 1, 10):
+                    k = a[i].times[4]//SAMPLE + shift
+                    pitch = np.degrees(data["pitch"][k-9:k+1].mean())
+                    delta = median(data["p"][k+196:k+201]) - median(data["p"][k-4:k+1])
+                    print("S01 check", i, "sample", k, "shift", shift,
+                          f"pitch {pitch:.5f} delta {delta:.5f}")
         for name, calls in [("S01", a), ("S19A", b)]:
             starts = [c.start for c in calls.values() if c.rec[2:6] == tag]
             print(name, tag, "samples", length, "starts outside file",
@@ -179,7 +232,7 @@ def run(root, name, calls, details, shift=0, keep_start=False):
     return events
 
 
-def compare(original, test, links):
+def compare(original, test, links, shifted=False):
     common = {i: links[i] for i in original if links.get(i) in test}
     print("lost original", sorted(original.keys()-common.keys()),
           "added test", sorted(test.keys()-set(common.values())))
@@ -192,10 +245,12 @@ def compare(original, test, links):
             print("changed outcome", i, j)
         if x.features[-2:] != y.features[-2:]:
             print("history change", i, j, x.features[-2:], y.features[-2:])
+        if x.fifth//SAMPLE != y.fifth//SAMPLE and not shifted:
+            print("sample change", i, j, x.fifth//SAMPLE, y.fifth//SAMPLE)
         changes["sample"] += x.fifth//SAMPLE != y.fifth//SAMPLE
         changes["history"] += x.features[-2:] != y.features[-2:]
         changes["fast"] += x.fast != y.fast
-        changes["target"] += (x.delta >= 3) != (y.delta >= 3)
+        changes["target"] += int((x.delta >= 3) != (y.delta >= 3))
     print("common", len(common), "changes", dict(changes))
 
 
@@ -221,7 +276,12 @@ def main(root, details):
     compare(original, run(root, "S01 trim 3514", trimmed, details), same)
     for shift in (-10, -1, 1, 10):
         test = run(root, f"S01 shift {shift:+d} samples", a, details, shift=shift)
-        compare(original, test, same)
+        compare(original, test, same, shifted=True)
+
+    residuals(a, b, links, details)
+    for name, source, mapping in [("S01", a, same), ("S19A", b, links)]:
+        test = run(root, name + " collapse", collapse(source), details)
+        compare(original, test, mapping)
 
 
 if __name__ == "__main__":
