@@ -112,3 +112,33 @@ report it even if the following diagnostics look better.
    number of positive grid windows and distinct later baseline probabilities.
    Different sampling can change calibration. This checks dependence on
    a constant forecast and cannot replace the original decision.
+
+## A separate date found after the main test · 20 December 2026
+
+The six spent dates yielded only six slower openings and no departures.
+Both errors were 0.002066. The first-tag check had one fast miss (row
+2642) and no departures. Do not change the rule or combine the samples.
+
+The [Assayag et al. release](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/tree/01abf1bbd6724ede58e8ae8c6710c88385349aa2/dataset)
+contains one tag absent from S01, **sw103a on 12 April 2016**. The inventory
+lists a matching S06 v2 file. I have seen its metadata and the tag's
+134 annotation labels (47 focal, 87 other), not the movement file or
+outcomes. This date is new to this test. Its collection is not a new
+population, and one day alone cannot support replication.
+
+- Take only sw103a from that CSV, using its own row numbers (header 1).
+  Use `TsTo` as file seconds as in W02. Require that the focal indicator
+  agrees with the role labels, and check the time convention on shared
+  deployments. Do not align the new file by looking for a good result.
+  Use the native sampling frequency and the same coverage check. No
+  W02 release time is known for this tag. Report any timing uncertainty.
+- Apply the unchanged main and time-grid forecasts from the seven early
+  dates, the same movement guard, 70 s spacing, thresholds, outcome,
+  losses and shifts. Report the turn-inclusive check separately. No second
+  recorder is available for this date. If no opportunities survive,
+  give the exclusions. If one tempo or outcome is missing, report that
+  gap explicitly. The main test and its decision remain fixed.
+- Keep the other dates in the new table out of scoring. Use them only
+  for a retrospective check of S01 by tag and exact onset, including
+  missing focal labels. This can corroborate the coding convention, not
+  independently reassign the sounds. Replay with `--extra --details`.
