@@ -79,3 +79,32 @@ no gain. Otherwise inconclusive. Require a second date and
 independent path confirmation before a biological claim.
 Read the vector plot twice independently, check distinct strokes,
 axis calibration and trial counts. Keep raw material external.
+
+## Reading details before scoring
+
+The PDF also has 13,692 short diagonal strokes. Check whether
+these draw crosses centered on the same 6,846 plus signs before
+using any mark count. If separate sets are present, keep the plus
+signs primary and report the discrepancy. Measure from the first
+and last plotted clock ticks at x=208.808 and 439.496 points
+and y=513.171 for zero, 458.675 and 567.604 for ±50°. Use
+the nearest .001 pt displayed stroke centers, without snapping
+times further. Endpoints of the plot appear to span the full
+planned grid. Include only windows with 15 s inside each edge.
+
+Require each path to have one and only one partner within 5°
+in the other window in both directions. Count the complement
+for Shared on all signs, including possible surface echoes,
+outside all four bands. Mirror the center across zero for the
+positive-angle diagnostic (±10°). For a parallel ray at receiver
+depth 100 m and sound speed 1500 m/s the surface delay in ms is
+approximately 133.33 × sin(|angle|). Count same-window groups
+of black upper markers within 12 ms of this prediction against
+a shift of 300 s in either direction when both controls fit.
+This is a geometry check. Depth, spread, refraction, proximity
+and repeated angles can defeat it. Give one sensitivity requiring
+≥3 such marks for each recent bearing. Count one upper symbol
+per diamond and inspect legend positions. Use the same grid
+with issue times plus one second, and rerun the full matching
+with 3 and 5° widths retaining 8° suppression. For an empty
+donor-loss subset, report no estimate.
