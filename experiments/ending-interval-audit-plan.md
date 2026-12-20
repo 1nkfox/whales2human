@@ -55,4 +55,19 @@ It does not test a recipient or join boundaries as in #107/#167.
    Serial dependence rules out the proposed independent-trial test.
    Verify independently from source locators. Explain discrepancies
    rather than altering the filters. Leave any inaccessible package code,
-   verifier internals and unexplained plan counts explicitly unresolved.
+    verifier internals and unexplained plan counts explicitly unresolved.
+
+## Row-count diagnostic before matching gaps
+
+The source inventory gives 3,030 development rows on 13 tags, 2,491 on
+the largest views and 2,442 on the alphabetically first views. None
+equals the issue's total. Seven rows contain a single click; no gap
+pattern can identify them. Before matching any sequences or scoring
+intervals, add one diagnostic: apply the launch cross-tag shape rule
+to **all lengths with at least one gap**, in CSV order, then flag
+same-tag cross-window pairs on that subset. Show totals before and after
+the latter deletion, keeping the earlier CSV row. Retain all singletons,
+also report what changes if empty gap vectors count as matching.
+Compute transitions and interval summaries under both versions of this
+two-stage filter as a reconciliation check only. This cannot identify
+the missing package's actual code. The planned primary comparison stands.
