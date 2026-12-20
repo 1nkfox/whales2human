@@ -64,3 +64,43 @@ by total window energy. Require peaks ≥0.10 and within-triple range ≤0.30 ms
 Count a buffered disagreement between channels 3 and 4 if one absolute
 median change is ≤0.15 ms and the other ≥0.25 ms. Check the third channel
 separately. Score a time-displaced control, then freeze final details.
+
+## Lock before files 011–030
+
+Pilot 001–010 gave 240 blocks, zero blocks with channel 4 shifted by
+one second, 20 blocks stable on both primary channels and **zero** changes
+≥0.20 ms on either in those 20. Retain this exact rule. The absence of
+large changes in this subset would leave invariance untested.
+
+- Within each file, a causal third-order Butterworth bandpass on each
+  channel, local maxima of 0.25 ms RMS at ≥8 times its median, 10 ms peak
+  separation, first and last 10 ms guarded. Anchor at the absolute sample
+  maximum in the frame. Match channel 3 to 4 and 5 separately by absolute
+  dot product of unit-length 200-sample snippets centered on each anchor,
+  allowing ±64 samples lag with zero padding. Choose the strongest within
+  ±55 ms and require ≥0.70. If a receiver event is claimed twice keep the
+  stronger claim. The shifted control seeks channel 4 one second late.
+- In time order, start at each unused match. Append the next unused match
+  30–750 ms from the previous, keeping both receiver delays within 0.5 ms
+  of the first. Consume all six only on completing the block. No bridging
+  file edges. For each click take the largest absolute linear autocorrelation
+  divided by lag-zero energy from 1 to 7 ms in the −1 to +8 ms window.
+  Use the pilot quality and change rules above. As sensitivity, keep the
+  matches fixed and extend the right edge to +10 ms. Report all buffered
+  discrepancies and whether the third receiver corroborates either change.
+- Additional measurement test motivated by pilot waveforms, **before**
+  counting individual peak reversals. Within the same six-click blocks,
+  take clicks with peaks ≥0.10 on channels 3 and 4. Compare agreement within
+  0.10 ms to rotating channel 4 by one click within block on identical
+  support (require rotated peak ≥0.10 too). If peak lags differ by ≥0.30 ms,
+  does each recording contain a local peak within 0.05 ms of the other's
+  winner reaching ≥80% of its own maximum? Compare with 0.50 ms displaced
+  locations, averaging the two shift directions, excluding positions within
+  0.10 ms of the winning lag or outside the search. Count both directions
+  and eligible pairs. Also count rank reversals persisting at +10 ms on the
+  same clicks, with both winning lags within 0.05 ms of the originals.
+  Require ≥3 such persistent examples across ≥2 minutes and a higher
+  fraction than the displaced control to call peak competition a plausible
+  explanation **for this estimator**. Print locators. Test sensitivity to
+  deleting each minute. These times are clustered within one encounter.
+  No inference about which features a whale uses or true physiological IPI.
