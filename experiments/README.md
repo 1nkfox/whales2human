@@ -1923,3 +1923,25 @@ in each and their difference. Expect 7/14, 1/3 and 4/13 with
 differences .17435897, 0 and .04210526. Drop lines count estimable
 and total deletions then give extrema. Clock lines show tag, number
 of estimable shifts, extrema and nearest negative settings in ms.
+
+## Opening contour
+
+[Exploratory result](../theories/failed/opening-contour.md) and
+[frozen plan](opening-contour-plan.md), using [S01](../SOURCES.md#s01-dominica-dialogues)
+and [S19A](../SOURCES.md#s19a-retagged-deployment). Run from the repository
+root; raw tables stay outside it. Use Python 3.13.1 and NumPy 2.2.0.
+
+```sh
+D="$(mktemp -d)"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/dialogues.csv"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retag.csv"
+python3 -m venv "$D/venv"
+"$D/venv/bin/python" -m pip install numpy==2.2.0
+"$D/venv/bin/python" -I experiments/opening_contour.py "$D/dialogues.csv" --s19a "$D/retag.csv" --details --verify
+"$D/venv/bin/python" -I experiments/opening_contour_recount.py "$D/dialogues.csv"
+```
+
+Expect 65 primary, 53 stricter-timing, 77 overlap-allowed, 56 alternate
+and one transfer case. Primary mean errors (repeat/baseline/full):
+.034541/.037825/.035491. The direct Decimal recount matches every
+primary row set. No manual labels or unscored cases treated as silence.
