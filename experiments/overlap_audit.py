@@ -2,6 +2,9 @@
 import argparse
 import sys
 from collections import Counter, defaultdict
+from decimal import Decimal
+from hashlib import sha256
+from itertools import accumulate
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -10,6 +13,58 @@ import overlap as test
 
 BIRTH = "20230708"
 MS = test.MS
+
+
+def check_workbook(root, data):
+    """Second serialization of the same encounter. Round only the final sums."""
+    import openpyxl
+
+    path = root / "S05/41598_2025_27438_MOESM1_ESM.xlsx"
+    if sha256(path.read_bytes()).hexdigest() != "b186685bc3d0eee0c188c21e47a23f57044bf6b973e6759e2e2777db8ddf4625":
+        raise ValueError("Expected S05 supplementary workbook 1")
+    book = openpyxl.load_workbook(path, read_only=True, data_only=True)
+    expected = {j: (rec, role, ts) for (day, rec), calls in data.items() if day == BIRTH
+                for j, (role, ts) in calls.items()}
+    rows = book.worksheets[0].iter_rows(min_row=3, values_only=True)
+    for j, row in zip(sorted(expected), rows, strict=True):
+        sums = accumulate(Decimal(str(x)) for x in row[3:43])
+        times = [round(t * 10**9) for t in sums]
+        while len(times) > 1 and times[-1] == times[-2]:
+            times.pop()
+        if (row[0], row[1], times) != expected[j]:
+            raise ValueError(f"Workbook differs at CSV row {j}")
+    book.close()
+    print("Workbook agrees on segment, label and times for", len(expected), "rows")
+
+
+def nearby(calls, rec, decoys, details):
+    """Greedy earliest feasible one-to-one matches of distinct times, ±2 ms."""
+    flagged = set()
+    series = sorted((sorted(set(ts)), i) for i, (_, ts) in calls.items())
+    for n, (x, i) in enumerate(series):
+        for m in range(n+1, len(series)):
+            y, j = series[m]
+            if y[0] > x[-1] + 202*MS:
+                break
+            for lag in range(-200, 201, 20):
+                delta = lag*MS if i < j else -lag*MS
+                a = b = hits = 0
+                while a < len(x) and b < len(y):
+                    d = y[b] - x[a] - delta
+                    if abs(d) <= 2*MS:
+                        hits += 1
+                        a += 1
+                        b += 1
+                    elif d > 0:
+                        a += 1
+                    else:
+                        b += 1
+                decoys[lag] += hits >= 3
+                if hits >= 3 and not lag:
+                    flagged.update((i, j))
+                    if details:
+                        print("near", rec, i, j, hits, "of", len(x), len(y))
+    return flagged
 
 
 def inspect(rec, calls, counts, decoys, details):
@@ -85,14 +140,17 @@ def summarize(label, pairs, original, details):
 def audit(data, birth, details):
     counts, totals = Counter(), Counter()
     decoys = defaultdict(Counter)
-    original, primary, strict = {}, {}, {}
+    offsets = Counter()
+    original, primary, strict, broad = {}, {}, {}, {}
     trials = defaultdict(dict)
     trial_totals = defaultdict(Counter)
-    flagged = set()
+    flagged, extra = set(), set()
     for (day, rec), calls in sorted(data.items()):
         if (day == BIRTH) != birth:
             continue
         shared, vectors = inspect(rec, calls, counts, decoys, details)
+        near = nearby(calls, rec, offsets, details)
+        counts["extra_rows"] += len(near-shared)
         pairs = match(day, rec, calls, totals)
         original.update(pairs)
         for key, score in pairs.items():
@@ -106,6 +164,10 @@ def audit(data, birth, details):
             primary[key] = score
             if shared.isdisjoint((a, b, c)):
                 strict[key] = score
+                if near.isdisjoint((a, b, c)):
+                    broad[key] = score
+                elif details:
+                    print("near in full row", *key, sorted(near.intersection((a, b, c))))
             elif details:
                 print("shared in full row", *key, sorted(shared.intersection((a, b, c))))
 
@@ -117,6 +179,7 @@ def audit(data, birth, details):
         rerun("shift", calls, shift=1000*MS)
         if birth:
             flagged.update(shared)
+            extra.update(near-shared)
             rerun("first", {v[0] for v in vectors.values()})
             rerun("last", {v[-1] for v in vectors.values()})
             rerun("withhold", calls.keys()-shared)
@@ -126,23 +189,26 @@ def audit(data, birth, details):
     print("birth" if birth else "tagged", dict(counts))
     print("row pairs by offset ms (any, at least three)",
           {lag: (c["any_pair"], c["three"]) for lag, c in decoys.items()})
+    print("at least three within 2 ms by offset ms", dict(sorted(offsets.items())))
     print("original selection", dict(totals))
     full = completed(original)
-    for label, group in [("original", original), ("entry", primary), ("strict", strict)]:
+    for label, group in [("original", original), ("entry", primary),
+                         ("strict", strict), ("broad", broad)]:
         summarize(label, group, full, details and label == "original")
     print("Entry screen including missing-outcome bounds")
     test.report(list(primary.values()))
     if birth:
+        kept = completed(primary)
         for _, rec in sorted(key for key in data if key[0] == BIRTH):
-            left = [v[1]-v[2] for k, v in completed(primary).items() if k[0] != rec]
+            left = [v[1]-v[2] for k, v in kept.items() if k[0] != rec]
             print("omit", rec, "remaining", len(left), "excess", f"{sum(left)/len(left):+.6f}")
     for label, group in trials.items():
         print(label, "selection", dict(trial_totals[label]))
         summarize(label, group, full, details)
-    return flagged
+    return flagged, extra
 
 
-def endings(path, data, shared):
+def endings(path, data, shared, extra):
     # Use the original row order for nearest-neighbor ties.
     eligible = dict(closing.numbered_calls("birth", path))
     triggers = defaultdict(list)
@@ -156,21 +222,30 @@ def endings(path, data, shared):
             k = next((i+1 for i in range(7, len(gaps)) if gaps[i] >= .1), None)
             if k is not None:
                 triggers[rec, ts[k], ts[-1]].append(j)
+                if j in shared:
+                    print("shared ending", rec, j, "trigger click", k+1,
+                          "gap ms", (ts[k]-ts[k-1])/MS, "remaining", len(ts)-1-k)
     print("shared eligible", sorted(eligible.keys() & shared))
     print("shared forecasts", sorted(j for rows in triggers.values() for j in rows if j in shared))
     print("same trigger and end", [rows for rows in triggers.values() if len(rows) > 1])
+    print("additional near eligible", sorted(eligible.keys() & extra))
     closing.score_calls("birth", eligible.values())
     closing.score_calls("withhold", (call for j, call in eligible.items() if j not in shared))
+    broad = shared | extra
+    closing.score_calls("broad", (call for j, call in eligible.items() if j not in broad))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("--birth-only", action="store_true", help="Requires only the S05 CSV")
+    parser.add_argument("--workbook", action="store_true", help="Also check S05 supplement 1")
     parser.add_argument("--details", action="store_true", help="Print shared rows and all matches")
     args = parser.parse_args()
     data = test.load(args.root, birth_only=args.birth_only)
+    if args.workbook:
+        check_workbook(args.root, data)
     if not args.birth_only:
         audit(data, False, args.details)
-    shared = audit(data, True, args.details)
-    endings(args.root / "S05/Haifa_annotations.csv", data, shared)
+    shared, extra = audit(data, True, args.details)
+    endings(args.root / "S05/Haifa_annotations.csv", data, shared, extra)
