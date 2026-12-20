@@ -17,6 +17,7 @@ distinguishes a bound on arrival order from a caller assignment. Under the
 direct-path assumptions for [W03](../discoveries/paired-starts.md), a −115.5 ms
 margin excludes a response to click two. If the combined timing uncertainty
 were ±120 ms the interval would straddle zero and the check must abstain.
+A positive lower bound permits the timing but cannot establish a response.
 The [April counterexample](../theories/failed/vertical-order.md) fails the
 nominal path bound even with highly similar waveforms. A listener already
 tilting before a cue cannot establish initiation at that cue.
