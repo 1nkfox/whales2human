@@ -196,6 +196,28 @@ def breakdown(cases, losses):
         report(tag, cases, losses, lambda c: c.b.tag == tag)
 
 
+def best_clipped_loss(base, r, y, w):
+    """Hindsight lower bound for weighted MSE of clip(base + k*r, 0, 1)."""
+    move = r != 0
+    points = np.unique([(edge - base[move]) / r[move] for edge in (0, 1)])
+
+    def loss(k):
+        return w @ (np.clip(base + k*r, 0, 1) - y)**2
+
+    best = loss(0)
+    for k in points:  # Outside the extreme breakpoints predictions are constant.
+        best = min(best, loss(k))
+    for lo, hi in zip(points, points[1:]):
+        mid = base + (lo + hi)/2*r
+        active = w * ((mid > 0) & (mid < 1))
+        curvature = active @ (r*r)
+        if curvature > 0:
+            vertex = (active @ (r*(y-base))) / curvature
+            if lo < vertex < hi:
+                best = min(best, loss(vertex))
+    return best
+
+
 def direction(cases, models, cue_model):
     """Challenge the sign learned on the training day, without refitting on test."""
     x = np.array([c.x() for c in cases])
@@ -209,6 +231,13 @@ def direction(cases, models, cue_model):
     print("direction", cases[0].b.day, "E[R*error]", f"{w @ (r*(y-base)):.10f}",
           "E[R^2]", f"{w @ (r*r):.10f}", "mirror MSE", f"{w @ (mirror-y)**2:.10f}",
           "clipped base/full", *(sum(p != np.clip(p, 0, 1)) for p in (base, full)))
+    for label, mask in [("all", np.ones(len(cases), dtype=bool)),
+                        ("buffer", np.array([c.b.start - c.p.end >= 30 for c in cases]))]:
+        w = weights([c for c, keep in zip(cases, mask) if keep])
+        best = best_clipped_loss(base[mask], r[mask], y[mask], w)
+        original = w @ (np.clip(base[mask], 0, 1) - y[mask])**2
+        print("hindsight", cases[0].b.day, label, f"min MSE {best:.10f}",
+              f"max saving {100*(1-best/original):.6f}%")
 
 
 def rotations(cases, model, observed):
