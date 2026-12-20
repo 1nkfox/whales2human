@@ -17,6 +17,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-137 · Tempo during sparring](sparring-tempo.md) | Four figure estimates lost. The timestamp check in review saved 0.363 ms in scene 8. | Require reliable pulse times and independent tracks. |
 | [W03 · Similar waves establish a direct path](vertical-order.md) | A high-correlation match exceeded the full array travel time. | Screen assignments against physical bounds before scoring responses. |
 | [T-133 · The clip end predicts a pulse across formats](window-timing.md) | The excess was 12.26 points vs 20 required. The much stronger 120 kHz result did not generalize. | Hide the original length before predicting an ending from a cropped clip. |
+| [T-202 · A click keeps its spectrum across receivers](sensor-shape.md) | Exchanging links across tags gave smaller distances in 4/4 comparisons. | The same event won against swapped matches in 45/47 array comparisons. Check geometry on the same calls. |
 | [T-114 · The other voice helps fill a missing coda](masked.md) | Adding the other rhythms increased full-series error on all three transfer dates. | Test completed calls only against persistence. [#114](https://github.com/DenisSergeevitch/whales2human/pull/114) · @weals-theater |
 | [T-152 · Three earlier openings predict the next voice better than one](dialogue-history.md) | Higher error on all three transfer dates. One sheet can reverse the overall sign. | Test order where the same other animal is identifiable and the earlier openings differ. |
 | [T02 · A new first voice has extra persistence](sustained-lead.md) | 17/24 vs 64/93 and no clear excess over the shifted clocks. | A seven-pair lead on two devices, a conflicting assignment on another day and an open question about source motion. |
@@ -35,9 +36,10 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-135 · A change of coda type spreads to the next caller](type-switch.md) | Held-out gain −0.0038 bits over 299 cases, and A's future coda did better than the heard cue. | The birth encounter showed 33/82 vs 47/237. A future-coda placebo was weaker but positive, which does not separate shared state from A replying to B. Pre-register the placebo on new days. |
 | [T-156 · Timing risk](timing-risk.md) | A warning improved only three of seven dates. | Check whether a pooled association depends on one date. |
 | [T-95 · Two tag suffixes mean two whales](two-tags.md) | Two pairs were double deployments. Nearest minutes overlap. | Check both assignment and time before scoring. |
-| [T03 · One pulse during overlap](overlap-pulse.md) | The B templates found 8/15 known continuations on May 20. Four of five endpoint windows with B candidates also had matching A peaks. | Check missed pulses and source confusion on independent channels. |
 | [T-174 · Another whale’s feeding clicks predict staying deep](gulf-ascent.md) | Small Norwegian improvement failed for three whales in the Gulf. | Verify creak symbols and dive phase on new independent tag groups. |
 | [T-195 · A partner’s level predicts the next three levels](sparring-level.md) | The update lost both ways and no cutoff cleared the marker-width check. | Use raw pulse levels and independent locations. |
 | [T-199 Trio choice](trio-choice.md) | A 10 m advantage for the nearer companion raised error on both dates. | Measure horizontal separation and prey layers. |
+| [T03 · One pulse during overlap](overlap-pulse.md) | The B templates found 8/15 known continuations on May 20. Four of five endpoint windows with B candidates also had matching A peaks. | Check missed pulses and source confusion on independent channels. |
+| [T-213 Next marked turn](next-turn.md) | Only 35.8% of the delayed excess survived requiring adjacency by onset. | Separate starts already known by the last click. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
