@@ -129,3 +129,12 @@ Five of five corroborated cases improved, all on April 29, with only
 rotations within these two RECs, leaving the singleton fixed. Compare
 the two nominal start clocks as well. The original rule, sample and
 transfer decision remain fixed.
+
+## Freeze
+
+Moving the four displacements by two positions also gave 5/5 wins
+and exactly 3.827 ms saved. The apparent source starts 146.9–159.7 ms
+later by the coarse tag clocks. No propagation claim. The development
+mean absolute shift was 12.934 ms. Using history on every loss and the
+shift on every win could save only 6.668 ms overall. Freeze this code
+and the initial decision rule for 103a.

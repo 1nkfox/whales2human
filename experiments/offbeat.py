@@ -308,9 +308,25 @@ def cross_check(pairs, calls, disputed, details):
                 counts["same_sign" if np.sign(other) == np.sign(e.shift) else "changed"] += 1
                 kept.append((e, pred))
                 if details:
-                    print("match", offset, e.tag, e.row, b.tag, b.row, e.shift, other)
+                    print("match", offset, e.tag, e.row, b.tag, b.row, e.shift, other,
+                          "other_minus_here_ms", (b.clock-clock)/MS)
         print("counterpart", offset, dict(counts))
         score(f"matched-{offset}", kept)
+        if not offset:
+            # All supported cases are on one date. Move the cues within each REC.
+            blocks = defaultdict(list)
+            for i, (e, _) in enumerate(kept):
+                blocks[e.tag, e.rec].append(i)
+            d = np.array([e.shift for e, _ in kept])
+            residual = np.array([e.peak-h for e, h in kept])
+            for steps in product(*(range(len(idx)) for idx in blocks.values())):
+                shifted = d.copy()
+                for idx, step in zip(blocks.values(), steps):
+                    shifted[idx] = np.roll(d[idx], step)
+                h = np.array([p for _, p in kept])
+                actual = (h+shifted).clip(LO, HI)-h
+                gain = abs(residual) - abs(residual-actual)
+                print("matched rotation", steps, "wins", (gain > 0).sum(), f"gain {gain.mean():.5f}")
 
 
 def main():
