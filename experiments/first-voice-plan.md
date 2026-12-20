@@ -116,3 +116,20 @@ three pulses rather than the whole call. Check a constant
 half-probability benchmark and dropping 24 April because that
 date has only similar voices and high error. No change to the
 primary rule or later comparisons.
+
+## Later result and verification
+
+The main later score improved .344357 → .291975 but only two
+cues were different, no REC contained both categories, and .5
+scored .25. The within-REC shuffle could never change a label.
+Add the same voice adjustment to .5 to check the dependence
+on this weak timing model. Check how often the initial parent's
+start-only veto admits cues inside a longer wearer interval.
+
+In the checker I initially used the wrong Newton gradient sign,
+which prevented convergence. After correcting that implementation
+I compared the parent overlap rule to the stricter primary set
+and got six extra development cases. Each C sits inside a longer
+wearer call which began before C. Use the strict rule for the
+independent verification. Retain the original rule in the two
+factor comparison. No changes to the first implementation.
