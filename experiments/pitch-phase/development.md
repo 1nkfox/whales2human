@@ -51,3 +51,22 @@ by ≤5 s and whose 1 + start counts in 30 s differ by at most a factor
 of two. Use the original held-out forecasts, with no rematching or new
 fit. This uses only prior features and keeps the emphasis on movement.
 Use the same check in the historical replay.
+
+[640acae](https://github.com/9yocat-rgb/whales2human/commit/640acaea70a28f1b4afa2a111dc255a3f89c0a8d)
+kept 57 pairs across all seven dates. Gains were −.022210 and −.030056
+(25 arrival wins). This does not resolve other differences in activity.
+
+## Freeze before the historical replay
+
+The [second calculation](verify.py) rebuilt all 2,255 exclusions, all
+168 pairings, the forecast vectors, losses and the 44/128 count from
+source. It used rational timestamp parsing, joint least squares at each
+anchor and explicit exchanges of whole dates. Largest discrepancy from
+the nine-place output was 5 × 10⁻¹⁰. No score or selection was changed.
+
+Freeze the original forecast, controls and both sensitivity checks here.
+Use **all seven** training dates for the original replay. Only the
+disputed-date check may exclude dates and refit. Use the other seven
+dates once, report all failures, and repeat the independent arithmetic
+check on the same inputs. None of these dates can establish biological
+replication.
