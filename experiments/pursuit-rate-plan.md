@@ -106,3 +106,22 @@ apply the exact same depth-band rotations to that opposite sign too.
 This is a diagnostic of the rival only. No change to the forecast or
 acceptance rule. See also [#102](https://github.com/DenisSergeevitch/whales2human/pull/102)
 on a different apparent subgroup effect in 2005.
+
+## After both reserved scores at f63ddb9
+
+The positive rule failed on development and on July 1 (81 rows, C
+.2670491 to .2755607). On July 5 (128 rows, C .2881756 to .2733887)
+it cleared 5% in aggregate with the right sign both ways. Pooled
+reserved gain .0031377, rotation tail .224. No more reserved days.
+
+Challenge the July 5 result on all three used dates. Does it require
+correct timing, or only typical differences between tags? Report
+day-specific depth rotations. Replace the donor deviation by its
+mean within that tag and depth band on the whole day (retrospective
+placebo). Then remove this mean from each original update. Compare
+with a stronger B-only baseline that adds the mean of the last five
+available B residuals from eligible histories ending before t (at
+least one, otherwise add zero). No outcome crossing t. Compare both
+raw and centered updates under that control. Also delete the most
+reused donor series and show the maximum reuse. These are exploratory
+diagnostics and do not replace the first result.
