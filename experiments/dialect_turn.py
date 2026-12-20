@@ -236,7 +236,6 @@ class Event:
     quiet: bool
     isolated: bool
     pulse: bool | None
-    clean: bool
     prior_free: bool
 
 
@@ -287,10 +286,17 @@ def select(root, tags, details):
                 elif t < ready:
                     reason = "spacing"
                 else:
-                    reason = "kept"
+                    # Screen disputed histories after reserving the slot. A veto
+                    # must not make room for a replacement forecast.
                     ready = t+6
                     h = [c for c in series if t-10 <= c.start < t]
-                    counts = Counter(c.role == 1 for c in h if c.row not in blocked and c.role)
+                    if any(c.row in blocked or not c.role for c in h):
+                        count["history"] += 1
+                        if details:
+                            print("exclude", tag, a.row, "history")
+                        continue
+                    reason = "kept"
+                    counts = Counter(c.role == 1 for c in h)
                     context = (counts[True], counts[False], *np.log(sorted(map(float, g))),
                                np.log(float(sum(g))), int(order(g) != "-"))
                     at = {s: motion(x, fs, t+s) for s in (0, -10, -1, 1)
@@ -303,7 +309,6 @@ def select(root, tags, details):
                     quiet = max(motion(x, fs, a.start)[1], at[0][1]) <= np.log1p(5.)
                     events.append(Event(a, b.row, at, context, order(g), order(g[::-1]),
                                         quiet, not other(a, a.start, t), distinct,
-                                        all(c.row not in blocked for c in h),
                                         not any(c.start <= t-5 for c in h)))
             count[reason] += 1
             if details and reason != "kept":
@@ -368,12 +373,12 @@ def evaluate(events, weights, later=False, details=False):
               *(f"{m:.8f}" for m in (last[k].mean(), error[k].mean(), (error-saved)[k].mean(),
                                      saved[k].mean(), slope[tag])))
     if details:
-        print("case tag row retag key observed baseline updated loss0 loss1 quiet isolated ipi clean")
+        print("case tag row retag key observed baseline updated loss0 loss1 quiet isolated ipi")
         for i, e in enumerate(events):
             print("case", e.call.tag, e.call.row, e.match, e.key,
                   *(f"{v:.10f}" for v in (np.expm1(y[i]), np.expm1(ref[i]), np.expm1(pred[i]),
                                          error[i], error[i]-saved[i])),
-                  int(e.quiet), int(e.isolated), e.pulse, int(e.clean))
+                  int(e.quiet), int(e.isolated), e.pulse)
 
     for label, k in pop.items():
         if not k.any():
@@ -396,7 +401,7 @@ def evaluate(events, weights, later=False, details=False):
             k = take if mask is None else take & mask
             print(title, group, k.sum(), len(set(tags[k])), f"{average(gain, k):+.8f}")
 
-    for name in ("isolated", "quiet", "clean", "pulse"):
+    for name in ("isolated", "quiet", "pulse"):
         gains(name, saved, np.array([bool(getattr(e, name)) for e in events]))
     gains("pulse-available", saved, np.array([e.pulse is not None for e in events]))
     for tag in days:
@@ -407,7 +412,7 @@ def evaluate(events, weights, later=False, details=False):
     reverse = np.array([weights[e.reverse] for e in events])
     rev, _ = folds(x, y, reverse)
     gains("reverse", error - (rev-y)**2)
-    for s in (-10, -1, 1):
+    for s in (-1, 1):
         h, v = inputs(s)
         if not np.isfinite(v).all():
             raise ValueError("Incomplete shifted windows")
@@ -415,6 +420,16 @@ def evaluate(events, weights, later=False, details=False):
         u, _ = folds(h, v, cue)
         gains(f"clock {s}", (b-v)**2 - (u-v)**2)
 
+    # Negative time control. Keep the acoustic inputs fixed and move only
+    # the sensor histories and outcome, just as in the other clock checks.
+    early_x, early_y = inputs(-10)
+    early_base, _ = folds(early_x, early_y)
+    early_cue, _ = folds(early_x, early_y, cue)
+    early_error = (early_base-early_y)**2
+    before = early_error - (early_cue-early_y)**2
+    gains("clock -10", before)
+    _, coef = ridge(np.column_stack((early_x, cue)), early_y, dev, ~dev)
+    print("earlier slope", round(coef, 8))
     for stratified in (False, True):
         groups = defaultdict(list)
         for i, e in enumerate(events):
@@ -428,13 +443,16 @@ def evaluate(events, weights, later=False, details=False):
             for ii, shifts_i in zip(blocks, shifts):
                 shuffled[ii] = np.roll(cue[ii], shifts_i[j])
             u, _ = folds(x, y, shuffled)
+            z, _ = folds(early_x, early_y, shuffled)
             for label, k in pop.items():
                 null[label].append(average(error-(u-y)**2, k))
+                null["prior "+label].append(average(early_error-(z-early_y)**2, k))
         for label, k in pop.items():
             moved = [i for ii in blocks for i in ii if k[i]]
-            ge = sum(np.array(null[label]) >= average(saved, k)-1e-12)
-            print("rotate", "resolved" if stratified else "all", label, "movable", len(moved),
-                  "mean", round(np.mean(null[label]), 8), "upper", (1+ge)/1000)
+            for key, gain in ((label, saved), ("prior "+label, before)):
+                ge = sum(np.array(null[key]) >= average(gain, k)-1e-12)
+                print("rotate", "resolved" if stratified else "all", key, "movable", len(moved),
+                      "mean", round(np.mean(null[key]), 8), "upper", (1+ge)/1000)
 
     # Development diagnostics only. No choices here affect the later forecasts.
     for multiplier in (1.5, 1.2):
@@ -452,10 +470,7 @@ def evaluate(events, weights, later=False, details=False):
         u, _ = folds(x, y, feature)
         print(name, "dev", round(average(error-(u-y)**2, dev), 8))
 
-    h, v = inputs(-10)
-    b, _ = folds(h, v)
-    u, _ = folds(h, v, cue)
-    before = (b-v)**2 - (u-v)**2
+    h, v = early_x, early_y
     for tag in DEV:
         k = dev & (tags != tag)
         b, _ = folds(h, v, drop=tag)
@@ -470,7 +485,7 @@ def evaluate(events, weights, later=False, details=False):
         contribution[rec[i]] += before[i]/(len(DEV)*totals[tags[i]])
     leader, amount = contribution.most_common(1)[0]
     clear = dev & np.array([e.prior_free for e in events])
-    print("earlier top REC, share and gain without", leader, round(amount, 8),
+    print("earlier top REC, contribution and gain without", leader, round(amount, 8),
           round(average(before, dev & (rec != leader)), 8))
     print("earlier no marked start", clear.sum(), len(set(tags[clear])), round(average(before, clear), 8))
 
