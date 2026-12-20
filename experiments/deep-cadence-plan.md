@@ -114,3 +114,18 @@ two cued rises versus nine others, Context .1947704 → .1927615.
 A shape error then stopped the rotation check. Subtract the outcomes
 of the current run rather than the whole date in the rotation loop.
 No change to the decisions, score or transfer plan.
+
+## Additional checks after the scores
+
+The observed .00201 gain depends on two adjacent times. No
+other date contributes. Check the ceiling for a fixed positive
+increment using the five residuals. Look for an acoustic rival
+explanation in mixtures of callers. Hold cases, prior movement
+and total activity fixed. For each of the five flags inspect
+the local role counts and first-three IPI summaries. Require
+the same two-coda increase in a single nonwearer role, with
+no other nonwearer role active in those 30 s. Separately require
+it in any one role whether others appear or not. Do not select
+an identity on the outcomes. Independently rebuild the level
+grid by starting from annotations, and the 061b matched forecasts
+and all 40 flags from direct pressure slices.
