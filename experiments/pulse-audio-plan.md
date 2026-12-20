@@ -112,3 +112,22 @@ shape check before processing 030. Its checksum matches the release.
 The final file contains 48 seconds, all complete frames. Check that exact
 length and use the whole file. Compare the first 19 outputs byte for byte.
 No change to any measurement or comparison. Treat the entire set as used.
+
+## After scoring, challenge the control
+
+The first 19 files reproduced byte for byte. The 20-file set gave 300
+blocks but just 12 stable on both primary channels. None had a large
+change in the primary window. In the longer window one block in 013
+split. At click level 31/278 showed competing peaks, 25 persisting,
+against 0/107 and 0/226 displaced targets. These recordings are spent.
+
+The 0.50 ms displacement might move peaks to implausible positions. As
+an exploratory challenge, keep the entire lag distribution of each block
+on each channel. For every nonzero cyclic shift of channel 4 within six,
+count mutual competing peaks on pairs passing the same quality and
+separation rules. For each shift also compare the two counts on the
+intersection of eligible reference clicks before and after shifting.
+No pooling as independent events. A similar rate with neighboring clicks
+would weaken the interpretation that the recording of a specific click
+matters. Show heights for the first persistent example in file order
+and report why the longer-window split did or did not qualify originally.
