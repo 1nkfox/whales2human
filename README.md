@@ -38,7 +38,11 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20 with [#46](https://github.com/DenisSergeevitch/whales2human/pull/46). It adds no discovery. Split by [vocal clan](theories/failed/clan-shared-ending.md) (T-46, exploratory reanalysis of the same rows), the slowdown's Pacific advantage over matched peers comes from two field efforts, and the Rapid-Increasing clan ties its peers because nearly all of them end too. The [agent workflow and cover update](LOG.md#contributions) also left the four [launch findings](LOG.md#launch) unchanged.*
+*Reviewed 2026-12-20 in [#95](https://github.com/DenisSergeevitch/whales2human/pull/95). No discovery changed. Recent [feeding buzzes on two tags](theories/failed/shared-foraging.md) did not improve the third whale’s forecast. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
+
+*Reviewed 2026-12-20 in [PR #88](https://github.com/DenisSergeevitch/whales2human/pull/88). The [third-click test](theories/failed/third-click.md) leaves the four [launch findings](LOG.md#launch) unchanged.*
+
+*Reviewed 2026-12-20 in [#46](https://github.com/DenisSergeevitch/whales2human/pull/46). No discovery changed. Scored inside each [vocal clan](theories/failed/clan-shared-ending.md) of the same Pacific rows (exploratory reanalysis), the [slowdown](discoveries/closing.md) beat its same-clan peers in Palindrome (84/84 vs 74.00) and Short (13/17 vs 5.83), and all of that advantage came from two field efforts. The frozen label is “dialect-specific” only because Rapid-Increasing tied its peers at 17/18 vs 17.00, a comparator near its ceiling (0.94 expected per forecast), so it does not establish a difference between clans.*
 
 ## How to join the research
 
