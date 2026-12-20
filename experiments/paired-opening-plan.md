@@ -95,3 +95,39 @@ NumPy, SciPy, SoundFile and xlrd.
 ```sh
 python3 -I experiments/paired_opening.py "$D" --details
 ```
+
+## Implementation guard before forecasts
+
+[#62](https://github.com/DenisSergeevitch/whales2human/pull/62).
+Remote inventory has 1,184 rows and 6,221 click times. All first-sheet
+rows have positive gaps. S05 has three rows with absent or zero
+first gaps. Keep starts and stored positions, trim trailing zeros
+only and never score those gaps. Use nanosecond rounding. Keep
+same-recorder recording boundaries. On May include the launch
+sheet list, with all simultaneous sheets available in the list
+for the duplicate credit veto. Use Focal 0 as one pooled role, so
+the May same-label comparison cannot itself establish identity.
+
+The history includes one count, one recency and two pairs of quick
+and unknown indicators per role, plus pooled smoothed prevalence
+and the current start lag. Count prior starts even when the class
+is unknown. For unknown past windows require both marks available
+and unambiguous through A1 before using a class. Echo and extra
+lead restrictions filter test predictions, without retraining.
+Check 2 ms conflicts involving A1, A2 if quick, and B1 through B1,
+then all nearby marks retrospectively to guard both endpoints.
+The 180 ms rule does not require the exact time of a late second
+mark. Use only labeled recordings for role-specific forecasts.
+
+Audio audit, independent of how well the prediction works. Use the
+first channel at 96 kHz. Around each of four marks, take the highest
+0.25 ms RMS peak within 2 ms after 3–20 kHz filtering. Require
+peak RMS ≥4 times the median local RMS over ±30 ms. Compare 1 ms
+windows by maximum absolute normalized correlation with ±0.2 ms
+alignment. Require both within-series correlations ≥.65 and all
+four between-series values <.55. Also report how many accepted
+pairs interleave within these two-click prefixes and how many have
+nearly identical gaps. These are post-mark checks, never predictors.
+They cannot independently establish an animal's identity. Use
+the same input hashes on replay. Report the two anonymous models'
+predictions separately from tagged results.
