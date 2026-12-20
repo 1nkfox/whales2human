@@ -110,3 +110,17 @@ or report the exceptions. This challenges a formula, not a forecast.
 The paired sample and all forecast choices remain restricted to the
 seven planned tags. The other tags share processing and cannot replicate
 a listener effect.
+
+### Precision note before the final source check
+
+The first outside-tag read encountered 99,579 rows with no measurements
+after the 3,715 named buzzes. Ignore those rows. An initial pass rounding
+start and width separately to milliseconds required a leading *partial*
+bin and matched 1,924/1,924. The same coverage test at microseconds,
+accepting full first bins, gave 1,921/1,921. Rounding two separate
+quantities before adding can create an apparent gap of one time unit.
+Use the CSV numbers directly with absolute tolerance 0.000001 s on edge
+comparisons, require positive widths (allow a full first bin), reject a
+bin assigned twice and show all exclusions. In particular, ltab row
+30656 is in two audited intervals. This check does not change eligibility
+on the seven paired tags.
