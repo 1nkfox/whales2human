@@ -20,7 +20,11 @@ def ns(x):
     return round(float(x) * 1e9)
 
 
-def load(root):
+def load(root, all_tags=False):
+    tags = dict(DAYS)
+    if all_tags:
+        for tag in ("106b", "114a", "119a", "078b", "078c", "090a"):
+            tags[tag] = next(v for k, v in DAYS.items() if k[:3] == tag[:3])
     data = defaultdict(dict)
     hashes = Path(__file__).with_name("inputs.sha256").read_text().splitlines()
     for line in hashes:
@@ -32,9 +36,10 @@ def load(root):
             raise ValueError(f"Check release of {name}")
         if name.startswith("S04/"):
             sheet = xlrd.open_workbook(str(file)).sheet_by_index(0)
-            if (file.stem in ("sw140b_Coda_27", "sw143a_Coda_8")
+            if ((not all_tags and file.stem in ("sw140b_Coda_27", "sw143a_Coda_8"))
                     or not set(sheet.col_values(1)[1:]) <= {0, 1}):
-                print("excluded", file.stem, sheet.nrows-1)
+                if not all_tags:
+                    print("excluded", file.stem, sheet.nrows-1)
                 continue
             day = "20180523" if file.stem.startswith("sw143") else "20180520"
             for j in range(1, sheet.nrows):
@@ -45,9 +50,9 @@ def load(root):
             for i, r in enumerate(csv.DictReader(stream), 2):
                 if "REC" in r:
                     tag = r["REC"][2:6]
-                    if tag not in DAYS:
+                    if tag not in tags:
                         continue
-                    key = DAYS[tag], r["REC"]
+                    key = tags[tag], r["REC"]
                     who, start, n = int(r["Whale"]), ns(r["TsTo"]), int(r["nClicks"])
                 else:
                     key = "20230708", r["Recording"]
@@ -73,10 +78,10 @@ def broken(x, y, z):
     return 5*abs(2*z-x-y) > x+y
 
 
-def compare(day, rec, calls, counts, details):
+def compare(day, rec, calls, counts, details, shift=0, audit=None):
     counts.update(recordings=1, calls=len(calls), clicks=sum(len(ts) for _, ts in calls.values()))
     marks = sorted((t, j) for j, (_, ts) in calls.items() for t in ts)
-    starts = sorted((ts[0], j) for j, (_, ts) in calls.items())
+    starts = sorted((ts[0]-shift, j) for j, (_, ts) in calls.items())
 
     def conflict(j, t, until):
         left = bisect_left(marks, (t-2*MS,))
@@ -146,7 +151,7 @@ def compare(day, rec, calls, counts, details):
         c = min(options)[-1]
         used.update((e.row, c.row))
         left, right = outcome(e), outcome(c)
-        lead = (e.now-calls[e.entrant][1][0])/MS
+        lead = (e.now-calls[e.entrant][1][0]+shift)/MS
         for side, v in (("exposed", left), ("reference", right)):
             if isinstance(v, str):
                 counts[side+"_"+v] += 1
@@ -154,6 +159,11 @@ def compare(day, rec, calls, counts, details):
         if details:
             print("pair", day, rec, e.row, e.i+1, e.entrant, c.row, f"{lead:.4f}",
                   left, right, "pre", pre)
+        if audit is not None and isinstance(left, int) and isinstance(right, int):
+            def departure(w):
+                gap = calls[w.row][1][w.i+1]-w.now
+                return abs(2*gap/(w.x+w.y)-1)
+            audit.append((day, rec, e.row, c.row, departure(e)-departure(c)))
         yield day, left, right, lead, pre
 
 
@@ -189,18 +199,59 @@ def report(rows):
                  for d, a, b, _, _ in rows])
 
 
+
+def checks(root, data, audit, pairs):
+    # Sensitivities on reused outcomes, after the frozen comparison.
+    focal = defaultdict(list)
+    for (day, rec), calls in load(root, all_tags=True).items():
+        if day != "20230708":
+            for who, ts in calls.values():
+                if who == 1 and len(ts) >= 4:
+                    focal[day, len(ts)].append((rec[:6], ts))
+
+    def disputed(day, rec, row):
+        ts = data[day, rec][row][1]
+        gaps = [b-a for a, b in zip(ts, ts[1:])]
+        return any(tag != rec[:6] and all(abs(b-a-g) <= 2*MS for a, b, g in
+                   zip(other, other[1:], gaps)) for tag, other in focal[day, len(ts)])
+
+    changes = defaultdict(list)
+    clean = []
+    complete = [p for p in pairs if isinstance(p[1], int) and isinstance(p[2], int)]
+    for (day, rec, e, c, change), pair in zip(audit, complete, strict=True):
+        changes[day].append(change)
+        if day != "20230708" and not (disputed(day, rec, e) or disputed(day, rec, c)):
+            clean.append(pair[:3])
+    print("fractional departure differences", {d: round(mean(v), 5) for d, v in changes.items()})
+    print("tagged mean", mean(mean(v) for d, v in changes.items() if d != "20230708"))
+    print("no possible double focal")
+    summary(clean)
+    placebo, birth = [], []
+    for (day, rec), calls in sorted(data.items()):
+        if day == "20230708":
+            valid = {j: (who, ts) for j, (who, ts) in calls.items() if len(set(ts)) == len(ts)}
+            birth.extend(compare(day, rec, valid, Counter(), False))
+        else:
+            placebo.extend(compare(day, rec, calls, Counter(), False, shift=1000*MS))
+    for label, rows in (("future placebo", placebo), ("no internal zeros", birth)):
+        print(label, "matched", len(rows))
+        summary([p[:3] for p in rows])
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("--details", action="store_true")
     args = parser.parse_args()
-    pairs = []
+    pairs, audit = [], []
+    data = load(args.root)
     by_day = defaultdict(Counter)
-    for (day, rec), calls in sorted(load(args.root).items()):
-        pairs.extend(compare(day, rec, calls, by_day[day], args.details))
+    for (day, rec), calls in sorted(data.items()):
+        pairs.extend(compare(day, rec, calls, by_day[day], args.details, audit=audit))
     for day, count in by_day.items():
         print(day, dict(count))
     for name, years in [("tagged", ("2014", "2015", "2018")), ("S01", ("2014", "2015")),
                         ("S04", ("2018",)), ("S05", ("2023",))]:
         print("==", name, dict(sum((c for d, c in by_day.items() if d.startswith(years)), Counter())))
         report([p for p in pairs if p[0].startswith(years)])
+    checks(args.root, data, audit, pairs)
