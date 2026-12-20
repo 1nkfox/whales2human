@@ -25,7 +25,7 @@ All 2,446 non-wearer codas in S01 are accounted for. Every check uses only marks
 | No joined date (133a) | 21 |
 | Sensor coverage or tag release within the window | 34 |
 | Cross-view duplicate (see below) | 509 |
-| Another mark within 2 ms of a cue click, at or before t0 | 84 |
+| Another annotated click within 2 ms of a cue click, at or before t0 ([reading](#review-corrections)) | 84 |
 | \|pitch\| > 70° in the previous 20 s (unstable heading) | 214 |
 | Within 20 s of the previous retained case on the tag | 257 |
 | **Retained** | **109** |
@@ -68,6 +68,7 @@ On the development dates (leave one date out), rarity helped on three of four da
 - **Length, not rarity.** Adding ln(click count) instead of rarity gave a small positive gain on all three later dates: +0.0068 pooled (+0.0109, +0.0045, +0.0065). Rarity added on top of length made the forecast worse (−0.027; earlier −0.040). This is consistent with a weak link between long codas and turning. It does not identify one: this rival was not a frozen hypothesis, and its gain is below the placebo spread of the primary test.
 - **Dominant development date dropped from training and refitted.** Later-date gains were +0.0161 without 2014-04-16, −0.0076 without 2014-04-29, −0.0155 without 2015-03-19, and +0.069 without 2015-03-31 (earlier +0.0135, −0.0150, −0.0303, +0.870). The last is the depth extrapolation above: baseline MSE rose to 4.28. Rarity offset a broken baseline rather than predicting turns.
 - **Later date dropped from the test average.** −0.0011 without 2015-04-01, −0.0115 without 2015-04-10, +0.0147 without 2016-05-12 (earlier −0.0128, −0.0249, +0.0146). The pooled sign depends on 133b.
+- **Collision rule, whole-mark reading** (`--collision mark`, sensitivity; see [Review corrections](#review-corrections)): 47 collisions, 112 retained, 38 later. Later gain +0.01469 (+0.0070, +0.0247, +0.0099), coefficient +0.111, real gain beats 93.0% of placebo runs (95th +0.01759). Three of four criteria pass and the placebo fails. With the first-published rarity it gives +0.01187 and 93.5%: also a placebo failure under the frozen seed.
 - **Frozen duplicate rule** (`--by-end`, 111 cases): later gain −0.00064 (earlier −0.00922). Not supported.
 - **Post hoc: ln(1 + depth) in the baseline** (`--log-depth`): later gain +0.00478, placebo 95th +0.0292 (earlier −0.00208 and +0.0317). Not supported.
 
@@ -95,6 +96,7 @@ On 133b (2016-05-12), rows 3770 and 3775 were 8- and 6-click codas, with rarity 
 Changes after the independent recount by @siriusfreak in [#369](https://github.com/DenisSergeevitch/whales2human/pull/369). Earlier numbers stay visible above.
 
 1. **Rarity now follows the plan.** The plan counts non-wearer codas "in the whole S01 dialogue file on the **training dates only**". As first published, the scorer counted only dates that had a retained training case. That dropped 2014-04-24, 2015-03-02 and 2015-03-26, whose tags had no sensor file, and left 771 of 1,897 codas. Rarity now counts every development date used for training (all seven for the primary fit, six in leave-one-out and drop-one refits). The pooled later gain moved from −0.00806 to +0.00057. The placebo criterion still fails. `--rarity as-scored` reproduces the first version exactly. This is a correction to the plan, not a new choice.
+2. **Collision rule: the reading is now stated.** Plan step 5 says "another annotated mark on the same tag (any row, any role) falls within 2 ms of one of the cue's clicks. Only marks at or before t0 count." I keep the reading used from the start: a *mark* is one annotated click, so any click of another row at or before t0 vetoes the cue, even if that row ends after t0. Reasons, from the plan text alone: (a) a mark "falls within 2 ms of one of the cue's clicks", which describes a point in time, not a coda lasting a second or more; (b) "(any row, any role)" says which rows a mark may belong to, so a mark is a part of a row; (c) where the plan means whole codas it says so: line 12 makes "annotated codas whose last click is at or before t0" available *for features*, and step 4 speaks of a flagged "row" that "ends" in the window; (d) the plan's self-test is "a mark after t0 cannot veto selection", which is a statement about times of clicks. The other reading is defensible because line 12 ties availability of a coda to its last click. It is reported as a sensitivity (`--collision mark`, above). It does not change the verdict under the frozen placebo seed: it beats 93.0% of the placebo runs, short of 95%. The reviewer's run put it at or above 95% with a different random draw, so this criterion is close and seed-dependent there. The reading was not chosen by its result. The click reading is also the less favourable one. Both scripts give 84 collisions under the click reading. The reviewer counted 85, and I could not reproduce that.
 
 ## Reproduce
 

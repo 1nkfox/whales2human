@@ -37,7 +37,12 @@ BINS = 40
 # used for training, as the frozen plan says ("the whole S01 dialogue file on the
 # training dates only"). "as-scored": only dates that have a retained training
 # case, as first published (left out 2014-04-24, 2015-03-02 and 2015-03-26).
-CONFIG = {"rarity": "plan"}
+CONFIG = {"rarity": "plan", "collision": "click"}
+# Collision reading of plan step 5 ("another annotated mark ... falls within 2 ms
+# of one of the cue's clicks. Only marks at or before t0 count"). "click"
+# (primary): a mark is one annotated click; any click of another row at or
+# before t0 counts. "mark" (sensitivity): a mark is a whole annotated row, which
+# counts only if its last click is at or before t0.
 LAMBDA = 0.01
 HORIZON, HIST, LONG = 20, 20, 60      # seconds
 STEEP = 70.0
@@ -217,7 +222,7 @@ def select(root, rows, flagged, by_end=False):
             reasons["no_date"] += len(cues)
             continue
         tag = Tag(root, tag_name)
-        marks = sorted((t, r["row"]) for r in tag_rows for t in r["times"])
+        marks = sorted((t, r["row"], r["end"]) for r in tag_rows for t in r["times"])
         mark_t = np.array([m[0] for m in marks], dtype=np.int64)
         flagged_marks = sorted(t for r in tag_rows if r["row"] in flagged
                                for t in ([r["end"]] if by_end else r["times"]))
@@ -238,7 +243,10 @@ def select(root, rows, flagged, by_end=False):
             for t in c["times"]:
                 a = np.searchsorted(mark_t, t - TOL, "left")
                 b = np.searchsorted(mark_t, min(t + TOL, t0), "right")
-                if any(marks[k][1] != c["row"] for k in range(a, b)):
+                if CONFIG["collision"] == "mark":
+                    b = np.searchsorted(mark_t, t + TOL, "right")
+                if any(marks[k][1] != c["row"] and (CONFIG["collision"] == "click" or marks[k][2] <= t0)
+                       for k in range(a, b)):
                     hit = True
                     break
             if hit:
@@ -448,6 +456,9 @@ def main():
     ap.add_argument("--rarity", choices=("plan", "as-scored"), default="plan",
                     help="rarity counts: every training development date (plan, primary) "
                          "or only dates with a retained case (as first published)")
+    ap.add_argument("--collision", choices=("click", "mark"), default="click",
+                    help="plan step 5: clicks at or before t0 veto (primary) or only whole "
+                         "rows that end by t0 veto (sensitivity)")
     ap.add_argument("--by-end", action="store_true",
                     help="frozen-plan duplicate rule (flagged row ends in history)")
     a = ap.parse_args()
@@ -457,6 +468,8 @@ def main():
     if a.root is None:
         ap.error("root is required unless --selftest is given")
     CONFIG["rarity"] = a.rarity
+    CONFIG["collision"] = a.collision
+    print(f"Configuration: rarity={a.rarity} collision={a.collision}")
     rows = load_codas(a.root)
     flagged = flag_duplicates(rows)
     tag_dates = {}

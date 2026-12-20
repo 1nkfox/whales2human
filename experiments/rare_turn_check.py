@@ -8,7 +8,7 @@ summed in an explicit loop. Ridge is solved as an augmented least-squares proble
 of the normal equations. Every CSV and MAT input is checked against the same
 SHA-256 manifests as the scorer before it is parsed; a mismatch or an unlisted
 file stops the run. Prints counts and the primary scores to compare.
-Usage: python -I experiments/rare_turn_check.py "$D" [--rarity=as-scored]
+Usage: python -I experiments/rare_turn_check.py "$D" [--rarity=as-scored] [--collision=mark]
        python -I experiments/rare_turn_check.py --selftest
 """
 import csv
@@ -186,7 +186,8 @@ def cohort(root, rows, f, sensor_override=None):
             if c["row"] in f or any(t0 - 60 * SEC <= t <= t0 for t in fl_clicks):
                 why["duplicate"] += 1
                 continue
-            if any(o is not c and any(abs(u - v) <= TOL and u <= t0 for u in o["t"] for v in c["t"]) for o in rs):
+            if any(o is not c and (MODE["collision"] == "click" or o["t"][-1] <= t0)
+                   and any(abs(u - v) <= TOL and u <= t0 for u in o["t"] for v in c["t"]) for o in rs):
                 why["collision"] += 1
                 continue
             if max(abs(v) for v in s.pi[s.at(t0 - 20 * SEC):s.at(t0) + 1]) > 70:
@@ -218,7 +219,7 @@ def fit(X, y, lam=0.01):
     return (lambda Xn: ym + ((np.asarray(Xn, float) - mu) / sd - zm) @ beta), beta
 
 
-MODE = {"rarity": "plan"}
+MODE = {"rarity": "plan", "collision": "click"}
 
 
 def run(rows, train, test, held=()):
@@ -290,7 +291,18 @@ def selftest():
         early = dict(mk(12, 1, end - TOL // 2, n=1), t=[end - TOL // 2])
         kept, why = cohort(P(), rows + [early], set(), lambda tag: Fake())
         assert why["collision"] == 1, dict(why)
+        # A row with a click 1 ms before t0 that ends after t0: vetoes under the
+        # click reading, not under the whole-mark reading.
+        straddle = dict(mk(13, 1, end - TOL // 2, n=2), t=[end - TOL // 2, end + 3 * SEC])
+        kept, why = cohort(P(), rows + [straddle], set(), lambda tag: Fake())
+        assert why["collision"] == 1, dict(why)
+        MODE["collision"] = "mark"
+        kept, why = cohort(P(), rows + [straddle], set(), lambda tag: Fake())
+        assert why["collision"] == 0 and why["retained"] == 1, dict(why)
+        kept, why = cohort(P(), rows + [early], set(), lambda tag: Fake())
+        assert why["collision"] == 1, dict(why)
     finally:
+        MODE["collision"] = "click"
         FILES.clear()
         FILES.update(FILES_SAVE)
     # Hash gate: an unlisted file and a listed name with other contents are both refused.
@@ -315,6 +327,7 @@ def selftest():
             raise AssertionError("read() parsed unverified CSVs")
     print("selftest OK: no sample after t0 enters a feature; flagged history blocks; "
           "a mark after t0 cannot veto; a mark at t0 - 1 ms does; "
+          "a row ending after t0 vetoes only under the click reading; "
           "unlisted or modified CSV/MAT inputs are refused")
 
 
@@ -322,6 +335,8 @@ def main():
     if "--selftest" in sys.argv:
         selftest()
         return
+    if "--collision=mark" in sys.argv:
+        MODE["collision"] = "mark"
     if "--rarity=as-scored" in sys.argv:
         MODE["rarity"] = "as-scored"
     root = Path(sys.argv[1])
