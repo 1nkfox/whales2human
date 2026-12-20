@@ -102,3 +102,17 @@ an empty date). Keep all cutoffs. The prediction still merits the
 planned transfer on different encounters. Empty controls cannot count
 as wins, so subtract them from 999 before counting wins. Report
 descriptive gains even on a failed test.
+
+## After transfer, diagnostic checks only
+
+At bc32baa the full model gained .054551 bits per return on transfer
+(2/3 dates, 1/999 timing controls at least as good), including .044724
+with delayed timestamps. The 200 ms rule failed all three dates with
+5 hits in 96. Neither candidate cleared both stages. No retuning.
+Reconstruct the first frozen comparison from raw rows and compare with
+a second solver. Keep forecast scores fixed. Check influence by deleting
+each recording, limiting to intervals ≤8 s and removing any close
+cross-role pulse pair (≤20 ms) involving either B coda and any A in
+the recording. Show loss contributions through 1 s after A, at older
+ages, and with no A in 5 s. Report the same diagnostics for development.
+The last screen is deliberately harsh and cannot certify two sources.
