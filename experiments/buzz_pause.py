@@ -189,6 +189,20 @@ def score(cases, models, full=False, details=False):
     errors = (np.column_stack([h, base, f, update(-signs)]) - y[:, None])**2
     gain = errors[:, 1] - errors[:, 2]
     print("H C F opposite", *("%.8f" % n for n in mean(errors)), "gain %.8f" % mean(gain))
+    print("class changes", ((base >= .5) != (f >= .5)).sum(),
+          "C and F misses", ((base >= .5) != y).sum(), ((f >= .5) != y).sum())
+
+    # After training only. Bound the gain for any constant positive step.
+    stops = np.where(signs > 0, 1 - base, np.where(signs < 0, base, 0))
+    points = sorted({0., 1., *stops})
+    steps = points.copy()
+    for left, right in zip(points, points[1:]):
+        active = stops > left
+        if active.any():
+            optimum = mean(active * signs * (y - base)) / mean(active)
+            steps.append(np.clip(optimum, left, right))
+    best = min((mean((np.clip(base + k * signs, 0, 1) - y)**2), k) for k in steps)
+    print("hindsight step", best[1], "max saving", mean(errors[:, 1]) - best[0])
     if details:
         print("case Bprev B Aprev A sign short H C F C_loss F_loss")
         for i, c in enumerate(cases):
