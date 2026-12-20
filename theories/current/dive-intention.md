@@ -4,6 +4,8 @@
 
 [W02](../../discoveries/dive.md) tested the caller after it was already submerged. [F02](../failed/descent-command.md) shows why even a listener whose depth is nearly constant might already be turning. A useful next test needs observations before departure.
 
+The [five-second pitch check](../failed/recipient-pitch.md) found no reliable incremental gain on the development dates. None of the lower endpoints began at or above horizontal and finished below it. A sustained crossing on independent paired tags remains open.
+
 ## Proposed test
 
 - Find independently identifiable callers and listeners with synchronized clocks and movement records. Document the uncertainty in role and propagation time. Use an existing observational recording.
