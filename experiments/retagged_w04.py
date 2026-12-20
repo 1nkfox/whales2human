@@ -1,4 +1,4 @@
-"""Frozen W04 transfer to previously unscored Dominica encounters."""
+"""Frozen W04 cross-annotation reproduction on retagged S01 development encounters."""
 import argparse
 import csv
 import hashlib

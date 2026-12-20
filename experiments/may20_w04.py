@@ -1,4 +1,4 @@
-"""Exploratory W04 transfer to the separate 2018-05-20 May encounter."""
+"""Exploratory W04 subset reanalysis on the original 2018-05-20 May encounter."""
 import argparse
 import csv
 import hashlib

@@ -1,8 +1,8 @@
-# W04 · A positive but single-encounter result on May 20
+# W04 · A positive May 20 subset reanalysis
 
-**Status:** exploratory new-encounter check · [T-86](https://github.com/DenisSergeevitch/whales2human/pull/86) · owner @siriusfreak.
+**Status:** exploratory subset reanalysis · [T-86](https://github.com/DenisSergeevitch/whales2human/pull/86) · owner @siriusfreak.
 
-On the separate 2018-05-20 May encounter, **3/9 sharp openings reached seven clicks versus exactly 1/3 expected from mild openings**. This is a positive association under the frozen W04 rule, but one encounter cannot establish biological replication or date robustness.
+**Correction:** May 20 is one of the original two May encounters, not a new biological encounter. On this separately scored subset, **3/9 sharp openings reached seven clicks versus exactly 1/3 expected from mild openings**. This is a positive association under the frozen W04 rule, but reuses an existing encounter and cannot establish replication or date robustness.
 
 ## Comparison
 
@@ -13,7 +13,7 @@ On the separate 2018-05-20 May encounter, **3/9 sharp openings reached seven cli
 
 The launch worksheet parser yielded **9 sharp and 65 mild openings** after removing three cross-tag duplicate views. Same-tag matching changed 4/9 peer lists but preserved the aggregate score. On `sw140a`, the single sharp case had one hit and expectation zero in the ordinary comparison; on `sw140b`, there were two hits among eight cases and expectation 1/3. Tags are recorder views, not independent encounters or identified callers.
 
-The 2018-05-23 `sw143a` worksheets were excluded before scoring. This analysis does not reconstruct or alter the original W04 May subset; it tests only the separate 2018-05-20 encounter through the existing launch parser.
+The 2018-05-23 `sw143a` worksheets were excluded before scoring. This re-extraction tests only the original 2018-05-20 date through the existing launch parser. Its **9 sharp / 65 mild** case set differs from the original May 20 **4 sharp / 42 mild** extraction, so “subset” means a date subset, not a subset of the original scored cases.
 
 ## Reproduce
 
@@ -30,6 +30,6 @@ A second independent implementation agreed on **9/9 cases**, both ordered peer l
 
 ## Claim limit and next test
 
-This is new encounter evidence within the same research collection, not a new population or a confirmed transfer. Two tags do not provide independent encounters, and same-tag controls do not establish caller identity. The next useful test needs additional dates with matched openings; no threshold should be tuned to these nine outcomes.
+This is a new calculation on an existing encounter, not new encounter evidence or a confirmed transfer. Two tags do not provide independent encounters, and same-tag controls do not establish caller identity. The next useful test needs genuinely new dates with matched openings; no threshold should be tuned to these nine outcomes.
 
 [Original W04](fourth-click.md) · [Source credit](../SOURCES.md#s04-may-recordings) · [PR #86](https://github.com/DenisSergeevitch/whales2human/pull/86)

@@ -84,7 +84,7 @@ Expected scores are **10/21 vs 5/3** ordinary, **10/21 vs 1/3** within whale and
 
 ## May 20 W04 encounter
 
-Use the 18 pinned `sw140a`/`sw140b` worksheets and `xlrd==2.0.2`. The frozen W04 rule gives **3/9 versus 1/3** under ordinary and same-tag matching on this separate encounter; this remains exploratory because there is only one date.
+Use the 18 pinned `sw140a`/`sw140b` worksheets and `xlrd==2.0.2`. The frozen W04 rule gives **3/9 versus 1/3** under ordinary and same-tag matching on this original May date. The re-extraction has **9 sharp / 65 mild**, not the original **4 / 42** case set; it reuses the encounter and is not new biological encounter evidence.
 
 ```sh
 python3 -I experiments/may20_w04.py "$D/S04" --csv experiments/may20-w04-cases.csv
@@ -137,9 +137,9 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
-## Dominica fourth-click transfer
+## Dominica fourth-click cross-annotation reproduction
 
-[T-86](../discoveries/fourth-click-dominica.md) tests W04 on previously unscored Dominica encounters using the [retagged table](../SOURCES.md#s22-retagged-dominica-codas). Python 3.11+ standard library only:
+[T-86](../discoveries/fourth-click-dominica.md) tests W04 on retagged versions of the **same S01 development encounters**, not new biological encounters, using the [retagged table](../SOURCES.md#s22-retagged-dominica-codas). Python 3.11+ standard library only:
 
 ```sh
 python3.11 -I experiments/retagged_w04.py \
@@ -147,7 +147,7 @@ python3.11 -I experiments/retagged_w04.py \
   --csv experiments/retagged-w04-cases.csv --details
 ```
 
-Expect **29/62 versus 7.6667 expected**, verdict **reproduces**, and the exploratory same-`guy_coda_type` comparison **13 versus 13.0000 on 45 cases**. The alternative decision-tree labels give **23 versus 21.5000 on 56 cases**. The [plan](retagged-w04-plan.md) predates length outcomes. The primary transfer and the repertoire limitation must be reported together.
+Expect **29/62 versus 7.6667 expected**, numeric verdict **reproduces**, and the exploratory same-`guy_coda_type` comparison **13 versus 13.0000 on 45 cases**. The alternative decision-tree labels give **23 versus 21.5000 on 56 cases**. The [plan](retagged-w04-plan.md) predates length outcomes but contains a corrected, mistaken independence premise. Report this only as cross-annotation reproduction together with the repertoire limitation.
 
 `python3.11 -I experiments/retagged_w04.py "$D/S22/dswp-2014-2016-retagged-maor-2025.csv" --coverage` checks the six F04 dates without scoring endings: only **one sharp and two mild openings**, with no match. `--later-coverage` checks the six genuinely later dates: **7 sharp and 43 mild**, three ordinary matches on one date and **no same-type match** under either label system. Neither reserve can resolve the type-controlled question.
 

@@ -14,7 +14,7 @@ The July 2023 birth encounter is a large part of the original Caribbean W04 resu
 
 The implementation check reproduces **22 sharp and 607 mild** openings. One sharp case has no ordinary peer. Same-whale matching retains all 21 ordinarily matched cases but changes 18 of 22 peer lists. Same-recording matching retains 18 and changes 20 of 22 lists. The expectation falls rather than rises under both restrictions.
 
-**Interpretation:** the recorded whale label and recording segment do not explain the birth-encounter association. The effect remains on the cases testable within those contexts. This differs from the exact-coda-type attenuation in [new Dominica](fourth-click-dominica.md) and [Pacific](fourth-click-pacific-repertoire.md) samples.
+**Interpretation:** the recorded whale label and recording segment do not explain the birth-encounter association. The effect remains on the cases testable within those contexts. This differs from the exact-coda-type attenuation in the [retagged Dominica](fourth-click-dominica.md) and [Pacific](fourth-click-pacific-repertoire.md) samples.
 
 ## Limits
 

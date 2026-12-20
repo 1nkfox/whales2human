@@ -1,5 +1,7 @@
 # Plan · W04 on the separate 2018-05-20 encounter
 
+**Correction added after scoring:** May 20 is one of the original two May encounters, not an unused encounter. The result is a subset reanalysis, not new biological encounter evidence. The original plan is preserved below for audit.
+
 Parent: [T-86](../discoveries/fourth-click-dominica.md), owner @siriusfreak.
 
 ## Question and evidence boundary

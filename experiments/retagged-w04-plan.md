@@ -1,5 +1,7 @@
 # Plan · W04 on previously unscored Dominica encounters
 
+**Correction added after scoring:** the independence premise in this frozen plan was wrong. S22 reuses the seven S01 development encounters under different annotations. The numeric score remains a cross-annotation reproduction, not a new-encounter transfer. The original plan is preserved below for audit.
+
 Owner: `@siriusfreak`. Frozen before reading any eligible retagged coda-length outcome.
 
 ## Question and evidence already seen

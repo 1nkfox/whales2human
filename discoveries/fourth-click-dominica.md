@@ -1,10 +1,10 @@
-# T-86 · W04 transferred to new Dominica encounters, but repertoire explained the testable advantage
+# T-86 · W04 reproduced across Dominica annotations, but repertoire explained the testable advantage
 
-**The frozen fourth-click rule reproduced: 29 of 62 sharp openings reached seven clicks versus 7.67 expected from matched mild openings.** However, the planned repertoire challenge found **13 observed versus exactly 13.00 expected** among the 45 sharp cases with same-repertoire controls. W04 predicts annotated length in these new encounters, but the testable advantage does not add information beyond the source's coda-type composition.
+**Correction:** S22 contains retagged versions of the same seven S01 development encounters, not new biological encounters. The earlier “new-encounter transfer” wording was wrong. **The numeric cross-annotation result remains 29 of 62 sharp openings reaching seven clicks versus 7.67 expected from matched mild openings.** The planned repertoire challenge found **13 observed versus exactly 13.00 expected** among 45 cases with same-repertoire controls. This is annotation reproduction, not independent biological transfer, and the testable advantage does not exceed coda-type composition.
 
-## Frozen transfer
+## Frozen numeric comparison
 
-The [plan](../experiments/retagged-w04-plan.md), commit `ecc1ba61d8a2d5704a034fc38f38156b4309434a`, was committed before reading seven-click outcomes. It preserved PR #28's opening, peer matching and decision thresholds. The seven S01 development deployments had not been used in previous W04 tests, so these are new encounters within the Caribbean population.
+The [plan](../experiments/retagged-w04-plan.md), commit `ecc1ba61d8a2d5704a034fc38f38156b4309434a`, was committed before reading seven-click outcomes and preserved PR #28's opening, peer matching and decision thresholds. Its independence statement was incorrect: the S22 rows reuse the seven S01 development deployments under a different annotation release. The score checks reproducibility across annotations of the same encounters; it cannot add biological replication.
 
 Opening-only screening found **62 sharp and 364 mild openings on six dates**. Every sharp case had a same-date mild control. The filters excluded 262 duplicate views, 12 rows with nonpositive internal gaps and one row with a missing required ICI field from 2,950 rows with at least four clicks.
 
@@ -28,7 +28,7 @@ The primary O−E was **+21.3333**. It exceeded the frozen `O >= 2E` and `O-E >=
 | 2015-03-26 | 3/7 | 1.0000 | +2.0000 | +19.3333 |
 | 2015-03-31 | 4/4 | 0.3333 | +3.6667 | +17.6667 |
 
-Removing the 44-case dominant date leaves **12/18 versus 3.8333 expected**, O−E = **+8.1667**. Thus the frozen verdict is **reproduces**, not a result driven by that one date alone.
+Removing the 44-case dominant date leaves **12/18 versus 3.8333 expected**, O−E = **+8.1667**. Thus the script's frozen numeric verdict is **reproduces**, not a result driven by that one date alone. That label applies only to reproduction across annotations; it is not evidence of new encounters.
 
 ## The competing explanation: repertoire
 
@@ -91,7 +91,7 @@ A second standard-library implementation reproduced all primary counts, date val
 
 ## Claim limit and next test
 
-This is a new-encounter result within one Caribbean population, not a new population. It predicts an annotated seven-click boundary, not a recipient response, hearing, intention or biological silence. Repertoire and annotation convention remain the strongest explanations for the matched advantage.
+This is a cross-annotation result on reused Caribbean encounters, not a new population or new biological encounters. It predicts an annotated seven-click boundary, not a recipient response, hearing, intention or biological silence. Repertoire and annotation convention remain the strongest explanations for the matched advantage.
 
 The next decisive test should freeze a **within-repertoire or type-blind comparison on new encounters** before treating the fourth-click rhythm as more than a marker of known coda forms. The present data cannot support that stronger claim for the 17 cases without same-`guy_coda_type` controls, and none of the remaining dates supplies a sufficiently powered type-controlled sample.
 
