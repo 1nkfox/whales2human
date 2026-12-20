@@ -87,3 +87,20 @@ Keep only positive gaps up to the first invalid one. Check S01 by
 start, recording, role and opening gaps (1 µs gap tolerance). Reject
 duplicate wearer credits anywhere that day using the project's full
 gap rule. This last retrospective exclusion is separate from prediction.
+
+## After development, before later pitch scores
+
+At `3ab1ced`, fixed → pace MAE was 8.815 → 8.121° (119),
+12.801 → 13.465° (078), 8.035 → 7.726° (090). Only two clean
+juvenile forecasts. Keeping all six still lost 0.019°, but subsets
+reverse the sign. On 090 history alone was better than both.
+
+Can a different strength rescue the direction? For each date also
+compute the **minimum in hindsight** over all weights between zero and
+one that never increase with span. Compare to the best single weight
+on the same cases. This diagnostic was suggested by the opposite
+errors on the two clean juvenile cases. It uses outcomes and cannot
+supply evidence for a new forecast. No change to predictions, support
+or decision rules. Check all same-direction cyclic shifts across the
+two young dates jointly with each date weighted equally. Separately
+show the result of dropping each date, including the age contrast.
