@@ -103,3 +103,10 @@ extracted minutes after the assertion, before choosing a replacement.
 Only 20:44 had any forecasts (301). Its Context and Risk losses
 were 0.1664162 and 0.1650797. The replacement under the original
 rule is 18:49:53 for detection 42.
+
+Detection 236 on September 1 has a full minute but only three
+channels. All 60 FLAC STREAMINFO headers for the midpoint hour
+(19 UTC) show three channels. Report the exclusion and retain
+the file and hash in the manifest. The six-channel detector cannot
+run on it. No alternate detector. This was caught on the second
+extraction, with scores available through August 24.
