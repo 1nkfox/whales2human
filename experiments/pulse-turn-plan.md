@@ -88,3 +88,21 @@ used by others for other forecasts. This is no untouched replication.
   for the frozen check. Output each scored row with prior row, observation,
   both predictions and errors. Independently reconstruct cases and scores
   from original files. Preserve this commit and log subsequent decisions.
+
+## Implementation decisions before any score · T-59
+
+[PR #59](https://github.com/DenisSergeevitch/whales2human/pull/59) starts at
+`bfd95a5`. Archive headers confirm 10 Hz pressure, pitch and heading. Inspection
+of annotation integrity found incomplete or nonpositive later gaps in 11
+development rows on the chosen tags. Use only consecutive positive gaps up
+to the first broken one for competing marks. Also screen the S01 marks around
+their matched prefixes. Do not select or reject an opening on its later length.
+Check both series for a possible delayed copy only when its third mark is
+available. Use 0.1 µs time ticks and IPI rounded to 7 decimal places in ms.
+
+At sample zero take tag time zero as in W02. Use mean pressure over five
+trailing samples and pitch of the smoothed forward direction. Apply the 30 s
+buffer to the entire span including placebo history. Use the same retained
+events for both forecasts. Report the quiet subset of held-out errors without
+refitting. Count a tie within 10⁻⁹ degrees. The extra controls use the recorded
+role numbers, which may themselves reflect pulse measurements.
