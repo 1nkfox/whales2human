@@ -17,7 +17,7 @@ Expect **115 eligible**, 41 without a forecast, **71/74** correct within two cli
 
 ## Other recordings
 
-Keep `D` set as above. Make a folder for each archive you choose. Pass one or more options to [closing.py](closing.py). For the CSV files it checks SHA-256 before reading. Preserve the original bytes and line endings.
+Keep `D` set as above. Make a folder for each archive you choose. Pass one or more options to [closing.py](closing.py). It checks the SHA-256 of each selected CSV or workbook before parsing it. Preserve the original bytes and line endings.
 
 | Option | File or directory under `$D` | Expected within two | Matched vs expected |
 | --- | --- | ---: | ---: |
@@ -38,19 +38,31 @@ For the optional May replay, use `xlrd==2.0.2` in a virtual environment. The fir
 - `sw140b` numbers 7, 8, 11, 12, 13, 14, 25, 27, 28, 30, 31, 33, 36, 38
 - `sw143a` numbers 1 through 9
 
-We omit `sw140b` numbers 19, 21 and 26 as overlapping views. The [input checksums](inputs.sha256) are relative to `$D` and cover all 27 spreadsheets, the five source CSVs and the 12 W02 tag files. They identify the launch inputs. The scripts do not fetch or execute source code.
+We omit `sw140b` numbers 19, 21 and 26 as overlapping views.
 
-To compare checksums for the files you have, run this from the checkout on macOS or Linux. Change the source prefix to the collection you are checking.
+## Check input versions
+
+The [launch manifest](inputs.sha256) lists 44 files relative to `$D`. Check one file, a whole collection or several together with [check_inputs.py](check_inputs.py). It needs only Python 3.11 or newer. It reads local bytes without parsing the data or downloading anything.
 
 ```sh
-grep '  S04/' experiments/inputs.sha256 | (cd "$D" && shasum -a 256 -c -)
+python3 -I experiments/check_inputs.py "$D" S01/sperm-whale-dialogues.csv
+python3 -I experiments/check_inputs.py "$D" S04
+python3 -I experiments/check_inputs.py "$D" S01/sperm-whale-dialogues.csv S06
 ```
+
+With the launch files these checks give **1/1**, **27/27** and **13/13** respectively. Omit the selection to check every listed path. Unlisted local files are ignored. Missing or changed inputs and unknown selections return a nonzero exit status. Retrieve the cited release from [SOURCES.md](../SOURCES.md) and check again if your copy differs.
+
+The replays also verify the inputs they need automatically. W01/F03 reads four CSVs and 27 workbooks across all five options. W02 with sensors uses the same dialogue CSV and 12 tag files. That makes 43 distinct files. The remaining launch file, `S01/DominicaCodas.csv`, supplied historical data for W04. The W03 and W04 scripts recompute summaries from this checkout. They cannot verify the original audio assignments. The summary scripts and `dive.py` without sensors require no external data.
+
+To run the offline tests with synthetic inputs, use `python3 -I experiments/test_inputs.py`.
 
 ## Which recordings count
 
 The [Dominica dialogue file](../SOURCES.md#s01-dominica-dialogues) has 13 dates. Its development dates are 2014-04-16, 2014-04-24, 2014-04-29, 2015-03-02, 2015-03-19, 2015-03-26 and 2015-03-31. The six remaining dates from 2015-04-01 onward have already been scored. [F04](../theories/failed/dive-state.md) preserves the result. They cannot provide another unseen test. Do not select settings on them.
 
 One event can appear on multiple tags. W01 keeps the first view of equal-length Dominica or May sequences whose gaps differ by less than 2 ms on different recorders that day. A study assigning calls to wearers must instead exclude disputed credits. Never count multiple views as independent evidence. The dialogue table is a partial annotation. An empty interval cannot establish silence.
+
+Check the [source overlap table](../SOURCES.md#which-recordings-overlap) for shared events across archives, partial dates and the limits of the launch manifest. When linking a wearer to movement, check the tag and time window. For example, [dive.py](dive.py) stops 30 seconds before a suspected release flag when one is available. That pressure cutoff alone cannot establish when a tag detached.
 
 ## Dive forecasts
 

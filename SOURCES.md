@@ -16,8 +16,26 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @DenisSergeevitch · launch | [F01](theories/failed/rapid-invitation.md) | [S08](#s08-hawaiian-array), [S09](#s09-whalesonic), [S10](#s10-crow-study) · Field audio and methodological inspiration |
 | 2026-12-20 | @DenisSergeevitch · launch | [Current theories](theories/current/) and [README](README.md) | S01–S10 as linked above, [S11](#s11-cover) for artwork |
 | 2026-12-20 | @DenisSergeevitch · direct maintainer update | [Agent instructions and cover](LOG.md#contributions) | [S11](#s11-cover) · Restored the illustration for high-density displays. [S12](#s12-autoresearch) · Adapted the research loop for agents. No new whale data. |
+| 2026-12-20 | @vicistomin · [#54](https://github.com/DenisSergeevitch/whales2human/pull/54) | [T-54 input checks](experiments/README.md#check-input-versions) | Verified all 44 launch files from [S01](#s01-dominica-dialogues)–[S06](#s06-depth-and-posture). Replayed W01/F03 and W02, checked [S02](#s02-pacific-codas) and [S03](#s03-galapagos-codas) date fields and reran W03/W04 summaries. Documented [overlap](#which-recordings-overlap) from existing credits and reports. No new recordings or relabelling. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
+
+## Which recordings overlap
+
+Use the [version checks](experiments/README.md#check-input-versions) to identify files. Use the field encounter, timestamps and source history to decide which observations belong together. This table describes the launch release. Consult the [use log](#use-log) for subsequent analyses.
+
+| Sources | Launch files in the manifest | What to keep together |
+| --- | ---: | --- |
+| [S01](#s01-dominica-dialogues) and [S06](#s06-depth-and-posture) | 2 CSVs and 12 tag files | Aligned dialogue and sensor measurements describe the same events. Keep all views of a date together. The 12 W02 tag files cover the [seven development dates](experiments/README.md#which-recordings-count). The six later dates were already scored in [F04](theories/failed/dive-state.md). |
+| [S02](#s02-pacific-codas) and [S03](#s03-galapagos-codas) | 1 CSV each | Both include Galápagos recordings. Their recorded years are disjoint in these releases (1978–2017 vs 2023). This does not establish different individuals. See the date exceptions below. |
+| [S04](#s04-may-recordings) | 27 workbooks | Two dates, 20 and 23 May 2018. Keep tags and excerpts from each date together. The [worksheet list](experiments/README.md#other-recordings) omits three overlapping views. The [W03](discoveries/paired-starts.md) reassignment of sw140b 27 uses the same recording. |
+| [S05](#s05-birth-encounter) | 1 CSV | All 17 segments on 8 July 2023 represent one encounter. |
+| [S07](#s07-wham-clips) | No audio | [W04](discoveries/fourth-click.md#how-the-conclusion-could-change) used clip `1301.wav` to reconstruct S01 dialogue row 110. Keep both versions of this call in the same split. |
+| [S08](#s08-hawaiian-array) and [S09](#s09-whalesonic) | No audio | Group S08 channels and minutes by field encounter. Multiple S09 buoys received the same event in the [Norway example](theories/failed/rapid-invitation.md#norway). |
+
+[S10](#s10-crow-study), [S11](#s11-cover) and [S12](#s12-autoresearch) credit the inspiration, illustration and workflow. They supply no whale observations.
+
+**Pacific date exceptions.** Counting the header as row 1 in [S02 version 2](#s02-pacific-codas), rows 21927–21962 have only `1992` in `date`. Row 19264 has `date=1986-06-03` and `year=1987`. None of these 37 rows met the [W01 opening rule](discoveries/closing.md#try-it-by-ear-or-by-hand). Preserve the source values. For new date-based splits, explain how you handle these uncertainties before scoring.
 
 ## S01 Dominica dialogues
 
