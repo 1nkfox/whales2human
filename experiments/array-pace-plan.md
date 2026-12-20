@@ -133,3 +133,20 @@ pulses on its witness path up to return. Show worst and best possible
 mean gains if all unverifiable forecasts lost or gained the full size
 of the proposed adjustment. Treat these as sensitivity bounds assuming
 a gap exists, never impute a missing pulse as silence.
+
+## After transfer, before diagnostics
+
+f1d77cd gave 25 verifiable returns (4 on 1 December, 21 on
+11 January), MAE 45.3401 → 45.9550 ms. Three dates gave zero.
+A sorting bug used minute starts 0, 120, 60 in the rotation control
+(tail .650) instead of chronological order. Correct that order, check
+each individual forecast is unchanged and retain both tails.
+
+Of 221 retained primary pulses at minute 120 s on 7 December, 161
+started paths because multiple recent directions fit. The algorithm
+keeps all old paths alive for 1.5 s, so ambiguity can perpetuate itself.
+Run one post hoc diagnostic retiring all competing paths whenever a
+new ambiguous path starts at either buoy. Keep every other rule and
+show all dates. This sacrifices some good histories. It can also join
+different sources. It cannot change the primary verdict or yield fresh
+evidence. Retain the original path rule as default.
