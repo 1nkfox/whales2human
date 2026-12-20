@@ -73,3 +73,21 @@ audio before a confirmed response. Replay with Python, NumPy and SciPy.
 ```sh
 python3 -I experiments/spectral_entry.py "$D" --details
 ```
+
+## Implementation before outcomes
+
+[T-58](https://github.com/DenisSergeevitch/whales2human/pull/58).
+Some retagged development rows have nonpositive internal gaps. Keep
+their start in the stream but never score through or on one as either
+endpoint. Use the original release's `codatype` from the matched
+spectral metadata for the type baseline. Check the original focal
+and Whale fields for both endpoints. Test the fixed 400 ms decision
+on the one-second-lead subset without advancing its decision time.
+Exclude cross-tag credit matches for both endpoints, comparing *wearer*
+credits only when the endpoint claims a wearer. A non-wearer
+can be the wearer on a different tag. Use an earlier competing mark
+only through the decision for anchor vetoes and full annotations for
+endpoint attribution. Same-day cross-tag checks are retrospective.
+Rotate within groups containing both labels. Keep raw one-hot
+indicators for type and previous role. Use sample k=floor(10t) from
+zero for 10 Hz sensor time, using no future measurements.
