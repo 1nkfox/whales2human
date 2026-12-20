@@ -157,3 +157,26 @@ the nine-decimal display (row 1087), leaving four strictly negative
 scores. Positive-only loss increase .002622 m. Print cue scores in
 significant digits to expose tiny values. The transfer label ZZZ is
 unresolved, so no social-group independence is assumed on transfer.
+
+## After 103a, explanation only
+
+The reserved run at `bffebd4` gave .7043332 → .7317267 m on 27
+forecasts. All 27 predictions moved upward. Zero was again the best
+common multiplier. In an independent recount 23/27 cues fell below
+the training minimum. No reserve remains.
+
+To explain the shift I inspected [Vachon et al. Figure 1](https://doi.org/10.1098/rsos.211737)
+and S28V metadata after scoring. On 12 April 2016, FULL has 135
+sw103a records with SGUnit ZZZ and FVUnit EE, group 84. EE appears
+in the red EC2 cluster. The coda numbers in S19A differ. Check each
+selected 103a prefix for a unique same-recording, same-count match
+within 1 µs per gap, and check whether the same reference contrast
+occurs among calls assigned to the wearer. Never add these views to
+the training set or infer a particular animal's clan from its call.
+
+As retrospective diagnostics keep the coefficients fixed. Compare
+the original test with truncating transfer scores to the development
+range. Separately reverse their sign to ask what the same forecast
+would do if EE's own repertoire were the reference instead. This
+last contrast uses a retrospective group assignment and cannot
+validate a new forecast. No other model search.
