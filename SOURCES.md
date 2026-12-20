@@ -41,6 +41,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #108](https://github.com/DenisSergeevitch/whales2human/pull/108) | [T-108](theories/failed/early-entry.md) | [S01](#s01-dominica-dialogues), [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings), [S05](#s05-birth-encounter) · Reuse the [#19](https://github.com/DenisSergeevitch/whales2human/pull/19) start tables with [#7](https://github.com/DenisSergeevitch/whales2human/pull/7) audio inventory. Forecast an early return, check two waveform pairs and test timing-only allocation on [T-11](theories/failed/overlap.md) segments. |
 | 2026-12-20 | @vezmenov · [PR #117](https://github.com/DenisSergeevitch/whales2human/pull/117) | [T-117](theories/failed/azores-turn.md) | [S01](#s01-dominica-dialogues), [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings), [S117A](#s117a-azores-audit) · Reuse the [#108](https://github.com/DenisSergeevitch/whales2human/pull/108) tagged views and screen. Score next roles on ten dates and the Azores audit. Compare peak levels on the film. |
 | 2026-12-20 | @vezmenov · [PR #126](https://github.com/DenisSergeevitch/whales2human/pull/126) | [T-126](theories/current/coda-sonar.md) | [S62R](#s62r-remote-codas), [S120](#s120-dominica-pulse-intervals) · Join twelve names from [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) and [#120](https://github.com/DenisSergeevitch/whales2human/pull/120). Check raw forecasts, clip coverage, clocks and sample reuse. |
+| 2026-12-20 | @Waland2 · [#191](https://github.com/DenisSergeevitch/whales2human/pull/191) | [T-191](theories/failed/surface-buzz.md) | Reuse [S148M](#s148m-norwegian-minute-records) with [S101T](#s101t-paired-tag-times) cutoffs to fit shallow departure forecasts. Test buzz order on [S160W](#s160w-norway-2019-paired-tags), swap in 254a and check repeated minutes. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -235,6 +236,58 @@ and original timing and forecast code are included.
 ## S117A Azores audit
 
 **Alec Burslem, Marga Cerdà, Txema Brotons, Luke Rendell, Mónica A. Silva and Rui Prieto**. [Headbutting Behavior Between Sperm Whales Documented Using Unoccupied Aerial Vehicles](https://doi.org/10.1111/mms.70153), *Marine Mammal Science* (2026). Field observations, acoustic and visual annotations and synchronized film by the original team. [Supplementary deposit](https://doi.org/10.17605/OSF.IO/GUDBK), Case 1, 12 August 2020, version 1. [T-117](theories/failed/azores-turn.md) orders CODA(S) blocks from [Aco_audit_case1.csv](https://osf.io/download/y3htf/?version=1) and computes channel-zero peak ranks from [Case1.mp4](https://osf.io/download/fvwcd/?version=1). Both SHA-256 values are in the [analysis](experiments/azores_turn.py). The [visual audit](https://osf.io/download/56b7j/?version=1), SHA-256 `fdbebdd5783435a92a66c69b2ad4a3f0e144d52d6d441ff7c020679cc95a8ef6`, was inspected for context only. Located via [#113](https://github.com/DenisSergeevitch/whales2human/pull/113). No separate data license identified in the deposit metadata. Link only. No original files redistributed.
+
+## S101T Paired tag times
+
+**Frans-Peter Lam and the [3S-2017 cruise report team](https://publications.tno.nl/publication/34627071/pohdo8/TNO-2018-R10958.pdf)**,
+*The 3S-2017 Cruise report*, TNO 2018 R10958 (2018), all rights reserved.
+SHA-256 `1a3e36322a4ab6c0104925e7a4bc829a7347bf060e8b95fb05a7310462c50889`.
+Reuse [#101](https://github.com/DenisSergeevitch/whales2human/pull/101)
+Table 3.8 pairing and first no-sonar pass times for sw17_182a/b and
+186a/b to end the [T-191](theories/failed/surface-buzz.md) training
+periods. Use S148M recording clocks for alignment. Report linked only.
+
+## S148M Norwegian minute records
+
+**Saana Isojunno**, [Sperm whale response to continous vs. pulsed sonar](https://doi.org/10.17630/73a5ddb2-78b0-4e99-a56b-6fc6c48e8a7b),
+University of St Andrews (2020), [dataset](https://research-portal.st-andrews.ac.uk/en/datasets/sperm-whale-response-to-continous-vs-pulsed-sonar-dataset/),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Credit the [2005 field team](#s95t-norway-deployment-clocks), 3S crews,
+Saana Isojunno, Paul J. Wensveen, Frans-Peter A. Lam, Petter H.
+Kvadsheim, Alexander M. von Benda-Beckmann, Lucía M. Martín López,
+Lars Kleivane, Eilidh M. Siegal and Patrick J. O. Miller for collection,
+acoustic audits and sensor processing. [When the noise goes on](https://doi.org/10.1242/jeb.219741)
+(2020). [Field definitions](https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434259/README.txt)
+SHA-256 `8606fbf638d88f5d49b99e3ed9c5ddeda60530c1aabe3a26ef2734bbcf49b1bd`.
+
+[Manuscript_mtab_etab.Rd](https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd)
+SHA-256 `966fe64865e55ed970cfd2e1cc54f271b9daa00dc8ae6b5764fcb9c5e06860bb`.
+[T-191](theories/failed/surface-buzz.md) reuses [#148](https://github.com/DenisSergeevitch/whales2human/pull/148).
+Use mtab positions, Tag_ID, Start_UTC, depth_first, fl_rate and nBUZZ
+on sw05_199a/b/c and sw17_182a/b and 186a/b. Binarize starts, reconstruct
+shallow intervals and fit departure forecasts.
+
+## S160W Norway 2019 paired tags
+
+**Paul J. Wensveen, Saana Isojunno, Petter H. Kvadsheim, Frans-Peter
+A. Lam, Charlotte Curé, Alexander M. von Benda-Beckmann and Patrick
+J. O. Miller** (2025), [Distance matters to sperm whales](https://doi.org/10.1016/j.marpolbul.2025.117742),
+*Marine Pollution Bulletin* 214, 117742. Credit 3S-2019-OPS crews for
+deployments and photo identification, and the study team for wearer
+click assignments, buzz marks, sensor processing and analysis masks.
+[Methods and Tables 1–2](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/31812/Wensveen_2025_MPB_Distance-matters-to-sperm-whales_CC.pdf?sequence=1).
+Article [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+No separate data license found in the [pinned release](https://github.com/PaulWens/sperm-whale-RL-v-Distance/tree/0a36e4c7cccc514bf19796b3ae5f087bda9d4904).
+No original files redistributed.
+
+`Supplementary_data.Rdata` SHA-256
+`aba021b76f73f759ac98bc435e85faaca4320812a3526502917365b6cbdbd7b8`.
+[T-191](theories/failed/surface-buzz.md) reuses [#160](https://github.com/DenisSergeevitch/whales2human/pull/160)
+and adds 254a from experiment 7 as a simultaneous comparison for 255b/c.
+Use fitBool_baseline and mtab positions, ind, datetime, depth_first,
+fluken and BUZZ_pres on 241a/b, 244a/245a, 255b/c, 259a/b and 254a.
+Consulted field names in `Supplementary_code.R`. Align histories,
+compare the order of marked minutes and trace repeated use of one mark.
 
 ## Adding credit
 
