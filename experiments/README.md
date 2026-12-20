@@ -1270,6 +1270,28 @@ The additional 2016 tag gives zero and the birth recording gives
   four flags indicate no recency advantage, 20 ms match, 500 ms
   margin and pulse check (unavailable at birth). No model fitting.
 
+## Rhythm reciprocity
+
+[T-310](../theories/current/reciprocity.md) tests matching directions
+of rhythm change. Set `D` and obtain [S01](#start-with-one-file) as above.
+Add the [S19A](../SOURCES.md#s19a-retagged-deployment) file.
+Use Python 3.12 with NumPy 2.3.5 and new output paths outside the checkout.
+
+```sh
+mkdir -p "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/retagged.csv"
+python3 -IB experiments/test_reciprocity.py
+python3 -IB experiments/test_rhythm_exchange.py
+python3 -IB experiments/reciprocity.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv" --out "$D/turns-run"
+python3 -IB experiments/rhythm_exchange.py "$D/S01/sperm-whale-dialogues.csv" > "$D/exchange.json"
+```
+
+Expect eight passing tests. The [original comparison](reciprocity-plan.md)
+gave 112 rotatable turns in 21 blocks, 48.71% concordance against 45.62%
+by date (upper tail 0.2626). Concordance and mirrored change were
+inconclusive. Direct copying and a later [exchange test](exchange-plan.md)
+failed. No manual matching. Keep all detailed outputs private.
+
 ## Paired opening test
 
 [Plan](paired-opening-plan.md) · [analysis](paired_opening.py) · [results](../theories/current/paired-opening.md).
