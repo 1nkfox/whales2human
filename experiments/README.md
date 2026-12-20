@@ -118,6 +118,31 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## W03 robustness
+
+[Plan](w03-robustness-plan.md) · [analysis](w03_robustness.py) · [independent check](w03_robustness_check.py) · [result](../discoveries/paired-starts-robustness.md).
+[T-221](https://github.com/DenisSergeevitch/whales2human/pull/221) quantifies the
+fragility of the [W03](../discoveries/paired-starts.md) synchrony association from
+the published derived [paired-starts.csv](paired-starts.csv) (19 opportunities). The
+rule and rotation are unchanged. Standard library only, Python 3.11+; the input CSV
+is already in the repo (no external inputs).
+
+```sh
+python3 -I experiments/w03_robustness.py --csv experiments/w03-robustness-by-cutoff.csv
+python3 -I experiments/w03_robustness_check.py
+```
+
+Expect `launch guard PASS` (250 ms 3/4 vs 0/15; rotation mean 0.976, 4/252 as high;
+300 ms 3/8). Boundary curve: clean separation only at 250 ms (150 ms 1/1 vs 2/18;
+200 ms 2/3 vs 1/16; 300 ms 3/8 vs 0/11). Leave-one-recording-out 2/2 or 2/3;
+leave-one-date-out drop 2015-03-26 → 1/1 (fragile, min 1). Overlapping histories:
+5 shared-call pair-pairs (sw085a003: 3, sw140b: 2). The three joint pairs all have
+negative margin (−48.7, −115.5, −77.0 ms); the close exception 1796/1797 +28.9 ms.
+`DESCRIPTIVE verdict: fragile exploratory association`. The check (separate rotation
+enumeration) prints `OK: independent recount agrees on every decisive count.` The
+derived [boundary table](w03-robustness-by-cutoff.csv) holds the cutoff curve. No
+manual steps; no source rows republished.
+
 ## Third click forecast
 
 [T-88](../theories/failed/third-click.md) uses the [S01 file above](#start-with-one-file), checked by SHA-256. Use Python 3.11+ with the standard library. Run from the repository root, with `D` still set as above.
