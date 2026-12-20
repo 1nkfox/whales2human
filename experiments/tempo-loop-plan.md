@@ -34,3 +34,12 @@ and on disjoint targets, and more hits than preceding flags. Nonpositive
 primary excess with support fails, other misses inconclusive. No
 fitting. Recount independently. Seek new localized trios for replication.
 Run python3 -I experiments/tempo_loop.py FILE on pinned S01.
+
+## Post-score diagnostic
+
+8/38, including three overlapping hits starting at 572–574. All hits
+on March 2. Two dates instead of three, equal-date 10.81% vs 18.28%
+rotated. Keep these results. Report how many hits retain the full
+reduction (A's return interval no longer than its latest interval),
+and the three consecutive windows as one descriptive example. This
+sensitivity cannot rescue support or establish direction.
