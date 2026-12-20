@@ -226,3 +226,17 @@ all 89 losses and guard flags with explicit shifts (errors within
 This cannot reveal instantaneous slowing, horizontal speed or motion
 on arrival. The guard only checks earlier marked bouts. A stronger
 test needs continuous movement and verified received pulses.
+
+## Recording origin correction plan
+
+Exploratory correction after reading [#148](https://github.com/DenisSergeevitch/whales2human/pull/148)
+and before rescoring. Preserve the original scores and thresholds.
+Apply its independently reported recording offsets relative to the
+attachment table (-282, 0, 0, +5 seconds for 182a/b and 186a/b) to
+S101B starts only. Keep the original conservative attachment overlap
+and exposure windows. Check old selected cues for less than 30 s lead
+and for endings after target onset. Rebuild all 2017 assignments, controls
+and exclusions. Compare the same outcomes under the original criteria.
+A common two-hour shift on the three 2005 records cancels when all times
+including coverage bounds are expressed on the same relative scale.
+No new encounters or acoustic validation.
