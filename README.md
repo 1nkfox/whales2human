@@ -40,8 +40,6 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20 in [PR #136](https://github.com/DenisSergeevitch/whales2human/pull/136). No discovery changed. Restored and checked the [spectral](experiments/README.md#spectral-entry-test) and [paired](experiments/README.md#paired-opening-test) replay instructions.*
-
 *Reviewed 2026-12-20 in [PR #129](https://github.com/DenisSergeevitch/whales2human/pull/129). No discovery changed. [The overlap check](theories/current/role-free.md) reproduces the count and shows why it matters how voices were separated.*
 
 *Reviewed 2026-12-20 in [PR #126](https://github.com/DenisSergeevitch/whales2human/pull/126). No discovery changed. [A clock check](theories/current/coda-sonar.md) found 56 shared peaks between two sets of annotations on one recording.*
