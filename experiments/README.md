@@ -118,6 +118,32 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## S03 misfit diagnosis
+
+[Plan](s03-misfit-diagnosis-plan.md) · [analysis](s03_misfit_diagnosis.py) · [independent check](s03_misfit_diagnosis_check.py) · [result](../discoveries/s03-misfit-diagnosis.md).
+[T-229](https://github.com/DenisSergeevitch/whales2human/pull/229) builds on
+[#203](https://github.com/DenisSergeevitch/whales2human/pull/203): is the S03
+clan-mixture misfit driven by unclassified '?' codas (annotation) or the classified
+vowel repertoire? Fits the EM clan mixture per [S03](../SOURCES.md#s03-galapagos-codas)
+vowel subset (`autovbycoda`), with a date bootstrap. [S02](../SOURCES.md#s02-pacific-codas)
+GAL clans supply the component PMFs. Both CSVs under the external `D`; SHA-256 checked.
+Standard library only, Python 3.11+.
+
+```sh
+python3 -I experiments/s03_misfit_diagnosis.py --pacific "$D/S02/pacific_coda_data.csv" \
+    --galapagos "$D/S03/codasp.galapagos.20260423.csv" \
+    --csv experiments/s03-misfit-diagnosis.csv --boot 300 --seed 229
+python3 -I experiments/s03_misfit_diagnosis_check.py --pacific "$D/S02/pacific_coda_data.csv" \
+    --galapagos "$D/S03/codasp.galapagos.20260423.csv"
+```
+
+Expect vowel counts a=136, i=238, ?=313; per-subset TV all 0.1408, a/i 0.1790, ?
+0.1103, a 0.2436, i 0.1479 with date-bootstrap CIs; `DESCRIPTIVE verdict:
+repertoire-driven (classified worse; refutes unclassified-annotation hypothesis)`.
+The check (separate EM, non-degenerate start) prints `OK: independent recount agrees
+on every decisive count.` The derived [subset table](s03-misfit-diagnosis.csv) holds
+the TVs and CIs. No manual steps; no source rows republished.
+
 ## Third click forecast
 
 [T-88](../theories/failed/third-click.md) uses the [S01 file above](#start-with-one-file), checked by SHA-256. Use Python 3.11+ with the standard library. Run from the repository root, with `D` still set as above.
