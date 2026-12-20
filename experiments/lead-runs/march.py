@@ -153,7 +153,7 @@ def main(root, folder):
     inspect(raw, wav, links)
 
 
-def waveform(q, c):
+def waveform(q, c, per_click=False):
     times = np.rint(np.cumsum([0.5] + [g / S for g in c.gaps]) * FS).astype(int)
     z = q.astype(float)
     filt = sosfiltfilt(
@@ -197,6 +197,8 @@ def waveform(q, c):
         )
         offsets.append(int(np.argmax(amp[t - 240 : t + 241])) - 240)
     ok = obs[0] >= 12 and (obs >= 12).sum() * 3 >= 2 * len(obs)
+    if per_click:
+        return np.array(feats)
     return np.median(feats, axis=0), bool(ok), tail, obs, offsets
 
 
