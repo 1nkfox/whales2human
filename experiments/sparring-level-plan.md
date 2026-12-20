@@ -64,3 +64,32 @@ counterexamples, dependence on each scene and sensitivity to marker
 reading. Fail if the update loses or misses the planned saving at
 adequate coverage. Otherwise keep unresolved if controls or coverage
 fail. Recount independently. One day cannot resolve shared geometry.
+
+## T-195 · Image lock before applying the rule
+
+Read rows 100–399 inclusive in the 1946 × 2149 RGB images. Split
+(R−G, G−B) into the basis (38, 30) and (−51, 14) from #130.
+Mark coordinates use the topmost row in the stem column with the
+track's coefficient ≥1.5. In calibration two of Ali's 102 stems
+in scene 3 had no such pixel. No others missing. Threshold 1.0
+often includes the stem, so discard that reading. At 2.0 one extra
+mark is lost. For the second reading use the **bottom** edge at
+1.5. A neighbor of the same color can dominate either reading.
+
+Report a strict subset requiring the first later plotted stem of
+either color >8 columns after the B anchor, to keep a later marker
+of typical half-width 7–8 pixels out of the entire prefix. This
+uses future coverage as a diagnostic only. No predictive claim if
+the primary benefit disappears there or fewer than five per
+direction per primary scene remain. Also repeat removing B windows
+with a gap of ≤1 column between any of their nine stems and the
+other color. This checks near-simultaneous overlay or crosstalk.
+Do not infer a future-clean measurement from this alone.
+
+Use the latest A mark through B's third future mark as a future
+comparison on cases where it is after B's anchor and its six-mark
+history qualifies. For rotation use all nonzero shifts of the
+eligible cue vector per direction. Compare within-direction mean
+over shifts, then weight by case count within scene. For the extra
+delayed target also require B's fourth later mark readable with
+the same gap rule. All eligibility counts use full stem order.
