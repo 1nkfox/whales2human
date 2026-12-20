@@ -1590,3 +1590,19 @@ groups, and mean control error minus actual error. Expect 465027 and
 201364 combinations at least as good as observed, then 168719 for the
 strict Gulf repeat. The three differences in metres give source-only
 minus observed, source-only minus grouped, and grouped minus observed.
+
+## Individual sound expectations
+
+[Result](../theories/failed/individual-sound.md) · [Plan](individual-sound-plan.md) · [Follow-up](individual-followup.md) · [Input hashes](individual-sound.sha256)
+
+Set `D` to an external input folder and `O` to an empty output folder. Use the 19 [S06](../SOURCES.md#s06-depth-and-posture) v2 sensor files under `$D/S06` named in the manifest. Put [S19A](../SOURCES.md#s19a-retagged-deployment) `dswp-2014-2016-retagged-maor-2025.csv`, [S58B](../SOURCES.md#s58b-spectral-labels) `codamd.csv` and [S293P](../SOURCES.md#s293p-paired-click-spectra) `clickspec.csv` in `$D`. Use the original release bytes. Tested with Python 3.12.14, NumPy 2.3.5, SciPy 1.17.0 and pandas 2.2.3.
+
+```sh
+sh experiments/individual-check/replay.sh "$D" "$O"
+diff -u experiments/individual-check/dates.csv "$O/by-date.csv"
+diff -u experiments/individual-check/balanced.csv "$O/check/balanced.csv"
+```
+
+The [replay](individual-check/replay.sh) runs the [primary scorer](individual_sound.py) and [follow-up](individual_followup.py) before comparing a [second calculation](individual-check/check.py) and [balanced histories](individual-check/balance.py). Expect 896 predictions of sound and 378 role opportunities. Independent band aggregation, selection and BFGS fitting agree to .000001 or better. The last few printed digits may vary across numerical libraries. The [balance plan](individual-check/balance-plan.md) records the first audit's 59 extra test calls corrected before reporting. A secondary trajectory comparison uses the original eligibility and a larger penalty on the 32 transition features.
+
+`selection.csv` counts exclusions in order. `acoustics.csv` lists all targets and their five historical coda IDs. `calls.csv` gives probabilities and per-case Brier savings. `by-date.csv` gives test counts and coefficients. `report.txt` includes date omission, rotations and sensitivities. The other script writes `trajectory.csv`, `exchange.csv` and `followup.txt`. Use the first three digits of each abbreviated tag as the local deployment day. Development dates are the seven S01 development dates, subsequent tests on 091, 097 and 100 in 2015 and 133 and 134 in 2016. Read each sensor file's sample rate, floor at tag-local `TsTo`, and check the documented role and release exclusions. No raw spectra are exported.
