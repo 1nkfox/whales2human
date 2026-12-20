@@ -94,4 +94,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#246](https://github.com/DenisSergeevitch/whales2human/pull/246). No discovery changed. [Paired buzz endings](theories/current/buzz-ends.md) lacked ten matched positive decisions on any date. A 300 ms clock shift reversed the July 5 difference.*
 
+*Reviewed 2026-12-20 in [#19](https://github.com/DenisSergeevitch/whales2human/pull/19). The [return clock](theories/current/return-clock.md) was inconclusive. No discovery changed. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
+
 *Reviewed 2026-12-20 in [#121](https://github.com/DenisSergeevitch/whales2human/pull/121). No discovery changed. See the [T01 pursuit gap correction](theories/current/pursuit-gap.md#recording-origin-results) after #148. See [pursuit gap](theories/current/pursuit-gap.md). The corrected long-minus-short gain was +.05020 m/s on July 1 and -.00684 m/s on July 5.*
