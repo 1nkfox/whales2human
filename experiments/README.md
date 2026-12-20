@@ -154,64 +154,6 @@ python3 -I experiments/paired_starts.py
 
 The script rotates outcomes cyclically within each recording, preserving their order. Expect **3/4 versus 0/15**, a mean of 0.98 among the four under rotation, and **3/8** at 300 ms. The rotation replay takes the acoustic analysis as input. A new interpretation of the tracks should preserve the original scoring alongside the proposed change.
 
-## Overlap and count repetition
-
-Use the S01 file from [Start with one file](#start-with-one-file). From the
-repository root, use a fresh output directory outside the checkout.
-
-```sh
-python3 -I experiments/overlap_repeat.py "$D/S01/sperm-whale-dialogues.csv" --pairs "$D/pairs.csv"
-```
-
-Omit `--pairs` for console output only. The optional private CSV identifies
-every match and miss by original row number. Use a new file each time.
-Python 3.11+ standard library only. Expect 172 comparisons with 151 vs 146
-repeats, +8.025785 percentage points averaged over six dates, and a
-whole-date upper tail of 20/64. See the [plan](overlap-repeat-plan.md),
-[follow-up checks](overlap-repeat-audit.md) and
-[report](../theories/current/overlap-repeat.md).
-
-### Checking the matching rule
-
-The [audit](../theories/current/repeat-bounds.md) uses the same S01 input
-and the [S19A retagged file](../SOURCES.md#s19a-retagged-deployment) saved
-as `$D/retagged.csv`. Use the original bytes. Only sw103a is scored in S19A.
-The [local plan](repeat-bounds-plan.md) precedes this follow-up.
-Use a fresh virtual environment. Tested with Python 3.12.16.
-
-```sh
-python3 -m pip install numpy==2.3.5 scipy==1.17.0
-python3 -IB experiments/test_repeat_bounds.py
-python3 -IB experiments/repeat_bounds.py "$D/S01/sperm-whale-dialogues.csv" "$D/retagged.csv" --out "$D/audit225"
-```
-
-Expect seven tests, 106 disjoint pairs, equal-date limits of +4.30 and
-+12.95 points, a whole-date tail floor of 0.0625 and eight tied transfer
-pairs. Use an unused output path. Keep outputs private. `summary.json`
-contains the aggregate and per-date checks. `witnesses.json` lists four
-source rows per selected pair. `transfer_pairs.csv` lists the original-rule
-matches on the transfer date. A solver failure leaves the audit unresolved.
-
-### Suspected tag release
-
-The [post-review sensitivity check](../theories/current/overlap-repeat.md#suspected-tag-release)
-uses the S01 input and packages above. It preserves both published
-analyses. Use a fresh private output path.
-
-```sh
-python3 -IB experiments/test_release_check.py "$D/S01/sperm-whale-dialogues.csv"
-python3 -IB experiments/release_check.py "$D/S01/sperm-whale-dialogues.csv" > "$D/release225.json"
-```
-
-Expect four tests. The JSON reports the original scores and two cutoffs
-(`flag` and `early`, 30 seconds before the flag). Each contains a fixed
-recorder check and a full reselection. Counts list comparisons, repeats
-after overlap, repeats in controls and distinct controls. One original
-pair is affected. Holding the recorders fixed gives 171 pairs and −0.31
-percentage points by date. Reselecting gives 176 and +8.03. See the
-[matching bounds](../theories/current/repeat-bounds.md#after-the-release-check).
-The flags are hypotheses about attachment, not verified emitter labels.
-
 ## Fourth click
 
 [W04](../discoveries/fourth-click.md) comes with [counts by source and day](fourth-by-day.csv). Each row records the number of sharp and mild openings, the number in each group reaching seven, the matched subset and its reference. The reference is stored in sixths because a case can have one, two or three comparison calls. Divide the sum of `expected_sixths` by six.
@@ -624,6 +566,64 @@ train mean and full A prediction, then Last, History and Update for
 the main cases. Times in seconds, source rows count headers. No manual
 matching. A separate decimal-time enumeration with augmented least squares
 checked all 1,557 row selections and predictions including diagnostics.
+
+## Overlap and count repetition
+
+Use the S01 file from [Start with one file](#start-with-one-file). From the
+repository root, use a fresh output directory outside the checkout.
+
+```sh
+python3 -I experiments/overlap_repeat.py "$D/S01/sperm-whale-dialogues.csv" --pairs "$D/pairs.csv"
+```
+
+Omit `--pairs` for console output only. The optional private CSV identifies
+every match and miss by original row number. Use a new file each time.
+Python 3.11+ standard library only. Expect 172 comparisons with 151 vs 146
+repeats, +8.025785 percentage points averaged over six dates, and a
+whole-date upper tail of 20/64. See the [plan](overlap-repeat-plan.md),
+[follow-up checks](overlap-repeat-audit.md) and
+[report](../theories/current/overlap-repeat.md).
+
+### Checking the matching rule
+
+The [audit](../theories/current/repeat-bounds.md) uses the same S01 input
+and the [S19A retagged file](../SOURCES.md#s19a-retagged-deployment) saved
+as `$D/retagged.csv`. Use the original bytes. Only sw103a is scored in S19A.
+The [local plan](repeat-bounds-plan.md) precedes this follow-up.
+Use a fresh virtual environment. Tested with Python 3.12.16.
+
+```sh
+python3 -m pip install numpy==2.3.5 scipy==1.17.0
+python3 -IB experiments/test_repeat_bounds.py
+python3 -IB experiments/repeat_bounds.py "$D/S01/sperm-whale-dialogues.csv" "$D/retagged.csv" --out "$D/audit225"
+```
+
+Expect seven tests, 106 disjoint pairs, equal-date limits of +4.30 and
++12.95 points, a whole-date tail floor of 0.0625 and eight tied transfer
+pairs. Use an unused output path. Keep outputs private. `summary.json`
+contains the aggregate and per-date checks. `witnesses.json` lists four
+source rows per selected pair. `transfer_pairs.csv` lists the original-rule
+matches on the transfer date. A solver failure leaves the audit unresolved.
+
+### Suspected tag release
+
+The [post-review sensitivity check](../theories/current/overlap-repeat.md#suspected-tag-release)
+uses the S01 input and packages above. It preserves both published
+analyses. Use a fresh private output path.
+
+```sh
+python3 -IB experiments/test_release_check.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -IB experiments/release_check.py "$D/S01/sperm-whale-dialogues.csv" > "$D/release225.json"
+```
+
+Expect four tests. The JSON reports the original scores and two cutoffs
+(`flag` and `early`, 30 seconds before the flag). Each contains a fixed
+recorder check and a full reselection. Counts list comparisons, repeats
+after overlap, repeats in controls and distinct controls. One original
+pair is affected. Holding the recorders fixed gives 171 pairs and −0.31
+percentage points by date. Reselecting gives 176 and +8.03. See the
+[matching bounds](../theories/current/repeat-bounds.md#after-the-release-check).
+The flags are hypotheses about attachment, not verified emitter labels.
 
 ## Overlap without roles
 
