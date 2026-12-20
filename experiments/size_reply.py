@@ -12,6 +12,7 @@ import random
 import statistics
 import sys
 from collections import Counter, defaultdict
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
@@ -29,6 +30,15 @@ NEAR_WEARER, DUP = 0.10, 0.002
 # LOOK + REACH s before t0, so its end could fall in the history window or after t0.
 # REACH = 10 s exceeds every coda Duration in S19A (max 3.45 s).
 NICI, REACH = 40, 10.0
+# Post hoc (review fix 3): the IPI band is compared in exact arithmetic. Stored IPI
+# strings are rounded (5-7 decimals) values on a 1/120 ms grid, or 1/125 ms on the
+# three tags below. Each is read as a Fraction and snapped to its tag's grid (all
+# lie within 3.4e-6 ms of it); medians stay exact Fractions. "decimal" uses the
+# Fraction of the stored string without snapping, "float" the first-scored floats
+# with tolerance EPS (sensitivities).
+GRID125 = {"sw115b", "sw133b", "sw134a"}
+NEAR_EXACT = Fraction(1, 10)
+IPI_MODE = "grid"
 END_RULE = "gaps"  # "columns" (sensitivity): only codas with more than 40 gaps
 EPS, LAM, SEED = 1e-9, 1.0, 20261220
 REASONS = ["no focal label", "end unknown", "no recent wearer coda", "cue overlaps wearer coda",
@@ -57,8 +67,32 @@ def checked(root, rel):
 
 
 def voice(vals):
-    v = [x for x in vals if math.isfinite(x) and x > 0 and x != 65535]
+    v = [x for x in vals if x is not None and x > 0 and x != 65535]
     return statistics.median(v) if len(v) >= 3 else None
+
+
+def ipi_value(s, tag):
+    """One stored IPI string -> exact value (grid / decimal) or float; None if not a number."""
+    s = (s or "").strip()
+    try:
+        v = Fraction(s)
+    except (ValueError, ZeroDivisionError):
+        return None
+    if IPI_MODE == "float":
+        return float(s)
+    if IPI_MODE == "decimal" or v <= 0 or v == 65535:
+        return v
+    g = 125 if tag in GRID125 else 120
+    k = round(v * g)
+    if abs(v - Fraction(k, g)) > Fraction(1, 100000):
+        sys.exit(f"IPI {s} on {tag} is not on the 1/{g} ms grid")
+    return Fraction(k, g)
+
+
+def close_to_wearer(d):
+    if IPI_MODE == "float":
+        return abs(d) <= NEAR_WEARER + EPS
+    return abs(d) <= NEAR_EXACT
 
 
 def num(s):
@@ -87,7 +121,7 @@ def load(root):
             gaps = [0.0 if math.isnan(g) else g for g in gaps]
             # complete only if every one of the n - 1 gaps is stored and positive
             complete = n - 1 <= NICI and (END_RULE == "columns" or all(g > 0 for g in gaps))
-            ipi = voice([num(r.get(f"IPI{k}") or "nan") for k in range(1, 41)])
+            ipi = voice([ipi_value(r.get(f"IPI{k}"), r["Tag"]) for k in range(1, 41)])
             focal = {"1.0": 1, "0.0": 0}.get(r["Focal"])
             codas.append(Coda(row, r["Tag"], r["REC"], focal, float(r["TsTo"]), gaps, ipi,
                               complete))
@@ -155,7 +189,7 @@ def case(c, stream):
         return dict(res, reason="no IPI")
     wipi = statistics.median(x.ipi for x in wv)
     d = c.ipi - wipi
-    if abs(d) <= NEAR_WEARER + EPS:
+    if close_to_wearer(d):
         return dict(res, reason="voice close to wearer")
     big = 1 if d > 0 else 0
     if any(x.flag and x.start <= t0 and x.end >= t0 - LOOK for x in stream):
@@ -165,7 +199,7 @@ def case(c, stream):
     feats = [math.log10(t0 - w.end), math.log10(max(c.start - w.end, 0.001)),
              sum(1 for x in wear if x.end >= t0 - LOOK),
              sum(1 for x in done if x.focal == 0 and x.end >= t0 - LOOK) + 1,
-             math.log10(c.n), wipi]
+             math.log10(c.n), float(wipi)]
     later = [x for x in stream if x.start > t0]
     if any(x.focal == 1 and x.start <= t0 + H for x in later):
         y = 1
@@ -373,8 +407,8 @@ def analyse(root, nshuf, details, cases_path=None):
     for (d, t), cs in sorted(by_tag([c for d in dates for c in bd[d]]).items()):
         s = [c for c in cs if c["big"]]
         o = [c for c in cs if not c["big"]]
-        bins = lambda xs: len({round(c["c"].ipi, 1) for c in xs})
-        print(d, t, f"{statistics.median(c['wipi'] for c in cs):.3f}", len(s), len(o),
+        bins = lambda xs: len({round(float(c["c"].ipi), 1) for c in xs})
+        print(d, t, f"{float(statistics.median(c['wipi'] for c in cs)):.3f}", len(s), len(o),
               frac(s) if s else "-", frac(o) if o else "-", bins(s), bins(o))
     res = lodo(bd, dates)
     print("\nLeave-one-date-out Brier (development)")
@@ -434,8 +468,8 @@ def analyse(root, nshuf, details, cases_path=None):
     if details:
         print("\ntag row date larger y dIPI ipi_cue ipi_wearer")
         for c in dev + later:
-            print(c["c"].tag, c["c"].row, c["date"], c["big"], c["y"], f"{c['d']:+.4f}",
-                  f"{c['c'].ipi:.4f} {c['wipi']:.4f}")
+            print(c["c"].tag, c["c"].row, c["date"], c["big"], c["y"], f"{float(c['d']):+.4f}",
+                  f"{float(c['c'].ipi):.4f} {float(c['wipi']):.4f}")
 
 
 # ---------------------------------------------------------------- self-tests
@@ -516,6 +550,35 @@ def self_test():
                                                    "wearer already calling")
     Wend = _mk(6, 1, 2.2, n=5, gap=0.2, ipi=3.0)          # [2.2, 3.0]: ends at cue start
     assert case(Cq, [W0, Wend, Cq, Z, _mk(9, 1, Cq.end + 1.0)])["reason"] is None
+    # 9c. Post hoc fix 3: band edges in exact arithmetic, on the intended side.
+    global IPI_MODE
+    q = lambda s, tag="t": ipi_value(s, tag)
+    Wg = Coda(2, "t", "r", 1, 1.5, [0.2] * 4, voice([q("3.0333333")] * 3))  # 364/120
+    def lab(ipi_strings):
+        cc = Coda(3, "t", "r", 0, 3.0, [0.2] * 4, voice([q(s) for s in ipi_strings]))
+        e = case(cc, [A, Wg, cc, R, Z])
+        return e["reason"] or ("larger" if e["big"] else "smaller")
+    assert lab(["3.1333333"] * 3) == "voice close to wearer"   # exactly +0.1 (376/120)
+    assert lab(["3.133333"] * 3) == "voice close to wearer"    # same value, 6 decimals
+    assert lab(["2.9333333"] * 3) == "voice close to wearer"   # exactly -0.1
+    assert lab(["3.1416667"] * 3) == "larger"                  # +13/120
+    assert lab(["2.925"] * 3) == "smaller"                     # -13/120
+    Wg6 = Coda(2, "t", "r", 1, 1.5, [0.2] * 4, voice([q("3.033333")] * 3))
+    cc = Coda(3, "t", "r", 0, 3.0, [0.2] * 4, voice([q("3.1333333")] * 3))
+    assert case(cc, [A, Wg6, cc, R, Z])["reason"] == "voice close to wearer"
+    # exact medians: a half-grid wearer median on the 1/125 grid, cue exactly 0.1 above
+    w5 = voice([q(s, "sw134a") for s in ("1.216", "1.216", "1.224", "1.224")])
+    assert w5 == Fraction(1525, 1250)
+    W5 = Coda(2, "sw134a", "r", 1, 1.5, [0.2] * 4, w5)
+    c5 = Coda(3, "sw134a", "r", 0, 3.0, [0.2] * 4, voice([q("1.32", "sw134a")] * 3))
+    assert case(c5, [A, W5, c5, R, Z])["reason"] == "voice close to wearer"
+    assert q("65535.0") == 65535 and voice([q("65535.0"), q("nan"), q("0.0"), q("")]) is None
+    # the decimal-string reading puts the 6-decimal wearer edge pair on the wrong side
+    IPI_MODE = "decimal"
+    Wd6 = Coda(2, "t", "r", 1, 1.5, [0.2] * 4, voice([q("3.033333")] * 3))
+    cd = Coda(3, "t", "r", 0, 3.0, [0.2] * 4, voice([q("3.1333333")] * 3))
+    assert case(cd, [A, Wd6, cd, R, Z])["big"] == 1
+    IPI_MODE = "grid"
     # 10. Post hoc fix 1: an incomplete gap vector means an unknown end. Such a coda
     #     cannot be the cue, the answered wearer coda or a finished coda in a count.
     Ci = Coda(3, "t", "r", 0, 3.0, [0.2] * 4, 3.52, complete=False)
@@ -550,7 +613,7 @@ def self_test():
         got = verdict(bd, ds, res, p, dom)
         assert got == want, (sign, got)
     print("self-test passed: selection path, look-ahead, wearer IPI window, duplicates, "
-          "coverage, unknown ends, running wearer coda, verdict direction")
+          "coverage, unknown ends, running wearer coda, exact band edges, verdict direction")
 
 
 def main():
@@ -561,7 +624,11 @@ def main():
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--cases", help="write every candidate's disposition to this TSV")
     ap.add_argument("--strict", action="store_true",
-                    help="post hoc sensitivity: exact float comparisons (tolerance 0)")
+                    help="post hoc sensitivity: float IPIs and tolerance 0 on all "
+                         "threshold comparisons (first-scored float rule, EPS = 0)")
+    ap.add_argument("--ipi", choices=["grid", "decimal", "float"], default="grid",
+                    help="post hoc: exact grid IPIs (default), exact stored decimals, "
+                         "or the first-scored floats with tolerance 1e-9")
     ap.add_argument("--end-rule", choices=["gaps", "columns"], default="gaps",
                     help="post hoc sensitivity: 'columns' marks only codas with more "
                          "gaps than the 40 ICI columns as of unknown end")
@@ -569,8 +636,11 @@ def main():
     if a.self_test:
         self_test()
         return
-    global EPS, END_RULE
+    global EPS, END_RULE, IPI_MODE
     END_RULE = a.end_rule
+    IPI_MODE = "float" if a.strict else a.ipi
+    if IPI_MODE != "grid":
+        print(f"SENSITIVITY: IPI band compared as {IPI_MODE}")
     if END_RULE != "gaps":
         print("SENSITIVITY: unknown end only for codas with more than 40 gaps")
     if a.strict:

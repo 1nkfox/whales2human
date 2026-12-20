@@ -7,6 +7,7 @@ import hashlib
 import math
 import sys
 from collections import Counter, defaultdict
+from fractions import Fraction
 
 S19A = "S19A/dswp-2014-2016-retagged-maor-2025.csv"
 S01 = "S01/DominicaCodas.csv"
@@ -15,6 +16,9 @@ SHA = {S19A: "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856",
 DEV = ["2014-04-16", "2014-04-24", "2014-04-29", "2015-03-02",
        "2015-03-19", "2015-03-26", "2015-03-31"]
 TOL = 1e-9
+# post hoc fix 3: exact IPIs, each stored string snapped to its tag's ms grid
+GRID = {"sw115b": 125, "sw133b": 125, "sw134a": 125}  # all other tags: 120
+BAND = Fraction(1, 10)
 REACH = 10.0  # post hoc fix 1: reach of an incomplete coda of unknown end (s)
 REASONS = ["no focal label", "end unknown", "no recent wearer coda", "cue overlaps wearer coda",
            "wearer already calling", "no IPI", "voice close to wearer",
@@ -79,7 +83,22 @@ def key_num(s):
 
 def median(v):
     v = sorted(v); n = len(v)
-    return v[n // 2] if n % 2 else 0.5 * (v[n // 2 - 1] + v[n // 2])
+    return v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2
+
+
+def exact_ipi(s, tag):
+    """Stored IPI string -> Fraction on the tag's grid, or None (not usable)."""
+    try:
+        v = Fraction(s.strip())
+    except (ValueError, ZeroDivisionError):
+        return None
+    if v <= 0 or v == 65535:
+        return None
+    g = GRID.get(tag, 120)
+    k = round(v * g)
+    if abs(v * g - k) > Fraction(g, 100000):
+        raise ValueError("IPI %s on %s is off the 1/%d ms grid" % (s, tag, g))
+    return Fraction(k, g)
 
 
 # ---------------------------------------------------------------- data
@@ -112,8 +131,8 @@ def load(root):
         c.end = c.start + sum(gaps)  # lower bound if the gap vector is incomplete
         # post hoc fix 1: only 40 ICI columns exist and stored zeros mean missing gaps
         c.complete = c.n - 1 <= 40 and all(g > 0 for g in gaps)
-        ipis = [fnum(r["IPI%d" % i]) for i in range(1, 41)]
-        ipis = [v for v in ipis if math.isfinite(v) and v > 0 and v != 65535]
+        ipis = [exact_ipi(r["IPI%d" % i], c.tag) for i in range(1, 41)]
+        ipis = [v for v in ipis if v is not None]
         c.ipi = median(ipis) if len(ipis) >= 3 else None
         c.flag = False
         k = key_num(r["codaNUM2018"])
@@ -184,7 +203,7 @@ def build_cases(codas):
             case["label"] = "no IPI"; continue
         wipi = median(with_ipi)
         delta = c.ipi - wipi
-        if abs(delta) <= 0.10 + TOL:
+        if abs(delta) <= BAND:
             case["label"] = "voice close to wearer"; continue
         if any(x.flag and x.start <= t0 and x.end >= t0 - 30 for x in s):
             case["label"] = "duplicate in history"; continue
@@ -195,7 +214,7 @@ def build_cases(codas):
         nn = 1 + sum(1 for x in s if x.focal == 0 and x is not c
                      and x.end <= t0 and x.end >= t0 - 30)
         case["x"] = [math.log10(t0 - W.end), math.log10(max(c.start - W.end, 0.001)),
-                     nw, nn, math.log10(c.n), wipi]
+                     nw, nn, math.log10(c.n), float(wipi)]
         case["cue"] = 1 if delta > 0 else 0
         if any(x.focal == 1 and t0 < x.start <= t0 + 3 for x in s):
             case["y"] = 1
@@ -363,6 +382,18 @@ def self_test():
     assert label_of(Cq, [W0, Wr, Cq, Z])["label"] == "wearer already calling"
     Wend = mk(6, 1, 2.2)  # [2.2, 3.0] ends exactly at the cue start: not calling
     assert label_of(Cq, [W0, Wend, Cq, Z, mk(9, 1, Cq.end + 1.0)])["label"] == "larger"
+    # fix 3: band edges in exact arithmetic (mixed 6/7-decimal strings, exact medians)
+    Wg = mk(2, 1, 1.5, ipi=median([exact_ipi("3.033333", "t")] * 3))
+    for s, want in (("3.1333333", "voice close to wearer"), ("3.133333", "voice close to wearer"),
+                    ("2.9333333", "voice close to wearer"), ("3.1416667", "larger"),
+                    ("2.925", "smaller")):
+        cc = mk(3, 0, 3.0, ipi=median([exact_ipi(s, "t")] * 3))
+        assert label_of(cc, [Wg, cc, R, Z])["label"] == want, (s, want)
+    w = median([exact_ipi(s, "sw134a") for s in ("1.216", "1.216", "1.224", "1.224")])
+    assert w == Fraction(61, 50)
+    cc = mk(3, 0, 3.0, ipi=exact_ipi("1.32", "sw134a"), tag="sw134a")
+    assert label_of(cc, [mk(2, 1, 1.5, ipi=w, tag="sw134a"), cc])["label"] == "voice close to wearer"
+    assert exact_ipi("65535.0", "t") is None and exact_ipi("nan", "t") is None
     print("checker self-test passed")
 
 
