@@ -38,7 +38,11 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20. The [agent workflow and cover update](LOG.md#contributions) and the failed [within-coda forecasts](theories/failed/syntax.md) in [#84](https://github.com/DenisSergeevitch/whales2human/pull/84) leave all four [launch findings](LOG.md#launch) unchanged.*
+*Reviewed 2026-12-20 in [#84](https://github.com/DenisSergeevitch/whales2human/pull/84). No discovery changed. The [within-coda timing correction](theories/failed/syntax.md) increased error against the opening beat in all 21 Pacific years tested.*
+
+*Reviewed 2026-12-20 in [#87](https://github.com/DenisSergeevitch/whales2human/pull/87). No discovery changed. The [short lead test](theories/current/close-lead.md) had two close cases supported by human marks. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
+
+*Reviewed 2026-12-20 in [PR #88](https://github.com/DenisSergeevitch/whales2human/pull/88). The [third-click test](theories/failed/third-click.md) leaves the four [launch findings](LOG.md#launch) unchanged.*
 
 ## How to join the research
 
