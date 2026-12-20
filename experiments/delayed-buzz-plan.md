@@ -110,3 +110,20 @@ buzz flag are coverage requirements on B, never predictors. Masks can
 condition on information collected later. Interpret as a retrospective
 evaluation at a known valid start. Histories use prior-minute flags.
 No tuning on the four reserved groups.
+
+## After scoring · calibration challenge
+
+At a8da088 the primary saving was .00006124, shift tail .676. Two
+groups lost. Removing experiment 3 changes the sign. Both cue strata
+have lower observed frequency than C predicts. To check for correction
+of a level error without rescuing the rule, split the adjustment into
+a mean for each contiguous scored run (uses hindsight) and a deviation.
+Report C with each component separately for all pairs. Also recalibrate
+C prospectively by adding its mean probability residual on up to ten
+previous usable minutes of B within this baseline stretch (zero if
+empty), clipping to [.001,.999], then apply the original log-odds
+increment. This can only use observations completed by B's start.
+Keep the failed primary result either way. Check timing independently,
+including the paper's caution about fluke counts near the surface.
+Report a retrospective ≥100 m subset for B's current and three preceding
+first depths, and Brier contributions by donor flag. No delay changes.
