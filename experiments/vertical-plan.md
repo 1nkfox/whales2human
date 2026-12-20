@@ -100,3 +100,16 @@ by depth assumed. No train pairs scored.
    A direct-path claim requires clear evidence against reflections,
    channel offsets and mismatches. Otherwise limit the result to
    the measured margins or the assignment failure.
+
+## Implementation before scores
+
+Use the first same-path continuation in the gap window. Keep
+alternatives within 50 ms of that continuation as branches since
+they cannot both be successive clicks by this rule. Reject the
+whole component on branching. Test common channel spacing
+assignments for each series and pair as well as each pulse.
+Measure 90-sample waveform windows at 72 kHz. Require 1 ms total
+slack or less at 1536 m/s for the geometry screen. Record the
+widest matches and the strongest matches exceeding the slower
+bound to test pulse assignment independently. A passing pairwise
+spacing bound is weaker than a source localization.
