@@ -167,9 +167,11 @@ class Trial:
     base: int
     change: float
     own: float
+    strict: bool
+    witness_end: int
 
 
-def trials(minute, primary, other, counts):
+def trials(minute, primary, other, counts, bounds):
     paths, follow = defaultdict(list), defaultdict(list)
     for p in primary:
         follow[p.path].append(p.t)
@@ -190,6 +192,7 @@ def trials(minute, primary, other, counts):
             continue
         a, ma, mb, change = choice
         counts["issued"] += 1
+        bounds.append(abs(m*.1*np.clip(change, -.2, .2))/100)
         remaining = follow[p.path][len(paths[p.path]):]
         if not remaining or remaining[0]-p.t > 150000:
             counts["missing"] += 1
@@ -203,12 +206,16 @@ def trials(minute, primary, other, counts):
         if confirm[0].t <= p.t+1000 or end <= p.t+1000:
             counts["already present"] += 1
             continue
+        bounds.pop()
+        strict = (ma[0] == 5 and mb[0] == 4 and abs(mb[2].t-p.t-mb[1]) <= 400
+                  and not any(q.path == mb[2].path and mb[2].t < q.t < confirm[0].t
+                              for q in other))
         counts["scored"] += 1
         yield Trial(minute, a[-1].path, p.path, a[-1].t, p.t, end, ma[2].t-a[-1].t,
-                    mb[1], end-p.t, m, change, (p.t-b[-2].t)/m-1)
+                    mb[1], end-p.t, m, change, (p.t-b[-2].t)/m-1, strict, confirm[0].t)
 
 
-def report(day, rows, details, rng):
+def report(day, rows, details, rng, bounds):
     if details:
         for r in rows:
             print("trial", day, *vars(r).values())
@@ -221,6 +228,9 @@ def report(day, rows, details, rng):
         return np.abs(actual-base*(1+.1*np.clip(update, -.2, .2)))/100
     scores = np.array([error(k) for k in (0, change, -change, own)])
     gain = scores[0]-scores[1]
+    strict = [r.strict for r in rows]
+    print(day, "strict", sum(strict), "gain", gain[strict].mean() if any(strict) else "none",
+          "bounds", (gain.sum()+np.array([-1, 1])*sum(bounds))/(len(rows)+len(bounds)))
     drops = []
     for minute, path in {(r.minute, p) for r in rows for p in (r.a, r.b)}:
         keep = [r.minute != minute or path not in (r.a, r.b) for r in rows]
@@ -239,6 +249,7 @@ def run(root, dev, details):
     inputs = {key: sha for sha, key in (s.split() for s in manifest.read_text().splitlines())}
     groups = defaultdict(list)
     results = []
+    bounds = defaultdict(list)
     for key in sorted(inputs):
         stem, buoy, start, _ = key.split("_")
         day = stem[:10]
@@ -249,11 +260,11 @@ def run(root, dev, details):
         cb, cd, counts = Counter(), Counter(), Counter()
         p = pulses(load(root, key, inputs[key]), cb)
         q = pulses(load(root, second, inputs[second]), cd)
-        groups[day].extend(trials(int(start), p, q, counts))
+        groups[day].extend(trials(int(start), p, q, counts, bounds[day]))
         print(day, start, "B", dict(cb), witness_id, dict(cd), "flow", dict(counts), flush=True)
     rng = np.random.default_rng(23)
     for day, rows in groups.items():
-        score = report(day, rows, details, rng)
+        score = report(day, rows, details, rng, bounds[day])
         if score:
             results.append(score)
     if results:

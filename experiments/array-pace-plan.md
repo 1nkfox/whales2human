@@ -119,3 +119,17 @@ by the forecast time, even if not used. Show losses and how often
 a forecast was made without a verifiable next pulse. Shift controls
 do not restore missing coverage. Drop each local path (either role)
 within date to check influence.
+
+## Development decision before reserved scores
+
+At ed9f669, development verified 32 of 50 forecasts. MAE was
+98.1641 ms for own median, 97.7827 with A, 99.7695 with the opposite
+change, 93.1486 with the latest B change. Rotation tail .436. Gains
+changed sign on path deletion. No tuning. Keep the four fixed
+forecasts, all five reserved dates and the primary eligibility rule.
+As a coverage diagnostic, also require all five A and four B pulses
+matched at prediction time, a matching B anchor and no intervening
+pulses on its witness path up to return. Show worst and best possible
+mean gains if all unverifiable forecasts lost or gained the full size
+of the proposed adjustment. Treat these as sensitivity bounds assuming
+a gap exists, never impute a missing pulse as silence.
