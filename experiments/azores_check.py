@@ -8,7 +8,7 @@ from statistics import median
 import numpy as np
 import pymupdf
 
-from .azores_angles import Decision, PANELS, SHA, analyze, match, select
+from .azores_angles import Decision, PANELS, HASHES, analyze, match, select
 
 VISUAL = {
     "211b": [121,128,257,262,267,392,398,431,558,564,568,598,645,653,657,662],
@@ -47,7 +47,7 @@ def read(pdf, index):
     return np.frombuffer(pix.samples, np.uint8).reshape(pix.height, pix.width, 3).astype(int)
 
 
-def unpack(p, a, d):
+def unpack(p, a, d, trim=False):
     own = orange(a[p.top:p.bottom+1, p.x:p.x+601]).sum(0)
     ref = orange(d[p.zero-5:p.zero+81, 104:p.end]).sum(0)
     x = np.array(list(clusters(own)))*60/p.scale
@@ -61,7 +61,8 @@ def unpack(p, a, d):
     marks = [np.array(list(clusters(dark.sum(0), 1, m)))*300/p.scale for m in (0, 10)]
     z = np.full((3, d.shape[1]), np.nan)
     for j in range(110, p.end-5):
-        h = [k*500/31 for k in range(-2, 75) if min(d[p.zero+k, j]) < 190]
+        h = [k*500/31 for k in range(-2, 75) if min(d[p.zero+k, j]) < 190
+             and (not trim or max(d[p.zero+k, j]) >= 50)]
         if h:
             z[:, j] = median(h), min(h), max(h)
     print(p.tag, "orange, matches", len(x), *scores,
@@ -120,10 +121,28 @@ def earlier_pixels(row, p, a, shift, guard):
                         cue=enough((tile < 130).all(2), times+shift))
 
 
+def weights(rows):
+    # Average within dates, then give equal weight to dates.
+    by_day = []
+    for day in sorted({r.tag[:3] for r in rows}):
+        day_values = []
+        for r in rows:
+            if r.tag[:3] == day:
+                s = (.2 if r.depth < 100 else .1)+.15*(r.deep >= 40)+.15*r.own
+                e = r.delay-s
+                day_values.append([e*r.cue, r.cue, e**2, (e+.1*r.cue)**2, (e+.1)**2, r.delay])
+        by_day.append(np.mean(day_values, axis=0))
+    print("cue residual, rate, shared, subtract if cued, subtract always, zero",
+          np.mean(by_day, axis=0).round(7))
+
+
 def main(path, log):
-    assert hashlib.sha256(path.read_bytes()).hexdigest() == SHA
     with pymupdf.open(path) as pdf:
-        a, d = read(pdf, 220), read(pdf, 221)
+        first, second = sorted(pdf[5].get_images(), key=lambda x: -x[3])
+        for obj, raw, expected in zip((first, second), (True, False), HASHES, strict=True):
+            stream = pdf.xref_stream_raw if raw else pdf.xref_stream
+            assert hashlib.sha256(stream(obj[0])).hexdigest() == expected
+        a, d = read(pdf, first[0]), read(pdf, second[0])
     inputs = {p.tag: (p, *unpack(p, a, d)) for p in PANELS}
     original, clean, visual = [], [], []
     for p, z, own, other, revised in inputs.values():
@@ -141,6 +160,7 @@ def main(path, log):
         print("pixel shift, guard", shift, guard)
         analyze(cases, (shift, guard) == (0, 6))
         if (shift, guard) == (0, 6):
+            weights(cases)
             for r in cases:
                 if r.cue:
                     print("pixel cue", r.tag, r.x, r.own, r.delay)
@@ -153,6 +173,17 @@ def main(path, log):
         alt = [r for p, z, own, other, _ in inputs.values() for r in scan(p, z[idx], own, other)]
         analyze(alt)
         analyze([earlier_pixels(r, inputs[r.tag][0], a, 0, 6) for r in alt])
+
+    clean_inputs = [(p, *unpack(p, a, d, True)) for p in PANELS]
+    for clearance in (6, 10):
+        alt = []
+        for p, z, own, other, _ in clean_inputs:
+            z[0, p.end-clearance+1:] = np.nan
+            alt.extend(earlier_pixels(r, p, a, 0, 6)
+                       for r in scan(p, z[0], own, other))
+        print("color check, clearance", clearance)
+        analyze(alt)
+        weights(alt)
 
 
 if __name__ == "__main__":

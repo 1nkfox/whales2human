@@ -184,3 +184,11 @@ Before applying the RGB check, inspected the suspicious column.
 The right tick at x=784 includes shades 70 and 166, so the proposed
 mask will allow some tick pixels. Also require ten pixels of right
 clearance instead of six. Keep both checks.
+
+## Replay dependency
+
+SDU adds a dated cover. A second download had PDF SHA-256
+`ab1079cff2caf2b7c2638301b15cba5a442d2e9d9bf169483c62bf1f8aedf6e2`.
+Both copies reproduce byte-identical logs. Pin the JPEG and RGB
+streams on page six in both readers so future cover changes alone
+do not prevent replay. No score or time definition changed.

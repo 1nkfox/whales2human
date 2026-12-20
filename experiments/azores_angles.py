@@ -27,15 +27,19 @@ PANELS = [
     Panel("226a", 797, 262, 426, 168, 273, 1055, 1023),
     Panel("228a", 88, 490, 650, 150, 360, 1265, 1193),
 ]
-SHA = "0c24f8835adbbc5a5c73762085f49cc46cf619824b666e0412337443b8b694e4"
+# The archive stamps a download date on the cover. Pin the JPEG bytes
+# and the RGB stream of the second plot instead of the PDF wrapper.
+HASHES = ("83556d9418abdf0b3c5431d445e738b218ee4833469c8e45480ccfa697406d1b",
+          "6642aafbd6070d6ba641d4c9b9f2a85f0f06226e60dcb31a075d8613c9c626a1")
 STEP = 60 / 52.8
 
 
 def load(path):
-    if hashlib.sha256(path.read_bytes()).hexdigest() != SHA:
-        raise ValueError("Check SDU version")
-    images = [np.asarray(k.image.convert("RGB"), int) for k in PdfReader(path).pages[5].images]
-    a, d = sorted(images, key=len, reverse=True)
+    images = sorted(PdfReader(path).pages[5].images, key=lambda x: -x.image.height)
+    for k, expected in zip(images, HASHES, strict=True):
+        if hashlib.sha256(k.indirect_reference.get_object().get_data()).hexdigest() != expected:
+            raise ValueError("Check SDU version")
+    a, d = (np.asarray(k.image.convert("RGB"), int) for k in images)
     assert a.shape == (733, 1403, 3) and d.shape == (677, 1403, 3)
     return a, d
 
