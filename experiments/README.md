@@ -820,6 +820,52 @@ every row and stopped at a singleton. Retaining that onset agreed
 with the primary code. Independent sample-by-sample peak searches
 and dot products reproduced the four similarity values.
 
+## Juvenile voice
+
+[T-249](../theories/failed/juvenile-voice.md) · [Plan and development](juvenile-voice-plan.md)
+· [S249M credits, terms and SHA-256](../SOURCES.md#s249m-mauritius-juvenile-intervals).
+Run from the repository root with Python 3.10+, curl 7.71+ and Poppler
+(`pdftotext`, `pdftocairo` with SVG). Tested with Python 3.14.7
+and Poppler 26.03.0. Use a temporary directory outside the repository.
+
+```sh
+D="$(mktemp -d)"
+curl -fLsS --retry 3 --retry-all-errors --connect-timeout 12 --max-time 100 'https://www.longitude181.org/wp-content/uploads/2024/10/relation-age-IPI-cachalots-Scientific_Report-2024.pdf' -o "$D/article.pdf"
+curl -fLsS --retry 3 --retry-all-errors --connect-timeout 12 --max-time 100 'https://pmc-oa-opendata.s3.amazonaws.com/PMC11316103.1/41598_2024_51194_MOESM1_ESM.pdf' -o "$D/supplement.pdf"
+python3 -I experiments/juvenile_voice.py "$D/article.pdf" "$D/supplement.pdf"
+python3 -I experiments/juvenile_voice.py "$D/article.pdf" "$D/supplement.pdf" --test
+```
+
+The [script](juvenile_voice.py) verifies both hashes. It reads the nonzero
+years for each juvenile from S1 and matches them in age order to Figure 3
+vertical error bar centers. The legend colors and axis endpoints were
+read by hand once and encoded in the script. The main panel uses age 0–50
+and IPI ticks 1–4 ms. The inset uses age ticks 0–8 and IPI ticks 1–3.5 ms.
+The age and birth date must agree with the year. Only year and IPI reach
+the matcher. Check the names and colors against page 5 if auditing this
+step. Poppler versions with different SVG syntax or coordinate systems
+may require the tested version.
+
+Expect 36 points, 35 inset checks (Éliot 2022 lies beyond the inset),
+maximum discrepancy about 0.000072 ms. These are duplicate renderings.
+Development should give 2/4 fixed, 4/4 common, 3/4 growth. With `--test`
+expect 15 training transitions, 12 candidates, and the following lines
+interleaved with each query's winner, rank, margin and ±0.01 ms probes.
+
+```text
+all fixed 1/5 1/3 balanced=0.2667 pooled_MAE=0.377344
+all constant 2/5 2/3 balanced=0.5333 pooled_MAE=0.156372
+all growth 2/5 3/3 balanced=0.7000 pooled_MAE=0.114746
+Stable: 5/7 right, 7/8 retained
+```
+
+The label check counts scores at least as high as observed over
+5! × 3! assignments. The printed histogram uses integer units of 1/30,
+three per correct 2020 name and five per correct 2022 name. Both growth
+checks give 6/720. The verdict is `Retire`. The two lines after the
+verdict describe input range and reversed pairs, added after scoring.
+The [frozen script](https://github.com/ildarshidullin-png/whales2human/blob/bfa001a0a16ef16de3e6368e060bc9f18295ba24/experiments/juvenile_voice.py) has identical output up to the verdict.
+
 ## Next opening
 
 [PR #5](https://github.com/DenisSergeevitch/whales2human/pull/5) uses the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV from [Start with one file](#start-with-one-file) and all 27 [S04](../SOURCES.md#s04-may-recordings) worksheets from [Other recordings](#other-recordings) under the external directory `D`. The script verifies their hashes. No audio or manual reassignment is needed. From the root with Python 3.11+ run
@@ -1032,48 +1078,53 @@ metres. Positive gain favors the buzz adjustment.
 For the [hour check](../theories/failed/buzz-depth.md#hour-labels), append --minus-two-hours
 to the buzz_depth.py command. Only hour labels should change.
 
-## Juvenile voice
+## Buzz duration
 
-[T-249](../theories/failed/juvenile-voice.md) · [Plan and development](juvenile-voice-plan.md)
-· [S249M credits, terms and SHA-256](../SOURCES.md#s249m-mauritius-juvenile-intervals).
-Run from the repository root with Python 3.10+, curl 7.71+ and Poppler
-(`pdftotext`, `pdftocairo` with SVG). Tested with Python 3.14.7
-and Poppler 26.03.0. Use a temporary directory outside the repository.
+[T-123](../theories/failed/duration.md) requires the original
+[S101B Data Sheet 1 ZIP](../SOURCES.md#s101b-buzz-tables).
+Save it as "$D/feed1.zip" outside the checkout. The
+[S101T](../SOURCES.md#s101t-paired-tag-times) UTC times are transcribed
+in the script. No manual pairing, extraction or extra packages.
 
 ```sh
-D="$(mktemp -d)"
-curl -fLsS --retry 3 --retry-all-errors --connect-timeout 12 --max-time 100 'https://www.longitude181.org/wp-content/uploads/2024/10/relation-age-IPI-cachalots-Scientific_Report-2024.pdf' -o "$D/article.pdf"
-curl -fLsS --retry 3 --retry-all-errors --connect-timeout 12 --max-time 100 'https://pmc-oa-opendata.s3.amazonaws.com/PMC11316103.1/41598_2024_51194_MOESM1_ESM.pdf' -o "$D/supplement.pdf"
-python3 -I experiments/juvenile_voice.py "$D/article.pdf" "$D/supplement.pdf"
-python3 -I experiments/juvenile_voice.py "$D/article.pdf" "$D/supplement.pdf" --test
+python3 -I experiments/duration.py "$D/feed1.zip"
 ```
 
-The [script](juvenile_voice.py) verifies both hashes. It reads the nonzero
-years for each juvenile from S1 and matches them in age order to Figure 3
-vertical error bar centers. The legend colors and axis endpoints were
-read by hand once and encoded in the script. The main panel uses age 0–50
-and IPI ticks 1–4 ms. The inset uses age ticks 0–8 and IPI ticks 1–3.5 ms.
-The age and birth date must agree with the year. Only year and IPI reach
-the matcher. Check the names and colors against page 5 if auditing this
-step. Poppler versions with different SVG syntax or coordinate systems
-may require the tested version.
+Each case gives older B, last B, A, target B IDs then absolute errors
+in seconds for history, actual cue and average rotation. Near summaries
+should give 6 and 5 targets with cue errors 2.62708 and 12.87000 s.
+Guard repeats a subset. A singleton has no rotation (nan).
 
-Expect 36 points, 35 inset checks (Éliot 2022 lies beyond the inset),
-maximum discrepancy about 0.000072 ms. These are duplicate renderings.
-Development should give 2/4 fixed, 4/4 common, 3/4 growth. With `--test`
-expect 15 training transitions, 12 candidates, and the following lines
-interleaved with each query's winner, rank, margin and ±0.01 ms probes.
+### Duration transfer
 
-```text
-all fixed 1/5 1/3 balanced=0.2667 pooled_MAE=0.377344
-all constant 2/5 2/3 balanced=0.5333 pooled_MAE=0.156372
-all growth 2/5 3/3 balanced=0.7000 pooled_MAE=0.114746
-Stable: 5/7 right, 7/8 retained
+Use the same ZIP. [S95T](../SOURCES.md#s95t-norway-deployment-clocks)
+starts and conservative overlap are built in. The last error column
+uses the mean of the other durations in the ordered pair and subset.
+
+```sh
+python3 -I experiments/duration_transfer.py "$D/feed1.zip"
+python3 -I experiments/duration_transfer.py "$D/feed1.zip" --backfill
 ```
 
-The label check counts scores at least as high as observed over
-5! × 3! assignments. The printed histogram uses integer units of 1/30,
-three per correct 2020 name and five per correct 2022 name. Both growth
-checks give 6/720. The verdict is `Retire`. The two lines after the
-verdict describe input range and reversed pairs, added after scoring.
-The [frozen script](https://github.com/ildarshidullin-png/whales2human/blob/bfa001a0a16ef16de3e6368e060bc9f18295ba24/experiments/juvenile_voice.py) has identical output up to the verdict.
+Expect 36 far targets and cue MAE 4.14618 s. The second command
+recreates the initial overlapping-cue substitution (37, 4.06824 s).
+
+### Duration and motion
+
+Use the same S101B ZIP with all three duration scripts together.
+
+```sh
+python3 -I experiments/duration_motion.py "$D/feed1.zip"
+```
+
+Motion rows give older B, last B, A and target B IDs, signed update
+before flooring, guard membership and absolute errors for history,
+cue and rotations. Expect 14, 25 and 47 targets with cue MAE .492506,
+.235175 and .358753 m/s. Subsets reuse the original rotations.
+
+Recording offsets from [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+are built in. The recording lead line gives date code, n, number below
+30 seconds, number below zero and minimum with cue and target IDs.
+For duration.py and duration_motion.py append --attachment for the
+original scores or --strict to exclude nominal equality at 30 seconds.
+The lead line appears in duration.py. The transfer script is unchanged.
