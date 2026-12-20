@@ -118,3 +118,14 @@ tolerable per-clock rate error across the five, or show even exact
 rates would be insufficient. This is an optimistic design bound using
 hindsight. Score no agreements at these alternative precisions. Keep
 the original decision.
+
+## Review addition after the primary and strict results
+
+[Review 6432872552](https://github.com/DenisSergeevitch/whales2human/pull/389#pullrequestreview-6432872552)
+asks for clipping in isolation. Exclude a position if any of its
+four waveforms crosses the original near-full-scale boundary. Keep
+the original pairs, 2 ms matching tolerance, threefold peak threshold,
+two-position minimum and both decision margins. Count supported pairs
+and windows separately from eligible votes and windows with votes.
+The original strict screen changed three criteria at once. Retain it
+and the primary score. This addition tests measurement support only.
