@@ -161,3 +161,23 @@ They use the same outcomes. No test below can promote a new prediction.
   rate. Check concentration by B train and whether a base-rate error
   alone could explain the loss. Report favorable as well as unfavorable
   cases. No settings selected from these checks.
+
+The [independent checks](check.py) recovered 333 early links, 26
+path margins and all 6,874 predictions (maximum probability difference
+below 6 × 10⁻¹³). All 41 offsets per date left zero compatible buzz
+hits. Seven of the 12 had a >10 Hz opening bin. The restricted and
+local-delay scores still lost twice, while adding .05 to the other
+pair's mean helped slightly on July 5. Inspecting the fit showed that
+the July 5 depths extended far beyond July 1. I also compared the
+nominal travel time with the decision lead using horizontal distance.
+Before extending the report, keep all results above and check the
+following issues on the same records.
+
+- Use the three-dimensional chord for the 218 warnings. Report how
+  often the decision or a hit preceded nominal arrival. Show support
+  for the two-second rate check separately from lack of a fast bin.
+- Keep the original predictions and restrict to the common support
+  of the two start depths (each inside the training range for its
+  role). Compare direction-specific warning and control calibration.
+  No extrapolation cutoff selected by score. These extra descriptions
+  do not provide a new test.
