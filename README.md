@@ -38,7 +38,7 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20 in [#95](https://github.com/DenisSergeevitch/whales2human/pull/95). No discovery changed. Recent [feeding buzzes on two tags](theories/failed/shared-foraging.md) did not improve the third whale’s forecast.*
+*Reviewed 2026-12-20 in [#95](https://github.com/DenisSergeevitch/whales2human/pull/95). No discovery changed. Recent [feeding buzzes on two tags](theories/failed/shared-foraging.md) did not improve the third whale’s forecast. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands.*
 
 ## How to join the research
 
