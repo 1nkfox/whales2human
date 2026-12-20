@@ -314,19 +314,19 @@ mkdir -p "$D/S07"
     i=$((i+1))
   done
 )
-python3 -m venv "$D/window-env"
+uv venv --no-project --python 3.12 "$D/window-env"
 P="$D/window-env/bin/python"
-"$P" -m pip install numpy==2.4.6 scipy==1.15.3
+uv pip install --python "$P" numpy==2.4.6 scipy==1.15.3
 "$P" -I experiments/window_check.py "$D" --cases > "$D/window.txt"
 "$P" -I experiments/window_identity.py "$D"
 ```
 
-Tested with Python 3.12.3. Each script verifies S01 and the combined WAV checksum. No network calls or manual labels in the scoring code.
+Tested with Python 3.12.3 and uv 0.13.9. A Python environment with the same NumPy and SciPy versions also works. Each script verifies S01 and the combined WAV checksum. No network calls or manual labels in the scoring code.
 
 1. In `window.txt`, expect 599 shared pairs and 118/880 primary end hits against 363/31,680 displaced positions. The score is the difference in percentage points. Each shifted position competes against all 36 others, including the original prediction. The W03 search gives 12 decoy matches across three overlap groups and no true pattern. `--cases` adds two CSV sections. The first gives identical runs in zero-based PCM frames. The second gives every channel's component and winning offset in milliseconds, 0 for a central hit, `none` for no qualifying peak and `abstain` for incomplete coverage.
 2. The second command rebuilds the 120 kHz components and matches one-second excerpts. It prints both channel counts, links missing exactly one mark, and every concordant row including misses. Expect 398 reference patterns, 13 links and **10/12** duration hits vs **0/132** displaced. The alternative gap reading gives 9/10. The sensitivity table gives signed error in samples, competing headers and flags for unseen endpoints and reverse matches.
 
-The first run stopped at CSV export because of a missing import. Fixing the import left all scores and 599 overlap rows unchanged. A second implementation checked all 2,634 channel rows, the duplicate grouping and the timing links. A separate search using direct window sums and offset intersections reproduced all W03 detections.
+The first run stopped at CSV export because of a missing import. Fixing the import left all scores and 599 overlap rows unchanged. Separate implementations checked all 2,634 channel rows, the duplicate grouping and the timing links. The independent grid check initially verified only three pairs because of an implementation error. After correction, it agreed with the peak search on all 599. A separate search using direct window sums and offset intersections reproduced all W03 detections.
 
 ## Spectral entry test
 
