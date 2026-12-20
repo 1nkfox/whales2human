@@ -121,3 +121,35 @@ including zero, 999 repeats, seed 410, pool cases within date.
 Score missing-case limits by ±20 ms. No parameter tuning
 on the second date. Keep the two dates separate even if
 only a subset of the verification is possible.
+
+## First-day outcome and assignment challenge
+
+On 25 September there were 92 regular histories. Two lacked
+coverage, five had returned by cutoff and 85 had no A. None
+of 90 got an independent four-click match. No comparison of
+forecast errors is possible. No forecast changes for the 28th.
+
+An extreme discrepancy merits checking. The 06:13:28 file at
+station 26 has two primary peaks but 242 Pm markers in paired
+coverage. At station 27 the 06:13:50 file has zero peaks. Check
+whether marked times carry detectable energy at either native
+channel without the stereo and 18× gates. As in #285 fit a clock
+offset in ±500 ms on the first half, but use median energy
+percentile at the reported arrivals (local 0.3 ms peak in ±3 ms,
+relative to other nearby peaks) with ±.25 and .5 s controls.
+Also check the timing on neighboring devices to see whether
+file labels or delay conventions could explain this. Report
+weak cases and avoid inferring that a missing pulse means no
+whale or that a better match elsewhere proves a label swap.
+Use a within-station holdout for clocks with support spanning
+both halves. If marks occupy one half only, fit odd and test
+even as a separate descriptive check.
+
+For a more generous bound count any simultaneous pair of
+regular histories irrespective of echo status and any single
+four-click match on either available remote in nominal overlap.
+Also search for pulse-pattern agreement on the original Pm
+markers alone at the same tolerance. Compare regular sequences
+with the deformed third-arrival control. No relaxation can
+change the original result. Retain all sparse stations and
+verify the two other files before drawing conclusions.
