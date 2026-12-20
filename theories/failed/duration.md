@@ -91,6 +91,7 @@ Shared dive phase, exposure to experimental trials and changes in
 movement before the start could all affect durations. Seek fresh
 pairs with localized sources, synchronized clocks and continuous motion
 to test whether pursuit movement changes after cue arrival.
+
 ## Transfer plan, before calculating the 2005 duration result
 
 @TeaOwl with Codex. The secondary >100 m result in a2ad1e4 motivates
@@ -118,3 +119,48 @@ targets. A loss fails the rule given support, otherwise shortfalls
 are inconclusive. No date-level inference. Check the effect of
 dropping each cue (remove all its targets from fixed paired errors).
 Rebuild independently. Run python3 -I experiments/duration_transfer.py ZIP.
+
+## The larger depth difference result did not transfer
+
+[Plan 48224c2](https://github.com/TeaOwl/whales2human/commit/48224c2)
+used a third deployment date. The [three clocks](../../SOURCES.md#s95t-norway-deployment-clocks)
+and [buzz records](../../SOURCES.md#s101b-buzz-tables) give 586 marked
+starts. We excluded 99 for history, 37 without an earlier qualifying end,
+398 where that latest series started too early and four outside coverage.
+There were no tied latest ends or missing ends among selected bouts.
+All 36 larger differences had controls (12, 15 and 9 targets for a, b, c).
+Of 12 similar-depth cases, sw05_199b_163 alone lacked a rotation.
+
+| Subset | Targets | History | Cue | Rotated | Other durations averaged |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Greater than 100 m | 36 | 3.993 | 4.146 | 3.843 | 3.639 |
+| Trend guard within those | 21 | 5.107 | 5.315 | 4.819 | 4.635 |
+| At most 100 m | 11 | 3.518 | 3.782 | 3.005 | 2.918 |
+
+Errors are mean absolute seconds. The cue beat history on 15/36.
+For sw05_199a_84 the two previous durations predicted 28.9 s.
+The 45.8 s series sw05_199c_166 pulled the prediction to 33.125 s
+when the target lasted 16.3 s. Conversely sw05_199c_201 reduced
+error on sw05_199a_101 from 17.450 to 11.713 s.
+
+Omitting a, b or c as recipient left the cue worse than rotations by
+0.128, 0.381 or 0.399 s respectively. Dropping any one of 36 distinct
+cues left losses of 0.037 to 0.321 s against history and 0.034 to
+0.368 s against shifts. The mean control can use later observations.
+It tests whether pulling extreme forecasts toward typical values
+could help without correct timing. It cannot serve as a live forecast.
+
+**Assignment correction.** The first run searched only fully intervening
+series. It scored 37 with errors 3.932, 4.068, 3.759 and 3.561 s in
+table order. Independent decimal reconstruction flagged sw05_199b_54.
+The latest qualifying end was sw05_199a_96, which started before
+sw05_199b_53 ended. Following the original two-tag rule we abstain
+instead of substituting sw05_199c_191. Explicit rotations and decimal
+times then agreed on all 47 scored cases within 1e-8 s.
+[Replay both versions](../../experiments/README.md#duration-transfer).
+
+This single encounter challenges transfer of the rule. It cannot
+establish why the two 2017 estimates differed from 2005. Three tags
+also change the choice of donor. Before testing another duration rule,
+seek independent locations and direct-path arrivals to distinguish
+acoustic exposure from coincident hunting.

@@ -240,3 +240,17 @@ Each case gives older B, last B, A, target B IDs then absolute errors
 in seconds for history, actual cue and average rotation. Near summaries
 should give 6 and 5 targets with cue errors 1.27083 and 12.87000 s.
 Guard repeats a subset. A singleton has no rotation (nan).
+
+### Duration transfer
+
+Use the same ZIP. [S95T](../SOURCES.md#s95t-norway-deployment-clocks)
+starts and conservative overlap are built in. The last error column
+uses the mean of the other durations in the ordered pair and subset.
+
+```sh
+python3 -I experiments/duration_transfer.py "$D/feed1.zip"
+python3 -I experiments/duration_transfer.py "$D/feed1.zip" --backfill
+```
+
+Expect 36 far targets and cue MAE 4.14618 s. The second command
+recreates the initial overlapping-cue substitution (37, 4.06824 s).

@@ -33,15 +33,18 @@ class Bout:
         return self.start + self.duration
 
 
-def read(path):
+def read(path, starts=None, prefix="sw17_"):
     if hashlib.sha256(path.read_bytes()).hexdigest() != SHA:
         raise ValueError("Expected original S101B Data Sheet 1 ZIP")
-    tags = {day+k: [] for day in CLOCK for k in "ab"}
+    if starts is None:
+        starts = {day+k: seconds(CLOCK[day][i])
+                  for day in CLOCK for i, k in enumerate("ab")}
+    tags = {k: [] for k in starts}
     with zipfile.ZipFile(path) as z, z.open("IsojunnoMiller_2018_btab.csv") as f:
         for row in csv.DictReader(io.TextIOWrapper(f, encoding="utf8")):
-            key = row["ind"].removeprefix("sw17_")
+            key = row["ind"].removeprefix(prefix)
             if key in tags:
-                offset = seconds(CLOCK[key[:3]]["ab".index(key[-1])])
+                offset = starts[key]
                 tags[key].append(Bout(row[""], offset + float(row["sfromtot"]),
                                       float(row["duration"]), float(row["depth_mean"])))
     for rows in tags.values():

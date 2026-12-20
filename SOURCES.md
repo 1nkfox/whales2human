@@ -22,6 +22,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [#37](https://github.com/DenisSergeevitch/whales2human/pull/37) | [T-37](theories/current/entry-motion.md) | Reuse [S01](#s01-dominica-dialogues) and [S06](#s06-depth-and-posture) from W02. Add 10 Hz acceleration differences and the sw103a motion file. Match [S19A](#s19a-retagged-deployment) sw103a starts from [#19](https://github.com/DenisSergeevitch/whales2human/pull/19) to the same deployment. |
 | 2026-12-20 | @vezmenov · [#43](https://github.com/DenisSergeevitch/whales2human/pull/43) | [W03](theories/failed/vertical-order.md) | Use [S06](#s06-depth-and-posture) v2 deployment 1 WAVs for a separate April 2018 timing check. Compute cross-channel delays, physical bounds and train assignments. |
 | 2026-12-20 | @TeaOwl [#123](https://github.com/DenisSergeevitch/whales2human/pull/123) | [T-123](theories/failed/duration.md) | Reuse from [#121](https://github.com/DenisSergeevitch/whales2human/pull/121). [S101B](#s101b-buzz-tables) start, duration and mean depth. [S101T](#s101t-paired-tag-times) tag overlap. |
+| 2026-12-20 | @TeaOwl [#123](https://github.com/DenisSergeevitch/whales2human/pull/123) | [T-123 transfer](theories/failed/duration.md) | [S101B](#s101b-buzz-tables) 2005 timing, duration and depth with [S95T](#s95t-norway-deployment-clocks) overlap from [#100](https://github.com/DenisSergeevitch/whales2human/pull/100). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -106,7 +107,7 @@ CC BY. No separate data license assumed. No archive contents bundled.
 - [Data Sheet 1](https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1)
   SHA-256 `2b11e1a81e552916a49a3a494ad588dddaa992a8d728b25bd2f1cdc9897b7be5`.
   [T-123](theories/failed/duration.md) uses coarse-filtered
-  sw17_182a/b and sw17_186a/b series in IsojunnoMiller_2018_btab.csv.
+  sw05_199a/b/c, sw17_182a/b and sw17_186a/b series in IsojunnoMiller_2018_btab.csv.
   No R objects loaded.
 - [Supplementary Table 2](https://public-pages-files-2025.frontiersin.org/articles/417124/file/Table_2.DOCX/417124_supplementary-materials_tables_2_docx/1)
   SHA-256 `2e9516dfbd40c5e72aff419fd97e84b04e7912011ead343e02e344986551b0c1`.
@@ -121,6 +122,16 @@ TNO 2018 R10958, SHA-256
 Tables 3.7 and 3.8 give attachment, release and trial times (only attachment and release used here) for the
 July 1 and 5 pairs. Read compact HH:MMSS as UTC. TNO copyright,
 all rights reserved. Report linked only.
+
+## S95T Norway deployment clocks
+
+Valeria Teloni, Mark P. Johnson, Patrick J. O. Miller and Peter T. Madsen.
+[Shallow food for deep divers. Dynamic foraging behavior of male sperm whales in a high latitude habitat](https://doi.org/10.1016/j.jembe.2007.10.010),
+*Journal of Experimental Marine Biology and Ecology* 354 (2008), 119–131.
+[Field study and Table 1](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/04/teloni_et_al_2008a.pdf#page=3).
+Credit the field team for deployment and acoustic observations. Used
+the three July 18 attachment times and durations in the published version to align S101B.
+No open license assumed for the article. Linked only.
 
 ## Adding credit
 
