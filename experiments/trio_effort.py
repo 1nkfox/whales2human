@@ -4,7 +4,7 @@ import csv
 import hashlib
 import math
 from collections import Counter, defaultdict
-from itertools import groupby
+from itertools import groupby, product
 from pathlib import Path
 from statistics import mean
 from typing import NamedTuple
@@ -59,7 +59,8 @@ def rank(x, y):
     return .5 if x == y else float(x > y)
 
 
-def cases(data):
+def cases(data, verbose=True):
+    origin = {k: min(g) for k, g in data.items()}
     for a, seq in data.items():
         skip = Counter()
         for t, cue in seq.items():
@@ -73,9 +74,9 @@ def cases(data):
             peers = []
             for b in sorted(set(data)-{a}):
                 g = data[b]
-                last = decision-60-(decision-START[b]) % 60
-                target = decision+(START[b]-decision) % 60
-                pre = t-60-(t-START[b]) % 60
+                last = decision-60-(decision-origin[b]) % 60
+                target = decision+(origin[b]-decision) % 60
+                pre = t-60-(t-origin[b]) % 60
                 if any(i not in g for i in range(pre-60, last+1, 60)):
                     skip["history"] += 1
                     break
@@ -104,7 +105,8 @@ def cases(data):
             skip["used"] += 1
             yield Case(a+peers[0][1]+peers[1][1], t, keys, tuple(features),
                        rank(*ratios), rank(*early), ratios)
-        print("selection", a, dict(skip))
+        if verbose:
+            print("selection", a, dict(skip))
 
 
 def match(rows, data, shift=0, continuous=False):
@@ -170,6 +172,33 @@ def run(data, details):
     print("blocks", len(dropped), [(min(x), max(x)) for x in zip(*dropped)])
     for continuous in (False, True):
         rotations(rows, data, pairs, details, continuous)
+    sensitivities(rows, data, pairs, details)
+
+
+def sensitivities(rows, data, pairs, details):
+    times = {v.key: t for seq in data.values() for t, v in seq.items()}
+    close = [r for r in rows if abs(times[r.keys[3]]-times[r.keys[8]]) <= 30]
+    report("close", *match(close, data))
+    starts = [r for r in rows if not data[r.roles[0]][r.t].flag
+              or not data[r.roles[0]][r.t-60].flag]
+    report("start", *match(starts, data))
+    grouped = defaultdict(list)
+    for m, c in pairs:
+        grouped[c].append(m.rank)
+    print("unique", len(grouped), mean(map(mean, grouped.values())),
+          mean(c.rank for c in grouped))
+    results = []
+    for b, c in product(range(-5, 6), repeat=2):
+        delta = dict(a=0, b=b, c=c)
+        shifted = {k: {t+delta[k]: v for t, v in seq.items()} for k, seq in data.items()}
+        _, sub = match(list(cases(shifted, False)), shifted)
+        results.append((len(sub), mean(m.rank for m, ctrl in sub)-.5, score(sub)))
+        if details:
+            print("clock", b, c, *results[-1])
+    for name, values in zip(("count", "chance", "control"), zip(*results)):
+        print("clock-range", name, min(values), max(values), sum(v > 0 for v in values),
+              sum(v == 0 for v in values))
+    print("both", sum(x > 0 and y > 0 for n, x, y in results))
 
 
 def rotations(rows, data, pairs, details, continuous):
