@@ -91,3 +91,28 @@ all-cue timing forecasts and weights each known case by inverse
 multiplicity of W within date. For the check dropping 2 March
 exclude it from both the fit and evaluation. Shuffle flags on
 known first decisions, leaving the timing fit fixed.
+
+## After development, before later scoring
+
+Reproduced 32/91 and 47/93. Only 118 previous W calls and 71
+distinct positive targets. First with complete REC gave 10/21
+vs 10/24 and .35768 → .36299. The strict check also lost, but
+dropping 2 March changed the sign of the score difference. The
+raw difference changed direction from the full sample. Rejecting
+whole records for incomplete gap sequences excluded 899 candidate
+rows. One REC alone has 838 total rows and spans 10,515 s.
+
+To separate the filters cross all vs first, complete REC vs the
+parent times. In this diagnostic precisely retain the parent's
+overlap screen for both modes. Check local completeness by keeping
+the original selection but masking incomplete intervals in the
+immediate history or outcome, from min(A start, t−30) to t+3,
+using the larger of measured duration and summed available gaps
+for the mask only. Require also a later annotation by t+30 for
+negative outcomes as a coverage check. Do not infer continuity
+across a long gap. Count outcomes repeated by different C given
+W, and quantify what is lost if measuring voices by the first
+three pulses rather than the whole call. Check a constant
+half-probability benchmark and dropping 24 April because that
+date has only similar voices and high error. No change to the
+primary rule or later comparisons.
