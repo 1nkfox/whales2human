@@ -116,9 +116,11 @@ class Trip:
     span: int
     speed: float
     history: tuple
+    earlier: tuple
     away: bool
     later_deep: bool
     audit: str
+    reused: bool
 
     @property
     def fast(self):
@@ -132,6 +134,10 @@ class Trip:
 def select(tag, calls, audit, sensor, isolated, details):
     depth, pitch, visits = sensor
     marks = sorted((t, i) for i, _, ts in calls for t in ts)
+    with Path(__file__).with_name("dive-events.csv").open(encoding="utf-8") as f:
+        old_rows = {int(r["dialogue_row"]) for r in csv.DictReader(f) if r["tag"] == "sw"+tag}
+    old_trips = {int(np.searchsorted(visits, ts[4] // SAMPLE))
+                 for i, _, ts in calls if i in old_rows}
 
     def other(i, start, end):
         a = bisect_left(marks, (start,))
@@ -176,14 +182,21 @@ def select(tag, calls, audit, sensor, isolated, details):
         else:
             used.add(v)
             age = (b - (visits[v-1] + 49)) / 10
-            speed = float(depth[round(t/SAMPLE)-10] - depth[round(t/SAMPLE)-60]) / 5
+            k = round(t/SAMPLE)-10
+            speed = float(depth[k] - depth[k-50]) / 5
             prior = [wearer for _, wearer, u in calls if t-60*SECOND <= u[0] < t]
             history = (speed/.5, depth[b]/30, pitch[b-9:b+1].mean()/15,
                        age/120, prior.count(True)/5, prior.count(False)/5)
+            # Diagnostic clock stops one second before the first arrival.
+            j = np.searchsorted(visits, k-49, side="right")
+            earlier = ()
+            if j and np.isfinite(pitch[k-9:k+1]).all():
+                earlier = (speed/.5, depth[k]/30, pitch[k-9:k+1].mean()/15,
+                           (k-visits[j-1]-49)/1200)
             away = v == len(visits) or visits[v] >= b+12000
             later = np.any(depth[b+12050:] > 10)
-            trips.append(Trip(tag, i, fifth-t, speed, history, bool(away), bool(later),
-                              audit(tag, ts[:5])))
+            trips.append(Trip(tag, i, fifth-t, speed, history, earlier, bool(away),
+                              bool(later), audit(tag, ts[:5]), v in old_trips))
             reason = "kept"
         counts[reason] += 1
         if details:
@@ -192,10 +205,14 @@ def select(tag, calls, audit, sensor, isolated, details):
     return trips
 
 
-def baseline(e, library):
+def baseline(e, library, earlier=False):
+    def features(x):
+        return x.earlier if earlier else x.history
+
     def distance(x):
-        return sum((a-b)**2 for a, b in zip(e.history, x.history)), x.tag, x.row
-    peers = sorted((x for x in library if x.tag[:3] != e.tag[:3]), key=distance)[:5]
+        return sum((a-b)**2 for a, b in zip(features(e), features(x))), x.tag, x.row
+
+    peers = sorted((x for x in library if x.tag[:3] != e.tag[:3] and features(x)), key=distance)[:5]
     if not peers:
         raise ValueError("Need training trips from a different date")
     return (sum(x.away for x in peers)+1)/(len(peers)+2)
@@ -263,9 +280,11 @@ def describe(label, rows):
         print(label, 0)
         return
     daily = by_day(rows)
-    base, full, ceiling = average(
+    base, full, ceiling, confidence, sound, motion = average(
         average(((p-e.away)**2, (update(p, e.fast)-e.away)**2,
-                 int(e.fast == e.away and e.down != e.away)) for e, p in items)
+                 int(e.fast == e.away and e.down != e.away),
+                 (update(p, p > .5)-e.away)**2, int(e.fast == e.away),
+                 int(e.down == e.away)) for e, p in items)
         for items in daily.values())
     rates = []
     for flag in (True, False):
@@ -274,11 +293,13 @@ def describe(label, rows):
     print(label, len(group), "trips", len(daily), "dates, long fast/slow", *rates,
           "correct sound/motion", sum(e.fast == e.away for e in group),
           sum(e.down == e.away for e in group), f"Brier {base:.6f} {full:.6f}",
-          "gains %.6f %.6f" % scores(rows), f"max switch {ceiling:.6f}")
+          "gains %.6f %.6f" % scores(rows), f"max switch {ceiling:.6f}",
+          f"history confidence {confidence:.6f} accuracy {sound:.6f} {motion:.6f}")
 
 
 def report(label, sample, training=None, details=False):
-    rows = [(e, baseline(e, training if training is not None else sample)) for e in sample]
+    library = training if training is not None else sample
+    rows = [(e, baseline(e, library)) for e in sample]
     describe(label, rows)
     if not rows:
         return
@@ -286,16 +307,23 @@ def report(label, sample, training=None, details=False):
     for tag, items in daily.items():
         describe(tag, items)
     print("audit", dict(Counter(e.audit for e in sample)))
+    early = {e.row: baseline(e, library, earlier=True) > .5 for e in sample if e.earlier}
+    print("W02 overlap", sum(e.reused for e in sample),
+          "history correct", sum((p > .5) == e.away for e, p in rows),
+          "confidence differs", [e.row for e, p in rows if (p > .5) != e.fast])
+    print("pre-call majority", len(early), "scored, misses",
+          [e.row for e in sample if e.earlier and early[e.row] != e.away])
     for name, keep in [("agrees", lambda e: e.audit.startswith("other")),
                        ("distinct", lambda e: e.audit == "other-far"),
                        ("later deep", lambda e: e.later_deep)]:
         describe(name, [(e, p) for e, p in rows if keep(e)])
     if details:
-        print("tag row span_ms speed fast down away p updated sound_miss motion_miss later audit")
+        print("tag row span_ms speed fast down away p updated sound_miss motion_miss later audit W02 pre")
         for e, p in rows:
             print(e.tag, e.row, f"{e.span/10000:.4f}", f"{e.speed:.5f}",
                   int(e.fast), int(e.down), int(e.away), f"{p:.6f}", f"{update(p, e.fast):.6f}",
-                  int(e.fast != e.away), int(e.down != e.away), int(e.later_deep), e.audit)
+                  int(e.fast != e.away), int(e.down != e.away), int(e.later_deep), e.audit,
+                  int(e.reused), int(early.get(e.row, -1)))
     effects = [scores(items)[0] for items in daily.values()]
     flips = [mean(s*v for s, v in zip(signs, effects))
              for signs in product((-1, 1), repeat=len(effects))]
