@@ -215,15 +215,24 @@ def rotations(trials):
     rng = np.random.default_rng(841)
     simulated = np.zeros(9999)
     movable = 0
+    # Additional exact check. Split the product of block shifts in two
+    # and count pairs meeting the observed gain by binary search.
+    halves = [np.zeros(1), np.zeros(1)]
     for _, g in sorted(groups.items()):
         if np.ptp(z[g]) > 0:
             movable += len(g)
         gains = [w[g] @ (abs(r[g]) - abs(r[g]-2*np.roll(z[g], j))) for j in range(len(g))]
         simulated += rng.choice(gains, size=len(simulated))
+        j = 0 if len(halves[0]) <= len(halves[1]) else 1
+        halves[j] = (halves[j][:, None] + gains).ravel()
     observed = w @ (abs(r) - abs(r-2*z))
     tail = 1 + int(sum(simulated >= observed-1e-12))
     print("blocks, movable, mean saving, upper tail", len(groups), movable,
           f"{simulated.mean():.7f}", f"{tail}/10000")
+    x, y = halves
+    total = len(x)*len(y)
+    count = total - np.searchsorted(np.sort(y), observed-1e-12-x).sum()
+    print("post hoc exact tail", f"{count}/{total} = {count/total:.7f}")
 
 
 def limits(trials):
