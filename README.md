@@ -38,7 +38,7 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20 for [PR #91](https://github.com/DenisSergeevitch/whales2human/pull/91). The [failed midpoint forecast](theories/failed/midpoint.md) leaves all four [launch findings](LOG.md#launch) unchanged.*
+*Reviewed 2026-12-20 for [PR #91](https://github.com/DenisSergeevitch/whales2human/pull/91). The [failed midpoint forecast](theories/failed/midpoint.md) and [audio follow-up](theories/failed/midpoint.md#searching-for-the-48-continuations) leave all four [launch findings](LOG.md#launch) unchanged.*
 
 ## How to join the research
 

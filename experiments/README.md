@@ -140,6 +140,50 @@ predictions, set y first to history and then to midpoint. Combine with the
 140 observed cases in each run. The two date-mean gains are −4.5820 and
 +1.7054 ms. These are limits under assumed continuation.
 
+### Recovering missing clicks
+
+For the [audio audit](../theories/failed/midpoint.md#searching-for-the-48-continuations),
+keep the S01 input above. Add the [S91A table](../SOURCES.md#s91a-dominica-pair-table),
+[S91B workbook](../SOURCES.md#s91b-dswp-source-workbook) and all 1,501 WAVs
+from [S07](../SOURCES.md#s07-wham-clips) outside the checkout. The commands
+below use curl and a shell with `seq`. Allow about 585 MB for the audio.
+
+```sh
+mkdir -p "$D/S07"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/assayag.csv"
+curl -fLsS 'https://drive.google.com/uc?export=download&id=1inSyh4nKBb7OMDxmoIfLDGprkYoWH37f' -o "$D/Shane_Annotations.xlsx"
+release=a2e5d6dd02fc60343e1288c33314e14e8b7aa5be
+for i in $(seq 1 1501); do
+  curl --retry 3 -fLsS "https://huggingface.co/datasets/orrp/DSWP/resolve/$release/$i.wav" -o "$D/S07/$i.wav" || break
+done
+python3 -m venv "$D/venv"
+"$D/venv/bin/python" -m pip install numpy==2.3.5
+"$D/venv/bin/python" -I experiments/midpoint_recovery.py "$D/S01/sperm-whale-dialogues.csv" "$D/assayag.csv" "$D/Shane_Annotations.xlsx" "$D/S07"
+```
+
+Tested with Python 3.12.14. The [script](midpoint_recovery.py) checks the
+input hashes, including the SHA-256 of the concatenated lowercase SHA-256
+strings of WAVs 1 through 1501 in numeric order. It reads the workbook's
+XML directly. The [first search plan](midpoint-recovery-plan.md) and
+[additional checks](midpoint-link-check.md) preserve the order of decisions.
+
+Each missing case lists the original B row, the Assayag row, the boundary
+check and the workbook row, length and comparison. Then come the count of
+four-mark hits, the clips with at least two other-role marks and the number
+of such decoy alignments. Each clip entry gives the file number, anchor
+in seconds, supporting marks, remaining milliseconds, earlier-prefix and
+cue checks (1 = pass), and number of similar waveforms out of three.
+Only a candidate passing all gates would need individual stereo review.
+
+Expect 12 supported rows, nine with 500 ms of follow-up vs four reversed,
+and **zero verified additions**. The 140-case scores stay fixed. The
+separate 141-case boundary comparison gives history 21.2300 ms and
+midpoint 25.1698 ms. To locate the missing excerpts, append
+`--windows "$D/windows.csv"` to the last command with a new output path.
+This writes all 48 row pairs across 21 REC groups in seconds on the S01
+clock, with 100 ms of padding around the required history and follow-up.
+The recording team would need to confirm the mapping to raw sample times.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).

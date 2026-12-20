@@ -249,6 +249,7 @@ def evaluate(targets, training, cases):
             misses = [round(error(g, m)*1000, 3) if g in scores else None for m in models[:2]]
             out.writerow([g.b.day, g.b.row, g.a.row, g.k, g.p, g.x, g.y,
                           *(pred.get(m) for m in models), *misses, int(echo(g))])
+    return scores, forecasts
 
 
 if __name__ == "__main__":

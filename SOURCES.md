@@ -17,6 +17,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @DenisSergeevitch · launch | [Current theories](theories/current/) and [README](README.md) | S01–S10 as linked above, [S11](#s11-cover) for artwork |
 | 2026-12-20 | @DenisSergeevitch · direct maintainer update | [Agent instructions and cover](LOG.md#contributions) | [S11](#s11-cover) · Restored the illustration for high-density displays. [S12](#s12-autoresearch) · Adapted the research loop for agents. No new whale data. |
 | 2026-12-20 | @abarsegov · [#91](https://github.com/DenisSergeevitch/whales2human/pull/91) | [T-91](theories/failed/midpoint.md) | Reused the [S01 dialogues](#s01-dominica-dialogues) from [W03](discoveries/paired-starts.md). Reconstructed click arrivals from start times and gaps, screened tag credits and compared next-click errors by date on the seven development dates. No source rows redistributed. |
+| 2026-12-20 | @abarsegov · [#91](https://github.com/DenisSergeevitch/whales2human/pull/91) | [T-91 recovery](theories/failed/midpoint.md#searching-for-the-48-continuations) | Matched 48 [S01](#s01-dominica-dialogues) prefixes to [S91A](#s91a-dominica-pair-table) and [S91B](#s91b-dswp-source-workbook). Checked the [S06](#s06-depth-and-posture) audio inventory and searched all 1,501 [S07](#s07-wham-clips) clips. Tested a call boundary separately. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -79,6 +80,28 @@ The maintainer supplied the original 2688 × 1376 illustration. We used OpenAI i
 ## S12 Autoresearch
 
 Udit Goenka, [Autoresearch v2.2.2](https://github.com/uditgoenka/autoresearch/tree/050e30dc4ba0974b03f2873111b9901ec3211390/.agents/skills/autoresearch) (2026), [MIT license and copyright notice](.agents/skills/autoresearch/LICENSE). The [bundled skill](.agents/skills/autoresearch/SKILL.md) adapts the [Classic loop](https://github.com/uditgoenka/autoresearch/blob/050e30dc4ba0974b03f2873111b9901ec3211390/.agents/skills/autoresearch/autoresearch.md) for whale communication research. It derives the study design from the repository, records failed predictions, checks independent encounters and prepares a single contribution. Only the research workflow is included. This is a method credit.
+
+## S91A Dominica pair table
+
+**Maor Assayag, Shane Gero, Orr Paradise and Roee Diamant**,
+[Exploring statistical relations between coda sequences of Dominica sperm whale pairs](https://doi.org/10.1080/09524622.2026.2684665),
+*Bioacoustics* (2026). Field recordings from the Dominica Sperm Whale
+Project (DSWP). [Retagged table](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv),
+SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`.
+The repository's LICENSE states Apache 2.0 and its README says MIT.
+Separate data terms unclear. Use tag, start, gap vectors and lengths
+for the missing S01 rows. Same recording lineage as S01 and S91B.
+
+## S91B DSWP source workbook
+
+**Shane Gero and the Dominica Sperm Whale Project**, 2014–16 tag
+annotations in the [public DSWP folder](https://drive.google.com/drive/folders/1eEm_6zgBSoBSdwH_q1H4RH_prN5t6eAp)
+of the [SpermWhales archive](https://drive.google.com/drive/folders/1HkGZcpYbrft3pGtqdt45bUZXVcrJVrdm).
+See [Gubnitsky et al. (2025)](#s04-may-recordings) for the annotation
+project. [Shane_Annotations.xlsx](https://drive.google.com/file/d/1inSyh4nKBb7OMDxmoIfLDGprkYoWH37f/view),
+sheet `AllCodas`, SHA-256 `88f7651e170b5d067a11f1508b5aa2054669d64722a937ded53b099998f5918d`.
+Used tag, start, count and gaps to check the two CSVs. No separate
+workbook license identified. Retrieve from the original archive.
 
 ## Adding credit
 
