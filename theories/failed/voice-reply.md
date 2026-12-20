@@ -10,14 +10,19 @@ the 1e-9 band-edge tolerance used by both scripts, the frozen rule returns
 it (see [Band edges](#band-edges-decide-failed-versus-evidence-gap)). The
 pooled association runs against the prediction under both readings. The
 earlier version of this page led with "failed".
+
 A tag wearer has just answered another whale's coda. A new coda by a non-wearer
 then arrives. We predicted that the wearer would more often start its own coda
-within 3 s when the new coda had the **same voice** as the one it had answered.
-The voice was measured from within-click pulse spacing (IPI). On the seven
-development dates the wearer started within 3 s after **32 of 87** same-voice
-codas and **43 of 82** different-voice codas. The date-stratified risk
+within 3 s when the new coda's median within-click pulse interval (IPI) was
+**within 0.05 ms of the answered coda's** ("matched IPI", the plan's "same
+voice") than when it was **more than 0.10 ms away** ("distant IPI", the plan's
+"different voice"). The plan's labels assumed that matched IPI means the same
+caller. Review diagnostics below show that much of the contrast may be IPI
+scatter within one caller, so this page names the cue by what it measures.
+On the seven development dates the wearer started within 3 s after **32 of
+87** matched-IPI codas and **43 of 82** distant-IPI codas. The date-stratified risk
 difference was **−0.155** (date bootstrap 95% −0.212 to +0.070). Adding the
-voice cue to a timing baseline changed the date-mean Brier score by
+matched-IPI cue to a timing baseline changed the date-mean Brier score by
 **−0.0040** (worse). Its coefficient was negative in all six folds. These
 numbers follow two post hoc case-construction corrections from review
 (see [Revisions](#revisions-after-review)); the earlier version had
@@ -29,8 +34,10 @@ numbers follow two post hoc case-construction corrections from review
 
 - **Sound:** a non-wearer coda recorded on the wearer's own tag. Its median
   IPI is compared with that of the coda the wearer last answered. A difference
-  of at most 0.05 ms counts as the same voice, and more than 0.10 ms as a
-  different voice. Values in between abstain. These bands come from
+  of at most 0.05 ms is "matched IPI" (the plan's "same voice"), and more than
+  0.10 ms is "distant IPI" (the plan's "different voice"). Values in between
+  abstain. Whether matched IPI marks the same caller is not established here
+  (see [What the cue measures](#what-the-cue-measures)). These bands come from
   [#77](https://github.com/DenisSergeevitch/whales2human/pull/77) and
   [T-176](../current/alternating-voices.md). Names and local role numbers are
   not used, because [T-158](../current/partner-switch.md) showed that they
@@ -56,7 +63,7 @@ numbers follow two post hoc case-construction corrections from review
 
 ## Result by date (development, known outcomes)
 
-| Date (S01 `Date`) | Tags | REC | Same voice: started / cases | Different voice: started / cases | Unknown (same, diff) | Brier gain | Same-voice coef. |
+| Date (S01 `Date`) | Tags | REC | Matched IPI: started / cases | Distant IPI: started / cases | Unknown (matched, distant) | Brier gain | Matched-IPI coef. |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2014-04-16 | 2 | 4 | 1/4 | 0/4 | 1, 0 | −0.0267 | −0.356 |
 | 2014-04-24 | 1 | 1 | 4/6 | 0/0 | 1, 0 | −0.0332 | −0.355 |
@@ -68,10 +75,10 @@ numbers follow two post hoc case-construction corrections from review
 | **All** | 9 | 28 | **32/87** | **43/82** | 4, 1 | **−0.0040** | 0/6 positive |
 
 The gain was positive on four dates. The model gained there only by learning
-the **opposite** sign, that the same voice means fewer starts. The
+the **opposite** sign, that matched IPI means fewer starts. The
 plan counts that as a failure, not support. Three dates met the minimum of five
 cases of each kind: 2015-03-02, 2015-03-19 and 2015-03-26. All three show
-fewer starts after the same voice: 38% vs 56%, 40% vs 70% and 31% vs 50%.
+fewer starts after matched IPI: 38% vs 56%, 40% vs 70% and 31% vs 50%.
 
 | Check | Result |
 | --- | --- |
@@ -81,7 +88,7 @@ fewer starts after the same voice: 38% vs 56%, 40% vs 70% and 31% vs 50%.
 | Unknown outcomes all coded as no start (imputation sensitivity, not a bound) | gain −0.0027, MH difference −0.159 |
 | All 32 completions of the five unknown outcomes, computed by both scripts with every model refitted (post hoc) | MH difference −0.1664 to −0.1260; date-mean gain −0.0064 to −0.0005 (negative in every completion). Earlier version, @vezmenov's enumeration from the published counts: MH −0.1670 to −0.1282 |
 | Spent later dates, model trained on development (secondary) | 24 cases on 5 dates; only 2015-04-01 has both voices (1/1 vs 1/1) |
-| Synthetic same-voice-lowers-replies data | classified `fails`, never `supported` (self-test) |
+| Synthetic matched-IPI-lowers-replies data | classified `fails`, never `supported` (self-test) |
 | Exact float band edges (`--strict`, tolerance 0) | 10 labels change; 167 known cases, gain −0.0031, MH difference −0.131, shuffle p = 0.644; only 2 dates keep ≥ 5 of each kind → **evidence gap** |
 
 ## Band edges decide failed versus evidence gap
@@ -101,13 +108,37 @@ decide, and we lead with the conservative reading.
 
 | Reading | Labels changed | Known cases | Dates with ≥ 5 of each | Gain | MH difference | Shuffle p | Frozen-rule verdict |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Exact float comparison (`--strict`), **lead** | 10 | 167 | 2 (2015-03-19 has 4 same-voice cases) | −0.0031 | −0.131 | 0.644 | **evidence gap** |
+| Exact float comparison (`--strict`), **lead** | 10 | 167 | 2 (2015-03-19 has 4 matched-IPI cases) | −0.0031 | −0.131 | 0.644 | **evidence gap** |
 | 1e-9 tolerance (post hoc) | — | 169 | 3 | −0.0040 | −0.155 | 0.797 | failed |
 
 Neither reading supports the prediction, and the direction is opposite to
 it in both. The verdict of the earlier version was the same: failed with
 the tolerance (184 cases) and an evidence gap without it (182 cases). Only
 the order of presentation changed, following review by @siriusfreak.
+
+## What the cue measures
+
+*Post hoc, descriptive; requested in review by @siriusfreak. Printed by the
+scorer under "Post hoc voice diagnostics". The `Whale` column is used here
+only as a diagnostic, never to build or score a case.*
+
+| Diagnostic | Value |
+| --- | ---: |
+| Non-wearer codas within 0.10 ms of their tag wearer's median IPI | 841/2,337 (36.0%) |
+| …on sw106b, sw115b, sw134a and sw090b | 85%, 79%, 76% and 60% |
+| Consecutive non-wearer codas less than 3 s apart, IPIs within 0.05 ms | 221/820 (27%) |
+| Consecutive wearer codas less than 3 s apart, IPIs within 0.05 ms | 138/156 (88%) |
+| Annotators' `Whale` label of cue equals answered coda's, matched IPI | 71/87 |
+| Annotators' `Whale` label of cue equals answered coda's, distant IPI | 53/82 |
+
+The wearer's own back-to-back codas almost always agree within 0.05 ms.
+Back-to-back non-wearer codas mostly do not. Annotators' labels call the cue
+and the answered coda the same whale in about two thirds of the
+distant-IPI cases. Non-wearer IPI therefore scatters widely, maybe because
+of mixed callers, off-axis recording or measurement noise. "Distant IPI" is
+then often the same caller, and the contrast cannot be read as a change of
+caller. The cue is "a coda whose IPI is within 0.05 ms of the answered coda",
+not "the voice the wearer just answered".
 
 ## How many independent units?
 
@@ -126,7 +157,7 @@ The 169 known cases are not 169 independent trials.
 | …of which one REC, sw061b `sw061b00` | 69 |
 | Dates with known cases | 6 |
 
-| Contrast | Same: started / cases | Different: started / cases | MH difference | 95% interval |
+| Contrast | Matched: started / cases | Distant: started / cases | MH difference | 95% interval |
 | --- | ---: | ---: | ---: | --- |
 | All known cases (primary) | 32/87 | 43/82 | −0.155 | −0.212 to +0.070 (dates resampled) |
 | First cue per anchor only | 26/51 | 35/55 | −0.116 | — |
@@ -143,11 +174,11 @@ recount reported 118 anchors (28 with several), 26/55 vs 37/63 and
 
 ## Counterexamples and ambiguous cases
 
-- **Same voice followed by a start.** On sw078a, 19 March 2015, rows 1301
+- **Matched IPI followed by a start.** On sw078a, 19 March 2015, rows 1301
   and 1305 had IPIs of 2.950 and 2.908 ms. The answered voice had 2.950 ms,
   and the wearer started within 3 s both times. Row numbers count the header
   as row 1.
-- **Same voice with no start.** On sw090a, 31 March 2015, rows 1961–1971 came
+- **Matched IPI with no start.** On sw090a, 31 March 2015, rows 1961–1971 came
   from one voice near 3.24–3.31 ms. The wearer had answered that voice and
   did not start within 3 s after any of the five.
 - **Unstable wearer IPI.** On sw106b the wearer's own codas measured
@@ -162,7 +193,7 @@ The plan did not predict the reversal, so it should not be treated as a
 finding. It is consistent with turn-taking: a whale that has just been
 answered might keep its turn. A descriptive check gives no support for
 this. The first later coda was another non-wearer start within 3 s after
-26/87 same-voice cues and 31/82 different-voice cues. The difference is
+26/87 matched-IPI cues and 31/82 distant-IPI cues. The difference is
 also concentrated on one date, which supplies 110 of the 169 cases.
 Its confidence interval includes zero when dates are resampled.
 
@@ -228,19 +259,19 @@ was meant to prevent.
    duplicates, and any case where it started by t0 and its stored part ends
    within 40 s of t0 (the 30 s activity window plus the 10 s answered-voice
    search) abstains. 22 development candidates change label; one retained
-   case (row 397, different voice, started) is removed.
+   case (row 397, distant IPI, started) is removed.
 2. **Wearer coda already running at the cue** (Codex review). The plan's
    step 3 only checked wearer codas that *start* between the cue start and t0.
    A wearer coda that started just before the cue and was still running at t0
    slipped through: it was neither finished nor "starting during the cue". It
    now counts as "wearer already calling". 14 more development cases are
-   removed (four same voice, ten different).
+   removed (four matched IPI, ten distant).
 
 | Development, known outcomes | Earlier version (published) | After correction 1 | After corrections 1 + 2 (current) |
 | --- | ---: | ---: | ---: |
 | Cases | 184 | 183 | 169 |
-| Same voice: started / cases | 32/91 | 32/91 | 32/87 |
-| Different voice: started / cases | 47/93 | 47/92 | 43/82 |
+| Matched IPI: started / cases | 32/91 | 32/91 | 32/87 |
+| Distant IPI: started / cases | 47/93 | 47/92 | 43/82 |
 | Date-mean Brier gain | −0.006758 | −0.006705 | −0.004013 |
 | Coefficient > 0 | 0/6 | 0/6 | 0/6 |
 | MH difference (date bootstrap 95%) | −0.157 (−0.212 to +0.077) | −0.152 (−0.209 to +0.077) | −0.155 (−0.212 to +0.070) |
@@ -268,4 +299,6 @@ was meant to prevent.
 
 Use paired tags on new dates, where each caller is the wearer of another tag
 and its identity does not depend on IPI. Freeze the opposite direction
-(same voice, fewer immediate starts) and test it there.
+(matched IPI, fewer immediate starts) and test it there. On paired tags the
+caller's identity comes from the other tag's wearer label, not from IPI, so
+that test can ask about the caller rather than about IPI scatter.

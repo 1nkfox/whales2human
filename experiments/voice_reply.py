@@ -41,6 +41,7 @@ class Coda:
         self.complete = len(gaps) == self.n - 1
         self.end = start + sum(gaps)
         self.flag = False
+        self.whale = ""
 
 
 def checked(root, rel):
@@ -86,6 +87,7 @@ def load(root):
             ipi = voice([num(r.get(f"IPI{k}") or "nan") for k in range(1, 41)])
             focal = {"1.0": 1, "0.0": 0}.get(r["Focal"])
             codas.append(Coda(row, r["Tag"], r["REC"], focal, float(r["TsTo"]), gaps, ipi, n))
+            codas[-1].whale = r.get("Whale", "")  # review diagnostic only; never used in a case
             if r["codaNUM2018"] in dates:
                 joined[r["Tag"]][dates[r["codaNUM2018"]]] += 1
     tagdate = {t: c.most_common(1)[0][0] for t, c in joined.items()}
@@ -397,6 +399,7 @@ def analyse(root, nshuf, details, cases_path=None):
                        f"{sum(1 for c in bd[d] if c['same'] == sv)}" for d in dates)
         print(f"  {lab}: {sum(c['other_next'] for c in cs)}/{len(cs)} ({by})")
     effective_size(bd, dates)
+    voice_diagnostics(codas, bd, dates)
     v = verdict(bd, dates, res, p if nshuf else 0.0, dres)
     print(f"\nVERDICT (development): {v}" + ("" if nshuf else " [shuffle skipped: p treated as 0]"))
     # Secondary: train on all development cases, test each spent date once.
@@ -467,6 +470,44 @@ def effective_size(bd, dates):
     vals.sort()
     print(f"  REC-within-date bootstrap of MH RD (2000, seed {SEED}): "
           f"{vals[int(0.025 * len(vals))]:+.4f} to {vals[int(0.975 * len(vals)) - 1]:+.4f}")
+
+
+def voice_diagnostics(codas, bd, dates):
+    """Post hoc (review of #386): what does 'IPI within 0.05 ms' measure?"""
+    print("\nPost hoc voice diagnostics (descriptive, not in the frozen plan)")
+    wmed = {}
+    for t in {c.tag for c in codas}:
+        v = [c.ipi for c in codas if c.tag == t and c.focal == 1 and c.ipi is not None]
+        if v:
+            wmed[t] = statistics.median(v)
+    nw = [c for c in codas if c.focal == 0 and c.ipi is not None and c.tag in wmed]
+    near = [c for c in nw if abs(c.ipi - wmed[c.tag]) <= NEAR_WEARER + EPS]
+    print(f"  non-wearer codas within 0.10 ms of their tag wearer's median IPI: "
+          f"{len(near)}/{len(nw)} ({100 * len(near) / len(nw):.1f}%)")
+    per = []
+    for t in sorted(wmed):
+        a = [c for c in nw if c.tag == t]
+        if len(a) >= 20:
+            per.append((sum(abs(c.ipi - wmed[t]) <= NEAR_WEARER + EPS for c in a) / len(a), t, len(a)))
+    print("  highest tags: " + ", ".join(f"{t} {100 * f:.0f}% of {n}" for f, t, n in sorted(per)[::-1][:4]))
+    streams = defaultdict(list)
+    for c in codas:
+        streams[c.tag, c.rec].append(c)
+    pairs = {0: [0, 0], 1: [0, 0]}
+    for st in streams.values():
+        st = sorted(st, key=lambda c: (c.start, c.row))
+        for x, y in zip(st, st[1:]):
+            if (x.focal == y.focal and x.focal in (0, 1) and x.ipi is not None and y.ipi is not None
+                    and x.complete and y.start - x.end < H):
+                pairs[x.focal][0] += abs(x.ipi - y.ipi) <= SAME + EPS
+                pairs[x.focal][1] += 1
+    for f, lab in ((0, "non-wearer"), (1, "wearer")):
+        k, n = pairs[f]
+        print(f"  consecutive {lab} codas < 3 s apart with IPI within 0.05 ms: {k}/{n} ({100 * k / n:.0f}%)")
+    for lab, sv in (("same", 1), ("different", 0)):
+        cs = [c for d in dates for c in bd[d] if c["same"] == sv]
+        k = sum(c["c"].whale == c["a"].whale for c in cs)
+        print(f"  annotators' Whale label of cue equals answered coda's ({lab}, diagnostic only): {k}/{len(cs)}")
 
 
 # ---------------------------------------------------------------- self-tests
