@@ -14,6 +14,40 @@ FILTER = signal.butter(4, [4000, 30000], btype="bandpass", fs=FS, output="sos")
 MODES = ("inverted", "positive", "long")
 
 
+# ZIP member byte ranges, including local headers, in manifest order.
+RANGES = [
+    (0, 31753566), (322239498, 353339915), (636556944, 670652368),
+    (957729244, 989323120), (1279401063, 1310899647), (1596708537, 1628121333),
+    (1921256688, 1954411412), (2245788768, 2277755846), (2563735257, 2595735660),
+    (2886439372, 2919904987), (3204924641, 3235961496), (3524904739, 3556762040),
+    (3843982378, 3875783402), (4168373481, 4202268677), (4497644948, 4530109856),
+    (4834893013, 4868656873), (5165720481, 5198705710), (5501254960, 5534261272),
+    (5833538928, 5866016466), (6165446502, 6198255237), (6491997218, 6525099008),
+    (6826539327, 6859925854), (7159364507, 7193062884), (7494891109, 7528314461),
+    (7831738472, 7865102602),
+]
+
+
+def download(path, sha, start, end):
+    """Fetch one deflated member by inclusive byte range in the pinned ZIP."""
+    import struct
+    import subprocess
+    import zlib
+
+    url = "https://www.seanoe.org/data/00965/107662/data/121020.zip"
+    payload = subprocess.check_output([
+        "curl", "-fsSL", "--retry", "2", "--max-filesize", str(end-start+1),
+        "--range", f"{start}-{end}", url])
+    if len(payload) != end-start+1 or not payload.startswith(b"PK\x03\x04"):
+        raise ValueError("Check byte-range support or extract WAV files manually")
+    offset = 30+sum(struct.unpack_from("<HH", payload, 26))
+    data = zlib.decompress(payload[offset:], -15)
+    if hashlib.sha256(data).hexdigest() != sha:
+        raise ValueError(f"Unexpected member for {path.name}")
+    with path.open("xb") as f:
+        f.write(data)
+
+
 def inject(x):
     rms = np.std(signal.sosfilt(FILTER, x[:FS]))
     rng = np.random.default_rng(188)
@@ -156,15 +190,18 @@ def score(marks, runs, mode, label):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
+    parser.add_argument("--download", action="store_true", help="use curl for missing files")
     parser.add_argument("--plant", action="store_true")
     parser.add_argument("--details", action="store_true")
     args = parser.parse_args()
     manifest = Path(__file__).with_suffix(".sha256").read_text().splitlines()
     assert len(manifest) == 25
     totals = {m: Counter() for m in MODES}
-    for line in manifest[:1] if args.plant else manifest:
+    for line, span in zip(manifest[:1] if args.plant else manifest, RANGES):
         sha, file = line.split()
         path = args.folder/file
+        if args.download and not path.exists():
+            download(path, sha, *span)
         with path.open("rb") as f:
             assert hashlib.file_digest(f, "sha256").hexdigest() == sha
         x, fs = sf.read(path)
