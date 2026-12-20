@@ -9,6 +9,10 @@ scorer's, so that p is close to, not identical with, 9647/10000.
 
 --oracle adds a power check written AFTER the verdict (exploratory): it gives Fork a self prior
 equal to each day's own median (perfect self-knowledge) and asks whether even that could pass.
+--no-reply-yet applies Revision 1 of the plan (review, after the outcome was known): a reply must
+start strictly after the incoming end, and each forecast's history holds only earlier turns whose
+reply had started by then. This path was added by the agent that wrote the revision, so it is a
+consistency check on the scorer's --no-reply-yet, not an independent reimplementation.
 Standard library only. Prints counts; writes nothing.
 """
 import csv, sys, itertools, random, hashlib
@@ -26,6 +30,8 @@ DATES = {"sw106a":"2014-04-16","sw106b":"2014-04-16","sw114a":"2014-04-24","sw11
  "sw115b":"2016-04-24","sw133a":"2016-05-12","sw133b":"2016-05-12","sw134a":"2016-05-13"}
 DEV = {"2014-04-16","2014-04-24","2014-04-29","2015-03-02","2015-03-19","2015-03-26","2015-03-31"}
 K = 5; H = 10.0
+NRY = "--no-reply-yet" in sys.argv
+if NRY: print("REVISION 1: no reply yet (replies must start strictly after the incoming end)")
 
 rows = []
 with open(DIALOGUES, encoding="utf-8-sig", newline="") as f:
@@ -108,6 +114,7 @@ for rec, L in segs.items():
         end = inc['t'] + inc['dur']; delay = nxt['t'] - end
         stats[tag]['other->wearer'] += 1
         if nxt['t'] <= inc['t']: stats[tag]['not_after_start'] += 1; continue
+        if NRY and not delay > 0: stats[tag]['already_replied'] += 1; continue
         if any(w['w'] == 1 and inc['t']-1 <= w['t'] < inc['t'] and same(w, inc, 0.002) for w in L):
             stats[tag]['echo'] += 1; continue
         if len(matches_other_role1(inc)) >= 2: stats[tag]['incoming_disputed'] += 1; continue
@@ -126,10 +133,13 @@ def build(pool_dates):
 
 def mae(seq, P):
     errs = []; seen = []
-    for _, d, _ in seq:
+    for i, (e, d, _) in enumerate(seq):
+        if NRY:  # history frozen at this turn's decision time (its incoming end)
+            seen = [d2 for e2, d2, _ in seq[:i] if e2 + d2 < e]
         m = len(seen)
         f = P if m == 0 else (m*median(seen) + K*P)/(m+K)
-        errs.append(abs(d - f)); seen.append(d)
+        errs.append(abs(d - f))
+        if not NRY: seen.append(d)
     return mean(errs)
 
 def gain(t, members, el, med):
