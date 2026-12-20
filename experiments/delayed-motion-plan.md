@@ -109,3 +109,37 @@ under [S19A/sw103a.csv](lead-runs/inputs.tsv). Check hashes before
 parsing. Verify decisive counts and forecast gains independently
 from source locators. A new experiment would require untouched
 encounters with assigned sources and synchronized movement and audio.
+
+## Implementation decisions before any scores
+
+[T-391](https://github.com/DenisSergeevitch/whales2human/pull/391).
+Use signed current pitch, raw pressure depth, changes since 20 samples
+ago and counts on (decision − width, decision]. Floor all sample times.
+Reject disputed wearer anchors for the own-call check. For other
+calls, mark a conflict with *any* other row on the same tag, even
+across recording IDs. No inspection of a potential copy's as yet
+unfinished suffix to reject an issued forecast. Audit near-duplicate
+starts with both endings known separately if needed.
+
+Check S01–S19A agreement with a unique same-REC, equal-count match
+within 1 ms in start and 2 ms in every gap. The credited focal
+flag must agree. On 103a only one annotation source exists.
+Following [#71](https://github.com/DenisSergeevitch/whales2human/pull/71)
+and [#192](../theories/failed/pulse-repeat.md), also check A's
+within-click pulse signature. Use the median of at least two 1–7 ms
+values in the first nClicks fields. Require >0.10 ms separation
+from the median of at least three earlier non-disputed, linked
+wearer-call medians on B's tag. This screen can discard real partners.
+It cannot validate identity by itself. Neither screen changes the
+forecast or fit. The no-prior-spike and clock checks apply to
+evaluation, with the original fit. At each lag use the corresponding
+two seconds of past motion for the no-prior-spike screen.
+
+Use the four reserved dates as the outer units. Resample whole dates
+with replacement, enumerating all ordered draws. For a lower limit on
+specificity, compare central gain with the **larger** neighboring
+gain and zero. The rotation tail uses the **mean** neighbor as
+planned. Check each single-date deletion and omit the single REC
+with most triples (breaking ties by name). Give ties to the baseline.
+Use unrounded scores. The recount keeps #286's published windows.
+Missing annotations never count as silence.
