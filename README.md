@@ -38,7 +38,7 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20. [#74](https://github.com/DenisSergeevitch/whales2human/pull/74) leaves the four launch findings unchanged. The [array forecast](theories/current/array-pace.md) lacked a second scorable encounter.*
+*Reviewed 2026-12-20 in [#74](https://github.com/DenisSergeevitch/whales2human/pull/74). No discovery changed. See [Hawaii pace](theories/current/hawaii-pace.md). October error rose and July had no eligible paths. Both encounters were reused. Two apparent [sonar breaks](theories/current/bottom-pressure.md) depend on which pulse is counted. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
 
 ## How to join the research
 

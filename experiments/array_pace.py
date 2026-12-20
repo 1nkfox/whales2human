@@ -1,202 +1,292 @@
-"""Spatial timing audit of NOAA S08 FLAC minutes."""
-from collections import Counter
-from pathlib import Path
-import sys
+"""Cross-buoy pace test. See array-pace-plan.md. Times in samples until scoring."""
+import argparse
 import hashlib
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+from pathlib import Path
+from statistics import median
 
+import h5py
 import numpy as np
-import soundfile as sf
+from scipy import ndimage, signal
+
+HZ = 100_000
+DEV = "2023-12-15"
+CHANNELS = ("Tetra-A", "Tetra-B", "Tetra-C", "Tetra-Top")
 
 
-def arrivals(path):
-    # Average 5 samples, then difference at 100 kHz. Delay units are 10 us.
-    with sf.SoundFile(path) as f:
-        assert (f.channels, f.samplerate, len(f)) == (6, 500000, 30000000)
-        x = np.empty((6, 6000000), dtype=np.float32)
-        for i, block in enumerate(f.blocks(500000, dtype="float32")):
-            x[:, i*100000:(i+1)*100000] = block.reshape(-1, 5, 6).mean(axis=1).T
-    x[:, 1:] -= x[:, :-1]
-    power = np.max(abs(x[0].reshape(-1, 100)), axis=1)
-    # Causal version replaces the pilot's minute-wide top 1000.
-    selected = []
-    for sec in range(1, 60):
-        threshold = 3*np.median(power[(sec-1)*1000:sec*1000])
-        for i in range(sec*1000, min(59970, (sec+1)*1000)):
-            if power[i] >= threshold and power[i] == max(power[i-5:i+6]):
-                selected.append(i)
-    for i in sorted(selected):
-        t = i*100 + np.argmax(abs(x[0, i*100:i*100+100]))
-        ref = x[0, t-25:t+25]
-        delays = []
-        for k, span in [(1, 85), (2, 165), (3, 2500), (4, 2500), (5, 2500)]:
-            y = x[k, t-25-span:t+25+span]
-            norm = np.sqrt(np.convolve(y*y, np.ones(50, 'f'), 'valid') * (ref@ref))
-            corr = np.correlate(y, ref) / np.maximum(norm, 1e-20)
-            j = corr.argmax()
-            best = corr[j]
-            corr[max(0, j-6):j+7] = 0
-            delays.extend([j-span, round(float(best), 3), round(float(best-corr.max()), 3)])
-            if best < .55:
+def load(root, key, digest):
+    stem, buoy, start, duration = key.split("_")
+    start = int(start)*HZ
+    cache = root/(key+".npy")
+    if cache.exists():
+        x = np.load(cache, allow_pickle=False)
+    else:
+        with h5py.File(root/(stem+".hdf5"), "r") as f:
+            group = f[f"recorders/Rec-{buoy}/channels"]
+            x = [group[c][start:start+int(duration)*HZ] for c in CHANNELS]
+    x = np.asarray(x, dtype="<f4")
+    if x.shape != (4, 60*HZ) or hashlib.sha256(x.tobytes()).hexdigest() != digest:
+        raise ValueError(f"Check input samples for {key}")
+    return x
+
+
+@dataclass
+class Pulse:
+    t: int
+    direction: np.ndarray
+    path: int
+
+
+def distance(p, q):
+    return np.linalg.norm(p.direction-q.direction)
+
+
+def pulses(samples, counts, reset):
+    sos = signal.butter(4, (3000, 20000), "bandpass", fs=HZ, output="sos")
+    x = signal.sosfilt(sos, samples)
+    rms = np.sqrt(np.maximum(ndimage.uniform_filter1d(x[0]**2, 30), 0))
+    # Causal noise estimate, with the centred RMS window fully in the past.
+    floor = [np.median(rms[k-50000:k]) for k in range(50000, len(rms), 5000)]
+    peaks = np.flatnonzero(rms == ndimage.maximum_filter1d(rms, 1001))
+    out, latest = [], {}
+    for i in peaks:
+        if i < 50020 or i >= len(rms)-1000 or rms[i] < 3.5*floor[(i-50020)//5000]:
+            continue
+        counts["peaks"] += 1
+        ref = x[0, i-120:i+120]
+        delays = [0]
+        for ch in x[1:]:
+            w = ch[i-152:i+152]
+            cc = np.correlate(w, ref)
+            k = cc.argmax()
+            if cc[k] < .60*np.linalg.norm(ref)*np.linalg.norm(w[k:k+240]):
                 break
-        if len(delays) == 15 and delays[-2] >= .55:
-            yield [int(t), *delays]
-
-
-def detect(path):
-    counts = Counter()
-    clicks = []
-    for row in arrivals(path):
-        counts["all six"] += 1
-        a, b, c, d, e = row[1::3]
-        if min(row[3::3]) < .035:
-            counts["rival"] += 1
-        elif (abs(b-2*a) > 5 or abs(e-2*d+c) > 5 or
-              abs(d-c-a) > 10 or abs(a) > 74 or abs(d-c) > 74):
-            counts["geometry"] += 1
+            delays.append(k-32)
+        if len(delays) != 4:
+            continue
+        v = delays-np.mean(delays)
+        if not 16 <= np.linalg.norm(v) <= 22:
+            continue
+        counts["coherent"] += 1
+        p = Pulse(int(i), v, len(out))
+        latest = {k: q for k, q in latest.items() if i-q.t <= 150000}
+        near = [q for q in latest.values() if distance(p, q) <= 4]
+        if any(i-q.t <= 4000 for q in near):
+            counts["merged"] += 1
+            continue
+        if len(near) == 1:
+            p.path = near[0].path
         else:
-            # Time in 10 us ticks and the two short baselines plus long baseline.
-            clicks.append((row[0], int(a), int(d-c), int(c)))
-    print(path.name, dict(counts), "accepted", len(clicks))
-    return clicks
+            counts["ambiguous" if near else "new"] += 1
+            if reset:
+                for q in near:
+                    del latest[q.path]
+        latest[p.path] = p
+        out.append(p)
+    counts["pulses"] += len(out)
+    return out
 
 
-def same(x, y):
-    return all(abs(a-b) <= limit for a, b, limit in zip(x[1:], y[1:], (4, 4, 45)))
+def regular(seq):
+    gaps = [b.t-a.t for a, b in zip(seq, seq[1:])]
+    m = median(gaps)
+    return m if min(gaps) >= 35000 and max(gaps) <= 130000 and all(
+        abs(g-m) <= .2*m for g in gaps) else None
 
 
-def history(past, x):
-    recent = [p for p in past if 0 < x[0]-p[0] <= 300000 and same(p, x)]
-    if len(recent) < 2:
+def witness(history, other, require_last=False):
+    """Match by one common offset on one witness path, tolerating missing pulses."""
+    matches = defaultdict(list)
+    for p in history:
+        for q in other:
+            if abs(q.t-p.t) <= 85000:
+                matches[q.path].append((q.t-p.t, p.t, q))
+    options = []
+    for group in matches.values():
+        group.sort(key=lambda m: m[0])
+        for i, (start, _, _) in enumerate(group):
+            aligned = [row for row in group[i:] if row[0]-start <= 800]
+            n = len(aligned)
+            if n < 3 or len({t for _, t, _ in aligned}) < n:
+                continue
+            if require_last and not any(t == history[-1].t for _, t, _ in aligned):
+                continue
+            offset = round((start+aligned[-1][0])/2)
+            options.append((n, offset, max((q for _, _, q in aligned), key=lambda q: q.t)))
+    if not options:
+        return None
+    n, offset, end = max(options, key=lambda a: a[0])
+    if any(q.path != end.path or abs(d-offset) > 800 for _, d, q in options):
+        return None
+    return n, offset, end
+
+
+def copies(a, b):
+    offsets = sorted(x.t-y.t for x in a for y in b)
+    return any(offsets[i+2]-d <= 500 for i, d in enumerate(offsets[:-2]))
+
+
+def choose(b, paths, other, counts):
+    match_b = witness(b, other)
+    if not match_b:
+        counts["B unconfirmed"] += 1
         return
-    u, v = recent[-2:]
-    gaps = v[0]-u[0], x[0]-v[0]
-    period = sum(gaps)/2
-    if min(gaps) >= 30000 and max(gaps) <= 150000 and max(gaps) <= 1.2*period:
-        return (u, v, x), period
+    candidates = []
+    for seq in paths.values():
+        if len(seq) < 5 or distance(seq[-1], b[-1]) < 10:
+            continue
+        a = seq[-5:]
+        m = regular(a[:4])
+        gap = a[-1].t-a[-2].t
+        if not m or not 35000 <= gap <= 130000 or not 1000 <= b[-1].t-a[-1].t < m:
+            continue
+        match_a = witness(a, other, True)
+        if not match_a or match_a[2].path == match_b[2].path or distance(
+                match_a[2], match_b[2]) < 10:
+            counts["A pairs unconfirmed"] += 1
+        elif copies(a, b):
+            counts["echo pairs"] += 1
+        else:
+            candidates.append((match_a[0], a[-1].t, a, match_a, gap/m-1))
+    if not candidates:
+        counts["no A"] += 1
+        return
+    _, _, a, ma, change = max(candidates, key=lambda z: z[:2])
+    return a, ma, match_b, change
 
 
-def separate(a, b):
-    return all(abs(x[1]-y[1]) >= 12 and abs(x[2]-y[2]) >= 12 and
-               abs(x[3]-y[3]) >= 250 and (x[1]-y[1])*(x[2]-y[2]) > 0
-               for x in a for y in b)
+@dataclass
+class Trial:
+    minute: int
+    a: int
+    b: int
+    when_a: int
+    when_b: int
+    end: int
+    offset_a: int
+    offset_b: int
+    observed: int
+    base: int
+    change: float
+    own: float
+    strict: bool
+    witness_end: int
 
 
-def pairs(clicks, counts):
-    for i, x in enumerate(clicks):
-        if x[0] > 5797000:
+def trials(minute, primary, other, counts, bounds):
+    paths, follow = defaultdict(list), defaultdict(list)
+    for p in primary:
+        follow[p.path].append(p.t)
+    for p in primary:
+        paths[p.path].append(p)
+        if p.t >= 5760000:
             counts["edge"] += 1
             continue
-        h = history(clicks[:i], x)
-        if not h:
-            counts["no B history"] += 1
+        b = paths[p.path][-4:]
+        m = regular(b) if len(b) == 4 else None
+        if not m:
+            counts["short or irregular"] += 1
             continue
-        b, pb = h
-        for j in range(i-1, -1, -1):
-            y = clicks[j]
-            if x[0]-y[0] > 100000:
-                break
-            if not separate([y], b):
-                continue
-            # A must be the latest in that direction.
-            if any(same(y, z) for z in clicks[j+1:i]):
-                continue
-            other = history(clicks[:j], y)
-            if not other or not separate(other[0], b):
-                continue
-            a, pa = other
-            offsets = [q[0]-p[0] for p, q in zip(a, b)]
-            if max(offsets)-min(offsets) <= 500:
-                counts["possible copy"] += 1
-                break
-            future = [z for z in clicks[i+1:] if z[0]-x[0] <= 200000 and same(x, z)]
-            if future and future[0][0]-x[0] <= 3000:
-                counts["already started"] += 1
-            elif not future:
-                counts["missing"] += 1
-                print("missing", x[0])
-            else:
-                counts["scored"] += 1
-                yield a, b, future[0], pa, pb
-            break
-        else:
-            counts["no A"] += 1
+        # Both pulse lists have 10 ms processing allowance. No future match.
+        earlier = [q for q in other if p.t-610000 <= q.t <= p.t]
+        choice = choose(b, paths, earlier, counts)
+        if not choice:
+            continue
+        a, ma, mb, change = choice
+        counts["issued"] += 1
+        bounds.append(abs(m*.1*np.clip(change, -.2, .2))/100)
+        remaining = follow[p.path][len(paths[p.path]):]
+        if not remaining or remaining[0]-p.t > 150000:
+            counts["missing"] += 1
+            continue
+        end = remaining[0]
+        confirm = [q for q in other if q.path == mb[2].path
+                   and abs(q.t-end-mb[1]) <= 400 and q.t > mb[2].t]
+        if len(confirm) != 1:
+            counts["unconfirmed return"] += 1
+            continue
+        if confirm[0].t <= p.t+1000 or end <= p.t+1000:
+            counts["already present"] += 1
+            continue
+        bounds.pop()
+        strict = (ma[0] == 5 and mb[0] == 4 and abs(mb[2].t-p.t-mb[1]) <= 400
+                  and not any(q.path == mb[2].path and mb[2].t < q.t < confirm[0].t
+                              for q in other))
+        counts["scored"] += 1
+        yield Trial(minute, a[-1].path, p.path, a[-1].t, p.t, end, ma[2].t-a[-1].t,
+                    mb[1], end-p.t, m, change, (p.t-b[-2].t)/m-1, strict, confirm[0].t)
 
 
-def evaluate(rows):
-    errors = []
-    for i, (a, b, target, pa, pb) in enumerate(rows):
-        shifted = rows[i-1][3]
-        last = b[-1][0] - b[-2][0]
-        observed = target[0]-b[-1][0]
-        estimates = pb, .75*pb+.25*pa, last, .75*pb+.25*shifted
-        errors.append([abs(observed-f)/100 for f in estimates])
-    return errors
+def report(day, rows, details, rng, bounds):
+    if details:
+        for r in rows:
+            print("trial", day, *vars(r).values())
+    if not rows:
+        print(day, "no scored returns")
+        return
+    actual, base, change, own = np.array([
+        [r.observed, r.base, r.change, r.own] for r in rows]).T
+    def error(update):
+        return np.abs(actual-base*(1+.1*np.clip(update, -.2, .2)))/100
+    scores = np.array([error(k) for k in (0, change, -change, own)])
+    gain = scores[0]-scores[1]
+    strict = [r.strict for r in rows]
+    print(day, "strict", sum(strict), "gain", gain[strict].mean() if any(strict) else "none",
+          "bounds", (gain.sum()+np.array([-1, 1])*sum(bounds))/(len(rows)+len(bounds)))
+    distinct = np.array([abs(r.offset_a-r.offset_b) > 500 for r in rows])
+    print(day, "distinct delays", distinct.sum(), "strict too", sum(distinct & strict),
+          "gain", gain[distinct].mean() if any(distinct) else "none")
+    drops = []
+    for minute, path in {(r.minute, p) for r in rows for p in (r.a, r.b)}:
+        keep = [r.minute != minute or path not in (r.a, r.b) for r in rows]
+        if any(keep):
+            drops.append(gain[keep].mean())
+    print(day, len(rows), "MAE ms baseline/update/opposite/own", scores.mean(1),
+          "gain", gain.mean(), "wins", sum(gain > 0), "losses", sum(gain < 0),
+          "drop path", (min(drops), max(drops)) if drops else "none")
+    null = [np.mean(scores[0]-error(np.roll(change, rng.integers(len(rows)))))
+            for _ in range(999)]
+    return scores.mean(1), np.array(null)
 
 
-def report(minutes, buffered=False):
-    total = []
-    for name, pairs_in_file in minutes.items():
-        rows = [r for r in pairs_in_file if not buffered or r[1][-1][0]-r[0][-1][0] > 20000]
-        errors = evaluate(rows)
-        for (a, b, target, pa, pb), err in zip(rows, errors):
-            direction = "+" if a[-1][1] > b[-1][1] else "-"
-            if not buffered:
-                print("case", name, *[p[0] for p in (*a, *b, target)],
-                      direction, "lags", a[-1][1:], b[-1][1:], target[1:],
-                      "errors", *err)
-            total.append((name, direction, err))
-        print("minute", name, len(rows), "buffer", buffered)
-    if total:
-        print("date", len(total), "buffer", buffered,
-              np.mean([x[2] for x in total], axis=0))
-        for label in ["+", "-", *minutes]:
-            block = [e for n, d, e in total if (d == label if label in "+-" else n != label)]
-            if block:
-                print("direction" if label in "+-" else "omit", label,
-                      len(block), np.mean(block, axis=0))
-
-
-def run(paths):
-    minutes = {}
-    for path in paths:
-        counts = Counter()
-        minutes[path.stem] = list(pairs(detect(path), counts))
-        print("counts", dict(counts))
-    report(minutes)
-    report(minutes, True)
-
-
-def waveform_check(path):
-    # Post hoc check at original sample rate, independent short-pair searches.
-    stamps = [4515037, 4661849, 4802338, 4722433, 4765104, 4808606, 4852495]
-    with sf.SoundFile(path) as stream:
-        stream.seek(44*500000)
-        x = stream.read(5*500000, dtype="float64")
-    for i, stamp in enumerate(stamps):
-        tick = stamp*5 - 44*500000
-        delays = []
-        for k, t in [(0, tick), (3, tick + (-623 if i < 3 else 98)*5)]:
-            ref = x[t-150:t+150, k]
-            y = x[t-525:t+525, k+1]
-            ref = ref-ref.mean()
-            y = y-y.mean()
-            scale = np.sqrt(np.convolve(y*y, np.ones(300), "valid")*(ref@ref))
-            corr = np.correlate(y, ref)/np.maximum(scale, 1e-20)
-            delays.append((2*(int(corr.argmax())-375), round(float(corr.max()), 3)))
-        print("raw us", stamp, delays)
+def run(root, dev, details, reset):
+    manifest = Path(__file__).with_name("array-pace.sha256")
+    inputs = {key: sha for sha, key in (s.split() for s in manifest.read_text().splitlines())}
+    groups = defaultdict(list)
+    results = []
+    bounds = defaultdict(list)
+    for key in sorted(inputs, key=lambda k: (k.split("_")[0], int(k.split("_")[2]))):
+        stem, buoy, start, _ = key.split("_")
+        day = stem[:10]
+        if buoy != "B" or (day == DEV) != dev:
+            continue
+        witness_id = "A" if day == "2023-12-01" else "D"
+        second = key.replace("_B_", f"_{witness_id}_")
+        cb, cd, counts = Counter(), Counter(), Counter()
+        p = pulses(load(root, key, inputs[key]), cb, reset)
+        q = pulses(load(root, second, inputs[second]), cd, reset)
+        groups[day].extend(trials(int(start), p, q, counts, bounds[day]))
+        print(day, start, "B", dict(cb), witness_id, dict(cd), "flow", dict(counts), flush=True)
+    rng = np.random.default_rng(23)
+    for day, rows in groups.items():
+        score = report(day, rows, details, rng, bounds[day])
+        if score:
+            results.append(score)
+    if results:
+        errors, null = map(np.array, zip(*results))
+        gain = errors[:, 0]-errors[:, 1]
+        print("dates", len(results), "mean", errors.mean(0), "gain", gain.mean(),
+              "rotation tail", (1+sum(null.mean(0) >= gain.mean()-1e-12))/1000)
+        if len(results) > 1:
+            print("drop each date", (gain.sum()-gain)/(len(gain)-1))
 
 
 if __name__ == "__main__":
-    root = Path(sys.argv[1])
-    manifest = Path(__file__).with_name("array-pace.sha256")
-    files = []
-    for line in manifest.read_text().splitlines():
-        expected, name = line.split()
-        path = root / name
-        with path.open("rb") as stream:
-            if hashlib.file_digest(stream, "sha256").hexdigest() != expected:
-                raise ValueError(name)
-        files.append(path)
-    waveform_check(files[0])
-    for vessel in ("1705", "1706"):
-        run([f for f in files if f.name.startswith(vessel)])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", type=Path)
+    parser.add_argument("--transfer", action="store_true")
+    parser.add_argument("--details", action="store_true")
+    parser.add_argument("--reset", action="store_true", help="post hoc path reset")
+    args = parser.parse_args()
+    run(args.root, not args.transfer, args.details, args.reset)
