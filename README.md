@@ -66,8 +66,6 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 *Reviewed 2026-12-20 in [PR #151](https://github.com/DenisSergeevitch/whales2human/pull/151). No discovery changed. [An early opening](theories/failed/duration-before-entry.md) lost to repeating the recipient’s last duration on transfer.*
 
-*Reviewed 2026-12-20 in [PR #50](https://github.com/DenisSergeevitch/whales2human/pull/50). The [forecast for overlapping endings](theories/current/offset.md) leaves all four launch findings unchanged.*
-
 *Reviewed 2026-12-20 in [#114](https://github.com/DenisSergeevitch/whales2human/pull/114). No discovery changed. Adding other voices increased the error when reconstructing a [missing coda](theories/failed/masked.md) on each of three transfer dates.*
 
 ## How to join the research
