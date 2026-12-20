@@ -60,3 +60,20 @@ solver and small exhaustive cases. For #88 check the sorted bound and its
 attainment with Lean if possible. Include a small design check using the
 [one-minute test](https://github.com/DenisSergeevitch/whales2human/pull/2)
 to separate what can be ruled out before and after seeing outcomes.
+
+## After the first #308 assignment calculation
+
+The unrestricted choice between two B gaps missed by 11.774 ms. Requiring
+each recorded A gap exactly once raised that error to 21.002 ms. This left
+only 0.051 ms between the best possible saving against context and the
+2 ms target. The optimum beat context on four dates. The 426 clear targets
+scored better when all donors remained available.
+
+Check that narrow margin without changing the main comparison. Freeze all
+earlier features, training medians, groups and eligibility. Perturb only
+the evaluated B2-to-B3 intervals. Bound the largest possible improvement
+for **any** assignment when each target changes by at most 0.5 ms.
+This is a stress level, not a measured timestamp uncertainty. Check the
+five-date requirement separately from the pooled margin. Also remove
+non-clear donors together with their targets and recompute. A change in
+eligibility or a different selector is outside this bound.
