@@ -95,7 +95,10 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @TeaOwl [#246](https://github.com/DenisSergeevitch/whales2human/pull/246) | [T-246 Buzz endings](theories/current/buzz-ends.md) | Reuse [S101B](#s101b-buzz-tables), [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times), [S148M](#s148m-norwegian-minute-records) via [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). On the same seven tags use Isojunno and Miller btab start and duration for paired endings and IsojunnoMiller_2018_ltab.csv half-second rates and depths for prior-state checks (Table 2). Reuse published clock offsets only, without decoding S148M. |
 | 2026-12-20 | @vezmenov · [#19](https://github.com/DenisSergeevitch/whales2human/pull/19) | [T02](theories/current/return-clock.md) | Reuse [S01](#s01-dominica-dialogues) development dialogues and [S04](#s04-may-recordings) launch sheets from W03. Add [S19A](#s19a-retagged-deployment) sw103a. Convert marked clicks and role labels to conditional next-start forecasts. [Correction](theories/current/return-clock.md#two-tag-correction) matches focal S01 gap vectors before selecting a view and refits with disputed histories withheld. |
 | 2026-12-20 | @vsem-azamat · [#26](https://github.com/DenisSergeevitch/whales2human/pull/26) | [T-26](theories/failed/listener-tempo.md) | Reuse [S01](#s01-dominica-dialogues) dialogue roles, starts, durations and click gaps for reply delays on the development dates, the six F04-spent dates only in a labelled secondary. New use of the 2014–2016 rows of S01 `DominicaCodas.csv` (`Date`, `nClicks`, `ICI1`–`ICI9`, `IDN`), joined only to name each tag's wearer. Cite wearer facts from [S27G](#s27g-gero-thesis), renamed from S15 and shared with [#27](https://github.com/DenisSergeevitch/whales2human/pull/27). The Project CETI coda-vowel-phonology focal metadata (the repository credited in [S58B](#s58b-spectral-labels)) were viewed only to cross-check whale names and are not used. Delays and medians are printed, not stored. No new data, no download and no rows republished. |
+| 2026-12-20 | @9yocat-rgb · [#368](https://github.com/DenisSergeevitch/whales2human/pull/368) | [T-368](theories/failed/buzz-direction.md) | Reuse [S148M](#s148m-norwegian-minute-records) and [S160W](#s160w-norway-2019-paired-tags) from [T-179](theories/failed/repeated-buzz.md) for marked starts after a gap. Use [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times) and [S164F](#s164f-double-deployments) for timing and separate wearers. Check swapped minutes in [#339](https://github.com/DenisSergeevitch/whales2human/pull/339) and document fields, extra tags and credit in [S368P](#s368p-buzz-direction-comparison). |
 | 2026-12-20 | @Waland2 · [#358](https://github.com/DenisSergeevitch/whales2human/pull/358) | [T-358](theories/failed/clan-depth.md) | [S28V](#s28v-caribbean-repertoires) and [S358G](#s358g-unit-labels) for the reference and group checks. Reuse [S01](#s01-dominica-dialogues) for seven dates and cross-tag timing, [S19A](#s19a-retagged-deployment) for assignments, Unit and sw103a transfer, [S06](#s06-depth-and-posture) for pressure and pitch on the eight [T-37 views](theories/current/entry-motion.md). No raw data bundled. |
+| 2026-12-20 | @Waland2 · [#366](https://github.com/DenisSergeevitch/whales2human/pull/366) | [T-366](theories/failed/local-turn.md) | Reuse [S01](#s01-dominica-dialogues) catalogue for earlier openings and clan labels, dialogues for duplicate and boundary checks. [S19A](#s19a-retagged-deployment) roles, gaps and onsets for conditional next starts. [S06](#s06-depth-and-posture) pressure and pitch histories on eight tags. [S28V](#s28v-caribbean-repertoires) repertoire premise and recording audit, shared workbook with [#358](https://github.com/DenisSergeevitch/whales2human/pull/358). Add supplement Tables S2 and S3. [S02](#s02-pacific-codas) and [S03](#s03-galapagos-codas) headers only for feasibility. |
+| 2026-12-21 | @TeaOwl [#372](https://github.com/DenisSergeevitch/whales2human/pull/372) | [T-372 Trio activity](theories/failed/trio-effort.md) | [S23](#s23-norway-sonar-states), [S95T](#s95t-norway-deployment-clocks). Reuse [#199](https://github.com/DenisSergeevitch/whales2human/pull/199) Norwegian clocks and S23 sw05_199a/b/c keys, elapsed seconds, phase, depth, buzz flags and ODBA to rank relative activity changes in two companions. |
 | 2026-12-20 | @Takexito · [#244](https://github.com/DenisSergeevitch/whales2human/pull/244) | [T-244](theories/failed/vowel-move.md) | Reuse [S19A](#s19a-retagged-deployment) Assayag et al. (`Tag`, `TsTo`, `Focal`, `Whale`, `nClicks`, `ICI*`, `guy_coda_type`, `codaNUM2018`) on same-date tag pairs to fix clocks from codas on both tags and to flag cross-view wearer duplicates. Reuse [S58B](#s58b-spectral-labels) Beguš et al. `codamd.csv` `handv`, `focal`, `Duration` (primary) and `codasp.csv` `autovbycoda` (sensitivity). Reuse [S06](#s06-depth-and-posture) Jacobs et al. v2 depth `p` and `pitch` for 119a/b, 078a/b/c, 090a/b, and newly 091a/b, 133a and 133b (`prh13`, 12.5 Hz), with SHA-256 added to `experiments/inputs.sha256`. [S01](#s01-dominica-dialogues) `DominicaCodas.csv` `Date` only, joined on `codaNUM2018`. Pairing and history columns discarded. Sensor features use only the last sample at or before each coda's last click (corrected after review; no new source). No files redistributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
@@ -635,6 +638,35 @@ Link only. No raw tracks, code or tables redistributed.
   SHA-256 `7efd135b7988da9f5cefd0d56b668ff2feb0027a632e03b51668dde9fd87f9be`.
   Consulted for the field names. No supplied R code executed.
 
+## S368P Buzz direction comparison
+
+@ildarshidullin-png with Claude Code, 2026, [A feeding buzz forecast
+another whale's next minute no better forward than backward, with
+copying capped at 7.5%](https://github.com/DenisSergeevitch/whales2human/pull/339).
+[Comparison at 51e08e8e](https://github.com/ildarshidullin-png/whales2human/blob/51e08e8e8be8237243dc6226d267ce27fbf9efc9/experiments/buzz_copy.py),
+[project MIT license](LICENSE). For [T-368](theories/failed/buzz-direction.md) we read the matching
+and adjustment rules and independently reconstructed the two risk
+differences. We checked physical minute pairs after swapping roles.
+No PR code run or copied. The separate copying bound was not retested.
+
+- [S148M](#s148m-norwegian-minute-records) and [S160W](#s160w-norway-2019-paired-tags) supply the observations and expert
+  annotations, reused after [T-216](theories/failed/regular-time.md)
+  and [T-179](theories/failed/repeated-buzz.md). Use the pinned
+  `mtab` row names, `depth_first`, wearer IDs, minute starts, stroke
+  counts, baseline selections and buzz indicators. S148M uses
+  `Tag_ID`, `Start_UTC`, `fl_rate`, `Session`, `nBUZZ` and
+  `BUZZ_prop` on 199a/b/c, 182a/b and 186a/b. S160W uses `ind`,
+  `datetime`, `fluken`, `fitBool_baseline` and `BUZZ_pres` on 241a/b,
+  244a/245a, 255b/c and 259a/b. Use 254a and donor-only 255d for
+  the comparison audit alone. Consult the S148M field definitions
+  and S160W paper and supplementary script for variable meanings.
+- [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times), [S160W](#s160w-norway-2019-paired-tags) and [S164F](#s164f-double-deployments) inform the
+  [deployment groups](experiments/buzz-direction/README.md).
+  Exclude double deployments 248a/b and 250a/b and the 253b/c retag.
+  Align completed minutes, estimate movement histories and predict new
+  starts. Terms and checksums remain with each original entry. Only
+  original analysis, example locators and derived summaries shared.
+
 ## S174G Gulf trio
 
 - **Ann E. Jochens and Douglas C. Biggs** (eds., 2003), [Sperm Whale
@@ -757,6 +789,19 @@ ID used by @vsem-azamat in [#28](https://github.com/DenisSergeevitch/whales2huma
   Read the colour above EE in the repertoire dendrogram. Article
   and workbook [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
   No worksheet, figure or recordings included.
+
+[T-366](theories/failed/local-turn.md) uses section 3.1 for the acoustic premise.
+After scoring, we checked recording IDs, dates and unit labels on FULL.
+On 12 April 2016, 135 sw103a rows plus 104 others give 239 for EE,
+as in Table S2. Figure 1 puts EE in the EC2 cluster. Table S3 has no
+EE photo-ID entry. These records overlap [S01](#s01-dominica-dialogues)
+and [S19A](#s19a-retagged-deployment).
+
+- [Figures and tables v2](https://doi.org/10.6084/m9.figshare.19732271.v2),
+  [rsos211737_si_001.docx](https://ndownloader.figshare.com/files/35110074),
+  SHA-256 `a88ea7e59f682472efe14892d858a30d293a53fcc6bdb17561eafcccaed83408`.
+  Vachon et al., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  No source tables or figures redistributed.
 
 ## S358G Unit labels
 
