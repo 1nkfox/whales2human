@@ -118,24 +118,27 @@ def select(day, tags, shift, details):
             print("selection", seq[0].tag, dict(counts))
 
 
-def mixed(rows, fine=False):
+def mixed(rows, fine=False, strata=None):
     cells = defaultdict(list)
     for r in rows:
         tag, age, depth = r.group()
         if fine:
             age = (r.a.start+2000-r.b.start)//5000
-        cells[tag, age, depth].append(r)
+        key = (tag, age, depth)
+        if strata is not None:
+            key += (strata[r.a.key],)
+        cells[key].append(r)
     for key, cell in cells.items():
         groups = [[r for r in cell if r.a.buzz == cue] for cue in (True, False)]
         if all(groups):
             yield key, groups
 
 
-def score(rows, outcome, name=None, details=False, fine=False):
+def score(rows, outcome, name=None, details=False, fine=False, strata=None):
     weight = 0
     sums = [0., 0.]
     counts = [0, 0, 0, 0]
-    for key, groups in mixed(rows, fine):
+    for key, groups in mixed(rows, fine, strata):
         n, m = map(len, groups)
         w = n*m/(n+m)
         weight += w
@@ -171,7 +174,21 @@ def label_tail(day, rows, cut):
     print(day, "labels", observed, tail, sum(dist.values()), tail/sum(dist.values()))
 
 
+def predecessor(day, tags, rows, cut):
+    prior = {}
+    for k in "ab":
+        for p, a in pairwise(tags[day+k]):
+            if p.start >= SPAN[day][0]*1000:
+                prior[a.key] = (p.buzz, a.start-p.end <= 1000)
+    known = [r for r in rows if r.a.key in prior]
+    print(day, "history", Counter((*prior[r.a.key], r.a.buzz) for r in known))
+    score(known, cut, day+" predecessor", strata=prior)
+    recent = {k: v == (False, True) for k, v in prior.items()}
+    score(known, cut, day+" recent RC", strata=recent)
+
+
 def challenge(day, tags, rows, cut, details):
+    predecessor(day, tags, rows, cut)
     label_tail(day, rows, cut)
     score(rows, cut, day+" fine", fine=True)
     def moved(d):
