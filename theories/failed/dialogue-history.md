@@ -2,13 +2,12 @@
 
 [T-152 · #152](https://github.com/DenisSergeevitch/whales2human/pull/152) · @ildarshidullin-png · 2026-12-20 · exploratory
 
-**The forecast failed.** At the first click of the whale wearing the
-recorder, we tried to predict the rest of its first second. On three
-additional dates the model using three openings from the other role
-lost to the model using one. Simply repeating the wearer's own last
-opening did better than either. One recording can reverse the comparison
-between three and one, so even the size and direction of the loss are
-uncertain.
+**This three-opening rule failed.** At the wearer's first click we
+predicted the remaining click counts in its first second. Across
+three transfer dates, repeating the wearer's last opening had the
+lowest mean squared error (1.091). Using one opening from the other
+role gave 1.616 and using three gave 2.347. Omitting a single recording
+reversed the comparison between three and one.
 
 ## What was predictable at the first click?
 
@@ -90,10 +89,13 @@ On May 23, sheet `sw143a_Coda_7`, A rows 23, 25 and 28 precede
 B row 29. Repeating B row 27 gets (0, 1, 1, 2) exactly. Latest
 scores .051. Ordered predicts four negative values and scores 24.801.
 Its excess error on this single case exceeds the whole day's net
-loss. In the opposite direction, row 19 of `sw143a_Coda_3` has 12
-additional clicks by one second. Ordered misses badly but improves
-on latest, 30.260 vs 37.335. Leaving out sheet 7 removes ten cases
-and reverses the overall transfer sign. Both sheets stay in.
+loss. Leaving out sheet 7 removes ten cases and changes the transfer
+gain from −.730342 to +.237822.
+
+In the opposite direction, row 19 of `sw143a_Coda_3` starts at
+76.57817 s with 12 further clicks through 77.28768 s. Its cumulative
+counts are (2, 8, 12, 12). Ordered improves on latest here despite
+large errors for both, 30.260 vs 37.335. Both sheets stay in.
 
 ### Could impossible forecasts explain the loss?
 
