@@ -58,6 +58,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-358 · Caribbean dialect and depth](clan-depth.md) | Adding the opening's resemblance to EC1 raised ten-second depth displacement error on seven dates combined and on a separate day. | Check whether the new calls even fall within the training range. |
 | [T-372 Trio activity](trio-effort.md) | Nearer in depth ranked correctly 44/96 times after a feeding mark vs 53/96 controls. | Measure arrival and range to both companions on new days. |
 | [T-384 Third gap](third-gap.md) | The other third gap raised error from 26.572 to 27.148 ms. Even selecting time margin and weight in hindsight saved at most 0.787 ms. | Verify caller assignments on new paired openings. |
-| [T-PRNUM Size and reply](size-reply.md) | After a larger caller the wearer started within 3 s in 13/52 cases vs 106/252 after a smaller one (tag-stratified −0.185), and the cue did not improve the Brier score. | Freeze the reversed direction and separate caller size from distance on new paired tags. |
+| [T-PRNUM Size and reply](size-reply.md) | After a larger caller the wearer started within 3 s in 11/41 cases vs 94/228 after a smaller one (tag-stratified −0.144, interval includes 0; first scored 13/52 vs 106/252). The cue did not improve the Brier score. | Test both directions on new paired tags that separate caller size from distance. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

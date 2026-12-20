@@ -9,16 +9,21 @@ with head and body length ([Gordon 1991](../../SOURCES.md#s91g-pulse-interval-si
 We compared each non-wearer coda heard on a tag with the wearer's own
 IPI and asked whether a **larger** caller makes the wearer more likely to
 start a coda within 3 s. It does not. On the seven development dates the
-wearer started within 3 s after **13 of 52** larger-caller codas and
-**106 of 252** smaller-caller codas. The tag-stratified risk difference
-was **−0.185** (date bootstrap 95% −0.477 to −0.023). Adding the cue to a
+wearer started within 3 s after **11 of 41** larger-caller codas and
+**94 of 228** smaller-caller codas. The tag-stratified risk difference
+was **−0.144** (date bootstrap 95% −0.477 to +0.101). Adding the cue to a
 timing and wearer-size baseline changed the date-mean Brier score by
-**−0.000030**, and the larger-caller coefficient was negative in **6 of 6**
+**−0.0026**, and the larger-caller coefficient was negative in 5 of 6
 folds.
 
-The association runs **opposite** to the frozen prediction, so it is a
-failure, not support. The reverse direction was not predicted and is
-reported only as an exploratory observation for a new frozen test.
+Under the frozen rule a gain ≤ 0 or a risk difference ≤ 0 is a failure,
+so the verdict is still **fails**. These are the revised numbers after
+three post hoc corrections made in review (see [Revision](#revision)). The
+first-scored version (13/52 vs 106/252, −0.185, interval −0.477 to
+−0.023) suggested a reliable **opposite** association. After the
+corrections the interval includes zero, and dropping one tag view
+(sw078a) gives +0.018. The data therefore show **no reliable association
+in either direction**, not a reversed one.
 
 ## What was tested
 
@@ -32,7 +37,10 @@ reported only as an exploratory observation for a new frozen test.
   IPI is compared with the median IPI of the wearer's latest five
   finished codas in the same recording. Larger: more than 0.10 ms above.
   Smaller: more than 0.10 ms below. Within ±0.10 ms we abstain, because
-  such a coda may be the wearer's own or an echo.
+  such a coda may be the wearer's own or an echo. Post hoc: the band is
+  tested in exact arithmetic. Each stored IPI string is snapped to its
+  tag's grid (1/125 ms on sw115b, sw133b and sw134a; 1/120 ms elsewhere),
+  and medians are kept as exact fractions.
 - **Prediction time.** The end of the cue coda (its last click).
 - **Outcome.** An annotated wearer coda starting within 3 s. "No start"
   requires the annotation of that recording to continue past the 3 s
@@ -51,78 +59,129 @@ Every feature and eligibility rule uses codas that had finished by the
 prediction time. The one exception is the maintainer's block on
 duplicate rows inside the 3 s target, counted separately.
 
+**Unknown ends (post hoc).** S19A stores at most 40 inter-click
+intervals. One sw061b wearer row has 54 clicks. In 13 more rows a gap
+inside the first `nClicks` − 1 is stored as 0, which means it is
+missing. In most of them the remaining gap is stored after column
+`nClicks` − 1. For these 14 rows the computed end is only the end of the
+recoverable prefix. Such a coda now has an unknown end. It cannot be a
+cue, and any case abstains if such a coda started within 40 s before the
+prediction time (the 30 s history plus 10 s, more than any coda
+`Duration` in the table, 3.45 s). This removed 93 development
+candidates. With only the 54-click row marked (`--end-rule columns`), 20
+are removed.
+
+**Wearer already calling (post hoc).** This now also covers a wearer
+coda that started before the cue and was still running at the cue
+start, possibly past the prediction time. The first-scored rule missed
+such codas. They were neither the wearer's last finished coda nor an
+outcome.
+
 **Cross-view duplicates.** On each date every wearer coda was compared
 with every coda on the other tags (equal click count, every gap within
 2 ms). This flagged 457 rows on both sides, 281 of them wearer rows.
 Blocking every case whose 30 s history or 3 s target touched a flagged
-row removed **66 development cases** (65 history, 1 target) and 32 later
-cases.
+row removed **60 development cases** (59 history, 1 target) and 32 later
+cases (first-scored version: 66 development cases, 65 history and 1 target).
 
-| Development candidates (non-wearer codas) | Count |
-| --- | ---: |
-| No wearer coda finished in the last 30 s | 863 |
-| Cue overlaps the wearer's last coda | 267 |
-| Wearer already calling during the cue | 220 |
-| No IPI | 1 |
-| Caller within 0.10 ms of the wearer | 152 |
-| Duplicate in history | 65 |
-| Duplicate in target | 1 |
-| **Retained** (304 known outcome + 3 unknown) | **307** |
-| **Total** | **1,876** |
+| Development candidates (non-wearer codas) | Count | First-scored version |
+| --- | ---: | ---: |
+| End unknown (post hoc) | 93 | – |
+| No wearer coda finished in the last 30 s | 847 | 863 |
+| Cue overlaps the wearer's last coda | 243 | 267 |
+| Wearer already calling during the cue | 232 | 220 |
+| No IPI | 1 | 1 |
+| Caller within 0.10 ms of the wearer | 128 | 152 |
+| Duplicate in history | 59 | 65 |
+| Duplicate in target | 1 | 1 |
+| **Retained** (known outcome + unknown) | **272** (269 + 3) | 307 (304 + 3) |
+| **Total** | **1,876** | 1,876 |
 
-Later dates: 634 candidates = 54 retained (48 known, 6 unknown) + 157 on
-sw133b (no focal label) + 423 other exclusions.
+Later dates: 634 candidates = 50 retained (44 known, 6 unknown) + 157 on
+sw133b (no focal label) + 427 other exclusions (first-scored version: 54
+retained, 48 known).
+
+**Effective sample size (post hoc).** The 269 known development cases
+follow only **150 distinct wearer codas**. Six of those wearer codas are
+followed by cues of both classes. Keeping only the first cue after each
+wearer coda gives larger 9/23 vs smaller 68/127, tag-stratified −0.103.
 
 ## Result beside the comparison
 
-| Tag view | Wearer IPI (ms) | Larger: replies | Smaller: replies |
-| --- | ---: | ---: | ---: |
-| 2014-04-16 sw106a | 2.900 | 0/10 | 2/8 |
-| 2014-04-16 sw106b | 2.483 | 2/2 | – |
-| 2014-04-24 sw114b | 3.463 | – | 4/6 |
-| 2015-03-02 sw061b | 3.083 | 6/18 | 79/192 |
-| 2015-03-19 sw078a | 3.258 | 1/13 | 8/10 |
-| 2015-03-19 sw078c | 2.958 | 1/1 | 1/2 |
-| 2015-03-26 sw085a | 3.308 | 2/7 | 9/21 |
-| 2015-03-31 sw090a | 3.458 | – | 3/10 |
-| 2015-03-31 sw090b | 3.346 | 1/1 | 0/3 |
+| Tag view | Wearer IPI (ms) | Larger: replies | Smaller: replies | First-scored version |
+| --- | ---: | ---: | ---: | --- |
+| 2014-04-16 sw106a | 3.029 | 0/7 | 1/6 | 0/10 vs 2/8 |
+| 2014-04-16 sw106b | 2.383 | 1/1 | – | 2/2 vs – |
+| 2014-04-24 sw114b | 3.462 | – | 4/6 | – vs 4/6 |
+| 2015-03-02 sw061b | 3.083 | 5/11 | 68/170 | 6/18 vs 79/192 |
+| 2015-03-19 sw078a | 3.258 | 1/13 | 8/10 | 1/13 vs 8/10 |
+| 2015-03-19 sw078c | 2.958 | 1/1 | 1/2 | 1/1 vs 1/2 |
+| 2015-03-26 sw085a | 3.308 | 2/7 | 9/21 | 2/7 vs 9/21 |
+| 2015-03-31 sw090a | 3.458 | – | 3/10 | – vs 3/10 |
+| 2015-03-31 sw090b | 3.346 | 1/1 | 0/3 | 1/1 vs 0/3 |
 
-2014-04-29 contributed no retained case. The four tag views with at
-least five codas of each class all go the same way: fewer wearer starts
-after a larger caller.
+2014-04-29 contributed no retained case. Four tag views have at least
+five codas of each class. Three of them show fewer wearer starts after a
+larger caller: sw106a, sw078a and sw085a. The dominant view, sw061b, now
+goes the predicted way (0.45 vs 0.40). In the first-scored version all
+four went the same way.
 
-| Check | Value |
-| --- | --- |
-| Date-mean Brier gain (6 scored dates) | −0.000030, positive on 5/6 |
-| Larger-caller coefficient | negative in 6/6 folds |
-| MH difference, tag-stratified | −0.185 (date bootstrap 95% −0.477 to −0.023) |
-| MH difference, date-stratified | −0.167 |
-| Within tag-and-REC shuffle | p = 0.829 |
-| Dominant date 2015-03-02 (210 cases) dropped from training and testing, refit | gain −0.0074, coefficient negative in 5/5 folds, MH −0.290 |
-| Unknowns coded as starts / as no start | gain −0.0015 / +0.0007; MH −0.163 / −0.199 |
-| Spent later dates (48 cases, 7 dates) | gain −0.0166, MH +0.328 on very small strata |
-| Post hoc: exact thresholds (`--strict`, 6 boundary labels change) | larger 14/56 vs smaller 106/253, gain +0.000061 with coefficient negative in 6/6 folds, MH −0.182, verdict still fails |
+| Check | Value | First-scored version |
+| --- | --- | --- |
+| Date-mean Brier gain (6 scored dates) | −0.002601, positive on 3/6 | −0.000030, positive on 5/6 |
+| Larger-caller coefficient | negative in 5/6 folds (+0.015 on 2015-03-19) | negative in 6/6 folds |
+| MH difference, tag-stratified | −0.144 (date bootstrap 95% −0.477 to +0.101) | −0.185 (−0.477 to −0.023) |
+| MH difference, date-stratified | −0.134 | −0.167 |
+| Within tag-and-REC shuffle | p = 0.884 | p = 0.829 |
+| Dominant date 2015-03-02 (181 cases) dropped, refit | gain −0.0080, coefficient negative in 5/5 folds, MH −0.276 | 210 cases; −0.0074, 5/5 negative, −0.290 |
+| Unknowns coded as starts / as no start | gain −0.0034 / −0.0018; MH −0.117 / −0.162 | −0.0015 / +0.0007; −0.163 / −0.199 |
+| Spent later dates (44 cases, 7 dates) | gain −0.0085, MH +0.364 on very small strata | 48 cases; −0.0166, +0.328 |
+| Post hoc, tag-stratified MH leaving out one tag view | sw106a −0.141, **sw061b −0.276**, **sw078a +0.018**, sw078c −0.161, sw085a −0.144, sw090b −0.178 | – |
+| Post hoc, MH stratified by tag view and position in the non-wearer run (first / later) | −0.166 (first: 7/20 vs 67/121; later: 4/21 vs 27/107) | – |
 
-The model gained on five dates only because it learned the negative
-sign. Under the frozen rule a gain earned in the opposite direction is
-not support, and the MH difference ≤ 0 alone classifies the test as
+The model's gains on three dates came from learning a negative sign.
+Under the frozen rule a gain earned in the opposite direction is not
+support, and the MH difference ≤ 0 alone classifies the test as
 **fails**. A synthetic data set in which larger callers lower the reply
 rate is classified `fails` by the same code, and a forward one
 `supported`.
 
-A descriptive check (not scored) points the same way: the first later
-annotated coda was another non-wearer start within 3 s after 11/52
-larger-caller cues and 93/252 smaller-caller cues. Larger-caller codas
-were also followed less often by another whale calling first.
+**Threshold sensitivities (post hoc).** The exact grid comparison, an
+exact comparison of the stored decimal strings (`--ipi decimal`) and the
+first-scored float rule with a 1e-9 tolerance (`--ipi float`) give
+identical case labels. Only the wearer-IPI feature moves, by about 1e-8
+ms. Float comparison with zero tolerance (`--strict`) moves 6 pairs that
+lie exactly 0.10 ms apart out of the abstention band. It gives larger
+12/45 vs smaller 94/229, gain −0.002412 with the coefficient negative in
+6/6 folds, MH −0.144, verdict `fails`. Earlier version of `--strict`,
+before fixes 1 and 2: 14/56 vs 106/253, gain +0.000061, MH −0.182. The
+exact comparison shows those 6 pairs do lie on the band edge, so the
+first-scored tolerance rule placed them as intended.
+
+A descriptive check (not scored): the first later annotated coda was
+another non-wearer start within 3 s after 10/41 larger-caller cues and
+83/228 smaller-caller cues (first-scored version 11/52 and 93/252).
 
 ## Counterexamples and ambiguity
 
-- sw106b (2014-04-16) replied after both of its larger-caller codas, and
-  sw078c and sw090b each replied after their single larger caller.
-- The larger-caller class is narrow on some tags: on sw078a, 13 codas
-  fall in only 2 caller IPI bins of 0.1 ms. The cue there may measure
-  one or two individuals rather than size.
-- 152 development codas lay within 0.10 ms of the wearer and were not
+- sw061b (2015-03-02), the dominant tag view, replied after 5 of 11
+  larger-caller codas and 68 of 170 smaller-caller codas. That is the
+  predicted direction.
+- sw106b (2014-04-16), sw078c and sw090b each replied after their single
+  larger-caller coda. (In the first-scored version, sw106b had two.)
+- The negative contrast depends on sw078a: 1/13 vs 8/10. There the 13
+  larger-caller codas fall in only 2 caller IPI bins of 0.1 ms, so the
+  cue may measure one or two individuals rather than size. Without
+  sw078a the tag-stratified difference is +0.018.
+- **IPI scatter (post hoc).** Consecutive wearer codas less than 3 s
+  apart differ by more than 0.10 ms in only 3 of 279 pairs (median
+  0.008 ms). Consecutive non-wearer codas less than 3 s apart differ by
+  more than 0.10 ms in 538 of 892 pairs (median 0.158 ms). These pairs
+  mix different callers, so this is an upper bound on scatter within one
+  caller. The table cannot separate interleaved callers from off-axis
+  distortion of a single caller's IPI. It therefore cannot show that a
+  non-wearer's class is stable from one coda to the next.
+- 128 development codas lay within 0.10 ms of the wearer and were not
   used. Some may be other whales of the wearer's size.
 
 ## Independent check
@@ -130,11 +189,13 @@ were also followed less often by another whale calling first.
 A separate agent wrote `experiments/size_reply_check.py` from the frozen
 plan alone, without reading the scorer. It uses only the Python standard
 library, its own CSV parser, Gaussian elimination and Newton solver, with
-the same model, penalty scaling, loss and features. Both scripts give the
-same disposition to all **2,510** candidate codas, and every Brier score,
-gain, coefficient, MH difference, bound and dominant-date value agrees to
-nine printed decimals (difference below 1e-9). This checks the
-calculation on the same recordings. It is not a replication.
+the same model, penalty scaling, loss and features. The three review
+fixes were then applied to both scripts, each with its own synthetic
+self-test. After the fixes, both scripts still give the same disposition
+to all **2,510** candidate codas. Every Brier score, gain, coefficient,
+MH difference, bound and dominant-date value agrees to nine printed
+decimals. The checker does not repeat the post hoc review checks. This
+checks the calculation on the same recordings. It is not a replication.
 
 ## What this cannot exclude
 
@@ -146,13 +207,40 @@ calculation on the same recordings. It is not a replication.
   contrast may reflect who the larger whales were.
 - **Annotation.** A tag shows what reached it and what annotators marked.
   It does not show what the wearer attended to.
-- The reversed association is consistent with wearers answering smaller
-  (younger) companions more readily, or with the distance account above.
-  Neither is identified by this test.
+- The first-scored version showed a reversed association, consistent
+  with wearers answering smaller (younger) companions more readily or
+  with the distance account above. After the review fixes it is not
+  reliable: the interval includes zero, the dominant tag view goes the
+  other way and one tag view carries the sign. Neither account is
+  identified.
 
 ## Next decisive test
 
-Freeze the reversed direction (smaller caller → more wearer starts) and
-test it on new paired-tag dates, where the caller is another tag's wearer
-with its own IPI and depth, so size and distance can be measured
-separately.
+Do not presume either direction. On new paired-tag dates, the caller is
+another tag's wearer with its own IPI and depth. Size and distance can
+then be measured separately, and the caller's IPI can be read on its own
+tag rather than off-axis. Freeze a two-sided test with first cue per
+wearer coda as the unit.
+
+## Revision
+
+The review of the closely related #386 found three faults in code that
+this result reuses. All three were fixed in both scripts after first
+scoring, so they are **post hoc**. The frozen plan is unchanged. Its
+check 3 ("a wearer coda starting in [C.start, t0]") and its use of the
+computed end are superseded as described here. Development numbers
+after each cumulative step:
+
+| Step | Retained (known) | Larger | Smaller | MH tag-stratified (95%) | Gain | Coef < 0 | Verdict |
+| --- | ---: | ---: | ---: | --- | ---: | ---: | --- |
+| First scored | 307 (304) | 13/52 | 106/252 | −0.185 (−0.477, −0.023) | −0.000030 | 6/6 | fails |
+| 1. Unknown ends | 288 (285) | 11/46 | 98/239 | −0.193 (−0.477, −0.018) | −0.002317 | 6/6 | fails |
+| 2. Wearer coda running through the cue | 272 (269) | 11/41 | 94/228 | −0.144 (−0.477, +0.101) | −0.002601 | 5/6 | fails |
+| 3. Exact IPI band | 272 (269) | 11/41 | 94/228 | −0.144 (−0.477, +0.101) | −0.002601 | 5/6 | fails |
+
+Step 3 changed no label. The gain differs from step 2 only in the
+twelfth decimal place, and the dominant-date gain moved from −0.007997327
+to −0.007997312. Sensitivities: with unknown ends marked only for the
+54-click row (`--end-rule columns`), 285 cases are retained (282
+known), larger 12/46 vs smaller 99/236, MH −0.158 (−0.473, +0.069),
+gain −0.000487, verdict `fails`.
