@@ -50,6 +50,10 @@ def annotations(root, tags):
                 if tag not in tags:
                     continue
                 n = int(r["nClicks"])
+                # Only 103a needs a full timeline from the retagged table.
+                # Some longer calls there outlast its 40 interval columns.
+                if file == ROLES and tag != "103a":
+                    n = min(n, 5)
                 fields = ["TsTo"] + [f"ICI{k}" for k in range(1, n)]
                 ts = tuple(accumulate(round(Decimal(r[k])*SECOND) for k in fields))
                 if file == ROLES:
