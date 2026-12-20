@@ -25,11 +25,35 @@ def ns(t):
     return round(float(t)*S)
 
 
-def records(root, transfer):
+def disputed_rows(stream, details):
+    """Compare day-matched S01 focal series on all tags, before selecting a view."""
+    tags = {tag[:3] for tag in DAYS}
+    groups = defaultdict(list)
+    flagged, links = set(), Counter()
+    for j, r in enumerate(csv.DictReader(stream), 2):
+        tag = r["REC"][2:6]
+        n = int(r["nClicks"])
+        if tag[:3] not in tags or n < 4 or r["Whale"] != "1":
+            continue
+        gaps = [ns(r[f"ICI{k}"]) for k in range(1, n)]
+        group = groups[tag[:3], n]
+        for other, i, prev in group:
+            if other != tag and all(abs(x-y) <= 2_000_000 for x, y in zip(gaps, prev)):
+                flagged.update((i, j))
+                links[tag[:3]] += 1
+                if details:
+                    print("disputed", other, i, tag, j)
+        group.append((tag, j, gaps))
+    print("candidate links", dict(links), "rows", len(flagged))
+    return flagged
+
+
+def records(root, transfer, audit, details):
     files = {path: sha for sha, path in (line.split() for line in
              Path(__file__).with_name("inputs.sha256").read_text().splitlines())}
     files[EXTRA] = "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"
     data = defaultdict(list)
+    flagged = set()
     for name in sorted(files):
         if transfer and not (name == EXTRA or name.startswith("S04/")):
             continue
@@ -51,6 +75,9 @@ def records(root, transfer):
                 data[day, file.stem].append((times[0], j+1, r[1] == 1, times))
         else:
             with file.open(newline="") as stream:
+                if audit and not transfer:
+                    flagged = disputed_rows(stream, details)
+                    stream.seek(0)
                 for j, r in enumerate(csv.DictReader(stream), 2):
                     if name == EXTRA:
                         if r["Tag"] != "sw103a":
@@ -66,7 +93,7 @@ def records(root, transfer):
                     if any(g <= 0 for g in gaps):
                         raise ValueError(f"Nonpositive gap {name} row {j}")
                     data[day, r["REC"]].append((times[0], j, focal, times))
-    return data
+    return data, flagged
 
 
 @dataclass
@@ -80,10 +107,11 @@ class Trial:
     close: bool
 
 
-def trials(root, transfer):
+def trials(root, transfer, audit=False, details=False):
     events, ticks, shifts = [], [], []
     counts = defaultdict(Counter)
-    for (day, rec), calls in sorted(records(root, transfer).items()):
+    data, flagged = records(root, transfer, audit, details)
+    for (day, rec), calls in sorted(data.items()):
         count = counts[day]
         marks = sorted((t, j) for _, j, _, ts in calls for t in ts)
         count.update(records=1, calls=len(calls), clicks=len(marks))
@@ -111,6 +139,15 @@ def trials(root, transfer):
             elif onsets[i+1]-t <= 2*STEP:
                 count["early"] += 1
             else:
+                first = bisect_left(onsets, t-8*S)
+                disputed = [row for _, row, _, _ in b[first:i+2] if row in flagged]
+                if disputed:
+                    reason = ("disputed_endpoints" if j in flagged or b[i+1][1] in flagged
+                              else "disputed_history")
+                    count[reason] += 1
+                    if details:
+                        print("abstain", day, rec, j, b[i+1][1], reason, *disputed)
+                    continue
                 period = t-onsets[i-1]
                 end = onsets[i+1]
                 near = any(0 <= end-x <= 100_000_000 for x in a)
@@ -124,7 +161,7 @@ def trials(root, transfer):
                     n = bisect_right(ts, now)
                     ticks.append((len(events)-1, m-2, t, now, period/S,
                                   min(m*STEP/period, 3), n, (now-ts[n-1])/S,
-                                  i-bisect_left(onsets, t-8*S), int(end-now <= STEP)))
+                                  i-first, int(end-now <= STEP)))
         if len(ticks) > start:
             shifts.append((slice(start, len(ticks)), np.array(a, dtype=np.int64),
                            onsets[0], onsets[-1]))
@@ -266,8 +303,9 @@ if __name__ == "__main__":
     parser.add_argument("root", type=Path)
     parser.add_argument("--details", action="store_true")
     parser.add_argument("--development-only", action="store_true")
+    parser.add_argument("--original", action="store_true", help="replay before cross-tag audit")
     args = parser.parse_args()
-    dev = trials(args.root, False)
+    dev = trials(args.root, False, not args.original, args.details)
     w = evaluate(dev, args.details)
     print("age log odds coefficients", w[-6:, 1])
     if not args.development_only:
