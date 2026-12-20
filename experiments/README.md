@@ -1504,3 +1504,32 @@ rows with prior, other and target CSV line numbers, indicators, forecast
 probabilities, losses and the clarity check. Equal-date loss is 0.167958
 at baseline, 0.168675 with the flag and 0.175879 after rotation.
 No manual labeling is needed.
+
+## Pair distance
+
+[T-PRNUM](../theories/current/pair-range.md) uses the
+[S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV and `DominicaCodas.csv`,
+the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table for date
+lookup and, optionally, eight [S06](../SOURCES.md#s06-depth-and-posture) v2
+depth files (078a, 078c, 090a, 090b, 091a, 091b, 119a, 119b). Every input is
+checked against [pair-range.sha256](pair-range.sha256), with paths relative
+to `$D`. The acoustic part needs only Python 3.11+ and the standard library.
+The depth rival needs SciPy. We used NumPy 2.2.2 and SciPy 1.15.2.
+
+~~~sh
+python3 -I experiments/pair_range.py --selftest
+python3 -I experiments/pair_range.py "$D"
+"$D/listener-env/bin/python" -I experiments/pair_range.py "$D" --depth
+python3 -I experiments/pair_range.py "$D" --speed 1536
+~~~
+
+Expect 368 candidate links on five tag pairs: 152 directed, 51 with role 1 on
+both tags, 111 with role 1 on neither, 21 with a competing click and 33
+outside the ±1.5 s window. They form 18 bouts, 12 qualifying and 6 excluded.
+The score is closing 0, opening 3 and stable 9. With 1536 m/s it is 0, 4 and
+8. The frozen verdict is inconclusive with fewer than six non-stable bouts.
+The two-way bouts give q = 0.37, 1.89 and 2.74 m. The exploratory day fits give
+q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
+of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
+header is row 1), its links in each direction, change, standard error and
+depth separations. No manual steps.

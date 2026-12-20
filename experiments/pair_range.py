@@ -291,11 +291,12 @@ def main():
         print(f"  {key[0]}-{key[1]} candidates {len(kept) + outside} = " +
               " + ".join(f"{v} {k}" for k, v in sorted(c.items())))
     print("  all pairs", sum(total.values()), "=", dict(sorted(total.items())))
-    flagged = sum(c["directed"] + c["role 1 on both"] for c in counts.values())
-    print(f"\n## Cross-view rule: {flagged} role-1 rows appear on another tag the same day; "
-          f"{sum(c['role 1 on both'] for c in counts.values())} carry role 1 on both sides "
-          f"(excluded). The generic block would remove all {total['directed']} directed links, "
-          "which are the measurement here; each is counted once.")
+    both = sum(c["role 1 on both"] for c in counts.values())
+    print(f"\n## Cross-view rule: {total['directed'] + 2 * both} role-1 rows match a row on another tag "
+          f"the same day ({total['directed']} in directed links, {2 * both} in {both} links with role 1 "
+          f"on both sides, excluded). Flagging both sides of every directed link marks "
+          f"{2 * total['directed']} rows; the generic block would remove all {total['directed']} "
+          "directed links, which are the measurement here. Each link is counted once.")
     print("\n## Dates from S01 DominicaCodas via S19A codaNUM2018")
     for tag in sorted({t for k in pairs for t in k}):
         print(f"  {tag}", dict(found[tag]))
