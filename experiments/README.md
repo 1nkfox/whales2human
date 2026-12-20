@@ -329,7 +329,9 @@ S05 gives 319 cases, 33/82 vs 47/237 and a pooled gain of +0.00308. The later
 S01 dates give 93 cases and +0.00573. Add `--details` for one `op` line per
 case. Each line gives the date, recording, the `P_B`, `C_A` and `X_B` rows
 (one-based with header), the cue, the future placebo, the outcome and the
-baseline features. No manual decisions.
+baseline features. No manual decisions. After review, both codas of every
+transition in the two history-rate features must have ended by `X_B` minus
+the margin. No case changed, so all of the expected values above still hold.
 
 ## Contributions
 

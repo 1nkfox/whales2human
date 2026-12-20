@@ -76,8 +76,11 @@ def haifa(root):
     return recs
 
 
-def rate(pairs, t0, t1, sec):
-    s = [ctype(a, sec) != ctype(b, sec) for a, b in pairs if t0 <= b.start < t1]
+def rate(pairs, t0, t1, sec, cutoff):
+    """Switch rate over pairs whose later coda starts in [t0, t1). Both codas must have
+    ended by the availability cutoff (X_B start minus margin), so no unfinished coda counts."""
+    s = [ctype(a, sec) != ctype(b, sec) for a, b in pairs
+         if t0 <= b.start < t1 and max(a.end, b.end) <= cutoff]
     return (sum(s) + 0.5) / (len(s) + 1)
 
 
@@ -134,8 +137,8 @@ def opportunities(recs, secondary=False, margin=0.5):
             out.append(dict(
                 group=key[0], date=key[1], rec=key[2], rows=(pb.row, ca.row, x.row),
                 y=float(t(x) != t(pb)), cue=float(t(ca) != t(pa)), future=fut,
-                f=[bprev, rate(pairs[x.role], x.start - 120, x.start, secondary),
-                   rate(others, ca.start - 120, ca.start, secondary),
+                f=[bprev, rate(pairs[x.role], x.start - 120, x.start, secondary, x.start - margin),
+                   rate(others, ca.start - 120, ca.start, secondary, x.start - margin),
                    math.log(x.start - pb.start), float(t(ca) == t(pb)), float(t(pa) == t(pb))]))
     return out, abst
 

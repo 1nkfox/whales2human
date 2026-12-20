@@ -118,6 +118,19 @@ The logistic gains were not reimplemented.
   contribute fewer than 35 cases each.
 - A modest true effect, as hinted at the birth encounter, is not excluded.
 
+## Corrections after review
+
+- **History rates used only finished codas only by luck.** The two
+  switch-rate features selected transitions by start time alone. A long
+  other-role coda that started before `C_A` but was still going on when `X_B`
+  started would have been counted with its final type. That breaks the plan's
+  rule that only codas ending at least 0.5 s before `X_B` are used. Both
+  codas of every counted transition must now have ended by that cutoff. No
+  development, transfer or sensitivity case contained such a coda. Every
+  feature value, and every number on this page, is unchanged. A synthetic
+  timeline shows that the fix matters: the old code gave 0.833 and the
+  corrected code gives 0.75.
+
 ## Next decisive test
 
 Use new encounters with independently localized callers, for example other
