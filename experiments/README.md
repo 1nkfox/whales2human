@@ -108,6 +108,41 @@ python3 -I experiments/paired_starts.py
 
 The script rotates outcomes cyclically within each recording, preserving their order. Expect **3/4 versus 0/15**, a mean of 0.98 among the four under rotation, and **3/8** at 300 ms. The rotation replay takes the acoustic analysis as input. A new interpretation of the tracks should preserve the original scoring alongside the proposed change.
 
+## Overlapping endings
+
+[T-50](../theories/current/offset.md) · [forecast plan](offset-plan.md) ·
+[later control](offset-check.md) · [analysis](offset.py). Use the
+[S01 dialogue file](#start-with-one-file) and [S06 pressure files](#dive-forecasts)
+for sw14_106a, 114b, 119a and sw15_061b, 078a, 085a, 090a. Use the
+[manifest](inputs.sha256) filenames ending in `prh10.mat`. The script
+checks original bytes, assigns row numbers with the CSV header as 1 and
+needs no hand labels. Tested with Python 3.12.16.
+
+```sh
+D="$HOME/whales2human-inputs"
+python3 -m venv .venv
+.venv/bin/python -m pip install numpy==2.3.5 scipy==1.17.0
+.venv/bin/python -I experiments/offset.py "$D" --details
+```
+
+Expect **179 scored on seven dates**, 112 smaller errors, 67 larger.
+Equal-date absolute error is 50.75089 vs 49.59160 ms, swap tail .162,
+gain with prior movement −1.39309 ms. The post hoc B lookup alone gives
+43.92343 ms. The details list every pair, A1 minus B1, B3 minus A2,
+predicted and actual A durations, actual time left in B, both forecasts
+and reduction in error (all ms). The last columns flag an endpoint
+clear of other marks within 8 ms and name the B row paired for swaps.
+
+An independent recount used decimal timestamps and enumerated all A
+partners per B row in each REC. To check the regressions, append one row
+per slope to the standardized design with a single √10 in its column, a
+zero intercept entry and target zero. Solve ordinary least squares. This
+recovered every pair and matched all displayed primary forecasts and
+gains within 0.0000005 ms. Separate calculations also recovered the
+motion scores and direct B lookup. Truncating each REC at B3 preserved
+all 966 eligibility decisions and the selected prefix features. These
+are computation checks on the same dates.
+
 ## Fourth click
 
 [W04](../discoveries/fourth-click.md) comes with [counts by source and day](fourth-by-day.csv). Each row records the number of sharp and mild openings, the number in each group reaching seven, the matched subset and its reference. The reference is stored in sixths because a case can have one, two or three comparison calls. Divide the sum of `expected_sixths` by six.
@@ -254,40 +289,48 @@ Expect 72 pairs, four close forecasts at 26.455 ms MAE before and
 after shifting, 26/30 wider forecasts scored. Zero pairs on the other
 dates or with reversed channels.
 
-## Overlapping endings
+## Bottom pressure test
 
-[T-50](../theories/current/offset.md) · [forecast plan](offset-plan.md) ·
-[later control](offset-check.md) · [analysis](offset.py). Use the
-[S01 dialogue file](#start-with-one-file) and [S06 pressure files](#dive-forecasts)
-for sw14_106a, 114b, 119a and sw15_061b, 078a, 085a, 090a. Use the
-[manifest](inputs.sha256) filenames ending in `prh10.mat`. The script
-checks original bytes, assigns row numbers with the CSV header as 1 and
-needs no hand labels. Tested with Python 3.12.16.
+[Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).
+Use [S09](../SOURCES.md#s09-whalesonic). Set `D` to an empty directory
+outside the checkout. The ten original FLACs use about 3.1 GiB.
+Skip the downloads if the files and `channels.yaml` are already
+there. The optional [buoy check](bottom_buoys.py) uses public byte
+ranges via curl. Omit `--remote` to read the original HDF5 in `D`.
+Python 3.14.8, libsndfile 1.2.2. All sample hashes are checked.
 
 ```sh
-D="$HOME/whales2human-inputs"
-python3 -m venv .venv
-.venv/bin/python -m pip install numpy==2.3.5 scipy==1.17.0
-.venv/bin/python -I experiments/offset.py "$D" --details
+python3 -m venv "$D/bottom-env"
+P="$D/bottom-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0 h5py==3.16.0
+url=https://libdrive.ethz.ch/public.php/dav/files/teraP2NGnZWWSAi/BottomHydrophones
+while read -r hash file; do
+  curl -fLsS --retry 2 "$url/flac/$file" -o "$D/$file" || exit 1
+done < experiments/bottom-pressure.sha256
+curl -fLsS "$url/channels.yaml" -o "$D/channels.yaml"
+"$P" -I experiments/bottom_pressure.py "$D" --transfer --details --audit
+"$P" -I experiments/bottom_pressure.py "$D" --next --details --audit
+"$P" -I experiments/bottom_pressure.py "$D" --extra --details --audit
+"$P" -I experiments/bottom_buoys.py "$D" --remote --bounds
 ```
 
-Expect **179 scored on seven dates**, 112 smaller errors, 67 larger.
-Equal-date absolute error is 50.75089 vs 49.59160 ms, swap tail .162,
-gain with prior movement −1.39309 ms. The post hoc B lookup alone gives
-43.92343 ms. The details list every pair, A1 minus B1, B3 minus A2,
-predicted and actual A durations, actual time left in B, both forecasts
-and reduction in error (all ms). The last columns flag an endpoint
-clear of other marks within 8 ms and name the B row paired for swaps.
+The first command includes development. Expect 27/32 transfer
+forecasts verified, 20/26 on the next file and 43/55 on extra
+dates. The December 19 gain flips from +.001111 to −.006296
+under the alternative pulse check. Zero of four buoys corroborate
+the candidate. No manual pulse decisions needed for replay.
 
-An independent recount used decimal timestamps and enumerated all A
-partners per B row in each REC. To check the regressions, append one row
-per slope to the standardized design with a single √10 in its column, a
-zero intercept entry and target zero. Solve ordinary least squares. This
-recovered every pair and matched all displayed primary forecasts and
-gains within 0.0000005 ms. Separate calculations also recovered the
-motion scores and direct B lookup. Truncating each REC at B3 preserved
-all 966 eligibility decisions and the selected prefix features. These
-are computation checks on the same dates.
+Trial lines give day (`next` means December 19 at 22:10), A and B
+path IDs, three A and three B arrival times, B period, number of
+sensors showing a rise on A, B and earlier A, baseline probability,
+status and observed gap (zero for missing). Times and gaps use
+50 kHz ticks from file start. The audit prints B reference time,
+candidate triplet, shifted sensor offset in ms in the shift field,
+timing errors and waveform correlations. On a `supported` line the
+shift follows the B reference tick and error is in ticks. Rejected
+peaks name the sensor, tick, RMS/background ratio and competing
+peak offset. Buoy lookup uses Tetra-A at 100 kHz on each recorder
+from 852 to 874 seconds, hashing little-endian float32 bytes.
 
 ## Spectral entry test
 
@@ -298,6 +341,17 @@ files for 14_114b, 14_119b, 15_061b, 15_078a, 15_085a, 15_090a and
 16_103a. Download the [S19A](../SOURCES.md#s19a-retagged-deployment)
 and [S58B](../SOURCES.md#s58b-spectral-labels) tables as follows.
 All inputs are SHA-256 checked. Tested on Python 3.14.8.
+
+## Paired opening test
+
+[Plan](paired-opening-plan.md) · [analysis](paired_opening.py) · [results](../theories/current/paired-opening.md).
+Use an external directory `D` with [S01](#start-with-one-file) and
+the 27 [S04](#other-recordings) sheets above. Put the [S19A](../SOURCES.md#s19a-retagged-deployment)
+file directly in `D`. For the second run add [S05](#other-recordings)
+and copy the 33 paired [S62R](../SOURCES.md#s62r-remote-codas) original
+WAV and XLS files to `$D/Remote`. Use the source files without spreadsheet
+conversion or renaming. See the [additional checksums](paired-opening.sha256).
+Tested with Python 3.14.8 and libsndfile 1.2.2.
 
 ```sh
 f=dswp-2014-2016-retagged-maor-2025.csv
@@ -317,6 +371,22 @@ and +.001589. Each trial line reports tag, recording, S19A rows
 (count the header), manual and automatic categories, type, seconds
 from anchor end to next start, observed switch, baseline and updated
 probabilities and Brier saving.
+
+python3 -m venv "$D/paired-env"
+P="$D/paired-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0 xlrd==2.0.2
+"$P" -I experiments/paired_opening.py "$D" --details
+"$P" -I experiments/paired_opening.py "$D" --anonymous --details
+```
+
+Expect 174 development and 75 transfer pairs, savings −.004097 and
++.000627. The second run gives 23 and 213 remote pairs with two and
+34 waveform passes respectively, and 2,203 birth pairs. Trial rows
+give day, recording, A and B rows (one-based including any header),
+roles (1 wearer, 0 pooled others, −1 unknown), lag, A and B gaps
+in seconds, baseline and updated quick probabilities, and Brier
+saving. Audio rows give recording, row pair, minimum within-series
+and maximum between-series correlations. Remote sheets have no header.
 
 ## Contributions
 

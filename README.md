@@ -38,7 +38,7 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/)
 
-*Reviewed 2026-12-20 in [#58](https://github.com/DenisSergeevitch/whales2human/pull/58). No discovery changed. The [spectral forecast](theories/current/spectral-entry.md) had no manual labels on its transfer date. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
+*Reviewed 2026-12-20 in [#70](https://github.com/DenisSergeevitch/whales2human/pull/70). No discovery changed. Two apparent [sonar breaks](theories/current/bottom-pressure.md) depend on which pulse is counted. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
 
 *Reviewed 2026-12-20 in [PR #50](https://github.com/DenisSergeevitch/whales2human/pull/50). The [forecast for overlapping endings](theories/current/offset.md) leaves all four launch findings unchanged.*
 
