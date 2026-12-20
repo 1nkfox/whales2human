@@ -208,6 +208,33 @@ def diagnostics(train, r):
     summary("Omit B strokes from C and F", forecast(r, logistic(train, H), no_strokes))
 
 
+def reuse_audit(tracks, r):
+    """Post hoc. A lone positive can occupy both sides of adjacent forecasts."""
+    positive = r.a2.where(r.order == 1, r.a1)
+    twice = positive.duplicated(keep=False)
+    print(r.groupby([twice.rename("reused"), "order"]).y.agg(["size", "sum"]))
+    assert not r.loc[twice & (r.order == 1), "y"].any()
+    summary("First use only", r[~positive.duplicated()])
+    summary("Without 9", r[r.group != 9])
+    print("Pooled minutes", r[["C", "F", "gain"]].mean().to_dict())
+    print("Fraction of net loss from 9", r.loc[r.group == 9, "gain"].mean()
+          / r.groupby("group").gain.mean().sum())
+    print("At 0.5, positive forecasts", (r[["p_C", "p_F"]] >= 0.5).sum().to_dict())
+
+    # Of the 01s, how many could supply a 10 next? For diagnosis only.
+    following = pd.concat(tracks.values()).set_index("row")
+    recent = r[r.order == 1]
+    a = following.loc[recent.a2 + 1]
+    assert (a.tag.to_numpy() == recent.A.to_numpy()).all()
+    assert (a.time.to_numpy() == recent.anchor.to_numpy()).all()
+    isolated = recent[(a.ok & a.buzz.eq(0)).to_numpy()]
+    print("01 with subsequent A zero", len(isolated), "departures", isolated.y.sum(),
+          "B too deep", (isolated.after > 10).sum(),
+          "B still shallow but deepening too fast",
+          ((isolated.after <= 10) & (isolated.after - isolated.depth > 2)).sum(),
+          "used again", twice.loc[isolated.index].sum())
+
+
 def challenge(tracks, r, h, c):
     rotations(r)
     for key in ["group", "spell"]:
@@ -243,6 +270,7 @@ def main():
         describe(r, args.details)
         challenge(tracks, r, h, c)
         diagnostics(train, r)
+        reuse_audit(tracks, r)
     else:
         print("In sample only")
         r = forecast(train, h, c)
