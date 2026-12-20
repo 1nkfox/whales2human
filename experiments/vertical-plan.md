@@ -56,3 +56,47 @@ of a second sample from dividing the recording.
 ```sh
 python3 -I experiments/vertical.py "$D" --details
 ```
+
+## Pulse audit and detector freeze before pairing
+
+Inspection of individual pressure peaks in odd files 1–17 found
+channel 2 mostly zero. Four usable channels remain (1, 3, 4, 5).
+There is a physical concern before pairing. In file 009 at 50.56164 s
+on channel 3, strong, similar pulses arrived at about +45.10, −12.82,
++15.88 ms on 1, 4 and 5. Span 57.92 ms exceeds 80 m divided by
+the paper's nominal 1536 m/s. File 003 at 46.57079 s gave 56.83 ms.
+Rivals include surface copies, channel offsets and a wrong assignment.
+A high waveform correlation alone is insufficient. No channel order
+by depth assumed. No train pairs scored.
+
+1. Audit raw nonzero samples on every channel. Filter 3–20 kHz,
+   retain one in four samples (72 kHz). On channel 3 take 0.3 ms
+   RMS peaks separated by ≥4 ms and ≥10 times the local half-second
+   median. At each other active sensor take the strongest absolute
+   normalized waveform correlation across ±65 ms around the peak
+   among 1.25 ms windows with RMS ≥20% of reference, accounting for
+   possible polarity inversions. Require ≥.75 on all and reject any
+   alternative ≥.70 separated by >1 ms. Record spans **before** the
+   physical veto. Show the largest unambiguous spans, count above
+   80/1536 s and challenge with 80/1400 s and 1 ms total slack.
+   Test whether direct paths could fit *any* four of five nominal
+   positions at 20 m spacing by pairwise bounds plus the slack.
+   This is a necessary check only. Inspect original samples at full
+   rate with a different filter and method.
+2. Keep matches passing nominal bounds. Reject pulses sharing a
+   hydrophone peak within 1 ms. Group chronologically by delays
+   relative to channel 3 within 1 ms per channel of the preceding
+   pulse, same polarity signature and reference gaps 50–350 ms.
+   Require ≥3. Reject branching sequences, any nearby strong
+   continuation on the same path in the 350 ms before start (including
+   unmatched-by-geometry candidates), and competing matches. Exclude
+   series near edges as above. Count all exclusions.
+3. Pair adjacent starts within file. Require ≥3 ms difference on
+   at least one relative delay, no shared arrivals and no three pulses
+   aligned between series within 2 ms of a constant shift. Score near
+   and farther groups. Rotate each eligible series onset independently
+   over [1,58) s in its file, keeping gaps and path signatures, 999
+   draws seed 43. Report the mean count of close contradictions.
+   A direct-path claim requires clear evidence against reflections,
+   channel offsets and mismatches. Otherwise limit the result to
+   the measured margins or the assignment failure.
