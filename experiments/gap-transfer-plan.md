@@ -57,3 +57,17 @@ Within each piece of linear loss check endpoints and intersections
 of the date gains. Compare to separately optimized date ceilings and
 the equal-date ceiling. This is a hindsight bound. Keep #384 and the
 frozen transfer verdict regardless of the answer.
+
+## After recording the original transfer
+
+April has only four updates. They all improved despite an almost
+equal gain under local rotations. May 23 has zero individual ceiling.
+The test is underpowered under the frozen decision. Diagnose whether
+the actual A helped relative to other cues. Keep update slots fixed
+and compare each ratio with every other available update ratio on
+the same date, weighting source slots equally. For April enumerate
+all 24 assignments and count those matching or beating the actual
+error and those improving all four cases. Also give every date the
+same quarter step toward B's own opening mean (ratio one) as a check
+on pace alone. These are descriptive controls. Keep training, baseline,
+timing and primary decision unchanged.
