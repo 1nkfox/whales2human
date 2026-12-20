@@ -1,0 +1,84 @@
+# Does the depth of another whale's feeding clicks predict a new buzz?
+
+@Waland2 with OpenAI Codex · Exploratory follow-up to
+[T-95](../theories/failed/shared-foraging.md),
+[#160](https://github.com/DenisSergeevitch/whales2human/pull/160)
+and [#163](https://github.com/DenisSergeevitch/whales2human/pull/163).
+Their results, other public PRs and input documentation, column names,
+session and tag labels seen. No joined windows or scores inspected.
+Reuse of known encounters. No untouched biological replication.
+
+## Prediction at B's minute boundary t
+
+A's rapid terminal click series can mark a depth with feeding opportunities.
+If B reaches a depth where A recently buzzed more than elsewhere on A's
+path, raise the probability that B starts a buzz during [t, t + 60 s).
+A shared prey layer or similar dive phases could do this without communication.
+Test the placement of A's marks given its activity and path. Earlier work
+forecast from recent activity or moved B's predicted depth toward A.
+
+- Train on [Isojunno 2020, S148M](../SOURCES.md#s148m-norwegian-minute-records)
+  Baseline minutes from 199a/b/c (2005) and 182a/b and 186a/b (2017).
+  In the trio use the next tag cyclically as A for each B (a → b → c → a).
+  Develop by leaving one deployment group out. Freeze, refit all three
+  and score once on [Wensveen et al. 2025](https://doi.org/10.1016/j.marpolbul.2025.117742)
+  [S160W](https://github.com/PaulWens/sperm-whale-RL-v-Distance/tree/0a36e4c7cccc514bf19796b3ae5f087bda9d4904)
+  fitBool_baseline, 241a/b, 244a with 245a, 255b/c and 259a/b (2019).
+  Use both directions in pairs. Keep each experiment intact across midnight.
+  Use the field teams' distinct wearers and marked starts (nBUZZ > 0 or
+  BUZZ_pres), excluding double deployments per
+  [#164](https://github.com/DenisSergeevitch/whales2human/pull/164).
+- One opportunity per B minute at ≥100 m with ten prior complete minutes,
+  no start marked in the last two, and an explicit outcome. New starts
+  only. A continuing pursuit is possible. Require 20 consecutive A minutes
+  ending 60 to <120 s before t by archive timestamps. Require baseline,
+  finite depths at bin starts, completed stroke and start histories.
+  Never infer zeros across gaps. Abstain if A has all or no minutes marked.
+  A's minute depth is a proxy. No range, verified direct path, audibility
+  or waveform check. The gap reduces clock and simultaneous-click risk.
+- For each A minute let K = 1 / (1 + ((depth A − current depth B)/100 m)²).
+  C is mean K in A's marked minutes minus mean K in A's unmarked minutes.
+  The broad scale allows movement within a minute. For full contrast +1
+  double B's odds, i.e. add log(2) × C to the context log odds.
+- Fit logistic regression with training-only standardization and ridge
+  penalty 5 × sum of squared slopes added to summed natural log loss.
+  B alone uses depth, its square, signed and absolute recent motion,
+  strokes and start history. Context adds A's movement, strokes, activity
+  and depth proximity including totals by five-minute block. Freeze
+  exact columns in code before scoring. No retrospective state estimates.
+
+## Try to defeat it
+
+Average log loss per B minute, then equally by experiment. Require ≥50
+forecasts, ≥5 starts and both signs of C on at least three test experiments,
+else inconclusive. Require ≥1% lower loss than context and B alone, a gain
+over context on ≥3 experiments and after each experiment deletion.
+A loss or missing the size or consistency target with support retires
+this fixed prediction here. A gain failing controls remains inconclusive.
+
+1. Rotate A's 20 start flags against its own path at every offset, holding
+   the baseline fixed. Apply one offset per experiment across overlapping
+   windows and both directions, enumerate all combinations. Require ≤5%
+   at least as good as aligned. Diagnostic reference, not independent trials.
+2. A depth preference alone could create alignment. Assign the same number
+   of flags to A's deepest minutes first (earlier first for ties). Require
+   real placement to beat this decoy. Report a five-minute B gap, A's ending
+   depth instead of opening depth and a one-minute older A window.
+3. Bound possible improvements by minimizing log loss over every nonnegative
+   common weight on C with hindsight. Report individual misses and repeat
+   the main count and score with an independent implementation.
+
+Run from root with Python 3.14, rdata 1.1.0, NumPy 2.5.5 and SciPy 1.18.1.
+Keep both original files outside the checkout in D. Check hashes before
+reading. No supplied analysis code runs.
+
+```sh
+python -I experiments/buzz_locality.py "$D"
+python -I experiments/buzz_locality.py "$D" --transfer --details
+```
+
+Print sequential exclusions, starts / forecasts, scores and controls by
+group, and with --details every B row, A window, outcome, contrast,
+predictions and loss change. Stop after this test and its challenges.
+A new test of reception needs synchronized pairs, measured prey and
+buzz arrivals on the second tag.
