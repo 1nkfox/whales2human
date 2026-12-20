@@ -152,3 +152,30 @@ These are retrospective attribution checks. Repeat evaluation on windows
 with no flagged history. A synthetic 178° to −176° turn via −179° and
 back measured 12° at both sampling rates. Changing all future headings
 did not alter the histories.
+
+## After development, before opening later outcomes
+
+At `b635b2c` adding order cost .00099938 on 576 opportunities
+over seven dates. It saved .00866543 **before** the caller began.
+Keep the failure and the much stronger backwards control. Of 468
+resolved orders, 448 were 12. The injection saved .00333906.
+
+Two diagnostic questions on development, no change to the verdict.
+
+1. Could one date or recording explain the backwards result? Report
+   the contributions and delete each date with refits, then exclude
+   the single most favorable recording from evaluation. Also check
+   windows with no earlier marked start during that earlier outcome.
+   Treat any remaining association as retrospective.
+2. Can order be separated from uneven spacing? Tabulate forecasts
+   outside the 12/unresolved majority. Duplicate the resolved flag
+   in place of the score (a ridge penalty check). Also condition on
+   the resolved flag by subtracting the order-12 weight from every
+   resolved score before standardizing. This is the same linear
+   information with a different penalty. Check whether the positive
+   control still works with a smaller 20% injection. No search
+   over rules, windows or thresholds.
+
+Before later evaluation, independently rebuild eligibility, orders,
+turns and forecasts from the original files. Keep 103a separate from
+the six spent days. Record both directions of any discrepancy.
