@@ -100,3 +100,8 @@ for both clocks. These dates were already used in #138 and
 There is no fitted model or new replication. This decomposition does
 not test whether a forecast improves beyond B's history. A new test
 needs independently assigned sources and coverage through the window.
+
+[Independent replay by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/213#issuecomment-7893576610)
+at 2cce0bd verified the input hashes and recovered all 107 hits,
+the 35.8% adjacent share and the 52.5% end-clock sensitivity on
+the same recordings.
