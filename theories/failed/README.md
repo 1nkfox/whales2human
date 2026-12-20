@@ -22,5 +22,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T01 · Follow the buzz depth](buzz-depth.md) | Error rose by 2.85 m on one day. | Keep the opposite result on the smallest recipient sample. |
 | [T-108 · Another entry predicts an early start](early-entry.md) | Brier error rose on six of seven development dates. Two qualifying transfer entries had uncertain sources. | Fix the horizon on the recipient’s clock and check assignment against timing-only labels. |
 | [T-117 · Another role comes in next](azores-turn.md) | The switch rule lost on nine Caribbean dates and on 21 Azores transitions. | Check pooled roles and long runs before attributing a turn to another animal. |
+| [T-199 Trio choice](trio-choice.md) | A 10 m advantage for the nearer companion raised error on both dates. | Measure horizontal separation and prey layers. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

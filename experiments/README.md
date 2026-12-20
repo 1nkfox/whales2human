@@ -826,3 +826,31 @@ metres. Positive gain favors the buzz adjustment.
 
 For the [hour check](../theories/failed/buzz-depth.md#hour-labels), append --minus-two-hours
 to the buzz_depth.py command. Only hour labels should change.
+
+## T-199 Trio choice
+
+Use a Python environment with NumPy, Pillow and pypdf (tested with
+Python 3.14, NumPy 2.4.6, Pillow 13.0.0 and pypdf 6.19.0). Store the
+[S23 CSV](../SOURCES.md#s23-norway-sonar-states) and
+[S174G report](../SOURCES.md#s174g-gulf-trio) outside the repository.
+
+```sh
+curl -fLsS https://zenodo.org/records/5014421/files/spermwhale_sonar_state_series.csv -o ../norway.csv
+curl -fLsS https://www.govinfo.gov/content/pkg/GOVPUB-I-655edc11032789b4b456bbb93b8fd9d6/pdf/GOVPUB-I-655edc11032789b4b456bbb93b8fd9d6.pdf -o ../swss.pdf
+python experiments/trio_choice.py ../norway.csv ../swss.pdf --rows
+```
+
+The script checks the CSV and raw Im12 hashes. The same JPEG stream
+from PDF page 128 can replace the PDF with a .jpg suffix. Use get_data()
+on the Im12 XObject without re-encoding it. No manual mark selection.
+Read the [plan](trio-choice-plan.md) and [result](../theories/failed/trio-choice.md).
+
+Each row shows source and cue locator, nearer then farther tag and
+starting locator, flag, projected and observed closure contrasts and
+absolute error saved in metres. Locators are CSV lines including header
+or plot minutes after midnight. Summary rows give label (or mark shift
+in minutes and prior-motion filter), trials, marked count, mean absolute
+errors for motion, update, unconditional update and rotation, then
+marked wins and losses. Expect 368 trials in Norway and 378 in the Gulf,
+with error rising by 0.162 and 0.857 m. The strict symbol repeat prints
+its own Gulf rows.
