@@ -48,3 +48,25 @@ necessary conditions separately. Never combine dates into one pair.
   on marks, then marks shifted by ±5 minutes. These are descriptive
   checks of timing and coverage only. One encounter per date, no
   model selection, pooling or claims of hearing. Recount from source.
+
+## After checking clocks, before the movement screen
+
+Fig. 1 continuous traces match 115a and 133b. On 115a the first-half
+integer offset is about 10 s and the second-half raw depth error is
+about 2.3 m. Allow an affine depth calibration on the first half as
+a diagnostic only. Keep the original pressure readings for every
+decision. Use the integer offset with minimum raw first-half absolute
+error over 0–3500 s as in #305. Require <5 m mean error on the later
+vertices and a worse first-half fit for every alternative >60 s away.
+Vary April times ±20 s as well. Use 109 s between May files as in
+#305 after checking the nine S19A matches. These are retrospective
+clock checks. The small plots alone can give different alignments.
+
+In Fig. 3m–p use the earliest blue dot centre in each cluster (split
+at gaps >2 s). Require a blue observation in i–l within 2 s of the
+cluster. Zoom time zero is the first coloured search strip in the
+dive, including red. The last dots agree with the end of the strip
+series to within 1 s. Check the hand-drawn connectors separately.
+For May compare each symbol with the two blue J strips, checking
+adult depth residuals as in #305. Record proxy controls and screen
+failures even if no mark can be verified on both tags.
