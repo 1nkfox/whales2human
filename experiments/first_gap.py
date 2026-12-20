@@ -24,6 +24,9 @@ class Train(NamedTuple):
     def clean(self):
         return self.end > self.start and 0 < self.count*1000/(self.end-self.start) < 5
 
+    def contained(self):
+        return self.count >= 2 and round(self.gap*1000000) <= (self.end-self.start)*1000
+
 
 class Trial(NamedTuple):
     tag: str
@@ -140,11 +143,47 @@ def report(label, rows):
           *(round(mean(v)*1000, 6) for v in zip(*errors)))
 
 
+def audit(path):
+    """Count reported gaps that cannot fit between the audited boundaries."""
+    raw, distinct = Counter(), Counter()
+    seen = set()
+    examples = []
+    with path.open(encoding="utf8") as f:
+        for r in csv.DictReader(f):
+            if r["label"] != "RC":
+                continue
+            key = tuple(r[k] for k in ("ind", "sfromtot", "duration", "ClickN", "ICI_first"))
+            flags = ["RC"]
+            if r["ICI_first"] not in ("NA", "") and float(r["ICI_first"]) > 0:
+                flags.append("gap")
+                excess = round(1e6*float(r["ICI_first"]))-round(1e6*float(r["duration"]))
+                if float(r["ClickN"]) < 2:
+                    flags.append("under two")
+                if excess > 0:
+                    flags.append("long")
+                if excess > 200000:
+                    flags.append("over margin")
+                    examples.append((excess, r["ind"], r[""]))
+            raw.update(flags)
+            if key not in seen:
+                distinct.update(flags)
+                seen.add(key)
+    print("archive", raw, distinct, "largest excess us", max(examples, default=None))
+
+
 def main(path):
     trains, repeated = read(path)
+    audit(path)
+    lookup = {x.key: x for seq in trains.values() for x in seq}
     for day in SPAN:
         rows = select(day, trains)
         report(day, rows)
+        report("target contained", [r for r in rows if r.b.contained()])
+        report("all contained", [r for r in rows if all(lookup[k].contained() for k in r.keys)])
+        for role, keys in (("B", slice(0, 3)), ("A", slice(3, 7))):
+            print(day, role, "past decision", sum(any(
+                lookup[k].start+round(1000*lookup[k].gap) > r.b.start
+                for k in r.keys[keys]) for r in rows))
         report("no duplicates", [r for r in rows if repeated.isdisjoint(r.keys)])
         for k in "ab":
             report(day+k, [r for r in rows if r.tag.endswith(k)])
