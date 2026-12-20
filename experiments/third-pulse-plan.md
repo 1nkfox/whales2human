@@ -61,3 +61,15 @@ directions and measured orientation. Require the excess over rotations
 on each receiver and stability when removing one encounter. Discordant
 views would undermine a common emitted pattern. Insufficient paired
 coverage leaves that question open. Multiple views count once.
+
+## Secondary diagnostic after the first replay
+
+The original fixed measurement gave 23/28 vs 11.43 rotations on sw140b.
+The sole usable sw143a example showed an extreme +43.29 dB first
+margin. The broader sample may include imprecise marks. Keep all scores
+above. On the same eligible sevens, move all three windows together by
+the offset of the highest-energy 0.5 ms block centered within ±0.5 ms
+of the mark (earliest tie). Recompute 3/1 and the rotation comparison.
+Loss of the excess would implicate alignment. Also report absolute
+first and third window margins at the original marks, since changes
+in either window can drive the ratio. These are descriptive checks.
