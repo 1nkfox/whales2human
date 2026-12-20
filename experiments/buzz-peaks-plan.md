@@ -120,3 +120,18 @@ times the second. A nonpositive first mean would exclude a gain for
 **any** positive k on that day under this linear rule. Report clipping,
 and show the clipped forecast with the fitted sign reflected as a
 separate check. No fitting on test outcomes or additional candidate.
+
+## After scoring both dates at 604fecc
+
+The locked run gave .02197680 → .02200525 and .01189250 → .01189227.
+The unclipped diagnostic gave opposite signs. The ≥30 s P buffer
+subset gained .00001233 overall. All encounters are now used.
+
+One remaining objection is that the quadratic check ignores clipping.
+Bound how much any **single scalar** adjustment to the frozen context
+forecast along R could help on each date, even with hindsight. Include
+both signs and clipping to [0,1]. Check every clipping breakpoint and
+the minimum of the quadratic loss on each interval. Repeat for the
+planned ≥30 s P buffer subset where both estimates improved. These
+are optimistic bounds on the observed sample only. Do not select or
+recommend a new coefficient from these outcomes.
