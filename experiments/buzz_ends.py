@@ -89,7 +89,7 @@ def decisions(day, marks, bins, shift=0):
     return rows, count
 
 
-def score(rows, extra=None, verbose=False):
+def score(rows, extra=None, verbose=False, details=False):
     groups = defaultdict(list)
     for r in rows:
         x = getattr(r, extra) if extra else 0
@@ -107,6 +107,11 @@ def score(rows, extra=None, verbose=False):
         pairs += n[0]*n[1]
         ties += h[0]*h[1] + (n[0]-h[0])*(n[1]-h[1])
         matched.extend(group)
+        if details:
+            for p in group:
+                for q in group:
+                    if p.cue and not q.cue and p.hit != q.hit:
+                        print("discordant", p.b, p.a, q.b, q.a, p.age, int(p.hit))
         w = n[0]*n[1]/len(group)
         weight += w
         for c in (0, 1):
@@ -121,6 +126,25 @@ def score(rows, extra=None, verbose=False):
             p[1], p[0], round((num[1]-num[0])/weight, 8) if weight else None)
 
 
+def clock_grid(day, marks, bins):
+    for k in ORIGIN:
+        if not k.startswith(day):
+            continue
+        values = {}
+        for d in range(-1000, 1001, 100):
+            moved = dict(marks)
+            moved[k] = [(s+d, e+d, b) for s, e, b in marks[k]]
+            grid = dict(bins)
+            grid[k] = {u+d: v for u, v in bins[k].items()}
+            diff = score(decisions(day, moved, grid)[0])[-1]
+            if diff is not None:
+                values[d] = diff
+        nearest = min((abs(d) for d in values if values[d] < 0), default=None)
+        print("clock", k, len(values), min(values.values(), default=None),
+              max(values.values(), default=None),
+              [(d, v) for d, v in values.items() if abs(d) == nearest and v < 0])
+
+
 if __name__ == "__main__":
     data = read(Path(sys.argv[1]))
     for day in SPAN:
@@ -129,7 +153,7 @@ if __name__ == "__main__":
         if "--rows" in sys.argv:
             for r in rows:
                 print("row", *r)
-        print(day, "primary", *score(rows, verbose=True))
+        print(day, "primary", *score(rows, verbose=True, details="--rows" in sys.argv))
         for extra in ("decline", "band"):
             print(day, extra, "missing", sum(getattr(r, extra) is None for r in rows),
                   *score(rows, extra))
@@ -141,3 +165,4 @@ if __name__ == "__main__":
         valid = [x for x in drops if x is not None]
         print(day, "drop", len(valid), len(drops), min(valid, default=None),
               max(valid, default=None))
+        clock_grid(day, *data)
