@@ -98,16 +98,23 @@ def score(key, calls, details):
                 right = bisect_right(starts, a.end+3.5)
                 for t, _, row in shifted[left:right]:
                     label, first = classify(events, times, a.start, t, a.role, b)
+                    # Starts up to and including the last click are already known.
+                    after = events[bisect_right(times, a.end):bisect_left(times, t)]
+                    single = bisect_right(times, t)-bisect_left(times, t) == 1
+                    next_end = single and not after
+                    first_end = single and all(role != b for _, role, _ in after)
                     prefix = "obs" if k < 0 else "rot"
                     for subset in ("all", "full") if a.end+3.5 <= last else ("all",):
                         for item in ("total", label):
                             result[subset, prefix, item] += 1
                         result[subset, prefix, "first"] += int(first)
+                        result[subset, prefix, "next_end"] += int(next_end)
+                        result[subset, prefix, "first_end"] += int(first_end)
                     if k < 0:
                         unique.add(row)
                         if details:
                             print("hit", *key, a.row, row, a.role, b, round(t-a.end, 6),
-                                  label, int(first), int(a.end+3.5 <= last))
+                                  label, int(first), int(a.end+3.5 <= last), int(next_end), int(first_end))
     result["unique"] = len(unique)
     return result
 
@@ -115,7 +122,7 @@ def score(key, calls, details):
 def report(label, counts, subset="all"):
     print(label, *(counts[k] for k in ("calls", "pairs", "bounded", "unique")),
           *(f"{k}={counts[subset,'obs',k]}/{counts[subset,'rot',k]/200:.3f}"
-            for k in ("total", "next", "A", "B", "other", "tie", "first")))
+            for k in ("total", "next", "A", "B", "other", "tie", "first", "next_end", "first_end")))
 
 
 def main(root):
@@ -132,11 +139,23 @@ def main(root):
     report("bounded", pool, "full")
     report("omit-disputed", sum((v for (_, r), v in records.items()
                                   if r not in ("sw140b_Coda_27", "sw143a_Coda_8")), Counter()))
+    # Fractions of the signed net excess. No reweighting by date.
+    def excess(c, item):
+        return c["all", "obs", item]-c["all", "rot", item]/200
+
+    for day in sorted({d for d, _ in records}):
+        rest = sum((v for (d, _), v in records.items() if d != day), Counter())
+        print("omit date", day, *(round(excess(rest, label)/excess(rest, "total"), 4)
+                                  for label in ("next", "next_end")))
     drop = []
     for key, counts in records.items():
         left = pool-counts
-        drop.append((left["all","obs","next"]-left["all","rot","next"]/200, key))
+        drop.append((excess(left, "next"), key))
     print("omit one", min(drop), max(drop))
+    for label in ("next", "next_end"):
+        ratios = [(excess(pool-c, label)/excess(pool-c, "total"), key)
+                  for key, c in records.items()]
+        print("omit one share", label, min(ratios), max(ratios))
 
 
 if __name__ == "__main__":
