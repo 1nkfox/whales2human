@@ -1786,3 +1786,54 @@ A rises, prior slowdowns and MAE for repeat, B alone, B plus A,
 unconditional extra reduction and rotated A. Expect 33, 8 and 15
 primary trials with increased error on all three dates. The best
 in-sample multiplier is 1, .935 and 1 respectively.
+
+## T-314 sequence on held-out dates
+
+[Report](../theories/failed/sequence-heldout.md) · [plan](sequence-heldout-plan.md) ·
+[primary script](sequence_heldout.py) · [post hoc checks](sequence_heldout_explore.py) ·
+[independent check](sequence_heldout_check.py)
+
+Place the [S19A retagged table](../SOURCES.md#s19a-retagged-deployment)
+at `$D/Assayag/roles.csv` outside the checkout. It must have SHA-256
+`17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`.
+Run from the repository root with Python 3.11+ and NumPy (tested with
+Python 3.13.13 and NumPy 2.4.6). No network call and no manual
+selection.
+
+```sh
+D="$HOME/whales2human-inputs"
+python -I experiments/sequence_heldout.py "$D/Assayag/roles.csv"
+python -I experiments/sequence_heldout.py "$D/Assayag/roles.csv" --details
+python -I experiments/sequence_heldout_check.py "$D/Assayag/roles.csv"
+python -I experiments/sequence_heldout_explore.py "$D/Assayag/roles.csv"
+```
+
+The primary script checks the hash, the 14 dates, pair adjacency, the
+published seven-second `past_codas` chains and published `CI`. Expect
+3,933 rows, 23 tags, 14 dates, 752 forward pairs, 751 eligible forward
+pairs and 411 eligible non-overlapping primary pairs; one primary pair
+is excluded because its target ICI2 is zero. Date-equal MAE for the
+primary ICI1 target is M0 0.14711800, M1 0.05550740, M2 0.06424549
+and M2F 0.05758454 s. The M2-M1 difference is +0.00873808 s, M2 wins
+on 1/14 dates, and the exact two-sided sign-flip p is 0.0144043. The
+future-sequence placebo difference is +0.00207714 s with p 0.307373.
+`--details` prints per-date MAE for every model and prints the
+secondary targets. The fixed seven/seven date split, one-tag-per-date
+sensitivity and shuffled five-fold diagnostic are also printed.
+
+The independent check rebuilds the pairs, dates, recipient seven-second
+chain and feature matrices by a separate path and uses an augmented
+design matrix with `numpy.linalg.lstsq`. It prints the same 411
+primary pairs and the same M1/M2 date MAE and MSE to printed precision,
+plus the same sign-flip p (236 of 16,384 assignments). It reports
+1,107 finite published `CI` rows with no mismatch. The result is a
+failure of the added preceding sequence
+[beyond the recipient's own recent codas and current focal coda on
+held-out dates](../theories/failed/sequence-heldout.md). The
+`sequence_heldout_explore.py` script is post hoc and does not change
+the frozen primary test. It prints the penalty sweep, single-feature-
+family additions and the public notebook-like all-direction sample.
+Its expected primary-sample penalty sweep leaves every M2 value above
+M1; the best is 0.05741822 at alpha 100. The public-like length-11
+ICI1 sample has 227 rows across 10 dates; current-only LODO MAE is
+0.09583711 and past-plus-current is 0.09973699.

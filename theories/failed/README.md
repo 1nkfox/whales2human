@@ -45,5 +45,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-227 · Follow the caller’s earlier vertical pace](vertical-pace.md) | On 53 paired openings the five-second depth error rose from 0.28119 to 0.28250 m. | Separate shared motion before the first click from a later change by the second animal. |
 | [T-216 · Regular activity on a second tag](regular-time.md) | Small gains against motion and feeding context lost to B history on two pairs. | Require measured range and enough low-activity minutes. |
 | [T-236 Mid-buzz travel](mid-buzz.md) | Reducing the depth change forecast after a rise on another tag worsened error on all three dates. | Measure arrivals and follow movement past the end of the pursuit. |
+| [T-314 · A partner's preceding coda sequence](sequence-heldout.md) | Adding up to nine past focal codas raised held-out next-ICI1 MAE from 0.055507 to 0.064245 s on 411 non-overlapping pairs; it won on 1/14 dates. | Test a nonlinear sequence model under the same date split and recipient-history baseline on new encounters. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
