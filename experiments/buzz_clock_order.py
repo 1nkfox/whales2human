@@ -5,8 +5,9 @@ import hashlib
 import io
 import math
 import zipfile
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
 
 
@@ -156,9 +157,10 @@ def select(pr, day, tags, corrected):
 
 
 def audit(tags, details):
-    print("PR day n onset[after,short,valid,old] decision[after,start_after,>15s,>-15s] "
+    print("PR day n onset[after,short,valid,old] decision[after,start_after,after_by_>15s,lead_<15s] "
           "new[kept,replaced,dropped,added]")
     all_pairs, invalid, future = set(), set(), set()
+    late_by_margin = {ms: set() for ms in (-15000, 0, 15000)}
     for pr, expected in COUNTS.items():
         for day, n in zip(("182", "186"), expected):
             links = select(pr, day, tags, False)
@@ -178,6 +180,9 @@ def audit(tags, details):
                     invalid.add((b, a))
                 if decision < 0:
                     future.add((b, a))
+                for margin, affected in late_by_margin.items():
+                    if decision < margin:
+                        affected.add((b, a))
                 if details:
                     print("original", pr, b.key, a.key, original, onset, decision, began[-1])
             if details:
@@ -195,11 +200,63 @@ def audit(tags, details):
                 print("B", pr, tag, "future/total", sum(x < 0 for x in group), len(group))
     for name, pairs in (("all", all_pairs), ("outside", invalid), ("future", future)):
         print(name, "distinct B,A links and B events", len(pairs), len({b for b, a in pairs}))
+        for day in ("182", "186"):
+            group = [(b, a) for b, a in pairs if b.tag[:3] == day]
+            print(day, name, "links, B, A", len(group), len({b for b, a in group}),
+                  len({a for b, a in group}))
+    print("distinct future links if A moved -15/0/+15 s", *map(len, late_by_margin.values()))
+
+
+def compare_origins(tags, path):
+    """Additional comparison with 2020 minute counts, independent of forecast selection."""
+    import rdata
+
+    if hashlib.sha256(path.read_bytes()).hexdigest() != (
+            "966fe64865e55ed970cfd2e1cc54f271b9daa00dc8ae6b5764fcb9c5e06860bb"):
+        raise ValueError("Check 2020 minute table checksum")
+    frame = rdata.read_rda(path)["mtab"]
+    print("tag bins measured offset_s starts attach[covered,hits] recording[covered,hits] "
+          "common[n,attach_hits,recording_hits]")
+    for tag in ON:
+        rows = frame[frame.Tag_ID == "sw17_"+tag]
+        day = datetime.strptime("2017"+tag[:3], "%Y%j").replace(tzinfo=timezone.utc)
+        attachment = round(day.timestamp()*1000)+clock(ON[tag])
+        counts = {}
+        for utc, elapsed, n in zip(rows.Start_UTC, rows.sfromtot, rows.nBUZZ):
+            t = ms(utc)
+            if t-ms(elapsed) != attachment+DELTA[tag] or t in counts:
+                raise ValueError(f"Check origin {tag}")
+            if not math.isnan(n) and (n < 0 or int(n) != n):
+                raise ValueError(f"Check start count {tag}")
+            counts[t] = None if math.isnan(n) else int(n)
+        ticks = sorted(counts)
+        if not ticks or any(b-a != 60000 for a, b in zip(ticks, ticks[1:])):
+            raise ValueError(f"Check minute spacing {tag}")
+        base = min(counts)
+
+        def locate(b, delta):
+            t = attachment + b.start-clock(ON[tag]) + delta
+            k = base + (t-base)//60000*60000
+            return k if counts.get(k) is not None else None
+
+        def hits(bins):
+            return sum(min(counts[t], n) for t, n in Counter(bins).items() if t is not None)
+
+        a = [locate(b, 0) for b in tags[tag]]
+        r = [locate(b, DELTA[tag]) for b in tags[tag]]
+        both = [(u, v) for u, v in zip(a, r) if u is not None and v is not None]
+        print(tag, len(counts), sum(n is not None for n in counts.values()), DELTA[tag]//1000,
+              len(a), len(a)-a.count(None), hits(a), len(r)-r.count(None), hits(r), len(both),
+              hits(u for u, _ in both), hits(v for _, v in both))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--minutes", type=Path, help="Optional 2020 mtab/etab release; needs rdata")
     args = parser.parse_args()
-    audit(load(args.archive), args.details)
+    tags = load(args.archive)
+    audit(tags, args.details)
+    if args.minutes:
+        compare_origins(tags, args.minutes)
