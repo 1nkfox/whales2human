@@ -2,6 +2,9 @@
 
 Excludes one-click recipient codas (zero duration) and runs 200 seeded shuffles.
 Compare with reverse_pace.py --drop-one-click.
+Post hoc (after review): by default a case whose previous recipient coda b_{k-1} has not
+ended by tau (end = start + sum of gaps) is excluded as prev_open, after dup_block, as the
+plan requires every feature coda to end by tau. --as-scored restores the earlier version.
 """
 import csv, hashlib, math, random, sys
 from collections import defaultdict, Counter
@@ -16,6 +19,7 @@ SIB = {'106b': '106a', '114a': '114b', '119a': '119b', '078b': '078a', '078c': '
 NS = 10**9
 LO, HI, WIN = NS // 2, 30 * NS, 10 * NS
 TOL = 2_000_000
+END_CHECK = '--as-scored' not in sys.argv[2:]
 
 def ns(x): return int(round(float(x) * 1e9))
 
@@ -82,6 +86,8 @@ def build(flag):
                 act = [c for c in cs if c['role'] != B and tau - WIN < c['e'] <= tau]
                 used = [bs[k-1], b, nx, w1, w2] + act
                 if any(c['row'] in flag for c in used): reasons['dup_block'] += 1; continue
+                if END_CHECK and bs[k-1]['e'] > tau:
+                    print('previous coda still running at tau: row', bs[k-1]['row'], 'for row', b['row'], rec); reasons['prev_open'] += 1; continue
                 dur = b['e'] - b['s']
                 if dur <= 0:
                     print('zero-duration b_k excluded: row', b['row'], rec, 'role', B); reasons['zero_duration(not in plan)'] += 1; continue
@@ -145,9 +151,9 @@ def lodo(ev, extra='z', yfun=None, verbose=False, label=''):
 
 ev, reasons, nB = build(prim)
 print('\nrecipient (role>=2) codas on dev tags:', nB)
-order = ['first', 'prev_range', 'no_next', 'next_early', 'next_far', 'no_cue', 'cue_range', 'dup_block', 'zero_duration(not in plan)']
+order = ['first', 'prev_range', 'no_next', 'next_early', 'next_far', 'no_cue', 'cue_range', 'dup_block', 'prev_open', 'zero_duration(not in plan)']
 for k in order:
-    if k in reasons or k != order[-1]: print('  %-12s %d' % (k, reasons[k]))
+    if k in reasons or k not in order[-2:]: print('  %-12s %d' % (k, reasons[k]))
 print('  retained     %d' % len(ev))
 print('  check: %d = %d' % (nB, len(ev) + sum(reasons.values())))
 cnt = Counter(e['date'] for e in ev)

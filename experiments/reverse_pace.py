@@ -1,6 +1,10 @@
 """Does another voice follow the tag wearer's calling pace? See reverse-pace-plan.md.
 
-Usage: python3 -I experiments/reverse_pace.py "$D" [--details] [--drop-one-click]
+Usage: python3 -I experiments/reverse_pace.py "$D" [--details] [--drop-one-click] [--as-scored]
+
+--as-scored reproduces the earlier (first scored) version, which did not check that the
+previous recipient coda b_{k-1} had ended by tau. The default enforces the plan's rule
+that every feature coda ends by tau (post hoc fix after review, reason `prev_open`).
 Standard library only. Reads S01/sperm-whale-dialogues.csv under D and checks SHA-256.
 """
 import csv
@@ -140,13 +144,18 @@ def avg_gain(res):
 
 
 # ---------------------------------------------------------------- events
-def build(codas, reverse=True, drop_one_click=False):
+def build(codas, reverse=True, drop_one_click=False, end_check=True):
     """Build eligible events. reverse=True: recipient = roles >= 2, caller = role 1.
 
     A one-click recipient coda has zero duration. The frozen plan did not say how to
     handle it. The primary run (as scored) floors its duration at 1 ms. With
     drop_one_click it is excluded instead, as `one_click`, after dup_block. This was added
     after the independent check and is a sensitivity run.
+
+    end_check (default, post hoc after review): the plan requires every feature coda to
+    end by tau, with end = start + sum of gaps. P uses b_{k-1}, so a case whose previous
+    recipient coda is still running at tau is excluded as `prev_open`, after dup_block.
+    The earlier scored version (end_check=False, --as-scored) did not check this.
     """
     dev = [c for c in codas if c.tag in DAYS]
     recs = defaultdict(list)
@@ -200,6 +209,8 @@ def build(codas, reverse=True, drop_one_click=False):
                 used = [B[k - 1], b, nxt, w0, w1] + window
                 if any(c.flag for c in used):
                     reasons["dup_block"] += 1; continue
+                if end_check and B[k - 1].e > tau:
+                    reasons["prev_open"] += 1; continue
                 if drop_one_click and b.e == b.s:
                     reasons["one_click"] += 1; continue
                 ev = dict(date=date, rec=rec, role=br, row=b.row, P=P, T=T, Q=Q,
@@ -255,6 +266,7 @@ def main():
         raise SystemExit(__doc__)
     details = "--details" in sys.argv
     drop1 = "--drop-one-click" in sys.argv
+    endchk = "--as-scored" not in sys.argv
     codas = load(sys.argv[1])
     report = flag_duplicates(codas)
     print("Cross-view duplicate flags (role 1 vs role 1 on another same-date tag; any-role in brackets)")
@@ -270,12 +282,14 @@ def main():
     w_rows = sum(c.role == 1 for c in dev)
     print(f"Development rows: {len(dev)} = {w_rows} role 1 (cue/context only) + {len(dev) - w_rows} recipient codas")
 
-    events, reasons, nrec, _ = build(codas, reverse=True, drop_one_click=drop1)
+    events, reasons, nrec, _ = build(codas, reverse=True, drop_one_click=drop1, end_check=endchk)
+    if not endchk:
+        print("Earlier version (--as-scored): previous recipient coda not required to end by tau")
     if drop1:
         print("Sensitivity run: one-click recipient codas excluded (not the frozen primary)")
     excl = sum(reasons.values())
     print(f"Recipient codas: {nrec} = {len(events)} retained + {excl} excluded")
-    for k in "first prev_range no_next next_early next_far no_cue cue_range dup_block one_click".split():
+    for k in "first prev_range no_next next_early next_far no_cue cue_range dup_block prev_open one_click".split():
         print(f"  {k:11} {reasons[k]}")
     assert nrec == len(events) + excl
     per_date = Counter(ev["date"] for ev in events)
@@ -335,7 +349,7 @@ def main():
           f"positive dates {sum(v[1] > v[2] for v in rs.values())}/{len(rs)}")
 
     # forward direction, descriptive
-    fev, freasons, fn, _ = build(codas, reverse=False)
+    fev, freasons, fn, _ = build(codas, reverse=False, end_check=endchk)
     fr = lodo(fev, [ev["z"] for ev in fev])
     print(f"\nForward direction (descriptive): wearer codas {fn} = {len(fev)} retained + {sum(freasons.values())} excluded "
           f"{dict(freasons)}")
