@@ -34,6 +34,7 @@ def guide_errors(text, files=None):
         )
 
     section = ""
+    fence = None
     shell = False
     errors = set()
     needed = {
@@ -41,34 +42,46 @@ def guide_errors(text, files=None):
         "Paired opening test": "paired_opening.py",
     }
     for line in text.splitlines():
-        if line.startswith("```"):
-            if line not in {"```sh", "```bash", "```"} or shell == (line != "```"):
-                errors.add("Unexpected shell fence in " + section)
-            shell = not shell
+        if fence:
+            if line == fence:
+                fence = None
+                shell = False
+                continue
+            if line.startswith(("```", "~~~")):
+                errors.add("Unexpected fence in " + section)
+        elif line.startswith(("```", "~~~")):
+            language = line[3:].strip()
+            if language not in {"sh", "bash", "text"}:
+                errors.add("Unexpected fence in " + section)
+                continue
+            fence = line[:3]
+            shell = language in {"sh", "bash"}
             continue
         if line.startswith("## "):
             section = line[3:]
-            if shell:
+            if fence:
                 errors.add("Heading inside shell block: " + section)
         for script in re.findall(r" -I experiments/([\w-]+\.py)", line):
             if not shell or not present(ROOT / "experiments" / script):
                 errors.add("Unfenced or missing command: " + script)
             elif needed.get(section) == script:
                 del needed[section]
-        if not shell:
+        if not fence:
             for link in re.findall(r"\]\(([^)# ]+)(?:#[^)]*)?\)", line):
                 if ":" not in link:
                     target = (ROOT / "experiments" / link).resolve()
                     if not target.is_relative_to(ROOT) or not present(target):
                         errors.add("Missing local link: " + link)
-    if shell:
-        errors.add("Unclosed shell block")
+    if fence:
+        errors.add("Unclosed code block")
     return errors | {"Missing command under " + s for s in needed}
 
 
 def check(guide, base):
     ids = re.findall(
-        r"^## (S[0-9]+[A-Z]*) ", (ROOT / "SOURCES.md").read_text(), re.MULTILINE
+        r"^## (S(?:[0-9]+[A-Z]*|-[A-Z0-9]+)) ",
+        (ROOT / "SOURCES.md").read_text(),
+        re.MULTILINE,
     )
     if not ids or len(ids) != len(set(ids)):
         raise SystemExit("Missing or repeated source IDs in SOURCES.md")

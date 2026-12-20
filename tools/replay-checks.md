@@ -36,9 +36,23 @@ the manual review and isolated original-file replay in REVIEW.md.
 python3 -I tools/check_replays.py --base origin/main
 ```
 
-The command rejects duplicate S-number headings (including uppercase
-suffixes) in SOURCES.md. It cannot resolve aliases or conflicts across
+The command rejects duplicate source headings (numeric IDs with optional
+uppercase suffixes and hyphenated IDs such as S-LR) in SOURCES.md. It cannot resolve aliases or conflicts across
 unmerged branches. The workflow also runs the contribution card validator
 and tests, encounter and paired inventory self-tests, and guide checks
 when the corresponding tools are present. All are optional for this PR.
 Run each script only after inspection, without secrets.
+
+## Check against the updated guide
+
+On main at 9974db4 the spectral and paired commands are still interleaved.
+Strict mode reports them. This PR adds the missing shell block for the
+positive control and recognizes both tilde fences and text examples.
+The job compares against the base so pre-existing failures stay visible.
+
+To repeat the integration check, combine this guide edit with the
+[guide from the #136 test merge](https://github.com/DenisSergeevitch/whales2human/blob/ba2f22dbd2d1f3abde54f885f28b7aec45410135/experiments/README.md)
+using f62092c as the common base. Run the strict check with the combined
+guide via --guide. Expect all three replays and Guide OK. The #136 text
+alone still lacks the positive-control fence. No commands from that
+guide were executed.
