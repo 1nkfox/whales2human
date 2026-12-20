@@ -44,6 +44,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #126](https://github.com/DenisSergeevitch/whales2human/pull/126) | [T-126](theories/current/coda-sonar.md) | [S62R](#s62r-remote-codas), [S120](#s120-dominica-pulse-intervals) · Join twelve names from [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) and [#120](https://github.com/DenisSergeevitch/whales2human/pull/120). Check raw forecasts, clip coverage, clocks and sample reuse. |
 | 2026-12-20 | @vezmenov · [PR #129](https://github.com/DenisSergeevitch/whales2human/pull/129) | [T-129](theories/current/role-free.md) | [S01](#s01-dominica-dialogues), [S05](#s05-birth-encounter), [S62R](#s62r-remote-codas) · Recount [#104](https://github.com/DenisSergeevitch/whales2human/pull/104) on development views. Compare uniform starts and whole-train shifts. Use [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) birth and Remote timestamps without labels. |
 | 2026-12-20 | @vezmenov · [PR #151](https://github.com/DenisSergeevitch/whales2human/pull/151) | [T-151](theories/failed/duration-before-entry.md) | [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings) · Audit linked pair availability, predict duration from earlier openings and history. Reuse T-58 views and T02 sheets. |
+| 2026-12-20 | @Waland2 · [#204](https://github.com/DenisSergeevitch/whales2human/pull/204) | [T-204](theories/failed/regional-rhythm.md) | Reuse [S01](#s01-dominica-dialogues) keys 1–4930 from W04 and [S02](#s02-pacific-codas) v2 from W01 for dates, counts, first four gaps and Pacific clan labels. [S82R](#s82r-recording-identifiers) Gero et al. article only for the regional premise. Reuse [T-108](theories/failed/early-entry.md) views from S01, [S19A](#s19a-retagged-deployment) and [S04](#s04-may-recordings) to predict the next marked pattern. Check retagged focal status and pulse spacing, [S06](#s06-depth-and-posture) v2 pressure and pitch from W02 and [ten May FLACs](experiments/README.md#regional-rhythm) for pulse similarity. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -192,6 +193,11 @@ Whitehead and Luke Rendell**, [Individual, unit and vocal clan level identity cu
 (2016). Used for attribution context only. Sharma et al. and
 Diamant et al. provide the two linked releases. The cross-day
 comparison is our reanalysis.
+
+For [T-204](theories/failed/regional-rhythm.md) we used the published
+2016 Gero, Whitehead and Rendell article above for the 1+1+3 comparison
+([CC BY 4.0](https://research-portal.st-andrews.ac.uk/en/publications/individual-unit-and-vocal-clan-level-identity-cues-in-sperm-whale/)).
+The timing rule is ours. No workbook data used in this test.
 
 ## S87M Norway annotations
 
