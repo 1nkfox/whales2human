@@ -250,3 +250,58 @@ the primary setting.
    this is a **timing association without a cue**: the pooled test passes,
    the date rule, the leave-one-date-out rule and the time-reversal rule
    all fail.
+
+3. **Independent recount, commit `57f2b44`.** [buzz_copy_check.py](buzz_copy_check.py)
+   was written from this plan without reusing the scorer. It finds rows by
+   searching start times and sums minute by minute. It reproduces the
+   inventory, the four counts and the score on every date, the pooled
+   score and the time-reversed score. Its first comparison run reported
+   one mismatch that was a reused variable name in the checker itself.
+   After that fix all values agree. This checks arithmetic on the same
+   recordings.
+
+4. **Post hoc checks, exploratory, behind `--explore`.** Added after the
+   first score to ask why two dates carry the association.
+   - Depth correlation of each pair at overlapping baseline minutes, with
+     the same rotation null. One date passes p ≤ .01 (sw19_241a/b, +0.504).
+     sw19_259a/b reaches +0.740 on four hours (p = .020). sw19_254a and
+     sw19_255b run opposite at −0.679 (p = .019).
+   - Dive starts and lengths for those three pairs, a dive being at least
+     ten consecutive minutes at 20 m or deeper.
+   - The score split by that date and the rest: +0.0921 (p = .0015) and
+     +0.0102 (p = .18). Planted control on the rest: bound .05.
+   - The caller's depth class at the cue minute added to the strata. The
+     in-step date falls to +0.0195 (p = .23). Pooled +0.0239 (p = .019).
+   - Lag profile and time-reversed score by date.
+
+   Code changes after scoring: the `--explore` section, the `cdepth`
+   option, a stratum table sized from the data, the count of distinct
+   recipient minutes and the raw reference lines for separate whales. The
+   primary output is byte-identical to the first score apart from the new
+   first line. No threshold, stratum, date or exclusion in the plan
+   changed.
+
+5. **Where the result goes.** The frozen verdict is a timing association
+   without a cue, and the bound of .075 misses the plan's stricter .05
+   target. The cue prediction is filed under
+   [failed theories](../theories/failed/buzz-copy.md) with the
+   association, the bound and the in-step account kept visible.
+
+6. **Correction to the separation audit, made before review.** The plan
+   called `SL_hrange_min` the range to the sonar source in each minute and
+   proposed a lower and an upper bound from the difference and the sum.
+   Table 2 of Wensveen et al. defines it as the **minimum** source
+   distance since the session began, and the article describes subtracting
+   it from 25 km. The file agrees: across 30 sessions the value rises 888
+   times, stays 271 times and never falls. The first output therefore
+   mislabeled its columns. Its "lower" values were valid gaps. Its "upper"
+   values bound nothing. The corrected audit converts to km, works by
+   session and reports only the gap, which is a lower bound on the
+   distance between the whales at the moment the source was closest to the
+   nearer one. The two tags count minutes up to 30 s apart, which can
+   shift the bound by about 0.2 km. The first printout, kept for the
+   record (pair, minutes, lower min / median / max, "upper" min / median):
+   241a+b 120, 0.06 / 1.16 / 2.04, 19.17 / 38.21. 244a+245a 80,
+   12.53 / 20.43 / 23.56, 14.51 / 22.85. 255b+c 16, 5.03 / 5.32 / 5.55,
+   23.53 / 27.12. The audit was listed as descriptive and never entered
+   the verdict. The wording of the plan above is left as frozen.

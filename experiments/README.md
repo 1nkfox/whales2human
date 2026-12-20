@@ -1720,3 +1720,44 @@ and v, actual future depth and six forecasts in metres. Positive
 changes mean deeper. Clean excludes other marked series during the
 two seconds on either tag. The earlier control shifts the observation
 and target windows together and keeps the original fast labels.
+
+## Buzz copy scale
+
+[T-339](../theories/failed/buzz-copy.md) · [Plan and decision log](buzz-copy-plan.md)
+· [Scorer](buzz_copy.py) · [Independent recount](buzz_copy_check.py).
+Use [S148M](../SOURCES.md#s148m-norwegian-minute-records) and
+[S160W](../SOURCES.md#s160w-norway-2019-paired-tags) in an empty external
+directory D. Tested with Python 3.14.4, NumPy 2.5.5, rdata 1.1.0,
+pandas 3.1.2 and xarray 2026.12.0. Both files are SHA-256 checked. No
+manual steps.
+
+```sh
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 rdata==1.1.0 pandas==3.1.2 xarray==2026.12.0
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+"$P" -I experiments/buzz_copy.py "$D" --details --explore > "$D/buzz-copy.txt"
+"$P" -I experiments/buzz_copy_check.py "$D" --compare "$D/buzz-copy.txt"
+```
+
+The scorer takes about 70 s. Expect 25 ordered pairs, 8,006 distinct
+recipient minutes and 11,795 eligible minute pairs. Pooled score +0.0265,
+shared-day null mean +0.0001 with SD 0.0095, one-sided p 0.0050, positive
+on 3 of 7 dates, time reversed +0.0247, upper bound 0.075, detection
+0.998 at a planted copy rate of 0.05, 210 stranger pairs at +0.0019 and
+the verdict `TIMING ASSOCIATION WITHOUT A CUE`. The recount must end with
+`OK: independent recount agrees on every count and score`.
+
+Date rows give minute pairs, then B buzzed and did not after a cue buzz,
+then the same after no cue buzz, the score and whether the date met the
+count floor. With `--details`, `ordered pairs` rows give caller, recipient
+and the same counts, `stranger` rows give an unrelated caller, the
+recipient, minute pairs and score, and `lag0` rows give the overlapping
+minute. In the lag profile a positive lag means the caller's minute is
+earlier. Separation rows give one shared sonar session each: minutes, the
+closest the source had come to each whale and the largest gap between
+those two values, in km. Rotations and planted copies
+use seeded NumPy draws, so the tails repeat exactly with the pinned
+versions. Lines after `EXPLORATORY` were added after the first score. Add
+`--fast` for a quick pass with fewer draws and different tails.

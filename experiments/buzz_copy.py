@@ -259,6 +259,16 @@ def synchrony(a, b, draws, seed):
     return obs, n, (1 + int(np.sum(np.abs(null) >= abs(obs)))) / (1 + len(null))
 
 
+def dive_starts(tag):
+    """Start times and lengths in minutes of runs of at least ten minutes at 20 m
+    or deeper that lie inside the record."""
+    deep = np.nan_to_num(tag.z, nan=0.0) >= 20
+    edge = np.flatnonzero(np.diff(np.concatenate([[False], deep, [False]]).astype(int)))
+    runs = [(tag.t[i], j - i) for i, j in zip(edge[::2], edge[1::2])
+            if j - i >= 10 and i > 0 and j < tag.n]
+    return np.array([r[0] for r in runs]), np.array([r[1] for r in runs])
+
+
 def planted(pairs, c, draws, seed):
     """Pooled RD when the recipient copies a rotated caller with probability c."""
     rng = np.random.default_rng(seed)
@@ -313,11 +323,24 @@ def lag0_agreement(a, b, baseline):
 
 
 def separation(a, b):
+    """Sonar sessions shared by two tags: minutes, closest source approach to each
+    whale so far (km) at the last shared minute, and the largest gap between the two.
+
+    SL_hrange_min is stored as 25 km minus the minimum source distance since the
+    session began, and is 0 outside sessions. When the source was closest to the
+    nearer whale, the other whale was at least its own minimum away, so the gap
+    is a lower bound on the distance between the whales at that moment.
+    """
     j = cue_index(b.t, a.t[0], 0)
     ok = (j >= 0) & (j < a.n)
-    da, db = a.km[np.where(ok, j, 0)], b.km
-    use = ok & (da > 0) & (db > 0)
-    return np.abs(da - db)[use], (da + db)[use]
+    va, vb = np.where(ok, a.km[np.where(ok, j, 0)], 0.0), b.km
+    both = (va > 0) & (vb > 0)
+    edge = np.flatnonzero(np.diff(np.concatenate([[False], both, [False]]).astype(int)))
+    out = []
+    for i, k in zip(edge[::2], edge[1::2]):
+        da, db = 25.0 - va[i:k], 25.0 - vb[i:k]
+        out.append((k - i, da[-1], db[-1], float(np.max(np.abs(da - db)))))
+    return out
 
 
 def main():
@@ -332,6 +355,10 @@ def main():
     pairs = ordered_pairs(tags)
     dates = [d[0] for d in DATES]
 
+    unique = sum(len(set().union(*[np.flatnonzero(view(a, b)[3] == 5).tolist()
+                                    for d, a, b in pairs if b.name == name]))
+                 for name in sorted({b.name for _, _, b in pairs}))
+    print(f"{len(pairs)} ordered pairs, {unique} distinct recipient minutes eligible")
     print("== inventory of recipient minutes by first failed check")
     print("date", *[r.replace(" ", "_") for r in REASONS])
     total = np.zeros(6, int)
@@ -483,20 +510,20 @@ def main():
         print(lag, int(t1[keep].sum()), f"{ratio(n1[keep].sum(), d1[keep].sum()):+.4f}",
               f"{np.quantile(nl, .025):+.4f}", f"{np.quantile(nl, .975):+.4f}")
 
-    print("separation audit, 2019, minutes with both ranges to the sonar source (km)")
-    print("date pair minutes lower_min lower_median lower_max upper_min upper_median")
+    print("separation audit, 2019, sonar sessions shared by both tags (corrected, see plan log 6)")
+    print("date first second minutes closest_to_first_km closest_to_second_km apart_at_least_km")
     seen = set()
     for date, a, b in pairs:
         key = tuple(sorted((a.name, b.name)))
         if a.km is None or b.km is None or key in seen:
             continue
         seen.add(key)
-        lo, hi = separation(a, b)
-        if len(lo):
-            print(date, "+".join(key), len(lo), f"{lo.min():.2f}", f"{np.median(lo):.2f}",
-                  f"{lo.max():.2f}", f"{hi.min():.2f}", f"{np.median(hi):.2f}")
-        else:
-            print(date, "+".join(key), 0)
+        one, two_ = tags[key[0]][1], tags[key[1]][1]
+        sessions = separation(one, two_)
+        for n, da, db, gap in sessions:
+            print(date, *key, n, f"{da:.2f}", f"{db:.2f}", f"{gap:.2f}")
+        if not sessions:
+            print(date, *key, 0)
 
     print("\n== verdict by the frozen rule")
     cue = p <= 0.01 and positive >= 5 and lodo_ok and obs - rev > 0 and pdiff <= 0.05
@@ -532,6 +559,18 @@ def main():
         print(date, "+".join(key), n, f"{r:+.3f}", f"{pr:.4f}")
     step = np.array([d in in_step for d in dates])
     print("dates with a positive depth correlation at p <= .01:", sorted(in_step))
+    print("dive starts of the second tag minus the nearest start of the first, minutes")
+    for one, two_ in (("sw19_241a", "sw19_241b"), ("sw19_259a", "sw19_259b"),
+                      ("sw19_254a", "sw19_255b")):
+        a, b = tags[one][1], tags[two_][1]
+        lo, hi = max(a.t[0], b.t[0]), min(a.t[-1], b.t[-1])
+        (sa, la), (sb, lb) = [(x[(x >= lo) & (x <= hi)], n[(x >= lo) & (x <= hi)])
+                              for x, n in (dive_starts(a), dive_starts(b))]
+        lags = [float(sb[np.argmin(np.abs(sb - x))] - x) / 60 for x in sa]
+        print(one, two_, f"dives {len(sa)} and {len(sb)},",
+              f"median length {np.median(la):.0f} and {np.median(lb):.0f} min,",
+              f"median start to start {np.median(np.diff(sa)) / 60:.0f} and "
+              f"{np.median(np.diff(sb)) / 60:.0f} min:", *[f"{v:+.0f}" for v in lags])
 
     def block(label, sel, sub=None, **kw):
         use_pairs = pairs if sub is None else sub

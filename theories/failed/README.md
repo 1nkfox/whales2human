@@ -43,5 +43,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-213 Next marked turn](next-turn.md) | Only 35.8% of the delayed excess survived requiring adjacency by onset. | Separate starts already known by the last click. |
 | [T-227 · Follow the caller’s earlier vertical pace](vertical-pace.md) | On 53 paired openings the five-second depth error rose from 0.28119 to 0.28250 m. | Separate shared motion before the first click from a later change by the second animal. |
 | [T-216 · Regular activity on a second tag](regular-time.md) | Small gains against motion and feeding context lost to B history on two pairs. | Require measured range and enough low-activity minutes. |
+| [T-339 · A feeding buzz is a cue for another whale's next minute](buzz-copy.md) | The time-reversed score matched the forward one, +0.0247 against +0.0265. Positive on three of seven dates, and one pair diving in step carried it. | Copying is capped at 7.5% of minutes, with a planted 5% rate found in 99.8% of trials. Check separation before treating simultaneous tags as companions. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

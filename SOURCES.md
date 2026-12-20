@@ -74,6 +74,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @TeaOwl [#213](https://github.com/DenisSergeevitch/whales2human/pull/213) | [T-213 Next marked turn](theories/failed/next-turn.md) | Reuse [S19A](#s19a-retagged-deployment) sw103a and [S04](#s04-may-recordings) launch sheets from [#108](https://github.com/DenisSergeevitch/whales2human/pull/108). Rebuild local starts and endings, reproduce @Linklow's [#138](https://github.com/DenisSergeevitch/whales2human/pull/138) peak and classify intervening onsets after each shift. |
 | 2026-12-20 | @vezmenov · [PR #216](https://github.com/DenisSergeevitch/whales2human/pull/216) | [T-216](theories/failed/regular-time.md) | [S148M](#s148m-norwegian-minute-records), [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times) · Reuse the recording clock from [#148](https://github.com/DenisSergeevitch/whales2human/pull/148), check separate deployments and forecast regular activity on another tag. |
 | 2026-12-20 | @weals-theater with OpenAI Codex · [#227](https://github.com/DenisSergeevitch/whales2human/pull/227) | [T-227](theories/failed/vertical-pace.md) | Reuse [S01](#s01-dominica-dialogues) onsets, intervals and local roles, [S06](#s06-depth-and-posture) pressure and pitch, and [S19A](#s19a-retagged-deployment) focal flags on [T-49](theories/current/convergence.md) pairs. Forecast B’s depth from recent motion and A’s earlier pace. Same recordings. Check contested credits from [#71](https://github.com/DenisSergeevitch/whales2human/pull/71) separately. |
+| 2026-12-21 | @ildarshidullin-png · [#339](https://github.com/DenisSergeevitch/whales2human/pull/339) | [T-339](theories/failed/buzz-copy.md) | Reuse [S148M](#s148m-norwegian-minute-records) from [#216](https://github.com/DenisSergeevitch/whales2human/pull/216) and [S160W](#s160w-norway-2019-paired-tags) from [#164](https://github.com/DenisSergeevitch/whales2human/pull/164). Per-minute buzz presence, first depth and baseline labels for 17 tags on seven dates with separately tagged whales, and for four tags on the two double-deployment dates as a same-animal reference. Every other tag in each file serves only as an unrelated comparison series. The minimum source distance in each sonar session gives a lower bound on the separation of three 2019 pairs at one moment per session. No positions, rows or source code redistributed. No new external material. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -453,6 +454,14 @@ For [#123](https://github.com/DenisSergeevitch/whales2human/pull/123), only the 
 
 Also used for the activity forecast in [#101](https://github.com/DenisSergeevitch/whales2human/pull/101), as detailed in S101C.
 
+[T-339](theories/failed/buzz-copy.md) uses `Tag_ID`, `Start_UTC`,
+`depth_first`, `nBUZZ` and `Session` for sw05_199a/b/c, sw17_182a/b and
+sw17_186a/b, and the same fields of the other 21 tags as unrelated
+comparison series. `Lat` and `Lon` were checked for coverage only. One
+whale of each 2017 pair has positions and the 2005 trio has none, so the
+file cannot give the distance between paired whales. No positions used or
+redistributed.
+
 ## S101C Clock comparison
 
 [@Waland2, T-148 clock audit](https://github.com/Waland2/whales2human/blob/7fbcc94450efcad3034e0a428fc84ae49cfcaf40/experiments/buzz-strokes-plan.md),
@@ -512,6 +521,21 @@ Link only. No raw tracks, code or tables redistributed.
   for [T-174](theories/failed/gulf-ascent.md). Use datetime, ind,
   depth_first, BUZZ_pres and both analysis masks on 241a/b, 244a and
   245a, 255b/c and 259a/b to train and check ascent predictions.
+
+  [T-339](theories/failed/buzz-copy.md) uses datetime, ind, depth_first,
+  BUZZ_pres, SL_hrange_min and the baseline mask for 241a/b, 244a and
+  245a, 254a, 255b/c/d and 259a/b, the double deployments 248a/b and
+  250a/b as a same-animal reference, and the remaining tags as unrelated
+  comparison series. Table 1 of the article lists the separately tagged
+  individuals and reports the depth sensor failure on sw19_255d
+  (repository PDF SHA-256
+  `79b7477fa872103c6572354977cbdf8e1d91480e5de35b80b6b72685c80d3002`).
+  `Supplementary_code.R` at the same revision was read for variable
+  names only and not run. It maps SL_hrange_min to the article's DISTmin.
+  Table 2 defines that as the minimum source distance in km since the
+  start of the exposure session, and the methods describe subtracting it
+  from 25 km. The stored values never fall within a session, so we read
+  them as 25 km minus that minimum.
 
 ## S174G Gulf trio
 
