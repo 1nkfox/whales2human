@@ -19,7 +19,7 @@ Four clicks give three gaps. Subtract the third gap from the first and
 divide by their sum. Call this contrast *x*. In a 1+1+3 pattern the
 first gap tends to be longer. In a 2+1+1+1 pattern it tends to be
 shorter. Even spacing gives zero. We use just the opening, without
-waiting for the coda to end. [Vachon et al.](../../SOURCES.md#s28v-caribbean-codas)
+waiting for the coda to end. [Vachon et al.](../../SOURCES.md#s28v-caribbean-repertoires)
 report that 1+1+3 is common in clan EC1 and regular five-click and
 2+1+1+1 codas are common in EC2. Both clans use waters off Dominica.
 The dialect comparison is between clans in one region.
@@ -40,7 +40,7 @@ at most six seconds after click four. A nonwearer start can belong
 to A or to a third whale. This asks about speaker order, distinct
 from [reply time](https://github.com/DenisSergeevitch/whales2human/pull/189),
 [copying](regional-rhythm.md)
-and [depth](https://github.com/DenisSergeevitch/whales2human/pull/358).
+and [depth](clan-depth.md). These tests share recordings.
 
 The comparison knows recent starts and pace of both roles, B's last
 click, depth, pitch and two-second changes, plus A's three gap lengths
@@ -148,7 +148,7 @@ order but can break relationships with the baseline features too.
   **both** labels. Of 2,423 development rows, 2,311 had catalogue keys,
   all EC1. All 134 transfer keys matched EC2 on 12 April 2016, with
   one length difference and no shared prefix gap differing by more than
-  2 ms. [Vachon et al., Figure 1 and supplements](../../SOURCES.md#s28v-caribbean-codas)
+  2 ms. [Vachon et al., Figure 1 and supplements](../../SOURCES.md#s28v-caribbean-repertoires)
   link the 103a recordings to group EE in the EC2 acoustic cluster.
   Their photo-identification Table S3 omits this encounter. We use
   recording context only. The check reuses the same field observations.
