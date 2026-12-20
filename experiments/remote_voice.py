@@ -4,7 +4,9 @@ import csv
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import date, timedelta
+from decimal import Decimal
 from hashlib import sha256
+from itertools import combinations
 from math import isfinite
 from pathlib import Path
 from statistics import mean, median
@@ -257,10 +259,50 @@ def score(label, days, refs, links, training, details):
     sensitivity(results["remote"])
 
 
+def possible(library):
+    # A nonempty acceptance region includes a boundary of a closed interval.
+    edges = {v+d for v in library.values() for d in (-100000, -50000, 50000, 100000)}
+    return {identify(q, library) for q in edges} - {"-"}
+
+
+def italy(root):
+    """Separate photo-ID stress test, no coda or sequence interpretation."""
+    rows = []
+    with (root / "poster_ipi.txt").open() as stream:
+        for line in stream:
+            year, name, key, ipi = line.split()
+            value = Decimal(ipi.replace(",", "."))*100
+            if value != int(value):
+                raise ValueError("Check IPI precision")
+            rows.append((int(year), name, int(key), int(value)))
+    canonical = "".join(f"{y},{n},{k},{v}\n" for y, n, k, v in sorted(rows))
+    if sha256(canonical.encode()).hexdigest() != (
+            "914bc368068df9d3e132236bd933dcb1d7edd6360bb47ee5dd1a145b688e6a88"):
+        raise ValueError("Check the first four fields of Tables 1 and 2")
+    series = defaultdict(list)
+    for year, name, _, v in rows:
+        series[year, name].append(v*10000)
+    print("Italy: year name size correct wrong abstain nearest_correct removed_false")
+    names = ("Norma", "Brunone")
+    for year in (2005, 2006):
+        library = {name: median(median(series[y, name]) for y in range(2004, year))
+                   for name in names}
+        for name in names:
+            other = {k: v for k, v in library.items() if k != name}
+            for size in (1, 3):
+                queries = [median(c) for c in combinations(series[year, name], size)]
+                calls = Counter(identify(q, library) for q in queries)
+                nearest = sum(identify(q, library, True) == name for q in queries)
+                wrong = sum(identify(q, other) != "-" for q in queries)
+                print("Italy", year, name, size, calls[name], len(queries)-calls[name]-calls["-"],
+                      calls["-"], nearest, wrong)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("--later", action="store_true")
+    parser.add_argument("--italy", action="store_true", help="also read poster_ipi.txt")
     parser.add_argument("--details", action="store_true")
     args = parser.parse_args()
     data, flow = load(args.root, args.later)
@@ -273,6 +315,16 @@ def main():
     score("dev", training, refs, links, training, args.details)
     if args.later:
         score("later", set(data)-training, refs, links, training, args.details)
+        library = enroll(refs, training)
+        reachable = possible(library)
+        print("later roster, blocked", sorted(set(library)-reachable))
+        print("later roster, reachable", sorted(reachable))
+        if args.details:
+            for name, value in sorted(library.items()):
+                gap, rival = min((abs(value-v), k) for k, v in library.items() if k != name)
+                print("rival", name, rival, "separation_ms", gap/MS)
+    if args.italy:
+        italy(args.root)
 
 
 if __name__ == "__main__":
