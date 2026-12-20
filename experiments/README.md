@@ -375,6 +375,36 @@ in seconds, baseline and updated quick probabilities, and Brier
 saving. Audio rows give recording, row pair, minimum within-series
 and maximum between-series correlations. Remote sheets have no header.
 
+## Buzz pauses
+
+[T-153](../theories/current/buzz-pause.md) uses
+[Isojunno and Miller](../SOURCES.md#s101b-buzz-tables), Data Sheet 1.
+The [plan](buzz-pause-plan.md) lists the clock readings from
+[Teloni et al.](../SOURCES.md#s95t-norway-deployment-clocks) and
+[Lam et al.](../SOURCES.md#s101t-paired-tag-times). The script includes
+those values. No manual matching is needed. Use a new external directory
+from the repository root. Tested with Python 3.14.7 and NumPy 2.5.5.
+
+```sh
+D="$(mktemp -d)"
+curl -fLsS 'https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1' -o "$D/feed.zip"
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.5.5
+"$D/env/bin/python" -I experiments/buzz_pause.py "$D/feed.zip" --details
+"$D/env/bin/python" -I experiments/buzz_pause.py "$D/feed.zip" --test --details
+```
+
+[buzz_pause.py](buzz_pause.py) checks the ZIP hash and reads only
+the buzz CSV. The first run fits on 199. The second repeats that fit
+and scores 182 and 186. At zero clock shift expect 251, 60 and 71 cases.
+Context minus updated Brier error is −.00412847, +.01066793 and
++.02143489. Rotation counts are 9/196 and 141/240. H uses B history,
+C adds context and F adds A's rate change. Each `case` line gives
+the four source keys, change sign, short pause flag, H, C, F and the
+two squared errors. Each `skip` gives the first reason for exclusion.
+Omit `--details` for totals only. No raw audio check is possible from
+this file.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).

@@ -26,6 +26,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) | [T02](theories/current/paired-opening.md) | Use [S01](#s01-dominica-dialogues) development and [S04](#s04-may-recordings) launch sheets from W03 plus [S19A](#s19a-retagged-deployment) from [#19](https://github.com/DenisSergeevitch/whales2human/pull/19). Predict second clicks. Check anonymous starts in [S05](#s05-birth-encounter) from W01 and [S62R](#s62r-remote-codas), with a waveform check on S62R. |
 | 2026-12-20 | @vezmenov · [#70](https://github.com/DenisSergeevitch/whales2human/pull/70) | [T02](theories/current/bottom-pressure.md) | Reuse [S09](#s09-whalesonic) from F01. Match pulses from ten bottom recordings by two delays. Forecast irregular gaps and check competing waveforms, timing and buoy controls. |
 | 2026-12-20 | @vezmenov · [#82](https://github.com/DenisSergeevitch/whales2human/pull/82) | [T-82](theories/failed/later-repertoire.md) | Reuse [S01](#s01-dominica-dialogues) from W04 with [S82R](#s82r-recording-identifiers) to identify companions and forecast the next observed date, keys 1–4930. |
+| 2026-12-20 | @alex-karo · [#153](https://github.com/DenisSergeevitch/whales2human/pull/153) | [T-153](theories/current/buzz-pause.md) | Reuse [S101B](#s101b-buzz-tables), [S95T](#s95t-norway-deployment-clocks) and [S101T](#s101t-paired-tag-times) from [#101](https://github.com/DenisSergeevitch/whales2human/pull/101). Align seven tags, compare changes in peak click rate with recorded pauses and check timing shifts. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -136,6 +137,44 @@ Whitehead and Luke Rendell**, [Individual, unit and vocal clan level identity cu
 (2016). Used for attribution context only. Sharma et al. and
 Diamant et al. provide the two linked releases. The cross-day
 comparison is our reanalysis.
+
+## S101B Buzz tables
+
+**Saana Isojunno and Patrick J. O. Miller** (2018),
+[Movement and Biosonar Behavior During Prey Encounters Indicate That Male Sperm Whales Switch Foraging Strategy With Depth](https://doi.org/10.3389/fevo.2018.00200).
+Credit the field teams including 3S for collection and the authors for
+the audits, pulse detection and movement estimates. The article is CC BY.
+Separate data terms are unclear. No source files included.
+
+- [Data Sheet 1](https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1),
+  SHA-256 `2b11e1a81e552916a49a3a494ad588dddaa992a8d728b25bd2f1cdc9897b7be5`.
+  [T-153](theories/current/buzz-pause.md) uses only
+  `IsojunnoMiller_2018_btab.csv` for 199a/b/c, 182a/b and 186a/b.
+  Use audit times, durations, peak rates, movement, depth and pauses.
+  We compute the changes, pairings and forecasts.
+- [Supplementary Table 2](https://public-pages-files-2025.frontiersin.org/articles/417124/file/Table_2.DOCX/417124_supplementary-materials_tables_2_docx/1),
+  SHA-256 `2e9516dfbd40c5e72aff419fd97e84b04e7912011ead343e02e344986551b0c1`.
+  Source for units and definitions.
+
+## S95T Norway deployment clocks
+
+**Valeria Teloni, Mark P. Johnson, Patrick J. O. Miller and Peter T. Madsen**
+(2008), [Shallow food for deep divers. Dynamic foraging behavior of male sperm whales in a high latitude habitat](https://doi.org/10.1016/j.jembe.2007.10.010).
+[Author copy](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/04/teloni_et_al_2008a.pdf),
+SHA-256 `2ff54b9186b8a87b1600a0ccba0c48468d2ebc3167c266f7e14f37c262860d5f`.
+Credit the field and annotation teams. Reuse Table 1 UTC attachment times
+for 199a/b/c from [#95](https://github.com/DenisSergeevitch/whales2human/pull/95).
+No separate open license assumed. Link only.
+
+## S101T Paired tag times
+
+**Frans-Peter Lam and the 3S team credited on the cover**, TNO (2018),
+[The 3S-2017 cruise report, TNO 2018 R10958](https://publications.tno.nl/publication/34627071/pohdo8/TNO-2018-R10958.pdf),
+SHA-256 `1a3e36322a4ab6c0104925e7a4bc829a7347bf060e8b95fb05a7310462c50889`.
+Tables 3.7 and 3.8 identify the distinct 182 and 186 tag wearers,
+attachment times and experimental periods. Read 17:0035 as 17:00:35.
+Follow [#127](https://github.com/DenisSergeevitch/whales2human/pull/127)
+for periods between runs. Copyright TNO. Link only.
 
 ## Adding credit
 
