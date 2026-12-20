@@ -2,7 +2,7 @@
 
 Status: **inconclusive** after review. The page stays in the failed folder so that existing links still work. See [Coverage](#coverage-post-hoc-after-review).
 
-**Inconclusive. These annotations cannot score the outcome. After review, the earlier "failed" verdict is withdrawn.** Whale B makes a coda and another voice A answers. The test asks whether B calls again within 10 s. Neither S01 nor S05 documents that B's calls were annotated exhaustively, so a case with no annotated B coda is *unknown*, not silence. Only continuations are observed: at least **192 of 243** after a match and at least **180 of 223** after a mismatch. If unannotated time is treated as silence, the date-stratified difference is **−0.051**. The worst-case range is **−0.229 to +0.178**. The sign reverses if true continuations after a match are annotated just **6.2 %** less often (relative) than after a mismatch. The forecast gains below rest on the same assumption. Nothing here supports the hypothesis, and nothing here shows it is false. The coverage analysis is post hoc.
+**Inconclusive. These annotations cannot score the outcome. After review, the earlier "failed" verdict is withdrawn.** Whale B makes a coda and another voice A answers. The test asks whether B calls again within 10 s of A's last click. Neither S01 nor S05 documents that B's calls were annotated exhaustively, so a case with no annotated B coda is *unknown*, not silence. Only continuations are observed: at least **192 of 243** after a match and at least **180 of 223** after a mismatch. If unannotated time is treated as silence, the date-stratified difference is **−0.051**. The worst-case range is **−0.229 to +0.178**. The sign reverses if true continuations after a match are annotated just **6.2 %** less often (relative) than after a mismatch. The forecast gains below rest on the same assumption. Nothing here supports the hypothesis, and nothing here shows it is false. The coverage analysis is post hoc.
 
 *Earlier version (frozen rule, unannotated = silent), kept for the record:* "No, not beyond what the other whale was already doing." Whale B makes a coda and another voice A answers. B called again within 10 s in **192 of 243** cases when A's coda copied B's type and in **180 of 223** when it did not. The date-stratified difference was **−0.051**, the opposite of the prediction. Adding the match to a forecast built from recent calling made held-out dates worse by **0.006 bits** on average, improving only 2 of 5 scored dates. On the separate 2023 birth encounter, B continued more often after a match (339/515 vs 202/341). The frozen forecast still gained nothing (−0.0007 bits), because the calling rate already explained the difference. This is a failed forecast on these annotations, not a statement about what matching means to whales.
 
@@ -12,12 +12,12 @@ Status: **inconclusive** after review. The page stays in the failed folder so th
 
 - **Cue.** A's coda *matches* B's last coda when both have the same click count and every gap, as a fraction of the coda's duration, is within 0.10.
 - **Prediction time.** A's last click.
-- **Outcome.** B starts another coda in the next 10 s.
+- **Outcome.** B starts another coda within 10 s after A's last click. Every interval on this page is measured from the end of one coda (its last click) to the start of the next, unless it says start to start.
 - **Opportunities.** A's coda must be the next annotated start after B's. It must start after B has finished and within 8 s.
-- **Abstentions.** Overlapping pairs are excluded. We abstain when B had already called again before A finished. We also abstain when the recording has no annotated start 10 s or more later, because missing annotation is not silence.
+- **Abstentions.** Overlapping pairs are excluded. We abstain when B had already called again before A finished. We also abstain when the recording has no annotated start 10 s or more after A's last click, because missing annotation is not silence.
 - **Expected direction.** Matching raises B's continuation. The plan took this direction from the description of matching in exchanges by [Schulz et al. 2008](../../SOURCES.md#s131s-coda-matching-study); it is our hypothesis, not their claim.
 - **Rival.** Matching is common in dense bouts in which B would keep calling anyway.
-  - The baseline is a ridge logistic model trained on other dates. It uses B's silence since its last coda and the number of codas from B, A and third roles in the past minute.
+  - The baseline is a ridge logistic model trained on other dates. It uses the time since B's last annotated coda and the number of codas from B, A and third roles in the past minute.
   - A placebo replaces the cue with A matching an *older* B coda that ended at least 60 s earlier.
 
 ## Results
@@ -45,7 +45,7 @@ Status: **inconclusive** after review. The page stays in the failed folder so th
 
 ## Coverage (post hoc, after review)
 
-The frozen plan abstained only when a recording had no annotated start 10 s or more after the reply. That shows the recording continued. It does not show that every coda by B was annotated. The [methods](../../experiments/README.md#which-recordings-count) call the S01 dialogue table a partial annotation. For S05 we found no documented coverage either. Under the [coverage rule](../../AGENTS.md), `y = 0` therefore cannot be scored as silence. The script now also reports what is still identified:
+The frozen plan abstained only when a recording had no annotated start 10 s or more after A's last click. That shows the recording continued. It does not show that every coda by B was annotated. The [methods](../../experiments/README.md#which-recordings-count) call the S01 dialogue table a partial annotation. For S05 we found no documented coverage either. Under the [coverage rule](../../AGENTS.md), `y = 0` therefore cannot be scored as silence. The script now also reports what is still identified:
 
 | Sample | Observed continuations, match | Mismatch | Unknown (match + mismatch) | Stratified difference if unannotated = silent | Worst-case bounds | Sign reverses if continuations in one arm are annotated less often by |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -64,8 +64,8 @@ Rows include the header and come from [S01](../../SOURCES.md#s01-dominica-dialog
 
 | Rows | What happened | Result |
 | --- | --- | --- |
-| 3178 → 3179 | Role 1 gives a four-click regular coda (gaps 452, 434, 433 ms). Role 2 answers 5.9 s later with the same rhythm. Role 1 is not annotated again within 10 s while role 2 keeps calling. | Match, no continuation |
-| 3181 → 3182 | Role 2 gives a four-click regular coda. Role 3 answers with a five-click coda ending in two fast gaps. Role 2 calls again 4.2 s after role 3 finishes. | Mismatch, continuation |
+| 3178 → 3179 | Role 1 gives a four-click regular coda (gaps 452, 434, 433 ms). Role 2 starts 5.9 s after role 1's last click, with the same rhythm. Role 1 is not annotated again within 10 s of role 2's last click while role 2 keeps calling. | Match, no annotated continuation (outcome unknown after review) |
+| 3181 → 3182 | Role 2 gives a four-click regular coda. Role 3 answers with a five-click coda ending in two fast gaps. Role 2 starts again 3.0 s after role 3's last click (row 3182 ends at 30657.756 s, row 3183 starts at 30660.755 s; 4.2 s start to start). An earlier version gave the start-to-start 4.2 s as if it followed the last click. | Mismatch, annotated continuation |
 
 ## Limits
 
