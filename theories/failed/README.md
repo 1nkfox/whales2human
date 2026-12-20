@@ -16,6 +16,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-114 · The other voice helps fill a missing coda](masked.md) | Adding the other rhythms increased full-series error on all three transfer dates. | Test completed calls only against persistence. [#114](https://github.com/DenisSergeevitch/whales2human/pull/114) · @weals-theater |
 | [T-82 · Today’s companion predicts later rhythm](later-repertoire.md) | The early advantage reversed, even in the same unit. | Check repeated short lags against both animals’ histories. |
 | [T-95 · Other whales’ recent feeding buzzes improve a forecast](shared-foraging.md) | Error increased on two of three recipients and overall. | Independent tag clocks and a full minute between donor data and target. |
+| [T-194 · A buzz predicts when just one of stroke count and vertical travel rises](buzz-combinations.md) | Error rose for all eight recipients across four pairs. | Change only the pairing while keeping the two individual forecasts fixed. |
 | [T02 · Use the latest non-focal opening](latest-gap.md) | The update lost on both May dates. | Repeating the last role-1 gap was more accurate on every date. |
 | [T02 - Follow the other opening](gap-change.md) | Moving halfway toward the other gap change raised error on both dates. | Compare with shrinking the prior change toward zero. |
 | [T01 · Follow the buzz depth](buzz-depth.md) | Error rose by 2.85 m on one day. | Keep the opposite result on the smallest recipient sample. |

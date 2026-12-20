@@ -795,3 +795,52 @@ metres. Positive gain favors the buzz adjustment.
 
 For the [hour check](../theories/failed/buzz-depth.md#hour-labels), append --minus-two-hours
 to the buzz_depth.py command. Only hour labels should change.
+
+## Strokes and vertical travel
+
+[T-194 plan](buzz-combinations-plan.md) · [forecast](buzz_combinations.py) ·
+[forward check](buzz_combinations_check.py) · [report](../theories/failed/buzz-combinations.md).
+Run from the repository root with Python 3.14 (tested 3.14.6).
+These shell commands put the environment, original files and detailed
+results outside the checkout. See [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+and [S160W](../SOURCES.md#s160w-norway-2019-paired-tags). No manual matches.
+
+```sh
+D=$(mktemp -d)
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.3 pandas==3.0.3 rdata==1.1.0 scipy==1.18.1 pyreadr==0.5.9
+f=Manuscript_mtab_etab.Rd
+curl -fsSL --retry 2 "https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/$f" -o "$D/$f"
+f=Supplementary_data.Rdata
+curl -fsSL --retry 2 "https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/$f" -o "$D/$f"
+export OPENBLAS_NUM_THREADS=1
+"$P" -I experiments/buzz_combinations.py "$D" --details > "$D/dev.txt"
+"$P" -I experiments/buzz_combinations.py "$D" --transfer --details > "$D/test.txt"
+"$P" -I experiments/buzz_combinations_check.py "$D" "$D/dev.txt"
+"$P" -I experiments/buzz_combinations_check.py "$D" "$D/test.txt" --transfer
+```
+
+Both readers check SHA-256. Warnings about POSIXct and POSIXt are
+expected. The forecast uses the underlying seconds and checks for
+60 s steps. The checker uses pyreadr timestamps and measurements,
+with rdata for R row names and the 2019 baseline mask.
+
+Expect 1,745 development forecasts (.723918 → .725116) and 2,699
+test forecasts (.692807 → .694654). The checker gives 134 vs 134,
+318 ties on adjacent switches and 87 vs 89, 200 ties with no reused
+target minutes. Omit `--details` and redirection on the first two
+analysis commands to read just the summaries without the checker.
+
+In each text file the CSV follows the summaries. `row` and
+`cue_row` are B and A **R row names** in mtab. Lag is seconds since
+A's bin ended. Hour counts hours since the Unix epoch. `cue` marks
+a start, `q` its expectation and `r` the difference. Outcomes `y`
+and `before` use 0 neither, 1 vertical only, 2 strokes only, 3 both
+and −1 unavailable. `prior` marks one increase in the preceding minute
+relative to the four before it. The last four columns give the joint
+baseline probabilities. H, H_cue, C, F and reverse are losses for B
+alone, B with the adjustment, both histories, both adjusted and the
+opposite adjustment. A negative `gain` marks a miss. `one`, `p`,
+`binary` and `updated` give the single-increase outcome, its baseline
+probability and its two squared errors.

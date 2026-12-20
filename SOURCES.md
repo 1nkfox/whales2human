@@ -42,6 +42,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #117](https://github.com/DenisSergeevitch/whales2human/pull/117) | [T-117](theories/failed/azores-turn.md) | [S01](#s01-dominica-dialogues), [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings), [S117A](#s117a-azores-audit) · Reuse the [#108](https://github.com/DenisSergeevitch/whales2human/pull/108) tagged views and screen. Score next roles on ten dates and the Azores audit. Compare peak levels on the film. |
 | 2026-12-20 | @vezmenov · [PR #126](https://github.com/DenisSergeevitch/whales2human/pull/126) | [T-126](theories/current/coda-sonar.md) | [S62R](#s62r-remote-codas), [S120](#s120-dominica-pulse-intervals) · Join twelve names from [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) and [#120](https://github.com/DenisSergeevitch/whales2human/pull/120). Check raw forecasts, clip coverage, clocks and sample reuse. |
 | 2026-12-20 | @vezmenov · [PR #129](https://github.com/DenisSergeevitch/whales2human/pull/129) | [T-129](theories/current/role-free.md) | [S01](#s01-dominica-dialogues), [S05](#s05-birth-encounter), [S62R](#s62r-remote-codas) · Recount [#104](https://github.com/DenisSergeevitch/whales2human/pull/104) on development views. Compare uniform starts and whole-train shifts. Use [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) birth and Remote timestamps without labels. |
+| 2026-12-20 | @Waland2 · [#194](https://github.com/DenisSergeevitch/whales2human/pull/194) | [T-194](theories/failed/buzz-combinations.md) | Reuse [S148M](#s148m-norwegian-minute-records) for training, [S95T](#s95t-norway-deployment-clocks) for 2005 field context and [S101T](#s101t-paired-tag-times) for 2017 cutoffs. Predict joint stroke and vertical changes on four [S160W](#s160w-norway-2019-paired-tags) pairs and recount adjacent switches. Same recordings as [#179](https://github.com/DenisSergeevitch/whales2human/pull/179). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -232,6 +233,61 @@ attachment times for 199a, b and c in Table 1, the description
 of focal click detection and the visual observation limits. No
 separate open article license assumed. Only derived summaries
 and original timing and forecast code are included.
+
+## S101T Paired tag times
+
+**Frans-Peter Lam and the 3S-2017 cruise team**,
+[The 3S-2017 cruise report](https://publications.tno.nl/publication/34627071/pohdo8/TNO-2018-R10958.pdf),
+TNO 2018 R10958 (2018), all rights reserved. SHA-256
+`1a3e36322a4ab6c0104925e7a4bc829a7347bf060e8b95fb05a7310462c50889`.
+ID from [#101](https://github.com/DenisSergeevitch/whales2human/pull/101).
+T-194 uses Table 3.8 for the two 2017 pairs and the first no-sonar
+session starts as cutoffs. Recording time within each table follows
+[#148](https://github.com/DenisSergeevitch/whales2human/pull/148).
+No report material redistributed.
+
+## S148M Norwegian minute records
+
+**Saana Isojunno**, [Sperm whale response to continous vs. pulsed sonar](https://doi.org/10.17630/73a5ddb2-78b0-4e99-a56b-6fc6c48e8a7b),
+University of St Andrews (2020), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Credit [Teloni et al.](#s95t-norway-deployment-clocks) and the 3S
+field crews for collection. Acoustic and movement processing by
+**Saana Isojunno, Paul J. Wensveen, Frans-Peter A. Lam, Petter H.
+Kvadsheim, Alexander M. von Benda-Beckmann, Lucía M. Martín López,
+Lars Kleivane, Eilidh M. Siegal and Patrick J. O. Miller**,
+[When the noise goes on](https://doi.org/10.1242/jeb.219741) (2020).
+
+[Field definitions](https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434259/README.txt)
+SHA-256 `8606fbf638d88f5d49b99e3ed9c5ddeda60530c1aabe3a26ef2734bbcf49b1bd`.
+[Manuscript_mtab_etab.Rd](https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd)
+SHA-256 `966fe64865e55ed970cfd2e1cc54f271b9daa00dc8ae6b5764fcb9c5e06860bb`.
+[T-194](theories/failed/buzz-combinations.md) reuses sw05_199a/b/c
+and sw17_182a/b and 186a/b from [#148](https://github.com/DenisSergeevitch/whales2human/pull/148).
+Read mtab row names, Tag_ID, Start_UTC, depth_first, fl_rate and
+nBUZZ. Convert start counts to flags and derive joint movement classes
+and training neighbours. No source tables included.
+
+## S160W Norway 2019 paired tags
+
+**Paul J. Wensveen, Saana Isojunno, Petter H. Kvadsheim, Frans-Peter A.
+Lam, Charlotte Curé, Alexander M. von Benda-Beckmann and Patrick J. O.
+Miller**, [Distance matters to sperm whales](https://doi.org/10.1016/j.marpolbul.2025.117742),
+*Marine Pollution Bulletin* 214 (2025), 117742. Credit 3S-2019-OPS
+for fieldwork and identification and the study team for wearer click
+annotations and sensor processing. [Methods and Tables 1–2](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/31812/Wensveen_2025_MPB_Distance-matters-to-sperm-whales_CC.pdf?sequence=1),
+article [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+[Study files](https://github.com/PaulWens/sperm-whale-RL-v-Distance/tree/0a36e4c7cccc514bf19796b3ae5f087bda9d4904),
+`Supplementary_data.Rdata` SHA-256
+`aba021b76f73f759ac98bc435e85faaca4320812a3526502917365b6cbdbd7b8`.
+Checked field meanings in `Supplementary_code.R` at this revision.
+No separate repository license identified. Link only.
+[T-194](theories/failed/buzz-combinations.md) reuses experiments 1, 3,
+8 and 9 from [#160](https://github.com/DenisSergeevitch/whales2human/pull/160)
+and [#163](https://github.com/DenisSergeevitch/whales2human/pull/163).
+Use mtab row names, ind, datetime, depth_first, fluken, BUZZ_pres
+and fitBool_baseline to align earlier marks, classify increases and
+score four outcomes. No positions, raw files or study code included.
 
 ## S117A Azores audit
 

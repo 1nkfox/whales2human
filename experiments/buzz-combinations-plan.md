@@ -166,3 +166,11 @@ against either historical average to isolate strict opposite changes.
 Separately restrict to both tags' first uninterrupted baseline
 blocks because the study baseline also covers some later minutes.
 These checks cannot qualify a new prediction.
+
+[Post hoc checks](https://github.com/Waland2/whales2human/commit/9fa03b161a34c3b2f4750227573f11ec45158164).
+The [recount](buzz_combinations_check.py) gave 87 vs 89 and 200
+ties without reusing targets. Excluding ties with either historical
+mean left 2,607 cases and .001792 excess error. First blocks only
+gave 1,647 and .001953 excess. No change in verdict. Both detailed
+outputs reproduced byte for byte in a clean clone with fresh inputs.
+[Full result](../theories/failed/buzz-combinations.md).
