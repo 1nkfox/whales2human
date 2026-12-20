@@ -39,3 +39,12 @@ sequence by ±6 through ±60 minutes within its post-session series,
 wrapping, rebuild prior flags and matches. Require <5% of common
 shifts attaining the observed matched advantage. Otherwise unresolved.
 No claim of replication. Independently reconstruct ranks and controls.
+
+## Coverage clarification before scoring
+
+The first run stopped at the continuity assertion. Post SON 05 occurs
+in several runs per tag. Require continuous post coverage from the
+earliest recipient history through its target and consecutive A minutes.
+The original shift uses the ordered post rows on each A. Also report
+shifts confined to each uninterrupted post run. State the original
+decision regardless of the sensitivity.
