@@ -1,6 +1,6 @@
 """T-138. Is the shortage of other-voice starts after a coda timed from its end or its start?
 
-Plan: experiments/reply-gap-anchor-plan.md (frozen in commit 7ee16e9).
+Plan: experiments/reply-gap-anchor-plan.md (frozen in commit 81a83d8).
 Standard library only. Inputs are SHA-256 checked and read from an external directory.
 """
 import argparse
@@ -15,7 +15,7 @@ from statistics import median
 LO, HI = 0.25, 2.0          # shortage window from #124, seconds after the reference
 N_ROT, MIN_SPAN = 200, 30.0
 SEED = 20261220
-RULE = {"v2": True}  # --v1 restores the rule frozen in 7ee16e9
+RULE = {"v2": True}  # --v1 restores the rule frozen in 81a83d8
 
 FILES = {
     "S01/sperm-whale-dialogues.csv": "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2",
@@ -107,7 +107,7 @@ def split(we, ws):
 def score(data, m, keep=lambda a, b: True, starts_of=None, details=None, v2=None):
     """Per-day sums [O_end, E_end, O_start, E_start, pairs].
 
-    v1 (plan 7ee16e9): whole end window against whole start window.
+    v1 (plan 81a83d8): whole end window against whole start window.
     v2 (plan revision): end window minus the overlap against start window minus the overlap.
     """
     v2 = RULE["v2"] if v2 is None else v2

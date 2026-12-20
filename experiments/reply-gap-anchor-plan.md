@@ -78,3 +78,7 @@ Changes, all decided on synthetic data:
 Power of v2 on the 13-date sample, 100 synthetic sets each: null 94 "no shortage", 2 inconclusive, 1 false H_end, 3 false H_start; H_end detected **86/100**; H_start detected **89/100**. On the seven development dates alone v2 detects 63/100 and 66/100, so that split is reported but cannot decide.
 
 The v1 rule is kept in the script (`--v1`) and will be scored and reported once alongside v2. S05 remains the different-annotation transfer, scored with the frozen v2 rule and a recording-block interval.
+
+## History note
+
+On 2026-12-20, after scoring, the branch history was rewritten only to replace the commit author email. File trees are byte-identical: the plan commit is now 81a83d8 (tree dc45cc7, formerly 7ee16e9) and the v2 revision is a5f81ac (tree 5b5a2b5, formerly 454255a).
