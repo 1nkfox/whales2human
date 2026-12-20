@@ -98,6 +98,34 @@ turn was just 2.19°. The next was 2.15°, against forecasts of 4.86°
 and 6.71°. The [replay](../../experiments/README.md#fourth-click-and-turns)
 prints every error with the CSV header counted as row one.
 
+## Matching within recordings
+
+The eight openings without a close match account for the small gain
+on 12 April 2016. This is a **post hoc** breakdown of the same forecasts.
+We had already seen the result when we [specified this check](../../experiments/bend-audit.md#review-check-on-the-spent-2016-date).
+
+Within each [S19A](../../SOURCES.md#s19a-retagged-deployment) recording segment
+(REC), pair scored openings when the longer time from click one to four
+is at most 1.10 times the shorter. Keep the fit, movement history and
+duration fixed. Try each partner's ratio in place of the real one.
+Average absolute errors over partners first so each target counts once.
+
+| Windows | Count | Baseline | Actual ratio | Substitute ratio |
+| --- | ---: | ---: | ---: | ---: |
+| With a match | 41 | 3.037° | 3.135° | 3.146° |
+| Without a match | 8 | 7.943° | 7.250° | unavailable |
+
+The real ratio beat substitutes by 0.011° on average but lost to the
+baseline by 0.098° on those same windows. Dropping one of the eight
+matched segments at a time put the advantage over substitutes between
+−0.008° and +0.025°. The 104 pairs reuse openings. Some partners occur
+later, and a common segment cannot guarantee a common caller or activity.
+
+Across all 49 windows, setting every ratio to one gave 3.798° error
+versus 3.807° with actual ratios. Omitting one of the ten segments
+at a time reversed the overall gain against baseline in three cases.
+This single date gives little support for timing specific to each call.
+
 ## What counted
 
 Use one recorder per day. [Assayag et al.](../../SOURCES.md#s19a-retagged-deployment)

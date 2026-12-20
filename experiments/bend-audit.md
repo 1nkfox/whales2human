@@ -69,3 +69,10 @@ no advantage in this subset. A smaller actual error would still need
 independent dates. Substitutes can come later in the recording and share
 activity. This offline control cannot serve as a live forecast. Keep
 the original verdict and thresholds.
+
+After scoring, we split the original errors by match availability to
+locate the overall gain. We also dropped each matched segment in turn,
+keeping the same substitutes for the remaining segments. A separate
+calculation used rational durations from the CSV, unordered pairs and
+augmented least squares on the independent recount. It recovered all
+104 pairs and the three matched errors to six decimals.

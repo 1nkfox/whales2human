@@ -219,7 +219,7 @@ def transfer_controls(calls, group, test, predict, baseline, actual, details):
         if any(rec != name):
             print("Omit", name, f"gain {gain[rec != name].mean():+.6f}")
 
-    segments = set()
+    indices = []
     matched = []
     for i, t in enumerate(duration):
         donors = [j for j, u in enumerate(duration) if j != i and rec[j] == rec[i]
@@ -229,14 +229,25 @@ def transfer_controls(calls, group, test, predict, baseline, actual, details):
         swapped = np.tile(x[i], (len(donors), 1))
         swapped[:, -1] = test[donors, -2]
         error = np.mean(abs(predict(swapped) - y[i]))
-        segments.add(rec[i])
+        indices.append(i)
         matched.append((base_err[i], real_err[i], error))
         if details:
             print("Target", group[i].row, "donors", *(group[j].row for j in donors))
-    print("Matched", len(matched), "unmatched", len(group) - len(matched),
-          "segments with matches", len(segments))
+    segments = rec[indices]
+    missing = np.ones(len(group), dtype=bool)
+    missing[indices] = False
+    print("Matched", len(matched), "unmatched", missing.sum(),
+          "segments with matches", len(set(segments)))
+    if missing.any():
+        print("Unmatched MAE base/cue", f"{base_err[missing].mean():.6f}",
+              f"{real_err[missing].mean():.6f}")
     if matched:
-        print("Matched MAE base/cue/substitute", *(f"{v:.6f}" for v in np.mean(matched, axis=0)))
+        errors = np.array(matched)
+        print("Matched MAE base/cue/substitute", *(f"{v:.6f}" for v in errors.mean(axis=0)))
+        for name in sorted(set(segments)):
+            if any(segments != name):
+                _, real, other = errors[segments != name].mean(axis=0)
+                print("Matched without", name, f"substitute minus cue {other-real:+.6f}")
 
 
 def report(groups, targets, details=False, diagnose=False, controls=None):

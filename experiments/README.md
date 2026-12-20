@@ -485,6 +485,13 @@ measured angle, three forecasts and two absolute errors. The last two
 sections with squared log duration are a separate sensitivity check.
 The 2016 date is now spent for this question.
 
+For the [post hoc checks](../theories/current/fourth-turn.md#matching-within-recordings)
+run the same command with `--controls` added to `--transfer --events`.
+Expect 41 matched and 8 unmatched windows, with matched errors of
+3.036597°, 3.134721° and 3.145680° for baseline, actual and substitute
+ratios respectively. Each `Target` lists the S19A rows used as substitutes.
+The original command and scores are unchanged.
+
 ## Sixth click
 
 [T-38](../theories/failed/sixth-click.md) tests whether the preceding voice's sixth mark improves a probability forecast for the next voice. See the [plan and later checks](sixth-plan.md). From a clone, set `D` to an external input directory as [above](#start-with-one-file). Acquire the original files manually. [sixth.py](sixth.py) checks their [SHA-256 hashes](inputs.sha256).
