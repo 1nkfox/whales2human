@@ -28,15 +28,15 @@ This audit cannot establish that a whale heard a call, that an unmarked interval
 3. Independently reimplement the observed/expected arithmetic without importing the replay, and compare every tag's counts. Verify the S01 SHA-256 and each downloaded S06 SHA-256. Preserve failures and exclusions.
 4. A role-specific coverage claim requires the other-role observed count to exceed its circular-shift expectation and to remain positive after leaving out each tag. If that sign is unstable, or expected coverage is too small to interpret, report **inconclusive**. In all cases report the descriptive result and the annotation-coverage limitation; do not promote this audit to a discovery without new independent encounters.
 
-## Reproduce
+## Result and Reproduce
 
-With Python 3.12, NumPy and SciPy available, and raw inputs outside the checkout:
+The replay found 1,035 complete prefixes versus 227.992 expected across the 12 shared tags and 128 windows; role 1 gave 404 versus 85.054 and roles greater than 1 gave 631 versus 142.938. This is a descriptive annotation-coverage result, not independent biological replication.
+
+Follow [the role-stratified replay instructions](README.md#role-stratified-s01-replay) for the S01 download and **full S06 ZIP extraction**; `fetch.py sensors` is not sufficient for these 12 tags. With `D` and `P` set as there:
 
 ```sh
-D="$HOME/whales2human-inputs"
-python3.12 -I experiments/lead-runs/fetch.py "$D" sensors
-python3.12 -I experiments/review_window_roles.py "$D"
-python3.12 -I experiments/review_window_roles_check.py "$D"
+"$P" -I experiments/review_window_roles.py "$D" > "$D/review-window-roles-primary.json"
+"$P" -I experiments/review_window_roles_check.py "$D" "$D/review-window-roles-primary.json"
 ```
 
 The replay writes no raw sensor or audio files into the repository. The expected S01 digest is `1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2`; S06 digests are pinned in `experiments/inputs.sha256` and `experiments/recipient/inputs.sha256`.
