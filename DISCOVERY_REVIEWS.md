@@ -149,3 +149,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#387](https://github.com/DenisSergeevitch/whales2human/pull/387). No discovery changed. [T-387](theories/current/gap-transfer.md) had only four usable April updates.*
 
 *Reviewed 2026-12-20 in [#15](https://github.com/DenisSergeevitch/whales2human/pull/15). No discovery changed. The [click-count forecast](theories/failed/count-copy.md) lost to repeating the wearer’s own count, 82 to 104 correct in 114 cases.*
+
+*Reviewed 2026-12-21 in a follow-up to [#71](https://github.com/DenisSergeevitch/whales2human/pull/71), author @siriusfreak. No discovery changed. Two wording fixes requested in the #71 approval: the voice-marker replay paragraph now describes double credits by relative proximity instead of "resolves", and the S19A note names the earlier draft ID correctly (S22).*
