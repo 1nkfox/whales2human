@@ -31,3 +31,12 @@ and independent recount. Remove entire REC with disputed role 1
 copies as sensitivity (same-day other tag, equal count >=4 and
 all gaps within 2 ms). Next seek four localized sources.
 Run python3 -I experiments/interleaved.py FILE on pinned S01.
+
+## Post-score audit
+
+8/16 hits on two dates, 3/8 with disjoint targets. All eight hits
+appear to be rotations of 2,1,4,3. Group consecutive hit windows
+within REC and report their union, duration, and whether a shared
+four-role cycle exactly reproduces it. Compare counts of eligible
+windows with the same shuffles as a descriptive selection diagnostic.
+No change to the forecast or claim of independent cycles.
