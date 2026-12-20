@@ -5,6 +5,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | Track | What a new contributor could bring |
 | --- | --- |
 | [T01 · Dive intentions](dive-intention.md) | New recordings before either whale turns. Our [two-tag check](paired-descent.md) found only one eligible fast opening. The [one-minute test](one-minute-departure.md) also needs new encounters. Continuous audio would let us [check for missed calls](annotation-coverage.md). |
+| [T-352 · Descent reinforcement](descent-reinforcement.md) | Independently located callers and isolated openings with enough earlier motion comparisons. |
 | [T02 · Shared rhythm](shared-rhythm.md) | A timing prediction that works before the second voice enters. Check the [two-buoy test](array-pace.md) with independent locations. Check [near arrivals](pacific-arrival.md) on assigned pairs. Check [quick second clicks](paired-opening.md) independently. Check the [level test](bottom-pressure.md) with independent pulse labels. Separate [Guadeloupe paths](guadeloupe.md) on an array. Verify [Bahamas echoes](bahamas-echo.md) across receivers. Check [short leads](close-lead.md) with known source locations. Check the [return clock](return-clock.md) on new encounters. See [Hawaii pace](hawaii-pace.md). October error rose and July had no eligible paths. Both encounters were reused. |
 | [T03 · Endings](endings.md) | Independent boundaries for a call, preferably from another recording team. |
 | [T-49 · Drawing level](convergence.md) | Synchronized tag pairs with both tempos and evidence separating the caller’s movement from the recipient’s. |
@@ -17,6 +18,6 @@ These are open questions. Each page proposes a test. No result has been counted 
 | [T-176 · Alternating voices](alternating-voices.md) | Check whether pulse intervals distinguish repeated callers on independently localized pairs, with two receiver views. |
 | [T03 · May waveform audit](may-boundaries.md) | A search missed a marked continuation. Test recovery on independently localized calls. |
 | [T-246 Buzz endings](buzz-ends.md) | New simultaneous tags with measured arrivals and enough matched endings in both directions. |
-| [T-352 · Descent reinforcement](descent-reinforcement.md) | Independently located callers and isolated openings with enough earlier motion comparisons. |
+| [T-387 Third gap transfer](gap-transfer.md) | All 24 cue assignments preserved the four April gains. Seek more independently localized turns per recording. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
