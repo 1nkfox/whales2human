@@ -204,6 +204,31 @@ def challenge(d):
     rotate(d)
 
 
+def bound(d, tolerance=1e-7):
+    """Post hoc. Enclose the minimum Brier loss for all nonnegative weights."""
+    w = weights(d)
+    y, base, residual = d.y.to_numpy(), d.base.to_numpy(), d.resid.to_numpy()
+    assert np.all(residual != 0)
+    left = (sigmoid(base)-y)**2
+    right = (d.flag.to_numpy()-y)**2  # limit as coefficient goes to infinity
+    best, at = min((w @ left, 0.), (w @ right, np.inf))
+    lower = best
+    stack = [(0., np.inf, left, right)]
+    while stack:
+        a, b, la, lb = stack.pop()
+        optimistic = w @ np.minimum(la, lb)
+        if optimistic >= best - tolerance:
+            lower = min(lower, optimistic)
+            continue
+        mid = max(1., 2*a) if np.isinf(b) else (a+b)/2
+        lm = (sigmoid(base + mid*residual)-y)**2
+        best, at = min((best, at), (w @ lm, mid))
+        stack.extend([(mid, b, lm, lb), (a, mid, la, lm)])
+    assert lower <= best + 1e-14 and best-lower <= tolerance + 1e-14
+    print("hindsight loss", lower, best, "attained at", at,
+          "max saving (%)", 100*(1-best/(w @ left)), 100*(1-lower/(w @ left)))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("file", type=Path)
@@ -222,6 +247,7 @@ def main():
             report(f"exp {k}", g)
         if shift == 0:
             challenge(d)
+            bound(d)
         if args.details:
             for r in d.itertuples():
                 print("case", shift, r.exp, r.tag, r.B, r.A, r.age,

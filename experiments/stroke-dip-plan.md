@@ -142,3 +142,11 @@ Start at zero and infinity (the limiting prediction is the A flag).
 Subdivide promising intervals until the lower and attained bounds
 are within 10⁻⁷ absolute Brier. Report a bracket and whether the
 planned threshold is reachable. Keep the frozen result regardless.
+
+The first bracket gave a best saving between 0 and 0.000123%,
+with zero weight best among evaluated values. That rules out 1%
+but leaves a tiny interval near zero. After seeing that result and
+a positive derivative of Brier loss at zero, tighten the same bound.
+Use a uniform second derivative bound to show increasing loss near
+zero, then the original endpoint approach beyond that neighborhood.
+Retain the first bracket. This numerical refinement is post hoc.
