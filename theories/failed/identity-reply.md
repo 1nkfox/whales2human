@@ -1,8 +1,8 @@
-# T-PRNUM · Does an identity coda bring the other whale's next coda sooner?
+# T-189 · Does an identity coda bring the other whale's next coda sooner?
 
 **Retire this forecast.** Knowing that the caller had just produced the 1+1+3 rhythm did not help forecast when the whale it had been calling with would start its next coda. On seven development dates, adding the label changed the date-averaged error by **−0.0007 log10 units** (a slight loss). **349 of 1,000** within-recording label shuffles did at least as well. The fitted effect pointed the **wrong way** (slightly *later* replies after 1+1+3) in **all 7** folds. A 2023 encounter scored by an ICI-based label was flat. The mean gain across 17 recordings was +0.0002, and 9 of 17 were positive.
 
-@OWNER · #PRNUM · [Frozen plan](../../experiments/identity-reply-plan.md) · [Replay](../../experiments/README.md#identity-coda-reply)
+@Takexito · [#189](https://github.com/DenisSergeevitch/whales2human/pull/189) · [Frozen plan](../../experiments/identity-reply-plan.md) · [Replay](../../experiments/README.md#identity-coda-reply)
 
 ## The idea and its rival
 
