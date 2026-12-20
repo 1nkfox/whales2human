@@ -69,14 +69,19 @@ class Call:
 
 def annotations(root, tags):
     calls, check = defaultdict(list), defaultdict(list)
+    prefixes = {t[:3] for t in tags}
     for name in ("S01/sperm-whale-dialogues.csv", "S19A/sw103a.csv"):
         secondary = name.startswith("S19A")
         with verified(root, name).open(encoding="utf-8-sig", newline="") as f:
             for i, r in enumerate(csv.DictReader(f), 2):
                 tag = r["REC"][2:6]
-                if tag[:3] not in {t[:3] for t in tags}:
+                if tag[:3] not in prefixes:
                     continue
                 n = int(float(r["nClicks"]))
+                if secondary and tag != "103a" and (n > 40 or any(
+                        D(r[f"ICI{k}"]) <= 0 for k in range(1, n))):
+                    print("unusable S19A cross-check", tag, i)
+                    continue
                 gaps = tuple(D(r[f"ICI{k}"]) for k in range(1, n))
                 times = tuple(accumulate(gaps, initial=D(r["TsTo"])))
                 focal = float(r["Focal"]) if secondary else int(r["Whale"]) == 1
@@ -91,7 +96,7 @@ def annotations(root, tags):
                     calls[tag].append(c)
     # Published assignment metadata only. The same-day clock offset is unknown.
     disputed = set()
-    for prefix in {t[:3] for t in tags}:
+    for prefix in prefixes:
         own = [c for t in calls if t.startswith(prefix) for c in calls[t] if c.wearer]
         for a, b in combinations(own, 2):
             if a.tag != b.tag and a.similar(b):

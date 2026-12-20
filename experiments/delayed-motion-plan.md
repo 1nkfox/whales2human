@@ -143,3 +143,10 @@ planned. Check each single-date deletion and omit the single REC
 with most triples (breaking ties by name). Give ties to the baseline.
 Use unrounded scores. The recount keeps #286's published windows.
 Missing annotations never count as silence.
+
+The first development run at `9dea44e` stopped at S19A row 3313
+before loading any sensor file. Thirteen cross-check rows have a
+zero gap within the stated count or exceed the available columns
+(row 396 reports 54 clicks). Treat those as unavailable for matching,
+never repair the gaps. S01 and 103a have no such invalid sequences.
+The primary call inventory, timing and scores are unchanged in design.
