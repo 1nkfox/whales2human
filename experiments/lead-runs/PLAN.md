@@ -640,3 +640,37 @@ average loss, omissions, disjoint windows, chronological score and
 May scores. The cutpoint and hypotheses have already been seen on these
 data. No search over alternatives, no claim of a new prediction source.
 Independently check the multi-variable fit with an alternative optimizer.
+
+## Last source challenge, still exploratory
+
+The two-receiver April example has already been chosen and all its
+orders are known. The 13th first gap missed 2 ms. The following test
+specifically avoids first clicks in both matching and voice recovery.
+It cannot turn that failure into a pass. It asks whether the evidence
+for two received streams depends on the very first clicks being scored.
+
+Take the same 16 on sw091b002_13142. Drop click 1, the opening gap, all
+pulse measurements, source labels and role information. Using only the
+second through fifth click times, seek the corresponding 16 across
+all other deployments, including wrong dates. Sort each target REC by
+second click, keep intervening codas and reject invalid or incomplete
+matches. Require five clicks per coda, suffix gaps within the same 2 ms
+tolerance and no more than 20 ms spread in cross-tag second-click
+offsets across a one-to-one assignment. No requirement that matched
+codas occur in the same rank order. Verify the match by an independent
+ordered scan whenever minimum spacing of second clicks exceeds 20 ms.
+Report coverage and any multiplicity. This is conditional on the
+size and location of the known example and original coda segmentation.
+
+Cluster per-coda median tag differences of clicks 2-5 into two groups
+by minimum squared error with no labels, no minimum size and no order
+constraint. Report best and next best cuts, full gaps and any source
+conflicts on each receiver after unmasking, and the induced order.
+Repeat with disjoint halves 2/4 and 3/5 and the last click alone.
+As a harder forward check, transfer class centres (median by local role)
+from the earlier 12 calls on the same tags, rank paired as in context.py.
+Apply the midpoint unchanged to every later aligned call. Report failures
+over all 23 and, separately, the 16 of interest. No recentering. Changing
+geometry, drifting clocks, label reuse, mark errors or data selection can
+all affect these tests. Never claim independence of annotation or a
+verified emitter based on the offsets alone.
