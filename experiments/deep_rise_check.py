@@ -25,6 +25,9 @@ from scipy.io import loadmat
 
 TAGS = "106a 106b 119a 119b 078a 078b 078c 090a 090b 091a 091b 100a 100b".split()
 ADDED = "061b 085a 114b".split()   # post hoc: unavailable at first scoring
+# Raw W02 release flags; coverage ends MARGIN s before each (scorer reading).
+# A post hoc sensitivity also uses margin 0 (listed values taken as the cut).
+MARGIN = 30
 RELEASE = dict(zip("106a 106b 119a 119b 078a 090b 061b 085a 114b".split(),
                    (30655, 32175, 33470, 31620, 35600, 32485, 26830, 34260, 23390)))
 
@@ -99,11 +102,11 @@ class Depth:
         return self.cache[i]
 
 
-def last_index(d, tag):
+def last_index(d, tag, margin=MARGIN):
     n = len(d)
     e = n
     if tag in RELEASE:
-        e = min(e, 10 * (RELEASE[tag] - 30))
+        e = min(e, 10 * (RELEASE[tag] - margin))
     j = n - 1
     if d[j] <= 10:
         while j > 0 and d[j - 1] <= 10:
@@ -264,17 +267,19 @@ def main(root):
     dates = read_dates(root)
     bad = duplicates(rows, dates)
     print("flagged role-1 duplicates:", len(bad))
-    runs = [("frozen 13 tags", TAGS, 50, 120), ("frozen 13 tags", TAGS, 20, 300),
-            ("POST HOC added tags", ADDED, 50, 120), ("POST HOC all 16 tags", TAGS + ADDED, 50, 120)]
-    for name, tags, deep, hist in runs:
+    runs = [("frozen 13 tags", TAGS, 50, 120, MARGIN), ("frozen 13 tags", TAGS, 20, 300, MARGIN),
+            ("POST HOC added tags", ADDED, 50, 120, MARGIN), ("POST HOC all 16 tags", TAGS + ADDED, 50, 120, MARGIN),
+            ("POST HOC literal coverage (margin 0 s), frozen 13 tags", TAGS, 50, 120, 0),
+            ("POST HOC literal coverage (margin 0 s), all 16 tags", TAGS + ADDED, 50, 120, 0)]
+    for name, tags, deep, hist, margin in runs:
         allc, tot, aud = [], defaultdict(int), defaultdict(int)
         for tag in tags:
             y, mth, dy = dates[tag]
             m = loadmat(verify(root, "S06/sw%02d_%sprh10.mat" % (y % 100, tag)), squeeze_me=True, variable_names=["p"])
             d = Depth(m["p"])
-            cs, why = cases_for(tag, d, last_index(d, tag), rows, bad, deep, hist)
-            if deep == 50 and hist == 120:
-                for k_, v in coda_audit(tag, d, last_index(d, tag), rows, bad).items():
+            cs, why = cases_for(tag, d, last_index(d, tag, margin), rows, bad, deep, hist)
+            if deep == 50 and hist == 120 and margin == MARGIN:
+                for k_, v in coda_audit(tag, d, last_index(d, tag, margin), rows, bad).items():
                     aud[k_] += v
             for c in cs:
                 c["date"] = "%04d-%02d-%02d" % dates[tag]
@@ -282,7 +287,10 @@ def main(root):
             for k_, v in why.items():
                 tot[k_] += v
         print(f"\n{name}, depth >= {deep} m, window {hist} s:", dict(tot), "total", sum(tot.values()))
-        print("  retained", len(allc), "cue", int(sum(c["cue"] for c in allc)), "rise", int(sum(c["y"] for c in allc)))
+        print("  retained", len(allc), "cue", int(sum(c["cue"] for c in allc)), "rise", int(sum(c["y"] for c in allc)),
+              "rise|cue", int(sum(c["y"] for c in allc if c["cue"])),
+              "rise|none", int(sum(c["y"] for c in allc if not c["cue"])),
+              "no-cue", int(sum(1 for c in allc if not c["cue"])))
         level = [c for c in allc if -0.1 <= c["x"][1] <= 0.3]
         print("  level", len(level), "level with cue", int(sum(c["cue"] for c in level)),
               "rises after cue", int(sum(c["y"] for c in allc if c["cue"])),

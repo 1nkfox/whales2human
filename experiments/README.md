@@ -2205,7 +2205,13 @@ times by state (84 rising, 0 level, 384 descending), all covered
 deep times on the main 10 s grid (3,987 level, 1,318 of them followed
 by a rise; 11,587 rising, equal to the rising exclusion; earlier
 off-grid version from sample 304: 3,989 level, 1,324 rises) and the
-depth and window sensitivity grid. A post hoc audit (added after review) reads the wearer's state at each unflagged coda's own last click: 604 deep codas, 149 rising, 0 level, 455 descending (first click: 151, 0, 453; 956 shallow, 59 outside coverage). The last table is the non-frozen
+depth and window sensitivity grid. A post hoc audit (added after review) reads the wearer's state at each unflagged coda's own last click: 604 deep codas, 149 rising, 0 level, 455 descending (first click: 151, 0, 453; 956 shallow, 59 outside coverage). Coverage ends 30 s before each raw W02 release flag
+listed in the plan (for example 10 × (30655 − 30) samples on 106a). A post hoc
+sensitivity (added after review) prints the literal reading, with the listed
+values taken as the cut (margin 0 s): expect coverage 6,426, retained 385,
+cue 148, rises 0/148 and 0/237, 0 scorable dates and `evidence gap`; on 16 tags
+694 retained, 12/306 and 0/388, 1 scorable date and `evidence gap`. The
+checker prints the same counts in its two "literal coverage" blocks. The last table is the non-frozen
 20 m / 300 s model cross-check, with an equal-date gain of
 −0.00183963. The checker prints the same reason counts and per-date
 gains for the primary and 20 m / 300 s sets.

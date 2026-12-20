@@ -33,6 +33,12 @@ AHEAD = 600               # 60 s of samples
 DEEP, RISE, STILL = 50.0, 10.0, -0.1
 LAM = 1.0
 TOL = Decimal("0.002")
+# Coverage end: raw W02 suspected-release flags in file seconds (the values in
+# experiments/dive.py, which stops 30 s before each flag), MINUS a further
+# MARGIN = 30 s. The plan's wording "release flags minus 30 s (106a 30655, ...)"
+# lists the raw flags. The literal alternative reading (listed values are already
+# the cut, margin 0) is printed as a post hoc sensitivity.
+MARGIN = 30
 FLAGS = {"106a": 30655, "106b": 32175, "119a": 33470, "119b": 31620,
          "078a": 35600, "090b": 32485,    # W02 release flags, file seconds
          "061b": 26830, "085a": 34260, "114b": 23390}  # W02 flags (experiments/dive.py), post hoc tags
@@ -127,11 +133,11 @@ def trailing_depth(p):
     return depth
 
 
-def coverage_end(depth, name):
+def coverage_end(depth, name, margin=MARGIN):
     n = len(depth)
     end = n
     if name in FLAGS:
-        end = min(end, FS * (FLAGS[name] - 30))
+        end = min(end, FS * (FLAGS[name] - margin))
     if depth[-1] <= 10:
         j = n - 1
         while j > 0 and depth[j - 1] <= 10:
@@ -282,7 +288,7 @@ def gate(prim):
     return None
 
 
-def build(root, verbose=True, tag_list=TAGS):
+def build(root, verbose=True, tag_list=TAGS, margin=MARGIN):
     dates = tag_dates(root)
     rows = dialogues(root)
     flagged = flag_duplicates(rows, dates)
@@ -306,7 +312,7 @@ def build(root, verbose=True, tag_list=TAGS):
         if float(m["fs"]) != FS:
             raise ValueError(tag)
         depth = trailing_depth(m["p"])
-        end = coverage_end(depth, tag)
+        end = coverage_end(depth, tag, margin)
         recs = select(tag, depth, end, rows, flagged)
         own = [r for r in rows if r["tag"] == tag and r["row"] not in flagged]
         nonw = [r for r in own if r["role"] != 1]
@@ -510,7 +516,7 @@ def extension(root, cases13, tags13, rotations):
     at first scoring, reported separately, then the frozen rule on all 16 tags."""
     print("\n" + "=" * 78)
     print("POST HOC EXTENSION (not part of the frozen 13-tag result): tags", ", ".join(ADDED))
-    print("  Same frozen rules; coverage ends at W02 release flags minus 30 s "
+    print("  Same frozen rules; coverage ends 30 s before the raw W02 release flags "
           f"({', '.join(f'{t} {FLAGS[t]}' for t in ADDED)}).")
     grid, tags, flagged, dates = build(root, verbose=False, tag_list=ADDED)
     print("\nGrid times by tag and reason, added tags")
@@ -544,6 +550,24 @@ def extension(root, cases13, tags13, rotations):
                   label="All 16 tags (post hoc)")
 
 
+def coverage_sensitivity(root, tag_list, label):
+    """Post hoc (after review of PR #362): the literal reading of the plan's coverage
+    wording, i.e. the listed flag values are already the cut (margin 0 s)."""
+    grid, _, _, _ = build(root, verbose=False, tag_list=tag_list, margin=0)
+    tot = Counter(r["reason"] for r in grid)
+    cases = [r for r in grid if r["reason"] is None]
+    s = score(cases, quiet=True)
+    nc = sum(c["cue"] for c in cases)
+    rc = sum(c["rise"] for c in cases if c["cue"])
+    rn = sum(c["rise"] for c in cases if not c["cue"])
+    v = gate(s)
+    print(f"\nPOST HOC coverage-end sensitivity, literal reading (flag values are the cut, "
+          f"margin 0 s), {label}:")
+    print("  " + ", ".join(f"{r or 'retained'} {tot[r]}" for r in REASONS) + f"; total {len(grid)}")
+    print(f"  retained {len(cases)}, cue {nc}, rises {rc}/{nc} after cue, {rn}/{len(cases) - nc} otherwise; "
+          f"scorable dates {s['scorable']}; pre-rotation verdict {v or 'needs rotation null'}")
+
+
 def main(root, details=False, rotations=999):
     grid, tags, flagged, dates = build(root)
     print("\nGrid times by tag and reason (frozen 13 tags)")
@@ -568,7 +592,9 @@ def main(root, details=False, rotations=999):
         for c in cases:
             print(f"  {c['tag']} {c['t0']} {c['depth']:.3f} {c['v30']:+.4f} {c['v10']:+.4f} "
                   f"{c['own']} {c['cue']} {c['rise']}")
+    coverage_sensitivity(root, TAGS, "frozen 13 tags")
     extension(root, cases, tags, rotations)
+    coverage_sensitivity(root, TAGS + ADDED, "all 16 tags (post hoc)")
     return prim, verdict
 
 
