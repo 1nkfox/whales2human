@@ -1,13 +1,13 @@
 # T-446 · Does a larger calling audience bring the clan's identity coda?
 
-**Status: inconclusive (exploratory).** Owner @Takexito · [#446](https://github.com/DenisSergeevitch/whales2human/pull/446) · [Frozen plan](../experiments/audience-identity-plan.md) · [Scorer](../experiments/audience_identity.py) · [Independent check](../experiments/audience_identity_check.py) · [How to rerun](../experiments/README.md#audience-size-and-the-identity-coda)
+**Status: inconclusive (exploratory).** Owner @Takexito · [#446](https://github.com/DenisSergeevitch/whales2human/pull/446) · [Frozen plan](../../experiments/audience-identity-plan.md) · [Scorer](../../experiments/audience_identity.py) · [Independent check](../../experiments/audience_identity_check.py) · [How to rerun](../../experiments/README.md#audience-size-and-the-identity-coda)
 
 ## In plain words
 
 Sperm whales in the Eastern Caribbean "EC1" clan share a coda, three
 evenly spaced clicks after two slower ones (written 1+1+3), that marks
 their clan more clearly than any other coda
-([Gero, Whitehead and Rendell 2016, S24G](../SOURCES.md#s24g-identity-cues)).
+([Gero, Whitehead and Rendell 2016, S24G](../../SOURCES.md#s24g-identity-cues)).
 If that coda serves to say "I belong to this clan" to listeners, a whale
 might use it more when more other whales are calling around it.
 
@@ -24,7 +24,7 @@ effect most of the time, so this does not rule an audience effect out.
 Related: [#189](https://github.com/DenisSergeevitch/whales2human/pull/189)
 used 1+1+3 as a cue for reply timing. [#128](https://github.com/DenisSergeevitch/whales2human/pull/128)
 tested whether several voices preceded a listener's dive, a quorum idea
-from [Bousquet et al. 2011 (S-BQ11)](../SOURCES.md#s-bq11-quorum-calls).
+from [Bousquet et al. 2011 (S-BQ11)](../../SOURCES.md#s-bq11-quorum-calls).
 Coda-type copying was tested in [#252](https://github.com/DenisSergeevitch/whales2human/pull/252)
 and [#317](https://github.com/DenisSergeevitch/whales2human/pull/317). Here
 the identity coda is the outcome and the number of calling voices is the cue.
@@ -159,14 +159,14 @@ primary analysis or the verdict.
    first run's 120 s rule.
 2. **Truncated `sw061b00` label.** S19A labels 838 sw061b rows
    `sw061b00`. Matching Tag + exact `TsTo` to the
-   [S01](../SOURCES.md#s01-dominica-dialogues) dialogue table splits them
+   [S01](../../SOURCES.md#s01-dominica-dialogues) dialogue table splits them
    into sections sw061b002, 003 and 004 (74, 724 and 40 rows, none
    unmatched). This does not matter here. Both scripts place codas on
    the tag clock (`TsTo`, which never decreases along sw061b) and never
    read `REC`. The sections are 629 s and 2,735 s apart, longer than the
    120 s history, so no case's window or history spans a boundary.
    Applying the split would change no case, so the analysis is
-   unchanged. [`audience_identity_sections.py`](../experiments/audience_identity_sections.py)
+   unchanged. [`audience_identity_sections.py`](../../experiments/audience_identity_sections.py)
    (post hoc check) prints these facts.
 3. **Zero stored gaps.** 14 S19A rows have a stored 0 among their first
    `nClicks − 1` gaps. The plan says an end is unknown when a stored gap
