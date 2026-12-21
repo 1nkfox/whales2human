@@ -67,3 +67,8 @@ horizon once, from the length of the files, and did not tune them.
 
 One lander sees whales within about 3 km for minutes. "Own history" is at most four minutes, so a longer history could absorb the gain.
 Whales in different recordings may be the same animal. Only part 1, within one recording, is certain to compare different animals.
+
+## Changes after the freeze
+
+- 2026-12-21, before any test score. `detect()` in [`lander.py`](lander.py) crashed on 11 of 1,784 files of BLE AMAR705 whose last click lay within 4.5 ms of the
+  end of the file. The bound is now correct. Other files give the same clicks as before.

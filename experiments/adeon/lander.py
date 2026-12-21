@@ -133,7 +133,7 @@ def detect(x, thr=15.0, mind=int(0.008 * FS), h=48, maxlag=9):
                    for k in range(nb)])
     nf[nf <= 0] = np.inf
     pk = _pick(e, nf, thr, mind)
-    pk = pk[(pk > h + maxlag + 2) & (pk < y.shape[1] - h - maxlag - 2)]
+    pk = pk[(pk > h + maxlag + 2) & (pk <= y.shape[1] - 3 * h // 2)]
     if not len(pk):
         return np.zeros((0, 10)), nf
     n = 2 * h
