@@ -4229,3 +4229,33 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Repeat after a restart
+
+[T-810](../theories/failed/restart-repeat.md) · [Plan and decisions](restart-repeat-plan.md).
+From the checkout root with Python 3.12. Use the pinned
+[S148M](../SOURCES.md#s148m-norwegian-minute-records) and
+[S160W](../SOURCES.md#s160w-norway-2019-paired-tags) releases outside the tree.
+
+```sh
+D=$(mktemp -d)
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -I -m pip install rdata==1.1.0 numpy==2.3.5 pandas==3.1.2 xarray==2026.12.0 scipy==1.17.0
+f=Manuscript_mtab_etab.Rd
+curl -fLsS "https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/$f" -o "$D/$f"
+f=Supplementary_data.Rdata
+curl -fLsS "https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/$f" -o "$D/$f"
+"$P" -IB experiments/restart_repeat.py "$D" --dev --cases > "$D/dev.txt"
+"$P" -IB experiments/restart_repeat.py "$D" --cases > "$D/test.txt"
+"$P" -IB experiments/restart_repeat_check.py "$D" "$D/dev.txt" "$D/test.txt"
+```
+
+Both scripts check source digests. Expect 531 and 1,163 decisions,
+153 and 173 restarts respectively. On the latter mean log loss
+.681338 → .675155 with 592 of 1,999 shifts at least as good.
+The CSV after each summary lists R row names ar (cue), br (target),
+restart flag R, cue x, outcome y and probabilities. For R=0 the
+updated probability and gain are the established-run control only.
+A negative gain is a worse log score. The check independently rebuilds
+eligibility and refits the test forecasts. No manual matching.
