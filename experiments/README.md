@@ -4229,3 +4229,7 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## A smooth cut in the W01 comparison
+
+[T-926](../discoveries/smooth-cut.md) · Use [S01](../SOURCES.md#s01-dominica-dialogues) and Python 3.11+ without extra packages. Run `python3 -I experiments/smooth_cut.py /path/to/sperm-whale-dialogues.csv`. Expect 70/70 and 16/16 exact cuts, with 68 and 15 W01 hits. Each method prints its hit fraction and then its exact cut fraction. Use `--details` for individual outcomes. No manual choices.
