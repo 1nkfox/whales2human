@@ -1451,6 +1451,7 @@ python3 -I experiments/overlap_boundaries.py "$D" --higher
 python3 -I experiments/overlap_boundaries.py "$D" --third
 python3 -I experiments/overlap_boundaries.py "$D" --edges
 python3 -I experiments/overlap_boundaries.py "$D" --triple-edges
+python3 -I experiments/overlap_boundaries.py "$D" --edge-events
 ```
 
 Expect 324 pairs and 126 interior starts per table, then 128 and 129
@@ -1580,6 +1581,16 @@ and `R_after_84` give E, 84 − E and 84/E in that limit. Expect three
 positive margins per table. Compare `E84_ms` (where E reaches 84)
 with `contact_85_ms` and check the actual count `O_at_E84`.
 `ties_84_ms` lists isolated dips to 83 before the 85th event.
+
+Use `--edge-events` or JSON `edge_events` to [follow the actual count](../theories/current/overlap-boundaries.md#what-happens-at-85-and-86-overlaps)
+through the original span. For each table, group and edge, select the
+first row with `O_before = O_at = 84` and `O_after = 85`, then repeat
+for 85 to 86. `shift_ms` measures total outward movement. `lost_at` and
+`gained_after` use S19A row IDs. A reversal has both, with no net gain.
+`R_at` is the full ratio at contact and `R_after` its limit just beyond.
+`equality_until_next_ms` gives any equality strictly before the next
+contact. `span_end` marks the original extent. Compare `summed_ms`
+(sum of durations in the affected REC) with `span_ms` there.
 
 ## Overlap without roles
 

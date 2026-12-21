@@ -314,7 +314,7 @@ def edge_rows(a, b, cases, audit, names):
     kept = [v for (r, j), v in pairs.items() if r != GROUP_OMIT]
     triple = sorted(audit[rec]["confirmed"])
     assert triple == [1340, 1347, 1376]
-    original, details = [], []
+    original, details, ledger = [], [], []
     for s in FILES:
         joint = group_records(cases, audit, s, dict.fromkeys(triple, "joined"))
         o = sum(v["all_O"] for v in joint)
@@ -336,7 +336,9 @@ def edge_rows(a, b, cases, audit, names):
             full = (e-o)/rate
             first, last = x[1]-x[0], x[-1]-x[-2]
             assert 0 < cut < full and full > first + last
-            details.extend(edge_contacts(s, k, x, others, groups_end[k], o, e, rate, cut, full))
+            for row, trace in edge_contacts(s, k, x, others, groups_end[k], o, e, rate, cut, full):
+                details.append(row)
+                ledger.extend(trace)
             if k == 1340:  # Preserve the original --edges columns.
                 end, left = max((t[-1], j) for j, t in others.items() if t[-1] < x[0])
                 start, right = min((t[0], j) for j, t in others.items() if t[0] > x[-1])
@@ -349,11 +351,11 @@ def edge_rows(a, b, cases, audit, names):
                     first_gap_ms=float(first), last_gap_ms=float(last),
                     left=left, earlier_ms=float(x[0]-end),
                     right=right, later_ms=float(start-x[-1])))
-    return original, details
+    return original, details, ledger
 
 
 def edge_contacts(s, k, x, others, delta, o, e, rate, cut, full):
-    """First change at either edge, including strict ties and the open interval after."""
+    """Trace both outer clicks through the original span, including strict ties."""
     def events(lo, hi):
         incoming = {(j, k) for j, t in others.items() if t[0] < lo < t[-1]}
         outgoing = {(k, j) for j, t in others.items() if lo < t[0] < hi}
@@ -410,7 +412,7 @@ def edge_contacts(s, k, x, others, delta, o, e, rate, cut, full):
         # Check the actual count at E=84 and at each tied start before 85.
         ties = [a for a in outward if gain84 < a < gain85 and fixed+len(at(a)) < 84]
         at_limit = fixed + len(at(limit84))
-        yield dict(table=s, group=k, edge=side, delta_end_ms=float(delta),
+        row = dict(table=s, group=k, edge=side, delta_end_ms=float(delta),
                    duration_ms=float(x[-1]-x[0]), O=o, interval_cut_ms=float(cut),
                    order_limit_ms=float(limit), cut_reachable=cut < limit,
                    full_cut_ms=float(full), contact_ms=float(hit), O_contact=fixed+len(at(hit)),
@@ -429,6 +431,30 @@ def edge_contacts(s, k, x, others, delta, o, e, rate, cut, full):
                    R_after_84=float(84/expected84), E84_ms=float(limit84),
                    O_at_E84=at_limit, ties_84_ms="|".join(str(float(a)) for a in ties),
                    contact_85_ms=float(gain85))
+
+        # O is constant between consecutive contacts and E increases linearly.
+        # Include the endpoint of the original span even if no start is there.
+        trace, prior = [], set(before)
+        duration = x[-1]-x[0] + sum(t[-1]-t[0] for t in others.values())
+        stops = sorted(set(outward) | {room})
+        assert stops[-1] == room
+        for dist, nxt in zip(stops, stops[1:] + [None]):
+            exact = set(at(dist))
+            # Beyond the last contact the moving edge has passed every neighbor.
+            beyond = set(at((dist+nxt)/2 if nxt is not None else dist+1))
+            obs, post = fixed+len(exact), fixed+len(beyond)
+            expected = e + rate*Fraction(dist)
+            root = (post-e)/rate
+            inside = nxt is not None and dist < root < nxt
+            trace.append(dict(table=s, group=k, edge=side, shift_ms=float(dist),
+                              O_before=fixed+len(prior), O_at=obs, O_after=post,
+                              lost_at=ids(sorted(prior-exact)), gained_after=ids(sorted(beyond-exact)),
+                              E=float(expected), R_at=float(obs/expected), R_after=float(post/expected),
+                              equality_until_next_ms=float(root) if inside else None,
+                              span_end=dist == room, summed_ms=float(duration+dist),
+                              span_ms=float(len(others)/rate)))
+            prior = beyond
+        yield row, trace
 
 
 def interactions(cases, audit, keys):
@@ -549,14 +575,14 @@ def analyze(root):
     # Retain the original per-REC JSON schema.
     per_record = {s: {r: {k: v for k, v in row.items() if k not in ("exact_E", "span", "all_events")}
                       for r, row in records.items()} for s, records in native.items()}
-    original, triple = edge_rows(a, b, cases, audit, names)
+    original, triple, contacts = edge_rows(a, b, cases, audit, names)
     return dict(audit=audit, invalid=[bad_a, bad_b], primary=primary, endpoints=endpoints,
                 per_record=per_record, labels=list(label_rows(cases, native)),
                 groups_without_061=list(group_rows(cases, audit, keys)),
                 interactions=list(interactions(cases, audit, keys)),
                 higher_order=list(higher_order(cases, audit, keys)),
                 third_group=list(third_group(cases, audit, keys, names)),
-                edges_1340=original, triple_edges=triple,
+                edges_1340=original, triple_edges=triple, edge_events=contacts,
                 stable_excess=supported, events=ledger, variants=table)
 
 
@@ -599,6 +625,8 @@ if __name__ == "__main__":
                       help="compare measured outer clicks, equality and first event changes for 1340")
     mode.add_argument("--triple-edges", dest="csv_key", action="store_const", const="triple_edges",
                       help="compare the three joined groups at the first change in overlap")
+    mode.add_argument("--edge-events", dest="csv_key", action="store_const", const="edge_events",
+                      help="trace all directed contacts and full ratios through the original span")
     args = cli.parse_args()
     result = analyze(args.root)
     if args.json:

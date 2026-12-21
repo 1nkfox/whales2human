@@ -497,6 +497,49 @@ Immediately past each tie the event returns in reverse. Strictly past
 85 and then 86. At E = 84 the actual ratio is 86/84, still above one.
 These movements are hypothetical. The observed triple still has 82 events.
 
+### What happens at 85 and 86 overlaps?
+
+**Only the later end of 1347 crosses up at 85. Nothing crosses up at
+86.** The earlier start of 1376 is already above one. Both paths
+stay above one through the next gain. The later end of 1376, which
+crossed at 84, now gains too late. Each entry gives the total extension
+to contact in ms (S01 / S19A) and the full ratio just beyond it.
+At contact itself the new event is still absent.
+
+| Moving edge | Contact for 85 | Ratio | Contact for 86 | Ratio |
+|---|---:|---:|---:|---:|
+| 1340 start | 13536.2334 / 13536.2334 | 0.95865 | 21223.7500 / 21223.7500 | 0.93297 |
+| 1340 end | 6318.4754 / 6318.4750 | 0.99568 | 11250.4754 / 11250.4750 | 0.98149 |
+| 1347 start | 10300.8167 / 10300.8167 | 0.97490 | 12879.6963 / 12879.6963 | 0.97322 |
+| 1347 end | 4085.2930 / 4085.2906 | **1.00773** | 4344.8930 / 4344.8906 | **1.01815** |
+| 1376 start | 2617.2818 / 2617.2818 | **1.01580** | 2651.0213 / 2651.0213 | **1.02757** |
+| 1376 end | 6318.0286 / 6317.9708 | 0.99568 | 10733.8286 / 10733.7708 | 0.98414 |
+
+The expectation reaches 85 at 5511.6986 / 5511.6280 ms and 86 at
+7700.3076 / 7700.2371 ms. At the later end of 1347 the actual counts
+there are 86 and 88. At the later end of 1376 they are only 84 and 85.
+
+**Does the earlier start of 1376 fall below one again?** No. The last
+dip is at 2479.1 ms, before the 85th event. The gains 1372 → 1376
+and 1373 → 1376 are 33.7395 ms apart. At 3546.8 and 3556.8 ms
+the starts tie with 1373 and 1372 respectively. O briefly drops from
+86 to 85 each time. Even at the second tie, the minimum after the
+85th gain, 85 / 84.1068 is about **1.01062**. By the time E reaches
+85 and 86, O has already reached 88 and 90 respectively.
+
+We checked all 75 subsequent contacts, including ties, through the
+earliest start at 75759.2 ms of extension. Between contacts O is
+constant and E increases. At a contact O can dip and the new event
+enters only afterward. The endpoint checks therefore cover the gaps.
+At the earliest start O is 121 against 117.097 expected.
+
+Even a formal extension past that point cannot produce a drop below
+one. O returns to 122 and stays fixed. Each additional x ms now adds
+to the span as well as the duration sum. The REC contribution becomes
+62(D + x)/(L + x) with D about 141337 ms and L about 135694 ms at
+the boundary. Since D exceeds L, that expectation decreases. This
+is an algebraic check only. No coverage outside the sample is inferred.
+
 ## Limits
 
 This compares segmentation within recorders, unlike the cross-tag
