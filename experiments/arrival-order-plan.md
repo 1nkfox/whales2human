@@ -49,3 +49,8 @@ The δ histogram in 50 ms bins from −2 to +2 s beside the null mean and 95% ba
 ## Limits fixed in advance
 
 The tag is not exactly at the ears. Placement behind the blowhole adds a few milliseconds, far below 50 ms. The wearer also cannot hear well while clicking. "Other voices" pools every non-focal whale. A reaction to an onset in H is still not shown to be caused by that onset: a third event heard first by the other whale could produce the same ordering. Focal labels are the source authors'. This is a reanalysis of reused annotations.
+
+## Revisions (after the plan commit 1bfee68c)
+
+- **Post hoc, labelled in the results:** the `--per-tag` breakdown on dates with two or more tags, added after the primary verdict to look at the "simultaneous emission plus travel time" reading. The 50/150/300/500 ms split was announced in the plan as post hoc. Neither changes the frozen verdict.
+- **Clarification:** other-voice starts are counted only in tag-recordings that contain at least one wearer coda (1,450 of the 1,876 used in T-866). Without a wearer start, no pair can form. No rule changed.
