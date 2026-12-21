@@ -4,6 +4,7 @@ import csv
 import hashlib
 import unittest
 from collections import Counter
+from datetime import date
 from itertools import combinations
 from pathlib import Path
 
@@ -169,6 +170,25 @@ class Pacific(unittest.TestCase):
             {(r["date_a"], r["date_b"], r["shared_unit"]) for r in u if int(r["original_pair"])},
             {(r["date_a"], r["date_b"], r["shared_unit"]) for r in old if int(r["both_unit"])},
         )
+
+    def test_japan_extrapolation(self):
+        gal = read(HERE.parent / "data" / "pairs.csv")
+        japan = read(PAC / "japan_pairs.csv")
+        for r in gal + japan:
+            gap = date.fromisoformat(r["date_b"]) - date.fromisoformat(r["date_a"])
+            self.assertEqual(gap.days, int(r["days"]))
+
+        earlier = [r for r in gal if int(r["year"]) < 2007]
+        self.assertEqual((len(gal), len(earlier)), (338, 274))
+        for group in (gal, earlier):
+            self.assertTrue(all(float(r["km"]) >= 0 for r in group))
+            zero_days = [int(r["days"]) for r in group if float(r["km"]) == 0]
+            self.assertEqual(zero_days, [31])
+
+        self.assertEqual(len(japan), 25)
+        self.assertTrue(all(r["same_reported_position"] == "1" for r in japan))
+        gaps = [int(r["days"]) for r in japan]
+        self.assertEqual((min(gaps), max(gaps)), (1, 27))
 
     def test_screen(self):
         def key(r):

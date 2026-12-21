@@ -17,6 +17,17 @@ The `cohort` field distinguishes the original 103 GAL dates (10,598 codas), 28 F
 
 [Japan pairs](pacific/japan_pairs.csv) contain elapsed days and absolute differences of mean prior three-day anomalies in °C, computed before rounding. Both dates have the same supplied coordinates in each pair. The [survey supplement](SOURCES.md#pacific) documents spatial uncertainty. A repeated position cannot establish that animals occupied the same location. Region, year and clan vary together across these two groups. Their 25 observations reuse days, so they cannot be treated as independent trials or a replication of the seven-year forecast.
 
+### Why the Japan comparison requires extrapolation
+
+As [@weals-theater pointed out in review](https://github.com/DenisSergeevitch/whales2human/pull/686#issuecomment-7917358228), the two surveys pass the sample-size screen but differ from Galápagos in how distance and time vary together.
+
+- All 25 [Japanese pairs](pacific/japan_pairs.csv) have zero reported separation and span 1–27 days.
+- Of 338 [Galápagos pairs](../data/pairs.csv), only one has zero reported separation. Its dates are 31 days apart. It is also the only such pair among the 274 pairs recorded before 2007, the training set in the reviewer's comparison.
+
+Distances are nonnegative, so any average of Galápagos pairs using nonnegative weights can reach zero separation only by giving all the weight to that 31-day pair. It cannot represent a shorter interval at zero separation. All 25 Japanese pairs therefore lie outside the convex hull of the Galápagos distances and time gaps. Treat predictions for Kumano and Ogasawara as extrapolations. The original seven-year GAL-SST result is unchanged.
+
+Check the two tables offline from the repository root with `python3 -I experiments/galapagos-ocean/extensions/test_extensions.py Pacific.test_japan_extrapolation`.
+
 ## Acoustic and social fields
 
 [Processing code](pacific.py) counts reported lengths from two through nine clicks and groups longer codas in `n10plus`. `distinct_vectors` counts unique ordered sequences of active inter-click intervals. Rounding or identical calls can create repeats. `classified_codas` and `reported_types` count rows and distinct source type labels excluding `#N/A`. The four medians in seconds summarize the per-coda sum, first, last and median of active intervals. These fields describe outcomes. Using them or repertoire-derived labels to predict the same vocal properties risks leakage.
