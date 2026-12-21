@@ -115,7 +115,7 @@ On S19A, removing codas within 0.10 ms of the wearer's pulse-interval signature 
 
 ## What this does and does not show
 
-On encounters T-465 did not use, its frozen model again finds fewer wearer starts right after another coda than the wearer's own cycle predicts. Here the residual survives the worksheet-IPI caller check that erased it on S19A, though that check is not specific on these tags ([#1059](https://github.com/DenisSergeevitch/whales2human/pull/1059)), and #404 found no loud unmarked wearer codas 0–2 s after other codas in this audio (on a check chosen after scoring). The sample is small: 31 cue starts, two dates, three tags, and clips that are not independent (sw140a and sw140b were within metres of each other).
+On encounters T-465 did not use, its frozen model again finds fewer wearer starts right after another coda than the wearer's own cycle predicts. Here the residual survives the worksheet-IPI caller check that erased it on S19A, though that check is not specific on these tags and is inconclusive with audio-measured intervals ([#1059](https://github.com/DenisSergeevitch/whales2human/pull/1059)), and #404 found no loud unmarked wearer codas 0–2 s after other codas in this audio (on a check chosen after scoring). The sample is small: 31 cue starts, two dates, three tags, and clips that are not independent (sw140a and sw140b were within metres of each other).
 
 It does not test:
 
@@ -128,4 +128,4 @@ No discovery and no progress stage changes.
 
 ## Next test
 
-Freeze this model, including the pulse-interval caller check, same-cluster risk sets and a cue built only from clicks marked before the prediction instant, on new paired-tag deployments. The S19A pairs planned in [#208](https://github.com/DenisSergeevitch/whales2human/pull/208) are reused data. The faint-coda checks (#888, #997) and the previous-gap check (#888) proposed here have been run in our open PRs; none removed the shortage, and every clip-jackknife interval includes 1.
+Freeze this model, including the pulse-interval caller check (compared with count-matched random removal, T-465's convention; open [#1059](https://github.com/DenisSergeevitch/whales2human/pull/1059)), same-cluster risk sets and a cue built only from clicks marked before the prediction instant, on new paired-tag deployments. The S19A pairs planned in [#208](https://github.com/DenisSergeevitch/whales2human/pull/208) are reused data. The faint-coda checks (#888, #997) and the previous-gap check (#888) proposed here have been run in our open PRs; none removed the shortage, and every clip-jackknife interval includes 1.
