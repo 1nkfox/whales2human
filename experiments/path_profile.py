@@ -119,7 +119,7 @@ def views(f, times, sensors, step):
     return np.stack(signals).reshape(len(sensors), 2, 4, 2, -1), clipped
 
 
-def intervening(f, channels, t, gap, last, da):
+def intervening(f, channels, boxes, t, gap, last, da):
     """Inspect the covered buoy alarm for an earlier unmarked arrival."""
     ms = buoy.MS
     if da is None:
@@ -152,7 +152,7 @@ def intervening(f, channels, t, gap, last, da):
 
     for label, peaks in (("broad", channels), ("relaxed", relaxed)):
         for shift in (0, -40, -20, 20, 40):
-            found = 0
+            found, best = 0, None
             for s in peaks[0]:
                 if not t+250*ms < s < t+gap-12*ms:
                     continue
@@ -166,7 +166,14 @@ def intervening(f, channels, t, gap, last, da):
                     print(label, "C shift", shift, "ticks", now, "errors", err,
                           "median cc", round(np.median(corr), 4), np.round(corr, 4))
                     found += 1
+                    best = min(best or (float("inf"),), (max(map(abs, err)), *now))
             print(label, "C shift", shift, "candidates", found)
+            if best and not shift:
+                _, s, c, _, _ = best
+                outside = min(max(lo-s, 0, s-hi) for lo, hi in boxes)
+                closest = min(channels[1], key=lambda j: abs(j-c))
+                print("least timing error", best, "gap", s-t, "outside box", outside,
+                      "nearest broad C", closest, "residual", closest-s-last.x)
 
 
 def marked_return(table, t, a, b):
@@ -203,6 +210,8 @@ def buoy_check(root, details):
             with (root/task).open(encoding="utf-8-sig") as src:
                 boxes = [(round(float(r["onset"])*buoy.RATE), round(float(r["offset"])*buoy.RATE))
                          for r in csv.DictReader(src) if r["species"] == "sperm whale"]
+            if task == buoy.TASKS[0]:
+                main_boxes = boxes
             ref = channels[0]
             hits = [ref[bisect_left(ref, l-2*ms):bisect_right(ref, h+2*ms)] for l, h in boxes]
             marked.append({t for v in hits for t in v})
@@ -241,7 +250,7 @@ def buoy_check(root, details):
             outcome, gap = marked_return(table, t, a, b)
             count[("flag " if r["flag"] else "no flag ")+outcome] += 1
             if r["flag"] and outcome in ("break", "regular"):
-                intervening(f, channels, t, gap, b[-1], db)
+                intervening(f, channels, main_boxes, t, gap, b[-1], db)
             if details:
                 r.update(ticks=times, task2=check, fourth_offsets=[da, db], clipped=clip,
                          fresh=fresh, outcome=outcome, gap=gap)
