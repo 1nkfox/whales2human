@@ -4229,3 +4229,25 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Sixth automatic label
+
+[T-886 plan](sixth-code-plan.md) · [Report](../theories/current/sixth-code.md)
+
+Set G to the original [S03](../SOURCES.md#s03-galapagos-codas)
+codasp.galapagos.20260423.csv. Both scripts check the pinned SHA-256.
+Tested with Python 3.14 and NumPy 2.5.5. No external models needed.
+
+```sh
+python3 -IB experiments/sixth_code.py "$G"
+python3 -IB experiments/sixth_code_check.py "$G"
+```
+
+Expect 206 and 91 calls, then 143 and 61 in the earlier-only runs.
+Compare strong baseline, added cue, prefix and rotation Brier losses
+in that order. Main held-date losses before and after adding the cue
+are .130862 to .133352 for switches and .198330 to .197639 for the
+minority. The first script includes the original screen baselines,
+per-date errors and counterexamples. The separate checker fits in
+original units with a diagonal penalty and verifies exact duplicates
+are absent among complete label and interval records.
