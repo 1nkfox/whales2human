@@ -4229,3 +4229,16 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Reply and the next coda
+
+Scores [T-1055](../theories/failed/reply-shortening.md): whether a role's coda is shorter than its previous one predicts when another role started a coda in between. Needs only the [quick-start file](#start-with-one-file). Fixed seeds, no third-party package.
+
+```sh
+D="$HOME/whales2human-inputs"
+python3 -I experiments/reply_shortening.py --dialogues "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/reply_shortening.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --examples
+python3 -I experiments/reply_shortening.py --self-test --calibrate 200
+```
+
+Expect `repeated views dropped 37 (links 38)`, then for the development dates the primary line **T -0.0107 (-1.1%)  p 0.6094  pairs 262/309** and `READING: NO REPLY EFFECT DETECTED  (4 qualifying dates)`; for the later dates `READING: ABSTAIN  (2 qualifying dates)`. The first run takes about ten seconds. The second command is the labelled post hoc list of counterexamples. The third passes the self-test and reprints the synthetic table, in which the first frozen instrument reads `shorter after a reply` in 111 of 200 worlds that hold no such effect (about ten minutes). See the [frozen plan and its Revision 1](reply-shortening-plan.md). No manual steps.

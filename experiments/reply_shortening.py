@@ -468,6 +468,29 @@ def report(recs):
     analyse(recs, later, dev, PERMS, SEED + 1000, model=model)
 
 
+def examples(recs):
+    """Post hoc, after the scored run: the pairs that fit the prediction least."""
+    dev = set(DEVELOPMENT)
+    kept, _ = one_view(recs)
+    items = build_pairs({k: v for k, v in kept.items() if date(k) in dev})
+    add_residuals(items, dev)
+    sym = revised_set(items)
+    show = lambda x: (f"  {x['rec']} role {x['role']}: p at {x['p'].on:.1f} s, {x['p'].clicks} clicks, "
+                      f"{x['p'].dur:.3f} s; q {x['gap']:.1f} s later, {x['q'].clicks} clicks, {x['q'].dur:.3f} s; "
+                      f"residual {x['e']:+.3f}")
+    print("\nPost hoc · counterexamples among symmetric pairs on development dates")
+    print("A reply, and q much longer than p predicts:")
+    for x in sorted((x for x in sym if x["mid"]), key=lambda x: -x["e"])[:3]:
+        print(show(x))
+    print("No reply, and q much shorter than p predicts:")
+    for x in sorted((x for x in sym if not x["mid"]), key=lambda x: x["e"])[:3]:
+        print(show(x))
+    for name, flag in (("a reply", True), ("no reply", False)):
+        v = sorted(x["e"] for x in sym if x["mid"] == flag)
+        print(f"  residual with {name}: n {len(v)}, median {v[len(v) // 2]:+.4f}, "
+              f"quartiles {v[len(v) // 4]:+.4f} and {v[3 * len(v) // 4]:+.4f}, shorter than predicted {sum(e < 0 for e in v)}")
+
+
 # ---------------------------------------------------------------- synthetic worlds
 
 def synthetic(rng, mode, n_recs=28, length=420.0):
@@ -610,13 +633,16 @@ def main():
     ap.add_argument("--dialogues", help="path to sperm-whale-dialogues.csv (S01)")
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--calibrate", type=int, metavar="N", help="score N synthetic worlds per rule")
+    ap.add_argument("--examples", action="store_true", help="post hoc: list counterexamples (needs --dialogues)")
     ap.add_argument("--no-checksum", action="store_true")
     args = ap.parse_args()
     if args.self_test:
         self_test()
     if args.calibrate:
         calibrate(args.calibrate)
-    if args.dialogues:
+    if args.dialogues and args.examples:
+        examples(load(args.dialogues, check=not args.no_checksum))
+    elif args.dialogues:
         report(load(args.dialogues, check=not args.no_checksum))
     if not (args.self_test or args.calibrate or args.dialogues):
         ap.print_help()
