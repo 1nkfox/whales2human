@@ -580,15 +580,22 @@ def analyse(rows, R=ROTATIONS, out=print, jobs=1, sens=True, steps_file=None,
             g, _ = heldout(Xc, Yc, D)
             out(f"  cue {cue}: cue steps {int(sum(x[-1] for x in Xc))}, beta_z {b:+.6f}, "
                 f"OR {math.exp(b):.4f}, gain {g:+.8f}")
+        # An entering row is one that is a cue at some retained step: first click in
+        # (c1, t_K], t_K = time of the coda's last retained step. (Corrected after the
+        # independent check: the first version used the coda's last click, which also
+        # counted rows entering only during abstained steps; 63 vs 48 codas dropped.)
+        last_t = {}
+        for s in steps:
+            last_t[s["line"]] = max(last_t.get(s["line"], s["t"]), s["t"])
         bad = set()
         for s in steps:
             W = s["W"]
-            if s["line"] in bad:
+            if s["line"] in bad or s["t"] != last_t[s["line"]]:
                 continue
             on, cl, rws = O[s["tag"]]
             wc = sorted(W["clicks"])
             for st, clicks in rws:
-                if s["c1"] < st <= W["last"] and near(clicks, wc, ABSORB):
+                if s["c1"] < st <= s["t"] and near(clicks, wc, ABSORB):
                     bad.add(s["line"])
                     break
         idx = [i for i, s in enumerate(steps) if s["line"] not in bad]
