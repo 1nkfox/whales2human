@@ -122,6 +122,10 @@ def show(label, rows, signs, primary=False, details=False):
     print("dates", len(days), "shape trend gain", *[f"{float(x):.6f}" for x in (a, b, a-b)])
     if not primary:
         return
+    # Extra summaries after scoring. Reuse the two original votes.
+    wins = Counter(sign(x - y) for x, y in days.values())
+    print("shape vs trend dates (win/tie/loss)", wins[1], wins[0], wins[-1])
+    print("row-weighted means", *[(c[2] + c[1] / 2) / len(rows) for c in totals])
     for day, (x, y) in days.items():
         print("date", day, sizes[day], f"{float(x):.6f}", f"{float(y):.6f}")
     largest = max(days, key=sizes.get)
@@ -142,8 +146,8 @@ def bootstrap(days):
     out = []
     for _ in range(10000):
         x, y = zip(*rng.choices(pairs, k=len(pairs)))
-        out.append((sum(x) / len(pairs), (sum(x) - sum(y)) / len(pairs)))
-    for name, col in zip(("shape", "gain"), zip(*out)):
+        out.append((sum(x) / len(pairs), (sum(x) - sum(y)) / len(pairs), sum(y) / len(pairs)))
+    for name, col in zip(("shape", "gain", "trend"), zip(*out)):
         ordered = sorted(col)
         print(name, "95% date bootstrap", f"{ordered[249]:.6f}", f"{ordered[9749]:.6f}")
 

@@ -4229,3 +4229,26 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Middle order
+
+[T-607](../theories/failed/middle-order.md) · [Plan](middle-order-plan.md)
+· [Dominica signs](middle-order-training.md) · [Code](middle_order.py).
+Use the original files with their published line endings. All three
+checksums are verified. Standard library only, tested on Python 3.12.16.
+
+- [Sharma et al.](../SOURCES.md#s01-dominica-dialogues) `$D/S01/DominicaCodas.csv`
+- [Hersh et al.](../SOURCES.md#s02-pacific-codas) `$D/S02/pacific_coda_data.csv`
+- [Beguš](../SOURCES.md#s03-galapagos-codas) `$D/S03/codasp.galapagos.20260423.csv`
+
+```sh
+python3 -I experiments/middle_order.py "$D"
+python3 -I experiments/middle_order.py "$D" --rows
+```
+
+Expect training signs `(-1, 1)` for shape and trend. S02 seven-click
+interiors give 2,360 rows, 195 dates and scores of 0.517470 and
+0.765841. S03 gives 48 rows, 17 dates and 0.452941 and 0.862745.
+The second command lists each retained seven- and nine-click example
+with date, CSV line (header = 1) and both outcomes in that order.
+Each tie is half a point. No manual choices.
