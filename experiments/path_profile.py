@@ -8,6 +8,7 @@ from collections import Counter, defaultdict
 from functools import lru_cache
 from itertools import combinations, product
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 from scipy import ndimage, signal
@@ -323,9 +324,11 @@ def issue(channels, f, count):
     return rows
 
 
-def check_hidden(channels, rows):
+def check_hidden(channels, rows, f, primary):
     """Screen for earlier compatible weaker peaks. Never reassign outcomes."""
     ref, x, y = [[p.t for p in c] for c in channels]
+    original = [{p.t for p in c} for c in primary]
+    relaxed = [{p.t: p for p in c} for c in channels]
     for r in rows:
         if r["status"] != "ok":
             continue
@@ -334,6 +337,20 @@ def check_hidden(channels, rows):
         stop = bisect_left(ref, t+r["gap"]-12*MS)
         r["hidden"] = any(buoy.window(x, s+u-t, 3*MS) and buoy.window(y, s+v-t, 3*MS)
                           for s in ref[start:stop])
+        gap, m = r["gap"], r["m"]
+        r["alternative"] = gap
+        if 5*gap < 8*m:
+            continue
+        # Repeat the timing and waveform challenge of #70 on these selected pairs.
+        options = defaultdict(list)
+        for s in ref[start:stop]:
+            if 13*m <= 20*(s-t) <= 27*m and 2*(t+gap-s) >= m:
+                for shift in (0, -40, -20, 20, 40):
+                    peaks = buoy.window(x, s+u-t+shift*MS, 3*MS)
+                    for i, j in product(peaks, buoy.window(y, s+v-t, 3*MS)):
+                        options[shift].append((s, i, j))
+        anchor = SimpleNamespace(b=bp.Triple(t, u-t, v-t, (), r["weak"]), gap=gap)
+        r["alternative"] = bp.waveform_check(f, anchor, options, original, relaxed)
 
 
 def scores(rows):
@@ -426,6 +443,13 @@ def report(rows):
     uncertainty("Brier", delta)
     verified = [r for r in rows if r["status"] == "ok"]
     rotations(verified, delta.mean())
+    alt = [dict(r, gap=r["alternative"]) for r in verified]
+    print("waveform sensitivity, changed", sum(r["gap"] != r["alternative"] for r in verified))
+    adjusted = []
+    for d, g in groups(alt).items():
+        print(d, end=" ")
+        adjusted.append(forecast(g))
+    print("waveform equal dates", np.mean(adjusted, axis=0).round(7))
     for key in ("steady", "ordered", "no_hidden", "not_double", "one", "strict", "fresh"):
         g = [r for r in verified if r[key]]
         if g:
@@ -490,7 +514,8 @@ def run(root, mode, details):
         print(name, "A2 -1s/+1s", shifted, "peaks", list(map(len, channels)),
               "issued", len(trials), dict(count), flush=True)
         if count["ok"]:
-            check_hidden(bp.peaks(path, digest, start, audit=True), trials)
+            with sf.SoundFile(path) as f:
+                check_hidden(bp.peaks(path, digest, start, audit=True), trials, f, channels)
         for r in trials:
             r.update(day=name[:10], file=name, either3=r["ref3"] or r["query3"],
                      both3=r["ref3"] and r["query3"], clean=not r["clipped"], steady=not r["uneven"], no_hidden=not r["hidden"],

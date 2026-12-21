@@ -171,3 +171,15 @@ screen as in #70. Shift C ±20 or ±40 ms as controls. For candidates
 on all four, report delay residuals and median normalized correlation
 to the prior B pulse (1.2 ms template, ±0.4 ms, absolute maximum).
 These are possible arrivals. Keep the original outcome.
+
+## After the first bottom file
+
+On Dec 19 22:00, profile 14/18 vs level 16/18. Brier .15667 vs
+.18067 on 15 returns. All four breaks had possible earlier triples
+on the relaxed detector. One is already disputed in #70. Apply that
+study's stricter waveform challenge, unchanged, to every scored
+bottom gap ≥1.6 periods. Test 0.65–1.35 periods with ≥0.5 period
+left, requiring both delay residuals ≤0.30 ms and median correlation
+≥.70. Compare A2 shifts ±20 and ±40 ms. Substitute the first
+qualifying earlier arrival only in this sensitivity. Never revise
+the forecasts. The other bottom files are still unscored.
