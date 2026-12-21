@@ -120,3 +120,13 @@ Also give the minimum necessary sound speed at D=2 from the same
 geometry. These are conditional bounds, not reaction time estimates.
 Keep all previous numbers and show whether 1500 m/s fails for every
 path or only for a particular construction.
+
+Before computing the 1.6P check, distinguish the particular earlier
+witness from existence. Evaluate it unchanged at the interpolated
+deadline. Then search the same feasible path set for a **single**
+depth witness satisfying both original returns as well as the earlier
+decision for 3672677. To construct it, additionally cap the second
+return chord at 1600(1.6P−e+2)−10(r−1.6P). This is sufficient by
+the receiver speed limit, not necessary. Verify the interpolated value
+directly. Keep misses of the original witnesses visible. No new knots,
+change to the anchor tolerances or new lower bound from solver failure.
