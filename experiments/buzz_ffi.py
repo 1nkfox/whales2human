@@ -1,7 +1,7 @@
 """T-300. Revisit 2019 minute forecasts with 3S3 Appendix B depth vertices."""
 import sys
-from datetime import datetime
 from collections import Counter, defaultdict
+from datetime import datetime
 from pathlib import Path
 
 import numpy as np
@@ -170,7 +170,7 @@ def analyze(tracks, frames, curves, gap, black, offset, details):
             result = "outside" if who in curves else "no panel"
             for page, versions in curves.get(who, []):
                 result = measure(*versions[black], t, gap, row)
-                if not isinstance(result, str) or result != "outside":
+                if result != "outside":
                     break
             if isinstance(result, str):
                 counts[result] += 1
@@ -234,6 +234,9 @@ def predict(data, prior, details=False, own_only=False):
         print("hindsight bound", round(level.weights(out) @ bound, 8),
               "own misses", ((out.B_only >= .5) != out.y).sum())
         if own_only:
+            print("earlier activity, events and opportunities")
+            print(out.groupby(["z", out.older > 0]).y.agg(["sum", "size"]))
+
             def loss(value):
                 v = out.base + level.WEIGHT*(value-out.q)
                 return np.logaddexp(0, v) - v*out.y
