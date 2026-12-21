@@ -1,0 +1,100 @@
+# Does a distinctive click rhythm predict who touches the newborn?
+
+@Waland2 with OpenAI Codex · 21 December 2026 · exploratory
+
+The newborn's mother had two half-siblings in the group, Aurora (female)
+and Allan (male). If a rhythm resembling the local 1+1+3 pattern
+[Gero et al., S24G](../SOURCES.md#s24g-identity-cues) precedes a shift
+toward female care, expect higher chances of contact for female companions
+and lower for Allan. Perhaps recent contact, the whole group crowding in,
+or different usual roles explain the pattern just as well.
+
+[Group counts](../theories/failed/newborn-contact.md) can stay constant
+through a handover. [#320](https://github.com/DenisSergeevitch/whales2human/pull/320)
+compared distances by age and excluded Allan. Here score individual
+contact marks from a different panel, with both sexes in the same frame.
+[#210](https://github.com/DenisSergeevitch/whales2human/pull/210)
+tested depth and [#535](https://github.com/DenisSergeevitch/whales2human/pull/535)
+tested timing. One male means identity, age and sex cannot be separated.
+This is a test of a specific forecast at one birth.
+
+## Before joining sound and behavior
+
+I have read those results and the papers, seen the plots, checked marker
+counts, contact shares, clock geometry and the frequency of two early
+longer gaps with and without a 1.5 ratio. No linked contact score seen.
+One reused encounter on 8 July 2023. No training or independent sample.
+Codex chose the question and will implement and independently verify it.
+
+- Use [Aluma et al., S05](../SOURCES.md#s05-birth-encounter) Fig. 2.
+  Allan vs Rounder, Aurora, Atwood, Snow, Soursop, Accra, Fruit Salad
+  and Lady Oracle. Omit Ariel and Young-of-Year whose sex that caption
+  leaves open. Do not assign sex from sound.
+- Read [Maalouf, DelPreto et al., S237M](../SOURCES.md#s237m-newborn-contacts)
+  accepted PDF (8362ef3a…) Fig. S8B dots, Yes = 1, No = 0. Only the
+  first stretch has Allan. Match all 424 common frame positions in
+  sequence to the visible S8D times on the 24-minute panel. Reject
+  inconsistent spacing (>0.05 s from linear endpoint mapping).
+  Use the nearest frame within 1 s, earlier on ties. No interpolation
+  or replacement of missing whales. A contact is an image measurement.
+- At multiples of five seconds from delivery in this stretch use t−8 and
+  t−3 s to predict t+5 s. Require Allan and ≥2 known females with both
+  prior observations. Score only those also observed at follow-up and
+  require the same minimum. Count missingness separately. Give each
+  time equal weight, split equally between Allan and the female mean.
+  Prior group information uses the full history set, before follow-up.
+- Use the [T-237 origins](newborn-contact-plan.md) +1185 and +1618 s
+  for CETI23-282 and 283, [S05](../SOURCES.md#s05-birth-encounter)
+  Haifa CSV (a5be2fc8…). Require the full window (t−70, t−65] inside
+  the first to last annotated start of exactly one file. Use the last
+  fifth click there with four positive gaps (later CSV line on ties).
+  Abstain on missing marks, never infer silence. Even +60 s error
+  leaves ≥5 s lead. Actual synchronization is unknown.
+- Call the prefix **split** if each of the first two gaps is at least
+  1.5 times both of the next two. No requirement on later clicks.
+  This is a shape proxy, not a classification of the complete call.
+  A is one putative emitter, unlocalized. Ignore the voice numbers
+  ([#159](https://github.com/DenisSergeevitch/whales2human/pull/159)).
+  A may be among the filmed whales. Direct paths, echoes and hearing
+  are unresolved. Remove any one possible emitter at each time and
+  bound the remaining gain, retaining the original predictions and
+  renormalizing sex weights among remaining groups.
+
+## Decision and checks
+
+For each whale let E and L be earlier and latest contact, G the mean
+L among all with history. History probability H = (1 + E + 2L + G)/6.
+After a split add .10 to H for females and subtract .10 for Allan.
+Otherwise keep H. Compare mean squared probability error (Brier) to H,
+L alone, +.10 for everyone after a split, and the sex adjustment after
+every prefix. Show the opposite adjustment and results by individual,
+including the two half-siblings together. Check the subset with L = 0
+for new contacts and E = L for stable histories. Check earlier status
+at t−143 and t−138 where available, verifying these precede even the
+earliest plausible first click. Recent history can postdate the sound.
+
+With ≥12 scored times, ≥5 split and ≥5 other, retire this rule here
+if it saves ≤0 over H or the all-up split rule. Fewer is inconclusive.
+A candidate needs ≥.005 over H, a win over every rival, gains over H in
+both sexes, after each minute deletion and under every caller exclusion.
+Require ≤5% as good under all within-file circular rotations of split
+flags (include identity). Bound savings allowing any common clock shift
+in [−60,+60] s, including fractional boundaries as in
+[#322](https://github.com/DenisSergeevitch/whales2human/pull/322).
+Require positive savings at all supported shifts. Otherwise inconclusive
+unless retired. These are sensitivity checks within one event.
+
+Report exclusions, files, times, cues, hits and misses by whale. Repeat
+without prefixes sharing any mark within 2 ms with another row and with
+a nominal short lead (t−10, t−5], conditional on correct clocks. Bound
+the best sex adjustment from 0 to .15 using the outcomes. Check whether
+simply contrasting one female against the rest reproduces the gain.
+No threshold search. Recount from the original workbook and PDF paths.
+Next seek localized callers with synchronized video, age-matched
+companions of both sexes and new dates.
+
+Run from the root with external inputs as for [T-237](README.md#newborn-contact).
+
+```sh
+python3 -I experiments/contact_split.py "$D/birth-accepted.pdf" "$D/Haifa.csv" --details
+```
