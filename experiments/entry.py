@@ -30,19 +30,20 @@ MATCH = 2_000_000
 
 def inventory():
     entries = {}
-    for name in ("inputs.sha256", "entry-transfer.sha256"):
-        manifest = Path(__file__).with_name(name).read_text().splitlines()
-        for digest, path in map(str.split, manifest):
-            if path in entries:
-                raise ValueError(f"Duplicate input path {path} in {name}")
-            entries[path] = digest
+    manifest = Path(__file__).with_name("inputs.sha256").read_text().splitlines()
+    for digest, path in map(str.split, manifest):
+        if path in entries:
+            raise ValueError(f"Duplicate input path {path} in inputs.sha256")
+        entries[path] = digest
     return entries
 
 
 def verified(root, name):
     path = root / name
+    # Keep the original replay's local name for the shared S19A table.
+    key = "retag.csv" if name == "retagged.csv" else name
     with path.open("rb") as f:
-        if hashlib.file_digest(f, "sha256").hexdigest() != inventory()[name]:
+        if hashlib.file_digest(f, "sha256").hexdigest() != inventory()[key]:
             raise ValueError(f"Unexpected data version: {name}")
     return path
 
