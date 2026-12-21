@@ -16,7 +16,7 @@ Joining the 4,930 historical Dominica rows in [S01](../../SOURCES.md#s01-dominic
 
 | Filter stage | Groups | Callers | Dates | Group-days | Calls |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Raw historical keys `1–4930` (2005–2012) | — | 23 known IDs | 83 | — | 4,930 (`3,291` anonymous `IDN=0`, `2` cross-ID exact duplicates dropped, `1,617` attributed) |
+| Raw historical keys `1–4930` (2005–2012) | — | 23 known IDs | 83 | — | 4,930 (`3,291` anonymous `IDN=0` + `20` excluded ambiguous/malformed IDs [`14` `6070/6068`, `4` `59871`, `1` `5981/5978`, `1` `59871?`] → `1,619` eligible → `1,617` attributed after `2` cross-ID exact duplicates dropped) |
 | Same-`REC` co-caller required (`≥3` calls/date, `≥4` dates/group) | 10 | 9 | 26 | 54 | 709 |
 | Within-year changing companion sets only | **4** | **4** (all Unit F) | **14** | **20** | **297** |
 | Synchronized whole-date blocks (`year + exact eligible roster`) | **0** | **0** | **0** | **0** | **0** (`24` singleton dates + `1` pair with identical companions; max `2` permutations) |
