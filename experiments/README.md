@@ -4264,4 +4264,14 @@ non-focal `64.8%` within 0.10 ms; S04 `84.0%` and `53.1%`.
 two-tag links (22; 11/11 single credits louder on the credited tag;
 timing order 9/9 in a15/b19 and 6/13 in a16/b21) and the post-score
 diagnostics. `--out DIR` writes per-view features; keep it outside the
-checkout. No manual steps.
+checkout. [caller_audio_check.py](caller_audio_check.py) refits the
+scores from that file with a separate optimizer and must print the same
+three balanced accuracies and abstention rates for A, B1 and B3. It was
+written by the same agent and checks the scoring only, not the waveform
+measurements. No manual steps.
+
+```sh
+"$P" -I experiments/caller_audio.py --s04 "$D/S04" --s07 "$D/S07" \
+  --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --skip-verify --out "$O"
+"$P" -I experiments/caller_audio_check.py "$O/views.csv"
+```
