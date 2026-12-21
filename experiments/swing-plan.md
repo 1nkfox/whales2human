@@ -45,3 +45,10 @@ With support retire if gain ≤0 or majority fails. Otherwise require positive
 and better gain than rerunning 30 s before cues (same motion and match
 rules, no acoustic gates), else inconclusive. Report missingness and rising
 subset. Recount independently before interpreting. No replication claim.
+
+## Diagnostic added after scoring
+
+Only 9 complete pairs, below 15. Date mean absolute errors 4.806° and
+3.651°. Large control ratios might reward shrinkage even without sound.
+Also compare the unscaled prior median and its 20% reduction on exactly
+these pairs during the independent recount. This cannot rescue support.
