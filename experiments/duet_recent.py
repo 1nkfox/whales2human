@@ -1,4 +1,10 @@
-"""T-785. Short returns in Dickson (2020) and Bøttcher et al. (2018)."""
+"""T-785. Short returns in Dickson (2020) and Bøttcher et al. (2018).
+
+Read the original PDF figures locally. A Visit is a period estimate
+in New Zealand or one recording in Dominica. Distances are microseconds.
+The first reference in a scored comparison is the true ID. In open
+libraries that ID may be missing, so choose() uses only distance.
+"""
 import argparse
 import hashlib
 from collections import Counter, defaultdict
@@ -18,7 +24,7 @@ LIMIT = 200  # microseconds
 class Visit(NamedTuple):
     name: str
     number: int  # one-based period in the panel
-    t: int       # hundredths of a year from the first period
+    t: int       # elapsed hundredths of a year, or field year in Dominica
     ipi: int
 
     def label(self):
@@ -333,10 +339,10 @@ def shortlists(tests, choices, old=None):
         safe = sorted(distance(q, r) for r in other)[1] > distance(q, own)+40
         draws = product(*(choices(q, r) for r in [q, own, *other]))
         single = fmean(pair_credit(a, b, c) for a, b, *c in draws)
-        rates = credit, 2/len(refs), safe, single
+        row = credit, 2/len(refs), safe, single
         if old:
-            rates += pair_credit(q.ipi, old[q.name].ipi, [old[r.name].ipi for r in other]),
-        rows.append((q, {r.name for r in refs}, close, rates))
+            row += (pair_credit(q.ipi, old[q.name].ipi, [old[r.name].ipi for r in other]),)
+        rows.append((q, {r.name for r in refs}, close, row))
         if credit < 1:
             print("pair miss", q.t, q.label(), credit)
     print("two nearest, all queries", hits, "/", len(tests))
@@ -353,7 +359,7 @@ def shortlists(tests, choices, old=None):
             years[yr].append(average(group))
         return average(average(values) for values in years.values())
 
-    print("pairs: nearest, random, guaranteed, single", "older" if old else "")
+    print("pairs: nearest, random, guaranteed, single" + (", older" if old else ""))
     for close in (True, False):
         values = [v for _, _, near, v in rows if near == close]
         print("near rival", close, len(values), fmt(average(values)))
@@ -386,7 +392,8 @@ def confidence(tests, details=False, mixed=False):
                     forced = sum(a <= x and b >= y for x, y in hits)
                     if forced:
                         print("false name", *key, "masked", hide, a, b, "blocks", forced, "/", len(hits))
-    for min_size in ((1,) if mixed else (1, 2)):
+    sizes = (1,) if mixed else (1, 2)
+    for min_size in sizes:
         for hide in (False, True):
             cases = [(d, r) for d, r in full+(masked if hide else [])
                      if len(r)+int(d < float("inf")) >= min_size]
@@ -467,7 +474,7 @@ def one_calendar(page, histories, trials, details):
 def outsiders(histories, extra, origins, details, blind):
     main = [v for w in histories if w in origins for v in histories[w] if windows(v, origins)[0] >= 2014]
     more = [v for w in extra if w in origins for v in extra[w] if windows(v, origins)[0] >= 2014]
-    # One independent name per query, no enrolment from the extra whales.
+    # One query per extra ID. Each is absent from the original library.
     first = {v.name: v for v in reversed(more)}
     probes = [(q, latest(q, main, origins)) for q in first.values()]
     if not blind:
@@ -480,9 +487,6 @@ def outsiders(histories, extra, origins, details, blind):
                       *(f"{r.label()}={q.ipi-r.ipi}" for r in refs))
         print("extra endpoints", len(more), "new IDs", len(first), "nonempty, nearest error, unique error", wrong)
 
-    def outcome(q, names):
-        return tuple("skip" if w is None else "ok" if w == q.name else "wrong" for w in names)
-
     counts, pairs, sizes = Counter(), [], []
     for q in main:
         old = latest(q, main, origins, blind)
@@ -490,7 +494,7 @@ def outsiders(histories, extra, origins, details, blind):
         new = latest(q, more, origins)
         before, after = choose(q, old), choose(q, old+new)
         own = next((r for r in old if r.name == q.name), None)
-        counts[bool(own), *outcome(q, after)] += 1
+        counts[bool(own), *outcomes(q, after)] += 1
         sizes.append((len(old), len(old+new)))
         if own and len(old) >= 3:
             pairs.append(tuple(pair_credit(q.ipi, own.ipi, [r.ipi for r in refs if r != own])
@@ -503,6 +507,10 @@ def outsiders(histories, extra, origins, details, blind):
     print("enlarged present, nearest, unique", counts)
     print("original library including outsider queries, blind", blind)
     confidence(probes, details, mixed=True)
+
+
+def outcomes(q, names):
+    return tuple("skip" if w is None else "ok" if w == q.name else "error" for w in names)
 
 
 def open_test(histories, origins, trials, details, marks, old, blind=False):
@@ -522,8 +530,7 @@ def open_test(histories, origins, trials, details, marks, old, blind=False):
             missing.append(q.label())
         tests.append((q, refs))
         winners = choose(q, refs)
-        counts[present, min(2, len(refs)), *("skip" if s is None else "ok" if s == q.name else "error"
-                                             for s in winners)] += 1
+        counts[present, min(2, len(refs)), *outcomes(q, winners)] += 1
         if details:
             print("open", q.label(), "present", present, "nearest and unique", *winners,
                   *(f"{r.label()}={q.ipi-r.ipi}" for r in refs))
@@ -696,21 +703,23 @@ def main(folder, details):
                     subset = cases(histories, reduced, library)
                     print("omit discrepant IDs, coverage only", len(subset), fmt(rates(subset)))
                     if library:
+                        original_library = trials
                         for blind in (False, True):
                             open_test(histories, origins, trials, details, marks, old, blind)
             all_dates = origins | calendar(timeline, endpoints, allowance)
             for blind in (False, True):
                 outsiders(histories, endpoints, all_dates, details and not blind, blind)
             if allowance == .10:
+                series = {w: seq for w, seq in (histories | endpoints).items() if w in all_dates}
                 for dates in (origins, all_dates):
-                    possible_rivals(trials, histories | endpoints, dates, details)
-                one_calendar(timeline, {w: seq for w, seq in (histories | endpoints).items()
-                                        if w in all_dates}, trials, details)
+                    possible_rivals(original_library, series, dates, details)
+                one_calendar(timeline, series, original_library, details)
                 print("strict date agreement, coverage audit")
-                subset = calendar(timeline, histories, allowance, strict=True)
-                cases(histories, subset, False)
-                outsiders(histories, endpoints, {w: o for w, o in all_dates.items()
-                                                if w in subset or w in endpoints}, False, False)
+                strict_dates = calendar(timeline, histories, allowance, strict=True)
+                strict_pairs = cases(histories, strict_dates, False)
+                print("strict pairs, returners", len(strict_pairs), len({q.name for q, _ in strict_pairs}))
+                expanded = {w: o for w, o in all_dates.items() if w in strict_dates or w in endpoints}
+                outsiders(histories, endpoints, expanded, False, False)
 
 
 if __name__ == "__main__":
