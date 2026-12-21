@@ -114,7 +114,44 @@ def recount(a, b):
                     break
 
 
-def main(mask, plots, table):
+def motion(m, minutes, start, a, b):
+    """Intersect direct-path bounds on the first pulse from all local fixes."""
+    ffi.slowing.check(minutes, ffi.level.EARLY)
+    rows = ffi.level.rdata.read_rda(minutes)["mtab"]
+
+    def fixes(data, tag, lat, lon):
+        t = data.sfromtot + CLOCK[tag] - start
+        use = (data.ind == "sw17_"+tag) & (abs(t) <= 300)
+        g = data.loc[use, [lat, lon, "depth_first"]].dropna()
+        phi, lam = np.radians(g[[lat, lon]].to_numpy(dtype=float)).T
+        radius = 6371000-g.depth_first.to_numpy(dtype=float)
+        xyz = radius[:, None]*np.c_[np.cos(phi)*np.cos(lam), np.cos(phi)*np.sin(lam), np.sin(phi)]
+        assert len(g) and np.max(np.linalg.norm(xyz[:, None]-xyz, axis=2)) <= 2000
+        return t.loc[g.index].to_numpy(dtype=float), xyz
+
+    original, target = [fixes(m, tag, "Lat_whale", "Lon_whale") for tag in ("182b", "182a")]
+    minute = fixes(rows.rename(columns={"Tag_ID": "ind"}), "182b", "Lat", "Lon")
+    tb, pb = target
+    for reverse in (False, True):
+        x, y, lo, hi = np.array(list(common(a[(a >= 0) & (a < 60)], b, 60, reverse))).T
+        for name, (ta, pa), extra in (("starts", original, 0), ("minutes", minute, 60),
+                                     ("exact", minute, 0)):
+            d = np.linalg.norm(pa[:, None]-pb, axis=2)
+            # The distance bands already overlap at zero speed. Find the
+            # minimum speed needed to reach the common travel interval.
+            assert np.ptp(d) <= 4000
+            needed = np.zeros(len(x))
+            for i, j in np.ndindex(d.shape):
+                seconds = abs(ta[i]-x)+abs(tb[j]-y)+4+extra
+                short = d[i, j]-2000-1600*(hi+2)
+                late = 1400*(lo-2)-d[i, j]-2000
+                needed = np.maximum(needed, np.maximum(short, late)/seconds)
+            needed[hi+2 < 0] = np.inf
+            print("motion", name, reverse, len(ta), len(tb), len(x),
+                  int(sum(needed <= 10)), round(min(needed), 4))
+
+
+def main(mask, plots, table, minutes=None):
     for file, digest in [
         (mask, "6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d"),
         (plots, ffi.PLOTS),
@@ -135,6 +172,8 @@ def main(mask, plots, table):
     a, b = [np.unique(clicks[k]) for k in tags]
     x, y, lower, upper = np.array(list(common(a[(a >= 0) & (a < 60)], b, 5))).T
     assert len(x) == 26
+    if minutes is not None:
+        motion(m, minutes, start, a, b)
     nearby(m, start)
     for extent in (18.2, 18.5):
         print("upper nominal km", extent)
