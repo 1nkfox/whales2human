@@ -50,6 +50,6 @@ From this worktree use Python 3.11, NumPy 2.3.5 and SciPy 1.17.1.
 ../inputs/env/bin/python -IB experiments/voice_stability.py ../inputs --details
 ```
 
-Local exploratory work by @alitsvin with Codex. A subagent designed
+Exploratory work by @alitsvin with Codex. A subagent designed
 and ran the test. The parent agent repeated the calculation on the
 same previously studied data. No independent replication.
