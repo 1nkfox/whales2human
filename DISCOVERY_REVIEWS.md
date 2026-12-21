@@ -224,4 +224,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #157](https://github.com/DenisSergeevitch/whales2human/pull/157). No discovery changed. The [2005 clock check](theories/failed/shared-foraging.md#check-against-depth-without-matching-buzzes) preserves all 1,964 forecasts.*
 
+*Reviewed 2026-12-20 in [#403](https://github.com/DenisSergeevitch/whales2human/pull/403). No discovery changed. [T-403](theories/failed/size-reply.md) found no rise in wearer starts after larger callers (11/41 vs 94/226 after five post hoc review fixes; 11/41 vs 94/228 after three; first scored 13/52 vs 106/252). The earlier reversed association is no longer reliable.*
+
 *Reviewed 2026-12-21 in [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300). No discovery changed. The [feeding buzz forecast](theories/failed/buzz-level.md) lost on three of four pairs. [Same-whale comparisons](theories/failed/buzz-choice.md) rejected the recent mark update in all five supported tests of that window. [No clock choice](theories/failed/buzz-blocks.md#why-no-clock-choice-can-pass) can clear the timing control on the April calf. [Two Norwegian retreats](theories/failed/buzz-mean.md) occurred during the same whale’s own buzzes. No new verified arrival. The progress bar stays unchanged.*
