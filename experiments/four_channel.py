@@ -215,7 +215,7 @@ def compute(root, later, quiet):
             print('reference', prior, day, label, dict(solo))
             print('flow', prior, day, label, *map(len, strong), dict(real), dict(fake), flush=True)
             used = set()
-            output[day].extend([])
+            day_cases = output[day]
             for a, b, stop, ahead, missed in cases:
                 marks = set(a.t+b.t+(stop,))
                 spaced = used.isdisjoint(marks)

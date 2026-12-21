@@ -144,10 +144,54 @@ def read_log(log):
     return cases, counts, dates
 
 
+def report(log):
+    # Aggregate held-date losses among dates with >=3 original comparisons.
+    tests = defaultdict(Counter)
+    variants = defaultdict(list)
+    for line in log.read_text().splitlines():
+        p = line.split()
+        if p[0] == 'mode':
+            prior = int(p[1] == 'prior')
+        if p[0] == 'date':
+            count = int(p[2])
+        if p[0] in ('flow', 'reference') and p[2] not in ('clock', '2-Apr-1990', '14-OCT-90'):
+            groups = [Counter(ast.literal_eval('{'+r.strip())) for r in line.split('{')[1:]]
+            out = tests[int(p[1])]
+            if p[0] == 'flow':
+                out.update(groups[0])
+                out['displaced'] += groups[1]['score']
+            else:
+                out['reference'] += groups[0]['score']
+        if (p[0] == 'check' and p[1] not in ('clock', '2-Apr-1990', '14-OCT-90')
+                and count >= 3):
+            variants[prior, p[2]].append([float(v) for v in p[3:]])
+    for j, counts in tests.items():
+        print('held', j, dict(counts))
+    for (j, label), rows in variants.items():
+        print('screen', j, label, len(rows), int(sum(r[0] for r in rows)), *np.mean(rows, 0)[1:])
+
+
+def clock(rows, names, n):
+    def seconds(text):
+        value = 0.
+        for component in text.split(':'):
+            value = value*60+float(component)
+        return value
+    row = rows[names[0][:8]]
+    left, right = map(seconds, row['CU'].split('-'))
+    if abs(right-left-n/40000) > .002 or abs(seconds(row['CS'])-n/40000) > .002:
+        print('duration', names[0], n/40000, right-left, seconds(row['CS']))
+    for f in names:
+        if rows[f[:8]]['SR'] != '40000':
+            print('metadata_rate', f, rows[f[:8]]['SR'])
+    return left, right
+
+
 def main(root, logs):
     files = [line.split()[1] for line in Path(__file__).with_name('four-channel.sha256').read_text().splitlines()]
     with (root/files[0]).open() as fp:
-        days = {r['RN']: r['OD'].split()[0] for r in csv.DictReader(fp)}
+        rows = {r['RN']: r for r in csv.DictReader(fp)}
+    ends = Counter()
     for mux, offset in [('90039001', 3), ('90007006', 4)]:
         data, _ = sf.read(root/(mux+'.flac'), dtype='int16')
         start = files.index(mux[:-1]+str(int(mux[-1])+1)+'.flac')
@@ -155,14 +199,23 @@ def main(root, logs):
             single, _ = sf.read(root/files[start+j], dtype='int16')
             assert np.array_equal(single, data[offset+j::4][:len(single)])
         print('multiplex', mux, len(single))
+    for log in logs:
+        print('log', log.name)
+        report(log)
     tests = [read_log(log) for log in logs]
     found = defaultdict(list)
     shifted = defaultdict(Counter)
     for i in range(3, len(files), 4):
         label = files[i][:8]
-        day = 'clock' if label == '90039002' else days[label]
+        day = 'clock' if label == '90039002' else rows[label]['OD'].split()[0]
         ns, strong, weak = zip(*(detect(root/f) for f in files[i:i+4]))
         assert len(set(ns)) == 1
+        left, right = clock(rows, files[i:i+4], ns[0])
+        overlap = ends[label[:5]]-left
+        if overlap > 0:
+            print('cut_overlap', label, overlap)
+        assert overlap < 2
+        ends[label[:5]] = right
         for seq, f in zip(strong, files[i:i+4]):
             # Post hoc check for intense periodic interference around 60 Hz.
             cycles = abs(3*np.diff(seq)-2000) <= 60
