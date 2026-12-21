@@ -47,6 +47,25 @@ class Check(unittest.TestCase):
         self.assertEqual(n.joins(b, n.pauses(b), many, 0), 1)
         self.assertEqual(n.joins(b, n.pauses(b), many, 0, 0, 4), 0)
 
+    def test_shared_runs_are_found_and_left_out(self):
+        rng = np.random.default_rng(3)
+        a, b = train(rng, 4000, .5), train(rng, 4000, .52)
+        part = a[(a > 600) & (a < 700)]
+        b = np.sort(np.r_[b[(b < 595) | (b > 705)], part + .3])
+        hit = a[n.shared(a, b)]
+        self.assertGreater(np.mean((hit >= 600) & (hit <= 700)), .9)
+        self.assertGreater(len(hit), .95 * len(part))
+        self.assertLess(n.shared(a, b + 200).sum(), 20)
+        clicks = {"sw00_001a": a, "sw00_001b": b}
+        pairs, ear = n.setup({("sw00_001a", "sw00_001b"): 0.}, clicks, True)
+        for tag in clicks:
+            t = ear[tag][0][0]
+            self.assertFalse(((t > 600) & (t < 700)).any())
+        lags, sent = [0.], ear["sw00_001a"][3]
+        null = np.array([n.timing(ear["sw00_001b"][0], sent, s, lags, True) for s in range(120, 720, 10)])
+        self.assertGreater(n.timing(n.listener(b), n.partner(a), 0, lags, True), null.max())
+        self.assertLess(n.timing(ear["sw00_001b"][0], sent, 0, lags, True), null.max() + null.std())
+
     def test_follow_sign_and_direction(self):
         rng = np.random.default_rng(2)
         a = rng.normal(0, .05, 2000)

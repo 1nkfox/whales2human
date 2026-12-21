@@ -1,7 +1,7 @@
 # Does one whale's click change when another whale clicks next?
 
-@lazarevtill with Claude Code (Claude Opus 5.5) · 2026-12-21 · frozen with its
-sensitivity before any score on the true clocks was computed
+@lazarevtill with Claude Code (Claude Opus 5.5) · 2026-12-21 · each run frozen
+with its sensitivity before its score
 
 ## Question
 
@@ -87,7 +87,7 @@ pauses: the same prey layer, seabed or dive stage at the same time.
 ## Sensitivity, measured on wrong clocks only
 
 At a clock wrong by 200 s, 147,811 listener clicks fall in ordinary clicking within 1.5 s of
-a partner click. Clicks on 19 March count once per partner.
+a partner click (142,655 by the full rule, corrected after the recount). Clicks on 19 March count once per partner.
 The next gap differs from the last by 8 to 18 ms (robust standard deviation), with a
 median gap near 0.5 s. We planted a sine-shaped adjustment to the partner's rhythm in every
 listener gap, at a random wrong clock and with a delay drifting between 0.2 and 1.5 s.
@@ -107,12 +107,92 @@ For pace the correlation on wrong clocks is −0.0005 ± 0.013 (standard deviati
 ± 0.035 is needed. For pauses 25.8% ± 1.4% of partner pauses are followed by a listener pause
 by chance, so a change of about four points is needed.
 
+## First run, and what was wrong with it
+
+Scored once from commit `8a23345a`. **None of the three predictions held.** Timing
+scored 0.34 (*p* .157), pace 0.08 (*p* .396) and pauses 0.46 (*p* .092, 27.8% against 25.8%).
+
+Looking for coordination the score could miss, we asked afterwards if the listener's clicks gather at one position in the partner's rhythm. They did, 4.75 against at most
+1.35 at wrong clocks. **It was an error in the data.** For about 5 minutes on
+119a/b and 7 on 090a/b the lists of both tags hold the same clicks, one for one and to
+3 ms, at the true clock only. One whale's clicks were written down for both.
+
+The same runs show that **our clock for 091a/b was wrong**. They fix it five times at 2011.42 to 2011.48 s. The
+codas in the table give 2000.20 s, also during the same minutes, and the tag start times printed
+there differ by 2010 s. So the coda table is about 11.3 s off the click file on
+one of the two tags. We cannot tell on which. On 119a/b and 090a/b the two agree to
+0.1 s. The first run is therefore void for 091 and mixed on 119 and 090.
+
+## Second run, frozen before its score
+
+Everything above stays, with these changes.
+
+*Clocks.* From runs of at least eight identical gaps, 4 ms apart at most, between two tags
+of one day. That gives clocks for four dates the first run could not use, 2 March 2015
+(061b/c), 2018 (140a/b), 2019 in Norway (241a/b, the one pair there that
+[#401](https://github.com/DenisSergeevitch/whales2human/pull/401) finds close together) and 2021 in the Azores
+(215a/b), and one more tag on 19 March 2015 (078d). The runs that fix these clocks hold 20
+to 893 matches each. No other offset collects more than 7. 078a, b and c share no run and keep the coda clock. We left out 248a/b, whose lists are mostly the same clicks.
+
+*Shared clicks.* A click is doubtful if it belongs to four or more gaps that the other list
+repeats to 2 ms within 2.5 s of the same moment. At the true clocks 0 to 2,319 clicks per pair
+are doubtful, at wrong clocks 0 to 59 with a median of 5. Leave out every moment within 30 s of one, on both
+tags, for the true and the wrong clocks alike.
+
+*Buzzes.* Lists from 2018 on include buzz clicks. Drop clicks with a gap below 0.2 s on
+either side, so that a buzz is a pause everywhere.
+
+*Delays.* −2 to 4 s in steps of 1 s, because the pair in Norway was up to 1.5 s of sound apart.
+
+- **Prediction 4, position.** The listener's clicks gather at one position in the
+  partner's rhythm within a minute, more than at wrong clocks. The same sum as for
+  timing, with 1 in place of the change. This is the measure that found the error. We
+  have seen it at the true clock on 119, 078, 090 and 091 with the shared clicks in it, not on the new dates
+  and not without the shared clicks.
+
+- **Prediction 5, level.** The two whales' pace agrees at the same moment. Same score as
+  for pace with the log median gap itself. A second agent, who recounted the first run from
+  this page alone, proposed it. It had seen the match on the first four dates (*r* .20, above all wrong
+  clocks) fading over some ten minutes. So we expect it to hold. A shared stage of the dive
+  explains it as well as listening does.
+- **Prediction 6, level beyond its surroundings.** The agreement at the moment exceeds the
+  mean of the agreements 60 s before and after it. A shared stage of the dive changes too slowly for
+  that. Nobody has seen this value.
+
+*Decision.* Timing and position hold at *p* ≤ .01, pace, pauses and both levels at *p* ≤ .005 on one side. Each also
+needs *p* ≤ .05 without any one of the eight dates **and *p* ≤ .05 on the four new dates
+alone**. *p* is one plus the wrong clocks at least as far out, divided by 217. The rules on
+following stay. Level alone (5) says nothing about hearing. If position holds we first look for shared clicks
+that the filter missed, which would sit at one delay to within 3 ms.
+
+*Readings the recount asked for.* Each minute counts on the listener's clock. Products of a click with itself are left out. Changes are
+cut first, then centred on the clicks scored. The minute sums are added and divided by the root of
+the summed squares of their own sums of squares. A pause starts at its last click. The slow measures assume 0.7 s
+of delay. All this is as in the first run.
+
+*Sensitivity, wrong clocks only.* The eight dates give 95 hours of paired recording, 30 of them on 19 March 2015 where four tags make six
+pairs.
+
+| Planted change of every gap | Timing score, eight tries | Above all wrong clocks |
+| --- | --- | ---: |
+| 1 ms | −0.05 to 0.33 | 0 of 8 |
+| 2 ms | 0.45 to 1.06 | 4 of 8 |
+| 3 ms | 0.95 to 1.78 | **8 of 8** |
+| 5 ms | 2.92 to 3.90 | **8 of 8** |
+
+Position hardly reacts to these (at 5 ms above all wrong clocks in 2 of 8). It needs the
+clicks to lock for a while. Neither sees a response with two preferred positions, one in a few minutes, or a
+skipped click. The recount showed that. On wrong clocks the standard deviation is 0.009 for
+pace, 0.010 for pauses followed (27.0% on average), 0.020 for level and 0.011 for level beyond its surroundings.
+
 ## Run
 
 ```sh
 python3 -m unittest experiments/test_next_click.py
 python3 -I experiments/next_click.py "$D/clall.txt" --calibrate
 python3 -I experiments/next_click.py "$D/clall.txt" --score
+python3 -I experiments/next_click.py "$D/clall.txt" --calibrate exact
+python3 -I experiments/next_click.py "$D/clall.txt" --score exact
 ```
 
 Python 3.12 and NumPy. The file is read only, nothing is written.
