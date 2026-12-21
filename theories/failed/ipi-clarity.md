@@ -198,10 +198,33 @@ counts are in the scorer output.
 | without sw061b | 0.946 (earlier 0.961) | 204 / 195.92 (earlier 207 / 197.60) |
 | future placebo: steady coda ending in (t, t + 5] | 1.001 (earlier 1.007; first draft 1.005) | 414 / 364.91 (earlier 417 / 366.73; first draft 418 / 367.47) |
 
-None of the cue variants goes in the predicted direction. Two variants lean the other way. In the
-first 2 s after a steady coda the wearer started less often (HR 0.80), and so it did
-when codas overlapping the wearer's own were set aside (HR 0.72). These are unplanned
-readings with no null test, so they are leads, not findings. They fit the reply shortage
+**Added after review (post hoc, not in the frozen plan).** Two further variants were
+run after the outcome was known. They are reported only to show whether the verdict
+rests on two alternative readings:
+
+| Post hoc variant | HR steady | s = 1 at event / E_s |
+| --- | ---: | ---: |
+| IPI-near set aside: other-voice codas whose mean IPI1–IPI3 lies within 0.10 ms of the wearer's median on that tag are unrated (765 rows) | 0.897 | 213 / 212.97 |
+| wearer baseline: one free baseline per wearer (S19A `Name`, 15 whales) instead of per tag | 0.919 | 371 / 360.68 |
+
+*IPI-near.* The 0.10 ms tolerance is the single-credit rule of
+[#71](https://github.com/DenisSergeevitch/whales2human/pull/71). A coda credited to
+another voice but with the wearer's own pulse spacing may be the wearer itself, or a
+whale of the same size. It must not be read as evidence about another caller. This
+check sets such codas aside. The wearer median uses all of that tag's unflagged rated
+wearer codas, including later ones, so it is a labelling diagnostic, not a forecast
+feature. The definitions used in #465 and #548 are not in this checkout, so this is our
+own version of the check. *Wearer baseline.* Several whales carried more than one tag
+(FORK on sw078a, sw085a and sw090b; TBB on sw091a, sw097a and sw119b; SOPH, JOCASTA and
+LAIUS on two each). The planned baseline is already specific to the recipient, because
+each tag has one wearer. The variant asks whether pooling a whale's tags changes the
+answer. Neither variant moves the estimate toward the prediction.
+
+None of the cue variants goes in the predicted direction. Two planned variants lean the
+other way. In the first 2 s after a steady coda the wearer started less often
+(HR 0.79), and so it did when codas overlapping the wearer's own were set aside
+(HR 0.72). The plan lists these variants, but they decide nothing and have no null
+test, so they are leads, not findings. (The earlier draft called them "unplanned".) They fit the reply shortage
 after other codas ([own-cycle test](https://github.com/DenisSergeevitch/whales2human/pull/465))
 being deeper after steady codas. That would be consistent with nearer or more directed
 callers holding the wearer back for a moment, but nothing here identifies a cause. The

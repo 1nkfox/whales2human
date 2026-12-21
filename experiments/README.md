@@ -4255,7 +4255,10 @@ events, 601 have z = 1, 371 have s = 1 (E_s 360.445482) and 230 have z = 1 with 
 β_steady −0.09380364 (HR 0.910462, date jackknife 0.800614–1.035381), held-out gain
 +0.00012128 nats per event, 6/12 scored dates positive, β_steady −0.05574017 without
 2015-03-02, shuffle p_upper 0.8640 and p_lower 0.1380, verdict **refuted**. Future
-placebo O 414, E 364.9130, HR 1.000983.
+placebo O 414, E 364.9130, HR 1.000983. Post hoc checks added after review (scorer only,
+printed after the planned table): IPI-near set aside (765 rows) β −0.10922267
+(HR 0.896531, O_s 213, E_s 212.9700); wearer-name strata (15) β −0.08433919
+(HR 0.919119, O_s 371, E_s 360.6769).
 
 Earlier version (`--earlier`, `65535` read as a value, all 2,174 rated): 374 s = 1
 events (E_s 362.118582), 227 with z = 1 and s = 0, β_steady −0.08455775 (HR 0.918919,

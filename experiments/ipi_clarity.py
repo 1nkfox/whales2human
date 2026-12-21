@@ -90,7 +90,7 @@ def iso(s):
 
 
 def make_row(line, tag, n, gap_strings, start, focal, ipis=("", "", ""), date=None,
-             whale=""):
+             whale="", name=""):
     gaps = [ticks(g) for g in gap_strings[:min(n - 1, 40)]]
     start = ticks(start) if isinstance(start, str) else start
     clicks = [start]
@@ -102,7 +102,7 @@ def make_row(line, tag, n, gap_strings, start, focal, ipis=("", "", ""), date=No
     return dict(line=line, tag=tag, n=n, gaps=gaps, start=start, clicks=clicks,
                 last=clicks[-1], complete=complete,
                 end=clicks[-1] if complete else None, focal=focal, date=date,
-                ipis=tuple(ipis), whale=whale)
+                ipis=tuple(ipis), whale=whale, name=name)
 
 
 def load(root, hashes):
@@ -117,7 +117,8 @@ def load(root, hashes):
             rows.append(make_row(line, r["Tag"], int(r["nClicks"]),
                                  [r[f"ICI{j}"] for j in range(1, 41)], r["TsTo"], focal,
                                  [r[f"IPI{j}"] for j in range(1, 4)],
-                                 dates.get(r["codaNUM2018"]), r["Whale"].strip()))
+                                 dates.get(r["codaNUM2018"]), r["Whale"].strip(),
+                                 r["Name"].strip()))
     return rows
 
 
@@ -281,10 +282,11 @@ def finish(raw, labels):
     return (s, z, q, a, w)
 
 
-def risk_sets(cases):
+def risk_sets(cases, stratum=None):
+    """Risk sets within a stratum (default: tag; post hoc option: wearer name)."""
     by_tag = defaultdict(list)
     for i, v in enumerate(cases):
-        by_tag[v["tag"]].append(i)
+        by_tag[v["tag"] if stratum is None else stratum[v["tag"]]].append(i)
     out = []
     for tag in sorted(by_tag):
         idx = by_tag[tag]
@@ -299,10 +301,11 @@ def raw_design(cases, rs, idx_by_tag, own_by_tag, cue=CUE, future=False):
     out = []
     for i, R, e in rs:
         tag = cases[i]["tag"]
-        ends = idx_by_tag[tag][0]
-        own = own_by_tag[tag]
         out.append((cases[i]["date"], tag,
-                    [raw_features(cases[j]["E"] + e, ends, own, cue, future) for j in R],
+                    [(cases[j]["tag"], raw_features(cases[j]["E"] + e,
+                                                    idx_by_tag[cases[j]["tag"]][0],
+                                                    own_by_tag[cases[j]["tag"]], cue, future))
+                     for j in R],
                     R.index(i)))
     return out
 
@@ -313,10 +316,9 @@ def design(raw, labels_by_tag, hist_raw=None, labels_hist=None):
     hist_raw (placebo): take q, a, w from these raw features instead."""
     out = []
     for k, (date, tag, RX, pos) in enumerate(raw):
-        lab = labels_by_tag[tag]
-        X = [finish(r, lab) for r in RX]
+        X = [finish(r, labels_by_tag[tj]) for tj, r in RX]
         if hist_raw is not None:
-            H = [finish(r, labels_hist[tag]) for r in hist_raw[k][2]]
+            H = [finish(r, labels_hist[tj]) for tj, r in hist_raw[k][2]]
             X = [(x[0], x[1], h[2], h[3], h[4]) for x, h in zip(X, H)]
         out.append((date, Counter(X), X[pos]))
     return out
@@ -631,6 +633,43 @@ def analyse(rows, R=PERMS, out=print, cases_file=None, procs=1, sens=True):
         b = fit(Df, FULL)
         out(f"future placebo (t, t+5]: beta s_f {b[0]:.8f}, HR {math.exp(b[0]):.6f}, "
             f"beta z_f {b[1]:.8f}, O {observed(Df)}, E {expected(Df):.4f}")
+        out("-- post hoc sensitivities added after review (not in the frozen plan)")
+        # IPI-near (#71 tolerance 0.10 ms): an other-voice coda whose mean IPI1-IPI3 lies
+        # within 0.10 ms of the wearer's own signature on that tag may be the wearer itself
+        # (off-voice credit); such codas are set aside as unrated.
+        near = set()
+        for t, c in ctx.items():
+            sig = sorted(sum(Fraction(v) for v in r["ipis"]) / 3 for r in c["group"]
+                         if r["focal"] == 1 and r["line"] not in flagged
+                         and steadiness(r["n"], r["ipis"]) is not None)
+            if not sig:
+                continue
+            k = len(sig)
+            med = sig[k // 2] if k % 2 else (sig[k // 2 - 1] + sig[k // 2]) / 2
+            for r in c["group"]:
+                if (r["focal"] == 0 and r["complete"]
+                        and steadiness(r["n"], r["ipis"]) is not None
+                        and abs(sum(Fraction(v) for v in r["ipis"]) / 3 - med)
+                        <= Fraction(10, 100)):
+                    near.add(r["line"])
+        lab_n = {t: other_index(c["group"], masked=near, flagged=flagged)[1] for t, c in ctx.items()}
+        Dnr = design(raw, lab_n)
+        b = fit(Dnr, FULL)
+        out(f"IPI-near set aside (other codas within 0.10 ms of the wearer's median IPI, "
+            f"{len(near)} rows): beta {b[0]:.8f}, HR {math.exp(b[0]):.6f}, "
+            f"O_s {observed(Dnr)}, E_s {expected(Dnr):.4f}")
+        # recipient-specific (voice) baseline: one free baseline per wearer (S19A Name on
+        # the wearer rows), pooling the tags the same whale carried.
+        wname = {}
+        for t, c in ctx.items():
+            nm = sorted({r["name"] for r in c["group"] if r["focal"] == 1})
+            wname[t] = nm[0] if len(nm) == 1 else t
+        rsv = risk_sets(cases, wname)
+        Dv = design(raw_design(cases, rsv, idx, own), labels)
+        b = fit(Dv, FULL)
+        out(f"wearer baseline (strata = wearer name, {len(set(wname[c['tag']] for c in cases))}"
+            f" strata): beta {b[0]:.8f}, HR {math.exp(b[0]):.6f}, O_s {observed(Dv)}, "
+            f"E_s {expected(Dv):.4f}")
     if cases_file:
         evx = {i: xe for (i, _, _), (_, _, xe) in zip(rs, D)}
         with open(cases_file, "w") as f:
