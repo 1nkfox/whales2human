@@ -4229,3 +4229,29 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## T-612 Reciprocal speed
+
+[Plan](recipient-side-plan.md) · [Additional checks](recipient-side-check.md)
+· [Report](../theories/current/recipient-side.md). Follow [Paired descent](#paired-descent)
+for S01 and six S06 files. Add the [S19A](../SOURCES.md#s19a-retagged-deployment)
+table as below. All inputs checked against [inputs.sha256](inputs.sha256).
+Tested with Python 3.14.
+
+```sh
+mkdir -p "$D/S19A"
+f=dswp-2014-2016-retagged-maor-2025.csv
+curl -fsSL "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f" -o "$D/S19A/$f"
+python -m venv "$D/side-env"
+"$D/side-env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1
+"$D/side-env/bin/python" -I experiments/recipient_side.py "$D" --rows
+```
+
+Expect 97 paired openings, 95 matched to both S19A marks. Primary
+contrast .029314 m/s vs .028640 rotated, 339/696 shifts at least as
+large. The parallel sign counts group by fast, original non-tie,
+parallel non-tie and positive product. Ignore product signs on ties.
+Case lines give sample shift, A/B rows, tags, fast indicator, focal
+checks, absolute errors (A own then midpoint, B own then midpoint),
+B minus A gain, capped gain contrast, squared gain contrast, reduction
+in absolute speed gap and parallel-motion contrast. No manual selection.

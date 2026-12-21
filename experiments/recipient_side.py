@@ -2,7 +2,9 @@
 import argparse
 from collections import Counter, defaultdict
 import csv
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+import hashlib
+from itertools import product
 from math import floor, isfinite
 from pathlib import Path
 from statistics import mean
@@ -17,9 +19,7 @@ SOURCE = "dswp-2014-2016-retagged-maor-2025.csv"
 
 def annotation(root):
     by_tag = defaultdict(list)
-    pd.checked(root, "S19A/"+SOURCE) if "S19A/"+SOURCE in pd.HASHES else None
     path = root / "S19A" / SOURCE
-    import hashlib
     if hashlib.sha256(path.read_bytes()).hexdigest() != pd.HASHES["retagged/"+SOURCE]:
         raise ValueError("Check S19A release")
     with path.open(newline="") as stream:
@@ -59,6 +59,7 @@ class Case:
     contrast: float
     capped: float
     closing: float
+    parallel: float
 
 
 def compare(trial, traces, marks, shift, details):
@@ -75,6 +76,10 @@ def compare(trial, traces, marks, shift, details):
     shared = (x-y)*((u-x)+(v-y))
     assert abs((eb**2-mb**2)-(ea**2-ma**2)-shared) < EPS
     assert contrast*shared >= -EPS
+    drift = ((u-x)+(v-y))/2
+    parallel = abs(x+drift-mid)-abs(y+drift-mid)
+    centered = (abs(v-drift-y)-abs(v-drift-mid))-(abs(u-drift-x)-abs(u-drift-mid))
+    assert abs(centered) < EPS
 
     def cap_gain(p, q, cap):
         return abs(q-max(-cap, p))-abs(q-max(-cap, mid))
@@ -84,8 +89,9 @@ def compare(trial, traces, marks, shift, details):
     labels = focal(a, marks), focal(b, marks)
     if details:
         print("case", shift, *trial.ids, a.tag, b.tag, int(b.fast), *labels,
-              ea, ma, eb, mb, contrast, capped, shared, closing)
-    return Case(a.tag[:3], a.tag+"-"+b.tag, trial.ids, b.fast, labels, contrast, capped, closing)
+              ea, ma, eb, mb, contrast, capped, shared, closing, parallel)
+    return Case(a.tag[:3], a.tag+"-"+b.tag, trial.ids, b.fast, labels, contrast,
+                capped, closing, parallel)
 
 
 def groups(rows, attr):
@@ -125,6 +131,25 @@ def report(name, rows):
         print(name, day, "difference rotated", diffs[-1], rotations[-1])
     if diffs:
         print(name, "dates difference rotated", len(diffs), mean(diffs), mean(rotations))
+        return mean(diffs), mean(rotations)
+
+
+def enumerate_shifts(rows, observed):
+    # Equal weight for each date containing both tempos. Cases arrive in B order.
+    blocks = []
+    dates = 0
+    for day in groups(rows, "day").values():
+        n = sum(c.fast for c in day)
+        if n == 0 or n == len(day):
+            continue
+        dates += 1
+        for seq in groups(day, "pair").values():
+            shifts = range(1, len(seq)) if len({c.fast for c in seq}) > 1 else [0]
+            blocks.append([sum(c.contrast*(1/n if seq[i-j].fast else -1/(len(day)-n))
+                               for i, c in enumerate(seq)) for j in shifts])
+    values = [sum(parts)/dates for parts in product(*blocks)]
+    assert abs(mean(values)-observed[1]) < EPS
+    print("at least observed", sum(v >= observed[0]-EPS for v in values), "of", len(values))
 
 
 def run(root, details):
@@ -147,14 +172,20 @@ def run(root, details):
                       sum(abs(c.contrast) <= EPS for c in sub))
     print("signs", Counter((c.fast, c.contrast > EPS, c.closing > EPS)
                             for c in rows if abs(c.contrast) > EPS))
-    report("primary", rows)
+    enumerate_shifts(rows, report("primary", rows))
     common = {c.ids for c in rows} & {c.ids for c in samples[-150]}
     for shift, subset in samples.items():
         report("common"+str(shift), [c for c in subset if c.ids in common])
-    report("confirmed-labels", [c for c in rows if c.labels == ("1.0", "0.0")])
-    from dataclasses import replace
+    matched = [c for c in rows if c.labels == ("1.0", "0.0")]
+    enumerate_shifts(matched, report("matched", matched))
     report("surface", [replace(c, contrast=c.capped) for c in rows])
     report("omit-1350", [c for c in rows if c.ids != (1350, 1501)])
+    report("parallel", [replace(c, contrast=c.parallel) for c in rows])
+    print("parallel sign counts", Counter((c.fast, abs(c.contrast) > EPS,
+          abs(c.parallel) > EPS, c.contrast*c.parallel > 0) for c in rows))
+    fast = [c for c in rows if c.day == "090" and c.fast]
+    deletions = [mean(c.contrast for c in fast if c != drop) for drop in fast]
+    print("March 31 fast single deletion", min(deletions), max(deletions))
 
 
 if __name__ == "__main__":
