@@ -69,3 +69,21 @@ starts of 16 against those same 32. Also try a random sample of 16 from
 Use 128 splits per file, seed 77301, equal files within date then equal
 dates. Is regular spacing helping beyond random coverage? Report both
 differences with no new pass condition. Limited to this finite window.
+
+### Reproduce the reviewer's disjoint reference at stride eight
+
+This is a retrospective check of H4 proposed and scored by
+[@artkruglov in review](https://github.com/DenisSergeevitch/whales2human/pull/773#pullrequestreview-6448154834).
+The reviewer's estimates and the 2015-03-10 exception were known before this replay.
+Keep the original S120 input, literal-name exclusions and first 128 systematic
+marks per file. Pair all eight grid offsets with all eight blocks of 16.
+Remove both samples, counting their two shared positions once. Compare each
+sample to the same 19 linearly interpolated quantiles of the 98 remaining
+values. Average absolute errors over quantiles and the 64 pairs, files
+within each date, then dates within each period. Report the relative
+reduction from those means, date wins, worst difference and range after
+each date omission. Check whether the reviewer's figures reproduce at
+printed precision. No new pass threshold or change to the four decisions.
+A different reference for each pair still uses the same recording.
+This comparison cannot distinguish fixed spacing from other kinds of
+coverage, identify a caller or forecast another whale's behavior.
