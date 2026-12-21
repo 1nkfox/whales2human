@@ -30,3 +30,19 @@ and in each case using first clicks within ±5 s of bin boundaries
 as a sensitivity. Report if any identified positive survives. Trace
 any match to its row and check it separately. Never recode zero as
 silence. Even a lack of matches could reflect annotation filters.
+
+## Clock failures
+
+The first run used the **minute** times in the S101T summary for
+2017 and second times for 2019. Keep it. The 182a and 241b fits
+failed late. All seven eligible 2019 marked turns lacked a ±5 s
+forward match. Two published alternative origins are now particularly
+relevant. Check 2017 UTC starts of 16:55:53, 17:17:16, 17:03:51
+and 23:08:58 from [T-127](../theories/failed/search-time.md) and
+the 241b origin 4230.11 seconds after 241a from #429. Keep 241a's
+2 s pressure adjustment and successful 255 and 259 fits. Repeat
+the same depth checks. Report any failing clock separately. No
+threshold changes or inference from failed clocks. Count shared
+pattern hits on marked turn minutes independently by exhaustively
+checking potential offsets in each bin. Verify marked turn counts
+both ways, including reversed timings and the wider controls.
