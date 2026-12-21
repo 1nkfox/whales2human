@@ -2,7 +2,7 @@
 
 Owner @Takexito · [#428](https://github.com/DenisSergeevitch/whales2human/pull/428) · Parent [T01 dive intentions](dive-intention.md) · [Frozen plan](../../experiments/dive-depth-plan.md) · [Scorer](../../experiments/dive_depth.py) · [Independent check](../../experiments/dive_depth_check.py)
 
-**Status: inconclusive, exploratory.** Seven development dives came after annotated codas from other whales, and they went 47.7 m deeper on average than the listener's own history predicted. Adding the cue still made the held-out forecast worse (MSE +74 m²; earlier version, before 114a was pinned: 43.9 m and +103 m²). Only 4 of the 7 dives were deeper than forecast, and 5 of the 7 came from one whale on one date. **The sign of the effect is not identified.** The two development dives removed by the target-window duplicate block are one synchronized paired dive (090a and 090b, 2015-03-31). Re-admitting that one event turns the cue-dive residual to **−20.79 m** on 9 cue dives, with the cue coefficient positive in 1 of 7 folds. Under the plan's own rule that reading is **refuted** ([post hoc check](#post-hoc-the-paired-target-blocked-dive)). The question remains open. These recordings are too thin to answer it.
+**Status: inconclusive. Fully exploratory:** the feasibility listing showed every dive's depth beside its coda counts before the plan was frozen, so no recording here is an unseen test. Seven development dives came after annotated codas from other whales, and they went 47.7 m deeper on average than the listener's own history predicted. Adding the cue still made the held-out forecast worse (MSE +74 m²; earlier version, before 114a was pinned: 43.9 m and +103 m²). Only 4 of the 7 dives were deeper than forecast, and 5 of the 7 came from one whale on one date. **The sign of the effect is not identified.** The two development dives removed by the target-window duplicate block are one synchronized paired dive (090a and 090b, 2015-03-31). Re-admitting that one event turns the cue-dive residual to **−20.79 m** on 9 cue dives, with the cue coefficient positive in 1 of 7 folds. Under the plan's own rule that reading is **refuted** ([post hoc check](#post-hoc-the-paired-target-blocked-dive)). The question remains open. These recordings are too thin to answer it.
 
 ## The question
 
@@ -163,6 +163,10 @@ Recovery admits two dives, both after coda-rich intervals. On 2014-04-16, 106b's
 - Independence. The 7 cue dives come from 3 whales on 3 dates. Five are from one whale (061b) on one date, and they are serially linked through the previous dive's depth. Their residuals are −14, −186, −374, +350 and +268 m, and the +350 m is a rebound after the 137 m dive. Every recording has been used in earlier analyses.
 - Clocks. Coda times and depth samples are matched by tag-file seconds, as in earlier S06 studies. A few seconds of offset is irrelevant at the scale of a dive but cannot be ruled out.
 
+## Prior work
+
+The frozen plan lists the prior work checked before scoring. One related result was missed there and is added here after review. [T-358](../failed/clan-depth.md) ([#358](https://github.com/DenisSergeevitch/whales2human/pull/358), @Waland2) used S19A and S06 to test whether an EC1-like coda opening predicts less depth change in another whale over ten seconds. It failed. That is a coda-to-depth forecast on the same collection, with a seconds-scale horizon rather than the next whole dive.
+
 ## Next decisive test
 
 Use complete-coverage acoustic annotation of tags with **several** coda-rich surface intervals that come after a measured dive, rather than the first interval after tagging. Freeze the model with **time of day added to the baseline**, and score about **100 cue dives from 10 or more whales**. Add the group's own dive timing (paired tags) to separate "heard codas" from "the group was socializing". Count a synchronized paired dive once.
@@ -171,4 +175,4 @@ Earlier version of this target: "at least 30 cue dives from at least five whales
 
 ## Credits
 
-[S19A](../../SOURCES.md#s19a-retagged-deployment) Assayag, Gero, Paradise and Diamant (2026). Coda times, wearer labels and duplicate rule. [S01](../../SOURCES.md#s01-dominica-dialogues) Sharma et al. (2024), `Date` column only. [S06](../../SOURCES.md#s06-depth-and-posture) Jacobs et al. (2024), depth. Field recordings by the Dominica Sperm Whale Project.
+[S19A](../../SOURCES.md#s19a-retagged-deployment) Assayag, Gero, Paradise and Diamant (2026). Coda times, wearer labels, duplicate rule and, post hoc, `TagOnTime`. [S01](../../SOURCES.md#s01-dominica-dialogues) Sharma et al. (2024), `Date` column only. [S06](../../SOURCES.md#s06-depth-and-posture) Jacobs et al. (2024), depth. Field recordings by the Dominica Sperm Whale Project. Independent recount and the post hoc diagnostics suggested by [@siriusfreak](https://github.com/siriusfreak) on [#428](https://github.com/DenisSergeevitch/whales2human/pull/428); earlier post hoc check suggested by [@vezmenov](https://github.com/vezmenov).
