@@ -104,7 +104,7 @@ def prune(base, others, group, sign):
         # The other groups' observed ornament changes cancel in a difference.
         def term(x, n, o, h):
             a, b, c, z = x
-            return z - F((o+b)*(h+c), n+a) if n+a else F()
+            return z - F((o+b)*(h+c), max(1, n+a))
         s = sign if i < 40 else -sign
         return min(s*(term(u, n, o, h) - term(v, n, o, h))
                    for (n, o), ends in limits(i).items() for h in ends)
@@ -135,15 +135,35 @@ def optimize(base, groups, sign):
                 groups[j] = values
         if sum(map(len, groups)) == count:
             break
-    if math.prod(map(len, groups)) > 500:
-        split = groups.pop(max(range(len(groups)), key=lambda j: len(groups[j])))
-        return min(optimize(plus(base, row), groups, sign) for row in split)
-    def cost(rows):
-        v = base
-        for row in rows:
-            v = plus(v, row)
-        return sign*objective(v)
-    return min(cost(rows) for rows in product(*groups))
+    # Once every group's contributions to n and o are fixed, the objective
+    # is linear in h and z. Group alternatives by those two margins first.
+    bins = []
+    for group in groups:
+        parts = {}
+        for v in group:
+            key = v[0::4], v[1::4]
+            parts.setdefault(key, []).append(v)
+        bins.append(list(parts.values()))
+    if math.prod(map(len, bins)) > 5000:
+        i = max(range(len(bins)), key=lambda j: len(bins[j]))
+        return min(optimize(base, groups[:i] + [part] + groups[i+1:], sign)
+                   for part in bins[i])
+
+    @lru_cache(None)
+    def costs(n, o):
+        unit = math.lcm(*(max(1, x) for x in n))
+        coefficients = [sign * (1 if k < 10 else -1) * a * (unit // max(1, b))
+                        for k, (a, b) in enumerate(zip(o, n))]
+        def cost(row):
+            return sign*unit*raw(row) - sum(x*h for x, h in zip(coefficients, row[2::4]))
+        return unit, cost(base), {id(part): min(map(cost, part)) for group in bins for part in group}
+
+    def evaluate(selected):
+        refs = [base] + [part[0] for part in selected]
+        n, o = (tuple(map(sum, zip(*(v[i::4] for v in refs)))) for i in (0, 1))
+        unit, fixed, best = costs(n, o)
+        return F(fixed + sum(best[id(a)] for a in selected), unit)
+    return min(map(evaluate, product(*bins)))
 
 
 def run(blocks, distinct, lock):
@@ -191,6 +211,18 @@ def test():
                 assert count == len(scores)
                 assert optimize(base, groups, 1) == min(scores)
                 assert -optimize(base, groups, -1) == max(scores)
+    # Compare against every assignment on a multi-block example where some
+    # position strata can become empty and independent changes can interact.
+    blocks = [[("a", j, str(j % 2), int(j == r)) for j in range(7)] for r in range(4)]
+    base, groups, _, _ = prepare(blocks, False, False)
+    scores = []
+    for missing in product(range(0, 7, 2), repeat=4):
+        total = ZERO
+        for v, t in zip(blocks, missing):
+            total = plus(total, flatten(v, [int(j != t) for j in range(7)]))
+        scores.append(objective(total))
+    assert optimize(base, groups, 1) == min(scores)
+    assert optimize(base, groups, -1) == -max(scores)
     print("Maximum matching and dominance tests passed")
 
 
