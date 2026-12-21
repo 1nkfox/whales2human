@@ -4229,3 +4229,30 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Missing marks on seven dates
+
+[T-1022 plan](hidden-dates-plan.md) · [Report](../theories/current/hidden-dates.md)
+
+Python 3.11+, NumPy, SciPy and xlrd. Under [source terms](../SOURCES.md)
+use the S01 DominicaCodas.csv (D), S02 v2 pacific_coda_data.csv (P),
+S120 IPI_dataset.xlsx (I) and S05 Haifa_annotations.csv (B).
+Use folders of original XLS files directly under A for the 27 S04
+[May sheets](inputs.sha256), R for 12 S62R [March sheets](coda-sonar.sha256)
+and X for the remaining 21 in the [S62R list](paired-opening.sha256).
+R and X may point to the same directory. No audio needed.
+Keep the inputs outside Git. Both commands enforce hashes.
+
+```sh
+python3 -IB experiments/hidden_dates.py "$D" "$P" "$A" "$R" "$I" "$B" "$X"
+python3 -IB experiments/hidden_dates_check.py "$D" "$P" "$A" "$R" "$I" "$B" "$X"
+```
+
+Expect 180 calls on seven dates, 179 under stricter screening.
+Slot lines give accuracy, longest baseline, gain, omission minimum,
+lower bound (mixed only) and five positional gains. Time lines give
+mean errors in fractions for donor, midpoint, prior and rotation,
+then three gains, three omission minima, three lower bounds (mixed
+only) and errors in ms. Add --dates to the first command to print
+each date or file. Expect 8,975 location and 13,110 timing checks
+including strict reruns, excluding the redundant mixed summaries.
