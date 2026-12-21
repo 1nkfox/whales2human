@@ -89,7 +89,7 @@ def read(root):
             pulse[row] = np.median(v) if v else np.nan
             n = min(int(r["nClicks"]), 41)
             if n >= 3:
-                codas.setdefault(r["Tag"][2:], []).append((float(r["TsTo"]), sum(float(r[f"ICI{k}"]) for k in range(1, n)), n, row))
+                codas.setdefault(r["Tag"][2:], []).append((float(r["TsTo"]), sum(float(r[f"ICI{k}"]) for k in range(1, n)), n, row, r["REC"]))
             if r["Focal"] == "1.0":
                 names.setdefault(r["Tag"][2:], Counter())[r["Name"]] += 1
     tags = h.load(root)
@@ -237,9 +237,8 @@ def followup(tags, spent, codas):
     """Attacks chosen after the scores. None has a vote."""
     group = linked(tags)
 
-    def both(tags, shift=0):
-        first = select(tags, spent, "fresh", shift)[0]
-        return first, select(tags, spent, "rest", shift, times(tags, spent))[0]
+    def both(tags, shift=0, done=None):
+        return select(tags, spent, "fresh", shift)[0], select(tags, spent, "rest", shift, done or times(tags, spent))[0]
 
     def changed(silent=None, compass=True, leave=(), burst=np.inf):
         out = {}
@@ -268,6 +267,14 @@ def followup(tags, spent, codas):
         used.setdefault(s["tag"], []).extend(s["at"][1:] / 10)
     near = [min(np.abs(np.array(used.get(s["tag"], [np.inf])) - t)) <= 1 for s in second for t in s["at"][1:] / 10]
     print(f"  prediction 3, moments within 1 s of one used in prediction 1: {np.mean(near):.0%}")
+    marked = {}                                   # first start and last end of the codas in each excerpt
+    for label, heard in codas.items():
+        for start, length, _, _, rec in heard:
+            lo, hi = marked.get((label, rec), (start, start + length))
+            marked[label, rec] = min(lo, start), max(hi, start + length)
+    for name, k in (("prediction 1", first), ("prediction 3", second)):
+        inside = [any(a <= t <= b for (tag, _), (a, b) in marked.items() if tag == s["tag"]) for s in k for t in s["at"][1:] / 10]
+        print(f"  {name}: {sum(inside)} of {len(inside)} matched moments inside a marked excerpt")
     fresh = changed()
     for label, tag in fresh.items():
         tag.spent = np.array(used.get(label, [-np.inf]))
@@ -297,7 +304,8 @@ def followup(tags, spent, codas):
     print(f"  another whale's coda starts 2 to 4 s later: calls {np.mean([v[0] for v in later]):.1%}, "
           f"matched moments {np.mean(sum((v[1:] for v in later), [])):.1%}")
     print("the burst of rotation around the call")
-    tell("last second matched too, within .3", sum(both(changed(burst=.3)), []), group)
+    calm = sum(both(changed(burst=.3)), [])
+    tell("last second matched too, within .3", calm, group)
     print("leaving out one whale")
     whales = {t.whale for t in tags.values()}
     left = {w: [s for s in sets if tags[s["tag"]].whale != w] for w in whales}
@@ -328,21 +336,44 @@ def followup(tags, spent, codas):
         tell(f"matched as in prediction {1 if name == 'fresh' else 3}", out, group)
     pairs = {s["tag"] for s in out}
     tell("heard calls on the same tags, 1 and 3", [s for s in sets if s["tag"] in pairs], group)
-    print("second by second, calls against their matched moments")
-    one = {label: tag.one for label, tag in tags.items()}
-    for end in range(-4, 11):
+    print("plain rotation in two seconds, without subtracting the movement before")
+
+    def plain(k, end):
+        """Share outranked on rotation over the two seconds ending there, seconds after time zero."""
         out = []
-        for s in sets:
+        for s in k:
+            two = tags[s["tag"]].two
             at = s["at"] + 10 * end
-            v = np.where((at >= 0) & (at < len(one[s["tag"]])), one[s["tag"]][np.clip(at, 0, len(one[s["tag"]]) - 1)], np.nan)
+            v = np.where((at >= 20) & (at < len(two)), two[np.clip(at, 0, len(two) - 1)], np.nan)
             v = np.r_[v[0], v[1:][np.isfinite(v[1:])]]
-            out.append(share(v[0], v[1:]) if np.isfinite(v[0]) and len(v) > 1 else np.nan)
-        print(f"  {end - 1:+} to {end:+} s {np.nanmean(out):.3f}")
-    print("time zero moved, share at 2-4 s for predictions 1 and 3")
+            out.append(share(v[0], v[1:]) if np.isfinite(v[0]) and len(v) > 1 else .5)
+        return np.array(out)
+    alone = [s for s in sets if not tags[s["tag"]].calls_in("other", s["s"] - 8, s["s"] - .01)]
+    for label, k in (("prediction 1", first), ("prediction 3", second), ("both together", sets),
+                     ("no other whale's coda in the 8 s before", alone)):
+        dates, before, after = np.array([s["date"] for s in k]), plain(k, -2), plain(k, 4)
+        print(f"  {label:40} n={len(k):4} 4 to 2 s before {before.mean():.3f} p={p_lower(before, dates):.4f}, 2 to 4 s after "
+              f"{after.mean():.3f} p={p_lower(after, dates):.4f}, deeper after p={p_lower(.5 + after - before, dates):.4f}")
+    print("second by second, calls against their matched moments, as scored and with the last second matched too")
+    for end in range(-4, 11):
+        means = []
+        for k in (sets, calm):
+            out = []
+            for s in k:
+                one = tags[s["tag"]].one
+                at = s["at"] + 10 * end
+                v = np.where((at >= 0) & (at < len(one)), one[np.clip(at, 0, len(one) - 1)], np.nan)
+                v = np.r_[v[0], v[1:][np.isfinite(v[1:])]]
+                out.append(share(v[0], v[1:]) if np.isfinite(v[0]) and len(v) > 1 else np.nan)
+            means.append(np.nanmean(out))
+        print(f"  {end - 1:+} to {end:+} s {means[0]:.3f} {means[1]:.3f}")
+    print("time zero moved, share at 2-4 s and p by date for predictions 1 and 3")
     for shift in range(-20, 21):
-        a, b = (np.mean([share(s["after"][0, 1], s["after"][1:, 1]) for s in k]) for k in
-                (select(tags, spent, "fresh", shift)[0], select(tags, spent, "rest", shift, times(tags, spent))[0]))
-        print(f"  {shift:+} s {a:.4f} {b:.4f}", flush=True)
+        row = []
+        for k in both(tags, shift, times(tags, spent)):
+            u = np.array([share(s["after"][0, 1], s["after"][1:, 1]) for s in k])
+            row.append(f"{u.mean():.4f} p={p_lower(u, np.array([s['date'] for s in k])):.4f}")
+        print(f"  {shift:+} s", *row, flush=True)
 
 
 def slide(tags, spent, seed, runs):

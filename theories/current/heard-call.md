@@ -2,7 +2,7 @@
 
 **A listening whale's movement stood out before a companion's call at least as clearly as after it.** Whales wearing a tag swung and rolled more around the time a companion called than at similar moments without a call. That was already so in the eight seconds *before* the first click. Calls falling in restless spells explain this better than a response does. By our frozen rule the test is **inconclusive**. Most of the pattern comes from **two of the 14 dates**.
 
-**Corrected.** An earlier version said that listeners rotated less 2 to 4 s after a call. That was wrong. They rotated *more* than at the comparison moments then too, with a brief dip inside a restless spell. We tested that dip on [other calls, where it appeared again](stillness.md).
+**Corrected.** An earlier version said that listeners rotated less 2 to 4 s after a call. That was wrong. They rotated *more* than at the comparison moments then too, with a brief dip inside a restless spell. We tested that dip on [other calls](stillness.md). It appeared again, but a similar one comes before the call.
 
 2026-12-21 · exploratory · @lazarevtill with Claude Code (Claude Opus 5.5) · [T-429](https://github.com/DenisSergeevitch/whales2human/pull/429) · [T01](dive-intention.md) · [plan](../../experiments/heard-call-plan.md) · [replay](../../experiments/README.md#heard-call)
 

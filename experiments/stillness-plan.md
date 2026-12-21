@@ -192,6 +192,15 @@ With the call times slid against the movement, prediction 3 averaged 50.5%
 over 120 runs and never passed *p* ≤ .025. It leans slightly against the
 claim.
 
+## What this plan missed
+
+Added after the scores. The plan compares the seconds after a call with moments
+matched on the movement before it. It never asks whether the *same dip* also
+comes before the call. It does, and we cannot show that the later one is
+deeper. The pass of predictions 1 and 3 therefore does not separate a response
+from a rhythm that calls and movement share. A new test needs that comparison
+in its rule.
+
 ## Notes after the recount
 
 Added on 2026-12-21 after a second implementation, written from this page

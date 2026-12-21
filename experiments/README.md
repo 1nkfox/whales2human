@@ -4306,6 +4306,8 @@ to 10 with 48.
 | Calibration, rotation × .7 in half of calls | *p* ≤ .025 by date in .910, .370 and .855 of studies |
 | Recount | The same calls and scores for all three |
 | Follow-up, 1 and 3 together | 599 calls. .436, *p* .0021 |
+| Follow-up, plain rotation, 1 and 3 | 4 to 2 s before the call .472, 2 to 4 s after .455, deeper after *p* .2717 |
+| Follow-up, moments inside a marked excerpt | 972 of 1,653 and 775 of 1,357 |
 | Follow-up, prediction 3 without shared moments | 181 calls. .452, *p* .0083 |
 | Follow-up, no wearer coda from −8 to +4 s | 392 calls. .448, *p* .0447 |
 | Follow-up, pitch and roll only | 529 calls. .478, *p* .1639 |
