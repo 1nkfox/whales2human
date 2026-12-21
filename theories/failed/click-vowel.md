@@ -1,4 +1,4 @@
-# T-PRNUM · Does another whale's click change the vowel of the tag wearer's next click?
+# T-565 · Does another whale's click change the vowel of the tag wearer's next click?
 
 **Verdict: refuted as frozen (exploratory, reused recordings).** Sometimes another whale's
 annotated click fell in the gap before the tag wearer's next click, clear of both wearer
@@ -11,7 +11,7 @@ interval excludes the frozen 1.5 margin, so the reaction explanation is retired 
 tags. The raw difference (10.3% against 7.7% changes) is real in the counts. The wearer's own past-only
 features are enough to account for it.
 
-Owner @OWNER · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) ·
+Owner @Takexito · [#565](https://github.com/DenisSergeevitch/whales2human/pull/565) ·
 [frozen plan](../../experiments/click-vowel-plan.md) ·
 [scorer](../../experiments/click_vowel.py) · [checker](../../experiments/click_vowel_check.py)
 

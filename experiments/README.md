@@ -4232,7 +4232,7 @@ depth separations. No manual steps.
 
 ## Click vowel after an incoming click
 
-[T-PRNUM](../theories/failed/click-vowel.md) follows the
+[T-565](../theories/failed/click-vowel.md) follows the
 [frozen plan](click-vowel-plan.md). It uses the
 [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table, the per-click vowel
 strings in [S58B](../SOURCES.md#s58b-spectral-labels) `codasp.csv` (`codamd.csv` is
