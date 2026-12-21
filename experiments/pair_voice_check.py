@@ -181,7 +181,7 @@ def main(root):
             ver = "mixed"
         print(f"{line} | {sig[a][0]:.4f} (n {sig[a][1]}), {sig[b][0]:.4f} (n {sig[b][1]}), {E:+.4f} | "
               f"{median(A):.4f}, {median(B):.4f}, {d:+.4f} | {ka}/{len(A)}, {kb}/{len(B)} | "
-              f"{p1:.4f} {p2:.4f} | {ver}")
+              f"{p1:.5f} {p2:.5f} | {ver}")
 
 
 if __name__ == "__main__":
