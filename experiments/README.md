@@ -4233,7 +4233,7 @@ depth separations. No manual steps.
 ## T-612 Reciprocal speed
 
 [Plan](recipient-side-plan.md) · [Additional checks](recipient-side-check.md)
-· [Report](../theories/current/recipient-side.md). Follow [Paired descent](#paired-descent)
+· [Report](../theories/failed/recipient-side.md). Follow [Paired descent](#paired-descent)
 for S01 and six S06 files. Add the [S19A](../SOURCES.md#s19a-retagged-deployment)
 table as below. All inputs checked against [inputs.sha256](inputs.sha256).
 Tested with Python 3.14.
@@ -4255,3 +4255,7 @@ Case lines give sample shift, A/B rows, tags, fast indicator, focal
 checks, absolute errors (A own then midpoint, B own then midpoint),
 B minus A gain, capped gain contrast, squared gain contrast, reduction
 in absolute speed gap and parallel-motion contrast. No manual selection.
+Post-review output includes rotation median, population SD and 95th
+percentile, deletion ranges and 26 March 31 episode keys. Expect
+9,865 usable bootstrap draws and a contrast of .00063 m/s when
+weighting episodes equally within tempo.
