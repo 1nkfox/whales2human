@@ -1,7 +1,11 @@
 # Does a second minute of feeding clicks predict a change of course in depth?
 
-T-484 · @srindrive with Codex · [#484](https://github.com/DenisSergeevitch/whales2human/pull/484)
+T-508 · @SergeyRolich with Codex · [#508](https://github.com/DenisSergeevitch/whales2human/pull/508)
 · [Frozen plan](../../experiments/backtrack-plan.md) · [Replay](../../experiments/README.md#vertical-backtracking)
+
+Resubmitted from closed [#484](https://github.com/DenisSergeevitch/whales2human/pull/484). The two original commits by @srindrive
+are preserved. Codex reran the forecast and recount on the same data for
+@SergeyRolich. All 821 forecast rows matched the original output.
 
 **Retire the five-point update.** After a feeding buzz started in one
 minute on A, another start in the next minute might mark a layer worth
@@ -71,7 +75,7 @@ one-minute follow-up. Of 832 T-179 windows, nine on 241 and two on 259
 lack full three-minute baseline follow-up. No other abstentions.
 The remaining 821 forecasts include 190 events. No individual clicks counted.
 
-Codex froze the plan at [abe3e0b6](https://github.com/srindrive/whales2human/commit/abe3e0b62be2195cd8ea9332c9bcd5c6d7902e75)
+Codex froze the plan at [abe3e0b6](https://github.com/SergeyRolich/whales2human/commit/abe3e0b62be2195cd8ea9332c9bcd5c6d7902e75)
 and ran one rule without threshold changes. A separate script checked all
 selected row keys, cue states and outcomes using total vertical distance
 minus absolute net displacement ≥20 m, twice the shorter directional

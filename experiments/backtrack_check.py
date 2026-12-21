@@ -1,4 +1,4 @@
-"""Recount T-484 directly in the original minute table and check score arithmetic."""
+"""Recount T-508 directly in the original minute table and check score arithmetic."""
 import csv
 import hashlib
 import statistics

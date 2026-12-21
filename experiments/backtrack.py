@@ -1,4 +1,4 @@
-"""T-484. Paired-tag backtracking forecast. Reuse the T-179 selection."""
+"""T-508. Paired-tag backtracking forecast. Reuse the T-179 selection."""
 import argparse
 import itertools
 import sys

@@ -1,6 +1,10 @@
 # Do repeated feeding clicks predict backtracking?
 
-@srindrive with Codex. Exploratory reuse of [T-179](../theories/failed/repeated-buzz.md).
+T-508 · @SergeyRolich with Codex · [#508](https://github.com/DenisSergeevitch/whales2human/pull/508).
+Original [plan at abe3e0b6](https://github.com/SergeyRolich/whales2human/commit/abe3e0b62be2195cd8ea9332c9bcd5c6d7902e75) from [#484](https://github.com/DenisSergeevitch/whales2human/pull/484) by @srindrive.
+The following was recorded before scoring and is unchanged for this resubmission.
+
+Exploratory reuse of [T-179](../theories/failed/repeated-buzz.md).
 I saw its reversal results, examples, code and related PR titles before planning.
 No three-minute scores examined. A whale searching a profitable layer might
 double back over a few minutes without reversing immediately. Shared dive

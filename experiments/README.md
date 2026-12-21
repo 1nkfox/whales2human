@@ -4232,7 +4232,7 @@ depth separations. No manual steps.
 
 ## Vertical backtracking
 
-[T-484](../theories/failed/backtrack.md) · [plan](backtrack-plan.md) ·
+[T-508](../theories/failed/backtrack.md) · [plan](backtrack-plan.md) ·
 [forecast](backtrack.py) · [recount](backtrack_check.py). Run from the root
 with Python 3.14.0. Both scripts check the [S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
 digest. No manual selection. POSIX warnings reflect numeric Unix times.
