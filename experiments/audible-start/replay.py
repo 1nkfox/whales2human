@@ -149,9 +149,10 @@ def fit(groups, start=0):
 
 
 def replay(sheets):
-    for label, src in [('launch', {k:v for k,v in sheets.items() if k not in EXTRA}),
-                       ('screen30', sheets),
-                       ('strict', {k:v for k,v in sheets.items() if k not in DISPUTED})]:
+    for label, drop in [('launch', EXTRA), ('screen30', set()),
+                        ('omit27', {'sw140b_Coda_27'}), ('omit8', {'sw143a_Coda_8'}),
+                        ('strict', DISPUTED)]:
+        src = {k:v for k,v in sheets.items() if k not in drop}
         bad = conflicts(src)
         print(label, 'flagged', sorted((x.file,x.line) for x in bad if x.file not in EXTRA))
         groups = risk_sets(src, bad)
