@@ -59,3 +59,44 @@ Each date gets equal weight. Pooled coverage is **767/980 (78.27%)**. On 119a th
 These are 10,000 paired date draws conditional on the fitted predictions. They do not correct for the search across 50 questions or variation in the historical library. Codex independently regrouped the original rows with rational interval comparisons, computed pairwise distances, interpolated order statistics and averaged over cyclic width shifts. All six scores and five coverages agreed within 10⁻¹⁵. This validates the arithmetic on reused recordings.
 
 **Next test.** Freeze 24 neighbors and test a separately annotated collection with untouched dates and independently verified fifth marks.
+
+## What happened outside Dominica?
+
+[Transfer plan 078635e](https://github.com/weals-theater/whales2human/blob/078635e0a6ac32ada13e4662e0cad6b5b6f77b66/experiments/width-library-transfer-plan.md) · [Replay](../../experiments/README.md#fourth-gap-transfer)
+
+**Do not use these intervals as 80% limits outside Dominica.** The original widths covered only **49.99%** on an average Pacific date and **25.61%** on an average Galápagos date. All three primary score differences pointed in the proposed direction in both archives. The joint claim stays open under its plan because coverage failed the 70–90% check in both, and the Pacific advantage over tempo depends on the dates included. The Dominica result above remains local.
+
+The historical library, neighborhood sizes, common center, fixed width and loss above were frozen. No external observation contributed to fitting. In [Hersh et al. S02, Pacific table v2](../../SOURCES.md#s02-pacific-codas), 37 of 24,237 records lacked an eligible full date before 2023 consistent with the year. Another 7,588 failed the five-click or minimum-gap checks. In [Beguš S03, Galápagos 2023](../../SOURCES.md#s03-galapagos-codas), 302 of 687 lacked four qualifying gaps. All date/group/coda keys in S02 and date/coda keys in S03 were unique among date-eligible rows. Require the first four gaps ≥10 ms, including the target, conditional on a fifth mark. Only gaps 1–3 enter the prediction.
+
+The releases were separate from the Dominica screen and have been reused for other questions such as [#623](https://github.com/DenisSergeevitch/whales2human/pull/623). S02 itself includes older Galápagos material. These are separate releases with disjoint observation years, without assuming independent populations, complete individual histories or identical annotation.
+
+| Archive | Dates | Cases | 24 | Fixed | Shuffled | Tempo | 12 | 48 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| S02 | 233 | 16,612 | 2.17996 | 2.42413 | 2.23739 | 2.18152 | 2.21290 | 2.17513 |
+| S03 | 23 | 385 | 4.20356 | 5.02882 | 4.28419 | 4.49076 | 4.22271 | 4.24352 |
+
+Lower scores are better, with each date weighted equally. Pooled coverage gives every eligible row the same weight. The latter was **9,885/16,612 (59.51%)** for S02 and **103/385 (26.75%)** for S03. S02 data row 2 had a fourth interval of 119 ms against limits 121.06–137.67 ms. S03 row 10 had 319.44 ms against 162.58–241.13 ms. Row numbers exclude headers. The replay option `--details` prints each date and every missed interval.
+
+| Rival minus 24 | Mean | Date wins | Omit one date | 95% date bootstrap |
+| --- | ---: | ---: | ---: | ---: |
+| S02 fixed | .24417 | 154/233 | .23738 to .24664 | .19588 to .29287 |
+| S02 shuffled | .05744 | 180/233 | .05527 to .05874 | .04360 to .07238 |
+| S02 tempo | .00156 | 139/233 | −.00357 to .00701 | −.04210 to .04331 |
+| S03 fixed | .82526 | 23/23 | .78654 to .86033 | .68753 to .97054 |
+| S03 shuffled | .08063 | 14/23 | .07276 to .09175 | .03173 to .12938 |
+| S03 tempo | .28720 | 17/23 | .23708 to .32534 | .11233 to .46791 |
+
+Each bootstrap uses 10,000 paired resamples of whole dates, seed 743. Shared expeditions, recurring individuals or different calendar-day definitions can make dates dependent. A better average interval score can coexist with large numbers of misses when even the alternatives fit poorly.
+
+### Does restricting to familiar rhythms help?
+
+The 95th percentile of nearest distances across historical dates was .087704 in Euclidean log-gap units, excluding the query date from its reference set. **4,699/16,612** S02 and **285/385** S03 openings exceeded this distance to the frozen library. Repeating the same comparison inside that threshold, shuffling only among retained calls per day, gave the following.
+
+| Archive | Cases / dates | 24 | Fixed | Shuffled | Tempo | 24 coverage by date | 24 pooled |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| S02 | 11,913 / 228 | 1.83340 | 1.94468 | 1.86834 | 1.79034 | 54.13% | 66.18% |
+| S03 | 100 / 16 | 3.24082 | 3.65374 | 3.32131 | 3.32263 | 45.98% | 41.00% |
+
+The in-range Pacific score now favors tempo by .04306 (paired 95% interval −.00022 to .08889). Restricting the opening still leaves poor coverage. It changes both rows and dates and cannot separate rhythm mix, timing precision, coda boundaries or a changed conditional distribution of the fifth mark. Codex independently replayed row selection with rational arithmetic, stable full sorting of distances, interpolated quantiles and cyclic assignment of widths. All 24 score means and the four primary coverage means agreed within 10⁻¹² before rounding.
+
+**Next test.** Use independently verified fifth marks on new dates to distinguish bias in the common center from underestimation of spread, with a separate calibration split. There is no evidence here about another animal's response.

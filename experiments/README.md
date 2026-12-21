@@ -4250,3 +4250,14 @@ python3 -IB experiments/width-library_check.py "$D"
 ```
 
 On 980 cases the interval score was 0.307223 vs 0.339705 fixed and 0.442720 from tempo. Coverage was 80.04% by date, 78.27% pooled.
+
+## Fourth gap transfer
+
+[T-743 external check](../theories/current/width-library.md#what-happened-outside-dominica) · [Transfer plan](width-library-transfer-plan.md)
+
+Use the Python, NumPy and SciPy environment above. The only historical input is `$D/S01/DominicaCodas.csv` from [Sharma et al.](../SOURCES.md#s01-dominica-dialogues). No S19A file is needed for this transfer. In a private directory `$W`, place [Hersh et al. Pacific v2](../SOURCES.md#s02-pacific-codas) as `S02/pacific_coda_data.csv` and [Beguš Galápagos](../SOURCES.md#s03-galapagos-codas) as `S03/codasp.galapagos.20260423.csv`. Both programs verify SHA-256 hashes. The first script calls the original historical forecaster and prints date-weighted coverage 0.499908 and 0.256073. Add `--details` for all dates and misses. The second rebuilds all point scores and checks the reported means independently.
+
+```sh
+python3 -IB experiments/width_library_transfer.py "$D" "$W"
+python3 -IB experiments/width_library_transfer_check.py "$D" "$W"
+```
