@@ -4229,3 +4229,38 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Complete codas by social unit
+
+[Question and outcomes](../theories/current/unit-pairs.md) · [First plan](unit-pairs-plan.md)
+· [Additional checks](unit-pairs-challenge.md). Tested with CPython 3.12.16,
+NumPy 2.3.5, SciPy 1.17.0 and openpyxl 3.1.5. The two archives document
+the same historical calls. Download outside the checkout and keep the
+original bytes. The script verifies both SHA-256 values and reads cells
+without running workbook code.
+
+```sh
+D="$HOME/whales2human-inputs/unit-pairs"
+mkdir -p "$D"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv -o "$D/DominicaCodas.csv"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/Database-for-ship-noise/3c0fe9dc49c08c315995ae92e4de9045e07f2b82/Results.xlsx -o "$D/Results.xlsx"
+python3 -I experiments/unit_pairs.py "$D" "$D/output"
+for t in pairs support matches sensitivity challenge; do
+  cmp "experiments/unit-pairs/$t.csv" "$D/output/$t.csv" || exit 1
+done
+```
+
+Expect 3,845 typed codas, 24 pairs with at least four blocks, six both,
+one type-only, one timing-only, 16 neither. The stronger unadjusted flag
+keeps A–T both and A–F timing. No Holm rejection. Columns in pairs.csv
+are fractions. Raw uses every eligible day of the two groups. Unprefixed
+scores use the year-matched blocks. Min/max gains refit after deleting
+one block. Each control row counts masks giving that BA. In predictions.csv
+and challenge_predictions.csv the unit column is the actual unit and
+each method column is its prediction, with tie worth half. In the challenge,
+year holds out each complete year, pace matches count and duration bin,
+restored adds untyped rows. In sensitivity, unique removes later identical
+sequences, aligned keeps only the exchangeable portion, joint requires
+both label fields. Blank cells are unscored. Also generated are annotation,
+deletions and influence CSVs. See [S01](../SOURCES.md#s01-dominica-dialogues),
+[S82R](../SOURCES.md#s82r-recording-identifiers) and [S358G](../SOURCES.md#s358g-unit-labels).
