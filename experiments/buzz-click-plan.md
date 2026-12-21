@@ -113,3 +113,44 @@ would corroborate the alignment, not establish its acoustic cause
 or prove a constant clock over an unobserved portion of a deployment.
 If an alternative enables coverage, retract the timing exclusion
 for that alternative. No new response windows or scoring.
+
+## Decisions and independent checks
+
+[Plan](https://github.com/lazarevtill/whales2human/commit/e3e98c163db40af4d0ca94106be68f186a8da891)
+· [Run screen](https://github.com/lazarevtill/whales2human/commit/4a4ee4dbf280ce8a0f9363da55670c6891c4ef72)
+· [Depth plan](https://github.com/lazarevtill/whales2human/commit/e672fe47e14b43c50de44b3afc31aeb786eb5562)
+· [Depth check](https://github.com/lazarevtill/whales2human/commit/69dcecf00872c1616763fc0d7894227d4f5bf1b0)
+· [2021 plan](https://github.com/lazarevtill/whales2human/commit/f9cf14a25398d3609d89834ad083ad3f71cb4a50)
+· [Timing](https://github.com/lazarevtill/whales2human/commit/6fd5a1cca09043c571759193f799db1f28754615)
+· [Clock plan](https://github.com/lazarevtill/whales2human/commit/51cdf3c699676eee55fd513b6c7cd6970d93aa0d)
+· [Clock check](https://github.com/lazarevtill/whales2human/commit/e2d7bb46b5b2ab45493e68b123abc48adba45c24)
+· [Results](../theories/failed/buzz-mean.md#a-turn-before-the-companion-record).
+
+Stripping just one final letter initially gave 48 combinations.
+Grouping on the first eight characters adds 134ad against 134a
+and 134b. No qualifying runs on 134ad at any cutoff. The separate
+inventory places two tags on this prefix in different oceans.
+These are mechanical combinations only.
+
+The full Python search was slow on dense trains. Stopped it after
+nine pair lines. The direct C++ recount agreed on those nine and
+completed all 62 pair lines across the three cutoffs. The final
+standalone version reproduced every line. At 50, 100 and 200 ms the
+numbers of combinations with runs on both sides were 18, 18 and 26.
+For 20 clicks each definition gave matches on 16 combinations,
+also 16 after reversing. All four target clock checks failed.
+The ordinary searches gave 3 and 8 windows for 222 and 228, all
+outside ±60 s, against 1 and 8 reversed. Neither Delaware pair
+gave an ordinary match. On 140a/b, 168 windows, 17 disjoint,
+fit within 5 ms of nominal, none reversed.
+
+As an independent calculation I read the depth rows as text,
+rounded times to integer microseconds, split consecutive samples at
+gaps above three seconds and selected boundaries with binary search.
+This reproduced all seven spans' bracket, eligibility and turn
+counts. For 215a/b I directly compared each 20-click segment within
+the full shift range, accumulating successive gap differences.
+The intersection of the twenty ±2 ms offset intervals first reaches
+the nominal clock after a correction of 53.0564 s. The five matching
+shift controls were −480, −120, +120, +840 and +1080 s. No candidate
+in the earlier window. Stop with exposure unknown.

@@ -4728,3 +4728,53 @@ joins on absolute timestamps, reconstructs probabilities via odds
 and enumerates every distinct threshold. To check the broader
 bound directly, take the smaller of history_loss and cue_loss in
 each CSV row, average within B, then average the six means.
+
+### Depth at click times
+
+[T-300 results](../theories/failed/buzz-mean.md#a-turn-before-the-companion-record)
+· [Decisions](buzz-click-plan.md) · [S300T](../SOURCES.md#s300t-time-and-depth-at-clicks).
+Use Python 3.13, NumPy 2.5.5, pandas 3.1.2 and SciPy 1.18.1
+(P above) and a C++17 compiler. Run from the root. Save clall.txt
+from the [author's link](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd#L65-L69)
+under Q outside Git. The commands below use that same public link
+with direct download selected. No R code is run.
+
+```sh
+Q="$HOME/whales2human-inputs/T300-overlap"
+mkdir -p "$Q"
+repo=https://raw.githubusercontent.com/TiagoAMarques/SpermWhaleCueRates/f35af43d1978877a95bf832dc5c2b2725512b377
+curl -fsSL "$repo/SpermWhaleCueRatesSuppPub1.Rmd" -o "$Q/source.Rmd"
+url=$(sed -n '69p' "$Q/source.Rmd" | tr -d '"\r' | sed 's/dl=0/dl=1/')
+curl -fsSL --retry 2 --max-filesize 420000000 "$url" -o "$Q/clall.txt"
+"$P" -I experiments/buzz_click_table.py "$Q/clall.txt" > "$Q/depth.log"
+grep -v '^tag ' "$Q/depth.log"
+c++ -std=c++17 -O3 experiments/buzz_click_runs.cpp -o "$Q/runs"
+"$Q/runs" "$Q/clall.txt" > "$Q/runs.log"
+"$P" - "$Q/runs.log" <<'PY'
+import re, sys
+from collections import defaultdict
+rows = defaultdict(list)
+for line in open(sys.argv[1]):
+    rows[line.split()[1]].append(list(map(int, re.findall(r'\d+', line[line.index('('):]))))
+for gap, group in rows.items():
+    print(gap, len(group), [sum(v) for v in zip(*group)],
+          [sum(n > 0 for n in v) for v in zip(*group)])
+PY
+```
+
+Run the Python checksum check first. The compiled scan takes several
+minutes. Each pair line gives gap limit, tags, maximal run counts,
+then four pairs of counts for 10 forward, 10 reversed, 20 forward
+and 20 reversed clicks. Within parentheses read matching gaps, then
+also fitting a constant offset. The Python script prints all-offset
+counts for the four target pairs with runs on both sides and clock
+checks separately. The compiled scan includes all qualifying pairs.
+The last two arrays are summed run pairs and combinations with at
+least one match. At 100 ms expect 18 combinations with runs on both
+sides and 209460 vs 206735 compatible run pairs for 20 clicks.
+
+The depth lines give tag, span seconds, decisions with a five-minute
+bracket, sustained travel, final movement eligibility and retreats.
+Ordinary clock lines give forward then reversed matches, greedy
+disjoint count, outer offset corrections in seconds and count
+entirely outside ±60 s. Empty searches report two zeros.

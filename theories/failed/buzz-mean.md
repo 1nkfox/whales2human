@@ -324,3 +324,88 @@ start and end instead gives ceilings of .000881 and .000885,
 against actual savings of .000162 and .000042. Further adjusting
 this weight cannot close the gap. Which feeding buzz reached the
 other tag remains unresolved.
+
+## A turn before the companion record
+
+**The only apparent retreat in the per-click depth check comes too
+early to test.** On the 2021 Azores pair the last possible end of
+the earlier cue window precedes the companion's first listed click
+by 1,249.9 s. The table cannot say whether the companion buzzed
+then. [Source and caveats](../../SOURCES.md#s300t-time-and-depth-at-clicks)
+· [Plan](../../experiments/buzz-click-plan.md)
+· [Replay](../../experiments/README.md#depth-at-click-times).
+
+### Check the four target pairs
+
+The [2010 Azores windows](#two-azores-windows-to-look-for)
+and [2003 Delaware estimates](../../SOURCES.md#s300d-atlantic-archives-and-azores-tags)
+are approximate. Use the stated offsets to intersect the first
+and last click times with depth. Within that intersection, how
+long can each list go without a depth gap over 3 seconds? For
+sound, look across the **whole** lists for runs of ten or more
+clicks at intervals up to 100 ms. A candidate need not be a buzz.
+
+| Date and tags | Seconds added to second clock | Longest spans in intersection (s) | Rapid runs on each | Compatible run pairs at any offset |
+| --- | ---: | ---: | ---: | ---: |
+| 2010 Aug 10 pm10_222a/b | 960 | 127.22 / 156.66 | 3 / 2 | 0 |
+| 2010 Aug 16 pm10_228a/b | 6600 | 184.61 / 161.42 | 0 / 6 | 0 |
+| 2003 Jul 16 sw03_197a/b | 4644 | 143.94 / 100.24 | 0 / 0 | 0 |
+| 2003 Jul 25 sw03_206a/c | 4423 | 107.73 / 116.81 | 1 / 0 | 0 |
+
+Even ignoring the other clock, no full list on these eight tags has
+a 300 s span. Require matching consecutive gaps to within 2 ms
+and a single offset fitting the clicks to ±2 ms. Relaxing the run
+cutoff to 200 ms gave three 10-click matches on 228a/b. None
+survived a clock constraint of ±60 s or a 20-click requirement.
+The 50 ms screen gave no matches. Neither published Delaware
+creak interval had a ten-click run at any cutoff on the plotted
+tag. This illustrates a limit of click lists as a record of buzzing.
+
+### Screen the archive
+
+Of 150 tags, 71 share a date prefix with another tag. The 31
+prefixes generate 50 combinations, including ambiguous identities.
+Only 18 had rapid runs on both lists at 100 ms. Searching all
+offsets gave 20-click matches on 16 pairs. **Reversing the gaps
+on the second tag also gave matches on 16.** There were 209,460
+compatible run pairs in actual order and 206,735 in reverse.
+These are many-to-many comparisons. Similar click spacing is
+insufficient to identify the same acoustic event.
+
+Five tags supplied seven stretches at least 300 s long. As an
+optimistic check, treat depth at a click as a sample. Round the
+movement boundaries down to the last such sample inside a stretch.
+Keep the [travel and turn tests](../../experiments/buzz-turn-plan.md#freeze-the-direction-before-the-turn)
+unchanged. This is **not** continuous pressure validation.
+
+| Tag | Stretches | Click times with full bracket | Sustained travel | Pass last 15 s guards | Turn |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| sw03_249c | 1 | 72 | 8 | 0 | 0 |
+| sw15_091b | 1 | 11 | 11 | 11 | 0 |
+| sw16_134b | 3 | 198 | 17 | 17 | 0 |
+| sw18_140b | 1 | 10 | 0 | 0 | 0 |
+| sw21_215a | 1 | 99 | 48 | 24 | 24 |
+
+### Try to link the 2021 episode
+
+The 24 views of 215a span only 11.36 seconds. The union of their
+earlier windows is 71.36 s long. Using the #429 alignment of
++13,570.05 s on 215b, the union contains 128 listed clicks on 215a
+and none on 215b. The nearest rapid run on 215b is 1,691 s away.
+Even the 200 ms definition puts it over 1,690 s away.
+
+One 20-click match elsewhere on this pair survived a ±60 s search.
+It requires a clock adjustment of at least 53.06 s. Its 215a run
+is over 1,859 s outside the earlier window. Shifting the clock by
+multiples of two minutes up to 20 minutes either way gave at least
+one match in 5 of 20 controls. On 2018 Dominica tags 140a/b the
+same ±60 s search found 50 matches and 47 reversed.
+
+A separate search using ten ordinary clicks at a time found five
+overlapping matches on 215a/b, all within 2 ms of the nominal
+offset. Only one can be used without reusing clicks. No reversed
+match. This supports the working offset locally. It cannot exclude
+copied detections, establish a direct path or verify drift outside
+that short stretch. The earlier window still misses the second
+list by over 20 minutes. **No verified feeding arrival or covered
+control.** Keep the continuous forecast unscored.
