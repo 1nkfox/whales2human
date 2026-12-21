@@ -115,6 +115,30 @@ Buffer 1.5 s instead of 0.5 s (allows ~1 km two-way propagation); window
 largest date); alternate views; wearer as listener only (B = role 1);
 non-wearer listeners only.
 
+## Revision 1 · control changed before any real outcome
+
+Written after the synthetic self-check (`--self-check`) and before any
+listener outcome on the real table was computed. With the control above
+(A's first type-T coda *after* b1 ends), a simulation in which both
+whales copy each other's last completed coda gave Δβ = −0.036: A's later
+coda was itself a reply to b1, so the control absorbed the copying. A
+time-reversed control is not neutral under mutual imitation.
+
+New control: **a2 = the first type-T coda by role A that starts at or
+after start(b1) and before end(b1)**, i.e. it overlaps b1. B cannot have
+heard a2 before starting b1, and A cannot have heard b1's full duration
+before starting a2. Everything else is unchanged. Under shared drift a2 is
+*closer* in time to b1 than a1 (which ended ≥ 0.5 s before b1), so drift
+still favours the control. On the synthetic check the revised contrast
+gives Δβ = −0.168 for drift only, +0.429 for mutual copying and +0.375
+for copying on top of drift (six fake tags each).
+
+Known bias of the revised control: if a whale adjusts the rest of its coda
+after hearing the other's first clicks, overlapping codas can converge
+within the overlap. That would raise βF and bias the test **against** a
+copying verdict. The overlap requirement also shrinks the sample and
+selects dense chorusing, the very situation Sharma et al. used.
+
 ## Limits we know now
 
 Role labels can be wrong and simultaneous tags can credit the same coda to
