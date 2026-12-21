@@ -1,7 +1,9 @@
 """Independent checker for experiments/click-avoid-plan.md.
 
 Written from the plan text only (not from the scorer). Standard library only.
-Usage: python3 -I experiments/click_avoid_check.py DATA_DIR --cases OUT.tsv
+Usage: python3 -I experiments/click_avoid_check.py DATA_DIR --cases OUT.tsv [--posthoc]
+--posthoc also reruns the selection with rule 5 from the observed prefix
+(post hoc, review of #451).
 
 Resolved ambiguities (see also the report):
 - S01 Date strings appear as dd/mm/yyyy and dd-mm-yyyy; both map to ISO.
@@ -119,8 +121,18 @@ def flag(rows):
     return bytag
 
 
-def evaluate(a, k, tagrows, use_dup=True):
-    """Return (reason or None, feature dict)."""
+def running_prefix(b, t0):
+    """Post hoc (review of #451): rule 5 from b's clicks at or before t0 only.
+    Running if those clicks are not all known, if only one is at or before
+    t0, or if repeating the last observed gap puts the next click after t0."""
+    if b.unknown and b.clicks[-1] < t0:
+        return True
+    o = [v for v in b.clicks if v <= t0]
+    return len(o) == 1 or o[-1] + (o[-1] - o[-2]) > t0
+
+
+def evaluate(a, k, tagrows, use_dup=True, prefix=False):
+    """Return (reason or None, feature dict). prefix=True: post hoc rule 5."""
     t0 = a.clicks[k] if k < len(a.clicks) else None
     if a.unknown:
         return REASONS[0], None
@@ -131,7 +143,8 @@ def evaluate(a, k, tagrows, use_dup=True):
         return REASONS[2], None
     if any(b.echo for b in hist):
         return REASONS[3], None
-    if any(b.wearer and b is not a and (b.unknown or b.clicks[-1] >= t0) for b in hist):
+    if any(b.wearer and b is not a and (running_prefix(b, t0) if prefix else
+                                        (b.unknown or b.clicks[-1] >= t0)) for b in hist):
         return REASONS[4], None
     if any(b.nonwearer and b.unknown and b.clicks[-1] < t0 for b in hist):
         return REASONS[5], None
@@ -309,6 +322,7 @@ def main():
 
     if args.posthoc:
         posthoc(opps, ddate)
+        prefix_check(rows, bytag, opps)
 
     with open(args.cases, "w", encoding="utf-8", newline="") as f:
         f.write("tag\tline\tk\tdate\tlg\tdr\tfirst\tlk\tother\tnear\tx\ty\n")
@@ -347,6 +361,41 @@ def posthoc(opps, ddate):
     scr = lambda sub: [o for o in sub if not tiny(o["row"]) and not (o["cue"] and tiny(o["cue"]))]
     show("  minus cases whose wearer or cue row has a stored gap <= 1 ms", scr(base))
     show("all retained, stored gap <= 1 ms screen only", scr(opps))
+
+
+
+def prefix_check(rows, bytag, opps):
+    """Post hoc (review of #451): reselect with rule 5 from the observed prefix."""
+    why = Counter()
+    new = []
+    for a in rows:
+        if not a.wearer or a.n < 3:
+            continue
+        for k in range(1, a.n - 1):
+            r, f = evaluate(a, k, bytag[a.tag], prefix=True)
+            why[r or "retained"] += 1
+            if r is None:
+                f.update(tag=a.tag, line=a.line, k=k, date=a.date)
+                new.append(f)
+    print("prefix rule 5: " + "; ".join(f"{r} {why[r]}" for r in REASONS + ["retained"]))
+    key = lambda o: (o["line"], o["k"])
+    old = {key(o): o for o in opps}
+    cols = ["lg", "dr", "first", "lk", "other", "near", "x", "y"]
+    same = sum(1 for o in new if key(o) in old and all(old[key(o)][c] == o[c] for c in cols))
+    print(f"prefix rule 5: retained {len(new)} (frozen {len(opps)}), identical {same}")
+    m0, m1, _, xco = lodo(new)
+    b, _ = fit(new, M1)
+    _, pred0 = fit(new, M0)
+    S = sum((o["y"] - pred0(o)) * o["x"] for o in new)
+    nearby = Counter(o["tag"] for o in new if o["near"] > 0)
+    dom = min(nearby, key=lambda t: (-nearby[t], t))
+    ddate = next(o["date"] for o in new if o["tag"] == dom)
+    rest = [o for o in new if o["date"] != ddate]
+    g0, g1, _, _ = lodo(rest)
+    bR, _ = fit(rest, M1)
+    print(f"prefix rule 5: MSE0={m0:.10f} MSE1={m1:.10f} gain={m0 - m1:.10f} x_coef={b[-1]:.9f} "
+          f"folds>0={sum(v > 0 for v in xco.values())}/{len(xco)} S={S:.9f}; without {dom} date: "
+          f"gain={g0 - g1:.10f} x_coef={bR[-1]:.9f}")
 
 
 if __name__ == "__main__":

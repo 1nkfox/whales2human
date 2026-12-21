@@ -6,7 +6,8 @@ Implements experiments/click-avoid-plan.md. Standard library only:
     python3 -I experiments/click_avoid.py --test
     python3 -I experiments/click_avoid.py "$D" --posthoc
 
-`--posthoc` prints the checks added after scoring (not in the frozen plan).
+`--posthoc` prints the checks added after scoring (not in the frozen plan),
+including P7, the selection rerun with rule 5 taken from the observed prefix.
 
 D holds S01/DominicaCodas.csv and S19A/dswp-2014-2016-retagged-maor-2025.csv,
 checked against experiments/click-avoid.sha256.
@@ -174,8 +175,29 @@ def sgn(v):
     return (v > 0) - (v < 0)
 
 
-def evaluate(x, k, tag, flagged, echoes, win=W):
-    """(reason, None) or ("retained", case) for wearer row x, click k."""
+def wearer_running(r, t0, prefix=False):
+    """Rule 5 for another wearer row r in the history.
+
+    Frozen plan (default): r has an unknown end or a last click at or after
+    t0. This reads r's whole row, including clicks after t0.
+    prefix=True (post hoc, review of #451): only r's clicks at or before t0
+    are used. r counts as running if those clicks are not all known (r has
+    unknown clicks and its stored clicks end before t0, as in rule 6), if
+    only one of its clicks is at or before t0, or if repeating its last
+    observed gap puts its next click after t0 (the projection used for
+    other voices)."""
+    if not prefix:
+        return r["end"] is None or r["end"] >= t0
+    if not r["complete"] and r["clicks"][-1] < t0:
+        return True
+    if bisect.bisect_right(r["clicks"], t0) == 1:
+        return True
+    return projection(r, t0) is not None
+
+
+def evaluate(x, k, tag, flagged, echoes, win=W, prefix=False):
+    """(reason, None) or ("retained", case) for wearer row x, click k.
+    prefix=True swaps rule 5 for the post hoc observed-prefix version."""
     if not x["complete"]:
         return "wearer clicks unknown", None
     if x["line"] in flagged:
@@ -188,7 +210,7 @@ def evaluate(x, k, tag, flagged, echoes, win=W):
     if any(r["line"] in echoes for r in hist):
         return "echo in history", None
     for r in hist:
-        if r is not x and r["focal"] == 1 and (r["end"] is None or r["end"] >= t0):
+        if r is not x and r["focal"] == 1 and wearer_running(r, t0, prefix):
             return "second wearer row running", None
     oth = [r for r in hist if r["focal"] == 0]
     if any(not r["complete"] and r["clicks"][-1] < t0 for r in oth):
@@ -223,7 +245,7 @@ def build(rows):
     return {t: Tag(v) for t, v in tags.items()}
 
 
-def select(rows, flagged, echoes, win=W, tags=None):
+def select(rows, flagged, echoes, win=W, tags=None, prefix=False):
     tags = tags or build(rows)
     table = defaultdict(Counter)
     cases = []
@@ -236,7 +258,7 @@ def select(rows, flagged, echoes, win=W, tags=None):
                 short[t] += 1
                 continue
             for k in range(1, x["n"] - 1):
-                reason, case = evaluate(x, k, tags[t], flagged, echoes, win)
+                reason, case = evaluate(x, k, tags[t], flagged, echoes, win, prefix)
                 table[t][reason] += 1
                 if case:
                     cases.append(case)
@@ -518,6 +540,30 @@ def self_test():
     # a second wearer row running at t0
     w2 = wr(6, "10.3", ("0.2",))
     assert evaluate(w, 2, tag_of([w, w2]), set(), set())[0] == "second wearer row running"
+    # post hoc prefix rule (review of #451): at t0 = 10.4 a second wearer row
+    # with clicks 10.1, 10.3 and one with clicks 10.1, 10.3, 10.5 have the same
+    # observed prefix. The frozen rule separates them (it reads 10.5 > t0);
+    # the prefix rule must not.
+    pa, pb = wr(6, "10.1", ("0.2",)), wr(6, "10.1", ("0.2", "0.2"))
+    assert evaluate(w, 2, tag_of([w, pa]), set(), set())[0] == "retained"
+    assert evaluate(w, 2, tag_of([w, pb]), set(), set())[0] == "second wearer row running"
+    for p in (pa, pb):
+        assert evaluate(w, 2, tag_of([w, p]), set(), set(), prefix=True)[0] == \
+            "second wearer row running"
+    ended = wr(6, "9.9", ("0.2",))                       # 9.9, 10.1 -> projected 10.3, due
+    late = wr(6, "9.9", ("0.2", "0.5"))                  # same prefix, next click 10.6 > t0
+    assert evaluate(w, 2, tag_of([w, late]), set(), set())[0] == "second wearer row running"
+    for p in (ended, late):
+        assert evaluate(w, 2, tag_of([w, p]), set(), set(), prefix=True)[0] == "retained"
+    one = wr(6, "10.35", ("0.2",))                       # one click at or before t0
+    assert evaluate(w, 2, tag_of([w, one]), set(), set(), prefix=True)[0] == \
+        "second wearer row running"
+    gap = make_row(6, "t", 4, ["0.1", "0", "0.1"], "10.0", 1)   # stored clicks end at 10.1 < t0
+    assert evaluate(w, 2, tag_of([w, gap]), set(), set(), prefix=True)[0] == \
+        "second wearer row running"
+    gap2 = make_row(6, "t", 5, ["0.1", "1.35", "0"], "9.0", 1)   # 9.0 9.1 10.45, then unknown
+    assert evaluate(w, 2, tag_of([w, gap2]), set(), set())[0] == "second wearer row running"
+    assert evaluate(w, 2, tag_of([w, gap2]), set(), set(), prefix=True)[0] == "retained"
     # flags anywhere in the 10 s history exclude; rows older than 10 s do not
     old = ot(7, "1", ("0.1",))
     assert evaluate(w, 2, tag_of([w, old]), set(), set())[0] == "retained"
@@ -599,7 +645,7 @@ def shared_clicks(a, b, t0):
     return n
 
 
-def posthoc(rows, cases, ys, flips):
+def posthoc(rows, cases, ys, flips, extra=None):
     """Not in the frozen plan. (1) The opposite (attraction) tail of the
     same coda sign-flip null, with the same draws as G3. (2) The raw-scale
     x coefficient. (3) The gates after removing near opportunities whose
@@ -669,10 +715,48 @@ def posthoc(rows, cases, ys, flips):
           "(whole rows, retrospective)")
     lev(f"P3 removed, {g['dom_date']} dropped, then screened", screened(base))
     lev("all retained cases, screened (P3 kept, all dates)", screened(cases))
+    if extra is not None:
+        prefix_rule(rows, cases, flips, *extra)
     print("P4. the 12 nearest projections (tag, CSV line, click k, date, delta ms, x, y ms, cue line)")
     for c in sorted(near, key=lambda c: (-c["near"], c["tag"], c["line"], c["k"]))[:12]:
         print(f"    {c['tag']} {c['line']} {c['k']} {c['date']} {1000 * float(c['delta']):+.2f} "
               f"{c['x']:+.2f} {c['y']:+.2f} {c['cue_line']}")
+
+
+def prefix_rule(rows, cases, flips, flagged, echoes, tags):
+    """P7 (post hoc, review of #451): the whole selection, gates, power and
+    planned sensitivities with rule 5 computed from the observed prefix
+    only (see wearer_running). The frozen rule reads clicks after t0."""
+    print("P7. rule 5 from the observed prefix only (post hoc, review of #451; the frozen "
+          "rule reads the other wearer row's clicks after t0)")
+    table, pc, _, _ = select(rows, flagged, echoes, tags=tags, prefix=True)
+    tot = Counter()
+    for c in table.values():
+        tot += c
+    print("    " + "; ".join(f"{r} {tot[r]}" for r in REASONS) + f"; total {sum(tot.values())}")
+    old = {(c["line"], c["k"]): c for c in cases}
+    new = {(c["line"], c["k"]): c for c in pc}
+    same = sum(1 for k in old.keys() & new.keys() if all(old[k][f] == new[k][f] for f in COLS))
+    print(f"    retained {len(pc)} (frozen rule {len(cases)}): {len(new.keys() - old.keys())} "
+          f"added, {len(old.keys() - new.keys())} removed, {same} identical in every feature "
+          f"and outcome")
+    ys = [c["y"] for c in pc]
+    g = gates(pc, ys, flips, random.Random(SEED))
+    pw, _ = power(pc, ys, +1, random.Random(SEED + 1))
+    _, rs = power(pc, ys, -1, random.Random(SEED + 2))
+    fb = g["fold_b"]
+    print(f"    near > 0 {g['nnear_all']}; MSE M0 {g['mse']['M0']:.10f}, M1 {g['mse']['M1']:.10f}; "
+          f"gain {g['gain']:+.4e}; x coefficient {g['b_all']:+.6f}, > 0 in "
+          f"{sum(b > 0 for b in fb.values())} of {len(fb)} folds; eligible dates improved "
+          f"{g['wins']} of {len(g['elig'])}; S = {g['S']:+.6f}; p = {g['p']:.4f}; without "
+          f"{g['dom_date']}: gain {g['gain4']:+.4e}, x coefficient {g['b4']:+.6f}")
+    print("    " + ", ".join(f"{k} {'pass' if g[k] else 'fail'}" for k in ("G1", "G2", "G3", "G4"))
+          + f"; power {pw:.0%} of {POWER_REPS}; reverse supported in {rs} of {POWER_REPS}; "
+          f"verdict {verdict_of(g, pw)}")
+    for win, lab in ((Fraction(15, 1000), "1a. W = 15 ms"), (Fraction(40, 1000), "1b. W = 40 ms")):
+        summary(select(rows, flagged, echoes, win, tags=tags, prefix=True)[1], "    " + lab)
+    summary([c for c in pc if c["k"] >= 2 and abs(c["dr"]) <= STEADY], "    2. steady rhythm")
+    summary([c for c in pc if not masked(c, tags[c["tag"]])], "    3. masking-prone removed")
 
 
 # ---------------------------------------------------------------- report
@@ -735,7 +819,7 @@ def main():
           f"retained ({sum(c['near'] > 0 for c in removed)} with near > 0)")
     ys = [c["y"] for c in cases]
     if args.posthoc:
-        posthoc(rows, cases, ys, args.flips)
+        posthoc(rows, cases, ys, args.flips, (flagged, echoes, tags))
         return
     ncoda = len({(c["tag"], c["line"]) for c in cases})
     nnear = sum(c["near"] > 0 for c in cases)

@@ -4275,5 +4275,16 @@ and gain +0.509235. The coefficient is −0.767018 in 0 of 13 positive
 folds. The same screen on all retained cases leaves 4,066 cases and
 gain +0.210603. The checker prints the same counts, MSEs, coefficients,
 S = −194.744598 and the G4 refit. With `--posthoc` it also prints the
-same five post hoc lines to six decimals. `cmp` reports no difference.
-No manual steps.
+same five post hoc lines to six decimals. `--posthoc` also prints P7
+(post hoc, added after an automated review). P7 reruns the selection
+with "second wearer row running" computed only from clicks at or before
+`t0`. The counts are again 58, 889, 126, 0, 36, 50 and 4,116 retained,
+with 0 added, 0 removed and 4,116 identical. MSE is 346.3394082168 vs
+346.1100311343 (gain +2.2938e-01), the coefficient is −0.503657 in 0 of
+14 folds and p is 0.9681. Without 2015-03-02 the gain is +3.6046e-02.
+G1 fails, G2 passes, G3 and G4 fail, power is 5%, reverse is 0 of 20
+and the verdict is inconclusive. The four sensitivity lines are the same
+as above. The checker's `--posthoc` ends with three `prefix rule 5`
+lines that match: retained 4116 (frozen 4116), identical 4116,
+S = −194.744597680, gain 0.2293770825 and G4 gain 0.0360459271.
+`cmp` reports no difference. No manual steps.

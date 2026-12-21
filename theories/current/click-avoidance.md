@@ -194,6 +194,36 @@ click 3. It clicked 11.0 ms early on sw100b 2998 click 3. The scorer's
   fold, and the frozen gates and verdict do not change. These are
   leverage checks chosen after seeing the data, not tests.
 
+- **Rule 5 recomputed from the observed prefix (added at review,
+  post hoc).** An automated review of #451 found that the exclusion
+  "second wearer row running" reads the other wearer row's *last* click,
+  so clicks after `t0` could decide whether a case is kept. The frozen
+  plan is internally inconsistent here. Its prediction-time clause says
+  every eligibility check uses only clicks at or before `t0`, except the
+  target click and the duplicate and echo flags. Its eligibility rule 5
+  spells out the whole-row test ("an unknown end or a last click at or
+  after `t0`"), and the scorer implements that rule as written. The
+  plan revision is unchanged. Rule 5 as written stays the primary rule,
+  and a prefix-only version is reported as a post hoc sensitivity
+  analysis. This choice was made before the alternative was run. In the
+  prefix-only rule, another wearer row that started in the 10 s history
+  counts as running when its clicks up to `t0` are not all known (as in
+  rule 6), when only one of its clicks is at or before `t0`, or when
+  repeating its last observed gap puts its next click after `t0`. A
+  synthetic self-test shows that the frozen rule treats two rows with the
+  same prefix differently at `t0` = 10.4 s (clicks 10.1, 10.3 vs 10.1,
+  10.3, 10.5) and the prefix-only rule does not. **On the data nothing
+  changes.** All 36 exclusions come from two sw061b wearer rows (CSV
+  lines 182 and 396) whose stored clicks stop before `t0` because of a
+  non-positive gap or more than 40 clicks. No complete wearer row ended
+  at or after `t0`, so the future-click clause never fired. The
+  prefix-only rule excludes the same 36 cases and retains the same 4,116
+  cases, identical in every feature and outcome. The gates, p = 0.9681,
+  power 5%, the G4 refit and all four planned sensitivity lines are
+  identical, and so is the verdict (inconclusive). The checker
+  reproduces the counts, MSEs, coefficient, S and G4 refit with its own
+  code.
+
 ## What this does and does not show
 
 - It does **not** support click-level avoidance. It agrees with
@@ -214,7 +244,11 @@ click 3. It clicked 11.0 ms early on sw100b 2998 click 3. The scorer's
 - Three exclusion checks look at whole rows rather than only marks up
   to `t0`: the cross-view duplicate flag, the echo flag and "second
   wearer row running". They only remove opportunities. They never set a
-  feature value.
+  feature value. Removing opportunities this way still selects the cohort
+  with information from after `t0`. For "second wearer row running"
+  the post hoc prefix-only rule above removes exactly the same 36
+  cases. The duplicate and echo flags are exempt in the plan and were
+  not changed.
 - Missing annotation is not silence. Unmarked voices could have clicked
   anywhere. Depth, posture and travel time are not modelled. Nothing
   here shows that the wearer heard the other whale.
@@ -261,3 +295,6 @@ P5–P6 leverage checks (line 2605 and the ≤ 1 ms screen) were added at
 review. The checker's `--posthoc` option recomputes them with its own
 shared-click count and solver, and its numbers match to six decimals.
 `--posthoc` changes neither the case table nor the frozen output.
+The P7 prefix-only rerun of rule 5 was added after the automated review.
+The scorer prints it as P7 under `--posthoc`, and the checker prints it
+as three `prefix rule 5` lines.
