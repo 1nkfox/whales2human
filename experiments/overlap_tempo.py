@@ -14,6 +14,7 @@ import csv
 import hashlib
 import math
 import random
+import statistics
 import sys
 from collections import Counter, defaultdict
 from fractions import Fraction
@@ -29,6 +30,7 @@ BASE_W = Fraction(60)            # own baseline must end in [t0 - 60, t0]
 SHUFFLES, BOOT, POWER_REPS, POWER_SHUF = 10000, 2000, 20, 500
 EFFECT = math.log(1.05)
 # Post hoc (added after review of #435, not in the frozen plan):
+BOOT_SEEDS, BIG_BOOT, BIG_SHUFFLES = 200, 200000, 100000   # seed-stability check
 MISS_R = Fraction(3, 2)          # missed-click screens: a gap >= 1.5x the reference
 REASONS = ("target end unknown", "too few clicks", "duplicate in target",
            "wearer already calling", "no recent own baseline", "cue unknown",
@@ -504,6 +506,52 @@ def plan_reading_section(rows, flagged):
         print(f"    power {pw:.0%}, reverse supported {rs} of {POWER_REPS}; verdict {verdict}")
 
 
+def date_bootstrap(cases, rng, boot):
+    """The frozen date-cluster bootstrap (same resampling as `bootstrap`)
+    from per-date sums, so many resamples are cheap. Returns sorted Deltas."""
+    dates = sorted({c["date"] for c in cases})
+    sums = {d: [0, 0.0, 0, 0.0] for d in dates}
+    for c in cases:
+        s = sums[c["date"]]
+        if c["cue"]:
+            s[0] += 1
+            s[1] += c["y"]
+        else:
+            s[2] += 1
+            s[3] += c["y"]
+    vals = []
+    while len(vals) < boot:
+        n1 = s1 = n0 = s0 = 0
+        for d in [rng.choice(dates) for _ in dates]:
+            a = sums[d]
+            n1, s1, n0, s0 = n1 + a[0], s1 + a[1], n0 + a[2], s0 + a[3]
+        if n1 and n0:
+            vals.append(s1 / n1 - s0 / n0)
+    vals.sort()
+    return vals
+
+
+def random_parts_section(cases):
+    """Post hoc (review by @siriusfreak): the published bootstrap bound and
+    permutation p come from one seed. Report seed-stable versions."""
+    print("\nSeed stability of the random parts (post hoc; frozen values above are unchanged)")
+    ys = [c["y"] for c in cases]
+    los, his = [], []
+    for k in range(BOOT_SEEDS):
+        v = date_bootstrap(cases, random.Random(SEED + 1000 + k), BOOT)
+        los.append(v[int(0.025 * BOOT)])
+        his.append(v[int(0.975 * BOOT) - 1])
+    print(f"  date bootstrap 95% over {BOOT_SEEDS} seeds x {BOOT} resamples: lower median "
+          f"{pct(median(los)):+.2f}% (range {pct(min(los)):+.2f}% to {pct(max(los)):+.2f}%), "
+          f"upper median {pct(median(his)):+.2f}% (range {pct(min(his)):+.2f}% to {pct(max(his)):+.2f}%)")
+    v = date_bootstrap(cases, random.Random(SEED + 900), BIG_BOOT)
+    print(f"  one run of {BIG_BOOT} resamples: {pct(v[int(0.025 * BIG_BOOT)]):+.2f}% to "
+          f"{pct(v[int(0.975 * BIG_BOOT) - 1]):+.2f}%; bootstrap SD of Delta {statistics.pstdev(v):.6f}")
+    p = permutation_p(cases, ys, BIG_SHUFFLES, random.Random(SEED + 40))
+    print(f"  within-tag permutation p with {BIG_SHUFFLES} shuffles: {p:.4f}")
+    return statistics.pstdev(v)
+
+
 def missed_click_section(cases):
     print("\nPost hoc missed-click sensitivity (added after review; not in the frozen plan)")
     print("Same-count matching does not protect against a lost interior click: the target then")
@@ -745,6 +793,7 @@ def main():
     print(f"\nPower (+5% injected on shuffled y): G1-G3,G5 pass in {pw:.0%} of {POWER_REPS}")
     print(f"Reverse (-5% injected): G1-G3,G5 pass in {rp:.0%}; supported in {rs} of {POWER_REPS}")
     print(f"\nVerdict: {verdict}")
+    random_parts_section(cases)
     plan_reading_section(rows, flagged)
     missed_click_section(cases)
     recognition_section(cases)

@@ -120,16 +120,24 @@ any tempo was computed (53ce0389).
 | | Value |
 | --- | --- |
 | Δ = mean y (cue) − mean y (no annotated click) | +0.008986 (+0.90%) |
-| date bootstrap 95% | −0.87% to +3.83% |
+| date bootstrap 95% (frozen seed, 2,000 resamples) | −0.87% to +3.83% |
+| *post hoc:* date bootstrap 95%, median over 200 seeds × 2,000 (range of the upper bound) | −0.88% to **+4.13%** (+3.79% to +4.53%) |
+| *post hoc:* date bootstrap 95%, one run of 200,000 resamples | −0.89% to +4.15% |
 | cue coefficient, all dates (M1) | +0.008986; positive in 14 of 14 folds (G1 pass) |
 | held-out MSE, own tempo only (M0) | 0.01654027 |
 | held-out MSE, + cue (M1) | 0.01657887 (gain −3.86 × 10⁻⁵, G2 fail) |
 | dates with ≥ 3 cue cases improved | 7 of 11 |
 | within-tag permutation p (10,000) | 0.1306 (G3 fail) |
+| *post hoc:* within-tag permutation p (100,000) | 0.1309 |
 | placebo only (Mp) vs placebo + cue (M2) | 0.01657470 vs 0.01662394 (gain −4.92 × 10⁻⁵, G4 fail) |
 | without 2015-03-02 (dropped from training and testing) | gain −6.48 × 10⁻⁵, b +0.0159 (G5 fail) |
 | power: +5% planted on within-tag shuffled tempo | 90% pass G1–G3 and G5 |
 | reverse: −5% planted | 0% pass; "supported" 0 of 20 |
+
+The frozen bootstrap used one seed. Its upper bound of +3.83% lies near
+the low end of the spread across seeds ([@siriusfreak](https://github.com/siriusfreak)'s
+review). The seed-stable upper bound is **+4.13%**. The post hoc rows do
+not change any gate, and the frozen values stay as the scored result.
 
 Per tag (mean tempo change, cue vs no annotated click). The scatter is
 large and the signs disagree: sw100b +15.13% vs +1.89% (13 cue cases),
