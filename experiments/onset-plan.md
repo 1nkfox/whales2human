@@ -163,3 +163,20 @@ the same deployment prefixes as S01 plus sw103a, hence no new day.
   command and output. Run the new replay with
   `python3 -I experiments/onset.py D --challenge --details` using the
   pinned CSVs in the [source ledger](../SOURCES.md).
+
+### After the challenge · attribution and timing checks
+
+At 934bb92f, the added timing feature saved .19479 bits across the
+five nonempty dates (83 returns) but the coverage rule failed.
+A preliminary run stopped before scoring on empty S19A Focal flags
+on 133b. Skip blank flags for ID lookup only. S01 still determines
+eligibility. Preserve all original models and decisions.
+
+Use fixed predictions to decompose savings across bins as in the
+original audit (≤1 s, >1 through 5 s, and no recent A). Report
+the original 20 ms competing-pulse sensitivity and leave-recording-out
+range. Following the [earlier clock](../theories/current/return-clock.md),
+also remove whole intervals with an eligible A start in the last
+250 ms before B. This retrospective screen tests dependence on
+near-synchronous starts. It is not a physiological reaction bound.
+Compare returns with and without a recent A. No change of verdict.
