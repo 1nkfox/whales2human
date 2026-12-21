@@ -28,6 +28,7 @@ class Call:
     marks: np.ndarray   # recording seconds
     gap: float          # seconds, zero if first interval unavailable
     clip: int = 0       # S07 number, zero for May
+    barred: bool = False
     x: tuple = ()       # peak dB, RMS dB, background dB, clipped, ratio dB, sham dB
     delay_sd: float | None = None
 
@@ -36,7 +37,7 @@ class Call:
         return f"{self.rec}/{self.row}"
 
 
-def source(root):
+def source(root, strict):
     sheets = []
     for name in ("inputs.sha256", "may-audio.sha256"):
         for line in (HERE / name).read_text(encoding="utf8").splitlines():
@@ -60,9 +61,11 @@ def source(root):
     if hashlib.sha256(b"".join(map(digest, files.values()))).hexdigest() != WAV_DIGEST:
         raise ValueError("S07 inventory")
     with (root/"retag.csv").open(encoding="utf8", newline="") as f:
-        rows = dict(zip(range(2, 220), csv.DictReader(f)))
+        table = list(csv.DictReader(f))
+    rows = dict(zip(range(2, 220), table))
+    all_frames = np.array([(1+float(r["Duration"]))*120000 for r in table]) if strict else None
     durations = {i: float(r["Duration"]) for i, r in rows.items()}
-    joined = {}
+    joined, ambiguous = {}, set()
     for clip, path in files.items():
         frames = sf.info(path).frames
         matches = [i for i, d in durations.items() if abs(frames-(1+d)*120000) <= 2]
@@ -70,6 +73,8 @@ def source(root):
             continue
         i, = matches
         joined[clip] = i
+        if strict and np.count_nonzero(abs(all_frames-frames) <= 2) != 1:
+            ambiguous.add(i)
     # Check the earlier sequence join, never use it to choose between marks.
     order = sorted(rows, key=lambda i: (int(rows[i]["REC"].split("_")[-1]),
                                         int(rows[i]["Whale"]), i))
@@ -81,7 +86,9 @@ def source(root):
         m = float(r["TsTo"]) + np.r_[0, gaps[gaps > 0].cumsum()]
         if r["Tag"] != "sw061b" or abs(m[-1]-m[0]-durations[i]) > 2/120000:
             raise ValueError(i)
-        yield Call(DAYS[0], r["REC"], i, int(float(r["Focal"])), m, gaps[0], clip)
+        incomplete = np.any(gaps[:int(r["nClicks"])-1] <= 0)
+        barred = strict and (i in ambiguous or incomplete)
+        yield Call(DAYS[0], r["REC"], i, int(float(r["Focal"])), m, gaps[0], clip, barred)
 
 
 def digest(path):
@@ -132,6 +139,9 @@ def measure(calls, root):
         counts["marks"] += len(c.marks)
         if c.rec in DISPUTED:
             counts["disputed"] += 1
+            continue
+        if c.barred:
+            counts["link_excluded"] += 1
             continue
         if c.focal not in (0, 1):
             counts["no_flag"] += 1
@@ -270,7 +280,9 @@ def triples(calls, counts):
         if (b.focal, a.focal, n.focal) != (1, 0, 1):
             continue
         counts["BAB"] += 1
-        if not a.x:
+        if b.barred or a.barred or n.barred:
+            counts["link_excluded"] += 1
+        elif not a.x:
             counts["no_cue"] += 1
         elif min(b.gap, a.gap, n.gap) <= 0:
             counts["invalid"] += 1
@@ -368,7 +380,8 @@ def challenge(records, scores):
     omissions = [(round(float(ceiling(rec)), 6), rec) for rec in sorted({r for _, r, _, _ in gain})]
     print("equal-date ceiling", round(ceiling(None), 6), "delete recording",
           len(omissions), min(omissions), max(omissions))
-    print("largest saving", *max(gain, key=lambda case: case[-1]))
+    day, rec, row, saving = max(gain, key=lambda case: case[-1])
+    print("largest saving", day, rec, row, round(float(saving), 6))
 
 
 def fmt(v):
@@ -379,9 +392,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--strict", action="store_true", help="stress-test March linkage")
     args = parser.parse_args()
     records, counts = defaultdict(list), defaultdict(Counter)
-    for c in source(args.root):
+    for c in source(args.root, args.strict):
         records[c.rec].append(c)
     for calls in records.values():
         calls.sort(key=lambda c: c.marks[0])
