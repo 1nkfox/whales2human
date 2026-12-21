@@ -1188,3 +1188,18 @@ rotations 499: median rotated beta 0.010392, p_lower 0.0120, p_upper 0.9900
 frozen decision rule applied to this variant (reported only): inconclusive
 READING G (reported only; the frozen verdict stays supported): with all 25 groups and the (0.25, 2] window HR 0.604750 (0.307568 to 1.189080); not below 0.70 with an upper bound below 1, so the insertion sensitivity extends into (0.25, 2]
 ```
+
+## Addendum H, written before running it: does the remote pipeline reproduce the tag result when run blind on tag audio?
+
+On remote recordings the identity rule has no ground truth. On the 2018 tags it mixes wearer and non-wearer codas ([@abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/1056#issuecomment-7926445405)). H runs the whole remote pipeline on T-738's 19 S04 sample clips and ignores the worksheets' `Focal` labels until the last step.
+
+- **Codas.** Each worksheet row with at least 2 clicks. IPI and reliability come from the FLAC with the scorer's estimator. Each clip is one recording and one encounter; T-738 also uses a clip jackknife.
+- **Pipeline, unchanged from the scored run.** Listeners and roles under the primary rule, censoring at unknown codas, T-465's full model and the jackknife (here by clip). Print the listeners per clip with their own, cue and unknown counts, then the primary block: silences, events, O, E_own, and HR with the clip jackknife.
+- **Labels, used only now.**
+  - For each listener, print the share of its own codas labelled `Focal` 1. A listener is wearer-like if more than half are.
+  - Print the primary block separately for wearer-like listeners and for the others.
+- **Reference.** T-738's labelled result on the same clips: HR 0.676 (clip jackknife 0.430–1.064).
+- **Reading (reported only).**
+  - If the wearer-like listeners' HR lies inside 0.430–1.064 and below 1, the pipeline recovers the labelled tag result despite the mixing.
+  - Otherwise, estimates from this pipeline are not comparable to the tag estimates.
+  - The other listeners are other whales heard on a tag, a remote-like condition inside tag recordings. They are reported without a criterion.
