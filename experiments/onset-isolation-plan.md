@@ -51,3 +51,23 @@ select controls, excludes short cycles and conditions on isolation.
 It cannot supply a new prospective score or distinguish recording bias
 from a response. No changes to the frozen verdict. Use the original
 command plus `--isolate`. Rebuild from the input tables separately.
+
+## After the reversal, before separating training and evaluation
+
+The earlier flag leads by .043146 with controls restored on 812
+events. It trails by .012271 on the same 812 after isolation.
+On 673 with shared clicks removed and within-excerpt controls,
+the advantage falls from .024653 to .011690. Control selection
+changed both training and evaluation. Which one matters?
+
+Cross the original two training designs with the two test designs
+on the 812, keeping events, features, outer dates and penalty fixed.
+Do the same on the 673. Fit separately for earlier and later cues.
+The score is the held-out earlier-minus-later log probability.
+If the test denominators alone explain the sign, switching from
+restored to isolated evaluation should reverse it under **both**
+sets of training coefficients. Conversely, if fitting alone matters,
+switching training should reverse it under both evaluation designs.
+Otherwise report mixed dependence. No new decision about association
+or causality. Check that diagonal scores match. Show an individual
+sign reversal under fixed earlier and later models if one exists.
