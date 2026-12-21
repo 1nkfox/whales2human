@@ -1,10 +1,11 @@
 """Exploratory measurement, confounding, and data-integrity audit of S58B
 coda vowels (a/i), S06 hydrostatic depth, and S82R ship-noise labels (URN).
 
-Implements experiments/ship-noise-vowel-depth-plan.md with full independent
-cross-model audit revisions (within-type 1+1+3 depth transition, LODO accuracy,
-BOTH_1 dual-focal separation, date- and bout-clustered M2/M3 bootstraps,
-1-tag-per-date deduplication, and S58B direct parity verification).
+Implements experiments/ship-noise-vowel-depth-plan.md (within-type 1+1+3 depth
+transition split by development vs already-scored later dates and excluding
+sw061b, leave-one-date-out cross-validation, BOTH_1 dual-focal separation,
+date- and bout-clustered M2/M3 bootstraps, 1-tag-per-date deduplication, and
+S58B direct parity verification).
 
 Requires Python 3.11+, numpy, and scipy (parses Results.xlsx via stdlib
 zipfile + xml.etree.ElementTree; no third-party Excel package needed).
@@ -267,7 +268,7 @@ def build_design(rows_in: list, mode: str, ycol: str = "handv"):
 
 
 def lodo_depth_accuracy(rows_in: list, ycol: str = "handv"):
-    """Leave-one-date-out out-of-sample classification accuracy using only log(1 + depth/10)."""
+    """Leave-one-date-out cross-validation accuracy using only log(1 + depth/10)."""
     dates = sorted(set(r["date"] for r in rows_in))
     correct = 0
     total = 0
@@ -383,14 +384,27 @@ def main():
     _, _, _, _, acc_do, _ = fit_logit(X_do, y_do)
     lodo_h = lodo_depth_accuracy(sub, "handv")
     lodo_a = lodo_depth_accuracy(sub_auto, "autovbycoda")
+    sub_dev = [r for r in sub if r["date"] < "2015-04-01"]
+    sub_lat = [r for r in sub if r["date"] >= "2015-04-01"]
+    lodo_dev = lodo_depth_accuracy(sub_dev, "handv")
+    dev_a = [r for r in sub_dev if r["handv"] == "a"]
+    dev_i = [r for r in sub_dev if r["handv"] == "i"]
+    lat_a = [r for r in sub_lat if r["handv"] == "a"]
+    lat_i = [r for r in sub_lat if r["handv"] == "i"]
     print(f"handv (URN 0/1, n={len(sub)}, a={len(a_all)}, i={len(i_all)}): med depth a={np.median([r['depth'] for r in a_all]):.1f}m vs i={np.median([r['depth'] for r in i_all]):.1f}m (MW p={p_dep_ai:.3e})")
-    print(f"  Depth-only logistic acc: in-sample={acc_do:.3f} | LODO out-of-sample handv={lodo_h['pooled_acc']:.3f} (equal-date={lodo_h['equal_date_acc']:.3f}) | LODO autovbycoda={lodo_a['pooled_acc']:.3f} (equal-date={lodo_a['equal_date_acc']:.3f})")
+    print(f"  Development dates (<2015-04-01, 7 dates, n={len(sub_dev)}, a={len(dev_a)}, i={len(dev_i)}): med depth a={np.median([r['depth'] for r in dev_a]):.1f}m vs i={np.median([r['depth'] for r in dev_i]):.1f}m | LODO CV={lodo_dev['pooled_acc']:.3f} (equal-date={lodo_dev['equal_date_acc']:.3f})")
+    print(f"  Later already-scored dates (>=2015-04-01, 5 dates, n={len(sub_lat)}, a={len(lat_a)}, i={len(lat_i)}): med depth a={np.median([r['depth'] for r in lat_a]):.1f}m vs i={np.median([r['depth'] for r in lat_i]):.1f}m")
+    print(f"  Depth-only logistic acc (12 examined dates): in-sample={acc_do:.3f} | LODO CV handv={lodo_h['pooled_acc']:.3f} (equal-date={lodo_h['equal_date_acc']:.3f}) | LODO CV autovbycoda={lodo_a['pooled_acc']:.3f} (equal-date={lodo_a['equal_date_acc']:.3f})")
 
     # Within-coda-type 1+1+3 depth switch (eliminates coda-type confounding!)
     c113_subsets = {}
     print("Strictly within single coda type 1+1+3 (<20m vs >=40m):")
     for lbl, rows_src in [
         ("all_113", [r for r in sub if r["codatype"] == "1+1+3"]),
+        ("dev_113", [r for r in sub if r["codatype"] == "1+1+3" and r["date"] < "2015-04-01"]),
+        ("later_113", [r for r in sub if r["codatype"] == "1+1+3" and r["date"] >= "2015-04-01"]),
+        ("no_sw061b_113", [r for r in sub if r["codatype"] == "1+1+3" and r["tag"] != "sw061b"]),
+        ("dev_no61b_113", [r for r in sub if r["codatype"] == "1+1+3" and r["date"] < "2015-04-01" and r["tag"] != "sw061b"]),
         ("urn0_113", [r for r in sub if r["codatype"] == "1+1+3" and r["URN"] == "0"]),
         ("no_both1_113", [r for r in sub_nob1 if r["codatype"] == "1+1+3"]),
     ]:
@@ -704,7 +718,8 @@ def main():
         "check1_depth_vowel": {
             "n_handv_urn01": len(sub), "depth_a_med_m": float(np.median([r["depth"] for r in a_all])),
             "depth_i_med_m": float(np.median([r["depth"] for r in i_all])), "mw_p_depth": p_dep_ai, "mw_p_abs_v": p_vel_ai,
-            "depth_only_insample_acc": acc_do, "lodo_handv": lodo_h, "lodo_autovbycoda": lodo_a,
+            "depth_only_insample_acc": acc_do, "lodo_handv": lodo_h, "lodo_dev_handv": lodo_dev, "lodo_autovbycoda": lodo_a,
+            "dev_dates_n": len(sub_dev), "later_dates_n": len(sub_lat),
             "within_113": c113_subsets, "within_113_tags": within_113_tags, "bins": bin_stats, "p_150_400_no_sw091a_b13": p_150_no91b13,
             "ascent_descent_symmetry": phase_stats,
             "within_whale_all": within_all, "within_whale_named_count": len(unique_whales_all),
