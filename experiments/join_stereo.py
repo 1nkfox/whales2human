@@ -3,6 +3,7 @@ import argparse
 from collections import Counter, defaultdict
 from fractions import Fraction as F
 from hashlib import sha256
+from itertools import combinations
 from pathlib import Path
 from runpy import run_path
 from statistics import median
@@ -54,7 +55,7 @@ def covers(data, call):
             and frame(call.end-start) <= len(y)-4800)
 
 
-def delays(data, marks, shift):
+def delays(data, marks, shift, peaks=None):
     start, y, floor = data
     result = []
     for t in marks:
@@ -71,6 +72,8 @@ def delays(data, marks, shift):
         lag = peak-12
         if score[peak] >= .70 and abs(lag) < 12 and abs(j-i-lag) <= 2:
             result.append(lag)
+            if peaks is not None:
+                peaks.append(i)
     return result
 
 
@@ -80,7 +83,55 @@ def test(u, v):
     return "separate" if abs(median(u)-median(v)) >= 3 else "close"
 
 
-def main(root):
+def phase_score(data, marks, peak_lists):
+    """Fixed nine-click diagnostic. Compare all splits on the very same clicks."""
+    y = data[1]
+    if list(map(len, peak_lists)) != [5, 4]:
+        raise ValueError("Different selection of accepted clicks")
+    peaks = peak_lists[0] + peak_lists[1]
+    temporal = np.argsort(peaks)
+    print("phase check, number of marks", list(map(len, marks)), "time order", temporal+1)
+    for n in (120, 60, 240):
+        chunks = [y[i-n//2:i+n//2] for i in peaks]
+        if any(len(z) != n for z in chunks):
+            print("missing support")
+            return
+        # Integer bin limits avoid rounding at the upper boundary.
+        use = [k for k in range(n//2+1) if 3000*n <= k*RATE <= 25000*n]
+        z = np.fft.rfft(np.array(chunks)*np.hanning(n)[None, :, None], axis=1)[:, use]
+        cross = z[:, :, 1] * z[:, :, 0].conj()
+        if not np.all(np.abs(cross) > 0):
+            print("undefined phase")
+            return
+        phase = cross / np.abs(cross)
+        sim = (phase @ phase.conj().T).real / len(use)
+
+        def between(a, b):
+            return np.mean([sim[i, j] for i in a for j in b if i != j])
+
+        def contrast(a, b):
+            return (between(a, a)+between(b, b))/2-between(a, b)
+
+        a, b = set(range(5)), set(range(5, 9))
+        observed = contrast(a, b)
+        partitions = list(combinations(range(9), 5))
+        scores = [contrast(g, (a | b)-set(g)) for g in partitions]
+        rank = sum(int(s >= observed-1e-12) for s in scores)
+        cuts = [contrast(temporal[:k], temporal[k:]) for k in (4, 5)]
+        omissions = [contrast(a-{i}, b-{i}) for i in range(9)]
+        print("samples, bins, within A/B, across, score, inclusive rank, total",
+              n, len(use), between(a, a), between(b, b), between(a, b),
+              observed, rank, len(scores))
+        print("best group of five (1-based), maximum",
+              [i+1 for i in partitions[np.argmax(scores)]], max(scores))
+        print("time cuts", *cuts, "omission range", min(omissions), max(omissions))
+        if n == 120:
+            print("per click margins", *(between([i], own)-between([i], other)
+                  for own, other in ((a, b), (b, a)) for i in sorted(own)))
+            print("drop each click", *omissions)
+
+
+def main(root, phase):
     tags, days = study["load"](root)
     bad = study["duplicates"](tags, days)
     rows = tags["sw061b"]
@@ -112,6 +163,12 @@ def main(root):
                 v = delays(pcm[group], marks[b.row], both+extra)
                 results.append(test(u, v))
                 print("frames both, extra, delays, decision", both, extra, u, v, results[-1])
+            if phase and (cue.row, b.row) == (79, 80):
+                pair = [marks[cue.row], marks[b.row]]
+                peaks = [[], []]
+                for train, picked in zip(pair, peaks):
+                    delays(pcm[group], train, 0, picked)
+                phase_score(pcm[group], pair, peaks)
             stats[band, results[0]] += 1
             if results[:3] == ["separate"]*3 and "separate" not in results[3:]:
                 positive.append((cue.row, b.row, band))
@@ -131,4 +188,6 @@ def main(root):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data", type=Path)
-    main(parser.parse_args().data)
+    parser.add_argument("--phase", action="store_true")
+    args = parser.parse_args()
+    main(args.data, args.phase)
