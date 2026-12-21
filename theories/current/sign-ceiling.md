@@ -117,6 +117,19 @@ of a mathematical root says nothing about the precision of the
 unknown field rate. Changing the magnitudes, their dependence,
 the follow-up rule or the test can change the result.
 
+## Can a small pilot locate this boundary?
+
+A [post hoc precision check](../../experiments/sign-ceiling/precision.md)
+assumes every other parameter known. To detect a fraction of .19
+below the one-hour growth boundary with 80% power and 5% false
+calls at that boundary takes **at least 11,469 independent pair
+indicators**, even allowing randomized decisions. For two and four
+hours the corresponding lower bounds are 35,594 and 662,528.
+These numbers concern a very small difference in the unequal rate.
+They are not the sample size for detecting a wait advantage.
+Use a short pilot to catch large losses and concentration, without
+claiming it pins down the sign of expected growth.
+
 ## Before another collection
 
 A [local pilot check](../../experiments/sign-ceiling/README.md#a-pilot-without-signs)

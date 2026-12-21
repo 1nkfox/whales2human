@@ -15,17 +15,19 @@ set -eu
 P=experiments/sign-ceiling
 O=$(mktemp -d)
 python3 -IB "$P/bounds.py" "$O"
+python3 -IB "$P/precision.py" "$O"
 python3 -IB "$P/check.py" "$O"
 python3 -IB "$P/simulate.py" "$O"
 python3 -IB "$P/pilot.py" < "$O/example.csv"
-for name in bounds growth stresses examples simulation
+for name in bounds growth stresses examples simulation precision
 do
   diff -u "$P/$name.csv" "$O/$name.csv"
 done
 ```
 
 Expect six drift brackets, twelve probability bounds, eighteen
-sensitivity rows, two examples and six simulations of 50,000 studies.
+sensitivity rows, eighteen [pilot precision checks](precision.md),
+two examples and six simulations of 50,000 studies.
 The example has 155 contributing groups, 280 pairs, 56 unequal,
 log maximum 9.597098844 for the strict test. The files store decimal
 roundings. Seed arrays are [21359, model index starting at zero, h].
