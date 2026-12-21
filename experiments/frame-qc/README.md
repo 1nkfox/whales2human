@@ -33,6 +33,29 @@ implementation and table verification. Same platform and package versions
 reproduced the tables byte for byte. SVD and rounding can change final decimals
 on other platforms. Compare integer counts first.
 
+On macOS arm64 with Python 3.12.16 and the pinned packages, `diff -qr`
+returned 1. Six of nine tables matched byte for byte, including dates,
+thresholds and paired counts. In impact.csv, recordings.csv and runs.csv
+only floating-point diagnostics differed. The largest angular difference
+was 0.0000005427222° in max_map. Inspect changed columns without rounding
+and keep the full diff. The final command still exits 1 for any difference.
+
+```sh
+python3 -I - "$Q/tables" "$D/run/tables" <<'PY'
+from pathlib import Path
+import sys
+import pandas as pd
+
+old, new = map(Path, sys.argv[1:])
+for path in sorted(old.glob("*.csv")):
+    a, b = [pd.read_csv(p, dtype=str, keep_default_na=False)
+            for p in (path, new / path.name)]
+    changes = (a != b).sum()
+    print(path.name, changes[changes > 0].to_dict())
+PY
+diff -ru "$Q/tables" "$D/run/tables" > "$D/tables.diff"
+```
+
 | Panel | Early | Later |
 |---|---:|---:|
 | Files / dates | 16 / 7 | 11 / 7 |
