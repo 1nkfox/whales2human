@@ -69,3 +69,106 @@ or preparation already underway. Partial annotations cannot establish
 silence, identity, exposure or movement. On fresh paired tags, independently
 localize both voices and test a forecast issued at a detectable call end
 against repetition with both animals' prior movement and pace recorded.
+
+## Follow-up · Can we tell when the call has ended?
+
+**Inconclusive on separate recordings.** Neither of two apparent returns
+survived the two-tag checks. The original advantage depended on the day
+and the waiting time. The primary failure above stands.
+
+[Plan](../../experiments/opening-end-plan.md) frozen at 26ef1648.
+From click two onward reset a 400 ms timer with each A mark, cancel on
+competing marks and issue once. Count an immediate focal B return starting
+100 ms to 5 s after issue. The cue still selects one of B's previous two
+lengths. This simulates a decision on assigned marks. Roles and boundaries
+come from retrospective annotations. An unmarked interval does not establish
+silence. We did not identify calls automatically in continuous sound.
+
+### Separate paired deployments
+
+We checked 898 annotated calls (5,127 marks, 68 segments or clips including
+duplicate views). Dates are disjoint from the original sample, but used in
+other studies here. Counts of links below are unique two-way matches with
+equal counts and all gaps within 2 ms. Reciprocal means exactly one tag
+claims its wearer. Require all four calls to link in order within one
+opposite segment, with offsets spanning at most 100 ms. Matching uses later
+data only to check attribution, never to choose a forecast.
+
+| Date | Tags a/b | Rows | Links | Reciprocal | Timers issued | Apparent returns | Verified |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 2015-04-01 | 091 | 249 | 40 | 35 | 0 | 0 | 0 |
+| 2015-04-10 | 100 | 220 | 2 | 1 | 1 | 1 | 0 |
+| 2016-05-12 | 133 | 210 | 9 | 9 | 0 | 0 | 0 |
+| 2016-05-13 | 134 | 42 | 0 | 0 | 0 | 0 | 0 |
+| 2018-05-20 | 140 | 177 | 22 | 11 | 3 | 1 | 0 |
+
+714 rows lacked the focal-to-nonfocal transition, 22 lacked history,
+153 had overlap or equal lengths and five had competing marks. Of four
+timers one fired prematurely, one next start was outside the window and
+one failed the unique focal return rule. No missing next entry at 400 ms.
+The two apparent returns were both on b, leaving the planned a-only
+diagnostic empty. Even relaxing verification, neither changed the prediction.
+
+* [S01](../../SOURCES.md#s01-dominica-dialogues) sw100b003 lines 3113–3116.
+  Five predicted by both rules and five observed. No counterpart for
+  any of the four rows. No waveform check on these partial annotations.
+* [S04](../../SOURCES.md#s04-may-recordings) sw140b clip 21 rows 13–16.
+  Both predict five and miss the four-click return. Clip 16 on sw140a
+  rows 17–20 matches with only 1.17 ms spread in clock offsets. Both
+  tags claim **both history calls**, despite reciprocal credits on the
+  cue and return. Timing cannot settle this [source problem](../current/pair-range.md).
+  The strongest first difference 10–400 ms after the last cue mark
+  was 397.25 times the baseline at +12.92 ms. This could be a reflection
+  or another pulse. All three May timers exceeded the 12-fold veto
+  threshold relative to median 10 ms block peaks in the preceding second
+  before A. The five cue marks themselves had peaks over 1,800 times
+  baseline within 1 ms. Waiving the veto cannot repair the history.
+
+At 200 ms both cases remain and sw134a001_10 rows 3804–3807 enter
+(five predicted by both, five observed, no link). Both S01 timers then
+fire before A finishes. At 600 ms the same two primary returns remain.
+No paired score, rotation or date interval is estimable at any setting.
+Zero verified returns is a coverage failure, not zero prediction error.
+We need continuous synchronized recordings with independent caller
+localization, motion history and at least 20 eligible returns on three
+new dates before judging the cue.
+
+### Replaying the reversal
+
+After the empty audit we recorded a [diagnostic](../../experiments/opening-end-plan.md#diagnostic-after-paired-audit)
+at d0df8eb8. Keep the original 61 returns and second-click horizon.
+Require at least 100 ms from first timeout to B. Errors are absolute
+click sums. Early counts timeouts followed by another annotated A click.
+
+| Wait | Cases | Early | Cue vs repeat | Without March 2, cases | Cue vs repeat |
+|---|---:|---:|---:|---:|---:|
+| 400 ms | 40 | 5 | 56 vs 57 | 13 | 12 vs 10 |
+| 200 ms | 50 | 36 | 65 vs 64 | 15 | 13 vs 12 |
+| 600 ms | 37 | 0 | 54 vs 57 | 11 | 10 vs 10 |
+
+At 400 ms the gain was 0.025 clicks per forecast, below 0.1. Premature
+timeouts on S01 cue lines 381, 1029 and 1134 saved three clicks together,
+offset by three lost on 1401 and 2230. A separate PowerShell recount
+summing intervals through the first gap over 400 ms reproduced 40, 56,
+57 and five early. This sensitivity check cannot confirm the selected
+48-case reversal.
+
+### Reproduce the follow-up
+
+Use the S01 file above and Gubnitsky, Mevorach, Gero, Gruber and Diamant's
+[S04 sheets and audio](../../SOURCES.md#s04-may-recordings) from the linked
+folders. Place the 14 originals listed in [the hash manifest](../../experiments/sensor-shape.sha256)
+directly in D/S04. No redistribution or manual relabeling. In a Python
+3.14 virtual environment run
+
+```sh
+python3 -m pip install numpy==2.5.5 xlrd==2.0.2 soundfile==0.14.0
+python3 -I experiments/opening_end.py "$D/S01/sperm-whale-dialogues.csv" "$D/S04"
+python3 -I experiments/opening_end_check.py "$D/S01/sperm-whale-dialogues.csv" "$D/S04"
+python3 -I experiments/opening_end_replay.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+The check shares input parsing, works backward from returns and compares
+successive offset changes directly. It recovers both listed cases and
+their opposite-tag credits. The last command prints each retained cue line,
+tag, two errors and premature flag before the timer summaries.
