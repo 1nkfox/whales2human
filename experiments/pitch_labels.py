@@ -269,7 +269,7 @@ def timing(root, rows, details):
 
     earlier, mapped, marked, clear, residuals = [], [], [], [], []
     lost, missing = Counter(), Counter()
-    sample_steps, starts = Counter(), defaultdict(list)
+    sample_steps, windows = Counter(), defaultdict(list)
     release = {"119a": 33470, "119b": 31620, "078a": 35600, "090b": 32485}
     buffered = []
     for c in rows:
@@ -277,7 +277,7 @@ def timing(root, rows, details):
         a = calls[c["row"]]
         off = offsets[x, y]
         tb = a.end + off
-        starts[y].append(parent.index(sens[y][2], tb))
+        windows[y].append((parent.index(sens[y][2], tb), a.row))
         if a.end >= release.get(x, np.inf)-30 or tb+5 >= release.get(y, np.inf)-30:
             buffered.append(a.row)
         check = rebuild(c, a.end, tb)
@@ -316,8 +316,18 @@ def timing(root, rows, details):
             print("linked rows A B", a.row, b.row, "end residual (s)", f"{b.end-tb:+.7f}",
                   "competing mark", competing)
     print("W02 buffer crossings", buffered)
-    print("B windows overlapping a previous B outcome",
-          sum((np.diff(sorted(times)) < 50).sum() for times in starts.values()))
+    disjoint = set()
+    overlaps = 0
+    for targets in windows.values():
+        last = kept = -np.inf
+        for start, row in sorted(targets):
+            overlaps += start < last + 50
+            last = start
+            if start >= kept + 50:
+                disjoint.add(row)
+                kept = start
+    print("B windows overlapping a previous B outcome", overlaps)
+    compare([c for c in rows if c["row"] in disjoint], "disjoint")
     print("earlier exclusions", lost, "second-view exclusions", missing)
     keep = set(map(key, earlier))
     compare([c for c in rows if key(c) in keep], "now")
@@ -357,7 +367,7 @@ def main():
         print("inconclusive")
         return
     if args.details:
-        print("case model date pair S19A-row label target base cue base_error cue_error gain")
+        print("case model date pair S19A-row label target base cue base_sqerr cue_sqerr gain")
     results = compare(rows, "common", details=args.details)
     compare(rows, "clipped", clip=True)
     hf, hc, ht, he = coverage(hand, rows, "hand")
