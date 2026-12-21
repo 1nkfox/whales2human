@@ -230,6 +230,14 @@ FOCUS = (("axis swing", slice(10, 11), "turn", 30), ("roll", slice(11, 12), "tur
          ("mean rotation", slice(4, 8), "turn", 30), ("mean vigour", slice(0, 4), "vigour", 2))
 
 
+def whole(u, labels, runs=9999):
+    """p value of the leading measure when all calls with one label flip around 50% together."""
+    sums = np.array([(u[labels == k] - .5).sum(0) for k in np.unique(labels)])
+    signs = np.random.default_rng(11).choice([-1, 1], (runs, len(sums)))
+    null = np.abs(signs @ sums).max(1)
+    return (1 + (null >= np.abs(sums.sum(0)).max() - 1e-9).sum()) / (runs + 1)
+
+
 def followup(tags):
     """Checks chosen after the frozen score. None of them has a vote."""
     earlier = C - 10 * EARLIER
@@ -250,6 +258,9 @@ def followup(tags):
         after = report("  after", sets)[0]
         before, lead = report("  before", sets, earlier)
         report("  after minus before", sets, values=base - changes(w, earlier))
+        for name, u in (("after", after), ("before", before)):
+            print(f"  {name}, keeping whole tags together p={whole(u, np.array([s['tag'] for s in sets])):.4f}, "
+                  f"whole dates p={whole(u, dates):.4f}")
         gain = np.sign(np.round(after[:, 10] - before[:, 10], 9))
         print(f"  axis swing ranks higher after the call in {(gain > 0).sum()}, lower in {(gain < 0).sum()}, "
               f"the same in {(gain == 0).sum()}")

@@ -4024,6 +4024,7 @@ seconds, the follow-ups under a minute and the calibration about two minutes.
 | Calibration | False alarms .048, half of calls answered: turn 30° .998, vigour × 2 .902 |
 | Score | After .1177, *p* .0038. Before .1529, *p* .0001. Difference +.0309 [−.0726, +.1187] |
 | Recount | After 11.70%, *p* .0046. Before 15.29%, *p* .0001 |
+| Follow-ups, whole dates together | After *p* .0992, before *p* .0417 |
 | Follow-ups, 8 s of silence | 65 calls. After *p* .0199, before *p* .0622, swing gain +.019 [−.032, +.090] against +.147 |
 
 The recount reads *change of pitch* differently and rounds ties differently,

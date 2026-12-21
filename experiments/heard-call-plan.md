@@ -213,6 +213,13 @@ that and have no vote. They ask what the movement before the call is.
    before the call could then answer an earlier call. Repeat checks 3 and 6 on
    calls after 8 s and 13 s of quiet, where no marked coda can explain it.
 
+8. **Calls are not independent.** Added after checks 1 to 7, during the final
+   review of this page. The frozen null relabels each call on its own, but
+   calls come in exchanges and an exchange may share one restless spell. That
+   makes the frozen *p* values too small, and the false alarm rate above does
+   not test for it. Repeat the test with all calls of a tag, then of a date,
+   flipped around 50% together.
+
 ## Notes after the recount
 
 Added on 2026-12-21 after a second implementation, written from this page
