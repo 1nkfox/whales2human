@@ -173,7 +173,7 @@ For a new entry use the date, owner, linked PR number, experiment ID, linked sou
 
 - [T01](theories/current/one-minute-departure.md) reuses the spent F04 dates. The [Zenodo copy](https://doi.org/10.5281/zenodo.10817697) lists CC BY 4.0 and has the same dialogue CSV checksum.
 
-[T-435](theories/failed/overlap-tempo.md) reads only `codaNUM2018` and `Date` from `DominicaCodas.csv` to date each S19A tag by the most common date of its codas.
+[T-435](theories/failed/overlap-tempo.md) reads only `codaNUM2018` and `Date` from `DominicaCodas.csv` to date each S19A tag by the most common date of its codas. Its [prior-work section](theories/failed/overlap-tempo.md#prior-work) also cites the Sharma et al. paper for "rubato" and its matching between whales in exchanges. That section names it as a rival the test does not address (citation only, added after review by @siriusfreak; no further data used).
 
 ## S02 Pacific codas
 

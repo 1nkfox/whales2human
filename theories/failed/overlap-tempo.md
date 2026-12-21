@@ -94,7 +94,7 @@ column of each tag's codas.
 
 The frozen plan lists the repository PRs it checked (#328, #42, #177,
 #319, #104 and others). It did not cite the published study of overlap
-itself. *Added after review by [@siriusfreak](https://github.com/siriusfreak):*
+itself, and it did not name tempo convergence as a rival. *Added after review by [@siriusfreak](https://github.com/siriusfreak):*
 
 - **Schulz, Whitehead, Gero and Rendell (2008)**, [Overlapping and matching
   of codas in vocal interactions between sperm whales](https://doi.org/10.1016/j.anbehav.2008.07.032)
@@ -105,6 +105,17 @@ itself. *Added after review by [@siriusfreak](https://github.com/siriusfreak):*
   not a claim of the authors. They treat overlapping as a regular part of
   exchanges. The plan's premise, that a whale adjusts its timing to avoid
   mixing clicks, does not come from their work.
+- **Rival not addressed: tempo convergence toward the caller.** Sharma
+  et al. (2024) ([S01](../../SOURCES.md#s01-dominica-dialogues)) describe
+  "rubato", a gradual change in coda duration across consecutive codas.
+  They report that whales in an exchange match each other's rubato. If the
+  wearer drifts toward the overlapping voice's tempo, its coda would slow
+  after a slower caller and speed up after a faster one. A one-sided
+  "slower" contrast averages these together and can show nothing even when
+  the wearer adjusts strongly. The frozen plan did not name this rival,
+  and this test does not address it. A test of convergence would need the
+  caller's own tempo relative to the wearer's baseline as the cue. That
+  would be a new, separately frozen question.
 
 ## Plan clarifications
 
