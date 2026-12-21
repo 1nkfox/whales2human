@@ -14,6 +14,10 @@ We compared successive clicks with historically labelled Eastern Caribbean codas
 
 All five consecutive Azores clicks were attributed by the source to the same tagged whale, lay outside labelled buzzes, were marked regular, and aligned to the **same interpolated potential-prey echo trace**, with positive per-click echo flags. These traces interpolate between researcher-placed marks: this is not 8,262 separate prey or 41,310 independently confirmed reflections. Windows overlap; 1,452 third-click positives can be chosen without sharing any of their five clicks, spread over 24 dives of **one** deployment. No second whale’s behavior was measured. On the historical archive, the dates used for evaluation were held out of both training and cutoff calibration; the source labels are themselves partly based on timing.
 
+## What if we use the project’s existing regional rhythm instead?
+
+[T-204 (#204)](regional-rhythm.md) used a broader, pace-independent five-click rule: each of the first two gaps must exceed each of the last two, with their sum at least 1.4 times as large. We applied its **original code**, unchanged, to exactly the same 8,262 windows. It accepted **48** (42 without shared clicks; 15 dives); reversing the four gaps gave **43**. In the Caribbean reference comparison, this broader rule accepted 1,433/1,490 source-labelled targets and 600/2,094 other source labels. The strict and broad rules agreed on 1,190 target positives. Thus hearing five pulses does **not** make every definition of a “1+1+3-like” contour specific to a social signal. The zero in the table applies to the historically calibrated absolute-gap rule, not to the underlying word or clan. The broader rule's original geographic and listener comparisons are unchanged.
+
 ## What changes the answer?
 
 - Relaxing the closeness cutoff from the historical 95th to the 99th percentile gave **2,877 / 1 / 0**. Removing it entirely gave **2,958 / 237 / 563**. Agreement among nearest neighbours is not enough if they are all distant.
