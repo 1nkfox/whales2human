@@ -4321,7 +4321,8 @@ The random draws are seeded. No step needs a manual decision.
 ## Next click
 
 [T-429](../theories/failed/next-click.md) · [Plan](next-click-plan.md) ·
-[next_click.py](next_click.py) · [Later checks](next_click_after.py) · [Tests](test_next_click.py). Input is
+[next_click.py](next_click.py) · [Later checks](next_click_after.py) · [Clock check](click_clock.py) ·
+Tests [1](test_next_click.py) and [2](test_click_clock.py). Input is
 `clall.txt` from [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales),
 417 MB. It has no stated license, so get it from the authors' supplement, linked there,
 and do not share it or put it in the tree.
@@ -4340,12 +4341,18 @@ python3 experiments/next_click_after.py "$D/clall.txt" level
 python3 experiments/next_click_after.py "$D/clall.txt" shapes
 python3 experiments/next_click_after.py "$D/clall.txt" power 3
 python3 experiments/without_091.py "$D"
+python3 -I experiments/next_click.py "$D/clall.txt" --score fixed
+python3 -m unittest experiments/test_click_clock.py
+python3 experiments/click_clock.py "$D" --score
+python3 experiments/click_clock.py "$D" --missing
 ```
 
 Expect five passing tests. Each run takes two to five minutes. Names after
 `exact`, such as `timing` or `"pace, same moment"`, run one measure, so the
-measures can run in parallel. `clocks` also needs SciPy. The last command needs the inputs of
-[Stillness](#stillness).
+measures can run in parallel. `clocks` also needs SciPy. `without_091.py` and
+`click_clock.py` need the inputs of [Stillness](#stillness), and `click_clock.py`
+SciPy, the S06 files in `$D/S06` and the click file at `$D/CUE/clall.txt`. It takes
+about a minute.
 
 | Run | Expected on the true clock |
 | --- | --- |
@@ -4362,6 +4369,9 @@ measures can run in parallel. `clocks` also needs SciPy. The last command needs 
 | `level` | 061b/c .30, .27 with depth taken out. 091a/b .46 with the shared clicks, .11 without |
 | `shapes` | *p* .096, .370, .836, .342 |
 | `power` 1 to 5 | Passes the complete rule in 2%, 30%, 92%, 100%, 100% of 40 tries. 48.6 h of 191 h scored |
+| Second, `fixed` | Upper *p* timing .2857, pace .5253, pause .1382, position .1567, level .0046 (.2995 without sw15_061), beyond 60 s .1521 |
+| `click_clock.py --score` | 20 of 21 reference tags within 3 s, sw15_061a at 7.1 s. sw15_091a −12.4 s, sw15_091b −0.4 s |
+| `click_clock.py --missing` | sw15_091a 11.2 s at 6,431.8 s, 4.11 m between two samples. sw15_078c 8.6 s at 16,345.6 s, 2.85 m. All others at most 0.56 m |
 | Without 1 April 2015 | Stillness .4525 and .4230, *p* .0076 and .0063. Heard call .1207, whole dates *p* .0932 |
 
 The random draws are seeded. No step needs a manual decision.

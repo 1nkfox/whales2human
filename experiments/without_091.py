@@ -1,4 +1,4 @@
-"""The T-429 movement tests again without 1 April 2015, whose coda clock is in doubt.
+"""The T-429 movement tests again without 1 April 2015. Its coda clock was in doubt and has since been cleared.
 
 python3 experiments/without_091.py "$D", same inputs as heard_call.py and stillness.py.
 """

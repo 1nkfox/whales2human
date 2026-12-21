@@ -39,15 +39,48 @@ This matters for anyone who compares two tags with this file.
 
 ## A clock that is 11 seconds off
 
-Identical runs of clicks also fix the clocks between tags. For 119a/b and 090a/b they agree with the shared codas in the [coda table](../../SOURCES.md#s19a-retagged-deployment) to 0.1 s. For **091a/b they do not**. The clicks give 2011.47 s five times, the codas 2000.20 s during the same minutes, and the tag start times printed in the table 2010 s. An earlier [plan](../../experiments/lead-runs/PLAN.md) had noticed that the last two disagree. So the coda times of one of these tags are probably about 11.3 s off its sensor clock. We cannot tell which, and have not ruled out an error in the click file. @weals-theater looked for the codas themselves in the click lists to decide it and found no match on any tag ([#488](https://github.com/DenisSergeevitch/whales2human/pull/488)). The choice matters: in [#892](https://github.com/DenisSergeevitch/whales2human/pull/892), swapping this one clock turns a small forecast gain on the Dominica dates into a loss.
+**Corrected on 21 December, after a [check we fixed in advance](https://github.com/lazarevtill/whales2human/commit/4f09f364).** We had written that the coda times of 091a or 091b were probably wrong, and asked others to repeat their tests of codas and movement without 1 April 2015. **That advice was wrong. The codas and the motion sensors agree. The click file is the odd one out, on 091a.**
 
-Any test that joins coda times with movement on 1 April 2015 should be repeated without that date. We did so for ours. Both [stillness](../current/stillness.md) and [heard call](../current/heard-call.md) keep their verdicts.
+Shared clicks put 091a 2011.47 s ahead of 091b, shared codas 2000.24 s. The difference is 11.230 s in both exchanges of that day. The motion sensors tell why:
+
+- **The sensor record of 091a skips 11 seconds.** At 6,432 s, before its first coda, the whale rises steadily at about 0.6 m/s. Then the depth jumps by 4 m between two samples, and the paths before and after are 6.4 m apart. That is 11.2 s of travel. Of 27 tags only 091a and 078c have a lasting step like this below 20 m. On the others the largest one has at most 0.6 m between two samples.
+- **The click file counts those seconds.** Its last click before them is at 6,432.4 s, the next one 34 s later. The tag start times in the coda table, 2010 s apart, fit that too.
+- **Clicks and movement confirm it.** Foraging whales move in a typical way around a pause in their clicks. On 20 of 21 other tags the two records line up within 3 s, and on 091b within half a second. On 091a the movement comes 12.4 s early, and none of 200 resamples of the pauses falls within 3 s of zero. The match there is weaker than on the other tags (.27, others .44 to .87), so the skipped seconds are the stronger evidence.
+
+- **A blind recount agrees.** A second agent got the raw files and the question, but not our answer, and wrote its own code. Movement follows the rhythm of single clicks too. On 18 other tags that lines up within 0.3 s, on 091a it is 11.6 s early after the skip. It also tested the **codas** of 091a and 091b against the sensors of their own tags. Both fit at about zero.
+
+We do not know why the tag skipped, or whether sound was lost too.
+
+What follows for 091a after 6,432 s, on its own clock:
+
+| Joining | Do this |
+| --- | --- |
+| Codas with movement or depth | Nothing. Both skip the same seconds |
+| Clicks with movement or depth | Take 11.23 s off the click times. The depths listed in the click file are read 11 s late as well |
+| Clicks of 091a with clicks of 091b | Use 2011.47 s |
+| Codas of 091a with clicks | Add 11.23 s to the coda times |
+| Sensors of 091a with sensors of 091b | Use 2000.24 s after the skip, 2011.47 s before it |
+
+An earlier [plan](../../experiments/lead-runs/PLAN.md) had noticed that the tag start times and the codas disagree. @weals-theater had looked for the codas in the click lists and found none ([#488](https://github.com/DenisSergeevitch/whales2human/pull/488)), and showed what depends on the choice ([#454](https://github.com/DenisSergeevitch/whales2human/pull/454#issuecomment-7910624309), [#892](https://github.com/DenisSergeevitch/whales2human/pull/892)).
+
+**078c skips about as much, and that touched this test.** The step is at 16,346 s, 2.9 m between two samples. Its length is uncertain, 9 to 15 s by our fits and 10 to 17 s by the recount. Clicks and sensors agree before and after, so here the click file skips the seconds too. We had tied 078c to 078a and 078b by codas from before that moment, and to 078d by shared clicks from after it. So **five of our 13 pairs ran on a wrong clock for part or all of the day**. We put 11.23 s back, the length on 091a, and scored again after seeing the first scores:
+
+| | *p* as scored | *p* with 078c corrected |
+| --- | ---: | ---: |
+| 1. next gap | .35 | .29 |
+| 2. change of pace | .47 | .53 |
+| 3. pause | .18 | .14 |
+| 4. position | .24 | .16 |
+| 5. pace at the same moment | .005, without 2 March .35 | .005, without 2 March .30 |
+| 6. pace, beyond 60 s | .18 | .15 |
+
+No verdict changes. With 9 to 16.5 s instead, timing stays at *p* .29 to .32. With 9 or 14 s, position stays at .17 to .20. Offsets with 078c or 078d are too rough for matching single clicks. Some clocks stay unchecked. We have no sensor file for 078d and the tags of 2018, 2019 and 2021. On 061, 090 and in Norway shared clicks hours apart give the same clock. The pairs of 2018 and the Azores have them at one time of day only, so a skip elsewhere would go unseen and hide a response.
 
 ## Trying to break the null
 
 - **Recount.** A second agent wrote its own code from the plan, without seeing ours or our scores. It got the same three failures in the first run and the same six in the second. Its scores differ a little because the plan left some details open. In the second run they are timing 0.04 (*p* .41), position 0.44 (.18), pace change −0.19 (.77), pauses 0.27 (.17), pace 0.75 (.05) and pace beyond 60 s 0.32 (.10). It also confirmed the shared clicks and the clocks. Other margins, a looser filter and other sums changed no verdict.
 - **Where prediction 5 came from.** That agent proposed it after seeing pace agree at *r* = .20 on the first four dates, and has withdrawn it. Most of that was the shared clicks. Without them *r* falls from .46 to .11 on 091, from .18 to −.02 on 090 and from .10 to −.08 on 119, and the four dates together score −0.12.
-- **Position is the least clean null.** It leans upward on seven of the eight dates and is far below chance on the one from the Azores (−2.05). Without that date *p* is .055. The recount finds the four old dates alone high in every reading (*p* .005 to .02) and the four new ones in none (*p* .42 to .89). In most readings clocks wrong by only 10 to 110 s score as high, which points to a similar pace over minutes. In one reading, with the same moments left out at every clock, only 4 of 22 do, and *p* is .06. So we cannot exclude a weak preference. It did not pass, and the next gap did not follow it.
+- **Position is the least clean null.** It leans upward on seven of the eight dates and is far below chance on the one from the Azores (−2.05). Without that date *p* is .055, and .014 to .03 once 078c is corrected. The four new dates alone still show nothing (*p* .55), so it fails either way. The recount finds the four old dates alone high in every reading (*p* .005 to .02) and the four new ones in none (*p* .42 to .89). In most readings clocks wrong by only 10 to 110 s score as high, which points to a similar pace over minutes. In one reading, with the same moments left out at every clock, only 4 of 22 do, and *p* is .06. So we cannot exclude a weak preference. It did not pass, and the next gap did not follow it.
 - **Other shapes.** Two preferred positions instead of one: *p* .10 for timing and .37 for position. Only the strongest 2% of minutes: *p* .84 and .34. These were chosen after the score, on 72 wrong clocks.
 - **One date stands out.** On 2 March 2015 the pace of 061b and 061c agrees (*r* .30), also at equal depth (.27). It fades to .14 at a clock error of 2 minutes and to zero at 4. It is one encounter out of eight, and shared prey could do it.
 
@@ -62,7 +95,7 @@ Any test that joins coda times with movement on 1 April 2015 should be repeated 
 - **Not about starting a dive.** A partner began to click while the listener had been silent for five minutes only 47 times in all pairs, so we did not look at what followed.
 - **Not eight independent samples of the species.** Six dates are from one community off Dominica, five of them used by other tests here. One is from the Azores and one from Norway. We do not know the distances. In the shared stretches on 119 and 090 the delay was within 0.1 s of the clock from codas. In Norway it moved over about 2.5 s. That alone does not give a distance, because the caller may have changed. Under stated assumptions @weals-theater finds that the distance changed by at least 1.3 km, or 0.9 km without one hour ([#507](https://github.com/DenisSergeevitch/whales2human/pull/507)). Their depth tables and the field log also put this pair's clock at 4230.00 s ([#505](https://github.com/DenisSergeevitch/whales2human/pull/505)), 0.11 s from ours.
 
-**Other responses in the same clicks failed too.** @TeaOwl used this file and our clocks for four tests, all on dates used here. Following the partner's last change of pace raised the error on all eight dates ([#775](https://github.com/DenisSergeevitch/whales2human/pull/775)). A growing gap on the partner's tag did not warn of a long gap on the other, with more error on six of eight ([#799](https://github.com/DenisSergeevitch/whales2human/pull/799)). Faster clicking by the partner did not help to forecast when a whale would miss its projected depth, on four dates ([#784](https://github.com/DenisSergeevitch/whales2human/pull/784)), and after a long gap on one tag, movement on the other grew more than after steady clicking in only 24 of 49 comparisons ([#801](https://github.com/DenisSergeevitch/whales2human/pull/801)). These are open pull requests, and we did not rerun them.
+**Other responses in the same clicks failed too.** @TeaOwl used this file and our clocks for four tests, all on dates used here. Following the partner's last change of pace raised the error on all eight dates ([#775](https://github.com/DenisSergeevitch/whales2human/pull/775)). A growing gap on the partner's tag did not warn of a long gap on the other, with more error on six of eight ([#799](https://github.com/DenisSergeevitch/whales2human/pull/799)). Faster clicking by the partner did not help to forecast when a whale would miss its projected depth, on four dates ([#784](https://github.com/DenisSergeevitch/whales2human/pull/784)), and after a long gap on one tag, movement on the other grew more than after steady clicking in only 24 of 49 comparisons ([#801](https://github.com/DenisSergeevitch/whales2human/pull/801)). They used our clocks from before the [correction](#a-clock-that-is-11-seconds-off), so 19 March, and clicks joined with sensors on 1 April, may shift a little. These are open pull requests, and we did not rerun them.
 
 **What would reopen it.** Audio from two tags on one clock, with each click assigned by its level and angle, and a rule for skipped clicks. The pace match on 2 March 2015 needs a second encounter, and the lean in position needs new dates.
 

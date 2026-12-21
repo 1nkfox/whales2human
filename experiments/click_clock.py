@@ -4,6 +4,7 @@ See "Which clock is off" in next-click-plan.md. A foraging whale moves in a typi
 clicks. The curve of each tag is compared with the mean curve of the other tags, at lags up to 20 s.
   click_clock.py D            the reference tags only
   click_clock.py D --score    also sw15_091a and sw15_091b, whose coda clocks disagree
+  click_clock.py D --missing  seconds missing from the sensor record, added after the score
 """
 import re
 import sys
@@ -54,6 +55,29 @@ def match(x, reference):
     return total / 2
 
 
+def lasting(depth, n=30, skip=7):
+    """Step between straight lines through the 3 s before and after each moment, and their two speeds, per sample."""
+    x = np.arange(n) - (n - 1) / 2
+    w = np.lib.stride_tricks.sliding_window_view(np.asarray(depth, float), n)
+    level, slope, i = w.mean(1), w @ x / (x @ x), np.arange(n + skip, len(depth) - n - skip)
+    a, b = i - skip - n, i + skip
+    return i, level[b] - level[a] - (slope[a] + slope[b]) * (skip + n / 2), slope[a], slope[b]
+
+
+def missing(files):
+    """The largest lasting step of each tag below 20 m, where the speed is the same on both sides."""
+    for k, f in files.items():
+        d = loadmat(f, squeeze_me=True, variable_names=["p", "fs"])
+        p, fs = d["p"], float(d["fs"])
+        i, step, before, after = lasting(p, int(3 * fs), int(.7 * fs))
+        speed = (before + after) * fs / 2
+        size = np.where((p[i] > 20) & (np.abs(before - after) * fs < .3) & (np.abs(speed) > .1), np.abs(step), 0)
+        j = size.argmax()
+        near = np.abs(np.diff(p[i[j] - int(fs):i[j] + int(fs)])).max()
+        print(f"{k} largest lasting step {step[j]:6.2f} m at {i[j] / fs:8.1f} s, {step[j] / speed[j]:5.1f} s of travel, "
+              f"{size[j] / np.quantile(size, .9999):.1f} times the 99.99% point, {near:.2f} m of it between two samples")
+
+
 def line(name, x, reference, rng):
     r = match(x.mean(0), reference)
     boot = [match(x[rng.integers(len(x), size=len(x))].mean(0), reference) for _ in range(200)]
@@ -65,9 +89,12 @@ def line(name, x, reference, rng):
     return abs(r.argmax() - FAR) <= 30, at[0] > max(at[1:])
 
 
-def main(root, score):
+def main(root, mode=""):
     files = {re.search(r"sw\d\d_\d{3}[a-z]", f.name)[0]: f for f in sorted((root / "S06").iterdir())}
+    if mode == "--missing":
+        return missing(files)
     files.pop("sw16_134a", None)         # its depths do not match the click file
+    score = mode == "--score"
     clicks = {k: v for k, v in read(root / "CUE" / "clall.txt", files).items() if len(v)}
     data = {k: (clicks[k], *movement(files[k])) for k in clicks if score or k not in DISPUTED}
     x, rng = {k: curves(*v) for k, v in data.items()}, np.random.default_rng(3)
@@ -88,4 +115,4 @@ def main(root, score):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), "--score" in sys.argv)
+    main(Path(sys.argv[1]), *sys.argv[2:])

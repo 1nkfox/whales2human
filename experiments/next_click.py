@@ -4,6 +4,7 @@ See experiments/next-click-plan.md. Reads only click times (seconds since each t
   next_click.py clall.txt --calibrate   sensitivity, wrong clocks only
   next_click.py clall.txt --score       the frozen score
 Add `exact` for the second run: clocks from shared click runs, those runs left out, eight dates.
+Add `fixed` instead for the second run with the seconds that sw15_078c skips put back (after the score).
 Add measure names after that to run only some of them.
 """
 import bisect
@@ -24,6 +25,8 @@ EXACT = {("sw14_119a", "sw14_119b"): 1870.17, ("sw15_061b", "sw15_061c"): 3833.8
          ("sw15_090a", "sw15_090b"): 1449.72, ("sw15_091a", "sw15_091b"): 2011.47,
          ("sw18_140a", "sw18_140b"): 2093.46, ("sw19_241a", "sw19_241b"): 4230.11,
          ("sw21_215a", "sw21_215b"): 13570.05}
+# sw15_078c skips about this long after this moment. Its clock against 078d comes from later, the others from before.
+SKIP = "sw15_078c", 16346.25, 11.23
 NEW = "sw15_061", "sw18_140", "sw19_241", "sw21_215"
 WRONG = [s * k for k in range(120, 1200, 10) for s in (1, -1)]
 WINDOW = 60.0
@@ -219,9 +222,13 @@ def plant(t, sent, shift, size, turn, rng):
 
 
 def main(path, mode, which="first", *names):
-    exact = which == "exact"
+    exact = which in ("exact", "fixed")
     source, lags = (EXACT, np.arange(-2., 5)) if exact else (CLOCK, np.arange(-1, 3.1, .5))
     clicks = read(path, {x for p in source for x in p})
+    if which == "fixed":
+        tag, at, lost = SKIP
+        clicks[tag] = np.where(clicks[tag] > at, clicks[tag] + lost, clicks[tag])
+        source = {p: off + lost * (p[1] == "sw15_078d") for p, off in source.items()}
     if exact:
         clicks = {k: usual(t) for k, t in clicks.items()}
     pairs, ear = setup(source, clicks, exact)

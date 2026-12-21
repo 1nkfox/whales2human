@@ -120,7 +120,7 @@ Looking for coordination the score could miss, we asked afterwards if the listen
 The same runs show that **our clock for 091a/b was wrong**. They fix it five times at 2011.42 to 2011.48 s. The
 codas in the table give 2000.20 s, also during the same minutes, and the tag start times printed
 there differ by 2010 s. So the coda table is about 11.3 s off the click file on
-one of the two tags. We cannot tell on which. On 119a/b and 090a/b the two agree to
+one of the two tags. We cannot tell on which. (Later we could: [the click file is off, on 091a](#which-clock-is-off).) On 119a/b and 090a/b the two agree to
 0.1 s. The first run is therefore void for 091 and mixed on 119 and 090.
 
 ## Second run, frozen before its score
@@ -232,3 +232,20 @@ direction. The exception is 061a, at 7.1 s.
 
 This cannot tell which of the two tags has the wrong coda times. We report the first
 audio file and the later ones apart, because a slip can start at a file change.
+
+**Outcome.** Scored once from commit `4f09f364`. 091b fits best at −0.4 s, with 99% of
+resamples within 3 s of zero. 091a fits best at −12.4 s, with none within 3 s of zero
+and 52% within 3 s of −11.23 s. By the rule the click file is off on 091a and the coda
+times stand. The match on 091a at −11.23 s is .27, weaker than on the reference tags at
+zero (.44 to .87). Only 27 pauses come before the first file change, too few to tell.
+
+**After the score** we looked for the cause and found it. The sensor record of 091a
+skips 11.2 s at 6,431.8 s (`--missing`). The same search showed a skip on
+078c at 16,345.6 s, 9 to 15 s long depending on the fit. The clocks of 078a, b and c come from codas before it, those with
+078d from shared clicks after it. `next_click.py --score fixed` puts 11.23 s back on
+078c. That length is measured on 091a, on 078c it is only known to a few seconds. No
+verdict of the second run changes, with 9 to 16.5 s for timing and 9 or 14 s for position either.
+
+A second agent then answered the same question from the raw files with its own code and
+without our answer. It found the same tag, moment, size and sign, and a skip of 10 to 17 s
+on 078c. It also found that the codas of 091a and 091b fit the sensors of their own tags.
