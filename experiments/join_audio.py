@@ -61,6 +61,31 @@ def match(x, bank):
     return max(similarity(x, y) for y in bank)
 
 
+def masking(z, aa, bb):
+    """Post hoc. Does the usual channel relation leave energy unexplained?"""
+    def fft(x):
+        return np.fft.rfft(x * np.hanning(len(x))[:, None], axis=0)
+
+    def transfer(bank):
+        x, y = np.stack([fft(v) for v in bank]).transpose(2, 0, 1)
+        power = (abs(x)**2).sum(axis=0)
+        return (x.conj()*y).sum(axis=0) / (power + .001*power.max())
+
+    def rms(v, h):
+        x, y = fft(v).T
+        return np.sqrt(np.mean(np.fft.irfft(y - h*x)**2))
+
+    held = [transfer(aa[:i]+aa[i+1:]) for i in range(len(aa))]
+    pure = [rms(u, h) for u, h in zip(aa, held)]
+    print("B1 residual RMS, A min/max (PCM units)",
+          np.round([rms(z, transfer(aa)), min(pure), max(pure)], 3))
+    for scale in (1, .5):
+        errors = [rms(u + scale*np.pad(v, ((24, 24), (0, 0)))[i:i+120], h)
+                  for u, h in zip(aa, held) for v in bb for i in (0, 24, 48)]
+        print("Scale", scale, "above A range", sum(x > max(pure) for x in errors),
+              "/", len(errors))
+
+
 def inspect(root, rows, mapping, i, j):
     a, b = (rows[n-2] for n in (i, j))
     ta, tb = clicks(a), clicks(b)
@@ -107,6 +132,7 @@ def inspect(root, rows, mapping, i, j):
         print("Template choice", "A" if ca >= cb else "B")
     else:
         print("Unresolved")
+    masking(z, aa, bb)
 
 
 if __name__ == "__main__":

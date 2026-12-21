@@ -157,6 +157,7 @@ def extreme(group, starts, width):
     values = [(score(group, starts, move), sorted(move)) for move in assignments(group, width)]
     return min(values), max(values)
 
+
 def analyze(tag, rows, unsafe, rng, show):
     why, sums, cases = Counter(), Counter(), []
     panel = list(blocks(rows, unsafe, why))
@@ -299,6 +300,48 @@ def calibration(tags, calls, unsafe, beta=None):
     return beta
 
 
+def source_check(tags, rows, calls, unsafe):
+    """Post hoc only. The return's measured IPI is unavailable to a forecaster."""
+    from fractions import Fraction
+    from statistics import median
+
+    for tag in tags:
+        selected = [r for r in calls if r.tag == tag]
+        grid = 125 if tag in ("115b", "133b", "134a") else 120
+        medians = {}
+        for c in selected:
+            if c.line in unsafe:
+                continue
+            ticks = []
+            for j in range(1, 41):
+                x = Fraction(rows[c.line-2][f"IPI{j}"] or "0")
+                if x > 0 and x != 65535:
+                    value = Fraction(round(grid*x), grid)
+                    if abs(x-value) > Fraction(1, 100000):
+                        raise ValueError(f"Off-grid IPI on line {c.line}")
+                    ticks.append(value)
+            if len(ticks) >= 3:
+                medians[c.line] = median(ticks)
+        reference = [medians[c.line] for c in selected
+                     if c.focal == "1.0" and c.line in medians]
+        if len(reference) < 10:
+            print("IPI", tag, "insufficient wearer medians", len(reference))
+            continue
+        center = median(reference)
+        far = {i for i, x in medians.items() if abs(x-center) > Fraction(1, 10)}
+        for stable in (False, True):
+            cases = []
+            for _, _, starts, voices in blocks(selected, unsafe, Counter()):
+                for group in voices:
+                    kept = [b for b in group if b.line in far and (not stable or
+                            (b.previous in far and abs(medians[b.line] - medians[b.previous])
+                             <= Fraction(1, 20)))]
+                    score(kept, starts, cases=cases)
+            print("IPI", tag, "stable" if stable else "far", "n, changed, sum gain",
+                  len(cases), sum(0 < h < k for _, _, h, k, _ in cases),
+                  round(sum(case[-1] for case in cases), 7))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
@@ -306,12 +349,15 @@ if __name__ == "__main__":
     parser.add_argument("--calibrate", action="store_true", help="post hoc sensitivity (NumPy)")
     parser.add_argument("--panel", choices=("dev", "later", "both"), default="both")
     args = parser.parse_args()
-    calls, unsafe = inventory(read(args.root))
+    rows = read(args.root)
+    calls, unsafe = inventory(rows)
     print("S19A calls", len(calls), "unsafe", len(unsafe))
     if args.panel != "later":
         report(DEV, calls, unsafe, args.cases)
+        source_check(DEV, rows, calls, unsafe)
     if args.panel != "dev":
         report(LATER, calls, unsafe, args.cases)
+        source_check(LATER, rows, calls, unsafe)
     if args.calibrate:
         fitted = calibration(DEV, calls, unsafe)
         if args.panel != "dev":
