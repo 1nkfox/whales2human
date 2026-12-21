@@ -30,7 +30,7 @@ def unique(links):
 
 
 def earlier(a, ca, cb, full, guard):
-    # The B cutoff uses the retrospective full offset, never the target B mark.
+    # The full offset setting this coarse B cutoff can include the target pair.
     left = [u for u in ca if u.end < a.start-guard]
     right = [v for v in cb if v.end < a.start+full-guard]
     mid = clock(a.tag, cb[0].tag, left, right)
@@ -97,6 +97,7 @@ def build(root, details):
             return "disputed"
         p, q, fs = sensor(y)
         k, j, h = index(fs, b.end), index(fs, b.start), round(10*fs)
+        # Include the pre-onset comparison as well as the parent end windows.
         if j < h or k+h >= len(p) or not all(np.isfinite(z[j-h:k+h+1]).all() for z in (p, q)):
             return "coverage"
         clear = not any(abs(t-s) <= .010 for v in cb if v is not b
@@ -144,7 +145,7 @@ def build(root, details):
             assert np.isfinite(delta).all()
             err = pos-fixed["k"]
             dt = (time-b.end)*1000
-            row = dict(fixed, times=time, fs=fs, donors=(last[1:3], recent[1:3]),
+            row = dict(fixed, times=time, fs=fs, full=full, donors=(last[1:3], recent[1:3]),
                        err=err, dt=dt, movement=delta-fixed["y"], switch=not recent[3],
                        credits=np.array([r[3] for r in hist]),
                        hits=np.array([index(fs, a.end+r[4]) == fixed["k"] for r in hist]))
@@ -177,7 +178,8 @@ def timing(label, rows):
               "different sample", sum(err[:, 0] != err[:, 1]))
     rates = np.mean(hits, axis=0)
     print(label, len(rows), "equal date", *np.round(rates, 6), "gain", round(rates[0]-rates[1], 6))
-    if label != "main":
+    print(label, "pooled hits", *(np.array([r["err"] for r in rows]) == 0).sum(axis=0))
+    if label not in ("main", "guard30"):
         return
     for field in ("dt", "movement"):
         mae = [np.abs([r[field] for r in part]).mean(axis=0) for part in by_day.values()]
@@ -197,8 +199,9 @@ def timing(label, rows):
         for r in part:
             credit = r["credits"]
             k = (shifts[:, j]*len(credit)).astype(int)
-            ids = np.array([np.flatnonzero(np.roll(credit, i))[-1] for i in np.unique(k)])
-            picked = ids[np.searchsorted(np.unique(k), k)]
+            turns, ix = np.unique(k, return_inverse=True)
+            ids = np.array([np.flatnonzero(np.roll(credit, i))[-1] for i in turns])
+            picked = ids[ix]
             null[:, j] += r["hits"][picked]/len(part)
     score = null.mean(axis=1)
     print("rolls beaten tied better", sum(score < rates[0]-1e-12),
@@ -243,6 +246,7 @@ def phases(rows):
     """One common grid origin per recipient. The extrema are marginal by column."""
     period = 100_000_000
     result = []
+    by_day = groups(rows)
     for tag in sorted({r["pair"][1] for r in rows}):
         part = [r for r in rows if r["pair"][1] == tag]
         assert all(r["fs"] == 10 for r in part) and len(groups(part)) == 1
@@ -253,7 +257,7 @@ def phases(rows):
         assert np.array_equal(ticks[:, 0, 1:]-ticks[:, 0, :1], [r["err"] for r in part])
         hits = (ticks[:, :, 1:] == ticks[:, :, :1]).sum(axis=0)
         diff = (ticks[:, :, 1] != ticks[:, :, 2]).sum(axis=0)
-        weight = 1/(len(groups(rows))*len(groups(rows)[part[0]["date"]]))
+        weight = 1/(len(by_day)*len(by_day[part[0]["date"]]))
         scores = np.column_stack((diff, (hits[:, 0]-hits[:, 1])*weight,
                                   (hits[:, 1]-hits[:, 2])*weight))
         result.append([scores.min(axis=0), np.diff(edges) @ scores/period, scores.max(axis=0)])
@@ -266,6 +270,7 @@ def deletion(root, rows, longer):
     calls, _ = vm["load"](root)
     lookup = {r.row: r for group in calls.values() for r in group}
     counts = Counter()
+    changes = []
     for r in rows:
         a, b = lookup[r["row"]], lookup[r["b"]]
         left, right = calls[a.tag], calls[b.tag]
@@ -273,6 +278,7 @@ def deletion(root, rows, longer):
         if off is None:
             counts["no full"] += 1
             continue
+        changes.append(abs(r["full"]-off))
         mid, links = earlier(a, left, right, off, 3)
         directed = [z for z in links if z[3]]
         if not directed:
@@ -285,10 +291,12 @@ def deletion(root, rows, longer):
         for method, lag, err in zip(METHODS, (pair[0][-1], pair[1][-1], mid, off), r["err"]):
             counts[method] += int(index(r["fs"], a.end+lag) != r["k"]+err)
     print("deletion", dict(counts))
-    keys = {r["row"] for r in rows} & {r["row"] for r in longer}
+    print("full offset changes above 1 ns", sum(v > 1e-9 for v in changes),
+          "max ms", round(max(changes)*1000, 7))
+    keys = {(r["row"], r["b"]) for r in rows} & {(r["row"], r["b"]) for r in longer}
     for seconds, sample in ((3, rows), (30, longer)):
         print("common guard", seconds, len(keys), "hits",
-              *(np.array([r["err"] for r in sample if r["row"] in keys]) == 0).sum(axis=0))
+              *(np.array([r["err"] for r in sample if (r["row"], r["b"]) in keys]) == 0).sum(axis=0))
 
 
 def residual(label, rows):
