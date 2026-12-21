@@ -4229,3 +4229,125 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Later clicks across receivers
+
+[T-834](../theories/current/path-profile.md) · [plan](path-profile-plan.md)
+· [counts and checks](path-profile-audit.md)
+· [scorer](path_profile.py) · [independent recount](path_profile_check.py)
+· [extra channels](path_profile_witness.py).
+
+For arithmetic only, run `python3 -I experiments/path_profile_rows.py`
+with the standard library. It reads the [bottom case table](path-profile.csv)
+and gives each scoring date equal weight. One row per pair. Paths
+are local to a file. A1 times, median and both gaps use 50 kHz
+ticks. `alternative` substitutes waveform-supported candidates for
+verified returns. It is blank for unverified ones. The matching
+columns give credit (0, ½ or 1). `ref3` and `query3` denote level
+differences ≤3 dB. `within/local` and `third/third_db` compare
+shape and level using earlier A1 and A3 clicks. `same` compares
+the same pulses on A2 and `blank` uses earlier background.
+`past` requires all A2 reference windows before the first A1 query.
+`fresh` keeps disjoint histories, `strict` tightens arrival times,
+`ordered` requires A before B at every sensor and `one` a unique A.
+`clipped` counts windows near full scale, `uneven` marks B already
+off pace and `hidden` a possible earlier return in a scored gap.
+`repeated` counts A2 and A3 flags. `flag`, `own`, `loud` add .10 to `base` for changes in
+A shape, B shape and A level respectively. The development-only
+`extra` line substitutes just the two pulses independently supported
+on B2 or C.
+
+For raw verification, use an external D with about 9 GB free. Tested
+with Python 3.12.16 and libsndfile 1.2.2. Run from the checkout root.
+
+### One-file check
+
+This part needs just the channel layout and one 293 MB FLAC.
+It checks the times directly without the tracker. The two local
+matches on A should be unchanged. B's first gap should go from
+1,480.06 to 729.48 ms. The peak ratio on A2 is 5.1867 and B2's
+time error is +0.28 ms. Expect joint fits `[1, 0, 1, 1, 1, 1]`
+and 1,635 of 3,375 clock settings fitting all six peaks.
+
+```sh
+D="$HOME/whales2human-inputs/T834"
+mkdir -p "$D"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.2.6 scipy==1.15.3 soundfile==0.13.1 xlrd==2.0.2
+export OPENBLAS_NUM_THREADS=1
+base=https://libdrive.ethz.ch/public.php/dav/files/teraP2NGnZWWSAi/BottomHydrophones
+curl -fLsS --retry 3 "$base/channels.yaml" -o "$D/channels.yaml" || exit 1
+f=2023-12-19--22-00-00.flac
+curl -fLsS --retry 3 -C - "$base/flac/$f" -o "$D/$f" || exit 1
+"$P" -I experiments/path_profile_check.py "$D" --example
+```
+
+### All comparisons
+
+Continue in the same shell. For the tag check place the [14 original files](sensor-shape.sha256)
+from [S04](../SOURCES.md#s04-may-recordings) directly in D as in
+[Spectra across receivers](#spectra-across-receivers). Keep the three
+extra b recordings. For the optional `--day` check put all
+[18 sw140 sheets](inputs.sha256) in D too, with no S04 subfolder.
+Four are already present. No manual matching. Fetch the WAV and both CSVs
+from [S87M](../SOURCES.md#s87m-norway-annotations), and bottom FLACs
+from [S09](../SOURCES.md#s09-whalesonic). Use original bytes throughout.
+
+```sh
+# Put the S04 files in D before running the tag check.
+"$P" -I experiments/path_profile.py "$D" tags
+"$P" -I experiments/path_profile_check.py "$D"
+# Optional timing check across 21 sheets, 25 links and 19 unique
+"$P" -I experiments/path_profile_check.py "$D" --day
+url=https://zenodo.org/api/records/24194869/files
+for f in 2023-12-19--22-10-13--fully_annotated_clip.wav annotated_no_orca_clicks.csv annotated_with_orca_clicks.csv; do
+  curl -fLsS --retry 3 "$url/$f/content" -o "$D/$f" || exit 1
+done
+"$P" -I experiments/path_profile.py "$D" buoy --details
+url="$base/flac"
+for f in 2023-12-19--22-10-00.flac 2023-12-21--22-00-00.flac; do
+  curl -fLsS --retry 3 -C - "$url/$f" -o "$D/$f" || exit 1
+done
+while read -r hash f; do
+  curl -fLsS --retry 3 -C - "$url/$f" -o "$D/$f" || exit 1
+done < experiments/path-profile.sha256
+for split in dev reserve; do
+  "$P" -I experiments/path_profile.py "$D" "$split" --details > "$D/$split.txt" || exit 1
+  "$P" -I experiments/path_profile_check.py "$D" "$D/$split.txt" || exit 1
+done
+"$P" -I experiments/path_profile_witness.py "$D" "$D/dev.txt"
+"$P" -I experiments/path_profile_witness.py "$D" "$D/dev.txt" --competition
+"$P" -I experiments/path_profile_check.py "$D" "$D/dev.txt" --extra
+"$P" -I experiments/path_profile_rows.py --export "$D/dev.txt" "$D/reserve.txt" "$D/replay.csv"
+"$P" -I -c 'import pathlib, sys; assert pathlib.Path(sys.argv[1]).read_text() == pathlib.Path("experiments/path-profile.csv").read_text()' "$D/replay.csv"
+```
+
+The `dev` run includes `tags` and `buoy`. The `reserve` run only
+needs the [19 listed FLACs](path-profile.sha256). The other checks
+use [development hashes](bottom-pressure.sha256), [WAV and CSV
+hashes](close-lead.sha256) and the S04 manifest above. The output
+for every bottom pair begins with `trial` and JSON. Read `ticks`
+as A1, A2, A3 at 50 kHz from file start, four A then four B marks
+on each. Multiply by four to reach the raw samples. `follow` is
+optional. Buoy rows use 100 kHz ticks from WAV start. Keep log files
+in UTF-8 for the checker. With interrupted downloads resume the
+unfinished FLAC with the same curl command and verify the hash.
+
+Expect 2/4 tag matches versus 4/4 for louder focal and 12/13
+buoy matches vs 11/13 by level. On development expect 48/64
+vs 55/64 with equal-date Brier .17750 vs .18339 on 49 returns.
+The extra checks should give hits at B2 tick 28275114 and C
+tick 2720322, with 0 and 2 other qualifying positions out of
+80 respectively. On C expect zero nominal joint fits and
+38 clock settings fitting all six peaks. Expect three single-peak
+insertions with the same next A click. Only at B tick 28286776 is the stronger peak part
+of A's next triple.
+
+For reserve expect 41 pairs on seven dates. Profile, level and
+combined score 31, 31 and 37. Only Dec 7 has ≥10. Of 31 returns,
+4/7 flagged and 8/24 unflagged gaps break pace. Expect Brier
+.20193 with A vs .23122 baseline and .24664 with B. The sampled
+upper tail is .1756. The table replay counts every within-file
+shift, including zero and ties, giving 120/672 (reserve) and
+257/4,095 (development).

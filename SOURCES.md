@@ -159,6 +159,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @Takexito · [#189](https://github.com/DenisSergeevitch/whales2human/pull/189) | [T-189 time precision and S05 scope](theories/failed/identity-reply.md#time-precision-and-ties) | Post hoc review correction. Same [S19A](#s19a-retagged-deployment) and [S05](#s05-birth-encounter) columns as above. End times are recomputed with `math.fsum` and rounded to 1 ns. S05 `SegmentWhale` is used only for an annotation-consistency check, not as speaker identity, following open PR [#159](https://github.com/DenisSergeevitch/whales2human/pull/159). No new external material. No source rows redistributed. |
 | 2026-12-20 | @Takexito · [#403](https://github.com/DenisSergeevitch/whales2human/pull/403) | [T-403 Size and reply](theories/failed/size-reply.md) | Reuse [S19A](#s19a-retagged-deployment) on all 23 tag views (Tag, REC, TsTo, nClicks, ICI1–ICI40, IPI1–IPI40, Focal, codaNUM2018) to rebuild cues, wearer starts, histories and cross-view duplicate flags; `Name`, `Whale` and the prepared pair columns are not used. Reuse only the `Date` column of [S01](#s01-dominica-dialogues) `DominicaCodas.csv`, joined by codaNUM2018, to date each tag. New citation of [S91G](#s91g-pulse-interval-size) for the relation between pulse interval and body length; no data from it. Revised after review: `nClicks` against the 40 stored ICI columns marks incomplete gap vectors, and IPI strings are read exactly on their 1/120 ms (1/125 ms on sw115b, sw133b, sw134a) grid; `Duration` is not used. Second review: a non-reply now needs another S19A coda (any role, same Tag and REC) starting within 30 s after the 3 s horizon, and S19A wearer rows flagged as cross-view duplicates are left out of the wearer IPI. No new data or external material in either revision. No tables redistributed; aggregate counts and row numbers only. |
 | 2026-12-20 | @Takexito · [#297](https://github.com/DenisSergeevitch/whales2human/pull/297) | [T-297](theories/current/pair-range.md) | Reuse [S01](#s01-dominica-dialogues) dialogue rows (REC, nClicks, ICIs, Whale, TsTo) to link codas between same-day tags and fit arrival-time differences. Reuse S01 `DominicaCodas.csv` Date via [S19A](#s19a-retagged-deployment) codaNUM2018, matched on REC, TsTo and nClicks, for recording dates only. Reuse [S06](#s06-depth-and-posture) v2 depth `p` at 10 Hz for 078a, 078c, 090a, 090b, 119a and 119b, and add 091a and 091b from the same archive (checksums in `experiments/pair-range.sha256`), for vertical separation only. No source rows, audio or sensor traces distributed. The post-review single-source fixture in `--selftest` is synthetic and uses no external material. |
+| 2026-12-21 | @Waland2 · [#834](https://github.com/DenisSergeevitch/whales2human/pull/834) | [T-834](theories/current/path-profile.md) | [S04](#s04-may-recordings) opposite-credit tag pairs from #202 and 21 worksheets for timing, [S06](#s06-depth-and-posture) array inventory only, [S87M](#s87m-norway-annotations) marked WAV and both CSVs from #87, [S09](#s09-whalesonic) three development files from #70 and [19 reserved files](experiments/path-profile.sha256). Match later clicks by pulse profile versus level, test the next gap and audit competing arrivals with C and B1–B3. [S164F](#s164f-double-deployments) and [S160W](#s160w-norway-2019-paired-tags) deployment and file listings for a future check only. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -298,6 +299,33 @@ For [T02](theories/current/array-pace.md) we used the archive’s recording over
 [T02](theories/current/bottom-pressure.md) uses [ten bottom FLAC files](experiments/bottom-pressure.sha256) from nine dates and the simultaneous 19 December 2023 buoy file `2023-12-19--21-55-13--01-42-19.hdf5` (SHA-256 `7b5d85bd830bd8f319fc897bfac1aa5ef3e458f15f73628a507adff4d34ce254`). [Buoy slices and channel layout hashes](experiments/bottom_buoys.py). We selected the original periods with `Recordings/recording_overview.xlsx` (SHA-256 `813576277097ad2489b29be07b93de081e599902fb86f7b4f4fd67e232e7726d`) and used archive timing documentation. The [plan](experiments/bottom-pressure-plan.md) lists excerpt times. Filtered peaks, path assignments, levels relative to recent history, timing and forecast comparisons are our calculations. No coordinates or recordings included.
 
 [T-202](theories/failed/sensor-shape.md) takes A1–A3 in the same [bottom files](experiments/bottom-pressure.sha256) starting at 22:00 UTC on 19 and 21 December 2023, from seconds 300 and 0 respectively. We reuse the [#70 detector](experiments/bottom_pressure.py) for timing and remeasure spectral shape from raw 200 kHz samples, counting each pair once. No waveform or location data included.
+
+[T-834](theories/current/path-profile.md) reuses the overview, [timing guide](https://libdrive.ethz.ch/public.php/dav/files/teraP2NGnZWWSAi/WhaleSonic_Data_README.md)
+(SHA-256 `89091c83de1c879d71f7f0b4526c9e43da6f840508d0c6c620d91b113b8bd526`)
+and [development files](experiments/bottom-pressure.sha256) from
+T02, 19 December 2023 at 22:00 and 22:10 UTC and 21 December at
+22:00. Start at seconds 300, 0 and 0 respectively. Also use
+[19 full ten-minute files](experiments/path-profile.sha256).
+Use A1–A3 for delays, profiles, level and returns, C and B1–B3 for
+separate timing and travel checks. The [channel layout](https://libdrive.ethz.ch/public.php/dav/files/teraP2NGnZWWSAi/BottomHydrophones/channels.yaml)
+has SHA-256 `3b9e4a5b7bb103950e2899683c5d6cd2cb69a518d9dfeb36ef705570c1d82744`.
+Take 1,469 m/s as the nominal A triangle calibration from
+[bottom metadata](https://libdrive.ethz.ch/public.php/dav/files/teraP2NGnZWWSAi/BottomHydrophones/bottom_hydrophones.yaml),
+SHA-256 `7bb04fd3759ca1def67baaa49d4bcc43a0a41756ec34e595145c6fff6bf43e4a`.
+On [S87M](#s87m-norway-annotations) use [#87's original WAV and
+CSVs](experiments/close-lead.sha256) for the overlapping species
+check. The tag comparison reuses [S04](#s04-may-recordings) and
+[#202's fourteen files](experiments/sensor-shape.sha256).
+Recheck rival links with all 21 sw140 worksheets, the union with
+[the original inventory](experiments/inputs.sha256), following [#787's audit](https://github.com/Waland2/whales2human/blob/95a0c44073962e3de1c99c950e38ee2174cb9426/theories/failed/focal-band.md#can-the-same-coda-vote-twice).
+Check only the [S06](#s06-depth-and-posture)
+[v2 filenames](https://data.mendeley.com/public-api/datasets/msvscjgtfp/files?folder_id=root&version=2)
+for simultaneous coverage. SHA-256 of the 57 sorted UTF-8 filenames,
+one LF after each, is `c73b9451ca47f12f71630897ba7f9a03e5ee72cecbf69081ca17787dd44e522a`.
+Check [S164F](#s164f-double-deployments) Tables 3.4, 3.5, 3.8,
+3.12 and [S160W](#s160w-norway-2019-paired-tags) repository
+inventory for an unscored field lead. No raw audio, annotations
+or positions distributed.
 
 ## S10 Crow study
 
