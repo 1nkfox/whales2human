@@ -98,3 +98,30 @@ Each date must meet the original floor for a transfer verdict. Repeat
 the checks above, rebuilding training as well as test data for clock and
 reflection challenges. Run both scripts with an additional
 `--earlier /path/to/Manuscript_mtab_etab.Rd`.
+
+## Additional tag on 12 September 2019
+
+Follow-up after [both original scores](https://github.com/storozhukkk/whales2human/commit/aff428e7b7686fda13a515c1ad178cfd772bd31d).
+I checked archive coverage and read other tests, including
+[#333](https://github.com/DenisSergeevitch/whales2human/pull/333)
+and [#401](https://github.com/DenisSergeevitch/whales2human/pull/401).
+I have not scored the new pairs. The [cruise report](../SOURCES.md#s164f-double-deployments)
+lists three wearers in CEE09. The study kept 235 baseline minutes on
+255d despite a reported pressure sensor failure. Test 255b with 255d
+and 255c with 255d, each in both directions. Exclude the second tag
+on b's whale and 254a from a different experiment.
+
+Use the original 2019 rule, masks, score and controls above. Fit on
+experiments 1, 3 and 9 only. Keep all of experiment 8 out, including
+the original b/c pair. Report each pair separately with no pooling.
+Count shared B boundaries across pairs and show the score after
+removing any shared with the other two pairings. A common boundary
+can have different target bands. Regardless of row counts this is
+one previously used date, so it cannot clear the three-group gate.
+
+For sensor sensitivity, separately withhold the final 30 and 60 minutes
+of 255d's retained baseline, including any history or follow-up needing
+one of those rows. The first cut follows #333. The second tests a wider
+margin. Neither can certify when the fault started. Keep the full-mask
+result even if it disagrees with both. Run scorer and checker with
+`--third-tag 255b` then `--third-tag 255c`, keeping details separate.
