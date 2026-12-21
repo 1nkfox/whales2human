@@ -4229,3 +4229,29 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## T-798 · Earlier depth
+
+[Result](../theories/failed/depth-trail.md) · [plan](depth-trail-plan.md)
+· [diagnostics](depth-trail-audit.md). Follow [#210 input setup](#recipient-sex)
+for D, including all eight MAT files, both CSVs and the fixed Table 1
+roster. No new manual labels. The selector checks [hashes](inputs.sha256)
+and [additional pins](recipient_sex.py). Tested with Python 3.14,
+NumPy 2.5.5 and SciPy 1.18.1. From repository root
+
+```sh
+R=$(mktemp -d)
+python3 -I experiments/depth_trail.py "$D" > "$R/dev"
+python3 -I experiments/depth_trail.py "$D" --spent > "$R/april"
+python3 -I experiments/depth_trail_check.py "$D" "$R/dev" "$R/april" > "$R/check"
+grep '^verified' "$R/check"
+python3 -I experiments/depth_trail_weight.py "$R/dev" "$R/april"
+```
+
+Expect 13, 1, 48 and 22 verified rows. Development error 0.351 to
+0.516 m, separate 1.004 to 1.649 m. The secondary fitted weight
+0.005516 gives 1.030 m separately. Trial lines list tags, S01 lines,
+onset indices, pulse support, even, prior approach and five-click
+flags, target, onset depth, history, hold, linear and actual depths.
+Summary columns give count, updates, wins, losses then errors in
+report order. The check prints both absolute misses by source lines.
