@@ -159,7 +159,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @Takexito · [#189](https://github.com/DenisSergeevitch/whales2human/pull/189) | [T-189 time precision and S05 scope](theories/failed/identity-reply.md#time-precision-and-ties) | Post hoc review correction. Same [S19A](#s19a-retagged-deployment) and [S05](#s05-birth-encounter) columns as above. End times are recomputed with `math.fsum` and rounded to 1 ns. S05 `SegmentWhale` is used only for an annotation-consistency check, not as speaker identity, following open PR [#159](https://github.com/DenisSergeevitch/whales2human/pull/159). No new external material. No source rows redistributed. |
 | 2026-12-20 | @Takexito · [#403](https://github.com/DenisSergeevitch/whales2human/pull/403) | [T-403 Size and reply](theories/failed/size-reply.md) | Reuse [S19A](#s19a-retagged-deployment) on all 23 tag views (Tag, REC, TsTo, nClicks, ICI1–ICI40, IPI1–IPI40, Focal, codaNUM2018) to rebuild cues, wearer starts, histories and cross-view duplicate flags; `Name`, `Whale` and the prepared pair columns are not used. Reuse only the `Date` column of [S01](#s01-dominica-dialogues) `DominicaCodas.csv`, joined by codaNUM2018, to date each tag. New citation of [S91G](#s91g-pulse-interval-size) for the relation between pulse interval and body length; no data from it. Revised after review: `nClicks` against the 40 stored ICI columns marks incomplete gap vectors, and IPI strings are read exactly on their 1/120 ms (1/125 ms on sw115b, sw133b, sw134a) grid; `Duration` is not used. Second review: a non-reply now needs another S19A coda (any role, same Tag and REC) starting within 30 s after the 3 s horizon, and S19A wearer rows flagged as cross-view duplicates are left out of the wearer IPI. No new data or external material in either revision. No tables redistributed; aggregate counts and row numbers only. |
 | 2026-12-20 | @Takexito · [#297](https://github.com/DenisSergeevitch/whales2human/pull/297) | [T-297](theories/current/pair-range.md) | Reuse [S01](#s01-dominica-dialogues) dialogue rows (REC, nClicks, ICIs, Whale, TsTo) to link codas between same-day tags and fit arrival-time differences. Reuse S01 `DominicaCodas.csv` Date via [S19A](#s19a-retagged-deployment) codaNUM2018, matched on REC, TsTo and nClicks, for recording dates only. Reuse [S06](#s06-depth-and-posture) v2 depth `p` at 10 Hz for 078a, 078c, 090a, 090b, 119a and 119b, and add 091a and 091b from the same archive (checksums in `experiments/pair-range.sha256`), for vertical separation only. No source rows, audio or sensor traces distributed. The post-review single-source fixture in `--selftest` is synthetic and uses no external material. |
-| 2026-12-21 | @weals-theater · [#506](https://github.com/DenisSergeevitch/whales2human/pull/506) | [T-506](theories/current/rhythm-return.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) and Assayag et al. [S19A](#s19a-retagged-deployment) REC, Whale, TsTo, nClicks, ICIs and Duration for returns and interval checks on the 13 single-tag streams of PR 131. Other S01 tags for clock matching only. Shared DSWP recordings plus S19A sw103a. Inspect [S07](#s07-wham-clips) and [S506M](#s506m-mauritius-transcripts) for coverage only. No data redistributed. |
+| 2026-12-21 | @weals-theater · [#506](https://github.com/DenisSergeevitch/whales2human/pull/506) | [T-506](theories/current/rhythm-return.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) and Assayag et al. [S19A](#s19a-retagged-deployment) REC, Whale, TsTo, nClicks, ICIs and Duration for returns and interval checks on the 13 single-tag streams of PR 131. Other S01 tags for clock matching only. Shared DSWP recordings plus S19A sw103a. Check [S506M](#s506m-mauritius-transcripts) for coverage. Trace marks, pulse intervals and two controls to [S81A](#s81a-april-annotations). Check [S196T](#s196t-tag-inventory) for rate sensitivity. Search all 1,501 [S07](#s07-wham-clips) clips and two [S506E](#s506e-public-audio-examples) examples for timing candidates using [#81](theories/current/two-tag-order.md#can-we-check-the-first-click-on-audio). No data redistributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1068,7 +1068,7 @@ The snapshot's [MIT file](https://github.com/neurogen-dev/whale-coda-translator/
 
 ## S81A April annotations
 
-**Shane Gero and the Dominica Sperm Whale Project**. [Shane_Annotations.xlsx](https://drive.google.com/file/d/1inSyh4nKBb7OMDxmoIfLDGprkYoWH37f/view), 2014–2016 tag annotations, workbook dated December 2023. Distributed through the [2014–2016 tag folder](https://drive.google.com/drive/folders/1eEm_6zgBSoBSdwH_q1H4RH_prN5t6eAp) of [Gubnitsky et al.](#s04-may-recordings). SHA-256 `88f7651e170b5d067a11f1508b5aa2054669d64722a937ded53b099998f5918d`. [T02](theories/current/two-tag-order.md#what-survives-without-a-waveform) reads AllCodas rows 2693, 2705, 2764 and 2775, header included. Compare codaNUM2018, REC, TsTo, nClicks, ICI1–4 and IPI1–5 to the same April recordings in [S01](#s01-dominica-dialogues) and [S19A](#s19a-retagged-deployment). No separate workbook license identified. Link only. [S01 authors report restricted raw audio access](https://www.nature.com/articles/s41467-024-47221-8#data-availability).
+**Shane Gero and the Dominica Sperm Whale Project**. [Shane_Annotations.xlsx](https://drive.google.com/file/d/1inSyh4nKBb7OMDxmoIfLDGprkYoWH37f/view), 2014–2016 tag annotations, workbook dated December 2023. Distributed through the [2014–2016 tag folder](https://drive.google.com/drive/folders/1eEm_6zgBSoBSdwH_q1H4RH_prN5t6eAp) of [Gubnitsky et al.](#s04-may-recordings). SHA-256 `88f7651e170b5d067a11f1508b5aa2054669d64722a937ded53b099998f5918d`. [T02](theories/current/two-tag-order.md#what-survives-without-a-waveform) reads AllCodas rows 2693, 2705, 2764 and 2775, header included. Compare codaNUM2018, REC, TsTo, nClicks, ICI1–4 and IPI1–5 to the same April recordings in [S01](#s01-dominica-dialogues) and [S19A](#s19a-retagged-deployment). No separate workbook license identified. Link only. [The S01 data statement](https://www.nature.com/articles/s41467-024-47221-8#data-availability) points to GitHub. The pinned release supplies the dialogue table. We found no original sw061b audio file there.
 
 ## S81O Coda overlap study
 
@@ -1095,6 +1095,21 @@ channel prevents assigning each sequence to a caller.
 [T-506](theories/current/rhythm-return.md) checked coverage only on
 21 December 2026. No separate reuse terms identified. No transcripts
 or other content redistributed.
+
+## S506E Public audio examples
+
+**Guy Gubnitsky and Project CETI**, 2025 repository snapshots.
+[T-506](theories/current/rhythm-return.md#where-is-the-disputed-mark)
+tested two additional files for the same sequence of peaks as in
+[S07](#s07-wham-clips). No deployment clock identified. Collection
+credits for these particular excerpts and separate reuse terms could
+not be verified. Links only. No sound or external code redistributed.
+
+* [Coda-detector near-field example](https://github.com/Project-CETI/Coda-detector/blob/9974e04c0ababe93086583cfce512c27beac28d9/Data/Near-field/Near_field_audioclip.flac)
+  (60 kHz mono). SHA-256 `04e75c4331cd52ff1dc3bf1b1ea9f1b675256dcac246c95d89f0b04cb4209636`.
+  See also the detection study credited under [S04](#s04-may-recordings).
+* [Click-separator example](https://github.com/Project-CETI/Click-separator/blob/8aee41a51bc997fde1e4ffef2fc5c815eab2639a/Audio/Clicks_example.wav)
+  (96 kHz mono). SHA-256 `8b097aaf1a3b674213e5e3e44f4ec9351305e60e0fc79ba5f0de5f2df63f6043`.
 
 ## Adding credit
 

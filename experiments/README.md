@@ -4260,3 +4260,50 @@ With `--details`, `target` lists candidate runs by date and length,
 in distance to the initial span and reduction in forecast error.
 `extra gap` gives S01 and S19A lines, interval position and times in
 microseconds. Header = line 1 in both inputs. No manual scoring.
+
+### Trace the disputed opening
+
+[T-506 measurement audit](../theories/current/rhythm-return.md#where-is-the-disputed-mark) ·
+[source plan](rhythm-source-plan.md) · [additional checks](rhythm-source-followup.md).
+Use the S01 and S19A files from the section above. The workbook
+check alone needs openpyxl. For the complete search run from the
+repository root with a fresh temporary directory for the audio.
+Tested on Python 3.14.6. The WAV extraction and verification use
+[the existing reader](recipient/clips.py). The audio script reuses
+[#81](two_tag_audio.py), whose imports include the May sheet reader.
+
+~~~sh
+set -eu
+W=$(mktemp -d)
+python3 -m venv "$W/env"
+P="$W/env/bin/python"
+"$P" -m pip install openpyxl==3.1.5 numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0 xlrd==2.0.2 pyarrow==26.0.1
+mkdir -p "$D/S04" "$W/examples"
+curl -fLsS 'https://drive.usercontent.google.com/download?id=1inSyh4nKBb7OMDxmoIfLDGprkYoWH37f&export=download&confirm=t' -o "$D/S04/Shane_Annotations.xlsx"
+"$P" -IB experiments/rhythm_source.py "$D"
+mkdir "$W/S01"
+cp "$D/S01/sperm-whale-dialogues.csv" "$W/S01/"
+for i in 0 1
+do
+    curl -fLsS "https://huggingface.co/api/datasets/orrp/DSWP/parquet/default/train/$i.parquet" -o "$W/$i.parquet"
+done
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/Coda-detector/9974e04c0ababe93086583cfce512c27beac28d9/Data/Near-field/Near_field_audioclip.flac -o "$W/examples/Near_field_audioclip.flac"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/Click-separator/8aee41a51bc997fde1e4ffef2fc5c815eab2639a/Audio/Clicks_example.wav -o "$W/examples/Clicks_example.wav"
+"$P" -IB experiments/rhythm_audio.py "$W" --unpack --examples --details
+~~~
+
+For a repeat with the same files omit `--unpack`. If the Parquet
+packaging changes, put the original numbered WAVs from the pinned
+[S07 release](../SOURCES.md#s07-wham-clips) under `$W/wav` instead.
+Omit `--examples` to skip the two extra files. No listening decisions
+enter the scores. Verify these outputs.
+
+* 23 workbook joins, zero failures. The 21 extra intervals are all
+  shorter than one sample at both rates. Equal positive IPIs at 21/21
+  extra gaps and 10/103 other gaps.
+* Lines ending in three counts give distinct files, file/channel pairs
+  and candidate offsets. For 120 kHz at ±0.15 ms expect 7/9/9 outer
+  and 0/0/0 five-mark matches. For all rates expect 53/90/190 and
+  13/18/22. Tight hits list one-based channels and zero-based frames.
+  The ungated stereo check gives 0, 1 and 2 two-channel files for
+  actual, reversed and delayed patterns.

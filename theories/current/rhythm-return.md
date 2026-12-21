@@ -8,7 +8,9 @@ after 6 of 8 marked returns of B in development and 1 of 4 on the
 later dates. We needed at least ten development returns and ten
 matched pairs. Only three pairs qualified, all on one day. On six
 histories shared across two tables, **a single difference in how the
-clicks are counted changes which forecast wins**.
+clicks are counted changes which forecast wins**. The [source check](#where-is-the-disputed-mark)
+traces the extra interval to the earlier workbook. No recording
+could be verified for this specific opening.
 
 [Plan before scoring](../../experiments/rhythm-return-plan.md) ·
 [Subsequent diagnostics](../../experiments/rhythm-return-checks.md) ·
@@ -151,6 +153,99 @@ All four later gains are unchanged. The additional S19A date,
 2016-04-12, supplies **one** strict re-entry (3155–3159, gain
 +.052029), with no comparable N run. It is a different date
 from S01, previously studied here. It cannot settle the question.
+
+## Where is the disputed mark?
+
+**The interval is already in the December 2023 workbook. The
+physical click count is unresolved.** Following [@siriusfreak's
+review of 71891f21](https://github.com/DenisSergeevitch/whales2human/pull/506#pullrequestreview-6436924047),
+we [planned a source check](https://github.com/weals-theater/whales2human/commit/a64cd3e514a413bbacf71db4f0a7d2c7f9168683)
+on the earlier **reference** for target 896/886. The original
+forecasts, exclusions and support requirements above stay fixed.
+
+On 2 March 2015 the same start on tag sw061b appears at local
+TsTo 17270.7088 s in three related records. Row numbers include
+the header. The first gap agrees at 98.9079 ms.
+
+| Record | Locator | Marks | Time from first to third mark |
+| --- | --- | ---: | ---: |
+| [Sharma et al. S01](../../SOURCES.md#s01-dominica-dialogues) | 893, sw061b003 | 5 | 188.6727 ms |
+| [Assayag et al. S19A](../../SOURCES.md#s19a-retagged-deployment) | 883, sw061b00 | 6 | 98.9093 ms |
+| [Gero and DSWP S81A](../../SOURCES.md#s81a-april-annotations) | AllCodas 901, codaNUM2018 5830 | 6 | 98.9093 ms |
+
+Cell **F901** stores the second gap as 1.40000338 µs to the
+precision of S19A. The neighbouring S01 calls 892 and 894 match
+AllCodas 886 and 902 and S19A 882 and 884, with five marks each.
+This rules out the extra interval first appearing in the retagged
+CSV. The workbook cannot tell us how the marks were made.
+
+All 21 previously identified single insertions have a unique workbook
+match, including the intervals, durations and within-click pulse
+spacings (IPI). The extra intervals range from 0.20 to 6.20 µs.
+Related work [#169](https://github.com/DenisSergeevitch/whales2human/pull/169)
+flagged sub-sample gaps in a different selection. At the 120 kHz
+rate reported in S01, one sample spans 8.33 µs and the disputed
+interval spans **0.168 sample**. Even at 125 kHz, the other rate
+reported across deployments in [S196T](../../SOURCES.md#s196t-tag-inventory),
+it spans 0.175 sample. It cannot be the difference between two
+distinct integer sample indices on one such channel. Fractional
+time estimates, repeated marks and different arrivals remain possible.
+
+In a [follow-up](https://github.com/weals-theater/whales2human/commit/0c6c6b8c6a34bcf333c2e4640742a049f082db1d),
+the two marks bounding every extra gap shared the same positive
+IPI (21/21). So did 10/103 other adjacent pairs in the same rows,
+including the very next pair in row 901. These comparisons reuse
+marks and do not establish duplication.
+
+### Could we locate the waveform?
+
+The public [2014–2016 folder](https://drive.google.com/drive/folders/1eEm_6zgBSoBSdwH_q1H4RH_prN5t6eAp)
+supplied the workbook. We found no file with a verified mapping to
+this time there or in the pinned S01 and S19A releases.
+[WhAM S07](../../SOURCES.md#s07-wham-clips) lacks per-file deployment
+labels. We searched all 1,501 WAVs, 2,634 channels, using the
+[peak detector from #81](../current/two-tag-order.md#can-we-check-the-first-click-on-audio).
+At every eligible first peak we looked for S01 marks 3–5, then
+checked mark 2 separately. This searches for the surrounding
+rhythm. A detector with 1 ms peak suppression cannot resolve
+a 1.4 µs gap. Reversing the gaps or delaying marks 3–5 by 30 ms
+tests accidental matches. Counts are files, some overlapping.
+
+| Files and tolerance | Marks 1,3,4,5 | All five | Reversed, five | Delayed, five |
+| --- | ---: | ---: | ---: | ---: |
+| 219 stereo 120 kHz, ±0.15 ms | 7 | 0 | 3 | 0 |
+| Same, ±1 ms | 169 | 106 | 116 | 115 |
+| All formats, ±0.15 ms | 53 | 13 | 19 | 14 |
+| All formats, ±1 ms | 472 | 267 | 283 | 271 |
+
+Both positive controls (rows 56 and 58 in clips 1258 and 1260)
+matched near 0.5 s on both channels. All 13 tight five-mark hits
+were at 48 kHz. Of 22 offsets, only clip 510 channel 2 at frame
+90497 covered all of the preceding five marks. It matched zero.
+None covered the next series. No file length matched duration plus
+one second within two samples. Cropping can differ.
+
+Without the amplitude threshold 77 stereo 120 kHz files fit on at
+least one channel at ±0.15 ms. Requiring both with first peaks
+within 1 ms left zero, versus one reversed and two delayed.
+Neither [Project CETI example](../../SOURCES.md#s506e-public-audio-examples)
+matched all five at either tolerance. Quiet clicks, different onset
+choices or partial coverage could defeat retrieval. We cannot
+identify a source clip from these hits or conclude the click was absent.
+An independent workbook XML read and a separate peak search reproduced
+the counts. [Commands and checksums](../../experiments/README.md#trace-the-disputed-opening).
+
+**Decisive evidence still needed.** For sw061b, request the native
+stereo samples covering **[17266, 17278) s on the tag clock**, the
+REC/TsTo-to-frame mapping including gaps and corrections, native
+sample rate and original channel-specific annotation picks with any
+interpolation or rounding rules. This window includes both neighbours.
+The disputed region is about 98.91 ms after the first mark. Do not
+interpret TsTo as UTC or seconds into file 003. A blind inspection
+should separate within-click pulses and echoes before judging an
+additional emission. See [S196T](../../SOURCES.md#s196t-tag-inventory) for the deployment
+and data request route. Availability of these exact samples is unknown.
+No source audio has been redistributed.
 
 ## Scope and next evidence
 
