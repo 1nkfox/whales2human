@@ -110,7 +110,7 @@ The maintainer asked the plan's owner, before scoring, to leave both copies of d
 
 - The identified-listener test the plan describes cannot be run on these tags. Paired tags rarely give two-way anchors, double credits are common where they do, and the clock metadata has hour errors.
 - The one usable pair is either two whales within about 4.6 m of each other or one source credited to both tags. With 9.5 expected starts, it is far too small to test holding back.
-- The post-coda shortage therefore still rests on single tags with unidentified other voices, in the open PRs [T-465](https://github.com/DenisSergeevitch/whales2human/pull/465), [T-516](https://github.com/DenisSergeevitch/whales2human/pull/516) and [T-929](https://github.com/DenisSergeevitch/whales2human/pull/929).
+- The post-coda shortage therefore still rests on single tags with unidentified other voices, in the open PRs [T-465](https://github.com/DenisSergeevitch/whales2human/pull/465), [T-516](https://github.com/DenisSergeevitch/whales2human/pull/516), [T-738](https://github.com/DenisSergeevitch/whales2human/pull/738) and [T-929](https://github.com/DenisSergeevitch/whales2human/pull/929). It also rests on remote recordings whose listeners are inferred from pulse intervals: open PR [#1056](https://github.com/DenisSergeevitch/whales2human/pull/1056), supported under the frozen rule (HR 0.44, 0.23–0.83) but fragile post hoc. Neither identifies caller and listener independently.
 
 ## Next test
 
