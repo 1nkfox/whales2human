@@ -131,3 +131,21 @@ and trailing change. Keep earlier and later scores separate and report
 the combined equal-date summary as specified. Challenge any turn gain
 with the best common nonnegative multiplier in hindsight (diagnostic
 only). Also enumerate the historical null if small enough.
+
+### After the frozen run at a7ece7a7
+
+Shape matched 8/14 vs duration 11/14 (45.83% vs 75% by date).
+On tags the balanced scores were .54633 vs .38180. The 79 next
+turns gave a .001510 Brier saving for shape vs .005625 for duration.
+One early start reversed the shape gain when removed. These results
+already retire the planned 1+1+3 rule. No parameter changes.
+
+Check the unexpectedly good duration comparator **post hoc**. Enumerate
+the roster shuffles for both measurements using integer date weights.
+Count wins when all four profiles have at least three calls. In tags,
+compare both updates to every possible rotation within each REC,
+including recordings with only one distinct vote. Compare the average
+rotated saving to the actual saving. Check whether a recording-wide
+inclination to vote for B suffices. Recheck the leverage of individual
+turns and inspect support for the nonwearer credit on other tags.
+These are diagnostics on spent data. None can establish a new rule.
