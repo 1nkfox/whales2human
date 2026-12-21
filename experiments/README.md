@@ -4263,3 +4263,8 @@ rows with no level B. The extra check confirms eight row dates and
 abstains on six. A post hoc suffix check recovers the six dates.
 The shorter match gives 68 links, one with both level. The table cells
 are regular count and total. No manual scoring.
+
+Both commands also repeat H8 with the reviewer’s REC-scoped time key.
+Expect 988 of 991 unchanged nearest calls. Row 2006 reverses order.
+The paired sets are unchanged. Six eligible dates give an equal-date
+mean of +.409806, two-sided sign reference 2/64.

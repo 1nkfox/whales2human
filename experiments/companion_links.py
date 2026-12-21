@@ -4,6 +4,7 @@ from collections import Counter, defaultdict
 import csv
 from datetime import date, timedelta
 from decimal import Decimal
+from fractions import Fraction
 import hashlib
 from itertools import accumulate, combinations, product, takewhile
 from pathlib import Path
@@ -69,19 +70,28 @@ def regular(row):
     return all(.2 <= g/sum(gaps) <= .3 for g in gaps)
 
 
-def contexts(rows, traces):
+def contexts(rows, traces, scoped=False):
     """In original wearer order, then input order within REC."""
+    def key(r):
+        t = round(r['t'], 1)
+        return (r['rec'], t) if scoped else t
+
     carriers, others = defaultdict(set), defaultdict(list)
     for r in rows:
         if r['wearer']:
-            carriers[round(r['t'], 1)].add(r['tag'])
+            carriers[key(r)].add(r['tag'])
         elif r['n'] >= 5:
             others[r['rec']].append(r)
+    veto = [r['row'] for r in rows if r['wearer'] and len(carriers[key(r)]) > 1]
+    panel = [r['row'] for r in rows if r['wearer'] and r['tag'] in traces and r['n'] >= 5]
+    omitted = sorted(set(panel) & set(veto))
+    print('carrier veto, REC key', scoped, 'all', len(veto), 'in panel before motion',
+          omitted, 'kept', len(panel)-len(omitted), '/', len(panel))
     for tag in TAGS:
         for w in rows:
             if w['tag'] != tag or not w['wearer'] or w['n'] < 5:
                 continue
-            if len(carriers[round(w['t'], 1)]) != 1:
+            if len(carriers[key(w)]) != 1:
                 continue
             if state(traces, tag, w['t']) in ('D', 'L'):
                 for o in others[w['rec']]:
@@ -104,6 +114,38 @@ def h8(context, traces):
     diffs = [mean(d['D'])-mean(d['L']) for d in cells.values() if min(map(len, d.values())) >= 3]
     print('H8 tags', len(diffs), 'mean difference', mean(diffs))
     return best
+
+
+def by_date(best, traces):
+    """Descriptive two-sided sign reference. Keep shared dates together."""
+    cells = defaultdict(lambda: {'D': [], 'L': []})
+    for w, o in best.values():
+        cells[w['tag']][state(traces, w['tag'], w['t'])].append(regular(o))
+    days = defaultdict(list)
+    for tag, groups in cells.items():
+        d, l = groups['D'], groups['L']
+        if min(len(d), len(l)) >= 3:
+            delta = Fraction(sum(d), len(d))-Fraction(sum(l), len(l))
+            days[traces[tag][0]].append(delta)
+    effects = {day: mean(v) for day, v in sorted(days.items())}
+    for day, v in effects.items():
+        print('date', day, 'tags', len(days[day]), 'mean', float(v))
+    for label in ('all', 'early', 'later'):
+        v = [x for day, x in effects.items()
+             if label == 'all' or (day < date(2015, 4, 1)) == (label == 'early')]
+        if len(v) < 2:
+            print(label, 'insufficient dates')
+            continue
+        omit = [(sum(v)-x)/(len(v)-1) for x in v]
+        extreme = sum(abs(sum(a*s for a, s in zip(v, signs))) >= abs(sum(v))
+                      for signs in product((-1, 1), repeat=len(v)))
+        print(label, 'dates', len(v), 'mean', float(mean(v)), 'omit', float(min(omit)),
+              float(max(omit)), 'sign reference', extreme, '/', 2**len(v))
+
+
+def assignments(best, traces):
+    return {(k, w['row'], state(traces, w['tag'], w['t']), regular(o),
+             o['t'] < w['t'], o['t'] == w['t']) for k, (w, o) in best.items()}
 
 
 def directed(rows, pairs, marks, shift):
@@ -272,6 +314,29 @@ def main(root, extra):
     index = {r['row']: r for r in rows}
     context = list(contexts(rows, traces))
     best = h8(context, traces)
+    scoped = h8(contexts(rows, traces, scoped=True), traces)
+    old, new = assignments(best, traces), assignments(scoped, traces)
+    for name, pool in [('original', old), ('REC', new)]:
+        print(name, 'companion first, tied, wearer first', sum(x[-2] for x in pool),
+              sum(x[-1] for x in pool), sum(not any(x[-2:]) for x in pool))
+    print('REC correction, preserved', len(old & new), 'removed', sorted(old-new),
+          'added', sorted(new-old))
+    for k in sorted(set(best) & set(scoped)):
+        if best[k][0]['row'] != scoped[k][0]['row']:
+            print('changed', k, 'companion minus wearer (s), old then new',
+                  *(round(index[k]['t']-panel[k][0]['t'], 4) for panel in (best, scoped)))
+    by_date(scoped, traces)
+
+    def check_mates(name, eligible):
+        def triples(mapping):
+            return {(k, mapping[k][0]['row'], m) for k, m in eligible
+                    if k in mapping and index[m]['tag'] in traces}
+        before, after = triples(best), triples(scoped)
+        print(name, 'triples unchanged', len(before & after),
+              'removed', sorted(before-after), 'added', sorted(after-before))
+        if after != before:
+            report([(*scoped[k], index[m]) for k, _, m in after], traces, name+' corrected')
+
     pairs, _, marks = pr.link(rows)
     for shift in (0, -30, 30):
         ids, mates = directed(rows, pairs, marks, shift)
@@ -280,6 +345,7 @@ def main(root, extra):
         print('H8 matched', len(kept), 'of', len(best))
         if shift:
             continue
+        check_mates('full', mates.items())
         print('H8 not linked', len(best)-len(kept), 'by reason',
               dict(Counter('no unique directed link' if k not in mates else 'no second sensor'
                            for k in best if k not in mates or index[mates[k]]['tag'] not in traces)))
@@ -296,8 +362,10 @@ def main(root, extra):
         report([x for x in kept if not x[0]['tag'].startswith('091')], traces, 'without 091')
     if extra:
         calendar(root, index, traces, lines)
-        alternate = {(k, m) for i, j in prefixes(root) for k, m in ((i, j), (j, i))
-                     if k in best and index[m]['wearer'] and index[m]['tag'] in traces}
+        directed_prefixes = {(k, m) for i, j in prefixes(root) for k, m in ((i, j), (j, i))
+                             if not index[k]['wearer'] and index[m]['wearer']}
+        check_mates('prefix', directed_prefixes)
+        alternate = {(k, m) for k, m in directed_prefixes if k in best and index[m]['tag'] in traces}
         panel = [(*best[k], index[m]) for k, m in sorted(alternate)]
         print('prefix', len(panel), 'shared', len(original & alternate),
               'dropped', sorted(original-alternate), 'added', sorted(alternate-original))

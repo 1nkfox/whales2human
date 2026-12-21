@@ -115,3 +115,49 @@ sets, the seven failed pairings and the motion counts. To test an
 actual response, locate both callers independently of rhythm, verify
 the clocks and select the recipient's state before the cue could
 arrive. Preserve simultaneous movement as a competing explanation.
+
+## Same H8 counts, three different contexts
+
+[@siriusfreak's review](https://github.com/DenisSergeevitch/whales2human/pull/539#pullrequestreview-6437824315)
+independently found the seven date mismatches. It also noted that the
+H8 carrier check can reject calls on unrelated tags with the same
+rounded file time. The reviewer found unchanged printed results
+when restricting that screen to a recording. We [specified a row
+comparison](https://github.com/weals-theater/whales2human/commit/9bdebd5bcce030bfbba87031ca60f386b71b4ab0)
+after seeing that result.
+
+Using (REC, rounded time) restores nine of 1,321 possible wearer
+calls before movement selection. REC includes the tag, so this
+removes the accidental veto without identifying acoustic duplicates.
+**Only 988 of 991 H8 contexts are unchanged.** The same three
+non-regular rows get different nearest wearer calls, each in the
+same movement class as before. Times below subtract the selected
+wearer onset from the companion onset.
+
+| Companion | Old → new wearer | Before, s | After, s | State |
+| --- | --- | ---: | ---: | --- |
+| 1866 | 1864 → 1865 | +4.9773 | +0.2036 | Level |
+| 2006 | 2007 → 2005 | −4.5326 | +0.9928 | Level |
+| 2972 | 2975 → 2973 | −4.7333 | −0.0786 | Descending |
+
+Row 2006 changes the order. The companion starts first in 507
+cases instead of 508, with four ties either way. All 66 full-link
+and 68 four-click triples stay identical. A second implementation
+confirmed the changed IDs, order and the following date comparison.
+
+The eight eligible tags span six dates. First average the corrected
+within-tag contrasts on each date. The chronological means are
++.733, +.032, +.607, +.599, +.253 and +.233. Enumerate sign changes
+of whole dates under a symmetric, independent date-effect null,
+counting both tails including ties.
+
+| Panel | Dates | Equal-date mean | Omit one date | At least as extreme |
+| --- | ---: | ---: | ---: | ---: |
+| All | 6 | +.410 | +.345 to +.485 | 2/64 |
+| Before April 2015 | 4 | +.493 | +.413 to +.647 | 2/16 |
+| From April 2015 | 2 | +.243 | +.233 to +.253 | 2/4 |
+
+The later three tags supply only two date effects. This descriptive
+reference differs from shuffling individual calls or flipping signs
+on eight tags. The split was post hoc. Shared animals can still
+link dates and the association need not be specific to a cue.
