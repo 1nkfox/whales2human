@@ -196,4 +196,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #332](https://github.com/DenisSergeevitch/whales2human/pull/332). No discovery changed. The [recipient check](theories/current/calf-stay.md) ties the opening with prior movement and depth. W02 measures the caller.*
 
+*Reviewed 2026-12-20 in [#381](https://github.com/DenisSergeevitch/whales2human/pull/381). No discovery changed. The [return deadline](theories/failed/return-deadline.md) changed which role forecasts were scored. The shift missed the planned threshold and local roles do not identify listeners.*
+
 *Reviewed 2026-12-20 in [PR #241](https://github.com/DenisSergeevitch/whales2human/pull/241). No discovery changed. The [irregularity warning](theories/failed/pulse-risk.md) increased error within one encounter. No two eligible paths on 12 testable transfer dates after separating August 19 reuse and excluding a three-channel recording.*
