@@ -8,11 +8,12 @@ Related: [#93](https://github.com/DenisSergeevitch/whales2human/pull/93) (the ce
 ## One sentence
 
 In the main Pacific collection, **85% of the W01 matched ending advantage comes
-from codas of ≤11 clicks, where the forecast is guaranteed to hit**; on codas
-long enough to fail (≥12 clicks) the Pacific signal is weak and underpowered. The
-ceiling confound is **Pacific-specific**: in both Caribbean collections — manual
-Dominica development and the automatically annotated birth encounter — the
-advantage is genuinely on long codas, not the ceiling.
+from forecasts on codas of ≤11 clicks, where the ≤2 rule cannot miss**. On
+≥12-click forecasts the Pacific matched remainder is +2.67, and the restricted
+Pacific estimate is inconclusive. On the longer Dominica development rows the
+matched result is **49/51 vs 30**; on the birth rows it is **71/75 vs 42.17**.
+These are sample decompositions. Annotation effects stay open, and this
+comparison does not test a regional difference.
 
 ## Why this matters
 
@@ -69,23 +70,28 @@ entire +15.17. Removing the trivial forecasts leaves +2.67 on 24 long forecasts.
 | Dominica dev long | 80 | 71 | 68/71 | 49/51 vs 30.00 | **+19.00** | 93.1% vs 59.1% (4 dates) | **not merely a ceiling** |
 | Birth long | 87 | 83 | 78/83 | 71/75 vs 42.17 | **+28.83** | one encounter | **not merely a ceiling** |
 
+The frozen label `not merely a ceiling` means only that those long-coda matched
+rows clear the pre-registered numeric gates. It does not settle annotation
+effects or a regional difference.
+
 Dominica dev long survives leave-largest-date-out (O−E +5.50) with 4 dates up / 0
 down. Its decomposition is long +19.00 vs trivial +0.33. The birth encounter is
 mostly long codas (87 of 96 eligible are ≥12 clicks); its decomposition is long
-**+28.83** vs trivial +1.00 (only one trivial matched forecast). Both Caribbean
-collections — manual and automatic annotation — place the advantage on long codas,
-**not** the ceiling. The birth row reproduces the launch `closing.py --birth`
-(79/84, matched 72/76 vs 42.17).
+**+28.83** vs trivial +1.00 (only one trivial matched forecast). The longer
+Dominica development rows give **49/51 vs 30**; the birth rows give **71/75 vs
+42.17**. Manual and automatic annotation can share a boundary convention, so
+these two sample results leave annotation effects open. The birth row reproduces
+the launch `closing.py --birth` (79/84, matched 72/76 vs 42.17).
 
-### The forecasts that could actually fail
+### Forecasts with at least three clicks left
 
 Among forecasts where ≥3 clicks could remain after the trigger (`len − k ≥ 3`,
-an outcome-dependent descriptive subset), **none succeeded**: Pacific **0/17**,
-Dominica dev **0/3**, birth **0/5** — **0/25** across all three collections. The
-slowdown never truncated a long continuation; it only "predicted" the end when the
-end was already within two clicks. The long-coda advantage in the Caribbean comes
-from triggers firing *late* (near the actual end), beating peers still going — not
-from cutting short a long continuation.
+an outcome-dependent descriptive subset), the ≤2 rule records **0/17** Pacific,
+**0/3** Dominica development and **0/5** birth hits — **0/25** in total.
+Selecting ≥3 clicks left selects exactly the misses under the ≤2 rule, so zero
+hits in that subset is guaranteed by construction. These 25 cases are misses of
+the W01 forecast. They do not support an inference about truncating
+continuations.
 
 ## Counterexamples (Pacific long codas that ran ≥3 past the trigger)
 
@@ -102,15 +108,16 @@ its peer expectation (0/1 vs 1.00).
   codas. This is consistent with [#46](https://github.com/DenisSergeevitch/whales2human/pull/46)
   finding the residual Pacific gain concentrated in two field efforts, and with
   the weaker Pacific equal-date fraction (86.3% vs 70.8%).
-- **Does not withdraw W01.** The Caribbean advantage is genuinely on long codas in
-  *both* the manual Dominica development sample (+19.00) and the automatically
-  annotated birth encounter (+28.83), so it is not an artifact of one annotation
-  team or of the ceiling. The timing forecast still describes the annotations. No
-  biological boundary, word, listener response or translation is claimed or ruled
-  out.
+- **Does not withdraw W01.** The longer Dominica development rows give 49/51 vs
+  30 and the birth rows give 71/75 vs 42.17. Those are the observed matched
+  results on those samples. Two annotation sources can share a boundary
+  convention, so annotation effects remain open. The timing forecast still
+  describes the annotations. No biological boundary, word, listener response or
+  translation is claimed or ruled out.
 - **Primary Pacific gate is inconclusive, not positive.** With only 22 matched
   long forecasts the restricted Pacific test cannot clear the frozen support
-  floor. The decomposition is descriptive arithmetic on the launch rows.
+  floor. The decomposition is descriptive arithmetic on the launch rows. A
+  regional difference is not claimed, because it was not tested.
 
 ## Robustness (descriptive; frozen gates unchanged)
 
@@ -124,8 +131,8 @@ seed 184. Dates are the unit.
   positive but small, never clearing the frozen +5 support floor on its own.
 - **Decomposition:** trivial O−E +15.17, 95% CI **[+3.33, +34.00]** (excludes 0);
   long O−E +2.67, 95% CI **[−4.00, +9.67]** (spans 0). Trivial share 85%.
-- **Dominica dev long O−E = +19.00**, 95% CI **[+3.67, +42.00]** (excludes 0) — the
-  Caribbean long-coda gain is robust, not a ceiling.
+- **Dominica dev long O−E = +19.00**, 95% CI **[+3.67, +42.00]** (excludes 0).
+  This interval describes the same Dominica development dates.
 - **Matching sensitivity:** across 36 settings (elapsed 50–200 ms, pace 5–20 ms,
   peer cap 1/3/5) the trivial share of the advantage stays **80–110%** and the
   trivial O−E stays strongly positive (+8 to +35); the long O−E stays small

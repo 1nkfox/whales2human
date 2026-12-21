@@ -22,7 +22,7 @@ The exact [rule](../experiments/closing.py) uses the following steps.
 | [Main Pacific collection](../SOURCES.md#s02-pacific-codas) | 354 | 69 | 268 / 285 | 47 |
 | [Separate Galápagos sample](../SOURCES.md#s03-galapagos-codas) | 18 | 5 | 10 / 13 | 6 |
 
-The Caribbean result is **154/162 forecasts** out of 223 eligible starts. One birth encounter supplies over half the forecasts. We chose the two-click allowance after seeing Caribbean outcomes. We fixed it before transferring it to the two Pacific collections. Both archives had been used for other questions.
+The Caribbean result is **154/162 forecasts** out of 223 eligible starts. One birth encounter supplies over half the forecasts; [a T03 rescore](../theories/current/endings.md#third-check-w01-on-the-birth-encounter-without-quick-same-layer-follow-ups) tests it without quick same-layer follow-ups. We chose the two-click allowance after seeing Caribbean outcomes. We fixed it before transferring it to the two Pacific collections. Both archives had been used for other questions.
 
 ## Could a listener just count clicks?
 
@@ -39,6 +39,8 @@ The Pacific comparison shrinks to **86.3% versus 70.8%** when all 28 matched dat
 
 We can forecast how the annotation ends. Consistent rules for cutting a recording into calls could help generate the result. A tenth of a second is a useful threshold to test. We have no evidence for a strict biological boundary or a word meaning “finished.”
 
-A [length decomposition](closing-ceiling.md) (T-184, [PR #184](https://github.com/DenisSergeevitch/whales2human/pull/184)) finds that **85% of the Pacific matched advantage comes from ≤11-click codas where the forecast is guaranteed to hit**; on ≥12-click codas the Pacific signal is weak and underpowered, while the Caribbean development advantage is genuinely on long codas. See also the [ceiling algebra](https://github.com/DenisSergeevitch/whales2human/pull/93).
+[Rejoining rows](../theories/current/moved-boundary.md) less than 600 ms apart left the Dominica gain over peers at +18.33, from +19.33. The planned check on that test could not pass as written, so it gives no verdict. The birth labels count overlapping calls, so they cannot show one caller continuing.
+
+A [length decomposition](closing-ceiling.md) (T-184, [PR #184](https://github.com/DenisSergeevitch/whales2human/pull/184)) reports that 85% of the Pacific matched advantage comes from ≤11-click forecasts that cannot miss. On ≥12-click forecasts the Pacific remainder is +2.67, and the restricted Pacific estimate is inconclusive. Dominica development long rows give 49/51 vs 30 and birth long rows 71/75 vs 42.17. Annotation effects and a regional difference remain open. See also the [ceiling algebra](https://github.com/DenisSergeevitch/whales2human/pull/93).
 
 [Run this from original tables](../experiments/README.md#start-with-one-file) · [Why the exact prediction failed](../theories/failed/one-click-left.md) · [Test the boundary](../theories/current/endings.md) · [Pacific ceiling qualification](closing-ceiling.md)

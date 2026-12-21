@@ -122,6 +122,15 @@ The same descriptive decomposition was then extended to a third collection,
 birth encounter), to test whether the ceiling confound is general or
 collection-specific. The unchanged rule reproduces the launch birth row (79/84,
 matched 72/76 vs 42.17). This is the same question on another collection, not a new
-gate; the birth long-coda decomposition (long +28.83 vs trivial +1.00) shows the
-ceiling confound is Pacific-specific. S05 is one encounter, so no date-level
-bootstrap is reported for it.
+gate; the birth long-coda decomposition is long +28.83 vs trivial +1.00. S05 is
+one encounter, so no date-level bootstrap is reported for it.
+
+## Review correction (2026-12-21)
+
+The maintainer asked to drop the inference that the slowdown truncated long
+continuations, to describe the 25 `len − k ≥ 3` cases as misses, and to limit
+the Caribbean and Pacific summaries to the observed decompositions. Selecting
+≥3 clicks left selects exactly the ≤2-rule misses, so 0/25 is guaranteed by
+construction. The restricted Pacific estimate remains inconclusive. Annotation
+effects and a regional difference stay open. Frozen gates and scores are
+unchanged.
