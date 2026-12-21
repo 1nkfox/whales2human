@@ -1,5 +1,5 @@
 """Reconstruct in seconds with sorted click streams and augmented least squares."""
-from collections import defaultdict
+from collections import Counter, defaultdict
 import csv
 import math
 from pathlib import Path
@@ -43,13 +43,23 @@ def raw():
         marks[tag].sort()
         local[tag].sort()
     bad = set()
-    for x, y, _ in CLOCKS:
+    aligned = defaultdict(set)
+    links = {}
+    for x, y, delta in CLOCKS:
         for i in streams[x]:
             for j in streams[y]:
                 if len(gaps[i]) == len(gaps[j]) and all(abs(u-v) < .002000001
                                                         for u, v in zip(gaps[i], gaps[j])):
                     bad.update((i, j))
-    return marks, local, rec, streams, span, depth, times, bad
+                    ms = round(1000*(times[j][0]-times[i][0]-delta), 4)
+                    print('link', i, j, ms, round(1000*max(abs(u-v) for u, v in zip(gaps[i], gaps[j])), 6))
+                    links[i, j] = links[j, i] = abs(ms)
+                    for shift, width in [(0, 20), (0, 250), (-3000, 250), (3000, 250)]:
+                        bucket = aligned[shift, width]
+                        if abs(ms-shift) <= width:
+                            bucket.update((i, j))
+    aligned['any', 0] = bad
+    return marks, local, rec, streams, span, depth, times, bad, aligned, links
 
 
 def warning(stream, now):
@@ -63,7 +73,7 @@ def warning(stream, now):
 
 
 def rebuild():
-    marks, local, rec, streams, span, depth, times, bad = raw()
+    marks, local, rec, streams, span, depth, times, bad, aligned, links = raw()
     data = {}
     for x, y, delta in CLOCKS:
         for b, a, dt in ((x, y, delta), (y, x, -delta)):
@@ -94,7 +104,32 @@ def rebuild():
                     key = (b, i, j, tick, int(length <= (tick+1)/4), line, clean, local_w, w, *extras)
                     data[key] = (rec[i], [1]+[int(tick == h) for h in range(1, 21)]
                                  +f+[math.log1p(count)])
-    return data
+    for width in [20, 250]:
+        hits = [k for k in data if k[8] and not k[7] and links.get((k[1], k[5]), 1e9) <= width]
+        print('anchor', width, len(hits), len({k[1] for k in hits}))
+    clocks = {b: (a, dt, sign) for x, y, d in CLOCKS
+              for b, a, dt, sign in ((x, y, d, 1), (y, x, -d, -1))}
+    for shift in (-.005, 0., .005):
+        selected = Counter()
+        for key in data:
+            b, i, j, h, hit, _, clean, loc, w = key[:9]
+            if loc or i in bad or j in bad:
+                continue
+            a, dt, sign = clocks[b]
+            at = times[i][1]+h/4+dt+sign*shift
+            active, line, _ = warning(marks[a], at)
+            if active and line not in bad:
+                selected['kept' if w and clean else 'new'] += 1
+                age = at-max(t for t, k in marks[a] if k == line and t <= at+1e-8)
+                print('residual', shift, b, i, h, line, round(age, 7), hit)
+        print('jitter', shift, selected['kept'], selected['new'])
+    for mode, flags in sorted(aligned.items(), key=str):
+        only = [k for k in data if k[8] and not k[7]]
+        codes = Counter(''.join(letter for letter, index in [('B', 1), ('T', 2), ('A', 5)]
+                                if k[index] in flags) or '-' for k in only)
+        cues = {k[5] for k in only}
+        print('only', *mode, len(flags), len(only), len(cues), len(cues & flags), dict(codes))
+    return data, aligned[0, 250]
 
 
 def fit(X, y, mask):
@@ -170,7 +205,7 @@ def check(data, logs, label):
 
 
 if __name__ == '__main__':
-    data = rebuild()
+    data, close = rebuild()
     logs = {}
     for line in Path(sys.argv[2]).read_text().splitlines():
         if line.startswith('tick '):
@@ -180,3 +215,4 @@ if __name__ == '__main__':
     print('verified', len(data))
     check(data, logs, 'main')
     check({k: r for k, r in data.items() if k[6]}, logs, 'clean')
+    check({k: r for k, r in data.items() if not {k[1], k[2], k[5]} & close}, logs, 'aligned')
