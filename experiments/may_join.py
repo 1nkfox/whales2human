@@ -404,6 +404,20 @@ def posthoc(out):
     print(f"  placebo shifts with count >= observed {O}: "
           f"{sum(c >= O for c in counts)} of {len(counts)} "
           f"({[d for d, c in zip(SHIFTS, counts) if c >= O]})")
+    best = None
+    cl = out["clips"]
+    for a in sorted(cl):
+        for b in sorted(cl):
+            if a >= b or cl[a]["date"] != cl[b]["date"] or cl[a]["tag"] == cl[b]["tag"]:
+                continue
+            for ra in cl[a]["wearer"]:
+                for rb in cl[b]["wearer"]:
+                    if len(ra["times"]) == len(rb["times"]):
+                        m = max(abs(x - y) for x, y in
+                                zip(gaps(ra["times"]), gaps(rb["times"])))
+                        best = m if best is None else min(best, m)
+    print(f"  closest cross-view equal-count wearer pair: max gap difference "
+          f"{fmt(best * 1000 if best is not None else None, 3)} ms (limit 2 ms)")
     t = planted_counts(out["clips"], PLANT_RATIO)
     print(f"  planted {float(PLANT_RATIO)}x: mean T {sum(t) / len(t):.2f}; "
           f"share of draws with T <= {O}: {sum(x <= O for x in t) / len(t):.4f}")
