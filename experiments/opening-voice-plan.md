@@ -125,3 +125,24 @@ intensity in the predictor. Label agreement may reflect received level
 or annotation practice, not emitter identity. No threshold tuning.
 Keep the failed primary and independent code check. This audit is part
 of opening_voice_check.py.
+
+## Final check independent of absolute level
+
+The raw peak votes can give three histories at fixed agreement with all
+eleven single claims. Check whether a repeated interval INSIDE a click
+is stable on both receivers instead. Exploratory, inspired by the
+[earlier measurement audit](pulse-audio-plan.md). No sheet IPI, intensity
+or role values. No further searches after this check.
+
+At each matched mark take raw audio from 2 ms before to 10 ms after the
+marked time. Reject competing marks within 12 ms and edges. Demean and
+use the largest absolute linear autocorrelation from 1 to 7 ms, divided
+by energy. Require peak >=0.10. Within each view require >=3 clicks and
+at least 75% of all its marks within 0.10 ms of the qualifying median.
+Require the two stable medians to agree within 0.10 ms. For a history
+to support one template require a match to it within 0.10 ms and
+separation from the other by >=0.20 ms on each receiver, with all
+three links stable across views. Print every target lag, counts across
+the 22 links and a control rotating b links within each window. Check
+removing near-full-scale snippets. These apparent lags could reflect
+the recording path or echo and are not unique individual identifiers.
