@@ -3915,29 +3915,51 @@ next A/B/C, projection sign (+1 raises B), count probability, adjusted
 probability, onset lag, lead from click two, pause from A's end, prior
 B's end minus click two, group S/R/W and squared-error gain. Time
 differences are integer nanoseconds. Negative gain marks a worse update.
+
 ## Reply direction
+
 [Whales avoid replying within two seconds](../theories/current/reply-gap.md) uses the S19A table (download as in the [voice marker audit](#voice-marker-audit)). Standard library only; about 10 s.
+
+```sh
 python3 -I experiments/reply_direction.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+```
+
 Expect, on 10 dates:
+
 - **W (the wearer replies):** turns 144 against 291.8, O/E 0.493; overlaps O/E 1.706.
 - **N (another whale replies):** turns 144 against 287.3, O/E 0.501.
 - **Δ:** −0.016, date bootstrap −0.162 to +0.328.
+
 Verdict *A supported*. The without-sw061b and no-voice-check runs give the same verdict. A second implementation written only from the [plan](reply-direction-plan.md) reproduced the counts. The plan's criterion for the travel-time explanation had the wrong sign; see the report.
+
 ## Reply direction on 2018 tags
+
+```sh
 .venv/bin/python -I experiments/reply_direction_2018.py "$D/S04"
+```
+
 Uses the 27 [S04](../SOURCES.md#s04-may-recordings) worksheets above, checked against [inputs.sha256](inputs.sha256), and `xlrd==2.0.2`. Expect:
+
 - 243 sw140b rows with blank `Focal`, dropped;
 - **W 0.629 [0.350–0.889]**;
 - **N 0.783 [0.619–1.054]**;
 - verdict *INCONCLUSIVE*;
 - the no-voice-check run: *REPLICATES*.
+
 The second implementation, written from the [plan](reply-direction-2018-plan.md), gave 0.638 and 0.810 because it uses its own random stream.
+
 ## Near-coincident codas
+
+```sh
 python3 -I experiments/near_overlap.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+```
+
 Expect:
+
 - 440 near codas, 38.0 % same voice;
 - 1,866 far codas, 32.8 %;
 - Fisher p 0.02323;
 - 0 gap copies;
 - verdict *INCONCLUSIVE*.
+
 [Plan](near-overlap-plan.md).
