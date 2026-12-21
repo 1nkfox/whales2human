@@ -4805,3 +4805,48 @@ decision and compare `cue >= .5` with `y` for each miss. The check reads
 both files with pyreadr, joins forward from cue times, refits by solving
 the score equations and compares row keys, flags, labels, probabilities
 and losses (absolute tolerance 1e-8). No manual selection.
+
+### Norwegian turns between minute readings
+
+[T-300 results](../theories/failed/buzz-ffi.md) ·
+[Plan and decisions](buzz-ffi-plan.md) · [S300F](../SOURCES.md#s300f-norwegian-depth-plots).
+Use Python 3.13 and the two external inputs in
+[Buzzes during vertical travel](#buzzes-during-vertical-travel).
+The third input is the 344-page Appendix B (~126 MiB).
+
+```sh
+D="$HOME/whales2human-inputs/T300"
+P="$D/env/bin/python"
+"$P" -m pip install pymupdf==2.3 pypdf==7.4.2 pillow==13.0.0
+curl -fsSL --retry 3 'https://www.ffi.no/en/documents/FFI%2021_00688%20Appendix%20B%20(1)-copy.pdf' -o "$D/plots.pdf"
+"$P" -m experiments.buzz_ffi "$D/plots.pdf" "$D" --cases > "$D/ffi.txt"
+grep -E '^(check |all |score cases|pairs, discordant|activity all)' "$D/ffi.txt"
+"$P" -m experiments.buzz_ffi_check "$D/plots.pdf" "$D" > "$D/check.txt"
+grep -E '^(differences|independent|scores)' "$D/check.txt"
+```
+
+The first pass checks UTC against 151–480 first depths per 2019
+panel. Median absolute errors are below .6 m and 90th percentiles
+below 2.5 m. Swapping wearers gives median errors above 11 m where
+covered. For 2017 use the printed hours before first exposure and
+the original S101T cutoffs. Both halves of every curve pass the
+[clock checks](buzz-ffi-plan.md#after-scoring-the-four-dates).
+Use the first vertex for coincident horizontal coordinates, black
+before magenta. Never bridge a gap by interpolation.
+
+Expect 499/31 and 137/14 decisions/turns, then 816/33 and 237/13
+with the coarser black trace. In case lines the page, cue row,
+flag and minute net change precede the trial fields from
+[buzz_turn.py](buzz_turn.py). Here trial time is one-based recipient
+row, one row per minute. Pair lines list recipient and marked then
+control rows, two earlier and two recent pace fractions and outcomes.
+CSV sections give forecasts and losses. Compare `cue >= .5` to `y`
+to recover errors. Activity lines give prior four-bin, expected
+rotated and hourly-mean losses. Check lines give sample size,
+pre-cue requirement, own-only fit and losses for B, history, update,
+best possible binary update and (where applicable) prior activity.
+
+The verifier reads raw PDF operators with pypdf using separately
+transcribed tick scales. It rechecks vertices, membership, turns,
+flag histories and fitted probabilities. See the report for
+rounding differences. The exposure and date assignments are shared.

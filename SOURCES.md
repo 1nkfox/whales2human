@@ -161,7 +161,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @Takexito · [#297](https://github.com/DenisSergeevitch/whales2human/pull/297) | [T-297](theories/current/pair-range.md) | Reuse [S01](#s01-dominica-dialogues) dialogue rows (REC, nClicks, ICIs, Whale, TsTo) to link codas between same-day tags and fit arrival-time differences. Reuse S01 `DominicaCodas.csv` Date via [S19A](#s19a-retagged-deployment) codaNUM2018, matched on REC, TsTo and nClicks, for recording dates only. Reuse [S06](#s06-depth-and-posture) v2 depth `p` at 10 Hz for 078a, 078c, 090a, 090b, 119a and 119b, and add 091a and 091b from the same archive (checksums in `experiments/pair-range.sha256`), for vertical separation only. No source rows, audio or sensor traces distributed. The post-review single-source fixture in `--selftest` is synthetic and uses no external material. |
 | 2026-12-20 | @lazarevtill · [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300) | [T-300](theories/failed/buzz-level.md) | Reuse [S148M](#s148m-norwegian-minute-records) (199a/b, 182a/b, 186a/b) and [S160W](#s160w-norway-2019-paired-tags) (241a/b, 244a/245a, 255b/c, 259a/b) for baseline windows, minute clocks, first depths, strokes and buzz starts. Fit on the former and score small net depth changes on the latter. [S95T](#s95t-norway-deployment-clocks) for field context, [S101T](#s101t-paired-tag-times) for 2017 cutoffs and [S164F](#s164f-double-deployments) via [#164](theories/failed/two-tags.md) for exclusions. [S300R](#s300r-receiver-search) reuses [S-T18](#s-t18-tag-wearers), [S06](#s06-depth-and-posture) and [S19A](#s19a-retagged-deployment) for the Dominica receiver, clock and within-minute movement checks. For [turns](theories/failed/buzz-level.md#does-the-other-whale-reverse-direction) reuse those pressure records and marks, both Norwegian inputs for net reversals, [S174G](#s174g-gulf-trio) for candidate creaks, exposure and alignment, and [S300L](#s300l-gulf-depth-series) for three-second depths and matched comparisons. [S300A](#s300a-buzz-arrival-audit) compares the 3S labels to [S101B](#s101b-buzz-tables) and checks the same Gulf and Dominica decisions against pre-cue slowing. [S300P](#s300p-paired-recording-search) screens releases and uses the same figures and pressure tracks for all 60 minute origins. [S300B](#s300b-slowing-and-buzz-timing) uses these records and the two calves’ pitch for a pressure-triggered forecast, timing and rank checks. [S300G](#s300g-search-for-paired-recordings) checks the Azores and other catalogs and reuses the pressures including 133a for 30 movement and timing comparisons. [S300C](#s300c-which-tags-overlapped) checks overlap of the seven pairs, Azores coverage and 30 conditional turn comparisons on the same pressure records. [S300D](#s300d-atlantic-archives-and-azores-tags) checks the two Atlantic pairs, Azores releases and three movement forecasts over 100 non-overlapping schedules. |
 | 2026-12-21 | @lazarevtill · [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300) | [T-300](theories/failed/buzz-blocks.md#why-no-clock-choice-can-pass) | [S300V](#s300v-what-can-be-verified) checks the timing control on every April pressure tick, the Delaware profile links, Azores figures and later submissions. Replayed the existing scores. |
-| 2026-12-21 | @lazarevtill · [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300) | [T-300](theories/failed/buzz-mean.md) | [S300M](#s300m-deep-dive-and-minute-means) checks new submissions, Delaware tags and Azores catalogs. Bound turns from Norwegian minute means and check short depth bins and own buzzes. [S300Z](#s300z-azores-overlap-and-short-depth-bins) adds Azores clocks and checks all six Norwegian tags. [S300T](#s300t-time-and-depth-at-clicks) checks time and depth in the per-click table. [Third wearer](theories/failed/buzz-level.md#a-third-whale-on-12-september) reuses [S148M](#s148m-norwegian-minute-records) for training, [S160W](#s160w-norway-2019-paired-tags) for 255b/c/d flags and separate pressure sensitivity (Table 1 note 2), [S164F](#s164f-double-deployments) PDF pp. 21, 27, 36, 57 for wearer identities, baseline and omitted d plot. |
+| 2026-12-21 | @lazarevtill · [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300) | [T-300](theories/failed/buzz-mean.md) | [S300M](#s300m-deep-dive-and-minute-means) checks new submissions, Delaware tags and Azores catalogs. Bound turns from Norwegian minute means and check short depth bins and own buzzes. [S300Z](#s300z-azores-overlap-and-short-depth-bins) adds Azores clocks and checks all six Norwegian tags. [S300T](#s300t-time-and-depth-at-clicks) checks time and depth in the per-click table. [Third wearer](theories/failed/buzz-level.md#a-third-whale-on-12-september) reuses [S148M](#s148m-norwegian-minute-records) for training, [S160W](#s160w-norway-2019-paired-tags) for 255b/c/d flags and separate pressure sensitivity (Table 1 note 2), [S164F](#s164f-double-deployments) PDF pp. 21, 27, 36, 57 for wearer identities, baseline and omitted d plot. [S300F](#s300f-norwegian-depth-plots) supplies 2017 and 2019 curves to [check turns between readings](theories/failed/buzz-ffi.md) using S148M, S160W and [S101T](#s101t-paired-tag-times). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1925,6 +1925,41 @@ licence found. Link only. No raw rows, tracks or audio redistributed.
   earlier estimates. No other PR code run. Searches including
   sw21_215a/b and 2021 Azores tagging did not locate the paired
   original audio files.
+
+## S300F Norwegian depth plots
+
+[T-300](theories/failed/buzz-ffi.md), 21 December 2026 UTC. Petter
+H. Kvadsheim, Saana Isojunno, Charlotte Curé, Marije L. Siemensma,
+Paul Wensveen, Frans-Peter A. Lam, Rune Roland, Benjamin Benti,
+Lise D. Sivle, Alec Burslem, Lars Kleivane and Patrick J. O. Miller
+(2021), [The 3S3 experiment data report](https://www.ffi.no/en/publications-archive/the-3s3-experiment-data-report-using-operational-naval-sonars-to-study-the-effects-of-continuous-active-sonar-and-source-proximity-on-sperm-whales),
+Norwegian Defence Research Establishment, FFI 21/00688. Credit
+the 3S field teams for deployments, the study auditors for the
+acoustic overlays and the report authors for the plotted tracks.
+Use the report's Appendix B.1 legend on PDF p. 37 (report SHA-256
+`5d4e26fd6d0e53bc26013d664b2dcab77929f9bae2ffdfc2c59aad128bc27f75`)
+and [separate Appendix B plots](https://www.ffi.no/en/documents/FFI%2021_00688%20Appendix%20B%20%281%29-copy.pdf)
+(SHA-256 `2cfbbfaf3ab2542139d7bcd93977c110463ae1442be606290e8c674a20178c19`).
+Use the black and magenta depth traces from baseline panels
+94, 110, 132, 148, 184, 197, 220, 222, 232, 300, 313, 333 and 335.
+Panel 320 on 255d last exceeds 20 m around 12:55 UTC and then
+stays near zero through 15:00. Exclude it given the
+[documented sensor failure](#s160w-norway-2019-paired-tags).
+Plot coverage alone cannot date the failure precisely.
+
+Reuse original wearers, clocks, outcomes for cross-checks, and
+minute flags from [S148M](#s148m-norwegian-minute-records),
+[S101T](#s101t-paired-tag-times) and
+[S160W](#s160w-norway-2019-paired-tags). Read vector coordinates
+against grid ticks and calculate turn counts. No acoustic pulse
+assignments inferred from overlays. No separate reuse license
+assumed for FFI plots. Link only. No figures or tracks redistributed.
+
+Search lead only. Charlotte Curé et al. (2025),
+[Severity scoring of sperm whale behavioral responses](https://doi.org/10.1578/AM.51.5.2025.8)
+and [supplement](https://aquaticmammalsjournal.org/wp-content/uploads/2025/03/Cure_etal_Supplemental_file.pdf),
+located via Keenable on 21 December 2026. Followed the citation to
+the unblinded plots. No scores or tracks copied. Link only.
 
 ## Adding credit
 

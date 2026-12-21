@@ -434,6 +434,11 @@ Next, use new encounters with both pulse trains and continuous depth.
 Match on slowing measured before the buzz as well as at the decision,
 keep nonoverlapping windows and verify arrival before the turn.
 
+The [Norwegian depth plots](buzz-ffi.md) later showed 31 turns in
+499 covered decisions. The net rule captured 12. Adding the mark to
+the recipient's history alone helped in 2019 but failed the timing
+control and lost in 2017.
+
 ### A third whale on 12 September
 
 **Seven of eight net reversals followed a slowdown already visible
