@@ -134,3 +134,21 @@ Check onset versus both nearby times on the same calls.
 These are additional diagnostics only. Independently recover
 all paired rows, all anchors, scores and direct paths of the
 orientation in both conventions before interpreting the results.
+
+## Correction before April
+
+The figures in the preceding section are **invalid**. The first
+scorer indexed the three forecast origins as if they were the
+three fields (prior, target and base). The independent calculation
+recovered the same 60 decisions, 360 anchor sets and movements
+for each sign but different losses. Fix the axis before opening
+1 April. Keep the case lines byte-identical. The checker now
+also compares each date's reported losses and contrasts. It
+rejects the original log and accepts the corrected one.
+
+Corrected earlier B gain −.084677 and B minus A −.125086,
+centered contrast −.093749. Dropping the one-case date leaves
+B gain −.057742 and role difference −.074757, both still
+negative. With positive pitch the three-date B gain is −.124362
+and role difference −.119494. Same decision thresholds, primary
+pitch and additional diagnostics as recorded above.

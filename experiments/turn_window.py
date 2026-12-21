@@ -123,7 +123,8 @@ def posture(root, code, marks, sign):
 
 
 def effect(data):
-    _, observed, base = np.moveaxis(data, -2, 0)
+    # Roles x origins (call, -6, +6) x fields (prior, observed, forecast).
+    observed, base = data[:, :, 1], data[:, :, 2]
     error = np.log1p(observed)
     loss = (error-np.log1p(base))**2
     cut = (error-np.log1p(.9*base))**2
