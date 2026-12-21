@@ -55,3 +55,12 @@ Planned report (long trains), added after review
   sw143a_Coda_8: wearer coda at 43.619 s not covered; inside a long train: yes
   long trains 8; starting 0-2 s after a non-wearer coda 0
 ```
+
+## Tag-pair inventory (`--pair`, recorded after review)
+
+Printed by `reply_gap_audio.py --pair`, which reads only the seven 20 May worksheets and needs no audio.
+
+```text
+sw140a_Coda_15 / sw140b_Coda_19: 9 shared codas, 3 credited to both wearers, offset spread 9 ms; overlap 151.6 s holds 9 sw140a and 8 sw140b wearer codas
+sw140a_Coda_16 / sw140b_Coda_21: 13 shared codas, 6 credited to both wearers, offset spread 7 ms; overlap 117.3 s holds 10 sw140a and 15 sw140b wearer codas
+```
