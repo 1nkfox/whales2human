@@ -9,7 +9,7 @@ Checks added after an internal review show that the result depends on three thin
 - **Listeners with overlapping own codas.** Without the 11 listeners with at least 2 overlaps, HR is 0.59 (0.32–1.08). Exact duplicate worksheet rows account for many overlaps; without them the result holds (0.448, 0.238–0.841, @abarsegov's check; see below).
 - **One recording day.** S120 dates only 6 of the 16 recordings with a listener. If the undated CETI23-213 and 222–224 share 13 March with their file-number neighbours, 13 March holds 93 of 192 events and 18 of the 20 starts in the window. Without it, 2 starts against 7.4 expected remain.
 
-The listeners are inferred, and on labelled tag recordings the same rule mixes wearer and non-wearer codas in 10 of 12 listeners (@abarsegov; see below). They are 27 tight clusters of pulse intervals measured from the audio, in 16 recordings and 15 encounters, with no ground truth for who is who. This is not a discovery, and timing alone cannot show who adjusts.
+The listeners are inferred, and on labelled tag recordings the same rule mixes wearer and non-wearer codas in 10 of 12 listeners (@abarsegov; see below). Against one form of that error, the listener's own codas misread as another whale's, raising the cue separation from 0.10 to 0.50 ms keeps HR at 0.44–0.52 (Addendum F). They are 27 tight clusters of pulse intervals measured from the audio, in 16 recordings and 15 encounters, with no ground truth for who is who. This is not a discovery, and timing alone cannot show who adjusts.
 
 ## Why this test
 
