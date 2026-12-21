@@ -175,3 +175,32 @@ bounds and total rows with any compatible partner. These overlapping
 choices are dependent. Do not select donors from them for rescoring.
 Expect few matches because the original rhythms vary. Keep the
 original pairings and verdict regardless. Use --checks.
+
+## After the timing bound
+
+No fixed pairing passed the six-sample geometry check. Neither did
+any of 12,172 and 2,358 within-file choices. Yet the picker could
+track both delays **without** four alignments. Test that alternative
+directly on the original 268 and 82 pairs only. This is a post hoc
+diagnostic, no new gate. No output for this condition has been seen.
+
+Use the native, positive, mark-aligned, cropped comparison above.
+Preserve each donor's four window centers relative to one another.
+Align ordinal j to its counterpart plus 150 samples, then plus 270.
+For each delay add every portion of any of the four centered donor
+snippets that falls inside any of the target's four 600-sample
+windows. Include different ordinals. Zero outside the donor snippets,
+center again within each target window. This preserves the measured
+rhythm but omits the rest of the recording. Never select rows based
+on the earlier timing screen.
+
+Use both directions and all four anchors per pair. Compare tracking
+by the four-window sum against adding only the anchored snippet and
+against moving all four separately. Also use the control without
+cross products and count how often odd, even and pooled estimates
+all track both delays under the same agreement rule. Report how
+many anchors touch another window on either placement, gains and
+losses vs the anchor alone, and results omitting near-limit pairs.
+We expect fewer joint successes than independently repositioning
+all four. This cannot update the original frequency decision. Run
+the same scorer with --train (a train of clicks, no parameter fit).

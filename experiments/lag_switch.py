@@ -237,12 +237,40 @@ def report(name, records):
               'pass' if effect.mean() >= .10 and min(omit) > 0 else 'fail')
 
 
+def timing(original):
+    # For a single translation, the range of the four required shifts is invariant.
+    fixed = [(a,b) for a,b,_,_ in original]
+    groups, times = defaultdict(list), {}
+    for a,b,u,v in original:
+        for r,w in ((a,u),(b,v)):
+            groups[r.file].append(r)
+            marks = np.array(r.marks[:4])
+            times[r] = (marks, marks + peaks(w)[1] - 120)
+    all_pairs = [pair for rows in groups.values() for pair in combinations(rows, 2)]
+    for label, choices in [('paired', fixed), ('all', all_pairs)]:
+        for i, event in enumerate(('marks', 'peaks')):
+            errors, compatible = [], set()
+            for a,b in choices:
+                error = (np.ptp(times[a][i]-times[b][i])+1)//2
+                errors.append(error)
+                if error <= 6:
+                    compatible.update((a,b))
+            if errors:
+                a,b = choices[np.argmin(errors)]
+                print('translations', label, event, 'pairs', len(errors), 'pass',
+                      sum(e<=6 for e in errors), 'rows with match', len(compatible), 'of',
+                      len(times), 'min median samples', min(errors), np.median(errors),
+                      'closest', a.file, a.line, b.line)
+
+
 def checks(original):
+    timing(original)
     def counts(out, key):
         def hit(k):
             return abs(out[key, k] - GAPS) <= 6
         repeat = hit('odd') & hit('even') & (abs(out[key,'odd']-out[key,'even']) <= 6)
-        return np.array([hit('single').all(1).sum(), hit('four').all(), repeat.all()], int)
+        return np.array([hit('single').all(1).sum(), hit('four').all(), repeat.all(),
+                         hit('four').all() and repeat.all()], int)
 
     results = defaultdict(list)
     ratios = []
@@ -258,6 +286,8 @@ def checks(original):
                 for label in ('added','separate'):
                     results[name+' '+label].append((counts(out,label), clean))
                 if name == 'equal':
+                    results['equal both signs'].extend((counts(out, k), clean)
+                                                       for k in ('added','inverted'))
                     for term in ('numerator','energy'):
                         for label in ('added','inverted'):
                             results[term].append((counts(out, term+' '+label), clean))
@@ -268,7 +298,7 @@ def checks(original):
               sum(not .5 <= r <= 2 for r in scale), 'of', len(scale))
         for k, values in results.items():
             z = [v for v,ok in values if ok or not exclude]
-            print(k, 'directions', len(z), 'single four repeat', *sum(z, np.zeros(3,int)))
+            print(k, 'directions', len(z), 'single four repeat joint', *sum(z, np.zeros(4,int)))
 
 
 def run(root, day, details, extra):
