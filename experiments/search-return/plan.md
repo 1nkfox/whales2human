@@ -95,3 +95,23 @@ The planted check adds log(2) to flagged outcomes before refitting.
 For a detection check, count controls where omitting intervening
 marks in an otherwise regular run can create the flag while retaining
 the required recent clicks. This is a vulnerability check only.
+
+## Development decision, before opening 091
+
+[Plan](https://github.com/Waland2/whales2human/commit/0bb64ff2eae234f9ef86d6cbf0a786cf6c86830b)
+and [scorer](https://github.com/Waland2/whales2human/commit/49abe5dce254d766b89294e81466237c4ad98911)
+preceded scoring. Retire the increase. On 1,035 returns in 6,278
+forecasts the fitted cue reduced error from 0.27468404 to 0.27463586
+(0.01754%). All four slopes negative, 112/999 shifts at least as good.
+At 10 s lag the gain was −0.16561%, with wider veto +0.03165%.
+Keep the planned 091 check unchanged. No replacement hypothesis.
+
+Post hoc diagnostics on development, specified here before 091:
+also allow a uniform decrease in the fixed-forecast bound, report
+pre-window, recent and target turns for A and B by A flag, and ask
+how often omitting **at most three consecutive marks** from regular
+gaps could manufacture a flag. For missed copies, flag ≥half the
+smaller 10 s mark set aligning one-to-one within 3 ms of a common
+lag up to 3 s. On 091 also rerun the fixed comparison moving the
+second tag by ±11.27 s ([#488](https://github.com/DenisSergeevitch/whales2human/pull/488)).
+Neither perturbation resolves the clock.
