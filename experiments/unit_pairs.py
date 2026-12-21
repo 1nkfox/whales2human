@@ -86,10 +86,10 @@ def match(x, y):
     return sorted(out)
 
 
-def align(a, b, calls):
+def align(a, b, calls, key=lambda c: c.n):
     selected = [[], []]
-    for n in range(3, 11):
-        groups = [[i for i in bag if calls[i].n == n] for bag in (a, b)]
+    for n in sorted({key(calls[i]) for i in a} & {key(calls[i]) for i in b}):
+        groups = [[i for i in bag if key(calls[i]) == n] for bag in (a, b)]
         m = min(map(len, groups))
         for side, group in enumerate(groups):
             selected[side].extend(group[(2*i+1)*len(group)//(2*m)] for i in range(m))
@@ -302,6 +302,84 @@ def adjust(tables):
               **{k: np.mean([r[k] for r in rows]) for k in MAIN}))
 
 
+def duration_bin(c):
+    return (c.n, round(sum(c.gaps)*1_000_000)//50_000)
+
+
+def extra_checks(total, calls, tables):
+    """Descriptive checks decided only after the primary result (e9b3f2c)."""
+    joint = [c for c in calls if typed(c.alt)]
+
+    def co_memberships(key):
+        return sum(n*(n-1)//2 for n in Counter(map(key, joint)).values())
+
+    agree = co_memberships(lambda c: (c.n, c.label, c.alt))
+    tables["annotation"].append(dict(
+        both_typed=len(joint), only_S01=len(calls)-len(joint),
+        only_S82R=sum(typed(c.alt) for c in total)-len(joint),
+        neither=sum(not typed(c.alt) and not typed(c.label) for c in total),
+        pairs=len(joint)*(len(joint)-1)//2,
+        split_from_S01=co_memberships(lambda c: (c.n, c.label))-agree,
+        merged_from_S01=co_memberships(lambda c: (c.n, c.alt))-agree))
+
+    days = defaultdict(list)
+    for i, c in enumerate(total):
+        days[c.day].append(i)
+    plans, bags = {}, []
+    for row in tables["pairs"]:
+        if row["blocks"] < 4:
+            continue
+        p = row["pair"]
+        blocks, ids = [], defaultdict(list)
+        for pair in tables["matches"]:
+            if pair["pair"] != p:
+                continue
+            keys = [(p[0], pair["date_a"]), (p[1], pair["date_b"])]
+            blocks += keys
+            for day in keys:
+                ids["restored"].append(len(bags))
+                bags.append(days[day])
+                ids["year"].append(len(bags))
+                bags.append([i for i in days[day] if typed(total[i].label)])
+            a, b = (bags[i] for i in ids["year"][-2:])
+            left, right = align(a, b, total, duration_bin)
+            if left:
+                assert [duration_bin(total[i]) for i in left] == [duration_bin(total[i]) for i in right]
+                ids["pace"].extend([len(bags), len(bags)+1])
+                bags.extend([left, right])
+            ids["pace_days"].extend(keys if left else [])
+        plans[p] = (blocks, ids)
+    G = gram(total, bags)
+    for p, (blocks, variants) in plans.items():
+        for tag in ("year", "pace", "restored"):
+            days_used = variants["pace_days"] if tag == "pace" else blocks
+            ids = variants[tag]
+            fold = ([d.year for u, d in days_used] if tag == "year" else
+                    [i//2+1 for i in range(len(ids))])
+            y = [i % 2 for i in range(len(ids))]
+            row = dict(pair=p, check=tag, blocks=len(ids)//2, folds=len(set(fold)),
+                       codas=sum(len(bags[j]) for j in ids))
+            tables["challenge"].append(row)
+            if len(set(fold)) < 2:
+                continue
+            row["min_train_blocks"] = (len(ids)-max(Counter(fold).values()))//2
+            if tag == "pace":
+                # Absolute residuals for aligned calls within each duration bin.
+                delta = [abs(sum(total[l].gaps)-sum(total[r].gaps))*1e3
+                         for a, b in zip(ids[::2], ids[1::2]) for l, r in zip(bags[a], bags[b])]
+                row["mean_gap_ms"], row["max_gap_ms"] = np.mean(delta), max(delta)
+            pred = {}
+            for k in ("count", "type", "timing", "shape", "duration"):
+                if tag == "restored" and k == "type":
+                    continue
+                row[k], pred[k] = classify(G[k], ids, y, fold)
+            if tag == "pace":
+                assert row["count"] == 0.5
+            row["changed_vs_duration"] = sum(pred["duration"] != pred["timing"])
+            record_predictions(tables["challenge_predictions"], tag, p, days_used, fold,
+                               ids, bags, total, pred)
+
+
 def write(path, rows):
     cols = list(dict.fromkeys(k for r in rows for k in r))
     with path.open("w", newline="") as f:
@@ -328,6 +406,7 @@ def run(folder, output):
             distinct_types=len({c.label for c in keep}), jointly_typed=sum(typed(c.alt) for c in keep),
             repeated=len(keep)-len({(c.day[1], c.gaps) for c in keep}), zero_id=sum(c.idn=="0" for c in keep)))
     analyze(calls, tables)
+    extra_checks(total, calls, tables)
     output.mkdir(parents=True, exist_ok=True)
     for key, rows in tables.items():
         write(output / (key + ".csv"), rows)
