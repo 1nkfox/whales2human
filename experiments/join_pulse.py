@@ -44,7 +44,8 @@ def read(root):
     return list(csv.DictReader(data.decode("utf-8-sig").splitlines()))
 
 
-def inventory(rows):
+def inventory(rows, matches=None):
+    """Optionally collect same-day shape matches before consulting focal credits."""
     calls, unsafe = [], set()
     by_day = defaultdict(list)
     for i, r in enumerate(rows, 2):
@@ -59,10 +60,13 @@ def inventory(rows):
         if not complete or not a.role or a.focal not in ("1.0", "0.0"):
             unsafe.add(i)
         for b, other in by_day[tag[:3], n]:
-            if b.tag != tag and "1.0" in (a.focal, b.focal) and all(
+            if b.tag != tag and all(
                 abs(g - h) <= Decimal(".002") for g, h in zip(gaps, other)
             ):
-                unsafe.update((i, b.line))
+                if matches is not None:
+                    matches.append(tuple(sorted((a, b), key=lambda c: c.tag)))
+                if "1.0" in (a.focal, b.focal):
+                    unsafe.update((i, b.line))
         by_day[tag[:3], n].append((a, gaps))
     return calls, unsafe
 
