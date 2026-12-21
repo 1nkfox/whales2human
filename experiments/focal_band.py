@@ -86,7 +86,7 @@ def source(root, strict):
         m = float(r["TsTo"]) + np.r_[0, gaps[gaps > 0].cumsum()]
         if r["Tag"] != "sw061b" or abs(m[-1]-m[0]-durations[i]) > 2/120000:
             raise ValueError(i)
-        incomplete = np.any(gaps[:int(r["nClicks"])-1] <= 0)
+        incomplete = (gaps[:int(r["nClicks"])-1] <= 0).any()
         barred = strict and (i in ambiguous or incomplete)
         yield Call(DAYS[0], r["REC"], i, int(float(r["Focal"])), m, gaps[0], clip, barred)
 
@@ -197,7 +197,7 @@ def logistic(x, y, train):
         return loss, a.T@(expit(v)-b) + np.r_[0, w[1:]]
 
     fit = minimize(objective, np.zeros(a.shape[1]), jac=True, method="BFGS")
-    if np.max(abs(fit.jac)) > 1e-4:
+    if not np.all(np.isfinite(fit.x)) or not np.max(abs(fit.jac)) <= 1e-4:
         raise ArithmeticError(fit.message)
     return z[~train]@fit.x
 
@@ -207,6 +207,7 @@ def classify(calls, details):
     y = np.array([c.focal for c in calls])
     days = np.array([c.day for c in calls])
     scores = np.empty((len(x), 4))
+    # Complete recording dates stay together, including both May 20 tags.
     for day in DAYS:
         for j, columns in enumerate(([0, 1, 2, 3], [0, 1, 2, 3, 4], [4], [0, 1, 2, 3, 5])):
             scores[days == day, j] = logistic(x[:, columns], y, days != day)
@@ -214,13 +215,15 @@ def classify(calls, details):
     mistakes = (scores >= 0) != y[:, None]
     gains = []
     print("day n focal | bits level +band band +sham | errors | gain all unclipped")
+    delta = bits[:, 0]-bits[:, 1]
     for day in DAYS:
         d = days == day
-        delta = bits[:, 0]-bits[:, 1]
         gains.append([delta[d].mean(), delta[d & (x[:, 3] == 0)].mean(),
                       (bits[d, 3]-bits[d, 1]).mean()])
         print(day, int(d.sum()), int(y[d].sum()), fmt(bits[d].mean(0)),
               *mistakes[d].sum(0), fmt(gains[-1][:2]))
+        print("band model missed focal / missed other",
+              *[int(mistakes[d & (y == v), 1].sum()) for v in (1, 0)])
     print("equal-date bits", fmt(np.mean([bits[days == d].mean(0) for d in DAYS], axis=0)))
     print("mean gain all unclipped vs_sham", fmt(np.mean(gains, axis=0)))
     g = np.array(gains)[:, 0]
@@ -230,7 +233,7 @@ def classify(calls, details):
               "p_focal[4] bits[4] in model order above")
         for c, p, loss in zip(calls, scores, bits):
             print("click", c.key, c.clip, c.focal, fmt(c.x), fmt(expit(p)), fmt(loss))
-    return dict(zip([c.key for c in calls], scores))
+    return {c.key: s for c, s in zip(calls, scores, strict=True)}
 
 
 def pairs(calls, stereo=False):
@@ -276,8 +279,19 @@ def matched(records, details):
 
 
 def triples(calls, counts):
-    for b, a, n in zip(calls, calls[1:], calls[2:]):
-        if (b.focal, a.focal, n.focal) != (1, 0, 1):
+    for i, a in enumerate(calls):
+        if a.focal != 0:
+            continue
+        counts["nonfocal"] += 1
+        if i == 0 or calls[i-1].focal != 1:
+            counts["no_prior_B"] += 1
+            continue
+        if i == len(calls)-1:
+            counts["end_of_list"] += 1
+            continue
+        b, n = calls[i-1], calls[i+1]
+        if n.focal != 1:
+            counts["next_not_B"] += 1
             continue
         counts["BAB"] += 1
         if b.barred or a.barred or n.barred:
@@ -288,8 +302,10 @@ def triples(calls, counts):
             counts["invalid"] += 1
         elif max(a.marks[0]-b.marks[0], n.marks[0]-a.marks[0]) > 10:
             counts["late"] += 1
-        elif b.marks[1] >= a.marks[0] or n.marks[0] <= a.marks[1]+.1:
-            counts["overlap"] += 1
+        elif b.marks[1] >= a.marks[0]:
+            counts["unfinished_prior_gap"] += 1
+        elif n.marks[0] <= a.marks[1]+.1:
+            counts["early_return"] += 1
         else:
             yield b, a, n
 
@@ -313,6 +329,8 @@ def pace(records, scores, details):
                 pred = b.gap + np.array([band*update, 0, update, level*update, band*decoy])
                 error = 1000*abs(pred-n.gap)
                 losses.append(error)
+                counts["improved"] += int(error[0] < error[1])
+                counts["worsened"] += int(error[0] > error[1])
                 counts["use_band"] += int(band)
                 counts["use_level"] += int(level)
                 if b.marks[-1] < a.marks[0]:

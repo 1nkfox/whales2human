@@ -51,7 +51,7 @@ def read_marks(root):
     with (root/"retag.csv").open(encoding="utf8") as f:
         march = list(enumerate(csv.DictReader(f), 2))[:218]
     # Check the audio assignment via the earlier sequence convention.
-    march.sort(key=lambda p: (int(p[1]["REC"][10:]), int(p[1]["Whale"])))
+    march.sort(key=lambda p: (int(p[1]["REC"].partition("_")[2]), int(p[1]["Whale"])))
     clips = [i for i in range(1204, 1423) if i != 1390]
     for clip, (i, r) in zip(clips, march, strict=True):
         gaps = [float(r["ICI"+str(j)]) for j in range(1, 41)]
@@ -117,10 +117,10 @@ def main(root, report):
                     sd = np.std(list(map(lag, ys[1:])))
             rows[key] = (role, features(y, u), sd, clip)
             if role == 0 and 0 < k < len(events)-1:
-                (b, j, rb, _, prev), (n, l, rn, _, target) = events[k-1], events[k+1]
+                (b, j, rb, _, prev), (n, nxt, rn, _, target) = events[k-1], events[k+1]
                 if rb == rn == 1 and min(prev, gap, target) > 0 and b[1] < ts[0] <= b[0]+10:
                     if ts[1]+.1 < n[0] <= ts[0]+10:
-                        turns[key] = (j, l, 1000*np.abs(target-np.array([prev, (3*prev+gap)/4])))
+                        turns[key] = (j, nxt, 1000*np.abs(target-np.array([prev, (3*prev+gap)/4])))
 
     keys = sorted(rows)
     x = np.array([rows[k][1] for k in keys])
@@ -133,9 +133,11 @@ def main(root, report):
         expected.update(preds)
         d = sorted((preds[k][1], *v[2]) for k, v in turns.items() if k.startswith(day))
         score, hold, move = np.array(d).T
-        best = max(np.cumsum(np.r_[0, hold-move]))/len(d)
+        cuts = np.r_[True, score[:-1] != score[1:], True]
+        best = max(np.cumsum(np.r_[0, hold-move])[cuts])/len(d)
         print(day, sum(test), "bits", losses.mean(0), "returns", len(d), "ms",
-              np.where(score < 0, move, hold).mean(), hold.mean(), "threshold bound", best)
+              np.where(score < 0, move, hold).mean(), hold.mean(), "threshold bound", best,
+              "unrestricted", np.maximum(0, hold-move).mean())
 
     # Iteratively remove both endpoints of the smallest admissible matrix entry.
     pairs = {}
@@ -172,11 +174,11 @@ def main(root, report):
             np.testing.assert_allclose(np.array(fields[2:12], float),
                                        [clip, role, *vec, *expit(expected[key])], atol=2e-6, rtol=0)
         elif fields[0] == "return":
-            rec, j, i, l, band, level = fields[1:7]
+            rec, j, i, after, band, level = fields[1:7]
             key = f"{rec}/{i}"
             prev, nxt, errors = turns.pop(key)
             use = expected[key] < 0
-            np.testing.assert_equal([int(v) for v in (j, l, level, band)],
+            np.testing.assert_equal([int(v) for v in (j, after, level, band)],
                                     [prev, nxt, int(use[0]), int(use[1])])
             np.testing.assert_allclose(np.array(fields[7:11], float),
                                        [errors[int(use[1])], *errors, errors[int(use[0])]],
