@@ -173,7 +173,9 @@ def prepare(rows, tagdate):
             for b in g:
                 if b.tag == a.tag:
                     continue
-                if all(abs(x - y) <= DUP_TOL for x, y in zip(a.icis, b.icis)):
+                # only the coda's own n - 1 gaps (zero-filled slots beyond them ignored)
+                k = min(a.n - 1, 40)
+                if all(abs(x - y) <= DUP_TOL for x, y in zip(a.icis[:k], b.icis[:k])):
                     a.flag = True
                     b.flag = True
                     npairs += 1

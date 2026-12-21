@@ -234,9 +234,14 @@ def build(rows, tdate, flagged):
 
 # ---------------------------------------------------------------- covariates
 
-def other_index(group, masked=None, edge=EDGE):
-    """Complete other-voice rows sorted by end: (ends, labels, rows)."""
-    oth = sorted((r for r in group if r["focal"] == 0 and r["complete"]),
+def other_index(group, masked=None, edge=EDGE, flagged=frozenset()):
+    """Complete unflagged other-voice rows sorted by end: (ends, labels, rows).
+
+    Flagged rows never enter a feature (plan, duplicate rule). Fixed after the
+    independent check: the first scored version kept them here, which changed only
+    the future placebo (their ends can fall in (t, t + 5] after a censoring point)."""
+    oth = sorted((r for r in group if r["focal"] == 0 and r["complete"]
+                  and r["line"] not in flagged),
                  key=lambda r: (r["end"], r["line"]))
     labels = []
     for r in oth:
@@ -436,15 +441,21 @@ def permuted_labels(ctx, idx_by_tag, R, seed=SEED):
             new = list(labels)
             cl_of = ctx[tag]["cl_of"]
             for ci, (a, b, members) in enumerate(ctx[tag]["clusters"]):
+                # the pool is every rated complete other-voice row of the cluster (as
+                # planned, flagged rows included, so the draw order is unchanged); labels
+                # are written back only to unflagged rows, the ones that enter features
+                lab_of = {r["line"]: (labels[pos[r["line"]]] if r["line"] in pos
+                                      else steadiness(r["n"], r["ipis"]))
+                          for r in members if r["focal"] == 0 and r["complete"]}
                 rated = [r for r in sorted(members, key=lambda r: (r["start"], r["line"]))
-                         if r["focal"] == 0 and r["complete"]
-                         and labels[pos[r["line"]]] is not None]
+                         if r["line"] in lab_of and lab_of[r["line"]] is not None]
                 if len(rated) < 2:
                     continue
-                labs = [labels[pos[r["line"]]] for r in rated]
+                labs = [lab_of[r["line"]] for r in rated]
                 rng.shuffle(labs)
                 for r, v in zip(rated, labs):
-                    new[pos[r["line"]]] = v
+                    if r["line"] in pos:
+                        new[pos[r["line"]]] = v
             res[tag] = new
         out.append(res)
     return out
@@ -506,7 +517,7 @@ def analyse(rows, R=PERMS, out=print, cases_file=None, procs=1, sens=True):
         f"by a flagged target {fcens['flagged target']}, by another flagged row "
         f"{fcens['flagged row']}")
     rs = risk_sets(cases)
-    idx = {t: other_index(c["group"]) for t, c in ctx.items()}
+    idx = {t: other_index(c["group"], flagged=flagged) for t, c in ctx.items()}
     own = {t: sorted(r["end"] for r in c["group"] if r["focal"] == 1 and r["complete"]
                      and r["line"] not in flagged) for t, c in ctx.items()}
     labels = {t: idx[t][1] for t in ctx}
@@ -585,7 +596,7 @@ def analyse(rows, R=PERMS, out=print, cases_file=None, procs=1, sens=True):
     if sens:
         out("-- sensitivity and placebo (not used for the verdict)")
         for edge in (Fraction(5, 100), Fraction(20, 100)):
-            lab_e = {t: other_index(c["group"], edge=edge)[1] for t, c in ctx.items()}
+            lab_e = {t: other_index(c["group"], edge=edge, flagged=flagged)[1] for t, c in ctx.items()}
             De = design(raw, lab_e)
             b = fit(De, FULL)
             out(f"edge {float(edge)} ms: beta {b[0]:.8f}, HR {math.exp(b[0]):.6f}, "
@@ -602,7 +613,7 @@ def analyse(rows, R=PERMS, out=print, cases_file=None, procs=1, sens=True):
                 if r["focal"] == 0 and r["complete"] and any(
                         s <= r["end"] and e >= r["start"] for s, e in wsp):
                     masked.add(r["line"])
-        lab_m = {t: other_index(c["group"], masked=masked)[1] for t, c in ctx.items()}
+        lab_m = {t: other_index(c["group"], masked=masked, flagged=flagged)[1] for t, c in ctx.items()}
         Dm = design(raw, lab_m)
         b = fit(Dm, FULL)
         out(f"masking (rows overlapping a wearer row unrated, {len(masked)} rows): "

@@ -4252,5 +4252,9 @@ s = 1 (E_s 362.118582) and 227 have z = 1 with s = 0. β_steady −0.08455775 (H
 date jackknife 0.803243–1.051253), held-out gain −0.00007104 nats per event, 6/12 scored
 dates positive, β_steady −0.04005376 without 2015-03-02, shuffle p_upper 0.8440 and
 p_lower 0.1580, verdict **refuted**. The scorer prints the per-date, per-tag, per-voice,
-sensitivity and placebo tables on the result page and runs in about 6 minutes with three
-processes. CHECKER_README No manual steps.
+sensitivity and placebo tables on the result page and took about 12 minutes with three
+processes on a shared machine. The independent checker, written from the plan alone,
+prints the same counts, coefficients, gains, jackknife and shuffle values (same seed and
+draw order) and 457 flagged rows; its future placebo gives O 417, E 366.728385,
+HR 1.006778, which the scorer now also prints (earlier scorer version O 418, HR 1.004758,
+with flagged rows left in the feature index). No manual steps.

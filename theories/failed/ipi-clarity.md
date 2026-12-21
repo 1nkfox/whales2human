@@ -18,7 +18,30 @@ Owner @OWNER · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/P
 
 ## Independent check
 
-CHECKER_PARAGRAPH
+A second script, [ipi_clarity_check.py](../../experiments/ipi_clarity_check.py),
+was written from the frozen plan with its own CSV parser, exact `Fraction` times,
+selection code and Newton solver. On the first scored version both scripts agreed
+exactly on every selection count (1,580 candidates, 998 retained, 955 events, 43
+censored, 5 censored at a flagged row), on O_s 374 and E_s 362.118582, on all five
+coefficients, the held-out gain and its per-date values, the 14 leave-one-date-out
+coefficients, the dominant-date refit, the 499-shuffle null (same mean −0.00834047 and
+median −0.00969058, 421 shuffles at or above the observed value, p_upper 0.844,
+p_lower 0.158) and on every cue sensitivity. They disagreed in two places, and the plan
+text decided each one:
+
+- **Duplicate flags, 457 vs 455 rows.** The checker compared all 40 stored ICI
+  columns; the scorer compared only the coda's own n − 1 gaps. The plan's "every stored
+  ICI" refers to the coda's gaps, and the S19A convention leaves the zero-filled slots
+  past n − 1 out. **The scorer was right**; the checker now uses the first n − 1 gaps
+  and flags the same 457 rows. No case changed.
+- **Future placebo, HR 1.005 (418 / 367.47) vs 1.007 (417 / 366.73).** The scorer kept
+  duplicate-flagged other-voice rows in its feature index. The plan says "flagged rows
+  never enter a case or a feature". In the main model this was harmless, because a
+  flagged row near a case either excludes it or censors it first. But in the placebo
+  window (t, t + 5] a flagged row can end after the censoring point. **The checker was
+  right**; the scorer now drops flagged rows from features, and the placebo is
+  HR 1.007 (earlier version 1.005). The shuffle pool is unchanged (every rated complete
+  other-voice row of the cluster, as planned), so the draws are unchanged.
 
 ## Question and explanations
 
@@ -75,9 +98,10 @@ That flags 457 rows (281 wearer, 176 other). The rule excludes **363 cases**. Wi
 1,338 would be retained. It also censors **5 follow-ups** at a flagged row (3 of them
 the next wearer coda). Flagged rows never enter a feature.
 
-Of the 2,341 complete other-voice codas on the tags with wearer labels, all had three
-positive IPIs and 1,540 (65.8%) were steady. The share differs by tag, from 12 of 39 on
-sw119b to 21 of 22 on sw114b, and by local voice. The scorer prints both tables.
+Of the 2,174 complete, unflagged other-voice codas on the tags with wearer labels, all
+were rated and 1,412 (64.9%) were steady (earlier draft: 2,341 and 1,540, counting
+flagged rows). The share differs by tag, from 11 of 32 on sw119b (earlier draft 12 of
+39) to 21 of 22 on sw114b, and by local voice. The scorer prints both tables.
 
 ## Result
 
@@ -129,7 +153,7 @@ counts are in the scorer output.
 | cue window 2 s instead of 5 s | 0.796 | 80 / 101.78 |
 | codas overlapping a wearer coda treated as unrated (670 rows) | 0.724 | 147 / 165.25 |
 | without sw061b | 0.961 | 207 / 197.60 |
-| future placebo: steady coda ending in (t, t + 5] | 1.005 | 418 / 367.47 |
+| future placebo: steady coda ending in (t, t + 5] | 1.007 (earlier version 1.005) | 417 / 366.73 (earlier 418 / 367.47) |
 
 None of the cue variants goes in the predicted direction. Two variants lean the other way. In the
 first 2 s after a steady coda the wearer started less often (HR 0.80), and so it did
