@@ -30,8 +30,8 @@ Use the median P of B's previous five intervals. Each must be
 0.25–1.5 s and within 20% of P. At 1.6 P predict a next interval of
 1.8–2.2 P, called a double below. Count a mark just after issue but
 before 1.8 P as a miss. A's cue spans 0.8–1.2 P. Require at least
-100 ms between the latest allowed A information and issue. The cue
-could never explain why B was already late in this design.
+100 ms between the latest allowed A information and issue. The test
+conditions on B being late and cannot tell us why it was late.
 
 The immediate timing test in [#429](https://github.com/DenisSergeevitch/whales2human/pull/429)
 excluded long gaps and found copies of whole trains in both lists.
@@ -62,7 +62,7 @@ targets. Each new fit uses only training rows for scaling and coefficients.
 | Both plus current A cue | .440968 | .203902 |
 | B with seconds occupied instead of clicks counted | .380051 | .205994 |
 | Also include B's previous fraction of doubles | .368821 | .180230 |
-| Both updated histories, with B's fraction | .373712 | .176810 |
+| Both histories with occupied seconds and B's fraction | .373712 | .176810 |
 | Updated plus earlier cue | .374097 | .176829 |
 | Updated plus current cue | .373342 | .176852 |
 
@@ -200,7 +200,10 @@ have given a small apparent cue gain (.158517 to .158064).
   The table counts records once per prospective partner. A qualifying
   B decision gets total weight one. We use distinct timestamps, first
   row on ties. The 8,086 duplicate timestamps on 186b were removed.
-  The extra four regions lost 65 duplicate timestamps.
+  The extra four regions lost 65 duplicate timestamps. Every
+  duplicate agreed on depth. The estimates concern the listed marks.
+  Click detection, individual behavior and device differences may
+  all affect the rate.
 - Require a regular A train by B's last mark, with its latest click
   no more than 1.5 A periods old. Require A's record to extend through
   the information cutoff and B to have a later timestamp. The check
@@ -243,6 +246,12 @@ for 241. [S164F](../../SOURCES.md#s164f-double-deployments) and
 [#507](https://github.com/DenisSergeevitch/whales2human/pull/507)
 identify 248 as a double attachment. Norwegian exposure periods
 are included. The archive's own cue-rate study excludes exposed tags.
+
+**Reconstruction.** A [second implementation](../../experiments/missed_beat_check.py)
+read the original tables independently and matched all 3,846 paired
+candidates including the control, all 13 flanking links and all
+4,242 single-tag decisions. The largest absolute log-odds difference
+was below 2 × 10⁻⁸. This checks the computation on the same records.
 
 **Next test.** On synchronized, separately localized animals, verify
 each apparent gap in continuous audio before scoring its return.
