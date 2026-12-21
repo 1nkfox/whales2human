@@ -4,6 +4,7 @@ import argparse
 import csv
 import hashlib
 from collections import Counter, defaultdict
+from datetime import date, datetime, timedelta
 from decimal import Decimal
 from fractions import Fraction
 from heapq import nsmallest
@@ -225,6 +226,16 @@ def audit(root, views, listed, data):
     raw = read(root, "retag.csv")
     marks, bad = load(root, views, "retag.csv")
     by_line = {m.line: m for m in marks}
+    catalog = {}
+    for r in read(root, "S01/DominicaCodas.csv"):
+        day = datetime.strptime(r["Date"].replace("-", "/"), "%d/%m/%Y").date()
+        catalog[r["codaNUM2018"]] = day, r["Clan"]
+
+    def labeled(tag, rows):
+        year = 2014 if tag in EARLY[:3] else 2015 if tag in EARLY[3:]+LATE[:3] else 2016
+        day = date(year, 1, 1) + timedelta(days=int(tag[:3])-1)
+        expected = day, "EC2" if tag == "103a" else "EC1"
+        return all(catalog.get(raw[i-2]["codaNUM2018"]) == expected for i in rows)
 
     def peer(c, q):
         return (len(c.gaps) >= 3 and q.valid and q.tag != c.tag and q.tag[:3] == c.tag[:3]
@@ -233,11 +244,21 @@ def audit(root, views, listed, data):
 
     for split in (EARLY, LATE, ["103a"]):
         outcome, scores, kept = Counter(), defaultdict(list), defaultdict(list)
+        checks = {key: defaultdict(list) for key in ("catalogue", "both B >=4")}
         for (tag, prev, cue, target), values in listed.items():
             if tag not in split:
                 continue
             scores[tag].append(values[5])
             p, a, b = [by_line[i] for i in (prev, cue, target)]
+            wait, hist, local, _, _, saved, actual, *estimates = values
+            err = [abs(actual-e) for e in estimates] + [abs(wait-hist), abs(wait-local), saved]
+            if labeled(tag, (prev, cue, target)):
+                checks["catalogue"][tag].append(err)
+            else:
+                print("Catalogue exclusion", tag, prev, cue, target, "cue clicks", len(a.clicks),
+                      "cue label", labeled(tag, [cue]), "saved (ms)", round(saved, 5))
+            if min(len(p.clicks), len(b.clicks)) >= 4:
+                checks["both B >=4"][tag].append(err)
             ip, ia, ib = [pulse(raw[i-2]) for i in (prev, cue, target)]
             if None in (ip, ia, ib):
                 reason = "missing"
@@ -267,6 +288,13 @@ def audit(root, views, listed, data):
         daily = {t: mean(xs) for t, xs in scores.items()}
         print("Pulse check", split[0], dict(outcome), "days", len(kept),
               "saving (ms)", round(mean(map(mean, kept.values())), 5) if kept else "NA")
+        for label, group in checks.items():
+            daily_errors = [np.mean(items, axis=0) for items in group.values()]
+            print(label, split[0], sum(map(len, group.values())), "days", len(group),
+                  "A EC1 EC2 Pacific, B history EC1, saved (ms)",
+                  np.mean(daily_errors, axis=0).round(5) if group else "NA")
+            print("  n and saving (ms) by tag",
+                  {t: (len(group[t]), round(float(v[-1]), 5)) for t, v in zip(group, daily_errors)})
         if len(daily) > 1:
             omit = [mean(v for t, v in daily.items() if t != key) for key in daily]
             print("Fixed omission savings (ms)", round(min(omit), 5), round(max(omit), 5))
