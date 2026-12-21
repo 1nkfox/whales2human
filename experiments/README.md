@@ -4266,6 +4266,12 @@ reuse, first baseline results (344 rows), B-only updates and clock
 offsets. Expect mean savings −.001445 when moving the second tag 10 s
 later and +.000878 when moving it 10 s earlier.
 
+The [review checks](buzz-order-checks.md#review-checks) run in the same
+audit command. Expect B + order error .160350, saving +.000783 over
+B alone, −.000449 without 259 and a maximum saving of .000947. The
+context rotation counts are 34/999 for x alone and 97/999 for x and
+q together (349 and 445 without 259). Both use identical offsets.
+
 Each `row` gives group, A tag and two R row names in time order, B tag
 and target row, gap from A window end in seconds, A flags, B outcome,
 B flag five minutes earlier, indicator of no B starts over the last

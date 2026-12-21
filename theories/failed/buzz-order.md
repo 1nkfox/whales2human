@@ -3,12 +3,17 @@
 [T-613 · #613](https://github.com/DenisSergeevitch/whales2human/pull/613) · @ormeilu with OpenAI Codex · 2026-12-21 · exploratory
 · [plan](../../experiments/buzz-order-plan.md) · [decisions](../../experiments/buzz-order-checks.md) · [replay](../../experiments/README.md#feeding-buzz-order)
 
-**Retire this forecast.** Take two minutes on whale A's tag. Exactly
-one minute contains the start of a rapid series of feeding clicks.
-When it was the later minute, whale B started a buzz in **147 of 321**
-target minutes (46%). When it was the earlier one, B started in **129
-of 322** (40%). Yet adding the order to both whales' histories improved
-prediction on only one of four pairs. B's own history did better overall.
+**The small gain depended on one pair.** Take two minutes on whale
+A's tag. Exactly one contains a feeding buzz start. Does knowing which
+minute it was help predict a new start on whale B? Adding order to
+B's own forecast after scoring reduced average error from **.161133
+to .160350**. It helped on two of four pairs and hurt on average
+without pair 259. The planned update to both whales' histories helped
+only on 259. We retire the planned rule.
+
+B started in 147 of 321 target minutes (45.8%) when the later minute
+was positive and 129 of 322 (40.1%) when the earlier one was positive.
+Without 259 the gap shrinks to 106/259 (40.9%) vs 99/259 (38.2%).
 
 [Earlier work](buzz-direction.md) compared a further start with zero
 after recent feeding. Here we hold the number of positive minutes
@@ -16,7 +21,7 @@ fixed. A short-lived response should favor the more recent start.
 But 01 can catch a whale entering a feeding stretch and 10 can catch
 it leaving one. Both whales could be tracking the same prey.
 
-## What was known
+## How we made the forecast
 
 Use the start of a minute on B at ≥20 m depth. Take A's latest full
 minute ending at least 30 seconds earlier and the minute before it.
@@ -48,19 +53,39 @@ unexpected given context. See the [fixed equation](../../experiments/buzz-order-
 
 Dates are UTC starts of overlap. Each entry under 01 or 10 is B starts
 over decisions. Scores are mean squared probability errors (Brier,
-lower is better). Savings compare context with order. Each pair gets
-equal weight in the last row, despite the different sample sizes.
+lower is better). Each pair gets equal weight in the last row.
+The two columns marked + order apply the same adjustment to different
+starting probabilities.
 
-| 2019 pair | 01 | 10 | B alone | Context | With order | Saved |
+| 2019 pair | 01 | 10 | B alone | B + order (post hoc) | Context | Context + order (planned) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Aug 29 · 241a/b | 79/170 | 69/164 | .197948 | .205640 | .207054 | −.001414 |
-| Sep 2 · 244a/245a | 10/51 | 13/54 | .143743 | .181203 | .181474 | −.000271 |
-| Sep 12 · 255b/c | 17/38 | 17/41 | .107789 | .095411 | .095632 | −.000221 |
-| Sep 16 · 259a/b | 41/62 | 30/63 | .195050 | .193655 | .188115 | +.005540 |
-| **Equal pairs** | | | **.161133** | **.168977** | **.168069** | **+.000909** |
+| Aug 29 · 241a/b | 79/170 | 69/164 | .197948 | .198352 | .205640 | .207054 |
+| Sep 2 · 244a/245a | 10/51 | 13/54 | .143743 | .146192 | .181203 | .181474 |
+| Sep 12 · 255b/c | 17/38 | 17/41 | .107789 | .106282 | .095411 | .095632 |
+| Sep 16 · 259a/b | 41/62 | 30/63 | .195050 | .190574 | .193655 | .188115 |
+| **Equal pairs** | | | **.161133** | **.160350** | **.168977** | **.168069** |
 
-All four pairs supplied both orders and outcomes. Order helped 340
-decisions and hurt 303. On 241b, rows 29429–30 gave 01. The chance
+### Adding order to the stronger baseline
+
+Context beat B alone on each of the three development groups left out
+in turn. In 2019 it lost by .007845 on average. As
+[@siriusfreak pointed out in review](https://github.com/DenisSergeevitch/whales2human/pull/613#pullrequestreview-6439477147),
+comparing only the planned update with B alone mixes the cost of
+transferring the context model with the contribution of order.
+
+The post hoc check starts from B's own probability of a buzz. It
+keeps the estimate q of how likely 01 was given **both** histories.
+This gave the lowest average error of the four forecasts, saving
+**.000783** against B alone. Savings were −.000403, −.002449, +.001507
+and +.004476 in table order. Without 259 the mean is **−.000449**.
+Even choosing the best common weight in hindsight (w = .353) saves
+only .000947, below the .001 target.
+
+### Planned update to context
+
+All four pairs supplied both orders and outcomes. Adding order saved
+.000909 on average (−.001414, −.000271, −.000221 and +.005540 by pair).
+It helped 340 decisions and hurt 303. On 241b, rows 29429–30 gave 01. The chance
 assigned to 241a row 28094 rose from 61.2% to 71.2%, but no start was
 marked. The reverse mistake occurred on 245a rows 33626–27. After
 10 the forecast for 244a row 32996 fell from 37.5% to 28.4%. B started.
@@ -71,15 +96,23 @@ marked. The reverse mistake occurred on 245a rows 33626–27. After
   On 241 it lost in both directions. On 259 it saved .010868 with
   259a as B and .000777 with 259b as B.
 - Rotating order within direction and UTC half-hour matched or beat
-  the gain **34/999** times. This passes the planned rotation check.
-  These shifts keep local totals but can make adjacent flags
-  incompatible. They cannot rule out a shared dive cycle.
+  the gain **34/999** times, narrowly passing the planned cutoff
+  of fewer than 50. Pair 259 drives this result. The counts by pair
+  were 127, 661, 388 and 0. Without 259 the count rises to **349/999**.
+  The plan shifts the observed order x while keeping q fixed. Shifting
+  x and q together by the same offsets gave **97/999** across all four
+  pairs in a post hoc check. Both controls keep local order totals but
+  can make adjacent flags incompatible. Neither tests transfer across
+  pairs or rules out a shared dive cycle.
 - Omit 259 and the mean saving becomes **−.000635**. Omit the largest
   pair, 241, and it rises to +.001683. The central 95% of all 256
   ordered four-pair resamples runs from −.001116 to +.004087.
   Four groups give limited information about new encounters.
-- B's fifth preceding minute, before both cue minutes, already differed.
-  On 259 it had starts in 32/62 before 01 and 44/63 before 10.
+- On 259 the earlier imbalance ran in the opposite direction. In B's
+  fifth preceding minute, before both cues, B started less often before
+  01 (32/62) than before 10 (44/63). Across all five history minutes,
+  the B-only model predicted a gap of just +.009 on 259 compared with
+  the observed +.185 (01 minus 10).
   Earlier counts in table order for the other three pairs were
   69 vs 76, 10 vs 9 and 19 vs 19 with the same denominators.
   Requiring four completed B minutes without a new start leaves
@@ -87,7 +120,7 @@ marked. The reverse mistake occurred on 245a rows 33626–27. After
   3/6 vs 0/5 on 259. Even with no recent start, a pursuit could
   already be underway.
 
-## Can any smaller adjustment work?
+## Could a smaller adjustment rescue the context forecast?
 
 Let d = p(1−p)(x−q), with context probability p, order flag x and
 predicted probability q of 01. For outcome y, the saving from using
@@ -144,8 +177,7 @@ reachability alone.
   uninterrupted baseline runs gives 65, 75, 79 and 125 decisions.
   Order now improves on context in three pairs, with only 20/999
   rotations doing as well. It still loses to B alone, .159236 vs
-  .153060. Applying the same timing adjustment directly to B alone
-  on all 643 decisions, retaining q, helps only 255 and 259.
+  .153060.
 
 ## What remains open
 

@@ -45,15 +45,45 @@ def first_run(tags, group, rows):
     return [r for r in rows if r.start + 2*study.MINUTE <= ends[r.a] and r.t < ends[r.b]]
 
 
-def own_check(train, group, rows, x, y, q):
-    own = base.logistic(base.forecast(train, rows, "own", "y"))
-    update = own + .5 * own * (1-own) * (x-q)
-    saved = ((y-own)**2 - (y-update)**2).mean()
-    print("own gain", group, saved)
+def review_checks(train, samples):
+    """Same test decisions and order propensity q, two different starting forecasts."""
+    own_scores, nulls, gains = {}, {}, {}
+    fixed_rng = np.random.default_rng(701)
+    joint_rng = np.random.default_rng(701)
+    for group, (rows, x, y, p, q, gain) in samples.items():
+        own = base.logistic(base.forecast(train, rows, "own", "y"))
+        step = own * (1-own) * (x-q)
+        loss = np.mean((y-own-.5*step)**2)
+        saved = np.mean((y-own)**2) - loss
+        own_scores[group] = (loss, saved, 2*np.mean((y-own)*step), np.mean(step**2))
+        print("B update", group, "loss gain", loss, saved, "01-10 predicted observed",
+              own[x == 1].mean()-own[x == 0].mean(), y[x == 1].mean()-y[x == 0].mean())
+
+        # Rotating the residual x-q moves both quantities by the same offset.
+        fixed = study.rotations(rows, x, q, p, y, fixed_rng)
+        joint = study.rotations(rows, x-q, np.zeros_like(q), p, y, joint_rng)
+        nulls[group] = np.stack([fixed, joint])
+        gains[group] = gain.mean()
+
+    loss, saved, a, b = np.mean(list(own_scores.values()), axis=0)
+    w = np.clip(a/(2*b), 0, 1)
+    print("B update equal loss gain", loss, saved, "gain without 259",
+          np.mean([v[1] for g, v in own_scores.items() if g != "259"]),
+          "best weight and saving", w, a*w-b*w*w)
+
+    def counts(groups):
+        observed = np.mean([gains[g] for g in groups])
+        shifted = np.mean([nulls[g] for g in groups], axis=0)
+        return np.sum(shifted >= observed-1e-14, axis=1)
+
+    for g in samples:
+        print("context rotations x / joint", g, *counts([g]))
+    print("context rotations x / joint equal", *counts(samples), "without 259",
+          *counts([g for g in samples if g != "259"]))
 
 
 def sensitivity(tags, train, offset, original):
-    scores, initial = [], {}
+    scores, initial, samples = [], {}, {}
     rng = np.random.default_rng(701)
     for g, names in base.LATE.items():
         b = names[1]
@@ -70,7 +100,7 @@ def sensitivity(tags, train, offset, original):
               len(keys)-common, gain.mean())
         if offset == 0:
             reuse(g, rows, gain)
-            own_check(train, g, rows, x, y, q)
+            samples[g] = (rows, x, y, p, q, gain)
             print("first baseline", g)
             initial[g] = study.report(g, train, first_run(tags, g, rows), rng, False)
     saved, a, b = np.mean(scores, axis=0)
@@ -78,6 +108,7 @@ def sensitivity(tags, train, offset, original):
     if offset == 0:
         print("first baseline only, exploratory")
         study.summarize(initial)
+        review_checks(train, samples)
         _, slope, curvature = scores[0]  # 241 must improve
         limit = slope/curvature
         w = np.clip(a/(2*b), 0, min(1., limit))

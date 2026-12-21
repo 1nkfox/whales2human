@@ -71,3 +71,10 @@ For the original context update, reuse the same random offsets to
 compare rotating x alone with rotating x and q together. Report each
 pair and omit 259 without redrawing the other pairs. These checks
 follow review on the same recordings.
+
+B + order scored .160350, saving .000783 over B alone and losing
+.000449 without 259. In the planned context comparison, 34/999
+rotations matched or beat the gain, 349/999 without 259 and 97/999
+when rotating x and q together across the original four pairs.
+The independent reader and a separate direct rotation of both
+arrays reproduced these counts. No change to the frozen verdict.
