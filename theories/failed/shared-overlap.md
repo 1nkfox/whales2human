@@ -78,8 +78,8 @@ table is printed by the scorer. Each date comes from the S01 `Date` column of th
 Of the 2,510 non-wearer rows, 157 had a blank role (all sw133b), 167 were removed by the cross-view
 duplicate rule and 18 were in clusters shorter than 10 s. Another 439 were in clusters without a
 retained wearer coda, and 23 started in blocked wearer time. That leaves **1,706 retained** (total
-reconciled). Of the 1,423 wearer rows, 1,140 are retained wearer time, 2 have unknown ends (more than
-40 clicks) and 281 are flagged by the cross-view rule. That rule flagged 457 rows in all (equal click
+reconciled). Of the 1,423 wearer rows, 1,140 are retained wearer time, 2 have unknown ends (S19A lines 182 and
+396: a stored zero gap, and 54 clicks with only 40 gaps stored) and 281 are flagged by the cross-view rule. That rule flagged 457 rows in all (equal click
 count, every gap within 2 ms on another tag of the same date, both sides). Among retained cases, 24
 share clicks with a wearer row and none is an echo-like copy.
 
