@@ -42,4 +42,28 @@ for n in (1, 2):
     m = np.arange(len(x)) <= n
     p, _ = s["ridge"](x, np.array([0.]*n+[2., 999.]), m, ~m, x.ravel())
     assert np.isclose(p[0], 1.)
-print("Passed return, copy, clock, motion and weighting checks.")
+
+# Changing the target movement after t and the source after u can
+# change the observed turn but must leave all predictors at t untouched.
+def synthetic(name):
+    v = object.__new__(s["Tag"])
+    v.name, v.offset, v.end = name, 0, 50*ns
+    v.p = np.full(501, 150.)
+    v.axis = np.tile([1., 0., 0.], (501, 1))
+    v.times = np.arange(30, 36)*ns
+    v.reg, v.gaps = v.times[1:], np.diff(v.times)
+    v.lines = np.arange(2, 8)
+    v.flags = v.loc = np.array([], dtype=np.int64)
+    return v
+
+
+a, b = synthetic("A"), synthetic("B")
+bad = np.array([35*ns+1])  # copy first knowable after cutoff
+before = s["trials"]("test", [a, b], bad)[0]
+a.p[351:] = 0
+a.axis[351:] = [0., 0., 1.]
+b.axis[401:] = [0., 1., 0.]
+after = s["trials"]("test", [a, b], bad)[0]
+assert before[0][1] == after[0][1] == 40 and before[1] == after[1]
+assert before[0][-1] == 0 and np.isclose(np.expm1(after[0][-1]), 90)
+print("Passed return, copy, clock, motion, weighting and look-ahead checks.")

@@ -131,7 +131,7 @@ def motion(states, t, duration=10):
     return [speed, abs(speed), math.log1p(degrees)]
 
 
-def build(root, data, pair, diagnostic=True):
+def build(root, data, pair, suspect=None):
     a, b, cs = pair
     offset = cs*10_000_000
     x, y = sorted(data[a]), [k+offset for k in sorted(data[b])]
@@ -152,8 +152,11 @@ def build(root, data, pair, diagnostic=True):
         diff = abs(s1[t-5][0] - s2[t-5][0])
         if min(s1[t-5][0], s2[t-5][0]) < 100:
             continue
-        if diagnostic:
-            aligned += aligns(*(m[bisect_right(m, u-10*S):bisect_right(m, u)] for m in (x, y)))
+        if suspect is not None:
+            windows = [m[bisect_right(m, u-10*S):bisect_right(m, u)] for m in (x, y)]
+            if aligns(*windows):
+                suspect.update(((a, t), (b, t)))
+                aligned += 1
         both = []
         for tag, marks, shift, states, (tempo, ret, last) in (
                 (a, x, 0, s1, rx), (b, y, offset, s2, ry)):
@@ -161,7 +164,7 @@ def build(root, data, pair, diagnostic=True):
             for k in (t-25, t-15, t-5):
                 z, vec = states[k]
                 h.extend([z, abs(math.atan2(vec[2], math.hypot(*vec[:2]))), *motion(states, k)])
-            if diagnostic and not ret:
+            if suspect is not None and not ret:
                 removals[fake(marks, u)] += 1
             loc = data[tag][marks[ret[-1]]-shift] if ret else 0
             both.append((tag, states, h+tempo, data[tag][marks[last]-shift], loc, len(ret)))
@@ -174,7 +177,7 @@ def build(root, data, pair, diagnostic=True):
                     + [int(rb > 0), int(ra > 0)])
             cases[A, t] = (B, [la, lb, ra, rb, n], [diff, motion(states, t-15)[2],
                            motion(states, t)[2], motion(states, t+10)[2]], feat)
-    if diagnostic:
+    if suspect is not None:
         print(a, "directed cases, aligned intervals, min deletions (0 impossible)",
               len(cases), aligned, dict(removals))
     return cases
@@ -204,6 +207,28 @@ def forecasts(train, test):
     return np.array(predictions).T
 
 
+def sensitivity(packs, suspect):
+    # S196T and T-210. Omit 061 (no second ID). Fork overlaps 078/090,
+    # TBB overlaps 119/091. Other dates have disjoint known wearers.
+    disjoint = {0: [2, 3], 2: [0], 3: [0], 4: [2, 3]}
+    screened = [{k: v for k, v in p.items() if k not in suspect} for p in packs]
+    for label, batches in (("no possible copies", screened), ("disjoint wearers", packs)):
+        scores = []
+        for i, cases in enumerate(batches):
+            if batches is packs and i not in disjoint:
+                continue
+            fit = disjoint[i] if batches is packs else [j for j in range(4) if j != i]
+            train = {k: v for j in fit for k, v in batches[j].items()}
+            x, y = matrices(cases)
+            pred = forecasts(train, cases)
+            mse = np.mean((pred[:, 1:] - y[:, None])**2, axis=0)
+            scores.append(mse)
+            print(label, PAIRS[i][0], len(cases), int(x[:, -1].sum()), mse)
+        base, plus = np.mean(scores[:-1], axis=0)
+        print(label, "development, April gain%", 100*(1-plus/base),
+              100*(1-scores[-1][1]/scores[-1][0]))
+
+
 def main(root, dev, later):
     observed = {}
     for path in (dev, later):
@@ -213,7 +238,8 @@ def main(root, dev, later):
                 assert key not in observed
                 observed[key] = row
     data = source(root)
-    packs = [build(root, data, pair) for pair in PAIRS]
+    suspect = set()
+    packs = [build(root, data, pair, suspect) for pair in PAIRS]
     assert set(observed) == set().union(*packs)
     for i, cases in enumerate(packs):
         train = {k: r for j, batch in enumerate(packs[:4]) if i != j for k, r in batch.items()}
@@ -227,9 +253,10 @@ def main(root, dev, later):
             assert np.allclose(metrics + list(forecast), [float(r[k]) for k in fields],
                                rtol=0, atol=1e-8), key
     print("Verified all", len(observed), "rows and three forecasts each.")
+    sensitivity(packs, suspect)
     train = {k: r for batch in packs[:4] for k, r in batch.items()}
     for cs in (200020, 202274):
-        cases = build(root, data, (*PAIRS[4][:2], cs), False)
+        cases = build(root, data, (*PAIRS[4][:2], cs))
         x, y = matrices(cases)
         loss = ((forecasts(train, cases)-y[:, None])**2).mean(axis=0)
         print("April offset, n, flags, losses, gain%", cs/100, len(x),
