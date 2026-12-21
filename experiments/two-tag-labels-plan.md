@@ -288,3 +288,57 @@ each model's probability) and with forced decisions; report clipped
 views and trains separately (timing here uses the leading-edge onset,
 not the peak, so saturation affects level more than time); give
 per-file-pair breakdowns.
+
+## After scoring (every attempt kept)
+
+No rule, threshold or unit above was changed to rescue a result.
+
+1. **Attempt 1, the frozen run.** The pulse-slip screen as first
+   implemented dropped any two simultaneous trains whose delays differed
+   by 2.8–3.8 ms, without checking that they were the same source. It
+   removed 265 clicks of the persistent tracks, the a15/b19 drift moved
+   to +53.8 ppm (27–120), and the bootstrap offset spread made almost
+   every unit abstain: **1 decided annotated view** in both windows. S1,
+   S2, S3: inconclusive. Output kept as `attempt1`.
+2. **Attempt 2, one change.** The screen only counts candidates (5 and
+   3) and keeps all trains, as the plan's own rival analysis says a slip
+   moves units outward and does not change a side. Clock as in the
+   addendum. Decided annotated views: 8, all in a15/b19; **H = 3/4 focal
+   views on the other side**, one window only, so S1 stays
+   *inconclusive* by the frozen rule. S2: 4 and 2 decided loud trains
+   (inconclusive). S3: 8 decided views, nothing to score (printed for
+   completeness). K1: decoys keep 6–13 % of the a15/b19 matches (three
+   of six shifts above the 10 % target; regular echolocation trains
+   rematch at other shifts) and 0–5 % on a16/b21. K3: moving the offset
+   by ±h puts every decided view on one side (0/27 and 21/0), so the
+   side labels are set by the offset estimate.
+3. **Diagnostics after the score (exploratory).**
+   - The two persistent extreme tracks of a15/b19 (u ≈ +2.5 to +2.7 ms
+     and −2.9 ms, 52–144 clicks each) are 17–28 dB below each tag's loud
+     reference on **both** tags. They are not the wearers' own clicks,
+     so the mode midpoint is the midpoint of two other sources and not
+     the clock zero. The premise of S1–S3 fails on this date.
+   - The three focal-on-a "contradictions" are the three clipped
+     both-credited links at 35–45 s. On tag b the detector's onset is
+     2.75–2.94 ms earlier than the annotators' marks and the recount's
+     leading edge, about one pulse interval: with the recount timing they
+     fall on a's side. They are not robust.
+   - An offset-free contrast was added: for two calls X and Y in the
+     same window, D = u_X − u_Y (the offset cancels; drift is corrected
+     with the fitted slope). If X is A's call and Y is B's, D > 0 unless
+     the whales are closer than their nose-to-tag distances.
+4. **Recount.** The planned envelope cross-correlation recount was
+   written and **rejected**: the same call read from the two tags gave
+   delays up to 35 ms apart (envelopes differ too much between
+   receivers, as T-202 found for spectra). It is kept outside the
+   repository. The replacement uses only calls annotated on both tags
+   (22 rhythm links) and times each mark by its leading edge on its own
+   tag, so no cross-tag matching is involved. It agrees with the
+   detector within 0.5 ms on 15 of the 19 links both measure (median
+   |difference| 0.04 ms); the four disagreements are the three clipped
+   links above (one pulse interval) and one uncredited link (6.7 ms,
+   another source).
+5. **Information received after the freeze** (reviewer R2): DominicaCodas
+   IDN labels cannot be compared here (no 2018 rows); timing controls
+   should not land on the same click train, which is what the residual
+   a15/b19 decoy matches do.

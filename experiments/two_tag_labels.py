@@ -45,6 +45,7 @@ EPS0 = 0.0005            # s, minimum abstention half-width
 EXTREME = 0.7
 LOUD = -3.0              # dB re tag reference
 C = 1500.0
+TWIN_DROP = False       # attempt 1 dropped them (see the plan, after scoring)
 OVERLAP_RATIO = 2.0     # plan said 3.0; changed label-free after the inventory (addendum)
 DECOY_SHIFTS = (0.73, -0.73, 1.71, -1.71, 3.29, -3.29)
 
@@ -394,8 +395,10 @@ def analyse_pair(fa, fb, tau0, verbose=True):
     mids = window_midpoints(acc, trs, t0, t1)
     n_twin = 0
     if len(mids) >= 3:
-        trs, n_twin = twin_screen(acc, trs, fit_clock(mids, boot=0))
-        mids = window_midpoints(acc, trs, t0, t1)
+        kept, n_twin = twin_screen(acc, trs, fit_clock(mids, boot=0))
+        if TWIN_DROP:   # attempt 1 only; attempt 2 counts candidates and keeps all trains
+            trs = kept
+            mids = window_midpoints(acc, trs, t0, t1)
     res = dict(fa=fa, fb=fb, tau0=tau0, ca=ca, cb=cb, acc=acc, trains=trs, n_echo=n_echo, n_twin=n_twin,
                t0=t0, t1=t1, mids=mids)
     if len(mids) >= 3:
@@ -404,7 +407,8 @@ def analyse_pair(fa, fb, tau0, verbose=True):
         in_tr = sum(len(T) for T in trs)
         print(f"\n### {fa.stem} / {fb.stem}: tau0 {tau0:+.3f} s, overlap {t1 - t0:.1f} s")
         print(f"  clicks a {len(ca['onset'])}, b {len(cb['onset'])}; accepted pairs {len(acc)}; trains {len(trs)} "
-              f"({in_tr} clicks); echo copies dropped {n_echo}; pulse-slip twins dropped {n_twin}")
+              f"({in_tr} clicks); echo copies dropped {n_echo}; pulse-slip candidates {n_twin} "
+              f"({'dropped' if TWIN_DROP else 'kept'})")
         print(f"  windows with two supported clusters: {len(mids)}")
         if "clock" in res:
             ck = res["clock"]
@@ -493,11 +497,13 @@ def label_pair(res, folder, shift=0.0, eps0=EPS0, clock=None):
             if len(ks) >= 3:
                 us = [acc[k][3] - off_at(ck, acc[k][2]) for k in ks]
                 v["t"] = float(np.median([acc[k][2] for k in ks]))
+                v["d"] = float(np.median([acc[k][3] for k in ks]))
                 v["u"], v["sigma"], v["side"] = unit_label(us, [acc[k][2] for k in ks], ck, eps0, shift)
                 v["own"] = None if v["side"] is None else (v["side"] == tag[-1])
                 v["h"] = h_at(ck, v["t"])
                 v["clip"] = bool(any(ca["clip"][acc[k][0]] or cb["clip"][acc[k][1]] for k in ks))
                 v["rel"] = float(np.median([ca["level"][acc[k][0]] - cb["level"][acc[k][1]] for k in ks]))
+                v["sig_click"] = 1.4826 * float(np.median(np.abs(np.array(us) - np.median(us)))) / math.sqrt(len(us))
             views.append(v)
     trs = []
     la, lb = ca["level"], cb["level"]
@@ -505,7 +511,8 @@ def label_pair(res, folder, shift=0.0, eps0=EPS0, clock=None):
         us = [acc[k][3] - off_at(ck, acc[k][2]) for k in T]
         u, sig, side = unit_label(us, [acc[k][2] for k in T], ck, eps0, shift)
         tm = float(np.median([acc[k][2] for k in T]))
-        trs.append(dict(n=n, t=tm, size=len(T), u=u, sigma=sig, side=side,
+        sc = 1.4826 * float(np.median(np.abs(np.array(us) - np.median(us)))) / math.sqrt(len(us))
+        trs.append(dict(n=n, t=tm, size=len(T), u=u, sigma=sig, side=side, sig_click=sc,
                         la=float(np.median(la[[acc[k][0] for k in T]])), lb=float(np.median(lb[[acc[k][1] for k in T]])),
                         clip=bool(ca["clip"][[acc[k][0] for k in T]].any() or cb["clip"][[acc[k][1] for k in T]].any()),
                         h=h_at(ck, tm), pair=f"{res['fa'].stem}/{res['fb'].stem}"))
@@ -675,6 +682,9 @@ def rotation_control(views):
     for v in views:
         if v.get("own") is not None and v["focal"] is not None:
             groups[(v["pair"], v["tag"])].append(v)
+    if not groups:
+        print("\n## K2 · no decided focal-flagged views to rotate")
+        return
     for g in groups.values():
         g.sort(key=lambda v: v["t"])
     shifts = max(len(g) for g in groups.values())
@@ -693,7 +703,7 @@ def rotation_control(views):
             obs = (k, n)
         else:
             null.append(k / n)
-    null = np.array(null)
+    null = np.array(null) if null else np.array([float("nan")])
     print(f"\n## K2 · rotated labels within window and tag: observed focal other-side {obs[0]}/{obs[1]} = "
           f"{obs[0] / max(obs[1], 1):.3f}; rotations {len(null)}: median {np.median(null):.3f}, "
           f"min {null.min():.3f}; share of rotations with rate <= observed {np.mean(null <= obs[0] / max(obs[1], 1)):.3f}")
@@ -703,7 +713,7 @@ def view_listing(views, vcsv):
     print("\n## Annotated views with >= 3 matched clicks (row locators; u in ms, + = nearer tag a)")
     for v in sorted([v for v in views if "u" in v], key=lambda v: (v["pair"], v["t"])):
         w = vcsv.get(v["key"], {})
-        print(f"  {v['key']:22s} t_a {v['t']:7.2f} Focal={v['focal']} u {1000 * v['u']:+6.2f} ± {1000 * v['sigma']:.2f} "
+        print(f"  {v['key']:22s} t_a {v['t']:7.2f} Focal={v['focal']} delta {1000 * v['d']:+.2f} u {1000 * v['u']:+6.2f} ± {1000 * v['sigma']:.2f} "
               f"side {v['side']} own {v['own']} matched {v['n_matched']}/{v['n_marks']} trains {v['trains']} clip {v['clip']} "
               f"rel a-b {v['rel']:+.1f} dB f1 {None if w.get('f1') is None else round(w['f1'], 1)} "
               f"p {None if w.get('p_wearer') is None else round(w['p_wearer'], 2)}")
@@ -800,6 +810,95 @@ def score(results, folder, views_csv):
         print(f"  Focal={f}: other-side {rate(sum(not v['own'] for v in d3), len(d3))}")
     view_listing(views, vcsv)
     return views, trs
+
+
+def calls_of(views):
+    """Group annotated views with >= 3 matched clicks into calls: same window, shared train, within 2 s."""
+    vs = [v for v in views if "u" in v]
+    parent = list(range(len(vs)))
+
+    def find(x):
+        while parent[x] != x:
+            x = parent[x]
+        return x
+    for i in range(len(vs)):
+        for j in range(i + 1, len(vs)):
+            if vs[i]["pair"] == vs[j]["pair"] and set(vs[i]["trains"]) & set(vs[j]["trains"]) \
+                    and abs(vs[i]["t"] - vs[j]["t"]) <= 2.0:
+                parent[find(j)] = find(i)
+    groups = defaultdict(list)
+    for i in range(len(vs)):
+        groups[find(i)].append(vs[i])
+    calls = []
+    for g in groups.values():
+        cred_a = any(v["focal"] == 1 for v in g if v["tag"] == "sw140a")
+        cred_b = any(v["focal"] == 1 for v in g if v["tag"] == "sw140b")
+        best = min(g, key=lambda v: v["sig_click"])
+        calls.append(dict(pair=g[0]["pair"], t=best["t"], u=best["u"], sc=best["sig_click"], rel=best["rel"],
+                          clip=any(v["clip"] for v in g), keys=[v["key"] for v in g],
+                          credit={(True, False): "A", (False, True): "B", (True, True): "both"}.get((cred_a, cred_b), "neither")))
+    return calls
+
+
+def contrast(xs, ys, slope_sd, dt_max, label, listing=False):
+    """Offset-free: D = u_X - u_Y for X expected nearer a, Y nearer b, within dt_max s. Expected D > 0."""
+    out = Counter()
+    ds = []
+    rows = []
+    for x in xs:
+        for y in ys:
+            if x["pair"] != y["pair"] or abs(x["t"] - y["t"]) > dt_max:
+                continue
+            d = x["u"] - y["u"]
+            sd = math.sqrt(x["sc"] ** 2 + y["sc"] ** 2 + (slope_sd[x["pair"]] * abs(x["t"] - y["t"])) ** 2)
+            cls = "expected" if d > 2 * sd else ("reversed" if d < -2 * sd else "unresolved")
+            out[(x["pair"], cls)] += 1
+            ds.append((x["pair"], d))
+            rows.append((x, y, d, sd, cls))
+    print(f"  {label} (|dt| <= {dt_max:g} s):")
+    for pr in sorted({p for p, _ in out}):
+        dd = [d for p, d in ds if p == pr]
+        print(f"    {pr}: pairs {len(dd)}; expected {out[(pr, 'expected')]}, reversed {out[(pr, 'reversed')]}, "
+              f"unresolved {out[(pr, 'unresolved')]}; median D {1000 * np.median(dd):+.2f} ms "
+              f"({C * np.median(dd):+.2f} m of two-way path); range {1000 * min(dd):+.2f}..{1000 * max(dd):+.2f} ms")
+    if listing:
+        for x, y, d, sd, cls in rows:
+            print(f"      {x['keys'][0]} vs {y['keys'][0]}: D {1000 * d:+.2f} ± {1000 * sd:.2f} ms {cls}")
+    return out
+
+
+def exploratory(views, trs, results):
+    print("\n## Exploratory after scoring · offset-free contrasts (D = u_X - u_Y, clock offset cancels)")
+    slope_sd = {f"{r['fa'].stem}/{r['fb'].stem}": float(np.std(r["clock"]["boot"][:, 0]))
+                for r in results if "clock" in r}
+    print("  drift uncertainty used per window (ppm): " + ", ".join(f"{k} {1e6 * v:.1f}" for k, v in slope_sd.items()))
+    calls = calls_of(views)
+    print(f"  calls with >= 3 matched clicks: {len(calls)}; credits {dict(Counter(c['credit'] for c in calls))}")
+    for pr in sorted({c['pair'] for c in calls}):
+        for cr in ("A", "B", "both", "neither"):
+            us = [1000 * c["u"] for c in calls if c["pair"] == pr and c["credit"] == cr]
+            if us:
+                print(f"    {pr} credit {cr:7s}: n {len(us)}, u median {np.median(us):+.2f} ms, range "
+                      f"{min(us):+.2f}..{max(us):+.2f}")
+    A = [c for c in calls if c["credit"] == "A"]
+    B = [c for c in calls if c["credit"] == "B"]
+    for dt in (10.0, 30.0):
+        contrast(A, B, slope_sd, dt, "credited A-only (X) vs credited B-only (Y)", listing=dt == 10.0)
+    for pr in sorted({c['pair'] for c in calls}):
+        med = np.median([c["rel"] for c in calls if c["pair"] == pr])
+        for c in calls:
+            if c["pair"] == pr:
+                c["lv"] = "a" if c["rel"] >= med + 6 else ("b" if c["rel"] <= med - 6 else None)
+    for dt in (10.0, 30.0):
+        contrast([c for c in calls if c.get("lv") == "a"], [c for c in calls if c.get("lv") == "b"], slope_sd, dt,
+                 "louder on a by >= 6 dB vs window median (X) vs louder on b (Y), annotated calls")
+    tt = [dict(t, sc=t["sig_click"]) for t in trs]
+    for dt in (10.0, 30.0):
+        contrast([t for t in tt if t["f1a"] >= LOUD and t["f1b"] < LOUD], [t for t in tt if t["f1b"] >= LOUD and t["f1a"] < LOUD],
+                 slope_sd, dt, "detected trains loud on a only (X) vs loud on b only (Y)")
+    print("  clipped calls excluded:")
+    contrast([c for c in A if not c["clip"]], [c for c in B if not c["clip"]], slope_sd, 30.0,
+             "credited A-only vs B-only, no clipped click")
 
 
 def decoys(found):
@@ -922,6 +1021,7 @@ def main():
         found_ab = [(x, y, t) for x, y, t in found if x.name.startswith("sw140a") and y.name.startswith("sw140b")]
         views, trs = score(results, a.s04, a.views)
         decoys(found_ab)
+        exploratory(views, trs, results)
         if out:
             keys = ("key", "tag", "pair", "focal", "n_marks", "n_matched", "t", "u", "sigma", "side", "own", "clip")
             with open(out / "views_physics.csv", "w", newline="") as f:
