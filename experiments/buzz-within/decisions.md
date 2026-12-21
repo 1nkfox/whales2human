@@ -40,3 +40,24 @@ interpretation checks before opening S160W, with no added pass criteria:
    four groups equally. A nonpositive slope would rule out any positive
    multiple of the same update under log loss. A positive slope would
    leave smaller adjustments possible.
+
+## First 2019 score and follow-up
+
+[Freeze](https://github.com/Waland2/whales2human/commit/7babedf0fad87efe4504cb945afad1df58a5b39c)
+before obtaining S160W. **Inconclusive on controls.** On 241 the within
+component was +4.730 of +9.211 points, rotation tail .003, but −.363
+points in five-minute blocks. Loss .540578 (B), .553358 (context),
+.545818 (cue). Across four groups .474051, .480553, .478967. Two gains
+over context and four losses to B. No retuning or new confirmation.
+
+Post hoc questions prompted by these scores, on these same rows:
+
+- Is the half criterion fragile? Recompute both terms omitting one B
+  run at a time on 241. Can the block result come from the chosen
+  boundary or a change of sample? Show all five origins and compare on
+  exactly the rows mixed inside the original five-minute blocks.
+- Did a poor choice of update strength cause the losses to B? Bound
+  the best possible log loss for any nonnegative coefficient on X−q
+  with context fixed, allowing hindsight separately per group. Also
+  give the fixed update directly to B's model as a sensitivity check.
+  Neither variant replaces the planned forecast.
