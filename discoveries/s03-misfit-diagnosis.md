@@ -95,6 +95,8 @@ python3 -I experiments/s03_misfit_diagnosis_check.py --pacific "$D/S02/pacific_c
 ```
 
 The first prints the vowel summaries, per-subset TV with bootstrap CIs, and the
-printed comparison `classified TV higher than unclassified TV`. That line
-records TV(a/i) > TV(?); it does not partition the pooled error. The second (separate EM, non-degenerate
+printed comparison `classified TV higher than unclassified TV`. Expect
+classified TV 0.179 with interval [0.108, 0.269] and unclassified TV 0.110
+with interval [0.060, 0.206]. That line records TV(a/i) > TV(?); it does
+not partition the pooled error. The second (separate EM, non-degenerate
 start) prints `OK: independent recount agrees on every decisive count.`

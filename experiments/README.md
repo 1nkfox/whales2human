@@ -526,8 +526,9 @@ python3 -I experiments/s03_misfit_diagnosis_check.py --pacific "$D/S02/pacific_c
     --galapagos "$D/S03/codasp.galapagos.20260423.csv"
 ```
 
-Expect classified n=374 TV 0.179 and unclassified n=313 TV 0.110. Each subset
-has its own fitted mixture. The check prints `OK: independent recount agrees on
+Expect classified n=374 TV 0.179 and unclassified n=313 TV 0.110. The
+date-bootstrap intervals are [0.108, 0.269] and [0.060, 0.206]. Each subset
+has its own fitted mixture and a fixed bootstrap seed. The check prints `OK: independent recount agrees on
 every decisive count.` No source rows republished.
 
 ## Fourth click and turns
