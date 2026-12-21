@@ -606,11 +606,83 @@ def selftest():
     return ok
 
 
+# ---------------------------------------------------------------- post hoc
+
+def lagged_copies(rows, cases, maxlag=Fraction(5, 100), tol=Fraction(1, 1000), kmin=3):
+    """Post hoc: cases whose clicks repeat >= kmin clicks of one wearer row on
+    the same tag after a constant lag of at most 50 ms (each within 1 ms)."""
+    by_tag = defaultdict(list)
+    for r in rows:
+        if r["focal"] == 1:
+            by_tag[r["tag"]].append(r)
+    line = {r["line"]: r for r in rows}
+    out = set()
+    for c in cases:
+        b = line[c["line"]]
+        for a in by_tag[c["tag"]]:
+            if a["clicks"][-1] + maxlag < b["clicks"][0] - tol or a["clicks"][0] > b["clicks"][-1] + tol:
+                continue
+            lags = {y - x for x in a["clicks"] for y in b["clicks"] if abs(y - x) <= maxlag}
+            if any(near_count([y - g for y in b["clicks"]], a["clicks"], tol) >= kmin for g in lags):
+                out.add(c["line"])
+                break
+    return out
+
+
+def chance_single(rows, cases, shifts=(-3, -2, 2, 3)):
+    """Post hoc: share of cases inside wearer codas with >= 1 click within 1 ms of a
+    wearer click, observed and after shifting the case's clicks by +-2 s and +-3 s
+    (counted only when the shifted onset is still inside some wearer coda)."""
+    by_tag = defaultdict(list)
+    for r in rows:
+        if r["focal"] == 1 and r["complete"]:
+            by_tag[r["tag"]].append(r)
+    line = {r["line"]: r for r in rows}
+    tol = Fraction(1, 1000)
+
+    def hit(tag, clicks):
+        wear = [a for a in by_tag[tag] if a["start"] <= clicks[0] <= a["end"]]
+        if not wear:
+            return None
+        allc = sorted(x for a in by_tag[tag] for x in a["clicks"])
+        return near_count(clicks, allc, tol) >= 1
+    obs = [hit(c["tag"], line[c["line"]]["clicks"]) for c in cases if c["inside"]]
+    sh = []
+    for c in cases:
+        for d in shifts:
+            h = hit(c["tag"], [x + d for x in line[c["line"]]["clicks"]])
+            if h is not None:
+                sh.append(h)
+    return sum(obs), len(obs), sum(sh), len(sh)
+
+
+def posthoc(rows, flagged):
+    print("\nPost hoc checks (added after scoring, not in the frozen plan):")
+    res = analyse(rows, PRIMARY, draws=0, flagged=flagged)
+    cs = res["cases"]
+    lag = lagged_copies(rows, cs)
+    extra = [c for c in cs if c["line"] in lag and screened(c)]
+    keep = [c for c in cs if screened(c) and c["line"] not in lag]
+    o = sum(c["inside"] for c in keep)
+    e = sum((c["e"] for c in keep), Fraction(0))
+    pt = res["pt"]
+    da = pt["O_all"] - pt["E_all"]
+    print(f"  Lagged copies (>= 3 clicks repeated within 1 ms after a lag <= 50 ms): {len(lag)} cases, "
+          f"{len(extra)} not already screened, {sum(c['inside'] for c in extra)} inside wearer codas")
+    print(f"  Screened minus lagged copies: O/E {o}/{float(e):.3f} = {float(o / e):.6f}, "
+          f"F {float((da - (o - e)) / da):.6f}")
+    a, n, b, m = chance_single(rows, cs)
+    print(f"  Single-click coincidence (>= 1 click within 1 ms of a wearer click): observed "
+          f"{a}/{n} = {a / n:.3f} of cases inside wearer codas; shifted by +-2 s or +-3 s and "
+          f"still inside a wearer coda {b}/{m} = {b / m:.3f}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("root", nargs="?")
     ap.add_argument("--test", action="store_true")
     ap.add_argument("--cases")
+    ap.add_argument("--posthoc", action="store_true")
     a = ap.parse_args()
     if a.test and not selftest():
         sys.exit(1)
@@ -621,6 +693,8 @@ def main():
     res = analyse(rows, PRIMARY, flagged=flagged)
     report(res, rows, a.cases)
     sensitivity(rows, flagged)
+    if a.posthoc:
+        posthoc(rows, flagged)
 
 
 if __name__ == "__main__":
