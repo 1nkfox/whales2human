@@ -88,7 +88,7 @@ Conversely, a15 row 13 misses the later check with just 0.050 ms
 first-mark error. Of nine unverified queries four pass all three,
 as do four using the median alone.
 
-[Final post hoc challenge](../../experiments/first-mark-history-rivals.md).
+[Post hoc amplitude challenge](../../experiments/first-mark-history-rivals.md).
 Try every local absolute maximum in the primary window and require
 the same displacement wins for **all four** projected marks. Of 255
 candidates, 47 survive. In 15 of 16 cases at least two survivors are
@@ -113,3 +113,59 @@ checked the clocks. The next test needs independent direct-path picks
 on synchronized recorders, with competing arrivals and documented
 coverage. Until then a matching time cannot establish which whale
 emitted a sound, which one heard it or why another call began.
+
+## Two peak sequences can stay parallel
+
+21 December 2026 · [Follow-up plan](https://github.com/weals-theater/whales2human/blob/483bbd933a5fb2eede3a9b605f4172ba78cb5594/experiments/first-mark-parallel.md)
+· [Replay](../../experiments/README.md#first-mark-from-earlier-calls)
+
+The wide windows above automatically allow a constant lag with a
+30-sample error. We checked that each maximum remained the winner
+when recentered on itself and reduced the allowed error to **six
+samples** (0.10 ms). Two sequences must fit a single slope and stay
+over 120 samples apart at every mark. One first peak must fall within
+60 samples of the B label, the other outside. This uses the complete
+calls after the original score.
+
+**Both excerpts have conflicts.** At a16 row 17, the peaks start at +2
+and +201 samples relative to the worksheet. They stay exactly 199 samples
+apart for all four marks. One slope fits both with at most 5105/13382 of
+a sample of error. At a16 row 14, both pass individually but the best
+joint error is 284056/46741 samples (6.077), a miss under the rule.
+
+| A rows with a reference | Local maxima | Four wins | Centered | Fit alone | Any fit within 1 ms | Conflicting rows |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| a15, 6 | 84 | 20 | 19 | 16 | 4/6 | 4, 6, 7, 10 |
+| a16, 10 | 171 | 27 | 24 | 19 | 7/10 | 15–20 |
+
+The script gives every row, all surviving first offsets, and the best
+opposing pair with exact minimum error and four separations where one
+exists. It intersects the allowed slope intervals at each error bound.
+No searches were incomplete. On 11 rows several peaks fit and on two
+none fit. Reporting only a unique fit therefore abstains 13 times.
+All three answers miss (a15 row 18 at −134, a16 rows 22 and 21 at
++202 and +199 samples). On those same rows the original strongest
+peak got two right, and 15/16 overall.
+
+- Removing either window leaves 4/6 or 6/10 conflicts. Removing one
+  reference row leaves 3–4 in a15 or 5–6 in a16. Omitting first searches
+  touching a digital rail gives 3/5 and 5/9.
+- At 3, 6, 12 and 30 samples, conflict counts are 5, 10, 13 and 13.
+  At six with slope fixed to zero there are four. Separate slopes give 11.
+- Ignoring labels gives two separated parallel sequences in 10/16.
+  Moving the entire search by −50, −25, +25 or +50 ms gives 0/16 each.
+  Of the nine unlinked queries, 136 maxima give nine four-mark wins,
+  eight centered and five fitting peaks. Two queries admit parallel
+  sequences. No correctness label is available for them.
+- Permuting the last three timing residuals together across candidates
+  gives 10, 9, 9, 9 and 8 conflicts in lexicographic order excluding
+  identity. Every permutation retains all six conflicts in a16. This
+  control keeps the energy screen and breaks the timing order only.
+  The natural order is unnecessary for many of the conflicts.
+
+A second implementation with FFmpeg reproduced all 25 sets of fitted
+offsets and the best opposing pairs. Synthetic tests check exact boundary
+cases. These are witnesses from one reused date. Neither control measures
+a false alarm rate on new encounters. Repeated pulses and reflected
+paths remain possible. Timing agreement alone cannot choose a physical
+arrival or identify an animal.

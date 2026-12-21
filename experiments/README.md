@@ -4233,7 +4233,8 @@ depth separations. No manual steps.
 ## First mark from earlier calls
 
 [T02 report](../theories/current/first-mark-history.md) · [Frozen plan](first-mark-history-plan.md)
-· [Clock control](first-mark-history-check.md) · [Rivals](first-mark-history-rivals.md).
+· [Clock control](first-mark-history-check.md) · [Rivals](first-mark-history-rivals.md)
+· [Parallel peaks](first-mark-parallel.md).
 Download the [14 pinned S04 files](sensor-shape.sha256) from
 [Gubnitsky et al.](../SOURCES.md#s04-may-recordings) into a single
 directory as in [Spectra across receivers](#spectra-across-receivers).
@@ -4244,6 +4245,7 @@ Tested on Python 3.14.6 with libsndfile 1.2.2.
 python3 -m venv ../entry-audio-env
 ../entry-audio-env/bin/python -m pip install xlrd==2.0.2 soundfile==0.13.1 numpy==2.5.5
 ../entry-audio-env/bin/python -I experiments/first_mark_history.py "$D" --details
+../entry-audio-env/bin/python -I experiments/first_mark_parallel.py "$D"
 ```
 
 Expect 14 and 11 forward queries, 6 and 10 reference answers. Hits
@@ -4253,3 +4255,10 @@ at least one outside tolerance in each linked search. Worksheet rows
 start at one including headers, sample positions at zero. Positive
 errors mean later. In the unverified cases rival offsets are from the
 chosen maximum. Omit `--details` for totals. No hand matches.
+
+The second command checks synthetic boundaries and all 25 queries. For
+linked rows expect 43 centered peaks, 35 fitting alone and conflicts
+in 4/6 and 6/10 rows at six samples. The best conflicting fit shows
+the minimum joint error as a fraction, both first offsets and the four
+separations in samples, including cases above six. Unverified offsets
+use the original maximum as zero. Each displaced control gives 0/16.
