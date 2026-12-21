@@ -160,6 +160,10 @@ The unchanged model was frozen again and scored on the independent S04 May 2018 
   - Data note: S01 `DominicaCodas.csv` writes the same day as both `19/03/2015` and `19-03-2015`. Our counts unify them; a naive reader splits shared dates and gets 249 flags and 1,154 intervals.
   - Adding an onset the wearer cannot yet have heard, in (t, t + 1], to the same model: S19A HR 1.91 vs 2.99 for the heard onset (ratio 1.57, 1.12–2.19); May 2018 ratio 1.76 (0.82–3.69). On May the excess sits 0.2–1 s before the wearer's start, with none near zero.
   - Stricter cross-view duplicate screen on the holdout: reading sw140b clips 19, 21 and 26 for the screen only, as #516 adopted after review, flags 41 rows instead of 2 and leaves 244 intervals and 234 starts. The heard-onset cue then gives O 51, E_own 27.54, HR 2.07 (vs 53, 28.14, 2.10). Rotations and held-out gain were not rerun under it.
+- **Stereo direction of the key events** ([@egbred in #914](https://github.com/DenisSergeevitch/whales2human/pull/914), loudness-free and label-free). On the 120 kHz stereo clips of sw061b (2 March 2015, S19A lines 2–219), each coda's inter-channel delay gives its direction on the tag. 37 of the 262 key events fall in that block (37 vs 15.25 expected under rotation on this subset).
+  - 31 of 36 measurable cue→start pairs come from two directions (> 4 µs apart); at most 6 of 37 could be one source, and same-whale drift could add about 2, against an excess of about 22.
+  - Two directions in 29 of 34 measured overlapping pairs, including all 13 measured pairs that start within 0.2 s. This rules out, in this block, a coda annotated twice, an echo or one train split across rows.
+  - Limits: one tag, one date, about 2 h. The delay is partly frequency-dependent, so 7 pair classes change with the estimator (the six-estimator consensus still gives 22 vs 8.39). It cannot say which coda is the wearer's, or who heard whom.
 
 ## What this does and does not show
 
