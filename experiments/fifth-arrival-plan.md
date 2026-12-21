@@ -62,3 +62,28 @@ or validate independent callers, absolute arrival errors or a response.
 Replay with Python 3.11 or later, standard library, from the repo root.
 Run `python3 -I experiments/fifth_arrival.py DATA` with
 `DATA/S01/sperm-whale-dialogues.csv`. Independently recount from the CSV.
+
+## Additional diagnostics after seeing 310/321
+
+[#513](https://github.com/DenisSergeevitch/whales2human/pull/513).
+[Original plan](https://github.com/weals-theater/whales2human/blob/d2691ee769ab5ffad4b350ef78415b651ab5e8d3/experiments/fifth-arrival-plan.md).
+Keeping all eleven timing misses. Copying A's fourth gap gave 312 hits,
+repeating B's third gave 16. Neither shifted window supplied a comparison.
+
+1. Challenge rhythm specificity. For each opportunity replace A's fourth
+   gap with that of the *other* retained A in the same pair most similar
+   on the first three gaps (minimum largest absolute difference, then
+   smallest row). Require nonoverlapping prefixes on both tags. Pick the
+   donor before looking up its suffix. Keep the original lag correction.
+   Count a missing donor fifth as a miss. Report the same opportunities
+   under both rules, including the subset with differences strictly
+   below 2 ms. No close donor means no conclusion at that precision.
+2. Do errors persist? On the eleven original misses, check whether the
+   sixth marks on the same rows are within 1 ms using the unchanged
+   prefix lag. Report missing marks separately. Agreement there would
+   narrow where to check the waveform. Also report the fifth error on
+   #489's two influential 119 links if retained. No relinking, shifts
+   of click index, corrections to annotations or changes to #489.
+
+Same spent data. These descriptive checks were proposed after the
+primary result and cannot strengthen the original decision threshold.
