@@ -131,3 +131,11 @@ stable stereo delay in the opposite-label pairs with all five usable
 clicks. Report data support and the influence of individual recordings.
 These are post hoc diagnostics on the same data, never replacements
 for the original test.
+
+The hindsight ceiling was 5.056 ms, barely above the target and 3.882
+without one recording. As a calibration check, give each date its own
+best threshold in hindsight on the original held-out classifier score
+to choose the quarter step. Include moving on all or none and respect
+tied scores. This bounds what changing only the cutoff could do. Also
+compare each model's ordering on the original 66 matched pairs, which
+ignores a shared recording offset. Neither is a new validation set.
