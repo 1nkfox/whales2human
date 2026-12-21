@@ -9,11 +9,14 @@ Two readings of the plan were fixed while writing this file, before the first ru
 the count "fewer than 20 all-1+1+3 bouts" refers to the all-bouts sample, and the
 prediction time is the latest coda end in the bout.
 
+Section 3 was added after review and is post hoc: it does not enter the reading.
+
 The first launch stopped while reading the coda table, before any depth file was
 opened: some dates spell the month in Hebrew. Only the date parsing was changed.
 """
 import csv
 import hashlib
+import itertools
 import math
 import sys
 from collections import Counter, defaultdict
@@ -22,6 +25,7 @@ from pathlib import Path
 import numpy as np
 from scipy.io import loadmat
 from scipy.ndimage import median_filter
+from scipy.stats import binom, hypergeom
 
 RETAG_SHA = "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"
 DEV = ["sw106a", "sw114b", "sw119b", "sw061b", "sw078a", "sw085a", "sw090b"]
@@ -134,7 +138,8 @@ def bouts_of(codas, gap):
     return [b for b in out if len(b) >= 3]
 
 
-def build(rows, dates, tags, root, gap=60.0, horizon=900.0, deep=300.0, notes=None, counts=None):
+def build(rows, dates, tags, root, gap=60.0, horizon=900.0, deep=300.0, notes=None, counts=None, closure=False,
+          seen=None):
     known = manifest()
     notes = [] if notes is None else notes
     counts = Counter() if counts is None else counts
@@ -146,10 +151,16 @@ def build(rows, dates, tags, root, gap=60.0, horizon=900.0, deep=300.0, notes=No
             continue
         depth, fs = got
         end = len(depth) / fs
+        reach = bool(np.nanmax(depth) >= deep)
+        under = np.flatnonzero(depth >= SHALLOW)
+        last_under = under[-1] / fs if len(under) else 0.0  # after this the tag may be floating free
+        if seen is not None:
+            seen[tag] = float(np.nanmax(depth))
         onsets, ups = dive_onsets(depth, fs, deep)
         for b in bouts_of(rows[tag], gap):
             counts["bouts"] += 1
-            te = max(t + d for t, d, _ in b)
+            # closure: the moment the bout is known to be over, one gap after its last start
+            te = max(t for t, _, _ in b) + gap if closure else max(t + d for t, d, _ in b)
             k = math.floor(fs * te + 1e-9)
             if k >= len(depth) or k < 4 or not np.isfinite(depth[k]):
                 counts["outside record"] += 1
@@ -157,6 +168,7 @@ def build(rows, dates, tags, root, gap=60.0, horizon=900.0, deep=300.0, notes=No
             window = [(t, q) for t, q in onsets if te < t <= te + horizon]
             if any(q is True for _, q in window):
                 y = 1
+                counts["dive seen, record shorter than the horizon"] += te + horizon > end
             elif te + horizon > end or any(q is None for _, q in window):
                 counts["no follow-up"] += 1
                 continue
@@ -172,7 +184,8 @@ def build(rows, dates, tags, root, gap=60.0, horizon=900.0, deep=300.0, notes=No
             if depth[k] >= SHALLOW:
                 since = 0.0
             cases.append(dict(tag=tag, date=dates[tag], te=te, n=len(b), y=y, all113=int(share == 1.0),
-                              share=share, depth=float(depth[k]), speed=float(speed), since=since))
+                              share=share, depth=float(depth[k]), speed=float(speed), since=since, reach=reach,
+                              adrift=bool(y == 0 and te + horizon > last_under)))
     return cases
 
 
@@ -257,6 +270,44 @@ def beyond(cases, draws=999):
                 tail=float((1 + (null >= pooled).sum()) / (1 + draws)), both=both, loo=loo)
 
 
+def date_bootstrap(cases, draws=9999):
+    """95% interval of the difference when whole dates are resampled."""
+    rng = np.random.default_rng(SEED + 1)
+    by = defaultdict(list)
+    for c in cases:
+        by[c["date"]].append(c)
+    dates = sorted(by)
+    out = []
+    for _ in range(draws):
+        d = diff([c for k in rng.integers(len(dates), size=len(dates)) for c in by[dates[k]]])[0]
+        if d == d:
+            out.append(d)
+    return np.quantile(out, [0.025, 0.975]), len(out)
+
+
+def fisher_power(n1, n0, p0, rates, alpha=0.05):
+    """Chance that a one-sided Fisher test at alpha finds n1 bouts at each rate above n0 bouts at rate p0."""
+    a, b = np.arange(n1 + 1)[:, None], np.arange(n0 + 1)[None, :]
+    reject = hypergeom.sf(a - 1, n1 + n0, a + b, n1) <= alpha
+    return [float((binom.pmf(a, n1, r) * binom.pmf(b, n0, p0) * reject).sum()) for r in rates]
+
+
+def selections(cases, tags, dates):
+    """Difference for every choice of one tag per date among the tags that have a depth file."""
+    per_date = defaultdict(list)
+    for t in sorted(tags):
+        per_date[dates[t]].append(t)
+    by_tag = defaultdict(list)
+    for c in cases:
+        by_tag[c["tag"]].append(c)
+    out = []
+    for combo in itertools.product(*per_date.values()):
+        d = diff([c for t in combo for c in by_tag[t]])[0]
+        if d == d:
+            out.append(d)
+    return out, math.prod(len(v) for v in per_date.values())
+
+
 def show(name, cases):
     d, na, ya, nb, yb = diff(cases)
     print(f"{name}: bouts {len(cases)}, all-1+1+3 {ya}/{na}, other {yb}/{nb}, difference {d:+.4f}")
@@ -337,6 +388,43 @@ def main():
     y0 = [c["share"] for c in cases if not c["y"]]
     print(f"mean share of 1+1+3 codas: bouts followed by a dive {np.mean(y1) if y1 else float('nan'):.4f} (n {len(y1)}), "
           f"others {np.mean(y0) if y0 else float('nan'):.4f} (n {len(y0)})")
+    print("\n== 3. Post hoc after review (not used for the reading)")
+    late = build(rows, dates, tags, args[1], closure=True)
+    (d, a, ya2, b, yb2), tail = replication(late)
+    print(f"prediction when the bout is known to be over (last start + 60 s): {len(late)} bouts, "
+          f"all-1+1+3 {ya2}/{a}, other {yb2}/{b}, difference {d:+.4f}, within-tag shuffle tail {tail:.4f}")
+    late_sh = [c for c in late if c["depth"] < SHALLOW]
+    (d, a, ya2, b, yb2), tail = replication(late_sh)
+    print(f"  shallow at that moment: {len(late_sh)} bouts, all-1+1+3 {ya2}/{a}, other {yb2}/{b}, "
+          f"difference {d:+.4f}, tail {tail:.4f}")
+    (lo, hi), valid = date_bootstrap(cases)
+    print(f"date bootstrap of the all-bouts difference: 95% {lo:+.4f} to {hi:+.4f} ({valid} valid draws)")
+    seen, more = {}, []
+    every = build(rows, dates, sorted(rows), args[1], seen=seen, notes=more)
+    for n in more:
+        print("note:", n)
+    flat = sorted(t for t in tags if seen.get(t, 300.0) < 300.0)
+    print("chosen tags whose record never reaches 300 m, so that no bout on them can score a dive:",
+          ", ".join(f"{t} (max {seen[t]:.0f} m)" for t in flat) or "none")
+    show("without those tags, all bouts", [c for c in cases if c["reach"]])
+    print("bouts scored as no dive whose 900 s run past the last time the tag was below 20 m:",
+          ", ".join(f"{c['tag']} at {c['te']:.0f} s ({'all-1+1+3' if c['all113'] else 'other'})"
+                    for c in cases if c["adrift"]) or "none")
+    show("those bouts treated as no follow-up, all bouts", [c for c in cases if not c["adrift"]])
+    show("both changes together, all bouts", [c for c in cases if c["reach"] and not c["adrift"]])
+    rates = (0.40, 0.60, 0.6735)
+    grid = np.arange(0.30, 1.0, 0.01)
+    assert fisher_power(na, nb, yb / nb, [yb / nb])[0] <= 0.05, "the test fires above its level at equal rates"
+    enough = [r for r, w in zip(grid, fisher_power(na, nb, yb / nb, grid)) if w >= 0.80]
+    print("chance that a one-sided Fisher test at 0.05 finds such a difference with these counts, "
+          "other rate as observed: "
+          + ", ".join(f"{w:.2f} at a true rate of {r:.4g}" for r, w in zip(rates, fisher_power(na, nb, yb / nb, rates)))
+          + (f"; 0.80 needs a true rate of about {enough[0]:.2f}" if enough else ""))
+    spread, total = selections(every, seen, dates)
+    print(f"every choice of one tag per date among {len(seen)} tags with a depth file: {total} choices, "
+          f"{len(spread)} with both kinds of bout, difference {min(spread):+.4f} to {max(spread):+.4f}, "
+          f"median {np.median(spread):+.4f}, share of choices at or below the planned one "
+          f"{np.mean(np.array(spread) <= d_all + 1e-12):.2f}")
     if details:
         print("\ntag te_s codas dive all113 share depth_m speed_m_s minutes_since_surfacing")
         for c in cases:

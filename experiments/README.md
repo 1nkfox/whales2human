@@ -4237,15 +4237,17 @@ Exploratory replication. Set D outside this checkout. Python 3.11 or newer
 with NumPy and SciPy. The script checks the hash of
 [S19A](../SOURCES.md#s19a-retagged-deployment) and of every
 [S06](../SOURCES.md#s06-depth-and-posture) file listed in
-[inputs.sha256](inputs.sha256), and prints the hash of the four that are not
+[inputs.sha256](inputs.sha256), and prints the hash of those that are not
 listed there. The following uses the public **Download All** ZIP (about
-3 GB) and extracts only the 14 files.
+3 GB) and extracts the depth files of all 23 tags: 14 for the planned
+reading and 9 more for one post hoc line.
 
 ```sh
 mkdir -p "$D/retagged" "$D/S06"
 curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retagged/codas.csv"
 curl -fLsS https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2 -o "$D/S06-v2.zip"
-for f in sw14_106aprh10 sw14_114bprh10 sw14_119bprh10 sw15_061bprh10 sw15_078aprh10 sw15_085aprh10 sw15_090bprh10 sw15_091bprh10 sw15_097aprh10 sw15_100bprh10 sw16_103aprh10 sw16_115bprh10 sw16_133bprh13 sw16_134aprh13
+for f in sw14_106aprh10 sw14_114bprh10 sw14_119bprh10 sw15_061bprh10 sw15_078aprh10 sw15_085aprh10 sw15_090bprh10 sw15_091bprh10 sw15_097aprh10 sw15_100bprh10 sw16_103aprh10 sw16_115bprh10 sw16_133bprh13 sw16_134aprh13 \
+    sw14_106bprh10 sw14_114aprh10 sw14_119aprh10 sw15_078bprh10 sw15_078cprh10 sw15_090aprh10 sw15_091aprh10 sw15_100aprh10 sw16_133aprh10
 do
     unzip -jn "$D/S06-v2.zip" "*/${f}.mat" -d "$D/S06"
 done
@@ -4257,8 +4259,15 @@ Expect 14 tags, four hash notes (097a, 100b, 115b, 134a) and 89 bouts with
 other 19/70, difference +0.1286, tail 0.1834. Shallow bouts: 5/7 and 16/35,
 +0.2571, tail 0.2440. Leave one date out +0.0410 to +0.3121. Section 2:
 baseline log loss 0.7974, pooled gain −0.03038, shuffle 95th percentile
-+0.07041, tail 0.6120, 4 dates with both kinds. Verdict inconclusive. The
-"all tags" sensitivity line only differs from the main one if depth files
-for further tags are present in `$D/S06`. Details list each scored bout with
-tag, end time, codas, outcome, label, share and the wearer's state. About
-11 s. No manual steps.
++0.07041, tail 0.6120, 4 dates with both kinds. Verdict inconclusive. All
+tags: 13/23 and 29/101. Section 3, post hoc after review: scored once the
+bout is known to be over 6/15 and 21/70, +0.1000, tail 0.2200; date
+bootstrap −0.0953 to +0.5692; sw133b never reaches 300 m (max 287 m) and
+without it 6/10 and 19/66; two bouts without real follow-up, without them
+6/14 and 19/69; Fisher power 0.18, 0.69 and 0.85; 384 choices of one tag
+per date with differences +0.0664 to +0.4697 and median +0.2510. Six more
+hash notes appear there (097a, 100a, 100b, 114a, 115b, 134a). With only
+the first 14 files present the planned numbers are the same, and the "all
+tags" and tag-choice lines repeat the main one. Details list each scored
+bout with tag, end time, codas, outcome, label, share and the wearer's
+state. About 6 s. No manual steps.

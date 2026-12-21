@@ -53,3 +53,15 @@ Published in this repository: the F04 table of coda type against dive state, the
 ## Limits
 
 Observational. A positive result would be a pattern in the caller-and-chorus stage and no evidence that the chorus causes the dive. Bout boundaries depend on a partial annotation. Role and focal labels are local to a tag.
+
+## Changes after review
+
+Added 2026-12-21 after the first result and the reviews of [#474](https://github.com/DenisSergeevitch/whales2human/pull/474). The text above is unchanged, and so are the reading and every planned number.
+
+- **Prediction time.** The plan scores from the end of the last coda. A bout is only known to be over one gap (60 s) after its last start. The script now also scores from that moment, as a post hoc line.
+- **Follow-up.** The plan drops a bout when the record ends before a dive can be ruled in or out. As coded, a bout with a dive already seen is kept even if the record ends inside the 900 s, and a bout with no dive seen is dropped. The rule is now stated on the result page.
+- **Own-state model.** "Ridge logistic (L2 = 1)" is fitted on features standardised with the training dates, with a penalty of half the sum of squared coefficients added to the summed log loss and a free intercept.
+- **Post hoc lines**, not used for the reading: a date bootstrap, the power of a one-sided Fisher test, tags whose record never reaches 300 m, bouts whose follow-up runs past the last time the tag was below 20 m, and the spread over every choice of one tag per date. The last one reads the depth files of nine more tags.
+- **Withdrawn** from the result page: a binomial comparison with the published rate, which treated bouts as independent.
+
+Details are on the [result page](../theories/current/chorus-dive.md#changes-after-review).
