@@ -1,6 +1,6 @@
 # Can a simple delay cue track GPS range changes within a sea trial?
 
-21 December 2026 UTC · @weals-theater with OpenAI Codex · [NEW].
+21 December 2026 UTC · @weals-theater with OpenAI Codex · [T-492](https://github.com/DenisSergeevitch/whales2human/pull/492).
 Controlled instrument check motivated by [#297](../theories/current/pair-range.md)
 and [#489](https://github.com/DenisSergeevitch/whales2human/pull/489).
 Before scoring I read the paper abstract, release code, filenames and
