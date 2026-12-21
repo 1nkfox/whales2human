@@ -139,6 +139,7 @@ def bands(rows):
     for r in rows:
         for name,value in (("all",1),("flag",r.x[-1]),("guess",r.guess[-1]),
                            ("extra",r.guess[-1]>r.x[-1]),("miss",r.x[-1]>r.guess[-1]),
+                           ("young",r.x[19]!=r.guess[19]),("older",r.x[18]!=r.guess[18]),
                            ("changed",r.x!=r.guess),("delayed",r.delayed),("proxy",r.proxy),
                            ("reconstruct",r.delayed!=r.proxy)):
             if value:
@@ -159,7 +160,13 @@ def read(data):
 
 def support(data):
     lib,streams,ends,cuts = read(data)
-    yield dict(training=cuts)
+    # Endpoint agreement is sufficient for every interior threshold by monotonicity.
+    assert len(cuts["none"][1])==1
+    low,high = cuts["none"][1][0]
+    for n,rows in streams.items():
+        b = tape(rows,ends.get(n,BIG),low)
+        assert b.guess==detect(b.other_clicks,high)
+    yield dict(training=cuts,all_minimizers_agree=True)
     err = 0
     for n,rows in sorted(streams.items()):
         tape0 = tape(rows,ends.get(n,BIG),cuts["none"][1][0][0])

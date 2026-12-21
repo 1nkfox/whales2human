@@ -1,6 +1,5 @@
 """Unit-ridge timing fits and held-out comparisons. CPython 3.13 stdlib."""
-from collections import Counter, defaultdict
-from itertools import product
+from collections import defaultdict
 from math import exp,fsum,isfinite,log,log1p,sqrt,sumprod
 from pathlib import Path
 import runpy
@@ -154,6 +153,15 @@ def evaluate(data):
             return dict(mode=mode,cut=cut,key=key,stats=summary(rows,beta,c["bands"]))
         for key,names in dates(lib,streams):
             yield panel(key,[r for n in names for r in table[n]])
+        for panel_name,days in (("primary_mean",lib["LATER"]),("alternate_mean",lib["ALT"])):
+            results = [summary(table[n],beta,c["bands"]) for n in days]
+            yield dict(mode=mode,cut=cut,average=panel_name,
+                       gain={k:fsum(w["gain"][k] for w in results)/len(days) for k in NAMES})
+        for day,files in dates(lib,streams):
+            if mode=="primary" and day.isdigit():
+                for omit in files:
+                    yield dict(mode=mode,omitted=omit,day=day,
+                               remainder=summary([r for n in files if n!=omit for r in table[n]],beta,c["bands"]))
         for n in sorted(set(table)-set(lib["DEV"])):
             yield panel(n,table[n])
 
@@ -163,7 +171,7 @@ def test():
     assert abs(b[0])<1e-10 and abs(2/(1+exp(b[1]))-b[1])<1e-8
     for x in (-20.,0.,20.):
         assert abs(loss(x,0)-loss(x,1)-x)<1e-13
-    print("Penalized logit, dimension and binary loss checks passed")
+    print("Penalized logit and binary loss checks passed")
 
 
 if __name__=="__main__":

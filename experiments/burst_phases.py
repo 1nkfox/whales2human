@@ -129,7 +129,7 @@ def sweep(items,equal):
             else:
                 d = describe(tuple(map(fsum,zip(*vals))))
             d["difference"] = d["gf"]-d["full"]
-            d["loss_of_20pct"] = d["gf"]-.8*d["full"]
+            d["minus_eighty_percent"] = d["gf"]-.8*d["full"]
             for k,v in d.items():
                 data[k].append((v,width,t))
     for k,raw in data.items():

@@ -61,7 +61,7 @@ def averages(groups,fit,c,beta):
 def boot(values):
     q = sorted(fsum(w)/7 for w in product(values,repeat=7))
     assert len(q)==7**7
-    return dict(low=q[len(q)//40],high=q[-1-len(q)//40],
+    return dict(nonpositive=sum(x<=0 for x in q),low=q[len(q)//40],high=q[-1-len(q)//40],
                 min_leave=min((fsum(values)-v)/6 for v in values),
                 max_leave=max((fsum(values)-v)/6 for v in values))
 
