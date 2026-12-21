@@ -4229,3 +4229,25 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Three fourth pulse controls
+
+[T-911 plan](pulse-check-plan.md) · [Report](../theories/failed/pulse-check.md)
+
+Set R to the original [S19A retagged CSV](../SOURCES.md#s19a-retagged-deployment).
+Both scripts pin SHA-256. Use Python 3.10+ and NumPy. Tested with
+Python 3.14 and NumPy 2.5.5.
+
+```sh
+python3 -IB experiments/pulse_check.py "$R"
+python3 -IB experiments/pulse_verify.py "$R"
+```
+
+Compare the 84 date rows and nine summaries. The checker writes date
+rows to standard error. Columns after counts are cue, stronger history,
+training constant, direct control and substituted A losses. The main
+script also prints the standardized slope, misses, date omissions and
+bootstrap ranges. Expect 72 triples, 11 dates, 33 sandwich events.
+Direct losses .284579, .018645 and .005674 beat .320679, .036671
+and .007056 respectively. A separate row reader uses integer pulses,
+an augmented least-squares solver and alternate target formulas.
