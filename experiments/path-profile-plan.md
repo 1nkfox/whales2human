@@ -118,3 +118,22 @@ Include source hashes, detector counts, ticks for every pair,
 decisions, misses, returns and uncertainty. Check key counts and
 scores independently from source windows. No recordings, positions
 or human annotation tables in git.
+
+## Checks added after the tag comparison, before any Norway profiles
+
+[Initial code](https://github.com/Waland2/whales2human/commit/3075852af3b9ac2e7b5de9d041e41f9a3d35f952)
+gave 2/4 tag links with profile, 0/4 by matching level across tags,
+4/4 by louder focal and 1/4 by profile in reverse. At least one
+near-full-scale window in every pair. No change to scoring or cutoffs.
+
+- Repeat the bottom detector after shifting A2 by −1 or +1 second,
+  counting pairs without measuring profiles. A shifted match need
+  not be a false alarm in the real data. Compare scarcity.
+- Check local A1 level, the subset with both level differences ≤3 dB,
+  and complete receipt of A2 enrollment windows before even the
+  first A1 query window. Compare forecasts and classifications after
+  dropping repeated eight-click histories. Check indirect duplicates
+  on the tag examples against the [#787 audit](https://github.com/Waland2/whales2human/blob/95a0c44073962e3de1c99c950e38ee2174cb9426/theories/failed/focal-band.md#can-the-same-coda-vote-twice).
+- Check the actual calculations from raw samples with an independent
+  [reader](path_profile_check.py) given source ticks. List every
+  trial in JSON with `--details`. No re-selection by this check.

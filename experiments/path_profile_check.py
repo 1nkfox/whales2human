@@ -1,0 +1,127 @@
+"""Recount T-834 assignments and forecasts from raw windows, given the marked times."""
+import argparse
+import json
+from collections import defaultdict
+from itertools import permutations
+from pathlib import Path
+from statistics import fmean
+
+import numpy as np
+from scipy.signal import butter, lfilter
+import soundfile as sf
+import xlrd
+
+
+def extract(f, t, ch=0):
+    # Direct filter coefficients, spectral autocorrelation, explicit squared costs.
+    k = f.samplerate//10000
+    f.seek(int(t)-440*k)
+    x = f.read(560*k, always_2d=True)[:, ch]
+    b, a = butter(4, [4000, 20000], fs=f.samplerate, btype="band")
+    y = lfilter(b, a, x)[-240*k:]
+    e = np.sqrt(np.add.reduceat(y*y, np.arange(0, len(y), k))/k)
+    loud = np.lib.stride_tricks.sliding_window_view(e**2, 5).mean(1).max()
+    ac = np.fft.irfft(abs(np.fft.rfft(e-e.mean(), 512))**2)[10:101]
+    return np.r_[10*np.log10(loud), ac/np.sqrt(ac@ac)]
+
+
+def win(v, refs):
+    direct, swap = [sum(np.sum((val-tpl)**2) for val, tpl in zip(v, order))
+                    for order in permutations(refs)]
+    return 1. if direct < swap else 0. if direct > swap else .5
+
+
+def identify(x):
+    v, old = x[0, :, 3, :], x[1, :, :3, :]
+    p = win(v[:, 1:], old[:, :, 1:].sum(axis=1)/3)
+    db = np.sort(old[:, :, 0])[:, 1]
+    h = win(v[:, 0], db)
+    return p, h, p if min(np.ptp(db), np.ptp(v[:, 0])) <= 3 else h
+
+
+def check_tags(root):
+    # Correspondence in the four pairs of #202, worksheet header counted.
+    for a, b, ra, rb in [(15, 19, [7, 10], [7, 8]), (15, 19, [13, 18], [10, 14]),
+                         (16, 21, [21, 22], [17, 18]), (16, 21, [19, 20], [15, 16])]:
+        two, roles = [], []
+        for name, idx in ((f"sw140a_Coda_{a}", ra), (f"sw140b_Coda_{b}", rb)):
+            sh = xlrd.open_workbook(str(root/(name+".xls"))).sheet_by_index(0)
+            rows = [sh.row_values(j-1) for j in idx]
+            roles.append([v[1] for v in rows])
+            with sf.SoundFile(root/(name+".flac")) as f:
+                two.append([[extract(f, round(t*60000)) for t in v[4:8]] for v in rows])
+        assert roles[0] == roles[1][::-1] and sum(roles[1]) == 1
+        data = np.asarray(two)
+        print("tag", a, ra, "b,a profile/level/combined/louder-focal",
+              [(*identify(data[[i, 1-i]]), win(data[i, :, 3, 0], roles[i])) for i in (1, 0)])
+
+
+def check_row(f, r):
+    marks = np.array(r["ticks"])
+    assert np.diff(np.sort(marks), axis=1).min() >= 1200
+    assert marks[0, 6] < marks[0, 3] < marks[0, 7] == r["t"]
+    delays = (marks[1:]-marks[0]).reshape(2, 2, 4)
+    assert abs(np.diff(delays)).max() <= 150
+    assert abs(delays[:, 0, :, None]-delays[:, 1, None, :]).max(axis=0).min() >= 600
+    x = np.array([[extract(f, 4*t, ch) for t in marks[ch]]
+                  for ch in range(2)]).reshape(2, 2, 4, -1)
+    result = identify(x)
+    assert result == (r["profile"], r["level"], r["combined"])
+    a = x[0, 0, :, 1:]
+
+    def d2(u, v):
+        return np.sum((u-v)**2)
+
+    alarm = d2(a[-1], sum(a[:3])/3) > max(d2(a[i], a[(i+1) % 3]) for i in range(3))
+    assert alarm == r["flag"]
+    gaps = np.diff(marks[0, 4:])
+    m = sorted(gaps)[1]
+    assert m == r["m"]
+    base = (1 + int(r["busy"]) + int(r["weak"]) + int(20*max(abs(gaps-m)) > m))/10
+    assert abs(base-r["base"]) < 1e-10
+    if "follow" not in r:
+        assert r["status"] == "missing"
+        return result, None
+    last = np.array(r["follow"])
+    gap = last[0]-marks[0, 7]
+    assert gap == r["gap"]
+    assert max(abs(last[1:]-last[0]-delays[:, 1, 3])) <= 150
+    usable = gap > 12500 and np.all(last > marks[:, 3])
+    assert usable == (r["status"] == "ok")
+    event = int(abs(gap-m) > m/10)
+    return result, [(base+bump-event)**2 for bump in (0, .1*alarm)] if usable else None
+
+
+def main(root, log):
+    if log is None:
+        check_tags(root)
+        return
+    files, pairs, errors = [defaultdict(list) for _ in range(3)]
+    for line in log.read_text(encoding="utf-8-sig").splitlines():
+        if line.startswith("trial "):
+            r = json.loads(line[6:])
+            files[r["file"]].append(r)
+    for name, trials in files.items():
+        seen = set()
+        with sf.SoundFile(root/Path(name).name) as f:
+            for r in trials:
+                assert seen.isdisjoint((r["a"][0], r["t"]))
+                seen.update((r["a"][0], r["t"]))
+                scores, loss = check_row(f, r)
+                pairs[name[:10]].append(scores)
+                if loss is not None:
+                    errors[name[:10]].append(loss)
+    for label, groups in [("profile level combined", pairs), ("Brier base A", errors)]:
+        for day, values in groups.items():
+            print(day, label, len(values), np.mean(values, axis=0).round(7))
+        if groups:
+            dates = [np.mean(v, axis=0) for v in groups.values()]
+            print(label, "equal dates", [round(fmean(x), 8) for x in zip(*dates)])
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("root", type=Path)
+    p.add_argument("log", type=Path, nargs="?")
+    args = p.parse_args()
+    main(args.root, args.log)

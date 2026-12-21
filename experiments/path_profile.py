@@ -1,6 +1,7 @@
 """T-834. Can a pulse pattern identify a later click across receivers?"""
 import argparse
 import csv
+import json
 import sys
 from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
@@ -68,6 +69,7 @@ def assign(data):
     db = np.median(x[1, :, :3, 0], axis=1)
     small_ref, small_q = abs(db[0]-db[1]) <= 3, abs(q[0, 0]-q[1, 0]) <= 3
     level = credit(q[:, 0], db)
+    local = credit(q[:, 0], np.median(x[0, :, :3, 0], axis=1))
 
     def shape(i, w=0):
         template = data[i, :, :3, w, 1:].mean(axis=1)
@@ -75,7 +77,7 @@ def assign(data):
 
     return dict(profile=shape(1), level=level,
                 combined=shape(1) if small_ref or small_q else level,
-                within=shape(0), same=credit(q[:, 1:], x[1, :, 3, 1:]),
+                within=shape(0), local=local, same=credit(q[:, 1:], x[1, :, 3, 1:]),
                 blank=shape(1, 1), ref3=int(small_ref), query3=int(small_q),
                 flag=unusual(x[0, 0, :, 1:]), own=unusual(x[0, 1, :, 1:]),
                 loud=unusual(x[0, 0, :, 0]), **({"third": shape(2)} if len(x) > 2 else {}))
@@ -212,6 +214,8 @@ def issue(channels, f, count):
             count["overlap"] += 1
             continue
         used.update((s, t))
+        if f is None:  # displaced detector, count only
+            continue
         fresh = history.isdisjoint(times[0])
         if fresh:
             history.update(times[0])
@@ -223,10 +227,13 @@ def issue(channels, f, count):
                  busy=busy, uneven=uneven, weak=b[-1].weak, clipped=clip,
                  one=len(choices) == 1, fresh=fresh, strict=strict_delays(a, b),
                  ordered=all(i < j for i, j in zip(a[-1].times, b[-1].times)),
-                 isolated=separated(times, MS, 54), **assign(data),
+                 isolated=separated(times, MS, 54),
+                 past=max(times[1][i] for i in (0, 1, 2, 4, 5, 6))+24*MS <= s,
+                 **assign(data),
                  status="missing", gap=0, hidden=False)
         rows.append(r)
         pending[k] = r
+    count["pairs"] = len(used)//2
     count.update(r["status"] for r in rows)
     return rows
 
@@ -245,11 +252,13 @@ def check_hidden(channels, rows):
 
 
 def scores(rows):
-    names = ("profile", "level", "combined", "within", "same", "blank", "third")
+    names = ("profile", "level", "combined", "within", "same", "blank", "third", "local")
     accuracy = np.array([[r[k] for k in names] for r in rows])
     print("pairs", len(rows), "wins", dict(zip(names, accuracy.sum(axis=0).tolist())),
           "profile alone/level alone", int(sum(accuracy[:, 0] > accuracy[:, 1])),
-          int(sum(accuracy[:, 0] < accuracy[:, 1])))
+          int(sum(accuracy[:, 0] < accuracy[:, 1])),
+          "combined alone/level alone", int(sum(accuracy[:, 2] > accuracy[:, 1])),
+          int(sum(accuracy[:, 2] < accuracy[:, 1])))
     return accuracy.mean(axis=0)
 
 
@@ -314,10 +323,10 @@ def report(rows):
                 actual += .2*(np.array([0, 1])-r["base"])-.01
         bounds.append(actual/len(day))
     a = np.array(a)
-    print("equal dates profile level combined within same blank third", a.mean(axis=0).round(6))
+    print("equal dates profile level combined within same blank third local", a.mean(axis=0).round(6))
     uncertainty("profile", a[:, 0]-a[:, 1])
     uncertainty("combined", a[:, 2]-a[:, 1])
-    for key in ("ref3", "query3", "either3", "fresh", "strict", "isolated", "one", "clean"):
+    for key in ("past", "ref3", "query3", "either3", "both3", "fresh", "strict", "isolated", "one", "clean"):
         g = [r for r in rows if r[key]]
         if g:
             print(key, "dates", len(groups(g)), end=" ")
@@ -354,15 +363,23 @@ def run(root, mode, details):
         count = Counter()
         with sf.SoundFile(path) as f:
             trials = issue(channels, f, count)
-        print(name, "peaks", list(map(len, channels)), "issued", len(trials), dict(count), flush=True)
+        shifted = []
+        for move in (-bp.RATE, bp.RATE):
+            decoy = Counter()
+            other = [bp.Peak(p.t+move, p.rms, p.ratio) for p in channels[1]
+                     if start*bp.RATE <= p.t+move < 600*bp.RATE]
+            issue([channels[0], other, channels[2]], None, decoy)
+            shifted.append(decoy["pairs"])
+        print(name, "A2 -1s/+1s", shifted, "peaks", list(map(len, channels)),
+              "issued", len(trials), dict(count), flush=True)
         if count["ok"]:
             check_hidden(bp.peaks(path, digest, start, audit=True), trials)
         for r in trials:
             r.update(day=name[:10], file=name, either3=r["ref3"] or r["query3"],
-                     clean=not r["clipped"], steady=not r["uneven"], no_hidden=not r["hidden"],
+                     both3=r["ref3"] and r["query3"], clean=not r["clipped"], steady=not r["uneven"], no_hidden=not r["hidden"],
                      not_double=5*abs(r["gap"]-2*r["m"]) > r["m"])
             if details:
-                print("trial", r)
+                print("trial", json.dumps(r, separators=(",", ":")))
         rows.extend(trials)
     report(rows)
 
