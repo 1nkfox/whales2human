@@ -55,10 +55,13 @@ class TestSearch(unittest.TestCase):
 
     def test_folds(self):
         cases = [s.Case(a, b, 600, 2, 10, 8, .4, (0.,)*11, 0., 0)
-                 for a, b, lag in s.DEV + [s.APRIL] for a, b in [(a, b), (b, a)]]
+                 for u, v, _ in s.DEV + [s.APRIL] for a, b in [(u, v), (v, u)]]
         w = s.weights(cases, [0, 8], False)
         self.assertEqual(w[0].tolist(), [0, 0]+[1]*6+[0, 0])
         self.assertEqual(w[1].tolist(), [1]*8+[0, 0])
+        blocked = s.weights(cases, [4, 8], False, block=True)
+        self.assertEqual(blocked[0].tolist(), [1]*4+[0]*6)
+        self.assertEqual(blocked[1].tolist(), [0]*2+[1]*6+[0]*2)
         f = s.update(.25, .3, np.array([1, 0]))
         self.assertAlmostEqual((f[0]/(1-f[0])) / (f[1]/(1-f[1])), 2.)
 

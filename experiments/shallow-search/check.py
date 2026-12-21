@@ -3,7 +3,7 @@ import csv
 import hashlib
 import sys
 from bisect import bisect_right
-from collections import defaultdict
+from collections import Counter, defaultdict
 from decimal import Decimal as D
 from itertools import pairwise, product
 from math import degrees, dist, isclose
@@ -161,6 +161,26 @@ def saving(events):
     return mean(map(mean, by_day.values()))
 
 
+def grid_bound(events):
+    # Independent numerical check on log(R). Each squared error has slope
+    # at most 2 * 1/4. Beyond 200 the probabilities are within
+    # 16 exp(-200/17) of their limiting flags, since p,q are in [1,16]/17.
+    counts = Counter(e.b[:3] for e in events)
+    grid = np.linspace(0., 200., 40001)
+    gains = np.zeros_like(grid)
+    limit = 0
+    for e, (p, q, _, _) in zip(events, forecasts(events, events)):
+        assert min(p, q) >= 1/17 and max(p, q) <= 16/17
+        y = e.tick > 0
+        scale = len(counts)*counts[e.b[:3]]
+        f = 1/(1+np.exp(np.log((1-p)/p)+(q-e.fast)*grid))
+        gains += ((p-y)**2 - (f-int(y))**2)/scale
+        limit += ((p-y)**2 - (e.fast-y)**2)/scale
+    ceiling = max(gains.max()+.5*.0025, limit+32*np.exp(-200/17))
+    print("log grid max", gains.max(), "conservative bound", ceiling)
+    assert ceiling < .005
+
+
 def rotations(dev, events):
     # For each shifted flag vector recompute the forecast in log-odds form.
     by_tag = defaultdict(list)
@@ -183,9 +203,12 @@ def main(root, early, later):
         grids[e.sec % 60].append(e)
     dev = grids[0]
     with early.open() as f:
-        verify(dev, dev, list(csv.DictReader(f)))
+        rows = list(csv.DictReader(f))
+        assert all(int(r["shift_cs"]) == 0 for r in rows)
+        verify(dev, dev, rows)
     with later.open() as f:
         rows = list(csv.DictReader(f))
+    assert {int(r["shift_cs"]) for r in rows} == {0, -1127, 1127}
     for shift in (0, -1127, 1127):
         targets = list(rebuild(data, PAIRS[-1:], shift))
         verify(dev, targets, [r for r in rows if int(r["shift_cs"]) == shift])
@@ -194,6 +217,8 @@ def main(root, early, later):
     gains = list(map(saving, grids))
     print("development", gains[0], "positive origins", sum(g > 0 for g in gains), "of 60")
     retained = [e for e in dev if e.b != "061c"]
+    grid_bound(dev)
+    grid_bound(retained)
     print("exclude 061c as recipient", len(retained), saving(retained))
     print("also omit 078c at 24465.4", saving(
         [e for e in retained if (e.b, e.tick) != ("078c", 244654)]))

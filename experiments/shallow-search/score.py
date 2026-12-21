@@ -248,7 +248,7 @@ def predict(rows, april=False, verbose=False, simple=False, writer=None, shift=0
                 ids = np.array([i for i, r in enumerate(rows) if r.a == tag])
                 steps = rng.integers(len(ids), size=(999, 1))
                 shuffled[:, ids] = z[ids[(np.arange(len(ids))-steps) % len(ids)]]
-            null_q = (1+shuffled@w.T)/denom
+            null_q = (1 + shuffled @ w.T)/denom
             null_f = update(p, null_q, shuffled)
             null = ((null_f-y)**2)@mass
             print("rotations as good", np.sum(null <= plus@mass + 1e-14),

@@ -178,3 +178,7 @@ of each individual loss between successive settings to cover the entire
 range, including the limit at infinity. Check the original .005 minimum.
 This deliberately allows hindsight and only measures what could fit
 these decisions. Keep the April replay and the primary verdict fixed.
+
+The best possible savings are below .002009 and .000279 respectively.
+A separate log-odds grid and slope bound in [check.py](check.py) check
+that both must fall short of .005. No additional test dates used.
