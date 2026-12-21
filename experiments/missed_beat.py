@@ -1,6 +1,9 @@
 """T02, PR #832. An empty beat on one tag and a mark on another."""
 
 import argparse
+import csv
+import io
+import zipfile
 import hashlib
 from collections import Counter, defaultdict
 from dataclasses import dataclass
@@ -165,6 +168,21 @@ def inspect_gap(a, b, period):
     return results
 
 
+def active(t, end):
+    boundaries = t.searchsorted(end[:, None] - np.arange(31) * S, "right")
+    return (np.diff(boundaries) < 0).sum(axis=1)
+
+
+def previous(t, p):
+    # Prefix at i includes the interval ending at i, never the interval starting at i.
+    gap = np.diff(t)
+    done = (p[:-1] > 0) & (5 * gap > 8 * p[:-1])
+    double = done & (5 * abs(gap - 2 * p[:-1]) <= p[:-1])
+    return np.r_[
+        np.log(1 / 5), np.log((1 + double.cumsum()) / (5 + (done & ~double).cumsum()))
+    ]
+
+
 def features(t, z, i, p, end):
     g = np.diff(t[i[:, None] + np.arange(-5, 1)]) / p[:, None]
     count = t.searchsorted(end, "right") - t.searchsorted(end - 30 * S)
@@ -222,6 +240,9 @@ def select(a, b, pa, pb):
             hit(5),
             a.t.searchsorted(t - 10 * S + 6 * p // 5, "right")
             > a.t.searchsorted(t - 10 * S + (4 * p + 4) // 5),
+            active(b.t, t),
+            active(a.t, t),
+            previous(b.t, pb)[i],
         )
     )
     y = 5 * abs(b.t[i + 1] - t - 2 * p) <= p
@@ -274,10 +295,13 @@ def combine(parts):
 MODELS = [[], list(range(10)), list(range(24)), [*range(24), 25], list(range(25))]
 
 
-def score(train, test, screen):
+def score(train, test, screen, version):
     def evaluate(c):
         m = ~c.mask[:, screen] if screen is not None else np.ones(len(c.key), bool)
-        return c.key[m], c.y[m].astype(float), c.x[m]
+        x = c.x[m]
+        if version:
+            x[:, [7, 17]] = x[:, [26, 27]]
+        return c.key[m], c.y[m].astype(float), x
 
     k, y, x = evaluate(train)
     key, actual, v = evaluate(test)
@@ -285,6 +309,8 @@ def score(train, test, screen):
     coeff = []
     predictions = []
     for cols in MODELS:
+        if version == 2 and cols:
+            cols = [28] + cols
         logits, beta = logit(x[:, cols], y, w, v[:, cols])
         predictions.append(logits)
         coeff.append(beta)
@@ -301,11 +327,11 @@ def score(train, test, screen):
     ]
     if not len(key):
         return summary, np.full(len(MODELS), np.nan), coeff[-1], np.empty((0, 9))
-    detail = np.column_stack((key, actual, v[:, 24:], raw))
+    detail = np.column_stack((key, actual, v[:, 24:26], raw))
     return summary, np.average(loss, axis=0, weights=weights(key)), coeff[-1], detail
 
 
-def report(groups, screen, name, save=None):
+def report(groups, screen, name, save=None, version=0):
     print(
         "model",
         name,
@@ -314,10 +340,10 @@ def report(groups, screen, name, save=None):
     scores = defaultdict(list)
     for d, case in groups.items():
         train = combine([groups[day] for day in DOM if day != d])
-        nums, loss, slope, detail = score(train, case, screen)
+        nums, loss, slope, detail = score(train, case, screen, version)
         print(d, *nums, *(f"{x:.8f}" for x in loss), f"{slope:.7f}")
         if save is not None:
-            np.savetxt(save / f"{d}.txt", detail, fmt="%.15g")
+            np.savetxt(save / f"{d}-{name}.txt", detail, fmt="%.15g")
         if nums[0]:
             panel = "develop" if d in DOM else ("control" if d in CONTROL else "away")
             scores[panel].append(loss)
@@ -346,6 +372,7 @@ def make(data, groups, travel=0, save=None, inspect=True):
         flanks = defaultdict(Counter)
         labels = defaultdict(list)
         pair_details = []
+        unique_links = set()
         for left, right in combinations(origins, 2):
             for x, y in [(left, right), (right, left)]:
                 a, b = data[d + x], data[d + y]
@@ -364,6 +391,11 @@ def make(data, groups, travel=0, save=None, inspect=True):
                             )
                             if not shift:
                                 labels[key].append(code)
+                                unique_links.add(
+                                    tuple(sorted((key, left)))
+                                    if code == "empty"
+                                    else (key, left, code)
+                                )
         samples[d] = combine(parts)
         print(d, dict(totals))
         if inspect:
@@ -375,6 +407,8 @@ def make(data, groups, travel=0, save=None, inspect=True):
                 len(labels),
                 "all_center",
                 sum(set(q) == {"center"} for q in labels.values()),
+                "unique",
+                len(unique_links),
                 "multiple",
                 sum(len(q) > 1 for q in labels.values()),
             )
@@ -391,9 +425,51 @@ def make(data, groups, travel=0, save=None, inspect=True):
     return samples
 
 
+def check_depth(data, path):
+    pin = Path(__file__).with_name("missed-beat.sha256").read_text().split()[2]
+    if hashlib.sha256(path.read_bytes()).hexdigest() != pin:
+        raise ValueError("Wrong S101B input")
+
+    def error(tag, shift):
+        v = data[tag]
+        lo, hi = v.t.searchsorted([start + shift, end + shift])
+        if hi <= lo:
+            return np.nan
+        return abs(v.depth[lo:hi].mean() - depth)
+
+    rows = defaultdict(list)
+    swap = defaultdict(list)
+    with zipfile.ZipFile(path) as f, f.open("IsojunnoMiller_2018_btab.csv") as fh:
+        for row in csv.DictReader(io.TextIOWrapper(fh, newline="")):
+            tag = row["ind"]
+            if tag not in data or tag[:4] not in ("sw17", "sw05"):
+                continue
+            start = round(S * float(row["sfromtot"]))
+            end = start + round(S * float(row["duration"]))
+            depth = float(row["depth_mean"].replace("NA", "nan"))
+            errors = [error(tag, shift * S) for shift in (0, -60, 60)]
+            rows[tag].append(errors)
+            for k, offset in AWAY[tag[:-1]].items():
+                if k != tag[-1]:
+                    move = AWAY[tag[:-1]][tag[-1]] - offset
+                    swap[tag].append([errors[0], error(tag[:-1] + k, move * S)])
+    for items, name in [(rows, "depth"), (swap, "swap")]:
+        for tag in sorted(items):
+            m = np.array(items[tag])
+            ok = m[np.isfinite(m).all(axis=1)]
+            print(
+                name,
+                tag,
+                len(m),
+                len(ok),
+                *(np.round(np.median(ok, axis=0), 4) if len(ok) else []),
+            )
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("path", type=Path)
+    p.add_argument("--buzz", type=Path)
     p.add_argument("--development", action="store_true")
     p.add_argument(
         "--details", type=Path, help="private directory outside the repository"
@@ -407,7 +483,11 @@ def main():
     report(samples, 0, "primary", args.details)
     report(samples, None, "inclusive")
     report(samples, 1, "strict")
+    report(samples, 0, "occupied", args.details, 1)
+    report(samples, 0, "previous", args.details, 2)
     if not args.development:
+        if args.buzz:
+            check_depth(data, args.buzz)
         report(samples | make(data, ALTERNATE, inspect=False), 0, "alternate")
         report(make(data, groups, travel=1, inspect=False), 0, "delay")
 
