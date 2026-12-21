@@ -316,6 +316,12 @@ These are reported by their authors on #465 and were not recomputed in this repo
   - Only 11 of 308 such ends fall more than 1 s after the wearer's end. In the first 3 s, with running and onset covariates, neither kind of end shows a shortage or an excess (pre 0.94, post 1.05).
   - The shortage is a late-pause effect: after 3 s, 89 starts vs 122.4 expected (HR 0.64, 0.50–0.82).
   - Frozen verdict: not separable. Their suggested next lever: the other whale's own rhythm measured on its own tag (paired tags, as in #208).
+- **Do withheld starts come back?** ([@lemonleks in #929](https://github.com/DenisSergeevitch/whales2human/pull/929), plan frozen before scoring, independent recount matched; this model imported unchanged on #901's pooled S19A + S04 cohorts). Bands of time since the latest other-coda end in the wearer's silence:
+  - 0.25–2 s: HR 0.79 (date jackknife 0.64–0.99), rotation p 0.002, which is the shortage reported here.
+  - 2–4 s: HR 1.26 (0.97–1.64), rotation p 0.022; the 0.5 s profile peaks at 3–3.5 s (1.55) and 3.5–4 s (1.74).
+  - Catch-up fraction 1.25, frozen verdict "withheld starts return". It holds without 2 March 2015 (1.40) and on the 2018 tags alone (1.24).
+  - Sensitivities: counting only time with no other coda begun since the end gives 1.37, so the excess is not joining (#737); previous-gap strata weaken it most (1.15); the caller check moves the shortage to 0.88 but leaves the excess at 1.24.
+  - In post hoc synthetic worlds where the wearer ignores the others, a shared tempo and unannotated or mislabelled wearer codas do not produce this shape. A caller that foresees the wearer's restart does, so that rival stays open. Band edges follow #138, so this is exploratory with respect to encounters.
 
 ## Limits
 
