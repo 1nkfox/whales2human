@@ -231,5 +231,5 @@ if __name__=="__main__":
             missing = sum(v for k,v in flow.items() if k!="B_onsets" and not k.startswith("A_"))
             assert flow["B_onsets"]-missing==COUNTS[mode][0]
             print(json.dumps(dict(mode=mode,columns=["eligible","retained","paired"],
-                                  by_day=counts,total=COUNTS[mode],flow=flow,
+                                  by_day=counts,total=COUNTS[mode],before_thinning=flow,
                                   sections=len({(r.day,r.rec) for r in rows}))))
