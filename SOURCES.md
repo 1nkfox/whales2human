@@ -1872,7 +1872,11 @@ identify a waveform pair. The [Oliveira et al. vessel study](https://doi.org/10.
 has one CSV of dive summaries on 2017–2019 tags. The
 [Delaware catalog lead](https://hdl.handle.net/1912/2411) remained
 inaccessible. [#437](https://github.com/DenisSergeevitch/whales2human/pull/437)
-concerns codas. No new feeding arrival established.
+concerns codas. [#438](https://github.com/DenisSergeevitch/whales2human/pull/438)
+preserves movement replays. [#439](https://github.com/DenisSergeevitch/whales2human/pull/439)
+studies an opening interval. [#440](https://github.com/DenisSergeevitch/whales2human/pull/440)
+by @alex-karo uses ±10 s in a click-rate plan. We borrow that
+timing challenge for S101B starts. No new feeding arrival established.
 
 The Norwegian sensitivity analysis extends [S300M](#s300m-deep-dive-and-minute-means).
 Reuse its earlier credits, terms and checksums. Match S148M to

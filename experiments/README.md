@@ -4700,3 +4700,17 @@ the score equations independently, checks all probabilities and
 individual losses to 1e−8, and recounts the controls and comparisons.
 Follow the [source locators](buzz-azores-plan.md#checking-the-figures)
 to check the time scales by eye.
+
+Use the same Q and bins.log to check which emission starts count.
+The [time-window test](../theories/failed/buzz-mean.md#could-the-time-window-change-the-answer)
+needs the half-open interval on B's clock, so an A start exactly
+120 s earlier is excluded.
+
+```sh
+"$P" -m experiments.buzz_boundary "$Q" > "$Q/boundary.log"
+grep -E '^(shift|minus|zero|plus|2017 presence)' "$Q/boundary.log"
+```
+
+Expect 47, 57 and 75 flags changed from the selected A minute.
+Each date line gives unequal comparisons, distinct retreats and
+conditional squared errors before and after the update.

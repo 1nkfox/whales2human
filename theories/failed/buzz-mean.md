@@ -241,3 +241,36 @@ about 37 seconds apart or more. Neither version resolves a five-minute
 window at 3 s spacing. No paired audio was present in either thesis
 deposit. Zero new dates qualify in either direction. No arrival
 score can be computed.
+
+### Could the time window change the answer?
+
+Yes for which starts count. **The loss survives all three shifts.**
+The earlier analysis uses a full minute on A's own grid. Returning
+to [180 to 120 s before B's decision](../../experiments/buzz-azores-plan.md#does-the-same-start-count-on-both-clocks)
+changes 57 of 621 flags, with 3/95 documented retreats against 9/526.
+Only row 19511 changes among the twelve. Its companion started 141 s
+earlier, just before the selected A minute. B had no start in the
+last minute there, against two at 19661 and one at 23605.
+
+A minute can stay marked while **the contributing buzz changes**.
+At 19661, starts 174.1 and 120.9 s earlier each fall out under
+one of the two 10 s shifts. At 23605 the stable start 135.6 s
+earlier is outside the selected A minute, which began 127 s earlier.
+Neither originally marked retreat shares a single start that stays
+inside the exact window under both shifts. Overall 71 decisions
+have a stable start in the exact window, 41 of those have that
+start in the selected minute too.
+
+| Shift applied to A starts | Marked / flags changed from selected | 199 | 182 | 186 |
+| --- | ---: | ---: | ---: | ---: |
+| −10 s | 95 / 47 | .3342 → .4502 (12, 1) | .2688 → .2719 (75, 4) | .2751 → .3471 (86, 6) |
+| 0 | 95 / 57 | .3388 → .4552 (13, 2) | .2654 → .2687 (75, 4) | .2888 → .3622 (85, 6) |
+| +10 s | 97 / 75 | .3404 → .4571 (15, 2) | .2654 → .2687 (75, 4) | .2741 → .3448 (86, 6) |
+
+Each cell gives conditional squared error with equal retreat weights,
+before and after the update (comparisons, distinct retreats). All
+three shifts mark the same three retreats. The two 2017 annotation
+tables agree on presence at all 343 decisions, though counts differ
+on some windows at rows 22760, 22761, 23611 and 23612. These are
+sensitivity checks of emission timing on existing dates. No fitted
+forecast was changed. No travel time was inferred.

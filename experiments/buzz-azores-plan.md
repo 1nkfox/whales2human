@@ -167,3 +167,13 @@ at every offset before calling the direction stable. Treat fewer
 than two informative dates as inconclusive. Do not choose an offset
 or use time shifts as evidence of arrival. This check cannot rescue
 the failed forecast. Do not change any fitted forecasts.
+
+[Boundary plan](https://github.com/lazarevtill/whales2human/commit/065f4544573095ccff08f334dfb50db5c31e1882)
+· [Check](https://github.com/lazarevtill/whales2human/commit/13e2e37b79bd93af1c9c8a782cead4e306c0d9fd)
+· [Results](../theories/failed/buzz-mean.md#could-the-time-window-change-the-answer).
+All nine date and offset comparisons lost when giving each retreat
+one vote. A second calculation used each tag's first minute to
+reconstruct its recording origin, omitted empty btab rows lacking
+both tag and time, and joined on epoch seconds. Enumerating each
+positive against negatives as in [the verifier](buzz_bins_check.py)
+reproduced the three sets of flags, positive rows and nine losses.
