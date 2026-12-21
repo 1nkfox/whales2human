@@ -16,10 +16,24 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import bottom_pressure as bp
 from missed_peaks import BAND, DEC19, DEC21, MS, RATE, digest, extract, strong
+from missed_geometry import check
 
 DEV = [DEC19, "2023-12-19--22-10-00.flac", DEC21]
+OLD = ["2023-12-01--01-30-00.flac", "2023-12-07--08-30-00.flac"]
 SHIFT = (-40, -20, 20, 40)
 DECOYS = [sign*d for d in range(60, 151, 10) for sign in (-1, 1)]
+LABELS = ("A1", "A2", "A3", "C", "B1", "B2", "B3")
+VIEWS = {"A": tuple(range(7)), "B": (6, 4, 5, 3, 0, 1, 2)}
+
+
+class View:
+    def __init__(self, source, order):
+        self.seek = source.seek
+        self.source = source
+        self.order = order
+
+    def read(self, frames):
+        return self.source.read(frames)[:, self.order]
 
 
 def window(times, center, radius):
@@ -266,26 +280,40 @@ def controls(rows, f, loose, primary, channels, other, start):
     return out
 
 
-def score(path, start, peaks):
+def score(path, start, channels, side="A"):
+    order = VIEWS[side]
+    peaks = [channels[i] for i in order]
     counts = Counter()
     primary = strong(peaks)
     orig = [{p.t for p in c} for c in primary[:3]]
     loose = [{p.t: p for p in c} for c in peaks[:3]]
-    with sf.SoundFile(path) as f:
+    with sf.SoundFile(path) as source:
+        f = View(source, order)
         rows = opportunities(primary[:3], f, counts)
         for r in rows:
             if r["status"] == "ok" and r["gap"]*5 >= r["m"]*8:
                 r["repair"] = repair(r, f, primary[:3], loose, orig)
         # Selection and all replays are complete. Unblind the other four microphones.
-        other = {name: ([p.t for p in primary[i]], [p.t for p in peaks[i]])
-                 for i, name in enumerate(("C", "B1", "B2", "B3"), 3)}
+        other = {LABELS[order[i]]: ([p.t for p in primary[i]], [p.t for p in peaks[i]])
+                 for i in range(3, 7)}
         for r in rows:
             if "repair" in r:
                 target = r["hits"][0]["tri"][0] if r["hits"] else r["t"]+r["m"]
                 r["witness"] = witness(f, r, target, other, start)
         hidden = controls(rows, f, loose, orig, primary[:3], other, start)
-    return dict(file=path.name, start=start, primary=list(map(len, primary)),
+    check(path.parent, rows, order, LABELS)
+    return dict(file=path.name, start=start, side=side, primary=list(map(len, primary)),
                 relaxed=list(map(len, peaks)), counts=counts, rows=rows, controls=hidden)
+
+
+def save(path, sha, start, peaks, work):
+    for side in VIEWS:
+        result = score(path, start, peaks, side)
+        result["sha256"] = sha
+        report = work/(path.name+"."+side+".json")
+        report.write_text(json.dumps(result, sort_keys=True)+"\n",
+                          encoding="ascii", newline="\n")
+        print(path.name, side, sha, len(result["rows"]), flush=True)
 
 
 def main():
@@ -293,7 +321,7 @@ def main():
     parser.add_argument("root", type=Path, help="folder containing the original FLACs")
     parser.add_argument("--file", action="append", help="restrict run to a listed name")
     args = parser.parse_args()
-    names = DEV + (HERE/"missed-click-sample.txt").read_text().split()
+    names = DEV + OLD + (HERE/"missed-click-sample.txt").read_text().split()
     hashes = {}
     for fn in ("bottom-pressure.sha256", "missed-click.sha256"):
         if (HERE/fn).exists():
@@ -302,6 +330,8 @@ def main():
                 hashes[name] = sha
     work = args.root/"checks"
     work.mkdir(exist_ok=True)
+    if digest(args.root/"channels.yaml") != "3b9e4a5b7bb103950e2899683c5d6cd2cb69a518d9dfeb36ef705570c1d82744":
+        raise ValueError("Wrong channel layout")
     for name in args.file or names:
         if name not in names:
             raise ValueError(name)
@@ -310,11 +340,7 @@ def main():
         if name in hashes and sha != hashes[name]:
             raise ValueError("Wrong version of "+name)
         start = 300 if name == DEC19 else 0
-        result = score(path, start, extract(path, start))
-        result["sha256"] = sha
-        (work/(name+".json")).write_text(json.dumps(result, sort_keys=True)+"\n",
-                                         encoding="ascii", newline="\n")
-        print(name, sha, len(result["rows"]), flush=True)
+        save(path, sha, start, extract(path, start), work)
 
 
 if __name__ == "__main__":

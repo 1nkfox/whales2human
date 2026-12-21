@@ -39,12 +39,13 @@ def geometry(layout, r, i, test):
                 margin=float(margin[:, *np.triu_indices(4, 1)].min()))
 
 
-def check(root, records):
-    layout = yaml.safe_load((root/"channels.yaml").read_bytes())["channels"]
+def check(root, records, order, labels):
+    channels = yaml.safe_load((root/"channels.yaml").read_bytes())["channels"]
+    layout = [channels[i] for i in order]
     for r in records:
         if r.get("repair") != "restored":
             continue
-        for i, name in enumerate(("C", "B1", "B2", "B3"), 3):
-            w = r["witness"][name]
+        for i in range(3, 7):
+            w = r["witness"][labels[order[i]]]
             if w.get("hit"):
-                yield r["t"], name, geometry(layout, r, i, w)
+                w.update(geometry(layout, r, i, w))

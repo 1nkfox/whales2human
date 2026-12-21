@@ -158,3 +158,15 @@ views, count them as new dates, or promote this secondary result
 if the primary test fails. Also show pairs with A preceding B4 on
 all three microphones and B's own pace already stable (every prior
 gap within 5% of its median). No tuning of thresholds or alarms.
+
+
+## Extending the reproduction, before examining any new recordings
+
+The published #834 table at 9492c54 contains four more pauses on
+its original reserve. Recompute the full 105-row behavioral comparison
+from that pinned table and audit **all** twelve parent pauses from
+audio. This requires two more spent files, Dec 1 at 01:30 and Dec 7
+at 08:30. Check the decision inputs and scores on every pair in
+those files. No other file has an eligible parent pause. This is
+a retrospective check. Do not mix any of those dates into the
+independent sample. No change to the 86 reserved files.
