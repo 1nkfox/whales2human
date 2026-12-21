@@ -98,7 +98,7 @@ planned. Use the stored prefix for screening only.
 
 ## Development before the other two panels
 
-[First completed score](https://github.com/vezmenov/whales2human/commit/$(git rev-parse HEAD))
+[First completed score](https://github.com/vezmenov/whales2human/commit/34df193bbf8b5eeded1cab0c8266d51b1414f81d)
 gave 430 comparable hits, 194 with a cue contrast. Date mean loss
 0.67794679 → 0.68028833, gain −0.00234154. Older −0.01153146,
 future +0.00017435. The rule already misses its requirement. Keep
@@ -127,3 +127,20 @@ how many hits actually have differing exposures. Check the full
 curve for the update factor from 1 to infinity as well as a raw
 pair average on the section-corrected data. Verify the optimum
 using the derivative and a separate direct search.
+
+## After independent review
+
+[@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/464#pullrequestreview-6435833425)
+pointed out the limited support and the role of weighting. All panels
+reuse earlier observations, including dates in #425, #439, #448 and
+#458. The fixed 1.5 factor was not an estimate from #425. Corrected
+the broken link to the scorer used for the first completed run.
+
+The original thresholds, scores and exclusions stand. The checker
+now also counts hits carrying the cue among sets with a contrast,
+compares scoring the whole set to scoring pairs, and enumerates
+the expected pairwise gain conditional on each set if the updated
+weights were correct. All are retrospective checks. The two later
+contrasts fall short of 20 regardless of which member returns.
+The earlier recommendation to retire the multiplier overstated
+what the failed test could establish.

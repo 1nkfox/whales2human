@@ -1784,6 +1784,13 @@ saving and initial slope. Expect 6,215, 99 and 1,266 verified
 section pairs with primary gains −.002155, +.006970 and −.000297.
 The early optimum is 1. The raw early run gives 9,952 pairs.
 
+Sensitivity gives the date with most pairs, its pair count, the number
+of cued hits with a contrast across the panel, observed gain using
+one probability per full set and expected pairwise gain if the updated
+weights were true. These post hoc checks use the same commands.
+Expect 30, 1 and 17 cued hits with a contrast in sections mode and
+expected gains .001449, .000811 and .003184, all below .005.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).

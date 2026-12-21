@@ -4,12 +4,14 @@
 · [Plan and revisions](../../experiments/matched-returns-plan.md)
 · [Replay](../../experiments/README.md#matched-returns)
 
-**Retire the 1.5× boost.** Suppose a tag wearer called five seconds
-ago. Does a companion's recent second click make this particular
-moment stand out among other five-second waits on the same recording?
-The boost lost on the early dates and on the two May dates combined.
-On the other seven dates just two returns had a different cue from
-any comparison. One helped and one hurt.
+**The 1.5× rule failed the frozen test. The test was underpowered.**
+Suppose a tag wearer called five seconds ago. Does a companion's
+recent second click make this moment stand out among other five-second
+waits on the same recording? The boost increased prediction loss in
+the early and May panels. On the other seven dates only two returns
+had a different cue from any comparison. One helped and one hurt.
+The plan required 20 such returns in each panel. The later panel is
+inconclusive by that rule. These results cannot rule out a 1.5× effect.
 
 [Overlap](https://github.com/DenisSergeevitch/whales2human/pull/457)
 and [first clicks](https://github.com/DenisSergeevitch/whales2human/pull/398)
@@ -56,12 +58,6 @@ a win over timing and matching controls. No model was fitted.
 | Later | 43 | 2 | 99 | 1 / 1 | .735955 | .728985 | +.006970 |
 | May | 144 | 61 | 1,266 | 169 / 102 | .699275 | .699572 | −.000297 |
 
-Counting every pair equally after seeing the results gives the
-opposite sign in **all three panels**, +.001821, −.000516 and
-+.000220. A hit with many alternatives gets more weight that way.
-On March 2 alone, 135 hits had a contrast. The many comparisons
-share calls and can share target marks across different bins.
-
 | Date | Hits | Contrast | Gain | Date | Hits | Contrast | Gain |
 | --- | ---: | ---: | ---: | --- | ---: | ---: | ---: |
 | 2014-04-16 | 30 | 2 | +.003674 | 2015-04-01 | 3 | 0 | 0 |
@@ -80,6 +76,49 @@ the hit fell from .400 to .308. In contrast sw143a sheet 7 rows
 the later S19A dates, the whole positive result depends on rows
 3911 → 3913 on May 13. Remove that date and gain is −.000673.
 
+## What the comparison can detect
+
+After [@siriusfreak's independent recount](https://github.com/DenisSergeevitch/whales2human/pull/464#pullrequestreview-6435833425)
+I withdrew the recommendation to retire the multiplier. The
+[checker](../../experiments/matched_returns_check.py) now reports
+three **post hoc** diagnostics using the same returns and controls.
+
+| Panel | Cued hits among contrasts | Expected gain if 1.5× is correct | Whole-set gain | Equal-pair gain | Equal-pair gain after 30 s splits |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Early | 30 / 169 | .001449 | −.003636 | +.001821 | −.001326 |
+| Later | 1 / 2 | .000811 | +.006752 | −.000516 | −.000516 |
+| May | 17 / 61 | .003184 | +.002997 | +.000220 | −.001112 |
+
+**Expected gain.** Keep each observed hit and its controls together.
+Suppose the updated weights including the 1.5× boost are exactly right.
+Let each member take a turn as the hit, with probability proportional
+to its updated weight. Score it against all other members and average
+these possibilities with those probabilities. Keep the original hit
+and date weights. Even then the early target of .005 nats is about
+3.45 times the expected gain. No reassignment can turn two later
+sets with a contrast into 20. This is a conditional calculation.
+It assumes a calibrated activity baseline and fixes the observed
+sets. It gives neither a population power estimate nor an estimate
+of the true multiplier. The common two-second activity weight could
+itself be wrong for older clicks.
+
+**Whole sets.** For the observed hit, divide its weight by the sum of
+all weights in its set. Score once per hit and retain the same date
+weights. This changes May's sign. With the original pairwise score,
+May's gain is negative both before and after splitting records at
+gaps longer than 30 seconds.
+
+**Equal pairs.** Give each pair the same weight across the panel.
+All three signs reverse relative to the planned score on the corrected
+sections. March 2 supplies 5,064 of 6,215 early pairs and 135 of
+169 hits with a contrast. Hits and controls recur across pairs.
+Even before separating the March 2 sections, the two early gains
+had opposite signs, −.002342 with planned weights and +.002800
+with equal pairs. Changing weights explains that reversal. With
+the additional local split at gaps above 30 s the early and May
+equal-pair gains both turn negative. None of these alternatives
+was chosen in advance.
+
 ## Can timing or repeated comparisons explain the apparent successes?
 
 Move the half-second availability window one bin earlier or one
@@ -94,8 +133,10 @@ Separately require identical pace, B activity and two-second A flags.
 | May | −.005954 | +.005639 | 123 | 18 | +.005342 |
 
 The May matched result is positive on both dates, but only 18
-returns distinguish the cue. A shared exchange or the companion
-starting in response to B could produce a local association.
+returns distinguish the cue. The future window beats the recent cue
+in both early and May panels, although it can include a second click
+released after B has already started. A shared exchange or the companion starting in
+response to B could produce a local association.
 Whole-date sign flips give upper tails 98/128, 64/128 and 3/4
 for the original boost with corrected sections. Delete one date
 at a time and the ranges are [−.003990, −.000024], [−.000673,
@@ -117,6 +158,16 @@ The bound is conditional on the specified bins, weights and sample.
 
 Exploratory reuse of [Assayag et al., S19A](../../SOURCES.md#s19a-retagged-deployment)
 and [Gubnitsky et al., S04](../../SOURCES.md#s04-may-recordings).
+All three panels are sensitivity analyses on previously examined
+dates. [#425](https://github.com/DenisSergeevitch/whales2human/pull/425)
+already fitted timing features released at click two plus 100 ms
+on overlapping data. Its fit did not supply the fixed 1.5 factor.
+[#439](https://github.com/DenisSergeevitch/whales2human/pull/439),
+[#448](https://github.com/DenisSergeevitch/whales2human/pull/448)
+and [#458](https://github.com/DenisSergeevitch/whales2human/pull/458)
+also used overlapping recordings. The date split here gives no
+independent confirmation.
+
 Choose the tag with most wearer labels per S19A date. Use the
 27 launch sheets for May. Drop twelve lacking the two binary
 roles (275 rows), then sw140b 27 and sw143a 8 (116 rows). The

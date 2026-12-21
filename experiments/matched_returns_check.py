@@ -110,7 +110,34 @@ def audit(source, log):
     assert max(abs(x-y) for x,y in zip(checks,panel))<1e-10
     print('verified', log.name, len(pairs), len(matches), hit_count, equal_count,
           sum(x>0 for x in pairs),sum(x<0 for x in pairs),mean(pairs))
+    sensitivity(matches, days)
     return rates
+
+
+def sensitivity(matches, days):
+    """Post hoc. Keep each hit and its controls together, including ties."""
+    whole = expected = 0.
+    by_day = Counter()
+    cued_hits = 0
+    for (day, rec, line), group in matches.items():
+        by_day[day] += len(group)
+        cued_hits += any(d > 0 for _, d, *_ in group)
+        weight = 1/(len(days)*days[day])
+        # Normalize both sets of weights to 1 for the observed hit.
+        base = [1.] + [r for r, *_ in group]
+        cue = [1.] + [r*1.5**(-d) for r, d, *_ in group]
+        whole += weight*log(sum(base)/sum(cue))
+        if base == cue:
+            continue
+        # If the updated weights were true, let each member be the hit
+        # in turn and score it against every other member as in the plan.
+        total = sum(cue)
+        for b, c in zip(base, cue):
+            gain = sum(log1p(x/b)-log1p(y/c) for x, y in zip(base, cue))
+            # The self term is zero. Only the other members count.
+            expected += weight*(c/total)*gain/len(group)
+    day, count = by_day.most_common(1)[0]
+    print('sensitivity', day, count, cued_hits, whole, expected)
 
 
 def days_with_contrast(matches):
