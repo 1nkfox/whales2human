@@ -4229,3 +4229,7 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Coda fourth-gap contour before shallow exit
+
+[PR #1039](https://github.com/DenisSergeevitch/whales2human/pull/1039) (draft) · [Frozen plan](coda-exit-contour-plan.md) · [coverage report and replay](../theories/current/coda-exit-contour.md). Reuses S01 and PR #2 pressure-derived index, not original sensor samples. Commands: `python3 experiments/coda_exit_contour.py --dialogues "$D/dialogues.csv" --windows "$D/windows.csv" --events "$D/events.csv"`, then `python3 experiments/coda_exit_contour_verify.py --dialogues "$D/dialogues.csv" --windows "$D/windows.csv" --events "$D/events.csv"`. Three pairs on two dates out of 85 eligible windows; zero with both independently linked focal cues, minimum ten on four dates not met. No fit, no biological inference; no source data bundled.
