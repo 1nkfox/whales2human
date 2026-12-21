@@ -19,3 +19,5 @@ python3 -B "$HERE/check_result.py" "$O"
 python3 -B "$HERE/regional_rival.py" "$HERE" "$I/Results.xlsx" "$I" "$HERE/../regional_rhythm.py" > "$O/regional-rival.json"
 python3 -B "$HERE/independent_rival.py" "$HERE" "$I" "$O/regional-rival.json"
 (cd "$O" && sha256sum -c "$HERE/regional.sha256")
+python3 -B "$HERE/tempo_exact.py" "$HERE" "$I" > "$O/tempo.json"
+(cd "$O" && sha256sum -c "$HERE/tempo.sha256")

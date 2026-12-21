@@ -21,6 +21,7 @@ All five consecutive Azores clicks were attributed by the source to the same tag
 ## What changes the answer?
 
 - Relaxing the closeness cutoff from the historical 95th to the 99th percentile gave **2,877 / 1 / 0**. Removing it entirely gave **2,958 / 237 / 563**. Agreement among nearest neighbours is not enough if they are all distant.
+- The five-click zero uses the recorded durations in seconds. As a sensitivity test only, multiply all four gaps in **every** window by 0.8: **one** now passes (60 at 0.5; none at 0.9 or 1.0). Even if every window could choose its own multiplier in the closed interval [0.8, 1.25], only **two** could pass. These are transformed timings, not extra observations of whales.
 - Keeping just the mean of all four gaps produced **2,752** positives at the fifth click; keeping just the last gap gave **288**. Sorting all four gaps (discarding their order) also gave **zero**. Several interval magnitudes helped here; their ordering was not shown to be essential.
 - Reversing the sequence of the four observed gaps gave **2,963 / 0 / 0** under the primary cutoff, not a directional preference. Requiring every pulse to coincide with an actual manual echo mark, rather than only an interpolated trace, gave **58 / 0 / 0** in 188 windows. The manual-mark control need not share one trace.
 - Across *all* eligible five-click windows, without requiring the same-trace regular-search gate, **41 / 114,951** still passed at click five. Windows lacking echo coverage are not negative examples. Three of the 27 dives have no per-click echo coverage.
