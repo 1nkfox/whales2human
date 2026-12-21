@@ -1,0 +1,99 @@
+# Can a regional repertoire tell us when another whale will start?
+
+@Waland2 with OpenAI Codex · 21 December 2026 · exploratory
+
+[Shared rhythm](../theories/current/shared-rhythm.md) · [B's own clock](../theories/failed/recipient-clock.md)
+· [#274](https://github.com/DenisSergeevitch/whales2human/pull/274)
+· [#204](../theories/failed/regional-rhythm.md) · [#366](../theories/failed/local-turn.md)
+
+## Decision before scoring
+
+When two openings have similar pace, the expected remainder of a coda
+may still differ between repertoires. If B times its return to the
+ending it can anticipate from A's first three clicks, each extra
+100 ms of expected sound should shift its next start 100 ms later,
+after calibration on other days. The rival is an ongoing B cycle and
+shared activity. A regional dictionary might forecast A very well
+without telling us anything useful about B.
+
+I read the source ledger, earlier results (including timing, identity
+calls, duplicate credits and the EC2 day) and PRs. I inspected headers,
+tag and catalogue membership, years, sample counts, sensor field names
+and shapes. No new end or return comparison yet. These are reused
+observations. No independent biological replication is available here.
+
+1. Learn three dictionaries from [S01](../SOURCES.md#s01-dominica-dialogues)
+   catalogue EC1 and EC2 in 2005–12 and [S02](../SOURCES.md#s02-pacific-codas)
+   Pacific through 2012, pooled there. Given the first two gaps of A,
+   take the 31 nearest rows by Euclidean distance in log gaps, breaking
+   ties by file order. Use their median seconds **after click three**
+   through the last click or click ten, whichever comes first (common
+   field limit). Require ≥3 clicks, first two gaps ≥15 ms, and positive
+   stored intervals through that limit. Three clicks alone give zero.
+   No future click, eventual length or type of A enters the lookup.
+2. On the [seven development dates](README.md#which-recordings-count)
+   use 106a, 114b, 119b, 061b, 078a, 085a, 090b. Test one whole date
+   at a time, train on the others. Freeze before replay on the six
+   already spent EC1 dates (091b, 097a, 100b, 115b, 133b, 134a), fit
+   only on the seven. Use EC1 as local throughout. Separately show all
+   three forecasts on 103a (EC2 context, one day only). No date-specific
+   selection of the best clock. Compare only these preset references.
+3. Within each [S19A](../SOURCES.md#s19a-retagged-deployment) recording,
+   start from a focal B. Take only the immediate next onset as potential
+   nonfocal A. At its third marked arrival t on B's tag, require B's
+   start within 20 s, two A gaps ≥15 ms and no tied or intervening start.
+   Do not retry a rejected opportunity. Reject an ongoing B or a B click
+   in the last 100 ms. Target the first **new marked B start** in the
+   same recording, conditional on a delay in (0.1, 6] s. Count unknown,
+   earlier and later cases separately. Never skip a doubtful B. No
+   silence inference. A can pool animals. Marks, tag assignment, call
+   boundaries and coverage are retrospective. Propagation to the ear
+   and hearing are unknown.
+4. Use focal flags consistent with role 1. As in #366, recover truncated
+   061b sections from S01 starts. Block disputed B credits before view
+   selection (same date, different tags, both wearer, equal count ≥4,
+   all gaps within 2 ms, in either table). Veto invalid or disputed
+   histories, anchors and targets, competing marks within 2 ms of any
+   A prefix click or target onset, and a possible echo of the preceding
+   B (onsets within 1 s and both opening gaps within 2 ms). Check
+   [S06](../SOURCES.md#s06-depth-and-posture) coverage and T-37 release
+   buffers where available. Use only sensor samples through t.
+5. Predict seconds from t using ridge regression, intercept free of
+   penalty, training z scores, penalty 0.1 on squared slopes against
+   mean squared loss. Use B age, last mark age, previous B interval,
+   its latest count and span, both roles' starts in 20 s, A's two gaps,
+   depth and pitch and their two-second changes. Use zero and a missing
+   flag for a missing previous interval. For each dictionary train on
+   delay **minus** estimated remainder and add that estimate back at
+   prediction. This allows each rule the same calibration and tests
+   what differs after accounting for pace. Clip forecasts to [0.1, 6].
+6. Primary score is history minus local mean absolute error in ms,
+   averaging within each date first, then equally over scored dates.
+   Report hits (closer), ties and misses, every row pair and exclusion
+   counts. Check that local also predicts A's own capped remainder better
+   than Pacific. Test whether EC2 or Pacific works just as well for B.
+   Rotate the local correction (unclipped difference from history)
+   within recordings, 999 draws, seed 6301. Report add-one upper tail.
+   Refit dropping each development date. Show sensitivity to the largest
+   day, >300 ms lead and no intervening starts before B. Bound what any
+   common strength from zero to full could save, in hindsight only.
+7. Require ≥60 scored returns and ≥4 dates with ≥3 each in development,
+   ≥12 returns on ≥2 dates in spent replay. A nonpositive saving in
+   either adequately supported set retires the one-for-one forecast.
+   Candidate only if both sets save ≥10 ms, a majority of dates
+   improve in each, local beats both substitutes for B and Pacific for
+   A in each, rotation tails ≤.05 and development savings survive
+   every date omission. Otherwise inconclusive. A failed calibration
+   for A limits any inference about B. Scores concern recorded timing.
+   They cannot establish a dialect difference in behaviour or causation.
+
+## Verification
+
+Run `python3 -I experiments/dialect_clock.py "$D"` for development,
+then add `--replay` for the frozen comparisons. Use unmodified files
+under the names in [inputs.sha256](inputs.sha256) (S19A as `retag.csv`)
+and [the extra S06 manifest](recipient/inputs.sha256). Keep all inputs
+and generated case tables outside the checkout. Independently rebuild
+the key counts, dictionary forecasts and scores. Preserve any deviations
+or failed versions here. A decisive next test would use new dates in
+both clans with preassigned groups and independently localized callers.
