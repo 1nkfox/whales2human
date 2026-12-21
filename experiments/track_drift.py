@@ -11,7 +11,7 @@ import xlrd
 
 MS = 60
 HERE = Path(__file__).resolve().parent
-Trial = namedtuple('Trial', 'file start times seed truth calls forced')
+Trial = namedtuple('Trial', 'file start times seed truth calls forced clean')
 RULES = ['rolling', 'frozen', 'sum', 'corrected']
 
 
@@ -52,6 +52,7 @@ def pulse(audio, t):
     norm = np.linalg.norm(wave)
     if norm and max(height):
         return np.log(max(height)), wave / norm
+    return None
 
 
 def starts(marks, audio):
@@ -100,15 +101,21 @@ def choose(t, features, k, recent, acoustic, add):
 def track(t, features, seed, rule, *, forced=None, corrections=None):
     anchors = {a: [i for i, x in enumerate(seed) if x == a] for a in 'AB'}
     recent = {a: indices.copy() for a, indices in anchors.items()}
-    acoustic = anchors if rule == 'frozen' else recent
+    sounds = {a: indices.copy() for a, indices in anchors.items()}
     out = ''
     for k in range(4, 8):
-        label = (forced if k == 4 and forced else
-                 choose(t, features, k, recent, acoustic, rule == 'sum'))
+        if k == 4 and forced:
+            # The hybrid histories deliberately disagree on the first insertion.
+            clock, sound = forced
+            label = clock  # first position is never scored in a forced run
+        else:
+            label = choose(t, features, k, recent, sounds, rule == 'sum')
+            clock = sound = label if corrections is None else corrections[k-4]
         out += label
-        update = label if corrections is None else corrections[k-4]
-        if update in recent:
-            recent[update].append(k)
+        if clock in recent:
+            recent[clock].append(k)
+        if rule != 'frozen' and sound in sounds:
+            sounds[sound].append(k)
     return out
 
 
@@ -118,6 +125,14 @@ def collect(root, counts):
         for i in starts(marks, audio):
             counts['starts'] += 1
             t, rows = zip(*marks[i:i+8])
+            names = dict(zip(rows[:2], 'AB'))
+            seed = ''.join(names[r] for r in rows[:4])
+            # Count first hits, including starts later excluded from four-step scoring.
+            indices = {a: [j for j, x in enumerate(seed) if x == a] for a in 'AB'}
+            initial = [pulse(audio, x) for x in t[:5]]
+            first = choose(t[:5], initial, 4, indices, indices, False)
+            counts[(name[:5], 'starts')] += 1
+            counts[(name[:5], 'hits')] += int(first == names.get(rows[4], 'X'))
             if len(t) < 8:
                 counts['file end'] += 1
                 continue
@@ -129,22 +144,26 @@ def collect(root, counts):
                 counts['close'] += 1
                 continue
             features = [pulse(audio, x) for x in t]
-            if None in features or i < next_free:
-                counts['missing' if None in features else 'reuse'] += 1
+            if any(f is None for f in features) or i < next_free:
+                counts['reuse' if i < next_free else 'missing'] += 1
                 continue
             next_free = i+8
-            names = dict(zip(rows[:2], 'AB'))
-            seed = ''.join(names[r] for r in rows[:4])
             calls = [track(t, features, seed, r) for r in RULES[:3]]
             truth = ''.join(names.get(r, 'X') for r in rows[4:])
             calls.append(track(t, features, seed, 'corrected', corrections=truth))
             forced = []
             if truth[0] != 'X':
                 wrong = 'B' if truth[0] == 'A' else 'A'
-                forced = [track(t, features, seed, r, forced=a)[1:]
-                          for r in RULES[:2] for a in (truth[0], wrong)]
+                right = truth[0]
+                forced = [track(t, features, seed, r, forced=(a, a))[1:]
+                          for r in RULES[:2] for a in (right, wrong)]
+                forced.extend(track(t, features, seed, 'rolling', forced=pair)[1:]
+                              for pair in [(wrong, right), (right, wrong)])
+            clean = all(max(abs(audio[x-180:x+181])) < .999 * 32768 and
+                        np.exp(f[0]) >= 5 * np.std(audio[x-1200:x-300])
+                        for x, f in zip(t, features))
             counts['retained'] += 1
-            yield Trial(name, i+5, t, seed, truth, calls, forced)
+            yield Trial(name, i+5, t, seed, truth, calls, forced, clean)
 
 
 def hits(guess, truth):
@@ -160,18 +179,18 @@ def show(name, group):
           '|', sound[0]-sound[1], sound[2]-sound[3])
 
 
-def report(events, details):
+def report(events, details, counts):
     print('clip target-rank seed labels rolling frozen sum corrected',
-          'then three calls each for rolling and frozen, right then wrong insertion')
+          'then rolling/frozen right and wrong, wrong clock only, wrong sound only, clean flag')
     for e in events:
         if details or e.calls[0] != e.truth:
-            print(e.file, e.start, e.seed, e.truth, *e.calls, *e.forced)
+            print(e.file, e.start, e.seed, e.truth, *e.calls, *(e.forced or ['...']*6), int(e.clean))
     print('third-row marks', sum(e.truth.count('X') for e in events))
     for i, name in enumerate(RULES):
         print(name, 'abstentions', sum(e.calls[i].count('-') for e in events),
               'step hits', *(sum(e.calls[i][k] == e.truth[k] for e in events) for k in range(4)))
+    eligible = [e for e in events if e.forced]
     for i in (0, 2):
-        eligible = [e for e in events if e.forced]
         changes = Counter(hits(e.forced[i], e.truth[1:]) - hits(e.forced[i+1], e.truth[1:])
                           for e in eligible)
         print(RULES[i//2], 'additional errors', dict(sorted(changes.items())))
@@ -202,6 +221,22 @@ def report(events, details):
             if n == 6:
                 show('without_' + group, [e for e in events if e.file[:n] != group])
 
+    print('post hoc')
+    for day in sorted(set(e.file[:5] for e in events)):
+        kept = [e for e in events if e.file[:5] == day]
+        hits1 = sum(e.calls[0][0] == e.truth[0] for e in kept)
+        print(day, 'first kept and omitted N/hits', len(kept), hits1,
+              counts[day, 'starts'] - len(kept), counts[day, 'hits'] - hits1)
+    show('unforced first misses', [e for e in events if e.forced and e.calls[0][0] != e.truth[0]])
+    show('clean', [e for e in events if e.clean])
+    print('rolling right/wrong, frozen right/wrong, wrong clock only, wrong sound only')
+    for label, group in [('all', eligible), ('clean', [e for e in eligible if e.clean])]:
+        print(label, len(group), *(sum(hits(e.forced[i], e.truth[1:]) for e in group)
+                                   for i in range(6)))
+    for e in eligible:
+        if hits(e.forced[0], e.truth[1:]) - hits(e.forced[1], e.truth[1:]) == 3:
+            print('lost three', e.file, e.start, e.truth, *e.forced)
+
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
@@ -210,5 +245,5 @@ if __name__ == '__main__':
     args = parser.parse_args()
     counts = Counter()
     trials = list(collect(args.root, counts))
-    print(dict(counts))
-    report(trials, args.details)
+    print({k: v for k, v in counts.items() if isinstance(k, str)})
+    report(trials, args.details, counts)
