@@ -4341,15 +4341,19 @@ python3 experiments/next_click_after.py "$D/clall.txt" level
 python3 experiments/next_click_after.py "$D/clall.txt" shapes
 python3 experiments/next_click_after.py "$D/clall.txt" power 3
 python3 experiments/without_091.py "$D"
-python3 -I experiments/next_click.py "$D/clall.txt" --score fixed
+python3 -I experiments/next_click.py "$D/clall.txt" --score known
+python3 experiments/next_click_after.py "$D/clall.txt" power 3 known
+python3 experiments/next_click_after.py "$D/clall.txt" power 3 known sw18_140 sw21_215 sw15_078
+python3 experiments/next_click_after.py "$D/clall.txt" drift 3 known sw18_140
 python3 -m unittest experiments/test_click_clock.py
 python3 experiments/click_clock.py "$D" --score
 python3 experiments/click_clock.py "$D" --missing
 ```
 
-Expect five passing tests. Each run takes two to five minutes. Names after
+Expect six passing tests. Each run takes two to five minutes. Names after
 `exact`, such as `timing` or `"pace, same moment"`, run one measure, so the
-measures can run in parallel. `clocks` also needs SciPy. `without_091.py` and
+measures can run in parallel. `known` keeps only the stretches of 19 March 2015 whose clock
+was measured. `drift` takes one date at a time. `clocks` also needs SciPy. `without_091.py` and
 `click_clock.py` need the inputs of [Stillness](#stillness), and `click_clock.py`
 SciPy, the S06 files in `$D/S06` and the click file at `$D/CUE/clall.txt`. It takes
 about a minute.
@@ -4368,8 +4372,10 @@ about a minute.
 | `shared` | Shared stretches 348 s on 119a/b, 367 s on 090a/b, 1,760 s on 241a/b |
 | `level` | 061b/c .30, .27 with depth taken out. 091a/b .46 with the shared clicks, .11 without |
 | `shapes` | *p* .096, .370, .836, .342 |
-| `power` 1 to 5 | Passes the complete rule in 2%, 30%, 92%, 100%, 100% of 40 tries. 48.6 h of 191 h scored |
-| Second, `fixed` | Upper *p* timing .2857, pace .5253, pause .1382, position .1567, level .0046 (.2995 without sw15_061), beyond 60 s .1521 |
+| `power` 1 to 5 | Passes the complete rule in 2%, 30%, 92%, 100%, 100% of 40 tries. 48.6 h of 191 h scored. Assumes right clocks on all 13 pairs, which five did not have |
+| `power` 1 to 5 `known` | 0%, 28%, 95%, 100%, 100%. 38.0 h of 157 h scored. At 3 ms with the clocks of sw18_140 and sw21_215 off by 11.23 s, 92%, with sw15_078 off too, 88% |
+| `drift` 3 `known` | Mean score at a right clock 1.88 (sw14_119), 1.64 (sw15_061), .89 (sw15_078), .91 (sw15_090), .86 (sw15_091), 1.13 (sw18_140), 2.58 (sw19_241), .05 (sw21_215). Averaged over dates 1.24, at 2 s 1.14, at 9 s .23, at 11.23 s .17, at 17 s .15 |
+| Second, `known` | Upper *p* timing .2442, pace .5161, pause .2028, position .2028 (.0276 without sw21_215), level .0046 (.3687 without sw15_061), beyond 60 s .2488. New dates timing .5760, position .5530 |
 | `click_clock.py --score` | 20 of 21 reference tags within 3 s, sw15_061a at 7.1 s. sw15_091a −12.4 s, sw15_091b −0.4 s |
 | `click_clock.py --missing` | sw15_091a 11.2 s at 6,431.8 s, 4.11 m between two samples. sw15_078c 8.6 s at 16,345.6 s, 2.85 m. All others at most 0.56 m |
 | Without 1 April 2015 | Stillness .4525 and .4230, *p* .0076 and .0063. Heard call .1207, whole dates *p* .0932 |

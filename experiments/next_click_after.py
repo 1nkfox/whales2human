@@ -5,6 +5,9 @@
   next_click_after.py clall.txt level    agreement of pace at growing clock errors, with depth taken out
   next_click_after.py clall.txt shapes   two preferred positions, and the strongest minutes only
   next_click_after.py clall.txt power 3  how often a planted shift of 3 ms passes every part of the frozen timing rule
+  next_click_after.py clall.txt power 3 known               the same on the stretches with a measured clock
+  next_click_after.py clall.txt power 3 known sw18_140 ...  the same if the clocks of those dates were 11.23 s off
+  next_click_after.py clall.txt drift 3 known sw18_140      what is left of 3 ms on one date when its clock is off
 """
 import itertools
 import sys
@@ -104,24 +107,47 @@ def shapes(pairs, ear, wrong=n.WRONG[::6] + n.WRONG[1::6]):
                   f"p {(1 + (z[1:] >= z[0]).sum()) / len(z):.3f}")
 
 
-def power(pairs, ear, clicks, ms, tries=40):
-    lags = np.arange(-2., 5)
-    v, mu, sd = n.null(lambda d, s: n.timing(ear[pairs[d][0]][0], ear[pairs[d][1]][3], pairs[d][2] + s, lags), pairs)
-    w = (v - mu[:, None]) / sd[:, None]
-    days = sorted({p[0][:-1] for p in pairs})
-    got, hours = [], 0
+def scored(pairs, ear, clicks):
+    """Hours of gaps that enter the timing score."""
+    hours = 0
     for b, a, off in pairs:
         (t, _), (sent, _, ok) = ear[b][0], ear[a][3]
         k = np.searchsorted(sent, t - off, "right") - 1
         m = (k > 0) & ok[k] & (t - off - sent[k] < 1.5)
         hours += np.diff(clicks[b])[np.searchsorted(clicks[b], t[m])].sum() / 3600
+    return hours
+
+
+def drift(pairs, ear, clicks, ms, day, tries=12):
+    pairs, lags = [p for p in pairs if p[0][:8] == day], np.arange(-2., 5)
+    _, mu, sd = n.null(lambda d, s: n.timing(ear[pairs[d][0]][0], ear[pairs[d][1]][3], pairs[d][2] + s, lags), pairs)
+    left = []
+    for wrong in (0, 2, 5, 9, 11.23, 17):
+        z = []
+        for seed in range(tries):
+            rng = np.random.default_rng([200, seed, ms])
+            for d, (b, a, off) in enumerate(pairs):
+                s = rng.choice([-1, 1]) * rng.uniform(130, 1100)
+                t = n.plant(clicks[b], ear[a][3], off + s + wrong, ms / 1000, rng.uniform(0, 6.28), rng)
+                z.append((n.timing(n.listener(t), ear[a][3], off + s, lags) - mu[d]) / sd[d])
+        left.append(f"{wrong} s {np.mean(z):+.2f}")
+    print(f"{day}, {scored(pairs, ear, clicks):.1f} h scored, planted {ms} ms, clock off by: " + ", ".join(left))
+
+
+def power(pairs, ear, clicks, ms, off_dates=(), tries=40):
+    lags = np.arange(-2., 5)
+    v, mu, sd = n.null(lambda d, s: n.timing(ear[pairs[d][0]][0], ear[pairs[d][1]][3], pairs[d][2] + s, lags), pairs)
+    w = (v - mu[:, None]) / sd[:, None]
+    days = sorted({p[0][:8] for p in pairs})
+    got, hours = [], scored(pairs, ear, clicks)
     print(f"gaps scored add up to {hours:.1f} h of listening, of "
           f"{sum(min(clicks[b][-1], clicks[a][-1] + o) - max(clicks[b][0], clicks[a][0] + o) for b, a, o in pairs) / 3600:.0f} h")
     for seed in range(tries):
         rng, z = np.random.default_rng([100, seed, ms]), []
         for d, (b, a, off) in enumerate(pairs):
             s = rng.choice([-1, 1]) * rng.uniform(130, 1100)
-            t = n.plant(clicks[b], ear[a][3], off + s, ms / 1000, rng.uniform(0, 6.28), rng)
+            true = off + s + 11.23 * (b[:8] in off_dates)
+            t = n.plant(clicks[b], ear[a][3], true, ms / 1000, rng.uniform(0, 6.28), rng)
             z.append((n.timing(n.listener(t), ear[a][3], off + s, lags) - mu[d]) / sd[d])
         z = np.array(z)[:, None]
 
@@ -133,7 +159,7 @@ def power(pairs, ear, clicks, ms, tries=40):
           f"{got[:, :2].all(1).mean():.0%}, also on the new dates alone {got.all(1).mean():.0%}")
 
 
-def main(path, what, ms=3):
+def main(path, what, ms=3, which="exact", *off_dates):
     tags = {d + x for d, w in GROUPS.items() for x in w}
     if what == "level":
         rows = {t: [] for t in tags}
@@ -147,7 +173,8 @@ def main(path, what, ms=3):
         clicks = {k: n.usual(np.unique(v[0])) for k, v in depth.items()}
     else:
         clicks = {k: n.usual(t) for k, t in n.read(path, tags).items()}
-    used = {k: clicks[k] for p in n.EXACT for k in p}
+    pairs, clicks = n.known(clicks) if which == "known" else (n.EXACT, clicks)
+    used = {k: clicks[k] for p in pairs for k in p}
     if what == "clocks":
         clocks(clicks)
     elif what == "shared":
@@ -155,7 +182,9 @@ def main(path, what, ms=3):
     elif what == "level":
         level(clicks, depth, n.setup(n.EXACT, used, True)[1])
     elif what == "power":
-        power(*n.setup(n.EXACT, used, True), used, int(ms))
+        power(*n.setup(pairs, used, True), used, int(ms), off_dates)
+    elif what == "drift":
+        drift(*n.setup(pairs, used, True), used, int(ms), *off_dates)
     else:
         shapes(*n.setup(n.EXACT, used, True))
 

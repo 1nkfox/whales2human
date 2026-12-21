@@ -4,7 +4,7 @@ See experiments/next-click-plan.md. Reads only click times (seconds since each t
   next_click.py clall.txt --calibrate   sensitivity, wrong clocks only
   next_click.py clall.txt --score       the frozen score
 Add `exact` for the second run: clocks from shared click runs, those runs left out, eight dates.
-Add `fixed` instead for the second run with the seconds that sw15_078c skips put back (after the score).
+Add `known` instead for the second run on the stretches of sw15_078 whose clock was measured (after the score).
 Add measure names after that to run only some of them.
 """
 import bisect
@@ -25,8 +25,8 @@ EXACT = {("sw14_119a", "sw14_119b"): 1870.17, ("sw15_061b", "sw15_061c"): 3833.8
          ("sw15_090a", "sw15_090b"): 1449.72, ("sw15_091a", "sw15_091b"): 2011.47,
          ("sw18_140a", "sw18_140b"): 2093.46, ("sw19_241a", "sw19_241b"): 4230.11,
          ("sw21_215a", "sw21_215b"): 13570.05}
-# sw15_078c skips about this long after this moment. Its clock against 078d comes from later, the others from before.
-SKIP = "sw15_078c", 16346.25, 11.23
+# sw15_078c skips an unknown 9 to 17 s here. Its clock with 078a and b was measured before, with 078d after.
+SKIP = 16346.25
 NEW = "sw15_061", "sw18_140", "sw19_241", "sw21_215"
 WRONG = [s * k for k in range(120, 1200, 10) for s in (1, -1)]
 WINDOW = 60.0
@@ -65,6 +65,15 @@ def shared(x, y, run=4, tol=.002, near=2.5):
         for q in range(run + 1):
             hit[a[m] + q] = True
     return hit
+
+
+def known(clicks):
+    """Pairs and clicks without the stretches of sw15_078 that have no measured clock."""
+    clicks, c = dict(clicks), clicks["sw15_078c"]
+    clicks["sw15_078c"], clicks["sw15_078c2"] = c[c <= SKIP], c[c > SKIP]
+    pairs = {p: off for p, off in EXACT.items() if p[1] != "sw15_078d"}
+    pairs["sw15_078c2", "sw15_078d"] = EXACT["sw15_078c", "sw15_078d"]
+    return pairs, clicks
 
 
 def beside(t, bad, margin=30):
@@ -197,7 +206,7 @@ def measures(pairs, ear, clicks, lags, extra=.7):
 
 def pool(z, pairs, leave=None, only=None):
     """Mean over directions within a date, then over dates."""
-    day = [p[0][:-1] for p in pairs]
+    day = [p[0][:8] for p in pairs]
     return np.mean([np.nanmean(z[[d == x for d in day]], 0) for x in sorted(set(day))
                     if x != leave and (only is None or x in only)], 0)
 
@@ -222,15 +231,13 @@ def plant(t, sent, shift, size, turn, rng):
 
 
 def main(path, mode, which="first", *names):
-    exact = which in ("exact", "fixed")
+    exact = which in ("exact", "known")
     source, lags = (EXACT, np.arange(-2., 5)) if exact else (CLOCK, np.arange(-1, 3.1, .5))
     clicks = read(path, {x for p in source for x in p})
-    if which == "fixed":
-        tag, at, lost = SKIP
-        clicks[tag] = np.where(clicks[tag] > at, clicks[tag] + lost, clicks[tag])
-        source = {p: off + lost * (p[1] == "sw15_078d") for p, off in source.items()}
     if exact:
         clicks = {k: usual(t) for k, t in clicks.items()}
+    if which == "known":
+        source, clicks = known(clicks)
     pairs, ear = setup(source, clicks, exact)
     all_measures = measures(pairs, ear, clicks, lags)
     if not exact:
@@ -239,7 +246,7 @@ def main(path, mode, which="first", *names):
         print("minutes left out around shared clicks:",
               {k: int(beside(np.arange(0, clicks[k][-1], 60.), e[4]).sum()) for k, e in sorted(ear.items())})
     all_measures = {k: f for k, f in all_measures.items() if not names or k in names}
-    days = sorted({p[0][:-1] for p in pairs})
+    days = sorted({p[0][:8] for p in pairs})
     for name, f in all_measures.items():
         v, mu, sd = null(f, pairs)
         wrong = pool((v - mu[:, None]) / sd[:, None], pairs)
@@ -273,7 +280,7 @@ def main(path, mode, which="first", *names):
                   f"{(1 + (w <= s).sum()) / (1 + len(w)):.4f} (lower)")
         for d in days:
             w, s = pool((v - mu[:, None]) / sd[:, None], pairs, d), pool(z, pairs, d)[0]
-            one = [i for i, p in enumerate(pairs) if p[0][:-1] == d]
+            one = [i for i, p in enumerate(pairs) if p[0][:8] == d]
             print(f"    {d}: alone {np.nanmean(z[one]):+.2f}; without it {s:.2f}, p {(1 + (w >= s).sum()) / (1 + len(w)):.4f}")
 
 

@@ -73,6 +73,14 @@ class Check(unittest.TestCase):
         self.assertGreater(n.follow(b, a, 0), .8)
         self.assertLess(abs(n.follow(a, b, 0)), .1)
 
+    def test_keeps_only_measured_clocks(self):
+        tags = {k for p in n.EXACT for k in p}
+        pairs, clicks = n.known({k: np.arange(0, 30000., 100) for k in tags})
+        self.assertEqual(len(pairs), len(n.EXACT) - 2)
+        self.assertLessEqual(clicks["sw15_078c"].max(), n.SKIP)
+        self.assertGreater(clicks["sw15_078c2"].min(), n.SKIP)
+        self.assertEqual({p for p in pairs if "sw15_078d" in p}, {("sw15_078c2", "sw15_078d")})
+
 
 if __name__ == "__main__":
     unittest.main()

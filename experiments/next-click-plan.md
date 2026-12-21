@@ -242,9 +242,11 @@ zero (.44 to .87). Only 27 pauses come before the first file change, too few to 
 **After the score** we looked for the cause and found it. The sensor record of 091a
 skips 11.2 s at 6,431.8 s (`--missing`). The same search showed a skip on
 078c at 16,345.6 s, 9 to 15 s long depending on the fit. The clocks of 078a, b and c come from codas before it, those with
-078d from shared clicks after it. `next_click.py --score fixed` puts 11.23 s back on
-078c. That length is measured on 091a, on 078c it is only known to a few seconds. No
-verdict of the second run changes, with 9 to 16.5 s for timing and 9 or 14 s for position either.
+078d from shared clicks after it. We first put
+11.23 s back on 078c and called the result corrected. It was not. That length is measured on
+091a, on 078c it is only known to a few seconds, and timing and position need better than that.
+`next_click.py --score known` leaves out the stretches without a measured clock instead. No
+verdict of the second run changes. The sensitivity was measured again on the same stretches.
 
 A second agent then answered the same question from the raw files with its own code and
 without our answer. It found the same tag, moment, size and sign, and a skip of 10 to 17 s
