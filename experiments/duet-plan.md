@@ -696,3 +696,33 @@ the top two candidates to a separate observer, how often is the
 true one on that list, compared with a random pair? Split boundary
 ties. Exclude rosters with fewer than three candidates. No claim
 of validated automatic identification or of additional encounters.
+
+### Is a shortlist useful with only one example?
+
+**Post hoc after 61b1b84e.** Among known returns with at least
+three choices, the two nearest included the correct ID for 17/18
+at Kaikōura and 35/36 in Dominica. The misses were HL250.3 and
+whale 4's fourth plotted recording in 2010. This is a much easier
+task than automatic identification. The groups were selected for
+long histories, and averaging the profiles could explain the gain.
+
+Keep the rosters fixed. With no distance cutoff, compare the two
+nearest to a random pair and the **best** single order of names,
+always taking its first two available names. Give each eligible
+query one vote. Include the genuinely missing names and small
+rosters separately to show what fraction of *all* queries gets
+a useful list. For Kaikōura also compare the old references on
+the identical roster. Check worst-case ±20 µs per distance, ties
+against us, and whether another candidate was within .20 ms of
+the reference before the query.
+
+Now keep only **one** individual mark for each reference and
+one for the query instead of means. Enumerate the draws exactly.
+For New Zealand average within query then over queries, and also
+by whale. For Dominica keep equal years then equal returning IDs
+within year as in the single-reference comparison above. Split
+boundary ties evenly. Show the same best fixed order under each
+weighting. If using single recordings loses the advantage over
+the best order in either population, set aside the shortlist too.
+Even if it holds, treat this only as a way to prioritize independent
+verification. No new observations or listener labels in this step.
