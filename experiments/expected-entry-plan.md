@@ -116,3 +116,20 @@ exploratory even on the later recordings.
    decisions concern distinct B returns. Always report the pooled and
    equal-date results. These checks address competing calls, a response
    already in progress, and the influence of unequal sample sizes.
+
+## After the frozen later run
+
+[Timing checks](https://github.com/Waland2/whales2human/commit/4f2150e441ca7f4cffa37296899235ec5fd44a1c)
+were in place before the single later evaluation. Later S19A loss
+.380414 → .387623 on 27 clocks with just four flags, no timely flagged
+returns. May .530061 → .519938 on 50 with 9/17 vs 5/33. One of those
+nine had three clicks plus 100 ms by issue. This is a positive secondary
+comparison on reused data. It cannot reverse the development failure.
+
+Post hoc, leave out each May clip and separate the change on flagged
+and unflagged trials. Check all 17 flagged pairs with the existing
+[T-108 waveform test](../theories/failed/early-entry.md#two-close-examples-in-may),
+unchanged. A failed check leaves source separation uncertain. Do not
+select cases by this result or use offline audio for the forecast.
+Independently reconstruct the primary trials, reporting deadlines and
+probabilities.
