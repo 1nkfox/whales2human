@@ -1737,6 +1737,69 @@ time since shallow and peak depth alone and each with speed.
 Expect 12, 10, 10, 10, 8, 10, 12, 11, 12. Path shortfalls in ms are
 at 1,536 then 1,600 m/s, each for the observed gap then 20 m less.
 
+## Shared drift
+
+[Evidence](../theories/current/shared-drift.md) · [Plan and decisions](shared-drift-plan.md)
+· [Detector](shared_audio.py) · [Forecast](shared_drift.py) ·
+[Independent recount](shared_check.py) · [Quarter-step comparison](shared_quarter.py).
+
+Use Python 3.14.8 at the repository root. Set D to a new external
+directory. Allow about 20 GB for original files plus several GB
+for extracted features. Checksums are verified on input. A partial
+download must be replaced with its complete pinned object before
+rerunning. No manual annotation. [Source credits](../SOURCES.md#s285p-pascal-recordings).
+
+```sh
+mkdir -p "$D"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0
+curl -fsSL --retry 3 https://raw.githubusercontent.com/SAEL-SWFSC/Adrift/b2a26508f8e19e3606fb503770e9b51c05ca07d9/data/AllDetections_wGPS.csv -o "$D/markers.csv"
+base=https://storage.googleapis.com/noaa-passive-bioacoustic/swfsc/audio
+for m in drift repeat; do
+  list=experiments/shared-$m.sha256
+  while read -r s d n g bytes sha; do
+    if ! test -f "$D/$n"; then
+      curl -fsSL --retry 3 "$base/$s/swfsc-${s}_$d/audio/$n?generation=$g" -o "$D/$n"
+    fi
+  done < "$list"
+  "$P" -m experiments.shared_audio "$D" "$D" "$list" > "$D/$m-detect.log"
+done
+for test in pascal cces repeat; do
+  s=$test
+  list=experiments/shared-drift.sha256
+  if test "$test" = repeat; then
+    s=cces
+    list=experiments/shared-repeat.sha256
+  fi
+  log="$D/$test.log"
+  "$P" -m experiments.shared_drift "$D" "$list" "$s" > "$log"
+  "$P" -I experiments/shared_check.py "$D" "$D" "$log" "$list" "$D/markers.csv" "$s" > "$D/$test-check.log"
+  "$P" -m experiments.shared_quarter "$D" "$log" > "$D/$test-quarter.log"
+  grep -E '^(summary|empty|omit)' "$log"
+  cat "$D/$test-check.log"
+  grep -E '^(quarter|rotation only)' "$D/$test-quarter.log"
+done
+```
+
+Look for 232 PASCAL files with zero paired trials. CCES scores
+32 new and 9,784 reused cases. Summary fields are waveform screen,
+scored, unknown, wins and losses over Base, contributing dates and
+dates helped, then seven errors in µs (Base, change, opposite, hold,
+B median, B change, simple step), gain, rotation tail and bounds.
+Date lines give screen, date, files, scored, unknown, summed saving,
+unresolved radius and errors. Trial lines give file stem, zero-based
+pulse indices for A, B and first return (−1 missing), status,
+waveform flag, four internal peaks in samples, observed increment
+and forecasts. See synthetic lines for fixed-direction periods.
+
+The check reads cached detections, reselects histories, verifies
+every trial and remeasures the delays from FLAC. Expect 99/101 and
+21,683/22,939 native matches, and 27 and 8,324 complete cases.
+Quarter lines report subset, rows, dates, dates beating hold, then
+hold, simple step, own, earlier, opposite and rotation-adjusted
+errors and the least favorable per-date saving.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).

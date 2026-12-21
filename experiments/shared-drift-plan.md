@@ -148,3 +148,13 @@ quarter. Compare on all scored cases and on disjoint pulses with
 distinct internal structure. Run the fixed-direction challenge
 on these rules too. This is diagnostic only. It cannot change
 the sparse-panel verdict or identify the animal that moved.
+
+## Post-score boundary audit
+
+The new CCES returns are all more than 168 ms past issue. In
+the older panel 264 detected returns are within 30 ms of issue.
+The nearest center is only three samples later. Although A's
+measurement stops before issue, declaring B still absent at
+that instant from peak centers is retrospective near the boundary.
+Report re-averaging after removing these 264 rows. This sensitivity
+was calculated before being written up. The original totals stand.

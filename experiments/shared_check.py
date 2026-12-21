@@ -158,6 +158,8 @@ def verify(cache, folder, log, roster):
                 assert abs(float(row[17])-y) < 1e-9
                 loss = abs(pred-y)
                 daily['all'][date].append(loss)
+                if hit-a[-1] > 7680:
+                    daily['extra30ms'][date].append(loss)
                 if strong:
                     daily['shape'][date].append(loss)
                 if used.isdisjoint(ids):
