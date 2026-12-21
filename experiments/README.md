@@ -4229,3 +4229,27 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Depth steps after a ramp
+
+[Plan](layer-gap-plan.md) · [Report](../theories/failed/layer-gap.md) ·
+[Credit and terms](../SOURCES.md#s682d-buzz-depth).
+Use Python 3.11+ with NumPy (tested 3.14.6 and 2.5.5).
+Run from the repository root. Keep the source tables outside the checkout.
+
+```sh
+set -eu
+D=$(mktemp -d)
+url=https://raw.githubusercontent.com/nplresearch/sperm-whale-foraging-tactics/8ae26d84773c1748a65d23e0a3a6799161f6f79e
+mkdir -p "$D/data/dswp" "$D/data/ceti2024"
+for f in manifest.csv dswp/buzz_events.csv ceti2024/buzz_features.csv
+do
+    curl -fLsS "$url/data/$f" -o "$D/data/$f"
+done
+python3 -IB experiments/layer_gap.py "$D"
+```
+
+The program checks SHA-256 pins and reconstructs the triples twice.
+Expect 2,987 training and 194 test cases. Primary errors are
+32.892955 and 32.782051 metres. Disjoint errors are 32.187372 and
+32.273084. Augmented least squares checks all predictions.
