@@ -170,3 +170,23 @@ These are post hoc diagnostics on the same dates.
   bound for arbitrary decisions to copy against the baseline. A useful
   future sample needs more than two dates and multiple young whales
   of both sexes with independent localizations.
+
+## Source checks after the independent recount
+
+The S82R and WAV calculation reproduced 40 historical pairings. The
+checker initially stopped in a disconnected fragment. Two unindexed
+clips (1466, 1472) in the full S07 archive connect groups 577 and 634
+as anticipated by #535. Neither contributes a forecast. No historical
+pair passes the seven-mark acoustic screen. Also check each channel,
+the displaced positions and whether file lengths fit the annotations.
+Recounting tag rows independently reproduced all 143 primary cases.
+
+For a separate, stricter tag sensitivity use the
+[T-71](../theories/current/voice-marker.md) pulse-spacing tolerance.
+Use only the first three clicks, requiring at least two available
+within-click intervals from 1 to 6 ms per opening. At A1 use the median
+of ≥10 earlier accepted wearer openings on that tag (third click
+strictly before A1). Retain B within 0.10 ms and A farther than
+0.10 ms from that reference. This addresses attribution uncertainty
+only. Similar animals and incorrect pulse marks can defeat the check.
+No change to the main sample, timing or verdict.

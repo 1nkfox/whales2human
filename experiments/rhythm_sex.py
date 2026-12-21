@@ -136,6 +136,19 @@ def marker(label, source, train, details):
         print("date, n, accuracy, omit", day, len(part), accuracy(part, rhythm),
               accuracy([c for c in calls if c.day != day], rhythm))
     if label == "U":
+        # Best cutoff on the held-out scores is an optimistic diagnostic only.
+        def margin(c):
+            x = features(c.gaps, False)
+            return sum((a-b)**2 - (a-d)**2 for a, b, d in zip(x, *rhythm))
+
+        scores = [(margin(c), c.who) for c in calls]
+        rates = Counter(i for _, i in scores)
+        print("best U balanced, cutoff", max(
+            (sum(((s > cut) == (i in MALE)) / (2*rates[i]*(1 if i in MALE else 3))
+                 for s, i in scores), cut) for cut in [-1] + [s for s, _ in scores]))
+        for i in (5151, 6058, 6035, 5562):
+            print("U daily male votes / calls", i, [(k, sum(vote(rhythm, c.gaps) for c in v), len(v))
+                  for k, v in sorted(group([c for c in calls if c.who == i], lambda c: c.day).items())])
         for stage in (False, True):
             values = []
             for pool in combinations(sorted({c.who for c in train}), 2):
@@ -242,8 +255,13 @@ def average(seq, fn):
     return fmean(fmean(fn(r) for r in day) for day in group(seq, lambda r: r.b.day).values())
 
 
-def shifts(seq, rhythm):
-    blocks = group(seq, lambda r: (r.a.day, r.a.who))
+def shifts(seq, rhythm, restriction=0):
+    def key(r):
+        rec = r.a.rec if restriction else r.a.day
+        pace = tuple(x <= 180*MS for x in r.a.gaps[:2]) if restriction > 1 else ()
+        return rec, r.a.who, pace
+
+    blocks = group(seq, key)
     days = Counter(r.b.day for r in seq)
     offsets = []
     for block in blocks.values():
@@ -259,7 +277,7 @@ def shifts(seq, rhythm):
     observed = sum(a[0] for a in offsets)
     rng = Random(682)
     hits = sum(sum(rng.choice(a) for a in offsets) <= observed+1e-10 for _ in range(9999))
-    print("shift blocks, singletons, loss, tail/10000", len(blocks),
+    print("shift restriction, blocks, singletons, loss, tail/10000", restriction, len(blocks),
           sum(len(a) == 1 for a in offsets), observed, hits+1)
 
 
@@ -300,6 +318,9 @@ def report(seq, train, details):
     print("oracle select at quarter", average(seq, lambda r: min(abs(predictions[r][i]-r.y)
                                                                  for i in (0, 2))))
     shifts(seq, rhythm)
+    if seq[0].a.who < 0:
+        shifts(seq, rhythm, 1)
+        shifts(seq, rhythm, 2)
     if details:
         for r, p in predictions.items():
             print("case", r.b.day, r.b.rec, r.a.key, r.b.key, r.a.who, r.b.who,
@@ -358,7 +379,13 @@ def tag_sample(d):
             rejected[why] += 1
         out.append(replace(c, ok=why is None))
     print("tag rows, blocked as inputs", len(out), dict(rejected))
-    return out
+    possible = set()
+    for c in out:
+        if c.ok and c.who > 0 and any(
+                x.day == c.day and x.who != c.rec[:6] and len(x.gaps) >= 2
+                and all(abs(u-v) <= 2*MS for u, v in zip(c.gaps[:2], x.gaps)) for x in worn):
+            possible.add(c.key)
+    return out, possible
 
 
 def context(d, sample, seq):
@@ -399,6 +426,29 @@ def context(d, sample, seq):
     print("context missing, too little history, retained", len(seq)-len(states), len(states)-len(out), len(out))
     return out
 
+
+def challenge(turns, train, sample, possible):
+    rhythm = fit(train)
+
+    def compare(label, seq, impute=False):
+        def loss(r):
+            a = r.a
+            if impute:
+                a = replace(a, gaps=(*a.gaps[:2], round(MS*baseline(train, a, None))))
+            p = .75*r.h + .25*r.copy(a) if r.same(a, rhythm) else r.h
+            return abs(p-r.y)
+
+        if seq:
+            print(label, len(seq), "H, rhythm", average(seq, lambda r: abs(r.h-r.y)), average(seq, loss))
+
+    compare("impute A3-to-A4", turns, True)
+    compare("prefix clear", [r for r in turns if r.b.key not in possible])
+    compare("no echo-like pair", [r for r in turns if any(
+        abs(x-y) > 2*MS for x, y in zip(r.a.gaps[:2], r.b.gaps))])
+    marks = group(sample, lambda c: c.day)
+    compare("all REC clear", [r for r in turns if not any(
+        c.key != r.b.key and abs(t-r.b.times[3]) <= 2*MS for c in marks[r.b.day] for t in c.times)])
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root", type=Path)
@@ -423,12 +473,17 @@ def main():
             print("omit training whale", i, "U accuracy, decisions changed", accuracy(check, altered),
                   sum(r.same(r.a, altered) != r.same(r.a, fit(train)) for r in turns))
     if args.tags or args.context:
-        sample = tag_sample(args.root)
+        sample, possible = tag_sample(args.root)
         marker("wearer", [c for c in sample if c.ok and c.who > 0], train, args.details)
         turns = trials(sample, train, True)
         report(turns, train, args.details)
         if args.context:
-            report(context(args.root, sample, turns), train, args.details)
+            adjusted = context(args.root, sample, turns)
+            report(adjusted, train, args.details)
+            matched = {r.b.key for r in adjusted}
+            print("matched original")
+            report([r for r in turns if r.b.key in matched], train, False)
+        challenge(turns, train, sample, possible)
 
 
 if __name__ == "__main__":
