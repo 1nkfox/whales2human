@@ -1,0 +1,96 @@
+# Can coda variety stand in for the caller's sex?
+
+@Waland2 with OpenAI Codex · 21 December 2026 · exploratory
+
+Test one chain. Higher variety might mark a male in these families.
+If female callers give a steadier model for the next voice, **following
+a less varied caller more** should help predict the second click of
+another whale. Local repetition, life stage and family repertoire could
+produce the entire pattern. No prediction of sex for unidentified whales.
+
+I read [#27](https://github.com/DenisSergeevitch/whales2human/pull/27)
+on life stage (including some individual variety scores), [T-82](../theories/failed/later-repertoire.md),
+[#196](https://github.com/DenisSergeevitch/whales2human/pull/196) and
+[#535](https://github.com/DenisSergeevitch/whales2human/pull/535) on sex,
+and [#546](https://github.com/DenisSergeevitch/whales2human/pull/546)
+on four recent calls. I saw examples, field records, ID and date counts,
+the type vocabulary, crosswalk disagreements and the weak 2010 peak
+checks. I have not calculated either score below. These are reused
+encounters. Codex chose the tests and will implement and recount them.
+
+## Marker
+
+Use [Sharma et al. S01](../SOURCES.md#s01-dominica-dialogues)
+DominicaCodas keys 1–4930. As in #196, take the two families with
+traceable sex and stage throughout. F adult females 5130, 5560, 5561,
+5563, 5722 and young males 5703, 5727. U adult females 5151, 5562,
+young female 6058 and young male 6035. See [Gero](../SOURCES.md#s27g-gero-thesis)
+pp. 24, 27, 44, 80 and 84 and [Konrad](https://dal.scholaris.ca/handle/10222/73515)
+pp. 58 and 70. Hold calf and juvenile together even across years.
+Remove both sides of same-day, same-length calls of ≥4 clicks credited
+to different roster IDs with every gap within 2 ms. No tag deployments.
+
+* For ≥10 non-NOISE types per whale (ten **calls**, repeats allowed),
+  D = fraction of unordered pairs of its calls of different types.
+  This is expected richness in two draws without replacement minus one.
+  Count each whale once over all historical dates. Score the share of
+  male–female pairs within unit with male D higher, ties half. Also
+  classify D > .5 as male and report balanced accuracy (mean recall).
+  No fitted cutoff. Exhaust all sex allocations preserving counts within
+  unit for the inclusive upper rank tail. Repeat within unit and stage.
+* With ≥2 males, ≥4 females and both units represented by both sexes,
+  retire this marker here for rank ≤.5 or balanced accuracy ≤.5.
+  A candidate needs rank ≥.80, balanced accuracy ≥.75, tail ≤.05, both
+  unit ranks >.5 and a same-stage advantage in at least two families.
+  Otherwise inconclusive. The roster alone limits sex inference.
+* Report misses and deletions of each day and whale. Challenge pooling
+  by averaging D across days with ≥2 types observed (two calls suffice).
+  Compare rankings within shared recordings with ≥2 typed calls each.
+  Repeat with the final token of [S82R](../SOURCES.md#s82r-recording-identifiers)
+  ELKI2name (uppercase, exclude NOISE and 699). Check rarefied richness
+  in 10 calls. These are sensitivities, never replacement tests.
+
+## Second click
+
+Ask about the next click **even if the marker fails**. Use all mapped
+F and U fragments in the [#486 index](https://github.com/yes-i-like-pina-coladas/whales2human/blob/db6f6ccd6aca41b9cab3af1b58c680afaa74e66e/experiments/borrow-links.csv)
+(keys 1–4 and 9–11). Within each group A is the immediately preceding
+start before B, different roster whales, both undisputed, no onset ties.
+Require A1 within two seconds, A2 at least 100 ms before B1 and no other
+series' mark within 2 ms of A1, A2 or B1 through B1. Anonymous marks
+can block a pair. Require ≥10 typed A calls and ≥1 B opening on strictly
+earlier dates. Use all undisputed openings regardless of type for pace.
+Missing B2 is unknown. Count once per B series, conditional on linkage.
+
+At B1 predict B2 within 180 ms, as in T-82's pace distinction.
+Use B's earlier quick fraction H with one quick and one slow pseudocall.
+X is 1 if A2 came within 180 ms of A1, 0 otherwise. Predict H + w(X−H),
+using **w = (1−D)/2** with A's earlier dates only. Compare H alone,
+fixed .25 (same recent cue and situation), the reverse D/2, and .5
+only for field females or only for adults. Neither D nor the comparison
+uses current coda type, clip length or later clicks as predictors.
+Check a quarter step towards A's prior quick rate instead of X.
+
+* Develop on 2005. Commit a freeze before scoring both 2010 dates
+  together. No optimization. Brier error averaged first within date,
+  then equally across dates. With ≥12 decisions across ≥3 dates and
+  both A sexes represented, nonpositive saving over H or fixed .25
+  overall retires the forecast. A candidate needs ≥.002 over both,
+  positive gains in both eras and after dropping each date, superiority
+  to reverse and prior, and tail ≤.05 rotating X within date and caller
+  (group, onset, key order, all cyclic offsets independently, 9,999 draws,
+  seed 713, add one, saving vs H). Otherwise inconclusive. Report each
+  date, largest misses, leave each whale out of scoring and count fixed
+  blocks. Also compare to the best constant w in [0,.5] in hindsight.
+* Verify fragment clocks with [S07](../SOURCES.md#s07-wham-clips)
+  shared audio samples and check click peaks against displaced times
+  as in #535. Count possible competing B2 marks separately. The clips
+  are selected using duration and individual attribution is uncertain.
+  No claim about a call starting, missing calls, receiver motion,
+  direct paths, travel time to B, perception or causality.
+* Run `python3 -I experiments/variety_sex.py "$D" --details`, add
+  `--all` after freezing for the full marker and timed scores. Pin
+  S01 7228c8e, S82R 3c0fe9d, #486 db6f6cc and S07 a2e5d6d. Print
+  exclusions, keys, outcomes, probabilities and losses. Recount from
+  explicit pairs and the workbook separately. Next seek localized
+  recordings of same-age callers of both sexes with the same B.
