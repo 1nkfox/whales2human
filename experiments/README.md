@@ -4229,3 +4229,27 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## First mark from earlier calls
+
+[T02 report](../theories/current/first-mark-history.md) · [Frozen plan](first-mark-history-plan.md)
+· [Clock control](first-mark-history-check.md) · [Rivals](first-mark-history-rivals.md).
+Download the [14 pinned S04 files](sensor-shape.sha256) from
+[Gubnitsky et al.](../SOURCES.md#s04-may-recordings) into a single
+directory as in [Spectra across receivers](#spectra-across-receivers).
+Pass that directory as D. The script checks every hash.
+Tested on Python 3.14.6 with libsndfile 1.2.2.
+
+```sh
+python3 -m venv ../entry-audio-env
+../entry-audio-env/bin/python -m pip install xlrd==2.0.2 soundfile==0.13.1 numpy==2.5.5
+../entry-audio-env/bin/python -I experiments/first_mark_history.py "$D" --details
+```
+
+Expect 14 and 11 forward queries, 6 and 10 reference answers. Hits
+within 1 ms are 15, 3 and 5 for peak, median and latest. Updated latest
+gives nine. The rival screen finds 47/255 passing peaks, including
+at least one outside tolerance in each linked search. Worksheet rows
+start at one including headers, sample positions at zero. Positive
+errors mean later. In the unverified cases rival offsets are from the
+chosen maximum. Omit `--details` for totals. No hand matches.

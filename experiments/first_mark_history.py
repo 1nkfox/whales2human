@@ -49,6 +49,8 @@ def inputs(root):
             if len(t) == r[0] and r[1] in (0, 1) and all(x < y for x, y in zip(t, t[1:])):
                 calls.append(Call(key, i+1, int(r[1]), t))
         print("sheet", key, sheet.nrows-1, "numeric first", len(queries[key]))
+    if sum(map(len, queries.values())) != len(calls):
+        raise ValueError('Check worksheet coverage for the post hoc audit')
     return files, queries, calls
 
 
@@ -111,10 +113,10 @@ def evaluate(audio, queries, links, details):
     floor, issued = issue(audio, queries, links[:3])
     truth = {a.row: (a, b) for a, b in links[3:]}
     results = []
-    ends, last_kept, overlaps, unknown, unissued = -1, -1, 0, 0, 0
+    ends, last_kept, overlaps, unknown, outside = -1, -1, 0, 0, 0
     for row, center, latest, main in issued:
         if not main:
-            unissued += 1
+            outside += 1
         if row not in truth:
             unknown += 1
             if details:
@@ -126,8 +128,10 @@ def evaluate(audio, queries, links, details):
         shift = None
         if main and all(controls):
             shift = int(main[1] > max(x[1] for x in controls))
+
         def error(x):
             return x[0]-b.start if x else inf
+
         errors = (error(main), center-b.start, latest-b.start, *map(error, others))
         separate = True
         if main:
@@ -140,9 +144,10 @@ def evaluate(audio, queries, links, details):
         second = bool(main and abs(b.times[1]-center) <= 10*MS)
         results.append((errors, rail, a.credit != b.credit, separate, second, shift))
         if details:
-            print("linked", row, b.row, "sample errors", *errors, "rails", rail,
+            print("linked", row, b.row, "peak sample", main[0] if main else None,
+                  "sample errors", *errors, "rails", rail,
                   "single", a.credit != b.credit, "second", second, "shift win", shift)
-    print("queries", len(issued), "outside audio or floor", unissued, "unverified", unknown,
+    print("queries", len(issued), "outside audio or floor", outside, "unverified", unknown,
           "linked", len(results), "overlaps", overlaps, "reference exclusions", len(truth)-len(results))
     return results
 
@@ -167,9 +172,46 @@ def supports(audio, marks, lag, floor):
         levels = [peak(audio, t+lag+5*k*MS, MS//2, floor) for k in range(-4, 5)]
         if not all(levels):
             return None
-        energy = [p[1] for p in levels]
-        wins.append(energy[4] > max(energy[:4]+energy[5:]))
+        heights = [p[1] for p in levels]
+        wins.append(heights[4] > max(heights[:4]+heights[5:]))
     return sum(wins)
+
+
+def alternatives(audio, center, lag, marks, floor):
+    """Post hoc only. Use the first four projected marks, including the candidate."""
+    lo = center-10*MS
+    pad = MS//2
+    audio.seek(lo-pad)
+    wave = list(map(abs, audio.read(20*MS+2*pad+1, dtype="int16").tolist()))
+    kept, tried = [], 0
+    for k in range(20*MS+1):
+        local = wave[k:k+2*pad+1]
+        if local.index(max(local)) != pad:
+            continue
+        tried += 1
+        delta = k-10*MS
+        if supports(audio, marks[:4], lag+delta, floor) == 4:
+            kept.append(center+delta)
+    return tried, kept
+
+
+def audit(audio, a, b, right, center, point, floor, counts, details):
+    tried, accepted = alternatives(audio, center, center-a.start, a.times, floor)
+    counts["maxima"] += tried
+    counts["survivors"] += len(accepted)
+    counts["any"] += bool(accepted)
+    counts["spread>2ms"] += len(accepted) > 1 and accepted[-1]-accepted[0] > 2*MS
+    if b:
+        counts["inside"] += any(abs(x-b.start) <= MS for x in accepted)
+        counts["outside"] += any(abs(x-b.start) > MS for x in accepted)
+    if details:
+        projected = [point+x-a.start for x in a.times[:4]]
+        near = [[z.row for z in right if any(abs(v-t) <= MS for v in z.times)]
+                for t in projected]
+        print("rivals", a.file, a.row, "offsets from", "reference" if b else "peak",
+              [x-(b.start if b else point) for x in accepted],
+              "B labels", near, "any", sum(map(bool, near)), "same row",
+              max(Counter(row for group in near for row in group).values(), default=0))
 
 
 def check(audio, queries, links, calls, details):
@@ -218,6 +260,7 @@ def check(audio, queries, links, calls, details):
                       for d in [lag, center-t, *(lag+j*MS for j in (-50, -25, 25, 50))]]
         if scores and None not in scores:
             counts["complete"] += 1
+            audit(audio, left[row], b, right, center, point, floor, counts, details)
             for label, val in zip(("peak", "clock", "-50", "-25", "+25", "+50"), scores):
                 counts[label] += val == 3
         if details:
@@ -252,7 +295,6 @@ def main():
         describe("other", [r for r in total if not r[2]])
         describe("disjoint", [r for r in total if r[3]])
         print("second inside", sum(r[4] for r in total), "shift wins", dict(Counter(r[5] for r in total)))
-
 
     print("post hoc order peak10 updated-latest updated-median")
     totals, groups = [], defaultdict(Counter)
