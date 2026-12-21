@@ -1,7 +1,10 @@
 # T-PRNUM · Do other voices start into the tag wearer's codas beyond their own calling cycle?
 
-Status: **supported on reused recordings (exploratory).** This is an open question, not a
-discovery.
+Status: **supported as frozen on reused recordings (exploratory), weakened by post hoc
+checks.** The excess sits mainly in other-voice codas whose pulse interval matches the
+wearer's. Without them the effect is not distinguishable from none (HR 1.49, 0.89–2.50).
+This is an open question, not a discovery. (Earlier version of this status line: "supported
+on reused recordings (exploratory).")
 
 **Other voices (annotated non-wearer roles) start a coda in the first second after a tag
 wearer's coda onset about twice as often as their own calling rhythm predicts.** Earlier work found that other voices start inside
@@ -21,6 +24,17 @@ The pattern is **consistent with** other whales joining a coda that has just beg
 alone cannot show that the joiner heard the onset, or who coordinated. As a forecast it is
 uneven. The held-out gain is **+0.0115 nats per start**, positive on only 7 of 13 scored
 dates. The dominant date loses (−0.0198).
+
+**Post hoc, at pre-publication review, the result weakened.** 827 of the 2,353 other-voice
+codas lie within 0.10 ms of the wearer's inter-pulse-interval signature. They could be the
+wearer's own codas labelled as another voice, or codas from companions of similar size.
+Removing them lowers the hazard ratio from 2.04 to **1.49 (jackknife 0.89–2.50)**. That is
+lower than all 200 per-tag-matched random removals of the same number of codas (median
+1.83). Those codas alone give 2.58. A baseline per tag × activity cluster gives 1.82
+(1.16–2.86), and 1.38 (0.84–2.25) when both checks are combined. The frozen verdict stays
+**supported**. These checks were chosen after scoring and do not change it. They do mean
+that the most direct non-social reading, mislabelled own codas, has not been ruled out
+([details](#post-hoc-check-other-voice-codas-with-the-wearers-pulse-interval-pre-publication-review)).
 
 @OWNER · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) ·
 [plan, frozen before scoring](../../experiments/join-cycle-plan.md) ·
