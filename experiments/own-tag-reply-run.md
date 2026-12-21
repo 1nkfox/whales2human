@@ -39,3 +39,53 @@ The plan's text is unchanged. These are the places where it has to be read, and 
 20. **Mutually blind starts.** A Y start falling after X's emission time placed on Y's clock without travel, and at or before the arrival. The shifted-clock expectation uses comparison 1's shifts.
 
 Development dates give the verdict and are committed before the F04 dates are run once with the same code.
+
+## Readings added during implementation, before any reply timing
+
+Added on 21 December 2026, while the two implementations were written and before either computed reply timing. The second implementation raised these points, and both implementations use the same answers.
+
+21. **Files for reading 8.** A file is an exact `REC` on A's tag. An anchor counts toward a file's median or refit only if both of its calls' A-tag rows are in the same `REC`; anchors that span two files stay in the pair's fit. Files are ordered by the earliest `TsTo` of any row of that `REC` on A's tag. A per-file clock applies to A-clock times inside that file's span.
+22. **Bootstrap streams.** Each view and comparison has its own bootstrap, with a fresh `random.Random(20261220)` whose draws serve all three windows.
+    - Exchanges are built only from calls eligible for that comparison, pooling both directions of a pair.
+    - They are ordered by date, then pair name, then A-clock time.
+    - Each resample draws as many exchange indices as there are exchanges, with `randrange`.
+    - Dates, directions and leave-one-date-out results get no interval.
+23. **Undefined draws.** If any resample leaves ΣE = 0 or an empty masking stratum, the number of such draws is printed and that interval is withheld.
+24. **Matched copy (reading 19).** Any unique match of X's call counts, whatever its label.
+25. **Distance-based secondaries.**
+    - The share of travel times above 100 ms and the per-date distances use own-tag calls eligible under either comparison.
+    - The near/far cut is the median travel time of own-tag calls eligible under comparison 2; calls exactly at the median are left out.
+    - Mutually blind starts use comparison-1-eligible calls and comparison 1's shifts.
+
+## After step 1, before any reply timing: development result and Amendment A
+
+Recorded on 21 December 2026, after both implementations ran step 1 and before either computed reply timing. The two implementations agree on every pair: candidates, matches, labels, anchors, clock and checks.
+
+**Development result under the frozen plan: failed instrument.** No development pair passes step 1.
+
+| Pair | Candidates | Matches (A / B / third / conflict) | Anchors | Why not built |
+| --- | ---: | --- | ---: | --- |
+| sw106a/b | 0 | – | – | no candidates |
+| sw114a/b | 0 | – | – | no candidates |
+| sw119a/b | 69 | 69 (6 / 15 / 11 / 37) | 5 | fewer than ten anchors |
+| sw078a/b | 0 | – | – | no candidates |
+| sw078a/c | 0 | – | – | no candidates |
+| sw078b/c | 4 | 4 (0 / 0 / 4 / 0) | – | fewer than five matches |
+| sw090a/b | 0 | – | – | no candidates |
+
+On the F04 dates, sw091a/b passes: 57 matches (25 / 24 / 2 / 6), 23 anchors, clock offset −2000.291567 s + 6.125 ppm, order 23/23, depth 49/49. Its median distance is 1.35 m (range −1.20 to 4.65 m). sw100a/b has no candidates, and sw133a/b is not built (no `TagOnTime`).
+
+**Why candidates are missing (diagnostic, step 1 only).** We searched every offset for calls with identical gaps:
+
+- sw090a/b has 169 such pairs in one 3 s window at the nominal minus 3,599.8 s. sw078a/c has 9 at the nominal plus 3,599.1 s. On these two pairs `TagOnTime` is off by one hour.
+- sw106a/b, sw114a/b, sw078a/b and sw100a/b share no gap-identical calls at any offset.
+- sw119a/b and sw091a/b lie within 0.2 s and 9.8 s of the nominal, which confirms reading 1's sign.
+
+**Amendment A (this run's, not the owner's).** Step 1's nominal may be off by k × 3,600 s, with k in {−1, 0, +1}. The k with the most candidates wins; ties go to 0, then −1. Nothing else changes. Both implementations run it behind `--hour`, and the results are identical:
+
+- sw090a/b gets k = −1: 169 matches (61 / 13 / 87 / 8), but only 1 anchor.
+- sw078a/c gets k = +1: 9 matches (5 / 3 / 1 / 0) and 0 anchors.
+
+Development still has no built pair, so the amendment changes no outcome. Source-A and source-B calls rarely fall within 10 s of each other. That, the 37 double-credited codas on sw119a/b, and the one-hour `TagOnTime` errors are what defeat the instrument.
+
+The F04 reply test on sw091a/b is run next, once, with both implementations. It is reported separately and never enters the verdict.
