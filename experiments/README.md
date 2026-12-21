@@ -4229,3 +4229,27 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Both return
+
+[T-668](../theories/failed/both-return.md) · [plan](both-return-plan.md)
+· [additional checks](both-return-checks.md) · [code](both_return.py).
+Python 3.11+ standard library. The script checks the pinned
+[S19A](../SOURCES.md#s19a-retagged-deployment) hash. Assayag et al.
+(2026), DSWP recordings. Apache 2.0 repository. Separate dataset
+license unclear. Keep inputs outside this tree.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/roles.csv"
+python3 -I experiments/both_return.py "$D/S19A/roles.csv" --later --rows
+```
+
+No manual selections. Expect 77 development cases (.228703 → .239822),
+43 at most without repeated outcomes (gain limits −.081268 to +.033437)
+and four later (.241427 → .205032). Scores give cases, dates, first
+loss, second loss and gain. In each audit row the five line numbers
+count the header as 1, followed by B-first indicator, cue vote (+1 B,
+−1 C, 0 unchanged), history and updated probabilities for B and flags.
+Exclude `--later` for development alone and `--rows` for summaries.

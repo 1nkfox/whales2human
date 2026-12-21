@@ -4,6 +4,7 @@ import csv
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from decimal import Decimal
+from functools import cache
 from hashlib import sha256
 from itertools import accumulate, combinations
 from pathlib import Path
@@ -26,6 +27,7 @@ class Row:
     complete: bool
     focal: bool
     pulse: tuple
+    duration: int
 
     @property
     def t(self):
@@ -54,7 +56,7 @@ def read(path, tags):
             marks = tuple(accumulate(gaps, initial=round(Decimal(r['TsTo'])*S)))
             pulse = tuple(Decimal(r.get(f'IPI{j}') or 0) for j in (1, 2))
             yield Row(line, r['Tag'], r['REC'], int(r['Whale']), marks, len(marks) == n,
-                      r['Focal'] == '1.0', pulse)
+                      r['Focal'] == '1.0', pulse, round(Decimal(r['Duration'])*S))
 
 
 def screen(rows):
@@ -94,6 +96,7 @@ class Case:
     outcome: tuple | None
     audit: tuple
     rotations: tuple = ()
+    activity: tuple = ()
 
     @property
     def y(self):
@@ -114,6 +117,18 @@ def features(h, a, b, c):
     shared = (min(10, len(own))*6*S, 60*min(S, gap or S),
               60*S*int(c.marks[-1] >= b.t), min(20, len(h))*3*S)
     return gap, history(b)+history(c)+shared
+
+
+def activity(h, b, c):
+    recent = [[r.t for r in h if r.role == z.role] for z in (b, c)]
+    u, v = [len(x)+1 for x in recent]
+    if min(map(len, recent)) >= 2:
+        tb, tc = [2*x[-1]-x[-2] for x in recent]
+        if tb < tc:
+            u *= 1.5
+        elif tc < tb:
+            v *= 1.5
+    return u, v
 
 
 def generate(seq, count, dispute, crowded):
@@ -168,7 +183,8 @@ def generate(seq, count, dispute, crowded):
             if (all(min(p) > 0 and abs(p[0]-p[1]) <= Decimal('.1') for p in pulses)
                     and all(abs(mean(u)-mean(v)) > Decimal('.1') for u, v in combinations(pulses, 2))):
                 flags.append('pulse')
-        yield Case(a, b, c, prior, x, None if issue else waits, tuple(flags))
+        yield Case(a, b, c, prior, x, None if issue else waits, tuple(flags),
+                   activity=activity(h, b, c))
 
 
 def cases(path, tags):
@@ -179,14 +195,16 @@ def cases(path, tags):
     for z in rows:
         if z.tag in tags:
             streams[z.tag, z.rec].append(z)
-    result = []
+    result, per_tag = [], Counter()
     for seq in streams.values():
         seq.sort(key=lambda z: (z.t, z.line))
         issued = list(generate(seq, counts, *screen_sets))
+        per_tag[seq[0].tag] += len(issued)
         for q in issued:
             if q.outcome:
                 q.rotations = tuple(z.a.gap for z in issued if z.a.role == q.a.role and z != q)
                 result.append(q)
+    print('issued per tag', [(t, per_tag[t]) for t in tags])
     print('support', len(streams), 'excerpts', dict(counts))
     used = set()
     result.sort(key=lambda q: (q.a.tag, q.a.t, q.a.line))
@@ -195,6 +213,20 @@ def cases(path, tags):
         if not ids & used:
             q.audit += ('disjoint',)
             used.update(ids)
+    ongoing, unknown = Counter(), []
+    for q in result:
+        t = q.a.t+600*MS
+        local = [r for r in rows if r.tag == q.a.tag and r.rec == q.a.rec and r.t <= t
+                 and r.role in (q.b.role, q.c.role)]
+        remote = [r for r in rows if r.tag == q.a.tag and r.rec != q.a.rec and r.t <= t]
+        for label, group in [('candidates', local), ('other excerpt', remote)]:
+            ongoing[label+' spans'] += any(r.marks[-1] >= t for r in group)
+            ongoing[label+' unknown end'] += any(not r.complete and r.marks[-1] < t for r in group)
+            ongoing[label+' duration spans'] += any(r.t+r.duration >= t for r in group)
+            unknown.extend(t-r.t for r in group if not r.complete)
+    if unknown:
+        print('youngest incomplete prior start in seconds', min(unknown)/S)
+    print('previous starts at decision', dict(ongoing))
     print('distinct outcome starts', len({z.line for q in result for z in q.outcome}))
     return result
 
@@ -214,9 +246,10 @@ def forecast(q, train):
     b = sum(z.y for z in selected)+1
     c = len(selected)+2-b
 
-    def predict(gap):
+    def predict(gap, votes=(b, c)):
+        u, v = votes
         side = vote(q, gap)
-        return b*(1+(side > 0))/(b*(1+(side > 0))+c*(1+(side < 0)))
+        return u*(1+(side > 0))/(u*(1+(side > 0))+v*(1+(side < 0)))
 
     def loss(p):
         return (p-q.y)**2
@@ -224,7 +257,8 @@ def forecast(q, train):
     base, cue = b/(b+c), predict(q.a.gap)
     previous = loss(predict(q.prior)) if q.prior else None
     rotated = mean(loss(predict(g)) for g in q.rotations) if q.rotations else None
-    return q, base, cue, (loss(base), loss(cue), previous, rotated), len(selected)
+    alt = loss(q.activity[0]/sum(q.activity)), loss(predict(q.a.gap, q.activity))
+    return q, base, cue, (loss(base), loss(cue), previous, rotated, *alt), len(selected)
 
 
 def scores(records, idx=(0, 1)):
@@ -238,18 +272,56 @@ def scores(records, idx=(0, 1)):
     return (sum(map(len, dates.values())), len(dates), round(a, 6), round(b, 6), round(a-b, 6))
 
 
+def bounds(records):
+    """Maximum matching size and both extremes of total gain at that size."""
+    edges = [(tuple(sorted(z.line for z in q.outcome)), loss[0]-loss[1])
+             for q, _, _, loss, _ in records]
+
+    @cache
+    def solve(remaining):
+        if not remaining:
+            return 0, 0., 0.
+        vertex = min(edges[j][0][0] for j in remaining)
+        options = []
+        # Leave this vertex unused or select one incident forecast.
+        for j in [None]+[i for i in remaining if vertex in edges[i][0]]:
+            banned, gain = ((vertex,), 0.) if j is None else edges[j]
+            rest = tuple(i for i in remaining if set(edges[i][0]).isdisjoint(banned))
+            n, low, high = solve(rest)
+            options.append((n+int(j is not None), low+gain, high+gain))
+        best = max(n for n, _, _ in options)
+        return (best, min(lo for n, lo, _ in options if n == best),
+                max(hi for n, _, hi in options if n == best))
+
+    n, low, high = solve(tuple(range(len(edges))))
+    return n, low/n, high/n
+
+
 def report(cases, train, details):
     preds = [forecast(q, train) for q in cases]
     if not preds:
         return
     print('cases dates history cue gain', scores(preds))
+    print('activity vs updated activity', scores(preds, (4, 5)))
+    print('min lead ms', min(z.t-q.a.t-600*MS for q in cases for z in q.outcome)/MS)
+    limits = []
     for tag in sorted({q.a.tag for q in cases}):
         group = [z for z in preds if z[0].a.tag == tag]
-        print(tag, scores(group), 'B first', sum(z[0].y for z in group))
+        print(tag, scores(group), 'B first', sum(z[0].y for z in group),
+              'excerpts', len({z[0].a.rec for z in group}),
+              'history values', len({z[1] for z in group}))
+        limits.append(bounds(group))
+        print('maximum disjoint', *(round(v, 6) for v in limits[-1]))
+    print('total maximum', sum(z[0] for z in limits), 'gain limits',
+          *(round(mean(z[i] for z in limits), 6) for i in [1, 2]))
     print('prior vs cue', scores(preds, (2, 1)), 'rotated vs cue', scores(preds, (3, 1)))
     for flag in 'disjoint close intervening overlap undisputed uncrowded pulse'.split():
         print(flag, scores([z for z in preds if flag in z[0].audit]))
     print('no intervening', scores([z for z in preds if 'intervening' not in z[0].audit]))
+    # Post hoc. One short, potentially truncated key groups many observed returns.
+    keep = [z for z in train if z.a.rec != 'sw061b00']
+    print('refit without sw061b00', scores([forecast(q, keep) for q in cases
+                                           if q.a.rec != 'sw061b00']))
     print('minimum train', min(z[-1] for z in preds))
     print('correct recent, closer (tie B), history, updated',
           sum(q.y for q in cases), sum((vote(q, q.a.gap) >= 0) == q.y for q in cases),
