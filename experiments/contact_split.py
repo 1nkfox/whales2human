@@ -177,8 +177,9 @@ def errors(obs, split, omit=None):
             continue
         delta = -.1 if w == "Allan" else .1
         persist = .1 if last else -.1
+        combined = min(1, max(0, h + persist + delta*split))
         forecasts = (h, h + delta*split, h + .1*split, h + delta, last, h - delta*split,
-                     h + persist, h + persist*split)
+                     h + persist, h + persist*split, combined)
         by_sex[w == "Allan"].append(tuple((p-y)**2 for p in forecasts))
     group_means = [tuple(map(fmean, zip(*rows))) for rows in by_sex.values()]
     return tuple(map(fmean, zip(*group_means)))
@@ -210,7 +211,7 @@ def summary(label, cases, details=False):
                       f"{(h-y)**2:.10f} {(p-y)**2:.10f}")
     print(label, "times, rows, split, whale-times", len(cases), len({c.cue.line for c in cases}),
           len(changed), sum(len(c.obs.whales) for c in cases))
-    print("H sex all-up always-sex last reverse persist persist-split",
+    print("H sex all-up always-sex last reverse persist persist-split combined",
           *(f"{fmean(v):.7f}" for v in zip(*scores)))
     print("better worse tie", sum(v > 1e-12 for v in changed), sum(v < -1e-12 for v in changed),
           len(scores) - sum(abs(v) > 1e-12 for v in changed),
@@ -270,6 +271,8 @@ def diagnostics(cases, video):
         pooled.extend(per_time)
     for label, pairs in [("equal per time", equal_times), ("pooled", pooled)]:
         print(label, "H sex", *map(fmean, zip(*pairs)))
+    print("female means by time H sex",
+          *map(fmean, zip(*(errors(z, c.split, "Allan")[:2] for z, _, c in cases))))
     print("after split (male, last, actual)", dict(states))
     print("pooled subsets: n, split, contacts, H, sex, better, worse")
     for name, rows in by_whale.items():
@@ -385,7 +388,7 @@ def hindsight(trials, rec):
         fixed.append((samples[times] - saved)/len(times))
     diff = [(best - persist, len(times)) for times in samples if len(times) >= 12
             for best, persist in [compare(times)]]
-    print("independent clocks: file patterns, sets, >=12, sizes, excess range",
+    print("independent clocks: file patterns, sets, >=12, sizes, hindsight excess range",
           len(first), len(second), len(samples), len(diff),
           (min(map(len, samples)), max(map(len, samples))), min(diff), max(diff))
     print("fixed rule excess range", min(fixed), max(fixed))
@@ -415,7 +418,7 @@ def main():
         alt = match(grid(video, target), rec)
         summary(target+" follow-up", alt)
         other = {z.t: gain(errors(z, c.split)) for z, _, c in alt}
-        print("changed gains", [(t, nominal.get(t), other.get(t)) for t in sorted(nominal.keys() | other.keys())
+        print("changed gains", [(t, nominal.get(t), other.get(t)) for t in sorted(nominal | other)
                                 if abs(nominal.get(t, 0)-other.get(t, 0)) > 1e-12])
 
 

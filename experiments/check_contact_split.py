@@ -191,12 +191,14 @@ def check(path, video, audio, delay):
         require((int(v[2]), int(v[3]), int(v[5]), int(v[6])) ==
                 (int(k[-3:]), line, split, conflict) and abs(float(v[4])-t+fifth)<1e-8
                 and all(abs(float(u)-s)<.001 for u,s in zip(v[7:10], stamps)), f"cue {t}")
-        total = [Q(0)]*5
+        total = [Q(0)]*6
         for w in targets:
             weight = Q(1, 2 if w == "Allan" else 2*(len(targets)-1))
             p = (1 + a[w] + b[w]*2 + group)/6
             direction = Q(-1 if w == "Allan" else 1, 10)
-            probs = p, p+direction*split, p+Q(split, 10), p+Q(2*b[w]-1, 10), p+direction
+            firm = p + Q(2*b[w]-1, 10)
+            probs = (p, p+direction*split, p+Q(split, 10), firm,
+                     max(0, min(1, firm+direction*split)), p+direction)
             loss = [(f-y[w])**2 for f in probs]
             got = list(map(float, whales.pop((t, w))[3:]))
             want = [a[w], b[w], y[w], group, p, probs[1], *loss[:2]]
@@ -206,7 +208,7 @@ def check(path, video, audio, delay):
         grouped[k].append((int(split), total[0]-total[-1]))
     require(not entries and not whales, "extra entries")
     scores = list(map(mean, zip(*losses)))
-    print("delay, times, H, sex, all-up, persist, always-sex", delay, len(losses),
+    print("delay, times, H, sex, all-up, persist, combined, always-sex", delay, len(losses),
           *(round(float(s), 9) for s in scores))
     null = []
     for group in grouped.values():
