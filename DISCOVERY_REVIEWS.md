@@ -160,4 +160,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 for [#52](https://github.com/DenisSergeevitch/whales2human/pull/52). The [uneven-spacing test](theories/failed/regularity.md) leaves all four discoveries unchanged. Adding the other voice’s unevenness increased average error from 5.41 to 5.46 points in 78 returns.*
 
+*Reviewed 2026-12-20 in [#30](https://github.com/DenisSergeevitch/whales2human/pull/30). No discovery changed. The [recipient pitch forecast](theories/failed/recipient-pitch.md) saved 0.239° over history, below the planned 0.25° minimum, and lost to holding pitch fixed.*
+
 *Reviewed 2026-12-20 in [#405](https://github.com/DenisSergeevitch/whales2human/pull/405). No discovery changed. The [warning split](theories/current/warning-expiry.md) concerns the timing of marked returns. Five of six comparable dates have just one upcoming alert and the screened contrast misses the planned size. After [review](https://github.com/DenisSergeevitch/whales2human/pull/405#pullrequestreview-6433133175), both wearer models had greater 250 ms loss than a constant 50% on these six dates.*
