@@ -1,5 +1,6 @@
 """T-126. Search a millisecond grid for peak alignment, without behavior labels."""
 import argparse
+from collections import Counter
 from pathlib import Path
 from runpy import run_path
 
@@ -66,7 +67,7 @@ def summarize(signal, peaks, mid, parity, crop, labels=None):
     return bool(passed), bool(guard), (even, test, rival, disjoint, other)
 
 
-def search(kind, key, rows, audio, details):
+def search(kind, key, rows, audio, details, tally=None):
     signal, peaks, win = audio
     ts = np.array([r[0] for r in rows])
     parity = ts//S % 2
@@ -75,6 +76,7 @@ def search(kind, key, rows, audio, details):
     lo = np.maximum(0, ((ts+252*MS)*FS-len(win)*S)//(MS*FS)+1)
     hi = (ts-252*MS)//MS
     size = int(ts.max()//MS+1)
+    assert (hi >= lo).all()  # All pinned marks admit some nonnegative crop.
     cover = np.zeros((2, size+1), dtype=np.int32)
     np.add.at(cover, (parity, lo), 1)
     np.add.at(cover, (parity, hi+1), -1)
@@ -93,6 +95,7 @@ def search(kind, key, rows, audio, details):
         return total
 
     fit = hits(parity == 0)
+
     def choose(candidates):
         count = n[candidates]
         score = (fit[candidates]-count/11)/np.sqrt(count)
@@ -118,6 +121,10 @@ def search(kind, key, rows, audio, details):
         print("whole", key, len(whole), integer, *assess(integer)[2][:3])
     passed, guard, counts = assess(crop, details and kind == "match")
     ceiling = [int(d) for d in half if assess(d)[0]]
+    if tally is not None:
+        tally.update(pairs=1, eligible=len(grid), even=int(2*fit[crop] >= n[crop]),
+                     odd=int(2*test[crop] >= m[crop]), passed=int(passed),
+                     half=len(half), ceiling=len(ceiling))
     print(kind, key, "marks", len(ts), "eligible", len(grid), "crop", crop,
           "ties", len(best), best[-1], "wins", *counts, "pass", int(passed),
           "guard", int(guard), "half", len(half), "ceiling", len(ceiling),
@@ -157,9 +164,11 @@ def continuous(name, rows, audio):
     # or before d, processing all coincident changes together.
     spans = [np.concatenate(part) for part in segments]
     offsets = np.unique(np.concatenate(spans))
+
     def active(bounds):
         a, b = np.sort(bounds, axis=0).T
         return a.searchsorted(offsets, side="right") - b.searchsorted(offsets, side="right")
+
     n, m, h, j = map(active, spans)
     keep = np.flatnonzero((n >= 10) & (m >= 10))
     i = keep[np.minimum(h[keep]/n[keep], j[keep]/m[keep]).argmax()]
@@ -175,10 +184,11 @@ def continuous(name, rows, audio):
           "at-least-half", int(2*h[i] >= n[i] and 2*j[i] >= m[i]))
 
 
-def retention(path, signal, rows, planted, shifts):
+def retention(path, signal, rows, xls, shifts):
     """Sensitivity on 225 only. Freeze the link IDs at the original 20 s."""
     raw = np.abs(sf.read(path)[0])
-    xls = np.array([t-31371*MS for t, _, _ in planted])
+    xls = np.array([t for t, _, _ in xls])
+
     def peaks(t):
         mid = round(int(t)*FS/S)
         a, b = max(0, mid-RADIUS), min(len(raw), mid+RADIUS+1)
@@ -211,19 +221,23 @@ def main(root, details, bounds):
         for (day, name, sheet), marks in original["first_clicks"](root, split).items():
             data[name] = day, sheet, sorted(marks)
     matches, rivals, recovered = {}, set(), []
+    same, different, targets = Counter(), Counter(), Counter()
     for name, (day, sheet, rows) in sorted(data.items()):
         audio = load_audio(root, name)
         key = f"{name[-3:]}/{day}/{sheet}"
-        matches[name] = search("match", key, rows, audio, details)
+        tally = None if name == "CETI23-225" else targets
+        matches[name] = search("match", key, rows, audio, details, tally)
         for other, (date, _, marks) in sorted(data.items()):
             if other == name:
                 continue
             cell = f"{name[-3:]}/{day}<-{other[-3:]}/{date}"
-            if search("wrong", cell, marks, audio, False)[0]:
+            decoy = same if day == date else different
+            if search("wrong", cell, marks, audio, False, decoy)[0]:
                 rivals.update((name, other))
         xls = xlrd.open_workbook(str(checked(root, f"Remote/{name}.xls"))).sheet_by_index(0)
-        planted = sorted((round(t*S)+31371*MS, i+1, j) for i in range(xls.nrows)
-                         for j, t in enumerate(xls.row_values(i)) if t != "")
+        points = sorted((round(t*S), i+1, j) for i in range(xls.nrows)
+                        for j, t in enumerate(xls.row_values(i)) if t != "")
+        planted = [(t+31371*MS, i, j) for t, i, j in points]
         ok, _, shift, _ = search("plant", key, planted, audio, False)
         if ok and abs(shift-31371) <= 2:
             recovered.append(name)
@@ -231,8 +245,11 @@ def main(root, details, bounds):
             continuous(name, rows, audio)
             if name == "CETI23-225":
                 retention(checked(root, f"Remote/{name}.WAV"), audio[0],
-                          rows, planted, matches[name][3])
+                          rows, points, matches[name][3])
         del audio
+    for label, group in (("eleven", targets), ("same-day wrong", same),
+                         ("other-day wrong", different)):
+        print("total", label, dict(group))
     ok, _, d, _ = matches["CETI23-225"]
     control = ok and abs(d-20000) <= 2
     new = [k for k, (passed, clear, shift, _) in matches.items() if k != "CETI23-225"
