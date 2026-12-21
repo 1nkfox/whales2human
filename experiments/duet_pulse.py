@@ -83,11 +83,48 @@ def dominica(root):
     return earlier, {w: (towed[w], tag[w]) for w in tag}, repeat
 
 
+def recent(page, rows):
+    # Miller Fig. 2.3. IDs follow the panels from bottom left to top right.
+    labels = "HL160 HL140 HL40 LNL160 LSL20 LSR60 MLN40 MLS100 NN20".split()
+    table = {r[0]: (micro(r[3]), micro(r[4])) for r in rows if float(r[2]) >= 8}
+    assert set(labels) == set(table)
+    frames = page.rects[1::2]  # background then two identical rectangles per panel
+    tests, parts, elapsed = {}, defaultdict(list), defaultdict(list)
+    for name, frame, curve in zip(labels, frames, page.curves, strict=True):
+        # Axes cover 15 years and 6.0 to 7.6 ms.
+        times = [15*(x-frame["x0"])/frame["width"] for x, _ in curve["pts"]]
+        ipi = [micro(6+1.6*(frame["bottom"]-y)/frame["height"]) for _, y in curve["pts"]]
+        assert abs(times[0]) < .02 and all(a < b for a, b in zip(times, times[1:]))
+        assert max(abs(a-b) for a, b in zip(table[name], (ipi[0], ipi[-1]))) <= 2
+        for j in range(1, len(ipi)):
+            part = "second" if j == 1 else "final" if j == len(ipi)-1 else "interior"
+            delta = times[j]-times[j-1]
+            gaps = abs(ipi[j]-ipi[j-1]), abs(ipi[j]-ipi[0])
+            elapsed[1 if delta <= 1 else 3 if delta <= 3 else 15].append(gaps[0])
+            parts[part].append(gaps)
+            if part == "interior":
+                tests.setdefault(name, []).append(gaps)
+    for stage, pairs in parts.items():
+        print(stage, len(pairs), "recent and first hits", *[sum(x <= LIMIT for x in s) for s in zip(*pairs)])
+    for limit, ds in sorted(elapsed.items()):
+        print("adjacent upper years", limit, "hits", sum(d <= LIMIT for d in ds), "/", len(ds))
+    for e in (-20, 0, 20):
+        # A positive e favors the recent match. Each gap may move by 2 x 10 us.
+        by_id = {w: (fmean(a-e <= LIMIT for a, b in pairs), fmean(b+e <= LIMIT for a, b in pairs))
+                 for w, pairs in tests.items()}
+        gains = [x-y for x, y in by_id.values()]
+        print("interior allowance", e, "IDs", len(gains), "rates", *map(fmean, zip(*by_id.values())),
+              "omit ID gain", min(fmean(gains[:j]+gains[j+1:]) for j in range(len(gains))))
+        if not e:
+            print("interior decisions (recent, first) us", tests)
+
+
 def kaikoura(root):
     # Table 2.1 spans two pages. Select first and last IPI, not derived lengths.
-    with checked(root, "miller2010.pdf", [40, 41]) as pdf:
-        rows = [l.split() for p in pdf.pages for l in p.extract_text().splitlines()
+    with checked(root, "miller2010.pdf", [40, 41, 42]) as pdf:
+        rows = [l.split() for p in pdf.pages[:2] for l in p.extract_text().splitlines()
                 if re.match(r"^[A-Z]+\d+ \d+ \d+\.\d\d \d\.\d{3} \d\.\d{3} ", l)]
+        recent(pdf.pages[2], rows)
     assert len(rows) == len({r[0] for r in rows}) == 32 and all(int(r[1]) >= 2 for r in rows)
     for limit in (0, 1):
         sub = [r for r in rows if float(r[2]) >= limit]
