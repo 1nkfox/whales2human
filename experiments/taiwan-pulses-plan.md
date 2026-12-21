@@ -43,3 +43,33 @@ receiver even if no two paths qualify.
   leaves the animal question inconclusive. No rescue by widening gates.
 - Verify with a second channel and excerpt audit, recount decisions from
   marks and publish hashes and exact commands. Report all attempts.
+
+## Before scores
+
+Development inspection included times and internal lags. For example
+28246010 shows interleaved peaks near lags 185 and 205 at 48 kHz,
+and 28377671 shows many near 128 at short intervals. The provisional
+2–9 ms search sometimes picked endpoints. Keep only interior peaks
+102–426 samples with absolute waveform autocorrelation ≥.20, envelope
+peak within five samples in the same window. No inference of head size.
+Use the causal filter on channel one. The 15 ms peak and 20.1 ms
+waveform lookahead both fit inside 40 ms. The two unequal channel
+pairs were inspected for scaling. The whole archive was screened for
+copies including normalized envelope overlap before later detections.
+Only 30326683 duplicates another plain clip. Keep lower article ID.
+Mark other date or label exclusions as in the manifest.
+
+Use last match within six samples of B2 for B1. Require both gaps
+0.25–1.2 s, no intervening near miss (7–11 samples from B2), no
+truncated horizon. Take the immediately preceding retained mark for
+A2 if inside B1–B2, at least 40 ms from both and separated by ≥18
+samples in lag from both. Take its last match within six for A1,
+also separated in lag from both B marks and in time by ≥40 ms.
+No cue otherwise. Target first retained match within six samples
+of B2 after the decision through 1.5 s. Keep earlier or very late
+matches even when inconsistent with pace. Report any B-like matches
+between B2 and issue separately. A common echo could defeat these
+screens. Flag similar signed cross-delays (within 5 ms). Thin by
+retaining earliest issues with no reused time through the horizon.
+Shuffle lags 999 times, counting scored cues. Keep early and later
+runs separate. All mark times are integer 48 kHz ticks.
