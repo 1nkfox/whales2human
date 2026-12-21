@@ -50,3 +50,16 @@ ceiling over these queries, with no training or change to the library.
 
 Keep contrary cases, report discrepancies with the review and independently
 recount the decisive results. No alternative seed, cutoff or selection.
+
+## Resolve two discrepancies after the first replay
+
+The nominal 120 group had a maximum departure of 0.0023333 ms. Snapping
+before the MAD gave 86 one-step series instead of the review's 84.
+The seeded export perturbations gave 894 and 875 zero ceilings, all
+others one. Retain those runs. Separate departures on selected and other
+eligible rows, with a locator for each tag's maximum. Check whether
+departures exceed 0.0000005 ms (half a unit at six decimal places).
+For the same 180 series compare snapped MAD counts with **unsnapped**
+MADs within 0.0000005 ms of 0, 1 and 2 nominal steps. Show the mismatches
+and deployment counts. This diagnoses decimal representation only. The
+original distances and seeded perturbations do not change.
