@@ -4242,19 +4242,29 @@ of [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv`, both checked
 ```sh
 python3 -I experiments/ipi_clarity.py --test
 python3 -I experiments/ipi_clarity.py "$D" --permutations 499 --procs 3 --cases /tmp/ipi-clarity-cases.tsv
+python3 -I experiments/ipi_clarity.py "$D" --permutations 499 --procs 3 --earlier
 python3 -I experiments/ipi_clarity_check.py "$D" --permutations 499
 ```
 
 Expect 1,580 candidate wearer rows (157 focal unknown, 2 unknown end, 363 duplicate
 flag, 10 origin blocked, 50 no follow-up, 998 retained), 457 flagged rows, 955 events
-and 43 censored cases (5 censored at a flagged row). At events, 601 have z = 1, 374 have
-s = 1 (E_s 362.118582) and 227 have z = 1 with s = 0. β_steady −0.08455775 (HR 0.918919,
-date jackknife 0.803243–1.051253), held-out gain −0.00007104 nats per event, 6/12 scored
-dates positive, β_steady −0.04005376 without 2015-03-02, shuffle p_upper 0.8440 and
-p_lower 0.1580, verdict **refuted**. The scorer prints the per-date, per-tag, per-voice,
-sensitivity and placebo tables on the result page and took about 12 minutes with three
-processes on a shared machine. The independent checker, written from the plan alone,
-prints the same counts, coefficients, gains, jackknife and shuffle values (same seed and
-draw order) and 457 flagged rows; its future placebo gives O 417, E 366.728385,
-HR 1.006778, which the scorer now also prints (earlier scorer version O 418, HR 1.004758,
-with flagged rows left in the feature index). No manual steps.
+and 43 censored cases (5 censored at a flagged row). IPI cells holding the S19A missing
+code `65535` leave a coda unrated (post hoc correction, see the result page): 53
+complete unflagged other-voice codas are unrated, 2,121 rated and 1,407 steady. At
+events, 601 have z = 1, 371 have s = 1 (E_s 360.445482) and 230 have z = 1 with s = 0.
+β_steady −0.09380364 (HR 0.910462, date jackknife 0.800614–1.035381), held-out gain
++0.00012128 nats per event, 6/12 scored dates positive, β_steady −0.05574017 without
+2015-03-02, shuffle p_upper 0.8640 and p_lower 0.1380, verdict **refuted**. Future
+placebo O 414, E 364.9130, HR 1.000983.
+
+Earlier version (`--earlier`, `65535` read as a value, all 2,174 rated): 374 s = 1
+events (E_s 362.118582), 227 with z = 1 and s = 0, β_steady −0.08455775 (HR 0.918919,
+0.803243–1.051253), held-out gain −0.00007104, β_steady −0.04005376 without
+2015-03-02, p_upper 0.8440, p_lower 0.1580, future placebo HR 1.006778 (first draft
+HR 1.004758, with flagged rows left in the feature index), verdict **refuted**.
+
+The scorer prints the per-date, per-tag, per-voice, sensitivity and placebo tables on
+the result page and took about 12 minutes with three processes (up to 40 minutes on a
+busy shared machine). The independent checker, written from the plan alone, prints
+the same counts, coefficients, gains, jackknife, placebo and shuffle values (same seed
+and draw order) and 457 flagged rows in both versions. No manual steps.

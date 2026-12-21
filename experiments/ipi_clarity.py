@@ -34,6 +34,8 @@ HORIZON = 60 * U                   # follow-up cap and history window
 BLOCK = 10 * U                     # unknown-end other row: last known click + 10 s
 CUE = 5 * U                        # cue window (t - 5, t]
 EDGE = Fraction(9, 100)            # steady: IPI1..IPI3 span <= 0.09 ms
+MISSING_IPI = Fraction(65535)      # S19A missing-value code (#71); post hoc fix: unrated
+EARLIER = False                    # --earlier: read 65535 as a real IPI (first scored version)
 LAM = 1.0
 REASONS = ("focal unknown", "unknown end", "duplicate flag", "own overlap",
            "origin blocked", "no follow-up", "retained")
@@ -57,7 +59,7 @@ def steadiness(n, ipi_strings, edge=EDGE):
         if not s:
             return None
         v = Fraction(s)
-        if v <= 0:
+        if v <= 0 or (v == MISSING_IPI and not EARLIER):
             return None
         vals.append(v)
     return max(vals) - min(vals) <= edge
@@ -688,6 +690,7 @@ def self_test():
     assert steadiness(5, ["3.1", "", "3.1"]) is None
     assert steadiness(2, ["3.1", "3.1", "3.1"]) is None
     assert steadiness(5, ["3.1416667", "3.0583333", "3.1"]) is True   # 0.0833334
+    assert steadiness(5, ["3.1", "65535.0", "3.1"]) is None         # missing code
     # no look-ahead: an end after t never counts; exactly at t does; left edge open
     ends = [ticks("10.0"), ticks("12.5")]
     labs = [True, True]
@@ -780,7 +783,11 @@ def main():
     ap.add_argument("--procs", type=int, default=1)
     ap.add_argument("--cases")
     ap.add_argument("--test", action="store_true")
+    ap.add_argument("--earlier", action="store_true",
+                    help="first scored version: IPI 65535 (missing code) read as a value")
     a = ap.parse_args()
+    global EARLIER
+    EARLIER = a.earlier
     if a.test:
         self_test()
         return

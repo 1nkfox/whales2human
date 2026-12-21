@@ -6,11 +6,16 @@ regular, and off-axis it wanders ([Zimmer et al. 2005](../../SOURCES.md#s-oax-of
 We asked whether another whale's coda with **steady** pulse spacing (first three IPIs
 within 0.09 ms) brings the tag wearer's next coda sooner than an **unsteady** one. It
 did not. At the same time since the wearer's own last coda and with the same recent
-activity, the hazard ratio for a steady coda in the last 5 s was **0.92** (date
-jackknife **0.80–1.05**). The frozen margin was a rise to 1.5×, and the interval
+activity, the hazard ratio for a steady coda in the last 5 s was **0.91** (date
+jackknife **0.80–1.04**). The frozen margin was a rise to 1.5×, and the interval
 excludes it. Shuffling the steady labels within activity clusters gave a value at least
-this high in 84% of 499 shuffles (p_upper 0.84). Adding the cue did not improve
-held-out forecasts (−0.00007 nats per wearer start).
+this high in 86% of 499 shuffles (p_upper 0.86). Adding the cue changed held-out
+forecasts by +0.00012 nats per wearer start, positive on only 6 of 12 scored dates.
+These numbers follow a post hoc correction: S19A stores a missing IPI as `65535`, and
+the first scored version read that code as a real interval
+([correction](#correction-missing-ipi-code-post-hoc)). The earlier version gave HR 0.92
+(0.80–1.05), p_upper 0.84 and a held-out gain of −0.00007 nats. The verdict did not
+change.
 
 Owner @OWNER · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) ·
 [frozen plan](../../experiments/ipi-clarity-plan.md) ·
@@ -98,62 +103,100 @@ That flags 457 rows (281 wearer, 176 other). The rule excludes **363 cases**. Wi
 1,338 would be retained. It also censors **5 follow-ups** at a flagged row (3 of them
 the next wearer coda). Flagged rows never enter a feature.
 
-Of the 2,174 complete, unflagged other-voice codas on the tags with wearer labels, all
-were rated and 1,412 (64.9%) were steady (earlier draft: 2,341 and 1,540, counting
-flagged rows). The share differs by tag, from 11 of 32 on sw119b (earlier draft 12 of
-39) to 21 of 22 on sw114b, and by local voice. The scorer prints both tables.
+There are 2,174 complete, unflagged other-voice codas on the tags with wearer labels. 53
+of them carry the missing code `65535` in IPI1–IPI3 and are unrated. Of the 2,121 rated
+codas, 1,407 (66.3%) are steady. In the earlier version all 2,174 were rated and 1,412
+(64.9%) were steady; the earliest draft counted 2,341 and 1,540, including flagged rows.
+The share differs by tag, from 11 of 31 on sw119b to 21 of 22 on sw114b, and by local
+voice. The scorer prints both tables.
+
+## Correction: missing IPI code (post hoc)
+
+The frozen plan rates a coda when its first three IPIs are positive. In S19A a missing
+IPI is stored as `65535`, which is positive. The [#71](https://github.com/DenisSergeevitch/whales2human/pull/71)
+use note in [SOURCES.md](../../SOURCES.md#s24g-identity-cues) and the earlier scripts
+`alternating_voices.py` and `first_voice.py` already treat it as missing. The first scored version therefore treated 54 other-voice codas with
+one, two or three `65535` cells as measured. One `65535` among real IPIs made a coda
+"unsteady" with a span of about 65 s. The six codas whose three cells all read `65535`
+had a span of zero and were called "steady". Both scripts now treat `65535` as missing,
+so such a coda is unrated. This is a correction made after seeing the outcome. It
+follows the plan's meaning ("fewer than three positive IPIs … is unrated") and the
+repository's S19A convention, and it changes no threshold. It changes the rated set on
+five tags (sw061b 38, sw103a 10, sw090a 2, sw091a 2, sw085a 1 complete unflagged codas)
+and so s, q and the shuffle pool. The selection and the 955 events are unchanged.
+`python3 -I experiments/ipi_clarity.py "$D" --earlier` reproduces the earlier version. The
+checker, given the same rule, again agrees with the scorer on every count, the five
+coefficients, gain, jackknife, the shuffle null (mean −0.00578958, median −0.00665803,
+431 at or above, p_upper 0.864) and every sensitivity and placebo value.
+
+| Quantity | Corrected | Earlier version |
+| --- | ---: | ---: |
+| events with s = 1 / E_s | 371 / 360.45 | 374 / 362.12 |
+| events with z = 1, s = 0 / E | 230 / 204.59 | 227 / 202.92 |
+| HR steady (date jackknife) | 0.910 (0.801–1.035) | 0.919 (0.803–1.051) |
+| held-out gain, nats per event | +0.00012128 | −0.00007104 |
+| scored dates with positive gain | 6 of 12 | 6 of 12 |
+| without 2015-03-02 | HR 0.946 | HR 0.961 |
+| shuffle p_upper / p_lower | 0.864 / 0.138 | 0.844 / 0.158 |
+| verdict | refuted | refuted |
+
+The held-out gain turned slightly positive. The plan's support rule also needs
+β_steady > 0 and p_upper ≤ 0.05, and neither holds. The refutation rule is met in both
+versions.
 
 ## Result
 
 | At wearer starts (955 events) | Observed | Expected at β = 0 |
 | --- | ---: | ---: |
 | another coda ended in the last 5 s (z = 1) | 601 | 565.04 |
-| a steady one among them (s = 1) | 374 | 362.12 |
-| only unsteady ones (z = 1, s = 0) | 227 | 202.92 |
+| a steady one among them (s = 1) | 371 | 360.45 |
+| only unsteady ones (z = 1, s = 0) | 230 | 204.59 |
 
 | Model quantity | Value |
 | --- | --- |
-| β_steady, hazard ratio | −0.0846, **0.919** |
-| date jackknife 95% interval | 0.803–1.051 (approx. power at HR 1.5: > 0.99) |
-| held-out gain (leave one date out) | −0.00007104 nats per event; positive on 6 of 12 scored dates |
-| shuffle p_upper / p_lower (499 within-cluster label shuffles) | 0.844 / 0.158 |
-| dominant date 2015-03-02 (sw061b) removed and refitted | HR 0.961 |
-| verdict | **refuted** (β_steady ≤ 0 and jackknife upper bound 1.05 < 1.5) |
+| β_steady, hazard ratio | −0.0938, **0.910** (earlier version −0.0846, 0.919) |
+| date jackknife 95% interval | 0.801–1.035 (approx. power at HR 1.5: > 0.99; earlier 0.803–1.051) |
+| held-out gain (leave one date out) | +0.00012128 nats per event; positive on 6 of 12 scored dates (earlier −0.00007104, 6 of 12) |
+| shuffle p_upper / p_lower (499 within-cluster label shuffles) | 0.864 / 0.138 (earlier 0.844 / 0.158) |
+| dominant date 2015-03-02 (sw061b) removed and refitted | HR 0.946 (earlier 0.961) |
+| verdict | **refuted** (β_steady ≤ 0 and jackknife upper bound 1.035 < 1.5) |
 
-Other coefficients in the full fit: z +0.225, q −0.224, a +0.126, w −0.185.
+Other coefficients in the full fit: z +0.230, q −0.194, a +0.122, w −0.184 (earlier
++0.225, −0.224, +0.126, −0.185).
 
-| Date | Cases | Events | s = 1 at event | E_s | Gain (nats) |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 2014-04-16 | 76 | 72 | 20 | 18.91 | −0.00281 |
-| 2014-04-24 | 24 | 23 | 11 | 9.53 | +0.00107 |
-| 2014-04-29 | 4 | 2 | 0 | 0.00 | +0.00014 (not scored) |
-| 2015-03-02 | 392 | 377 | 167 | 164.52 | +0.00078 |
-| 2015-03-19 | 61 | 60 | 24 | 21.30 | −0.00329 |
-| 2015-03-26 | 187 | 182 | 68 | 66.03 | +0.00074 |
-| 2015-03-31 | 60 | 59 | 18 | 20.14 | −0.00131 |
-| 2015-04-01 | 23 | 21 | 12 | 9.06 | −0.01710 |
-| 2015-04-07 | 15 | 13 | 8 | 8.80 | −0.00058 |
-| 2015-04-10 | 71 | 67 | 20 | 18.05 | +0.00347 |
-| 2016-04-12 | 42 | 40 | 11 | 11.06 | +0.00053 |
-| 2016-04-24 | 7 | 6 | 4 | 3.95 | +0.00633 (not scored) |
-| 2016-05-12 | 19 | 18 | 3 | 5.24 | +0.01188 |
-| 2016-05-13 | 17 | 15 | 8 | 5.53 | −0.01228 |
+| Date | Cases | Events | s = 1 at event | E_s | Gain (nats) | Earlier gain |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2014-04-16 | 76 | 72 | 20 | 18.91 | −0.00312 | −0.00281 |
+| 2014-04-24 | 24 | 23 | 11 | 9.53 | +0.00146 | +0.00107 |
+| 2014-04-29 | 4 | 2 | 0 | 0.00 | +0.00017 (not scored) | +0.00014 |
+| 2015-03-02 | 392 | 377 | 167 | 164.52 | +0.00104 | +0.00078 |
+| 2015-03-19 | 61 | 60 | 24 | 21.30 | −0.00378 | −0.00329 |
+| 2015-03-26 | 187 | 182 | 68 | 66.03 | +0.00082 | +0.00074 |
+| 2015-03-31 | 60 | 59 | 18 | 20.14 | −0.00138 | −0.00131 |
+| 2015-04-01 | 23 | 21 | 12 | 9.06 | −0.01862 | −0.01710 |
+| 2015-04-07 | 15 | 13 | 8 | 8.80 | −0.00054 | −0.00058 |
+| 2015-04-10 | 71 | 67 | 20 | 18.05 | +0.00406 | +0.00347 |
+| 2016-04-12 | 42 | 40 | 8 (earlier 11) | 9.38 (earlier 11.06) | +0.00297 | +0.00053 |
+| 2016-04-24 | 7 | 6 | 4 | 3.95 | +0.00690 (not scored) | +0.00633 |
+| 2016-05-12 | 19 | 18 | 3 | 5.24 | +0.01369 | +0.01188 |
+| 2016-05-13 | 17 | 15 | 8 | 5.53 | −0.01389 | −0.01228 |
 
-One tag dominates. sw061b (2015-03-02) has 377 of the 955 events and 167 of the 374
-steady-cue events. Without it the hazard ratio is 0.96. The leave-one-date-out
-coefficients range from −0.110 to −0.040, so every refit stays below zero. Per-tag
+One tag dominates. sw061b (2015-03-02) has 377 of the 955 events and 167 of the 371
+steady-cue events. Without it the hazard ratio is 0.95 (earlier 0.96). The
+leave-one-date-out coefficients range from −0.120 to −0.056 (earlier −0.110 to −0.040),
+so every refit stays below zero. Per-tag
 counts are in the scorer output.
 
 ## Sensitivity and placebo (not used for the verdict)
 
 | Variant | HR steady | s = 1 at event / E_s |
 | --- | ---: | ---: |
-| edge 0.05 ms | 0.951 | 284 / 273.95 |
-| edge 0.20 ms | 0.918 | 463 / 442.82 |
-| cue window 2 s instead of 5 s | 0.796 | 80 / 101.78 |
-| codas overlapping a wearer coda treated as unrated (670 rows) | 0.724 | 147 / 165.25 |
-| without sw061b | 0.961 | 207 / 197.60 |
-| future placebo: steady coda ending in (t, t + 5] | 1.007 (earlier version 1.005) | 417 / 366.73 (earlier 418 / 367.47) |
+| edge 0.05 ms | 0.943 (earlier 0.951) | 281 / 272.28 (earlier 284 / 273.95) |
+| edge 0.20 ms | 0.910 (earlier 0.918) | 460 / 441.14 (earlier 463 / 442.82) |
+| cue window 2 s instead of 5 s | 0.794 (earlier 0.796) | 80 / 101.78 |
+| codas overlapping a wearer coda treated as unrated (670 rows) | 0.725 (earlier 0.724) | 147 / 165.25 |
+| without sw061b | 0.946 (earlier 0.961) | 204 / 195.92 (earlier 207 / 197.60) |
+| future placebo: steady coda ending in (t, t + 5] | 1.001 (earlier 1.007; first draft 1.005) | 414 / 364.91 (earlier 417 / 366.73; first draft 418 / 367.47) |
 
 None of the cue variants goes in the predicted direction. Two variants lean the other way. In the
 first 2 s after a steady coda the wearer started less often (HR 0.80), and so it did
@@ -195,6 +238,7 @@ angle rather than a pulse-quality proxy.
 ```sh
 python3 -I experiments/ipi_clarity.py --test
 python3 -I experiments/ipi_clarity.py "$D" --permutations 499 --procs 3
+python3 -I experiments/ipi_clarity.py "$D" --permutations 499 --procs 3 --earlier   # earlier version
 python3 -I experiments/ipi_clarity_check.py "$D" --permutations 499
 ```
 

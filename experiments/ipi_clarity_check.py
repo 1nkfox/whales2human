@@ -24,6 +24,7 @@ CUE = F(5)
 HORIZON = F(60)
 BLOCK = F(10)
 LAM = 1.0
+MISSING = F(65535)        # S19A missing-value code for IPIs (#71): unrated (post hoc fix)
 
 
 # ---------------------------------------------------------------- CSV
@@ -134,7 +135,7 @@ def make_row(line, d):
     else:
         r.end = None
         r.reach = times[-1]
-    r.rated = r.n >= 3 and all(v > 0 for v in ip)
+    r.rated = r.n >= 3 and all(v > 0 and v != MISSING for v in ip)
     r.iprange = (max(ip) - min(ip)) if r.rated else None
     r.flag = False
     r.cluster = None
@@ -789,6 +790,8 @@ def selftest():
         d["ICI%d" % k] = "0.1" if k <= 2 else "0.0"
     rr = make_row(2, d)
     assert rr.complete and rr.end == F("1.2") and not rr.rated
+    d["IPI2"] = "65535.0"
+    assert not make_row(2, d).rated
     # Newton vs grid
     rng = random.Random(1)
     mat = []
