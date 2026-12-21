@@ -96,3 +96,13 @@ times and counts, no mixture scores. Later data retrieval in progress.
   A pulse distance and signed balance among discordant decisions.
   The onset separation is constructed, never learned from a future
   mark. If too few pairs survive, retain that coverage result.
+
+## Before transfer scoring
+
+Ten development pairs provided 249 targets. Miss rates 8.784% vs
+3.343%, difference +5.441 points. Sign tail 17/1024. At half gain
+the difference was −.031 points. Keep the 10-point requirement and
+all masks. The catalogue locator uses nominal UTC seconds from filenames.
+One later header used WAVE_FORMAT_EXTENSIBLE. The intake stopped,
+then checked for the PCM subtype and the same 24-bit layout before
+continuing. No later mixture or detection counts seen yet.
