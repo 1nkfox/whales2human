@@ -68,7 +68,7 @@ def contested(calls):
             if u - t <= 2*MS and i != j for row in (i, j)}
 
 
-def match(left, right, strict=False):
+def match(left, right, strict=False, parent=False):
     """Keep #297's matching rule. Test interference before any role restriction."""
     candidates = [Link(a, b) for a, b in product(left, right)
                   if len(a.gaps) == len(b.gaps) >= (3 if strict else 2)
@@ -84,9 +84,17 @@ def match(left, right, strict=False):
         counts = Counter(c.row for x in near for c in x)
         unique = [x for x in near if all(counts[c.row] == 1 for c in x)]
         clean = [x for x in unique if all(c.row not in bad for c in x)]
+        if parent:
+            directed = [x for x in clean if x.a.own != x.b.own]
+            lo = min(x.t for x in directed) - 600*SECOND
+            hi = max(x.t for x in directed) + 600*SECOND
+            clean = directed + [x for x in unique if not (x.a.own or x.b.own)
+                                and lo <= x.t <= hi]
         return sorted(clean, key=lambda x: x.t), len(near), len(unique)
 
     links, near, unique = window(0)
+    if parent:
+        return links, None
     return links, (len(candidates), near, unique, len(links),
                    len(window(-30)[0]), len(window(30)[0]))
 
@@ -113,7 +121,7 @@ def envelope(links, rate=50, use_median=False, reset=False, shift=0):
         if excess > best:
             best, witness = excess, f"{i} vs {j}"
         if gap > 6*MS:  # two times (1 ms mark error + 3 m / 1500 m/s)
-            critical = max(critical, (gap-6*MS)*PPM/(u-t) if u > t else float("inf"))
+            critical = max(critical, Fraction((gap-6*MS)*PPM, u-t) if u > t else float("inf"))
     # Explicit feasible clock. Twice its offset in the same scaled units.
     for t, d, k, _ in points:
         clock = max(2*e*PPM - best - 2*rate*abs(u-t) for u, e, h, _ in points if k == h)
@@ -130,7 +138,7 @@ def score(links, **kwargs):
     return metres(envelope(links, **kwargs)) if len(links) >= 2 else None
 
 
-def straight(links):
+def straight(links, allowance=1):
     """Post hoc constant-rate sensitivity, rounding residual up to one tick."""
     pairs = [(b.t-a.t, b.d-a.d) for a, b in combinations(links, 2)]
 
@@ -153,7 +161,7 @@ def straight(links):
             hi = mid
         else:
             lo = mid
-    return 1500*max(0, hi-MS)/SECOND
+    return 1500*max(0, hi-allowance*MS)/SECOND
 
 
 def overlaps(x, y):
@@ -205,6 +213,11 @@ def report(tags, details):
         print("  straight full and same deletion", straight(links),
               straight([x for x in links if x.label != min(drops)[1]]))
         primary[a[:3]] = min(drops)[0]
+        if a[:3] in ("090", "119"):
+            union, _ = match(tags[a], tags[b], parent=True)
+            print("  parent union", len(union), "flexible and straight, each 0/1 ms",
+                  *(metres(envelope(union), e) for e in (0, 1)),
+                  *(straight(union, e) for e in (0, 1)))
         recs = sorted({c.rec for x in links for c in x})
         values = []
         for rec in recs:

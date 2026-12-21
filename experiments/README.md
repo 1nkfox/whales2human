@@ -4229,3 +4229,22 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Receiver separation
+
+[T-297 sensitivity](../theories/failed/receiver-bound.md) uses Python
+3.11+ and the standard library. From the root, with a directory outside
+the checkout, obtain the [S01](../SOURCES.md#s01-dominica-dialogues)
+dialogue file. The script checks [the parent hash](pair-range.sha256).
+
+~~~sh
+D="$(mktemp -d)"
+mkdir -p "$D/S01"
+curl -fsSL https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/receiver_bound.py "$D" --details
+~~~
+
+Expect 5, 157, 56, 74 and 9 retained links by tag code. The 090 and 119
+minima are 0.14562375 and 2.156475 m. Both miss the 3 m criterion.
+Details list every deletion with its limiting S01 row numbers and each
+recording omission. The straight and parent-union lines are post hoc.
