@@ -361,9 +361,46 @@ def competing(r, rows):
                if q.focal != r.focal for u in q.clicks)
 
 
+def tails(calls, rows, sample, similarity):
+    """Do a and b both resemble the incoming call more than the return?"""
+    groups = []
+    for r in calls:
+        clean = []
+        for t in r.clicks[2:]:
+            if any(abs(t-u) <= 15*MS for other in rows if other != r for u in other.clicks):
+                continue
+            x = sample(r, t)
+            if x is not None:
+                clean.append(x)
+        groups.append(clean)
+    n = list(map(len, groups))
+    label, scores = "short", []
+    if min(n) >= 2:
+        scores = [np.median([similarity(x, y) for x in ref for y in candidate])
+                  for ref in groups[:2] for candidate in groups[2:]]
+        delta = np.array(scores[1::2])-scores[::2]
+        label = "c" if min(delta) > 0 else "A" if max(delta) < 0 else "split"
+    print("tail", calls[0].rec, [r.line for r in calls], n, label,
+          "aA ac bA bc", np.round(scores, 4).tolist())
+    return label
+
+
+def margins(blocks, cases):
+    observed = Counter()
+    for s in flatten(blocks):
+        if s.event:
+            for cue in s.cues:
+                gap = s.c.start-cue.clicks[1]
+                observed["c first" if gap < 0 else "tie" if gap == 0 else "A2 first"] += 1
+                observed["within 15"] += abs(gap) <= 15*MS
+                if cases:
+                    print("c1-A2 ms", s.c.rec, cue.line, s.c.line, gap/MS)
+    return observed
+
+
 def stereo(root, raw, blocks, rows):
     """Post hoc lag comparison. The waveform of c is an audit only."""
-    from join_audio import FS, clip_order, get_clip, lag, snippet
+    from join_audio import FS, clip_order, get_clip, lag, similarity, snippet
     from scipy import signal
 
     mapping = clip_order(raw)
@@ -373,22 +410,27 @@ def stereo(root, raw, blocks, rows):
     filt = signal.butter(4, (2000, 45000), "bandpass", fs=FS, output="sos")
     clips, delays, counts = {}, {}, Counter()
 
+    def pulse(r, t):
+        k = round(FS*(.5+(t-r.start)/S))
+        z = clips[r][k-1800:k+1800]
+        wave = signal.sosfiltfilt(filt, z, axis=0)
+        # snippet uses the 500 ms crop origin. Center the local 30 ms window.
+        short, shift = snippet(wave, 1800/FS - .5)
+        span = z[1740+shift:1860+shift]
+        power = np.sum(wave**2, axis=1)
+        if span.min() <= -32768 or span.max() >= 32767:
+            return None, "clip"
+        if power[1800+shift] < 16*np.median(power) or not power[1800+shift]:
+            return None, "weak"
+        return short, ""
+
     def measure(r):
-        x = get_clip(root, mapping[r.line], raw[r.line-2], digests)
-        clips[r] = x
+        clips[r] = get_clip(root, mapping[r.line], raw[r.line-2], digests)
         values = []
         for t in r.clicks[:2]:
-            k = round(FS*(.5+(t-r.start)/S))
-            z = x[k-1800:k+1800]
-            wave = signal.sosfiltfilt(filt, z, axis=0)
-            # snippet uses the 500 ms crop origin. This local window starts 15 ms earlier.
-            short, shift = snippet(wave, 1800/FS - .5)
-            span = z[1740+shift:1860+shift]
-            power = np.sum(wave**2, axis=1)
-            if span.min() <= -32768 or span.max() >= 32767:
-                return "clip"
-            if power[1800+shift] < 16*np.median(power) or not power[1800+shift]:
-                return "weak"
+            short, flag = pulse(r, t)
+            if flag:
+                return flag
             values.append(lag(short))
         if competing(r, rows):
             return "near"
@@ -439,10 +481,12 @@ def stereo(root, raw, blocks, rows):
                   "hit ready", int(s.event), ready, "a b A c us",
                   [v if isinstance(v, str) else np.round(v, 3).tolist() for v in (a, b, x, y)],
                   "stable separate same swap", earlier, separate, same, swap)
+            label = tails(calls, rows, lambda r, t: pulse(r, t)[0], similarity)
+            counts[int(s.event), "tail "+label] += 1
     print("stereo (hit, status)", dict(counts))
 
 
-def sound(root, blocks, books):
+def sound(root, blocks, books, pulses):
     """T-108 waveform test, additionally rejecting full-scale snippets."""
     import soundfile as sf
     from scipy import ndimage, signal
@@ -509,6 +553,19 @@ def sound(root, blocks, books):
                 prior[int(hit), "ready"] += bool(ready)
                 prior[int(hit), "prior"] += bool(ready and status == "pass")
                 prior[int(hit), "both"] += bool(ready and status == verdict == "pass")
+                label = tails((s.a, s.b, cue, c), books[rec], lambda r, t: pulse(f, t)[0], match)
+                prior[int(hit), "tail "+label] += 1
+                u, x, y = [pulses.get((rec, r.line)) for r in (s.b, cue, c)]
+                if None in (u, x, y):
+                    label = "missing"
+                elif min(abs(x-y), abs(u-x))*10 > 1 and abs(u-y)*20 <= 1:
+                    label = "c"
+                elif min(abs(x-y), abs(u-y))*10 > 1 and abs(u-x)*20 <= 1:
+                    label = "A"
+                else:
+                    label = "unclear"
+                prior[int(hit), "spacing "+label] += 1
+                print("May IPI b A c", rec, s.b.line, cue.line, c.line, u, x, y, label)
     print("waveform (hit, status)", dict(counts))
     print("prior waveform (hit, status)", dict(prior))
 
@@ -532,7 +589,7 @@ def main(args):
     if args.may:
         from join_may import sheets
 
-        books, blocked, _ = sheets(args.root)
+        books, blocked, pulses = sheets(args.root)
         for rec, rows in books.items():
             test.setdefault(rec[2:5], []).extend(
                 windows(rows, blocked[rec], lambda t: (), {}, None))
@@ -540,12 +597,14 @@ def main(args):
         fit_panel(dev, test, 10, args.cases, True)
         for day, blocks in test.items():
             print(day)
-            sound(args.root, blocks, books)
+            print("Order", margins(blocks, args.cases))
+            sound(args.root, blocks, books, pulses)
         return
 
     if not args.later:
         test = dev
     print("Source totals", dict(checks))
+    print("Order", sum((margins(parts, args.cases) for parts in test.values()), Counter()))
     print("History and motion")
     fit_panel(dev, test, 13, args.cases, True)
     print("Without motion")
