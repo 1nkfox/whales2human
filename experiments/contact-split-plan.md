@@ -176,3 +176,8 @@ confirmed the fixed rule lost to firmer persistence by .008354 to
 1520 and 1730. For a direct incremental comparison also apply the
 unchanged sex adjustment on top of firmer persistence, clipping to
 [0, 1]. This is a sensitivity analysis of the same 49 opportunities.
+
+[Incremental check](https://github.com/Waland2/whales2human/commit/08e9bff5aa22e30c324795afa2a74c996758dc1f)
+gave .092562 → .090946, reversed for latest frames and short lead.
+Keep the inconclusive verdict. See the [report](../theories/current/contact-split.md)
+and [verification](README.md#t-550-contact-by-sex).
