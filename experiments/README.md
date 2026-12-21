@@ -4229,3 +4229,38 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Four timing patterns across regions
+
+[T-923 plan](trio-shape-plan.md) · [Report](../theories/failed/trio-shape.md)
+
+Set D to the original [DominicaCodas CSV](../SOURCES.md#s01-dominica-dialogues),
+P to [Pacific v2](../SOURCES.md#s02-pacific-codas), M to the
+[Mediterranean analysis CSV](../SOURCES.md#s782m-mediterranean-dialects)
+and G to [Galápagos](../SOURCES.md#s03-galapagos-codas).
+F and H must be two new private TSV paths outside Git.
+Both readers check SHA-256. Tested with Python 3.14 and NumPy 2.5.5.
+
+```sh
+python3 -IB experiments/trio_shape.py "$D" "$P" "$M" "$G" "$F"
+python3 -IB experiments/trio_shape_check.py "$D" "$P" "$M" "$G" "$F"
+python3 -IB experiments/trio_shape.py "$D" "$P" "$M" "$G" "$H" --floor
+python3 -IB experiments/trio_shape_check.py "$D" "$P" "$M" "$G" "$H" --floor
+```
+
+The first run keeps 559, 4,108, 253 and 84 calls. The second keeps
+554, 4,075, 253 and 84. Each panel row after the support flag gives
+the standardized cue slope and six losses, in order, quadratic base,
+added cue, training constant, rotated cue, linear base and linear with
+cue. Gain lines give mean, 95% resampling limits, omission extrema
+and dates won. Misses give line, date, target and the losses with
+cue and constant. Use `--dates` on the first script with a fresh
+private path for date scores.
+
+The TSV files hold 21,364 and 21,212 prediction rows. The check
+uses column offsets, exact fractions, a QR fit in original units
+and explicit within-day reassignment. It compares row identifiers,
+target and first four forecasts, and prints slopes, all six
+date-weighted losses and three omission minima. For example, the
+first Pacific-trained Mediterranean compression test gives .084978
+with cue against .080606 without.
