@@ -52,6 +52,7 @@ def match(x, y, k, radius=np.inf):
     b, iy = windows(y)
     if a is None or b is None:
         return (0, 0)
+
     def features(w):
         # Include the allowed offset in the search to avoid expanding
         # thousands of candidates hours away on dense click lists.
@@ -59,6 +60,7 @@ def match(x, y, k, radius=np.inf):
         if not np.isfinite(radius):
             return gaps
         return np.column_stack((gaps, w[:, 0]*.002/(radius+.002)))
+
     tree = cKDTree(features(b))
     raw, aligned = set(), set()
     for i in range(0, len(a), 512):
@@ -110,7 +112,7 @@ def link(data, decisions):
     # The earlier intervals overlap. Express their union on the 215a clock.
     assert len(decisions) and np.ptp(decisions) < 60
     lo, hi = min(decisions)-180, max(decisions)-120
-    print('decision spread, earlier union length', np.ptp(decisions), hi-lo)
+    print('decision spread, earlier union length', round(np.ptp(decisions), 4), round(hi-lo, 4))
 
     def separation(a, b):
         return max(0, lo-b, a-hi)
@@ -167,10 +169,41 @@ def link(data, decisions):
         print('228 fixed', gap, match(x, y, 10, 60.))
 
 
+def clock(x, y):
+    def ordinary(t):
+        w = np.lib.stride_tricks.sliding_window_view(t, 10)
+        gaps = np.diff(w, axis=1)
+        return np.flatnonzero(((gaps > .2+1e-9) & (gaps <= 2.5+1e-9)).all(axis=1)), w
+    i, a = ordinary(x)
+    j, b = ordinary(y)
+    tree = cKDTree(np.diff(b[j], axis=1))
+    hits = tree.query_ball_point(np.diff(a[i], axis=1), .002000001, p=np.inf)
+    ranges = []
+    used = set()
+    disjoint = 0
+    for start, nodes in zip(i, hits):
+        for end in sorted(j[nodes]):
+            diff = a[start]-b[end]
+            low, high = max(diff)-.002, min(diff)+.002
+            if low > high+1e-9:
+                continue
+            ranges.append((low, high))
+            clicks = {(0, start+k) for k in range(10)} | {(1, end+k) for k in range(10)}
+            if used.isdisjoint(clicks):
+                disjoint += 1
+                used.update(clicks)
+    if not ranges:
+        return (0, 0)
+    return (len(ranges), disjoint, round(float(min(l for l, _ in ranges)), 4),
+            round(float(max(h for _, h in ranges)), 4), int(sum(l > 60 or h < -60 for l, h in ranges)))
+
+
 def anchored(data, offsets):
     clocks = {**offsets, 'sw18_140': 2093.46, 'sw21_215': 13570.05}
     for key, lag in clocks.items():
         a, b = sorted(tag for tag in data if tag[:-1] == key)
+        t = data[b][0]+lag
+        print('ordinary', key, clock(data[a][0], t), clock(data[a][0], t[0]+t[-1]-t[::-1]))
         x = trains(data[a][0], .1)
         y = trains(data[b][0]+lag, .1)
         reverse = [t[0]+t[-1]-t[::-1] for t in y]
