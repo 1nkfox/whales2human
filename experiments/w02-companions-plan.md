@@ -23,4 +23,4 @@ This page copies, unchanged in substance, the H8 test and its skeptic checks as 
 ## Added after all results above (post hoc, not planned)
 
 - **D1 · date split.** Repeat H8 separately before and from 1 April 2015, the boundary of the [F04](../theories/failed/dive-state.md) holdout, which failed on the later dates.
-- **D2 · the companion's own movement.** On days with two tagged whales, find companion calls that are the other wearer's own annotated calls (within 0.2 s) and score them by that whale's own state. This separates "the companion calls regularly because it is itself descending" from "the companion calls regularly while the wearer descends."
+- **D2 · the companion's own movement.** On days with two tagged whales, find companion calls that are the other wearer's own annotated calls (within 0.2 s) and score them by that whale's own state. *Corrected after review: the first version matched days on a partial code and found 7 cross-date pairs; with the same date required there are none.* This was meant to separate "the companion calls regularly because it is itself descending" from "the companion calls regularly while the wearer descends."

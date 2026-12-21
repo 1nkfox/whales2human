@@ -49,7 +49,7 @@ def wearer_calls(rows, tags_dir):
     import numpy as np
     carriers = {}
     for c in rows:
-        if c["Whale"] == "1": carriers.setdefault(round(float(c["TsTo"]), 1), set()).add(c["REC"][:6])
+        if c["Whale"] == "1": carriers.setdefault((c["REC"], round(float(c["TsTo"]), 1)), set()).add(c["REC"][:6])
     out = []
     for name in TAGS:
         tag = "sw" + name[5:]
@@ -57,7 +57,7 @@ def wearer_calls(rows, tags_dir):
         for c in rows:
             # one tag wearer per call: drop calls attributed to two carriers at the same time
             if c["Whale"] != "1" or c["REC"][:6] != tag or int(c["nClicks"]) < 5: continue
-            if len(carriers.get(round(float(c["TsTo"]), 1), ())) != 1: continue
+            if len(carriers.get((c["REC"], round(float(c["TsTo"]), 1)), ())) != 1: continue
             t = float(c["TsTo"]); i = round(t * 10)
             if i - 60 < 4 or i >= len(depth): continue
             sp = float((depth[i - 10] - depth[i - 60]) / 5); p = float(np.nanmean(pitch[i - 50:i]))
@@ -83,7 +83,7 @@ def companion_rows(rows, wear, states=("desc", "level"), drop_near=None):
             if drop_near and any(abs(to - x) < drop_near for x in wear_t.get(w["rec"], [])): continue
             key = (w["rec"], k)
             if key not in best or dt < best[key][0]:
-                best[key] = (dt, {"tag": w["tag"], "name": w["name"], "st": st, "reg": is_regular(o)})
+                best[key] = (dt, {"tag": w["tag"], "name": w["name"], "st": st, "reg": is_regular(o), "anchor": (w["rec"], w["t"])})
     return [v[1] for v in best.values()]
 
 
@@ -151,8 +151,19 @@ def main():
         d, k, p = perm(sub, P, rnd)
         print("D1  %-18s %+.3f over %d tags, p = %.4f" % (lab, d, k, p))
 
+    # R1 (review of PR 539): companion calls share wearer anchors, so report anchors and two cluster-level checks.
+    for st in ("desc", "level"):
+        print("R1  %-5s %4d companion calls on %3d distinct wearer calls" % (st, sum(x["st"] == st for x in o), len({x["anchor"] for x in o if x["st"] == st})))
+    by = {}
+    for x in o: by.setdefault(x["tag"], {}).setdefault(x["st"], {}).setdefault(x["anchor"], []).append(x["reg"])
+    dd = [sum(sum(v) / len(v) for v in s_["desc"].values()) / len(s_["desc"]) - sum(sum(v) / len(v) for v in s_["level"].values()) / len(s_["level"]) for t, s_ in by.items() if t in tags]
+    print("R1  each wearer call weighted equally: %+.3f over %d tags" % (sum(dd) / len(dd), len(dd)))
+    tagd = [diff([x for x in o if x["tag"] == t])[0] for t in tags]
+    flips = [sum(d * (1 if (m >> i) & 1 else -1) for i, d in enumerate(tagd)) / len(tagd) for m in range(2 ** len(tagd))]
+    print("R1  exact sign flip of the %d tag contrasts: %d of %d, p = %.4f" % (len(tagd), sum(abs(f) >= abs(sum(tagd) / len(tagd)) - 1e-12 for f in flips), len(flips), sum(abs(f) >= abs(sum(tagd) / len(tagd)) - 1e-12 for f in flips) / len(flips)))
+
     pr = paired(rows, a.tags, wear)
-    print("D2  companion calls that match the other tag wearer's own calls: %d" % len(pr))
+    print("D2  companion calls that match another tag wearer's own calls on the same date: %d" % len(pr))
     for w_st in ("desc", "level"):
         for o_st in ("desc", "level", None):
             s_ = [x for x in pr if x["wear"] == w_st and x["own"] == o_st]
@@ -180,7 +191,7 @@ def paired(rows, tags_dir, wear):
             to = float(o["TsTo"])
             if abs(to - w["t"]) > 60: continue
             for tag, (depth, pitch) in series.items():
-                if tag == w["tag"] or tag[2:4] != w["tag"][2:4] or not any(abs(to - x) < .2 for x in wt.get(tag, [])): continue
+                if tag == w["tag"] or tag[2:5] != w["tag"][2:5] or not any(abs(to - x) < .2 for x in wt.get(tag, [])): continue
                 i = round(to * 10)
                 if i - 60 < 4 or i >= len(depth): continue
                 sp = float((depth[i - 10] - depth[i - 60]) / 5); p = float(np.nanmean(pitch[i - 50:i]))
