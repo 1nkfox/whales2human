@@ -75,8 +75,11 @@ maintainer's request in #135. It is not in the frozen plan.
   only B's own codas can be blocked.
 - **3 events were blocked, all on 2015-03-31 (090b)**: S01 rows 2382, 2384
   and 2549, with header = row 1. 494 events became 491. On 119b the 37
-  flagged codas are all in recordings with no other role, so they had already
-  been excluded as `no_caller` and none of its 7 events changed. None of the
+  flagged codas are all in recordings with no other-role coda, so none could
+  enter an event and none of its 7 events changed. In the scorer's order of
+  reasons they had already been excluded as 5 `first`, 5 `no_next` and 27
+  `no_caller`. (On 090b, the other 5 flagged rows were 2 `first`, 2
+  `no_next` and 1 `no_caller`.) None of the
   three blocked events had a future-cue period, so the placebo set is
   unchanged at 421.
 
@@ -174,9 +177,11 @@ Every coda is accounted for. Reasons are checked in the order of the plan.
   period out of range. The duplicate screen does not apply to S05, which
   has no tags.
 
-A missing next coda is **unknown** and abstains (83 S01 events). It is
-never coded as silence. A caller is required to have *annotated*
-finished codas. A recording stretch without annotated calls from
+A missing next coda is **unknown** and abstains (66 S01 B codas with no
+later annotated B coda in the recording). It is never coded as silence.
+Separately, 17 S01 B codas had an observed next B coda more than 30 s
+later. They are excluded by the outcome definition (T ≤ 30 s), not as
+missing. A caller is required to have *annotated* finished codas. A recording stretch without annotated calls from
 another role gives no cue and no event. It is not treated as evidence
 that the other whale was quiet.
 
