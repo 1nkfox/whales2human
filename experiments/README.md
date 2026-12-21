@@ -1773,7 +1773,11 @@ absolute errors for gap two, capped, nearest, own and updated,
 then saving and monotone ceiling. Reverse gives opposite saving
 and ceiling, both directions by case and own gain over nearest.
 Repeat gives the double own error score, its loss minus updated
-loss and total primary saving. Controls gives sign tail counts,
+loss and total primary saving. In the full log, type-check gives the
+B line, source line (B, A, previous B in order), S19A label and
+gap range in ms. Expect fifteen 5R3 rows. Own-only gives the post hoc
+weight, clip and date-averaged error in ms, including 21.2434632
+later for weight .5 and clip 40. Controls gives sign tail counts,
 recordings, movable groups, rotation tail counts and mean shifted
 loss. Check 297, 48, 56 scored cases and ceilings .097620, 3.720143,
 1.394529 ms. The second program checks both directions from scratch.

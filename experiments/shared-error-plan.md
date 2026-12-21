@@ -114,3 +114,23 @@ with applying a second copy of the previous wearer adjustment rather
 than using any A. This is a post hoc bias check. Also report the
 ceiling without sw103a, recut rotations there and report the offered
 gain in the raw number of milliseconds on each omitted date.
+
+## Clarifications and checks after independent review
+
+At [b590a967](https://github.com/vezmenov/whales2human/commit/b590a967),
+a competing mark counts only if it has arrived by B3, even if a
+later one is within 2 ms. S19A is read through the first nonpositive
+gap or the available columns, whichever comes first. Line 396
+declares 54 clicks. Only 40 gap columns exist, and gap 40 is zero.
+The available prefix suffices for the first five marks. Line 156
+stops at gap one and cannot qualify as a cue. Its start stays
+visible so it cannot be replaced by an older cue.
+
+[@siriusfreak's review](https://github.com/DenisSergeevitch/whales2human/pull/460#pullrequestreview-6435166594)
+identified the slow 5R3 labels. I checked the source rows and tried
+the suggested wider own-error clips from the saved cases. Add
+reproducible retrospective diagnostics for all three roles on
+sw103a, a 40 ms cap at weights 1/4 and 1/2, and the original 20 ms
+cap at weights 3/4 and 1. Retain the same 20 ms forecast floor.
+These checks and repeating the previous correction are post hoc.
+No change to the original forecasts.

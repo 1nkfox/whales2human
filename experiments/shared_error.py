@@ -205,6 +205,9 @@ def report(label, rows, test=False):
           (w@opposite, ceiling(-cue, y-base, w), gain.mean(), opposite.mean(), w@(errors[2]-errors[3]))))
     repeat = abs(np.maximum(0, base+np.clip(own/4, -20, 20))-y)
     print('repeat', label, f'{w@repeat:.7f}', f'{w@(repeat-errors[4]):.7f}', f'{gain.sum():.7f}')
+    for factor, bound in ((.25, 40), (.5, 40), (.75, 20), (1, 20)):
+        alone = np.maximum(20, nearest+np.clip(factor*own, -bound, bound))
+        print('own-only', label, factor, bound, f'{w@abs(alone-y):.7f}')
     by = [sum(w[i]*gain[i] for i, r in enumerate(rows) if r[0] == d) for d in days]
     flips = sum(sum(i*j for i, j in zip(by, signs)) >= sum(by)-1e-10
                 for signs in product([-1, 1], repeat=len(days)))
@@ -221,10 +224,26 @@ def report(label, rows, test=False):
           1+int(sum(losses <= errors[4]@w+1e-10)), 1000, f'{losses.mean():.7f}')
 
 
+def review(root, rows):
+    # Labels and complete gaps are diagnostic only. Never feed them to fit or choose.
+    with checked(root, 'dswp-2014-2016-retagged-maor-2025.csv').open() as f:
+        source = dict(enumerate(csv.DictReader(f), 2))
+    for day, _, b, a, prev, *_ in rows:
+        if day == '103':
+            for line in (b, a, prev):
+                r = source[line]
+                assert r['nClicks']=='5'
+                g = [ns(r[f'ICI{k}'])/MS for k in range(1, 5)]
+                print('type-check', b, line, r['guy_coda_type'], min(g), max(g))
+
+
 def main(root, later):
     train = training(root)
     panels = defaultdict(list)
-    for day, group in sorted(load(root, later).items()):
+    pool = load(root, later)
+    assert len(next(c.t for c in pool['061'] if c.line == 156)) == 1
+    assert len(next(c.t for c in pool['061'] if c.line == 396)) == 40
+    for day, group in sorted(pool.items()):
         month = day in ('140', '143')
         panel = 'May' if month else ('dev' if day in DEV else 'later')
         tag = DEV.get(day, min(c.rec[2:6] for c in group if c.b))
@@ -247,6 +266,8 @@ def main(root, later):
                     panels[panel].append(row)
         print('flow', panel, day, cap, dict(counts))
     for label, rows in panels.items():
+        if label == 'later':
+            review(root, rows)
         report(label, rows, True)
         report(label+'-clean', [r for r in rows if not r[5]])
         report(label+'-ipi', [r for r in rows if not r[5] and r[6] >= .2-1e-10])

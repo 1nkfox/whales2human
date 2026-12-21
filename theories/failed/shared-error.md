@@ -9,8 +9,9 @@ opening and own recent timing predicted the next two gaps better than
 adding another voice's timing error on the seven development dates
 and both May dates. On the other six scored dates, adding the voice
 appeared to save **3.21 ms**. All of that saving came from five calls
-on one date. The wearer's own earlier errors gave exactly the same
-five adjustments.
+on one date. The model badly underestimated a slow five-click type
+there. Adding A let the forecast rise by another 20 ms, the same
+amount every time. This does not identify a shared timing change.
 
 ## What was predictable at click three?
 
@@ -87,15 +88,37 @@ This ceiling applies to this baseline, information and weighting only.
 | 20 May 2018 | 43 | −1.521 | 23 May 2018 | 13 | −1.101 |
 
 On **12 April 2016**, S19A B lines 3123, 3128, 3208, 3212 and
-3216, the forecasts were far too short. Both the preceding wearer
-and A errors exceeded +80 ms in every case. Both corrections hit
-+20 ms. At 3216 the prediction moved from 175.663 to 195.663 ms,
-still well below 282.479. Simply repeating B's second interval
-gave 18.015 ms mean error on that date against 105.323 with A.
-A post hoc check adding the previous wearer correction a second
-time instead of using A gave 13.141, 21.243 and 14.883 ms across
-the three panels, beating the update in all three. No additional
-animal was needed to identify the bias.
+3216 contributed +100.000 ms of the later panel's +96.601 ms
+summed saving. The other 43 together lost 3.399 ms. As
+[@siriusfreak pointed out in review](https://github.com/DenisSergeevitch/whales2human/pull/460#pullrequestreview-6435166594),
+all five B calls, their five A cues and five previous B calls
+are the same slow type. Checking `guy_coda_type` gives 5R3 for
+all 15, with gaps of 244.68–336.88 ms. This label is for diagnosis
+only. The 25-neighbor model predicted just 151.16–160.75 ms for
+the five B openings. Both previous B and A errors were large enough
+to add the maximum 20 ms every time. Rotating A errors inside these
+records cannot break that offset. At 3216 the prediction moved from
+175.663 to 195.663 ms, still well below 282.479. Simply repeating
+B's second interval gave 18.015 ms mean error on that date against
+105.323 with A.
+
+The following **post hoc** checks use only the previous B error
+for the correction, with the same nearest estimate and 20 ms floor.
+They show how the choice of baseline changes the comparison. They
+are not predictions tested on fresh examples.
+
+| Own error weight | Clip, ms | Development MAE | Later MAE | May MAE |
+| ---: | ---: | ---: | ---: | ---: |
+| 1/4 (original) | 20 | 14.136 | 24.722 | 15.964 |
+| 1/4 | 40 | 14.250 | 22.541 | 15.964 |
+| 1/2 | 40 | 13.141 | 21.243 | 14.883 |
+| 3/4 | 20 | 12.013 | 24.669 | 14.715 |
+| 1 | 20 | 11.876 | 24.934 | 14.967 |
+
+Doubling both weight and clip matches applying the own correction
+twice on these cases. It beats the update with A in all three panels.
+A larger weight at the original clip helped on development, but even
+full weight could not remove the large later bias.
 
 In May, sw140b sheet 11 line 13, A raised the forecast from
 207.99 to 225.10 ms when the outcome was 173.98. On the same
@@ -127,8 +150,12 @@ The launch inventory already omits duplicate views. Exclude eight
 nonbinary sheets and sw140b clip 27 and sw143a clip 8. Use one
 record or sheet per prediction. Screen wearer credits against other
 tags that day on both first intervals within 2 ms. Check conflicting
-marks through B3 within 2 ms of used clicks including tied starts.
-The labels and call boundaries are retrospective.
+marks within 2 ms of used clicks including tied starts. A competing
+mark must have arrived by B3, even for the check on B3 itself.
+Read each series up to its first nonpositive gap or last available
+column. Thus line 156 has no usable gap and cannot supply A5. Line
+396 declares 54 clicks but supplies only 39 consecutive positive
+gaps. Its opening remains usable. The labels and call boundaries are retrospective.
 
 | Group | Wearer | Credit | B clash / overlap | No A | A5 absent or late | A clash | Unknown B5 | Scored |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
