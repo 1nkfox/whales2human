@@ -91,3 +91,24 @@ intervals.
   outcomes and misses. Reconstruct the decisive cases separately from
   the workbook and raw audio. Seek synchronized records with same-age
   males and females and independently located sources for replication.
+
+## Implementation decisions before 2005
+
+Compare only roster IDs for disputed credits, over the full date, also
+excluding disputes from history. Anonymous starts in a fragment still
+block adjacency and supply competing marks. Round to nanoseconds.
+For the rotation diagnostic order fragments by group number, then
+onset and key (an index order, not a continuous clock). Rotate
+(c − a)/(a + c) within date and A, including mixed pairs before gating.
+Use equal-date saving over repeat. Delete each whale in either role.
+
+The 2005 mapped file lengths agree with the annotated spans plus one
+second within one sample. As in [T-133](../theories/failed/window-timing.md),
+check the signal separately. Use the largest absolute first difference
+within ±2 ms on channel one. A supported mark must beat ≥19 of 20
+controls at ±15, 30, …, 150 ms and exceed three times their median.
+Count supported prefixes (all five marks) and complete cases (all six).
+Also shift all six by each control offset and compare the peak ranks
+over the same 21 positions. This diagnostic can see the outcome and
+never changes a forecast. Require exact multichannel overlap along
+the path linking the two excerpts to trust their relative clock.
