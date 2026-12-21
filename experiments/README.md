@@ -4229,3 +4229,28 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Two model flags within recording files
+
+[T-840 plan](type-flags-plan.md) · [Report](../theories/current/type-flags.md)
+· [Source](../SOURCES.md#s782m-mediterranean-dialects).
+
+Set F to the [analysed CSV](https://osf.io/download/hvj6k/) and D
+to an existing private folder outside the checkout. Use Python 3.10+
+with the standard library. Tested on CPython 3.14.6. Both scripts
+check the file hash. No manual matching or fitting is needed.
+
+```sh
+python3 -IB experiments/type_flags.py "$F" --details "$D/counts.tsv"
+python3 -IB experiments/type_flags_check.py "$F" "$D/counts.tsv"
+```
+
+The file counts.tsv must be new. Its columns record codanum, clean
+template agreement, the distance-margin flag, full library agreement
+and the number of correct random classifications. Keep this file local.
+Expect 264 matched confidence cells with gain 0.233396 and 3,503
+test rows with filter gain −0.000348. For each area, year and draw
+the PRNG seed is `840-{year}-{area}-{j}` for j from 0 through 198.
+The scripts sample omitted indices in date, file-string and type
+order after sorting each pool on codanum. Both should reproduce
+the same counts on a given Python version.
