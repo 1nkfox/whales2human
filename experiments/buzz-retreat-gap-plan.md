@@ -55,3 +55,31 @@ if A turns back, the gap can open even with B stationary.
    deployment. Check the original prior-motion flag. Respect all
    previous data terms. Proximity, hearing, shared prey and reactions
    already in progress remain unresolved.
+
+## Challenge after the first calculation
+
+Only 2/33 R in Dominica and an estimated 2/12 covered R in Norway
+meet the strict reading. Assigning all nine missing Norwegian R
+either way still gives negative saving with those plot readings.
+Two strict labels differ between the fine and minute readings in the
+common set. Test whether the sign relies on precise plot depths or
+the stationary-B condition. These challenges follow the result.
+
+- Also evaluate R with g ≥10 alone. For each endpoint definition,
+  keep nominal covered readings first. Then treat a covered R as
+  unknown whenever any of the three preselected A time offsets lacks
+  support or its ±5 m depth allowance cannot certify the same label
+  for all offsets. Use the conservative ±10 m bounds on g and h.
+  Leave R itself, both probabilities and the weights fixed. Repeat
+  after treating any R with an A minute intersecting [t,t+60)
+  outside baseline as unknown. Report bounds even if inconclusive.
+- Check the largest possible saving and the largest derivative at
+  zero across these assignments for the original residual update.
+  If even the largest derivative is nonpositive, no positive weight
+  helps that fixed model. Otherwise only judge the specified weight.
+  Enumerate all 512 completions for the primary calculation as a check.
+- Look for a strong counterexample with a marked A and a reduction
+  in the simultaneous gap despite B moving ≥10 m in the forecast
+  direction. Check both the three time offsets with depth allowance
+  and whether B was already on the opposite side of A at t or t+60.
+  No new acoustic fitting or exposure inference.
