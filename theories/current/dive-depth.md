@@ -115,6 +115,18 @@ Of the 4 dives removed by `duplicate in target`, two are on development dates, 0
 
 Earlier version of the "both views" row, before 114a was pinned: −1,996.05 m² and −24.91 m. Every way of re-admitting the one event fails G1 and has the coefficient negative in most folds, so the plan's refutation rule would return **refuted**. The primary stays inconclusive because the plan froze the block. The direction of the effect therefore depends on a single paired dive that the plan excluded for a reason that does not apply to it.
 
+## Exploratory: more codas, shallower dives?
+
+Added after [@siriusfreak](https://github.com/siriusfreak)'s recount. **Exploratory and post hoc**, chosen after the outcome was known, and not a verdict gate. The scorer prints it.
+
+If hearing codas pushed the listener deeper, more codas should go with deeper dives among the 7 cue dives. They do not.
+
+- Non-wearer count against the primary baseline residual: Spearman ρ = **−0.32** (1: +268.0 m, 5: +114.1, 8: −14.4, 14: −186.4, 31: +349.6, 40: +177.1, 173: −374.2). The 173-coda bout was followed by a 137 m dive.
+- The raw count `n_other` in place of `log(1 + n)` has a positive coefficient in **0 of 7** folds. Its pooled gain is +2,265.69 m², because it pulls the 173-coda dive shallower. That is the opposite of the predicted direction. G3 is −1,776.09 m².
+- Counting only codas that ended in the last 1, 5 or 10 min before t0 keeps the same 5 cue dives (114b and four on 061b). Their residual is **−22.28 m**, and the gain is −2,595.41, −2,577.72 or −2,621.90 m². Every window returns `refuted` under the plan's rule. The two cue dives that drop out (085a, +177.1 m, and 061b's 1-coda dive, +268.0 m) had all their codas more than 10 min before t0.
+
+Seven dives cannot show a dose-response in either direction. These checks do show that the positive mean residual does not come from the dives with the most codas or the latest codas.
+
 ## Post hoc: recovered coda ends
 
 This check was added after [@vezmenov](https://github.com/vezmenov)'s review on [#428](https://github.com/DenisSergeevitch/whales2human/pull/428). It is **post hoc**, not in the frozen plan, and not a verdict gate. The frozen rule above stays primary. Of the 14 S19A rows with an unknown end, 11 can be recovered. For those rows, the first n − 1 strictly positive values of `ICI1`–`ICI40` sum to the row's `Duration` within 1e−12 s. Rows 396 (54 clicks), 1637 and 1802 (too few positive gaps) stay unknown. Some recovered gaps are only microseconds long. This checks endpoint arithmetic, not which clicks belong to the coda.

@@ -23,6 +23,7 @@ from pathlib import Path
 
 import numpy as np
 from scipy.io import loadmat
+from scipy.stats import spearmanr
 
 DEV_DATES = ("2014-04-16", "2014-04-24", "2014-04-29", "2015-03-02",
              "2015-03-19", "2015-03-26", "2015-03-31")
@@ -496,6 +497,35 @@ def g3_breakdown(cases, info):
           f"{sum(f['gain'] * f['n'] for f in others) / n:+.2f} m^2")
 
 
+def dose_within_cue(cases, info, rows):
+    """EXPLORATORY, POST HOC (after @siriusfreak's #428 recount): does a larger
+    count go with a deeper dive among the cue dives?"""
+    print("\nPOST HOC REVIEW DIAGNOSTIC 3: coda count within cue dives (exploratory, not a verdict gate)")
+    cue = [q for q in info["preds"] if q["c"]["n_other"] > 0]
+    x = [q["c"]["n_other"] for q in cue]
+    r = [q["c"]["y"] - q["pb"] for q in cue]
+    rho = spearmanr(x, r).statistic
+    print(f"  Spearman rho, non-wearer count vs primary baseline residual on {len(cue)} cue dives: {rho:+.4f}")
+    print("  " + ", ".join(f"{n}: {e:+.1f} m" for n, e in sorted(zip(x, r))))
+    raw = [dict(c, raw=float(c["n_other"])) for c in cases]
+    print(" raw count n_other instead of log(1 + n)")
+    verdict(raw, DEV_DATES, "raw")
+    by_tag = defaultdict(list)
+    for row in rows:
+        by_tag[row["tag"]].append(row)
+    trs = {t: TagRows(v) for t, v in by_tag.items()}
+    for mins in (1, 5, 10):
+        out = []
+        for c in cases:
+            t0 = Fraction(str(c["t0"]))
+            a = t0 - Fraction(str(c["surf_min"])) * 60
+            lo = max(a, t0 - 60 * mins)
+            n = sum(row["focal"] == 0 for row in trs[c["tag"]].ended(lo, t0))
+            out.append(dict(c, wcue=math.log1p(n)))
+        print(f" cue = non-wearer codas ended in the last {mins} min before t0")
+        verdict(out, DEV_DATES, "wcue")
+
+
 # ---------------------------------------------------------------- tests
 
 def synthetic(effect, seed):
@@ -707,6 +737,7 @@ def main():
         verdict(cs, DEV_DATES, cue)
     paired_target_event(allcases, cases, rows, flagged)
     g3_breakdown(cases, info)
+    dose_within_cue(cases, info, rows)
     print("\nPOST HOC SENSITIVITY: recovered coda ends (added after the #428 review; "
           "not a verdict gate, the frozen rule above stays primary)")
     for mode, title in (("gaps", "first n-1 strictly positive ICIs, only where their sum equals Duration"),
