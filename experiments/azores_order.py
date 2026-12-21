@@ -115,3 +115,12 @@ if __name__ == "__main__":
         audit(rgb, **options)
     exact(rgb, False)
     exact(rgb, True)
+    for tag, _, _, A, B in extract(rgb, 130):
+        if tag == "222a":
+            j, = np.flatnonzero(B[:, 0] == 1292)
+            a, b = A.mean(1), B.mean(1)
+            for x in range(B[j, 0], B[j, 1]+1):
+                b[j] = x
+                partner = [A[i].tolist() for i, k in pairs(a, b, 20) if k == j]
+                dist = abs(a-x)
+                print("neighbor", x, partner, "nearest ties", sum(dist == min(dist))-1)
