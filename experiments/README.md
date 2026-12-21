@@ -4240,4 +4240,4 @@ Use [S01](../SOURCES.md#s01-dominica-dialogues). Python 3.12 standard library, p
 python3 -I experiments/unit_order.py "$D/S01/DominicaCodas.csv"
 ```
 
-Ordered and sorted gaps both scored 12/12 held-out units. Gain 0 points, exact tail 36/66. Retire the added-order prediction. Test an independent EC2 collection with non-acoustic labels.
+Ordered and sorted gaps both scored 12/12 held-out units. Gain 0 points, exact tail 37/66. Retire the added-order prediction. Test an independent EC2 collection with non-acoustic labels.

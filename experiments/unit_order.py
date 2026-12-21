@@ -2,6 +2,7 @@
 import csv
 import sys
 from collections import Counter, defaultdict
+from datetime import datetime
 from hashlib import sha256
 from itertools import combinations
 from pathlib import Path
@@ -26,7 +27,9 @@ def read(file):
     counts = Counter()
     with file.open(encoding="utf-8-sig", newline="") as f:
         for x in csv.DictReader(f):
-            u, day, animal = x["Unit"], x["Date"], x["IDN"]
+            u, animal = x["Unit"], x["IDN"]
+            # One day can use both separators, even within the same unit.
+            day = datetime.strptime(x["Date"].replace("-", "/"), "%d/%m/%Y").date()
             assert labels.setdefault(u, x["Clan"]) == x["Clan"]
             dates[u].add(day)
             if animal not in ("", "0"):
