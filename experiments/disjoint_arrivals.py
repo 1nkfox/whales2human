@@ -44,7 +44,7 @@ def collect(root, blocks):
     print("edges unique other eligible", len(edges), len(links), len(others), len(allowed))
     print("collisions on originals", sorted((i, j) for i, j in original
                                             if conflict.intersection((i, j))))
-    return allowed, original, rec, times
+    return allowed, original, rec, times, links
 
 
 def overlap(pair, other, times):
@@ -119,14 +119,42 @@ def measure(k, ws, all_rows, p):
     return errors, upper
 
 
+def alignment(links, refs, times, selected=None):
+    prior = set()
+    for r in refs:
+        eligible = set()
+        for i, j in links:
+            a, b = times[r.i][0]-times[i][0], times[r.j][0]-times[j][0]
+            if 0 < a <= 60 and 0 < b <= 60 and abs(a-b) <= Decimal(".1"):
+                eligible.add((i, j))
+        assert eligible
+        if selected is not None and eligible <= selected:
+            print("all anchors reused", r.i, r.j, sorted(eligible))
+        prior.update(eligible)
+    return prior
+
+
+def needed(k, ws, p, upper):
+    def contrast(i, j):
+        movement = sum(abs(x.a-k.a) + abs(x.b-k.b) for x in (i, j))
+        need = 2*upper/1.5 + 2*p.limit + p.clock*abs(i.a-j.a) + p.travel*movement
+        actual = abs(i.lag-j.lag)
+        return need-actual, k.i, i.i, j.i, actual, need
+    return min(contrast(i, j) for i, j in combinations(ws, 2))
+
+
 def day(blocks, traces, data, name, p, details):
-    allowed, original, rec, times = data
+    allowed, original, rec, times, links = data
     if name == "separate":
         allowed = [q for q in allowed if not any(overlap(q, o, times) for o in original)]
     all_rows = [k for block in blocks for k in block]
     refs = [k for k in all_rows if not k.target]
+    if name == "unused":
+        anchors = alignment(links, refs, times)
+        allowed = [q for q in allowed if q not in anchors]
     unique = set()
     totals = Counter()
+    margins = []
     for n, block in enumerate(blocks, 1):
         used = set()
         ids = {k.i for k in block if k.target}
@@ -141,6 +169,8 @@ def day(blocks, traces, data, name, p, details):
             totals["single"] += len(rows) == 1
             upper = min(base["pair_cap"](r, k, p, True) for r in refs)
             depth, lag, own = floors(k, ws, p)
+            if name == "primary" and len(ws) >= 2:
+                margins.append(needed(k, ws, p, upper))
             before = max(depth, lag)
             totals["beats depth"] += before > own + TOL
             totals["above U"] += before > upper + TOL
@@ -173,12 +203,22 @@ def day(blocks, traces, data, name, p, details):
         joint = [solve(joined, roles(joined, ids, z), p) for z in ("free", "A", "B")]
         print("block", name, n, len(used), *joint)
         unique.update(used)
+    if name == "primary":
+        print("nearest contrast", min(margins))
+        print("at 2279", next(x for x in margins if x[1] == 2279))
+        anchors = alignment(links, refs, times, unique)
+        print("possible prior matches among outside pairs", len(anchors & unique))
+        joined = all_rows + [event(q, times, traces, False) for q in sorted(unique)]
+        ids = {k.i for k in all_rows if k.target}
+        print("common path", len(joined), "free A B shared", *(
+            solve(joined, roles(joined, ids, z), p) for z in ("free", "A", "B", "shared")
+        ))
     print("panel", name, len(unique), "groups", len(components(sorted(unique), times)),
           dict(totals))
 
 
 def fixture():
-    # Two disjoint uncredited lags require over 25 m at k.
+    # Construct a pair for which the test is informative. Durations ignored.
     p = models["primary"]
     k = Event(1, 2, True, 10, 10, 0, 0)
     a = Event(3, 4, True, 9.8, 9.82, 20, 0)
@@ -197,6 +237,6 @@ if __name__ == "__main__":
     fixture()
     blocks, traces = base["prepare"](args.root)
     data = collect(args.root, blocks)
-    for name in ("primary", "no-peer", "separate", "wide", "last"):
+    for name in ("primary", "no-peer", "separate", "wide", "last", "unused"):
         day(blocks, traces, data, name, models["wide" if name == "wide" else "primary"],
             args.details)

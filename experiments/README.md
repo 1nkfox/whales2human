@@ -4258,3 +4258,21 @@ the whole date and nine depth alignments. `--bounds` tests shared
 true lags (.324998 ms minimum error) and prints all separation maxima
 (primary B 3.88242–8.31250 m). `inf` means no upper bound, `None`
 means infeasible. The last two flags run post hoc diagnostics.
+
+The [outside sound check](../theories/current/one-sided-range.md#could-other-sounds-supply-the-missing-distance)
+uses the same three originals and environment. Keep both Python files
+in this directory. From the repository root run
+
+```sh
+"$D/range-env/bin/python" -I experiments/disjoint_arrivals.py "$D" --details > "$D/other-paths.txt"
+grep -E '^(panel|common path|nearest contrast|all anchors)' "$D/other-paths.txt"
+```
+
+Expect 49 extra matches in 46 groups, 13 supported targets and zero
+tighter maxima. Removing possible alignment links leaves 27 matches
+for five targets. The shared 81-link error is .324998 ms. For each
+target the output gives the outside vertical and acoustic floors,
+its own vertical floor and both B ceilings in metres. Positive sign
+excesses in ms would reject an endpoint. Negative infinity means no
+comparison. The deletion lines hold membership fixed. A skipped refit
+there means the original maximum remains attainable by restriction.

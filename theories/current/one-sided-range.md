@@ -9,7 +9,7 @@ T-606 · [#774](https://github.com/DenisSergeevitch/whales2human/pull/774)
 and depth bounds.** Even when we required one clock and one separation
 path across all seven excerpts, every assignment passed the relaxed
 test. We can specify how far apart the tags would have to be to exclude
-B. We do not know that they were that far apart.
+B. We do not know that they were that far apart. [Adding 49 other sounds](#could-other-sounds-supply-the-missing-distance) left the limits unchanged.
 
 ## Why these 15?
 
@@ -180,3 +180,99 @@ measurement is available here. A calibrated receiver array or independent
 position fixes with uncertainty at both arrivals could test that
 inequality. First verify the reference credit. Ruling out B would still
 leave A, another animal and alignment errors.
+
+## Could other sounds supply the missing distance?
+
+**No extra match forced a larger distance than depth already required.**
+We found other usable sounds around 13 of the 15 returns. Two had
+too little evidence. Keeping these new constraints also left every
+original B maximum unchanged. This is a limit of these measurements.
+It does not imply that the receivers were close.
+
+[Plan before this check](https://github.com/weals-theater/whales2human/commit/4b388e298efbb3448d41bbf5797c40b088419d9e)
+· [Code](../../experiments/disjoint_arrivals.py)
+· [Stricter check after the first scores](https://github.com/weals-theater/whales2human/commit/8016f6ef6ab3a9c411cd8253dc183faab88161a5).
+
+Of 179 equal-count matches on the two March 31 tags, 173 were unique
+both ways. Remove all 32 original links and 20 more with a click
+within 2 ms of another row on either recorder. Of the remaining 121,
+50 match an original excerpt pair and fall within 60 s of a target
+on both clocks. Require another surviving link in the same excerpt
+pair within 60 s of that link and within 100 ms of its signed lag.
+This leaves 49, with no missing depth. We ignore their caller labels.
+Uniqueness was checked before removing any rows.
+
+| Outside links used | Distinct links | Uses across targets | Targets with at least two |
+| --- | ---: | ---: | ---: |
+| Primary | 49 | 93 | 13 |
+| No second link required | 50 | 95 | 13 |
+| No overlap in time with original series on either tag | 46 | 87 | 13 |
+| Remove possible prior alignment links and recheck support | 27 | 36 | 5 |
+
+Targets 2147/2435 and 2149/2437 have no primary support and just
+one extra link each without the second-link requirement. Original
+target 2204/2491 and references 2036/2321 and 2203/2490 themselves
+have close clicks on other rows. We kept all 15 original questions
+fixed. Twenty of the 49 outside matches could have helped select
+the original cues. For 2137/2422 and 2219/2506 **every** possible
+preceding alignment link was among the 49. The last row removes
+all such candidates before checking support. These are additional
+measurements on the same recordings, with shared selection.
+
+### Why a difference in delays can set a lower bound
+
+Use target k only as a time point. Leave out its lag constraint,
+its depth and all original reference credits. Let K_ij and M_ij be
+the allowed changes in clock and separation in travel ms, z_i the
+vertical floor in ms, e the allowed error. Any two other sounds
+i,j give a minimum separation at k. Take the maximum over witnesses
+and pairs, in travel ms.
+
+    L = max(0, z_i − M_ik, (|y_i − y_j| − 2e − K_ij − M_ik − M_jk)/2)
+
+Each true lag has magnitude at most the separation at that sound.
+The two separations sum to at most 2D_k + M_ik + M_jk. This gives
+the pair term. It is sharp in the relaxed model. For any d ≥ L set
+D_k = d and D_i = d + M_ik. These satisfy the rate bounds by the
+triangle inequality. At each witness the clock must be in
+[y_i − e − D_i, y_i + e + D_i]. Set each clock to the maximum of
+y_j − e − D_j − K_ij over witnesses j. The pair inequalities place
+it in that interval, and clock changes stay within K. This also
+extends the clock to k. The construction allows physically unrealistic
+paths, just like the original test.
+
+**The acoustic term never forced a positive floor.** The closest
+comparison used 2043/2328 and 2046/2331 around 2045/2330. Their
+lags differed by 0.600 ms. At those time gaps they would need to
+differ by more than 31.137 ms to beat the 7.240 m B ceiling (threshold
+rounded). Propagating depth from the other sounds gave 0.0876 m
+here, below the target's own 0.7012 m. All other outside floors
+were zero. At 2279/2574, nine other sounds still left a gap of
+52.120 ms to the required lag contrast at the closest comparison.
+
+The extra links fell in 46 groups connected by overlapping call spans
+on either recorder. Removing any group from fixed membership can
+only lower L and relax the endpoint tests. The single positive depth
+floor disappears on deleting 2046/2331. Replacing outside onsets with
+last clicks or using wide allowances also removes it. A synthetic
+pair at +20 and −20 ms near a target forces over 25 m, so the
+calculation can detect a contradiction.
+
+### Putting the target back in
+
+Without using any original references, a B credit at k requires
+y_k − y_i ≤ 2r/c + 2e + K_ik + M_ik for each outside sound. For A,
+reverse the sign. Both pass on every supported target, in agreement
+with direct fits. The largest B contrast still fell 4.419 ms short
+of its limit. Including all 32 original links, adding each target's
+outside matches changed no B upper bound by more than 0.000001 m.
+Every supported block still fits either assignment of all its targets.
+
+Finally, put **all 81 linked series on one path**. One set of true
+signed lags again accommodates all 32,768 assignments with .324998 ms
+error against 1 ms allowed. The model still permits touching source
+regions. A separate calculation eliminated the clocks, solved the
+remaining inequalities as shortest paths and recovered the same
+minimum error and a feasible shared solution. It also verified the
+matches, floors and upper bounds. Independent localization at the
+actual arrivals remains necessary to resolve the source from geometry.
