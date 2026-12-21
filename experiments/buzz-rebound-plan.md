@@ -70,3 +70,15 @@ add --test for both pairs and --details for keys, exclusions, forecasts,
 outcomes and individual errors. Count every marked B once. Cross-check
 selection and scores separately. Record changes before scoring. Seek
 paired audio with measured arrival times for any independent test.
+
+## T-440 · before the first score
+
+[Draft #440](https://github.com/DenisSergeevitch/whales2human/pull/440).
+The initial 199a rows show a 110 ms fragment before full bins.
+Use the first full bin starting in [0,500) ms from the audited start
+and require seven more with no gap. Thus four seconds of full bins
+can end just before 4.5 s. Report exact start alignment too.
+Keep all eight bins inside the audit and joint window. Round times to
+milliseconds. For the forecast use summary quality only in a check.
+Report near copies (starts and ends both within 1 s on different tags).
+For timing sensitivity move A alone, including its window check.
