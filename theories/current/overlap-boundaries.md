@@ -328,10 +328,40 @@ Adding the fourth group never changes sides.
 In the affected REC, let n and D be the previous row count and summed
 duration, d the added row's duration and L the unchanged span. The
 new start can land in an old interval (D/L expected pairs). Old starts
-can land in the new interval (nd/L). Together these give ΔE. Keeping
-the actual new O, the nd/L term alone would account for all ten
-crossings and D/L alone for four. These are arithmetic comparisons
-within the original reference.
+can land in the new interval (nd/L). Together these give ΔE.
+
+### Why does duration alone suffice?
+
+Keep the actual new count O₁. To get below one, the increase in E must
+exceed **O₁ − E₀ = (O₀ − E₀) + ΔO**. Call the amount above this gap
+the surplus, in expected overlaps. The two terms use the same rate
+n/L times either the old mean duration D/n or the new duration d.
+Each added series lasts 1.69 to 2.79 times the old mean in its REC.
+
+| Ten downward crossings per table | Gap to equality | D/L alone suffices | nd/L alone suffices |
+|---|---:|---:|---:|
+| No new event, small initial excess | 0.006–0.258 | 4 of 4 | 4 of 4 |
+| No new event, start from 1347 + 1376 | 0.783 | 0 of 2 | 2 of 2 |
+| One new event | 1.006–1.258 | 0 of 4 | 4 of 4 |
+
+D/L contributes only 0.378–0.470 expected overlaps. Its smallest
+positive surplus occurs when 1753 enters 1340 + 1347 (0.120058 S01,
+0.120064 S19A).
+The nearest miss is adding 1340 to 1347 + 1376 (−0.312388, −0.312356).
+
+The duration term nd/L contributes 0.781–1.277 expected overlaps.
+**The tightest case is again 1347 + 1376 with 1340 added.**
+On S01, 62 old starts in 135.6937594 s and a duration of 1.7378246 s
+give 0.794032 against a gap of 0.782860. The surplus is just
+0.011172 on S01 and 0.011204 on S19A. Multiplying by L/n expresses
+this as 24.45 and 24.52 ms at fixed O₁. This rescaling says nothing
+about how far a click could move without changing an event.
+
+The three smallest duration surpluses all lead to **1340 + 1347 + 1376**.
+They share the smallest full surplus E₁ − O₁ (0.481643, 0.481675).
+The duration surplus is this full surplus minus D/L. When 1340 enters
+last, D/L is largest because both longer groups are already present.
+The three paths share one final set of rows.
 
 ## Limits
 

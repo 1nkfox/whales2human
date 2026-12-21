@@ -1529,6 +1529,16 @@ new values. `delta_E_new_start` and `delta_E_new_interval` sum to
 `delta_E`. Compare O1 to E0 plus either component. Expect ten downward
 crossings, six with O unchanged and four with O up by one.
 
+For [the two contributions](../theories/current/overlap-boundaries.md#why-does-duration-alone-suffice),
+filter to `crosses_down` first. At the actual O1, `gap_to_equality` is
+O1 − E0. Subtract it from each component to get `start_surplus` and
+`interval_surplus`. Positive means that component alone takes O/E
+below one. Expect four and ten positive values per table. Sort the
+positive values in ascending order to find the tightest crossings.
+`interval_surplus_ms` rescales the latter surplus by REC span in ms
+divided by its old row count. `duration_over_mean` compares the added
+duration with the old mean in that REC.
+
 ## Overlap without roles
 
 [T-129](../theories/current/role-free.md) · [Plan and checks](role-free-plan.md).

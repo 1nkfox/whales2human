@@ -273,15 +273,23 @@ def third_group(cases, audit, keys, names):
                 do = len(gained) - len(lost)
                 de = new["exact_E"] - old["exact_E"]
                 start = old["exact_E"] / (old["rows"] - 1)  # D/L at fixed span
+                interval = de - start  # nd/L
+                gap = o + do - e  # E increment needed for equality at the observed O1
+                ms_per_count = Fraction(old["span"]) / old["rows"]
                 yield dict(table=s, pair="+".join(map(str, pair)), added=k,
                            REC=r, gained_S19A_ids=ids, lost=len(lost),
                            O0=o, O1=o+do, delta_O=do, E0=float(e), E1=float(e+de),
                            delta_E=float(de), delta_E_new_start=float(start),
-                           delta_E_new_interval=float(de-start),
+                           delta_E_new_interval=float(interval),
                            margin0=float(o-e), margin1=float(o+do-e-de),
                            R0=float(o/e), R_O_only=float((o+do)/e),
                            R_E_only=float(o/(e+de)), R1=float((o+do)/(e+de)),
-                           crosses_down=o > e and o+do < e+de)
+                           crosses_down=o > e and o+do < e+de,
+                           gap_to_equality=float(gap),
+                           start_surplus=float(start-gap),
+                           interval_surplus=float(interval-gap),
+                           interval_surplus_ms=float((interval-gap)*ms_per_count),
+                           duration_over_mean=float(interval/start))
 
 
 def interactions(cases, audit, keys):
