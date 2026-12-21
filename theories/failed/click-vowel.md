@@ -130,8 +130,18 @@ differ several-fold between tags, and the cue is common exactly where changes ar
 **Rotation null.** Rotations keep the labels, the wearer's own features and the other voices'
 clicks, and move only the wearer's codas within each activity cluster. Rotated β_z had a mean
 of −0.129 (2.5–97.5%: −0.602 to 0.274), so the model's null is not centred at zero (earlier
-version: −0.126, −0.597 to 0.295). Post hoc, relative to that mean the odds ratio is 1.08, and
-the upper bound is 1.37 (earlier version 1.07 and 1.36). That is still below the 1.5 margin.
+version: −0.126, −0.597 to 0.295). Post hoc, relative to that mean the odds ratio is 1.08
+(earlier version 1.07).
+
+*Uncertainty of the centred effect (post hoc, corrected after review).* The earlier version
+shifted the interval of the uncentred β_z and quoted an upper bound of 1.36 (1.37 after the
+circular-window correction). That bound ignored that the rotation mean is estimated from the same
+dates, so it was not a valid interval. Both scripts now refit every rotation without each date
+(paired leave-date-out jackknife of β_z − rotation mean, 14 dates × 199 rotations). The centred
+SE is 0.106 (uncentred β_z: 0.121; rotation mean alone: 0.065). The two move together across
+dates, so the paired SE is smaller, and the centred odds ratio is **1.08 (0.88–1.33)**. Its upper
+bound is still below 1.5. This centred interval is a post hoc description. The frozen verdict
+uses the uncentred interval, 0.75–1.20, and is unchanged.
 
 ## Contamination audit and placebo (not used for the verdict)
 

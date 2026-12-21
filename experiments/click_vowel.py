@@ -595,12 +595,17 @@ AUDIT = FULL + ("a",)
 def _rot_job(rot):
     g = _POOL
     st = refeature(g["steps"], g["ctx"], rot, circ=g["circ"])
-    return raw_coef(fit(st, FULL), FULL, "z"), raw_coef(fit(st, AUDIT), AUDIT, "a")
+    # post hoc (review of #565): the same rotation refitted without each date, for the
+    # paired leave-date-out jackknife of the rotation-centred effect
+    lodo = tuple(raw_coef(fit([s for s in st if s["date"] != d], FULL), FULL, "z")
+                 for d in g["dates"])
+    return raw_coef(fit(st, FULL), FULL, "z"), raw_coef(fit(st, AUDIT), AUDIT, "a"), lodo
 
 
 def run_rotations(steps, ctx, R, jobs, circular=True):
     shifts = rotation_shifts(ctx, R)
-    _POOL.update(steps=steps, ctx=ctx, circ=circles(ctx) if circular else None)
+    _POOL.update(steps=steps, ctx=ctx, circ=circles(ctx) if circular else None,
+                 dates=sorted({s["date"] for s in steps}))
     if jobs > 1 and R > 0:
         import multiprocessing as mp
         with mp.get_context("fork").Pool(jobs) as pool:
@@ -668,7 +673,7 @@ def analyse(rows, spec, R=ROTATIONS, out=print, steps_file=None, jobs=1, extras=
     ff = fit(steps, FULL)
     beta = raw_coef(ff, FULL, "z")
     gain, per = heldout(steps)
-    se, _ = jackknife(steps)
+    se, bs_jk = jackknife(steps)
     lo, hi = math.exp(beta - 1.96 * se), math.exp(beta + 1.96 * se)
     power = phi(math.log(1.5) / se - 1.96) if se > 0 else float("nan")
     by_date = Counter(s["date"] for s in steps if s["z"])
@@ -711,8 +716,20 @@ def analyse(rows, spec, R=ROTATIONS, out=print, steps_file=None, jobs=1, extras=
         mean_rot = sum(bz) / len(bz)
         out(f"  rotated beta_z 2.5%/50%/97.5%: {q[int(0.025 * len(q))]:.6f} / "
             f"{q[len(q) // 2]:.6f} / {q[min(len(q) - 1, int(0.975 * len(q)))]:.6f}")
-        out(f"  post hoc: OR relative to the rotation mean {math.exp(beta - mean_rot):.4f}, "
-            f"upper bound {math.exp(beta - mean_rot + 1.96 * se):.4f}")
+        c = beta - mean_rot
+        out(f"  post hoc: OR relative to the rotation mean {math.exp(c):.4f}; first version "
+            f"shifted the uncentred interval: upper bound {math.exp(c + 1.96 * se):.4f}")
+        # post hoc correction after review: paired leave-date-out centring. For each date d,
+        # c_(-d) = beta_(-d) - mean over rotations of the same rotation refitted without d.
+        G = len(bs_jk)
+        cs_ = [bs_jk[i] - sum(r_[2][i] for r_ in res) / len(res) for i in range(G)]
+        mr_ = [sum(r_[2][i] for r_ in res) / len(res) for i in range(G)]
+        jse = lambda v: math.sqrt((G - 1) / G * sum((x - sum(v) / G) ** 2 for x in v))
+        se_c = jse(cs_)
+        out(f"  post hoc: paired leave-date-out jackknife of the centred effect: SE {se_c:.6f} "
+            f"(uncentred {se:.6f}, rotation mean alone {jse(mr_):.6f}); centred OR 95% "
+            f"{math.exp(c - 1.96 * se_c):.4f}-{math.exp(c + 1.96 * se_c):.4f}")
+        out("  leave-date-out centred beta_z: " + ", ".join(f"{x:+.4f}" for x in cs_))
     v = verdict(n, nz, yz, beta, p_lower, p_upper, gain, scored, beta_dom, beta_guard, hi)
     out(f"Verdict (H_react): {v}")
     out(f"Audit: coincident click a, OR_a {math.exp(beta_a):.4f} (beta {beta_a:.6f}), "

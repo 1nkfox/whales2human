@@ -4255,6 +4255,10 @@ jackknife 0.747–1.201), held-out gain −0.0001362481 nats per transition, 3/7
 positive, rotation p_upper 0.415 and p_lower 0.590 (audit OR_a p_upper 0.335), verdict
 **refuted**. These rotation values use the post hoc correction that looks up rotated windows on
 the cluster circle. Add `--noncircular` to either script for the earlier version (p_upper 0.420,
-p_lower 0.585, audit 0.345). The scorer prints
+p_lower 0.585, audit 0.345). Post hoc, β_z relative to the rotation mean is 0.0748861687 (OR
+1.078). Its paired leave-date-out jackknife SE is 0.106057 (OR 95% 0.876–1.327), and both scripts
+print it. The earlier version gave the upper bound as 1.36 by shifting the uncentred interval;
+that bound is withdrawn. The scorer prints
 the per-date, per-tag, audit, placebo and sensitivity tables on the result page. The
-scorer runs in about 3–4 min with three processes. The checker reproduces every number above, and its 3,784 retained rows equal the scorer's step table feature by feature. No manual steps.
+scorer runs in about 45 min with two processes (the centred jackknife refits each rotation
+14 times). The checker reproduces every number above, and its 3,784 retained rows equal the scorer's step table feature by feature. No manual steps.

@@ -680,12 +680,17 @@ def _rot_worker(d):
     rt = rotated_trs(data, ret, d, _CTX['circ'])
     bz = fit_beta(rt, FULL, 'z')
     ba = fit_beta(rt, FULL + ['a'], 'a')
-    return bz, ba
+    # post hoc (review of #565): this rotation refitted without each date, for the paired
+    # leave-date-out jackknife of beta_z minus the rotation mean
+    lo = {d: fit_beta([t for t in rt if t['date'] != d], FULL, 'z')
+          for d in _CTX['lodo_dates']}
+    return bz, ba, lo
 
 
-def run_rotations(data, ret, R, workers, circular=True):
+def run_rotations(data, ret, R, workers, circular=True, centred=False):
     draws = draw_rotations(data, R)
     _CTX['data'], _CTX['ret'] = data, ret
+    _CTX['lodo_dates'] = sorted(set(t['date'] for t in ret)) if centred else []
     _CTX['circ'] = circle_idx(data) if circular else None
     if R == 0:
         return []
@@ -717,7 +722,7 @@ def lodo(ret, dates):
     return per, math.fsum(tot) / len(tot), jk
 
 
-def core_stats(ret, R=None, workers=1, data=None):
+def core_stats(ret, R=None, workers=1, data=None, centred=False):
     """Fit, gain, jackknife, dominant date, guard, rotations, verdict. Returns dict."""
     out = {}
     X, y = mat(ret, FULL)
@@ -756,12 +761,22 @@ def core_stats(ret, R=None, workers=1, data=None):
         fa = Fit(Xa, y, FULL + ['a'])
         out['beta_a'] = fa.beta_raw('a')
         out['beta_z_audit'] = fa.beta_raw('z')
-        rot = run_rotations(data, ret, R, workers, CIRCULAR[0])
+        rot = run_rotations(data, ret, R, workers, CIRCULAR[0], centred)
         out['rot'] = rot
         if R > 0:
-            out['p_up'] = (1 + sum(1 for b, _ in rot if b >= bz)) / (1 + R)
-            out['p_lo'] = (1 + sum(1 for b, _ in rot if b <= bz)) / (1 + R)
-            out['p_a_up'] = (1 + sum(1 for _, b in rot if b >= out['beta_a'])) / (1 + R)
+            out['p_up'] = (1 + sum(1 for b, _, _ in rot if b >= bz)) / (1 + R)
+            out['p_lo'] = (1 + sum(1 for b, _, _ in rot if b <= bz)) / (1 + R)
+            out['p_a_up'] = (1 + sum(1 for _, b, _ in rot if b >= out['beta_a'])) / (1 + R)
+            if centred:
+                # centred effect c = beta_z - mean(rotated beta_z); jackknife over dates of
+                # c_(-g) = b_(-g) - mean over rotations of the rotation refitted without g
+                mrot = math.fsum(b for b, _, _ in rot) / R
+                cg = {g: jk[g] - math.fsum(lo[g] for _, _, lo in rot) / R for g in dates}
+                mc = math.fsum(cg.values()) / G
+                out['centred'] = bz - mrot
+                out['centred_se'] = math.sqrt((G - 1) / G * math.fsum((v - mc) ** 2
+                                                                    for v in cg.values()))
+                out['centred_g'] = cg
         else:
             out['p_up'] = out['p_lo'] = out['p_a_up'] = None
         out['verdict'] = verdict(out['n_ret'], ncue, out['n_cue_ch'], bz, out['p_up'],
@@ -833,7 +848,7 @@ def report(data, R, workers, steps_path):
         sum(t['z'] for t in ret), sum(1 for t in ret if t['z'] and t['y'])))
     P()
 
-    cs = core_stats(ret, R=R, workers=workers, data=data)
+    cs = core_stats(ret, R=R, workers=workers, data=data, centred=True)
     P('== Main model (full = base + z, lambda=1) ==')
     f = cs['fit']
     for nm in FULL:
@@ -873,8 +888,12 @@ def report(data, R, workers, steps_path):
     P('== Rotation null (R=%d, seed %d) ==' % (R, SEED))
     P('p_upper = %s ; p_lower = %s' % (fmtp(cs['p_up']), fmtp(cs['p_lo'])))
     if cs['rot']:
-        bs = sorted(b for b, _ in cs['rot'])
+        bs = sorted(b for b, _, _ in cs['rot'])
         P('rotation beta_z: min %.6f median %.6f max %.6f' % (bs[0], bs[len(bs) // 2], bs[-1]))
+        c, sc = cs['centred'], cs['centred_se']
+        P('post hoc: beta_z - rotation mean %.10f (OR %.6f); paired leave-date-out jackknife'
+          ' SE %.6f; OR 95%% %.6f-%.6f' % (c, math.exp(c), sc, math.exp(c - 1.96 * sc),
+                                           math.exp(c + 1.96 * sc)))
     P()
     P('== VERDICT (H_react): %s ==' % cs['verdict'].upper())
     P()
