@@ -188,3 +188,22 @@ Repeat with the same pulse and shared-mark screen. Show the counts
 per date and to what extent this survives dropping the largest date.
 This concerns times on one recorder, without path or source guarantees.
 Stop here. No further timing rules or fitting.
+
+## Review follow-up · 21 December 2026
+
+After seeing [@siriusfreak's recount](https://github.com/DenisSergeevitch/whales2human/pull/564#pullrequestreview-6441386553)
+and the original scores, add the missing comparison for the descriptive
+127/275. The reviewer's estimates are known. No changes to the order test,
+issue times or thresholds. Use the censored #548 comparison already in
+`parent`. Within tag and at the observed time since B last ended, consider
+all waits still at risk. For each eligible point take the most recent
+undisputed A onset in the preceding second, including exact ties at
+the right edge. Count a point as before click two when the second
+mark is more than 2 ms later. Report all expected cued returns,
+the expected subset before click two, and their ratio scaled to the
+observed cued count. Repeat without March 2 and show date contributions.
+
+Also report the exact mean if the observed onset delays are permuted
+over the 275 observed A first gaps. This conditions on the observed
+pairs and cannot test their excess. Recount shared marks and very short
+lags. Use a second source calculation and label these checks post hoc.
