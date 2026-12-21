@@ -234,6 +234,13 @@ that and have no vote. They ask what the movement before the call is.
    a date does. Flipping also assumes scores symmetric around 50%, which the
    *unusual* measures only approach. The false alarm rate tests that.
 
+10. **Does the same change survive silence?** Added after check 9 gave *p* =
+    .036 by date for 3 s of quiet and .19 for 8 s. The change at 3 s is led by
+    less rotation 2 to 4 s after the call. Report that one measure, by date,
+    after 8 and 13 s of quiet too. Those calls are part of the same sample, so
+    agreement would not be a replication. If it fades, movement tied to an
+    earlier coda and dying down can explain it.
+
 ## Notes after the recount
 
 Added on 2026-12-21 after a second implementation, written from this page

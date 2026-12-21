@@ -283,6 +283,7 @@ def followup(tags):
         for name, u in (("after", after), ("before", before), ("after minus before", across)):
             print(f"  {name}, keeping whole tags together p={whole(u, np.array([s['tag'] for s in sets])):.4f}, "
                   f"whole dates p={whole(u, dates):.4f}")
+        print(f"  {NAMES[5]} alone, after minus before {across[:, 5].mean():.4f}, whole dates p={whole(across[:, 5:6], dates):.4f}")
         sensitivity_by_date(w, dates)
         gain = np.sign(np.round(after[:, 10] - before[:, 10], 9))
         print(f"  axis swing ranks higher after the call in {(gain > 0).sum()}, lower in {(gain < 0).sum()}, "
