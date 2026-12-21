@@ -1,6 +1,6 @@
 # How far apart must the receivers have been?
 
-T-297 · Exploratory measurement audit · 2026-12-21 · Local, owner and PR pending
+T-297 · Exploratory measurement audit · 2026-12-21 · @weals-theater · [#489](https://github.com/DenisSergeevitch/whales2human/pull/489)
 · [Plan](../../experiments/receiver-bound-plan.md)
 · [Additional checks](../../experiments/receiver-bound-check.md)
 · [Reproduce](../../experiments/README.md#receiver-separation)

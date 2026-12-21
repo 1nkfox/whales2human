@@ -1,6 +1,7 @@
 # T-297 · Can two receivers be close under a different clock?
 
-Exploratory reanalysis, 2026-12-21. Owner and PR unassigned locally.
+Exploratory reanalysis, 2026-12-21. @weals-theater · [#489](https://github.com/DenisSergeevitch/whales2human/pull/489).
+The [original plan](https://github.com/weals-theater/whales2human/blob/891e43bf1794e36df5e4cd43460a9405b7e44a28/experiments/receiver-bound-plan.md) was committed locally before scoring and published afterward.
 Parent [pair distance](../theories/current/pair-range.md). I saw the
 published link counts, residuals, example lags and reviews of
 [#297](https://github.com/DenisSergeevitch/whales2human/pull/297),
