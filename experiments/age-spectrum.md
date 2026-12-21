@@ -1,7 +1,7 @@
 # The same adult across two dates provides no age comparison
 
-Local exploratory coverage audit by @alitsvin with Codex, 2026-12-21.
-[Plan 30e6d460](age-spectrum-plan.md). The question is whether an adult
+[T-1013](../theories/current/age-spectrum.md) · [#1013](https://github.com/DenisSergeevitch/whales2human/pull/1013) · Exploratory coverage audit by @alitsvin with Codex, 2026-12-21.
+[Plan 30e6d460](age-spectrum-plan.md). Codex implemented the audit and a separate agent checked the links. The question is whether an adult
 changes sound spectrum after a younger whale's call. A reply is only a
 marked sequence. A shared recorder or a tag on a nearby calf cannot tell
 us whom a call was meant for.
@@ -9,7 +9,7 @@ us whom a call was meant for.
 ## Why these deployments
 
 [Tønnesen et al. Table 1](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf#page=5)
-identifies the ages. Jocasta and calf J were tagged on 12 May 2016.
+identifies the ages ([S-T18](../SOURCES.md#s-t18-tag-wearers)). Jocasta and calf J were tagged on 12 May 2016.
 The [field study, p. 10](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf#page=10)
 found no calf-like coda on J's tag using internal pulse intervals.
 None of its 157 multi-click rows in [Assayag et al. S19A](../SOURCES.md#s19a-retagged-deployment)
@@ -26,6 +26,7 @@ calls. Require a different local role immediately before the adult,
 0.3 to 5 seconds from its last click to the adult start within one REC.
 Require a unique match in both directions to a credited wearer call on
 the companion's tag. See the plan for timing and quality screens.
+Apply [S06](../SOURCES.md#s06-depth-and-posture) release guards from recipient_turn.py where available.
 Count available categories in [Beguš et al. S58B](../SOURCES.md#s58b-spectral-labels)
 without comparing their values by age.
 
