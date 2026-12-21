@@ -44,7 +44,7 @@
 
 ## What this means for T-929
 
-T-929's shape is an association across the pooled dates: dip, then excess, with withheld starts returning. As a forecast of a date the model has not seen, it adds at most a few thousandths of a nat per start, less than the scatter between dates. Within activity clusters the pooled gain is −0.0007, but that sign is set by 2 March 2015 (−0.0190 there, +0.0077 on the other dates).
+T-929's shape is an association across the pooled dates: dip, then excess (frozen label "withheld starts return"; C imprecise). As a forecast of a date the model has not seen, it adds at most a few thousandths of a nat per start, less than the scatter between dates. Within activity clusters the pooled gain is −0.0007, but that sign is set by 2 March 2015 (−0.0190 there, +0.0077 on the other dates).
 
 **Exploratory, post hoc and in-sample.** Written after this result, T-929's [`catch_up_posthoc.py`](https://github.com/lemonleks/whales2human/blob/46375e73651bf6000c020d1c494a227fe0020b63/experiments/catch_up_posthoc.py) refits the bands on all 16 dates with same-cluster risk sets ([its table](https://github.com/lemonleks/whales2human/blob/46375e73651bf6000c020d1c494a227fe0020b63/theories/current/catch-up.md#within-activity-clusters-post-hoc)). The hazard ratios are 0.725 at 0.25–2 s (date jackknife 0.496–1.060) and 1.177 at 2–4 s (0.924–1.499). Both intervals include 1, and the refit describes the same dates it was fitted on. These recordings cannot separate a shape present within clusters but small and variable between dates from one that is mostly a difference between clusters.
 
