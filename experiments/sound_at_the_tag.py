@@ -127,7 +127,7 @@ def candidates(path):
                 u, v = min(donor, key=lambda q: (abs(q[0]-t), q[0]))
                 if abs(u-t) <= M//2 and np.isfinite(v):
                     a.observer = v
-                    c["swap"] += 1
+                    c[f"observer offset {u-t} ms"] += 1
             result.append(a)
             c["kept"] += 1
     for tag, c in sorted(counts.items()):
@@ -161,13 +161,19 @@ def forecast(train, test, offset):
 
 def comparisons(train, test, y, predictions, slope):
     archive = defaultdict(list)
+    ramp = []
     for a in train:
-        archive[a.match].append(a.energy)
+        archive[a.match].append(a)
     decoy, swap = [], []
     for a, truth, pred in zip(test, y, predictions["Energy"]):
-        errors = [abs(truth-pred-slope*(v-a.energy)) for v in archive[a.match]]
+        donors = archive[a.match]
+        if a.phase < 20:
+            ramp.extend(abs((b.time-b.start)-(a.time-a.start)) for b in donors)
+        errors = [abs(truth-pred-slope*(b.energy-a.energy)) for b in donors]
         decoy.append(np.mean(errors) if errors else np.nan)
         swap.append(pred+slope*(a.observer-a.energy))
+    print("matched donor counts", dict(Counter(len(archive[a.match]) for a in test)))
+    print("ramp pairs and offsets >=20 s", len(ramp), sum(t >= 20000 for t in ramp))
     return np.array(decoy), np.array(swap)
 
 
@@ -175,9 +181,38 @@ def means(errors, tags, mask):
     return np.array([errors[mask & (tags == t)].mean(0) for t in sorted(set(tags[mask]))])
 
 
+def bounds(train, test, tags, y, pred):
+    """Post hoc maximum over one multiplier, with all Schedule predictions fixed."""
+    x, _, _ = matrix(train, 2, "Schedule")
+    z, _, _ = matrix(test, 2, "Schedule")
+    mu, sd = x.mean(0), x.std(0)
+    sd[sd == 0] = 1
+    w = np.column_stack([np.ones(len(x)), (x-mu)/sd])
+    v = np.column_stack([np.ones(len(z)), (z-mu)/sd])
+    projected = v @ np.linalg.lstsq(w, [a.energy for a in train], rcond=None)[0]
+    residual = np.array([a.energy for a in test])-projected
+    error = y-pred["Schedule"]
+    counts = Counter(tags)
+    weight = np.array([1/counts[t] for t in tags])
+    for label, d in (("fitted", pred["Energy"]-pred["Schedule"]), ("residual", residual)):
+        for omit in ["none", *sorted(counts)]:
+            keep = tags != omit
+            active = keep & (d != 0)
+            alpha = 0.
+            if active.any():
+                ratio = error[active]/d[active]
+                order = np.argsort(ratio)
+                mass = np.cumsum((weight[active]*abs(d[active]))[order])
+                alpha = ratio[order[np.searchsorted(mass, mass[-1]/2)]]
+            delta = abs(error)-abs(error-alpha*d)
+            gain = np.average(delta[keep], weights=weight[keep])
+            print("ceiling", label, omit, alpha, gain)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("rd", type=Path)
+    parser.add_argument("--bounds", action="store_true")
     parser.add_argument("--details", action="store_true")
     args = parser.parse_args()
     train, test = candidates(args.rd)
@@ -223,6 +258,8 @@ def main():
         a = test[j]
         print("case", a.tag, a.mode, a.time, y[j], pred["Schedule"][j], pred["Energy"][j],
               combined[j, -2])
+    if args.bounds:
+        bounds(train, test, tags, y, pred)
     if args.details:
         print("row tag ms mode truth", *NAMES, "earlier earlySchedule earlyEnergy matchedMAE swap")
         for j, a in enumerate(test):
