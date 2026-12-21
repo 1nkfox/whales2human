@@ -122,6 +122,8 @@ test. Without it, the sample is two units.
 **Sensitivity** (same frozen rule, `--auto` and `--gap 1`):
 
 - Automatic labels: 23 units on three dates. B repeated its own vowel 23/23 and took A's 0/9.
+  Mirror agreement 10/19 (.526); earlier version 10/18 (.556), see the
+  mirror correction under deviations.
 - A gap of at least 1 s: 14 units. Own vowel 14/14, A's vowel 0/8.
 - Same-type caller and recipient: 25 of the 27 units. Different type: 2.
 
@@ -165,6 +167,21 @@ The coda-type rival cannot be separated.
   precision, disputed credits, 584 = 27 + 557, every unit and the verdict are
   unchanged under the manual, `--auto` and `--gap 1` runs. The earlier rule is
   reproducible with `--min-clicks 4`.
+- After automated review (post hoc correction), the mirror control now
+  follows the plan's wording: A's first *labelled, undisputed* focal coda
+  starting after b.end within 10 s. The earlier scorer took A's first focal
+  coda of any kind and dropped the unit from the mirror when that coda was
+  unlabelled or disputed. Under manual labels nothing changes (mirror 9/22,
+  every unit, 27/27 and 0/15 identical). Under `--auto` one unit regains a
+  mirror: sw091a>sw091b, caller row 2691, b row 2762 (*a*). A's first coda
+  after b (row 2693, 0.26 s later) has no automatic label; the next, row 2695
+  (*i*, 4.91 s), is used. Mirror agreement goes from 10/18 (.556) to 10/19
+  (.526); the mirror odds ratio stays undefined. The earlier rule is kept as
+  a sensitivity (`--mirror-first-any`), and a synthetic self-test
+  (`--self-test`) covers an unlabelled and a disputed first coda. A separately
+  written check (`vowel_match_check.py`) re-selects every mirror coda from the
+  raw tables and agrees with the scorer on all 27 manual and 23 automatic
+  units. The verdict is unchanged.
 
 ## Next decisive test
 

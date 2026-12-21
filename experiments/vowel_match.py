@@ -4,7 +4,8 @@ Does caller A's coda vowel (Begus et al. a/i label, A's own tag) predict
 recipient B's next coda vowel (B's own tag) beyond B's previous vowel?
 See vowel-match-plan.md. Standard library only.
 
-    python3 -I experiments/vowel_match.py "$D" [--auto] [--gap 1] [--min-clicks 4] [--details]
+    python3 -I experiments/vowel_match.py "$D" [--auto] [--gap 1] [--min-clicks 4]
+        [--mirror-first-any] [--self-test] [--details]
 """
 import argparse
 import csv
@@ -31,6 +32,7 @@ HORIZON = 10.0       # a.end -> b.start
 HISTORY = 60.0       # p.end -> a.start
 DECOY = (120.0, 600.0)
 SPENT = {"sw091"}    # 2015-04-01, an F04 date
+MIRROR_FIRST_ANY = False   # True reproduces the earlier mirror selection
 
 
 def opened(root, name):
@@ -106,6 +108,32 @@ def usable(c):
     return c["focal"] and c["vowel"] and not c["disputed"]
 
 
+def mirror_vowel(A, b, first_any=False):
+    """Plan: A's first labelled, undisputed focal coda starting after b.end
+    within 10 s. The earlier version took A's first focal coda of any kind and
+    dropped the unit when that coda was unusable (`--mirror-first-any`)."""
+    win = [c for c in A if c["t0"] > b["t1"] and c["t0"] - b["t1"] <= HORIZON]
+    if not first_any:
+        win = [c for c in win if usable(c)]
+    nxt = min(win, key=lambda c: c["t0"]) if win else None
+    return nxt["vowel"] if nxt and usable(nxt) else None
+
+
+def self_test():
+    """Synthetic timelines for the mirror selection."""
+    def c(t0, vowel, disputed=False):
+        return dict(t0=t0, t1=t0 + 1.0, focal=True, vowel=vowel, disputed=disputed)
+    b = c(0.0, "a")
+    for first in (c(2.0, None), c(2.0, "i", disputed=True)):
+        A = [first, c(5.0, "i"), c(8.0, "a")]
+        assert mirror_vowel(A, b) == "i", "plan: first usable coda"
+        assert mirror_vowel(A, b, first_any=True) is None, "earlier version"
+    assert mirror_vowel([c(12.0, "i")], b) is None           # starts > 10 s after b.end
+    assert mirror_vowel([c(0.5, "i")], b) is None            # starts before b.end
+    assert mirror_vowel([c(3.0, "a"), c(4.0, "i")], b) == "a"
+    print("self-test passed")
+
+
 def units(calls, gap_min=0.0):
     out, excluded, candidates = [], Counter(), 0
     clocks = []
@@ -148,9 +176,7 @@ def units(calls, gap_min=0.0):
                 if why:
                     excluded[why] += 1
                     continue
-                nxt = [c for c in A if c["t0"] > b["t1"] and c["t0"] - b["t1"] <= HORIZON]
-                nxt = min(nxt, key=lambda c: c["t0"]) if nxt else None
-                mirror = nxt["vowel"] if nxt and usable(nxt) else None
+                mirror = mirror_vowel(A, b, first_any=MIRROR_FIRST_ANY)
                 decoys = [c["vowel"] for c in A if usable(c)
                           and DECOY[0] <= abs(c["t0"] - a["t0"]) <= DECOY[1]]
                 # post hoc (T-168 review): A codas already under way at b's onset
@@ -314,18 +340,28 @@ def fmt(ci):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("root")
+    ap.add_argument("root", nargs="?")
     ap.add_argument("--auto", action="store_true", help="automatic labels (sensitivity)")
     ap.add_argument("--gap", type=float, default=0.0, help="minimum a.end -> b.start (s)")
     ap.add_argument("--min-clicks", type=int, default=3,
                     help="clicks needed for a clock match or disputed credit (plan: 3; earlier version: 4)")
+    ap.add_argument("--mirror-first-any", action="store_true",
+                    help="earlier version: mirror = A's first focal coda, dropped if unusable")
+    ap.add_argument("--self-test", action="store_true", help="run synthetic mirror checks and exit")
     ap.add_argument("--details", action="store_true")
     a = ap.parse_args()
-    global MIN_CLICKS
+    if a.self_test:
+        self_test()
+        return
+    if not a.root:
+        ap.error("root is required")
+    global MIN_CLICKS, MIRROR_FIRST_ANY
     MIN_CLICKS = a.min_clicks
+    MIRROR_FIRST_ANY = a.mirror_first_any
     calls = load(a.root, a.auto)
     rows, excluded, cand, clocks = units(calls, a.gap)
-    print("labels:", "automatic" if a.auto else "manual", "| min gap", a.gap, "| min clicks", a.min_clicks)
+    print("labels:", "automatic" if a.auto else "manual", "| min gap", a.gap, "| min clicks", a.min_clicks,
+          "| mirror", "first focal (earlier version)" if a.mirror_first_any else "first usable (plan)")
     for x, y, off, n in clocks:
         print(f"clock {x}/{y}: offset {'none' if off is None else f'{off:+.3f} s'} from {n} matches")
     seen = set()
