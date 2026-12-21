@@ -4009,6 +4009,27 @@ The first two commands after downloading score the next role. Expect history →
 
 The last two commands audit recorded series. Expect 225 initial links, 186 usable pairs, RR/RS/SR/SS = 122/2/4/58. Of 64 with any switch, 37 agree on both the switch and next train. The primary program prints date, A and B anchors, A and B successors, flags and first disagreement. The independent decimal recount prints A anchor, A successor, B anchor, B successor, flags and first disagreement. Its “ok” means “match”. CSV line numbers include the header. The two audit programs use the same data, with no manual assignments. The optional post hoc check finds six of 20 gap discrepancies consistent with changing one interior click.
 
+## Fixed starts
+
+[T-294](../theories/failed/fixed-starts.md) holds the timing of every
+start fixed while varying coda lengths. Use Python 3.12.16 with
+the standard library and the [S01](../SOURCES.md#s01-dominica-dialogues)
+file from [Start with one file](#start-with-one-file).
+
+```sh
+python3 -I experiments/fixed_starts.py "$D/S01/sperm-whale-dialogues.csv" --check
+python3 -I experiments/fixed_starts.py "$D/S01/sperm-whale-dialogues.csv" --details
+```
+
+Expect 290,922 legal permutations in the 148 small groups. Each
+`anchor` line gives REC, original line including header, observed,
+expected, minimum and maximum after counts. Summary columns give
+view, anchors, variable after counts, after observed and expected,
+then inside observed and expected. Of 2,491 anchors, 531 can change
+their after count. The equal-date result is 9.049374 vs 9.365735
+per 100 (lower tail .2268). See the [plan](fixed-starts-plan.md)
+and [post hoc checks](fixed-starts-checks.md).
+
 ## One pulse during overlap
 
 [Plan](overlap-pulse-plan.md) · [T03 report](../theories/failed/overlap-pulse.md) · [#283](https://github.com/DenisSergeevitch/whales2human/pull/283).
