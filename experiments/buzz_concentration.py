@@ -152,6 +152,14 @@ def challenge(cases, losses):
     report("first", cases, losses, lambda c: first[c.a] == c.b)
     report("before_P", cases, losses, lambda c: c.a.end < c.p.start)
     report("after_P", cases, losses, lambda c: c.a.end > c.p.end)
+    # Post hoc. Keeping one use per A still lets a buzz fill other roles.
+    for order in (1, -1):
+        used, chosen = set(), set()
+        for c in cases[::order]:
+            if used.isdisjoint((c.b, c.p, c.a)):
+                chosen.add(c)
+                used.update((c.b, c.p, c.a))
+        report(f"disjoint {order}", cases, losses, chosen.__contains__)
     gain = losses[:, 1] - losses[:, 2]
     hours = np.array([ms(c.b.start) // 3600000 for c in cases])
     omit = [gain[hours != h].mean() for h in np.unique(hours)]
