@@ -44,7 +44,7 @@ def load(root):
             n, start = int(r["nClicks"]), float(r["TsTo"])
             end = start + sum(float(r[f"ICI{k}"]) for k in range(1, min(n, 41)))   # table holds 40 gaps
             voice = {"1.0": "wearer", "0.0": "other"}.get(r["Focal"], "uncredited")
-            calls[r["Tag"][2:]].append((start, end, voice, n, row))
+            calls[r["Tag"][2:]].append((start, end, voice, n, row, r["REC"]))
     tags = {}
     for _, name in listed[1:]:
         year, tag = name.split("/sw")[1][:7].split("_")
@@ -79,7 +79,7 @@ def select(tags, voice="other", quiet=QUIET):
             return x[k, 0], int(speed > .3) - int(speed < -.3)
 
         cues, last = [], -np.inf
-        for s, _, v, n, row in calls:
+        for s, _, v, n, row, _ in calls:
             if v != voice or n < 3:
                 continue
             tally["codas"] += 1
@@ -269,7 +269,7 @@ def followup(tags):
         base, rng = changes(w), np.random.default_rng(9)
         print(f"{quiet} quiet seconds before every call and comparison")
         for voice in ("other", "wearer"):
-            heard = [[any(a < t and b >= t - EARLIER and v == voice for a, b, v, _, _ in tags[s["tag"]][1])
+            heard = [[any(a < t and b >= t - EARLIER and v == voice for a, b, v, *_ in tags[s["tag"]][1])
                       for t in s["moments"]] for s in sets]
             print(f"  coda from {voice} in the 8 s before: calls {np.mean([h[0] for h in heard]):.0%}, "
                   f"comparisons {np.mean(sum((h[1:] for h in heard), [])):.0%}")
@@ -286,6 +286,15 @@ def followup(tags):
         print(f"  {NAMES[5]} alone, after minus before {across[:, 5].mean():.4f}, whole dates p={whole(across[:, 5:6], dates):.4f}")
         away = np.array([np.pad(np.abs(np.array(s["moments"]) - s["s"]), (0, MOST + 1 - s["n"]),
                                 constant_values=np.nan) for s in sets])[:, 1:]
+        marked = defaultdict(list)                       # first start and last end by tag and recording
+        for tag, (_, calls, _) in tags.items():
+            for a, b, _, _, _, rec in calls:
+                lo, hi = marked[tag, rec] or (a, b)
+                marked[tag, rec] = min(lo, a), max(hi, b)
+        inside = sum(any(a <= t <= b for (tag, _), (a, b) in marked.items() if tag == s["tag"])
+                     for s in sets for t in s["moments"][1:])
+        print(f"  {inside} of {np.isfinite(away).sum()} comparisons inside the marked span of any recording, "
+              f"seconds from the call, quartiles {np.nanpercentile(away, [25, 50, 75]).round()}")
         bands = {"within 60 s": away <= 60, "further away": away > 60}
         both = np.all([b.any(1) for b in bands.values()], 0)
         print(f"  {np.nansum(away <= 60)} of {np.isfinite(away).sum()} comparisons within 60 s, both kinds for {both.sum()} calls")

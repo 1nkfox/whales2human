@@ -13,7 +13,7 @@ Sperm whales exchange *codas*, short patterns of clicks. Earlier listener tests 
 We asked the reverse. Given only the tag wearer's movement, can we pick the moment a companion's coda reached its tag out of similar moments with no marked coda? Any consistent change within eight seconds would help, whether a turn, roll, tilt, climb or burst of effort. The same score computed on the eight seconds **before** the call shows how much was already under way.
 
 - **Calls.** 131 codas from another whale, after at least 3 s without a marked coda. The wearer made no marked coda in the next 8 s.
-- **Comparisons.** 603 moments on the same tags, 13 to 600 s away and 250 of them within a minute, at a similar depth and with the same vertical direction. Each call has two to eight.
+- **Comparisons.** 603 moments on the same tags, 13 to 600 s away (median 80 s, 250 of them within a minute), at a similar depth and with the same vertical direction. Each call has two to eight.
 - **Score.** On each of 24 movement measures, how often does the call outrank its own comparisons? Guessing gives 50%. The test takes the measure furthest from 50% and compares it with 9,999 random choices of "the call", so the *p* value already allows for looking at 24 measures. Nothing is fitted.
 - **Sensitivity.** Before scoring we planted artificial responses at moments without a call. If half of the listeners turned 30° the test would notice in 99.8% of studies, and if half doubled their vigour, in 90.2%. False alarms came at 4.8%. Answers from fewer than about a third of listeners would be missed.
 
@@ -43,7 +43,7 @@ We chose these checks **after** seeing the score. They have no vote.
 | within 60 s | 54.3% | 55.0% | 44.9% |
 | further away | 69.2% | 63.7% | 34.2% |
 
-A call marks a restless spell that lasts longer than the call. Nearby moments could also share a slow response, so this does not rule one out.
+After 8 s of silence (36 calls) the swing was at chance against near moments, 51.9% before and 50.9% after, and 68.6% both times against further ones. A call marks a restless spell that lasts longer than the call. Nearby moments could also share a slow response, so this does not rule one out.
 
 **Were earlier calls the cause?** Partly possible in the main sample. Another whale's coda fell in the 8 s before 45% of calls and only 6% of comparisons. So we demanded silence first.
 
@@ -75,21 +75,21 @@ With 3 s of silence the leading change is *less* rotation 2 to 4 s after the cal
 
 Net swing of the body axis over 8 s, for calls after 8 s of silence. Typical values were 9.8° before and 9.5° after calls, against 6.1° and 5.9° for comparisons.
 
-| Tag, table row, depth | Before the call | After the call | Its comparisons, before and after |
-| --- | ---: | ---: | --- |
-| 090b, 2409, 10 m | 17° | 22° | 4°, 5° |
-| 090b, 2286, 0 m | 11° | 19° | 3°, 3° |
-| 090b, 2499, 23 m | 59° | 9° | 16°, 14° |
-| 061b, 157, 323 m | 5° | 2° | 3°, 3° |
-| 061b, 266, 266 m | 3° | 14° | 3°, 2° |
+| Tag, table row, depth | Before the call | After the call | Its comparisons, before and after | Seconds from the call |
+| --- | ---: | ---: | --- | --- |
+| 090b, 2409, 10 m | 17° | 22° | 4°, 5° | −65, +448, +475, +545, +586 |
+| 090b, 2286, 0 m | 11° | 19° | 3°, 3° | seven from −91 to −13, +96 |
+| 090b, 2499, 23 m | 59° | 9° | 16°, 14° | +22, +49 |
+| 061b, 157, 323 m | 5° | 2° | 3°, 3° | −39, −26, −13 |
+| 061b, 266, 266 m | 3° | 14° | 3°, 2° | −39, −26, −13 |
 
-The first two were restless before the call. The next two calmed down. The last looks like a response. Among all 65 calls, swing ranked higher against its comparisons after the call than before it in 22, lower in 21 and the same in 22.
+The first two were restless before the call, though the first is set mostly against moments seven to ten minutes later. The next two calmed down. The last looks like a response. Among all 65 calls, swing ranked higher against its comparisons after the call than before it in 22, lower in 21 and the same in 22.
 
 ## What this does and does not show
 
 - **Reused recordings.** All 14 dates had been studied here before, including the six of [F04](../failed/dive-state.md). This is no replication, and it moves no [discovery](../../README.md#discoveries-so-far).
 - **Hearing is assumed.** The clicks reached the listener's tag. We cannot show that the whale attended to them. We rely on the published credits for who called.
-- **Silence means no marked coda.** An unmarked one could have come first.
+- **Silence is not documented.** It means no *marked* coda. Only **22 of the 603** comparison moments, and 13 of 345 with 8 s of silence, fall between the first and last marked coda of any recording on their tag. For the rest the table does not show that anyone checked the audio. @vezmenov raised this. Unmarked codas at comparison moments would hide a response, and unmarked codas before a call could explain the movement before it.
 - **Two flaws in our plan.** It treated calls as independent. The planted responses were independent too, so none of our sensitivity figures shows what real bunching does. And net swing and roll are amounts, not changes, so a restless period raises them as much as a response does. The before-call score and the gains above handle this. A new test should score the change directly and count dates, not calls.
 - **Scope.** Isolated calls only, eight seconds only, movement only. Replies in sound and slower responses are not tested. Animals off Dominica, 2014 to 2016.
 
@@ -101,6 +101,8 @@ Record both whales at once, with tags and continuous audio, on new dates. Match 
 
 - If the listener's movement changes at the call and not before, and does not change when the caller moves the same way in silence, the call matters.
 - If both whales become restless together before the call, the shared situation is enough.
+
+@vezmenov has started a [paired version on the known dates](https://github.com/DenisSergeevitch/whales2human/pull/436), with both whales tagged. Coordinate there first.
 
 Before collecting, use the [planted responses](../../experiments/heard-call-plan.md#sensitivity-committed-before-scoring) to set the sample size. With 131 calls this design can still miss a response given by one listener in five.
 

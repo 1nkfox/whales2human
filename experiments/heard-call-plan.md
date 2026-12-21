@@ -249,6 +249,11 @@ that and have no vote. They ask what the movement before the call is.
     rotation 2 to 4 s after the call from checks 9 and 10. If far moments
     carry that change too, a different activity state can explain it.
 
+12. **Was anyone listening at the comparison moments?** Also raised by
+    @vezmenov. Count the comparison moments that fall between the first and
+    last marked coda of a recording (`REC`) on the same tag. Outside such a
+    span, the table does not document that the audio was checked.
+
 ## Notes after the recount
 
 Added on 2026-12-21 after a second implementation, written from this page
