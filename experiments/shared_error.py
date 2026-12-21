@@ -140,7 +140,7 @@ def choose(b, calls, rivals, predict, cap):
         return 'credit'
     if tied(b) or clash(b, 3, issue):
         return 'B_clash'
-    if any(d.b and d is not b and d.t[0] <= issue and d.t[-1] >= start for d in calls):
+    if any(d.b and d is not b and any(start <= t <= issue for t in d.t) for d in calls):
         return 'B_overlap'
     earlier = [d for d in calls if d.t[0] < start]
     a = max((d for d in earlier if not d.b), key=lambda d: d.t[0], default=None)
@@ -169,6 +169,7 @@ def ceiling(error, residual, weight):
     # For each magnitude layer, a nondecreasing adjustment can activate
     # only a suffix of the ordered cue magnitudes. Charge absolute loss
     # by its slope. Optimal suffixes shrink as the layer rises.
+    error = np.rint(error*(2*MS))
     saving = 0
     for sign in (-1, 1):
         keep = error*sign > 0
@@ -198,6 +199,9 @@ def report(label, rows, test=False):
           *(f'{x:.7f}' for x in [*(errors@w), w@gain, limit]))
     if not test:
         return
+    opposite = errors[3]-abs(base-shift-y)
+    print('reverse', label, *(f'{x:.7f}' for x in
+          (w@opposite, ceiling(-cue, y-base, w), gain.mean(), opposite.mean(), w@(errors[2]-errors[3]))))
     by = [sum(w[i]*gain[i] for i, r in enumerate(rows) if r[0] == d) for d in days]
     flips = sum(sum(i*j for i, j in zip(by, signs)) >= sum(by)-1e-10
                 for signs in product([-1, 1], repeat=len(days)))

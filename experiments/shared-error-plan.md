@@ -66,3 +66,27 @@ and exposed outcomes. Exploratory, no independent replication.
   direction, zero at zero. This is a ceiling for one panel with a
   fixed baseline. No rule learned from that ceiling will be tested
   as a forecast. Check with an independent calculation.
+
+## After development, before both transfers
+
+At [33cbb6a4](https://github.com/vezmenov/whales2human/commit/33cbb6a4)
+297 updates went from 14.1363614 to 15.9069141 ms. Just one of
+seven dates improved, the rotation tail was .685 and even the
+monotone ceiling was 0.0976199 ms. Nearest alone scored 15.5801277.
+
+- Remove a potential future read in the overlap guard. The original
+  check used the last time on a prior B row, which could follow
+  issue. Reject another B mark observed from B1 to B3 inclusive.
+  For exact ties in the ceiling, round residuals to their natural
+  half-nanosecond grid before grouping.
+- Add a diagnostic motivated by the miss. If voices diverge instead,
+  does subtracting the identical clipped A correction help? Give the
+  mirrored monotone ceiling. Keep the original direction primary.
+  Show equal-case savings for both to expose small-date influence.
+  For the fixed own-history control also give the gain over nearest.
+  Neither secondary comparison changes the primary decision.
+- For timing collisions screen B1–3, A1–5 and the previous wearer's
+  first five through B3. Require uncontested prior and current wearer
+  prefixes. For pulse spacing report the subset with no target
+  collision and ≥0.20 ms between median IPI1–3 on the two calls,
+  or the two worksheet IPI values in May. This is retrospective.
