@@ -152,8 +152,9 @@ By date (median T/P, caller faster | not): 106a 0.874 | 0.933 (10 | 10),
 
 - 2014-04-29 (119b) has only seven events, all with a caller no faster
   than B. The update raised its error the most (−0.007924).
-- 2015-03-02 (061b) supplies 285 of 491 scored events. The coefficient
-  there was the largest positive one, yet the gain was negative.
+- 2015-03-02 (061b) supplies 285 of 491 scored events. Its fold
+  coefficient (+0.0277) was the second largest, after 2015-03-26 (085a,
+  +0.0286). Both were positive, yet both dates had a negative gain.
 - In S05 the largest losses came from CETI23-280 (−0.011460, 26 events),
   CETI23-287 (−0.009037, 278) and CETI23-281 (−0.007449, 84). The biggest
   recording, CETI23-292 (800 events), also lost (−0.001146).
