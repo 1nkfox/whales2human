@@ -1,0 +1,140 @@
+# Does a call reaching a wearer's tag predict a break in its rhythm?
+
+[T-1000 · follow-up](https://github.com/DenisSergeevitch/whales2human/pull/1000)
+after [230fa81f](https://github.com/Waland2/whales2human/commit/230fa81f950be5a1c0dbba943afb05eafa501302)
+· @Waland2 with OpenAI Codex · before computing this forecast.
+
+## What is already known
+
+The original direction and doubling rule stay retired. Most of its
+later excess with A first was 200–1,000 ms apart. Here **B wears the
+recorder** so A's marked arrival and B's next start share a local
+clock. Reversing the roles changes the question. This is exploratory.
+I know the original timing, pulse and two-tag results, the May scores,
+and [@siriusfreak's review](https://github.com/DenisSergeevitch/whales2human/pull/1000#pullrequestreview-6446614623).
+I read [#108](../theories/failed/early-entry.md) on a single prediction
+one second before a projected start, [return clock](../theories/current/return-clock.md)
+and [#737](https://github.com/DenisSergeevitch/whales2human/pull/737),
+[#740](https://github.com/DenisSergeevitch/whales2human/pull/740),
+[#866](https://github.com/DenisSergeevitch/whales2human/pull/866)
+and [#902](https://github.com/DenisSergeevitch/whales2human/pull/902)
+on overlapping starts and order. I checked sensor headers and coverage.
+All dates have been studied. No biological replication.
+
+The main rival is a shared schedule. A recently slow B might call
+sooner anyway. Condition on B's tempo, the same phase of the previous
+cycle, earlier activity and motion. Ask whether adding an A onset
+predicts **when** B starts ahead of that schedule. Test at fixed
+steps throughout the early part of the wait. No decisions on A's clock.
+
+## Records and clock
+
+- [S19A](../SOURCES.md#s19a-retagged-deployment) and
+  [S06 v2](../SOURCES.md#s06-depth-and-posture) on #1000's original
+  7 + 7 scoring tags. Use the [expanded duplicate screen](join-pulse-checks.md#follow-up-on-the-duplicate-screen)
+  to keep single-credit links and avoid losing the two-tag audit by
+  design. One scoring tag per date. Use uncontroversial roles within
+  one REC split at gaps over 30 s between starts. B = Focal 1, A any
+  Focal 0. Roles and follow-up are retrospective.
+- Use consecutive B starts a, b, c. Require both inter-start intervals
+  ≤30 s, no overlap within B, and no unsafe row intersecting a through
+  the second click of c. Keep the tag-wide safety rule and 30 s
+  pre-release buffer at known [W02](dive.py) limits. At least one
+  decision must have motion available. Exclude an incomplete interval
+  if any required motion sample is missing. Partial annotation cannot
+  distinguish no response from a missed call. Condition on a **marked**
+  next B only.
+- P = b − a. At t = b + k × 0.2 s, k positive integer, issue while
+  c ≥ t, t ≥ end(b) + 1 s and t + 0.2 ≤ b + P − 0.2 s. A hit means
+  c in [t, t + 0.2 s). Thus even the end of the prediction bin is
+  ≥200 ms earlier than B's last pace. Do not drop pauses with no
+  early start. Flag any A onset in [t − 0.8, t − 0.2] s. A hit on
+  this flag puts the mark on B's tag 0.2–1 s before B's return.
+  This is a test of annotated arrivals. It cannot establish the direct
+  path, the animal's perception or when it prepared to call.
+
+## Frozen scoring rule
+
+- Fit a discrete-time logistic hazard. At each step use elapsed time
+  from b, time since end(b), P, P minus elapsed time, elapsed/P,
+  duration of b, counts of A and B starts in [t−11,t−1) s, time since
+  the last such A capped at 10 s relative to t−1, and the same A flag
+  one P earlier. Earlier activity uses safe calls in the same block.
+  Positive times except the ratio enter as log(1 + seconds). Include
+  log(1 + nonnegative depth in m), five-second vertical speed and
+  pitch in radians. End at the last sensor sample at or before t−1 s,
+  use trailing five-sample medians for depth at both endpoints and
+  pitch at the last. Use the supplied fs. Underlying tag processing
+  and synchronization are uncertain.
+- Standardize on training steps (population SD, constant scale one).
+  Minimize summed logistic loss plus 2.5 times squared slopes, free
+  intercept, following #108. Keep that history forecast fixed. Fit a
+  single **nonnegative** addition to its log odds on flagged steps
+  only, with the same quadratic penalty, no refit of the intercept.
+  Zero means no prediction change. No tuning. Refit without motion as
+  a sensitivity on the same pauses.
+- Sum log losses through each early window or its first hit. Average
+  per eligible pause within date, then equally by date. Hold out full
+  development dates in turn. Train on all development dates for the
+  other seven once. Give all date scores, cue counts, observed vs
+  history-expected hits on flagged steps, misses and a 95% t interval
+  across date means. Drop each test date. Also remove the busiest
+  development date entirely and refit, keeping the original splits.
+  Report empty dates and skip a fit without both outcomes.
+
+- Keep each held-out history forecast and trained increment fixed.
+  With seed 548914, rotate all A starts together by a uniform integer
+  number of ns per block modulo [first start, last end), 999 times.
+  Change only the flag. This tests placement against the same cyclic
+  spacing. Edges, activity and phase are imperfectly preserved.
+  This rank is a diagnostic, not a causal test.
+
+## Try to break the source assignment
+
+1. Gate the fitted update. Require the second A click **at least
+   15 ms before t**, the first two clicks ≥15 ms apart, two valid
+   positive IPIs (fields 1, 2, excluding 65535 on the [same
+   grids](join_pulse.py)) within 0.10 ms of each other and both
+   >0.10 ms on the same side of b's median (≥3 usable IPIs).
+   These are click-internal pulse spacings. Keep the original
+   denominator and no added odds when evidence is missing. Also
+   count the second-click timing requirement alone. This checks
+   how much the test depends on one mark and on later annotation.
+2. For cued hits check the nearest A mark anywhere on that recorder.
+   Within 15 ms, move c's start to its second click and check the
+   200 ms advance and 0.2–1 s lead again with the same cue.
+   Check b and c medians within 0.05 ms and the cue median >0.10 ms
+   from both. Separately require reciprocal single-credit links
+   for a, b, c and the cue in one secondary tag and REC, including
+   a 0.2–1 s lead on that clock. Neither shape links nor pulse
+   separation identifies an animal. Never feed these checks back.
+3. On [S04](../SOURCES.md#s04-may-recordings) run the frozen
+   no-motion forecast on [the same 13 sheets](join_may.py)
+   grouped by the two May dates. Keep A pooled. For each flagged
+   pause compare every distinct cue and return on raw mono audio
+   with [#108's first-two-click test](early_entry.py) (60 kHz,
+   3–20 kHz, ≥16 times median power, minimum within-call waveform
+   similarity ≥0.65 and maximum across <0.55). Count full-scale
+   samples in those snippets as ambiguous. Report hits and misses.
+   This is an acoustic check on different recordings with weaker
+   labels. It cannot validate an individual on S19A.
+
+## Decision and reproduction
+
+- Require ≥40 distinct flagged pauses on ≥5 dates in **each**
+  panel. With less, call the corresponding comparison inconclusive.
+  Require gain ≥0.005 nats per pause on both panels (roughly a
+  0.5% geometric likelihood improvement), positive on every date
+  omission and busiest-date refit, and strictly above ≥95% of
+  rotations in each. Retire the timing boost if it misses the
+  numerical criteria with adequate support. If all pass, keep only
+  an exploratory timing candidate. Require comparable independent
+  source support and positive source-gated scores for an individual
+  interpretation. The two May days alone cannot meet that bar.
+- Run `python3 -I experiments/join_advance.py "$D" --cases` on
+  development first. Freeze before `--later` and `--may`. Use the
+  [#1000 inputs](README.md#one-second-joins) plus SHA-pinned S06
+  sensor files and [S04 sound](may-audio.sha256). Print each
+  scored step, source rows, flag, outcome and both predictions.
+  Rebuild the decisive counts and scores separately from the
+  source files. Leave these dates spent regardless of direction.
