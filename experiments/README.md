@@ -4260,7 +4260,12 @@ click two plus 100 ms raises loss by .0072267 and .0077995 nats
 relative to the activity comparison. The reported gains are negative.
 
 [Later diagnostics](join_margin.py) report 127 earlier, four within
-2 ms, 144 later than the wearer's second mark. Of 275, only 72 have
+2 ms, 144 later than the wearer's second mark. Under `reference all`
+expect 275, 127, 156.116317, 61.727884 and 108.734106. Compare the 14
+date rows with the separate check. Both give 124.163636 for the mean
+under permutation of observed lags. The post hoc bootstrap resamples
+whole dates 20,000 times with seed 564 and gives −.00505 to +.10667
+for observed minus expected share. Of 275, only 72 have
 the second mark plus 100 ms strictly before issue. The bound uses
 the distribution of the flagged count conditional on k marked returns.
 Rows labelled pooled weight all returns equally. The rest average dates

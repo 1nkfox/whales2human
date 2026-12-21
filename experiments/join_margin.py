@@ -6,7 +6,8 @@ import sys
 from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 from pathlib import Path
-from statistics import mean, median
+from random import Random
+from statistics import mean, median, quantiles
 
 jo = runpy.run_path(str(Path(__file__).with_name("join_order.py")))
 S, MS, Q = jo["S"], jo["MS"], jo["STEP"]
@@ -277,6 +278,21 @@ def timing_reference(rows, days, data):
             ]
         ),
     )
+    # Descriptive whole-date resampling of the pooled share contrast.
+    rng = Random(564)
+    dates = [counts[d] for d in sorted(counts)]
+    draws = []
+    for _ in range(20000):
+        batch = rng.choices(dates, k=len(dates))
+        if not any(c["cued"] for c in batch):
+            continue
+        observed = sum(c["early"] for c in batch) / sum(c["cued"] for c in batch)
+        reference = sum(c["early_expected"] for c in batch) / sum(
+            c["expected"] for c in batch
+        )
+        draws.append(observed - reference)
+    cuts = quantiles(draws, n=40, method="inclusive")
+    print("date bootstrap", len(dates), len(draws), cuts[0], cuts[-1])
     # Each onset delay is equally likely at each first gap under permutation.
     ordered = sorted(lags)
     print("permutation mean", mean(bisect_left(ordered, g - 2 * MS) for g in gaps))

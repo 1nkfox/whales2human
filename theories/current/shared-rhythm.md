@@ -59,7 +59,7 @@ the peak also appeared at the same time since B last started. Adding
 A's actual ending worsened forecasts on all three later dates. Test
 a change of pace where the two schedules diverge.
 
-The [order test](join-order.md) found 127 of 275 close returns
-before the wearer’s second mark by more than 2 ms. A first mark or
-a common schedule remains possible. Check the order with independently
-assigned starts and measure when each was recognizable.
+The [order test](join-order.md) was inconclusive. A later timing check
+found 127 of 275 cued returns before click two against about 109 expected
+at equal elapsed time. Check the order with independently assigned starts
+and measure when each was recognizable.

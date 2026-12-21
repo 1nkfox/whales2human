@@ -342,6 +342,9 @@ def samples(day, pool, ids, wearer, right, cuts, clean):
 def verify():
     labels, days = load(Path(sys.argv[1]))
     totals = [[], []]
+    reference = defaultdict(list)
+    gaps_seen, delays_seen = [], []
+    collisions = Counter()
     for tag, ids in labels.items():
         if not any(focal[i] for i in ids):
             continue
@@ -375,6 +378,13 @@ def verify():
             from bisect import bisect_right
 
             timer = sorted(start(x) for x in unflag)
+            second = {start(x): times[x][1] for x in unflag if len(times[x]) > 1}
+
+            def early(t):
+                k = bisect_right(timer, t)
+                if k == 0 or t - timer[k - 1] >= 1:
+                    return 0
+                return int(t + 2 * M < second[timer[k - 1]])
 
             def z(t):
                 return int(bisect_right(timer, t) - bisect_right(timer, t - 1) > 0)
@@ -385,6 +395,46 @@ def verify():
                         continue
                     controls = [z(end(x) + age) for x, d in delays.items() if d >= age]
                     totals[alt].append((z(start(j)), mean(controls)))
+                    if alt:
+                        before = [
+                            early(end(x) + age) for x, d in delays.items() if d >= age
+                        ]
+                        t = start(j)
+                        reference[days[tag]].append(
+                            (
+                                z(t),
+                                early(t),
+                                sum(controls) / D(len(controls)),
+                                sum(before) / D(len(before)),
+                            )
+                        )
+                        if z(t):
+                            (a_row,) = [x for x in unflag if 0 <= t - start(x) < 1]
+                            lag = t - start(a_row)
+                            delays_seen.append(lag)
+                            gaps_seen.append(times[a_row][1] - start(a_row))
+                            shared = any(
+                                abs(v - u) <= M for v in times[a_row] for u in times[j]
+                            )
+                            collisions.update(
+                                shared=shared,
+                                early_shared=early(t) * shared,
+                                tie_shared=shared and abs(t - times[a_row][1]) <= 2 * M,
+                                coincident=lag == 0,
+                                nearby=0 < lag <= M,
+                            )
+                            for limit in (10, 50, 100):
+                                collisions[limit] += early(t) and lag <= limit * M
+    for date, values in sorted(reference.items()):
+        n, k, total, part = map(sum, zip(*values))
+        scaled = n * part / total if total else D(0)
+        print("reference", date, n, k, f"{total:.6f}", f"{part:.6f}", f"{scaled:.6f}")
+    print("pair checks", dict(collisions))
+    print(
+        "permutation mean",
+        sum(lag + 2 * M < gap for lag in delays_seen for gap in gaps_seen)
+        / len(delays_seen),
+    )
     for batch in totals:
         print(
             "parent returns after expected",

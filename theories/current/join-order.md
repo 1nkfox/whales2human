@@ -1,12 +1,12 @@
 # Which voice led the close starts?
 
-**In 127 of 275 close returns, the other voice started more than 2 ms
-before the tag wearer's second click reached the recorder.** If those
-marks are corresponding direct arrivals, that click was already too late
-to trigger those starts. This timing check was added after scoring.
-Our planned test of whether the wearer preferentially led was
-**inconclusive**. One earlier date with just one comparison changed
-the sign of the result.
+**The planned test of which voice led was inconclusive.** On the same
+recordings, 127 of 275 cued returns preceded the wearer's second
+click by more than 2 ms, against about 109 expected at the same
+elapsed time in the other voice's cycle. This post hoc comparison
+leaves room for coincidence. Removing one earlier date reversed the
+planned order gain. Matching the distance between starts more closely
+also reversed it in the earlier panel.
 
 [T02](shared-rhythm.md) · @khakhulin with OpenAI Codex ·
 [#564](https://github.com/DenisSergeevitch/whales2human/pull/564) ·
@@ -69,16 +69,17 @@ whole date gains. Repeated tags and encounters limit its interpretation.
 
 These are alternative samples, and the last later sample misses the
 support floor. The time shifts are sensitivity checks on a common
-recorder. On 2 March 2015, S19A lines 579 → 583, p was .875 but A
-(line 584) started 156.4 ms **later**, costing .629 nats. On 10 April
-2015, 2983 → 2984, A (2985) followed by 331 ms, costing .477.
+recorder. On 2 March 2015 (S19A rows A 584, B previous 579, B return
+583), p was .875 but A started 156.4 ms **later**, costing .629 nats.
+On 10 April 2015 (A 2985, B previous 2983, B return 2984), A followed
+by 331 ms, costing .477.
 
 Of 1,617 returns, 24 lacked a full symmetric window within the cluster,
 1,064 had no A onset in the window, one had multiple, two had disputed
 credit and five were within 2 ms. Of the remaining 521, 183 had no
 alternative order at the same elapsed time. The 338 informative returns
 include both orders. They are a different denominator from the 275
-A-first starts in the parent.
+cued returns in the parent, which include ties at onset.
 
 ## What could be known before a return?
 
@@ -137,38 +138,77 @@ the parent's one-second window by B's return.
 | Second strictly before B, even with continuous updates | 113 | 32 | 145 |
 | Second plus 100 ms strictly before B | 90 | 26 | 116 |
 
-Of 275, **127** B starts preceded the second mark by more than 2 ms,
-four fell within ±2 ms and 144 followed it by more than 2 ms. One
-of those four fell strictly after it. Removing the largest date,
-2 March 2015, leaves **73/163** clearly earlier. The dissimilar-pulse
-and shared-click screen leaves **51/121**, including 8/23 later.
-Only 35/121 met the scheduled recognition rule.
+After the [pulse and shared-mark screen](#what-was-observed),
+**51/121** B returns preceded A's second click by more than 2 ms,
+including 8/23 later. Only 35/121 met the scheduled recognition rule.
+This screen uses the outcome. The comparison below concerns the full
+sample of 275.
+
+### How many early starts would timing alone predict?
+
+Following [@siriusfreak's review](https://github.com/DenisSergeevitch/whales2human/pull/564#pullrequestreview-6441386553),
+split the censored parent comparison at click two. For each of the
+1,617 returns, look at the same elapsed time since B last ended in
+every wait still at risk on that tag. Include the actual wait. Count
+A onsets in the previous second, including exact onset ties. For the
+earlier subset also require A's second click to be more than 2 ms
+later. Sum the two fractions separately across returns. This comparison
+uses the parent tag grouping, broader than the planned order test.
+
+| Sample | Cued returns | Expected cued | Before click two | Expected before | Expected before at observed count |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| All | 275 | 156.12 | 127 | 61.73 | 108.73 |
+| Omit 2 March 2015 | 163 | 85.09 | 73 | 35.50 | 68.00 |
+
+The last column multiplies the observed cued count by the expected
+early share (61.73/156.12, or 39.5% overall). The observed share was
+46.2%. The **6.6 percentage point difference** ranged from −0.5 to
++10.7 points in the middle 95% of 20,000 whole-date bootstrap draws.
+Two dates, 2 and 26 March, supplied 112 and 62 cued returns. This
+is a sensitivity check on 14 reused dates with uneven support.
+
+A different comparison keeps all 275 observed cues. Randomly pairing
+their observed A-to-B delays with their A first gaps gives an exact
+mean of **124.16** before click two. This preserves the delay distribution
+by construction. It cannot explain why there were 275 cues to begin with.
+
+Four B starts were within ±2 ms of A's second click and 144 followed
+it by more than 2 ms. One of those four fell strictly after it. All
+four share a mark within 1 ms with the cue series. In total 51/275
+share such a mark, including 26/127 earlier starts. Four starts tie
+A's first mark exactly. Some overlaps may involve duplicate annotations.
 
 Faster updates could in principle recover at most **44** more of these
 cases with the same recognition delay (116 − 72). In 159 cases even
 continuous updates would be too late under that rule. Two examples
 show why the distinction matters.
 
-- On 26 March 2015, lines 1691 → 1692, A's second mark preceded B by
+- On 26 March 2015 (A 1691, B previous 1690, B return 1692), A's second mark preceded B by
   258.675 ms. At the decision 230.894 ms before B, the mark was only
   27.781 ms old. A faster update could help.
-- On 12 April 2016, lines 3216 → 3217, B arrived just 86.900 ms after
+- On 12 April 2016 (A 3216, B previous 3214, B return 3217), B arrived just 86.900 ms after
   A's onset, **190.375 ms before** A's second mark. No faster update
   could make that second mark available.
 
 With corresponding first arrivals, a path from A via B to the recorder
 cannot beat the direct path from A. Echoes, missed clicks, uncertain
 credit and timing error can defeat that argument. The 2 ms allowance
-is assumed. A single mark could suffice to cue a start. The 100 ms
-allowance models reporting, with no claim about reaction times.
+is assumed. For the 127 earlier starts, a direct second click would
+already be too late. Even the **first** click leaves little time in
+many cases. Of those 127, 43 had onset lags at most 100 ms, 18 at most
+50 ms and eight at most 10 ms, including ties. With a tag near A,
+sound traveling at 1,500 m/s and no reaction time, 100 ms allows about
+75 m of separation for a round trip. Any response latency reduces
+that distance. The scheduled 100 ms allowance models reporting only.
 
-## Could a smaller boost help? · post hoc
+## Could a smaller boost help under equal date weights? · post hoc
 
 For an observed set with h flagged returns, let H count flagged returns
 in a k-subset drawn using baseline weights. Giving flagged waits a
 multiplier exp(b) saves b h − log E[exp(b H)]. The slope at zero is
 h − E[H] and the second derivative is minus a variance. Summing or
-averaging preserves concavity. A nonpositive initial slope rules out
+averaging preserves concavity. With equal date weights a nonpositive
+initial slope rules out
 **every fixed positive boost** for that score on these cases. This
 bounds a single rule, not other models or other encounters.
 
