@@ -120,7 +120,7 @@ def main():
 
     verdict = "fragile exploratory association" if (not clean_range and fragile) else "robust"
     print(f"\nDESCRIPTIVE verdict: {verdict}")
-    print("  (boundary-tuned to 250 ms; rests on 2 dates / 3 events; overlapping histories)")
+    print("  (exact 3/4 vs 0/15 split holds at 240 and 250 ms; rests on 2 dates / 3 events; overlapping histories)")
 
     if args.csv:
         with args.csv.open("w", newline="", encoding="utf-8") as f:
