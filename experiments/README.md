@@ -4229,3 +4229,15 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Gulf second clock
+
+[T-1020](../theories/failed/gulf-second-clock.md) compares two research products for sw02_254c. Obtain [S1020D](../SOURCES.md#s1020d-second-by-second-profile) as `$D/depth.rda` and [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) as `$D/clall.txt` outside the checkout. Both hashes are checked before reading. No R scripts, network or manual labels needed during scoring. From the root, tested with Python 3.14.6 on macOS.
+
+```sh
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install rdata==1.1.0 pandas==3.1.2 numpy==2.5.5
+"$D/env/bin/python" -IB experiments/second_clock.py "$D/depth.rda" "$D/clall.txt"
+```
+
+Expect 42,289 seconds and 44,602 rows. Late loss 0.08101212 for nearest vs 0.01722305 for floor. Maximum runs 25 and 15 s, then 25 and 8 s with the outgoing interval screen. Final decisions `depth transfer fail`, `ten-second blanks pass`, `interval and rate checks fail`. NumPy seeds 1020–1023. The R reader warns about fallback constructors for grouping and table classes. A separate direct read of the three numeric columns agreed on every value.
