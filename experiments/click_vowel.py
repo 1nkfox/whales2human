@@ -620,6 +620,13 @@ def analyse(rows, spec, R=ROTATIONS, out=print, steps_file=None, jobs=1, extras=
     fmt = lambda p: "unknown" if p is None else f"{p:.4f}"
     out(f"Rotations {R}: p_upper {fmt(p_upper)}, p_lower {fmt(p_lower)}"
         + (f", rotated beta_z mean {sum(bz) / len(bz):.6f}" if bz else ""))
+    if bz:
+        q = sorted(bz)
+        mean_rot = sum(bz) / len(bz)
+        out(f"  rotated beta_z 2.5%/50%/97.5%: {q[int(0.025 * len(q))]:.6f} / "
+            f"{q[len(q) // 2]:.6f} / {q[min(len(q) - 1, int(0.975 * len(q)))]:.6f}")
+        out(f"  post hoc: OR relative to the rotation mean {math.exp(beta - mean_rot):.4f}, "
+            f"upper bound {math.exp(beta - mean_rot + 1.96 * se):.4f}")
     v = verdict(n, nz, yz, beta, p_lower, p_upper, gain, scored, beta_dom, beta_guard, hi)
     out(f"Verdict (H_react): {v}")
     out(f"Audit: coincident click a, OR_a {math.exp(beta_a):.4f} (beta {beta_a:.6f}), "
