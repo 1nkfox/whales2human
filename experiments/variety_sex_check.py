@@ -238,6 +238,52 @@ def april_check(d):
     return results, strict
 
 
+def compare_recipients(out, rec, earlier, gap, male):
+    """Post hoc comparisons holding date, recording, recipient and A's pace class fixed."""
+    young = male | {"6058"}
+    errors = {}
+    for (a, b), (day, _, caller, who, _, _, nums, _) in out.items():
+        h = earlier[day, who]
+        weights = [0, F(1, 4), (1-nums[0])/2, F(caller not in male, 2)]
+        errors[a, b] = [abs(gap[b][0]-h-w*(gap[a][0]-h)) for w in weights]
+
+    def compare(keys, label):
+        if not keys:
+            return
+        counts = Counter(out[k][0] for k in keys)
+        values = [sum(errors[k][j]/counts[out[k][0]] for k in keys)/len(counts) for j in range(4)]
+        print("gap MAE ms", label, len(keys), *map(float, values))
+
+    def both(keys, label):
+        cells = defaultdict(lambda: defaultdict(list))
+        for a, b in sorted(keys):
+            day, _, caller, who, _, _, nums, _ = out[a, b]
+            cells[day, rec[b], who, nums[1]][caller].append((a, b))
+        included = []
+        for (day, _, who, quick), parts in sorted(cells.items()):
+            if not (parts.keys() & male and parts.keys() - male):
+                continue
+            for caller, pairs in parts.items():
+                included.extend(pairs)
+                hits = sum(out[k][-2][2] == quick for k in pairs)
+                print("cell", label, day, who, quick, caller, "D", float(out[pairs[0]][-2][0]),
+                      "matches", hits, len(pairs), "median B ms", float(median(gap[b][0] for a, b in pairs)), pairs)
+        print("with both sexes", label, len(included))
+        return included
+
+    print("gap MAE columns: prior median, fixed, variety, female")
+    matched = both(out, "all")
+    peaks = [k for k in out if all(out[k][-1])]
+    juveniles = both([k for k in out if out[k][2] in young], "young")
+    both(peaks, "peaks")
+    both([k for k in peaks if not out[k][5]], "peaks-clear")
+    both([k for k in peaks if out[k][2] in young], "peaks-young")
+    for panel, keys in [("all", out), ("matched", matched), ("young", juveniles), ("peaks", peaks)]:
+        compare(keys, panel)
+        for day in sorted({out[k][0] for k in keys}):
+            compare([k for k in keys if out[k][0] != day], panel+" without "+day)
+
+
 def solve(d, full, groups, audit, families):
     names, day, who, gap, rec, alt = read(d, full, families)
     male = {"6035", "5727", "5703"}
@@ -259,7 +305,7 @@ def solve(d, full, groups, audit, families):
     def probability(keys):
         return F(1+sum(gap[k][0] <= 180 for k in keys), 2+len(keys))
 
-    out, recent = {}, {}
+    out, recent, earlier = {}, {}, {}
     for g, mapping in groups.items():
         if len({who[k] for k in mapping if k in ok}) < 2:
             continue
@@ -283,6 +329,7 @@ def solve(d, full, groups, audit, families):
                 continue
             x, y = int(gap[a][0] <= 180), int(gap[b][0] <= 180)
             h = probability(bb)
+            earlier[day[b], who[b]] = median(gap[k][0] for k in bb)
             prior = [i for i in prev if i in ok and who[i] == who[b] and marks[i][1] < origin[b]
                      and list(origin.values()).count(origin[i]) == 1]
             if prior:
@@ -299,6 +346,8 @@ def solve(d, full, groups, audit, families):
                          [v, x, y, *pred, *losses], flags)
     if audit:
         audit_clocks(d, groups, out, gap)
+        if not families:
+            compare_recipients(out, rec, earlier, gap, male)
     return values, out, contrasts, recent, april_check(d) if families else ({}, {})
 
 
@@ -385,7 +434,7 @@ if __name__ == "__main__":
     p.add_argument("folder", type=Path)
     p.add_argument("--all", action="store_true")
     p.add_argument("--list", action="store_true")
-    p.add_argument("--audit", action="store_true", help="scan alternative crop offsets")
+    p.add_argument("--audit", action="store_true", help="scan crop offsets and compare matched turns in F/U")
     p.add_argument("--families", action="store_true", help="separate A and J controls")
     args = p.parse_args()
     if args.families and not args.all:

@@ -333,7 +333,49 @@ def monotone(rows, weights, details=True):
     return err
 
 
+def older_counts(rows, calls):
+    """S605H. Column sizes and our counts of equal-type pairs for 2005 F."""
+    ids = "5130 5560 5561 5563 5703 5722 5727".split()
+    early = [c for c in calls if c.day.startswith("2005")]
+    current = marker_scores(early)
+    sizes = Counter(c.who for c in early if c.kind)
+    scar = [c.kind for c in early if c.who == "5727"]
+    [(kind, largest)] = Counter(filter(None, scar)).most_common(1)
+    other = len(scar)-largest
+    print("Schulz comparison, Scar S01", kind, largest, "other or untyped", other)
+    for source, totals in [
+        ("Schulz", [(36, 331), (101, 1433), (62, 840), (32, 174), (29, 82), (36, 630), (22, 57)]),
+        ("Antunes", [(36, 266), (103, 1382), (62, 765), (32, 174), (30, 86), (36, 561), (16, 49)])]:
+        values = {i: 1-Fraction(same, comb(n, 2)) for i, (n, same) in zip(ids, totals, strict=True)}
+        common = {i: v for i, v in values.items() if i in current}
+        assert common.keys() == current.keys()
+        print(source, "rank, tail, shared rank, shared tail, S01 rank", rank(values), tail(values, False),
+              rank(common), tail(common, False), rank(current), "above cutoff", sorted(i for i in ids if values[i] > .5))
+        for i in ids:
+            print(source, i, float(values[i]), "2005 S01", sizes[i], current.get(i))
+        # At least n - other calls must still have the dominant type.
+        n = totals[-1][0]
+        print(source, "Scar S01 upper bound", n, 1-comb(max(0, n-other), 2)/comb(n, 2))
+
+    # Antunes Table 3.2. All pre-Feb 3 entries of 1+1+3 and 5Reg.
+    # Allow any of the remaining types in Table 3.1 to fall before that day.
+    def possible(counts, missing):
+        for add in product(*(range(k+1) for k in missing)):
+            freq = counts + add
+            yield 1-sum(comb(k, 2) for k in freq)/comb(sum(freq), 2)
+
+    panel = [t for t in rows if t.b.day == "2005-02-03"]
+    choices = {"5727": list(possible((6, 8), (1,))), "5561": list(possible((11, 12), (3, 3, 1)))}
+    losses = []
+    for levels in product(*choices.values()):
+        d = dict(zip(choices, levels, strict=True))
+        losses.append(scores([replace(t, d=d[t.a.who]) for t in panel])[2])
+    print("Antunes count combinations", len(losses), "D ranges", {i: (min(ds), max(ds)) for i, ds in choices.items()})
+    print("Feb 3 history, fixed, original, alternative bounds", *scores(panel)[:3], min(losses), max(losses))
+
+
 def audit(rows, calls):
+    older_counts(rows, calls)
     # Derivatives for all rules that increase copying up to a D cutoff.
     w = weights(rows)
     for d in sorted({t.d for t in rows}):
