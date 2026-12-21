@@ -33,6 +33,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [#43](https://github.com/DenisSergeevitch/whales2human/pull/43) | [W03](theories/failed/vertical-order.md) | Use [S06](#s06-depth-and-posture) v2 deployment 1 WAVs for a separate April 2018 timing check. Compute cross-channel delays, physical bounds and train assignments. |
 | 2026-12-20 | @vezmenov · [#55](https://github.com/DenisSergeevitch/whales2human/pull/55) | [T02](theories/current/pacific-arrival.md) | Reuse [S08](#s08-hawaiian-array) from F01 on nine other dates. Match the survey workbook to 29 one-minute files, assign paths by delay and forecast acoustic arrivals. |
 | 2026-12-20 | @weals-theater · [#49](https://github.com/DenisSergeevitch/whales2human/pull/49) | [T-49](theories/current/convergence.md) | Reuse [S01](#s01-dominica-dialogues) and [S06](#s06-depth-and-posture) from [W02](discoveries/dive.md) for cross-tag openings, annotated activity, pressure, pitch and vertical separation. Reuse [S19A](#s19a-retagged-deployment) from [#37](https://github.com/DenisSergeevitch/whales2human/pull/37) on sw119a, sw119b, sw078a, sw078c, sw090a and sw090b. Check both focal flags by tag, onset and four gaps at S01 precision. Of 254 views, 250 agree and four have no match. The primary comparison is undirected. |
+| 2026-12-20 | @KarimovDev · [#90](https://github.com/DenisSergeevitch/whales2human/pull/90) | [T-90](theories/failed/alignment.md) | Reuse [W02](discoveries/dive.md) sources [S01](#s01-dominica-dialogues) and [S06](#s06-depth-and-posture) for linked openings, activity, depth, heading and pitch. Reuse the [091a/b traces](experiments/recipient-pace.sha256) from [#6](https://github.com/DenisSergeevitch/whales2human/pull/6) for a separate [spent date](theories/failed/dive-state.md). [S19A](#s19a-retagged-deployment) checks focal status and pulse spacing on development dates only. [S90M](#s90m-orientation-methods) informs interpretation. |
 | 2026-12-20 | @weals-theater with OpenAI Codex · [#114](https://github.com/DenisSergeevitch/whales2human/pull/114) | [T-114](theories/failed/masked.md) | Reuse [S01](#s01-dominica-dialogues), [S04](#s04-may-recordings) and [S05](#s05-birth-encounter) from [T-11](theories/failed/overlap.md) for onsets, local roles and click intervals around masked codas. [S19A](#s19a-retagged-deployment) from [#37](https://github.com/DenisSergeevitch/whales2human/pull/37) supplies sw103a on 12 April 2016 and now also checks S01 roles on the seven development dates using tag, onset and the first two intervals. No precomputed histories. Use the assignment checks in [#92](https://github.com/DenisSergeevitch/whales2human/pull/92), including disputed May sheets from [#48](https://github.com/DenisSergeevitch/whales2human/pull/48) and disputed S01 labels from [#71](https://github.com/DenisSergeevitch/whales2human/pull/71). |
 | 2026-12-20 | @ildarshidullin-png · [#152](https://github.com/DenisSergeevitch/whales2human/pull/152) | [T-152](theories/failed/dialogue-history.md) | Reuse [paired opening inputs](theories/current/paired-opening.md) from [#62](https://github.com/DenisSergeevitch/whales2human/pull/62). Use [S01](#s01-dominica-dialogues) development roles with simultaneous tags for credit checks, [S19A](#s19a-retagged-deployment) sw103a focal and Whale labels, [S04](#s04-may-recordings) May sheets and [S05](#s05-birth-encounter) birth segment roles. Rebuild starts and four cumulative click counts to forecast the next opening from three earlier ones. No audio or source rows distributed. |
 | 2026-12-20 | @vezmenov · [#58](https://github.com/DenisSergeevitch/whales2human/pull/58) | [T-58](theories/current/spectral-entry.md) | Reuse [S06](#s06-depth-and-posture) from W02 and [S19A](#s19a-retagged-deployment) from [#19](https://github.com/DenisSergeevitch/whales2human/pull/19). Match [S58B](#s58b-spectral-labels) labels and timing types to pressure, pitch and starts on eight dates. |
@@ -284,6 +285,16 @@ The file comparison reuses [S19A](#s19a-retagged-deployment), **Maor Assayag, Sh
 files. The document describes the toolbox license. Separate reuse terms for
 the guide are unclear. We link to it and use no toolbox code.
 
+## S90M Orientation methods
+
+**Biologging Tools Project**. Technical explanations
+[Animal Orientation](https://animaltags.org/biologging-tools-project/metrics-computation/technicals/technical-explanation-animal-orientation/)
+(2022, revised 2024-09-07) and
+[From tag to animal frame](https://animaltags.org/biologging-tools-project/metrics-computation/technicals/technical-explanation-from-tag-to-animal-frame/)
+(2022, revised 2026-08-11). Method background for interpreting heading,
+pitch and possible changes in tag position in T-90. Page reuse terms
+unclear. No code, figures or data copied.
+
 ## S2B Click spectra
 
 **Gašper Beguš, Ronald L. Sprouse, Andrej Leban, Miles Silva and Shane Gero**, [Vowel- and Diphthong-Like Spectral Patterns in Sperm Whale Codas](https://doi.org/10.1162/OPMI.a.252), *Open Mind* (2025). Dominica Sperm Whale Project recordings. [OSF deposit](https://doi.org/10.17605/OSF.IO/A32KE) by Gašper Beguš and Ronald Sprouse (2024). [Checksums](experiments/recipient/inputs.sha256) under the original folder name `S13`. We used the focal flags and durations in [codamd.csv](https://osf.io/download/8jmp7/) and counted rows in [clickspec.csv](https://osf.io/download/eqvt5/) for the role check. The audio follow-up compares 7,168 spectral profiles from that second file to peaks in [S07](#s07-wham-clips). The same `codamd.csv` bytes also occur in [S58B](#s58b-spectral-labels). The spectra here come from A32KE. The article is CC BY 4.0. We found no separate dataset license on OSF. Retrieve from the authors.
@@ -347,6 +358,16 @@ T-58 uses focal assignment, local roles, REC, start times and click intervals fo
 [T-176](theories/current/alternating-voices.md) uses the same Assayag et al. table for sw106a, sw114a, sw119a, sw061b, sw078a, sw085a and sw090a. Match to S01 by REC, start, count and all inter-click intervals, then compare within-click IPI1-40 medians. No individual names, source audio or data files are redistributed. The two tables reuse recordings and may share attribution evidence.
 
 [T-49](https://github.com/DenisSergeevitch/whales2human/pull/49) also uses sw119a, sw119b, sw078a, sw078c, sw090a and sw090b. Check both focal flags by tag, onset and four gaps at S01 precision. Of 254 views, 250 agree and four have no match. The primary comparison is undirected. These labels describe the same S01 recordings and add no independent encounters. The repository README mentions MIT, its LICENSE specifies Apache 2.0 and separate terms for the CSV are unclear. No source data are redistributed.
+
+[T-90](theories/failed/alignment.md) audits roles on the same six tags as
+[T-49](theories/current/convergence.md). These are sw119a/b (29 April 2014),
+sw078a/c (19 March 2015) and sw090a/b (31 March 2015). Reuse the
+[checksum](experiments/paired-opening.sha256) from the [paired opening test](theories/current/paired-opening.md).
+For rows with `nClicks` ≥ 5, match `Tag`, `TsTo` and `ICI1`–`ICI4` to
+[S01](#s01-dominica-dialogues) and check `Focal` against the local role.
+Compare median pulse spacing from `IPI1`–`IPI5` with other focal openings
+on each tag. These shared observations do not independently identify
+the caller or enter the forecast.
 
 [T-85](https://github.com/DenisSergeevitch/whales2human/pull/85) reuses
 this same table at `aab40e2` as [`retagged/codas.csv`](experiments/pulse_turn_5s.sha256).
