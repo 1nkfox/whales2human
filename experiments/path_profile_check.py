@@ -1,8 +1,9 @@
 """Recount T-834 assignments and forecasts from raw windows, given the marked times."""
 import argparse
+import hashlib
 import json
-from collections import defaultdict
-from itertools import permutations
+from collections import Counter, defaultdict
+from itertools import pairwise, permutations
 from pathlib import Path
 from statistics import fmean
 
@@ -38,6 +39,41 @@ def identify(x):
     db = np.sort(old[:, :, 0])[:, 1]
     h = win(v[:, 0], db)
     return p, h, p if min(np.ptp(db), np.ptp(v[:, 0])) <= 3 else h
+
+
+def day_links(root):
+    """Look for rival links before using any focal labels. Include unlabelled rows."""
+    hashes = {}
+    for table in ("inputs.sha256", "sensor-shape.sha256"):
+        for line in Path(__file__).with_name(table).read_text().splitlines():
+            digest, key = line.split()
+            name = Path(key).name
+            if name.startswith("sw140") and name.endswith(".xls"):
+                if hashes.setdefault(name, digest) != digest:
+                    raise ValueError(name)
+    assert len(hashes) == 21
+    intervals, roles = defaultdict(dict), {}
+    for name, digest in hashes.items():
+        path = root/name
+        if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            raise ValueError(name)
+        sh = xlrd.open_workbook(str(path)).sheet_by_index(0)
+        for i in range(1, sh.nrows):
+            r = sh.row_values(i)
+            t = [round(x*60000) for x in r[4:] if x != ""]
+            if len(t) == r[0] and len(t) >= 4 and all(x < y for x, y in pairwise(t)):
+                key = (name, i+1)
+                intervals[name[5]][key] = [y-x for x, y in pairwise(t)]
+                roles[key] = r[1]
+    hits = [(a, b) for a, u in intervals["a"].items() for b, v in intervals["b"].items()
+            if len(u) == len(v) and all(abs(x-y) <= 120 for x, y in zip(u, v))]
+    degree = Counter(k for pair in hits for k in pair)
+    unique = [(a, b) for a, b in hits if degree[a] == degree[b] == 1]
+    print("day", len(roles), "4+ rows", len(hits), "links", len(unique), "unique",
+          Counter((roles[a], roles[b]) for a, b in unique))
+    for a, b in hits:
+        if degree[a] > 1 or degree[b] > 1:
+            print("rival", a, b)
 
 
 def check_tags(root):
@@ -190,5 +226,11 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root", type=Path)
     p.add_argument("log", type=Path, nargs="?")
+    p.add_argument("--day", action="store_true", help="check timing against all 21 tag sheets")
     args = p.parse_args()
-    main(args.root, args.log)
+    if args.day:
+        if args.log:
+            p.error("--day takes only the input directory")
+        day_links(args.root)
+    else:
+        main(args.root, args.log)
