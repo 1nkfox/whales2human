@@ -154,6 +154,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#368](https://github.com/DenisSergeevitch/whales2human/pull/368). No discovery changed. [Another feeding buzz](theories/failed/buzz-direction.md) helped predict a second whale's return after a gap on only one of four test pairs. The clock check concerns a [separate comparison](https://github.com/DenisSergeevitch/whales2human/pull/339).*
 
+*Reviewed 2026-12-20 by @ZabelinK in [PR #352](https://github.com/DenisSergeevitch/whales2human/pull/352). No discovery changed. The [listener study](theories/current/descent-reinforcement.md) limits comparisons for two earlier cases and leaves the published [caller result](discoveries/dive.md) unchanged.*
+
 *Reviewed 2026-12-20 in [#358](https://github.com/DenisSergeevitch/whales2human/pull/358). No discovery changed. The [dialect forecast](theories/failed/clan-depth.md) increased error for a second whale's depth change. W02 concerns the caller and W03 concerns arrival order.*
 
 *Reviewed 2026-12-20 in [#366](https://github.com/DenisSergeevitch/whales2human/pull/366). No discovery changed. The [dialect rule](theories/failed/local-turn.md) improved the next-speaker forecast on only three of seven development dates and lost slightly on the sole EC2 date.*
@@ -182,6 +184,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20. The [shallow-return forecast](theories/failed/resurfacing.md) in [#53](https://github.com/DenisSergeevitch/whales2human/pull/53) changes no discovery. [W02](discoveries/dive.md) concerns the caller. Using the other voice’s tempo increased the average forecast error for a return to shallow water.*
 
+*Reviewed 2026-12-20 in [#207](https://github.com/DenisSergeevitch/whales2human/pull/207). No discovery changed. The [first-gap replay](experiments/translator/README.md) describes preceding tag motion with a sensitivity check for tag release. W02 evaluates subsequent return time and no recipient response was measured here.*
+
 *Reviewed 2026-12-20 in [#84](https://github.com/DenisSergeevitch/whales2human/pull/84). No discovery changed. The [within-coda timing correction](theories/failed/syntax.md) increased error against the opening beat in all 21 Pacific years tested.*
 
 *Reviewed 2026-12-21 in a direct maintainer update. No discovery changed. The [translation progress bar](AGENTS.md#the-translation-progress-bar) starts at 7 of 28 checks. Hear and pattern are transferred but unsettled, because [call boundaries](theories/current/endings.md) and callers remain disputed and counting explains part of [W01](discoveries/closing.md). Caller is found only, because [W02](discoveries/dive.md) is exploratory. No check has passed from the listener stage onward.*
@@ -201,5 +205,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#381](https://github.com/DenisSergeevitch/whales2human/pull/381). No discovery changed. The [return deadline](theories/failed/return-deadline.md) changed which role forecasts were scored. The shift missed the planned threshold and local roles do not identify listeners.*
 
 *Reviewed 2026-12-21 in [#420](https://github.com/DenisSergeevitch/whales2human/pull/420). No discovery changed. The [short-lead share](theories/failed/return-competition.md) failed its date-omission rule. The recordings and labels were already used.*
+
+*Reviewed 2026-12-20 in [#161](https://github.com/DenisSergeevitch/whales2human/pull/161). No discovery changed. The [turn-length forecast](theories/failed/turn-length.md) failed: a run of codas by one annotated role did not predict the length of the next annotated role's run on S01 development dates. Roles are tag-local labels, not identified whales.*
 
 *Reviewed 2026-12-20 in [#362](https://github.com/DenisSergeevitch/whales2human/pull/362). No discovery changed. [The deep-rise test](theories/current/deep-rise.md) is an evidence gap on the 13 frozen tags. There, annotated codas at 50 m or deeper never fell in a level bottom phase, and 0 of 384 retained descents rose. Revised after review: a [post hoc extension](theories/current/deep-rise.md#post-hoc-extension-three-tags-added-after-review) adds 061b, 085a and 114b. On 061b, 40 level times all followed a cue, and 12 rises came in three runs on one date with no uncued comparison. The 16-tag verdict is still an evidence gap, with 1 scorable date. Revised again after a recount by @siriusfreak: adding 097a, 114a and 115b (62 more descents, no rise) gives 755 retained on 19 tags, 12/346 rises after a cue vs 0/409 otherwise and still 1 scorable date, so the [19-tag verdict](theories/current/deep-rise.md#second-post-hoc-extension-097a-114a-and-115b) is an evidence gap.*
