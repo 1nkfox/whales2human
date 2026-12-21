@@ -3,10 +3,13 @@
 [T-414](https://github.com/DenisSergeevitch/whales2human/pull/414) · @noesskeetit · 2026-12-21 · exploratory forecast retired
 
 **The prespecified forecast failed on four reused Norwegian pairs.**
-After a whale's stroke count rose, we asked whether it would fall
-in the next minute, and vice versa. Adding the other whale's earlier
-feeding buzz to both animals' movement and feeding histories slightly
-increased prediction error. The cue helped on only one pair.
+After B's stroke count rose, we asked whether it would fall in the next
+minute, and vice versa. Adding the onset of a feeding buzz by A to both
+whales' movement and feeding histories yielded **no measurable gain**.
+The equal-pair Brier error rose slightly from 0.245243396 to 0.245316002.
+The gain of −0.000072606 had a descriptive 95% interval of
+[−0.000282768, +0.000137556]. It spans both signs, so these data cannot
+establish systematic worsening.
 
 [Frozen plan](../../experiments/stroke-reversal-plan.md) ·
 [Input hashes](../../experiments/stroke-reversal.sha256) ·
@@ -24,10 +27,11 @@ The plan required a Brier gain of at least **+0.005 against both baselines**.
 | Simple → Full | 0.247572945 → 0.245316002 | +0.002256943 | +0.004475545 |
 | Simple → Simple + X | 0.247572945 → 0.247936494 | −0.000363549 | −0.000739676 |
 
-Both primary gains fell short. Simple already knew whether stroke count
-was rising or falling. Adding the buzz alone made Simple worse. The
-improvement from Simple to Full came from the richer history model,
-which performed best with the new buzz flag left out.
+Both primary gains fell short. Simple knew only whether stroke count was
+rising or falling. The +0.002256943 gain from Simple to Full includes
+changing the model and adding both whales' histories. Only Strong → Full
+isolates the cue's contribution to the history model. Adding the buzz
+alone to Simple also gave a small negative gain.
 
 ## Which minutes counted?
 
@@ -86,6 +90,10 @@ observed rate in parentheses.
 | 259b → 259a | 363 | 236 | 187 | 51/83 (0.61446) | 56/104 (0.53846) |
 | Pooled | 8774 | 3953 | 3211 | 534/961 (0.55567) | 1240/2250 (0.55111) |
 
+In every pair, the observed reversal rate was higher in cued minutes
+in one direction and lower in the other. These unadjusted differences
+cannot establish whether either whale reacted.
+
 ## How the forecasts were made
 
 **Leave-one-pair-out cross-validation** held out each whole experiment,
@@ -106,6 +114,15 @@ The pooled score weights every minute equally across all four pairs.
 * **Full** adds only X to Strong. Both logistic fits standardize on the
   training fold and use a summed negative log likelihood with an L2
   penalty of 1 on slopes and a free intercept.
+
+**Depth timing clarified after review.** Both the [scorer](../../experiments/stroke_reversal.py)
+and the [independent check](../../experiments/stroke_reversal_check.py)
+use B's `depth_first[i−1]` and `depth_first[i−1] − depth_first[i−2]`
+at the start of minute `i`. For A they use `depth_first[j−1]` and
+`depth_first[j−1] − depth_first[j−2]` before cue minute `j`. B's row
+`i` must have coverage, but neither the depth at `t` (`depth_first[i]`)
+nor B's buzz flag for the coming minute enters the forecast. That flag
+is unavailable at `t`. Using depth at `t` would change the frozen model.
 
 ### Brier error and gains
 
@@ -172,10 +189,27 @@ positive gain in the population.
 
 **Post-hoc reweighting check.** The largest Strong − Full Brier gain in
 any of the eight directions was **+0.000422027** for 241b → 241a.
-With predictions fixed, applying common nonnegative weights to the two
-models and normalizing them to sum to one gives a weighted average of
-the eight gains. That average cannot exceed the largest gain. No such
-reweighting can reach +0.005. This bound concerns these predictions only.
+Keep those predictions fixed and use the same nonnegative direction
+weights for both models, normalized to sum to one. The weighted gain
+cannot exceed +0.000422027, so no such reweighting reaches +0.005.
+This bound applies only to those eight Strong − Full comparisons.
+
+### What does the gain measure? A post-review clarification
+
+Suppose we knew the true reversal probabilities given history H alone
+and given H plus the cue X. Let q(H) be the probability of a cue given H
+and δ(H) the difference in reversal probability between cued and uncued
+minutes at that history. Under identical weighting, the expected Brier
+gain from learning X is `E[q(H)(1−q(H))δ(H)²]`, where the expectation
+averages over histories. For a constant difference δ and `p = E[q(H)]`,
+this equals `[p(1−p) − Var(q(H))]δ²`. It is at most `p(1−p)δ²`, with
+equality for nonzero δ only when q(H) is constant across histories.
+
+Here `961/3211 ≈ 0.299` weights minutes equally. Our main score weights
+pairs equally and compares regularized models refitted on three pairs
+at a time. We cannot invert the observed gain or its interval to infer
+the size of a biological response. The +0.005 threshold was a forecast
+criterion.
 
 ## What if the two whales were close?
 
@@ -184,14 +218,21 @@ We excluded the same-whale 248a/b and 250a/b deployments following
 [Kvadsheim et al. (2020), S164F](../../SOURCES.md#s164f-double-deployments).
 The [#401 separation audit](https://github.com/DenisSergeevitch/whales2human/pull/401)
 found direct evidence of sustained proximity only for 241a/241b.
-It reports separations of 5–63 km among other Norwegian pairs during
-sonar, including separations on 244a/245a and 255b/c. Distances during
-the scored baseline minutes are unknown.
+The planned comparison of 241a/241b with the other three pairs therefore
+distinguishes how well proximity was documented. It cannot classify
+which whales heard the cue. Proximity for 259a/259b remains unknown.
+
+Inter-whale distances are unknown in all scored minutes. The S160W field
+`SL_hrange_min` measures range to the sonar source and is zero in every
+baseline row. Those zeros, correlations in activity and gaps in depth
+cannot establish acoustic contact. Separations measured during sonar
+for 244a/245a and 255b/255c cannot be assigned to baseline minutes.
 
 On 241a/241b the two directions had opposite signs against Strong.
 The gain was −0.000968991 for 241a → 241b and +0.000422027 for
-241b → 241a. The combined pair gained −0.000269157 versus an average
-of −0.000007090 on the other three. Shared prey or dive phase could
+241b → 241a. The Strong − Full Brier gain was negative for 241a/241b
+(−0.000269157 versus −0.000007090 on average for the other three)
+and for 259a/259b (−0.000025571). Shared prey or dive phase could
 affect both animals. The forecast concerns measured tag movement only.
 It cannot establish audibility, a signal path or animal intent.
 
@@ -214,9 +255,11 @@ We replaced the cue and refitted all folds on the same rows.
 For the timing control we rotated X by an independent nonzero offset
 within each continuous run **before** removing unchanged histories.
 Each of 499 draws (seed 20261221) refitted all four folds. Rotations
-also disrupt the association of X with A's own prior history. The tail
-measures timing specificity under this procedure and cannot isolate
-an effect of hearing the buzz.
+also disrupt the association of X with A's own prior history. The 0.388
+tail tests timing under this procedure. It neither explains the small
+loss against Strong nor shows that the cue is pure noise. The rotations
+do not establish power or a minimum detectable effect, or supply a bias
+correction for the four-pair interval.
 
 | Baseline | Observed Brier gain | Rotation 95th percentile | At least observed | Upper tail |
 |---|---:|---:|---:|---:|
@@ -249,6 +292,16 @@ on repeated buzzes and vertical travel, [#228](https://github.com/DenisSergeevit
 on a dip and recovery, [#354](https://github.com/DenisSergeevitch/whales2human/pull/354)
 on matching another whale's stroke change and [#367](https://github.com/DenisSergeevitch/whales2human/pull/367)
 on halving strokes. Here either direction of B's own trend qualified.
+
+**Retrospective addendum on prior use.** Four other studies used the
+same four S160W pairs for different outcomes.
+[#368](https://github.com/DenisSergeevitch/whales2human/pull/368) forecast
+B's next buzz after three minutes without a marked start.
+[#174](https://github.com/DenisSergeevitch/whales2human/pull/174) forecast
+a large ascent. [#160](https://github.com/DenisSergeevitch/whales2human/pull/160)
+used earlier buzz activity on A to predict a buzz on B.
+[#163](https://github.com/DenisSergeevitch/whales2human/pull/163) forecast
+B's depth change. These are repeated uses of the same deployments.
 
 A separate [S09](../../SOURCES.md#s09-whalesonic) bottom-hydrophone pilot
 used four development recordings from 2023-11-26 and 2023-11-27.
