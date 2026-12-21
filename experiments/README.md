@@ -4229,3 +4229,23 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Hidden click time
+
+[Reconstruction](../theories/failed/hidden-time.md) · [plan](hidden-time-plan.md).
+Use [Sharma et al.](../SOURCES.md#s01-dominica-dialogues) at
+`$D/S01/DominicaCodas.csv`, [Hersh et al.](../SOURCES.md#s02-pacific-codas)
+v2 at `$D/S02/pacific_coda_data.csv` and [Beguš](../SOURCES.md#s03-galapagos-codas)
+at `$D/S03/codasp.galapagos.20260423.csv`. Standard library only.
+The script checks [all three hashes](inputs.sha256) and 21 known slopes.
+
+```sh
+python3 -I experiments/hidden_time.py "$D"
+python3 -I experiments/hidden_time.py "$D" --rows
+```
+
+Expect 319, 2,362 and 48 rows. Pacific absolute errors in ms by date
+are 11.967998, 13.745598, 9.469617 and 24.343039 for full, midpoint,
+local and reversed. With `--rows` each test line (CSV header 1) and
+date has four errors divided by the visible span, the same errors in
+ms and a direction score of 0, 0.5 or 1. No manual selection.
