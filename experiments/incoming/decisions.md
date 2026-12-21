@@ -51,3 +51,23 @@ earlier (at onset), leaving the acoustic inputs, target and rows alone.
 Also remove 119b and 090b together and refit, since double wearer credits
 on these dates required an offline screen. These sensitivities were
 chosen after development and before checking the later dates.
+
+## Both panels scored at 3052e8ec
+
+[Scorer freeze](https://github.com/ormeilu/whales2human/commit/3052e8ece4efc271eee2bf3e34953f36d80946d7).
+On the later panel, adding source saved .000770 over all 198 calls
+but cost .000474 on the 144 incoming ones. Omitting April 24, 2016
+erased the overall gain. All case keys and predictions agreed with the
+second implementation. These recordings are spent.
+
+Post hoc, keeping every prediction fixed, split the overall saving into
+incoming and own contributions using the original all-calls denominator
+on each date. Check how often an incoming call is also marked as the
+other tag wearer's own. Only three of our dates have usable paired
+offsets in [T-244](../../theories/failed/vowel-move.md). Use those
+published offsets ±100 ms, equal counts, all gaps positive and within
+2 ms of their counterparts, unique matches, no disputed wearer credits
+or other rows within 2 ms of a click on either tag. Apply known W02
+release buffers on both tags. Count links again with offsets displaced
+by ±1 through ±10 s. This retrospective attribution check uses full calls.
+It cannot affect any earlier decision or substitute for new observations.
