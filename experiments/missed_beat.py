@@ -477,9 +477,125 @@ def check_depth(data, path):
             )
 
 
+def outside(path):
+    pin = Path(__file__).with_name("missed-beat.sha256").read_text().split()[4]
+    if hashlib.sha256(path.read_bytes()).hexdigest() != pin:
+        raise ValueError("Wrong S429C tag list")
+    dates = {}
+    with path.open() as f:
+        rows = csv.reader(f, delimiter=" ")
+        next(rows)
+        for _, tag, area, *_ in sorted(rows, key=lambda r: r[1]):
+            if area in ("GoM", "Delaware", "Kaikoura", "Mediterranean"):
+                dates.setdefault(tag[:8], (tag, area))
+    return dict(dates.values())
+
+
+def validate(samples, data, areas, save):
+    """Freeze the B-only fits from the paired development sample."""
+    c = combine([samples[d] for d in DOM])
+    m = ~c.mask[:, 0]
+    x = c.x[m][:, [*range(10), 26, 28]]
+    w = weights(c.key[m])
+    spec = [
+        [],
+        list(range(10)),
+        [*range(7), 10, 8, 9],
+        [*range(7), 10, 8, 9, 11],
+        None,
+        [*range(7), 10],
+        [*range(7), 10, 11],
+    ]
+    results = defaultdict(list)
+    print(
+        "single region tag marks stable overdue depth_excluded scored doubles | constant raw occupied previous direct rhythm rhythm+previous"
+    )
+    for tag, area in areas.items():
+        b = data[tag]
+        p = rhythm(b.t)
+        delay = (p[:-1] > 0) & (np.diff(b.t) * 5 > 8 * p[:-1])
+        i = np.flatnonzero(delay)
+        i = i[np.isfinite(b.depth[i] + b.depth[i - 5])]
+        y = (5 * abs(b.t[i + 1] - b.t[i] - 2 * p[i]) <= p[i]).astype(float)
+        v = np.column_stack(
+            (
+                features(b.t, b.depth, i, p[i], b.t[i]),
+                active(b.t, b.t[i]),
+                previous(b.t, p)[i],
+            )
+        )
+        pred = np.array(
+            [
+                v[:, 11]
+                if cols is None
+                else logit(x[:, cols], c.y[m], w, v[:, cols])[0]
+                for cols in spec
+            ]
+        ).T
+        err = np.logaddexp(0, pred) - y[:, None] * pred
+        early = np.r_[0, delay.cumsum()][i] < 20
+        if save is not None:
+            np.savetxt(
+                save / f"{tag}-single.txt",
+                np.column_stack((b.row[i], y, early, pred)),
+                fmt="%.15g",
+            )
+        print(
+            "single",
+            area,
+            tag,
+            len(b.t),
+            sum(p > 0),
+            sum(delay),
+            sum(delay) - len(i),
+            len(i),
+            int(sum(y)),
+            *(f"{e:.8f}" for e in err.mean(0)) if len(i) else [],
+        )
+        for name, subset in (
+            ("all", err),
+            ("early", err[early]),
+            ("late", err[~early]),
+        ):
+            if len(subset):
+                results[name, area].append((len(subset), subset.mean(0)))
+    for name in ("all", "early", "late"):
+        regions = []
+        for area in sorted(set(areas.values())):
+            r = results[name, area]
+            if not r:
+                continue
+            n, dev = zip(*r)
+            loss = np.array(dev)
+            print(
+                "area",
+                name,
+                area,
+                len(n),
+                sum(n),
+                "wins",
+                sum(loss[:, -1] < loss[:, -2]),
+                *(f"{e:.8f}" for e in loss.mean(0)),
+            )
+            regions.append(loss.mean(0))
+        if len(regions) > 1:
+            val = np.array(regions)
+            gain = val[:, -2] - val[:, -1]
+            print(
+                "global",
+                name,
+                *(f"{e:.8f}" for e in val.mean(0)),
+                "gain",
+                round(gain.mean(), 8),
+                "omit",
+                np.round((gain.sum() - gain) / (len(gain) - 1), 8),
+            )
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("path", type=Path)
+    p.add_argument("--list", type=Path)
     p.add_argument("--buzz", type=Path)
     p.add_argument("--development", action="store_true")
     p.add_argument(
@@ -489,7 +605,8 @@ def main():
     groups = DOM if args.development else DOM | AWAY | CONTROL
     if args.details:
         args.details.mkdir(parents=True, exist_ok=True)
-    data = read(args.path, groups)
+    areas = outside(args.list) if args.list and not args.development else {}
+    data = read(args.path, groups | {tag[:8]: tag[8:] for tag in areas})
     samples = make(data, groups, save=args.details)
     report(samples, 0, "primary", args.details)
     report(samples, None, "inclusive")
@@ -498,6 +615,8 @@ def main():
     report(samples, 0, "previous", args.details, 2)
     report(samples, 0, "controls", args.details, 3)
     if not args.development:
+        if areas:
+            validate(samples, data, areas, args.details)
         if args.buzz:
             check_depth(data, args.buzz)
         report(samples | make(data, ALTERNATE, inspect=False), 0, "alternate")
