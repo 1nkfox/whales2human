@@ -24,7 +24,10 @@ difference between the two gains to matching.
 We rebuilt the 20 targets in [Hersh et al. S02 v2](../../SOURCES.md#s02-pacific-codas).
 Of 24,237 rows, remove 36 invalid dates, 682 missing labels, 7,326
 insufficient openings and 119 calls from cells smaller than 20.
-Dates and coda keys were unique. Of 64 remaining area × clan × year
+The 24,201 rows with valid dates have unique `(date, grpvar, coda_number)`
+keys across 256 dates. We use the year from `date`. On CSV line 19264
+this gives 1986 while `year` says 1987. The 1986 cell has one call
+and falls below the 20-call minimum. Of 64 remaining area × clan × year
 cells, 20 had both earlier reference types required in #680.
 We kept 16 of these, covering six clans and 5,861 of 7,347 calls.
 The other 1,486 lacked an earlier outside area-year with both arms.
@@ -67,8 +70,10 @@ targets without a remaining match. Exchanging the two loss columns
 as a block within each of 12 donor area-years, only **2 of 4,096**
 assignments did at least as well. This assumes symmetric contributions.
 Different blocks can share targets, and exchangeability is uncertain.
-Date intervals condition on fixed donor histories and may be too
-narrow if animals or recording protocols recur.
+Each forecast uses only earlier years. Some target dates also supply
+donors for later forecasts. Date intervals condition on fixed donor
+histories and may be too narrow given this reuse or repeated animals
+and recording protocols.
 
 A second implementation used adjacent hypergeometric probability
 ratios and checked all 27,594 comparisons and every sign assignment.
@@ -108,10 +113,12 @@ remain possible explanations. The original comparison stands.
 [Transfer plan, 1a0cdc8](https://github.com/weals-theater/whales2human/commit/1a0cdc8c38eee4ae2a3834da359ef2549ed695a0)
 · [Independent check](../../experiments/donorpairs_transfer_check.py)
 
-The type exclusion still helps on other targets, **all of which
-have been used as donors before**. This exploratory extension was
-planned after seeing the earlier result. No second archive with
-compatible clan, type, geography and click intervals was established.
+The same clan still scores better after type exclusion on other
+targets, **all of which have been used as donors before**. This
+comparison does not isolate the effect of excluding a type.
+We planned this exploratory extension after seeing the earlier
+result. We found no second archive with compatible clan, type,
+geography and click intervals.
 
 We removed all 59 target dates in [#680](https://github.com/DenisSergeevitch/whales2human/pull/680)
 and all 102 dates in this study's original matched donor blocks.
