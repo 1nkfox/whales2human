@@ -301,3 +301,17 @@ for both calls the equal-date saving was +.000371. Two dates had
 just one pair each. The remaining 21 pairs on 090b lost .001803.
 Freeze all rules and run the two remaining panels unchanged. The
 early failure stands even if another date improves.
+
+### Follow-up result and one influential call
+
+[Replay](https://github.com/Waland2/whales2human/commit/a2d092aeb976348350abb93c194dde234e2a53f0)
+gave .363305 → .363351 later and .465152 → .466232 for EC2. Both
+are losses. Across 515 pairs the checker agreed within 10⁻¹². The
+timing bound left 26 later pairs with a gain but only three dates.
+All 27 crossings were early. On 103a one pair (3116 → 3118) made up
+98.4% of the sum of squared changes. For transparency, show that
+concentration, both raw clan similarities for this pair and what
+dropping the largest absolute change does in each panel. Count
+distinct calls, crossings per day and how many have a second view.
+This describes the fixed predictions after inspection. No refit or
+further search for a better rule.
