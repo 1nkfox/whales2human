@@ -77,3 +77,16 @@ for this question examined. No refitting or threshold search.
   times, require upper tail ≤.05. Give exact date flips. Treat
   both reference distributions as diagnostics with just two dates.
   Check counts and scores by an independent implementation.
+
+## Before scoring
+
+All 15 binary sheets have at least three marks per row and last
+marks within their 60 kHz files. Read times to integer nanoseconds.
+The earlier check of #465 gave full coefficients −.24725418,
+.18006053 and −.20398165, reduced .15999621 and −.19375910.
+Compare the primary and three other windows to the fixed baseline.
+Use the same observed-prefix counts for all. The true endings
+require an end strictly before t. Report controls even for a
+failed transfer. For rotations use Python Random(466), sorted sheet
+names, one uniform draw per sheet per replicate, shift right by
+floor(draw × risk-set size). Use an add-one tail count.
