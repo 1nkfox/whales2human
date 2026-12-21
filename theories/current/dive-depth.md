@@ -64,6 +64,8 @@ The later, spent dates add 37 dives (2015-04-01, 2015-04-07, 2015-04-10, 2016-04
 
 Earlier version, before 114a was pinned (63 development dives): G1 −103.20 m² (25,809.44 vs 25,912.64; MAE 117.95 vs 118.51 m), G2 7/7 folds and +43.93 m on 7 cue dives (−10.44 m on 56 others), G3 +1,438.03 m², G4 2 of 3. Every gate has the same pass or fail as before.
 
+**What carries G3 (post hoc, after @siriusfreak's recount).** G3 passes through a *shallower* adjustment, not a deeper one. With 2015-03-02 (sw061b) dropped, the training dates hold almost no wearer codas, so 085a's 41 own codas sit 40.6 training SDs above the mean and the baseline extrapolates its dive to 1,208.1 m. The dive reached 815.5 m. Adding the cue splits that weight between the own-coda and cue terms (+5.7 each instead of +11.3 for own codas alone) and pulls the forecast to 1,069.4 m, although the cue coefficient is positive. That date's gain of +17,936.79 m² (share +1,470.23 of the pooled +1,428.08) is what makes G3 positive. The other five dates sum to −42.15 m². The mean cue-dive residual in G3 is **−156.73 m** (114b +79.2 m, 085a −392.6 m). G3 passing is therefore not evidence for a deeper dive.
+
 **Verdict: inconclusive.** G1 failed, but the residual and coefficients point the predicted way, so the refutation rule does not apply. The date-cluster bootstrap 95% interval for the cue-minus-other residual is −1.57 to +185.58 m (earlier version −2.88 to +203.07 m). Fifty of 2,000 draws had no cue dive and were skipped.
 
 The seven cue dives, with depth in m and the baseline forecast in brackets:

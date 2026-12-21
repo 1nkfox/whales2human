@@ -473,6 +473,29 @@ def paired_target_event(allcases, cases, rows, flagged):
         verdict(cs, DEV_DATES)
 
 
+def g3_breakdown(cases, info):
+    """POST HOC (after @siriusfreak's #428 recount): which date carries G3."""
+    print("\nPOST HOC REVIEW DIAGNOSTIC 2: what carries G3 (not a verdict gate)")
+    dom = info["dom"]
+    rest = tuple(d for d in DEV_DATES if d != dom)
+    preds, folds = lodo([c for c in cases if c["date"] != dom], rest)
+    n = len(preds)
+    print(f"  G3 without {dom}: pooled gain {gain(preds):+.4f} m^2 on {n} dives")
+    for f in folds:
+        print(f"    {f['date']} n {f['n']:3d} cue {f['cue_n']} date gain {f['gain']:+10.2f} m^2, "
+              f"share of pooled gain {f['gain'] * f['n'] / n:+9.2f}, cue coef {f['coef']:+.2f}")
+    rc = []
+    for q in preds:
+        if q["c"]["n_other"] > 0:
+            rc.append(q["c"]["y"] - q["pb"])
+            print(f"    cue dive {q['c']['date']} {q['c']['tag']} k {q['c']['k']}: max {q['c']['y']:.1f} m, "
+                  f"baseline {q['pb']:.1f}, with cue {q['pf']:.1f}, residual {q['c']['y'] - q['pb']:+.1f}")
+    print(f"  G3 mean cue-dive baseline residual {np.mean(rc):+.2f} m (n={len(rc)})")
+    others = [f for f in folds if f["date"] != "2015-03-26"]
+    print(f"  pooled gain without the 2015-03-26 share: "
+          f"{sum(f['gain'] * f['n'] for f in others) / n:+.2f} m^2")
+
+
 # ---------------------------------------------------------------- tests
 
 def synthetic(effect, seed):
@@ -683,6 +706,7 @@ def main():
         print(f" {title}")
         verdict(cs, DEV_DATES, cue)
     paired_target_event(allcases, cases, rows, flagged)
+    g3_breakdown(cases, info)
     print("\nPOST HOC SENSITIVITY: recovered coda ends (added after the #428 review; "
           "not a verdict gate, the frozen rule above stays primary)")
     for mode, title in (("gaps", "first n-1 strictly positive ICIs, only where their sum equals Duration"),
