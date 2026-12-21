@@ -45,7 +45,8 @@ def match(root):
         else:
             kept.add(x)
     assert old <= kept
-    print("window", len(window), dict(excluded), "kept by day",
+    print("window", len(window), dict(excluded), "kept", len(kept),
+          "clicks", sum(index[i]["n"] for i, j in kept), "by day",
           dict(Counter(index[i]["tag"][:3] for i, j in kept)))
     return kept, old
 
@@ -173,7 +174,7 @@ def score(name, edges):
 
 
 def deletions(edges, values, details):
-    counts = Counter()
+    counts, trials = Counter(), Counter()
     for e in edges:
         if not e.decisions()[0]:
             continue
@@ -181,14 +182,17 @@ def deletions(edges, values, details):
         for side, i in enumerate(e.ids[::2]):
             for k in sorted(values[i].keys() | values[e.ids[2*side+1]].keys()):
                 dif = delta(e.ids, values, (side, k))
+                trials["tried"] += 1
                 if dif is None:
+                    trials["lost"] += 1
                     outcomes.add("loss")
                 elif not flag(*dif):
+                    trials["reversed"] += 1
                     outcomes.add("reversal")
                     if details:
                         print("removed", *e.ids, "coda", side+1, "field", k, "change", *dif)
         counts[e.label, tuple(sorted(outcomes))] += 1
-    print("flag deletion outcomes", dict(counts))
+    print("flag deletion outcomes", dict(counts), "field omissions", dict(trials))
 
 
 def pattern(a, b):
@@ -197,17 +201,64 @@ def pattern(a, b):
     return "A" if abs(a) > CUT else "B" if abs(b) > CUT else "neither"
 
 
+def check_parts(halves, edges, details=False):
+    outcomes = Counter()
+    for e in edges:
+        try:
+            first, second = halves[e.ids[:2]], halves[e.ids[2:]]
+        except KeyError:
+            outcomes[e.label, "missing"] += 1
+            continue
+        a, b = [tuple(y-x for x, y in zip(u, v)) for u, v in zip(first, second)]
+        outcomes[e.label, "measured"] += 1
+        if flag(*a):
+            outcomes[e.label, "opening flag"] += 1
+            if flag(*b) and a[0]*b[0] > 0:
+                outcomes[e.label, "confirmed"] += 1
+                if e.decisions()[0] and e.difference[0]*a[0] > 0:
+                    outcomes[e.label, "all three"] += 1
+        if e.decisions()[0]:
+            outcomes[e.label, "full flag"] += 1
+        if details and e.label == "RR" and (e.decisions()[0] or flag(*a) or flag(*b)):
+            print("RR", *e.ids, "opening/end/full", flag(*a), flag(*b), e.decisions()[0])
+    print("parts", dict(outcomes))
+
+
+def timing(raw, primary):
+    def offsets(i, j):
+        a, b = raw[i], raw[j]
+        x = D(b["TsTo"])-D(a["TsTo"])
+        lags = [1000*x]
+        for u, v in zip(ipi.intervals(a), ipi.intervals(b)):
+            lags.append(lags[-1]+1000*(v-u))
+        return lags
+
+    changes = defaultdict(list)
+    for e in primary:
+        before, after = offsets(*e.ids[:2]), offsets(*e.ids[2:])
+        change = after[0]-before[0]
+        changes[e.label].append(abs(change))
+        if e.label == "RR" and e.decisions()[0]:
+            print("flagged RR", *e.ids, "lag change ms", change, "within spans ms",
+                  max(before)-min(before), max(after)-min(after))
+    for label, lags in sorted(changes.items()):
+        print("median absolute lag change ms", label, median(lags))
+
+
 def subsets(raw, kept, values, scored, details):
     """Exploratory checks specified in switch-flag-checks.md."""
-    for method in ("ends", "odd-even"):
+    for method in ("ends", "odd-even", "two"):
+        width = 2 if method == "two" else 3
         halves, counts = {}, defaultdict(Counter)
         for link in sorted(kept):
             n = int(raw[link[0]]["nClicks"])
             count = counts[DATES[raw[link[0]]["REC"][2:5]]]
-            if n < 6:
+            if n < 2*width:
                 count["short"] += 1
                 continue
-            spans = ((1, 2, 3), (n-2, n-1, n)) if method == "ends" else ((1, 3, 5), (2, 4, 6))
+            spans = (range(1, width+1), range(n-width+1, n+1))
+            if method == "odd-even":
+                spans = ((1, 3, 5), (2, 4, 6))
             try:
                 left, right = [tuple(median(values[i][k] for k in span) for i in link)
                                for span in spans]
@@ -223,21 +274,13 @@ def subsets(raw, kept, values, scored, details):
                     print("within", method, *link, *change)
         for day, count in sorted(counts.items()):
             print(method, day, dict(count))
-        print(method, "all", dict(sum(counts.values(), Counter())))
-        if method == "ends":
-            outcomes = Counter()
-            for e in scored:
-                try:
-                    first, second = halves[e.ids[:2]], halves[e.ids[2:]]
-                except KeyError:
-                    outcomes[e.label, "missing"] += 1
-                    continue
-                a, b = [tuple(y-x for x, y in zip(u, v)) for u, v in zip(first, second)]
-                status = "no opening flag"
-                if flag(*a):
-                    status = "confirmed" if flag(*b) and a[0]*b[0] > 0 else "not confirmed"
-                outcomes[e.label, status] += 1
-            print("first vs last", dict(outcomes))
+        total = sum(counts.values(), Counter())
+        print(method, "all", dict(total), "flags", total["flags"])
+        if method != "odd-even":
+            check_parts(halves, scored, details)
+            if method == "two":
+                print("primary", end=" ")
+                check_parts(halves, [e for e in scored if e.old < 2])
     late = {2724, 2726, 2728, 2730, 2734}
     other = [e for e in scored if not late.intersection(e.ids[::2])]
     for name, sample in (("primary", [e for e in scored if e.old < 2]),
@@ -255,14 +298,22 @@ def main():
     values = join(args.root, raw, kept)
     edges = opportunities(raw, kept, old, values)
     scored = [e for e in edges if e.difference and e.label in ("SS", "RR")]
+    # Changing from one wearer credit to zero or two forces a change
+    # in at least one view. Consensus RR is then impossible by design.
+    assert all(e.label == "SS" for e in scored if e.old == 1)
     primary = [e for e in scored if e.old < 2]
     for name, group in (("primary", primary), ("all", scored)):
+        unique = {i for e in group for i in e.ids[::2]}
+        print(name, "REC pairs", len({(raw[e.ids[0]]["REC"], raw[e.ids[1]]["REC"])
+                                      for e in group}),
+              "clicks", sum(int(raw[i]["nClicks"]) for i in unique))
         score(name, group)
         deletions(group, values, args.details and name == "all")
         score(name+" no double", [e for e in group if not e.double])
         score(name+" disjoint", list(disjoint(group)))
     for n in range(3):
         score(f"old endpoints {n}", [e for e in scored if e.old == n])
+    timing(raw, primary)
     subsets(raw, kept, values, scored, args.details)
     if args.details:
         for e in edges:

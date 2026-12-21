@@ -4229,3 +4229,33 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Speaker change on two recorders
+
+[T-497](../theories/current/switch-flag.md) uses the same two CSVs as
+[PR 479](https://github.com/DenisSergeevitch/whales2human/pull/479).
+Run from the checkout with Python 3.11+ and the standard library.
+The script checks both SHA-256 values. Use the existing files if present.
+
+~~~sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S01" "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/roles.csv"
+python3 -I experiments/switch_flag.py "$D" --details
+~~~
+
+Expect 301 linked codas, 179 consecutive nonoverlapping pairs, two
+label disputes and 12 more abstentions. The primary 93 yield 14/18
+switch flags vs 1/75 repeat flags. All 165 yield 22/40 vs 1/125.
+Vectors give counts for the joint flag, A, B, count change and always
+repeat. J weights mixed dates equally. The two-field within-coda
+control gives 0/281. No manual scoring.
+
+Each optional `pair` line gives date, S01 lines (header = 1, A B then
+A B), number of old endpoints, double-credit indicator, local changes
+(S = switch, R = repeat), A and B changes in ms, maximum cross-view
+gap error per coda in ms and flag. An SS with 0 or RR with 1 is an
+error against the recorded roles. NA means unmeasurable. RS and SR
+are unscored. See the [first plan](switch-flag-plan.md) and
+[follow-ups](switch-flag-checks.md).
