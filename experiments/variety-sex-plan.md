@@ -171,3 +171,29 @@ did. All work below is post hoc, with no change to the original scores.
   annotated duration + 1 s to within one sample plus .1 ms. An offset
   chosen on the test fragments cannot validate the clock. Do not change
   a forecast or use absence of peaks as evidence of silence.
+
+## Additional check of the unchanged marker
+
+[Post hoc audits](https://github.com/Waland2/whales2human/commit/9dbdfafc5e794de6a670e7e7aa4d025de98b6f63)
+gave eight positive prefix derivatives, exact tail 45/144, and no
+further four-peak cases at any scanned shift. The first clock diagnostic
+could not summarize a recording with no qualifying shift. Reporting
+that maximum as zero fixed it. The young pair kept its ordering after
+dropping each recording. There is still just one such comparison.
+
+Apply the same D, minimum ten, and >.5 rule to a different young male.
+This is a sensitivity on two reused T-210 development dates, not an
+unseen test. I have seen #27's later R20 results, T-210 and counts by
+ID and tag, including a mismatch in totals across releases, but have
+not scored these D values. Use 19 March 2015 Tweak (6070, F, juvenile
+male) versus Fork (5151, U, adult female), and 31 March Pinchy (5560,
+F, adult female) versus Fork. This covers the T-210 development dates
+with wearers in F or U, no spent dates. Compare Tweak also to his mother
+Pinchy across dates. Report Fork twice by date, never as two animals.
+
+Use S01 types. Remove both sides of near copies across all distinct
+nonzero IDs on each date, same 2 ms rule. Require [S19A](../SOURCES.md#s19a-retagged-deployment)
+at aab40e2 on the same coda number with matching wearer ID, name, tag,
+count and gaps within 1 ms, focal flag and role 1. Drop nonmatches.
+Check n and D by counting pairs directly. A misclassified case rules
+out perfect separation here. No new fitted value or change in verdict.
