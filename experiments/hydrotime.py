@@ -178,7 +178,7 @@ def stack(blocks):
     return np.vstack(blocks), first, np.repeat(np.arange(len(blocks)), sizes)
 
 
-def conditional(data, test, omit=None, shift=None, audit=None):
+def conditional(data, test, omit=None, shift=None, audit=None, mask_h4=False):
     features = list(range(13))
     if audit == 4:
         features.remove(8)
@@ -207,6 +207,8 @@ def conditional(data, test, omit=None, shift=None, audit=None):
                    options={'ftol': 1e-14, 'gtol': 1e-9, 'maxiter': 500})
     if not fit.success or max(abs(fit.jac)) > 1e-4:
         raise ArithmeticError(fit.message)
+    if mask_h4:
+        z[:, features.index(12)] = 0
     return -logprob(z@fit.x, start, labels)[start], fit.x[-4:]
 
 
@@ -253,7 +255,7 @@ def score(data, tags, details):
 def sensitivity(data):
     """Omit a development date everywhere, including training standardization."""
     def evaluate(training, tests):
-        results = []
+        results, components = [], []
         varying = np.zeros(3)
         total = 0
         for tag in tests:
@@ -267,9 +269,19 @@ def sensitivity(data):
             h3 = conditional(train, test, omit=2)[0] - full
             lag = conditional(train, test, omit=2, audit=2)[0] - delayed
             h4 = conditional(train, test, omit=3)[0] - full
+            if training == DEV:
+                fixed = conditional(train, test, mask_h4=True)[0] - full
+                varied = np.array([np.ptp(x[:, 12]) > 0 for x in blocks])
+                if np.any(np.abs(fixed[~varied]) > 1e-10):
+                    raise ArithmeticError("constant H4 changed a probability")
+                parts = [fixed.mean(), (h4-fixed).mean()]
+                print('H4 parts', tag, 'varies', sum(varied), 'of', len(blocks), fmt(parts))
+                components.append(parts)
             results.append([h3.mean(), lag.mean(), h4.mean(), slopes[-2] < 0])
         if len(tests) < 3 or total < 20 or min(varying) < 10:
             raise ValueError("insufficient date deletion support")
+        if components:
+            print('H4 fixed and refitting', fmt(np.mean(components, axis=0)))
         return np.array(results)
 
     def report(label, scores):

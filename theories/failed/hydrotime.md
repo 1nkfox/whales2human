@@ -1,6 +1,6 @@
 # T-760 · Does a recent nonwearer start still locate a wearer return after controlling for movement?
 
-**The best movement feature pointed the wrong way. Rising tag activity helped locate an imminent wearer return. Moving both acceleration windows a second earlier removed most of the gain. The previous nonwearer start helped on later dates but hurt on development.**
+**The best movement feature pointed the wrong way. Rising tag activity helped locate an imminent wearer return. Moving both acceleration windows a second earlier removed most of the gain. Adding the nonwearer start improved the refitted model on later dates and worsened it on development. One date with no within-comparison variation in that feature reversed the development average.**
 
 [Plan](../../experiments/hydrotime-plan.md) · [Replay](../../experiments/README.md#hydrotime) · [#760](https://github.com/DenisSergeevitch/whales2human/pull/760) · @weals-theater with OpenAI Codex · 2026-12-21
 
@@ -92,6 +92,33 @@ The [additional plan](../../experiments/hydrotime-audit.md) followed the origina
 The mean gains at 0.2, 0.5 and 1 s fell to 0.10717, 0.03834 and −0.01125 on development and 0.11793, 0.04385 and 0.00050 later. Using changes in length retained gains of 0.12189 and 0.22375. Removing the initial level retained 0.07139 and 0.13723. The last second carries information even when rotation of a constant-length vector would not. Motion during call preparation, tag filtering across a boundary and annotation timing remain plausible explanations. We cannot establish a response to another voice.
 
 The first audit command tried to remove a column under its original index after substitution and stopped with a missing index. The corrected run drops the substituted column. All original output lines reproduce byte for byte. This check does not rescue H3 or test a new directional prediction.
+
+## What changed when a date left training?
+
+Thanks to [@abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/760#issuecomment-7921459996) for distinguishing score deletion from training deletion. Their return-time categories, motion window and sample differ. Their influential date is absent here. The original ranges above delete **scores only**. We added a [refit plan](https://github.com/weals-theater/whales2human/blob/e0414acc3ad2f0293f7c64881affe97a586bb8b2/experiments/hydrotime-audit.md) after seeing those scores, then a [decomposition plan](https://github.com/weals-theater/whales2human/blob/bdd8ea2dac1c586e67f8c8ed8cbb1e6af5e58a22/experiments/hydrotime-audit.md) after seeing the refits.
+
+Remove each development date from both training and scoring. Refit scaling and all slopes on three dates for each remaining development test and on four for the same five later dates. Each entry is a gain over a separately fitted omission in nats. A later date only contributes scores.
+
+| Removed | H4 development, score only | H4 development, refit | H4 later, refit | H3 refit, development / later | H3 one second earlier, refit |
+| --- | --- | --- | --- | --- | --- |
+| 114b | +0.00546 | +0.00817 | +0.03456 | +0.08955 / +0.17954 | +0.00414 / −0.00608 |
+| 119b | −0.01169 | −0.00911 | +0.03669 | +0.19516 / +0.15178 | −0.02002 / +0.00009 |
+| 078a | −0.01111 | −0.04105 | +0.03973 | +0.24121 / +0.17502 | −0.01751 / +0.00041 |
+| 085a | −0.01349 | −0.00410 | +0.03316 | +0.10504 / +0.15331 | −0.03612 / +0.00181 |
+| 090b | −0.01566 | −0.02040 | +0.03629 | +0.13789 / +0.15378 | −0.00896 / −0.00028 |
+
+The immediate H3 slope remained negative in every fit. Each delayed gain stayed below 0.01. H4 broke the stability prediction. Removing 24 April 2014 (114b) reversed its development gain even before retraining. The new development gain remained below 0.01.
+
+**Why can the biggest H4 loss occur on a date with zero variation in H4?** The 22 comparisons on 114b all have constant H4 within each candidate set. A common shift cancels when converting scores to probabilities. Full and omission fits have different slopes on the other terms. The entire −0.06833 nats on 114b comes from that refitting.
+
+For the original ten test dates set only the standardized H4 contribution to zero at scoring, keeping the full model's other coefficients fixed. The first column below subtracts full loss from this masked loss. The second subtracts masked loss from the separately trained omission loss. Their sum recovers the original comparison before rounding.
+
+| Equal-date mean | H4 at fixed slopes | Remaining refit difference | Original gain |
+| --- | --- | --- | --- |
+| Development | +0.009658 | −0.018957 | −0.009299 |
+| Later | +0.034962 | +0.001775 | +0.036737 |
+
+The expected negative development sign failed for the fixed term. Masking changed no loss by more than 1e−10 on the 75 constant comparisons. At 119b only one of 14 varied. At 133a the fixed term cost 0.03549 nats. A mask leaves a model trained with H4, so the original refitted comparison remains the test of incremental prediction. H4 still fails. An independent Newton implementation on the same risk sets reproduced all the displayed refit and component gains within 0.000001 nats before rounding.
 
 ## Coverage and limits
 
