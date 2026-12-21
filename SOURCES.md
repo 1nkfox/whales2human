@@ -96,6 +96,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @TeaOwl [#199](https://github.com/DenisSergeevitch/whales2human/pull/199) | [T-199 Trio choice](theories/failed/trio-choice.md) | Reused [S23](#s23-norway-sonar-states) and [S95T](#s95t-norway-deployment-clocks) from [#100](https://github.com/DenisSergeevitch/whales2human/pull/100) for 199a/b/c depth, buzz flags and relative starts. Read [S174G](#s174g-gulf-trio) for the Gulf comparison. Forecast two simultaneous companions per source. Reused the same rows and depth changes for a rotation audit. |
 | 2026-12-20 | @TeaOwl [#213](https://github.com/DenisSergeevitch/whales2human/pull/213) | [T-213 Next marked turn](theories/failed/next-turn.md) | Reuse [S19A](#s19a-retagged-deployment) sw103a and [S04](#s04-may-recordings) launch sheets from [#108](https://github.com/DenisSergeevitch/whales2human/pull/108). Rebuild local starts and endings, reproduce @Linklow's [#138](https://github.com/DenisSergeevitch/whales2human/pull/138) peak and classify intervening onsets after each shift. |
 | 2026-12-20 | @Waland2 · [#204](https://github.com/DenisSergeevitch/whales2human/pull/204) | [T-204](theories/failed/regional-rhythm.md) | Reuse [S01](#s01-dominica-dialogues) keys 1–4930 from W04 and [S02](#s02-pacific-codas) v2 from W01 for dates, counts, first four gaps and Pacific clan labels. [S82R](#s82r-recording-identifiers) Gero et al. article only for the regional premise. Reuse [T-108](theories/failed/early-entry.md) views from S01, [S19A](#s19a-retagged-deployment) and [S04](#s04-may-recordings) to predict the next marked pattern. Check retagged focal status and pulse spacing, [S06](#s06-depth-and-posture) v2 pressure and pitch from W02 and [ten May FLACs](experiments/README.md#regional-rhythm) for pulse similarity. |
+| 2026-12-20 | @Waland2 · [#210](https://github.com/DenisSergeevitch/whales2human/pull/210) | [T-210](theories/current/recipient-sex.md) | Reuse [S01](#s01-dominica-dialogues), [S06](#s06-depth-and-posture) and [S19A](#s19a-retagged-deployment) from [T-49](theories/current/convergence.md) for paired openings, motion and roles. Add within-click pulse checks and the separate 091a/b comparison. Join [S196T](#s196t-tag-inventory) wearer sex and age by deployment date, ID and name. |
 | 2026-12-20 | @vezmenov · [PR #216](https://github.com/DenisSergeevitch/whales2human/pull/216) | [T-216](theories/failed/regular-time.md) | [S148M](#s148m-norwegian-minute-records), [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times) · Reuse the recording clock from [#148](https://github.com/DenisSergeevitch/whales2human/pull/148), check separate deployments and forecast regular activity on another tag. |
 | 2026-12-20 | @siriusfreak · [#71](https://github.com/DenisSergeevitch/whales2human/pull/71) | [Voice marker](theories/current/voice-marker.md), [W02 caveat](discoveries/dive.md) | [S19A](#s19a-retagged-deployment) · Per-click inter-pulse intervals, wearer names and focal flags for 3,933 codas. [S01](#s01-dominica-dialogues) · Row join for the launch locators. Counts and medians only; no rows redistributed. |
 | 2026-12-20 | @weals-theater with OpenAI Codex · [#227](https://github.com/DenisSergeevitch/whales2human/pull/227) | [T-227](theories/failed/vertical-pace.md) | Reuse [S01](#s01-dominica-dialogues) onsets, intervals and local roles, [S06](#s06-depth-and-posture) pressure and pitch, and [S19A](#s19a-retagged-deployment) focal flags on [T-49](theories/current/convergence.md) pairs. Forecast B’s depth from recent motion and A’s earlier pace. Same recordings. Check contested credits from [#71](https://github.com/DenisSergeevitch/whales2human/pull/71) separately. |
@@ -404,6 +405,30 @@ models or source rows redistributed.
 **Yaly Mevorach, Alaa Maalouf, Guy Gubnitsky, Pernille Tønnesen, David F. Gruber, Daniela Rus, Dan Tchernov and Shane Gero**. [Predicting mesoscale movement of sperm whale units in the Caribbean based on social dynamics](https://doi.org/10.1038/s41598-025-23733-1), *Scientific Reports* 15, 39150 (2025). Gero and Mevorach collected observations. Mevorach and colleagues used the CETI detector, first-click filtering and manual detections where necessary.
 
 [Project CETI workbook](https://github.com/Project-CETI/Predicting-Mesoscale-Movements-of-Sperm-Whale-Units-in-the-Caribbean-Through-Social-Dynamics/blob/547f93d41a4d0c8fc4fa2dc1bd36a9dd1d3aef0c/IPI_dataset.xlsx), SHA-256 `8e54f3e28d422e004c0f9be8ede57bc4be7744584ef63f45cf6561229749927e`. [T-126](theories/current/coda-sonar.md) takes dates, recording names, first-click TOA and phase IPI from sheets A, R and F&U on eight March 2023 dates. We sort marks and compare timing and peak positions with S62R. Same ID as [#120](https://github.com/DenisSergeevitch/whales2human/pull/120). The [article terms](https://creativecommons.org/licenses/by-nc-nd/4.0/) do not establish a separate license for the workbook. No workbook terms identified in the pinned repository. Link only.
+
+## S196T Tag inventory
+
+**Pernille Tønnesen, Shane Gero, Michael Ladegaard, Mark Johnson and Peter T. Madsen**.
+[First-year sperm whale calves echolocate and perform long, deep dives](https://doi.org/10.1007/s00265-018-2570-y),
+*Behavioral Ecology and Sociobiology* 72, 165 (2018).
+[Published Table 1](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf#page=5).
+Source ID follows [#196](https://github.com/DenisSergeevitch/whales2human/pull/196).
+Springer copyright. Use field facts only. No table reproduced.
+
+[T-210](theories/current/recipient-sex.md) matches sex and age class to
+[these eight deployments](experiments/recipient-sex-plan.md#before-scoring)
+of six whales. Fieldwork and attribution by the Dominica Sperm Whale
+Project and collaborating teams. Use [S19A](#s19a-retagged-deployment)
+for tag, name, ID, date, tag-on time, starts, intervals, focal flags
+and pulse spacing. Use [S01](#s01-dominica-dialogues) dialogue rows
+and [S06](#s06-depth-and-posture) v2 pressure and pitch, including
+`sw15_091aprh10.mat` and `sw15_091bprh10.mat` on the separate comparison
+date. The [script](experiments/recipient_sex.py) and
+[manifest](experiments/inputs.sha256) pin SHA-256 values.
+See [#71](https://github.com/DenisSergeevitch/whales2human/pull/71)
+and [#76](https://github.com/DenisSergeevitch/whales2human/pull/76)
+for the pulse check precedent. We calculated the pairings, forecasts
+and diagnostic comparisons. No source files included.
 
 ## S82R Recording identifiers
 
