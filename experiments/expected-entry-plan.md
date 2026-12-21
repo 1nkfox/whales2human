@@ -133,3 +133,15 @@ unchanged. A failed check leaves source separation uncertain. Do not
 select cases by this result or use offline audio for the forecast.
 Independently reconstruct the primary trials, reporting deadlines and
 probabilities.
+
+## After checking the 17 May pairs
+
+The first independent rebuild matched all 284 cases. No quick pair
+passed the T-108 waveform screen, while two slower pairs did. To see
+whether that screen distinguishes much here, compare each of the nine
+quick A rows to every other wearer row in its sheet starting at least
+two seconds away from A. Count passes with the same code. This is
+descriptive, with repeated marks and no known identities. Also compare
+the A third and B first marks directly without the assumed 100 ms delay.
+Check their local audio peaks for the nine May cases. These diagnostics
+follow the outcomes and will not change the rule.
