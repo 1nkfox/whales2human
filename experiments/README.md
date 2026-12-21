@@ -1748,6 +1748,53 @@ and two triples of 50 kHz ticks from file start, rule and usable
 index count, then distances and ratios. `index` shows minimum peak
 to background ratio, clipping flag and shifted ratio.
 
+## Level and delay on two tags
+
+[Question and result](../theories/failed/level-delay.md) · [plan](level-delay-plan.md)
+· [S04 credits and originals](../SOURCES.md#s04-may-recordings).
+Use the same [14 files](sensor-shape.sha256) as the [May spectrum
+test](#spectra-across-receivers) immediately above. Put the seven
+workbooks and their seven corresponding 60 kHz mono FLACs directly
+in `$D/S04`. The b clips 19, 21 and 26 are overlapping views for
+this measurement. Both programs verify these inputs. The first
+imports [#202](sensor_shape.py) for reading, matching, pairing
+and sampling windows, leaving its code and pins unchanged.
+
+Tested with Python 3.12.14 and FFmpeg 7.1.5 on PATH for the second
+decoder. From the repository root, with external input directory D
+
+```sh
+python3.12 -m venv "$D/level-env"
+P="$D/level-env/bin/python"
+"$P" -m pip install numpy==2.3.5 scipy==1.17.0 soundfile==0.14.0 xlrd==2.0.2
+export OPENBLAS_NUM_THREADS=1
+"$P" -I experiments/level_delay.py "$D/S04" --details > "$D/level.txt"
+grep -E '^(pair primary|total blind|bound|ppm|five pairs|rotation)' "$D/level.txt"
+"$P" -I experiments/level_delay_audit.py "$D/S04" "$D/level.txt"
+```
+
+The scorer first checks positive, negative and ambiguous synthetic
+examples under two gain and clock settings. For each `pair` read mode,
+selection, file stems, X rows a/b, Y rows a/b, positions used, positions
+with clipping, ΔL in dB, ΔD and time limit in ms, then the decision.
+A missing score means fewer than two usable positions. A vote
+requires both margins. Expect 7/10 blind sign agreements but no votes.
+The opposite-credit comparisons reuse four of these ten pairs.
+The `no_clip` screen removes clipped positions alone. Expect seven
+supported pairs from two windows and one vote from one window,
+versus ten pairs from two windows and no votes in the primary test.
+Both recording windows belong to the same date.
+
+Each `bound` line gives the number of candidate pairs, signal-supported
+pairs, level and timing passes separately, joint passes, maximum disjoint
+joint passes and minimum and maximum correct among sets of that size.
+Expect zero primary joint passes in 36 and 78 choices and one
+clipping-only pass at a15/b19 rows 13/10 and 18/14. Both programs give
+54.00002 ppm to five decimals for the retrospective five-pair limit.
+The audit reconstructs the worksheet links from the original rows
+and checks the primary and clipping-only contrasts, including the
+repeated comparisons in the two panels. No manual pair selection.
+
 ## Clip boundary check
 
 [T-133](../theories/failed/window-timing.md) asks whether an isolated excerpt's length can give away a marked ending. Use the [S01 file](#start-with-one-file) and [S07 audio](../SOURCES.md#s07-wham-clips). This is a historical archive test. [First plan](window-check-plan.md) · [Length-blind lookup](window-identity-plan.md) · [Later challenges](window-guard-plan.md).
@@ -3807,6 +3854,67 @@ P="$D/env/bin/python"
 Expect 827 unique matches over 17 fields. Each tab-separated row has the excerpt name, original line numbers of current A, prior A, last B and next mark (header 1), outcome, history probability, both cue signs, both candidate probabilities, clean flag, two older-B signs, swapped shape sign and two rotation signs. Pairs are span then shape. NA identifies unavailable controls. The skip list has excerpt, line and reason for 2,197 exclusions within included excerpts. Ten omitted sheets are listed separately in the summary.
 
 Development date means for history, span and shape are .237195, .240432 and .237179. The same scores for April 2016 are .246514, .231775 and .246434 and for May 2018 are .259609, .264267 and .263013. The 2016 case listing and excerpt deletions are post hoc. No manual choice determines a forecast.
+
+## Return deadline
+
+[T02, #381](../theories/failed/return-deadline.md) compares role forecasts
+under the [fixed plan](return-deadline-plan.md). Run at the repository
+root with Python 3.11+ and the standard library (tested with 3.14.6).
+Use a fresh external directory. Check the source terms for
+[S01](../SOURCES.md#s01-dominica-dialogues) and
+[S19A](../SOURCES.md#s19a-retagged-deployment). Both programs require
+the pinned SHA-256 of each file.
+
+```sh
+D=$(mktemp -d)
+mkdir -p "$D/S01" "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/retag.csv"
+python3 -IB experiments/return_deadline_tests.py
+python3 -IB experiments/return_deadline.py "$D"
+python3 -IB experiments/return_deadline.py "$D" --cases > "$D/primary.tsv"
+python3 -IB experiments/return_deadline_check.py "$D" > "$D/independent.tsv"
+wc -l "$D/primary.tsv"
+cmp "$D/primary.tsv" "$D/independent.tsv"
+```
+
+Expect 24 synthetic boundary cases, a 37.682899% drop ratio and
+1,430 rows with no difference. The independent program writes its
+rational-arithmetic summaries to stderr. Tab-separated fields are
+view, current A, prior A, prior B and immediate next line (header is
+line one), B next, direction (+1 B first, −1 A first, 0 unchanged),
+count and projected probabilities, E, W, P, Full and lag in nanoseconds.
+WP is W and P. Keep the local decision tables outside the checkout.
+
+## Return competition
+
+[T02, #420](../theories/failed/return-competition.md) · [Plan](return-competition-plan.md).
+From the repository root use Python 3.12 or 3.14, standard library.
+Read the [S01](../SOURCES.md#s01-dominica-dialogues) and
+[S19A](../SOURCES.md#s19a-retagged-deployment) terms. Both programs
+check the pinned SHA-256 values. Keep inputs outside the repository.
+
+```sh
+D=$(mktemp -d)
+mkdir -p "$D/S01" "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/retag.csv"
+python3 -IB experiments/return_competition_tests.py
+python3 -IB experiments/return_competition.py "$D" > "$D/main.tsv"
+python3 -IB experiments/return_competition_check.py "$D" > "$D/check.tsv"
+wc -l "$D/main.tsv"
+cmp "$D/main.tsv" "$D/check.tsv"
+```
+
+Expect 11 timing boundaries per implementation, a tied-target check
+and 1,428 identical lines. On stderr S01 has 115 short leads and
+D +0.009451343, S +0.004829318 and reference +0.004034187. Verdict
+`retire`. S19A contributes 44 separate rows. TSV fields in order
+are tag, A line, prior A line, B line, next line (header is line 1),
+next A/B/C, projection sign (+1 raises B), count probability, adjusted
+probability, onset lag, lead from click two, pause from A's end, prior
+B's end minus click two, group S/R/W and squared-error gain. Time
+differences are integer nanoseconds. Negative gain marks a worse update.
 ## T-362 Deep rise
 
 Set `D` as in [Start with one file](#start-with-one-file). Place the
