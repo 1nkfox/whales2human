@@ -36,3 +36,10 @@ Expected cue starts under 499 rotations of the other voices:
 **Evidence floor met:** 1,193 events (at least 100) and pooled E_rot_pre 39.70 (at least 20). S04's E_rot_pre is at least 5, so the verdict requires β_pre to keep its sign on S04 alone.
 
 **As the plan expected, pre-committed ends sit early in the pause.** Only 11 of 308 pre-committed codas end more than 1 s after the wearer's end, so this test can say almost nothing about the late part of the pause, where the residual sits.
+
+## Note added after scoring, following review (21 December 2026)
+
+This page was committed before scoring and is left as it was. Two of its statements need limits:
+
+- **"Began after" count.** The plan requires the two scripts' gate counts to match exactly. The scorer counts codas that begin after the wearer's end and end within 60 s of it (7,865 and 1,426). The recount counts codas that begin within 60 s, wherever they end (7,969 and 1,444). The post hoc [`who_adjusts_posthoc.py`](who_adjusts_posthoc.py) prints both counts and the 104 and 18 codas that make up the difference. These counts enter no score, and every other gate count matches. Neither script was changed. Output: [who-adjusts-output.md](who-adjusts-output.md).
+- **Synthetic β values.** The β values above come from `who_adjusts.py --test` only. The recount runs its own synthetic worlds (`Random(17)`, balanced cases) and prints only pass or fail.

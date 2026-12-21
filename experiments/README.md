@@ -4255,16 +4255,19 @@ P="$D/who-env/bin/python"
 "$P" -I experiments/who_adjusts_check.py "$D" --test
 "$P" -I experiments/who_adjusts_check.py "$D" --gate
 "$P" -I experiments/who_adjusts_check.py "$D"
+"$P" -I experiments/who_adjusts_posthoc.py "$D"   # post hoc, added after review
 ```
 
 If #465 or #738 has moved on, fetch the commits by hash from the owners' forks (`https://github.com/Takexito/whales2human` and `https://github.com/lemonleks/whales2human`). Tested with Python 3.13.3 and xlrd 2.0.2.
 
-- **`--test`** takes about 6 s and prints the two synthetic worlds: listener β_pre −3.764 and β_post −5.994; caller β_pre −0.033 and β_post −4.777.
+- **`who_adjusts.py --test`** takes about 6 s and prints the two synthetic worlds: listener β_pre −3.764 and β_post −5.994; caller β_pre −0.033 and β_post −4.777. The recount's `--test` runs its own worlds and prints only pass or fail.
 - **`--gate`** takes about 2 s. Expect 1,002 intervals and 959 events on S19A, 244 and 234 on S04, and pooled E_rot_pre 39.703407 and E_rot_post 315.476954, with "evidence floor … met".
 - **The scored run** takes about 8 minutes, almost all of it the 499 rotations. It reproduces T-465's hazard ratio 0.775679 on S19A and T-738's 0.676369 on S04. The pooled primary gives:
   - pre-committed: O 30, E_own 34.577449, HR 0.914355 (date jackknife 0.523235 to 1.597837), p_lower 0.0280 and p_two 0.0560;
   - post-committed: O 137, E_own 164.975153, HR 0.750630 (0.585377 to 0.962534), p_two 0.0040;
   - "VERDICT: not separable with these data".
-- **The band model** gives the post-committed late term as O 89, E_own 122.385693 and HR 0.639124 (0.496870 to 0.822105).
+- **The band model** (exploratory, a re-run of T-465's 3 s split) gives the post-committed late term as O 89, E_own 122.385693 and HR 0.639124 (0.496870 to 0.822105).
 
-The recount takes about 5 minutes and prints the same numbers. No manual steps.
+The recount takes about 5 minutes and prints the same numbers, except that it prints no caller-check counts or intervals. Its gate count of codas that began after the wearer's end differs (7,969 and 1,444) because it counts codas that begin within 60 s, wherever they end. The scorer counts those that also end within 60 s.
+
+**Post hoc, added after review.** `who_adjusts_posthoc.py` imports `who_adjusts.py` unchanged and takes about 7 minutes. It prints both "began after" counts (difference 104 on S19A, 18 on S04). It also prints the spread of the rotation coefficients (β_pre: median 0.277706, SD 0.177228; date jackknife SE 0.284789), the smallest detectable pre-committed hazard ratio (0.450 with the jackknife SE) and O and E_own by date. All outputs are recorded verbatim in [who-adjusts-output.md](who-adjusts-output.md). No manual steps.
