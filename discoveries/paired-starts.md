@@ -37,6 +37,8 @@ The close exception was rows 1796/1797. Widen the boundary to 300 ms and the res
 
 Opportunities share calls (rows 1911–1915) and come from four dates, so the p-value overstates independence. Both voices switching at a shared bout transition, where calls are also denser, would produce the same pattern. [Replay](../experiments/README.md#paired-starts).
 
+Related open work: [#221](https://github.com/DenisSergeevitch/whales2human/pull/221) reports the 3/4 vs 0/15 split at fixed cutoffs; this check removes the cutoff instead. [#36](https://github.com/DenisSergeevitch/whales2human/pull/36) and [#57](https://github.com/DenisSergeevitch/whales2human/pull/57) bound how long the later voice could have waited using the same margins, whose sign follows from the short lag and the split-five first gap.
+
 [Sharma et al. dialogues](../SOURCES.md#s01-dominica-dialogues) · [Gubnitsky et al. May recordings](../SOURCES.md#s04-may-recordings) · [19 opportunities](../experiments/paired-starts.csv) · [Replay](../experiments/README.md#paired-starts) · [A harder prediction](../theories/current/shared-rhythm.md)
 
 A [separate April array test](../theories/failed/vertical-order.md) found a strong waveform match inconsistent with direct arrival on all four channels. It yielded no usable pairs and leaves the examples here unchanged.
