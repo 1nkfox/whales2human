@@ -8,7 +8,7 @@ T02 · Exploratory follow-up to [#398](https://github.com/DenisSergeevitch/whale
 
 On 23 May 2018 in [S04](../../SOURCES.md#s04-may-recordings) `sw143a_Coda_7`, loud role A started at 107.322, 112.273 and 117.290 seconds. That predicts **122.273 s**. The next A mark came at **127.078 s**, just 180 ms short of two periods. Quieter role B had intervals of 4.397 and 4.406 seconds. We predicted **123.812 s** and measured **123.653 s**, 159 ms early and **3.424 seconds before A resumed**.
 
-The continuous audio matters. Throughout A’s window from 121.277 to 123.270 s, the highest 0.25 ms RMS level in the 3–20 kHz band was **52.84 dB below** the weakest of 75 marked wearer clicks from 95 s onward. This is strong evidence against a missed click of the usual loud class. There are faint pulses in the gap. Prior loud clicks clip, the labels depend partly on level, and the recorder measures only one location. We cannot assign every pulse, establish silence at either whale or distinguish anticipation from an independent rhythm.
+The continuous audio matters. Throughout A’s window from 121.277 to 123.270 s, the highest 0.25 ms RMS level in the 3–20 kHz band was **52.84 dB below** the weakest of 75 marked wearer clicks from 95 s onward. This is strong evidence against a missed click of the usual loud class. There are faint pulses in the gap. The preceding loud clicks reach the recorder’s limit, the labels depend partly on level, and the recorder measures only one location. We cannot assign every pulse, establish silence at either whale or distinguish anticipation from an independent rhythm.
 
 ## What counted as a miss?
 
@@ -58,6 +58,8 @@ One striking follow-up also weakened on checking. In all nine, A’s second star
 In [S04](../../SOURCES.md#s04-may-recordings) `sw140b_Coda_25`, B was speeding up before the gap. Its intervals went from 5.189 to 4.322 to 3.656 s. Continuing that trend predicted 29.380 s, close to the observed 29.580 s. A was due at 28.300 s. Its next mark was at 32.806 s.
 
 We found **six unmarked impulses** between 30.065 and 30.496 s inside B’s marked series. A search enforcing 15 ms peak separation lost the last two. They fall about 14 and 5 ms before strong marked clicks. A simple echo of any four earlier clicks from a single marked series fails for the first four impulses. The smallest spread of the required delays was 93 ms against a 4 ms tolerance, still 88.5 ms allowing 2% time stretch. Other sources and complex paths remain possible. The [initial check](../../experiments/skipped-wave-plan.md) and [template search](../../experiments/skipped-paths.md) are post hoc.
+
+A [separate detector](../../experiments/skipped-replay.md#independent-checks-on-the-same-recordings) used only neighboring marked calls as templates. It recovered all six impulses, including the last two whose times were withheld. The same template test misses many known nonwearer clicks and accepts a wearer click elsewhere.
 
 If the first impulse belongs to A, the 1.849-period gap becomes a **1.333-period late return**. B still started 485 ms earlier. Removing this case leaves B first in six of eight, on schedule in five. The original marks are unchanged.
 

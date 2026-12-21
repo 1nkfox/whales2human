@@ -15,7 +15,7 @@ Use local copies outside the checkout. Field recordings by the Dominica Sperm Wh
 
 ## Run
 
-From the repository root with Python 3.12, NumPy 2.3.5, SciPy 1.17.0, xlrd 2.0.1 and FFmpeg on PATH. Set D, M and L to the parent directories above. O should be a fresh directory. No raw samples are written.
+From the repository root with Python 3.12, NumPy 2.3.5, SciPy 1.17.0, xlrd 2.0.1 libsndfile and FFmpeg on PATH. Set D, M and L to the parent directories above. O should be a fresh directory. No raw samples are written.
 
 ```sh
 sh experiments/skipped.sh "$D" "$M" "$L" "$O"
@@ -28,3 +28,9 @@ sh experiments/skipped.sh "$D" "$M" "$L" "$O"
 - `context.csv` and `chronology.csv` locate the nine cases, earlier and later intervals, depth and legacy marks. `single.csv` and `phase.log` check single-role forecasts and rotated timing errors. Conditional on usable second returns, the updated clock wins 9/9, 131/185 and 23/43 in the three groups. The assignments in the log ignore date dependence and are descriptive.
 - `levels.csv` compares a 15-sample RMS in the whole predicted slot to the weakest local peak within 2 ms of each reference mark. Mono, 60 kHz, fourth-order Butterworth, 3–20 kHz forward and backward. Expect −13.06 dB and −56.07 dB against the preceding three A trains. On May 23 the broader reference gives −52.84 dB. The values are digital level ratios.
 - `overlap.log` gives the best delayed-copy fit among earlier marked series. `wave-events.csv`, `wave-controls.csv` and `echo-control.csv` describe the initial search. Four seed times were chosen by inspection. `pulse-search.csv` and `pulse-spacing.csv` record a second search. For 3–20 kHz, 5 ms, inspect unmarked peaks inside row 10 in `paths.log`. Expect six times near 30.065, 30.157, 30.245, 30.289, 30.378 and 30.496 s. The template is derived from the first four, so its recovery of those four is circular. Other likely sources and multipath are unresolved. No inferred mark changes the main analysis.
+
+## Independent checks on the same recordings
+
+The final three commands in [skipped.sh](skipped.sh) run an independent [integer and fraction recount](skipped-check/recount.py), a [second detector](skipped-check/blind.py) with [sensitivity checks](skipped-check/checks.py), and a [comparison](skipped-check/compare.py). The recount reads the source files separately. It checks all 247 scored histories against the main run, including both return IDs, classes and interval ratios. Inspect `recount/retained.csv` and `recount/pairs.csv`.
+
+The second detector was told the first four times and the suspected total of six. It did not receive the last two times. It uses row 11 and row 10 marks as references, never the unmarked peaks. The [partial blind check](skipped-check/PLAN.md) returns seven peaks. A [follow-up](skipped-check/CHECKS.md) collapses one possible tail 3.30 ms after a stronger peak. See `overlap/peaks.csv`, `overlap/power.csv` and `overlap/grid.csv`. The retained six agree with the first search within one sample. Raw first differences and a forward filter show the impulses too. The template contrast fails to recover known nonwearer clicks in rows 4, 6, 8, 14 and 17 and admits a wearer click in row 12. It cannot reliably identify the source.
