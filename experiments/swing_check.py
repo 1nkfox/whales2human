@@ -1,4 +1,5 @@
 import csv
+import itertools
 import sys
 from collections import defaultdict
 from decimal import Decimal
@@ -23,7 +24,7 @@ def measure(pitch, t):
     ]
     prior = [j for j in crossings if j <= t][-4:]
     future = [j for j in crossings if j > t]
-    scale = median(excursion(a, b) for a, b in zip(prior, prior[1:]))
+    scale = median(excursion(a, b) for a, b in itertools.pairwise(prior))
     if len(future) < 2 or not 30 <= future[1] - future[0] <= 100:
         return scale, np.nan
     return scale, excursion(*future[:2])

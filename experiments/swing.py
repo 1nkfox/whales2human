@@ -4,21 +4,21 @@ import sys
 from bisect import bisect_left, bisect_right
 from collections import Counter
 from functools import lru_cache
-from itertools import accumulate
+from itertools import accumulate, pairwise
 from pathlib import Path
 
 import numpy as np
 from scipy.io import loadmat
 
-FLAGS = dict(
-    sw106a=30655,
-    sw114b=23390,
-    sw119a=33470,
-    sw061b=26830,
-    sw078a=35600,
-    sw085a=34260,
-    sw090a=None,
-)
+FLAGS = {
+    "sw106a": 30655,
+    "sw114b": 23390,
+    "sw119a": 33470,
+    "sw061b": 26830,
+    "sw078a": 35600,
+    "sw085a": 34260,
+    "sw090a": None,
+}
 HASHES = {
     name: digest
     for digest, name in (
@@ -116,7 +116,7 @@ def motion(root, tag):
     ranges = np.array(
         [
             np.ptp(pitch[a : b + 1] - np.linspace(pitch[a], pitch[b], b - a + 1))
-            for a, b in zip(marks, marks[1:])
+            for a, b in pairwise(marks)
         ]
     )
     return depth, pitch, marks, ranges
@@ -250,10 +250,10 @@ def main(root):
     for tag in FLAGS:
         audio = acoustics(root, tag)
         sensors = motion(root, tag)
-        for k in results:
+        for k, groups in results.items():
             errors = run(tag, audio, sensors, k)
             if errors:
-                results[k].append(np.array(errors))
+                groups.append(np.array(errors))
     for k, groups in results.items():
         if not groups:
             continue
