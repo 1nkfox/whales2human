@@ -49,3 +49,12 @@ control, fewer than 70% dates improved or any single-date deletion mean
 independent p test assumed with overlapping training folds and reused whales.
 No discovery at family cutoff .005. Even passing leaves biological engagement
 open without verified coverage, movement and caller separation.
+
+## Post-score audit
+
+The primary gain .006165 lost to rotation and turned negative without 119b.
+The same focal IDN 5151 occurs on the last three dates and row 396 has 54
+clicks but only 40 gap columns. As diagnostics only, refit with all three
+dates held out together when testing any of them (retain date weighting)
+and separately remove windows using any truncated B history. Keep the
+original decision regardless of either result.
