@@ -224,4 +224,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #157](https://github.com/DenisSergeevitch/whales2human/pull/157). No discovery changed. The [2005 clock check](theories/failed/shared-foraging.md#check-against-depth-without-matching-buzzes) preserves all 1,964 forecasts.*
 
+*Reviewed 2026-12-20 in [#403](https://github.com/DenisSergeevitch/whales2human/pull/403). No discovery changed. [T-403](theories/failed/size-reply.md) found no rise in wearer starts after larger callers (11/41 vs 94/226 after five post hoc review fixes; 11/41 vs 94/228 after three; first scored 13/52 vs 106/252). The earlier reversed association is no longer reliable.*
+
 *Reviewed 2026-12-20 in [#286](https://github.com/DenisSergeevitch/whales2human/pull/286). No discovery changed. In the [sudden-movement test](theories/failed/sudden-move.md), sudden movements were no more likely in the 2 s after another whale's coda than just before it (391 cues, D −0.013, 95% [−0.075, +0.045]). The test reused recordings, so it is exploratory.*
