@@ -4229,3 +4229,27 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Levels across tracks
+
+[T-757](../theories/failed/coupled-levels.md) ·
+[Plan](coupled-levels-plan.md) · [Challenge](coupled-levels-checks.md)
+
+Place the 27 launch workbooks in [inputs.sha256](inputs.sha256) and matching
+mono FLACs in [may-audio.sha256](may-audio.sha256) under `$D/S04` with
+original file names. Get the files from [Gubnitsky et al.,
+S04](../SOURCES.md#s04-may-recordings). The script checks SHA-256. Python
+3.11+, NumPy, xlrd and ffmpeg on PATH. No manual labels.
+
+~~~sh
+python3 -I experiments/coupled_levels.py "$D" --details
+~~~
+
+Expect `sw140 3 14 122 422 4.87853 3.6007 5.05956` and `sw143 3 5 25 81
+3.5267 0.87939 3.47491`. Date lines give test, files, row pairs, joins and
+mean scores. Pair details give test, clip, sheet rows, opposite-label flag
+and join count, then measured and control scores. H3 uses the current level,
+holding and the preceding other level in order. Coverage lines give total
+and long rows, total and usable marks, then eligible intervals. Bound lines
+give best weight, error, hold error, slope at zero, best error with per-file
+weights and percent gains. Omit `--details` for summaries.
