@@ -147,11 +147,17 @@ wearer's own previous coda has coefficient +1.34 and the other voices'
 | G2 held-out skill | log loss 0.3067064653 with the cue vs **0.3032428915** without (gain −0.00346 nats per case); 0 of 4 eligible dates improved | fail |
 | G3 within-tag rotation null (10,000) | S = +0.4076, p = 0.671 | fail |
 | G4 drop the dominant tag's date (2015-04-10) from training and test | gain −0.00210, coefficient −0.141 | fail |
-| Power: odds × 1.5 per extra voice planted (20 replicates) | "supported" in 15% | below the planned 80% |
-| Reverse effect planted (odds ÷ 1.5) | "supported" in 0 of 20 | gate respects direction |
+| Power: odds × 1.5 per extra voice planted (plan: 20 replicates) | "supported" in 15% (3 of 20) | below the planned 80% |
+| Power, post hoc: 200 replicates (the first 20 are the plan's) | "supported" in **7.5%** (15 of 200); each gate alone: G1 70%, G2 32.5%, **G3 12.5%**, G4 38% | below 80% |
+| Reverse effect planted (odds ÷ 1.5) | "supported" in 0 of 20 (plan); **1 of 200** (post hoc) | see below |
 
 **Verdict: inconclusive.** All four gates failed. Because power was
-only 15%, the plan's rule does not allow "refuted".
+only 15% (7.5% over 200 replicates, post hoc), the plan's rule does not
+allow "refuted". With 200 replicates, the planted reverse effect passed
+all four gates once (0.5%). The plan asked that it never be "supported".
+So the direction safeguard is not absolute, although a reverse effect
+passed in 1 of 200 runs and the planted effect in only 15. This does not
+affect the verdict, because the real data fail all four gates.
 
 **Sensitivity: the first run's 120 s rule (812 cases, 307 on sw061b).**
 The coefficient is +0.132 and positive in all 13 folds. The held-out
@@ -215,13 +221,13 @@ All readings, same seed, gates and power check. Only the first row is
 the plan's primary. The others are sensitivities, and the last three
 were added after review (post hoc).
 
-| Reading | Retained | `voices` coef. (folds > 0) | Gain (eligible dates improved) | Rotation p | Without dominant date: gain, coef. | Power | Verdict |
+| Reading | Retained | `voices` coef. (folds > 0) | Gain (eligible dates improved) | Rotation p | Without dominant date: gain, coef. | Power, 20 (plan; earlier version) → 200 replicates (post hoc) | Verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Primary: plan as written** | 579 | +0.0159 (9/13) | −0.00346 (0/4) | 0.671 | −0.00210, −0.141 | 15% | **inconclusive** |
-| First run: 120 s step 3 | 812 | +0.132 (13/13) | −0.00176 (3/5) | 0.379 | −0.00520, +0.069 | 10% | inconclusive |
-| REACH = 10 s (post hoc) | 812 | +0.132 (13/13) | −0.00176 (3/5) | 0.379 | −0.00520, +0.069 | 10% | inconclusive |
-| Zero-gap recovery (post hoc) | 710 | −0.0323 (2/13) | −0.00236 (1/5) | 0.675 | −0.00596, −0.008 | 5% | inconclusive |
-| Recovery + REACH (post hoc) | 913 | +0.0825 (12/13) | −0.00171 (4/5) | 0.315 | −0.00596, −0.008 | 25% | inconclusive |
+| **Primary: plan as written** | 579 | +0.0159 (9/13) | −0.00346 (0/4) | 0.671 | −0.00210, −0.141 | 15% → 7.5% | **inconclusive** |
+| First run: 120 s step 3 | 812 | +0.132 (13/13) | −0.00176 (3/5) | 0.379 | −0.00520, +0.069 | 10% → 9.0% | inconclusive |
+| REACH = 10 s (post hoc) | 812 | +0.132 (13/13) | −0.00176 (3/5) | 0.379 | −0.00520, +0.069 | 10% → 9.0% | inconclusive |
+| Zero-gap recovery (post hoc) | 710 | −0.0323 (2/13) | −0.00236 (1/5) | 0.675 | −0.00596, −0.008 | 5% → 15.0% | inconclusive |
+| Recovery + REACH (post hoc) | 913 | +0.0825 (12/13) | −0.00171 (4/5) | 0.315 | −0.00596, −0.008 | 25% → 19.0% | inconclusive |
 
 No reading passes G2, G3 or G4, and none reaches the 80% power that
 "refuted" needs. Under every reading the held-out gain from the cue is
@@ -372,6 +378,27 @@ for each label the median over its codas.
   model's fitted probabilities, which is the effect planted by the plan's
   power check.
 
+### Power with more replicates (post hoc)
+
+The plan's power check uses 20 seeded replicates. The reviewer asked for
+more. The scorer now runs 200. The seeded stream is sequential, so its
+first 20 replicates are exactly the plan's 20, and the plan's figures
+(used for the verdict rule) are unchanged.
+
+| Reading | Plan: 20 replicates (earlier version) | 200 replicates | G1 / G2 / G3 / G4 alone | Reverse supported (200) |
+| --- | --- | --- | --- | --- |
+| Primary (579) | 15% | 7.5% | 70% / 32.5% / 12.5% / 38% | 1 |
+| 120 s step 3 (812) | 10% | 9.0% | 81% / 48.5% / 20.5% / 36% | 0 |
+| REACH = 10 s (812) | 10% | 9.0% | 81% / 48.5% / 20.5% / 36% | 0 |
+| Zero-gap recovery (710) | 5% | 15.0% | 80.5% / 43.5% / 24.5% / 38.5% | 0 |
+| Recovery + REACH (913) | 25% | 19.0% | 85% / 54% / 42% / 39.5% | 0 |
+
+The reviewer's own 200-replicate figures (10%, 12%, 14.5% and 20%,
+different random streams) are in the same range. Every reading stays far
+below the 80% that "refuted" needs. The verdict rule is unaffected.
+The one reverse-effect pass in the primary is discussed under the gate
+table.
+
 ## Correction after the first run
 
 The scorer was committed before it touched the data and run once. The
@@ -393,7 +420,11 @@ calculation (same analyst team, same data), not the biology.
   known, the cue varies little within dates. Cases with two or more
   voices are few (83) and concentrated on a few tags. A moderate audience
   effect (odds × 1.5 per extra label, on top of the base model) would
-  pass the gates only 15% of the time. The date-cluster-robust 95%
+  pass the gates only 15% of the time in the plan's 20 replicates and
+  7.5% in 200 (post hoc). This is the power of all four gates together.
+  The rotation test G3 is the most restrictive single gate in every
+  reading (12.5% primary, 20.5% for 812 cases, 24.5% for 710, 42% for
+  913). The date-cluster-robust 95%
   interval for the odds ratio per extra label is 0.48–2.20 (post hoc,
   [review 5](#uncertainty-post-hoc)).
 - `voices` counts **annotated labels**, not verified whales. In 41 of

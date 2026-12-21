@@ -30,6 +30,9 @@ REACH = Fraction(10)           # post hoc sensitivity: an unknown end lies <= 10
 CAP = 3
 LAM = 1.0
 SHUFFLES, POWER_REPS, POWER_SHUF = 10000, 20, 500
+# post hoc (review 5): 200 planted-effect replicates. The seeded stream is
+# sequential, so the first 20 of them are exactly the plan's 20 replicates.
+POWER_REPS_POSTHOC = 200
 EFFECT = math.log(1.5)
 RECOVER_TOL = Fraction(1, 10 ** 9)   # post hoc zero-gap recovery: sum must equal Duration
 IDENTITY = "1+1+3"
@@ -395,19 +398,20 @@ def gates(cases, ys, shuffles, rng):
     return res
 
 
-def power(cases, ys, sign, rng):
+def power(cases, ys, sign, rng, reps=POWER_REPS):
+    """Planted-effect replicates. Returns per-replicate dicts with the
+    pass/fail of each gate and of "supported" (all four)."""
     _, p0 = fit_predict(cases, ys, cases, MODELS["M0"])
     mv = mean([c["voices"] for c in cases])
-    passes = supported = 0
-    for _ in range(POWER_REPS):
+    out = []
+    for _ in range(reps):
         syn = []
         for c, p in zip(cases, p0):
             z = math.log(p / (1 - p)) + sign * EFFECT * (c["voices"] - mv)
             syn.append(int(rng.random() < sigmoid(z)))
         g = gates(cases, syn, POWER_SHUF, rng)
-        passes += g["supported"]
-        supported += g["supported"]
-    return passes / POWER_REPS, supported
+        out.append({k: g[k] for k in ("G1", "G2", "G3", "G4", "supported")})
+    return out
 
 
 # ---------------------------------------------------------------- post hoc diagnostic
@@ -854,10 +858,16 @@ def report(rows, flagged, tagdate, tagclan, lookback, reach=None):
           f"voices coefficient {g['b4']:+.6f}")
     for k in ("G1", "G2", "G3", "G4"):
         print(f"{k}: {'pass' if g[k] else 'fail'}")
-    pw, _ = power(cases, ys, +1, random.Random(SEED + 1))
-    _, rs = power(cases, ys, -1, random.Random(SEED + 2))
+    fw = power(cases, ys, +1, random.Random(SEED + 1), POWER_REPS_POSTHOC)
+    rv = power(cases, ys, -1, random.Random(SEED + 2), POWER_REPS_POSTHOC)
+    pw = mean([r["supported"] for r in fw[:POWER_REPS]])
+    rs = sum(r["supported"] for r in rv[:POWER_REPS])
     print(f"\nPower (odds x1.5 per voice planted): supported in {pw:.0%} of {POWER_REPS}")
     print(f"Reverse (odds /1.5 per voice planted): supported in {rs} of {POWER_REPS}")
+    print(f"Post hoc (review 5), {POWER_REPS_POSTHOC} replicates (the first {POWER_REPS} are the "
+          f"ones above): supported in {mean([r['supported'] for r in fw]):.1%}; each gate alone "
+          + ", ".join(f"{k} {mean([r[k] for r in fw]):.1%}" for k in ("G1", "G2", "G3", "G4"))
+          + f"; reverse supported in {sum(r['supported'] for r in rv)} of {POWER_REPS_POSTHOC}")
     refuted = pw >= 0.8 and (g["b_all"] <= 0 or g["gain"] <= 0 or g["p"] > 0.05)
     verdict = "supported" if g["supported"] else ("refuted" if refuted else "inconclusive")
     return verdict, cases
