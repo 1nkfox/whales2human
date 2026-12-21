@@ -332,7 +332,10 @@ direct filter coefficients, Fourier autocorrelation and both explicit
 pairing costs. Given the times, it remeasures the tag and buoy
 comparisons, reconstructs the bottom peaks and background **only
 through the decision** and checks the other train's gap and scores.
-It remeasures the stronger neighbors directly. It does not repeat the
+After seeing the results we extended the recount to A1 and A3
+as reference channels, both competing flags and the repeat flags
+on A2 and A3. The same 105 pairs agreed. The reader remeasures
+the stronger neighbors directly. It does not repeat the
 full track search or establish physical identity. An independent
 source search and timing audit prompted the [21-sheet recount](../theories/current/path-profile.md#the-tag-labels)
 and [field lead](../theories/current/path-profile.md#what-would-settle-this).

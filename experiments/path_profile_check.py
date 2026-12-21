@@ -310,16 +310,21 @@ def check_row(f, r, layout=None):
     assert abs(np.diff(delays)).max() <= 150
     assert abs(delays[:, 0, :, None]-delays[:, 1, None, :]).max(axis=0).min() >= 600
     x = np.array([[extract(f, 4*t, ch) for t in marks[ch]]
-                  for ch in range(2)]).reshape(2, 2, 4, -1)
+                  for ch in range(3)]).reshape(3, 2, 4, -1)
     result = identify(x)
     assert result == (r["profile"], r["level"], r["combined"])
-    a = x[0, 0, :, 1:]
+    assert identify(x[[0, 0]])[:2] == (r["within"], r["local"])
+    assert identify(x[[0, 2]])[:2] == (r["third"], r["third_db"])
 
-    def d2(u, v):
-        return np.sum((u-v)**2)
+    def changed(a):
+        distance = np.sum((a[-1]-a[:3].mean(axis=0))**2)
+        return int(distance > max(np.sum((a[i]-a[(i+1) % 3])**2) for i in range(3)))
 
-    alarm = d2(a[-1], sum(a[:3])/3) > max(d2(a[i], a[(i+1) % 3]) for i in range(3))
+    alarm = changed(x[0, 0, :, 1:])
     assert alarm == r["flag"]
+    assert changed(x[0, 1, :, 1:]) == r["own"]
+    assert changed(x[0, 0, :, :1]) == r["loud"]
+    assert [changed(ch[0, :, 1:]) for ch in x[1:]] == r["repeat"]
     gaps = np.diff(marks[0, 4:])
     m = sorted(gaps)[1]
     assert m == r["m"]
