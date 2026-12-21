@@ -113,3 +113,9 @@ was disputed there. To separate the selection from retiming, also
 score exactly those 95 cases at the original mapped instants and count
 changes of B's sample index. Count overlapping outcome windows on
 the same recipient for the primary. These are post hoc diagnostics.
+
+95 of 172 windows overlapped a previous five-second target on the
+same B. Check sensitivity once by keeping the earliest per recipient,
+then the next at least 50 samples after the last kept start, refitting
+on this subset. This removes overlap of targets, not shared histories.
+Treat any change as dependence on sampling, with no new decision.
