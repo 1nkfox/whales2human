@@ -250,7 +250,7 @@ def own_cycle(data, model, oc, groups):
     own = {tag: sorted(r['end'] for r in c['group']
                       if r['focal'] == 1 and r['complete'] and r['line'] not in flagged)
            for tag, c in ctx.items()}
-    model.report(oc, 'T-738 plus possible codas', ivs, clip_of,
+    model.report(oc, 'T-738 plus possible codas' if any(groups.values()) else 'T-738 annotated only', ivs, clip_of,
                  lambda iv: oc.design(iv, oc.risk_sets(iv), other, own), oc.FULL)
 
 

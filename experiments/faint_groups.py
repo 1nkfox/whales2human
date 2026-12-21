@@ -1,4 +1,4 @@
-"""Usage: python3 -I experiments/faint_groups.py DATA_DIR (--test | --gate | --score)
+"""Usage: python3 -I experiments/faint_groups.py DATA_DIR (--test | --gate | --score | --seeds)
 
 Do unmarked faint codas from other whales explain the 2018 post-coda shortage? See faint-groups-plan.md.
 DATA_DIR holds S04/ (first worksheets and FLAC), t124/ (T-124's code and inputs.sha256), t404/ (T-404's
@@ -263,16 +263,30 @@ def augmented(recs, added):
                                   for g in added.get(name, [])], key=lambda c: c["s"]) for name, codas in recs.items()}
 
 
-def oe_interval(t124, recs, draws=BOOT):
-    obs, exp = t124.per_recording(recs)
+def oe_interval(t124, recs, draws=BOOT, shuffle_seed=0, boot_seed=1):
+    obs, exp = t124.per_recording(recs, shuffle_seed)
     O, E, observed = t124.ratio(obs, exp, t124.FILES, "W")
-    rng = random.Random(1)
+    rng = random.Random(boot_seed)
     vals = []
     for _ in range(draws):
         pick = [rng.choice(t124.FILES) for _ in t124.FILES]
         vals.append(t124.ratio(obs, exp, pick, "W")[2])
     vals = sorted(x for x in vals if x == x)
     return O, E, observed, vals[int(0.025 * len(vals))], vals[int(0.975 * len(vals)) - 1]
+
+
+def seeds(data, rga, t124):
+    """Post hoc, after scoring: the primary under T-124's shuffle seeds 0-9 and bootstrap seeds 1-10."""
+    recs, clips = build(rga, t124, data)
+    possible = {n: [g for g, c, _ in gs if c == CLASSES[3]] for n, gs in candidates(clips, recs).items()}
+    for label, added in (("annotated only", {}), ("possible codas added", possible)):
+        aug = augmented(recs, added)
+        for kind, runs in (("shuffle seed", [dict(shuffle_seed=s) for s in range(10)]),
+                           ("bootstrap seed", [dict(boot_seed=s) for s in range(1, 11)])):
+            res = [oe_interval(t124, aug, **kw) for kw in runs]
+            print(f"POST HOC {label}, {kind} varied: O/E " + ", ".join(f"{r[2]:.6f}" for r in res))
+            print(f"   upper ends " + ", ".join(f"{r[4]:.6f}" for r in res)
+                  + f"; below 1 in {sum(r[4] < 1 for r in res)} of {len(res)}")
 
 
 def show_oe(rga, t124, recs, label):
@@ -440,7 +454,7 @@ def main():
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("data_dir", type=Path, nargs="?")
     mode = parser.add_mutually_exclusive_group(required=True)
-    for m in ("--test", "--gate", "--score"):
+    for m in ("--test", "--gate", "--score", "--seeds"):
         mode.add_argument(m, action="store_true")
     args = parser.parse_args()
     if args.test:
@@ -450,6 +464,8 @@ def main():
     rga, t124 = load(args.data_dir)
     if args.gate:
         gate(args.data_dir, rga, t124)
+    elif args.seeds:
+        seeds(args.data_dir, rga, t124)
     else:
         score(args.data_dir, rga, t124)
 
