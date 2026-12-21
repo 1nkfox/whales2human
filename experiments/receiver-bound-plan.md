@@ -39,7 +39,9 @@ B is the time reference. The unknown B minus A clock offset at A arrival
 can change at up to r = 50 ppm of A time, just above the largest apparent
 fit in #297. This is an assumption, not an instrument specification.
 Allow 1 ms per **difference** for total error including timing and clock
-evaluation. Assume correct shared direct arrivals at 1500 m/s.
+evaluation. Clarification after review on 21 December 2026. This is
+one B minus A lag, so the contrast of two lags allows 2 ms. The
+formula below and the original implementation are unchanged. Assume correct shared direct arrivals at 1500 m/s.
 Compute E = max over pairs of links of
 max(0, |d_i − d_j| − r |t_i − t_j|) / 2. The required peak absolute path
 difference is at least 1500 max(0, E − 0.001) m. Check that a clock with
