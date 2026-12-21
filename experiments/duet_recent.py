@@ -33,7 +33,8 @@ def read_panels(page, tables):
     yaxes = [s for s in page.lines if s["height"] > 100]
     circles = [s for s in page.curves if len(s["pts"]) == 5 and 2.6 < s["width"] < 2.7]
     rows = {s[0]: s for table in tables for line in table.extract_text().splitlines()
-            if len(s := line.split()) >= 7 and s[0] in IDS}
+            if len(s := line.split()) == 9 and s[0][-1].isdigit() and s[0][0].isupper()}
+    assert len(rows) == 37 and set(IDS) <= rows.keys()
     histories, marks = {}, {}
     n = 0
     for w, xaxis, yaxis in zip(IDS, xaxes, yaxes, strict=True):
@@ -62,7 +63,10 @@ def read_panels(page, tables):
         print(w, "marks", sum(map(len, by_time.values())), "periods", len(seq),
               "largest within-period range us", round(max(max(g)-min(g) for g in by_time.values())))
     assert n == len(circles) == 162
-    return histories, marks
+    endpoints = {w: [Visit(w, 1, 0, round(float(s[3])*1000)),
+                     Visit(w, 2, round(float(s[2])*100), round(float(s[4])*1000))]
+                 for w, s in rows.items() if w not in IDS}
+    return histories, marks, endpoints
 
 
 def calendar(page, histories, allowance):
@@ -88,6 +92,9 @@ def calendar(page, histories, allowance):
         left, right = sorted(year(s["x0"]) for s in page.curves if same_row(s) and s["width"] < 1)
         span = seq[-1].t/100
         starts = [left, year(bar["x0"]), right-span, year(bar["x1"])-span]
+        if w not in IDS and max(starts)-min(starts) > .20:
+            print("inconsistent dates", w, round(max(starts)-min(starts), 3))
+            continue
         feasible = [(min(starts)-.10, max(starts)+.10)]
         for v in seq:
             intersections = [(max(lo, a-v.t/100-allowance), min(hi, b-v.t/100+allowance))
@@ -95,6 +102,8 @@ def calendar(page, histories, allowance):
             feasible = [(a, b) for a, b in intersections if a <= b]
         if feasible:
             origins[w] = min(a for a, b in feasible), max(b for a, b in feasible)
+        else:
+            print("no photo alignment", w)
     return origins
 
 
@@ -375,6 +384,56 @@ def confidence(tests):
                       *frontier(cases, e, returns))
 
 
+def latest(q, visits, origins, blind=False):
+    u, v = windows(q, origins)
+    previous = {}
+    for r in visits:
+        a, b = windows(r, origins)
+        eligible = b < u and v-a <= 1
+        if not blind and q.name == r.name:
+            eligible = 0 < q.t-r.t <= 100
+        if eligible:
+            previous[r.name] = r  # ascending time per name
+    return list(previous.values())
+
+
+def outsiders(histories, extra, origins, details, blind):
+    main = [v for w in histories if w in origins for v in histories[w] if windows(v, origins)[0] >= 2014]
+    more = [v for w in extra if w in origins for v in extra[w] if windows(v, origins)[0] >= 2014]
+    # One independent name per query, no enrolment from the extra whales.
+    first = {v.name: v for v in reversed(more)}
+    wrong = Counter()
+    for q in first.values():
+        refs = latest(q, main, origins)
+        a, b = choose(q, refs)
+        wrong[bool(refs), a is not None, b is not None] += 1
+        if details:
+            print("outsider", q.label(), "nearest and unique", a, b,
+                  *(f"{r.label()}={q.ipi-r.ipi}" for r in refs))
+    print("extra endpoints", len(more), "new IDs", len(first), "nonempty, nearest error, unique error", wrong)
+
+    def outcome(q, names):
+        return tuple("skip" if w is None else "ok" if w == q.name else "wrong" for w in names)
+
+    counts, pairs, sizes = Counter(), [], []
+    for q in main:
+        old = latest(q, main, origins, blind)
+        new = latest(q, more, origins)
+        before, after = choose(q, old), choose(q, old+new)
+        own = next((r for r in old if r.name == q.name), None)
+        counts[bool(own), *outcome(q, after)] += 1
+        sizes.append((len(old), len(old+new)))
+        if own and len(old) >= 3:
+            pairs.append(tuple(pair_credit(q.ipi, own.ipi, [r.ipi for r in refs if r != own])
+                               for refs in (old, old+new)))
+        if details and new:
+            print("enlarged", q.label(), "sizes", *sizes[-1], "nearest and unique", before, after,
+                  *(f"{r.label()}={q.ipi-r.ipi}" for r in new))
+    print("enlarged blind", blind, "total sizes", *map(sum, zip(*sizes)),
+          "top two", *map(sum, zip(*pairs)), "/", len(pairs))
+    print("enlarged present, nearest, unique", counts)
+
+
 def open_test(histories, origins, trials, details, marks, old, blind=False):
     # Independent of the query pulse. Use dates only. Observations from
     # the same ID share the time origin, so compare elapsed times directly.
@@ -385,20 +444,11 @@ def open_test(histories, origins, trials, details, marks, old, blind=False):
     most_recent = []
     blind_scores, missing = [], []
     for q in visits:
-        u, v = windows(q, origins)
-        previous = {}
-        for r in visits:
-            a, b = windows(r, origins)
-            eligible = b < u and v-a <= 1
-            if not blind and q.name == r.name:
-                eligible = 0 < q.t-r.t <= 100
-            if eligible:
-                previous[r.name] = r  # ascending time per name
-        names = list(previous)
+        refs = latest(q, visits, origins, blind)
+        names = [r.name for r in refs]
         present = q.name in names
         if blind and not present and any(r.name == q.name and 0 < q.t-r.t <= 100 for r in visits):
             missing.append(q.label())
-        refs = list(previous.values())
         tests.append((q, refs))
         winners = choose(q, refs)
         counts[present, min(2, len(refs)), *("skip" if s is None else "ok" if s == q.name else "error"
@@ -407,7 +457,7 @@ def open_test(histories, origins, trials, details, marks, old, blind=False):
             print("open", q.label(), "present", present, "nearest and unique", *winners,
                   *(f"{r.label()}={q.ipi-r.ipi}" for r in refs))
         if present and len(refs) > 1:
-            blind_scores.append((q, [previous[q.name]]+[r for r in refs if r.name != q.name]))
+            blind_scores.append((q, sorted(refs, key=lambda r: r.name != q.name)))
             audited[q] = set(refs)
             dates = [sum(windows(r, origins)) for r in refs]
             most_recent.append((dates[names.index(q.name)] == max(dates))/dates.count(max(dates)))
@@ -558,7 +608,7 @@ def main(folder, details):
             raise ValueError("Unexpected edition of Dickson (2020)")
     with pdfplumber.open(path, pages=[58, 59, 61, 63]) as pdf:
         *tables, graph, timeline = pdf.pages
-        histories, marks = read_panels(graph, tables)
+        histories, marks, endpoints = read_panels(graph, tables)
         for allowance in (.10, .05, .20):
             origins = calendar(timeline, histories, allowance)
             old = {w: max((v for v in histories[w] if windows(v, origins)[1] < 2014),
@@ -577,6 +627,9 @@ def main(folder, details):
                     if library:
                         for blind in (False, True):
                             open_test(histories, origins, trials, details, marks, old, blind)
+            all_dates = origins | calendar(timeline, endpoints, allowance)
+            for blind in (False, True):
+                outsiders(histories, endpoints, all_dates, details and not blind, blind)
 
 
 if __name__ == "__main__":
