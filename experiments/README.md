@@ -3026,6 +3026,9 @@ python3 -m venv "$D/quiet-env"
 "$D/quiet-env/bin/python" -I experiments/quiet_recruit.py --self-test
 "$D/quiet-env/bin/python" -I experiments/quiet_recruit.py "$D" --dump main.csv
 "$D/quiet-env/bin/python" -I experiments/quiet_recruit_posthoc.py "$D"
+"$D/quiet-env/bin/python" -m pip install scipy==1.15.2
+"$D/quiet-env/bin/python" -I experiments/quiet_recruit_coverage.py --self-test
+"$D/quiet-env/bin/python" -I experiments/quiet_recruit_coverage.py "$D"
 python3 -I experiments/quiet_recruit_check.py "$D" --dump check.csv
 python3 -I experiments/quiet_recruit_compare.py main.csv check.csv
 ```
@@ -3050,3 +3053,19 @@ p = 0.5934). For 5 of 11 cue codas, the IPI is within 0.10 ms of the
 wearer's. The checker prints the same accounting and per-date Brier
 scores to 10 decimals. The comparison prints `disagreements 0` for all
 14,951 points.
+
+The post-hoc coverage script (section D of the amendment, added after
+review) also needs the
+[S01](../SOURCES.md#s01-dominica-dialogues) `sperm-whale-dialogues.csv` in
+`$D/S01` and the [S06](../SOURCES.md#s06-depth-and-posture)
+`sw15_061bprh10.mat` in `$D/S06`, both checked by SHA-256. Tested with
+SciPy 1.15.2. It prints `self-test passed`. It then maps the 838
+`sw061b00` rows to `sw061b002` (lines 434–507), `sw061b003` (508–1231) and
+`sw061b004` (1232–1271) with 0 unmatched or ambiguous rows. Restarting
+the grid per label retains 94, 5,572 and 0, plus 30 other, for 5,696
+points with fresh 28/667 and controls 37/5,029. On the original grid, 7,449/9,007
+points are more than 30 s from both adjacent starts. Requiring a start in
+[t − 30, t], [t − 10, t] and [t − 5, t] keeps fresh 29/673 and controls
+18/611, 13/365 and 11/194. The raw differences are +1.36, +0.75 and −1.36
+percentage points, against +3.77 on the original grid. 3,743 points are deeper than 500 m, with 0 fresh points
+and 0 starts.

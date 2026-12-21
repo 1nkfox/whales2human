@@ -56,3 +56,30 @@ exact decimal arithmetic (`fractions.Fraction` of the stored strings).
 Report how many fall within the band. An IPI match is not proof of one
 whale (within-caller IPI scatter is large); a mismatch makes the simple
 mislabelling explanation less likely for that event.
+
+## D. Coverage checks added after review (post hoc, descriptive)
+
+Added on 2026-12-20 after the PR review, **after** the frozen output and
+sections A–C were seen. Proposed by @vezmenov in a PR comment, then
+re-derived from the pinned inputs by
+[`quiet_recruit_coverage.py`](quiet_recruit_coverage.py). Every window and
+threshold below is a post hoc choice. These checks describe the
+dominant tag view, sw061b, on the original frozen grid. They cannot change
+the frozen primary or its verdict (**evidence gap**).
+
+1. **S01 labels inside `sw061b00`.** Map each S19A row of `sw061b00` to the
+   [S01 dialogues](../SOURCES.md#s01-dominica-dialogues) `REC` label with the
+   same tag prefix and the same `TsTo`, compared as exact decimals. Then
+   restart the frozen grid at first + 30 s inside each mapped label.
+   Rows, gaps, roles and the exclusion order stay as frozen. A label
+   boundary may be only a file break. The check shows how much grid time
+   comes from bridging labels.
+2. **Recent annotation activity.** Count grid points more than 30 s from
+   both adjacent annotated starts in their stream. Then keep only points
+   with an annotated start (any voice) on the same `REC` in [t − w, t], for
+   w = 30, 10 and 5 s. This uses the past only.
+3. **Pre-cue depth.** Read
+   [S06](../SOURCES.md#s06-depth-and-posture) `sw15_061bprh10.mat` pressure
+   `p` at index floor(10 t), zero based. This is the nominal tag clock: S19A `TsTo` is
+   taken as seconds since the start of the pressure record, and no clock
+   offset is checked. Count points with |p| > 500 m.

@@ -1,8 +1,8 @@
 # T-417 · Does another whale's coda bring a quiet tag wearer into calling?
 
-Owner @Takexito · [#417](https://github.com/DenisSergeevitch/whales2human/pull/417) · [Frozen plan](../../experiments/quiet-recruit-plan.md) · [Post-hoc amendment](../../experiments/quiet-recruit-posthoc.md) · [Scorer](../../experiments/quiet_recruit.py) · [Post-hoc checks](../../experiments/quiet_recruit_posthoc.py) · [Independent check](../../experiments/quiet_recruit_check.py) · [Commands](../../experiments/README.md#t-417-quiet-wearer-recruitment)
+Owner @Takexito · [#417](https://github.com/DenisSergeevitch/whales2human/pull/417) · [Frozen plan](../../experiments/quiet-recruit-plan.md) · [Post-hoc amendment](../../experiments/quiet-recruit-posthoc.md) · [Scorer](../../experiments/quiet_recruit.py) · [Post-hoc checks](../../experiments/quiet_recruit_posthoc.py) · [Coverage checks](../../experiments/quiet_recruit_coverage.py) · [Independent check](../../experiments/quiet_recruit_check.py) · [Commands](../../experiments/README.md#t-417-quiet-wearer-recruitment)
 
-**Status: evidence gap, exploratory.** The annotated tag sample hardly ever shows a tagged whale that has been quiet for 30 s while other whales are being marked. Only **two** of seven development dates met the frozen minimum, which required three. Most of the usable time (8,977 of 9,654 retained grid points) comes from one record label on one tag that spans almost three hours with long gaps between marks. On that one wearer-date, quiet-wearer starts clustered after other whales' codas. They did so about as much after an **older** coda (10–18 s before) as after a fresh one (0–8 s). That pattern is **consistent with** general group activity rather than a reply locked to a particular coda. It neither supports nor retires recruitment.
+**Status: evidence gap, exploratory.** The annotated tag sample hardly ever shows a tagged whale that has been quiet for 30 s while other whales are being marked. Only **two** of seven development dates met the frozen minimum, which required three. Most of the usable time (8,977 of 9,654 retained grid points) comes from one record label on one tag that spans almost three hours with long gaps between marks. On that one wearer-date, quiet-wearer starts clustered after other whales' codas. They did so about as much after an **older** coda (10–18 s before) as after a fresh one (0–8 s). That pattern is **consistent with** general group activity rather than a reply locked to a particular coda. Post-hoc coverage checks after review agree. Requiring a recent annotated start removes most of the raw excess, and 3,743 control points come from below 500 m, where no fresh cue occurs. It neither supports nor retires recruitment.
 
 ## The question
 
@@ -15,7 +15,7 @@ A tag records the whale carrying it (the *wearer*) and other whales nearby. Ever
 
 ## Data
 
-[S19A](../../SOURCES.md#s19a-retagged-deployment) (Assayag, Gero, Paradise and Diamant 2026, Dominica Sperm Whale Project recordings) provides coda start times, click gaps, pulse intervals and the wearer flag. [S01](../../SOURCES.md#s01-dominica-dialogues) (Sharma et al. 2024) `DominicaCodas.csv` provides only each tag's date (the most common S01 `Date` among its rows). For example, sw061b is 2015-03-02, 115b is 2016-04-24, 133a and 133b are 2016-05-12 and 134a is 2016-05-13. No movement sensors are used, so no sensor-sampling rule applies.
+[S19A](../../SOURCES.md#s19a-retagged-deployment) (Assayag, Gero, Paradise and Diamant 2026, Dominica Sperm Whale Project recordings) provides coda start times, click gaps, pulse intervals and the wearer flag. [S01](../../SOURCES.md#s01-dominica-dialogues) (Sharma et al. 2024) `DominicaCodas.csv` provides only each tag's date (the most common S01 `Date` among its rows). For example, sw061b is 2015-03-02, 115b is 2016-04-24, 133a and 133b are 2016-05-12 and 134a is 2016-05-13. The frozen test uses no movement sensors. Only the post-hoc depth check reads [S06](../../SOURCES.md#s06-depth-and-posture) pressure for sw061b. The post-hoc label check reads S01 `sperm-whale-dialogues.csv` `REC` and `TsTo`.
 
 ## Counts
 
@@ -78,9 +78,28 @@ The [amendment](../../experiments/quiet-recruit-posthoc.md) was committed before
 2. **Inside-date cross-validation by `REC`.** The fresh gain was −0.001268, positive in 1 of 3 files, with rotation p = 0.593. The placebo gain was −0.004458. The REC-stratified risk difference was +0.0349 for the fresh cue and +0.0279 for the placebo. This split is degenerate. Leaving out `sw061b00` trains on 30 points, so it carries little weight.
 3. **Could the "cue" be the wearer's own first coda, mislabelled?** In 5 of the 11 events, the median pulse interval (IPI) of the cue coda was within 0.10 ms of the wearer's starting coda. The band edges were compared as exact decimals. The other 6 were 0.125–0.617 ms away. IPI matches do not prove one whale, because within-caller scatter is large. But for those 5 events, a mislabelled wearer coda remains a live explanation.
 
+## Coverage checks after review (post hoc, descriptive)
+
+@vezmenov proposed these checks in a review comment on #417. We re-derived each number from the pinned inputs with [`quiet_recruit_coverage.py`](../../experiments/quiet_recruit_coverage.py) ([section D of the amendment](../../experiments/quiet-recruit-posthoc.md#d-coverage-checks-added-after-review-post-hoc-descriptive)). All windows and thresholds are post hoc. They cover only sw061b on the original grid and do not change the frozen score or the verdict. They **support** the evidence gap.
+
+1. **The long stream joins three S01 labels.** All 838 S19A rows of `sw061b00` map without ambiguity, by tag and exact decimal `TsTo`, to the [S01 dialogues](../../SOURCES.md#s01-dominica-dialogues) labels `sw061b002` (S19A lines 434–507), `sw061b003` (508–1231) and `sw061b004` (1232–1271). We restarted the grid at first + 30 s inside each label and kept the rows, roles and exclusion order. That retains 94, 5,572 and 0 points. With the 30 points from other sw061b labels, the tag has **5,696** points instead of 9,007, and fresh 28/667 against 37/5,029 (+3.46 percentage points, against +3.77). So 3,311 grid points came from time bridged between labels. A label boundary may be only a file break.
+2. **Most quiet control time is far from any annotation.** 7,449 of 9,007 points lie more than 30 s from both adjacent annotated starts. We kept only points with an annotated start, from any voice, on the same `REC` in [t − w, t]. This drops no fresh point (29/673), and the raw contrast shrinks or reverses:
+
+   | Window w | Controls kept | Control start rate | Fresh − control |
+   | --- | ---: | ---: | ---: |
+   | none (frozen grid) | 45/8,334 | 0.54% | +3.77 points |
+   | 30 s | 18/611 | 2.95% | +1.36 points |
+   | 10 s | 13/365 | 3.56% | +0.75 points |
+   | 5 s | 11/194 | 5.67% | **−1.36 points** |
+
+   Most of the quiet baseline lies far from any annotation. Once controls must have recent annotation, a fresh cue no longer stands out. At 5 s the sign is opposite to the prediction.
+3. **Many controls are deep.** Using [S06](../../SOURCES.md#s06-depth-and-posture) `sw15_061bprh10.mat` pressure p[floor(10 t)] (zero based, on the nominal tag clock with no offset check), **3,743** of 9,007 points are deeper than 500 m. None of them has a fresh cue or a wearer start. Above 500 m, the contrast is 29/673 against 45/4,591 (+3.33 points).
+
+Before any quiet baseline is interpreted, it should be matched on recent annotation activity and on depth before the cue.
+
 ## What would change this
 
-Tags annotated continuously, for every audible voice, over periods when the wearer is quiet, with documented coverage, on at least three independent dates. Then rerun the frozen scorer unchanged. Keep the older-coda placebo: a coda-locked recruitment needs the fresh cue to beat it at the actual start times. Short annotated segments that start at a bout cannot answer this question.
+Tags annotated continuously, for every audible voice, over periods when the wearer is quiet, with documented coverage, on at least three independent dates. Then rerun the frozen scorer unchanged. Keep the older-coda placebo: a coda-locked recruitment needs the fresh cue to beat it at the actual start times. Match the quiet baseline on recent annotation activity and pre-cue depth. Short annotated segments that start at a bout cannot answer this question.
 
 ## Independent check
 
