@@ -10,6 +10,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #129](https://github.com/DenisSergeevitch/whales2human/pull/129). No discovery changed. [The overlap check](theories/current/role-free.md) reproduces the count and shows why it matters how voices were separated.*
 
+*Reviewed 2026-12-20 in [PR #310](https://github.com/DenisSergeevitch/whales2human/pull/310). No discovery changed. The [four-coda test](theories/current/reciprocity.md) was sensitive to one date and its three initial scores cannot distinguish forward from reversed order on fixed turns.*
+
 *Reviewed 2026-12-20 in [#166](https://github.com/DenisSergeevitch/whales2human/pull/166). No discovery changed. The [three-click rule](theories/failed/remote-voice.md) exceeded the limit on false names for callers absent from the library.*
 
 *Reviewed 2026-12-20 in [#192](https://github.com/DenisSergeevitch/whales2human/pull/192). No discovery changed. A [pulse spacing difference](theories/failed/pulse-repeat.md) repeated in 60 of 127 measurable pairs. The majority prediction depended on one date with one pair. These differences alone cannot justify reassigning callers.*
@@ -33,6 +35,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#74](https://github.com/DenisSergeevitch/whales2human/pull/74). No discovery changed. See [Hawaii pace](theories/current/hawaii-pace.md). October error rose and July had no eligible paths. Both encounters were reused.*
 
 *Reviewed 2026-12-20 in [#61](https://github.com/DenisSergeevitch/whales2human/pull/61). No discovery changed. See [opening gaps](theories/failed/gap-change.md). The halfway forecast lost on two dates. The separate two-wearer check had no eligible triples.*
+
+*Reviewed 2026-12-20 in [PR #284](https://github.com/DenisSergeevitch/whales2human/pull/284). No discovery changed. The [second past count](theories/failed/count-order.md) did not improve the equal-date forecast. Frequent repetition within one role leaves listener behavior unresolved. [After screening for suspected tag release](theories/failed/count-order.md#suspected-tag-release), a second class still cost 0.01636 bits per target. The advantage of one past class over a common repeat rate fell to 0.00406 bits.*
 
 *Reviewed 2026-12-20 in [#152](https://github.com/DenisSergeevitch/whales2human/pull/152). No discovery changed. [Three previous calls](theories/failed/dialogue-history.md) did worse than the latest opening on the planned transfer. The result depends on one sheet.*
 
