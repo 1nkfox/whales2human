@@ -4229,3 +4229,33 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Depth-bound credits
+
+[Can the depth sensors confirm which tagged whale made a coda?](../theories/current/depth-credit.md)
+uses the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table and eight
+[S06](../SOURCES.md#s06-depth-and-posture) v2 prh files (119a/b, 078a/c, 090a/b,
+091a/b). Set `D` to a folder that holds `S01/retag.csv` and `S06/`. The scorer
+checks every hash itself. We used Python 3.13.14, NumPy 2.5.5, SciPy 1.18.1 and
+pandas 3.1.2 (recount only).
+
+~~~sh
+(cd "$D" && shasum -a 256 -c -) < experiments/depth-credit.sha256
+python3 -I experiments/depth_credit.py --test
+python3 -I experiments/depth_credit.py --retag "$D/S01/retag.csv" --tags "$D/S06" --list
+python3 -I experiments/depth_credit.py --retag "$D/S01/retag.csv" --tags "$D/S06" --dz 75 --tol 0.005
+python3 -I experiments/depth_credit.py --retag "$D/S01/retag.csv" --tags "$D/S06" --dz 75 --local
+python3 -I experiments/depth_credit_posthoc.py --retag "$D/S01/retag.csv" --tags "$D/S06"
+python3 -I experiments/depth_credit_check.py "$D/S01/retag.csv" "$D/S06"
+~~~
+
+The self-test prints `SELF-TEST PASS`. It plants 16 consistent and 10 reversed
+credits on a synthetic pair. The frozen run prints the clock lines (rms
+5.43, 0.91, 1.79 and 1.60 ms on 76, 8, 185 and 63 calibration views). It ends
+with `matched 0 on 0 pairs ... -> INSUFFICIENT`. Unmatched candidates are 14
+(078), 1 (090) and 16 (091). Both sensitivities also match 0. The post hoc
+script (written after the frozen result) prints a maximum depth gap of 8.7 m
+over 333 shared views. It finds 0 of 33 far credited codas with any other-tag
+coda within 60 s, against 338 of 374 near ones, and it lists the 31 codas at
+|Δz| ≥ 150 m. The recount prints `TOTAL far focal codas 31; other tag annotated
+within 60 s: 0; within 300 s: 0`. No manual steps.
