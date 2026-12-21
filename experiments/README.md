@@ -4229,3 +4229,65 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## T-605 Coda variety and sex
+
+[Plan and iterations](variety-sex-plan.md) · [Evidence and counterexamples](../theories/failed/variety-sex.md)
+· [Scorer](variety_sex.py) · [Independent check](variety_sex_check.py)
+· [Source links and terms](../SOURCES.md#s535l-clip-links)
+
+From the repository root with Python 3.11+ (tested on 3.14.6), use a
+directory outside the checkout. The manual decisions are the field
+roster in the plan and the five March tag names in the scorer. No
+manual clock alignment or relabeling is needed. The last two downloads
+below are needed only for `--tags`.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S01"
+python3 -m venv "$D/variety-env"
+P="$D/variety-env/bin/python"
+"$P" -m pip install openpyxl==3.1.5
+u=https://raw.githubusercontent.com
+s="$u/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data"
+curl -fsSL --retry 3 "$s/DominicaCodas.csv" -o "$D/S01/DominicaCodas.csv"
+curl -fsSL --retry 3 "$u/Project-CETI/Database-for-ship-noise/3c0fe9dc49c08c315995ae92e4de9045e07f2b82/Results.xlsx" -o "$D/Results.xlsx"
+curl -fsSL --retry 3 "$u/yes-i-like-pina-coladas/whales2human/db6f6ccd6aca41b9cab3af1b58c680afaa74e66e/experiments/borrow-links.csv" -o "$D/borrow-links.csv"
+curl -fsSL --retry 3 "$s/sperm-whale-dialogues.csv" -o "$D/S01/sperm-whale-dialogues.csv"
+curl -fsSL --retry 3 "$u/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv" -o "$D/retag.csv"
+"$P" -I experiments/variety_sex.py "$D" --details > "$D/early.txt"
+"$P" -I experiments/variety_sex.py "$D" --all --details --audit --tags > "$D/full.txt"
+```
+
+Expect six decisions in 2005 and 42 overall. On all dates, look for
+`primary rank (9, 13)`, tails 21/84 and 1/2, and Brier errors
+**.074867805, .128857203, .149464669** for history, fixed and variety.
+The best decreasing weight fits zero throughout. Each `case` gives
+date, group, S01 keys, field IDs, A2 lead in ms, B2 competition flag,
+earlier D, A and B quick indicators, then probabilities and squared
+errors in the printed order. The audit enumerates shifts and checks
+influence. With tags, Fork's D on March 19, 26 and 31 is .269, .379
+and .673. She is one whale across all three dates.
+
+For the independent historical check download the 515 [S07](../SOURCES.md#s07-wham-clips)
+clips by number. The checker uses workbook timing, S01 types, the
+index's clip membership and exact shared WAV samples. It ignores the
+index clock. It also checks every observed outcome, forecast and loss,
+and enumerates the optimal weights. Do not enable Python optimization
+because verification uses assertions.
+
+```sh
+mkdir -p "$D/S07"
+"$P" -I experiments/variety_sex_check.py "$D" --all --list > "$D/clips.txt"
+audio=https://huggingface.co/datasets/orrp/DSWP/resolve/a2e5d6dd02fc60343e1288c33314e14e8b7aa5be
+while read -r i; do
+  test -s "$D/S07/$i.wav" || curl -fsSL --retry 3 "$audio/$i.wav" -o "$D/S07/$i.wav" || exit 1
+done < "$D/clips.txt"
+"$P" -I experiments/variety_sex_check.py "$D" < "$D/early.txt"
+"$P" -I experiments/variety_sex_check.py "$D" --all --audit < "$D/full.txt"
+```
+
+Expect `verified 11 animals and 42 turns`. Four turns pass the peak
+check (A1, A2, B1, B2 in that order), all on 3 February 2005.
+`--audit` scans one common clock offset per recording. No other date
+passes at any scanned offset.

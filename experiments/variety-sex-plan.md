@@ -211,3 +211,14 @@ agreement with S01 dialogue wearer by tag, start and gaps within 1 ms
 and censor after the repository's [release cutoffs](dive.py). Report
 losses. Keep the original scores. These are alternative readings of
 the same records. No new threshold, male or test of biological transfer.
+
+## Final checks
+
+[Three-date check](https://github.com/Waland2/whales2human/commit/49a93d64f642042608a4dae0332409f91bdb0bb6)
+gave .269, .379, .673 for Fork with all typed counts retained under
+the additional screens. A separate dialogue-first match against S01
+by date, wearer and all gaps within 1 ms after removing disputed rows
+also gave 61, 189 and 32. Enumerating all 72 count profiles of size
+32 on March 19 gave maximum .468. Adding all exclusions to the leading
+March 31 type gave .616. This bounds the catalogue comparison only.
+[Full results and next test](../theories/failed/variety-sex.md).
