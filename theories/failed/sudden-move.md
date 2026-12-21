@@ -175,6 +175,11 @@ Each run was the same single scoring.
 - **Same recordings, exploratory.** All dates were used in earlier work. This
   is not a replication. Three development tags (061b, 085a, 114b) were absent,
   including the tag with the most annotated codas.
+  Their S06 v2 files are in the same public archive with checksums in
+  `experiments/inputs.sha256`. In the maintainer's independent review of #286,
+  including them gave 949 cues on 7 dates, D −0.0105 [−0.049, +0.020] and a
+  date-mean gain of −0.00045, so the verdict stays failed. These are the
+  reviewer's numbers; this PR's scripts were not rerun on the larger set.
 - **Sensitivity.** With 391 paired cues the interval still allows an effect
   of about +0.045 in spike probability. [#89](positive-control.md) shows how
   listener designs can miss known responses.
