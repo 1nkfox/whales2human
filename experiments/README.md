@@ -4229,3 +4229,20 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Pacific five of six
+
+[T-868](../theories/failed/pacific-edges.md). Use Python 3.11+ and
+[Hersh et al. S02 version 2](../SOURCES.md#s02-pacific-codas).
+Set D to a directory outside the checkout. No manual scoring or packages.
+
+```sh
+curl -fLsS 'https://osf.io/download/9hwmj/?version=2' -o "$D/pacific_coda_data.csv"
+python3 -I experiments/pacific_edges.py "$D/pacific_coda_data.csv" --details > "$D/edges.txt"
+python3 -I experiments/pacific_edges_check.py "$D/pacific_coda_data.csv" "$D/edges.txt"
+```
+
+Expect 48.71% vs 59.90% reversed, then 48.18% vs 59.45% screened.
+The checker reports 2,823 and 2,812 cases. Case lines list target line,
+location, target date, reference date, first/reversed/raw scores and
+the two best distance and source line pairs.
