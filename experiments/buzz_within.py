@@ -72,8 +72,8 @@ def recency(data, tracks):
     print("lags mean", *avg, "B", level.weights(data) @ data.B_only_loss)
     n = sum(np.mean(combo) <= avg[0]+1e-12 for combo in product(*(s[:5] for s in scores)))
     print("lag choices as good", n, "of", 5**len(scores))
-    print("omit fraction minus cue", *((np.sum(scores, axis=0)[5]-np.sum(scores, axis=0)[0]
-                                       - s[5]+s[0])/(len(scores)-1) for s in scores))
+    gain = np.array([s[5]-s[0] for s in scores])
+    print("omit fraction minus cue", *((gain.sum()-gain)/(len(scores)-1)))
 
 
 if __name__ == "__main__":

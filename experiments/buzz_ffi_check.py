@@ -96,6 +96,21 @@ def scores(train, test):
     return forecast
 
 
+def check_lags(g, tracks):
+    # Slice the original minutes by position, then average by wearer and date.
+    losses = []
+    for r in g.itertuples():
+        flags, rows = tracks[r.A][3:5]
+        j = np.flatnonzero(rows == r.cue_row).item()
+        recent = flags[j-4:j+1][::-1]
+        odds = r.B_only/(1-r.B_only)*1.5**(np.r_[recent, recent.mean()]-r.q)
+        loss = -np.log(np.where(r.y, odds, 1)/(1+odds))
+        assert abs(loss[0]-r.cue_loss) < 1e-10
+        losses.append(loss)
+    dates = pd.DataFrame(losses).groupby([g.pair.to_numpy(), g.B.to_numpy()]).mean()
+    print("lags check", len(g), *dates.groupby(level=0).mean().mean())
+
+
 if __name__ == "__main__":
     path, folder = map(Path, sys.argv[1:])
     modern, early = ffi.inputs(path, folder)
@@ -122,10 +137,11 @@ if __name__ == "__main__":
         for pre in (False, True):
             for own in (False, True):
                 parts = [scores(a, b) for a, b in ffi.split(pd.concat(frames, ignore_index=True), pre, own)]
-                for g in [pd.concat(parts[:-1]), parts[-1]]:
+                for g, tag_data in zip([pd.concat(parts[:-1]), parts[-1]], (modern, early)):
                     fields = ["B_only_loss", "history_loss", "cue_loss", "best_loss"]
                     if own:
                         fields.append("older_loss")
+                        check_lags(g, tag_data[0])
                     losses = g.groupby(["pair", "B"])[fields]
                     print("scores", len(g), pre, own, losses.mean().groupby(level=0).mean()
                           .mean().round(8).tolist())

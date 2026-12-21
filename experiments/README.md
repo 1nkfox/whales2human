@@ -4866,6 +4866,22 @@ all cyclic shifts per group and by weighting the two possible losses
 by flag proportions. Omission lines give mean rotated minus actual
 loss on retained dates without refitting.
 
+The same commands run the [five-minute comparison](../theories/failed/buzz-ffi.md#does-the-most-recent-minute-matter)
+([plan](https://github.com/lazarevtill/whales2human/commit/ec9128566516f42f882edeac0a021f8a1579bc4e)).
+
+```sh
+grep -E '^varying|^lags |^lag choices|^omit fraction' "$D/within.txt"
+grep '^lags check' "$D/check.txt"
+```
+
+Read the cue first, then one to four minutes earlier, then the
+five-minute fraction. The checker slices the original rows, updates
+odds and averages first by recipient, then by date. Expect .31552
+for the cue and .31160 three minutes earlier on 499 decisions.
+There are 188 varying histories with 16 turns and 269 of 625
+date combinations score as well as the cue or better. Omission
+lines compare fraction and cue in printed date order without refitting.
+
 ### Pulse checks before plotted turns
 
 [T-300 results](../theories/failed/buzz-ffi.md#did-the-train-reach-the-other-tag)

@@ -126,6 +126,35 @@ On the coarser black trace the counts were 97, 119 and 1,100
 (430, 551 and 1,275 requiring pre-cue travel). Shared dive phase
 and recipient activity remain plausible explanations.
 
+### Does the most recent minute matter?
+
+**A flag three minutes earlier beat the cue.** Following
+@weals-theater's [#903](https://github.com/DenisSergeevitch/whales2human/pull/903)
+on the timing of feeding before descent, we [compared the same five
+minutes](../../experiments/buzz-within-plan.md#does-the-most-recent-minute-matter)
+before each turn forecast. Keep B's fitted history and expected
+flag probability fixed. In the same update use the cue flag, one
+of the four previous flags, or the fraction of all five with a
+start. The fraction retains the amount of activity and discards
+its order. Only 188 of 499 decisions, including 16 of 31 turns,
+had both kinds of flag.
+
+| Decisions | B alone | Cue | 1 min earlier | 2 | 3 | 4 | Fraction |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2019, 499 | .32282 | .31552 | .31845 | .31899 | .31160 | .31622 | .31563 |
+| Pre-cue travel, 396 | .33982 | .33546 | .33812 | .33547 | .32856 | .33728 | .33456 |
+| Black line, 816 | .24146 | .23767 | .23837 | .23970 | .23509 | .23730 | .23730 |
+| 2017, 137 | .50834 | .52497 | .50815 | .51332 | .51060 | .49612 | .51005 |
+
+The cue beat the fraction by .00011 on all four 2019 dates
+combined. It lost on dates 244/245 and 259 and after omitting
+either 241 or 255. Choosing one lag per date for both recipients
+gives 625 schedules. **269 matched or beat the cue**, including the
+cue itself. This count compares forecasts. It gives no probability
+under random timing. These dates were already examined. The
+three-minute advantage supplies a counterexample to recency and
+does not establish a response delay.
+
 ## Coverage limits the comparison
 
 Use the black pressure line and the magenta line showing depth during
