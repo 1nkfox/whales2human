@@ -4268,3 +4268,23 @@ and row. Use an empty state for absent forecasts (nan). In order
 199, 255, Gulf expect 17, three and 12 matched changes, with
 zero, zero and four target marks. The reported alignment tail is
 a fraction of cyclic comparisons with ties counted against the rule.
+
+### T-578 coverage after review
+
+[Post hoc plan](buzz-switch-review.md) · [Checker](buzz_switch_review.py).
+The same environment and the two Norwegian files suffice for this
+part. No PDF required. The original script and scores are unchanged.
+
+```sh
+python3 -IB experiments/buzz_switch_review.py "$D"
+```
+
+The last donor bin must end in (t−120 s, t−60 s]. Expect timing losses
+236 early and 204 late on 199, 28 and 525 on 255. Restrict matches to
+the same reference probability and gaps ≤100 m depth, ≤50 m rise and
+≤60 minutes. Expect 11 and three retained changes with zero events on
+both sides. Rematching gives identical row keys. Expect 57 and 33
+ties in the original shifts. The output for excluded 255d is a
+denominator check only. The last four lines describe hypothetical
+independent trials. The Gulf plot is a measurement sensitivity only,
+with symbol identity unverified.
