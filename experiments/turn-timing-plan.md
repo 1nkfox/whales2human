@@ -9,6 +9,16 @@ scored alignment on overlapping tags. I saw those results, earlier pitch
 regularity and a timing-only count of 39 candidate pairs on six dates.
 This is a different test on reused observations. There is no reserved sample.
 
+### Data already examined · addendum after review
+
+The [original plan](https://github.com/KarimovDev/whales2human/blob/fbeed0373eb778123e17af920d2e38b921f53b84/experiments/turn-timing-plan.md)
+predates scoring. All 31 incoming codas ultimately scored here also appear
+in T-13. [@siriusfreak's independent recount](https://github.com/DenisSergeevitch/whales2human/pull/551#pullrequestreview-6438652301)
+reports five shared with #429. Their S01 rows 1948, 1972, 2008, 2045 and
+2080 map by REC and onset to S19A rows 1915, 1939, 1975, 2012 and 2047.
+We checked the mapping, not #429's full selection. Neither the windows
+nor the decision rule below changed.
+
 ## One prediction and its rival
 
 Let A be the last click of the wearer's own marked coda and B the first

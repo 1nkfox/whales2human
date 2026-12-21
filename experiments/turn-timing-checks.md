@@ -37,3 +37,15 @@ supply 19/31 pairs and 25/38 flagged decisions. On the original join,
 exclude every date with the held-out wearer's ID from training while
 retaining equal date weights for scoring. Also show the paired score
 without that wearer. This tests sensitivity to repeated animals only.
+
+## Review revision · 2026-12-21
+
+[@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/551#pullrequestreview-6438652301)
+independently reproduced the counts and asked how far the conclusion travels.
+The original decision rule failed on this sample. Keep that decision visible
+and narrow the biological wording. Report the exact whole-date bootstrap,
+both rotation averages and two summaries of the incoming/own rate ratio.
+These are post hoc descriptions of observed data. To check the rule's
+limits, compute the probability of tripping its 50% cutoff alone for
+independent hypothetical pairs with win probabilities of 60% or 65% at
+the observed date sizes. This illustration cannot establish biological power.
