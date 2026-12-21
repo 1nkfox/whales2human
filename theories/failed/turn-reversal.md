@@ -22,7 +22,7 @@ which studied cycles in pitch. This is a new question on previously used tags.
 
 ## What counts as turning back?
 
-We used call marks from [Assayag et al. and the Dominica Sperm Whale Project](../../SOURCES.md#s96-retagged-dialogues)
+We used call marks from [Assayag et al. and the Dominica Sperm Whale Project](../../SOURCES.md#s19a-retagged-deployment)
 and motion from [Jacobs et al.](../../SOURCES.md#s06-depth-and-posture).
 The presumed caller is a local nonfocal voice. The recipient is the tag
 wearer. Use the first 10 Hz tick at least 20 ms after the third click reaches
@@ -44,6 +44,8 @@ dates only. The [plan](../../experiments/turn-reversal-plan.md) gives every
 window and penalty. A lower Brier score means a smaller mean squared error
 in the predicted probability. A miss here means adding the cue increased
 that error.
+
+All row numbers refer to [S19A](../../SOURCES.md#s19a-retagged-deployment), counting its header as row one. The 12 April 2016 recording (`sw103a`) also appears in [#37](https://github.com/DenisSergeevitch/whales2human/pull/37), [#39](https://github.com/DenisSergeevitch/whales2human/pull/39) and [#114](https://github.com/DenisSergeevitch/whales2human/pull/114). Reusing it adds no independent encounter. The [pitch-cycle analysis](https://github.com/DenisSergeevitch/whales2human/pull/96) uses the same eight deployments.
 
 ## Results by date
 
@@ -92,7 +94,7 @@ distinct pulse intervals and a continuing turn. At 2569 the wearer reversed
 by 7.32° and the probability rose from 8.66% to 10.52%. At 1754 it kept
 turning by 10.47° and the probability rose from 45.55% to 48.27%.
 The [replay](../../experiments/README.md#turn-reversal) prints every row,
-including all losses. Locators count the S96 header as row one.
+including all losses.
 
 ## Challenges added after seeing the development score
 
