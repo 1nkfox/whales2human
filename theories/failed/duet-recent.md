@@ -24,6 +24,10 @@ movement outcome in these data. The earlier [79 next-turn
 forecasts](duet.md#did-another-whales-call-predict-b-taking-the-next-turn)
 remain the behavioral test.
 
+For social calls just days apart see the [30-day comparison](duet.md#what-held-over-days).
+There, even the same two groups can keep their duration order
+and both receive wrong names when more candidates are available.
+
 ## A known whale with a similar rival
 
 In [Dickson's Kaikōura series, S785D](../../SOURCES.md#s785d-short-returns),
@@ -68,6 +72,12 @@ At .080 ms both true acceptance and hard rejection reach 15/20.
 Allowing each mean to move favorably by .010 ms raises the upper
 bound on unique hits to 15. At .20 ms hard rejection still reaches
 at most 45%. Keep the original rule as a failure.
+
+Splitting the same returns after inspection, both intervals kept
+every true match. Within half a plotted year, hard rejection
+and unique success were each 4/11 and the nearest name was right
+9/11 times. Beyond half a year through one year the counts were
+4/9, 4/9 and 8/9. The shortest plotted gap is .34 year.
 
 | Returning whale | Matched visits | Unique | Nearest right |
 | --- | ---: | ---: | ---: |

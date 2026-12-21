@@ -85,6 +85,87 @@ none. All three link the same two IDs on four dates, using 82 calls.
 Six of 48 relabellings did as well. The floor was three distinct pairs
 and six target dates. The two rhythms also have different rosters.
 
+## What held over days?
+
+**The order of the two durations was more stable than the names
+it would suggest on their own.** In a [post hoc split](../../experiments/duet-plan.md#how-short-are-the-comparisons)
+of the same [S82R](../../SOURCES.md#s82r-recording-identifiers)
+comparisons, the longer caller often stayed longer. A short
+reference interval also tends to keep the social unit, season
+and equipment together. We cannot isolate a time effect.
+
+| Time since shared recording | 1+1+3 spacing | Duration | Target dates |
+| --- | ---: | ---: | ---: |
+| 1–7 days | 2/4 | 4/4 | 2 |
+| 8–30 days | 4/4 | 4/4 | 2 |
+| Over 30 days | 2/6 | 3/6 | 4 |
+
+The 8/8 within 30 days cover six pairs but only four target dates
+(six required). Just 240/41,472 whole-roster relabelings preserve
+a perfect duration result. This descriptive count comes after
+seeing the outcomes. Drawing one target call from each caller
+and matching them jointly gives 86.4% by duration vs 75.0% by
+spacing with equal dates. Given just one call and the two names,
+duration scores 63.4% vs 55.9% for spacing. Dropping one date
+gives 59.6–67.9% for duration, crossing the 60% goal.
+
+**How much did we give away?** On each recording take every
+whale with a qualifying call of the same type and unit in the prior
+30 days. Build each reference from all its calls on its latest
+such day. Replacing only the references in the eight pair tests
+drops duration to 6/8. On 3 February 2005 and 4 May 2008 the
+ranking reverses for one pair each. The earlier recordings shared
+by two callers can differ from either caller's latest day.
+
+Now hold the same **16 returning groups in seven recordings** on
+six dates fixed. A group contains all eligible calls from one
+catalogued ID in that recording. Hide its name. Minimize total
+squared distance, using each name at most once.
+
+| Information supplied | Duration | Spacing | Duration, entire recording right |
+| --- | ---: | ---: | ---: |
+| Give the returning names, remove newcomers | 12/16 | 7/16 | 5/7 |
+| Use all recent names, still remove newcomers | 6/16 | 7/16 | 0/7 |
+| Include newcomers, give just the number returning | 6/16 | 6/16 | 0/7 |
+
+On **7 February 2005** (first key 885), two returning callers
+kept the order seen four days earlier. Their geometric mean coda
+durations were 1.021 and 1.141 seconds vs 1.088 and 1.202 before.
+With four candidates, both went to other whales at .960 and 1.156
+seconds. A correct ordering can coexist with two wrong names.
+
+**All eligible recordings.** Of 50, exclude 22 with no recent
+candidate and seven with one. The other 21 have 262 calls on 14
+dates. Give the true number of returning groups, choose that many
+distinct names and leave the rest unassigned. Duration named
+10/27 returns (208 calls, ten IDs) and gave false names to 4/7
+unavailable groups (54 calls, four IDs). These four errors cover
+every recording mixing returns and newcomers. For the other three
+groups the supplied count forced abstention. With equal recording
+weights within date, then equal dates, duration scored **28.3%
+vs 29.9% uniform**, well below 75%. Spacing scored 44.0% (11/27).
+[Every assignment and baseline can be replayed](../../experiments/README.md#recordings-within-30-days).
+
+Letting each group take a name independently gives spacing 16/27
+(60.4% with date weights), duration 11/27 (36.6%). Uniform gives
+33.3%, recency 28.6%, prior count 13.7% and the best fixed
+preference 50.3%. Spacing gets 10/17, 5/8 and 1/2 in units F, J
+and U. On the seven common recordings it drops to 9/16 (54.2%).
+Both rules always name unavailable groups in this forced choice.
+
+For **5R1** the two short pair comparisons were 8 and 10 days
+apart within one pair. Spacing got both, duration neither. With
+a single call and two names they scored 88.5% and 45.6%.
+Of 35 recordings eight had multiple candidates. Given only the
+number returning, spacing named 5/7 and duration 1/7. The four
+unavailable groups were all in recordings with zero returns.
+Only two dates supplied returning groups. This remains unresolved.
+
+These day-scale tests need known grouping, and catalogue labels
+can depend on acoustic judgments. The [photo-linked check](duet-recent.md)
+covers another signal and longer intervals. No day-scale result
+establishes how whales hear one another.
+
 ## Can one call be attributed to the wearer?
 
 For each tagged whale B, use its latest historical 1+1+3 comparison with

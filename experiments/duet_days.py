@@ -2,7 +2,7 @@
 import argparse
 from collections import Counter, defaultdict
 from itertools import combinations, permutations, product
-from math import fsum
+from math import exp, fsum
 from pathlib import Path
 from runpy import run_path
 from statistics import fmean
@@ -48,9 +48,10 @@ def pairs(tests, vectors, details, eligible):
         n += 1
     print("duration perfect under relabeling", tail, "/", n)
     recent = {(d, u): refs for d, u, _, _, refs in eligible}
-    for p, old, target in sample:
+    for p, _, target in sample:
         refs = recent[target.day, target.block[1]]
-        updated = base["Session"](old.day, old.block, old.keys, refs)
+        # point() only reads profiles when there is no relabeling.
+        updated = base["Session"](None, (), {}, refs)
         print("latest per name, spacing and duration", target.day, p,
               *(base["point"](p, updated, target, m) for m in (0, 1)))
 
@@ -79,29 +80,43 @@ def pairs(tests, vectors, details, eligible):
         print("omit target, single", min(omit), max(omit))
 
 
-def records(sections, vectors):
+def records(sections, vectors, details):
     def profile(keys):
         return tuple(mean(vectors[k][m] for k in keys) for m in (0, 1))
 
-    controls = []
+    def success(scores, truth):
+        leaders = {w for w in scores if scores[w] == max(scores.values())}
+        return len(truth & leaders)/len(truth)/len(leaders)
+
+    def durations(groups):
+        return {w: round(1000*exp(v[1][0]), 1) for w, v in groups.items()}
+
+    controls, eligible = [], []
+    counts = Counter()
+    calls = total = 0
     for (date, unit, _), groups in sorted(sections.items()):
         history = defaultdict(lambda: defaultdict(list))
         for (past, other, _), observed in sections.items():
             if unit == other and 1 <= (date-past).days <= 30:
                 for w, keys in observed.items():
                     history[w][past].extend(keys)
+        counts[min(len(history), 2)] += 1
         if len(history) >= 2:
             refs = {w: profile(rows[max(rows)]) for w, rows in history.items()}
             queries = {w: profile(keys) for w, keys in groups.items()}
             truth = groups.keys() & refs.keys()
             if truth:
-                def success(scores):
-                    leaders = {w for w in scores if scores[w] == max(scores.values())}
-                    return len(truth & leaders)/len(truth)/len(leaders)
-                controls.append((date, (success({w: max(g) for w, g in history.items()}),
-                                        success({w: sum(map(len, g.values())) for w, g in history.items()}))))
-            yield date, unit, min(map(min, groups.values())), queries, refs
+                controls.append((date, (success({w: max(g) for w, g in history.items()}, truth),
+                                        success({w: sum(map(len, g.values())) for w, g in history.items()}, truth))))
+            key = min(map(min, groups.values()))
+            eligible.append((date, unit, key, queries, refs))
+            total += sum(map(len, groups.values()))
+            calls += sum(len(groups[w]) for w in truth)
+            if details:
+                print("duration ms", date, key, "library", durations(refs), "query", durations(queries))
+    print("candidates 0/1/2+", *map(counts.get, range(3)), "calls, returning", total, calls)
     print("most recent, most calls", *summarize(controls))
+    return eligible
 
 
 def match(queries, refs, k, mode, rule):
@@ -191,7 +206,7 @@ def main(root, details):
     for kind in (base["MAIN"], "5R1"):
         _, tests = base["sessions"](marks, kind, 2*base["MS"])
         sections, _ = base["historical_sections"](marks, kind, 2*base["MS"])
-        eligible = list(records(sections, vectors))
+        eligible = records(sections, vectors, details)
         pairs(tests, vectors, details, eligible)
         print("recordings", len(eligible), "/", len(sections), "mode 0 spacing, 1 duration")
         preference(eligible)

@@ -4548,3 +4548,54 @@ limits. Reversing the order of holding out queries and choosing
 references and using fractions reproduced the whole-name count.
 The checks use the same publications. The commands above rerun the
 scorer and the calendar certificate. No raw inputs are bundled.
+
+### Recordings within 30 days
+
+The [day-scale audit](../theories/failed/duet.md#what-held-over-days)
+uses [S82R](../SOURCES.md#s82r-recording-identifiers) alone. Use
+the original T-785 environment (NumPy, SciPy and openpyxl) and
+its checked `Results.xlsx`. The [script](duet_days.py) loads
+the local screening and feature functions from `duet.py`.
+
+```sh
+python3 -I experiments/duet_days.py "$D" --details > "$D/days.txt"
+```
+
+Mode 0 is relative spacing, mode 1 log duration. Use the original
+2 ms screen. Split elapsed days at 7 and 30. Expect 6/8 and 8/8
+on the short 1+1+3 pairs. Enumerate all relabelings on involved
+day, unit and roster blocks, sharing the same permutation across
+uses. The perfect-duration count is 240/41472. For single calls
+give each target caller equal weight within pair. Joint draws
+use the Cartesian product of the two target lists. Reuse the
+earlier profiles, then check replacing them with the latest day
+per ID. To check the separate half-year pulse split use the first
+20 `query` lines of `recent.txt` and elapsed time ≤.50 vs >.50.
+
+For the full library, key each recording by its smallest retained
+catalogue number. Group calls within ID and recording. Average
+reference calls within ID across recordings on its latest
+qualifying day (1–30 days earlier, same unit and type). `roster`
+gives the true returning names, `remove` keeps all candidates but
+removes newcomer groups. Both require at least two returners.
+`count` gives the number k of returning groups among n observed
+groups. Minimize summed squared distance over all k-group subsets
+and all ordered choices of k distinct names from m candidates.
+Average ties within 1e−12. A uniform choice recovers a given
+returner with probability k/(n × m). `alone` chooses independently
+for each group with uniform baseline 1/m. Never update within a
+day. Weight eligible groups, recordings within date and dates
+equally at their respective levels. Exclude empty denominators.
+The control ranking names can use a different fixed order per
+unit. Same-group queries cannot establish caller identities.
+
+Expect 21 eligible 1+1+3 recordings, 27 returning groups, seven
+without a reference. With the count supplied, duration names
+10 right and spacing 11. The final block repeats `count` and
+`alone` on the seven recordings used for `roster`. Each `rec` line
+shows true query keys and assignments. Unassigned keys are skipped.
+A separate calculation using the [XML reader](duet_check.py),
+six log ratios and a linear assignment solver with dummy rows and
+columns recovered all 112 and 40 sets of mappings for 1+1+3 and
+5R1. It also counted the duration permutations by scalar order
+and the one-call comparisons by inner products.
