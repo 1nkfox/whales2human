@@ -20,9 +20,12 @@ def clock(hms):
     return 1000 * (3600 * h + 60 * m + s)
 
 
-# UTC on the attachment date, counting past midnight. See the plan and S101T.
+# UTC on the attachment date, counting past midnight. See S101T.
 ATTACH = dict(zip(("sw17_182a", "sw17_182b", "sw17_186a", "sw17_186b"),
                   map(clock, ("17:00:35", "17:17:16", "17:03:51", "23:08:53"))))
+# Recording origins from the minute-table audit in #148 (S148M, S101C).
+RECORDING = ATTACH | {"sw17_182a": clock("16:55:53"),
+                      "sw17_186b": clock("23:08:58")}
 WINDOWS = {
     "182": [("17:36:00", "22:18:00"), ("22:58:01", "24:54:00"),
             ("25:34:01", "27:28:00"), ("28:08:19", "29:39:00")],
@@ -90,10 +93,10 @@ class Buzz:
     reason: str
 
 
-def align(tables, shift=0, last=False, strict=False):
+def align(tables, origins=RECORDING, shift=0, last=False, strict=False):
     audits, levels = tables
     records = defaultdict(list)
-    for tag, on in ATTACH.items():
+    for tag, on in origins.items():
         if tag.endswith("b"):
             on += shift
         starts = [t for t, _, _ in levels[tag]]
@@ -200,10 +203,40 @@ def report(name, cases):
     return fmean(delta)
 
 
-def run(tables, label, details=False, near=False, baseline_only=False, **options):
-    records = align(tables, **options)
+def assignments(linked, scored_only=False):
+    return {c.target.key: (c.window, c.older.key, c.recent.key, c.donor.key, reason)
+            for c, reason in linked if not scored_only or reason == "usable"}
+
+
+def compare_clocks(original, corrected, details):
+    for scored_only in (False, True):
+        old = assignments(original, scored_only)
+        new = assignments(corrected, scored_only)
+        common = old.keys() & new.keys()
+        same = sum(old[key] == new[key] for key in common)
+        histories = sum(old[key][:3] != new[key][:3] for key in common)
+        donors = sum(old[key][3] != new[key][3] for key in common)
+        print("clock comparison", "scored" if scored_only else "issued",
+              "old", len(old), "same", same, "changed", len(common) - same,
+              "history/window", histories, "donor", donors,
+              "lost", len(old.keys() - new.keys()), "added", len(new.keys() - old.keys()),
+              "corrected", len(new))
+    if details:
+        print("clock changes target old(window older recent donor status)",
+              "corrected(window older recent donor status)")
+        old, new = assignments(original), assignments(corrected)
+        for key in sorted(old.keys() | new.keys()):
+            if old.get(key) != new.get(key):
+                print("clock", key, old.get(key), new.get(key))
+
+
+def run(tables, label, origins=RECORDING, details=False, near=False,
+        baseline_only=False, **options):
+    records = align(tables, origins, **options)
     if label == "main":
-        latest = {v.key: v.frac for group in align(tables, last=True).values() for v in group}
+        latest = {v.key: v.frac for group in align(tables, origins, last=True).values()
+                  for v in group}
+        original = align(tables, ATTACH) if origins == RECORDING else None
     results, drops = [], []
     for pair in WINDOWS:
         linked, counts = forecast(records, pair, baseline_only)
@@ -212,6 +245,9 @@ def run(tables, label, details=False, near=False, baseline_only=False, **options
         if label == "main":
             print(pair, dict(counts), "target peak ties",
                   sum(c.target.frac != latest[c.target.key] for c in rows))
+            if original is not None:
+                original_cases, _ = forecast(original, pair)
+                compare_clocks(original_cases, linked, details)
             if details:
                 print("window older recent donor target lag_s history% adjusted%",
                       "observed% errors(history adjusted last opposite midpoint)")
@@ -247,17 +283,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("zip", type=Path)
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--attachment-clock", action="store_true",
+                        help="replay the original analysis with attachment times")
     args = parser.parse_args()
     tables = read(args.zip)
+    origins = ATTACH if args.attachment_clock else RECORDING
+    print("Clock", "attachment" if args.attachment_clock else "recording")
     print("Group scores donors wins ties losses movable MAE percentage points",
           "(history adjusted last opposite midpoint rotation) gain")
-    run(tables, "main", details=args.details)
-    run(tables, "latest-tie", last=True)
-    run(tables, "all-full-bins-pass", strict=True)
-    run(tables, "b-10s", shift=-10000)
-    run(tables, "b+10s", shift=10000)
-    run(tables, "within-100m", near=True)
-    run(tables, "before-runs", baseline_only=True)
+    run(tables, "main", origins, details=args.details)
+    run(tables, "latest-tie", origins, last=True)
+    run(tables, "all-full-bins-pass", origins, strict=True)
+    run(tables, "b-10s", origins, shift=-10000)
+    run(tables, "b+10s", origins, shift=10000)
+    run(tables, "within-100m", origins, near=True)
+    run(tables, "before-runs", origins, baseline_only=True)
 
 
 if __name__ == "__main__":

@@ -39,15 +39,38 @@ Keep source datasets, notebooks, models and large intermediate files outside the
 
 ## What must change in every merged PR
 
-The PR author prepares these edits on the branch after obtaining a PR number. The maintainer verifies them against the latest `main` before merging. **No merge is complete until all three records are current in the same PR.**
+After obtaining a PR number, review [Discoveries so far](README.md#discoveries-so-far). **Edit the README discovery table only when the evidence adds, qualifies, corrects or withdraws a finding.** Link the supporting evidence in the affected row. Keep untested proposals, dated review notes and “no change” notices out of the README.
+
+Update all three records below in every PR. The maintainer verifies them and the discovery table against the latest `main` before merging.
 
 | File | Required change |
 | --- | --- |
-| [README.md](README.md) | Review **Discoveries so far**. Add, qualify, correct or withdraw affected claims and link the evidence. Update the review line to the date and linked PR. If a PR changes no discovery, say so on that line. Never promote an untested suggestion to fill the list. |
+| [DISCOVERY_REVIEWS.md](DISCOVERY_REVIEWS.md) | Append one short entry with the date, linked PR and what changed or “No discovery changed.” Give the reason and link the evidence. When revising the same PR, update its entry in place. Preserve earlier reviews. |
 | [LOG.md](LOG.md) | Append a dated row with ID, accountable `@owner`, linked PR, question or change, result versus comparison, verdict, source IDs and next step. Update the live track and owner. Preserve older rows and cross-link corrections. |
 | [SOURCES.md](SOURCES.md) | Add a use-log row with date, owner, linked PR, result IDs, source IDs and exact use. Add or correct full credits for new or changed sources. For reuse, link the earlier record. If no external material is involved, explicitly record that fact. |
 
 For a research change, put the argument in `discoveries/`, the open question in `theories/current/` or the retired prediction in `theories/failed/`. Put small original analyses and permitted derived summaries in `experiments/`. Update the relevant directory index. If moving a page, preserve incoming links. Include the [PR template](.github/pull_request_template.md).
+
+## The translation progress bar
+
+The [README](README.md) opens with a progress bar drawn from [assets/progress.json](assets/progress.json). Seven stages run from hearing the calls to translating them. Each stage needs four checks, passed in order. At 100% every stage is settled and we understand what the whales say.
+
+| Check | What it requires |
+| --- | --- |
+| found | A pattern is on record, even if exploratory. |
+| held | A rule recorded in advance held on recordings not used to choose it. |
+| transferred | It held in an independent collection or population. |
+| settled | The strongest rival explanation is ruled out. |
+
+**Every breakthrough moves the bar.** When a PR's evidence passes a check, or a correction withdraws one, change that stage's `level`, `note` and `status` in `assets/progress.json` in the same PR. Then redraw the image and the generated README blocks.
+
+```sh
+python3 -I assets/progress_bar.py
+```
+
+Commit the regenerated `assets/translation-progress.png` and `README.md`. Name the stage, the check and the supporting evidence in the PR's [DISCOVERY_REVIEWS.md](DISCOVERY_REVIEWS.md) entry. Edit the data file, never the image or the generated blocks.
+
+A failed prediction, an untested proposal or a recount of the same recordings leaves the bar where it is. A timing correlation alone passes no check from the listener stage onward. The maintainer verifies each claimed check at review and lowers a level when a finding is corrected or withdrawn.
 
 ## Decision at review
 
