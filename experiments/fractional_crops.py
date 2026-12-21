@@ -82,7 +82,7 @@ def search(kind, key, rows, audio, details):
     grid = np.flatnonzero((n >= 10) & (m >= 10))
     if not len(grid):
         print(kind, key, "unsupported")
-        return False, False, None
+        return False, False, None, []
 
     def hits(side):
         total = np.zeros(size, dtype=np.int32)
@@ -122,7 +122,7 @@ def search(kind, key, rows, audio, details):
           "ties", len(best), best[-1], "wins", *counts, "pass", int(passed),
           "guard", int(guard), "half", len(half), "ceiling", len(ceiling),
           "first/last", *([ceiling[0], ceiling[-1]] if ceiling else []))
-    return passed, guard and best[-1]-crop <= 4, crop
+    return passed, guard and best[-1]-crop <= 4, crop, ceiling
 
 
 def continuous(name, rows, audio):
@@ -175,6 +175,36 @@ def continuous(name, rows, audio):
           "at-least-half", int(2*h[i] >= n[i] and 2*j[i] >= m[i]))
 
 
+def retention(path, signal, rows, planted, shifts):
+    """Sensitivity on 225 only. Freeze the link IDs at the original 20 s."""
+    raw = np.abs(sf.read(path)[0])
+    xls = np.array([t-31371*MS for t, _, _ in planted])
+    def peaks(t):
+        mid = round(int(t)*FS/S)
+        a, b = max(0, mid-RADIUS), min(len(raw), mid+RADIUS+1)
+        return tuple(a + int(y[a:b].argmax()) for y in (raw, signal))
+
+    def links(d):
+        shared, other = set(), set()
+        for toa, row, _ in rows:
+            t = toa-d*MS
+            if not 0 <= t*FS < len(raw)*S:
+                continue
+            near = xls[np.argmin(np.abs(xls-t))]
+            if abs(t-near) <= 2*MS and peaks(t) == peaks(near):
+                shared.add((row, *peaks(t)))
+            if row in (21842, 21832, 21837):
+                other.add((row, *peaks(t)))
+        return shared, other
+
+    fixed, three = links(20000)
+    assert len(fixed) == 56 and len(three) == 3
+    for d in shifts:
+        shared, other = links(d)
+        print("retained", d, "distinct", len({f for _, _, f in shared}),
+              "original", len(fixed & shared), "extra", *sorted(r for r, _, _ in three & other))
+
+
 def main(root, details, bounds):
     data = {}
     for split in ("dev", "reserve"):
@@ -194,15 +224,18 @@ def main(root, details, bounds):
         xls = xlrd.open_workbook(str(checked(root, f"Remote/{name}.xls"))).sheet_by_index(0)
         planted = sorted((round(t*S)+31371*MS, i+1, j) for i in range(xls.nrows)
                          for j, t in enumerate(xls.row_values(i)) if t != "")
-        ok, _, shift = search("plant", key, planted, audio, False)
+        ok, _, shift, _ = search("plant", key, planted, audio, False)
         if ok and abs(shift-31371) <= 2:
             recovered.append(name)
         if bounds:
             continuous(name, rows, audio)
+            if name == "CETI23-225":
+                retention(checked(root, f"Remote/{name}.WAV"), audio[0],
+                          rows, planted, matches[name][3])
         del audio
-    ok, _, d = matches["CETI23-225"]
+    ok, _, d, _ = matches["CETI23-225"]
     control = ok and abs(d-20000) <= 2
-    new = [k for k, (passed, clear, shift) in matches.items() if k != "CETI23-225"
+    new = [k for k, (passed, clear, shift, _) in matches.items() if k != "CETI23-225"
            and passed and clear and 2 < shift % 1000 < 998 and k not in rivals]
     print("control", control, "planted", len(recovered), "new", len(new), *new)
     for day in sorted({v[0] for v in data.values()}):
