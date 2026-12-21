@@ -124,9 +124,9 @@ def loss(w, x, n, k):
 
 
 def gains(tables, dates):
-    """Leave one date out. Returns per-date gain and row counts."""
+    """Leave one date out. Returns the summaries and the per-date gain and row counts."""
     dates = [d for d in dates if d in tables]
-    g, m = [], []
+    g, m, used = [], [], []
     for held in dates:
         l = []
         for which in (0, 1):
@@ -138,17 +138,20 @@ def gains(tables, dates):
             rows_held = tables[held][0][1].sum()
             g.append((l[0] - l[1]) / rows_held)
             m.append(rows_held)
+            used.append(held)
     g, m = np.array(g), np.array(m)
     t = g.mean() / (g.std(ddof=1) / np.sqrt(len(g))) if len(g) > 2 and g.std() > 0 else 0.0
-    return dict(dates=len(g), mean=g.mean(), pooled=(g * m).sum() / m.sum(), t=t,
+    return dict(dates=len(g), mean=g.mean(), pooled=(g * m).sum() / m.sum(), t=t, by_date=list(zip(used, m, g)),
                 r1=bool(g.mean() > 0 and t >= T95.get(len(g) - 1, 9e9)))
 
 
 def rotate(p, rng):
-    t0, t1 = min(p["tA"][0], p["tB"][0]), max(p["tA"][-1], p["tB"][-1])
-    span = max(t1 - t0, 1.0)
+    t0 = min(p["tA"][0], p["tB"][0])
+    # the span ends with the last coda, not at its start: otherwise B's first and last starts can wrap onto one time
+    span = max(max(p["tA"][-1] + p["dA"][-1], p["tB"][-1] + p["dB"][-1]) - t0, 1.0)
     shift = rng.uniform(30, span - 30) if span > 90 else rng.uniform(0.25, 0.75) * span
     tb = (p["tB"] - t0 + shift) % span + t0
+    assert len(np.unique(tb)) == len(np.unique(p["tB"])), "rotation merged two starts"
     o = np.argsort(tb)
     return dict(p, tB=tb[o], dB=p["dB"][o])
 
@@ -157,7 +160,8 @@ def plant(p, share, rng):
     tB = p["tB"].copy()
     free = np.ones(len(tB), bool)
     moved = 0
-    for a in p["tA"][rng.random(len(p["tA"])) < share]:
+    # random order: in time order a B with too few codas ends up packed after A's first codas
+    for a in rng.permutation(p["tA"][rng.random(len(p["tA"])) < share]):
         if not free.any():
             break
         cand = np.flatnonzero(free)
@@ -194,10 +198,13 @@ def main():
     pairs = load(args[0])
     SETS["13 dates"] = sorted({p["date"] for p in pairs})
     SETS["7 development dates"] = sorted({p["date"] for p in pairs if p["dev"]})
+    real_tables = build(pairs)
+    big = max(real_tables, key=lambda d: real_tables[d][0][1].sum())
+    for s in list(SETS):  # post hoc after review: the same without the date that holds most rows
+        SETS[f"{s} without {big}"] = [d for d in SETS[s] if d != big]
     print(f"pairs {len(pairs)} on {len(SETS['13 dates'])} dates, "
           f"{sum(p['dev'] for p in pairs)} on {len(SETS['7 development dates'])} development dates, "
           f"A codas {sum(len(p['tA']) for p in pairs)}, B codas {sum(len(p['tB']) for p in pairs)}")
-    real_tables = build(pairs)
     real = {s: gains(real_tables, d) for s, d in SETS.items()}
     rng = np.random.default_rng(SEED)
     null = [corpus(pairs, 0.0, rng)[1] for _ in range(n)]
@@ -206,7 +213,8 @@ def main():
         base_mean = np.array([c[s]["mean"] for c in null])
         base_pool = np.array([c[s]["pooled"] for c in null])
         cut_mean, cut_pool = np.quantile(base_mean, 0.95), np.quantile(base_pool, 0.95)
-        print(f"\n== {s}: {real[s]['dates']} scored, {n} corpora per row ==")
+        print(f"\n== {s}: {real[s]['dates']} scored, {n} corpora per row, "
+              f"Monte Carlo standard error of a rate at most {0.5 / np.sqrt(n):.3f} ==")
         print(f"thresholds from unplanted rotations: date mean {cut_mean:+.5f}, pooled {cut_pool:+.5f} nats")
         print("planted share, realised share, mean date gain, mean pooled gain, R1 t-test, R2 date mean, R3 pooled")
         first = {}
@@ -226,7 +234,7 @@ def main():
               ", ".join(f"{k} {'none' if v is None else v}" for k, v in first.items()))
         valid = {k: v for k, v in first.items() if v != "invalid"}
         hit = [k for k, v in valid.items() if v is not None and v <= 0.2]
-        if s.startswith("7"):
+        if s == "7 development dates":
             verdict = ("bounded" if valid and len(hit) == len(valid) else
                        "blind" if not hit else "depends on the rule: " + " ".join(hit) + " reach 0.2")
             print("VERDICT for the usual 7-date design:", verdict)
@@ -234,6 +242,9 @@ def main():
         print(f"real S01: mean date gain {r['mean']:+.5f} (rank tail {(1 + (base_mean >= r['mean']).sum()) / (1 + n):.3f}), "
               f"pooled {r['pooled']:+.5f} (rank tail {(1 + (base_pool >= r['pooled']).sum()) / (1 + n):.3f}), "
               f"t {r['t']:+.2f}, R1 {'yes' if r['r1'] else 'no'}")
+        total = sum(m for _, m, _ in r["by_date"])
+        print("real S01 by held-out date (date, grid rows, share of rows, gain): "
+              + "; ".join(f"{d}, {int(m)}, {m / total:.3f}, {g:+.5f}" for d, m, g in r["by_date"]))
 
 
 if __name__ == "__main__":

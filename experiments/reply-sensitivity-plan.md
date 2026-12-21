@@ -126,3 +126,13 @@ python3 -I experiments/reply_sensitivity.py "$D/S01/sperm-whale-dialogues.csv"
 ```
 
 Needs NumPy. The script checks the SHA-256 before reading.
+
+## Changes after review
+
+Added 2026-12-21 after the first result and the reviews of [#476](https://github.com/DenisSergeevitch/whales2human/pull/476). The text above is unchanged.
+
+- Step 2 of the planted reply does not say in what order A's chosen codas are taken. The scorer took them in time order, which packs a short B after A's first codas. It now takes them in random order.
+- Step 1 rotates within the span of the recording. The span now ends with the last coda and not at its start, so that B's first and last starts cannot wrap onto one time.
+- Post hoc additions: gains by held-out date, the same tables without the date that holds most rows, and the Monte Carlo error of a rate.
+
+Rules, thresholds, shares, seed and the reading are as planned. Both versions of the result are on the [result page](reply-sensitivity.md#changes-after-review).
