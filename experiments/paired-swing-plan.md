@@ -116,3 +116,25 @@ Publish original code and aggregate diagnostics only. Planned
 command from root with S19A and S06 outside the repository
 `python3 -I experiments/paired_swing.py "$D"`, then add
 `--later` for the separate date.
+
+## Implementation details before matching
+
+Use a forward direction from the first to second tag in the T-244
+table and reverse otherwise. Recount each dense offset window
+without role filtering. For the primary screen apply the ±.5 s
+clock window before checking for ambiguous partners. Tighter clock
+and length sensitivities restrict the primary acoustic matches
+before spacing. The no-A comparison drops both depth constraints
+and the distance terms for A while keeping both tags' sensor
+coverage and coda masks. A's mask at a comparison ends at its
+local predictor cutoff. Use the same fixed windows even if marked
+codas overlap. For the non-overlap check keep comparisons already
+chosen, in cue order, dropping an entire pair if its two B windows
+overlap one another or a previous retained window, including contact
+at an endpoint. Report whether B's control center falls between
+the first start and last end of the matched B REC, also separately
+for controls after their cue. The bracket is a weak proxy for
+annotation coverage. It does not show uninterrupted observation.
+All variants are diagnostic. Report counts for both directions
+as well as individual tag pairs and date groups. Use gain in nats
+for the direction requirement.
