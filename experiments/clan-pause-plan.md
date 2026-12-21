@@ -178,3 +178,21 @@ averaged −.029625 saved with losses on all three dates. A separate
 within 10⁻¹² after fixing the audit reader to skip the column header.
 Freeze both programs unchanged for the later replay. Report all panels
 separately, including any reversal.
+
+## After the single later evaluation
+
+[92d216d](https://github.com/Waland2/whales2human/commit/92d216ddf58e5a4a654520b8dd0e08016528903c)
+gave .345744 → .356333 on 162 later EC1 windows (87 improved)
+and .541132 → .516069 on 43 EC2 windows (27 improved).
+History plus the cue lost to persistence on the EC2 day (.501037).
+All 869 primary forecasts agreed with the independent reconstruction
+within 10⁻¹². Both EC1 panels met the support floor and failed.
+
+**Post hoc challenge to the one-day gain.** On EC2, 42/43 updates
+lower the forecast. Is the current cue needed at all? Carry the first
+scored x of the day forward, leaving H intact. Compare with the
+actual update on every subsequent window. Also apply the original
+update to repeating the last two seconds instead of H, and compute
+the best possible H adjustment's margin over repeat. Apply these
+diagnostics to the same data on all panels. Do not change the
+primary outcome, rule or verdict. No unexamined dates remain.
