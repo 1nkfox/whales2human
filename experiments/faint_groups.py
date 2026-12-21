@@ -314,8 +314,8 @@ def paired(data, rga, t124):
     other_b = [t for f, c in rows_b if f is False for t in c]
     thr = float(np.percentile(maxed[np.round(np.asarray(other_b) * rate).astype(int)], 10))
     picks = np.sort(find_peaks(env, height=thr, distance=round(rga.SPACING * rate))[0] / rate)
-    print(f"{PAIR[0]} / {PAIR[1]}: {len(links)} shared codas, shift {s:.6f} s, overlap {lo:.3f} to {hi:.3f} s; "
-          f"sw140b threshold {thr:.6f}, picks {len(picks)}")
+    print(f"ADDENDUM {PAIR[0]} / {PAIR[1]}: {len(links)} shared codas, shift {s:.6f} s, overlap {lo:.3f} to {hi:.3f} s; "
+          f"sw140b threshold {thr:.6f} (alignment offset 0 assumed), picks {len(picks)}")
 
     def best(clicks):
         top = 0
@@ -330,8 +330,9 @@ def paired(data, rga, t124):
     def heard(clicks):
         return best(clicks) >= max(3, len(clicks) - 1)
     inside = lambda c: lo <= c[0] and c[-1] <= hi
-    units = [(g, p) for g, c, p in candidates([cl], recs)[PAIR[0]] if c == CLASSES[3] and inside(g)]
-    print("units: first click s, clicks, position, best count, heard on both tags")
+    cand = candidates(clips, recs)
+    units = [(g, p) for g, c, p in cand[PAIR[0]] if c == CLASSES[3] and inside(g)]
+    print("ADDENDUM units: first click s, clicks, position, best count, heard on both tags")
     out = {}
     for g, p in units:
         b = best(g)
@@ -341,19 +342,19 @@ def paired(data, rga, t124):
     neg = [[t + m for t in g] for g, _ in units for m in (5, 7, 11, 13)]
     neg = [c for c in neg if inside(c) and not cl.rec.marked([c[0], c[-1]])]
     n_pos, n_neg = sum(map(heard, pos)), sum(map(heard, neg))
-    print(f"units heard {sum(out.values())}/{len(out)}; positive control {n_pos}/{len(pos)} "
+    print(f"ADDENDUM units heard {sum(out.values())}/{len(out)}; positive control {n_pos}/{len(pos)} "
           f"({n_pos / len(pos):.6f}); negative control {n_neg}/{len(neg)} ({n_neg / len(neg) if neg else math.nan:.6f})")
     informative = n_pos / len(pos) >= 0.8
     one_tag = []
     for g, p in units:
         if p == "0-2":
             verdict = ("two-tag" if out[g[0]] else "one-tag only") if informative else "not informative"
-            print(f"  0-2 s group at {g[0]:.4f}: {verdict}")
+            print(f"ADDENDUM 0-2 s group at {g[0]:.4f}: {verdict}")
             if informative and not out[g[0]]:
                 one_tag.append(g[0])
     possible = {n: [g for g, c, _ in gs if c == CLASSES[3] and not (n == PAIR[0] and g[0] in one_tag)]
-                for n, gs in candidates(clips, recs).items()}
-    show_oe(rga, t124, augmented(recs, possible), "EXPLORATORY: possible codas minus one-tag-only groups")
+                for n, gs in cand.items()}
+    show_oe(rga, t124, augmented(recs, possible), "ADDENDUM, EXPLORATORY: possible codas minus one-tag-only groups")
 
 
 def show_oe(rga, t124, recs, label):

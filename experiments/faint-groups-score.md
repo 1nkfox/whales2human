@@ -59,11 +59,11 @@ POST HOC possible codas added, bootstrap seed varied: O/E 0.720919, 0.720919, 0.
    upper ends 0.994722, 0.994616, 0.992565, 1.001678, 0.989413, 0.998569, 0.996292, 0.994777, 0.995749, 0.993494; below 1 in 9 of 10
 ```
 
-Addendum, after scoring (`--paired`, rule in [faint-groups-paired-plan.md](faint-groups-paired-plan.md), fixed before `sw140b_Coda_19.flac` was read):
+Addendum, after scoring (`--paired`, rule in [faint-groups-paired-plan.md](faint-groups-paired-plan.md), fixed before `sw140b_Coda_19.flac` was read; output lines labelled ADDENDUM after a review, numbers unchanged):
 
 ```text
-sw140a_Coda_15 / sw140b_Coda_19: 9 shared codas, shift 1.190450 s, overlap 2.224 to 153.871 s; sw140b threshold 0.069716, picks 185
-units: first click s, clicks, position, best count, heard on both tags
+ADDENDUM sw140a_Coda_15 / sw140b_Coda_19: 9 shared codas, shift 1.190450 s, overlap 2.224 to 153.871 s; sw140b threshold 0.069716 (alignment offset 0 assumed), picks 185
+ADDENDUM units: first click s, clicks, position, best count, heard on both tags
   12.1428 3 None 0 no
   14.9554 4 None 0 no
   23.5002 3 None 0 no
@@ -74,9 +74,9 @@ units: first click s, clicks, position, best count, heard on both tags
   107.4860 5 None 0 no
   122.2326 6 0-2 0 no
   148.8877 5 None 0 no
-units heard 0/10; positive control 4/8 (0.500000); negative control 0/30 (0.000000)
-  0-2 s group at 36.1077: not informative
-  0-2 s group at 40.5997: not informative
-  0-2 s group at 122.2326: not informative
-EXPLORATORY: possible codas minus one-tag-only groups: O 34, E 47.162000, O/E 0.720919; recording bootstrap 20000 draws 0.452651 to 0.994722 (2,000 draws 0.434579 to 0.998573)
+ADDENDUM units heard 0/10; positive control 4/8 (0.500000); negative control 0/30 (0.000000)
+ADDENDUM 0-2 s group at 36.1077: not informative
+ADDENDUM 0-2 s group at 40.5997: not informative
+ADDENDUM 0-2 s group at 122.2326: not informative
+ADDENDUM, EXPLORATORY: possible codas minus one-tag-only groups: O 34, E 47.162000, O/E 0.720919; recording bootstrap 20000 draws 0.452651 to 0.994722 (2,000 draws 0.434579 to 0.998573)
 ```
