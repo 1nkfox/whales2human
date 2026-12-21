@@ -4305,3 +4305,25 @@ The second program also checks the hashes of both original 769-row case
 tables at six decimal places. Expect 37 paired additions and 78 others.
 Gains with corrected pitch are +0.008507 on the original rows, +0.004914
 including the paired arrivals and +0.003723 on all rows.
+
+### Caller credit check
+
+Use the two corrected exports from [Turn path](#turn-path), before
+restoring any paired arrivals. The [plan](turn-credit-plan.md) uses
+the six-decimal path rates and decimal pulse intervals. Both scripts
+check the table and case hashes. The second uses decimal log differences
+and optimizes the number of retained cases instead of deletions.
+
+```sh
+"$P" -IB experiments/turn_credit.py "$D/S19A/retag.csv" "$D/corrected.tsv" --rows "$D/credit.tsv"
+"$P" -IB experiments/turn_credit_check.py "$D/S19A/retag.csv" "$D/repeat.tsv" --rows "$D/recredit.tsv"
+cmp "$D/credit.tsv" "$D/recredit.tsv"
+```
+
+Expect 769 rows with S19A line, tag, proximity, gain and gain less
+the earlier control. Excluding 258 near cases leaves +0.004003 on
+511 cases, −0.003738 without 091a. Both programs print date omissions
+and the [minimum deletions](../theories/current/turn-path.md#how-few-deletions-could-reverse-the-result)
+with example line numbers. The first also samples without replacement
+by sorted tag using Python 3.14.6 and seed 453. Of 10,000 draws, 2,117
+retained gains at most as large as the observed one.

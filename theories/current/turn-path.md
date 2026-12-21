@@ -14,6 +14,8 @@ The first calculation misread the sign of pitch. Correcting it improved
 the average forecast on these same recordings. The gain came from five
 of eleven dates and disappeared on the later dates as a group. Recheck
 on new encounters before interpreting this as a response.
+After [excluding similar pulse intervals](#could-uncertain-caller-credits-carry-the-gain),
+the remaining gain turns negative without one date.
 
 ## A forecast at the first click
 
@@ -121,7 +123,9 @@ against 5.203, making the miss worse.
 ## Which paired arrivals were excluded?
 
 [@vezmenov’s #454](https://github.com/DenisSergeevitch/whales2human/pull/454)
-found that the cut hurt the receiving wearer on paired calls. Its 101 pairs
+found a loss for the receiving wearer with equal date weights.
+[Two dates with 12 cases](https://github.com/DenisSergeevitch/whales2human/pull/454#pullrequestreview-6434738329)
+drove the loss. The other 89 improved slightly. Its 101 pairs
 include either wearer as recipient. We wanted to know whether removing
 paired arrivals had created the gain here. We kept our original receiver
 on each date and changed only the cross-tag screen. We knew both reports
@@ -150,6 +154,73 @@ gain). The first pitch convention failed on all three panels.
 [Two calculations](../../experiments/README.md#which-paired-arrivals-were-excluded)
 agreed on every exported row. These are nested selections on the same
 dates. Only #454 compares caller and recipient at the same event.
+
+## Could uncertain caller credits carry the gain?
+
+**Removing every close pulse match reduced the gain by 53% but left
+it positive.** Our [prediction that it would disappear](../../experiments/turn-credit-plan.md)
+failed. The remaining gain depended on one date. Without 091a it was
+−0.003738, failing the original date omission requirement.
+
+A click contains pulses. We asked whether the spacing inside the
+supposed companion's clicks resembled the wearer's. The
+[review of #465 by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/465#pullrequestreview-6435447504)
+raised this concern for a different timing result.
+[@abarsegov found four pairs in audio](https://github.com/DenisSergeevitch/whales2human/pull/465#issuecomment-7904556802)
+but none tested the close matches there. We returned to the original
+769 cases here, without the 37 additions above.
+
+Use the median positive S19A IPI1–40 per series, skipping 65535.
+Use [#71’s implemented signature](../../experiments/ipi_roles.py),
+the median across all usable wearer series on a tag with at least ten.
+This includes competing credits. The [proposed future check](voice-marker.md)
+would use singly credited series. Following the #465 review, a difference of at
+most 0.10 ms counts as near. Thirteen cases are exactly on the boundary.
+All 27 cases on 115b lack a reference (seven usable wearer series).
+Three on 103a lack a usable measurement. The main exclusion keeps
+these 30 unknowns. The check uses completed series and the full tag.
+It changes only which forecasts count, leaving their histories fixed.
+
+| Corrected sample | Cases | Dates | Gain G | Contrast C | Sign tail for C | Later G |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 769 | 11 | +0.008507 | +0.016193 | 13/2,048 | −0.000604 |
+| Drop 258 near | 511 | 11 | +0.004003 | +0.011986 | 24/2,048 | +0.005373 |
+| Far only | 481 | 10 | +0.005154 | +0.013259 | 16/1,024 | +0.008596 |
+
+C subtracts the gain six seconds earlier from G. The later column
+uses five dates in the first two rows and four in the last.
+
+On 091a the 20 remaining calls averaged +0.081403. Only one of 12
+survived on 106a. Without 119a, where credits are especially uncertain,
+the remaining mean was +0.002095. Keeping the same counts at random
+within dates gave a median gain of +0.008802. In 2,117 of 10,000 draws
+it was at most the observed +0.004003. Ordinary thinning can also
+weaken this result. The draws reuse correlated calls.
+
+### How few deletions could reverse the result?
+
+A blanket exclusion removes wins and losses together. For a worst
+case, allow deletion of any subset after seeing its errors. Keep at
+least one case on each date. For each possible deletion count on a
+date the smallest remaining mean comes from deleting its largest
+scores. For each total count, minimize the sum of these means over
+all ways to divide the deletions between dates. G and C are optimized
+separately. Both start from the same 769 cases.
+
+| Eligible deletions | Score | Minimum to reach zero or below | Lowest mean with one fewer | Lowest mean at minimum |
+| --- | --- | ---: | ---: | ---: |
+| Near | G | 7 | +0.000637 | −0.000025 |
+| Any | G | 3 | +0.000711 | −0.001933 |
+| Near | C | 9 | +0.000175 | −0.000219 |
+| Any | C | 8 | +0.001417 | −0.000628 |
+
+For G the seven near cases are S19A lines 3232, 3234, 3236, 3239,
+3240 and 3255 on 106a, plus 3508 on 119a (header 1). The first six
+share one recording. The bound says how sensitive the score is.
+It gives no evidence that these seven labels are wrong. Similar-sized
+companions can have similar pulse intervals. The
+[two calculations](../../experiments/README.md#caller-credit-check)
+agree on all 769 rows. Independent localization is still needed.
 
 ## Coverage and next test
 
