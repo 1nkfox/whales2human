@@ -23,6 +23,12 @@ rate is below 5 % for its tape and click count.
   --clips   optional output directory for blind clips; needs --key
   --key     optional path of the sealed key (JSON)
 
+Sensitivity, added after the freeze (not the frozen rule; default output unchanged):
+  --force-rate CUT=HZ  read CUT at HZ instead of its header rate. The header of
+            90039002 says 43,900 Hz; its siblings, the archive listing and the
+            multiplexed 90039001 say 40 kHz (@vezmenov on #63, 2026-12-21).
+  --omit CUT  leave the channel cut CUT out of its segment.
+
 Needs numpy and scipy. Run with python3 -I. Takes a few minutes.
 """
 import argparse
@@ -64,6 +70,7 @@ SEGMENTS = {
               ("5:24.605-6:53.794", "90039007 90039008 90039009 9003900A")],
 }
 NO_PUBLIC_CUT = {"81031", "81032", "84015", "90036", "90040"}
+FORCE_RATE = {}      # post-freeze sensitivity only (--force-rate); empty by default
 
 
 def xlsx_rows(path, sheet):
@@ -109,7 +116,7 @@ def read(path):
         sr, nc, sw = w.getframerate(), w.getnchannels(), w.getsampwidth()
         assert sw == 2 and nc == 1, path
         x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16)
-    return sr, x
+    return FORCE_RATE.get(Path(path).stem, sr), x
 
 
 def peaks(x, sr, whole_file):
@@ -215,9 +222,23 @@ def main():
     ap.add_argument("--whole-file", action="store_true", help="sensitivity: one threshold per file")
     ap.add_argument("--explore-scale", action="store_true",
                     help="exploratory, after the frozen rule located nothing: per-tape time-scale scan")
+    ap.add_argument("--force-rate", action="append", default=[], metavar="CUT=HZ",
+                    help="post-freeze sensitivity: read CUT at HZ instead of its header rate")
+    ap.add_argument("--omit", action="append", default=[], metavar="CUT",
+                    help="post-freeze sensitivity: leave channel cut CUT out")
     ap.add_argument("--clips", type=Path)
     ap.add_argument("--key", type=Path)
     args = ap.parse_args()
+    all_cuts = {c for segs in SEGMENTS.values() for _, cuts in segs for c in cuts.split()}
+    for spec in args.force_rate:
+        cut, hz = spec.split("=")
+        assert cut in all_cuts, cut
+        FORCE_RATE[cut] = int(hz)
+    assert all(c in all_cuts for c in args.omit), args.omit
+    if FORCE_RATE or args.omit:
+        print("SENSITIVITY (post-freeze, not the frozen rule): "
+              + "; ".join([f"rate {c} forced to {hz} Hz" for c, hz in sorted(FORCE_RATE.items())]
+                          + [f"{c} omitted" for c in sorted(set(args.omit))]))
 
     rows = []
     for r in xlsx_rows(args.vachon, "FULL"):
@@ -239,6 +260,8 @@ def main():
         for pos, cuts in segs:
             chans = []
             for cut in cuts.split():
+                if cut in args.omit:
+                    continue
                 sr, x = read(args.cuts / f"{cut}.wav")
                 chans.append((cut, peaks(x, sr, args.whole_file)))
             tp[tape].append((pos, chans))
