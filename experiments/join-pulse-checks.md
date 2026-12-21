@@ -93,3 +93,13 @@ Two limits warrant retrospective checks. No new forecasting rule.
    and half amplitude. Count mixtures above the largest A-only error.
    This checks masking in these snippets, with no claim that excess
    energy identifies its source. Keep the original abstention.
+
+## Last data-quality check
+
+Reading the misses exposed a 4.7 µs gap on line 2838, the only
+changed forecast on 097a. I found positive gaps below 15 ms on
+43 development calls and seven later calls, including otherwise
+unsafe rows. As a post hoc measurement check flag these entire calls
+as unsafe, using the same intersection rule, and repeat the nominal
+score without tuning. The 15 ms limit matches the primary pulse
+screen and is a stress test, not a biological minimum.
