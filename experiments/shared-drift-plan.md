@@ -67,3 +67,33 @@ internal delay peaks and a fixed-direction synthetic pair with
 common receiver motion only. No timing improvement establishes
 hearing. Publish a pinned file list, independent recount, commands
 and all three panels including null results.
+
+## Detector details before extraction
+
+[#443](https://github.com/DenisSergeevitch/whales2human/pull/443).
+The frozen 250-row selection (survey_station, filename, GCS
+generation, bytes, provider MD5 in base64, one space separators
+and LF, sorted by survey then padded station and name) has
+SHA-256 51be21e286de223cbb7c7489c5d8e2b500b0f2bf47e13e08ad45be4d5893228c.
+The replay inventory will replace provider checks with local SHA-256.
+I have inspected listing metadata and header fields only.
+
+Keep the #423 stereo detector at 96 kHz and extend input rates to
+192, 288 and 576 kHz. Keep overlapping minute blocks and
+quarter-second noise bins, discarding less than a quarter second
+at the end. Use the same conservative 9.1 m / 1450 m/s window
+on all files. It may discard valid lags from wider arrays.
+Use ≥18× and ≥10× power, ≥.78 absolute correlation, .05 margin
+away from the central ±19 samples and ≥.55 agreement on both
+halves. Require clean four-click histories, no saturation, gaps
+.30–1.40 s, maximum ≤1.5 times minimum, 16 samples lag tracking
+and all cross lags at least 48 samples apart. Drop cross arrivals
+closer than 30 ms, three cross differences within 12 ms or any
+three matching within a linear stretch .98–1.02 and residual
+range 3 ms. Use 20 ms refractory period within lag. Use the first
+subsequent B-gate arrival within 1.5 s, requiring unique
+continuation, same polarity and no clipping. Mark other outcomes
+unknown unless already present at issue. Within-click check as
+in #423, strongest mean autocorrelation lag 3–10 ms agrees
+within .2 ms between channels and differs by ≥.5 ms between paths
+on each channel. Apply only as a separate audit.
