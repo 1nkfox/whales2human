@@ -95,3 +95,15 @@ The first reader at c42738ec stopped before any scores. S19A line
 the available columns and flag this incomplete call. It stays in
 order as a blocked B start. Also flag every nonpositive series as
 planned. Use the stored prefix for screening only.
+
+## Development before the other two panels
+
+[First completed score](https://github.com/vezmenov/whales2human/commit/$(git rev-parse HEAD))
+gave 430 comparable hits, 194 with a cue contrast. Date mean loss
+0.67794679 → 0.68028833, gain −0.00234154. Older −0.01153146,
+future +0.00017435. The rule already misses its requirement. Keep
+the same two later panels. Investigate how many distinct hits drive
+a raw pair count by giving every pair equal weight after transfer.
+Also check the maximum possible average gain over a single shared
+positive multiplier for recency, holding the baseline fixed. This
+is a post hoc upper bound. Verify the optimum independently.
