@@ -421,3 +421,37 @@ Keep all five S01 turns, X, Y and H fixed. Report every possible score
 as a range against H and fixed. This tests sensitivity to different
 annotations and selection, without identifying individual historical
 calls across publications. No replacement of the original forecasts.
+
+## Where does the third click fall?
+
+[Timing and history check](https://github.com/Waland2/whales2human/commit/8e4e78a3441daeed4ba368011a0d99f03dc8608f).
+On the 25 matched turns B's median predicted the gap to within
+27.16 ms on average vs 57.09 using variety. There is no mixed-sex
+comparison with four peaks and an uncontested B2. The older studies
+ranked males higher in 8/8 and 6/8 common comparisons vs 5/8 in S01.
+Every one of the 64 alternative histories improved the 3 February
+score but lost to H. [S605H](../SOURCES.md#s605h-historical-classifications)
+is a sensitivity to earlier annotations only.
+
+The eight five-click calls credited to 5727 on 26 January 2005
+appear as 5Reg in Antunes Table 3.2 and 1+1+3 in S01. The dates
+and counts agree. Individual calls have no shared key. I have seen
+the categories, some individual intervals and Antunes Fig. 3.1.
+Check the spacing itself without choosing another cutoff. On all
+retained F/U five-click calls including NOISE, take click three's
+time from click one as a fraction of the full duration. An evenly
+spaced train puts it at .5. Two long gaps first put it later.
+
+* Give the range for 5727 on January 26, and compare January 23
+  and all 2005. Show how many have both opening gaps strictly longer
+  than both closing gaps. Inspect all other five-click calls that
+  day to test whether a different selection might explain the count.
+  Do not infer a match, change an ID or treat .5 as a classifier.
+* On the historical roster with ≥10 such calls per whale, use the
+  mean absolute difference of this fraction over call pairs to rank
+  males against females as before. Report coverage and exact tails
+  with and without stage. Separate comparisons within recordings by
+  keeping only pairs from the same recording, averaging over all
+  such pairs per whale. Recount directly. This diagnostic targets
+  type assignment and pooling. It cannot validate the forecast,
+  resolve sex without stage overlap or create new test dates.
