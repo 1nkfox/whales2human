@@ -158,7 +158,7 @@ on the spent days and show all outcomes on the separate EC2 day.
 
 ## Stronger comparison found in development
 
-The [diagnostics](https://github.com/Waland2/whales2human/commit/8ac57fa)
+The [diagnostics](https://github.com/Waland2/whales2human/commit/8ac57fa6d9f07147bd3dcf8e44935d844fd091ba)
 gave 110.37 ms for the constant A remainder and 361.86 for two
 more average gaps. B preceded the capped end on 13/147 returns.
 Giving away the actual ending cost 1377.89 ms. The planted delay
@@ -223,3 +223,14 @@ Require **all three** keys to match the intended date and clan.
 Separately require both B calls to have at least four clicks. In each
 check, show the number of dates and the saving from EC1 versus history.
 The EC2 example remains descriptive. No fitting or model selection.
+
+## Decision after the audits
+
+The pulse restriction gave −8.69 and −10.63 ms. For exchanges with
+all three catalogue keys the [audit](https://github.com/Waland2/whales2human/commit/37da169b3a575291acda409696c27dca31b7416d)
+gave **+2.33** and **−15.96 ms**. The early sign is sensitive to
+missing keys. The later loss persists on every date. Requiring both
+B calls long enough for the duplicate screen kept the development
+score and lost 12.21 ms later. Keep all original cases and the
+[negative result](../theories/failed/dialect-clock.md). A different
+response rule would need a fresh plan and independent recordings.
