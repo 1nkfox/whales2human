@@ -70,10 +70,12 @@ def match(xs, ys, offset, day):
     all_pairs = [(x, y) for x in xs for y in ys if same(x, y)]
     lag = sorted(y.start-x.start for x, y in all_pairs)
     best = max(([s for s in lag if t <= s <= t+3] for t in lag), key=len)
-    links = [(x, y) for x, y in all_pairs if min(x.gaps+y.gaps) > 0
-             and max(abs(y.start-x.start-offset), abs(y.end-x.end-offset)) <= .5]
+    # Keep raw clock diagnostics separate from the valid acoustic pairs.
+    valid = [(x, y) for x, y in all_pairs if min(x.gaps+y.gaps) > 0]
+    links = [(x, y) for x, y in valid
+             if max(abs(y.start-x.start-offset), abs(y.end-x.end-offset)) <= .5]
     degree = Counter(m for pair in links for m in pair)
-    double = {m for x, y in all_pairs if x.role == y.role == 'A' for m in (x, y)}
+    double = {m for x, y in valid if x.role == y.role == 'A' for m in (x, y)}
     out = []
     audit = Counter()
     for x, y in links:

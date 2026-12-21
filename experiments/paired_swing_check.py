@@ -18,21 +18,25 @@ def read(directory):
             n, t = int(r['nClicks']), D(r['TsTo'])
             g = [D(r['ICI'+str(j)]) for j in range(1, n)] if 3 <= n <= 41 else []
             role = {'1.0': 1, '0.0': 0}.get(r['Focal'], -1)
-            if role != int(r['Whale'] == '1'):
+            if not r['Whale'] or role != int(r['Whale'] == '1'):
                 role = -1
             table[r['Tag'][2:]][i] = (t, g, role, t+sum(g), t+D(r['Duration']))
     return table
 
 
 def matches(x, y, d):
+    if any(not any(v[2] == 1 for v in rows.values()) for rows in (x, y)):
+        return []
     adjacent, dual, found = Counter(), set(), []
     for i, (s, g, a, end, _) in x.items():
         for j, (t, h, b, finish, _) in y.items():
             if not g or len(g) != len(h) or max(abs(v-w) for v, w in zip(g, h)) > D('.002'):
                 continue
+            if min(g+h) <= 0:
+                continue
             if a == b == 1:
                 dual.update([i, j])
-            if min(g+h) <= 0 or max(abs(t-s-d), abs(finish-end-d)) > D('.5'):
+            if max(abs(t-s-d), abs(finish-end-d)) > D('.5'):
                 continue
             adjacent.update([i, j])
             if a == 1 and b == 0:
@@ -93,16 +97,26 @@ def controls(root, data, a, b, offset):
             yield i, j, t, v, sorted(pool, key=lambda x: x[0])
 
 
-def measure(root, log):
-    published = {}
-    for line in log.read_text().splitlines():
+def measure(root, logfile):
+    published, totals = {}, {}
+    decisions = defaultdict(list)
+    for line in logfile.read_text().splitlines():
+        if line.startswith('result both-'):
+            fields = line.split()
+            totals[fields[1][5:]] = list(map(float, fields[2:-1]))
         if line.startswith('case '):
             u = line.split()
-            published[int(u[3]), int(u[4])] = u
+            key = int(u[3]), int(u[4])
+            assert key not in published
+            published[key] = u
     n = len(published)
     data, matrix = read(root), defaultdict(list)
+    assert not matches(data['133a'], data['133b'], D('-109.238'))
+    assert not matches(data['133b'], data['133a'], D('109.238'))
     for a, b, d in [('119a', '119b', '-1870.161'), ('078a', '078c', '-2466.838'),
                     ('090a', '090b', '-1449.715'), ('091a', '091b', '-2000.202')]:
+        if a == '091a' and 'later' not in totals:
+            continue
         for x, y, gap in ((a, b, d), (b, a, d[1:])):
             for i, j, t, v, pool in controls(root, data, x, y, gap):
                 row = published.pop((i, j))
@@ -118,10 +132,27 @@ def measure(root, log):
                     else:
                         diff = (v[4]-v[3])-(w[4]-w[3])
                         outcomes.append(.5 if abs(diff) <= 1e-8 else float(diff > 0))
-                assert float(row[-1]) == outcomes[0]
+                w = pool[0][2]
+                prior = v[3]-v[2]-(w[3]-w[2])
+                raw = v[4]-w[4]
+                flags = [.5 if abs(x) <= 1e-8 else float(x > 0) for x in (prior, raw)]
+                triple = [*flags, outcomes[0]]
+                assert list(map(float, row[-3:])) == triple
+                decisions[a[:3]].append(triple)
                 matrix[a[:3]].append(outcomes)
     assert not published
     print('checked', n)
+    for name, days in [('early', ['119', '078', '090']), ('later', ['091'])]:
+        if name == 'later' and name not in totals:
+            continue
+        by_day = [np.mean(decisions[d], axis=0) for d in days]
+        before, raw, win = np.mean(by_day, axis=0)
+        loss = log(3)-win*log(2)
+        all_cases = [row for d in days for row in decisions[d]]
+        result = [len(all_cases), len(days), sum(v[2] for v in all_cases),
+                  win, before, raw, loss, log(2)-loss]
+        assert np.allclose(result, totals[name], atol=5.1e-8, rtol=0)
+        print('verified', name, *np.round(result, 7))
     for date, tests in matrix.items():
         block = np.array(tests)
         common = block[np.isfinite(block).all(axis=1)]

@@ -1800,8 +1800,9 @@ log loss, saving versus even odds and sign-flip tail. Earlier
 and later should give 24/50 and 12/28 with gains −.0359948
 and −.1084020 nats.
 
-The second script checks all 78 control shifts and outcomes
-independently. Date rows give counts and wins for primary,
+The second script checks all 78 control shifts and three outcomes
+independently. Verified rows repeat the primary results through
+the saving versus even odds. Date rows give counts and wins for primary,
 earlier controls, within 30 s and both restrictions together.
 Common gives the intersection size and wins in that order.
 All-win counts cues winning under every selection.

@@ -113,6 +113,14 @@ cues the counts were 9, 10, 9 and 11, seven in all four. A separate
 implementation with decimal timing and unit-vector chord lengths
 reconstructed all 78 selected shifts and outcomes.
 
+After [independent review by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/436#pullrequestreview-6434287920)
+the double-credit guard now rejects nonpositive gaps before
+considering even distant matches. Raw clock diagnostics still
+count the original matches. The checker now also excludes blank
+roles, requires a wearer credit on both deployments, and verifies
+all three outcome columns and the date-weighted scores. Neither
+the selected cases nor the primary logs changed.
+
 Median absolute control distances were 19.5 and 18.5 s. No exact
 control center repeated in a direction, but 36 and 24 comparisons
 had overlapping or touching B windows within the pair or with
