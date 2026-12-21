@@ -18,7 +18,9 @@ at both prior observations. Two long gaps followed by two short ones
 ([S05](../../SOURCES.md#s05-birth-encounter), CSV line 1902 including
 header) lowered his predicted probability of contact from .722 to .622.
 The nearest frame to the target shows Allan out of contact and Soursop
-newly in contact. Five seconds later, the same rule was wrong for Allan.
+in contact. That looks like a handover. But both were touching at
+1733.04 s and again at 1735.72 s. Allan's gap appears in just one
+plotted frame. The next forecast lowered his probability again and lost.
 
 | Issue in seconds | Cue line | Target | Nearest frame | Next frame within 1 s of target | Error saved across whales, nearest → latest |
 | ---: | ---: | ---: | --- | --- | ---: |
@@ -116,8 +118,9 @@ arrival or show who heard the clicks. [#159](https://github.com/DenisSergeevitch
 explains why we ignore the voice numbers. If each prefix has one
 emitter, omit none or any one scored whale at each time, keeping the
 forecasts and reweighting remaining groups. Savings can range from
-**−.00604 to +.00498**. The 1730 gain and the 1735 loss each survive
-every such deletion. Removing four cues sharing a mark within 2 ms
+**−.00604 to +.00498**. Four gains and two losses survived every
+such deletion, including the 1730 gain and 1735 loss. Removing four
+cues sharing a mark within 2 ms
 of another row left .11216 → .11036. Echoes and missed marks remain
 possible. A change in contact does not establish a response.
 

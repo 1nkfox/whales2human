@@ -64,9 +64,11 @@ def read_pdf(path):
     for yes in (0, 1):
         values = [gaps[t][w] for t, frame in video.items() for w in frame if frame[w] == yes]
         print("status, n, min/max distance", yes, len(values), min(values), max(values))
-    print("Allan at 1730 and 1735 targets",
-          [(round(t, 4), video[t]["Allan"], round(gaps[t]["Allan"], 4))
-           for t in clock if any(abs(t-u) <= 1 for u in (1735, 1740))])
+    print("seconds, Allan, Soursop, Allan's gap in newborn lengths",
+          [(round(t, 4), video[t]["Allan"], video[t].get("Soursop"), round(gaps[t]["Allan"], 4))
+           for t in clock if 1729 < t < 1740])
+    print("seconds, Rounder", [(round(t, 4), video[t]["Rounder"])
+                               for t in clock if 1523 < t < 1528])
     return video
 
 
@@ -89,7 +91,7 @@ def read_book(path):
 
 
 def check_clocks(frames, audio):
-    """Sweep shift intervals in half-ns. At a shared boundary check both endpoints."""
+    """Sweep intervals in half-ns units to distinguish open and closed boundaries."""
     ns = 10**9
     starts, marks = audio
 
