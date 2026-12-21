@@ -4229,3 +4229,26 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Crossing the previous median
+
+[T-887 plan](fourth-cross-plan.md) · [Report](../theories/current/fourth-cross.md)
+· [S19A](../SOURCES.md#s19a-retagged-deployment) · [S04](../SOURCES.md#s04-may-recordings)
+
+A is the [retagged CSV](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv).
+Place the 27 [May sheets](https://drive.google.com/drive/folders/18QCPA8cVxPD4j2qKmZoVAfSkJGHuSi5K)
+under D/S04 with the names in [inputs.sha256](inputs.sha256).
+Use Python 3.10+ with NumPy and xlrd. Tested with Python 3.14.6,
+NumPy 2.5.5 and xlrd 2.0.2. Both scripts verify hashes.
+
+```sh
+python3 -IB experiments/fourth_cross.py "$A" "$D" --details "$D/cross.tsv"
+python3 -IB experiments/fourth_cross_check.py "$A" "$D" "$D/cross.tsv"
+```
+
+Use a new file outside the checkout. It records row locators, flags,
+losses and the added slope. Expect earlier strong Brier .078300
+vs .072879 with the cue. May gives .081241 vs .085850 and .010325
+vs .016444 with one target event each. The second implementation
+checks 72 original, 105 strong and 78 disjoint comparisons. No
+manual assignment, audio or external fitted model is required.

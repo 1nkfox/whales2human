@@ -1,0 +1,156 @@
+# Did the third gap of another call predict the wearer's fourth click?
+
+T-887 · [#887](https://github.com/DenisSergeevitch/whales2human/pull/887)
+· @weals-theater with OpenAI Codex · 21 December 2026 · exploratory T02
+
+[Plan](https://github.com/weals-theater/whales2human/commit/09fc273d7e3732b6ebfbd4aeaefcf820a999de00)
+· [Replay](../../experiments/README.md#crossing-the-previous-median)
+· [Independent check](../../experiments/fourth_cross_check.py)
+
+**Open.** The cue helped on the earlier Dominica dates but hurt
+on both May 2018 dates. Each May day had just one crossing. The
+plan required two per day, so neither day can decide transfer.
+Only three of the eight earlier crossings had an alternative call
+that could change the cue.
+
+## What does a crossing mean?
+
+Take three consecutive starts in one recording. P is a previous
+call from the whale wearing the tag. A has a non-wearer annotation.
+B is another call credited to the wearer. Set m to the median of
+P's first three gaps. A crossing means that B's third gap exceeds
+m, regardless of how B started. At B's third click predict the
+probability of crossing. The cue is whether A's third gap exceeded
+the very same m. This forecast is conditional on a valid fourth
+mark. It says nothing about whether B will begin or finish.
+
+[T-776](https://github.com/DenisSergeevitch/whales2human/pull/776)
+asked whether to use rhythm on a predicted sex match.
+[T-850](https://github.com/DenisSergeevitch/whales2human/pull/850)
+tested changes in B's first two gaps before B began. Here both
+gaps are already known. A low value of m could cause apparent
+agreement even if the wearer ignores A entirely. To challenge
+that explanation we use a stronger baseline and substitute other
+calls while keeping m fixed.
+
+The [earlier plan](https://github.com/weals-theater/whales2human/tree/7eb9bd11d206e5e6dc20c8011134de4b971425af/experiments/cue-tests)
+registered the questions. The script link in our frozen challenge
+points to that earlier revision, before the code was added. See
+the [actual screen extraction](https://github.com/weals-theater/whales2human/blob/97639483678c911d4da0b50276bd02feb87e31c3/experiments/cue-tests/handoff.py).
+The original comparison was selected among 50 without correction.
+Brier loss went from 0.074280 to 0.061140, improving on 5 of 11
+dates. Rotating the already computed indicator gave 0.106826.
+That rotation loses the link with each case's m.
+
+## Selection and prior information
+
+Use the [Assayag et al. S19A table](../../SOURCES.md#s19a-retagged-deployment)
+and [Gubnitsky et al. S04 May annotations](../../SOURCES.md#s04-may-recordings).
+Select one S19A tag per date by most valid known-wearer calls, with
+three or more clicks and a recording suffix. Exclude IDN 9999 both
+there and at scoring. Require the same wearer ID at P and B, and
+Whale 2 with Focal 0 and IDN 0 at A. S04 uses local Focal 1/0/1.
+In both archives order all rows before taking consecutive triples.
+Require four or more clicks per call and first three gaps at least
+10 ms. P must end strictly before A, A at least 50 ms before B,
+start separations ≤30 seconds.
+
+Counts below are overlapping candidate triples. Reject disputed
+May clips sw140b_Coda_27 and sw143a_Coda_8 first. Quality vetoes
+include invalid intervals, too few marks, duplicate starts and
+same-day alternate-tag copies with every gap differing by less than
+2 ms at equal length. Use competing focal credits in S19A and any
+role in S04 for this veto.
+
+| Set | Candidates | Disputed | Quality | Roles | Timing | Kept | Recordings | Distinct rows |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| S19A, 14 dates | 1,942 | 0 | 214 | 1,442 | 214 | 72 | 35 | 190 |
+| May 20, 18 sheets | 550 | 82 | 17 | 398 | 36 | 17 | 6 | 45 |
+| May 23, 9 sheets | 154 | 30 | 3 | 95 | 10 | 16 | 5 | 42 |
+
+The screen used logs of P's three opening intervals and B's two
+available ones, P and A durations and counts, P to A start separation
+and A end to B start. The strong baseline adds log m, P's log range,
+the rank of P's third gap measured by how many earlier gaps were
+strictly shorter, its crossing indicator, and for B's two known gaps
+their respective crossing flags and absolute log distances from m.
+Only A's crossing indicator is added to each fitted baseline.
+
+## Specificity and transfer
+
+Leave out one S19A date at a time. Neither May date enters any fit.
+Apply the S19A fit separately to each May day. Fit linear ridge with
+free intercept, population standardization on training rows and
+slope penalty 10. Clip to [0,1]. Report mean squared probability
+errors. Lower is better. Weight dates equally within S19A.
+
+For the donor column substitute each other retained A on that date
+in the cue only. Recompute the crossing against the current m before
+averaging the losses. This retrospective check can use a later call.
+Only 22 of 72 earlier cases could switch the indicator, on four
+dates. Five of the eight events could never switch it. Full beat
+donors on three dates, lost on one and tied on seven. The constant
+is the training event fraction. For disjoint scores discard later
+triples reusing a row, then refit and recompute donors.
+
+| Sample | Crossings / cases | Can switch | Baseline | With A | Donor | Constant |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Earlier screen baseline | 8 / 72 | 22 | .074280 | .061140 | .064771 | .120914 |
+| Earlier strong baseline | 8 / 72 | 22 | .078300 | .072879 | .074064 | .120914 |
+| May 20 | 1 / 17 | 14 | .081241 | .085850 | .086075 | .058097 |
+| May 23 | 1 / 16 | 16 | .010325 | .016444 | .030519 | .060957 |
+| Disjoint earlier | 8 / 54 | 15 | .083761 | .073721 | .077462 | .136484 |
+| Disjoint May 20 | 1 / 13 | 10 | .102835 | .109538 | .110095 | .076079 |
+| Disjoint May 23 | 1 / 11 | 11 | .010636 | .017462 | .040700 | .085921 |
+
+On the strong baseline the earlier gain was .005421. A 95% range
+from 9,999 resamples of the 11 fixed date scores was −.001612 to
++.013378. The donor advantage of using the true A was .001185
+(−.002022 to +.004212). The mean standardized slope was +.07730.
+After thinning the baseline gain was .010040 (−.001536 to +.022584).
+Training dates recur across fits, and eight events on just four
+dates limit precision. The table gives the strong baseline by date.
+The last column excludes that date from the mean gain at fixed fits.
+
+| Date | Cases | Events | Can switch | Baseline | With A | Donor | Gain without date |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2014-04-16 | 6 | 3 | 3 | 0.259627 | 0.252442 | 0.262447 | +0.005245 |
+| 2014-04-24 | 4 | 0 | 0 | 0.000000 | 0.000000 | 0.000000 | +0.005963 |
+| 2014-04-29 | 2 | 1 | 0 | 0.269331 | 0.234182 | 0.234182 | +0.002448 |
+| 2015-03-02 | 10 | 0 | 0 | 0.038469 | 0.045703 | 0.045703 | +0.006687 |
+| 2015-03-19 | 8 | 0 | 0 | 0.004422 | 0.003939 | 0.003939 | +0.005915 |
+| 2015-03-26 | 12 | 3 | 7 | 0.206938 | 0.196484 | 0.185365 | +0.004918 |
+| 2015-03-31 | 4 | 0 | 0 | 0.005106 | 0.015332 | 0.015332 | +0.006986 |
+| 2015-04-01 | 10 | 0 | 9 | 0.013862 | 0.005488 | 0.012249 | +0.005126 |
+| 2015-04-07 | 5 | 1 | 0 | 0.050679 | 0.028283 | 0.028283 | +0.003724 |
+| 2015-04-10 | 8 | 0 | 3 | 0.011129 | 0.019076 | 0.026468 | +0.006758 |
+| 2016-05-13 | 3 | 0 | 0 | 0.001735 | 0.000736 | 0.000736 | +0.005863 |
+
+## Where the prediction failed
+
+- S19A CSV rows 1748–1750 in sw085a002_9376. A crossed, B did
+  not. The strong loss rose from .134821 to .222366.
+- May 20, sw140a_Coda_3 rows 13–15. A did not cross but B did.
+  Loss rose from .360565 to .572374 on the day's only event.
+- May 23, sw143a_Coda_7 rows 53–55. Neither crossed. Loss rose
+  from .025085 to .070709. On the only positive case that day,
+  sw143a_Coda_4 rows 3, 5, 4, both methods had zero clipped loss.
+
+Count each header as row one. Independent code reconstructed
+eligibility, refit by penalized least squares in original units
+and checked all 255 case scores across the three analyses,
+including donor averages. Maximum absolute discrepancy was below
+1.5 × 10⁻¹⁴.
+
+## What would resolve the question?
+
+The stronger S19A comparison passed the planned directional checks.
+Neither May day met the event floor. The adverse directions remain
+visible and the result stays inconclusive. Both archives have been
+used on other questions. Annotation gaps, shared pace, recording
+geometry, overlap across excerpts or changes already underway can
+explain a forecast. The receiver margin does not establish that B
+heard A or identify A. Collect independently attributed encounters
+with verified arrival times and at least two crossings and two
+noncrossings per test date. Keep the same thresholds and compare
+to other calls at the same prior median.
