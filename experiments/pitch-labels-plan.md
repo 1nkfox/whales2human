@@ -107,3 +107,9 @@ Also restore each alone to common training. Check why two date deletions
 give extreme losses, including bounded predictions. Show how many
 hand-only calls have a '?' automatic category. No new eligibility
 rules or predictions.
+
+Both scores fell on the 95 calls with a mark on B and only one label
+was disputed there. To separate the selection from retiming, also
+score exactly those 95 cases at the original mapped instants and count
+changes of B's sample index. Count overlapping outcome windows on
+the same recipient for the primary. These are post hoc diagnostics.
