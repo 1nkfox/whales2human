@@ -528,9 +528,9 @@ python3 -I experiments/galapagos_clan_mixture_check.py --pacific "$D/S02/pacific
 
 Expect N=687, TV at the likelihood fit 0.14076, chi-square 67.73, parametric
 p=0.0033 and date-bootstrap TV 95% CI [0.083, 0.217]. The p-value treats calls as
-independent; the date interval keeps S02 fixed. These commands do not
-print a direct TV minimum. A separate minimization gives 0.11334. The
-check prints TV 0.14071. No source rows republished.
+independent; the date interval keeps S02 fixed. The first command also
+prints `Direct TV minimum = 0.11334`. The check prints TV 0.14071. No
+source rows republished.
 
 ## Fourth click and turns
 

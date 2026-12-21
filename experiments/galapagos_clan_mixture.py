@@ -89,6 +89,151 @@ def tv_distance(pmf, observed):
     return 0.5 * sum(abs(pmf[k] - observed[k] / N) for k in range(K))
 
 
+def tv_min_weights(P, observed):
+    """Minimize TV over the simplex by a two-phase simplex on the L1 LP."""
+    n_w = len(P)
+    n_u = K
+    n_struct = n_w + n_u
+    target = [c / sum(observed) for c in observed]
+    ineqs = []
+    for k in range(K):
+        row = [0.0] * n_struct
+        for c in range(n_w):
+            row[c] = P[c][k]
+        row[n_w + k] = -1.0
+        ineqs.append((row, target[k]))
+        row = [0.0] * n_struct
+        for c in range(n_w):
+            row[c] = -P[c][k]
+        row[n_w + k] = -1.0
+        ineqs.append((row, -target[k]))
+
+    extra = []
+    built = []
+    arts = []
+    for row, rhs in ineqs:
+        if rhs < 0:
+            row = [-v for v in row]
+            rhs = -rhs
+            surplus = len(extra)
+            extra.append("surplus")
+            art = len(extra)
+            extra.append("art")
+            arts.append(art)
+            built.append(("ge", row, surplus, art, rhs))
+        else:
+            slack = len(extra)
+            extra.append("slack")
+            built.append(("le", row, slack, rhs))
+    eq_art = len(extra)
+    extra.append("art")
+    arts.append(eq_art)
+
+    n_total = n_struct + len(extra)
+    tableau = []
+    basis = []
+    for item in built:
+        vec = [0.0] * (n_total + 1)
+        if item[0] == "le":
+            _, row, slack, rhs = item
+            for j, v in enumerate(row):
+                vec[j] = v
+            vec[n_struct + slack] = 1.0
+            vec[-1] = rhs
+            basis.append(n_struct + slack)
+        else:
+            _, row, surplus, art, rhs = item
+            for j, v in enumerate(row):
+                vec[j] = v
+            vec[n_struct + surplus] = -1.0
+            vec[n_struct + art] = 1.0
+            vec[-1] = rhs
+            basis.append(n_struct + art)
+        tableau.append(vec)
+    vec = [0.0] * (n_total + 1)
+    for c in range(n_w):
+        vec[c] = 1.0
+    vec[n_struct + eq_art] = 1.0
+    vec[-1] = 1.0
+    tableau.append(vec)
+    basis.append(n_struct + eq_art)
+
+    def pivot(row, col):
+        piv = tableau[row][col]
+        tableau[row] = [v / piv for v in tableau[row]]
+        for i in range(len(tableau)):
+            if i == row:
+                continue
+            factor = tableau[i][col]
+            if abs(factor) < 1e-18:
+                continue
+            tableau[i] = [tableau[i][j] - factor * tableau[row][j]
+                          for j in range(n_total + 1)]
+        basis[row] = col
+
+    def run_phase(cost):
+        for _ in range(20000):
+            obj = [cost[j] if j < n_total else 0.0 for j in range(n_total + 1)]
+            for i, bcol in enumerate(basis):
+                cb = cost[bcol]
+                if abs(cb) < 1e-18:
+                    continue
+                for j in range(n_total + 1):
+                    obj[j] -= cb * tableau[i][j]
+            enter = None
+            best = -1e-12
+            for j in range(n_total):
+                if obj[j] < best:
+                    best = obj[j]
+                    enter = j
+            if enter is None:
+                return
+            leave = None
+            best_ratio = None
+            for i in range(len(tableau)):
+                if tableau[i][enter] > 1e-12:
+                    ratio = tableau[i][-1] / tableau[i][enter]
+                    if best_ratio is None or ratio < best_ratio - 1e-15 or (
+                        abs(ratio - best_ratio) <= 1e-15 and basis[i] < basis[leave]
+                    ):
+                        best_ratio = ratio
+                        leave = i
+            if leave is None:
+                raise RuntimeError("TV LP unbounded")
+            pivot(leave, enter)
+        raise RuntimeError("TV LP iteration limit")
+
+    cost1 = [0.0] * n_total
+    for art in arts:
+        cost1[n_struct + art] = 1.0
+    run_phase(cost1)
+    art_sum = sum(tableau[i][-1] for i, bcol in enumerate(basis)
+                  if bcol >= n_struct and extra[bcol - n_struct] == "art")
+    if art_sum > 1e-8:
+        raise RuntimeError("TV LP phase 1 failed")
+    for i, bcol in enumerate(basis):
+        if bcol >= n_struct and extra[bcol - n_struct] == "art":
+            enter = next((j for j in range(n_total)
+                          if not (j >= n_struct and extra[j - n_struct] == "art")
+                          and abs(tableau[i][j]) > 1e-10), None)
+            if enter is not None:
+                pivot(i, enter)
+
+    cost2 = [0.0] * n_total
+    for k in range(n_u):
+        cost2[n_w + k] = 0.5
+    for art in arts:
+        cost2[n_struct + art] = 1e6
+    run_phase(cost2)
+
+    weights = [0.0] * n_w
+    for i, bcol in enumerate(basis):
+        if bcol < n_w:
+            weights[bcol] = max(0.0, tableau[i][-1])
+    total = sum(weights)
+    return [w / total for w in weights]
+
+
 def chi_square(pmf, observed):
     """Pearson chi-square, pooling bins with expected < 1 into a tail bin."""
     N = sum(observed)
@@ -155,6 +300,8 @@ def main():
     pooled_pmf = counts_to_pmf(pooled_counts)
     pooled_tv = tv_distance(pooled_pmf, obs)
     print(f"Best single clan: {single[1]} TV={single[0]:.5f}; pooled S02 GAL TV={pooled_tv:.5f}")
+    tv_min = tv_distance(mix_pmf(P, tv_min_weights(P, obs)), obs)
+    print(f"Direct TV minimum = {tv_min:.5f}")
 
     # Parametric bootstrap chi-square null.
     rng = random.Random(args.seed)
