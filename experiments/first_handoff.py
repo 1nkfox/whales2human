@@ -64,7 +64,10 @@ def shape_score(x, y):
     return abs(np.correlate(x, y, 'full')[105:136]).max()
 
 
-def cases(root, losses):
+def cases(root, losses, labels="focal", audit=None):
+    """The two intensity modes rebuild references for the post-review audit."""
+    if labels not in ("focal", "intensity", "masked"):
+        raise ValueError(labels)
     sheets = inputs(root, 'inputs.sha256')
     files = inputs(root, 'may-audio.sha256')
     assert sheets.keys() == files.keys() and len(files) == 27
@@ -77,7 +80,14 @@ def cases(root, losses):
         for i in range(1, tab.nrows):
             times = [round(v*60000) for v in tab.row_values(i)[4:] if v != '']
             clicks.update(times)
-            marks.append((times[0], i+1, tab.cell_value(i, 1)))
+            role = tab.cell_value(i, 1)
+            if labels != "focal":
+                value = tab.cell_value(i, 2)
+                valid = isinstance(value, (float, int)) and np.isfinite(value)
+                if labels == "masked" and role not in (0, 1):
+                    valid = False
+                role = int(value > .5) if valid else None
+            marks.append((times[0], i+1, role))
         occurrences = Counter(m[0] for m in marks)
         for t, row, y in sorted(marks):
             recent = sorted(m for m in marks if t-10000*MS <= m[0] <= t)
@@ -110,6 +120,10 @@ def cases(root, losses):
                         and sum(n for v, n in clicks.items() if abs(u-v) <= 360) == 1
                         for u in starts)
             close = abs(parts[0][1]-parts[1][1]) <= np.log(2)
+            if audit is not None:
+                for j, (u, line) in enumerate(ref):
+                    near = any(abs(u-30*MS-v) <= 3*MS for v in clicks)
+                    audit[name, line] = (parts[j][0], parts[j][1], parts[j+3][1], near)
             losses['tested'] += 1
             yield (name, row, ref[0][1], ref[1][1], int(y != recent_class),
                    *(int(r != recent_class) for r in pred), int(clean), int(close),

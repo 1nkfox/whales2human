@@ -4254,3 +4254,20 @@ index 12 for the supplied field and 13 for the measured log peak.
 The fixed `EARLIER` exclusion lists are the two row numbers in each
 of 99 retained pairs printed by the [#587 frozen scorer](https://github.com/weals-theater/whales2human/blob/9327747f0670449b8c65640a44d8601ef8bf3061/experiments/pulse_partition.py)
 on the same inputs. Used only for the last two subset checks.
+
+The [review checks](first-handoff-review.md) additionally use SciPy.
+Tested again with Python 3.14.6 and FFmpeg 9.0.2 on PATH.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install numpy==2.5.5 scipy==1.18.1 xlrd==2.0.2
+.venv/bin/python -I experiments/first_handoff.py "$D" --details
+.venv/bin/python -I experiments/first_handoff_review.py "$D"
+```
+
+Expect 303 original, 371 intensity-only and 256 coverage-matched
+decisions. Shape scores 66.92% and 67.07% on all numeric intensities,
+69.22% and 67.07% with binary coverage. The separate shape exchange
+gives 62.52% and 67.25%. The script reports file resampling ranges,
+invalid draws, repeat uncertainty, displaced slots and all restrictions.
+No manual thresholds or label changes are needed.
