@@ -153,6 +153,8 @@ class Trial:
     target: int
     y: bool
     reported: bool
+    availability: tuple
+    clean: bool
     history: list
     movement: list
 
@@ -221,9 +223,16 @@ def select(day, seq, bad, stream, counts, mode):
             counts["bad_target"] += 1
         else:
             counts["kept"] += 1
+            two, three = (any(len(c.clicks) >= n and c.clicks[n-1] <= t for c in slot)
+                          for n in (2, 3))
+            before_b = any(len(c.clicks) >= 3 and target and c.clicks[2]+S//10 < target.start
+                           for c in slot)
+            clean = (not any(second.start < c.start <= p-Q for c in a)
+                     and not any(p-Q <= u <= t for c in prev for u in c.clicks))
             yield Trial(day, first.rec, (first.row, second.row), prev[-1].row,
                         tuple(c.row for c in slot), target.row if target else 0,
-                        bool(target and target.start <= t+2*Q), seen, x, m)
+                        bool(target and target.start <= t+2*Q), seen,
+                        (two, three, seen, bool(before_b)), clean, x, m)
 
 
 def fit(train, test, movement, flag):
@@ -253,7 +262,19 @@ def fit(train, test, movement, flag):
     return offset, slopes[-1] if flag else 0.
 
 
-def score(train, test, movement, flag, rng, rows):
+def diagnostics(test, x, y, base_loss, gain):
+    available = np.array([r.availability for r in test])
+    clean = np.array([r.clean for r in test])
+    targets = {(r.rec, r.target) for r in test if r.clean}
+    print("timing", test[0].day, "2 / 3 / report", *available[:, :3].sum(0),
+          "hits incl report before B", *(available.T @ y).astype(int),
+          "oracle ceiling", f"{(base_loss * y * available[:, 2]).mean():.8f}")
+    print("clean", test[0].day, "n, flags, hits, targets, gain", clean.sum(),
+          int(x[clean].sum()), int(y[clean].sum()), len(targets),
+          f"{gain[clean].mean():.8f}" if clean.any() else "NA")
+
+
+def score(train, test, movement, flag, rng, rows, audit):
     control, _ = fit(train, test, movement, None)
     offset, slope = fit(train, test, movement, flag)
     x = np.array([flag(r) for r in test], float)
@@ -264,14 +285,17 @@ def score(train, test, movement, flag, rng, rows):
 
     update = offset+slope*x
     gain = loss(control)-loss(update)
+    if audit:
+        diagnostics(test, x, y, loss(control), gain)
     shuffled = np.tile(x, (999, 1))
     groups = defaultdict(list)
     for k, r in enumerate(test):
         groups[r.rec].append(k)
         if rows:
-            print("row", r.day, r.rec, *r.anchors, r.previous, r.arrivals or "-",
+            print("row", r.day, r.rec, *r.anchors, r.previous, ",".join(map(str, r.arrivals)) or "-",
                   r.target, int(x[k]), int(y[k]), f"{expit(control[k]):.10f}",
-                  f"{expit(update[k]):.10f}", f"{gain[k]:+.10f}")
+                  f"{expit(update[k]):.10f}", f"{gain[k]:+.10f}", int(r.clean),
+                  *map(int, r.availability))
     # Keep training fixed. Shift the test marks in clock order within each excerpt.
     for ix in groups.values():
         shift = rng.integers(len(ix), size=(999, 1))
@@ -293,7 +317,8 @@ def evaluate(data, mode, omit=None, rows=False):
             if day == omit or not data.get(day):
                 continue
             train = [r for d in DEV if d not in (day, omit) for r in data[d]]
-            result, null = score(train, data[day], days != MAY, flag, rng, rows)
+            result, null = score(train, data[day], days != MAY, flag, rng, rows,
+                                 mode == "primary" and not omit)
             stats.append(result)
             shifts.append(null)
             print(day, *[f"{v:.8f}" if 4 <= i <= 7 else int(v) for i, v in enumerate(result)])
@@ -306,6 +331,7 @@ def evaluate(data, mode, omit=None, rows=False):
         print(panel, "totals", *z[:, :4].sum(0).astype(int),
               "mean", *[f"{v:.8f}" for v in z[:, 4:7].mean(0)],
               "omit range", f"{min(delete):.8f}", f"{max(delete):.8f}", "tail", tail,
+              "pooled saving", f"{np.average(z[:, 6], weights=z[:, 0]):.8f}",
               "both arms", sum((z[:, 1] > 0) & (z[:, 1] < z[:, 0])))
 
 

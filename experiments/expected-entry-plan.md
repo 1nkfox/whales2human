@@ -90,3 +90,29 @@ earlier control A history ends at P − 1, before the slot being tested.
 The timing-only May fit uses the same development cases. [Code](expected_entry.py)
 sets exact features. Synthetic boundary checks passed after restricting
 a fixture to the intended projection (a later clock could still qualify).
+
+## After development, before later and May
+
+[Plan](https://github.com/Waland2/whales2human/commit/a3398c19a6a5b06e2109f2ddd2dba5dc7d1d3b31)
+and [frozen scorer](https://github.com/Waland2/whales2human/commit/8dd5ce6ed902bd9c426ae44825c48e2959aa78d8).
+Development had 13/48 vs 36/159 timely B returns. Loss .355390 → .357277,
+rotation tail .357, dated omissions −.005163 to +.004524.
+Retire the primary rule. Pooled saving .001173 reverses the sign but
+misses .005. Before, terminal and delayed savings were −.013344, +.000067,
++.019365. The delayed fit pointed backward. Only 5 flags survived, all
+misses, including the only two trials on 106a. Do not move the deadline.
+
+Keep every planned score. Add diagnostics on the same forecasts,
+exploratory even on the later recordings.
+
+1. Count the flags and timely returns observable with two or three marks
+   at issue, then three plus 100 ms at issue and strictly before B starts.
+   With the last reporting rule at issue, even perfect knowledge of
+   which opportunities to boost cannot save more than the baseline log
+   loss on available hits if all other probabilities stay fixed.
+2. Keep only forecasts with no intervening A start between anchor two
+   and the slot and no B click from the slot's left edge through issue.
+   Score the original fits unchanged. Check how often the retained
+   decisions concern distinct B returns. Always report the pooled and
+   equal-date results. These checks address competing calls, a response
+   already in progress, and the influence of unequal sample sizes.
