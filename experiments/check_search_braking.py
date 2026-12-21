@@ -104,6 +104,24 @@ def solve(x, y, groups, test):
     return coeff[0] + (test-mean) @ (coeff[1:]/sd)
 
 
+def monotone_cuts(rows):
+    """Weighted adjacent pooling, greatest shortening last. Block sums give the saving."""
+    counts = Counter(d for d, _, _ in rows)
+    total = sum(residual**2/counts[d] for d, _, residual in rows)
+    stack = []
+    for d, change, residual in sorted(rows, key=lambda r: -r[1]):
+        if change >= 0:
+            continue
+        weight = 1/counts[d]
+        amount = weight*residual
+        while stack and (stack[-1][0] == change or stack[-1][1]*weight > amount*stack[-1][2]):
+            _, old_amount, old_weight = stack.pop()
+            amount += old_amount
+            weight += old_weight
+        stack.append((change, amount, weight))
+    return 100 * sum(max(s, 0)**2/w for _, s, w in stack) / total
+
+
 def check(root, logs):
     data, expected = defaultdict(list), {}
     names = {("sw"+p[:-2]+suffix).encode() for p in PAIRS for suffix in p[-2:]}
@@ -125,7 +143,7 @@ def check(root, logs):
     y = np.array([r[1] for r in cases.values()])
     obs = np.array([expected[k] for k in cases])
     dev = list(PAIRS)[:4]
-    moments = []
+    moments, cuts = [], []
     for d in PAIRS:
         test = day == d
         train = np.isin(day, dev) & ~test
@@ -135,14 +153,19 @@ def check(root, logs):
         np.testing.assert_allclose(np.column_stack([y[test], 20*x[test, 19], *p, loss]),
                                    obs[test], rtol=0, atol=1e-8)
         cue = x[test, -1]
+        cuts.extend((d, r, -error) for r, error in zip(cue, e))
         moments.append([np.mean(e*cue), np.mean(cue**2), np.mean(e**2)])
         times = {key[2] for key in cases if key[0] == d}
         print(d, test.sum(), "forecasts over", len(times), "intervals")
+    for selected in [dev, list(PAIRS)[4:]]:
+        keep = [row for row in cuts if row[0] in selected]
+        omit = [monotone_cuts([r for r in keep if r[0] != d]) for d in selected]
+        print("Best monotone saving % and omissions", round(monotone_cuts(keep), 6), np.round(omit, 6))
     print("Reproduced", len(cases), "rows. Best nonnegative direct slope and % saved:")
     for name, (a, b, c) in zip([*PAIRS, "dev", "later"],
                                [*moments, np.mean(moments[:4], 0), np.mean(moments[4:], 0)]):
         k = max(0., a/b)
-        print(name, f"{k:.6f} {100*k*a/c:.6f}")
+        print(name, f"{k:.6f} {100*k*k*b/c:.6f}")
 
 
 if __name__ == "__main__":

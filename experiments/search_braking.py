@@ -45,8 +45,11 @@ def shared(x, y):
     a, b = np.diff(x), np.diff(y)
     lo = y[:-4].searchsorted(x[:-4] - 3*NS)
     hi = y[:-4].searchsorted(x[:-4] + 3*NS, side="right")
-    i = np.repeat(np.arange(len(lo)), hi-lo)
-    j = lo[i] + np.arange(len(i)) - np.repeat(np.cumsum(hi-lo) - (hi-lo), hi-lo)
+    # For each x start, enumerate all y starts in its three-second band.
+    counts = hi-lo
+    i = np.repeat(np.arange(len(lo)), counts)
+    offsets = np.cumsum(counts)-counts
+    j = lo[i] + np.arange(len(i)) - offsets[i]
     for k in range(4):
         keep = abs(a[i+k] - b[j+k]) <= 3_000_000
         i, j = i[keep], j[keep]
@@ -148,7 +151,8 @@ def trials(pair, instruments, bad, *, lag=5, wide=False, proxy=False, report=Tru
 
 
 def arrays(cases):
-    return np.stack([r[5] for r in cases]), np.array([r[6] for r in cases]), np.array([r[0] for r in cases])
+    return (np.stack([r[5] for r in cases]), np.array([r[6] for r in cases]),
+            np.array([r[0] for r in cases]))
 
 
 def weights(day):
@@ -209,11 +213,13 @@ def report(label, cases, later=False, rows=False, detail=True):
     mse = losses(y[use], pred[use], w)
     print(label, "n", use.sum(), "MSE", np.round(mse, 6), "gain %", round(gain(mse), 6))
     if detail:
+        print('  MSE columns: continue, no change cues, B change, B and A changes')
         base, full = pred[use, 2:].T
         step = full-base
         a, b = w @ (step*(y[use]-base)), w @ (step**2)
         alpha = max(0, a/b) if b else 0
-        print("  hindsight scale, gain %", round(alpha, 6), round(100*alpha*a/mse[2], 6))
+        print("  hindsight scale, gain %", round(alpha, 6), round(100*alpha**2*b/mse[2], 6))
+        print("  distinct intervals", len({(cases[i][0], cases[i][2]) for i in np.flatnonzero(use)}))
         for shorter in [True, False]:
             m = use & ((x[:, -1] < 0) == shorter)
             # Both intervals end before or at the beginning of A's recent block.
@@ -247,27 +253,107 @@ def rotations(cases, observed):
           "median, p95 gain %", np.round(np.quantile(scores, [.5, .95]), 6))
 
 
+def ceiling(log_ratio, overprediction, w):
+    """Best nonnegative, monotone reduction for shorter gaps only, in hindsight."""
+    from scipy.optimize import isotonic_regression
+
+    use = log_ratio < 0
+    cut = np.zeros_like(overprediction)
+    if use.any():
+        # Pool ties first. A single shortening must receive the same adjustment.
+        _, group = np.unique(-log_ratio[use], return_inverse=True)
+        mass = np.bincount(group, weights=w[use])
+        total = np.bincount(group, weights=(w*overprediction)[use])
+        level = isotonic_regression(total / mass, weights=mass).x.clip(min=0)
+        cut[use] = level[group]
+        # No upward step on any suffix can help. At each actual jump its
+        # inner product with the remaining residual must be zero.
+        sums = np.cumsum((total-mass*level)[::-1])[::-1]
+        assert np.all(sums <= 1e-9)
+        assert np.all(abs(sums[np.diff(level, prepend=0) > 0]) < 1e-9)
+    return 100*(1 - (w @ (overprediction-cut)**2) / (w @ overprediction**2))
+
+
+def possible_copy(x, y, u):
+    """Could the same clicks survive gaps in the two lists? Diagnostic only."""
+    a, b = [s.ends[(s.ends > (u-20)*NS) & (s.ends <= u*NS)] for s in (x, y)]
+    delta = np.subtract.outer(a, b).ravel()
+    lag = np.sort(delta[abs(delta) <= 3*NS + 3_000_000])
+    n = (min(len(a), len(b)) + 1)//2
+    # At 200 ms minimum separation, a 6 ms band cannot reuse an endpoint.
+    return len(lag) >= n and np.any(lag[n-1:] - lag[:len(lag)-n+1] <= 6_000_000)
+
+
+def audit(cases, later):
+    x, y, day = arrays(cases)
+    pred = forecast(x, y, day, later)
+    mask = np.isin(day, list(LATER if later else DEV))
+    for label in [*np.unique(day[mask]), "combined"]:
+        pick = mask if label == "combined" else day == label
+        w = weights(day[pick])
+        change = x[pick, -1]
+        residual = pred[pick, 2] - y[pick]
+        print(label, "shorter", (change < 0).sum(), "monotone ceiling %",
+              round(ceiling(change, residual, w), 6))
+    # Individual failures and successes with the largest squared loss changes.
+    for d, _, pick in folds(day, later):
+        diff = (pred[:, 3]-y)**2 - (pred[:, 2]-y)**2
+        idx = np.flatnonzero(pick & (x[:, -1] < 0))
+        if not len(idx):
+            continue
+        for i in [idx[diff[idx].argmax()], idx[diff[idx].argmin()]]:
+            print("example", *cases[i][:5], "ratio, y, baseline, updated",
+                  np.round([np.exp(x[i, -1]), y[i], *pred[i, 2:]], 5))
+
+
+def compare_proxy(primary, proxy):
+    """Keep each forecast fixed and change only which test cases are compared."""
+    left, right = [{r[:3] for r in rows} for rows in (primary, proxy)]
+    print("common, pressure-only, proxy-only", len(left & right), len(left-right), len(right-left))
+    common = left & right
+    for label, rows in [("pressure", primary), ("proxy", proxy)]:
+        x, y, day = arrays(rows)
+        keep = np.array([r[:3] in common for r in rows])
+        pred = forecast(x, y, day)
+        loss = losses(y[keep], pred[keep], weights(day[keep]))
+        print(label, "on common cases MSE", np.round(loss, 6), "gain %", round(gain(loss), 6))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("root", type=Path)
     ap.add_argument("--later", action="store_true")
     ap.add_argument("--rows", action="store_true")
+    ap.add_argument("--audit", action="store_true")
     args = ap.parse_args()
     pairs = DEV | LATER if args.later else DEV
     data = read(args.root, pairs)
     main_rows, alternate, wider, delayed = [], [], [], []
+    strict = []
     for pair, cs in pairs.items():
         x, y = [Tag(n, data[n], off, args.root)
                 for n, off in zip(tags(pair), (0, cs*10**7))]
         bad = shared(x.time, y.time)
         print(pair, "suspect completions", len(bad))
         base = (pair, (x, y), bad)
-        main_rows.extend(trials(*base, proxy=pair[:2] in ("18", "21")))
+        current = trials(*base, proxy=pair[:2] in ("18", "21"))
+        main_rows.extend(current)
+        if args.audit and (pair in DEV and not args.later):
+            times = sorted({r[2]-5 for r in current})
+            suspect = {u for u in times if possible_copy(x, y, u)}
+            dz = abs(x.depths(times, False) - y.depths(times, False))
+            print(pair, "intervals, suspect, depth gap >20 m", len(times), len(suspect), (dz > 20).sum())
+            strict.extend(r for r in current if r[2]-5 not in suspect)
         if not args.later:
-            alternate.extend(trials(*base, proxy=True, report=False))
+            alternate.extend(trials(*base, proxy=True, report=args.audit))
             wider.extend(trials(*base, wide=True, report=False))
             delayed.extend(trials(*base, lag=10, report=False))
     observed = report("later" if args.later else "primary", main_rows, args.later, args.rows)
+    if args.audit:
+        audit(main_rows, args.later)
+        if not args.later:
+            report("partial copy veto", strict)
+            compare_proxy(main_rows, alternate)
     if args.later:
         return
     for d in DEV:
