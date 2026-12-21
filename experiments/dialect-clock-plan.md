@@ -97,3 +97,28 @@ and generated case tables outside the checkout. Independently rebuild
 the key counts, dictionary forecasts and scores. Preserve any deviations
 or failed versions here. A decisive next test would use new dates in
 both clans with preassigned groups and independently localized callers.
+
+## Implementation decisions before reading scores · T-611
+
+After [the plan](https://github.com/Waland2/whales2human/commit/2a566752255e9ea0bfa5418f7059f688d9d3398f)
+I checked role and recording metadata. All 157 rows on 133b lack a
+focal flag, so it contributes no anchors. Do not substitute 133a.
+Keep the more detailed 100b recording keys. Split only the truncated
+061b key, matching within 0.1 ms. In the S01 catalogue, matched
+`codaNUM2018` keys agree with the preset clan context on each date.
+That is an archive label, not a field identification of either whale.
+
+- Take starts in [t−20 s, t], including A, for counts and B's previous
+  interval. Reject invalid histories, an ambiguous start of the prior B
+  and an earlier B still in progress. History uses the last B's marks
+  through t. Check finite sensors from two seconds before t through
+  target onset, with the last sample at or before each endpoint.
+- Add sensitivity checks grouping all development appearances of one
+  wearer together, and restricting to A also marked focal on another
+  tag that day (unique match, ≥4 clicks, equal count, gaps within 2 ms,
+  no dual credit). Use this only to assess attribution after scoring.
+- Use independent uniform circular offsets for each recording, including
+  zero. Compare forecasts on the same observed cases. Also report the
+  maximum saving if all answers exactly matched the updated forecasts,
+  to check whether a 10 ms gain was reachable with the frozen predictions.
+  Check on synthetic data that a planted delay can be detected.
