@@ -38,7 +38,7 @@ For the optional May replay, use `xlrd==2.0.2` in a virtual environment. The fir
 - `sw140b` numbers 7, 8, 11, 12, 13, 14, 25, 27, 28, 30, 31, 33, 36, 38
 - `sw143a` numbers 1 through 9
 
-We omit `sw140b` numbers 19, 21 and 26 as overlapping views. The [input checksums](inputs.sha256) are relative to `$D` and cover all 27 spreadsheets, the five source CSVs and the 12 W02 tag files. The inventory also includes the retagged table and 2016 tag for [pitch motion](#pitch-motion). The scripts do not fetch or execute source code.
+We omit `sw140b` numbers 19, 21 and 26 as overlapping views. The [input checksums](inputs.sha256) are relative to `$D` and cover all 27 spreadsheets, the five source CSVs and the 12 W02 tag files. The [movement input check](#movement-input-check) covers both names of the retagged table and the 2016 tag for [recipient turns](#recipient-turns) and [pitch motion](#pitch-motion). The scripts do not fetch or execute source code.
 
 To compare checksums for the files you have, run this from the checkout on macOS or Linux. Change the source prefix to the collection you are checking.
 
@@ -623,9 +623,8 @@ Both calculations reuse the published role assignments and recordings.
 Keep the original inputs. Add [Jacobs et al.](../SOURCES.md#s06-depth-and-posture)
 `sw16_103aprh10.mat` from the same archive to `$D/S06` and the
 [S19A table from Assayag et al.](../SOURCES.md#s19a-retagged-deployment).
-The [movement inventory](motion-transfer.sha256) covers both files. The
-table is the same one used in [Pitch motion](#pitch-motion), here saved
-as `retag.csv`. See the [replay check](#movement-input-check).
+Both files use the [same names and checksums](inputs.sha256) as
+[Fourth click and turns](#fourth-click-and-turns).
 
 ```sh
 F=dswp-2014-2016-retagged-maor-2025.csv
@@ -3490,10 +3489,16 @@ under two names. The [three paths](motion-transfer.sha256) keep their
 original SHA-256 hashes when the shared list changes. Where both lists
 name a file, the hashes must agree.
 
-At `9fd51e07`, removing the two shared entries proposed in [#418](https://github.com/DenisSergeevitch/whales2human/pull/418)
-made the first follow-up stop at `retag.csv` and the second at
-`S06/sw16_103aprh10.mat`. The following check repeats both forecasts
-with the shared list and then without any of the three movement entries.
+We tested the original two proposed deletions in [#418](https://github.com/DenisSergeevitch/whales2human/pull/418)
+against `9fd51e07`. The turn follow-up stopped at `retag.csv` and
+the pitch transfer at `S06/sw16_103aprh10.mat`. The later [revision
+`c549e468`](https://github.com/DenisSergeevitch/whales2human/pull/418/commits/c549e468184b74ba2d2b64e739136f2c2fe925a4)
+removes seven shared rows, leaving 44. It uses the same three hashes
+and both reader files as #438 at `d0fb4b43`. The four other rows
+are already covered by [the vowel study](vowel_move.py).
+
+The check below builds two temporary lists that differ by exactly
+the three movement rows, even when the checkout already omits them.
 Use a fresh **D** with the two tables, both local names of the retagged
 table and the sensor files for both studies. Set **P** to a Python
 interpreter with NumPy and SciPy. Run from the repository root.
@@ -3504,11 +3509,15 @@ interpreter with NumPy and SciPy. Run from the repository root.
   tmp=$(mktemp -d)
   trap 'rm -rf -- "$tmp"' EXIT
   cp experiments/recipient_turn.py experiments/three_click_pitch.py "$tmp/"
-  cp experiments/inputs.sha256 experiments/motion-transfer.sha256 "$tmp/"
+  cp experiments/motion-transfer.sha256 "$tmp/"
+  awk 'NR==FNR {pin[$2]=$1; next}
+       $2 in pin {if (pin[$2]!=$1) exit 1; next}
+       {print}' "$tmp/motion-transfer.sha256" experiments/inputs.sha256 > "$tmp/reduced.sha256"
+  cat "$tmp/reduced.sha256" "$tmp/motion-transfer.sha256" > "$tmp/shared.sha256"
   for pass in shared reduced; do
+    cp "$tmp/$pass.sha256" "$tmp/inputs.sha256"
     "$P" -I "$tmp/recipient_turn.py" "$D" --followup --details > "$tmp/$pass.turn"
     "$P" -I "$tmp/three_click_pitch.py" "$D" --transfer --events > "$tmp/$pass.pitch"
-    awk 'NR==FNR {skip[$2]=1; next} !($2 in skip)' "$tmp/motion-transfer.sha256" experiments/inputs.sha256 > "$tmp/inputs.sha256"
   done
   cmp "$tmp/shared.turn" "$tmp/reduced.turn"
   cmp "$tmp/shared.pitch" "$tmp/reduced.pitch"
@@ -3524,7 +3533,7 @@ mean squared errors of 0.13595929 and 0.13950681. Both use the same
 
 [Result and misses](../theories/failed/three-click-pitch.md) · [Plan and decisions](three-click-pitch-plan.md) · [Scorer](three_click_pitch.py)
 
-From the repository root with Python 3.12, curl and unzip. The two tables are [SP1](../SOURCES.md#sp1-retagged-openings) and [S01](../SOURCES.md#s01-dominica-dialogues). Use the eight [S06 v2](../SOURCES.md#s06-depth-and-posture) files listed below. Download them individually from [Mendeley](https://data.mendeley.com/datasets/msvscjgtfp/2) or use the archive commands (3.03 GB before extraction). The script checks the [launch](inputs.sha256) and [movement](motion-transfer.sha256) hashes before parsing. See the [replay check](#movement-input-check). No hand editing needed.
+From the repository root with Python 3.12, curl and unzip. The two tables are [SP1](../SOURCES.md#sp1-retagged-openings) and [S01](../SOURCES.md#s01-dominica-dialogues). Use the eight [S06 v2](../SOURCES.md#s06-depth-and-posture) files listed below. Download them individually from [Mendeley](https://data.mendeley.com/datasets/msvscjgtfp/2) or use the archive commands (3.03 GB before extraction). The script checks [SHA-256](inputs.sha256) before parsing. No hand editing needed.
 
 ```sh
 D="$HOME/whales2human-inputs"
