@@ -296,6 +296,13 @@ We therefore withdraw the wording "a smaller, significant residual … consisten
 holding back". These data support only the first part of the result: most of the
 rotation shortage is the wearer's own pause.
 
+## Third-party checks (not recomputed here)
+
+These are reported by their authors on #465 and were not recomputed in this repository. They are listed so that the evidence is in one place.
+
+- **Date deletions with both controls** ([@abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/465#issuecomment-7904337767)). This combines the literal post hoc censor with same-cluster risk sets, then removes each date from training and testing and refits. The pooled result is HR 0.731 and held-out gain −0.001049 nats/start. HR stays below 1 under every deletion (0.555–0.774). Only 2015-03-02 reverses the pooled gain sign: without it the gain is +0.009254. Our reading is unchanged. The shortage is stable, and the forecast gain depends on one date and on how local the comparison is.
+- **Audio check of cue/return pairs** (@abarsegov). Both calls could be placed in the S07 audio for 4 of the 135 cue-positive starts, all on sw061b. Two pairs had enough clicks, and their channel delays differed by 0–1 samples. Similar delays can come from different whales, and none of the four tests the IPI-near subset. The source question (misassigned wearer calls vs similar-sized companions) stays open.
+
 ## Limits
 
 - **Reused recordings.** These tags have been studied many times, including by #104 and
