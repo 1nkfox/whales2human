@@ -74,7 +74,7 @@ def cases(tags, a, b, guard, masked, details):
         if details:
             print("case", guard, int(masked), b, br[i], ar[j], cr[k], block,
                   *ages, int(az[j]), int(bz[i-1]), int(last < prev), y, *pred, *err)
-        yield b, block, bool(bz[i-1]), last < prev, bool(az[j]), err
+        yield b, block, bool(bz[i-1]), last < prev, bool(az[j]), int(br[i]), err
     print(b, dict(counts))
 
 
@@ -101,9 +101,25 @@ def report(tags, guard, masked, details):
         for value in (False, True):
             subset = [r for r in rows if r[idx] == value]
             print(name, value, len(subset), score(subset))
+    omissions = []
     for block in sorted({r[1] for r in rows}):
         subset = [r for r in rows if r[1] != block]
-        print("omit", block, len(subset), balanced(subset))
+        s = balanced(subset)
+        omissions.append([s[0]-x for x in s[1:]])
+        print("omit", block, len(subset), s)
+    print("ranges", len(omissions), [(min(c), max(c)) for c in zip(*omissions)])
+    return {(r[0], r[5]): r for r in rows}
+
+
+def intersect(now, older):
+    common = now.keys() & older.keys()
+    flipped = {k for k in common if now[k][4] != older[k][4]}
+    for label, table in (("latest", now), ("older", older)):
+        for group, keys in (("common", common), ("flip", flipped),
+                            ("only", table.keys()-common)):
+            subset = [table[k] for k in sorted(keys)]
+            print(label, group, len(keys), dict(Counter(r[0] for r in subset)),
+                  balanced(subset), "pooled A-C total", sum(r[-1][0]-r[-1][1] for r in subset))
 
 
 if __name__ == "__main__":
@@ -112,5 +128,7 @@ if __name__ == "__main__":
     parser.add_argument("--rows", action="store_true")
     args = parser.parse_args()
     data = load(args.file)
-    for lag, mask in ((0, True), (1, True), (0, False)):
-        report(data, lag, mask, args.rows)
+    latest = report(data, 0, True, args.rows)
+    older = report(data, 1, True, args.rows)
+    report(data, 0, False, args.rows)
+    intersect(latest, older)
