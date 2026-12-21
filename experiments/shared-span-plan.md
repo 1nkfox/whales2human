@@ -75,3 +75,15 @@ range. Report exact zero-drift alternatives and sensitivity to
 report the weakest bound. No selection among these checks.
 Verify matches and bounds with a second implementation. Never
 assume tag membership identifies a source or implies hearing.
+
+## Control transcription correction, 21 December 2026
+
+Two source checks caught a transcription error. I read the 248a
+time as 04:33:46. The checked S164F Table 3.8 reads 04:33:54 and
+06:23:40 UTC, giving **6586 s**. The first script had already run
+when I received the checks. I have not inspected its output. Preserve
+6594 s, its logged hour convention and the original verdict. Repeat
+the identical test with the 248a time and the 248 offset corrected
+together. Label the second verdict separately. No change to 241,
+lags, thresholds or exclusions. Treat either failure of a control
+as a reason to examine the dependence on the search window.
