@@ -182,3 +182,11 @@ More stable directions should give longer means. This checks internal
 consistency only. On 103a also move both outcome windows by one
 sample each way, without changing any decisions. These diagnostics
 come after all scores and never select cases, adjust clocks or refit.
+
+Both channels favored the planned convention in all 13 files.
+The first local diagnostic labelled the input multiplier ambiguously.
+The matrix already negates pitch. The published check prints the
+planned convention first. A separate direct ZYX check put the median
+normalized Aw vector error from vertical below 1e−6 on each tag
+(sampling every 200th point). Line 3115 kept its window order at
+±1 sample. No scoring change.

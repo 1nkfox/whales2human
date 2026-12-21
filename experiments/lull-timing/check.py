@@ -34,13 +34,32 @@ def vote(a, b):
     return 1. if a < b else .5 if a == b else 0.
 
 
+def orientation(data, tag, step):
+    # Compare directional stability under the two pitch conventions (#453).
+    end = STOP.get(tag)
+    take = slice(0, None if end is None else end*step//2, step)
+    hpr = np.column_stack([data[key][take] for key in ("head", "pitch", "roll")])
+    lengths = []
+    for k in ("Aw", "Mw"):
+        v = data[k][take]
+        use = (np.isfinite(hpr).all(axis=1) & np.isfinite(v).all(axis=1)
+               & (np.linalg.norm(v, axis=1) > 0))
+        unit = v[use] / np.linalg.norm(v[use], axis=1)[:, None]
+        for multiplier in (1, -1):  # matrix(h,p,r) already uses Ry(-p).
+            frames = np.array([matrix(h, multiplier*p, r) for h, p, r in hpr[use]])
+            lengths.append(np.linalg.norm(np.einsum("ijk,ik->j", frames, unit)/len(unit)))
+    print(tag, "Aw then Mw (planned, reversed)", *np.round(lengths, 6))
+
+
 def rebuild(catalog, tag, path):
     rows = sorted((int(T*Fraction(d["TsTo"])), i, d) for i, d in catalog
                   if d["REC"][2:6] == tag)
     times = [t for t, _, _ in rows]
     own = np.array([int(d["Whale"]) == 1 for _, _, d in rows])
-    data = loadmat(path, squeeze_me=True, variable_names=["p", "head", "pitch", "roll", "fs"])
+    fields = ["p", "head", "pitch", "roll", "fs", "Aw", "Mw"]
+    data = loadmat(path, squeeze_me=True, variable_names=fields)
     hz2 = round(2*data["fs"])
+    orientation(data, tag, hz2)
     trace = np.stack([data[key] for key in ("head", "pitch", "roll", "p")])
     if tag in STOP:
         trace = trace[:, :STOP[tag]*hz2//2]
@@ -83,6 +102,10 @@ def rebuild(catalog, tag, path):
         if tick(b+3*T) >= trace.shape[1] or not np.isfinite(trace[:, tick(b):tick(b+3*T)+1]).all():
             continue
         angles = turns([tick(b+j*T) for j in range(-6, 4)])
+        if tag == "103a":
+            for shift in (-1, 0, 1):
+                left_angle, _, right_angle = turns([tick(b+j*T)+shift for j in range(4)])
+                print("offset in samples", line, shift, left_angle, right_angle)
         earlier = own[bisect_left(times, a-10*T):left]
         depth = trace[3, tick(b)]
         x = [depth, trace[1, tick(b)], depth-trace[3, tick(b-3*T)],
