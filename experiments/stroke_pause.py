@@ -200,6 +200,58 @@ def outcome(f, s):
     return Y, R
 
 
+def period_at_index(k, s):
+    """Exact median stroke interval from marks in samples (k - 30 fs, k], or None
+    with fewer than four marks. Uses only samples <= k."""
+    fs, up = s["fs"], s["up"]
+    w30 = int(HIST * fs)
+    marks = up[np.searchsorted(up, k - w30, "right"):np.searchsorted(up, k, "right")]
+    if len(marks) < 4:
+        return None
+    iv = sorted(Fraction(int(b - a)) / fs for a, b in zip(marks[:-1], marks[1:]))
+    h = len(iv) // 2
+    return iv[h] if len(iv) % 2 else (iv[h - 1] + iv[h]) / 2
+
+
+def placebo_time(start, s):
+    """Plan rule t_p = start - 1.5 P - 0.1 s with P measured at t_p itself.
+
+    P at t depends only on k = floor(t fs). We scan k forward from the
+    earliest possible placebo sample (P = 10 s) and return the first t_p
+    with floor(t_p fs) = k and 3 <= P(k) <= 10 s, so that the choice of
+    t_p uses no sample after t_p. Returns None if no such t_p exists.
+    (Post hoc implementation of the plan's self-referential rule; review
+    of #426.) With this P the placebo outcome edge F + P/2 <= t_p + 1.5 P
+    = start - 0.1 s, so the window always closes before the coda starts."""
+    fs = s["fs"]
+    start = Fraction(start)
+    k_lo = math.floor((start - 15 - Fraction(1, 10)) * fs)
+    k_hi = math.floor((start - Fraction(46, 10)) * fs)
+    for k in range(max(k_lo, 0), k_hi + 1):
+        P = period_at_index(k, s)
+        if P is None or not 3 <= P <= 10:
+            continue
+        tp = start - Fraction(3, 2) * P - Fraction(1, 10)
+        if math.floor(tp * fs) == k:
+            return tp
+    return None
+
+
+def placebo_case(r, f_cue, s, tr, flagged, rule="local"):
+    """Placebo for cue row r. rule 'local' (plan: P at t_p) or 'cue_end'
+    (earlier version: P measured at the cue end, kept as a sensitivity)."""
+    if rule == "local":
+        tp = placebo_time(r["start"], s)
+        if tp is None:
+            return "no placebo-local timing", None, None
+    else:
+        tp = r["start"] - Fraction(3, 2) * f_cue["Pq"] - Fraction(1, 10)
+    pr, pf = evaluate(tp, "placebo", s, tr, flagged)
+    if pr is None and pf["Fq"] + pf["Pq"] / 2 >= r["start"]:
+        pr = "placebo window overlaps cue"
+    return pr, pf, tp
+
+
 class TagRows(list):
     """Rows of one tag sorted by start, with a start index for windowing."""
 
@@ -318,12 +370,12 @@ def build(root, hashes, rows, tagdate, flagged, restrict_spans=False):
             cue_count[tag]["retained"] += 1
             f.update(tag=tag, date=date, cue=1, line=r["line"], rec=r["rec"])
             cases.append(f)
-            tp = r["start"] - Fraction(3, 2) * f["Pq"] - Fraction(1, 10)
-            pr, pf = evaluate(tp, "placebo", s, tr, flagged)
-            if pr is None and pf["Fq"] + pf["Pq"] / 2 >= r["start"]:
-                pr = "placebo window overlaps cue"
-            placebo.append(dict(line=r["line"], date=date, tag=tag, Y=f["Y"],
-                                reason=pr, Yp=None if pr else pf["Y"]))
+            pl = dict(line=r["line"], date=date, tag=tag, Y=f["Y"])
+            for rule, key in (("local", ""), ("cue_end", "_old")):
+                pr, pf, tp = placebo_case(r, f, s, tr, flagged, rule)
+                pl.update({"reason" + key: pr, "Yp" + key: None if pr else pf["Y"],
+                           "tp" + key: tp})
+            placebo.append(pl)
         spans = defaultdict(list)
         for r in tr:
             if r["end"] is not None:
@@ -522,6 +574,55 @@ def synthetic(beta, seed):
     return cases
 
 
+CROSSING_TRAIN = (100, 150, 199, 249, 297, 343, 387, 434, 484, 537, 582, 627, 678, 725,
+                  774, 854, 930, 1002, 1084, 1162, 1235, 1307, 1384, 1460, 1540, 1622,
+                  1701, 1774, 1843)   # sample indexes at 10 Hz; period ~4.8 s, then ~7.8 s
+
+
+def placebo_self_test(s_real, tr_real, flagged):
+    """Placebo timing uses the placebo moment's own past (review of #426)."""
+    # synthetic crossing train: the rhythm slows just before a coda at 100-101 s
+    syn = dict(fs=Fraction(10), p=np.full(2000, 100.0), pitch=np.zeros(2000),
+               y=np.full(2000, 0.1), up=np.array(CROSSING_TRAIN, dtype=np.int64))
+    row = dict(line=1, start=Fraction(100), end=Fraction(101))
+    r0, f = rhythm_state(row["end"], syn)
+    assert r0 is None
+    new = placebo_case(row, f, syn, TagRows([]), set(), "local")
+    old = placebo_case(row, f, syn, TagRows([]), set(), "cue_end")
+    assert new[0] is None and old[0] is None, (new[0], old[0])
+    k = floor_index(new[2], syn["fs"])
+    assert new[2] == row["start"] - Fraction(3, 2) * period_at_index(k, syn) - Fraction(1, 10)
+    assert new[1]["Pq"] == period_at_index(k, syn) != f["Pq"]
+    assert new[1]["Fq"] + new[1]["Pq"] / 2 < row["start"]
+    assert (new[2], new[1]["Y"]) == (Fraction(462, 5), 0), (new[2], new[1]["Y"])
+    assert (old[2], old[1]["Y"]) == (Fraction(444, 5), 1), (old[2], old[1]["Y"])
+    # real tag: t_p is a fixed point and does not depend on samples after t_p
+    rng = np.random.default_rng(2)
+    n = 0
+    for r in [r for r in tr_real if r["focal"] == 0 and r["end"]][:80]:
+        tp = placebo_time(r["start"], s_real)
+        if tp is None:
+            continue
+        k = floor_index(tp, s_real["fs"])
+        assert tp == r["start"] - Fraction(3, 2) * period_at_index(k, s_real) - Fraction(1, 10)
+        s2 = dict(s_real)
+        q2 = s_real["pitch"].copy()
+        q2[k + 1:] = rng.normal(0, 3, len(q2) - k - 1)
+        s2.update(pitch=q2, y=stroke_signal(q2, s_real["fs"]))
+        s2["up"] = crossings(s2["y"])
+        assert placebo_time(r["start"], s2) == tp, r["line"]
+        e1 = evaluate(tp, "placebo", s_real, tr_real, flagged)
+        e2 = evaluate(tp, "placebo", s2, tr_real, flagged)
+        if e1[0] is None or e2[0] is None:
+            for key in FEATURES[:-1] + ("k", "P", "F"):
+                assert e1[1] is not None and e2[1] is not None and e1[1][key] == e2[1][key]
+        n += 1
+    assert n >= 10, n
+    print(f"placebo self-test passed: synthetic crossing train t_p {float(new[2]):.1f} s "
+          f"(placebo-local P) vs {float(old[2]):.1f} s (cue-end P), label 0 vs 1; "
+          f"{n} real placebo times unchanged after overwriting later samples")
+
+
 def self_test(root, hashes, rows, flagged):
     # floor indexing
     for fs in (Fraction(10), Fraction(25, 2)):
@@ -574,6 +675,7 @@ def self_test(root, hashes, rows, flagged):
     assert reason is not None
     if rhythm_state(cue["end"], s)[0] is None:
         assert reason in ("duplicate in history", "wearer calling", "coda end unknown")
+    placebo_self_test(s, tr, flagged)
     # synthetic direction tests
     dates = [f"d{i}" for i in range(6)]
     fwd, _ = verdict(synthetic(1.5, 3), dates, 200)
@@ -713,15 +815,31 @@ def main():
         print(f"  later dates mean gain {np.mean([x['gain'] for x in tr.values()]):+.10f}, "
               f"positive {sum(x['gain'] > 0 for x in tr.values())}/{len(tr)}, "
               f"MH RD {mh_rd(later):+.4f}")
-    pc = Counter(p["reason"] or "scored" for p in placebo)
-    sc = [p for p in placebo if p["reason"] is None and p["date"] in DEV_DATES]
-    print(f"  pre-coda placebo (all dates): {dict(pc)}")
-    if sc:
-        a = sum(p["Y"] for p in sc)
-        b = sum(p["Yp"] for p in sc)
-        both = Counter((p["Y"], p["Yp"]) for p in sc)
-        print(f"  development placebo pairs {len(sc)}: delayed at cue {a}, before coda {b}; "
-              f"discordant cue-only {both[(1, 0)]}, before-only {both[(0, 1)]}")
+    for key, label in (("", "pre-coda placebo, P measured at the placebo moment (plan rule)"),
+                       ("_old", "earlier version, P measured at the cue end (sensitivity)")):
+        pc = Counter(p["reason" + key] or "scored" for p in placebo)
+        sc = [p for p in placebo if p["reason" + key] is None and p["date"] in DEV_DATES]
+        print(f"  {label}, all dates: {dict(pc)}")
+        if sc:
+            a = sum(p["Y"] for p in sc)
+            b = sum(p["Yp" + key] for p in sc)
+            both = Counter((p["Y"], p["Yp" + key]) for p in sc)
+            print(f"    development placebo pairs {len(sc)}: delayed at cue {a}, before coda {b}; "
+                  f"discordant cue-only {both[(1, 0)]}, before-only {both[(0, 1)]}, "
+                  f"both {both[(1, 1)]}, neither {both[(0, 0)]}")
+    for label, group in (("all dates", placebo),
+                         ("development", [p for p in placebo if p["date"] in DEV_DATES])):
+        same = [p for p in group if p["reason"] is None and p["reason_old"] is None]
+        print(f"  placebo rule change, {label}: scored under both {len(same)} (identical t_p "
+              f"{sum(p['tp'] == p['tp_old'] for p in same)}, label changed "
+              f"{sum(p['Yp'] != p['Yp_old'] for p in same)}); only plan rule "
+              f"{sum(p['reason'] is None and p['reason_old'] is not None for p in group)}; "
+              f"only earlier rule {sum(p['reason'] is not None and p['reason_old'] is None for p in group)}")
+        for p in same:
+            if p["Yp"] != p["Yp_old"]:
+                print(f"    label changed: {p['tag']} S19A line {p['line']} cue Y {p['Y']}, "
+                      f"before coda {p['Yp_old']} -> {p['Yp']} (t_p {float(p['tp_old']):.2f} -> "
+                      f"{float(p['tp']):.2f} s)")
     print("  mean capped residual R (stroke time minus forecast, cycles), development:")
     for lab, val in (("cues", 1), ("controls", 0)):
         r = [c["R"] for c in dev if c["cue"] == val]

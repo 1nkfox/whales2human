@@ -6,9 +6,11 @@ own medians and Newton solver in plain Python. SciPy is used only to read
 the MAT files and to obtain the same Butterworth coefficients.
 
     python -I experiments/stroke_pause_check.py "$D" [--cases FILE] [--compare FILE]
+    python -I experiments/stroke_pause_check.py --test    # synthetic self-tests
 
 Reproduces every case label, the leave-one-date-out gains, the MH risk
-difference, the dominant-date refit and the later-date scores. The random
+difference, the dominant-date refit, the later-date scores and the pre-coda
+placebo pairs (both timing rules). The random
 procedures (bootstrap, permutation) are not repeated.
 """
 import csv
@@ -198,6 +200,27 @@ def state(t, T):
                   "phase": float((t - cq) / Pq)}
 
 
+def period_k(k, T):
+    """Median interval (exact) of marks in samples (k - 30 fs, k]; None below four marks."""
+    mk = list(T.up_window(k - int(30 * T.fs), k))
+    if len(mk) < 4:
+        return None
+    return median([Fraction(mk[i + 1] - mk[i]) / T.fs for i in range(len(mk) - 1)])
+
+
+def placebo_moment(st, T):
+    """Earliest t_p = st - 1.5 P(t_p) - 0.1 with 3 <= P(t_p) <= 10, P read at t_p."""
+    k = math.floor((st - Fraction(151, 10)) * T.fs)
+    while k <= math.floor((st - Fraction(23, 5)) * T.fs):
+        P = period_k(k, T) if k >= 0 else None
+        if P is not None and 3 <= P <= 10:
+            tp = st - P * 3 / 2 - Fraction(1, 10)
+            if math.floor(tp * T.fs) == k:
+                return tp
+        k += 1
+    return None
+
+
 def marks_context(t, rows, flags, cue):
     w = un = dh = near = False
     n30 = 0
@@ -259,6 +282,7 @@ def cohort(root, pins, rows, tdate, flags):
     for r in rows:
         bytag[r["tag"]].append(r)
     cases = []
+    placebos = []
     tally = Counter()
     for tag in sorted(bytag):
         tr = bytag[tag]
@@ -290,6 +314,18 @@ def cohort(root, pins, rows, tdate, flags):
             tally["cue: retained"] += 1
             f.update(tag=tag, date=tdate[tag], cue=1, line=r["ln"])
             cases.append(f)
+            pl = {"date": tdate[tag], "Y": f["Y"]}
+            for key, tp in (("", placebo_moment(r["st"], T)),
+                            ("_old", r["st"] - f["Pq"] * 3 / 2 - Fraction(1, 10))):
+                if tp is None:
+                    why_p, g = "no placebo-local timing", None
+                else:
+                    why_p, g = judge(tp, "placebo", T, tr, flags)
+                    if why_p is None and g["Fq"] + g["Pq"] / 2 >= r["st"]:
+                        why_p = "placebo window overlaps cue"
+                pl["why" + key] = why_p
+                pl["Yp" + key] = None if why_p else g["Y"]
+            placebos.append(pl)
         j = 0
         while Fraction(10 * j) * T.fs <= len(T.p) - 1:
             why, f = judge(Fraction(10 * j), "control", T, tr, flags)
@@ -301,7 +337,7 @@ def cohort(root, pins, rows, tdate, flags):
             f.update(tag=tag, date=tdate[tag], cue=0, line=0)
             cases.append(f)
         print("  checked", tag, file=sys.stderr)
-    return cases, tally
+    return cases, tally, placebos
 
 
 # ---------------------------------------------------------------- plain-Python model
@@ -403,14 +439,43 @@ def mh(cases):
     return num / den
 
 
+def synthetic_tag(marks, n=2000):
+    T = object.__new__(Tag)
+    T.fs, T.p, T.q, T.y, T.up = Fraction(10), [100.0] * n, [0.0] * n, [0.1] * n, list(marks)
+    return T
+
+
+def self_test():
+    # crossing train: ~4.8 s strokes slowing to ~7.8 s just before a coda at 100-101 s
+    marks = [100, 150, 199, 249, 297, 343, 387, 434, 484, 537, 582, 627, 678, 725, 774, 854,
+             930, 1002, 1084, 1162, 1235, 1307, 1384, 1460, 1540, 1622, 1701, 1774, 1843]
+    T = synthetic_tag(marks)
+    why, f = judge(Fraction(101), "cue", T, [], set())
+    assert why is None
+    tp = placebo_moment(Fraction(100), T)
+    assert tp == 100 - period_k(math.floor(tp * T.fs), T) * 3 / 2 - Fraction(1, 10)
+    _, g = judge(tp, "placebo", T, [], set())
+    _, g_old = judge(100 - f["Pq"] * 3 / 2 - Fraction(1, 10), "placebo", T, [], set())
+    assert g["Fq"] + g["Pq"] / 2 < 100
+    assert (float(tp), g["Y"], g_old["Y"]) == (92.4, 0, 1), (tp, g["Y"], g_old["Y"])
+    # later marks cannot move t_p
+    T2 = synthetic_tag([m for m in marks if m <= math.floor(tp * 10)] + [930, 931, 1500])
+    assert placebo_moment(Fraction(100), T2) == tp
+    print("checker self-test passed: placebo t_p 92.4 s from its own past (label 0), "
+          "cue-end rule 88.8 s (label 1); t_p unchanged after replacing later marks")
+
+
 def main():
+    if "--test" in sys.argv:
+        self_test()
+        return
     root = Path(sys.argv[1])
     out = sys.argv[sys.argv.index("--cases") + 1] if "--cases" in sys.argv else None
     cmp_ = sys.argv[sys.argv.index("--compare") + 1] if "--compare" in sys.argv else None
     pins = read_inputs(root)
     rows, tdate = codas(root)
     flags = duplicates(rows)
-    cases, tally = cohort(root, pins, rows, tdate, flags)
+    cases, tally, placebos = cohort(root, pins, rows, tdate, flags)
     print("duplicate-flagged rows", len(flags))
     for k in sorted(tally):
         print(f"  {k}: {tally[k]}")
@@ -450,6 +515,12 @@ def main():
     df = score([c for c in dev if c["date"] != dom], set(rest), rest)
     print(f"dominant {dom} dropped: mean gain {sum(v['gain'] for v in df.values()) / len(df):+.10f}, "
           f"coefs " + " ".join(f"{v['coef']:+.6f}" for v in df.values()))
+    for key, lab in (("", "placebo P at the placebo moment"), ("_old", "earlier version, P at cue end")):
+        sc = [p for p in placebos if p["why" + key] is None and p["date"] in DEV]
+        pairs = Counter((p["Y"], p["Yp" + key]) for p in sc)
+        print(f"{lab}: reasons {dict(sorted(Counter(p['why' + key] or 'scored' for p in placebos).items()))}; "
+              f"development pairs {len(sc)}, cue-only {pairs[(1, 0)]}, before-only {pairs[(0, 1)]}, "
+              f"both {pairs[(1, 1)]}")
     later = sorted({c["date"] for c in cases} - DEV)
     tf = score(cases, set(dates), later)
     for d, v in tf.items():

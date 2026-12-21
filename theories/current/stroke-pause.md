@@ -122,10 +122,14 @@ None of these was followed by a delayed stroke.
 
 - **Before the coda.** For 59 development cues we measured the same
   listener again, starting 1.5 cycles + 0.1 s before the coda's first
-  click. That second check ends before the coda begins. Delays occurred at
+  click, with the cycle measured at that earlier moment from its own past
+  ([corrected after review](#correction-placebo-timing-from-the-placebo-moment)).
+  That second check ends before the coda begins. Delays occurred at
   8 cues only, before the coda only at 3, both at 0. This is consistent
   with a coda-locked effect. It is too small to separate one from an
-  ascent that began between the two moments.
+  ascent that began between the two moments. *Earlier version* (cycle
+  measured at the coda's end): also 59 pairs, 8 cue-only, 3 before-only,
+  0 both, but 4 of the 59 pairs were different cues.
 - **Timing residual.** On average, the next stroke came 0.092 cycles later
   than forecast after cues (median 0.042) and 0.005 cycles later at
   controls (median −0.013). Residuals are capped at −0.5 and +2 cycles.
@@ -239,6 +243,46 @@ changes only the labelled secondary.
   Every development count, fold gain, permutation p, placebo and
   annotated-span number is identical to the earlier run. The verdict stays
   **inconclusive**.
+
+## Correction: placebo timing from the placebo moment
+
+In review of [#426](https://github.com/DenisSergeevitch/whales2human/pull/426),
+an automated reviewer noted that the pre-coda placebo time used the stroke
+period P measured at the **coda's end**. The [plan](../../experiments/stroke-pause-plan.md)
+says P is measured at the placebo moment t_p itself. The period at the coda's
+end includes strokes made during and just before the coda, so the placebo
+moment depended on later behaviour. The plan is unchanged; this section records
+the deviation and its fix.
+
+- **New rule (post hoc implementation of the plan's wording).** P at t
+  depends only on k = floor(t × fs). Both scripts scan k forward from the
+  earliest possible placebo sample (P = 10 s) and take the first t_p =
+  coda start − 1.5 P(t_p) − 0.1 s whose own sample is k and whose P is
+  3–10 s. P(t_p) uses marks at or before t_p only, and the choice of t_p
+  uses no sample after t_p. With P read at t_p, the placebo outcome closes
+  by coda start − 0.1 s, so the "window overlaps cue" exclusion can no
+  longer occur. When no such t_p exists, the cue abstains as "no
+  placebo-local timing". The old rule is kept as a labelled sensitivity.
+- **Self-tests.** On a synthetic stroke train that slows just before a
+  coda, the new rule places the placebo at 92.4 s and finds no delay,
+  while the cue-end rule places it at 88.8 s and finds a delay. On real
+  placebo moments, overwriting every sample after t_p does not move t_p
+  or change any placebo feature.
+- **Recount (both scripts agree).** All dates: 89 placebo moments scored
+  (earlier version 89). Abstentions: 24 irregular rhythm (26), 15 no
+  placebo-local timing (new reason), 5 wearer calling (6), 2 weak rhythm,
+  1 rhythm already interrupted (0), 1 duplicate in history, 1 shallow,
+  0 no rhythm (8), 0 window overlaps cue (5). 83 moments are scored under
+  both rules; 17 have the same t_p, and 1 label changed (`sw103a`, S19A
+  line 3159, a later date: delayed before the coda under the old rule, not
+  delayed under the new one).
+- **Development pairs.** 59 (earlier version 59): 55 shared, 4 entered
+  (`sw061b` line 762, `sw085a` 1828, `sw090b` 2383, `sw114b` 3404) and 4
+  left (`sw061b` 701 and 718, `sw106b` 3392, `sw114b` 3422). No shared
+  pair changed its label. Delayed at the cue only 8, before the coda only
+  3, both 0, neither 48. These are the same totals as before.
+- **Verdict unchanged.** The placebo is a secondary check. No primary
+  number changed, and the verdict stays **inconclusive**.
 
 ## Next test
 
