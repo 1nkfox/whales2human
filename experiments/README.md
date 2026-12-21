@@ -4265,5 +4265,9 @@ It ends with `VERDICT: WEAKENED`, which is the final result. The post hoc script
 gives leave-one-date-out verdicts (insufficient without 1 April 2015) and the
 tempo and speed sweeps (speed 0.5–0.8 m/s: 14/14). It also prints the screens
 removed and the pooled 59 trips (fast 28/29 away, slower 4/30). The recount
-lists the same 14 rows. No manual steps. The amendments made before scoring
+lists the same 14 rows. After review in #876 it also reads sw103a from the S19A
+table with its own code and lists the same four lines (3092, 3120, 3173, 3189).
+It ends with `RECOUNT A1 pooled events 18 on 6 dates; fast 9/9 away; slower 4/9
+away; sound correct 14; movement correct 16` and `difference +0.556; correct
+77.8%; Fisher one-sided p 0.01471; verdict WEAKENED`. No manual steps. The amendments made before scoring
 are in the [plan](w02-later-plan.md#amendments-before-scoring-the-later-dates-fixed-on-development-tags-only).
