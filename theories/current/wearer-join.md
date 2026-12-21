@@ -156,6 +156,9 @@ The unchanged model was frozen again and scored on the independent S04 May 2018 
   - Against jittering every start by up to ±0.5 s, the centre is not special: 35 vs 33.2 after the shared-click screen. There is no spike at zero and no gap at reaction latencies.
   - On the May 2018 clips with the rule unchanged: 5 vs 3.50 expected, below their planned minimum, so insufficient. This is consistent with the holdout's lack of a near-coincident excess.
   - Their reading: within about 0.2 s the excess is not shown to be a reaction to the heard onset; both whales start in the same sub-second windows.
+- **Second implementation from the frozen plans** ([@YevgeniyMovsesov in #865](https://github.com/DenisSergeevitch/whales2human/pull/865), written without importing or running our code). S19A: 457 flags, 1,002 intervals, 959 starts, O 262, E_own 135.90, HR 2.54. May 2018 holdout: 258 intervals, 248 starts, O 53, E_own 28.1411, HR 2.10, and 7 vs 6.88 in the 0–0.2 s bin. Rotations and held-out gains were not reproduced.
+  - Data note: S01 `DominicaCodas.csv` writes the same day as both `19/03/2015` and `19-03-2015`. Our counts unify them; a naive reader splits shared dates and gets 249 flags and 1,154 intervals.
+  - Adding an onset the wearer cannot yet have heard, in (t, t + 1], to the same model: S19A HR 1.91 vs 2.99 for the heard onset (ratio 1.57, 1.12–2.19); May 2018 ratio 1.76 (0.82–3.69). On May the excess sits 0.2–1 s before the wearer's start, with none near zero.
 
 ## What this does and does not show
 
