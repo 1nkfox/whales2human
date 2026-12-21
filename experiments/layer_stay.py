@@ -15,6 +15,8 @@ from scipy.special import expit
 SHA = "aba021b76f73f759ac98bc435e85faaca4320812a3526502917365b6cbdbd7b8"
 PAIRS = {1: ("241a", "241b"), 3: ("244a", "245a"),
          8: ("255b", "255c"), 9: ("259a", "259b")}
+EARLIER_SHA = "966fe64865e55ed970cfd2e1cc54f271b9daa00dc8ae6b5764fcb9c5e06860bb"
+EARLIER = {199: ("199a", "199b", "199c"), 182: ("182a", "182b"), 186: ("186a", "186b")}
 STEP = np.log(1.5)
 BAND = 75
 
@@ -41,18 +43,24 @@ class Track:
                 self.strokes[i-1], self.strokes[i-5:i].mean()]
 
 
-def read(path):
-    if hashlib.sha256(path.read_bytes()).hexdigest() != SHA:
-        raise ValueError("Unexpected S160W digest")
+def read(path, earlier=False):
+    if hashlib.sha256(path.read_bytes()).hexdigest() != (EARLIER_SHA if earlier else SHA):
+        raise ValueError("Unexpected input digest")
     with warnings.catch_warnings():
         warnings.filterwarnings("ignore", 'Missing constructor for R class "POSIX')
         obj = rdata.read_rda(path)
     m = obj["mtab"]
-    m["base"] = obj["fitBool_baseline"]
+    if earlier:
+        m = m.rename(columns={"Tag_ID": "ind", "Start_UTC": "datetime", "fl_rate": "fluken"})
+        m["base"] = m.Session == "Baseline"
+        m["BUZZ_pres"] = np.sign(m.nBUZZ)
+    else:
+        m["base"] = obj["fitBool_baseline"]
     tracks = {}
-    for pair in PAIRS.values():
+    for group, pair in (EARLIER if earlier else PAIRS).items():
+        prefix = ("sw05_" if group == 199 else "sw17_") if earlier else "sw19_"
         for name in pair:
-            g = m[m.ind == "sw19_" + name]
+            g = m[m.ind == prefix + name]
             raw = g.datetime.to_numpy(float) * 10
             t = np.rint(raw).astype(np.int64)
             if (not len(t) or not np.all(abs(raw-t) < 1e-4)
@@ -65,11 +73,11 @@ def read(path):
     return tracks
 
 
-def opportunities(tracks, offset=0, reflect=False):
+def opportunities(tracks, offset=0, reflect=False, groups=PAIRS, report=True):
     records = []
-    for group, pair in PAIRS.items():
+    for group, pair in groups.items():
         counts = Counter()
-        for a, b in (pair, pair[::-1]):
+        for a, b in zip(pair, pair[1:] + pair[:1]):
             A, B = tracks[a], tracks[b]
             for i, t in enumerate(B.time):
                 if not B.covered(i):
@@ -108,7 +116,7 @@ def opportunities(tracks, offset=0, reflect=False):
                                     time=t, X=x))
                 counts["kept"] += 1
         assert sum(counts.values()) == sum(len(tracks[n].row) for n in pair)
-        if not offset and not reflect:
+        if report and not offset and not reflect:
             print("experiment", group, "total", sum(counts.values()), dict(counts))
     return pd.DataFrame(records)
 
@@ -137,12 +145,17 @@ def loss(score, y):
     return np.logaddexp(0, score) - score*y
 
 
-def predict(df):
+def predict(df, training=None):
     x = np.stack(df.pop("X"))
-    for group in df.group.unique():
-        test = df.group.to_numpy() == group
+    for group in df.group.unique() if training is None else [None]:
+        if training is None:
+            test = df.group.to_numpy() == group
+            train, labels = x[~test], df[~test]
+        else:
+            test = np.ones(len(df), dtype=bool)
+            train, labels = np.stack(training.X), training
         for label, column in [("stay", "score"), ("mark", "expected")]:
-            df.loc[test, column] = logits(x[~test], df[label].to_numpy()[~test], x[test])
+            df.loc[test, column] = logits(train, labels[label].to_numpy(), x[test])
     df["p"] = expit(df.score)
     df["q"] = expit(df.expected)
     df["residual"] = df.mark - df.q
@@ -183,10 +196,19 @@ def rotations(df):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("file", type=Path)
+    parser.add_argument("--earlier", type=Path, help="fit on 2019 and score S148M instead")
     parser.add_argument("--details", action="store_true")
     args = parser.parse_args()
     tracks = read(args.file)
-    df = predict(opportunities(tracks))
+    earlier = read(args.earlier, True) if args.earlier else None
+
+    def score(offset=0, reflect=False):
+        later = opportunities(tracks, offset, reflect, report=earlier is None)
+        if earlier is None:
+            return predict(later)
+        return predict(opportunities(earlier, offset, reflect, EARLIER), training=later)
+
+    df = score()
     print("lag seconds", sorted(df.lag.unique().tolist()))
     supported = 0
     for group, g in df.groupby("group"):
@@ -218,9 +240,9 @@ def main():
             last[row.B] = row.time
             keep.append(row.Index)
     summary("nonoverlap", df.loc[keep])
-    summary("reflected", predict(opportunities(tracks, reflect=True)))
+    summary("reflected", score(reflect=True))
     for offset in (-20, 20):
-        summary(f"clock {offset:+d}s", predict(opportunities(tracks, offset)))
+        summary(f"clock {offset:+d}s", score(offset))
     if args.details:
         columns = "group A a_row B b_row lag mark stay prior p q updated delta1 delta2"
         print(df[columns.split()].to_csv(index=False, lineterminator="\n"), end="")
