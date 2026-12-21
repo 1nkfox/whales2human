@@ -38,4 +38,3 @@ substitution. Require ≥1% gain over all, positive omissions and lower
 Otherwise open. Sparse data already preclude confirmation. The aim
 is to find out how many usable events these views add. No inference
 of hearing or intention. Prior results stand.
-EOF;wc -c {audio,minority,repeat}/plan.md;df -h .;date -u
