@@ -91,3 +91,12 @@ least speed allowance that admits one. Independently check the
 count by direct time differences and a second distance formula.
 Any surviving window leaves arrival open. A zero is conditional
 on these allowances. Neither outcome assigns the clicks.
+
+With start positions zero forward windows fit. With minute positions
+and 60 s of extra motion one did. Identify it by pulse times.
+Recheck all 20 pulses, retaining a common delay. Compare with
+B's own buzzes. A minute position that applies somewhere within
+its bin need not be 60 s farther from a pulse than the bin start.
+Repeat using the farther of the two bin edges as the maximum age.
+Keep 2 s extra per tag and all other bounds. Distinguish uncertainty
+within the minute from uncertainty by ±60 s around its start.
