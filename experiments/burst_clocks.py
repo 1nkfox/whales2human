@@ -122,7 +122,7 @@ def inputs(b,t,i,horizon=8*S):
     def times(v,lo,hi):
         return min(5,after(v,t-lo)-after(v,t-hi))
     feats = [1]+[0]*14
-    feats[1+min(13,2*(age-S)//S)] = 1
+    feats[1+min(13,int(2*(age-S)//S))] = 1
     feats += [min(10*S,gap)/(10*S),int(i>0 and abs(age-gap)<=S//2),times(a,0,8*S)]
     mid = times(b.other_clicks,D,4*D)
     clicks = [times(b.own_clicks,0,D),times(b.own_clicks,D,4*D),
