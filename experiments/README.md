@@ -4259,3 +4259,32 @@ table lists the A and B row names (ar and br), lag in seconds, start
 indicator, earlier high, non-increasing last stroke count flag, target,
 probabilities, cue propensity q and gain. The checker should match 1,494
 rows and bound savings near .002652. Omit --cases for summaries only.
+
+## Stroke transfer
+
+[Failed transfer](../theories/failed/stroke-transfer.md) ·
+[Frozen plan](stroke-transfer-plan.md) · [2019 direction check](../theories/current/stroke-high.md#direction-check-after-review).
+
+Run the [stroke highs commands](#stroke-highs) above with --cases. Keep the
+same shell, D, P and f. Add [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+from Isojunno and the 3S teams. No manual joins or sensor files are needed.
+
+```sh
+g=Manuscript_mtab_etab.Rd
+curl -fLsS --retry 2 "https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/$g" -o "$D/$g"
+"$P" -I -m pip install scipy==1.17.0
+"$P" -I experiments/stroke_transfer.py "$D/$f" "$D/$g" --cases > "$D/transfer.txt"
+"$P" -I experiments/stroke_refit.py "$D/$f" "$D/$g" "$D/scores.txt" "$D/transfer.txt"
+```
+
+[Transfer](stroke_transfer.py) checks both hashes, audits 2019, prints
+the primary and reverse-cycle funnels, checks 1,375 primary links forward
+from A and reports C .433585 vs F .436843. The final CSV uses the
+columns above for all primary decisions. The 'pair' field denotes an
+entire deployment group, including the 2005 trio. In the direction
+breakdowns each nested list gives [highs, decisions] for each observed
+flag in ascending order. The primary table labels both flags explicitly.
+The [BFGS check](stroke_refit.py) independently rebuilds features and
+refits C and q from row locators. Expect differences below 1e-6 for
+both archives, mean 2019 saving +.000345 without 259a as donor, and
+transfer saving −.003259. The old and new tables share no deployments.

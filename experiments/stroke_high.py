@@ -2,7 +2,7 @@
 import argparse
 from collections import Counter
 from hashlib import sha256
-from itertools import permutations, product
+from itertools import product
 from pathlib import Path
 
 import numpy as np
@@ -44,13 +44,17 @@ class Tag:
         return int(self.s[i] > max(self.s[i-3:i]))
 
 
-def select(m, offset):
+def select(m, offset, groups=PAIRS, stops=None, prefix='sw19_'):
     cases = []
-    for pair in PAIRS:
+    for pair in groups:
+        stop = (stops or {}).get(pair[0][:3], np.inf)
         count = Counter()
-        for a, b in permutations(pair):
-            A, B = (Tag(m[m.ind == 'sw19_' + name]) for name in (a, b))
+        for a, b in zip(pair, pair[1:] + pair[:1]):
+            A, B = (Tag(m[m.ind == prefix + name]) for name in (a, b))
             for i, t in enumerate(B.t):
+                if t + 60 > stop:
+                    count['past cutoff'] += 1
+                    continue
                 if not B.covered(i):
                     count['B history'] += 1
                     continue
@@ -99,17 +103,24 @@ def logits(x, target, train):
     raise RuntimeError('Fit did not converge')
 
 
-def predict(raw, *, lag=True):
-    d = raw.copy()
+def predict(raw, *, lag=True, training=None):
+    if training is None:
+        d = raw.copy()
+        folds = [(d.pair != pair).to_numpy() for pair in d.pair.unique()]
+    else:
+        d = pd.concat([training, raw], ignore_index=True)
+        folds = [np.arange(len(d)) < len(training)]
     x = np.stack(d.pop('x'))
     if not lag:
         x = x[:, :-1]
     y = d.y.to_numpy()
-    for pair in d.pair.unique():
-        train = (d.pair != pair).to_numpy()
+    for train in folds:
         d.loc[~train, 'H'] = logits(x[:, :12], y, train)
         d.loc[~train, 'C'] = logits(x, y, train)
         d.loc[~train, 'q'] = 1 / (1 + np.exp(-logits(x, d.cue.to_numpy(), train)))
+    if training is not None:
+        d = d.iloc[len(training):].copy()
+        y = d.y.to_numpy()
     d['r'] = d.cue - d.q
     d['F'] = d.C + np.log(1.5) * d.r
     d['opposite'] = d.C - np.log(1.5) * d.r
@@ -136,6 +147,12 @@ def controls(d, gains):
     print('omit one (fixed fits)', ((gains.sum() - gains) / (len(gains)-1)).to_dict())
     means = [np.mean(p) for p in product(gains, repeat=len(gains))]
     print('pair resampling', np.quantile(means, [.025, .975]))
+    rotations(d, gains)
+    print('last count did not rise')
+    summarize(d[d.flat == 1])
+
+
+def rotations(d, gains):
     rng = np.random.default_rng(241)
     null = np.zeros(1999)
     movable = mixed = 0
@@ -153,8 +170,6 @@ def controls(d, gains):
     parts = d.groupby(['pair', 'cue']).gain.sum().unstack()
     print('contributions by cue', parts.div(d.groupby('pair').size(), axis=0).to_string())
     print('direction totals', d.groupby(['pair', 'B']).gain.sum().to_string())
-    print('last count did not rise')
-    summarize(d[d.flat == 1])
 
 
 def sensitivity(primary, shifted):
