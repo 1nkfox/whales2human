@@ -92,6 +92,24 @@ or meaning. A next test needs continuous coverage and independently
 localized speakers on new dates, comparing deviations from usual
 timing learned for each call type before testing.
 
+## Sensitivity to shared returns
+
+After seeing the scores we kept one cue per return and rebuilt
+the rotation. Keeping the earliest cue raised error from 1.61063
+to 1.72971 s². Keeping the latest lowered it from 1.71331 to
+1.69116 s², but all seven slopes then ran opposite to the prediction.
+The error difference depends on which cue gets credit. Neither
+check rescues the directional forecast. A separate implementation
+using the pinned loader reproduced selection and the three primary
+scores with augmented least squares.
+
+The idea came from a brainstorming exercise on simultaneous
+interpretation. Related work examines [entry after an ending](https://github.com/DenisSergeevitch/whales2human/pull/104),
+[copying a slowdown](https://github.com/DenisSergeevitch/whales2human/pull/253)
+and [closing length on repeats](https://github.com/DenisSergeevitch/whales2human/pull/512).
+Here the comparison holds total endpoint deviation fixed and
+requires no repeat.
+
 ## Replay
 
 Save the two linked ledger versions as `S01/sperm-whale-dialogues.csv`
@@ -102,7 +120,7 @@ both hashes. Run from the repository root with Python 3.11+ and NumPy.
 ../inputs/env/bin/python -IB experiments/late_surprise.py ../inputs --all-misses
 ```
 
-Expect 42 worse forecasts and the table above. Without the flag the
+Expect 42 worse forecasts in the primary block, followed by two sensitivity runs. Without the flag the
 script prints only the largest loss per date. A separate numerical
 check solved augmented least squares with an unpenalized intercept
 and square-root-of-ten diagonal penalty rows on the same features.

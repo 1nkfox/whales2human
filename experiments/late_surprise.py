@@ -102,4 +102,21 @@ if __name__ == '__main__':
     parser.add_argument('folder', type=Path)
     parser.add_argument('--all-misses', action='store_true')
     args = parser.parse_args()
-    score(collect(data(args.folder, False)), args.all_misses)
+    rows = collect(data(args.folder, False))
+    score(rows, args.all_misses)
+
+    # Post hoc sensitivity. Freeze the original scores above. Select one cue per
+    # marked return, then rebuild the rotation on the retained rows in REC order.
+    from itertools import groupby
+    for keep in ('earliest', 'latest'):
+        chosen = {}
+        for row in rows:
+            if keep == 'latest' or row[3] not in chosen:
+                chosen[row[3]] = row
+        reduced = []
+        for _, group in groupby(chosen.values(), key=lambda row: row[:2]):
+            block = list(group)
+            for i, row in enumerate(block):
+                reduced.append((*row[:-1], block[i-1][-2]))
+        print('Post hoc sensitivity, keeping', keep, 'cue per target')
+        score(reduced, args.all_misses)
