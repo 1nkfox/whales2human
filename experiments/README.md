@@ -4229,3 +4229,75 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## T-1026 Clan dialect and movement
+
+[Result and all dates](../theories/failed/clan-pause.md) ·
+[Plan and decision log](clan-pause-plan.md) ·
+[Forecast](clan_pause.py) · [Independent check](clan_pause_check.py)
+
+Run from the checkout with Python 3.12.16. Keep downloads and the
+line-by-line replay outside it. The three tables are
+[Sharma et al.](../SOURCES.md#s01-dominica-dialogues) and
+[Assayag et al.](../SOURCES.md#s19a-retagged-deployment).
+The 13 movement files are from
+[Jacobs et al. v2](../SOURCES.md#s06-depth-and-posture).
+The scripts verify [SHA-256](inputs.sha256) including the
+[later tags](recipient-pace.sha256). Skip downloads already present.
+No movement file is needed for 133b because every focal flag is missing.
+
+```sh
+D="$HOME/whales2human-inputs/clan-pause"
+mkdir -p "$D/S01" "$D/S06"
+C=https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data
+for f in DominicaCodas.csv sperm-whale-dialogues.csv; do
+    curl -fsSL --retry 2 "$C/$f" -o "$D/S01/$f" || exit 1
+done
+curl -fsSL --retry 2 https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retag.csv"
+tags=https://elsevier.digitalcommonsdata.com/public-files/datasets/msvscjgtfp/files
+while read -r file id; do
+    curl -fsSL --retry 2 "$tags/$id/file_downloaded" -o "$D/S06/$file" || exit 1
+done <<'FILES'
+sw14_106aprh10.mat 2c31b89a-60b6-49cf-8d41-097e9b534d3e
+sw14_114bprh10.mat 389922a9-6923-407e-8d69-f834061e4108
+sw14_119bprh10.mat aee25f53-1201-420d-abaf-8125b012f5c8
+sw15_061bprh10.mat 85d44da1-2cd0-4687-88bf-d35bede7abf4
+sw15_078aprh10.mat db5224fd-a9de-4309-a43d-734e19d1a3d3
+sw15_085aprh10.mat 20d25476-9dbb-46b5-bffc-28552848707f
+sw15_090bprh10.mat 47108743-c5e1-4ebc-a4c4-f35ef2bf8df0
+sw15_091bprh10.mat d93e9108-2c46-4301-b5cc-4563c22951cf
+sw15_097aprh10.mat 9721f3a7-6bb0-4a2d-b97c-3c38c320ae64
+sw15_100bprh10.mat a877ae86-bd37-4646-88f6-29ead14f2e7e
+sw16_103aprh10.mat 7afdebfe-4510-4aac-b3ce-c891c653445e
+sw16_115bprh10.mat 92ff96cd-594c-4ec4-a3cd-61081fb17c0f
+sw16_134aprh13.mat 49580b0b-3642-43a8-a8ea-f467cbbda7a3
+FILES
+python3 -m venv "$D/venv"
+P="$D/venv/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+"$P" -I experiments/clan_pause.py "$D" --all --details > "$D/cases.txt"
+"$P" -I experiments/clan_pause_check.py "$D" "$D/cases.txt" --all
+```
+
+If individual tag links fail, take the named MAT files from the
+[version 2 archive](https://data.mendeley.com/datasets/msvscjgtfp/2).
+The historical check alone takes `--reference` and just DominicaCodas.csv.
+Omit `--all` from both programs for development only. The checker
+expects the first program's `--details` output as UTF-8. Each `case`
+lists the tag, S19A line (header = 1), local scores at clicks three and
+four, observed log activity, history forecast, updated forecast and
+reduction in squared error. Negative means worse. Each `exclude` gives
+the first failed screen. Run without `--details` for a short summary.
+
+Expect 4,873 historical openings. Scores for H → update are .430088 →
+.442005 (664 early EC1), .345744 → .356333 (162 later EC1) and
+.541132 → .516069 (43 EC2). Expect 869 verified cases and first-cue
+errors .434415, .349083 and .499519. The checker independently rebuilds
+the scored rows and both forecasts and stops if any differ by over
+10⁻⁸. It also prints the post hoc comparison to updating persistence.
+
+The forecast uses [T-366](local_turn.py) to read intervals, flag
+double credits and set release limits. It restores 061b sections
+002–004 by matching to S01 starts within 0.1 ms and uses
+[T-297](pair_range.py) for a second-view sensitivity check. No pairing
+by hand. All follow-up comes from the external movement files.

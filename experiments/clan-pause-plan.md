@@ -210,3 +210,8 @@ date, so only the set being scored changes (saving −.006752).
 Keep that deletion and also remove 061b, the largest *training* date,
 when fitting for each replay. This is a sensitivity check after the
 scores were known. Preserve the original decisions and every case.
+
+[e62d783](https://github.com/Waland2/whales2human/commit/e62d783b433c7ea623191bcd9cf81336d5312c03)
+gave savings −.012381, −.010786 and +.025440 after removing 061b.
+The case and exclusion lines matched the frozen replay exactly.
+[Retire this update](../theories/failed/clan-pause.md).
