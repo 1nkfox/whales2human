@@ -30,6 +30,7 @@ def sample(root):
                     end-30 <= v["clicks"][-1] <= end for v in data)
         return [p[k], p[k]-p[k-100], count]
 
+    support = defaultdict(lambda: defaultdict(list))
     for pair, seq in direct.items():
         found = dates[pair[0]]+dates[pair[1]]
         found.pop("unmatched", None)
@@ -42,41 +43,71 @@ def sample(root):
                 return (x, y) if cue["s"] == 1 else (y, x)
 
             a, b = ordered(cue)
-            previous = [ordered(v) for v in seq[:j] if v["s"] != cue["s"] and
-                        all(s["rec"] == r["rec"] for s, r in zip(ordered(v), (a, b)))]
-            if not previous:
-                count["no B"] += 1
-                continue
-            x, y = previous[-1]
-            if not all(v["clicks"][-1] < r["t"] <= v["t"]+60
-                       for v, r in ((x, a), (y, b))):
-                count["old or overlapping B"] += 1
-                continue
+            def prior(same_record):
+                for link in reversed(seq[:j]):
+                    if link["s"] == cue["s"]:
+                        continue
+                    old = ordered(link)
+                    if same_record and any(s["rec"] != r["rec"] for s, r in zip(old, (a, b))):
+                        continue
+                    if all(v["clicks"][-1] < r["t"] <= v["t"]+60
+                           for v, r in zip(old, (a, b))):
+                        return old, None
+                    return None, "old or overlapping B"
+                return None, "no B"
+
+            earlier, reason = prior(True)
+            if reason:
+                count[reason] += 1
+
             if j+1 == len(seq):
-                count["last"] += 1
+                if not reason:
+                    count["last"] += 1
                 continue
             u, v = ordered(seq[j+1])
             if not all(r["rec"] == w["rec"] and r["clicks"][-1] < w["t"] <= r["t"]+8
                        for r, w in ((a, u), (b, v))):
-                count["follow-up"] += 1
+                if not reason:
+                    count["follow-up"] += 1
                 continue
             if any(r["tag"] == m["tag"] and r["t"] < m["t"] < w["t"]
                    for r, w in ((a, u), (b, v)) for m in data):
-                count["intervening"] += 1
+                if not reason:
+                    count["intervening"] += 1
                 continue
             ha, hb = history(a), history(b)
             if ha is None or hb is None:
-                count["depth"] += 1
+                if not reason:
+                    count["depth"] += 1
                 continue
+            key = tuple(rows[cue[k]]["rec"] for k in ("ra", "rb"))
+            for label, before in (("all", None), ("same", earlier), ("across", prior(False)[0])):
+                if before or label == "all":
+                    support[label][key].append((int(v["wearer"]), before[0]["row"] if before else None,
+                                                seq[j+1]["ra"]))
+            if reason:
+                continue
+            x, y = earlier
             count["kept"] += 1
             def lag(k):
                 return 1000*((b["clicks"][k]-y["clicks"][k]) -
                              (a["clicks"][k]-x["clicks"][k]))
             features = ha+hb+[b["t"]-y["t"], int(seq[j-1]["s"] != cue["s"]),
                               a["n"], a["clicks"][-1]-a["t"]]
-            yield day, (a["tag"], b["tag"]), tuple(rows[cue[k]]["rec"] for k in ("ra", "rb")), [
+            yield day, (a["tag"], b["tag"]), key, [
                 r["row"] for r in (x, y, a, b, u, v)], features, lag(0), lag(-1), int(v["wearer"])
         print(day, screening[pair], count)
+
+
+    for label, groups in support.items():
+        mixed = 0
+        for key, group in groups.items():
+            y, _, _ = zip(*group)
+            mixed += len(set(y)) == 2
+            print("support", label, *key, len(y), sum(y))
+        targets, prev, after = zip(*(case for group in groups.values() for case in group))
+        print(label, "n, B, records, mixed, prior, next", len(targets), sum(targets),
+              len(groups), mixed, len(set(prev)-{None}), len(set(after)))
 
 
 def score(cases, rows):
@@ -122,8 +153,13 @@ def score(cases, rows):
         print(name, errors(p), errors(p).mean())
     print("slopes", slopes, "gain", gain, gain.mean(), "omit",
           (gain.sum()-gain)/(len(days)-1))
+    carry = X[:, 7].copy()
     for key, idx in records.items():
+        carry[idx[1:]] = target[idx[:-1]]
+        centered = (target[idx]-target[idx].mean()) @ (start[idx]-start[idx].mean())
+        print("centered", *key, centered)
         print("record", *key, len(idx), target[idx].sum(), ((target[idx]-base[idx])**2-(target[idx]-full[idx])**2).mean())
+    print("carry", errors(carry), errors(carry).mean())
     rng = np.random.default_rng(640)
     null = []
     for _ in range(499):
@@ -143,4 +179,3 @@ if __name__ == "__main__":
     cases = list(sample(args.root))
     if cases:
         score(cases, args.rows)
-
