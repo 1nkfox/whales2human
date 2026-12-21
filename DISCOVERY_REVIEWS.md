@@ -212,4 +212,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#217](https://github.com/DenisSergeevitch/whales2human/pull/217). The [second-click forecast](theories/failed/return-at-two.md) slightly increased error on seven dates considered together and on one separate deployment. No discovery changed.*
 
+*Reviewed 2026-12-20 in [#294](https://github.com/DenisSergeevitch/whales2human/pull/294). No discovery changed. With [all starts fixed](theories/failed/fixed-starts.md), the deficit after the last click missed the planned threshold on seven dates combined.*
+
 *Reviewed 2026-12-21 in [#429](https://github.com/DenisSergeevitch/whales2human/pull/429). No discovery changed. The [heard-call test](theories/current/heard-call.md) was inconclusive. A listener's movement marked the moment of another whale's call, but at least as clearly before the call as after it, and only marginally once whole dates are kept together. All dates were reused and no progress check was passed.*
