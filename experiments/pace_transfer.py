@@ -63,12 +63,12 @@ def shared(x, y):
     return int(np.max(upper-np.arange(len(delays)), initial=0)), min(len(x), len(y))
 
 
-def sample(data):
+def sample(data, shift=0, past_only=False):
     for day, pairs in PAIRS.items():
         for pair, offset in pairs.items():
             t, d, l = data[day+pair[0]]
             u, e, m = data[day+pair[1]]
-            u = u+offset*(S//100)
+            u = u+offset*(S//100)+shift*S
             counts = Counter()
             for start in range(int(max(t[0], u[0])//BLOCK)*BLOCK, int(min(t[-1], u[-1]))+1, BLOCK):
                 left = measure(t, d, l, start)
@@ -77,7 +77,8 @@ def sample(data):
                            for v in (left, right)):
                     counts["history"] += 2
                     continue
-                peak, n = shared(left[0], right[0])
+                stop = start+(3 if past_only else 4)*BIN
+                peak, n = shared(left[0][left[0] < stop], right[0][right[0] < stop])
                 for a, b, order in ((left, right, pair), (right, left, pair[::-1])):
                     if not np.isfinite(b[1][3]):
                         counts["continuation"] += 1
@@ -125,10 +126,13 @@ def score(rows, details):
         print(label, int(keep.sum()), len(values), *np.mean(values, axis=0))
 
     all_rows = np.ones(len(y), bool)
+    terms = np.column_stack((2*(base-y)*delta, delta**2))
     for d in np.unique(day):
         report(d, day == d, err**2)
+        report("terms "+d, day == d, terms)
         report("omit "+d, day != d, err**2)
     report("equal", all_rows, err**2)
+    report("terms equal", all_rows, terms)
     report("absolute", all_rows, err)
     report("close", abs(x[:, 5]-x[:, 6]) <= 50, err**2)
     report("slowing", delta > 0, err**2)
@@ -140,7 +144,11 @@ if __name__ == "__main__":
     parser.add_argument("file", type=Path)
     parser.add_argument("--rows", action="store_true")
     args = parser.parse_args()
-    rows = list(sample(read(args.file)))
+    data = read(args.file)
+    rows = list(sample(data))
     score(rows, args.rows)
     print("stricter screen")
     score([r for r in rows if r[5]], False)
+    for shift, past_only in ((-2, False), (2, False), (0, True)):
+        print("clock shift", shift, "history screen", past_only)
+        score(list(sample(data, shift, past_only)), False)
