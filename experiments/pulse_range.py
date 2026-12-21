@@ -9,6 +9,15 @@ import sys
 import numpy as np
 
 
+def select_tag(group, tags):
+    # Rank before the five-mark and IPI requirements. A focal annotation
+    # with unknown identity can still veto a duplicate on another tag.
+    def eligible_count(tag):
+        return sum(bool(v) and w and int(r['IDN']) != 9999 and '_' in r['REC']
+                   for _, r, v, w in tags[tag])
+    return max(sorted(group), key=eligible_count)
+
+
 def read(path):
     if sha256(path.read_bytes()).hexdigest() != '17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856':
         raise ValueError(path)
@@ -24,11 +33,11 @@ def read(path):
             tags[t].append((i,r,v,focal))
     for day in sorted({t[:5] for t in tags}):
         group = sorted(t for t in tags if t[:5]==day)
-        tag = max(group,key=lambda t:sum(bool(v) and w and '_' in r['REC'] for _,r,v,w in tags[t]))
+        tag = select_tag(group, tags)
         counts = Counter((r['REC'],r['TsTo']) for _,r,_,_ in tags[tag])
         others = [x for t in group if t!=tag for _,_,x,w in tags[t] if w and x]
         for i,r,v,w in tags[tag]:
-            if not w or r['IDN']=='9999' or len(v)<4 or '_' not in r['REC']:
+            if not w or int(r['IDN'])==9999 or len(v)<4 or '_' not in r['REC']:
                 continue
             if counts[r['REC'],r['TsTo']]!=1:
                 continue

@@ -4240,6 +4240,7 @@ and NumPy 1.22+ at the repository root.
 ```sh
 python3 -IB experiments/pulse_range.py "$A"
 python3 -IB experiments/pulse_range_check.py "$A"
+python3 -IB experiments/pulse_range_test.py
 ```
 
 Read the four errors as baseline, added, upper bound and clipped
@@ -4250,3 +4251,7 @@ each column. Full gain errors begin .041775380, .005888220,
 .004054107 and .024343015 ms. Full change errors are .039684140,
 .038039194, .021322825 and .021908271 ms. The checker also omits
 each date before refitting.
+
+After the [receiver-ranking review](https://github.com/DenisSergeevitch/whales2human/pull/853#discussion_r5002091029)
+the checker reports 47 sentinel rows on sw103a and no changed
+receiver in 14 dates. The two synthetic tests require no CSV.

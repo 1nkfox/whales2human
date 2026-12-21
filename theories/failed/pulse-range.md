@@ -73,6 +73,23 @@ adjustment was made for selecting two of 50 exploratory questions.
 Codex compared two implementations, including separate date parsing,
 integer rank selection and least squares in original input units.
 All 48 date comparisons and 16 aggregate errors agree at reported
-precision. No changes to the rule after scoring. A physical test
+precision. For a subsequent ranking fix see below. A physical test
 would need independently recovered pulses on both receivers on new
 dates with a specified policy for missing measurements.
+
+## Known wearers when ranking receivers
+
+[RenatBogdanov's review](https://github.com/DenisSergeevitch/whales2human/pull/853#discussion_r5002091029)
+identified a shared selection error in [the first replay](https://github.com/weals-theater/whales2human/commit/1a99d8213e1baeb1d0bca6acde7349f02aed02ed).
+Both implementations had counted the unknown ID 9999 when ranking
+receivers, then excluded it at scoring. Both now count only valid
+positive wearer IDs other than 9999 when ranking. Keep the original
+selection order before the length-five and IPI filters. An uncertain
+focal annotation can still veto a possible duplicate on another tag.
+
+Only sw103a lost votes, 47 to zero. It is the sole tag on 12 April
+2016 and contributes zero observations either way. No receiver
+changed across 14 dates. The same 832 rows on 12 dates and all
+reported losses survived, including 794 retained after trimming.
+Two synthetic tests check a false winner and a tie after removing
+sentinels. The replay now reports the old vs new selections.

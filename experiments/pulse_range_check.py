@@ -15,6 +15,18 @@ def ticks(text):
     return round(Decimal(text or "0") * 10_000_000)
 
 
+def choose_receiver(tags):
+    # Find the smallest name at the largest known-wearer count.
+    ranks = []
+    for key, records in tags.items():
+        count = 0
+        for _, rec, wearer, gaps in records:
+            if wearer and gaps and "_" in rec["REC"] and int(rec["IDN"]) != 9999:
+                count += 1
+        ranks.append((-count, key))
+    return min(ranks)[1]
+
+
 def observations(path):
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
     if digest != "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856":
@@ -37,15 +49,21 @@ def observations(path):
             by_day[stamp][rec["Tag"]].append((line, rec, wearer, gaps))
 
     selected = {}
+    changes, revised_counts = [], []
     audit = Counter()
     cases = []
     for tags in by_day.values():
-        # First alphabetically if valid wearer counts tie. Select before vetoes.
-        def count(tag):
-            return sum(bool(gaps) and wearer and "_" in rec["REC"]
-                       for _, rec, wearer, gaps in tags[tag])
-
-        tag = min(tags, key=lambda x: (-count(x), x))
+        tag = choose_receiver(tags)
+        old = Counter()
+        for name, seq in tags.items():
+            for _, row, wearer, gaps in seq:
+                if wearer and gaps and "_" in row["REC"]:
+                    old[name] += 1
+                    if int(row["IDN"]) == 9999:
+                        revised_counts.append(name)
+        previous = min(tags, key=lambda k: (-old[k], k))
+        if previous != tag:
+            changes.append((previous, tag))
         starts = Counter((rec["REC"], ticks(rec["TsTo"])) for _, rec, _, _ in tags[tag])
         alternatives = defaultdict(list)
         for other in tags.keys() - {tag}:
@@ -72,6 +90,8 @@ def observations(path):
         selected[tag] = len(chosen)
         if len(chosen) > 1:
             cases.extend(chosen)
+    print("sentinel rows by tag", dict(Counter(revised_counts)),
+          "changed receivers", changes, "over", len(by_day), "dates")
     print("selected and eligible", sorted(selected.items()))
     print("sequential exclusions", dict(sorted(audit.items())))
     return sorted(cases)
