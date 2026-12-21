@@ -501,3 +501,82 @@ difficult negatives and uniquely correct IDs. Bound specificity
 at 7/9 hits over all absolute cutoffs. Do not choose a winning
 method from these data, combine methods, or treat this as another
 test set. Annual values for the alternatives are unavailable.
+
+## Short returns with dated alternatives · 2026-12-21
+
+The [earlier run](https://github.com/Waland2/whales2human/commit/28f235e93f7237f40387e9d105decd728e99681c)
+matched 8/8 genuine short returns. The calendar check stopped at
+three qualifying whales. A match could reflect similar body size.
+**Can the .20 ms pulse rule distinguish a recently measured whale
+from another whale with a similarly recent measurement?**
+
+**Exposure.** Exploratory follow-up. I read Dickson's
+[2020 Otago thesis](https://hdl.handle.net/10523/10260) methods,
+repeatability summaries, figure labels, x coordinates and sighting
+timeline. I know the older Miller endpoints and some of the same
+animals. No Fig. 4.3 pulse or length values extracted or inspected
+for this test. Time alone suggests 162 marks for six photo-IDs,
+21 recent returns on four IDs with perhaps 20 usable. Reuse the
+Otago field series but score **only periods from 2014 onwards**,
+outside Miller's record. Use all six panels. The longer histories
+were selected by the author. These are foraging click measurements
+with no recipient observations, not a test of hearing or behavior.
+
+**Freeze before taking y values.**
+
+1. Use the PDF with SHA-256
+   `750fbc665793f6f5e9f8ebff0be584c84836a90bc19fed525e4eda22b191ca1c`.
+   Read circles in Fig. 4.3 (PDF p. 61), excluding curves. Read
+   time to .01 yr, combine all marks at that elapsed time into one
+   seasonal mean, even if duplicated. Invert the chapter 2 relation
+   length in metres = 7.387 + 1.056 × IPI in milliseconds. Retain
+   µs precision. Check against Table 4.1 and a separate extraction.
+   Stop if the reconstruction cannot support these measurements.
+2. Align each timeline using only x positions and labels in
+   Figs. 4.3–4.4. The black span endpoints differ in places from
+   the plotted elapsed spans. Take the range of possible origins
+   from the start and the end minus elapsed span (including the
+   end caps), expand by .10 yr. Intersect with the photo sighting
+   intervals expanded by .10 yr and shifted back by the elapsed
+   time for **every** period. Keep the full outer interval. Drop
+   an ID if empty. These are approximate date checks, not timestamps.
+   Repeat with .05 and .20 yr photo allowances and show lost cases.
+3. For every successive pair ≤1 plotted year apart, both from
+   2014 onward, use the first as the confirmed reference and
+   the second as an unnamed query at the end of its season.
+   For each other ID use the closest period to the earlier one
+   by midpoint (ties earlier), requiring ≤.5 yr separation and a
+   date strictly before the query for **every** admissible alignment.
+   Use post-2013 references. Abstain if none. Require at least
+   four returning IDs with alternatives, as before. This matched
+   comparison uses the real earlier visit to define the alternatives.
+   Also test a library built from the most recent prior period per
+   ID demonstrably within one year of the query, without centering
+   the window on the right answer. Keep within-ID elapsed times
+   exact under a shared shift.
+4. Keep each reference if the pulse gap is ≤200 µs. For each
+   query give one vote to correct acceptance, one to the fraction
+   of rivals rejected and one to rejection of the rival closest to
+   the true **earlier** value (split ties). Report unique correct
+   matches, false names after removing the true one and nearest-name
+   credit split on ties. Compare with 50% balanced accuracy for a
+   constant rule, uniform naming among candidates and the same IDs'
+   last pre-2014 values. No fitting or adapting to the new values.
+5. Require ≥75% for all three verification rates, also ≥75% with
+   equal weight per returning whale, and balanced accuracy above
+   .5 after dropping each whale including as a rival. Separately
+   require 75% unique correct before assigning names. Show results
+   by whale and approximate season, plus a fixed candidate-priority
+   control over all 720 name orders. This keeps candidate availability
+   and a preference for particular whales. It is descriptive. Four
+   returning whales cannot provide strong independent inference.
+6. Show an upper bound over all common tolerances retaining ≥75%
+   of returns. Allow ±10 µs per mean favorably and uncertainty in
+   the closest reference. Compare omissions of whole seasons and
+   check same-season reuse. Independently recount the matches from
+   the source. Report missing, contradictory and ambiguous cases.
+
+Replay as `python3 -I experiments/duet_recent.py "$D" --details`,
+using the external file `dickson2020.pdf`. Keep this follow-up with
+the failed rules in [#785](https://github.com/DenisSergeevitch/whales2human/pull/785).
+No second PR or alteration of earlier results.
