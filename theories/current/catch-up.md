@@ -8,7 +8,7 @@ The catch-up fraction, **C = 1.25**, met the frozen rule, but it is not precisel
 
 ## Why this test
 
-T-465 (2014–2016 tags, hazard ratio 0.78) and T-516 and T-738 (2018 tags, 0.68) found a shortage of wearer starts in the 2 s after another coda ends, at equal time in the wearer's own cycle. Open PR [#901](https://github.com/DenisSergeevitch/whales2human/pull/901) found that this shortage sits late in the wearer's pause. It also found that timing fixed before the pause cannot say who produces the shortage. The two accounts differ in what happens next.
+T-465 (2014–2016 tags, hazard ratio 0.78) and T-516 and T-738 (2018 tags, 0.68) found a shortage of wearer starts in the 2 s after another coda ends, at equal time in the wearer's own cycle. T-465's own post hoc split put this shortage late in the wearer's pause, and open PR [#901](https://github.com/DenisSergeevitch/whales2human/pull/901) re-ran that split with S04 added (exploratory). It also found that timing fixed before the pause cannot say who produces the shortage. The two accounts differ in what happens next.
 
 - **Withheld starts return.** The wearer hears the end, waits, then starts: a postponement or a delayed reply. The missing starts reappear as an excess timed from the end.
 - **Withheld starts are lost.** The caller ends its coda when the wearer is going quiet anyway (the caller-timing rival in T-465's limits), or the wearer yields. Nothing comes back.
