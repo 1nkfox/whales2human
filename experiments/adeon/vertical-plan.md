@@ -1,0 +1,39 @@
+# Plan. Same course, but whose depth?
+
+Written on 2026-12-21, before the depth of any whale in the test deployments was looked at. Owner @abarsegov, with a Claude Code agent. Track ID to follow the pull request number.
+Builds on the [shared course](../../discoveries/shared-course.md) and uses the same tracks and entry rule.
+
+## Question
+
+Whales that hunt at the same time keep one course. **Do they also hunt at one depth, and does a neighbour's depth or vertical movement tell where a whale swims next, up or down?**
+This also bears on the main rival explanation of the shared course. If the group follows one prey layer, its members should be at similar depths.
+
+## Measurement
+
+The delay of the surface echo is precise and the range is not. The range is a robust straight line over a whole track, so an error in it stretches a whale's depth by a constant
+factor and adds no false movement. Whales within 3.5 km only. A first version with click-by-click range gave a false lead (neighbours' depth, gain 2.0%). Its own-history forecast explained only 1.5% of the variance, which exposed the noise.
+
+## Decision, on all entering 2019-2020 deployments pooled
+
+`python3 vertical.py` with the coefficients in this commit. Intervals are 95% and resample station-days. At least 15 station-days in each part, else no verdict.
+
+| Part | Prediction | It fails if |
+| --- | --- | --- |
+| 1. Shared depth | Depths of two whales in the same minute correlate, as in development | the interval includes 0, or does so once the part explained by range is removed |
+| 2. Duration | At 2-4 h and 4-12 h the correlation is less than half of its value in the same minute | either is half or more |
+| 3a. Vertical movement of neighbours | Says nothing about a whale's next two minutes beyond its own history and depth | the interval of the partial correlation leaves ±0.2 |
+| 3b. Depth of neighbours | A whale moves towards the depth of its neighbours. Weak in development | the interval of the partial correlation includes 0. That is no verdict, not evidence against it |
+
+A shared depth is a shared situation. No part of this can show that a whale listened.
+
+## Already seen (exploratory, BLE AMAR384, SAV AMAR509, WIL AMAR504)
+
+1. +0.396 (0.184 to 0.637) in 2,020 pair-minutes on 38 station-days, median difference 126 m. Range removed +0.374 (0.165 to 0.596). Both whales within 1,800 m +0.410 (0.077 to 0.963).
+2. 0-1 h +0.298, 1-2 h +0.181, 2-4 h -0.020, 4-12 h +0.075 (0.016 to 0.259).
+3. 626 forecasts on 26 station-days. Own history explains 36% of the variance. Neighbours' rate -0.008 (-0.109 to 0.115), relative depth +0.084 (-0.011 to 0.148), gain 0.7% (-0.9 to 1.9).
+
+What I know of the test deployments: the course, formation and click-timing scores of BLE AMAR705, SAV AMAR679 and WIL AMAR532, and the median depth difference of pairs printed with the formation score (121 m).
+
+## Limits known in advance
+
+Mean and spread of depth are taken from the same deployment that is scored, which pulls correlations slightly down. Echoes are paired on 60 to 90% of clicks. A whale near the surface or far away is seldom seen.
