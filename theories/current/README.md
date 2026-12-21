@@ -29,5 +29,6 @@ These are open questions. Each page proposes a test. No result has been counted 
 | [T-50 · Overlapping endings](offset.md) | Test whether another voice helps time the final click beyond the target coda's own opening on newly localized pairs. |
 | [T03 · Moved boundary](moved-boundary.md) | Rejoining rows gave no verdict. Mark audio past new endings from identified callers. |
 | [T-352 · Descent reinforcement](descent-reinforcement.md) | Independently located callers and isolated openings with enough earlier motion comparisons. |
+| [T-PRNUM · Wearer joining, May 2018](may-wearer-join.md) | On independent 2018 tags, the wearer started a coda within 1 s after a non-wearer first click at HR 2.10, at equal own elapsed time (O 53 vs E_own 28.1, E_rot 32.1; rotation p 0.002). Unlike 2014–2016, there was no excess within 0.2 s. Needs callers with known positions to measure the latency. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

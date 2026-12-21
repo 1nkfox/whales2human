@@ -240,19 +240,22 @@ def build(prep):
             censors = [fs for fs, _ in flags if fs > E] + [a for a, _ in blocks if a > E]
             first_c = min(censors) if censors else None
             event = False
+            reason = "60 s" if stop == E + HORIZON else "cluster end"
             if (nxt is not None and nxt["first"] <= stop
                     and (first_c is None or nxt["first"] < first_c)):
-                stop, event = nxt["first"], True
+                stop, event, reason = nxt["first"], True, "event"
             elif first_c is not None and first_c < stop:
                 stop = first_c
+                reason = "blocked span"
                 if any(fs == first_c for fs, _ in flags):
                     dup_censored += 1
+                    reason = "flagged row"
             if stop <= E:
                 why["no follow-up"] += 1
                 continue
             why["retained"] += 1
             ivs.append(dict(stem=s["stem"], tag=s["tag"], date=s["date"], line=W["line"],
-                            E=E, L=stop - E, event=event,
+                            E=E, L=stop - E, event=event, stop=reason,
                             target=nxt["line"] if event else None))
     why["_dup_censored"] = dup_censored
     return ivs, why, ctx
@@ -595,6 +598,7 @@ def analyse(sheets, R=ROTATIONS, out=print, cases=None, procs=1):
     n_ev = len(D)
     O, Eo = observed(D), e_own(D)
     out(f"intervals {len(ivs)}, events {n_ev}, O {O}, E_own {Eo:.8f}, O/E_own {O / Eo:.8f}")
+    out("follow-up stops: " + ", ".join(f"{k} {c}" for k, c in sorted(Counter(v["stop"] for v in ivs).items())))
     for key in ("date", "tag"):
         for k, (ni, ne, o, eo) in sorted(strat(D, ivs, key).items()):
             out(f"  {key} {k}: intervals {ni}, events {ne}, O {o}, E_own {eo:.8f}")
@@ -672,6 +676,64 @@ def analyse(sheets, R=ROTATIONS, out=print, cases=None, procs=1):
     return dict(ivs=ivs, why=why, D=D, beta=b_full, gain=gain, per=per, per_date=per_date,
                 O=O, Eown=Eo, p_lower=p_lower, p_upper=p_upper, verdict=v, ci_hr=ci_hr,
                 power=pw, ctx=ctx)
+
+
+def posthoc(sheets, out=print):
+    """Post hoc (added after the frozen run): the pre-registered lag split by date
+    and by tag, plus lag bins 1-2 s and 2-3 s (onset ages beyond the cue window)."""
+    prep, _ = prepare(sheets)
+    ivs, _, ctx = build(prep)
+    rs = risk_sets(ivs)
+    L = {s: lists_for(ctx[s]) for s in ctx}
+    bins = list(LAGBINS) + [(F(1), F(2)), (F(2), F(3))]
+
+    def latest_age(t, on):
+        k = bisect.bisect_right(on, t)
+        return None if k == 0 else t - on[k - 1]
+
+    def b_of(age):
+        if age is None:
+            return None
+        for i, (lo, hi) in enumerate(bins):
+            if (lo <= age if i == 0 else lo < age) and age <= hi:
+                return i
+        return None
+    tab = defaultdict(lambda: [[0, 0.0] for _ in bins])
+    for i, R, e in rs:
+        v = ivs[i]
+        cnt = [0] * len(bins)
+        for j in R:
+            g = b_of(latest_age(ivs[j]["E"] + e, L[ivs[j]["stem"]][0]))
+            if g is not None:
+                cnt[g] += 1
+        ge = b_of(latest_age(v["E"] + e, L[v["stem"]][0]))
+        for key in ("all", v["date"], v["tag"]):
+            for g in range(len(bins)):
+                tab[key][g][1] += cnt[g] / len(R)
+            if ge is not None:
+                tab[key][ge][0] += 1
+    best = None
+    for sh in prep:
+        if not sh["roles"]:
+            continue
+        wc = sorted(u for r in sh["rows"] if r["focal"] == 1 for u in r["times"])
+        for r in sh["rows"]:
+            if r["focal"] != 0:
+                continue
+            for t in r["times"]:
+                k = bisect.bisect_left(wc, t)
+                for u in wc[max(0, k - 1):k + 1]:
+                    d = abs(t - u)
+                    if best is None or d < best[0]:
+                        best = (d, sh["stem"], r["line"])
+    if best:
+        out(f"POST HOC: closest non-wearer click to any wearer click in the same sheet: "
+            f"{float(best[0]) * 1000:.3f} ms ({best[1]} line {best[2]})")
+    out("POST HOC: age of the latest non-wearer first click at the event (O / E_own)")
+    out("  unit        " + "  ".join(f"{'[' if g == 0 else '('}{float(lo)}, {float(hi)}]"
+                                     for g, (lo, hi) in enumerate(bins)))
+    for key in ["all"] + sorted(k for k in tab if k != "all"):
+        out(f"  {key:11s} " + "  ".join(f"{o} / {e:.2f}" for o, e in tab[key]))
 
 
 # ---------------------------------------------------------------- self-tests
@@ -857,12 +919,16 @@ def main():
     ap.add_argument("--procs", type=int, default=1)
     ap.add_argument("--cases")
     ap.add_argument("--test", action="store_true")
+    ap.add_argument("--posthoc", action="store_true")
     a = ap.parse_args()
     if a.test or not a.root:
         sys.exit(0 if self_test() else 1)
     n = check_date_convention(a.root)
     print(f"date convention checked on {n} S19A tags against S01 Date: OK")
     sheets = load_s04(a.root)
+    if a.posthoc:
+        posthoc(sheets)
+        return
     analyse(sheets, R=a.rotations, cases=a.cases, procs=a.procs)
 
 
