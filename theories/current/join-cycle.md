@@ -339,6 +339,8 @@ checker reproduces all six real-data fits to 6 decimals.
   - The exposure sum for 275 observed starts is 156.35 by tag, 183.54 by (Tag, REC, Whale) and 195.86 adding a prior band. With a measurable prior free of wearer overlap and waits over 1 s, the disjoint comparison is 55 vs 43.36.
   - In 47 indexed S07 clips, only one pair passed the stereo gates on both trains, and it was too ambiguous for reassignment.
   - Their reading: keep the timing excess separate from any claim of two callers.
+- **Stereo direction check** ([@egbred in #914](https://github.com/DenisSergeevitch/whales2human/pull/914), inter-channel delay on the 120 kHz stereo clips of sw061b, 2 March 2015, S19A lines 2–219). Only 18 of the key pairs fall in that block, so this is an evidence gap for the effect itself (18 vs 14.26 expected on this subset, p 0.21; 14 two directions, 2 same, 2 unresolved).
+  - A lead on the mislabelled-own-coda rival: in 2 of the 18 pairs (S19A lines 42→43 and 140→141) the joining voice's first click has the wearer's direction and sits 3.10 and 9.42 ms after a wearer click, about 1× and 3× the wearer's 3.09 ms pulse interval. These look like wearer pulses credited to the other voice at the first click, although the coda-level label still calls both pairs two sources.
 
 ## Limits
 
