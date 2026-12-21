@@ -4252,3 +4252,10 @@ The floor of 10 cases on 4 keys was known to be out of reach before scoring.
 The recount prints the same counts and verdict. The post hoc script (run after
 the score) lists each sharp row with the rows overlapping it. Without overlap,
 sharp rows reach seven 6/6 and mild rows 4/93. No manual steps.
+
+Added after self-review (post hoc). The recount also prints S1 4/5, S2 2/2
+and S3 6/7, all INCONCLUSIVE, and the overlap counts 6/6, 3/5, 4/93 and 0/64.
+Post hoc sections 5–7 print 7 matched cases with 8 distinct peers in 4
+connected groups. They give click counts of sharp 5×1, 6×1, 7×9 and mild
+4×3, 5×149, 6×1, 7×4. The cutoff sweep runs from 0.25 (2/2 vs 0.83) to 0.40
+(4/13 vs 0.00) and 0.50 (3/28 vs 0.00).

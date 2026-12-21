@@ -56,3 +56,48 @@ print("4. all kept rows, eligible or not")
 allc = Counter((r["overlap"], r["n"] >= 7) for r in rows)
 for ov in (False, True):
     print(f"  all rows overlap={ov!s:5s}: {allc[ov, True]}/{allc[ov, True] + allc[ov, False]} reached seven")
+
+# Sections 5-7 were added after the self-review (post hoc). Sections 1-4 are unchanged.
+print("5. matched cases grouped by shared peers (connected groups)")
+_, cases = w.analyse(rows)
+matched = [c for c in cases if c["peers"]]
+parent = list(range(len(matched)))
+
+
+def find(i):
+    while parent[i] != i:
+        parent[i] = parent[parent[i]]
+        i = parent[i]
+    return i
+
+
+for i, a in enumerate(matched):
+    for j in range(i):
+        if {id(p) for p in a["peers"]} & {id(p) for p in matched[j]["peers"]}:
+            parent[find(i)] = find(j)
+comps = {}
+for i, c in enumerate(matched):
+    comps.setdefault(find(i), []).append(c)
+peers_all = {id(p): p for c in matched for p in c["peers"]}
+print(f"  {len(matched)} matched cases, {len(peers_all)} distinct mild peers, {len(comps)} connected groups")
+for members in comps.values():
+    ids = ", ".join(f"{c['case']['file']}:{c['case']['row']}" for c in members)
+    peers = {id(p): p for c in members for p in c["peers"]}
+    pl = ", ".join(f"{p['file']}:{p['row']}={p['n']}" for p in peers.values())
+    print(f"  [{ids}] sevens {sum(c['case']['n'] >= 7 for c in members)}/{len(members)}; peers {pl}")
+
+print("6. click counts of eligible rows by class")
+for k in ("sharp", "mild"):
+    cnt = Counter(r["n"] for r in rows if w.opening(r) == k)
+    print(f"  {k}: " + ", ".join(f"{n} clicks x{cnt[n]}" for n in sorted(cnt)))
+
+print("7. sharp cutoff sweep (exploratory; the frozen cutoff is 1/3)")
+for cut in (0.25, 0.30, 1 / 3, 0.40, 0.50):
+    w.SHARP = cut
+    _, cs = w.analyse(rows)
+    sh = [c["case"] for c in cs]
+    m = [c for c in cs if c["peers"]]
+    O = sum(c["case"]["n"] >= 7 for c in m)
+    E = sum(sum(p["n"] >= 7 for p in c["peers"]) / len(c["peers"]) for c in m)
+    print(f"  cutoff {cut:.3f}: sharp {sum(r['n'] >= 7 for r in sh)}/{len(sh)}, matched {O}/{len(m)} vs {E:.2f}")
+w.SHARP = 1 / 3
