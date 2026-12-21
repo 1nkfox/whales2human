@@ -162,3 +162,53 @@ before scoring. No change to the cohort, model or decision.
 - Run the planned later and May comparisons without changes to
   determine where the failure travels. They cannot rescue this
   result. No tuning on any dates.
+
+## After scoring, before matching prior and incoming sounds
+
+The held-out **exploratory** replay gave 5 vs 1.46 at 31 steps,
++0.01874, with only 15 cued pauses (40 required). May gave 14 vs
+4.38, +0.03439. Only two of 48 distinct cue/return pairs passed
+the May waveform comparison. One hit (sw140b clip 13, rows 5→6)
+lacked a qualifying second click at prediction. One miss (clip 25,
+6→7) had one. The waveform of c is never available at decision time.
+
+The next check addresses this asymmetry. Could one have distinguished
+the incoming call from the **prior** wearer sound, without waiting
+for c? Check every flagged step with available audio, including
+misses. Keep the original forecasts, cohorts and verdict. No new
+forecast or choice of threshold by score.
+
+- **Stereo.** [S07](../SOURCES.md#s07-wham-clips) may cover 15
+  cued pauses and five hits on 061b under [#748's proposed
+  ordering](https://github.com/DenisSergeevitch/whales2human/pull/748)
+  of S19A rows 2–219, [as in the opening audit](join_audio.py).
+  The timing results, earlier suspected overlaps and
+  [lead analysis](lead-runs/checks/stereo.py) are known.
+  Require the length check within two samples, check identical
+  stereo samples over predicted cue/return overlaps of ≥50 ms
+  (allow ±1 ms crop error). Report absence of overlap separately.
+  These copies cannot supply a second tag.
+- Filter ±15 ms of each of the first two clicks on a, b, A and c,
+  using the [opening audit](join_audio.py) 2–45 kHz filter,
+  peak within ±0.5 ms, 1 ms snippet and interpolated channel lag.
+  Check for full scale and peak summed square amplitude ≥16 times
+  the local median. Require the 15 ms delay after cue click two
+  and no competing opposite-role mark within 15 ms of either
+  opening click by the decision. Require all four preceding
+  wearer lags within 2 µs of their median. Check that A's two
+  lags agree within 2 µs and are both >4 µs to the same side of
+  that reference ([original tolerances](join_audio.py)).
+  For hits and misses alike, after prediction check that both c
+  lags are within 2 µs of the wearer reference without a competing
+  mark. Also count a swap of c and A in the acoustic comparison
+  only. A failure can reflect changing angles, multipath, noise or
+  a bad mapping. Agreement alone cannot verify an animal.
+- **Mono.** Repeat the May waveform comparison on the prior b
+  and A for **all** 48 pairs. Require A click two and the whole
+  ±30 ms filter window available by t. Give the joint count
+  also passing the original A/c screen, specifying whether that
+  held at the hit itself. Check the two original examples using
+  marked first and second arrivals and local audio peaks. For
+  both collections, distinguish any marks already simultaneous
+  within 15 ms. Check for intervening wearer marks in other RECs
+  on the same S19A tag. No post-outcome filter enters scoring.
