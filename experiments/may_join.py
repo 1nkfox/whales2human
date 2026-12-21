@@ -232,7 +232,10 @@ def windows(clip, shift=F(0), kind="onset"):
         s = w["times"][0] + shift
         e = s + WINDOW if kind == "onset" else w["times"][-1] + shift
         (bad if w["flag"] else good).append((s, e))
-    return clip_to(subtract(union(good), bad), S0, S1)
+    # Lower edge: no onset precedes S0, so only S1 truncates. Clipping
+    # at S0 with half-open (a, b] would drop an onset lying exactly at S0
+    # from shifted placebo windows (bug found by the independent check).
+    return clip_to(subtract(union(good), bad), S0 - 2 * max(SHIFTS) - WINDOW, S1)
 
 
 def clip_distribution(onsets, W, S0, L):
@@ -543,6 +546,10 @@ def selftest():
     check("onset at s + 1 is inside", inside(F(11), Wc))
     check("onset after s + 1 is outside",
           not inside(F(11) + F(1, 10**9), Wc))
+    pc = dict(base, wearer=[dict(_row(2, 1, _coda(2)), flag=False)],
+              other=[_row(3, 0, _coda(0))])
+    check("placebo window before S0 still counts an onset at S0",
+          inside(F(0), windows(pc, shift=F(-3))))
     # selection path: flagged rows block, screens remove rows
     def sheets_from(spec):
         return {k: {"tag": k.split("_")[0], "date": dt, "rows": rows}
