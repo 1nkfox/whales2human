@@ -49,6 +49,8 @@ def clicks(path):
                 bad += 1
                 continue
             raw[t].append(d)
+    totals = [sum(2 <= (818+int(t//60))-60*h <= 27 for t in raw) for h in HOURS]
+    print("in windows", totals, "outside", len(raw)-sum(totals))
     print("rows", count, "invalid", bad, "times", len(raw), "repeats", count-bad-len(raw),
           "conflicts", sum(min(v) != max(v) for v in raw.values()))
     bins = defaultdict(list)
@@ -147,6 +149,30 @@ def influence(plot, table, matrix, starts):
                 summary(f"drop {label} from {m}, n={len(keep)}", costs(plot, table, keep)[0])
 
 
+def timing(plots, tables, starts):
+    """Select one of the prespecified clock shifts on four other dives."""
+    for (x, red), plot in plots.items():
+        errors = {lag: costs(plot, t, starts)[0] for lag, t in tables.items()}
+        comparisons = []
+        for h in HOURS:
+            def criterion(lag):
+                train = sum(errors[lag][k, k] for k in HOURS if k != h)/4
+                return train, abs(lag), lag
+
+            chosen = min(LAGS, key=criterion)
+            best = errors[chosen][h, h]
+            nominal = errors[0][h, h]
+            hold = sum(abs(plot[h][m+5]-plot[h][m]) for m in starts)/len(starts)
+            print("left out", x, red, h, "minutes", chosen, "training", fmt(criterion(chosen)[0]),
+                  "test", fmt(best), fmt(nominal), fmt(hold))
+            comparisons.append((best, nominal, hold))
+        wins = sum(a < min(b, c) for a, b, c in comparisons)
+        means = [sum(v)/5 for v in zip(*comparisons)]
+        ok = min(means[1:])-means[0] >= PIXEL and wins >= 4
+        print("timing", x, red, *(fmt(v) for v in means), "wins", wins,
+              "pass" if ok else "fail")
+
+
 def run(path, pdf):
     rows, image = clicks(path), trace(pdf)
     tables = {lag: values(rows, lag) for lag in LAGS}
@@ -163,6 +189,11 @@ def run(path, pdf):
         print(h, *(fmt(matrix[h, k]) for k in HOURS))
     gap = summary("primary", matrix)
     print("no change", fmt(hold), "gain", fmt(hold-score(matrix, HOURS)))
+    reverse = costs(table, plot, starts)[1]
+    print("zero predicting table", fmt(reverse), "gain", fmt(reverse-score(matrix, HOURS)))
+    worst = max((abs((plot[h][m+5]-plot[h][m])-(table[h][m+5]-table[h][m])), h, m)
+                for h in HOURS for m in starts)
+    print("worst change", fmt(worst[0]), "hour", worst[1], "minute", worst[2])
     passed = min(gap, hold-score(matrix, HOURS)) >= PIXEL
     print("cyclic", *(fmt(score(matrix, HOURS[j:]+HOURS[:j])) for j in range(5)))
     for lag in (-2, -1, 1, 2):
@@ -178,6 +209,7 @@ def run(path, pdf):
     summary("depth levels", costs(plot, table, starts, True)[0])
     influence(plot, table, matrix, starts)
     print("decision", "pass" if passed else "fail")
+    timing(plots, tables, starts)
 
 
 if __name__ == "__main__":
