@@ -21,8 +21,9 @@ same-clan peers in PALI (84/84 vs 74.00) and SH (13/17 vs 5.83) but ties in RI
 (17/18 vs 17.00), and labelled this "dialect-specific" (with an RI ceiling
 caveat). [#184](https://github.com/DenisSergeevitch/whales2human/pull/184) found
 that, pooled across the Pacific, 85% of the advantage is the structural ceiling on
-≤11-click codas. Neither asked whether the **clan difference itself** is a
-length-mix difference. This page decomposes each clan's #46 row by forecast length.
+≤11-click codas. This page splits each clan's #46 row by forecast length.
+That split describes these samples. It does not establish the cause of the
+clan difference.
 
 ## What was done
 
