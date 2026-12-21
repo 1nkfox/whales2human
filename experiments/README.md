@@ -4229,3 +4229,24 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## T-735 Restart wait
+
+[Plan](restart-wait-plan.md) · [After scoring](restart-wait-check.md) · [Report](../theories/current/restart-wait.md)
+
+Use Python 3.14 (standard library) and the [S01 dialogue file](../SOURCES.md#s01-dominica-dialogues)
+at `$D/S01/sperm-whale-dialogues.csv`. The T-297 reader checks its digest.
+No manual choices or sensor inputs.
+
+```sh
+python -I experiments/restart_wait.py "$D"
+```
+
+Expect 15 strict cases on 091 and 19 relaxed cases across 091 and 119.
+Each case prints S01 row numbers (header 1) for A on its own and B's
+tag, P, Q, B on its own and A's tag (zero if unverified), observed
+latency, four forecasts and their absolute errors in seconds. The
+order is cycle, reset, onset and own ending. Strict mean errors round
+to .701, 2.216, 1.993 and .696 s. Direction rows name B's tag.
+Recording pair rows name the omitted pair. Each prints retained cue
+rows, reset wins against cycle and the four mean errors.

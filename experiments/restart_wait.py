@@ -39,6 +39,7 @@ def sample(rows):
             source, remote = (x, y) if x["wearer"] else (y, x)
             views[source["row"]] = remote
         counts = Counter()
+        strict = []
         for i, a in views.items():
             t, end = a["t"], a["clicks"][-1]
             wearer = sorted((r for r in by_rec[a["rec"]] if r["wearer"]),
@@ -71,9 +72,34 @@ def sample(rows):
             predictions = [min(t+8, max(end, v))-end for v in absolute]
             ids = (i, a["row"], p["row"], q["row"], b["row"], other["row"] if strong else 0)
             errors = [abs(v-latency) for v in predictions]
+            if strong:
+                left = min((lookup[i], a), key=lambda r: r["tag"])
+                recs = tuple(sorted((a["rec"], lookup[i]["rec"])))
+                used = set(ids)
+                for u, v in views.items():
+                    if u in used or v["row"] in used:
+                        used.update((u, v["row"]))
+                strict.append((left["t"], a["tag"], recs, used, errors, i))
             print("case", *ids, *(round(v, 8) for v in [latency]+predictions+errors))
             yield pair[0][:3], strong, b["row"], t, errors
         print(pair, len(links), dict(counts))
+        if strict:
+            def compare(label, subset):
+                print(label, [r[5] for r in subset],
+                      sum(r[4][1] < r[4][0] for r in subset),
+                      [mean(col) for col in zip(*(r[4] for r in subset))])
+
+            compare("all", strict)
+            for tag in pair:
+                compare(tag, [r for r in strict if r[1] == tag])
+            for recs in sorted({r[2] for r in strict}):
+                compare(recs, [r for r in strict if r[2] != recs])
+            seen, thin = set(), []
+            for r in sorted(strict):
+                if seen.isdisjoint(r[3]):
+                    thin.append(r)
+                    seen.update(r[3])
+            compare("disjoint", thin)
 
 
 def score(cases):
