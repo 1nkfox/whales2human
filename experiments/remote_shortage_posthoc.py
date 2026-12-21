@@ -1,4 +1,4 @@
-"""Usage: python3 -I experiments/remote_shortage_posthoc.py DATA_DIR [--test | --c2 | --c3]
+"""Usage: python3 -I experiments/remote_shortage_posthoc.py DATA_DIR [--test | --c2 | --c3 | --insert | --dates | --overlap | --ipi-agree]
 
 This script is post hoc, added after scoring; criteria frozen in remote-shortage-posthoc-plan.md before running.
 Checks A, B1, B2, C and D of that plan try to break T-1056's scored result with two rivals: the
@@ -9,22 +9,33 @@ and rotations. DATA_DIR is the scorer's. Nothing is written.
 --test runs the self-tests of the new pieces (no recordings needed). --c2 and --c3 run only the addenda
 written after the post hoc run and before running them, in remote-shortage-checks.md: C2 is check C with
 T-404's click-by-click grouping, C3 asks whether C2's candidates carry a listener's IPI.
+
+--insert, --dates, --overlap and --ipi-agree were added after an internal review before merging; the
+reviewer's figures came first. They are sensitivity analyses with no criterion and never change the frozen
+verdict. --insert adds C3's listener-like groups to the timelines as codas. --dates groups by the recording
+dates documented in S120's IPI_dataset.xlsx (DATA_DIR/S120, checked by SHA-256; needs openpyxl). --overlap
+reports own overlaps per listener and drops listeners. --ipi-agree compares per-coda IPIs with the
+independent recount, remote_shortage_check.py.
 """
 
 import argparse
 import bisect
 import itertools
 import math
+import re
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
+import openpyxl
 from scipy.ndimage import maximum_filter1d
 from scipy.signal import find_peaks
 
 sys.path.insert(0, str(Path(__file__).parent))
 import remote_shortage as rs
+import remote_shortage_check as rc
 
 # A: time from the latest other annotated end to a coda's start (s), as (lo, hi]
 A_BINS = ((0, 0.25), (0.25, 2), (2, 4), (4, 10), (10, math.inf))
@@ -38,6 +49,17 @@ C_BINS = ((0, 0.25), (0.25, 2), (2, 4), (4, 10))
 C_COUNT, C_RATE = 13, 1.5  # (0.25, 2] needs >= the deficit E_own - O and >= 1.5 times the (2, 4] rate
 # D: possible merged rows
 MERGED_GAP, MERGED_FACTOR = 1.0, 3
+# Post-review modes. --insert: a group starting within TAIL s after the end of an annotated coda of the same
+# voice may be its tail or echo. --dates: S120's workbook and, for reconciliation, the reviewer's dates (some
+# inferred from neighbouring file numbers).
+TAIL = 0.3
+S120 = "8e54f3e28d422e004c0f9be8ede57bc4be7744584ef63f45cf6561229749927e"
+REVIEWER_DATES = {
+    "CETI22-027": "2022-07-09", "CETI23-037": "2023-02-26", "CETI23-109": "2023-03-04", "CETI23-157": "2023-03-07",
+    "CETI23-164": "2023-03-07/08", "CETI23-184": "2023-03-10", "CETI23-203": "2023-03-11", "CETI23-203b": "2023-03-11",
+    "CETI23-205": "2023-03-13", "CETI23-213": "2023-03-13", "CETI23-222": "2023-03-13", "CETI23-223": "2023-03-13",
+    "CETI23-224": "2023-03-13", "CETI23-225": "2023-03-13", "CETI23-232": "2023-03-15", "CETI23-239": "2023-03-15",
+}  # fmt: skip
 
 
 def bin_of(age, bins):
@@ -120,15 +142,19 @@ def b2(c, centre):
     return True
 
 
-def timelines(oc, recs, as_own):
+def timelines(oc, recs, as_own, extra=None):
     """The scorer's timelines() under its primary rule, except that an unknown coda c with
-    as_own(c, centre) is the listener's own coda; the other unknown codas still censor."""
+    as_own(c, centre) is the listener's own coda; the other unknown codas still censor. extra (--insert):
+    codas added per recording; listeners still come from the annotated codas alone."""
     rows, tdate, unknown, found = [], {}, {}, []
     for name in sorted(recs):
+        codas = recs[name]
+        if extra:
+            codas = sorted(codas + extra.get(name, []), key=lambda c: (c["times"][0], c["line"]))
         for centre, width in rs.listeners(recs[name]):
             tag = f"{name} {centre:.3f}"
             tdate[tag], unknown[tag], n = rs.encounter(name), [], Counter()
-            for c in recs[name]:
+            for c in codas:
                 r = rs.role(c, centre, rs.PRIMARY[2])
                 if r == "unknown" and as_own(c, centre):
                     r = "own"
@@ -142,18 +168,22 @@ def timelines(oc, recs, as_own):
     return rows, tdate, unknown, found
 
 
-def primary(oc, recs, as_own, label):
-    """The scorer's primary block (its run(), rotations included) on the re-roled timelines."""
-    rows, tdate, unknown, found = timelines(oc, recs, as_own)
-    ivs, why, ctx, cause = rs.silences(oc, rows, tdate, unknown)
+def rotated(oc, ivs, ctx, own):
+    """E_rot and the rotated cue betas over T-465's 499 seeded rotations, as in the scorer's run()."""
     rsets = oc.risk_sets(ivs)
-    oth, own = rs.clocks(oc, ctx)
     rot_z, betas = [0] * len(rsets), []
     for rot in oc.rotation_shifts(ctx, oc.ROTATIONS):
         Dr = oc.design(ivs, rsets, {t: sorted(rot[t].values()) for t in ctx}, own)
         rot_z = [a + X[pos][0] for a, (_, X, pos) in zip(rot_z, Dr)]
         betas.append(oc.fit(Dr, oc.FULL)[0])
-    E_rot = sum(rot_z) / len(betas)
+    return sum(rot_z) / len(betas), betas
+
+
+def primary(oc, label, rows, tdate, unknown, found):
+    """The scorer's primary block (its run(), rotations included) on the given timelines."""
+    ivs, why, ctx, cause = rs.silences(oc, rows, tdate, unknown)
+    oth, own = rs.clocks(oc, ctx)
+    E_rot, betas = rotated(oc, ivs, ctx, own)
 
     def build(iv):
         return oc.design(iv, oc.risk_sets(iv), oth, own)
@@ -373,6 +403,203 @@ def run_c3(oc, data):
     print(f"READING C3: {'weakened by C3' if c else 'survives C3'}; the frozen verdict stays supported")
 
 
+# ---------------------------------------------------------------- added after an internal review before merging
+
+
+def tail(c, codas):
+    """--insert: c starts within TAIL s after the end of an annotated coda whose IPI lies within the own window of c's."""
+    s = float(c["times"][0])
+    return any(
+        o["ipi"] is not None and abs(o["ipi"] - c["ipi"]) <= rs.PRIMARY[2] and 0 <= s - float(o["times"][-1]) <= TAIL
+        for o in codas
+    )
+
+
+def run_insert(oc, data):
+    recs, *_, names = setup(oc, data)
+    print(
+        "== Insertion, added after an internal review before merging; the reviewer's figures came first. C3's "
+        "listener-like groups in every bin enter the timelines as codas through the scorer's coda() and role(); "
+        f"tail: starts within {TAIL} s after the end of an annotated coda with an IPI within {rs.PRIMARY[2]} ms"
+    )
+    extra, line = {}, 1 + sum(map(len, recs.values()))
+    for name, y, rate, _, groups, ends, _ in detected(data, recs, names, loose):
+        centres = [m for m, _ in rs.listeners(recs[name])]
+        for g in groups:
+            if c3_class(y, rate, g, centres) != "listener-like":
+                continue
+            secs = [float(t) for t in g]
+            times = [round(Fraction(repr(s)), 12) for s in secs]
+            c = rs.coda(y, rate, secs, name=name, row=None, line=line, times=times)
+            assert c["reliable"]
+            line += 1
+            extra.setdefault(name, []).append(c)
+            age = age_at(ends, secs[0])
+            print(
+                f"  {name} at {secs[0]:.3f} s: picks {c['n']}, IPI {c['ipi']:.4f} ms (listener "
+                f"{min(centres, key=lambda m: abs(m - c['ipi'])):.3f}), "
+                + ("no earlier annotated end" if age is None else f"{age:.3f} s after the latest annotated end")
+                + f", tail {'yes' if tail(c, recs[name]) else 'no'}"
+            )
+    clean = {n: [c for c in cs if not tail(c, recs[n])] for n, cs in extra.items()}
+    for label, add in (("all listener-like groups added", extra), ("tails left out", clean)):
+        k = sum(map(len, add.values()))
+        primary(oc, f"{label} ({k} groups)", *timelines(oc, recs, never, add))
+
+
+def s120_dates(path):
+    """Recording name -> {(date, unit sheet)} in S120's workbook, by exact name."""
+    out = defaultdict(set)
+    for ws in openpyxl.load_workbook(rs.checked(path, S120), read_only=True).worksheets:
+        rows = ws.iter_rows(values_only=True)
+        head = next(rows)
+        d, n = head.index("Date"), head.index("Name")
+        for r in rows:
+            out[str(r[n]).strip()].add((r[d].date().isoformat(), ws.title))
+    return out
+
+
+def header_date(path):
+    """The recorder's TAPE=yymmdd field in the WAV header as an ISO date, or None."""
+    with path.open("rb") as f:
+        m = re.search(rb"TAPE=(\d\d)(\d\d)(\d\d)", f.read(4096))
+    return m and "20{}-{}-{}".format(*(x.decode() for x in m.groups()))
+
+
+def by_group(oc, label, ivs, build, E_rot, betas, key):
+    """The scorer's verdict inputs with key[recording] in place of the encounter; rotations as scored (same strata)."""
+    ivs_g = [dict(v, date=key[v["tag"].rsplit(" ", 1)[0]]) for v in ivs]
+    D = build(ivs_g)
+    print(f"-- grouped by {label}: groups {len({x[0] for x in D})} (printed 'encounter' below means this group)")
+    v, per = rs.decide(oc, ivs_g, D, build, E_rot, betas)
+    print("  per group: events, O, E_own, beta cue")
+    for g, b in per.items():
+        sub = [x for x in D if x[0] == g]
+        print(f"   {g}: {len(sub)}, {oc.observed(sub)}, {oc.e_own(sub):.6f}, {b:.6f}")
+    dom = Counter(x[0] for x in D).most_common(1)[0][0]
+    rest = [x for x in D if x[0] != dom]
+    b = oc.fit(rest, oc.FULL)[0]
+    print(
+        f"  without {dom}: events {len(rest)}, O {oc.observed(rest)}, E_own {oc.e_own(rest):.6f}, "
+        f"beta cue {b:.6f}, HR {math.exp(b):.6f}"
+    )
+    print(f"  frozen decision rule under this grouping (reported only): {v}")
+
+
+def run_dates(oc, data):
+    recs, rows, tdate, unknown, names = setup(oc, data)
+    s120 = s120_dates(data / "S120/IPI_dataset.xlsx")
+    print(
+        "== Dates, added after an internal review before merging; the reviewer's figures came first. S120's "
+        "IPI_dataset.xlsx matches its SHA-256. Per recording: S120 rows with exactly this name (date, unit sheet), "
+        "the WAV header's TAPE date, and the grouping key; a recording with no documented date stays its own encounter"
+    )
+    key = {}
+    for name in sorted(recs):
+        got = sorted(s120.get(name, ()))
+        head = header_date(data / f"Remote/{name}.WAV")
+        dates = {d for d, _ in got} | ({head} if head else set())
+        assert len(dates) <= 1, (name, dates)
+        key[name] = dates.pop() if dates else f"{rs.encounter(name)} (undated)"
+        near = sorted(k for k in s120 if k.startswith(f"{name}_"))
+        print(
+            f"  {name}{' (has a listener)' if name in names else ''}: S120 "
+            + (", ".join(f"{d} sheet {s}" for d, s in got) or "none")
+            + (f"; WAV header TAPE {head}" if head else "")
+            + (f"; S120 also lists {', '.join(near)} (another name, not used)" if near else "")
+            + f" -> {key[name]}"
+        )
+    ivs, _, ctx, _ = rs.silences(oc, rows, tdate, unknown)
+    oth, own = rs.clocks(oc, ctx)
+    E_rot, betas = rotated(oc, ivs, ctx, own)
+
+    def build(iv):
+        return oc.design(iv, oc.risk_sets(iv), oth, own)
+
+    by_group(
+        oc,
+        "documented date (S120 or WAV header), undated recordings as their own encounter",
+        ivs,
+        build,
+        E_rot,
+        betas,
+        key,
+    )
+    by_group(
+        oc,
+        "the reviewer's dates, some inferred from file numbers (reconciliation only)",
+        ivs,
+        build,
+        E_rot,
+        betas,
+        REVIEWER_DATES,
+    )
+
+
+def overlaps(rows):
+    """Per listener: own codas, and own codas starting at or before the end of its previous own coda (by start)."""
+    by = defaultdict(list)
+    for r in rows:
+        if r["focal"] == 1:
+            by[r["tag"]].append(r)
+    n_own, n_ov = {}, {}
+    for t, rr in by.items():
+        rr.sort(key=lambda r: (r["start"], r["line"]))
+        n_own[t], n_ov[t] = len(rr), sum(b["start"] <= a["end"] for a, b in itertools.pairwise(rr))
+    return n_own, n_ov
+
+
+def at_lag_edge(centre):
+    """The listener's own window (centre +- PRIMARY[2] ms) crosses an edge of the 1.8-5.0 ms lag window."""
+    return centre - rs.LAG[0] * 1000 < rs.PRIMARY[2] or rs.LAG[1] * 1000 - centre < rs.PRIMARY[2]
+
+
+def run_overlap(oc, data):
+    recs, rows, tdate, unknown, _names = setup(oc, data)
+    found = timelines(oc, recs, never)[3]
+    n_own, n_ov = overlaps(rows)
+    why = rs.silences(oc, rows, tdate, unknown)[1]
+    print(
+        "== Own overlaps, added after an internal review before merging; the reviewer's figures came first. "
+        "Per listener: own codas, own codas starting at or before the end of the previous own coda"
+    )
+    for _, tag, *_ in found:
+        print(f"  {tag}: own {n_own.get(tag, 0)}, overlaps {n_ov.get(tag, 0)}")
+    print(f"  all: overlaps {sum(n_ov.values())}; T-465's own-overlap exclusions {why['own overlap']}")
+    for label, drop in (
+        ("without the listeners with >= 2 own overlaps", {t for t, k in n_ov.items() if k >= 2}),
+        (
+            f"without the listeners whose own window crosses the {rs.LAG[0] * 1000:g}-{rs.LAG[1] * 1000:g} ms lag edges",
+            {tag for _, tag, centre, *_ in found if at_lag_edge(centre)},
+        ),
+    ):
+        primary(
+            oc,
+            f"{label} ({len(drop)}: {', '.join(sorted(drop))})",
+            [r for r in rows if r["tag"] not in drop],
+            tdate,
+            unknown,
+            [x for x in found if x[1] not in drop],
+        )
+
+
+def run_ipi_agree(oc, data):
+    recs, *_ = setup(oc, data)
+    theirs = {(r["name"], c["row"] + 1): c for r in rc.instrument(data, rc.recordings(data)) for c in r["codas"]}
+    pairs = [(c, theirs[c["name"], c["row"]]) for v in recs.values() for c in v]
+    assert len(pairs) == len(theirs)
+    d = [abs(a["ipi"] - b["ipi"]) for a, b in pairs if a["ipi"] is not None and b["ipi"] is not None]
+    print(
+        "== Per-coda IPI, scorer against the independent recount (added after an internal review before merging; "
+        "the plan requires agreement within 0.001 ms)"
+    )
+    print(
+        f"  codas {len(pairs)}; IPI from both {len(d)}, from one only "
+        f"{sum((a['ipi'] is None) != (b['ipi'] is None) for a, b in pairs)}; max |difference| {max(d):.3e} ms; "
+        f"over 0.001 ms {sum(x > 0.001 for x in d)}; same reliable flag {sum(a['reliable'] == b['reliable'] for a, b in pairs)}"
+    )
+
+
 def run(oc, data):
     recs, rows, tdate, unknown, names = setup(oc, data)
     ivs, _, ctx, _ = rs.silences(oc, rows, tdate, unknown)
@@ -383,13 +610,15 @@ def run(oc, data):
     )
     print("-- Rival 1: the censoring rule removes quick starts")
     a = check_a(recs, names)
-    hr, p_lower = primary(oc, recs, b1, f"B1. Unknown codas with an IPI within {B1_NEAR:.2f} ms of the centre as own")
+    hr, p_lower = primary(
+        oc, f"B1. Unknown codas with an IPI within {B1_NEAR:.2f} ms of the centre as own", *timelines(oc, recs, b1)
+    )
     against_b1 = hr >= 0.90 or p_lower > 0.05
     print(
         f"  criterion: HR {hr:.6f} (counts against if >= 0.90), p_lower {p_lower:.4f} (counts against if > 0.05): "
         f"{'COUNTS AGAINST the result' if against_b1 else 'does not count against the result'}"
     )
-    primary(oc, recs, b2, "B2. Every unknown coda as own (a bound, reported only)")
+    primary(oc, "B2. Every unknown coda as own (a bound, reported only)", *timelines(oc, recs, b2))
     print("-- Rival 2: missing or merged annotations")
     c = check_c(data, recs, names)
     check_d(recs, names, rows, ivs)
@@ -440,6 +669,16 @@ def self_test():
     cs = [{"ipi": 3.07, "reliable": True}, {"ipi": 3.09, "reliable": False}, {"ipi": 3.2, "reliable": False}]
     assert [rs.role(c, 3.0, rs.PRIMARY[2]) for c in cs] == ["unknown"] * 3
     assert [b1(c, 3.0) for c in cs] == [True, True, False] and b2(cs[2], 3.0) and not never(cs[0], 3.0)
+    # post-review: a tail starts 0-0.3 s after an annotated end of the same voice (own window); no IPI never matches
+    annotated = [{"ipi": 3.0, "times": [0.5, 1.0]}, {"ipi": None, "times": [2.0, 2.5]}]
+    assert tail({"ipi": 3.04, "times": [1.25]}, annotated) and tail({"ipi": 2.96, "times": [1.0]}, annotated)
+    assert not tail({"ipi": 3.06, "times": [1.25]}, annotated) and not tail({"ipi": 3.0, "times": [1.4]}, annotated)
+    assert not tail({"ipi": 3.0, "times": [0.9]}, annotated) and not tail({"ipi": 3.0, "times": [2.6]}, annotated)
+    # own overlaps: a start at or before the previous own end counts, cues are ignored, order by start
+    mk = [("L", 1, 3, 5), ("L", 1, 0, 2), ("L", 1, 2, 4), ("L", 0, 4, 9), ("L", 1, 6, 7), ("M", 1, 0, 1)]
+    rows = [{"tag": t, "focal": f, "start": a, "end": b, "line": k} for k, (t, f, a, b) in enumerate(mk)]
+    assert overlaps(rows) == ({"L": 4, "M": 1}, {"L": 2, "M": 0})
+    assert [at_lag_edge(c) for c in (1.825, 1.86, 4.94, 4.962)] == [True, False, False, True]
     print("self-tests passed")
 
 
@@ -452,11 +691,15 @@ def main():
     mode.add_argument("--test", action="store_true")
     mode.add_argument("--c2", action="store_true")
     mode.add_argument("--c3", action="store_true")
+    for flag in ("--insert", "--dates", "--overlap", "--ipi-agree"):
+        mode.add_argument(flag, action="store_true")
     args = parser.parse_args()
     if args.test:
         return self_test()
     oc = rs.load_t465(args.data_dir / "t465")
-    (run_c2 if args.c2 else run_c3 if args.c3 else run)(oc, args.data_dir)
+    modes = {"c2": run_c2, "c3": run_c3, "insert": run_insert, "dates": run_dates, "overlap": run_overlap}
+    modes["ipi_agree"] = run_ipi_agree
+    next((f for k, f in modes.items() if getattr(args, k)), run)(oc, args.data_dir)
 
 
 if __name__ == "__main__":

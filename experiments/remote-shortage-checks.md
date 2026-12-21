@@ -28,7 +28,7 @@ self-tests passed
 
 Each was fixed before scoring. None depends on timing between whales.
 
-1. The envelope is the Hilbert transform of the −0.5 to +8 ms segment itself, as in the plan author's reference.
+1. The envelope is the Hilbert transform of the −0.5 to +8 ms segment itself. (An earlier version added "as in the plan author's reference", a scratch script that is not in the repository; the phrase was dropped after the internal review.)
 2. Lags are whole samples from ceil(1.8 ms × rate) to floor(5.0 ms × rate), inclusive.
 3. Pulse and envelope windows are rounded to whole samples. A click whose windows leave the file is not used.
 4. Click agreement counts the clicks that were used. "At least 4 clicks" counts annotated clicks.
@@ -786,4 +786,213 @@ inputs: t465/own_cycle.py and the 66 Remote files match their SHA-256; codas 118
   all candidates: short 60, unreliable 140, reliable 75 (listener-like 25); outside the bins: listener-like 0, other reliable 1
   criterion: (0.25, 2] holds 6 listener-like candidates (counts against if >= 13): does not count against the result
 READING C3: survives C3; the frozen verdict stays supported
+```
+
+## Added after an internal review before merging (21 December 2026)
+
+An internal review before merging found that the post hoc checks above did not test the first 0.25 s after an end, although the primary cue window is (t − 2, t]. It also pointed to S120's documented recording dates, to own overlaps concentrated in a few listeners and to the plan's per-coda IPI requirement for the recount. The reviewer's figures came first; these four modes reproduce or reconcile them. They have no criterion, never change the frozen verdict ("supported") and each was run once, at about 21:22 UTC, in parallel (26–43 s each). `remote_shortage_posthoc.py` was refactored for them (`primary()` now takes timelines, rotations moved to `rotated()`). Afterwards the default run, `--c2` and `--c3` were rerun and reproduce the outputs recorded above line for line. `--dates` also needs openpyxl 3.1.5 and S120's `IPI_dataset.xlsx` in `$DATA_DIR/S120`.
+
+```text
+python3 -I experiments/remote_shortage_posthoc.py "$DATA_DIR" --test
+self-tests passed
+```
+
+### Insertion of C3's listener-like groups (`--insert`)
+
+Each of C3's 25 listener-like groups, in every bin including (0, 0.25], becomes a coda through the scorer's `coda()` (picks as click times) and gets its role for each listener through the scorer's `role()`, so it is that listener's own coda where it lies within 0.05 ms of the centre. Listeners still come from the annotated codas alone. The second block leaves out groups that start within 0.3 s after the end of an annotated coda of the same voice (IPI within 0.05 ms), as possible tails or echoes.
+
+```text
+python3 -I experiments/remote_shortage_posthoc.py "$DATA_DIR" --insert
+inputs: t465/own_cycle.py and the 66 Remote files match their SHA-256; codas 1184; recordings with a listener 16
+== Insertion, added after an internal review before merging; the reviewer's figures came first. C3's listener-like groups in every bin enter the timelines as codas through the scorer's coda() and role(); tail: starts within 0.3 s after the end of an annotated coda with an IPI within 0.05 ms
+  CETI23-109 at 87.499 s: picks 6, IPI 2.6587 ms (listener 2.693), 0.200 s after the latest annotated end, tail no
+  CETI23-157 at 72.487 s: picks 5, IPI 3.0891 ms (listener 3.117), 0.791 s after the latest annotated end, tail no
+  CETI23-203b at 39.096 s: picks 4, IPI 3.1557 ms (listener 3.162), 0.144 s after the latest annotated end, tail no
+  CETI23-213 at 27.846 s: picks 4, IPI 2.9411 ms (listener 2.901), 0.656 s after the latest annotated end, tail no
+  CETI23-222 at 18.073 s: picks 5, IPI 1.8053 ms (listener 1.825), 0.087 s after the latest annotated end, tail no
+  CETI23-222 at 29.426 s: picks 5, IPI 1.8584 ms (listener 1.825), 0.059 s after the latest annotated end, tail no
+  CETI23-222 at 147.337 s: picks 4, IPI 3.4827 ms (listener 3.491), 0.078 s after the latest annotated end, tail no
+  CETI23-222 at 152.551 s: picks 7, IPI 1.8323 ms (listener 1.825), 0.100 s after the latest annotated end, tail no
+  CETI23-222 at 163.825 s: picks 8, IPI 1.8579 ms (listener 1.825), 0.102 s after the latest annotated end, tail no
+  CETI23-222 at 182.108 s: picks 12, IPI 1.7980 ms (listener 1.825), 0.764 s after the latest annotated end, tail no
+  CETI23-222 at 215.402 s: picks 5, IPI 2.1966 ms (listener 2.176), 1.272 s after the latest annotated end, tail no
+  CETI23-222 at 277.818 s: picks 5, IPI 2.1337 ms (listener 2.176), 0.312 s after the latest annotated end, tail no
+  CETI23-223 at 9.184 s: picks 4, IPI 2.8698 ms (listener 2.867), 0.148 s after the latest annotated end, tail no
+  CETI23-223 at 12.943 s: picks 5, IPI 2.8799 ms (listener 2.867), 0.170 s after the latest annotated end, tail no
+  CETI23-223 at 17.514 s: picks 5, IPI 2.8728 ms (listener 2.867), 0.123 s after the latest annotated end, tail yes
+  CETI23-223 at 21.342 s: picks 5, IPI 2.8889 ms (listener 2.867), 0.066 s after the latest annotated end, tail yes
+  CETI23-223 at 148.611 s: picks 5, IPI 2.9169 ms (listener 2.867), 4.419 s after the latest annotated end, tail no
+  CETI23-223 at 313.137 s: picks 7, IPI 4.5389 ms (listener 4.520), 3.674 s after the latest annotated end, tail no
+  CETI23-223 at 327.140 s: picks 10, IPI 4.9996 ms (listener 4.962), 2.627 s after the latest annotated end, tail no
+  CETI23-223 at 347.799 s: picks 4, IPI 4.9328 ms (listener 4.962), 2.046 s after the latest annotated end, tail no
+  CETI23-223 at 388.584 s: picks 6, IPI 3.5346 ms (listener 3.495), 4.032 s after the latest annotated end, tail no
+  CETI23-224 at 76.026 s: picks 5, IPI 2.7258 ms (listener 2.712), 0.061 s after the latest annotated end, tail no
+  CETI23-224 at 89.290 s: picks 4, IPI 3.4162 ms (listener 3.417), 0.342 s after the latest annotated end, tail no
+  CETI23-225 at 32.886 s: picks 4, IPI 3.4921 ms (listener 3.481), 0.132 s after the latest annotated end, tail no
+  CETI23-225 at 96.566 s: picks 7, IPI 3.5193 ms (listener 3.481), 3.624 s after the latest annotated end, tail no
+== all listener-like groups added (25 groups): listeners 27; own 425, cue 1443, unknown 696
+own codas: focal unknown 0, unknown end 0, duplicate flag 0, own overlap 69, origin blocked 0, no follow-up 10, retained 346; sum 425
+silences 346, events 212, censored 134 (cluster end 4, unknown coda 129, other 1)
+O 32; E_own 42.558748 (O/E_own 0.751902); E_rot 62.867735 (O/E_rot 0.509005)
+full fit beta (cue, other activity, own activity) = -0.492140, -0.211493, 0.127161; HR cue 0.611317; encounter jackknife SE 0.364577, HR 0.299180 to 1.249111
+without the encounter with the most events (CETI23-223, 34 events): beta cue -0.669085
+held-out gain -0.000400 nats/event; CETI22-027: events 31, gain 0.016284, CETI23-109: events 4, gain 0.046557 (not scored), CETI23-157: events 9, gain -0.002459 (not scored), CETI23-164: events 4, gain -0.001439 (not scored), CETI23-184: events 5, gain -0.006160 (not scored), CETI23-203: events 32, gain 0.030629, CETI23-205: events 6, gain 0.000690 (not scored), CETI23-213: events 5, gain 0.001089 (not scored), CETI23-222: events 29, gain -0.076919, CETI23-223: events 34, gain -0.046427, CETI23-224: events 17, gain 0.064496, CETI23-225: events 20, gain 0.047907, CETI23-232: events 8, gain 0.002545 (not scored), CETI23-239: events 8, gain 0.003430 (not scored)
+rotations 499: median rotated beta 0.018889, p_lower 0.0080, p_upper 0.9940
+frozen decision rule applied to this variant (reported only): inconclusive
+== tails left out (23 groups): listeners 27; own 423, cue 1437, unknown 696
+own codas: focal unknown 0, unknown end 0, duplicate flag 0, own overlap 69, origin blocked 0, no follow-up 10, retained 344; sum 423
+silences 344, events 210, censored 134 (cluster end 4, unknown coda 129, other 1)
+O 31; E_own 41.662054 (O/E_own 0.744082); E_rot 61.991984 (O/E_rot 0.500065)
+full fit beta (cue, other activity, own activity) = -0.511721, -0.186958, 0.114969; HR cue 0.599463; encounter jackknife SE 0.370467, HR 0.290011 to 1.239111
+without the encounter with the most events (CETI23-203, 32 events): beta cue -0.403468
+held-out gain 0.000515 nats/event; CETI22-027: events 31, gain 0.017028, CETI23-109: events 4, gain 0.048965 (not scored), CETI23-157: events 9, gain -0.002835 (not scored), CETI23-164: events 4, gain -0.001593 (not scored), CETI23-184: events 5, gain -0.006944 (not scored), CETI23-203: events 32, gain 0.031301, CETI23-205: events 6, gain 0.000714 (not scored), CETI23-213: events 5, gain 0.001168 (not scored), CETI23-222: events 29, gain -0.082713, CETI23-223: events 32, gain -0.042084, CETI23-224: events 17, gain 0.067380, CETI23-225: events 20, gain 0.049406, CETI23-232: events 8, gain 0.002786 (not scored), CETI23-239: events 8, gain 0.003601 (not scored)
+rotations 499: median rotated beta 0.006622, p_lower 0.0080, p_upper 0.9940
+frozen decision rule applied to this variant (reported only): supported
+```
+
+### Grouping by documented recording date (`--dates`)
+
+Dates come from S120's `IPI_dataset.xlsx` by exact recording name, and from the WAV header's `TAPE` field (CETI22-027 only). A recording with no documented date stays its own encounter and is marked undated. The reviewer's mapping inferred some dates from neighbouring file numbers (203 as 11 March; 213 and 222–224 as 13 March; 037, 164 and 239 also). It is printed second, for reconciliation only. Rotation p values are reused, because the strata do not change.
+
+```text
+python3 -I experiments/remote_shortage_posthoc.py "$DATA_DIR" --dates
+inputs: t465/own_cycle.py and the 66 Remote files match their SHA-256; codas 1184; recordings with a listener 16
+== Dates, added after an internal review before merging; the reviewer's figures came first. S120's IPI_dataset.xlsx matches its SHA-256. Per recording: S120 rows with exactly this name (date, unit sheet), the WAV header's TAPE date, and the grouping key; a recording with no documented date stays its own encounter
+  CETI22-027 (has a listener): S120 none; WAV header TAPE 2022-07-09 -> 2022-07-09
+  CETI23-037 (has a listener): S120 none -> CETI23-037 (undated)
+  CETI23-038: S120 none -> CETI23-038 (undated)
+  CETI23-070: S120 2023-03-01 sheet A -> 2023-03-01
+  CETI23-086: S120 2023-03-02 sheet A -> 2023-03-02
+  CETI23-093: S120 none -> CETI23-093 (undated)
+  CETI23-093b: S120 none -> CETI23-093 (undated)
+  CETI23-104: S120 2023-03-03 sheet A -> 2023-03-03
+  CETI23-109 (has a listener): S120 2023-03-04 sheet A -> 2023-03-04
+  CETI23-116: S120 2023-03-04 sheet A -> 2023-03-04
+  CETI23-131: S120 none; S120 also lists CETI23-131_FW (another name, not used) -> CETI23-131 (undated)
+  CETI23-157 (has a listener): S120 2023-03-07 sheet A -> 2023-03-07
+  CETI23-163: S120 none -> CETI23-163 (undated)
+  CETI23-163b: S120 none -> CETI23-163 (undated)
+  CETI23-163c: S120 none -> CETI23-163 (undated)
+  CETI23-164 (has a listener): S120 none -> CETI23-164 (undated)
+  CETI23-181: S120 none -> CETI23-181 (undated)
+  CETI23-184 (has a listener): S120 2023-03-10 sheet A -> 2023-03-10
+  CETI23-190: S120 none -> CETI23-190 (undated)
+  CETI23-192: S120 2023-03-10 sheet A -> 2023-03-10
+  CETI23-203 (has a listener): S120 none -> CETI23-203 (undated)
+  CETI23-203b (has a listener): S120 none -> CETI23-203 (undated)
+  CETI23-203c: S120 none -> CETI23-203 (undated)
+  CETI23-205 (has a listener): S120 2023-03-13 sheet R -> 2023-03-13
+  CETI23-213 (has a listener): S120 none -> CETI23-213 (undated)
+  CETI23-213b: S120 none -> CETI23-213 (undated)
+  CETI23-221: S120 2023-03-13 sheet R -> 2023-03-13
+  CETI23-222 (has a listener): S120 none -> CETI23-222 (undated)
+  CETI23-223 (has a listener): S120 none -> CETI23-223 (undated)
+  CETI23-224 (has a listener): S120 none -> CETI23-224 (undated)
+  CETI23-225 (has a listener): S120 2023-03-13 sheet R -> 2023-03-13
+  CETI23-232 (has a listener): S120 2023-03-15 sheet F&U -> 2023-03-15
+  CETI23-239 (has a listener): S120 none -> CETI23-239 (undated)
+-- grouped by documented date (S120 or WAV header), undated recordings as their own encounter: groups 13 (printed 'encounter' below means this group)
+full fit beta (cue, other activity, own activity) = -0.826986, -0.245751, 0.125807; HR cue 0.437366; encounter jackknife SE 0.327343, HR 0.230252 to 0.830778
+without the encounter with the most events (CETI23-203 (undated), 32 events): beta cue -0.718259
+held-out gain 0.020348 nats/event; 2022-07-09: events 31, gain 0.015537, 2023-03-04: events 3, gain 0.084638 (not scored), 2023-03-07: events 8, gain -0.000689 (not scored), 2023-03-10: events 5, gain -0.002673 (not scored), 2023-03-13: events 24, gain 0.043625, 2023-03-15: events 8, gain 0.000860 (not scored), CETI23-164 (undated): events 4, gain -0.001003 (not scored), CETI23-203 (undated): events 32, gain 0.050049, CETI23-213 (undated): events 5, gain 0.001140 (not scored), CETI23-222 (undated): events 22, gain 0.079909, CETI23-223 (undated): events 27, gain -0.103259, CETI23-224 (undated): events 15, gain 0.102605, CETI23-239 (undated): events 8, gain 0.002988 (not scored)
+rotations 499: median rotated beta 0.008007, p_lower 0.0020, p_upper 1.0000
+  per group: events, O, E_own, beta cue
+   2022-07-09: 31, 1, 2.913751, -0.838780
+   2023-03-04: 3, 0, 0.500000, -0.391614
+   2023-03-07: 8, 0, 0.000000, 0.000000
+   2023-03-10: 5, 0, 0.000000, 0.000000
+   2023-03-13: 24, 2, 4.143601, -0.565842
+   2023-03-15: 8, 0, 0.000000, 0.000000
+   CETI23-164 (undated): 4, 0, 0.000000, 0.000000
+   CETI23-203 (undated): 32, 1, 3.905396, -0.997037
+   CETI23-213 (undated): 5, 0, 0.000000, 0.000000
+   CETI23-222 (undated): 22, 9, 12.859524, -0.786706
+   CETI23-223 (undated): 27, 6, 5.122409, 0.079269
+   CETI23-224 (undated): 15, 1, 3.513889, -0.836082
+   CETI23-239 (undated): 8, 0, 0.071429, -0.074610
+  without CETI23-203 (undated): events 160, O 19, E_own 29.124601, beta cue -0.718259, HR 0.487601
+  frozen decision rule under this grouping (reported only): supported
+-- grouped by the reviewer's dates, some inferred from file numbers (reconciliation only): groups 8 (printed 'encounter' below means this group)
+full fit beta (cue, other activity, own activity) = -0.826986, -0.245751, 0.125807; HR cue 0.437366; encounter jackknife SE 0.213111, HR 0.288032 to 0.664123
+without the encounter with the most events (2023-03-13, 93 events): beta cue -1.027917
+held-out gain 0.027923 nats/event; 2022-07-09: events 31, gain 0.015537, 2023-03-04: events 3, gain 0.084638 (not scored), 2023-03-07: events 8, gain -0.000689 (not scored), 2023-03-07/08: events 4, gain -0.001003 (not scored), 2023-03-10: events 5, gain -0.002673 (not scored), 2023-03-11: events 32, gain 0.050049, 2023-03-13: events 93, gain 0.032430, 2023-03-15: events 16, gain 0.001947
+rotations 499: median rotated beta 0.008007, p_lower 0.0020, p_upper 1.0000
+  per group: events, O, E_own, beta cue
+   2022-07-09: 31, 1, 2.913751, -0.838780
+   2023-03-04: 3, 0, 0.500000, -0.391614
+   2023-03-07: 8, 0, 0.000000, 0.000000
+   2023-03-07/08: 4, 0, 0.000000, 0.000000
+   2023-03-10: 5, 0, 0.000000, 0.000000
+   2023-03-11: 32, 1, 3.905396, -0.997037
+   2023-03-13: 93, 18, 25.639422, -0.672506
+   2023-03-15: 16, 0, 0.071429, -0.075023
+  without 2023-03-13: events 99, O 2, E_own 7.390576, beta cue -1.027917, HR 0.357751
+  frozen decision rule under this grouping (reported only): supported
+```
+
+### Own overlaps per listener (`--overlap`)
+
+An overlap is an own coda that starts at or before the end of the listener's previous own coda. Their total is printed beside the count of T-465's own-overlap exclusions. Two sensitivities: without the listeners with at least 2 overlaps, and separately without the listeners whose own window (centre ± 0.05 ms) crosses an edge of the 1.8–5.0 ms lag window.
+
+```text
+python3 -I experiments/remote_shortage_posthoc.py "$DATA_DIR" --overlap
+inputs: t465/own_cycle.py and the 66 Remote files match their SHA-256; codas 1184; recordings with a listener 16
+== Own overlaps, added after an internal review before merging; the reviewer's figures came first. Per listener: own codas, own codas starting at or before the end of the previous own coda
+  CETI22-027 2.394: own 36, overlaps 0
+  CETI23-037 2.813: own 10, overlaps 5
+  CETI23-037 3.145: own 17, overlaps 8
+  CETI23-109 2.693: own 8, overlaps 0
+  CETI23-157 3.117: own 14, overlaps 2
+  CETI23-164 3.644: own 8, overlaps 1
+  CETI23-184 3.124: own 11, overlaps 4
+  CETI23-203 2.652: own 25, overlaps 0
+  CETI23-203 3.122: own 24, overlaps 4
+  CETI23-203b 3.162: own 10, overlaps 1
+  CETI23-205 2.728: own 9, overlaps 1
+  CETI23-213 2.901: own 13, overlaps 3
+  CETI23-222 1.825: own 19, overlaps 2
+  CETI23-222 2.176: own 17, overlaps 0
+  CETI23-222 3.491: own 9, overlaps 0
+  CETI23-223 2.867: own 28, overlaps 1
+  CETI23-223 3.495: own 11, overlaps 0
+  CETI23-223 4.520: own 8, overlaps 0
+  CETI23-223 4.962: own 8, overlaps 0
+  CETI23-224 2.712: own 14, overlaps 7
+  CETI23-224 2.884: own 10, overlaps 5
+  CETI23-224 3.269: own 16, overlaps 8
+  CETI23-224 3.417: own 22, overlaps 13
+  CETI23-225 2.879: own 13, overlaps 1
+  CETI23-225 3.481: own 14, overlaps 1
+  CETI23-232 3.343: own 10, overlaps 1
+  CETI23-239 3.404: own 16, overlaps 1
+  all: overlaps 69; T-465's own-overlap exclusions 69
+== without the listeners with >= 2 own overlaps (11: CETI23-037 2.813, CETI23-037 3.145, CETI23-157 3.117, CETI23-184 3.124, CETI23-203 3.122, CETI23-213 2.901, CETI23-222 1.825, CETI23-224 2.712, CETI23-224 2.884, CETI23-224 3.269, CETI23-224 3.417): listeners 16; own 230, cue 891, unknown 489
+own codas: focal unknown 0, unknown end 0, duplicate flag 0, own overlap 8, origin blocked 0, no follow-up 6, retained 216; sum 230
+silences 216, events 138, censored 78 (cluster end 2, unknown coda 75, other 1)
+O 16; E_own 22.577105 (O/E_own 0.708683); E_rot 40.156313 (O/E_rot 0.398443)
+full fit beta (cue, other activity, own activity) = -0.524463, -0.214194, 0.209003; HR cue 0.591873; encounter jackknife SE 0.309089, HR 0.322943 to 1.084753
+without the encounter with the most events (CETI22-027, 31 events): beta cue -0.493221
+held-out gain 0.002837 nats/event; CETI22-027: events 31, gain 0.009307, CETI23-109: events 3, gain 0.061012 (not scored), CETI23-164: events 4, gain -0.001401 (not scored), CETI23-203: events 20, gain 0.017526, CETI23-205: events 6, gain 0.000900 (not scored), CETI23-222: events 13, gain 0.043472, CETI23-223: events 27, gain -0.066574, CETI23-225: events 18, gain 0.042521, CETI23-232: events 8, gain 0.002434 (not scored), CETI23-239: events 8, gain 0.002143 (not scored)
+rotations 499: median rotated beta 0.009732, p_lower 0.0120, p_upper 0.9900
+frozen decision rule applied to this variant (reported only): supported
+== without the listeners whose own window crosses the 1.8-5 ms lag edges (2: CETI23-222 1.825, CETI23-223 4.962): listeners 25; own 373, cue 1146, unknown 589
+own codas: focal unknown 0, unknown end 0, duplicate flag 0, own overlap 67, origin blocked 0, no follow-up 10, retained 296; sum 373
+silences 296, events 181, censored 115 (cluster end 4, unknown coda 110, other 1)
+O 16; E_own 27.265929 (O/E_own 0.586813); E_rot 48.450902 (O/E_rot 0.330231)
+full fit beta (cue, other activity, own activity) = -0.800628, -0.228639, 0.144684; HR cue 0.449047; encounter jackknife SE 0.305758, HR 0.246618 to 0.817632
+without the encounter with the most events (CETI23-203, 32 events): beta cue -0.673234
+held-out gain 0.018557 nats/event; CETI22-027: events 31, gain 0.013550, CETI23-109: events 3, gain 0.082057 (not scored), CETI23-157: events 8, gain 0.000259 (not scored), CETI23-164: events 4, gain -0.000176 (not scored), CETI23-184: events 5, gain 0.000679 (not scored), CETI23-203: events 32, gain 0.047787, CETI23-205: events 6, gain -0.000151 (not scored), CETI23-213: events 5, gain 0.000824 (not scored), CETI23-222: events 13, gain 0.047604, CETI23-223: events 25, gain -0.078550, CETI23-224: events 15, gain 0.098993, CETI23-225: events 18, gain 0.055498, CETI23-232: events 8, gain -0.000669 (not scored), CETI23-239: events 8, gain 0.002719 (not scored)
+rotations 499: median rotated beta 0.014394, p_lower 0.0020, p_upper 1.0000
+frozen decision rule applied to this variant (reported only): supported
+```
+
+### Per-coda IPI against the independent recount (`--ipi-agree`)
+
+The plan requires IPIs within 0.001 ms. The recount's own parser and estimator (`remote_shortage_check.py`, imported unchanged) run on every coda, and codas are matched by recording and worksheet row.
+
+```text
+python3 -I experiments/remote_shortage_posthoc.py "$DATA_DIR" --ipi-agree
+inputs: t465/own_cycle.py and the 66 Remote files match their SHA-256; codas 1184; recordings with a listener 16
+== Per-coda IPI, scorer against the independent recount (added after an internal review before merging; the plan requires agreement within 0.001 ms)
+  codas 1184; IPI from both 1184, from one only 0; max |difference| 8.882e-16 ms; over 0.001 ms 0; same reliable flag 1184
 ```
