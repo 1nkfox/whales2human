@@ -40,3 +40,14 @@ Check extremes of pitch at outcome and independently reconstruct labels
 and scores. Run python3 -I experiments/search-reversal/score.py DATA
 to print counts, exclusions and scores and write every forecast with
 source locators and loss differences outside the repository.
+
+## After primary scoring
+
+At b548c264 the development gain was −.000339 and April −.001629.
+Keep the rule retired. Following coordinator review and #488, stress
+the April relative offset alone by ±11.27 s, holding all development
+fits fixed. These are symmetric whole-tag timing perturbations.
+#488 instead maps coda times to sensors (091a +11.27 or 091b −11.27).
+Neither coda correction directly changes a model with no coda input.
+Also check how much any nonnegative common scaling could save in
+hindsight, following #480. Neither check selects a rule.
