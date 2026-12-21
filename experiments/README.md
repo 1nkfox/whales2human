@@ -4229,3 +4229,16 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## T-597 Coda-vowel coarticulation depth audit
+
+[T-597](../theories/failed/coarticulation-depth-audit.md) ([exploratory plan](coarticulation-depth-plan.md), [script](coarticulation_depth_audit.py)) audits the published adjacent-coda vowel coarticulation claim in [S58B](../SOURCES.md#s58b-spectral-labels) (`focal-coarticulation-metadata.csv`, `codamd.csv`, and `PhonologyCodaVowel.R` lines 211 to 265) joined to [S81A](../SOURCES.md#s81a-april-annotations) (`Shane_Annotations.xlsx`) and 19 [S06](../SOURCES.md#s06-depth-and-posture) v2 `.mat` deployments (18 at `10.0 Hz` and `sw16_134aprh13.mat` at `12.5 Hz`). Requires Python 3.11+, NumPy, and SciPy; all 22 input SHA-256 digests are verified automatically at runtime.
+
+Place the unmodified source files under `$D` (`$D/S58B/` or `$D/coda-vowel-phonology/`, `$D/S81A/` or `$D/DSWP/`, and `$D/S06/`) and run:
+
+~~~sh
+python3 -I experiments/coarticulation_depth_audit.py --selftest
+python3 -I experiments/coarticulation_depth_audit.py --inputs-root "$D" --boot-reps 1000 --seed 20261221 --json-out /tmp/t597_coarticulation.json
+~~~
+
+Expect `--selftest` to print `selftest passed`. On the full inputs, expect `1097 pairs, 19 tags, 13 dates (7 dev / 6 later), max TsTo-deltasec err = 2e-09 s`; integrity `525/1097 (47.86%) date-swapped rows across 7 tags; 111 cross-bout pairs (max 17377.36 s); 26 non-clean subtype rows`; R exact (`n = 760`) exact-R GLMM `beta = +1.3062` (`p = 0.00215933`), pooled `+depth` `beta = +0.7288` (`p = 0.0879356`), `+depth+post` `beta = +0.6752` (`p = 0.126616`); R clean (`n = 745`) pooled raw `beta = +0.6255` (`p = 0.226577`), `+depth` `beta = +0.2890` (`p = 0.598434`), `+depth+post` `beta = +0.1018` (`p = 0.859993`); R clean `ia vs aa` `0/19 vs 9/435` (`Fisher p = 1.0`), `ai vs ii` Click 1 `6/16` (`+depth p = 0.591174`) vs Last Click `8/16` vs backward `ia` `7/19`; and continuous `f1pk` within-bout `BoutFE + Depth` on R clean `ia = -58.9 Hz` (`p = 0.625343`) and `ai = -10.5 Hz` (`p = 0.950539`). Verdict: not supported on S58B + S06. No manual steps.
