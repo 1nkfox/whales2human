@@ -83,6 +83,47 @@ def dominica(root):
     return earlier, {w: (towed[w], tag[w]) for w in tag}, repeat
 
 
+def calendar(times):
+    # Growcott Fig. 4.3. Manual x locators (zero-based pixels) for the
+    # five marker histories I could follow. Never use the vertical
+    # coordinate to choose a calendar date. See README for omissions.
+    marks = {
+        "HL160": [934, 967, 1134, 1362, 1444, 1532],
+        "HL40": [990, 1364, 1446, 1509, 1554],
+        "LSL20": [440, 505, 643, 740, 1000],
+        "LSR60": [572, 636, 742, 989, 1135],
+        "MLN40": [608, 939, 1133, 1396, 1464],
+    }
+    dates = {}
+    for w, columns in marks.items():
+        shifts = [1990+(x-313.5)*20/1315-t for x, t in zip(columns, times[w], strict=True)]
+        lo, hi = max(shifts)-.25, min(shifts)+.25
+        assert lo <= hi
+        dates[w] = [(lo+t, hi+t) for t in times[w]]
+        print("calendar", w, "origin", round(lo, 3), round(hi, 3),
+              "both eras", dates[w][0][1] < 2003 and dates[w][-1][0] >= 2005)
+
+    # Eligibility only. The union over possible shifts can overstate
+    # support, since different pairs may require incompatible shifts.
+    supported = set()
+    for w, periods in dates.items():
+        for i, (lo, hi) in enumerate(periods[:-1]):
+            gap = times[w][i+1]-times[w][i]
+            if gap > 1:
+                continue
+            rivals = []
+            for other, visits in dates.items():
+                if w == other:
+                    continue
+                for j, (start, end) in enumerate(visits):
+                    if end-lo >= -.5 and start-hi <= .5 and start-hi < gap:
+                        rivals.append((other, j+1))
+            print("short return", w, i+2, "possible other references", rivals)
+            if rivals:
+                supported.add(w)
+    print("calendar upper count", len(supported), "required", 4)
+
+
 def recent(page, rows):
     # Miller Fig. 2.3. IDs follow the panels from bottom left to top right.
     labels = "HL160 HL140 HL40 LNL160 LSL20 LSR60 MLN40 MLS100 NN20".split()
@@ -90,12 +131,14 @@ def recent(page, rows):
     assert set(labels) == set(table)
     frames = page.rects[1::2]  # background then two identical rectangles per panel
     tests, parts, elapsed = {}, defaultdict(list), defaultdict(list)
+    histories = {}
     for name, frame, curve in zip(labels, frames, page.curves, strict=True):
         # Axes cover 15 years and 6.0 to 7.6 ms.
         times = [15*(x-frame["x0"])/frame["width"] for x, _ in curve["pts"]]
         ipi = [micro(6+1.6*(frame["bottom"]-y)/frame["height"]) for _, y in curve["pts"]]
         assert 0 <= min(times) <= max(times) <= 15 and all(a < b for a, b in zip(times, times[1:]))
         assert max(abs(a-b) for a, b in zip(table[name], (ipi[0], ipi[-1]))) <= 2
+        histories[name] = times
         for j in range(1, len(ipi)):
             part = "second" if j == 1 else "final" if j == len(ipi)-1 else "interior"
             delta = times[j]-times[j-1]
@@ -117,6 +160,7 @@ def recent(page, rows):
               "omit ID gain", min(fmean(gains[:j]+gains[j+1:]) for j in range(len(gains))))
         if not e:
             print("interior decisions (recent, first) us", tests)
+    calendar(histories)
 
 
 def kaikoura(root):
