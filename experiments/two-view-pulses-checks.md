@@ -28,3 +28,15 @@ In the middle bout the estimated path change fell from +2.984 to
 Check these post hoc calculations separately. Neither can rescue
 the original 80% criterion. The [plan](two-view-pulses-plan.md)
 and primary scores remain unchanged.
+
+## Scope of the follow-up after seeing the results
+
+The middle bout has 16 of 503,880 deletions as low as the observed
+change and two of 260 in the block control. Independent inspection
+showed a shared set of five omissions. Print the intersection and
+the effect of each single omission after filtering as well. The
+13 coincident jumps among 30 switches and none among 31 repeats
+use overlapping pairs. Show both disjoint parities and tabulate
+the rest of the bouts separately, without bridging missing pairs.
+An independent recount has already looked at all bouts. This is a
+sensitivity analysis, not a fresh evaluation.
