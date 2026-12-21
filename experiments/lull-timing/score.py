@@ -288,8 +288,9 @@ def summarize(train, rows, show, phase):
     print("date mean", "right", w@correct, "constant", w@loss(.5), "motion", w@loss(motion),
           "history", w@loss(p), "timed", w@loss(q), "gain", w@delta,
           "improved", sum(delta > 0), "worse", sum(delta < 0))
+    decisions = {r.call.line: (r.tag, r.sign, correct[i], delta[i]) for i, r in enumerate(rows)}
     if phase:
-        return
+        return decisions
     boot = np.random.default_rng(931).choice(gains, size=(20000, len(gains))).mean(axis=1)
     deletion = (np.sum(gains)-np.array(gains))/(len(gains)-1)
     print("95% paired dates", np.quantile(boot, [.025, .975]),
@@ -324,6 +325,80 @@ def summarize(train, rows, show, phase):
         for i, r in enumerate(rows):
             print(r.call.line, r.tag, r.g, r.sign, *(f"{v:.10f}" for v in (
                 r.net[6], r.net[8], y[i], p[i], q[i], delta[i], before[i], travel[i])), r.link)
+    return decisions
+
+
+def compare_grids(runs):
+    first, second = runs
+    common = sorted(first.keys() & second.keys())
+    w = weights([first[i][0] for i in common])
+    results = []
+    for run in runs:
+        _, signs, votes, gains = zip(*(run[i] for i in common))
+        print("intersection", len(common), "correct", sum(votes),
+              "by date", w@votes, "gain", w@gains)
+        results.append((np.array(signs), np.array(votes), np.array(gains)))
+    a, b = results
+    assert (a[0] == -b[0]).all()
+    print("right on both", sum(a[1]+b[1] == 2), "neither", sum(a[1]+b[1] == 0),
+          "mean gain", w@((a[2]+b[2])/2))
+
+
+def center(steps):
+    """Quieter at +2 than +4 and at +3 than +1. Give each half a vote."""
+    return .5 * (vote(steps[2], steps[4]) + vote(steps[3], steps[1]))
+
+
+def aligned(tag, marks, sensor, show):
+    fs, trace = sensor
+    last = -100
+    result = []
+    counts = Counter()
+    for a in marks:
+        if a.focal != "0.0":
+            continue
+        t, gaps = a.time, a.gaps[:2]
+        if len(gaps) < 2 or min(gaps) < Decimal(".01") or sum(gaps) > HALF:
+            counts["opening"] += 1
+            continue
+        if any(b != a and abs(b.time-t) <= Decimal(".05") for b in marks):
+            counts["competing"] += 1
+            continue
+        ticks = np.array([int((t+i)*Decimal(str(fs))) for i in range(-5, 6)])
+        lo, mid, hi = ticks[0], ticks[5], ticks[-1]
+        if t < 5 or mid >= len(trace) or not np.isfinite(trace[lo:mid+1]).all():
+            counts["history"] += 1
+            continue
+        if t-last < 4:
+            counts["overlap"] += 1
+            continue
+        last = t
+        if hi >= len(trace) or not np.isfinite(trace[mid+1:hi+1]).all():
+            counts["unknown"] += 1
+            continue
+        rot = Rotation.from_euler("ZYX", trace[lo:hi+1, :3] * [1, -1, 1])
+        net = (rot[ticks[:-1]-lo].inv() * rot[ticks[1:]-lo]).magnitude()
+        step = (rot[:-1].inv() * rot[1:]).magnitude()
+        path = np.diff(np.r_[0., np.cumsum(step)][ticks-lo])
+        scores = [center(x) for x in (net[5:], net[4::-1], path[5:], path[4::-1])]
+        if show:
+            print("aligned_row", a.line, tag, *scores)
+        result.append(scores)
+    assert len(result)+counts.total() == sum(a.focal == "0.0" for a in marks)
+    print("aligned", tag, dict(counts), "n", len(result))
+    if result:
+        print("sums net pre path pre", tag, *np.sum(result, axis=0))
+        return np.mean(result, axis=0)
+
+
+def mirrors(dates):
+    print("aligned means net pre path pre", np.mean(dates, axis=0))
+    for index in (0, 2):
+        margins = np.array([d[index]-d[index+1] for d in dates])
+        omit = (margins.sum()-margins)/(len(margins)-1)
+        boot = np.random.default_rng(931).choice(margins, (20000, len(dates))).mean(axis=1)
+        print("net" if index == 0 else "path", "over mirror", margins.mean(),
+              "omit", omit.min(), omit.max(), "95%", np.quantile(boot, [.025, .975]))
 
 
 def main():
@@ -336,15 +411,24 @@ def main():
     tags = DEV + (LATER if later else [])
     calls = read_calls(args.root, tags)
     panels = [[], []]
+    checks = []
+    runs = []
     for tag in tags:
         sensor = sensors(args.root, tag)
         audit = links(tag, calls)
+        if (tag in LATER) == later:
+            day = aligned(tag, calls[tag], sensor, args.rows)
+            if day is not None:
+                checks.append(day)
         for phase, panel in enumerate(panels):
             panel.extend(trials(tag, calls, sensor, audit, phase))
     for phase, panel in enumerate(panels):
         train = [r for r in panel if r.tag in DEV]
         test = [r for r in panel if r.tag in LATER] if later else train
-        summarize(train, test, args.rows, phase)
+        p = summarize(train, test, args.rows, phase)
+        runs.append(p)
+    compare_grids(runs)
+    mirrors(checks)
 
 
 if __name__ == "__main__":
