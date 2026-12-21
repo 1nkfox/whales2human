@@ -4260,3 +4260,32 @@ return lines list file, origin, target, then three triples in prior,
 future and delayed order. Each triple gives certain, observed and possible
 flags. Pair lines list other then wearer rows, scores and accepted delays.
 The checker prints offsets and accepted delays for the same 53 pairs.
+
+### May arrival coverage
+
+The [post-score diagnostic](may-arrival-coverage.md) uses the same files,
+environment and cuts. The TSV and JSON outputs below are local diagnostics.
+
+```sh
+T=$(mktemp -d)
+python3 -I experiments/may_arrival_coverage.py "$D" --tsv "$T/pairs.tsv" --sets "$T/a.json"
+python3 -I experiments/may_arrival_coverage_check.py "$D" --rows --sets "$T/b.json"
+cmp "$T/a.json" "$T/b.json"
+```
+
+Expect identical JSON for 515 rows. Each value is a list of every
+passing offset in samples, an empty list if none passes, or the
+collision label. In the TSV, role 0 is the other voice and 1 the
+wearer. The three click columns give inclusive ranges, then their
+intersection. A collision entry such as `3~9.2` means click 3 is too
+close to click 2 on row 9. Screened rows have no scores. For the 53
+pairs expect 15 collisions, 26 further incomplete pairs, 11 with one
+choice and one with two. The 11 give 1,112 and 1,413 within-pulse
+combinations on the two dates with zero classification changes.
+
+The calibration floor is 172672249/216604069 (rank 574 of 604, sw140b
+clip 27 row 15, +1,800 samples). The first program uses integer
+cross-products to test strict inequality. A listed mark fell in the
+displaced first search in 13/604 controls on 20 May, including 2/30
+passing controls, and 6/338 on 23 May, where none passed. The floor
+control has no such mark. All controls were retained.

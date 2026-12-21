@@ -64,6 +64,53 @@ Subtract 2,396,788 from 2,418,794 and 2,418,992. The two delays are
 22,006 and 22,204 samples. Divide by 60 for **366.77 and 370.07 ms**.
 Both fall inside the same window. Which path arrived directly is open.
 
+## Why only one pair passed
+
+[Follow-up after the original score](../../experiments/may-arrival-coverage.md)
+· [Code and replay](../../experiments/README.md#may-arrival-coverage)
+
+We reopened the same 11 FLACs containing the 53 pairs. All 106 rows
+have complete, nonzero windows at the first three marks. **No additional
+pair passes.** These counts give the first reason each pair stops.
+
+| Pair outcome | 20 May | 23 May | Both |
+| --- | ---: | ---: | ---: |
+| A mark within 20 ms of another click | 15 | 0 | 15 |
+| No common offset on one or both rows after screening | 16 | 10 | 26 |
+| Both rows measurable, no separated alternative | 5 | 6 | 11 |
+| Both rows measurable with an alternative | 1 | 0 | 1 |
+
+- Only three of the 15 collisions involve a first click among the
+  screened triples. The other 12 involve later clicks needed for the test.
+- Of the 26 pairs with no common offset, the other voice alone fails
+  in 19, the wearer alone in four and both in three. For example, the
+  closest pair is sw143a_Coda_8 rows 31 and 30. On row 31, the three
+  clicks clear the floor at offsets −13…+2, −80…−62 and −24…−7
+  samples respectively. Each has strong local energy. The first two
+  ranges are disjoint, ruling out a common offset.
+- The 11 pairs with just one solution allow a narrower check. All
+  2,525 combinations of **above-floor positions within those pulses**
+  preserve the order, prior second and 0.2–1 s classification. These are
+  positions in 11 pairs. No row spans over 23 samples (0.383 ms)
+  across accepted positions. A rival must be **over 120 samples** away.
+  The highest separated rival among these pairs scores 0.6000 in
+  sw140b_Coda_12 row 11, below 0.797179.
+
+**Why the evaluation date cannot pass.** In every one of the 169
+isolated rows on 23 May, at least one click confines all passing offsets
+to a span of at most 30 samples (0.5 ms). Intersecting with the other
+two clicks can only shrink that span. The five-pair threshold is
+unreachable on these files under this rule. Physical reflections may
+still exist.
+
+We checked all 1,171 positions per eligible row. Anchoring the search
+on the best offset can in principle hide two separated alternatives.
+It does so once among 471 eligible rows, outside these 53 pairs.
+In sw140b_Coda_27 row 65, −28 and +106 are 134 samples apart, but
+each is within 120 samples of the winner at −13. This changes no count.
+The two decoders agree on the complete offset sets and exclusions for
+all 515 known-role rows. No threshold, pair or click was replaced.
+
 ## Let every mark move, even where no rival passed
 
 Use the 27 original worksheets. Exclude 243 rows from files with missing
