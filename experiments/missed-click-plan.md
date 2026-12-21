@@ -170,3 +170,14 @@ at 08:30. Check the decision inputs and scores on every pair in
 those files. No other file has an eligible parent pause. This is
 a retrospective check. Do not mix any of those dates into the
 independent sample. No change to the 86 reserved files.
+
+
+## Other studies on the same deployment
+
+After launching the frozen jobs, before reading new results, I
+compared the list to [#411's input hashes](https://github.com/9yocat-rgb/whales2human/blob/af912e15d19bada60e3f3f2fbbc683c2b044c548/experiments/repeated-wait/inputs.sha256).
+Its alternating-wait test uses 25 of these files, the 22:00 UTC
+files from December and January. Report sensitivity omitting those
+files and omitting their whole dates (leaving November). The primary
+comparison is on different dates from #834. No guarantee of novelty
+relative to the whole repository, including earlier work on buoys.

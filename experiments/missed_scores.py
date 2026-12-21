@@ -164,3 +164,9 @@ if __name__ == "__main__":
         print("\n", sample, view)
         summary(*([r for r in table if r["sample"] == sample and r["view"] == view]
                   for table in tables))
+    for whole_dates in (False, True):
+        print("\nExclude #411", "dates" if whole_dates else "files")
+        summary(*([r for r in table if r["sample"] == "new" and r["view"] == "A"
+                   and (r["date"] < "2023-12" or
+                        (not whole_dates and not r["file"].endswith("--22-00-00")))]
+                  for table in tables))
