@@ -124,6 +124,12 @@ python3 -m venv "$D/listener-env"
 
 For a direct spot check, take dialogue rows 420, 904 and 466 on `sw15_061bprh10.mat`. Set `i = floor(10 * (TsTo + ICI1 + ICI2 + ICI3 + ICI4))`. With zero-based indices, subtract the median of pressure samples `i-4` through `i` from the median of `i+196` through `i+200`. Expect **+3.4735, +5.2650 and −4.1724 m**, respectively. A separate local recount using sliding medians, direct timestamp searches and augmented least squares matched all six sets of rows, depth changes and forecasts at printed precision. This is a calculation check on the same data. The command above runs the published analysis only.
 
+## T-1003 When can the long-stay test pass?
+
+[Plan](stay-resolution/plan.md) · [Reproduction](stay-resolution/) · [Results](../theories/current/stay-resolution.md)
+
+Check count-only feasibility and compare uniform and order-preserving tests on synthetic sequences with matched margins.
+
 ## Paired descent
 
 [T01](../theories/current/paired-descent.md) uses the [plan](paired-descent-plan.md)

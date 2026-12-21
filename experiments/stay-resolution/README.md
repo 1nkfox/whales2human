@@ -21,7 +21,8 @@ O=$(mktemp -d)
 python3 -IB "$P/resolution.py" "$O"
 python3 -IB "$P/check.py" "$O"
 python3 -IB "$P/phase.py" "$O"
-for file in bounds frontier chances rotations phase
+python3 -IB "$P/linear.py" "$O"
+for file in bounds frontier chances rotations phase linear
 do
   diff -u "$P/$file.csv" "$O/$file.csv"
 done
@@ -127,3 +128,20 @@ tests. [phase.csv](phase.csv) gives exact fractions and rounded
 probabilities. A separate literal word enumeration agreed on all
 40 initial and joint probabilities. This is a finite enumeration,
 with no random draws or fitted parameters.
+
+For two dates of twelve, let j₁ and j₂ be the intersections of fast
+and stay positions. Uniform exchange requires j₂≥5 and j₁+j₂≥9.
+The per-date weights for j=0,…,6 are (1,36,225,400,225,36,1) when
+scattered and (1,2,2,2,2,2,1) for independent run phases. Summing
+the products over the seven passing pairs gives 103/8712 and 17/144.
+
+[linear.py](linear.py) separately enumerates balanced binary strings
+without wrapping. A word with c changes in n positions has probability
+proportional to q^(n−1−c) × (1−q)^c for the stated symmetric law.
+Group cue words by c to form an exact conditional reference. Weight
+each cue and outcome word by its own mass for independent draws.
+With copying, weight the cue once. Repeat the same joint gate as
+above. The input q is specified before conditioning on balance.
+[linear.csv](linear.csv) includes exact fractions. The final two
+columns are rounded. No independence across overlapping stays or
+specific transition law is asserted in the actual tags.
