@@ -54,9 +54,14 @@ def site_km(a,b):
     return 12742*np.arcsin(np.sqrt(h))
 
 
+def outside(labels):
+    return all(area not in ("GAL", "", "#N/A") for area in labels)
+
+
 def footprint(local):
     rng = np.random.default_rng(3502)
     reports = [defaultdict(list) for _ in range(3)]
+    sites = mixed_sites = mixed_cells = 0
     for (d,c,t,length),cells in sorted(local.items()):
         usable = {a:rows for a,rows in cells.items() if len(rows)>=2}
         if len(usable)<2:
@@ -66,7 +71,16 @@ def footprint(local):
         for p,records in usable.items():
             ids[p] = np.arange(len(values),len(values)+len(records))
             values.extend(z for z,a in records)
-        region = next(iter(usable.values()))[0][1]
+        # The permutation pool includes every usable site, even for a
+        # two-site score. Verify GAL membership on that entire pool.
+        labels = [{area for _,area in records} for records in usable.values()]
+        areas = set.union(*labels)
+        sites += len(labels)
+        mixed_sites += sum(len(a)>1 for a in labels)
+        mixed_cells += len(areas)>1
+        if areas & {"", "#N/A"} or ("GAL" in areas and len(areas)>1):
+            raise ValueError("Unknown or mixed GAL status in permutation pool")
+        non_gal = outside(areas)
         m = np.asarray(values)
         z = np.vstack((m,rng.permuted(np.tile(m,(999,1)),axis=1)))
         def difference(i,j):
@@ -83,9 +97,11 @@ def footprint(local):
             return between-within
         scores = [(site_km(a,b),difference(ids[a],ids[b])) for a,b in combinations(usable,2)]
         for k in range(3):
-            use = [value for km,value in scores if (k!=1 or region!="GAL") and (k!=2 or km>=5)]
+            use = [value for km,value in scores if (k!=1 or non_gal) and (k!=2 or km>=5)]
             if use:
                 reports[k][d].append(np.mean(use,axis=0))
+    print("loc audit: sites, mixed-label sites, mixed-label cells",
+          sites, mixed_sites, mixed_cells, "unknown or mixed GAL status", 0)
     for name,group in zip(["all","nonGAL","5 km"],reports):
         print("footprint",name,"units days",sum(map(len,group.values())),len(group))
         if group:
@@ -153,7 +169,8 @@ def triples(fixed):
             k = min(sep)
             same,other = (i-k,i+k) if rows[i-k][0]==site else (i+k,i-k)
             err = [abs(value-rows[v][1]) for v in (same,other)]
-            samples.append((i,same,other,cell,area,*err))
+            labels = (area,rows[same][2],rows[other][2])
+            samples.append((i,same,other,cell,labels,*err))
     print("matching",dict(counts))
     return sorted(samples)
 
@@ -208,7 +225,14 @@ def main():
             selected.append(v)
             seen.update(v[:3])
     report(selected,"disjoint")
-    report([v for v in rows if v[4]!="GAL"],"nonGAL")
+    # Keep the original catalogue indices and chosen neighbors. No rematching.
+    old = {v[0] for v in rows if v[4][0]!="GAL"}
+    strict = [v for v in rows if outside(v[4])]
+    print("loc audit: mixed triples, unknown triples, changed centers",
+          sum(len(set(v[4]))>1 for v in rows),
+          sum(bool(set(v[4]) & {"", "#N/A"}) for v in rows),
+          len(old.symmetric_difference(v[0] for v in strict)))
+    report(strict,"nonGAL")
     report([v for v in rows if v[1]<v[0]],"same site before")
     report([v for v in rows if v[1]>v[0]],"same site after")
     report([v for v in rows if min(v[-2:])>1e-12],"post hoc no exact matches")

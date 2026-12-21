@@ -4248,3 +4248,8 @@ Expect an initial difference .039745 on 30 dates, followed by
 .111340 and .134265. The separate checker directly enumerates
 the original pairs and verifies all matching indices, dates and
 errors by looking for midpoints. No coordinates are output.
+The location checks print one mixed-label cell among 110 with no mixed
+GAL status, zero mixed triples and zero changed centers. Expect 41 cells
+on 14 dates (.037897) in the original outside-GAL screen. Both scripts
+give 252 triples on 13 dates (.033793, 11 wins) after checking all three
+calls. Use a fresh details path for each run.

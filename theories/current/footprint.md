@@ -81,6 +81,27 @@ its omission. A separate calculation enumerating pairs of outer
 rows and checking the midpoint verifies all 545 triples and errors.
 It also reproduces the original three differences by direct pairing.
 
+## Did any Galápagos calls slip through?
+
+[@RenatBogdanov](https://github.com/DenisSergeevitch/whales2human/pull/797#discussion_r5001509439)
+noticed that the first version tested only the center of each triple
+and assigned the first call's region to the entire original comparison
+cell. [Review plan](https://github.com/weals-theater/whales2human/commit/61b8664d28955b7338598589dcbdd4c9c11c13dc).
+
+We kept the original matches and required a known location outside GAL
+for **all three calls**. None of the 545 triples mixed labels or had
+a missing label. The same 252 centers remain, with 11 wins on 13 dates
+and difference .033793. The checker now computes this contrast directly.
+
+In the earlier screen, no usable site mixed labels among 272 sites.
+**One of 110 cells did contain two different labels. Both were outside
+GAL.** We check every contributing row in each permutation pool and
+stop on missing or mixed GAL status. The second implementation checks
+both sites in each pair. The same 41 cells on 14 dates give .037897,
+with zero of 999 shuffles as large. Neither exclusion changed a score
+on this release. The primary table of 545 matches and errors was
+byte-identical before and after the correction.
+
 ## What can still go wrong?
 
 On 13 April 1993, center 12843 has same-site error .793952 against

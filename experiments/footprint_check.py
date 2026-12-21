@@ -53,7 +53,8 @@ def original(rows):
             within = [fmean(abs(i-j) for i,j in combinations(v,2)) for v in (a,b)]
             observed = fmean(abs(i-j) for i,j in product(a,b))-fmean(within)
             compare[0].append(observed)
-            if usable[p][0][1]!="GAL":
+            if all(r not in ("GAL","","#N/A")
+                   for site in (p,q) for _,r in usable[site]):
                 compare[1].append(observed)
             if 12742*asin(dist(point(p),point(q))/2)>=5:
                 compare[2].append(observed)
@@ -123,5 +124,8 @@ data = parse(Path(sys.argv[1]))
 original(data)
 matched = select(data)
 evaluate(matched)
+outside = {i for i,v in data.items() if v[4] not in ("", "#N/A", "GAL")}
+print("all three outside GAL")
+evaluate({i:v for i,v in matched.items() if {i,v[0],v[1]} <= outside})
 if len(sys.argv)>2:
     check(matched,Path(sys.argv[2]))
