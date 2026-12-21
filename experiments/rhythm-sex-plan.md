@@ -96,3 +96,22 @@ wearers. A's sex is unknown here. Keep these checks separate. No F04 dates.
   source rows separately. Travel time, echoes, motion, earlier decisions
   and shared activity remain unknown. Seek new localized encounters
   with age-matched individuals of both sexes before inferring a response.
+
+## T-776 · Fit before later scores
+
+[First plan](https://github.com/Waland2/whales2human/commit/73acc49391ee1d3c6f8e356127238a22ee5d7e20).
+After excluding 780 and 799, 346 of 354 assigned openings qualified
+on 14 training dates. In-sample balanced accuracy .692400 vs .564445
+using span. The two males split sharply (53/53 vs 7/39 correct).
+Add a diagnostic omitting each training whale from both centroids
+in turn, leaving H and the primary rule fixed. Check how many decisions
+change. Compute the shared-recording comparisons from S82R in the recount.
+Use integer nanoseconds. Check conflicting credits retrospectively.
+Filter the previous B opening for competing marks through A1. Count
+competition at the target separately, never filter on it in the primary.
+Rotate across numeric groups within date and caller for historical clips,
+lexical REC on tags. Reconstruct the S07 clock from exact common samples.
+Use the [#535](https://github.com/DenisSergeevitch/whales2human/pull/535)
+first-difference peak diagnostic at 500 ms plus cumulative gaps on
+channel one (±2 ms, above ≥19 of 20 controls displaced ±15…150 ms in
+15 ms steps, and above three times their median). No threshold changes.
