@@ -52,3 +52,20 @@ Independently verify both endpoint decisions. One reused date gives a
 sensitivity range, no population uncertainty estimate. This family omits
 common clock shifts, drift and source errors. A shared activity change
 could affect both tags. Never infer a preferred clock from the scores.
+
+## After the primary sweep
+
+The two one-tag allocations give +.006285 and −.043520 for B, with
+Δ +.004808 and −.024450 respectively. Repeating B's last two seconds
+beats the cut at both. We saw the individual ranges, not the joint
+comparison below. The original robustness test has failed.
+
+One post hoc challenge to any stronger interpretation. Is there **any**
+split in the same family with both signs positive and the reduced
+forecast beating B's previous rate at that very split? Take the maximum
+over splits of the smaller sign margin capped at the gain over that
+baseline. Report its value and witness, including all three components.
+This deliberately favors the cut and uses the outcomes. Also omit
+each single call in turn at the endpoints, reporting ranges for
+the two signs. These diagnostics cannot change the primary decision,
+locate a clock or turn one recording into a validation sample.
