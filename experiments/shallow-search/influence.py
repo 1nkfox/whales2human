@@ -1,6 +1,8 @@
 """Post hoc T-509 checks on development only. Keep the minute rule fixed."""
+import csv
 import sys
 from contextlib import redirect_stdout
+from itertools import product
 from pathlib import Path
 
 import numpy as np
@@ -31,6 +33,28 @@ def delete_crossings(rows):
             print(*key, omit.sum(), z[omit].sum(), fixed, refit(reduced))
 
 
+def april_check(table):
+    """Rotate flags on the two April recipients. Reuse only saved forecasts."""
+    with table.open(encoding="utf-8") as f:
+        rows = [r for r in csv.DictReader(f) if int(r["shift_cs"]) == 0]
+    fast = np.array([float(r["median_s"]) < .5 for r in rows])
+    y = np.array([int(r["crossing_tick"]) > 0 for r in rows])
+    p, q = (np.array([float(r[k]) for r in rows]) for k in ("history", "expected_fast"))
+    recipients = sorted({r["B"] for r in rows})
+    variants = []
+    for b in recipients:
+        m = np.array([r["B"] == b for r in rows])
+        variants.append([sum((score.update(p[m], q[m], np.roll(fast[m], i))-y[m])**2)
+                         for i in range(m.sum())])
+    losses = np.array([sum(pair) for pair in product(*variants)])/len(rows)
+    print("April mean risk, observed rate", p.mean(), y.mean())
+    f = score.update(p, q, fast)
+    for label, m in (("fast", fast), ("slower", ~fast)):
+        print("April", label, m.sum(), "saving", np.mean(((p-y)**2-(f-y)**2)[m]))
+    print("April actual", losses[0], "as low or lower", sum(losses <= losses[0]+1e-14),
+          "/", len(losses), "always slower", np.mean((score.update(p, q, 0)-y)**2))
+
+
 def main(root):
     tags = score.inputs(root, score.DEV)
     savings = []
@@ -51,3 +75,5 @@ def main(root):
 
 if __name__ == "__main__":
     main(Path(sys.argv[1]))
+    if len(sys.argv) == 3:
+        april_check(Path(sys.argv[2]))
