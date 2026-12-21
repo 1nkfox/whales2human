@@ -90,3 +90,53 @@ I have seen those counts, not the following scores.
    Check the two marked positives in both acoustic tables against
    the selected A minute and the original 180–120 s window.
    Check B's own activity on all twelve. No arrival assumption.
+
+## Checking the figures
+
+In [Oliveira](../SOURCES.md#s300z-azores-overlap-and-short-depth-bins)
+use the grey depth lines on PDF pages 50 and 68. On page 50
+take the second and third upper panels and the first two lower
+panels. Calibrate from the first tick to 18:20, 00:36, 02:16
+and 20:06 respectively. On page 68 use rows 2, 3, 5 and 6 on
+the shared elapsed axis, 0 to 14 h. Endpoints of the drawn lines
+extend to about 7, 16, 22 and 16 h on page 50, versus 7, 13, 22
+and 16 h on page 68. In particular the second rendering of 222b
+ends short of the recorded duration. Neither axis establishes
+the last audio sample. Do not extend coverage to the end of a plot.
+
+| Tag | Page 50 vertices / distinct times in overlap | Shortest–longest step (s) | Page 68 vertices / distinct times | Shortest–longest step (s) |
+| --- | ---: | ---: | ---: | ---: |
+| 222a | 1106 / 573 | 36.8–75.5 | 546 / 315 | 63.2–129.1 |
+| 222b | 529 / 254 | 84.0–87.4 | 554 / 315 | 63.2–129.1 |
+| 228a | 953 / 445 | 115.7–233.7 | 1294 / 776 | 63.2–129.7 |
+| 228b | 1231 / 611 | 84.6–88.0 | 1254 / 760 | 63.2–129.7 |
+
+These are drawing vertices returned by PyMuPDF. Sort unique
+horizontal positions because some points double back. Spacing
+is a property of the figure. It cannot tell us the original
+sensor rate. Every longest span at ≤3 s spacing is zero.
+Independently, with pypdf 7.4.2 decode the form streams Meta277
+(second profile), Meta278 (first), Meta279 (both), then Meta336
+(rows above). Keep grey stroke G .314, straight runs with at least
+19 line operators after a move and join adjacent runs sharing an
+end. The stream contains repeated points. Counting unique x over
+the full paths gave 674, 674, 677, 677 and 374, 704, 1165, 840
+with both readers. The smallest distinct native step was .99
+units in all eight. Even allowing 1,400 units for a six-hour
+span would leave steps over 15 s.
+
+Vary each reported start and duration by −1, 0 or +1 minute
+independently. Overlap stays 355–361 and 869–871 minutes. On
+21 July 2020, 203a ends at 14:35, 68 min before 203b starts.
+No overlap under any of the 81 combinations. These perturbations
+illustrate rounding sensitivity, without estimating clock error.
+
+[Plot plan](https://github.com/lazarevtill/whales2human/commit/bbee25d55b4f5f202b19b92ce4f67812820e4188)
+· [Bin plan](https://github.com/lazarevtill/whales2human/commit/3cc02702708a68678225d696c134ae1678bc95ca)
+· [First checks](https://github.com/lazarevtill/whales2human/commit/ece4faa6bcf8129f14628f34bcca4e8509d49013)
+· [Reweighting plan](https://github.com/lazarevtill/whales2human/commit/fbfd61becf7334a06abc0fd8ecf7169d120a816e)
+· [Separate calculation](https://github.com/lazarevtill/whales2human/commit/2b6ec423a3d2bf1360c41800b13594b2b332d31f)
+· [Results](../theories/failed/buzz-mean.md#twelve-retreats-and-two-repeated-events).
+The three new logs reproduced byte for byte in an empty Python
+environment with fresh source downloads. The timing and margin
+tests retain their original cutoffs. No verified reception.

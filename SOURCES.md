@@ -161,7 +161,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @Takexito · [#297](https://github.com/DenisSergeevitch/whales2human/pull/297) | [T-297](theories/current/pair-range.md) | Reuse [S01](#s01-dominica-dialogues) dialogue rows (REC, nClicks, ICIs, Whale, TsTo) to link codas between same-day tags and fit arrival-time differences. Reuse S01 `DominicaCodas.csv` Date via [S19A](#s19a-retagged-deployment) codaNUM2018, matched on REC, TsTo and nClicks, for recording dates only. Reuse [S06](#s06-depth-and-posture) v2 depth `p` at 10 Hz for 078a, 078c, 090a, 090b, 119a and 119b, and add 091a and 091b from the same archive (checksums in `experiments/pair-range.sha256`), for vertical separation only. No source rows, audio or sensor traces distributed. The post-review single-source fixture in `--selftest` is synthetic and uses no external material. |
 | 2026-12-20 | @lazarevtill · [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300) | [T-300](theories/failed/buzz-level.md) | Reuse [S148M](#s148m-norwegian-minute-records) (199a/b, 182a/b, 186a/b) and [S160W](#s160w-norway-2019-paired-tags) (241a/b, 244a/245a, 255b/c, 259a/b) for baseline windows, minute clocks, first depths, strokes and buzz starts. Fit on the former and score small net depth changes on the latter. [S95T](#s95t-norway-deployment-clocks) for field context, [S101T](#s101t-paired-tag-times) for 2017 cutoffs and [S164F](#s164f-double-deployments) via [#164](theories/failed/two-tags.md) for exclusions. [S300R](#s300r-receiver-search) reuses [S-T18](#s-t18-tag-wearers), [S06](#s06-depth-and-posture) and [S19A](#s19a-retagged-deployment) for the Dominica receiver, clock and within-minute movement checks. For [turns](theories/failed/buzz-level.md#does-the-other-whale-reverse-direction) reuse those pressure records and marks, both Norwegian inputs for net reversals, [S174G](#s174g-gulf-trio) for candidate creaks, exposure and alignment, and [S300L](#s300l-gulf-depth-series) for three-second depths and matched comparisons. [S300A](#s300a-buzz-arrival-audit) compares the 3S labels to [S101B](#s101b-buzz-tables) and checks the same Gulf and Dominica decisions against pre-cue slowing. [S300P](#s300p-paired-recording-search) screens releases and uses the same figures and pressure tracks for all 60 minute origins. [S300B](#s300b-slowing-and-buzz-timing) uses these records and the two calves’ pitch for a pressure-triggered forecast, timing and rank checks. [S300G](#s300g-search-for-paired-recordings) checks the Azores and other catalogs and reuses the pressures including 133a for 30 movement and timing comparisons. [S300C](#s300c-which-tags-overlapped) checks overlap of the seven pairs, Azores coverage and 30 conditional turn comparisons on the same pressure records. [S300D](#s300d-atlantic-archives-and-azores-tags) checks the two Atlantic pairs, Azores releases and three movement forecasts over 100 non-overlapping schedules. |
 | 2026-12-21 | @lazarevtill · [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300) | [T-300](theories/failed/buzz-blocks.md#why-no-clock-choice-can-pass) | [S300V](#s300v-what-can-be-verified) checks the timing control on every April pressure tick, the Delaware profile links, Azores figures and later submissions. Replayed the existing scores. |
-| 2026-12-21 | @lazarevtill · [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300) | [T-300](theories/failed/buzz-mean.md) | [S300M](#s300m-deep-dive-and-minute-means) checks new submissions, Delaware tags and Azores catalogs. Bound turns from Norwegian minute means and check short depth bins and own buzzes. |
+| 2026-12-21 | @lazarevtill · [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300) | [T-300](theories/failed/buzz-mean.md) | [S300M](#s300m-deep-dive-and-minute-means) checks new submissions, Delaware tags and Azores catalogs. Bound turns from Norwegian minute means and check short depth bins and own buzzes. [S300Z](#s300z-azores-overlap-and-short-depth-bins) adds Azores clocks and checks all six Norwegian tags. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1669,8 +1669,9 @@ terms, link only. On 10 August 2010 **pm10_222a and pm10_222b**
 both had audio and sensors. The times 6 h 14 min and 15 h 08 min
 are durations **on each wearer**, not start times or evidence of
 simultaneous wear. The paper separates own and nearby clicks and
-studies codas. I could not establish cross-tag overlap, locate the
-raw WAVs or verify feeding arrivals.
+studies codas. The [later thesis check](#s300z-azores-overlap-and-short-depth-bins)
+establishes nominal overlap. I could not locate the raw WAVs or
+verify feeding arrivals.
 
 For the newer field campaign, Oliveira and Cascão,
 [DETEKT Deliverable 4](https://doi.org/10.5281/zenodo.24692390),
@@ -1809,8 +1810,9 @@ the extracted Figure 1 JPEG, SHA-256
   of the Azores thesis, indexed 2015. The [OpenAlex record](https://api.openalex.org/works/W2241369316)
   links a PDF and [CORE](https://api.core.ac.uk/v3/outputs/61445435)
   catalogs the document. The repository presented a verification
-  page. I could not check all appendices. No paired WAV release
-  identified. The [DETEKT files](https://zenodo.org/api/records/24692390/files)
+  page at first. The [later direct file check](#s300z-azores-overlap-and-short-depth-bins)
+  recovered the thesis and identified a second pair. No paired
+  WAV release identified. The [DETEKT files](https://zenodo.org/api/records/24692390/files)
   and [versions](https://zenodo.org/api/records/24692390/versions)
   again list one version and one PDF, no raw recordings. See
   [S300D](#a-separate-azores-pair) for the distinct projects.
@@ -1833,6 +1835,51 @@ the extracted Figure 1 JPEG, SHA-256
   #434 is an issue. #435 examines overlapping codas. [#436](https://github.com/DenisSergeevitch/whales2human/pull/436)
   tests body movement after the same coda appears on two tags.
   None supplies paired feeding arrivals. No external PR code run.
+
+## S300Z Azores overlap and short depth bins
+
+[T-300 follow-up](theories/failed/buzz-mean.md#twelve-retreats-and-two-repeated-events),
+21 December 2026 UTC. The two repositories below supplied the
+figures and tables for an archive check. No audio licence assumed.
+Do not redistribute the PDFs, coordinates or tracks.
+
+- Cláudia Inês Botelho de Oliveira, [Behavioural ecology of the
+  sperm whale in the North Atlantic Ocean](https://hdl.handle.net/10400.3/3354),
+  University of the Azores, June 2014. [Final thesis](https://repositorio.uac.pt/server/api/core/bitstreams/b366b2b2-319f-4bde-b4c5-8b9baf2b7972/content),
+  SHA-256 `867a0e4d11e59f46eb615aef2b4c0119301a97ecd41f29ed50b175bfca5013b4`.
+  Table II.I (p. 25) gives simultaneous audio and sensor durations.
+  Figure II.1 (p. 30) shows UTC axes, depth, click intervals,
+  buzzes and codas. Figure III.2 (p. 48) redraws profiles in hours
+  and notes extra depth coverage on 228a. The [original file list](https://repositorio.uac.pt/server/api/core/bundles/9657e5a6-2c08-4d45-aaa0-ebd302a13fae/bitstreams)
+  contains three PDFs.
+- Sarah Kather, [Analysis of sperm whale vocalisations in the Azores](https://hdl.handle.net/10400.3/6754),
+  University of the Azores, 2022. [Thesis](https://repositorio.uac.pt/server/api/core/bitstreams/b2df2f81-3d08-4acd-9002-11a39def1ef4/content),
+  SHA-256 `870c5296de7fb63a29f6a82fc55918e14f1db891b726f255e59455c84b5431e2`.
+  Table 2 (p. 23) corroborates 222a/b starts 12:20 and 12:36
+  and 228a at 10:16. Adapted from Oliveira, so not independent
+  field observations. Use Oliveira's left tick 12:06 for 228b.
+  Table 1 (p. 18) supplies the same-day 2020 control. The
+  [original file list](https://repositorio.uac.pt/server/api/core/bundles/3cadb924-36e7-4d62-a511-1d8759e8ec3c/bitstreams)
+  lists one PDF.
+
+These revise the [earlier search](#a-separate-azores-pair).
+Keenable located both public bitstreams via Azores DTAG searches
+in English and Portuguese. Use pm10_222a/b and pm10_228a/b,
+also with hyphens. Both latter tags were deployed on 16 August.
+The left ticks are working origins. No synchronization precision
+is inferred from the plots. Searches for raw files did not
+identify a waveform pair. The [Oliveira et al. vessel study](https://doi.org/10.6084/m9.figshare.21355338.v2)
+has one CSV of dive summaries on 2017–2019 tags. The
+[Delaware catalog lead](https://hdl.handle.net/1912/2411) remained
+inaccessible. [#437](https://github.com/DenisSergeevitch/whales2human/pull/437)
+concerns codas. No new feeding arrival established.
+
+The Norwegian sensitivity analysis extends [S300M](#s300m-deep-dive-and-minute-means).
+Reuse its earlier credits, terms and checksums. Match S148M to
+S101B ltab by tag and elapsed seconds, using B's half-second depth
+bins only to document outcomes. Use btab and S300A for checks
+of annotated starts and intervals. S300A does not cover the 2005
+pair. No claim that unannotated intervals were silent.
 
 ## Adding credit
 

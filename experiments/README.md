@@ -4663,3 +4663,40 @@ Each `edge` lists B, marked and zero-start rows, marked outcome and
 both probabilities. The CSV after CASES includes every fitted test
 decision. The separate witness lines include positive cases even if
 no fit was possible. Row numbers count from one in S148M.
+
+### Short depth bins and Azores clocks
+
+[T-300 results](../theories/failed/buzz-mean.md#twelve-retreats-and-two-repeated-events)
+· [Plan](buzz-azores-plan.md) · [Sources](../SOURCES.md#s300z-azores-overlap-and-short-depth-bins).
+Use Python 3.13 and the pinned environment P from
+[Reversals during vertical travel](#reversals-during-vertical-travel).
+Run from the repository root. No Gulf inputs or earlier output needed.
+
+```sh
+Q="$HOME/whales2human-inputs/T300-overlap"
+mkdir -p "$Q"
+S="https://repositorio.uac.pt/server/api/core/bitstreams"
+curl -fsSL --retry 3 "$S/b366b2b2-319f-4bde-b4c5-8b9baf2b7972/content" -o "$Q/oliveira.pdf"
+curl -fsSL --retry 3 "$S/b2df2f81-3d08-4acd-9002-11a39def1ef4/content" -o "$Q/kather.pdf"
+curl -fsSL --retry 3 'https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd' -o "$Q/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 3 'https://raw.githubusercontent.com/Saana-I/MaskingIndicators/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv' -o "$Q/masking.csv"
+curl -fsSL --retry 3 'https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1' -o "$Q/sheets.zip"
+"$P" -I experiments/buzz_azores.py "$Q" > "$Q/azores.log"
+"$P" -m experiments.buzz_bins "$Q/Manuscript_mtab_etab.Rd" "$Q/sheets.zip" > "$Q/bins.log"
+"$P" -m experiments.buzz_bins_check "$Q/Manuscript_mtab_etab.Rd" "$Q" "$Q/bins.log" > "$Q/check.log"
+cat "$Q/azores.log"
+grep -E '^added 0|^all cases|^first cases|^movable' "$Q/bins.log"
+head -13 "$Q/check.log"
+```
+
+Expect 358, 870 and 0 nominal minutes, no 300 s depth span,
+621 decisions, 12 documented retreats and 99 rotations at least as
+good. The first script checks pinned figure strokes. The second
+prints each added case, the two coverage checks with and without
+edge trimming, then the held-out forecast and its full CSV.
+The last script rebuilds the joins, reads the half-second file
+with the standard CSV reader using integer milliseconds, solves
+the score equations independently, checks all probabilities and
+individual losses to 1e−8, and recounts the controls and comparisons.
+Follow the [source locators](buzz-azores-plan.md#checking-the-figures)
+to check the time scales by eye.

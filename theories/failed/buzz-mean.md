@@ -6,7 +6,12 @@ summary confirmed that the whale went farther and came back. Its
 own tag recorded two and three buzz starts in those minutes. The
 companion had zero assigned starts in both earlier comparison bins.
 
-The new rule found **0 retreats in 96 minutes with an earlier
+[Checking all short bins](#twelve-retreats-and-two-repeated-events)
+later raised the count to twelve. Two retreats with earlier companion
+starts generated 94 comparisons. The buzz update lost on every date
+when each retreat counted once.
+
+The mean rule alone found **0 retreats in 96 minutes with an earlier
 companion buzz start and 2 in 525 with zero starts**. Both were on
 one whale. That leaves too few events to establish a response. The [search for recordings](../../SOURCES.md#s300m-deep-dive-and-minute-means)
 did not turn up a new feeding train traced from an identified caller
@@ -131,3 +136,108 @@ dates shared with [T-179](repeated-buzz.md) and our earlier work.
 A decisive retest still needs new encounters with synchronized
 caller and receiver audio, direct arrivals separated from echoes,
 coverage of the comparison windows and continuous depth.
+
+## Twelve retreats and two repeated events
+
+**The two apparent successes account for 94 comparisons.** With
+[short depth bins](../../SOURCES.md#s300z-azores-overlap-and-short-depth-bins)
+we can document ten more retreats on the same 621 decisions. The
+companion buzz update looks helpful on two dates if we give every
+comparison the same weight. It loses on all three if each retreat
+counts once. The original test of an actual arrival remains open.
+
+[Plan and challenges](../../experiments/buzz-azores-plan.md)
+· [Replay](../../experiments/README.md#short-depth-bins-and-azores-clocks).
+All three Norwegian dates are exploratory. Keep the mean test above.
+In addition, take the farthest depth along the previous direction
+from any finite half-second bin fully inside the forecast minute.
+Keep the same 3 m advance and 10 m retreat requirement, using
+the farther of the mean and any such bin. No interpolation. Both
+endpoints and the cue definition are unchanged.
+
+| B | With bins / eligible | Retreats with A start | Retreats with zero A starts | B row numbers for retreats |
+| --- | ---: | ---: | ---: | --- |
+| 199a | 14/89 | 0/20 | 1/69 | 2118 |
+| 199b | 61/189 | 0/14 | 1/175 | 3590 |
+| 182a | 16/81 | 1/10 | 2/71 | 19511, **19661**, 19739 |
+| 182b | 9/17 | 0/1 | 1/16 | 20923 |
+| 186a | 11/97 | 0/31 | 0/66 | — |
+| 186b | 45/148 | 1/20 | 5/128 | 23399, 23467, 23603, **23605**, 23616, 23619 |
+
+The bold rows had a start on A. Both train tables agree on one
+start in A row 20867 and two in 22879. In the original interval
+180 to 120 seconds earlier the counts are two and one. We still
+lack direct arrivals. B was already buzzing at 19661. At 23605
+B started two buzzes in the outcome minute. Row 19739, the sole
+retreat with zero starts on B, had a buzz crossing the boundary.
+
+B's own foraging affects which turns we can see. Only 23/96 marked
+minutes and 133/525 zero-start minutes had short bins. All 12
+retreats had them and coincided with B's own buzz activity. Thus
+2/96 versus 10/525 describes **documented** retreats. A missed
+retreat is possible in either group. Dropping bins within one second
+of either edge retained all twelve, with 154 minutes still covered.
+For each tag, bins centered within 1 s of a minute boundary had
+median absolute depth differences under 0.30 m from the first
+sample, versus 4.36–36.77 m shifting that sample a minute either
+way. This checks the within-tag join only.
+
+### How two retreats dominate the comparisons
+
+Use the [same conditional comparison](#a-comparison-without-training) on minutes with
+opposite A flags and the same B and travel direction, at least six
+minutes apart. Of 4,056 comparisons, 154 had one documented retreat.
+The following conditional squared errors show past slowing alone
+and then the 1.5 odds update. Lower is better.
+
+| Date code | Marked side wins / comparisons | Equal comparisons | Equal wearers with comparisons | Equal retreats | Equal retreats, both sides with bins |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 199 | 0/15 | .339 → .456 | .348 → .466 | .348 → .466 | .334 → .450 |
+| 182 | 35/46 | .257 → .222 | .210 → .236 | .278 → .339 | .278 → .339 |
+| 186 | 59/93 | .326 → .297 | .326 → .297 | .280 → .352 | .324 → .402 |
+
+Within each date first average over the comparisons for each
+wearer or each positive minute, then over those units. All 35
+marked wins on 182 reuse 19661. All 59 on 186 reuse 23605.
+At most 12 comparisons can avoid reusing either endpoint.
+With bins on both sides there are 49 comparisons, at most 11
+disjoint. The marked side wins 0/8, 8/13 and 17/28 respectively.
+The apparent two-date gain survives that restriction under equal
+pair weights. Conditioning on future coverage is diagnostic only.
+
+### Forecast on another date
+
+All three training splits now have positives. Use the original
+history models including prior slowing above, and hold out each
+date in turn. Future bins only define outcomes. Average log loss
+equally by wearer within date, then equally by date.
+
+| Held out | Minutes | B alone | Both histories | Add A start |
+| --- | ---: | ---: | ---: | ---: |
+| 199 | 278 | .05422 | .05635 | .05604 |
+| 182 | 98 | .24025 | .25151 | .25014 |
+| 186 | 245 | .09293 | .08720 | .08649 |
+| All | 621 | **.12914** | .13168 | .13089 |
+
+Adding the flag saved .00080 against both histories, below the
+.01 target. Leaving one date out of the summary gave .00051 to
+.00104. Of 1,999 within-hour rotations, 99 matched or beat it
+(507 movable decisions, plus-one tail .050). Both models missed
+all 12 at a .5 threshold. On the 135 first decisions of travel
+runs, none of four retreats had a mark and loss rose from .173591
+to .173605. **The update fails the margin and loses to B alone.**
+Three reused dates, selective coverage and two marked events cannot
+establish a response to a sound.
+
+### Two Azores windows to look for
+
+The [thesis figures and tagging tables](../../SOURCES.md#s300z-azores-overlap-and-short-depth-bins)
+resolve a previous uncertainty about simultaneous deployment.
+For 10 August 2010 the nominal common interval is 12:36–18:34 UTC
+(222a/b). For 16 August it is 12:06–02:36 the following day
+(228a/b). These are windows to search in the original files.
+The closest distinct depth positions in either plotted version are
+about 37 seconds apart or more. Neither version resolves a five-minute
+window at 3 s spacing. No paired audio was present in either thesis
+deposit. Zero new dates qualify in either direction. No arrival
+score can be computed.
