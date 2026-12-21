@@ -50,14 +50,15 @@ def wearer_screen(c, marks, other_tags, retag):
     return "ok"
 
 
-def relation(calls, i):
+def relation(calls, i, cutoff=None):
     b = calls[i]
     if not i or not calls[i-1].focal:
         return "no_wearer"
     a = calls[i-1]
     if a.rec != b.rec:
         return "different_rec"
-    if any(c.clicks[-1] > b.clicks[0] for c in calls[:i]):
+    if any(b.clicks[0] < t and (cutoff is None or t <= cutoff)
+           for c in calls[:i] for t in c.clicks):
         return "crossed"
     delay = b.clicks[0] - a.clicks[-1]
     return "early" if delay < 2 else "late" if delay > 8 else "candidate"
@@ -113,26 +114,39 @@ class Decision:
     y: float
 
 
-def grid(day, x, a, b, calls, audit):
+def grid(day, x, i, calls, marks, retag, audit):
+    a = calls[i]
+    b = calls[i+1] if i+1 < len(calls) else None
     for lag in range(4, 11):
         t = a.clicks[-1] + lag
         j = int(10*t)
         if j < 200 or j+20 >= len(x) or not np.isfinite(x[j-200:j+21]).all():
             audit["grid_coverage"] += 1
             continue
-        flag = (b is not None and b.clicks[4] <= t and 1.5 <= t-b.clicks[0] < 2.5)
+        flag = False
+        if (b is not None and 1.5 <= t-b.clicks[0] < 2.5 and len(b.clicks) >= 5 and
+                b.clicks[4] <= t and prefix(b, marks) and agrees(b, retag)):
+            flag = relation(calls, i+1, t) == "candidate"
+            audit["changed_flags"] += flag != (relation(calls, i+1) == "candidate")
         starts = Counter(c.focal for c in calls if t-20 <= c.clicks[0] <= t)
         history = [lag, x[j, 0], x[j, 2], (x[j, 0]-x[j-50, 0])/5,
                    rate(x, j-20), rate(x, j-40), starts[True], starts[False]]
         yield Decision(day, a.row, lag, b.row if flag else 0, history, rate(x, j))
 
 
-def collect(root, details):
+def collect(root, details, tag_join):
     original = read_calls(checked(root, "S01/sperm-whale-dialogues.csv"), PRIMARY, 40)
     revised = read_calls(checked(root, "retag.csv"), PRIMARY, 40)
     retag = defaultdict(list)
     for c in revised:
         retag[c.rec, c.clicks[0]].append(c)
+    if tag_join:
+        # Change only the cross-release lookup. Keep S01 REC for adjacency.
+        by_tag = defaultdict(list)
+        for c in revised:
+            by_tag[c.tag, c.clicks[0]].append(c)
+        for c in original:
+            retag[c.rec, c.clicks[0]] = by_tag[c.tag, c.clicks[0]]
     pairs, decisions = defaultdict(list), []
     audit, screened, t13 = Counter(), Counter(), Counter()
     for tag, day in PRIMARY.items():
@@ -171,12 +185,7 @@ def collect(root, details):
         for i, a in enumerate(calls):
             if status.get(a.row) != "ok":
                 continue
-            # Set the bit only if click five has arrived by the grid decision.
-            b = calls[i+1] if i+1 < len(calls) else None
-            if b is not None and not (relation(calls, i+1) == "candidate" and
-                                      prefix(b, marks) and agrees(b, retag)):
-                b = None
-            decisions.extend(grid(day, x, a, b, calls, audit))
+            decisions.extend(grid(day, x, i, calls, marks, retag, audit))
     print("T13", dict(t13))
     print("screen", dict(audit))
     print("wearer", dict(screened))
@@ -196,8 +205,23 @@ def tail(options):
     print(f"{hits}/{total} = {hits/total:.6f}")
 
 
+def offsets(group):
+    """Assign each observed gap to a different A, wrapping within one date."""
+    n = len(group)
+    return [np.mean([win(p.after(0), p.after(group[(i+k) % n].gap))
+                     for i, p in enumerate(group)]) for k in range(n)]
+
+
+def rotation_test(label, shifts):
+    print(label, "real vs rotated %.6f %.6f" %
+          (np.mean([v[0] for v in shifts]), np.mean([np.mean(v[1:]) for v in shifts])))
+    print(label, "rotation tail", end=" ")
+    tail(shifts)
+
+
 def timing(pairs, details):
     counts, flips, shifts = Counter(), [], []
+    summaries, long_shifts = {}, []
     print("timing date n wins ties fraction vs_lead no_heading long_n long_wins shifted")
     for day, group in pairs.items():
         scores, leads, tilt, long = [], [], [], []
@@ -219,21 +243,20 @@ def timing(pairs, details):
         flips.append([real, 1-real])
         shifted = "-"
         if n > 1:
-            offsets = [np.mean([win(p.after(0), p.after(group[(i+k) % n].gap))
-                                for i, p in enumerate(group)]) for k in range(n)]
-            shifts.append(offsets)
-            shifted = f"{np.mean(offsets[1:]):.6f}"
+            shifts.append(offsets(group))
+            shifted = f"{np.mean(shifts[-1][1:]):.6f}"
+        if len(long) > 1:
+            long_shifts.append(offsets([p for p in group if p.gap >= 4]))
         print("timing", day, n, scores.count(1), scores.count(.5),
               f"{real:.6f} {np.mean(leads):.6f} {np.mean(tilt):.6f}",
               len(long), sum(long), shifted)
-        yield day, (real, np.mean(leads), np.mean(tilt), np.mean(long) if long else np.nan)
+        summaries[day] = real, np.mean(leads), np.mean(tilt), np.mean(long) if long else np.nan
     print("wins/losses/ties", counts[1], counts[0], counts[.5])
     print("date flip tail", end=" ")
     tail(flips)
-    print("multi-date real vs rotated %.6f %.6f" %
-          (np.mean([v[0] for v in shifts]), np.mean([np.mean(v[1:]) for v in shifts])))
-    print("rotation tail", end=" ")
-    tail(shifts)
+    rotation_test("multi-pair", shifts)
+    rotation_test("post-hoc long", long_shifts)
+    return summaries
 
 
 def forecast(rows, details):
@@ -278,11 +301,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--tag-join", action="store_true", help="sensitivity to shortened REC")
     args = parser.parse_args()
-    pairs, rows = collect(args.root, args.details)
+    print("S19A join:", "tag and onset (post hoc)" if args.tag_join else "REC and onset")
+    pairs, rows = collect(args.root, args.details, args.tag_join)
     if args.details:
         print("pair date A B gap own incoming lead win")
-    scores = dict(timing(pairs, args.details))
+    scores = timing(pairs, args.details)
     print("date means main lead no_heading long: %.6f %.6f %.6f %.6f" %
           tuple(np.nanmean(list(scores.values()), axis=0)))
     for omit in scores:

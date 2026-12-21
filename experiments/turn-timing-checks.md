@@ -24,3 +24,16 @@ prediction. The rule failed. These exploratory checks cannot promote it.
 
 The independent calculation will also check the original pair locators,
 rates, controls and grid forecasts from the two tables and the sensor files.
+
+## After those checks
+
+Long-only rotations reached the observed score in 11/24 combinations.
+The tag join gave 12/34 and worsened flagged error by 0.009881°/s.
+Censoring changed zero flags. Neither version changes the decision.
+
+One more dependence check before reporting. As [T-13](../theories/failed/recipient-turn.md)
+notes, S19A gives the same wearer ID on March 19 and 26. Together they
+supply 19/31 pairs and 25/38 flagged decisions. On the original join,
+exclude every date with the held-out wearer's ID from training while
+retaining equal date weights for scoring. Also show the paired score
+without that wearer. This tests sensitivity to repeated animals only.
