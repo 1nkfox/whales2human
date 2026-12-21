@@ -220,6 +220,20 @@ that and have no vote. They ask what the movement before the call is.
    not test for it. Repeat the test with all calls of a tag, then of a date,
    flipped around 50% together.
 
+9. **The change at the call, by date, and what a test by date can see.** Added
+   after an outside review of checks 1 to 8, and written down before running
+   it. Check 2 is the most direct test of a change at the call, but it treated
+   calls as independent. Repeat it with whole tags and whole dates flipped
+   together, after 3, 8 and 13 s of quiet. If *p* by date is .05 or less at
+   3 or 8 s, the page must say that something changed at the call. Then
+   measure the test by date itself. Name a random comparison moment of every
+   set the pretend call, as in the calibration, and report how often the test
+   raises a false alarm with nothing planted, and how often it detects each
+   reference response in half of the calls and in all of them. Planted
+   responses are independent, so they cannot show what real clustering within
+   a date does. Flipping also assumes scores symmetric around 50%, which the
+   *unusual* measures only approach. The false alarm rate tests that.
+
 ## Notes after the recount
 
 Added on 2026-12-21 after a second implementation, written from this page

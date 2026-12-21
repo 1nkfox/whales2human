@@ -232,10 +232,32 @@ FOCUS = (("axis swing", slice(10, 11), "turn", 30), ("roll", slice(11, 12), "tur
 
 def whole(u, labels, runs=9999):
     """p value of the leading measure when all calls with one label flip around 50% together."""
-    sums = np.array([(u[labels == k] - .5).sum(0) for k in np.unique(labels)])
+    kinds, index = np.unique(labels, return_inverse=True)
+    sums = np.zeros((len(kinds), u.shape[1]))
+    np.add.at(sums, index, u - .5)
     signs = np.random.default_rng(11).choice([-1, 1], (runs, len(sums)))
     null = np.abs(signs @ sums).max(1)
     return (1 + (null >= np.abs(sums.sum(0)).max() - 1e-9).sum()) / (runs + 1)
+
+
+def sensitivity_by_date(w, dates, runs=400):
+    """False alarms and detection of whole() by date. Member 0, the real call, is dropped first."""
+    w, rows, rng = w[:, 1:], np.arange(len(w)), np.random.default_rng(12)
+    base = changes(w)
+    u, size = outranked(base)
+
+    def pretend():
+        return (rng.random(len(w)) * size).astype(int)
+    alarms = np.mean([whole(u[rows, pretend()], dates, 999) <= .05 for _ in range(5 * runs)])
+    print(f"  test by whole dates: false alarms {alarms:.3f}")
+    for kind, amount in (("turn", 30), ("vigour", 2)):
+        for share in (.5, 1):
+            found = []
+            for _ in range(runs):
+                f, call, answer = base.copy(), pretend(), np.flatnonzero(rng.random(len(w)) < share)
+                f[answer, call[answer]] = changes(plant(w[answer, call[answer]], kind, amount, rng))
+                found.append(whole(outranked(f)[0][rows, call], dates, 999) <= .05)
+            print(f"    detects {kind} {amount} in {share:.0%} of calls: {np.mean(found):.3f}")
 
 
 def followup(tags):
@@ -257,10 +279,11 @@ def followup(tags):
                   f"comparisons {np.median([np.nanmedian(v[1:]) for v in swing]):.1f} degrees")
         after = report("  after", sets)[0]
         before, lead = report("  before", sets, earlier)
-        report("  after minus before", sets, values=base - changes(w, earlier))
-        for name, u in (("after", after), ("before", before)):
+        across = report("  after minus before", sets, values=base - changes(w, earlier))[0]
+        for name, u in (("after", after), ("before", before), ("after minus before", across)):
             print(f"  {name}, keeping whole tags together p={whole(u, np.array([s['tag'] for s in sets])):.4f}, "
                   f"whole dates p={whole(u, dates):.4f}")
+        sensitivity_by_date(w, dates)
         gain = np.sign(np.round(after[:, 10] - before[:, 10], 9))
         print(f"  axis swing ranks higher after the call in {(gain > 0).sum()}, lower in {(gain < 0).sum()}, "
               f"the same in {(gain == 0).sum()}")
