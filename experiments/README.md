@@ -68,6 +68,8 @@ The [Dominica dialogue file](../SOURCES.md#s01-dominica-dialogues) has 13 dates.
 
 One event can appear on multiple tags. W01 keeps the first view of equal-length Dominica or May sequences whose gaps differ by less than 2 ms on different recorders that day. A study assigning calls to wearers must instead exclude disputed credits. Never count multiple views as independent evidence. The dialogue table is a partial annotation. An empty interval cannot establish silence.
 
+[T-207 · First interval and preceding wearer motion](translator/README.md) reproduces the date splits and conflicting assignments from S19A, S01 and S06. The already scored dates remain exploratory.
+
 ## Dive forecasts
 
 [W02](../discoveries/dive.md) has two levels of reproduction.
