@@ -149,3 +149,16 @@ scores. Add three checks before opening the transfer panel.
 3. Preserve directed counts but collapse reciprocal empty-gap links
    by their endpoints for the measurement interpretation. Report
    dates independently. A double gap can be recorded on both sides.
+
+## Final lock before geographic transfer · e026cc39
+
+On Dominica the two B changes lowered loss from .43496564 to
+.38005130 and then .36882118. The cue still lost against B alone.
+Add simple controls to tell whether the fitted B model is needed.
+On the identical primary sample compare (i) the direct smoothed
+fraction from B's completed delays, (ii) a logistic fit of that
+history feature alone, (iii) the occupied B model plus that feature
+from A instead of B, and (iv) the improved B model without depth or
+speed. For A count completed waits only through its last pre-B mark.
+Report all four. If any simpler comparison wins, retain that limit.
+No other model choices or adjustments before scoring all five dates.

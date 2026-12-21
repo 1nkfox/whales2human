@@ -243,6 +243,7 @@ def select(a, b, pa, pb):
             active(b.t, t),
             active(a.t, t),
             previous(b.t, pb)[i],
+            previous(a.t, pa)[j],
         )
     )
     y = 5 * abs(b.t[i + 1] - t - 2 * p) <= p
@@ -308,7 +309,15 @@ def score(train, test, screen, version):
     w = weights(k)
     coeff = []
     predictions = []
-    for cols in MODELS:
+    specs = (
+        MODELS
+        if version != 3
+        else [None, [28], [*range(10), 29], [*range(8), 28], [*range(10), 28]]
+    )
+    for cols in specs:
+        if cols is None:
+            predictions.append(v[:, 28])
+            continue
         if version == 2 and cols:
             cols = [28] + cols
         logits, beta = logit(x[:, cols], y, w, v[:, cols])
@@ -335,7 +344,9 @@ def report(groups, screen, name, save=None, version=0):
     print(
         "model",
         name,
-        "directed targets double hit nohit hit_double | constant B both stale cue | standardized cue slope",
+        "directed targets double hit nohit hit_double | constant B both stale cue | standardized cue slope"
+        if version != 3
+        else "direct fitted partner_history no_motion full_B | standardized B history slope",
     )
     scores = defaultdict(list)
     for d, case in groups.items():
@@ -350,7 +361,7 @@ def report(groups, screen, name, save=None, version=0):
     for panel, values in scores.items():
         losses = np.array(values)
         print(name, panel, "mean", *(f"{x:.8f}" for x in losses.mean(0)))
-        if len(values) > 1:
+        if len(values) > 1 and version != 3:
             gain = losses[:, 2] - losses[:, -1]
             loo = (gain.sum() - gain) / (len(values) - 1)
             tail = sum(
@@ -485,6 +496,7 @@ def main():
     report(samples, 1, "strict")
     report(samples, 0, "occupied", args.details, 1)
     report(samples, 0, "previous", args.details, 2)
+    report(samples, 0, "controls", args.details, 3)
     if not args.development:
         if args.buzz:
             check_depth(data, args.buzz)
