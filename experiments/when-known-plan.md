@@ -120,3 +120,42 @@ and [S06](../SOURCES.md#s06-depth-and-posture) v2 as pinned in
 birth rows for this question. Verify by a separate implementation
 and compare original cases to #543. No inference of missing calls,
 independent sources, behavioral response or semantics.
+
+## After the primary run · 21 December 2026
+
+[First run](https://github.com/weals-theater/whales2human/commit/60585337e3d83909955124c4cfa848377f07aa92).
+On 83 historical returns the gain was .02707 bits on four of five
+dates. It beat only 658/999 rotations (975 required). Only 12/83
+hit ticks could change age band in those controls. Verdict stays
+inconclusive. Adding pressure left .02006 bits on three dates
+of five. All outcomes are now known.
+
+One post hoc diagnostic on the **same** opportunities. Could a
+fixed offset from the third report explain the gain? Give a rival
+the identical seven added columns but replace each released A1 by
+report time minus the pooled median report delay among valid A
+releases on training dates only (even REC without scored B). Use
+the arithmetic midpoint for a tie, in microseconds. Refit this
+rival just like the real model. The rival never needs the first
+click time at evaluation to construct the extra columns. This
+tests whether changing the boundaries of the report-age bands
+suffices. Unlike the rotations it needs no future durations in
+the evaluation recording. It still requires assigned marks and
+a third report.
+
+Report equal-date bits saved by real over proxy, per-date changes
+and how often the extra columns actually differ at hit ticks and
+overall. Compare development out of fold and both transfer panels
+separately. Historical is the descriptive focus. Nonpositive there
+would give a concrete counterexample to the need for a measured
+onset at this resolution. A positive difference cannot confirm a
+new prediction here. No tuning, threshold change or new claim of
+confirmation.
+
+A pressure audit also found 18 of 37 training intervals on 106a
+after a possible tag release. Show the historical comparison again
+after omitting that entire date from all fits and the offset
+estimate. Include the original strong comparison with and without
+nominal pressure in this check. Use the identical targets, release
+rule, clock, penalty, baselines and data versions above. Verify
+independently. No additional inputs.
