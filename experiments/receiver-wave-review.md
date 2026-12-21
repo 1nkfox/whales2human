@@ -19,4 +19,4 @@ Python 3.12, NumPy 2.3.5, xlrd 2.0.1 and FFmpeg. Use the [S04 folder links](../S
 python3 -IB experiments/receiver_wave.py "$D" out
 ```
 
-The output table lists the two positions, controls and diagnostic comparisons. The study also includes an independent peak-centered check. Local research by @yes-i-like-pina-coladas with Codex, December 2026. Parent studies [#14](https://github.com/DenisSergeevitch/whales2human/pull/14) and [#293](https://github.com/DenisSergeevitch/whales2human/pull/293). The April 2014 and March 2015 records concern different animals or occasions. This event cannot confirm their paths.
+The output table lists the two positions, controls and diagnostic comparisons. See the [independent envelope and RMS measurements](arrival-review.md). Local research by @yes-i-like-pina-coladas with Codex, December 2026. Parent studies [#14](https://github.com/DenisSergeevitch/whales2human/pull/14) and [#293](https://github.com/DenisSergeevitch/whales2human/pull/293). The April 2014 and March 2015 records concern different animals or occasions. This event cannot confirm their paths.
