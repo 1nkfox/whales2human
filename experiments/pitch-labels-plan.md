@@ -69,3 +69,23 @@ using the [T-244 inputs](README.md#vowel-and-movement). Check the common
 case keys and held-out errors independently. The next decisive sample
 would have synchronized paired tags, verified arrivals and blinded
 spectral readings on every qualifying call.
+
+## Before computing the intersection
+
+The two parent runs reproduced (+3.559293 and −11.447506 deg²). Use
+`-I -X utf8` throughout because the default Windows encoding failed
+on S19A. No data conversion. The hand baseline exceeded 760 deg² on
+19 March. As a guard against implausible extrapolation, also show
+repeating the last absolute change, and clamp each ridge forecast to
+0–180° at scoring only. Keep the original raw score as primary.
+
+For the two shifted-window checks, recheck any newly used history
+for disputed credits and require finite sensors and the same B span
+proxy at the new cutoff. For a mark on B require Focal 0, Whale >1
+and a one-to-one match. Report the difference from B's mapped end.
+Screen for other annotated clicks within 10 ms on B as a stricter
+diagnostic. Also count any windows crossing the W02 buffers in
+[dive.py](dive.py). A shift draws one uniform cyclic offset (including
+zero) per pair and rhythm, applied jointly to both readings in time
+order. Report coefficient signs. These checks leave the decision
+rule unchanged.
