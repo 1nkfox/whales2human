@@ -272,3 +272,46 @@ acceleration, measured propagation, caller identity or what B heard.
 The two examples come from one recording pair. Independent relative
 timing that established an advance of at most 1.4 s would settle
 the last two return cases under the same spatial assumptions.
+
+## How does that speed compare with the cruise profiles?
+
+[Plan after the clock test](https://github.com/weals-theater/whales2human/commit/95accc65856adbda3b50cc511c96a7293bdfbd6a)
+· [Replay](../../experiments/overdue_profile.py)
+
+**The first case needs 53.7 m/s more than the highest speed shown
+on the axes of the cruise plots.** Two readers checked
+[Lam et al., S101T, Figure 3.16, pp. 41–47](https://publications.tno.nl/publication/34627071/pohdo8/TNO-2018-R10958.pdf#page=41).
+All seven upper panels CEE01–07 show the same sound velocity scale,
+1,450 to 1,495 m/s in steps of five. No visible trace reaches the
+right border. We use the edge as a scenario. It is neither a measured
+maximum nor an upper bound on these particular paths.
+
+[Table 3.9, p. 40](https://publications.tno.nl/publication/34627071/pohdo8/TNO-2018-R10958.pdf#page=40)
+links CEE03 to four expendable temperature profiles and one conductivity,
+temperature and depth cast. These run from 1 July 22:42:06 to 2 July
+09:15:00 UTC. On the recording origins the two returns were at
+about 17:59 and 18:16 UTC on 1 July, **4 h 43 min and 4 h 26 min
+before the first of those profiles**. The casts do not cover the paths
+at the times of the returns.
+
+Hold the 2 s advance and all other allowances fixed. Subtract the
+distance sound could cover from the lower bound on the event chord.
+Positive values exclude arrival under that speed cap. Negative values
+leave the necessary condition open.
+
+| Speed cap, m/s | 3671239 shortfall, m | Extra error per endpoint to erase it, m | 3672677 shortfall, m |
+| ---: | ---: | ---: | ---: |
+| 1,495 | 128.61 | 64.31 | −558.27 |
+| 1,505 | 104.68 | 52.34 | −587.77 |
+| 1,520 | 68.78 | 34.39 | −632.03 |
+| 1,545 | 8.95 | 4.48 | −705.80 |
+| 1,500 | 116.65 | 58.32 | −573.02 |
+| 1,600 | −122.67 | 0 | −868.09 |
+
+The planned comparison holds. Independent arithmetic reproduced both
+times and all margins. At 1,495 m/s increasing the position allowance
+from 1,000 to about 1,065 m on each side removes the first inequality's
+contradiction. This alone gives no feasible path. In the absence of
+contemporaneous water profiles, independently timed clocks and validated
+tracking errors, keep both later returns open under the original
+generous model.

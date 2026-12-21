@@ -4293,3 +4293,19 @@ rule. Expect verified paths at 1.925 s and a separate construction
 meeting the second decision deadline at D=2. The slope of a segment
 is bounded in three dimensions. Positions are never printed. A failed
 search would be inconclusive. No manual adjustments.
+
+The [environmental check](overdue-profile-plan.md) uses S429C and
+S299R with [Lam et al. S101T](../SOURCES.md#s101t-paired-tag-times).
+Save the linked TNO 2018 R10958 report unchanged at
+"$D/S101T/TNO-2018-R10958.pdf". Check the labeled right border in
+each upper panel of Figure 3.16, pp. 41–47, and the first and last
+CEE03 times in Table 3.9. These are manual readings. The script checks
+the PDF hash and prints the transcriptions before using them.
+
+```sh
+python3 -IB experiments/overdue_profile.py "$D"
+```
+
+Expect seven right edges of 1495 m/s. At this illustrative speed cap
+the shortfalls are +128.613 m and −558.266 m. Both returns precede
+the first CEE03 profile by more than four hours.
