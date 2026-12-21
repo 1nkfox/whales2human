@@ -4229,3 +4229,28 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Excluding wearers and units
+
+[T-1004 plan](role-holdout-plan.md) · [Results](../theories/current/role-holdout.md)
+
+Use Python 3.11+ and NumPy with assertions enabled. Keep the
+original material separate. Put [S19A](../SOURCES.md#s19a-retagged-deployment)
+in D/S19A/retag.csv, [S01](../SOURCES.md#s01-dominica-dialogues)
+in D/S01/sperm-whale-dialogues.csv, both codasp.csv and codamd.csv
+from [S58B](../SOURCES.md#s58b-spectral-labels) under D/S58B and
+[S81A](../SOURCES.md#s81a-april-annotations) as W. Hashes are checked.
+
+```sh
+python3 -IB experiments/role_holdout.py "$D" "$D" "$W"
+python3 -IB experiments/role_holdout_check.py "$D" "$D" "$W"
+```
+
+The second directory may differ if it holds S58B. True restricts
+all three calls to catalogue agreement. Score lines give common
+dates, trials, jointly varying dates, training count range,
+H/C/M/R losses, mean and extreme slopes and count of dates
+improving on H. Miss lines give date, excess error, three S19A
+row numbers (header included), target and both predictions.
+Expect 181 primary cases, 72 for the two thresholds, 2,740
+agreeing calls and 14 successful checks.
