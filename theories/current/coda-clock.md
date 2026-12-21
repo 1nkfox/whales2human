@@ -2,14 +2,32 @@
 
 T-429 · [#488](https://github.com/DenisSergeevitch/whales2human/pull/488) · @weals-theater with OpenAI Codex · 2026-12-21 · exploratory
 
-**Search-click depths agree with pressure, but the coda clock remains open.** Even on the two reference
+**Use unshifted codas with pressure on 1 April.** This updates our earlier
+recommendation after [@lazarevtill's correction to #429](https://github.com/lazarevtill/whales2human/blob/4bc282693c5733bff0049f198d68748dbe4ec3aa/theories/failed/next-click.md#a-clock-that-is-11-seconds-off).
+On 091a the pressure record skips time near 6432 s. The codas appear to
+share that skip. The search-click table counts those seconds. For later
+091a search clicks, subtract 11.23 s to look up pressure. A depth listed
+against an uncorrected time can agree with that lookup even when the lookup
+itself is late. Our original four-click test abstained and cannot adjudicate
+this. Independent movement evidence in #429 changes which join we favor.
+
+The two shifted coda joins below are now sensitivity tests only. Keep the
+original +0.184 m change for the second bout and the original paired
+turn comparison on 41 calls. Neither establishes a response. The
+[pressure recovery check in #899](https://github.com/weals-theater/whales2human/blob/33a5ab57d2c2bafe9ade88fa2dac421794bd0d26/theories/failed/nearby-search-runs.md)
+also cautions against inferring subsecond precision from a depth step.
+No scores, selectors or data were changed in this correction.
+
+## Original comparison
+
+Even on the two reference
 dates the detection list recovered no four-click coda openings. On 1 April 2015 either
 proposed 11.27 s shift changes the absolute depth difference at **all 48**
 linked calls by at least 1 m. On the second bout the increase from first to
 last call goes from **0.184 m** unshifted to **5.236 or 6.559 m**. These
 are alternative readings of the same two traces. [A separate check](#is-the-search-click-depth-on-the-pressure-clock)
 on 274 and 273 search-click minutes favors unshifted pressure on
-each tag. We still cannot select a correction for the codas.
+each tag. That comparison alone could not select a coda correction.
 The [paired turn comparison](#do-both-april-turn-gains-survive-the-clock-choice)
 also changes sign depending on which tag shifts.
 
@@ -354,9 +372,9 @@ of x spaced 0.0001 s apart reproduced the split extrema. Every possible
 sample transition falls on that grid. Artificial exact and double-use
 examples exercised the matching and rejection rules.
 
-The clock remains open. Recover the file origins and raw audio tied to
+For an independent timing check, recover the file origins and audio tied to
 each tag's pressure clock. Mark direct coda onsets blind to the movement
 record and test the offsets against separate synchronization events early
-and late on each tag. Until then, report movement results without 091 as
-well as with it. Selecting a clock by the apparent movement response would
+and late on each tag. Retain 091 in the primary coda comparison. Dropping
+that date tests influence. Selecting a clock by the apparent response would
 make that response part of the alignment rule.
