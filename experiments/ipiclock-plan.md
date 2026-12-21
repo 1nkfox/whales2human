@@ -52,3 +52,13 @@ No training or unseen cohort. Same date, device, animal, time quantization
 and path can couple measures. Never add pair counts to count independent
 animals. Any result is limited to the archive. Check by a separate join,
 and preserve all failures. Do not redistribute data.
+
+### After scoring, before a wider search
+
+The whitespace diagnostic found 354 coincident systematic times across
+two sheets. Search every same-date, different-sheet file pair. Count exact
+overlaps and identical three-coordinate estimates. Compare equal names
+after trimming with all other names. On the J pair with 23 near-only
+matches, tabulate signed offsets and stability to a narrower tolerance.
+These checks describe possible dependencies and clock precision only.
+They cannot rescue any of H1–H4.
