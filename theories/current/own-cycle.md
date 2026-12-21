@@ -322,6 +322,11 @@ These are reported by their authors on #465 and were not recomputed in this repo
   - Catch-up fraction 1.25, frozen verdict "withheld starts return". It holds without 2 March 2015 (1.40) and on the 2018 tags alone (1.24).
   - Sensitivities: counting only time with no other coda begun since the end gives 1.37, so the excess is not joining (#737); previous-gap strata weaken it most (1.15); the caller check moves the shortage to 0.88 but leaves the excess at 1.24.
   - In post hoc synthetic worlds where the wearer ignores the others, a shared tempo and unannotated or mislabelled wearer codas do not produce this shape. A caller that foresees the wearer's restart does, so that rival stays open. Band edges follow #138, so this is exploratory with respect to encounters.
+- **How specific is the pulse-interval caller check?** ([@lemonleks](https://github.com/DenisSergeevitch/whales2human/pull/465), exploratory, no frozen plan). A coda mislabelled from the wearer cannot overlap the wearer's own annotated coda.
+  - S19A: 250 of 791 IPI-near non-wearer rows overlap an annotated wearer coda (0.32), against 418 of 1,507 farther rows (0.28). So at least a third of the near codas the check removes are another whale's. Per tag it varies: sw061b 0.43 vs 0.25 and sw085a 0.72 vs 0.30, but sw090a 0.07 vs 0.37 and sw106a 0.11 vs 0.33, where mislabelled wearer codas would show.
+  - Paired tags often share the signature (sw106a/b 2.838 vs 2.829 ms, sw119a/b 2.942 vs 2.925 ms, sw100a/b 3.150 vs 3.242 ms), so on those pairs the check also removes the other tagged whale's codas.
+  - S04 with audio: near non-wearer codas are louder (30% vs 13% at least half the wearer's median click level); of the loud ones that overlap a wearer coda, none repeats the wearer's clicks at one delay, so they are close companions calling at the same time, not echoes or duplicate rows.
+  - **Their reading, which qualifies the summary above:** the check mostly removes genuine close companions rather than mislabelled wearer codas, except perhaps on sw090a and sw106a. "The caller check erased the residual" may therefore mean the S19A shortage is carried by companions with the wearer's pulse interval. On S04 it is not (#738: 0.64× after removing them).
 
 ## Limits
 
