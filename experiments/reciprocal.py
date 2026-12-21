@@ -198,3 +198,10 @@ if __name__ == '__main__':
         if not fake:
             clean = [r for r in rows if not r.flags]
             print('clean', len(clean), sum(r.event for r in clean), score(clean))
+            for label, subset in (
+                ('roles12', [r for r in rows if set(r.group[1:]) == {1, 2}]),
+                ('later onset', [r for r in rows if max(c.start for c in data[r.group[0]]) >=
+                                 next(c.start for c in data[r.group[0]] if c.line == r.lines[2])+800])
+            ):
+                print(label, len(subset), sum(r.event for r in subset),
+                      len({r.group[0][:6] for r in subset}), score(subset))
