@@ -9,7 +9,8 @@ predict in both 2014–16 panels. It helped on 16 of 18 marked
 openings in May 2018. On those 18, repeating B's recent median
 beat even the improved prediction by nearly a factor of nine
 in squared log error. The apparent success depends on which
-forecast we correct.
+forecast we correct. Shared predicted intervals that were
+too short even for similar openings **without** the cue.
 
 ## Why look at the first click?
 
@@ -20,7 +21,9 @@ length. In [my reconstruction](https://github.com/DenisSergeevitch/whales2human/
 85 of 253 overlapping starts had no second click yet from a
 qualifying series. Their mean log tempo residual was +.03487,
 compared with +.00672 in the other 168. That comparison used the
-length B would ultimately produce. Here I drop it entirely.
+length B would ultimately produce. I chose the size of the
+delay after seeing that subgroup on these development dates.
+The present forecast drops B's eventual length entirely.
 This is exploratory. The earlier analysis included opening gaps,
 and May has been used elsewhere even though it was outside #435.
 
@@ -38,8 +41,9 @@ No claim about eliciting that start, propagation to B or hearing.
 Use Assayag et al. and the Dominica Sperm Whale Project's
 [S19A](../../SOURCES.md#s19a-retagged-deployment) within Tag
 and REC. Use the first alphabetical tag with a credited wearer
-on each date. Read the first n−1 positive intervals from 40
-and require agreement with duration within 100 ns
+on each date. Scan ICI1 through ICI40 in order, skipping embedded
+zeros. Require n−1 strictly positive gaps and check that the sum
+of the first n−1 agrees with Duration within 100 ns
 ([recovery check](https://github.com/DenisSergeevitch/whales2human/pull/388)).
 Compare wearer credits across tags on the same date. Block both
 if equally long with every gap within 2 ms or with the first
@@ -144,6 +148,28 @@ Shared in both S19A panels and zero over Median in May. A single
 correction cannot clear those comparisons. The prespecified
 .0001 gain and rotation tail ≤.05 also fail to hold across panels.
 
+**Post hoc pace controls.** Following
+[@siriusfreak's independent recount](https://github.com/DenisSergeevitch/whales2human/pull/439#pullrequestreview-6434614961),
+split May by B's Median at issue. Compare the residual (observed
+log gap minus Shared) and the number helped by +.03.
+
+| Prior Median | Flagged | Residual | Unflagged | Residual |
+| --- | ---: | ---: | ---: | ---: |
+| >400 ms | 16/16 | +.09748 | 63/70 | +.09108 |
+| ≤400 ms | 0/2 | −.03268 | 39/106 | −.03755 |
+
+Applying the delay to 18 random unflagged slow openings saves
+.000424 in expectation across 194 cases, against the actual
+.000379. But only 16 of the 18 flags were slow. Keeping that
+16/2 mix gives .000344. Keeping both pace class and clip counts
+gives .000294. In 20,000 draws without replacement per sample
+the proportions reaching the actual gain are .694, .370 and
+.126. These are descriptive controls on two dates. They ignore
+serial dependence within the eligible pools. The May gain is
+largely explained by correcting Shared's bias for slow openings.
+It gives little evidence of extra information in the cue, though
+a smaller effect within clips remains possible.
+
 The other series reached its second click by B2 in 74/82, 12/17
 and 18/18 flags respectively. I checked the seven May FLACs after
 scoring. The peak absolute first difference within 2 ms beat all
@@ -151,7 +177,11 @@ six equally wide windows shifted by ±20, 40 and 60 ms at 17/18
 A starts and all 36 wearer marks. The exception was sw140a clip
 15 row 9's A mark. Ten of 18 had all three peaks plus a difference
 of at least .2 ms between the two annotated interpulse intervals.
-Those summaries can draw on the rest of each coda. They cannot
+Seven absolute differences are below .08 ms. An eighth, sw140a
+clip 15 row 16, equals .08 in decimal arithmetic. For sw140a
+clip 2 row 17 and sw140b clip 11 row 27 they are zero, so that
+measurement gives no separation. Those summaries can draw on
+the rest of each coda. They cannot
 establish identities. Reflections, role mistakes and shared
 repertoire remain possible.
 

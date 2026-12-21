@@ -1775,7 +1775,12 @@ range. Expect 40/82 and 6/17 helped, then 16/18 in May. The
 second script checks all 1,110 cases, prints sample, flags and
 A2 by B2 counts, savings and ceilings in baseline order. Wave
 flags are sharp A1, B1, B2, all three, IPI separation and both
-checks. Totals should be 17, 18, 18, 17, 10, 10.
+checks. Totals should be 17, 18, 18, 17, 10, 10. Pulse gives
+absolute worksheet IPI differences in ms. Bias gives n, helped,
+mean log residual and median actual gap in ms, flagged then
+unflagged above 400 ms prior Median then at or below it. Decoy
+gives expected saving and simulated fraction reaching .000379.
+Expect .000424, .000344 and .000294 for slow, mix and clip.
 
 ## Bottom pressure test
 

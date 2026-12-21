@@ -32,7 +32,7 @@ the first alphabetical tag with B marks. Mark both wearers as
 disputed if on two tags on a date with equal length and all
 gaps within 2 ms or first three gaps within 1 ms. Exclude these
 as targets and barriers in history. Read n−1 positive gaps of
-40, check duration per #388. Require a previous wearer opening
+40, check duration per #388 (clarified below). Require a previous wearer opening
 within 30 s on the same record, with its second click already
 marked. Reject ties, unresolved or disputed roles and overlapping
 wearer histories. Freeze without targeting a particular length,
@@ -122,3 +122,17 @@ Report separately A2 in the first interval, and how often the
 two annotated IPI values differ by ≥.2 ms. Neither a sharp peak
 nor separate IPI summaries identify two individuals. Do not
 change any forecast or eligibility.
+
+## Clarifications after [review](https://github.com/DenisSergeevitch/whales2human/pull/439#pullrequestreview-6434614961)
+
+The original implementation skipped embedded zeros. Read ICI1
+through ICI40 in order and take the first n−1 strictly positive
+values. A shortfall or a difference from Duration of more than
+100 ns blocks the row. The .03 size was set after seeing the
++.03487 exploratory subgroup mean in my #435 recount on these
+same development dates. It was never independent of that exposure.
+
+@siriusfreak proposed comparing with unflagged openings whose
+prior Median exceeded 400 ms. I also preserve the actual mix
+of long and short predicted gaps and then the clip within each
+group. All are post hoc diagnoses of the original May result.

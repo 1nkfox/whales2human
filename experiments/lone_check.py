@@ -100,6 +100,46 @@ def examples():
             yield k, feat, log((t[1]-start)/N), cue, after
 
 
+def decoys(keys, y, pred, flag):
+    """Diagnose Shared's bias using only the preceding Median to define pace."""
+    rec = np.array([k[0] for k in keys])
+    slow = pred[:, 1] > log(.4)
+    residual = y-pred[:, 3]
+    gain = .06*residual-.0009
+    observed = gain[flag].sum()/len(y)
+    n = flag.sum()
+    print('observed', n, len(y), observed)
+    for band in [slow, ~slow]:
+        for mask in [band & flag, band & ~flag]:
+            print('bias', mask.sum(), (gain[mask] > 0).sum(), residual[mask].mean(),
+                  median(np.exp(y[mask]))*1000)
+    # First reproduce the all-slow decoy. Then preserve the 16/2 mix,
+    # and finally the number of alerts in each clip and pace class.
+    all_rows = np.ones(len(y), dtype=bool)
+    for label, blocks in [('slow', [(all_rows, slow)]),
+                          ('mix', [(g, g) for g in (slow, ~slow)]),
+                          ('clip', [(g, g) for r in sorted(set(rec))
+                                    for g in [(rec == r) & b for b in (slow, ~slow)]])]:
+        expected = 0.
+        rng = np.random.default_rng(439)
+        draws = np.zeros(20000)
+        picked = 0
+        for origin, target in blocks:
+            size = int((flag & origin).sum())
+            if not size:
+                continue
+            pool = gain[target & ~flag]
+            assert len(pool) >= size
+            expected += size*pool.mean()
+            picked += size
+            # Uniform subset without replacement within a draw.
+            ranks = rng.random((len(draws), len(pool)))
+            ids = np.argpartition(ranks, size-1, axis=1)[:, :size]
+            draws += pool[ids].sum(1)
+        assert picked == n
+        print('decoy', label, expected/len(y), np.mean(draws/len(y) >= observed))
+
+
 def audio(keys):
     pins = {Path(p).stem: h for h, p in (l.split() for l in
             Path(__file__).with_name('may-audio.sha256').read_text().splitlines())}
@@ -128,6 +168,7 @@ def audio(keys):
                   if w.cell_value(j, 1) == 0 and 0 < b[4]-w.cell_value(j, 4) <= .5]
             hits = [sharp(x) for x in (a[4], b[4], b[5])]
             sep = abs(Decimal(str(a[3]))-Decimal(str(b[3]))) >= Decimal('.2')
+            print('pulse', rec, line, abs(Decimal(str(a[3]))-Decimal(str(b[3]))))
             results.append([*hits, all(hits), sep, all(hits) and sep])
             print('wave', rec, line, *map(int, results[-1]))
     print('total', len(results), *np.sum(results, axis=0))
@@ -166,4 +207,6 @@ if __name__ == '__main__':
         print(label, m.sum(), g.sum(), (g & after).sum())
         print('savings', *(.06*error-.0009).sum(0)/m.sum())
         print('ceiling', *(np.maximum(error.mean(0), 0)**2*g.sum()/m.sum()))
+    m = np.isin(d, ["140", "143"])
+    decoys([k for k, keep in zip(keys, m) if keep], y[m], pred[m], flag[m])
     audio([k for k, hit in zip(keys, flag) if hit and k[0][2:5] in {"140", "143"}])
