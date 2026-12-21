@@ -169,3 +169,46 @@ raw-scale least-squares fit reproduced all 12 aggregate values to
 nine decimal places. More mixed openings from additional wearers
 and dates, classified from truncated audio, are needed. No inference
 about perception or a recipient follows from this small panel.
+
+## Does gap placement matter?
+
+**Open.** In both collections a fixed swap of the last two intervals
+in the cue outperformed the original alignment. This winner emerged
+from the [24-order check](../../experiments/sixth-alignment-plan.md).
+It needs testing on fresh dates. These are the same records used above.
+
+At mark five predict whether the sixth automatic label is the minority
+of the first five, conditional on six labels. Hold all history features
+fixed, including actual gap order. Reassign the four log gaps to the
+four positions before labels two through five in the minority cue.
+Refit for each global assignment. Leave one S03 date out for testing
+and separately train on all S03 to predict Dominica. The ensemble
+averages the other 23 clipped predictions before scoring.
+
+| Data | Events / cases | Dates | History | Original 1234 | Ensemble | Best 1243 |
+|---|---:|---:|---:|---:|---:|---:|
+| Galápagos | 35 / 91 | 17 | .198330 | .197639 | .199333 | .191915 |
+| Dominica | 5 / 12 | 4 | .290901 | .275700 | .287247 | .268987 |
+
+Equal-date Brier loss is lower for more accurate forecasts. The table
+below gives reference loss less original loss, with 9,999 resamples
+of scored dates and the range after omitting one date at a time.
+
+| Reference | Gain | Central 95% | Omission range | Dates won |
+|---|---:|---:|---:|---:|
+| S03 history | .000691 | −.004782 to .005838 | −.000837 to .002095 | 11 |
+| S03 ensemble | .001694 | −.003030 to .006176 | .000274 to .002959 | 13 |
+| Dominica history | .015201 | −.008047 to .047489 | −.001559 to .023471 | 2 |
+| Dominica ensemble | .011547 | −.007416 to .036427 | −.001359 to .018644 | 2 |
+
+On 22 March 2023, case 483 returned to the minority and the original
+lost .529905 versus .427210 for the ensemble. Dominica case 595 on
+26 March 2015 did too (.249635 versus .227242). Both comparisons
+beat the two planned references overall, so the retirement rule
+does not fire. S03 gains are below 1% and the original is never
+uniquely best at collection level. Dominica misses both the 20-case
+and five-date minima. Rank is descriptive. Recheck the locked
+orders on new dates with at least four outcomes per class, labels
+derived from truncated recordings and independent source assignments.
+The catalogue alone cannot establish availability at mark five or
+what any animal heard.

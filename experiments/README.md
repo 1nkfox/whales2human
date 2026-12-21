@@ -4274,3 +4274,20 @@ The full rows print added, history, prefix and rotation losses
 (.275700, .290901, .271084 and .276905). The donor rows give
 added and substituted loss (.281878 vs .323595, 11 cases). Both
 readers also repeat these comparisons omitting FORK.
+
+## All gap assignments
+
+[Plan](sixth-alignment-plan.md) · [Results](../theories/current/sixth-code.md#does-gap-placement-matter)
+
+Reuse G and D from the Dominica replay above. Use Python and NumPy.
+
+```sh
+python3 -IB experiments/sixth_alignment.py "$G" "$D"
+python3 -IB experiments/sixth_alignment_check.py "$G" "$D"
+```
+
+Expect 91 and 12 cases. Order 1243 leads and 1234 ranks second on
+each collection. The check compares all 52 mean losses to the printed
+nine decimals using separate record readers, assignment masks and a
+dual ridge fit. The worst rows give excess loss, case, date, outcome
+and the two losses. Resampling covers scored dates without refitting.
