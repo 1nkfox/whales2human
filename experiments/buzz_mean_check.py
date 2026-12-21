@@ -59,6 +59,12 @@ def verify(minute, text):
         np.testing.assert_allclose(odds/(1+odds), save.loc[idx, 'cue'], atol=1e-8, rtol=0)
     assert sorted(verified) == sorted(save.index)
     print('matched, verified forecasts, witnesses', len(join), len(verified), sum(y))
+    b = join[join.B == '186b']
+    same = b[(b.z == 0) & (b.b_row.map(lambda i: m.depth_first.iloc[i-1] > m.depth_first.iloc[i-2]))]
+    for label, group in [('186b', b), ('unmarked descent', same), ('other unmarked descents', same[same.y == 0])]:
+        flags = m.starts.iloc[group.b_row-1]
+        print(label, 'total missing any multiple', len(flags), flags.isna().sum(),
+              (flags > 0).sum(), (flags >= 2).sum())
     return m, join[join.y == 1]
 
 
@@ -94,6 +100,7 @@ def detail(folder, m, events):
         if len(t):
             sign = np.sign(b.depth_first-m.depth_first.iloc[r.b_row-2])
             peak = sign*(sign*inside.depth).max()
+            print('peak bin begins (ms)', t.loc[(sign*inside.depth).idxmax()])
             print('range ms and peak depth', t.min(), t.max()+500, peak,
                   'oriented advance and retreat', sign*(peak-b.depth_first), sign*(peak-m.depth_first.iloc[r.b_row]))
 
