@@ -1,0 +1,68 @@
+# Plan. Does a foraging sperm whale react to the clicks of a neighbour it can hear?
+
+Written on 2026-12-21, before any file of the seven 2019-2020 deployments below was opened.
+Owner @abarsegov, with a Claude Code agent. Track ID to follow the pull request number.
+
+## Question
+
+Whale A and whale B click at the same time during foraging dives. A click of A reaches B at a time we can compute,
+because both whales are located. **Does that click, A's pace, or A's pause change what B does next,
+beyond B's own previous clicks?** Every recipient test so far in this project used a few pairs of tagged
+whales or annotated codas. Here the recipients are wild, untagged and numerous.
+
+## Recordings
+
+[ADEON](https://doi.org/10.25921/0ysj-0c90) seafloor landers off the south-eastern United States, four synchronous
+hydrophones, 16 kHz. No pull request has used them. Development data are the 2018-2019 deployment
+BLE AMAR384 only. The test uses the 2019-2020 deployments BLE AMAR705, SAV AMAR679, WIL AMAR532, HAT AMAR378,
+CHB AMAR706, JAX AMAR495 and VAC AMAR510 (October 2019 on), other seasons of the same seafloor sites. Only their file names and
+sizes have been listed.
+
+## Method, fixed in this commit
+
+- [`lander.py`](lander.py) detects clicks, calibrates the array on the recording itself, finds the vertical, and
+  builds one click train per whale with range and depth from the direct path and its surface echo.
+- [`scan.py`](scan.py) selects hours by the number of clicks in the first 45 s of one file, then processes every file of
+  those hours. Selection never looks at timing between whales.
+- [`neighbours.py`](neighbours.py) takes ordered pairs at least 5 degrees apart as seen from the lander. It drops pairs
+  in which 25% of one whale's clicks repeat the other's at a constant lag. They are two echo paths of one whale.
+- The null shifts one whale's record against the other's within the same file. It keeps both rhythms, the hour, the group and the noise.
+
+| Test | Recipient's behaviour | What counts as no reaction |
+| --- | --- | --- |
+| 1 | Next interval, in % of the forecast from its own last three, by time since A's click **reached B** (10 bins, 0 to 0.5 s) | every bin's 95% interval inside ±1% |
+| 1b | Same errors against the phase of A's clicks, for any constant delay, no positions used | power within 3 null sd |
+| 2 | Correlation of slow changes of pace (2 s steps, 2 min trend removed) | 95% interval inside ±0.05 |
+| 3 | Pauses of 4 to 60 s starting within 10 s after A's pause starts, observed / expected, resampled by station-day | 95% interval inside 0.80 to 1.25 |
+| 4 | Metres gained in 60 s towards the spot where A paused, 400 to 1,000 m away | difference from null, 95% interval inside ±25 m |
+
+## Decision
+
+- **Independence held** if all five rows are met.
+- **A reaction was found** if test 1 has chi-square p < 0.001 in the heard frame with a bin beyond 0.5%, or any other test lies
+  more than 4 null sd (test 3: 95% interval excludes 1 and ratio beyond 1.1) from no relation. It then needs its own follow-up.
+- Anything else is **no verdict** for that row.
+- The run is valid only with at least 50,000 forecasts on 15 station-days, and only if `--inject` moves every test
+  out of its band: +3% on the next interval within 0.15 s of the arrival, a pace coupling of 0.1, a copy of 5% of A's pauses, 20 m of approach.
+  Test 1b is weaker. It moved by 2.7 sd in development, so its failure to respond is reported and does not void the run.
+- A deployment enters if at least 90% of loud clicks lie on the calibration ellipsoid, the median echo-delay error is below 40 ms, and it has
+  at least one eligible pair. All that enter are pooled. Each is also reported alone.
+
+## Already seen (exploratory)
+
+BLE AMAR384 gave 185,890 forecasts from 2,456 pairs on 38 days. Largest bin +0.25% (sd 0.11). Test 1b 1.155 against 1.151 (sd 0.023).
+Pace r = -0.008 (sd 0.0065). Pauses 708 against 688.3, ratio 1.029 (0.991 to 1.081). Approach -2.0 m against -2.3 m (sd 5.0).
+
+Three positive leads on the same data were artefacts. They shaped the method:
+
+1. Six whales falling silent together, and later whales "starting to click at 94 m with a clicking neighbour and at
+   143 m without" (n = 137, p = 0.0007). A 20 dB noise step at 340 to 416 s of many files masks every whale at once.
+   Only 20 of the 137 starts had a truly quiet minute before them, and the difference was gone.
+2. Whales locked to a neighbour's phase (10 null sd in test 1b). All of it came from 52 pairs that were two echo paths of one whale.
+3. An interval that grows with depth. It was the delay of the surface echo.
+
+## Limits known in advance
+
+Tests cover usual clicks of foraging whales over seconds to a minute. They say nothing about codas, about surface behaviour, or
+about minutes to hours. Whales closer than about 3 to 5 degrees are not separated, so the closest pairs are under-represented. Range errors blur test 1 by tens of
+milliseconds, which is why test 1b does not use positions. A null result bounds an average response. A rare or individual one could remain.
