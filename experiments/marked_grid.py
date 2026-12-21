@@ -293,7 +293,10 @@ def score(name, ticks, b, details):
     all_ticks = y >= 0
     cue = np.array([r.cue for r in ticks])
     delay = np.array([r.delay for r in ticks])
-    eta = {k: v @ b[k] for k, v in x.items() if not name.startswith("may") or k not in ("motion", "mc")}
+    # The alternate panel replaces two tags without loading their pressure.
+    # Report timing alone there and on the May clips.
+    use_motion = name != "alternate" and not name.startswith("may")
+    eta = {k: v @ b[k] for k, v in x.items() if use_motion or k not in ("motion", "mc")}
     eta["constant"] = np.full(len(y), b["constant"])
     off = eta["full"] - cue*b["full"][-1]
     on = off + b["full"][-1]
@@ -317,7 +320,7 @@ def score(name, ticks, b, details):
         i = days == d
         print("date", name, d, "ticks y flags hits delayed delayed_hits missing",
               i.sum(), y[i].sum(), cue[i].sum(), y[i] @ cue[i], delay[i].sum(),
-              y[i] @ delay[i], sum(r.move[-1] for r in ticks if r.day == d),
+              y[i] @ delay[i], sum(r.move[-1] for r in ticks if r.day == d) if use_motion else "NA",
               "base gain stale_gain delayed_gain", *(f"{a[i].mean():.9f}" for a in
                 (losses["base"], delta, losses["base"]-losses["stale"],
                  losses["base"]-losses["delay"])))

@@ -7,7 +7,7 @@ T02 · [#794](https://github.com/DenisSergeevitch/whales2human/pull/794)
 
 **The opening helped on six of seven later dates. It failed the test
 on May 23.** On May 20 most of the apparent help depended on knowing
-which click opened a series before a three-click detector could flag it.
+which click opened a series before the hypothetical third-click rule would flag it.
 We retire the forecast. The May 23 loss itself depends on one clip.
 
 ## A clock that keeps going
@@ -74,7 +74,7 @@ was +0.568 to +1.347 leaving out any test date, with a descriptive
 95% date bootstrap of +0.256 to +2.378. With lagged depth and rates
 from [S06](../../SOURCES.md#s06-depth-and-posture) (Jacobs et al. v2)
 the gain was +1.102, all required samples present. Replacing 091a
-and 100a by their b tags gave +0.970. Moving the grid 100 ms gave
+and 100a by their b tags gave +0.970 on timing alone. Moving the grid 100 ms gave
 +0.711. The plan also required positive transfer **on both May dates**.
 
 | Loss per 1,000 clocks | Later S19A | May dates |
@@ -114,8 +114,9 @@ same predictions and filtering **after** scoring gives the following.
 | Any start in the same REC from horizon through t + 10 s | 3,287 | 130 | +1.376 |
 | Remaining clocks (six dates) | 948 | 22 | −0.052 |
 
-The last-wearer intervals reduced the total gain by 0.103. Removing
-them would overstate the improvement. If any of the 926 unbracketed
+The last-wearer intervals contributed −0.103 per 1,000 on the full
+denominator. Omitting them and reaveraging raised the estimate by
+0.253, from 1.131 to 1.384. If any of the 926 unbracketed
 zeros could be positives, the fixed-prediction gain could lie anywhere
 between bounds of −3.156 and +4.204. These bounds vary labels only.
 Actual omissions could change subsequent clocks and their inputs.
@@ -152,11 +153,12 @@ leave the decision unchanged.
 - Shifting the May grid 100 ms gave +2.069 and −0.943. Omitting
   one training date at a time gave +1.083 to +1.155 on later S19A,
   +1.738 to +2.509 on May 20 and −0.538 to −0.142 on May 23.
-- Equal-length focal series across same-day tags within 2 ms on
+- Equal-length recorded focal prefixes across same-day tags within 2 ms on
   every recorded gap implicated 45 training and 8 later rows.
   None appeared within the 17 May scoring sheets alone. Searching all 30 May
   sheets, including three other views **only for screening**, implicated
-  nine scoring rows in 140a clips 15 and 16. Rebuilding clocks
+  nine scoring rows in 140a clips 15 and 16 via 140b clips 19 and
+  21. Rebuilding clocks
   without disputes and refitting without them gave +1.163, +2.046
   and −0.237. This screen uses completed series. It cannot verify
   all other assignments.

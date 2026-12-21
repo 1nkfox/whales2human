@@ -4268,3 +4268,7 @@ Add `--details` for one local row per evaluation clock. Fields after
 next focal line (0 if absent), target, opening, delayed flag, earlier
 flag, bracket, return within six seconds, recent focal click, baseline
 and full logits, and loss reduction. Header is line 1. Keep rows local.
+The alternate-tag and May panels compare timing only. The first export
+also printed an auxiliary movement score with missing traces for both
+alternate tags. The program now omits that score. No timing or primary
+movement score changed.
