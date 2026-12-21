@@ -61,3 +61,14 @@ Post hoc questions prompted by these scores, on these same rows:
   with context fixed, allowing hindsight separately per group. Also
   give the fixed update directly to B's model as a sensitivity check.
   Neither variant replaces the planned forecast.
+
+The independent recount matched 11,795 pairs and 6,582 + 6,571
+forecasts. On 241, 11 of 83 run deletions lost the half criterion.
+All four hindsight minima still lost to B alone. But adding the fixed
+residual directly to B improved mean loss (.474051 to .472404), with
+gains on 241 and 259. To challenge that post hoc observation, keep B's
+predictions fixed and average the log loss over all cyclic rotations
+of the **whole** residual within B run, direction and five-minute
+block. Keep identity and singleton blocks. Show all five offsets and
+the same comparison for whole runs. This is a timing diagnostic with
+future information, never a usable forecast or a new pass criterion.
