@@ -2,6 +2,7 @@
 import argparse
 import csv
 import hashlib
+from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from decimal import Decimal
@@ -116,7 +117,7 @@ def angles(segment, fs, g):
     """Net endpoint angles and accumulated travel for seconds -6 through +2."""
     rot = Rotation.from_euler("ZYX", segment[:, :3] * [1, -1, 1])
     # Work in absolute ticks, including the half sample for odd g at 12.5 Hz.
-    j = ((g + np.arange(-6, 4))*fs).astype(int) - int((g-9)*fs)
+    j = np.array([int((g+t)*fs) for t in range(-6, 4)]) - int((g-9)*fs)
     net = (rot[j[:-1]].inv() * rot[j[1:]]).magnitude()
     step = (rot[:-1].inv() * rot[1:]).magnitude()
     path = np.diff(np.r_[0., np.cumsum(step)][j])
@@ -128,7 +129,7 @@ class Trial:
     tag: str
     wearer: str
     call: Call
-    g: int
+    g: int | Decimal
     sign: int
     features: tuple
     net: np.ndarray
@@ -136,15 +137,21 @@ class Trial:
     link: str
 
 
-def trials(tag, calls, sensor, audit, phase=0):
+def trials(tag, calls, sensor, audit, phase=0, *, angle_cache=None, flow=None):
     fs, trace = sensor
+    fs = Decimal(str(fs))  # exact floors for fractional grid origins
     marks = calls[tag]
     wearer, = {a.wearer for a in marks if a.focal == "1.0"}
     incoming = [a for a in marks if a.focal == "0.0"]
+    times = [a.time for a in marks]
+    others = [a.time for a in incoming]
+    mine = [a.time for a in marks if a.focal == "1.0"]
+    if angle_cache is None:
+        angle_cache = {}
     counts = Counter()
     result = []
     last = -100
-    # Candidate times are g = ..., 0, 2, 4, ... relative to tag start.
+    # Candidate times are g = phase + 2m relative to tag start.
     def issue(a):
         return phase + 2 * (int((a.time + HALF + 2 - phase) // 2))
     for g, group in groupby(incoming, issue):
@@ -154,14 +161,14 @@ def trials(tag, calls, sensor, audit, phase=0):
             counts["multiple"] += len(bin_calls)
             continue
         a, = bin_calls
-        if any(g-HALF <= b.time <= g for b in incoming):
+        if bisect_left(others, g-HALF) != bisect_right(others, g):
             counts["newer"] += 1
             continue
         gaps = a.gaps[:2]
         if len(gaps) != 2 or min(gaps) < Decimal(".01") or sum(gaps) > HALF:
             counts["opening"] += 1
             continue
-        if any(b != a and abs(b.time-a.time) <= Decimal(".05") for b in marks):
+        if bisect_right(times, a.time+Decimal(".05")) - bisect_left(times, a.time-Decimal(".05")) > 1:
             counts["competing"] += 1
             continue
         i, j, k = (int(t*fs) for t in (g-9, g, g+3))
@@ -175,19 +182,27 @@ def trials(tag, calls, sensor, audit, phase=0):
         if k >= len(trace) or not np.isfinite(trace[j+1:k+1]).all():
             counts["unknown"] += 1
             continue
-        net, path = angles(trace[i:k+1], fs, g)
-        before = Counter(b.focal for b in marks if start-10 <= b.time < start)
-        own = sum(start <= b.time <= g and b.focal == "1.0" for b in marks)
+        # For this tag, (tick at g, tick at g+1) fixes all integer-second
+        # endpoints. At both sample rates, two seconds is an integer stride.
+        key = j, int((g+1)*fs)
+        if key not in angle_cache:
+            angle_cache[key] = angles(trace[i:k+1], fs, g)
+        net, path = angle_cache[key]
+        before = [bisect_left(ts, start)-bisect_left(ts, start-10) for ts in (mine, others)]
+        own = bisect_right(mine, g)-bisect_left(mine, start)
         depth = trace[j, 3]
         motion = (depth, trace[j, 1], depth-trace[int((g-3)*fs), 3],
                   depth-trace[int((g-6)*fs), 3], *np.log1p(net[:6]))
-        features = (*motion, *map(float, gaps), before["1.0"], before["0.0"], own)
+        features = (*motion, *map(float, gaps), *before, own)
         sign = 1 if a.time < start+1 else -1
         result.append(Trial(tag, wearer, a, g, sign, features, net, path,
                             audit.get(a.line, "unlinked")))
     assert len(incoming) == counts.total() + len(result)
-    print("flow", phase, tag, "marks", len(marks), "incoming", len(incoming),
-          dict(counts), "scored", len(result))
+    if flow is None:
+        print("flow", phase, tag, "marks", len(marks), "incoming", len(incoming),
+              dict(counts), "scored", len(result))
+    else:
+        flow.update(counts)
     return result
 
 
