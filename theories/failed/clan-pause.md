@@ -5,6 +5,11 @@ that clue to predict less movement by another whale made forecasts
 worse on both sets of EC1 dates.** The forecast improved on one EC2
 date, but simply repeating the last two seconds of movement did better.
 
+A [follow-up comparing successive calls](#does-a-change-between-calls-help)
+also failed. In **27 of 515 pairs**, the two openings favored
+different clans. No such pair had a second tag supporting the caller
+assignment for both calls.
+
 T-1026 · @Waland2 with OpenAI Codex · exploratory ·
 [PR #1026](https://github.com/DenisSergeevitch/whales2human/pull/1026) ·
 [First plan](https://github.com/Waland2/whales2human/blob/224ddb0dc88a50f92eff40d76635a00e35677d97/experiments/clan-pause-plan.md) ·
@@ -193,3 +198,139 @@ test needs multiple dates per clan, prior group assignments,
 independently localized callers and both directions of change within
 a bout at comparable movement. Compare each call with the first
 adjustment of the bout and with simply repeating movement.
+
+## Does a change between calls help?
+
+**A shift away from the local rhythm failed to predict more movement.**
+This [follow-up](https://github.com/Waland2/whales2human/commit/c8bc0bdbea395b5f9d21d3be3f00e0f88a380099)
+uses the same outcomes, all already seen. The earlier question concerned
+a change *within* one call. Here both calls have reached click four.
+
+For each of the original windows, look back at most 12 seconds from
+A4 for the latest start before A from the same
+[S19A](../../SOURCES.md#s19a-retagged-deployment) role in that section.
+Apply the same opening checks, without the spacing and sensor tests
+for the earlier call. Require its fourth click before A and no
+overlapping marks from it through A4. Never skip an unsuitable
+predecessor. The role may pool several animals.
+
+Subtract the current local score from the previous one to get **d**.
+A drop from .9 to .1 predicts about 20% more movement than history, since
+we add `ln(1.25) × d` to H. Refit H on these pairs, including the
+previous three log gaps, previous score, time since the previous start
+and distance between the two log-gap vectors. This lets recent motion,
+the earlier call and the size of a rhythm change compete with its
+direction relative to the clan.
+
+| Same split and error measure | Improved pairs | Improved dates | Repeat | H | With change | Reverse | Prior score fixed at .5 in update |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Early EC1 | 190/385 | 3/7 | .384245 | .473307 | .477610 | .470432 | .491493 |
+| Later EC1 | 55/106 | 1/5 | .494616 | .363305 | .363351 | .363364 | .341956 |
+| EC2 | 13/24 | 0/1 | .505094 | .465152 | .466232 | .464892 | .458663 |
+
+Both EC1 samples met the original support rule. The later loss is
+effectively a tie. The [frozen replay](https://github.com/Waland2/whales2human/commit/a2d092aeb976348350abb93c194dde234e2a53f0)
+also lost on the single EC2 day. Using the change to adjust Repeat
+instead gave .388503, .494094 and .505687. Only later EC1 improved.
+
+| From the 869 windows | Early EC1 | Later EC1 | EC2 |
+| --- | ---: | ---: | ---: |
+| No previous start of that role | 140 | 29 | 16 |
+| Prior opening short / competing start / collision | 10 / 77 / 20 | 0 / 16 / 4 | 1 / 1 / 0 |
+| Prior recent B mark / disputed history | 31 / 1 | 6 / 1 | 1 / 0 |
+| Retained sections / distinct calls / pairs | 57 / 620 / 385 | 23 / 147 / 106 | 5 / 38 / 24 |
+| Less / more like local clan | 197 / 188 | 58 / 48 | 12 / 12 |
+| Median absolute change | .0255 | .0027 | .0076 |
+
+A call can be part of two pairs. The [replay](../../experiments/README.md#t-1026-clan-dialect-and-movement)
+prints all dates, misses and exclusions. A second implementation
+recovered every pair, score and forecast within 10⁻¹².
+
+### How often did the closer clan actually change?
+
+Just **14** scores fell from ≥.5 to <.5. Only six of these updates
+helped. Thirteen went the other way and five helped. All 27 occurred
+on three dates (114b, 2 pairs · 061b, 22 · 090b, 3). On 2 March 2015,
+rows 670 → 672 fell from .901 to .040. The update predicted 1.21 times
+H's activity estimate and B showed **0.42 times** that estimate.
+Rows 1145 → 1146 fell from .978 to .059 and movement reached 1.73
+times the estimate. The same direction gave opposite outcomes on one
+day. These crossings describe the score. They cannot demonstrate
+deliberate dialect switching or familiarity to the wearer.
+
+On EC2 all openings stayed above .5. One pair (3116 → 3118) accounts
+for 98.4% of the sum of squared changes. The first opening barely
+matched either repertoire. Both similarities were below .000002,
+so adding .0001 to each pulled its score toward a tie (.504).
+The next opening scored .945. Dropping just this pair turns the EC2
+loss into a small gain. There is no reliable test of a response to
+crossing the boundary on that day.
+
+### Could shuffled calls do as well?
+
+Rotate d across the eligible pairs for the same role within a section.
+This preserves its order around a cycle and keeps the wearer's history
+and movement fixed. It can change how the cue relates to that history.
+Positive savings favor the update.
+
+| Check | Early EC1 | Later EC1 | EC2 |
+| --- | ---: | ---: | ---: |
+| H error minus updated error | −.004303 | −.000047 | −.001080 |
+| Changes movable by rotation | 361 | 96 | 22 |
+| Rotations at least as good / 999 | 837 | 209 | 365 |
+| Drop one date (one section in EC2) | −.00551 to −.00291 | −.00050 to +.00018 | −.00272 to +.00119 |
+| 95% bootstrap of date means | −.00893 to +.00009 | −.00068 to +.00087 | — |
+| Refit without 061b | −.003665 | +.000008 | −.003324 |
+| No prior trend in predicted direction (196, 53, 13 pairs) | −.005400 | +.000995 | −.003314 |
+| Omit largest change after inspection | −.003811 | +.000147 | +.001616 |
+
+Two checks gave mixed results. First, 23 early pairs had
+[T-297](../current/pair-range.md) links for both openings. They saved
++.000371 with equal date weights. Two dates supplied one pair each.
+The other 21 pairs on 090b lost .001803 on average. Six later pairs on
+one date saved .000054. **None of these 29 pairs crossed .5.**
+
+Second, we allowed each gap to vary by 2 ms in either direction,
+bounding both local scores separately. This sensitivity check was
+added after the early result. The direction was secure under those
+bounds for 199 early pairs (−.008760), 26 later pairs (+.010822) and
+eight EC2 pairs (−.004342). The later gain depended on one pair on
+115b (+.034692). The other dates averaged +.000395 on eight pairs
+and −.002622 on 17. Three dates fall below the support rule.
+
+### What do the additional EC2 dates establish?
+
+[Diamant et al.](../../SOURCES.md#s82r-recording-identifiers) link
+814 historical EC2 entries to 40 recordings on five dates. All lack
+a start time, tag, role and nonzero individual ID. On 103a their
+workbook agrees with all 134 S19A roles and matches each start
+within 0.1 ms.
+The extra entry (key 8045) is a single click outside the relevant
+histories. Key 8101 has three clicks in S01 and four in the workbook
+and S19A, with a final gap of 0.5 μs. Neither qualifies.
+
+The [Vachon et al. catalogue](../../SOURCES.md#s28v-caribbean-repertoires)
+adds recordings with unit labels. It has no per-call start times or
+speaker identities. We used the same acoustic score and the
+[historical clan assignments](../../SOURCES.md#s358g-unit-labels)
+for exact single-unit labels A, J, N and K in 2019–20, withholding
+each target unit and its dates from the reference. A separate
+[check](https://github.com/Waland2/whales2human/commit/29d9a7248b78e95094db252320bca1b1bebe2ae9)
+used two units missing entirely from the reference. Supplementary
+Table S3 puts H and X in EC2. We used all H and X rows from 2018–19.
+
+| Clan and units | Qualifying / rows | Dates improved | Error at click 3 | Error at click 4 |
+| --- | ---: | ---: | ---: | ---: |
+| EC1 · A, J, N | 484/519 | 6/7 | .24645 | .09435 |
+| EC2 · K | 231/231 | 4/4 | .08533 | .01837 |
+| EC2 · H | 328/329 | 1/1 | .08802 | .03986 |
+| EC2 · X | 373/373 | 2/2 | .05805 | .00928 |
+
+The only reversal was unit A on 30 April 2019 (.41090 → .41930).
+On **all seven additional EC2 dates**, the fourth click improved
+the fit to the catalogue clan. These data test resemblance, with
+group labels partly based on acoustic evidence. We cannot reconstruct
+turns from row order or tell which individual heard a call. The
+missing test is a set of independently located caller–wearer pairs
+in both clans where well-matched openings favor opposite repertoires
+on successive calls. Count those opportunities before scoring movement.

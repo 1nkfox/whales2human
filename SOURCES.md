@@ -160,6 +160,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @Takexito · [#403](https://github.com/DenisSergeevitch/whales2human/pull/403) | [T-403 Size and reply](theories/failed/size-reply.md) | Reuse [S19A](#s19a-retagged-deployment) on all 23 tag views (Tag, REC, TsTo, nClicks, ICI1–ICI40, IPI1–IPI40, Focal, codaNUM2018) to rebuild cues, wearer starts, histories and cross-view duplicate flags; `Name`, `Whale` and the prepared pair columns are not used. Reuse only the `Date` column of [S01](#s01-dominica-dialogues) `DominicaCodas.csv`, joined by codaNUM2018, to date each tag. New citation of [S91G](#s91g-pulse-interval-size) for the relation between pulse interval and body length; no data from it. Revised after review: `nClicks` against the 40 stored ICI columns marks incomplete gap vectors, and IPI strings are read exactly on their 1/120 ms (1/125 ms on sw115b, sw133b, sw134a) grid; `Duration` is not used. Second review: a non-reply now needs another S19A coda (any role, same Tag and REC) starting within 30 s after the 3 s horizon, and S19A wearer rows flagged as cross-view duplicates are left out of the wearer IPI. No new data or external material in either revision. No tables redistributed; aggregate counts and row numbers only. |
 | 2026-12-20 | @Takexito · [#297](https://github.com/DenisSergeevitch/whales2human/pull/297) | [T-297](theories/current/pair-range.md) | Reuse [S01](#s01-dominica-dialogues) dialogue rows (REC, nClicks, ICIs, Whale, TsTo) to link codas between same-day tags and fit arrival-time differences. Reuse S01 `DominicaCodas.csv` Date via [S19A](#s19a-retagged-deployment) codaNUM2018, matched on REC, TsTo and nClicks, for recording dates only. Reuse [S06](#s06-depth-and-posture) v2 depth `p` at 10 Hz for 078a, 078c, 090a, 090b, 119a and 119b, and add 091a and 091b from the same archive (checksums in `experiments/pair-range.sha256`), for vertical separation only. No source rows, audio or sensor traces distributed. The post-review single-source fixture in `--selftest` is synthetic and uses no external material. |
 | 2026-12-21 | @Waland2 · [#1026](https://github.com/DenisSergeevitch/whales2human/pull/1026) | [T-1026](theories/failed/clan-pause.md) | Reuse [S01](#s01-dominica-dialogues) catalogue keys 1–4930 for unit and date weighted reference gaps, later keys for clan labels and dialogues for section and [T-297](theories/current/pair-range.md) pair checks. As in [T-366](theories/failed/local-turn.md), reuse [S19A](#s19a-retagged-deployment) focal roles, names, times and gaps for credit and histories. Extend to six spent dates for fixed replay. [S06](#s06-depth-and-posture) v2 A, fs, p and pitch on [13 views](experiments/README.md#t-1026-clan-dialect-and-movement) for activity and earlier movement. [S18](#s18-tag-fields) for tag fields, [S24G](#s24g-identity-cues) and [S28V](#s28v-caribbean-repertoires) for dialect context only. No source data bundled. |
+| 2026-12-21 | @Waland2 · [#1026](https://github.com/DenisSergeevitch/whales2human/pull/1026) | [T-1026 follow-up](theories/failed/clan-pause.md#does-a-change-between-calls-help) | Reuse the [original windows](theories/failed/clan-pause.md#what-happened-to-the-tag-wearer) from [S01](#s01-dominica-dialogues), [S19A](#s19a-retagged-deployment), [S06](#s06-depth-and-posture) and [S18](#s18-tag-fields). Match successive openings by section and local role. Audit EC2 fields and counts in [S82R](#s82r-recording-identifiers). Test fourth-click fit on 2018–20 [S28V](#s28v-caribbean-repertoires) FULL openings by FVUnit and date with [S358G](#s358g-unit-labels) and Tables S2–S3. No source files included. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -560,6 +561,13 @@ Whitehead and Luke Rendell**, [Individual, unit and vocal clan level identity cu
 (2016). Used for attribution context only. Sharma et al. and
 Diamant et al. provide the two linked releases. The cross-day
 comparison is our reanalysis.
+
+[T-1026](theories/failed/clan-pause.md#what-do-the-additional-ec2-dates-establish)
+checks `allcodas` for all 949 EC2 catalogue keys in S01. Compare dates,
+units, IDN and click counts, look for Tag, TsTo, Focal and Whale, and
+check REC and starts against S19A on 103a. Read ICI3 for one count
+discrepancy. No independent recording inferred from this join.
+
 ## S131S Coda matching study
 
 **Tyler M. Schulz, Hal Whitehead, Shane Gero and Luke Rendell**. [Overlapping and matching of codas in vocal interactions between sperm whales: insights into communication function](https://doi.org/10.1016/j.anbehav.2008.07.032), *Animal Behaviour* 76(6): 1977–1988 (2008). Published journal version; no file was downloaded, so there is no checksum. Field recordings off Dominica by the authors' team. [T-131](theories/failed/matched-reply.md) cites the paper only to motivate the expected direction in its [frozen plan](experiments/continuation-plan.md): that a reply copying the previous coda might sustain an exchange. That direction is our hypothesis, not the authors' claim. None of their data, figures or text are reused. Publisher copyright applies; link only. DOI, authors, volume and pages checked against Crossref on 2026-12-20.
@@ -1036,6 +1044,14 @@ and [S19A](#s19a-retagged-deployment).
   SHA-256 `a88ea7e59f682472efe14892d858a30d293a53fcc6bdb17561eafcccaed83408`.
   Vachon et al., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
   No source tables or figures redistributed.
+
+[T-1026](theories/failed/clan-pause.md#what-do-the-additional-ec2-dates-establish)
+uses FULL date, REC, FVUnit, NumClicks and ICI1–3. As in
+[T-358](theories/failed/clan-depth.md), compare A, J, N and K from
+2019–20 with historical [unit labels](#s358g-unit-labels). Use Tables
+S2 and S3 to extend the EC2 audit to H and X, 2018–19. The reference
+openings are from S01. We derived unit and date means. No call
+sequence or attribution to individual animals from this catalogue.
 
 ## S358G Unit labels
 

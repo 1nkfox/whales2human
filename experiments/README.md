@@ -4248,6 +4248,7 @@ No movement file is needed for 133b because every focal flag is missing.
 
 ```sh
 D="$HOME/whales2human-inputs/clan-pause"
+export OPENBLAS_NUM_THREADS=1
 mkdir -p "$D/S01" "$D/S06"
 C=https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data
 for f in DominicaCodas.csv sperm-whale-dialogues.csv; do
@@ -4295,9 +4296,54 @@ Expect 4,873 historical openings. Scores for H → update are .430088 →
 errors .434415, .349083 and .499519. The checker independently rebuilds
 the scored rows and both forecasts and stops if any differ by over
 10⁻⁸. It also prints the post hoc comparison to updating persistence.
+Different numerical libraries or thread counts can change the last
+digits. Two runs here differed by less than 2 × 10⁻¹⁵ in the case
+lines with identical selection and win counts.
 
 The forecast uses [T-366](local_turn.py) to read intervals, flag
 double credits and set release limits. It restores 061b sections
 002–004 by matching to S01 starts within 0.1 ms and uses
 [T-297](pair_range.py) for a second-view sensitivity check. No pairing
 by hand. All follow-up comes from the external movement files.
+
+### Change between calls and additional EC2 dates
+
+The [follow-up](../theories/failed/clan-pause.md#does-a-change-between-calls-help)
+uses the same D and P. [Pairing](clan_change.py) reuses the original
+windows. Keep both commands together and omit `--all` from both to
+check the early sample only.
+
+```sh
+"$P" -I experiments/clan_change.py "$D" --all --details > "$D/pairs.txt"
+"$P" -I experiments/clan_pause_check.py "$D" "$D/pairs.txt" --all --changes
+```
+
+Each `pair` gives tag, current and previous S19A line, **previous**
+then current local score at click four, observed log activity, H, update
+and saving. `unpaired` explains every additional exclusion. Expect
+385, 106 and 24 pairs, errors .473307 → .477610, .363305 → .363351
+and .465152 → .466232. The checker independently rebuilds all 515
+pairs, their forecasts and the date means. It also reports 199, 26
+and 8 pairs whose direction holds under the ±2 ms bounds.
+
+For the separate [catalogue check](clan_coverage.py), use
+[Diamant et al.](../SOURCES.md#s82r-recording-identifiers) and
+[Vachon et al.](../SOURCES.md#s28v-caribbean-repertoires) with
+DominicaCodas.csv and retag.csv. No sensor files required.
+
+```sh
+"$P" -m pip install openpyxl==3.1.5
+curl -fsSL --retry 2 https://raw.githubusercontent.com/Project-CETI/Database-for-ship-noise/3c0fe9dc49c08c315995ae92e4de9045e07f2b82/Results.xlsx -o "$D/S82R.xlsx"
+curl -fsSL --retry 2 https://ndownloader.figshare.com/files/35056751 -o "$D/S28V.xlsx"
+"$P" -I experiments/clan_coverage.py "$D"
+```
+
+Expect 814 older EC2 rows with no speaker roles or start times, 134
+links on 103a, one extra single click and one count discrepancy.
+The program checks workbook hashes and prints date and unit errors
+for 1,416/1,452 later openings. Expect improvement on 13/14 dates.
+To audit the fixed EC2 names, read Vachon et al.
+[Tables S2–S3](https://ndownloader.figshare.com/files/35110074).
+Use exact `FVUnit` matches for single units. S3 lists P, H, K, X and Y.
+Only K, H and X occur under those names after 2012. The program uses
+these labels directly. No manual assignment of individual calls.
