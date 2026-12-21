@@ -1,0 +1,376 @@
+"""T-834. Can a pulse pattern identify a later click across receivers?"""
+import argparse
+import csv
+import sys
+from bisect import bisect_left, bisect_right
+from collections import Counter, defaultdict
+from functools import lru_cache
+from itertools import combinations
+from pathlib import Path
+
+import numpy as np
+from scipy import signal
+import soundfile as sf
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import bottom_pressure as bp
+import close_lead as buoy
+import sensor_shape as tags
+
+MS = bp.MS  # 50 ticks/ms on bottom paths, raw measurements at 4x
+DEV = {"2023-12-19--22-00-00.flac": 300, "2023-12-19--22-10-00.flac": 0,
+       "2023-12-21--22-00-00.flac": 0}
+
+
+@lru_cache
+def band(rate):
+    return signal.butter(4, (4000, 20000), "bandpass", fs=rate, output="sos")
+
+
+def measure(raw, rate):
+    """[peak level, 91 lag features] for the click and the -30 ms control."""
+    ms = rate//1000
+    if len(raw) != 56*ms or not np.isfinite(raw).all():
+        raise ValueError("incomplete waveform")
+    y = signal.sosfilt(band(rate), raw)
+    out = []
+    for end in (56*ms, 26*ms):
+        x = y[end-24*ms:end]
+        power = np.mean(x.reshape(240, -1)**2, axis=1)
+        peak = np.max(np.convolve(power, np.ones(5)/5, "valid"))
+        rms = np.sqrt(power)
+        u = rms - rms.mean()
+        ac = np.correlate(u, u, "full")[249:340]  # lags 10..100
+        norm = np.linalg.norm(ac)
+        if norm == 0:
+            raise ValueError("flat waveform")
+        out.append(np.r_[10*np.log10(peak), ac/norm])
+    return np.stack(out), bool(np.max(np.abs(raw[-24*ms:])) >= .999)
+
+
+def credit(a, b):
+    # Swapped minus direct squared distance is twice this dot product.
+    margin = np.dot(a[0]-a[1], b[0]-b[1])
+    return float((np.sign(margin)+1)/2)
+
+
+def unusual(x):
+    old = x[:3]
+    return int(np.linalg.norm(x[3]-old.mean(axis=0)) >
+               max(np.linalg.norm(u-v) for u, v in combinations(old, 2)))
+
+
+def assign(data):
+    """Receiver x path x click x (signal, control) x feature."""
+    x = data[:, :, :, 0, :]
+    q = x[0, :, 3]
+    db = np.median(x[1, :, :3, 0], axis=1)
+    small_ref, small_q = abs(db[0]-db[1]) <= 3, abs(q[0, 0]-q[1, 0]) <= 3
+    level = credit(q[:, 0], db)
+
+    def shape(i, w=0):
+        template = data[i, :, :3, w, 1:].mean(axis=1)
+        return credit(data[0, :, 3, w, 1:], template)
+
+    return dict(profile=shape(1), level=level,
+                combined=shape(1) if small_ref or small_q else level,
+                within=shape(0), same=credit(q[:, 1:], x[1, :, 3, 1:]),
+                blank=shape(1, 1), ref3=int(small_ref), query3=int(small_q),
+                flag=unusual(x[0, 0, :, 1:]), own=unusual(x[0, 1, :, 1:]),
+                loud=unusual(x[0, 0, :, 0]), **({"third": shape(2)} if len(x) > 2 else {}))
+
+
+def separated(times, ms, width=24):
+    return all(min(np.diff(sorted(v))) >= width*ms for v in times)
+
+
+def tag_check(root):
+    calls, audio = tags.may_inputs(root)
+    for key, links in tags.links(calls, False):
+        for p, q in tags.pairings(links, False):
+            views = list(zip(p[:2], q[:2]))
+            times = [[t for c in pair for t in c.marks[:4]] for pair in views]
+            label = [c.key for pair in views for c in pair]
+            if not separated(times, 60):
+                print("tag overlap", label)
+                continue
+            z = [measure(audio[c.file][t-2640:t+720], 60000)
+                 for pair in views for c in pair for t in c.marks[:4]]
+            data = np.stack([v for v, _ in z]).reshape(2, 2, 4, 2, -1)
+            print("tag", label, "clipped views", sum(clip for _, clip in z))
+            for i in (1, 0):
+                roles = [c.role for c in views[i]]
+                win = credit(data[i, :, 3, 0, 0], roles)
+                print("query", key[i], "louder focal", win, assign(data[[i, 1-i]]))
+
+
+def views(f, times, sensors, step):
+    ms = f.samplerate//1000
+    signals, clipped = [], 0
+    for ch, marks in zip(sensors, times, strict=True):
+        for t in marks:
+            f.seek(int(t)*step-44*ms)
+            v, clip = measure(f.read(56*ms)[:, ch], f.samplerate)
+            signals.append(v)
+            clipped += clip
+    return np.stack(signals).reshape(len(sensors), 2, 4, 2, -1), clipped
+
+
+def buoy_check(root, details):
+    hashes = tags.manifest("close-lead.sha256")
+    for f in (buoy.WAV, *buoy.TASKS):
+        buoy.verify(root/f, hashes)
+    ms = buoy.MS
+    with sf.SoundFile(root/buoy.WAV) as f:
+        if (f.samplerate, f.channels, len(f)) != (100000, 4, 27090629):
+            raise ValueError(buoy.WAV)
+        channels = []
+        for ch in (1, 2, 3, 0):
+            f.seek(0)
+            # Only use broadband detections. Drop the last fractional second.
+            channels.append(buoy.detect(f.read(270*buoy.RATE, dtype="float32")[:, ch])[1])
+        marked = []
+        for task in buoy.TASKS:
+            with (root/task).open(encoding="utf-8-sig") as src:
+                boxes = [(round(float(r["onset"])*buoy.RATE), round(float(r["offset"])*buoy.RATE))
+                         for r in csv.DictReader(src) if r["species"] == "sperm whale"]
+            ref = channels[0]
+            hits = [ref[bisect_left(ref, l-2*ms):bisect_right(ref, h+2*ms)] for l, h in boxes]
+            marked.append({t for v in hits for t in v})
+            print(task, "boxes, multiple, distinct peaks", len(boxes),
+                  sum(len(v) > 1 for v in hits), len(marked[-1]))
+        bounds = [v*ms for v in buoy.LIMITS[0]]
+        count, used = Counter(), set()
+        table = buoy.triples([sorted(marked[0]), *channels[1:3]], bounds)
+        paths = buoy.histories(table, 4, count)
+        print("buoy peaks BCDA", list(map(len, channels)), "four-click histories", len(paths))
+        for t, b in paths.items():
+            choices = [a for s, a in paths.items() if b[-2].t < s < t and buoy.distinct(a, b)]
+            if not choices:
+                count["no partner"] += 1
+                continue
+            a = choices[-1]
+            times = list(zip(*(p.times() for p in a+b)))
+            if used.intersection([t, a[-1].t]):
+                count["reused"] += 1
+                continue
+            if not separated(times, ms):
+                count["overlap"] += 1
+                continue
+            used.update([t, a[-1].t])
+            check = all(v in marked[1] for v in times[0])
+            da, db = [buoy.fourth(s, channels[3], bounds[3]) for s in (a, b)]
+            fourth = None not in (da, db) and abs(da-db) >= 12*ms
+            data, clip = views(f, times, (1, 2, 3), 1)
+            r = assign(data)
+            count.update(pairs=1, also_task2=int(check), fourth=int(fourth),
+                         profile=r["profile"], level=r["level"], combined=r["combined"])
+            if details:
+                print("buoy", times, "task2", check, "fourth offsets", da, db, "clip", clip, r)
+        print("buoy check", dict(count))
+
+
+def strict_delays(a, b):
+    offsets = sorted(p.t-q.t for p in a for q in b)
+    return (all(v-u > 16*MS for u, v in zip(offsets, offsets[2:]))
+            and all(max(abs(p.x-q.x), abs(p.y-q.y)) <= MS
+                    for s in (a, b) for p, q in zip(s, s[1:])))
+
+
+def issue(channels, f, count):
+    """Like #70, retaining the histories and removing repeated queries before follow-up."""
+    ref = [p.t for p in channels[0]]
+    rows, pending, used, history = [], {}, set(), set()
+    for t, k, active in bp.tracks(channels, count):
+        b = active[k][-4:]
+        if k in pending:
+            r = pending.pop(k)
+            gap = t-r["t"]
+            after = all(i < j for i, j in zip(r["a"], b[-1].times))
+            r.update(gap=gap, status="early" if gap <= 250*MS else "ok" if after else "order",
+                     follow=b[-1].times)
+        if t >= 600*bp.RATE-2500*MS:
+            count["edge"] += 1
+            continue
+        m = bp.period(b)
+        if m is None:
+            count["irregular/short"] += 1
+            continue
+        choices = [(s[-1].t, j) for j, s in active.items() if b[-2].t < s[-1].t < t
+                   and bp.period(s) and bp.distinct(s[-4:], b)]
+        if not choices:
+            count["no separate A"] += 1
+            continue
+        s, j = max(choices)
+        a = active[j][-4:]
+        times = list(zip(*(p.times for p in a+b)))
+        if used.intersection((s, t)):
+            count["reused"] += 1
+            continue
+        if not separated(times, MS):
+            count["overlap"] += 1
+            continue
+        used.update((s, t))
+        fresh = history.isdisjoint(times[0])
+        if fresh:
+            history.update(times[0])
+        busy = bisect_left(ref, t)-bisect_left(ref, t-2*bp.RATE) >= 6
+        uneven = any(abs(v.t-u.t-m)*20 > m for u, v in zip(b, b[1:]))
+        base = .1*(1+busy+uneven+b[-1].weak)
+        data, clip = views(f, times, (0, 1, 2), 4)
+        r = dict(t=t, ids=(j, k), ticks=times, a=a[-1].times, m=m, base=base,
+                 busy=busy, uneven=uneven, weak=b[-1].weak, clipped=clip,
+                 one=len(choices) == 1, fresh=fresh, strict=strict_delays(a, b),
+                 ordered=all(i < j for i, j in zip(a[-1].times, b[-1].times)),
+                 isolated=separated(times, MS, 54), **assign(data),
+                 status="missing", gap=0, hidden=False)
+        rows.append(r)
+        pending[k] = r
+    count.update(r["status"] for r in rows)
+    return rows
+
+
+def check_hidden(channels, rows):
+    """Screen for earlier compatible weaker peaks. Never reassign outcomes."""
+    ref, x, y = [[p.t for p in c] for c in channels]
+    for r in rows:
+        if r["status"] != "ok":
+            continue
+        t, u, v = (a[-1] for a in r["ticks"])
+        start = bisect_right(ref, t+250*MS)
+        stop = bisect_left(ref, t+r["gap"]-12*MS)
+        r["hidden"] = any(buoy.window(x, s+u-t, 3*MS) and buoy.window(y, s+v-t, 3*MS)
+                          for s in ref[start:stop])
+
+
+def scores(rows):
+    names = ("profile", "level", "combined", "within", "same", "blank", "third")
+    accuracy = np.array([[r[k] for k in names] for r in rows])
+    print("pairs", len(rows), "wins", dict(zip(names, accuracy.sum(axis=0).tolist())),
+          "profile alone/level alone", int(sum(accuracy[:, 0] > accuracy[:, 1])),
+          int(sum(accuracy[:, 0] < accuracy[:, 1])))
+    return accuracy.mean(axis=0)
+
+
+def forecast(rows):
+    p = np.array([r["base"] for r in rows])
+    alarms = np.array([[0, r["flag"], r["own"], r["loud"]] for r in rows])
+    y = np.array([10*abs(r["gap"]-r["m"]) > r["m"] for r in rows], int)
+    losses = (p[:, None]+.1*alarms-y[:, None])**2
+    print("returns", len(rows), "breaks", y.sum(), "flags", alarms[:, 1].sum(),
+          "flagged breaks", y@alarms[:, 1], "Brier base A B dB", losses.mean(axis=0).round(7))
+    return losses.mean(axis=0)
+
+
+def groups(rows, key="day"):
+    result = defaultdict(list)
+    for r in rows:
+        result[r[key]].append(r)
+    return result
+
+
+def uncertainty(label, delta):
+    # Dates are the resampling unit. Sparse samples give coarse sensitivity limits.
+    rng = np.random.default_rng(834)
+    boot = rng.choice(delta, size=(10000, len(delta))).mean(axis=1)
+    omit = (delta.sum()-delta)/(len(delta)-1) if len(delta) > 1 else []
+    print(label, "gain", round(delta.mean(), 7),
+          "bootstrap", np.quantile(boot, [.025, .975]).round(7),
+          "omit date", np.round(omit, 7))
+
+
+def rotations(rows, observed):
+    rng = np.random.default_rng(834)
+    null = np.zeros(9999)
+    days = groups(rows)
+    for day in days.values():
+        for g in groups(day, "file").values():
+            a = np.array([r["flag"] for r in g])
+            delta = [.2*(int(10*abs(r["gap"]-r["m"]) > r["m"])-r["base"])-.01 for r in g]
+            shifts = rng.integers(len(g), size=(len(null), 1))
+            shifted = a[(np.arange(len(g))-shifts) % len(g)]
+            null += (shifted*delta).sum(axis=1)/len(day)/len(days)
+    print("rotation upper tail", (1+sum(null >= observed-1e-12))/10000)
+
+
+def report(rows):
+    if not rows:
+        print("no pairs")
+        return
+    a, b, bounds = [], [], []
+    for d, day in groups(rows).items():
+        ids = {(r["file"], i) for r in day for i in r["ids"]}
+        print(d, "paths", len(ids), "unverified flagged",
+              sum(r["flag"] for r in day if r["status"] != "ok"))
+        a.append(scores(day))
+        verified = [r for r in day if r["status"] == "ok"]
+        actual = np.zeros(2)
+        if verified:
+            b.append(forecast(verified))
+            actual += (b[-1][0]-b[-1][1])*len(verified)
+        for r in day:
+            if r["status"] != "ok" and r["flag"]:
+                actual += .2*(np.array([0, 1])-r["base"])-.01
+        bounds.append(actual/len(day))
+    a = np.array(a)
+    print("equal dates profile level combined within same blank third", a.mean(axis=0).round(6))
+    uncertainty("profile", a[:, 0]-a[:, 1])
+    uncertainty("combined", a[:, 2]-a[:, 1])
+    for key in ("ref3", "query3", "either3", "fresh", "strict", "isolated", "one", "clean"):
+        g = [r for r in rows if r[key]]
+        if g:
+            print(key, "dates", len(groups(g)), end=" ")
+            scores(g)
+    if not b:
+        print("no returns")
+        return
+    b = np.array(b)
+    print("equal dates Brier", b.mean(axis=0).round(7))
+    print("all issued saving bounds", np.mean(bounds, axis=0).round(7))
+    delta = b[:, 0]-b[:, 1]
+    uncertainty("Brier", delta)
+    verified = [r for r in rows if r["status"] == "ok"]
+    rotations(verified, delta.mean())
+    for key in ("steady", "ordered", "no_hidden", "not_double", "one", "strict", "fresh"):
+        g = [r for r in verified if r[key]]
+        if g:
+            print(key, "dates", len(groups(g)), end=" ")
+            forecast(g)
+
+
+def run(root, mode, details):
+    if mode in ("tags", "dev"):
+        tag_check(root)
+    if mode in ("buoy", "dev"):
+        buoy_check(root, details)
+    if mode in ("tags", "buoy"):
+        return
+    manifest = tags.manifest("bottom-pressure.sha256" if mode == "dev" else "path-profile.sha256")
+    rows = []
+    for name in DEV if mode == "dev" else manifest:
+        path, digest, start = root/name, manifest[name], DEV.get(name, 0)
+        channels = bp.peaks(path, digest, start)
+        count = Counter()
+        with sf.SoundFile(path) as f:
+            trials = issue(channels, f, count)
+        print(name, "peaks", list(map(len, channels)), "issued", len(trials), dict(count), flush=True)
+        if count["ok"]:
+            check_hidden(bp.peaks(path, digest, start, audit=True), trials)
+        for r in trials:
+            r.update(day=name[:10], file=name, either3=r["ref3"] or r["query3"],
+                     clean=not r["clipped"], steady=not r["uneven"], no_hidden=not r["hidden"],
+                     not_double=5*abs(r["gap"]-2*r["m"]) > r["m"])
+            if details:
+                print("trial", r)
+        rows.extend(trials)
+    report(rows)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("root", type=Path)
+    ap.add_argument("mode", choices=["tags", "buoy", "dev", "reserve"])
+    ap.add_argument("--details", action="store_true")
+    args = ap.parse_args()
+    run(args.root, args.mode, args.details)
