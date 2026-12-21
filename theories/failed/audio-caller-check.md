@@ -12,7 +12,7 @@ On the 2018 tags, the wearer starts fewer codas in the 2 s after another whale's
 
 A wearer coda mislabelled as another whale's makes a false shortage on its own: the wearer cannot start again right after its own coda. T-465's caller check guards against this by dropping other-voice codas whose pulse interval (IPI) lies within 0.10 ms of the wearer's.
 
-- On the 2014–2016 S19A tags, the check removed the residual, and the removal beat random removal of the same number of codas. In [T-465's page at `82356744`](https://github.com/Takexito/whales2human/blob/82356744f9dd2a83442171f62051976493ed624e/theories/current/own-cycle.md#L244-L247), 1 of 100 random draws reached its HR of 0.946 (P ≈ 0.02).
+- On the 2014–2016 S19A tags, the check removed the residual, and the removal beat random removal of the same number of codas. In [T-465's page at `82356744`](https://github.com/Takexito/whales2human/blob/82356744f9dd2a83442171f62051976493ed624e/theories/current/own-cycle.md#L244-L247), 1 of 100 random draws reached its HR of 0.946 (P ≈ 0.02; its review reports about 0.04–0.05).
 - On the 2018 S04 tags it did not remove the residual:
   - T-516 gives 0.551 with a whole-tag signature, 89 of 241 removed ([#516's page at `f93d1d55`](https://github.com/Takexito/whales2human/blob/f93d1d55ff0f2300c99093fba6eb40589b8f87d5/theories/current/may-own-cycle.md#L138));
   - T-738 gives 0.644.
@@ -68,7 +68,7 @@ An internal review before merging ran these checks first. [`audio_caller_check_p
 | Audio, 125 (37/61/27) | the 170 with a reliable audio IPI | 0.880 (0.705–1.241) | 31 of 100 ≥ 0.937, P = 0.317 | 41 |
 | Worksheet, 99 (31/40/28) | all 241 complete other codas | 0.734 (0.508–1.030) | 18 of 100 ≤ 0.644, P = 0.188 | 9 |
 
-- **The audio "erased" is not specific to IPI-nearness.** Only codas with a reliable audio IPI can be near, so the 170-coda pool is the fair one. There, 31 of 100 random removals reach 0.937. The band removes 125 of those 170 (74%; on sw140a, 37 of 42, 88%). Removing most of the measurable cue moves HR toward 1 whoever the callers are. On S19A the same comparison favoured the caller check (P ≈ 0.02); here it does not.
+- **The audio "erased" is not specific to IPI-nearness.** Only codas with a reliable audio IPI can be near, so the 170-coda pool is the fair one. There, 31 of 100 random removals reach 0.937. The band removes 125 of those 170 (74%; on sw140a, 37 of 42, 88%). Removing most of the measurable cue moves HR toward 1 whoever the callers are. On S19A the same comparison favoured the caller check (P ≈ 0.02; its review reports about 0.04–0.05); here it does not.
 - **The worksheet "survives" is not specific either.** Removing 99 random other codas gives a median HR of 0.734, and 18 of 100 draws go as low as 0.644. So the worksheet check shows that the shortage outlasts losing 99 of 241 other codas. It does not show that the shortage is free of wearer-like codas.
 
 **Band sweep (audio IPI).**
@@ -111,7 +111,7 @@ The wearer's own signature gives the highest HR, so there is some IPI structure.
 - **It shows:** with audio-measured intervals, T-465's caller check on these tags removes 74% of the measurable other codas. Removing the same number at random reaches the primary HR in 31 of 100 draws. So the frozen "erased" cannot be told apart from removing most of the cue.
 - **It does not show that the 2018 residual is gone.** The primary interval (0.635–1.381) contains both 1 and 0.644. The reading flips with the band (between 0.08 and 0.09 ms) and with the covariate handling (0.846 and 0.843).
 - **It does not show that the residual is robust either.** The worksheet "survives" is about what removing 99 random codas gives (P = 0.188).
-- **It does not match the 2014–2016 result.** On S19A the caller check beat random removal (P ≈ 0.02). Here it does not (P = 0.129 and 0.317).
+- **It does not match the 2014–2016 result.** On S19A the caller check beat random removal (P ≈ 0.02; its review reports about 0.04–0.05). Here it does not (P = 0.129 and 0.317).
 - **Rivals for the "erased" reading, which these data cannot separate:**
   - **Mislabelled wearer codas**, the target of the check.
   - **A similar-sized partner.** The band also removes a partner with a similar interval. The two 20 May wearers differ by about 0.1 ms in audio IPI (sw140a 3.2433, sw140b 3.3489 ms), so each may lose part of the other's codas.
