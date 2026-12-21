@@ -196,3 +196,39 @@ python3 -I experiments/next_click.py "$D/clall.txt" --score exact
 ```
 
 Python 3.12 and NumPy. The file is read only, nothing is written.
+
+## Which clock is off
+
+Written on 21 December 2026 after the results above and before the check was run on
+091a and 091b. On 1 April 2015 shared clicks put 091a 2011.47 s ahead of 091b, shared
+codas 2000.24 s. The gap is 11.230 s in both exchanges, at 7,865 to 8,280 s and at
+15,064 to 15,529 s on the 091a clock. Three things could be wrong: the coda times of
+091a, those of 091b, or the click file.
+
+**Seen before.** The offsets, and the curves of the reference tags. An earlier
+rough check, whether the wearer's own clicks fall inside its own codas, could not
+decide. Hardly any coda comes close enough to the wearer's own clicks. For 091a and
+091b no shift of 11.23 s in either direction makes them collide.
+
+**Check.** The motion sensors are a third record. Foraging whales move in a typical
+way around a pause in their clicks. [click_clock.py](click_clock.py) takes the change
+in acceleration from 60 s before to 60 s after the last click before each pause of 4
+to 30 s below 200 m, and the same for the first click after it. It compares the mean
+curves of a tag with those of the other tags at lags up to 20 s.
+
+**Reference.** 21 tags with at least 60 such pauses, without 091. 20 of them match
+best within 3 s of zero, and all 21 match better at zero than at 11.23 s in either
+direction. The exception is 061a, at 7.1 s.
+
+**Rule.** If the codas are right on both tags, the click file must run 11.23 s late on
+091a (movement at −11.23 s) or 11.23 s early on 091b (movement at +11.23 s).
+
+- Both tags best within 3 s of zero, and fewer than 5% of 200 resamples of the pauses
+  within 3 s of those two shifts: the click file is cleared, and the coda times of
+  one of the two tags are off.
+- One tag best within 3 s of its shift, and fewer than 5% of resamples within 3 s of
+  zero: the click file is off on that tag, and the coda times stand.
+- Anything else: undecided.
+
+This cannot tell which of the two tags has the wrong coda times. We report the first
+audio file and the later ones apart, because a slip can start at a file change.
