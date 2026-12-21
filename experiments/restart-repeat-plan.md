@@ -72,3 +72,18 @@ once on all 531 older rows before scoring 2019. The initial baseline
 check requires both tags still in their first uninterrupted baseline
 run. The planted check simulates independent outcomes given the
 forecasts, so it only tests sensitivity under that simulation.
+
+## After the four-group score
+
+Saving .006183 on 173 restarts, wins only on 245 and 255. Retire
+the fixed increment. Two diagnostics can explain this borderline
+result without changing that decision.
+
+1. Group 259 lost by .000033 despite a negative derivative. Find the
+   best *common* nonnegative coefficient on X−q in hindsight by solving
+   the monotone derivative. Does even that reach 1% on average?
+2. The ±20 s scores change sign with unchanged group sizes. Check
+   identical B keys, report X flips by direction and separate changing
+   the A row from changing only the lag feature. Use the same frozen
+   fits, even for these deliberately inconsistent inputs. No alignment
+   will be selected from these scores.
