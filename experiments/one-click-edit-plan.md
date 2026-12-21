@@ -85,3 +85,29 @@ calls and recording clocks. The releases overlap S01.
 Run `python3 -I experiments/one_click_edit.py DIALOGUE --details --timing LOG --table RETAG`.
 Independently reconstruct the decisive bounds and retained indices
 before review. Keep all outcomes and attribute the shared observations.
+
+## After scoring · allow the clocks to run at different rates
+
+[Main calculation](https://github.com/weals-theater/whales2human/commit/4760f4490bbcf1b898fed05a3201f5cc0a711d12).
+All 22 triples (13 links, one date) survived the one-mark challenge,
+nine at 100 microseconds. On #616, 72 cases survived and the recent
+lag hit 71 vs 70. Freeze those results. This post hoc stress test asks
+whether even one triple remains under a separate, arbitrary positive
+time scale for each link. No common physical rate is assumed.
+
+Keep positions paired by ordinal, allow any shift and one free mark.
+For each retained span of k gaps write a and b for its durations in ns,
+e = 10^9 / 120000 + 50k ns per device. Require a single positive rate s
+such that abs(b − s a) ≤ (1 + s) e on every retained span. This enlarges
+the main envelope to allow a time stretch, including scaling the error
+budget on A. Intersect the exact rate intervals. Reject this model for
+a link only if every deletion fails. Report compatible links among 225,
+42 and 13, surviving triples out of 22, and #616 retained rows and hits
+with the same exclusion as before. Also let two positions be free on
+the 13 links only, comparing fixed and free rate. Report all results
+even if no triple remains. This stresses a restricted editing model,
+without estimating instrument drift or establishing independent picks.
+
+Check on a planted affine copy with one displaced mark. Compare rate
+results with a separate implementation before publication. Run with
+`--stretch` in addition to the original options.
