@@ -78,3 +78,42 @@ insufficient support or mixed controls leave it inconclusive.
 Recount separately. Repeat excluding disputed file names and
 using only pairs with both IPI values ≥2 ms separated ≥.5 ms.
 Keep all outcomes, including any clock and assignment failures.
+
+## Inventory decisions before any scores
+
+The ICI sheet has 36 blocks on seven dates, 5,157 populated
+Time_clics cells. 4,252 successive intervals have a cached
+difference agreeing within 10 µs. The rest are blank, including
+gaps that could otherwise qualify. Compute gaps only from the
+times. Report the subset where all seven prior gaps have a
+published ICI and show whether the target ICI was present
+without conditioning the main forecast on that future field.
+
+Require the full key and keep times within the given duration.
+Row 411 has no group size and 3636 lacks name and duration.
+Both are excluded. For 20240201_13 the two observation IDs
+differ. For 20240409_15 the cluster sizes differ. Never fill
+in a name or change one. Omit all files with conflicting
+metadata or clocks beyond duration for a strict challenge.
+Also drop tracks whose IPI_ind cannot match a mean from that
+file's IPI worksheet within .01 ms. On 24 April some values at
+_11 look like _13. Do not silently substitute. Use ±2 ms to
+flag target clicks also present in another block of the same
+key. No choice among tied A ends. Report scores even when a
+date is unsupported. Show a deliberate broken-key comparison
+using only the printed name, retaining the B duration limit,
+to detect spurious new opportunities. Keep it separate.
+
+Two WAV dates occur in the workbook's ICI sheet, February 1
+and March 21. The latter has a single track. None of the
+ten supplementary clips is dated April. Stereo is not an
+independent array here. The paper describes one hydrophone.
+Header inspection gives 9.95 to 60.55 s clips. I measured
+levels and between-channel correlations but no marker matches.
+Check file offsets without fitting to subsequent marks. Use
+2–15 kHz RMS peaks on the first channel, search constant offsets
+for agreement within 3 ms in seconds [0.2,5.2) then test [5.5,11).
+Require ≥6 agreements in each part, ≥80% support on available
+timestamps and better held support than alternative windows
+and other files. Check against the other eight WAVs and the
+second channel. Never use a fitted offset to change a score.
