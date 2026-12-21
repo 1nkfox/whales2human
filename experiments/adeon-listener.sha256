@@ -1,5 +1,5 @@
 # SHA-256 checksums for ADEON 4-ch deep-foraging Stage 4 listener external inputs
-# Verify from external directory $D ($HOME/whales2human-inputs/ADEON): shasum -a 256 -c experiments/adeon-listener.sha256
+# Verify from repo root with external directory $D ($HOME/whales2human-inputs/ADEON): M="$PWD/experiments/adeon-listener.sha256" && (cd "$D" && shasum -a 256 -c "$M")
 # 26 pre-registered holdout 9-min FLACs (13 BLE + 13 SAV, ADEON3 & ADEON4):
 c24026e9359721a5f5d59761a54c693208714170b9f9cd07465bf27f48794291  AMAR384.20181129T070618Z.flac
 8ebcbeee0453636eaf6b1abf5b3cf535e5b55f75a9950b146218bf1d9eca106c  AMAR384.20181218T210618Z.flac
