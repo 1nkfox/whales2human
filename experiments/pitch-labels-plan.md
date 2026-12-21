@@ -129,3 +129,9 @@ nonoverlapping sets by dynamic programming within recipient. Sample
 and report the distribution of both scores and dates won. This uses
 future times to check selection and estimates no biological probability.
 No picking a subset or changing the original verdict.
+
+All 999 automatic gains were positive. All sets include the same
+seven 29 April 2014 windows. Removing that date gave −9.527565 on
+the earliest set. Apply the same deletion and refit to those same
+999 draws to check dependence on the one exchange. Stop with this
+selection check. Confirmation needs new paired observations.
