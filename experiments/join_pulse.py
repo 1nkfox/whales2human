@@ -163,7 +163,7 @@ def extreme(group, starts, width):
     return min(values), max(values)
 
 
-def analyze(tag, rows, unsafe, rng, show):
+def analyze(tag, rows, unsafe, rng, show, named=(43, 141)):
     why, sums, cases = Counter(), Counter(), []
     panel = list(blocks(rows, unsafe, why))
     print(tag, "calls", len(rows), "declared clicks", sum(r.count for r in rows),
@@ -176,7 +176,8 @@ def analyze(tag, rows, unsafe, rng, show):
             sums["gain"] += score(group, starts, cases=cases)
             for mode in ("lead", "future"):
                 sums[mode] += score(group, starts, mode=mode)
-            sums["named"] += score(group, starts, {43, 141})
+            if named:
+                sums["named"] += score(group, starts, named)
             strata = defaultdict(list)
             for b in group:
                 strata[b.activity].append(b)
