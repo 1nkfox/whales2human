@@ -4229,3 +4229,29 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Sparring pace
+
+[T-614](../theories/failed/sparring-pull.md) · [Plan and later checks](sparring-pull-plan.md)
+· [S130](../SOURCES.md#s130-mauritius-sparring). Run from the repository
+root with Python 3.14 (tested on 3.14.6). Use an external directory.
+
+```sh
+D=$(mktemp -d)
+curl -fLsS https://arxiv.org/pdf/2609.12593v1 -o "$D/paper.pdf"
+python3.14 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 pypdf==7.4.2
+"$P" -I experiments/sparring_pull.py "$D/paper.pdf" --rows
+```
+
+The [T-137 reader](sparring_tempo.py) checks the PDF digest and stem
+counts. No manual scoring. Each case lists scene, recipient, one-based
+recipient and partner endpoints within color, own and partner mean gaps,
+target, quarter-step forecast and both absolute errors in ms. Omit
+`--rows` for summaries. Expect 117 + 35 primary forecasts, equal-scene
+MAE 19.646025 → 27.525481 ms, 5,162 of 383,496 shifts as good or better.
+Scenes 4 and 9 give 61 + 64 forecasts, 40.300772 → 41.119810 ms.
+Radius 0 optimizes the weight on plotted spans. Radius 2 relaxes each
+difference of spans by two columns. The separate shared quarter upper
+bound in scene 8 is −2.063596 ms. See the report for the assumptions.

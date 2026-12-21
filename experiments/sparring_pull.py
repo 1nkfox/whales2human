@@ -51,9 +51,36 @@ def cases(a, b, pixel, label, details):
                 values = (own, other, target, own+update,
                           abs(target-own), abs(target-own-update))
                 print("case", label, j+1, i+1, *(f"{v*pixel/4:.6f}" for v in values))
-    print("screen", label, len(b), dict(excluded), "kept", len(rows),
-          "distinct A ends", len({row[6] for row in rows}))
+    if label:
+        print("screen", label, len(b), dict(excluded), "kept", len(rows),
+              "distinct A ends", len({row[6] for row in rows}))
     return np.array(rows)
+
+
+def drop_competing(tracks, pixel, parts):
+    """Post hoc. Rebuild both directions after removing one ambiguous mark."""
+    savings, sizes = [], []
+    lost_support = 0
+    shared = set(tracks["Ali"]) & set(tracks["Daren"])
+    touched = 0
+    for name, rows in zip(("Ali", "Daren"), parts):
+        x = tracks[name]
+        z = tracks["Daren" if name == "Ali" else "Ali"]
+        for i, j in rows[:, 6:].astype(int):
+            touched += bool(shared.intersection(x[j-4:j+5]) or
+                            shared.intersection(z[i-4:i+1]))
+        for k in np.flatnonzero(abs(x[:, None]-z).min(axis=1) <= 1):
+            reduced = np.delete(x, k)
+            rebuilt = [cases(a, b, pixel, None, False)
+                       for a, b in ((reduced, z), (z, reduced))]
+            sizes.append(sum(map(len, rebuilt)))
+            if sizes[-1] < 20 or min(map(len, rebuilt)) < 5:
+                lost_support += 1
+            b, a, y = np.vstack(rebuilt)[:, :3].T
+            savings.append((abs(y-b)-abs(y-b-(a-b)/4)).mean()*pixel/4)
+    print("shared columns", len(shared), "cases touching one", touched)
+    print("delete one", len(sizes), "support lost", lost_support,
+          "cases", min(sizes), max(sizes), "saved", min(savings), max(savings))
 
 
 def diagnostics(parts, unit):
@@ -157,6 +184,8 @@ def scene(tracks, number, details):
             scores(key, rows[keep], unit)
     print("eight-gap MAE", np.nanmean(abs(y-(b+old)/2))*unit)
     diagnostics(parts, unit)
+    if number in (3, 8):
+        drop_competing(tracks, pixel, parts)
     for radius in (0, 2):
         weight, gain, quarter = ceiling(y-b, a-b, radius)
         print(f"radius {radius} weight {weight:.6f} max saving {unit*gain:.6f}",
