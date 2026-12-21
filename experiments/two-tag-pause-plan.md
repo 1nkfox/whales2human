@@ -98,3 +98,16 @@ as planned and count how much is left under both challenges.
 Show the gain with a newly fitted warning coefficient using only
 other dates, and without the direction from the full-dataset refit.
 These diagnostics do not replace the threshold or the planned fit.
+
+## After the local control
+
+552 ticks with a remote warning only, three left after cleaning.
+The learned remote coefficient adds .006209 nats over learned local
+status, but costs .005176 on clean rows. Exact tick matching gives
+only 20 contrasting starts, 17 clean. Before attributing the other
+549 exclusions to an actual double credit, check the timing.
+Keep a flagged row disputed only if a gap-matched wearer row starts
+on the other tag within 250 ms on aligned clocks. Separately report
+exactly which of origin, target and latest A causes exclusions, unique
+A lines and matched times, near-zero offsets (≤20 ms) and ±3 s
+decoy alignments. These are retrospective diagnostics only.
