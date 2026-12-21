@@ -7,7 +7,10 @@ an explicit loop over minutes.
     python3 -I experiments/buzz_copy_check.py D [--compare OUTPUT]
 
 D holds the two unchanged source files. OUTPUT is the saved text of
-buzz_copy.py, whose primary table is then compared number by number.
+buzz_copy.py, whose primary table is then compared number by number. If
+OUTPUT was made with --explore, the review section is recounted too: the
+minute pairs that recur with the roles swapped and, with the recipient held
+fixed, the forward and reversed score of every ordered pair.
 """
 import bisect
 import math
@@ -75,13 +78,19 @@ def cue_row(rows, starts, lo, hi, left_open):
     return found[0] if len(found) == 1 else None
 
 
-def pair_cells(caller, recipient, reverse=False):
-    """{stratum: [n1, y1, n0, y0]} and the first failed reason per recipient row."""
+def pair_cells(caller, recipient, reverse=False, only=None, picked=None):
+    """{stratum: [n1, y1, n0, y0]} and the first failed reason per recipient row.
+
+    only keeps the recipient minutes whose start is in that set. picked, a dict,
+    receives recipient start -> cue start for every eligible minute.
+    """
     cs = [r[0] for r in caller]
     rs = [r[0] for r in recipient]
     cells = defaultdict(lambda: [0, 0, 0, 0])
     reasons = defaultdict(int)
     for k, (u, y, depth, base) in enumerate(recipient):
+        if only is not None and u not in only:
+            continue
         if k < 2:
             reasons["no own history"] += 1
             continue
@@ -104,6 +113,8 @@ def pair_cells(caller, recipient, reverse=False):
             reasons["not baseline"] += 1
             continue
         reasons["eligible"] += 1
+        if picked is not None:
+            picked[u] = cue[0]
         step = depth - one[2]
         trend = "deeper" if step > 10 else ("shallower" if step < -10 else "level")
         cell = cells[(one[1], two[1], depth >= 20, trend)]
@@ -145,18 +156,35 @@ def main():
     lines = []
     all_cells = []
     all_rev = []
+    swaps = {}
+    fixed = {}
     for date, (both, callers) in GROUPS.items():
         cell_sets, rev_sets = [], []
         reasons = defaultdict(int)
+        ahead, behind = {}, {}
         for b in both:
             for a in both + callers:
                 if a == b:
                     continue
-                cells, why = pair_cells(data[a], data[b])
+                ahead[a, b], behind[a, b] = {}, {}
+                cells, why = pair_cells(data[a], data[b], picked=ahead[a, b])
                 cell_sets.append(cells)
-                rev_sets.append(pair_cells(data[a], data[b], reverse=True)[0])
+                rev_sets.append(pair_cells(data[a], data[b], reverse=True, picked=behind[a, b])[0])
                 for key, value in why.items():
                     reasons[key] += value
+                # recipient held fixed: only minutes eligible with either cue
+                shared = set(ahead[a, b]) & set(behind[a, b])
+                fn, fd, _ = mantel_haenszel([pair_cells(data[a], data[b], only=shared)[0]])
+                rn, rd_, _ = mantel_haenszel([pair_cells(data[a], data[b], reverse=True, only=shared)[0]])
+                fixed[a, b] = (len(shared), fn / fd if fd else float("nan"),
+                               rn / rd_ if rd_ else float("nan"))
+        # a forward pair (cue minute of a, outcome minute of b) recurs backward when, with b
+        # as caller and a as recipient, that minute of a is eligible and its cue is that minute of b
+        again = 0
+        for (a, b), rows in ahead.items():
+            other = behind.get((b, a), {})
+            again += sum(1 for u, cue in rows.items() if other.get(cue) == u)
+        swaps[date] = [sum(len(v) for v in ahead.values()), sum(len(v) for v in behind.values()), again]
         num, den, table = mantel_haenszel(cell_sets)
         all_cells += cell_sets
         all_rev += rev_sets
@@ -166,6 +194,10 @@ def main():
     rnum, rden, _ = mantel_haenszel(all_rev)
     pooled, reverse = num / den, rnum / rden
     print("pooled table", *table, f"RD {pooled:+.4f}", f"reversed RD {reverse:+.4f}")
+    total = [sum(v[i] for v in swaps.values()) for i in range(3)]
+    print("minute pairs forward, backward, forward also backward with roles swapped:", *total)
+    for (a, b), (n, f, r) in fixed.items():
+        print("recipient fixed", a, b, n, f"{f:+.4f}", f"{r:+.4f}")
     if compare is None:
         return 0
     text = compare.read_text().splitlines()
@@ -187,6 +219,20 @@ def main():
     if abs(float(back.split()[2]) - reverse) > 5e-5:
         bad += 1
         print("reversed differs")
+    if any(line.startswith("== REVIEW") for line in text):
+        start = next(i for i, line in enumerate(text) if line.startswith("== REVIEW"))
+        review = [line.split() for line in text[start:]]
+        for date, counts in swaps.items():
+            row = next(l for l in review if l and l[0] == date and len(l) == 4)
+            if [int(v) for v in row[1:]] != counts:
+                bad += 1
+                print("role swap counts differ", date)
+        for (a, b), (n, f, r) in fixed.items():
+            row = next(l for l in review if len(l) == 9 and l[1] == a and l[2] == b)
+            if int(row[3]) != n or abs(float(row[4]) - f) > 5e-5 or abs(float(row[5]) - r) > 5e-5:
+                bad += 1
+                print("recipient-fixed scores differ", a, b)
+        print("review section recounted:", *total, "minute pairs and", len(fixed), "ordered pairs")
     print("OK: independent recount agrees on every count and score" if not bad
           else f"{bad} disagreements")
     return 1 if bad else 0

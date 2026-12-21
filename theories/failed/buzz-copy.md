@@ -1,4 +1,4 @@
-# T-339 · A feeding buzz forecast another whale's next minute no better forward than backward
+# T-339 · Two whales' feeding buzzes were linked minute to minute, and nothing here shows which one led
 
 When one tagged sperm whale off northern Norway made a feeding buzz, a
 second tagged whale was a little more likely to buzz in the following
@@ -8,17 +8,26 @@ was already doing, the difference was **2.65 points** across 11,795 minute
 pairs on seven dates. Chance alignment within a day rarely gives that much
 (p = .005).
 
-**The rule fixed in advance does not count this as a cue.** The first
-whale's *following* minute, which the second whale cannot have heard,
-"predicted" it just as well: 2.47 points. Only three of the seven dates
-were positive and one date carried the result. Checks added after scoring
-show that on that date the two whales' dive cycles ran in step for hours,
-and that the link there fell to chance once the first whale's depth was
-taken into account.
+**The rule fixed in advance does not count this as a cue.** Only three of
+the seven dates were positive and one date carried the result. Checks
+added after scoring show that on that date the two whales' dive cycles ran
+in step for hours, and that the link there fell to chance once the first
+whale's depth was taken into account.
 
-If a whale copied the other's last minute at all, it did so in **at most
-7.5% of minutes**. The same procedure found a planted 5% copy rate in
-99.8% of trials, so this is a measured limit and not a lack of data.
+**The pooled scores cannot say who leads.** The plan also compared the
+score with a time-reversed one, which came out at 2.47 points, and I first
+read that as "no better forward than backward". Review showed that 11,050
+of the 11,795 forward minute pairs return in the reversed score with the
+two whales' roles swapped, so the two numbers are close to one
+measurement. A check added at review holds each recipient fixed. It found
+no ordered pair with a clear lead, and it would have missed one-way
+copying in fewer than about one minute in ten.
+
+**One planted model gives a narrow bound.** If every whale copied each
+other whale's last finished minute at one rate, a rate of 7.5% or more on
+the grid tested would have given a higher score than the one observed.
+That figure belongs to that model. If one whale per date leads and the
+others copy it, the same score fits 10% and excludes 15%.
 
 @ildarshidullin-png · [#339](https://github.com/DenisSergeevitch/whales2human/pull/339)
 · [plan and decision log](../../experiments/buzz-copy-plan.md)
@@ -66,8 +75,11 @@ distinct minutes and 25 ordered pairs of whales. Left out, by the first
 check that failed: 9,887 minutes when A's record did not cover the cue,
 2,915 outside baseline, 1,200 with B's own buzz or depth unknown, 189 with
 A's buzz unknown and 50 without two earlier minutes. No date fell below the
-count floor. The fourth tag on 2019-09-12 served as A only, because its
-depth sensor failed.
+count floor. The fourth tag on 2019-09-12, sw19_255d, served as A only.
+Table 1, note 2 of the [2019 article](../../SOURCES.md#s160w-norway-2019-paired-tags)
+says it "suffered a depth sensor failure during the baseline period", and
+the file holds 4.3 hours from it. The plan fixed that choice before
+scoring. The rows that were released look regular.
 
 ## Where the score sits
 
@@ -76,7 +88,7 @@ depth sensor failed.
 | Whales tagged on different dates, same time of day (210 pairs) | The daily rhythm only | +0.0019 |
 | Same day, A's record rotated by at least 30 minutes (2,000 draws) | Each whale's own rhythm and the shared day | +0.0001, SD 0.0095 |
 | Same day, true timing | Everything | +0.0265 |
-| Same day, A's first minute **after** B's minute ended | Everything except the chance to be heard | +0.0247 |
+| Same day, A's first minute **after** B's minute ended | Nearly the same minute pairs with the roles swapped, [as shown below](#what-the-backward-comparison-can-show) | +0.0247 |
 
 The 95th percentile of the rotated draws is +0.0162. Nine of the 2,000
 draws reach the observed score.
@@ -100,14 +112,116 @@ four things before any score was computed. One held.
 | Pooled p ≤ .01 against the rotated days | **Passed**, p = .0050 |
 | Positive on at least five of seven dates | Failed, three dates |
 | Still positive with p ≤ .05 when any one date is left out | Failed. Without 2019-08-29 the score is +0.0102, p = .165 |
-| Forward score above the time-reversed score | Failed. +0.0265 against +0.0247, difference +0.0018, p = .43 |
+| Forward score above the time-reversed score | Not met: +0.0265 against +0.0247, difference +0.0018, p = .43. This requirement could not have detected a lead, as the next section shows |
 
 Leaving out any other date kept the score between +0.0177 and +0.0426
 with p ≤ .037. By the frozen rule this is a **timing association without
-a cue**: the two whales' buzzing is linked at the scale of minutes, with
-no sign that one leads.
+a cue**. The second and third requirements fail on their own. The label
+means that the plan's conditions for a cue were not met. It does not mean
+that direction was tested and found absent.
 
-## How much copying could hide
+## What the backward comparison can show
+
+*Added at review and post hoc. @DenisSergeevitch and
+[T-368](buzz-direction.md) by @9yocat-rgb found the overlap described
+here.*
+
+Both whales of a pair take both roles. Suppose A's minute is the last one
+that finished before B's minute began. Then B's minute is also the first
+one that begins after A's minute ends. The forward score uses those two
+minutes with A's as the cue and B's as the outcome. The reversed score
+uses the same two minutes with B's as the "future cue" and A's as the
+outcome.
+
+One real example from 16 September 2019, with the row names of the
+[2019 file](../../SOURCES.md#s160w-norway-2019-paired-tags):
+
+| Comparison | Earlier minute | Gap | Later minute |
+| --- | --- | ---: | --- |
+| Forward | sw19_259b, row 43960, 12:09:47, a buzz. The cue | 36 s | sw19_259a, row 43661, 12:11:23, a buzz. The outcome |
+| Reversed, roles swapped | The same row 43960. Now the outcome | 36 s | The same row 43661. Now the "future cue" |
+
+**11,050 of the 11,795 forward minute pairs (93.7%)** return this way
+among the 11,771 reversed pairs. The two scores differ only in whose
+recent history is held constant. Of the 745 that do not return, 711 are
+on 12 September 2019, where sw19_255d is a caller and never a recipient.
+
+So nearly equal pooled scores were to be expected, whoever led. A planted
+check confirms it. Every record is rotated within its own day. On each
+date one whale, drawn at random, leads, and the others copy its last
+finished minute at a set rate. The leader copies nobody.
+
+| Planted one-way copy rate | Pooled forward score | Pooled forward minus reversed | Detected by the per-recipient summary |
+| ---: | ---: | ---: | ---: |
+| 0 | +0.0004 | +0.0001 | 6.2% |
+| 3% | +0.0107 | +0.0005 | 14.6% |
+| 5% | +0.0194 | +0.0008 | 29.2% |
+| 7.5% | +0.0274 | +0.0007 | 59.8% |
+| 10% | +0.0371 | +0.0007 | 82.8% |
+| 15% | +0.0552 | +0.0015 | 98.2% |
+| 20% | +0.0745 | +0.0018 | 100% |
+
+The pooled difference stays near zero even when a whale copies its
+leader in a fifth of its minutes. The plan's fourth requirement would
+have failed in the same way with a real leader present.
+
+**Holding the recipient fixed.** For each ordered pair take only the
+minutes of B that have both cues: A's last finished minute and A's first
+minute after B's ends. B, its minutes and its own history are then the
+same in both scores. Only the side of A's minute changes. If B follows A,
+B's forward score should exceed its reversed score, and with the roles
+turned the sign should flip.
+
+| Date | Recipient B | Caller A | Minutes | Forward | Reversed | Forward − reversed | p |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 2005-07-18 | sw05_199a | sw05_199b | 796 | +0.0210 | +0.0598 | −0.0388 | .27 |
+| | sw05_199a | sw05_199c | 769 | +0.0312 | +0.0294 | +0.0018 | .94 |
+| | sw05_199b | sw05_199a | 797 | +0.0872 | +0.0455 | +0.0417 | .44 |
+| | sw05_199b | sw05_199c | 664 | −0.0479 | −0.0603 | +0.0124 | .60 |
+| | sw05_199c | sw05_199a | 770 | +0.0182 | −0.0036 | +0.0218 | .61 |
+| | sw05_199c | sw05_199b | 662 | −0.0143 | +0.0191 | −0.0334 | .18 |
+| 2017-07-01 | sw17_182a | sw17_182b | 277 | −0.0006 | +0.0167 | −0.0173 | .55 |
+| | sw17_182b | sw17_182a | 279 | −0.0147 | +0.0271 | −0.0418 | .71 |
+| 2017-07-05 | sw17_186a | sw17_186b | 266 | −0.0539 | +0.0055 | −0.0594 | .30 |
+| | sw17_186b | sw17_186a | 267 | +0.0828 | −0.0599 | +0.1426 | .22 |
+| 2019-08-29 | sw19_241a | sw19_241b | 982 | +0.0985 | +0.0702 | +0.0284 | .38 |
+| | sw19_241b | sw19_241a | 987 | +0.0811 | +0.1213 | −0.0402 | .21 |
+| 2019-09-02 | sw19_244a | sw19_245a | 296 | −0.0131 | −0.0411 | +0.0280 | .46 |
+| | sw19_245a | sw19_244a | 297 | −0.0176 | −0.0189 | +0.0012 | .98 |
+| 2019-09-12 | sw19_254a | sw19_255b | 398 | +0.0025 | −0.0524 | +0.0549 | .44 |
+| | sw19_254a | sw19_255c | 363 | −0.0867 | −0.0036 | −0.0831 | .09 |
+| | sw19_254a | sw19_255d | 233 | −0.0235 | −0.0646 | +0.0411 | .58 |
+| | sw19_255b | sw19_254a | 396 | −0.0834 | −0.0514 | −0.0320 | .40 |
+| | sw19_255b | sw19_255c | 470 | +0.0275 | −0.0066 | +0.0341 | .22 |
+| | sw19_255b | sw19_255d | 232 | +0.0459 | −0.0614 | +0.1073 | .029 |
+| | sw19_255c | sw19_254a | 361 | +0.0619 | −0.0077 | +0.0697 | .24 |
+| | sw19_255c | sw19_255b | 470 | −0.0526 | −0.0103 | −0.0423 | .40 |
+| | sw19_255c | sw19_255d | 233 | +0.0447 | +0.0427 | +0.0020 | .98 |
+| 2019-09-16 | sw19_259a | sw19_259b | 239 | +0.2256 | +0.1482 | +0.0774 | .41 |
+| | sw19_259b | sw19_259a | 237 | +0.2103 | +0.2540 | −0.0437 | .54 |
+| All | | | 11,741 | +0.0261 | +0.0251 | +0.0010 | |
+
+Each p is two-sided, from 2,000 draws in which every tag is rotated
+within its own record. One of the 25 ordered pairs is below .05, and
+chance alone gives about one. On the two dates that carry the pooled
+score the differences are +0.03 and −0.04 on 29 August and +0.08 and
+−0.04 on 16 September. Opposite signs within a pair are expected, because
+each whale's forward pairs are the other's reversed pairs. None of the
+four stands out from rotated records (p ≥ .21).
+
+The summary is the mean absolute difference over ordered pairs, weighted
+by the forward weight of each pair: **0.0382, against 0.0335 (SD 0.0071)
+for rotated records, p = .24**. In the planted table above it detects
+one-way copying at a rate of 10% in 83% of trials and at 5% in 29%. The
+observed value lies below the 5th percentile of the planted values at 10%
+and above.
+
+This check is limited in three ways. Rotation removes the shared rhythm
+along with any lead, so the tails are approximate. The summary cannot see
+two whales copying each other equally. I chose it after seeing the
+result.
+
+## What one planted copy model excludes
 
 Rotate A within the day so that it carries no real information. Then make
 B copy A's last finished minute in a chosen share of minutes and score the
@@ -127,8 +241,15 @@ result. This shows what the procedure returns when the answer is known.
 per row. The score is a little under the copy rate because B's own last
 minutes already hold part of what it copied. The observed +0.0265 lies
 below the 5th percentile for 7.5% and every larger rate, and just above it
-for 5%. So the 95% upper bound is **7.5%**. The plan's stricter target of
-excluding 5% was missed by a narrow margin.
+for 5%. So **for this model the grid bound is 7.5%**. The plan's stricter
+target of excluding 5% was missed by a narrow margin.
+
+The bound describes this planted model on this grid: 0, 1, 2, 3, 5, 7.5,
+10, 15 and 20%. Every recipient copies every caller, at one rate, in any
+minute. It does not cap copying in general. In the one-way model of the
+previous section the 5th percentile of the pooled score is +0.0153 at a
+copy rate of 10% and +0.0320 at 15%, so the observed +0.0265 fits 10% and
+excludes 15%.
 
 ## Checks listed before scoring
 
@@ -144,6 +265,8 @@ Moving the cue from 15 minutes before to 15 minutes after B's minute gave
 one minute before. Every other offset fell between −0.0101 and +0.0196,
 inside the rotated range of about ±0.020. There is no peak at a single
 offset that would point to a clock error or to a short response delay.
+Because both whales take both roles, this profile is close to symmetric
+around the overlapping minute by construction.
 
 **How far apart were they?** For each sonar session the 2019 file gives
 the closest the source vessel had come to each whale so far. At the moment
@@ -203,7 +326,7 @@ with that reading.
 - **Split.** The date that passes the in-step test at p ≤ .01 scores
   +0.0921 (p = .0015). The other six together score +0.0102 (p = .18).
   For those six a planted 5% copy rate was detected in 98.8% of draws and
-  the upper bound is 5%.
+  the grid bound of the same planted model is 5%.
 - **A's depth.** Add A's depth at the cue minute to the comparison: near
   the surface, or one of three bands of its own dive depths. On 29 August
   the score falls from +0.0921 to +0.0195 (p = .23). Once we know A is at
@@ -211,11 +334,14 @@ with that reading.
   +0.0239 (p = .019) against +0.0266 for the same pairs without it. On
   16 September it falls from +0.2101 to +0.1365 on 479 minute pairs from
   five hours, where rotation alone has an SD of 0.074.
-- **Direction and width.** On both positive dates the time-reversed score
-  equals the forward one: +0.0962 against +0.0921, and +0.2012 against
-  +0.2101. On 29 August the score stays between +0.047 and +0.102 for
+- **Width.** On 29 August the score stays between +0.047 and +0.102 for
   every cue offset from five minutes after B's minute to nine minutes
-  before it. That is the width of a dive, not of a reply.
+  before it. That is the width of a dive, not of a reply. On both
+  positive dates the time-reversed score equals the forward one, +0.0962
+  against +0.0921 and +0.2012 against +0.2101. With two tags per date
+  those are the same minute pairs with the roles swapped, so the equality
+  adds nothing. The [recipient-fixed values](#what-the-backward-comparison-can-show)
+  for those four whales show no consistent lead.
 
 The overlapping minute is no higher than its neighbors on either date
 (+0.083 and +0.076). A buzz from one whale wrongly credited to the other's
@@ -237,16 +363,20 @@ tag would show up there first.
 - No new encounter. Every date was scored for related forecasts before.
   This is a reanalysis with one estimator, a measured ceiling and floor
   and a planted control.
-- A forward score equal to the reversed one is what a shared situation
-  gives. Two whales each copying the other would give it too. Time
-  reversal cannot separate those. The depth check on the main date favors
-  the shared dive rhythm and is post hoc.
+- The pooled forward and reversed scores are close to one measurement.
+  A shared situation, two whales copying each other and one whale
+  copying the other all make them equal. The recipient-fixed check is
+  post hoc, would miss one-way copying below about 10% of minutes and
+  cannot see mutual copying. The depth check on the main date favors the
+  shared dive rhythm and is post hoc as well.
 - One row per minute. A response inside the same minute cannot be a
   forecast here. The raw same-minute link between separate whales was
   +0.039, against +0.73 to +1.00 for one animal.
-- The 7.5% bound applies to one simple behavior: B's buzz in a minute
-  equals A's buzz in its last finished minute. It does not bound slower
-  following, such as starting a dive after another whale does.
+- 7.5% is a grid value for one planted model: every recipient's buzz in
+  a minute equals every caller's buzz in its last finished minute at one
+  rate. It is not a cap on copying. With one leader per date the grid
+  bound is 15%. Neither bounds slower following, such as starting a dive
+  after another whale does.
 - Hearing was not measured. Distance is known only as a lower bound at a
   few moments on three pairs during sonar approaches. The 2005 and 2017
   file holds positions for one whale of each 2017 pair and none for 2005,
@@ -272,3 +402,7 @@ tag would show up there first.
 3. Keep the planted control and the same-animal reference with any later
    null on these tags, so that a "failed here" comes with the size of
    effect it excludes.
+4. **Hold the recipient fixed.** Compare a cue with its future
+   counterpart on the same recipient minutes and report each direction
+   of a pair separately, as [T-368](buzz-direction.md) does. Pooled over
+   both roles, the comparison says nothing about who leads.

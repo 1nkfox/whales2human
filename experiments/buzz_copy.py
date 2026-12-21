@@ -343,6 +343,94 @@ def separation(a, b):
     return out
 
 
+def rolled(tag, rot):
+    """The whole tag rotated in place, so that both roles of a pair see one alignment."""
+    return Tag(tag.name, tag.t, np.roll(tag.b, rot), np.roll(tag.z, rot), np.roll(tag.base, rot))
+
+
+def swap_overlap(pairs):
+    """Per date: forward minute pairs, backward minute pairs, and forward pairs that
+    recur backward with the roles swapped (same two rows, cue and outcome exchanged)."""
+    by_name = {(a.name, b.name): (a, b) for _, a, b in pairs}
+    out = {}
+
+    def rows(a, b, lag):
+        r = np.flatnonzero(view(a, b, lag=lag)[3] == 5)
+        return r, cue_index(b.t[r], a.t[0], lag)
+
+    for date, a, b in pairs:
+        r, j = rows(a, b, 1)
+        cell = out.setdefault(date, [0, 0, 0])
+        cell[0] += len(r)
+        cell[1] += len(rows(a, b, -1)[0])
+        if (b.name, a.name) in by_name:
+            r2, j2 = rows(b, a, -1)             # recipient a, cue from b's first later minute
+            back = dict(zip(r2.tolist(), j2.tolist()))
+            cell[2] += sum(back.get(int(jj)) == int(rr) for rr, jj in zip(r, j))
+    return out
+
+
+def both_cues(a, b):
+    """Recipient b held fixed. Forward and reversed Mantel-Haenszel pieces on the targets
+    that are eligible with either cue: minutes, forward num and weight, reversed num and weight."""
+    cf, xf, yf, rf = view(a, b, lag=1)
+    cr, xr, yr, rr = view(a, b, lag=-1)
+    of, orr = rf == 5, rr == 5
+    common = of & orr
+    kf, kr = common[of], common[orr]
+    nf, wf, _ = mh(cf[kf], xf[kf], yf[kf])
+    nr, wr, _ = mh(cr[kr], xr[kr], yr[kr])
+    return int(common.sum()), nf, wf, nr, wr
+
+
+def fixed_recipient(get):
+    """One row per ordered pair of DATES from the tags returned by get(name):
+    [minutes, forward num, weight, reversed num, weight, primary forward num, weight]."""
+    out = []
+    for _, _, both, callers in DATES:
+        for bname in both:
+            for aname in both + callers:
+                if aname != bname:
+                    a, b = get(aname), get(bname)
+                    code, x, y, _ = view(a, b)
+                    n, w, _ = mh(code, x, y)
+                    out.append(list(both_cues(a, b)) + [n, w])
+    return np.array(out, float)
+
+
+def lead_summary(rows):
+    """Forward minus reversed per ordered pair, the weighted mean of its absolute value,
+    and the pooled forward minus reversed on the same minutes."""
+    with np.errstate(invalid="ignore", divide="ignore"):
+        d = rows[:, 1] / rows[:, 2] - rows[:, 3] / rows[:, 4]
+    ok = ~np.isnan(d)
+    s = float(np.sum(rows[ok, 2] * np.abs(d[ok])) / np.sum(rows[ok, 2]))
+    pooled = ratio(rows[:, 1].sum(), rows[:, 2].sum()) - ratio(rows[:, 3].sum(), rows[:, 4].sum())
+    return d, s, pooled
+
+
+def one_way(tags, c, rng):
+    """Every tag rotated; on each date one whale leads and the others copy its last
+    finished minute with probability c. The leader copies nobody."""
+    cur = {}
+    for _, _, both, callers in DATES:
+        every = both + callers
+        lead = every[int(rng.integers(len(every)))]
+        for name in every:
+            cur[name] = rolled(tags[name][1], int(rng.integers(30, tags[name][1].n - 29)))
+        top = cur[lead]
+        for name in every:
+            if name == lead:
+                continue
+            t = cur[name]
+            j = cue_index(t.t, top.t[0], 1)
+            inside = (j >= 0) & (j < top.n)
+            x = np.where(inside, top.b[np.where(inside, j, 0)], np.nan)
+            copy = (rng.random(t.n) < c) & ~np.isnan(x) & ~np.isnan(t.b)
+            cur[name] = Tag(t.name, t.t, np.where(copy, x, t.b), t.z, t.base)
+    return cur
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("folder", type=Path)
@@ -625,6 +713,80 @@ def main():
     print("date forward reversed")
     for i in range(len(dates)):
         print(dates[i], f"{ratio(num[i], den[i]):+.4f}", f"{ratio(rnum[i], rden[i]):+.4f}")
+
+    print("\n== REVIEW, added after the maintainer's review of f5739c3. Not part of the frozen plan.")
+    print("-- the pooled time reversal reuses the forward minute pairs with the roles swapped")
+    print("date forward_pairs backward_pairs forward_pairs_also_backward_with_roles_swapped")
+    over = swap_overlap(pairs)
+    for date in dates:
+        print(date, *over[date])
+    tot = np.sum([over[d_] for d_ in dates], axis=0)
+    print("all", *tot, f"share {tot[2] / tot[0]:.4f}")
+
+    print("-- recipient held fixed: the same minutes of B, cue from A's latest finished minute "
+          "or from A's first minute after B's ends")
+    order = [(d_, a_, b_) for d_, _, both, callers in DATES for b_ in both
+             for a_ in both + callers if a_ != b_]
+    seen_rows = fixed_recipient(lambda name: tags[name][1])
+    d_obs, s_obs, pooled_obs = lead_summary(seen_rows)
+    every = sorted({name for _, _, both, callers in DATES for name in both + callers})
+    rngr = np.random.default_rng(SEED + 41)
+    null_d = np.zeros((n_null, len(order)))
+    null_s = np.zeros(n_null)
+    null_pool = np.zeros(n_null)
+    for r in range(n_null):
+        turned = {name: rolled(tags[name][1], int(rngr.integers(30, tags[name][1].n - 29)))
+                  for name in every}
+        null_d[r], null_s[r], null_pool[r] = lead_summary(fixed_recipient(lambda name: turned[name]))
+    print("date caller recipient minutes forward reversed forward_minus_reversed null_sd two_sided_p")
+    low = 0
+    for k, (date, aname, bname) in enumerate(order):
+        nd = null_d[:, k][~np.isnan(null_d[:, k])]
+        p2 = (1 + int(np.sum(np.abs(nd) >= abs(d_obs[k]) - 1e-12))) / (1 + len(nd))
+        low += p2 <= 0.05
+        row = seen_rows[k]
+        print(date, aname, bname, int(row[0]), f"{ratio(row[1], row[2]):+.4f}",
+              f"{ratio(row[3], row[4]):+.4f}", f"{d_obs[k]:+.4f}", f"{nd.std():.4f}", f"{p2:.4f}")
+    print(f"minutes {int(seen_rows[:, 0].sum())}; pooled forward "
+          f"{ratio(seen_rows[:, 1].sum(), seen_rows[:, 2].sum()):+.4f} reversed "
+          f"{ratio(seen_rows[:, 3].sum(), seen_rows[:, 4].sum()):+.4f} difference {pooled_obs:+.4f} "
+          f"(rotated sd {null_pool.std():.4f})")
+    print(f"ordered pairs with two-sided p <= .05: {low} of {len(order)}")
+    s95 = np.quantile(null_s, 0.95)
+    print(f"weighted mean absolute difference {s_obs:.4f}; every tag rotated, {n_null} draws: "
+          f"mean {null_s.mean():.4f} sd {null_s.std():.4f} q95 {s95:.4f} one-sided p {tail(null_s, s_obs):.4f}")
+
+    print(f"-- planted one-way copy: on each date one whale leads and the others copy its "
+          f"last finished minute, {n_plant} draws each")
+    print("copy_fraction primary_score_mean primary_q05 pooled_forward_minus_reversed_mean "
+          "mean_absolute_difference detection_by_it")
+    way = []
+    for k, c in enumerate(GRID):
+        rngw = np.random.default_rng(SEED + 5000 + k)
+        got = np.zeros((n_plant, 3))
+        for r in range(n_plant):
+            cur = one_way(tags, c, rngw)
+            rows_ = fixed_recipient(lambda name: cur[name])
+            _, s_, pooled_ = lead_summary(rows_)
+            got[r] = [ratio(rows_[:, 5].sum(), rows_[:, 6].sum()), pooled_, s_]
+        way.append((np.quantile(got[:, 0], 0.05), float(np.mean(got[:, 2] > s95)),
+                    np.quantile(got[:, 2], 0.05)))
+        print(f"{c:.3f} {got[:, 0].mean():+.4f} {way[-1][0]:+.4f} {got[:, 1].mean():+.4f} "
+              f"{got[:, 2].mean():.4f} {way[-1][1]:.3f}")
+
+    def grid_bound(value, column):
+        up_ = None
+        for k in range(len(GRID) - 1, -1, -1):
+            if value < way[k][column]:
+                up_ = GRID[k]
+            else:
+                break
+        return "above the grid" if up_ is None else f"{up_:.3f}"
+
+    print("one-way grid bound from the primary score:", grid_bound(obs, 0))
+    print("one-way grid bound from the mean absolute difference:", grid_bound(s_obs, 2))
+    print("smallest one-way fraction the mean absolute difference detects at 0.80 or more:",
+          next((c for c, w_ in zip(GRID, way) if c > 0 and w_[1] >= 0.8), None))
     return 0
 
 

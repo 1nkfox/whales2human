@@ -305,3 +305,49 @@ the primary setting.
    12.53 / 20.43 / 23.56, 14.51 / 22.85. 255b+c 16, 5.03 / 5.32 / 5.55,
    23.53 / 27.12. The audit was listed as descriptive and never entered
    the verdict. The wording of the plan above is left as frozen.
+
+7. **Review of `f5739c3`, 2026-12-21. The time-reversal requirement could
+   not detect a lead, and the 7.5% bound is narrower than I wrote.**
+   @DenisSergeevitch, citing [T-368](../theories/failed/buzz-direction.md)
+   by @9yocat-rgb, pointed out that 11,050 of the 11,795 forward minute
+   pairs recur in the time-reversed score with the two whales' roles
+   swapped. My own count agrees: 11,771 reversed pairs, 11,050 shared.
+   Row 43960 of sw19_259b and row 43661 of sw19_259a are one such pair.
+   I designed that comparison and did not see this. Because both whales
+   of a pair take both roles, the pooled forward and reversed scores are
+   nearly one measurement, and the fourth requirement of the decision
+   rule could not have told a leader from none. The frozen verdict keeps
+   its label, since the date rule and the leave-one-date-out rule fail
+   without it. The reading "no better forward than backward" is
+   withdrawn from the title, the report and the records.
+
+   Added behind `--explore`, after all earlier output, all post hoc:
+   - The overlap counted by date.
+   - **Recipient held fixed.** For each ordered pair, the forward and
+     reversed scores on the recipient minutes eligible with both cues:
+     11,741 minutes, pooled +0.0261 and +0.0251. Each difference has a
+     two-sided tail from 2,000 draws that rotate every tag within its own
+     record, so that both roles of a pair see one alignment. One of 25
+     ordered pairs has p ≤ .05. The mean absolute difference, weighted by
+     the forward weight, is 0.0382 against 0.0335 (SD 0.0071), p = .24.
+   - **Planted one-way copy.** On each date one whale drawn at random
+     leads and the others copy its last finished minute; every record is
+     rotated. The pooled forward-minus-reversed difference stays between
+     +0.0001 and +0.0018 at every copy rate up to 20%. The mean absolute
+     difference detects a rate of 10% in 82.8% of draws and 5% in 29.2%,
+     and its grid bound is 10%. The primary score's grid bound in this
+     model is 15%.
+
+   The 7.5% of entry 2 is a grid value for the planted model of this
+   plan: every recipient copies every caller at one rate, on callers
+   rotated within the day. It is now worded that way everywhere. The
+   percentile rule cannot cap copying of other kinds. The note on
+   sw19_255d now quotes Table 1, note 2 of Wensveen et al.: the tag
+   "suffered a depth sensor failure during the baseline period". The
+   4.3 hours released from it look regular, and the plan's choice to use
+   it as a caller only stands as frozen.
+
+   The output before the review section is byte-identical to the
+   previous revision. [buzz_copy_check.py](buzz_copy_check.py) now also
+   recounts the overlap and all 25 pairs of recipient-fixed scores and
+   agrees. No threshold, stratum, date or exclusion changed.
