@@ -115,3 +115,56 @@ is sufficient for a counterexample on this narrower sample. Absence of
 later dives cannot verify release. The aggregate coverage results,
 #509's outcomes and current B-only results are already known. All are
 retrospective diagnostics. Do not reselect a depth or time threshold.
+
+## Transfer a screen across dates, after the coverage replay
+
+Exploratory extension, 21 December. The original comparison remains
+inconclusive. Three of nine W02 tags supplied terminal minutes under
+the shared shallow and motion filter, and all three measures tied.
+I know those ranks, the six earlier controls on 061c, its published
+terminal values and the coverage losses above. There is no independent
+release label. Do unusually steady accelerations distinguish the
+flagged terminal ascents across instruments better than steady
+vertical speed or pitch? The competing explanation is that pressure
+alone already separates a smooth rise from an animal's earlier
+ascents. This changes the unit and removes the surface motion screen.
+It cannot revise the first test, diagnose detachment or score a reply.
+
+Use the same 14 S06 files. No caller or sound. On the potential
+recipient recorder start a cycle at the first sample at least 100 m
+deep, then find the first sample at or above the 10 m surface band
+(depth ≤10 m). Start over only at the next ≥100 m sample. Anchor
+each completed ascent at the last sample deeper than 30 m before that
+surface entry. Use the preceding 300 s through that anchor inclusive.
+Exclude missing, nonfinite or incomplete windows, windows starting
+before the cycle, and cycles without surface entry. Controls must
+reach 100 m again after surface entry with the next 100 samples
+all deeper than 20 m, through that follow-up before the original
+cut (file end or W02 flag, less 30 s). Use the first 100 m crossing
+after entry for this check. Take the ascent containing the full-file
+last sample deeper than 30 m as terminal only for a W02 tag with
+its window wholly after the flag. Apply the same terminal definition
+without a flag to disputed 061c separately. All comparisons are
+retrospective at surface entry. Later depth defines labels only.
+
+For each measure flag values ≤ the largest W02 terminal value on
+all other dates, with at least three other dates, excluding 061c
+from training throughout. Measures, lower meaning steadier, are
+the original triaxial acceleration spread, SD of pitch in degrees,
+and SD of the 30 successive nonoverlapping 10 s depth differences
+divided by 10 s. Use population SDs. Report all cross-date flags,
+the held-out 061c decision and control losses including unflagged
+tags. Never classify an unflagged file ending as a known negative.
+
+Primary score is fraction of W02 terminals flagged minus fraction
+of controls lost, averaging tags within dates then dates equally
+for each component. Require at least five terminal tags on four
+dates and 20 controls on four dates, else inconclusive. Acceleration
+must reach 0.80, exceed both alternatives by ≥0.05, beat both when
+omitting each scoring date in turn (keep the fitted cutoffs), and
+flag 061c. Otherwise retire this advantage if supported. Include
+the never-flag score of zero. As a robustness check rerun all
+measures with 60 s of history on the same eligible cycles. Do not
+select by the outcome. The thresholds use proxy labels that could
+themselves depend on depth or motion. Require independent attachment
+logs before interpreting any separation as biological.
