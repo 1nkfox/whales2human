@@ -71,3 +71,12 @@ or other rows within 2 ms of a click on either tag. Apply known W02
 release buffers on both tags. Count links again with offsets displaced
 by ±1 through ±10 s. This retrospective attribution check uses full calls.
 It cannot affect any earlier decision or substitute for new observations.
+
+## Sensor check after both panels
+
+A reviewer flagged variable orientation quality on 114b and 119b.
+As an additional sensitivity, use the whole list flagged in
+[#429](https://github.com/lazarevtill/whales2human/blob/1f3af46cfc2f9a0a3a9555495ee2dbbc77d56487/experiments/heard_call.py#L22-L23).
+Omit 114b, 119b and 134a and refit (106b was never selected).
+This leaves only two well-supported later dates. Report the comparison
+without transferring the primary support claim to it.

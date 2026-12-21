@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 API = "https://data.mendeley.com/public-api/datasets/msvscjgtfp/files"
 TABLE = ("https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/"
          "aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv")
-TAGS = "106a 114b 119b 061b 078a 085a 090b 097a 100b 103a 115b 134a".split()
+TAGS = ["106a", "114b", "119b", "061b", "078a", "085a", "090b", "097a", "100b", "103a", "115b", "134a"]
 CURL = ["curl", "-q", "-fsSL", "--proto", "=https", "--retry", "3"]
 
 
