@@ -226,36 +226,48 @@ def report(name, sets, c=C, runs=9999, values=None):
     return u[:, 0], lead
 
 
-def followup(tags, sets):
+FOCUS = (("axis swing", slice(10, 11), "turn", 30), ("roll", slice(11, 12), "turn", 30),
+         ("mean rotation", slice(4, 8), "turn", 30), ("mean vigour", slice(0, 4), "vigour", 2))
+
+
+def followup(tags):
+    """Checks chosen after the frozen score. None of them has a vote."""
     earlier = C - 10 * EARLIER
     for quiet in (3, 8, 13):
-        chosen = select(tags, quiet=quiet)[0]
-        report(f"{quiet} quiet seconds, after", chosen)
-        report(f"{quiet} quiet seconds, before", chosen, earlier)
-        w = np.stack([s["w"] for s in chosen])
-        report(f"{quiet} quiet seconds, change", chosen, values=changes(w) - changes(w, earlier))
-    offsets, profile = range(-24, 17, 4), []
-    for s in sets:
-        x, starts = tags[s["tag"]][2], [int(10 * t) for t in s["moments"]]
-        if min(starts) < 240 + C or max(starts) + 160 + 10 * POST >= len(x):
-            continue
-        w = np.full((len(offsets), MOST + 1, C + 10 * POST + 1, x.shape[1]), np.nan)
-        for i, o in enumerate(offsets):
-            for m, k in enumerate(starts):
-                w[i, m] = x[k + 10 * o - C:k + 10 * o + 10 * POST + 1]
-        if np.isfinite(w[:, :len(starts)]).all():
-            profile.append(w)
-    print("window start relative to the call, on the calls covered throughout")
-    for i, o in enumerate(offsets):
-        report(f"  {o:+} to {o + POST:+} s", sets[:len(profile)], values=changes(np.stack([w[i] for w in profile])))
-        score = outranked(changes(np.stack([w[i] for w in profile])))[0][:, 0].mean(0)
-        print(f"{'':32}axis swing {score[10]:.3f}, roll {score[11]:.3f}, mean rotation {score[4:8].mean():.3f}, "
-              f"mean vigour {score[:4].mean():.3f}")
-    before, lead = report("Before the call", sets, earlier)
-    dates = np.array([s["date"] for s in sets])
-    for d in sorted(set(dates)):
-        print(f"  {d} n={(dates == d).sum():3} {NAMES[lead]} {before[dates == d, lead].mean():.3f}, "
-              f"others together {before[dates != d, lead].mean():.3f}")
+        sets = select(tags, quiet=quiet)[0]
+        w, dates = np.stack([s["w"] for s in sets]), np.array([s["date"] for s in sets])
+        base, rng = changes(w), np.random.default_rng(9)
+        print(f"{quiet} quiet seconds before every call and comparison")
+        after = report("  after", sets)[0]
+        before, lead = report("  before", sets, earlier)
+        report("  after minus before", sets, values=base - changes(w, earlier))
+        for offset in range(-24, 17, 8):
+            moved = np.full_like(w, np.nan)
+            for i, s in enumerate(sets):
+                x = tags[s["tag"]][2]
+                for m, t in enumerate(s["moments"]):
+                    k = int(10 * t) + 10 * offset
+                    if k >= C and k + 10 * POST < len(x):
+                        moved[i, m] = x[k - C:k + 10 * POST + 1]
+            u = outranked(changes(moved))[0][:, 0]
+            u = u[np.isfinite(u).all(1)]
+            print(f"  {offset:+} to {offset + POST:+} s, n={len(u)}  " +
+                  "  ".join(f"{name} {u[:, c].mean():.3f}" for name, c, _, _ in FOCUS))
+        parts = [np.flatnonzero(dates == d) for d in sorted(set(dates))]
+        boot = [np.concatenate([parts[j] for j in rng.integers(len(parts), size=len(parts))]) for _ in range(9999)]
+        print("  gain from before to after, date bootstrap 95%, gain with a response planted in half of the calls")
+        for name, c, kind, amount in FOCUS:
+            gain, planted = (after - before)[:, c].mean(1), []
+            low, high = np.quantile([gain[i].mean() for i in boot], (.025, .975))
+            for _ in range(200):
+                f, answer = base.copy(), np.flatnonzero(rng.random(len(sets)) < .5)
+                f[answer, 0] = changes(plant(w[answer, 0], kind, amount, rng))
+                planted.append((outranked(f)[0][:, 0] - before)[:, c].mean())
+            print(f"    {name:14} {gain.mean():+.3f} [{low:+.3f}, {high:+.3f}]  {kind} {amount}: {np.mean(planted):+.3f}")
+        if quiet == QUIET:
+            for d in sorted(set(dates)):
+                print(f"  {d} n={(dates == d).sum():3} before the call, {NAMES[lead]} "
+                      f"{before[dates == d, lead].mean():.3f}, all other dates {before[dates != d, lead].mean():.3f}")
     own = select(tags, "wearer")[0]
     report("Wearer's own codas, after", own)
     report("Wearer's own codas, before", own, earlier)
@@ -275,7 +287,7 @@ def main():
     if args.calibrate:
         return calibrate(sets, 400)
     if args.followup:
-        return followup(tags, sets)
+        return followup(tags)
     after, lead = report("After the call", sets)
     before, _ = report("Before the call", sets, C - 10 * EARLIER)
     print("measure, after, before")

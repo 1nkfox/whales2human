@@ -202,3 +202,13 @@ that and have no vote. They ask what the movement before the call is.
 4. **Is one date behind it?** Show the leading measure before the call by date
    and without each date.
 5. **The wearer's own calls**, before and after, on the same measures.
+6. **How large a response could still hide?** Added after checks 1 to 5. Net
+   swing and net roll are amounts, not changes, so a restless period raises
+   them as much as a response would. Take the gain in score from before the
+   call to after it, with a date bootstrap. Set it beside the gain that appears
+   when a 30° turn or a doubled vigour is planted in half of the **real** calls.
+7. **Silence first.** Added after check 6. In the main sample, a coda from
+   another whale fell within the eight seconds before 45% of calls but only 6%
+   of comparisons. For the wearer's own codas it was 16% against 4%. Movement
+   before the call could then answer an earlier call. Repeat checks 3 and 6 on
+   calls after 8 s and 13 s of quiet, where no marked coda can explain it.
