@@ -144,7 +144,8 @@ def build(root, details):
             assert np.isfinite(delta).all()
             err = pos-fixed["k"]
             dt = (time-b.end)*1000
-            row = dict(fixed, err=err, dt=dt, movement=delta-fixed["y"], switch=not recent[3],
+            row = dict(fixed, times=time, fs=fs, donors=(last[1:3], recent[1:3]),
+                       err=err, dt=dt, movement=delta-fixed["y"], switch=not recent[3],
                        credits=np.array([r[3] for r in hist]),
                        hits=np.array([index(fs, a.end+r[4]) == fixed["k"] for r in hist]))
             samples[guard].append(row)
@@ -238,10 +239,82 @@ def spaced(rows):
     return keep
 
 
+def phases(rows):
+    """One common grid origin per recipient. The extrema are marginal by column."""
+    period = 100_000_000
+    result = []
+    for tag in sorted({r["pair"][1] for r in rows}):
+        part = [r for r in rows if r["pair"][1] == tag]
+        assert all(r["fs"] == 10 for r in part) and len(groups(part)) == 1
+        stamps = np.array([[round(t*1e9) for t in [r["end"], *r["times"]]] for r in part])
+        edges = np.unique(np.r_[0, (-stamps % period).ravel(), period])
+        ticks = (stamps[:, None, :]+edges[None, :-1, None])//period
+        assert (ticks[:, 0, 0] == [r["k"] for r in part]).all()
+        assert np.array_equal(ticks[:, 0, 1:]-ticks[:, 0, :1], [r["err"] for r in part])
+        hits = (ticks[:, :, 1:] == ticks[:, :, :1]).sum(axis=0)
+        diff = (ticks[:, :, 1] != ticks[:, :, 2]).sum(axis=0)
+        weight = 1/(len(groups(rows))*len(groups(rows)[part[0]["date"]]))
+        scores = np.column_stack((diff, (hits[:, 0]-hits[:, 1])*weight,
+                                  (hits[:, 1]-hits[:, 2])*weight))
+        result.append([scores.min(axis=0), np.diff(edges) @ scores/period, scores.max(axis=0)])
+        print("phase", tag, "different", diff.min(), diff.max())
+    for how, values in zip(("minimum", "mean", "maximum"), np.sum(result, axis=0)):
+        print("phase", how, "different, direction gain, recent vs median", *np.round(values, 8))
+
+
+def deletion(root, rows, longer):
+    calls, _ = vm["load"](root)
+    lookup = {r.row: r for group in calls.values() for r in group}
+    counts = Counter()
+    for r in rows:
+        a, b = lookup[r["row"]], lookup[r["b"]]
+        left, right = calls[a.tag], calls[b.tag]
+        off = clock(a.tag, b.tag, [u for u in left if u != a], [v for v in right if v != b])
+        if off is None:
+            counts["no full"] += 1
+            continue
+        mid, links = earlier(a, left, right, off, 3)
+        directed = [z for z in links if z[3]]
+        if not directed:
+            counts["no prefix" if mid is None else "no donor"] += 1
+            continue
+        assert all(lookup[v].end < b.start for _, u, v, _, _ in links)
+        pair = (directed[-1], links[-1])
+        counts["kept"] += 1
+        counts["changed donors"] += tuple(z[1:3] for z in pair) != r["donors"]
+        for method, lag, err in zip(METHODS, (pair[0][-1], pair[1][-1], mid, off), r["err"]):
+            counts[method] += int(index(r["fs"], a.end+lag) != r["k"]+err)
+    print("deletion", dict(counts))
+    keys = {r["row"] for r in rows} & {r["row"] for r in longer}
+    for seconds, sample in ((3, rows), (30, longer)):
+        print("common guard", seconds, len(keys), "hits",
+              *(np.array([r["err"] for r in sample if r["row"] in keys]) == 0).sum(axis=0))
+
+
+def residual(label, rows):
+    for drop in [None, *groups(rows)]:
+        by_day = {k: v for k, v in groups(rows).items() if k != drop}
+        loss = []
+        for day, test in by_day.items():
+            train = [r for d, part in by_day.items() if d != day for r in part]
+            errors = np.array([r["y"]-r["x"][1] for r in train])
+            shifts = {}
+            for cat in (0, 1):
+                group = errors[[r["cue"] == cat for r in train]]
+                shifts[cat] = group.mean() if len(group) else errors.mean()
+            day_loss = np.mean([(r["y"]-r["x"][1]-np.array(
+                [0, errors.mean(), shifts[r["cue"]]]))**2 for r in test], axis=0)
+            if drop is None:
+                print("residual", label, day, *np.round(day_loss, 7))
+            loss.append(day_loss)
+        print("residual", label, "omit", drop, *np.round(np.mean(loss, axis=0), 7))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--checks", action="store_true")
     args = parser.parse_args()
     result = build(args.root, args.details)
     main = result[3]
@@ -254,3 +327,9 @@ if __name__ == "__main__":
     print("depth MSE order history label carry zero")
     depth("main", main, args.details)
     depth("spaced", spaced(main), args.details)
+    if args.checks:
+        phases(main)
+        deletion(args.root, main, result[30])
+        print("residual MSE order carry intercept label")
+        residual("main", main)
+        residual("spaced", spaced(main))
