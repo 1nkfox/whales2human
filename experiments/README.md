@@ -4672,3 +4672,24 @@ zero projected coverage in every return group. Two calculations
 verify power and passing starts in quietjoin_return. Direct
 Fourier sums and distances verify affinities and ranks in
 quietjoin_spectra. The last line gives zero specific components.
+
+## Simultaneous mark check
+
+[Plan](quietjoin-joint-plan.md)
+· [Report](../theories/current/quietjoin.md#can-the-simultaneous-marks-distinguish-the-dates)
+
+Use Python, NumPy and SciPy. As for the preceding call above,
+supply S19A/retag.csv and S07/1.wav through S07/1501.wav
+under D. The script verifies the same hashes. Keep assertions on.
+
+```sh
+python3 -IB experiments/quietjoin_joint.py "$D"
+```
+
+Case fields give primary pattern, order, clip, primary starts,
+distinct neighbour marks, covered starts, passing starts, best
+weakest ratio and most passing marks. Order 0 is original,
+1 reversed, 2 through 4 left rotations by one to three gaps.
+Expect both fixed controls true. In the four nonempty forward
+searches 904, 1,254, 1,203 and 1,191 starts have full coverage.
+No joint hits. All specific flags are false.

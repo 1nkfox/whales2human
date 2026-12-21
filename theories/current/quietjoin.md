@@ -1345,3 +1345,66 @@ same recordings. This is a separate measurement on reused calls,
 with no new encounter, source assignment or change to the original
 gap estimates. Resolving the two extra marks still needs the
 original sw090a001_5117 and sw090b001_3663 audio and tag clocks.
+
+## Can the simultaneous marks distinguish the dates?
+
+**The same cut supports both 2 March trains and fails the
+31 March joint test.** All 2,158 passing five-mark return starts
+leave room for a neighbouring train on the same tag clock.
+None passes its five marks. Placing the alternative 2 March
+pair at the expected cuts recovers both trains in both clips,
+with no reversed or rotated successes. The two positive clips
+share sound. This is one example. The original sw090a and
+sw090b recordings remain unidentified.
+
+[Plan](../../experiments/quietjoin-joint-plan.md)
+· [Replay](../../experiments/README.md#simultaneous-mark-check)
+
+### A second signature inside the clip
+
+The preceding call fell outside the proposed return cuts.
+Yet [S19A](../../SOURCES.md#s19a-retagged-deployment) also
+marks another train overlapping each lead. At **every** start
+already passing in [S07](../../SOURCES.md#s07-wham-clips), place
+that neighbour at its reported start difference on the same tag.
+Round each net offset to the nearest sample, ties toward zero.
+Keep only complete windows within that file. Use the same 100-fold
+channel median power requirement at all five marks on both
+channels within ±150 microseconds. A shared click could pass
+twice, so require at least four neighbour marks 1 ms or more
+from all primary marks. There are four in the reduced 7270
+comparison and five in the other covered forward comparisons.
+
+| Primary with neighbour | Lead files | Passing starts | Covered | Most neighbour marks passing | Best minimum ratio |
+|---|---:|---:|---:|---:|---:|
+| 6980 with 6971 | 3 | 904 | 904 | 2 | 1.746 |
+| Full 7270 with 7257 | 0 | 0 | 0 | — | — |
+| Reduced 7270 with 7257 | 4 | 1,254 | 1,254 | 3 | 2.400 |
+| 6970 with 6979 | 7 | 1,203 | 1,203 | 1 | 1.244 |
+| 7256 with 7269 | 8 | 1,194 | 1,191 | 3 | 1.191 |
+
+The three uncovered positions occur in 1210. Neither forward
+order nor reversal or any nonzero cyclic shift of the four
+neighbour gaps gives a joint hit on either 31 March tag.
+No connected component qualifies. The full 7270 case has no
+primary match, so the joint check cannot assess that version.
+
+### Positive comparison
+
+At 0.5 seconds in clip 1392, place 5119 and require 5131
+starting 27.1 ms earlier. At 0.5 seconds in 1404, place 5131
+and require 5119 starting 27.1 ms later. All five marks of
+each pass at each cut. The weaker channel and mark of the
+neighbour still give ratios of 93,983 and 90,939,690 respectively.
+No altered order reaches 2.51. The two clips overlap exactly,
+so these are views of the same component.
+
+Independent power calculations, rational sample offsets and
+set intersections verify the passing starts. As in the searches
+above, adjacent starts are not independent and multiple patterns
+use the same sound. No sampling interval is implied. The test
+rules out this strict joint match inside the selected cuts.
+It cannot exclude quiet or truncated neighbours, mono files,
+timing errors or different processing. The control does not
+calibrate sensitivity across tags. We still need the dated
+native stereo recordings and original clock references.
