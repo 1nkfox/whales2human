@@ -36,8 +36,9 @@ annotator was marking calls at that moment.
 - Coda tables: [S19A](../SOURCES.md#s19a-retagged-deployment)
   (`Focal`, `TsTo`, `Duration`, `Tag`, `Date`), SHA-256 `17b37605…9856`.
   [S01](../SOURCES.md#s01-dominica-dialogues) serves only as a clock check:
-  2,656 S19A rows have the same `REC` and start time in S01. Most of the
-  rest are later stretches of 061b and 100b that S01 lacks, numbered on the
+  2,788 of 3,933 S19A rows have the same `REC` and start time in S01. Most of the
+  other 1,145 are later stretches of 061b and 100b and all of 103a, which S01
+  lacks, numbered on the
   same continuous recorder clock. Wearer identity comes from S19A `Focal`,
   not local role numbers.
 - Movement: [S06](../SOURCES.md#s06-depth-and-posture) v2, 10 Hz `p` and
