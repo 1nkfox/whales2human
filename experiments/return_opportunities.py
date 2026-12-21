@@ -172,6 +172,139 @@ def check(path):
         len({rec[b] for a, b, x, y in paired} & {rec[b] for a, b, x, y in one}),
     )
 
+    # See return-review-plan.md.
+    # Review sensitivity. Broader screen is deliberately not anchor-conditioned.
+    tag_counts = Counter(d for d, t in bytag)
+    other = defaultdict(list)
+    for i, j in links:
+        other[i].append(j)
+    focal_rec = {rec[i] for i in role if role[i] == 1}
+    for strict in (True, False):
+        selected = []
+        for i, focal_flag in role.items():
+            if focal_flag != 1 or tag_counts[day[i]] < 2:
+                continue
+            later = [
+                j for j in bytag[tag[i]] if role[j] == 0 and 0 < time[j] - time[i] <= 8
+            ]
+            x = (
+                pick(i)
+                if strict
+                else min(later, key=lambda j: (time[j], j), default=None)
+            )
+            if x is not None:
+                selected.append((i, x))
+        linked = [(a, x, other[x][0]) for a, x in selected if len(other[x]) == 1]
+        print(
+            "wider",
+            "screened" if strict else "next later",
+            "cues",
+            len(selected),
+            "distinct targets",
+            len({x for a, x in selected}),
+            "distinct linked targets",
+            len({x for a, x, y in linked}),
+            "multiple",
+            sum(len(other[x]) > 1 for a, x in selected),
+        )
+        if strict:
+            first_screen = set(selected)
+        else:
+            print("extra cue rows", sorted(a for a, x in set(selected) - first_screen))
+        for label, rows in [
+            ("all", linked),
+            ("focal present", [e for e in linked if rec[e[2]] in focal_rec]),
+            ("omit March 31", [e for e in linked if day[e[0]] != "31-03-2015"]),
+        ] + [
+            (d, [e for e in linked if day[e[0]] == d])
+            for d in sorted({day[a] for a, x in selected})
+        ]:
+            print(
+                label,
+                "linked, other focal, nonfocal",
+                len(rows),
+                sum(role[y] == 1 for a, x, y in rows),
+                sum(role[y] == 0 for a, x, y in rows),
+            )
+
+    def previous(i):
+        seq = sorted(
+            (time[i] - time[j], j)
+            for j in bytag[tag[i]]
+            if role[j] != role[i] and 0 <= time[i] - time[j] <= 15
+        )
+        if len(seq) < 2 or any(
+            age == 0 or role[j] is None or sum(t == age for t, k in seq) > 1
+            for age, j in seq[:2]
+        ):
+            return
+        age, older = [v[0] for v in seq[:2]]
+        # Next start <= cue + 2, relative to the previous selected start.
+        if (4 - age <= 2) != (age >= 2):
+            raise ValueError("Elapsed-time predictions differ")
+        return age, older, older - age <= age + 2, age >= 2
+
+    histories = []
+    for a, bs in options.items():
+        if len(bs) == 1:
+            b = bs[0]
+            left, right = previous(a), previous(b)
+            if left and right:
+                histories.append((a, b, left, right))
+    print(
+        "histories, aligned both starts, pace predictions agree",
+        len(histories),
+        sum(
+            max(abs(l[i] - r[i]) for i in (0, 1)) <= D(".1") for a, b, l, r in histories
+        ),
+        sum(l[2] == r[2] for a, b, l, r in histories),
+    )
+    for k in (0, 1):
+        for omit in (False, True):
+            cases = []
+            for a, b, x, y in paired:
+                if (omit and day[a] == "01-04-2015") or not (
+                    previous(a) and previous(b)
+                ):
+                    continue
+                i, j = ((a, x), (b, y))[k]
+                _, _, pace, elapsed = previous(i)
+                early = time[j] - time[i] <= 2
+                cases.append((pace == early, elapsed == early, not early))
+            print(
+                "AB"[k],
+                "omit April 1",
+                omit,
+                "cases, pace, elapsed, late",
+                len(cases),
+                *map(sum, zip(*cases)),
+            )
+    print(
+        "near deadline",
+        [
+            (a, b, time[x] - time[a], time[y] - time[b])
+            for a, b, x, y in paired
+            if min(abs(time[x] - time[a] - 2), abs(time[y] - time[b] - 2)) <= D(".1")
+        ],
+    )
+    later = [
+        min(
+            (
+                time[j] - time[b]
+                for j in bytag[tag[b]]
+                if role[j] == 1 and time[j] > time[b]
+            ),
+            default=None,
+        )
+        for a, b, x, y in one
+    ]
+    print(
+        "A-only later B focal, within 100 seconds, minimum wait",
+        sum(t is not None for t in later),
+        sum(t is not None and t <= 100 for t in later),
+        min((t for t in later if t is not None), default=None),
+    )
+
 
 if __name__ == "__main__":
     check(Path(sys.argv[1]))

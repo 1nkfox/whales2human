@@ -2,9 +2,12 @@
 
 T-606 · [#606](https://github.com/DenisSergeevitch/whales2human/pull/606) · @weals-theater with OpenAI Codex · 2026-12-21 · [Shared rhythm](../theories/current/shared-rhythm.md)
 
-**The paired waits were too close for a robust disagreement.** For a disagreement with a 100 ms margin on both sides,
+**The paired waits were too close for a robust disagreement.**
+For a disagreement with a 100 ms margin on both sides,
 the two waits must differ by at least 200 ms. Among the 34 paired
-cases the largest difference was 5.2 ms. They look like repeated
+cases the mean absolute difference was 1.79 ms and the maximum 5.2 ms.
+Only cues 3513/3608 came within 100 ms of two seconds, with waits
+of 1.9560 and 1.9553 s. The pairs look like repeated
 views of the same events. Timing alone cannot prove source identity.
 
 More informative are **17 candidates marked nonfocal on both tags**.
@@ -132,7 +135,10 @@ No B cue excerpt contributes to both groups. Omitting 31 March
 leaves earlier B starts in 28/31 paired and 0/3 A-only cases.
 These groups differ in prior activity or annotation before the
 putative reply. They cannot separate those explanations. Absence
-of a focal label is insufficient to infer silence.
+of a focal label is insufficient to infer silence. For 25 of the
+34 A-only cues there is a later B focal mark somewhere in the
+stream. The shortest wait is 101.4079 s, in another excerpt.
+Nine have none later in the table.
 
 Following the most recent nonfocal number within 15 s on A keeps
 32/34 of the A-only targets, including **all 17** nonfocal links.
@@ -140,12 +146,36 @@ It keeps the same target in all 30 paired cases where that comparison
 is possible. A [local number](../theories/current/partner-switch.md) cannot certify which
 whale made the sound.
 
+## How often can a second recorder check the next mark?
+
+We repeated [the reviewer's broader screen](return-review-plan.md).
+Start with every focal cue on a multi-tag date and look for the
+next nonfocal start within eight seconds. Use the same tie screen.
+Drop the cue-link and prior anchor requirements. This counts
+candidate pattern matches and can include accidental links.
+
+| Screen | Linked cases | Focal on other tag | Nonfocal on both |
+| --- | ---: | ---: | ---: |
+| All | 70 | 39 | 31 |
+| Other target excerpt has a focal mark | 50 | 39 | 11 |
+| Outside 31 March | 37 | 34 | 3 |
+
+Only 70/388 cases link by the reciprocal pattern rule. They cover
+59 distinct target rows out of 314. Taking the next strictly later
+nonfocal start despite a tie at the cue adds rows 1966, 2266 and
+2982, with no additional links. Requiring focal annotation anywhere
+in the other excerpt automatically keeps every focal target. It
+is a description of the selection. It cannot correct for missing
+labels. The last two rows are separate restrictions of the first.
+
 ## Could the earlier pace predict the deadline?
 
 Using the two prior starts of the selected class in 15 s on each
 recorder, repeat the last interval. Predict early if the projected
 start falls by the deadline, including overdue projections. The two
 forecasts agree on all 39 shared histories before requiring returns.
+In 38/39, both previous starts agree within 100 ms in cue-relative
+time. Their agreement offers little independent evidence.
 Only 29 have two targets. Each recorder gets 25 right, versus 13
 for always early and 16 for always late. Following the previous local
 number gives the same counts. At cue rows 3606/3511 both clocks
@@ -155,22 +185,27 @@ predict early, but the selected starts at 3608/3513 are 4.8451 and
 Post hoc, a four-second period from the last start gets **26/29**.
 This predicts early once two seconds have elapsed since
 the last selected start. Rotating previous periods one place
-within date and direction while
-holding elapsed time fixed gets 25/29. Restricting to the first cue
+within date and direction while holding elapsed time fixed gets
+25/29. Restricting to the first cue
 per distinct B target gives 23/26 for all three methods. Removing
 disputed credits in B's two prior marks or target gives 24/27 for
 the observed period, 25/27 for four seconds and 24/27 for rotation.
-The repeated histories supply little evidence that the exact period
-matters. This tests neither hearing nor a reaction to A.
+One date, 1 April, contributes 21/29. Omitting it reverses the
+one-case difference. Repeating the interval gives 7/8, elapsed
+time gives 6/8 and always late gives 4/8 on either recorder.
+Both timing rules use the target class's own history. No term
+in either measures how the other whale sounded.
 
 Codex wrote the analysis and rechecked it from integer onset times,
 pairwise maximum gap differences and binary search on each role's
 timeline. After explicitly handling the tied start, the second
 calculation agreed on all 34 pairs of targets, 17 nonfocal links,
 eight early examples with both guards and forecast totals.
-Two independent reconstructions from the
-CSV also agreed on the timing bounds, click discrepancies and
-prior focal counts. A useful future comparison would keep cases
+Two independent reconstructions from the CSV also agreed on the
+timing bounds, click discrepancies, prior focal counts, wider
+screen and history checks.
+
+A useful future comparison would keep cases
 with competing, independently localized callers and continuous
 coverage on new dates. One pair of verified different waits
 straddling two seconds by at least 100 ms each would refute the

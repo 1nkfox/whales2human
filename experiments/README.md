@@ -4257,3 +4257,9 @@ The [review check](return-opportunities-plan.md) rebuilds the cases
 from the same file. Expect no observed wait separation of 200 ms
 or more, 31/34 patterns within 10 ms and earlier B focal starts in
 30/34 paired vs 0/34 A-only cases within their B cue excerpts.
+
+The [follow-up](return-review-plan.md) runs in the same command.
+Expect 70 linked cases among 388, 31 nonfocal on both tags,
+three of 37 outside 31 March. In the original anchored set,
+omitting 1 April gives seven, six and four correct out of eight
+for prior period, elapsed time and always late on each clock.
