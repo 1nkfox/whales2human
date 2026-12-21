@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from scipy.optimize import brentq
 from scipy.stats import binom, nbinom
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -46,6 +47,20 @@ def deficit(profiles, pn, g, groups):
     return dp[-1,-1].sum()
 
 
+def pilot(shape, g, loss, keep, h, groups):
+    """Necessary conditions for 80% support. No cue or outcome assumptions."""
+    # Equal independent probabilities of one or more visits with >=10 pairs.
+    minimum = brentq(lambda q: binom.sf(4, groups, q)-.8, 0, 1)
+    # Under the main count model also require >=12 contributing groups.
+    k = np.arange(12, groups+1)
+    def objective(rate):
+        p = shape/(shape+rate*(h-.25)*keep)
+        active = 1-(loss+(1-loss)*nbinom.pmf(0, shape, p))**g
+        long = 1-(loss+(1-loss)*nbinom.cdf(9, shape, p))**g
+        return binom.pmf(k, groups, active) @ binom.sf(4, k, long/active) - .8
+    return minimum, brentq(objective, .1, 100)
+
+
 def compute(root):
     data = validate.build(root/'S01/sperm-whale-dialogues.csv')
     rows = [data[k] for k in sorted(data, key=lambda k: (data[k].stamp, k[1]))]
@@ -66,9 +81,12 @@ def compute(root):
                 upper = binom.pmf(k,groups,active) @ binom.sf(4,k,long/active)
                 # Deficits are disjoint: five long visits imply >=50 pairs.
                 a,b = [deficit([abs(x-u) for x in cues if len(x)],pn,g,groups) for u in (0,1)]
+                minimum, rate = pilot(shape, g, loss, keep, h, groups)
                 yield dict(regime=r,hours=budget,length=h,independent=groups,
                            active_mean=groups*active,long_mean=groups*long,count_pass=upper,
-                           too_few_fast=a,too_few_late=b,support=upper-a-b)
+                           too_few_fast=a,too_few_late=b,support=upper-a-b,
+                           long_group_fraction=long,necessary_group_probability=minimum,
+                           necessary_rate=rate)
 
 
 if __name__ == '__main__':

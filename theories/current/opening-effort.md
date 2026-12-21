@@ -154,6 +154,17 @@ Keeping only the twelve-group floor raises D to 90.7%. That would
 change the question. Treating rows as independent falsely excludes zero
 in 8.5%, 23.1% and 33.1% of **all** conservative studies.
 
+**Pilot check, post hoc.** At 192 h the conservative one-hour design
+attempts 96 independent groups twice each. Let q be the chance a group
+supplies at least one visit with ten usable pairs, including total losses
+in the denominator. For independent, identically distributed groups,
+even the single requirement P[Binomial(96,q) ≥ 5] ≥ .80 needs q ≥ 6.90%.
+The assumed model gives 5.13%. For two-hour visits there are 48 groups,
+requiring 13.61% vs 21.17% modeled. Under the gamma yield model and
+the twelve-group floor, the one-, two- and four-hour designs need at
+least 4.59, 2.88 and 2.29 potential pairs per hour respectively before
+loss. These necessary rates do not guarantee cue balance or precision.
+
 For two-hour conservative visits D is only 1.8% at q=a, 2.5% at .0005,
 5.3% at .001 and 26.2% at .0025. When the truth is .005, D is 78%,
 the point estimate reaches .005 with support in 47.4% and the original

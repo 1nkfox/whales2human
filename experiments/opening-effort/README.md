@@ -34,7 +34,7 @@ curl -fLsS "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relatio
 sh experiments/opening-effort/run.sh "$D" "$D/results" 3
 python3 -IB experiments/opening-effort/threshold.py "$D" "$D/results"
 python3 -IB experiments/opening-effort/copies.py "$D"
-for f in design.csv reference.csv robust-summary.csv threshold.csv
+for f in design.csv reference.csv robust-summary.csv threshold.csv coverage.csv
 do
     diff -u "experiments/opening-effort/$f" "$D/results/$f"
 done
@@ -91,6 +91,10 @@ Minor floating differences may occur across numerical libraries.
   visits, then visits within groups. Track 0–9 cues, saturating the
   two other counters at 12 and 5. The deficits are disjoint once there
   are ≥50 pairs. Truncated tail mass is below 4e−11 at 384 h.
+  The last three columns in [coverage.csv](coverage.csv) compare modeled
+  group probability with the binomial minimum for five qualifying groups
+  and solve for the rate needed to pass both count gates 80% of the time.
+  This post hoc pilot calculation ignores the cue floor.
 - `screen-*`, `verify-*`, `stress-*` CSVs report all laws. At risk
   `mid=(a+b)/2` the mean gain is zero **at every template**. Numeric
   alternatives add t(a−b) to logit(mid), solving for the desired
