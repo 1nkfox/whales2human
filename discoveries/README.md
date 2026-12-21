@@ -11,3 +11,5 @@ A **coda** is a short pattern of clicks. A **gap** is the interval from one clic
 | [Pulse spacing](pulse-views.md) | Whether two tags registered the same change | A measurement counterexample | Two-tag matching, [competing peaks](pulse-views.md#two-possible-delays-in-one-click), [sound paths](../experiments/pulse-path.md) and [five-second forecasts](../theories/failed/pulse-turn-5s.md) |
 
 Some findings predict recorded structure. Others describe the caller's own behavior. The [recipient question](../theories/current/dive-intention.md) remains open. See [unsuccessful tests](../theories/failed/) before proposing a new experiment.
+
+For results from other teams, with how firmly each is supported and which have an open rival explanation, see [What published research already supports](published.md). Nothing on that page counts as a check here.
