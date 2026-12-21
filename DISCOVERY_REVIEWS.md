@@ -66,6 +66,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#14](https://github.com/DenisSergeevitch/whales2human/pull/14). No discovery changed. The [paired descent test](theories/current/paired-descent.md) found all 28 descents already underway and no matched comparison for a new start.*
 
+*Reviewed 2026-12-20 in [#13](https://github.com/DenisSergeevitch/whales2human/pull/13). No discovery changed. Adding opening tempo increased [ten-second turn forecast error](theories/failed/recipient-turn.md). The separate deployment had no usable fast openings.*
+
 *Reviewed 2026-12-20, updated 2026-12-21 in [PR #6](https://github.com/DenisSergeevitch/whales2human/pull/6). No discovery changed. Repeating the wearer's last pace beat the [five-click forecast](theories/failed/recipient-pace.md) on seven development dates. All five [two-tag candidates](theories/failed/recipient-pace.md#can-we-check-who-made-all-three-calls) came from one later descent. The [clock correction](theories/failed/recipient-pace.md#may-12-clock-check) increases the later forecast error.*
 
 *Reviewed 2026-12-20 in [PR #16](https://github.com/DenisSergeevitch/whales2human/pull/16). No discovery changed. In the [split-opening test](theories/current/split-switch.md), neither of the two split cues from one recording preceded a switch. We [excluded an apparent match](theories/current/split-switch.md#had-the-return-already-started) that began 569 ms before the fifth click reached the recorder. Voice assignments and direct paths remain uncertain. The [prior-motion check](theories/current/split-switch.md#does-prior-movement-explain-the-forecast-gain) found no reliable gain across 102 returns.*
