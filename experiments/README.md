@@ -4229,3 +4229,27 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Wearer codes
+
+[T-910 plan](other-role-plan.md) · [Report](../theories/current/other-role.md)
+
+Under an external folder D place the original
+[S58B](../SOURCES.md#s58b-spectral-labels) files S58B/codasp.csv and
+S58B/codamd.csv and [S19A](../SOURCES.md#s19a-retagged-deployment)
+as S19A/retag.csv. Both scripts verify all three hashes.
+Tested with Python 3.14 and NumPy 2.5.5.
+
+```sh
+python3 -IB experiments/other_role.py "$D"
+python3 -IB experiments/other_role_check.py "$D"
+```
+
+Expect 199 triples, 162 from the original tags, and 509 distinct
+annotation rows. The main summaries give sample, key, triples, dates,
+dates with variation, nonmodal count, events or dash, support,
+losses and mean slope. The checker gives sample, question number in
+report order, triples, dates and losses. Compare 20 rows of losses
+in order of added cue, history alone, training constant and substituted
+string. The last is absent for alternate tags. Expect question 4 on
+all tags to give .021367266, .021826596, .017235083 and .021357010.
