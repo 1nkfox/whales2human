@@ -121,3 +121,9 @@ either sign, and count the ties predicted by both gaps being
 above or below the whole ±10 ms band. No tuning to rescue the
 forecast. Check whether a gain in the first interval alone is
 cancelled by the second and report the two errors.
+
+Independent XML reconstruction before April matched all 605
+March decisions. Best common amplitude chosen in hindsight was
+.1014 of the ten-millisecond sine, saving only .00975 ms. No
+change to the April test. The sign-only oracle allows each row
+to choose any size through 10 ms in the indicated direction.
