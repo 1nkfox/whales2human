@@ -39,3 +39,24 @@ data, behavioral hypothesis, tuning or claim of replication.
    Compare independently. Keep the collision filter and name the
    selection it creates. This diagnostic cannot rescue the primary
    missed threshold. New recordings require a new frozen comparison.
+
+## After the fixed-grid calculation
+
+The simulation passed 212/10,000 at unit strength, lower than the
+review's approximate 7%. A second implementation got 232/10,000.
+Neither design estimates power for a real return. Keep both results.
+Check sensitivity to the unrealistic possibility of multiple hits.
+
+Use the same fitted weights. Extend each historical trial to all
+89 uncertain bins under continued waiting. Hold its observed
+anchor and preceding B sequence and the full local A schedule fixed.
+Verify every original prefix before simulation. Generate a first
+hit from the fitted hazard and stop there. Survival through 9.8–9.9 s
+implies the final certain bin. Use actual vs rotated losses only up
+to and including the generated first hit. Keep the 83 trials and
+original weights by date. Same scales, 10,000 trials of the gate
+each, seeds 56221, 56224 and 56228. A timing check is still weak
+if unit-scale passage stays under 20%. This is an artificial design,
+extending some histories beyond known returns and possibly past
+recording coverage, with no new measured outcomes. Neither design
+recreates undocumented details of the reviewer's simulation.
