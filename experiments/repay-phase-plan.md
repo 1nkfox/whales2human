@@ -127,3 +127,23 @@ March decisions. Best common amplitude chosen in hindsight was
 .1014 of the ten-millisecond sine, saving only .00975 ms. No
 change to the April test. The sign-only oracle allows each row
 to choose any size through 10 ms in the indicated direction.
+
+## After April
+
+1,335 scored cases, Last 42.039 and moving then returning 42.937.
+All three dates lose. Even the best common positive amplitude
+could not help. Retire. The sign-only hindsight floor does leave
+some room, but it uses the future. Does this require a complicated
+dependence on more than phase? Post hoc, bound the whole family
+of corrections that are zero on exactly aligned or opposite
+clicks, take the indicated sign elsewhere and grow monotonically
+with the absolute sine of phase up to a 10 ms cap. This includes
+a threshold, saturation and the planned linear rule. Sort by
+strength and compute the right derivative of the equal-date
+absolute error at zero for every suffix. Any allowed profile
+is a nonnegative combination of these steps. If every directional
+derivative is nonnegative, convexity rules out any saving.
+Otherwise give an upper bound on the possible saving using the
+most negative derivative and the cap. No positive claim on these
+dates. Verify the first-order bound at a small step by a second
+calculation. This is a sensitivity analysis on scored cases only.
