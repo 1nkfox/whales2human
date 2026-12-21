@@ -668,11 +668,11 @@ def main_run(Ddir, nperm, workers):
         tf = R["tfs"][t]
         for r, rt, st in zip(tf.oth, tf.rated, tf.steady):
             if rt:
-                wh[r.whale][0] += 1
-                wh[r.whale][1] += st
-    print("by local voice (Whale):")
-    for k in sorted(wh, key=lambda s: (len(s), s)):
-        print("  Whale %s %d/%d %.8f" % (k, wh[k][1], wh[k][0], wh[k][1] / wh[k][0]))
+                wh[(t, r.whale)][0] += 1  # a Whale number is local to its deployment
+                wh[(t, r.whale)][1] += st
+    print("by local voice (tag, Whale):")
+    for k in sorted(wh):
+        print("  %s/%s %d/%d %.8f" % (k[0], k[1], wh[k][1], wh[k][0], wh[k][1] / wh[k][0]))
 
     print("\n== Model (full x = s,z,q,a,w; lambda=1)")
     bf = R["beta"]
