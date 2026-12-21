@@ -269,7 +269,9 @@ def contexts(source, tags, pairs, bits):
                             same={s: x[s] == y[s] for s in keys},
                             first_in_tag=[x["tag_start"], y["tag_start"]],
                             first_in_recording=[x["rec_start"], y["rec_start"]]))
-    return dict(equal_count_disputes=summary, common_features=counts(comparable, bits))
+    same_start = [(i, j) for i, j in comparable if features[i]["tag_start"] == features[j]["tag_start"]]
+    return dict(equal_count_disputes=summary, common_features=counts(comparable, bits),
+                common_with_tag_start=counts(same_start, bits))
 
 
 def run(source, bits, tags, n, r, decoy=False):
