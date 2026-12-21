@@ -85,3 +85,17 @@ minutes without relying on that selective coverage?
   eligible. Never call previously examined encounters replication.
 - Independently extract curves, check turn labels and solve forecast
   equations separately. Report disagreements. Preserve earlier scores.
+
+## Does the companion history hide the value of the mark?
+
+After seeing that own history wins on every 2019 test date, try
+adding the mark directly to the own-history forecast. Refit expected
+mark probability using own history alone, same split, eligibility,
+penalty, weights, thresholds and timing control. No new tuning.
+For the original two-history score, also give an impossible advantage.
+After observing each outcome let an oracle assign whichever binary
+flag gives the lower loss, or skip the update entirely. Keep fitted
+probabilities and cases fixed. If this lower bound cannot beat own
+history, changing the lag or relabelling starts alone cannot rescue
+that score. This says nothing about other weights or changing the
+eligible set. Retain both versions, including failures.
