@@ -4229,3 +4229,26 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## T-739 Donor switch
+
+[Plan](donor-switch-plan.md) · [Additional checks](donor-switch-check.md) · [Report](../theories/failed/donor-switch.md)
+
+Use the unchanged [S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+Supplementary_data.Rdata in an external directory D. Python 3.14.7,
+rdata 1.0.0, NumPy 2.5.5 and pandas 3.1.2. The reader checks SHA-256.
+No R scripts or manual decisions required.
+
+```sh
+python -I experiments/donor_switch.py "$D/Supplementary_data.Rdata" --rows
+```
+
+Expect 302 disagreements at each lag, 224 common and zero flips.
+The 562 fixed targets give motion-only MAE 22.77 m at either lag.
+Case columns are guard in minutes, mask indicator, recipient tag,
+B/A/C mtab row names, ten-minute block, A/C bin ages in seconds,
+A flag (C opposite), previous B flag, prior slowing, observed absolute
+depth change, four predictions and four absolute errors in metres.
+Score order is A, C, motion alone and always reduce. Ranges give
+A minus each rival when omitting blocks. The last coverage tables
+include agreements.

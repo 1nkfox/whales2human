@@ -37,7 +37,7 @@ def load(path):
     return tags
 
 
-def cases(tags, a, b, guard, masked, details):
+def cases(tags, a, b, guard, masked, details, include_agreement=False):
     bt, br, bm, d, bz = tags[b]
     at, ar, am, _, az = tags[a]
     ct, cr, cm, _, cz = tags["254a"]
@@ -62,7 +62,7 @@ def cases(tags, a, b, guard, masked, details):
             counts["shallow"] += 1
             continue
         counts[str(int(az[j]))+str(int(cz[k]))] += 1
-        if az[j] == cz[k]:
+        if not include_agreement and az[j] == cz[k]:
             continue
         ages = [(t-x-MIN)/10 for x in (at[j], ct[k])]
         assert all(60*guard <= x < 60*(guard+1) for x in ages)
@@ -122,6 +122,22 @@ def intersect(now, older):
                   balanced(subset), "pooled A-C total", sum(r[-1][0]-r[-1][1] for r in subset))
 
 
+def fixed_targets(tags, latest, older):
+    tables = []
+    for lag in (0, 1):
+        tables.append({(r[0], r[5]): r for a, b in (TAGS[:2], TAGS[1::-1])
+                       for r in cases(tags, a, b, lag, True, False, True)})
+    shared = sorted(tables[0].keys() & tables[1].keys())
+    print("disagreements outside fixed targets",
+          sorted(latest.keys()-set(shared)), sorted(older.keys()-set(shared)))
+    for lag, table in enumerate(tables):
+        rows = [table[k] for k in shared]
+        for b in TAGS[:2]:
+            part = [r for r in rows if r[0] == b]
+            print("fixed", lag, b, len(part), score(part))
+        print("fixed", lag, len(rows), balanced(rows))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("file", type=Path)
@@ -132,3 +148,4 @@ if __name__ == "__main__":
     older = report(data, 1, True, args.rows)
     report(data, 0, False, args.rows)
     intersect(latest, older)
+    fixed_targets(data, latest, older)
