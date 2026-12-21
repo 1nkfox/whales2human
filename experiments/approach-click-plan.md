@@ -102,3 +102,53 @@ including SegmentWhale. Each other series can project. Apply
 prefix and near-copy screens, block irregular S05 rows as in
 strict #448 and include their history in exclusions. No
 interpretation as distinct animals. Report separately.
+
+## Details before transport
+
+[#452](https://github.com/DenisSergeevitch/whales2human/pull/452)
+uses CSV or worksheet line numbers including any header. For
+these 14 dates the S19A tag stem through the three digits groups
+the same folds as #451. Use local record name for each May or
+anonymous file, never bridging a worksheet. In May count disputed
+copies even if the second row has a nonwearer role. On anonymous
+files treat every row as a potential target and every *other*
+row as a cue. Block irregular histories and apply prefix checks.
+As a guard against echoes remove any anonymous history matching
+the target count and all gaps within 2 ms and start within 1 s.
+Discard unscorable histories and list which reasons apply.
+
+P3 refit removes *near* shared cases plus cases with a gap
+≤1 ms anywhere on the wearer or selected other row. On test
+use prefix checks in both models. Fit both regressions on their
+own training set in each version. Freeze raw-scale slopes and
+intercepts. The shifted clocks use already retained cases and
+their lists of positive remaining times. Keep all projected
+options on these rows and take the closest by absolute distance
+then original row. Shift between opportunities with a projection
+within each file in issue, row and k order. One random circular
+offset per file per draw. Hold the retained set fixed for this
+control. Do not claim exchangeability or a population p-value.
+
+## Frozen coefficients before opening transfer
+
+Rebuilt 4,116 cases and 123 nonzero cues. Date-held-out mean
+squared error 346.339408 vs 346.110031, matching #451. Two
+implementation corrections on training only. Omitting unlabelled
+sw133b also from cross-tag duplicate screening gave 439 flags
+and 4,146 cases, 345.5011 vs 345.2729. Keeping that tag in
+duplicate screening restores the 457 flags. The extra refit
+first gave 4,054 and 327.9067 vs 327.5710 using positive prefix
+gaps. The selected cue at target 3312, k=2, line 3313 has a
+stored zero later on. The whole-row refit must exclude this
+case too. Corrected to 4,053 and 327.697548 vs 327.361456,
+as in my original independent check. Both raw models below
+have intercept, log gap, change, first, log k, availability,
+near and optionally signed feature, in that order. 0 is
+primary, 1 refit. Use these constants to verify the fits.
+
+```text
+model 0 7 -48.87673651521427 -9.132272309389641 0.36450279266072383 28.686192797996682 16.76788235933531 -0.18459821393852247 -1.4823558640592651
+model 0 8 -48.85862521018141 -9.137118043650686 0.366158503484647 28.665701930593286 16.74365786746967 -0.18729326936408341 -0.24126623551572873 -5.046210903435926
+model 1 7 -55.01537079727414 -11.49968199567727 -11.439108360443507 31.359713201878478 16.402964243052736 0.36004472498228796 -3.121623566015922
+model 1 8 -55.01396597803136 -11.505929458088893 -11.44818119892784 31.356025709684566 16.388002037045798 0.3675620656591898 -2.222689946185565 -6.611815654289003
+```
