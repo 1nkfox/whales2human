@@ -5,7 +5,7 @@ import json
 from collections import Counter, defaultdict
 from itertools import pairwise, permutations
 from pathlib import Path
-from statistics import fmean
+from statistics import fmean, median
 
 import numpy as np
 from scipy.ndimage import maximum_filter1d
@@ -52,7 +52,7 @@ def day_links(root):
                 if hashes.setdefault(name, digest) != digest:
                     raise ValueError(name)
     assert len(hashes) == 21
-    intervals, roles = defaultdict(dict), {}
+    intervals, roles, onset = defaultdict(dict), {}, {}
     for name, digest in hashes.items():
         path = root/name
         if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
@@ -64,13 +64,20 @@ def day_links(root):
             if len(t) == r[0] and len(t) >= 4 and all(x < y for x, y in pairwise(t)):
                 key = (name, i+1)
                 intervals[name[5]][key] = [y-x for x, y in pairwise(t)]
-                roles[key] = r[1]
+                roles[key], onset[key] = r[1], t[0]
     hits = [(a, b) for a, u in intervals["a"].items() for b, v in intervals["b"].items()
             if len(u) == len(v) and all(abs(x-y) <= 120 for x, y in zip(u, v))]
     degree = Counter(k for pair in hits for k in pair)
     unique = [(a, b) for a, b in hits if degree[a] == degree[b] == 1]
     print("day", len(roles), "4+ rows", len(hits), "links", len(unique), "unique",
           Counter((roles[a], roles[b]) for a, b in unique))
+    shifts = defaultdict(list)
+    for a, b in unique:
+        shifts[a[0], b[0]].append(onset[b]-onset[a])
+    for files, group in shifts.items():
+        if len(group) >= 4:
+            passed = sum(abs(x-median(group[:i]+group[i+1:])) <= 900 for i, x in enumerate(group))
+            print("within 15 ms of other offsets", files, passed, "of", len(group))
     for a, b in hits:
         if degree[a] > 1 or degree[b] > 1:
             print("rival", a, b)
