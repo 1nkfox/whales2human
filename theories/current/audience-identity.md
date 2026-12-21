@@ -50,7 +50,10 @@ the identity coda is the outcome and the number of calling voices is the cue.
 - **Cue:** `voices`, the number of distinct non-wearer labels among
   non-wearer codas that ended in `[t0 − 60 s, t0]` (capped at 3).
   `voices = 0` means "no annotated other-voice coda ended in the 60 s".
-  It does not mean the wearer was alone or the sea was silent.
+  It does not mean the wearer was alone or the sea was silent. Throughout
+  this page, "voices" means **annotated labels, not verified whales**:
+  one whale split into two labels cannot be excluded (see
+  [review 5](#voices-are-annotated-labels-not-verified-whales-post-hoc)).
 - **Outcome:** whether that next coda is `1+1+3` (`guy_coda_type`).
 - **Base model (rivals):** whether the wearer's previous coda was 1+1+3,
   the wearer's 1+1+3 share in the window, the log count of other-voice
@@ -319,6 +322,28 @@ own code) prints these post hoc diagnostics after the primary verdict.
   3326, 3328, 3330) and one from sw061b (line 182). This "drop" to 0%
   is two bouts, not a pattern.
 
+### "Voices" are annotated labels, not verified whales (post hoc)
+
+The cue counts distinct S19A `Whale` labels. The reviewer pointed out that
+labels need not be distinct whales, and we reproduced their check. For
+each coda we take the median of its positive S19A IPI values (ms), and
+for each label the median over its codas.
+
+- In the window, **41 of the 83** cases with two or more labels have two
+  labels whose median IPIs differ by less than 0.05 ms. The same-whale
+  range across deployments in
+  [#71](https://github.com/DenisSergeevitch/whales2human/pull/71) is
+  0.000–0.058 ms. (1+1+3 in those 41: 27/41; in the other 42: 36/42.)
+- On sw106a, over all its codas, labels 1, 2 and 4 have median IPIs of
+  2.838, 2.850 and 2.831 ms. The two tagged whales sw106a and sw106b
+  (label 1 on each) differ by only 0.008 ms (2.838 vs 2.829; the reviewer
+  reports 0.009).
+- IPI similarity does not prove that two labels are one whale. Whales of
+  similar size have similar IPIs. But it means the label count cannot be
+  read as a count of whales. We now write "annotated labels" where it
+  matters. The plan's cue definition, which already said "annotated
+  voices only", is unchanged.
+
 ## Correction after the first run
 
 The scorer was committed before it touched the data and run once. The
@@ -341,7 +366,11 @@ calculation (same analyst team, same data), not the biology.
   voices are few (83) and concentrated on a few tags. A moderate audience
   effect (odds × 1.5 per voice) would pass the gates only 15% of the
   time.
-- `voices` counts **annotated** voices. Segments where annotators
+- `voices` counts **annotated labels**, not verified whales. In 41 of
+  the 83 cases with two or more labels, two labels in the window have
+  median IPIs within 0.05 ms, inside the same-whale range of
+  [#71](https://github.com/DenisSergeevitch/whales2human/pull/71). One
+  whale split into two labels cannot be excluded. Segments where annotators
   separated more voices may differ in recording quality or distance.
   Missing annotation makes the count an undercount.
   Coda ends that cannot be computed (more than 40 clicks or a stored

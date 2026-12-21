@@ -14,6 +14,7 @@ import csv
 import hashlib
 import math
 import random
+import statistics
 import sys
 from collections import Counter, defaultdict
 from fractions import Fraction
@@ -116,6 +117,9 @@ def load(root, hashes, recover=False):
             row["stored"] = [Fraction(r[f"ICI{j}"]) for j in range(1, 41)]   # all 40 stored gaps
             row["rec"] = r["REC"].split("_")[0]          # recording section (post hoc diagnostics)
             row["bout"] = r["Bout"].strip()
+            ipi = [Fraction(r[f"IPI{j}"]) for j in range(1, 41) if r[f"IPI{j}"].strip()]
+            ipi = [v for v in ipi if v > 0]                  # S19A IPIs, ms (post hoc)
+            row["ipi"] = statistics.median(ipi) if ipi else None
             row["duration"] = Fraction(r["Duration"])
             rows.append(row)
     tagdate, tagclan = {}, {}
@@ -597,6 +601,45 @@ def gradient_check(rows, cases):
           + "; lines " + ", ".join(str(c["line"]) for c in three))
 
 
+def label_check(rows, cases, close=Fraction(5, 100)):
+    """Post hoc (review 5, @siriusfreak): are distinct `Whale` labels
+    distinct whales? Each coda's IPI is the median of its positive S19A
+    IPI values (ms); a label's IPI is the median over its codas. Counts
+    voices >= 2 cases whose window holds two labels with IPIs closer than
+    0.05 ms (#71's same-whale range is 0.000-0.058 ms)."""
+    tags = defaultdict(list)
+    for r in rows:
+        tags[r["tag"]].append(r)
+    tags = {t: Tag(v) for t, v in tags.items()}
+    byline = {r["line"]: r for r in rows}
+
+    def lab_ipi(codas):
+        out = {}
+        for w in sorted({r["whale"] for r in codas}):
+            v = [r["ipi"] for r in codas if r["whale"] == w and r["ipi"] is not None]
+            if v:
+                out[w] = statistics.median(v)
+        return out
+    many = [c for c in cases if c["voices"] >= 2]
+    hit = []
+    for c in many:
+        x = byline[c["line"]]
+        t0 = x["start"]
+        oth = [r for r in tags[c["tag"]].started(t0 - HIST, t0) if r is not x and r["focal"] == 0
+               and r["end"] is not None and t0 - WIN <= r["end"] <= t0]
+        m = sorted(lab_ipi(oth).values())
+        if any(b - a < close for a, b in zip(m, m[1:])):
+            hit.append(c)
+    print("\n=== Post hoc label check (review 5, @siriusfreak): annotated labels vs whales ===")
+    print(f"voices >= 2 cases with two window labels whose median IPIs differ by < 0.05 ms: "
+          f"{len(hit)} of {len(many)} (1+1+3 {sum(c['y'] for c in hit)}/{len(hit)}; others "
+          f"{sum(c['y'] for c in many) - sum(c['y'] for c in hit)}/{len(many) - len(hit)})")
+    for t in ("sw106a", "sw106b"):
+        li = lab_ipi(list(tags[t]))
+        print(f"  {t} all codas, median IPI (ms) by label: "
+              + ", ".join(f"{w} {float(v):.4f}" for w, v in li.items()))
+
+
 # ---------------------------------------------------------------- self-tests
 
 def self_test():
@@ -815,6 +858,7 @@ def main():
     diagnostic(rows, cases)
     wording_check(rows, flagged)
     gradient_check(rows, cases)
+    label_check(rows, cases)
     print("\n=== Sensitivity (first run's step 3: only wearer rows started in the last 120 s) ===")
     sverdict, _ = report(rows, flagged, tagdate, tagclan, 120)
     print(f"\nSensitivity verdict: {sverdict}")
