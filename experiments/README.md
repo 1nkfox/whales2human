@@ -4229,3 +4229,17 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Audience size and the identity coda
+
+[T-PRNUM](../theories/current/audience-identity.md) · @OWNER · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · [Plan](audience-identity-plan.md)
+
+Use the external directory `D` above with [S19A](../SOURCES.md#s19a-retagged-deployment) at `$D/S19A/dswp-2014-2016-retagged-maor-2025.csv` and [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` at `$D/S01/`. Both scripts refuse files that do not match [audience-identity.sha256](audience-identity.sha256). Standard library only (tested with Python 3.12). No manual steps. The scorer takes about a minute.
+
+```sh
+python3 -I experiments/audience_identity.py "$D" --test --cases scorer.tsv
+python3 -I experiments/audience_identity_check.py "$D" --cases check.tsv
+cmp scorer.tsv check.tsv
+```
+
+The self-tests run first. They check that a coda ending after t0 cannot enter any feature, that a coda still running or with an unknown end excludes or abstains, that a flagged row anywhere in the history blocks the case, that flags mark both sides, the selection count, and that a planted reverse effect or an unknown p cannot return "supported". The run then prints 457 flagged rows and the primary table: 1,423 candidates = 47 + 281 + 315 + 67 + 57 + 77 + **579 retained**, and 331 cases removed by the duplicate rule. Held-out log loss is **0.3032428915** without the cue and **0.3067064653** with it (gain −3.464e-03). The voices coefficient is +0.015920, positive in 9 of 13 folds. Rotation p = 0.6710. Without 2015-04-10 the gain is −2.097e-03. Power is 15% and the reverse effect is supported in 0 of 20 runs, giving `Verdict: inconclusive`. The sensitivity block (120 s step 3) prints 812 retained cases, gain −1.756e-03, p = 0.3787, power 10% and `Sensitivity verdict: inconclusive`. The checker prints the same primary counts, coefficients and log losses to 10 decimals, and its case table is byte-identical (`cmp` silent).

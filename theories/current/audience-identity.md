@@ -1,0 +1,172 @@
+# T-PRNUM · Does a larger calling audience bring the clan's identity coda?
+
+**Status: inconclusive (exploratory).** Owner @OWNER · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · [Frozen plan](../experiments/audience-identity-plan.md) · [Scorer](../experiments/audience_identity.py) · [Independent check](../experiments/audience_identity_check.py) · [How to rerun](../experiments/README.md#audience-size-and-the-identity-coda)
+
+## In plain words
+
+Sperm whales in the Eastern Caribbean "EC1" clan share a coda, three
+evenly spaced clicks after two slower ones (written 1+1+3), that marks
+their clan more clearly than any other coda
+([Gero, Whitehead and Rendell 2016, S24G](../SOURCES.md#s24g-identity-cues)).
+If that coda serves to say "I belong to this clan" to listeners, a whale
+might use it more when more other whales are calling around it.
+
+We asked: when more distinct other voices had just finished a coda on a
+tagged whale's recorder, was the tagged whale's next coda more often a
+1+1+3, beyond what its own recent codas and the other whales' coda types
+already predicted?
+
+**Raw counts point that way, but the cue added no skill once the
+whale's own recent codas and the other voices' 1+1+3 share were known.**
+The planted-effect check shows that this design would miss a moderate
+effect most of the time, so this does not rule an audience effect out.
+
+Related: [#189](https://github.com/DenisSergeevitch/whales2human/pull/189)
+used 1+1+3 as a cue for reply timing. [#128](https://github.com/DenisSergeevitch/whales2human/pull/128)
+tested whether several voices preceded a listener's dive, a quorum idea
+from [Bousquet et al. 2011 (S-BQ11)](../SOURCES.md#s-bq11-quorum-calls).
+Coda-type copying was tested in [#252](https://github.com/DenisSergeevitch/whales2human/pull/252)
+and [#317](https://github.com/DenisSergeevitch/whales2human/pull/317). Here
+the identity coda is the outcome and the number of calling voices is the cue.
+
+## What was tested
+
+- **Caller:** any annotated non-wearer voice on the tag (`Focal` = 0).
+  These role labels are local to a deployment, and no identity is claimed.
+- **Recipient:** the tag wearer (`Focal` = 1) on EC1 tags. sw103a is EC2
+  in S01 and was excluded, and sw133b has no wearer labels.
+- **Prediction time t0:** the first click of the wearer's next coda.
+  Every feature uses only codas whose last click is known and at or
+  before t0.
+- **Cue:** `voices`, the number of distinct non-wearer labels among
+  non-wearer codas that ended in `[t0 − 60 s, t0]` (capped at 3).
+  `voices = 0` means "no annotated other-voice coda ended in the 60 s".
+  It does not mean the wearer was alone or the sea was silent.
+- **Outcome:** whether that next coda is `1+1+3` (`guy_coda_type`).
+- **Base model (rivals):** whether the wearer's previous coda was 1+1+3,
+  the wearer's 1+1+3 share in the window, the log count of other-voice
+  codas and the other voices' 1+1+3 share (copying). This is a ridge
+  logistic regression (λ = 1, standardised) scored by leave-one-date-out
+  log loss. All tags of a date share a fold.
+- **Predicted direction:** more voices → more 1+1+3. A negative
+  association counts against the hypothesis.
+
+## Cases and exclusions
+
+Cases are wearer codas, not animals. **1,423 candidate wearer codas** =
+47 not on an EC1 tag + 281 duplicate in target + 315 wearer already
+calling + 67 no recent own coda + 57 feature unknown + 77 duplicate in
+history + **579 retained** (the scorer prints this by tag).
+
+- **Cross-view duplicates:** 457 rows are flagged (a wearer coda with the
+  same click count and every gap within 2 ms on another same-day tag,
+  with both sides flagged). Blocking any case whose target or 120 s
+  history touches a flagged row **removed 331 cases** (44 of them with
+  two or more voices). 2014-04-29 keeps 2 of 113 candidates and 2015-04-01
+  keeps 21 of 110.
+- **"Wearer already calling", 315 on sw061b:** the frozen plan excludes
+  a case if any earlier wearer coda has an end after t0 or an unknown
+  end, with no time limit. sw061b has two wearer rows with unknown ends
+  (file lines 182 and 396, one with 54 clicks, so only 40 gaps are
+  stored). Every later sw061b coda is therefore excluded. Our first run
+  used a 120 s limit that the plan does not state. The independent
+  checker found the difference (see [the correction](#correction-after-the-first-run)).
+  Both versions are reported.
+- Retained: 579 cases, 355 of them 1+1+3. By `voices`: 0: 78, 1: 418,
+  2: 74, 3: 9. The dominant tag for `voices ≥ 2` is **sw100b, with 25 of
+  83 such cases**.
+
+## Result beside the comparison
+
+The 1+1+3 share at each `voices` level, stratified by date and tag (counts are identity codas / cases):
+
+| Date | Tag | 0 | 1 | 2 | 3 |
+| --- | --- | --- | --- | --- | --- |
+| 2014-04-16 | sw106a | 0/7 | 8/26 | 0/3 | 0/8 |
+| 2014-04-16 | sw106b | 0/5 | 6/21 | – | – |
+| 2014-04-24 | sw114b | 2/8 | 14/16 | – | – |
+| 2014-04-29 | sw119a | 2/2 | – | – | – |
+| 2015-03-02 | sw061b | 7/12 | 21/56 | 3/5 | 0/1 |
+| 2015-03-19 | sw078a | 0/3 | 23/28 | 10/10 | – |
+| 2015-03-19 | sw078b | 0/7 | – | – | – |
+| 2015-03-19 | sw078c | 3/7 | 0/6 | – | – |
+| 2015-03-26 | sw085a | 3/8 | 104/134 | 9/9 | – |
+| 2015-03-31 | sw090a | 1/3 | 41/44 | – | – |
+| 2015-03-31 | sw090b | – | 1/1 | 11/11 | – |
+| 2015-04-01 | sw091a | – | 8/13 | 4/4 | – |
+| 2015-04-01 | sw091b | – | – | 2/4 | – |
+| 2015-04-07 | sw097a | – | 2/11 | – | – |
+| 2015-04-10 | sw100a | 9/9 | 10/10 | 1/1 | – |
+| 2015-04-10 | sw100b | 0/2 | 14/20 | 23/25 | – |
+| 2016-04-24 | sw115b | – | 0/4 | 0/2 | – |
+| 2016-05-12 | sw133a | 0/3 | 0/15 | – | – |
+| 2016-05-13 | sw134a | 1/2 | 12/13 | – | – |
+| **all** | | 28/78 (35.9%) | 264/418 (63.2%) | 63/74 (85.1%) | 0/9 (0%) |
+
+Pooled, the share rises from 0 to 2 voices. Within dates the pattern is
+mixed: sw106a goes the other way and sw100a is all 1+1+3 at every
+level. In the fitted model the rise is carried by the rivals. The
+wearer's own previous coda has coefficient +1.34 and the other voices'
+1+1+3 share +0.52 (standardised).
+
+| Gate (plan) | Primary (579 cases) | Pass? |
+| --- | --- | --- |
+| G1 direction: `voices` coefficient > 0 overall and in every fold | +0.0159 overall; positive in 9 of 13 folds (−0.141 to +0.141) | fail |
+| G2 held-out skill | log loss 0.3067064653 with the cue vs **0.3032428915** without (gain −0.00346 nats per case); 0 of 4 eligible dates improved | fail |
+| G3 within-tag rotation null (10,000) | S = +0.4076, p = 0.671 | fail |
+| G4 drop the dominant tag's date (2015-04-10) from training and test | gain −0.00210, coefficient −0.141 | fail |
+| Power: odds × 1.5 per extra voice planted (20 replicates) | "supported" in 15% | below the planned 80% |
+| Reverse effect planted (odds ÷ 1.5) | "supported" in 0 of 20 | gate respects direction |
+
+**Verdict: inconclusive.** All four gates failed. Because power was
+only 15%, the plan's rule does not allow "refuted".
+
+**Sensitivity: the first run's 120 s rule (812 cases, 307 on sw061b).**
+The coefficient is +0.132 and positive in all 13 folds. The held-out
+gain is still negative (−0.00176), 3 of 5 eligible dates improved,
+rotation p = 0.379, and without 2015-03-02 the gain is −0.00520. Power
+was 10%, so this version is also inconclusive. Here the dominant tag is
+sw061b, with 100 of the 177 cases that have two or more voices. Without
+its date the coefficient stays positive (+0.069), but held-out forecasts
+still get worse.
+
+## Correction after the first run
+
+The scorer was committed before it touched the data and run once. The
+checker (written by a separate agent from the plan text alone, with its
+own `Decimal` parser, selection loop and Cholesky-based Newton solver
+for the same penalised objective) found that plan step 3 has no time
+limit, while the scorer only looked back 120 s. We changed the scorer to
+follow the plan text and kept the 120 s version as a labelled
+sensitivity. With the plan's rule, the two programs' 579-row case tables
+are byte-identical. Every coefficient, both log losses (10 decimals),
+the per-date gains, G4 and S also agree. With the 120 s rule, the
+checker's throwaway variant matched the scorer's 812 cases and log
+losses. The verdict is the same under both rules. This checks the
+calculation (same analyst team, same data), not the biology.
+
+## What this cannot show
+
+- **Strongest limitation: power.** Once the wearer's own recent codas are
+  known, the cue varies little within dates. Cases with two or more
+  voices are few (83) and concentrated on a few tags. A moderate audience
+  effect (odds × 1.5 per voice) would pass the gates only 15% of the
+  time.
+- `voices` counts **annotated** voices. Segments where annotators
+  separated more voices may differ in recording quality or distance.
+  Missing annotation makes the count an undercount. It cannot create a
+  positive link, but it can hide one.
+- Role labels are local to each tag, and the 2014–2016 tags overlap S01
+  and every earlier S19A study. These are not independent encounters.
+- The fitted rivals (own repetition, other voices' type share) are
+  *consistent with* copying or shared bout context explaining the raw
+  rise. This test does not identify that cause. Nothing here shows that
+  the wearer heard the other voices or chose its coda for them.
+
+## Next decisive test
+
+Fully annotated recordings where the audience changes for reasons other
+than the bout itself, such as a second social unit joining or leaving.
+These should come from at least five EC1 wearers. Freeze the same model
+and gates and require at least 200 cases with two or more voices, with
+no tag supplying more than a third of them.
