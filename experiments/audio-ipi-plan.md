@@ -209,3 +209,37 @@ readings file (case, reading, note; no source rows):
 - Clipping in the S04 window (merged PR #389; wearer reference levels
   +0.3 to +1.0 dBFS). The estimator already flags clipped clicks and
   keeps their timing (addendum 1); clipped share is reported per stratum.
+
+## Information received after the freeze (from swarm reviewer R2)
+
+- The 219 stereo 120 kHz DSWP clips are S19A lines 2–219 in order
+  (REC, whale number, time); 218 of 218 clip lengths match `Duration`
+  within two samples, clip 1390 has no row. The click check of the
+  prototype dropped 12 true joins (loud non-focal codas whose located peak
+  jumped to another pulse) and the duration join left 29 ambiguous.
+  `audio_ipi.py --s07-map` now accepts a clip-to-line map; each entry is
+  re-verified by length before use. The estimator itself is unchanged.
+- R2 adjudicated the prototype's 19 sw061b disagreements > 0.25 ms from
+  its own plots: table wrong 6, audio wrong 4, unclear 9. Used below as a
+  second reader where the same clips appear.
+- R2's critique of the prototype (no baseline removal, search range
+  containing IPI/2, window taking in other whales' clicks, clean-only
+  self-test) matches failure modes this estimator was built to address;
+  the half errors that remain (cases 5 and 34) are the IPI/2 mode.
+- Method offset: wearer codas read about 0.02 ms lower in audio than in
+  S19A (also seen here: median −0.020 ms on confident focal views).
+- S07 clips 1–1203 follow `DominicaCodas.csv` rows 611–3562 (2005–2010).
+  That table has no IPI column, so these clips cannot audit a published
+  IPI; not used.
+
+## Addendum · census of the sw061b non-focal disagreements (after the first unblinding)
+
+The first sample decided only 4 of the 25 sw061b non-focal views with
+|d| > 0.25 ms, and this stratum carries the S19A error profile that Part 3
+transfers to the 2015 two-tag pairs. With the 218-clip join, every
+sw061b non-focal view with |d| > 0.25 ms that was not in the first sample
+is rendered with the same renderer, coded from 101 in a random order
+(seed 20261222), read blind with the same rules, and the readings'
+SHA-256 is recorded before the key is opened. The census replaces the
+sample for that stratum; first-sample numbers stay reported. Where a
+clip was also judged by R2, the two readers' verdicts are compared.
