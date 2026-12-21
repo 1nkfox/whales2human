@@ -1745,8 +1745,10 @@ at 1,536 then 1,600 m/s, each for the observed gap then 20 m less.
 Run from the root with Python 3.14.8 and D set to a new external
 directory. Get [S19A](../SOURCES.md#s19a-retagged-deployment) and
 eight [S06](../SOURCES.md#s06-depth-and-posture) v2 files. The
-scorer verifies [annotation](paired-opening.sha256) and
-[posture](inputs.sha256) hashes.
+scorer checks [inputs](inputs.sha256), [paired openings](paired-opening.sha256)
+and [recipient pace](recipient-pace.sha256) in order. The last list
+keeps both April 1 tags verifiable if their duplicate entries leave
+the first list, as [@weals-theater pointed out](https://github.com/DenisSergeevitch/whales2human/pull/454#issuecomment-7906131793).
 
 ```sh
 mkdir -p "$D"

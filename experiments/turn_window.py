@@ -21,7 +21,7 @@ STOP = {'119a': 33470, '119b': 31620, '078a': 35600, '090b': 32485}
 
 
 def checked(root, name):
-    for pin in ('inputs.sha256', 'paired-opening.sha256'):
+    for pin in ('inputs.sha256', 'paired-opening.sha256', 'recipient-pace.sha256'):
         for row in Path(__file__).with_name(pin).read_text().splitlines():
             if row and row.split()[-1].split('/')[-1] == name:
                 assert sha256((root/name).read_bytes()).hexdigest() == row.split()[0]
