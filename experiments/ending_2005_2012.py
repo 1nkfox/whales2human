@@ -22,6 +22,11 @@ DEVELOPMENT_DATES = {
     "2015-03-02", "2015-03-19", "2015-03-26", "2015-03-31",
 }
 
+# The maintainer's denominator check filters the final four characters of Date to
+# 2005-2012. The year is unambiguous there, so this needs no day/month guess;
+# the S82R keyed workbook (S82R Results.xlsx) confirms the same 4,930 rows.
+HISTORICAL_YEARS = {str(y) for y in range(2005, 2013)}
+
 
 def parse_date(raw):
     """Return (iso_date, convention) or (None, 'ambiguous').
@@ -68,7 +73,20 @@ def load(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", required=True, type=__import__("pathlib").Path)
+    parser.add_argument("--years", default=None,
+                        help="restrict to a year range, e.g. 2005-2012 or 2005,2006,2007")
     args = parser.parse_args()
+
+    year_filter = None
+    if args.years:
+        year_filter = set()
+        for part in args.years.split(","):
+            part = part.strip()
+            if "-" in part:
+                lo, hi = part.split("-")
+                year_filter |= {str(y) for y in range(int(lo), int(hi) + 1)}
+            elif part:
+                year_filter.add(part)
 
     by_day = defaultdict(list)
     ambiguous_dates = 0
@@ -76,9 +94,14 @@ def main():
     total_rows = 0
     eligible_rows = 0
     type_counter = defaultdict(lambda: [0, 0])  # CodaType -> [issued, hits]
+    year_split = defaultdict(lambda: [0, 0, 0])  # year -> [eligible, issued, hits]
 
     for row in load(args.input):
         total_rows += 1
+        year_tag = row["Date"].strip()[-4:]
+        if year_filter is not None and year_tag not in year_filter:
+            total_rows -= 1
+            continue
         n = int(row["nClicks"])
         iso, convention = parse_date(row["Date"])
         if convention == "ambiguous":
@@ -95,6 +118,13 @@ def main():
         if pace is None:
             continue
         eligible_rows += 1
+        year_split[year_tag][0] += 1
+        # Trigger/hit counted here too so the year-window split needs no day guess.
+        k_year = next((i + 1 for i in range(7, len(gaps)) if gaps[i] >= .100), None)
+        if k_year is not None:
+            year_split[year_tag][1] += 1
+            if len(gaps) - k_year <= 2:
+                year_split[year_tag][2] += 1
         by_day[iso or "UNKNOWN"].append((gaps, pace, row["CodaType"], convention))
 
     print(f"rows: {total_rows}, eligible (nClicks>=9, opening rule): {eligible_rows}")
@@ -156,10 +186,25 @@ def main():
     else:
         print("no within-date matches available")
 
-    print("\nby year (eligible / issued / hits / matched):")
+    print("\nby parsed iso date (eligible / issued / hits / matched):")
     for year in sorted(by_year):
         e, i, h, m = by_year[year]
         print(f"  {year}: {e} / {i} / {h} / {m}")
+    print("  ('?' = ambiguous slash dates; the year-window split below counts every")
+    print("   row by its unambiguous year, the final four characters of Date.)")
+
+    # Year-window split requested at review: the final four characters of Date give
+    # the year with no day/month guess. Label the all-years run as pooled.
+    hist_elig = sum(year_split[y][0] for y in HISTORICAL_YEARS)
+    hist_iss = sum(year_split[y][1] for y in HISTORICAL_YEARS)
+    hist_hit = sum(year_split[y][2] for y in HISTORICAL_YEARS)
+    other_elig = sum(v[0] for k, v in year_split.items() if k not in HISTORICAL_YEARS)
+    other_iss = sum(v[1] for k, v in year_split.items() if k not in HISTORICAL_YEARS)
+    other_hit = sum(v[2] for k, v in year_split.items() if k not in HISTORICAL_YEARS)
+    print("\nyear-window split (eligible / issued / hits):")
+    print(f"  historical 2005-2012: {hist_elig} / {hist_iss} / {hist_hit}")
+    print(f"  other years:          {other_elig} / {other_iss} / {other_hit}")
+    print(f"  pooled (all years):   {eligible_rows} / {issued} / {hits}")
 
     print("\nCodaType of issued forecasts (type: issued, hits):")
     for ctype, (n_issued, n_hits) in sorted(type_counter.items(), key=lambda kv: -kv[1][0])[:12]:
