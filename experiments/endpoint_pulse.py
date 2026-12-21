@@ -113,12 +113,64 @@ def fit(rows):
                  for j in (0, 1))
 
 
+def vote(p, directions):
+    rougher, louder = directions
+    return sign(p.shape)*rougher, sign(p.level)*louder, sign(p.interior)*rougher
+
+
+def report(rows, directions, details):
+    def show(label, group):
+        scores = [vote(p, directions) for p in group]
+        print(label, len(scores), *(sum((r[i]+1)/2 for r in scores) for i in range(3)))
+
+    print('group N hits: shape, level, interior')
+    show('all', rows.values())
+    for attr in ('five', 'isolated', 'equal_level', 'clean'):
+        show(attr, [p for p in rows.values() if getattr(p, attr)])
+    for n in (6, None):
+        for prefix in sorted(set(k[:n] for k, _ in rows)):
+            show(prefix, [p for (k, _), p in rows.items() if k[:n] == prefix])
+            show('without_' + prefix, [p for (k, _), p in rows.items() if k[:n] != prefix])
+    print('file, first-sheet row, signs (shape, level, interior), clean, equal-level, isolated, five')
+    for k, p in rows.items():
+        result = vote(p, directions)
+        if details or result[0] != 1:
+            print('row', *k, *result, *(int(x) for x in p[3:]))
+
+
+def cross_tag(root, directions):
+    rows, matches = read(root, 'sw140', auxiliary=True)
+    pairs = [(k, v[0]) for k, v in matches.items()
+             if len(v) == 1 and k < v[0] and matches[v[0]] == [k]]
+    print('mutual pairs before screening', len(pairs))
+    flips = Counter()
+    for a, b in pairs:
+        if a not in rows or b not in rows:
+            flips['excluded'] += 1
+            continue
+        u, v = vote(rows[a], directions), vote(rows[b], directions)
+        print('pair', *a, *b, *u, *v)
+        flips['kept'] += 1
+        for i, name in enumerate(['shape', 'level', 'interior']):
+            flips[name + ' flip'] += int(u[i]*v[i] == -1)
+            flips[name + ' tie'] += int(u[i]*v[i] == 0)
+    print('pairs', dict(flips))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('root', type=Path)
+    parser.add_argument('--details', action='store_true')
+    parser.add_argument('--paired', action='store_true')
     args = parser.parse_args()
     training, _ = read(args.root, 'sw140')
     print('training votes', [dict(Counter(sign(p[i]) for p in training.values()))
                              for i in (0, 1)])
     directions = fit(training)
     print('20 May shape and level directions', *directions)
+    assert directions == (1, 1)
+    report(training, directions, args.details)
+    testing, _ = read(args.root, 'sw143')
+    report(testing, directions, args.details)
+    if args.paired:
+        cross_tag(args.root, directions)
