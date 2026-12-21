@@ -130,7 +130,22 @@ def select(table, root, tags):
     return events
 
 
-def score(events, later, shift, details):
+def composition(rows, reference):
+    """Post-score checks on fixed winners. Columns are indicators."""
+    x = np.vstack(rows)
+    print('audit totals', *map(int, x.sum(axis=0)))
+    rates = [x[x[:, 0] == i, 1].mean() for i in (0, 1)]
+    mix = x[:, 0].mean()
+    print('pooled steep fraction, switch rate below and above threshold',
+          *(f'{v:.6f}' for v in [mix, *rates]))
+    if reference:
+        (r0, r1), old = reference
+        print('standardized dev at later mix, later at dev mix',
+              f'{(1-mix)*r0+mix*r1:.6f}', f'{(1-old)*rates[0]+old*rates[1]:.6f}')
+    return rates, mix
+
+
+def score(events, later, shift, details, reference):
     tags = np.array([e.tag for e in events])
     slow = np.array([e.slow for e in events])
     tilt = np.array([e.panels[shift][1] for e in events])
@@ -140,7 +155,7 @@ def score(events, later, shift, details):
         x, y = zip(*(e.panels[shift][0][method] for e in events))
         X.append(np.array(x))
         Y.append(np.array(y))
-    summary = []
+    summary, rows = [], []
     for tag in (LATER if later else DEV):
         train = np.isin(tags, DEV) & (tags != tag)
         test = tags == tag
@@ -159,6 +174,13 @@ def score(events, later, shift, details):
         large = (heading >= 45) & (axis <= 15)
         columns = np.c_[changed, changed & steep[test], large, ab*hh < 0, *err]
         summary.append(columns.mean(axis=0))
+        if shift == 0:
+            mid = pred.mean(axis=1)
+            robust = ((abs(mid-axis) >= 1) & (abs(mid-heading) >= 1) & (abs(pred[:, 0]-pred[:, 1]) >= 1))
+            rows.append(np.c_[steep[test], changed, changed & steep[test], ab > 0,
+                              changed & (ah > 0), changed & (ah < 0), changed & robust,
+                              large & changed])
+            print('audit', tag, 'to cue, to history, robust', *map(int, rows[-1].sum(axis=0)[4:7]))
         print('date', shift, tag, len(pred), sum(slow[test]), sum(steep[test]),
               sum(large), sum(large & steep[test]), sum(changed), sum(changed & steep[test]),
               sum(ab*hh < 0), sum(ab == 0), sum(ah == 0), sum(hh == 0),
@@ -166,6 +188,11 @@ def score(events, later, shift, details):
         if details:
             for j, data in zip(np.flatnonzero(test), np.c_[tilt[test], axis, heading, pred, refit]):
                 print('row', shift, tag, events[j].line, int(slow[j]), *(f'{x:.8f}' for x in data))
+    if rows:
+        result = composition(rows, reference)
+        for j in [6, 8]:
+            print('date switches', 'target' if j == 6 else 'refit',
+                  sum((v[4]-v[5])*(v[j]-v[j+1]) < 0 for v in summary))
     if summary:
         m = np.mean(summary, axis=0)
         print('later' if later else 'dev', shift, *(f'{v:.6f}' for v in m),
@@ -174,7 +201,9 @@ def score(events, later, shift, details):
         omit = [np.mean(summary[:j]+summary[j+1:], axis=0) for j in range(len(summary))]
         for k, v in [('switch', [a[0] for a in omit]),
                      ('share', [a[1]/a[0] for a in omit if a[0]])]:
-            print('omit', shift, k, (min(v), max(v)) if v else 'undefined')
+            print('omit', shift, k, (float(min(v)), float(max(v))) if v else 'undefined')
+
+    return result if rows else None
 
 
 if __name__ == '__main__':
@@ -186,8 +215,11 @@ if __name__ == '__main__':
     args = ap.parse_args()
     verify(args.csv, TABLE)
     events = select(args.csv, args.root, DEV)
+    reference = None
     for panel in ([False, True] if args.later else [False]):
         if panel:
             events += select(args.csv, args.root, LATER)
         for shift in SHIFTS:
-            score(events, panel, shift, args.details)
+            rates = score(events, panel, shift, args.details, reference)
+            if shift == 0:
+                reference = rates
