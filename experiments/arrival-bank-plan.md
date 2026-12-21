@@ -37,3 +37,17 @@ in 5 ms steps. Require both channels to beat all shifts by weakest
 peak for timing support. These inferred placements cannot verify
 a direct path. Run python3 -I experiments/arrival_bank.py D.
 Next seek localized audio with timestamped tag motion.
+
+## Implementation log
+
+First audio pass supported all five sets of marks against the 20
+shifts. Parsing then stopped on a blank focal field outside the five
+dates. Filter to planned tags first. The initial motion run stopped
+after 106a awaiting downloads. A separate 061b replay showed 11
+vs 9 among 53 and reversed at +0.2 s. Keep all thresholds. Two
+of five audio rows fall inside the spacing exclusion. Inspect all
+five separately, including those two, as a timing audit only.
+Show first >5 degree excursion from the same reference before or
+after the opening, through the end of follow-up, and strongest
+peak displacement within each clip window. Independently rebuild
+the window flags using scalar trigonometry and source times.
