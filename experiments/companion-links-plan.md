@@ -111,3 +111,33 @@ same tag, exact onset, count and every gap uniquely link each of
 those rows to a 10 April 2015 catalogue entry. This additional
 metadata printout is post hoc. It changes no selection or outcome.
 The prefix match retained all 66 and added two, one with B level.
+
+## Does scoping the carrier screen change which rows are paired?
+
+After [@siriusfreak's review](https://github.com/DenisSergeevitch/whales2human/pull/539#pullrequestreview-6437824315)
+of f298f395, 21 December. The reviewer reproduced the seven date
+mismatches and found that the H8 carrier screen also groups unrelated
+file times. They report identical printed H8 results after correcting
+the screen, 508 earlier companion starts and eight positive contrasts
+with two-sided tag sign-flip p=2/256. All aggregate H8 contrasts and
+the original two matched panels are known. This is a retrospective
+implementation check with no new data or change to the original
+tests. A matching total can hide substitutions.
+
+Keep every rule fixed and replace only the global time key by
+(REC, rounded onset at 0.1 s). Because REC already embeds tag, this
+disables the cross-tag veto and cannot identify acoustic duplicates.
+Count affected wearer rows before movement selection. Expect the same
+991 (companion, nearest wearer) row pairs, including states and
+regularity, same chronological directions, same 66 full and 68 prefix
+triples. Compare exact sets, list any differences and repeat the two
+tables if any change. A single changed assignment rejects invariance.
+
+As a descriptive check on the unit of dependence, average corrected
+H8 tag contrasts on each calendar date, then average dates. Enumerate
+all sign flips of whole-date values under an independent symmetric
+date-effect null, two-sided and inclusive. Show date means, omission
+range and eligible-date count for the main and post hoc D1 splits.
+This is a reference distribution only. Repeated individuals or
+shared selection may violate its assumptions. No new significance
+claim, acoustic mechanism, listener forecast or revised H8 threshold.
