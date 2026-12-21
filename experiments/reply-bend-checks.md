@@ -24,6 +24,7 @@ Finally, control for unequal spacing. Inject an additional −5 ms at
 the middle **onset** of every original triple. Count how often the
 primary rule could recover it after the pair screen. These are stress
 tests of a reused annotation, without independent arrival verification.
+
 ## Can one explicit curve fit the whole example?
 
 After the all-click check, the only primary witness also fails a

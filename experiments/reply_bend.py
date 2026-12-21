@@ -21,6 +21,7 @@ class Call:
     t: D
     focal: str
     gaps: tuple
+    ipi: D | None
 
 
 def load(path):
@@ -32,7 +33,10 @@ def load(path):
             n = int(r['nClicks'])
             g = tuple(D(r.get(f'ICI{j}') or 0) for j in range(1, n))
             ok = n >= 4 and min(g) > 0
-            yield Call(i, date, r['Tag'], r['REC'], D(r['TsTo']), r['Focal'], g if ok else ())
+            ipi = [D(r.get(f'IPI{j}') or 0) for j in range(1, n+1)]
+            valid = [x for x in ipi if x.is_finite() and x > 0]
+            yield Call(i, date, r['Tag'], r['REC'], D(r['TsTo']), r['Focal'],
+                       g if ok else (), median(valid) if valid else None)
 
 
 def match(calls):
@@ -100,15 +104,15 @@ def brackets(calls):
     for name, group in [('reply', previous), ('repeat', own), ('neither', neither)]:
         triples, absent = [], Counter()
         for x in sorted(group, key=lambda p: p[0].row):
-            l = previous[x] if name == 'reply' else [q for q in eligible if near(q, x)]
-            r = [q for q in own if near(x, q)]
-            if not l or not r:
-                absent['no left' if not l else 'no right'] += 1
+            lefts = previous[x] if name == 'reply' else [q for q in eligible if near(q, x)]
+            rights = [q for q in own if near(x, q)]
+            if not lefts or not rights:
+                absent['no left' if not lefts else 'no right'] += 1
                 continue
-            left = max(l, key=lambda q: q[0].t)
-            right = min(r, key=lambda q: q[0].t)
-            if (sum(q[0].t == left[0].t for q in l) != 1 or
-                    sum(q[0].t == right[0].t for q in r) != 1):
+            left = max(lefts, key=lambda q: q[0].t)
+            right = min(rights, key=lambda q: q[0].t)
+            if (sum(q[0].t == left[0].t for q in lefts) != 1 or
+                    sum(q[0].t == right[0].t for q in rights) != 1):
                 absent['tie'] += 1
                 continue
             triples.append((left, x, right))
@@ -153,6 +157,33 @@ def required(seq):
     return state, pair, triple
 
 
+def certificate(seq, curvature):
+    """Exact minimax certificate when a quadratic attains the three-point bound."""
+    from fractions import Fraction as F
+    data = [(F(t-seq[0][0]), F(y), label) for t, y, label in seq]
+
+    def gap(points):
+        (s, u, _), (t, v, _), (r, w, _) = points
+        return ((u-v)*(r-t)+(w-v)*(t-s))/(r-s)
+
+    def bound(points):
+        s, t, r = (p[0] for p in points)
+        return (abs(gap(points))-curvature*(t-s)*(r-t)/2)/2
+
+    pivot = max(combinations(data, 3), key=bound)
+    e = bound(pivot)
+    sign = 1 if gap(pivot) > 0 else -1
+    (s, u, _), _, (r, w, _) = pivot
+    a = F(sign*curvature, 2)
+    b = (w-u)/(r-s)-a*(s+r)
+    c = u-sign*e-a*s*s-b*s
+    worst = max(abs(a*t*t+b*t+c-y) for t, y, _ in data)
+    slopes = b, 2*a*data[-1][0]+b
+    print('cap', curvature, 'pivots', *(p[2] for p in pivot), 'lower', float(e),
+          'attained', worst == e, 'a,b,c', *map(float, (a, b, c)), 'slopes', *map(float, slopes))
+    assert worst == e and max(map(abs, slopes)) <= 6
+
+
 def challenge(name, triples, calls):
     counts, planted = Counter(), Counter()
     for tri in triples:
@@ -168,12 +199,15 @@ def challenge(name, triples, calls):
         if state != 'inside' or original == 'low':
             print('full', tri[1][0].row, state, 'pair', pair, 'triple', triple)
         if name == 'reply' and original == 'low':
+            for cap in (1, 0):
+                certificate(seq, cap)
             print('remove one', dict(Counter(required(seq[:j]+seq[j+1:])[0]
                                              for j in range(len(seq)))))
             for group in zip(*sets):
                 result = score([z[0] for z in group], [z[1] for z in group], 1)
                 print('position', *(z[2] for z in group), result[0], *map(float, result[1:]))
             for row in zip(*tri):
+                print('pulse medians (post hoc)', row[0].tag, *[c.ipi for c in row])
                 same = [c for c in calls if c.tag == row[0].tag and c.day == row[0].day]
                 times = {c: list(accumulate(c.gaps, initial=c.t)) for c in same}
                 distance = min((abs(x-y), c.row, d.row) for c in row for d in same if c != d
@@ -190,6 +224,7 @@ def run(calls):
     for name, triples in brackets(calls):
         challenge(name, triples, calls)
         used = {tuple(sorted([a.row, b.row])): 1+len(a.gaps) for tri in triples for a, b in tri}
+        print(name, 'excerpts', dict(Counter(tuple(sorted((a.rec, b.rec))) for _, (a,b), _ in triples)))
         print(name, 'distinct linked calls, clicks', len(used), sum(used.values()))
         for tri in triples:
             identity = tuple(tuple(sorted([a.row, b.row])) for a, b in tri)
