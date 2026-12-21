@@ -4229,3 +4229,29 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## T-596 Earlier clocks
+
+[Plan](early-clocks-plan.md) · [Further checks](early-clocks-check.md)
+· [Result](../theories/failed/early-clocks.md).
+Use [Vowel and movement](#vowel-and-movement) inputs with S01 dates,
+S19A marks, S58B codamd.csv and codasp.csv, and ten S06 sensor files
+(119a/b, 078a/c, 090a/b, 091a/b and 133a/b). Skip 078b. The parent
+reader checks the hashes. Tested with Python 3.14.
+
+```sh
+mkdir -p "$D/S58B"
+for f in codamd.csv codasp.csv; do
+  curl -fsSL "https://raw.githubusercontent.com/Project-CETI/coda-vowel-phonology/be751b8761c87813754dba10ad7068a9e71367c0/$f" -o "$D/S58B/$f"
+done
+python -m venv "$D/clock-env"
+"$D/clock-env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1
+"$D/clock-env/bin/python" -I experiments/early_clocks.py "$D" --rows
+```
+
+Expect 206 original, 178 common, 139 no-later cases. Common depth
+savings are +.01399 m² (full) and +.00154 (strict). Anchor lines
+give cutoff, S19A row, A and B tags, original zero-based B sample,
+match count, offset in seconds, sample shift and strict rescreen result.
+Loss lines give comparison, row and both squared errors (baseline then
+category). Omit --rows for summaries. No manual scoring.
