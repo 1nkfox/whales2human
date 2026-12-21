@@ -544,6 +544,10 @@ def analyse(rows, R=ROTATIONS, out=print, jobs=1, sens=True, steps_file=None,
     lo, hi = math.exp(beta - 1.96 * se), math.exp(beta + 1.96 * se)
     out(f"jackknife SE {se:.6f}; OR 95% {lo:.4f}-{hi:.4f}")
     cue_by_date = Counter(D[i] for i in range(len(X)) if X[i][-1])
+    if not cue_by_date:  # no qualifying entry cues: the premise fails before any dominant-unit check
+        v = verdict(cue_steps, len(cue_lines), beta, None, None, gain, per, beta, 1.0)
+        out(f"VERDICT: {v}")
+        return dict(beta=beta, gain=gain, verdict=v, why=why, swhy={}, X=X, Y=Y)
     dom = max(sorted(cue_by_date), key=lambda d: cue_by_date[d])
     keep = [i for i, d in enumerate(D) if d != dom]
     bdom = fit([X[i] for i in keep], [Y[i] for i in keep], P)[-1]
@@ -769,6 +773,9 @@ def self_test():
     check(res["reverse"]["verdict"] != "supported", "reverse never supported")
     check(res["prolong"]["p_pred"] is None and res["prolong"]["verdict"] != "supported",
           "zero rotations: p unknown, not supported")
+    r0 = analyse([r for r in synth("none", 10) if r["focal"] != 0], R=0, out=lambda *_: None,
+                 sens=False, check_dates=False)
+    check(r0["verdict"] == "evidence gap", f"no entry cues: {r0['verdict']} (evidence gap, no crash)")
     rr = analyse(synth("reverse", 8), R=19, out=lambda *_: None, sens=False, check_dates=False)
     check(rr["verdict"] != "supported", f"reverse with rotations: {rr['verdict']}")
     rp = analyse(synth("prolong", 9), R=19, out=lambda *_: None, sens=False, check_dates=False)
