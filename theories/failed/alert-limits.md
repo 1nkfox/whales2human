@@ -93,7 +93,8 @@ assign a probability to them.
 
 **Counterexample to a blanket impossibility claim.** An
 [artificial eight-row edit](../../experiments/alert-limits/witness.csv)
-preserves every scored input, issue ID, last click and daily total.
+preserves every scored context, flag, dispute and overlap indicator,
+all issued IDs, last click times and daily totals. The rates change on refitting.
 Row 38 alone would need a change from 80.68 to 659.75 ms in this
 construction. One unscored context at A238 changes, but the lead is
 still too short. At .28515 the artificial panel saves .005301 against
@@ -122,6 +123,17 @@ check all 468 assignments again. Up to three histories change. All
 positive steps still lose. At .10 the best is −.00100648. This
 exercise allows arbitrary labels and retains the other history bits.
 It does not cover changing call order, other predictors or selection.
+
+**Timing sensitivity added after review.** Apply [W02](../../experiments/dive.py)'s
+suspected release flags from [S06](../../SOURCES.md#s06-depth-and-posture)
+with its 30 s buffer to the full series of all five rows on each
+flagged tag. Do not assume a release for 090a. This removes A3216,
+A3233 and A3235 on 106a. Neither 106a alert is removed. Re-estimating
+on 86 cases changes +.000371 to **−.000606**. Dropping 061b leaves
+42 cases on six dates. The exact omission failure persists, with
+best .10 gain −.001893 across all 468 linked assignments.
+[Plan](../../experiments/alert-limits/release.md) · [Replay](../../experiments/alert-limits/release.py).
+This retrospective precaution is not a verified release time.
 
 ## What this means for a future test
 

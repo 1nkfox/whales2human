@@ -82,7 +82,7 @@ def partial_profiles(block):
     return options
 
 
-def certify_reduced(rows):
+def certify_reduced(rows, primary=True):
     reduced = [r for r in rows if r.day != "061b"]
     days = list(groups(reduced, lambda r: r.day).values())
     profiles, segments = 0, 0
@@ -93,7 +93,8 @@ def certify_reduced(rows):
         profiles += 1
         segments += pieces
     print("exact deletion profiles, intervals, constant tails", profiles, segments, profiles)
-    assert (profiles, segments) == (36, 474)
+    if primary:
+        assert (profiles, segments) == (36, 474)
     # Now also regenerate every later stratum bit that directly copies an
     # earlier outcome. Unlinked history bits and eligibility stay as observed.
     options = [list(combinations([r.ids[4] for r in b], sum(r.y for r in b))) for b in days]

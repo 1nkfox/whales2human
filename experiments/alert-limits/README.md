@@ -8,7 +8,8 @@ Gero, Payne, Gruber, Rus, Torralba and Andreas, with DSWP and Project
 CETI, revision 7228c8eed2cc27ddd23b74c51aeccec9d762389e. Use only
 `sperm-whale-dialogues.csv` with SHA-256
 `1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2`.
-See the source ledger for permissions. No other inputs or manual steps.
+See the source ledger for permissions. No other input file or manual steps. The [extra release screen](release.md)
+uses the [W02](../dive.py) flags derived from [S06](../../SOURCES.md#s06-depth-and-posture).
 The other ten protocols are read as
 scoring rules only. No raw movement data or other PR code required.
 
@@ -24,6 +25,7 @@ export OPENBLAS_NUM_THREADS=1
 python3 -IB "$P/steps.py" "$S" "$O"
 python3 -IB "$P/refit.py" "$S" "$O"
 python3 -IB "$P/counterexample.py" "$S" "$O"
+python3 -IB "$P/release.py" "$S"
 python3 -IB "$P/conditions.py"
 python3 -IB "$P/odds.py"
 for name in dates fixed profiles witness synthetic
@@ -35,7 +37,7 @@ done
 Expect 89 cases, .000371242 observed, .003065926 best at .10 after
 refitting, three of 20,880 profiles above .005 with a free common
 step, and zero positive solutions to the 061b omission, even with
-468 history updates. Last digits in the vectorized scan can depend
+468 assignments with linked histories recomputed. Last digits in the vectorized scan can depend
 on the numerical library. The exact omission test is independent of
 the scan. A separate reconstruction with SQL windows, rational
 piecewise quadratics and integer coefficient sums agreed with the
