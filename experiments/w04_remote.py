@@ -178,7 +178,8 @@ def main():
     print("  per key: O / matched vs E")
     for k in sorted(by_key):
         print(f"    {k}: {by_key[k][0]}/{by_key[k][2]} vs {by_key[k][1]:.2f}")
-    print("  every matched sharp case (file:row, clicks, gaps 1-3 ms, peers' clicks):")
+    # Label corrected after the first run: this lists every sharp case, matched or not.
+    print("  every sharp case (file:row, clicks, gaps 1-3 ms, peers' clicks):")
     for c in cases:
         r = c["case"]
         g = ", ".join(f"{x * 1000:.0f}" for x in r["gaps"][:3])
