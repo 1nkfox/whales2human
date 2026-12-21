@@ -3173,13 +3173,13 @@ so 928 qualifies and blocks 930 just 5.9118 seconds later.
 
 [T-404](../theories/failed/reply-gap-marks.md) · [Plan](reply-gap-audio-plan.md) · [Gate before scoring](reply-gap-audio-checks.md) · [#404](https://github.com/DenisSergeevitch/whales2human/pull/404).
 
-Put the S04 worksheets from [Other recordings](#other-recordings) and the [matching FLAC files](may-audio.sha256) together under `$D/S04`, as for the [May waveform audit](#may-waveform-audit). Only the 19 recordings with `Focal` labels are read: sw140a 2, 3, 15, 16; sw140b 11, 12, 13, 14, 25, 27; sw143a 1–9. T-124's code comes from its own branch. Both scripts check its three code files by SHA-256; they are byte-identical at the scored commit `8cfb5a9` and in the branch as rebuilt (`968cf2b`). From the repository root, with `D` set to an absolute path, run
+Put the S04 worksheets from [Other recordings](#other-recordings) and the [matching FLAC files](may-audio.sha256) together under `$D/S04`, as for the [May waveform audit](#may-waveform-audit). Only the 19 recordings with `Focal` labels are read: sw140a 2, 3, 15, 16; sw140b 11, 12, 13, 14, 25, 27; sw143a 1–9. T-124's scored code is commit `8cfb5a9`, kept under the tag `archive/reply-direction-pre-takeover` in @siriusfreak's fork after #124 was rebuilt. The rebuilt branch (`968cf2b`) has byte-identical code, and both scripts check the three code files by SHA-256. From the repository root, with `D` set to an absolute path, run
 
 ```sh
 mkdir -p "$D/t124"
-git fetch https://github.com/siriusfreak/whales2human research/reply-direction
+git fetch https://github.com/siriusfreak/whales2human refs/tags/archive/reply-direction-pre-takeover
 for f in reply_direction_2018.py reply_direction.py ipi_roles.py inputs.sha256; do
-  git show FETCH_HEAD:experiments/$f > "$D/t124/$f"
+  git show 8cfb5a91c729ed128965186296cb033e516f24f1:experiments/$f > "$D/t124/$f"
 done
 python3 -m venv "$D/gap-env"
 P="$D/gap-env/bin/python"

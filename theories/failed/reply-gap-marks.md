@@ -43,6 +43,7 @@ The planned grouping has one blind spot. A loud unmarked wearer coda starting wi
 ## Checks
 
 - **Independent recount.** [reply_gap_audio_check.py](../../experiments/reply_gap_audio_check.py) was written from the plan alone, with its own parser, detector and grouping. It matches every gate figure, count, Fisher p and rerun O/E above to six decimals, for the primary and all four sensitivities, and the click-by-click check.
+- **Outside reproduction.** @siriusfreak, owner of #124, downloaded the inputs afresh and reproduced every number above, including the recount and the click-by-click check ([comment](https://github.com/DenisSergeevitch/whales2human/pull/404#issuecomment-7896823791)). This repeats the calculation on the same encounters.
 - **Inputs.** The 19 FLAC files are byte-identical to the [manifest](../../experiments/may-audio.sha256) used by [#7](https://github.com/DenisSergeevitch/whales2human/pull/7).
 - **Loud other whales.** In sw140b_Coda_11, sw140b_Coda_13, sw143a_Coda_4 and sw143a_Coda_8 more than half the annotated non-wearer clicks reach the threshold. That would muddy a large unmarked count; it cannot create a missing quick reply. This caveat was recorded before scoring.
 
