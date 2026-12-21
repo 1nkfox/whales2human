@@ -4,7 +4,7 @@ import csv
 from fractions import Fraction as F
 from functools import lru_cache
 from hashlib import sha256
-from itertools import accumulate, combinations
+from itertools import accumulate, combinations, product
 from pathlib import Path
 from runpy import run_path
 from statistics import mean
@@ -46,8 +46,8 @@ def planted():
     print("synthetic checks passed")
 
 
-def fits(a, b, edits=1, free=True):
-    """Can any positive rate reconcile all spans after these deletions?"""
+def rates(a, b, edits=1, free=True):
+    """Feasible positive rate intervals, allowing a different deletion per interval."""
     x, y = [list(accumulate(g, initial=0)) for g in (a, b)]
     assert len(x) == len(y)
     spans = []
@@ -66,6 +66,18 @@ def fits(a, b, edits=1, free=True):
             if hi is not None and (lo > hi or hi <= 0):
                 break
         else:
+            yield lo, hi, tuple(i+1 for i in drop)
+
+
+def fits(a, b, edits=1, free=True):
+    return any(rates(a, b, edits, free))
+
+
+def common(intervals):
+    for choice in product(*intervals):
+        left = max(lo for lo, hi, _ in choice)
+        # Every upper bound here is strictly positive or unbounded.
+        if all(hi is None or left <= hi for lo, hi, _ in choice):
             return True
     return False
 
@@ -82,13 +94,35 @@ def rate_audit(strict, panels, tri, details):
         for p in sorted(pairs):
             print("rate", *p, int(flags[p]))
     print("stretch triples outside", sum(not any(flags[p] for p in t) for t in tri))
-    for free in (False, True):
-        two = {p: fits(*pairs[p], 2, free) for p in panels["triple"]}
-        print("two free marks, free rate", free, "compatible", sum(two.values()),
-              "triples outside", sum(not any(two[p] for p in t) for t in tri))
+    for edits in (1, 2):
+        intervals = {p: list(rates(*pairs[p], edits)) for p in panels["triple"]}
+        fixed = {p: fits(*pairs[p], edits, False) for p in intervals}
         if details:
-            for p, ok in two.items():
-                print("two", int(free), *p, int(ok))
+            for p, options in intervals.items():
+                for lo, hi, skip in options:
+                    print("interval", edits, *p, skip, lo, hi)
+        if details and edits == 2:
+            for p in intervals:
+                print("two", 0, *p, int(fixed[p]))
+                print("two", 1, *p, int(bool(intervals[p])))
+        if edits == 1:
+            assert all(bool(intervals[p]) == flags[p] for p in intervals)
+        counts, baseline = [0]*4, [0]*4
+        shared = 0
+        for t in tri:
+            sets = [intervals[p] for p in t]
+            n = sum(map(bool, sets))
+            k = sum(fixed[p] for p in t)
+            ok = common(sets)
+            if details:
+                print("joint", edits, t, "fixed free common", k, n, int(ok))
+            baseline[k] += 1
+            counts[n] += 1
+            shared += ok
+        print("budget", edits, "fixed links", sum(fixed.values()),
+              "free links", sum(map(bool, intervals.values())),
+              "fixed fits 0..3", *baseline,
+              "free fits 0..3", *counts, "common all-in", shared)
 
 
 def audit(path, details, stretch):
@@ -186,7 +220,10 @@ def timing(log, table, details, stretch):
                 print("flex", a, b, *(int(affine(*p)) for p in pairs))
         rows.append((calls[a]["Tag"][:5], pairs, scores, target, pred, pen))
     assert len(rows) == 104
+    unique = {tuple(sorted(p)) for r in rows for p in r[1]}
     for name, (q, w) in {"original": (0, -1), **LIMITS}.items():
+        print("usage", name, len(unique), "fit zero, one",
+              *(sum(link(*p)[q][k] <= w for p in unique) for k in (0, 1)))
         for day in [None, *sorted({r[0] for r in rows})]:
             pool = [r for r in rows if day is None or r[0] == day]
             kept = [r for r in pool if all(s[q][1] > w for s in r[2])]
@@ -199,6 +236,9 @@ def timing(log, table, details, stretch):
                   "hits", *(sum(r[5][i] == r[3] for r in kept) for i in (0, 1)))
     if stretch:
         kept = [r for r in rows if not any(affine(*p) for p in r[1])]
+        print("stretch compatible links", sum(affine(*p) for p in unique), "/", len(unique))
+        print("stretch retained by tag pair", {d: sum(r[0] == d for r in kept)
+                                               for d in sorted({r[0] for r in rows})})
         print("stretch cases", len(kept), "hits", *(sum(r[4][i] == r[3] for r in kept)
                                                       for i in (0, 1)),
               "different", sum(r[4][0] != r[4][1] for r in kept))
