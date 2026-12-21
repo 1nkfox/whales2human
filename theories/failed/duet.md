@@ -9,6 +9,9 @@ dates together. Retire this rule for the common 1+1+3 pattern.
 The [5R1 follow-up](#can-5r1-name-a-returning-caller-or-reject-a-stranger)
 named the caller on two of four return visits. The only outsider
 was rejected with one list of candidates and misnamed with another.
+The [pulse test](#can-pulses-inside-a-click-identify-a-returning-whale)
+used fluke identifications. Every tag comparison against the six
+earlier profiles also accepted a wrong name.
 
 T-785 · [#785](https://github.com/DenisSergeevitch/whales2human/pull/785)
 · @Waland2 with OpenAI Codex · exploratory reanalysis ·
@@ -331,6 +334,147 @@ The [Dryad listing](../../SOURCES.md#s24g-identity-cues) describes
 the interval data from the same study. [Quintanilha et al.](../../SOURCES.md#s785q-reconstructed-labels)
 reconstructed clip labels by index from the earlier catalogue.
 Neither provides an independent location for these tag calls.
+
+## Can pulses inside a click identify a returning whale?
+
+**Five of six returning whales matched their own earlier recordings.
+All six also matched at least one wrong whale.** The two tag-only 5R1
+successes above motivated a check with independent photographs. The
+new comparisons use **echolocation clicks**. There is no observed
+listener or next turn here. They test a possible way to assign the
+source, leaving the coda and behavior results above unchanged.
+
+One click contains several pulses. Their separation, the inter-pulse
+interval (IPI), [varies with size](../../SOURCES.md#s91g-pulse-interval-size). Two
+similar-sized animals may sound alike by this measure. A whale may
+also grow between visits. The [plan](../../experiments/duet-plan.md#a-different-test-of-identity-using-pulses-inside-clicks--2026-12-21)
+fixed a simple rule after reading the studies, before computing
+matches. At the end of a recording period compare the two IPI
+summaries. Within .20 milliseconds inclusive, call them the same
+whale. Outside that range, call them different.
+
+Compare each query to its own reference and every other reference.
+The hardest alternative is the other whale closest to the **original**
+reference in IPI, chosen without the query. Split ties equally.
+We required at least 75% each for recognizing returns, rejecting
+other whales and rejecting these closest rivals. Balanced accuracy
+averages the first two rates. Guessing one class gives 50%.
+The last column shows how often only the correct name qualified.
+
+| Reference → query | Same accepted | Different rejected | Closest rival rejected | Balanced | Unique correct |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Dominica, earlier towed → tag | 5/6 | 19/30 | **1/6** | 73.3% | 0/6 |
+| All pooled towed → tag | 7/9 | 47/72 | 2/9 | 71.5% | 0/9 |
+| First → last towed year | 5/6 | 20/30 | 0/6 | 75.0% | 0/6 |
+| Kaikōura, first → last period | 12/32 | 849/992 | 19/32 | 61.5% | 1/32 |
+| Same, at least a year apart | 9/29 | 704/812 | 19/29 | 58.9% | 1/29 |
+
+Each row reuses whales within that population. The 992 different
+pairs come from just 32 animals. Leaving out each animal on both
+sides in turn gave balanced accuracy ranges of 67.5–82.5%,
+67.9–75.0%, 72.5–80.0%, 60.1–62.6% and 57.1–59.9% respectively.
+All exceeded the planned 50% floor. Shuffling whole query identities
+gave upper tails of .100, .0108, .050, .00073 and .00736 (required
+≤.05). Differences in size alone could produce an association.
+Always naming the closest whale, sharing ties, gave 2, 4, 3, 5
+and 3½ correct names respectively. **No row met all the criteria.**
+
+### What changed between recorders?
+
+[Bøttcher et al., S785P](../../SOURCES.md#s785p-pulse-intervals-across-receivers)
+used fluke photographs. The study selected the start of echolocation
+in lone animals or occasionally with a dependent calf. On tags it
+used strong, consistent clicks and skipped ambiguous periods. This
+provides a separate identity check, though selecting clicks still
+depends on acoustics, including a 2–5 ms search range. Neither
+a photograph nor these summaries verifies the emitter of every click.
+
+The study reports 6,710 clicks in 57 towed recordings and 18,733
+across 98 dives on 14 tag deployments, after excluding low signal, clipping and
+buzzes. The comparison uses up to three minutes after onset. Use
+the envelope median in Table II. Fig. 4 has 15 annual medians for
+six of the nine whales. The latest pre-tag year was 2010 for five
+and 2008 for whale 9. Tag years were 2014–15. The pooled comparison
+can include 2015 on both sides.
+
+- Whale 2 differed from its reference by .468 ms and matched three other whales. Whale 7
+  was within .015 ms of itself and .006 ms of whale 6. Such a tiny
+  ordering can change with graph precision. Both alternatives
+  sit well within the tolerance.
+- **Growth alone cannot explain every miss.** In a separate 2016
+  check the authors used inter-click gaps to synchronize the two
+  recordings (Table III). For whale 4 the tag and remote medians differed
+  by .08 ms on 414 identical clicks over five dives. For whale 5 the
+  two estimates on the same 46 clicks over two dives differed by
+  **.92 ms**. The tag median was closer to whale 4's remote value
+  (.25 ms away). Sample size, viewing angle and detection of
+  different pulses could all matter. These are two animals.
+- **Post hoc.** Let the tag add any common offset and allow any
+  tolerance that retains five of six returns. At best this rejects
+  3/6 close rivals. Even shifting each reading favorably and
+  choosing among plausible rivals gives at most 4/6. For the pooled
+  nine, the corresponding limits are 5/9 and 5/9. None of the
+  [six published measurement choices](../../experiments/README.md#pulse-verification)
+  met all the fixed-rule requirements on the pooled records.
+
+### Could one growth correction fix it?
+
+[Miller, S785M](../../SOURCES.md#s785m-kaikōura-returns) studied
+photo-identified males using a different IPI estimator, the peak
+of an averaged cepstrum. The researchers selected the target by
+level or stereo bearing and averaged recordings within six months.
+Table 2.1 covers 32 whales over .48–14.73 years. Its counts sum to
+275 recordings. The methods mention 279 and two uncertainty
+exclusions. We cannot account for the other two from the table.
+Keep HR110's .48 year entry despite the nominal six-month minimum.
+The ≥1 year subset has 264 recordings. Calendar spans can overlap
+across individuals. These are retrospective comparisons.
+
+Only HL190 matched uniquely. LNL160 moved 1.021 ms away from its own
+reference and matched three wrong names. Widening the tolerance to
+keep 24/32 returns requires at least .671 ms and rejects at most
+506/992 other pairings. The requirement was **744**.
+
+**Post hoc bound.** Give the rule the true elapsed time for each
+query, even with its name hidden. Assume all whales grow at the
+same nonnegative rate. Subtract the expected change over that
+time from the query before comparing with every candidate.
+Search all rates and tolerances while retaining at least 24 true
+matches. At best **700/992** different pairs can be rejected. Let
+each reading and elapsed time round in its own favor and the upper
+bound becomes **702/992**. For spans ≥1 year the corresponding limits
+are 574 and 579 of 812, short of 609. This leaves open growth that
+depends on size or differs by individual. The [calculation](../../experiments/README.md#pulse-verification)
+uses the outcomes to bound this family of rules.
+
+### Does a recent reference help?
+
+In Miller's Fig. 2.3, nine whales have 45 period means altogether.
+After a whale is independently confirmed, replace its old reference
+with its latest mean. For the 18 intermediate visits after the
+second, **12 matched the recent reference and just one matched
+the first**. Give the eight eligible whales equal weight and this
+becomes 61.5% vs 6.3%. The gain exceeded ten points and stayed at
+least 48.8 points after any one whale was removed, but 61.5% missed
+75%. Allowing .01 ms error per reading against the update gave
+57.3% vs 12.5%. Both references gave 6/9 at the second visit. The
+already studied final visits gave 7/9 vs 1/9.
+
+Across all adjacent visits the recent reference matched 8/8 within
+one plotted year, 14/17 over one through three years and 3/11 beyond
+three. The eight short comparisons involve five animals. Can the
+rule reject others at those dates? [Growcott, S785G](../../SOURCES.md#s785g-kaikōura-dates)
+shows overlapping observations by calendar year. Among the five
+histories we could align unambiguously, three span both equipment
+periods, but at most three returning whales have a short comparison
+with any dated alternative. Four were required. Stop before scoring
+rejection. These same-whale matches cannot establish identification.
+
+The [replay](../../experiments/README.md#pulse-verification) distinguishes
+automatic extraction from manual calendar checks. Independent
+calculations verified the counts and bounds on the same publications.
+The evidence supports keeping fresh, independently confirmed measurements
+for comparison. It does not justify assigning calls to a whale by IPI.
 
 **Next test.** Seek continuous, independently localized recordings
 with several returning pairs and unfamiliar callers from the same

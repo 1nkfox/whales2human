@@ -159,7 +159,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @Takexito · [#189](https://github.com/DenisSergeevitch/whales2human/pull/189) | [T-189 time precision and S05 scope](theories/failed/identity-reply.md#time-precision-and-ties) | Post hoc review correction. Same [S19A](#s19a-retagged-deployment) and [S05](#s05-birth-encounter) columns as above. End times are recomputed with `math.fsum` and rounded to 1 ns. S05 `SegmentWhale` is used only for an annotation-consistency check, not as speaker identity, following open PR [#159](https://github.com/DenisSergeevitch/whales2human/pull/159). No new external material. No source rows redistributed. |
 | 2026-12-20 | @Takexito · [#403](https://github.com/DenisSergeevitch/whales2human/pull/403) | [T-403 Size and reply](theories/failed/size-reply.md) | Reuse [S19A](#s19a-retagged-deployment) on all 23 tag views (Tag, REC, TsTo, nClicks, ICI1–ICI40, IPI1–IPI40, Focal, codaNUM2018) to rebuild cues, wearer starts, histories and cross-view duplicate flags; `Name`, `Whale` and the prepared pair columns are not used. Reuse only the `Date` column of [S01](#s01-dominica-dialogues) `DominicaCodas.csv`, joined by codaNUM2018, to date each tag. New citation of [S91G](#s91g-pulse-interval-size) for the relation between pulse interval and body length; no data from it. Revised after review: `nClicks` against the 40 stored ICI columns marks incomplete gap vectors, and IPI strings are read exactly on their 1/120 ms (1/125 ms on sw115b, sw133b, sw134a) grid; `Duration` is not used. Second review: a non-reply now needs another S19A coda (any role, same Tag and REC) starting within 30 s after the 3 s horizon, and S19A wearer rows flagged as cross-view duplicates are left out of the wearer IPI. No new data or external material in either revision. No tables redistributed; aggregate counts and row numbers only. |
 | 2026-12-20 | @Takexito · [#297](https://github.com/DenisSergeevitch/whales2human/pull/297) | [T-297](theories/current/pair-range.md) | Reuse [S01](#s01-dominica-dialogues) dialogue rows (REC, nClicks, ICIs, Whale, TsTo) to link codas between same-day tags and fit arrival-time differences. Reuse S01 `DominicaCodas.csv` Date via [S19A](#s19a-retagged-deployment) codaNUM2018, matched on REC, TsTo and nClicks, for recording dates only. Reuse [S06](#s06-depth-and-posture) v2 depth `p` at 10 Hz for 078a, 078c, 090a, 090b, 119a and 119b, and add 091a and 091b from the same archive (checksums in `experiments/pair-range.sha256`), for vertical separation only. No source rows, audio or sensor traces distributed. The post-review single-source fixture in `--selftest` is synthetic and uses no external material. |
-| 2026-12-21 | @Waland2 · [#785](https://github.com/DenisSergeevitch/whales2human/pull/785) | [T-785](theories/failed/duet.md) | Reuse [S82R](#s82r-recording-identifiers) allcodas keys 1–4930 for dates, REC, unit, IDN, count, type and gaps. [S24G](#s24g-identity-cues) motivates separating two rhythms. Use [S19A](#s19a-retagged-deployment) tag, REC, TsTo, roles, focal credits, IDN, type, counts and gaps on [ten views](experiments/README.md#t-785-returning-callers), all 23 for attribution checks. [S06](#s06-depth-and-posture) v2 p and fs give pressure histories. [S01](#s01-dominica-dialogues) dialogue starts repair 061b sections. Checked catalogue and [S28V](#s28v-caribbean-repertoires) headers only for timing availability. For 5R1 use S19A on all tags, [S58B](#s58b-spectral-labels) to check focal name, type and duration, IPI1–5 and [S182C](#s182c-click-spectra) for pulse and spectral ranks. [S785B](#s785b-dominica-roster) checks the roster. S24G supplies equipment groups and count checks. Screened [S785Q](#s785q-reconstructed-labels) for label provenance. No source rows included. |
+| 2026-12-21 | @Waland2 · [#785](https://github.com/DenisSergeevitch/whales2human/pull/785) | [T-785](theories/failed/duet.md) | Reuse [S82R](#s82r-recording-identifiers) allcodas keys 1–4930 for dates, REC, unit, IDN, count, type and gaps. [S24G](#s24g-identity-cues) motivates separating two rhythms. Use [S19A](#s19a-retagged-deployment) tag, REC, TsTo, roles, focal credits, IDN, type, counts and gaps on [ten views](experiments/README.md#t-785-returning-callers), all 23 for attribution checks. [S06](#s06-depth-and-posture) v2 p and fs give pressure histories. [S01](#s01-dominica-dialogues) dialogue starts repair 061b sections. Checked catalogue and [S28V](#s28v-caribbean-repertoires) headers only for timing availability. For 5R1 use S19A on all tags, [S58B](#s58b-spectral-labels) to check focal name, type and duration, IPI1–5 and [S182C](#s182c-click-spectra) for pulse and spectral ranks. [S785B](#s785b-dominica-roster) checks the roster. S24G supplies equipment groups and count checks. Screened [S785Q](#s785q-reconstructed-labels) for label provenance. [S91G](#s91g-pulse-interval-size) motivates the size alternative. Use [S785P](#s785p-pulse-intervals-across-receivers) Tables I–III and Fig. 4 for nine photo-IDs, including six annual series and two synchronized checks. Use [S785M](#s785m-kaikōura-returns) Table 2.1 and Fig. 2.3 for spans, endpoint and intervening pulse estimates. Check calendar support only in [S785G](#s785g-kaikōura-dates) Fig. 4.3. No source rows included. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1109,6 +1109,45 @@ arXiv:2610.29101v1 (2026), [CC BY 4.0](https://creativecommons.org/licenses/by/4
 [T-785](theories/failed/duet.md) checked §4.1 for the origin of the
 caller labels on [S07](#s07-wham-clips). Methods only. No reconstructed
 labels, models, data or code imported.
+
+## S785P Pulse intervals across receivers
+
+**Anne Bøttcher, Shane Gero, Kristian Beedholm, Hal Whitehead and
+Peter T. Madsen**. [Variability of the inter-pulse interval in sperm whale clicks with implications for size estimation and individual identification](https://doi.org/10.1121/1.5047657),
+*JASA* 144, 365–374 (2018). Dominica Sperm Whale Project fieldwork,
+fluke identification and the authors' acoustic selection and analysis.
+© 2018 Acoustical Society of America.
+[Paper](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/07/bottcher_etal_2018.pdf)
+SHA-256 `c739f64d1f1c908c90166eb569dc09192ec901ec35cdbe89acab3332e67c808b`.
+[T-785](theories/failed/duet.md#can-pulses-inside-a-click-identify-a-returning-whale)
+uses Tables I–III and Fig. 4 for coverage, cross-receiver and
+cross-year comparisons and synchronized echolocation click checks.
+Read the annual line centers, excluding the individual recording dots.
+
+## S785M Kaikōura returns
+
+**Brian S. Miller**. [Acoustically derived growth rates and three-dimensional localisation of sperm whales (Physeter macrocephalus) in Kaikoura, New Zealand](https://hdl.handle.net/10523/2173).
+University of Otago PhD thesis, title page dated 28 March 2010,
+[archive edition](https://ourarchive.otago.ac.nz/esploro/outputs/doctoral/Acoustically-derived-growth-rates-and-three-dimensional/9926478611601891)
+`MillerBrianSeth2012PhD.pdf`, SHA-256
+`e46fc879b7ada5218bbc9f8af4084707c1e12df963960ce07e486b9fc9bda020`.
+Otago Marine Mammal Research Group acoustic and photo-ID series,
+including earlier work by Rhinelander and Dawson. Miller's PAMGuard
+analysis. [T-785](theories/failed/duet.md#can-pulses-inside-a-click-identify-a-returning-whale)
+compares all 32 first and last estimates in Table 2.1 and reads
+period means for nine longer histories from Fig. 2.3. All rights
+reserved. No audio, source tables or images included.
+
+## S785G Kaikōura dates
+
+**Abraham Growcott**. [Measuring sperm whales via acoustics and photogrammetry](https://hdl.handle.net/10523/9551).
+University of Otago MSc thesis, June 2010. Chapter 4 credits
+B. Miller, A. Growcott and S. Dawson. [PDF](https://ourarchive.otago.ac.nz/view/delivery/64OTAGO_INST/12396892570001891/13397334420001891)
+SHA-256 `4ea627552e1f63b7eb10c2299d60c13b11b61dd30dec1d5b927e58639e3224c5`.
+All rights reserved. [T-785](theories/failed/duet.md#does-a-recent-reference-help)
+uses the legend and marker positions in Fig. 4.3 to check
+calendar coverage of [S785M](#s785m-kaikōura-returns). Same field
+series. No fitted curves or additional IPI values used.
 
 ## Adding credit
 

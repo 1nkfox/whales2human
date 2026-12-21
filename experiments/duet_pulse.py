@@ -96,7 +96,9 @@ def dominica(root):
                           sync.crop((33, 620, 305, 754)).extract_text(), re.M)
         assert [w for w, a, b in both] == ["4", "5"]
         for w, a, b in both:
-            print("same clicks", w, rows[int(w)-1][-1], "difference", abs(micro(a)-micro(b)))
+            other, = [micro(remote) for name, remote, _ in both if w != name]
+            print("same clicks", w, rows[int(w)-1][-1], "difference", abs(micro(a)-micro(b)),
+                  "other remote gap", abs(other-micro(b)))
         years = annual(graph)
     print("Fig. 4 annual observations", sum(map(len, years.values())))
     earlier, repeat = {}, {}
