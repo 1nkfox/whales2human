@@ -198,3 +198,17 @@ It cannot distinguish animal learning from marking practice.
 All eleven paired dates remain exploratory. Independent code will
 check results including the unpaired extension. Single-tag validation
 does not count toward listener evidence.
+
+## Diagnostic after 89f7da72 · no new fits
+
+Adding previous gaps helped on 25 of 34 dates, in all four regional
+means. But the direct smoothed estimate beat it .20415 to .21406.
+All 4,242 completed delays were eligible. This makes the direct
+estimate a special test of our interpretation. Its product of
+successive probabilities should depend only on each tag's totals,
+even if all double and other outcomes came in reverse order. Verify
+the product analytically and by reversal. Check pooling all decisions,
+one vote per date, dropping the seven dates with no doubles, and
+whether a few dates explain the apparent gain. Keep the equal-region
+comparison primary. No fitted changes. This test cannot be applied
+as is to the paired subset, which skips some earlier observations.
