@@ -150,7 +150,15 @@ def extract_runs_from_bout(w1, wo, dt, tag, bt, max_e=1.0):
     return runs
 
 
-def extract_chorus_runs(codas, one_tag_per_date=False, max_e=1.0):
+def extract_chorus_runs(codas, one_tag_per_date=False, max_e=1.0, partner_mode="pooled"):
+    """Extract multi-beat chorus runs (>=3 beats, |e|<=max_e, 1.5<=dt<=8.0 s).
+
+    partner_mode:
+      - 'pooled': combines all Whale != 1 rows inside each bout (original behavior).
+      - 'pure_only': pooled extraction followed by dropping runs that mix >1 partner Whale label.
+      - 'per_partner': extracts runs separately for each distinct Whale != 1 label in each bout
+        so every run contains strictly one partner label.
+    """
     grouped = defaultdict(list)
     for c in codas:
         grouped[(c["date"], c["tag"], c["bout"])].append(c)
@@ -158,19 +166,35 @@ def extract_chorus_runs(codas, one_tag_per_date=False, max_e=1.0):
     for (dt, tag, bt), lst in sorted(grouped.items()):
         lst.sort(key=lambda x: (x["t0"], x["row_idx"]))
         w1 = [x for x in lst if x["whale"] == "1"]
-        wo = [x for x in lst if x["whale"] != "1"]
-        all_runs.extend(extract_runs_from_bout(w1, wo, dt, tag, bt, max_e=max_e))
-    if not one_tag_per_date:
-        return all_runs
-    # Strict 1-tag-per-date deduplication: pick alphabetically first tag with qualifying runs on each date
-    first_tag_by_date = {}
-    for r in all_runs:
-        if r["date"] not in first_tag_by_date:
-            first_tag_by_date[r["date"]] = r["tag"]
-    return [r for r in all_runs if r["tag"] == first_tag_by_date[r["date"]]]
+        if partner_mode == "per_partner":
+            by_partner = defaultdict(list)
+            for x in lst:
+                if x["whale"] != "1":
+                    by_partner[x["whale"]].append(x)
+            for pw, wo in sorted(by_partner.items()):
+                for r in extract_runs_from_bout(w1, wo, dt, tag, bt, max_e=max_e):
+                    r["partner_whale"] = pw
+                    all_runs.append(r)
+        else:
+            wo = [x for x in lst if x["whale"] != "1"]
+            for r in extract_runs_from_bout(w1, wo, dt, tag, bt, max_e=max_e):
+                pws = sorted({b["c_wo"]["whale"] for b in r["beats"]})
+                r["partner_whales"] = pws
+                r["mixed_partner"] = len(pws) > 1
+                all_runs.append(r)
+    if one_tag_per_date:
+        # Strict 1-tag-per-date deduplication: pick alphabetically first tag with qualifying runs on each date
+        first_tag_by_date = {}
+        for r in all_runs:
+            if r["date"] not in first_tag_by_date:
+                first_tag_by_date[r["date"]] = r["tag"]
+        all_runs = [r for r in all_runs if r["tag"] == first_tag_by_date[r["date"]]]
+    if partner_mode == "pure_only":
+        return [r for r in all_runs if not r.get("mixed_partner", False)]
+    return all_runs
 
 
-def selection_preserving_shift_null(codas, one_tag_per_date=False, n_reps=300, seed=20261221):
+def selection_preserving_shift_null(codas, one_tag_per_date=False, n_reps=300, seed=20261221, partner_mode="pooled"):
     """Evaluate mechanical correlation induced purely by the run-selection filter (|e|<=1s,
     1.5<=dt<=8s) by cyclically shifting partner timestamps inside each bout and re-running
     the full greedy pairing and run extraction."""
@@ -178,7 +202,7 @@ def selection_preserving_shift_null(codas, one_tag_per_date=False, n_reps=300, s
     for c in codas:
         grouped[(c["date"], c["tag"], c["bout"])].append(c)
     if one_tag_per_date:
-        orig_runs = extract_chorus_runs(codas, one_tag_per_date=True)
+        orig_runs = extract_chorus_runs(codas, one_tag_per_date=True, partner_mode=partner_mode)
         keep_tags = {(r["date"], r["tag"]) for r in orig_runs}
         grouped = {k: v for k, v in grouped.items() if (k[0], k[1]) in keep_tags}
 
@@ -191,23 +215,43 @@ def selection_preserving_shift_null(codas, one_tag_per_date=False, n_reps=300, s
             t_min = min(x["t0"] for x in lst)
             t_max = max(x["t0"] for x in lst) + 1.0
             if t_max > t_min + 2.0:
-                bouts.append((dt, tag, bt, w1, wo, t_min, t_max - t_min))
+                by_partner = defaultdict(list)
+                for x in wo:
+                    by_partner[x["whale"]].append(x)
+                bouts.append((dt, tag, bt, w1, wo, dict(sorted(by_partner.items())), t_min, t_max - t_min))
 
     rng = random.Random(seed)
     null_rs, null_ns = [], []
     for _ in range(n_reps):
         dt1, dto = [], []
-        for dt, tag, bt, w1, wo, t0, span in bouts:
-            sh = rng.uniform(0.0, span)
-            wo_sh = sorted(
-                [{**c, "t0": t0 + ((c["t0"] - t0 + sh) % span)} for c in wo],
-                key=lambda x: x["t0"],
-            )
-            for r in extract_runs_from_bout(w1, wo_sh, dt, tag, bt):
-                bs = r["beats"]
-                for m in range(len(bs) - 1):
-                    dt1.append(bs[m + 1]["t_w1"] - bs[m]["t_w1"])
-                    dto.append(bs[m + 1]["t_wo"] - bs[m]["t_wo"])
+        for dt, tag, bt, w1, wo, by_partner, t0, span in bouts:
+            if partner_mode == "per_partner":
+                for pw, pwo in by_partner.items():
+                    if len(pwo) < 2:
+                        continue
+                    sh = rng.uniform(0.0, span)
+                    pwo_sh = sorted(
+                        [{**c, "t0": t0 + ((c["t0"] - t0 + sh) % span)} for c in pwo],
+                        key=lambda x: x["t0"],
+                    )
+                    for r in extract_runs_from_bout(w1, pwo_sh, dt, tag, bt):
+                        bs = r["beats"]
+                        for m in range(len(bs) - 1):
+                            dt1.append(bs[m + 1]["t_w1"] - bs[m]["t_w1"])
+                            dto.append(bs[m + 1]["t_wo"] - bs[m]["t_wo"])
+            else:
+                sh = rng.uniform(0.0, span)
+                wo_sh = sorted(
+                    [{**c, "t0": t0 + ((c["t0"] - t0 + sh) % span)} for c in wo],
+                    key=lambda x: x["t0"],
+                )
+                for r in extract_runs_from_bout(w1, wo_sh, dt, tag, bt):
+                    if partner_mode == "pure_only" and len({b["c_wo"]["whale"] for b in r["beats"]}) > 1:
+                        continue
+                    bs = r["beats"]
+                    for m in range(len(bs) - 1):
+                        dt1.append(bs[m + 1]["t_w1"] - bs[m]["t_w1"])
+                        dto.append(bs[m + 1]["t_wo"] - bs[m]["t_wo"])
         if len(dt1) > 10:
             null_rs.append(float(pearsonr(dt1, dto)[0]))
             null_ns.append(len(dt1))
@@ -421,20 +465,41 @@ def main():
     print(f"  sw133a S01 rows past last dive (>20 m): {sw133_audit['s01_past_last_dive_count']}/{sw133_audit['n_s01']} (up to +{sw133_audit['s01_past_last_dive_max_s']} s)")
     print(f"  S06 files loaded: {len(orig_fs)} | non-10 Hz files: {non_10hz}")
 
-    # 1A & 1C: BOTH ALL-TAGS AND STRICT 1-TAG-PER-DATE DEDUPLICATED
-    runs_all = extract_chorus_runs(codas, one_tag_per_date=False)
-    runs_1pd = extract_chorus_runs(codas, one_tag_per_date=True)
-    iv_all, bd_all, r_raw_all = summarize_boyle_and_lead(runs_all, kin, "ALL TAGS")
-    iv_1pd, bd_1pd, r_raw_1pd = summarize_boyle_and_lead(runs_1pd, kin, "1 TAG PER DATE DEDUP")
+    # 1A & 1C: POOLED, PURE SINGLE-PARTNER (EXCL. MIXED RUNS), AND PER-PARTNER EXTRACTION
+    runs_all = extract_chorus_runs(codas, one_tag_per_date=False, partner_mode="pooled")
+    runs_1pd = extract_chorus_runs(codas, one_tag_per_date=True, partner_mode="pooled")
+    mixed_all = [r for r in runs_all if r.get("mixed_partner")]
+    mixed_1pd = [r for r in runs_1pd if r.get("mixed_partner")]
+    runs_all_pure = extract_chorus_runs(codas, one_tag_per_date=False, partner_mode="pure_only")
+    runs_1pd_pure = extract_chorus_runs(codas, one_tag_per_date=True, partner_mode="pure_only")
+    runs_all_pp = extract_chorus_runs(codas, one_tag_per_date=False, partner_mode="per_partner")
+    runs_1pd_pp = extract_chorus_runs(codas, one_tag_per_date=True, partner_mode="per_partner")
+    pp_w1_ids = [b["c_w1"]["row_idx"] for r in runs_1pd_pp for b in r["beats"]]
+    pp_shared_w1 = len(pp_w1_ids) - len(set(pp_w1_ids))
+    print(f"\n=== PARTNER-LABEL MIXING AUDIT ===")
+    print(f"  All tags pooled:  {len(mixed_all)}/{len(runs_all)} runs ({sum(len(r['beats']) for r in mixed_all)}/{sum(len(r['beats']) for r in runs_all)} beats) mix >1 Whale != 1 label")
+    print(f"  1 tag/day pooled: {len(mixed_1pd)}/{len(runs_1pd)} runs ({sum(len(r['beats']) for r in mixed_1pd)}/{sum(len(r['beats']) for r in runs_1pd)} beats) mix >1 Whale != 1 label")
+    print(f"  1 tag/day per-partner extraction: {len(runs_1pd_pp)} runs ({sum(len(r['beats']) for r in runs_1pd_pp)} beats; {pp_shared_w1} Role-1 beats shared across concurrent partner runs)")
+
+    iv_all, bd_all, r_raw_all = summarize_boyle_and_lead(runs_all, kin, "ALL TAGS (POOLED)")
+    iv_1pd, bd_1pd, r_raw_1pd = summarize_boyle_and_lead(runs_1pd, kin, "1 TAG PER DATE (POOLED)")
+    iv_1pd_pure, bd_1pd_pure, r_raw_1pd_pure = summarize_boyle_and_lead(runs_1pd_pure, kin, "1 TAG PER DATE (PURE SINGLE-PARTNER, EXCL. MIXED)")
+    iv_1pd_pp, bd_1pd_pp, r_raw_1pd_pp = summarize_boyle_and_lead(runs_1pd_pp, kin, "1 TAG PER DATE (PER-PARTNER, 1 LABEL PER RUN)")
 
     # Selection-preserving cyclic shift null (measures mechanical correlation from |e|<=1s run filter!)
-    null_all, n_null_all = selection_preserving_shift_null(codas, False, n_reps=args.null_reps)
-    null_1pd, n_null_1pd = selection_preserving_shift_null(codas, True, n_reps=args.null_reps)
+    null_all, n_null_all = selection_preserving_shift_null(codas, False, n_reps=args.null_reps, partner_mode="pooled")
+    null_1pd, n_null_1pd = selection_preserving_shift_null(codas, True, n_reps=args.null_reps, partner_mode="pooled")
+    null_1pd_pure, n_null_1pd_pure = selection_preserving_shift_null(codas, True, n_reps=args.null_reps, partner_mode="pure_only")
+    null_1pd_pp, n_null_1pd_pp = selection_preserving_shift_null(codas, True, n_reps=args.null_reps, partner_mode="per_partner")
     p_sel_all = (1 + sum(x >= r_raw_all for x in null_all)) / (len(null_all) + 1)
     p_sel_1pd = (1 + sum(x >= r_raw_1pd for x in null_1pd)) / (len(null_1pd) + 1)
+    p_sel_1pd_pure = (1 + sum(x >= r_raw_1pd_pure for x in null_1pd_pure)) / (len(null_1pd_pure) + 1)
+    p_sel_1pd_pp = (1 + sum(x >= r_raw_1pd_pp for x in null_1pd_pp)) / (len(null_1pd_pp) + 1)
     print(f"\n=== SELECTION-PRESERVING CYCLIC SHIFT NULL ({args.null_reps} reps; re-runs full |e|<=1s filter) ===")
-    print(f"  All tags:  obs r={r_raw_all:+.4f} (n={len(iv_all)}) vs shift null med={median(null_all):+.4f} [95% {np.percentile(null_all,2.5):.3f}-{np.percentile(null_all,97.5):.3f}], med n={int(median(n_null_all))}, p={p_sel_all:.4f}")
-    print(f"  1 tag/day: obs r={r_raw_1pd:+.4f} (n={len(iv_1pd)}) vs shift null med={median(null_1pd):+.4f} [95% {np.percentile(null_1pd,2.5):.3f}-{np.percentile(null_1pd,97.5):.3f}], med n={int(median(n_null_1pd))}, p={p_sel_1pd:.4f}")
+    print(f"  All tags (pooled):     obs r={r_raw_all:+.4f} (n={len(iv_all)}) vs shift null med={median(null_all):+.4f} [95% {np.percentile(null_all,2.5):.3f}-{np.percentile(null_all,97.5):.3f}], med n={int(median(n_null_all))}, p={p_sel_all:.4f}")
+    print(f"  1 tag/day (pooled):    obs r={r_raw_1pd:+.4f} (n={len(iv_1pd)}) vs shift null med={median(null_1pd):+.4f} [95% {np.percentile(null_1pd,2.5):.3f}-{np.percentile(null_1pd,97.5):.3f}], med n={int(median(n_null_1pd))}, p={p_sel_1pd:.4f}")
+    print(f"  1 tag/day (pure only): obs r={r_raw_1pd_pure:+.4f} (n={len(iv_1pd_pure)}) vs shift null med={median(null_1pd_pure):+.4f} [95% {np.percentile(null_1pd_pure,2.5):.3f}-{np.percentile(null_1pd_pure,97.5):.3f}], med n={int(median(n_null_1pd_pure))}, p={p_sel_1pd_pure:.4f}")
+    print(f"  1 tag/day (per-part):  obs r={r_raw_1pd_pp:+.4f} (n={len(iv_1pd_pp)}) vs shift null med={median(null_1pd_pp):+.4f} [95% {np.percentile(null_1pd_pp,2.5):.3f}-{np.percentile(null_1pd_pp,97.5):.3f}], med n={int(median(n_null_1pd_pp))}, p={p_sel_1pd_pp:.4f}")
 
     # Per-date Role-1 lead table (1-tag-per-date)
     print("\n=== PER-DATE BREAKDOWN (1-TAG-PER-DATE DEDUP) ===")
@@ -527,13 +592,17 @@ def main():
     print(f"  Single-tag finite Role-1 codas (n={len(w1_dr)}): med(IPI_last-IPI_first)={median(w1_dr):+.4f} ms (Wilcoxon p={wilcoxon(w1_dr).pvalue:.3g})")
     print(f"  Cross-tag clean finite shared codas (n={len(xt_a)}): med IPI r={pearsonr(xt_ma, xt_mb)[0]:+.4f} (p={pearsonr(xt_ma, xt_mb)[1]:.2e}) | drift r={pearsonr(xt_a, xt_b)[0]:+.5f} (p={pearsonr(xt_a, xt_b)[1]:.4f})")
 
-    # 1D. EXPLORATORY GLIDE-VS-STROKE CHECK (WITH DEDUP & MUTUAL CONFIRMATION AUDIT)
+    # 1D. EXPLORATORY GLIDE-VS-STROKE CHECK (WITH DEDUP, SINGLE-PARTNER & MUTUAL CONFIRMATION AUDIT)
     print("\n=== 1D. EXPLORATORY GLIDE-VS-STROKE SENSITIVITY CHECK (1-TAG-PER-DATE & MUTUAL CONFIRMATION) ===")
-    for lbl_s, cond in [("1-tag/day glide (<1.4°)", lambda x: x["amp_deg"] < 1.4),
-                        ("1-tag/day stroke (>=1.4°)", lambda x: x["amp_deg"] >= 1.4),
-                        ("1-tag/day strict glide (<1.0°)", lambda x: x["amp_deg"] < 1.0)]:
-        sub = [x for x in iv_1pd if cond(x)]
-        print(f"  {lbl_s:32s} (n={len(sub):3d}, med depth={median(x['p'] for x in sub):5.1f}m): med |e|={median(x['abs_e_ms'] for x in sub):5.1f} ms | tempo r={pearsonr([x['dt1'] for x in sub], [x['dto'] for x in sub])[0]:+.4f}")
+    for lbl_s, src_iv, cond in [
+        ("1-tag/day pooled glide (<1.4°)", iv_1pd, lambda x: x["amp_deg"] < 1.4),
+        ("1-tag/day pooled stroke (>=1.4°)", iv_1pd, lambda x: x["amp_deg"] >= 1.4),
+        ("1-tag/day pooled strict (<1.0°)", iv_1pd, lambda x: x["amp_deg"] < 1.0),
+        ("1-tag/day pure glide (<1.4°)", iv_1pd_pure, lambda x: x["amp_deg"] < 1.4),
+        ("1-tag/day pure stroke (>=1.4°)", iv_1pd_pure, lambda x: x["amp_deg"] >= 1.4),
+    ]:
+        sub = [x for x in src_iv if cond(x)]
+        print(f"  {lbl_s:34s} (n={len(sub):3d}, med depth={median(x['p'] for x in sub):5.1f}m): med |e|={median(x['abs_e_ms'] for x in sub):5.1f} ms | tempo r={pearsonr([x['dt1'] for x in sub], [x['dto'] for x in sub])[0]:+.4f}")
 
     # Mutual two-tag confirmed unique mixed_SG count on paired tags
     paired_reg = defaultdict(list)
