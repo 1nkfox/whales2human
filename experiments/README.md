@@ -1434,6 +1434,24 @@ the main cases. Times in seconds, source rows count headers. No manual
 matching. A separate decimal-time enumeration with augmented least squares
 checked all 1,557 row selections and predictions including diagnostics.
 
+## Overlap boundaries
+
+[T-129 follow-up](../theories/current/overlap-boundaries.md) · [Analysis history](overlap-boundaries-plan.md).
+Use Python 3.11+ and an external directory D containing
+[Sharma et al. S01](../SOURCES.md#s01-dominica-dialogues) at
+`S01/sperm-whale-dialogues.csv` and [Assayag et al. S19A](../SOURCES.md#s19a-retagged-deployment)
+at `S19A/dswp-2014-2016-retagged-maor-2025.csv`. Both hashes are checked.
+
+```sh
+python3 -I experiments/overlap_boundaries.py "$D"
+```
+
+Expect 324 pairs and 126 interior starts per table, then 128 and 129
+in the joint diagnostic. Add `--json` for source locators and all crossed
+layouts. Per-record events use S01 start IDs. Variant gains and losses
+are relative to all separate rows at S01 times. The event ledger uses
+each table's own IDs.
+
 ## Overlap without roles
 
 [T-129](../theories/current/role-free.md) · [Plan and checks](role-free-plan.md).

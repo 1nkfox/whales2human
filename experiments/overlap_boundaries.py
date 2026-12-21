@@ -1,0 +1,280 @@
+"""T-129: sensitivity of directed starts to annotation boundaries. Python 3.11+."""
+import argparse
+import csv
+import hashlib
+import json
+from collections import Counter
+from decimal import Decimal as D
+from itertools import accumulate, combinations, pairwise, permutations, product
+from pathlib import Path
+from typing import NamedTuple
+
+FILES = {
+    "S01": ("S01/sperm-whale-dialogues.csv",
+            "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2"),
+    "S19A": ("S19A/dswp-2014-2016-retagged-maor-2025.csv",
+             "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"),
+}
+LOCAL = "sw106a002_9999"
+RECS = (LOCAL, "sw061b002_14375", "sw078a001_3209", "sw085a002_9376", "sw090a004_29065")
+SHIFT = 3228
+
+
+class Series(NamedTuple):
+    row: int
+    times: tuple  # absolute milliseconds
+    role: int
+
+
+def read(root, side):
+    name, digest = FILES[side]
+    path = root / name
+    if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+        raise ValueError(f"Check release of {name} against SOURCES.md")
+    rows, bad = {rec: {} for rec in RECS}, []
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        for i, r in enumerate(csv.DictReader(f), 2):
+            rec = r["REC"]
+            if rec not in rows:
+                continue
+            if r.get("Tag", rec[:6]) != rec[:6]:
+                raise ValueError(f"Tag mismatch at {side} row {i}")
+            n = int(r["nClicks"])
+            t = D(r["TsTo"] or "NaN") * 1000
+            g = [D(r.get(f"ICI{k}") or "NaN") * 1000 for k in range(1, n)]
+            if (n < 1 or not t.is_finite() or t < 0 or
+                    any(not x.is_finite() or x <= 0 for x in g)):
+                bad.append(i)
+                continue
+            rows[rec][i] = Series(i, tuple(accumulate(g, initial=t)), int(r["Whale"] or 0))
+    return rows, bad
+
+
+def complete(x, y):
+    if len(x) != len(y) or len(x) < 3:
+        return False
+    d = [b-a for a, b in zip(x, y)]
+    return max(map(abs, d)) <= 2 and all(abs(b-a) <= 2 for a, b in pairwise(d[:3]))
+
+
+def candidate(x, y):
+    if abs(x[0]-y[0]) > 500:
+        return False
+    for size in range(max(3, max(len(x), len(y))-1), min(len(x), len(y))+1):
+        if any(complete(p, q) for p in combinations(x, size) for q in combinations(y, size)):
+            return True
+    return False
+
+
+def match(a, b):
+    edges = [(i, j) for i, j in product(a, b) if candidate(a[i].times, b[j].times)]
+    degrees = [Counter(edge[k] for edge in edges) for k in (0, 1)]
+    pairs = {i: j for i, j in edges if degrees[0][i] == degrees[1][j] == 1}
+    unmatched = [[m for i, m in tab.items() if i not in deg]
+                 for tab, deg in zip((a, b), degrees)]
+    return pairs, unmatched, [len(d)-len(pairs) for d in degrees]
+
+
+def groups(unmatched):
+    """Complete disjoint groups only. No role or outcome filter in matching."""
+    found = []
+    for side in (0, 1):
+        unit = sorted(unmatched[side], key=lambda m: m.times[0])
+        for n in range(2, len(unit)+1):
+            for parts in combinations(unit, n):
+                if any(u.times[-1] >= v.times[0] for u, v in pairwise(parts)):
+                    continue
+                times = tuple(t for m in parts for t in m.times)
+                for single in unmatched[1-side]:
+                    if complete(times, single.times):
+                        found.append([(side, p.row) for p in parts] + [(1-side, single.row)])
+    use = Counter(node for group in found for node in group)
+    assert all(n == 1 for n in use.values()) and all(g[-1][0] == 1 for g in found)
+    return {g[-1][1]: [i for _, i in g[:-1]] for g in found}
+
+
+def gaps(t):
+    return tuple(b-a for a, b in pairwise(t))
+
+
+def check_local(a, b, pairs):
+    # Independent lookup using exact rhythm alone, including the flanking series.
+    x, y = [{gaps(m.times): i for i, m in tab.items()} for tab in (a, b)]
+    assert len(x) == len(a) and len(y) == len(b)
+    assert {x[g]: y[g] for g in x.keys() & y.keys()} == pairs
+    assert all(a[i].times == b[j].times for i, j in pairs.items())
+    pieces, offsets = [], []
+    for lo, hi in ((0, 9), (9, 16), (16, 23)):
+        block = b[SHIFT].times[lo:hi]
+        i = x[gaps(block)]
+        hits = [(j, k) for j, r in b.items() for k in range(len(r.times)-len(block)+1)
+                if gaps(r.times[k:k+len(block)]) == gaps(block)]
+        assert hits == [(SHIFT, lo)] and i not in pairs
+        pieces.append(i)
+        offsets.append(float(block[0]-a[i].times[0]))
+    assert pieces == [3132, 3134, 3135] and SHIFT not in pairs.values()
+    return pieces, offsets
+
+
+def score(rows):
+    """Expected count by role occupancy. Enumerate actual starts separately."""
+    counts = Counter(m.role for m in rows)
+    assert min(counts) > 0
+    span = max(m.times[-1] for m in rows) - min(m.times[0] for m in rows)
+    n = len(rows)
+    weights = [n-counts[m.role] for m in rows]
+    durations = [m.times[-1]-m.times[0] for m in rows]
+    inside = [(a, b) for a, b in permutations(rows, 2)
+              if a.times[0] < b.times[0] < a.times[-1]]
+    events = sorted((a.row, b.row) for a, b in inside if a.role != b.role)
+    return dict(rows=n, opportunities=sum(weights), events=events, O=len(events),
+                E=float(sum(w*d for w, d in zip(weights, durations))/span),
+                all_O=len(inside), all_E=float(sum(durations)*(n-1)/span))
+
+
+def layouts(a, b, rec):
+    pairs, unmatched, ambiguous = match(a, b)
+    joins = groups(unmatched)
+    audit = dict(pairs=len(pairs), no_edge=list(map(len, unmatched)), ambiguous=ambiguous,
+                 confirmed=joins.copy())
+    if rec == LOCAL:
+        joins[SHIFT], audit["offsets_ms"] = check_local(a, b, pairs)
+        assert pairs[3133] == 3229
+        audit["block2_minus_neighbor_end_ms"] = [
+            float(a[3134].times[0] - a[3133].times[-1]),
+            float(b[SHIFT].times[9] - b[3229].times[-1])]
+    if 1376 in joins:
+        assert pairs[1393] == 1377
+        audit["neighbor_minus_first_end_ms"] = float(a[1393].times[0]-a[1392].times[-1])
+        audit["roles"] = [a[i].role for i in (1392, 1393, 1394)]
+    # Key each onset by its S01 origin. A joined series keeps its first onset.
+    names = pairs | {ids[0]: key for key, ids in joins.items()}
+    assert all(a[i].role == b[j].role > 0 for i, j in pairs.items())
+    assert all(a[i].role == b[j].role > 0 for j, ids in joins.items() for i in ids)
+    result = {}
+    for side in FILES:
+        context = [a[i] if side == "S01" else b[j]._replace(row=i) for i, j in pairs.items()]
+        primary = score(context)
+        masks = {}
+        for flags in product((False, True), repeat=len(joins)):
+            selected = frozenset(k for k, yes in zip(joins, flags) if yes)
+            rows = context.copy()
+            for j, ids in joins.items():
+                times = (tuple(t for i in ids for t in a[i].times)
+                         if side == "S01" else b[j].times)
+                assert len(times) == sum(len(a[i].times) for i in ids)
+                if j in selected:
+                    rows.append(Series(ids[0], times, b[j].role))
+                else:
+                    start = 0
+                    for i in ids:
+                        end = start + len(a[i].times)
+                        rows.append(Series(i, times[start:end], a[i].role))
+                        start = end
+            masks[selected] = score(rows)
+        # Cross-check the observed endpoint with unmodified rows and actual locators.
+        if side == "S01":
+            direct = [a[i] for i in pairs] + [a[i] for ids in joins.values() for i in ids]
+            native = masks[frozenset()]
+        else:
+            direct = [b[j] for j in names.values()]
+            native = masks[frozenset(joins)]
+        check = score(direct)
+        mapped = native["events"] if side == "S01" else sorted(
+            (names[i], names[j]) for i, j in native["events"])
+        assert check == dict(native, events=mapped)
+        result[side] = primary, masks
+    return result, names, audit
+
+
+def pool(records):
+    total = {k: sum(x[k] for x in records) for k in
+             ("rows", "opportunities", "O", "E", "all_O", "all_E")}
+    return dict(total, ratio=total["O"]/total["E"], all_ratio=total["all_O"]/total["all_E"],
+                contributing=sum(x["E"] > 0 for x in records))
+
+
+def directed(records):
+    return {(r, i, j) for r, row in records.items() for i, j in row["events"]}
+
+
+def analyze(root):
+    (a, bad_a), (b, bad_b) = [read(root, s) for s in FILES]
+    cases, names, audit = {}, {}, {}
+    for rec in RECS:
+        cases[rec], names[rec], audit[rec] = layouts(a[rec], b[rec], rec)
+    keys = sorted(k for info in audit.values() for k in info["confirmed"])
+    assert keys == [1340, 1347, 1376, 1753]
+    primary, native, table, reference = {}, {}, [], None
+    for s in FILES:
+        primary[s] = pool([cases[r][s][0] for r in RECS])
+        for flags in product((False, True), repeat=4):
+            chosen = [k for k, use in zip(keys, flags) if use]
+            for clock, joined in product(FILES, (False, True)):
+                records = {}
+                for r in RECS:
+                    if r == LOCAL:
+                        mask = frozenset([SHIFT] if joined else [])
+                        records[r] = cases[r][clock][1][mask]
+                    else:
+                        mask = frozenset(chosen).intersection(audit[r]["confirmed"])
+                        records[r] = cases[r][s][1][mask]
+                observed = clock == s and (joined == (s == "S19A")) and all(
+                    f == joined for f in flags)
+                if observed:
+                    native[s] = records
+                events = directed(records)
+                if reference is None:
+                    reference = events
+                scores = {omit: pool([v for r, v in records.items() if r != omit])
+                          for omit in ("none", *RECS)}
+                table.append(dict(background=s, joins=chosen, time106=clock, join106=joined,
+                                  native=observed, scores=scores, gained=sorted(events-reference),
+                                  lost=sorted(reference-events)))
+    old, new = [directed(native[s]) for s in FILES]
+    ledger = []
+    for r, i, j in sorted(old | new):
+        left, right = (r, i, j) in old, (r, i, j) in new
+        ledger.append(dict(REC=r, status="same" if left and right else "lost" if left else "gained",
+                           S01_A=i if left else None, S01_B=j if left else None,
+                           S19A_A=names[r][i] if right else None, S19A_B=names[r][j] if right else None))
+    endpoints = {t["background"]: t["scores"] for t in table if t["native"]}
+    assert len(endpoints) == 2
+    supported = all(v["contributing"] >= (3 if omit == "none" else 2)
+                    and v["E"] >= (5 if omit == "none" else 0) and v["ratio"] > 1
+                    for scores in endpoints.values() for omit, v in scores.items())
+    return dict(audit=audit, invalid=[bad_a, bad_b], primary=primary, endpoints=endpoints,
+                per_record=native,
+                stable_excess=supported, events=ledger, variants=table)
+
+
+def summary(data):
+    for s, results in data["endpoints"].items():
+        print(s, "omitted REC, rows, O, E, O/E, ignoring labels")
+        for rec, v in results.items():
+            print(rec, v["rows"], v["O"], round(v["E"], 6),
+                  round(v["ratio"], 6), round(v["all_ratio"], 6))
+    print("Stable excess:", data["stable_excess"])
+    for rec, detail in data["audit"].items():
+        print(rec, detail)
+    for s, row in data["primary"].items():
+        print("Primary", s, row["rows"], row["O"], round(row["E"], 6))
+    print("Events:", dict(Counter(x["status"] for x in data["events"])))
+    for x in data["events"]:
+        if x["status"] != "same":
+            print(x)
+    for omit in ("none", *RECS):
+        ratios = [v["scores"][omit]["ratio"] for v in data["variants"]]
+        print("range omitting", omit, round(min(ratios), 6), round(max(ratios), 6))
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("root", type=Path)
+    cli.add_argument("--json", action="store_true")
+    args = cli.parse_args()
+    result = analyze(args.root)
+    if args.json:
+        print(json.dumps(result, indent=2, allow_nan=False))
+    else:
+        summary(result)
