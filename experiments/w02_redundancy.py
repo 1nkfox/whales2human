@@ -107,7 +107,7 @@ def main():
     desc_only = sum(r["descending"] == r["away"] and r["fast"] != r["away"] for r in rows)
     neither = sum(r["fast"] != r["away"] and r["descending"] != r["away"] for r in rows)
     agree = sum(r["fast"] == r["descending"] for r in rows)
-    print(f"\nRedundancy decomposition:")
+    print(f"\nAgreement and disagreements:")
     print(f"  both correct {both}, fast-only {fast_only}, descending-only {desc_only}, "
           f"neither {neither}")
     print(f"  agreement (fast==descending): {agree}/{len(rows)} = {agree/len(rows):.3f}")
@@ -125,7 +125,7 @@ def main():
                   f"fast {r['fast']} desc {r['descending']} away {r['away']} -> {win}")
 
     if agree / len(rows) >= 0.80 and (fast_only - desc_only) <= 0 and p >= 0.05:
-        v = "largely redundant"
+        v = "largely redundant (descriptive rule only; not redundancy or equivalence)"
     elif fast_only > desc_only and p < 0.05:
         v = "adds unique value"
     else:

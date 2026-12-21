@@ -88,7 +88,7 @@ def main():
     do = sum(r["descending"] == r["away"] and r["fast"] != r["away"] for r in rows)
     ne = sum(r["fast"] != r["away"] and r["descending"] != r["away"] for r in rows)
     ag = sum(r["fast"] == r["descending"] for r in rows)
-    print("Redundancy:")
+    print("Agreement:")
     check("both correct", both, 40)
     check("fast-only", fo, 2)
     check("descending-only", do, 3)
