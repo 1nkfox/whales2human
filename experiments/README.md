@@ -4229,3 +4229,7 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Timing given the previous noise class
+
+[T-971](../theories/failed/noise-carry.md) · Use [S82R](../SOURCES.md#s82r-recording-identifiers) and [S01](../SOURCES.md#s01-dominica-dialogues) plus NumPy, SciPy and openpyxl. Run `OPENBLAS_NUM_THREADS=1 python3 -IB experiments/noise_carry.py /path/to/Results.xlsx /path/to/sperm-whale-dialogues.csv`. No manual steps. Expect 1,049 pairs, 11 changes and 0.043038 vs 0.043161 bits with prior log odds held fixed.
