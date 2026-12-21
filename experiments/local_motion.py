@@ -70,10 +70,25 @@ def select(root):
         local = B[0] + full[4:]
         local[9] = sum(r.valid for r in hist)
         counts["retained"] += 1
-        yield dict(c, x=local, full=full, other=y.row, samples=(B[3], F[3]),
+        yield dict(c, common=x.end if a < b else tb, x=local, full=full, other=y.row, samples=(B[3], F[3]),
                    post=[B[1], B[1]-A[1], A[1]], pre=[B[2], B[2]-A[2], A[2]],
                    mapped=[F[1], F[1]-A[1], A[1]])
     print("selection", counts)
+
+
+def influence(cases, savings, overall):
+    order = sorted((c["common"], i) for i, c in enumerate(cases)
+                   if c["date"] == "2015-03-31")
+    times, idx = map(np.array, zip(*order))
+    groups = np.split(idx, np.flatnonzero(np.diff(times) >= 30)+1)
+    for g in groups:
+        keep = np.setdiff1d(idx, g)
+        if len(keep):
+            left = savings[keep].mean()
+            print("omit exchange", cases[g[0]]["row"], len(g), left,
+                  overall+(left-savings[idx].mean())/4)
+    for i in (idx[savings[idx].argmin()], idx[savings[idx].argmax()]):
+        print("extreme", cases[i]["row"], savings[i])
 
 
 def run(cases, rows):
@@ -114,6 +129,7 @@ def run(cases, rows):
                 print("case", mode, c["row"], c["other"], *c["samples"],
                       c["cue"], *truth, *u, *v)
         if mode == "post":
+            influence(cases, (base-plus)[:, 1], gain[:, 1].mean())
             rng = np.random.default_rng(616)
             null = []
             for _ in range(499):
