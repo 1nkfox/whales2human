@@ -4229,3 +4229,28 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Steady pulses and reply
+
+[T-PRNUM](../theories/failed/ipi-clarity.md) follows the
+[frozen plan](ipi-clarity-plan.md). It uses the
+[S19A](../SOURCES.md#s19a-retagged-deployment) retagged table and only the `Date` column
+of [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv`, both checked against
+[ipi-clarity.sha256](ipi-clarity.sha256) with paths relative to `$D`. It needs Python
+3.11+ and the standard library only.
+
+```sh
+python3 -I experiments/ipi_clarity.py --test
+python3 -I experiments/ipi_clarity.py "$D" --permutations 499 --procs 3 --cases /tmp/ipi-clarity-cases.tsv
+python3 -I experiments/ipi_clarity_check.py "$D" --permutations 499
+```
+
+Expect 1,580 candidate wearer rows (157 focal unknown, 2 unknown end, 363 duplicate
+flag, 10 origin blocked, 50 no follow-up, 998 retained), 457 flagged rows, 955 events
+and 43 censored cases (5 censored at a flagged row). At events, 601 have z = 1, 374 have
+s = 1 (E_s 362.118582) and 227 have z = 1 with s = 0. β_steady −0.08455775 (HR 0.918919,
+date jackknife 0.803243–1.051253), held-out gain −0.00007104 nats per event, 6/12 scored
+dates positive, β_steady −0.04005376 without 2015-03-02, shuffle p_upper 0.8440 and
+p_lower 0.1580, verdict **refuted**. The scorer prints the per-date, per-tag, per-voice,
+sensitivity and placebo tables on the result page and runs in about 6 minutes with three
+processes. CHECKER_README No manual steps.
