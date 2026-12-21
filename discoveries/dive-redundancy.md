@@ -19,8 +19,8 @@ assumes independent pairs and cannot establish redundancy or equivalence.
 [W02](dive.md) reports that after a fast five-click opening the tagged caller stayed
 below 10 m for ≥20 min on 19/20 trips (vs 2/25 slower), but notes "earlier swimming
 speed predicted the outcome just as well" (sound 42/45, movement 43/45). That rival
-is stated qualitatively. This page decomposes the shared vs unique predictive value
-formally.
+is stated qualitatively. This page reports how often the two forecasts agree and
+where the five disagreements fall.
 
 ## What was done
 
@@ -53,7 +53,7 @@ The agreement cells are perfectly predictive: when both say "dive" (17 events) a
 are long dives; when both say "no" (23 events) none are. All uncertainty lives in the
 5 discordant events.
 
-### Redundancy decomposition
+### Agreement and disagreements
 
 - **Both correct: 40** (23 + 17).
 - **Fast-only correct: 2** (rows 232, 2472 — fast says dive, descent says no, away).
