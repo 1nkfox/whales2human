@@ -221,3 +221,14 @@ estimators at Tetra-A peaks (largest magnitude within ±0.5 ms using
 the zero-phase scoring filter). Also report the count relaxing to two
 supporting events. These settings are retrospective and do not resolve
 echoes. Keep the primary results even if transfer has zero cases.
+
+### Transfer checks after seeing four cases
+
+Norway's four primary candidates on three dates all had a shorter
+pick on the near side. None crossed 7 ms there, one did on the other
+side. Reread these four events from the saved coordinates using local
+filtering and FFT. Report the two inter-event gaps, near and far picks,
+and date omissions. Recenter on the largest peak within ±0.5 ms at each
+of the other three microphones on each buoy as a sensitivity check.
+Show outcomes by microphone without counting extra trials. This
+checks sensitivity to the selected channel, not the event links.
