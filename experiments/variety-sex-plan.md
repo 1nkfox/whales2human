@@ -247,3 +247,43 @@ The historical panel still conditions on the original eligibility.
 Including untyped histories gave 10/13 and .146712. Fork scored .420,
 .413 and .673 on the three dates with this label-free distinction.
 The verdicts stand.
+
+## Follow-up after the F and U results
+
+[The submitted analysis](https://github.com/Waland2/whales2human/commit/e91a82dd2109330c17d238d51564601f0fd3e64b)
+had one young female. Can the cutoff and forecast fail even in a
+family where the scored callers share a sex? I checked ID/date counts,
+the [#486](https://github.com/DenisSergeevitch/whales2human/pull/486)
+coverage (79 more mapped clips), earlier work and field evidence. No
+new D or turn scores computed yet. This is an exploratory extension on
+reused data. Keep the F/U panel and all its scores separate.
+
+* Add historical A (5719 Soursop and 5720 Fruit Salad) and J (5978
+  Oedipus, 5987 Jocasta, 5979 Sophocles and 5981 Laius) as female
+  controls. See S27G pp. 22, 25, 43 and 83, S27K Fig. 2.3, §3.2.3
+  and Table 3.1, [Beslin Table C.1](https://dalspaceb.library.dal.ca/server/api/core/bitstreams/c7fba7d2-0250-4926-a171-5425d6d3a358/content#page=128)
+  for 5719 over the conflicting 5710 in Gero, and the profiles for
+  [Soursop](https://spermwhalesdominica.com/whales/soursop-2005/) and
+  [Laius](https://spermwhalesdominica.com/whales/laius/). Oedipus is
+  inferred female because she has assigned maternity in S27K and all
+  sampled J offspring there are female. Also report without 5978.
+* Repeat the original historical gates within this added panel. Score
+  one D per whale, exclude <10 typed. Count false male calls at >.5.
+  Compare offspring minus mother D for 5719–5720 and 5978–5987 with
+  sons 5703–5722, 5727–5560 and 6035–5151. A strictly larger gap for
+  each son than each daughter would fit specificity. Any reversal
+  defeats that ordering. Repeat by averaging differences over shared
+  recordings with ≥2 typed calls each and with S82R types. Check the
+  same threshold on 16 April 2014 sw106a/b (Fruit Salad and Soursop)
+  using the March tag rules. No claim of exact age matching.
+* On J alone (keys 5–8) apply the unchanged B1 forecast through
+  180 ms, including the same timing screens, priors and comparisons.
+  Same-sex success could reflect local rhythm without sex differences.
+  Use the original ≥12 decisions on ≥3 dates, .002 gain over both H
+  and fixed, rotation, comparator and deletion checks for a possible
+  within-sex improvement. No gain over either at coverage fails.
+  Otherwise inconclusive. The two-era and two-sex gates cannot apply
+  here. No new claim for the original rule. Report all misses, drop
+  5978 in either role, check WAV clocks and peaks and recompute pairs
+  and scores independently. Use both scripts with `--all --families`,
+  scorer with `--details`. No tuning or pooling with original results.
