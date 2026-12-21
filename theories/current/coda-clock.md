@@ -2,13 +2,14 @@
 
 T-429 · [#488](https://github.com/DenisSergeevitch/whales2human/pull/488) · @weals-theater with OpenAI Codex · 2026-12-21 · exploratory
 
-**The click list could not identify the clock.** Even on the two reference
-dates it recovered no four-click coda openings. On 1 April 2015 either
+**Search-click depths agree with pressure, but the coda clock remains open.** Even on the two reference
+dates the detection list recovered no four-click coda openings. On 1 April 2015 either
 proposed 11.27 s shift changes the absolute depth difference at **all 48**
 linked calls by at least 1 m. On the second bout the increase from first to
 last call goes from **0.184 m** unshifted to **5.236 or 6.559 m**. These
-are alternative readings of the same two traces. The data do not tell us
-which reading to use.
+are alternative readings of the same two traces. [A separate check](#is-the-search-click-depth-on-the-pressure-clock)
+on 274 and 273 search-click minutes favors unshifted pressure on
+each tag. We still cannot select a correction for the codas.
 
 [First plan](../../experiments/coda-clock-plan.md) ·
 [Additional checks](../../experiments/coda-clock-check.md) ·
@@ -181,6 +182,85 @@ the bounds, omissions and shifts. Changing the join changes a necessary
 constraint. It does not imply that anatomy or physical separation
 changed, that either assignment is correct, or that a source more than
 5 m from a tag is implausible.
+
+## Is the search-click depth on the pressure clock?
+
+[Plan](https://github.com/weals-theater/whales2human/commit/b22fd23fcb81e874af8d700e5f3a72bb340f0f1d)
+after the original coda checks. [#472](https://github.com/DenisSergeevitch/whales2human/pull/472),
+[#480](https://github.com/DenisSergeevitch/whales2human/pull/480) and
+[#496](https://github.com/DenisSergeevitch/whales2human/pull/496)
+already checked unshifted pressure errors. We moved the pressure
+lookup alone **within each tag**, holding its click table fixed.
+This differs from moving one recorder's clicks and sensors together
+relative to the other animal.
+
+Use the first detection in each occupied elapsed minute. Compare
+[S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
+depth at that detection to [S06 v2](../../SOURCES.md#s06-depth-and-posture)
+pressure at the last 10 Hz sample at or before the indicated time.
+All 161,630 rows on the six tags had distinct finite times within
+tag, finite depths and valid lookups at all five shifts. The 1,639
+selected minutes come from three previously studied dates. They
+do not give 1,639 independent encounters. Gaps do not establish silence.
+
+Median absolute differences in metres. Last column counts minutes
+where each long shift individually beat the unshifted lookup.
+There were no ties against either long shift.
+
+| Tag | Minutes / hours | Zero | −11.27 s | +11.27 s | −1 s | +1 s | Wins − / + |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 119a | 328 / 9 | 0.654 | 7.783 | 7.706 | 1.042 | 0.732 | 12 / 12 |
+| 119b | 202 / 7 | 0.789 | 5.949 | 4.916 | 0.938 | 0.713 | 8 / 17 |
+| 090a | 296 / 9 | 0.044 | 6.854 | 6.453 | 0.574 | 0.655 | 1 / 1 |
+| 090b | 266 / 7 | 0.134 | 7.493 | 7.147 | 0.551 | 0.748 | 5 / 2 |
+| 091a | 274 / 8 | 0.045 | 7.531 | 7.646 | 0.671 | 0.676 | 1 / 1 |
+| 091b | 273 / 8 | 0.076 | 7.119 | 7.611 | 0.633 | 0.739 | 2 / 0 |
+
+All six meet the 2 m ceiling and beat each long shift by at least
+1 m even after deleting any occupied hour. The smallest advantage
+is 3.882 m on 119b. The largest zero-shift miss is 1.438 m on
+119b at detection rank 12071. The ordering against both long shifts
+holds on every tag using all detections, the last detection per
+minute or separately centered errors. It also holds on each side
+of the 10 m absolute pressure-change split between the long-shift
+endpoints. Those diagnostics use later measurements.
+
+**A counterexample at one second.** On 119b, +1 s beats zero, but
+centering each error series reverses the comparison (0.477 versus
+0.380 m). Our [second plan](https://github.com/weals-theater/whales2human/commit/3e31db58a1981e5129de687ab8095050a0ceee5d)
+asks whether a time correction helps after allowing for depth
+conversion. These minutes were already examined. Fit a slope and
+intercept from pressure to listed depth separately at each shift
+from −2 to +2 s in 0.1 s steps. Choose by median absolute error on
+the first half of the minutes. Use the same fitting procedure for
+zero. Keep all parameters fixed on later minutes, skipping 120 s
+after the last training detection.
+
+For 119b, 101 minutes fitted the models, one was skipped and 100
+scored. The selected **+0.4 s** reduced the later error from 0.459
+to 0.404 m, a gain of 0.055 m against the planned 0.10 m minimum.
+Error rose from 0.486 to 0.581 m on the 34 pressure increases of
+at least 10 m and fell from 0.541 to 0.299 m on the 26 decreases.
+**The proposed correction failed both requirements.** Raw +1 s
+helped overall (0.945 to 0.716 m) but worsened the rising subset
+from 0.791 to 1.539 m. The raw grid selected −0.1 s (0.925 m).
+With a median offset only, +0.6 s improved both directions and
+reduced the overall error from 0.510 to 0.401 m. This control
+passed the numerical comparison. Its advantage over the shifted
+slope-and-intercept fit was only 0.003 m. We retain the original
+model choice and failure.
+
+The other tags selected +0.3, 0, −0.2, 0 and −0.1 s in table order
+with 119b omitted. None gained 0.10 m with a slope and intercept.
+A separate decimal-time implementation reproduced minute selections,
+hour checks and later errors. Direct covariance calculations agreed
+with the least-squares fit. One floating-point floor changed one
+nonprimary lookup on 091a, with no change to the medians.
+
+These results disfavor a uniform 11.27 s slip between the search
+click table and the exported pressure on either April tag. Both
+may share the same processing error. We still lack a separate
+synchronization mark connecting S01 coda times to either record.
 
 ## Verification and next observation
 

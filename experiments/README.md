@@ -4275,3 +4275,21 @@ and just S01 and the two S06 files suffice.
 
 Expect original lower bounds of zero, split minima of 5.237 and
 5.417 m, and 15/15 and 33/33 rotations above the 3 m contrast.
+
+For the [within-tag pressure comparison](click-pressure-plan.md)
+also put the S06 v2 files for `sw14_119a`, `sw14_119b`, `sw15_090a`
+and `sw15_090b` in `$D/S06`, each with suffix `prh10.mat`. Use
+the same S429C and 091 files above. The [script](click_pressure.py)
+checks all seven inputs with the existing S06 and S429C hashes.
+Use the same environment from the repository root.
+
+~~~sh
+"$D/clock-env/bin/python" -I experiments/click_pressure.py "$D" --details
+~~~
+
+Expect 328, 202, 296, 266, 274 and 273 common minutes, in order
+119a/b, 090a/b and 091a/b. All six pass the long-shift comparison.
+Details give the minute number, rank in the sorted unique detection
+list (one-based) and signed differences p minus z. The 119b affine
+comparison fails. The chosen +0.4 s gives a later median error of
+0.404 m versus 0.459 m without the shift. No manual selections.
