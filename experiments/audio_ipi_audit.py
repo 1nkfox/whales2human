@@ -6,6 +6,7 @@
     # census of the sw061b non-focal |d| > 0.25 ms views on the sequence join (plan addendum):
     python -I experiments/audio_ipi_audit.py census-sample "$Q/views.csv" "$O/adjudication" "$Q/census"
     python -I experiments/audio_ipi_audit.py census        "$Q/views.csv" "$O/adjudication" "$Q/census"
+    python -I experiments/audio_ipi_audit.py clipping "$Q/views.csv"   # added in review; reads clicks.csv beside it
 
 No audio is read. Outputs stay in the given folder (outside the repository).
 """
@@ -318,8 +319,30 @@ def census(views, first, outdir):
         print(f"  {side}: {est:.1%} (stratum Wilson bounds {lo:.1%}-{hi:.1%})")
 
 
+def clipping(views):
+    """Added in review: share of located clicks flagged as clipped, per tag and role (needs clicks.csv beside views.csv)."""
+    info = {v["key"]: v for v in csv.DictReader(open(views, newline=""))}
+    tally = defaultdict(lambda: [0, 0, set(), set()])   # clicks, clipped, views, views with a clipped click
+    for c in csv.DictReader(open(Path(views).with_name("clicks.csv"), newline="")):
+        v = info.get(c["key"])
+        if v is None or c["clipped"] == "":
+            continue
+        t = tally[(v["source"], v["tag"], v["focal"] or "-")]
+        t[0] += 1
+        t[1] += c["clipped"] == "1"
+        t[2].add(c["key"])
+        if c["clipped"] == "1":
+            t[3].add(c["key"])
+    print("## Clipped clicks (|x| >= 0.995 of full scale or a flat top), located clicks only")
+    print("source tag     focal  clicks  clipped  share   views  with a clipped click")
+    for (src, tag, f), (n, k, vs, vk) in sorted(tally.items()):
+        print(f"{src:6s} {tag:8s} {f:5s} {n:7d} {k:8d} {k / n:6.1%} {len(vs):7d} {len(vk):6d} ({len(vk) / len(vs):.1%})")
+
+
 if __name__ == "__main__":
     cmd, views = sys.argv[1], sys.argv[2]
+    if cmd == "clipping":
+        clipping(views)
     if cmd == "census-sample":
         census_sample(views, sys.argv[3], sys.argv[4])
     elif cmd == "census":

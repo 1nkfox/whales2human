@@ -416,17 +416,23 @@ def table_audit(views, label):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--s04", required=True)
-    ap.add_argument("--s07", required=True)
-    ap.add_argument("--s19a", required=True)
+    ap.add_argument("--s04")
+    ap.add_argument("--s07")
+    ap.add_argument("--s19a")
     ap.add_argument("--out", help="folder for per-view features (keep outside the repository)")
     ap.add_argument("--exploratory", action="store_true")
     ap.add_argument("--skip-verify", action="store_true", help="skip the slow S07 digest")
     ap.add_argument("--self-test", action="store_true", help="synthetic IPI control only, no data needed")
+    ap.add_argument("--s07-join", choices=("checked", "duration", "sequence"), default="checked",
+                    help="post hoc (added in review): 'checked' is the frozen duration join + click check; "
+                         "'duration' keeps every unique duration join; 'sequence' uses the 218-clip sequence "
+                         "join of audio_ipi.sequence_map. Only 'checked' gives the frozen verdict.")
     a = ap.parse_args()
     if a.self_test:
         self_test()
         return
+    if not (a.s04 and a.s07 and a.s19a):
+        ap.error("--s04, --s07 and --s19a are required unless --self-test is given")
 
     n_ok, unknown = verify_s04(a.s04)
     print(f"S04 files verified {n_ok}, not in manifests {unknown}")
@@ -450,7 +456,23 @@ def main():
         v["shift"] = 0.030
     check_ctrl = join_check(ctrl)
     print(f"S07 join check {dict(check)}; control +30 ms {dict(check_ctrl)}")
-    s07 = [v for v in s07 if v["join_ok"]]
+    s07_duration = s07
+    if a.s07_join == "checked":
+        s07 = [v for v in s07 if v["join_ok"]]
+    elif a.s07_join == "duration":
+        print(f"POST HOC · S07 duration join kept without the click check: {len(s07)} views")
+    else:
+        import sys
+        sys.path.insert(0, str(HERE))
+        import audio_ipi   # same folder; builds and length-verifies the 218-clip sequence join
+        seq_keys = {v["key"].split(":clip")[1]: v["key"] for v in audio_ipi.map_s07(a.s07, rows, "sequence")}
+        same = sum(seq_keys.get(v["key"].split(":clip")[1]) == v["key"] for v in s07)
+        print(f"POST HOC · duration joins that agree with the sequence map: {same}/{len(s07)}")
+        s07 = audio_ipi.map_s07(a.s07, rows, "sequence")
+        measure_views(s07)
+        for v in s07:
+            v["shift"] = 0.0
+        print(f"POST HOC · S07 sequence join: {len(s07)} views, click check {dict(join_check(s07))}; all kept")
 
     views = s04 + s07
     for v in views:
@@ -482,10 +504,14 @@ def main():
 
     table_audit(s07, "S07 clips vs S19A")
     table_audit(s04, "S04 audio vs worksheet IPI")
+    if a.s07_join != "checked":
+        print(f"\nPOST HOC · frozen rule applied to the {a.s07_join} join: {frozen_rule(res)}")
 
     if a.exploratory:
         exploratory(views, refs)
         after_score(views, rows, a.s07)
+        review_checks(views, res)
+        shift_sweep(s07_duration)
 
     if a.out:
         out = Path(a.out)
@@ -641,6 +667,92 @@ def after_score(views, rows, s07_folder):
         tags = Counter(v["tag"] for v in vs if v["join_ok"])
         print(f"  {rate} Hz × {ch}: {dict(jc)}; click check {dict(ok)}; +30 ms control {dict(bad)}; "
               f"passing tags {dict(tags)}")
+
+
+# ---------------------------------------------------------------- added in review (post hoc)
+
+def frozen_rule(res):
+    """The plan's pass/fail rule, applied to any set of leave-one-date-out results."""
+    beat_b0 = all(r["A"]["bal"] > r["B0"]["bal"] for r in res.values())
+    beat_b1 = sum(r["A"]["bal"] > r["B1"]["bal"] for r in res.values())
+    abst = [r["A"]["abstain"] for r in res.values()]
+    ece = sum(r["A"]["ece"] <= .10 for r in res.values())
+    if beat_b0 and beat_b1 >= 2 and max(abst) <= .30 and ece >= 2:
+        return "pass"
+    if beat_b1 < 2 or sum(x > .30 for x in abst) >= 2:
+        return "fail"
+    return "inconclusive"
+
+
+def review_checks(views, res):
+    """Requested by review after the score: level only at the tool's abstention, and accuracy per file."""
+    lab = [v for v in views if v["focal"] is not None and v["f1"] is not None and v["f3"] is not None]
+    decide = lambda p: None if ABSTAIN[0] < p < ABSTAIN[1] else int(p >= ABSTAIN[1])
+    print("\n## Added in review · level only (B3) at the same abstention as the tool")
+    for date in sorted(res):
+        tr = [v for v in lab if v["date"] != date]
+        te = [v for v in lab if v["date"] == date]
+        y = [v["focal"] for v in te]
+        m = fit_logistic(features(tr, ("f1",)), np.array([v["focal"] for v in tr], float))
+        pl = predict(m, features(te, ("f1",)))
+        band = scores(y, [decide(p) for p in pl])
+        k = sum(decide(v["p_wearer"]) is None for v in te)
+        keep = set(np.argsort(np.abs(pl - .5))[k:].tolist())
+        same_n = scores(y, [int(p >= .5) if i in keep else None for i, p in enumerate(pl)])
+        print(f"  {date}: tool bal {res[date]['A']['bal']:.3f} (abstain {res[date]['A']['abstain']:.1%}); "
+              f"level, 0.2-0.8 band bal {band['bal']:.3f} (abstain {band['abstain']:.1%}); "
+              f"level, abstaining on its own {k} least certain views bal {same_n['bal']:.3f}")
+    print("\n## Added in review · tool accuracy per file (S04) or recording chunk (S07 REC), decided views")
+    for date in sorted(res):
+        groups = defaultdict(list)
+        for v in (v for v in lab if v["date"] == date):
+            groups[v.get("rec") or v["file"].stem].append(v)
+        line, accs = [], []
+        for g, vs in sorted(groups.items()):
+            d = [v for v in vs if decide(v["p_wearer"]) is not None]
+            ok = sum(decide(v["p_wearer"]) == v["focal"] for v in d)
+            line.append(f"{g} {ok}/{len(d)} of {len(vs)}")
+            if d:
+                accs.append(ok / len(d))
+        print(f"  {date}: {len(groups)} groups, accuracy min {min(accs):.2f} median {np.median(accs):.2f}")
+        print("    " + "; ".join(line))
+    print("\n## Added in review · clipped clicks (at least 2 raw samples >= 0.999 of full scale within 0.5 ms of the peak)")
+    tally = Counter()
+    by_file = defaultdict(list)
+    for v in views:
+        by_file[v["file"]].append(v)
+    for path, group in by_file.items():
+        x, fs = sf.read(path, always_2d=True)
+        h = int(.0005 * fs)
+        for v in group:
+            hit = 0
+            for c in v["cues"]:
+                if c is None:
+                    continue
+                i = int(round(c["time"] * fs))
+                k = int(np.sum(np.abs(x[max(i - h, 0):i + h + 1, 0]) >= 0.999) >= 2)
+                tally[(v["tag"], v["focal"], "clicks")] += 1
+                tally[(v["tag"], v["focal"], "clipped")] += k
+                hit |= k
+            tally[(v["tag"], v["focal"], "views")] += 1
+            tally[(v["tag"], v["focal"], "views_clipped")] += hit
+    for tag, f in sorted({k[:2] for k in tally}, key=str):
+        n, k = tally[(tag, f, "clicks")], tally[(tag, f, "clipped")]
+        nv, kv = tally[(tag, f, "views")], tally[(tag, f, "views_clipped")]
+        print(f"  {tag} focal={f}: clicks {n}, clipped {k} ({k / max(n, 1):.1%}); views {nv}, with one {kv} ({kv / max(nv, 1):.1%})")
+
+
+def shift_sweep(s07):
+    """Added in review: the click check on the duration joins with all marks shifted earlier or later."""
+    print("\n## Added in review · click check with shifted marks (duration joins)")
+    for sh in (-0.030, -0.010, 0.010, 0.030):
+        ctrl = [dict(v) for v in s07]
+        measure_views(ctrl, shift=sh)
+        for v in ctrl:
+            v["shift"] = sh
+        res = join_check(ctrl)
+        foc = Counter(v["focal"] for v in ctrl if v["join_ok"])
+        print(f"  {1000 * sh:+.0f} ms: {dict(res)}; passing by focal flag {dict(sorted(foc.items(), key=str))}")
 
 
 def self_test(seed=1):
