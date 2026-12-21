@@ -37,6 +37,18 @@ class Call:
         return f"{self.rec}/{self.row}"
 
 
+def worksheet(path):
+    sheet = xlrd.open_workbook(str(path)).sheet_by_index(0)
+    for i in range(1, sheet.nrows):
+        n, label, _, _, *ts = sheet.row_values(i)
+        m = np.array([v for v in ts if v != ""])
+        if len(m) != n or np.any(np.diff(m) <= 0):
+            raise ValueError((path.name, i+1))
+        day = DAYS[1] if path.name.startswith("sw140") else DAYS[2]
+        yield Call(day, path.stem, i+1, int(label) if label in (0, 1) else None,
+                   m, m[1]-m[0])
+
+
 def source(root, strict):
     sheets = []
     for name in ("inputs.sha256", "may-audio.sha256"):
@@ -47,15 +59,7 @@ def source(root, strict):
             if f.startswith("S04/") and f.endswith(".xls"):
                 sheets.append(root/f)
     for path in sorted(sheets):
-        sheet = xlrd.open_workbook(str(path)).sheet_by_index(0)
-        for i in range(1, sheet.nrows):
-            n, label, _, _, *ts = sheet.row_values(i)
-            m = np.array([v for v in ts if v != ""])
-            if len(m) != n or np.any(np.diff(m) <= 0):
-                raise ValueError((path.name, i+1))
-            day = DAYS[1] if path.name.startswith("sw140") else DAYS[2]
-            yield Call(day, path.stem, i+1, int(label) if label in (0, 1) else None,
-                       m, m[1]-m[0])
+        yield from worksheet(path)
 
     files = {i: root/"S07"/f"{i}.wav" for i in range(1204, 1423)}
     if hashlib.sha256(b"".join(map(digest, files.values()))).hexdigest() != WAV_DIGEST:
@@ -202,7 +206,7 @@ def logistic(x, y, train):
     return z[~train]@fit.x
 
 
-def classify(calls, details):
+def held_out(calls):
     x = np.array([c.x for c in calls])
     y = np.array([c.focal for c in calls])
     days = np.array([c.day for c in calls])
@@ -212,6 +216,11 @@ def classify(calls, details):
         for j, columns in enumerate(([0, 1, 2, 3], [0, 1, 2, 3, 4], [4], [0, 1, 2, 3, 5])):
             scores[days == day, j] = logistic(x[:, columns], y, days != day)
     bits = np.logaddexp(0, (1-2*y[:, None])*scores)/np.log(2)
+    return x, y, days, scores, bits
+
+
+def classify(calls, details):
+    x, y, days, scores, bits = held_out(calls)
     mistakes = (scores >= 0) != y[:, None]
     gains = []
     print("day n focal | bits level +band band +sham | errors | gain all unclipped")
@@ -402,6 +411,63 @@ def challenge(records, scores):
     print("largest saving", day, rec, row, round(float(saving), 6))
 
 
+def cross_tag(records, root):
+    """Post-review audit. Extra worksheets supply timing keys only, never scores."""
+    left = [c for rec in records if rec.startswith("sw140a") for c in records[rec]]
+    right = [c for rec in records if rec.startswith("sw140b") for c in records[rec]]
+    for line in (HERE/"sensor-shape.sha256").read_text().splitlines():
+        h, name = line.split()
+        if name.startswith("sw140b") and name.endswith(".xls"):
+            path = root/"S04"/name
+            if path.stem in records or digest(path).hex() != h:
+                raise ValueError(name)
+            right.extend(worksheet(path))
+
+    # Each b row has at most one a neighbor here. Thus each component has
+    # one a row, which supplies its key even if several b rows fit.
+    links = defaultdict(list)
+    for b in right:
+        hits = [a for a in left if len(a.marks) == len(b.marks) and
+                max(abs(np.diff(a.marks)-np.diff(b.marks))) <= .002]
+        if hits:
+            a, = hits
+            links[a.key].append(b)
+    scored = {c.key for seq in records.values() for c in seq if c.x}
+    print("cross-tag components", len(links), "edges", sum(map(len, links.values())))
+    print("omission | n bits_saved band_wins pairs returns combined_ms hold_ms")
+
+    def refit(label, omit):
+        # Keep full chronological sequences. Removing a row cannot create a triple.
+        keep = [[c for c in seq if c.key not in omit] for seq in records.values()]
+        calls = [c for seq in keep for c in seq if c.x]
+        x, y, days, scores, bits = held_out(calls)
+        losses = np.mean([bits[days == d].mean(0) for d in DAYS], axis=0)
+        choices = {c.key: s[1] < 0 for c, s in zip(calls, scores, strict=True)}
+        votes = [.5+.5*np.sign((a.focal-b.focal)*(a.x[4]-b.x[4]))
+                 for seq in keep for a, b in pairs(seq)]
+        errors = defaultdict(list)
+        for seq in records.values():
+            for b, a, n in triples(seq, Counter()):
+                if omit.isdisjoint((b.key, a.key, n.key)):
+                    g = b.gap+.25*(a.gap-b.gap)*choices[a.key]
+                    errors[a.day].append(1000*abs(np.array([g, b.gap])-n.gap))
+        mae = np.mean([np.mean(errors[d], axis=0) for d in DAYS], axis=0)
+        print("omit", label, len(x), fmt([losses[0]-losses[1]]), sum(votes), len(votes),
+              sum(map(len, errors.values())), fmt(mae))
+
+    linked = set()
+    for key, others in sorted(links.items()):
+        group = {key, *(c.key for c in others)}
+        if len(group & scored) > 1:
+            raise ValueError(f"Two votes for {key}")
+        print("cluster", key, "scored", len(group & scored), "partners",
+              *(c.key+(" (lookup)" if c.rec not in records else " (excluded)") for c in others))
+        refit(key, group)
+        linked.update(group)
+    refit("all-linked", linked)
+    refit("all-140a", {c.key for c in left})
+
+
 def fmt(v):
     return " ".join(f"{x:.6f}" for x in v)
 
@@ -410,7 +476,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("--details", action="store_true")
-    parser.add_argument("--strict", action="store_true", help="stress-test March linkage")
+    optional = parser.add_mutually_exclusive_group()
+    optional.add_argument("--cross-tag", action="store_true", help="check three omitted May sheets")
+    optional.add_argument("--strict", action="store_true", help="stress-test March linkage")
     args = parser.parse_args()
     records, counts = defaultdict(list), defaultdict(Counter)
     for c in source(args.root, args.strict):
@@ -434,6 +502,8 @@ def main():
         pace(groups, scores, details)
         if drop is None:
             challenge(records, scores)
+    if args.cross_tag:
+        cross_tag(records, args.root)
 
 
 if __name__ == "__main__":
