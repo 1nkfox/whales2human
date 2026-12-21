@@ -102,3 +102,56 @@ rebuilt 26,465 call × donor comparisons and reproduced the means
 and win count. Matching type alone cannot account for this secondary
 result. Related types and the use of repertoire to define clans
 remain possible explanations. The original comparison stands.
+
+## Other target dates in the same archive
+
+[Transfer plan, 1a0cdc8](https://github.com/weals-theater/whales2human/commit/1a0cdc8c38eee4ae2a3834da359ef2549ed695a0)
+· [Independent check](../../experiments/donorpairs_transfer_check.py)
+
+The type exclusion still helps on other targets, **all of which
+have been used as donors before**. This exploratory extension was
+planned after seeing the earlier result. No second archive with
+compatible clan, type, geography and click intervals was established.
+
+We removed all 59 target dates in [#680](https://github.com/DenisSergeevitch/whales2human/pull/680)
+and all 102 dates in this study's original matched donor blocks.
+With 19 dates in both sets, that excludes 142 unique dates as targets.
+Of 1,571 known-type calls on 43 remaining candidate dates with earlier
+same-clan history outside the area, 1,481 on 33 dates survived the minimum
+of 20 calls per target area, year and clan. All found at least one
+earlier outside area-year after removing unknown types and the
+target's own type and requiring 20 per retained donor clan. Earlier
+local data are no longer required. These are 16 cells in 12 areas,
+3 clans, 58 types and 12 reused donor blocks.
+
+Replaying the seeded sampling in #680 shows **33/33 dates and
+1,481/1,481 calls** were sampled as same-clan donors and in the
+pooled arm there. Three of these dates and 328 calls also supplied
+its local comparison. No date from the new targets supplies a
+reference here. These are changed roles within one archive, with
+the same repertoire-derived labels and possible repeated groups.
+
+| Mean loss in bits by date | Same clan | Other clans | Their union |
+| --- | ---: | ---: | ---: |
+| 33 dates, 1992–2013 | 4.779952 | 5.109124 | 5.004397 |
+
+The same clan wins on 25 dates. The .329172-bit gain over other
+clans has a conditional 95% interval of [.017514, .597850] from
+10,000 paired date resamples. It stays positive when omitting one
+date (.288 to .424), one donor block (.206 to .416), or one target
+clan (.092 to .541). Gain over the equal-sized union is .224445.
+An independent calculation using rational probability recurrences
+agrees on all 6,816 comparisons. The transfer clears the planned
+thresholds, though it is smaller than the previous .809 bits.
+Dates within a campaign and repeatedly used donors can make this
+interval too narrow. In an additional **post hoc** check we resampled
+the 16 whole target area-years 10,000 times, keeping equal weights
+per date in each resample. This gives [−.071, .636] bits, including
+zero. The result is sensitive to how uncertainty is counted.
+
+On 22 October 1992 the same-clan library costs 6.263 bits against
+3.550. CSV line 12938 costs 7.3155 extra bits and line 13068 on
+that very date saves 4.4601. Type exclusion uses the completed call
+and clan assignment may itself reflect its repertoire. A genuine
+external test needs independently labelled groups on other recordings.
+No claim about the next action of another animal follows.

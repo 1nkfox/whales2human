@@ -4259,3 +4259,20 @@ Expect 5,755 calls on 44 dates. Other clans, same clan and union
 give 5.324580, 4.515386 and 4.928556 bits, respectively. The second
 program independently builds 26,465 comparisons using probability
 ratios and verifies a .809195 bit gain with 39 winning dates.
+
+### Other target dates in S02
+
+Use the same S02 v2 file, Python and private output directory
+as above. The [transfer plan](donorpairs-transfer-plan.md) pins
+the protocol. Use a fresh output name. Both scripts check the digest.
+
+```sh
+python3 -IB experiments/donorpairs_transfer.py "$F" --details "$D/other-dates.tsv"
+python3 -IB experiments/donorpairs_transfer_check.py "$F" "$D/other-dates.tsv"
+```
+
+Expect 142 dates excluded as targets and 6,816 verified comparisons
+on 1,481 calls over 33 dates. All 33 were also sampled as donors
+in #680. Other, same and union losses are 5.109124, 4.779952 and
+5.004397 bits. The seeded sample replay and date bootstrap use NumPy
+2.5.5. The separate checker needs only the standard library.
