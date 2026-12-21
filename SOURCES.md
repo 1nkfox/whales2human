@@ -159,7 +159,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @Takexito · [#189](https://github.com/DenisSergeevitch/whales2human/pull/189) | [T-189 time precision and S05 scope](theories/failed/identity-reply.md#time-precision-and-ties) | Post hoc review correction. Same [S19A](#s19a-retagged-deployment) and [S05](#s05-birth-encounter) columns as above. End times are recomputed with `math.fsum` and rounded to 1 ns. S05 `SegmentWhale` is used only for an annotation-consistency check, not as speaker identity, following open PR [#159](https://github.com/DenisSergeevitch/whales2human/pull/159). No new external material. No source rows redistributed. |
 | 2026-12-20 | @Takexito · [#403](https://github.com/DenisSergeevitch/whales2human/pull/403) | [T-403 Size and reply](theories/failed/size-reply.md) | Reuse [S19A](#s19a-retagged-deployment) on all 23 tag views (Tag, REC, TsTo, nClicks, ICI1–ICI40, IPI1–IPI40, Focal, codaNUM2018) to rebuild cues, wearer starts, histories and cross-view duplicate flags; `Name`, `Whale` and the prepared pair columns are not used. Reuse only the `Date` column of [S01](#s01-dominica-dialogues) `DominicaCodas.csv`, joined by codaNUM2018, to date each tag. New citation of [S91G](#s91g-pulse-interval-size) for the relation between pulse interval and body length; no data from it. Revised after review: `nClicks` against the 40 stored ICI columns marks incomplete gap vectors, and IPI strings are read exactly on their 1/120 ms (1/125 ms on sw115b, sw133b, sw134a) grid; `Duration` is not used. Second review: a non-reply now needs another S19A coda (any role, same Tag and REC) starting within 30 s after the 3 s horizon, and S19A wearer rows flagged as cross-view duplicates are left out of the wearer IPI. No new data or external material in either revision. No tables redistributed; aggregate counts and row numbers only. |
 | 2026-12-20 | @Takexito · [#297](https://github.com/DenisSergeevitch/whales2human/pull/297) | [T-297](theories/current/pair-range.md) | Reuse [S01](#s01-dominica-dialogues) dialogue rows (REC, nClicks, ICIs, Whale, TsTo) to link codas between same-day tags and fit arrival-time differences. Reuse S01 `DominicaCodas.csv` Date via [S19A](#s19a-retagged-deployment) codaNUM2018, matched on REC, TsTo and nClicks, for recording dates only. Reuse [S06](#s06-depth-and-posture) v2 depth `p` at 10 Hz for 078a, 078c, 090a, 090b, 119a and 119b, and add 091a and 091b from the same archive (checksums in `experiments/pair-range.sha256`), for vertical separation only. No source rows, audio or sensor traces distributed. The post-review single-source fixture in `--selftest` is synthetic and uses no external material. |
-| 2026-12-21 | @Waland2 · [#785](https://github.com/DenisSergeevitch/whales2human/pull/785) | [T-785](theories/failed/duet.md) | Reuse [S82R](#s82r-recording-identifiers) allcodas keys 1–4930 for dates, REC, unit, IDN, count, type and gaps. [S24G](#s24g-identity-cues) motivates separating two rhythms. Use [S19A](#s19a-retagged-deployment) tag, REC, TsTo, roles, focal credits, IDN, type, counts and gaps on [ten views](experiments/README.md#t-785-returning-callers), all 23 for attribution checks. [S06](#s06-depth-and-posture) v2 p and fs give pressure histories. [S01](#s01-dominica-dialogues) dialogue starts repair 061b sections. Checked catalogue and [S28V](#s28v-caribbean-repertoires) headers only for timing availability. For 5R1 use S19A on all tags, [S58B](#s58b-spectral-labels) to check focal name, type and duration, IPI1–5 and [S182C](#s182c-click-spectra) for pulse and spectral ranks. [S785B](#s785b-dominica-roster) checks the roster. S24G supplies equipment groups and count checks. Screened [S785Q](#s785q-reconstructed-labels) for label provenance. [S91G](#s91g-pulse-interval-size) motivates the size alternative. Use [S785P](#s785p-pulse-intervals-across-receivers) Tables I–III and Fig. 4 for nine photo-IDs, including six annual series and two synchronized checks. Use [S785M](#s785m-kaikōura-returns) Table 2.1 and Fig. 2.3 for spans, endpoint and intervening pulse estimates. Check calendar support only in [S785G](#s785g-kaikōura-dates) Fig. 4.3. No source rows included. |
+| 2026-12-21 | @Waland2 · [#785](https://github.com/DenisSergeevitch/whales2human/pull/785) | [T-785](theories/failed/duet.md) | Reuse [S82R](#s82r-recording-identifiers) allcodas keys 1–4930 for dates, REC, unit, IDN, count, type and gaps. [S24G](#s24g-identity-cues) motivates separating two rhythms. Use [S19A](#s19a-retagged-deployment) tag, REC, TsTo, roles, focal credits, IDN, type, counts and gaps on [ten views](experiments/README.md#t-785-returning-callers), all 23 for attribution checks. [S06](#s06-depth-and-posture) v2 p and fs give pressure histories. [S01](#s01-dominica-dialogues) dialogue starts repair 061b sections. Checked catalogue and [S28V](#s28v-caribbean-repertoires) headers only for timing availability. For 5R1 use S19A on all tags, [S58B](#s58b-spectral-labels) to check focal name, type and duration, IPI1–5 and [S182C](#s182c-click-spectra) for pulse and spectral ranks. [S785B](#s785b-dominica-roster) checks the roster. S24G supplies equipment groups and count checks. Screened [S785Q](#s785q-reconstructed-labels) for label provenance. [S91G](#s91g-pulse-interval-size) motivates the size alternative. Use [S785P](#s785p-pulse-intervals-across-receivers) Tables I–III and Fig. 4 for nine photo-IDs, including six annual series and two synchronized checks. Use [S785M](#s785m-kaikōura-returns) Table 2.1 and Fig. 2.3 for spans, endpoint and intervening pulse estimates. Check calendar support only in [S785G](#s785g-kaikōura-dates) Fig. 4.3. For [short returns](theories/failed/duet-recent.md) use the 50 individual S785P Fig. 4 dots, [S785D](#s785d-short-returns) Table 4.1 and Figs. 4.3–4.4. Screened [S785T](#s785t-seasonal-coverage), [S785R](#s785r-photo-coverage) and [S785F](#s785f-mauritius-availability) only. No source rows included. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1122,7 +1122,9 @@ SHA-256 `c739f64d1f1c908c90166eb569dc09192ec901ec35cdbe89acab3332e67c808b`.
 [T-785](theories/failed/duet.md#can-pulses-inside-a-click-identify-a-returning-whale)
 uses Tables I–III and Fig. 4 for coverage, cross-receiver and
 cross-year comparisons and synchronized echolocation click checks.
-Read the annual line centers, excluding the individual recording dots.
+Read annual line centers for the cross-year comparison. Separately,
+[within field years](theories/failed/duet-recent.md#a-shorter-comparison-in-dominica)
+read individual disk centers and check recording counts in Table I.
 
 ## S785M Kaikōura returns
 
@@ -1148,6 +1150,53 @@ All rights reserved. [T-785](theories/failed/duet.md#does-a-recent-reference-hel
 uses the legend and marker positions in Fig. 4.3 to check
 calendar coverage of [S785M](#s785m-kaikōura-returns). Same field
 series. No fitted curves or additional IPI values used.
+
+## S785D Short returns
+
+**Toby Dickson**. [Aerial photogrammetry and size structure analysis of sperm whales (Physeter macrocephalus) at Kaikōura, New Zealand](https://hdl.handle.net/10523/10260).
+University of Otago MSc thesis, April 2020. [Archive](https://ourarchive.otago.ac.nz/esploro/outputs/graduate/Aerial-photogrammetry-and-size-structure-analysis/9926478782901891)
+· [PDF](https://ourarchive.otago.ac.nz/view/delivery/64OTAGO_INST/12396617930001891/13397334580001891)
+SHA-256 `750fbc665793f6f5e9f8ebff0be584c84836a90bc19fed525e4eda22b191ca1c`.
+Otago Marine Mammal Research Group photo-ID and acoustic series.
+Dickson recorded from winter 2018 to summer 2020 and reanalyzed
+earlier recordings by Rhinelander and Dawson, Growcott et al.,
+Miller et al. and Guerra with Miller's PAMGuard plugin. Shares
+earlier observations with [S785M](#s785m-kaikōura-returns).
+[T-785](theories/failed/duet-recent.md) inverts the p. 20 length
+regression on Fig. 4.3 marks, estimates timing from Fig. 4.4
+and checks counts, spans and other whales' pulse endpoints in
+Table 4.1. Only periods from 2014 onward enter recent comparisons.
+No separate reuse license identified. No figures or source tables
+redistributed.
+
+## S785T Seasonal coverage
+
+**Toby Dickson, William Rayment, Marta Guerra and Steve Dawson**.
+[Multi-decadal observations of the size structure of sperm whales at Kaikōura, New Zealand](https://doi.org/10.6084/m9.figshare.15135932.v1),
+2021 Figshare supplement v1, CC BY-NC-ND 4.0. [T-785](theories/failed/duet-recent.md)
+screened the notes, effort table and seasonal size plots (files
+29085182, 29085185, 29085188). No usable individual links across
+recordings there. No measurements used.
+
+## S785R Photo coverage
+
+**Tamlyn Rose Somerford**. [Using photo-ID data to investigate population parameters and social structure of sperm whales visiting Kaikōura](https://ourarchive.otago.ac.nz/esploro/outputs/graduate/Using-photo-ID-data-to-investigate-population/9926480104401891).
+University of Otago MSc thesis, August 2018. Otago photo-ID series.
+PDF SHA-256 `526eee902f21c60cb128814db5e64ca31f63c55d24a4292addac659e92ec75c0`.
+[T-785](theories/failed/duet-recent.md) screened for recording dates
+only. No values used. No separate reuse license identified.
+
+## S785F Mauritius availability
+
+**Maxence Ferrari, Marie Trinh, François Sarano, Véronique Sarano,
+Pascale Giraudet, Axel Preud’homme, René Heuzey and Hervé Glotin**.
+[Age and interpulse interval relation from newborn to adult sperm whale (Physeter macrocephalus) off Mauritius](https://doi.org/10.1038/s41598-024-51194-5),
+2024, article CC BY-NC-ND 4.0. [T-785](theories/failed/duet-recent.md)
+checked attribution methods, supplementary information and access
+terms only. The [archived notice](https://web.archive.org/web/20250209053318/https://sabiod.lis-lab.fr/pub/suppmat_SR2024/)
+reserves the original audiovisual material to Longitude and LIS CIAN
+and requires separate permission from F. Sarano and H. Glotin.
+No recordings or estimates used.
 
 ## Adding credit
 

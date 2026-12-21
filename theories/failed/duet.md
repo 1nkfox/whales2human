@@ -13,6 +13,10 @@ The [pulse test](#can-pulses-inside-a-click-identify-a-returning-whale)
 used fluke identifications. Every tag comparison against the six
 earlier profiles also accepted a wrong name.
 
+[With a recent reference](duet-recent.md) the nearest name was
+right on 17 of 20 New Zealand returns. Only eight were unique
+matches, and six other whales each got a single wrong name.
+
 T-785 · [#785](https://github.com/DenisSergeevitch/whales2human/pull/785)
 · @Waland2 with OpenAI Codex · exploratory reanalysis ·
 [Plan and decisions](../../experiments/duet-plan.md) ·
@@ -469,6 +473,10 @@ histories we could align unambiguously, three span both equipment
 periods, but at most three returning whales have a short comparison
 with any dated alternative. Four were required. Stop before scoring
 rejection. These same-whale matches cannot establish identification.
+
+The [short-return test](duet-recent.md) addresses that missing
+comparison with later seasons, other photo-IDs and individual
+recordings in Dominica. The fixed rule failed on similar rivals.
 
 The [replay](../../experiments/README.md#pulse-verification) distinguishes
 automatic extraction from manual calendar checks. Independent
