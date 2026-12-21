@@ -59,6 +59,37 @@ def count(times, limit):
     return len(later), len({int(t//60) for t in later})
 
 
+def missed(intervals, width):
+    """Maximize the number of disjoint, ordered intervals wholly inside width."""
+    left = best = 0
+    for right, (_, end) in enumerate(intervals):
+        while left <= right and end-intervals[left][0] > width:
+            left += 1
+        best = max(best, right-left+1)
+    return len(intervals)-best
+
+
+def bounds(rows, deep, deeper, trimmed):
+    # First black mark near 19:14 from #180. End 06:19 next day from Table I.
+    available = 1819-(19*60+14)
+    last = deep[-1]//3600
+    groups = [("all", rows), ("deep", deep), ("deeper", deeper)]
+    groups += [("trim_all", [t for t in rows if t//3600 != last]),
+               ("trim_deep", trimmed), ("trim_deeper", [t for t in deeper if t//3600 != last])]
+    for name, values in groups:
+        minutes = defaultdict(list)
+        values = sorted(values)
+        for t in values:
+            minutes[int(t//60)].append(t)
+        # Count a minute as affected even if only one of its marks lies outside.
+        bins = [(v[0], v[-1]) for v in minutes.values()]
+        points = [(t, t) for t in values]
+        for buffer in (0, 15, 30):
+            width = (available+2*buffer)*60
+            print("bound", name, buffer, "missed times", missed(points, width),
+                  "of", len(points), "affected minutes", missed(bins, width), "of", len(bins))
+
+
 def evaluate(tag, rows):
     starts, off = WINDOWS[tag]
     deep = sorted(t for t, z in rows.items() if z is not None and z > 100)
@@ -86,6 +117,8 @@ def evaluate(tag, rows):
             print("buffer", buffer, *(f"{n}/{m}" for n, m in checks))
             if buffer == 15:
                 failures.append(checks[1][1] >= 2)
+    if tag == "sw03_165a":
+        bounds(rows, deep, deeper, trimmed)
     return failures
 
 
