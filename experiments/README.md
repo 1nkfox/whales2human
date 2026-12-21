@@ -4229,3 +4229,22 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## A masked spectral label
+
+[T-745 plan](bridgesound-plan.md) · [Report](../theories/current/bridgesound.md).
+Read [Beguš S03](../SOURCES.md#s03-galapagos-codas) from OSF.
+Set `$F` to `codasp.galapagos.20260423.csv`. Use a fresh file in
+a private directory `$D`. Both programs check the SHA-256 digest.
+Use Python 3.11+ and NumPy (tested with 3.14.6 and 2.5.5).
+
+```sh
+python3 -IB experiments/bridgesound.py "$F" --details "$D/bridgesound.tsv"
+python3 -IB experiments/bridgesound_check.py "$F" "$D/bridgesound.tsv"
+```
+
+Expect 213 training cases and 172 later calls on 11 dates.
+Brier scores are .102714 for nearest neighbors, .091627 with
+outer count and .090257 with order. The exact check verifies
+all three models and 1,152/6,912 equally good or better shuffles
+on the 53 cases with different outer letters.
