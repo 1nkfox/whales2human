@@ -4229,3 +4229,22 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Matching earlier sites for daily rhythm
+
+[T-788 plan](shoreline-plan.md) · [Report](../theories/failed/shoreline.md).
+Set `$F` to [Hersh et al. S02 v2](../SOURCES.md#s02-pacific-codas)
+`pacific_coda_data.csv` from OSF, and `$D` to a fresh private
+directory. Keep both outside the repository. The two programs check
+SHA-256. Use Python 3.11+ and NumPy (tested with 3.14.6 and 2.5.5).
+
+```sh
+python3 -IB experiments/shoreline.py "$F" --details "$D/shoreline.tsv"
+python3 -IB experiments/shoreline_check.py "$F" "$D/shoreline.tsv"
+```
+
+Expect 74 original and 52 matched dates. The independent program
+uses the standard library and verifies the chosen dates, sample
+sizes and all four errors. In order of near, far, more recent and
+all earlier medians, the errors are .037943, .036388, .035238
+and .029544. No coordinates are written.
