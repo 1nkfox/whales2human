@@ -3126,3 +3126,75 @@ check gives 74 complete triples. Expect 76 returns at the stricter
 gap limit and 60 with alternate tags. `--details` prints each source
 line's disposition for A and the prior, A and return lines, predictions
 and errors for each scored case. No manual labels or external model.
+
+## Recipient pitch
+
+[T01 result and exclusions](../theories/failed/recipient-pitch.md) ·
+[frozen plan](recipient-pitch-plan.md) · [follow-up checks](recipient-pitch-checks.md).
+Use the [S01 CSV](#start-with-one-file) and all 12 S06 files from
+[dive forecasts](#dive-forecasts) outside the checkout, preserving original
+bytes. Download them manually from the linked archive. The script verifies
+the launch checksums. Tested with Python 3.12.16, NumPy 2.3.5 and SciPy 1.17.0.
+
+```sh
+D="$HOME/whales2human-inputs"
+python3 -m venv "$D/pitch-env"
+"$D/pitch-env/bin/python" -m pip install numpy==2.3.5 scipy==1.17.0
+mkdir -p "$D/Assayag"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/Assayag/roles.csv"
+"$D/pitch-env/bin/python" -I experiments/recipient_pitch.py "$D" --roles "$D/Assayag/roles.csv" --details
+```
+
+Omit the curl command and `--roles` argument to skip only the
+[S19A label audit](../SOURCES.md#s19a-retagged-deployment). Omit `--details`
+for just the counts and scores. Expect 42 primary events on four dates,
+9/13 vs 16/29 lower endpoints, mean absolute errors 5.810903° (no change),
+6.385559° (history) and 6.146825° (add tempo), 1,788/3,600 shifts at
+least as favorable and 42 unique non-focal matches with the optional input.
+Each detail block gives the S01 line including header, flags, true rotation,
+both forecasts, absolute errors, whether tempo worsened error, and endpoint
+pitches in degrees. The same events can appear in multiple diagnostics.
+
+The earlier [listener depth test](#listener-depth) asks about a 3 m depth
+increase 20 seconds after click five. Here the one-second deadline starts
+at the first arrival. Measure signed pitch change over the next five seconds.
+On 42 cases the 0.239° gain over history falls short of 0.25° and the
+unchanged-pitch forecast still has lower error. For manual checks, the
+trailing medians are −6.516° → −1.232° on S01 row 1304 and
+−9.049° → −16.467° on row 2218.
+
+Keep both orders of the interleaving screen. Applying six-second spacing
+first and removing interleaved openings from the 42 leaves 20 cases
+(4.774° → 4.812°). Removing them before spacing leaves 27 (7.610° → 7.796°).
+Only 18 cases coincide. In the second order row 926 is excluded early,
+so 928 qualifies and blocks 930 just 5.9118 seconds later.
+
+## Return competition
+
+[T02, #420](../theories/failed/return-competition.md) · [Plan](return-competition-plan.md).
+From the repository root use Python 3.12 or 3.14, standard library.
+Read the [S01](../SOURCES.md#s01-dominica-dialogues) and
+[S19A](../SOURCES.md#s19a-retagged-deployment) terms. Both programs
+check the pinned SHA-256 values. Keep inputs outside the repository.
+
+```sh
+D=$(mktemp -d)
+mkdir -p "$D/S01" "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/retag.csv"
+python3 -IB experiments/return_competition_tests.py
+python3 -IB experiments/return_competition.py "$D" > "$D/main.tsv"
+python3 -IB experiments/return_competition_check.py "$D" > "$D/check.tsv"
+wc -l "$D/main.tsv"
+cmp "$D/main.tsv" "$D/check.tsv"
+```
+
+Expect 11 timing boundaries per implementation, a tied-target check
+and 1,428 identical lines. On stderr S01 has 115 short leads and
+D +0.009451343, S +0.004829318 and reference +0.004034187. Verdict
+`retire`. S19A contributes 44 separate rows. TSV fields in order
+are tag, A line, prior A line, B line, next line (header is line 1),
+next A/B/C, projection sign (+1 raises B), count probability, adjusted
+probability, onset lag, lead from click two, pause from A's end, prior
+B's end minus click two, group S/R/W and squared-error gain. Time
+differences are integer nanoseconds. Negative gain marks a worse update.
