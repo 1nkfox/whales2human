@@ -93,3 +93,20 @@ forecasts from source. Preserve misses, implementation corrections and
 failed checks. No tuning on the later dates or search over alternative
 windows. Stop with a failed rule, an explicit gap or a candidate needing
 new encounters.
+
+## Early decision before opening the later scores
+
+[T-800](https://github.com/DenisSergeevitch/whales2human/pull/800) ·
+[First plan](https://github.com/Waland2/whales2human/commit/ef130e5e97b8db6e2f44f4453b5c64be7ebfe37f) ·
+[Frozen scorer](https://github.com/Waland2/whales2human/commit/10d36e42c21d9c20d61e94ed51d360042b662f9d)
+
+The 205 early endpoints (101 A B A and 104 B A A) give 0.358217 vs
+0.370062 date-average squared log error, a loss of 3.307%. All five
+interaction slopes are negative. Four dates improve, yet dropping the
+2 March score changes the overall gain to +3.115%. Some raw predictions
+even go below log(1) on that date. Keep the original scorer for the
+later check, including the unconstrained predictions. I will separately
+report clipping to physically possible angles [0°, 180°] and dropping
+2 March from training as well as evaluation. These diagnostics were
+prompted by the early results and cannot rescue the original forecast.
+No changes to the rule, thresholds or assignment.
