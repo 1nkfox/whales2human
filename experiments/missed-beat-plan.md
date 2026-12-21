@@ -1,0 +1,95 @@
+# When B passes its expected beat, can A predict the next mark?
+
+@khakhulin with OpenAI Codex · 21 December 2026 · T02 · exploratory
+
+**Prediction.** B has gone 1.6 of its own periods without another
+listed search click. If tag A has a click near the empty beat, B will
+more often resume on beat two. A might track a common rhythm. A strong
+rival is that one search train enters both lists with different holes.
+This is a conditional prediction of the next annotation, not of the
+initial delay. No coda interpretation or evidence of silence.
+
+## Before scoring
+
+Use Marques et al. S429C clall.txt from the authors' supplement at
+f35af43, SHA-256
+266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2.
+Unlicensed data, private analysis and aggregate results only.
+I inspected headers, inventory and prior work. #429 found shared
+trains but its immediate timing score excluded long waits. #775 and
+#799 forecast pace and long gaps in blocks. #672 asked about midpoints
+inside codas. #825 concerns Hawaii audio. None supplies the answer here.
+
+- Develop on the six Dominica dates in #429, both directions of all
+  listed pairs, leave a whole date out. Then fit once on Dominica
+  and score the Azores 215 and Norway 241 plus 2005 199a/b/c and 2017
+  182a/b and 186a/b. These last three are extra dates relative to
+  #429's eight, used elsewhere for other questions. No fresh cohort.
+  Take #429 second clocks except 241, where #505 gives 4230 s.
+  Assume S148M recording origins for the extra three as reported by
+  #119 with #148. Test alternate clocks. Include exposure periods,
+  report outside Norway. Use 2019 248a/b (6586 s, #507 correction,
+  S164F) only as two tags on **one animal**. No other pairs.
+- Use distinct timestamps. Require five preceding gaps on B in
+  [0.25,1.5] s and within 20% of their median P. At t = last B
+  plus 1.6 P require no intervening mark through t, a later B
+  timestamp (terminal unknown), finite depth at both ends of the five
+  gaps. Use only A marks available through t minus 100 ms. Require
+  the same five-gap history and depths on A as of last B, with age
+  at most 1.5 A periods. Require evidence A's list extends to the
+  A cutoff, for ascertainment only. No filtering by future regularity.
+  A mark in [0.8,1.2] P after last B is the cue. Score whether the
+  **very next** B mark is in [1.8,2.2] P. It may start earlier or
+  later. Compare all nested forecasts on identical cases.
+- Drop suspected shared histories before the primary fit. In 30 s
+  ending at last B flag any four successive gap matches within 2 ms
+  per gap, first marks within 5 s, both sequences already completed.
+  Also score all cases. The screen may miss copies. Inspect stricter
+  removal of matches anywhere within 30 s either way after scoring.
+  For multiple A candidates average losses per B decision before
+  averaging decisions within date and dates equally.
+- Ridge logistic regression, summed log loss plus 5 times squared
+  standardized slopes, free intercept. Fit scaling on training
+  rows. Compare constant, B history (P, five relative gaps, scatter,
+  recent mark count over 30 s, depth and vertical speed over five
+  gaps), then both histories (add corresponding A features, absolute
+  depth gap, A age in periods, projected A hit under continued pace,
+  A hit one B period *before* last B), then add the actual A cue.
+  Expected positive coefficient. Control replaces it with A marks
+  shifted 10 s into the future, hence observed 10 s earlier.
+- Require 100 test decisions across at least three transfer dates,
+  20 outcomes and 20 cue hits and misses in total. Below that,
+  inconclusive. Require positive transfer slope from training, at
+  least .001 nat saved per decision over both histories on transfer,
+  beat the shifted cue and B alone there, and positive gain over both
+  histories leaving out any test date and in development on average.
+  Report whole-date sign permutations, all exclusions, examples and
+  sensitivity to 1 s extra travel time, 241 clock +.11 s, and printed
+  attachment differences on the three extra dates. No fitted clock
+  tuning. The tag clock is not the listener's arrival time.
+
+## Measurement challenge fixed before scoring
+
+In the same pairs also test the specific alternative of a missing
+mark. Independently of A eligibility above, take each regular B
+history followed by a double gap [1.8,2.2] P. Hide the interior on A.
+Require one unique pair of flanks within 5 s of nominal alignment.
+Match the four marks through last B and four from next B inclusive
+to consecutive A marks on each side, in order with no overlaps.
+Adjacent gaps on the outer flanks must be 0.2–2 s, corresponding
+gaps agree within 2 ms, and delays at the two inner edges within
+5 ms. Does A have exactly one interior mark, within 0.2 P of the
+midpoint? Compare the two adjacent equal-width bands centered at
+0.25 and 0.75 of the gap and repeat the entire matching after
+shifting A by ±120 s. Count double gaps once per target and report
+agreements with multiple A tags. Report also zero and multiple
+interior marks. Use the same-whale control separately. A flanked
+central mark would challenge interpreting every gap as a pause,
+without identifying the emitter. Retrospective only. No attribution
+from matching alone. A second source implementation must check both
+the gaps and scores. Report all outcomes, including no useful signal.
+
+Intended replay from the root using Python and NumPy
+
+    python3 -I experiments/missed_beat.py "$D/clall.txt" --development
+    python3 -I experiments/missed_beat.py "$D/clall.txt"
