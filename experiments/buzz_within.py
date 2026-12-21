@@ -1,4 +1,5 @@
 """T-300. Does within-dive timing carry the small 2019 improvement?"""
+from itertools import product
 from pathlib import Path
 import sys
 
@@ -48,10 +49,41 @@ def compare(out, tracks):
         level.rotate(data.assign(hour=groups.ngroup()))
 
 
+def recency(data, tracks):
+    """Choose one lag per date, keeping A's same five flags on every decision."""
+    lookup = {(a, row): z for a, (_, _, _, flags, rows, _) in tracks.items()
+              for row, z in zip(rows, flags)}
+    flags = np.array([[lookup[r.A, r.cue_row-k] for k in range(5)]
+                      for r in data.itertuples()])
+    np.testing.assert_array_equal(flags[:, 0], data.z)
+    np.testing.assert_array_equal(flags[:, 1:].mean(axis=1), data.older)
+    varied = np.ptp(flags, axis=1) > 0
+    print("varying", varied.sum(), "turns", data.y[varied].sum(), "of", len(data))
+    values = np.column_stack([flags, flags.mean(axis=1)])
+    v = data.base.to_numpy()[:, None] + level.WEIGHT*(values-data.q.to_numpy()[:, None])
+    losses = np.logaddexp(0, v) - v*data.y.to_numpy()[:, None]
+    np.testing.assert_allclose(losses[:, 0], data.cue_loss, rtol=0, atol=1e-12)
+    scores = []
+    for key, g in data.groupby("pair"):
+        row = level.weights(g).to_numpy() @ losses[g.index]
+        scores.append(row)
+        print("lags", key, *row)
+    avg = np.mean(scores, axis=0)
+    print("lags mean", *avg, "B", level.weights(data) @ data.B_only_loss)
+    n = sum(np.mean(combo) <= avg[0]+1e-12 for combo in product(*(s[:5] for s in scores)))
+    print("lag choices as good", n, "of", 5**len(scores))
+    print("omit fraction minus cue", *((np.sum(scores, axis=0)[5]-np.sum(scores, axis=0)[0]
+                                       - s[5]+s[0])/(len(scores)-1) for s in scores))
+
+
 if __name__ == "__main__":
-    modern, _ = ffi.inputs(*map(Path, sys.argv[1:]))
+    modern, early = ffi.inputs(*map(Path, sys.argv[1:]))
     for gap, black in [(3, False), (6.1, True)]:
-        data = ffi.analyze(*modern, gap, black, 0, False)
+        data = pd.concat([ffi.analyze(*src, gap, black, 0, False) for src in (modern, early)],
+                         ignore_index=True)
         for prior in [False, True]:
-            groups = list(ffi.split(data, prior, True))
-            compare(pd.concat([level.forecast(t, v) for t, v in groups[:-1]], ignore_index=True), modern[0])
+            parts = [level.forecast(t, v) for t, v in ffi.split(data, prior, True)]
+            out = pd.concat(parts[:-1], ignore_index=True)
+            compare(out, modern[0])
+            recency(out, modern[0])
+            recency(parts[-1].reset_index(drop=True), early[0])
