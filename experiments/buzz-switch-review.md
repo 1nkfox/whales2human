@@ -33,3 +33,13 @@ remains a measurement sensitivity only.
    and matches. Do not report an empirical power or population bound.
    Rebuild decisive counts separately. No events on both sides leaves
    the biological contrast inconclusive regardless of Brier ordering.
+
+### Denominator check after the recount
+
+The two reconstructions give 2/1,095 covered observations and 0/173
+eligible histories at ≤10 m, short of the review's denominators by
+33 and 11. Count the contributions under the same arithmetic if
+255d's numeric readings were admitted for this diagnostic only.
+Expect 33 and 11. Preserve the exclusion from every pressure result
+even if this accounts for the difference. Otherwise leave the
+discrepancy open. Do not use the suspect pressure in matching.
