@@ -112,6 +112,37 @@ def logits(x, y, test):
     return z[test] @ fit.x
 
 
+def check_episodes(tags, partner, data, losses, text):
+    # Walk every source minute, including the ineligible ones that break a run.
+    positions = {key: i for i, key in enumerate(zip(data.B, data.b_row))}
+    runs = []
+    for b in (partner, "255d"):
+        in_run = False
+        for sample in tags[b]:
+            key = (b, sample.row)
+            if key not in positions:
+                in_run = False
+                continue
+            if not in_run:
+                runs.append([])
+                in_run = True
+            runs[-1].append(positions[key])
+    weights = np.zeros(len(data))
+    for run in runs:
+        weights[run] = 1 / len(run)
+    assert (weights > 0).all()
+    base, cue = np.average(losses, axis=1, weights=weights)
+    print("Equal episodes", len(runs), base, cue, "gain", base - cue)
+    line = next((s for s in text.splitlines() if s.startswith("equal episodes ")), None)
+    if line is None:
+        print("No episode summary to compare in supplied details")
+        return
+    count, *scores = line.split()[2:]
+    assert int(count) == len(runs)
+    np.testing.assert_allclose([float(s.split("=")[1]) for s in scores],
+                               [base, cue, base - cue], atol=1e-7, rtol=0)
+
+
 def third_checks(tags, partner, data, losses):
     anchors = set(data.b_row)
     other = next(name for name in PAIRS[8] if name != partner)
@@ -179,6 +210,7 @@ def check(source, details, earlier, third):
         print(group, f"{sum(y[test])}/{sum(test)}", *loss, "max discrepancy", delta[test].max())
     if third:
         third_checks(tags, third, data, per_row)
+        check_episodes(tags, third, data, per_row, text)
     else:
         print("Equal groups" if earlier else "Equal pairs", *np.mean(losses, axis=0))
 

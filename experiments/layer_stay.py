@@ -212,6 +212,57 @@ def rotations(df):
     return tail
 
 
+def episode_checks(df):
+    """Post hoc, one extra pair at a time. Keep both directions and singletons."""
+    df = df.sort_values(["A", "B", "time"])
+    runs = (df.B.ne(df.B.shift()) | df.time.diff().ne(600)).cumsum()
+    grouped = df.groupby(runs)
+    print("omit each contiguous B run, first and last R rows and remaining gain")
+    for run, rows in grouped:
+        print(rows.B.iloc[0], rows.b_row.iloc[0], rows.b_row.iloc[-1],
+              round(df.loc[runs != run, "gain"].mean(), 8))
+
+    means = grouped[["base", "cue", "gain"]].mean()
+    print("episode B, first row, size, mean gain, equal-episode gain without it")
+    for run, rows in grouped:
+        print(rows.B.iloc[0], rows.b_row.iloc[0], len(rows),
+              round(means.loc[run, "gain"], 8), round(means.gain.drop(run).mean(), 8))
+    for label, table in [("equal episodes", means), ("first only", grouped.first()),
+                         ("last only", grouped.last())]:
+        print(label, len(table), f"base={table.base.mean():.8f}",
+              f"cue={table.cue.mean():.8f}", f"gain={table.gain.mean():.8f}")
+    for b, rows in means.groupby(grouped.B.first()):
+        print("equal episodes on", b, len(rows), "gain", round(rows.gain.mean(), 8))
+
+
+def ascent(tracks, df):
+    """Trace the three previously identified forecasts. No inputs to fitting."""
+    b, d = tracks["255b"], tracks["255d"]
+    focus = df.B.eq("255b") & df.b_row.between(42006, 42008)
+    rows = df[focus].sort_values("time")
+    i = np.flatnonzero(b.row == rows.b_row.iloc[0]).item()
+    j = np.flatnonzero(d.row == rows.a_row.iloc[0]).item()
+    print("255b run gain sum / pair net", rows.gain.sum(), df.gain.sum(),
+          "share", rows.gain.sum() / df.gain.sum())
+    rest = df.loc[~focus, "gain"]
+    print("only this run gets one weight", (rest.sum() + rows.gain.mean()) / (len(rest) + 1))
+
+    def utc(t):
+        return pd.Timestamp(t * 100, unit="ms", tz="UTC").strftime("%H:%M:%S.%f")[:-5]
+
+    print("255b UTC, row, depth m, rise since previous sample m, buzz in minute starting here")
+    for k in range(i-10, i+len(rows)+2):
+        print(utc(b.time[k]), b.row[k], round(b.depth[k], 2),
+              round(b.depth[k-1] - b.depth[k], 2), int(b.buzz[k]))
+    print("255d UTC, row, buzz, center m, 255b row, depth minus center m, scored, check rows")
+    for k in range(j-5, j+len(rows)+2):
+        center = (d.depth[k] + d.depth[k+1]) / 2
+        t = np.searchsorted(b.time, d.time[k+1] + 600)
+        kept = ((df.a_row == d.row[k]) & (df.b_row == b.row[t])).any()
+        print(utc(d.time[k]), d.row[k], int(d.buzz[k]), round(center, 3), b.row[t],
+              round(b.depth[t] - center, 2), kept, b.row[t+1:t+3] if kept else "-")
+
+
 def third_checks(tracks, partner, df, score):
     # A common B boundary may have different target bands for two callers.
     other = next(tag for tag in PAIRS[8] if tag != partner)
@@ -240,11 +291,9 @@ def third_checks(tracks, partner, df, score):
         if not shifted.empty:
             print("original anchor and cue matches",
                   len(df.merge(shifted, on=["b_row", "a_row"], validate="1:1")))
-    runs = (df.B.ne(df.B.shift()) | df.time.diff().ne(600)).cumsum()
-    print("omit each contiguous B run, first and last R rows and remaining gain")
-    for run, rows in df.groupby(runs):
-        print(rows.B.iloc[0], rows.b_row.iloc[0], rows.b_row.iloc[-1],
-              round(df.loc[runs != run, "gain"].mean(), 8))
+    episode_checks(df)
+    if partner == "255b":
+        ascent(tracks, df)
 
 
 def main():
