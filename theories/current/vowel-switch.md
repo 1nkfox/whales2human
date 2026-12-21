@@ -13,8 +13,15 @@ coda. The sign of its fitted effect depends on the covariates. It is
 slightly positive on its own and negative once the model knows whether
 another voice overlapped the wearer's previous coda, which largely carries
 the same signal. This is not evidence of an effect against the prediction.
-Because switches are so rare, the test had only 20% power to detect a
-doubling of the odds. It can neither support nor rule out the idea.
+**No detectable effect: the odds ratio is compatible with roughly 0.5 to
+2.6.** Switches are so rare that only an odds ratio of about 2.5 or more
+would be detected 80% of the time. A doubling would be detected about one
+time in four (23% in 200 simulated replicates). The data can neither
+support nor rule out the idea.
+
+*Earlier version:* "Because switches are so rare, the test had only 20%
+power to detect a doubling of the odds." (That figure came from the
+planned 20 replicates.)
 
 ## The question
 
@@ -150,6 +157,8 @@ overlapped the previous coda. Scoring leaves one date out at a time.
 | Drop 2015-03-02 (sw061b) from training and test, refit | gain −0.00154, coefficient −0.127 | G4 fail |
 | Power: odds × 2 planted when `heard = 1` | supported in 4 of 20 (20%) | |
 | Reverse effect (odds ÷ 2) planted | supported in 0 of 20 | |
+| *Post hoc:* the same power check with 200 replicates | odds × 2 supported in 46 of 200 (23.0%, Wilson 95% 17.7%–29.3%); reverse in 0 of 200 | |
+| *Post hoc:* two-sided Fisher power, 248 vs 250 cases, base 14/250 | 0.20, 0.53, 0.81 and 0.94 at OR 1.5, 2, 2.5 and 3; 80% reached at OR 2.48 | |
 
 The verdict rules require 80% power for "refuted", so the result is
 **inconclusive**. The adjusted coefficient is negative, but see the next
@@ -259,8 +268,13 @@ This checks the calculation on the same data. It is not a replication.
 
 ## What this cannot exclude
 
-- **Power.** Switches are rare (6%), so a real doubling of the odds would
-  be missed four times in five. This is the strongest limitation.
+- **Power.** Switches are rare (6%). The raw odds ratio is 1.16, and its
+  exact 95% interval (0.52 to 2.64) includes both no effect and a
+  doubling. Only an odds ratio of about 2.5 is detectable with 80% power,
+  and a real doubling would be missed about three times in four (23% power
+  in 200 post hoc replicates; the planned 20 gave 20%, Wilson 95% 8%–42%).
+  This is the strongest limitation. *Earlier version:* "a real doubling of
+  the odds would be missed four times in five."
 - **Annotation coverage.** `heard = 0` counts only annotated codas. An
   unannotated other-voice coda in the gap would put a case in the wrong
   group.

@@ -29,6 +29,7 @@ PREV_WIN = Fraction(60)        # previous own coda must end in [t0 - 60, t0]
 HIST = Fraction(120)           # history: rows started in [t0 - 120, t0)
 LAM = 1.0
 SHUFFLES, POWER_REPS, POWER_SHUF = 10000, 20, 500
+POSTHOC_REPS = 200             # post hoc (review): more replicates of the planned power check
 EFFECT = math.log(2.0)
 IDENTITY = "1+1+3"
 VOWELS = ("a", "i")
@@ -407,17 +408,17 @@ def gates(cases, ys, shuffles, rng):
     return res
 
 
-def power(cases, ys, sign, rng):
+def power(cases, ys, sign, rng, reps=POWER_REPS):
     _, p0 = fit_predict(cases, ys, cases, MODELS["M0"])
     mh = mean([c[CUE] for c in cases])
     supported = 0
-    for _ in range(POWER_REPS):
+    for _ in range(reps):
         syn = []
         for c, p in zip(cases, p0):
             z = math.log(p / (1 - p)) + sign * EFFECT * (c[CUE] - mh)
             syn.append(int(rng.random() < sigmoid(z)))
         supported += gates(cases, syn, POWER_SHUF, rng)["supported"]
-    return supported / POWER_REPS, supported
+    return supported / reps, supported
 
 
 def verdict_of(g, pw):
@@ -752,6 +753,52 @@ def coefficient_ladder(cases):
     return out
 
 
+_REJECT = {}
+
+
+def fisher_power(n1, n0, base, ors, alpha=0.05):
+    """Power of a two-sided Fisher exact test at level alpha with n1 cue and
+    n0 no-cue cases, no-cue switch rate `base` and the given odds ratios."""
+    def pmf(n, q):
+        return [math.exp(lchoose(n, k) + k * math.log(q) + (n - k) * math.log(1 - q))
+                for k in range(n + 1)]
+    p0 = pmf(n0, base)
+    j_max = max(j for j, v in enumerate(p0) if v > 1e-12)
+    reject = _REJECT.setdefault((n1, n0, alpha), {})
+    out = {}
+    for orr in ors:
+        od = orr * base / (1 - base)
+        p1 = pmf(n1, od / (1 + od))
+        pw = 0.0
+        for i, u in enumerate(p1):
+            if u < 1e-12:
+                continue
+            for j in range(j_max + 1):
+                if (i, j) not in reject:
+                    reject[(i, j)] = fisher_p(i, n1, j, n0) <= alpha
+                if reject[(i, j)]:
+                    pw += u * p0[j]
+        out[orr] = pw
+    return out
+
+
+def min_detectable_or(n1, n0, base, target=0.8):
+    lo, hi = 1.0, 10.0
+    for _ in range(30):
+        mid = (lo + hi) / 2
+        if fisher_power(n1, n0, base, [mid])[mid] >= target:
+            hi = mid
+        else:
+            lo = mid
+    return hi
+
+
+def wilson(k, n, z=1.96):
+    c = (k + z * z / 2) / (n + z * z)
+    h = z * math.sqrt(k * (n - k) / n + z * z / 4) / (n + z * z)
+    return c - h, c + h
+
+
 def summary(cases, tags, label):
     ys = [c["y"] for c in cases]
     g = gates(cases, ys, 0, random.Random(SEED))
@@ -889,6 +936,17 @@ def main():
     phi = (both * n - n1 * m1) / math.sqrt(n1 * (n - n1) * m1 * (n - m1))
     print(f"prev_ovl: {n1} cases, {both} of them with the cue (phi {phi:.2f}); switches "
           f"{ov[0]}/{ov[1]} with prev_ovl vs {ov[2]}/{ov[3]} without (OR {odds_ratio(*ov):.2f})")
+    fp = fisher_power(t[1], t[3], t[2] / t[3], (1.5, 2.0, 2.5, 3.0))
+    print(f"Detectable effect: two-sided Fisher power at alpha 0.05 with {t[1]} vs {t[3]} cases "
+          f"and base rate {t[2]}/{t[3]}: "
+          + ", ".join(f"OR {k:g} {v:.2f}" for k, v in fp.items())
+          + f"; smallest OR with 80% power {min_detectable_or(t[1], t[3], t[2] / t[3]):.2f}")
+    pw2, n2 = power(cases, ys, +1, random.Random(SEED + 3), POSTHOC_REPS)
+    _, r2 = power(cases, ys, -1, random.Random(SEED + 4), POSTHOC_REPS)
+    print(f"Planned power check with {POSTHOC_REPS} replicates (post hoc; planned run above has "
+          f"{POWER_REPS}): odds x2 supported in {n2} of {POSTHOC_REPS} ({pw2:.1%}, Wilson 95% "
+          f"{wilson(n2, POSTHOC_REPS)[0]:.1%} to {wilson(n2, POSTHOC_REPS)[1]:.1%}); reverse "
+          f"supported in {r2} of {POSTHOC_REPS}")
     print(f"\nVerdict: {verdict}")
     if args.cases:
         with open(args.cases, "w", newline="") as f:
