@@ -70,6 +70,21 @@ One event can appear on multiple tags. W01 keeps the first view of equal-length 
 
 [T-207 · First interval and preceding wearer motion](translator/README.md) reproduces the date splits and conflicting assignments from S19A, S01 and S06. The already scored dates remain exploratory.
 
+## Preceding opening order at B4 (T02)
+
+[Protocol](dominica-order-gap-plan.md) · [Failed forecast and diagnostic appendix](../theories/failed/dominica-order-gap.md) · [S01](../SOURCES.md#s01-dominica-dialogues).
+
+Tested with Python 3.13.13, `numpy==2.5.5` and `scipy==1.18.1`. Set D outside the checkout. From the [licensed Zenodo release](https://doi.org/10.5281/zenodo.10817697) (Sharma et al., Project CETI and DSWP, CC BY 4.0), manually extract only `sperm-whale-dialogues.csv` to `$D/S01`. Use a fresh audit path and run from the repository root.
+
+```sh
+D="$HOME/whale-replay"
+manifest="$PWD/experiments/dominica_order_gap.sha256"
+(cd "$D/S01" && shasum -a 256 -c "$manifest") || exit 1
+python3 -IB experiments/dominica_order_gap.py "$D/S01/sperm-whale-dialogues.csv" "$D/order.npz" && python3 -IB experiments/dominica_order_gap_check.py "$D/S01/sperm-whale-dialogues.csv" "$D/order.npz"
+```
+
+Expect 964 windows with 101 positives. The matched set has 799 with 84 and the ten-date refit has 756 with 81. Equal-date Brier improvements of chronological A over history and sorted A are +0.008536385 and −0.006478525. Verification requires seeing `Independent replay passed`. A zero exit code from the second command alone is insufficient if the first failed. Both read the CSV independently. Keep all data and audit outputs outside git.
+
 ## Dive forecasts
 
 [W02](../discoveries/dive.md) has two levels of reproduction.
