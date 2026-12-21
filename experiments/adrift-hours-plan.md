@@ -102,3 +102,15 @@ much total gain for each baseline and repeat restricting to the
 same recency state. This preserves the number of placements with
 B present. With released encounter intervals this is an offline
 rival, potentially informed by later annotation decisions.
+
+## After reconstructing the intervals
+
+Both calculations agreed. Adding last-five-minute regular
+coverage to the baseline left only .014886 saved and 344/1920
+matched placements at least as favorable. Check whether the
+absence of overlap could depend on choosing UTC hour edges.
+For all 11 slow rows compare with every regular interval on its
+own drifter, regardless of masks and hour. Report minimum gap
+and any change if both types expand by 5 s at each end. Count
+shared keys at all 60 whole-minute origins, without rescoring.
+Report the missing effort condition explicitly.
