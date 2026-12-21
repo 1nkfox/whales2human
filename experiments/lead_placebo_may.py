@@ -4,9 +4,10 @@
 # (t, t+1] in one stratified Cox model, with a cluster bootstrap, the two advance
 # predictions P1 (symmetric within 0.5 s) and P2 (shortage 0.5-1 s after the start), and
 # descriptive tables. Needs xlrd==2.0.2. Plan: experiments/lead-placebo-may-plan.md.
-"""Usage: python3 -I experiments/lead_placebo_may.py DIR   (DIR holds S04/*.xls)"""
+"""Usage: python3 -I experiments/lead_placebo_may.py DIR [--views]   (DIR holds S04/*.xls)
+--views: also read sw140b clips 19, 21, 26 for the duplicate screen only (T-516 rule)."""
 
-__version__ = "1.0"
+__version__ = "1.1"
 
 import bisect
 import collections
@@ -29,19 +30,31 @@ def log(fn, msg):
     print(f"[{fn}] {msg}")
 
 
-def load(d):
-    """Rows of the 27 pinned first-sheet worksheets; exact binary times in 2^-64 s units."""
+# Overlapping sw140b views left out of scoring. T-516 (#516, after review) reads them for the
+# cross-view duplicate screen only; hashes as in experiments/sensor-shape.sha256.
+VIEWS = ("sw140b_Coda_19", "sw140b_Coda_21", "sw140b_Coda_26")
+
+
+def load(d, views=False):
+    """Rows of the 27 pinned first-sheet worksheets; exact binary times in 2^-64 s units.
+    With views, also the three overlapping views, as units 'screen:<stem>' that supply
+    duplicate flags only (the caller keeps them out of intervals and covariates)."""
     import xlrd
     fn = "load"
     L.U = L.SEC = 2 ** 64
     here = os.path.dirname(os.path.abspath(__file__))
     pins = [ln.split() for ln in open(os.path.join(here, "inputs.sha256")) if "  S04/" in ln]
+    if views:
+        extra = {ln.split()[1][:-4]: ln.split()[0]
+                 for ln in open(os.path.join(here, "sensor-shape.sha256"))}
+        pins += [(extra[s], f"S04/{s}.xls") for s in VIEWS]
     rows = []
     for sha, rel in pins:
         path = os.path.join(d, rel)
         if hashlib.sha256(open(path, "rb").read()).hexdigest() != sha:
             sys.exit(f"[{fn}] hash mismatch for {rel}")
         stem = os.path.basename(rel)[:-4]
+        unit = "screen:" + stem if stem in VIEWS else stem
         sh = xlrd.open_workbook(path).sheet_by_index(0)
         sheet = []
         for r in range(1, sh.nrows):
@@ -50,7 +63,7 @@ def load(d):
             if not times or vals[0] == "":
                 continue
             w = L.Row()
-            w.line, w.unit, w.tag = r + 1, stem, stem[:6]
+            w.line, w.unit, w.tag = r + 1, unit, stem[:6]
             w.n, w.focal = int(vals[0]), vals[1]
             clicks = []
             for v in times:
@@ -133,10 +146,11 @@ def ratio_of(col):
     return f
 
 
-def run(d):
+def run(d, views=False):
     fn = "run"
-    rows = load(d)
-    L.flag_duplicates(rows, DATES)
+    allrows = load(d, views)
+    L.flag_duplicates(allrows, DATES)
+    rows = [w for w in allrows if not w.unit.startswith("screen:")]
     ivs, _ = L.build_intervals(rows, DATES)
     by_unit = collections.defaultdict(list)
     for w in rows:
@@ -148,9 +162,15 @@ def run(d):
     b737 = L.fit(s737, 5)
     log(fn, f"gate: intervals {len(ivs)}, events {len(s737)}, O {O:.0f}, E_own {E:.4f}, "
         f"HR {math.exp(b737[0]):.2f}")
-    if not (len(ivs) == 258 and len(s737) == 248 and O == 53 and abs(E - 28.14) <= 0.01):
+    if views:
+        # Post-review sensitivity: the T-516 interval set (244 intervals, 234 starts).
+        if not (len(ivs) == 244 and len(s737) == 234):
+            sys.exit(f"[{fn}] T-516 view-screen counts not reproduced")
+        log(fn, "gate: PASSED (matches the T-516 interval set with the three views)")
+    elif not (len(ivs) == 258 and len(s737) == 248 and O == 53 and abs(E - 28.14) <= 0.01):
         sys.exit(f"[{fn}] reproduction gate FAILED; lead numbers withheld")
-    log(fn, "gate: PASSED (matches #737 May holdout)")
+    else:
+        log(fn, "gate: PASSED (matches #737 May holdout)")
 
     def model(cues, label, cue_units=None, with_boot=True):
         sets = L.risk_sets(ivs, units, cues, cue_units)
@@ -219,6 +239,7 @@ def run(d):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    args = [a for a in sys.argv[1:] if a != "--views"]
+    if len(args) != 1:
         sys.exit(__doc__)
-    run(sys.argv[1])
+    run(args[0], views="--views" in sys.argv)

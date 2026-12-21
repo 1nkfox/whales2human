@@ -63,6 +63,18 @@ Reproduction gate passed: 258 intervals, 248 starts, O 53, E_own 28.14, the #737
 - The shared-click screen removed no cue row on these tags. D2 had too few cases (E_own 2.41 and
   9.02) to read.
 
+**Duplicate-screen sensitivity (added after scoring).** Here we followed #737 and left the
+overlapping sw140b clips 19, 21 and 26 out entirely. [T-516](https://github.com/DenisSergeevitch/whales2human/pull/516)
+instead reads them for the cross-view duplicate screen only, after review. That screen flags
+41 rows instead of 2 and leaves 244 intervals and 234 starts (`--views`). Results:
+
+- #737's heard cue: 51 / 27.54, HR 2.07.
+- Lag/lead: 2.12 vs 1.18, ratio **1.79 (0.86–4.15)**, still inconclusive.
+- P1: 1.35 (0.58–3.77). P2: 1.10, still fails.
+- Profile from −1 s to +1 s: 2.22, 2.07, 0.90 | 1.22, 1.16, 1.10.
+
+No conclusion changes.
+
 ## Lag profile in both collections
 
 | Onset relative to the wearer's start t | S19A O/E_own | May 2018 O/E_own |
