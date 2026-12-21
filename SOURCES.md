@@ -161,6 +161,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @Takexito · [#297](https://github.com/DenisSergeevitch/whales2human/pull/297) | [T-297](theories/current/pair-range.md) | Reuse [S01](#s01-dominica-dialogues) dialogue rows (REC, nClicks, ICIs, Whale, TsTo) to link codas between same-day tags and fit arrival-time differences. Reuse S01 `DominicaCodas.csv` Date via [S19A](#s19a-retagged-deployment) codaNUM2018, matched on REC, TsTo and nClicks, for recording dates only. Reuse [S06](#s06-depth-and-posture) v2 depth `p` at 10 Hz for 078a, 078c, 090a, 090b, 119a and 119b, and add 091a and 091b from the same archive (checksums in `experiments/pair-range.sha256`), for vertical separation only. No source rows, audio or sensor traces distributed. The post-review single-source fixture in `--selftest` is synthetic and uses no external material. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
+| 2026-12-21 | @weals-theater · [#624](https://github.com/DenisSergeevitch/whales2human/pull/624) | [T-624](theories/failed/echo-pace.md) | [S-AZORES-ECHO](#s-azores-echo-surface-returns-and-pressure) · Join last prey and bottom knots to one click later and score interval forecasts. |
 
 ## S01 Dominica dialogues
 
@@ -1081,6 +1082,23 @@ The snapshot's [MIT file](https://github.com/neurogen-dev/whale-coda-translator/
 **Jonathan C. D. Gordon**. Evaluation of a method for determining the length of sperm whales (*Physeter catodon*) from their vocalizations. *Journal of Zoology* 224(2): 301–314 (1991). [doi:10.1111/j.1469-7998.1991.tb04807.x](https://doi.org/10.1111/j.1469-7998.1991.tb04807.x). Publisher copyright; metadata checked through Crossref. No data, figures or text reused.
 
 [T-403](theories/failed/size-reply.md) in [#403](https://github.com/DenisSergeevitch/whales2human/pull/403) cites the paper only for the premise that the interval between pulses within one click grows with head and body length, so that a larger IPI on the same tag is read as a larger animal. The size thresholds and every number in the test come from the S19A IPI columns, not from this paper.
+
+## S-AZORES-ECHO Surface returns and pressure
+
+**Pernille Tønnesen** (2020). [The long-range echo scene of the sperm
+whale biosonar](https://doi.org/10.5061/dryad.tqjq2bvwg), Dryad v1,
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+[Zenodo archive](https://zenodo.org/records/3981161).
+**Pernille Tønnesen, Cláudia Oliveira, Mark Johnson and Peter Teglberg
+Madsen**, [field collection and analysis](https://doi.org/10.1098/rsbl.2020.0134),
+Biology Letters (2020). Reuse the deployment sw17_196a and source ID from
+[#444](https://github.com/DenisSergeevitch/whales2human/pull/444)
+and [#503](https://github.com/DenisSergeevitch/whales2human/pull/503).
+[T-624](theories/failed/echo-pace.md) uses the two original
+[checksummed files](experiments/echo-pace-plan.md) for cleaned click
+times, potential prey and bottom echo tracks and depth at 25 Hz.
+Timing joins, forecasts and controls are ours. No recordings or
+original data files redistributed.
 
 ## Adding credit
 
