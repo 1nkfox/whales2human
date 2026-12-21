@@ -199,7 +199,8 @@ def report(rows, width=500, retain_all=False, last="end", extra=0):
             assert len(labels) == late["n"] and len(set(labels)) <= late["k"]
             digest.update((name + " " + ",".join(map(str, labels)) + "\n").encode("ascii"))
             results.append(result)
-        out["late_witness"] = dict(
+        exact = sum(x["E"] for x in results)
+        out["late_witness"] = dict(exact_E=str(exact),
             C=sum(x["C"] for x in results), E=sum(x["E"] for x in results),
             minimum_counts=Counter(x["minimum"] for x in results),
             sha256=digest.hexdigest())

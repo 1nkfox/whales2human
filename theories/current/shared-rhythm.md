@@ -58,3 +58,7 @@ In the [delayed-start test](../failed/recipient-clock.md), much of
 the peak also appeared at the same time since B last started. Adding
 A's actual ending worsened forecasts on all three later dates. Test
 a change of pace where the two schedules diverge.
+
+## How much of a co-onset excess needs specific caller labels?
+
+On the selected S01 recordings used in [#1002](https://github.com/DenisSergeevitch/whales2human/pull/1002), [bounds over all relabelings](../../experiments/co-onset-limits.md) preserve a pooled half-second excess above the independent shift mean if overlapping codas must have different labels and the number of labels stays limited. The trend across halves can reverse. To distinguish common activity from a response, identify callers independently and forecast the next mark against both callers' recent timing.

@@ -4229,3 +4229,7 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## T02 · Near starts under reassignment
+
+[Result and replay](co-onset-limits.md) · [Plan and sensitivity](co-onset-plan.md). On the retained starts from [#1002](https://github.com/DenisSergeevitch/whales2human/pull/1002), measured overlaps and a cap on local labels suffice to force a pooled excess over the half-second shift mean in each half. The early-to-late contrast can reverse.
