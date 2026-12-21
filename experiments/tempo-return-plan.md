@@ -64,3 +64,23 @@ and typical rates, unlike #312's two-second test of peak changes.
   `python -I experiments/tempo_return.py ../feed.zip ../Supplement_data.csv --rows`.
   Print all case keys, guesses, losses, missing outcomes, exclusion counts,
   date and recipient summaries. No animal identities inferred from timing.
+
+## After scoring, 21 December 2026
+
+The rule is retired. Frozen scorer 37fcde35 gave 31 and 74 returns.
+Own / context / full log losses were 1.72469 / 1.75559 / 2.11317 and
+3.03698 / 3.27881 / 3.26968. Rotations matched or beat the last scores
+94/108 and 260/384 times. Hindsight shortening could help, but all
+54 predictions on 186b tied across models. Scored B depths do not
+overlap between dates (88-542 vs 705-1836 m).
+
+Keep the decision and all earlier scores. Diagnose the ties on these
+same rows. Count forecasts fixed at a clipping limit even if A could
+take any rate in its scored range on that tag. Give the smallest
+possible error for that entire range allowing a separate ideal rate
+per target. Compare with simply repeating the training mean log wait.
+As a sensitivity, limit A and B depths separately to the corresponding
+training ranges before calculating squares and the depth gap. Change
+no coefficients. This is a check of extrapolation, never a new forecast
+claim. In the independent recount also check timing against approximate
+track distances where uniquely linked, and report any missing matches.
