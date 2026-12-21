@@ -378,6 +378,20 @@ def report_lodo(name, cases):
 
 
 # ---------- synthetic self-tests of the post hoc review fixes ----------
+def decide(dates_ok, n_ov, gain, mh_tag, folds, p, dgain, dfolds):
+    """Frozen-plan verdict. p is None when the shuffle null was not run; an unknown p
+    never satisfies the shuffle gate, so it cannot give "supported" (post hoc fix,
+    review of #416)."""
+    if dates_ok < 2 or n_ov < 20:
+        return "evidence gap"
+    if gain <= 0 or mh_tag <= 0:
+        return "fails"
+    if (sum(f[3] > 0 for f in folds) * 2 > len(folds) and all(f[4] > 0 for f in folds)
+            and p is not None and p <= 0.05 and dgain > 0 and all(f[4] > 0 for f in dfolds)):
+        return "supported"
+    return "inconclusive"
+
+
 def mk(row, role, start, gaps, ipi=3.0, n=None):
     n = len(gaps) + 1 if n is None else n
     q = None if ipi is None else Fraction(str(ipi))
@@ -466,9 +480,18 @@ def self_test():
               ICI9="0.4", ICI40="6.95")
     assert gaps_of(pr, 5) == [0.1, 0.2] and first_positive(pr, 5) == [0.1, 0.2, 0.3, 0.4]
     assert first_positive(pr, 7) is None and first_positive(dict(pr, ICI40="NaN"), 6) is None
+    # verdict gate: every other condition passes; only the shuffle p decides
+    fo = [(0, 0, 0, 0.01, 0.5)] * 5
+    good = (3, 40, 0.01, 0.1, fo)
+    assert decide(*good, 0.01, 0.01, fo) == "supported"
+    assert decide(*good, 0.17, 0.01, fo) == "inconclusive"
+    assert decide(*good, None, 0.01, fo) == "inconclusive", "skipped shuffle gave supported"
+    assert decide(1, 40, 0.01, 0.1, fo, None, 0.01, fo) == "evidence gap"
+    assert decide(3, 40, -0.01, 0.1, fo, None, 0.01, fo) == "fails"
     print("checker self-test passed: incomplete gap vectors, wearer running into the cue, "
           "exact IPI band edges, 30 s coverage rule, stored 0 gaps, 10 s end bound "
-          "(and the earlier unbounded rule), first-positive-gap sensitivity")
+          "(and the earlier unbounded rule), first-positive-gap sensitivity, "
+          "skipped shuffle never supported")
 
 
 def main():
@@ -578,22 +601,14 @@ def main():
         p = hits / a.shuffles
         print(f"\nshuffle null: {hits}/{a.shuffles} >= observed, p = {p:.6f}")
     else:
-        p = 0.0
-        print("\nshuffle null: not run (--shuffles 0); p treated as 0 for the verdict")
+        p = None
+        print("\nshuffle null: not run (--shuffles 0); p unknown, so supported is not possible")
 
     dates_ok = sum(1 for d in DEV
                    if sum(c["ov"] for c in known if c["date"] == d) >= 5
                    and sum(1 - c["ov"] for c in known if c["date"] == d) >= 5)
     n_ov = sum(c["ov"] for c in known)
-    if dates_ok < 2 or n_ov < 20:
-        verdict = "evidence gap"
-    elif gain <= 0 or mh_tag <= 0:
-        verdict = "fails"
-    elif (sum(f[3] > 0 for f in folds) * 2 > len(folds) and all(f[4] > 0 for f in folds)
-          and p <= 0.05 and dgain > 0 and all(f[4] > 0 for f in dfolds)):
-        verdict = "supported"
-    else:
-        verdict = "inconclusive"
+    verdict = decide(dates_ok, n_ov, gain, mh_tag, folds, p, dgain, dfolds)
     print(f"minimum data: {dates_ok} dates with >=5/>=5, {n_ov} overlapped known")
     print(f"VERDICT: {verdict}")
 

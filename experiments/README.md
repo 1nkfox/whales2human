@@ -3072,6 +3072,15 @@ python3 -I experiments/chorus_join_check.py --self-test
 Both self-tests cover the post hoc review fixes (see the
 [revisions](../theories/current/chorus-join.md#post-hoc-revisions-after-review)).
 
+Post hoc fix 7 (code only, after an automated review): with
+`--shuffles 0` the shuffle p is now unknown rather than treated as 0,
+so neither script can print `supported` without the shuffle null. The
+scorer prints `[shuffle skipped: p unknown, so supported is not
+possible]` and the checker prints `shuffle null: not run (--shuffles 0);
+p unknown, so supported is not possible` (earlier version: `p treated
+as 0`). Both self-tests check this. All real-data numbers, case files
+and verdicts below are unchanged byte for byte.
+
 **Current version (post hoc review fixes 1–6 applied).** Fix 6 (post
 hoc, after a contributor note; the bounded rule of the sibling #403)
 ends an incomplete coda at most 10 s after its start (the longest S19A

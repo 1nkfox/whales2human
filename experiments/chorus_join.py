@@ -396,6 +396,9 @@ def mh_date(by_date, dates):
 
 
 def verdict(by_date, dates, res, p, dom):
+    # p is None when the shuffle null was not run: the plan requires shuffle p <= 0.05
+    # for "supported", so an unknown p can never satisfy that gate (post hoc fix, review
+    # of #416).
     ok = [d for d in dates if sum(c["cue"] for c in by_date[d]) >= 5
           and sum(1 - c["cue"] for c in by_date[d]) >= 5]
     if len(ok) < 2 or sum(c["cue"] for d in dates for c in by_date[d]) < 20:
@@ -404,7 +407,8 @@ def verdict(by_date, dates, res, p, dom):
     if g <= 0 or not rd > 0:
         return "fails"
     pos = sum(r["gain"] > 0 for r in res.values())
-    if (pos * 2 > len(res) and all(r["coef"] > 0 for r in res.values()) and p <= 0.05
+    if (pos * 2 > len(res) and all(r["coef"] > 0 for r in res.values())
+            and p is not None and p <= 0.05
             and dom is not None and mean_gain(dom) > 0
             and all(r["coef"] > 0 for r in dom.values())):
         return "supported"
@@ -664,7 +668,7 @@ def analyse(root, nshuf, details, cases_path=None, diag=False, cover_any=False):
     allk = [c for d in dates for c in bd[d]]
     o, s = table(allk)
     print(f"pooled: overlapped {frac(o)}, single {frac(s)}")
-    p = float("nan")
+    p = None
     if nshuf:
         null = shuffle_null(bd, dates, nshuf, SEED)
         p = sum(v >= g for v in null) / nshuf
@@ -692,8 +696,9 @@ def analyse(root, nshuf, details, cases_path=None, diag=False, cover_any=False):
           f"{frac(co)}; overlapped {frac(o)}; tag-stratified MH overlapped - close "
           f"{mh_groups(by_tag(cl).values()):+.9f}")
     print(f"  overlapped cases with an unknown IPI (cue or partner): {sum(c['unk_ipi'] for c in o)}/{len(o)}")
-    v = verdict(bd, dates, res, p if nshuf else 0.0, dres)
-    print(f"\nVERDICT (development): {v}" + ("" if nshuf else " [shuffle skipped: p treated as 0]"))
+    v = verdict(bd, dates, res, p, dres)
+    print(f"\nVERDICT (development): {v}"
+          + ("" if nshuf else " [shuffle skipped: p unknown, so supported is not possible]"))
     lk = known(later)
     if lk:
         X0, X1, y = mats(allk)
@@ -920,6 +925,8 @@ def self_test():
         dom = lodo(bd, ds[1:])
         got = verdict(bd, ds, res, p, dom)
         assert got == want, (sign, got)
+        # 11. A skipped shuffle (p unknown) can never give "supported".
+        assert verdict(bd, ds, res, None, dom) == ("inconclusive" if sign == 1 else "fails")
         if sign == 1:
             for d in ds[1:]:
                 for c_ in bd[d]:
@@ -928,7 +935,7 @@ def self_test():
     print("self-test passed: selection path, look-ahead, partner screens, wearer rules, "
           "duplicates, coverage, features, incomplete gap vectors, wearer running into the cue, "
           "exact IPI band edges, 30 s coverage rule, stored 0 gaps, 10 s end bound (and the earlier "
-          "unbounded rule), Duration-end sensitivity, first-positive-gap sensitivity, verdict direction")
+          "unbounded rule), Duration-end sensitivity, first-positive-gap sensitivity, verdict direction, skipped shuffle never supported")
 
 
 def main():
