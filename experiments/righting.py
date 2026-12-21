@@ -13,7 +13,7 @@ from scipy.io import loadmat
 PINS = Path(__file__).with_suffix('.sha256')
 RELEASE = {'sw114b': 23390, 'sw119b': 31620, 'sw078a': 35600,
            'sw085a': 34260, 'sw090b': 32485}
-Event = namedtuple('Event', 'tag name rows tick cue ahead prior agrees level')
+Event = namedtuple('Event', 'tag name rows tick cue ahead prior agrees level active')
 Call = namedtuple('Call', 'line role focal time gap')
 
 
@@ -112,6 +112,7 @@ def cases(files, stats):
             candidates.append((j, c.line, a, c))
 
         next_tick = 0
+        kept = 0
         for j, _, a, c in sorted(candidates):
             if j < next_tick:
                 stats['overlap'] += 1
@@ -122,12 +123,16 @@ def cases(files, stats):
             context = [*gaps, activity[True], activity[False]]
             now, y = timed(j)
             back, y0 = timed(j-look[3])
+            active = any(q.focal and c.time-1 <= q.time <= D(j)/fs for q in calls)
+            kept += 1
             yield Event(tag, name, (a.line, c.line), j, abs(gaps[1]-gaps[0]),
                         (now+context, y), (back+context, y0),
-                        confirmed(a) and confirmed(c), max(abs(pitch[j:j+horizon+1])) <= 60)
+                        confirmed(a) and confirmed(c), max(abs(pitch[j:j+horizon+1])) <= 60, active)
+        print('panel', tag, name, 'nonfocal', sum(not c.focal for c in calls),
+              'post-screen', len(candidates), 'kept', kept)
 
 
-def forecast(X, y, wearers):
+def forecast(X, y, wearers, penalty=10):
     pred = np.zeros_like(y)
     slopes = {}
     for name in sorted(set(wearers)):
@@ -137,14 +142,15 @@ def forecast(X, y, wearers):
         z = (X-x.mean(axis=0))/np.where(sd > 1e-12, sd, 1)
         train = z[~held]
         mu = y[~held].mean()
-        beta = np.linalg.solve(train.T @ train + 10*np.eye(X.shape[1]),
+        beta = np.linalg.solve(train.T @ train + penalty*np.eye(X.shape[1]),
                                train.T @ (y[~held]-mu))
         pred[held] = mu + z[held] @ beta
         slopes[name] = float(beta[-1])
     return pred, slopes
 
 
-def evaluate(events, label, *, prior=False, full=False, details=False):
+def evaluate(events, label, *, prior=False, full=False, details=False,
+             reduced=False, penalty=10, swap=False):
     owners = np.array([e.name for e in events])
     tags = np.array([e.tag for e in events])
     if len(set(owners)) < 2:
@@ -153,8 +159,13 @@ def evaluate(events, label, *, prior=False, full=False, details=False):
     groups = [np.flatnonzero(tags == tag) for tag in sorted(set(tags))]
     X, y = map(np.array, zip(*(e.prior if prior else e.ahead for e in events)))
     cue = np.array([e.cue for e in events])
-    base, _ = forecast(X, y, owners)
-    extra, slopes = forecast(np.column_stack([X, cue]), y, owners)
+    if swap:
+        for g in groups:
+            cue[g] = abs(X[g, 7] - np.roll(X[g, 6], 1))
+    if reduced:
+        X = X[:, :2]
+    base, _ = forecast(X, y, owners, penalty)
+    extra, slopes = forecast(np.column_stack([X, cue]), y, owners, penalty)
     errors = (np.column_stack([np.zeros_like(y), base, extra])-y[:, None])**2
     by_date = np.array([errors[g].mean(axis=0) for g in groups])
     mse = by_date.mean(axis=0)
@@ -165,6 +176,12 @@ def evaluate(events, label, *, prior=False, full=False, details=False):
         for g, scores in zip(groups, by_date):
             e = events[g[0]]
             print(e.tag, e.name, len(g), *scores.round(6), 'slope', round(slopes[e.name], 6))
+        means = [np.mean([score for score, g in zip(by_date, groups) if owners[g[0]] == name],
+                         axis=0) for name in sorted(set(owners))]
+        print('equal wearers, equal dates within wearer', *np.mean(means, axis=0).round(6))
+        for i in (np.argmin(errors[:, 1]-errors[:, 2]), np.argmax(errors[:, 1]-errors[:, 2])):
+            print('extreme', events[i].tag, *events[i].rows,
+                  *np.array([events[i].cue, y[i], base[i], extra[i]]).round(6))
         if details:
             for e, target, a, b in zip(events, y, base, extra):
                 print('row', e.tag, *e.rows, e.tick, int(e.agrees), int(e.level),
@@ -195,3 +212,17 @@ if __name__ == '__main__':
     evaluate([r for r in rows if r.level], 'moderate pitch through follow-up')
     for tag in sorted(set(r.tag for r in rows)):
         evaluate([r for r in rows if r.tag != tag], 'without '+tag)
+
+    print('post hoc')
+    evaluate(rows, 'bank and prior change', reduced=True)
+    evaluate(rows, 'penalty 100', penalty=100)
+    evaluate(rows, 'previous gap shifted', swap=True)
+    evaluate([r for r in rows if not r.active], 'no recent focal start')
+    for name in sorted(set(r.name for r in rows)):
+        evaluate([r for r in rows if r.name != name], 'omit wearer '+name)
+    used, disjoint = set(), []
+    for e in rows:
+        if not used.intersection(e.rows):
+            used.update(e.rows)
+            disjoint.append(e)
+    evaluate(disjoint, 'disjoint series')

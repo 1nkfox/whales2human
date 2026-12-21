@@ -4229,3 +4229,23 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Righting
+
+[T-666](../theories/failed/righting.md) · [Plan](righting-plan.md) ·
+[Further checks](righting-checks.md) · [Checksums](righting.sha256).
+Under `$D` put the [S19A](../SOURCES.md#s19a-retagged-deployment)
+table as `S19A/roles.csv`, the [S01](../SOURCES.md#s01-dominica-dialogues)
+dialogues and ten [S06](../SOURCES.md#s06-depth-and-posture) v2 files
+as listed. Use Python 3.11+, NumPy and SciPy. No manual scoring.
+
+~~~sh
+python3 -I experiments/righting.py "$D" --details
+~~~
+
+Expect 344 trials, six dates, four wearer groups. Date-mean squared
+errors are 56.145596 for zero change, 66.192893 for the baseline and
+57.417322 with the cue. One of 499 shifts matches or improves on the
+cue error. Detail lines give tag, two S19A row numbers (header 1),
+zero-based sensor sample, role agreement and moderate pitch flags,
+cue, observed righting, baseline forecast and augmented forecast.
