@@ -252,7 +252,7 @@ def check(root, log_file, full, changes=False):
         events = list(rejoin(root, tags, events, ids, separated))
     if set(cases) != {(t, i) for t, i, *_ in events} or len(cases) != len(events):
         raise ValueError("Selected rows disagree")
-    diffs = []
+    diffs, day_errors = [], defaultdict(list)
     for tag in tags:
         train = [e for e in events if e[0] in DEV and e[0] != tag]
         size = Counter(e[0] for e in train)
@@ -269,6 +269,7 @@ def check(root, log_file, full, changes=False):
                 h = np.dot([1, *x], beta)
                 change = (before-after)*log(1.25)
                 gain = change*(2*(obs-h)-change)
+                day_errors[t].append(((obs-h)**2, (obs-h-change)**2))
                 diffs.append(np.subtract([before, after, obs, h, h+change, gain], cases[t, i]))
     err = np.max(np.abs(diffs), axis=0)
     if not np.isfinite(err).all() or max(err) > 1e-8:
@@ -276,10 +277,14 @@ def check(root, log_file, full, changes=False):
     print(len(events), "cases verified, maximum absolute discrepancies", err)
     if changes:
         for views in ([DEV, LATER, ["103a"]] if full else [DEV]):
+            daily = [np.mean(day_errors[t], axis=0) for t in views if t in day_errors]
+            print(views[0], "reconstructed H and update", *np.mean(daily, axis=0))
             kept = defaultdict(list)
             for (tag, row), values in cases.items():
                 if tag in views and row in separated:
                     kept[tag].append(values[-1])
+            for tag, scores in sorted(kept.items()):
+                print(tag, "separated", len(scores), np.mean(scores))
             print(views[0], "separated pairs", sum(map(len, kept.values())), "dates", len(kept),
                   "saving", np.mean([np.mean(v) for v in kept.values()]) if kept else "NA")
         return

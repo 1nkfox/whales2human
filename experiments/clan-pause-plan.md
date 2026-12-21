@@ -333,3 +333,10 @@ As above, require lower fourth-click error in each new unit for
 consistency, with dates equally weighted. No movement data or order
 inferred from these rows. This supplementary check cannot change
 either movement verdict.
+
+[Additional check](https://github.com/Waland2/whales2human/commit/29d9a7248b78e95094db252320bca1b1bebe2ae9)
+gave .088022 → .039861 on H and .058048 → .009277 on X.
+All three dates improved. One H call lacked a qualifying opening.
+I reproduced the six unit means separately with inverse unit-date
+weights. The workbook contains no caller-specific order. Stop here.
+[Results and limits](../theories/failed/clan-pause.md#does-a-change-between-calls-help).

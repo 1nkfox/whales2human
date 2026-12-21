@@ -68,23 +68,29 @@ def audit(root):
                         or int(q["Whale"]) != r["Whale"] or float(q["Focal"]) != r["Focal"]
                         or int(q["nClicks"]) != r["nClicks"]):
                     raise ValueError(f"Check S19A match at {k}")
-    if seen != keys.keys() or not timed.keys() <= seen:
+    if seen != keys.keys() or not timed.keys() <= {r["codaNUM2018"] for r in late}:
         raise ValueError("Unmatched keys")
     for group in [early, late]:
         print("EC2 rows, dates, REC", len(group), len({r["Date"] for r in group}),
               len({r["REC"] for r in group}), "nonblank / nonzero",
-              {k: sum(bool(r[k]) for r in group) for k in ("IDN", "Tag", "TsTo", "Whale")},
-              "focal", Counter(r["Focal"] for r in group))
+              {k: sum(bool(r[k]) for r in group) for k in ("Tag", "TsTo", "Whale")},
+              "focal and IDN", Counter((r["Focal"], r["IDN"]) for r in group))
     print("S19A links", len(timed))
 
 
 def transfer(root):
     ref, _ = cp.catalogue(root)
     units, days, clans, _ = ref
+    # Use the named EC2 units from Vachon et al. Table S3.
+    ec2 = {"K", "P", "X", "H", "Y"}
     groups = defaultdict(list)
     for r in workbook(root, "S28V"):
-        if r["Year"] in (2019, 2020) and r["FVUnit"] in ("A", "J", "N", "K"):
-            groups[r["FVUnit"]].append(r)
+        u = r["FVUnit"]
+        if (r["Year"] in (2019, 2020) and u in ("A", "J", "N", "K")
+                or r["Year"] > 2012 and u in ec2):
+            groups[u].append(r)
+    if set(groups) != {"A", "J", "N", "K", "H", "X"}:
+        raise ValueError("Check unit labels")
     scores = defaultdict(list)
     for u, group in sorted(groups.items()):
         rows = [(date(r["Year"], r["Month"], r["Day"]), [r[f"ICI{i}"] for i in (1, 2, 3)])
@@ -92,15 +98,18 @@ def transfer(root):
         day, gaps = map(np.asarray, zip(*rows))
         keep = ~np.isin(days, days[units == u])
         other = tuple(col[keep] for col in ref)
-        clan, = set(clans[units == u])
+        clan = "EC2" if u in ec2 else "EC1"
+        if (u in ("H", "X")) != keep.all() or set(clans[units == u]) - {clan}:
+            raise ValueError("Check historical units and clans")
         p = cp.support(cp.similarities(gaps, other), cp.membership(other))
         err = (p if clan == "EC2" else 1-p)**2
         by_day = [err[day == d].mean(axis=0) for d in np.unique(day)]
         for d, loss in zip(np.unique(day), by_day):
             print(u, d, sum(day == d), *loss)
-        scores[clan].append(np.mean(by_day, axis=0))
+        sample = clan if u in units else "additional EC2"
+        scores[sample].append(np.mean(by_day, axis=0))
         print(u, "used / rows, REC, dates, errors", len(rows), len(group),
-              len({r["REC"] for r in group}), len(by_day), *scores[clan][-1])
+              len({r["REC"] for r in group}), len(by_day), *scores[sample][-1])
     for clan, mses in scores.items():
         print(clan, "unit-balanced error at clicks 3 and 4", *np.mean(mses, axis=0))
 
