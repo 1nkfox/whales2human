@@ -130,6 +130,32 @@ def score(links, **kwargs):
     return metres(envelope(links, **kwargs)) if len(links) >= 2 else None
 
 
+def straight(links):
+    """Post hoc constant-rate sensitivity, rounding residual up to one tick."""
+    pairs = [(b.t-a.t, b.d-a.d) for a, b in combinations(links, 2)]
+
+    def possible(error):
+        low, high = Fraction(-50, PPM), Fraction(50, PPM)
+        for t, d in pairs:
+            if t:
+                low = max(low, Fraction(d-2*error, t))
+                high = min(high, Fraction(d+2*error, t))
+                if low > high:
+                    return False
+            elif abs(d) > 2*error:
+                return False
+        return True
+
+    lo, hi = -1, max(abs(d) for _, d in pairs)
+    while hi-lo > 1:
+        mid = (hi+lo)//2
+        if possible(mid):
+            hi = mid
+        else:
+            lo = mid
+    return 1500*max(0, hi-MS)/SECOND
+
+
 def overlaps(x, y):
     return any(a.marks[0] <= b.marks[-1] and b.marks[0] <= a.marks[-1]
                for a, b in zip(x, y))
@@ -171,6 +197,13 @@ def report(tags, details):
             if details:
                 print("  omit", *drops[-1])
         print("  min, omitted link, new witness", *min(drops))
+        if full[1] != "-":
+            by_label = {x.label: x for x in links}
+            x, y = (by_label[k] for k in full[1].split(" vs "))
+            print("  witness elapsed s, absolute lag change ms",
+                  (y.t-x.t)/SECOND, abs(y.d-x.d)/MS)
+        print("  straight full and same deletion", straight(links),
+              straight([x for x in links if x.label != min(drops)[1]]))
         primary[a[:3]] = min(drops)[0]
         recs = sorted({c.rec for x in links for c in x})
         values = []
