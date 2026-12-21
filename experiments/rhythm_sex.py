@@ -297,6 +297,8 @@ def report(seq, train, details):
         weights = {0, 1} | {(r.y-r.h)/s for r, s in slope.items() if s}
         print("best loss, weight, gated", min((average(seq, lambda r: abs(r.h+w*slope[r]-r.y)), w)
                                               for w in weights if 0 <= w <= 1), gate)
+    print("oracle select at quarter", average(seq, lambda r: min(abs(predictions[r][i]-r.y)
+                                                                 for i in (0, 2))))
     shifts(seq, rhythm)
     if details:
         for r, p in predictions.items():
@@ -305,10 +307,103 @@ def report(seq, train, details):
                   *(f"{x:.8f}" for x in [r.y, *p, *(abs(x-r.y) for x in p)]))
 
 
+# S196T, one selected tag per day. Other tags serve only to screen credits.
+TAGS = {"114b": ("2014-04-24", 5987, "JOCASTA", 23360),
+        "119b": ("2014-04-29", 5759, "TBB", 31590),
+        "061b": ("2015-03-02", 5586, "ATWOOD", 26800),
+        "078c": ("2015-03-19", 6070, "TWEAK", None),
+        "085a": ("2015-03-26", 5151, "FORK", 34230),
+        "090a": ("2015-03-31", 5560, "PINCHY", None)}
+
+
+def tag_sample(d):
+    s = rows(d / "S01/sperm-whale-dialogues.csv",
+             "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2")
+    ref = rows(d / "retag.csv",
+               "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856")
+    lookup = group((r for r in ref if r["Tag"][2:] in TAGS), lambda r: r["Tag"])
+    # Different tags get different temporary IDs only for the duplicate screen.
+    code = {t[:3]: day for t, (day, *_) in TAGS.items()}
+    worn = [Call(k, code[r["REC"][2:5]], r["REC"][:6], gaps(r))
+            for k, r in enumerate(s, 2) if r["REC"][2:5] in code and r["Whale"] == "1"]
+    bad = disputes(worn)
+    out, rejected = [], Counter()
+    for k, r in enumerate(s, 2):
+        rec = r["REC"]
+        tag = rec[2:6]
+        if tag not in TAGS:
+            continue
+        day, i, name, stop = TAGS[tag]
+        role = int(r["Whale"])
+        c = Call(k, day, i if role == 1 else -role, gaps(r), rec, ns(r["TsTo"]))
+        n = 2 if role == 1 else 3  # through B3 or A4
+        same = [a for a in lookup[rec[:6]] if abs(ns(a["TsTo"])-c.t) <= MS
+                and len(gaps(a)) >= n and all(abs(x-y) <= MS for x, y in zip(gaps(a), c.gaps[:n]))]
+        why = None
+        if k in bad:
+            why = "double"
+        elif not c.usable(n):
+            why = "prefix"
+        elif stop and c.times[n] + (1000*MS if role == 1 else 0) >= stop*1000*MS:
+            why = "release"
+        elif len(same) != 1:
+            why = "link"
+        else:
+            a = same[0]
+            if (float(a["Focal"]) != (role == 1) or int(a["IDN"]) != (i if role == 1 else 0)
+                    or (role == 1 and a["Name"] != name) or (int(a["Whale"]) == 1) != (role == 1)
+                    or datetime.strptime(a["Date"].replace("מרץ", "03"), "%d-%m-%Y").date().isoformat() != day):
+                why = "credit"
+        if why:
+            rejected[why] += 1
+        out.append(replace(c, ok=why is None))
+    print("tag rows, blocked as inputs", len(out), dict(rejected))
+    return out
+
+
+def context(d, sample, seq):
+    """Secondary forward comparison using only earlier dates and pre-A movement."""
+    from math import degrees, isfinite
+    from scipy.io import loadmat
+
+    manifest = Path(__file__).with_name("inputs.sha256").read_text(encoding="utf-8")
+    digests = {p: h for h, p in map(str.split, manifest.splitlines())}
+    states = {}
+    for day, block in sorted(group(seq, lambda r: r.a.day).items()):
+        tag = block[0].a.rec[2:6]
+        file = f"S06/sw{day[2:4]}_{tag}prh10.mat"
+        if sha256((d / file).read_bytes()).hexdigest() != digests[file]:
+            raise ValueError(f"Check version of {file}")
+        data = loadmat(d / file, squeeze_me=True, variable_names=["fs", "p", "pitch"])
+        if data["fs"] != 10:
+            raise ValueError("Check sample rate")
+        for r in block:
+            a, b = r.a, r.b
+            j = a.t//(100*MS) - 10
+            if not 54 <= j < min(len(data["p"]), len(data["pitch"])):
+                continue
+            move = []
+            for v, scale in [(data["p"], .2), (data["pitch"], degrees(1)/10)]:
+                level, old = (float(median(v[t-4:t+1])) for t in (j, j-50))
+                move.extend([level*scale, (level-old)*scale])
+            recent = [c for c in sample if c.rec[:6] == a.rec[:6] and 0 < a.t-c.t <= 10000*MS]
+            if all(map(isfinite, move)):
+                states[r] = [b.gaps[0]/(50*MS), b.gaps[1]/(50*MS), r.h/50, (b.t-a.t)/(500*MS),
+                             sum(c.who > 0 for c in recent)/3, sum(c.who < 0 for c in recent)/3, *move]
+    out = []
+    for r, x in states.items():
+        past = [(sum(abs(s-t) for s, t in zip(x, v)), q.b.key, q.y)
+                for q, v in states.items() if q.a.day < r.a.day]
+        if len(past) >= 15:
+            out.append(replace(r, h=median(y for _, _, y in sorted(past)[:15])))
+    print("context missing, too little history, retained", len(seq)-len(states), len(states)-len(out), len(out))
+    return out
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root", type=Path)
     p.add_argument("--historical", action="store_true")
+    p.add_argument("--context", action="store_true")
     p.add_argument("--tags", action="store_true")
     p.add_argument("--details", action="store_true")
     args = p.parse_args()
@@ -327,6 +422,13 @@ def main():
             altered = fit([c for c in train if c.who != i])
             print("omit training whale", i, "U accuracy, decisions changed", accuracy(check, altered),
                   sum(r.same(r.a, altered) != r.same(r.a, fit(train)) for r in turns))
+    if args.tags or args.context:
+        sample = tag_sample(args.root)
+        marker("wearer", [c for c in sample if c.ok and c.who > 0], train, args.details)
+        turns = trials(sample, train, True)
+        report(turns, train, args.details)
+        if args.context:
+            report(context(args.root, sample, turns), train, args.details)
 
 
 if __name__ == "__main__":

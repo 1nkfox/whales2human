@@ -115,3 +115,30 @@ Use the [#535](https://github.com/DenisSergeevitch/whales2human/pull/535)
 first-difference peak diagnostic at 500 ms plus cumulative gaps on
 channel one (±2 ms, above ≥19 of 20 controls displaced ±15…150 ms in
 15 ms steps, and above three times their median). No threshold changes.
+
+## After 2010, before tags
+
+[Historical freeze](https://github.com/Waland2/whales2human/commit/4e6b14eb21d777678a1e3def3216501ba8497f81).
+U .392384 vs span .354637, later F .567626 vs .472331. In 40 historical
+turns the rule missed by 16.064143 ms vs 12.732143 for H and 16.221262
+always. Both predictions fail their own comparisons. Keep them unchanged.
+Check whether even perfect choice between H and the quarter update on
+each trial could save 2 ms. This hindsight bound cannot rescue the rule.
+
+For tags, reject full-train disputes among wearer rows as above. Match
+the same tag within 1 ms on start and each input gap, uniquely, checking
+focal, ID, name and day (REC suffixes can differ between releases).
+For B require a further second before the W02 buffer. Unusable calls
+still block adjacency. Cross-check the dispute screen with just B1–3
+after scoring. These are retrospective source checks.
+
+Add an earlier-date comparison because H lacks movement and group
+activity. Use the nearest 15 scored trials on strictly earlier tag dates
+or abstain. Median third gap, then the same adjustments. Sum absolute
+differences scaled by 50 ms for each B gap and H, 0.5 s for onset delay,
+three for each count of wearer and other starts over the 10 s before A,
+5 m for depth and 10° for pitch, also their 5 s changes. Use trailing
+five-sample medians ending 1 s before A (floor to 10 Hz) from
+[Jacobs et al. S06 v2](../SOURCES.md#s06-depth-and-posture). This
+secondary comparison has no bearing on the primary verdict. No spent
+launch dates or additional fitting of the sex rule.
