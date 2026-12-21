@@ -1,4 +1,4 @@
-# W01 qualification · The clan difference is a coda-length-mix difference
+# W01 qualification · Per-clan length split of the matched ending rows
 
 **Track T-193** · parent [W01](closing.md) · owner @Serouce · [PR #193](https://github.com/DenisSergeevitch/whales2human/pull/193)
 Synthesizes [#46](https://github.com/DenisSergeevitch/whales2human/pull/46) (W01 by
@@ -8,10 +8,11 @@ Pacific length decomposition); related [#93](https://github.com/DenisSergeevitch
 
 ## One sentence
 
-The W01 "dialect-specific" clan difference is mechanistically a **coda-length-mix
-difference**: PALI's entire matched advantage is the ≤11-click counting ceiling
-(it exactly ties peers on ≥12-click codas), while SH carries a genuine — though
-underpowered — long-coda ending signal.
+On the 129 matched cases, the long subset gives **SH 5/9 vs 1.00** and
+**PALI 9/9 vs 9.00**. The SH excess includes **+2** on each of 2007-10-11 and
+2008-09-23 and **−1** on 2013-05-22. Splitting the observed totals by length
+describes these samples. It does not establish what caused the difference
+between clans.
 
 ## Why this matters
 
@@ -38,8 +39,8 @@ meaning claimed. Clan is a constant grouping key, never an outcome.
 
 | Clan | Eligible | Within two | Trivial ≤11 O/n vs E (O−E) | Long ≥12 O/n vs E (O−E) | Verdict |
 | --- | ---: | ---: | ---: | ---: | --- |
-| **PALI** | 152 | 141/142 | 75/75 vs 65.00 (**+10.00**) | 9/9 vs 9.00 (**0.00**) | **ceiling-only** |
-| **SH** | 68 | 42/51 | 8/8 vs 4.83 (+3.17) | 5/9 vs 1.00 (**+4.00**) | genuine long-coda signal |
+| **PALI** | 152 | 141/142 | 75/75 vs 65.00 (**+10.00**) | 9/9 vs 9.00 (**0.00**) | long subset ties peers |
+| **SH** | 68 | 42/51 | 8/8 vs 4.83 (+3.17) | 5/9 vs 1.00 (**+4.00**) | long subset +4.00, underpowered |
 | **RI** | 67 | 46/51 | 17/17 vs 16.00 (+1.00) | 0/1 vs 1.00 (−1.00) | inconclusive (1 long) |
 | REG | 21 | 4/4 | 0/0 | 2/2 vs 1.33 (+0.67) | descriptive |
 | FP | 16 | 14/15 | 2/2 vs 1.00 (+1.00) | 0/1 vs 1.00 (−1.00) | descriptive |
@@ -49,52 +50,52 @@ Each row's trivial + long reproduces the #46 total exactly (PALI 84/84 vs 74.00;
 SH 13/17 vs 5.83; RI 17/18 vs 17.00), and the pooled sum reproduces #184
 (123/129 vs 105.17; trivial +15.17, long +2.67).
 
-### PALI is ceiling-only (decisive)
+### PALI long subset
 
 PALI's long-coda matched set is **9/9 vs 9.00 — an exact tie** on both dates that
 have long matches (2000-08-05: 8/8 vs 8.00; 2000-08-06: 1/1 vs 1.00; both `ESP`).
-Date-bootstrap 95% CI for the long O−E is **[0.00, 0.00]**. PALI's entire +10.00
-advantage comes from the trivial class, concentrated in Galápagos 2013 short codas
-(#46: PALI Galápagos 2013 42/42 vs 32.00). PALI has **no demonstrated long-coda
-ending cue**: where a miss is possible, it does not beat peers.
+Date-bootstrap 95% CI for the long O−E is **[0.00, 0.00]**. PALI's +10.00 matched
+advantage sits in the ≤11-click class. That is a description of this sample, not
+a demonstrated cause of the clan difference.
 
-### SH carries a genuine long-coda signal (suggestive, underpowered)
+### SH long subset
 
-SH's long-coda matched set is 5/9 vs 1.00 (O−E **+4.00**), spread over Ogasawara
-2007–2008 (2007-10-11 +2.00; 2008-09-23 +2.00; 2008-09-25 +1.00; 2007-10-15 0.00)
-and `MID` 2013-05-22 (−1.00). It stays positive after removing the largest date
-(O−E +2.00). The date-bootstrap 95% CI is **[−1.00, +9.00]** — it spans 0, so this
-is **suggestive, not a confirmed effect**: only 9 long matched forecasts on 5
-dates. The frozen gate passes on the point estimate and leave-one-out, but the
-uncertainty forbids a strong claim.
+SH's long-coda matched set is 5/9 vs 1.00 (O−E **+4.00**). The excess includes
+**+2.00** on 2007-10-11, **+2.00** on 2008-09-23, +1.00 on 2008-09-25, 0.00 on
+2007-10-15 and **−1.00** on `MID` 2013-05-22. It stays positive after removing
+the largest date (O−E +2.00). The date-bootstrap 95% CI is **[−1.00, +9.00]**
+and spans 0. Only 9 long matched forecasts on 5 dates are available. The frozen
+gate label is a point-estimate rule; the interval keeps the uncertainty visible.
 
 ## Robustness (descriptive; frozen gates unchanged)
 
 - **Matching sensitivity** (elapsed 50–200 ms, pace 5–20 ms): PALI long O−E stays
   ≈0 at launch tolerances (0.00) and only +0.5…+1.83 at the loosest; SH long stays
-  **+3.5…+6.7**. The PALI≈0 / SH>0 contrast is robust to the matching tolerances.
+  **+3.5…+6.7**. These are the same matched cases under nearby tolerances.
 - **Independent recount** (`w01_clan_ceiling_check.py`, separate implementation)
   agrees on all 26 decisive counts, including the #46 per-clan totals and the #184
   pooled guard.
 
 ## What this changes, and what it does not
 
-- **Qualifies #46's "dialect-specific" label.** The clan difference is largely a
-  repertoire length-mix difference: PALI's advantage is the counting ceiling, not a
-  stronger ending cue. SH is the clan with a genuine long-coda signal. This adds a
-  mechanism to #46's description and extends #184's pooled ceiling finding to clans.
+- **Qualifies #46's "dialect-specific" label with a length split.** On these
+  matched cases, PALI long is 9/9 vs 9.00 and SH long is 5/9 vs 1.00. Splitting
+  the observed totals by length does not establish what caused the difference
+  between clans. A mechanism claim would need clans compared under a common
+  length mix on adequately supported independent encounters.
 - **Does not withdraw W01 or #46.** All launch and #46 counts are reproduced
   exactly. No biological boundary, word, listener response or translation is
   claimed or ruled out.
-- **SH is underpowered.** A confirmed SH long-coda effect needs more independent
-  long-coda encounters with blind annotation ([T03](../theories/current/endings.md)).
+- **SH is underpowered.** The long-coda interval spans 0. More independent
+  long-coda encounters with blind annotation would be needed
+  ([T03](../theories/current/endings.md)).
 
 ## Strongest remaining rivals
 
 Clan is confounded with region, era and annotation convention (#46): PALI's long
 matches are all `ESP` 2000, SH's are Ogasawara 2007–2008 plus one `MID` 2013. The
-length-mix mechanism is descriptive, not a proven biological cause. A reanalysis of
-identical recordings cannot separate these from biology.
+length split is descriptive. A reanalysis of identical recordings cannot separate
+these from biology.
 
 ## Reproduce
 
@@ -107,7 +108,8 @@ python3 -I experiments/w01_clan_ceiling.py --pacific "$D/S02/pacific_coda_data.c
 python3 -I experiments/w01_clan_ceiling_check.py --pacific "$D/S02/pacific_coda_data.csv"
 ```
 
-The first prints `pooled guard PASS`, PALI `ceiling-only` (long 9/9 vs 9.00), SH
-`genuine long-coda signal` (long 5/9 vs 1.00), RI `inconclusive`, and the
-matching-sensitivity grid. The second prints `OK: independent recount agrees on
-every decisive count.`
+The first prints `pooled guard PASS`, PALI long 9/9 vs 9.00, SH long 5/9 vs 1.00,
+RI `inconclusive`, and the matching-sensitivity grid. The frozen script labels
+`ceiling-only` and `genuine long-coda signal` are the pre-registered point-estimate
+rules; they are not a causal claim. The second prints `OK: independent recount
+agrees on every decisive count.`

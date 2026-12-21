@@ -79,3 +79,10 @@ numbers; the gates above are fixed independently.
 - Descriptive robustness: date-bootstrap within clan, matching-tolerance
   sensitivity. No new gate.
 - Inputs outside the checkout; only derived aggregates and scripts committed.
+
+## Review correction (2026-12-21)
+
+The maintainer asked to limit the public summary to the descriptive length split:
+PALI long 9/9 vs 9.00, SH long 5/9 vs 1.00, with the SH date contributions
+(+2, +2, −1). Splitting observed totals by length does not establish the cause
+of the clan difference. Frozen gates and scores are unchanged.
