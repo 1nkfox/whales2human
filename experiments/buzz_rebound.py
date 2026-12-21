@@ -14,12 +14,14 @@ from pathlib import Path
 from statistics import mean, pstdev
 
 SHA = "2b11e1a81e552916a49a3a494ad588dddaa992a8d728b25bd2f1cdc9897b7be5"
-# Recording origins in UTC seconds from #119. Joint windows from #236.
+
+
 def seconds(clock):
     h, m, s = map(int, clock.split(":"))
     return 3600*h + 60*m + s
 
 
+# Recording origins in UTC seconds from #119. Joint windows from #236.
 START = {"sw05_199a": seconds("11:05:47"), "sw05_199b": seconds("12:43:15"),
          "sw05_199c": seconds("14:57:12"), "sw17_182a": seconds("16:55:53"),
          "sw17_182b": seconds("17:17:16"), "sw17_186a": seconds("17:03:51"),
@@ -191,7 +193,8 @@ def report(label, rows, details=False):
         estimates = (c.x[0], r.own, r.context, r.context+c.excess/4)
         errors = [(v-c.y)**2 for v in estimates]
         losses = [x+w*e for x, e in zip(losses, errors)]
-        wins["win" if errors[3] < errors[2] else "loss" if errors[3] > errors[2] else "tie"] += 1
+        delta = errors[2]-errors[3]
+        wins["tie" if abs(delta) < 1e-10 else "win" if delta > 0 else "loss"] += 1
         if details:
             print("case", c.b.key, c.p.key, c.a.key, c.b.start-c.a.end, c.b.offset,
                   c.y, c.excess, *estimates, *errors[2:])
@@ -255,7 +258,6 @@ def checks(rows, marks):
         print("drop one A", min(drops), max(drops))
 
 
-
 # Run bounds in seconds after midnight from #119, including the next day.
 RUNS = {"182": [(80280, 82681), (89640, 92041), (98880, 101299), (106740, 109141)],
         "186": [(101520, 103921), (117120, 119521), (124380, 126799), (131820, 134221)]}
@@ -309,14 +311,37 @@ def shorter(cases):
     return result
 
 
-def direct_check(rows):
+def direct_errors(rows):
     direct = zero = 0
     for w, r in zip(weights(rows), rows):
         error = .75*r.context-r.case.y
         direct += w*(error+recovery(r.case.a.rates)/4)**2
         zero += w*error**2
+    return direct, zero
+
+
+def direct_check(rows):
+    direct, zero = direct_errors(rows)
     print("toward A", direct, "toward zero", zero)
     rotations(rows, direct=True)
+
+
+def direct_gain(rows):
+    context = sum(w*(r.context-r.case.y)**2 for w, r in zip(weights(rows), rows))
+    return context-direct_errors(rows)[0]
+
+
+def influence(rows):
+    for role in ("a", "b"):
+        keys = [getattr(r.case, role).key for r in rows]
+        gains = [(direct_gain([r for r, k in zip(rows, keys) if k != key]), key)
+                 for key in sorted(set(keys))]
+        print("direct drop", role, min(gains), max(gains))
+    fine = [r for r in rows if r.case.p.fine and r.case.a.fine]
+    positive = [r for r in rows if min(r.case.p.rates+r.case.a.rates+r.case.b.rates) > 0]
+    print("fine toward A", direct_errors(fine)[0])
+    report("no zero", positive)
+    print("no zero toward A", direct_errors(positive)[0])
 
 
 def main():
@@ -345,8 +370,10 @@ def main():
             for name, vals in zip(("excess", "raw"), zip(*drops)):
                 print("drop A", name, "best saving", min(vals), max(vals))
             direct_check(rows)
+            influence(rows)
             seven = predict(shorter(train), shorter(cases))
             report("seven", seven)
+            rotations(seven)
             direct_check(seven)
             report("outside runs", [r for r in rows if clear(r.case, day)])
             for shift in (-10000, 10000):
