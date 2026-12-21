@@ -433,12 +433,39 @@ O back to 82. Both ratios stay below one.
 | 1376 earlier start | 1103.3269 / 1103.3269 | +1375 → 1376 | 1.00017 |
 | 1376 later end | 1062.5286 / 1062.4708 | +1376 → 1378 | 1.00040 |
 
-At 83 events the full ratio returns to one after **1134.4805 /
-1134.4100 ms of total extension**, before another event changes.
-All three paths have the same initial E and slope n/L. The narrowest
-range above one is for the earlier start of 1376, just 31.15 / 31.08 ms
-past contact. All these movements are hypothetical and far outside
-the match tolerance.
+### When is one more overlap enough?
+
+The same joined triple starts at 82 overlaps against **82.481643 /
+82.481675 expected**. At 83 overlaps, E can grow by less than
+0.518357 / 0.518325 for the full ratio to exceed one. Each extension
+of h ms exposes 62 other starts in a fixed span of 135693.7594 ms.
+Thus E(h) = E(0) + 62h / 135693.7594 on every path.
+
+| Edge extended | First contact giving 83 just beyond, ms (S01 / S19A) | New event | E at contact | 83 − E |
+|---|---:|---|---:|---:|
+| 1347 end | 303.3930 / 303.3906 | 1347 → 1348 | 82.620 | +0.380 |
+| 1376 end | 1062.5286 / 1062.4708 | 1376 → 1378 | 82.967 | +0.033 |
+| 1376 start | 1103.3269 / 1103.3269 | 1375 → 1376 | 82.986 | +0.014 |
+| 1340 start | 1535.3000 / 1535.3000 | 1339 → 1340 | 83.183 | −0.183 |
+| 1347 start | 2084.6667 / 2084.6667 | 1345 → 1347 | 83.434 | −0.434 |
+| 1340 end | 3310.0754 / 3310.0750 | 1340 → 1341 | 83.994 | −0.994 |
+
+For 1347's earlier start the first net gain comes after the reversal.
+Both edges of 1340 also reach 83 too late. The last two columns agree
+across clocks to the precision shown.
+
+For the three positive margins, the full ratio exceeds one strictly
+between contact and **1134.480530 / 1134.409990 ms of total extension**.
+At that upper endpoint E = 83. Just beyond it the ratio falls below
+one with the same 83 events. The next event boundary on any of those
+paths is at least 1292.5597 ms away from the original edge. The
+narrowest interval above one is for the earlier start of 1376,
+31.15 / 31.08 ms past contact.
+
+At 1134 ms both ratios are above one. At 1134.45 ms the two clocks
+briefly disagree (1.000000168 on S01, 0.999999780 on S19A). At 1135 ms
+both are below one. These hypothetical extensions are far outside the
+match tolerance.
 
 ## Limits
 

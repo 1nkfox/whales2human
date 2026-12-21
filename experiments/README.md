@@ -1564,6 +1564,15 @@ moving group. Ratios use the limit just past contact. Where the full ratio
 rises above one, `full_return_ms` is the total extension to equality and
 `window_ms` is the distance from contact to that point.
 
+For [the first net gain to 83](../theories/current/overlap-boundaries.md#when-is-one-more-overlap-enough),
+use `gain_contact_ms` and `gain_event`. These skip the earlier reversal
+at the start of 1347. `E_initial` plus `delta_E_at_gain` gives
+`E_at_gain`. A positive `margin_83` means 83 exceeds that expectation.
+`equality_83_ms` solves E = 83 on every path. Subtract the contact
+distance to get `to_equality_ms`. A negative value means E already
+passed 83 before the gain. Verify the next boundary with
+`next_after_gain_ms`. Expect three positive margins per table.
+
 ## Overlap without roles
 
 [T-129](../theories/current/role-free.md) · [Plan and checks](role-free-plan.md).

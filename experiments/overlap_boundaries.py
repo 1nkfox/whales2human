@@ -372,9 +372,8 @@ def edge_contacts(s, k, x, others, delta, o, e, rate, cut, full):
         points = ({x[0]-p for t in others.values() for p in (t[0], t[-1])} if left
                   else {t[0]-x[-1] for t in others.values()})
         assert not any(-limit < h <= 0 for h in points)  # O fixed until click order fails
-        hit, following = sorted(h for h in points if h > 0)[:2]
-        assert (x[0]-following >= min(t[0] for t in others.values()) if left
-                else x[-1]+following <= max(t[-1] for t in others.values()))
+        outward = sorted(h for h in points if h > 0)
+        hit, following = outward[:2]
 
         def at(h):
             return events(x[0]-h, x[-1]) if left else events(x[0], x[-1]+h)
@@ -386,6 +385,16 @@ def edge_contacts(s, k, x, others, delta, o, e, rate, cut, full):
         # At the new count the full ratio can return to one before the next event.
         back = (post-e)/rate
         returns = h < back < following
+        # A reversal can precede the first net gain (earlier start of 1347).
+        gain, stop = next((a, b) for a, b in pairwise(outward)
+                          if fixed + len(at((a+b)/2)) == o+1)
+        assert (x[0]-stop >= min(t[0] for t in others.values()) if left
+                else x[-1]+stop <= max(t[-1] for t in others.values()))
+        gained = set(at((gain+stop)/2)) - set(at(gain))
+        assert fixed + len(at(gain)) == o and len(gained) == 1
+        growth = rate * Fraction(gain)
+        limit83 = (o+1-e)/rate
+        assert o == 82 and limit83 < stop
         yield dict(table=s, group=k, edge=side, delta_end_ms=float(delta),
                    duration_ms=float(x[-1]-x[0]), O=o, interval_cut_ms=float(cut),
                    order_limit_ms=float(limit), cut_reachable=cut < limit,
@@ -394,7 +403,12 @@ def edge_contacts(s, k, x, others, delta, o, e, rate, cut, full):
                    R_interval_beyond=float(post/(o+rate*(cut+h))),
                    R_full_beyond=float(post/(e+rate*h)),
                    full_return_ms=float(back) if returns else None,
-                   window_ms=float(back-h) if returns else None)
+                   window_ms=float(back-h) if returns else None,
+                   gain_event=ids(gained), gain_contact_ms=float(gain),
+                   E_initial=float(e), delta_E_at_gain=float(growth),
+                   E_at_gain=float(e+growth), margin_83=float(o+1-e-growth),
+                   equality_83_ms=float(limit83), to_equality_ms=float(limit83-Fraction(gain)),
+                   next_after_gain_ms=float(stop))
 
 
 def interactions(cases, audit, keys):
