@@ -63,3 +63,16 @@ Reproduce with Python, NumPy and SciPy, using the external S07 folder documented
 The two-choice design adapts [ZeroSpeech](https://zerospeech.com/challenge_archive/2017/tasks/)
 to event matching. The offset adapts [Westphal's channel normalization discussion](https://www.isca-archive.org/eurospeech_1997/westphal97_eurospeech.pdf).
 Neither supplies whale labels.
+
+## Timing diagnostic after the primary score
+
+The corrected earlier windows already matched on 653/906 queries. Freeze a
+descriptive check before inspecting other offsets. Keep every original and
+reversed trial and its anchors. For each of the five peaks, move each channel's
+window either 10 or 30 ms earlier than its own anchor, including recalibration.
+Report both synchronous shifts and both different-shift combinations by rate.
+Use the same 4 ms features. Do not remove nearby peaks from the control.
+A fall with mismatched offsets suggests that simultaneous detail helps link
+windows outside the target pulse. Nearby calls, echoes, recorder processing,
+background and clipping remain possible. A control window is not certified
+noise. This cannot rescue the failed primary hypothesis.
