@@ -4270,11 +4270,11 @@ seconds, the follow-ups under a minute and the calibration about two minutes.
 | Follow-ups, marked spans | 22 of 603 comparisons inside one |
 | Follow-ups, 8 s of silence | 65 calls. After *p* .0210, before *p* .0614, swing gain +.019 [−.032, +.090] against +.147 |
 | Review, published change in rotation | .3843, without its term after the call .3239, plain rotation at 2 to 4 s .5988 |
-| Orientation | Our pitch sign steadier on 22 of 22 tags. Roll before the call .6529, whole dates *p* .0403, after *p* .1063 |
+| Orientation | Our pitch sign steadier on 22 of 22 tags. Roll before the call .6529, whole dates *p* .0403, after *p* .1063. About a fixed compass axis *p* .0040 and .0084 |
 | Review, without 15_078 and 15_090 | 75 calls. After *p* .1703, before *p* .2221 |
 
-The recount reads *change of pitch* differently and rounds ties differently,
-as the plan's last section explains. The random draws are seeded. No step
+The recount reads *change of pitch* differently, as the plan's last section
+explains. The random draws are seeded. No step
 needs a manual decision.
 
 ## Stillness

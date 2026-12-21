@@ -123,8 +123,9 @@ def select(tags, voice="other", quiet=QUIET):
     return sets, tally
 
 
-def turned(a, b):
-    """Total rotation, swing of the body axis and roll about it, in degrees, between two postures."""
+def turned(a, b, fixed=False):
+    """Total rotation, swing of the body axis and roll about it, in degrees, between two postures.
+    With `fixed`, about the level axis at heading zero instead, which is no part of the whale."""
     def quaternion(z):
         p, r, h = (z[..., i] / 2 for i in (1, 2, 3))
         cp, sp, cr, sr, ch, sh = np.cos(p), np.sin(p), np.cos(r), np.sin(r), np.cos(h), np.sin(h)
@@ -133,6 +134,8 @@ def turned(a, b):
     def angle(c):
         return np.degrees(2 * np.arccos(np.clip(c, 0, 1)))
     a, b = quaternion(a), quaternion(b)
+    if fixed:
+        a, b = ((q[0], -q[1], -q[2], -q[3]) for q in (a, b))
     w = sum(i * j for i, j in zip(a, b))
     x = a[0]*b[1] - a[1]*b[0] - a[2]*b[3] + a[3]*b[2]
     roll = np.degrees(2 * np.arctan2(x, w))
@@ -443,11 +446,17 @@ def orientation(tags):
         days, index = np.unique(dates, return_inverse=True)
         signs = 1 - 2 * ((np.arange(2**len(days))[:, None] >> np.arange(len(days))) & 1)
         for name, c in (("before", C - 10 * EARLIER), ("after", C)):
-            for sign, x in (("ours", w), ("the other", w * flip)):
-                u, sums = outranked(changes(x, c))[0][:, 0], np.zeros((len(days), 24))
+            a, b = w[..., c, :], w[..., c + 80, :]
+            plain = np.abs((np.degrees(b[..., 2] - a[..., 2]) + 180) % 360 - 180)
+            for reading, f, roll in (("ours", changes(w, c), None), ("other pitch sign", changes(w * flip, c), None),
+                                     ("difference of roll angles", changes(w, c), plain),
+                                     ("about a fixed compass axis", changes(w, c), turned(a, b, fixed=True)[2])):
+                if roll is not None:
+                    f[..., 11] = np.log(1 + roll)
+                u, sums = outranked(f)[0][:, 0], np.zeros((len(days), 24))
                 np.add.at(sums, index, u - .5)
                 p = (np.abs(signs @ sums).max(1) >= np.abs(sums.sum(0)).max() - 1e-9).mean()
-                print(f"  {quiet} s quiet, {name}, pitch sign {sign}: roll {u[:, 11].mean():.4f}, whole dates p={p:.4f}")
+                print(f"  {quiet} s quiet, {name}, roll {reading}: {u[:, 11].mean():.4f}, all 24 measures by whole dates p={p:.4f}")
 
 
 def main():

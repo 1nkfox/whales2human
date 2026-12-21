@@ -294,6 +294,11 @@ above changed.
   noted. A posture is heading, then minus pitch, then roll (Rz·Ry(−pitch)·Rx).
   Net roll is the size of the turn about the body's own axis in the rotation from
   the first posture to the last. The `--orientation` run tests the sign.
+  It also shows two other readings. The plain difference of roll angles changes
+  nothing by whole dates (*p* = .11 after the call). The turn about a fixed compass
+  axis gives *p* = .008 after the call and .004 before it, so with that reading the
+  prediction would stay inconclusive by whole dates. The scorer has used the body
+  axis since the first run.
 - The quiet time before a call went from 5 s to 3 s during calibration, as told
   above. That choice saw counts and planted responses, no score.
 - "Its first click" under *Caller and arrival* means the first click of the
