@@ -6,7 +6,7 @@
 # Standard library only. Plan: experiments/lead-placebo-plan.md.
 """Usage: python3 -I experiments/lead_placebo.py DIR | --test"""
 
-__version__ = "1.0"
+__version__ = "1.1"
 
 import bisect
 import collections
@@ -40,13 +40,16 @@ def t_of(s):
 
 
 class Row:
-    __slots__ = ("line", "tag", "focal", "n", "gaps", "clicks", "complete", "start",
-                 "end", "reach", "flag")
+    # unit: where clusters, cases and covariates live (S19A tag, S04 worksheet);
+    # tag: the stratum and the duplicate key; block: start of a blocked span, or None.
+    __slots__ = ("line", "tag", "unit", "focal", "n", "gaps", "clicks", "complete", "start",
+                 "end", "reach", "flag", "block")
 
 
 def parse_row(line, r):
     w = Row()
     w.line, w.tag = line, r["Tag"]
+    w.unit = w.tag
     f = r["Focal"].strip()
     w.focal = None if f == "" else int(float(f))
     w.n = int(float(r["nClicks"]))
@@ -67,6 +70,8 @@ def parse_row(line, r):
     w.end = clicks[-1] if w.complete else None
     w.reach = clicks[-1]
     w.flag = False
+    # #737: an other-voice row with unknown end blocks its last known click + 7 s.
+    w.block = w.reach if w.focal == 0 and not w.complete else None
     return w
 
 
@@ -133,12 +138,12 @@ def count(lst, lo, hi):
 
 def build_intervals(rows, date):
     fn = "build_intervals"
-    by_tag = collections.defaultdict(list)
+    by_unit = collections.defaultdict(list)
     for w in rows:
-        by_tag[w.tag].append(w)
+        by_unit[w.unit].append(w)
     reasons = collections.Counter()
-    out = []  # (tag, E, length, event)
-    for tag, rs in sorted(by_tag.items()):
+    out = []  # (unit, E, length, event, dur, stratum, cluster)
+    for unit, rs in sorted(by_unit.items()):
         rs.sort(key=lambda w: (w.start, w.line))
         if all(w.focal is None for w in rs):
             reasons["focal unknown"] += len(rs)
@@ -150,7 +155,7 @@ def build_intervals(rows, date):
             cl_end[-1] = max(cl_end[-1], w.reach)
             cur = cl_end[-1]
             cl_of[w.line] = len(cl_end) - 1
-        blocked = [(w.reach, w.reach + 7 * SEC) for w in rs if w.focal == 0 and not w.complete]
+        blocked = [(w.block, w.reach + 7 * SEC) for w in rs if w.block is not None]
         flagged = [w for w in rs if w.flag]
         wearer = [w for w in rs if w.focal == 1]
         for i, w in enumerate(wearer):
@@ -187,7 +192,7 @@ def build_intervals(rows, date):
             reasons["retained"] += 1
             # Length of the coda the wearer starts (None = unknown end), for diagnostic D2.
             dur = (nxt.end - nxt.start) if event and nxt.complete else None
-            out.append((tag, E, limit - E, event, dur))
+            out.append((unit, E, limit - E, event, dur, w.tag, (unit, cl_of[w.line])))
     total = sum(reasons.values())
     log(fn, f"{total} candidate wearer rows: " + ", ".join(f"{k} {v}" for k, v in reasons.items()))
     log(fn, f"{len(out)} intervals, {sum(iv[3] for iv in out)} events")
@@ -207,25 +212,28 @@ def base_x(tg, t):
 
 
 def risk_sets(intervals, tags, cues, cue_tags=None, events_if=None):
-    """One entry per event: (tag, rows) where rows[0] is the event's own covariates.
-    cues: list of (lo, hi) windows on other-voice first clicks; cue_tags overrides onset lists;
-    events_if(dur) keeps only some events (risk sets still use every interval)."""
+    """One entry per event: (stratum, rows, cluster); rows[0] is the event's own covariates.
+    Risk sets are all intervals of the stratum (tag) still followed at the event's elapsed
+    time, each evaluated in its own unit. cues: list of (lo, hi) windows on other-voice
+    first clicks; cue_tags overrides onset lists; events_if(dur) keeps only some events."""
     cue_tags = cue_tags or tags
-    by_tag = collections.defaultdict(list)
+    by_stratum = collections.defaultdict(list)
     for iv in intervals:
-        by_tag[iv[0]].append(iv)
+        by_stratum[iv[5]].append(iv)
     sets = []
-    for tag, ivs in by_tag.items():
-        for _, E_i, L_i, ev, dur in ivs:
+    for stratum, ivs in by_stratum.items():
+        for i, (_, _, L_i, ev, dur, _, cl) in enumerate(ivs):
             if not ev or (events_if and not events_if(dur)):
                 continue
             rs = []
-            for j in [(E_i, L_i)] + [(iv[1], iv[2]) for iv in ivs if (iv[1], iv[2]) != (E_i, L_i)]:
-                if j[1] < L_i:
+            for k in [i] + [k for k in range(len(ivs)) if k != i]:
+                unit, E, L = ivs[k][:3]
+                if L < L_i:
                     continue
-                t = j[0] + L_i
-                rs.append([ind(cue_tags[tag].on, t, lo, hi) for lo, hi in cues] + base_x(tags[tag], t))
-            sets.append((tag, rs))
+                t = E + L_i
+                rs.append([ind(cue_tags[unit].on, t, lo, hi) for lo, hi in cues]
+                          + base_x(tags[unit], t))
+            sets.append((stratum, rs, cl))
     return sets
 
 
@@ -249,8 +257,9 @@ def fit(sets, k):
     for _ in range(100):
         g = [-LAM * b for b in beta]
         H = [[(LAM if i == j else 0.0) for j in range(k)] for i in range(k)]
-        for _, rs in sets:
-            ws = [math.exp(sum(b * x for b, x in zip(beta, r))) for r in rs]
+        for s in sets:
+            rs = s[1]
+            ws =[math.exp(sum(b * x for b, x in zip(beta, r))) for r in rs]
             S = sum(ws)
             m = [sum(w * r[i] for w, r in zip(ws, rs)) / S for i in range(k)]
             for i in range(k):
@@ -268,13 +277,13 @@ def fit(sets, k):
 
 
 def o_e(sets, col):
-    O = sum(rs[0][col] for _, rs in sets)
-    E = sum(sum(r[col] for r in rs) / len(rs) for _, rs in sets)
+    O = sum(s[1][0][col] for s in sets)
+    E = sum(sum(r[col] for r in s[1]) / len(s[1]) for s in sets)
     return O, E
 
 
 def jackknife(sets, date, k, stat):
-    dates = sorted({date[t] for t, _ in sets})
+    dates = sorted({date[s[0]] for s in sets})
     vals = [stat(fit([s for s in sets if date[s[0]] != d], k)) for d in dates]
     m = sum(vals) / len(vals)
     D = len(vals)
