@@ -125,6 +125,33 @@ def verify(file, dates):
           "mixed recordings", len(mixed), "/", len(halves), "ticks", sum(map(len, mixed)),
           "late/outcome", sorted(Counter((i[-3], i[-2]) for i in actual).items()))
 
+    # Descriptive only, after both scores. Under uniform conditional assignment,
+    # each tick gets the late label with the same probability q in its REC x k.
+    cells, null, table = defaultdict(list), defaultdict(float), Counter()
+    for i in actual:
+        cells[i[0], i[1], i[6]].append(i)
+        table[int(i[6] >= 2), i[-3], i[-2]] += 1
+    counts = Counter(i[0] for i in actual)
+    movable, informative, by_day = [], [], Counter()
+    for (day, rec, k), group in cells.items():
+        q = sum(i[-3] for i in group)/len(group)
+        if 0 < q < 1:
+            movable.append(len(group))
+            if len({i[-2] for i in group}) == 2:
+                informative.append(len(group))
+                by_day[day] += 1
+        for i in group:
+            pc = actual[i][1]
+            for factor, weight in [(2**.5, q), (2**(-.5), 1-q)]:
+                ratio = (factor if i[-2] else 1)/(1-pc+pc*factor)
+                null[day] += weight*np.log2(ratio)/counts[day]
+    print("first vs later", sorted(table.items()))
+    print("distinct anchors", len({i[3] for i in actual}),
+          "higher loss", sum(r[-1] < 0 for r in actual.values()))
+    print("REC x k", len(cells), "mixed labels", len(movable), sum(movable),
+          "mixed labels and outcomes", len(informative), sum(informative),
+          "by day", dict(by_day), "expected gain %.8f" % np.mean(list(null.values())))
+
 
 verify(sys.argv[2], DEV)
 verify(sys.argv[3], TEST)

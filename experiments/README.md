@@ -4229,3 +4229,36 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## T-1028 Half second
+
+[Question and results](../theories/current/half-second.md) · [Plan](half-second/plan.md)
+· [Design and post hoc check](half-second/design.md).
+Use [S19A](../SOURCES.md#s19a-retagged-deployment) from the authors.
+The scripts verify its SHA-256. From the repository root with Python
+3.13 (tested on 3.13.7), no manual label choices are needed.
+
+```sh
+D=$(mktemp -d)
+python3.13 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5
+REV=aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93
+F=dswp-2014-2016-retagged-maor-2025.csv
+curl -fsSL --retry 3 "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/$REV/dataset/$F" -o "$D/retagged.csv"
+"$P" -I experiments/half-second/score.py "$D/retagged.csv" --dev --details > "$D/dev.txt"
+"$P" -I experiments/half-second/score.py "$D/retagged.csv" --details > "$D/later.txt"
+"$P" -I experiments/half-second/check.py "$D/retagged.csv" "$D/dev.txt" "$D/later.txt"
+grep -hE '^(loss|strict wins)' "$D/dev.txt" "$D/later.txt"
+```
+
+Expect 256 and 55 decisions with gains of .01249626 and .02534441
+bits. The timing update beats 837 and 726 of 999 recording shifts.
+The independent check enumerates from cues, refits using least squares
+and verifies the predictions. It also reports the post hoc recording
+and elapsed-second reassignment means .01280766 and .02117752.
+The two local text files include all exclusions by category, losses
+by date, and one trial line per decision with the tag, REC, four CSV
+line numbers (header = 1), elapsed second, late label, outcome, stricter
+subset flag, three probabilities and the change in loss. Keep them
+outside the public tree.
