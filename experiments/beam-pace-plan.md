@@ -137,3 +137,25 @@ October. Correct the unrun CCES subgroup code to use each
 file's drift metadata instead of a calendar split. No change
 to the primary forecast or detector. Do not select a lower
 level rise threshold.
+
+## Exploratory challenges after the 102-file transfer
+
+480 scored with the waveform check, 19 warned. Shared 77.360
+to 77.182 ms, rotation tail .032, Last 76.848. No date has
+ten warnings. Both wins on 9 November used the same A pulse.
+Before the waveform test 3,717 scored and the rule lost.
+Do not promote this result.
+
+1. Thin to the first issue per A4 per file, including unresolved
+   cases in deciding which issue came first. Recompute the same
+   comparisons and rotations. Also require all nine native lags
+   within 25 µs, and report event weighting.
+2. Try to break the directional improvement on the 117 files
+   with ≥50 markers in [#415](https://github.com/DenisSergeevitch/whales2human/pull/415).
+   Same two deployments, many overlapping dates, disjoint files.
+   I already know their timing results and inspected specific
+   returns. Use the same detector, assignment checks, level
+   trigger and scores, including thinning. No pooling with the
+   102 and no independent confirmation claim. A loss there
+   challenges whether even the small gain transfers to busier
+   minutes. Keep the original inconclusive verdict regardless.

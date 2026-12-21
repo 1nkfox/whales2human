@@ -189,6 +189,12 @@ def aggregate(rows, strict):
 
 
 def main(cache, sample):
+    if sample == "challenge":
+        assert len(list(cache.glob("SM3*.npz"))) == 117
+        sample = "cces"
+        expected = 117
+    else:
+        expected = 102
     groups = defaultdict(dict)
     drifts = defaultdict(set)
     masks = {'cces': 'SM3*.npz', 'bombyx': 'clip*.npz'}
@@ -197,7 +203,7 @@ def main(cache, sample):
         groups[date][path.stem] = list(measure(path))
         with np.load(path) as data:
             drifts[date].add(int(data["drift"]))
-    assert sum(map(len, groups.values())) == {'cces': 102, 'bombyx': 2}.get(sample, 1)
+    assert sum(map(len, groups.values())) == {'cces': expected, 'bombyx': 2}.get(sample, 1)
     for strict in (0, 1):
         aggregate(groups, strict)
         if sample == 'cces':
@@ -205,6 +211,8 @@ def main(cache, sample):
             for label, fn in [
                     ('4', lambda d: drifts[d] == {4}), ('17', lambda d: drifts[d] == {17}),
                     ('new', lambda d: d[4:] in ('0731','0811','0815','0817','1003','1008','1111','1115'))]:
+                if expected == 117 and label == "new":
+                    continue
                 print('subset', strict, label)
                 aggregate({d: v for d, v in groups.items() if fn(d)}, strict)
 

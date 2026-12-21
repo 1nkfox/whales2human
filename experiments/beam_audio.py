@@ -16,8 +16,12 @@ FILES = {
 
 
 def inputs(folder, sample):
-    if sample == 'cces':
-        for line in Path(__file__).with_name('beam-cces.sha256').read_text().splitlines():
+    if sample in ('cces', 'challenge'):
+        manifest = Path(__file__).with_name('beam-cces.sha256')
+        if sample == 'challenge':
+            manifest = folder/'late-cces.sha256'
+            assert hashlib.sha256(manifest.read_bytes()).hexdigest() == '47fbac68d20e8a049bac07b484e374731f318350607ad805cdf51811c14222ce'
+        for line in manifest.read_text().splitlines():
             drift, name, _, size, sha = line.split()
             assert (folder/name).stat().st_size == int(size)
             yield folder/name, name[:-5], int(drift), sha, 0, 120
