@@ -10,6 +10,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #129](https://github.com/DenisSergeevitch/whales2human/pull/129). No discovery changed. [The overlap check](theories/current/role-free.md) reproduces the count and shows why it matters how voices were separated.*
 
+*Reviewed 2026-12-20 in [PR #310](https://github.com/DenisSergeevitch/whales2human/pull/310). No discovery changed. The [four-coda test](theories/current/reciprocity.md) was sensitive to one date and its three initial scores cannot distinguish forward from reversed order on fixed turns.*
+
 *Reviewed 2026-12-20 in [#166](https://github.com/DenisSergeevitch/whales2human/pull/166). No discovery changed. The [three-click rule](theories/failed/remote-voice.md) exceeded the limit on false names for callers absent from the library.*
 
 *Reviewed 2026-12-20 in [#192](https://github.com/DenisSergeevitch/whales2human/pull/192). No discovery changed. A [pulse spacing difference](theories/failed/pulse-repeat.md) repeated in 60 of 127 measurable pairs. The majority prediction depended on one date with one pair. These differences alone cannot justify reassigning callers.*
@@ -33,6 +35,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#74](https://github.com/DenisSergeevitch/whales2human/pull/74). No discovery changed. See [Hawaii pace](theories/current/hawaii-pace.md). October error rose and July had no eligible paths. Both encounters were reused.*
 
 *Reviewed 2026-12-20 in [#61](https://github.com/DenisSergeevitch/whales2human/pull/61). No discovery changed. See [opening gaps](theories/failed/gap-change.md). The halfway forecast lost on two dates. The separate two-wearer check had no eligible triples.*
+
+*Reviewed 2026-12-20 in [PR #284](https://github.com/DenisSergeevitch/whales2human/pull/284). No discovery changed. The [second past count](theories/failed/count-order.md) did not improve the equal-date forecast. Frequent repetition within one role leaves listener behavior unresolved. [After screening for suspected tag release](theories/failed/count-order.md#suspected-tag-release), a second class still cost 0.01636 bits per target. The advantage of one past class over a common repeat rate fell to 0.00406 bits.*
 
 *Reviewed 2026-12-20 in [#152](https://github.com/DenisSergeevitch/whales2human/pull/152). No discovery changed. [Three previous calls](theories/failed/dialogue-history.md) did worse than the latest opening on the planned transfer. The result depends on one sheet.*
 
@@ -179,5 +183,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#83](https://github.com/DenisSergeevitch/whales2human/pull/83). No discovery changed. The [S07 audit](theories/failed/waveforms.md) found identical audio in parts of 793 of 1,501 files. Keep linked files together in training and test splits. The groups do not establish independent encounters.*
 
 *Reviewed 2026-12-20 in [#92](https://github.com/DenisSergeevitch/whales2human/pull/92). No discovery changed. Adding the [order of two previous openings](theories/failed/context.md) worsened the joint forecast of the next marked role and wait in both development and transfer.*
+
+*Reviewed 2026-12-20 in [#244](https://github.com/DenisSergeevitch/whales2human/pull/244). No discovery changed. A [caller's coda vowel](theories/failed/vowel-move.md) did not improve the forecast of another tagged whale's next 10 s depth change on four dates (−0.0202 m², 2/4 dates, shuffle p = 0.368, after a past-only sensor-index correction; earlier version −0.0226 m², p = 0.404). Where the listener descended more after category a, it was already descending before the coda ended.*
 
 *Reviewed 2026-12-20 in [#131](https://github.com/DenisSergeevitch/whales2human/pull/131). No discovery changed. The [matched-reply](theories/failed/matched-reply.md) test is inconclusive after review. The annotations cannot show that the other whale was silent, so the earlier failed verdict is withdrawn. Nothing supports the hypothesis. Earlier: in [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) the [quick opening test](theories/current/paired-opening.md) lacked support across dates. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
