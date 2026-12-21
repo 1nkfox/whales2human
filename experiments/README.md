@@ -4229,3 +4229,30 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Two devices and one depth forecast
+
+[T-863 · #863](../theories/current/depth-device.md) · [plan](depth-device-plan.md)
+· [script](depth_device.py). Retrieve Wensveen et al.'s
+[S160W Supplementary_data.Rdata](../SOURCES.md#s160w-norway-2019-paired-tags)
+under their terms. Place the original under DATA/S160W. The script checks
+the SHA-256 in the plan and uses [S164F](../SOURCES.md#s164f-double-deployments)
+for the fixed double-deployment assignments. No field data distributed
+or manual alignment required. Tested on Python 3.14.6.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install numpy==2.5.5 pandas==3.1.2 rdata==1.1.0 xarray==2026.12.0
+.venv/bin/python -I experiments/depth_device.py DATA/S160W/Supplementary_data.Rdata --details > scores.txt
+grep -E '^(train|cue|main all)' scores.txt
+```
+
+The reader can warn that it returns underlying numeric POSIXct/POSIXt
+values. We use seconds since epoch and verify one-minute steps.
+Expect 5,310 training cases, 557 and 555 aligned cases with zero
+differences, then 1,143 and 1,142 staggered cases. Own gains +0.014641
+and −0.215499 m. Without --details only the largest costs against
+the base and own forecasts are printed as cases. Case fields are
+one-based positions for B now, B next, B previous and A cue, own and A
+flags, signed outcome, the seven forecasts in header order, then excess
+absolute error of substitution over base and own.
