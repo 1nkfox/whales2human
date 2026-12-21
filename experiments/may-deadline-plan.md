@@ -53,3 +53,34 @@ an audio-only identification. Check the counts independently.
 An absolute pulse time on one sensor cannot assign an animal, distinguish
 direct arrival from echo or prove reception. The original track split
 is a premise. No reassignment from fitting its own published lags.
+
+## After the anchored search
+
+Zero worksheet locations for A6/b6 among 464 marks, two audio locations
+at ±2 ms, both clipped, versus 2–3 unclipped at each displaced lag.
+The worksheet has five clicks beginning at 28.1130 s in row 11 and
+regular sequences around 19–21 s. We now know the table but have not
+run an independent peak detector. Audio reassignment may have used
+clicks absent from that table. Preserve all original results.
+
+Search the full recording again **without** anchoring on worksheet marks.
+Take the largest absolute sample within ±5 ms (suppress nearby peaks
+by requiring strict local dominance, earliest in a tie). Keep peaks
+above the same amplitude and noise thresholds, excluding centers
+with clipping within ±2 ms. No tuning to the printed lags. Count
+all triples where the second and third offsets are each within
+0.5, 2 and 5 ms of their printed values. Each peak can be used only
+once per triplet. Apply the same four displacements. Print every
+A6/b6 candidate at 2 ms. Then check the W03 split-five form on
+**both** interleaved tracks, requiring ten different detected peaks.
+Allow unassigned peaks. Require each of the first two gaps in
+[200,320] ms, each final gap in [100,200] ms and the opening two
+together at least 1.4 times as long as the closing two. Report
+all valid completions for the original triplet at ±2 ms and counts
+for the displaced versions. Show the effect of excluding candidates
+with **any** intervening detected peaks inside the ten-mark span.
+The original masks remain unchanged. A unique positional solution
+can demonstrate timing compatibility only. Multiple solutions leave
+the reconstruction ambiguous. Zero solutions cannot establish
+absence of other clicks. A louder or softer multipath arrival could
+change which peaks are selected.
