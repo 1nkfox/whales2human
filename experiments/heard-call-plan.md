@@ -212,3 +212,19 @@ that and have no vote. They ask what the movement before the call is.
    of comparisons. For the wearer's own codas it was 16% against 4%. Movement
    before the call could then answer an earlier call. Repeat checks 3 and 6 on
    calls after 8 s and 13 s of quiet, where no marked coda can explain it.
+
+## Notes after the recount
+
+Added on 2026-12-21 after a second implementation, written from this page
+alone, found the same 131 calls and 603 comparison moments. No rule or number
+above changed.
+
+- *Change of pitch* was ambiguous. The scorer uses the pitch at the end of the
+  eight seconds minus the pitch at time zero. The recount subtracted the
+  mean pitch of the five seconds before from the mean of the eight seconds
+  after, and reached the same verdict.
+- *All values are changes* is wrong for net swing and net roll. They are
+  amounts of movement after time zero, with nothing subtracted. Check 6 deals
+  with the consequence.
+- "Its first click" under *Caller and arrival* means the first click of the
+  caller's coda, not of a coda on 133b.

@@ -238,9 +238,21 @@ def followup(tags):
         w, dates = np.stack([s["w"] for s in sets]), np.array([s["date"] for s in sets])
         base, rng = changes(w), np.random.default_rng(9)
         print(f"{quiet} quiet seconds before every call and comparison")
+        for voice in ("other", "wearer"):
+            heard = [[any(a < t and b >= t - EARLIER and v == voice for a, b, v, _, _ in tags[s["tag"]][1])
+                      for t in s["moments"]] for s in sets]
+            print(f"  coda from {voice} in the 8 s before: calls {np.mean([h[0] for h in heard]):.0%}, "
+                  f"comparisons {np.mean(sum((h[1:] for h in heard), [])):.0%}")
+        for name, c in (("before", earlier), ("after", C)):
+            swing = np.exp(changes(w, c)[..., 10]) - 1
+            print(f"  median axis swing {name}: calls {np.median(swing[:, 0]):.1f}, "
+                  f"comparisons {np.median([np.nanmedian(v[1:]) for v in swing]):.1f} degrees")
         after = report("  after", sets)[0]
         before, lead = report("  before", sets, earlier)
         report("  after minus before", sets, values=base - changes(w, earlier))
+        gain = np.sign(np.round(after[:, 10] - before[:, 10], 9))
+        print(f"  axis swing ranks higher after the call in {(gain > 0).sum()}, lower in {(gain < 0).sum()}, "
+              f"the same in {(gain == 0).sum()}")
         for offset in range(-24, 17, 8):
             moved = np.full_like(w, np.nan)
             for i, s in enumerate(sets):
