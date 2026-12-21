@@ -4232,4 +4232,4 @@ depth separations. No manual steps.
 
 ## T02 · Whole-track designations
 
-[Method, inputs and commands](track-roles.md) · [Plan](track-plan.md) · [Retraining extension](track-refit-plan.md). On the original 100 ms grid, giving one complete track in each eligible section its own category leaves at least +.002916 nats per occupied cell for one change of penalty. Changing training designations can reverse the sign.
+[Method, inputs and commands](track-roles.md) · [Plan](track-plan.md) · [Retraining extension](track-refit-plan.md). On the original 100 ms grid, giving one complete track in each eligible section its own category leaves at least +.002916 nats per occupied cell for one change of penalty. Some refits permit losses under adverse evaluation choices.
