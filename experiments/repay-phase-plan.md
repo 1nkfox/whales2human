@@ -81,3 +81,21 @@ cannot exceed |x|. Independently reconstruct decisions and scores
 from the worksheet and verify bounds by direct minimization.
 Check whether an error in B5 alone can make payoff look useful.
 Document exclusions, controls, changes and prior scores.
+
+## Implementation before scores
+
+[#450](https://github.com/DenisSergeevitch/whales2human/pull/450).
+Use microseconds rounded at each timestamp. Keep all complete
+block identities and all starts. Exclude from issue when the
+whole horizon does not fit including 3 s from B4. The overlap
+buffer is (B4, B4 + 20 ms]. Ties at B4 fail the phase check.
+For strict comparisons remove every name with conflicting
+metadata or clicks past duration, and require both IPI values
+to match a same-name mean to .01 ms. Inspect this only after
+scoring. Run disjoint scans by full key, B4 and worksheet row
+in forward and reverse order, among scored rows. Shift saved
+error against L using NumPy default_rng in date then A and B
+header order. Count gains within 1e−8 ms of observed as ties.
+For phase and gap scores compare floats after exact integer
+timing screens. Report unresolved-case bounds over all issues
+with equal date weighting. Label any date with no scores.
