@@ -1,4 +1,4 @@
-"""Usage: python3 -I experiments/remote_shortage_posthoc.py DATA_DIR [--test | --c2 | --c3 | --insert | --dates | --overlap | --ipi-agree | --echo | --sep | --insert-late]
+"""Usage: python3 -I experiments/remote_shortage_posthoc.py DATA_DIR [--test | --c2 | --c3 | --insert | --dates | --overlap | --ipi-agree | --echo | --sep | --insert-late | --tags]
 
 This script is post hoc, added after scoring; criteria frozen in remote-shortage-posthoc-plan.md before running.
 Checks A, B1, B2, C and D of that plan try to break T-1056's scored result with two rivals: the
@@ -18,7 +18,8 @@ reports own overlaps per listener and drops listeners. --ipi-agree compares per-
 independent recount, remote_shortage_check.py. --echo runs Addendum E (in remote-shortage-checks.md, written
 before it ran): which inserted groups replicate an earlier annotated coda's gaps, and --insert without them. --sep
 runs Addendum F (written before it ran): the primary with the cue separation raised from 0.10 ms. --insert-late
-runs Addendum G (written before it ran): the --insert variants with the cue window (0.25, 2].
+runs Addendum G (written before it ran): the --insert variants with the cue window (0.25, 2]. --tags runs Addendum H
+(written before it ran): the whole remote pipeline on T-738's 19 S04 tag clips, blind to Focal until the last step.
 """
 
 import argparse
@@ -68,6 +69,8 @@ REVIEWER_DATES = {
 ECHO_LAG, ECHO_TOL, ECHO_RUN = (0.01, 3.0), 0.002, 3
 # Addendum F (--sep): cue separations (ms) and the HR the shortage must stay below at 0.30 and 0.50 ms
 SEP_SWEEP, SEP_LIMIT = (0.15, 0.20, 0.30, 0.50), 0.70
+# Addendum H (--tags): T-738's labelled HR and clip jackknife on the same clips, and its sample row count
+T738_REF, T738_ROWS = (0.430, 1.064), 515
 
 
 def bin_of(age, bins):
@@ -593,6 +596,116 @@ def run_sep(oc, data):
     )
 
 
+def s04_codas(data):
+    """--tags: T-738's 19 S04 clips as remote recordings. Codas are worksheet rows (first sheet, after the header)
+    with >= 2 click times from column 4 on, ordered by first click; IPI and reliability from the FLAC with the
+    scorer's prep() and coda(). Focal is kept for the last step only. Inputs are checked as in the scorer's s04_check."""
+    digests = rs.manifest("inputs.sha256") | rs.manifest("may-audio.sha256")
+    digests |= {f"S04/{k}": v for k, v in rs.manifest("sensor-shape.sha256").items()}
+    recs, line = {}, 1
+    for tag, clip in rs.S04_CLIPS:
+        name = f"{tag}_Coda_{clip}"
+        sheet = rs.xlrd.open_workbook(rs.checked(data / f"S04/{name}.xls", digests[f"S04/{name}.xls"])).sheet_by_index(
+            0
+        )
+        y, rate = rs.prep(rs.checked(data / f"S04/{name}.flac", digests[f"S04/{name}.flac"]))
+        raw = []
+        for r in range(1, sheet.nrows):
+            seconds = [float(v) for v in sheet.row_values(r)[4:] if v != ""]
+            if len(seconds) >= 2:
+                raw.append((seconds[0], r, seconds, {1.0: 1, 0.0: 0}.get(sheet.cell_value(r, 1))))
+        recs[name] = []
+        for _, r, seconds, focal in sorted(raw, key=lambda x: x[:2]):
+            times = [round(Fraction(repr(s)), 12) for s in seconds]
+            recs[name].append(rs.coda(y, rate, seconds, name=name, row=r + 1, line=line, times=times, focal=focal))
+            line += 1
+    n = sum(map(len, recs.values()))
+    assert n == T738_ROWS, n  # T-738's sample rows, as the scorer's gate 4 prints
+    return recs
+
+
+def tag_block(oc, label, rows, tdate, unknown):
+    """The scorer's report() (encounter = clip) on the given rows; returns HR or None when there is no event."""
+    ivs, _, ctx, cause = rs.silences(oc, rows, tdate, unknown)
+    oth, own = rs.clocks(oc, ctx)
+
+    def build(iv):
+        return oc.design(iv, oc.risk_sets(iv), oth, own)
+
+    D = build(ivs)
+    print(
+        f"-- {label}: listeners {len({r['tag'] for r in rows})}; censored: "
+        + ", ".join(f"{k} {cause[k]}" for k in ("cluster end", "unknown coda", "other"))
+    )
+    if not D:
+        print(f"  {label}: silences {len(ivs)}, events 0")
+        return None
+    rs.report(oc, label, ivs, build)
+    return math.exp(oc.fit(D, oc.FULL)[0])
+
+
+def run_tags(oc, data):
+    recs = s04_codas(data)
+    print(
+        f"inputs: t465/own_cycle.py and the {len(recs)} S04 clips and worksheets match their SHA-256; codas "
+        f"{sum(map(len, recs.values()))}, reliable {sum(c['reliable'] for v in recs.values() for c in v)}"
+    )
+    print(
+        "== Addendum H: the remote pipeline run blind on T-738's S04 tag clips. Each clip is one recording and one "
+        "encounter, so 'encounter jackknife' below is the clip jackknife. Focal is not read until the labels step"
+    )
+    rows, tdate, unknown, found = rs.timelines(oc, recs)
+    for name in recs:
+        here = [x for x in found if x[0] == name]
+        print(
+            f"  {name}: codas {len(recs[name])}, reliable {sum(c['reliable'] for c in recs[name])}; "
+            + (
+                "; ".join(
+                    f"listener {m:.3f} (width {w:.4f}): own {n['own']}, cue {n['cue']}, unknown {n['unknown']}"
+                    for _, _, m, w, n in here
+                )
+                or "no listener"
+            )
+        )
+    print(
+        f"  listeners {len(found)} in {len({x[0] for x in found})} clips; own {sum(x[4]['own'] for x in found)}, cue "
+        f"{sum(x[4]['cue'] for x in found)}, unknown {sum(x[4]['unknown'] for x in found)}"
+    )
+    tag_block(oc, "blind, all listeners", rows, tdate, unknown)
+    print("== Labels, used only now: share of each listener's own codas labelled Focal 1 (wearer-like if > 0.5)")
+    by_line = {c["line"]: c for v in recs.values() for c in v}
+    wearer = set()
+    for _, tag, *_ in found:
+        f = [by_line[r["line"]]["focal"] for r in rows if r["tag"] == tag and r["focal"] == 1]
+        share = sum(x == 1 for x in f) / len(f)
+        if share > 0.5:
+            wearer.add(tag)
+        print(
+            f"  {tag}: own {len(f)}, Focal 1 {sum(x == 1 for x in f)}, Focal 0 {sum(x == 0 for x in f)}, "
+            f"unlabelled {sum(x is None for x in f)}; share {share:.3f} -> {'wearer-like' if share > 0.5 else 'other'}"
+        )
+    hr = {}
+    for label, keep in (
+        ("wearer-like listeners", lambda t: t in wearer),
+        ("other listeners", lambda t: t not in wearer),
+    ):
+        hr[label] = tag_block(oc, label, [r for r in rows if keep(r["tag"])], tdate, unknown)
+    w = hr["wearer-like listeners"]
+    ok = w is not None and T738_REF[0] <= w <= T738_REF[1] and w < 1
+    print(
+        "READING H (reported only; the frozen verdict stays supported): wearer-like HR "
+        + ("none (no events)" if w is None else f"{w:.6f}")
+        + f" against T-738's labelled 0.676 ({T738_REF[0]}-{T738_REF[1]}); "
+        + (
+            "inside that interval and below 1, so the pipeline recovers the labelled tag result despite the mixing"
+            if ok
+            else "not inside that interval and below 1, so estimates from this pipeline are not comparable to the "
+            "tag estimates"
+        )
+        + "; the other listeners are reported without a criterion"
+    )
+
+
 def s120_dates(path):
     """Recording name -> {(date, unit sheet)} in S120's workbook, by exact name."""
     out = defaultdict(set)
@@ -842,7 +955,7 @@ def main():
     mode.add_argument("--test", action="store_true")
     mode.add_argument("--c2", action="store_true")
     mode.add_argument("--c3", action="store_true")
-    for flag in ("--insert", "--dates", "--overlap", "--ipi-agree", "--echo", "--sep", "--insert-late"):
+    for flag in ("--insert", "--dates", "--overlap", "--ipi-agree", "--echo", "--sep", "--insert-late", "--tags"):
         mode.add_argument(flag, action="store_true")
     args = parser.parse_args()
     if args.test:
@@ -851,6 +964,7 @@ def main():
     modes = {"c2": run_c2, "c3": run_c3, "insert": run_insert, "dates": run_dates, "overlap": run_overlap}
     modes["ipi_agree"], modes["echo"], modes["sep"] = run_ipi_agree, run_echo, run_sep
     modes["insert_late"] = lambda oc, data: run_insert(oc, data, late=True)
+    modes["tags"] = run_tags
     next((f for k, f in modes.items() if getattr(args, k)), run)(oc, args.data_dir)
 
 

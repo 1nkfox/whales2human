@@ -1203,3 +1203,58 @@ On remote recordings the identity rule has no ground truth. On the 2018 tags it 
   - If the wearer-like listeners' HR lies inside 0.430–1.064 and below 1, the pipeline recovers the labelled tag result despite the mixing.
   - Otherwise, estimates from this pipeline are not comparable to the tag estimates.
   - The other listeners are other whales heard on a tag, a remote-like condition inside tag recordings. They are reported without a criterion.
+
+## Addendum H output (verbatim)
+
+Run at 23:10:30 UTC on 21 December 2026, after the addendum was committed ([0f84cbba](https://github.com/lemonleks/whales2human/commit/0f84cbba)). Runtime 4 s. The self-tests ran first. Before the run, the coda building alone was checked outcome-free: 19 clips, 515 codas (the mode asserts T-738's sample row count), `Focal` values 0 and 1 only.
+
+```text
+python3 -I experiments/remote_shortage_posthoc.py "$DATA_DIR" --test
+self-tests passed
+```
+
+```text
+python3 -I experiments/remote_shortage_posthoc.py "$DATA_DIR" --tags
+inputs: t465/own_cycle.py and the 19 S04 clips and worksheets match their SHA-256; codas 515, reliable 426
+== Addendum H: the remote pipeline run blind on T-738's S04 tag clips. Each clip is one recording and one encounter, so 'encounter jackknife' below is the clip jackknife. Focal is not read until the labels step
+  sw140a_Coda_2: codas 32, reliable 32; listener 3.203 (width 0.0287): own 30, cue 0, unknown 2
+  sw140a_Coda_3: codas 16, reliable 14; listener 3.205 (width 0.0296): own 14, cue 0, unknown 2
+  sw140a_Coda_15: codas 17, reliable 12; no listener
+  sw140a_Coda_16: codas 23, reliable 21; listener 3.312 (width 0.0315): own 11, cue 2, unknown 10
+  sw140b_Coda_11: codas 34, reliable 30; listener 3.350 (width 0.0189): own 28, cue 0, unknown 6
+  sw140b_Coda_12: codas 28, reliable 28; listener 3.337 (width 0.0114): own 25, cue 0, unknown 3
+  sw140b_Coda_13: codas 20, reliable 19; listener 3.364 (width 0.0215): own 18, cue 0, unknown 2
+  sw140b_Coda_14: codas 10, reliable 10; listener 3.355 (width 0.0099): own 10, cue 0, unknown 0
+  sw140b_Coda_25: codas 79, reliable 51; listener 3.379 (width 0.0165): own 32, cue 11, unknown 36
+  sw140b_Coda_27: codas 84, reliable 62; no listener
+  sw143a_Coda_1: codas 8, reliable 7; no listener
+  sw143a_Coda_2: codas 18, reliable 18; listener 3.131 (width 0.0130): own 15, cue 0, unknown 3
+  sw143a_Coda_3: codas 25, reliable 23; listener 3.123 (width 0.0165): own 21, cue 0, unknown 4
+  sw143a_Coda_4: codas 6, reliable 4; no listener
+  sw143a_Coda_5: codas 15, reliable 15; listener 3.112 (width 0.0249): own 14, cue 1, unknown 0
+  sw143a_Coda_6: codas 9, reliable 9; listener 3.138 (width 0.0023): own 9, cue 0, unknown 0
+  sw143a_Coda_7: codas 54, reliable 40; no listener
+  sw143a_Coda_8: codas 32, reliable 26; no listener
+  sw143a_Coda_9: codas 5, reliable 5; no listener
+  listeners 12 in 12 clips; own 227, cue 14, unknown 68
+-- blind, all listeners: listeners 12; censored: cluster end 0, unknown coda 26, other 0
+  blind, all listeners: silences 184, events 158, O 3, E_own 4.732705, beta -0.452415, HR 0.636090 (encounter jackknife 0.208807 to 1.937724)
+== Labels, used only now: share of each listener's own codas labelled Focal 1 (wearer-like if > 0.5)
+  sw140a_Coda_16 3.312: own 11, Focal 1 4, Focal 0 7, unlabelled 0; share 0.364 -> other
+  sw140a_Coda_2 3.203: own 30, Focal 1 11, Focal 0 19, unlabelled 0; share 0.367 -> other
+  sw140a_Coda_3 3.205: own 14, Focal 1 5, Focal 0 9, unlabelled 0; share 0.357 -> other
+  sw140b_Coda_11 3.350: own 28, Focal 1 17, Focal 0 11, unlabelled 0; share 0.607 -> wearer-like
+  sw140b_Coda_12 3.337: own 25, Focal 1 18, Focal 0 7, unlabelled 0; share 0.720 -> wearer-like
+  sw140b_Coda_13 3.364: own 18, Focal 1 10, Focal 0 8, unlabelled 0; share 0.556 -> wearer-like
+  sw140b_Coda_14 3.355: own 10, Focal 1 10, Focal 0 0, unlabelled 0; share 1.000 -> wearer-like
+  sw140b_Coda_25 3.379: own 32, Focal 1 22, Focal 0 10, unlabelled 0; share 0.688 -> wearer-like
+  sw143a_Coda_2 3.131: own 15, Focal 1 14, Focal 0 1, unlabelled 0; share 0.933 -> wearer-like
+  sw143a_Coda_3 3.123: own 21, Focal 1 16, Focal 0 5, unlabelled 0; share 0.762 -> wearer-like
+  sw143a_Coda_5 3.112: own 14, Focal 1 10, Focal 0 4, unlabelled 0; share 0.714 -> wearer-like
+  sw143a_Coda_6 3.138: own 9, Focal 1 9, Focal 0 0, unlabelled 0; share 1.000 -> wearer-like
+-- wearer-like listeners: listeners 9; censored: cluster end 0, unknown coda 20, other 0
+  wearer-like listeners: silences 143, events 123, O 3, E_own 4.732705, beta -0.477960, HR 0.620047 (encounter jackknife 0.262837 to 1.462724)
+-- other listeners: listeners 3; censored: cluster end 0, unknown coda 6, other 0
+  other listeners: silences 41, events 35, O 0, E_own 0.000000, beta 0.000000, HR 1.000000 (encounter jackknife 1.000000 to 1.000000)
+READING H (reported only; the frozen verdict stays supported): wearer-like HR 0.620047 against T-738's labelled 0.676 (0.43-1.064); inside that interval and below 1, so the pipeline recovers the labelled tag result despite the mixing; the other listeners are reported without a criterion
+```
