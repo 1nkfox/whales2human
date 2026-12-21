@@ -6,7 +6,7 @@
 
 1. Add everything the other whales just did to the tagged whale's own history: how often they called, when they called and what they called. The forecast of when the tagged whale starts its next coda does **not** improve. The gain was −0.0002 bits per wearer gap against a planned minimum of +0.02. The comparison **fails**.
 2. The **form** of the other voice's last coda (its click count and duration) added nothing beyond its timing. The gain was −0.004 bits, and 30 of 200 within-recording form shuffles did as well (share 0.150). The comparison **fails**. On the reused later dates it gained +0.009, still below the minimum.
-3. **When** the other voices called carried a small, real-looking timing signal. It gained +0.022 bits on 5 of 7 dates, and 0 of 200 circular shifts matched it. It passes the frozen rule. But it disappears under the planned misattribution check. Removing other-voice codas that start within 0.5 s of a wearer start leaves +0.004 bits (12 of 200 shifts as high). Those codas are not duplicates. Only 1 of 358 had gaps within 10 ms of the wearer's coda. They are overlapping starts. The signal says that the tagged whale tends to start a coda **while another whale's coda has just started**. That is chorusing or a shared trigger. It does not show a reply to something heard, because at 0.1–0.5 s the sound may not yet have reached the wearer.
+3. **When** the other voices called carried a small, real-looking timing signal. It gained +0.022 bits on 5 of 7 dates, and 0 of 200 circular shifts matched it. It passes the frozen rule. But it disappears under the planned misattribution check. Removing other-voice codas that start within 0.5 s of a wearer start leaves +0.004 bits (12 of 200 shifts as high). Those codas are not duplicates. Only 1 of 358 had gaps within 10 ms of the wearer's coda. They are overlapping starts. The signal says that the tagged whale tends to start a coda **while another whale's coda has just started**. That is chorusing or a shared trigger. It does not show a reply to something heard. *Corrected in [#902](https://github.com/DenisSergeevitch/whales2human/pull/902):* the tag rides on the wearer, so when the other voice's onset is recorded first on the wearer's tag, it had already reached the wearer. A follow-up test of that arrival order ([T-902](https://github.com/DenisSergeevitch/whales2human/pull/902)) found the excess larger after the wearer's start than before it. (Earlier version: "because at 0.1–0.5 s the sound may not yet have reached the wearer.")
 
 ## What was asked, for someone new to whales
 
@@ -67,7 +67,7 @@ The timing association recurs on the reused dates and is larger there. It again 
 | Every gap within 10 ms of the wearer's coda | 1 | 7 |
 | Offset under 10 ms / 10–100 ms / 100–500 ms | 8 / 79 / 271 | 4 / 34 / 85 |
 
-These codas are almost never the wearer's own coda credited a second time. Most start 0.1–0.5 s apart and often share the click count. That looks like overlapping, possibly matched codas of the kind described in the Dominica literature. The tags give no ranges between whales. A 0.3 s lead corresponds to about 450 m at 1,500 m/s, so we cannot show that the other voice's start had reached the wearer before it began.
+These codas are almost never the wearer's own coda credited a second time. Most start 0.1–0.5 s apart and often share the click count. That looks like overlapping, possibly matched codas of the kind described in the Dominica literature. *Corrected in [#902](https://github.com/DenisSergeevitch/whales2human/pull/902):* the earlier text said that, without ranges, we could not show the other voice's start had reached the wearer. On the wearer's own tag, an onset recorded first had reached the wearer, because the tag rides on it. What the range would add is the emission time, not the reception time.
 
 ## Counterexamples
 
@@ -76,7 +76,7 @@ The ten gaps where adding the other voices hurt the forecast most all come from 
 ## What this rules out, and what it does not
 
 - **Ruled out on these annotations:** a forecastable effect of the *content* of the other voices' codas (count and duration) on *when* the tag wearer calls next. This holds beyond the voices' timing and the wearer's own history. That bounds the single-cue failures above as a group, for this target.
-- **Not shown:** a listener response. The only timing gain came from codas starting within half a second of each other. The planned check removes it. Overlap alone cannot separate a response from a shared trigger, and the cue may not have arrived in time.
+- **Not shown:** a listener response. The only timing gain came from codas starting within half a second of each other. The planned check removes it. Overlap alone cannot separate a response from a shared trigger. ([#902](https://github.com/DenisSergeevitch/whales2human/pull/902) tests the arrival order on the wearer's tag. Earlier version: "and the cue may not have arrived in time.")
 - **Not tested:** the form of the wearer's next coda (type, tempo), movement, or identified individual callers. "Other voices" pools every non-focal whale.
 
 ## Limits
