@@ -100,6 +100,16 @@ The wearer's own signature gives the highest HR, so there is some IPI structure.
 
 **Rotation null centres.** Primary: HR 1.155, p_lower 0.168. Worksheet variant: HR 1.077, p_lower 0.014. Nothing removed: HR 1.058, p_lower 0.008.
 
+## Related evidence from review
+
+@abarsegov reproduced both estimates and checked which codas move the result ([comment](https://github.com/DenisSergeevitch/whales2human/pull/1059#issuecomment-7928732905), [plan, fits and replay](https://github.com/abarsegov/whales2human/blob/987e54a9582bc247f8ee432c4c62ac60e963fadf/experiments/caller-switches.md)). These are his numbers, not recomputed here.
+
+- **Which exclusions matter.** The 43 codas excluded by audio but not by worksheet account for 83.5% of the rise in log HR. Restoring the 6 reliable worksheet-only exclusions accounts for another 16.3%. Using the worksheet value where the audio IPI is unreliable still gives HR 0.948.
+- **The 43 look ordinary.** He kept the 82 common exclusions fixed and placed 43 random reliable codas from outside the worksheet band, with the same count per clip. The audio HR or higher came up in 410 of 999 placements (343 of 999 when click counts are also matched).
+- **Single codas.** Switching any one of five codas back to its worksheet status takes the point estimate below 0.90: sw140b clip 25 rows 4, 6 and 11, sw143a clip 2 row 7 and clip 7 row 36.
+
+This supports the inconclusive reading.
+
 ## Checks
 
 - **Before outcomes.** The plan was pushed at 21:36:55 UTC on 21 December ([d8b6abd](https://github.com/lemonleks/whales2human/blob/d8b6abd5/experiments/audio-caller-check-plan.md)). The scorer, its self-tests and gate, the independent recount and its gate were pushed at 21:47:54 ([5202331](https://github.com/lemonleks/whales2human/commit/52023313)). The scored output followed at 21:48:58 ([4352bfa](https://github.com/lemonleks/whales2human/commit/4352bfa8)). Push times are from the fork's activity log. The post hoc checks came after the review.
