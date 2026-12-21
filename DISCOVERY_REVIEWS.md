@@ -212,4 +212,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#217](https://github.com/DenisSergeevitch/whales2human/pull/217). The [second-click forecast](theories/failed/return-at-two.md) slightly increased error on seven dates considered together and on one separate deployment. No discovery changed.*
 
+*Reviewed 2026-12-20 in [#294](https://github.com/DenisSergeevitch/whales2human/pull/294). No discovery changed. With [all starts fixed](theories/failed/fixed-starts.md), the deficit after the last click missed the planned threshold on seven dates combined.*
+
 *Reviewed 2026-12-20 in [#405](https://github.com/DenisSergeevitch/whales2human/pull/405). No discovery changed. The [warning split](theories/current/warning-expiry.md) concerns the timing of marked returns. Five of six comparable dates have just one upcoming alert and the screened contrast misses the planned size. After [review](https://github.com/DenisSergeevitch/whales2human/pull/405#pullrequestreview-6433133175), both wearer models had greater 250 ms loss than a constant 50% on these six dates.*
