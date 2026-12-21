@@ -27,6 +27,27 @@ class TestTravel(unittest.TestCase):
         self.assertIn('instant', flags[0])
         self.assertIn('slow', flags[10000])
 
+    def test_history_window_excludes_left_includes_right(self):
+        """Count starts in (t - 120 s, t] in the actual forecast features."""
+        t = 62_400_000
+        # Different types at the endpoints expose a swap even if the total stays two.
+        for left_rc in (True, False):
+            marks = {'182a': [example(t-120_000, rc=left_rc),
+                              example(t-60_000, rc=not left_rc),
+                              example(t, rc=not left_rc)],
+                     '182b': [example(t-5_000, '182b', 3000)]}
+            expected_a = [0, 2] if left_rc else [2, 0]
+            for broad in (False, True):
+                with self.subTest(left_rc=left_rc, broad=broad):
+                    rows, _ = st.grid('182', marks, 30, broad)
+                    # Each pair gives [RC, BUZZ] for the recipient, then the caller.
+                    counts = {dst: (x[4:6], x[-7:-5])
+                              for dst, time, _, x, _, _ in rows if time == t}
+                    self.assertEqual(counts['b'], ([1, 0], expected_a))
+                    # A start at t is eligible as a recipient only in the expanded grid.
+                    if broad:
+                        self.assertEqual(counts['a'], (expected_a, [1, 0]))
+
     def test_future_fix_ignored(self):
         a = [example(100)]
         b = [example(0, '182b', 9000)]

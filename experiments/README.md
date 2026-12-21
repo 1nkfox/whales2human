@@ -4248,7 +4248,9 @@ P="$D/env/bin/python"
 OPENBLAS_NUM_THREADS=1 "$P" -IB experiments/sound_travel.py "$D/trains.csv" --details "$D/details.csv" > "$D/scores.json"
 ```
 
-Expect ten tests. For 182 and 186, primary forecast hits 0/243 and
+Expect eleven tests, including a check that RC and BUZZ history counts
+exclude starts exactly 120 s old and include starts at the prediction time.
+For 182 and 186, primary forecast hits 0/243 and
 3/428, expanded 10/271 and 49/568. In primary → chains → tests → all,
 sum_1 is 21/87 and 166/211. Gains compare with the context forecast,
 positive for improvement. The optional new CSV records the run label,
