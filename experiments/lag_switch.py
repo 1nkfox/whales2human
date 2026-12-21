@@ -301,9 +301,57 @@ def checks(original):
             print(k, 'directions', len(z), 'single four repeat joint', *sum(z, np.zeros(4,int)))
 
 
-def run(root, day, details, extra):
+def rigid(a, b, u, v, slot):
+    """Move a four-snippet donor by one offset. Times index the start of each window."""
+    x, donor = (w-w.mean(1, keepdims=True) for w in (u,v))
+    rx = corr(x)
+    offset = np.subtract.outer(b.marks[:4], a.marks[:4])
+    offset -= offset[slot, slot]
+    hits = np.ones(4, bool)
+    touch = False
+    for gap in GAPS:
+        y = np.zeros_like(x)
+        for (j,k), shift in np.ndenumerate(offset+gap):
+            if abs(shift) < 600:
+                y[k, max(0,shift):min(600,600+shift)] += donor[j, max(0,-shift):min(600,600-shift)]
+                touch |= (j,k) != (slot,slot)
+        y -= y.mean(1, keepdims=True)
+        anchor = np.zeros_like(x)
+        anchor[slot,gap:] = donor[slot,:-gap]
+        anchor[slot] -= anchor[slot].mean()
+        mix = curves(corr(x+y))
+        odd, even = (pick(c.sum(0)) for c in (mix[::2], mix[1::2]))
+        pooled = pick(mix.sum(0))
+        alone = pick(curves(corr(x+anchor)).sum(0))
+        control = pick(curves(rx+corr(y)).sum(0))
+        agree = max(abs(odd-gap), abs(even-gap), abs(even-odd)) <= 6
+        hits &= [abs(pooled-gap) <= 6, abs(alone-gap) <= 6,
+                 abs(control-gap) <= 6, abs(pooled-gap) <= 6 and agree]
+    both, one, base, joint = hits
+    return [touch, both, one, base, joint, both and not one, one and not both]
+
+
+def train(original):
+    print('train: extra contact, rigid, anchor only, control, joint, gained, lost')
+    groups = defaultdict(list)
+    for a,b,u,v in original:
+        clean = max(abs(u).max(),abs(v).max()) < .999*32768
+        for left,right,x,y in ((a,b,u,v), (b,a,v,u)):
+            for slot in range(4):
+                result = rigid(left, right, x, y, slot)
+                groups[a.file].append((result, clean))
+    for file, group in groups.items():
+        print('file', file, len(group), *np.sum([z for z,_ in group], axis=0))
+    for exclude in (False, True):
+        all_rows = [z for g in groups.values() for z,ok in g if ok or not exclude]
+        print('train clean only', exclude, len(all_rows), *np.sum(all_rows, axis=0))
+
+
+def run(root, day, details, extra, use_train):
     calibration()
     original = pairs(root, day)
+    if use_train:
+        return train(original)
     if extra:
         return checks(original)
     for name,level,crop in [('primary',1.,False),('half',.5,False),
@@ -326,5 +374,6 @@ if __name__ == '__main__':
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--details', action='store_true')
     mode.add_argument('--checks', action='store_true')
+    mode.add_argument('--train', action='store_true')
     args = parser.parse_args()
-    run(args.data, args.day, args.details, args.checks)
+    run(args.data, args.day, args.details, args.checks, args.train)
