@@ -1,10 +1,10 @@
-"""T-224. How redundant is the W02 fast-opening cue with prior descent?
+"""T-224. How often do the W02 fast-opening and prior-descent forecasts agree?
 
 Replays dive.py's report from the 45 derived decisions (dive-events.csv) and
-decomposes the predictive value shared between the acoustic fast cue and the
-prior-descent cue: joint 2x2 table, both/fast-only/descending-only/neither correct,
+counts agreement: joint 2x2 table, both/fast-only/descending-only/neither correct,
 agreement rate, and an exact McNemar/binomial test on the discordant pairs. Also
 reproduces the within-tag hypergeometric expectation and whole-date sign-flip tail.
+The frozen descriptive label cannot establish redundancy or equivalence.
 
 The tagged caller about itself; no recipient claim. Reused launch events ->
 exploratory reanalysis, not replication.
@@ -111,7 +111,8 @@ def main():
     print(f"  both correct {both}, fast-only {fast_only}, descending-only {desc_only}, "
           f"neither {neither}")
     print(f"  agreement (fast==descending): {agree}/{len(rows)} = {agree/len(rows):.3f}")
-    print(f"  fast net unique value (fast-only - desc-only): {fast_only - desc_only:+d}")
+    print("  date contrasts: 2015-03-02 fast wins 1 loses 2; "
+          "2015-03-31 fast wins 1 loses 1")
 
     p = mcnemar_exact(fast_only, desc_only)
     print(f"\nMcNemar exact two-sided p on {fast_only + desc_only} discordant "

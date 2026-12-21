@@ -510,7 +510,7 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
-## W02 redundancy
+## W02 agreement
 
 [Plan](w02-redundancy-plan.md) · [analysis](w02_redundancy.py) · [independent check](w02_redundancy_check.py) · [result](../discoveries/dive-redundancy.md).
 [T-224](https://github.com/DenisSergeevitch/whales2human/pull/224) compares the

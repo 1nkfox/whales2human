@@ -2,7 +2,7 @@
 
 Does NOT import w02_redundancy.py or dive.py. Re-reads dive-events.csv and re-derives
 the sound/movement counts, the within-tag hypergeometric expectation (own
-convolution), the joint table, the redundancy decomposition and the exact binomial
+convolution), the joint table, the agreement counts and the exact binomial
 McNemar p, then asserts the decisive values. Same analyst, same data: a calculation
 check, not replication.
 

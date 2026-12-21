@@ -60,7 +60,8 @@ are long dives; when both say "no" (23 events) none are. All uncertainty lives i
 - **Descending-only correct: 3** (rows 514, 1197, 2552).
 - **Neither: 0.**
 - **Agreement (fast == descending): 40/45 = 0.889.**
-- Fast net unique value (fast-only − descending-only) = **−1**.
+- The five disagreements are the date-level counts below: 2 March wins 1 loses 2,
+  31 March wins 1 loses 1.
 
 ### Date-level contrasts
 
@@ -106,7 +107,7 @@ paired tags with verified arrivals and both histories are required (T01).
 ## Reproduce
 
 Standard library only; the input CSV is already in the repo. See
-[experiments/README.md](../experiments/README.md#w02-redundancy).
+[experiments/README.md](../experiments/README.md#w02-agreement).
 
 ```sh
 python3 -I experiments/w02_redundancy.py --csv experiments/w02-redundancy-joint.csv
