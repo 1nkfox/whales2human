@@ -168,3 +168,9 @@ remaining onsets. Also drop the entire sw140a tag to cover possible
 missed links. Keep adjacency barriers, rematch level pairs, retain the
 original score and report the range. This tests dependence on potentially
 shared views, without establishing unique emissions or independent dates.
+
+The 22 components each had one scored view. Removing all of them gave
+−.01960 bits. Dropping all of 140a gave +.30864, though the 72 remaining
+returns still favored repeating. Break this result down by test date and
+repeat with the other May 20 receiver removed. These are descriptive
+checks of recording dependence, with no choice of a preferred receiver.
