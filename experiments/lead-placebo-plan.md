@@ -146,3 +146,17 @@ Two diagnostics, chosen after seeing the profile, so **exploratory**:
   short (O/E_own of short similar to the 1.8–2.1 of the near windows). If it appears in
   both, the wearer's own coda does not explain it. If E_own < 10 in a subset, that subset
   is underpowered and decides nothing.
+
+## Correction, prior work missed (added after scoring)
+
+The sentence above, "Not yet computed by anyone, as far as the PR list and log show", is
+wrong. [#740](https://github.com/DenisSergeevitch/whales2human/pull/740) (@weals-theater,
+open) had already compared other-voice starts 0.2 to under 1 s **before** a wearer start with
+the same window **after** it, on the same S19A intervals. It used held-out log gain over
+history, not a joint hazard model. It found the earlier window ahead (+.03497 vs −.00367
+nats per start, 11 of 12 dates). That lead reversed (+.04315 to −.01227 on 812 starts)
+once comparison moments near other wearer starts were isolated. We found #740 only when we
+read the #737 May plan, after this branch was scored. Our 0.2–1 s sensitivity (1.73,
+1.18–2.54) agrees with its first result. The parts #740 does not cover are the joint ±1 s
+model, the ±0.5 s symmetry (D1) and the wearer-coda-length check (D2). The frozen text
+above is left unchanged.

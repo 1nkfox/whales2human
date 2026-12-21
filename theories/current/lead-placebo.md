@@ -54,6 +54,16 @@ are missed, or avoided, while the wearer's own new coda is still running (maskin
 Our masking explanation failed. We leave the shortage unexplained. One candidate, untested:
 another whale that has just started (the 0–0.5 s excess) does not start again straight away.
 
+## Earlier work on the same question
+
+[#740](https://github.com/DenisSergeevitch/whales2human/pull/740) (@weals-theater, open)
+already compared other-voice starts 0.2–1 s before and after wearer starts on these
+intervals, using held-out log gain. The earlier window led on 11 of 12 dates. The lead
+reversed on 812 starts when comparison moments near other wearer starts were isolated. We
+missed #740 when planning ([correction](../../experiments/lead-placebo-plan.md#correction-prior-work-missed-added-after-scoring)).
+Our 0.2–1 s hazard ratio (1.73, below) agrees with its first result. This page adds the
+joint ±1 s model, the ±0.5 s symmetry and the wearer-coda-length check.
+
 ## Sensitivity
 
 | Change | HR_lag / HR_lead (95%) |
