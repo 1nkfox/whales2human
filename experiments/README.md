@@ -4229,3 +4229,19 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Ten reference codas
+
+[T-828](../theories/current/type-budget.md) · [Plan](type-budget-plan.md).
+Use Python 3.12 (tested on 3.12.16), standard library only. Set F to the
+original [S01 DominicaCodas.csv](../SOURCES.md#s01-dominica-dialogues) with
+its published checksum. Set D to a private output directory. No manual steps.
+
+```sh
+python3 -IB experiments/type_budget.py "$F" > "$D/budget.txt"
+python3 -IB experiments/type_budget_check.py "$F" "$D/budget.txt"
+```
+
+Read the per-unit dates, donors, target counts, four coverage probabilities
+and expected distinct types for the split and latest. Expect primary gain
+0.06280038. The separate sequential-draw check prints verified 66, 56, 60.
