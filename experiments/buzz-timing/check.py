@@ -1,9 +1,11 @@
 """Reconstruct T-1006 using pyreadr, arithmetic clock offsets and augmented least squares."""
 
 import hashlib
+import itertools
 import math
 import sys
 import warnings
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -108,6 +110,29 @@ def refit(train, test, field, target):
     raise RuntimeError("IRLS failed")
 
 
+def three_scores(pair, test, error, residual):
+    """Four choices per pair. Refit the loss curve from MSE at weights 0, +1 and -1."""
+    for bits in itertools.product((0, 1), repeat=2):
+        grid = dict(zip(pair.split(), bits))
+        idx = [i for i, (key, *_) in enumerate(test) if grid[key[3]] == key[0]]
+        yield [np.mean((error[idx] - w*residual[idx])**2) for w in (0, 1, -1)]
+
+
+def joint_check(scores):
+    # First find the smallest positive weight saving 1% in each combination.
+    # A pair losing at that weight cannot improve at any larger weight.
+    reached = together = 0
+    for combo in itertools.product(*scores):
+        start, plus, minus = np.asarray(combo).T
+        a, b = (plus+minus)/2-start, (plus-minus)/2
+        roots = np.roots([a.mean(), b.mean(), .01*start.mean()])
+        viable = [v.real for v in roots if v.imag == 0 and v.real > 0]
+        if viable:
+            reached += 1
+            together += int((a*min(viable)+b < 0).sum() >= 3)
+    print("grids reaching 1% / also improving three pairs", reached, together)
+
+
 def verify(folder, report, later):
     printed = {}
     for line in report.read_text().splitlines():
@@ -120,7 +145,7 @@ def verify(folder, report, later):
     training = {pair: list(reconstruct(tags, pair.split(), 0)) for pair in EARLY}
     if later:
         tags.update(read(folder, True))
-    total, gains = 0, []
+    total, gains, scores, counts = 0, [], [], Counter()
     for pair in LATE if later else EARLY:
         train = [row for group in EARLY if group != pair for row in training[group]]
         test = [row for phase in (0, 1) for row in reconstruct(tags, pair.split(), phase)]
@@ -136,8 +161,15 @@ def verify(folder, report, later):
         primary = np.array([d[0][0] == 0 for d in test])
         gains.append(saved[primary].mean())
         total += len(test)
+        counts.update((row[0][-2], row[0][-1]) for row in test if row[0][0] == 0)
+        if later:
+            scores.append(list(three_scores(pair, test, actual-base, 10*bump)))
         print(pair, primary.sum(), "primary gain", gains[-1], "max discrepancy", abs(calc-expected).max())
     assert not printed
+    for cue in [0, 1]:
+        print("A", cue, "B 00/01/10/11", *(counts[cue, code] for code in ("00", "01", "10", "11")))
+    if later:
+        joint_check(scores)
     print("verified both grids", total, "equal-group primary gain", np.mean(gains))
 
 

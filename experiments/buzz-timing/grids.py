@@ -29,7 +29,7 @@ def main(report):
                       for r in data]
             scores.append(np.mean(chosen, axis=0))
         grids.append(scores)
-    base, linear, quadratic, gain = np.array(grids).T.swapaxes(1, 2)
+    base, linear, quadratic, gain = np.moveaxis(np.asarray(grids), -1, 0)
     np.testing.assert_allclose(gain, .1*linear-.01*quadratic, atol=1e-11, rtol=0)
     saved = gain.mean(axis=1)
     w = np.maximum(0, linear.mean(axis=1))/(2*quadratic.mean(axis=1))
@@ -41,6 +41,14 @@ def main(report):
     for name, result in [("fixed", saved), ("optimized", best)]:
         fraction = result / base.mean(axis=1)
         print(name, "best relative gain", fraction.max(), "at least 1%", (fraction >= .01).sum())
+    # A pair improves only for 0 < w < linear/quadratic. Relax the
+    # strict upper end to bound the maximum with three improving pairs.
+    limit = np.sort(linear/quadratic, axis=1)[:, -3].clip(min=0)
+    constrained = np.minimum(w, limit)
+    bound = constrained * (linear.mean(axis=1)-constrained*quadratic.mean(axis=1))
+    fraction = bound/base.mean(axis=1)
+    print("three wins possible", (limit > 0).sum(), "upper bound on relative gain",
+          fraction.max(), "at least 1%", (fraction >= .01).sum())
     for g, col in zip(groups, gain.T):
         print(g, "range", col.min(), col.max())
 
