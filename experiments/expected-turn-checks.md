@@ -107,3 +107,18 @@ band instead of the decision, keeping both models' targets, slots and
 acoustic histories fixed. Higher rotation through decision on marked
 slots on all ten dates might have created a forecast correction specific
 to that history. No new test sample remains.
+
+Keeping the augmented model's movement coefficients fixed and replacing
+the mark by its training frequency also beat using the actual mark on
+marked slots on every later date. Ending movement history at the band
+opening reduced development savings to 0.145% and reversed later savings
+to −1.419%. Neither calculation replaces the original.
+
+A post hoc source audit first tried exact REC and TsTo against S01.
+That left 480 development lines and 130 later lines unmatched. Allowing
+1 ms did not fix the REC mismatch. With tag and exact TsTo instead, all
+1,156 development lines and 120 later lines had a unique hit with the
+same role. The other 66 are on 103a outside S01. The truncated sw061b00
+in S19A spans three S01 labels. No scored slot straddles those labels.
+As a check, split development rotations by S01 recording as well as S19A
+REC. This checks the null, not a new prediction.

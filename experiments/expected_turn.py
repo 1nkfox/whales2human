@@ -148,10 +148,12 @@ def log_rates(window):
     return np.log1p(path / 2), tuple(np.log1p(fine * 2))
 
 
-def features(window, rates, group, t, gap, shift_ticks):
+def features(window, rates, group, t, gap, shift_ticks, *, motion_only=False):
     # t is sample 200. Only use motion through decision, onsets before band.
     end = 206 - shift_ticks
-    stop = t - BAND - Decimal(shift_ticks) / 10
+    stop = t - BAND
+    if not motion_only:
+        stop -= Decimal(shift_ticks) / 10
     history = [c for c in group if stop - 20 <= c.start < stop]
     own = [c.start for c in history if c.role == 1]
     depth = window[end, 0]
@@ -175,6 +177,7 @@ class Slot:
     x: tuple
     prior_x: tuple
     lead_x: tuple
+    preband_x: tuple
     fine: tuple
     y: float
     prior_y: float
@@ -214,6 +217,7 @@ def select(root, tags):
                        features(window, rates, group, t, v.start-u.start, 0),
                        features(window, rates, group, t, v.start-u.start, 60),
                        features(window, rates, group, t, v.start-u.start, 46),
+                       features(window, rates, group, t, v.start-u.start, 12, motion_only=True),
                        fine, rates[220], rates[160], rates[174])
         report(tag, "calls", len(group), "nonwearer", sum(c.role != 1 for c in group),
                "click entries", len(marks), "REC", len({c.rec for c in group}), dict(counts))
@@ -386,6 +390,43 @@ def challenges(root, slots, results, later):
             report(tag, *(f"{v:+.6f}" for v in diff))
 
 
+def contributions(slots, results, later):
+    """Post hoc. Which slots supply the gain? Keep the original date weights."""
+    tags = np.array([s.tag for s in slots])
+    panel = np.isin(tags, LATER if later else DEV)
+    cue = np.array([int(bool(s.mark)) for s in slots])
+    x = np.column_stack(([s.x for s in slots], cue))
+    y, _, base, marked = results.T
+    neutral = marked.copy()
+    for train, test in folds(tags, later):
+        _, beta = ridge(x, y, train, test)
+        neutral[test] -= beta * (cue[test] - cue[train].mean())
+    gain = (base-y)**2 - (marked-y)**2
+    direct = (neutral-y)**2 - (marked-y)**2
+    dates = np.unique(tags[panel])
+    mean = np.mean([gain[tags == tag].mean() for tag in dates])
+    deletions = []
+    report("tag, mark, n, wins, history loss, cue loss, neutral loss")
+    for tag in dates:
+        ix = tags == tag
+        for flag in (1, 0):
+            part = ix & (cue == flag)
+            if part.any():
+                report(tag, flag, part.sum(), (gain[part] > 0).sum(),
+                       *(f"{np.mean((p[part]-y[part])**2):.8f}" for p in (base, marked, neutral)))
+        if ix.sum() > 1:
+            deletions.extend(mean + (gain[ix].mean()-gain[ix])/(ix.sum()-1)/len(dates))
+    for flag in (1, 0):
+        for label, delta in (("vs history", gain), ("vs neutral", direct)):
+            by_day = [np.mean((delta * (cue == flag))[tags == tag]) for tag in dates]
+            report("contribution", flag, label, f"{np.mean(by_day):+.9f}")
+    if deletions:
+        report("nonpositive after one deletion, fixed fits", sum(v <= 0 for v in deletions),
+               "/", len(deletions), "range", min(deletions), max(deletions))
+    report("motion history through left edge of band")
+    score([replace(s, x=s.preband_x) for s in slots], later)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
@@ -397,6 +438,7 @@ def main():
     _, before = score(slots, args.later, prior=True, challenge=True)
     audit(slots, result, args.later)
     challenges(args.root, slots, result, args.later)
+    contributions(slots, result, args.later)
     if not args.later:
         omit = []
         for tag in DEV:
