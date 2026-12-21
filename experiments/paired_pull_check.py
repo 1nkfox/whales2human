@@ -99,6 +99,9 @@ def check(calls, sounds):
     print("base actual swapped", mean(abs(y-v) for _, v, y in triples)/60,
           *(mean(abs(t-u) for t, u in zip(centers, order))/600
             for order in (cues, cues[::-1])))
+    own = [abs(20*y - (22 if v < 12000 else 19)*v)/1200 for _, v, y in triples]
+    print("post hoc B only", own, mean(own), "cutoff (lower, upper]",
+          sorted(v/60 for _, v, _ in triples))
     print("best fixed interval ms", sorted(t/60 for t in centers),
           "minimum loss", abs(centers[1]-centers[0])/1200)
 

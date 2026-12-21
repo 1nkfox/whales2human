@@ -115,9 +115,9 @@ def analyze(root):
             u = np.diff(a.marks[:2])[0]/60
             v, y = np.diff(b.marks[:3])/60
             scores[name].append((u, v, y))
-            print("A B target last loss updated loss gain strict wide", u, v, y,
+            print("A B target last loss updated loss gain strict wide-A wide-B", u, v, y,
                   abs(y-v), abs(y-v-.1*(u-v)), abs(y-v)-abs(y-v-.1*(u-v)),
-                  peer is not None, a.key in wide)
+                  peer is not None, a.key in wide, b.key in wide)
     print(counts)
     rotations, gains = [], []
     for name, rows in scores.items():
@@ -131,7 +131,7 @@ def analyze(root):
         draws = [sum(z)/len(gains) for z in product(*rotations)]
         print("gain", mean(gains), "tail", sum(z >= mean(gains)-1e-10 for z in draws), len(draws))
         if len(gains) > 1:
-            print("omit", [(sum(gains)-z)/(len(gains)-1) for z in gains])
+            print("omit", [float((sum(gains)-z)/(len(gains)-1)) for z in gains])
 
 
 if __name__ == "__main__":

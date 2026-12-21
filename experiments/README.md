@@ -4229,3 +4229,26 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Paired tempo correction
+
+[T02 #538](../theories/current/paired-pull.md) · [plan](paired-pull-plan.md)
+· [forecast](paired_pull.py) · [recount](paired_pull_check.py).
+From [S04](../SOURCES.md#s04-may-recordings) put all 21 May 20 worksheets
+(sw140a and sw140b) and the seven FLACs in [this manifest](sensor-shape.sha256)
+directly in D. Use original files. Additional worksheet digests come
+from [inputs.sha256](inputs.sha256). No manual timing adjustments.
+From the root with D set to that folder and Python 3.14.0 run
+
+```sh
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0 xlrd==2.0.2
+"$P" -I experiments/paired_pull.py "$D"
+"$P" -I experiments/paired_pull_check.py "$D"
+```
+
+Expect 22 primary links, 19 with expanded competition, 0/11 spectral
+credits, two scored trials with 8.5775 ms mean saving. The checker
+prints 53.2167, 44.6392 and 52.9442 ms for repetition, actual cue and
+swapped cue. The post hoc B-only comparison gives 44.5167 ms.
