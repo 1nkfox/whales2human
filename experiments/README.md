@@ -4229,3 +4229,7 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Persistence of shipping-noise labels
+
+[T-930](../theories/current/noise-runs.md) · Download the [S01 dialogue CSV](../SOURCES.md#s01-dominica-dialogues) and [S82R workbook](../SOURCES.md#s82r-recording-identifiers) separately. Run `python3 -I experiments/noise_runs.py /path/to/sperm-whale-dialogues.csv /path/to/Results.xlsx` with openpyxl. Add `--details` to see disagreement locators. Expect 8 changes among 934 adjacent labeled pairs and 5 differences in 667 forecasts. The expanded workbook gives 18 changes in 1,247 pairs. No manual matching.
