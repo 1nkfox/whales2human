@@ -111,3 +111,11 @@ on the other tag within 250 ms on aligned clocks. Separately report
 exactly which of origin, target and latest A causes exclusions, unique
 A lines and matched times, near-zero offsets (≤20 ms) and ±3 s
 decoy alignments. These are retrospective diagnostics only.
+
+## Timing audit
+
+The 549 all have the A row linked directly to the **B anchor**
+within 250 ms, not just some other match. The other three are near
+warning boundaries (about 254, 252 and 1,996 ms). Check both signs
+of a 5 ms change to each pair clock, opposite by direction, across
+all original opportunities. Count newly flagged ticks too. No refit.
