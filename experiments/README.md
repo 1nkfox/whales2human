@@ -4252,6 +4252,15 @@ python3 -I experiments/roll_return.py "$D" --details "$OUT/rows.tsv" \
   --s01 "$D/S01/sperm-whale-dialogues.csv"
 ~~~
 
+For the [post-review comparison](roll-return-review.md), run
+`python3 -I experiments/roll_shuffle.py "$D"` with S19A and S06.
+Expect forward mean shuffled gain −.033347 and lower count
+5,356/10,000, backward mean −.002155 and upper count 34/10,000.
+The script refits the augmented ridge by block elimination and
+checks five draws per direction against full solves. Use decimal
+medians with strict >0.05 ms. Exclude each adjacent pair where
+either start is shared by any other row on that tag.
+
 Expect 254 primary pairs and 80 flags. Summary rows give cases, flagged
 cases, dates, dates with both states and mean squared errors in order
 persistence, baseline, augmented. Expected primary gain −0.033440347.
