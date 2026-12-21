@@ -276,3 +276,18 @@ comparing many hits with the same few short or distant controls.
    from the two CSVs and on small synthetic graphs. If the published
    counts or rounded medians fail to reproduce, resolve before
    interpreting. No inference of physical silence or source identity.
+
+### Can a re-pairing alone change the majority?
+
+The two bounds above are now known (1–3 of 5 and 4–19 of 22).
+They allow the selected rows to change. Check one narrower explanation:
+could two **equal-length hits** exchange their controls while every
+selected row and the length differences stay the same? Require a
+maximum assignment under the nine-click, no-fallback rule. Predict
+that in each source one such swap can take the number of longer hit
+lags from at most half to more than half. Look for an explicit example
+by enumerating equal-length hit pairs and their shared control pairs.
+Require an extension to maximum size with the necessary count on the
+remaining rows. If no such extension exists for any candidate, the
+prediction fails for that source. Check with an independent search.
+This post hoc check cannot estimate how likely either pairing is.

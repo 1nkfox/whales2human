@@ -185,6 +185,91 @@ removed.** These checks cannot validate that deletion. The package
 verifier also admits nonpositive control intervals. The single negative
 case here belongs to a group with no hit to score.
 
+## How often was a control within two clicks?
+
+**9 of 62 on S01 and 45 of 77 on S05.** The other comparisons
+use a more distant length. In S01 line 3219 has 25 clicks; the
+closest controls (3202 and 3204) have nine. In S05 line 2795 has
+27 clicks and the nearest controls (2933 and 2935) have 17.
+
+This is an exploratory follow-up to [#222](https://github.com/DenisSergeevitch/whales2human/pull/222)
+at `4d1c0e8b`, planned at `c59af37e` after reading both results.
+The [P3 paragraph](https://github.com/DenisSergeevitch/whales2human/blob/e3759c7a9e43f7a378cf29425aca0d850cd96017/experiments/ending_silence-plan.md#L76-L81)
+mentions nine clicks and nearest length. Both the package and #222
+start from controls with at least three. The [objection about the threshold](https://github.com/DenisSergeevitch/whales2human/pull/222#issuecomment-7926996746)
+was withdrawn. We keep the original score and measure its coverage.
+
+Keep positive lags of ordinary rows and W01 abstentions in the same
+recording and local label. Compare each hit lag to the median of
+all qualifying controls within two clicks. With fallback, use all
+ties at the nearest length if the band is empty. S01 keeps 2,759 rows
+after the cross-tag filter alone. Of 71 hits, 65 have a positive lag;
+466, 1510 and 2461 lack a baseline. On S05, 77 of 79 hits have
+a positive lag and all 77 have a baseline.
+
+| Source | Minimum and fallback | Scored | Fallback | Distinct controls | Used more than once | Above 1 | Median | Original on same hits |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| S01 | 3, yes (#222) | 62 | 53 | 72 | 39 | 24 | 0.870699 | 0.870699 |
+| S01 | 3, no | 9 | 0 | 14 | 2 | 3 | 0.911479 | 0.911479 |
+| S01 | 9, yes | 31 | 24 | 18 | 11 | 12 | 0.790779 | 0.790779 |
+| S01 | 9, no | 7 | 0 | 9 | 2 | 3 | 0.911479 | 0.911479 |
+| S01 | W01 abstention, no | 2 | 0 | 4 | 0 | 2 | 2.428444 | 2.747743 |
+| S05 | 3, yes (#222) | 77 | 32 | 37 | 26 | 47 | 1.913570 | 1.913570 |
+| S05 | 3, no | 45 | 0 | 31 | 18 | 29 | 1.913570 | 1.913570 |
+| S05 | 9, yes | 77 | 32 | 37 | 26 | 47 | 1.913570 | 1.913570 |
+| S05 | 9, no | 45 | 0 | 31 | 18 | 29 | 1.913570 | 1.913570 |
+| S05 | W01 abstention, no | 2 | 0 | 1 | 1 | 0 | 0.558967 | 1.209747 |
+
+Raising the minimum to nine with fallback loses half the S01 hits
+and changes **none** of the 31 retained ratios. On S05 the median
+stays at 1.914 even after removing fallback. Controls 4173, 4244
+and 4841 each enter 16 comparisons. Requiring that the control
+passed the W01 opening gate leaves just hits 2048 and 2070 against
+one abstention (1919) in CETI23-283. Two rows cannot establish the
+direction of an effect.
+
+### Can each hit have its own control?
+
+Require at least nine clicks and a difference of at most two.
+Match as many hits as possible, using each control once. Among
+these largest assignments, minimize and maximize how often the hit
+lag is strictly longer than its paired control lag. The comparison
+now uses one control per hit, so it answers a different question
+from the median-of-controls calculation above.
+
+| Selection | Original ratios | Within band | Distinct pairs possible | Longer hit lags |
+| --- | ---: | ---: | ---: | ---: |
+| S01 cross-tag | 62 | 7 | 5 | 1–3 |
+| S01 after both deletions | 62 | 7 | 5 | 1–3 |
+| S01 largest tag per date | 56 | 7 | 5 | 1–3 |
+| S05 | 77 | 45 | 22 | 4–19 |
+| S05 without CETI23-292 | 49 | 24 | 16 | 4–13 |
+
+The majority-coverage prediction **failed on both sources**.
+The direction predictions are **inconclusive**. Assignments of the
+same size give different majorities. For instance, S01 hit 2295 has
+a lag of 4.1210855 s, longer than 2294's 3.9906280 s but shorter
+than 2296's 4.2275667 s. These three consecutive intervals also
+illustrate why distinct predecessors do not ensure independence.
+
+- S01 supplies one pair on 2015-03-02, three on 2015-03-26 and one
+  on 2015-03-31. The four remaining dates supply none. Five hits on
+  2015-03-26 share just three controls (1671, 1672 and 1685).
+  Omitting that date leaves two supported hits, median 2.748;
+  across all date omissions the strict median ranges from 0.771
+  to 2.748 with only two to five distinct pairs possible.
+- In S05, CETI23-292 supplies 21 of 45 hits with controls in the band
+  but at most six distinct pairs. Across the 17 segment omissions
+  the strict median ranges from 1.170 to 1.975. The maximum number
+  of distinct pairs ranges from 16 to 22. In every omission both
+  sides of the majority decision are possible. All segments belong
+  to one encounter, and the labels track overlap layers.
+
+The ranges describe choice of controls, without assigning probabilities
+to the alternatives. The high S05 median survives the length restriction.
+Evidence that the ending itself matters would require more openings
+of comparable length without a trigger and independent follow-up.
+
 ## Disjoint transitions and short intervals
 
 Among the 2,748 reconstructed rows, 275 recording-label groups leave
@@ -462,3 +547,30 @@ successor (0 if absent) and all `rebuild` peer lists. An independent
 check assigned tracks with priority queues, ranked peers in integer
 time and counted remaining clicks directly. It matched 17,193 row
 assignments, 1,770 uses, 1,344 rebuilt forecasts and 108 score rows.
+
+For the [length comparison](ending_controls.py) use the same two CSVs:
+
+```sh
+python3 -I experiments/ending_controls.py \
+  "$D/S01/sperm-whale-dialogues.csv" "$D/S05/Haifa_annotations.csv" --details
+```
+
+Expect 104 summary lines, 1,688 with details. `start` counts hits,
+positive lags and hits with a baseline. `pool` lists scored, missing
+among positive lags, distant fallback, uses, distinct controls, reused
+controls, peak uses, ratios above one, median and original median on
+the retained hits. `support` gives original and in-band counts, strict
+median, maximum pairs and both extremes for longer hit lags. `case`
+gives group, hit line, length, lag in ns, fallback flag, exact ratio
+and control lines. `assign` gives the hit and both chosen controls
+(zero for unmatched). Row numbers include the header.
+
+The script sends one unit per pair along the cheapest available
+augmenting path. Charging one for longer hit lags minimizes their
+count; charging for every other outcome maximizes it at the same
+size. No pair crosses an omitted block. A second calculation used
+the SQL intervals, rational medians and dynamic programming over
+sets of used controls. After including singleton streams in the
+checker (S01 hit 2322 has no edge), all 1,688 lines agreed. Both
+extrema also matched exhaustive assignment on all 512 three-by-three
+graphs with four lag patterns each.
