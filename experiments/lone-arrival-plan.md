@@ -68,3 +68,27 @@ from independent row parsing and predictions on the same cases.
 Put the two source sets in D as in the repository inventory.
 Run python -m experiments.lone_arrival "$D" and repeat with
 --later for the remaining dates.
+
+## Implementation decisions before outcomes
+
+T-435 / [#439](https://github.com/DenisSergeevitch/whales2human/pull/439).
+The roster shows sw114a has only one B. Keep that date in the
+audit even if it supplies no cases. Separately show selection by
+the conventional seven tags (114b instead) without changing the
+primary. S04 excluded views are already removed in the inventory.
+Use the paired-opening S19A pin to stay independent of #418.
+
+Use nearest nanoseconds, 30 s inclusive, the same RECORD for all
+inputs. Earlier histories consist of series starting in that
+window only. A 2 ms tie excludes a **prior** mark, plus coincident
+starts. No peek beyond issue for this check. Reject any incomplete
+or disputed prior series, any previous B extending to issue or
+any two B histories that overlap. Retrospective quality control
+only. Mask all disputed B candidates including those on May
+sheets from distinct devices. No reclassification of A marks.
+For the missing A gap use log(.2). An A gap is available once
+both clicks arrive. The 100 ms filter keeps the original cue
+only when the mark is ≥100 ms old. Rotate within sorted records
+using independent offsets including zero. The test statistic is
+the saving against Shared. Omission checks remove test rows
+without refitting. Report no-flag dates as ties in that contrast.
