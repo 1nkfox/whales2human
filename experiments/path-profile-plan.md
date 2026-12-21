@@ -238,3 +238,22 @@ development only. Leave all frozen forecasts and reserve code unchanged.
   by −40, −20, +20 or +40 ms. Report all alignments and control
   hits. One additional sensor passing would corroborate timing only.
   Missing alignments are inconclusive. No extra test on reserve.
+
+## How specific were the two additional matches?
+
+[The five-pulse alignment](https://github.com/Waland2/whales2human/commit/cb9c48ed8f7e88a8d2e0d0bea36d6a56cc801a45)
+gave a sixth peak on B2 (Dec 19) and C (Dec 21). Two further checks
+after observing this. No changes to selection, scores or thresholds.
+
+1. Rebuild those two windows directly, including the five reference
+   peaks. Apply the same sixth-peak rule every 10 ms from −400 to
+   +400 ms around the expected time. Exclude zero from control
+   counts. Report the full grid and the number as close in time as
+   the observed peak. Controls overlap and were chosen afterwards.
+   Also report waveform similarity to the previous click on that
+   receiver by the #70 measure. Check each pairwise travel limit
+   for the six arrivals using the channel layout and 1,469 m/s
+   (nominal A triangle calibration in `bottom_hydrophones.yaml`).
+   This can expose a conflict but cannot prove a direct path.
+2. As a sensitivity only, substitute just these two earlier peaks.
+   Keep the four-candidate sensitivity and primary results.
