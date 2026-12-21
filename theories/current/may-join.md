@@ -1,6 +1,6 @@
-# T-PRNUM · Joining at the onset on the May 2018 tags
+# T-493 · Joining at the onset on the May 2018 tags
 
-**Status: inconclusive (exploratory transfer check).** @OWNER · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · [frozen plan](../../experiments/may-join-plan.md) · [scorer](../../experiments/may_join.py) · [independent check](../../experiments/may_join_check.py)
+**Status: inconclusive (exploratory transfer check).** @Takexito · [#493](https://github.com/DenisSergeevitch/whales2human/pull/493) · [frozen plan](../../experiments/may-join-plan.md) · [scorer](../../experiments/may_join.py) · [independent check](../../experiments/may_join_check.py)
 
 ## The question in plain words
 
