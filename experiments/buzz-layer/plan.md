@@ -96,3 +96,44 @@ Steps are differences in metres per minute. Use training population
 standard deviations and unweighted training rows. Shift groups in
 ascending tag and band order with NumPy default_rng. Ten-minute blocks
 are fixed UTC intervals of B decisions. No forecast or gate changed.
+
+## First score and follow-up decision
+
+[Scorer frozen before results](https://github.com/gulldan/whales2human/commit/fe0cc4b25acb24e13db23a2add74f12f98a48dff).
+On 1,097 decisions in 2019, B alone scored .13297599, paired context
+.14001603 and the update .13911761. It helped on three pairs, but
+.00089842 misses .001 and the updated model loses to B alone. **Retire.**
+Even the hindsight ceiling is only .00270539. This verdict is final.
+
+Two observations prompted additional checks. At d ≤ 100 m the raw counts
+were 56/92 vs 33/154. Just 1/999 shifts equalled or beat the full saving.
+But a rotation across a whole record can move a pursuit to another dive.
+Also, most of the saving came from 259. Before inspecting the breakdown
+of those 246 close-depth cases or scoring any earlier pair, freeze these
+exploratory checks. No threshold search or change to the primary rule.
+
+1. Within d ≤ 100 m, keep each direction and ten-minute UTC block fixed.
+   Compare joint starts (x=y=1) with their expectation over all cyclic
+   rotations of x within each block's eligible minutes, including identity.
+   Convolve the counts for an exact upper tail over independent offsets.
+   Show how many minutes allow a contrast in x. This preserves local
+   prevalence, not all movements or intervals. Show the raw split by pair.
+2. Repeat on separate encounters from [Isojunno S148M](../../SOURCES.md#s148m-norwegian-minute-records).
+   Use 199a/b only in 2005 because of the common clock evidence and
+   sighting in [T-95](../../theories/failed/shared-foraging.md), avoiding
+   repeated targets from the trio. In 2017 use 182a/b and 186a/b.
+   Use Start_UTC as given, Session Baseline, depth_first, fl_rate and
+   nBUZZ > 0, preserving missing values. Fit once on **all four** 2019
+   pairs. No refitting on these three earlier pairs. Reuse the same
+   eligibility, controls, support and .001 target. Require improvement
+   over context on all three to call the pattern consistent. Report sparse
+   depth comparisons as such. These pairs are separate from 2019 but
+   studied before, with uncertain or large physical separation.
+3. As a diagnostic only, put the unchanged increment formula on B's
+   own-history probability instead of p, keeping q fixed. Compare this
+   single change with B alone in both panels. It cannot rescue the
+   original rule. This check still uses both histories through q.
+
+The S148M file and field descriptions have been verified by hash.
+Earlier published summaries were known. No new numerical results from
+those encounters have been examined for this test.
