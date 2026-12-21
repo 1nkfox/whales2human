@@ -176,7 +176,9 @@ def main(root):
         elif ka / len(A) >= 2 / 3 and kb / len(B) >= 2 / 3 and d * sg >= 0.5 * abs(E) and p1 <= 0.01:
             ver = "two voices"
         elif abs(d) <= 0.05 and p2 > 0.05:
-            ver = "one voice"
+            # revised rule (#747 review): one voice needs the bout-level
+            # equivalence check in pair_voice.py, which this check does not run
+            ver = "inconclusive, no detectable contrast (or one voice if equivalent)"
         else:
             ver = "mixed"
         print(f"{line} | {sig[a][0]:.4f} (n {sig[a][1]}), {sig[b][0]:.4f} (n {sig[b][1]}), {E:+.4f} | "

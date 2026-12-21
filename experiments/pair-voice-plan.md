@@ -135,3 +135,27 @@ A second implementation, written separately, rebuilds the links with its own
 matching (dictionary on click count and rounded gaps, then the offset
 window), joins S19A by REC and the full gap vector, and recomputes n, the
 medians, Δ, the agreement counts and the verdict for the three pairs.
+
+## Revision after review (2026-12-21, [#747](https://github.com/DenisSergeevitch/whales2human/pull/747))
+
+Added after all verdicts were known; rule 3 above is kept as frozen. A
+reviewer pointed out that two-sided p > 0.05 is a failure to reject a
+difference, not evidence that the two credit groups sound alike: with five
+links per direction a sizeable difference can still give p > 0.05, and
+|Δ| ≤ 0.05 ms bounds only the observed median, not its uncertainty.
+Revised rule 3:
+
+3. **One voice** if |Δ| ≤ 0.05 ms, two-sided p > 0.05 **and** the 90%
+   bout-bootstrap interval of Δ lies inside ±0.05 ms (an equivalence test,
+   TOST at 5% per side). Whole T-297 bouts are resampled with replacement,
+   10,000 draws, `random.Random(0)`; a draw with no link of one credit is
+   invalid, and fewer than 95% valid draws fails the check. If the first two
+   conditions hold but the interval does not, the verdict is
+   **inconclusive, no detectable contrast**.
+
+No pair reached rule 3 under either version (two voices, two voices,
+inconclusive), so no verdict here changes and the default output is
+byte-identical. The method check still fails only on a "one voice" reading
+of 091a–091b, which is now harder to obtain. The second implementation does
+not run the bootstrap; where the old rule 3 would hold it prints the
+inconclusive label and defers to `pair_voice.py`.

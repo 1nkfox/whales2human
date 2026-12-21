@@ -11,6 +11,11 @@ wearer of tag b sound like two whales or one. Standard library only.
 
 Everything printed under --checks was chosen after the frozen verdicts were
 seen. It is labelled post hoc and cannot change them.
+
+Rule revision in review (#747): "one voice" now also needs a bout-level
+equivalence check (cluster bootstrap 90% interval of delta inside
++-ONE_VOICE, i.e. TOST at 5% per side). Without it, a pair that meets the
+old one-voice condition reads "inconclusive, no detectable contrast".
 """
 import argparse
 import csv
@@ -34,6 +39,7 @@ LOCAL_S = 900.0      # +-15 min
 MIN_CONTRAST = 0.10  # ms
 ONE_VOICE = 0.05     # ms
 N_PERM = 20000
+EQ_BOOT = 10000      # bout resamples for the one-voice equivalence check
 OTHER_DAY = {"FORK": ["078a", "085a"], "TBB": ["097a", "091a", "119b"]}
 WEARER = {"090a": "PINCHY", "090b": "FORK", "091a": "TBB", "091b": "SAM",
           "119a": "SALLY", "119b": "TBB", "078a": "FORK", "078c": "TWEAK",
@@ -113,14 +119,35 @@ def perm(vals, labels, sign, seed=0):
     return obs, (one + 1) / (N_PERM + 1), (two + 1) / (N_PERM + 1)
 
 
-def verdict(E, nsig, n_a, n_b, agree_a, agree_b, delta, p1, p2):
+def bout_equiv(recs, bts, seed=0):
+    """Revised rule: 90% bout-bootstrap interval of delta inside +-ONE_VOICE.
+    Resamples whole bouts (T-297 bouts) with replacement; a resample with no
+    link of one credit is invalid. Fewer than 95% valid resamples: not shown."""
+    by = {r["l"]["ra"]: (r["L"], r["l"]["s"]) for r in recs}
+    units = [u for u in ([by[l["ra"]] for l in b if l["ra"] in by] for b in bts) if u]
+    rng, ds = random.Random(seed), []
+    for _ in range(EQ_BOOT):
+        pick = [x for _u in range(len(units)) for x in rng.choice(units)]
+        a = [v for v, s in pick if s == 1]
+        b = [v for v, s in pick if s == -1]
+        if a and b:
+            ds.append(med(a) - med(b))
+    if len(ds) < 0.95 * EQ_BOOT:
+        return None, None, len(units), len(ds), False
+    ds.sort()
+    lo, hi = ds[round(0.05 * (len(ds) - 1))], ds[round(0.95 * (len(ds) - 1))]
+    return lo, hi, len(units), len(ds), -ONE_VOICE <= lo and hi <= ONE_VOICE
+
+
+def verdict(E, nsig, n_a, n_b, agree_a, agree_b, delta, p1, p2, equiv=None):
     if abs(E) < MIN_CONTRAST or min(nsig) < MIN_SIG or n_a < 5 or n_b < 5:
         return "inconclusive, no contrast"
     sgn = 1 if E > 0 else -1
     if agree_a >= 2 / 3 and agree_b >= 2 / 3 and delta * sgn >= 0.5 * abs(E) and p1 <= 0.01:
         return "two voices"
     if abs(delta) <= ONE_VOICE and p2 > 0.05:
-        return "one voice"
+        # p2 > 0.05 alone is a failure to reject, not equivalence (#747 review)
+        return "one voice" if equiv else "inconclusive, no detectable contrast"
     return "mixed"
 
 
@@ -442,7 +469,14 @@ def main():
         for t, vv in ((ta_, va), (tb_, vb)):
             d1 = med([v for v, s in zip(vv, lab) if s == 1]) - med([v for v, s in zip(vv, lab) if s == -1])
             print(f"  single view on {t}: delta {d1:+.4f} ms")
-        v = verdict(E, (sig[ta_][1], sig[tb_][1]), n_a, n_b, agree_a, agree_b, delta, p1, p2)
+        equiv = None
+        if abs(delta) <= ONE_VOICE and p2 > 0.05:
+            lo, hi, nbt, nok, equiv = bout_equiv(recs, pr.bouts(ls))
+            print(f"  equivalence (revised rule; bout bootstrap {EQ_BOOT}, seed 0; {nbt} bouts, "
+                  f"{nok} valid): 90% interval of delta "
+                  + (f"{lo:+.4f} to {hi:+.4f} ms" if lo is not None else "not estimable")
+                  + f"; inside +-{ONE_VOICE} ms: {'yes' if equiv else 'no'}")
+        v = verdict(E, (sig[ta_][1], sig[tb_][1]), n_a, n_b, agree_a, agree_b, delta, p1, p2, equiv)
         # time-local guard
         lk = {1: [0, 0], -1: [0, 0]}
         for r in recs:
@@ -480,6 +514,8 @@ def main():
             print(f"  third-voice links valid {len(third)}: median {med(third):.4f} ms, "
                   f"quartiles {qs[0]:.4f}-{qs[-1]:.4f}, range {min(third):.4f}-{max(third):.4f}")
         print(f"  verdict by the frozen rule: {v}")
+        if v == "inconclusive, no detectable contrast":
+            print("  (rule revised in review, #747: the frozen rule read one voice here)")
         results[key] = dict(v=v, E=E)
         if a.checks:
             # were the second view's click times copied from the first? (post hoc)

@@ -80,7 +80,11 @@ count as disagreement.
 
 The rule needed |E| ≥ 0.10 ms, at least 10 signature codas and five links
 each way. Two voices required both agreements at least 2/3, Δ at least half
-of E in its direction, and p ≤ 0.01. One voice required |Δ| ≤ 0.05 ms. The
+of E in its direction, and p ≤ 0.01. One voice required |Δ| ≤ 0.05 ms and
+two-sided p > 0.05. After review it also needs a bout-level equivalence
+check (the 90% bout-bootstrap interval of Δ inside ±0.05 ms), because
+p > 0.05 alone cannot show one source ([plan revision](../../experiments/pair-voice-plan.md#revision-after-review-2026-12-21-747)).
+Neither day reached that branch, so no verdict changes. The
 method check fixed in advance also passed. On 1 April timing had already
 separated the two directions, and the IPI rule found two voices there too.
 The planned time-local guard could not be evaluated. Few uncontested codas
@@ -158,8 +162,13 @@ half the errors, divided by a factor of 0.64–0.91 otherwise. Each draw uses
 
 | Error rate | 31 Mar: two voices | 1 Apr: two voices |
 | --- | --- | --- |
-| 22.5% | 165/200 (35 mixed) | 165/200 (34 mixed, 1 one voice) |
-| 31.6% | 117/200 (81 mixed, 2 one voice) | 88/200 (107 mixed, 5 one voice) |
+| 22.5% | 165/200 (35 mixed) | 165/200 (34 mixed, 1 inconclusive) |
+| 31.6% | 117/200 (81 mixed, 2 inconclusive) | 88/200 (107 mixed, 5 inconclusive) |
+
+The inconclusive draws read "one voice" under the frozen rule. Under the
+revised rule they are "inconclusive, no detectable contrast": the bound
+script does not run the equivalence check, and the two-voice counts are
+the same under both versions.
 
 By that audit's frozen rule, a verdict that changes in at least 10% of draws
 counts as sensitive, so both days are sensitive to far-view errors (35 of 200

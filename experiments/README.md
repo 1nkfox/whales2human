@@ -4280,3 +4280,10 @@ has SHA-256
 run. The second implementation prints one table row per pair, with p to
 five decimals. Its p values come from different shuffles (090: 0.00005).
 Every other number must match.
+
+After review the one-voice branch also needs a bout-level equivalence
+check (90% bout-bootstrap interval of Δ inside ±0.05 ms; [plan
+revision](pair-voice-plan.md#revision-after-review-2026-12-21-747)). No pair
+reaches that branch, so the default output and its SHA-256 are unchanged.
+The second implementation does not run the bootstrap and prints the
+inconclusive label where the old one-voice condition would hold.
