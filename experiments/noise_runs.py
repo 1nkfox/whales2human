@@ -199,13 +199,84 @@ def run(data, tags, details, wearers, short=False):
             evaluate("minus group " + ",".join(omit), all_days, omit)
 
 
+def history_bounds(records):
+    """Post hoc sensitivity. Score known targets only, never a filled target."""
+    from fractions import Fraction
+    from itertools import product
+
+    # At most three missing labels per recording can affect these scores.
+    # After setting those bits, connect successive anchors as cheaply as
+    # possible. This attains the minimum changes for each score.
+    cases, missing = Counter(), Counter()
+    choices = {}
+    for (day, rec), rows in sorted(records.items()):
+        times, lines, labels = zip(*sorted(rows))
+        if len(set(times)) != len(times):
+            raise ValueError("Ties in linked records")
+        target = [i for i in range(3, len(labels)) if labels[i] is not None]
+        cases[day] += len(target)
+        bits = sorted({j for i in target for j in range(i-3, i) if labels[j] is None})
+        missing[len(bits)] += 1
+        if len(bits) > 3:
+            raise ValueError("Unexpected number of relevant unknowns")
+        options = set()
+        for values in product((0, 1), repeat=len(bits)):
+            x = list(labels)
+            for j, value in zip(bits, values):
+                x[j] = value
+            changes = sum(a != b for a, b in pairwise(y for y in x if y is not None))
+            last = sum(x[i-1] == labels[i] for i in target)
+            vote = sum((sum(x[i-3:i]) >= 2) == labels[i] for i in target)
+            options.add((changes, last - vote))
+            if 3321 in lines:
+                print("S01 row 3321, changes, net wins in REC",
+                      x[lines.index(3321)], changes, last - vote)
+        choices[day, rec] = options
+
+    def margins(days):
+        # Keep extreme equal-day contributions at each possible minimum cost.
+        state = {0: (0, 0)}
+        for (day, rec), options in choices.items():
+            if day not in days:
+                continue
+            next_state = {}
+            for prev, (low, high) in state.items():
+                for changes, net in options:
+                    cost = prev + changes
+                    gain = Fraction(100 * net, cases[day] * len(days))
+                    a, b = next_state.get(cost, (low + gain, high + gain))
+                    next_state[cost] = min(a, low + gain), max(b, high + gain)
+            state = next_state
+        base = min(state)
+        extra = min((c - base for c, (a, b) in state.items() if a < 0), default=None)
+        print("days, known targets, minimum changes", len(days), sum(cases[d] for d in days), base,
+              "gain in points at minimum %.6f %.6f" % state[base],
+              "unrestricted %.6f %.6f" % (min(a for a, b in state.values()),
+                                            max(b for a, b in state.values())),
+              "extra changes to lose", extra)
+
+    print("recordings by relevant unknowns", sorted(missing.items()))
+    dates = sorted(day for day in cases if cases[day])
+    margins(dates)
+    margins([d for d in dates if d < "2015-04-01"])
+    margins([d for d in dates if d >= "2015-04-01"])
+    for skip in dates:
+        print("omit", skip)
+        margins([d for d in dates if d != skip])
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("s01", type=Path)
     parser.add_argument("s82r", type=Path)
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--bounds", action="store_true", help="Only run the missing-history sensitivity")
     args = parser.parse_args()
     linked, extended, wearers = join(args.s01, args.s82r)
+    if args.bounds:
+        history_bounds(linked[0])
+        raise SystemExit(0)
+
     def short_chains(data):
         # Post hoc. Separate observations more than ten seconds apart.
         output = defaultdict(list)

@@ -88,3 +88,34 @@ linked predictions. Checking parity between known endpoints reproduced
 both completion ranges. A new comparison needs continuous sound levels,
 verified record boundaries and independent dates with contrasting
 histories. A class of zero cannot establish absence of a vessel.
+
+## Could missing history reverse the ranking?
+
+**Yes.** This post hoc bound keeps the 705 known targets with three
+prior positions, including 38 with incomplete history. It leaves the
+667 complete windows above unchanged. Only 23 unknown labels in 12
+recordings can enter a scored history. Enumerate their binary assignments
+within each recording, at most eight choices. A label takes the same value
+in every window that uses it. Never score an invented outcome.
+
+With the fewest changes compatible with all known labels (nine), the
+last class gains .359 to .424 percentage points over the vote across
+12 equally weighted dates. Allow any changes and the range is **−1.046
+to +.782 points**. No assignment reaches the planned one point. All
+110 later cases still tie. Each date deletion still allows a reversal.
+
+Two extra changes suffice. In sw114b001_3534 on 24 April 2014, setting
+the unknown on S01 line 3321 to zero instead of one adds two changes
+and costs the last rule one win on line 3323. With only 15 known
+targets on that date this costs 100/(12 × 15) = .556 points. Omitting
+this date raises the minimum extra changes for reversal to eight.
+
+For each assignment, count unequal consecutive known or assigned
+anchors. This minimum is attainable by extending each anchor to the
+next and filling any leading blanks with the first anchor. Unused
+blanks cannot affect scores. Combine recordings by adding their net
+wins divided by the date's denominator and number of dates, retaining
+the lowest and highest sum at each switch cost. A separate calculation
+tracking the last three labels and change count at every row agrees.
+These are feasible ranges using the full annotations. The real missing
+labels and the outcomes at unmarked positions remain unknown.
