@@ -8,6 +8,9 @@ Needs NumPy and SciPy. Seeds are fixed, so the output is repeatable.
 Two readings of the plan were fixed while writing this file, before the first run:
 the count "fewer than 20 all-1+1+3 bouts" refers to the all-bouts sample, and the
 prediction time is the latest coda end in the bout.
+
+The first launch stopped while reading the coda table, before any depth file was
+opened: some dates spell the month in Hebrew. Only the date parsing was changed.
 """
 import csv
 import hashlib
@@ -26,6 +29,9 @@ DEV = ["sw106a", "sw114b", "sw119b", "sw061b", "sw078a", "sw085a", "sw090b"]
 FLAGS = {"sw061b": 26830, "sw078a": 35600, "sw085a": 34260, "sw090b": 32485,
          "sw106a": 30655, "sw106b": 32175, "sw114b": 23390, "sw119a": 33470, "sw119b": 31620}
 SHALLOW, SEED, RIDGE = 20.0, 113, 1.0
+
+
+MONTHS = {"מרץ": "03", "מאי": "05"}  # the table writes some months in Hebrew (as in ipi_roles.py)
 
 
 def sha(path):
@@ -50,6 +56,7 @@ def load_codas(path):
     with open(path, encoding="utf-8-sig", newline="") as s:
         for r in csv.DictReader(s):
             d, m, y = r["Date"].split("-")
+            m = MONTHS.get(m, m)
             dates.setdefault(r["Tag"], f"{y}-{m}-{d}")
             if dates[r["Tag"]] != f"{y}-{m}-{d}":
                 raise SystemExit(f"{r['Tag']}: more than one date")
