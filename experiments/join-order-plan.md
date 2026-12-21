@@ -106,3 +106,45 @@ the inputs. The two tables describe related material, not independent
 views. Directional timing on a tag can reflect travel time, track
 assignment or a shared trigger. The recipient's own tag, verified
 arrival and continuous annotation would be needed to test a response.
+
+## After the first scores · 21 December 2026
+
+Code 40114269 followed the plan at 03be538e. Before scoring we fixed
+the printed count of fully observed censored bins and added synthetic
+checks. The order test saved .012544 and .108084 nats per informative
+return. It is **inconclusive**. Leaving out the single contrast on
+24 April 2014 reversed the earlier gain, as did matching distance more
+finely. The scheduled forecast lost .007227 and .007800 nats with the
+recognition delay. Immediate knowledge of A's start helped over the
+planned history. Equal weights beat both hand-set history adjustments
+on each panel. Preserve all those comparisons.
+
+### Is the boost simply too large?
+
+This follow-up is post hoc. No change to the verdict. On all the same
+scheduled sets, test the following fixed flags against both equal weights
+within local voice, cluster and elapsed step, and the planned history.
+
+1. The immediate onset flag.
+2. Same flag requiring 100 ms since click one.
+3. Same flag waiting for click two, without additional delay.
+4. Same flag waiting for click two plus 100 ms as in the original test.
+5. As a control for the shorter time available in 4, instead start the
+   one-second clock at recognition (click two plus 100 ms).
+
+Use strict visibility at issue. No search for a preferred cutoff.
+For each flag let h count cued returns and let H count them in a
+k-subset drawn with baseline product weights. A common log multiplier b
+gains b h − log E[exp(b H)]. The derivative at zero is h − E[H] and
+the second derivative is minus a variance. Apply the same per-return
+and equal-date averaging as in the forecast. A nonpositive derivative
+rules out saving anything by **any fixed increase**, for that baseline
+and flag on those dates. Otherwise report the in-sample best possible
+gain to numerical tolerance, never as a fitted prediction. Show how
+much of the immediate excess comes from starts hidden under rule 4.
+Report date omissions, including the busiest date. In a sensitivity
+restrict to events whose bins end before the cluster ends and which
+have no intervening dispute or unknown-end block through the bin.
+Keep only full comparable bins, removing waits without full coverage
+even when a start was seen. The cluster boundary uses annotations and
+cannot establish recording coverage. Verify independently.
