@@ -118,7 +118,7 @@ def forecast(x, u, onsets):
     return (u-ticks[closest])//10, np.stack([target[0], np.median(target[1:], axis=0), recent[0]])
 
 
-def collect(root, output):
+def collect(root, output, reverse_pitch=False):
     data = list(calls(root/"S19A/retag.csv"))
     counts, rows, names, series = Counter(), [], {}, defaultdict(list)
     for short in TAGS:
@@ -129,6 +129,8 @@ def collect(root, output):
         starts = [np.array(sorted(a.t for a in same if a.voice == v), dtype=np.int64)
                   for v in ("1.0", "0.0")]
         x = sensors(root, tag)
+        if reverse_pitch:
+            x[:, 2] *= -1
         sub = Counter()
         for a in same:
             if a.voice != "0.0":
@@ -168,11 +170,14 @@ def tail(x):
 
 def show(series, names):
     daily, people = [], defaultdict(list)
+    errors = []
     for tag, pairs in series.items():
         v = np.stack([m for _, m in pairs])   # case, origin, forecast type, measure
         y, base, last = v.transpose(2, 0, 1, 3)
         g = gains(y, base)
         diff = y-base
+        errors.append([np.mean((np.log1p(y[:, 0, 0])-np.log1p(f[:, 0, 0]))**2)
+                       for f in (base, .9*base, last, .9*last)])
         p = np.array([g[:, :, 0].mean(0), g[:, :, 1].mean(0)]).flatten()
         print(tag, len(v), "gain L after/before, D after/before", *np.round(p, 7),
               "raw L D excess", *np.round(diff[:, 0, :3].mean(0), 4))
@@ -184,6 +189,8 @@ def show(series, names):
     if not daily:
         print("inconclusive")
         return
+    print("equal-date path losses, median, cut, last, cut last",
+          *np.round(np.mean(errors, axis=0), 9))
     a = np.stack(daily)
     g = a[:, 0, :, 0]
     delta = g[:, 0]-g[:, 1]
@@ -205,6 +212,10 @@ def show(series, names):
     leave = (omissions.sum(0)-omissions)/(len(g)-1)
     for tag, v in zip(series, leave):
         print("omit", tag, *np.round(v, 7))
+    for name, group in people.items():
+        if len(group) > 1 and len(group) < len(g):
+            other = [names[t] != name for t in series]
+            print("omit wearer", name, *np.round(omissions[other].mean(0), 7))
     print("candidate" if (leave > 0).all() and (omissions.mean(0) > 0).all()
           and tail(delta) <= .05 else "retire")
 
@@ -228,6 +239,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("--cases", type=Path)
+    parser.add_argument("--reverse-pitch", action="store_true",
+                        help="Additional run in the angle convention of #429")
     args = parser.parse_args()
     test()
-    show(*collect(args.root, args.cases))
+    show(*collect(args.root, args.cases, args.reverse_pitch))

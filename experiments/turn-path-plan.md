@@ -74,3 +74,29 @@ test. Other measures are diagnostics, never replacements. A miss alone
 cannot prove a turn back. Report case locators, exclusions and examples,
 check the triangle inequality and a constructed return, and ask a
 second analyst to reconstruct cases and scores from the inputs.
+
+## Additional checks recorded after the primary score
+
+The first implementation and independent reconstruction used
+ZYX(head, pitch, roll). Gain was .005471 and became −.001062 without
+119a. The date tail was 140/2048. A reviewer pointed out that
+[#429's quaternion](https://github.com/lazarevtill/whales2human/blob/d970f9a3c029824d70811a2dbc44ef24b56a4bb5/experiments/heard_call.py#L126-L140)
+corresponds to ZYX(head, −pitch, roll). Rebuilding the entire forecast
+that way gave .008507 and 13/2048. Both calculations remain visible.
+
+Before comparing the angles to the sensor channels, record this additional
+check. For every selected tag take every tenth sample from zero to the
+same release limit. Use complete rows with nonzero Aw and Mw. Apply the
+two rotations to each normalized vector. Compare median distance of Aw
+from vertical (+z) and median absolute second component of Mw (out of
+the north-vertical plane). Smaller values on both favor that convention.
+Show mixed results. This tests consistency with the recorded variables
+and can be circular if the angles were constructed from them. It cannot
+independently validate motion. No call times or scores enter this choice.
+
+Also compare the 10% cut to the uncut forecast at +6, +12 and +18 s,
+rebuilding the history there on the same cases with all shifts covered.
+Use the #429 sign, the original earlier control and date weighting.
+Later pseudo-starts can include further calls. Report all four gains and
+gain differences to the earlier control. A gain as large away from the
+onset would weaken a specific timing interpretation. No new pass rule.
