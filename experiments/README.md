@@ -4229,3 +4229,23 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Pulse portability
+
+[T-768](../theories/current/pulse-portability.md) uses [S19A](../SOURCES.md#s19a-retagged-deployment).
+Python 3.11+. Standard library only.
+
+~~~sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/roles.csv"
+python3 -I experiments/pulse_portability.py "$D/S19A/roles.csv" --details
+~~~
+
+The script verifies SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`.
+Times are rounded to nanoseconds for arithmetic. Detail locators count
+the CSV header as line 1. Date keys use year and day of year.
+Expect 139, 116 and 116 comparisons for H1–H3, then H4 cells
+-- 81, ++ 45, -0 8, +0 6, -+ 5 and +- 2. The first sign uses
+the origin recorder. Details identify paired lines, prior rows,
+absolute losses in plan order, H4 reference and pulse summaries in ms.
