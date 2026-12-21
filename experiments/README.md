@@ -4229,3 +4229,24 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Fourth gap forecast width
+
+[T-743 report](../theories/current/width-library.md) · [Plan after initial screening](width-library-plan.md)
+
+Use a private directory `$D` outside this checkout. Obtain each original
+release from its ledger entry. Run from the repository root with Python
+3.11+, NumPy and SciPy (tested on 3.14.6, 2.5.5 and 1.18.1). The main
+script checks SHA-256 digests. Leave all data and results outside Git.
+
+- [Sharma et al. S01](../SOURCES.md#s01-dominica-dialogues) for 2005–12 historical dates and intervals. Place DominicaCodas.csv in `$D/S01/`.
+- [Assayag et al. S19A](../SOURCES.md#s19a-retagged-deployment) for 2014–16 role, date, click count and interval evaluation. Place retag.csv in `$D/S19A/`.
+
+Use the historical **DominicaCodas.csv** in S01. Rename the S19A table to `retag.csv`. The optional `--misses` prints every missed interval by tag and data row. The independent checker rebuilds both samples, prints six scores and five coverages and verifies them against the reported numbers.
+
+```sh
+python3 -IB experiments/width-library.py "$D" --misses
+python3 -IB experiments/width-library_check.py "$D"
+```
+
+On 980 cases the interval score was 0.307223 vs 0.339705 fixed and 0.442720 from tempo. Coverage was 80.04% by date, 78.27% pooled.
