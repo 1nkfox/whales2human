@@ -28,3 +28,15 @@ labels. Otherwise retire if adequate coverage, else inconclusive.
 All three parallel tests share dates. No causal inference or replication.
 Report errors, counterexamples and per-date support. Verify independently.
 Run python -IB experiments/spectrum_depth.py INPUT.
+
+## Timing challenge after first scores
+
+Initial independent score .088603 to .080855 on manual labels.
+Post hoc, test whether the same gain can be obtained from depth
+60 seconds earlier. Compare current and lagged features, retraining
+both on the same supported rows with the same folds. Also test current
+depth added to the lagged model. As a context control, rotate current
+depth over the eligible calls of each held-out tag in chronological
+order, all nonzero shifts with fitted coefficients fixed. Report
+average loss and date wins. These controls reuse the data and cannot
+establish pressure causation. Repeat on automated labels.
