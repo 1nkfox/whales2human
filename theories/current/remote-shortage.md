@@ -103,6 +103,7 @@ These are other reviewers' numbers, from their own code; we did not recompute th
   - Inserting only the 13 groups that two independent click searches also support gives 26 starts against 37.94, HR 0.529 (0.299–0.937). Either search alone gives HR 0.547 (0.298–1.006).
   - From all 25, any of nine single omissions turns the held-out gain positive.
   - His waveform check of the one Addendum E replica fails a simple fixed-delay echo.
+- **T-929's later bands on these listeners** ([@abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/929#issuecomment-7928821161), [results](https://github.com/abarsegov/whales2human/blob/7a8759a6b66c8d68ceb828e8dea40b0a73d3a20c/experiments/remote-catch-up.md); exploratory). The 0.25–2 s shortage appears (HR 0.469). The 2–4 s excess T-929 found on the tags does not (HR 0.710, 0.505–1.000; C −0.30). The exposure floor fails at 2–4 s, so there is no verdict.
 - **Rotation seam** ([@RenatBogdanov](https://github.com/DenisSergeevitch/whales2human/pull/1056#issuecomment-7927005704), [@abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/1056#issuecomment-7927236331)). Wrapping rotated codas by their last click instead of their first changes 3,778 of 694,608 end placements but no cue exposure at an event. E_rot stays 53.777555 and p_lower 0.002.
 
 ## Checks
