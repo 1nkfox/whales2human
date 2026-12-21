@@ -27,6 +27,7 @@ class Call:
     t: D
     gaps: tuple
     duration: D
+    count: int
 
     @property
     def end(self):
@@ -51,7 +52,7 @@ def load(root, alt=False):
             gaps = tuple(D(r[f'ICI{i}']) for i in range(1, n)) if n <= 41 else ()
             valid = gaps and min(gaps) > 0
             yield Call(row, r['REC'], r['Whale'], D(r['TsTo']), gaps if valid else (),
-                       sum(gaps) if valid else D(r['Duration']))
+                       sum(gaps) if valid else D(r['Duration']), n)
 
 
 @dataclass(frozen=True)
@@ -88,6 +89,7 @@ def select(calls, dates, offset=False, details=False):
         if c.rec[2:6] in dates:
             recs[c.rec].append(c)
     cases, losses, early = [], Counter(), Counter()
+    timeline = defaultdict(lambda: [0]*5)
     for rec, seq in sorted(recs.items()):
         day = dates[rec[2:6]]
         seq.sort(key=lambda c: (c.t, c.row))
@@ -124,6 +126,11 @@ def select(calls, dates, offset=False, details=False):
             if ties[z.t] > 1 or z.role not in {y.role, b.role}:
                 losses['tieZ or third'] += 1
                 continue
+            if z.role == b.role:
+                penult = y.end-y.gaps[-1]
+                timeline[day][0] += int(z.t <= penult-LAG)
+                phase = 1 if z.t <= penult else 2 if z.t <= y.end else 3 if z.t <= cutoff else 4
+                timeline[day][phase] += 1
             if z.t <= cutoff:
                 losses['early'] += 1
                 if z.role == b.role:
@@ -132,13 +139,16 @@ def select(calls, dates, offset=False, details=False):
                     early['by penultimate'] += int(z.t <= y.end-y.gaps[-1])
                     if details:
                         print('earlyB', day, b.row, x.row, y.row, z.row,
-                              'ms from last', float((z.t-y.end)*1000))
+                              'ms before penultimate, last', float((penult-z.t)*1000),
+                              float((y.end-z.t)*1000))
                 continue
             counts = Counter(c.role for c in seq[:i] if y.t-c.t <= 30)
             h = tuple(map(log, (y.t-b.t, y.t-x.t, x.duration, y.duration,
                                 len(x.gaps)+1, 1+counts[y.role], 1+counts[b.role])))
             cases.append(Trial(day, b, x, y, z, h, log(y.q()/x.q()), log(y.q(True)/x.q(True))))
     print('same-role pairs', sum(losses.values())+len(cases), 'loss', dict(losses), 'earlyB', dict(early))
+    if details:
+        print('early100 subset, by penultimate, by last only, by decision only, after', dict(timeline))
     return cases
 
 
@@ -171,7 +181,7 @@ def fit(train, test, mode):
 
 def score(rows, train=None, details=False, first=False):
     days = sorted({r.day for r in rows})
-    stats = []
+    stats, large = [], []
     for d in days:
         tr = [r for r in rows if r.day != d] if train is None else train
         test = [r for r in rows if r.day == d]
@@ -184,14 +194,19 @@ def score(rows, train=None, details=False, first=False):
         y = np.array([r.hit for r in test])
         err = [np.mean((pred-y)**2) for pred in (base, aug, alt)]
         stats.append(err)
+        if len(test) >= 10:
+            large.append(err[0]-err[2])
         if details:
             print('date', d, 'B/N', sum(y), len(y), 'slope', fmt(beta), 'errors',
-                  *map(fmt, err), 'gain', fmt(err[0]-err[1]))
-            for r, p, q in zip(test, base, aug):
-                print('case', d, *r.ids(), r.hit, fmt(r.e), fmt(p), fmt(q))
+                  *map(fmt, err), 'gain', fmt(err[0]-err[1]), 'free', fmt(err[0]-err[2]))
+            for r, p, q, u in zip(test, base, aug, alt):
+                print('case', d, *r.ids(), r.hit, fmt(r.e), fmt(p), fmt(q), fmt(u),
+                      fmt(r.x.gaps[-1]*1000), fmt(r.y.gaps[-1]*1000))
     if not stats:
         print('no scores')
         return
+    if details and large:
+        print('free gain on dates with >=10 trials', len(large), fmt(np.mean(large)))
     a, b, free = np.array(stats).T
     g = a-b
     omit = (g.sum()-g)/(len(g)-1) if len(g)>1 else None
@@ -227,7 +242,7 @@ def describe(rows):
     print('cases', len(rows), 'B', sum(r.hit for r in rows), 'mixed dates',
           len({r.day for r in rows if r.hit} & {r.day for r in rows if not r.hit}),
           'REC', len({r.y.rec for r in rows}), 'unique calls', len(calls),
-          'clicks', sum(len(c.gaps)+1 for c in calls), 'shared B',
+          'clicks', sum(c.count for c in calls), 'shared B',
           len(rows)-len({r.b.row for r in rows}))
     for label, group in [('rise', [r for r in rows if r.e > 0]),
                          ('flat/down', [r for r in rows if r.e <= 0]),
@@ -238,13 +253,57 @@ def describe(rows):
         print(label, sum(r.hit for r in group), '/', len(group))
 
 
-def compare(rows, alt):
+def prefix(rows):
+    def band(x, y):
+        return 1 if 10*y >= 11*x else 0 if 11*y >= 10*x else -1
+
+    kept = [r for r in rows if all(band(x, y) == 0 for x, y in
+                                   zip(r.x.gaps[:-1], r.y.gaps[:-1]))]
+    relative = [band(r.x.q(), r.y.q()) for r in kept]
+    absolute = [band(r.x.gaps[-1], r.y.gaps[-1]) for r in kept]
+    print('stable prefix', len(kept), 'B', sum(r.hit for r in kept))
+    for name, groups in [('relative', relative), ('absolute', absolute),
+                         ('both', [a if a == b else None for a, b in zip(relative, absolute)])]:
+        for k in (1, 0):
+            subset = [r for r, v in zip(kept, groups) if v == k]
+            print(name, 'rise' if k else 'stable', sum(r.hit for r in subset), '/', len(subset))
+    return kept
+
+
+def compare(rows, alt, calls, details):
+    grouped = defaultdict(list)
+    for c in calls:
+        grouped[c.rec[:6], c.t].append(c)
+
+    def reason(r):
+        matches = [grouped[c.rec[:6], c.t] for c in (r.b, r.x, r.y, r.z)]
+        if any(len(m) != 1 for m in matches):
+            return 'missing or ambiguous onset'
+        b, x, y, z = (v[0] for v in matches)
+        if len({c.rec for c in (b, x, y, z)}) > 1:
+            return 'sections'
+        if x.role != y.role or x.role == b.role or z.role not in (x.role, b.role):
+            return 'roles'
+        if len(x.gaps) != len(y.gaps) or len(x.gaps) < 2:
+            return 'count or invalid gaps'
+        return 'other context'
+
     def unique(items):
         counts = Counter(r.key() for r in items)
         return {r.key(): r for r in items if counts[r.key()] == 1}
 
     a, b = unique(rows), unique(alt)
     shared = a.keys() & b.keys()
+    print('unmatched S01', dict(Counter(reason(a[k]) for k in sorted(a.keys()-shared))))
+    changed = Counter()
+    for k in shared:
+        for i, (x, y) in enumerate(zip(a[k].features('last'), b[k].features('last'))):
+            if x != y:
+                changed[i+1] += 1
+    print('feature changes by column', dict(sorted(changed.items())))
+    if details:
+        for k in sorted(a.keys()-shared):
+            print('unmatched', *a[k].ids(), reason(a[k]))
     print('common', len(shared), 'of', len(rows), len(alt), 'label changes',
           sum(a[k].hit != b[k].hit for k in shared), 'cue changes',
           sum(a[k].e != b[k].e for k in shared), 'any features changed',
@@ -266,23 +325,30 @@ def main():
         print(split)
         rows = select(a, dates, details=args.details)
         describe(rows)
+        print('alternate table')
         other = select(b, dates)
-        compare(rows, other)
+        describe(other)
+        compare(rows, other, b, args.details)
         separate = list(disjoint(rows))
         print('disjoint')
         describe(separate)
-        groups = {'primary': rows, 'first': rows, 'rotate': rotate(rows),
+        shifted = rotate(rows)
+        print('offset timing')
+        timed = select(a, dates, offset=True)
+        describe(timed)
+        groups = {'primary': rows, 'first': rows, 'rotate': shifted,
                   'disjoint': separate, 'no March 2': [r for r in rows if r.day != '20150302'],
-                  'offset': select(a, dates, offset=True), 'S19A': other}
+                  'offset': timed, 'S19A': other, 'prefix': prefix(rows)}
         for label, group in groups.items():
-            print(label, end=' ')
+            print(label)
             score(group, dev_fits.get(label), args.details and label == 'primary', label == 'first')
         if split == 'development':
             dev_fits = groups
     if args.later:
         print('extra S19A')
-        extra = select(b, EXTRA)
+        extra = select(b, EXTRA, details=args.details)
         describe(extra)
+        prefix(extra)
         score(extra, dev_fits['primary'], args.details)
 
 
