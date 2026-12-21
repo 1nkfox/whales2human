@@ -32,6 +32,7 @@ EFFECT = math.log(1.05)
 # Post hoc (added after review of #435, not in the frozen plan):
 BOOT_SEEDS, BIG_BOOT, BIG_SHUFFLES = 200, 200000, 100000   # seed-stability check
 DET_REPS = 100                   # detectable-effect check
+Q_SHUFFLES = 10000               # per-tag heterogeneity check
 MISS_R = Fraction(3, 2)          # missed-click screens: a gap >= 1.5x the reference
 REASONS = ("target end unknown", "too few clicks", "duplicate in target",
            "wearer already calling", "no recent own baseline", "cue unknown",
@@ -223,9 +224,14 @@ def evaluate(x, tag, flagged, reading=()):
     mb = sum(b["gaps"], Fraction(0)) / (b["n"] - 1)
     inside = any(r["focal"] == 0 and has_click(r, t0 + Fraction(1, 10**9), x["end"])
                  for r in tag.started(t0 - BASE_W, x["end"] + Fraction(1, 10**9)))
+    # post hoc diagnostics: another voice clicks in (t0, t0 + 0.3]; the
+    # baseline's own cue state at its first click
+    early = any(r["focal"] == 0 and has_click(r, t0 + Fraction(1, 10**9), t0 + Fraction(3, 10))
+                for r in tag.started(t0 - BASE_W, t0 + Fraction(3, 10) + Fraction(1, 10**9)))
+    bcue = window_state(tag, b["start"], b["start"] - CUE_W, b["start"], b["start"])
     return "retained", dict(tag=x["tag"], line=x["line"], date=x.get("tdate"), n=x["n"],
                             cue=cue, plac=plac, cue2=cue2, y=math.log(mt) - math.log(mb),
-                            base_line=b["line"], inside=inside,
+                            base_line=b["line"], inside=inside, early=early, bcue=bcue,
                             tgaps=list(x["gaps"]), bgaps=list(b["gaps"]))
 
 
@@ -581,6 +587,73 @@ def detectable_section(cases, boot_sd):
               f"G1-G3,G5 pass {gates_pass / DET_REPS:.2f}; permutation p <= 0.05 {perm_pass / DET_REPS:.2f}")
 
 
+def tag_q(cases, cue, least):
+    """Cochran's Q of per-tag Delta (inverse-variance weights) over tags with
+    at least `least` cases in each group; also the number of negative tags."""
+    by = defaultdict(lambda: ([], []))
+    for c, q in zip(cases, cue):
+        by[c["tag"]][q].append(c["y"])
+    ds, ws = [], []
+    for t in sorted(by):
+        a, b = by[t][1], by[t][0]
+        if len(a) >= least and len(b) >= least:
+            v = statistics.variance(a) / len(a) + statistics.variance(b) / len(b)
+            ds.append(mean(a) - mean(b))
+            ws.append(1 / v)
+    pooled = sum(w * d for w, d in zip(ws, ds)) / sum(ws)
+    return sum(w * (d - pooled) ** 2 for w, d in zip(ws, ds)), len(ds), sum(d < 0 for d in ds)
+
+
+def diagnostics_section(cases):
+    """Post hoc diagnostics suggested by @siriusfreak; same recordings, not tests."""
+    print("\nPost hoc diagnostics (added after review; not in the frozen plan)")
+    print("  cue | other voice clicks inside the target | cases | mean y | 100(e^mean y - 1)")
+    for q in (1, 0):
+        for ins in (True, False):
+            v = [c["y"] for c in cases if c["cue"] == q and c["inside"] == ins]
+            print(f"  {q} | {int(ins)} | {len(v)} | {mean(v):+.6f} | {pct(mean(v)):+.2f}%")
+    for q in (1, 0):
+        v = [c["y"] for c in cases if c["cue"] == q and c["inside"] and c["early"]]
+        print(f"  cue {q}, other voice clicks in (t0, t0 + 0.3 s]: {len(v)} cases, mean y {mean(v):+.6f} "
+              f"({pct(mean(v)):+.2f}%)")
+    for q in (1, 0):
+        sub = [c for c in cases if c["cue"] == q]
+        k = sum(1 for c in sub if c["bcue"] == 1)
+        print(f"  baseline itself cue-overlapped: cue {q}: {k} of {len(sub)} ({100 * k / len(sub):.1f}%); "
+              f"baseline cue unknown {sum(1 for c in sub if c['bcue'] is None)}")
+    for label, val in (("clean baseline", 0), ("overlapped baseline", 1), ("baseline cue unknown", None)):
+        sub = [c for c in cases if c["bcue"] == val]
+        if any(c["cue"] for c in sub) and any(not c["cue"] for c in sub):
+            ys = [c["y"] for c in sub]
+            print(f"  {label}: {len(sub)} cases ({sum(c['cue'] for c in sub)} cue), Delta "
+                  f"{delta(sub, ys):+.6f} ({pct(delta(sub, ys)):+.2f}%)")
+        else:
+            print(f"  {label}: {len(sub)} cases ({sum(c['cue'] for c in sub)} cue)")
+    sub = [c for c in cases if c["bcue"] != 1]
+    print(f"  clean or unknown baseline: {len(sub)} cases, Delta {delta(sub, [c['y'] for c in sub]):+.6f}")
+    cue = [c["cue"] for c in cases]
+    by_tag = defaultdict(list)
+    for i, c in enumerate(cases):
+        by_tag[c["tag"]].append(i)
+    for least in (3, 2):
+        q, k, neg = tag_q(cases, cue, least)
+        rng = random.Random(SEED + 60 + least)
+        hits, negs = 0, []
+        for _ in range(Q_SHUFFLES):
+            perm = list(cue)
+            for idx in by_tag.values():
+                vals = [cue[i] for i in idx]
+                rng.shuffle(vals)
+                for i, v in zip(idx, vals):
+                    perm[i] = v
+            qs, _, ns = tag_q(cases, perm, least)
+            hits += qs >= q
+            negs.append(ns)
+        print(f"  per-tag heterogeneity, tags with >= {least} cases per group: Cochran Q {q:.2f} on "
+              f"{k - 1} df; within-tag permutation P(Q >= obs) {(1 + hits) / (1 + Q_SHUFFLES):.3f} "
+              f"({Q_SHUFFLES} shuffles); negative tags {neg} of {k}, expected under shuffling {mean(negs):.1f}")
+
+
 def missed_click_section(cases):
     print("\nPost hoc missed-click sensitivity (added after review; not in the frozen plan)")
     print("Same-count matching does not protect against a lost interior click: the target then")
@@ -823,6 +896,7 @@ def main():
     print(f"Reverse (-5% injected): G1-G3,G5 pass in {rp:.0%}; supported in {rs} of {POWER_REPS}")
     print(f"\nVerdict: {verdict}")
     detectable_section(cases, random_parts_section(cases))
+    diagnostics_section(cases)
     plan_reading_section(rows, flagged)
     missed_click_section(cases)
     recognition_section(cases)

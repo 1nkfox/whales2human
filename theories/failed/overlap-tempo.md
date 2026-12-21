@@ -151,11 +151,14 @@ the low end of the spread across seeds ([@siriusfreak](https://github.com/sirius
 review). The seed-stable upper bound is **+4.13%**. The post hoc rows do
 not change any gate, and the frozen values stay as the scored result.
 
-Per tag (mean tempo change, cue vs no annotated click). The scatter is
-large and the signs disagree: sw100b +15.13% vs +1.89% (13 cue cases),
-sw085a +2.66% vs +0.96% (33), sw061b +0.91% vs +0.74% (124), sw078a
-−1.72% vs +1.50% (18), sw106b −9.92% vs −1.33% (7). The full table by
-date and tag is printed by the scorer.
+Per tag (mean tempo change, cue vs no annotated click): sw100b +15.13% vs
++1.89% (13 cue cases), sw085a +2.66% vs +0.96% (33), sw061b +0.91% vs
++0.74% (124), sw078a −1.72% vs +1.50% (18), sw106b −9.92% vs −1.33% (7).
+The full table by date and tag is printed by the scorer. *Earlier version:*
+"The scatter is large and the signs disagree." A post hoc heterogeneity
+check ([below](#post-hoc-diagnostics-interior-clicks-baselines-and-tags))
+finds no more sign disagreement between tags than chance, so we no longer
+stress it.
 
 ## What size of effect this sample can detect
 
@@ -206,6 +209,42 @@ gave 90% at +5%. This sample can rule out about 5% but not 1–3%.
   heard the other whale.
 - The tags overlap S01 recordings and every earlier S19A study, so this
   is not an independent encounter sample. The result is exploratory.
+
+## Post hoc diagnostics: interior clicks, baselines and tags
+
+Suggested by [@siriusfreak](https://github.com/siriusfreak) in review of
+#435 and recomputed by the scorer. These are **post hoc** splits of the
+same 826 cases. They are descriptions, not tests, and do not change the
+verdict.
+
+| cue | other voice clicks inside the target coda | cases | mean y | tempo change |
+| --- | --- | ---: | ---: | ---: |
+| yes | yes | 220 | +0.019853 | +2.01% |
+| yes | no | 33 | −0.008306 | −0.83% |
+| no | yes | 212 | −0.000120 | −0.01% |
+| no | no | 361 | +0.011489 | +1.16% |
+
+- **The whole positive Δ sits in cue codas that the other voice keeps
+  clicking through.** In 190 of the 220, the other voice also clicks in
+  the first 0.3 s after t0. Their mean y is +0.025648 (+2.60%). The 97
+  non-cue cases with such an early click average +0.40%. Cue codas without
+  an interior click are slightly faster than their baseline.
+- This is not obviously a measurement artefact, because non-cue codas
+  with interior clicks are not slower. But it is where overlap marking
+  matters most. It points to the same next test as the missed-click
+  screens: audio-verified marks.
+- **Baselines differ.** The baseline coda was itself cue-overlapped (an
+  other-voice click in the 0.5 s before its own first click) in 128 of 253
+  cue cases (50.6%). The figure for non-cue cases is 118 of 573 (20.6%).
+  With an overlapped baseline, Δ is −0.76% (246 cases, 128 cue). With a
+  clean baseline it is +1.53% (575 cases, 121 cue). The baseline's state is
+  unknown in 5 cases. Counting them as clean gives +1.20% (580 cases).
+- **Per-tag signs.** Take the 14 tags with at least 3 cases in each group.
+  Cochran's Q of the per-tag Δ is 17.27 on 13 df. Shuffling the cue within
+  tags 10,000 times gives P(Q ≥ observed) = 0.253. Five tags are negative,
+  against 7.2 expected under shuffling. With at least 2 cases per group,
+  17 tags give Q = 17.49 on 16 df, P = 0.473, and 5 negative against 9.0
+  expected. Tag-to-tag disagreement is no larger than chance.
 
 ## Post hoc missed-click sensitivity
 
