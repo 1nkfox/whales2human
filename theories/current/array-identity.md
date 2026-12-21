@@ -21,14 +21,24 @@ What we found:
    offsets fitted on development fit **none** (median RMS 0.41 and
    0.42 ms against a 0.05 ms tolerance). Two interleaved development
    sources that agree within 1 ms on channels 1 and 5 differ by
-   **10.20 ms** on channel 4. Seven development source pairs agree
-   within 1 ms on two channels and differ by 3 ms or more on the third
-   (four on channel 4, three on channel 1). On a straight array, vertical or tilted,
-   equal lags on two channels leave the third lag fixed (exactly so for
-   distant sources), and constant clock offsets cancel in the
-   comparison. The simplest explanation is that the hydrophones were
-   **not collinear** in this deployment, or channel 4 was not on the
-   line. Depth and range cannot be computed from the published
+   **10.20 ms** on channel 4. Four development source pairs agree
+   within 0.82 ms on channels 1 and 5 and differ by 3.6–10.2 ms on
+   channel 4, where a straight array allows at most about 0.5 ms. Three
+   more pairs differ by 3.5–6.2 ms on channel 1, whose 60 m baseline lets
+   a straight array stretch the other channels' differences threefold;
+   two of these (6.2 and 4.5 ms) still exceed that and one (3.5 ms) is
+   marginal. Channel 4 is therefore the decisive case and channel 1 the
+   weaker one. On a straight array, vertical or tilted, equal lags on two
+   channels leave the third lag fixed (exactly so for distant sources;
+   for a distant source a single lag already fixes the others), and
+   constant clock offsets cancel in the comparison. Either the
+   hydrophones were **not collinear** in this deployment, channel 4 was
+   not on the line, or channel 4 consistently matched a different
+   arrival for some sources (a surface reflection or another click; its
+   lead of up to 15.5 ms over a nominal 20 m also exceeds the
+   direct-path bound), which the closure check does not exclude. The
+   pairwise-bound violations in the table below cannot come from bending
+   alone. Depth and range cannot be computed from the published
    description; the tilt and depth sensor logs that would fix the shape
    are not in the release.
 3. **Per-click IPI is too sparse for the frozen identity test.** The
@@ -43,7 +53,8 @@ evaluation minutes. A source with IPI ≈ 2.40 ms travels with others at
 ≈ 2.87–2.91 ms. For four simultaneous position-defined pairs (tracks
 from channels 3–5) the per-click IPI separates the two sources with
 symmetric AUC 0.96–0.97 and the pooled IPIs differ by 0.47–0.50 ms
-(label permutation p = 0.001 within 10 s bins and unrestricted), while
+(label permutation p = 0.001 within 10 s bins and unrestricted,
+uncorrected for choosing these four pairs), while
 received level reaches 0.51–0.76 (0.5 = no separation). A close pair
 only 0.8 ms apart in delay (development, 488–599 s) has IPIs 2.43 and
 2.99 ms and level AUC 0.50. Two limits keep this from being a result:
@@ -155,7 +166,8 @@ than 0.1 ms; 115 of 125 IPIs valid in both agree within 0.1 ms. The
   development level is higher (0.80 vs 0.74).
 - Recounted evaluation pairs ≈ 2.40 vs ≈ 2.88 ms (R2 sources 0/7,
   0/17, 10/17, 7/10): |Δ| 0.47–0.50 ms, 16–22 mixed 10 s bins,
-  permutation p = 0.001 within bins and unrestricted; per-click IPI
+  permutation p = 0.001 within bins and unrestricted (uncorrected for
+  choosing these four pairs); per-click IPI
   agreement between implementations 40/47 to 61/71 within 0.1 ms.
 
 ## What this does and does not show
@@ -171,8 +183,9 @@ than 0.1 ms; 115 of 125 IPIs valid in both agree within 0.1 ms. The
   This supports the wave-0 warning that loudness is not identity; it
   does not test the tag labels themselves.
 - The channel-invariant rule matters. The top hydrophone (channel 1,
-  nominally 10 m deep) often reads 4–6 ms, where its own surface
-  reflection falls, so a single-channel IPI on a near-surface receiver
+  nominally 10 m deep) often reads 4–6 ms. That is where its surface reflection falls for
+  arrivals about 17–27° below horizontal (delay ≈ 2 × 10 m × sin θ / c,
+  0–13 ms at this depth). This was not checked click by click, but a single-channel IPI on a near-surface receiver
   can report an echo instead of a pulse interval. This is one concrete
   mechanism behind the earlier finding on the same recording that one
   click can favour
@@ -187,9 +200,11 @@ whose spans exceed any direct path on an 80 m line (1,432 of 2,699 with
 no feasible assignment at 1,536 m/s plus 1 ms slack) and left open which assumption
 failed: assignment, timing or direct paths. With a different matcher
 (whole-click envelope, closure check, all 120 channel orders) the same
-impossible spans recur here, and the channel-4 contrast above points at
-the array shape, which no reassignment of pulses or constant offset
-removes. A mismatched pulse can still explain individual spans (W03
+impossible spans recur here, and the channel-4 contrast above shows the published line does not hold,
+which no reassignment of pulses within a click or constant offset removes.
+Bending the line cannot lengthen a direct-path span, so the impossible
+spans themselves still need a reflected or mismatched arrival, an
+unsynchronized channel clock or wider spacing than published. A mismatched pulse can still explain individual spans (W03
 showed one full-rate rematch move a span from 77.47 to 56.52 ms). The
 W03 discovery itself ([Two voices change together](../../discoveries/paired-starts.md))
 rests on tag and dialogue recordings, not on this array, and is

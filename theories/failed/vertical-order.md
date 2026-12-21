@@ -137,6 +137,10 @@ On the same 30 files, [array identity](../current/array-identity.md#relation-to-
 found two interleaved sources whose lags agree within 1 ms on channels
 1 and 5 but differ by 10.20 ms on channel 4. A straight array cannot
 produce that for distant sources, and constant clock offsets cancel in
-the comparison, so hydrophones that were not collinear are a candidate
-explanation for the impossible spans above.
+the comparison, so the published straight-line geometry does not hold on these files
+(hydrophones not collinear, channel 4 off the line, or one channel
+matching a different arrival). Bending the line cannot by itself
+lengthen a direct-path span, so the impossible spans above still need a
+reflected or mismatched arrival, an unsynchronized channel clock or wider
+spacing than published.
 The counts and the verdict on this page are unchanged.
