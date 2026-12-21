@@ -163,3 +163,22 @@ Two recording days in 2018 and one tag on one day in 2015. The S19A error
 profile comes from one tag and is transferred to other 2014–2016 tags by
 assumption. Visual adjudication is one reader (the agent), not an
 independent expert.
+
+## Addendum · development changes before the estimator was frozen
+
+Made after looking only at synthetic clicks and at nine unflagged sw140b
+rows (plots of their waveforms; their table IPIs were not read). No
+labelled row was measured with the new estimator before this freeze.
+
+1. **Clipped clicks are kept and counted, not dropped.** On the unflagged
+   rows 71 of 243 views had a clipped click and dropping them made 72
+   views abstain. The plots show that pulse timing survives clipping, so
+   the clipping check now only flags (`n_clipped` per view).
+2. **Click MAD for "confident" tightened from 0.04 to 0.025 ms.** Real
+   loud clicks can carry a secondary pulse whose delay drifts by 0.1–0.2 ms
+   from click to click within one coda (an echo or another path), while a
+   true IPI is a fixed property of the animal over one second. Confident
+   unflagged views have a click MAD median of 0.004 ms (p90 0.017 ms).
+3. The plan's band, windows, guard and cross-check values are otherwise
+   as written. The guard replaced the top period in 3 of 211 unflagged
+   views.
