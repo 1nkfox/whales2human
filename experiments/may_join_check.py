@@ -346,6 +346,30 @@ def placebo(clips):
     return out
 
 
+def placebo_matched(clips):
+    """POST HOC (review of #493): only unflagged cues whose windows at all
+    shifts lie inside [S0, S1]; the real count uses the same cues, so the
+    exposure is identical at every shift."""
+    real, out, ncue = 0, {d: 0 for d in SHIFTS}, 0
+    for c in clips:
+        S0, S1 = c["S0"], c["S1"]
+        cues = [w["times"][0] for w in c["wearers"] if not w["flag"]
+                and w["times"][0] + min(SHIFTS) >= S0 and w["times"][0] + max(SHIFTS) + 1 <= S1]
+        ncue += len(cues)
+        blk = [w["times"][0] for w in c["wearers"] if w["flag"]]
+        def W(d):
+            return subtract(union([(x + d, x + d + 1) for x in cues]),
+                            union([(x + d, min(x + d + 1, S1)) for x in blk]))
+        L0 = length(W(0))
+        real += count_in(c["xs"], W(0))
+        for d in SHIFTS:
+            Wd = W(d)
+            assert length(Wd) == L0
+            out[d] += count_in(c["xs"], Wd)
+    El = F(sum(out.values()), len(out))
+    return ncue, real, out, El, (F(real) / El if El else None)
+
+
 # ---------------------------------------------------------------- power
 def power(clips, null_dist):
     tail = {}
@@ -571,6 +595,10 @@ def main():
     print("== verdict ==")
     print("  " + verdict(pooled["R"], pooled["up"], pooled["lo"], dateR, gwo["R"], R_local, pw))
 
+    nc, rm, plm, Elm, Rlm = placebo_matched(clips)
+    print(f"== post hoc sensitivity (review of #493): matched fully covered placebo, {nc} cues ==")
+    print(f"  real O={rm} " + " ".join(f"{d:+d}:{plm[d]}" for d in SHIFTS)
+          + f" E_local={fmt(Elm,4)} R_local={fmt(Rlm,4)}")
     print("== post hoc sensitivity (review of #493): without sw140b_Coda_27, sw143a_Coda_8 ==")
     show("disputed removed", disputed_sensitivity(sheets, views))
 

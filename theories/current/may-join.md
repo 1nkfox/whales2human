@@ -104,6 +104,19 @@ Earlier published numbers stay here. Each correction is a separate commit.
    1.66× (p 0.040); placebo counts [41, 27, 14, 19, 16, 48, 29, 19], R_local
    1.39. The frozen gates would also give **inconclusive** here: the
    23 May reversal remains.
+3. **Placebo exposure (post hoc sensitivity, not a change of the primary).**
+   The plan truncates shifted placebo windows to the span and averages the
+   counts, so a shift that pushes a window outside the annotated span counts
+   unavailable coverage as zero and lowers E_local. That favours R_local > 1
+   without any onset locking. The frozen R_local (1.417) is kept as the gate
+   value, as the plan specifies. A matched version uses only the **220**
+   unblocked cues whose windows at every shift lie inside the span, for the
+   real count and for every shift, so each shifted window set has exactly
+   the real one's exposure (asserted in both scripts). Real count 40
+   (rotation E 28.84, 1.39×); placebo counts [42, 31, 17, 20, 17, 49, 36,
+   22], E_local 29.25, **R_local 1.368**. It stays above 1, and as before
+   the −5 s and +3 s shifts reach or pass the real count, so the local
+   comparison still does not separate onset locking from shared activity.
 
 ### Correction during the check
 

@@ -274,15 +274,26 @@ def reconcile(acc):
 
 # ---------------------------------------------------------------- score
 
-def windows(clip, shift=F(0), kind="onset"):
+def covered(clip, w):
+    """POST HOC: every placebo window of this cue lies inside the span."""
+    s = w["times"][0]
+    return s + min(SHIFTS) >= clip["S0"] and s + max(SHIFTS) + WINDOW <= clip["S1"]
+
+
+def windows(clip, shift=F(0), kind="onset", matched=False):
     """W for a clip: union of unblocked windows minus blocked ones,
-    truncated to the span. kind='inside' uses (onset, last click]."""
+    truncated to the span. kind='inside' uses (onset, last click].
+    matched=True (post hoc) keeps only unblocked cues whose shifted
+    windows are all fully covered; blocked windows still block."""
     S0, S1 = clip["S0"], clip["S1"]
     good, bad = [], []
     for w in clip["wearer"]:
         s = w["times"][0] + shift
         e = s + WINDOW if kind == "onset" else w["times"][-1] + shift
-        (bad if w["flag"] else good).append((s, e))
+        if w["flag"]:
+            bad.append((s, e))
+        elif not matched or covered(clip, w):
+            good.append((s, e))
     # Lower edge: no onset precedes S0, so only S1 truncates. Clipping
     # at S0 with half-open (a, b] would drop an onset lying exactly at S0
     # from shifted placebo windows (bug found by the independent check).
@@ -378,6 +389,28 @@ def placebo(clips):
             o += sum(inside(r["times"][0], W) for r in c["other"])
         counts.append(o)
     return counts, F(sum(counts), len(counts))
+
+
+def matched_placebo(clips):
+    """POST HOC (review of #493): placebo on a matched, fully covered cue
+    set. Only unblocked cues whose windows at every shift lie inside
+    [S0, S1] are used, both for the real count and for every shift, so
+    each shifted window set has exactly the exposure of the real one
+    (checked). Unavailable coverage is never counted as zero."""
+    real, counts, cues, E = 0, [0] * len(SHIFTS), 0, F(0)
+    for c in clips.values():
+        W0 = windows(c, matched=True)
+        cues += sum(1 for w in c["wearer"] if not w["flag"] and covered(c, w))
+        on = [r["times"][0] for r in c["other"]]
+        real += sum(inside(x, W0) for x in on)
+        E += len(on) * measure(W0) / (c["S1"] - c["S0"])
+        for i, d in enumerate(SHIFTS):
+            Wd = windows(c, shift=F(d), matched=True)
+            assert measure(Wd) == measure(W0), "exposure not matched"
+            counts[i] += sum(inside(x, Wd) for x in on)
+    el = F(sum(counts), len(counts))
+    return {"cues": cues, "O": real, "E": E, "counts": counts, "e_local": el,
+            "r_local": F(real) / el if el else None}
 
 
 def power(clips, res, draws=POWER_DRAWS, seed=SEED):
@@ -497,6 +530,12 @@ def posthoc(out, sheets=None, screen=None):
         pw = power(sub, r)
         print(f"  date {d}: power at {float(PLANT_RATIO)}x alone {fmt(pw, 3)}; "
               f"p_lower {fmt(r['p_lower'])}")
+    m = matched_placebo(out["clips"])
+    print("SENSITIVITY (post hoc, review of #493): placebo on fully covered cues only "
+          f"({m['cues']} cues with all shifted windows inside the span)")
+    print(f"  real O {m['O']} (rotation E {fmt(m['E'])}, R {fmt(F(m['O']) / m['E'] if m['E'] else None, 3)}); "
+          f"placebo counts {m['counts']} E_local {fmt(m['e_local'], 3)} "
+          f"R_local {fmt(m['r_local'], 3)}")
     if sheets is not None:
         print("SENSITIVITY (post hoc, review of #493): without the disputed sheets "
               + ", ".join(DISPUTED))
@@ -731,6 +770,21 @@ def selftest():
     check("sweep matches a midpoint grid",
           all(abs(float(dist.get(k2, 0)) - grid.get(k2, 0) / n) < 1e-3
               for k2 in set(dist) | set(grid)))
+    # post hoc matched placebo: a uniform stream with edge cues gives a
+    # naive R_local above 1 but a matched-coverage R_local of exactly 1
+    uni = [_row(100 + i, 0, [F(i, 10) + F(1, 20), F(i, 10) + F(3, 40)]) for i in range(400)]
+    ush = sheets_from({"sw905a_Coda_1": ("d9", [_row(2, 1, _coda(1, 2, "0.01")),
+                                                 _row(3, 1, _coda(20, 2, "0.01")),
+                                                 _row(4, 1, _coda(38, 2, "0.01"))] + uni)})
+    uc, _ = select(ush)
+    uc["sw905a_Coda_1"]["other"] = uc["sw905a_Coda_1"]["other_all"]
+    naive_counts, naive_e = placebo(uc)
+    naive_o = score(uc)["O"]
+    mp = matched_placebo(uc)
+    check("naive placebo is biased by uncovered shifts",
+          F(naive_o) / naive_e > 1)
+    check("matched placebo uses only the fully covered cue and gives R_local 1",
+          mp["cues"] == 1 and mp["r_local"] == 1)
     # post hoc disputed-sheet sensitivity drops those sheets from scoring
     dsh = sheets_from({"sw140b_Coda_27": ("d8", [_row(2, 1, _coda(10)), _row(3, 0, _coda("10.5", 3))]),
                        "sw140a_Coda_1": ("d8", [_row(2, 1, _coda(40, 4, "0.3")), _row(3, 0, _coda("40.5", 3))])})
