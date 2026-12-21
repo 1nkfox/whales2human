@@ -25,7 +25,8 @@ and the A locators from its linked searches (A15 rows 4, 6, 7, 10, 13,
 18 and A16 rows 14–22, 24). Of those 16 linked A rows, eight are retained wearer starts, six from the ten
 reported conflicts. **None** of the 16 is either member of a prior-second
 pair. The only two such pairs in these files are A15 rows 11→9 and
-17→16. A16 contributes none. A15 row 13 does follow wearer row 12
+17→16 (other row first in this notation). All four were unverified
+queries in #919. A16 contributes none. A15 row 13 does follow wearer row 12
 by 272.12 ms, outside the prior window. Transferring a B offset to A
 would change receivers. [#914](https://github.com/DenisSergeevitch/whales2human/pull/914)
 has stereo on sw061b in March 2015. It supplies no May caller labels.
@@ -84,8 +85,8 @@ fractions. Both the flag and risk set can change.
 - **Order.** All 53 prior pairs stay strictly positive. The closest,
   sw143a_Coda_8 rows 31→30, starts 20.575 ms apart, leaving only
   0.575 ms. Two future pairs can reverse under the stress test,
-  sw140b_Coda_11 rows 14→13 (−18.641 ms) and sw140b_Coda_25 rows
-  26→25 (−17.429 ms). The second already has another prior cue.
+  sw140b_Coda_11 (other 14, wearer 13, −18.641 ms) and sw140b_Coda_25
+  (other 26, wearer 25, −17.429 ms). The second already has another prior cue.
 - **One-second flag.** 52 stay in, 193 stay out, three can change.
   In sw143a_Coda_7 rows 9→8, 992.367 ms can reach 1,012.367 ms.
   Rows 52→53 at 1,013.880 ms can enter. The other possible gain is
@@ -106,8 +107,9 @@ of counts and denominators. They are conservative sensitivity limits,
 without a sampling probability. No hazard ratio was refitted.
 The two [implementations](../../experiments/README.md#may-arrival-order)
 agree on all 53 pairs, accepted offsets and delays, and on the daily
-bounds to six decimals. After scoring we added output for near-boundary
-rows and the A-file intersection. All thresholds stayed fixed. As the
+bounds to six decimals. Screening collisions on rounded samples in
+the checker gives the same counts as exact sheet times. After scoring
+we added output for near-boundary rows and the A-file intersection. All thresholds stayed fixed. As the
 [#737 review](https://github.com/DenisSergeevitch/whales2human/pull/737#discussion_r5000924727)
 notes, propagation to the tag has already occurred. There is no latency
 cutoff here. [Unequal detection around starts](https://github.com/DenisSergeevitch/whales2human/pull/865#issuecomment-7917500255),
