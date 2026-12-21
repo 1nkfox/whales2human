@@ -4251,3 +4251,20 @@ first clock in seconds, last A history row IDs, maximum A gaps in
 seconds, cost, the earlier and later log changes for each case (long
 then control), then absolute state differences in matching order.
 Omit --rows for summaries. Omission lines follow printed date order.
+
+For the [fixed-cue check](gap-clock-check.md) add S01/DominicaCodas.csv
+and S19A/dswp-2014-2016-retagged-maor-2025.csv as for
+[Vowel and movement](#vowel-and-movement). No S58B labels required.
+
+```sh
+python -I experiments/gap_clock.py "$D/clall.txt" "$D" --rows
+```
+
+Expect 23 unchanged control blocks, 15 rematched, 11 removed and
+12 added. Grid columns give count, original and rebuilt wins, change
+in equal-date win fraction, shared final A row counts for long blocks
+and for both blocks. Fixed rows give B, two block starts, signed
+readout shift in centiseconds and earlier and later growth for long
+then control. Day lines give count, earlier and later wins, gains
+and losses. Expect later means .508965, .483965, .493813, .397854
+for original, +2 s, −2 s and coda offsets.

@@ -8,7 +8,7 @@
 activity grew more after a long interval on the first than after
 regular clicking. In the preceding window this happened 30 times.
 Giving each date equal weight gives 50.9% after and 63.0% earlier.
-All four dates cleared five matches. The prediction missed 55%,
+All four dates cleared five matches. The prediction fell short of 55%,
 failed to beat the earlier window and fell below half when either
 March 31 or April 1 was omitted.
 
@@ -89,6 +89,59 @@ the sample gave 53.0% on 52 comparisons and 56.4% on 50. The latter
 passes the numerical criteria on a changed sample. Neither shift
 has independent calibration. April alignment is disputed
 ([#488](https://github.com/DenisSergeevitch/whales2human/pull/488)).
+
+## Does moving B alone recover the two-second result?
+
+**No.** [After seeing the shift result](../../experiments/gap-clock-check.md)
+we held all 49 long and control decisions fixed in A's local time.
+For a +2 s change in the second offset, read B two seconds earlier
+when B is the second tag and two seconds later when B is the first.
+Keep the original selection, matches and weights, even if their
+screening variables would now change. This isolates outcome timing.
+It does not simulate a fresh forecast.
+
+| Offset change | Later wins on 078 / 090 / 091 / 119 | Gains / losses vs original | Earlier mean | Later mean | Omit one date, later |
+| --- | --- | --- | ---: | ---: | ---: |
+| None | 9 / 5 / 6 / 4 | 0 / 0 | 63.0% | 50.9% | 45.6–55.7% |
+| +2 s | 7 / 6 / 5 / 4 | 4 / 6 | 50.9% | 48.4% | 42.3–52.9% |
+| −2 s | 9 / 4 / 4 / 7 | 7 / 7 | 63.0% | 49.4% | 44.6–51.0% |
+| Coda medians | 9 / 5 / 2 / 4 | 1 / 5 | 68.5% | 39.8% | 34.5–45.6% |
+
+All readouts were available. [T-244](vowel-move.md) matches
+[Assayag et al. coda marks](../../SOURCES.md#s19a-retagged-deployment)
+using [S01 dates](../../SOURCES.md#s01-dominica-dialogues) for
+deployment checks. The winning windows contain 9, 176, 60 and 75
+matches in table order. Rounded to centiseconds, offsets added to
+the second tag are 2466.84, 1449.72, 2000.20 and 1870.16 s.
+None supports a uniform +2 s change. The 11.27 s April discrepancy
+alone accounts for all six flips under this alternative. At 091a
+block 8,960 s, growth of +.054 versus −.120 becomes −.277 versus
++.518. A shift larger than the response window may sample an entirely
+different action. Coda alignment can absorb propagation delay.
+
+### Where did the full rebuild gain?
+
+Compare by B tag and first-clock block start. For each win give
+weight 1/(4 × matches on its date) in the respective run. The last
+column sums new weights on wins minus old weights on wins within
+each group. It includes changes in date denominators.
+
+| Long blocks at +2 s | Count | Original wins | Rebuilt wins | Change in percentage points |
+| --- | ---: | ---: | ---: | ---: |
+| Same control block | 23 | 16 | 15 | −2.54 |
+| Different control | 15 | 4 | 7 | +4.37 |
+| Removed | 11 | 4 | — | −7.55 |
+| Added | 12 | — | 6 | +11.21 |
+
+The increase of 5.49 percentage points comes from replacing blocks
+and changing controls. Even the same block can contain different
+clicks when A is the second tag. Of 38 shared long blocks, 25 kept
+the same last A history row and only 14 of 23 same-control pairs
+kept both last A rows. Those identifiers do not guarantee identical
+gaps. The grid audit and fixed-cue test use different time anchors.
+Codex checked all 50 rebuilt pairs with a separate integer-bin reader,
+recomputed coda medians with decimal arithmetic and verified all 196
+fixed pair readouts using scalar norms and log power ratios.
 
 Whole-record offsets and provisional wearer assignments do not
 verify receipt. Echoes or missed detections could produce the gaps.

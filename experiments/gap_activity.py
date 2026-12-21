@@ -115,6 +115,7 @@ def sample(data, root, shift=0):
 
 
 def match(groups, prior=False, details=False, trend=False):
+    pairs = {}
     differences = []
     days = defaultdict(list)
     for tag, cases in sorted(groups.items()):
@@ -130,6 +131,7 @@ def match(groups, prior=False, details=False, trend=False):
                 continue
             dist, t = min(options)
             c = controls.pop(t)
+            pairs[tag, r.t] = r, c
             differences.append(np.r_[abs(t-r.t), abs(r.state-c.state)])
             delta = r.growth-c.growth
             scores.append(.5+.5*np.sign(delta))
@@ -152,6 +154,7 @@ def match(groups, prior=False, details=False, trend=False):
         print("omit", (v.sum()-v)/(len(v)-1))
         flips = [np.mean(np.where(mask, v, 1-v)) for mask in product((0, 1), repeat=len(v))]
         print("flips as high", sum(f >= v.mean() for f in flips), len(flips))
+    return pairs
 
 
 if __name__ == "__main__":
