@@ -66,19 +66,23 @@ def sheets(path, book):
             for i in range(sheet.nrows)]
     unique = list(dict.fromkeys(rows))
     starts = openpyxl.load_workbook(book, read_only=True, data_only=True)
-    marks = {}
+    marks, spacing = {}, {}
+    n = 0
     try:
         for line, row in enumerate(starts['R'].iter_rows(min_row=2, values_only=True), 2):
             year, kind, day, name, toa = row[:5]
             if str(name).strip() == NAME:
                 require((year, day.month, day.day, kind) == (2023, 3, 13, '1st clicks'), line)
+                n += 1
                 t = ns(toa)-20*S
                 if 0 <= t < 130*S:
                     marks[line] = t
+                    spacing[line] = row[5:8]
     finally:
         starts.close()
-    print('XLS rows', len(rows), 'unique', len(unique), 'S120 in range', len(marks))
-    return unique, marks
+    print('XLS rows', len(rows), 'unique', len(unique), 'marks', sum(map(len, unique)),
+          'S120 in range', len(marks), '/', n)
+    return unique, marks, spacing
 
 
 def peak_reader(audio):
@@ -178,7 +182,7 @@ def score(name, trains, marks, peaks, rows, xls, cutoff, tolerance, details):
     hits = counts(clean, match)
     good = {i for i in clean if hits[i] >= 3}
     print('screen', name, 'XLS ms', cutoff, 'link ms', tolerance, 'eligible', len(far),
-          'before >=3', sum(x >= 3 for x in counts(far, before).values()),
+          'click matches before', len(before), 'before >=3', sum(x >= 3 for x in counts(far, before).values()),
           'possible copies', sorted(set(far)-set(clean)), 'conflicts', conflict0, conflicts)
     print('score', len(good), '/', len(clean), 'click matches', len(match),
           '/', sum(map(len, clean.values())), 'histogram', dict(sorted(Counter(hits.values()).items())),
@@ -320,6 +324,36 @@ def checks(groups, events, trace, peaks):
                   'flag', bool(score >= .70))
 
 
+def measurements(events, peaks, all_marks, remaining, spacing, train):
+    """Post hoc check of pulse spacing on the same events, prior to B grouping."""
+    def valid(x):
+        return isinstance(x, (float, int)) and 1.5 <= x <= 5.5
+
+    # Use the full set to resolve ambiguity. Each singleton is a pre-grouping B event.
+    lag = {ns(t/FS): v for t, _, v, _, _ in events}
+    match, conflicts = links({t: (t,) for t in lag}, all_marks, peaks)
+    print('B ungrouped events', len(lag), 'conflicts', conflicts)
+    first, _ = links({26: train}, remaining, peaks)
+    lines = [first[t] for t in train[:3]]
+    require(lines == [21842, 21832, 21837], 'unexpected A26 links')
+    for j, method in enumerate(['phase', 'cepstrum', 'autocorrelation']):
+        values = [spacing[line][j] for line in lines]
+        if all(map(valid, values)):
+            x, y, z = values
+            diff = z-(x+y)/2
+            print('A26', method, 'second-first', round(y-x, 9), 'passes', abs(y-x) <= .12+1e-12,
+                  'third-median', round(diff, 9), 'rise', diff > .12+1e-12)
+        else:
+            print('A26', method, 'abstain', [line for line in lines if not valid(spacing[line][j])])
+        for name, ids in [('shared', all_marks.keys()-remaining.keys()), ('other', remaining)]:
+            paired = [(lag[t], spacing[line][j]) for t, line in match.items() if line in ids]
+            errors = [abs(m-v) for m, v in paired if valid(v)]
+            print(method, name, 'coverage', len(paired), '/', len(ids),
+                  'valid workbook marks', sum(valid(spacing[line][j]) for line in ids), 'agree',
+                  sum(e <= .12+1e-12 for e in errors), '/', len(errors),
+                  'median absolute ms', float(np.median(errors)) if errors else None)
+
+
 def main(root, code, details):
     manifest = (HERE/'coda-sonar.sha256').read_text().splitlines()
     pins = {name: h for h, name in (row.split() for row in manifest)}
@@ -328,14 +362,16 @@ def main(root, code, details):
     fs, audio = wavfile.read(checked(root/wav, pins[wav]), mmap=True)
     require(fs == FS and audio.shape == (130*FS+1,) and audio.dtype == np.int16, 'audio')
     groups, events = candidates(code, audio)
-    rows, marks = sheets(checked(root/xls, pins[xls]), checked(root/'IPI_dataset.xlsx', BOOK))
+    rows, all_marks, spacing = sheets(checked(root/xls, pins[xls]),
+                                      checked(root/'IPI_dataset.xlsx', BOOK))
     peaks, height, trace = peak_reader(audio)
-    sheet, marks = screen(rows, marks, peaks, height)
+    sheet, marks = screen(rows, all_marks, peaks, height)
     for name, calls in groups.items():
         for cutoff, tol in [(5, 2), (1, 2), (5, 1)]:
             score(name, calls, marks, peaks, rows, sheet, cutoff, tol, details)
 
     checks(groups, events, trace, peaks)
+    measurements(events, peaks, all_marks, marks, spacing, groups['A'][25])
 
 
 if __name__ == '__main__':
