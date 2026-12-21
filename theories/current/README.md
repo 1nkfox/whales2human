@@ -11,6 +11,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | [T03 · Endings](endings.md) | Independent boundaries for a call, preferably from another recording team. First checks on existing annotations: [PR 149](https://github.com/DenisSergeevitch/whales2human/pull/149). |
 | [T-49 · Drawing level](convergence.md) | Synchronized tag pairs with both tempos and evidence separating the caller’s movement from the recipient’s. |
 | [T02 · Split openings](split-switch.md) | Test both cue types on independent paired tags. The two split trials came from one recording and the movement check was inconclusive. |
+| [NEW · Companions call regularly](companion-regular.md) | Synchronized tag pairs where whale B is level while whale A descends, to tell a response to A from B's own descent. Only 7 such calls exist now. |
 | [T-210 · Recipient sex](recipient-sex.md) | Age-matched companions of both sexes where sex and a rising trajectory give different forecasts. |
 | [T-37 · Entry and movement](entry-motion.md) | Independent clocks, movement and background noise at the start of a wearer series. |
 | [T-39 · Fourth click and turns](fourth-turn.md) | New paired tags with strong and weak accelerations at similar opening durations. |
