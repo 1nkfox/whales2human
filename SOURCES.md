@@ -126,6 +126,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @weals-theater · [#84](https://github.com/DenisSergeevitch/whales2human/pull/84) | [T-84 · Within-coda spacing](theories/failed/syntax.md) | Reused [S01](#s01-dominica-dialogues) DominicaCodas.csv (2005–2012) for training, [S02](#s02-pacific-codas) v2 for Pacific transfer, [S03](#s03-galapagos-codas) and [S05](#s05-birth-encounter) as separate checks. Intervals, source keys and dates for forecasting and duplicate checks, S02 location for sensitivity. No dialogue tags. |
 | 2026-12-21 | @DenisSergeevitch · direct maintainer update | [Translation progress bar](AGENTS.md#the-translation-progress-bar) | [S11](#s11-cover) · Replaced the cover illustration with a generated pixel-art progress bar. Its starting levels restate [W01](discoveries/closing.md), [W02](discoveries/dive.md) and the published catalogues in [S01](#s01-dominica-dialogues) and [S02](#s02-pacific-codas). No new whale data. |
 | 2026-12-20 | [@weals-theater](https://github.com/weals-theater) · [#83](https://github.com/DenisSergeevitch/whales2human/pull/83) | [T-83](experiments/waveforms-report.md), Q17–20 | [S07](#s07-wham-clips) · Searched 1,501 WAVs for identical samples, grouped overlaps, measured pulse shape and level, and tested returns using stereo delays. Reused the full set for the [Q17 split check](experiments/waveforms-report.md#can-a-lookup-copy-the-next-100-ms) at 500 ms, including the W04 pair. |
+| 2026-12-21 | @vezmenov · [PR #424](https://github.com/DenisSergeevitch/whales2human/pull/424) | [T02 / #424](theories/failed/martinique.md) | [S424M](#s424m-martinique) · 36 ICI blocks, IPI mean checks, printed recording keys and ten short WAVs for time alignment. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -922,6 +923,25 @@ and the EC1 comparison. Published versions, [CC BY 4.0](https://creativecommons.
 Credit the original Dominica teams for field and acoustic attribution.
 Use only the group names and historical contrast for T-358. All scored
 intervals come from S28V, S01 or S19A.
+
+## S424M Martinique
+
+**Séréna Laurent, Marion Poupard, Célia Ortolé, Céline Valin
+and Benjamin de Montgolfier** (2025). [Intraspecific and spatial
+variation in habitat use by sperm whales (Physeter macrocephalus)
+along the west coast of Martinique](https://doi.org/10.7717/peerj.19614).
+PeerJ 13 e19614, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Credit the Aquasearch field team and manual click annotators.
+[Workbook, supplement 11](https://doi.org/10.7717/peerj.19614/supp-11),
+[PMC12269786 version 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC12269786/),
+SHA-256 `c9c05d45a5942838c5317c60002eb5a9da7392ccb6b1b793a41e412d2c286fd2`.
+[Martinique](theories/failed/martinique.md) uses the 2024 ICI sheet
+for labeled blocks and interval forecasts and the IPI sheet to
+check assignments. [Supplements 1–10](experiments/martinique.sha256)
+from that version, short WAVs for a separate time alignment
+check. See [download and replay](experiments/README.md#martinique).
+No separate recording license assumed. Only derived summaries
+and original analysis code included.
 
 ## Adding credit
 
