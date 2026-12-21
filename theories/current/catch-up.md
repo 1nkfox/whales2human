@@ -81,7 +81,7 @@ The 2–4 s excess comes from 3–4 s; 2–3 s is about 1. Beyond 5 s each bin h
 | Without the running-coda and onset terms | 0.718 | 1.209 | 0.82 |
 
 - The excess does not come from the wearer joining a new coda: counting only time when no other coda has begun since the end makes it larger (1.37).
-- Codas near the wearer's pulse interval, which may be its own, carry part of the shortage (0.79 becomes 0.88), as in T-465. They do not carry the excess.
+- Codas near the wearer's pulse interval, which may be its own, carry part of the shortage (0.79 becomes 0.88), as in T-465. They do not carry the excess. There is no count-matched random-removal null here; on the 2018 part such a check is not specific ([#1059](https://github.com/DenisSergeevitch/whales2human/pull/1059)).
 - A baseline per tercile of the wearer's previous silence weakens the excess most (1.15), and C falls to 0.92. The plan ran no rotations for the sensitivities. @siriusfreak's recount ([review](https://github.com/DenisSergeevitch/whales2human/pull/929#pullrequestreview-6444672913); not recomputed) rotated this one: the excess then has p_upper 0.134, while the shortage keeps p_lower 0.004. So the excess depends on how much of the wearer's own rhythm the baseline absorbs.
 
 ## Which rivals produce this shape? (post hoc)
@@ -141,9 +141,9 @@ These numbers are his; this PR did not recompute them.
   - the previous-gap baseline weakens the excess to 1.15, with rotation p_upper 0.134 (@siriusfreak's [review](https://github.com/DenisSergeevitch/whales2human/pull/929#pullrequestreview-6444672913), not recomputed);
   - the dominant date alone shows almost no excess, and the pooled excess comes mostly from two tags;
   - the 2018 tags alone give C 0.70 with a wide interval.
-- **Reused data.** sw061b dominates the 2014–2016 tags. The band edges follow T-138's summary of overlapping recordings. Open PRs #901, #929, #949 and #959 score the same 1,193 starts; #888 scores the 2018 part (234 starts). This is a new test on old data, not a replication, and it moves no progress check: a timing correlation passes no check from the listener stage onward.
+- **Reused data.** sw061b dominates the 2014–2016 tags. The band edges follow T-138's summary of overlapping recordings. Open PRs #901, #929, #949 and #959 score the same 1,193 starts; #888 and #1059 score the 2018 part (234 starts). This is a new test on old data, not a replication, and it moves no progress check: a timing correlation passes no check from the listener stage onward.
 
 ## Next test
 
-- **Same rule, new encounters.** Freeze these bands, C and the verdict rule for new tag recordings, with the caller check and the previous-gap baseline as co-primary. Give C an interval condition and a rotation p of its own.
+- **Same rule, new encounters.** Freeze these bands, C and the verdict rule for new tag recordings, with the caller check (compared with count-matched random removal; [#1059](https://github.com/DenisSergeevitch/whales2human/pull/1059)) and the previous-gap baseline as co-primary. Give C an interval condition and a rotation p of its own.
 - **End or start?** A wearer that waits for the end of a coda times its restart from that end. A caller that plans when to begin, from the wearer's rhythm, times the restart from the coda's start. On these recordings @abarsegov's first-or-last-click comparison could tell the two clocks apart on only 11% of the comparison weight, so new data with more varied coda durations is needed.
