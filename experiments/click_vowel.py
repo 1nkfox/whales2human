@@ -316,6 +316,7 @@ def build(rows, spec, tdate, cross, shared, w=W20, cue_end=None):
         if r["line"] in flagged:
             why["flagged target"] += 1
             flag_rule["target cross" if r["line"] in cross else "target shared"] += 1
+            flag_rule["target transitions"] += r["n"] - 1
             continue
         why["retained"] += 1
         tag = r["tag"]
@@ -554,7 +555,11 @@ def analyse(rows, spec, R=ROTATIONS, out=print, steps_file=None, jobs=1, extras=
     out("Transitions of retained codas: " + ", ".join(f"{k} {swhy[k]}" for k in STEP_REASONS)
         + f"; total {sum(swhy.values())}")
     out(f"Flag removals: flagged target codas {flag_rule['target cross']} cross-view, "
-        f"{flag_rule['target shared']} shared; transitions history-blocked {flag_rule['history']}")
+        f"{flag_rule['target shared']} shared ({flag_rule['target transitions']} transitions); "
+        f"transitions history-blocked {flag_rule['history']}")
+    _, _, sw_cross, _, _ = build(rows, spec, tdate, cross, set())
+    out(f"  with the cross-view flags alone, {sw_cross['history blocked']} transitions are "
+        f"history-blocked; the shared-click flags add {flag_rule['history'] - sw_cross['history blocked']}")
     n = len(steps)
     nz = sum(s["z"] for s in steps)
     yz = sum(s["y"] for s in steps if s["z"])
