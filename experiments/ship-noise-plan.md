@@ -123,3 +123,17 @@ python3 -I experiments/ship_noise.py "$D/retagged/codas.csv" "$D/S82R/codasp_w_u
 ```
 
 Standard library only. The script checks both SHA-256 values before reading.
+
+## Added after scoring, 2026-12-21
+
+The plan above is unchanged. After the run I fetched the open pull
+requests and found three that bear on it.
+[#124](https://github.com/DenisSergeevitch/whales2human/pull/124) and
+[#104](https://github.com/DenisSergeevitch/whales2human/pull/104) already
+measure the turn deficit and overlap excess with an interval null and
+bout-level rotations, so the two scores here are theirs applied to a new
+contrast. [#345](https://github.com/DenisSergeevitch/whales2human/pull/345)
+shows that the noise label is strongly tied to depth and vertical speed.
+The guards above do not cover that rival. The [result](../theories/current/ship-noise.md#what-weakens-it)
+names it as the main limitation.
+

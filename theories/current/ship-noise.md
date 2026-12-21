@@ -17,6 +17,14 @@ the noise labels along each date's bouts gave differences that large in
 sources [S19A](../../SOURCES.md#s19a-retagged-deployment) and
 [S82R](../../SOURCES.md#s82r-recording-identifiers)
 
+Related open work, found after the plan was committed:
+[#124](https://github.com/DenisSergeevitch/whales2human/pull/124) and
+[#104](https://github.com/DenisSergeevitch/whales2human/pull/104) establish
+the turn deficit and the overlap excess with a within-whale interval null
+and bout-level rotations. [#345](https://github.com/DenisSergeevitch/whales2human/pull/345)
+audits the same noise labels against depth. This page adds one thing: the
+comparison of those two timing scores between noise and quiet bouts.
+
 ## Why this test
 
 Most listener tests here compare a cue with the listener's own history and
@@ -81,6 +89,14 @@ quiet) and enter only the pooled score.
 
 ## What weakens it
 
+- **Depth, the strongest rival and unresolved here.**
+  [#345](https://github.com/DenisSergeevitch/whales2human/pull/345) reports
+  that codas labelled as noise were made about 5.2 times deeper and with
+  4.3 times the vertical speed of quiet ones. Noise against quiet is then
+  partly diving against surface bouts. Whales that are descending may
+  time codas differently for reasons that have nothing to do with
+  hearing. I did not know this when I wrote the plan, and this test does
+  not separate the two.
 - **Coverage.** The share of non-focal codas is the same, 0.560 in both.
   But noise bouts hold fewer labels (2.23 against 2.86) and fewer codas
   (15.6 against 25.0). If noise hides distant callers from the annotator,
@@ -104,9 +120,13 @@ quiet) and enter only the pooled score.
 
 ## What would move it
 
-A noise label does not say how loud the ship was at either whale. The
-decisive data are a received noise level per bout and more ship passes on
-dates with a quiet stretch on the same tag. The prediction to freeze
+First, repeat the comparison within depth strata using the
+[S06](../../SOURCES.md#s06-depth-and-posture) pressure records, so that
+noise and quiet bouts are matched on the wearer's depth and vertical
+speed. If the difference disappears there, depth explains it. A noise
+label also does not say how loud the ship was at either whale. Beyond
+that, the decisive data are a received noise level per bout and more ship
+passes on dates with a quiet stretch on the same tag. The prediction to freeze
 before then: the turn deficit shrinks with received level within a date,
 with the same surrogates and label rotation. A listener forecast should
 follow. If a partner's coda helps predict the next start in quiet and not
