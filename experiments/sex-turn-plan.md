@@ -1,0 +1,93 @@
+# Does a change of pace carry over more within sex?
+
+@Waland2 with OpenAI Codex · 21 December 2026 · exploratory
+
+[T-88](../theories/failed/third-click.md) tested third-click timing
+on tags. [#196](https://github.com/DenisSergeevitch/whales2human/pull/196)
+compared the sexes across days, [T-210](../theories/current/recipient-sex.md)
+on depth. Here the outcome is **the next click of a different identified
+whale already calling**, within historical Dominica recordings. Perhaps
+closer coordination within sex makes an earlier whale's *change* of pace
+worth following. The strongest rivals are simply keeping one's own beat
+and sharing a life stage or a common rhythm.
+
+## Before scoring
+
+I read those results, [#324](https://github.com/DenisSergeevitch/whales2human/pull/324)
+and [#486](https://github.com/DenisSergeevitch/whales2human/pull/486),
+including examples and weak audio support on 11 February 2010. I inspected
+metadata, field accounts, overlap groups, IDs and peak coverage by file.
+I have not scored this prediction. These are reused observations.
+Codex chose the test and will implement and independently recount it.
+
+- Use Sharma et al. [S01](../SOURCES.md#s01-dominica-dialogues)
+  DominicaCodas keys 1–4930 and the
+  [#486 index](https://github.com/yes-i-like-pina-coladas/whales2human/blob/db6f6ccd6aca41b9cab3af1b58c680afaa74e66e/experiments/borrow-links.csv).
+  Verify recordings with [S82R](../SOURCES.md#s82r-recording-identifiers)
+  and sample overlaps with [S07](../SOURCES.md#s07-wham-clips).
+  Use all indexed F and U files (keys 1–4 and 9–11). Develop on 2005,
+  freeze before scoring both 2010 dates together. No tag dates or
+  cross-date fitting in the primary rule.
+- Field roster as in #196. F adult females 5130, 5560, 5561, 5563,
+  5722 and younger males 5703, 5727. U adult females 5151, 5562,
+  younger female 6058 and younger male 6035.
+  [Gero](../SOURCES.md#s27g-gero-thesis) pp. 24, 27, 79–80 and 84,
+  [Konrad](https://dal.scholaris.ca/handle/10222/73515) pp. 58 and 70.
+  Never infer sex from sound. In F, matching sex equals matching stage.
+  Count exact disagreements in U. No general sex inference without
+  repeated, independently sexed, stage-matched contrasts across dates.
+
+## One forecast per B opening
+
+Within one connected clip group use nominal first arrivals (clip origin
+plus 0.5 s). Sort by onset, never by row. A is the immediately previous
+start before B, at most two seconds back. No substitutions. Require
+different roster IDs, no onset tie, no disputed credit (both sides of
+same-day equal-length trains with ≥4 clicks matching all gaps within 2 ms
+across IDs), A's first three clicks and B's first two with gaps ≥15 ms.
+Require A3 at least 100 ms before B2. Reject other rows' competing marks
+within 2 ms of those five clicks using marks through B2. Do not exclude
+a miss because of later marks. No third B mark means unknown.
+
+At B2 predict the time to B3. Repeat B's first gap b. For two A gaps
+a and c, predict **b + 0.5 b (c − a)/(a + c)** only for same-sex
+pairs. This follows about a quarter of A's fractional change for small
+changes and limits the adjustment to half of b. Use the same formula
+for everyone, for mixed pairs only and for same stage only. Also test
+against B's typical continuation given its opening. Take the median
+second gap among up to 15 nearest first gaps of B on strictly earlier
+dates, breaking ties by key. Fall back to repeat below five examples.
+Use the identical additive adjustment, floor at zero. Compare same B
+openings in every forecast. No use of B's duration, count, clip length,
+later marks or estimates fitted to this day as predictors.
+
+## Decision and challenges
+
+Mean absolute error in ms within date, then equal dates. Report both
+periods and all dates together. With ≥8 same and ≥8 mixed across at
+least two dates each overall, retire the fixed sex rule here if it
+does no better than repeat or updating everyone overall. Below that
+coverage, inconclusive. A candidate needs ≥1 ms saved against both,
+positive savings in both periods and after dropping any date, and
+must beat stage, the history controls and 95% of within-date, within-A
+circular rotations of A's changes (9,999 draws, seed 48, add one).
+Otherwise inconclusive unless retired. Rotations preserve caller and
+shared session but can mix local activities. Show errors by sex pairing,
+deletions by animal and group, and the best constant multiplier from
+zero to twice the adjustment in hindsight. No click-level confidence
+intervals.
+
+- Repeat for A3 ≥100 ms before B1, and inspect near-coincident B3
+  marks. A's change can precede B2 without preceding the start of B's
+  call. No claim about initiation, propagation to B or causality.
+- Retrospective test conditional on the assignments and index. Check
+  exact shared samples, pulse energy at A1–3 and B1–3 versus displaced
+  times and report how many comparisons survive. A failed waveform
+  check limits inference even if an annotation forecast wins. Recordings
+  can be partial. A clip cut or an echo may mimic a link. No inference
+  from missing sound, and movement and attention are unknown.
+- Run `python -I experiments/sex_turn.py "$D" --details` for 2005,
+  add `--all` after freezing. Print exclusions, both keys, predictions,
+  outcomes and misses. Reconstruct the decisive cases separately from
+  the workbook and raw audio. Seek synchronized records with same-age
+  males and females and independently located sources for replication.
