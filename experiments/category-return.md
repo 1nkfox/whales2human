@@ -2,7 +2,7 @@
 
 [T02 · Shared rhythm](../theories/current/shared-rhythm.md) · exploratory design check · @ZabelinK with OpenAI Codex · 21 December 2026
 
-**Out of 116 calls marked on two recorders, the best schedule with more than 34 seconds between decisions per B device allows five matched pairs.** Choosing the earliest calls allows three. Even if every pair has a different outcome, a one-sided test at 5% size has at most **28.48% power** for threefold conditional odds. A second test that can use groups of unequal sizes reaches at most **27.54%** under its own conditioning rule.
+**Out of 116 calls marked on two recorders, the best schedule with more than 34 seconds between decisions per B device allows five matched pairs.** Choosing the earliest calls allows three. Even if exactly one call in each pair is followed by a B start, a one-sided test at 5% size has at most **28.48% power** for threefold conditional odds. A second test that can use groups of unequal sizes reaches at most **27.54%** under its own conditioning rule.
 
 This fails the [planned 80% target](category-return-plan.md). **We stopped before counting responses.** We learned which comparisons the recordings could support. Whether a sound category predicts another whale's next call remains open.
 
@@ -40,7 +40,7 @@ The [spacing extension](category-return-spacing.md) came after the count of thre
 | Rhythm | 25 | 12 | 9 | 6 |
 | Rhythm and B age | 22 | 11 | 8 | 5 |
 
-These are best possible one-use pair counts. Short spacings allow shared history. The primary optimum of five falls to one if March 31 is removed, four if April 1 is removed and stays five for either other deletion. No selection of calls solves that concentration.
+These are best possible one-use pair counts. Short spacings allow shared history. The primary optimum of five falls to one if March 31 is removed, four if April 1 is removed and stays five for either other deletion. Across the seven choices of a direction to omit, the respective optima are one pair once, four once and five in the other five cases. Omitting a single group out of 26 gives one pair once, four once and five in the other 24 cases. No selection of calls solves that concentration.
 
 ## Two different power calculations
 
