@@ -4,6 +4,7 @@ import sys
 
 import numpy as np
 import pandas as pd
+import rdata
 
 from . import buzz_ffi as ffi
 from .buzz_ffi_overlap import CLOCK, common
@@ -114,10 +115,27 @@ def recount(a, b):
                     break
 
 
+def direct(a, b, reverse):
+    """Match by direct subtraction, keeping both sets of absolute pulse times."""
+    def rapid(t):
+        w = np.lib.stride_tricks.sliding_window_view(t, 20)
+        return w[np.diff(w).max(axis=1) <= .100000001]
+
+    target = rapid(b[(b >= -61) & (b <= 121)])
+    for x in rapid(a[(a >= 0) & (a < 60)]):
+        y = target[abs(target[:, 0]-x[0]) <= 60.002001]
+        times = y[:, :1]+y[:, -1:]-y[:, ::-1] if reverse else y
+        delta = times-x
+        lo = np.maximum(-60, delta.max(axis=1)-.002)
+        hi = np.minimum(60, delta.min(axis=1)+.002)
+        for i in np.flatnonzero((abs(np.diff(delta)).max(axis=1) <= .002001) & (lo <= hi+1e-6)):
+            yield x, y[i], lo[i], hi[i]
+
+
 def motion(m, minutes, start, a, b):
     """Intersect direct-path bounds on the first pulse from all local fixes."""
     ffi.slowing.check(minutes, ffi.level.EARLY)
-    rows = ffi.level.rdata.read_rda(minutes)["mtab"]
+    rows = rdata.read_rda(minutes)["mtab"]
 
     def fixes(data, tag, lat, lon):
         t = data.sfromtot + CLOCK[tag] - start
@@ -127,26 +145,53 @@ def motion(m, minutes, start, a, b):
         radius = 6371000-g.depth_first.to_numpy(dtype=float)
         xyz = radius[:, None]*np.c_[np.cos(phi)*np.cos(lam), np.cos(phi)*np.sin(lam), np.sin(phi)]
         assert len(g) and np.max(np.linalg.norm(xyz[:, None]-xyz, axis=2)) <= 2000
-        return t.loc[g.index].to_numpy(dtype=float), xyz
+        return t.loc[g.index].to_numpy(dtype=float), xyz, (phi, lam, radius)
 
     original, target = [fixes(m, tag, "Lat_whale", "Lon_whale") for tag in ("182b", "182a")]
     minute = fixes(rows.rename(columns={"Tag_ID": "ind"}), "182b", "Lat", "Lon")
-    tb, pb = target
+    tb, pb, (lat, lon, radius) = target
     for reverse in (False, True):
         x, y, lo, hi = np.array(list(common(a[(a >= 0) & (a < 60)], b, 60, reverse))).T
-        for name, (ta, pa), extra in (("starts", original, 0), ("minutes", minute, 60),
-                                     ("exact", minute, 0)):
+        xv, yv, low, high = map(np.array, zip(*direct(a, b, reverse)))
+        for left, right in zip((x, y, lo, hi), (xv[:, 0], yv[:, 0], low, high)):
+            np.testing.assert_allclose(left, right, rtol=0, atol=1e-8)
+        for name, (ta, pa, polar), extra in (("starts", original, 0), ("minutes", minute, 60),
+                                             ("exact", minute, 0), ("edges", minute, 0)):
             d = np.linalg.norm(pa[:, None]-pb, axis=2)
+            phi, lam, r = (v[:, None] for v in polar)
+            h = np.sin((phi-lat)/2)**2+np.cos(phi)*np.cos(lat)*np.sin((lam-lon)/2)**2
+            chord = np.sqrt((r-radius)**2+4*r*radius*h)
+            np.testing.assert_allclose(d, chord, atol=1e-5, rtol=0)
             # The distance bands already overlap at zero speed. Find the
             # minimum speed needed to reach the common travel interval.
             assert np.ptp(d) <= 4000
             needed = np.zeros(len(x))
             for i, j in np.ndindex(d.shape):
-                seconds = abs(ta[i]-x)+abs(tb[j]-y)+4+extra
+                age = abs(ta[i]-x)+extra
+                if name == "edges":
+                    age = np.maximum(age, abs(ta[i]+60-x))
+                seconds = age+abs(tb[j]-y)+4
                 short = d[i, j]-2000-1600*(hi+2)
                 late = 1400*(lo-2)-d[i, j]-2000
                 needed = np.maximum(needed, np.maximum(short, late)/seconds)
             needed[hi+2 < 0] = np.inf
+            # Independently intersect the allowed times at 10 m/s.
+            def bounds(u, v):
+                age = abs(ta-u)+extra
+                if name == "edges":
+                    age = np.maximum(age, abs(ta+60-u))
+                slack = 2000+10*(age[..., None]+abs(tb-v)[..., None, :]+4)
+                return ((chord-slack).max(axis=(-2, -1))/1600-2,
+                        (chord+slack).min(axis=(-2, -1))/1400+2)
+
+            left, right = bounds(xv[:, :1], yv[:, :1])
+            ok = (low <= right) & (high >= left)
+            np.testing.assert_array_equal(ok, needed <= 10)
+            for k in np.flatnonzero(ok):
+                u, v = xv[k], yv[k]
+                left, right = bounds(u[:, None], v[:, None])
+                begin, end = max(low[k], left.max()), min(high[k], right.min())
+                print("survivor", name, reverse, u[0], u[-1], v[0], v[-1], begin, end)
             print("motion", name, reverse, len(ta), len(tb), len(x),
                   int(sum(needed <= 10)), round(min(needed), 4))
 
