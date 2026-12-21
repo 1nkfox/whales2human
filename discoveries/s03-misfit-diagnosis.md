@@ -16,10 +16,9 @@ does not partition the pooled error or establish its cause.
 ## Why this matters
 
 #203 left the cause of the misfit open: annotation convention, a distinct repertoire,
-or era. A natural hypothesis is that the unclassified '?' codas — which Beguš's
-automated vowel labeller could not categorize, and which are longer and faster-opening
-— drive the misfit (an annotation artifact). This page tests that directly by fitting
-the clan mixture to the classified and unclassified subsets separately.
+or era. One candidate was that the unclassified '?' codas drive the pooled misfit.
+This page fits a separate clan mixture to the classified and unclassified subsets.
+Those separate fits do not show which subset drives the pooled error.
 
 ## What was done
 
@@ -55,7 +54,7 @@ The unclassified '?' codas are longer and faster-opening in these summaries.
 
 TV(a/i) = 0.179 > TV(?) = 0.110. The classified subset has the larger TV under
 its own fitted mixture. The 'a' subset has TV 0.244; 'i' has TV 0.148. The
-frozen script label `repertoire-driven` records that ordering. Because each
+script now prints that classified TV is higher than unclassified TV. Because each
 subset is fit separately, the comparison does not show which subset drives the
 pooled error of 0.141.
 
@@ -96,6 +95,6 @@ python3 -I experiments/s03_misfit_diagnosis_check.py --pacific "$D/S02/pacific_c
 ```
 
 The first prints the vowel summaries, per-subset TV with bootstrap CIs, and the
-frozen script label `repertoire-driven`. That label records TV(a/i) > TV(?); it
-does not partition the pooled error. The second (separate EM, non-degenerate
+printed comparison `classified TV higher than unclassified TV`. That line
+records TV(a/i) > TV(?); it does not partition the pooled error. The second (separate EM, non-degenerate
 start) prints `OK: independent recount agrees on every decisive count.`

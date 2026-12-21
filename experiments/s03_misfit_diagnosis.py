@@ -158,7 +158,7 @@ def main():
     if res["?"] > res["a/i"]:
         v = "annotation-driven (unclassified worse)"
     elif res["a/i"] > res["?"]:
-        v = "repertoire-driven (classified worse; refutes unclassified-annotation hypothesis)"
+        v = "classified TV higher than unclassified TV; separate fits do not partition the pooled error"
     else:
         v = "inconclusive"
     print(f"  DESCRIPTIVE verdict: {v}")
