@@ -4285,17 +4285,21 @@ also reads `experiments/dive-events.csv`. It prints, in order:
 2. Clopper–Pearson 52.4% to 93.6% for 14/18 (57.2% to 98.2% for 12/14), Newcombe
    +0.14 to +0.81 for the difference (+0.12 to +0.88 for step 1), date bootstrap
    P(accuracy >= 80%) 0.43 (0.69 for step 1; 100,000 replicates, seed 20261221) and
-   always "away" 13/18 (11/14).
+   always "away" 13/18 (11/14). These count the two shared 1 April descents as
+   independent trips.
 3. Shared 1 April descents: 091a 2645 with 091b 2740 (13 s apart) and 2702
    with 2765 (49 s), clock offset −2000.202 s. One trip per shared descent gives
-   12/16, p 0.0288, WEAKENED; without 1 April 7/11, p 0.2121, FAILED.
+   12/16 (Clopper–Pearson 47.6% to 92.7%), p 0.0288, WEAKENED; without 1 April
+   7/11, p 0.2121, FAILED.
 4. Back trips at −1.57 to −1.05 m/s and away trips at +0.82 to +1.49 m/s, so
    speed > 0 is right on 18/18 and 14/14. Descending at >= 0.9 m/s: fast 7/7, slower
    4/4. Not descending: 2/2 against 0/5 (p 0.048), step 1 2/2 against 0/3 (p 0.100).
    McNemar: 6 disagreements, sound 2, movement 4, p 0.688.
-5. Selection variants. As first written: same as amended. No substitution with the
-   amended screen: step 1 `12 trips ... p 0.2500; FAILED` (lines 2622 and 2815 lost),
-   pooled `16 trips ... p 0.0625; WEAKENED`. No screens: same as amended.
+5. Selection variants. As first written (no substitution, duplicate and wearer-overlap
+   screens) and with no screens: the same excursions, counts and decisions as amended,
+   but lines 2620 and 2813 instead of 2622 and 2815. No substitution with the amended
+   screen: step 1 `12 trips ... p 0.2500; FAILED` (excursions of 2622 and 2815 lost),
+   pooled `16 trips ... p 0.0625; WEAKENED`.
 6. Development plus later trips: 59 trips, fast 28/29 and slower 4/30 (step 1);
    63 trips, 28/29 and 6/34 (all 18).
 7. sw103a wearer median IPI 3.05 ms; lines 3092 1.62, 3093 1.66, 3096 3.07, 3189

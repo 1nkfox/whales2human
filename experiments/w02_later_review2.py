@@ -232,7 +232,7 @@ def trips(rows, tracks, dates, excluded, substitute=True):
             if k5 + round(1205 * fs) > end:
                 continue
             nxt = vs[vs >= k5]
-            out.append({"date": dates[tag], "tag": tag, "line": c["line"], "src": c["src"], "t": c["t"],
+            out.append({"date": dates[tag], "tag": tag, "exc": exc, "line": c["line"], "src": c["src"], "t": c["t"],
                         "t5": k5 / fs, "span": span, "z5": float(z[k5]),
                         "speed": (z[round((c["t"] - 1) * fs)] - z[round((c["t"] - 6) * fs)]) / 5,
                         "away": not (len(nxt) and nxt[0] < k5 + round(1200 * fs)),
@@ -366,7 +366,7 @@ def main():
     print(f"  step 1: {line(step1)}")
     print(f"  pooled: {line(pooled)}")
 
-    print("\n## 2. Uncertainty")
+    print("\n## 2. Uncertainty (each trip counted as independent, including the two shared 1 April descents; see 3)")
     for name, ev in (("pooled", pooled), ("step 1", step1)):
         fa, fn, sa, sn, ok, mv, p, diff = table(ev)
         lo, hi = clopper_pearson(ok, len(ev))
@@ -394,6 +394,9 @@ def main():
     drop = {id(max(x, y, key=lambda e: e["t5"] - (off if e["tag"] == "sw091b" else 0))) for x, y in pairs}
     one = [e for e in pooled if id(e) not in drop]
     print(f"  one trip per shared descent (keep the earlier): {line(one)}")
+    ok1 = sum(e["fast"] == e["away"] for e in one)
+    lo1, hi1 = clopper_pearson(ok1, len(one))
+    print(f"    sound {ok1}/{len(one)}, Clopper-Pearson 95% {lo1:.1%} to {hi1:.1%}")
     no01 = [e for e in pooled if e["date"] != "2015-04-01"]
     print(f"  without 1 April 2015, pooled: {line(no01)}")
     s1no = [e for e in step1 if e["date"] != "2015-04-01"]
@@ -422,19 +425,30 @@ def main():
         print(f"  {name}: disagreements {b + c}, sound right {b}, movement right {c}, exact McNemar p {p:.3f}")
 
     print("\n## 5. Implementation variants of the selection")
-    asw1 = trips(s1, tracks, dates, wearer_overlap(s1), substitute=False)
+    asw1 = trips(s1, tracks, dates, dup | wearer_overlap(s1), substitute=False)
     asw19 = trips(s19, tracks, dates, wearer_overlap(s19), substitute=False)
     hy1 = trips(s1, tracks, dates, amended1, substitute=False)
     hy19 = trips(s19, tracks, dates, amended19, substitute=False)
     no1 = trips(s1, tracks, dates, set())
     no19 = trips(s19, tracks, dates, set())
     for name, x, y in (("amended (as scored)", step1, a1),
-                       ("frozen as first written (no substitution, wearer-overlap screen)", asw1, asw19),
+                       ("frozen as first written (no substitution, duplicate and wearer-overlap screens)", asw1, asw19),
                        ("no substitution with the amended 1 ms screen", hy1, hy19),
                        ("no duplicate or click screens", no1, no19)):
         print(f"  {name}:")
         print(f"    step 1: {line(x)}")
         print(f"    pooled: {line(x + y)}")
+        if x is step1:
+            continue
+        ref = {(e["tag"], e["exc"]): e for e in step1 + a1}
+        alt = {(e["tag"], e["exc"]): e for e in x + y}
+        swaps = [f"{ref[k]['line']}->{alt[k]['line']}" for k in sorted(set(ref) & set(alt))
+                 if ref[k]["line"] != alt[k]["line"]]
+        same = all((ref[k]["fast"], ref[k]["desc"], ref[k]["away"]) == (alt[k]["fast"], alt[k]["desc"], alt[k]["away"])
+                   for k in set(ref) & set(alt))
+        print(f"    against the amended selection: excursions only there {len(set(ref) - set(alt))}, "
+              f"only here {len(set(alt) - set(ref))}; other line in the same excursion: {', '.join(swaps) or 'none'}; "
+              f"decisions in shared excursions {'identical' if same else 'DIFFERENT'}")
     gone = sorted({e['line'] for e in step1} - {e['line'] for e in hy1})
     print(f"  trips lost without substitution under the amended screen: dialogue lines {gone}")
 
