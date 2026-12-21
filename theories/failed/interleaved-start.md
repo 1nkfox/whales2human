@@ -12,10 +12,11 @@ could have saved the required 2 ms on either transfer panel.
 
 ## What was knowable
 
-In [#435](https://github.com/DenisSergeevitch/whales2human/pull/435)
-and [#439](https://github.com/DenisSergeevitch/whales2human/pull/439),
-B’s tag recorded one marked incoming click just before B1 under
-the lone-mark screen. In [#62](https://github.com/DenisSergeevitch/whales2human/pull/62)
+[#435](https://github.com/DenisSergeevitch/whales2human/pull/435)
+tested a recent nonwearer click at B1. The stricter screen in
+[#439](https://github.com/DenisSergeevitch/whales2human/pull/439)
+required one incoming mark starting a series just before B1.
+In [#62](https://github.com/DenisSergeevitch/whales2human/pull/62)
 the short A interval was already available at B1. Here wait until
 20 ms after A2 reaches B's tag. If B2 hasn't arrived, how long
 will the whole B1 to B2 interval be? Both series have started.
