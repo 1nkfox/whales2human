@@ -5,7 +5,7 @@ import re
 from collections import defaultdict
 from fractions import Fraction
 from itertools import permutations
-from math import ceil, factorial, lcm
+from math import ceil, comb, factorial, lcm
 from pathlib import Path
 from random import Random
 from statistics import fmean
@@ -213,6 +213,35 @@ def tail(n, accepted, hits):
     return 1+sum(hit(rng.sample(range(n), n)) for _ in range(99999)), 100000
 
 
+def exact_tail(ref, query):
+    # Count partial matchings with k accepted edges. Process low to high
+    # query IPI so references smaller than the next window can be forgotten.
+    hits = sum(abs(a-b) <= LIMIT for a, b in zip(ref, query))
+    n = len(ref)
+    if not hits:
+        return Fraction(1)
+    state = {(0, 0): 1}
+    for b in sorted(query):
+        choices = [1 << j for j, a in enumerate(ref) if abs(a-b) <= LIMIT]
+        visible = sum(choices)
+        new = defaultdict(int)
+        for (mask, k), count in state.items():
+            kept = mask & visible
+            new[kept, k] += count
+            for bit in choices:
+                if not kept & bit:
+                    new[kept | bit, k+1] += count
+        state = new
+    # A permutation with m hits extends C(m,k) of the k-matchings.
+    # Recover the number with exactly k hits in descending order.
+    exact = {}
+    for k in range(n, hits-1, -1):
+        ways = sum(c for (_, size), c in state.items() if size == k)
+        exact[k] = ways*factorial(n-k) - sum(comb(m, k)*c for m, c in exact.items())
+        assert exact[k] >= 0
+    return Fraction(sum(exact.values()), factorial(n))
+
+
 def offset(ref, query, rivals, possible, error):
     # A common offset plus tolerance accepts one interval of signed gaps.
     # It must cover k consecutive true values, allowing e at each end.
@@ -336,7 +365,12 @@ def verify(label, sample, ref_error, query_error, details, years100=None, tag=Fa
           "balanced", balance(), "nearest rival rejected", fmean(rivals),
           "name credit", sum(names_right), "uniquely correct", unique)
     print("optimistic hard rejections at 75% hits", sum(upper), "/", n)
-    print("omit ID", min(deleted), max(deleted), "permutation tail", *tail(n, accepted, hits))
+    counted = tail(n, accepted, hits)
+    exact = exact_tail(ref, query)
+    if n <= 9:
+        assert exact == Fraction(*counted)
+    print("omit ID", min(deleted), max(deleted), "permutation tail", *counted)
+    print("exact tail check", float(exact))
 
     # At least ceil(.75*n) hits requires a cutoff at or above this order
     # statistic. Raising the cutoff cannot increase specificity. Even let
