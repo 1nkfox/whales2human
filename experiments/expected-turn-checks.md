@@ -71,3 +71,14 @@ log rotation rates ending at decision to capture finer motion. Report
 marked minus unmarked mean log rates by date and screen the circular
 null by additionally preserving role within REC. These are exploratory
 challenges, not new success criteria.
+
+## Freeze for the later panel
+
+With half-second history the development gain is .002040 (1.072%).
+For the immediately preceding movement the gain is .000018 (0.010%).
+One of 999 within-role rotations matched or beat the primary gain.
+All 14 development coverage exclusions lacked history through decision
+under the buffers. None failed only for follow-up. The primary CSV is
+still byte-identical. Freeze this code and the original decision rule.
+Treat 097a, 100b and 103a as already used in other work even before this
+comparison. There is no prospective replication panel.

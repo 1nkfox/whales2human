@@ -138,18 +138,20 @@ def competes(c, marks, decision, radius):
 
 
 def log_rates(window):
-    """log(1 + deg/s) for every 20-step path in the 24 s window."""
+    """Two-second paths, plus eight half-second paths approaching decision."""
     angles = window[:, 1:] * [1, -1, 1]
     rot = Rotation.from_euler("ZYX", angles)
     step = (rot[:-1].inv() * rot[1:]).magnitude()
-    path = np.convolve(np.degrees(step), np.ones(20), mode="valid")
-    return np.log1p(path / 2)
+    degrees = np.degrees(step)
+    path = np.convolve(degrees, np.ones(20), mode="valid")
+    fine = degrees[166:206].reshape(8, 5).sum(axis=1)
+    return np.log1p(path / 2), tuple(np.log1p(fine * 2))
 
 
-def features(window, rates, group, t, gap, shift):
+def features(window, rates, group, t, gap, shift_ticks):
     # t is sample 200. Only use motion through decision, onsets before band.
-    end = 206 - 10 * shift
-    stop = t - BAND - shift
+    end = 206 - shift_ticks
+    stop = t - BAND - Decimal(shift_ticks) / 10
     history = [c for c in group if stop - 20 <= c.start < stop]
     own = [c.start for c in history if c.role == 1]
     depth = window[end, 0]
@@ -163,6 +165,7 @@ def features(window, rates, group, t, gap, shift):
 class Slot:
     tag: str
     rec: str
+    role: int
     u: int
     v: int
     mark: int
@@ -171,8 +174,11 @@ class Slot:
     close: bool
     x: tuple
     prior_x: tuple
+    lead_x: tuple
+    fine: tuple
     y: float
     prior_y: float
+    lead_y: float
 
 
 def select(root, tags):
@@ -192,21 +198,23 @@ def select(root, tags):
             index = int(10*t)
             window = data[index-200:index+41]
             if index < 200 or len(window) != 241 or not np.isfinite(window).all():
-                counts["coverage"] += 1
+                history_ok = index >= 200 and len(window) >= 207 and np.isfinite(window[:207]).all()
+                counts["follow-up" if history_ok else "history"] += 1
                 continue
             if t - last < 2:
                 counts["spacing"] += 1
                 continue
             last = t
-            rates = log_rates(window)
+            rates, fine = log_rates(window)
             counts["kept"] += 1
-            yield Slot(tag, v.rec, u.line, v.line, cue.line if cue else 0,
+            yield Slot(tag, v.rec, v.role, u.line, v.line, cue.line if cue else 0,
                        pulse.get(cue.line, "unknown") if cue else "-",
                        any(c.line in copies for c in used),
                        any(competes(c, marks, t+BAND, Decimal(".020")) for c in used),
                        features(window, rates, group, t, v.start-u.start, 0),
-                       features(window, rates, group, t, v.start-u.start, 6),
-                       rates[220], rates[160])
+                       features(window, rates, group, t, v.start-u.start, 60),
+                       features(window, rates, group, t, v.start-u.start, 46),
+                       fine, rates[220], rates[160], rates[174])
         report(tag, "calls", len(group), "nonwearer", sum(c.role != 1 for c in group),
                "click entries", len(marks), "REC", len({c.rec for c in group}), dict(counts))
         own = Counter(pulse.get(c.line, "unknown") for c in group if c.role == 1)
@@ -245,11 +253,11 @@ def losses(tags, y, predictions, test):
     return np.array([sq[test & (tags == tag)].mean(axis=0) for tag in np.unique(tags[test])])
 
 
-def rotation_test(slots, x, y, tags, test, splits, observed):
+def rotation_test(slots, x, y, tags, test, splits, observed, by_role=False):
     rng = np.random.default_rng(429)
     blocks = defaultdict(list)
     for i, s in enumerate(slots):
-        blocks[s.tag, s.rec].append(i)
+        blocks[s.tag, s.rec, s.role if by_role else None].append(i)
     groups = [np.array(ix) for ix in blocks.values() if len(set(x[ix, -1])) > 1]
     shifted = x.copy()
     ties_or_better = 0
@@ -259,7 +267,8 @@ def rotation_test(slots, x, y, tags, test, splits, observed):
         p = predict(shifted, y, splits)
         mse = losses(tags, y, p[:, None], test).mean()
         ties_or_better += mse <= observed + 1e-12
-    report("rotatable slots", sum(map(len, groups)), "in", len(groups), "REC",
+    report("rotatable slots", sum(map(len, groups)), "in", len(groups),
+           "REC+role" if by_role else "REC",
            "as good", ties_or_better, "of 999, tail", (1+ties_or_better)/1000)
 
 
@@ -290,6 +299,8 @@ def score(slots, later=False, prior=False, challenge=False):
                    "losses", *(f"{v:.8f}" for v in row))
         if not later:
             rotation_test(slots, extended, y, tags, test, splits, marked)
+            if not prior:
+                rotation_test(slots, extended, y, tags, test, splits, marked, by_role=True)
     return gain, np.column_stack((y, estimates))
 
 
@@ -353,11 +364,26 @@ def challenges(root, slots, results, later):
     keep[f"omit v={slots[drop].v}"] = np.arange(len(slots)) != drop
     for name, mask in keep.items():
         subset = panel & mask
+        if not subset.any():
+            report(name, "no data")
+            continue
         h, m = losses(tags, y, results[:, 2:], subset).mean(axis=0)
         report(name, "n", subset.sum(), "marks", sum(bool(s.mark) for s, ok in zip(slots, subset)
                if ok), "dates", len(set(tags[subset])), f"losses {h:.9f} {m:.9f} gain {h-m:.9f}")
     report("richer context")
     score(richer, later)
+    report("richer + fine movement")
+    score([replace(s, x=s.x + s.fine) for s in richer], later)
+    report("immediately before band")
+    score([replace(s, prior_x=s.lead_x, prior_y=s.lead_y) for s in slots], later, prior=True)
+    values = np.array([(s.prior_y, s.lead_y, s.x[4], s.y) for s in slots])
+    marked = np.array([s.mark != 0 for s in slots])
+    report("marked minus unmarked: earlier, pre-band, through decision, future")
+    for tag in np.unique(tags[panel]):
+        mask = tags == tag
+        if len(set(marked[mask])) == 2:
+            diff = values[mask & marked].mean(axis=0) - values[mask & ~marked].mean(axis=0)
+            report(tag, *(f"{v:+.6f}" for v in diff))
 
 
 def main():
