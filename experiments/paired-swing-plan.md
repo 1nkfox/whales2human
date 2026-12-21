@@ -138,3 +138,19 @@ annotation coverage. It does not show uninterrupted observation.
 All variants are diagnostic. Report counts for both directions
 as well as individual tag pairs and date groups. Use gain in nats
 for the direction requirement.
+
+## Earlier results before 1 April
+
+The 119, 078 and 090 pairs retained 9, 4 and 37 comparisons.
+Six, two and 16 favored the cued increase. Date-mean win share
+.533033 and loss .729142 versus .693147. Failure on the earlier
+sample, subject to the later sample size. All three omissions
+still lose. Keep the promised check on 091 unchanged.
+
+Two prespecified sensitivities went the other way. Earlier
+comparisons only gave 21/39 but .666667 with equal dates.
+Comparisons within 30 s gave 25/46 but .735714 with equal dates.
+After the primary check, report those variants by date and how
+often the same cues would still win when both variants and their
+combination are compared on common support. Require disjoint
+windows as a separate stress. Do not select among them.
