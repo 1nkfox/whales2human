@@ -75,3 +75,23 @@ matches. Report the minimizing offsets, no confidence claim. Test if
 any derived relative shift reverses order or produces an additional
 20-click match in the same bin. Keep the old clocks and the competing
 own buzz explanation. No new forecast.
+
+## What could the seven misses exclude?
+
+Exploratory follow-up to [@abarsegov's measurement check](https://github.com/DenisSergeevitch/whales2human/pull/300#issuecomment-7919635759).
+We know the failures and the reported same-whale counts. Recount
+the 248a/b control on S160W calendar minutes using S300T and
+S164F p. 55 clocks, all phases. Require the same 558 comparable
+minutes, aligned depths within the [original tolerances](https://github.com/abarsegov/whales2human/blob/05e56ae2796467b33e5d00b5302f6e82341133dd/experiments/rapid-coverage-plan.md).
+Count positive minutes with rapid starts on each list, both,
+and only b after widening a by 5 s. The two tags on one whale
+are a measurement control only. Confirm the reported rapid matches
+separately on the [534 overlap bins](https://github.com/abarsegov/whales2human/blob/05e56ae2796467b33e5d00b5302f6e82341133dd/experiments/rapid-control-plan.md).
+
+For 255 and 259, take the seven marked turns and existing clocks.
+Before comparing rhythms ask how many had any rapid start on B
+within 5.002001 s of a rapid start on A in the cue minute. Count
+those with any detection on B nearby too. Repeat at 60.002001 s.
+Verify by separate enumeration. If the two lists lack nearby rapid
+windows even when other detections are present, timing precision
+alone cannot account for the failures. No change to the forecasts.
