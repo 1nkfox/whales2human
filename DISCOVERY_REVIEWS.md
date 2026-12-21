@@ -207,3 +207,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#420](https://github.com/DenisSergeevitch/whales2human/pull/420). No discovery changed. The [short-lead share](theories/failed/return-competition.md) failed its date-omission rule. The recordings and labels were already used.*
 
 *Reviewed 2026-12-20 in [#161](https://github.com/DenisSergeevitch/whales2human/pull/161). No discovery changed. The [turn-length forecast](theories/failed/turn-length.md) failed: a run of codas by one annotated role did not predict the length of the next annotated role's run on S01 development dates. Roles are tag-local labels, not identified whales.*
+
+*Reviewed 2026-12-21 in [PR #431](https://github.com/DenisSergeevitch/whales2human/pull/431). No discovery changed. The [Irish bearing test](theories/failed/irish-pass.md) missed its minimum improvement even allowing every missing target to help. No progress check passed.*

@@ -144,6 +144,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @weals-theater · [#381](https://github.com/DenisSergeevitch/whales2human/pull/381) | [T02](theories/failed/return-deadline.md) | Reuse [S01](#s01-dominica-dialogues) from Sharma et al., Project CETI and DSWP (7228c8e, seven dates) and [S19A](#s19a-retagged-deployment) from Assayag et al., DSWP (aab40e2, sw103a only). Use excerpt, role, start, click count and first two gaps to compare windows on the same immediate targets. No new recordings or redistributed inputs. |
 | 2026-12-21 | @weals-theater · [#420](https://github.com/DenisSergeevitch/whales2human/pull/420) | [Return competition](theories/failed/return-competition.md) | Reuse [S01](#s01-dominica-dialogues) Sharma et al., Project CETI and DSWP 7228c8e on seven development dates and [S19A](#s19a-retagged-deployment) Assayag et al., DSWP aab40e2 on sw103a separately. Rebuild #381 from REC, local labels, starts and intervals. Sum gaps for end times. No downloads included. |
 | 2026-12-20 | @Takexito · [#161](https://github.com/DenisSergeevitch/whales2human/pull/161) | [T-161](theories/failed/turn-length.md) | Reuse [S01](#s01-dominica-dialogues) dialogue roles, starts and click gaps on the seven development dates (one tag per date) and the [S05](#s05-birth-encounter) Haifa annotations from W01. Segment codas into runs per local role, count closed runs and forecast the next run length. Also credits the research loop [S12](#s12-autoresearch). No new data or external material. Review corrections in the same PR (end-time eligibility check, date-level bootstraps, geometric-mean wording) reuse the same S01/S05 subsets and cite no new literature or external material. A post hoc label audit reuses [S19A](#s19a-retagged-deployment) from [#37](https://github.com/DenisSergeevitch/whales2human/pull/37) (Tag, REC, TsTo, click intervals, Focal and IDN only) on the seven development tags and their simultaneous tags, to find codas credited to two different wearers (found on 2014-04-29 and 2015-03-31). The same audit applies the overlap rule from [#159](https://github.com/DenisSergeevitch/whales2human/pull/159) to the same S05 annotations (`Recording`, `SegmentWhale`, `TfS`, click intervals) and credits that PR for the rule. No new data. |
+| 2026-12-21 | @vezmenov · [PR #431](https://github.com/DenisSergeevitch/whales2human/pull/431) | [T02 / #431](theories/failed/irish-pass.md) | [S431I](#s431i-irish-towed-survey) for bearing histories, forecasts and plotted targets. [S431G](#s431g-irish-journal-rendering) to verify alignment on the same pass against four time shifts. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1023,6 +1024,34 @@ The snapshot's [MIT file](https://github.com/neurogen-dev/whale-coda-translator/
 ## S81D Dolphin response time
 
 **Sam H. Ridgway**. [Neural time and movement time in choice of whistle or pulse burst responses to different auditory stimuli by dolphins](https://doi.org/10.1121/1.3523431), *Journal of the Acoustical Society of America* 129, 1073–1080 (2011). The [two-tag check](theories/current/two-tag-order.md) cites the [published abstract](https://pubmed.ncbi.nlm.nih.gov/21361463/) for the range of mean tone-response times of the fastest of three trained bottlenose dolphins. No threshold for sperm whales was taken from this work. No data, figures or code were reused.
+
+## S431I Irish towed survey
+
+Simon Berrow, Joanne O’Brien, Rossa Meade, Julien Delarue, Katie
+Kowarski, Bruce Martin, John Moloney, Dave Wall, Douglas Gillespie,
+Russell Leaper, Jonathan Gordon, Arthur Lee and Lindsay Porter
+(2018). [Acoustic Surveys of Cetaceans in the Irish Atlantic Margin
+in 2015–2016, Occurrence, distribution and abundance](https://assets.gov.ie/static/documents/aa15e249/Acoustic_Surveys_of_Cetaceans_in_the_Irish_Atlantic_Margin_in_2015-2016_-_Occurrence_distribution_and_abundance.pdf#page=157).
+Department of Communications, Climate Action & Environment and
+National Parks and Wildlife Service, Dublin. ObSERVE acoustic survey,
+25 September 2015. Figures 3.14 and 6.1, PDF pages 48 and 157.
+SHA-256 `3f0944af6c2bf022e7c150c094f53e8e3f2dd8cfb81896369c2b4347202085f2`.
+[Irish pass](theories/failed/irish-pass.md) reads the analyst's
+colored PAMGuard tracks as 15 s bearing medians. Public report,
+no reuse license assumed. No figures or raw observations included.
+
+## S431G Irish journal rendering
+
+Jonathan Gordon, Douglas Gillespie, Russel Leaper, Arthur Lee,
+Lindsay Porter, Joanne O’Brien, Rossa Meade, Oliver Ó Cadhla and
+Simon Berrow (2020). [A first acoustic density estimate for sperm
+whales in Irish offshore waters](https://journal.iwc.int/index.php/jcrm/article/download/187/97#page=5).
+Journal of Cetacean Research and Management 21, 123–133. Figure 3,
+page 127. SHA-256
+`6e8e813c8cbbd3e97afb110a34a92cdc5ec1d4e3b42300251843abb46d6606a8`.
+[Irish pass](theories/failed/irish-pass.md) uses grayscale marks
+to check the axes of S431I on the same encounter. Public article,
+no reuse license assumed. No figure included.
 
 ## Adding credit
 
