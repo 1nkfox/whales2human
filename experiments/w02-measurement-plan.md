@@ -109,3 +109,13 @@ processing, score and 45 original trips above. No new date or recipient.
   alone cannot identify the recording. Without an authenticated waveform
   leave actual assignment errors unresolved. No relabeling or publication
   of raw data.
+
+### Follow-up after the waveform screen
+
+The five-mark searches both returned clips 1227 and 1255, but no clip
+matched all ten marks. Both IDs are in the calibration block excluded
+by recipient/spectra.py. Report the planned search separately. Measure
+the relative onsets of both patterns in these files and apply the same
+spectral rule separately to all excluded 120 kHz clips. Check for 6108
+and for other ordered coda matches in those two files. This is a source
+lookup, with no change to either the spectral thresholds or W02.
