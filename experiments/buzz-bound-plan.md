@@ -47,3 +47,17 @@ export. Record disagreements. Preserve earlier scores and verdicts.
 If the bound holds, stop changing schedules on these three dates.
 If it fails, report the exception. Neither result identifies the adult
 on the April tag or establishes a cause.
+
+## Challenge after inspecting the three-second grid
+
+The closest marked time was over 850 seconds from any turning
+window. The bound was 225 empty shifts out of 279. Before accepting
+it check that a three-second grid did not miss a short opportunity.
+Keep the same six clusters, fixed interval, travel rules, final
+minute, mark window and 20 s allowance. Check **every 10 Hz tick**
+on this calf, all 3,000 five-minute phases. Recount the largest
+number of eligible decisions per phase, the smallest, the nearest
+gap and the bound. Also use the last visible dot of each cluster
+as a possible end, so that any point in a train could serve as its
+single marker. If any native phase escapes, report it and confine
+the bound to the original grid. No new forecast or model selection.
