@@ -108,7 +108,7 @@ def delay_m1(w):
     return float(lags[m][j]), float(ncc), j in (0, int(m.sum()) - 1)
 
 
-def measure(codas, s07, stats):
+def measure(codas, s07, stats, clickd=None):
     import soundfile as sf
     from scipy.signal import butter, sosfiltfilt
     sos = butter(4, [2000, 45000], fs=FS, btype="bandpass", output="sos")
@@ -149,6 +149,8 @@ def measure(codas, s07, stats):
             stats["accepted"] += 1
             ds.append(d)
         c["nacc"] = len(ds)
+        if clickd is not None:
+            clickd[c["line"]] = ds
         c["delay"] = float(np.median(ds)) if len(ds) >= MIN_CLICKS else None
         c["clip"] = clip
 
@@ -424,6 +426,62 @@ def self_test():
     return ok
 
 
+# ---------------------------------------------------------------- feasibility (run before the plan)
+
+def feasibility(D):
+    """Reproduces the outcome-blind feasibility numbers quoted in the plan: key-event coverage
+    (counts of key events only, no expectation) and label-free delay precision. The first
+    version was run with workspace scripts before the plan; this port gives the same numbers."""
+    codas = load_rows(Path(D) / S19A_NAME)
+    clusters(codas)
+    alll = range(0, 10 ** 7)
+    print("## Coverage: key events (target with a cue in the window), all sw061b / stereo lines 2-219")
+    for effect in ("J737", "J548"):
+        for name, lines in (("all", alll), ("stereo", STEREO_LINES)):
+            tg, _ = targets(codas, effect, lines)
+            _, cues = targets(codas, effect, alll)
+            k = sum(any(b["start"] - 1 < c["start"] <= b["start"] for c in cues) for b in tg)
+            print(f"  {effect} {name}: {k}")
+    tg, _ = targets(codas, "J737", alll)
+    others = [c for c in codas if c["role"] == "O" and c["complete"]]
+    for name, lines in (("all", alll), ("stereo", STEREO_LINES)):
+        k = sum(any(b["start"] - 2 < c["end"] <= b["start"] for c in others) for b in tg if b["line"] in lines)
+        print(f"  J465 (other coda ended in (S-2, S]) {name}: {k}")
+    stats = {k: 0 for k in ("clicks", "edge", "collision", "clipped", "weak", "low_corr", "accepted")}
+    clickd = {}
+    import soundfile  # noqa: F401  (fail early if missing)
+    _measure_keep(codas, Path(D) / "S07", stats, clickd)
+    sub = [c for c in codas if c["line"] in STEREO_LINES and len(clickd.get(c["line"], [])) >= MIN_CLICKS]
+    print("## Precision (label-free)")
+    print("clicks", stats)
+    d = np.concatenate([clickd[c["line"]] for c in codas if c["line"] in clickd])
+    print("click delay percentiles 1/5/25/50/75/95/99 (us):", np.round(np.percentile(d, [1, 5, 25, 50, 75, 95, 99]), 2).tolist())
+    mad = [np.median(np.abs(np.array(clickd[c["line"]]) - np.median(clickd[c["line"]]))) for c in sub]
+    print(f"within-coda MAD median {np.median(mad):.2f} us (90% {np.percentile(mad, 90):.2f})")
+    split = np.array([abs(np.median(v[0::2]) - np.median(v[1::2])) for v in
+                      (np.array(clickd[c["line"]]) for c in sub) if len(v) >= 6])
+    print(f"same-coda split halves (>=6 clicks) n {len(split)}: median {np.median(split):.2f}, 95% {np.percentile(split, 95):.2f}, max {split.max():.2f} us")
+    pairs, dup, echo = [], 0, 0
+    for i, a in enumerate(sub):
+        for b in sub[i + 1:]:
+            if a["rec"] != b["rec"] or not (a["start"] <= b["reach"] and b["start"] <= a["reach"]):
+                continue
+            if shared_clicks(a, b) >= 2:
+                dup += 1
+                continue
+            echo += echo_like(a, b) or echo_like(b, a)
+            pairs.append(abs(a["delay"] - b["delay"]))
+    pd = np.array(pairs)
+    auc = np.mean([(x > y) + 0.5 * (x == y) for x in pd for y in split])
+    print(f"overlapping trains (distinct sources) n {len(pd)} (+{dup} double annotations, {echo} echo-like): "
+          f"median |d| {np.median(pd):.2f} us; above same-coda 95th pct {int((pd > np.percentile(split, 95)).sum())}/{len(pd)}; AUC {auc:.3f}")
+
+
+def _measure_keep(codas, s07, stats, clickd):
+    """measure() that also keeps the accepted click delays per line."""
+    measure(codas, s07, stats, clickd)
+
+
 # ---------------------------------------------------------------- post hoc (after scoring)
 
 def posthoc_track(D):
@@ -468,12 +526,16 @@ def main():
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--draws", type=int, default=999)
     ap.add_argument("--details", action="store_true")
+    ap.add_argument("--feasibility", action="store_true", help="pre-plan coverage and precision numbers")
     ap.add_argument("--posthoc-track", action="store_true", help="post hoc wearer-track description")
     a = ap.parse_args()
     if a.self_test:
         sys.exit(0 if self_test() else 1)
     if not a.D:
         ap.error("data folder required")
+    if a.feasibility:
+        feasibility(a.D)
+        return
     if a.posthoc_track:
         posthoc_track(a.D)
         return
