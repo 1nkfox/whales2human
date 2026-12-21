@@ -1,6 +1,6 @@
-# T-PRNUM · Starting into another whale's clicks did not slow the wearer's coda
+# T-435 · Starting into another whale's clicks did not slow the wearer's coda
 
-@OWNER · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) ·
+@Takexito · [#435](https://github.com/DenisSergeevitch/whales2human/pull/435) ·
 [frozen plan](../../experiments/overlap-tempo-plan.md) ·
 [scorer](../../experiments/overlap_tempo.py) ·
 [checker](../../experiments/overlap_tempo_check.py) · parent

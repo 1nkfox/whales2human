@@ -4071,7 +4071,7 @@ per 100 (lower tail .2268). See the [plan](fixed-starts-plan.md)
 and [post hoc checks](fixed-starts-checks.md).
 ## Overlap and the wearer's tempo
 
-[T-PRNUM](../theories/failed/overlap-tempo.md) · @OWNER · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · [Plan](overlap-tempo-plan.md)
+[T-435](../theories/failed/overlap-tempo.md) · @Takexito · [#435](https://github.com/DenisSergeevitch/whales2human/pull/435) · [Plan](overlap-tempo-plan.md)
 
 Use the external directory `D` above with [S19A](../SOURCES.md#s19a-retagged-deployment) at `$D/S19A/dswp-2014-2016-retagged-maor-2025.csv` and [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` at `$D/S01/`. Both scripts refuse files that do not match [overlap-tempo.sha256](overlap-tempo.sha256). Standard library only (tested with Python 3.12). No manual steps.
 
