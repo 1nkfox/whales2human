@@ -4229,3 +4229,24 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## T-521 Stroke stop
+
+[Plan](stroke-stop-plan.md) · [result and all misses](../theories/failed/stroke-stop.md)
+· [S148M and checksum](../SOURCES.md#s148m-norwegian-minute-records).
+From the repository root with uv and Python 3.12 run
+
+```sh
+D=$(mktemp -d)
+uv venv -p 3.12 "$D/env"
+uv pip install --python "$D/env/bin/python" rdata==1.1.0 pandas==2.3.3 numpy==2.3.5
+curl -fsSL https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/input.Rd"
+"$D/env/bin/python" -I experiments/stroke_stop.py "$D/input.Rd"
+"$D/env/bin/python" -I experiments/stroke_stop_check.py "$D/input.Rd"
+```
+
+Both verify the hash. Expected POSIX warnings leave numeric UTC seconds.
+The first uses [T-216](regular_time.py) for field and grid checks and
+prints gates, misses and losses. The second independently joins by
+availability. Expect minutes, warnings, zeros and hits of 45/1/0/0 and
+89/1/2/0. No manual choices or source code from the archive required.
