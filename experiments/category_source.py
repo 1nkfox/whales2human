@@ -259,6 +259,7 @@ def selection(root, num, history=False):
 def summarize(root):
     original = selection(root,float)
     exact = selection(root,Decimal)
+    assert original == exact, "Float and exact decimal membership or flow disagreement"
     before,kept,flow,clocks = original
     groups = defaultdict(Counter)
     for a,b,r,c in kept.values():
