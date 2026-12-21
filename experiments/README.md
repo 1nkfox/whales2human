@@ -4229,3 +4229,22 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+### Holding out a Mediterranean recording file
+
+[T-805 plan](file-split-plan.md) · [Report](../theories/current/file-split.md)
+· [Hersh et al. S782M](../SOURCES.md#s782m-mediterranean-dialects).
+
+Use Python 3.10+ with the standard library. Set F to the downloaded
+[analysed coda CSV](https://osf.io/download/hvj6k/). Set D to a private
+output directory. The case file must be new. No manual coding is needed.
+
+```sh
+python3 -IB experiments/file_split.py "$F" --details "$D/file-split.tsv"
+python3 -IB experiments/file_split_check.py "$F" "$D/file-split.tsv"
+```
+
+Expect 251 informative files and excess TV 0.123971. Holding published
+position fixed leaves 177 and 0.108809. The checker independently
+identifies all 254 and 180 eligible splits including those without
+within-length exchanges. Keep input and per-file output local.
