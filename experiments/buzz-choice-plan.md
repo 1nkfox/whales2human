@@ -108,3 +108,30 @@ many turns supply the wins, and which turns change label. If the
 difference disappears here, exclusions suffice to explain it.
 Otherwise retain the narrower observation and the original verdicts.
 This is a post hoc check on spent data, no new pass or held-out claim.
+
+## Record of the run
+
+[Plan](https://github.com/lazarevtill/whales2human/commit/5b403f6fc8ca82bd971f0f76c1b2318e37b6e351)
+· [Code before scoring](https://github.com/lazarevtill/whales2human/commit/13f8634b1efbc73d0f719c2d30c2902a017daa90)
+· [Decision after all 30 scores](../theories/failed/buzz-choice.md#all-30-passes)
+· [Subsequent diagnostic plan](https://github.com/lazarevtill/whales2human/commit/0f2c8bdb88d3c47577e4cd7ac2eb6ba2cc8eb800)
+· [Check before intersection](https://github.com/lazarevtill/whales2human/commit/925f18402ff596e30d3668a6344300fd3a79df3b).
+
+No new pair passed the arrival screen. No change to pressure,
+model, exposure or outcome rules after scoring. Omission measures
+average the remaining dates with pairs. Empty April cannot vote.
+The rotation tail reports valid and attempted rotations. Candidate
+status requires all rotations estimable. No timing tail was even
+below 5% of valid rotations. No verdict depends on empty shifts.
+
+The [separate recount](buzz_choice_check.py) enumerated unordered
+pairs and divided the two odds directly. It reproduced all primary
+losses within 1e-12. A second local calculation repeated the
+[previous alternate PDF and MAT read](buzz-grid-plan.md#decisions-on-21-december-utc)
+with vectorized alarms, direct endpoint and maximum tests, separate
+line fits and explicit forward rotations. All 219 alarm times, both
+outcomes, assignments and rotation tails agreed. The alternate Gulf
+PDF coordinate read shifted individual movement scores by up to
+.000030 and the 60 estimable date savings by at most .00000036.
+No verdict changed. Both checks retain the same source and clock
+assumptions. Neither supplies new recordings.

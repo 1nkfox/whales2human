@@ -3555,3 +3555,41 @@ lists manually. Search counts and records can change.
 "$P" -m experiments.buzz_inventory "$G/grid-search" --profiles > "$G/search.log"
 grep '^shared date' "$G/search.log"
 ```
+
+### Choosing between two moments
+
+[T-300 results](../theories/failed/buzz-choice.md)
+· [Frozen choices](buzz-choice-plan.md)
+· [Tag and archive checks](../SOURCES.md#s300c-which-tags-overlapped).
+Reuse P, G and D from [the reversal replay](#reversals-during-vertical-travel).
+Keep logs and all external data outside the checkout.
+
+```sh
+"$P" -m experiments.buzz_choice "$G" "$D" --cases > "$G/choice.log"
+"$P" -m experiments.buzz_choice_check < "$G/choice.log"
+awk '$1=="case" && ($7 || $14==1 || $15==1 || $16==1)' "$G/choice.log"
+grep '^pass ' "$G/choice.log"
+```
+
+Expect 30 passes on 219 alarms. The common Gulf lines give 149
+alarms, 150 pairs and [32, 52, 2] then [0, 25, 0] (wins with unequal
+marks, unequal pairs, distinct winning turns). Case fields after the
+prefix are date, whale, second, direction (+1 descending), excursion
+entry sample, Turn, Cross, five pressure scores in plan order and
+Earlier, Later and Stable assignments. Dash means excluded. The
+pass JSON lists each date and its pair counts and losses before and
+after the mark in triples. Other restricts to opposite labels.
+Tail gives shifts at least as good, shifts with pairs and shifts
+tried. Null means no estimate. To locate the symbol behind both
+opposite decisions in the report, use the existing chart reader.
+
+```sh
+"$P" - "$G" "$D" <<'PY'
+from pathlib import Path
+import sys
+from experiments.buzz_grid import inputs
+marks, _, _ = inputs(*map(Path, sys.argv[1:]))
+for k, x in marks["Gulf"][0].items():
+    print(k, x[(x >= 42789) & (x < 42849)])
+PY
+```
