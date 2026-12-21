@@ -196,3 +196,46 @@ threshold for each measure, separately on the original controls
 and the added panel. Repeat the unchanged 60 s check separately.
 Report all missing controls and do not pool dates or turn zero
 observed losses into an estimate of a population error rate.
+
+## Does the heading change appear in the magnetic measurements?
+
+Exploratory sensor check after the transfer test, 21 December.
+[@Waland2's #509](https://github.com/Waland2/whales2human/blob/ec87e784771ac92645f314f6af04aee2b113fd36/experiments/shallow-search/README.md#was-the-tag-still-attached)
+found 14.85 net unwrapped heading turns over 300 s of the disputed
+061c ascent. I know that number, the W02 proxies and the acceleration,
+pitch and speed comparisons above. Could the heading turns be an
+artifact of converting to animal axes or unwrapping an angle near a
+singularity? Predict comparable winding in the measured magnetic vector
+about an almost fixed acceleration axis, without using animal-axis
+rotation, heading or pitch in that measurement. The input sensors also
+contribute to heading. This is a consistency check on the instrument,
+not independent evidence of detachment or animal motion.
+
+Freeze all ascent IDs and the 3001 samples per ascent from the
+transfer comparison (9 W02, one disputed, 94 original and 26 additional
+controls). Same S06 files and labels, no new split, training, acoustic
+cue, caller, recipient or response. Compute at surface entry, looking
+back. Use the A and M fields as stored following [S18](../SOURCES.md#s18-tag-fields).
+Take the unit vector of mean A. Remove the component of each M along
+that fixed vector. Sum signed adjacent angles of the projected vectors
+about it using atan2 of the axial cross product and dot product.
+Divide by 2π. Compare magnitudes because field and heading conventions
+may reverse signs. Benchmark against zero turns and the supplied head
+unwrapped in radians. Report each of the five nonoverlapping minutes
+of increments. Repeat the sum on every tenth sample from the first one
+to test for branch jumps or aliasing.
+
+Abstain on nonfinite or zero vectors, any projected length <0.2 of
+the corresponding magnetic length, any native angular step ≥90°,
+or more than 1% of A directions >10° off the mean axis. Report
+abstentions by reason and group. Require 061c to show ≥10 net turns,
+within 0.5 of the supplied absolute turn count, with ≥1 full turn
+in the same direction each minute and a difference ≤0.1 turns under
+decimation. A measurable miss rejects agreement. A failed measurement
+gate leaves it unresolved. These criteria target the previously
+reported scale only. Count other ascents satisfying the same rule
+and report measurable denominators by date. This is descriptive.
+If no controls qualify for measurement, make no specificity claim.
+Changing magnetic fields, acceleration during movement, selection
+for stability, slip or real rotations of an attached tag remain
+possible. Do not infer a release time or change a forecast.
