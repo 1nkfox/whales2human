@@ -115,6 +115,7 @@ def load(root, hashes, recover=False):
             row["sclan"] = clans.get(r["codaNUM2018"])
             row["stored"] = [Fraction(r[f"ICI{j}"]) for j in range(1, 41)]   # all 40 stored gaps
             row["rec"] = r["REC"].split("_")[0]          # recording section (post hoc diagnostics)
+            row["bout"] = r["Bout"].strip()
             row["duration"] = Fraction(r["Duration"])
             rows.append(row)
     tagdate, tagclan = {}, {}
@@ -266,8 +267,9 @@ def sigmoid(z):
     return 1 / (1 + math.exp(-z)) if z >= 0 else math.exp(z) / (1 + math.exp(z))
 
 
-def fit(X, ys):
-    """Minimise sum log loss + LAM/2 * sum beta_j^2 (intercept free)."""
+def fit(X, ys, lam=LAM):
+    """Minimise sum log loss + lam/2 * sum beta_j^2 (intercept free).
+    lam = 0 (unpenalised) is used only by the post hoc diagnostics."""
     k = len(X[0])
     w = [0.0] * k
     for _ in range(100):
@@ -284,8 +286,8 @@ def fit(X, ys):
             for j in range(i):
                 H[i][j] = H[j][i]
             if i > 0:
-                g[i] += LAM * w[i]
-                H[i][i] += LAM
+                g[i] += lam * w[i]
+                H[i][i] += lam
         step = solve(H, g)
         w = [a - b for a, b in zip(w, step)]
         if max(abs(s) for s in step) < 1e-10:
@@ -303,14 +305,14 @@ def fit_predict(train, ty, test, cols):
     return w, [sigmoid(sum(a * b for a, b in zip(w, xrow(c, cols, sc)))) for c in test]
 
 
-def lodo(cases, ys):
+def lodo(cases, ys, models=MODELS):
     dates = sorted({c["date"] for c in cases})
-    err = {m: [0.0] * len(cases) for m in MODELS}
+    err = {m: [0.0] * len(cases) for m in models}
     fold_b = {}
     for d in dates:
         tr = [i for i, c in enumerate(cases) if c["date"] != d]
         te = [i for i, c in enumerate(cases) if c["date"] == d]
-        for m, cols in MODELS.items():
+        for m, cols in models.items():
             w, ps = fit_predict([cases[i] for i in tr], [ys[i] for i in tr],
                                 [cases[i] for i in te], cols)
             for i, p in zip(te, ps):
@@ -499,6 +501,102 @@ def wording_check(rows, flagged):
     print(f"Retained cases identical: {same}")
 
 
+def mh_or(strata):
+    """Mantel-Haenszel odds ratio over 2x2 tables (a, b, c, d) =
+    (exposed y=1, exposed y=0, unexposed y=1, unexposed y=0), with the
+    Robins-Breslow-Greenland 95% interval."""
+    R = S = PR = PSQR = QS = 0.0
+    for a, b, c, d in strata:
+        n = a + b + c + d
+        if n == 0:
+            continue
+        r, s_, p, q = a * d / n, b * c / n, (a + d) / n, (b + c) / n
+        R, S = R + r, S + s_
+        PR, PSQR, QS = PR + p * r, PSQR + p * s_ + q * r, QS + q * s_
+    o = R / S
+    se = math.sqrt(PR / (2 * R * R) + PSQR / (2 * R * S) + QS / (2 * S * S))
+    return o, math.exp(math.log(o) - 1.96 * se), math.exp(math.log(o) + 1.96 * se)
+
+
+def raw_fit(cases, cols):
+    """Unpenalised logistic fit on unstandardised features (post hoc)."""
+    X = [[1.0] + [float(c[k]) for k in cols] for c in cases]
+    return X, fit(X, [c["y"] for c in cases], lam=0.0)
+
+
+def gradient_check(rows, cases):
+    """Post hoc (review 5, @siriusfreak; not in the plan). What each step
+    of the pooled 0 -> 1 -> 2 -> 3 voices gradient measures.
+    1. 0 -> 1: voices = 0 exactly when no other-voice coda ended in the
+       window, so the base model's oth_log encodes it. Correlation, the
+       held-out log loss with oth_log replaced by voices, and annotation
+       coverage: whether t0 lies between the first and last other-voice
+       coda start of its recording section (S19A REC before '_').
+    2. 1 -> 2: Mantel-Haenszel odds ratios for 2 vs 1 voices, stratified
+       by own_prev, then by the other voices' 1+1+3 share class (0, in
+       between, 1), then by date; unpenalised voices coefficients.
+    3. The 3-voice cases by tag and S19A Bout."""
+    print("\n=== Post hoc diagnostic (review 5, @siriusfreak): what each step of the pooled "
+          "gradient measures ===")
+    v = [float(c["voices"]) for c in cases]
+    o = [c["oth_log"] for c in cases]
+    mv, mo = mean(v), mean(o)
+    r = (sum((a - mv) * (b - mo) for a, b in zip(v, o))
+         / math.sqrt(sum((a - mv) ** 2 for a in v) * sum((b - mo) ** 2 for b in o)))
+    same = all((c["voices"] == 0) == (c["oth_log"] == 0) for c in cases)
+    swap = {"M0": BASE, "swap": ("own_prev", "own_frac", "voices", "oth_frac")}
+    _, err, _ = lodo(cases, [c["y"] for c in cases], swap)
+    print(f"0 -> 1: corr(voices, oth_log) {r:.4f}; voices = 0 exactly when oth_log = 0: {same}; "
+          f"held-out log loss M0 {mean(err['M0']):.10f}, with oth_log replaced by voices "
+          f"{mean(err['swap']):.10f}")
+    span = defaultdict(list)
+    for x in rows:
+        if x["focal"] == 0:
+            span[(x["tag"], x["rec"])].append(x["start"])
+    byline = {x["line"]: x for x in rows}
+    inside = {}
+    for c in cases:
+        k = (c["tag"], byline[c["line"]]["rec"])
+        inside[c["line"]] = k in span and min(span[k]) <= c["start"] <= max(span[k])
+    zero = [c for c in cases if c["voices"] == 0]
+    nosec = sum((c["tag"], byline[c["line"]]["rec"]) not in span for c in zero)
+    print(f"Coverage: {sum(not inside[c['line']] for c in zero)} of {len(zero)} zero-voice cases "
+          f"lie outside the span of other-voice codas in their section; {nosec} are in "
+          f"sections with no other-voice coda at all")
+    for lab, keep in (("all cases", lambda c: True), ("t0 inside the span", lambda c: inside[c["line"]])):
+        cells = []
+        for k in range(CAP + 1):
+            s_ = [c["y"] for c in cases if c["voices"] == k and keep(c)]
+            cells.append(f"{k}: {sum(s_)}/{len(s_)} ({100 * mean(s_):.1f}%)" if s_ else f"{k}: --")
+        print(f"  1+1+3 by voices, {lab}: " + "; ".join(cells))
+    sub = [c for c in cases if c["voices"] in (1, 2)]
+
+    def table(keyf):
+        st = defaultdict(lambda: [0, 0, 0, 0])
+        for c in sub:
+            st[keyf(c)][(0 if c["voices"] == 2 else 2) + (0 if c["y"] else 1)] += 1
+        return mh_or(st.values())
+
+    def share(c):
+        return "0" if c["oth_frac"] == 0 else ("1" if c["oth_frac"] == 1 else "between")
+    print("1 -> 2: Mantel-Haenszel odds ratio of a 1+1+3 target, 2 vs 1 voices (RBG 95% CI)")
+    for lab, f in (("crude", lambda c: 0),
+                   ("within own_prev", lambda c: c["own_prev"]),
+                   ("plus other voices' 1+1+3 share (0 / between / 1)",
+                    lambda c: (c["own_prev"], share(c))),
+                   ("plus date", lambda c: (c["own_prev"], share(c), c["date"]))):
+        o_, lo, hi = table(f)
+        print(f"  {lab}: {o_:.2f} ({lo:.2f} to {hi:.2f})")
+    for lab, cols in (("voices alone", ("voices",)), ("oth_log + voices", ("oth_log", "voices")),
+                      ("full M1", MODELS["M1"])):
+        print(f"  unpenalised voices coefficient per voice, {lab}: {raw_fit(cases, cols)[1][-1]:+.4f}")
+    three = sorted((c for c in cases if c["voices"] == 3), key=lambda c: c["line"])
+    groups = Counter((c["tag"], byline[c["line"]]["bout"]) for c in three)
+    print(f"3 voices: {sum(c['y'] for c in three)}/{len(three)} 1+1+3; by tag and S19A Bout: "
+          + "; ".join(f"{t} bout {b}: {n}" for (t, b), n in sorted(groups.items()))
+          + "; lines " + ", ".join(str(c["line"]) for c in three))
+
+
 # ---------------------------------------------------------------- self-tests
 
 def self_test():
@@ -616,6 +714,9 @@ def self_test():
     r3 = make_row(42, "t", 3, ["0.5", "0.5"], "0.5", O, "4")             # [0.5, 1.5)
     assert not overlaps(p, q) and overlaps(p, r3) and overlaps(q, r3)
     assert max_simultaneous([p, q]) == 1 and max_simultaneous([p, q, r3]) == 2
+    # post hoc Mantel-Haenszel: a single table gives the crude odds ratio
+    assert abs(mh_or([(63, 11, 264, 154)])[0] - 63 * 154 / (11 * 264)) < 1e-12
+    assert abs(mh_or([(2, 1, 1, 2), (4, 2, 2, 4)])[0] - 4) < 1e-12
     print("self-tests passed")
 
 
@@ -713,6 +814,7 @@ def main():
     print(f"\nVerdict: {verdict}")
     diagnostic(rows, cases)
     wording_check(rows, flagged)
+    gradient_check(rows, cases)
     print("\n=== Sensitivity (first run's step 3: only wearer rows started in the last 120 s) ===")
     sverdict, _ = report(rows, flagged, tagdate, tagclan, 120)
     print(f"\nSensitivity verdict: {sverdict}")

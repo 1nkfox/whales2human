@@ -1,4 +1,7 @@
-# T-446 · Does a larger calling audience bring the clan's identity coda?
+# T-446 · The number of annotated other voices did not predict the clan's identity coda
+
+*Earlier title (before review 5): "Does a larger calling audience bring the
+clan's identity coda?"*
 
 **Status: inconclusive (exploratory).** Owner @Takexito · [#446](https://github.com/DenisSergeevitch/whales2human/pull/446) · [Frozen plan](../../experiments/audience-identity-plan.md) · [Scorer](../../experiments/audience_identity.py) · [Independent check](../../experiments/audience_identity_check.py) · [How to rerun](../../experiments/README.md#audience-size-and-the-identity-coda)
 
@@ -16,8 +19,14 @@ tagged whale's recorder, was the tagged whale's next coda more often a
 1+1+3, beyond what its own recent codas and the other whales' coda types
 already predicted?
 
-**Raw counts point that way, but the cue added no skill once the
-whale's own recent codas and the other voices' 1+1+3 share were known.**
+**Counting annotated other-voice labels added no held-out skill once the
+whale's own recent codas, the amount of other-voice calling and the other
+voices' 1+1+3 share were known. The pooled rise in raw counts is not
+evidence about audience size: each of its steps tracks something else
+(annotation coverage, copying and recording date, two bouts).**
+*Earlier version of this sentence: "Raw counts point that way, but the cue
+added no skill once the whale's own recent codas and the other voices'
+1+1+3 share were known."*
 The planted-effect check shows that this design would miss a moderate
 effect most of the time, so this does not rule an audience effect out.
 
@@ -105,7 +114,13 @@ The 1+1+3 share at each `voices` level, stratified by date and tag (counts are i
 | 2016-05-13 | sw134a | 1/2 | 12/13 | – | – |
 | **all** | | 28/78 (35.9%) | 264/418 (63.2%) | 63/74 (85.1%) | 0/9 (0%) |
 
-Pooled, the share rises from 0 to 2 voices. Within dates the pattern is
+Pooled, the share rises from 0 to 2 voices. **This pooled gradient is
+not the result and does not measure audience size.** The post hoc
+diagnostics in [review 5](#what-the-pooled-gradient-measures-post-hoc)
+show that 0 → 1 is mostly annotation coverage and is already in the base
+model by construction, 1 → 2 runs with copying and date (stratified odds
+ratio 1.11, 95% CI 0.27–4.61), and the 3-voice 0/9 comes from two sw106a
+bouts (8 cases) and one sw061b case. Within dates the pattern is
 mixed: sw106a goes the other way and sw100a is all 1+1+3 at every
 level. In the fitted model the rise is carried by the rivals. The
 wearer's own previous coda has coefficient +1.34 and the other voices'
@@ -261,6 +276,48 @@ labelled as such in the scorer output.
   "duplicate in target" (281 → 280) to "duplicate in history" (77 → 78).
   The 579 retained cases and every statistic are unchanged. The scorer
   prints this as a post hoc wording check.
+
+### What the pooled gradient measures (post hoc)
+
+The reviewer asked that the pooled 36% / 63% / 85% gradient not be the
+headline, because each step measures something other than audience size.
+We agree, and the title and summary sentence above were reworded. The
+scorer (and, for the coverage and odds-ratio counts, the checker with its
+own code) prints these post hoc diagnostics after the primary verdict.
+
+- **0 → 1 voice is "any annotated other-voice coda".** `voices = 0`
+  exactly when no other-voice coda ended in the window, which is also
+  exactly when `oth_log = 0`. So the base model already encodes this step
+  by construction. corr(`voices`, `oth_log`) = 0.69. Replacing `oth_log`
+  by `voices` in the base model gives almost the same held-out log loss
+  (0.3033530614 vs 0.3032428915). The step is also largely a **coverage**
+  effect. 51 of the 78 zero-voice cases have t0 outside the span from the
+  first to the last other-voice coda start in their recording section
+  (S19A `REC` before `_`), and 12 lie in sections with no other-voice
+  annotation at all. Keeping only cases with t0 inside that span, the
+  1+1+3 share is 15/27 (55.6%) at 0 voices, 260/404 (64.4%) at 1, 63/71
+  (88.7%) at 2 and 0/4 at 3. The 0 → 1 step shrinks from 27.3 to 8.8
+  percentage points.
+- **1 → 2 voices runs with copying and date.** Mantel–Haenszel odds
+  ratios of a 1+1+3 target, 2 vs 1 voices, with Robins–Breslow–Greenland
+  95% intervals:
+
+  | Stratified by | Odds ratio (95% CI) |
+  | --- | --- |
+  | nothing (crude) | 3.34 (1.71–6.53) |
+  | the wearer's previous coda (`own_prev`) | 3.17 (1.11–9.10) |
+  | plus the other voices' 1+1+3 share (0 / in between / 1) | 2.08 (0.71–6.11) |
+  | plus date | 1.11 (0.27–4.61) |
+
+  Unpenalised, the `voices` coefficient (per voice, log odds) is +0.63
+  alone, −0.08 with `oth_log` and +0.02 in the full M1. These data cannot
+  separate the number of voices from copying and date. The reviewer's
+  values (3.33, 3.16, 2.09, 1.10, CI 0.27–4.57) agree to rounding. Their
+  share classes may differ slightly from ours.
+- **3 voices is 0/9 from two bouts.** Eight of the nine cases come from
+  two sw106a bouts (S19A `Bout` 2: lines 3262–3265, `Bout` 8: lines 3324,
+  3326, 3328, 3330) and one from sw061b (line 182). This "drop" to 0%
+  is two bouts, not a pattern.
 
 ## Correction after the first run
 

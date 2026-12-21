@@ -98,6 +98,7 @@ def load(root, recover=False):
                 cmp=[Decimal(x) if x else None for x in stored[:ngap]],
                 known=known, last=last, wearer=(r["Focal"].strip() == "1.0"),
                 whale=r["Whale"].strip(), y=int(r["guy_coda_type"].strip() == TARGET),
+                sec=r["REC"].strip().partition("_")[0],
                 key=int(Decimal(cn)) if cn else None))
     return s01, rows
 
@@ -441,6 +442,8 @@ def main(argv):
         ge += s >= S
     print(f"rotation p (10000 shuffles, own seed) = {(1 + ge) / (1 + nsh):.4f}")
 
+    review5(rows, cases)
+
     if cases_file:
         with open(cases_file, "w", newline="\n") as f:
             f.write("tag\tline\tdate\tvoices\town_prev\town_frac\toth_log\toth_frac\ty\n")
@@ -449,6 +452,46 @@ def main(argv):
                         f"{c['own_prev']}\t{c['own_frac']:.12f}\t{c['oth_log']:.12f}\t"
                         f"{c['oth_frac']:.12f}\t{c['y']}\n")
         print(f"wrote {len(cases)} cases to {cases_file}")
+
+
+def review5(rows, cases):
+    """Post hoc (review 5, @siriusfreak), written separately from the
+    scorer's version: coverage of zero-voice cases and Mantel-Haenszel
+    odds ratios for 2 vs 1 voices."""
+    first, last = {}, {}
+    for r in rows:
+        if not r["wearer"]:
+            k = (r["tag"], r["sec"])
+            first[k] = min(first.get(k, r["t0"]), r["t0"])
+            last[k] = max(last.get(k, r["t0"]), r["t0"])
+    sec = {(r["tag"], r["line"]): r["sec"] for r in rows}
+    ins = {}
+    for c in cases:
+        k = (c["tag"], sec[(c["tag"], c["line"])])
+        ins[c["line"]] = k in first and first[k] <= c["t0"] <= last[k]
+    z = [c for c in cases if c["voices"] == 0]
+    print(f"\nPOST HOC (review 5): zero-voice cases outside the other-voice span "
+          f"{sum(not ins[c['line']] for c in z)}/{len(z)}; inside the span by voices: " + ", ".join(
+              f"{v}:{sum(c['y'] for c in cases if c['voices'] == v and ins[c['line']])}/"
+              f"{sum(1 for c in cases if c['voices'] == v and ins[c['line']])}" for v in range(4)))
+    pair = [c for c in cases if c["voices"] in (1, 2)]
+    cls = lambda c: min(2, int(c["oth_frac"] > 0) + int(c["oth_frac"] == 1))
+    for name, key in (("crude", lambda c: ()), ("own_prev", lambda c: (c["own_prev"],)),
+                      ("+share", lambda c: (c["own_prev"], cls(c))),
+                      ("+date", lambda c: (c["own_prev"], cls(c), c["date"]))):
+        groups = defaultdict(list)
+        for c in pair:
+            groups[key(c)].append(c)
+        num = den = 0.0
+        for g in groups.values():
+            n = len(g)
+            a = sum(c["voices"] == 2 and c["y"] == 1 for c in g)
+            b = sum(c["voices"] == 2 and c["y"] == 0 for c in g)
+            c_ = sum(c["voices"] == 1 and c["y"] == 1 for c in g)
+            d = sum(c["voices"] == 1 and c["y"] == 0 for c in g)
+            num += a * d / n
+            den += b * c_ / n
+        print(f"POST HOC (review 5): MH odds ratio 2 vs 1 voices, {name}: {num / den:.4f}")
 
 
 if __name__ == "__main__":
