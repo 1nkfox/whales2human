@@ -130,3 +130,24 @@ a long recording could make the whole recording look new.
   acoustic novelty on all three screens. Contrast an outsider with a
   returner of the *same type in the same recording*. Do not treat
   days with one class or group-level repeats as independent evidence.
+
+## After 49fbaada · can a better timing rule save the alarm?
+
+I have seen the fixed scores and the threshold search. In the
+primary screen the 11/16 hits and 9/32 false alarms from missing
+types leave only five additional recordings to catch. Two of
+these have small timing distances. This is a post hoc stress test.
+
+Allow **any common rule** that rejects a reference for a pair of
+spacing and duration errors and also rejects any pair at least
+as large on both. Keep the original profiles, missing-type policy
+and alarm when any call has all references rejected. An oracle
+can choose its rule after seeing all the answers. For each extra
+hit, try every trigger call. Count the false alarms forced by
+rejecting that call's entire set of reference pairs. Combine
+across hits, allowing the oracle to skip any hit. Give either a
+provable upper bound or the exact best date-balanced gain, showing
+witness calls and checking the previous cutoffs. Repeat with the
+two typing checks and with 3 March 2010 removed. The result
+cannot rule out type-specific rules, other features, voting
+across calls or new data. No significance tests on fitted cutoffs.
