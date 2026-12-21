@@ -160,4 +160,10 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 for [#52](https://github.com/DenisSergeevitch/whales2human/pull/52). The [uneven-spacing test](theories/failed/regularity.md) leaves all four discoveries unchanged. Adding the other voice’s unevenness increased average error from 5.41 to 5.46 points in 78 returns.*
 
+*Reviewed 2026-12-20 in [#30](https://github.com/DenisSergeevitch/whales2human/pull/30). No discovery changed. The [recipient pitch forecast](theories/failed/recipient-pitch.md) saved 0.239° over history, below the planned 0.25° minimum, and lost to holding pitch fixed.*
+
+*Reviewed 2026-12-20 in [#50](https://github.com/DenisSergeevitch/whales2human/pull/50). No discovery changed. The [overlapping opening](theories/current/offset.md) saved 1.16 ms in forecasting the last mark, short of the 5 ms target and close to the 1.07 ms from nearby swaps. Inconclusive.*
+
+*Reviewed 2026-12-20 in [#51](https://github.com/DenisSergeevitch/whales2human/pull/51). No discovery changed. The [250 ms cutoff](theories/failed/thirdvoice.md) raised the error of predicting a third role over five dates.*
+
 *Reviewed 2026-12-20 in [#417](https://github.com/DenisSergeevitch/whales2human/pull/417). No discovery changed. [The quiet-wearer recruitment test](theories/current/quiet-recruit.md) is an evidence gap: only two development dates qualified, and one record label held 8,977 of 9,654 grid points. Post-hoc coverage checks after review ([section](theories/current/quiet-recruit.md#coverage-checks-after-review-post-hoc-descriptive)) support the gap. Updated 2026-12-21 after review. The truncated label `sw061b00` is now split into its S01 sections ([correction](theories/current/quiet-recruit.md#correction-sw061b00-split-into-its-s01-sections-post-hoc), post hoc). The three sections hold 5,666 of 6,343 grid points (earlier, one label held 8,977 of 9,654). The verdict is still an evidence gap, and no discovery changed.*
