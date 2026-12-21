@@ -4247,6 +4247,9 @@ After exclusion counts, read target 0 as absolute contrast and 1 as
 joint shortening. Rows give date, count, positives if applicable,
 base, added, substitute, constant, slope and largest loss increase
 relative to base. Expect 81 training opportunities and 61 disjoint.
+For n retained triples on one date the n−1 nonzero shifts give
+each case the other retained A openings once each. This gives
+18 × 17 and 16 × 15 substitutions in May, respectively.
 For sw140 substitute losses .2133624 and .2033255 beat the actual
 .2166564 and .2120261. For sw143 the corresponding substitute losses
 are .1128133 and .1633546 vs .1114125 and .1400594.

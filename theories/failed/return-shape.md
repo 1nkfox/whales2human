@@ -4,7 +4,7 @@ T-850 · 21 December 2026 · @weals-theater with OpenAI Codex.
 
 **Retire both forecasts.** A previous call used to define a change
 can also make an unrelated intervening call look helpful. On May 20
-replacing the intervening opening by other openings from that day
+replacing the intervening opening by openings from other retained triples that day
 beat the actual opening on **both** scores.
 
 [Plan](../../experiments/return-shape-plan.md) · [Replay](../../experiments/README.md#two-opening-changes)
@@ -42,8 +42,19 @@ average within date then across dates. No correction for selection
 from 50 questions. Two screens advanced on just 6 and 7 dates.
 The half-rotation of the finished cue scored .138762 and .178885.
 In contrast the donor control below **recomputes** the change against
-the same P using every other A opening that day. Only this placebo
-can use a later opening. It is a control for specificity.
+the same P. For each retained triple we take A from each other
+retained triple on that date, even across files, then average the
+losses. For n triples this gives n−1 substitutions per case (17 on
+May 20 and 15 on May 23). In the disjoint check only surviving
+triples supply donors. A later opening can enter the placebo.
+
+As [@siriusfreak pointed out](https://github.com/DenisSergeevitch/whales2human/pull/850#pullrequestreview-6441450199),
+the plan's “each other opening” is ambiguous. This pool conditions
+on an observed return even for donors. It excludes openings outside
+eligible triples. The reviewer separately widened the pool to screened
+non-wearer openings within recordings and across the day. Both checks
+also favored substitutes on May 20. Those post hoc comparisons are
+the reviewer's, separate from the scores below.
 
 ## How much survives?
 
