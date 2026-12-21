@@ -138,3 +138,27 @@ steps throughout the early part of the wait. No decisions on A's clock.
   scored step, source rows, flag, outcome and both predictions.
   Rebuild the decisive counts and scores separately from the
   source files. Leave these dates spent regardless of direction.
+
+## Development decision before the other dates
+
+[Plan](https://github.com/Waland2/whales2human/commit/0fe96a265b87637bbecf026400c0c79ca9c2b122)
+· [scorer](https://github.com/Waland2/whales2human/commit/74b6cf61c1a21fb538ecf0dddbf21ca0609a6e19).
+The first command stopped at the nested checksum manifest, fixed
+before scoring. No change to the cohort, model or decision.
+
+- 597 pauses, 5,905 steps, 207 early starts. Of 332 flagged steps
+  in 126 pauses, 32 hits vs 15.38 expected from history and motion.
+  Mean gain +0.006324 nats per pause (date t interval −0.005305 to
+  +0.017954). Positive after dropping any date. Without 061b
+  (23 hits) and refitting, +0.004667.
+- **Retire the boost.** 65/999 rotations matched or beat it. The
+  plan permits at most 49. Two clicks by decision time gave
+  18 vs 10.29. The pulse contrast left 5 vs 4.91. No cued hit
+  linked all four calls on two tags.
+- A separate SQL and rational-time reconstruction, direct shifts
+  and numerical solution of the score equations reproduced all
+  outcomes, flags and the rotation count. Maximum absolute error
+  in printed predictions or gains was under 0.000000001.
+- Run the planned later and May comparisons without changes to
+  determine where the failure travels. They cannot rescue this
+  result. No tuning on any dates.
