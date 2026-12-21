@@ -92,3 +92,24 @@ roles within dates for the sign test. Count known names,
 repeated wearers, replies and prior movement. Independently
 rebuild the cases and angular calculations. Preserve the
 results if a prettier convention or control would reverse them.
+
+## Details before observing paths
+
+[#454](https://github.com/DenisSergeevitch/whales2human/pull/454).
+Use integer nanoseconds. Compare clocks by sum of gaps. Tied
+starts on B include any other series. For B's prior four seconds
+count all Focal 0 starts. For history matching on each grid count
+all Focal 0 and 1 starts before that sample in the previous 40
+ticks. Require Focal 1 and Whale 1 for A, Focal 0 and a known
+other Whale field for B's view. Use angular distance from the
+trace of the relative rotation. For the axis check use the first
+column of the rotation matrix. Repeat the entire anchor search
+when flipping pitch. For fine, coarse and axis use only primary
+matches at all three origins. Flag B starting a marked wearer
+series after issue through four seconds as a potential reply,
+never as a qualifying condition. To avoid weighting dates by
+number of calls, aggregate paired differences within date then
+average those means. Treat discrepancies ≤1e−10 in log score
+as ties. Space calls greedily by the left tag's onset in the
+12 s screen, checking separation from the previous kept pair
+on both tags even when roles switch.
