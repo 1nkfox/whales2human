@@ -183,6 +183,7 @@ def report(data):
 def clocks(rows, days, data):
     """Keep the actual A of the parent event fixed when moving to grid time."""
     tally = defaultdict(Counter)
+    bounds = defaultdict(Counter)
     for tag, group in jo["groups"](data, lambda x: x[0]):
         a = [x for x in rows if x.tag == tag and x.wearer and not x.disputed]
         pulses = [x.pulse for x in a if x.pulse is not None]
@@ -206,6 +207,30 @@ def clocks(rows, days, data):
                 second = len(last.times) > 1 and last.times[1] < issue
                 timely = second and last.times[1] + 100 * MS < issue
                 clean = not jo["marker"](v.event, ref, clicks)
+                assert len(on) == 1 and len(last.times) > 1
+                lead = t - last.times[1]
+                for sample in ["all", "screen"] if clean else ["all"]:
+                    bounds[sample, days[tag]].update(
+                        n=1,
+                        before=lead < -2 * MS,
+                        tie=abs(lead) <= 2 * MS,
+                        after=lead > 2 * MS,
+                        positive=lead > 0,
+                        ready=lead > 100 * MS,
+                        grid=timely,
+                    )
+                if v.event.line in (1692, 3217, 3703):
+                    print(
+                        "example",
+                        v.b.line,
+                        last.line,
+                        v.event.line,
+                        "ms before return, issue A1 A2",
+                        *(
+                            f"{(t - u) / MS:.3f}"
+                            for u in (issue, last.start, last.times[1])
+                        ),
+                    )
                 day.update(
                     {
                         "parent": 1,
@@ -218,6 +243,33 @@ def clocks(rows, days, data):
                         "screened confirmed": clean and timely,
                     }
                 )
+    print(
+        "bound sample date n B_before_A2 ambiguous B_after_A2 A2_visible A2_plus_100_visible scheduled"
+    )
+    for sample in ("all", "screen"):
+        by_date = {d: c for (s, d), c in bounds.items() if s == sample}
+        for key in ("earlier", "later", "all", "without061"):
+            by_date[key] = sum(
+                (
+                    c
+                    for (s, d), c in bounds.items()
+                    if s == sample
+                    and (
+                        key == "all"
+                        or (key == "earlier" and d in jo["DEV"])
+                        or (key == "later" and d not in jo["DEV"])
+                        or (key == "without061" and d != "2015-03-02")
+                    )
+                ),
+                Counter(),
+            )
+        for d, c in sorted(by_date.items()):
+            print(
+                "bound",
+                sample,
+                d,
+                *(c[k] for k in "n before tie after positive ready grid".split()),
+            )
     for name, counts in sorted(tally.items()):
         print("timing", name, dict(sorted(counts.items())))
 

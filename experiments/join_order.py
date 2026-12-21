@@ -243,6 +243,13 @@ def parent(rows, days, frozen):
         157 if frozen else 162,
         156.35 if frozen else 156.12,
     )
+    print(
+        "support tags clusters local_voices voice_clusters",
+        len({tag for tag, _, _ in data}),
+        len({(tag, g[0].line) for tag, g, _ in data}),
+        len({(tag, pool[0].b.role) for tag, _, pool in data}),
+        len(data),
+    )
     return data
 
 

@@ -255,6 +255,21 @@ def samples(day, pool, ids, wearer, right, cuts, clean):
                 if cues:
                     _, x = cues[-1]
                     timely = x in avail
+                    a2 = times[x][1]
+                    target = start(j)
+                    for category in ["all", "screen"] if j in clean else ["all"]:
+                        stats = limits[category, day]
+                        stats[0] += 1
+                        stats[
+                            1
+                            if target + 2 * M < a2
+                            else 3
+                            if target - 2 * M > a2
+                            else 2
+                        ] += 1
+                        stats[4] += a2 < target
+                        stats[5] += a2 < target - T
+                        stats[6] += timely
                     bucket.update(
                         {
                             "parent": 1,
@@ -451,7 +466,10 @@ if __name__ == "__main__":
     answer = {}
     moments = defaultdict(list)
     timing = defaultdict(Counter)
+    limits = defaultdict(lambda: [0] * 7)
     verify()
+    for (cat, d), stats in sorted(limits.items()):
+        print("bound", cat, d, *stats)
     for tag, c in sorted(timing.items()):
         print("timing", tag, dict(sorted(c.items())))
     print("order comparisons and bins", len(answer))
