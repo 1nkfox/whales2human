@@ -66,6 +66,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#14](https://github.com/DenisSergeevitch/whales2human/pull/14). No discovery changed. The [paired descent test](theories/current/paired-descent.md) found all 28 descents already underway and no matched comparison for a new start.*
 
+*Reviewed 2026-12-20 in [#13](https://github.com/DenisSergeevitch/whales2human/pull/13). No discovery changed. Adding opening tempo increased [ten-second turn forecast error](theories/failed/recipient-turn.md). The separate deployment had no usable fast openings.*
+
 *Reviewed 2026-12-20, updated 2026-12-21 in [PR #6](https://github.com/DenisSergeevitch/whales2human/pull/6). No discovery changed. Repeating the wearer's last pace beat the [five-click forecast](theories/failed/recipient-pace.md) on seven development dates. All five [two-tag candidates](theories/failed/recipient-pace.md#can-we-check-who-made-all-three-calls) came from one later descent. The [clock correction](theories/failed/recipient-pace.md#may-12-clock-check) increases the later forecast error.*
 
 *Reviewed 2026-12-20 in [PR #16](https://github.com/DenisSergeevitch/whales2human/pull/16). No discovery changed. In the [split-opening test](theories/current/split-switch.md), neither of the two split cues from one recording preceded a switch. We [excluded an apparent match](theories/current/split-switch.md#had-the-return-already-started) that began 569 ms before the fifth click reached the recorder. Voice assignments and direct paths remain uncertain. The [prior-motion check](theories/current/split-switch.md#does-prior-movement-explain-the-forecast-gain) found no reliable gain across 102 returns.*
@@ -167,5 +169,11 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#51](https://github.com/DenisSergeevitch/whales2human/pull/51). No discovery changed. The [250 ms cutoff](theories/failed/thirdvoice.md) raised the error of predicting a third role over five dates.*
 
 *Reviewed 2026-12-20. The [shallow-return forecast](theories/failed/resurfacing.md) in [#53](https://github.com/DenisSergeevitch/whales2human/pull/53) changes no discovery. [W02](discoveries/dive.md) concerns the caller. Using the other voice’s tempo increased the average forecast error for a return to shallow water.*
+
+*Reviewed 2026-12-20 in [#84](https://github.com/DenisSergeevitch/whales2human/pull/84). No discovery changed. The [within-coda timing correction](theories/failed/syntax.md) increased error against the opening beat in all 21 Pacific years tested.*
+
+*Reviewed 2026-12-21 in a direct maintainer update. No discovery changed. The [translation progress bar](AGENTS.md#the-translation-progress-bar) starts at 7 of 28 checks. Hear and pattern are transferred but unsettled, because [call boundaries](theories/current/endings.md) and callers remain disputed and counting explains part of [W01](discoveries/closing.md). Caller is found only, because [W02](discoveries/dive.md) is exploratory. No check has passed from the listener stage onward.*
+
+*Reviewed 2026-12-20 in [#83](https://github.com/DenisSergeevitch/whales2human/pull/83). No discovery changed. The [S07 audit](theories/failed/waveforms.md) found identical audio in parts of 793 of 1,501 files. Keep linked files together in training and test splits. The groups do not establish independent encounters.*
 
 *Reviewed 2026-12-20 in [#214](https://github.com/DenisSergeevitch/whales2human/pull/214). No discovery changed. The [T-214 pace test](theories/failed/pace-following.md) found that another whale's recent calling pace did not help forecast the wearer's next coda (a gain of −0.000388 in squared log error over seven dates, 261/1,000 shuffles as good, and a loss on the 2023 encounter). These figures follow a post hoc screen for codas credited to the wearer on two tags. The earlier, unscreened figures were −0.000423 and 283/1,000. Both versions fail.*
