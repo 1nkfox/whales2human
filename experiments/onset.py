@@ -5,6 +5,7 @@ import csv
 import hashlib
 from bisect import bisect_left
 from collections import Counter, defaultdict
+from decimal import Decimal
 from pathlib import Path
 
 import numpy as np
@@ -14,6 +15,9 @@ from scipy.special import expit
 
 DEV = ["106a", "114b", "119b", "061b", "078a", "085a", "090b"]
 LATER = ["103a", "140", "143"]
+HISTORICAL = ["091b", "097a", "100b", "115b", "133b", "134a"]
+ALTERNATE = ["091a", "097a", "100a", "115b", "133a", "134a"]
+EXTRA = list(dict.fromkeys(HISTORICAL + ALTERNATE))
 S = 1000000
 EDGES = [200000, 500000, S, 1500000, 2500000, 3500000, 5 * S]
 MANIFEST = Path(__file__).with_name("inputs.sha256")
@@ -29,7 +33,54 @@ def check(p, sha):
     return p
 
 
-def read(d, transfer):
+def challenge_data(d, sets):
+    """Compare tag IDs. For S05 generate B from overlap without using voice numbers."""
+    wearers = defaultdict(set)
+    with check(
+        d / "roles.csv", "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"
+    ).open(newline="") as src:
+        for r in csv.DictReader(src):
+            if float(r["Focal"]) == 1 and r["IDN"] not in {"", "9999"}:
+                wearers[r["Tag"][2:]].add(r["IDN"])
+    known = set().union(*(wearers[t] for t in DEV))
+    distinct = [t for t in HISTORICAL if len(wearers[t]) == 1 and not wearers[t] & known]
+    print(
+        "known ID outside training",
+        distinct,
+        "unresolved",
+        [t for t in HISTORICAL if not wearers[t]],
+    )
+
+    path = check(
+        d / "birth.csv", "a5be2fc8c5f35efd3b5f815de7c9fcd4791e1e1e1e7eda8c116e399372f1e5b7"
+    )
+    by_rec = defaultdict(list)
+    with path.open(newline="") as src:
+        for n, r in enumerate(csv.DictReader(src), 2):
+            gaps = [Decimal(r[f"ICI{k}"] or "0") for k in range(1, 40)]
+            while gaps and not gaps[-1]:
+                gaps.pop()
+            start = Decimal(r["TfS"])
+            clicks = np.cumsum([us(start), *map(us, gaps)]).tolist()
+            by_rec[r["Recording"]].append(
+                (start, n, start + sum(gaps), clicks, r["SegmentWhale"] == "1")
+            )
+    matches = 0
+    for rec, events in by_rec.items():
+        until = -1
+        for start, n, end, clicks, published in sorted(events):
+            focal = round(start, 6) > until
+            until = max(until, round(end, 6))
+            matches += focal == published
+            sets["birth", rec].append((clicks[0], n, focal, clicks))
+    total = sum(map(len, by_rec.values()))
+    print("timing-only binary matches", matches, "of", total)
+    assert matches == total
+    return distinct
+
+
+def read(d, transfer, challenge=False):
+    selected = DEV + (EXTRA if challenge else [])
     sets, peer, block = defaultdict(list), defaultdict(list), set()
     for name, sha in [
         ("dialogues.csv", "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2"),
@@ -46,7 +97,7 @@ def read(d, transfer):
                     tag = "103a"
                     b = float(r["Focal"]) == 1
                 else:
-                    if tag[:3] not in {v[:3] for v in DEV}:
+                    if tag[:3] not in {v[:3] for v in selected}:
                         continue
                     b = float(r["Whale"]) == 1
                 gaps = [us(r[f"ICI{k}"]) for k in range(1, int(float(r["nClicks"])))]
@@ -56,7 +107,7 @@ def read(d, transfer):
                         if tag != a and all(abs(x - y) <= 2000 for x, y in zip(gaps, other)):
                             block.update([n, j])
                     others.append((tag, n, gaps))
-                if tag in DEV + ["103a"]:
+                if tag in selected + ["103a"]:
                     clicks = np.cumsum([us(r["TsTo"]), *gaps]).tolist()
                     sets[tag, r["REC"]].append((clicks[0], n, b, clicks))
     print("S01 blocked across views", len(block))
@@ -88,7 +139,7 @@ def collect(sets, block, delay):
         cnt = counts[day]
         cnt.update(records=1, codas=len(calls), clicks=sum(len(c) for _, _, _, c in calls))
         marks = sorted((x, n) for _, n, _, c in calls for x in c)
-        b, a, bad = [], [], set(block) if day in DEV else set()
+        b, a, bad = [], [], set(block) if day in DEV + EXTRA else set()
         for t, n, focal, c in sorted(calls):
             j = bisect_left(marks, (t - 2000,))
             while j < len(marks) and marks[j][0] <= t + 2000:
@@ -144,7 +195,7 @@ def collect(sets, block, delay):
                 age.append(bisect_left(EDGES, now - a[j - 1]) if j > recent else 7)
             end.append(len(X))
     if not delay:
-        for day in DEV + LATER:
+        for day in DEV + LATER + EXTRA + ["birth"]:
             if day in counts:
                 print(day, dict(counts[day]))
     X = np.asarray(X)
@@ -166,7 +217,7 @@ def fit(x, y):
     return opt.x
 
 
-def score(sets, block, delay, transfer, details):
+def score(sets, block, delay, transfer, details, distinct=None):
     """Sum bin losses for one return before averaging within and across dates."""
     ids, h, z, end = collect(sets, block, delay)
     starts = np.r_[0, end[:-1]]
@@ -180,10 +231,14 @@ def score(sets, block, delay, transfer, details):
     null = np.zeros((len(ids), 999))
     rng = np.random.default_rng(20261220)
     weights = {}
-    for d in DEV + (["transfer"] if transfer else []):
+    challenge = distinct is not None
+    tests = EXTRA + ["birth"] if challenge else (LATER if transfer else [])
+    if challenge:
+        assert sum(d in DEV for d in days) == 635
+    for d in DEV + (["transfer"] if tests else []):
         train = np.isin(bin_days, DEV) & (bin_days != d)
         weights[d] = fit(h[train], y[train]), fit(x[train], y[train])
-    for d in DEV + (LATER if transfer else []):
+    for d in DEV + tests:
         w, v = weights[d if d in DEV else "transfer"]
         base = h @ w
         common, extra = h @ v[:-7], z @ v[-7:]
@@ -193,11 +248,16 @@ def score(sets, block, delay, transfer, details):
 
         loss0, loss1 = nll(base), nll(common + extra)
         ix = np.flatnonzero(days == d)
+        if not len(ix):
+            print(d, "no eligible returns")
+            continue
+        exposed = 0
         for i in ix:
             sl = slice(starts[i], end[i])
             per[i] = (loss0[sl] - loss1[sl]).sum() / np.log(2)
             sel = np.flatnonzero(z[sl].sum(1)) + starts[i]
             if len(sel):
+                exposed += 1
                 # For each possible timing label, loss at each exposed bin.
                 s = common[sel, None] + v[None, -7:]
                 cost = np.logaddexp(0, s) - s * y[sel, None]
@@ -217,6 +277,8 @@ def score(sets, block, delay, transfer, details):
                     loss1[sl].sum() / np.log(2),
                     per[i],
                 )
+        if challenge and d in tests:
+            print(d, "returns with A age", exposed)
         mask = bin_days == d
         print(
             d,
@@ -231,10 +293,19 @@ def score(sets, block, delay, transfer, details):
             "age terms",
             np.round(v[-7:], 3),
         )
-    for group in [DEV] + ([LATER] if transfer else []):
+    groups = (
+        [HISTORICAL, ALTERNATE, distinct, ["birth"]]
+        if challenge
+        else [DEV] + ([LATER] if transfer else [])
+    )
+    for requested in groups:
+        group = [d for d in requested if d in days]
+        if not group:
+            print("no eligible returns", requested)
+            continue
         means = np.array([per[days == d].mean() for d in group])
         sims = np.mean([null[days == d].mean(0) for d in group], 0)
-        omit = (means.sum() - means) / (len(group) - 1)
+        omit = (means.sum() - means) / (len(group) - 1) if len(group) > 1 else []
         print(
             "delay",
             delay,
@@ -389,10 +460,16 @@ def triggers(sets, block, transfer, details):
 if __name__ == "__main__":
     arg = argparse.ArgumentParser()
     arg.add_argument("d", type=Path)
-    arg.add_argument("--transfer", action="store_true")
+    mode = arg.add_mutually_exclusive_group()
+    mode.add_argument("--transfer", action="store_true")
+    mode.add_argument(
+        "--challenge", action="store_true", help="six historical dates and S05 timing-only control"
+    )
     arg.add_argument("--details", action="store_true")
     args = arg.parse_args()
-    sets, block = read(args.d, args.transfer)
+    sets, block = read(args.d, args.transfer, args.challenge)
+    distinct = challenge_data(args.d, sets) if args.challenge else None
     for delay in (0, 100000):
-        score(sets, block, delay, args.transfer, args.details)
-    triggers(sets, block, args.transfer, args.details)
+        score(sets, block, delay, args.transfer, args.details, distinct)
+    if not args.challenge:
+        triggers(sets, block, args.transfer, args.details)
