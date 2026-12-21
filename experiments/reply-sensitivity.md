@@ -1,6 +1,6 @@
 # How strong a coda reply would a date-held-out forecast detect?
 
-NEW · PR pending · @gulldan · 2026-12-21 · exploratory diagnostic of a test design ·
+T-476 · [#476](https://github.com/DenisSergeevitch/whales2human/pull/476) · @gulldan · 2026-12-21 · exploratory diagnostic of a test design ·
 related [F05 sensitivity](listener-sensitivity.md) ([#140](https://github.com/DenisSergeevitch/whales2human/pull/140)),
 [positive control](positive-control-plan.md) ([#89](https://github.com/DenisSergeevitch/whales2human/pull/89))
 
