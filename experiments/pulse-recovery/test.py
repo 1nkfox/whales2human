@@ -46,3 +46,7 @@ assert s["decisions"](x, a, b, 0, False)[0][6][0].row == 4
 waits = [s["Wait"](i, i > 1, i == 3, (i,) * 7) for i in (1, 2, 3)]
 assert isclose(s["score"]({6: waits}, False)["base"], log(11 / 6))
 print("passed insertion, collision, clipping, time bounds, future audio and ties")
+
+# A file end inside an omitted bin is never a restart.
+_, omitted = s["decisions"](x[: t + 5], a, [b[0]], 0, False)
+assert omitted["cut_clocks"] and not omitted["cut_hits"]

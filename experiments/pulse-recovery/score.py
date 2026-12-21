@@ -91,7 +91,7 @@ def detected(x, t):
     d = np.abs(np.diff(x[t - 75 * MS - 1 : t + 25 * MS + 1]))
     cut = 12 * max(1, np.median(d[: 50 * MS]))
     band = d[50 * MS :]
-    return abs(band.argmax() - 25 * MS) <= 5 * MS and band.max() >= cut
+    return bool(abs(band.argmax() - 25 * MS) <= 5 * MS and band.max() >= cut)
 
 
 def pulse(x, t):
@@ -236,7 +236,7 @@ def decisions(x, a, b, shift, quiet):
             t = m.t + j * STEP
             if t >= nxt:
                 break
-            hit = nxt <= t + STEP
+            hit = i + 1 < len(b) and nxt <= t + STEP
             if t + EDGE > len(x):
                 flow["cut_clocks"] += 1
                 flow["cut_hits"] += hit
