@@ -18,7 +18,8 @@ import openpyxl
 UNIT = {i: u for u, ids in {"F": "5130 5560 5561 5563 5722 5703 5727",
                             "U": "5151 5562 6058 6035"}.items() for i in ids.split()}
 MALE = {"5703", "5727", "6035"}
-YOUNG = MALE | {"6058"}
+CONTROLS = {"5719": "A", "5720": "A", "5978": "J", "5979": "J", "5981": "J", "5987": "J"}
+YOUNG = MALE | {"6058", "5719", "5978"}
 MS = 1_000_000
 
 
@@ -50,7 +51,7 @@ class Call:
         return int(self.gaps[0] <= 180*MS)
 
 
-def load(d, full):
+def load(d, full, roster=UNIT):
     src = checked(d / "S01/DominicaCodas.csv",
                   "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45")
     path = checked(d / "Results.xlsx",
@@ -68,14 +69,14 @@ def load(d, full):
             who, n = r["IDN"], int(r["nClicks"])
             assert k == int(r["codaNUM2018"]) == w["codaNUM2018"]
             assert day == w["Date"].date() and w["REC"] and n == w["nClicks"]
-            assert who == str(w["IDN"]) and w["Unit"] == r["Unit"] == UNIT.get(who, r["Unit"])
+            assert who == str(w["IDN"]) and w["Unit"] == r["Unit"] == roster.get(who, r["Unit"])
             gaps = tuple(round(float(r[f"ICI{i}"])*1e9) for i in range(1, n))
             assert gaps[0] == round(w["ICI1"]*1e9) and min(gaps) > 0
             kind, alt = r["CodaType"], w["ELKI2name"].split()[-1].upper()
             calls[k] = Call(k, day.isoformat(), w["REC"], who, gaps,
                             "" if "NOISE" in kind else kind, "" if alt in ("NOISE", "699") else alt)
     book.close()
-    known = [c for c in calls.values() if c.who in UNIT]
+    known = [c for c in calls.values() if c.who in roster]
     bad = set()
     for block in group(known, lambda c: (c.day, len(c.gaps))).values():
         for a, b in combinations(block, 2):
@@ -234,7 +235,7 @@ class Turn:
         return [(p-self.b.quick)**2 for p in self.predict()]
 
 
-def turns(d, calls, clean):
+def turns(d, calls, clean, keys=(1, 2, 3, 4, 9, 10, 11)):
     path = checked(d / "borrow-links.csv",
                    "75e311fa035b751639f2c059e75b8bceae54cd90f30a138d79abc33cc378a466")
     fragments = defaultdict(list)
@@ -242,7 +243,7 @@ def turns(d, calls, clean):
     with path.open() as f:
         for r in csv.DictReader(f):
             k = int(r["uid"])
-            if int(r["key"]) in (1, 2, 3, 4, 9, 10, 11) and k in calls:
+            if int(r["key"]) in keys and k in calls:
                 counts["indexed"] += 1
                 counts["clicks"] += len(calls[k].gaps)+1
                 if not r["clip"]:
@@ -389,12 +390,17 @@ def challenge(rows):
     print("rotation tail", count, "/ 10000")
 
 
-def tags(d):
-    """Separate March stress test. No tag calls enter the historical forecast."""
+def tags(d, april=False):
+    """Separate marker tests. No tag calls enter the historical forecast."""
     roster = {("19", "6070"): ("sw078c", "TWEAK"), ("19", "5151"): ("sw078a", "FORK"),
               ("31", "5560"): ("sw090a", "PINCHY"), ("31", "5151"): ("sw090b", "FORK")}
     roster["26", "5151"] = ("sw085a", "FORK")
     stop = {"sw078a": 35600, "sw085a": 34260, "sw090b": 32485}  # dive.py
+    dates = ("19/03/2015", "26/03/2015", "31/03/2015")
+    if april:
+        roster = {("16", "5720"): ("sw106a", "FRUIT"), ("16", "5719"): ("sw106b", "SOURSOP")}
+        stop = {"sw106a": 30655, "sw106b": 32175}
+        dates = ("16/04/2014",)
     path = checked(d / "S01/sperm-whale-dialogues.csv",
                    "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2")
     with path.open(encoding="utf-8-sig") as f:
@@ -404,7 +410,7 @@ def tags(d):
         retag = group(csv.DictReader(f), lambda r: r["codaNUM2018"])
     with (d / "S01/DominicaCodas.csv").open(encoding="utf-8-sig") as f:
         tagged = [r for r in csv.DictReader(f) if r["IDN"] != "0" and
-                  r["Date"].replace("-", "/") in ("19/03/2015", "26/03/2015", "31/03/2015")]
+                  r["Date"].replace("-", "/") in dates]
 
     def match(a, b, ms):
         return a["nClicks"] == b["nClicks"] and all(
@@ -464,11 +470,12 @@ def tags(d):
                 print("max D at n=32", diversity(balanced))
 
 
-def report(rows, details):
+def report(rows, details, families=False):
     print("Brier H fixed variety reverse female adult prior")
     by_day = group(rows, lambda t: t.b.day)
-    for label, part in [*sorted(by_day.items()), ("2005", [t for t in rows if t.b.day < "2006"]),
-                        ("2010", [t for t in rows if t.b.day >= "2010"]), ("all", rows)]:
+    eras = [] if families else [("2005", [t for t in rows if t.b.day < "2006"]),
+                                ("2010", [t for t in rows if t.b.day >= "2010"])]
+    for label, part in [*sorted(by_day.items()), *eras, ("all", rows)]:
         if part:
             print(label, len(part), "quick", sum(t.b.quick for t in part),
                   *(f"{s:.9f}" for s in scores(part)))
@@ -492,6 +499,42 @@ def report(rows, details):
                   int(t.clash), t.d, t.a.quick, t.b.quick, *t.predict(), *t.errors())
 
 
+def family_test(d, original, details):
+    """Test the fixed cutoff against female controls, keeping panels separate."""
+    data, extra = load(d, True, CONTROLS)
+    calls = original + extra
+    roster = UNIT | CONTROLS
+    kinds = marker_scores(calls)
+    for i, g in sorted(group(calls, lambda c: c.who).items()):
+        print("whale", i, roster[i], "M" if i in MALE else "F", len(g),
+              sum(bool(c.kind) for c in g), "D", kinds.get(i))
+    for sample in (CONTROLS.keys(), CONTROLS.keys() - {"5978"}):
+        eligible = kinds.keys() & sample
+        print("false male", sorted(i for i in eligible if kinds[i] > .5), "of", sorted(eligible))
+    families = [("5703", "5722"), ("5727", "5560"), ("6035", "5151"),
+                ("5719", "5720"), ("5978", "5987")]
+    for field in ("kind", "other"):
+        scores_by_id = marker_scores(calls, field)
+        recordings = group(calls, lambda c: (c.day, c.rec))
+        for child, mother in families:
+            gap = None
+            if {child, mother} <= scores_by_id.keys():
+                gap = scores_by_id[child] - scores_by_id[mother]
+            paired = []
+            for (date, _), g in recordings.items():
+                a, b = ([getattr(c, field) for c in g if c.who == i and getattr(c, field)]
+                        for i in (child, mother))
+                if min(len(a), len(b)) >= 2:
+                    paired.append(diversity(a)-diversity(b))
+                    if details:
+                        print("paired", field, child, date, min(c.key for c in g),
+                              len(a), len(b), paired[-1])
+            print("gap", field, child, mother, gap, "shared", len(paired),
+                  fmean(paired) if paired else None)
+    tags(d, april=True)
+    report(turns(d, data, extra, keys=(5, 6, 7, 8)), details, families=True)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
@@ -499,10 +542,16 @@ if __name__ == "__main__":
     parser.add_argument("--details", action="store_true")
     parser.add_argument("--audit", action="store_true", help="post hoc checks on the full panel")
     parser.add_argument("--tags", action="store_true", help="additional March 2015 check")
+    parser.add_argument("--families", action="store_true", help="separate A and J controls")
     args = parser.parse_args()
+    if args.families and (not args.all or args.tags or args.audit):
+        parser.error("use --families with --all, separately from --tags and --audit")
     if args.audit and not args.all:
         parser.error("--audit requires --all")
     data, good = load(args.folder, args.all)
+    if args.families:
+        family_test(args.folder, good, args.details)
+        raise SystemExit
     marker(good, args.details)
     panel = turns(args.folder, data, good)
     report(panel, args.details)

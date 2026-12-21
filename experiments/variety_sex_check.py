@@ -15,7 +15,7 @@ from statistics import mean, median
 import openpyxl
 
 
-def read(d, full):
+def read(d, full, families):
     # S01 supplies just the original categories. All timings here come from S82R and S07.
     with (d / "S01/DominicaCodas.csv").open(encoding="utf-8-sig") as f:
         names = {int(r["codaNUM2018"]): r["CodaType"] for r in islice(csv.DictReader(f), 4930)
@@ -23,17 +23,22 @@ def read(d, full):
     w = openpyxl.load_workbook(d / "Results.xlsx", read_only=True, data_only=True)
     records = w["allcodas"].values
     header = next(records)
-    day, who, gaps = {}, {}, {}
+    day, who, gaps, rec, alt = {}, {}, {}, {}, {}
+    units = ("F", "U", "A", "J") if families else ("F", "U")
     for row in islice(records, 4930):
         r = dict(zip(header, row))
-        if r["Unit"] not in ("F", "U") or (not full and r["Date"].year > 2005):
+        if r["Unit"] not in units or (not full and r["Date"].year > 2005):
             continue
         i = r["codaNUM2018"]
         day[i] = r["Date"].date().isoformat()
         who[i] = str(r["IDN"])
         gaps[i] = [F(str(r[f"ICI{j}"]))*1000 for j in range(1, r["nClicks"])]
+        rec[i] = r["REC"]
+        token = r["ELKI2name"].upper().split()[-1]
+        if token not in {"699", "NOISE"}:
+            alt[i] = token
     w.close()
-    return names, day, who, gaps
+    return names, day, who, gaps, rec, alt
 
 
 def different(ids, names):
@@ -43,17 +48,25 @@ def different(ids, names):
     return mean(F(a != b) for a, b in combinations(seq, 2))
 
 
-def clip_data(d, full, list_only):
+def clip_data(d, full, list_only, families):
     mapping = defaultdict(dict)
+    selected = {1, 4, 10, 11} | ({2, 3, 9} if full else set())
+    if families:
+        selected = {5, 6, 7, 8}
     with (d / "borrow-links.csv").open() as f:
         for r in csv.DictReader(f):
-            if r["clip"] and (int(r["key"]) in (1, 4, 10, 11) or full and int(r["key"]) in (2, 3, 9)):
+            if r["clip"] and int(r["key"]) in selected:
                 mapping[int(r["group"])][int(r["uid"])] = int(r["clip"])
     clips = sorted(v for m in mapping.values() for v in m.values())
     if list_only:
         for i in clips:
             print(i)
         sys.exit()
+    if families:
+        hashes = [sha256((d / "S07" / f"{i}.wav").read_bytes()).digest() for i in clips]
+        assert sha256(b"".join(hashes)).hexdigest() == (
+            "c909e11768cf760e4f69d7484e437f0dbccbd3c977fb1d771e2c76561561a06a")
+        return mapping
     for early, pin in [(True, "219fb6a7eea06c4029fca74b5bc09ce6c479397be2d380ff4b8b5fc897df9591"),
                        (False, "763999c81ba18cb89ccf01decba80b31d911eeae2240cfe26d6a279dd44e34f7")]:
         if early or full:
@@ -160,15 +173,40 @@ def audit_clocks(d, groups, out, gaps):
               max(votes.values(), default=0))
 
 
-def solve(d, full, groups, audit):
-    names, day, who, gap = read(d, full)
+def family_gaps(ok, who, rec, labels):
+    result = {}
+    for source, names in labels.items():
+        for child, parent in [(5703, 5722), (5727, 5560), (6035, 5151), (5719, 5720), (5978, 5987)]:
+            a, b = ({i for i in ok & names.keys() if who[i] == str(x)} for x in (child, parent))
+            whole = shared = None
+            if min(len(a), len(b)) >= 10:
+                whole = different(a, names) - different(b, names)
+            by_rec = []
+            for recording in {rec[i] for i in a & names.keys()} & {rec[i] for i in b}:
+                left, right = ([names[i] for i in side if rec[i] == recording] for side in (a, b))
+                if min(len(left), len(right)) >= 2:
+                    x, y = (mean(F(u != v) for u, v in permutations(side, 2)) for side in (left, right))
+                    by_rec.append(x-y)
+            if by_rec:
+                shared = mean(by_rec)
+            result[source, str(child), str(parent)] = whole, len(by_rec), shared
+    return result
+
+
+def solve(d, full, groups, audit, families):
+    names, day, who, gap, rec, alt = read(d, full, families)
     male = {"6035", "5727", "5703"}
     unit_u = {"5151", "5562", "6035", "6058"}
     ok = {i for i in day if who[i] in unit_u | {"5130", "5560", "5561", "5563", "5722", "5703", "5727"}}
-    ok -= {i for i, j in permutations(ok, 2) if day[i] == day[j] and who[i] != who[j]
-           and len(gap[i]) == len(gap[j]) >= 3 and all(abs(a-b) <= 2 for a, b in zip(gap[i], gap[j]))}
+    extra = {i for i in day if who[i] in {"5719", "5720", "5978", "5979", "5981", "5987"}}
+    for pool in (ok, extra):
+        pool -= {i for i, j in permutations(pool, 2) if day[i] == day[j] and who[i] != who[j]
+                 and len(gap[i]) == len(gap[j]) >= 3 and all(abs(a-b) <= 2 for a, b in zip(gap[i], gap[j]))}
+    ok |= extra
+    contrasts = family_gaps(ok, who, rec, {"kind": names, "other": alt}) if families else {}
     values = {x: different([i for i in ok if who[i] == x], names) for x in {who[i] for i in ok}}
     rank = [int(m > f) + F(m == f, 2) for x, m in values.items() for y, f in values.items()
+            if y not in {who[i] for i in extra}
             if x in male and y not in male and (x in unit_u) == (y in unit_u) and None not in (m, f)]
     print("within-unit rank", sum(rank), "/", len(rank))
 
@@ -200,7 +238,7 @@ def solve(d, full, groups, audit):
             x, y = int(gap[a][0] <= 180), int(gap[b][0] <= 180)
             h = probability(bb)
             pred = [h, (3*h+x)/4, ((1+v)*h+(1-v)*x)/2, ((2-v)*h+v*x)/2,
-                    h if who[a] in male else (h+x)/2, h if who[a] in male | {"6058"} else (h+x)/2,
+                    h if who[a] in male else (h+x)/2, h if who[a] in male | {"6058", "5719", "5978"} else (h+x)/2,
                     (3*h+probability(aa))/4]
             flags = [flag for i in (a, b) for flag in support(raw[i], rate, channels, gap[i][0])]
             clash = any(abs(t-marks[b][1]) <= 2 for j in mapping if j != b for t in marks[j])
@@ -209,7 +247,7 @@ def solve(d, full, groups, audit):
                          [v, x, y, *pred, *losses], flags)
     if audit:
         audit_clocks(d, groups, out, gap)
-    return values, out
+    return values, out, contrasts
 
 
 def oracle(out):
@@ -239,13 +277,18 @@ def oracle(out):
     return best
 
 
-def verify(values, out):
+def verify(values, out, contrasts):
     left, pairs = set(values), set(out)
     bound = None
     for line in sys.stdin:
         fields = line.split()
         if line.startswith("best monotone "):
             bound = float(fields[2])
+        if line.startswith("gap "):
+            total, n, same = contrasts.pop(tuple(fields[1:4]))
+            assert n == int(fields[6])
+            for x, y in [(total, fields[4]), (same, fields[7])]:
+                assert y == "None" if x is None else abs(x-float(y)) < 1e-12
         if line.startswith("whale "):
             i = fields[1]
             left.remove(i)
@@ -258,8 +301,9 @@ def verify(values, out):
             assert abs(float(fields[7])-lead) < 1.1e-6 and int(fields[8]) == clash
             assert all(abs(float(x)-y) < 1e-12 for x, y in zip(fields[9:], nums, strict=True)), key
             print("peaks", *key, "".join(str(int(t)) for t in peaks))
-    assert not left and not pairs, (left, pairs)
-    assert abs(bound-oracle(out)) < 1e-12
+    assert not left and not pairs and not contrasts, (left, pairs, contrasts)
+    if out:
+        assert abs(bound-oracle(out)) < 1e-12
     print("verified", len(values), "animals and", len(out), "turns")
     for k in (0, 3, 4):
         days = defaultdict(list)
@@ -277,6 +321,9 @@ if __name__ == "__main__":
     p.add_argument("--all", action="store_true")
     p.add_argument("--list", action="store_true")
     p.add_argument("--audit", action="store_true", help="scan alternative crop offsets")
+    p.add_argument("--families", action="store_true", help="separate A and J controls")
     args = p.parse_args()
-    groups = clip_data(args.folder, args.all, args.list)
-    verify(*solve(args.folder, args.all, groups, args.audit))
+    if args.families and not args.all:
+        p.error("--families requires --all")
+    groups = clip_data(args.folder, args.all, args.list, args.families)
+    verify(*solve(args.folder, args.all, groups, args.audit, args.families))
