@@ -240,7 +240,7 @@ def fit(train, test, movement, flag):
         return np.array([r.history+(r.movement if movement else []) for r in rows], float)
 
     x, z = design(train), design(test)
-    if flag:
+    if flag is not None:
         x = np.column_stack((x, [flag(r) for r in train]))
     mean, sd = x.mean(0), x.std(0)
     sd[sd < 1e-10] = 1
@@ -317,7 +317,8 @@ def evaluate(data, mode, omit=None, rows=False):
             if day == omit or not data.get(day):
                 continue
             train = [r for d in DEV if d not in (day, omit) for r in data[d]]
-            result, null = score(train, data[day], days != MAY, flag, rng, rows,
+            motion_fit = days != MAY and mode != "timing-only"
+            result, null = score(train, data[day], motion_fit, flag, rng, rows,
                                  mode == "primary" and not omit)
             stats.append(result)
             shifts.append(null)
@@ -339,10 +340,10 @@ def run(root, dev_only, rows):
     tags = DEV if dev_only else DEV+LATER+MAY
     seqs, bad = read(root, tags)
     trials = {}
-    for mode in ("primary", "before", "terminal"):
-        data = {}
-        for tag in tags:
-            stream = sensors(root, tag)
+    for tag in tags:
+        stream = sensors(root, tag)
+        for mode in ("primary", "before", "terminal"):
+            data = trials.setdefault(mode, {})
             counts = Counter()
             data[tag] = [r for seq in seqs if seq[0].tag.startswith(tag)
                          for r in select(tag, seq, bad, stream, counts, mode)]
@@ -350,13 +351,13 @@ def run(root, dev_only, rows):
             if mode == "primary":
                 print("units", tag, "excerpts", len({r.rec for r in data[tag]}),
                       "targets", len({(r.rec, r.target) for r in data[tag]}))
-        trials[mode] = data
     main = trials["primary"]
     evaluate(main, "primary", rows=rows)
     evaluate(main, "primary", omit=max(DEV, key=lambda d: len(main[d])))
     evaluate(trials["before"], "before")
     evaluate(trials["terminal"], "terminal")
     evaluate(main, "delayed")
+    evaluate(main, "timing-only")
 
 
 if __name__ == "__main__":

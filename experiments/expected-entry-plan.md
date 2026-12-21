@@ -154,3 +154,13 @@ unchanged S19A cases. Check how often both projection anchors and the
 observed A share one local Whale code. Enumerate resamples of the
 fixed date scores for sensitivity to weighting. All three are post hoc
 diagnostics on spent observations.
+
+## Decision
+
+Timing alone still lost on both S19A panels (savings −.004013 and
+−.004584). Matching local codes covered 43/48 and 4/4 flags. Only
+11/159 alternative audio pairs passed. All nine quick May pairs kept
+their third-versus-first order at nearby peaks. See the [report](../theories/failed/expected-entry.md)
+for every date, counts, exclusions, uncertainties and limits. Retire
+the forecast, preserve the positive May comparison and leave the
+identity and response question open.

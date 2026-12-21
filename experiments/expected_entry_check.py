@@ -2,11 +2,11 @@
 import argparse
 import csv
 import math
-from contextlib import redirect_stdout
-from io import StringIO
 import runpy
 from bisect import bisect_right
 from collections import defaultdict
+from contextlib import redirect_stdout
+from io import StringIO
 from itertools import combinations, pairwise
 from pathlib import Path
 
@@ -179,6 +179,8 @@ def check(root, output, audio):
             audio_cases.append((key, int(arrivals), int(target), int(y)))
     assert set(savings) == set(data) and max(error) < 1e-6
     print("Verified clocks, labels, probabilities and savings", len(data), "max error", max(error))
+    with (root/"retag.csv").open(encoding="utf-8-sig", newline="") as f:
+        roles = {i: r["Whale"] for i, r in enumerate(csv.DictReader(f), 2)}
     for days in (TRAIN, TEST, MAY):
         keys = [k for k in data if k[0] in days]
         hits = [k for k in keys if all(data[k][1][3:5])]
@@ -186,6 +188,17 @@ def check(root, output, audio):
               "before third + 100 ms", sum(data[k][2] > -100*MS for k in hits),
               "third after B by ms", sorted(round(data[k][2]/MS, 2)
                                             for k in hits if data[k][2] > 0))
+        # All n**n ordered resamples of n fixed date scores, without refitting.
+        means = [np.mean([savings[k] for k in keys if k[0] == d]) for d in days]
+        samples = np.zeros(1)
+        for _ in days:
+            samples = np.add.outer(samples, means).ravel()
+        print("resampled means", np.quantile(samples/len(days), [.025, .975]))
+        if days != MAY:
+            flagged = [k for k in keys if data[k][1][3]]
+            same = [k for k in flagged if len({roles[h] for h in
+                    [*k[2:], *map(int, data[k][1][1].split(","))]}) == 1]
+            print("same other role", len(same), "/", len(flagged), "hits", sum(k in hits for k in same))
         for day in days:
             trial = [k for k in keys if k[0] == day]
             clean = [k for k in trial if data[k][1][5]]

@@ -4229,3 +4229,55 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## On-time starts (T-837)
+
+[Question and results](../theories/failed/expected-entry.md) ·
+[Plan and attempts](expected-entry-plan.md) · [Forecast](expected_entry.py)
+· [Independent check](expected_entry_check.py)
+
+Use Python 3.12.16 from the checkout root. Keep originals and output
+outside it. The scorer verifies SHA-256 using [inputs.sha256](inputs.sha256),
+[recipient-pace.sha256](recipient-pace.sha256) and [sensor-shape.sha256](sensor-shape.sha256).
+Prepare these inputs manually from the original teams.
+
+- Save [Assayag et al., S19A](../SOURCES.md#s19a-retagged-deployment)
+  at revision `aab40e2b` as `$D/retag.csv`. The download below requests
+  the original bytes.
+- In `$D/S06` place 13 [Jacobs et al. v2](../SOURCES.md#s06-depth-and-posture)
+  files named `swYY_TAGprh10.mat`. Use 14 for 106a 114b 119b,
+  15 for 061b 078a 085a 090b 091b 097a 100b and 16 for 103a 115b.
+  The remaining file is `sw16_134aprh13.mat`.
+- In `$D/S04` place the [27 launch worksheets](#other-recordings) plus
+  sw140b numbers 19, 21 and 26 for competing credits. Use the first sheet
+  of the [Gubnitsky et al. originals](../SOURCES.md#s04-may-recordings).
+  For `--audio`, add the [FLACs](may-audio.sha256) with matching stems
+  for sw140a number 2, sw140b numbers 11 and 25, sw143a numbers 5 and 7.
+  No manual scoring or audio edits.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S04" "$D/S06"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retag.csv"
+python3.12 -m venv "$D/venv"
+. "$D/venv/bin/activate"
+python -m pip install numpy==2.2.6 scipy==1.15.3 xlrd==2.0.2 soundfile==0.13.1
+python -I experiments/expected_entry.py "$D" --rows > "$D/slots.txt"
+python -I experiments/expected_entry_check.py "$D" "$D/slots.txt" --audio
+```
+
+Expect 207, 27 and 50 primary forecasts with equal-date savings
+−.00188722, −.00720878 and +.01012256 nats. The check uses separate
+parsing, bisection and BFGS fits. Expect 284 verified, maximum error
+below 1e−6. The optional pulse check calls [T-108](early_entry.py)
+for all 17 marked May slots. Two pass, both misses.
+
+`--dev-only` limits scoring to seven dates. For the check use the full
+output. Each `row` gives date key, excerpt, two A anchor rows, prior
+B row, A rows in the slot (or a dash), next B row, flag, outcome,
+history and updated probabilities, saving, no-intervening-start and
+no-recent-B-click check combined, then indicators for two clicks,
+three clicks and three plus 100 ms by issue, and the latter before
+the next B. Rows start at 1 including the header. `gate` gives
+sequential exclusions. In each score line the hit count after the
+flagged hits covers **both** marked and blank slots.
