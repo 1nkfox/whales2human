@@ -110,6 +110,61 @@ structure, is the frozen test of direction.
 (Earlier version of this paragraph: "We did not fit uncertainty for these variants and draw
 no conclusion from them.")
 
+## Post hoc: most "entries" are near-simultaneous starts
+
+**Exploratory, added after review by @siriusfreak, same recordings.** These descriptions
+and fits were chosen after the frozen result was known. They do not change the verdict.
+Related: the onset-centred overlap starts in
+[#457](https://github.com/DenisSergeevitch/whales2human/pull/457) and the near codas of
+[T-124 (#124)](https://github.com/DenisSergeevitch/whales2human/pull/124).
+
+**When the other voice enters.** For the 260 entered codas, the first other-voice onset
+comes a median **0.32 s** after the wearer's first click (quartiles 0.17–0.53 s, range
+0.003–2.26 s). Of these, 81 (31%) come within 0.2 s, 187 (72%) within 0.5 s and 245 (94%)
+within 1 s. Of the 908 cue steps, 700 belong to a first entry less than 0.5 s after the
+onset. The 199 frozen rotations give a mean of 333 such early cue steps (range 228–475) and
+522 cue steps in all. Most of the observed cue is therefore the excess of near-coincident
+starts already reported in #457 and T-124, not a voice joining a coda well under way.
+Most "entries" are near-simultaneous starts.
+
+**Whose voice.** With the [#71](https://github.com/DenisSergeevitch/whales2human/pull/71)
+pulse-interval rule (coda IPI = median nonzero `IPI1`–`IPI40`; wearer signature = median
+over ≥ 10 wearer rows on the tag; same voice if within 2δ, δ = 0.05 ms here),
+**115 of 259** scorable first entries (44%) have the wearer's own pulse interval. They may be
+echoes, double annotations or a whale of similar size. Timing does not tell which.
+
+**Early and late entries fitted separately** (post hoc split at 0.5 s after c_1; cue
+replaced by two indicators; same model, jackknife and rotations):
+
+| Fit | Early entry (< 0.5 s), 700 cue steps | Late entry (≥ 0.5 s), 208 cue steps |
+| --- | --- | --- |
+| Frozen covariates | OR 1.39 (1.06–1.82); rotation p 0.19 two-sided | OR 0.43 (0.25–0.73); rotation p_pred 0.005 (no rotation as low) |
+| Without the gap covariates `lg`, `lr` | 1.61 (1.25–2.08) | 0.80 (0.57–1.14) |
+| Plus own coda type × click (6 commonest `guy_coda_type` labels × k = 2…8) | 1.28 (0.91–1.81) | 0.55 (0.29–1.06) |
+| Only `1+1+3` codas (626 codas, 2,437 steps) | 0.95 | 0.96 |
+
+We do not read this as two opposite effects:
+
+- The late association depends on the gap covariates. Without `lg` and `lr` it is 0.80 and
+  its interval includes 1.
+- Late-entered codas were already slow before the entry. The last wearer gap before the
+  entry sits at a median percentile of **0.81** among all retained steps at the same click
+  index, against **0.31** for early entries (73 and 64 codas; 123 early entries come before
+  the second click and have no gap yet).
+- A coda-type diagnostic weakens it, and within the commonest type, `1+1+3`, neither early
+  nor late entries change the stop odds. The coda-type label is assigned from the whole coda,
+  so it uses later clicks and serves only as a diagnostic.
+- Rotation keeps the wearer's timing fixed. It does not keep any link between when another
+  voice enters and which coda type the wearer is producing. The late-entry rotation p
+  therefore does not exclude coda-type mix. The pooled rotation null of the frozen test
+  shifts the whole cue and remains a fair comparison for the pooled β_z.
+
+Our numbers differ slightly from the reviewer's for two diagnostics whose definitions were
+not fixed. For the type × click fit the reviewer reports late 0.78 (0.51–1.19); we use the
+six commonest types × k = 2…8 and get 0.55 (0.29–1.06). For the pre-entry percentile the
+reviewer reports 0.59 vs 0.25; we rank the last completed gap before the entry against all
+steps at the same click index and get 0.81 vs 0.31. The direction is the same in both.
+
 ## Cross-view duplicates
 
 The same coda can appear on two tags recorded on the same day. We flagged both copies when a
