@@ -26,7 +26,7 @@ def read(path, digest):
         yield row
 
 
-def sections(data):
+def sections(data, keyed=False):
     data = Path(data)
     calendar = {}
     for row in read(data / "S01/DominicaCodas.csv", DATES):
@@ -65,11 +65,14 @@ def sections(data):
         assert len(b) <= 1 and not a & b
         choices = list(b) + sorted(a) if b else [None]
         result[day, tag, rec] = seq, choices
-    out = {}
+    out, dates = {}, {}
     for label, tags in (("dev", DEV), ("later", LATER), ("alt", ALT)):
-        out[label] = [(day, *result[day, tag, rec]) for day, tag, rec in sorted(result) if tag in tags]
-        assert len({d for d, seq, choices in out[label]}) == 7
-    assert not {x[0] for x in out["dev"]} & {x[0] for x in out["later"] + out["alt"]}
+        out[label] = [(key if keyed else key[0], *result[key])
+                      for key in sorted(result) if key[1] in tags]
+        dates[label] = {key[0] if keyed else key for key, _, _ in out[label]}
+        assert len(dates[label]) == 7
+    assert dates["later"] == dates["alt"]
+    assert dates["dev"].isdisjoint(dates["later"])
     return out
 
 
