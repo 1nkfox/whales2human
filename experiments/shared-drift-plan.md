@@ -109,3 +109,22 @@ Check a hypothetical 9.1 m receiver tilted by a one-degree sine at
 5, 10, 20, 40 s periods, 360 phases and two stationary directions
 ±25° from broadside. Use fixed .71 and .80 s gaps, A4 at B4+.26 s.
 This tests forecast arithmetic on lag paths, not the acoustic detector.
+
+## Measurement check after opening the new panels
+
+No PASCAL trials. CCES scores 32 on just two dates, with 23
+wins but higher error than the simple quarter-step comparison.
+The within-click subset loses on one date. The new panels fail
+support and cannot be rescued. Both productive files have the
+same instrument prefix. The fixed-direction example improves over
+Base at all four periods. No repeat-panel scores examined yet.
+
+After these results check all nine marks on every scored case at
+native rate as in #423. With a ±20 ms window, zero-phase 6–18 kHz
+filter, 1 ms template and ±6.9 ms search, require the best absolute
+correlation lag within 25 µs of the initial estimate. Repeat losses
+on these complete cases and on the same sequences using interpolated
+native lags throughout. This check uses the original pulses and
+acceptance, not a second detection study. Inspect a disjoint subset
+taking the earliest scored rows with no reused pulse within file.
+Report all and retain the original date-weighted scores.
