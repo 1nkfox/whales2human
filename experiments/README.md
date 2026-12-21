@@ -4286,10 +4286,14 @@ coverage script prints, in order:
   for |Δz| ≥ 15 m 133 codas with 0 covered.
 - **C3.** On the 5 s grid, 13.3 h at |Δz| ≥ 150 m with both tags annotated
   within 60 s 0.0 % and covered 0.1 %, against 8.8 h at < 5 m with 12.1 %
-  and 21.4 %. 75 % of the shared views on 091a/b are deeper than 100 m (max 265 m).
+  and 21.4 %. Within covered time, 0.14 h at ≥ 15 m with 0.0 % annotated,
+  against 43.0 % (< 5 m) and 33.0 % (5–15 m). Time and depth gap are
+  confounded. 75 % of the shared views on 091a/b are deeper than 100 m
+  (max 265 m).
 - **C4.** 091b stays between −0.5 and 2.0 m until 5,801 s (97 min), and the
-  longest interval between dives is 28 min. It marks the 5 codas of the 091a
-  bout unusable and prints `frozen 31; usable for the bound 26 on 3 pairs`.
+  longest interval between dives is 28 min. The tag was probably not yet on
+  its whale. It excludes the 5 codas of the 091a bout and prints
+  `frozen 31; usable for the bound 26 on 3 pairs`.
 - **C5.** The 078a/c line rests on 8 views over 92 s (+657.5 ppm), 20,382–20,500 s
   from the far codas. It is 13.41–13.49 s off a constant offset there.
 - **C6.** For 119a/b, without `sw119a001_3844` the difference is +1.07 ms.
@@ -4298,6 +4302,11 @@ coverage script prints, in order:
 - **C7.** All 497 focal codas are accounted for, the same with the sw090b W02
   flag. It lists CSV lines 3507 and 3510 (3 clicks). Only the 091a bout has
   calibration views within 30 min for the local clock.
-- **C8.** `decidable under the declared rule: 24 of 26 usable far codas`.
+- **C8.** This is a sensitivity table only, computed after review on these
+  data. No bound is adopted from it. The 078a/c constant offset rests on 6 of
+  9 views from 1 of 2 cues, and the credit split about it is +51.73 ms. The
+  decidable codas by drift bound are `0:26, 5:26, 8:26, 9:24, 10:24, 11:24,
+  12:9, 15:1, 20:0`. With the mean of all calibration views as the reference
+  time, 10 and 11 ppm give 13.
 
 The C3–C8 checks cut sw090b at its W02 flag. No manual steps.

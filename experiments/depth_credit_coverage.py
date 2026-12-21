@@ -9,15 +9,20 @@ C2. Every coda (any credit) at |dz| >= 150 m and >= 15 m: is the predicted
     time inside the other tag's annotated span, or covered (an annotation
     within 30 min before and after)?
 C3. A 5 s grid over each pair: hours by depth gap, and the share with both
-    tags annotated within 60 s, or both covered. Depth of the shared views.
-C4. 091b before its first dive, and which far codas are usable for the bound.
+    tags annotated within 60 s, or both covered, and within covered time
+    (time and depth gap are confounded). Depth of the shared views.
+C4. 091b before its first dive (probably not yet on its whale), and which far
+    codas are usable for the bound.
 C5. What supports each clock line, and how far it is extrapolated.
 C6. D4 by cue (S19A `REC`): leave one cue out, bootstrap over cues,
     within-cue differences, and how residuals cluster by cue.
 C7. Records: every focal coda accounted for, the W02 release flag for sw090b
     that the plan omitted, and where the planned local clock applies.
-C8. The clock rule declared for the next test, applied to the usable far
-    codas. No new data is scored.
+C8. Sensitivity only, computed after review on these data: a constant
+    offset fitted on the calibration views, with a drift allowance, applied
+    to the usable far codas over a range of drift bounds and two reference
+    times. No bound is adopted from it. It also shows the credit split of the
+    calibration views about that offset. No new data is scored.
 
 C3 to C8 cut sw090b at its W02 flag (32,485 s, as in dive.py); C7 shows the
 frozen counts with and without it.
@@ -50,7 +55,7 @@ PAIRS = [("2014-04-29", "sw119a", "sw119b"), ("2015-03-19", "sw078a", "sw078c"),
 TAGS = [t for _, a, b in PAIRS for t in (a, b)]
 FROZEN_RELEASE = {"sw078a": 35600, "sw119a": 33470, "sw119b": 31620}  # as in the plan
 W02_RELEASE = dict(FROZEN_RELEASE, sw090b=32485)  # dive.py also flags sw090b
-DRIFT = 10e-6  # next-test drift bound (C8), declared after review in #877
+DRIFTS_PPM = (0, 5, 8, 9, 10, 11, 12, 15, 20)  # C8 sensitivity grid, not a declared bound
 GAPS = [f"ICI{k}" for k in range(1, 10)]
 
 
@@ -150,9 +155,9 @@ def clock_line(ca, cb, za, zb):
     con = cand & (np.abs(dt - np.median(dt[cand])) <= 0.020)
     off = float(np.median(dt[con]))
     return {"a": a, "b": b, "s": float(np.sqrt(np.mean(resid[cal] ** 2))), "I": I, "J": J,
-            "ta": ta, "tb": tb, "dz": dz, "cand": cand, "cal": cal, "resid": resid,
-            "offset": off, "s0": float(np.sqrt(np.mean((dt[con] - off) ** 2))), "n0": int(con.sum()),
-            "tmean": float(np.mean(ta[con]))}
+            "ta": ta, "tb": tb, "dt": dt, "dz": dz, "cand": cand, "cal": cal, "resid": resid,
+            "con": con, "offset": off, "s0": float(np.sqrt(np.mean((dt[con] - off) ** 2))),
+            "t_kept": float(np.mean(ta[con])), "t_all": float(np.mean(ta[cand]))}
 
 
 def other_time(cl, X, A, t):
@@ -276,6 +281,12 @@ def main():
         g = G[m]
         print(f"  {name}: {len(g) * 5 / 3600:.1f} h; both tags annotated within 60 s {100 * g.both60.mean():.1f}%; "
               f"both covered {100 * g.bothcov.mean():.1f}%")
+    print("  within time when both tags are covered (time and depth gap are confounded):")
+    for name, m in (("|dz| < 5 m", G.dz < 5), ("|dz| 5-15 m", (G.dz >= 5) & (G.dz < 15)),
+                    ("|dz| >= 15 m", G.dz >= 15), ("|dz| >= 150 m", G.dz >= 150)):
+        g = G[m & G.bothcov]
+        share = f"{100 * g.both60.mean():.1f}%" if len(g) else "n/a"
+        print(f"    {name}: covered {len(g) * 5 / 3600:.2f} h; both annotated within 60 s {share}")
     print("  depth of the shared views (mean of the two wearers):")
     for date, A, B in PAIRS:
         cl = clocks[A]
@@ -283,7 +294,7 @@ def main():
         print(f"    {A}/{B}: {len(zm)} views, median {np.nanmedian(zm):.0f} m, deeper than 100 m "
               f"{100 * np.nanmean(zm > 100):.0f}%, max {np.nanmax(zm):.0f} m")
 
-    print("\n## C4 091b before its first dive; far codas usable for the bound")
+    print("\n## C4 091b before its first dive (tag probably not yet on its whale); far codas usable for the bound")
     first_dive = {}
     for t in TAGS:
         p, fs = raw[t]
@@ -310,7 +321,7 @@ def main():
     print(f"  sw091b first annotation {first.TsTo:,.0f} s at {z(frozen['sw091b'], first.TsTo)[0]:.0f} m")
     unusable = [f for f in far if f["ty"] < first_dive[f["Y"]] or f["t"] < first_dive[f["X"]]]
     for f in unusable:
-        print(f"  unusable: {f['X']} line {f['line']} -> {f['Y']} {f['ty']:,.1f} s, before {f['Y']}'s first dive "
+        print(f"  excluded: {f['X']} line {f['line']} -> {f['Y']} {f['ty']:,.1f} s, before {f['Y']}'s first dive "
               f"at {first_dive[f['Y']]:,.0f} s")
     usable = [f for f in far if f not in unusable]
     print(f"  far focal codas: frozen {len(far)}; usable for the bound {len(usable)} on "
@@ -397,33 +408,40 @@ def main():
         ns = sorted({f["local"] for f in fs_})
         print(f"    {X} -> {Y}: {len(fs_)} codas, calibration views within 30 min: {ns}")
 
-    print(f"\n## C8 clock rule declared for the next test: constant offset, drift bound {DRIFT * 1e6:.0f} ppm")
-    print("  offset = median t_Y - t_X over the calibration views (|dz| < 15 m; drop views > 20 ms from the median,")
-    print("  once); tolerance = 20 ms + 3 rms about the offset + bound x |t - mean calibration time|;")
-    print("  a coda is decidable only if tau = |dz| / 1550 m/s exceeds its tolerance")
+    print("\n## C8 SENSITIVITY ONLY, computed after review on these data; no drift bound is adopted from it")
+    print("  constant offset = median t_Y - t_X over the calibration views (|dz| < 15 m), dropping views > 20 ms")
+    print("  from the median once; tolerance = 20 ms + 3 rms about the offset + D x |t - reference time|;")
+    print("  decidable if tau = |dz| / 1550 m/s exceeds the tolerance")
     for date, A, B in PAIRS:
         cl = clocks[A]
-        print(f"  {A}/{B}: offset {cl['offset']:+.4f} s on {cl['n0']} views, rms {1000 * cl['s0']:.2f} ms")
-    total = 0
-    for (X, Y), fs_ in bouts.items():
-        fs_ = [f for f in fs_ if f in usable]
-        if not fs_:
-            continue
-        A = partner[X][0]
+        cue = codas[A].REC.to_numpy()[cl["I"]]
+        con, cand = cl["con"], cl["cand"]
+        r = 1000 * (cl["dt"] - cl["offset"])
+        fa = codas[A].Focal.to_numpy()[cl["I"]] == 1
+        fb = codas[B].Focal.to_numpy()[cl["J"]] == 1
+        ga, gb = cand & fa & ~fb, cand & fb & ~fa
+        print(f"  {A}/{B}: offset on {int(con.sum())} of {int(cand.sum())} calibration views, "
+              f"{len(set(cue[con]))} of {len(set(cue[cand]))} cues, over {np.ptp(cl['ta'][con]):,.0f} s; "
+              f"rms {1000 * cl['s0']:.2f} ms; {A}-credited minus {B}-credited about the offset "
+              f"{r[ga].mean() - r[gb].mean():+.2f} ms ({int(ga.sum())} vs {int(gb.sum())})")
+    tA, tau = [], []
+    for f in usable:
+        A = partner[f["X"]][0]
         cl = clocks[A]
-        out = []
-        for f in fs_:
-            tA = f["t"] if X == A else f["t"] - cl["offset"]
-            ty = f["t"] + cl["offset"] if X == A else tA
-            dz = abs(z(tracks[X], f["t"])[0] - z(tracks[Y], ty)[0])
-            out.append((dz / 1550.0, 0.020 + 3 * cl["s0"] + DRIFT * abs(tA - cl["tmean"]),
-                        ty - f["ty"]))
-        tau, eps, moved = np.array(out).T
-        total += int(np.sum(tau > eps))
-        print(f"  {X} -> {Y}: {len(fs_)} usable; predicted time moves {moved.min():+.1f} to {moved.max():+.1f} s "
-              f"from the frozen line; tau {1000 * tau.min():.0f}-{1000 * tau.max():.0f} ms, tolerance "
-              f"{1000 * eps.min():.0f}-{1000 * eps.max():.0f} ms; decidable {int(np.sum(tau > eps))}")
-    print(f"  decidable under the declared rule: {total} of {len(usable)} usable far codas")
+        t_a = f["t"] if f["X"] == A else f["t"] - cl["offset"]
+        ty = f["t"] + cl["offset"] if f["X"] == A else t_a
+        tA.append((A, t_a, f["X"]))
+        tau.append(abs(z(tracks[f["X"]], f["t"])[0] - z(tracks[f["Y"]], ty)[0]) / 1550.0)
+    print(f"  decidable of {len(usable)} usable far codas, by drift bound D (ppm):")
+    for ref, label in (("t_kept", "mean time of the views kept"), ("t_all", "mean time of all calibration views")):
+        row = []
+        for d in DRIFTS_PPM:
+            n = sum(tau[k] > 0.020 + 3 * clocks[A]["s0"] + d * 1e-6 * abs(t - clocks[A][ref])
+                    for k, (A, t, _) in enumerate(tA))
+            row.append(f"{d}:{n}")
+        print(f"    reference = {label}: " + ", ".join(row))
+    print(f"  largest fitted slope on the three pairs with calibration views spread over 40 min or more: "
+          f"{max(abs(clocks[A]['b']) for _, A, _ in PAIRS if A != 'sw078a') * 1e6:.1f} ppm")
 
 if __name__ == "__main__":
     main()
