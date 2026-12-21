@@ -76,7 +76,7 @@ def feasible(earlier,a,b,s):
     windows = [(2*t+s,2*t+2*s,int(w*scale)) for t,w in sorted(earlier.items())]
     positive = [(l,h,w) for l,h,w in windows if contains(aa,l,h)]
     if not positive:
-        return (F(0),)*3
+        return (F(0),)*5
     # A candidate belongs to a negative interval iff its latest strictly
     # preceding negative left endpoint has right endpoint at least x.
     neg = [l for l,h,w in windows if not contains(aa,l,h)]
@@ -91,6 +91,15 @@ def feasible(earlier,a,b,s):
         if not covers(neg,x) and covers(pos,x):
             (close if near(x) else far).append(x)
     required = [(l,h,w,not contains(close,l,h)) for l,h,w in positive]
+    # Negative windows constrain placements even before imposing
+    # compatibility among the positive windows.
+    relaxed_low = relaxed_high = 0
+    for l,h,w,need in required:
+        can = not need
+        forced = not contains(far,l,h)
+        assert not forced or can
+        relaxed_low+=min(w*can,w*forced)
+        relaxed_high+=max(w*can,w*forced)
     def check(f):
         for l,h,w in windows:
             assert (contains(close,l,h) or contains(f,l,h))==contains(aa,l,h)
@@ -102,14 +111,14 @@ def feasible(earlier,a,b,s):
         value,tape = solve(far,required,side)
         assert value==total-check(tape)
         found.append(total-value)
-    assert found[0]<=nominal<=found[1]
-    return tuple(F(x,scale) for x in (*found,nominal))
+    assert relaxed_low<=found[0]<=nominal<=found[1]<=relaxed_high
+    return tuple(F(x,scale) for x in (*found,nominal,relaxed_low,relaxed_high))
 
 
 def compute(root,may,guard):
     m = runpy.run_path(str(Path(__file__).with_name("mirror_continuous.py")))
     s,streams,groups,days = m["source"](root,may)
-    result = defaultdict(lambda:[F(0)]*4)
+    result = defaultdict(lambda:[F(0)]*6)
     for k,spans in groups.items():
         w = m["weights"](spans,s,guard)
         if not w:
@@ -120,23 +129,27 @@ def compute(root,may,guard):
         for sheet,times in by.items():
             a,b = streams[sheet]
             d = sum(v for t,v in times.items() if contains(a,t+s//2,t+s))
-            lo,hi,actual = feasible(times,a,b,s)
+            lo,hi,actual,p,q = feasible(times,a,b,s)
             for key in ["all",days[k],k]+(["omission"] if k!=("sw140b" if may else "sw061b") else []):
-                result[key] = [x+y for x,y in zip(result[key],(lo,hi,actual,d))]
-    for key,(lo,hi,actual,d) in sorted(result.items()):
+                result[key] = [x+y for x,y in zip(result[key],(lo,hi,actual,d,p,q))]
+    for key,(lo,hi,actual,d,p,q) in sorted(result.items()):
         yield dict(key=key,may=may,guard=guard,actual=float(actual),total=float(d),
-                   near=[float(lo),float(hi)],far=[float(d-hi),float(d-lo)])
+                   relaxed=[float(p),float(q)],near=[float(lo),float(hi)],far=[float(d-hi),float(d-lo)])
 
 
 def test():
     # Exhaust all tapes on the half-tick lattice for short integer fixtures.
     # It includes the endpoints and representatives of all possible open cells.
+    # Two positive windows. The second cannot be far without
+    # making the first far. Units are eighths of a second.
+    pair = {0:F(1,2),2:F(-1,2)}
+    assert feasible(pair,[8],[0,11],8)==(F(-1,2),0,0,F(-1,2),F(1,2))
     rand = Random(865)
     for _ in range(200):
         a,b = (sorted(rand.sample(range(7),rand.randrange(6))) for _ in range(2))
         t = {i:F(rand.randrange(-6,7),7) for i in range(3)}
         s = 4
-        low,high,actual = feasible(t,a,b,s)
+        low,high,actual,_,_ = feasible(t,a,b,s)
         possible = []
         for mask in range(1<<8):
             marks = [5+j for j in range(8) if mask>>j&1]
