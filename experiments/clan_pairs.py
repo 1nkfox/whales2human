@@ -28,9 +28,10 @@ class Test(NamedTuple):
     cells: tuple
     kept: D
     swapped: D
+    midpoint: D
 
 
-def load(path):
+def load(path, coarse=False):
     if sha256(path.read_bytes()).hexdigest() != SOURCE:
         raise ValueError('Use S02 version 2, original bytes')
     cells, counts, seen, years = defaultdict(list), Counter(), set(), {}
@@ -42,7 +43,7 @@ def load(path):
                 continue
             day = date.fromisoformat(r['date'])
             year, clan, n = day.year, r['clan_name'], int(r['nclicks'])
-            if clan in ('', '#N/A') or r['coda_type'] in ('', '#N/A'):
+            if clan in ('', '#N/A') or (not coarse and r['coda_type'] in ('', '#N/A')):
                 counts['unclassified'] += 1
                 continue
             if n < 4:
@@ -52,12 +53,20 @@ def load(path):
             if any(not x.is_finite() or x <= 0 for x in gaps):
                 counts['gaps'] += 1
                 continue
+            if coarse:
+                if gaps.count(max(gaps)) > 1:
+                    counts['tied peak'] += 1
+                    continue
+                label = str(1 + gaps.index(max(gaps)))
+            else:
+                label = r['coda_type']
             group = r['grpvar']
-            assert years.setdefault(group, year) == year
+            if years.setdefault(group, year) != year:
+                raise ValueError('A repertoire crosses years')
             repeat = (day, gaps) in seen
             seen.add((day, gaps))
             counts['repeat' if repeat else 'retained'] += 1
-            key = (r['loc'], year, clan, r['coda_type'], n)
+            key = (r['loc'], year, clan, label, n)
             total = sum(gaps)
             cells[key].append(Call(i, day, group, tuple(x/total for x in gaps), repeat))
     print(dict(counts), 'areas', len({k[0] for k in cells}), 'cells', len(cells))
@@ -80,7 +89,7 @@ def tests(cells, mode):
         dates = defaultdict(list)
         for r in rows:
             dates[r.day].append(r.shape)
-        if len(rows) < 2 or (mode == 'two-days' and len(dates) < 2):
+        if len(rows) < 2 or (mode in ('two-days', 'different-days') and len(dates) < 2):
             continue
         sources[key] = rows
         profiles[key] = center([center(v) for v in dates.values()])
@@ -92,12 +101,15 @@ def tests(cells, mode):
     out = []
     for (a, b, kind, n), entries in sorted(by_pair.items()):
         for (u, site, i, j), (v, other, k, m) in combinations(sorted(entries), 2):
-            if u == v or (site != other) != (mode == 'different'):
+            if u == v or (site != other) != mode.startswith('different'):
                 continue
             x, y, p, q = (profiles[h] for h in (i, j, k, m))
             kept = (loss(x, p) + loss(y, q))/2
             swapped = (loss(x, q) + loss(y, p))/2
-            out.append(Test((u, v, site, other), (a, b), (kind, n), (i, j, k, m), kept, swapped))
+            mid = center([x, y])
+            pooled = (loss(mid, p) + loss(mid, q))/2
+            out.append(Test((u, v, site, other), (a, b), (kind, n), (i, j, k, m),
+                            kept, swapped, pooled))
     return out, sources
 
 
@@ -105,7 +117,7 @@ def average(group):
     # The caller pools one area/year pair at a time before the final mean.
     by_clans = defaultdict(list)
     for t in group:
-        by_clans[t.clans].append((t.kept, t.swapped))
+        by_clans[t.clans].append((t.kept, t.swapped, t.midpoint))
     return center([center(values) for values in by_clans.values()])
 
 
@@ -115,15 +127,16 @@ def aggregate(tests, show=False):
         blocks[t.batch].append(t)
     values = []
     for key, group in sorted(blocks.items()):
-        a, b = average(group)
-        values.append((a, b))
+        a, b, c = average(group)
+        values.append((a, b, c))
         if show:
             print('block', *key, 'tests', len(group), 'clan pairs', len({t.clans for t in group}),
-                  'kept/swapped', float(a), float(b))
+                  'kept/swapped/midpoint', float(a), float(b), float(c))
     if values:
-        a, b = center(values)
-        print('tests', len(tests), 'blocks', len(values), 'won', sum(x < y for x, y in values),
-              'kept/swapped', float(a), float(b), 'gain %', float(100*(b-a)/b) if b else None)
+        a, b, c = center(values)
+        print('tests', len(tests), 'blocks', len(values), 'won', sum(x < y for x, y, _ in values),
+              'kept/swapped/midpoint', float(a), float(b), float(c),
+              'gains %', *[float(100*(z-a)/z) if z else None for z in (b, c)])
     else:
         print('no comparisons')
 
@@ -140,13 +153,22 @@ def run(cells, mode, details):
           sum(t.kept > t.swapped for t in tests_run))
     if details:
         for t in tests_run:
-            print('test', mode, *t.batch, *t.clans, *t.label, float(t.kept), float(t.swapped),
+            print('test', mode, *t.batch, *t.clans, *t.label,
+                  float(t.kept), float(t.swapped), float(t.midpoint),
                   *[','.join(str(c.line) for c in sources[k]) for k in t.cells])
     aggregate(tests_run, True)
-    if mode == 'primary':
+    if mode == 'different':
+        print('outside GAL', end=' ')
+        aggregate([t for t in tests_run if 'GAL' not in t.batch[2:]])
+    if mode in ('primary', 'different'):
         for year in sorted({y for t in tests_run for y in t.batch[:2]}):
             print('without', year, end=' ')
             aggregate([t for t in tests_run if year not in t.batch[:2]])
+    if mode == 'primary':
+        blocks = sorted({t.batch[:2] for t in tests_run})
+        disjoint = [g for size in range(1, len(blocks)+1) for g in combinations(blocks, size)
+                    if len({year for pair in g for year in pair}) == 2*size]
+        print('max disjoint', max(disjoint, key=len))
         for clan in sorted({c for t in tests_run for c in t.clans}):
             print('without', clan, end=' ')
             aggregate([t for t in tests_run if clan not in t.clans])
@@ -158,5 +180,6 @@ if __name__ == '__main__':
     parser.add_argument('--details', action='store_true')
     args = parser.parse_args()
     cells = load(args.pacific)
-    for mode in ('primary', 'two-days', 'all', 'different'):
+    for mode in ('primary', 'two-days', 'all', 'different', 'different-days'):
         run(cells, mode, args.details)
+    run(load(args.pacific, coarse=True), 'coarse', args.details)
