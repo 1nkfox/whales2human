@@ -510,7 +510,7 @@ def step1(data, tags, plan, hour=False):
 
 
 def diagnostics(data, tags):
-    """Prints the step-1 facts the result page uses beyond --step1: an offset scan of every pair, the anchor travel
+    """Added after the F04 test, following a review before merging. Prints the step-1 facts the result page uses beyond --step1: an offset scan of every pair, the anchor travel
     times, depth differences and third-whale bound on built pairs, and the rows left unpaired by the table check."""
     print("-- offset scan: rows with the same click count (>= 4) and every gap within 1 ms, at any offset")
     for date, A, B in DEV + F04:

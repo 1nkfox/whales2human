@@ -99,7 +99,7 @@ The F04 reply test on sw091a/b is run next, once, with both implementations. It 
 
 Added on 21 December 2026 after a review before merging. The opening note says these readings were written before any call was matched across tags. That holds for this run's own code. Cross-tag offsets and double credits on these pairs were already on record, though, and known to the runner:
 
-- **Our #208 note** (21 December, 00:06 UTC) reported two cross-tag duplicate sets from #343's duplicate search:
+- **Our [#208 note](https://github.com/DenisSergeevitch/whales2human/pull/208#issuecomment-7897247746)** (21 December, 00:06 UTC) reported two cross-tag duplicate sets from #343's duplicate search:
   - 37 wearer rows credited on both sw119a and sw119b, at an offset of −1,870.2 s;
   - 8 such rows on sw090a/b, at −1,449.8 s.
 - **[T-244](../theories/failed/vowel-move.md)**, merged, aligned 090a/090b at −1,449.715 s with 176 matches.
