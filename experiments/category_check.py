@@ -67,6 +67,7 @@ def check(rows):
     assert (len(panels), cases, n) == (87, 1741, 92373)
     assert best[3] == (Fraction(1647, 5980), ((2, 1), (4, 6)), (1, 6))
     print(json.dumps(dict(designs=len(panels), totals=cases, assignments=n,
+                          age_counts=[sum(x['age'] == j for x in rows) for j in range(5)],
                           power={k:str(v[0]) for k,v in best.items()})))
 
 

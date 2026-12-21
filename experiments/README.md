@@ -4232,4 +4232,4 @@ depth separations. No manual steps.
 
 ## T02 · Two tagged whales and a spectral category
 
-[Support and replay](category-return.md) · [Plan](category-return-plan.md) · [Schedule check](category-return-spacing.md). Even the best spacing of the recorded calls allows five one-use pairs matched on direction, timing type and the second whale's recent activity. No response was scored.
+[Support and replay](category-return.md) · [Plan](category-return-plan.md) · [Schedule check](category-return-spacing.md). With more than 34 s between decisions per second tag, the best schedule allows five one-use pairs matched on direction, timing type and the second whale's recent activity. No response was scored.

@@ -2,7 +2,7 @@
 
 [T02 · Shared rhythm](../theories/current/shared-rhythm.md) · exploratory design check · @ZabelinK with OpenAI Codex · 21 December 2026
 
-**Out of 116 calls marked on two recorders, the best permitted schedule allows five matched pairs.** Choosing the earliest calls allows three. Even if every pair has a different outcome, a one-sided test at 5% size has at most **28.48% power** for threefold conditional odds. A second test that can use groups of unequal sizes reaches at most **27.54%** under its own conditioning rule.
+**Out of 116 calls marked on two recorders, the best schedule with more than 34 seconds between decisions per B device allows five matched pairs.** Choosing the earliest calls allows three. Even if every pair has a different outcome, a one-sided test at 5% size has at most **28.48% power** for threefold conditional odds. A second test that can use groups of unequal sizes reaches at most **27.54%** under its own conditioning rule.
 
 This fails the [planned 80% target](category-return-plan.md). **We stopped before counting responses.** We learned which comparisons the recordings could support. Whether a sound category predicts another whale's next call remains open.
 
@@ -10,7 +10,7 @@ This fails the [planned 80% target](category-return-plan.md). **We stopped befor
 
 A and B each carry a tag. Take a series credited to A and also marked as nonfocal on B. Its manual [S58B spectral category](../SOURCES.md#s58b-spectral-labels) on A is *a* or *i*. At t, 400 ms after its last marked click **on B's device**, ask whether B will have a marked wearer start in (t,t+4 s]. The hypothesis favors *i*. Any such B start would count even if another voice intervened. A's second detection itself is never a B response. The categories are offline labels. We cannot place the end of the series or assign the source independently in real time.
 
-Use [#620](https://github.com/DenisSergeevitch/whales2human/pull/620)'s four already studied dates. Keep one use of each cue. Compare only within the same directed pair, the same S19A timing type on A and the same class of time since the latest B wearer onset at or before t. The age classes in seconds are [0,2], (2,4], (4,8], (8,30] and none in 30 s. The last class covers 68 of the 116 calls. Rhythm, B's own activity and tag placement can otherwise predict the next entry.
+Use [#620](https://github.com/DenisSergeevitch/whales2human/pull/620)'s four already studied dates. Keep one use of each cue. Compare only within the same directed pair, the same S19A timing type on A and the same class of time since the latest B wearer onset at or before t. The age classes in seconds are [0,2], (2,4], (4,8], (8,30] and none in 30 s. The respective counts are 29, 3, 6, 10 and 68. Rhythm, B's own activity and tag placement can otherwise predict the next entry.
 
 For the primary comparison leave **strictly more than 34 seconds** between retained t values on the same B device. This keeps the 30 s histories and four-second evaluation windows separate. It does not make encounters independent or separate opposite directions on different devices. Also examine shorter spacings and no spacing.
 
@@ -90,6 +90,6 @@ done
 python3 -I -B experiments/category_check.py "$D"
 ```
 
-Expect one source object with equal decimal and float membership, then 16 support, 12 spacing and 15 power lines, apart from test messages. The final check prints the four date rows above, identified by day of year, and the direct verification. Codex wrote the scripts and report for @ZabelinK. Additional checks included a separate integer-time replay of age and spacing, a separate subset optimizer and an independent power calculation on aggregate counts.
+Expect one source object with equal decimal and float membership, then 16 support, 12 spacing and 15 power lines, apart from test messages. The final check prints the four date rows above, identified by day of year, and the direct verification with B age counts. Codex wrote the scripts and report for @ZabelinK. Additional checks included a separate integer-time replay of age and spacing, a separate subset optimizer and an independent power calculation on aggregate counts.
 
 More independent paired deployments with both categories in comparable rhythms and recipient histories would change the design. The number of useful contrasts matters more here than simply collecting more calls in the busiest exchange.
