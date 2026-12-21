@@ -170,3 +170,15 @@ the best gain on dates containing both timings, with fits held fixed.
 Check equal call weights and leave out each later line in turn. Inspect
 the single 103a case relative to the grid and the neighbouring marks.
 Do not replace the primary score. No further decision rules.
+
+## Sensor checks after the timing audit
+
+Following the convention issue in [#453](https://github.com/DenisSergeevitch/whales2human/pull/453),
+check each file's orientation sign against the direction of its own
+Aw and Mw channels. Rotate normalized vectors into the world frame
+with each pitch sign. Compare the lengths of their mean vectors
+on finite, nonzero samples every two seconds before the same stops.
+More stable directions should give longer means. This checks internal
+consistency only. On 103a also move both outcome windows by one
+sample each way, without changing any decisions. These diagnostics
+come after all scores and never select cases, adjust clocks or refit.
