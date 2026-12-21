@@ -47,12 +47,13 @@ hearing or meaning claimed.
 | Historical 2005–2012 | 4/11 | 4/7 vs 1.00 | +3.00 | +0.429 | [0.00, +7.00] | robust |
 | Pacific (descriptive) | 9/24 | 5/19 vs 4.00 | +1.00 | +0.053 | [−2.00, +4.00] | not robust |
 
-### Excluding birth is decisive
+### Birth-exclusion counts
 
 Caribbean excluding birth: matched 38/78 vs 10.33 (O−E **+27.67**), bootstrap 95% CI
 **[+7.83, +57.83]** excludes 0, stays **+13.50** after removing the largest date
-(Dominica 2015-03-02), 8 dates up / 1 down. The advantage is spread across Dominica
-dev, May and historical 2005–2012 — not concentrated in the birth encounter.
+(Dominica 2015-03-02), 8 dates up / 1 down. The excluding-birth total is not
+confined to the birth encounter. It includes Dominica development, May and
+historical 2005–2012. May itself remains inconclusive.
 
 ### Two observed annotation estimates
 
