@@ -215,3 +215,57 @@ scores were known. Preserve the original decisions and every case.
 gave savings −.012381, −.010786 and +.025440 after removing 061b.
 The case and exclusion lines matched the frozen replay exactly.
 [Retire this update](../theories/failed/clan-pause.md).
+
+## Follow-up · a change between calls
+
+[Prior result](https://github.com/Waland2/whales2human/commit/76d47fa971690272d7ba14b38bfca78f12dedb1a).
+The EC2 day barely changed direction within calls. Does moving away
+from the local repertoire **between** calls forecast greater movement
+by B? All 869 outcomes have been seen. This is an exploratory challenge
+on the same material, with no new settings chosen on spent dates.
+I checked recording, role and unit metadata before writing this plan.
+
+1. Audit [S82R](../SOURCES.md#s82r-recording-identifiers) against S01
+   for additional EC2 speakers and times. Check the 135 vs 134 rows
+   on 103a. Do not infer timing from workbook order. Separately test
+   the fixed p on [S28V](../SOURCES.md#s28v-caribbean-repertoires)
+   FULL, 2019–20 FVUnit K (EC2) and A, J, N (EC1) per
+   [S358G](../SOURCES.md#s358g-unit-labels). Exclude each target
+   unit and all its dates from the historical reference as before.
+   Report error at three and four clicks per unit. Require lower
+   fourth-click error for both clan averages to claim transfer of
+   the acoustic improvement. These rows provide no new movement test.
+2. At each retained A4, take the immediately preceding start with the
+   same S19A Whale number in the same tag and section. Require a
+   unique prior start in the preceding 12 s measured from A4, meaning
+   the **latest** must be untied. Never skip a bad predecessor.
+   Require its fourth click before A starts, no further marks from it
+   through A4 overlapping A and the same opening screen as for A
+   (no spacing or sensor requirement for that earlier call).
+   This is a local role, with no guarantee of one animal across calls.
+3. Let d = previous p4 − current p4. A decrease predicts higher log
+   activity two to four seconds after A4. Refit H on eligible pairs
+   with previous log gaps, previous p4, age of the prior start at A4
+   and Euclidean distance between the two log-gap vectors. This gives
+   ordinary changes in tempo and rhythm a chance to explain movement.
+   Compare H + ln(1.25) d against H, the reverse, Repeat and the same
+   correction using 0.5 in place of previous p4. Show literal crossings
+   from ≥0.5 to <0.5 and back separately. Neither crossing establishes
+   switching clans, unfamiliarity or what a listener perceives.
+4. Keep the original splits, loss, support floors, ≥1% threshold,
+   majority, deletion, bootstrap and failure rules. Require both signs
+   per panel and improvement over the 0.5 rival for a candidate too.
+   Rotate d within **section and local role**, 999 draws including
+   zero shifts, seed 8101, same tail rule. Report movable cases.
+   Hold predictions fixed for cases without movement already trending
+   in the predicted direction. Check the largest training day by
+   exclusion and refitting, and look for second-tag links for both
+   openings. Treat sparse crossings and EC2 as descriptive. No rescue
+   by tuning a cutoff, direction or strength.
+
+Run `python -I experiments/clan_change.py D --details` for early dates.
+Freeze before adding `--all` for the two replays. Include prior and
+current row numbers, exclusions, predicted and observed scores and
+every miss. Recount directly from the source tables and sensor data.
+Run the workbook check with `python -I experiments/clan_coverage.py D`.
+Keep these tests separate from the original outcome and decision.
