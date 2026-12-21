@@ -164,6 +164,16 @@ The unchanged model was frozen again and scored on the independent S04 May 2018 
   - 31 of 36 measurable cue→start pairs come from two directions (> 4 µs apart); at most 6 of 37 could be one source, and same-whale drift could add about 2, against an excess of about 22.
   - Two directions in 29 of 34 measured overlapping pairs, including all 13 measured pairs that start within 0.2 s. This rules out, in this block, a coda annotated twice, an echo or one train split across rows.
   - Limits: one tag, one date, about 2 h. The delay is partly frequency-dependent, so 7 pair classes change with the estimator (the six-estimator consensus still gives 22 vs 8.39). It cannot say which coda is the wearer's, or who heard whom.
+- **Local co-activity control** ([@abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/737), [plans, code and replay](https://github.com/abarsegov/whales2human/blob/13f97a9e5102095db839a7379ce22770f7001570/experiments/local-cue-results.md)). Keeping the wearer fixed and rotating all other starts together within each two-second block (two grid offsets), the 0.2 to under 1 s earlier-onset excess is partly explained by shared local activity:
+
+  | Sample | Observed excess, points | Expected on the two grids | Remaining |
+  |---|---:|---:|---:|
+  | S19A, 959 returns | 8.74 | 5.49 / 6.03 | 3.24 / 2.71 |
+  | Without sw061b, 581 | 6.49 | 4.55 / 4.94 | 1.94 / 1.55 |
+  | May, 248 | 9.97 | 4.23 / 3.07 | 5.74 / 6.90 |
+
+  - Both pooled sets exceed both conditional 97.5th percentiles, but May 23 alone and S19A without sw061b miss both. Under the least favourable grid alignment per tag, the pooled residual stays positive (+0.95 points in S19A, +2.72 in May), but it can reverse on May 23 and without sw061b, failing the stronger stability check.
+  - A matched audio control ([#908](https://github.com/DenisSergeevitch/whales2human/pull/908#issuecomment-7917486445)) found lower detector sensitivity after a return. The before/after contrast cannot say who reacted to whom.
 
 ## What this does and does not show
 
