@@ -89,10 +89,14 @@ make strokes earlier is classified "fails". A synthetic set in which
 they make strokes later is classified "supported".
 
 **Later dates** (already spent, scored once with the development fit,
-not part of the verdict): mean gain +0.000484, positive on 1 of 6 dates,
-risk difference +0.011. The only positive date is 2016-04-24 (`sw115b`):
+not part of the verdict): mean gain +0.000349, positive on 1 of 7 dates,
+risk difference +0.004. The only positive date is 2016-04-24 (`sw115b`):
 3/7 cues delayed against 15/128 controls. Its tag has only 128 eligible
-control moments. The other five later dates had 0 delays in 24 cues.
+control moments. 2016-04-12 (`sw103a`) had 1 delay in 16 cues against
+79/1,091 controls (gain −0.000459). The other five later dates had 0
+delays in 24 cues. *Earlier version* (without `sw103a`): mean gain
++0.000484, positive on 1 of 6 dates, risk difference +0.011. See
+[adding sw103a](#correction-adding-sw103a-to-the-later-dates).
 
 ### Counterexamples and the dominant date
 
@@ -135,15 +139,25 @@ None of these was followed by a delayed stroke.
 
 Cue candidates: 2,510 (2,353 non-wearer rows plus all 157 rows of
 `sw133b`, which has no `Focal` value) = **122 retained** + 157 no wearer
-label + 87 no sensor file (`sw103a`) + 12 cue end unknown (more than 40
-clicks) + 2 sensor gap + 1,090 shallow + 165 no rhythm + 477 irregular
-rhythm + 50 weak rhythm + 20 rhythm already interrupted + 59 wearer
+label + 12 cue end unknown (more than 40
+clicks) + 2 sensor gap + 1,095 shallow + 168 no rhythm + 510 irregular
+rhythm + 52 weak rhythm + 21 rhythm already interrupted + 67 wearer
 calling + 13 another coda's end unknown + 88 duplicate in history + 10
-duplicate in target + 158 spacing (another retained cue within 10 s).
-Control candidates: 67,837 grid moments = **20,012 retained** + 75 sensor
-gap + 28,867 shallow + 2,027 no rhythm + 15,177 irregular + 920 weak + 389
-already interrupted + 28 wearer calling + 299 coda nearby + 1 coda end
-unknown + 24 duplicate in history + 18 duplicate in target.
+duplicate in target + 177 spacing (another retained cue within 10 s).
+Control candidates: 72,307 grid moments = **21,103 retained** + 78 sensor
+gap + 31,564 shallow + 2,099 no rhythm + 15,709 irregular + 943 weak + 415
+already interrupted + 29 wearer calling + 324 coda nearby + 1 coda end
+unknown + 24 duplicate in history + 18 duplicate in target. The 7
+development dates hold 91 cues and 12,890 controls; all other retained
+rows are on later dates.
+
+*Earlier version* (before `sw103a` was added): 122 retained cues, with
+87 no sensor file (`sw103a`), 1,090 shallow, 165 no rhythm, 477
+irregular, 50 weak, 20 already interrupted, 59 wearer calling and 158
+spacing; 67,837 control moments = 20,012 retained + 75 sensor gap +
+28,867 shallow + 2,027 no rhythm + 15,177 irregular + 920 weak + 389
+already interrupted + 28 wearer calling + 299 coda nearby + the same
+remaining counts.
 
 **Cross-view duplicates.** 457 rows are flagged: a wearer coda that
 appears on another tag of the same date, with the same click count and
@@ -176,7 +190,8 @@ written from the plan without importing the scorer. It has its own CSV
 reader, its own direct-form filter loop with the same Butterworth
 coefficients, its own crossing search and medians, and a plain-Python
 Newton solver for the same penalized logistic loss. It rebuilt all
-20,134 cases with identical labels. Features agree to 5e-10. Every fold
+21,241 cases with identical labels (20,134 before `sw103a` was added).
+Features agree to 1e-9, the last printed digit. Every fold
 gain, the dominant-date refit, the later-date scores and both risk
 differences agree to nine printed decimals. It does not repeat the
 random bootstrap and permutation.
@@ -188,6 +203,42 @@ after it, as the plan requires, and 8 labels differed. Both programs now
 use exact fractions for the period, forecast and outcome edge. The
 verdict did not change. The mean gain moved from +0.0000366 to +0.0000367
 and the permutation p from 0.052 to 0.053.
+
+## Correction: adding sw103a to the later dates
+
+The plan excluded `sw103a` (2016-04-12) only because its sensor file was
+not in our input set. In review, @vezmenov
+([#426](https://github.com/DenisSergeevitch/whales2human/pull/426))
+pointed out that [S06](../../SOURCES.md#s06-depth-and-posture) v2
+`sw16_103aprh10.mat` is in the archive and matches the hash already
+pinned in the main [manifest](../../experiments/inputs.sha256). We
+verified the hash and added the file to
+[stroke-pause.sha256](../../experiments/stroke-pause.sha256). No rule
+changed. Adding the file is a deviation from the plan's input list. The
+plan itself is unchanged. 2016-04-12 is a spent later date, so this
+changes only the labelled secondary.
+
+- **Recount (both scripts, independently).** 87 non-wearer candidates:
+  16 retained, 33 irregular rhythm, 19 spacing, 8 wearer calling, 5
+  shallow, 3 no rhythm, 2 weak rhythm, 1 rhythm already interrupted. 4,470
+  grid moments, 1,091 retained. **1/16 cues delayed vs 79/1,091 controls
+  (7.2%)**, held-out Brier gain −0.000459. This matches the reviewer's
+  independent count.
+- **The single delay** is S19A file line 3165 at 8,281.82 s on the tag
+  clock, depth 325.6 m, descending 1.36 m/s, period 7.5 s, forecast
+  deadline 8,287.45 s, next mark 8,289.4 s.
+- **Descent breakdown (descriptive, post hoc).** Twelve of the 16 cues came
+  while the listener was descending faster than 0.3 m/s. 1 of these 12 was
+  delayed, against 40/389 (10.3%) descending controls on this tag. None
+  were level (controls 11/297). 0 of 4 ascending cues were delayed
+  (controls 28/405). This spent date gives the proposed descending-or-level
+  restriction no support. It is not a test of that restriction. All later
+  dates together: descending 4/41 cues vs 223/3,492 controls, ascending
+  0/6 vs 242/2,852 (earlier version 3/29 vs 183/3,103 and 0/2 vs 214/2,447).
+- **Primary verdict unchanged.** 2016-04-12 is not a development date.
+  Every development count, fold gain, permutation p, placebo and
+  annotated-span number is identical to the earlier run. The verdict stays
+  **inconclusive**.
 
 ## Next test
 
