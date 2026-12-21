@@ -70,3 +70,24 @@ Replay with Python 3.11+, numpy, soundfile and xlrd.
 Run `python3 -I experiments/fifth_spectrum.py S04` with the flat
 directory of seven FLACs and seven XLS files. Independently recount
 links and recompute the ranking with a second implementation.
+
+## One substitution after scoring
+
+[#517](https://github.com/DenisSergeevitch/whales2human/pull/517).
+[Original plan](https://github.com/weals-theater/whales2human/blob/d13a05dd06574c6ed8aa02f35414ed147a0ee400/experiments/fifth-spectrum-plan.md).
+Only 15/19 qualifies (10 links). Change scored 49/90 and ranked the
+disputed row last. 16/21 had only three complete scored links. Do not
+change eligibility, pulse index, support floor or the initial verdict.
+
+Does the independent timing proposal in
+[#485](https://github.com/DenisSergeevitch/whales2human/pull/485)
+resolve the worst rank? In a copy of the ten-link analysis, replace
+only B19 row 11 fifth center by zero-based sample 8,113,520. Keep
+the original peak search and all other marks and candidates fixed.
+If signal checks fail, abstain. Report the rank of B11 for A12, the
+number of A queries with correct top choice and all three rank scores
+before and after. To resolve the ranking error the correct B must come
+first for this A, even if the measure improves short of that. One
+retrospective diagnostic only. The alternative was suggested from the
+same encounter and the primary measurement already failed. Neither
+rank can adjudicate the physical path on its own.
