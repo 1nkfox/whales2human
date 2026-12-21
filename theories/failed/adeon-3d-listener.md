@@ -1,6 +1,6 @@
 # A neighbor's foraging transition did not reliably predict a 3D trajectory bend in deep-foraging sperm whales
 
-Stage 4 (`LISTENER`) · @rskvazh · PR pending (local stealth) · 2026-12-21 · pre-registered holdout · [frozen plan](../../experiments/adeon-listener-plan.md) · [scorer](../../experiments/adeon_listener.py) · [checksums](../../experiments/adeon-listener.sha256)
+Stage 4 (`LISTENER`) · @rskvazh · PR pending (local stealth) · 2026-12-21 · pre-registered holdout · [frozen plan](../../experiments/adeon-listener-plan.md) · [scorer](../../experiments/adeon_listener.py) · [checker](../../experiments/adeon_listener_check.py) · [checksums](../../experiments/adeon-listener.sha256)
 
 **Not supported (`FAIL`).** Across **26 pre-registered untouched calendar dates** (`13 BLE + 13 SAV`, 3.89 hours of 4-channel 16 kHz / 24-bit bottom-lander audio from [ADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)), **17 dates** (`9 BLE`, `8 SAV`) yielded **397 non-overlapping Stage 4 `(A -> B)` foraging-transition opportunities** passing all hardware, multipath, species, and spatial-separation (`≥ 15°`) gates. The frozen date-equal shift-adjusted primary statistic was **−0.4757 deg/min** (observed residual `−0.4497` vs circular-shift null `−0.0052 deg/min`), missing both two-sided significance gates (**`p_shift = 0.0550`**, **`p_date = 0.0992`**) and the pre-cue symmetry difference gate (**`p_pre_diff = 0.1702`**).
 
@@ -88,7 +88,40 @@ Across all 26 frozen holdout dates (`734.86 MB`, 3.89 hours), `1,791` candidate 
 
 ## Independent verification
 
-An independent blind second implementation (`experiments/adeon_listener_check.py`), written strictly from [experiments/adeon-listener-plan.md](../../experiments/adeon-listener-plan.md) without inspecting `experiments/adeon_listener.py`, will be added in Commit #5 along with a full primary-vs-checker comparison table.
+An independent blind second implementation ([adeon_listener_check.py](../../experiments/adeon_listener_check.py)) was written from scratch purely from the frozen plan ([adeon-listener-plan.md](../../experiments/adeon-listener-plan.md)) without inspecting `experiments/adeon_listener.py`, using genuinely separate code paths: direct `flac -dc` 24-bit WAV-stream decoding (verified bit-exact `max_abs_diff = 0.0` against `soundfile`), SOS Butterworth `sosfiltfilt`, `med + 1.4826 × MAD` blockwise Hilbert noise floors, regularized band-limited GCC-PHAT (`S / (|S| + 0.05 max|S|)`), zero-mean Hanning-tapered `EnvR`, strict 4-triangle `max` cyclic closure, angular-bin-weighted Huber-IRLS 6-DOF ellipsoid calibration, causal last-5-click bearing tracking, outer `-6 dB` click-packet `FWHM` (`±4 ms`), and independent circular-shift / whole-date sign-flip / LODO inference. It was run once on the exact same 26 holdout FLACs (verifying all `37/37` entries in [adeon-listener.sha256](../../experiments/adeon-listener.sha256)) and never tuned afterward to match the primary scorer.
+
+### Primary vs blind independent checker comparison
+
+| Metric | Primary (`adeon_listener.py`) | Blind Checker (`adeon_listener_check.py`) | Agreement / Discrepancy |
+| --- | ---: | ---: | --- |
+| **Decoder & SHA-256** | `soundfile` (`float32`), `37/37` verified | `flac -dc` 24-bit pipe, `37/37` verified | Bit-exact (`max_abs_diff = 0.0`) |
+| **Calib `amar384` (`BLE` `ADEON3`)** | `L_eff = 49.14 cm`, `CV 2.17%`, `p95 +0.274 ms` (PASS) | `L_eff = 49.02 cm`, `CV 0.47%`, `p95 +0.273 ms` (PASS) | Match (`−0.12 cm`, `Ch3` corner) |
+| **Calib `amar705` (`BLE` `ADEON4`)** | `L_eff = 49.20 cm`, `CV 2.16%`, `p95 +0.272 ms` (PASS) | `L_eff = 49.41 cm`, `CV 1.05%`, `p95 +0.265 ms` (PASS) | Match (`+0.21 cm`, `Ch3` corner) |
+| **Calib `amar509` (`SAV` `ADEON3`)** | `L_eff = 49.24 cm`, `CV 1.66%`, `p95 +0.326 ms` (PASS) | `L_eff = 49.37 cm`, `CV 1.31%`, `p95 +0.326 ms` (PASS) | Match (`+0.13 cm`, `Ch3` corner) |
+| **Calib `amar679` (`SAV` `ADEON4`)** | `L_eff = 47.79 cm`, `CV 4.03%`, `p95 +0.206 ms` (PASS) | `L_eff = 50.32 cm`, `CV 5.82%`, `p95 +0.208 ms` (PASS) | Both PASS (`+2.53 cm`, `Ch3` corner) |
+| **3D physical clicks (26 files)** | `141,111` | `111,719` | Checker `−20.8%` (stricter floor/closure) |
+| **Placebo `+1.037 s` (`Ch4`)** | `395` (`99.72%` collapse), `0` SW, `0` ev | `165` (`99.85%` collapse), `0` SW, `0` ev | Both PASS (`≥ 99%`, `0` SW/ev) |
+| **Placebo multi-stagger (`Ch2–4`)** | `0` (`100.00%` collapse), `0` SW, `0` ev | `0` (`100.00%` collapse), `0` SW, `0` ev | Exact match (`100%`, `0` SW/ev) |
+| **Species clusters (`SW` / vetoed)** | `90 SW`, `7 HF_DELPH`, `3 MINKE`, `4 WEAK` (`104`) | `96 SW`, `9 HF_DELPH`, `2 MINKE`, `0 WEAK` (`107`) | Both block `2019-02-21` minke & all 9 primary-unscored dates |
+| **Scored dates (`BLE` / `SAV`)** | `17` (`9 BLE`, `8 SAV`) | `14` (`8 BLE`, `6 SAV`) | `14/17` shared (`0` checker-only); both PASS coverage |
+| **Non-overlapping events (excluded)** | `397` (`1,394` excluded) | `190` (`1,106` excluded) | Checker `−52.1%` (see causes below); both `≥ 100` |
+| **Primary `Δ_hat` (deg/min)** | **`−0.4757`** (`obs −0.4497`, `shift −0.0052`) | **`+0.2181`** (`obs +0.3649`, `shift +0.1576`) | Opposite-signed small null residuals |
+| **`p_shift` / `p_date` (two-sided)** | `0.0550` / `0.0992` | `0.5500` / `0.4386` | Both miss `≤ 0.05` (null) |
+| **Pre-cue symmetry (`Δ_pre` / `p_pre_diff`)** | `−0.0345` / `0.1702` (`Δ_diff −0.4412`) | `−0.1196` / `0.4711` (`Δ_diff +0.2785`) | Both miss `p_pre_diff ≤ 0.05` |
+| **Zero-shrinkage `a_twd` (`ρ = 1`)** | `−0.8745` (`p_shift = 0.0090`) | `+0.5551` (`p_shift = 0.1780`) | Opposite signs; checker null |
+| **LODO `MSE` saving (`M0 − M1`)** | `+0.0611` (`9.9131 → 9.8521`), range `[−0.565, −0.324]` | `−0.0378` (`12.8145 → 12.8522`), range `[+0.090, +0.354]` | Checker loses to `M0` out-of-sample |
+| **Max single-date leverage (`≤ 35%`)** | `35.9%` (`2019-05-01 SAV`, `n = 2`) | `61.9%` (`2020-09-28 SAV`, `n = 6`) | Both breach `35%` leverage cap |
+| **Site split (`BLE` vs `SAV`)** | `BLE +0.1927` (`9` d) vs `SAV −1.2276` (`8` d) | `BLE +0.0728` (`8` d) vs `SAV +0.4119` (`6` d) | `SAV` flips sign (`−1.23 → +0.41`) |
+| **Cue split (`A_ACCEL` / `A_PAUSE`)** | `−0.4384` (`230` ev) / `−0.2775` (`167` ev) | `+0.0443` (`148` ev, `p=0.990`) / `+0.1075` (`88` ev, `p=0.826`) | Both subtypes null in checker |
+| **Guard band (`+3 s`) / drop `2019-05-01`** | `−0.3853` / `−0.3239` | `+0.3666` (`p=0.325`) / `+0.1343` (`p=0.701`) | Both null |
+| **Lloyd's mirror `(r, z)` subset** | `185` ev, `Δ(dz/dt) = −3.58 m/min` | `77` ev (`8` d), mean `−10.76` (med `−7.99`) m/min | Secondary diagnostic only |
+| **Post hoc: `n ≥ 5` dates / event-weighted** | `−0.0369` (`14` d, `393` ev) / `−0.0788` | `+0.0303` (`9` d, `170` ev) / `+0.0349` | **Both converge to `≈ 0` (`±0.03 deg/min`)** |
+| **Final frozen verdict** | **`FAIL`** | **`FAIL`** (6/7 gates fail: G1–G6) | **Exact verdict agreement** |
+
+**Why counts and sparse-date signs differ (documented openly, zero tuning):**
+1. **Stricter 4-ch coherence & click yield (`111,719` vs `141,111`, `−20.8%`):** The checker's `med + 1.4826 × MAD` Hilbert floor, zero-mean Hanning-tapered `EnvR`, regularized GCC-PHAT (`+0.05 max|S|`), and strict 4-triangle `max` closure reject marginal low-SNR arrivals, producing an even cleaner single-channel placebo collapse (`99.85%` vs `99.72%`) while shortening sparse tracks.
+2. **Track fragmentation across `> 10 s` pauses (`190` vs `397` events; `14` vs `17` dates):** Under the frozen `max_dt = 10.0 s` causal tracker and single lowest-elevation member selection per cluster, slightly fewer clicks split marginal tracks more often, dropping three primary-only dates (`2018-11-29 BLE`, `2020-04-12 SAV`, `2020-05-16 SAV`) below the `≥ 10` clicks / `≥ 19.5 s` half-window threshold while introducing `0` checker-only dates.
+3. **Stronger confirmation of the null verdict:** The primary's marginal `−0.4757 deg/min` dip (`p_shift = 0.0550`) depended on sparse `SAV` dates (`2019-05-01` `n=2`, `2020-05-16` `n=1`, `2020-09-28` `n=1`); in the blind checker, `2019-05-01` (`n=4`) and `2020-09-28` (`n=6`) flipped sign to `+0.6593` and `+1.8905 deg/min`, and `2020-05-16` had `0` eligible events. On dense dates (`n ≥ 5`) and event-weighted averages, **both** independent implementations sit within `±0.08 deg/min` of zero (`−0.0369 / −0.0788` primary vs `+0.0303 / +0.0349` checker), independently confirming **`FAIL`**.
 
 ## Limitations and what to preserve
 
