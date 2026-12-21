@@ -40,6 +40,16 @@ Earlier swimming speed predicted the development trips just as well (43/45). The
 - The within-tag exchange p is reported but does not decide, because tags with only one tempo give it no power.
 - **Rival (reported, not decisive).** Among events that are *not* descending at the call, report away after fast against after slower. If fast still predicts away there, the movement explanation is weakened. If no such fast events exist, the rival cannot be addressed.
 
+## Amendments before scoring the later dates (fixed on development tags only)
+
+The scorer was first run with `--dev` on the twelve development tags, using W02's release flags. Its selections were compared with `experiments/dive-events.csv`. No later-date event, tempo or outcome had been computed. Three implementation details were changed so that the code reproduces the published manifest:
+
+1. **Substitution.** If the first eligible call of an excursion is excluded, the next eligible call is taken. This reverses step 4 above. The manifest does this, for example at rows 1309, 2303 and 2398.
+2. **Conflicting click times.** A wearer row is excluded if any of its clicks lies within 1 ms of a click of *any* other annotated row on the same tag. Examples are rows 1306 (its first click is 1305's second), 2300 (it shares a start with 2301) and 2392. Overlap with another wearer row alone was not the manifest's rule, and excluding every overlap with any voice removed 14 manifest rows.
+3. **Dates.** Some S19A `Date` values spell the month in Hebrew. These are mapped to month numbers.
+
+With these, the development run selects 45 events: 44 of the 45 manifest rows with identical decisions, and row 1550 instead of 1553 (same excursion at the start of sw085a, both slow and back). It reproduces every W02 count: fast 19/20 away, slower 2/25, sound 42/45, movement 43/45. No threshold, horizon or decision rule was changed.
+
 ## What has been seen already
 
 - In two earlier local studies (`companion-own-state`, `partner-departure-calls`) I examined 091a/b, 100a/b and 133a/b. I looked at coda regularity by descent state and at coda counts around deep-dive onsets, using depth and focal flags. Most annotated wearer codas fell 30–300 s after the whale's own dive onset. I did not compute opening span against time to return on any later date.
