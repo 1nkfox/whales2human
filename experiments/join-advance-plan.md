@@ -212,3 +212,36 @@ forecast or choice of threshold by score.
   both collections, distinguish any marks already simultaneous
   within 15 ms. Check for intervening wearer marks in other RECs
   on the same S19A tag. No post-outcome filter enters scoring.
+
+## Check the rest of each sound independently of its opening
+
+After the opening comparison, before measuring waveform similarity
+on **third and later** clicks. On May 20, clip sw140b_Coda_13,
+the sole hit passing A/c had c's first mark 50.403 ms **before**
+A's second (48.3 ms by peaks). A looked like b on the first two
+clicks (maximum between .871) and c's second mark is within
+15 ms of another mark. I have seen the first rows of this sheet
+and sw140b_Coda_25, including their summary IPIs. On 061b one
+hit and four misses passed the stereo screen, with no swap
+passing. I know their timing and opening lags.
+
+The concern is a swap. A might continue the wearer's sound and c
+could be the visitor. On **all** 48 May and 15 stereo cue/return
+pairs, discard the two clicks used so far. Discard later clicks
+within 15 ms of any other row's mark on that recording, or failing
+the same power or full-scale screen. Require two surviving clicks
+per call a, b, A, c. For each earlier wearer call separately, take
+the median of all pairwise waveform similarities to A and to c
+using the same mono measure as #108 and the existing stereo
+correlation on S07. Count which later call is closer for both
+references. Show split votes, exclusions and actual values, without
+claiming a classifier or changing credits. Check May summary IPIs
+against the same b/c 0.05 ms and A 0.10 ms test in both orders.
+These fields may have informed the labels. Do not assume successive
+non-wearers have one identity.
+
+Count A2 to c1 margins for all cued hits, including how often c
+started first, and flag absolute margins ≤15 ms separately. In a
+multi-cue bin report each pair. A negative margin contradicts
+waiting for A2 only for the proposed roles and direct marks.
+Do not select an alternative gate or optimize a score.
