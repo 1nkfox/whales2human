@@ -1,9 +1,11 @@
 """T-300. Revisit 2019 minute forecasts with 3S3 Appendix B depth vertices."""
 import sys
+from datetime import datetime
 from collections import Counter, defaultdict
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 import pymupdf
 
 from . import buzz_level as level
@@ -11,6 +13,7 @@ from . import buzz_slowing as slowing
 from .buzz_turn import Trial
 
 PLOTS = "2cfbbfaf3ab2542139d7bcd93977c110463ae1442be606290e8c674a20178c19"
+EARLY = {"182a": 94, "182b": 110, "186a": 132, "186b": 148}
 PANELS = {"241a": [184], "241b": [197], "244a": [220, 222], "245a": [232],
           "255b": [300], "255c": [313], "255d": [320], "259b": [333, 335]}
 
@@ -26,7 +29,12 @@ def panel(page):
     times = [w[4].split(":") for w in labels if ":" in w[4] and w[1] > 660]
     meters = [int(w[4]) for w in labels if w[2] < 59 and 383 < w[1] < 544 and w[4].isdigit()]
     sec = [3600*int(h) + 60*int(m) for h, m in times]
-    assert np.all(np.diff(sec) == 900) and meters[0] == 0
+    if page.number+1 in EARLY.values():
+        sec = [-3600*float(w[4]) for w in labels if w[0] > 58 and 660 < w[1] < 689]
+        assert np.all(np.diff(sec) == 1800)
+    else:
+        assert np.all(np.diff(sec) == 900)
+    assert meters[0] == 0
     tx, dy = np.polyfit(xs, sec, 1), np.polyfit(ys, meters, 1)
     assert max(abs(np.polyval(tx, xs)-sec)) < .15 and max(abs(np.polyval(dy, ys)-meters)) < .1
 
@@ -43,9 +51,50 @@ def panel(page):
         yield np.polyval(tx, x), np.polyval(dy, points[idx, 1])
 
 
+def zero(who):
+    end = "07-01T22:18" if who.startswith("182") else "07-06T04:12"
+    return datetime.fromisoformat(f"2017-{end}+00:00").timestamp()
+
+
+def align(series, track, who):
+    x, y = series[0]
+    t, d = track[:2]
+    t = t/1000-zero(who)
+    half = (x[-1]+x[0])/2
+    required = max(60, .8*(half-x[0])/60)
+
+    def errors(first):
+        obs = t
+        j = np.searchsorted(x, obs).clip(1, len(x)-1)
+        j -= obs-x[j-1] <= x[j]-obs
+        ok = np.isfinite(d) & (abs(obs-x[j]) <= 3) & ((obs <= half) == first)
+        return abs(d[ok]-y[j[ok]])
+
+    before, after = errors(True), errors(False)
+    print(who, "clock check", len(before), len(after),
+          [np.round(np.percentile(e, [50, 90]), 3) for e in (before, after) if len(e)])
+    if (len(before) >= required and len(after) >= 30 and
+            all(np.median(e) <= 5 and np.percentile(e, 90) <= 15 for e in (before, after))):
+        return series
+    raise ValueError("Initial clock failed. Check alignment separately before scoring.")
+
+
+def early_panels(path, tracks):
+    slowing.check(path, PLOTS)
+    curves = {}
+    with pymupdf.open(path) as doc:
+        for who, page in EARLY.items():
+            pair = align(list(panel(doc[page-1])), tracks[who], who)
+            if pair:
+                curves[who] = [(page, pair)]
+    return curves
+
+
 def timing(tracks, who, row):
     t, _, _, _, rows, _ = tracks[who]
     # Both panels of 244a show the second calendar day of that deployment.
+    if who in EARLY:
+        return t[row-rows[0]]/1000 - zero(who)
     day = t[0]//86_400_000 + (who == "244a")
     return t[row-rows[0]]/1000 - 86400*day
 
@@ -103,13 +152,14 @@ def measure(x, y, t, gap, row):
               path.max()-path[-1], sign*(y[h]-y[i]), x[g+path.argmax()]-t)
     pre = y[c]-y[a]
     ok = pre*sign >= 20 and sign*(y[c]-y[b]) >= 3 and max(sign*(y[b:c+1]-y[c])) <= 2
-    return r, abs((y[c]-y[b])/pre) if ok else None, abs(r.recent/r.last)
+    return r, abs((y[c]-y[b])/pre) if ok else None, abs(r.recent/r.last), [abs(r.recent/r.last), sign*(y[c]-y[b])/10, sign*pre/100]
 
 
 def analyze(tracks, frames, curves, gap, black, offset, details):
     print("gap, black only, graph shift", gap, black, offset)
     groups, flags = defaultdict(list), defaultdict(list)
     totals = Counter()
+    eligible = []
     for who, cases in frames.groupby("B"):
         counts = Counter()
         for row in cases.itertuples():
@@ -122,7 +172,10 @@ def analyze(tracks, frames, curves, gap, black, offset, details):
             if isinstance(result, str):
                 counts[result] += 1
                 continue
-            r, prior, now = result
+            r, prior, now, extra = result
+            eligible.append(dict(row._asdict(), y=r.turn(), own=row.own+extra,
+                                 both=row.both+extra, pre=prior is not None,
+                                 peak=r.peak_s, back=r.back, finish=r.finish))
             counts["eligible"] += 1
             counts["marks"] += row.z
             counts["turns"] += r.turn()
@@ -137,7 +190,7 @@ def analyze(tracks, frames, curves, gap, black, offset, details):
             if details or r.turn():
                 print("case", page, row.cue_row, row.z, row.delta, r.line(), prior, now)
             if prior is not None:
-                groups[row.pair].append(result)
+                groups[row.pair].append(result[:3])
                 flags[row.pair].append(row.z)
                 counts["pre"] += 1
                 counts["pre turns"] += r.turn()
@@ -147,13 +200,45 @@ def analyze(tracks, frames, curves, gap, black, offset, details):
     for pair, rows in groups.items():
         print("date", pair)
         slowing.compare(rows, flags[pair])
+    return pd.DataFrame(eligible)
+
+
+def predict(data, prior, details=False):
+    use = data[data.pre] if prior else data
+    modern = use[use.pair.isin(["241", "244", "255", "259"])]
+    early = use[~use.index.isin(modern.index)]
+    parts = [level.forecast(modern[modern.pair != name], part)
+             for name, part in modern.groupby("pair")]
+    for label, out in (("2019", pd.concat(parts)), ("2017", level.forecast(modern, early))):
+        print("test", label, "prior", prior)
+        for name, g in out.groupby("pair"):
+            level.summary(name, g)
+            level.summary("drop "+name, out[out.pair != name])
+        level.summary("score", out)
+        level.rotate(out)
+        if details:
+            print(out.to_csv(index=False), end="")
+
+
+def inputs(path, folder):
+    tracks = level.load(folder/"Supplementary_data.Rdata", True, level.TEST+[("255d",)])
+    curves = load(path, tracks)
+    frames = level.cases(tracks, level.TEST)
+    assert len(frames) == 1726
+    early = level.load(folder/"Manuscript_mtab_etab.Rd", False)
+    older = level.cases(early, level.TRAIN[1:])
+    return (tracks, frames, curves), (early, older, early_panels(path, early))
 
 
 if __name__ == "__main__":
-    tracks = level.load(Path(sys.argv[2]), True, level.TEST+[("255d",)])
-    curves = load(Path(sys.argv[1]), tracks)
-    frames = level.cases(tracks, level.TEST)
-    assert len(frames) == 1726
+    modern, early = inputs(*map(Path, sys.argv[1:3]))
+    details = "--cases" in sys.argv
     for gap in (3, 6.1):
         for black, offset in [(False, 0), (True, 0), (False, -3), (False, 3)]:
-            analyze(tracks, frames, curves, gap, black, offset, "--cases" in sys.argv)
+            recent = analyze(*modern, gap, black, offset, details)
+            if offset or (gap == 3 and black) or (gap == 6.1 and not black):
+                continue
+            older = analyze(*early, gap, black, offset, details)
+            whole = pd.concat([recent, older], ignore_index=True)
+            for prior in (False, True):
+                predict(whole, prior, details)
