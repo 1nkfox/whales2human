@@ -28,6 +28,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#100](https://github.com/DenisSergeevitch/whales2human/pull/100). No discovery changed. [Hour labels](theories/failed/buzz-depth.md#hour-labels) clarified after #157. See [buzz depth](theories/failed/buzz-depth.md). The adjustment increased depth error on one deployment day.*
 
+*Reviewed 2026-12-20 in [PR #271](https://github.com/DenisSergeevitch/whales2human/pull/271). No discovery changed. The [rhythm-change forecast](theories/failed/partner-shape.md) raised error by 2.04% across seven development dates. [After screening for suspected tag release](theories/failed/partner-shape.md#suspected-tag-release), the increase was 2.90% on 94 turns.*
+
 *Reviewed 2026-12-20 in [#74](https://github.com/DenisSergeevitch/whales2human/pull/74). No discovery changed. See [Hawaii pace](theories/current/hawaii-pace.md). October error rose and July had no eligible paths. Both encounters were reused.*
 
 *Reviewed 2026-12-20 in [#61](https://github.com/DenisSergeevitch/whales2human/pull/61). No discovery changed. See [opening gaps](theories/failed/gap-change.md). The halfway forecast lost on two dates. The separate two-wearer check had no eligible triples.*
@@ -116,6 +118,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#204](https://github.com/DenisSergeevitch/whales2human/pull/204). No discovery changed. All 59 [regional rhythm matches](theories/failed/regional-rhythm.md) on the development dates continued the previous rhythm. One of 12 later matches was a switch.*
 
+*Reviewed 2026-12-20 in [#210](https://github.com/DenisSergeevitch/whales2human/pull/210). No discovery changed. A [surface check](theories/current/recipient-sex.md) reproduced every forecast that used the companion's sex.*
+
 *Reviewed 2026-12-20 in [PR #216](https://github.com/DenisSergeevitch/whales2human/pull/216). No discovery changed. [Regular clicking](theories/failed/regular-time.md) helped slightly on two pairs but the recipient’s own history beat the combined forecast on both.
 
 *Reviewed 2026-12-20 in [#71](https://github.com/DenisSergeevitch/whales2human/pull/71), author @siriusfreak. No discovery changed. The [voice marker audit](theories/current/voice-marker.md) adds a caller caveat to [W02](discoveries/dive.md#how-we-read-the-tag): rows 2100 and 2152 show a possible caller mismatch, and excluding them is a sensitivity analysis only.*
@@ -149,5 +153,13 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#387](https://github.com/DenisSergeevitch/whales2human/pull/387). No discovery changed. [T-387](theories/current/gap-transfer.md) had only four usable April updates.*
 
 *Reviewed 2026-12-20 in [#15](https://github.com/DenisSergeevitch/whales2human/pull/15). No discovery changed. The [click-count forecast](theories/failed/count-copy.md) lost to repeating the wearer’s own count, 82 to 104 correct in 114 cases.*
+
+*Reviewed 2026-12-20 in [PR #136](https://github.com/DenisSergeevitch/whales2human/pull/136). No discovery changed. Restored and checked the [spectral](experiments/README.md#spectral-entry-test) and [paired](experiments/README.md#paired-opening-test) replay instructions.*
+
+*Reviewed 2026-12-20 in [#107](https://github.com/DenisSergeevitch/whales2human/pull/107). No discovery changed. [Moving the call boundary](theories/current/moved-boundary.md) left [W01](discoveries/closing.md) with +18.33 of its +19.33 gain in Dominica. The planned check could not pass as written, so the test gives no verdict. The birth labels cannot identify a continuing caller.*
+
+*Reviewed 2026-12-20 for [#52](https://github.com/DenisSergeevitch/whales2human/pull/52). The [uneven-spacing test](theories/failed/regularity.md) leaves all four discoveries unchanged. Adding the other voice’s unevenness increased average error from 5.41 to 5.46 points in 78 returns.*
+
+*Reviewed 2026-12-20 in [#30](https://github.com/DenisSergeevitch/whales2human/pull/30). No discovery changed. The [recipient pitch forecast](theories/failed/recipient-pitch.md) saved 0.239° over history, below the planned 0.25° minimum, and lost to holding pitch fixed.*
 
 *Reviewed 2026-12-20 in [#362](https://github.com/DenisSergeevitch/whales2human/pull/362). No discovery changed. [The deep-rise test](theories/current/deep-rise.md) is an evidence gap on the 13 frozen tags. There, annotated codas at 50 m or deeper never fell in a level bottom phase, and 0 of 384 retained descents rose. Revised after review: a [post hoc extension](theories/current/deep-rise.md#post-hoc-extension-three-tags-added-after-review) adds 061b, 085a and 114b. On 061b, 40 level times all followed a cue, and 12 rises came in three runs on one date with no uncued comparison. The 16-tag verdict is still an evidence gap, with 1 scorable date. Revised again after a recount by @siriusfreak: adding 097a, 114a and 115b (62 more descents, no rise) gives 755 retained on 19 tags, 12/346 rises after a cue vs 0/409 otherwise and still 1 scorable date, so the [19-tag verdict](theories/current/deep-rise.md#second-post-hoc-extension-097a-114a-and-115b) is an evidence gap.*
