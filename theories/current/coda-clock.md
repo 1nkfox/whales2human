@@ -126,6 +126,62 @@ the specified discrepancy, with no extra common shift or time-varying
 error. It is a sensitivity range on one date. Dropping that date leaves
 no depth test.
 
+## What would those depths require of the sources?
+
+Suppose each credit really names the whale carrying that tag. How
+far from its own tag would at least one sound have to originate?
+This [follow-up plan](https://github.com/weals-theater/whales2human/blob/1b06480a1090fa86e780370c4362529781f0381b/experiments/coda-depth-plan.md)
+was recorded after the depth results above. It compares the same
+possible time alignments and uses no pulse features from
+[#479](https://github.com/DenisSergeevitch/whales2human/pull/479).
+[#295](https://github.com/DenisSergeevitch/whales2human/pull/295)
+compares reciprocal range estimates with depth. Here the distance of
+interest is from the emission point to the credited tag at reception.
+
+Assume direct arrivals at 1500 m/s, relative clock rate within 50 ppm,
+total error up to 1 ms per measured B minus A lag d, and up to 2 m
+combined error in the depth gap, including sampling, sensor placement
+and pressure error. These are scenarios without field calibration.
+Subtract the depth allowance and floor at zero to get Z. The distance
+between the two receiver positions at the two arrivals must be at
+least Z. If every source lies within H of its credited receiver,
+B path minus A path is at least Z − 2H on an A credit and at most
+2H − Z on a B credit, by the triangle inequality.
+
+For an A credit i and B credit j, subtract delays to eliminate the
+unknown clock intercept. Use elapsed A time t in seconds and B as the
+reference. Even with all errors in the favorable direction we need
+
+    4H ≥ Z_i + Z_j − 1500 (d_i − d_j + 0.000050 |t_i − t_j| + 0.002).
+
+Use the strongest nonnegative bound within each bout. Adding the same
+constant to every lag cancels. A clock choice changes which pressure
+samples give Z. The bound need not be physically attainable.
+
+| First S01 line | Opposite-credit pairs | Original (m) | B −11.27 s (m) | A +11.27 s (m) | All splits (m) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2645 | 44 | 0 | 5.249 | 5.695 | 5.237 to 5.728 |
+| 2695 | 260 | 0 | 5.435 | 6.230 | 5.417 to 6.230 |
+
+For the first bout the limiting A-tag lines under the two corrections
+(B then A) are 2654 with 2650 and 2651 with 2650. For the second they
+are 2735 with 2734 and 2723 with 2722. Zero means the inequality
+gives no information. The change in the bound exceeds the planned
+3 m in both bouts for every split. Deleting any one link from both
+joins leaves minima of 4.965 and 5.384 m. Using 100 ppm, 2 ms, 4 m
+and 1536 m/s together gives minima of 3.360 and 3.578 m. The last
+speed is a numerical stress test only.
+
+**The result is insensitive to which call got which label.** Every
+cyclic shift of the credits within a bout, including zero, also clears
+3 m (15/15 and 33/33, ranges of minimum contrasts 5.048–5.684 and
+5.417–7.747 m). These are dependent comparisons. A second calculation
+with running maxima by direction on the full 0.1 ms grid reproduced
+the bounds, omissions and shifts. Changing the join changes a necessary
+constraint. It does not imply that anatomy or physical separation
+changed, that either assignment is correct, or that a source more than
+5 m from a tag is implausible.
+
 ## Verification and next observation
 
 A second implementation used integer timestamps, rebuilt both bouts and

@@ -4265,3 +4265,13 @@ any rows (two and one). For the 15 and 33 links in the two April bouts,
 each proposed shift gives 15/15 and 33/33 gaps changed by at least 1 m.
 The split check gives minima of 7.4524 and 7.2852 m for the absolute
 difference from the unshifted gap.
+
+For the [geometry follow-up](coda-depth-plan.md), the same environment
+and just S01 and the two S06 files suffice.
+
+~~~sh
+"$D/clock-env/bin/python" -I experiments/coda_depth.py "$D"
+~~~
+
+Expect original lower bounds of zero, split minima of 5.237 and
+5.417 m, and 15/15 and 33/33 rotations above the 3 m contrast.
