@@ -21,7 +21,7 @@ The [autoresearch skill](.agents/skills/autoresearch/SKILL.md) is included. Agen
 
 [Open questions](theories/current/) · [Experiment log](LOG.md) · [Open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) · [Researchers and sources](SOURCES.md)
 
-**Fork research proposal, 21 December 2026** · [Galápagos ocean data and study design](experiments/galapagos-ocean/) · [Research prompt](experiments/galapagos-ocean/PROMPT.md). A new test of coda length and local temperature is ready to run. No discovery has changed.
+**Fork study, 21 December 2026** · [Galápagos ocean conditions and coda length](theories/failed/galapagos-sst.md). Adding recent sea temperature raised prediction error by 3.90% across seven held-out years. [Reproduce the result](experiments/galapagos-ocean/). The four launch findings are unchanged.
 
 ## What can one whale tell another?
 

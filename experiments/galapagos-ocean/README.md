@@ -1,10 +1,12 @@
 # Ocean conditions and Galápagos sperm whale codas
 
-**Status — Ready to test, unscored.** [Open the research prompt](PROMPT.md) or inspect the [three derived datasets](data/). [Initial plan](https://github.com/yes-i-like-pina-coladas/whales2human/commit/a034838a7877f6ef74103b90bbfbfebf196ae3fb) by @yes-i-like-pina-coladas with Codex, 21 December 2026.
+**Completed on 21 December 2026.** [Read the result](../../theories/failed/galapagos-sst.md) · Adding three-day temperature anomalies raised held-out mean squared error by 3.90%. [Open the research prompt](PROMPT.md) or inspect the [three derived datasets](data/). [Initial plan](https://github.com/yes-i-like-pina-coladas/whales2human/commit/a034838a7877f6ef74103b90bbfbfebf196ae3fb) by @yes-i-like-pina-coladas with Codex, 21 December 2026.
 
 Do recordings from the same vocal clan in the same year have a more similar mix of short and long click sequences when local sea temperature departs from normal by a similar amount? The test asks whether that extra information improves prediction on omitted years beyond distance, calendar timing and sampling. It does not test replies. No data here identify a listener or show what any whale heard.
 
-## What is new enough to investigate?
+![Year-by-year change in prediction error. Three of seven years improved.](results/gains.svg)
+
+## Related work
 
 [Hersh and colleagues](https://doi.org/10.1073/pnas.2201692119) compared clan repertoires and geographic distance. [Whitehead and Rendell](https://doi.org/10.1111/j.1365-2656.2004.00798.x) examined clan differences in habitat use and feeding under contrasting ocean conditions. [Cantor and colleagues](https://pubmed.ncbi.nlm.nih.gov/27853582/) documented turnover of Galápagos clans. Pooling decades could turn that turnover into an apparent temperature signal.
 
@@ -29,6 +31,30 @@ python3 -I "$P/build.py" "$HOME/whales2human-inputs/GAL-SST" --fetch --check
 ```
 
 Omit `--fetch` to use an existing cache. Omit `--check` to regenerate the tracked CSVs. A provider reformat can change a checksum. Investigate it before changing the pinned sources. The 1986 grid supplies preceding days in January 1987. The grid request includes dates without a clan label. Only assigned dates appear in the outputs.
+
+## Reproduce the result and the independent checks
+
+Run the following from the repository root with the external cache from the previous command. Python 3.12.16 and NumPy 2.3.5 were used here. NumPy is the only third-party dependency. Only the raw-data audit and the earlier rebuild need the external download. The analysis and plots read the tracked CSVs.
+
+```sh
+P=experiments/galapagos-ocean
+python3 -m venv "$HOME/whales2human-inputs/gal-sst-env"
+PY="$HOME/whales2human-inputs/gal-sst-env/bin/python"
+"$PY" -m pip install numpy==2.3.5
+"$PY" -I "$P/audit.py" "$HOME/whales2human-inputs/GAL-SST"
+"$PY" -I "$P/analysis.py"
+"$PY" -I "$P/test_analysis.py"
+"$PY" -I "$P/verify.py"
+"$PY" -I "$P/plot.py"
+```
+
+- [audit.py](audit.py) recounts lengths from nonzero inter-click intervals, reads NOAA dates directly from the grid axes and reconstructs pair distances from spherical chords. All 103 daily summaries and 338 pair records matched the source checks.
+- [analysis.py](analysis.py) fits both frozen models, runs all 1,999 rotations and writes [scores](results/scores.csv), [pair predictions](results/predictions.csv), [diagnostics](results/diagnostics.json), [sensitivity summaries](results/comparisons.csv) and [refitted folds](results/sensitivity_folds.csv). The results use the [pre-scoring choices](METHOD.md). A positive gain means lower error after adding the temperature feature. Overall gain is based on the two equally weighted averages of annual losses.
+- [test_data.py](test_data.py) and [test_analysis.py](test_analysis.py) check data integrity, weights, separation of test and training dates, the standardisation and penalty, shifts, decisions and sensitivity replay. Nine tests passed.
+- [verify.py](verify.py) uses a separate raw-scale augmented least-squares solution with an explicit intercept, another formula for squared Hellinger distance and modular indexing for rotations. It verifies pair predictions, annual errors, slopes and shift ranks. The observed gain was −0.0003722261. The control gains ranged from −0.0002995508 to +0.0006261596. This is a calculation check on the same recordings.
+- [plot.py](plot.py) writes the [year comparison](results/gains.svg) and [1999 example](results/example.svg) as standalone SVGs. They illustrate this fixed sample.
+
+The full analysis has now used all seven years. The [report](../../theories/failed/galapagos-sst.md) distinguishes the failed prediction from further questions that would require independent encounters.
 
 ## Other options checked
 

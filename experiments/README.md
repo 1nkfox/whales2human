@@ -95,7 +95,7 @@ The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 1
 
 ## Galápagos ocean context
 
-[GAL-SST](galapagos-ocean/) provides three derived tables, a checked rebuild and a [research prompt](galapagos-ocean/PROMPT.md). This exploratory study has not been scored.
+[GAL-SST](galapagos-ocean/) provides three derived tables, a checked rebuild and a [research prompt](galapagos-ocean/PROMPT.md). [The three-day temperature model](../theories/failed/galapagos-sst.md) increased prediction error by 3.90%. [Run the analysis and independent checks](galapagos-ocean/README.md#reproduce-from-the-repository-root).
 
 ## Contributions
 
