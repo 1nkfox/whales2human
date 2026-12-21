@@ -99,3 +99,25 @@ header order. Count gains within 1e−8 ms of observed as ties.
 For phase and gap scores compare floats after exact integer
 timing screens. Report unresolved-case bounds over all issues
 with equal date weighting. Label any date with no scores.
+
+## After March, before April
+
+Of 605 issues, 561 scored on 8 and 28 March. No issues on the
+other two earlier dates. Last 43.0952 ms, moving then returning
+43.6574, single clock 42.9522. More ties than wins or losses.
+Even favorable treatment of all unresolved leaves the rule behind
+by .1291 ms. The median endpoint floor was 44.9788 even without
+a cap. The Last floor was 40.8684, so choosing the endpoint
+matters. Keep every forecast and decision fixed.
+
+Is the direction useful at a smaller amplitude? As an additional
+diagnostic minimize the equal-date score over a single multiplier
+in [0, 1] of the primary phase correction. Include endpoints and
+all exact-hit kinks, verify by weighted median. For a separate
+hindsight upper bound let the correction take the predicted
+sign but *any* magnitude up to 10 ms separately in every case.
+Zero sine permits only zero. Compare with the bound allowing
+either sign, and count the ties predicted by both gaps being
+above or below the whole ±10 ms band. No tuning to rescue the
+forecast. Check whether a gain in the first interval alone is
+cancelled by the second and report the two errors.
