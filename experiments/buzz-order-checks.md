@@ -18,3 +18,24 @@ whether the disjoint sign guard can pass under perfect agreement,
 not power under realistic serial dependence. No change to eligibility,
 weight, decision or controls. Rotations use a new seed-701 stream
 per phase, processing deployment groups in the order in the plan.
+
+## After the 2019 score
+
+[Freeze](https://github.com/ormeilu/whales2human/commit/6b8ee6bef1e5c23db77a8c60061c022526cae891).
+643 decisions, .161133 B alone, .168977 context, .168069 with order.
+Only 259 improved over context. Retire. Three diagnostics on these
+same decisions and recordings follow. None can replace that score.
+
+- A single positive A minute bracketed by zeros (010) can supply
+  both orders in successive forecasts. Pair such rows within direction
+  by shared positive minute. Count B starts on the first vs second
+  decision, discordances and savings on those rows vs the remainder.
+  Membership uses later information, so this is retrospective.
+- All four pair slopes at weight zero are positive. Check whether
+  any common weight can meet the size and 241 requirements together.
+  Check B's prior four-minute gap separately by order.
+- Some lags are within six seconds of the 30 s boundary. Offset the
+  second listed tag in each 2019 pair by ±10 s in both roles, leave
+  earlier fits fixed and reselect A from scratch. This stress test
+  does not estimate clock error. Count changed locators. Do not select
+  the better offset. Use the same scores for unchanged clocks.
