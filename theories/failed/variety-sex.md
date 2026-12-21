@@ -9,8 +9,9 @@ put Fork, an adult female, on different sides of its cutoff on two
 recording dates. In a [separate family](#mother-and-daughter), a
 mother and her daughter both crossed it. Giving less varied callers
 more influence nearly doubled the error in predicting another
-whale's second click. Retire that forecast. The broader sex question
-remains inconclusive.
+whale's second click. [Knife opened quickly all 12 times](#same-recipient-and-opening)
+after two young callers, even when either opened slowly. Retire
+that forecast. The broader sex question remains inconclusive.
 
 ## The same whale on different days
 
@@ -166,6 +167,49 @@ over recordings with at least two typed calls each (−.623 over three
 recordings vs zero in one). The five pairs span four social units.
 They cannot isolate sex from age and family.
 
+## Three counts for one juvenile
+
+The strongest apparent sex signal came from an earlier account of
+the **same 2005 family**. We [recounted](https://github.com/Waland2/whales2human/commit/fedd5de0bd19e4cdeba9fdb49a410190b778c077)
+two [published classifications](../../SOURCES.md#s605h-historical-classifications).
+Compare the six whales also represented in 2005 in [S01](../../SOURCES.md#s01-dominica-dialogues).
+Scar (5727) was a juvenile male. Mysterio (5561) was an adult female.
+
+| Account | Male higher on shared whales | Scar D (calls) | Mysterio D (calls) | Wrong at .5 on shared whales |
+| --- | ---: | ---: | ---: | --- |
+| Schulz Fig. 3.1 | 8/8 | .753 (22) | .556 (62) | 5560, 5561 |
+| Antunes Table 3.1 | 6/8 | .592 (16) | .595 (62) | 5130, 5560, 5561 |
+| S01, 2005 | 5/8 | .056 (36) | .040 (50) | 5560, 5727 |
+
+Including female 5563 gave **10/10** and **7/10** in the two earlier
+accounts. Both misclassified her. Of 21 ways to assign two male labels,
+one and six respectively did as well. The only two young whales were
+the males. Holding stage fixed leaves no alternative assignment.
+
+**Can missing calls alone explain Scar's switch?** In S01, 35 of
+39 calls are 1+1+3, one is 7i and three are untyped. Even giving
+all three new types, any 16 calls contain at least 12 of one type.
+Thus D ≤ 1 − 66/120 = .450. For 22 calls, D ≤ 1 − 153/231 = .338.
+Neither earlier result is attainable by subsampling this pool with
+the retained labels. Selection outside this pool, attribution or
+classification could all differ.
+
+On January 26, Antunes Table 3.2 lists eight regular five-click calls
+for Scar. S01 has eight, all 1+1+3 (keys 762–769), and just one other
+five-click call that day, credited to 5703. There is no call-level
+crosswalk. [Checking the intervals](https://github.com/Waland2/whales2human/commit/66cfe96d20c63184fd19d5ca584d67d3e454bfd8)
+shows what one category can hide. On January 23, click three fell
+**62.2–75.7%** of the way through Scar's 20 five-click calls. On
+January 26 it fell at **58.6–61.4%**. In all 28 both initial gaps
+exceeded both final gaps. S01 gave all 28 the same type.
+
+Across F and U, measure variety by the average absolute difference
+in that fraction between two five-click calls, including NOISE.
+Nine whales had ten such calls (5563 and 5722 fell short). Males
+ranked higher on 7/9 pairs both pooled and using only within-recording
+call pairs. In both cases 7/40 label allocations did as well,
+1/2 preserving stage. The age problem remains.
+
 ## What did the second whale do next?
 
 The hypothesis was that female callers provide a steadier rhythm
@@ -228,6 +272,66 @@ had nearby peaks. The same adjustment helped on **819 → 857**, cutting
   cannot help, and the remaining part is squared. Exhaustive pooling
   agreed. This bound is sample-specific. Without February 3 an optimal
   curve saves .000130 over H, still below the .002 target.
+
+**Could the older classifications rescue February 3?** Keep all five
+turns and change only D. With dated [Antunes](../../SOURCES.md#s605h-historical-classifications)
+counts from before that day, plus any subset of the undated calls,
+Scar's D ranges from .527 to .590 and Mysterio's from .522 to .708.
+Across 64 possible count combinations, Brier error **.245631–.283449**
+beat fixed .289334 but always lost to H .175837. Both callers are
+above the sex cutoff throughout. This is a sensitivity using published
+summaries. Even the numbers of calls differ. Schulz Table 6.1 lists
+one Scar, 21 Mysterio and 18 Pinchy calls for 020302. The corresponding
+[workbook](../../SOURCES.md#s82r-recording-identifiers) recording has
+2, 27 and 25. We cannot say which Scar turn was included.
+
+## Same recipient and opening
+
+[Hold the date, recording, B and A's quick or slow opening fixed](https://github.com/Waland2/whales2human/commit/fedd5de0bd19e4cdeba9fdb49a410190b778c077).
+Does B match A more often when A is female? Five groups have both
+sexes, covering 25 of the 42 turns. Here are all of them. Each cell
+gives A's name, earlier D and the fraction of matches.
+
+| Date and B | A pace | Female A | Male A | Median B gap in ms after female / male |
+| --- | --- | --- | --- | ---: |
+| 2005 Feb 3 · Pinchy | slow | Mysterio .000 · 0/3 | Scar .000 · 0/1 | 111 / 99.1 |
+| 2010 Feb 11 · Knife | slow | Canopener .581 · 0/2 | Spoon .771 · 0/5 | 90.2 / 89.1 |
+| 2010 Feb 11 · Knife | quick | Canopener .581 · 1/1 | Spoon .771 · 4/4 | 89.8 / 84.55 |
+| 2010 Feb 11 · Canopener | quick | Knife .339 · 3/3 | Spoon .771 · 3/3 | 81.8 / 86.7 |
+| 2010 Mar 4 · Fingers | slow | Mysterio .502 · 2/2 | Scar .544 · 1/1 | 345.05 / 240.4 |
+
+**Every difference was zero.** Across five callers, four recipients
+and three dates, neither sign appears, including after any date
+deletion. The female had lower D in four groups, but only the fourth
+row separates the callers at .5. B's opening class never varied
+within a row. Knife opened quickly on all 12 turns after two young
+callers, even after seven slow cues. Spoon was a calf and Canopener
+a juvenile. No exact age match. Requiring four [peaks](#how-much-of-this-can-we-hear)
+leaves only Pinchy after 820 → 833, 822 → 840 and 818 → 871.
+Removing that last contested B2 leaves no mixed-sex comparison.
+These ties cannot establish that B ignores sex.
+
+**Could the timing cutoff hide a gain?** [Predict the actual gap](https://github.com/Waland2/whales2human/commit/8e4e78a3441daeed4ba368011a0d99f03dc8608f)
+using B's median on prior dates and the same steps toward A's gap.
+“Female” moves halfway for a known female A, otherwise stays at
+the median. Mean absolute error in ms, equal dates, lower is better.
+
+| Turns | B median | Fixed | Variety | Female |
+| --- | ---: | ---: | ---: | ---: |
+| All 42 | 61.91 | 51.46 | 68.84 | 41.44 |
+| Matched 25 | 27.16 | 45.99 | 57.09 | 38.89 |
+| Knife's 12 | 4.13 | 27.31 | 17.54 | 20.34 |
+| Four with peaks | 6.05 | 44.21 | 85.63 | 33.96 |
+
+On all turns variety lost to fixed after dropping any date. On
+matched turns it always lost to history under those deletions.
+The apparent gain for known sex over history depends on **one turn**
+on February 7. In 881 → 874 A opened in 31.7 ms, B in 249.3 ms.
+A half-step toward A changed the prediction from 391.7 to 211.7 ms,
+reducing error by 104.8 ms. That single turn weighs as much as the
+32 on February 11. Without
+it, female gave 42.73 ms vs history 35.07, fixed 51.14 and variety
+62.91. All these comparisons reuse the original turns.
 
 ## Same caller, different recipients
 

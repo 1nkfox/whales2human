@@ -455,3 +455,27 @@ spaced train puts it at .5. Two long gaps first put it later.
   such pairs per whale. Recount directly. This diagnostic targets
   type assignment and pooling. It cannot validate the forecast,
   resolve sex without stage overlap or create new test dates.
+
+## Decision after the spacing check
+
+[Spacing plan](https://github.com/Waland2/whales2human/commit/66cfe96d20c63184fd19d5ca584d67d3e454bfd8).
+For 5727 the January ranges were disjoint but all 28 five-click calls
+shared a type. Across 2005 the range was .317–.757 and 35/36 had
+both opening gaps longer. Nine whales qualified historically.
+Males ranked higher in 7/9 pairs with either spacing measure
+(7/40 allocations, 1/2 controlling stage). The marker remains
+inconclusive. No threshold selected. [All checks and misses](../theories/failed/variety-sex.md#three-counts-for-one-juvenile).
+
+Independent local calculations used explicit pairs from the two
+printed distributions, then all 256 ways to include or omit eight
+individual undated calls. They agreed on the rank and loss bounds.
+For spacing, sort the S82R fractions within each block and sum
+(2i−n−1) times the ith value for i from 1 through n. Divide summed
+distances by total eligible pairs. This recovered both 7/9 results.
+Recalculating from S01 intervals and the index recording keys
+reproduced the workbook's matched turns, timing errors and date
+deletions. The apparent gain for known sex in ms requires a date
+with just one turn. [Retire the original forecast](../theories/failed/variety-sex.md#same-recipient-and-opening).
+We lack an uncontested four-peak comparison across sexes, let alone
+multiple dates with independent caller locations and comparable ages.
+Additional scores on these turns cannot provide that evidence.

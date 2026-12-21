@@ -159,7 +159,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @Takexito · [#189](https://github.com/DenisSergeevitch/whales2human/pull/189) | [T-189 time precision and S05 scope](theories/failed/identity-reply.md#time-precision-and-ties) | Post hoc review correction. Same [S19A](#s19a-retagged-deployment) and [S05](#s05-birth-encounter) columns as above. End times are recomputed with `math.fsum` and rounded to 1 ns. S05 `SegmentWhale` is used only for an annotation-consistency check, not as speaker identity, following open PR [#159](https://github.com/DenisSergeevitch/whales2human/pull/159). No new external material. No source rows redistributed. |
 | 2026-12-20 | @Takexito · [#403](https://github.com/DenisSergeevitch/whales2human/pull/403) | [T-403 Size and reply](theories/failed/size-reply.md) | Reuse [S19A](#s19a-retagged-deployment) on all 23 tag views (Tag, REC, TsTo, nClicks, ICI1–ICI40, IPI1–IPI40, Focal, codaNUM2018) to rebuild cues, wearer starts, histories and cross-view duplicate flags; `Name`, `Whale` and the prepared pair columns are not used. Reuse only the `Date` column of [S01](#s01-dominica-dialogues) `DominicaCodas.csv`, joined by codaNUM2018, to date each tag. New citation of [S91G](#s91g-pulse-interval-size) for the relation between pulse interval and body length; no data from it. Revised after review: `nClicks` against the 40 stored ICI columns marks incomplete gap vectors, and IPI strings are read exactly on their 1/120 ms (1/125 ms on sw115b, sw133b, sw134a) grid; `Duration` is not used. Second review: a non-reply now needs another S19A coda (any role, same Tag and REC) starting within 30 s after the 3 s horizon, and S19A wearer rows flagged as cross-view duplicates are left out of the wearer IPI. No new data or external material in either revision. No tables redistributed; aggregate counts and row numbers only. |
 | 2026-12-20 | @Takexito · [#297](https://github.com/DenisSergeevitch/whales2human/pull/297) | [T-297](theories/current/pair-range.md) | Reuse [S01](#s01-dominica-dialogues) dialogue rows (REC, nClicks, ICIs, Whale, TsTo) to link codas between same-day tags and fit arrival-time differences. Reuse S01 `DominicaCodas.csv` Date via [S19A](#s19a-retagged-deployment) codaNUM2018, matched on REC, TsTo and nClicks, for recording dates only. Reuse [S06](#s06-depth-and-posture) v2 depth `p` at 10 Hz for 078a, 078c, 090a, 090b, 119a and 119b, and add 091a and 091b from the same archive (checksums in `experiments/pair-range.sha256`), for vertical separation only. No source rows, audio or sensor traces distributed. The post-review single-source fixture in `--selftest` is synthetic and uses no external material. |
-| 2026-12-21 | @Waland2 · [#605](https://github.com/DenisSergeevitch/whales2human/pull/605) | [T-605](theories/failed/variety-sex.md) | Reuse [S01](#s01-dominica-dialogues) and [S82R](#s82r-recording-identifiers) from [T-82](theories/failed/later-repertoire.md) for type variety and pace. [S535L](#s535l-clip-links) links [S07](#s07-wham-clips) for second-click order and peaks. [S27G](#s27g-gero-thesis), [S27K](#s27k-konrad-thesis), [S196F](#s196f-unit-f) for historical sex and stage. [S196T](#s196t-tag-inventory), S01 and [S19A](#s19a-retagged-deployment) for the [T-210](theories/current/recipient-sex.md) wearer check plus 085a. [S605F](#s605f-family-records) for A and J controls, including sw106a/b and 79 more clips. |
+| 2026-12-21 | @Waland2 · [#605](https://github.com/DenisSergeevitch/whales2human/pull/605) | [T-605](theories/failed/variety-sex.md) | Reuse [S01](#s01-dominica-dialogues) and [S82R](#s82r-recording-identifiers) from [T-82](theories/failed/later-repertoire.md) for type variety and pace. [S535L](#s535l-clip-links) links [S07](#s07-wham-clips) for second-click order and peaks. [S27G](#s27g-gero-thesis), [S27K](#s27k-konrad-thesis), [S196F](#s196f-unit-f) for historical sex and stage. [S196T](#s196t-tag-inventory), S01 and [S19A](#s19a-retagged-deployment) for the [T-210](theories/current/recipient-sex.md) wearer check plus 085a. [S605F](#s605f-family-records) for A and J controls, including sw106a/b and 79 more clips. [S605H](#s605h-historical-classifications) for the 2005 counts. Reuse S01 and S82R for five-click spacing and matched timing. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1166,6 +1166,41 @@ March, with the [suspected release times](experiments/dive.py) for
 sw106a/b. For historical J use keys 5–8 from [S535L](#s535l-clip-links)
 and 79 more [S07](#s07-wham-clips) WAVs. The checker pins their
 combined digest. Same releases and terms as above.
+
+## S605H Historical classifications
+
+[T-605](theories/failed/variety-sex.md#three-counts-for-one-juvenile)
+compares type counts for the Group of Seven (unit F) off Dominica
+in 2005. The studies share 15 recordings. Collection and annotation
+by Tyler Schulz and the Dominica Sperm Whale Project. For sex and
+stage use the same field records as above, including [S196F](#s196f-unit-f).
+
+* **Tyler Michael Schulz** (2007), *The Production and Exchange of
+  Sperm Whale Coda Vocalizations*, Dalhousie PhD.
+  [Fig. 3.1, p. 49](https://dal.scholaris.ca/server/api/core/bitstreams/561cd314-253f-446a-ae6e-74026c43ed13/content#page=68).
+  SHA-256 `9e52443864dee156527c97d5809a03172f48a2a585340fbf90f48d3acd40e031`.
+  Photographs and intervals between pulses within clicks, pp. 42–43.
+  Table 3.1, p. 46 describes a 3.36 ms split for 5561 vs 5560.
+  Use the figure's k-means counts. For those two IDs the figure and
+  pp. 46–47 disagree about which type leads. Swapping type names
+  preserves D. Use [Table 6.1, p. 129](https://dal.scholaris.ca/server/api/core/bitstreams/561cd314-253f-446a-ae6e-74026c43ed13/content#page=148)
+  only to check recording 020302. Visible 5727 rows sum to seven,
+  the total says 16 and there is no January 26 row. Author copyright.
+* **Ricardo Nuno Calado Antunes** (2009), [*Variation in sperm whale
+  (Physeter macrocephalus) coda vocalizations and social structure
+  in the North Atlantic Ocean*](https://hdl.handle.net/10023/827),
+  St Andrews PhD. [Tables 3.1–2, pp. 41–42](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/827/Ricardo%20Antunes%20PhD%20thesis.PDF#page=54).
+  SHA-256 `10298570d8deefad4747141498d904850491cd12116f193662a3b8afbcf2917a`.
+  Schulz assignments, 4–10 clicks, k-means on intervals divided by
+  duration (pp. 38–39). Treat 5R and 5Reg as the same row. Use
+  dated counts only for the two callers 5727 and 5561. Their 1+1+3
+  and 5R totals agree across tables. For 5560 they disagree. For
+  5727 we use the two 1+1+3 dates in Table 3.2 despite the single
+  day mentioned on p. 40. [CC BY-NC-ND 3.0](https://creativecommons.org/licenses/by-nc-nd/3.0/).
+
+Only derived summaries and the facts needed for the history bounds.
+No tables or recordings redistributed. The [manual checks](experiments/README.md#t-605-coda-variety-and-sex)
+do not establish individual call links between catalogues.
 
 ## Adding credit
 

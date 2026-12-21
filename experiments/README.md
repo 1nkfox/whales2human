@@ -4236,10 +4236,10 @@ depth separations. No manual steps.
 · [Scorer](variety_sex.py) · [Independent check](variety_sex_check.py)
 · [Source links and terms](../SOURCES.md#s535l-clip-links)
 
-From the repository root with Python 3.11+ (tested on 3.14.6), use a
-directory outside the checkout. The manual decisions are the field
-roster in the plan and the five March and two April tag names in the
-scorer. No manual clock alignment or relabeling is needed. The last
+From the repository root with Python 3.11+ (tested on 3.12.16 and
+3.14.6), use a directory outside the checkout. The roster, tag names and published
+summaries for the 2005 sensitivity were entered manually. No manual
+clock alignment or relabeling is needed to run the scripts. The last
 two downloads below are needed for `--tags` or `--families`.
 
 ```sh
@@ -4314,6 +4314,27 @@ then windows over .5, total windows, minimum and maximum. The scorer
 counts subsets by accumulating equal pairs by type. The checker
 enumerates type counts directly. For the 2009 credit bound look for
 `minimum credit errors mother, daughter, both 6 10 10`. In both panels
-`recent` identifies B
-and the previous B used in the local pace check. See [field sources
-and uncertainties](../SOURCES.md#s605f-family-records).
+`recent` identifies B and the previous B used in the local pace check.
+See [field sources and uncertainties](../SOURCES.md#s605f-family-records).
+
+**Extra checks in the full `--all --audit` runs.** The checker prints
+the [matched groups](../theories/failed/variety-sex.md#same-recipient-and-opening)
+under `cell`, with keys, match counts and median B gap for each A.
+Expect five `match difference all` lines, all zero. `with both sexes`
+counts turns in qualifying groups. Expect 25 overall, 12 with young
+callers, three with four peaks and zero after also excluding B2
+competition. `gap MAE ms matched` gives 27.16, 45.99, 57.09 and
+38.89 ms. The scorer's `spacing within` gives 7/9 both ways. `True`
+restricts the call pairs to the same recording.
+
+To verify `older_counts` by hand, use [S605H](../SOURCES.md#s605h-historical-classifications).
+Read Schulz Fig. 3.1 bottom and Antunes Table 3.1 by whale **ID**.
+The column orders differ. For each column sum the counts to get n,
+then sum k(k−1)/2 over all types with k calls to get equal pairs.
+Check row and column sums against the margins (318 and 315 total).
+For 5727 expect (22, 57) and (16, 49). To check the 3 February
+sensitivity, sum the 1+1+3 and 5Reg rows in Antunes Table 3.2 through
+2 February. For 5727 and 5561 respectively use (6, 8) and (11, 12).
+Allow zero through the Table 3.1 count of each other type, giving
+2 × 4 × 4 × 2 cases. Expect `Feb 3` bounds .245631 and .283449.
+The scripts use derived constants. They do not read or verify PDFs.
