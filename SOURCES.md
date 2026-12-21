@@ -159,6 +159,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @Takexito · [#189](https://github.com/DenisSergeevitch/whales2human/pull/189) | [T-189 time precision and S05 scope](theories/failed/identity-reply.md#time-precision-and-ties) | Post hoc review correction. Same [S19A](#s19a-retagged-deployment) and [S05](#s05-birth-encounter) columns as above. End times are recomputed with `math.fsum` and rounded to 1 ns. S05 `SegmentWhale` is used only for an annotation-consistency check, not as speaker identity, following open PR [#159](https://github.com/DenisSergeevitch/whales2human/pull/159). No new external material. No source rows redistributed. |
 | 2026-12-20 | @Takexito · [#403](https://github.com/DenisSergeevitch/whales2human/pull/403) | [T-403 Size and reply](theories/failed/size-reply.md) | Reuse [S19A](#s19a-retagged-deployment) on all 23 tag views (Tag, REC, TsTo, nClicks, ICI1–ICI40, IPI1–IPI40, Focal, codaNUM2018) to rebuild cues, wearer starts, histories and cross-view duplicate flags; `Name`, `Whale` and the prepared pair columns are not used. Reuse only the `Date` column of [S01](#s01-dominica-dialogues) `DominicaCodas.csv`, joined by codaNUM2018, to date each tag. New citation of [S91G](#s91g-pulse-interval-size) for the relation between pulse interval and body length; no data from it. Revised after review: `nClicks` against the 40 stored ICI columns marks incomplete gap vectors, and IPI strings are read exactly on their 1/120 ms (1/125 ms on sw115b, sw133b, sw134a) grid; `Duration` is not used. Second review: a non-reply now needs another S19A coda (any role, same Tag and REC) starting within 30 s after the 3 s horizon, and S19A wearer rows flagged as cross-view duplicates are left out of the wearer IPI. No new data or external material in either revision. No tables redistributed; aggregate counts and row numbers only. |
 | 2026-12-20 | @Takexito · [#297](https://github.com/DenisSergeevitch/whales2human/pull/297) | [T-297](theories/current/pair-range.md) | Reuse [S01](#s01-dominica-dialogues) dialogue rows (REC, nClicks, ICIs, Whale, TsTo) to link codas between same-day tags and fit arrival-time differences. Reuse S01 `DominicaCodas.csv` Date via [S19A](#s19a-retagged-deployment) codaNUM2018, matched on REC, TsTo and nClicks, for recording dates only. Reuse [S06](#s06-depth-and-posture) v2 depth `p` at 10 Hz for 078a, 078c, 090a, 090b, 119a and 119b, and add 091a and 091b from the same archive (checksums in `experiments/pair-range.sha256`), for vertical separation only. No source rows, audio or sensor traces distributed. The post-review single-source fixture in `--selftest` is synthetic and uses no external material. |
+| 2026-12-21 | @vezmenov · [PR #462](https://github.com/DenisSergeevitch/whales2human/pull/462) | [T02 / #462](theories/current/mariana.md) | [S462M](#s462m-mariana-detections). Join two reference lists by UID and score next-gap timing for detector 1 on 14 Pm110 events. Compare angular uncertainty and alternate alignments. [Hashes](experiments/mariana.sha256). No source files included. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1035,6 +1036,24 @@ and [S19A](#s19a-retagged-deployment).
   SHA-256 `a88ea7e59f682472efe14892d858a30d293a53fcc6bdb17561eafcccaed83408`.
   Vachon et al., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
   No source tables or figures redistributed.
+
+## S462M Mariana detections
+
+**NOAA Pacific Islands Fisheries Science Center Cetacean Research
+Program** collected the 2018 [Mariana Archipelago Cetacean Survey](https://www.fisheries.noaa.gov/inport/item/12851)
+(SE18-03). For field methods see Jennifer L. K. McCullough, Johanna L. K.
+Wren, Erin M. Oleson, Ann N. Allen, Zachary A. Siders and Erik S. Norris
+(2021), [An Acoustic Survey of Beaked Whales and Kogia spp. in the Mariana Archipelago Using Drifting Recorders](https://doi.org/10.3389/fmars.2021.664292).
+That paper supplies survey context only.
+
+**NOAA SWFSC SAEL** distributes the earlier MACS2018 DS3 Pm reference
+data in its [CalCurCEAS 2024 Drifter Analysis research compendium](https://github.com/SAEL-SWFSC/CalCurCEAS-2024-Drifter-Analysis/tree/8cea7f3b2bb514f81cb1faccc8221a28db4a35f3/_code/PM_analysis/refSpec).
+Kourtney Burger [added the files in 2025](https://github.com/SAEL-SWFSC/CalCurCEAS-2024-Drifter-Analysis/commit/ad6d8fed1584ede6eb22dab4546951ad3ff4a161).
+Individual Pm110 annotation credit unclear. [CC0 1.0 for content](https://github.com/SAEL-SWFSC/CalCurCEAS-2024-Drifter-Analysis/blob/8cea7f3b2bb514f81cb1faccc8221a28db4a35f3/README.md#license).
+[Three hashes](experiments/mariana.sha256) for detections and both
+reference lists. Use only July 12–13, 2018 DS3 events and UID joins.
+Derive directional links, angular bounds and timing errors. No source
+files, positions or 2024 survey events included.
 
 ## S358G Unit labels
 
