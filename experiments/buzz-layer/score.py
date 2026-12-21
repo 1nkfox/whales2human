@@ -17,13 +17,15 @@ import rdata
 from scipy.optimize import isotonic_regression, minimize
 from scipy.special import expit
 
-SHA = "aba021b76f73f759ac98bc435e85faaca4320812a3526502917365b6cbdbd7b8"
-PAIRS = {
+PRIMARY_SHA = "aba021b76f73f759ac98bc435e85faaca4320812a3526502917365b6cbdbd7b8"
+PRIMARY = {
     "241": ("241a", "241b"),
     "245": ("244a", "245a"),
     "255": ("255b", "255c"),
     "259": ("259a", "259b"),
 }
+TRANSFER_SHA = "966fe64865e55ed970cfd2e1cc54f271b9daa00dc8ae6b5764fcb9c5e06860bb"
+TRANSFER = {"199": ("199a", "199b"), "182": ("182a", "182b"), "186": ("186a", "186b")}
 MINUTE = 600  # tenths of a second
 
 
@@ -64,16 +66,25 @@ class Tag:
         ]
 
 
-def read(path):
-    if hashlib.sha256(path.read_bytes()).hexdigest() != SHA:
-        raise ValueError("Expected the S160W Supplementary_data.Rdata at 0a36e4c")
+def read(path, pairs, sha):
+    if hashlib.sha256(path.read_bytes()).hexdigest() != sha:
+        raise ValueError(f"Unexpected SHA-256 for {path.name}")
     with warnings.catch_warnings():
         warnings.filterwarnings("ignore", 'Missing constructor for R class "POSIX')
         data = rdata.read_rda(path)
-    table = data["mtab"].assign(base=data["fitBool_baseline"])
+    if sha == TRANSFER_SHA:
+        table = data["mtab"].rename(
+            columns={"Tag_ID": "ind", "Start_UTC": "datetime", "fl_rate": "fluken"}
+        )
+        assert (table.nBUZZ.dropna() >= 0).all()
+        table["BUZZ_pres"] = table.nBUZZ.clip(upper=1)
+        table["base"] = table.Session == "Baseline"
+    else:
+        table = data["mtab"].assign(base=data["fitBool_baseline"])
     tags = {}
-    for name in sum(PAIRS.values(), ()):
-        h = table[table.ind == "sw19_" + name].sort_values("datetime")
+    for name in sum(pairs.values(), ()):
+        prefix = {"199": "sw05_", "182": "sw17_", "186": "sw17_"}.get(name[:3], "sw19_")
+        h = table[table.ind == prefix + name].sort_values("datetime")
         stamp = h.datetime.to_numpy() * 10
         time = np.rint(stamp).astype("int64")
         assert np.max(abs(stamp - time)) < 1e-4 and (np.diff(time) == MINUTE).all()
@@ -89,9 +100,10 @@ def read(path):
     return tags
 
 
-def select(tags):
+def select(path, pairs, sha):
+    tags = read(path, pairs, sha)
     rows = []
-    for pair, (left, right) in PAIRS.items():
+    for pair, (left, right) in pairs.items():
         counts = Counter()
         for a, b in [(left, right), (right, left)]:
             donor, rec = tags[a], tags[b]
@@ -170,24 +182,30 @@ def predict(features, y, test):
     return expit(design[test] @ fit.x)
 
 
-def forecast(f):
-    for pair in PAIRS:
-        test = (f.pair == pair).to_numpy()
+def forecast(f, training=None):
+    if training is None:
+        data = f
+        splits = [(f.pair == pair).to_numpy() for pair in PRIMARY]
+    else:
+        data = pd.concat([f, training], ignore_index=True)
+        splits = [data.pair.isin(TRANSFER).to_numpy()]
+    for test in splits:
         for model, features, target in (
-            ("history", f.own, f.y),
-            ("p", f.both, f.y),
-            ("q", f.both, f.x),
+            ("history", data.own, data.y),
+            ("p", data.both, data.y),
+            ("q", data.both, data.x),
         ):
-            f.loc[test, model] = predict(features, target.to_numpy(), test)
+            f.loc[test[: len(f)], model] = predict(features, target.to_numpy(), test)
     f["residual"] = f.x - f.q
     f["factor"] = f.p * (1 - f.p)
     f["weight"] = 50 / (100 + f.gap)
     f["cue"] = f.p + f.factor * f.residual * f.weight
+    f["anchor"] = f.history + f.history * (1 - f.history) * f.residual * f.weight
     f["reverse"] = 2 * f.p - f.cue
     f["constant"] = f.p + 0.25 * f.factor * f.residual
     f["saved"] = (f.y - f.p) ** 2 - (f.y - f.cue) ** 2
     f["near"] = f.gap <= 100
-    f["mass"] = 1 / (len(PAIRS) * f.groupby("pair").y.transform("size"))
+    f["mass"] = 1 / (f.pair.nunique() * f.groupby("pair").y.transform("size"))
 
 
 def ceiling(f):
@@ -223,8 +241,28 @@ def shifts(f):
     return (1 + extreme) / 1000
 
 
+def local(f):
+    # The coefficient of z**k counts assignments giving k joint starts.
+    distribution = np.array([1], dtype=object)
+    near = f[f.near]
+    informative = varied = 0
+    for _, g in near.groupby(["a", near.t // 6000]):
+        x, y = g.x.to_numpy(), g.y.to_numpy()
+        varied += len(g) * (x.min() != x.max())
+        counts = [int(np.roll(x, k) @ y) for k in range(len(x))]
+        informative += int(min(counts) != max(counts))
+        distribution = np.convolve(distribution, np.bincount(counts))
+    joint = int(near.x @ near.y)
+    total = sum(distribution)
+    expected = sum(k * n for k, n in enumerate(distribution)) / total
+    print(
+        f"local {joint} vs {expected:.4f}, tail {sum(distribution[joint:]) / total:.6f}, "
+        f"{varied}/{len(near)} with both x values, {informative} variable blocks"
+    )
+
+
 def report(f):
-    models = ["history", "p", "cue", "constant", "reverse"]
+    models = ["history", "p", "cue", "constant", "reverse", "anchor"]
     losses = f[models].sub(f.y, axis=0).pow(2).groupby(f.pair).mean()
     print(losses.assign(saved=losses.p - losses.cue).to_string(float_format="%.8f"))
     supported = min(f.near.sum(), (~f.near).sum()) >= 30
@@ -240,7 +278,13 @@ def report(f):
             "lag (s)",
             sorted(set(g.lag)),
         )
-    for label, data in [("pair", f), ("caller", f), ("depth", f), ("strict", f[f.strict])]:
+    for label, data in [
+        ("pair", f),
+        ("caller", f),
+        ("depth", f),
+        ("near", f[f.near]),
+        ("strict", f[f.strict]),
+    ]:
         key = {"caller": "a", "depth": "near"}.get(label, "pair")
         for name, g in data.groupby(key):
             rates = [f"{int(g.y[g.x == x].sum())}/{sum(g.x == x)}" for x in [1, 0]]
@@ -257,8 +301,9 @@ def report(f):
             )
     avg = losses.mean()
     saving = losses.p - losses.cue
-    leave = (saving.sum() - saving) / (len(PAIRS) - 1)
+    leave = (saving.sum() - saving) / (f.pair.nunique() - 1)
     strict = f[f.strict].groupby("pair").saved.mean()
+    local(f)
     tail = shifts(f)
     print("equal pairs", " ".join(f"{k}={v:.8f}" for k, v in avg.items()))
     print("omit pair", " ".join(f"{k}={v:+.8f}" for k, v in leave.items()))
@@ -272,24 +317,38 @@ def report(f):
             saving.mean() < 0.001
             or avg.cue >= min(avg.history, avg.constant)
             or (saving > 0).sum() < 3
-            or saving["241"] <= 0
+            or ("241" in saving and saving["241"] <= 0)
         ):
             verdict = "RETIRE"
-        elif leave.min() > 0 and len(strict) == len(PAIRS) and strict.mean() > 0 and tail <= 0.05:
+        elif (
+            leave.min() > 0
+            and len(strict) == f.pair.nunique()
+            and strict.mean() > 0
+            and tail <= 0.05
+        ):
             verdict = "CANDIDATE"
     print(verdict)
+
+
+def show(cases, details):
+    report(cases)
+    if details:
+        columns = "pair a ar b br lag gap x y strict history p q cue constant reverse saved"
+        print("row", columns)
+        for case in cases[columns.split()].itertuples(index=False, name=None):
+            print("row", *case)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--transfer", type=Path, help="S148M Manuscript_mtab_etab.Rd")
     args = parser.parse_args()
-    cases = select(read(args.archive))
+    cases = select(args.archive, PRIMARY, PRIMARY_SHA)
     forecast(cases)
-    report(cases)
-    if args.details:
-        columns = "pair a ar b br lag gap x y strict history p q cue constant reverse saved"
-        print("row", columns)
-        for case in cases[columns.split()].itertuples(index=False, name=None):
-            print("row", *case)
+    show(cases, args.details)
+    if args.transfer:
+        earlier = select(args.transfer, TRANSFER, TRANSFER_SHA)
+        forecast(earlier, training=cases)
+        show(earlier, args.details)
