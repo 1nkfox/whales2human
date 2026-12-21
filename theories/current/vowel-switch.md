@@ -70,7 +70,14 @@ sw103a and sw119a have no human vowel labels in S58B, and 52 of
 sw119b's 54 wearer codas are cross-view duplicates. sw133b has no wearer flags. **Duplicate
 rule:** 457 rows were flagged. These are wearer codas with the same click
 count and every gap within 2 ms on another tag of the same date, and both
-sides of each match are flagged. Without the flags, 215 more cases would
+sides of each match are flagged. *Clarification after review (the plan
+text is unchanged):* "every stored gap" in the plan means the coda's own
+first n − 1 gaps (at most 40), which is what both scripts compare. Read
+literally, comparing all 40 stored ICI columns, the rule flags 455 rows.
+Twelve rows carry stray non-zero values beyond their click count, and two
+of them (S19A lines 3513 and 3608) lose their flag under the literal reading.
+The retained case list is identical under both readings, so no case or score
+changes. Without the flags, 215 more cases would
 have been retained, 69 of them with `heard = 1`. These counts are cases
 (codas), not animals. **The dominant tag, sw061b (2 March 2015),
 supplies 176 of the 498 cases and 91 of the 248 `heard = 1` cases.**

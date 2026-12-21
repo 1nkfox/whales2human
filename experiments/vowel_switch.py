@@ -594,6 +594,39 @@ def report_common(hand, auto):
                   f"heard = 0 {cells[1]}")
 
 
+# ---------------------------------------------------------------- post hoc (review by @siriusfreak)
+# Everything below this line up to summary() was added after the #445 review.
+# None of it is in the frozen plan, none of it is a gate, and none of it can
+# change the verdict. Descriptive diagnostics on the same 498 cases.
+
+def all_columns_flags(root, hashes, rows):
+    """Records check: the plan says 'every stored gap'. The scorer compares
+    the first min(n - 1, 40) gaps. Recount with all 40 ICI columns (blank
+    columns must be blank on both sides)."""
+    raw = {}
+    with checked(root, S19A, hashes).open(encoding="utf-8-sig", newline="") as f:
+        for line, r in enumerate(csv.DictReader(f), 2):
+            raw[line] = [r[f"ICI{j}"].strip() for j in range(1, 41)]
+    stray = [r for r in rows if any(g and Fraction(g) != 0 for g in raw[r["line"]][min(r["n"] - 1, 40):])]
+    by_date = defaultdict(list)
+    for r in rows:
+        if r["tdate"]:
+            by_date[r["tdate"]].append(r)
+    flagged = set()
+    for group in by_date.values():
+        for a in group:
+            if a["focal"] != 1:
+                continue
+            for b in group:
+                if b["tag"] == a["tag"] or b["n"] != a["n"]:
+                    continue
+                if all((not x and not y) or (x and y and abs(Fraction(x) - Fraction(y)) <= TOL)
+                       for x, y in zip(raw[a["line"]], raw[b["line"]])):
+                    flagged.add(a["line"])
+                    flagged.add(b["line"])
+    return flagged, stray
+
+
 def summary(cases, tags, label):
     ys = [c["y"] for c in cases]
     g = gates(cases, ys, 0, random.Random(SEED))
@@ -695,6 +728,14 @@ def main():
     _, acases, _ = select(rows, flagged, "auto")
     summary(acases, tags, "2. automated label (autovbycoda)")
     report_common(cases, acases)
+    print("\nPost hoc review diagnostics (after the #445 review by @siriusfreak; not gates)")
+    fl40, stray = all_columns_flags(Path(args.root), manifest(), rows)
+    _, c40, _ = select(rows, fl40)
+    print(f"Records: flagged rows comparing all 40 stored ICI columns {len(fl40)} "
+          f"(first n - 1 gaps: {len(flagged)}; differing lines "
+          f"{', '.join(str(x) for x in sorted(fl40 ^ flagged))}); rows with non-zero gaps "
+          f"beyond their click count {len(stray)}; retained cases under the all-column rule "
+          f"{len(c40)}, same case list {[c['line'] for c in c40] == [c['line'] for c in cases]}")
     print(f"\nVerdict: {verdict}")
     if args.cases:
         with open(args.cases, "w", newline="") as f:

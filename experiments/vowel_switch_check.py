@@ -523,6 +523,31 @@ def main():
     print("duplicate flags: %d flagged rows (%d ordered wearer->other matches); by tag %s" % (
         nflag, pairs, dict(sorted(Counter(r.tag for r in rows if r.flag).items()))))
 
+    # post hoc (review of #445): the plan's wording "every stored gap" read
+    # literally, i.e. all 40 ICI columns, blank only matching blank
+    ici = {line: [d.get("ICI%d" % k, "").strip() for k in range(1, MAX_GAPS + 1)] for line, d in s19}
+    flag40 = set()
+    for key, rs in grp.items():
+        for w in rs:
+            if w.focal != 1:
+                continue
+            for o in rs:
+                if o.tag == w.tag:
+                    continue
+                ok = True
+                for x, y in zip(ici[w.line], ici[o.line]):
+                    if not x and not y:
+                        continue
+                    dx, dy = dec(x), dec(y)
+                    if dx is None or dy is None or abs(dx - dy) > DUP_TOL:
+                        ok = False
+                        break
+                if ok:
+                    flag40.add(w.line)
+                    flag40.add(o.line)
+    print("post hoc: flagged rows comparing all 40 stored ICI columns: %d (lines only under the "
+          "first n-1 rule: %s)" % (len(flag40), sorted({r.line for r in rows if r.flag} - flag40)))
+
     print("\ntag dates:")
     for t in sorted(tag_date):
         print("  %s %s" % (t, tag_date[t]))
