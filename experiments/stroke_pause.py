@@ -273,7 +273,7 @@ class TagRows(list):
         return self[bisect.bisect_right(self.starts, lo):bisect.bisect_right(self.starts, hi)]
 
 
-def coda_context(t, tag_rows, flagged, cue=None):
+def coda_context(t, tag_rows, flagged, cue=None, own=False):
     """Marks available at t: wearer calling, unknown ends, duplicates, count.
 
     Codas last a few seconds, so rows that started more than 60 s before t
@@ -293,7 +293,8 @@ def coda_context(t, tag_rows, flagged, cue=None):
                 dup_hist = True
             continue
         running = r["end"] > t
-        if r["focal"] == 1 and (running or (cue is not None and r["start"] >= cue["start"])):
+        if r["focal"] == 1 and not (own and is_cue) and (
+                running or (cue is not None and r["start"] >= cue["start"])):
             wearer = True
         if r["line"] in flagged and (running or r["end"] > t - HIST):
             dup_hist = True
@@ -310,12 +311,12 @@ def dup_target(t, tag_rows, flagged, horizon=15):
     return any(r["line"] in flagged for r in tag_rows.between(t, t + horizon))
 
 
-def evaluate(t, kind, s, tag_rows, flagged, cue=None):
+def evaluate(t, kind, s, tag_rows, flagged, cue=None, own=False):
     """First failing reason or the case dict. kind is 'cue' or 'control'."""
     reason, f = rhythm_state(t, s)
     if reason:
         return reason, None
-    ctx = coda_context(t, tag_rows, flagged, cue)
+    ctx = coda_context(t, tag_rows, flagged, cue, own)
     if ctx["wearer"]:
         return "wearer calling", None
     if kind == "control" and ctx["nearby"]:
@@ -771,6 +772,231 @@ def details(cases):
               + " ".join(f"{d}/{len(g)}" for d, g in zip(dly, groups)))
 
 
+# ---------------------------------------------------------------- post hoc diagnostics
+
+DIVE_SURFACE = 10   # m; a dive is a maximal run of finite samples with depth >= 10 m
+
+
+def dive_ids(p):
+    """Dive number of every sample (-1 above DIVE_SURFACE m or non-finite)."""
+    deep = np.isfinite(p) & (p >= DIVE_SURFACE)
+    starts = np.flatnonzero(deep & ~np.r_[False, deep[:-1]])
+    ids = np.cumsum(deep & ~np.r_[False, deep[:-1]]) - 1
+    return np.where(deep, ids, -1), len(starts)
+
+
+def depth_band(c):
+    return "20-100 m" if c["depth"] < 100 else ("100-300 m" if c["depth"] < 300 else ">=300 m")
+
+
+def rate_line(label, g):
+    cu = [c["Y"] for c in g if c["cue"]]
+    co = [c["Y"] for c in g if not c["cue"]]
+    rd = mh_rd(g) if cu and co else float("nan")
+    return (f"  {label}: cues delayed {sum(cu)}/{len(cu)}, controls {sum(co)}/{len(co)} = "
+            f"{(sum(co) / len(co)) if co else float('nan'):.3f}, MH RD by tag {rd:+.3f}")
+
+
+def matched_expected(dev, depth_tol=25):
+    """Each cue against controls of the same tag and vertical direction within depth_tol m."""
+    ctrl = defaultdict(list)
+    for c in dev:
+        if not c["cue"]:
+            ctrl[(c["tag"], direction(c))].append(c)
+    obs = exp = 0.0
+    n = unmatched = 0
+    per_tag = defaultdict(lambda: [0, 0.0, 0])
+    for c in dev:
+        if not c["cue"]:
+            continue
+        m = [x["Y"] for x in ctrl[(c["tag"], direction(c))] if abs(x["depth"] - c["depth"]) <= depth_tol]
+        if not m:
+            unmatched += 1
+            continue
+        n += 1
+        obs += c["Y"]
+        exp += sum(m) / len(m)
+        per_tag[c["tag"]][0] += c["Y"]
+        per_tag[c["tag"]][1] += sum(m) / len(m)
+        per_tag[c["tag"]][2] += 1
+    return int(obs), exp, n, unmatched, dict(per_tag)
+
+
+def dive_bootstrap(dev, draws=2000, seed=SEED):
+    """Resample dives (all development dives holding a retained case) with replacement;
+    MH risk difference stratified by tag."""
+    by = defaultdict(list)
+    for c in dev:
+        by[(c["tag"], c["dive"])].append(c)
+    keys = sorted(by)
+    rng = np.random.default_rng(seed)
+    vals = []
+    for _ in range(draws):
+        sample = [c for j in rng.choice(len(keys), len(keys), replace=True) for c in by[keys[j]]]
+        v = mh_rd(sample)
+        if not math.isnan(v):
+            vals.append(v)
+    return float(np.percentile(vals, 2.5)), float(np.percentile(vals, 97.5)), len(keys)
+
+
+def own_coda_cases(sensors, by_tag, flagged, tagdate):
+    """Post hoc contrast: the wearer's own coda ends scored with the cue rules. The
+    wearer-calling rule ignores the cue row itself; spacing is applied among own codas."""
+    out = []
+    for tag, s in sensors.items():
+        tr = by_tag[tag]
+        last = None
+        for r in sorted((r for r in tr if r["focal"] == 1 and r["end"] is not None),
+                        key=lambda r: (r["end"], r["line"])):
+            t0 = r["end"]
+            if floor_index(t0, s["fs"]) >= len(s["p"]):
+                continue
+            reason, f = evaluate(t0, "cue", s, tr, flagged, cue=r, own=True)
+            if reason is None and last is not None and t0 - last < SPACE:
+                reason = "spacing"
+            if reason:
+                continue
+            last = t0
+            f.update(tag=tag, date=tagdate[tag], line=r["line"], dive=int(s["dive"][f["k"]]))
+            out.append(f)
+    return out
+
+
+def accel_crossings(root, hashes, tag):
+    """Upward zero crossings of the whale-frame z acceleration (Aw[:, 2]), with the
+    same causal 0.10-0.35 Hz band-pass as the pitch stroke signal."""
+    name = sensor_name(tag, hashes)
+    m = loadmat(checked(root, name, hashes), variable_names=["Aw", "fs"])
+    fs = Fraction(str(float(np.asarray(m["fs"]).ravel()[0])))
+    return crossings(stroke_signal(np.asarray(m["Aw"], float)[:, 2], fs))
+
+
+def diagnostics(root, hashes, cases, sensors, rows, flagged, tagdate):
+    """Post hoc diagnostics after the review of #426 (not part of the verdict)."""
+    print("\nDIAGNOSTICS (post hoc, after review of #426; not part of the verdict)")
+    by_tag = defaultdict(list)
+    for r in rows:
+        by_tag[r["tag"]].append(r)
+    by_tag = {t: TagRows(v) for t, v in by_tag.items()}
+    ndives = {}
+    for tag, s in sensors.items():
+        s["dive"], ndives[tag] = dive_ids(s["p"])
+    for c in cases:
+        c["dive"] = int(sensors[c["tag"]]["dive"][c["k"]])
+    dev = [c for c in cases if c["date"] in DEV_DATES]
+    top = Counter(c["tag"] for c in dev if c["cue"]).most_common(1)[0][0]
+    rest = [c for c in dev if c["tag"] != top]
+    # 1. bands
+    print(" 1. development by vertical direction (depth rate > 0.3 descending, < -0.3 ascending):")
+    for dname in ("descending", "level", "ascending"):
+        print(rate_line(dname, [c for c in dev if direction(c) == dname]))
+    print("    development by depth at t0:")
+    for b in ("20-100 m", "100-300 m", ">=300 m"):
+        print(rate_line(b, [c for c in dev if depth_band(c) == b]))
+    o, e, n, un, pt = matched_expected(dev)
+    print(f"    matched on tag, direction and depth within 25 m: {n} cues matched ({un} without a "
+          f"match), delayed {o} observed vs {e:.2f} expected from matched controls")
+    print("      per tag: " + ", ".join(f"{t} {v[0]}/{v[2]} vs {v[1]:.2f}" for t, v in sorted(pt.items())))
+    o2, e2, n2, un2, _ = matched_expected(rest)
+    print(f"      without {top}: {o2} observed vs {e2:.2f} expected on {n2} cues")
+    strata = defaultdict(lambda: [0, 0, 0, 0])
+    for c in dev:
+        st = strata[(c["tag"], direction(c), int(c["depth"] // 25))]
+        st[0 if c["cue"] else 2] += 1
+        st[1 if c["cue"] else 3] += c["Y"]
+    used = [v for v in strata.values() if v[0] and v[2]]
+    sdev = [dict(c, tag=f"{c['tag']}|{direction(c)}|{int(c['depth'] // 25)}") for c in dev]
+    print(f"    stratified by tag x direction x 25 m depth bin: {sum(v[0] for v in used)} cues in "
+          f"{len(used)} strata with controls, delayed {sum(v[1] for v in used)} observed vs "
+          f"{sum(v[0] * v[3] / v[2] for v in used):.2f} expected, MH RD {mh_rd(sdev):+.4f}")
+    # 2. units
+    print(f" 2. units (development; dive = run of samples at >= {DIVE_SURFACE} m; episode = cues "
+          "on one tag separated by <= 600 s or <= 120 s):")
+    cues = [c for c in dev if c["cue"]]
+    for label, g in (("cue cases", cues), ("delayed cue cases", [c for c in cues if c["Y"]]),
+                     (f"cue cases without {top}", [c for c in cues if c["tag"] != top]),
+                     (f"delayed without {top}", [c for c in cues if c["Y"] and c["tag"] != top])):
+        eps = {}
+        for gap in (600, 120):
+            n_ep = 0
+            for tag in sorted({c["tag"] for c in g}):
+                ts = sorted(c["t"] for c in cues if c["tag"] == tag)
+                ep = np.cumsum([0] + [int(b - a > gap) for a, b in zip(ts[:-1], ts[1:])])
+                n_ep += len({ep[ts.index(c["t"])] for c in g if c["tag"] == tag})
+            eps[gap] = n_ep
+        dv = {(c["tag"], c["dive"]) for c in g}
+        print(f"    {label}: {len(g)} in {len({c['tag'] for c in g})} tags, {eps[600]} episodes "
+              f"(600 s) / {eps[120]} (120 s), {len(dv)} dives")
+    dcount = Counter((c["tag"], c["dive"]) for c in cues if c["Y"])
+    print("    delays per dive: " + ", ".join(f"{t} dive {d}: {n}" for (t, d), n in dcount.most_common()))
+    for label, g in (("all tags", dev), (f"without {top}", rest)):
+        lo, hi, nd = dive_bootstrap(g)
+        print(f"    dive bootstrap, {label} (2000 draws over {nd} development dives with a retained "
+              f"case, seed {SEED}): MH RD {mh_rd(g):+.4f}, 95% [{lo:+.4f}, {hi:+.4f}]")
+    # 3. own codas
+    own = [c for c in own_coda_cases(sensors, by_tag, flagged, tagdate) if c["date"] in DEV_DATES]
+    print(" 3. other-whale cue ends vs the wearer's own coda ends (same rules; development):")
+    for label, keep in (("all tags", lambda c: True), (f"without {top}", lambda c: c["tag"] != top)):
+        a = [c["Y"] for c in cues if keep(c)]
+        b = [c["Y"] for c in own if keep(c)]
+        print(f"    {label}: other-whale {sum(a)}/{len(a)}, own coda {sum(b)}/{len(b)}")
+    both = {(c["tag"], c["dive"]) for c in cues} & {(c["tag"], c["dive"]) for c in own}
+    a = [c["Y"] for c in cues if c["tag"] != top and (c["tag"], c["dive"]) in both]
+    b = [c["Y"] for c in own if c["tag"] != top and (c["tag"], c["dive"]) in both]
+    print(f"    without {top}, dives holding both kinds: other-whale {sum(a)}/{len(a)}, own coda {sum(b)}/{len(b)}")
+    # 4. codas starting inside a control's outcome window
+    def coda_in_window(c):
+        tr = by_tag[c["tag"]]
+        return any(True for _ in tr.between(Fraction(c["t"]), c["Fq"] + c["Pq"] / 2))
+    hit = [c for c in dev if not c["cue"] and coda_in_window(c)]
+    print(f" 4. controls with an annotated coda (any role) starting in (t, F + P/2]: {len(hit)} of "
+          f"{sum(1 for c in dev if not c['cue'])}, delayed {sum(c['Y'] for c in hit)}")
+    cdives = {(c["tag"], c["dive"]) for c in cues}
+    for (tag, d) in sorted(cdives):
+        g = [c for c in dev if c["tag"] == tag and c["dive"] == d and not c["cue"]]
+        if len(g) <= 1:
+            print(f"    cue dive {tag} {d}: {sum(1 for c in cues if (c['tag'], c['dive']) == (tag, d))} cues "
+                  f"({sum(c['Y'] for c in cues if (c['tag'], c['dive']) == (tag, d))} delayed), controls "
+                  + (", ".join(f"t {c['t']:.0f} Y {c['Y']} coda in window {coda_in_window(c)}" for c in g) or "none"))
+    clean = [c for c in dev if c["cue"] or not coda_in_window(c)]
+    f2 = lodo(clean, list(DEV_DATES))
+    print(f"    dropping those controls: controls {sum(1 for c in clean if not c['cue'])}, delayed "
+          f"{sum(c['Y'] for c in clean if not c['cue'])}; MH RD {mh_rd(clean):+.4f}, mean gain "
+          f"{np.mean([x['gain'] for x in f2.values()]):+.10f} "
+          f"({sum(x['gain'] > 0 for x in f2.values())}/{len(f2)} positive)")
+    dom = max(DEV_DATES, key=lambda d: sum(c["cue"] for c in clean if c["date"] == d))
+    f3 = lodo([c for c in clean if c["date"] != dom], [d for d in DEV_DATES if d != dom])
+    print(f"    and dropping {dom}: mean gain {np.mean([x['gain'] for x in f3.values()]):+.10f}, "
+          f"coef > 0 every fold {all(x['coef'] > 0 for x in f3.values())}")
+    # 5. delayed cues whose forecast stroke was already missing before t0, shared with a control
+    for c in cues:
+        if not c["Y"]:
+            continue
+        shared = [x for x in dev if not x["cue"] and x["tag"] == c["tag"] and x["Y"] and
+                  x["t"] < c["t"] <= x["Fq"] + x["Pq"] / 2]
+        for x in shared:
+            print(f" 5. delayed cue line {c['line']} (t0 {c['t']:.2f} s, phase {c['phase']:.2f}) lies inside "
+                  f"the outcome window of delayed control t {x['t']:.0f} s (forecast {x['F']:.2f} s); "
+                  "the missing stroke was due before the coda ended")
+    # 6. the proposed next rule on the development data
+    for label, g in (("all tags", dev), (f"without {top}", rest)):
+        print(rate_line(f" 6. descending or level ({label})", [c for c in g if direction(c) != "ascending"]))
+    # 7. accelerometer crossings in the outcome window
+    print(" 7. upward crossings of band-passed whale-frame z acceleration (Aw) in (k, F + P/2]:")
+    acc = {}
+    res = Counter()
+    for c in cues:
+        if c["tag"] not in acc:
+            acc[c["tag"]] = accel_crossings(root, hashes, c["tag"])
+        up = acc[c["tag"]]
+        fs = sensors[c["tag"]]["fs"]
+        last = math.floor((c["Fq"] + c["Pq"] / 2) * fs)
+        hit = bool(np.any((up > c["k"]) & (up <= last)))
+        res[(c["Y"], hit)] += 1
+    print(f"    delayed cues with a crossing {res[(1, True)]}/{res[(1, True)] + res[(1, False)]}; "
+          f"non-delayed {res[(0, True)]}/{res[(0, True)] + res[(0, False)]}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("root")
@@ -784,6 +1010,10 @@ def main():
                          "zero inter-click interval as having an unknown end")
     ap.add_argument("--details", action="store_true",
                     help="post hoc: list retained cues and delay rates by vertical direction")
+    ap.add_argument("--diagnostics", action="store_true",
+                    help="post hoc (review of #426): direction/depth bands, matched comparison, "
+                         "episode and dive units, dive bootstrap, own-coda contrast, controls "
+                         "with a coda in the outcome window, accelerometer crossings")
     args = ap.parse_args()
     if args.perms < 0:
         ap.error("--perms must be >= 0")
@@ -799,7 +1029,7 @@ def main():
         return
     print("tag dates (S01 Date):", ", ".join(f"{t} {d}" for t, d in sorted(tagdate.items())))
     print(f"cross-view duplicate flags: {len(flagged)} rows")
-    cases, placebo, cc, kc, _ = build(root, hashes, rows, tagdate, flagged)
+    cases, placebo, cc, kc, sensors = build(root, hashes, rows, tagdate, flagged)
     tc = report_counts("Cue candidates (non-wearer codas)", cc, CUE_REASONS)
     kt = report_counts("Control candidates (10 s grid)", kc, CTRL_REASONS)
     print(f"duplicate blocks: cues history {tc['duplicate in history']}, target "
@@ -816,6 +1046,8 @@ def main():
     later = [c for c in cases if c["date"] not in DEV_DATES]
     if args.details:
         details(cases)
+    if args.diagnostics:
+        diagnostics(root, hashes, cases, sensors, rows, flagged, tagdate)
     print("\nPer date (development first): cues, controls, delayed share cue / control")
     for d in sorted({c["date"] for c in cases}, key=lambda d: (d not in DEV_DATES, d)):
         g = [c for c in cases if c["date"] == d]

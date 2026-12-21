@@ -5,7 +5,7 @@ Written from the plan without importing stroke_pause.py. Own CSV parsing
 own medians and Newton solver in plain Python. SciPy is used only to read
 the MAT files and to obtain the same Butterworth coefficients.
 
-    python -I experiments/stroke_pause_check.py "$D" [--cases FILE] [--compare FILE] [--p P] [--zero-ici-unknown]
+    python -I experiments/stroke_pause_check.py "$D" [--cases FILE] [--compare FILE] [--p P] [--zero-ici-unknown] [--diagnostics]
     python -I experiments/stroke_pause_check.py --test    # synthetic self-tests
 
 Reproduces every case label, the leave-one-date-out gains, the MH risk
@@ -225,7 +225,7 @@ def placebo_moment(st, T):
     return None
 
 
-def marks_context(t, rows, flags, cue):
+def marks_context(t, rows, flags, cue, own=False):
     w = un = dh = near = False
     n30 = 0
     for r in rows:
@@ -240,7 +240,7 @@ def marks_context(t, rows, flags, cue):
                     dh = True
             continue
         live = r["en"] > t
-        if r["fo"] == 1 and (live or (cue is not None and r["st"] >= cue["st"])):
+        if r["fo"] == 1 and not (own and me) and (live or (cue is not None and r["st"] >= cue["st"])):
             w = True
         if r["ln"] in flags and (live or r["en"] > t - 30):
             dh = True
@@ -251,11 +251,11 @@ def marks_context(t, rows, flags, cue):
     return w, un, dh, near, n30
 
 
-def judge(t, kind, T, rows, flags, cue=None):
+def judge(t, kind, T, rows, flags, cue=None, own=False):
     why, f = state(t, T)
     if why:
         return why, None
-    w, un, dh, near, n30 = marks_context(t, rows, flags, cue)
+    w, un, dh, near, n30 = marks_context(t, rows, flags, cue, own)
     if w:
         return "wearer calling", None
     if kind == "control" and near:
@@ -281,7 +281,7 @@ def judge(t, kind, T, rows, flags, cue=None):
     return None, f
 
 
-def cohort(root, pins, rows, tdate, flags):
+def cohort(root, pins, rows, tdate, flags, keep=None):
     bytag = defaultdict(list)
     for r in rows:
         bytag[r["tag"]].append(r)
@@ -299,6 +299,8 @@ def cohort(root, pins, rows, tdate, flags):
             tally["cue: no sensor file"] += len(nonw)
             continue
         T = Tag(root / fn[0])
+        if keep is not None:
+            keep[tag] = T
         prev = None
         order = sorted(nonw, key=lambda r: (r["en"] is None, r["en"] if r["en"] is not None else 0, r["ln"]))
         for r in order:
@@ -492,6 +494,115 @@ def self_test():
           "cue-end rule 88.8 s (label 1); t_p unchanged after replacing later marks")
 
 
+# ---------------------------------------------------------------- post hoc diagnostics (review of #426)
+
+def vdir(c):
+    r = c["depth_rate"]
+    return "descending" if r > 0.3 else ("ascending" if r < -0.3 else "level")
+
+
+def dives_of(p, surface=10):
+    """Dive number per sample: maximal runs of finite depth >= surface m; -1 elsewhere."""
+    out, n, inside = [], -1, False
+    for v in p:
+        deep = isfin(v) and v >= surface
+        if deep and not inside:
+            n += 1
+        inside = deep
+        out.append(n if deep else -1)
+    return out
+
+
+def own_cases(tags, bytag, flags, tdate):
+    """The wearer's own coda ends scored with the cue rules; the wearer-calling rule
+    ignores the cue row itself; spacing among own codas."""
+    out = []
+    for tag, T in tags.items():
+        rows, prev = bytag[tag], None
+        for r in sorted((r for r in rows if r["fo"] == 1 and r["en"] is not None),
+                        key=lambda r: (r["en"], r["ln"])):
+            if math.floor(r["en"] * T.fs) >= len(T.p):
+                continue
+            why, f = judge(r["en"], "cue", T, rows, flags, r, own=True)
+            if why is None and prev is not None and r["en"] - prev < 10:
+                why = "spacing"
+            if why:
+                continue
+            prev = r["en"]
+            f.update(tag=tag, date=tdate[tag], cue=2, line=r["ln"])
+            out.append(f)
+    return out
+
+
+def diagnose(root, pins, cases, tags, rows, flags, tdate):
+    print("DIAGNOSTICS (post hoc, review of #426; random dive bootstrap not repeated)")
+    bytag = defaultdict(list)
+    for r in rows:
+        bytag[r["tag"]].append(r)
+    dv = {t: dives_of(T.p) for t, T in tags.items()}
+    for c in cases:
+        c["dive"] = dv[c["tag"]][c["k"]]
+    dev = [c for c in cases if c["date"] in DEV]
+    cues = [c for c in dev if c["cue"]]
+    top = Counter(c["tag"] for c in cues).most_common(1)[0][0]
+
+    def line(label, g):
+        a = [c["Y"] for c in g if c["cue"]]
+        b = [c["Y"] for c in g if not c["cue"]]
+        print(f"  {label}: cues {sum(a)}/{len(a)}, controls {sum(b)}/{len(b)}, MH RD {mh(g):+.3f}")
+    for d in ("descending", "level", "ascending"):
+        line(d, [c for c in dev if vdir(c) == d])
+    for lab, lo, hi in (("20-100 m", 20, 100), ("100-300 m", 100, 300), (">=300 m", 300, 1e9)):
+        line(lab, [c for c in dev if lo <= c["depth"] < hi])
+    for lab, g in (("all", dev), ("without " + top, [c for c in dev if c["tag"] != top])):
+        obs = exp = n = 0
+        for c in g:
+            if c["cue"]:
+                m = [x["Y"] for x in g if not x["cue"] and x["tag"] == c["tag"] and vdir(x) == vdir(c)
+                     and abs(x["depth"] - c["depth"]) <= 25]
+                if m:
+                    n += 1
+                    obs += c["Y"]
+                    exp += sum(m) / len(m)
+        print(f"  matched (tag, direction, depth within 25 m), {lab}: {n} cues, {obs} observed vs {exp:.2f} expected")
+    for lab, g in (("cue cases", cues), ("delayed", [c for c in cues if c["Y"]])):
+        ep = set()
+        for c in g:
+            ts = sorted(x["t"] for x in cues if x["tag"] == c["tag"])
+            i = ts.index(c["t"])
+            while i > 0 and ts[i] - ts[i - 1] <= 600:
+                i -= 1
+            ep.add((c["tag"], ts[i]))
+        print(f"  {lab}: {len(g)}, tags {len({c['tag'] for c in g})}, episodes (600 s) {len(ep)}, "
+              f"dives {len({(c['tag'], c['dive']) for c in g})}")
+    own = [c for c in own_cases(tags, bytag, flags, tdate) if c["date"] in DEV]
+    for c in own:
+        c["dive"] = dv[c["tag"]][c["k"]]
+    both = {(c["tag"], c["dive"]) for c in cues} & {(c["tag"], c["dive"]) for c in own}
+    for lab, keep in (("all tags", lambda c: True), ("without " + top, lambda c: c["tag"] != top),
+                      ("without " + top + ", dives with both",
+                       lambda c: c["tag"] != top and (c["tag"], c["dive"]) in both)):
+        a = [c["Y"] for c in cues if keep(c)]
+        b = [c["Y"] for c in own if keep(c)]
+        print(f"  other-whale vs own coda, {lab}: {sum(a)}/{len(a)} vs {sum(b)}/{len(b)}")
+    win = [c for c in dev if not c["cue"] and any(
+        c["t"] < r["st"] <= c["Fq"] + c["Pq"] / 2 for r in bytag[c["tag"]])]
+    print(f"  controls with a coda starting in (t, F + P/2]: {len(win)}, delayed {sum(c['Y'] for c in win)}")
+    acc = {}
+    tally = Counter()
+    for c in cues:
+        if c["tag"] not in acc:
+            fn = [n for n in pins if n.startswith("S06/") and n[9:13] == c["tag"]][0]
+            m = loadmat(root / fn, variable_names=["Aw"])
+            b, a = butter(2, [0.10, 0.35], btype="band", fs=float(tags[c["tag"]].fs))
+            z = bandpass([v if isfin(v) else 0.0 for v in m["Aw"][:, 2].tolist()], list(b), list(a))
+            acc[c["tag"]] = [i for i in range(1, len(z)) if z[i - 1] < 0 <= z[i]]
+        last = math.floor((c["Fq"] + c["Pq"] / 2) * tags[c["tag"]].fs)
+        tally[(c["Y"], any(c["k"] < i <= last for i in acc[c["tag"]]))] += 1
+    print(f"  Aw z crossing in the outcome window: delayed {tally[(1, True)]}/{tally[(1, True)] + tally[(1, False)]}, "
+          f"not delayed {tally[(0, True)]}/{tally[(0, True)] + tally[(0, False)]}")
+
+
 def main():
     if "--test" in sys.argv:
         self_test()
@@ -505,7 +616,8 @@ def main():
           if zero else "more than 40 clicks = unknown (plan rule)")
     rows, tdate = codas(root, zero)
     flags = duplicates(rows)
-    cases, tally, placebos = cohort(root, pins, rows, tdate, flags)
+    tags = {} if "--diagnostics" in sys.argv else None
+    cases, tally, placebos = cohort(root, pins, rows, tdate, flags, tags)
     print("duplicate-flagged rows", len(flags))
     for k in sorted(tally):
         print(f"  {k}: {tally[k]}")
@@ -560,6 +672,8 @@ def main():
         print(f"  later {d}: gain {v['gain']:+.9f} excess {v['excess']:+.6f}")
     print(f"later mean gain {sum(v['gain'] for v in tf.values()) / len(tf):+.10f}, "
           f"MH RD {mh([c for c in cases if c['date'] not in DEV]):+.6f}")
+    if "--diagnostics" in sys.argv:
+        diagnose(root, pins, cases, tags, rows, flags, tdate)
 
 
 if __name__ == "__main__":
