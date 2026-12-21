@@ -270,6 +270,31 @@ to the alternatives. The high S05 median survives the length restriction.
 Evidence that the ending itself matters would require more openings
 of comparable length without a trigger and independent follow-up.
 
+### Keeping every selected row
+
+The ranges above allow different hits to be selected. A [follow-up
+plan](ending-interval-audit-plan.md) at `33f294a6` asked whether
+one swap could change the majority **without** changing the selected
+rows. It can in both sources. These are deliberately selected examples
+in maximum assignments. Times below are lags in seconds.
+
+| Source | Hit lines and lags | Control lines and lags, in initial order | Longer, initial → swapped |
+| --- | --- | --- | --- |
+| S01, 2015-03-26 | 1688: 2.4162682, 1690: 6.6381779 | 1685: 5.5754273, 1671: 8.9902969 | 2/5 → 3/5 |
+| S05, CETI23-292 | 4194: 0.97370, 4373: 3.36261 | 4783: 2.28900, 4173: 0.39300 | 11/22 → 12/22 |
+
+On S01 all four calls have **20 clicks**. Initially neither hit has
+a longer lag. Give 1690 the shorter control and it does. Keep
+1075:1061, 1703:1672 and 2295:2294 fixed. The same example works
+with the disputed deletions and with one intact tag per date.
+
+On S05 both hits have 17 clicks; the controls have 16 and 19.
+The same two length differences remain. Swapping the controls
+changes one longer interval to two and takes a tie to a majority.
+This sensitivity concerns one-to-one pairing only. The original
+median over all available controls for each hit requires no such
+choice.
+
 ## Disjoint transitions and short intervals
 
 Among the 2,748 reconstructed rows, 275 recording-label groups leave
@@ -574,3 +599,12 @@ sets of used controls. After including singleton streams in the
 checker (S01 hit 2322 has no edge), all 1,688 lines agreed. Both
 extrema also matched exhaustive assignment on all 512 three-by-three
 graphs with four lag patterns each.
+
+Add `--swaps` for eight more lines. `swap` gives the number of
+candidate exchanges (3 on S01, 246 on S05), maximum pairs, counts
+before and after, then the two hit and two initial control lines.
+`fixed` lists the other hit:control pairs. The search tries to
+complete each proposed exchange to the required size and score,
+stopping at the first example. A separate search by control instead
+of by hit checked both examples and found alternatives in the same
+S01 window and in a different S05 segment.

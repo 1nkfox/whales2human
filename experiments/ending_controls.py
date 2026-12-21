@@ -2,8 +2,9 @@
 import argparse
 from collections import Counter, defaultdict
 from fractions import Fraction
+from functools import cache
 import importlib.util
-from itertools import pairwise
+from itertools import combinations, pairwise
 from pathlib import Path
 from statistics import median
 
@@ -54,7 +55,52 @@ def med(ratios):
     return f"{float(median(ratios)):.6f}" if ratios else "-"
 
 
-def score(name, calls, details):
+def complete(graph, lag, size, wins):
+    """Find an extension of exactly this size and score, if one exists."""
+    hits = [i for i in graph if graph[i]]
+    live = [frozenset() for _ in range(len(hits)+1)]
+    for k in reversed(range(len(hits))):
+        live[k] = live[k+1].union(graph[hits[k]])
+
+    @cache
+    def fill(k, used, left, target):
+        if target < 0 or target > left or left > min(len(hits)-k, len(live[k]-used)):
+            return None
+        if left == 0:
+            return ()
+        i = hits[k]
+        for j in graph[i]:
+            if j not in used:
+                tail = fill(k+1, (used | {j}) & live[k+1], left-1, target-(lag[i] > lag[j]))
+                if tail is not None:
+                    return ((i, j),)+tail
+        return fill(k+1, used & live[k+1], left, target)
+
+    return fill(0, frozenset(), size, wins)
+
+
+def swap(name, rows, graph, lag, size):
+    choices = [(a, b, x, y) for a, b in combinations(sorted(i for i in graph if graph[i]), 2)
+               if len(rows[a].gaps) == len(rows[b].gaps)
+               for x, y in combinations(sorted(set(graph[a]) & set(graph[b])), 2)]
+    for a, b, x, y in choices:
+        def count(u, v):
+            return (lag[a] > lag[u]) + (lag[b] > lag[v])
+        if count(x, y) > count(y, x):
+            x, y = y, x
+        if count(x, y) == count(y, x):
+            continue
+        rest = {i: [j for j in ids if j not in (x, y)] for i, ids in graph.items() if i not in (a, b)}
+        for wins in range(size//2-count(y, x)+1, size//2-count(x, y)+1):
+            extra = complete(rest, lag, size-2, wins)
+            if extra is not None:
+                print("swap", name, len(choices), size, wins+count(x, y), wins+count(y, x), a, b, x, y)
+                print("fixed", name, *(f"{i}:{j}" for i, j in extra))
+                return
+    print("swap", name, len(choices), size, "none")
+
+
+def score(name, calls, details, swaps):
     rows = {r.line: r for r in calls}
     streams = defaultdict(list)
     for r in calls:
@@ -113,6 +159,8 @@ def score(name, calls, details):
     for key in blocks:
         show(key, {key})
         show("omit:"+key, set(blocks)-{key})
+    if swaps:
+        swap(name, rows, graph, lag, sum(v[0] for v in blocks.values()))
 
 
 if __name__ == "__main__":
@@ -120,13 +168,14 @@ if __name__ == "__main__":
     parser.add_argument("dominica", type=Path)
     parser.add_argument("birth", type=Path)
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--swaps", action="store_true", help="Check a swap between equal-length hits")
     args = parser.parse_args()
     s01 = list(audit.read(args.dominica, "dominica"))
     cross, _ = audit.shapes(s01, True, empty=True)
     both, _ = audit.shapes(cross, False, empty=True)
     counts = Counter(r.tag for r in s01)
     tags = {max(sorted(r.tag for r in s01 if r.day == day), key=counts.get) for day in {r.day for r in s01}}
-    score("cross", cross, args.details)
-    score("birth", list(audit.read(args.birth, "birth")), args.details)
-    score("both", both, args.details)
-    score("primary", [r for r in s01 if r.tag in tags], args.details)
+    score("cross", cross, args.details, args.swaps)
+    score("birth", list(audit.read(args.birth, "birth")), args.details, args.swaps)
+    score("both", both, args.details, args.swaps)
+    score("primary", [r for r in s01 if r.tag in tags], args.details, args.swaps)
