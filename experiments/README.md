@@ -4229,3 +4229,7 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Risk of low type coverage
+
+[T-844 method and results](../theories/current/coverage-risk.md) · Set D to the directory containing [S01 DominicaCodas.csv](../SOURCES.md#s01-dominica-dialogues). Run `python3 -I experiments/coverage_risk.py "$D/DominicaCodas.csv" --details > "$D/risk.txt"` then `python3 -I experiments/coverage_check.py "$D/DominicaCodas.csv" "$D/risk.txt"`. Expect 18.96505% vs 28.46906% and 264 verified risks.
