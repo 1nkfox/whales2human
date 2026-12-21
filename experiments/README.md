@@ -1765,7 +1765,7 @@ P="$D/env/bin/python"
 grep -E '^(counts|flags|learn|cv|model)' "$D/train.log"
 for panel in may anonymous; do
   "$P" -I experiments/approach_click.py "$D" "$panel" > "$D/$panel.log"
-  grep -E '^(counts|flags|rotate|score (May|sw14[03](-cue)? |CETI2[23](-cue)? |birth))' "$D/$panel.log"
+  grep -E '^(counts|flags|rotate|score (May|sw14(0|3)(-cue)? |CETI2(2|3)(-cue)? |birth))' "$D/$panel.log"
 done
 "$P" -I experiments/approach_check.py "$D" "$D/may.log" "$D/anonymous.log"
 ```
