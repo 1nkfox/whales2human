@@ -169,3 +169,22 @@ returns with no shared mark. Use the last onset for attributing a
 particular pair and check for multiple candidates. Preserve all prior
 thresholds. This diagnostic uses the outcome. It does not select the
 forecast cohort.
+
+### Can an infinitely fast refresh fix it? · post hoc
+
+Of 275 parent starts, 218 had a first mark at the preceding issue,
+96 had a second, and 72 had 100 ms after the second. Each has exactly
+one candidate. Those numbers and a few counterexample timings (including
+S19A 1691/1692, 3216/3217 and 3702/3703) are known. The scheduled count
+depends on the grid phase. Before tallying continuous availability,
+bound what changing that phase could do. Compare the **actual B onset**
+with the paired A second mark and its 100 ms recognition time. Count
+how many B starts precede A2 by more than 2 ms, how many are within
+±2 ms, and how many follow it by more than 2 ms. Also count exact
+positive leads for A2 and for A2 plus 100 ms. A nonpositive lead
+cannot be rescued by any faster refresh requiring that information
+strictly before B. A positive lead is only a necessary condition.
+Repeat with the same pulse and shared-mark screen. Show the counts
+per date and to what extent this survives dropping the largest date.
+This concerns times on one recorder, without path or source guarantees.
+Stop here. No further timing rules or fitting.
