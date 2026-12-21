@@ -168,4 +168,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20. The [shallow-return forecast](theories/failed/resurfacing.md) in [#53](https://github.com/DenisSergeevitch/whales2human/pull/53) changes no discovery. [W02](discoveries/dive.md) concerns the caller. Using the other voice’s tempo increased the average forecast error for a return to shallow water.*
 
+*Reviewed 2026-12-20 in [#84](https://github.com/DenisSergeevitch/whales2human/pull/84). No discovery changed. The [within-coda timing correction](theories/failed/syntax.md) increased error against the opening beat in all 21 Pacific years tested.*
+
+*Reviewed 2026-12-21 in a direct maintainer update. No discovery changed. The [translation progress bar](AGENTS.md#the-translation-progress-bar) starts at 7 of 28 checks. Hear and pattern are transferred but unsettled, because [call boundaries](theories/current/endings.md) and callers remain disputed and counting explains part of [W01](discoveries/closing.md). Caller is found only, because [W02](discoveries/dive.md) is exploratory. No check has passed from the listener stage onward.*
+
 *Reviewed 2026-12-20 in [#295](https://github.com/DenisSergeevitch/whales2human/pull/295), author @antonakulov. No discovery changed. The [S01/S06 data-integrity and NTP rangefinder audit](theories/current/ntp-rangefinder-controls.md) documents a +7,446.3355 s S01 clock shift on sw133a (45/52 codas past final dive), two 12.5 Hz S06 tags, a cross-tag within-coda IPI drift null (r = +0.00298, n = 375), and close-formation NTP geometry limits (0/26 eligible above 25 m for the causal test; 13/26 meter-scale d < |dDepth| offsets).*
