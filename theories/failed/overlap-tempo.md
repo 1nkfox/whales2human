@@ -1,4 +1,4 @@
-# T-435 · Starting into another whale's clicks did not slow the wearer's coda
+# T-435 · No 5% slowdown when the wearer starts into another whale's clicks; smaller effects inconclusive
 
 @Takexito · [#435](https://github.com/DenisSergeevitch/whales2human/pull/435) ·
 [frozen plan](../../experiments/overlap-tempo-plan.md) ·
@@ -7,17 +7,23 @@
 [T02 shared rhythm](../current/shared-rhythm.md) · closest earlier test
 [#328](https://github.com/DenisSergeevitch/whales2human/pull/328)
 
-**Verdict: failed (refuted under the frozen gates).** Sometimes a tagged
-sperm whale started a coda within half a second of another whale's
+**Verdict: failed for the planned 5% slowdown (refuted under the frozen
+gates). Smaller effects of 1–3% are neither shown nor excluded.** Sometimes a
+tagged sperm whale started a coda within half a second of another whale's
 click. Its coda was then **+0.90%** slower than its own previous coda with
 the same number of clicks, compared with codas that had no other-voice
 click annotated in that half second. The 95% date-bootstrap interval was
-−0.87% to +3.83%. Adding the cue made held-out forecasts worse
-(gain −3.86 × 10⁻⁵ in squared log tempo). The within-tag permutation gave
-p = 0.13. A synthetic 5% slowdown passed the same gates in 18 of 20
-trials, so the test could have detected a 5% slowdown. The observed
-effect points in the predicted direction, but its interval excludes a 5%
-slowdown. Effects of a few percent either way remain possible. A [post hoc
+−0.87% to +3.83% with the frozen seed (post hoc, median over 200 seeds:
+−0.88% to +4.13%). In this sample, adding the cue did not improve held-out
+forecasts (gain −3.86 × 10⁻⁵ in squared log tempo). The within-tag
+permutation gave p = 0.13. A synthetic 5% slowdown passed the same gates in
+18 of 20 trials, so the test could detect a 5% slowdown, and the frozen
+rule returns "refuted". That rule speaks only to the planned 5%. A [post
+hoc detectable-effect check](#what-size-of-effect-this-sample-can-detect)
+shows that the date-level sample has 80% power only at about +4% to +4.6%.
+The planned gates pass a planted 1%, 2% or 3% slowdown in 11%, 36% and 70%
+of runs. A slowdown of 1–3% is therefore not excluded, and neither is a
+small speed-up. A [post hoc
 missed-click check](#post-hoc-missed-click-sensitivity), added after review,
 shows that the +0.90% is not a clean tempo bound. Cue cases more often have
 the gap pattern of a lost click, and without those cases the contrast
@@ -25,6 +31,12 @@ reverses to −0.71% or −0.91%. Two further [post hoc checks by
 @vezmenov](#post-hoc-recognition-and-gap-recovery-checks) also leave the
 verdict at failed. Requiring the other voice's second click by t0 gives
 −0.40%. Recovering incomplete gap vectors gives +0.92% on 872 cases.
+
+*Earlier version of this page:* title "Starting into another whale's clicks
+did not slow the wearer's coda" and "Adding the cue made held-out forecasts
+worse … Effects of a few percent either way remain possible." Narrowed
+after review by [@siriusfreak](https://github.com/siriusfreak): "refuted"
+applies to the planned 5% effect only.
 
 ## The question
 
@@ -145,11 +157,35 @@ sw085a +2.66% vs +0.96% (33), sw061b +0.91% vs +0.74% (124), sw078a
 −1.72% vs +1.50% (18), sw106b −9.92% vs −1.33% (7). The full table by
 date and tag is printed by the scorer.
 
+## What size of effect this sample can detect
+
+Post hoc, added after [@siriusfreak](https://github.com/siriusfreak)'s
+review. The frozen power check planted only +5%.
+
+- **Date level.** 13 dates have both cue and other cases. The per-date Δ
+  has SD 0.0577, so the SE is 0.0160. 80% power needs **+4.06%**
+  (one-sided α = 0.05) or **+4.59%** (two-sided). With the bootstrap SD of
+  Δ (0.0121) instead, 80% power needs +3.06% or +3.45%.
+- **Planted effects.** We planted a slowdown on cue cases in within-tag
+  shuffled y, with 100 replicates each and 500 shuffles per replicate:
+
+| planted slowdown | pass G1–G3 and G5 | permutation p ≤ 0.05 only |
+| ---: | ---: | ---: |
+| +1% | 0.11 | 0.34 |
+| +2% | 0.36 | 0.69 |
+| +3% | 0.70 | 0.91 |
+| +5% | 0.99 | 1.00 |
+
+The permutation treats codas within a tag as exchangeable. Its power is
+therefore optimistic for clustered codas. The frozen 20-replicate check
+gave 90% at +5%. This sample can rule out about 5% but not 1–3%.
+
 ## What this does and does not show
 
-- In this annotation, starting next to another whale's clicks does not
-  predict a slower coda by the tag wearer beyond its own recent tempo.
-  The planned 5% effect is outside the date interval.
+- In this annotation, starting next to another whale's clicks did not
+  produce the planned 5% slowdown of the tag wearer's coda beyond its own
+  recent tempo. The 5% effect lies outside the date interval. Effects of
+  1–3% are inconclusive, not absent (see below).
 - **Overlap annotation is the main limitation.** In 220 of the 253 cue
   cases another voice also has a click inside the target coda. A misplaced
   or missing click under an overlap changes exactly the gaps we measured.

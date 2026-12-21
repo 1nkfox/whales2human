@@ -31,6 +31,7 @@ SHUFFLES, BOOT, POWER_REPS, POWER_SHUF = 10000, 2000, 20, 500
 EFFECT = math.log(1.05)
 # Post hoc (added after review of #435, not in the frozen plan):
 BOOT_SEEDS, BIG_BOOT, BIG_SHUFFLES = 200, 200000, 100000   # seed-stability check
+DET_REPS = 100                   # detectable-effect check
 MISS_R = Fraction(3, 2)          # missed-click screens: a gap >= 1.5x the reference
 REASONS = ("target end unknown", "too few clicks", "duplicate in target",
            "wearer already calling", "no recent own baseline", "cue unknown",
@@ -552,6 +553,34 @@ def random_parts_section(cases):
     return statistics.pstdev(v)
 
 
+def detectable_section(cases, boot_sd):
+    """Post hoc (review by @siriusfreak): what size of slowdown could this
+    sample detect? The frozen power check planted only +5%."""
+    print("\nDetectable effect (post hoc; the frozen power check planted +5% only)")
+    by = defaultdict(lambda: ([], []))
+    for c in cases:
+        by[c["date"]][c["cue"]].append(c["y"])
+    dd = [mean(v[1]) - mean(v[0]) for _, v in sorted(by.items()) if v[0] and v[1]]
+    sd = statistics.stdev(dd)
+    se = sd / math.sqrt(len(dd))
+    z80, z1, z2 = 0.8416212335729143, 1.6448536269514722, 1.959963984540054
+    print(f"  per-date Delta over {len(dd)} dates with both groups: SD {sd:.6f}, SE {se:.6f}")
+    print(f"  80% power, date SE: one-sided {pct((z1 + z80) * se):+.2f}%, two-sided "
+          f"{pct((z2 + z80) * se):+.2f}%; bootstrap SE {boot_sd:.6f}: one-sided "
+          f"{pct((z1 + z80) * boot_sd):+.2f}%, two-sided {pct((z2 + z80) * boot_sd):+.2f}%")
+    ys = [c["y"] for c in cases]
+    for k, eff in enumerate((1.01, 1.02, 1.03, 1.05)):
+        rng = random.Random(SEED + 50 + k)
+        gates_pass = perm_pass = 0
+        for _ in range(DET_REPS):
+            syn = [y + math.log(eff) * c["cue"] for y, c in zip(shuffled_within_tag(cases, ys, rng), cases)]
+            g = gates(cases, syn, POWER_SHUF, rng)
+            gates_pass += g["G1"] and g["G2"] and g["G3"] and g["G5"]
+            perm_pass += g["G3"]
+        print(f"  planted +{100 * (eff - 1):.0f}% on within-tag shuffled y, {DET_REPS} replicates: "
+              f"G1-G3,G5 pass {gates_pass / DET_REPS:.2f}; permutation p <= 0.05 {perm_pass / DET_REPS:.2f}")
+
+
 def missed_click_section(cases):
     print("\nPost hoc missed-click sensitivity (added after review; not in the frozen plan)")
     print("Same-count matching does not protect against a lost interior click: the target then")
@@ -793,7 +822,7 @@ def main():
     print(f"\nPower (+5% injected on shuffled y): G1-G3,G5 pass in {pw:.0%} of {POWER_REPS}")
     print(f"Reverse (-5% injected): G1-G3,G5 pass in {rp:.0%}; supported in {rs} of {POWER_REPS}")
     print(f"\nVerdict: {verdict}")
-    random_parts_section(cases)
+    detectable_section(cases, random_parts_section(cases))
     plan_reading_section(rows, flagged)
     missed_click_section(cases)
     recognition_section(cases)
