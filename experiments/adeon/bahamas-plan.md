@@ -27,3 +27,20 @@ the residual of the arrival times and on the regularity of the intervals. They m
 
 One encounter cannot replicate a rule. The result is **consistent** if 1 and 2 have the predicted sign with at least three whales located for ten minutes,
 **inconsistent** if either has the opposite sign, and **void** with fewer whales. The chance level comes from random courses at the same positions.
+
+## Result and choices made after opening the audio
+
+2026-12-21. [`bahamas.py`](bahamas.py) gives every number. Hydrophone D recorded only 63 clicks, so positions use the other five.
+Four times I slid the recordings against each other. The best chain of positions then scored 8. The real chains scored 48 to 286.
+
+| How chains are joined | Whales | 1. Shared course, mean cos | 2. Rank score |
+| --- | ---: | --- | --- |
+| Not joined, the first tracker. **The plan's rule gives void**, fewer than three whales reach 10 min | 2 | +0.974, p = 0.07 | +0.209 in 9 pair-minutes |
+| One to one across gaps, at most 2.5 m/s | 3 | **+0.986, p = 0.004** | -0.185 in 22 pair-minutes, p = 0.43 |
+| Same, any length | 5 | +0.790, p = 0.006 | -0.073 in 41 pair-minutes, p = 0.46 |
+| Rejected: longest chain first, gaps up to 500 s | 4 | +0.689, p = 0.035 | -0.627 in 45 pair-minutes, p = 0.05 |
+
+The last row would have confirmed the rank. It is wrong. It ties the start of one whale to the end of another, 1.5 km away, while the first whale's own track goes on
+elsewhere. I wrote the joining rule after seeing this, so the joined rows are exploratory.
+
+**Prediction 1 agrees with ADEON. Prediction 2 is unresolved.** Prediction 3 was not scored, because the fixes are too sparse for one-minute turns.

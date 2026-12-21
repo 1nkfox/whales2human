@@ -9,6 +9,7 @@ fit_array() ellipsoid calibration: every plane wave must have the same speed
 fit_up()  vertical direction from direct/echo pairs, which share a vertical plane
 whales()  one click train per whale, with range and depth from the direct path and its surface echo
 """
+
 import io
 import time
 import urllib.request
@@ -18,15 +19,15 @@ from numba import njit
 from scipy.signal import butter
 
 FS = 16000
-EDGE = 0.589                      # nominal hydrophone spacing, m. The scale is absorbed by fit_array().
-C = 1500.0                        # nominal sound speed, m/s
+EDGE = 0.589  # nominal hydrophone spacing, m. The scale is absorbed by fit_array().
+C = 1500.0  # nominal sound speed, m/s
 BASE = "https://storage.googleapis.com/noaa-passive-bioacoustic/"
 VERT = np.array([[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]], float) * EDGE / (2 * np.sqrt(2))
 PAIRS = [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
 DELTA = np.array([VERT[j] - VERT[i] for i, j in PAIRS])
 PINV = np.linalg.pinv(DELTA)
 SOS = butter(4, [2000, 7600], "band", fs=FS, output="sos").astype(np.float64)
-SLOPES = np.arange(-2.0, 2.01, 0.25) * 1e-3    # drift of the echo delay, s per s
+SLOPES = np.arange(-2.0, 2.01, 0.25) * 1e-3  # drift of the echo delay, s per s
 DEPTH = dict(ble=868.0, sav=790.0, wil=460.0, chb=401.0, jax=317.0, hat=291.0, vac=212.0)
 
 
@@ -38,15 +39,16 @@ def fetch(name, last=None, tries=4):
         except OSError:
             if k == tries - 1:
                 raise
-            time.sleep(2 ** k)
+            time.sleep(2**k)
 
 
 def load(name, seconds=None, size=None):
     """float32 array (4, n). With seconds, only the first part of the file is requested."""
     import soundfile as sf
+
     last = None
     if seconds:
-        head = fetch(name, 41)                                               # FLAC stream header holds the length
+        head = fetch(name, 41)  # FLAC stream header holds the length
         frames = int.from_bytes(head[21:26], "big") & ((1 << 36) - 1)
         last = int(size * seconds * FS / max(frames, seconds * FS) * 1.4) + 50000
     with sf.SoundFile(io.BytesIO(fetch(name, last))) as f:
@@ -94,7 +96,7 @@ def _energy(y, w):
 @njit(cache=True)
 def _pick(e, nf, thr, mind):
     out = []
-    last = -10 ** 9
+    last = -(10**9)
     lastv = 0.0
     for i in range(1, len(e) - 1):
         if e[i] > thr * nf[i // 16000] and e[i] >= e[i - 1] and e[i] > e[i + 1]:
@@ -117,7 +119,7 @@ def quiet(x):
     c = 0
     nf = np.zeros(nb)
     for k in range(nb):
-        q = p[k * FS:(k + 1) * FS]
+        q = p[k * FS : (k + 1) * FS]
         nf[k] = np.median(q[::8])
         c += (q.reshape(-1, 160).max(1) > 16 * nf[k]).sum()
     return c < 6, nf * 4
@@ -129,8 +131,9 @@ def detect(x, thr=15.0, mind=int(0.008 * FS), h=48, maxlag=9):
     y = np.stack([_band(x[c], SOS) for c in range(4)])
     e = _energy(y, 8)
     nb = len(e) // FS + 1
-    nf = np.array([np.median(e[k * FS:(k + 1) * FS][::8]) if len(e[k * FS:(k + 1) * FS]) > 100 else np.inf
-                   for k in range(nb)])
+    nf = np.array(
+        [np.median(e[k * FS : (k + 1) * FS][::8]) if len(e[k * FS : (k + 1) * FS]) > 100 else np.inf for k in range(nb)]
+    )
     nf[nf <= 0] = np.inf
     pk = _pick(e, nf, thr, mind)
     pk = pk[(pk > h + maxlag + 2) & (pk <= y.shape[1] - 3 * h // 2)]
@@ -140,7 +143,7 @@ def detect(x, thr=15.0, mind=int(0.008 * FS), h=48, maxlag=9):
     seg = y[:, pk[:, None] + np.arange(-h // 2, n - h // 2)[None]] * np.hanning(n).astype("f4")[None, None]
     nfft = 256
     spec = np.fft.rfft(seg, nfft, axis=2)
-    en = np.sqrt((seg ** 2).sum(2))
+    en = np.sqrt((seg**2).sum(2))
     tau = np.zeros((len(pk), 6))
     cc = np.zeros((len(pk), 6))
     ang = np.arange(spec.shape[2]) * 2 * np.pi / nfft
@@ -151,7 +154,7 @@ def detect(x, thr=15.0, mind=int(0.008 * FS), h=48, maxlag=9):
     for k, (i, j) in enumerate(PAIRS):
         cross = spec[j] * np.conj(spec[i])
         r = np.fft.irfft(cross, nfft, axis=1)
-        r = np.concatenate([r[:, -maxlag:], r[:, :maxlag + 1]], 1)
+        r = np.concatenate([r[:, -maxlag:], r[:, : maxlag + 1]], 1)
         m0 = r.argmax(1) - maxlag
         rr = (cross * np.exp(1j * ang[None] * m0[:, None]) * wgt[None]) @ np.exp(1j * np.outer(ang, off))
         rr = rr.real / nfft
@@ -193,8 +196,9 @@ def fit_array(tables, per=150, seed=0):
         if len(d) >= 15:
             pts.append(d[rng.permutation(len(d))[:per]][:, 2:5])
     s = np.concatenate(pts).astype(float)
-    a = np.column_stack([s[:, 0] ** 2, s[:, 1] ** 2, s[:, 2] ** 2,
-                         2 * s[:, 0] * s[:, 1], 2 * s[:, 0] * s[:, 2], 2 * s[:, 1] * s[:, 2]])
+    a = np.column_stack(
+        [s[:, 0] ** 2, s[:, 1] ** 2, s[:, 2] ** 2, 2 * s[:, 0] * s[:, 1], 2 * s[:, 0] * s[:, 2], 2 * s[:, 1] * s[:, 2]]
+    )
     w = np.ones(len(s))
     for _ in range(60):
         c = np.linalg.lstsq(a * w[:, None], w, rcond=None)[0]
@@ -299,8 +303,13 @@ def fit_up(tables, cal, most=80, per=150):
     if up @ cal["up"] < 0:
         up = -up
     horizon = float(np.degrees(np.arccos(np.clip(up @ cal["up"], -1, 1))))
-    return dict(cal, up=up, planes=len(x), off_plane=float(np.degrees(np.arcsin(np.median(abs(r))))),
-                horizon_disagreement=horizon)
+    return dict(
+        cal,
+        up=up,
+        planes=len(x),
+        off_plane=float(np.degrees(np.arcsin(np.median(abs(r))))),
+        horizon_disagreement=horizon,
+    )
 
 
 # ---------------------------------------------------------------- one train per whale
@@ -309,108 +318,253 @@ def ad(a):
 
 
 @njit(cache=True)
-def cand(t,az,el,maxlag,daz,mind):
-    n=len(t); I=[];J=[]
+def cand(t, az, el, maxlag, daz, mind):
+    n = len(t)
+    I = []
+    J = []
     for i in range(n):
-        j=i+1
-        while j<n and t[j]-t[i]<maxlag:
-            if el[j]>el[i]+mind and abs((az[j]-az[i]+180)%360-180)*np.cos(np.radians((el[i]+el[j])/2))<daz: I.append(i);J.append(j)
-            j+=1
-    return np.array(I),np.array(J)
+        j = i + 1
+        while j < n and t[j] - t[i] < maxlag:
+            if (
+                el[j] > el[i] + mind
+                and abs((az[j] - az[i] + 180) % 360 - 180) * np.cos(np.radians((el[i] + el[j]) / 2)) < daz
+            ):
+                I.append(i)
+                J.append(j)
+            j += 1
+    return np.array(I), np.array(J)
+
+
 @njit(cache=True)
-def support(ti,L,azi,eli,elj,SLOPES,win,tol):
-    m=len(ti); best=np.zeros(m,np.int64); bs=np.zeros(m,np.int64); ns=len(SLOPES); order=np.argsort(ti); inv=np.empty(m,np.int64)
-    for q in range(m): inv[order[q]]=q
-    lo=0
+def support(ti, L, azi, eli, elj, SLOPES, win, tol):
+    m = len(ti)
+    best = np.zeros(m, np.int64)
+    bs = np.zeros(m, np.int64)
+    ns = len(SLOPES)
+    order = np.argsort(ti)
+    inv = np.empty(m, np.int64)
     for q in range(m):
-        k=order[q]
-        while ti[order[lo]]<ti[k]-win: lo+=1
-        c=np.zeros(ns,np.int64); r=lo; ce=np.cos(np.radians(eli[k])); lastt=np.full(ns,-1.)
-        while r<m and ti[order[r]]<=ti[k]+win:
-            p=order[r]; r+=1
-            if ti[p]==ti[k]: continue
-            dt=ti[p]-ti[k]; dl=L[p]-L[k]
-            if abs(dl)>tol+.0021*abs(dt): continue
-            if abs((azi[p]-azi[k]+180)%360-180)*ce>2.5 or abs(eli[p]-eli[k])>3. or abs(elj[p]-elj[k])>4.: continue
+        inv[order[q]] = q
+    lo = 0
+    for q in range(m):
+        k = order[q]
+        while ti[order[lo]] < ti[k] - win:
+            lo += 1
+        c = np.zeros(ns, np.int64)
+        r = lo
+        ce = np.cos(np.radians(eli[k]))
+        lastt = np.full(ns, -1.0)
+        while r < m and ti[order[r]] <= ti[k] + win:
+            p = order[r]
+            r += 1
+            if ti[p] == ti[k]:
+                continue
+            dt = ti[p] - ti[k]
+            dl = L[p] - L[k]
+            if abs(dl) > tol + 0.0021 * abs(dt):
+                continue
+            if (
+                abs((azi[p] - azi[k] + 180) % 360 - 180) * ce > 2.5
+                or abs(eli[p] - eli[k]) > 3.0
+                or abs(elj[p] - elj[k]) > 4.0
+            ):
+                continue
             for s in range(ns):
-                if abs(dl-SLOPES[s]*dt)<tol and lastt[s]!=ti[p]: c[s]+=1; lastt[s]=ti[p]
-        b=c.argmax(); best[k]=c[b]; bs[k]=b
-    return best,bs
+                if abs(dl - SLOPES[s] * dt) < tol and lastt[s] != ti[p]:
+                    c[s] += 1
+                    lastt[s] = ti[p]
+        b = c.argmax()
+        best[k] = c[b]
+        bs[k] = b
+    return best, bs
+
+
 @njit(cache=True)
-def density(t,az,el,win):
-    n=len(t); c=np.zeros(n,np.int64); lo=0
+def density(t, az, el, win):
+    n = len(t)
+    c = np.zeros(n, np.int64)
+    lo = 0
     for i in range(n):
-        while t[lo]<t[i]-win: lo+=1
-        j=lo; ce=np.cos(np.radians(el[i]))
-        while j<n and t[j]<=t[i]+win:
-            if j!=i and abs((az[j]-az[i]+180)%360-180)*ce<1.5 and abs(el[j]-el[i])<2: c[i]+=1
-            j+=1
+        while t[lo] < t[i] - win:
+            lo += 1
+        j = lo
+        ce = np.cos(np.radians(el[i]))
+        while j < n and t[j] <= t[i] + win:
+            if j != i and abs((az[j] - az[i] + 180) % 360 - 180) * ce < 1.5 and abs(el[j] - el[i]) < 2:
+                c[i] += 1
+            j += 1
     return c
+
+
 @njit(cache=True)
-def comp(ti,L,azi,eli,elj,sl,gap,tol,sup):
+def comp(ti, L, azi, eli, elj, sl, gap, tol, sup):
     """union-find in time order: link a pair to earlier pairs whose lag is on its slope"""
-    m=len(ti); par=np.arange(m); o=np.argsort(ti)
+    m = len(ti)
+    par = np.arange(m)
+    o = np.argsort(ti)
+
     def f(a):
-        while par[a]!=a: par[a]=par[par[a]]; a=par[a]
+        while par[a] != a:
+            par[a] = par[par[a]]
+            a = par[a]
         return a
+
     for q in range(m):
-        k=o[q]; r=q-1; cnt=0; ce=np.cos(np.radians(eli[k]))
-        while r>=0 and ti[k]-ti[o[r]]<=gap and cnt<6:
-            p=o[r]; r-=1; dt=ti[p]-ti[k]; dl=L[p]-L[k]
-            s=.5*(sl[k]+sl[p])
-            if abs(dl-s*dt)<tol+.0004*abs(dt) and abs((azi[p]-azi[k]+180)%360-180)*ce<2.5 and abs(eli[p]-eli[k])<3.: par[f(k)]=f(p); cnt+=1
+        k = o[q]
+        r = q - 1
+        cnt = 0
+        ce = np.cos(np.radians(eli[k]))
+        while r >= 0 and ti[k] - ti[o[r]] <= gap and cnt < 6:
+            p = o[r]
+            r -= 1
+            dt = ti[p] - ti[k]
+            dl = L[p] - L[k]
+            s = 0.5 * (sl[k] + sl[p])
+            if (
+                abs(dl - s * dt) < tol + 0.0004 * abs(dt)
+                and abs((azi[p] - azi[k] + 180) % 360 - 180) * ce < 2.5
+                and abs(eli[p] - eli[k]) < 3.0
+            ):
+                par[f(k)] = f(p)
+                cnt += 1
     return np.array([f(a) for a in range(m)])
-def runmed(x,k):
-    n=len(x); h=k//2; return np.array([np.median(x[max(0,i-h):i+h+1]) for i in range(n)])
-def locate(el,lag,H):
-    ta=np.tan(np.radians(np.maximum(el,.5))); lo=np.zeros_like(ta); hi=np.full_like(ta,H-1.)
-    f=lambda d: np.sqrt(((H-d)/ta)**2+(H+d)**2)-np.sqrt(((H-d)/ta)**2+(H-d)**2)-C*lag
+
+
+def runmed(x, k):
+    n = len(x)
+    h = k // 2
+    return np.array([np.median(x[max(0, i - h) : i + h + 1]) for i in range(n)])
+
+
+def locate(el, lag, H):
+    ta = np.tan(np.radians(np.maximum(el, 0.5)))
+    lo = np.zeros_like(ta)
+    hi = np.full_like(ta, H - 1.0)
+    f = lambda d: np.sqrt(((H - d) / ta) ** 2 + (H + d) ** 2) - np.sqrt(((H - d) / ta) ** 2 + (H - d) ** 2) - C * lag
     for _ in range(40):
-        m=(lo+hi)/2; g=f(m)>0; hi=np.where(g,m,hi); lo=np.where(g,lo,m)
-    d=(lo+hi)/2; return (H-d)/ta,d
-def whales(d,cal,H,snr=11.8,minn=30,win=12.,tol=.0025):
-    d,U=directions(d,cal,snr); n=len(d)
-    if n<minn: return [],None
-    t=d[:,0].astype(float); az,el=azel(U,cal['up'])
-    I,J=cand(t,az,el,1.25,4.,1.5); echo=np.full(n,-1); who=np.full(n,-1)
-    if len(I)>5:
-        L=t[J]-t[I]; s,b=support(t[I],L,az[I],el[I],el[J],SLOPES,win,tol); den=density(t,az,el,win)
-        g=(s>=6)&(s>=.3*den[I]); order=np.argsort(-s); order=order[g[order]]
-        usedI=np.zeros(n,bool); usedJ=np.zeros(n,bool); kp=[]
+        m = (lo + hi) / 2
+        g = f(m) > 0
+        hi = np.where(g, m, hi)
+        lo = np.where(g, lo, m)
+    d = (lo + hi) / 2
+    return (H - d) / ta, d
+
+
+def whales(d, cal, H, snr=11.8, minn=30, win=12.0, tol=0.0025):
+    d, U = directions(d, cal, snr)
+    n = len(d)
+    if n < minn:
+        return [], None
+    t = d[:, 0].astype(float)
+    az, el = azel(U, cal['up'])
+    I, J = cand(t, az, el, 1.25, 4.0, 1.5)
+    echo = np.full(n, -1)
+    who = np.full(n, -1)
+    if len(I) > 5:
+        L = t[J] - t[I]
+        s, b = support(t[I], L, az[I], el[I], el[J], SLOPES, win, tol)
+        den = density(t, az, el, win)
+        g = (s >= 6) & (s >= 0.3 * den[I])
+        order = np.argsort(-s)
+        order = order[g[order]]
+        usedI = np.zeros(n, bool)
+        usedJ = np.zeros(n, bool)
+        kp = []
         for k in order:
-            if usedJ[J[k]] or usedI[I[k]] or usedJ[I[k]] or usedI[J[k]]: continue
-            usedI[I[k]]=True;usedJ[J[k]]=True;kp.append(k)
-        kp=np.array(kp,int)
+            if usedJ[J[k]] or usedI[I[k]] or usedJ[I[k]] or usedI[J[k]]:
+                continue
+            usedI[I[k]] = True
+            usedJ[J[k]] = True
+            kp.append(k)
+        kp = np.array(kp, int)
         if len(kp):
-            cmpt=comp(t[I[kp]],L[kp],az[I[kp]],el[I[kp]],el[J[kp]],SLOPES[b[kp]],40.,.004,s[kp]); echo[J[kp]]=I[kp]
-            ids,c=np.unique(cmpt,return_counts=True); w=0
+            cmpt = comp(t[I[kp]], L[kp], az[I[kp]], el[I[kp]], el[J[kp]], SLOPES[b[kp]], 40.0, 0.004, s[kp])
+            echo[J[kp]] = I[kp]
+            ids, c = np.unique(cmpt, return_counts=True)
+            w = 0
             for q in ids[np.argsort(-c)]:
-                m=kp[cmpt==q]
-                if len(m)<minn//2: continue
-                who[I[m]]=w; w+=1
+                m = kp[cmpt == q]
+                if len(m) < minn // 2:
+                    continue
+                who[I[m]] = w
+                w += 1
     # attach unpaired, non-echo clicks to whales by direction
-    W=[k for k in range(who.max()+1)]; lagc=np.full(n,np.nan)
-    if len(I)>5 and len(kp): lagc[I[kp]]=L[kp]
-    free=np.flatnonzero((who<0)&(echo<0)); bestd=np.full(len(free),1.3); bw=np.full(len(free),-1); sec=np.full(len(free),9.)
+    W = [k for k in range(who.max() + 1)]
+    lagc = np.full(n, np.nan)
+    if len(I) > 5 and len(kp):
+        lagc[I[kp]] = L[kp]
+    free = np.flatnonzero((who < 0) & (echo < 0))
+    bestd = np.full(len(free), 1.3)
+    bw = np.full(len(free), -1)
+    sec = np.full(len(free), 9.0)
     for k in W:
-        m=np.flatnonzero(who==k); A=runmed(np.unwrap(np.radians(az[m])),9); E=runmed(el[m],9)
-        i=np.interp(t[free],t[m],A); e=np.interp(t[free],t[m],E); p=np.searchsorted(t[m],t[free]); 
-        near=np.minimum(abs(t[free]-t[m][np.clip(p-1,0,len(m)-1)]),abs(t[free]-t[m][np.clip(p,0,len(m)-1)]))<15
-        dd=np.hypot(ad(az[free]-np.degrees(i))*np.cos(np.radians(e)),el[free]-e); dd[~near]=99
-        z=dd<bestd; sec=np.where(z,bestd,np.minimum(sec,dd)); bw[z]=k; bestd=np.where(z,dd,bestd)
-    who[free]=bw; amb=np.zeros(n,bool); amb[free]=sec-bestd<.6
-    out=[]
+        m = np.flatnonzero(who == k)
+        A = runmed(np.unwrap(np.radians(az[m])), 9)
+        E = runmed(el[m], 9)
+        i = np.interp(t[free], t[m], A)
+        e = np.interp(t[free], t[m], E)
+        p = np.searchsorted(t[m], t[free])
+        near = (
+            np.minimum(
+                abs(t[free] - t[m][np.clip(p - 1, 0, len(m) - 1)]), abs(t[free] - t[m][np.clip(p, 0, len(m) - 1)])
+            )
+            < 15
+        )
+        dd = np.hypot(ad(az[free] - np.degrees(i)) * np.cos(np.radians(e)), el[free] - e)
+        dd[~near] = 99
+        z = dd < bestd
+        sec = np.where(z, bestd, np.minimum(sec, dd))
+        bw[z] = k
+        bestd = np.where(z, dd, bestd)
+    who[free] = bw
+    amb = np.zeros(n, bool)
+    amb[free] = sec - bestd < 0.6
+    out = []
     for k in W:
-        m=np.flatnonzero(who==k); mm=m[np.isfinite(lagc[m])]
-        A=np.interp(t[m],t[mm],runmed(np.degrees(np.unwrap(np.radians(az[mm]))),15)); E=np.interp(t[m],t[mm],runmed(el[mm],15)); LL=np.interp(t[m],t[mm],runmed(lagc[mm],5)); r,dep=locate(E,LL,H)
-        out.append(dict(t=t[m],az=A,el=E,lag=LL,r=r,dep=dep,snr=d[m,1],lev=d[m,1]+d[m,5],cen=d[m,8],paired=np.isfinite(lagc[m]),amb=amb[m],raw_el=el[m],raw_az=az[m]))
-    left=np.flatnonzero((who<0)&(echo<0)); hit=np.flatnonzero((who>=0)&np.isfinite(lagc)); mate=np.full(n,-1); mate[echo[echo>=0]]=np.flatnonzero(echo>=0)
-    return out,dict(direct=U[hit],echo=U[mate[hit]],delay=lagc[hit],t=t[left],az=az[left],el=el[left],snr=d[left,1],necho=int((echo>=0).sum()),n=n)
+        m = np.flatnonzero(who == k)
+        mm = m[np.isfinite(lagc[m])]
+        A = np.interp(t[m], t[mm], runmed(np.degrees(np.unwrap(np.radians(az[mm]))), 15))
+        E = np.interp(t[m], t[mm], runmed(el[mm], 15))
+        LL = np.interp(t[m], t[mm], runmed(lagc[mm], 5))
+        r, dep = locate(E, LL, H)
+        out.append(
+            dict(
+                t=t[m],
+                az=A,
+                el=E,
+                lag=LL,
+                r=r,
+                dep=dep,
+                snr=d[m, 1],
+                lev=d[m, 1] + d[m, 5],
+                cen=d[m, 8],
+                paired=np.isfinite(lagc[m]),
+                amb=amb[m],
+                raw_el=el[m],
+                raw_az=az[m],
+            )
+        )
+    left = np.flatnonzero((who < 0) & (echo < 0))
+    hit = np.flatnonzero((who >= 0) & np.isfinite(lagc))
+    mate = np.full(n, -1)
+    mate[echo[echo >= 0]] = np.flatnonzero(echo >= 0)
+    return out, dict(
+        direct=U[hit],
+        echo=U[mate[hit]],
+        delay=lagc[hit],
+        t=t[left],
+        az=az[left],
+        el=el[left],
+        snr=d[left, 1],
+        necho=int((echo >= 0).sum()),
+        n=n,
+    )
 
 
 def refine_up(tables, cal, depth, most=150, seed=0):
     """Tilt the vertical until measured echo delays agree with those implied by the two elevations."""
     from scipy.optimize import least_squares
+
     rng = np.random.default_rng(seed)
     d, e, g = [], [], []
     for k in rng.permutation(len(tables)):
@@ -436,8 +590,16 @@ def refine_up(tables, cal, depth, most=150, seed=0):
         z = depth - r * t1
         lag = (np.hypot(r, depth + z) - np.hypot(r, depth - z)) / C
         return np.r_[np.degrees(np.arcsin(nrm @ up)) / 4, (lag - g) / 0.03]
+
     s = least_squares(res, cal["up"], loss="soft_l1")
     up = s.x / np.linalg.norm(s.x)
     r = res(up)
-    return dict(cal, up=up, up_files=files, up_pairs=len(d), up_moved=float(np.degrees(np.arccos(np.clip(up @ cal["up"], -1, 1)))),
-                off_plane=float(np.median(abs(r[:len(d)])) * 4), delay_error=float(np.median(abs(r[len(d):])) * 0.03))
+    return dict(
+        cal,
+        up=up,
+        up_files=files,
+        up_pairs=len(d),
+        up_moved=float(np.degrees(np.arccos(np.clip(up @ cal["up"], -1, 1)))),
+        off_plane=float(np.median(abs(r[: len(d)])) * 4),
+        delay_error=float(np.median(abs(r[len(d) :])) * 0.03),
+    )
