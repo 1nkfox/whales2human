@@ -4,7 +4,8 @@
 coda while the tag wearer's coda was still running, the wearer's chance of stopping at each
 further click hardly changed once its own click count so far, its current gaps and the
 length of its own previous coda were taken into account. The fitted odds ratio on stopping
-was **0.93** (date jackknife **0.71–1.23**). Rotated cues gave values as low as this 41% of
+was **0.93** (date jackknife **0.71–1.23**); this near-null depends mainly on the current-gap
+covariate (1.32 without it, see below). Rotated cues gave values as low as this 41% of
 the time (p 0.41), and adding the cue did not improve held-out forecasts (−0.00010 nats per
 click). The interval does not quite exclude a 25% prolongation (frozen bound 0.75), so the
 test neither supports nor refutes the idea.
@@ -57,10 +58,31 @@ All numbers come from `python3 -I experiments/prolong.py "$D" --rotations 199 --
 | Rotation null (199 within-cluster rotations of the other voices) | mean β −0.024; p_pred 0.41, p_rev 0.60 |
 | Dominant date 2015-03-02 (sw061b, 426 of 908 cue steps) removed from training | β_z +0.018 (odds ratio 1.02), gain on the rest −0.00039 |
 
-The raw stop rate is **higher** after an entry. That is expected without any response:
-entries need time to happen, so cue steps sit at later clicks (most at clicks 3 to 5), where
-codas end anyway. With click index and the wearer's own previous length held fixed, the
-difference almost vanishes.
+The raw stop rate is **higher** after an entry. Part of that is expected without any
+response: entries need time to happen, so cue steps sit at later clicks (most at clicks 3 to
+5), where codas end anyway. Click index and own previous length explain only part of the
+difference. Most of it goes once the **current gaps** enter the model (post hoc ladder after
+review by @siriusfreak, [`prolong_review.py`](../../experiments/prolong_review.py) `--part ladder`;
+date jackknife intervals):
+
+| Covariates | Stop odds ratio for the cue |
+| --- | ---: |
+| Click index only | 1.39 (1.18–1.65) |
+| + own previous length (`eq`, `gt`, `mm`) | 1.14 (0.89–1.47) |
+| + current gaps (`lg`, `lr`) | 0.91 (0.67–1.25) |
+| Full frozen model (+ `a`, `act`) | **0.93** (0.71–1.23) |
+| Full model without `lg` | 1.32 (1.06–1.64) |
+| Full model without `lg`, `lr` | 1.28 (1.03–1.58) |
+| Full model + tag fixed effects | 0.96 |
+| Full model + click × previous-length (`eq`, `gt` × k = 2…8) | 0.93 |
+
+The near-null therefore rests on the gap just completed (`lg`): entered codas are slower at
+the cue steps, and slow gaps go with stopping. Tag and own-length proxies for coda type barely
+move it. Whether a slower gap is part of the wearer's response or part of its coda type cannot
+be told from timing. (Earlier version: "With click index and the wearer's own previous length
+held fixed, the difference almost vanishes." That was wrong: with those two held fixed the odds
+ratio is still 1.14.) The reviewer reports 0.98 at the "+ gaps" step and 0.95 for click ×
+previous length; our step order and interaction coding give 0.91 and 0.93.
 
 ### Breakdown by date
 
