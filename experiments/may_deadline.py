@@ -6,9 +6,12 @@ from collections import defaultdict
 from decimal import Decimal
 from hashlib import file_digest
 from pathlib import Path
+from bisect import bisect_left, bisect_right
+from itertools import product
 
 import numpy as np
 import xlrd
+from scipy.ndimage import maximum_filter1d
 
 HERE = Path(__file__).resolve().parent
 STEM = 'S04/sw140b_Coda_27'
@@ -89,7 +92,8 @@ def describe(origin, near, offsets, labels, audio):
               bool(min(r) >= 5 and min(a) >= .01 and not any(clip)))
         print('  lag and lead (samples)', lag, lead, 'ms', round(lag/MS, 6),
               round(lead/MS, 6), 'safe errors (samples)',
-              (200*MS-lag-1)//2, (lead-1)//2)
+              (200*MS-lag-1)//2 if lag < 200*MS else 'NA',
+              (lead-1)//2 if lead > 0 else 'NA')
 
 
 def audit(name, offsets, labels, audio):
@@ -125,12 +129,108 @@ def audit(name, offsets, labels, audio):
                     print('  incomplete audio at', origins[i])
 
 
+def independent(audio, center=True):
+    base = float(np.median(audio)) if center else 0
+    result = []
+    for start in range(0, len(audio), 1000000):
+        left = max(0, start-300)
+        mag = abs(audio[left:start+1000300]-base)
+        possible = np.flatnonzero((mag >= .01) & (mag == maximum_filter1d(mag, 601)))
+        for k in possible:
+            i = int(k+left)
+            if i < max(1200, start) or i >= min(len(audio)-300, start+1000000):
+                continue
+            if mag[k-300:k+301].argmax() != 300:
+                continue
+            if abs(audio[i-120:i+121]).max() >= .999:
+                continue
+            sd = audio[i-1200:i-300].std()
+            if sd and mag[k] >= 5*sd:
+                result.append(i)
+    print('baseline', base, 'free peaks', len(result))
+    return result
+
+
+def between(ts, lo, hi):
+    return ts[bisect_left(ts, lo):bisect_right(ts, hi)]
+
+
+def triplets(ts, d, h, tol):
+    for x in ts:
+        for y in between(ts, x+d-tol, x+d+tol):
+            for z in between(ts, x+h-tol, x+h+tol):
+                yield x, y, z
+
+
+def finish(ts, prefix):
+    if len(prefix) == 5:
+        if 5*(prefix[2]-prefix[0]) >= 7*(prefix[4]-prefix[2]):
+            yield prefix
+        return
+    step = 200 if len(prefix) <= 2 else 100
+    cap = 320 if len(prefix) <= 2 else 200
+    for t in between(ts, prefix[-1]+step*MS, prefix[-1]+cap*MS):
+        yield from finish(ts, prefix+(t,))
+
+
+def full(ts, x, y, z):
+    for a, b in product(finish(ts, (x, z)), finish(ts, (y,))):
+        if set(a).isdisjoint(b):
+            yield a, b
+
+
+def search(ts, name, offsets, details):
+    print(name)
+    for shift in (0, -40, -20, 20, 40):
+        d, h = int(offsets[1])+MS*shift, int(offsets[2])
+        hits = [list(triplets(ts, d, h, tol)) for tol in (30,120,300)]
+        print('  shift', shift, 'triple counts', *map(len,hits))
+        if name == 'A6/b6':
+            pairs = clean = 0
+            for x, y, z in hits[1]:
+                if shift == 0 and details:
+                    print('   candidate', x,y,z, 'lag and lead (samples)', y-x,z-y)
+                for a, b in full(ts, x, y, z):
+                    extra = len(between(ts, x, max(a[-1],b[-1]))) - 10
+                    pairs += 1
+                    clean += extra == 0
+                    if shift == 0 and details:
+                        print('   tracks', a,b,'extra',extra)
+            print('  full pairs and no-extra counts',pairs,clean)
+
+
+def chains(ts):
+    hits = {}
+    for name, (_, d, h) in triples():
+        hits[name] = list(triplets(ts, int(d), int(h), TOL))
+    for x, y, z in hits['b4/A4']:
+        for y2, p, q in hits['A4/b5']:
+            for p2, r, s in hits['b5/A5']:
+                if y == y2 and p == p2 and len({x, y, z, p, q, r, s}) == 7:
+                    print('chain', x, y, z, p, q, r, s)
+                    for a, b, c in hits['A6/b6']:
+                        if 0 < a-r <= 960000 and 0 < b-p <= 960000:
+                            print('within 16 s', a, b, c)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('root', type=Path)
-    labels, audio = load(p.parse_args().root)
+    p.add_argument('--details', action='store_true')
+    p.add_argument('--raw', action='store_true')
+    args = p.parse_args()
+    labels, audio = load(args.root)
+    if args.raw:
+        ts = independent(audio, False)
+        d, h = dict(triples())['A6/b6'][1:]
+        print('raw triplets only', len(list(triplets(ts, int(d), int(h), TOL))))
+        return
     for name, offsets in triples():
         audit(name, offsets, labels, audio)
+    ts = independent(audio)
+    chains(ts)
+    for name, offsets in triples():
+        search(ts, name, offsets, args.details)
 
 
 if __name__ == '__main__':

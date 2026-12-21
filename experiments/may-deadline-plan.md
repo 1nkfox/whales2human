@@ -102,3 +102,26 @@ Show whether the overlapping b4/A4, A4/b5 and b5/A5 triples chain
 at ±2 ms with the shared onsets identical. If they do, retain only
 later A6/b6 candidates with both prior openings within 16 s per W03.
 This is retrospective. An incomplete chain cannot rule out the event.
+
+## Last sensitivity after the unanchored count
+
+At 2 ms no A6/b6 triplet survives. There are five, seven and five
+triplets individually for the three linked pairs, but none chain.
+At 5 ms the A6/b6 count jumps to 20. Inspection of their positions
+revealed a promising pulse group at 24.55 s, with several secondary
+maxima 6 ms apart. Both the choice to investigate it and the broader
+search below are post hoc. Do not alter the primary verdict.
+
+Collapse successive detected peaks spaced at most 10 ms apart to
+the strongest absolute centered sample (earliest on ties). This
+can remove real close clicks as well as secondary returns. Enumerate
+every block of ten consecutive remaining peaks. Require all ten to
+form two W03 split fives with no reuse. Enumerate all partitions,
+fixing the first peak in A and assigning the other nine freely. Show
+all blocks including competitors without the printed lag filter.
+Compare to A6/b6 offsets with 5 ms tolerance and the same displaced
+controls. For each matched partition compare the two timing margins,
+the orders under independent bounded marking errors, the amplitude
+ranges for each putative sequence, and the nearest original worksheet
+mark. Do not infer identity from level. Check exact assignment counts
+with an independent decoder and enumeration.
