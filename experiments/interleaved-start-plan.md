@@ -163,3 +163,17 @@ absolute loss at both endpoints and all observed interior kinks.
 Do not use the optimal weight to make predictions. Calculate the
 same bound independently by taking a weighted median of exact-hit
 weights with absolute forecast difference as weight.
+
+## Audit of the strongest contrast
+
+May wait-only reassignment gives .002 while whole pairs give
+.708. Both give .001 on development. Equal fixed A and B periods
+can trivially beat a null that breaks the two clicks of A. Show
+this arithmetic. For development also repeat whole-pair shuffling
+after the #417 S01 section split, then within those sections and
+fixed 60 s blocks of B starts to limit changes in shared activity.
+The 838 rows rebuild and checks on minimum separation pass, but
+that alone cannot justify exchanging leads between sections.
+Also rerun the comparison on B2s at least 100 ms after A2 across
+all panels as a descriptive slack check. This uses the outcome,
+so do not treat it as a new selection rule or response threshold.

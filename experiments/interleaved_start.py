@@ -82,7 +82,9 @@ def panels(root, transfer):
                     gap = ns(row['ICI'+str(j)])
                     if gap > 0:
                         t.append(t[-1]+gap)
-                records['birth', '-', '', row['Recording']].append(Call(i, t, omit=len(t) < 2))
+                hole = any(ns(row['ICI'+str(j)]) <= 0 for j in range(1, len(t)))
+                skip = len(t) < 2 or ('--strict' in sys.argv and hole)
+                records['birth', '-', '', row['Recording']].append(Call(i, t, omit=skip))
     wearers = defaultdict(list)
     for (_, day, tag, _), group in records.items():
         wearers[day].extend((tag, c) for c in group if c.wearer)
@@ -147,6 +149,14 @@ def summary(label, data):
     x = np.array([r[-1] for r in data])
     loss = abs(x[:, 2, None]-x[:, 3:])
     delta = loss[:, 0]-loss[:, 1]
+    # Hindsight bound, after the primary scores. Loss is linear between kinks.
+    if label in {'dev', 'later', 'May', 'birth', 'CETI22', 'CETI23'}:
+        y, h, copy = x[:, 2], x[:, 3], x[:, 5]
+        use = abs(copy-h) > 1e-8
+        kinks = (y-h)[use]/(copy-h)[use]
+        candidates = np.r_[0., kinks[(0 < kinks) & (kinks < 1)], 1.]
+        mae = [abs(y-h-a*(copy-h)).mean() for a in candidates]
+        print('oracle', label, candidates[np.argmin(mae)], min(mae), mae[0]-min(mae))
     print('error', label, len(x), len({r[1] for r in data}), sum(r[-3] for r in data),
           sum(r[-2] for r in data), int((delta > 1e-8).sum()), int((delta < -1e-8).sum()),
           *loss.mean(axis=0), 'saved', delta.mean())

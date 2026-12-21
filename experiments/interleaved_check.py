@@ -83,7 +83,12 @@ def load(root, later):
                 dt = [ns(r[f'ICI{j}']) for j in range(1, 40)]
                 while dt and dt[-1] == 0:
                     dt.pop()
-                assert min(dt) > 0 and k not in data
+                assert k not in data and all(g >= 0 for g in dt)
+                if not dt or min(dt) == 0:
+                    print('irregular', i, k[0], len(dt))
+                    if not dt or '--strict' in sys.argv:
+                        blocked.add(k)
+                dt = [g for g in dt if g]
                 data[k] = False, list(accumulate(dt, initial=ns(r['TfS'])))
     seen, groups = defaultdict(list), defaultdict(list)
     for (rec, line), (b, t) in data.items():
@@ -100,7 +105,7 @@ def load(root, later):
             seen[rec[2:5]].append((rec[:6], key, dt))
         if rec[2:5] not in owners or rec[:6] == min(owners[rec[2:5]]):
             groups[rec].append(key)
-    return data, blocked, groups, checked
+    return data, blocked, groups, checked, {v: k for k, ts in pre.items() for v in ts}
 
 
 def rebuild(data, blocked, rec, keys):
@@ -177,28 +182,84 @@ def scramble(slots):
           *((1+(gains >= actual-1e-7).sum(1))/1000))
 
 
+def audio(checked, rec, pairs):
+    x, rate = sf.read(checked('S04/'+rec+'.flac'))
+    assert rate == 60000 and x.ndim == 1
+    w = xlrd.open_workbook(str(checked('S04/'+rec+'.xls'))).sheet_by_index(0)
+    power = abs(np.diff(x))
+
+    def peak(t):
+        j = round(t*rate)
+        assert j >= 3720 and j+3720 < len(power)
+        return max(power[j-120:j+121]) > max(
+            max(power[k-120:k+121]) for k in (j+1200*v for v in [-3, -2, -1, 1, 2, 3]))
+
+    for a, b, delta in pairs:
+        u, v = w.row_values(a-1), w.row_values(b-1)
+        sharp = all(peak(t) for t in (u[4], v[4], u[5], v[5]))
+        separated = abs(Decimal(str(u[3]))-Decimal(str(v[3]))) >= Decimal('.2')
+        print('audio', rec, a, b, int(sharp), int(separated), delta)
+        yield sharp, separated, delta
+
+
+def bound(x):
+    y, h, c = x[:, 2], x[:, 3], x[:, 5]
+    points = sorted(((u-v)/(w-v), abs(w-v)) for u, v, w in zip(y, h, c) if abs(w-v) > 1e-8)
+    half = sum(weight for _, weight in points)/2
+    alpha = 0.
+    for pos, weight in points:
+        half -= weight
+        if half <= 1e-8:
+            alpha = max(0., min(1., pos))
+            break
+    return abs(y-((1-alpha)*h+alpha*c)).mean()
+
+
 def main(root, log):
-    published = {}
+    published, may, oracles = {}, defaultdict(list), {}
     for line in log.read_text().splitlines():
         p = line.split()
+        if p[0] == 'oracle':
+            oracles[p[1]] = float(p[3])
         if p[0] == 'case':
             key = p[3], int(p[4])
             assert key not in published
             published[key] = p
-    data, blocked, groups, checked = load(root, any(p[1] != 'dev' for p in published.values()))
+    data, blocked, groups, checked, sections = load(root, any(p[1] != 'dev' for p in published.values()))
     scores = defaultdict(lambda: defaultdict(list))
+    split, minute = defaultdict(list), defaultdict(list)
     for rec, keys in groups.items():
         for key, a, flags, row in rebuild(data, blocked, rec, keys):
             r = published.pop(key)
             assert int(r[5]) == a[1] and list(map(int, r[6:8])) == flags
             assert np.allclose(row[:10], list(map(float, r[8:])), rtol=0, atol=1e-8)
             scores[r[1]][rec].append(row)
+            if r[1] == 'dev':
+                t = data[key][1][0]
+                section = sections[t] if rec == 'sw061b00' else rec
+                split[section].append(row)
+                minute[section, t//(60*N)].append(row)
+            if r[1] == 'May':
+                may[rec].append((a[1], key[1], abs(row[2]-row[3])-abs(row[2]-row[4])))
     assert not published
     for panel, slots in sorted(scores.items()):
         x = np.vstack(list(slots.values()))
         err = abs(x[:, 2, None]-x[:, [3, 4, 7, 11, 12]])
         print('independent', panel, len(x), *err.mean(0))
+        assert abs(bound(x)-oracles[panel]) < 1e-8
         scramble(slots)
+        slack = x[:, 2]-x[:, 1] >= 100-1e-8
+        if slack.any():
+            print('slack', panel, int(slack.sum()), *err[slack, :2].mean(0))
+    for label, blocks in [('sections', split), ('minute', minute)]:
+        print('blocks', label, len(blocks))
+        scramble(blocks)
+    if may:
+        hits = [v for rec, pairs in may.items() for v in audio(checked, rec, pairs)]
+        for label, rows in [('peaks', [v for v in hits if v[0]]),
+                            ('both', [v for v in hits if v[0] and v[1]])]:
+            print('wave', label, len(rows), sum(v[2] > 0 for v in rows),
+                  np.mean([v[2] for v in rows]) if rows else None)
 
 
 if __name__ == '__main__':
