@@ -223,4 +223,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [PR #361](https://github.com/DenisSergeevitch/whales2human/pull/361). No discovery changed. The [separate array check](theories/failed/vertical-order.md#what-speed-does-the-bound-assume) still rejects the same assignment at all four assumed speeds. The correction concerns sediment attribution and conditional counts.*
 
 *Reviewed 2026-12-20 in [PR #157](https://github.com/DenisSergeevitch/whales2human/pull/157). No discovery changed. The [2005 clock check](theories/failed/shared-foraging.md#check-against-depth-without-matching-buzzes) preserves all 1,964 forecasts.*
+
 *Reviewed 2026-12-21 in [#419](https://github.com/DenisSergeevitch/whales2human/pull/419), a follow-up to [#71](https://github.com/DenisSergeevitch/whales2human/pull/71), author @siriusfreak. No discovery changed. Two wording fixes requested in the #71 approval: the voice-marker replay paragraph now describes double credits by relative proximity instead of "resolves", and the S19A note names the earlier draft ID correctly (S22).*
