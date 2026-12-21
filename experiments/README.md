@@ -4229,3 +4229,28 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Third-click disagreement
+
+[T-851 plan](tick-lock-plan.md) · [Report](../theories/failed/tick-lock.md)
+· [S782M](../SOURCES.md#s782m-mediterranean-dialects)
+· [S02](../SOURCES.md#s02-pacific-codas).
+
+Set M to the [Mediterranean analysis CSV](https://osf.io/download/hvj6k/)
+and P to [Pacific v2](https://osf.io/download/9hwmj/?version=2).
+Set D to an existing private output directory. Keep the per-cell
+file private and use a new filename. Python 3.10+ with the standard
+library suffices. The scripts check SHA-256. No manual matching.
+
+```sh
+python3 -IB experiments/tick_lock.py "$M" "$P" --details "$D/cells.tsv"
+python3 -IB experiments/tick_lock_check.py "$M" "$P" "$D/cells.tsv"
+```
+
+Expect 497 and 379 typed cells. Third minus second disagreement
+is 12.681 and 28.848 ms respectively. The program prints gains
+in the opposite direction and each year's scores. After the counts,
+output columns give second, standalone second interval, third,
+fourth and permuted third in ms. The checker verifies 1,356 cells
+including the versions ignoring type and reports an extra analysis
+with exact duplicate interval triples removed.
