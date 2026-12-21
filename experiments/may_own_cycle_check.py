@@ -62,6 +62,10 @@ Ambiguity choices (most literal reading taken):
      stay in the covariate stream at their observed positions but are not shifted by the
      rotation ("flags ... stay as observed"); the observed rules never let them act as a
      cue. --rotate-flagged reproduces the earlier version.
+ A19. Post hoc sensitivity after review (finding 2), no gate: the plan moves a row back by
+     L only when its shifted first click is >= cluster end, so a shifted last click can
+     fall beyond the cluster end, where no follow-up exists. The extra lines also wrap a
+     shifted last click >= cluster end by L. The primary null follows the plan.
 """
 import argparse
 import bisect
@@ -561,12 +565,17 @@ def Phi(x):
 
 
 # ---------------------------------------------------------------- rotations
-def rotation_shifts(sheets, cls, cov, rng, sheet_order, flags=frozenset()):
+def rotation_shifts(sheets, cls, cov, rng, sheet_order, flags=frozenset(), wrap_last=False):
     """Implementation correction (review finding 1): rows in flags (cross-view
     duplicate flags) keep shift 0. The observed exclusion and censoring rules never
     let a flagged row act as a cue, and the plan keeps flags as observed, so a
     rotated flagged row would add null exposure the observed data cannot have.
-    flags=frozenset() reproduces the earlier version. Draws are unchanged."""
+    flags=frozenset() reproduces the earlier version. Draws are unchanged.
+    wrap_last (post hoc sensitivity, review finding 2): the plan moves a row back by L
+    only when its shifted first click is >= cluster end, so a shifted last click can
+    leave the cluster. With wrap_last a shifted last click >= cluster end is also
+    moved back by L. Shifts are applied to last clicks only (covariates use only
+    last clicks)."""
     shifts = {}
     for si in sheet_order:
         for c in cls[si]:
@@ -583,6 +592,8 @@ def rotation_shifts(sheets, cls, cov, rng, sheet_order, flags=frozenset()):
                 if ri in members and (si, ri) not in flags:
                     r = sheets[si]["rows"][ri]
                     sh = u if r["first"] + u < c["end"] else u - L
+                    if wrap_last and r["last"] + sh >= c["end"]:
+                        sh = u - L
                     shifts[(si, ri)] = sh
     return shifts
 
@@ -760,11 +771,11 @@ def main():
 
     held = frozenset() if a.rotate_flagged else frozenset(flags)
 
-    def run_rot(order, n):
+    def run_rot(order, n, wrap_last=False):
         rng = random.Random(20261221)
         betas, Os = [], []
         for _ in range(n):
-            sh = rotation_shifts(sheets, cls, cov, rng, order, held)
+            sh = rotation_shifts(sheets, cls, cov, rng, order, held, wrap_last)
             Dr, Or = build(cov.nw_lasts(sh))
             b, _, _ = fit(Dr, 3)
             betas.append(b[0])
@@ -790,6 +801,13 @@ def main():
         Er2, pl2, pu2, _ = run_rot(order_roles, a.rotations)
         print("[diagnostic, alt draw order: role sheets only] E_rot %s O/E_rot %s p_lower %s p_upper %s" % (
             fmt(Er2), fmt(O / Er2 if Er2 else None), fmt(pl2), fmt(pu2)))
+
+    if a.rotations > 0:
+        for nm, od in (("all sheets", order_all), ("role sheets only", [i for i in order_all if sheets[i]["roles"]])):
+            Er3, pl3, pu3, b3 = run_rot(od, a.rotations, wrap_last=True)
+            print("[post hoc, review finding 2, no gate: last clicks wrapped; draw order %s] E_rot %s O/E_rot %s "
+                  "mean beta_cue,r %s p_lower %s p_upper %s" % (nm, fmt(Er3), fmt(O / Er3 if Er3 else None),
+                                                                fmt(sum(b3) / len(b3)), fmt(pl3), fmt(pu3)))
 
     print("\n=== sensitivity (no gate) ===")
     analyse("cue window (0.25,2]", cases, cov, lasts, cue="sens")
@@ -888,6 +906,25 @@ def self_test():
           "flagged non-wearer row held: O_r = O = 0 in every draw")
     check(any(o > 0 for o in old), "earlier version (flagged row rotated) gives O_r > 0 in %d/199 draws"
           % sum(o > 0 for o in old))
+    # finding 2: cluster [0, 10.01], non-wearer coda 1-5 s; some draws push its end past the cluster
+    sheets = [mk("sw900a_Coda_1.xls", "sw900a",
+                 [(1, [0.2 * j for j in range(5)]), (0, [1, 2, 3, 4, 5]), (1, [10, 10.01])])]
+    S = scale_times(sheets)
+    cls = clusters(sheets, S)
+    cov = Cov(sheets, S, set(), set())
+    c = cls[0][0]
+    outside = inside = 0
+    for wl in (False, True):
+        rng = random.Random(7)
+        for _ in range(50):
+            sh = rotation_shifts(sheets, cls, cov, rng, [0], frozenset(), wl)
+            end = sheets[0]["rows"][1]["last"] + sh[(0, 1)]
+            if wl:
+                inside += c["start"] <= end < c["end"]
+            else:
+                outside += end >= c["end"]
+    check(outside > 0, "plan rule: %d/50 rotated ends fall beyond the cluster end" % outside)
+    check(inside == 50, "wrap_last: every rotated end inside the cluster (%d/50)" % inside)
     print("SELF-TEST", "OK" if ok else "FAILED")
     return ok
 

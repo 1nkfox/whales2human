@@ -136,6 +136,7 @@ statistics, so it shows what the frozen rule would have said.
 | Primary (corrected) | 234 | 31 / 39.77 | 0.676 (0.451–0.985) | 0.006 | +0.0072 (+0.0111, +0.0024) | 0.648 / 0.745 | supported |
 | Without sw140b/27 and sw143a/8 (uncertain assignments) | 191 | 25 / 30.17 | 0.702 (0.446–1.069) | 0.012 (before correction 4: 0.008) | +0.0040 (+0.0083, −0.0012) | 0.649 / 0.816 | supported |
 | IPI-near non-wearer rows removed as cues (89 of 241) | 234 | 20 / 28.63 | 0.551 (0.335–0.869) | 0.006 | +0.0041 (+0.0142, −0.0082) | 0.482 / 0.772 | supported |
+| Rotation null with last clicks wrapped into the cluster ([correction 5](#review-corrections)) | 234 | 31 / 39.77 (E_rot 58.23, O/E_rot 0.532) | 0.676 (0.451–0.985) | 0.006 | +0.0072 (+0.0111, +0.0024) | 0.648 / 0.745 | supported |
 | IPI-near non-wearer rows alone as cues | 234 | 12 / 11.37 | 1.032 (0.557–1.761) | 0.506 | −0.0042 (−0.0030, −0.0056) | 1.310 / 0.817 | evidence gap (E_own < 20) |
 
 **Uncertain-assignment sheets (review finding 2).** Earlier S04 methods (#42 and
@@ -284,15 +285,33 @@ A second automated review (three findings) followed.
    cues removed, and 22.75 (23.11, p 0.504, was 0.506) with IPI-near cues alone.
    Observed counts, coefficients, gains, intervals and power are unchanged. **The
    verdict did not change.**
+5. **Post hoc sensitivity: wrap rotated last clicks into the cluster.** The
+   frozen plan says a row "whose shifted first click is ≥ cluster end is moved
+   back by L" and shifts each row as a block, so the scripts follow it: a row
+   whose first click stays inside but whose last click crosses the cluster end
+   keeps that end beyond the cluster, where no follow-up exists, and its cue is
+   lost from the null. The review is right that this is not a fully circular
+   rotation of the cue times, and it biases E_rot down (against a shortage).
+   Because the plan specifies the rule, the primary is unchanged and the
+   circular version (a shifted last click ≥ cluster end is also moved back by L)
+   is a labelled sensitivity, on top of correction 4. It gives E_rot 58.23
+   (primary 58.21), O/E_rot 0.532, mean rotated β_cue 0.0719 (primary 0.0748),
+   p_lower 0.006, p_upper 0.996. The effect is negligible because codas last about
+   a second and clusters tens of seconds. Self-tests cover the reviewer's example
+   (a 1–5 s coda in a [0, 10] s cluster shifted 8.8544 s ends at 13.8544 s under
+   the plan rule and at 3.8544 s when wrapped). The frozen rule would still give
+   "supported".
 
 ## Reproduce
 
 See [experiments/README.md](../../experiments/README.md#may-own-cycle-shortage).
 Every number on this page is printed by
-`python -I experiments/may_own_cycle.py "$D"`, which takes about 15 minutes. The
+`python -I experiments/may_own_cycle.py "$D"`, which takes about 20 minutes. The
 exceptions are the checker's own-order rotation values (E_rot 58.17, O/E_rot 0.533,
 p 0.008 / 0.994), which `experiments/may_own_cycle_check.py` prints, and the
 values before correction 4, which either script prints with `--rotate-flagged`.
+The checker also prints the wrapped-end sensitivity under both draw orders (all
+sheets: E_rot 58.18, p 0.008 / 0.994; role sheets only: identical to the scorer).
 
 ## Next decisive test
 

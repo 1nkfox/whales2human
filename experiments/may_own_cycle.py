@@ -455,17 +455,19 @@ def observed(D):
 
 # ---------------------------------------------------------------- rotation
 
-def shift_row(first, last, u, a, b):
+def shift_row(first, last, u, a, b, wrap_last=False):
     """Shifted last click of one row in cluster [a, b] (L = b - a > 0) by offset u.
     Plan rule: the row moves as a block, moved back by L when its shifted first
-    click is >= b."""
+    click is >= b; a last click can then land beyond b, where no follow-up exists.
+    wrap_last (post hoc sensitivity, review finding 2): the shifted last click is
+    also moved back by L when it is >= b, so every rotated end stays in [a, b)."""
     L = b - a
-    if first + u >= b:
+    if first + u >= b or (wrap_last and last + u >= b):
         return last + u - L
     return last + u
 
 
-def rotation_offsets(ctx, R, seed=SEED, rotate_flagged=False):
+def rotation_offsets(ctx, R, seed=SEED, rotate_flagged=False, wrap_last=False):
     """For each rotation: {stem: sorted rotated last clicks of retained non-wearer rows}.
 
     Implementation correction (review finding 1, after the scored run): flagged
@@ -494,7 +496,7 @@ def rotation_offsets(ctx, R, seed=SEED, rotate_flagged=False):
                     if r["flag"] and not rotate_flagged:
                         lasts.append(r["last"])
                     else:
-                        lasts.append(shift_row(r["first"], r["last"], u, a, b))
+                        lasts.append(shift_row(r["first"], r["last"], u, a, b, wrap_last))
             rot[stem] = sorted(lasts)
         out.append(rot)
     return out
@@ -717,6 +719,21 @@ def analyse(sheets, R=ROTATIONS, out=print, cases=None, sens_rot=None, rotate_fl
             f"{sum(bs) / R:.8f}, p_lower {p_lower:.6f}, p_upper {p_upper:.6f}")
     else:
         out("rotations 0: p unknown")
+    if sens_rot:
+        # post hoc (review finding 2): last clicks wrapped into the cluster as well
+        bs2, Os2 = [], []
+        for rot in rotation_offsets(ctx, sens_rot, rotate_flagged=rotate_flagged, wrap_last=True):
+            Dr = make_design(ivs, ctx, rot=rot)
+            bs2.append(fit(Dr, FULL)[0])
+            Os2.append(observed(Dr))
+        Er2 = sum(Os2) / sens_rot
+        pl2 = (1 + sum(b <= b_full[0] for b in bs2)) / (sens_rot + 1)
+        pu2 = (1 + sum(b >= b_full[0] for b in bs2)) / (sens_rot + 1)
+        v2 = verdict(n_ev, Eo, O / Er2 if Er2 > 0 else None, b_full[0], pl2, pu2, gain, per_date,
+                     ci_hr[0] if ci_hr else None)
+        out(f"post hoc (review finding 2, no gate) last clicks wrapped, rotations {sens_rot}: "
+            f"E_rot {Er2:.8f}, O/E_rot {O / Er2:.8f}, mean beta_r {sum(bs2) / sens_rot:.8f}, "
+            f"p_lower {pl2:.6f}, p_upper {pu2:.6f}; frozen rule would give: {v2}")
     v = verdict(n_ev, Eo, oe_rot, b_full[0], p_lower, p_upper, gain, per_date,
                 ci_hr[0] if ci_hr else None)
     out(f"VERDICT: {v}" + (" (approximate power < 0.5: underpowered)" if pw < 0.5 and not v.startswith("supported") else ""))
@@ -970,6 +987,22 @@ def self_test():
           "flagged non-wearer row is not rotated: O_r = O = 0 in every draw")
     check(any(o > 0 for o in Or_old),
           f"earlier version (flagged row rotated) creates null cues ({sum(o > 0 for o in Or_old)}/199 draws)")
+    # review finding 2: plan rule lets a last click leave the cluster; wrap_last keeps it in
+    a0, b0, u0 = F(0), F(10), F("8.8544")
+    check(shift_row(F(1), F(5), u0, a0, b0) == F("13.8544"),
+          "plan rule: coda 1-5 s in [0, 10] shifted 8.8544 s ends at 13.8544 (outside)")
+    check(shift_row(F(1), F(5), u0, a0, b0, wrap_last=True) == F("3.8544"),
+          "wrap_last: the same end wraps to 3.8544")
+    check(shift_row(F(3), F(5), u0, a0, b0, wrap_last=True) == shift_row(F(3), F(5), u0, a0, b0),
+          "wrap_last equals the plan rule when the first click wraps")
+    W = srow(2, 1, "0")
+    rows = [W, srow(3, 0, "1", n=5, gap="1"), srow(4, 1, "10", n=2, gap="0.01")]   # cluster [0, 10.01]
+    prep, _ = prepare([dict(stem="sw900a_Coda_1", tag="sw900a", date="2030-01-01", rows=rows)])
+    ivs, _, ctx = build(prep)
+    rots = rotation_offsets(ctx, 50, seed=7, wrap_last=True)
+    cl = ctx["sw900a_Coda_1"]["clusters"][0]
+    check(all(cl[0] <= x < cl[1] for r in rots for x in r["sw900a_Coda_1"]),
+          "wrap_last keeps every rotated end inside its cluster")
     print("SELF-TEST", "OK" if ok else "FAILED")
     return ok
 
