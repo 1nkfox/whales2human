@@ -38,21 +38,17 @@ class Window:
 
 
 def inputs(root):
-    paths = {}
     manifest = Path(__file__).with_name("inputs.sha256")
-    for line in manifest.read_text().splitlines():
-        digest, name = line.split()
-        if name != "S01/sperm-whale-dialogues.csv" and not name.startswith("S06/"):
-            continue
-        if "078b" in name:
-            continue
+    digests = {name: digest for digest, name in map(str.split, manifest.read_text().splitlines())}
+
+    def checked(name):
         path = root / name
-        if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+        if hashlib.sha256(path.read_bytes()).hexdigest() != digests[name]:
             raise ValueError(f"Wrong version of {name}")
-        paths[path.name] = path
+        return path
 
     calls = defaultdict(list)
-    with paths["sperm-whale-dialogues.csv"].open(encoding="utf-8-sig", newline="") as stream:
+    with checked("S01/sperm-whale-dialogues.csv").open(encoding="utf-8-sig", newline="") as stream:
         for row, r in enumerate(csv.DictReader(stream), 2):
             tag = r["REC"][2:6]
             if not any(tag[:3] == group[0][:3] for group in TAGS.values()):
@@ -66,7 +62,7 @@ def inputs(root):
     sensors = {}
     for date, tags in TAGS.items():
         for tag in tags:
-            data = loadmat(paths[f"sw{date[2:4]}_{tag}prh10.mat"], squeeze_me=True,
+            data = loadmat(checked(f"S06/sw{date[2:4]}_{tag}prh10.mat"), squeeze_me=True,
                            variable_names=["fs", "p", "pitch", "roll"])
             if data["fs"] != 10:
                 raise ValueError(f"Expected 10 Hz for {tag}")
