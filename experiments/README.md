@@ -4234,7 +4234,7 @@ depth separations. No manual steps.
 
 [T02 report](../theories/failed/trio-replies.md) · [Plan](trio-replies-plan.md) · [Pulse audit](trio-replies-audit.md) · [Audio lookup](trio-replies-links.md)
 
-Use the original S01 CSV from [Start here](#start-here) and the [S19A table](../SOURCES.md#s19a-retagged-deployment). S06 deployment names come from the tracked input manifest. With CPython 3.12.12, NumPy 2.5.5 and SciPy 1.18.1, from the checkout root, keep all downloaded material and outputs under an external `D`.
+Use the original S01 CSV from [Start with one file](#start-with-one-file) and the [S19A table](../SOURCES.md#s19a-retagged-deployment). S06 deployment names come from the tracked input manifest. With CPython 3.12.12, NumPy 2.5.5 and SciPy 1.18.1, from the checkout root, keep all downloaded material and outputs under an external `D`.
 
 ```sh
 D="$HOME/whales2human-inputs"

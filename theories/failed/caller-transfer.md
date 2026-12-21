@@ -6,7 +6,7 @@
 
 ## What was measured
 
-We used [Assayag et al. S19A](../../SOURCES.md#s19a-retagged-deployment), [Beguš et al. S58B](../../SOURCES.md#s58b-spectral-labels) and [Beguš and Sprouse S182C](../../SOURCES.md#s182c-click-spectra). The field work is by the Dominica Sperm Whale Project. Link by unique coda number, check duration and require focal role 1 plus a matching named wearer in both releases. These releases share attribution history. The name on a nonfocal row can still be the name of the *wearer*. We do not use that name as a target.
+We used [Assayag et al. S19A](../../SOURCES.md#s19a-retagged-deployment), [Beguš et al. S58B](../../SOURCES.md#s58b-spectral-labels) and [Beguš and Sprouse S182C](../../SOURCES.md#s182c-click-spectra). The field work is by the Dominica Sperm Whale Project. Link by unique coda number, check duration and require focal role 1 plus a matching named wearer in both releases. These releases share attribution history. The name on a nonfocal row can still refer to the *wearer*. We do not use that name as a target.
 
 Of 3,933 entries, 1,423 were focal. Exclude 109 with disputed same-day matches on other tags, one with 54 clicks beyond the gap list, 53 without a unique metadata join, 69 with unavailable or inconsistent names and six with invalid pulse spacing. The rule flags possible duplicate credit without trying to resolve the clock offset. Of 1,185 valid series, one is alone on a deployment and 34 remain after forming complete blocks. The other 1,150 contribute the first three clicks each (3,450 clicks) to 230 blocks across 19 deployments, 13 dates and 13 names. The model is given same-source grouping in advance. It never has to extract an animal from a mixture.
 

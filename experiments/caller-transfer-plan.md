@@ -1,6 +1,6 @@
 # T02 · Do click profiles transfer to another deployment and change the next-role test?
 
-2026-12-21 · @artkruglov with OpenAI Codex · exploratory extension of [the prior turn test](trio-replies-plan.md), [voice markers](../theories/current/voice-marker.md) and [shared rhythm](../theories/current/shared-rhythm.md). Local branch, no PR assigned.
+2026-12-21 · @artkruglov with OpenAI Codex · exploratory extension of [the prior turn test](trio-replies-plan.md), [voice markers](../theories/current/voice-marker.md) and [shared rhythm](../theories/current/shared-rhythm.md). Original plan recorded locally before submission.
 
 I know the prior role outcomes, pulse discrepancies, duplicate risks, deployment counts, exact crosswalk coverage, and reports [#166](https://github.com/DenisSergeevitch/whales2human/pull/166), [#182](https://github.com/DenisSergeevitch/whales2human/pull/182), [#609](https://github.com/DenisSergeevitch/whales2human/pull/609) and [#785](https://github.com/DenisSergeevitch/whales2human/pull/785). Both panels and 103a are spent. Freeze this before fitting the new classifiers and scoring the repaired crosswalk. No independent confirmation.
 
