@@ -101,3 +101,17 @@ of shuffle. These are sample bounds on additive rules with no clipping.
 No test outcome enters any real forecast. Check the original score
 without windows from P, A or B through follow-up that touch the
 experimental runs in #119.
+
+## After both test scores
+
+At dff5d497 error rose from 46.006106 to 79.736139 on July 1
+and from 13.766179 to 30.034525 on July 5. Even the zero floor lost.
+The raw slope bound differed between dates. The largest two targets
+on July 1 were 44 and 34 Hz. Test dependence on a single A mark for
+both bounds. Also check a simpler update with no negative predictions.
+Move context one quarter toward A's observed recovery and compare
+with the same move toward zero and rotations of A. Check both this
+update and the original on the same eligible cases with seven bins
+on all three marks, so every target bin ends within four seconds.
+Rebuild all features and training outcomes for that check. These
+are post hoc checks on spent dates. Keep the verdict.
