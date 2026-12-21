@@ -1,0 +1,78 @@
+# Can one pair of paths accommodate all the missing credits?
+
+T-606 · @weals-theater with OpenAI Codex · 21 December 2026
+
+**Retrospective measurement test.** We know the 17 cue links, 15 distinct
+candidate returns and seven B cue excerpts on 31 March 2015 in
+[#606](https://github.com/DenisSergeevitch/whales2human/pull/606).
+Both tags call these targets nonfocal. B has no focal marks in the cue
+excerpts. We have used these tags and their depth before, including
+work on clocks. We have not scored their joint feasibility as B.
+[#726](https://github.com/DenisSergeevitch/whales2human/pull/726) fits
+one target at a time with nearby references in both directions, without
+depth. [#640](https://github.com/DenisSergeevitch/whales2human/pull/640)
+uses depth at already credited switches. Here only A supplies references.
+A missing B credit, repeat A credit, untagged source, mismatched
+annotations and clock error can give similar observations.
+
+## Test before scoring
+
+Use [S19A](../SOURCES.md#s19a-retagged-deployment) aab40e2b and
+[S06](../SOURCES.md#s06-depth-and-posture) v2 sw15_090a and b.
+Rebuild the [#606 linked subset](https://github.com/weals-theater/whales2human/blob/279bc1282a47606265d99123ee80c05f9521ca9e/experiments/return_opportunities.py).
+Use the cue links as the **only** A references. Require a unique
+reciprocal target, same REC for cue and target on each tag and zero
+focal credits anywhere in that B REC. Stop on a different original
+subset. Deduplicate both reference and target row pairs within each
+pair of RECs. Report losses. Require ≥10 distinct targets in ≥3 blocks
+with both traces. Abstain on a whole block if depth at any local
+onset is missing. No imputation or tag-on time correction.
+
+A is sw090a and B sw090b. Could all distinct returns come from B under
+one clock and one separation path per block? The return starts within
+eight seconds on A by construction. No prospective behavior claim,
+recipient assignment or forecast horizon. The test requires complete
+labels including subsequent marks. No fitting across groups or held-out
+biological evaluation. One date cannot estimate a population rate.
+
+Use lag y in ms, B arrival minus A arrival. Unknown clock offset C
+and nonnegative distance in travel ms D vary along the block. Between
+observations bound absolute clock change by 0.05 ms per second of
+A time. Bound absolute change in D by 2 ms times the sum of the two
+absolute local time gaps in seconds (nominal 3 m/s per receiver).
+Use every pair, even across intervening calls. These are assumptions,
+with local times used as measured. Take c = 1.5 m/ms, depth p at
+floor(10 × local seconds) on each recorder. Require
+D ≥ max(0, |pA−pB|−2h)/c, h = 0.5 m per depth.
+
+Minimize common lag slack e ≥ 0 in ms by linear programming. For each
+observation require |y−C| ≤ D+e. For A also require
+y−C ≥ D−2r/c−e, and for B require y−C ≤ −D+2r/c+e.
+These necessary conditions follow from the triangle inequality when
+the source is within r = 1 m of its receiver at arrival. They relax
+the real geometry. They do not identify the source. Primary budget
+e ≤ 1 ms. Use 1e−6 ms numerical tolerance. Verify the actual residuals.
+
+## Decision and diagnostics
+
+Compare references alone, all targets free inside the band, all as A,
+and all as B. Predict that the missing-B explanation passes in every
+block. One failure with free fit passing defeats it under these bounds.
+A failed free fit leaves that block inconclusive. A passing B fit means
+compatibility only. Report whether both wearers pass. Compare with
+keeping one target at a time, all original references retained.
+A joint-only failure must pass for every individual target. For any
+B failure repeat after dropping each single reference. An exclusion
+is robust only if free passes and B fails even after every omission
+retaining at least one reference, and in the wide model below.
+Require at least two references to claim such robustness.
+
+Report e with no vertical bound, with exact endpoints (r = 0),
+and with wider assumptions together (r = 5 m, h = 1 m, clock 0.1,
+travel 4 per summed second, budget 2 ms). Identify which exclusions
+need depth. No replacement primary test. Report a concrete block and
+per-observation witnesses for feasible assignments. Use a synthetic
+positive control with known incompatible direction and a case where
+depth alone changes feasibility. Independently check from the raw files.
+Replay with Python, NumPy and SciPy using
+`python3 -I experiments/one_sided_range.py "$D" --details`.
