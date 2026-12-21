@@ -33,11 +33,13 @@ def boundaries(marks, fs):
 
 def changes(root, tags, calls):
     updates = defaultdict(dict)
-    lines, flow = set(), Counter()
+    lines, fixed, flow = set(), set(), Counter()
     for tag in tags:
         sensor = score.sensors(root, tag)
         cuts = boundaries(calls[tag], sensor[0])
         angles, counts, seen = {}, [], set()
+        common = {r.line for r in calls[tag]}
+        early = Counter()
         previous = None
         for a, b in zip(cuts, cuts[1:]):
             excluded = Counter()
@@ -48,17 +50,24 @@ def changes(root, tags, calls):
                 flow[reason] += n*(b//2-a//2)
             counts.append(len(day))
             seen.update(r.call.line for r in day)
+            common.intersection_update(r.call.line for r in day)
+            for r in day:
+                if r.sign == 1:
+                    early[r.call.line] += b//2-a//2
             # Only the scored inputs enter the fits, losses and shift means.
             key = [(r.call.line, r.sign, r.features, r.net[6], r.net[8]) for r in day]
             if key != previous:
                 updates[a][tag] = day
                 previous = key
-        print(tag, "scored", min(counts), max(counts), "unique", len(seen),
+        if any(early[i] != T//2 for i in common):
+            raise ValueError("Unequal time in the two classes")
+        print(tag, "scored", min(counts), max(counts), "unique", len(seen), "fixed", len(common),
               sorted(seen) if tag == "103a" else "")
         lines.update(seen)
-    print("distinct lines", len(lines), "mean exclusions",
+        fixed.update(common)
+    print("distinct lines", len(lines), "fixed", len(fixed), "mean exclusions",
           {k: n/T for k, n in flow.items()})
-    return updates
+    return updates, fixed
 
 
 def exact_interval(gains):
@@ -97,7 +106,7 @@ def shift_bound(rows, y, p):
     return int(hist[max(0, 1-low):].sum()) / int(hist.sum())
 
 
-def metrics(train, rows, tags):
+def metrics(train, rows, tags, fixed):
     dates = np.array([r.tag for r in rows])
     w = score.weights(dates)
     y = score.outcome(rows)
@@ -131,7 +140,16 @@ def metrics(train, rows, tags):
                   on_motion=.1*w@(s*(y-motion))-.0025, best=best, tail=tail,
                   bootstrap=np.quantile(boot, .025), exact=exact_interval(gains)[0],
                   **{"omit_"+t: v for t, v in omit.items()})
+    # Evaluate the same lines everywhere without ever filtering the training set.
+    keep = np.array([r.call.line in fixed for r in rows])
+    weights = score.weights(dates[keep])
+    before = np.array([score.vote(r.net[0], r.net[2]) for r in rows])
+    result["fixed_gain"] = weights @ gain[keep]
+    for name, outcome in [("fixed_right", y), ("fixed_before", before)]:
+        result[name] = weights @ np.where(s[keep] == 1, outcome[keep], 1-outcome[keep])
     if tags == score.LATER:
+        other = keep & (dates != "103a")
+        result["fixed_omit_103a"] = score.weights(dates[other]) @ gain[other]
         result["shift_bound"] = shift_bound(rows, y, p)
     return result
 
@@ -164,6 +182,10 @@ def report(panel, results, table):
     margin = cheaper - (values["history"]-values["best"])
     possible = (values["best"] >= .002) & (margin > 0)
     print("best margin over simpler controls", margin.max())
+    if panel == "later":
+        still = target & (values["omit_103a"] >= .002)
+        print("target with and without 103a, midpoints and boundaries",
+              still[1::2].sum(), still[::2].sum())
     through_deletion = good & target & beats & stable
     boot = values["bootstrap"] > 0
     shift = values["tail"]/999 <= .05
@@ -177,16 +199,18 @@ def report(panel, results, table):
 def main(root, output):
     groups = {"dev": score.DEV, "later": score.LATER}
     calls = score.read_calls(root, score.DEV+score.LATER)
-    events = {k: changes(root, tags, calls) for k, tags in groups.items()}
+    events, fixed = {}, {}
+    for k, tags in groups.items():
+        events[k], fixed[k] = changes(root, tags, calls)
     current, results = {}, {"dev": {}, "later": {}}
     for a in sorted(events["dev"].keys() | events["later"].keys()):
         for updates in events.values():
             current.update(updates.get(a, {}))
         train = [r for t in score.DEV for r in current[t]]
         if a in events["dev"]:
-            results["dev"][a] = metrics(train, train, score.DEV)
+            results["dev"][a] = metrics(train, train, score.DEV, fixed["dev"])
         later = [r for t in score.LATER for r in current[t]]
-        results["later"][a] = metrics(train, later, score.LATER)
+        results["later"][a] = metrics(train, later, score.LATER, fixed["later"])
     table = None
     if output:
         columns = list(results["dev"][0] | results["later"][0])
