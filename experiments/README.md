@@ -4229,3 +4229,36 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Partner silence
+
+[Result](../theories/failed/partner-silence.md) · [Plan](partner-silence-plan.md). When one
+tagged whale stops clicking, does the other soon stop too? Get `clall.txt`
+(417 MB) through the authors' supplement as described under
+[S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) and place it in `$D/S429C`.
+The scorer checks its SHA-256. Tested on Python 3.12.10 with NumPy 2.5.3 and SciPy 1.18.1.
+
+```sh
+python3 -m venv "$D/silence-env"
+"$D/silence-env/bin/python" -m pip install numpy==2.5.3 scipy==1.18.1 rdata
+"$D/silence-env/bin/python" -I experiments/partner_silence.py "$D/S429C/clall.txt" --design
+"$D/silence-env/bin/python" -I experiments/partner_silence.py "$D/S429C/clall.txt" --score --details
+"$D/silence-env/bin/python" -I experiments/partner_silence_check.py "$D/S429C/clall.txt"
+```
+
+Expect **42/110 ended vs 40.42**, equal dates +0.038, *p* 0.1426, then Brier
+0.08949 and 0.09041. `--design` prints no outcome at a cue. The check shares no code
+and should print **40/108 vs 38.75**. [The four cues behind the difference](../theories/failed/partner-silence.md#trying-to-break-the-result)
+come from its broader search for shared clicks. In `--details`, `t` is seconds on
+the first tag's clock, `age` how long the listener had been clicking, `lag`
+how much later its bout began and `matched` the share and number of matched
+moments. No manual steps.
+
+To derive the clocks, add the tables under
+[S160W](../SOURCES.md#s160w-norway-2019-paired-tags) and
+[S148M](../SOURCES.md#s148m-norwegian-minute-records). An offset between two tags is
+the difference of their printed starts.
+
+```sh
+"$D/silence-env/bin/python" -I experiments/partner_silence_clocks.py "$D/S429C/clall.txt" "$D/S160W/Supplementary_data.Rdata" "$D/S148M/Manuscript_mtab_etab.Rd"
+```
