@@ -4252,3 +4252,14 @@ direct changes and one set of 6 changed cells for absolute peaks
 in CETI23-225 row 41. All other cells are unchanged. See
 [#983](https://github.com/DenisSergeevitch/whales2human/pull/983)
 for the date lookup by trimmed recording name in S120.
+
+In the [short-gap check](../theories/current/remote-peaks.md#four-short-gaps-survive-either-peak-rule)
+reuse the same inputs.
+
+```sh
+python3 -IB experiments/remote_peaks_short.py "$D/Remote"
+```
+
+Expect counts 19/1 for the first triple and 16/4 for the last,
+with agreement across the sheets, absolute peaks and energy.
+The four lower margins in ms² are 15463, 38321, 1283 and 14618.

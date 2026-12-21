@@ -105,3 +105,50 @@ and selected row list were checked against #983. The underlying
 source is the same for the two methods. To resolve generalization,
 seek more dated calls with finer original marks and independently
 verified arrivals. No progress stage changed.
+
+## Four short gaps survive either peak rule
+
+[Follow-up plan](https://github.com/weals-theater/whales2human/commit/e4afae3cd3bba69954d9d756dd39692f92395808)
+· [Code](../../experiments/remote_peaks_short.py)
+
+After seeing the four rare endings in #983 and the landmark
+results above, we checked the same 20 rows for a different source
+of error. Do two hypothetical ways to omit a mark both make the
+ending look more even? Could this depend on peak selection?
+
+All four endings kept both labels under each detector. None of
+the other 16 acquired either label. The first three gaps of row 8
+in CETI23-109 were the only positive opening under either rule
+on the sheets and on both waveform methods. With only two
+positive dates, the transfer forecast remains open.
+
+| CETI23 sheet / row | Day in March | Shortest ending gap, sheet (ms) | Absolute / energy (samples) | Lower margin (ms²) |
+|---|---:|---:|---:|---:|
+| 109 / 2 | 4 | 11 | 1035 / 1045 | 15463 |
+| 109 / 8 | 4 | 17 | 1695 / 1690 | 38321 |
+| 205 / 5 | 13 | 10 | 942 / 945 | 1283 |
+| 225 / 3 | 13 | 11 | 1051 / 1064 | 14618 |
+
+One millisecond is 96 samples. Across detectors the short
+intervals span 9.8125 to 17.65625 ms. The labels are already
+forced by the timing bounds in our search.
+
+For three positive gaps a,b,c set p = min(a,c), q = max(a,c).
+Measure imbalance as larger divided by smaller, a monotone
+function of the absolute log ratio. The worse imbalance after
+merging adjacent gaps is (q+b)/p. Combining q and b attains it.
+Both possible ratios for the other merge are no larger. If b is
+at least p, neither original imbalance exceeds this bound. If b
+is smaller than p, the two original imbalances are p/b and q/b.
+Therefore Both requires b(q+b) below p², Tolerance below pq.
+A short middle interval favours both labels by construction.
+
+Moving any of four click times by at most 1.5 ms changes each
+gap by at most 3 ms. A conservative lower margin for Both in
+these four cases is (p−3)² − (b+3)(q+b+6) in ms². Every margin
+is positive. All 64 corners passed independently. Exact ratios,
+integer inequalities and log scores agreed. A separate recount
+on the four sets of PCM windows also agreed. This constrains time
+jitter conditional on retaining the marked events. It cannot tell
+whether those events represent separate emissions or secondary
+arrivals. Resolving that needs independently assigned paths.
