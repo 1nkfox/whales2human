@@ -94,3 +94,29 @@ device. No coordinates published.
 Check via independent reconstruction. This only tests compatibility
 under stated errors. It does not measure clock offset or position
 accuracy. Shared foraging, other sources and earlier cues remain live.
+
+## After the joint construction
+
+Both predictions passed. We saw all nine deadline bounds and verified
+one pair of paths at D=2 with the depth constraints. The projected
+solution had almost no slack. A separate constrained optimizer found
+a depth witness by 1.92434 s, against a necessary 1.923331 s. Tighten
+the search in the portable implementation to start at 1.925 s, keeping
+the original D=2 attempt. This is numerical replication after scoring.
+
+There is one case left at decision time (3672677). On the same
+depth-constrained witness, test whether changing that case's deadline
+to 1.6P can still give a joint construction with D=2. Predict yes.
+Failure would be inconclusive. Interpolate the receiver on its own
+straight segments at the deadline. Use the same 26 estimates and
+all four measured event depths, retaining the original actual return
+for 3671239. No changes to the historical flag, forecast or sample.
+
+For the two open cases compute an upper bound on time available
+between arrival and return. If the necessary bound at r is L seconds
+of advance, the maximum extra travel budget is 1600(2−L) metres.
+Every second earlier costs at least 1590 m allowing for motion.
+Also give the minimum necessary sound speed at D=2 from the same
+geometry. These are conditional bounds, not reaction time estimates.
+Keep all previous numbers and show whether 1500 m/s fails for every
+path or only for a particular construction.
