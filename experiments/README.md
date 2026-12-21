@@ -4015,3 +4015,24 @@ python3 -I experiments/next_role_recount.py "$D/S01.csv" "$D/S19A.csv" --diagnos
 The first two commands after downloading score the next role. Expect history → cue Brier .230754 → .231428 over 1,384 cases, and .262224 → .264149 on 44 more. Eighty forecasts can be scored on both recorders, with 74 agreeing B targets. The primary program prints each tag, current A, prior A, latest B and successor lines, outcome, cue sign, clean flag, rotated sign, count/history/cue probabilities and gain. The independent check prints the same locators, outcome and sign followed by the pace sign, clean flag, history and cue probabilities and gain. See the report for exclusions and date deletion.
 
 The last two commands audit recorded series. Expect 225 initial links, 186 usable pairs, RR/RS/SR/SS = 122/2/4/58. Of 64 with any switch, 37 agree on both the switch and next train. The primary program prints date, A and B anchors, A and B successors, flags and first disagreement. The independent decimal recount prints A anchor, A successor, B anchor, B successor, flags and first disagreement. Its “ok” means “match”. CSV line numbers include the header. The two audit programs use the same data, with no manual assignments. The optional post hoc check finds six of 20 gap discrepancies consistent with changing one interior click.
+
+## Fixed starts
+
+[T-294](../theories/failed/fixed-starts.md) holds the timing of every
+start fixed while varying coda lengths. Use Python 3.12.16 with
+the standard library and the [S01](../SOURCES.md#s01-dominica-dialogues)
+file from [Start with one file](#start-with-one-file).
+
+```sh
+python3 -I experiments/fixed_starts.py "$D/S01/sperm-whale-dialogues.csv" --check
+python3 -I experiments/fixed_starts.py "$D/S01/sperm-whale-dialogues.csv" --details
+```
+
+Expect 290,922 legal permutations in the 148 small groups. Each
+`anchor` line gives REC, original line including header, observed,
+expected, minimum and maximum after counts. Summary columns give
+view, anchors, variable after counts, after observed and expected,
+then inside observed and expected. Of 2,491 anchors, 531 can change
+their after count. The equal-date result is 9.049374 vs 9.365735
+per 100 (lower tail .2268). See the [plan](fixed-starts-plan.md)
+and [post hoc checks](fixed-starts-checks.md).
