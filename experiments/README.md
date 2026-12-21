@@ -4229,3 +4229,34 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Two recent roles
+
+[T02 report](../theories/failed/trio-replies.md) · [Plan](trio-replies-plan.md) · [Pulse audit](trio-replies-audit.md) · [Audio lookup](trio-replies-links.md)
+
+Use the original S01 CSV from [Start here](#start-here) and the [S19A table](../SOURCES.md#s19a-retagged-deployment). S06 deployment names come from the tracked input manifest. With CPython 3.12.12, NumPy 2.5.5 and SciPy 1.18.1, from the checkout root, keep all downloaded material and outputs under an external `D`.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S19A"
+curl -fsSL https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/retagged.csv"
+python3 -I experiments/trio_replies.py "$D" --details > "$D/trio.txt"
+python3 -I experiments/trio_check.py "$D" "$D/trio.txt"
+```
+
+Expect 186 primary decisions, 52 scored, 36 vs 35 correct and a date-average gain of −0.105921 bits. The detail lines give panel, REC, S01 lines of A, B, C and the next start, the two-label window, scoring outcome or exclusion, shape advantage for B, both B probabilities and pulse audit. CSV line 1 is the header. Reverse time and the spent dates are separate. The independent script checks each primary line and probability. No manual labels are changed.
+
+For the optional post-score [S07](../SOURCES.md#s07-wham-clips) lookup, download files 1204 through 1422 from the pinned release. The scripts check [all 219 hashes](lead-runs/clips.sha256).
+
+```sh
+mkdir -p "$D/S07"
+url=https://huggingface.co/datasets/orrp/DSWP/resolve/a2e5d6dd02fc60343e1288c33314e14e8b7aa5be
+for i in $(seq 1204 1422)
+do
+    curl -fsSL --retry 3 "$url/$i.wav" -o "$D/S07/$i.wav" || break
+done
+python3 -I experiments/trio_links.py "$D" "$D/trio.txt"
+python3 -I experiments/trio_stitch.py "$D" --out "$D/turn-native.wav"
+```
+
+Expect 149 forward and zero reversed links. Files 1362 and 1382 share 4,621 frames. The optional reconstruction keeps both channels at 120 kHz, including surrounding audio. See [source credits](../SOURCES.md#s07-wham-clips) before sharing excerpts.
