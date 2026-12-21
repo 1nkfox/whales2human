@@ -138,3 +138,17 @@ Show direct error after deleting each A and after deleting each B.
 As an outcome-selected diagnostic remove cases with a zero bin on
 any of the three openings. Do not retrain or treat that as a forecast.
 Show direct error on fine-filtered P and A too.
+
+## After review of the 30 s buffer
+
+[@vezmenov](https://github.com/DenisSergeevitch/whales2human/pull/440#issuecomment-7899422409)
+identified two July 5 cases where A's eighth bin might reach B too late.
+This is a post hoc sensitivity check. I saw the exclusions and checked
+the scores locally before adding the replay. Keep the original samples,
+training and forecasts from 87258eec. Use S299R only to check timing
+after prediction. Omit cases separately for the end of A's eighth
+complete bin and the end of A's entire buzz. Use modeled positions
+at both starts, a 6,371 km sphere and 1.50 km/s. Check 1.40 and
+1.55 km/s too. Recompute the same recipient-weighted errors on each
+subset. Do not select a replacement buzz. Report B's actual window
+relative to onset, including the offset to its first complete bin.
