@@ -311,8 +311,17 @@ This checks the calculation on the same data. It is not a replication.
 - **Annotation coverage.** `heard = 0` counts only annotated codas. An
   unannotated other-voice coda in the gap would put a case in the wrong
   group.
-- **Depth and posture** are not modelled. They are a plausible part of the
-  own-state rival ([#345](https://github.com/DenisSergeevitch/whales2human/pull/345)).
+- **Depth and posture** are not modelled. They are the main unmodelled
+  own-state rival. [#345](https://github.com/DenisSergeevitch/whales2human/pull/345)
+  reports that within 1+1+3 codas *i* makes up 35.5% of labels shallower
+  than 20 m and 95.4% at 40 m or deeper (figures as cited in the #445
+  review, not recomputed here). A wearer that changes depth between two
+  codas could therefore switch vowel without any response to another
+  voice. If other voices call more often during descents or ascents, that
+  would also mimic or mask a cue effect. Depth from
+  [S06](../../SOURCES.md#s06-depth-and-posture) exists for every retained
+  tag, but this PR does not use it. *Post hoc wording, added after review
+  by @siriusfreak.*
 - **Which voice, and which vowel.** S58B labels only the wearer's codas, so
   we cannot ask whether the wearer moved toward the other voice's vowel.
   Local voice numbers identify no animal.
