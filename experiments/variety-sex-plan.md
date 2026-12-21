@@ -287,3 +287,34 @@ reused data. Keep the F/U panel and all its scores separate.
   5978 in either role, check WAV clocks and peaks and recompute pairs
   and scores independently. Use both scripts with `--all --families`,
   scorer with `--details`. No tuning or pooling with original results.
+
+## Challenge the mother and daughter counterexample
+
+[First control run](https://github.com/Waland2/whales2human/commit/9e6c5617a532450e0a814d98aebc903a217872ff)
+gave 2/6 false male calls historically, 2/5 omitting 5978. Scar's
+gap (−.122) was below Soursop's (0), also on shared recordings.
+Only 5978 qualified as J caller, with D and X both zero throughout.
+The five turns on one day gave H .007912, fixed .048201 and variety
+.126978. No four-peak turns. The checker agreed on all five and on
+the 17 historical animals and gap comparisons. Insufficient dates.
+
+In one recording in 2009, Soursop and Fruit Salad each had D zero.
+In 2014 both crossed .5, even after censoring at the release screen
+(32 and 25 typed calls). Check the reversal post hoc on this strict
+subset. Count all equally sized subsets matching each earlier n, with
+multiplicity, and all consecutive windows that size by onset. Report
+the fraction above .5. Check individual REC sections with ≥10 calls
+and repeat after discarding any one section. Contrast counts alone
+with typed D. Confirm against direct joins in the reverse direction.
+Different equipment and activities remain possible explanations.
+
+In the five J decisions the identical cue helped against one
+recipient's history and hurt against the other's. Check recent pace as
+a rival in **both** panels separately. Where a B opening from the same
+fragment was already complete strictly before B1, use the latest
+such earlier B start with unambiguous credit and no ties. Average its
+quick indicator with H. Otherwise keep H. Compare that baseline to
+the same fixed and variety steps, also restricted to turns that had
+such a prior B. Check date sensitivity. This cannot supply missing
+motion or rule out a response already in progress. No new decision
+threshold or change to any primary test.
