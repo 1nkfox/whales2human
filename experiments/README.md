@@ -4229,3 +4229,22 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Opening ratio after a pause
+
+[T-671 plan](restart-plan.md) · [Report](../theories/failed/restart.md).
+Download [Hersh et al. S02 v2](../SOURCES.md#s02-pacific-codas)
+and [Beguš S03](../SOURCES.md#s03-galapagos-codas) separately to
+`$D/S02/pacific_coda_data.csv` and `$D/S03/codasp.galapagos.20260423.csv`.
+Both programs verify the source hashes. Use Python 3.11+ with NumPy
+(tested 3.14.6 and 2.5.5). Choose a fresh local output path outside Git.
+
+```sh
+python3 -IB experiments/restart.py "$D" --details "$D/restart.tsv"
+python3 -IB experiments/restart_check.py "$D" "$D/restart.tsv"
+```
+
+Expect 815 S02 continuations on 101 dates and 60 S03 on 15 dates.
+In order of steady, latest and opening predictions expect mean errors
+.307233, .396741, .474674 and .255130, .501208, .394944. The check
+rebuilds all 1,744 original and millisecond rows including swaps.
