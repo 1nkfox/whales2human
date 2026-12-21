@@ -1,9 +1,9 @@
 """Order the two outer marked pulses by normalized waveform roughness."""
 import argparse
 import subprocess
-from collections import Counter, namedtuple
+from collections import Counter, defaultdict, namedtuple
 from hashlib import file_digest
-from itertools import combinations
+from itertools import combinations, permutations
 from pathlib import Path
 
 import numpy as np
@@ -28,6 +28,7 @@ def inventory(root, auxiliary, day):
                     if file_digest(f, 'sha256').hexdigest() != sha:
                         raise ValueError(name)
                 entries.setdefault(path.stem, {})[path.suffix] = path
+    assert len(entries) == (7 if auxiliary else 18 if day == 'sw140' else 9)
     assert all(set(files) == {'.xls', '.flac'} for files in entries.values())
     return entries
 
@@ -130,7 +131,8 @@ def report(rows, directions, details):
     for n in (6, None):
         for prefix in sorted(set(k[:n] for k, _ in rows)):
             show(prefix, [p for (k, _), p in rows.items() if k[:n] == prefix])
-            show('without_' + prefix, [p for (k, _), p in rows.items() if k[:n] != prefix])
+            if any(k[:n] != prefix for k, _ in rows):
+                show('without_' + prefix, [p for (k, _), p in rows.items() if k[:n] != prefix])
     print('file, first-sheet row, signs (shape, level, interior), clean, equal-level, isolated, five')
     for k, p in rows.items():
         result = vote(p, directions)
@@ -138,11 +140,34 @@ def report(rows, directions, details):
             print('row', *k, *result, *(int(x) for x in p[3:]))
 
 
+def alternatives(blocks, j):
+    """Post hoc comparison. Keep sign margins within each pair of files."""
+    distribution = Counter({0: 1})
+    observed = 0
+    for block in blocks.values():
+        left = [a[j] for a, b in block]
+        right = [b[j] for a, b in block]
+        observed += sum(x*y < 0 for x, y in zip(left, right))
+        changes = Counter(sum(x*y < 0 for x, y in zip(left, order))
+                          for order in permutations(right))
+        updated = Counter()
+        for x, nx in distribution.items():
+            for y, ny in changes.items():
+                updated[x+y] += nx * ny
+        distribution = updated
+    total = sum(distribution.values())
+    mean = sum(k*n for k, n in distribution.items()) / total
+    print(('shape', 'level')[j], 'observed', observed, 'reorders', total, 'mean', mean,
+          'at most', sum(n for k, n in distribution.items() if k <= observed),
+          'at least', sum(n for k, n in distribution.items() if k >= observed))
+
+
 def cross_tag(root, directions):
     rows, matches = read(root, 'sw140', auxiliary=True)
     pairs = [(k, v[0]) for k, v in matches.items()
              if len(v) == 1 and k < v[0] and matches[v[0]] == [k]]
     print('mutual pairs before screening', len(pairs))
+    blocks = defaultdict(list)
     flips = Counter()
     for a, b in pairs:
         if a not in rows or b not in rows:
@@ -150,11 +175,16 @@ def cross_tag(root, directions):
             continue
         u, v = vote(rows[a], directions), vote(rows[b], directions)
         print('pair', *a, *b, *u, *v)
+        blocks[a[0], b[0]].append((u, v))
+        if rows[a].clean and rows[b].clean:
+            print('clean pair', *a, *b, *u, *v)
         flips['kept'] += 1
         for i, name in enumerate(['shape', 'level', 'interior']):
             flips[name + ' flip'] += int(u[i]*v[i] == -1)
             flips[name + ' tie'] += int(u[i]*v[i] == 0)
     print('pairs', dict(flips))
+    for j in (0, 1):
+        alternatives(blocks, j)
 
 
 if __name__ == '__main__':
