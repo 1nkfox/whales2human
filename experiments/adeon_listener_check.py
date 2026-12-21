@@ -811,14 +811,16 @@ def invert_bearings_6pair(
     taus = np.array([ck.tau_phat for ck in clicks], dtype=np.float64)  # (N, 6)
     u_raw = taus @ pinv_D.T  # (N, 3)
     norms = np.linalg.norm(u_raw, axis=1)
-    pred = u_raw @ D.T
+    u_unit = u_raw / np.maximum(norms[:, None], 1e-12)
+    # Evaluate 6-pair fit RMS against the normalized unit bearing u_unit
+    pred = u_unit @ D.T
     fit_rms = np.sqrt(np.mean((pred - taus) ** 2, axis=1))
 
     valid = (norms >= 0.88) & (norms <= 1.12) & (fit_rms <= 25.0e-6)
     out: list[BearingClick] = []
     for idx in np.flatnonzero(valid):
         ck = clicks[idx]
-        u = u_raw[idx] / norms[idx]
+        u = u_unit[idx]
         az_deg = float(np.degrees(np.arctan2(u[1], u[0])))
         el_deg = float(np.degrees(np.arcsin(np.clip(u[2], -1.0, 1.0))))
         out.append(
@@ -971,6 +973,28 @@ def collapse_multipath(tracks: list[Track]) -> list[tuple[float, list[Track], Tr
         eligible = [m for m in members if len(m.clicks) >= 0.25 * max_n]
         direct = min(eligible, key=lambda m: m.el_deg)
         out.append((cl["anchor_az"], members, direct))
+
+    # Post-clustering multipath guard across final direct-path representatives:
+    # if two selected direct tracks lie within 16 deg azimuth and are time-locked
+    # echoes (e.g., missed during initial anchor-only clustering), collapse them
+    # and retain the lower-elevation direct path.
+    merged_any = True
+    while merged_any and len(out) > 1:
+        merged_any = False
+        for i in range(len(out)):
+            if merged_any:
+                break
+            _, mem_i, dir_i = out[i]
+            t_i = dir_i.times
+            for j in range(i + 1, len(out)):
+                _, mem_j, dir_j = out[j]
+                if _az_diff_deg(dir_i.az_deg, dir_j.az_deg) <= 16.0 and is_time_locked_echo(t_i, dir_j.times):
+                    keep_dir = dir_i if dir_i.el_deg <= dir_j.el_deg else dir_j
+                    combined_members = mem_i + mem_j
+                    out[i] = (keep_dir.az_deg, combined_members, keep_dir)
+                    out.pop(j)
+                    merged_any = True
+                    break
     return out
 
 
@@ -1408,12 +1432,15 @@ def extract_lloyd_points_for_cluster(
     cluster: WhaleCluster,
     depth_m: float,
     c_mps: float,
-) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Match direct track clicks to higher-elevation echo members passing <= 1 deg closure."""
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Match direct track clicks to higher-elevation echo members passing <= 1 deg closure.
+
+    Returns (times_s, depths_m, ranges_m, unit_bearings).
+    """
     echo_members = [m for m in cluster.members if m.track_id != cluster.direct.track_id and m.el_deg > cluster.direct.el_deg + 1.0]
     if not echo_members:
         empty = np.empty(0, dtype=np.float64)
-        return empty, empty, empty
+        return empty, empty, empty, np.empty((0, 3), dtype=np.float64)
 
     echo_clicks = sorted(
         [ck for m in echo_members for ck in m.clicks],
@@ -1425,6 +1452,7 @@ def extract_lloyd_points_for_cluster(
     t_out: list[float] = []
     z_out: list[float] = []
     r_out: list[float] = []
+    u_out: list[np.ndarray] = []
     for ck in cluster.direct.clicks:
         if ck.el_deg < 3.0:
             continue
@@ -1446,8 +1474,10 @@ def extract_lloyd_points_for_cluster(
             t_out.append(ck.time_s)
             z_out.append(best_sol[0])
             r_out.append(best_sol[1])
+            u_out.append(ck.u)
 
-    return np.array(t_out, dtype=np.float64), np.array(z_out, dtype=np.float64), np.array(r_out, dtype=np.float64)
+    u_arr = np.array(u_out, dtype=np.float64) if u_out else np.empty((0, 3), dtype=np.float64)
+    return np.array(t_out, dtype=np.float64), np.array(z_out, dtype=np.float64), np.array(r_out, dtype=np.float64), u_arr
 
 
 def theil_sen_1d(t_s: np.ndarray, val: np.ndarray) -> float:
@@ -1633,8 +1663,9 @@ def run_cohort_inference(
     valid_draws_r = np.any(~np.isnan(R_shift), axis=0)
     T_k = _nanmean_safe(R_shift[:, valid_draws_r], axis=0)
     T_obs = float(np.mean(R_obs))
-    T_mean = float(np.mean(T_k)) if len(T_k) > 0 else 0.0
-    p_shift = float((1 + int(np.sum(np.abs(T_k - T_mean) >= abs(T_obs - T_mean) - 1e-12))) / float(len(T_k) + 1))
+    T_mean_perm = float(np.mean(T_k)) if len(T_k) > 0 else 0.0
+    T_mean_eq_dates = float(np.mean(mu_shift_r))
+    p_shift = float((1 + int(np.sum(np.abs(T_k - T_mean_perm) >= abs(T_obs - T_mean_perm) - 1e-12))) / float(len(T_k) + 1))
 
     A_k = _nanmean_safe(A_shift[:, valid_draws_r], axis=0)
     A_obs_mean = float(np.mean(A_obs))
@@ -1644,28 +1675,33 @@ def run_cohort_inference(
     p_date = whole_date_sign_flip_p(deltas_r, seed=43)
     p_date_acc = whole_date_sign_flip_p(deltas_a, seed=45)
 
-    # Pre-cue symmetry control
+    # Pre-cue symmetry control (report paired dates directly matching Delta_diff alongside all pre-cue dates)
     pre_info: dict[str, Any] = {
         "n_dates_pre": 0,
         "n_dates_paired": 0,
         "n_events_pre": len(pre_events),
         "Delta_pre": None,
+        "Delta_pre_all_dates": None,
         "Delta_diff": None,
         "p_pre_diff": 1.0,
     }
     mu_shift_all_r = _nanmean_safe(R_shift_all, axis=1)
     if post_offset_s == 0.0 and by_date_pre:
-        pre_deltas: list[float] = []
+        pre_deltas_all: list[float] = []
+        pre_deltas_paired: list[float] = []
         paired_diffs: list[float] = []
         for d in sorted(by_date_pre.keys()):
             r_pre_d = float(np.mean([e.residual for e in by_date_pre[d]]))
             shift_d = float(mu_shift_all_r[all_date_to_idx[d]])
-            pre_deltas.append(r_pre_d - shift_d)
+            delta_pre_d = r_pre_d - shift_d
+            pre_deltas_all.append(delta_pre_d)
             if d in date_to_idx:
+                pre_deltas_paired.append(delta_pre_d)
                 paired_diffs.append(float(R_obs[date_to_idx[d]]) - r_pre_d)
-        pre_info["n_dates_pre"] = len(pre_deltas)
+        pre_info["n_dates_pre"] = len(pre_deltas_all)
         pre_info["n_dates_paired"] = len(paired_diffs)
-        pre_info["Delta_pre"] = float(np.mean(pre_deltas))
+        pre_info["Delta_pre_all_dates"] = float(np.mean(pre_deltas_all))
+        pre_info["Delta_pre"] = float(np.mean(pre_deltas_paired)) if pre_deltas_paired else float(np.mean(pre_deltas_all))
         if paired_diffs:
             pd_arr = np.array(paired_diffs, dtype=np.float64)
             pre_info["Delta_diff"] = float(np.mean(pd_arr))
@@ -1690,25 +1726,28 @@ def run_cohort_inference(
         lodo_min = float(min(lodo_alphas))
         lodo_max = float(max(lodo_alphas))
         lodo_same_sign = all(_sign(a) == _sign(delta_hat) and _sign(delta_hat) != 0 for a in lodo_alphas)
-        mse_m0 = float(np.mean(mse0_dates))
-        mse_m1 = float(np.mean(mse1_dates))
-        mae_m0 = float(np.mean(mae0_dates))
-        mae_m1 = float(np.mean(mae1_dates))
+        mse_m0: float | None = float(np.mean(mse0_dates))
+        mse_m1: float | None = float(np.mean(mse1_dates))
+        mae_m0: float | None = float(np.mean(mae0_dates))
+        mae_m1: float | None = float(np.mean(mae1_dates))
+        mse_saving: float | None = mse_m0 - mse_m1
+        mae_saving: float | None = mae_m0 - mae_m1
     else:
         lodo_min = lodo_max = delta_hat
         lodo_same_sign = False
-        mse_m0 = mse_m1 = mae_m0 = mae_m1 = float("nan")
+        mse_m0 = mse_m1 = mae_m0 = mae_m1 = None
+        mse_saving = mae_saving = None
 
     sum_abs = abs(float(np.sum(deltas_r)))
     if sum_abs > 1e-12:
         contribs = deltas_r * _sign(delta_hat) / sum_abs
-        max_leverage = float(np.max(contribs))
+        max_leverage: float | None = float(np.max(contribs))
         max_leverage_date = dates_obs[int(np.argmax(contribs))]
     else:
-        max_leverage = float("inf")
+        max_leverage = None
         max_leverage_date = None
 
-    # Site & deployment breakdowns (using the same date-level deltas)
+    # Site, deployment, and direct primary-event subtype partition breakdowns
     site_map = {d: by_date[d][0].site for d in dates_obs}
     dep_map = {d: by_date[d][0].deployment for d in dates_obs}
 
@@ -1725,12 +1764,33 @@ def run_cohort_inference(
             "p_date": whole_date_sign_flip_p(sub_d, seed=46),
         }
 
+    def _subtype_partition_summary(st_name: str) -> dict[str, Any]:
+        d_vals: list[float] = []
+        n_ev = 0
+        for i, d in enumerate(dates_obs):
+            st_evs = [e.residual for e in by_date[d] if e.subtype == st_name]
+            if st_evs:
+                n_ev += len(st_evs)
+                d_vals.append(float(np.mean(st_evs)) - float(mu_shift_r[i]))
+        if not d_vals:
+            return {"n_dates": 0, "n_events": 0, "Delta_hat": None, "p_date": 1.0}
+        arr = np.array(d_vals, dtype=np.float64)
+        return {
+            "n_dates": len(d_vals),
+            "n_events": n_ev,
+            "Delta_hat": float(np.mean(arr)),
+            "p_date": whole_date_sign_flip_p(arr, seed=47),
+        }
+
     ble_sub = _subset_summary(lambda d: site_map[d] == "BLE")
     sav_sub = _subset_summary(lambda d: site_map[d] == "SAV")
     adeon3_sub = _subset_summary(lambda d: dep_map[d] == "ADEON3")
     adeon4_sub = _subset_summary(lambda d: dep_map[d] == "ADEON4")
+    accel_part = _subtype_partition_summary("A_ACCEL")
+    pause_part = _subtype_partition_summary("A_PAUSE")
 
     per_date_rows = []
+    valid_shift_counts = [int(np.sum(~np.isnan(R_shift[i]))) for i in range(n_dates)]
     for i, d in enumerate(dates_obs):
         evs = by_date[d]
         r_pre_val = float(np.mean([e.residual for e in by_date_pre[d]])) if d in by_date_pre else None
@@ -1747,7 +1807,7 @@ def run_cohort_inference(
             "A_obs": float(A_obs[i]),
             "Delta_acc_d": float(deltas_a[i]),
             "R_pre": r_pre_val,
-            "n_shift_valid_draws": int(np.sum(~np.isnan(R_shift[i]))),
+            "n_shift_valid_draws": valid_shift_counts[i],
         })
 
     # Secondary diagnostics summary (click counts, jitter, maneuver, ICI)
@@ -1763,7 +1823,10 @@ def run_cohort_inference(
         "n_dates_SAV": sav_sub["n_dates"],
         "abstentions": total_abstentions,
         "T_obs": T_obs,
-        "T_shift_mean": T_mean,
+        "T_shift_mean": T_mean_perm,
+        "T_shift_mean_perm": T_mean_perm,
+        "T_shift_mean_eq_dates": T_mean_eq_dates,
+        "min_valid_shifts_per_date": min(valid_shift_counts) if valid_shift_counts else 0,
         "Delta_hat": delta_hat,
         "p_shift": p_shift,
         "p_date": p_date,
@@ -1778,10 +1841,10 @@ def run_cohort_inference(
             "all_same_sign": lodo_same_sign,
             "MSE_M0": mse_m0,
             "MSE_M1": mse_m1,
-            "MSE_saving": mse_m0 - mse_m1 if not math.isnan(mse_m0) else None,
+            "MSE_saving": mse_saving,
             "MAE_M0": mae_m0,
             "MAE_M1": mae_m1,
-            "MAE_saving": mae_m0 - mae_m1 if not math.isnan(mae_m0) else None,
+            "MAE_saving": mae_saving,
         },
         "stability": {
             "max_single_date_leverage": max_leverage,
@@ -1792,6 +1855,8 @@ def run_cohort_inference(
             "SAV": sav_sub,
             "ADEON3": adeon3_sub,
             "ADEON4": adeon4_sub,
+            "A_ACCEL_primary_partition": accel_part,
+            "A_PAUSE_primary_partition": pause_part,
         },
         "secondary": {
             "maneuver_mag_obs_mean": float(np.mean(MAN_obs)),
@@ -1809,18 +1874,18 @@ def run_cohort_inference(
 
 
 def evaluate_lloyds_subset(file_bundles: list[dict[str, Any]], obs_events: list[ScoredEvent]) -> dict[str, Any]:
-    """Compute Lloyd's mirror 3D depth-rate subset & exact t_emit causality diagnostic."""
+    """Compute Lloyd's mirror 3D depth-rate subset & non-vacuous t_emit / propagation diagnostics."""
     bundle_by_file = {b["meta"].filename: b for b in file_bundles}
     dz_diffs: list[float] = []
     dates_covered: set[str] = set()
-    t_emit_pairs: list[dict[str, float]] = []
+    t_emit_pairs: list[dict[str, Any]] = []
 
     for ev in obs_events:
         b = bundle_by_file[ev.filename]
         lloyd_map = b.get("lloyd_points", {})
         if ev.listener_id not in lloyd_map:
             continue
-        t_l, z_l, r_l = lloyd_map[ev.listener_id]
+        t_l, z_l, r_l, u_l = lloyd_map[ev.listener_id]
         if len(t_l) < 12:
             continue
         pre_m = (t_l >= ev.t0 - WINDOW_W) & (t_l <= ev.t0)
@@ -1832,30 +1897,59 @@ def evaluate_lloyds_subset(file_bundles: list[dict[str, Any]], obs_events: list[
         dz_diffs.append(dz_post - dz_pre)
         dates_covered.add(ev.date_utc)
 
-        # Check exact t_emit if caller also has Lloyd's range solution near t0
+        # Strictly past-only caller range & 3D position in [t0 - W, t0]
         if ev.caller_id in lloyd_map:
-            t_a, _, r_a = lloyd_map[ev.caller_id]
-            a_m = (t_a >= ev.t0 - 20.0) & (t_a <= ev.t0)
+            t_a, _, r_a, u_a = lloyd_map[ev.caller_id]
+            a_m = (t_a >= ev.t0 - WINDOW_W) & (t_a <= ev.t0)
             if int(np.sum(a_m)) >= 1:
                 c_mps = b["meta"].c_mps
                 r_a_est = float(np.median(r_a[a_m]))
                 r_b_est = float(np.median(r_l[pre_m]))
+                u_a_est = np.median(u_a[a_m], axis=0)
+                u_a_est /= max(float(np.linalg.norm(u_a_est)), 1e-12)
+                u_b_est = np.median(u_l[pre_m], axis=0)
+                u_b_est /= max(float(np.linalg.norm(u_b_est)), 1e-12)
+                d_ab = float(np.linalg.norm(r_a_est * u_a_est - r_b_est * u_b_est))
+                t_prop_s = (d_ab + r_b_est - r_a_est) / c_mps
+
+                # First post-cue click on B's direct track (entering Theil-Sen)
+                t_b_dir = b["sw_tracks"][ev.listener_id][0]
+                post_idx = int(np.searchsorted(t_b_dir, ev.t0, side="right"))
+                t_b_first_post = float(t_b_dir[post_idx]) if post_idx < len(t_b_dir) else float(t_l[post_m][0])
+
                 t_emit_a = ev.t0 - r_a_est / c_mps
-                t_emit_b_post_first = float(t_l[post_m][0]) - r_b_est / c_mps
+                t_emit_b_first = t_b_first_post - r_b_est / c_mps
+                t_emit_diff_s = t_emit_b_first - t_emit_a
+                first_post_after_tprop = (t_b_first_post >= ev.t0 + t_prop_s)
                 t_emit_pairs.append({
                     "r_a_m": r_a_est,
                     "r_b_m": r_b_est,
-                    "lag_diff_s": t_emit_b_post_first - t_emit_a,
+                    "d_ab_m": d_ab,
+                    "t_prop_s": t_prop_s,
+                    "t_emit_diff_s": t_emit_diff_s,
+                    "first_post_after_tprop": first_post_after_tprop,
                 })
 
+    t_emit_diffs = [x["t_emit_diff_s"] for x in t_emit_pairs]
+    t_props = [x["t_prop_s"] for x in t_emit_pairs]
+
     return {
+        "n_depth_events": len(dz_diffs),
         "n_events": len(dz_diffs),
         "n_dates": len(dates_covered),
         "mean_delta_dz_m_per_min": float(np.mean(dz_diffs)) if dz_diffs else None,
         "median_delta_dz_m_per_min": float(np.median(dz_diffs)) if dz_diffs else None,
-        "n_t_emit_solved_pairs": len(t_emit_pairs),
+        "n_t_emit_solved": len(t_emit_pairs),
+        "n_t_emit_negative": sum(1 for d in t_emit_diffs if d < 0.0),
+        "min_t_emit_diff_s": float(min(t_emit_diffs)) if t_emit_diffs else None,
+        "med_t_emit_diff_s": float(np.median(t_emit_diffs)) if t_emit_diffs else None,
+        "min_t_prop_s": float(min(t_props)) if t_props else None,
+        "med_t_prop_s": float(np.median(t_props)) if t_props else None,
+        "n_t_prop_gt_3s": sum(1 for tp in t_props if tp > 3.0),
+        "n_first_post_after_tprop": sum(1 for x in t_emit_pairs if x["first_post_after_tprop"]),
         "median_r_a_m": float(np.median([x["r_a_m"] for x in t_emit_pairs])) if t_emit_pairs else None,
         "median_r_b_m": float(np.median([x["r_b_m"] for x in t_emit_pairs])) if t_emit_pairs else None,
+        "median_d_ab_m": float(np.median([x["d_ab_m"] for x in t_emit_pairs])) if t_emit_pairs else None,
     }
 
 
@@ -1873,8 +1967,10 @@ def decide_verdict(
         if not scored_deps or DEPLOYMENTS[c["deployment_key"]]["deployment"] in scored_deps
     ) and len(calibrations) > 0
 
-    placebo_ok = True
-    if placebo_summary is not None:
+    if placebo_summary is None:
+        placebo_ok = False
+    else:
+        placebo_ok = True
         for mode in ("single_ch4", "multi_stagger"):
             pm = placebo_summary.get(mode, {})
             if not (
@@ -1895,8 +1991,10 @@ def decide_verdict(
     coverage_passed = all(coverage_checks.values())
 
     if not coverage_passed:
+        other_ok = all(v for k, v in coverage_checks.items() if k != "placebo_ok")
+        v_label = "INCONCLUSIVE (placebo not run)" if (placebo_summary is None and other_ok) else "INCONCLUSIVE (coverage gap)"
         return {
-            "verdict": "INCONCLUSIVE (coverage gap)",
+            "verdict": v_label,
             "coverage_passed": False,
             "coverage_checks": coverage_checks,
             "gates": {},
@@ -1923,6 +2021,7 @@ def decide_verdict(
     ble_d = sub["BLE"].get("Delta_hat")
     sav_d = sub["SAV"].get("Delta_hat")
     acc_sub_d = accel_only.get("Delta_hat")
+    max_lev = stab["max_single_date_leverage"]
 
     gates = {
         "G1_effect_size_ge_0.35": abs(dh) >= 0.35,
@@ -1930,7 +2029,7 @@ def decide_verdict(
         "G3_pre_cue_symmetry": pre_full_ok,
         "G4_zero_shrinkage_acc": (_sign(zs["Delta_acc"]) == sgn and zs["p_shift_acc"] <= 0.05),
         "G5_lodo_mse_gain_gt_0": (lodo["MSE_saving"] is not None and lodo["MSE_saving"] > 0.0),
-        "G6_stability_and_leverage": (lodo["all_same_sign"] and stab["max_single_date_leverage"] <= 0.35),
+        "G6_stability_and_leverage": (lodo["all_same_sign"] and max_lev is not None and max_lev <= 0.35),
         "G7_site_and_accel_consistency": (
             ble_d is not None and _sign(float(ble_d)) == sgn
             and sav_d is not None and _sign(float(sav_d)) == sgn
@@ -1994,7 +2093,7 @@ def process_audio_stage2(
 
     clusters: list[WhaleCluster] = []
     sw_tracks: dict[int, tuple[np.ndarray, np.ndarray, np.ndarray]] = {}
-    lloyd_points: dict[int, tuple[np.ndarray, np.ndarray, np.ndarray]] = {}
+    lloyd_points: dict[int, tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]] = {}
     all_cues: list[Cue] = []
     veto_counts: dict[str, int] = {}
 
@@ -2069,15 +2168,12 @@ def run_dataset(
             raise ValueError("--sha256 is required for --holdout runs")
         verified_hashes = verify_sha256_files(files, sha256_path, base_dir=audio_dir)
     elif cohort == "dev":
-        files = [audio_dir / name for name in DEV_DEEP_FILES if (audio_dir / name).is_file()]
-        if not files:
-            # Fallback: scan deep AMAR files in directory
-            files = sorted(
-                p for p in audio_dir.glob("*.flac")
-                if FILENAME_RE.match(p.name) and FILENAME_RE.match(p.name).group(1).lower() in DEPLOYMENTS
+        files = [audio_dir / name for name in DEV_DEEP_FILES]
+        missing = [p.name for p in files if not p.is_file()]
+        if missing:
+            raise FileNotFoundError(
+                f"Missing {len(missing)} expected spent dev FLAC(s) in {audio_dir}: {', '.join(missing)}"
             )
-        if not files:
-            raise FileNotFoundError(f"No deep-site dev FLACs found in {audio_dir}")
         verified_hashes = verify_sha256_files(files, sha256_path, base_dir=audio_dir) if sha256_path else {}
     else:
         raise ValueError(f"Unknown cohort: {cohort}")
@@ -2223,8 +2319,8 @@ def run_dataset(
         "placebos": placebo_summary,
         "primary": _clean_inf(primary),
         "controls": {
-            "A_ACCEL_only": _clean_inf(accel_only),
-            "A_PAUSE_only": _clean_inf(pause_only),
+            "A_ACCEL_separate_refractory": _clean_inf(accel_only),
+            "A_PAUSE_separate_refractory": _clean_inf(pause_only),
             "guard_band_plus_3s": _clean_inf(guard_band),
             "drop_2019_05_01": _clean_inf(adj_sensitivity),
         },
@@ -2547,12 +2643,108 @@ def run_selftest() -> None:
             f"p_shift={prim['p_shift']:.4f}, p_date={prim['p_date']:.4f}, verdict={verd['verdict']}"
         )
 
+    print("[selftest] 5. Post-review guards: u_unit RMS, post-cluster echo, placebo-required, single-date print ...")
+    # 5a) Normalized u_unit fit_rms rejects distorted ||u_raw|| = 1.11 even with zero cyclic closure
+    pos_t = np.array([
+        [0.0, 0.0, l_true],
+        [l_true, 0.0, 0.0],
+        [0.0, 0.0, 0.0],
+        [0.0, l_true, 0.0],
+    ], dtype=np.float64)
+    D_t = np.array([(pos_t[i] - pos_t[j]) / c_true for i, j in PAIRS], dtype=np.float64)
+    u_dir = _u_from_az_el(-45.0, 0.0)
+    tau_good = D_t @ u_dir
+    tau_distorted = D_t @ (1.11 * u_dir)  # zero closure, ||u_raw||=1.11 in [0.88,1.12], u_unit RMS ~29.7 us > 25 us
+    ck_good = CoherentClick(100, 1.0, 20.0, 0.95, 0.95, 0.0, tau_good, tau_good)
+    ck_bad = CoherentClick(200, 2.0, 20.0, 0.95, 0.95, 0.0, tau_distorted, tau_distorted)
+    inv_res = invert_bearings_6pair([ck_good, ck_bad], l_true, c_true)
+    assert len(inv_res) == 1 and inv_res[0].sample_idx == 100, (
+        f"Expected distorted ||u_raw||=1.11 click rejected by u_unit RMS, got {len(inv_res)} kept"
+    )
+
+    # 5b) Post-clustering multipath guard collapses final direct-path echo missed by anchor-only clustering
+    def _mk_track(tid: int, times_arr: np.ndarray, az_deg: float, el_deg: float) -> Track:
+        uv = _u_from_az_el(az_deg, el_deg)
+        cks = [BearingClick(int(t * sr), float(t), uv.copy(), az_deg, el_deg, 1.0, 0.0, 20.0) for t in times_arr]
+        return Track(track_id=tid, clicks=cks, az_deg=az_deg, el_deg=el_deg, u_med=uv)
+
+    t_decoy = np.arange(10.0, 210.0, 1.0)    # 200 clicks at az=10, el=18 (becomes cluster 0 anchor)
+    t_direct = np.arange(10.2, 110.2, 1.0)   # 100 clicks at az=19 (+9 deg <=10 -> joins cluster 0, wins lowest el=4)
+    t_echo = t_direct + 0.230                # 100 clicks at az=24 (+14 deg from decoy & NOT echo of decoy -> cluster 1; +5 deg from direct & time-locked!)
+    cl_post = collapse_multipath([
+        _mk_track(0, t_decoy, 10.0, 18.0),
+        _mk_track(1, t_direct, 19.0, 4.0),
+        _mk_track(2, t_echo, 24.0, 28.0),
+    ])
+    assert len(cl_post) == 1 and abs(cl_post[0][2].el_deg - 4.0) < 1e-6, (
+        f"Expected post-clustering multipath guard to collapse decoy+direct+echo into 1 cluster (el=4.0), got {len(cl_post)}"
+    )
+
+    # 5c) Formal verdict requires --placebo (placebo_summary=None -> INCONCLUSIVE (placebo not run))
+    bs_sig = _add_second_listener(_make_synthetic_cohort("signal"), "signal")
+    prim_sig = run_cohort_inference(bs_sig, k_shifts=19)
+    acc_sig = run_cohort_inference(bs_sig, subtype_filter="A_ACCEL", k_shifts=19)
+    verd_no_plac = decide_verdict(prim_sig, acc_sig, cal_mock, None)
+    assert verd_no_plac["verdict"] == "INCONCLUSIVE (placebo not run)" and not verd_no_plac["coverage_checks"]["placebo_ok"], (
+        f"Expected INCONCLUSIVE (placebo not run), got {verd_no_plac}"
+    )
+
+    # 5d) --dev with missing dev files fails loudly (never fallback-globs holdout FLACs)
+    with tempfile.TemporaryDirectory() as td_dev:
+        (Path(td_dev) / HOLDOUT_FILES[0]).write_bytes(b"dummy")
+        try:
+            run_dataset(Path(td_dev), cohort="dev", sha256_path=None, run_placebo=False)
+            raise AssertionError("Expected --dev to fail loudly instead of globbing holdout FLAC")
+        except FileNotFoundError:
+            pass
+
+    # 5e) Single-scored-date inference + _print_human_summary + strict JSON (allow_nan=False) never crashes
+    prim_one = run_cohort_inference(bs_sig[:1], k_shifts=19)
+    acc_one = run_cohort_inference(bs_sig[:1], subtype_filter="A_ACCEL", k_shifts=19)
+    pau_one = run_cohort_inference(bs_sig[:1], subtype_filter="A_PAUSE", k_shifts=19)
+    grd_one = run_cohort_inference(bs_sig[:1], post_offset_s=GUARD_SHIFT_S, k_shifts=19)
+    verd_one = decide_verdict(prim_one, acc_one, cal_mock, placebo_mock)
+    mock_res_one = {
+        "cohort": "selftest-1date",
+        "decoders_used": ["synthetic"],
+        "n_files": 1,
+        "sha256_verified_count": 0,
+        "totals": {
+            "n_ch1_peaks": 0, "n_coherent_clicks": 0, "n_3d_clicks": 0,
+            "n_raw_tracks": 0, "n_clusters": 0, "n_sw_tracks": 3, "species_counts": {"SW": 3},
+        },
+        "calibrations": {},
+        "placebos": None,
+        "primary": {k: v for k, v in prim_one.items() if k != "events"},
+        "controls": {
+            "A_ACCEL_separate_refractory": {k: v for k, v in acc_one.items() if k != "events"},
+            "A_PAUSE_separate_refractory": {k: v for k, v in pau_one.items() if k != "events"},
+            "guard_band_plus_3s": {k: v for k, v in grd_one.items() if k != "events"},
+        },
+        "lloyds_mirror": {},
+        "verdict": verd_one,
+    }
+    json.dumps(mock_res_one, allow_nan=False)
+    import io
+    from contextlib import redirect_stdout
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        _print_human_summary(mock_res_one)
+    assert "MSE_saving = N/A" in buf.getvalue()
+    print("  PASS (u_unit RMS rejected 1.11*u, post-cluster echo 3->1, placebo_ok=False, --dev strict, 1-date print/JSON safe)")
+
     print("[selftest] ALL CHECKS PASSED.")
 
 
 # ---------------------------------------------------------------------------
 # CLI entry point
 # ---------------------------------------------------------------------------
+
+
+def _fmt_opt(val: Any, spec: str = "+.4f", scale: float = 1.0, suffix: str = "") -> str:
+    if val is None or (isinstance(val, float) and not math.isfinite(val)):
+        return "N/A"
+    return f"{float(val) * scale:{spec}}{suffix}"
 
 
 def _print_human_summary(res: dict[str, Any]) -> None:
@@ -2592,33 +2784,49 @@ def _print_human_summary(res: dict[str, Any]) -> None:
             f"events={prim['n_events']}, abstentions={prim['abstentions']}"
         )
         print(
-            f"  Delta_hat = {prim['Delta_hat']:+.4f} deg/min | "
+            f"  Delta_hat = {_fmt_opt(prim['Delta_hat'])} deg/min "
+            f"(obs {_fmt_opt(prim['T_obs'])}, shift_eq {_fmt_opt(prim['T_shift_mean_eq_dates'])}, "
+            f"shift_perm {_fmt_opt(prim['T_shift_mean_perm'])}, min_sh={prim['min_valid_shifts_per_date']}) | "
             f"p_shift = {prim['p_shift']:.4f} | p_date = {prim['p_date']:.4f}"
         )
         print(
-            f"  Pre-cue   = {pre['Delta_pre']:+.4f} deg/min | "
-            f"Delta_diff = {pre['Delta_diff']:+.4f} | p_pre_diff = {pre['p_pre_diff']:.4f}"
-            if pre["Delta_pre"] is not None and pre["Delta_diff"] is not None
-            else f"  Pre-cue   = {pre}"
+            f"  Pre-cue   = {_fmt_opt(pre['Delta_pre'])} deg/min (paired {pre['n_dates_paired']} d; "
+            f"all {pre['n_dates_pre']} d: {_fmt_opt(pre['Delta_pre_all_dates'])}) | "
+            f"Delta_diff = {_fmt_opt(pre['Delta_diff'])} | p_pre_diff = {pre['p_pre_diff']:.4f}"
         )
         print(
-            f"  Zero-shr  = {zs['Delta_acc']:+.4f} deg/min | p_shift_acc = {zs['p_shift_acc']:.4f}"
+            f"  Zero-shr  = {_fmt_opt(zs['Delta_acc'])} deg/min | p_shift_acc = {zs['p_shift_acc']:.4f}"
         )
         print(
-            f"  LODO      = [{lodo['range'][0]:+.4f}, {lodo['range'][1]:+.4f}] | "
-            f"MSE_saving = {lodo['MSE_saving']:+.4f} | MAE_saving = {lodo['MAE_saving']:+.4f} | "
-            f"max_lev = {stab['max_single_date_leverage']*100:.1f}% ({stab['max_leverage_date']})"
+            f"  LODO      = [{_fmt_opt(lodo['range'][0])}, {_fmt_opt(lodo['range'][1])}] | "
+            f"MSE_saving = {_fmt_opt(lodo['MSE_saving'])} | MAE_saving = {_fmt_opt(lodo['MAE_saving'])} | "
+            f"max_lev = {_fmt_opt(stab['max_single_date_leverage'], '.1f', 100.0, '%')} ({stab['max_leverage_date']})"
         )
         sub = prim["subgroups"]
-        acc_c = res["controls"]["A_ACCEL_only"]
-        pau_c = res["controls"]["A_PAUSE_only"]
+        acc_p = sub["A_ACCEL_primary_partition"]
+        pau_p = sub["A_PAUSE_primary_partition"]
+        acc_c = res["controls"]["A_ACCEL_separate_refractory"]
+        pau_c = res["controls"]["A_PAUSE_separate_refractory"]
         grd_c = res["controls"]["guard_band_plus_3s"]
         print(
-            f"  Subgroups : BLE={sub['BLE']['Delta_hat']} (n={sub['BLE']['n_dates']}), "
-            f"SAV={sub['SAV']['Delta_hat']} (n={sub['SAV']['n_dates']}), "
-            f"A_ACCEL={acc_c['Delta_hat']} (n={acc_c['n_dates']}), "
-            f"A_PAUSE={pau_c['Delta_hat']} (n={pau_c['n_dates']}), "
-            f"guard+3s={grd_c['Delta_hat']}"
+            f"  Subgroups : BLE={_fmt_opt(sub['BLE']['Delta_hat'])} (n={sub['BLE']['n_dates']}d/{sub['BLE']['n_events']}ev), "
+            f"SAV={_fmt_opt(sub['SAV']['Delta_hat'])} (n={sub['SAV']['n_dates']}d/{sub['SAV']['n_events']}ev), "
+            f"guard+3s={_fmt_opt(grd_c['Delta_hat'])}"
+        )
+        print(
+            f"  Subtypes  : primary partition A_ACCEL={_fmt_opt(acc_p['Delta_hat'])} ({acc_p['n_events']}ev) / "
+            f"A_PAUSE={_fmt_opt(pau_p['Delta_hat'])} ({pau_p['n_events']}ev) | "
+            f"sep-refr A_ACCEL={_fmt_opt(acc_c['Delta_hat'])} ({acc_c['n_events']}ev) / "
+            f"A_PAUSE={_fmt_opt(pau_c['Delta_hat'])} ({pau_c['n_events']}ev)"
+        )
+    lm = res.get("lloyds_mirror", {})
+    if lm.get("n_depth_events"):
+        print(
+            f"  Lloyd LM  : depth_ev={lm['n_depth_events']} ({lm['n_dates']}d, mean_dz={_fmt_opt(lm['mean_delta_dz_m_per_min'], '+.2f')} m/min) | "
+            f"t_emit_solved={lm['n_t_emit_solved']}, neg={lm['n_t_emit_negative']}, "
+            f"min_diff={_fmt_opt(lm['min_t_emit_diff_s'], '+.3f')}s, med_diff={_fmt_opt(lm['med_t_emit_diff_s'], '+.3f')}s, "
+            f"post>=t_prop={lm['n_first_post_after_tprop']}/{lm['n_t_emit_solved']} "
+            f"(med_t_prop={_fmt_opt(lm['med_t_prop_s'], '+.3f')}s, >3s={lm['n_t_prop_gt_3s']})"
         )
     print(f"VERDICT: {verd['verdict']}")
     if verd["gates"]:
@@ -2655,7 +2863,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.json_out:
         args.json_out.parent.mkdir(parents=True, exist_ok=True)
-        args.json_out.write_text(json.dumps(res, indent=2, sort_keys=False) + "\n", encoding="utf-8")
+        args.json_out.write_text(json.dumps(res, indent=2, sort_keys=False, allow_nan=False) + "\n", encoding="utf-8")
         print(f"Wrote JSON results to {args.json_out}")
     return 0
 
