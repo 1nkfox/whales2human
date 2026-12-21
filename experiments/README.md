@@ -4229,3 +4229,22 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Study T-767 unit memory
+
+[T-767](../theories/current/unit-memory.md) · [Plan](unit-memory-plan.md)
+
+Python 3.11+, openpyxl 3.1.5. Set `D` to a directory outside the repository.
+Save the linked inputs ([S82R](../SOURCES.md#s82r-recording-identifiers)) unchanged at
+the paths below. The script checks SHA-256. No manual decisions.
+
+```sh
+python3 -I experiments/unit_memory.py "$D/newCoverage/S82R/Results.xlsx" --details
+```
+
+Expect 58, 46 and 25 scored dates for H1 through H3. H1 gives
+date, unit, target count, two reference date/unit pairs, then errors
+for own, rival and pooled. H2 gives date, unit, key, earlier examples
+and absolute errors in ms (unit, midpoint, pooled). H3 gives date,
+unit, excerpts, marks, hits, pairs and expected rate. The second pass
+retains only the first observation per plain four-digit ID.
