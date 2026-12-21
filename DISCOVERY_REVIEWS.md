@@ -190,4 +190,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 by @gulldan in [#81](https://github.com/DenisSergeevitch/whales2human/pull/81). No discovery changed. The [two-tag check](theories/current/two-tag-order.md) had one conditional April example and no reliable forecast gain. The [May replay](theories/current/two-tag-order.md#replay-on-20-may-2018) had no qualifying pair.*
 
+*Reviewed 2026-12-20 in [#230](https://github.com/DenisSergeevitch/whales2human/pull/230). No discovery changed. Both [three-click forecasts](theories/failed/approach-three.md) missed the development target and lost on both May dates.*
+
 *Reviewed 2026-12-21 in [PR #423](https://github.com/DenisSergeevitch/whales2human/pull/423). No discovery changed. [The level rise test](theories/current/beam-pace.md) changed only 19 of 480 forecasts and lost to repeating the previous interval. Caller identity is uncertain.*
