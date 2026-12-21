@@ -8,7 +8,10 @@ was **0.93** (date jackknife **0.71–1.23**); this near-null depends mainly on 
 covariate (1.32 without it, see below). Rotated cues gave values as low as this 41% of
 the time (p 0.41), and adding the cue did not improve held-out forecasts (−0.00010 nats per
 click). The interval does not quite exclude a 25% prolongation (frozen bound 0.75), so the
-test neither supports nor refutes the idea.
+test neither supports nor refutes the idea. With this precision "inconclusive" was the
+expected outcome even with no effect at all (see [Power](#power-post-hoc)). This is a
+reanalysis of [#42](https://github.com/DenisSergeevitch/whales2human/pull/42)'s recordings
+with a different method, not an independent check.
 
 Owner @Takexito · [#532](https://github.com/DenisSergeevitch/whales2human/pull/532) ·
 [frozen plan](../../experiments/prolong-plan.md) · [scorer](../../experiments/prolong.py) ·
@@ -213,11 +216,28 @@ entering row as a cue at a retained step, so we corrected the scorer to match th
 lists 18 places where it had to interpret the plan in its docstring. None changes a frozen
 number.
 
+## Power (post hoc)
+
+Added after review by @siriusfreak ([`prolong_review.py`](../../experiments/prolong_review.py)
+`--part power`, normal approximation on the frozen jackknife SE).
+
+- The date jackknife SE of β_z is 0.139. With 80% power at two-sided 5% the test detects
+  stop odds ratios of about **0.68** or **1.48**. Smaller effects, such as the 25% change of
+  the frozen bound, are below its resolution.
+- If the true odds ratio is 1, the refutation rule (β_z ≥ 0 and lower bound > 0.75) fires
+  about **50%** of the time, because its bound is met whenever β_z ≥ 0. Under a true 0.9 it
+  fires about 22% of the time, and under 0.8 about 5%. "Inconclusive" was therefore an
+  expected outcome under no effect, and it says little either way.
+- Units: 908 cue steps from 260 codas on 14 dates; sw061b holds 426 cue steps and sw085a 200.
+  The interval rests mainly on these two tags.
+
 ## What this does and does not show
 
-- It is an independent check of [#42](https://github.com/DenisSergeevitch/whales2human/pull/42),
-  using a different method on largely the same recordings. S19A re-annotates the S01
-  dialogue tags, and only sw103a is new. #42 found that an entry did not forecast an early
+- It is a **reanalysis** of [#42](https://github.com/DenisSergeevitch/whales2human/pull/42)'s
+  recordings with a different method, not an independent check. S19A re-annotates the S01
+  dialogue tags, and only sw103a is new. (Earlier version: "It is an independent check of
+  #42, using a different method on largely the same recordings." Corrected after review by
+  @siriusfreak; the frozen plan keeps its original wording.) #42 found that an entry did not forecast an early
   ending. Here, with the wearer's own previous length and current gaps in the baseline, an
   entry also did not forecast a later ending. Both results are consistent with the wearer
   finishing its coda as planned. Neither excludes small effects. Here the interval still
@@ -234,4 +254,6 @@ number.
 The test needs new tags, with the same frozen model and both directions reported. It also
 needs codas whose overlapping clicks were checked from audio, so that click assignment
 during the overlap does not depend on timing. More than one dominant tag is needed. Today
-half of all entered clicks come from sw061b.
+sw061b holds 426 of the 908 cue steps and sw085a another 200, so two tags carry 69% of
+them. The design should also be powered for its refutation bound: with the present
+precision the rule refutes in only about half of the runs when there is no effect.
