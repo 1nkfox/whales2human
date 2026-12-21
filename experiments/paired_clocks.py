@@ -168,6 +168,57 @@ def select(seq, bad, counts):
             yield Test(key, decision, rows+(z,), ((z.t-decision)/MS, *scores), flags)
 
 
+def summary(rows):
+    by_tag = defaultdict(list)
+    for day, values in rows:
+        by_tag[day].append(values)
+    if not rows:
+        return (0, 0)
+    return (len(rows), len(by_tag),
+            *(round(mean(mean(row[i] for row in records) for records in by_tag.values()), 7)
+              for i in range(len(rows[0][1]))))
+
+
+def challenge(groups):
+    by_key, results = defaultdict(list), defaultdict(list)
+    for q in groups['H2']:
+        pa, pb, a, b, x, y = q.rows
+        by_key[q.day, a.rec, b.t < a.t].append(q)
+    # Forecasts and observations relative to the later onset in milliseconds.
+    for qs in by_key.values():
+        for q in qs:
+            pa, pb, a, b, x, y = q.rows
+            t = q.time
+            f, g = clip(2*a.t-pa.t, t), clip(2*b.t-pb.t, t)
+            leader, laggard = sorted([f, g])
+            u, v = ((x.t-t)/MS, (y.t-t)/MS) if f <= g else ((y.t-t)/MS, (x.t-t)/MS)
+            move = (laggard-leader)/2
+
+            def pair(left, right):
+                return (abs(left-u)+abs(right-v))/2
+
+            def pooled(period):
+                return (clip(a.t+period, t)+clip(b.t+period, t))/2
+
+            actual, base, updated, _ = q.values
+            lag_first = pair(leader, laggard-move)
+            check = (pair(leader, laggard), lag_first, pair(leader-move, laggard),
+                     pair(leader-move/2, laggard-move/2), int(v < laggard), int(v < u),
+                     abs(base-actual), abs(updated-actual),
+                     abs(pooled(min(a.t-pa.t, b.t-pb.t))-actual), abs(pooled(2*S)-actual))
+            for label in ('full', 'B_lags' if f <= g else 'A_lags', q.day, *q.flags):
+                results[label].append((q.day, check))
+            if len(qs) > 1:
+                control = mean(abs(actual-base+z.values[1]-z.values[2]) for z in qs if z != q)
+                results['substitute'].append((q.day, (abs(updated-actual), control)))
+    print('post hoc cases dates pair errors (base laggard leader both), early, switched,',
+          'midpoint errors (base update shorter fixed). substitute shows update and control')
+    for label, rows in sorted(results.items()):
+        print('extra', label, *summary(rows))
+    for date in sorted({d for d, _ in results['full']}):
+        print('extra delete', date, *summary([(d, vals) for d, vals in results['full'] if d != date]))
+
+
 def metrics(qs):
     per_date = defaultdict(list)
     for q in qs:
@@ -213,6 +264,8 @@ def run(path, tags, details):
             for q in qs:
                 print('row', key, *(r.line for r in q.rows), 'values',
                       *(round(x, 8) for x in q.values), 'flags', *q.flags)
+
+    challenge(groups)
 
 
 if __name__ == '__main__':
