@@ -471,7 +471,17 @@ def shared_click_lines(group, flagged):
     return out
 
 
-def analyse(rows, R=ROTATIONS, out=print, cases=None, jobs=1, sens=True):
+def posthoc_report(D, rs, ivs, out):
+    """Post hoc (after scoring, not in the frozen plan): the dominant tag alone."""
+    Dd = [x for x, (i, _, _) in zip(D, rs) if ivs[i]["tag"] == "sw061b"]
+    b = fit(Dd, FULL)
+    out(f"POST HOC sw061b alone: events {len(Dd)}, beta cue {b[0]:.6f}, "
+        f"HR {math.exp(b[0]):.4f}, O {observed(Dd)}, E_own {e_own(Dd):.4f}")
+    Dr = [x for x, (i, _, _) in zip(D, rs) if ivs[i]["tag"] != "sw061b"]
+    out(f"POST HOC other tags: O {observed(Dr)}, E_own {e_own(Dr):.4f}")
+
+
+def analyse(rows, R=ROTATIONS, out=print, cases=None, jobs=1, sens=True, posthoc=False):
     tdate = tag_dates(rows)
     for t in ("sw115b", "sw133b", "sw134a"):
         if t in tdate and tdate[t] and not tdate[t].startswith("2016"):
@@ -583,6 +593,8 @@ def analyse(rows, R=ROTATIONS, out=print, cases=None, jobs=1, sens=True):
         out(f"shared-click screen: {sum(1 for a, b_ in zip(ivs, iv3) if a['event'] != b_['event'])}"
             f" events censored; beta {b[0]:.6f}, HR {math.exp(b[0]):.4f}, O {observed(D3)}, "
             f"E_own {e_own(D3):.4f}")
+    if posthoc:
+        posthoc_report(D, rs, ivs, out)
     if cases:
         with open(cases, "w") as f:
             f.write("tag\tvoice\torigin_line\tE_s\tfollowup_s\tevent\ttarget_line\tz_at_event\n")
@@ -742,6 +754,8 @@ def main():
     ap.add_argument("--cases")
     ap.add_argument("--jobs", type=int, default=1)
     ap.add_argument("--test", action="store_true")
+    ap.add_argument("--posthoc", action="store_true",
+                    help="post hoc: also fit the dominant tag sw061b alone")
     a = ap.parse_args()
     if a.test:
         self_test()
@@ -749,7 +763,7 @@ def main():
     if not a.root:
         sys.exit("give the input directory D")
     rows = load(Path(a.root), manifest())
-    analyse(rows, a.rotations, cases=a.cases, jobs=a.jobs)
+    analyse(rows, a.rotations, cases=a.cases, jobs=a.jobs, posthoc=a.posthoc)
 
 
 if __name__ == "__main__":

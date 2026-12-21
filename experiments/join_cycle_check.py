@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Independent checker for experiments/join-cycle-plan.md (written from the plan only).
 
-Usage: python3 -I experiments/join_cycle_check.py INPUT_DIR
+Usage: python3 -I experiments/join_cycle_check.py INPUT_DIR [--cases FILE]
 Standard library only. Times are exact integers in units of 1e-22 s.
 """
 import sys, os, csv, hashlib, math, random, bisect
@@ -15,7 +15,7 @@ M = 10 ** 6                      # rotation scale: u = k*L/1e6 exact in units of
 SEED = 20261221
 R_ROT = 499
 LAM = 1.0
-TSV_OUT = './check_cases.tsv'
+TSV_OUT = None                   # set by --cases FILE
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -571,7 +571,10 @@ def selftests():
 # ---------------------------------------------------------------- main
 def main():
     selftests()
+    global TSV_OUT
     D = sys.argv[1]
+    if '--cases' in sys.argv:
+        TSV_OUT = sys.argv[sys.argv.index('--cases') + 1]
     rows, dates = read_inputs(D)
     print('tag dates:')
     for t in sorted(dates):
@@ -603,8 +606,7 @@ def main():
 
     # TSV
     zev = {e['i']: des[k][0][0] for k, e in enumerate(evs)}
-    os.makedirs(os.path.dirname(TSV_OUT), exist_ok=True)
-    with open(TSV_OUT, 'w') as f:
+    with open(TSV_OUT or os.devnull, 'w') as f:
         f.write('tag\tvoice\torigin_line\tE_s\tfollowup_s\tevent\ttarget_line\tz_at_event\n')
         for j, iv in enumerate(ivs):
             f.write('%s\t%s\t%d\t%s\t%s\t%d\t%s\t%s\n' % (
