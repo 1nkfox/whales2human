@@ -290,6 +290,54 @@ def challenges(trials, entries):
         print("mixed alarms (outside, returning)", dict(flags), "same types", shared)
 
 
+def oracle(tests):
+    """Hindsight optimum for a common monotone rejection rule, no grid.
+
+    To keep one more hit, pick one triggering call in it. Reject every
+    reference of that call, and every pair no better on either coordinate.
+    The union of these sets is itself an allowed rule. Starting with ANY
+    rule, doing this for each hit preserves all its hits and can only save
+    false alarms. A larger rejection set for the same hit is redundant.
+    """
+    points = {(x.call.key, w): z for t in tests for x in t.rows for w, z in x.scores.items()}
+    options = []
+    required = {}
+    for t in tests:
+        required[t.key] = [{(x.call.key, w) for w in x.scores} for x in t.rows]
+        if not t.positive or any(not x.scores for x in t.rows):
+            continue  # every unsupported call already triggers
+        costs = {}
+        for x in t.rows:
+            forced = frozenset(k for k, (a, b) in points.items()
+                               if any(a >= u and b >= v for u, v in x.scores.values()))
+            costs[forced] = x.call.key
+        options.append([(frozenset(), None)] +
+                       [(s, k) for s, k in costs.items() if not any(r < s for r in costs)])
+
+    by_class = [[t for t in tests if t.positive == pos] for pos in (True, False)]
+    best = None
+    for selected in product(*options):
+        rejected = frozenset().union(*(s for s, k in selected))
+        flags = {k for k, calls in required.items() if any(c <= rejected for c in calls)}
+        hit, spec = [date_mean((t.day, (t.key in flags) == t.positive) for t in rows)
+                     for rows in by_class]
+        key = ((hit+spec)/2, spec, hit)
+        if best is None or key > best:
+            best = key
+            witnesses = [k for s, k in selected if k is not None]
+            extras = [t.key for t in tests if t.key in flags and all(x.scores for x in t.rows)]
+    baseline = fmean(rates(tests, 0))
+    assert best[0]+1e-12 >= max(fmean(rates(tests, m)) for m in range(4))
+    print("oracle balanced, spec, sens", best, "gain", best[0]-baseline,
+          "triggers", witnesses, "extra REC alarms", extras)
+
+
+def oracle_checks(tests):
+    oracle(tests)
+    print("omitting March 3")
+    oracle([t for t in tests if t.day.isoformat() != "2010-03-03"])
+
+
 def old_roster(entries, clean):
     # Old T-785 decisions were specific to one coda type.
     for kind in ("1+1+3", "5R1"):
@@ -341,6 +389,7 @@ def main(path, details, cross):
     print("ignore unsupported calls, keep original target", len(fixed),
           rates(fixed, 3), "ceiling", ceiling(fixed, 3))
     challenges(tests, entries)
+    oracle_checks(tests)
     old_roster(entries, clean)
     if cross:
         for label, subset in other_types(cross, entries, clean):
@@ -349,6 +398,7 @@ def main(path, details, cross):
             counts(alt, details)
             summarize(alt, label)
             challenges(alt, entries)
+            oracle_checks(alt)
 
 
 if __name__ == "__main__":
