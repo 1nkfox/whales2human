@@ -4256,3 +4256,23 @@ augmented loss. Maxima lines show gap rounding then mark rounding.
 Rare lines list remote sheet, row from one, three outcomes and
 minimum gap in milliseconds. Miss lines show the largest loss
 against matched donor with actual label and both forecasts.
+
+## Birth and remote repeated locations
+
+[T-993 follow-up](../theories/current/birth-endings.md#sensitivity-to-repeated-locations)
+· [Plan](birth-endings-repeat-plan.md).
+Use the same D, P, H and R as in [the original run](#birth-encounter-and-remote-endings).
+This command works from a clean checkout with those inputs and
+requires no audio, previous outputs or code from other PRs.
+
+```sh
+python3 -IB experiments/birth_endings_repeats.py "$D" "$P" "$H" "$R"
+```
+
+Expect ten CETI23 overlap pairs and seven S05 pairs. Unique removes
+complete repeats and separate keeps one row per shared location
+component. Expect 146/139/136 and 386/383/379. Events give unique,
+strict and loose counts. Clock gives gap and time rates, then counts.
+Loss gives Brier for history, added cue, frequency and matched.
+The independent score checks cover 1,314 and 3,474 forecasts before
+subsetting and each of the resulting mean losses.

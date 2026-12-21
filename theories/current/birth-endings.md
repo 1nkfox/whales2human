@@ -17,6 +17,9 @@ marked clicks. It identifies neither a caller nor a response.
 
 ## Where the rounding test has power
 
+The original counts include repeated worksheet locations. See
+the [139/136 remote and 383/379 birth checks](#sensitivity-to-repeated-locations) below.
+
 Count strict interior maxima among the first six gaps. All retained
 calls have gaps at least 1 ms. Round gaps to nearest ms with halves
 up. Alternatively round cumulative times on a common grid and
@@ -125,3 +128,58 @@ for uniqueness, solves ridge by QR, enumerates donor assignments
 and integrates changes on a shifted grid. It agrees on both panels
 and all 4,788 forecasts. Same source files and hashes. No threshold
 or outcome was revised after scoring.
+
+## Sensitivity to repeated locations
+
+[Follow-up plan](https://github.com/weals-theater/whales2human/commit/143ef890faa3e75dd73bb4e0965d68e4c2937610)
+· [Run](../../experiments/README.md#birth-and-remote-repeated-locations)
+· [Script](../../experiments/birth_endings_repeats.py)
+
+The original 146 and 386 count **annotation rows**. The first
+screen compared different remote files. It missed repeated
+locations within a file. After seeing the original scores and
+the [#986 audio check](https://github.com/DenisSergeevitch/whales2human/pull/986),
+we froze two additional remote selections. The separate birth
+diagnostic below was added post hoc.
+
+- CETI23 has 962 distinct file and timestamp combinations among
+  1,022 marks. Seven disjoint pairs have identical first seven
+  times. Three more pairs share 2, 3 or 6. These are exactly the
+  ten pairs with shared waveform windows in #986. This script
+  checks the timestamps against that list. It needs no audio.
+- S05 has 2,672 distinct segment and timestamp combinations among
+  2,702 marks. Reconstruct times by adding the first six gaps to
+  TfS with decimal arithmetic. Three disjoint pairs match at all
+  seven times. Four more share 1, 1, 1 or 6 times. This is an
+  annotation check only. Distinct role labels cannot establish
+  distinct clicks.
+
+Keep the first row per complete match, then as a separate
+sensitivity keep the first row per component sharing any exact
+mark. Every component with overlap is a pair. Neither rule can
+exclude near copies or multiple recordings of the same call.
+Results keep equal row weights within each block, 17 contributing
+files or segments each. The headings below give events, rounding
+rates and the two Pacific uniqueness Brier scores.
+
+| Block | Rows | Unique / strict / loose | Gaps / times | Added / matched |
+| --- | ---: | ---: | ---: | ---: |
+| CETI23 original | 146 | 64 / 10 / 13 | 0% / 0% | .236125 / .194108 |
+| CETI23 complete | 139 | 63 / 10 / 13 | 0% / 0% | .235355 / .196910 |
+| CETI23 any | 136 | 62 / 9 / 11 | 0% / 0% | .235823 / .196925 |
+| S05 original | 386 | 196 / 7 / 8 | 10.10% / 11.28% | .208427 / .194370 |
+| S05 complete | 383 | 196 / 7 / 8 | 10.18% / 11.37% | .206199 / .195198 |
+| S05 any | 379 | 195 / 7 / 8 | 10.03% / 11.28% | .205073 / .195070 |
+
+On 379 birth rows that is 38 direct changes and 42.742 expected
+changes over grid offsets. Counts on 383 remain 39 and 43.542.
+Remote rounding is still forced to zero by input precision.
+Across all three fits, three targets and three comparators,
+no sign of a mean Brier difference against the added cue changes
+on either block. In particular the unique-assignment model
+still loses to matched openings. Pacific strict and loose scores
+on 136 remote rows are .055260 and .068775 versus .055780 and
+.069082 for history. On 379 birth rows those scores are .015694
+and .017027 versus .015981 and .017402. The QR and donor checks
+agree after each selection. No dates were added and all four
+questions stay open.
