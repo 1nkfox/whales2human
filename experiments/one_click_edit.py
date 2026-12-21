@@ -46,7 +46,52 @@ def planted():
     print("synthetic checks passed")
 
 
-def audit(path, details):
+def fits(a, b, edits=1, free=True):
+    """Can any positive rate reconcile all spans after these deletions?"""
+    x, y = [list(accumulate(g, initial=0)) for g in (a, b)]
+    assert len(x) == len(y)
+    spans = []
+    for i, j in combinations(range(len(x)), 2):
+        u, v = x[j]-x[i], y[j]-y[i]
+        e = SAMPLE + 50*(j-i)
+        spans.append((i, j, (v-e)/(u+e), (v+e)/(u-e) if u > e else None))
+    for drop in combinations(range(len(x)), edits):
+        lo, hi = (0, None) if free else (1, 1)
+        for i, j, left, right in spans:
+            if i in drop or j in drop:
+                continue
+            lo = max(lo, left)
+            if right is not None and (hi is None or right < hi):
+                hi = right
+            if hi is not None and (lo > hi or hi <= 0):
+                break
+        else:
+            return True
+    return False
+
+
+def rate_audit(strict, panels, tri, details):
+    a = (100000000,)*4
+    b = (100100000, 100500000, 99700000, 100100000)
+    assert fits(a, b) and not fits(a, b, 0) and not fits(a, b, 1, False)
+    pairs = {(x.row, y.row): (x.gaps, y.gaps) for x, y in strict}
+    flags = {p: fits(*g) for p, g in pairs.items()}
+    for name, ids in panels.items():
+        print("stretch", name, "compatible", sum(flags[p] for p in ids), "/", len(ids))
+    if details:
+        for p in sorted(pairs):
+            print("rate", *p, int(flags[p]))
+    print("stretch triples outside", sum(not any(flags[p] for p in t) for t in tri))
+    for free in (False, True):
+        two = {p: fits(*pairs[p], 2, free) for p in panels["triple"]}
+        print("two free marks, free rate", free, "compatible", sum(two.values()),
+              "triples outside", sum(not any(two[p] for p in t) for t in tri))
+        if details:
+            for p, ok in two.items():
+                print("two", int(free), *p, int(ok))
+
+
+def audit(path, details, stretch):
     parent = run_path(str(Path(__file__).with_name("role_audit.py")))
     tags, conflict, _ = parent["load"](path)
     strict = parent["audit"](tags, conflict, 10**6, False)
@@ -89,9 +134,11 @@ def audit(path, details):
                     print(label, name, date or "all", len(part), "fit zero, one",
                           *(sum(bounds[p][k] <= spread for p in part) for k in (0, 1)),
                           "rotated fraction", round(control, 7))
+    if stretch:
+        rate_audit(strict, panels, tri, details)
 
 
-def timing(log, table, details):
+def timing(log, table, details, stretch):
     # Read only row locators. Regenerate the scores from the decimal gaps.
     locators = []
     for line in log.read_text().splitlines():
@@ -116,6 +163,10 @@ def timing(log, table, details):
         g = difference(times(a)[0], times(b)[0])
         return {q: widths(g, q) for q in (0, 100)}
 
+    @lru_cache(None)
+    def affine(a, b):
+        return fits(times(a)[0], times(b)[0])
+
     rows = []
     tick = 100000000
     for row in locators:
@@ -131,6 +182,8 @@ def timing(log, table, details):
         scores = [link(*p) for p in pairs]
         if details:
             print("case", *ids, *(s[100][1] for s in scores), target, *pred, *pen)
+            if stretch:
+                print("flex", a, b, *(int(affine(*p)) for p in pairs))
         rows.append((calls[a]["Tag"][:5], pairs, scores, target, pred, pen))
     assert len(rows) == 104
     for name, (q, w) in {"original": (0, -1), **LIMITS}.items():
@@ -144,18 +197,24 @@ def timing(log, table, details):
                   "different", sum(r[4][0] != r[4][1] for r in kept),
                   "penultimate changes", *(sum(r[4][i] != r[5][i] for r in kept) for i in (0, 1)),
                   "hits", *(sum(r[5][i] == r[3] for r in kept) for i in (0, 1)))
+    if stretch:
+        kept = [r for r in rows if not any(affine(*p) for p in r[1])]
+        print("stretch cases", len(kept), "hits", *(sum(r[4][i] == r[3] for r in kept)
+                                                      for i in (0, 1)),
+              "different", sum(r[4][0] != r[4][1] for r in kept))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dialogue", type=Path)
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--stretch", action="store_true", help="post hoc rate test")
     parser.add_argument("--timing", type=Path)
     parser.add_argument("--table", type=Path)
     args = parser.parse_args()
     if bool(args.timing) != bool(args.table):
         parser.error("Use --timing and --table together")
     planted()
-    audit(args.dialogue, args.details)
+    audit(args.dialogue, args.details, args.stretch)
     if args.timing:
-        timing(args.timing, args.table, args.details)
+        timing(args.timing, args.table, args.details, args.stretch)
