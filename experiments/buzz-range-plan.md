@@ -55,3 +55,15 @@ region around the cue using nearest prior and next position
 estimates on each track. If incompatible positions broaden the
 assumed range, report it. Independently verify any decisive count
 against original timestamp differences. No upgrades without audio.
+
+## Wider bracket and direct recount
+
+No forward or reversed matches cleared the main check. The horizontal
+bracket using all nearby signal starts reaches 18.341 km, outside
+the original 18.2 km. One flanking signal is 275 s after bin start.
+Repeat the entire check with 18.0–18.5 km nominal range. Keep the
+original test. Independently enumerate all lag intervals, report
+nearest forward lag outside each boundary and the least symmetric
+clock allowance needed for one. Check longest forward lengths under
+the loose clocks and the 3 km position sensitivity where windows
+remain. Never count overlapping windows as new turns.
