@@ -98,3 +98,17 @@ Run from the root with external inputs as for [T-237](README.md#newborn-contact)
 ```sh
 python3 -I experiments/contact_split.py "$D/birth-accepted.pdf" "$D/Haifa.csv" --details
 ```
+
+## Implementation before the first score
+
+Use only the nine known sexes for G and eligibility. In S8B merge
+positions within .01 PDF point (row-to-row rounding), target the
+nearest common frame even if a particular whale is absent, and use
+the printed S8D dots' x positions directly as in T-237. No search
+for a more convenient frame. Assess pre-call history within 1 s.
+Report individual and status subsets per whale-time, and use the
+time and sex weights for all main comparisons. On the same times
+swap Allan's designation with each visible female in turn, including
+the weighting. Treat differences below 1e-12 as ties for rotations.
+Record the file times and gaps to the nearest nanosecond for
+bookkeeping. This is not the accuracy of the acoustic clock.
