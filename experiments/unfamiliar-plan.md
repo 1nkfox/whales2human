@@ -311,3 +311,16 @@ Post hoc diagnostic, no new performance claim.
 - Record what happens to pooled and within-receiver proportions
   on stricter links. Independently reconstruct the links, filters,
   vote and held-date predictions, including a different fit method.
+
+## After f1f8ce1f · numerical boundary in the reproduction
+
+Removing the real caller gave error .092233 vs .092264 with
+the full library. An independent Decimal implementation recovered
+the same 60 opportunities but stopped at a vote difference on S19A
+row 2763. The gap to Tweak is .05000015 ms in decimal, .05000000
+after T-166 rounds pulse measurements to nanoseconds. Retain the
+T-166 calculation and replay all decisions with full printed
+decimal precision before medians. Show every changed vote, the
+pooled comparison, error and shift tail. Also move the inclusive
+.05 ms gate inward and outward by one nanosecond on the original
+values. No outcome-based choice of tolerance.
