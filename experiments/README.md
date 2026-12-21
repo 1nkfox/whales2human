@@ -4229,3 +4229,21 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Spectral change at click four
+
+[T-639 plan](spectral-step-plan.md) · [Report](../theories/current/spectral-step.md).
+Obtain [Beguš S03](../SOURCES.md#s03-galapagos-codas) separately.
+Keep source data and generated rows outside the repository.
+Both programs check the pinned digest. Use Python 3.11+ and NumPy
+(tested on 3.14.6 and 2.5.5).
+
+```sh
+F="$D/S03/codasp.galapagos.20260423.csv"
+python3 -IB experiments/spectral_step.py "$F" --details "$D/spectral.tsv"
+python3 -IB experiments/spectral_step_check.py "$F" "$D/spectral.tsv"
+```
+
+Expect 264 scored test calls, 36 changes and equal-date Brier
+error .135345 without timing order vs .133792 with it. The
+independent check compares 700 predictions including sensitivities.
