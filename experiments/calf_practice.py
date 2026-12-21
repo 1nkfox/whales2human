@@ -82,6 +82,14 @@ def score(group):
             first, second = [sum(abs(a-b) for a, b in zip(x, y))
                              for x, y in zip(shapes[:2], shapes[1:3])]
             reductions.append(first-second)
+            # Post hoc sensitivity to large changes in individual intervals.
+            for metric in ("Euclidean", "maximum"):
+                distances = []
+                for x, y in zip(shapes[:2], shapes[1:3]):
+                    diffs = [abs(a-b) for a, b in zip(x, y)]
+                    distances.append(max(diffs) if metric == "maximum" else
+                                     sum(d*d for d in diffs)**0.5)
+                print(metric, [round(d, 6) for d in distances])
             print(f"L1 {first:.6f} -> {second:.6f}")
     if reductions:
         print("forward, reverse, total, mean reduction", sum(d > 0 for d in reductions),

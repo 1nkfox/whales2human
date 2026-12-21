@@ -11,7 +11,7 @@ committed as `611693e1` before scoring. No threshold changes.
   establishes a calf carried sw133b. Of 158 [Sharma et al., S01](../SOURCES.md#s01-dominica-dialogues)
   marks, the only role 1 mark (row 3652) has one click, hence no interval.
   [Assayag et al., S19A](../SOURCES.md#s19a-retagged-deployment)
-  supplies zero focal marks among 157. Even granting that single click
+  has 157 rows with blank focal fields and no role 1 credit. Even granting that single click
   to the calf leaves zero measurable rhythms. Coverage is partial.
 - **Juvenile, 19 March 2015.** [Gero, S27G](../SOURCES.md#s27g-gero-thesis)
   places Tweak's birth in late 2007. On sw078c, 22 of 59 S01 marks
@@ -41,6 +41,13 @@ drop .010211. CV fell on **4/6** steps, mean change −.040384.
 Only the last run became steadily more even. With one positive date
 out of one, the one-sided sign probability is 1/2. Omitting that date
 leaves nothing. The three runs cannot serve as independent replicates.
+
+After scoring we also measured Euclidean distance and the largest
+absolute change in any one interval share. Both fell in only two of
+three runs. In the first run Euclidean distance rose from .055248 to
+.064207 and the maximum rose from .032972 to .053281. The unanimous
+result depends on the distance measure. Reversing the runs necessarily
+flips each difference, so the reverse tally adds no independent evidence.
 
 The two tables reuse recordings and may share caller assignment.
 No waveforms here verify direct arrivals or exclude echoes. Gaps
