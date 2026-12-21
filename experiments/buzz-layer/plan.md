@@ -1,0 +1,80 @@
+# Does similar depth make another whale's feeding clicks more useful?
+
+@gulldan with OpenAI Codex · 2026-12-21 · **exploratory, before scoring**.
+A feeding buzz is a rapid series of clicks during a possible prey pursuit.
+If it marks a productive layer, another animal at a similar depth might
+soon start a pursuit too. Shared dive phase, prey and each animal's recent
+activity could explain both marks without any useful extra warning.
+
+I read prior summaries and methods including [T-95](../../theories/failed/shared-foraging.md),
+[T-179](../../theories/failed/repeated-buzz.md) and
+[T-368](../../theories/failed/buzz-direction.md), and the PR descriptions
+of #191, #273, #339, #374 and #401. All four deployments have been studied.
+I have not computed this contrast. #273 compared B with A's earlier feeding
+depths, #374 varied the weights over time. Here we fix the time and vary
+the weight with **simultaneous vertical separation**. No independent replication.
+
+## Clock and sample
+
+Use [Wensveen et al. S160W](../../SOURCES.md#s160w-norway-2019-paired-tags)
+at revision `0a36e4c7cccc514bf19796b3ae5f087bda9d4904`, 2019 Norwegian
+pairs 241a/b, 244a/245a, 255b/c and 259a/b. Keep both directions and
+overnight data together. Use the field assignments and audited wearer
+starts, excluding [double tags](../../SOURCES.md#s164f-double-deployments).
+We cannot verify echoes, receipt or individual clicks. A small vertical
+gap can hide a large horizontal distance. Show 241 separately given the
+field evidence discussed in [#401](https://github.com/DenisSergeevitch/whales2human/pull/401).
+
+* Once per B minute, at its first depth reading t, predict any marked B buzz
+  start in [t,t+60 s). Require B at least 100 m down and an explicit zero
+  in the preceding minute. No mark means no recorded start in a measured
+  bin. An ongoing buzz or earlier response remains possible.
+* A's cue is a marked start (x=1 vs explicit zero) in the latest minute
+  ending at least 30 s before t, with end lag under 90 s. No searching
+  back across holes. Require A at least 100 m down at the start of that
+  minute. Use 5 complete minutes per whale through the respective boundaries,
+  measured depths including both boundaries, strokes, flags and study baseline
+  coverage. Record missing target or nonbaseline follow-up separately.
+* At the midpoint of A's cue minute, linearly interpolate both depths from
+  their own minute boundaries. Let d be the absolute gap in metres. This is
+  a proxy for the gap when A buzzed. The buffer cannot establish arrival.
+  Check the same forecasts with no recorded B start in all three previous
+  minutes, covering A's entire cue and the buffer.
+
+## Forecast and attempts to break it
+
+Hold out each whole deployment pair once. Standardize and fit on the other
+three only. Use logistic regression with intercept and penalty 5 times
+the squared slopes in summed natural log loss. B alone gets depth, log depth,
+last two signed steps, absolute last step, net and total absolute five-minute
+travel, last and mean strokes and five earlier start flags. Context adds
+the analogous A history (omit x), lag, d and 100/(100+d). Fit p for B and
+q for x from this same context. No target-minute strokes or later depth.
+
+Raise B's probability after an unexpected A start. Use
+`p + w(d) p(1-p) (x-q)`, with `w(d) = 0.5 × 100/(100+d)`. The adjustment
+halves at 100 m. Also score constant w=0.25 and the opposite sign.
+Compare mean squared probability error (Brier), first within each held-out
+pair then equally across pairs. Give B starts / forecasts by x, wins,
+ties, losses and a row-level ledger including misses.
+
+* Require at least 40 forecasts, five B starts and five examples of each
+  x per pair, plus 30 forecasts on each side of d ≤ 100 m overall.
+  Otherwise inconclusive. With support, retire the rule if it fails to
+  save at least .001 against context, beat B alone and constant weight,
+  or improve over context on at least three pairs including 241.
+* For a candidate also require a positive saving after each pair omission
+  (fixed predictions), positive saving on the stricter B history and an
+  upper tail ≤ .05 in 999 shifts (seed 20261221, add one). Rotate x−q by
+  nonzero offsets along eligible time within direction and depth band
+  (≤100 or >100 m), leaving singletons fixed. Other outcomes inconclusive.
+  Report the range after dropping ten-minute clock blocks within pairs.
+* As a falsification check, allow **every** nonincreasing w between 0 and 1
+  chosen with hindsight. Pool adjacent violations in order of d for the
+  least squared error. This bounds possible savings for the fixed p and q.
+  Never use this fitted curve as a forecast. Recount directly from A's
+  clock and independently check the bound.
+
+Run `uv run --script experiments/buzz-layer/score.py "$D/Supplementary_data.Rdata" --details`
+with the SHA-256 in S160W. Freeze the scorer before opening scores.
+Keep all inputs and detailed outputs outside the tree.
