@@ -96,12 +96,15 @@ def pulse(x, t):
     return np.stack(shapes), max(abs(x[j-105:j+105])) >= .999
 
 
-def measure(links, sheets, audio):
+def measure(links, sheets, audio, replace=False):
     kept, shapes, clipped = [], [], set()
     for pair in links:
         complete = []
         for r in pair:
+            assert len(r.marks) == 4
             fifth = sample(sheets[r.file], r.number, 8)
+            if replace and r.file == 'sw140b_Coda_19' and r.number == 11:
+                fifth = 8_113_520
             if fifth is None or fifth <= r.marks[-1]:
                 print('no fifth', r.file, r.number)
                 break
@@ -159,6 +162,7 @@ def study(links, x, clipped):
     summary('reverse', [d.T for d in ds])
     summary('short', list(comparisons(x[:, :, :, 1])))
     ranks = [score(d)[1] for d in ds]
+    print('unique top choices', *(int(np.sum(rank == 1)) for rank in ranks))
     for i, label in enumerate(labels):
         print('rows', label, 'ranks', *(float(r[i]) for r in ranks),
               'top B', [links[j][1].number for j in np.flatnonzero(ds[0][i] == ds[0][i].min())])
@@ -177,7 +181,19 @@ def main(root):
     frozen = freeze(sheets)
     for key, links in frozen.items():
         print(key)
-        study(*measure(links, sheets, audio))
+        kept, shapes, clipped = measure(links, sheets, audio)
+        study(kept, shapes, clipped)
+        if key == ('sw140a_Coda_15', 'sw140b_Coda_19'):
+            print('diagnostic with #485 center only')
+            alternative, x, _ = measure(links, sheets, audio, replace=True)
+            labels = [(a.number, b.number) for a, b in kept]
+            if [(a.number, b.number) for a, b in alternative] != labels or (12, 11) not in labels:
+                print('abstain on replacement')
+                continue
+            for name, d in zip(('change', 'fifth', 'opening'), comparisons(x[:, :, :, 0])):
+                value, rank = score(d)
+                print(name, 'score', round(float(value), 6), 'rank for 12/11', rank[labels.index((12, 11))],
+                      'top choices', np.sum(rank == 1))
 
 
 if __name__ == '__main__':

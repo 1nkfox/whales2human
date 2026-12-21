@@ -91,3 +91,23 @@ first for this A, even if the measure improves short of that. One
 retrospective diagnostic only. The alternative was suggested from the
 same encounter and the primary measurement already failed. Neither
 rank can adjudicate the physical path on its own.
+
+## Why did the replacement abstain?
+
+The corrected replacement replay and separate implementation both
+abstained at the proposed center. The first trial had passed completed
+five-mark rows to the prefix reader by mistake, producing no comparison.
+The corrected replay starts from the frozen four-mark links. All
+primary results are unchanged.
+
+Before measuring energy, test whether the other overlapping series
+dominates what the rule counts as background there. The row 10
+pulse at 135.2068333 s in #485 lies 18.5 ms before the proposed row
+11 center. For both row 11 centers report the original peak/background
+ratio and the fraction of demeaned background sum of squares within
+±1 ms inclusive of that row 10 time. Compare with every full sliding
+121-sample block in that same 900-sample background. Call it dominant
+only above half the total. If outside the window report zero overlap.
+Do not remove samples or score a rejected replacement. This measures
+a selection effect at a known overlap. It cannot certify that the
+earlier candidate is correct or that any particular source made it.
