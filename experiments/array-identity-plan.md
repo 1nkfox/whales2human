@@ -153,3 +153,59 @@ matching on the original 288 kHz samples).
 Stop with (a) a defensible answer that survives the guards, (b) a
 counterexample, or (c) a precisely described evidence gap. A budget
 checkpoint is not a stopping reason; it ends with resume commands.
+
+## Revision R1 · after development scoring, before any evaluation score
+
+Development result under the frozen geometry (files 001–010; 4,616
+candidates → 529 quality clicks; failures: 3,626 weak, 415 ambiguous,
+46 closure):
+
+- No assignment of channels 1, 3, 4, 5 to the nominal depths fits.
+  The best, (10, 70, 90, 50) m, admits **6 / 529** clicks (1.1 %),
+  median RMS 1.05 ms; 315 / 529 exceed a pairwise bound at 1,545 m/s
+  plus 0.1 ms. The plan's fallback, three constant offsets fitted on
+  development (+9.00, −4.30, +3.98 ms for channels 1, 4, 5), admits
+  **0 / 529**, median RMS 0.41 ms. Localization and the angle tracks
+  produce no sources. This replicates W03 with a different matcher
+  (whole-click envelope, closure check, every channel order).
+- The lag vectors are not noise: the same lag vector recurs for tens of
+  clicks and drifts slowly, and several sources alternate within
+  seconds. Some pairs of sources agree within 1 ms on channels 1 and 5
+  but differ by about 10 ms on channel 4. For any straight array
+  (vertical or tilted, any spacing) two sources with equal lags on two
+  channels sit at the same distance along and from the line, so the
+  third lag must also agree. Constant clock offsets cancel in these
+  differences. The four hydrophones were therefore **not collinear**
+  in this deployment (or channel 4 is not on the line), so the nominal
+  vertical-line geometry cannot localize these clicks.
+
+One change, fixed before evaluation: **position identity from the
+three-channel lag vector itself, without geometry.** Lags of channels
+1, 4 and 5 relative to 3 differ between sources by direction and
+range whatever the array shape, as long as offsets stay constant over
+seconds. Everything else in the plan stays as written.
+
+- Tracks: in time order, attach a click to the track whose last click
+  is ≤ 15 s earlier and whose last lag vector is within 0.6 ms on
+  every channel (nearest by Euclidean distance); else start a track.
+  Sources: ≥ 10 clicks. Simultaneous pair: overlap ≥ 10 s and median
+  lag vectors ≥ 2 ms apart on some channel (closer pairs could be one
+  whale split in two). Echo guard: a pair whose clicks follow each
+  other at a near-constant delay under 0.2 s (IQR < 2 ms, ≥ half the
+  clicks) is excluded.
+- IPI: channel 1 (top hydrophone) often peaks at 4–6 ms, where its
+  own surface reflection falls, so the primary IPI uses channels 3, 4
+  and 5: click IPI = their median if at least two lie within 0.10 ms
+  of it. The frozen rule (three of four channels) is reported as a
+  sensitivity.
+- Tests on evaluation: test 2 unchanged (thresholds, permutation within
+  10 s bins, 2,000 draws, seed 7, ≥ 10 valid IPIs per source). Test 3
+  reduces to the AUC of RL between the two sources (no range without
+  geometry). Collinearity: count source pairs equal within 1 ms on two
+  channels and ≥ 3 ms apart on the third.
+- Exploratory only, not for the verdict: pairs 0.5–2 ms apart, and
+  pairs with ≥ 5 valid IPIs per source.
+- Seen on development before this freeze: 15 sources, 9 simultaneous
+  pairs, no pair with ≥ 10 valid IPIs on both sides; two near-identical
+  directions (0.8 ms apart, 488–599 s) carried IPIs of 2.32 and
+  2.99 ms.
