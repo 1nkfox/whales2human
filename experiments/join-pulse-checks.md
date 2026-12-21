@@ -144,3 +144,37 @@ No change to the original decision.
    `python -I experiments/join_views.py "$D"` with the same retag.csv.
    This audits #1000's selection, not the different timing windows or
    clock fits in prior work.
+
+## After linking, before checking the one informative pair
+
+[First run](https://github.com/Waland2/whales2human/commit/e8d9dc8e)
+restored 129 and nine returns. Gains +.002841 and +.039206.
+Only 43 and eight pauses had B on both tags. Just one changed a
+prediction, 3602→3605 with 3604 in the last second, also 3507→3510
+with 3509. The independent SQL rebuild also tried the original 30 ms
+stress test on restored rows. The development maximum crossed .005
+(+.005163). Include that sensitivity alongside the planned 15 ms range.
+
+I inspected the counts, first two gaps, starts and first three pulse
+spacings around that pair and around a lost cue (2708, six clicks
+vs 2617, five). Two final retrospective checks on the same 51 pauses,
+without changing the forecast or adding any observations to it.
+
+- Count wearer starts in the same second on A without requiring a
+  matching cue. For each lost start, compare local leads to B's return
+  on the other tag. List any nonfocal starts within 50 ms of that lead
+  as in [#762](https://github.com/DenisSergeevitch/whales2human/pull/762).
+  Include the click counts. Coincidence alone cannot supply a link.
+- Could the one informative case have one smooth arrival path? For
+  each B click bracketed by two clicks of A's 3604, interpolate those
+  clicks' arrival times on the second tag in proportion to elapsed
+  time on the first. Subtract observed from predicted. Positive means
+  B's click was earlier on B's tag than the A timing predicts. Compare
+  with absolute interpolation errors at interior clicks of every other
+  linked coda on that pair of tags, excluding the two B calls and A.
+  Use the largest per coda. Compare the same three calls' median pulse
+  spacings separately on each tag by the original 0.05/0.10 ms checks.
+  This looks for clock and pulse contradictions within one example.
+  Matching itself selects similar gaps. Motion, different paths,
+  pulse choices and the unknown timing errors preclude identifying
+  animals or estimating distance. No population test.
