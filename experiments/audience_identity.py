@@ -640,6 +640,34 @@ def label_check(rows, cases, close=Fraction(5, 100)):
               + ", ".join(f"{w} {float(v):.4f}" for w, v in li.items()))
 
 
+def robust_check(cases):
+    """Post hoc (review 5, @siriusfreak): date-cluster-robust 95% interval
+    for the odds ratio per extra voice in the unpenalised full M1
+    (unstandardised features). Sandwich H^-1 (sum_g u_g u_g') H^-1 with
+    the CR1 factor G/(G-1) * (n-1)/(n-k), and without it."""
+    X, w = raw_fit(cases, MODELS["M1"])
+    ys = [c["y"] for c in cases]
+    k, n = len(w), len(X)
+    H = [[0.0] * k for _ in range(k)]
+    u = defaultdict(lambda: [0.0] * k)
+    for x, y, c in zip(X, ys, cases):
+        p = sigmoid(sum(a * b for a, b in zip(w, x)))
+        for i in range(k):
+            u[c["date"]][i] += (y - p) * x[i]
+            for j in range(k):
+                H[i][j] += p * (1 - p) * x[i] * x[j]
+    Hi = [solve(H, [float(i == j) for i in range(k)]) for j in range(k)]   # columns
+    hv = [Hi[k - 1][i] for i in range(k)]            # last row (H symmetric)
+    meat = sum(sum(a * b for a, b in zip(hv, g)) ** 2 for g in u.values())
+    G = len(u)
+    b = w[-1]
+    print("\n=== Post hoc uncertainty (review 5, @siriusfreak): date-cluster-robust interval ===")
+    for lab, f in (("CR1", G / (G - 1) * (n - 1) / (n - k)), ("no small-sample factor", 1.0)):
+        se = math.sqrt(meat * f)
+        print(f"Unpenalised full M1, odds ratio per extra voice {math.exp(b):.3f}, {lab} 95% CI "
+              f"{math.exp(b - 1.96 * se):.2f} to {math.exp(b + 1.96 * se):.2f} ({G} date clusters)")
+
+
 # ---------------------------------------------------------------- self-tests
 
 def self_test():
@@ -859,6 +887,7 @@ def main():
     wording_check(rows, flagged)
     gradient_check(rows, cases)
     label_check(rows, cases)
+    robust_check(cases)
     print("\n=== Sensitivity (first run's step 3: only wearer rows started in the last 120 s) ===")
     sverdict, _ = report(rows, flagged, tagdate, tagclan, 120)
     print(f"\nSensitivity verdict: {sverdict}")

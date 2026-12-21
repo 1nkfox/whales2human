@@ -27,8 +27,12 @@ evidence about audience size: each of its steps tracks something else
 *Earlier version of this sentence: "Raw counts point that way, but the cue
 added no skill once the whale's own recent codas and the other voices'
 1+1+3 share were known."*
-The planted-effect check shows that this design would miss a moderate
-effect most of the time, so this does not rule an audience effect out.
+The data are compatible with anything from halving to doubling the odds
+per extra label: the date-cluster-robust 95% interval for the odds ratio
+per extra label is **0.48–2.20** (post hoc). The planted-effect check
+shows that this design would miss a moderate effect (odds × 1.5 per
+extra label on top of the base model) most of the time, so this does not
+rule an audience effect out.
 
 Related: [#189](https://github.com/DenisSergeevitch/whales2human/pull/189)
 used 1+1+3 as a cue for reply timing. [#128](https://github.com/DenisSergeevitch/whales2human/pull/128)
@@ -344,6 +348,19 @@ for each label the median over its codas.
   matters. The plan's cue definition, which already said "annotated
   voices only", is unchanged.
 
+### Uncertainty (post hoc)
+
+- **Interval for the cue.** In the unpenalised full M1 (base predictors
+  plus `voices`, unstandardised), the odds ratio per extra label is 1.02.
+  With a sandwich variance clustered on the 13 recording dates and the
+  CR1 small-sample factor, its 95% interval is **0.48–2.20** (0.49–2.13
+  without the factor; the reviewer reports 0.48–2.19). This says more
+  than the power figure alone: these data cannot tell a halving from a
+  doubling of the odds per extra label.
+- **"Moderate" means** odds × 1.5 per extra label on top of the base
+  model's fitted probabilities, which is the effect planted by the plan's
+  power check.
+
 ## Correction after the first run
 
 The scorer was committed before it touched the data and run once. The
@@ -364,8 +381,10 @@ calculation (same analyst team, same data), not the biology.
 - **Strongest limitation: power.** Once the wearer's own recent codas are
   known, the cue varies little within dates. Cases with two or more
   voices are few (83) and concentrated on a few tags. A moderate audience
-  effect (odds × 1.5 per voice) would pass the gates only 15% of the
-  time.
+  effect (odds × 1.5 per extra label, on top of the base model) would
+  pass the gates only 15% of the time. The date-cluster-robust 95%
+  interval for the odds ratio per extra label is 0.48–2.20 (post hoc,
+  [review 5](#uncertainty-post-hoc)).
 - `voices` counts **annotated labels**, not verified whales. In 41 of
   the 83 cases with two or more labels, two labels in the window have
   median IPIs within 0.05 ms, inside the same-whale range of
