@@ -508,7 +508,7 @@ def self_test():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('root', nargs='?', default=Path.home() / 'whales2human-inputs', type=Path)
+    parser.add_argument('root', nargs='?', type=Path, help='input directory (not needed with --test)')
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--gate', action='store_true')
     mode.add_argument('--test', action='store_true')
@@ -516,6 +516,8 @@ def main():
     if args.test:
         self_test()
         return
+    if args.root is None:
+        parser.error('the input directory is required unless --test is given')
 
     verify_inputs(args.root)
     marks, worksheet = load(args.root)
