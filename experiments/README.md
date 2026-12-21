@@ -4229,3 +4229,31 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Third-gap thresholds
+
+[T-947 plan](threshold-transfer-plan.md) · [Report](../theories/current/threshold-transfer.md)
+
+Set R to [S19A retag.csv](../SOURCES.md#s19a-retagged-deployment).
+Under external D place the 27 [May S04 spreadsheets](../SOURCES.md#s04-may-recordings)
+with names given in [inputs.sha256](inputs.sha256). Both scripts
+verify the source hashes. Use Python 3.14, NumPy 2.5.5 and xlrd.
+
+```sh
+python3 -IB experiments/threshold_transfer.py "$R" "$D"
+python3 -IB experiments/threshold_transfer_check.py "$R" "$D"
+```
+
+An optional third argument points to a copy of inputs.sha256.
+Panel labels give the gate, disjoint flag and outcome. Coverage rows
+show the May flag, recordings, distinct rows and overlaps. Day rows
+show retained cases, additions, events, positive flags, changeable
+flags, six date losses and standardized flag slope. Losses in order
+are history, history plus flag, smooth, both, prevalence and donor.
+Miss rows give the worst increase over smooth, recording, three
+source lines, addition, outcome, flag, changeability and losses.
+Added rows give cases, events and losses. Earlier summaries give
+dates and totals. Gains show wins, mean, central 95% limits and
+omission range. Expect 13 crossings in 130 earlier returns under
+the opening gate, .065733 to .058742. The separate reconstruction
+checks 992 cases counting reused panels.
