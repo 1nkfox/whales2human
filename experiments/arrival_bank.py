@@ -33,6 +33,8 @@ def audio(root, series):
             centers = np.rint((np.array(seqs[line][:3])/S-float(r['start_s']))*fs).astype(int)
             def weakest(shift):
                 return x[centers[:, None]+shift+np.arange(-60, 61)].max(axis=1).min(axis=0)
+            peaks = x[centers[:, None]+np.arange(-60,61)].argmax(axis=1)-60
+            print('peak offsets in samples', line, peaks.tolist())
             control = [weakest(i*600) for i in range(-10, 11) if i]
             print('audio', line, 'shifts matching or beating', (control >= weakest(0)).sum(axis=0))
 
@@ -99,11 +101,25 @@ def run(root):
     for tag in DATES:
         year, release = TAGS[tag]
         m = loadmat(verified(root, f'S06/sw{year}_{tag}prh10.mat'),
-                    variable_names=['roll','pitch','fs'], squeeze_me=True)
+                    variable_names=['roll','pitch','fs','p'], squeeze_me=True)
         assert m['fs'] == 10
         trace = np.degrees(np.column_stack((m['roll'],m['pitch'])))
         if release:
             trace = trace[:10*(release-30)]
+        if tag == '061b':
+            for t, line, _, _, seq in data[tag]:
+                if line in (206,207,211,213,215):
+                    i, j = t*10//S-20, (seq[2]*10+S-1)//S
+                    roll = trace[i:j+51,0]
+                    outside = np.flatnonzero(abs((roll-roll[0]+180)%360-180)>5)
+                    first = (i+outside[0])/10-t/S if len(outside) else None
+                    # Post hoc diagnostic independent of roll at steep pitch.
+                    k = i+20
+                    print('pre-depth', line, 'two seconds ending 0.3 s before',
+                          m['p'][k-3]-m['p'][k-23], 'max pitch',
+                          max(abs(trace[i:j+51,1])))
+                    print('clip audit', line, 'first excursion vs click one', first,
+                          'third', (seq[2]-t)/S, 'window', window(trace,i,j))
         trials = list(select(tag, data[tag], flags))
         for shift, delay in [(0,150),(-2,150),(2,150),(0,300)]:
             counts = Counter()

@@ -51,3 +51,13 @@ Show first >5 degree excursion from the same reference before or
 after the opening, through the end of follow-up, and strongest
 peak displacement within each clip window. Independently rebuild
 the window flags using scalar trigonometry and source times.
+
+All five clips failed the 60° pitch guard. After seeing the
+roll excursions, inspected pressure as a separate check of motion
+already underway. Report the change over two seconds ending three
+samples before the floored first mark. Keep the exclusions. Sensor
+range timeouts led to a smaller chunk download, same pinned bytes.
+
+The 085a trial lines showed an identical bank onset sample in
+two roles. Count exact shared samples in all paired outcomes.
+This post hoc dependence diagnostic does not alter scoring.
