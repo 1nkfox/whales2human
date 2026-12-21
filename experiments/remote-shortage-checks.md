@@ -691,3 +691,13 @@ frozen decision rule applied to this variant (reported only): supported
   all: rows 41 of 1184, 38 in the recordings with a listener; own codas of a listener 14, of which end a silence (event) 5
 READING: survives (no criterion counts against the result); the frozen verdict stays supported
 ```
+
+## Addendum C2, written after the post hoc run and before running it
+
+Check C groups all picks first and then drops any group that touches an annotated row. A missed coda that starts within 0.7 s of an annotated coda's clicks therefore merges with that coda and can never become a candidate, so C cannot see the first part of the (0.25, 2] window. C2 removes that blind spot with T-404's click-by-click rule:
+
+- Drop every pick within ±50 ms of an annotated row.
+- Regroup the remaining picks with gaps ≤ 0.7 s, never across an annotated row.
+- Candidates are groups of 3–15 picks, at most 3 s long. Binning, exposure and the criterion are the same as C.
+
+C2 *counts against the result* if (0.25, 2] holds at least 13 candidates **and** its rate per second is at least 1.5 times that of (2, 4]. It is added after the post hoc run and never changes the frozen verdict.
