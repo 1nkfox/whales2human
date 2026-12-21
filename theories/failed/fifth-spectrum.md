@@ -104,3 +104,48 @@ direct Fourier sums and the background fractions with integer samples.
 It reproduced both the failure and abstention. For a fresh test, obtain
 unclipped synchronized views with independent source and path labels,
 and measure background away from known pulses on both devices.
+
+## How often did another mark change the filter decision?
+
+[Additional plan after B19](https://github.com/weals-theater/whales2human/commit/ca1a82e4b8f766bba7016489c85c213060891be5).
+Test the **same input filter** on the other 23 [S04](../../SOURCES.md#s04-may-recordings)
+recordings, at every annotated click. No B19 or other ranking files.
+[#283](https://github.com/DenisSergeevitch/whales2human/pull/283)
+searched for a continuation. Here we already know the target time.
+We keep its peak fixed and change only the background estimate.
+
+Of 3,952 marks, eight had another mark within 2 ms. No incomplete
+windows or exact duplicate 25 ms windows remained. The original
+check passed 2,974 of 2,991 targets on May 20 and 952 of 953 on May
+23. We counted an exposure when exactly one mark in the background
+came from a different row, with no other mark there and room for
+the entire 121-sample interval around it. On May 20 eight clips
+had 34 such targets. May 23 had none.
+
+**Three of 34** changed from fail to pass when we removed that
+interval from the background and recomputed its standard deviation.
+None changed the other way. Across all 780 deletions of the same
+length per target, 329 of 26,520 changed from fail to pass. These
+are repeated computations on the same 34 targets. The improvement
+was **7.58 percentage points** (8.82% vs 1.24%), below the planned
+ten. No location of a single deletion could recover the other four
+failures. The effect missed the threshold on the only qualifying date.
+
+| sw140b clip | Target row and click | Neighbor row and click | Deletions recovering target / 780 |
+| --- | --- | --- | ---: |
+| 25 | 17, 4 | 16, 6 | 94 |
+| 27 | 6, 1 | 5, 3 | 126 |
+| 27 | 81, 2 | 80, 3 | 109 |
+
+Click 1 is worksheet column 5. The four unchanged failures were
+clip 13 rows 9 and 13, clip 27 row 71 and clip 36 row 17. No two
+exposed 25 ms windows overlapped. Moving the deletion center by
+±0.2 ms kept the three recoveries (one abstention at +0.2 ms).
+Dropping any exposed clip left gains of 3.03–9.21 points. Dropping
+clip 27 left just one recovery in 29 targets. A separate integer
+calculation and direct recomputation of all retained windows agreed.
+
+The three decisions depend on how we measure background. They do
+not establish that the peak came from the intended source. This is
+a filter check on marked events only. It cannot count missed
+unmarked calls or validate a corrected spectrum.

@@ -4252,3 +4252,17 @@ the change scores 0.544444 vs 0.588889 and 0.577778. First choices are
 0, 2 and 1. In a16/b21 only three qualify. The [additional checks](fifth-spectrum-plan.md)
 leave the proposed replacement below the signal threshold (2.358).
 Its background share near the neighboring mark is 0.9043345.
+
+For the [background follow-up](background-transfer-plan.md), add the
+14 sw140b and nine sw143a worksheet/audio pairs listed in
+[inputs.sha256](inputs.sha256) and [may-audio.sha256](may-audio.sha256)
+to the same flat folder. Use the same environment.
+
+```sh
+"$D/env/bin/python" -I experiments/background_transfer.py S04
+```
+
+The output lists each clip, original misses among exposed marks and all
+filter changes. Expect 3,952 marks, 34 exposed targets on May 20, seven
+failures there and three changes to pass vs 329/26,520 for equal-length
+deletions. May 23 has zero exposures. The original ranking stays fixed.
