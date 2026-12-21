@@ -2,11 +2,12 @@
 import argparse
 import csv
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from fractions import Fraction as F
 from hashlib import file_digest
 from math import degrees, isfinite
 from pathlib import Path
+from random import Random
 from statistics import mean, median
 
 TABLE = '17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856'
@@ -49,8 +50,9 @@ class Call:
     unit: str
     start: F
     n: int
-    center: F
-    spread: F
+    center: F | float
+    spread: F | float
+    ipis: tuple
 
 
 def mad(x):
@@ -89,7 +91,7 @@ def read(path):
             if len(valid) < 3:
                 counts['pulse'] += 1
                 continue
-            calls.append(Call(i, tag, day, name, r['Unit'], t, n, median(valid), mad(valid)))
+            calls.append(Call(i, tag, day, name, r['Unit'], t, n, median(valid), mad(valid), tuple(valid)))
     disputed = set()
     for (_, n), group in marks.items():
         for k, (tag, i, a) in enumerate(group):
@@ -109,8 +111,10 @@ def fmt(values):
     return ','.join(f'{float(x):.9f}' for x in values)
 
 
-def test(visits, label, fields, details, omit=None):
+def test(visits, label, fields, details, omit=None, brief=False):
     hits, wrong, known, unseen = defaultdict(list), [], [], []
+    profiles = {v[0].tag: profile(v) for v in visits}
+    ranks = []
     for part in visits:
         c = part[0]
         # Dictionary overwrites would put later visits into the gallery.
@@ -120,10 +124,10 @@ def test(visits, label, fields, details, omit=None):
                 library.setdefault(other[0].name, other)
         if not library:
             continue
-        query = profile(part)
+        query = profiles[c.tag]
         distances = {}
         for name, group in library.items():
-            ref = profile(group)
+            ref = profiles[group[0].tag]
             distances[name] = sum(abs(query[k]-ref[k]) for k in fields)
             if details:
                 print('distance', label, c.tag, name, fmt([distances[name]]))
@@ -133,25 +137,31 @@ def test(visits, label, fields, details, omit=None):
             wrong.append(alt)
         if c.name not in distances:
             unseen.append(alt)
-            if omit is None:
+            if omit is None and not brief:
                 print('new', label, c.tag, c.name, rival, fmt([alt]))
             continue
         truth = distances[c.name]
         hits[c.name].append(int(truth < alt))
         known.append((truth, alt))
-        if omit is not None:
+        ranks.append(sum(d <= truth for d in distances.values()))
+        if omit is not None or brief:
             continue
-        anchor = profile(library[c.name])[0]
-        near = [n for n, g in library.items() if n != c.name and abs(profile(g)[0]-anchor) <= F(1, 10)]
+        anchor = profiles[library[c.name][0].tag][0]
+        near = [n for n, g in library.items()
+                if n != c.name and abs(profiles[g[0].tag][0]-anchor) <= F(1, 10)]
         unit = [n for n, g in library.items() if n != c.name and g[0].unit == c.unit]
-        rank = sum(d <= truth for d in distances.values())
-        print('return', label, c.tag, c.name, len(library), rank, rival, fmt([truth, alt]),
+        print('return', label, c.tag, c.name, len(library), ranks[-1], rival, fmt([truth, alt]),
               'near', near, 'unit', unit)
     if not known or not wrong:
         return
+    # A cutoff accepting a tied wrong distance would already fail rejection.
+    closest_wrong = min(wrong)
+    ceiling = sum(t < closest_wrong for t, _ in known)
+    if brief:
+        return ranks, sum(t == a for t, a in known), ceiling
     if omit is not None:
         print('omit', omit, label, len(known), 'hits', sum(t < a for t, a in known),
-              'zero-false ceiling', sum(t < min(wrong) for t, _ in known))
+              'zero-false ceiling', ceiling)
         return
     print('challenge', label, 'ceiling new only', sum(t < a and t < min(unseen) for t, a in known),
           'masked only', sum(t < min(y for _, y in known) for t, _ in known))
@@ -164,7 +174,7 @@ def test(visits, label, fields, details, omit=None):
           'masked accepted', sum(a <= cut for _, a in known), '/', len(known),
           'max true, min masked, min wrong', fmt([max(t for t, _ in known),
                                                   min(a for _, a in known), min(wrong)]),
-          'zero-false ceiling', sum(t < min(wrong) for t, _ in known))
+          'zero-false ceiling', ceiling)
 
 
 def run(calls, case, details):
@@ -185,9 +195,79 @@ def run(calls, case, details):
         if case == 'base' and label != 'spread':
             for day in sorted({g[0].day for g in visits}):
                 test([g for g in visits if g[0].day != day], label, fields, False, day)
+    return visits
+
+
+def grid_check(calls, visits):
+    """Hold enrollment fixed. Perturb each selected IPI once per replicate."""
+    def rate(c):
+        return 125 if c.tag == 'sw134a' else 120
+
+    def snapped(x, r):
+        return F(round(x*r), r)
+
+    def recalculate(c, transform):
+        values = tuple(transform(x, rate(c)) for x in c.ipis)
+        return replace(c, center=median(values), spread=mad(values), ipis=values)
+
+    tolerance = F(1, 2_000_000)
+    selected = {c.row for v in visits for c in v}
+    scored = {v[0].tag for v in visits}
+    groups = defaultdict(list)
+    for c in calls:
+        r = rate(c)
+        for x in c.ipis:
+            gap = abs(x-snapped(x, r)), c.row
+            for label in ('all', c.tag, 'selected' if c.row in selected else 'other',
+                          'scored tags' if c.tag in scored else 'excluded tags'):
+                groups[r, label].append(gap)
+    for key, gaps in sorted(groups.items()):
+        worst, row = max(gaps)
+        print('grid', *key, 'IPIs', len(gaps), 'off', sum(d > tolerance for d, _ in gaps),
+              'max departure ms', float(worst), 'row', row)
+    quantized = [[recalculate(c, snapped) for c in v] for v in visits]
+    spreads = Counter(c.spread*rate(c) for v in quantized for c in v)
+    typical = Counter(profile(v)[2]*rate(v[0]) for v in quantized)
+    print('snapped within MAD 0 1 2 steps', spreads[0], spreads[1], spreads[2],
+          'of', spreads.total(), 'deployment 0 or 1', typical[0]+typical[1], 'of', typical.total())
+    print('one-step MAD by steps per ms',
+          dict(Counter(rate(c) for v in quantized for c in v if c.spread*rate(c) == 1)))
+    raw = [sum(abs(c.spread-F(k, rate(c))) <= tolerance for v in visits for c in v)
+           for k in range(3)]
+    near = sum(any(abs(profile(v)[2]-F(k, rate(v[0]))) <= tolerance for k in (0, 1))
+               for v in visits)
+    print('export within MAD near 0 1 2 steps', *raw, 'deployment near 0 or 1', near)
+    for v, w in zip(visits, quantized):
+        for c, q in zip(v, w):
+            if q.spread*rate(c) in (0, 1, 2) and abs(c.spread-q.spread) > tolerance:
+                print('MAD outside tolerance', c.tag, c.row, float(c.spread), float(q.spread))
+    rules = [('full', (0, 1, 2)), ('median', (0,))]
+    for label, fields in rules:
+        ranks, ties, ceiling = test(quantized, label, fields, False, brief=True)
+        print('snapped', label, 'ranks', ranks, 'first ties', ties, 'ceiling', ceiling)
+
+    rng = Random(609)
+
+    def dither(x, r):
+        return float(x) + (rng.random() - 0.5)/r
+
+    # read() sorts by date, tag, start and CSV line. Keep that draw order.
+    counts, gains = Counter(), Counter()
+    for _ in range(1000):
+        sample = [[recalculate(c, dither) for c in v] for v in visits]
+        hits = []
+        for label, fields in rules:
+            ranks, ties, ceiling = test(sample, label, fields, False, brief=True)
+            hits.append(ranks.count(1))
+            counts[label, hits[-1], ties, ceiling] += 1
+        gains[hits[0]-hits[1]] += 1
+    for key, n in sorted(counts.items()):
+        print('dither rule hits ties ceiling replicates', *key, n)
+    print('full minus median hit frequencies', dict(gains))
 
 
 def context(calls, folder, details):
+    import numpy as np
     from scipy.io import loadmat
     groups, sensor = defaultdict(list), {}
     for c in calls:
@@ -198,11 +278,20 @@ def context(calls, folder, details):
         verify(path, digest)
         mat = loadmat(path, variable_names=['fs', 'p', 'pitch'], squeeze_me=True)
         fs = F(float(mat['fs']))
-        for c in groups[tag]:
-            sample = int(c.start * fs)
+        starts = [c.start * fs // 1 for c in groups[tag]]
+        for channel in ('p', 'pitch'):
+            trace = mat[channel]
+            bad = np.flatnonzero(~np.isfinite(trace))
+            outside = sum(not 0 <= i < len(trace) for i in starts)
+            invalid = sum(not isfinite(trace[i]) for i in starts if 0 <= i < len(trace))
+            bounds = [float(int(i)/fs) for i in bad[[0, -1]]] if len(bad) else []
+            print('coverage', tag, channel, 'samples', len(trace), 'nonfinite', len(bad),
+                  'first and last s', bounds,
+                  'starts', len(starts), 'outside', outside, 'nonfinite', invalid)
+            if outside or invalid:
+                raise ValueError(f'Sensor gap on {tag} {channel}')
+        for c, sample in zip(groups[tag], starts):
             depth, pitch = float(mat['p'][sample]), degrees(float(mat['pitch'][sample]))
-            if not (isfinite(depth) and isfinite(pitch)):
-                raise ValueError(f'Sensor gap on line {c.row}')
             sensor[c.row] = depth, pitch
             if details:
                 print('sensor', tag, c.row, sample, depth, pitch, float(c.center))
@@ -260,13 +349,16 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('table', type=Path)
     ap.add_argument('--details', action='store_true')
+    ap.add_argument('--grid', action='store_true', help='replay the IPI resolution check')
     ap.add_argument('--sensors', type=Path, help='parent of S06 directory')
     args = ap.parse_args()
     calls, disputed = read(args.table)
     for tag in sorted({c.tag for c in calls}):
         initial = [c.row for c in calls if c.tag == tag][:10]
         print('timing flags', tag, len(disputed.intersection(initial)), 'of', len(initial))
-    run(calls, 'base', args.details)
+    base = run(calls, 'base', args.details)
+    if args.grid:
+        grid_check(calls, base)
     run([c for c in calls if c.row not in disputed], 'clean', args.details)
     run([c for c in calls if c.n == 5], 'five', args.details)
     run(calls, 'last', args.details)

@@ -1,10 +1,14 @@
 # T-609 · Can ten codas identify a returning tag wearer?
 
-**Adding variability to the typical spacing of pulses recovered no extra
-names.** Both rules ranked the recorded name first on five of six later
-deployments. A different test gave a much less reassuring result. At a
-single distance cutoff tight enough to reject **all** unfamiliar names
-in this sample, neither rule could retain even one of those five hits.
+@weals-theater with OpenAI Codex · [#609](https://github.com/DenisSergeevitch/whales2human/pull/609) · exploratory
+
+**At the resolution of the S19A table, adding two measures of spread
+recovered no extra names.** Both rules ranked the recorded name first
+on five of six later deployments. With a single cutoff per rule that
+rejected every wrong name in the challenge, neither retained a hit on
+the exported values. In 1,000 checks perturbing each interval by up to
+half a table step, each retained **at most one of six**. These data
+leave very little room to test an improvement.
 
 This is a failed improvement on [T-71](../current/voice-marker.md), which
 found repeatable spacing. That result can hold even when individuals overlap.
@@ -19,6 +23,7 @@ investigate spectra. We do not identify a distant caller or a listener.
 [Plan](../../experiments/pulse-passport-plan.md) ·
 [Sensor plan](../../experiments/pulse-context-plan.md) ·
 [Post-score checks](../../experiments/pulse-passport-checks.md) ·
+[Resolution check](../../experiments/pulse-grid-plan.md) ·
 [Replay](../../experiments/README.md#pulse-passport)
 
 In the Dominica Sperm Whale Project data retagged by
@@ -53,6 +58,42 @@ A strict improvement overall and after dropping any query name was
 required. Repeated wearers, shared dates and repeated recordings make
 a per-coda confidence interval inappropriate.
 
+## How much spread can this table show?
+
+The 180 selected series contain 1,010 usable IPIs. On 17 scored tags
+the grid step is about 1/120 ms (8.33 µs). On sw134a it is 1/125 ms
+(8 µs). These are **nominal grids inferred from exported values**.
+An even-count median can fall halfway between steps, and taking
+medians again can produce quarter steps. Extra decimal places in a
+distance do not imply that precision in a whale's pulse timing.
+
+We checked all 7,716 usable IPIs in the 1,350 eligible series. Across
+the 17 tags, the largest departure from the nominal grid among 7,550
+values is about 0.00000333 ms (sw085a, line 1534). All 97 on sw134a
+land exactly on its grid. The other 69 are on three tags below ten series. The largest
+departure there, 0.00233 ms on sw115b (line 3457), never enters a score.
+
+[@siriusfreak's independent recount](https://github.com/DenisSergeevitch/whales2human/pull/609#pullrequestreview-6439720151)
+reproduced the original scores and flagged the resolution problem. We
+rounded each selected IPI to its nearest nominal step **before** taking
+the within-series median absolute deviation (MAD). Of 180 series,
+56 have MAD zero, **86** have one local step and 19 have two. The
+review's 84 matches the count at 1/120 ms. Two more on sw134a have
+MAD 1/125 ms. In 13/18 deployments the median of ten MADs is zero
+or one step.
+
+Computing MAD on the export **before** rounding can give a slightly
+different width. For example, sw085a lines 1527 and 1529 each give
+0.00834 ms. Counting MADs within 0.0000005 ms of zero, one and two
+local steps gives 56, 71 and 17, and 12/18 deployment medians near
+zero or one. We kept the original distances.
+
+The review also found tighter clustering in focal than in other
+series. If an IPI window helped assign focal status, that selection
+could narrow the across-series spread before we ever compare names.
+The table cannot distinguish selection from real differences between
+animals. This test leaves finer-scale variation unresolved.
+
 ## Which names were confusable?
 
 Distances below are to the correct enrollment and to the nearest other
@@ -78,6 +119,12 @@ and SOPH. Within 0.10 ms of the reference median are no rivals for FORK,
 FRUIT, SOURSOP, SALLY and TWEAK for TBB, PINCHY for JOCASTA, and ATWOOD
 and SAM for LAIUS. These are attributes of this candidate list.
 
+**Only JOCASTA 133a could improve.** Omitting that name leaves the
+median baseline at 5/5. Even a perfect rule could never have met our
+requirement of a strict gain after every name omission. We retain that
+failed criterion. The observed tie alone is weak evidence about how
+spread might help on a larger sample.
+
 ## Can the system say unknown?
 
 Remove the true name at each return and also evaluate each first visit
@@ -97,10 +144,34 @@ at most three correct matches for the full rule and two for the median.
 
 Now let the cutoff vary with hindsight, keeping one value per rule. The
 smallest wrong distance must strictly exceed every true distance retained.
-SALLY 119a comes closer to FRUIT (0.014583325 full, 0.002083325 median)
+SALLY 119a, a disputed label on [29 April](../current/voice-marker.md),
+comes closer to FRUIT (0.014583325 full, 0.002083325 median)
 than even the closest genuine return, TBB 097a (0.016667 and 0.0041665).
-Thus the first visits alone force the ceiling to zero. These margins
-are tiny and use the table's precision. They are not physiological limits.
+In units of 1/120 ms these are about 1.75 vs 2 steps for the full
+rule and 0.25 vs 0.5 for the median. A quarter step separates the
+distances that force the ceiling to zero.
+
+## Does zero survive rounding uncertainty?
+
+Snapping individual IPIs to the nominal grids preserves both rank
+vectors and both zero ceilings. No return ties for first. For a second
+check, add independent uniform offsets of up to half a step either way
+to the **exported** IPIs. Recompute each profile once per draw and reuse
+it for all comparisons. The visits, enrollments and alternative names
+stay fixed. A tie with the closest wrong distance cannot survive a
+cutoff that must reject that distance.
+
+| Rule | Draws with 5/6 ranked first | Zero retained | One retained | More than one |
+| --- | ---: | ---: | ---: | ---: |
+| Three terms | 1,000/1,000 | 894 | 106 | 0 |
+| Median | 1,000/1,000 | 875 | 125 | 0 |
+
+The gain is zero throughout. The [review](https://github.com/DenisSergeevitch/whales2human/pull/609#pullrequestreview-6439720151)
+reported about 89% and 83% zero ceilings, compared with 89.4% and
+87.5% here. Its exact draw stream was unspecified. A separate implementation
+reproduced the snapped MAD counts and all four ceiling frequencies with
+our seed. These frequencies describe one rounding stress test. They
+cannot bound every possible error or estimate its probability in nature.
 
 ## Could one bad date explain the result?
 
@@ -110,7 +181,8 @@ gap within 2 ms. None of the other selected calls do. This conservative
 screen ignores clock offsets, so a similar rhythm may suffice. Removing
 all 109 flagged rows leaves 1,241 series. SALLY's median moves from
 2.82917 to 3.23333 ms. Another counterexample remains. First-time LAIUS
-is 0.02083335 from ATWOOD, closer than the best correct return (0.025).
+is 0.02083335 ms from ATWOOD, closer than the best correct return
+(0.025 ms), about 2.5 vs 3 steps for the full rule.
 Both rules still give 5/6 at rank one and a zero ceiling.
 
 - Restricting to five clicks leaves 1,104 series and drops FRUIT from
@@ -122,14 +194,21 @@ Both rules still give 5/6 at rank one and a zero ceiling.
   097a and 134a.
 - After scoring we omitted each of the 12 qualifying dates and rebuilt
   all references. Removing 29 April gives 3/5 full vs 4/5 median,
-  zero ceiling for both. Only omitting 16 April 2014 raises either
+  zero ceiling for both. LAIUS still comes within 0.02083335 ms of
+  ATWOOD under the full rule. Only omitting 16 April 2014 raises either
   ceiling, to one hit. No omission favors the richer rule.
 
-## Is the marker stable across body positions?
+## Body position check
+
+**Insufficient support (plan threshold not met).** We required at least
+five deployments and three wearers for each comparison.
 
 [Jacobs and colleagues, S06 v2](../../SOURCES.md#s06-depth-and-posture)
-cover all 535 eligible starts on the ten repeat-wearer tags. No missing
-samples. Use S19A seconds directly, including 133a (see the
+cover all 535 eligible starts on the ten repeat-wearer tags. Depth and
+pitch are finite at every joined sample. Across the full files, sw134a
+has 45 nonfinite pitch samples, the first at 25,076.96 s and the last at
+25,095.04 s. None coincides with any of its 17 starts. All other pitch
+and depth samples are finite. Use S19A seconds directly, including 133a (see the
 [clock check](recipient-pace.md#may-12-clock-check)). Read the last
 sample at or before the start using the file's own rate, 12.5 Hz on
 134a and 10 Hz elsewhere. Median pressure-derived depth and pitch across
@@ -147,12 +226,13 @@ tag, matching click count and absolute time separation per plan. Subtract
 the near-context absolute change of median IPI from the far-context
 change. Depth has 85 anchors with both bands but **zero** after matching
 time. Pitch retains 74 of 149 across four deployments and three wearers,
-below the planned five deployments. Their medians in tag order
-114b, 119b, 078a, 085a are +0.00833, −0.01667, −0.00833, +0.01667 ms.
+below the planned five deployments. In tag order 078a, 085a, 114b,
+119b the medians are −0.00833, +0.01667, +0.00833, −0.01667 ms,
+approximately −1, +2, +1 and −2 table steps.
 The equal-tag mean is essentially zero (37 positive, 33 negative, 4 tied).
 Omitting one tag spans −0.00556 to +0.00556 ms. Keeping disjoint triples
-leaves 14 (9, 4, 1), mean +0.01458 ms with omission range +0.00833 to
-+0.02222. The change with reuse and sparse support leave both questions
+leaves 14 (9 positive, 4 negative, 1 tied), mean +0.01458 ms with
+omission range +0.00833 to +0.02222. Both questions remain
 open. Tag posture cannot tell us range or angle relative to a receiver.
 
 ## What would settle it?
