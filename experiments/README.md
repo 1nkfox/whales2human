@@ -4229,3 +4229,31 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Travel time for an overdue click
+
+[T02 / #953 report](../theories/failed/overdue-travel.md) ·
+[Plan and follow-up](overdue-travel-plan.md) · [Python](overdue_travel.py)
+
+Use Python 3.11 or newer, standard library only (tested on 3.14.6).
+Set D to an external directory. Obtain the full clall.txt via the
+authors' [S429C supplement](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales).
+Save it as "$D/S429C/clall.txt" without changing line endings. See
+[Isojunno et al. S299R](../SOURCES.md#s299r-regular-search-trains)
+for the other file. Check the terms of both sources. Keep both local.
+
+```sh
+mkdir -p "$D/S429C" "$D/S299R"
+curl -fsSL https://raw.githubusercontent.com/Saana-I/MaskingIndicators/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv -o "$D/S299R/Supplement_data.csv"
+python3 -IB experiments/overdue_travel.py "$D" --details
+```
+
+Both SHA-256 checks are automatic. Expect 143 and 158 decisions on
+recording clocks, with 50/60 and 69/74 flags excluded by the latest
+return time. The printed count pairs give exclusions / unknowns, with
+the denominator printed separately as n. Each double line shows B's
+row ID and signed excess in metres with prior and all nearby positions.
+Seven of nine have a positive excess with all nearby positions.
+Omit --details to suppress individual cases. Each case lists clock
+(0 recording, 1 alternate), B device, B row ID, flag, target and
+available margins in metres. An absent margin means abstention.

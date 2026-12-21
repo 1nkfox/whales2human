@@ -176,6 +176,41 @@ def margins(tables, origin, k, other, t, p):
     return out
 
 
+def exact(tables, origin, data, a, b, key, t, p):
+    """Post-score necessary conditions on flagged doubles, never forecast inputs."""
+    def near(k):
+        times, table = tables[k, False]
+        center = t-origin[k]
+        return sorted({((u-center)/S, pt) for u in times if abs(u-center) <= 300*S
+                       for pt, _ in table[u] if all(map(math.isfinite, pt))})
+
+    def consistent(points):
+        return all(chord(x, y) <= 2000+10*(abs(u-v)+2)
+                   for i, (u, x) in enumerate(points) for v, y in points[:i])
+
+    tick = round(p*S)
+    marks = [(s+origin[a]-t)/S for s in data[a]
+             if 4*tick <= 5*(s+origin[a]-t) <= 6*tick]
+    end = (min(s for s in data[b] if s > t-origin[b])+origin[b]-t)/S
+
+    def margin(left, right):
+        if not left or not right:
+            return "missing"
+        if not consistent(left) or not consistent(right):
+            return "inconsistent"
+        return round(min(max(chord(x, y)-2000-10*(abs(e-u)+abs(end-v)+4)
+                             -1600*(end-e+2)
+                             for u, x in left for v, y in right) for e in marks), 6)
+
+    def previous(k):
+        pos = anchor(tables, k, t-origin[k], False)
+        return [] if pos is None else [(-pos[1], pos[0])]
+
+    left, right = near(a), near(b)
+    print("double", b, key, "marks", len(marks), "positions", len(left), len(right),
+          "prior", margin(previous(a), previous(b)), "all", margin(left, right))
+
+
 def report(label, rows):
     print(label, "n", len(rows), "hits", sum(h for _, h, _ in rows), end=" ")
     for name in ("primary", "issue", "1500", "5km", "10km", "10s", "60s", "RC", "coverage"):
@@ -185,7 +220,11 @@ def report(label, rows):
     ranked = sorted((m["primary"], row) for row, _, m in rows if "primary" in m)
     if ranked:
         d, row = ranked[0]
-        print("closest row", row, "spare m", round(d, 3), "extra slack s", round(max(0, d)/1620, 6))
+        print("closest row", row, "spare m", round(d, 3))
+        excluded = [(v, k) for v, k in ranked if v > 0]
+        if excluded:
+            d, row = excluded[0]
+            print("least extra slack row", row, "seconds", round(d/1620, 6))
 
 
 def main(root, details):
@@ -203,6 +242,8 @@ def main(root, details):
                 for key, t, p, cue, hit in decisions(data, origin, a, b):
                     m = margins(tables, origin, a, b, t, p)
                     row = key, hit, m
+                    if cue and hit and not alt:
+                        exact(tables, origin, data, a, b, key, t, p)
                     if details:
                         print("case", int(alt), b, key, int(cue), int(hit), m)
                     if cue:
