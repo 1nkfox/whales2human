@@ -8,8 +8,8 @@ Implements experiments/own-cycle-plan.md. Standard library only:
 D holds S01/DominicaCodas.csv and S19A/dswp-2014-2016-retagged-maor-2025.csv,
 checked against experiments/own-cycle.sha256.
 
-Times are exact integers in units of 1e-13 s (the stored decimals have at most
-7 places and rotation offsets are k/1e6 of a cluster span), so every window edge
+Times are exact integers in units of 1e-22 s (the stored decimals have at most
+16 places and rotation offsets are k/1e6 of a cluster span), so every window edge
 is compared exactly.
 """
 import argparse
@@ -25,7 +25,7 @@ from pathlib import Path
 
 S19A = "S19A/dswp-2014-2016-retagged-maor-2025.csv"
 S01 = "S01/DominicaCodas.csv"
-U = 10 ** 13                       # time unit: 1e-13 s
+U = 10 ** 22                       # time unit: 1e-22 s (16 stored decimals + 6 for offsets)
 SEED = 20261221
 ROTATIONS = 499
 TOL = 2 * U // 1000                # duplicate rule: every ICI within 2 ms
