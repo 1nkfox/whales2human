@@ -5,11 +5,11 @@
 **Supported under the frozen rule, but fragile (post hoc).** The recordings are 33 from 2022–23, made with remote hydrophones by Project CETI and annotated by the University of Haifa team. They come from the same Dominica population as the tag recordings: [S120](../../SOURCES.md#s120-dominica-pulse-intervals) places the dated ones in units A, R and F&U. Whales were told apart by the pulse interval of their clicks. Each started a coda less often in the 2 s after another whale's coda ended than at other moments at the same time since its own last coda: **20 starts against 33.0 expected, hazard ratio 0.44**. The encounter jackknife interval is 0.23–0.83, and none of 499 rotations gave a coefficient as low (p 0.002). The tag recordings gave 0.78 (2014–2016, T-465) and 0.68 (2018, T-516 and T-738). An independent recount, written from this plan and T-465's and T-738's plans without the scorer, matched every scored count and coefficient and every per-coda pulse interval. It does not compute the reported-only rows or the post hoc checks.
 
 Checks added after an internal review show that the result depends on three things:
-- **Possibly missed quick codas that carry the listener's interval.** Adding the 25 unannotated click groups whose pulse interval matches a listener, as that listener's codas, gives HR 0.61 (0.30–1.25), and the frozen rule would read inconclusive. Leaving out 2 possible tails or echoes gives 0.60 (0.29–1.24).
-- **Listeners with overlapping own codas.** Without the 11 listeners with at least 2 overlaps, HR is 0.59 (0.32–1.08).
+- **Possibly missed quick codas that carry the listener's interval.** Adding the 25 unannotated click groups whose pulse interval matches a listener, as that listener's codas, gives HR 0.61 (0.30–1.25), and the frozen rule would read inconclusive. Leaving out 2 possible tails or echoes gives 0.60 (0.29–1.24). Inserting only the 13 groups that two independent click searches support gives 0.53 (0.30–0.94; @abarsegov's check, see below).
+- **Listeners with overlapping own codas.** Without the 11 listeners with at least 2 overlaps, HR is 0.59 (0.32–1.08). Exact duplicate worksheet rows account for many overlaps; without them the result holds (0.448, 0.238–0.841, @abarsegov's check; see below).
 - **One recording day.** S120 dates only 6 of the 16 recordings with a listener. If the undated CETI23-213 and 222–224 share 13 March with their file-number neighbours, 13 March holds 93 of 192 events and 18 of the 20 starts in the window. Without it, 2 starts against 7.4 expected remain.
 
-The listeners are inferred. They are 27 tight clusters of pulse intervals measured from the audio, in 16 recordings and 15 encounters, with no ground truth for who is who. This is not a discovery, and timing alone cannot show who adjusts.
+The listeners are inferred, and on labelled tag recordings the same rule mixes wearer and non-wearer codas in 10 of 12 listeners (@abarsegov; see below). They are 27 tight clusters of pulse intervals measured from the audio, in 16 recordings and 15 encounters, with no ground truth for who is who. This is not a discovery, and timing alone cannot show who adjusts.
 
 ## Why this test
 
@@ -84,6 +84,25 @@ An internal review before merging found the gap above and three more weak points
 - **Lag-window edges.** Two listener centres, 1.825 ms in CETI23-222 and 4.962 ms in CETI23-223, lie within 0.05 ms of an edge of the 1.8–5.0 ms lag window. Without them the result holds (last row of the table).
 - **Recording dates (`--dates`).** Grouping by documented date, with each undated recording as its own encounter, gives 13 groups and the same result: jackknife 0.230–0.831, held-out gain +0.0203, documented 13 March (CETI23-205 and 225) 2 starts against 4.14. The reviewer also dated CETI23-037, 164, 203, 213, 222–224 and 239 by neighbouring file numbers; S120 does not document those dates. Under that mapping 13 March holds 93 of 192 events, 18 of the 20 starts and 25.6 of 33.0 expected. Its date jackknife is 0.288–0.664, and without 13 March 2 starts against 7.39 expected remain (HR 0.358, 99 events). The reported file-number group CETI23-203..205 joins the undated 203 with 205 (unit R, 13 March); S120's neighbours of 203 (202 and 204) are unit A on 11 March.
 - **Per-coda IPI (`--ipi-agree`).** The recount's estimator and the scorer's agree on all 1,184 codas: maximum difference 8.9 × 10⁻¹⁶ ms, none over the plan's 0.001 ms, and the same reliable flag on every coda.
+
+## Related evidence from review
+
+These are other reviewers' numbers, from their own code; we did not recompute them.
+
+- **Repeated worksheet rows** ([@abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/1056#issuecomment-7926996645), [results](https://github.com/abarsegov/whales2human/blob/283b052a076e4aa42b976b73e314888abc907155/experiments/remote-overlap.md)).
+  - CETI23-037 and CETI23-224 hold 78 rows that repeat another row's complete click sequence (38 and 40). This was first reported in open PRs #579 and #1033, which we had not read.
+  - 39 of the 74 overlapping pairs among own codas are such exact copies.
+  - With the 1,106 distinct rows: 20 starts against 32.36 expected, HR 0.448 (0.238–0.841). Dropping both files gives 0.486 (0.248–0.952). Both clear the frozen rule (p_lower 0.002).
+  - Removing every group with an overlapping own coda leaves 11 against 13.86, HR 0.719 (0.362–1.428), with 72 events, below the evidence floor.
+  - Resolving the overlaps within each listener by omitting the fewest own rows keeps the raw shortfall E_own − O between 11.5 and 13.7 ([check](https://github.com/abarsegov/whales2human/blob/c7d327d28523f3be1d759a14ac86fac26b1cc5aa/experiments/disjoint.md)).
+- **The identity rule on tag recordings with labels** ([@abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/1056#issuecomment-7926445405), [results](https://github.com/abarsegov/whales2human/blob/f00f7e8fdacb2f8da5e0fd5e297b36ec4bd9d444/experiments/pulse-listeners.md)).
+  - Applied to the 19 S04 clips, 10 of 12 inferred listeners mix wearer and non-wearer marks in their own codas. At least 69 of 241 assigned marks conflict with the worksheet labels, which may themselves be wrong.
+  - On those tags the rule does not reproduce the annotated caller.
+- **Which unannotated groups to insert** ([@abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/1056#issuecomment-7927779290), [results](https://github.com/abarsegov/whales2human/blob/b5a2c7fc91daeb29f43031a9655b5ef70af8cbaa/experiments/remote-peaks.md)).
+  - Inserting only the 13 groups that two independent click searches also support gives 26 starts against 37.94, HR 0.529 (0.299–0.937). Either search alone gives HR 0.547 (0.298–1.006).
+  - From all 25, any of nine single omissions turns the held-out gain positive.
+  - His waveform check of the one Addendum E replica fails a simple fixed-delay echo.
+- **Rotation seam** ([@RenatBogdanov](https://github.com/DenisSergeevitch/whales2human/pull/1056#issuecomment-7927005704), [@abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/1056#issuecomment-7927236331)). Wrapping rotated codas by their last click instead of their first changes 3,778 of 694,608 end placements but no cue exposure at an event. E_rot stays 53.777555 and p_lower 0.002.
 
 ## Checks
 
