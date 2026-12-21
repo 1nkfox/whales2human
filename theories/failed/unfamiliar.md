@@ -9,10 +9,11 @@ and [T-166](remote-voice.md) · [Plan](../../experiments/unfamiliar-plan.md)
 across six wearers when we could check an incoming caller against a
 second tag and score the next turn. The wearer called next after
 9 of 28 apparent matches to a recent caller and 4 of 32 misses.
-**All nine matches preceding a wearer turn pointed to the wrong
-whale.** Deleting the true caller from every reference list left the
-forecast just as good. This result tells us how the rule fails.
-We cannot tell whether the whales recognized each other.
+**All nine matches preceding a wearer turn disagreed with the
+second tag.** Deleting the credited caller from every reference
+list left the forecast just as good. In the [two excerpts](#where-the-six-correct-names-occurred)
+with correct names, the wearer never started next, even after a
+miss. We cannot tell whether the whales recognized each other.
 
 Two kinds of timing enter the tests. The gaps **between clicks** in
 a short series (a coda) give its rhythm and duration. The gaps
@@ -102,7 +103,7 @@ Keep the scores separate.
 - The .00874 improvement cleared .005 but ranged from −.00258 to
   +.01544 after omitting one test date. It reversed without 1 April.
   Rotate matches within each receiving tag, linked source and excerpt.
-  Only 3 of 19 blocks varied. **86 of 176** possible shifts, counting
+  Votes varied in 3 of 19 blocks. **86 of 176** possible shifts, counting
   the original, did at least as well. The planned limit was 5%.
   This tests the alignment of votes with turns under local circular
   shifts. It cannot eliminate all changes in behavior within a block.
@@ -138,6 +139,61 @@ a direct acoustic path or the start of a decision. The receiving
 recorder supplies the local click times, so we do not infer arrival
 from the other tag's clock. We cannot infer silence outside a mark.
 The tables may share evidence used to assign the caller.
+
+### Where the six correct names occurred
+
+On 31 March 2015, Pinchy's tag (090a) recorded 13 calls linked
+to Fork's tag (090b). Row 2075 overlapped an earlier mark. Rows
+2155 and 2162 ended excerpts. The [post hoc recount](../../experiments/README.md#march-blocks-and-clocks)
+kept all ten eligible forecasts. A correct name means agreement
+with the second tag's attribution.
+
+| Excerpt on 090a | [S19A](../../SOURCES.md#s19a-retagged-deployment) cue rows | Pinchy next after correct match | Pinchy next after miss |
+| --- | --- | ---: | ---: |
+| `sw090a003_21341` | 2150–2153 | 0/1 | 0/3 |
+| `sw090a003_21380` | 2156–2158, 2160–2161 | 0/5 | — |
+| `sw090a004_29912` | 2231 | — | 1/1 |
+
+**Both excerpts with correct matches fall in the first window
+below.** Pinchy was next on **0/9** eligible turns there. Removing
+the credited caller changed just those six correct votes across
+the full 60. The later miss links row 2231 to 2518. Pinchy's
+marked start at 2232 followed the forecast by 0.859 s.
+
+We grouped turns by receiver, credited source and excerpt.
+Across all dates, only **one of 19 blocks** had both wearer and
+nonwearer starts next. In that block (`sw119a001_2890`, 29 April
+2014), the wearer started next after 1/7 matches and 1/4 misses.
+All seven matches disagreed with the source tag. Shifting votes
+can change the score even when the outcome stays constant,
+because baseline probabilities differ by turn.
+
+**Finding the recordings.** Use local seconds on each tag. The
+last column is the difference between linked *cue onsets* in
+the two annotations, in seconds.
+
+| `sw15_090a` | `sw15_090b` | Eligible cues on 090a | 090a minus 090b |
+| --- | --- | ---: | ---: |
+| 21325–21425 | 19875–19975 | 9 | 1449.7137–1449.7166 |
+| 29900–29940 | 28450–28490 | 1 | 1449.6632 |
+
+Adding each tag's listed start time puts the same events almost
+an hour apart (3599.66–3599.72 s). See [#345](https://github.com/DenisSergeevitch/whales2human/pull/345)
+and [#979](https://github.com/DenisSergeevitch/whales2human/pull/979).
+For 170 shared coda keys on this date, [S58B](../../SOURCES.md#s58b-spectral-labels)
+repeats the tag-on times and yields the same elapsed times to
+within 1 ns of the printed values. That agreement measures table
+consistency. It cannot calibrate either clock.
+
+The [S06 deposit](../../SOURCES.md#s06-depth-and-posture) has 10 Hz
+sensor records for both tags. All 30 WAVs are from an array on
+13 April 2018. The [S07 clips](../../SOURCES.md#s07-wham-clips)
+lack deployment clocks. We found no synchronized stereo for these
+windows. To check the labels, mask names, votes and outcomes,
+verify the sample clocks and direct arrivals against echoes, and
+locate sources independently before comparing attributions.
+That would check the measurement. Testing behavior still needs
+new encounters.
 
 ## Does an unfamiliar rhythm mean the caller is missing?
 

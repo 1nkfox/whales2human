@@ -4700,6 +4700,39 @@ needed only for the last check.
   separately. Expect one Delphine accepted and one Caroline
   rejected. The plotted labels remain assumptions.
 
+### March blocks and clocks
+
+For the [31 March recount](../theories/failed/unfamiliar.md#where-the-six-correct-names-occurred)
+keep the turn inputs and add one [S58B table](../SOURCES.md#s58b-spectral-labels).
+[The audit](unfamiliar_blocks.py) runs the original forecasts, then
+checks the extra file's hash and compares timestamps. No clock
+adjustment enters a forecast.
+
+```sh
+curl -fLsS --retry 2 'https://raw.githubusercontent.com/Project-CETI/coda-vowel-phonology/be751b8761c87813754dba10ad7068a9e71367c0/focal-coarticulation-metadata.csv' -o "$D/focal-coarticulation-metadata.csv"
+"$P" -X utf8 -I experiments/unfamiliar_blocks.py "$D"
+```
+
+- `block` lists receiver, credited source, excerpt, eligible turns
+  and wearer starts per correct match, wrong match and miss, in
+  that order. A dash means no such opportunities. Of 19 blocks,
+  three vary in vote and only one in outcome. On 090a expect 0/4
+  and 0/5 across the first two excerpts, then 1/1. True-name
+  removal flips just rows 2152, 2156–2158 and 2160–2161.
+- `pair` gives the cue, linked copy and next row, match status,
+  wearer-next flag, 090a minus 090b in seconds before and after
+  adding `TagOnTime`, and whether the linked copy has an S58B
+  timestamp. Match both positions of the coarticulation pairs by
+  coda key, counting each key once. For 31 March expect 170 keys
+  with the same tag-on time. Subtract tag-on from onset and then
+  subtract S19A `TsTo`. Expect 168 zeros and two −1 ns differences.
+
+To check recording coverage, sort the [S06 v2 file list](https://data.mendeley.com/public-api/datasets/msvscjgtfp/files?version=2&folder_id=root)
+by filename. Expect 27 MAT files and 30 WAVs, all WAV names
+containing `20180413`. For the two March tags, `scipy.io.whosmat`
+lists `p`, `M`, `A`, `fs`, `Aw`, `Mw`, `pitch`, `roll` and `head`.
+Neither file contains stereo audio or clock calibration.
+
 ### Independent calculations and exposure
 
 The [catalog plan](https://github.com/Waland2/whales2human/commit/7064467f43d443bd1bc3a5563504d9e5aa207a8c)
