@@ -1,4 +1,4 @@
-"""Usage: python3 -I experiments/matched_wearer.py DATA_DIR [--gate | --test]
+"""Usage: python3 -I experiments/matched_wearer.py DATA_DIR [--gate | --test | --placebo-wj]
 
 Matched replies and the tag wearer (T-959): does another voice's coda that copies the wearer's last coda (T-131's
 rule) change the wearer's start rate at equal time in its own calling cycle? See matched-wearer-plan.md. DATA_DIR
@@ -94,13 +94,17 @@ class Setup:
                 out[(t, k)] = UNKNOWN
                 continue
             if placebo:
-                wear = [r for r in self.ctx[t]["group"] if r["focal"] == 1 and r["complete"]
-                        and r["end"] <= q["end"] - 60 * self.oc.U]
-                W = max(wear, key=lambda r: (r["end"], r["line"])) if wear else None
+                W = self.placebo_coda(t, q)
                 out[(t, k)] = UNKNOWN if W is None else match(q, W, rule)
             else:
                 out[(t, k)] = match(q, self.row[(t, self.ivs[j]["line"])], rule)
         return out
+
+    def placebo_coda(self, t, q):
+        """The wearer's latest complete coda ending at least 60 s before q's end, or None."""
+        wear = [r for r in self.ctx[t]["group"] if r["focal"] == 1 and r["complete"]
+                and r["end"] <= q["end"] - 60 * self.oc.U]
+        return max(wear, key=lambda r: (r["end"], r["line"])) if wear else None
 
     def base(self, rs):
         """Per event: (date, [(cue key or None, in window, b0, zb, a, w, run, on)], pos)."""
@@ -306,6 +310,21 @@ def run(cu, m, oc, data, gate_only):
     cue_counts(S, stc, "   caller check:")
 
 
+def placebo_wj(cu, m, oc, data):
+    """Post hoc, added after scoring following review: can the placebo coda be W_j itself? Follow-up is capped at
+    T-465's HORIZON (60 s), so a cue coda ends at most 60 s after E_j and only W_j could end >= 60 s before it."""
+    groups, own, clip_of = cu.cohorts(m, oc, data)
+    S = Setup(cu, oc, groups, own, clip_of)
+    U = oc.U
+    lag = max(S.others[t][k]["end"] - S.ivs[j]["E"] for (t, k), j in S.silence.items())
+    print(f"longest retained follow-up {max(v['L'] for v in S.ivs) / U:.2f} s (HORIZON {oc.HORIZON / U:.0f} s); "
+          f"latest cue coda end {lag / U:.2f} s after E_j")
+    same = sum(1 for (t, k), j in S.silence.items()
+               if (W := S.placebo_coda(t, S.others[t][k])) is not None and W["line"] == S.ivs[j]["line"])
+    print(f"placebo coda is the silence's opening coda W_j: {same} of {len(S.silence)} cue codas")
+    cue_counts(S, S.status(placebo=True), "Placebo:")
+
+
 def world(oc, kind, seed, tags=4, n=400):
     """Wearer 4-click codas (gaps 0.25 s), gaps 1 s + Exp(3 s). Other codas begin every 1-10 s, half 4-click with
     the wearer's rhythm, half 3-click at 0.2 s. match: a wearer start planned more than 0.25 s after the latest
@@ -377,10 +396,13 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--gate", action="store_true")
     mode.add_argument("--test", action="store_true")
+    mode.add_argument("--placebo-wj", action="store_true", help="post hoc check, added after scoring")
     args = parser.parse_args()
     cu, m, oc = load(args.data_dir)
     if args.test:
         return self_test(cu, oc)
+    if args.placebo_wj:
+        return placebo_wj(cu, m, oc, args.data_dir)
     run(cu, m, oc, args.data_dir, args.gate)
 
 
