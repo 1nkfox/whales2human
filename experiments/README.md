@@ -4229,3 +4229,35 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Catch-up forecast
+
+[T-949](../theories/current/catch-up-forecast.md) · [Plan](catch-up-forecast-plan.md) · [Counts before scoring](catch-up-forecast-checks.md) · [#949](https://github.com/DenisSergeevitch/whales2human/pull/949).
+
+Prepare `$D` exactly as for [Catch-up](https://github.com/DenisSergeevitch/whales2human/pull/929): the S19A and S01 files checked against [catch-up-forecast.sha256](catch-up-forecast.sha256), the S04 worksheets, `t465/` and `t738/`. Then add T-929's covariate code, which the analysis checks by SHA-256 and imports unchanged. From the repository root:
+
+```sh
+mkdir -p "$D/t929"
+git fetch https://github.com/DenisSergeevitch/whales2human pull/929/head
+git show d1959e3a00f24e68be9ceb4f3b61f05c4da987f8:experiments/catch_up.py > "$D/t929/catch_up.py"
+git show d1959e3a00f24e68be9ceb4f3b61f05c4da987f8:experiments/catch-up.sha256 > "$D/t929/catch-up.sha256"
+P="$D/cu-env/bin/python"
+"$P" -I experiments/catch_up_forecast.py "$D" --test
+"$P" -I experiments/catch_up_forecast.py "$D" --gate
+"$P" -I experiments/catch_up_forecast.py "$D"
+"$P" -I experiments/catch_up_forecast_check.py "$D" --test
+"$P" -I experiments/catch_up_forecast_check.py "$D" --gate
+"$P" -I experiments/catch_up_forecast_check.py "$D"
+```
+
+If #929 has moved on, fetch commit `d1959e3a` from `https://github.com/lemonleks/whales2human`. Tested with Python 3.13.3 and xlrd 2.0.2.
+
+- **`--test`** takes about 30 s. The synthetic K-over-B gains are −0.002664 (null) and +0.430291 (postponement).
+- **`--gate`** takes under 1 s: 1,246 intervals, 1,193 starts, 16 dates (14 scored), 99 activity clusters with starts and 73 starts alone in their same-cluster risk set.
+- **The scored run** takes about 40 s:
+  - bands over base: +0.003028 nats per start (date bootstrap −0.005726 to +0.014477), 10 of 14 dates positive, +0.008265 without 2015-03-02, −0.000742 with same-cluster risk sets: "PRIMARY (bands over base): weak or mixed";
+  - bands over window: +0.001424 (−0.004903 to +0.009954), same-cluster −0.000869: "SECONDARY …: weak or mixed";
+  - transfer: fit S19A, score S04, +0.010024 for bands over base.
+- **The recount** takes about 11 s and prints the same pooled and per-date gains, intervals and decisions.
+
+No manual steps.
