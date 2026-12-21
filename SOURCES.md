@@ -159,6 +159,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @Takexito · [#189](https://github.com/DenisSergeevitch/whales2human/pull/189) | [T-189 time precision and S05 scope](theories/failed/identity-reply.md#time-precision-and-ties) | Post hoc review correction. Same [S19A](#s19a-retagged-deployment) and [S05](#s05-birth-encounter) columns as above. End times are recomputed with `math.fsum` and rounded to 1 ns. S05 `SegmentWhale` is used only for an annotation-consistency check, not as speaker identity, following open PR [#159](https://github.com/DenisSergeevitch/whales2human/pull/159). No new external material. No source rows redistributed. |
 | 2026-12-20 | @Takexito · [#403](https://github.com/DenisSergeevitch/whales2human/pull/403) | [T-403 Size and reply](theories/failed/size-reply.md) | Reuse [S19A](#s19a-retagged-deployment) on all 23 tag views (Tag, REC, TsTo, nClicks, ICI1–ICI40, IPI1–IPI40, Focal, codaNUM2018) to rebuild cues, wearer starts, histories and cross-view duplicate flags; `Name`, `Whale` and the prepared pair columns are not used. Reuse only the `Date` column of [S01](#s01-dominica-dialogues) `DominicaCodas.csv`, joined by codaNUM2018, to date each tag. New citation of [S91G](#s91g-pulse-interval-size) for the relation between pulse interval and body length; no data from it. Revised after review: `nClicks` against the 40 stored ICI columns marks incomplete gap vectors, and IPI strings are read exactly on their 1/120 ms (1/125 ms on sw115b, sw133b, sw134a) grid; `Duration` is not used. Second review: a non-reply now needs another S19A coda (any role, same Tag and REC) starting within 30 s after the 3 s horizon, and S19A wearer rows flagged as cross-view duplicates are left out of the wearer IPI. No new data or external material in either revision. No tables redistributed; aggregate counts and row numbers only. |
 | 2026-12-20 | @Takexito · [#297](https://github.com/DenisSergeevitch/whales2human/pull/297) | [T-297](theories/current/pair-range.md) | Reuse [S01](#s01-dominica-dialogues) dialogue rows (REC, nClicks, ICIs, Whale, TsTo) to link codas between same-day tags and fit arrival-time differences. Reuse S01 `DominicaCodas.csv` Date via [S19A](#s19a-retagged-deployment) codaNUM2018, matched on REC, TsTo and nClicks, for recording dates only. Reuse [S06](#s06-depth-and-posture) v2 depth `p` at 10 Hz for 078a, 078c, 090a, 090b, 119a and 119b, and add 091a and 091b from the same archive (checksums in `experiments/pair-range.sha256`), for vertical separation only. No source rows, audio or sensor traces distributed. The post-review single-source fixture in `--selftest` is synthetic and uses no external material. |
+| 2026-12-21 | @Shalimov04 · [#956](https://github.com/DenisSergeevitch/whales2human/pull/956) | [T-956](theories/failed/tempo-return.md) | [S101B](#s101b-buzz-tables), [S101T](#s101t-paired-tag-times), [S101C](#s101c-clock-comparison), [S299R](#s299r-regular-search-trains). Reuse [T-127](theories/failed/search-time.md) clock offsets and [T-119](theories/failed/buzz-peaks.md) runs. Pair buzz rates and prior motion with waits to regular trains. Check onset positions for timing. [Prior tests](#s956p-prior-pause-tests). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -655,6 +656,40 @@ definitions. Only the published offsets from #119 were needed from
 the S148M audit. No independent decoding of that archive here.
 
 The [activity forecast](theories/failed/pursuit-rate.md) uses the same definitions for ODBA, quality and peak rate, and the same CSV for all available starts.
+
+## S299R Regular search trains
+
+**Saana Isojunno, Alexander M. von Benda-Beckmann, Paul J. Wensveen,
+Petter H. Kvadsheim, Frans-Peter A. Lam, Kalliopi C. Gkikopoulou,
+Viivi Pöyhönen, Peter L. Tyack, Benjamin Benti, Ilias Foskolos,
+Jacqueline Bort, Miguel Neves, Nicoletta Biassoni and Patrick J. O.
+Miller**, [Sperm whales exhibit variation in echolocation tactics with depth and sea state but not naval sonar exposures](https://doi.org/10.1111/mms.12890),
+*Marine Mammal Science*, online 2021. Credit the 3S field teams for
+deployments and the authors for acoustic audits, detector checks and
+movement reconstruction. [Methods](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/26546/IsojunnoEtAl2021.pdf?sequence=1),
+lines 140–175 and 211–228. No separate data license identified.
+Link only. No original tables, code, maps or coordinates included.
+
+[Supplement_data.csv](https://github.com/Saana-I/MaskingIndicators/blob/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv)
+at e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a, SHA-256
+`6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`.
+ID and credit follow [#299](https://github.com/DenisSergeevitch/whales2human/pull/299)
+and [#312](https://github.com/DenisSergeevitch/whales2human/pull/312).
+[T-956](theories/failed/tempo-return.md) uses sw17_182a/b and sw17_186a/b. Link audited
+buzz bounds, order trains, check UTC, count detections and estimate
+nominal travel times from reconstructed tracks. These are additional
+measurements on [S101B](#s101b-buzz-tables) recordings.
+
+## S956P Prior pause tests
+
+- @TeaOwl with Codex, 2026, [#312, zero pauses and regular click returns](https://github.com/TeaOwl/whales2human/blob/bbc9c3cbab0224c5b630b42e7f61fb10e050b8b1/experiments/zero_pause.py).
+  Reused the endpoint matching criteria, recording windows and train
+  quality comparison for a continuous wait.
+- @weals-theater with Codex, 2026, [#590, tempo and the next pause](https://github.com/weals-theater/whales2human/blob/8f084bd0d051bb8248cf3a1158717eaf7cd0f475/theories/current/tempo-pause.md).
+  Motivated the direction and the same-whale comparison. No Dominica
+  data used.
+- Both are [project MIT](LICENSE) analyses. No code from either PR
+  executed or bundled.
 
 ## S101T Paired tag times
 
