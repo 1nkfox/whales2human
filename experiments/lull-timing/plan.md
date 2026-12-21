@@ -190,3 +190,38 @@ planned convention first. A separate direct ZYX check put the median
 normalized Aw vector error from vertical below 1e−6 on each tag
 (sampling every 200th point). Line 3115 kept its window order at
 ±1 sample. No scoring change.
+
+## Can the choice of clock explain the gain?
+
+After [6d23c16](https://github.com/Waland2/whales2human/commit/6d23c161f1f80656f747ccfbb5e8496a5f544f8b).
+Both panels, including the odd and even grids, have been seen.
+This is an exploratory sensitivity check on the primary claim.
+A file clock has no known relation to when the wearer turns. If the
+apparent advantage comes from the choice of clock, the gain should
+disappear on average when we move its origin. An onset effect large
+enough to use should still save .002 on average in **each** panel.
+
+Use every common offset from 0 up to 2 s, moving the decision grid
+relative to both streams together. Keep the exact bins, coverage,
+spacing, prediction horizon, controls, training splits and scoring
+above. Rebuild the decisions and refit on development at each offset.
+Weight by duration, checking exact boundaries separately. Count
+distinct calls, report the range of support and identify what happens
+on 103a. Repeat the average gain omitting each scored date in turn
+with forecasts fixed. Compare with the exact within-REC shift mean.
+As a check for a weak history model, also add the same five points
+in the same direction to motion alone.
+
+How much of the cycle meets the .002 target simultaneously? How
+much also beats both simpler forecasts and survives every date
+deletion? Even grant separate early and late steps in [0,.10] chosen
+with the answers in hand for each panel and offset. Bound whether
+any shared offset could clear the target and both simpler controls.
+These are necessary conditions only. No offset will be selected.
+Check offsets 0 and 1 against the original scorer and independently
+recount fractional cases. Offsets share observations. They supply
+neither new trials nor a new verdict on the original grid.
+
+Run `python -I experiments/lull-timing/origins.py DATA` using the
+same S19A and S06 files. Preserve the original results and stop
+when the clock question is settled or the evidence runs out.
