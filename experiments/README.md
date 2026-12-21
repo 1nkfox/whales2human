@@ -4229,3 +4229,19 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Two buzz marks
+
+[T01 plan](double-buzz-plan.md) · [Results](../theories/failed/double-buzz.md).
+Use Python 3.8+ with the standard library and the checksum-verified
+[S23 file](../SOURCES.md#s23-norway-sonar-states). No manual assignments.
+
+```sh
+D=$(mktemp -d)
+curl -fLsS https://zenodo.org/records/5014421/files/spermwhale_sonar_state_series.csv -o "$D/s23.csv"
+python3 -I experiments/double_buzz.py "$D/s23.csv"
+```
+
+Expect 19 improvements in 36, MAE 11.74872 vs 11.48978 m.
+Each triple lists the recipient row followed by donors in tag order,
+counting the header as one. Negative gains identify all 17 misses.
