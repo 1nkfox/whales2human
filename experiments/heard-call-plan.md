@@ -42,19 +42,23 @@ an independent replication.
   block quiet periods. Its first click on the wearer's own tag is time zero *s*. The
   sound reached the tag on the animal, so no travel time is needed. We
   cannot show that the whale attended to it. A wrong credit can remain.
-- **Cue.** No marked coda from any voice overlaps [*s*−5, *s*), and no marked
+- **Cue.** No marked coda from any voice overlaps [*s*−3, *s*), and no marked
   wearer coda starts in [*s*, *s*+8]. The second rule keeps the wearer's own
   calling out of the movement. It looks ahead, so this is a test of
   association after the call, and the same rule applies to every comparison
   moment. Later codas from other whales may follow. Going forward in time,
   keep cues whose windows [*s*−5, *s*+8] do not overlap.
-- **Comparison moments.** Steps of 13 s from *s*, within 600 s on the same
-  tag, nearest first, at most eight per cue. No marked coda overlaps
-  [*t*−5, *t*+8]. Depth is within the larger of 5 m and 25%. The vertical
+- **Comparison moments.** Whole seconds away from *s*, 13 to 600 s, on the same
+  tag, nearest first and earlier before later. No marked coda overlaps
+  [*t*−3, *t*+8]. Depth is within the larger of 5 m and 25%. The vertical
   direction over the previous 5 s is the same (faster than 0.3 m/s down, up,
-  or neither). No window is used twice or overlaps a cue. Keep cues with at
-  least three. An unmarked coda at a comparison moment weakens the contrast.
-  It cannot create one.
+  or neither). Every moment is at least 13 s from every cue and every other
+  comparison moment, so no movement is used twice. Cues take one moment each
+  in turn, in time order, for eight rounds. Keep cues with at least two. An
+  unmarked coda at a comparison moment weakens the contrast. It cannot create
+  one.
+- **Clock.** The sample at time *t* is number floor(10*t*), counting from zero.
+  A coda ends at its start plus its gaps, of which the table lists at most 40.
 - **Coverage.** Finite sensors over [−13, +8] s. Stop 30 s before the release
   times used in [W02](dive.py). Resample 12.5 Hz files to 10 Hz.
 
@@ -100,8 +104,9 @@ pretend calls, starting 0 to 3 s after time zero:
 - a change of **vigour** for 3 s, multiplying acceleration changes by 1.5, 2 or 3,
 - one extra **tail stroke**, a pitch cycle of 5 s and 3, 6 or 10°.
 
-Report how often the test detects each one at the 5% level when all, half or a
-quarter of the calls are answered, with 400 simulated studies each. Check that
+Report how often the test detects each one at the 5% level when half of the
+calls are answered, and the smallest share, in steps of 10%, detected in at
+least 80% of 400 simulated studies. Check that
 it raises a false alarm in about 5% of studies with nothing planted.
 **Reference responses** are a 30° turn and a doubled vigour, in half of calls.
 These numbers are committed before the real calls are scored.
@@ -117,7 +122,7 @@ These numbers are committed before the real calls are scored.
   least 80% of simulated studies.
 - **Inconclusive** otherwise.
 
-Also report, without a vote: codas after only 3 s of quiet, the seven
+Also report, without a vote: only codas after 5 s of quiet, the seven
 development dates and the later dates separately, each date left out, and the
 wearer's own codas as a comparison with a call that surely goes with
 behaviour. A second implementation written from this page checks the count.
@@ -136,3 +141,41 @@ aligning any call with movement. By then we had only read the field names and
 value ranges of one file, 061a, which has no codas in the table. It asks the same question, needs no penalty or
 training split, and shows directly which measure leads. We also required an
 explicit non-wearer credit, which removes 133b as a listener.
+
+While checking the orientation convention, we rotated each file's magnetic
+field into fixed axes. It pointed one way in most files (mean resultant .99 or
+more) but not in 106b, 114b, 119b and 134a (.76 to .95). Their headings are
+unreliable. That can hide a turn but cannot tie one to a call. We keep them,
+because pitch, depth and vigour do not use the compass, and add a check
+without them that has no vote.
+
+A first calibration required 5 s of quiet and searched for comparison moments
+in 13 s steps, first come, first served. It kept 67 calls and caught the
+doubled vigour in 77% of studies. We compared rules on counts and planted
+responses alone. On the seven development dates, 3 s of quiet with at least two
+comparisons found by taking turns did best or tied (97 calls, 100% and 81% for
+the two references). We froze that rule for all dates.
+
+## Sensitivity, committed before scoring
+
+131 calls qualify, from 20 tags on 14 dates, with 603 comparison moments. Of
+2,353 non-wearer codas on tags with movement, 1,468 followed another coda
+within 3 s, 277 were followed by a wearer coda within 8 s, 287 overlapped an
+earlier cue, 183 had too few comparisons and 7 lacked movement. With nothing
+planted the test raised a false alarm in 4.8% of 9,999 draws.
+
+| Planted response | Detected when half of calls are answered | Smallest share detected in 80% of studies |
+| --- | ---: | ---: |
+| Turn 10° | 49.0% | 70% |
+| Turn 20° | 99.3% | 40% |
+| **Turn 30°** | **99.8%** | 30% |
+| Turn 45° | 100% | 30% |
+| Vigour × 1.5 | 45.8% | 70% |
+| **Vigour × 2** | **90.2%** | 50% |
+| Vigour × 3 | 100% | 40% |
+| Tail stroke 3° | 37.5% | 80% |
+| Tail stroke 6° | 89.0% | 50% |
+| Tail stroke 10° | 99.8% | 40% |
+
+Both references pass 80%, so a *p* above .05 retires the prediction. The test
+is blind to answers given by fewer than about a third of listeners.
