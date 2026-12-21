@@ -147,6 +147,14 @@ def load_sha256_map(path: Path) -> dict[str, str]:
     return out
 
 
+def resolve_expected_sha(sp: FileSpec, sha_map: dict[str, str] | None) -> str | None:
+    if sha_map is None:
+        return sp.sha256
+    if sp.filename not in sha_map:
+        raise ValueError(f"Missing SHA-256 entry for {sp.filename} in provided checksum file")
+    return sha_map[sp.filename]
+
+
 def load_flac_4ch(path: Path, expected_sha: str | None = None) -> np.ndarray:
     if not path.is_file():
         raise FileNotFoundError(f"Missing audio file: {path}")
@@ -1319,7 +1327,7 @@ def process_file_set(
 
     for sp in specs:
         fpath = audio_dir / sp.filename
-        exp_sha = sha_map.get(sp.filename) if sha_map is not None else sp.sha256
+        exp_sha = resolve_expected_sha(sp, sha_map)
         x_raw = load_flac_4ch(fpath, expected_sha=exp_sha)
         dur_s = len(x_raw) / FS
         p_floor = quiet_floor_psd(x_raw[:, 0])
@@ -1645,12 +1653,21 @@ def run_selftest() -> int:
         "dur_s": 539.0, "c_mps": c_mps, "depth_m": depth_m, "whales": [wa_null, wb_null],
     }], k_shifts=199)
 
+    # 7. Boundary safety check: missing entry in --sha256 map must raise ValueError loudly
+    try:
+        resolve_expected_sha(HOLDOUT_MANIFEST[0], {})
+        raise AssertionError("Expected ValueError on missing SHA-256 entry")
+    except ValueError:
+        pass
+    assert resolve_expected_sha(HOLDOUT_MANIFEST[0], {HOLDOUT_MANIFEST[0].filename: "deadbeef"}) == "deadbeef"
+
     print(f"  1. 6-DOF calib    : L_eff={cal['L_eff_m']*100:.2f}cm (true 49.00cm), CV={cal['rob_cv_pct']:.2f}%, angles={cal['angles_deg']}, pass={cal['passed']}")
     print(f"  2. 3D DOA & LM    : whaleA_err={doa_err_a:.2f}deg | whaleB LM n={len(wb_rec['lm']['z'])} z={lm_z_med:.1f}m (true {z_b_true:.0f}m) el_err={lm_err_med:.2f}deg")
     print(f"  3. Species & MP   : clusters={len(clusters)} counts={dict(cls_counts)} (expect SW=2, MINKE=1, HF_DELPH=1)")
     print(f"  4. Audio placebos : real_3d={len(phys)} | +1.037s_1ch={len(s1_phys)} | multi_ch={len(mu_phys)}")
     print(f"  5. Planted cue    : n_events={len(evs)} types={[e['ctype'] for e in evs]} | resid={mean_resid:+.2f} deg/min | pre_cue={mean_pre:+.2f} deg/min")
     print(f"  6. #244 null test : constant +2.5 deg/min turn -> shift-adj delta={res_244['delta_hat_deg_per_min']:+.3f} deg/min (p_shift={res_244['p_shift_2sided']:.3f})")
+    print("  7. SHA-256 guard  : missing checksum entry raises ValueError loudly (pass=True)")
 
     assert cal["passed"] and abs(cal["L_eff_m"] - L_true) <= 0.015
     assert doa_err_a < 1.0
@@ -1659,7 +1676,7 @@ def run_selftest() -> int:
     assert len(s1_phys) <= 0.01 * len(phys) and len(mu_phys) == 0
     assert len(evs) >= 2 and mean_resid > 1.0 and abs(mean_pre) < 0.5
     assert abs(res_244["delta_hat_deg_per_min"]) < 0.25 and res_244["p_shift_2sided"] > 0.10
-    print("=== SELFTEST PASSED ALL 6 PIPELINE & #244 LOCKS ===", flush=True)
+    print("=== SELFTEST PASSED ALL 7 PIPELINE, #244 & SHA-256 LOCKS ===", flush=True)
     return 0
 
 
