@@ -1,0 +1,98 @@
+# Can four clicks mark sex and help predict another whale's fourth click?
+
+@Waland2 with OpenAI Codex · 21 December 2026 · exploratory
+
+Whales might coordinate more closely within sex. Test whether relative
+timing in a single opening identifies the caller's sex in a different
+family. At the third click of a second whale B, follow A's timing only
+if A's opening resembles the template for B's sex. Expect a smaller
+fourth-click timing error. B may simply keep its own beat or share a coda
+type with A. Age, identity or family could explain any sex distinction.
+
+I read [T02](../theories/current/shared-rhythm.md), [T-88](../theories/failed/third-click.md),
+[#486](https://github.com/DenisSergeevitch/whales2human/pull/486),
+[#535](https://github.com/DenisSergeevitch/whales2human/pull/535)
+and [#605](https://github.com/DenisSergeevitch/whales2human/pull/605).
+I saw their examples and results including five-click ranks, weak
+2010 audio support, the field roster, headers and counts by ID, date and
+file. No scores for this rule yet. Reused observations, no blind
+replication. Codex chose the question and will implement and recount it.
+
+## A template learned in 2005
+
+Use [S01](../SOURCES.md#s01-dominica-dialogues) DominicaCodas keys
+1–4930. Roster from [Gero](../SOURCES.md#s27g-gero-thesis) pp. 24,
+27, 44 and 79–84, [Konrad](https://dal.scholaris.ca/handle/10222/73515)
+pp. 58 and 70, and [#196](https://github.com/DenisSergeevitch/whales2human/pull/196).
+F adult females 5130, 5560, 5561, 5563, 5722 and young males 5703,
+5727. U adult females 5151, 5562, young female 6058 and young male
+6035. Keep calf and juvenile together. Exclude pooled and unknown IDs.
+Remove both credits for different roster IDs on one date with the same
+count ≥4 and all gaps within 2 ms. Take the first three gaps, each
+≥15 ms, independent of final length or type.
+
+1. Train only on F in 2005. Divide three gaps by their sum. Average
+   vectors within each whale then equally over whales per sex. Label
+   by nearer Euclidean centroid, ties female. Compare the same rule
+   using the span alone. Score U, then later F separately (repeat
+   animals). Average correct fractions per whale within sex then over
+   the two sexes. Show within-recording and young-only comparisons,
+   each date deletion and all training and U sex allocations retaining
+   male counts per family. Repeat holding stage fixed.
+2. With all four U whales and ≥5 openings each, balanced accuracy ≤.50
+   retires this marker, ≥.70 beating span with an inclusive reallocation
+   tail ≤.05 and positive skill after each scorable date deletion is a
+   candidate. Otherwise inconclusive. One young male versus one young
+   female cannot isolate sex. No general sex inference without several
+   stage-matched contrasts across units.
+
+## Predict the next click, even if the marker fails
+
+Use 2010 F and U fragments (keys 2, 3, 9 of the
+[#486 index](https://github.com/yes-i-like-pina-coladas/whales2human/blob/db6f6ccd6aca41b9cab3af1b58c680afaa74e66e/experiments/borrow-links.csv)).
+Check recordings and intervals with [S82R](../SOURCES.md#s82r-recording-identifiers)
+and fragment clocks and peaks with [S07](../SOURCES.md#s07-wham-clips).
+Then separately test the unchanged forecast on the six S01 development
+dates with a known recipient in [S196T](../SOURCES.md#s196t-tag-inventory).
+Use 114b, 119b, 061b, 078c, 085a, 090a respectively. Tweak (078c) is
+male, all others female. Use one view per date. Require wearer B and
+nonwearer A in one REC, check [S19A](../SOURCES.md#s19a-retagged-deployment)
+focal flags and ID, apply W02's 30 s release buffer and reject disputed
+wearers across same-day tags. Also check marker accuracy on the selected
+wearers. A's sex is unknown here. Keep these checks separate. No F04 dates.
+
+* Use the immediately preceding start A within 2 s of B in one fragment
+  or REC. Different assigned sources, no onset ties. A4 must arrive
+  ≥100 ms before B3. Require B's first two gaps ≥15 ms. Reject competing
+  marks within 2 ms of the seven input clicks using marks through B3.
+  Count anonymous starts as blockers. One forecast per B3, conditional
+  on assignment and a marked B4. Count missing outcomes separately.
+* H is median gap three of the 15 nearest 2005 openings by summed
+  absolute differences from B's first two gaps (ties by key). If B has
+  a previous fourth click before A1 within the same fragment or REC
+  and its start is within 30 s before A1, put 25% weight on that most
+  recent third gap and 75% on the median. Use only clean openings.
+* Scale A's third gap by the ratio of B's to A's first-to-third
+  span to give C. Predict H + .25(C − H) if A's predicted sex matches
+  B, otherwise H. Compare H, always update, opposite gate, span gate,
+  repeat B's last gap, and where known, gate on actual sex or stage.
+  No later clicks, eventual duration or learned test-day parameters as
+  predictors. Assignment and clip linkage are retrospective, using
+  eventual length. No inference from missing calls.
+* Mean absolute miss in ms within date then equal dates. With ≥20
+  cases over ≥2 dates and both gate states present, nonpositive gain
+  against H or always retires the forecast in that panel. A candidate
+  needs ≥2 ms saved over both, superiority to opposite, span and repeat,
+  gains after each date deletion and upper tail ≤.05 for saving over H
+  rotating whole A cues within date and caller (local role on tags),
+  ordered by fragment or REC then onset, 9,999 draws, seed 682, add one.
+  Otherwise inconclusive. Report counts, misses, omissions by recipient,
+  competition at B4, A4 ≥100 ms before B1, and the best weight in [0,1]
+  in hindsight. Check how often the gate agrees with actual sex.
+* Freeze implementation before U and 2010, then before tags. Run
+  `python3 -I experiments/rhythm_sex.py "$D" --details` for training,
+  add `--historical`, then `--tags`. Pin S01 7228c8e, S82R 3c0fe9d,
+  S07 a2e5d6d, S19A aab40e2 and the index db6f6cc. Recount from
+  source rows separately. Travel time, echoes, motion, earlier decisions
+  and shared activity remain unknown. Seek new localized encounters
+  with age-matched individuals of both sexes before inferring a response.
