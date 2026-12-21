@@ -38,9 +38,10 @@ class Call:
     day: str
     who: int  # negative local role for nonwearers on tags, zero for unknown historical
     gaps: tuple
-    rec: str = ""
+    rec: str | int = ""
     t: int = 0
     ok: bool = True
+    pulse: float | None = None
 
     @property
     def times(self):
@@ -54,8 +55,11 @@ def ns(x):
     return round(float(x)*1e9)
 
 
-def gaps(row):
-    return tuple(ns(row[f"ICI{i}"]) for i in range(1, min(29, int(row["nClicks"]))))
+def gaps(row, limit=None):
+    stop = int(row["nClicks"])
+    if limit is not None:
+        stop = min(stop, limit+1)
+    return tuple(ns(row[f"ICI{i}"]) for i in range(1, stop))
 
 
 def disputes(calls):
@@ -114,7 +118,7 @@ def vote(centres, g):
 def accuracy(calls, centres, male=MALE):
     rates = {i: fmean(vote(centres, c.gaps) == (i in male) for c in block)
              for i, block in group(calls, lambda c: c.who).items()}
-    if not rates.keys() & male or not rates.keys() - male:
+    if not (rates.keys() & male) or not (rates.keys() - male):
         return None
     return fmean(fmean(v for i, v in rates.items() if (i in male) == m) for m in [False, True])
 
@@ -146,7 +150,7 @@ def marker(label, source, train, details):
         print("best U balanced, cutoff", max(
             (sum(((s > cut) == (i in MALE)) / (2*rates[i]*(1 if i in MALE else 3))
                  for s, i in scores), cut) for cut in [-1] + [s for s, _ in scores]))
-        for i in (5151, 6058, 6035, 5562):
+        for i in sorted(U):
             print("U daily male votes / calls", i, [(k, sum(vote(rhythm, c.gaps) for c in v), len(v))
                   for k, v in sorted(group([c for c in calls if c.who == i], lambda c: c.day).items())])
         for stage in (False, True):
@@ -209,7 +213,7 @@ def baseline(train, b, recent):
 
 
 def trials(sample, train, tags):
-    counts = Counter()
+    counts = Counter(unknown=0)
     out = []
     for rec, seq in group(sample, lambda c: c.rec).items():
         starts = Counter(c.t for c in seq)
@@ -286,7 +290,7 @@ def report(seq, train, details):
         return
     rhythm, span = fit(train), fit(train, span=True)
     predictions = {r: r.forecasts(rhythm, span) for r in seq}
-    print("history repeat all rhythm opposite span", "sex stage" if seq[0].a.who > 0 else "")
+    print("n matches history repeat all rhythm opposite span" + (" sex stage" if seq[0].a.who > 0 else ""))
 
     def summary(label, subset):
         if subset:
@@ -296,6 +300,7 @@ def report(seq, train, details):
                   *(f"{x:.6f}" for x in errors))
 
     summary("total", seq)
+    print("scored fragments or REC, B IDs", len({r.b.rec for r in seq}), len({r.b.who for r in seq}))
     for day, part in sorted(group(seq, lambda r: r.b.day).items()):
         summary(day, part)
         summary("omit "+day, [r for r in seq if r.b.day != day])
@@ -345,7 +350,8 @@ def tag_sample(d):
     lookup = group((r for r in ref if r["Tag"][2:] in TAGS), lambda r: r["Tag"])
     # Different tags get different temporary IDs only for the duplicate screen.
     code = {t[:3]: day for t, (day, *_) in TAGS.items()}
-    worn = [Call(k, code[r["REC"][2:5]], r["REC"][:6], gaps(r))
+    ids = {tag: j for j, tag in enumerate(sorted({r["REC"][:6] for r in s}), 1)}
+    worn = [Call(k, code[r["REC"][2:5]], ids[r["REC"][:6]], gaps(r))
             for k, r in enumerate(s, 2) if r["REC"][2:5] in code and r["Whale"] == "1"]
     bad = disputes(worn)
     out, rejected = [], Counter()
@@ -359,7 +365,7 @@ def tag_sample(d):
         c = Call(k, day, i if role == 1 else -role, gaps(r), rec, ns(r["TsTo"]))
         n = 2 if role == 1 else 3  # through B3 or A4
         same = [a for a in lookup[rec[:6]] if abs(ns(a["TsTo"])-c.t) <= MS
-                and len(gaps(a)) >= n and all(abs(x-y) <= MS for x, y in zip(gaps(a), c.gaps[:n]))]
+                and int(a["nClicks"]) > n and all(abs(x-y) <= MS for x, y in zip(gaps(a, n), c.gaps))]
         why = None
         if k in bad:
             why = "double"
@@ -371,6 +377,10 @@ def tag_sample(d):
             why = "link"
         else:
             a = same[0]
+            pulse = [float(a[f"IPI{j}"] or 0) for j in (1, 2, 3)]
+            valid = [x for x in pulse if 1 <= x <= 6]
+            if len(valid) >= 2:
+                c = replace(c, pulse=median(valid))
             if (float(a["Focal"]) != (role == 1) or int(a["IDN"]) != (i if role == 1 else 0)
                     or (role == 1 and a["Name"] != name) or (int(a["Whale"]) == 1) != (role == 1)
                     or datetime.strptime(a["Date"].replace("מרץ", "03"), "%d-%m-%Y").date().isoformat() != day):
@@ -382,7 +392,7 @@ def tag_sample(d):
     possible = set()
     for c in out:
         if c.ok and c.who > 0 and any(
-                x.day == c.day and x.who != c.rec[:6] and len(x.gaps) >= 2
+                x.day == c.day and x.who != ids[c.rec[:6]] and len(x.gaps) >= 2
                 and all(abs(u-v) <= 2*MS for u, v in zip(c.gaps[:2], x.gaps)) for x in worn):
             possible.add(c.key)
     return out, possible
@@ -441,6 +451,22 @@ def challenge(turns, train, sample, possible):
         if seq:
             print(label, len(seq), "H, rhythm", average(seq, lambda r: abs(r.h-r.y)), average(seq, loss))
 
+    strict, reason = [], Counter()
+    for r in turns:
+        past = [c.pulse for c in sample if c.ok and c.who == r.b.who and c.day == r.b.day
+                and c.pulse is not None and c.times[2] < r.a.t]
+        if len(past) < 10:
+            reason["history"] += 1
+        elif r.b.pulse is None or r.a.pulse is None:
+            reason["missing"] += 1
+        elif abs(r.b.pulse-median(past)) > .10+1e-10:
+            reason["B outside"] += 1
+        elif abs(r.a.pulse-median(past)) <= .10+1e-10:
+            reason["A inside"] += 1
+        else:
+            strict.append(r)
+    print("pulse exclusions and retained", dict(reason), dict(Counter(r.b.day for r in strict)))
+    compare("pulse", strict)
     compare("impute A3-to-A4", turns, True)
     compare("prefix clear", [r for r in turns if r.b.key not in possible])
     compare("no echo-like pair", [r for r in turns if any(
@@ -449,18 +475,20 @@ def challenge(turns, train, sample, possible):
     compare("all REC clear", [r for r in turns if not any(
         c.key != r.b.key and abs(t-r.b.times[3]) <= 2*MS for c in marks[r.b.day] for t in c.times)])
 
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root", type=Path)
-    p.add_argument("--historical", action="store_true")
-    p.add_argument("--context", action="store_true")
-    p.add_argument("--tags", action="store_true")
-    p.add_argument("--details", action="store_true")
+    p.add_argument("--historical", action="store_true", help="score U, later F and indexed 2010 fragments")
+    p.add_argument("--context", action="store_true", help="include tags and movement controls (SciPy)")
+    p.add_argument("--tags", action="store_true", help="score six selected deployments")
+    p.add_argument("--details", action="store_true", help="emit each vote, forecast and miss")
     args = p.parse_args()
     hist = catalogue(args.root, args.historical)
     early = [c for c in hist.values() if c.ok and c.day.startswith("2005") and c.who in F]
     train = [c for c in early if c.usable()]
-    print("centroids female/male", fit(train), fit(train, span=True))
+    rhythm = fit(train)
+    print("centroids female/male", rhythm, fit(train, span=True))
     marker("fit", early, train, args.details)
     if args.historical:
         late = [c for c in hist.values() if c.ok and not c.day.startswith("2005")]
@@ -471,7 +499,7 @@ def main():
         for i in sorted({c.who for c in train}):
             altered = fit([c for c in train if c.who != i])
             print("omit training whale", i, "U accuracy, decisions changed", accuracy(check, altered),
-                  sum(r.same(r.a, altered) != r.same(r.a, fit(train)) for r in turns))
+                  sum(r.same(r.a, altered) != r.same(r.a, rhythm) for r in turns))
     if args.tags or args.context:
         sample, possible = tag_sample(args.root)
         marker("wearer", [c for c in sample if c.ok and c.who > 0], train, args.details)

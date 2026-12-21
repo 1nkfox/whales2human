@@ -83,6 +83,7 @@ def clock(d, mapping, data):
         with wave.open(str(path)) as f:
             blocks[block][-number] = f.getframerate(), f.getnchannels(), f.readframes(f.getnframes())
     times, peaks = {}, {}
+    durations = Counter()
     for block, pieces in blocks.items():
         assert len({data[k][:2] for k in pieces if k > 0}) == 1
         (rate, ch), = {(r, c) for r, c, _ in pieces.values()}
@@ -108,15 +109,25 @@ def clock(d, mapping, data):
             if k < 0:
                 continue
             times[k] = round((p-min(pos.values()))*1e9/rate)
-            raw = np.frombuffer(pieces[k][2], "<i2")[::ch].astype(int)
-            dx = np.abs(np.diff(raw, prepend=raw[0]))
+            raw = np.frombuffer(pieces[k][2], "<i2").reshape(-1, ch).astype(int)
+            assert ch == 2
+            target = (1+sum(data[k][3])/1e9)*rate
+            durations[abs(len(raw)-target) <= 1] += 1
+            dx = np.abs(np.diff(raw, axis=0, prepend=raw[:1]))
             peaks[k] = []
             for t in np.cumsum([500_000_000] + data[k][3][:3]):
-                def peak(z):
-                    return dx[((z-2_000_000)*rate+999_999_999)//10**9:
-                              (z+2_000_000)*rate//10**9+1].max()
-                noise = sorted(peak(t+j*15_000_000) for j in range(-10, 11) if j)
-                peaks[k].append(peak(t) > max(noise[-2], 3*median(noise)))
+                windows = []
+                for j in range(-10, 11):
+                    z = t + j*15_000_000
+                    left = ((z-2_000_000)*rate+999_999_999)//10**9
+                    right = (z+2_000_000)*rate//10**9+1
+                    windows.append(dx[left:right].max(axis=0))
+                # Evaluate every position against the other 20, including the nominal centre.
+                scores = np.array(windows)
+                other = np.array([np.delete(scores, j, axis=0) for j in range(21)])
+                peaks[k].append((scores > np.sort(other, axis=1)[:, -2]) &
+                                (scores > 3*np.median(other, axis=1)))
+    print("duration within one sample", dict(durations))
     expected = {int(r["uid"]): int(r["relative_ns"]) for r in read(d / "borrow-links.csv")
                 if int(r["uid"]) in mapping}
     for block in blocks.values():
@@ -252,7 +263,7 @@ def recount(data, ok, expected, predict, tagged):
 def verify(data, pairs, cases, predict, history, peaks=None):
     assert set(pairs) == set(cases), set(pairs) ^ set(cases)
     results = defaultdict(list)
-    support = Counter()
+    support = defaultdict(list)
     for (a, b), prior in pairs.items():
         row = cases[a, b]
         day, _, u, x = data[a]
@@ -268,10 +279,7 @@ def verify(data, pairs, cases, predict, history, peaks=None):
         estimates = [h, y[1]/1e6, p, p if match else h, h if match else p, p if s == (v in M) else h]
         if peaks is not None:
             estimates.extend(p if (u in g) == (v in g) else h for g in (M, JUNIOR))
-            signals = peaks[a] + peaks[b]
-            support[day, "inputs"] += int(all(signals[:7]))
-            support[day, "all"] += int(all(signals))
-            support[day, "marks"] += sum(map(int, signals))
+            support[day].append(peaks[a]+peaks[b])
         obs = y[2]/1e6
         errors = [abs(z-obs) for z in estimates]
         np.testing.assert_allclose([obs, *estimates, *errors], list(map(float, row[11:])), rtol=0, atol=6e-9)
@@ -279,7 +287,12 @@ def verify(data, pairs, cases, predict, history, peaks=None):
     print("dates", {k: len(v) for k, v in results.items()}, "losses and oracle",
           np.mean([np.mean(v, axis=0) for v in results.values()], axis=0))
     if peaks is not None:
-        print("audio support", dict(support))
+        for day, block in support.items():
+            hits = np.array(block)
+            print(day, "supported marks by channel", hits[:, :, 10].sum(axis=(0, 1)),
+                  "mean displaced", np.delete(hits, 10, axis=2).sum(axis=(0, 1, 2))/20,
+                  "all inputs", hits[:, :7, 10].all(axis=1).sum(axis=0),
+                  "all marks", hits[:, :, 10].all(axis=1).sum(axis=0))
 
 
 def main():
