@@ -112,8 +112,8 @@ by chance, so a change of about four points is needed.
 Scored once from commit `8a23345a`. **None of the three predictions held.** Timing
 scored 0.34 (*p* .157), pace 0.08 (*p* .396) and pauses 0.46 (*p* .092, 27.8% against 25.8%).
 
-Looking for coordination the score could miss, we asked afterwards if the listener's clicks gather at one position in the partner's rhythm. They did, 4.75 against at most
-1.35 at wrong clocks. **It was an error in the data.** For about 5 minutes on
+Looking for coordination the score could miss, we asked afterwards if the listener's clicks gather at one position in the partner's rhythm. They did, 4.44 against at most
+0.90 at wrong clocks (corrected after the second run, first given as 4.75 and 1.35 from an earlier version of the check). **It was an error in the data.** For about 5 minutes on
 119a/b and 7 on 090a/b the lists of both tags hold the same clicks, one for one and to
 3 ms, at the true clock only. One whale's clicks were written down for both.
 

@@ -1,0 +1,62 @@
+# Does one whale's click change when the other clicks next?
+
+**No, not by an amount we could see.** A foraging sperm whale clicks about twice a second, for hours. We took pairs of tagged whales that were, at least at times, close enough to hear each other. If a listener shifted each next click by as little as 3 thousandths of a second to fit the other's rhythm, this test would have found it. It found no such shift, on 95 hours of paired recording from eight dates. Changes of pace and pauses did not follow the other whale either.
+
+**On the way we almost reported a false discovery.** The listener's clicks seemed to lock onto the partner's rhythm, far beyond chance. In those minutes the data file lists *the same clicks for both whales*. Without them it is within chance.
+
+2026-12-21 · retired · @lazarevtill with Claude Code (Claude Opus 5.5) · [T-429](https://github.com/DenisSergeevitch/whales2human/pull/429) · [plan](../../experiments/next-click-plan.md) · [replay](../../experiments/README.md#next-click) · source [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
+
+## The test
+
+Click times of the tag wearers come from a published table. Two tags of one day give a pair, and each whale is listener and partner in turn. At each listener click we know where it falls in the partner's rhythm and how long the listener's last gap was. We ask if that position says anything about the **next** gap. The comparison is the same pair with the partner's clock wrong by 2 to 20 minutes. That keeps both rhythms and the dive and breaks only the moment.
+
+Every rule was public before its score ([first run](https://github.com/lazarevtill/whales2human/commit/8a23345a), [second run](https://github.com/lazarevtill/whales2human/commit/d0ddad1c)), and set up on wrong clocks only.
+
+## Result
+
+| Does the partner's clicking predict the listener's … | True clock | Wrong clocks | Score (limit) | *p*, eight dates | *p*, four new dates | Verdict |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 1. next gap (timing) | 1.54 | 1.47 ± 0.15 | 0.08 (0.52) | .35 | .58 | Failed |
+| 2. change of pace 10 s later | *r* −.000 | .000 ± .009 | 0.01 (0.51) | .47 | .64 | Failed |
+| 3. pause within 15 s | 27.9% | 27.0% ± 1.0% | 0.21 (0.59) | .18 | .32 | Failed |
+| 4. position in the rhythm | 13.6 | 12.1 ± 1.2 | 0.32 (0.64) | .24 | .55 | Failed |
+| 5. pace at the same moment | *r* .064 | .016 ± .020 | 0.73 (0.52) | .005 | .005 | Failed. *p* .35 without 2 March 2015 |
+| 6. pace, beyond 60 s either way | .009 | −.001 ± .011 | 0.26 (0.58) | .18 | .04 | Failed |
+
+The score averages dates equally, in standard deviations of each pair's own wrong clocks. The limit is their 99th percentile.
+
+**How small an effect would show?** We planted one in the real clicks. A steady shift of 3 ms, about 0.6% of a gap, scored 0.95 to 1.78 in eight tries and beat every wrong clock each time. The real score is 0.08. A shift of 2 ms was found in half of the tries and 1 ms never. For pauses, about three points would show.
+
+## The false discovery
+
+The first run scored only predictions 1 to 3, on four dates. All failed. We then looked for coordination it could have missed and asked if the listener's clicks gather at one position in the partner's rhythm. They did, by about ten standard deviations of the wrong clocks (score 4.44, wrong clocks at most 0.90).
+
+The plan had named the strongest rival, a partner's click written down as the wearer's own. That was it. For about 5 minutes on 119a/b and 7 on 090a/b **every click in one list is also in the other**, at one fixed delay to within 3 ms. At wrong clocks no minute shares more than a fifth. Whoever or whatever marked the clicks probably took one whale for the other while they were close together. We found such stretches on **all eight** dates, 12 s to 8 minutes long in total and 29 minutes in Norway, and left out 30 s around each.
+
+This matters for anyone who compares two tags with this file.
+
+## A clock that is 11 seconds off
+
+Identical runs of clicks also fix the clocks between tags. For 119a/b and 090a/b they agree with the shared codas in the [coda table](../../SOURCES.md#s19a-retagged-deployment) to 0.1 s. For **091a/b they do not**. The clicks give 2011.47 s five times, the codas 2000.20 s during the same minutes, and the tag start times printed in the table 2010 s. An earlier [plan](../../experiments/lead-runs/PLAN.md) had noticed that the last two disagree. So the coda times of one of these tags are probably about 11.3 s off its sensor clock. We cannot tell which, and have not ruled out an error in the click file.
+
+Any test that joins coda times with movement on 1 April 2015 should be repeated without that date. We did so for ours. Both [stillness](../current/stillness.md) and [heard call](../current/heard-call.md) keep their verdicts.
+
+## Trying to break the null
+
+- **Recount.** A second agent wrote its own code from the plan, without seeing ours or our scores. It got the same three failures in the first run and the same six in the second. Its scores differ a little because the plan left some details open. In the second run they are timing 0.04 (*p* .41), position 0.44 (.18), pace change −0.19 (.77), pauses 0.27 (.17), pace 0.75 (.05) and pace beyond 60 s 0.32 (.10). It also confirmed the shared clicks and the clocks. Other margins, a looser filter and other sums changed no verdict.
+- **Where prediction 5 came from.** That agent proposed it after seeing pace agree at *r* = .20 on the first four dates, and has withdrawn it. Most of that was the shared clicks. Without them *r* falls from .46 to .11 on 091, from .18 to −.02 on 090 and from .10 to −.08 on 119, and the four dates together score −0.12.
+- **Position is the least clean null.** It leans upward on seven of the eight dates and is far below chance on the Norway one (−2.05). Without Norway *p* is .055. The recount finds the four old dates alone high in every reading (*p* .005 to .02) and the four new ones in none (*p* .42 to .89). In most readings clocks wrong by only 10 to 110 s score as high, which points to a similar pace over minutes. In one reading, with the same moments left out at every clock, only 4 of 22 do, and *p* is .06. So we cannot exclude a weak preference. It did not pass, and the next gap did not follow it.
+- **Other shapes.** Two preferred positions instead of one: *p* .10 for timing and .37 for position. Only the strongest 2% of minutes: *p* .84 and .34. These were chosen after the score, on 72 wrong clocks.
+- **One date stands out.** On 2 March 2015 the pace of 061b and 061c agrees (*r* .30), also at equal depth (.27). It fades to .14 at a clock error of 2 minutes and to zero at 4. It is one encounter out of eight, and shared prey could do it.
+
+## What this does not show
+
+- **Not that they do not hear each other.** If the clicks were marked from each tag's own audio, the shared ones show that the sound arrived at the other tag in those minutes. Whales may listen without shifting a click.
+- **Not every kind of response.** The test cannot see a change of 1 to 2 ms, a skipped click, a response in a few minutes only, or an effect with two preferred positions. The plants showed that.
+- **Not a perfect lock.** Leaving out shared clicks also removes a listener who matches the partner's arrivals almost exactly. In a simulation with a scatter of 2 ms all such clicks were left out, with 4 ms about half, with 10 ms 6%. The minutes left out are probably also those when the whales were closest.
+- **Not free of every shared click.** On the Norway pair ten half minutes still have 20 to 24% of their clicks at one delay. Such a rest favours a false pass, and there was none.
+- **Not about codas.** The file leaves them out. We could not test if a whale stops clicking when it hears a coda. Only 40 to 50 usable codas arrived while the listener was clicking.
+- **Not about starting a dive.** A partner began to click while the listener had been silent for five minutes only 47 times in all pairs, so we did not look at what followed.
+- **Not eight independent samples of the species.** Six dates are from one community off Dominica, five of them used by other tests here. One is from the Azores and one from Norway. We do not know the distances. In the shared stretches on 119 and 090 the delay was within 0.1 s of the clock from codas. In Norway it moved over about 2.5 s, so the whales changed their distance by kilometres.
+
+**What would reopen it.** Audio from two tags on one clock, with each click assigned by its level and angle, and a rule for skipped clicks. The pace match on 2 March 2015 needs a second encounter, and the lean in position needs new dates.

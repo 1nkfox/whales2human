@@ -227,7 +227,7 @@ def main(path, mode, which="first", *names):
     pairs, ear = setup(source, clicks, exact)
     all_measures = measures(pairs, ear, clicks, lags)
     if not exact:
-        all_measures = {k: f for k, f in all_measures.items() if k != "position" and "level" not in k}
+        all_measures = {k: f for k, f in all_measures.items() if k in names or k != "position" and "level" not in k}
     else:
         print("minutes left out around shared clicks:",
               {k: int(beside(np.arange(0, clicks[k][-1], 60.), e[4]).sum()) for k, e in sorted(ear.items())})

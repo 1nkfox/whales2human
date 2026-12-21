@@ -58,6 +58,7 @@ A shared rhythm of moving and calling fits this pattern at least as well as a re
 ## What this does and does not show
 
 - **Not hearing.** A coda on the tag shows that the sound arrived. The one control that could separate hearing from a shared situation, codas marked only on a partner's tag, has too few cases, and a coda not marked on a tag may still have been audible there.
+- **One date may have a wrong clock.** The coda times of 091a or 091b seem to be [11 s off](../failed/next-click.md#a-clock-that-is-11-seconds-off) the sensor clock. [Without that date](../../experiments/without_091.py) prediction 1 gives 45.3% (*p* = .008, 285 calls), prediction 3 42.3% (*p* = .006, 276 calls) and prediction 2 still fails.
 - **Silence is only partly documented.** 972 of the 1,653 matched moments of prediction 1 and 775 of the 1,357 of prediction 3 lie inside a marked excerpt. For the rest the table does not show that anyone checked the audio.
 - **Not a forecast.** The scored calls are those the wearer did not answer within 4 s, which nobody knows at the time of the call. The version without that rule is weaker and was chosen afterwards.
 - **Wrong credits exist.** On three tag pairs, 52 codas are credited to *both* wearers, 37 of them on 119a and 119b. Some "other whale" codas may be the listener's own.
