@@ -37,8 +37,8 @@ LAM = 1.0
 POWER_HR = 2.0
 HR_REFUTE = 1.5
 LAGBINS = ((F(0), F(1, 5)), (F(1, 5), F(1, 2)), (F(1, 2), F(1)))  # [0,.2], (.2,.5], (.5,1]
-CHI2_95 = 3.841458820694124
-Z95 = 1.6448536269514722
+CHI2_95 = 3.8415            # plan literal (was the exact 3.841458820694124 in the first scored run)
+Z95 = 1.6449                # plan literal (was 1.6448536269514722 in the first scored run)
 REASONS = ("focal unknown", "unknown end", "duplicate flag", "own overlap",
            "origin blocked", "no follow-up", "retained")
 EXTRA_HASHES = {
