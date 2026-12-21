@@ -1,10 +1,10 @@
 # Can the 2018 vertical array name callers by position?
 
-[NEW] · [#PR](https://github.com/DenisSergeevitch/whales2human/pull/PR) · @egbred · 2026-12-21 · reanalysis of reused recordings · evidence gap
+[T-750] · [#750](https://github.com/DenisSergeevitch/whales2human/pull/750) · @egbred · 2026-12-21 · reanalysis of reused recordings · evidence gap
 
 **Not with this release. Three evidence gaps, one exploratory signal.**
-[Caller from audio](https://github.com/DenisSergeevitch/whales2human/pull/PR-AUDIT)
-and [two-tag arrival labels](https://github.com/DenisSergeevitch/whales2human/pull/PR-TWOTAG)
+[Caller from audio](https://github.com/DenisSergeevitch/whales2human/pull/748)
+and [two-tag arrival labels](https://github.com/DenisSergeevitch/whales2human/pull/749)
 need caller labels that do not come from loudness or annotators. The
 [S06](../../SOURCES.md#s06-depth-and-posture) v2 vertical array
 (deployment 1, 13 April 2018, 30 five-channel WAVs) was the candidate.
