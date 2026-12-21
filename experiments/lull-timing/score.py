@@ -258,8 +258,7 @@ def rotations(rows, signs, contrast):
         shifts = rng.integers(n, size=(len(null), 1))
         null += signs[idx][(np.arange(n)-shifts) % n] @ contrast[idx]
     tail = np.count_nonzero(null >= signs @ contrast - 1e-12)
-    print("rotatable", movable, "of", len(rows), "tail", tail, "/999",
-          "plus_one", (1+tail)/1000)
+    return movable, tail
 
 
 def ceiling(m):
@@ -310,7 +309,9 @@ def summarize(train, rows, show, phase):
     deletion = (np.sum(gains)-np.array(gains))/(len(gains)-1)
     print("95% paired dates", np.quantile(boot, [.025, .975]),
           "omit", dict(zip(dates, deletion.tolist())))
-    rotations(rows, s, .1*w*(y-p))
+    movable, tail = rotations(rows, s, .1*w*(y-p))
+    print("rotatable", movable, "of", len(rows), "tail", tail, "/999",
+          "plus_one", (1+tail)/1000)
     m = w @ (s*(y-p))
     separate = 0
     for side in (1, -1):

@@ -60,6 +60,14 @@ def changes(root, tags, calls):
     return updates
 
 
+def exact_interval(gains):
+    """Equal probability for every ordered date resample (6**6 here)."""
+    totals = np.array([0.])
+    for _ in gains:
+        totals = (totals[:, None]+gains).ravel()
+    return np.quantile(totals/len(gains), [.025, .975])
+
+
 def metrics(train, rows, tags):
     dates = np.array([r.tag for r in rows])
     w = score.weights(dates)
@@ -82,21 +90,27 @@ def metrics(train, rows, tags):
         if mass:
             best += mass*score.ceiling(sign*(w[mask] @ e[mask])/mass)
     daily = {t: gain[dates == t].mean() for t in tags if t in dates}
-    omit = {t: (sum(daily.values())-daily.get(t, 0))/(len(daily)-(t in daily)) for t in tags}
+    omit = {t: (sum(daily.values())-daily[t])/(len(daily)-1) for t in daily}
+    gains = list(daily.values())
+    boot = np.random.default_rng(931).choice(gains, size=(20_000, len(gains))).mean(axis=1)
+    _, tail = score.rotations(rows, s, .1*w*e)
     early = (s == 1).sum()
     mixed = len(set(dates[s == 1]) & set(dates[s == -1]))
     return dict(n=len(y), early=early, late=len(y)-early, mixed=mixed,
                 history=history, timed=history-w@gain, gain=w@gain,
                 motion=simple, coin=coin, shifted=.1*w@(rotated[rec]*e)-.0025,
-                on_motion=.1*w@(s*(y-motion))-.0025, best=best,
+                on_motion=.1*w@(s*(y-motion))-.0025, best=best, tail=tail,
+                bootstrap=np.quantile(boot, .025), exact=exact_interval(gains)[0],
                 **{"omit_"+t: v for t, v in omit.items()})
 
 
-def report(panel, tags, results, table):
+def report(panel, results, table):
     values = {k: np.empty(END) for k in next(iter(results.values()))}
     edges = [*results, END]
     for a, b in zip(edges, edges[1:]):
         row = results[a]
+        if row.keys() != values.keys():
+            raise ValueError("Scored dates change with the offset")
         if table:
             table.writerow(dict(panel=panel, start_tick=a, stop_tick=b, **row))
         for k, v in row.items():
@@ -109,13 +123,23 @@ def report(panel, tags, results, table):
     target = values["gain"] >= .002
     cheaper = np.minimum(values["motion"], values["coin"])
     beats = values["timed"] < cheaper
-    stable = np.minimum.reduce([values["omit_"+t] for t in tags]) > 0
+    omissions = [v for k, v in values.items() if k.startswith("omit_")]
+    stable = np.minimum.reduce(omissions) > 0
+    # Recover each date's mean saving from its deletion and the full mean.
+    n = len(omissions)
+    daily = [n*values["gain"][1::2].mean()-(n-1)*v[1::2].mean() for v in omissions]
+    print("exact interval on the phase average", exact_interval(daily))
     margin = cheaper - (values["history"]-values["best"])
     possible = (values["best"] >= .002) & (margin > 0)
     print("best margin over simpler controls", margin.max())
+    through_deletion = good & target & beats & stable
+    boot = values["bootstrap"] > 0
+    shift = values["tail"]/999 <= .05
     return dict(support=good, positive=good & (values["gain"] > 0),
                 target=good & target, controls=good & target & beats,
-                stable=good & target & beats & stable, oracle=good & possible)
+                stable=through_deletion, bootstrap=through_deletion & boot,
+                shifts=through_deletion & shift, passed=through_deletion & boot & shift,
+                exact=through_deletion & (values["exact"] > 0) & shift, oracle=good & possible)
 
 
 def main(root, output):
@@ -136,7 +160,7 @@ def main(root, output):
         columns = list(results["dev"][0] | results["later"][0])
         table = csv.DictWriter(output, ["panel", "start_tick", "stop_tick", *columns])
         table.writeheader()
-    dev, later = (report(k, tags, results[k], table) for k, tags in groups.items())
+    dev, later = (report(k, results[k], table) for k in groups)
     print("out of", T, "midpoints and", T, "boundaries, dev / later / both")
     for key in dev:
         print(key, *((x[1::2].sum().item(), x[::2].sum().item())
