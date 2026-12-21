@@ -38,3 +38,32 @@ diagnostic. No tuning, new endpoints or claims from subgroup signs.
   classify why S01 cases are missing in S19A.
 - On reused later dates and sw103a use the frozen rules only. Report
   individual errors and all the same limitations. No model updates.
+
+## Does the repeat comparison itself matter?
+
+Both splits have been scored. The frozen positive forecast failed.
+Allowing an opposite slope improved average error on the main sets
+(+.00607715 development and +.00924464 on used later dates), but
+lost on both stable-prefix sets and on disjoint development triples.
+Of 152 timely next B marks before imposing the decision time, only
+four occurred inside the last interval. Two diagnostic questions
+remain about interpretation. These use the same data throughout.
+
+1. The original model already knows log qX. Adding log(qY/qX)
+   brings in log qY, even if the relationship between the two calls
+   has no special role. Ridge penalties depend on the parameterization.
+   Keep the same seven other covariates, folds, penalties and outcomes.
+   Compare unrestricted models using neither shape, X only, Y only,
+   X and Y separately, and Y plus e. How much does knowing X add
+   **after** Y? Print slopes of e given Y. Verify the linear
+   equivalence of [X,e] and [X,Y] by transforming the training and
+   test design and carrying the original penalty through the change
+   of coordinates. Do not interpret a reparameterization as another
+   source of evidence or require a coefficient to survive as a new test.
+2. A listener could notice a lengthening before the last click.
+   For the four starts during the gap, compare elapsed time since
+   Y's penultimate click to the expected last gap if qY equaled qX.
+   Count strictly past that threshold, then past 1.10 times it,
+   and past the latter by at least 100 ms, using receiver time.
+   Show each line and margin. This checks availability of this
+   timing contrast only. It does not reconstruct emission times.
