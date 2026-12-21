@@ -1,0 +1,71 @@
+"""T-300. Identify the northern dive in Fais et al. Figure 1B by depth only."""
+import hashlib
+import io
+import sys
+from pathlib import Path
+
+import numpy as np
+import pymupdf
+import pyreadr
+from PIL import Image
+
+from .buzz_level import EARLY
+
+PAPER = 'ca55e7c1d76b68893bc0ff7d05c974740c4c616053a6bd8d60f94f00c37584fb'
+
+
+def curve(pdf):
+    with pymupdf.open(pdf) as doc:
+        ref, = doc[3].get_images()
+        a = np.asarray(Image.open(io.BytesIO(doc.extract_image(ref[0])['image'])).convert('RGB'))
+    assert a.shape == (2244, 2025, 3)
+    # Time ticks x=213.5 + 166 per 5 min. Depth ticks y=65.5 to 1019.5.
+    colored = np.ptp(a[:1078], axis=2) > 50
+    colored[:735, 675:1525] = False   # photograph
+    colored[850:, 1500:] = False      # speed legend
+    x = np.arange(214, 2007)
+    y = np.array([np.median(np.flatnonzero(colored[:, k])) if colored[:, k].any()
+                  else np.nan for k in x])
+    print('missing columns', np.isnan(y).sum(), 'of', len(x))
+    return (x-213.5)*300/166, (y-65.5)*1600/954
+
+
+def locate(table, tx, depth):
+    fits = []
+    for name in ['196a', '199a', '199b', '199c']:
+        rows = table[table.Tag_ID == 'sw05_'+name].sort_values('sfromtot')
+        times, d = rows.sfromtot.to_numpy(), rows.depth_first.to_numpy()
+        assert np.allclose(np.diff(times), 60)
+        # Sample at the release's minute ticks. Never bridge a blank pixel.
+        starts = np.arange(int(np.ceil(times[0])), int(np.floor(times[-1]-3240))+1)
+        if not starts.size:
+            continue
+        first = np.searchsorted(times, starts)
+        ix = first[:, None]+np.arange(54)
+        dt = times[ix]-starts[:, None]
+        pred = np.interp(dt, tx, depth, left=np.nan, right=np.nan)
+        error = np.abs(pred-d[ix])
+        train, test = np.split(error, 2, axis=1)
+        ca, cb = (np.isfinite(v).sum(axis=1) for v in (train, test))
+        for k in np.flatnonzero((ca >= 20) & (cb >= 20)):
+            fits.append((np.nanmean(train[k]), name, starts[k], ca[k],
+                         np.nanmean(test[k]), cb[k]))
+    best = min(fits)
+    a, name, start, _, b, _ = best
+    rival = min(r for r in fits if r[1] != name or abs(r[2]-start) > 300)
+    for label, row in [('winner', best), ('alternative', rival)]:
+        error, tag, t, n, late, m = row
+        print(label, tag, t, 'early', round(error, 3), n, 'late', round(late, 3), m)
+    print('passes', a < 20 and b < 20 and rival[0]-a > 20)
+    window = table[(table.Tag_ID == 'sw05_'+name) & (table.sfromtot >= start)
+                   & (table.sfromtot < start+3240)]
+    print('minute bins, populated, starts', len(window), window.nBUZZ.count(),
+          window.nBUZZ.sum(min_count=1))
+
+
+if __name__ == '__main__':
+    pdf, minute = map(Path, sys.argv[1:])
+    for path, expected in [(pdf, PAPER), (minute, EARLY)]:
+        if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+            raise ValueError(path.name)
+    locate(pyreadr.read_r(str(minute))['mtab'], *curve(pdf))
