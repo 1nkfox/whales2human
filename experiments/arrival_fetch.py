@@ -37,7 +37,8 @@ def fetch(name):
             data = ch[60000000:72000000] if path.exists() else source.piece(ch, 600, 120)
             with dest.open("xb") as stream:
                 np.save(stream, np.asarray(data, dtype="<f4"), allow_pickle=False)
-            print(hashlib.sha256(dest.read_bytes()).hexdigest(), dest.name, flush=True)
+            print(hashlib.sha256(np.asarray(data, dtype="<f4").tobytes()).hexdigest(),
+                  dest.name, flush=True)
 
 
 if __name__ == "__main__":
