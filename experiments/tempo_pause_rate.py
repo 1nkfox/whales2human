@@ -1,5 +1,7 @@
 """Verify within-buzz rates in the DSWP release. Never score pauses."""
 import argparse
+from collections import Counter
+from decimal import Decimal
 import csv
 import hashlib
 import math
@@ -26,14 +28,23 @@ def check(events, clicks):
         t = times.setdefault(k, [])
         if int(row['click_index']) != len(t)+1:
             raise ValueError(f'Click order for {k}')
-        t.append(float(row['click_time_from_buzz_start_s']))
+        t.append(Decimal(row['click_time_from_buzz_start_s']))
     n = len(times)
     total = sum(map(len, times.values()))
     errors, alt, even = [], [], []
+    flagged, spans = {}, []
     max_duration = 0.0
     for row in read(events, EVENTS):
         k = row['event_id']
-        t = times.pop(k)
+        precise = times.pop(k)
+        cuts = [0]
+        for j,(x,y) in enumerate(pairwise(precise),1):
+            if y-x >= Decimal('0.2785'):
+                spans.append((float(y-x), k, j))
+                cuts.append(j)
+        if len(cuts) > 1:
+            flagged[k] = [b-a for a,b in pairwise(cuts+[len(precise)])]
+        t = list(map(float,precise))
         if not (t[0] == 0 and len(t) == int(row['n_clicks']) >= 2 and all(map(math.isfinite, t))):
             raise ValueError(f'Unusable click count or clock for {k}')
         duration = float(row['buzz_duration_s'])
@@ -59,6 +70,13 @@ def check(events, clicks):
           sum(d > TOL and not flag for d, flag in zip(alt, even)), 'odd-gap events')
     if max_duration > 1e-6 or not all(d <= TOL for d in errors):
         raise ValueError('Rate or duration mismatch')
+    gap, event, index = max(spans)
+    print('gaps >= .2785 s', len(spans), 'events', len(flagged),
+          'events with internal gap >6 s', len({k for d,k,i in spans if d > 6}))
+    print('longest',event,index,index+1,gap,'blocks',flagged[event])
+    print('runs >=30 clicks',sorted(Counter(sum(v >= 30 for v in blocks)
+                                            for blocks in flagged.values()).items()))
+    return set(flagged)
 
 
 if __name__ == '__main__':
