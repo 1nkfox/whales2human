@@ -3,7 +3,7 @@ import argparse
 from collections import Counter
 from dataclasses import dataclass
 from hashlib import sha256
-from itertools import islice
+from itertools import islice, permutations, product
 from math import exp
 from pathlib import Path
 import runpy
@@ -117,6 +117,7 @@ def select(ref, root):
                     single.append((r.features(), y[0]))
                 else:
                     excluded["single censored"] += 1
+        signs = Counter()
         n = 0
         for row in ref["freeze"](tracks, 10, excluded):
             x, y = (lookup[row[k], row[k+"row"]] for k in ("a", "b"))
@@ -129,6 +130,7 @@ def select(ref, root):
             assert b.time == row["t"] and 0 <= trial.age < MINUTE
             n += 1
             if train:
+                signs[int(np.sign(position(a.marks)))] += 1
                 label = b.outcomes()
                 if len(label) == 1:
                     paired.append((trial.features(), label[0]))
@@ -137,6 +139,8 @@ def select(ref, root):
             else:
                 test.append(trial)
         print(g, "eligible individuals", len(lookup), "spells", n, dict(excluded))
+        if train:
+            print("training signs", g, dict(signs))
     print("training individual", len(single), "paired", len(paired), "transfer", len(test))
     return single, paired, test
 
@@ -225,6 +229,71 @@ def summary(label, scores):
             print(label, attr, op.__name__, *[f"{v:.9f}" for v in np.mean(rows, axis=0)])
 
 
+def latest_possible(x, strata):
+    last = np.flatnonzero(x)[-1]
+    moved = np.zeros_like(x)
+    moved[last] = True
+    for level in np.unique(strata[:last]):
+        idx = np.flatnonzero(strata[:last] == level)
+        n = int(x[idx].sum())
+        if n:
+            moved[idx[-n:]] = True
+    return position(moved)
+
+
+def check(test, paired):
+    """After scoring, test the opposite sign against simple odds shifts."""
+    base, truth, q = [], [], []
+    marked = []
+    for i, t in enumerate(test):
+        a, b = t.a, t.b
+        x = a.marks
+        q.append(position(x))
+        base.append(estimate(paired, t.features()))
+        hit, = b.outcomes()  # all nine labels known
+        truth.append((hit <= K).astype(float))
+        if x.any():
+            marked.append(i)
+            deep = a.track.z[a.window] >= 100
+            last = a.window.start + np.flatnonzero(x)[-1]
+            lag = (b.time-a.track.ticks[last]-MINUTE)/10
+            print("last", b.row, lag, "s", "max, depth-fixed max",
+                  latest_possible(x, np.ones_like(x)), latest_possible(x, deep))
+    base, truth, q = map(np.array, (base, truth, q))
+    active = np.zeros(len(q))
+    active[marked] = .5
+    forecasts = np.array([truth, base, shift(base, -q[:, None]),
+                          shift(base, active[:, None]), shift(base, .5)])
+    loss = ((forecasts-truth)**2).mean(axis=2)
+    day = np.array([r.group for r in test])
+    def weights(mask):
+        w = np.array([1/sum(day[mask] == g) if use else 0 for g, use in zip(day, mask)])
+        return w/w.sum()
+    all_rows = np.ones(len(q), dtype=bool)
+    w = weights(all_rows)
+    masks = [("overall", all_rows)] + [(g, day == g) for g in sorted(set(day))]
+    masks += [("omit-"+str(t.b.row), np.arange(len(test)) != i) for i, t in enumerate(test)]
+    print("comparison observed both reverse marked constant")
+    for name, mask in masks:
+        for field, values in (("mean", forecasts.mean(axis=2)), ("loss", loss)):
+            print(name, field, *[f"{v:.9f}" for v in values @ weights(mask)])
+    for by_tag in (True, False):
+        strata = {}
+        for i in marked:
+            key = test[i].b.name if by_tag else day[i]
+            strata.setdefault(key, []).append(i)
+        results = []
+        for assignment in product(*(permutations(ids) for ids in strata.values())):
+            source = np.arange(len(q))
+            for ids, perm in zip(strata.values(), assignment):
+                source[ids] = perm
+            pred = shift(base, -q[source, None])
+            results.append(((pred-truth)**2).mean(axis=1) @ w)
+        print("assignments", "tag" if by_tag else "day", len(results),
+              "no worse", sum(v <= loss[2] @ w + 1e-12 for v in results),
+              "min median max", *np.quantile(results, (0, .5, 1)))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data", type=Path)
@@ -251,6 +320,7 @@ def main():
             kept.append(s)
             ends[s.group] = t+15*MINUTE
     summary("disjoint", kept)
+    check(test, paired)
 
 
 if __name__ == "__main__":
