@@ -152,3 +152,5 @@ if __name__ == "__main__":
     for shift, past_only in ((-2, False), (2, False), (0, True)):
         print("clock shift", shift, "history screen", past_only)
         score(list(sample(data, shift, past_only)), False)
+    print("one pair per date")
+    score([r for r in rows if r[0] != "sw15_078" or r[1] in ("ab", "ba")], False)
