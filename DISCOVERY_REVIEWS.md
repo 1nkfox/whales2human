@@ -168,4 +168,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20. The [shallow-return forecast](theories/failed/resurfacing.md) in [#53](https://github.com/DenisSergeevitch/whales2human/pull/53) changes no discovery. [W02](discoveries/dive.md) concerns the caller. Using the other voice’s tempo increased the average forecast error for a return to shallow water.*
 
+*Reviewed 2026-12-20 in [#84](https://github.com/DenisSergeevitch/whales2human/pull/84). No discovery changed. The [within-coda timing correction](theories/failed/syntax.md) increased error against the opening beat in all 21 Pacific years tested.*
+
+*Reviewed 2026-12-21 in a direct maintainer update. No discovery changed. The [translation progress bar](AGENTS.md#the-translation-progress-bar) starts at 7 of 28 checks. Hear and pattern are transferred but unsettled, because [call boundaries](theories/current/endings.md) and callers remain disputed and counting explains part of [W01](discoveries/closing.md). Caller is found only, because [W02](discoveries/dive.md) is exploratory. No check has passed from the listener stage onward.*
+
 *Reviewed 2026-12-20 in [#345](https://github.com/DenisSergeevitch/whales2human/pull/345), author @antonakulov. No discovery changed. The [S58B vowel depth and S82R URN audit](theories/current/ship-noise-vowel-audit.md) documents a coda-type-independent depth transition of a/i vowels (1+1+3 shallow 35.5% to deep 95.4%, p = 5.49e-53; 78.4% pooled / 83.4% equal-date LODO accuracy), severe depth/speed confounding of S82R URN labels (82.7 vs 15.9 m; 1.077 vs 0.253 m/s), 51 BOTH_1 vs 50 distinct cross-tag URN splits, and 1-hour TagOnTime offsets on sw078a/c and sw090a/b.*
