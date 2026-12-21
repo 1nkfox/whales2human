@@ -12,6 +12,7 @@ import soundfile as sf
 import xlrd
 
 RATE = 60_000
+PROPOSED = 8_113_520  # B19 disputed mark in #485, zero based
 
 
 class Row(NamedTuple):
@@ -84,6 +85,7 @@ def pulse(x, t):
     y = x[t-120:t+121]
     delta = abs(y-y.mean())
     if not noise or delta.max() < 3*noise:
+        print("below threshold at sample", t, "ratio", delta.max()/noise if noise else None)
         return None
     j = t-120+int(delta.argmax())
     shapes = []
@@ -104,10 +106,10 @@ def measure(links, sheets, audio, replace=False):
             assert len(r.marks) == 4
             fifth = sample(sheets[r.file], r.number, 8)
             if replace and r.file == 'sw140b_Coda_19' and r.number == 11:
-                fifth = 8_113_520
+                fifth = PROPOSED
             if fifth is None or fifth <= r.marks[-1]:
                 print('no fifth', r.file, r.number)
-                break
+                continue
             complete.append(r._replace(marks=r.marks+(fifth,)))
         if len(complete) < 2:
             continue
@@ -176,6 +178,21 @@ def study(links, x, clipped):
         summary('omit '+str([labels[i] for i in sorted(omit)]), [d[np.ix_(keep, keep)] for d in ds])
 
 
+def background(x, center):
+    # Diagnostic only. Keep every original signal decision.
+    other = round(135.2068333*RATE)
+    start = center-1200
+    z = x[start:center-300]
+    y = x[center-120:center+121]
+    peak = abs(y-y.mean()).max()
+    energy = (z-z.mean())**2
+    share = energy[abs(start+np.arange(len(z))-other) <= 60].sum()/energy.sum()
+    blocks = np.lib.stride_tricks.sliding_window_view(energy, 121)
+    fractions = blocks.sum(axis=1)/energy.sum()
+    print('center', center, 'peak/background', peak/z.std(), 'other share', share,
+          'max', fractions.max(), 'at least this share', np.sum(fractions >= share), '/', len(blocks))
+
+
 def main(root):
     sheets, audio = inputs(root)
     frozen = freeze(sheets)
@@ -184,6 +201,8 @@ def main(root):
         kept, shapes, clipped = measure(links, sheets, audio)
         study(kept, shapes, clipped)
         if key == ('sw140a_Coda_15', 'sw140b_Coda_19'):
+            background(audio[key[1]], sample(sheets[key[1]], 11, 8))
+            background(audio[key[1]], PROPOSED)
             print('diagnostic with #485 center only')
             alternative, x, _ = measure(links, sheets, audio, replace=True)
             labels = [(a.number, b.number) for a, b in kept]

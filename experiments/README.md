@@ -4229,3 +4229,26 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Fifth spectrum
+
+[T-517](../theories/failed/fifth-spectrum.md) uses the same seven pairs
+of files as [T-202](#spectra-across-receivers). From the public
+[S04 worksheet and audio folders](../SOURCES.md#s04-may-recordings),
+put the seven XLS and seven FLAC files in one flat folder `S04`. See
+[sensor-shape.sha256](sensor-shape.sha256) for names and checked hashes.
+No manual peak selection. Use Python 3.12+ (tested on 3.14.6 with
+libsndfile 1.2.2) from the repository root.
+
+```sh
+D=$(mktemp -d)
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.5.5 xlrd==2.0.2 soundfile==0.13.1
+"$D/env/bin/python" -I experiments/fifth_spectrum.py S04
+```
+
+Expect 24 unique links before reading either fifth mark. In a15/b19
+the change scores 0.544444 vs 0.588889 and 0.577778. First choices are
+0, 2 and 1. In a16/b21 only three qualify. The [additional checks](fifth-spectrum-plan.md)
+leave the proposed replacement below the signal threshold (2.358).
+Its background share near the neighboring mark is 0.9043345.
