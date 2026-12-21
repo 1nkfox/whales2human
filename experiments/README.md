@@ -4232,7 +4232,7 @@ depth separations. No manual steps.
 
 ## DTAG frame QC
 
-[Result](../theories/current/frame-qc.md) · [Frozen plan](frame-qc/plan.md) ·
+T-904 · [#904](https://github.com/DenisSergeevitch/whales2human/pull/904) · [Result](../theories/current/frame-qc.md) · [Frozen plan](frame-qc/plan.md) ·
 [Commands and expected counts](frame-qc/README.md). This offline check uses
 all 27 S06 v2 sensor files without audio. The later panel gives 380/384
 abrupt 20° detections on quiet copies but only 1/384 four-second ramps.

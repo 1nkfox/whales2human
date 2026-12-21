@@ -1,10 +1,10 @@
 # Which rotations should trigger a check of the tag frame?
 
-**Local [NEW] measurement audit · @weals-theater with OpenAI Codex.**
+**T-904 · [#904](https://github.com/DenisSergeevitch/whales2human/pull/904) · Measurement audit · @weals-theater with OpenAI Codex.**
 We can recover the rotation applied during processing of [S06](../../SOURCES.md#s06-depth-and-posture).
 Its physical cause is unresolved. On the later panel, a persistence check
-detected 380/384 abrupt 20° rotations inserted on quiet data. A four-second
-change of the same size gave **1/384**. Near sharp motion, a paired follow-up
+detected 380/384 abrupt 20° rotations inserted on quiet data. Spreading the
+same rotation over four one-second bins gave **1/384** at the same 15° cutoff. Near sharp motion, a paired follow-up
 found only **5 new flags in 963 copies**. A quiet output cannot clear a turn.
 
 ## What is observable
@@ -12,7 +12,7 @@ found only **5 new flags in 963 copies**. A quiet output cannot clear a turn.
 [Johnson](../../SOURCES.md#s18-tag-fields) and the
 [Biologging Tools Project](../../SOURCES.md#s90m-orientation-methods) distinguish
 tag-frame acceleration and magnetic field (A, M) from their converted versions
-(Aw, Mw). The tag axes are forward, right, up. We use a numerical orthonormal
+(Aw, Mw). The tag axes are forward, right, up (left-handed). We use a numerical orthonormal
 basis F from the two vectors, as in the [plan](../../experiments/frame-qc/plan.md).
 The rotation C = F(Aw,Mw) F(A,M)ᵀ maps tag coordinates to published body
 coordinates. Check both vector residuals and reject nearly collinear pairs.
@@ -100,6 +100,8 @@ On copies of quiet windows (one-second triads within 8° of the first, no sharp
 turn), rotate both vectors by one Q from a hidden boundary onward. Three axes
 per base, alternating signs, unmodified time, depth, body channels and motion.
 The rotation is constant within seconds, so applying it to means is exact.
+The four-second ramp uses 1/8, 3/8, 5/8 and 7/8 of the angle in the four
+transition bins. The step and ramp persist to the end of the copy.
 The [code](../../experiments/frame-qc/audit.py) checks orthogonality through
 the Gram matrix, determinant, inverse and both conversion scenarios. The
 corrected C becomes C Qᵀ. Recomputing body vectors under the stale C leaves
@@ -139,7 +141,8 @@ why the pooled fraction is higher than the date mean.
 | 25° | 0 | 0 | 4 |
 | 30° | 0 | 0 | 2 |
 
-Lower cutoffs increase follow-up work. None was selected on later outcomes.
+At 5° all 384 ramps register, at the cost of 38 sharp-window alerts compared
+with six at 15°. No cutoff was selected on later outcomes.
 [Thresholds, both panels](../../experiments/frame-qc/tables/thresholds.csv) ·
 [By date](../../experiments/frame-qc/tables/dates.csv) ·
 [All 20° quiet misses](../../experiments/frame-qc/tables/misses.csv).

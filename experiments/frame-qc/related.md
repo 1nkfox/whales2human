@@ -18,7 +18,7 @@ work and text confined to other diffs may be missed.
 | [758](https://github.com/DenisSergeevitch/whales2human/pull/758), open | Ten S06 dates. Do earlier starts predict properties of the next sensor-frame rotation? | Combined A/M direction, cancellation and retention versus history, persistence and shifted runs |
 | [800](https://github.com/DenisSergeevitch/whales2human/pull/800), [849](https://github.com/DenisSergeevitch/whales2human/pull/849), open | Turn after annotated openings on S06, or feasibility on five reused dates | Five-second direction forecast with activity controls, or fixed section margins without a motion test |
 | [828](https://github.com/DenisSergeevitch/whales2human/pull/828), [845](https://github.com/DenisSergeevitch/whales2human/pull/845), [848](https://github.com/DenisSergeevitch/whales2human/pull/848), open | Historical Dominica or Hellenic repertoires | Type coverage with one vs two reference dates and recording-name constraints |
-| This local audit | S06 alone, 27 files. When does the applied conversion vary, and how selective is a blind persistence flag? | Same-time paired copies, fixed vs stale conversion, sharp unaltered movement, pressure reversals and whole-date sensitivity |
+| T-904 · [#904](https://github.com/DenisSergeevitch/whales2human/pull/904) | S06 alone, 27 files. When does the applied conversion vary, and how selective is a blind persistence flag? | Same-time paired copies, fixed vs stale conversion, sharp unaltered movement, pressure reversals and whole-date sensitivity |
 
 No inference that the forecasts above are invalid. Our 10 and 39 s comparisons
 use different endpoints and windows from those PRs. No other branches were used.

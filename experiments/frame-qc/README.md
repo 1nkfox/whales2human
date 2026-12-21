@@ -43,10 +43,14 @@ on other platforms. Compare integer counts first.
 
 ### Order and checks
 
-- Local commit 1ff9084 fixed the design and manifest before scoring. Commit
-  42b7fe7 froze both implementations and the additional drift plan after the
-  early results. Commit 96d8f73 fixed drift code and tests before later data.
-  Hashes refer to the local history. Patch application may change commit IDs.
+- The plan and manifest were recorded locally before scoring in 1ff9084.
+  Local 42b7fe7 fixed both implementations and the follow-up plan after early
+  inspection. Local 96d8f73 added the SVD comparison and unit tests before
+  later scoring. The corresponding [plan](https://github.com/weals-theater/whales2human/commit/0a2d120851c0641a85a07f296b3a12b226e06e5e),
+  [scorers](https://github.com/weals-theater/whales2human/commit/ac4ea6ac6d85898867073b5afd2a1a29d20be4dc)
+  and [pre-later version](https://github.com/weals-theater/whales2human/commit/0a4a71fdfc25b4c3b375a573f89170d831ea6fd3)
+  were uploaded after the analysis. Their Git trees match the local revisions.
+  There was no public preregistration.
 - The early SciPy call needed a single angle column. An exact equality test
   for unchanged gravity under yaw required a 1e-14 floating tolerance. Both
   were corrected before later scoring. No cutoffs or sampling rules changed.
@@ -55,7 +59,7 @@ on other platforms. Compare integer counts first.
   [verify.py](verify.py) checks 20 columns per file. [drift.py](drift.py)
   fits the same conversion with normalized vector pairs and SVD. No independent
   implementation constitutes a new encounter.
-- [paired.py](paired.py) and the plotted sw16_133a example were added after
+- [paired.py](paired.py) and the sw16_133a path example were added after
   seeing both panels. They are descriptive checks. The paired comparison uses
   identical boundary times in the original and its copies, including overlaps
   with sharp controls. Positive sign on even tile indices, negative on odd.
@@ -68,9 +72,10 @@ on other platforms. Compare integer counts first.
   concerns first samples only. map_varies counts otherwise usable tiles with
   C over 0.5° from its initial value. x_P, y_P and z_P count stable 20° hits.
 - [thresholds](tables/thresholds.csv) gives counts J and P with denominator n.
-  jump, persistent and difference = J rate minus P rate are equal-date means,
+  The jump and persistent columns give equal-date means. The difference column
+  gives the mean J rate minus the mean P rate,
   with 95% percentile bootstrap and leave-one-date-out bounds. Each axis is a
-  copy, not a new window. [dates](tables/dates.csv) gives totals at 15°.
+  copy of the same window. [dates](tables/dates.csv) gives totals at 15°.
 - [runs](tables/runs.csv) scans conversion at one-second resolution. Intervals
   are in file seconds, both endpoints included. [impact](tables/impact.csv)
   measures differences between net triad angles by separation and map variation.
