@@ -1,6 +1,7 @@
 """Does second-click placement predict reduced pitch continuity? No downloads."""
 import argparse
 import csv
+from bisect import bisect_left
 from collections import Counter, defaultdict
 from dataclasses import dataclass, replace
 from fractions import Fraction
@@ -131,6 +132,27 @@ def select(root, tags, rows):
     return found
 
 
+def isolated(cases, rows):
+    """Post-score check for other listed clicks around the opening."""
+    markers = {}
+    for tag in {c.tag for c in cases}:
+        marks = []
+        for t, line, row in rows[tag]:
+            marks.append((t, line))
+            for j in range(1, min(int(row['nClicks']), 41)):
+                t += Fraction(row[f'ICI{j}'])
+                marks.append((t, line))
+        markers[tag] = sorted(marks)
+    kept = []
+    for c in cases:
+        marks = markers[c.tag]
+        lo = bisect_left(marks, (c.start-Fraction(1, 10),))
+        hi = bisect_left(marks, (c.start+1, float('inf')))
+        if all(line == c.line for t, line in marks[lo:hi]):
+            kept.append(c)
+    return kept
+
+
 def variant(cases, mode):
     result = []
     for tag in DEV+LATER:
@@ -156,7 +178,7 @@ def fit(train, test, augmented):
 
 
 def evaluate(train, test, mode, later, details):
-    losses = []
+    losses, constants = [], []
     for tag in (LATER if later else DEV):
         held = [c for c in test if c.tag == tag]
         if not held:
@@ -170,11 +192,12 @@ def evaluate(train, test, mode, later, details):
             continue
         base, _ = fit(pool, held, False)
         add, slope = fit(pool, held, True)
-        if slope <= 0:
+        if mode != 'free' and slope <= 0:
             add = base
         y = np.array([c.target for c in held])
         errors = np.column_stack([(base-y)**2, (add-y)**2])
         losses.append(errors.mean(axis=0))
+        constants.append(np.mean((y - np.mean([c.target for c in pool]))**2))
         if details:
             for c, u, v in zip(held, base, add):
                 print('row', mode, tag, c.line, *[f'{z:.9f}' for z in
@@ -183,6 +206,8 @@ def evaluate(train, test, mode, later, details):
               *(f'{x:.6f}' for x in losses[-1]), 'better', sum(errors[:, 1] < errors[:, 0]))
     if not losses:
         return
+    if mode == 'main':
+        print('training-mean check', f'{np.mean(constants):.6f}')
     base, add = np.mean(losses, axis=0)
     print(mode, 'later' if later else 'dev', 'mean', f'{base:.6f}', f'{add:.6f}',
           'gain', f'{100*(1-add/base):.4f}%', 'wins', sum(a<b for b, a in losses))
@@ -207,7 +232,14 @@ if __name__ == '__main__':
     train = select(args.root, DEV, rows)
     for later in ([False, True] if args.later else [False]):
         test = select(args.root, LATER, rows) if later else train
+        selected = {c.line for c in test[0]}
+        calls = [r for tag in rows for _, i, r in rows[tag] if i in selected]
+        print('primary REC labels', len({r['REC'] for r in calls}),
+              'reported clicks', sum(int(r['nClicks']) for r in calls))
         for mode in ('main', 'rotate', 'prior', 'disjoint', 'name'):
             shift = -20 if mode == 'prior' else 0
             evaluate(variant(train[shift], mode), variant(test[shift], mode),
                      mode, later, args.details)
+        evaluate(train[0], test[0], 'free', later, args.details)
+        evaluate(isolated(train[0], rows), isolated(test[0], rows),
+                 'isolated', later, args.details)
