@@ -218,7 +218,7 @@ def check(root, log_file, full):
                 gain = change*(2*(obs-h)-change)
                 diffs.append(np.subtract([before, after, obs, h, h+change, gain], cases[t, i]))
     err = np.max(np.abs(diffs), axis=0)
-    if max(err) > 1e-8:
+    if not np.isfinite(err).all() or max(err) > 1e-8:
         raise ValueError("Audit disagrees")
     print(len(events), "cases verified, maximum absolute discrepancies", err)
     for views in ([DEV, LATER, ["103a"]] if full else [DEV]):

@@ -111,6 +111,7 @@ def calls(root, views, labels):
             counts["no_key"] += 1
     print("catalogue links", dict(counts))
     bad = disputed(current)
+    selected = []
     for c in current:
         if c.tag not in views:
             continue
@@ -121,7 +122,8 @@ def calls(root, views, labels):
         if (not c.valid or any(q.row in blocked for q in matches)
                 or (len(matches) == 1 and c.b != matches[0].b)):
             bad.add(c.row)
-        yield c, bad
+        selected.append(c)
+    return selected, bad
 
 
 def sensors(root, tag):
@@ -205,7 +207,8 @@ def measure(c, past, fs, sensor):
 
 def events(root, views, labels, details):
     groups = defaultdict(list)
-    for c, bad in calls(root, views, labels):
+    selected_calls, bad = calls(root, views, labels)
+    for c in selected_calls:
         groups[c.tag].append(c)
     selected, total = [], Counter()
     for tag in views:
@@ -322,7 +325,7 @@ def score(root, data, p, sim, mask, views, details):
         print(tag, sum(j), len(set(rec[j])), sum(x[j] > 0), sum(delta[j] > 0),
               sum(delta[j] == 0), *((q[j]-Y[j]) @ (q[j]-Y[j])/sum(j)
               for q in (a[:, 0], pred, adj, pred+STEP*x)), means[-1])
-    print("panel", len(t), "sections", len(set(rec)), "wins ties loses",
+    print("panel", len(t), "sections", len(set(rec)), "wins ties losses",
           sum(delta > 0), sum(delta == 0), sum(delta < 0))
     print("repeat H update reverse", *(w @ (Y-q)**2 for q in (a[:, 0], pred, adj, pred+STEP*x)))
     print("saving", w @ delta, "percent", 100*(w @ delta)/(w @ loss),
@@ -330,19 +333,22 @@ def score(root, data, p, sim, mask, views, details):
     # Gain(k) = 2*k*E[x*(H-y)] - k^2*E[x^2] for H-k*x.
     cross = w @ (x*(pred-Y))
     k = max(0, cross/(w @ x**2)) if w @ x**2 else 0
+    print("E[x(H-y)], E[x^2]", cross, w @ x**2)
     print("best nonnegative k, saving, percent", k, k*cross, 100*k*cross/(w @ loss))
     if len(days) > 1:
         omit = max(days, key=lambda d: sum(t == d))
         loo = (sum(means)-np.array(means))/(len(means)-1)
         boot = np.random.default_rng(8101).choice(means, (10000, len(days))).mean(axis=1)
         print("drop day", min(loo), max(loo), "date bootstrap", *np.quantile(boot, [.025, .975]))
-        j = panel & (tags != omit)
-        h = predict(X, y, tags, j, omit)
-        v = p[j, 1]-p[j, 0]
-        print("refit without", omit, weights(tags[j]) @ ((h-y[j])**2-(h-STEP*v-y[j])**2))
+        print("drop largest test date", omit, loo[days.index(omit)])
     elif len(set(rec)) > 1:
         loo = [delta[rec != r].mean() for r in set(rec)]
         print("drop section", min(loo), max(loo))
+    omit = max(EARLY, key=lambda d: sum(tags == d))
+    j = panel & (tags != omit)
+    h = predict(X, y, tags, j, omit)
+    v = p[j, 1]-p[j, 0]
+    print("refit without", omit, weights(tags[j]) @ ((h-y[j])**2-(h-STEP*v-y[j])**2))
     for label, j in (("not already quieter", a[:, 0] >= a[:, 1]), ("10 Hz", t != "134a")):
         if j.any():
             print(label, sum(j), len(set(t[j])), weights(t[j]) @ delta[j])
