@@ -4247,3 +4247,15 @@ Expect 27,594 call × donor comparisons on 5,861 calls over 44
 dates. Same clan, other clans and union score 4.397292, 5.309544
 and 4.841500 bits. A recurrence checks each comparison and all
 4,096 donor sign assignments.
+
+For the post hoc type exclusion use the same S02 file and environment.
+
+```sh
+python3 -IB experiments/donorpairs_typeban.py "$F"
+python3 -IB experiments/donorpairs_typeban_check.py "$F"
+```
+
+Expect 5,755 calls on 44 dates. Other clans, same clan and union
+give 5.324580, 4.515386 and 4.928556 bits, respectively. The second
+program independently builds 26,465 comparisons using probability
+ratios and verifies a .809195 bit gain with 39 winning dates.

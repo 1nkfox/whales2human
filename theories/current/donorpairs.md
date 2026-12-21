@@ -75,3 +75,30 @@ ratios and checked all 27,594 comparisons and every sign assignment.
 No rule changed after scoring. A decisive extension would assign clans
 from separate surveys, withhold the target repertoires and balance
 recording protocols within each donor area-year.
+
+## Post hoc exploratory check without the target type
+
+We asked whether the advantage depends on finding other codas of
+the **same catalogue type**. This check was chosen after the original
+result and screened alongside other exploratory questions. It reuses
+the [S02 archive](../../SOURCES.md#s02-pacific-codas). We kept the
+original eligibility rules for targets, required known coda_type,
+and removed that type and unclassified calls from every historical
+library. We reapplied the 20-call floor to each area × year × clan
+donor cell before matching. Knowing the target type for exclusion
+makes this a retrospective sensitivity check.
+
+Of 5,861 calls, 5,755 remained on 44 dates, spanning 65 target types.
+Across 12 donor area-years the same-clan loss was **4.5154** bits,
+other clans 5.3246 and the union 4.9286. The difference was positive
+on 39 dates. The mean gain of .8092 bits had a conditional 95% interval
+[.5834, 1.0466] from 10,000 paired date resamples. It ranged from
+.7500 to .8514 dropping a target date and .7466 to .9856 dropping
+a donor area-year. On CSV line 3056 the same clan cost 4.7593 more
+bits. On line 22754 it saved 4.7741.
+
+A [separate recurrence](../../experiments/donorpairs_typeban_check.py)
+rebuilt 26,465 call × donor comparisons and reproduced the means
+and win count. Matching type alone cannot account for this secondary
+result. Related types and the use of repertoire to define clans
+remain possible explanations. The original comparison stands.
