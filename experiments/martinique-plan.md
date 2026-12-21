@@ -137,3 +137,15 @@ For alternate fits exclude offsets within 11 s. Compare the
 chosen held count with the strongest held count on the eight
 other-date clips after separately fitting each of their
 first windows. Also show hits on channel 2 without refitting.
+
+## Exploratory strength challenge after scoring
+
+On the three April dates, 1,309 returns, 46.6595 → 46.8468
+ms, Last 41.1483 ms. Restricting to strict metadata, two
+dates remain, also a loss. Check the right derivative of
+mean absolute error at zero for any positive multiple of
+the same cue. If nonnegative, convexity rules out rescuing
+that baseline by tuning the multiplier on these scores.
+Show the hindsight minimum within [0,1] and test the same
+argument on Last, both with date weights. Keep the primary
+outcome. No search over different features or intent claim.
