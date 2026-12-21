@@ -4229,3 +4229,30 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Endings from similar starts
+
+[T-973 plan](matched-endings-plan.md) · [Report](../theories/current/matched-endings.md)
+
+Set D to [S01 DominicaCodas.csv](../SOURCES.md#s01-dominica-dialogues),
+P to [S02 Pacific v2](../SOURCES.md#s02-pacific-codas),
+M to [S782M analyzed codas](../SOURCES.md#s782m-mediterranean-dialects),
+G to [S03 Galápagos CSV](../SOURCES.md#s03-galapagos-codas) and
+V to [S28V workbook v1](../SOURCES.md#s28v-caribbean-repertoires).
+Use original bytes outside Git. Python 3.14 and NumPy 2.5.5.
+
+```sh
+python3 -IB experiments/matched_endings.py "$D" "$P" "$M" "$G" "$V" --dates
+python3 -IB experiments/matched_endings_check.py "$D" "$P" "$M" "$G" "$V"
+```
+
+The main reader verifies file hashes. Support shows total rows,
+dates, events and counts of nonmodal observations and varying dates
+for cue and outcome. Loss lines show status, slope and six Brier
+scores in order of history, added, rate, matched, duration alone
+and all endings. Day lines omit status and slope. Gains give mean,
+95% limits, omission extremes and winning dates. Misses identify the
+largest excess loss over matching, date, file line including header,
+outcome and both forecasts. Expect no Both events in any external
+archive and two Tolerance events across the three. The second command
+checks all 27 rows for the nine transfers including noGAL.
