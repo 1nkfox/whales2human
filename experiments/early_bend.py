@@ -29,6 +29,7 @@ def motion(events, when):
     for r in events:
         by_path[r["trajectory_id"]].append(r)
     found = {}
+    audits = {round: [], int: []}
     for m in table("dswp/trajectory_index.csv"):
         assert float(m["sampling_rate_hz"]) == 25
         with np.load(checked("dswp/" + m["file"]), allow_pickle=False) as archive:
@@ -36,13 +37,26 @@ def motion(events, when):
         assert len(z) == int(m["n_samples"]) and np.isfinite(z).all()
         for r in by_path[m["trajectory_id"]]:
             assert all(m[k] == r[k] for k in ("individual_id", "deployment_id", "dive_id"))
-            i, j = int(float(r["buzz_start_s"]) * 25), int(when(r) * 25)
+            onset, end = float(r["buzz_start_s"]), float(r["buzz_end_s"])
+            for f, rows in audits.items():
+                indices = [f(t * 25) for t in (onset - 10, onset, end)]
+                if min(indices) >= 0 and max(indices) + 250 <= len(z):
+                    a, b, c = (slope(z[x:x+250]) for x in indices)
+                    rows.append((a, b, c, float(r["pre_buzz_vertical_velocity_m_s"]),
+                                 float(r["post_buzz_vertical_velocity_m_s"])))
+            i, j = int(onset * 25), int(when(r) * 25)
             if i < 255 or j + 256 > len(z):
                 continue
             a, b, c = (slope(w) for w in (z[i-255:i-5], z[j-55:j-5], z[j+6:j+256]))
             if min(abs(a), abs(c)) > 1e-10:
                 found[r["event_id"]] = (a, b, int(a * c < 0))
     print("future windows", len(found), "unavailable", len(events) - len(found))
+    for f, rows in audits.items():
+        a, b, c, pre, post = np.asarray(rows).T
+        print("anchor", f.__name__, len(a), "windows")
+        for label, v, ref in (("before", a, pre), ("onset", b, post), ("end", c, post)):
+            print(label, "same sign", sum(v*ref > 0), "MAE m/s", abs(v-ref).mean())
+        print("disagree", sum(b*c < 0), "end matches", sum((b*c < 0) & (c*post > 0)))
     return found
 
 
@@ -145,6 +159,12 @@ def score(name, rows, train=None, *, penalty=.01, primary=False, predictions=Non
     return p
 
 
+def split_motion(rows, p):
+    same = np.array([r.extra[1] for r in rows])
+    for name, take in (("steady", same), ("other", ~same)):
+        score(name, [r for i, r in enumerate(rows) if take[i]], predictions=p[:, take])
+
+
 def shift(rows, ix, offset):
     h = np.array([rows[i].cue for i in ix])
     return np.abs(h) * np.roll(np.sign(h), offset) - h
@@ -202,9 +222,17 @@ def main():
     flipped = p.copy()
     flipped[2] -= 2 * p[3] * np.array([r.cue for r in rows])
     score("swapped", rows, predictions=flipped)
-    for name, test in [("steady", lambda e: e[1]), ("short", lambda e: e[0] <= 1)]:
-        mask = np.array([test(r.extra) for r in rows])
-        score(name, [r for i, r in enumerate(rows) if mask[i]], predictions=p[:, mask])
+    split_motion(rows, p)
+    span = np.array([r.extra[0] for r in rows])
+    print("seconds to 11, min median max", np.quantile(span, [0, .5, 1]))
+    mask = span <= 1
+    score("short", [r for i, r in enumerate(rows) if mask[i]], predictions=p[:, mask])
+    # Same rows and weights. Remove all acoustic terms from the reference.
+    for r in rows:
+        r.context = r.context[:-3]
+    movement = forecast(rows)[1]
+    err = (np.clip(movement, 0, 1) - np.array([r.y for r in rows]))**2
+    print("motion and order only", np.mean([err[ix].mean() for ix in groups(rows, lambda r: r.unit).values()]))
 
 
 if __name__ == "__main__":
