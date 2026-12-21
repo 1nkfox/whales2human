@@ -4236,13 +4236,15 @@ depth separations. No manual steps.
 Download the 33 Haifa `.xls` sheets from the
 [S62R annotation folder](https://drive.google.com/drive/folders/1NJU28rnhKiCd9mpvk9QwfXN3_TN_geH9)
 into `$D/Remote`. All three scripts check every file against
-[paired-opening.sha256](paired-opening.sha256). Needs xlrd (tested with 2.0.2).
+[paired-opening.sha256](paired-opening.sha256). Needs xlrd. Tested with
+Python 3.13.14 and xlrd 2.0.2. Row locators such as `CETI23-223:35` are
+0-based xlrd row indices (spreadsheet row = index + 1).
 
 ~~~sh
 python3 -I experiments/w04_remote.py "$D/Remote" --cues-only
 python3 -I experiments/w04_remote.py "$D/Remote"
 python3 -I experiments/w04_remote_check.py "$D/Remote"
-python3 -I experiments/w04_remote_posthoc.py "$D/Remote"
+python3 -I experiments/w04_remote_posthoc.py "$D/Remote" "$D/S01/DominicaCodas.csv"
 ~~~
 
 Expect 1,184 rows, 85 duplicate views, 1,099 kept, 168 eligible openings
@@ -4259,3 +4261,27 @@ Post hoc sections 5–7 print 7 matched cases with 8 distinct peers in 4
 connected groups. They give click counts of sharp 5×1, 6×1, 7×9 and mild
 4×3, 5×149, 6×1, 7×4. The cutoff sweep runs from 0.25 (2/2 vs 0.83) to 0.40
 (4/13 vs 0.00) and 0.50 (3/28 vs 0.00).
+
+Added after an independent review (post hoc, sections 8–13; sections 1–7
+print the same lines as before). The optional second argument is the pinned
+[S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` in `$D/S01`,
+checked against its ledger SHA-256. Without it, section 10 skips that line.
+Section 8 matches peers within dates from
+[T-126](../theories/current/coda-sonar.md) (12 dated files; 190, 213, 213b
+and 222–224 inferred from numbering). It gives 6/7 vs 0.00 on 2 keys with
+the 203 files as their own key, 6/8 vs 0.00 on 1 key with them on 13 March
+and 6/7 vs 0.00 on 2 keys with them on 10 March, all INCONCLUSIVE. It also
+prints the two cross-key duplicate views: 184:2 (10 March) of 131:2
+(undated) and 225:3 of 213:20 (both 13 March).
+Section 9 repeats the sweep with the frozen verdict. Every cutoff is
+INCONCLUSIVE except 0.50, which gives HOLDS with 3/28 vs 0.00 on 5 keys. It
+also lists the 0.40 peers that turn sharp: 203:100 (0.355), 203:44 (0.382)
+and 203:54 (0.360). Section 10 prints kept rows 3×2, 4×155, 5×663, 6×118,
+7×157, 8×0, 9×3 and 10×1, a 7-click row in 26 of 33 files (the longest in
+23), and S01 405 seven-click vs 275 eight-click codas. Section 11 lists the
+13 eligible sevens with their later gaps. Five sharp sevens are regular and
+four are irregular (later gaps beyond ×2). Section 12 lists the two S2 cases
+(one peer group). Without later gaps under 70 ms it gives 3/4 vs 0.00 on 2
+keys, INCONCLUSIVE. Section 13 prints the base rate 161/942 = 0.171 and
+one-sided 95% Wilson bounds of 0.548–0.967 (6/7), 0.146–0.535 (4/13) and
+0.044–0.240 (3/28).

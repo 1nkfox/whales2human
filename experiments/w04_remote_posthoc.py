@@ -1,11 +1,37 @@
 """POST HOC, after the frozen score in w04_remote.py. Not part of the plan.
 
-Usage: python3 -I experiments/w04_remote_posthoc.py REMOTE_DIR
+Usage: python3 -I experiments/w04_remote_posthoc.py REMOTE_DIR [DOMINICA_CODAS_CSV]
 
+Row locators (file:row) are 0-based xlrd row indices; spreadsheet row = index + 1.
+
+Sections 1-4 were run after the frozen score:
 1. Every sharp row: all gaps, and every other row in the same file whose
    span overlaps it, with the time of that row's clicks relative to the
    sharp row's first click.
 2. Reach-seven by opening class and overlap, all eligible rows.
+3. Raw sharp and mild counts per recording key with a sharp row.
+4. Reach-seven by overlap, all kept rows.
+
+Sections 5-7 were added after a self-review:
+5. Matched cases grouped by shared mild peers.
+6. Click counts of eligible rows by class.
+7. Cutoff sweep (exploratory).
+
+Sections 8-13 were added after an independent review. None changes the
+frozen verdict, and none is a test:
+8. Date-key sensitivity: peers matched within March 2023 dates taken from
+   theories/current/coda-sonar.md (T-126), with the undated 203 files kept
+   as their own key, put on 13 March or put on 10 March; the two
+   cross-key duplicate views with their gaps and dates.
+9. The cutoff sweep of section 7 with the frozen verdict at each cutoff,
+   and what changes for the matched cases at 0.40.
+10. Click counts of all kept rows, the longest row per file and, if the
+    S01 DominicaCodas.csv path is given, its click counts.
+11. Later gaps (4 onward) of every eligible row reaching seven.
+12. S2 matched cases (one peer group), and the frozen rule without rows
+    that have any later gap under 70 ms (cutoff chosen after section 11).
+13. Base rate of reaching seven among kept rows with at least 5 clicks,
+    and one-sided 95% Wilson bounds for O/n (illustration only).
 """
 import sys
 from collections import Counter
@@ -100,4 +126,189 @@ for cut in (0.25, 0.30, 1 / 3, 0.40, 0.50):
     O = sum(c["case"]["n"] >= 7 for c in m)
     E = sum(sum(p["n"] >= 7 for p in c["peers"]) / len(c["peers"]) for c in m)
     print(f"  cutoff {cut:.3f}: sharp {sum(r['n'] >= 7 for r in sh)}/{len(sh)}, matched {O}/{len(m)} vs {E:.2f}")
+w.SHARP = 1 / 3
+
+# Sections 8-13 were added after an independent review (post hoc). Sections 1-7
+# and their output are unchanged. Nothing below changes the frozen verdict.
+import csv  # noqa: E402
+import hashlib  # noqa: E402
+import math  # noqa: E402
+import re  # noqa: E402
+
+# March 2023 dates of 12 S62R files, as listed on theories/current/coda-sonar.md
+# (T-126, joined with S120). Not in the sheets themselves.
+T126 = {"070": "03-01", "086": "03-02", "104": "03-03", "109": "03-04", "116": "03-04",
+        "157": "03-07", "184": "03-10", "192": "03-10", "205": "03-13", "221": "03-13",
+        "225": "03-13", "232": "03-15"}
+# Inferred from numbering (it runs in date order in T126): numbered between
+# two files of the same date. 203, 203b and 203c fall between 10 and 13 March.
+INFERRED = {"190": "03-10", "213": "03-13", "222": "03-13", "223": "03-13", "224": "03-13"}
+
+
+def analyse_by(keyf, keep=lambda r: True):
+    """w.analyse with any grouping key: same eligibility, peers and order."""
+    groups = {}
+    for r in rows:
+        if keep(r) and w.opening(r):
+            groups.setdefault(keyf(r["file"]), {"sharp": [], "mild": []})[w.opening(r)].append(r)
+    out = []
+    for key in sorted(groups):
+        for c in groups[key]["sharp"]:
+            out.append(dict(key=key, case=c, peers=w.peers_for(c, groups[key]["mild"])))
+    return out
+
+
+def date_key(f, amb):
+    m = re.fullmatch(r"CETI23-(\d+)[a-z]?", f)
+    num = m.group(1) if m else None
+    if num in T126:
+        return "2023-" + T126[num]
+    if num in INFERRED:
+        return "2023-" + INFERRED[num]
+    if num == "203" and amb:
+        return "2023-" + amb
+    return w.key_of(f)
+
+
+def loc(r):
+    return f"{r['file']}:{r['row']}"
+
+
+print("8. date-key sensitivity (post hoc after independent review)")
+print("  dates from T-126: " + ", ".join(f"{k} {v}" for k, v in T126.items()))
+print("  inferred from numbering: " + ", ".join(f"{k} {v}" for k, v in INFERRED.items())
+      + "; 203/203b/203c between 03-10 and 03-13")
+for label, amb in (("203 files as their own key", None), ("203 files on 13 March", "03-13"),
+                   ("203 files on 10 March", "03-10")):
+    cs = analyse_by(lambda f, amb=amb: date_key(f, amb))
+    w.score(cs, f"  {label}")
+    for c in cs:
+        ps = ", ".join(f"{loc(p)}={p['n']}" for p in c["peers"]) or "no peer"
+        print(f"    {loc(c['case'])} n={c['case']['n']} key {c['key']}: peers {ps}")
+_, dropped, _ = w.build(sys.argv[1])
+cross = [(a, b) for a, b in dropped if w.key_of(a.split(":")[0]) != w.key_of(b.split(":")[0])]
+times = {f"{f}:{i}": t for f, i, t in w.read_rows(sys.argv[1])}
+for a, b in cross:
+    ga, gb = ([round((y - x) * 1000) for x, y in zip(times[k], times[k][1:])] for k in (a, b))
+    print(f"  cross-key duplicate view {a} ({date_key(a.split(':')[0], None)}) gaps {ga} "
+          f"of {b} ({date_key(b.split(':')[0], None)}) gaps {gb}")
+mild_all = [r for r in rows if w.opening(r) == "mild"]
+for r in rows:
+    if w.opening(r) == "sharp" and w.key_of(r["file"]) == "CETI23-104":
+        near = [m for m in mild_all
+                if all(max(a, b) / min(a, b) <= 1.15 for a, b in zip(r["gaps"][:2], m["gaps"][:2]))]
+        print(f"  {loc(r)}: files with a mild row within x1.15 in any file: "
+              + ", ".join(sorted({m['file'] for m in near})))
+
+print("9. cutoff sweep with the frozen verdict at each cutoff (exploratory)")
+for cut in (0.25, 0.30, 1 / 3, 0.40, 0.50):
+    w.SHARP = cut
+    _, cs = w.analyse(rows)
+    w.score(cs, f"  cutoff {cut:.3f}")
+w.SHARP = 0.40
+_, cs40 = w.analyse(rows)
+w.SHARP = 1 / 3
+_, cs33 = w.analyse(rows)
+print("  matched cases at 1/3 and their peers at 0.40 (ratio = gap 3 / mean of gaps 1-2):")
+
+
+def ratio(r):
+    return r["gaps"][2] / ((r["gaps"][0] + r["gaps"][1]) / 2)
+
+
+for c in cs33:
+    if not c["peers"]:
+        continue
+    turned = ", ".join(f"{loc(p)} ({ratio(p):.3f})" for p in c["peers"] if ratio(p) < 0.40) or "none"
+    new = next(d for d in cs40 if d["case"] is c["case"])
+    now = ", ".join(f"{loc(p)}={p['n']}" for p in new["peers"]) or "none"
+    print(f"    {loc(c['case'])} n={c['case']['n']}: peers sharp at 0.40: {turned}; peers at 0.40: {now}")
+print("  matched cases at 0.40: " + ", ".join(f"{loc(c['case'])}={c['case']['n']}" for c in cs40 if c["peers"]))
+
+print("10. click counts of all kept rows and longest row per file")
+cnt = Counter(r["n"] for r in rows)
+print("  kept rows: " + ", ".join(f"{n} clicks x{cnt[n]}" for n in range(min(cnt), max(cnt) + 1)))
+longest = {}
+for r in rows:
+    longest[r["file"]] = max(longest.get(r["file"], 0), r["n"])
+has7 = {r["file"] for r in rows if r["n"] == 7}
+print(f"  files {len(longest)}: with a 7-click row {len(has7)}; 7 is the longest row in "
+      f"{sum(v == 7 for v in longest.values())}; longer rows in "
+      + ", ".join(f"{f} ({v})" for f, v in sorted(longest.items()) if v > 7)
+      + f"; no row of 7 or more in {sum(v < 7 for v in longest.values())}")
+if len(sys.argv) > 2:
+    S01_SHA = "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45"  # SOURCES.md S01
+    raw = Path(sys.argv[2]).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != S01_SHA:
+        raise SystemExit("DominicaCodas.csv differs from the S01 checksum in SOURCES.md")
+    recs = list(csv.DictReader(raw.decode("utf-8-sig").splitlines()))
+    dc = Counter(int(x["nClicks"]) for x in recs)
+    years = sorted({x["Date"][-4:] for x in recs})
+    print(f"  S01 DominicaCodas.csv ({len(recs)} codas, {years[0]}-{years[-1]}): "
+          + ", ".join(f"{n} clicks x{dc[n]}" for n in sorted(dc)))
+else:
+    print("  (give the S01 DominicaCodas.csv path as a second argument for its click counts)")
+
+print("11. later gaps of eligible rows reaching seven (ms)")
+_, cs33 = w.analyse(rows)
+matched_ids = {id(c["case"]) for c in cs33 if c["peers"]}
+kinds = Counter()
+for r in rows:
+    k = w.opening(r)
+    if not k or r["n"] < 7:
+        continue
+    later = r["gaps"][3:]
+    shape = "regular" if max(later) / min(later) <= 2 else "irregular"
+    kinds[k, shape] += 1
+    print(f"  {k:5s} {loc(r)} n={r['n']} gaps 1-2 [{r['gaps'][0] * 1000:.0f} {r['gaps'][1] * 1000:.0f}] "
+          f"later [{' '.join(f'{x * 1000:.0f}' for x in later)}] min {min(later) * 1000:.0f} "
+          f"max/min {max(later) / min(later):.2f} {shape}{' matched' if id(r) in matched_ids else ''}")
+print("  regular = later gaps within x2 of each other: "
+      + ", ".join(f"{k} {s} {kinds[k, s]}" for k in ("sharp", "mild") for s in ("regular", "irregular")))
+
+print("12. exclusions: S2 matched cases, and the frozen rule without later gaps under 70 ms")
+_, cs = w.analyse(rows, keep=lambda r: not r["overlap"])
+for c in cs:
+    if c["peers"]:
+        print(f"  S2 matched {loc(c['case'])} n={c['case']['n']}: peers "
+              + ", ".join(f"{loc(p)}={p['n']}" for p in c["peers"]))
+print("  70 ms cutoff chosen after seeing section 11:")
+
+
+def no_short(r):
+    return all(x >= 0.070 for x in r["gaps"][3:])
+
+
+gone = [r for r in rows if w.opening(r) and not no_short(r)]
+print(f"  eligible rows removed: sharp {sum(w.opening(r) == 'sharp' for r in gone)}, "
+      f"mild {sum(w.opening(r) == 'mild' for r in gone)}: " + ", ".join(loc(r) for r in gone))
+_, cs = w.analyse(rows, keep=no_short)
+w.score(cs, "  without later gaps < 70 ms")
+for c in cs:
+    ps = ", ".join(f"{loc(p)}={p['n']}" for p in c["peers"]) or "no peer"
+    print(f"    {loc(c['case'])} n={c['case']['n']}: peers {ps}")
+
+print("13. base rate and one-sided 95% Wilson bounds (illustration only, not a test)")
+five = [r for r in rows if r["n"] >= 5]
+print(f"  kept rows with >=5 clicks reaching seven: {sum(r['n'] >= 7 for r in five)}/{len(five)} "
+      f"= {sum(r['n'] >= 7 for r in five) / len(five):.3f}")
+for k in ("CETI23-203", "CETI23-223"):
+    f5 = [r for r in five if w.key_of(r["file"]) == k]
+    print(f"    {k}: {sum(r['n'] >= 7 for r in f5)}/{len(f5)} = {sum(r['n'] >= 7 for r in f5) / len(f5):.3f}")
+
+
+def wilson(o, n, z=1.6449):
+    p = o / n
+    mid = (p + z * z / (2 * n)) / (1 + z * z / n)
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return mid - half, mid + half
+
+
+for cut in (1 / 3, 0.40, 0.50):
+    w.SHARP = cut
+    _, cs = w.analyse(rows)
+    m = [c for c in cs if c["peers"]]
+    o, n = sum(c["case"]["n"] >= 7 for c in m), len(m)
+    lo, hi = wilson(o, n)
+    print(f"  cutoff {cut:.3f}: O/n {o}/{n} = {o / n:.3f}, one-sided 95% bounds {lo:.3f} (lower), {hi:.3f} (upper)")
 w.SHARP = 1 / 3
