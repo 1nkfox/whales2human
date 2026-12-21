@@ -1,7 +1,9 @@
 """T-244 follow-up. Hold the calls fixed when changing spectral labels."""
 import argparse
 import itertools
+import random
 import sys
+from bisect import bisect_left
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -230,6 +232,68 @@ def rotations(rows, observed):
     return cutoff
 
 
+def schedules(targets, rng):
+    """Count maximum sets of five-second targets and draw one by its rank."""
+    times, ids = zip(*sorted(targets))
+    following = [bisect_left(times, t + 50) for t in times]
+    n = len(ids)
+    size, ways = [0]*(n+1), [1]*(n+1)
+    take = [0]*n
+    for i in reversed(range(n)):
+        j = following[i]
+        size[i] = max(1 + size[j], size[i+1])
+        if 1 + size[j] == size[i]:
+            take[i] = ways[j]
+        ways[i] = take[i] + (ways[i+1] if size[i+1] == size[i] else 0)
+
+    def draw():
+        i, rank = 0, rng.randrange(ways[0])
+        while i < n:
+            if rank < take[i]:
+                yield ids[i]
+                i = following[i]
+            else:
+                rank -= take[i]
+                i += 1
+    return size[0], ways[0], draw
+
+
+def check_spacing(rows, windows):
+    """Earliest placement vs other equally large choices. Post hoc only."""
+    rng = random.Random(20261221)
+    draws, disjoint = [], set()
+    overlaps, total = 0, 1
+    for tag, targets in sorted(windows.items()):
+        last = kept = -np.inf
+        for start, row in sorted(targets):
+            overlaps += start < last + 50
+            last = start
+            if start >= kept + 50:
+                disjoint.add(row)
+                kept = start
+        size, ways, draw = schedules(targets, rng)
+        print(tag, len(targets), "maximum size", size, "ways", ways)
+        total *= ways
+        draws.append(draw)
+    print("B windows overlapping a previous B outcome", overlaps)
+    first = [c for c in rows if c["row"] in disjoint]
+    gains = compare(first, "disjoint")
+    rotations(first, [g for g, _ in gains])
+    compare([c for c in first if c["date"] != "2014-04-29"], "disjoint-omit-April-2014")
+    samples = []
+    for _ in range(999):
+        chosen = {i for draw in draws for i in draw()}
+        assert len(chosen) == len(first)
+        keep = [c for c in rows if c["row"] in chosen]
+        samples.append([score(keep, q) for q in labels(keep).T])
+    print("maximum sets", total)
+    for name, results in zip(("hand", "auto"), zip(*samples)):
+        saving, wins = np.array(results).T
+        print(name, "999 sets: min, quartiles, max", np.percentile(saving, [0, 25, 50, 75, 100]),
+              "positive", (saving > 0).sum(), "wins", Counter(map(int, wins)),
+              "positive and >=3 wins", ((saving > 0) & (wins >= 3)).sum())
+
+
 def timing(root, rows, details):
     """Placebo before A starts and second view on B, with both histories rebuilt."""
     codas, dates = parent.load(root)
@@ -316,18 +380,7 @@ def timing(root, rows, details):
             print("linked rows A B", a.row, b.row, "end residual (s)", f"{b.end-tb:+.7f}",
                   "competing mark", competing)
     print("W02 buffer crossings", buffered)
-    disjoint = set()
-    overlaps = 0
-    for targets in windows.values():
-        last = kept = -np.inf
-        for start, row in sorted(targets):
-            overlaps += start < last + 50
-            last = start
-            if start >= kept + 50:
-                disjoint.add(row)
-                kept = start
-    print("B windows overlapping a previous B outcome", overlaps)
-    compare([c for c in rows if c["row"] in disjoint], "disjoint")
+    check_spacing(rows, windows)
     print("earlier exclusions", lost, "second-view exclusions", missing)
     keep = set(map(key, earlier))
     compare([c for c in rows if key(c) in keep], "now")
