@@ -151,8 +151,11 @@ def forecast(series):
         persist = angle(current[b], future[b])
         base = angle(history[b], future[b])
         cue = angle(adjusted, future[b])
+        # Post-score diagnostic. Is the capped turn useful on a simpler baseline?
+        simple = angle(toward(current[b], current[a]), future[b])
         result.update({f"{key}{b}": v for key, v in [
             ("stay", persist), ("history", base), ("cue", cue), ("save", base - cue),
+            ("simple", simple),
             ("closer", angle(current[b], current[a]) - angle(future[b], current[a]))]})
     return result
 
@@ -215,12 +218,15 @@ def bounds(rows):
         s = np.array([row["save0"], row["save1"]])
         loss = [[row[key + str(j)] for j in range(2)] for key in ("stay", "history", "cue")]
         gains = np.subtract(loss[0], loss[2])
+        simple = [row["simple0"], row["simple1"]]
         groups[row["day"], row["bout"]].append(
-            [*sorted(s), *s, *np.mean(loss, axis=1), *sorted(gains)])
+            [*sorted(s), *s, *np.mean(loss, axis=1), *sorted(gains),
+             *gains, *np.subtract(loss[0], simple), np.mean(simple)])
     days = defaultdict(list)
     for (day, _), values in groups.items():
         m = np.mean(values, axis=0)
-        m[2:4] = sorted(m[2:4])
+        for start in (2, 9, 11):  # fixed role within bout
+            m[start:start+2] = sorted(m[start:start+2])
         days[day].append(m)
     return np.mean([np.mean(v, axis=0) for v in days.values()], axis=0)
 
@@ -230,7 +236,8 @@ def report(rows):
     bouts = Counter((r["day"], r["bout"]) for r in main)
     print("Bouts", sorted(bouts.items()))
     print("Sample n | flexible low high | fixed/bout low high | equal-role stay history cue"
-          " | flexible vs stay low high")
+          " | flexible vs stay low high | fixed vs stay low high"
+          " | fixed simple turn vs stay low high | equal-role simple error")
 
     def show(name, subset):
         if subset:

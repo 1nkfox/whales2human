@@ -162,3 +162,7 @@ the same capped turn directly to persistence and calculate the same
 bounds. Also check the original comparison on the heading and timing
 perturbations and with one bout removed. Descriptive only, without new
 encounters or a new pass decision.
+
+Direct adjustment cost at least 0.506679° on development for a
+constant caller per bout. April allowed a gain of up to 0.559666°.
+Enumeration verified the bounds. No changes to the primary predictions.

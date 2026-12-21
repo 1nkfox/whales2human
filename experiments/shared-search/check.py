@@ -4,7 +4,7 @@ import csv
 from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 from decimal import Decimal
-from itertools import pairwise
+from itertools import pairwise, product
 from math import atan2, cos, degrees, dist, hypot, radians, sin
 from pathlib import Path
 
@@ -108,9 +108,12 @@ def recount(left, right, t, offset, initial):
         gap = radians(sep(base, goal))
         step = min(gap/10, radians(5))
         cue = norm(base*sin(gap-step) + goal*sin(step)) if sin(gap) > 1e-12 else base
+        arc = radians(sep(now, goal))
+        turn = min(arc/10, radians(5))
+        simple = norm(now*sin(arc-turn) + goal*sin(turn)) if sin(arc) > 1e-12 else now
         yield dict(stay=sep(now, actual), history=sep(base, actual), cue=sep(cue, actual),
                    save=sep(base, actual)-sep(cue, actual), closer=sep(now, goal)-sep(actual, goal),
-                   prior=prior), " ".join(map(str, near))
+                   prior=prior, simple=sep(simple, actual)), " ".join(map(str, near))
 
 
 def check(pair, data, rows):
@@ -160,6 +163,7 @@ def audit(records):
     bouts = Counter((r["day"], r["bout"]) for r in records)
     days = Counter(d for d, _ in bouts)
     totals = defaultdict(lambda: np.zeros(2))
+    losses = defaultdict(lambda: np.zeros((2, 4)))
     tables = [{(0, 0): 0.} for _ in range(3)]
     blocked = Counter()
     prior = Counter()
@@ -173,6 +177,9 @@ def audit(records):
                 prior[float(row["prior"+str(b)]) > 0] += 1
         w = 1 / (len(days) * days[key[0]] * bouts[key])
         totals[key, row["component"]] += gains*w
+        for b in (0, 1):
+            losses[key][b] += w*np.array([float(row[m+str(b)]) for m in
+                                          ("stay", "history", "cue", "simple")])
         allowed = [start or possible(prev, row, b) for b in (0, 1)]
         if not start:
             blocked[2-sum(map(int, allowed))] += 1
@@ -192,6 +199,16 @@ def audit(records):
                     updated[at] = max(updated[at], value + w*gains[b])
             tables[test] = updated
         prev = row
+    # Independent of the interval calculation in score.py. Each bit chooses
+    # the recipient throughout a bout. These are scenarios, not trials.
+    costs = [sum(group[b] for group, b in zip(losses.values(), roles))
+             for roles in product((0, 1), repeat=len(bouts))]
+    stay, history, cue, simple = np.array(costs).T
+    print("Fixed assignments", len(costs), "beat stay", int(sum(stay > cue)),
+          "save >=0.5 vs history", int(sum(history - cue >= .5)))
+    for label, col in [("history-cue", history-cue), ("stay-cue", stay-cue),
+                       ("stay-simple", stay-simple)]:
+        print(label, f"{min(col):.6f} to {max(col):.6f}")
     print("Verified", len(records), "decisions. Prior closer among gains", prior[True],
           "of", sum(prior.values()), "max depth gap m", round(float(max(r["dz"] for r in records)), 2))
     print("Adjacent boundaries excluding 0/1/2 switch directions", [blocked[i] for i in range(3)])
