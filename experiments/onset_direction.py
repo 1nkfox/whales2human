@@ -113,7 +113,7 @@ def intervals(calls, flags, flow):
     if not wear:
         flow["unknown"] += sum(not c.focal for c in calls)
         return []
-    # Work backwards after finding each connected run of annotations.
+    # All rows in a connected run share its terminal time.
     end = {}
     run = []
     right = -(10**40)
@@ -191,7 +191,9 @@ def timeline(calls, flags, mode):
                 return None
         gap = 0 if mode == "reference" else S // 5
         past = count(cue, t - S, t - gap) > 0
-        future = bisect_left(cue, t + S) > bisect_left(cue, t + gap)
+        future = mode != "reference" and bisect_left(cue, t + S) > bisect_left(
+            cue, t + gap
+        )
         original = mode in ("reference", "at_start")
         h = t if original else t - S
         x = (
@@ -314,13 +316,16 @@ def summary(mode, events, flow, details):
         len({v.origin.tag for d, v, z, r in events}),
         sum(sizes > 1),
     )
-    print(
-        "observed past mirror both",
-        *x.sum(0),
-        x.prod(axis=1).sum(),
-        "expected",
-        *means.sum(0),
-    )
+    if ref:
+        print("original observed and expected", x[:, 0].sum(), means[:, 0].sum())
+    else:
+        print(
+            "observed past mirror both",
+            *x.sum(0),
+            x.prod(axis=1).sum(),
+            "expected",
+            *means.sum(0),
+        )
     gain, b = compare(events, ref)
     print("pooled slopes", *b, "hazard ratios", *map(exp, b))
     print("mean gains", *gain.mean(axis=0))
@@ -377,7 +382,13 @@ def summary(mode, events, flow, details):
                 int(z[1]),
                 *g,
             )
-    if mode != "main":
+    if mode not in (
+        "main",
+        "isolated",
+        "strict",
+        "isolated_restored",
+        "strict_restored",
+    ):
         return
     # Using subset sums makes an all-positive sign pattern an exact tie.
     tails = sum(
@@ -398,6 +409,8 @@ def summary(mode, events, flow, details):
     omit, _ = compare([e for e in events if e[0] != lead], short=True)
     dropped = (omit[:, 0] - omit[:, 1]).mean()
     print("refit without", lead, "gains", *omit.mean(0), "difference", dropped)
+    if mode != "main":
+        return
     passed = (
         diff.mean() >= 0.01
         and gain[:, 0].mean() > 0
@@ -409,7 +422,119 @@ def summary(mode, events, flow, details):
     print("direction prediction", "passes" if passed else "fails")
 
 
-def run(root, details):
+def isolation(tags, dates, flags, details):
+    """Post hoc check. Keep all controls for a matched baseline on the selected cases."""
+    observed = np.zeros(3)
+    expected = np.zeros(3)
+    panels = {name: [] for name in ["isolated", "strict"]}
+    restored = {name: [] for name in panels}
+    flow = Counter()
+    for tag, calls in sorted(tags.items()):
+        ivs = intervals(calls, flags, Counter())
+        wear = [c.start for c in calls if c.focal == "1.0"]
+        other = [c.start for c in calls if c.focal == "0.0"]
+        stop = sorted(
+            [c.start for c in calls if c.line in flags]
+            + [c.last for c in calls if c.focal == "0.0" and not c.complete]
+        )
+        bounds = {}
+        for c in calls:
+            a, b = bounds.get(c.rec, (c.start, c.last))
+            bounds[c.rec] = (min(a, c.start), max(b, c.last))
+        normal = timeline(calls, flags, "main")
+        clean = timeline(calls, flags, "unshared")
+
+        def overlaps(t, other=other, wear=wear):
+            past = future = leads = False
+            for x in other[bisect_right(other, t - S) : bisect_left(other, t + S)]:
+                if abs(t - x) < S // 5:
+                    continue
+                for y in wear[bisect_right(wear, x - S) : bisect_left(wear, x + S)]:
+                    if y != t and abs(y - x) >= S // 5:
+                        past |= x < t
+                        future |= x > t
+                        leads |= t < x < y
+            return past, future, leads
+
+        def exclude(w, e, case, bounds=bounds, stop=stop, wear=wear):
+            t = w.origin.last + e
+            a, b = bounds[w.origin.rec]
+            if t - 2 * S < a or t + 2 * S > b:
+                return "bracket"
+            if bisect_right(stop, t + 2 * S) > bisect_left(stop, t):
+                return "censor"
+            if bisect_left(wear, t + 2 * S) - bisect_right(wear, t - 2 * S) != int(
+                case
+            ):
+                return "neighbor"
+            if not case and w.length < e + 2 * S:
+                return "short"
+            return None
+
+        for v in ivs:
+            e = v.length
+            if not v.target or e < S:
+                continue
+            risk = [w for w in ivs if w.length >= e]
+            observed += overlaps(v.origin.last + e)
+            expected += np.mean([overlaps(w.origin.last + e) for w in risk], axis=0)
+            why = "early" if e < 2 * S else exclude(v, e, True)
+            if why:
+                flow["event " + why] += 1
+                continue
+            keep = [v]
+            for w in risk:
+                if w is v:
+                    continue
+                if reason := exclude(w, e, False):
+                    flow["control " + reason] += 1
+                    continue
+                keep.append(w)
+            flow["controls retained"] += len(keep) - 1
+            for name, fn in [("isolated", normal), ("strict", clean)]:
+                members = [
+                    w
+                    for w in keep
+                    if name == "isolated" or w.origin.rec == v.origin.rec
+                ]
+                if len(members) == 1:
+                    flow["singleton " + name] += 1
+                    continue
+
+                def make(group, tag=tag, v=v, fn=fn, e=e):
+                    return (
+                        dates[tag],
+                        v,
+                        np.array(fn(v, e), float),
+                        np.array([fn(w, e) for w in group], float),
+                    )
+
+                panels[name].append(make(members))
+                restored[name].append(make(risk))
+
+    print(
+        "overlap past mirror mirror-before-next observed",
+        *observed,
+        "expected",
+        *expected,
+    )
+    print("isolation exclusions", dict(flow))
+    for name, kept in panels.items():
+        raw = restored[name]
+        thin = np.zeros(2)
+        for (_, _, z, r), (_, _, _, k) in zip(raw, kept, strict=True):
+            control = (r[:, :2].sum(0) - z[:2]) / (len(r) - 1)
+            thin += (z[:2] + (len(k) - 1) * control) / len(k)
+        print(name, "uniform thinning expected", *thin)
+        for label, group in [(name, kept), (name + "_restored", raw)]:
+            group.sort(key=lambda item: item[0])
+            if len({d for d, *_ in group}) < 2:
+                print(label, "insufficient dates")
+                continue
+            summary(label, group, Counter(), details)
+
+
+def run(root, details, isolate):
     tags, dates, flags = inputs(root)
     print("flagged", len(flags))
     if len(flags) != 457:
@@ -417,11 +542,14 @@ def run(root, details):
     for mode in ("reference", "main", "unshared", "excerpt", "at_start"):
         events, flow = design(tags, dates, flags, mode)
         summary(mode, events, flow, details)
+    if isolate:
+        isolation(tags, dates, flags, details)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--isolate", action="store_true")
     args = parser.parse_args()
-    run(args.root, args.details)
+    run(args.root, args.details, args.isolate)
