@@ -663,6 +663,35 @@ earlier activity ratio, observed log activity, three log forecasts and gain.
 Negative gain marks a loss. This reconstructs the test given the published
 role labels, processed sensors and W02 release cutoffs.
 
+## Partner rhythm change
+
+[T-271](../theories/failed/partner-shape.md) tests whether the preceding
+voice's change in gap shape helps after accounting for the recipient's
+history, local activity and the current opening. Use [S01](#start-with-one-file)
+and Python 3.12 with NumPy 2.3.5. Keep the output folder outside the repo.
+
+```sh
+python3 -IB experiments/test_partner_shape.py
+python3 -IB experiments/partner_shape.py "$D/S01/sperm-whale-dialogues.csv" --out "$D/shape-results"
+python3 -IB experiments/partner_shape_audit.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+For the original analysis, expect eight tests and 98 turns on seven dates. The average date MAE
+increases from 0.097598 to 0.099592. See the [original plan](partner-shape-plan.md)
+and [additional checks](partner-shape-audit.md). Keep row-level predictions private.
+
+**Post-review [release check](../theories/failed/partner-shape.md#suspected-tag-release).** Add the pinned [S19A](../SOURCES.md#s19a-retagged-deployment) file as shown below.
+Exclude codas ending at or after the suspected release time, then repeat
+with a 30 s margin. Rebuild the sample and refit under each rule.
+On 94 turns the equal-date gain is −0.002942 under both cutoffs.
+
+```sh
+mkdir -p "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/retagged.csv"
+python3 -IB experiments/test_partner_shape_release.py
+python3 -IB experiments/partner_shape_release.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv" > "$D/release271.json"
+```
+
 ## Two-buoy pace test
 
 [Plan](array-pace-plan.md) · [analysis](array_pace.py) · [result](../theories/current/array-pace.md).
@@ -733,6 +762,55 @@ Expect `T-15 rows, linked, double rows: 307 0 []`.
 ## Source checks across branches
 
 [T-109](source-audit.md) compares two or more local copies of `SOURCES.md` without running contributor code. [Replay the first 99 PR ledgers](source-audit.md#reproduce-the-snapshot) with Python 3.11+ and the [pinned versions](source-heads.tsv). Four proposed IDs have differing titles, and one file hash has nine ID labels.
+
+## Recipient sex
+
+[T-210 report](../theories/current/recipient-sex.md) · [plan and changes](recipient-sex-plan.md) ·
+[forecasts](recipient_sex.py) · [independent calculation](recipient_sex_check.py)
+
+Use an external directory `D` with [S01](../SOURCES.md#s01-dominica-dialogues)
+and [S19A](../SOURCES.md#s19a-retagged-deployment) below. From the
+[Jacobs et al. v2 archive](https://doi.org/10.17632/msvscjgtfp.2)
+download just the following eight files into `$D/S06`. No WAVs needed.
+
+- Development uses `sw14_119aprh10.mat`, `sw14_119bprh10.mat`,
+  `sw15_078aprh10.mat`, `sw15_078cprh10.mat`, `sw15_090aprh10.mat`
+  and `sw15_090bprh10.mat`.
+- The separate [previously scored date](#which-recordings-count)
+  uses `sw15_091aprh10.mat` and `sw15_091bprh10.mat`.
+
+Run from the checkout. Tested with Python 3.14.6. The only manual
+classification is the [fixed roster](recipient-sex-plan.md#before-scoring)
+from [Tønnesen et al.](../SOURCES.md#s196t-tag-inventory).
+The scorer checks the input hashes and the name, ID and date join.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S01" "$D/Assayag" "$D/S06"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/Assayag/roles.csv"
+python3 -m venv "$D/sex-env"
+P="$D/sex-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+"$P" -I experiments/recipient_sex.py "$D" --details > "$D/development.txt"
+"$P" -I experiments/recipient_sex_check.py "$D" < "$D/development.txt"
+"$P" -I experiments/recipient_sex.py "$D" --spent --details > "$D/april.txt"
+"$P" -I experiments/recipient_sex_check.py "$D" --spent < "$D/april.txt"
+```
+
+Expect **62 pairs**, mean absolute error .351094 m from history (H),
+.317583 using sex, .368701 updating everyone, .302958 for a flat
+female weight. April 1 alone gives **22 pairs**, respectively 1.003994,
+.821501, .821501 and .846713 m. On each run the `L>0` surface rule
+matches every prediction using sex. The checker rebuilds the selected
+pairs at the reported offsets and the eight predictions, donor depth
+and observed value on each row to nine printed decimals.
+
+`exclude` gives S01 lines in tag order, `case` gives caller then recipient
+(header is line 1), pulse support, prior convergence flag, three-click
+span in seconds, depths and saving in metres. Negative gain means a
+miss versus H. D projects the caller's vertical change onto B, L projects
+B's own change. The exact shift counts include the original arrangement.
 
 ## Vertical gap
 
@@ -3049,18 +3127,149 @@ gap limit and 60 with alternate tags. `--details` prints each source
 line's disposition for A and the prior, A and return lines, predictions
 and errors for each scored case. No manual labels or external model.
 
+## Recipient pitch
+
+[T01 result and exclusions](../theories/failed/recipient-pitch.md) ·
+[frozen plan](recipient-pitch-plan.md) · [follow-up checks](recipient-pitch-checks.md).
+Use the [S01 CSV](#start-with-one-file) and all 12 S06 files from
+[dive forecasts](#dive-forecasts) outside the checkout, preserving original
+bytes. Download them manually from the linked archive. The script verifies
+the launch checksums. Tested with Python 3.12.16, NumPy 2.3.5 and SciPy 1.17.0.
+
+```sh
+D="$HOME/whales2human-inputs"
+python3 -m venv "$D/pitch-env"
+"$D/pitch-env/bin/python" -m pip install numpy==2.3.5 scipy==1.17.0
+mkdir -p "$D/Assayag"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/Assayag/roles.csv"
+"$D/pitch-env/bin/python" -I experiments/recipient_pitch.py "$D" --roles "$D/Assayag/roles.csv" --details
+```
+
+Omit the curl command and `--roles` argument to skip only the
+[S19A label audit](../SOURCES.md#s19a-retagged-deployment). Omit `--details`
+for just the counts and scores. Expect 42 primary events on four dates,
+9/13 vs 16/29 lower endpoints, mean absolute errors 5.810903° (no change),
+6.385559° (history) and 6.146825° (add tempo), 1,788/3,600 shifts at
+least as favorable and 42 unique non-focal matches with the optional input.
+Each detail block gives the S01 line including header, flags, true rotation,
+both forecasts, absolute errors, whether tempo worsened error, and endpoint
+pitches in degrees. The same events can appear in multiple diagnostics.
+
+The earlier [listener depth test](#listener-depth) asks about a 3 m depth
+increase 20 seconds after click five. Here the one-second deadline starts
+at the first arrival. Measure signed pitch change over the next five seconds.
+On 42 cases the 0.239° gain over history falls short of 0.25° and the
+unchanged-pitch forecast still has lower error. For manual checks, the
+trailing medians are −6.516° → −1.232° on S01 row 1304 and
+−9.049° → −16.467° on row 2218.
+
+Keep both orders of the interleaving screen. Applying six-second spacing
+first and removing interleaved openings from the 42 leaves 20 cases
+(4.774° → 4.812°). Removing them before spacing leaves 27 (7.610° → 7.796°).
+Only 18 cases coincide. In the second order row 926 is excluded early,
+so 928 qualifies and blocks 930 just 5.9118 seconds later.
+
+## Overlapping endings
+
+[T-50](../theories/current/offset.md) · [forecast plan](offset-plan.md) ·
+[later control](offset-check.md) · [analysis](offset.py). Use the
+[S01 dialogue file](#start-with-one-file) and [S06 pressure files](#dive-forecasts)
+for sw14_106a, 114b, 119a and sw15_061b, 078a, 085a, 090a. Use the
+[manifest](inputs.sha256) filenames ending in `prh10.mat`. The script
+checks original bytes, assigns row numbers with the CSV header as 1 and
+needs no hand labels. Tested with Python 3.12.16.
+
+```sh
+D="$HOME/whales2human-inputs"
+python3 -m venv .venv
+.venv/bin/python -m pip install numpy==2.3.5 scipy==1.17.0
+.venv/bin/python -I experiments/offset.py "$D" --details
+```
+
+Expect **179 scored on seven dates**, 112 smaller errors, 67 larger.
+Equal-date absolute error is 50.75089 vs 49.59160 ms, swap tail .162,
+gain with prior movement −1.39309 ms. The post hoc B lookup alone gives
+43.92343 ms. The details list every pair, A1 minus B1, B3 minus A2,
+predicted and actual A durations, actual time left in B, both forecasts
+and reduction in error (all ms). The last columns flag an endpoint
+clear of other marks within 8 ms and name the B row paired for swaps.
+
+An independent recount used decimal timestamps and enumerated all A
+partners per B row in each REC. To check the regressions, append one row
+per slope to the standardized design with a single √10 in its column, a
+zero intercept entry and target zero. Solve ordinary least squares. This
+recovered every pair and matched all displayed primary forecasts and
+gains within 0.0000005 ms. Separate calculations also recovered the
+motion scores and direct B lookup. Truncating each REC at B3 preserved
+all 966 eligibility decisions and the selected prefix features. These
+are computation checks on the same dates.
+
+## Third role after two starts
+
+[T-51](../theories/failed/thirdvoice.md) · [Plan](thirdvoice-plan.md) ·
+[Sharma et al., S01](../SOURCES.md#s01-dominica-dialogues).
+Use the original CSV and `D` from [Start with one file](#start-with-one-file).
+Python 3.11+ standard library only. No manual assignments.
+
+```sh
+python3 -I experiments/thirdvoice.py "$D/S01/sperm-whale-dialogues.csv" --details
+```
+
+Expect 201 forecasts and 188 scores on five dates, with outside roles
+in 29/56 close and 48/132 farther starts. Equal-date Brier rises from
+0.164423 to 0.166424 after adding the cutoff. The script prints every
+refit and shift, then a separate post hoc check without earlier outside
+clicks crossing the pair (150 scores, gain +0.001415).
+
+Omit `--details` for summaries. With it, `skip` gives the reason and
+source lines, counting the header as line 1. Each `case` gives the
+segment, three source lines, close and outside flags, prior appearance
+of C's label, clearance in ms, two probabilities, two squared errors
+and an earlier outside click flag. Recount by averaging each error
+column within deployment, then averaging the five means.
+
+## Three-minute returns
+
+[T-53](../theories/failed/resurfacing.md) uses the original
+[S01 dialogues](../SOURCES.md#s01-dominica-dialogues) and all twelve
+[S06 v2](../SOURCES.md#s06-depth-and-posture) files in
+[inputs.sha256](inputs.sha256). Follow [Dive forecasts](#dive-forecasts)
+to place them outside the checkout. Also save the
+[S19A CSV from Assayag et al.](../SOURCES.md#s19a-retagged-deployment) with its original
+bytes as `$D/Assayag/roles.csv`. All fourteen hashes are checked. Tested
+on Python 3.12.16 with NumPy 2.3.5 and SciPy 1.17.0.
+
+```sh
+D="$HOME/whales2human-inputs"
+python3 -m venv "$D/return-env"
+"$D/return-env/bin/python" -m pip install numpy==2.3.5 scipy==1.17.0
+"$D/return-env/bin/python" -I experiments/resurfacing.py "$D" --details
+```
+
+Expect **51** decisions, 0/9 fast and 24/42 slower returns. Equal-date
+Brier **.17324050** from history and **.18569036** with tempo, 636/999
+rotations at least as favorable. The [script](resurfacing.py) prints the
+[planned analysis](resurfacing-plan.md) and [additional checks](resurfacing-checks.md).
+With `--details` each row gives the source line including header,
+tag, tempo, interleaving, rise by clicks one and five, delay in seconds
+(dash for no visit in time), probabilities and mistakes at ≥.5.
+
+**Independent recount.** A separate implementation on the same files
+recovered all 51 rows, flags and outcomes, both probabilities to eight
+decimals and the rotation count. To repeat the check independently, sort
+decimal arrival times per tag and count all marks within 2 ms of each
+prefix click, truncating each search at the fifth arrival. Inspect the first four gaps only for the
+Assayag join. Compute trailing medians by sliding five-sample windows,
+split the indices at ≤10 m into consecutive runs and keep their starts
+if length ≥50. Search the first such start strictly after each decision,
+floored to 10 Hz. Fit a SciPy cKDTree on the other dates' scaled grid
+histories. Query 30 neighbors, convert the smoothed counts to odds and
+apply the multipliers. For the rotation check draw 999 offsets per bin
+in date then time order and rotate the ordered labels right by each offset.
+No manual annotation or new field observations enter this check.
 ## W03 voice check
-
-```sh
 python3 -I experiments/w03_voices.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S01/sperm-whale-dialogues.csv"
-```
-
 The [plan](w03-voices-plan.md) was frozen before any W03 IPI was viewed. Expect 12 joined S01 opportunities, 1 not joined, 6 May abstentions. Rows 1784/1785 are **distinct** (0.3500 ms). Rows 1917/1918 are **ambiguous** (0.0917 ms). Verdict *UNRESOLVED*; no pair is echo-like. A separate recount from the raw columns gave the same click IPIs.
-
 The May pair addendum ([plan](w03-voices-may-plan.md)) needs `sw140b_Coda_27.flac` from the [S04 audio folder](../SOURCES.md#s04-may-recordings) (SHA-256 `d3edd51e6ef61723d626b478cb50713821feb881e2262722135ead9908221ed0`), the matching worksheet, and NumPy, SciPy, `soundfile` and `xlrd==2.0.2`.
-
-```sh
 .venv/bin/python -I experiments/w03_may_ipi.py "$D/S04audio/sw140b_Coda_27.flac" "$D/S04/sw140b_Coda_27.xls"
-```
-
 Expect 3,933 detected clicks. The positive control is **32/74** (fails the 70 % rule), with **14,937** A6/b6 candidates at 6 start times. Verdict *ABSTAIN*. We kept the failed method as frozen rather than retuning it on this clip.
