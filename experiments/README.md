@@ -4229,3 +4229,27 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Reply sensitivity
+
+[Plan](reply-sensitivity-plan.md) · [analysis](reply_sensitivity.py) · [result](reply-sensitivity.md).
+Exploratory diagnostic. It plants a reply of known strength in rotated
+[S01](../SOURCES.md#s01-dominica-dialogues) time lines and counts how often
+three verdict rules find it. Use the dialogue CSV from
+[Start with one file](#start-with-one-file). Needs NumPy; we ran 2.5.3 on
+Python 3.13.18, about ten minutes on one core.
+
+```sh
+python3 -m venv "$D/reply-env"
+"$D/reply-env/bin/python" -m pip install numpy==2.5.3
+"$D/reply-env/bin/python" -I experiments/reply_sensitivity.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect 58 pairs on 13 dates, 39 on the 7 development dates, 1,319 A and
+859 B codas. On 13 dates the rules fire at 0.030, 0.055 and 0.045 with
+nothing planted and at 0.085, 0.540 and 0.940 for a planted share of 0.5.
+On 7 dates they fire at 0.040, 0.020 and 0.015 and at 0.100, 0.355 and
+0.420, with the line `VERDICT for the usual 7-date design: blind`. Real
+S01 pooled gain +0.00191 (tail 0.015) on 13 dates. `--corpora N` changes
+the 200 corpora per row and with them the expected numbers. Seed 140.
+
