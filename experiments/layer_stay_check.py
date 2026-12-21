@@ -20,7 +20,7 @@ SHA = "aba021b76f73f759ac98bc435e85faaca4320812a3526502917365b6cbdbd7b8"
 EARLY_SHA = "966fe64865e55ed970cfd2e1cc54f271b9daa00dc8ae6b5764fcb9c5e06860bb"
 
 
-def read(path, early=False):
+def read(path, early=False, third=False):
     if hashlib.sha256(path.read_bytes()).hexdigest() != (EARLY_SHA if early else SHA):
         raise ValueError(f"Unexpected bytes in {path.name}")
     raw = pyreadr.read_r(str(path))
@@ -39,6 +39,8 @@ def read(path, early=False):
     tags = {}
     for group, names in (EARLY if early else PAIRS).items():
         prefix = ("sw05_" if group == 199 else "sw17_") if early else "sw19_"
+        if third and group == 8:
+            names = (*names, "255d")
         for tag in names:
             h = m[m.ind == prefix + tag]
             if len(h) < 8 or not (np.diff(h.tick) == 600).all():
@@ -110,14 +112,41 @@ def logits(x, y, test):
     return z[test] @ fit.x
 
 
-def check(source, details, earlier):
+def third_checks(tags, partner, data, losses):
+    anchors = set(data.b_row)
+    other = next(name for name in PAIRS[8] if name != partner)
+    shared = set()
+    for pair in (PAIRS[8], (other, "255d")):
+        overlap = anchors.intersection(r[4] for r in cases(tags, {8: pair}))
+        print("Shared B anchors with", pair, len(overlap))
+        shared.update(overlap)
+    subsets = {"Unique B": anchors - shared}
+    retained = [r.tick for r in tags["255d"] if r.valid]
+    for minutes in (30, 60):
+        # Truncate the tag itself so a forecast cannot retain a removed endpoint.
+        short = [r for r in tags["255d"] if r.tick < retained[-minutes]]
+        kept = cases({**tags, "255d": short}, {8: (partner, "255d")})
+        subsets[f"Cut {minutes}"] = {r[4] for r in kept}
+    for label, rows in subsets.items():
+        mask = data.b_row.isin(rows).to_numpy()
+        print(label, f"{data.stay[mask].sum()}/{mask.sum()}",
+              losses[:, mask].mean(1) if mask.any() else "no cases")
+
+
+def check(source, details, earlier, third):
     columns = "group A a_row B b_row lag mark stay prior".split()
     offsets = ["delta1", "delta2"]
     fields = columns + offsets + ["x"]
-    data = pd.DataFrame(cases(read(source)), columns=fields).sort_values("b_row")
+    tags = read(source, third=bool(third))
+    data = pd.DataFrame(cases(tags), columns=fields).sort_values("b_row")
     training = data
+    groups = PAIRS
     if earlier:
-        data = pd.DataFrame(cases(read(earlier, True), EARLY), columns=fields).sort_values("b_row")
+        tags, groups = read(earlier, True), EARLY
+    elif third:
+        groups = {8: (third, "255d")}
+    if earlier or third:
+        data = pd.DataFrame(cases(tags, groups), columns=fields).sort_values("b_row")
     text = details.read_text(encoding="utf-8-sig")
     start = text.index(",".join(columns))
     given = pd.read_csv(io.StringIO(text[start:])).sort_values("b_row")
@@ -125,7 +154,7 @@ def check(source, details, earlier):
     np.testing.assert_allclose(data[offsets], given[offsets], atol=1e-8, rtol=0)
     base, q = np.empty(len(data)), np.empty(len(data))
     group_id = data.group.to_numpy()
-    for fold in ([None] if earlier else PAIRS):
+    for fold in ([None] if earlier else groups):
         train = training if earlier else training[training.group != fold]
         target = np.ones(len(data), dtype=bool) if earlier else group_id == fold
         combined = pd.concat([train, data[target]])
@@ -138,23 +167,28 @@ def check(source, details, earlier):
     delta = abs(probs - given[["p", "q", "updated"]].to_numpy())
     np.testing.assert_allclose(delta, 0, atol=1e-7)
     y = data.stay.to_numpy()
+    per_row = np.logaddexp(0., (1 - 2 * y) * np.stack((base, update)))
     losses = []
-    for group in (EARLY if earlier else PAIRS):
+    for group in groups:
         test = group_id == group
         if not test.any():
             print(group, "no cases")
             continue
-        scores = np.stack((base[test], update[test]))
-        loss = np.logaddexp(0., (1 - 2 * y[test]) * scores).mean(1)
+        loss = per_row[:, test].mean(1)
         losses.append(loss)
         print(group, f"{sum(y[test])}/{sum(test)}", *loss, "max discrepancy", delta[test].max())
-    print("Equal groups" if earlier else "Equal pairs", *np.mean(losses, axis=0))
+    if third:
+        third_checks(tags, third, data, per_row)
+    else:
+        print("Equal groups" if earlier else "Equal pairs", *np.mean(losses, axis=0))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("details", type=Path)
-    parser.add_argument("--earlier", type=Path)
+    variant = parser.add_mutually_exclusive_group()
+    variant.add_argument("--earlier", type=Path)
+    variant.add_argument("--third-tag", choices=PAIRS[8])
     args = parser.parse_args()
-    check(args.source, args.details, args.earlier)
+    check(args.source, args.details, args.earlier, args.third_tag)

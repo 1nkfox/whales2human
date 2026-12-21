@@ -4,7 +4,7 @@ import argparse
 import hashlib
 import warnings
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import numpy as np
@@ -43,7 +43,7 @@ class Track:
                 self.strokes[i-1], self.strokes[i-5:i].mean()]
 
 
-def read(path, earlier=False):
+def read(path, earlier=False, third=False):
     if hashlib.sha256(path.read_bytes()).hexdigest() != (EARLIER_SHA if earlier else SHA):
         raise ValueError("Unexpected input digest")
     with warnings.catch_warnings():
@@ -57,7 +57,10 @@ def read(path, earlier=False):
     else:
         m["base"] = obj["fitBool_baseline"]
     tracks = {}
-    for group, pair in (EARLIER if earlier else PAIRS).items():
+    groups = EARLIER if earlier else PAIRS
+    if third:
+        groups = {**PAIRS, 8: (*PAIRS[8], "255d")}
+    for group, pair in groups.items():
         prefix = ("sw05_" if group == 199 else "sw17_") if earlier else "sw19_"
         for name in pair:
             g = m[m.ind == prefix + name]
@@ -168,6 +171,9 @@ def predict(df, training=None):
 
 
 def summary(name, df):
+    if df.empty:
+        print(name, "no cases")
+        return
     stats = df.groupby("group")[["base", "cue", "gain", "slope"]].mean()
     print(name, len(df), "experiments", len(stats), " ".join(
         f"{k}={v:.8f}" for k, v in stats.mean().items()))
@@ -206,22 +212,56 @@ def rotations(df):
     return tail
 
 
+def third_checks(tracks, partner, df, score):
+    # A common B boundary may have different target bands for two callers.
+    other = next(tag for tag in PAIRS[8] if tag != partner)
+    shared = set()
+    for pair in (PAIRS[8], (other, "255d")):
+        comparison = opportunities(tracks, groups={8: pair}, report=False)
+        overlap = set(df.b_row).intersection(comparison.get("b_row", []))
+        shared.update(overlap)
+        print("B boundaries also in", *pair, len(overlap))
+    summary("unshared boundaries", df[~df.b_row.isin(shared)])
+    for a, rows in df.groupby("A"):
+        print(a, "to", rows.B.iloc[0], "stays/trials by mark",
+              {k: (int(g.stay.sum()), len(g)) for k, g in rows.groupby("mark")})
+        summary("direction", rows)
+    for minutes in (30, 60):
+        d = tracks["255d"]
+        last = d.time[d.base].max()
+        shorter = replace(d, base=d.base & (d.time <= last - minutes*600))
+        summary(f"trim {minutes} min", score(trimmed=shorter))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("file", type=Path)
-    parser.add_argument("--earlier", type=Path, help="fit on 2019 and score S148M instead")
+    sample = parser.add_mutually_exclusive_group()
+    sample.add_argument("--earlier", type=Path, help="fit on 2019 and score S148M instead")
+    sample.add_argument("--third-tag", choices=PAIRS[8], help="pair this tag with 255d")
     parser.add_argument("--details", action="store_true")
     args = parser.parse_args()
-    tracks = read(args.file)
+    partner = args.third_tag
+    tracks = read(args.file, third=bool(partner))
     earlier = read(args.earlier, True) if args.earlier else None
 
-    def score(offset=0, reflect=False):
+    def score(offset=0, reflect=False, trimmed=None):
+        if partner:
+            train = {g: tags for g, tags in PAIRS.items() if g != 8}
+            fit = opportunities(tracks, offset, reflect, train, report=False)
+            tags = tracks if trimmed is None else {**tracks, "255d": trimmed}
+            test = opportunities(tags, offset, reflect, {8: (partner, "255d")},
+                                 report=trimmed is None)
+            return predict(test, training=fit) if len(test) else test
         later = opportunities(tracks, offset, reflect, report=earlier is None)
         if earlier is None:
             return predict(later)
         return predict(opportunities(earlier, offset, reflect, EARLIER), training=later)
 
     df = score()
+    if df.empty:
+        print("no eligible cases, inconclusive")
+        return
     print("lag seconds", sorted(df.lag.unique().tolist()))
     supported = 0
     for group, g in df.groupby("group"):
@@ -231,10 +271,14 @@ def main():
             print(group, "mark", flag, "stay", h.stay.sum(), "/", len(h),
                   "already", h.prior.sum(), "better", (h.gain > 0).sum(),
                   "worse", (h.gain < 0).sum())
-    stats = summary("transfer" if earlier else "primary", df)
+    name = f"{partner}/255d" if partner else ("transfer" if earlier else "primary")
+    stats = summary(name, df)
     print(stats.to_string(float_format="%.8f"))
-    omit = (stats.gain.sum()-stats.gain)/(len(stats)-1)
-    print("omit from score", omit.round(8).to_dict())
+    if len(stats) > 1:
+        omit = (stats.gain.sum()-stats.gain)/(len(stats)-1)
+        print("omit from score", omit.round(8).to_dict())
+    if partner:
+        third_checks(tracks, partner, df, score)
     tail = rotations(df)
     gain = stats.gain
     if supported < 3:
