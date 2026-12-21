@@ -19,6 +19,7 @@ MOST, APART, CLEAR = 8, 2, 2                      # matched moments, seconds bet
 RULES = {"fresh": (60, .3, 3), "voice": (300, .5, 1)}   # reach in s, log rotation, fewest
 LEVEL = .05 / len(RULES)
 RULES |= {"lead": RULES["fresh"], "own": RULES["fresh"]}   # no vote: the calls behind the lead, the wearer's own codas
+RULES["rest"] = (300, .5, 2)                      # prediction 3, calls that prediction 1 left out
 BINS = ("0-2 s", "2-4 s", "4-6 s", "6-8 s")
 SAME, OTHER, RECENT = .05, .10, 15                # ms between pulse intervals, seconds since the previous coda
 
@@ -95,16 +96,16 @@ def linked(tags):
     return group
 
 
-def moments(tag, name, spent, shift=0):
+def moments(tag, name, spent, shift=0, done=()):
     """Yield each call of a contrast with the seconds that may serve as its comparison, nearest first."""
     reach = RULES[name][0]
-    voice = "wearer" if name == "own" else "other"
+    voice = "wearer" if name == "own" else "other"      # done: calls scored before, kept 4 s away
     same = tag.start[voice]
     calls = [c for c in tag.calls if c[2] == voice]
     if name != "voice":
         for s, _, _, row in calls:
             away = np.abs(spent - s).min() if len(spent) else np.inf
-            if name == "own" or (away == 0 if name == "lead" else away >= 13):
+            if name == "own" or (away == 0 if name == "lead" else away >= 13) and (len(done) == 0 or np.abs(done - s).min() >= 4):
                 z = s + shift
                 yield z, row, (t for j in range(5, reach + 1) for t in (z - j, z + j) if np.abs(same - t).min() > CLEAR)
     else:
@@ -119,13 +120,13 @@ def moments(tag, name, spent, shift=0):
                 yield s, row, sorted(same, key=lambda t: abs(t - s))
 
 
-def select(tags, spent, name, shift=0):
+def select(tags, spent, name, shift=0, done=None):
     """Sets of one call (member 0) and its matched moments. The shift moves time zero away from the call."""
     sets, tally = [], Counter()
     _, like, least = RULES[name]
     for label, tag in tags.items():
         last = -np.inf
-        for s, row, options in moments(tag, name, np.array(spent.get(label, [])), shift):
+        for s, row, options in moments(tag, name, np.array(spent.get(label, [])), shift, np.array((done or {}).get(label, []))):
             tally["calls"] += 1
             if tag.calls_in("wearer", s + .1 * (name == "own"), s + 4):      # its own coda is time zero
                 tally["wearer calls within 4 s"] += 1
@@ -141,9 +142,17 @@ def select(tags, spent, name, shift=0):
                 last = s
                 tally["kept"] += 1
                 at = np.array([int(10 * s)] + kept)
-                sets.append({"date": tag.date, "tag": label, "row": row, "five": tag.five[at], "at": at,
+                sets.append({"date": tag.date, "tag": label, "row": row, "s": s, "five": tag.five[at], "at": at,
                              "after": np.stack([tag.two[at + b] - tag.five[at] for b in (20, 40, 60, 80)], -1)})
     return sets, tally
+
+
+def times(tags, spent):
+    """When the calls of prediction 1 arrived, by tag."""
+    done = {}
+    for s in select(tags, spent, "fresh")[0]:
+        done.setdefault(s["tag"], []).append(s["s"])
+    return done
 
 
 def share(own, others):
@@ -179,9 +188,9 @@ def calibrate(sets, group, runs=400):
     # A set with one matched moment has no spare, so compare that moment with another set's from the same date.
     pools = {d: np.concatenate([s["after"][1:, 1] for s in sets if s["date"] == d]) for d in set(dates)}
     base = {d: np.concatenate([s["five"][1:] for s in sets if s["date"] == d]) for d in set(dates)}
-    for keep in (1, .7, .5):
+    for keep in (1, .7, .5, .8):
         for part in ((0,) if keep == 1 else (.5, 1)):
-            found = []
+            found, mean = [], []
             for _ in range(5 * runs if keep == 1 else runs):
                 u = np.empty(len(sets))
                 for i, s in enumerate(sets):
@@ -192,10 +201,11 @@ def calibrate(sets, group, runs=400):
                     m = rng.integers(len(f))
                     own = np.log(1 + keep * (np.exp(f[m] + b[m]) - 1)) - b[m] if rng.random() < part else f[m]
                     u[i] = share(own, np.delete(f, m))
+                mean.append(u.mean())
                 p = p_lower(u, dates, 999), p_lower(u[rest], dates[rest], 999), p_lower(u, links, 999)
                 found.append((p[0] <= LEVEL, p[1] <= LEVEL, p[2] <= .05, p[0] <= LEVEL and p[1] <= LEVEL and p[2] <= .05))
             print(f"  rotation × {keep} in {part:.0%} of calls: by date, without the largest date, by linked dates, all three",
-                  np.mean(found, 0).round(3))
+                  np.mean(found, 0).round(3), f"mean share {np.mean(mean):.3f}")
 
 
 def slide(tags, spent, seed, runs):
@@ -214,8 +224,9 @@ def slide(tags, spent, seed, runs):
             new.calls = sorted((to(s), to(s) + e - s, v, row) for s, e, v, row in tag.calls)
             new.start = {v: np.sort(to(t)) for v, t in tag.start.items()}
             lead[label] = to(np.array(spent.get(label, [])))
-        for name in ("fresh", "voice"):
-            sets = select(moved, lead, name)[0]
+        done = times(moved, lead)
+        for name in ("fresh", "voice", "rest"):
+            sets = select(moved, lead, name, done=done if name == "rest" else None)[0]
             u = np.array([share(s["after"][0, 1], s["after"][1:, 1]) for s in sets])
             print(f"{name} {u.mean():.4f} p={p_lower(u, np.array([s['date'] for s in sets]), 1999):.4f} n={len(u)}", flush=True)
 
@@ -225,19 +236,21 @@ def main():
     parser.add_argument("root", type=Path)
     parser.add_argument("--calibrate", action="store_true")
     parser.add_argument("--slide", type=int, nargs=2, metavar=("SEED", "RUNS"))
+    parser.add_argument("--only", nargs="+", choices=RULES)
     args = parser.parse_args()
     tags, spent = read(args.root)
     if args.slide:
         return slide(tags, spent, *args.slide)
     group = linked(tags)
     print(len(set(group.values())), "groups of linked dates", group)
-    for name in RULES:
-        sets, tally = select(tags, spent, name)
+    done = times(tags, spent)
+    for name in args.only or RULES:
+        sets, tally = select(tags, spent, name, done=done if name == "rest" else None)
         prior = np.mean([share(s["five"][0], s["five"][1:]) for s in sets])
         print(f"{name}: {dict(tally)} tags {len({s['tag'] for s in sets})} matched moments "
               f"{sum(len(s['after']) - 1 for s in sets)}, outranked before the call {prior:.3f}")
         print("  by date", dict(Counter(s["date"] for s in sets)))
-        if args.calibrate and name in ("fresh", "voice"):
+        if args.calibrate and name in ("fresh", "voice", "rest"):
             calibrate(sets, group)
         if not args.calibrate:
             score(sets, group)

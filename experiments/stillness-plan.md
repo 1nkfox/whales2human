@@ -137,3 +137,57 @@ same moment after a coda nobody answered? This would be the cleanest contrast.
 It cannot be run here. In 231 of 325 cases the wearer calls again within 4 s,
 which mixes its own calling into the measure. Forty calls remain, and a halved
 rotation in half of them would be noticed in only 25% of studies.
+
+## Prediction 3, added after scoring 1 and 2
+
+Prediction 1 passed, with 44.7% and *p* = .004. Prediction 2 failed, with
+54.9%. Two of the reports without a vote made us doubt prediction 1. A smaller
+drop appeared with time zero moved 4 s **earlier** (47.1%, *p* = .001). In a
+scan of every second from −20 to +20 s the call itself had the lowest score,
+but four other seconds also passed *p* ≤ .025. So we test the same claim once
+more, on calls that have not been compared with moments without a call before.
+
+- **Calls.** The calls that prediction 1 left out, mostly for want of matched
+  moments. Each lies at least 4 s from every call scored there. All other
+  rules for calls stay the same.
+- **Matched moments.** As in prediction 1, but 5 to 300 s away, with both
+  prior rotation rates within .5, as in prediction 2, and at least two
+  moments. We chose this from counts and sensitivity alone. The stricter match
+  would keep 78 calls at most.
+- **Score and decision.** The same measure, the same direction and the same
+  three conditions. **Repeated** if all three hold. **Not repeated** if
+  *p* > .025. **Inconclusive** otherwise.
+- **What a miss means.** An effect as large as the reference would be missed
+  in 15% of studies. One as small as in prediction 1 matches rotation × .8 in
+  half of the calls, and would be missed in more than half of studies. A miss
+  retires the reference size. It leaves a small effect open unless the score
+  is at 50% or above, which we will read as evidence against it.
+- **What a pass means.** The drop is tied to calls on these dates. The tags
+  and whales are still the same, so it would not be an independent
+  replication, and it would not show that hearing caused it.
+
+Some of these calls served in prediction 2. That compares calls with other
+calls and does not show how calls differ from moments without one.
+
+| | Prediction 3 |
+| --- | ---: |
+| Calls kept, not scored before | 297 |
+| Tags, dates | 19, 14 |
+| Matched moments | 1,357 |
+| Calls on the largest date, 2 March 2015 | 116 |
+| Share outranked on rotation before time zero | 50.3% |
+| Left out: a wearer coda within 4 s | 666 |
+| Left out: too few matches | 254 |
+| Left out: overlaps an earlier call | 120 |
+| Left out: no movement record | 28 |
+
+| Planted change | Mean score | By date | Full rule |
+| --- | ---: | ---: | ---: |
+| Nothing (false alarms) | 50.0% | 2.2% | 1.4% |
+| Rotation × .8 in half of calls | 43.9% | 44.5% | 30.5% |
+| Rotation × .7 in half of calls | 40.5% | **85.5%** | **71.2%** |
+| Rotation × .5 in half of calls | 34.5% | 99.2% | 96.5% |
+
+With the call times slid against the movement, prediction 3 averaged 50.5%
+over 120 runs and never passed *p* ≤ .025. It leans slightly against the
+claim.

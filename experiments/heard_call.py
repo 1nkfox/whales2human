@@ -4,6 +4,7 @@ Plan: heard-call-plan.md. Needs NumPy, SciPy and the external S06 and S19A files
   heard_call.py D --calibrate   planted responses at moments without a call
   heard_call.py D               score the real calls
   heard_call.py D --followup    checks chosen after seeing that score
+  heard_call.py D --review      checks from a later adversarial review
 """
 import argparse
 import csv
@@ -339,11 +340,96 @@ def followup(tags):
     report("Wearer's own codas, before", own, earlier)
 
 
+def wins(v, keep=None):
+    """Share of the comparisons that the call outranks on one value, optionally on some comparisons only."""
+    a, b = v[:, :1], v[:, 1:]
+    w = np.where(np.isnan(b) | (False if keep is None else ~keep), np.nan, (a > b) + .5 * (a == b))
+    n = np.isfinite(w).sum(1)
+    return np.where(n, np.nansum(w, 1) / np.maximum(n, 1), np.nan)
+
+
+def twins(tags, sets):
+    """Pairs of calls that are one coda, heard by two tags on one date and credited to a non-wearer on both."""
+    pairs = 0
+    for a in sorted(tags):
+        for b in sorted(tags):
+            if a < b and a[:3] == b[:3]:
+                d = np.array([y[0] - x[0] for x in tags[a][1] for y in tags[b][1]
+                              if x[3] == y[3] >= 3 and abs((x[1] - x[0]) - (y[1] - y[0])) < .004])
+                near = (np.abs(d[:, None] - d) < .3).sum(1) if len(d) else np.zeros(1)
+                if near.max() >= 5:
+                    clock = np.median(d[np.abs(d - d[near.argmax()]) < .3])
+                    one, two = ([s["s"] for s in sets if s["tag"] == t] for t in (a, b))
+                    pairs += sum(abs(j - i - clock) < .4 for i in one for j in two)
+    return pairs
+
+
+def review(tags):
+    """What an adversarial review found after publication. None of this has a vote."""
+    earlier = C - 10 * EARLIER
+    for quiet in (3, 8):
+        sets = select(tags, quiet=quiet)[0]
+        w, dates = np.stack([s["w"] for s in sets]), np.array([s["date"] for s in sets])
+
+        def rate(a, b):
+            return np.log(1 + turned(w[..., C + 10 * a, :], w[..., C + 10 * b, :])[0] / (b - a))
+
+        def line(name, v, keep=None):
+            u = wins(v, keep)
+            ok = np.isfinite(u)
+            print(f"    {name:52} n={ok.sum():3} {u[ok].mean():.4f}, whole dates p={whole(u[ok][:, None], dates[ok]):.4f}")
+            return u
+        print(f"{quiet} quiet seconds. {len(sets)} calls, {twins(tags, sets)} codas counted for two listeners")
+        later = [[any(t < a <= t + POST for a, *_ in tags[s["tag"]][1]) for t in s["moments"]] for s in sets]
+        print(f"  a marked coda starts in the next 8 s: calls {np.mean([v[0] for v in later]):.0%}, "
+              f"comparisons {np.mean(sum((v[1:] for v in later), [])):.0%}")
+        print("  the parts of the published change in rotation at 2-4 s")
+        after, others = rate(2, 4), np.mean([rate(a, a + 2) for a in (0, 4, 6)], 0)
+        base, old = (np.mean([rate(k + j, k + j + 1) for j in range(-5, 0)], 0) for k in (0, -8))
+        line("published: (after - 5 s before) - (same, 8 s earlier)", after - base - (rate(-6, -4) - old))
+        line("the same without the term after the call", old - base - rate(-6, -4))
+        line("rotation 2-4 s after the call", after)
+        line("rotation in the 5 s before the call", base)
+        line("rotation 2-4 s, minus the other bins after the call", after - others)
+        print("  plain rotation around the call:", ", ".join(f"{a:+} s {wins(rate(a, a + 2)).mean():.3f}" for a in range(-12, 8, 2)))
+        a, b = outranked(changes(w))[0][:, 0], outranked(changes(w, earlier))[0][:, 0]
+        change = outranked(changes(w) - changes(w, earlier))[0][:, 0]
+        for name, k in (("15_078 and 15_090", np.isin(dates, ("15_078", "15_090"))), ("the other dates", ~np.isin(dates, ("15_078", "15_090")))):
+            part = [s for s, i in zip(sets, k) if i]
+            print(f"  {name}: axis swing after {a[k, 10].mean():.3f}, before {b[k, 10].mean():.3f}")
+            report("    after", part)
+            report("    before", part, earlier)
+        away = np.array([np.pad(np.abs(np.array(s["moments"]) - s["s"]), (0, MOST + 1 - s["n"]), constant_values=np.inf)
+                         for s in sets])[:, 1:]
+        print("  comparisons within 60 s and further away")
+        for name, v in (("axis swing before", changes(w, earlier)[..., 10]), ("axis swing after", changes(w)[..., 10])):
+            near, far = line(name + ", within 60 s", v, away <= 60), wins(v, away > 60)
+            gap, ok = far - near, np.isfinite(far - near)
+            parts, rng = [np.flatnonzero(ok & (dates == d)) for d in sorted(set(dates[ok]))], np.random.default_rng(5)
+            boot = [gap[np.concatenate([parts[j] for j in rng.integers(len(parts), size=len(parts))])].mean() for _ in range(9999)]
+            print(f"      further away minus within, n={ok.sum()} {gap[ok].mean():+.3f} "
+                  f"[{np.quantile(boot, .025):+.3f}, {np.quantile(boot, .975):+.3f}]")
+        print(f"  largest change across the call, p by whole dates {whole(change, dates):.4f}. With the clock moved:")
+        for offset in range(-20, 21, 2):
+            moved = np.full_like(w, np.nan)
+            for i, s in enumerate(sets):
+                x = tags[s["tag"]][2]
+                for m, t in enumerate(s["moments"]):
+                    k = int(10 * t) + 10 * offset
+                    if k >= C and k + 10 * POST < len(x):
+                        moved[i, m] = x[k - C:k + 10 * POST + 1]
+            u = outranked(changes(moved) - changes(moved, earlier))[0][:, 0]
+            ok = np.isfinite(u).all(1)
+            top = np.abs(u[ok].mean(0) - .5).argmax()
+            print(f"    {offset:+} s p={whole(u[ok], dates[ok]):.4f} {NAMES[top]} {u[ok, top].mean():.3f}")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("root", type=Path)
     parser.add_argument("--calibrate", action="store_true")
     parser.add_argument("--followup", action="store_true")
+    parser.add_argument("--review", action="store_true")
     parser.add_argument("--details", action="store_true")
     args = parser.parse_args()
     tags = load(args.root)
@@ -354,6 +440,8 @@ def main():
         return calibrate(sets, 400)
     if args.followup:
         return followup(tags)
+    if args.review:
+        return review(tags)
     after, lead = report("After the call", sets)
     before, _ = report("Before the call", sets, C - 10 * EARLIER)
     print("measure, after, before")
