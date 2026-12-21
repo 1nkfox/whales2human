@@ -139,7 +139,7 @@ These numbers are his; this PR did not recompute them.
   - the previous-gap baseline weakens the excess to 1.15, with rotation p_upper 0.134 (@siriusfreak);
   - the dominant date alone shows almost no excess, and the pooled excess comes mostly from two tags;
   - the 2018 tags alone give C 0.70 with a wide interval.
-- **Reused data.** sw061b dominates the 2014–2016 tags. The band edges follow T-138's summary of overlapping recordings. Open PRs #888, #901, #929 and #949 score the same 1,193 starts. This is a new test on old data, not a replication, and it moves no progress check: a timing correlation passes no check from the listener stage onward.
+- **Reused data.** sw061b dominates the 2014–2016 tags. The band edges follow T-138's summary of overlapping recordings. Open PRs #901, #929, #949 and #959 score the same 1,193 starts; #888 scores the 2018 part (234 starts). This is a new test on old data, not a replication, and it moves no progress check: a timing correlation passes no check from the listener stage onward.
 
 ## Next test
 
