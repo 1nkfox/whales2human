@@ -4229,3 +4229,39 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Caller from tag audio
+
+[Page](../theories/current/caller-audio.md) · [plan](caller-audio-plan.md) ·
+[script](caller_audio.py). Download the 30 S04 FLACs and 30 first-sheet
+worksheets from the [audio](https://drive.google.com/drive/folders/1Q6jTnLI9OhtLmjRDMKodFG4sNUi2bCUE)
+and [worksheet](https://drive.google.com/drive/folders/18QCPA8cVxPD4j2qKmZoVAfSkJGHuSi5K)
+folders into `$D/S04`; they must match [may-audio.sha256](may-audio.sha256),
+[sensor-shape.sha256](sensor-shape.sha256) and [inputs.sha256](inputs.sha256).
+Put the 1,501 [S07](../SOURCES.md#s07-wham-clips) WAVs at revision
+`a2e5d6d` in `$D/S07` (the script checks the inventory digest) and the
+S19A table in `$D/S19A`. Python 3.10 with NumPy 2.2.6, SciPy 1.15.3,
+soundfile 0.14.0 and xlrd 2.0.2 in a virtual environment.
+
+```sh
+P=.venv/bin/python
+"$P" -I experiments/caller_audio.py --self-test
+"$P" -I experiments/caller_audio.py --s04 "$D/S04" --s07 "$D/S07" \
+  --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+"$P" -I experiments/caller_audio.py --s04 "$D/S04" --s07 "$D/S07" \
+  --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --skip-verify --exploratory
+```
+
+The self-test recovers synthetic IPIs within 0.03 ms. The primary run
+takes under a minute on a 2019 laptop CPU. Expect the S07 join
+`189` rows, click check `177` pass and `12` fail (`24` pass at +30 ms),
+then for held-out 2015-03-02, 2018-05-20 and 2018-05-23: tool balanced
+accuracy `0.952`, `0.900`, `0.883` with abstention `31.1%`, `16.4%`,
+`6.4%`; table-IPI baseline `0.770`, `0.684`, `0.716`; level only
+`0.883`, `0.861`, `0.864`. Table audit: S07 focal `91.9%` and
+non-focal `64.8%` within 0.10 ms; S04 `84.0%` and `53.1%`.
+`--exploratory` adds the stereo rule (balanced accuracy `0.615`), the
+two-tag links (22; 11/11 single credits louder on the credited tag;
+timing order 9/9 in a15/b19 and 6/13 in a16/b21) and the post-score
+diagnostics. `--out DIR` writes per-view features; keep it outside the
+checkout. No manual steps.

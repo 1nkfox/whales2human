@@ -200,3 +200,17 @@ Agreement with labels is agreement with annotators. It cannot identify
 a named whale beyond the wearer/non-wearer distinction, cannot say who
 heard a call, and three dates from two years are too few to promise
 transfer to other deployments.
+
+## After scoring (added after the one primary run)
+
+No rule, threshold, feature or split above was changed after the
+score. Changes to the script after the primary run: a label renamed in
+one printed line (`stereo120` to `clips`), the baseline signatures
+printed in sorted order, the S04 `Intensity` column kept for a
+diagnostic, `--self-test` (synthetic IPI control) and the
+`after_score` diagnostics (single-cue AUCs, intensity circularity,
+cross-tag timing on located peaks, joins of the other S07 formats).
+The primary numbers are identical before and after these changes.
+Frozen verdict: **inconclusive**, because abstention on 2015-03-02 was
+31.1 % (limit 30 %); every other pass condition held. The S07 join
+control at +30 ms passed 24 of 189 clips, more than the plan expected.
