@@ -1,10 +1,11 @@
-"""W02, March 31. Run the original replay first, then test measurement sensitivity."""
+"""W02, March 31 and March 2. Replay the original decisions before testing sensitivity."""
 import argparse
 import csv
 from collections import Counter, defaultdict
 from decimal import Decimal as D
 from fractions import Fraction
 from hashlib import sha256
+from itertools import accumulate, combinations
 from math import floor
 from pathlib import Path
 from statistics import mean, median
@@ -20,7 +21,8 @@ sys.path.insert(0, str(HERE))
 import dive
 import paired_descent as paired
 
-TARGETS = (2472, 2552)
+MARCH31 = (2472, 2552)
+MARCH2 = (232, 514, 1197)
 S81 = "88f7651e170b5d067a11f1508b5aa2054669d64722a937ded53b099998f5918d"
 MANIFEST = "12b3e74147c3ee497712ee967bd9b88346ae4936aa61e3519be10cac7efb1429"
 
@@ -43,6 +45,22 @@ def onset(r):
     return D(str(r["TsTo"]))
 
 
+def clicks(r):
+    intervals = (D(r[f"ICI{k}"]) for k in range(1, int(r["nClicks"])))
+    return list(accumulate(intervals, initial=onset(r)))
+
+
+def check_overlap(calls):
+    by_row = {i: clicks(c) for i, c in calls.items() if c["REC"].startswith("sw061b")}
+    for i in MARCH2:
+        first = by_row[i][:5]
+        other = [(t, j) for j, seq in by_row.items() if j != i for t in seq]
+        inside = Counter(j for t, j in other if first[0] <= t <= first[-1])
+        closest = min(abs(t-s) for t, _ in other for s in first)
+        print(i, "other marks by row", dict(inside), "nearest ms", closest*1000,
+              "competing within 2 ms", closest < D(".002"))
+
+
 def compare_copies(root, calls):
     path = root / "S81A/Shane_Annotations.xlsx"
     check(sha256(path.read_bytes()).hexdigest() == S81, "Check S81A")
@@ -53,11 +71,26 @@ def compare_copies(root, calls):
     book.close()
     other = root / "retagged/codas.csv"
     check(sha256(other.read_bytes()).hexdigest() == paired.HASHES["retag.csv"], "Check S19A")
-    for label, source in (("S81A", sheets), ("S19A", read(other))):
-        for i in TARGETS:
+    for label, source in (("S01", calls), ("S81A", sheets), ("S19A", read(other))):
+        print(label, "March 2 tag keys", sorted({r["REC"][:6] for r in source.values()
+                                                if str(r["REC"]).startswith("sw061")}))
+        if source is calls:
+            continue
+        for i in MARCH31 + MARCH2:
             c = calls[i]
             hits = [j for j, r in source.items() if r["REC"] == c["REC"]
                     and abs(onset(r)-onset(c)) <= D(".001")]
+            if not hits and c["REC"] == "sw061b003":
+                # Two related exports shorten some recording keys. Do not
+                # choose among starts on the basis of the gaps under test.
+                def nearby(table, t):
+                    return [k for k, r in table.items() if str(r["REC"]).startswith("sw061b")
+                            and abs(onset(r)-t) <= D(".001")]
+                near = nearby(source, onset(c))
+                if len(near) == 1 and source[near[0]]["REC"] == "sw061b00" and (
+                        nearby(calls, onset(source[near[0]])) == [i]):
+                    print(i, label, "no exact REC, unique onset", c["REC"], "→ sw061b00")
+                    hits = near
             if len(hits) != 1:
                 print(i, label, "no unique copy", hits)
                 continue
@@ -113,20 +146,27 @@ def score(events, changes):
             f"dates {float(100*equal):+.3f}")
 
 
-def pressure_grid(raw, calls, rows, events):
+def pressure_grid(raw, calls, rows, events, targets):
     raw[0] = raw[1]
     z = np.full_like(raw, np.nan)
     z[4:] = np.median(sliding_window_view(raw, 5), axis=1)
+    visits = np.flatnonzero(sliding_window_view(z <= 10, 50).all(axis=1))
     grid = {k: {} for k in range(-10, 11)}
     for i in rows:
         c = calls[i]
         t, span = float(onset(c)), sum(map(float, gaps(c)))
         a, b = round(10*(t-6)), round(10*(t-1))
         fifth = floor(10*(t+span))
+        if i in targets:
+            pos = visits.searchsorted(fifth)
+            delay = (visits[pos]-fifth)/10 if pos < len(visits) else None
+            print(i, "observed return seconds", delay)
         speeds = {}
         for k, updates in grid.items():
             j = fifth+k
-            check(a+k >= 4 and z[j] > 10 and j+12050 <= len(z), f"Lost coverage {i} at {k}")
+            if not (a+k >= 4 and j+12050 <= len(z) and z[j] > 10):
+                check(k != 0, f"Lost original case {i}")
+                continue
             runs = sliding_window_view(z[j:j+12050], 50)[:12000]
             margin = np.min(np.max(runs, axis=1)) - 10
             speeds[k] = (z[b+k]-z[a+k])/5
@@ -147,8 +187,15 @@ def pressure_grid(raw, calls, rows, events):
             check(((diff/5 >= .9) != (speeds[0] >= .9)) == (side == 1), "Boundary replay")
         rounding(i, c)
     for k, updates in grid.items():
-        changed = [i for i in rows if updates[i] != grid[0][i]]
-        print(f"shift {k:+} samples", score(events, updates), "changed", changed)
+        lost = set(rows) - updates.keys()
+        kept = {i: r for i, r in events.items() if i not in lost}
+        changed = [i for i in updates if updates[i] != grid[0][i]]
+        if lost:
+            print("Lost eligibility at shift", k, sorted(lost))
+        print(f"shift {k:+} samples", score(kept, updates), "changed", changed)
+        for i in targets:
+            if i in changed:
+                print("Only this target shifted", i, score(events, {i: updates[i]}))
     return z
 
 
@@ -172,6 +219,38 @@ def rounding(i, call):
           "speed and fifth grid margins ms", abs(t*1000 % 100-50), min(phase,100-phase))
 
 
+def counterfactuals(calls, events, depth, targets):
+    fixes = {}
+    for i in targets:
+        v, f, y = (events[i][key] for key in ("descending", "fast", "away"))
+        # Strict sound boundary. Move the fifth alone only if order permits.
+        span = D(".500000") if f else D(".499999")
+        times = [t-onset(calls[i]) for t in clicks(calls[i])]
+        possible = times[3] < span and (len(times) == 5 or span < times[5])
+        # With marks 2–5 fixed, an edited first click must precede mark 2.
+        # With 1 and 5 fixed, moving only an interior mark preserves the span.
+        first_only = times[4]-span < times[1]
+        if not possible:
+            # Scale the first four gaps and carry the suffix with click five.
+            new = [t*span/times[4] for t in times[:4]] + [span+t-times[4] for t in times[4:]]
+            check(all(a < b for a, b in zip(new, new[1:])) and new[4] == span, "Order lost")
+        print(i, "fourth, fifth, next, last ms", times[3]*1000, times[4]*1000,
+              times[5]*1000 if len(times) > 5 else None, times[-1]*1000, "fifth alone", possible,
+              "second to fifth ms", (times[4]-times[1])*1000, "first alone", first_only)
+        # Post hoc bound. A replacement that keeps four marks must span those four.
+        four = [seq[-1]-seq[0] for seq in combinations(times[:5], 4)]
+        print(i, "minimum span of four original opening marks ms", min(four)*1000)
+        sound = replace_span(calls[i], span, depth, v)
+        check(sound == (v, 1-f, y), "Timing switch changed outcome or failed")
+        speed = (1-v, f, y)
+        print("Conditional flip", i, "speed", score(events, {i: speed}))
+        print("Conditional flip", i, "sound", score(events, {i: sound}))
+        fixes[i] = speed if v != y else sound
+    if targets == MARCH2:
+        print("Conditional both sound misses corrected", score(events, {i: fixes[i] for i in (514, 1197)}))
+    print("Conditional all misses corrected for this date", score(events, fixes))
+
+
 def main(root):
     manifest = HERE / "dive-events.csv"
     check(sha256(manifest.read_bytes()).hexdigest() == MANIFEST, "Check W02 manifest")
@@ -190,11 +269,12 @@ def main(root):
     check(selected == [2398, 2472, 2552], "Unexpected deployment selection")
     mat = loadmat(root / "S06/sw15_090bprh10.mat", squeeze_me=True, variable_names=["p"])
     raw = np.asarray(mat["p"], dtype=float)[:10*(paired.STOP["090b"]-30)]
-    depth = pressure_grid(raw, calls, selected, events)
+    print("March 31, sw090b")
+    depth = pressure_grid(raw, calls, selected, events, MARCH31)
     compare_copies(root, calls)
     openings, _ = paired.read_calls(root)
     changes = {}
-    for i in TARGETS:
+    for i in MARCH31:
         span = other_view(i, calls, openings)
         if span is None:
             print(i, "no unique second view")
@@ -203,18 +283,15 @@ def main(root):
             print("Second view only", i, changes[i], score(events, {i: changes[i]}))
     if len(changes) == 2:
         print("Second views, same caller depth", score(events, changes))
-    fixes = {}
-    for i in TARGETS:
-        v, f, y = (events[i][key] for key in ("descending", "fast", "away"))
-        # Equality makes a fast call slow. For a slow call use 1 microsecond below equality.
-        switched_span = D(".500000") if f else D(".499999")
-        sound = replace_span(calls[i], switched_span, depth, v)
-        check(sound == (v, 1-f, y), "Timing switch changed outcome or failed")
-        speed = (1-v, f, y)
-        print("Conditional flip", i, "speed", score(events, {i: speed}))
-        print("Conditional flip", i, "sound", score(events, {i: sound}))
-        fixes[i] = speed if v != y else sound
-    print("Conditional both errors corrected", score(events, fixes))
+    counterfactuals(calls, events, depth, MARCH31)
+    print("March 2, sw061b")
+    selected = [i for i, r in events.items() if r["tag"] == "sw061b"]
+    check(len(selected) == 9 and set(MARCH2) <= set(selected), "Check March 2 manifest")
+    mat = loadmat(root / "S06/sw15_061bprh10.mat", squeeze_me=True, variable_names=["p"])
+    raw = np.asarray(mat["p"], dtype=float)[:10*(26830-30)]  # dive.py release guard
+    depth = pressure_grid(raw, calls, selected, events, MARCH2)
+    check_overlap(calls)
+    counterfactuals(calls, events, depth, MARCH2)
 
 
 if __name__ == "__main__":

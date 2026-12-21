@@ -93,7 +93,7 @@ We ran the pressure replay with NumPy 2.4.6 and SciPy 1.15.3. It reconstructs th
 
 ### W02 measurement check
 
-[Two March 31 disagreements](../discoveries/dive-measurement.md) ·
+[Five March disagreements](../discoveries/dive-measurement.md) ·
 [Plan](w02-measurement-plan.md) · [Replay](w02_measurement.py)
 
 Use the same S01 and 12 S06 files as above. Put the
@@ -107,9 +107,10 @@ Tested with Python 3.14.6, NumPy 2.5.5, SciPy 1.18.1 and openpyxl 3.1.5.
 .venv/bin/python -IB experiments/w02_measurement.py "$D"
 ```
 
-Expect all 45 decisions reproduced, 21 shifts with no changes, second
-starts at S01 rows 2184 and 2264, and 43 speed versus 42 sound hits.
-Only the conditional switches change individual scores.
+Expect 45 decisions reproduced and 21 shifts per deployment with no changes
+on either sw061b or sw090b. The March 31 second starts are S01 rows 2184
+and 2264. On March 2, row 1197 has five other marks inside its opening.
+Scores remain 43 for speed and 42 for sound outside the conditional examples.
 
 ## Calibrate a rare-event decision rule
 

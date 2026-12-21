@@ -1,4 +1,4 @@
-# W02 · Could measurement error change the two March 31 forecasts?
+# W02 · Could measurement error explain the five disagreements?
 
 A second recorder puts the five-click opening in row **2552 at 511.19 ms**,
 against **507.15 ms** on the caller's tag. Both exceed the 500 ms boundary.
@@ -7,9 +7,12 @@ within 2 ms. The last gap differs by 3.27 ms.
 
 This [exploratory check](../experiments/w02-measurement-plan.md) keeps the
 [45 W02 decisions](../experiments/dive-events.csv) fixed. We knew the five
-disagreements and the individual margins before testing these two. No new
+disagreements and the individual margins before testing these two March 31 calls. No new
 encounter enters the score. A second recorder can corroborate a timing
 classification without identifying the caller or measuring sensor error.
+
+On [March 2](#march-2-and-the-order-of-the-clicks), any four of the five
+clicks in row 1197 already span more than 500 ms.
 
 ## Find the other opening without using its duration
 
@@ -100,6 +103,92 @@ bound on pressure error, synchronization or the underlying click marks
 in these files. Both candidate second views preserve the original classifications.
 A calibrated pressure trace and blind, direct-path marking of synchronized
 audio could test whether either original call was actually mismeasured.
+
+## March 2 and the order of the clicks
+
+**For row 1197, no single timestamp edit can make the opening fast
+while keeping the same five clicks in order.** The fourth click already
+arrives 597.3500 ms after the first. Moving the fifth earlier cannot get
+below 500 ms. Moving the first later cannot do it either. The second to
+fifth span alone is 538.7500 ms. Moving an interior mark leaves the
+endpoints unchanged.
+
+Even replacing one mark with a different click cannot produce a fast
+opening if the other four stay in the first five. Of the five ways to
+keep four marks, the shortest span is **538.7500 ms**. Dropping a mark
+without replacement leaves only four clicks and loses eligibility.
+The first-click and four-mark bounds follow from the observed order.
+We added them after the planned fifth-click check.
+
+This is a follow-up on the same 45 decisions. The [March 2 plan](../experiments/w02-measurement-plan.md#march-2-extension-after-the-march-31-analysis)
+was recorded after the March 31 comparison. Only sw061b has March 2
+click rows in the three tables checked. There is no independent second-tag
+span for these examples. Do not count the three annotation tables as three
+encounters.
+
+### Pressure and return
+
+None of the nine sw061b decisions lost eligibility or changed at any of
+the 21 common clock shifts. Across the full sample, speed still scores
+43/45 against 42/45 for sound. The columns below give speed in m/s and
+the first sustained return after click five under the original alignment.
+
+| S01 row | −0.1 s | Original | +0.1 s | Range on ±1 s grid | Return (min:sec) | Correct |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 232 | 0.68639 | 0.68155 | 0.66774 | 0.61645–0.76040 | 48:15.1 | Sound |
+| 514 | 0.40611 | 0.39977 | 0.40106 | 0.39881–0.41503 | 13:25.6 | Speed |
+| 1197 | 0.98182 | 0.98069 | 0.97491 | 0.96911–0.99604 | 44:10.8 | Speed |
+
+The five-second depth difference would have to rise from 3.407761 m
+(232) or 1.998838 m (514) to at least 4.5 m, or fall from 4.903465 m
+(1197) to **below** 4.5 m. In the last case that would take opposing
+errors of just over 20.17 cm per filtered endpoint if split evenly.
+A common depth offset cancels. The minimum five-second peak minus 10 m
+was +14.31, −10.31 and +92.27 m respectively at the original alignment.
+The negative value reflects a shallow visit in the processed pressure data.
+The files give no calibration bound for these particular readings.
+
+### Annotation checks
+
+| S01 | First to fifth (ms) | Change needed to switch | S19A / S81A rows | Can moving only click five do it? |
+| --- | ---: | --- | --- | --- |
+| 232 | 144.8000 | Lengthen by at least 355.2000 ms | 229 / 230 | No. Click six is at 188.2833 ms and even click eleven is at 443.2333 ms. |
+| 514 | 420.3084 | Lengthen by at least 79.6916 ms | 508 / 509 | Yes. Click five is last. |
+| 1197 | 723.0583 | Shorten by more than 223.0583 ms | 1184 / 1179 | No. Click four already exceeds 500 ms. |
+
+Both related exports give the same onset, count and first four gaps.
+For 514 and 1197, exact recording names miss both copies. The exports
+shorten sw061b003 to sw061b00. Each start matches uniquely in both directions
+on this tag within 1 ms, without inspecting the intervals. See the
+[earlier recording correction](../theories/failed/local-turn.md).
+The largest opening rounding bound is 0.0506 ms. Including onset rounding
+still leaves the pressure indices unchanged.
+
+The [overlap with row 1198](../theories/current/offset.md) matters for
+source assignment. Five other marked clicks fall inside 1197's opening.
+The nearest is 30.1191 ms from an opening mark. None of the three cases
+has a competing mark within 2 ms. We cannot rule out a missing click or
+a wrong assignment. Neither follows from an overlap alone.
+
+### Conditional changes on the same 45 trips
+
+Move the fifth click alone when possible. Otherwise scale the first four
+gaps together, keeping the onset and all later gaps fixed. This moves
+the later clicks too in 232. Check eligibility and return again. Use 500 ms
+to switch to slow and 499.999 ms to switch to fast. These examples are
+arithmetic sensitivity checks, with no evidence that such errors occurred.
+
+| Conditional change | Speed | Sound | Speed − sound, pooled (pp) | Equal dates (pp) |
+| --- | ---: | ---: | ---: | ---: |
+| Only 232 speed switches | 44 | 42 | +4.44 | +3.17 |
+| Only 232 sound switches | 43 | 41 | +4.44 | +3.17 |
+| Either 514 or 1197 speed switches, separately | 42 | 42 | 0 | 0 |
+| Either 514 or 1197 sound switches, separately | 43 | 43 | 0 | 0 |
+| Both March 2 sound misses corrected | 43 | 44 | −2.22 | −1.59 |
+| All three March 2 misses corrected | 44 | 44 | 0 | 0 |
+
+Correcting both sound misses on sw061b003 requires opposite changes in
+span. A common clock offset leaves both spans unchanged.
 
 [Run the check](../experiments/README.md#w02-measurement-check) ·
 [Original finding](dive.md) · [PR #918](https://github.com/DenisSergeevitch/whales2human/pull/918)
