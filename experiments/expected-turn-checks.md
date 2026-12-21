@@ -122,3 +122,10 @@ same role. The other 66 are on 103a outside S01. The truncated sw061b00
 in S19A spans three S01 labels. No scored slot straddles those labels.
 As a check, split development rotations by S01 recording as well as S19A
 REC. This checks the null, not a new prediction.
+
+The joint recording check moved labels in 50 mixed blocks. Zero of
+999 rotations matched the development score (add-one tail .001).
+The independent later recount agreed on all 126 keys and forecasts.
+[The checker](expected_turn_check.py) packages the independent selection,
+quaternion and augmented least-squares calculations with a new CSV
+comparison. It verifies both original panels, not the sensitivity runs.

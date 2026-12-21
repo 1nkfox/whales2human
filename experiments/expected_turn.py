@@ -12,7 +12,7 @@ from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 from dataclasses import dataclass, replace
 from decimal import Decimal
-from itertools import accumulate
+from itertools import accumulate, pairwise
 from pathlib import Path
 from statistics import median
 
@@ -51,12 +51,15 @@ class Call:
     pulse: Decimal | None
 
 
-def read_calls(root, tags):
-    name = "retag.csv"
+def table(root, name):
     hashes = dict(line.split()[::-1] for line in (HERE / "inputs.sha256").read_text().splitlines())
+    return verified(root / name, hashes[name]).open(encoding="utf-8-sig", newline="")
+
+
+def read_calls(root, tags):
     calls = defaultdict(list)
     days = {s[:3] for s in tags}
-    with verified(root / name, hashes[name]).open(encoding="utf-8-sig", newline="") as f:
+    with table(root, "retag.csv") as f:
         for i, row in enumerate(csv.DictReader(f), 2):
             tag = row["REC"][2:6]
             if tag[:3] not in days:
@@ -115,7 +118,7 @@ def scheduled(group, counts):
         if c.role != 1:
             by_voice[c.rec, c.role].append(c)
     for voice in by_voice.values():
-        for j, (u, v) in enumerate(zip(voice, voice[1:]), 2):
+        for j, (u, v) in enumerate(pairwise(voice), 2):
             gap = v.start - u.start
             counts["pairs"] += 1
             if not 2 <= gap <= 8:
@@ -320,6 +323,48 @@ def audit(slots, results, later):
                f"gain without refit {h-m:.9f}")
     report("distinct anchors and marks", len({i for s, keep in zip(slots, test)
            if keep for i in [s.u, s.v, s.mark] if i}))
+    report("distinct REC", len({s.rec for s, keep in zip(slots, test) if keep}))
+
+
+def check_roles(root, slots, results, later):
+    """Audit the original dialogue labels without requiring an exact REC string."""
+    original = defaultdict(list)
+    with table(root, "S01/sperm-whale-dialogues.csv") as f:
+        for r in csv.DictReader(f):
+            original[r["REC"][2:6], Decimal(r["TsTo"])].append((r["REC"], int(r["Whale"])))
+    calls = read_calls(root, LATER if later else DEV)
+    index = {c.line: c for rows in calls.values() for c in rows}
+    matched, changed, outside = set(), set(), set()
+    split = []
+    for s in slots:
+        if (s.tag in LATER) != later:
+            continue
+        recordings = set()
+        for i in {s.u, s.v, s.mark} - {0}:
+            c = index[i]
+            rows = original[s.tag, c.start]
+            if not rows and s.tag == "103a":
+                outside.add(i)
+                continue
+            if len(rows) != 1 or rows[0][1] != c.role:
+                raise ValueError(f"Check S01 role for S19A line {i}")
+            recordings.add(rows[0][0])
+            matched.add(i)
+            if rows[0][0] != c.rec:
+                changed.add(i)
+        if len(recordings) > 1:
+            raise ValueError(f"Multiple S01 recordings for anchor {s.v}")
+        if not later:
+            split.append(replace(s, rec=s.rec + "|" + recordings.pop()))
+    report("S01 role agreement", len(matched), "different REC", len(changed), "outside", len(outside))
+    if not later:
+        tags = np.array([s.tag for s in slots])
+        x = np.array([(*s.x, int(bool(s.mark))) for s in slots])
+        test = np.isin(tags, DEV)
+        y = results[:, 0]
+        observed = losses(tags, y, results[:, 3:4], test).mean()
+        report("rotations within joint S01/S19A records")
+        rotation_test(split, x, y, tags, test, list(folds(tags, False)), observed)
 
 
 def challenges(root, slots, results, later):
@@ -432,11 +477,14 @@ def main():
     parser.add_argument("root", type=Path)
     parser.add_argument("--later", action="store_true")
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--check-roles", action="store_true", help="also read S01 for the source audit")
     args = parser.parse_args()
     slots = list(select(args.root, DEV + LATER if args.later else DEV))
     _, result = score(slots, args.later, challenge=True)
     _, before = score(slots, args.later, prior=True, challenge=True)
     audit(slots, result, args.later)
+    if args.check_roles:
+        check_roles(args.root, slots, result, args.later)
     challenges(args.root, slots, result, args.later)
     contributions(slots, result, args.later)
     if not args.later:
