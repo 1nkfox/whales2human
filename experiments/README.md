@@ -4229,3 +4229,25 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Clip provenance
+
+[T-752](../theories/current/clip-provenance.md) ·
+[Plan](clip-provenance-plan.md) · [Challenge](clip-provenance-checks.md)
+
+Place the 27 launch workbooks in [inputs.sha256](inputs.sha256) and matching
+mono FLACs in [may-audio.sha256](may-audio.sha256) under `$D/S04` with
+original file names. Get the files from [Gubnitsky et al.,
+S04](../SOURCES.md#s04-may-recordings). The script checks SHA-256. Python
+3.11+, NumPy, xlrd and ffmpeg on PATH. No manual labels.
+
+~~~sh
+python3 -I experiments/clip_provenance.py "$D" --details
+~~~
+
+Expect `day 1 sw140 10 325 0.74502 0.59162 0.60602 0.63708` and `groupings
+210 observed 0.62988873 0.59996676 tie or beat 31 34`. Day and tag rows give
+hypothesis, group, file and query counts, then scores for pulse, earlier
+sound, level and roughness. Each query line gives hypothesis, file, sheet
+row and Focal, then the four scores. Omit `--details` for summaries. Omit
+lines remove one query file from the average only.
