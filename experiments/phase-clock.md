@@ -6,11 +6,12 @@
 
 Use the [S19A table](../SOURCES.md#s19a-retagged-deployment) by Assayag,
 Gero, Paradise and Diamant from Dominica Sperm Whale Project recordings.
-The seven dates were previously studied. The original 392 B onsets
+The seven dates were previously studied. The 392 nonwearer onsets
 lose 53 first occurrences, 46 to interval or mark requirements, 87
 to history or follow-up, 34 to intervening starts and 14 to ambiguity,
 in that order. Of 158 decisions, 52 in 16 recording sections have
-both clocks. A second forecast on a recording is not an independent
+both clocks. Of the 106 missing A clocks, 105 lack two recent A starts
+and one has an out-of-range period. A second forecast on a recording is not an independent
 encounter. The independent experiment below fixes these histories
 and draws a new response separately for each.
 
@@ -38,6 +39,11 @@ Exclude any ambiguous row intersecting [T−10 s,T+6 s], including unknown roles
 Coverage and dispute checks use the archive retrospectively. They cannot establish continuous detection, identity, hearing or independence. Schedules reuse recordings and cannot be added as independent evidence.
 
 ## One forecast
+
+For one frozen history let $P$ be the period to preserve, $Q$ the
+other period and $a$ the age of the last start on that other clock at
+the decision. To favor B, preserve A. The target in both directions
+is time from the decision to the first marked A start.
 
 Let $F$ be any law on waits in (0, 6] seconds and a separate no-start outcome. It may have atoms, gaps or a continuous part. Write $t=r+jP$ with $0<r\le P$ and integer $j\ge0$. Preserving phase on the period-$P$ clock means preserving the distribution of $r$. Changing the phase origin simply relabels the classes.
 
@@ -77,6 +83,12 @@ own unchanged baseline. The table does not compare the two adjusted
 laws directly.
 
 ## Numerical checks
+
+The test has false-positive probability at most .05 under the product
+of the unchanged laws. Power is its rejection probability under the
+product of the changed laws. The upper bound applies to each such
+pair of laws. The synthetic calculation fixes the histories even when
+observed windows overlap. Dependence could change the result.
 
 For these periods only $k=1$ can contribute. With no available pair
 use zero. Replacing the sine magnitude by the smaller of one and
