@@ -27,7 +27,7 @@ byte-identical logs locally.
 
 ## Credit and use
 
-S299R follows [#360](https://github.com/DenisSergeevitch/whales2human/pull/360)
+[S299R](../../SOURCES.md#s299r-regular-search-trains) follows [#360](https://github.com/DenisSergeevitch/whales2human/pull/360)
 and [#292](https://github.com/DenisSergeevitch/whales2human/pull/292).
 Saana Isojunno and colleagues, [Sperm whales exhibit variation in echolocation tactics with depth and sea state but not naval sonar exposures](https://doi.org/10.1111/mms.12890)
 (2021 online). Credit 3S field crews for tags and the authors for

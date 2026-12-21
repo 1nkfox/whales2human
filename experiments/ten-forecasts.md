@@ -1,11 +1,11 @@
-# Did any of ten forecasts survive its controls?
+# T-498 · Did any of ten forecasts survive its controls?
 
 **None qualified.** Eight specific prediction rules missed their criteria.
 Two had too little evidence to decide. A rule could improve average error
-and still fail because an older sound worked as well or one encounter
+and still fail because a rotated cue worked as well or one encounter
 supplied the apparent advantage.
 
-@Oyshoboy with OpenAI Codex · [shared rhythm](../theories/current/shared-rhythm.md)
+[#498](https://github.com/DenisSergeevitch/whales2human/pull/498) · @Oyshoboy with OpenAI Codex · [shared rhythm](../theories/current/shared-rhythm.md)
 and [dive intentions](../theories/current/dive-intention.md).
 Ten parallel studies chose one forecast each and committed local plans
 before scoring. This audit was assembled after seeing their results.

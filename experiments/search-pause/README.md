@@ -89,7 +89,7 @@ motion, measured separation and independent review of gaps and echoes.
 
 ## Inputs and replay
 
-S299R as credited by [#360](https://github.com/TeaOwl/whales2human/blob/research/joint-search/SOURCES.md#s299r-regular-search-trains).
+[S299R](../../SOURCES.md#s299r-regular-search-trains) as credited by [#360](https://github.com/TeaOwl/whales2human/blob/research/joint-search/SOURCES.md#s299r-regular-search-trains).
 Saana Isojunno and colleagues, [Sperm whales exhibit variation in echolocation tactics with depth and sea state but not naval sonar exposures](https://doi.org/10.1111/mms.12890)
 (online 2021). Credit 3S crews for collection, authors for audits, detection
 and movement processing, Isojunno for MaskingIndicators. Separate CSV terms
