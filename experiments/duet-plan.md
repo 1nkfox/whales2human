@@ -280,3 +280,12 @@ The ID-day counts and all previous results are known.
   absolute gap difference as its bound in all four coordinates.
 
 These are diagnostics of the failed rule. Do not select a new one.
+
+The H4 comparisons reversed the J labels under spacing. Duration kept
+all three assignments. With all F and U candidates, the outsider 6070
+is now named 6035. The latter ID is missing from Beslin's Table C.1.
+As a final comparison intersect the historical FU library with that
+table (5560, 5562, 6058). This uses a retrospective season roster,
+not event-level presence. Report both rosters regardless of outcome.
+On the actual magnitude of each of the 13 receiver differences, none
+of the 16 corner assignments changed.
