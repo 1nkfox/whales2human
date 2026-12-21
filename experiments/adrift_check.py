@@ -48,6 +48,10 @@ def inventory():
     for d, call, u, v in marks:
         for h in expand(u, v):
             (regular if call == 'Clicks' else slow)[d, h].append((u, v))
+    published = set(zip(data.DriftName, (data.UTC//3600).astype(int)))
+    for category in (regular, slow):
+        missing = category.keys()-published
+        print('off grid', len(missing), sum(len(category[k]) for k in missing))
     for k in sorted(regular.keys() & slow.keys()):
         # Positive signed gap means slow first. Negative means regular first.
         signed = min((max(0, x-v, u-y), x-v if x >= v else y-u)
@@ -55,6 +59,29 @@ def inventory():
         d, h = k
         print('order', d, signed[1]/1000,
               [i for i in [-1, 0, 1] if (d, h+i) not in available])
+    for d, h in sorted(regular.keys() & slow.keys()):
+        for j in (h-1, h, h+1):
+            if (d, j) not in available:
+                eff = data.loc[(data.DriftName == d) & (data.UTC == j*3600), 'pctEff']
+                mask = sum(e > j*3600 and u < (j+1)*3600 for name, u, e in
+                           zip(noise.DriftName, noise.UTC, noise.end) if name == d)
+                print('unavailable', d, j-h, list(eff), mask)
+    for margin in (0, 5000):
+        nearest = []
+        for d, call, a, b in sorted(marks):
+            if call != 'Slow Clicks':
+                continue
+            distances = [max(u-b, a-v)-2*margin for tag, kind, u, v in marks
+                         if tag == d and kind == 'Clicks']
+            nearest.append(min(distances)/1000 if distances else None)
+        print('nearest', margin, nearest)
+    totals = Counter()
+    for offset in range(0, H, 60000):
+        bins = defaultdict(set)
+        for d, call, a, b in marks:
+            bins[call].update((d, h) for h in expand(a-offset, b-offset))
+        totals[len(bins['Clicks'] & bins['Slow Clicks'])] += 1
+    print('shared', sorted(totals.items()))
     return regular, slow, available
 
 
