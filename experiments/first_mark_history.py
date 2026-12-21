@@ -126,7 +126,8 @@ def evaluate(audio, queries, links, details):
         shift = None
         if main and all(controls):
             shift = int(main[1] > max(x[1] for x in controls))
-        error = lambda x: x[0]-b.start if x else inf
+        def error(x):
+            return x[0]-b.start if x else inf
         errors = (error(main), center-b.start, latest-b.start, *map(error, others))
         separate = True
         if main:
@@ -159,6 +160,72 @@ def describe(label, rows):
           "worst ms", round(max(abs(x[0]) for x in e)/MS, 5))
 
 
+def supports(audio, marks, lag, floor):
+    # Evaluate only after the main peak has been picked. Use the same lag for all marks.
+    wins = []
+    for t in marks:
+        levels = [peak(audio, t+lag+5*k*MS, MS//2, floor) for k in range(-4, 5)]
+        if not all(levels):
+            return None
+        energy = [p[1] for p in levels]
+        wins.append(energy[4] > max(energy[:4]+energy[5:]))
+    return sum(wins)
+
+
+def check(audio, queries, links, calls, details):
+    """Post hoc checks. Results never feed back into issue()."""
+    floor, issued = issue(audio, queries, links[:3])
+    truth = {a.row: b for a, b in links[3:]}
+    left = {a.row: a for a in calls if a.file == links[0][0].file}
+    right = [a for a in calls if a.file == links[0][1].file]
+    starts = dict((row, t) for t, row in queries)
+    prev_end = -1
+    results, report = [], defaultdict(Counter)
+    for row, center, _, main in issued:
+        b = truth.get(row)
+        t = starts[row]
+        group = "reference" if b else "unverified"
+        counts = report[group]
+        counts["queries"] += 1
+        if not main:
+            counts["edge"] += 1
+            continue
+        point, level, rail = main
+        lag = point-t
+        counts["rail"] += rail
+        counts["overlap"] += center-10*MS <= prev_end
+        prev_end = center+10*MS
+        nearby = [y.row for y in right if abs(y.start-point) <= MS]
+        counts["near"] += bool(nearby)
+        counts["other marks in search"] += sum(abs(v-center) <= 10*MS
+            for y in right for i, v in enumerate(y.times) if y != b or i != 0)
+        rivals = [peak(audio, center+j*25*MS, 10*MS, floor) for j in range(-4, 5) if j]
+        if all(rivals):
+            counts["eligible"] += 1
+            counts["win"] += level > max(x[1] for x in rivals)
+        errors = []
+        if b:
+            past = sorted((a.start, y.start-a.start) for a, y in links
+                          if a.times[-1] < t-100*MS and y.times[-1] < center-100*MS)
+            if len(past) < 3:
+                raise ValueError("Insufficient prior calls")
+            lags = [v for _, v in past[-3:]]
+            errors = [point-b.start, t+lags[-1]-b.start, t+median(lags)-b.start]
+            results.append((errors,))
+        scores = []
+        if row in left and len(left[row].times) >= 4:
+            scores = [supports(audio, left[row].times[1:4], d, floor)
+                      for d in [lag, center-t, *(lag+j*MS for j in (-50, -25, 25, 50))]]
+        if scores and None not in scores:
+            counts["complete"] += 1
+            for label, val in zip(("peak", "clock", "-50", "-25", "+25", "+50"), scores):
+                counts[label] += val == 3
+        if details:
+            print("check", links[0][0].file, row, group, "near", nearby,
+                  "sample errors", *errors, "supported marks", *scores)
+    return results, report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
@@ -185,6 +252,21 @@ def main():
         describe("other", [r for r in total if not r[2]])
         describe("disjoint", [r for r in total if r[3]])
         print("second inside", sum(r[4] for r in total), "shift wins", dict(Counter(r[5] for r in total)))
+
+
+    print("post hoc order peak10 updated-latest updated-median")
+    totals, groups = [], defaultdict(Counter)
+    for source, dest in PAIRS:
+        with sf.SoundFile(files[dest]) as audio:
+            rows, counters = check(audio, queries[source], pairs[source, dest], calls, args.details)
+        describe(source, rows)
+        totals.extend(rows)
+        for name, counts in counters.items():
+            print(source, name, dict(counts))
+            groups[name].update(counts)
+    describe("both", totals)
+    for name, counts in groups.items():
+        print("both", name, dict(counts))
 
 
 if __name__ == "__main__":
