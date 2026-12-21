@@ -4229,3 +4229,23 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Spectral runs before click five
+
+[T-679 plan](streak-plan.md) · [Report](../theories/current/streak.md).
+Retrieve [Beguš S03](../SOURCES.md#s03-galapagos-codas) from OSF.
+Let `$F` point to `codasp.galapagos.20260423.csv` and `$D` to a
+local output directory outside the repository. Both programs verify
+SHA-256. Use a new output file and Python 3.11+ with NumPy ≥1.20
+(tested with 3.14.6 and 2.5.5).
+
+```sh
+python3 -IB experiments/streak.py "$F" --details "$D/streak.tsv"
+python3 -IB experiments/streak_check.py "$F" "$D/streak.tsv"
+```
+
+Expect 213 early calls, 172 later calls and 36 later switches.
+Date-average Brier losses for pooled, pair and run predictions are
+.168175, .168601 and .164838. The fraction-based check also scores
+149 repeated pairs separately. The shuffle gives a .122 upper tail
+for improvement including the observed assignment.
