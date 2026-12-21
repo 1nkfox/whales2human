@@ -37,3 +37,8 @@ lose weight. The test uses the squared speed only.
 
 Distances carry a range error of 10 to 20%. The course is one average per recording of 5 or 9 minutes. A single lander cannot see a rank wider than about 5 km.
 A rank says nothing about whether calls maintain it.
+
+## Changes after the freeze
+
+- 2026-12-21, before any test score. `detect()` in [`lander.py`](lander.py) crashed on 11 of 1,784 files of BLE AMAR705 whose last click lay within 4.5 ms of the
+  end of the file. The bound is now correct. Other files give the same clicks as before.
