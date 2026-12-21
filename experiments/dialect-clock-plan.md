@@ -122,3 +122,36 @@ That is an archive label, not a field identification of either whale.
   maximum saving if all answers exactly matched the updated forecasts,
   to check whether a 10 ms gain was reachable with the frozen predictions.
   Check on synthetic data that a planted delay can be detected.
+
+## First decision and challenges before the spent replay
+
+[First scorer](https://github.com/Waland2/whales2human/commit/d228905d8c2136ea9323ae6348a6807847a81aa4)
+on S01, S02, S19A and S06. On 147 of 848 development anchors the
+EC1 ending offset raised equal-date return MAE from 1341.36 to
+1351.23 ms. Two of seven dates improved. Every date-deletion refit
+lost (6.21 to 36.45 ms). Pooled saving was +4.65 ms. EC1 forecast A's
+own capped remainder with 77.41 ms error versus 310.77 for Pacific.
+Only two A cues had a unique matching focal view. Retire the offset.
+See the [report](../theories/failed/dialect-clock.md) for the flow.
+
+Keep every selection and forecast unchanged. Three diagnostics after
+development, before any replay scores, will help interpret the failure.
+
+1. Does matching the opening even help time A beyond the historical
+   EC1 median remainder, or simply predicting two more gaps at the
+   opening pace? Check both and count returns before A's capped end.
+2. Compare the B models with the median wait in training and continuing
+   the last B interval minus elapsed time (training median if missing).
+   How much does giving the model the actual capped end help? This
+   last comparison deliberately uses future information. It is a
+   retrospective check only and need not bound prediction performance.
+3. Do the eligible dates and observed noise give enough resolution?
+   Add the predicted EC1 remainder to each measured wait and refit
+   both clocks on these artificial delays. Center that increment on
+   the historical EC1 median, clip artificial waits into [0.1, 6] and
+   keep the original eligible rows. This stress test superimposes
+   a one-for-one effect on any existing dependence. It measures
+   sensitivity in this sample, not power or an extra experiment.
+
+No search for a new cutoff or winner. Use the original rule unchanged
+on the spent days and show all outcomes on the separate EC2 day.
