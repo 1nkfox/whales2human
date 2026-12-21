@@ -4257,3 +4257,34 @@ their three lower limits, three upper limits and three minimum
 omission gains. In the checker False before date means full
 and True means no rail. Only separation beats all three point
 controls on both dates. Its lower limits include losses.
+
+## Remote bin separation
+
+[T-991 plan](echo-shape-remote-plan.md)
+· [Report](../theories/failed/echo-shape.md#does-bin-separation-travel-to-remote-hydrophones)
+
+Use Python 3.11+, NumPy and xlrd. Supply the original
+[S120](../SOURCES.md#s120-dominica-pulse-intervals) workbook
+IPI_dataset.xlsx as I and the 33 WAV/XLS pairs of
+[S62R](../SOURCES.md#s62r-remote-codas) in D, per
+[paired-opening](paired-opening.sha256). The 12 dated names
+are also in [coda-sonar](coda-sonar.sha256). Multiple directories
+may follow the workbook argument. Keep assertions enabled.
+
+```sh
+python3 -IB experiments/echo_shape_remote.py "$I" "$D" > remote.log
+python3 -IB experiments/echo_shape_remote_check.py "$I" "$D" > recount.log
+grep '^screen ' remote.log > selection.log
+grep '^screen ' recount.log | cmp selection.log -
+grep '^pooled ' remote.log
+grep '^independent ' recount.log
+```
+
+Expect 103 calls over eight dates in each pooled row and errors
+1.460845, 1.404468, 1.648232, 2.128008, 3.479444 in ms for
+median, copy, mean, substitution and the 1 ms constant. The last
+two commands should give identical errors. The independent script
+uses the same input loader but checks peaks, vetoes, row losses
+and aggregation separately. The file lines identify the largest
+excess error and the sheet rows losing to copying. No raw input
+is distributed.

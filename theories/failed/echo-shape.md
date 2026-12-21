@@ -7,6 +7,8 @@ T-991 · [#991](https://github.com/DenisSergeevitch/whales2human/pull/991)
 · [Replay](../../experiments/README.md#predicting-delayed-sound)
 · [Independent calculation](../../experiments/echo_shape_check.py)
 
+**Follow-up.** [The open separation cue fails on eight remote dates](#does-bin-separation-travel-to-remote-hydrophones). Earlier comparisons are preserved below.
+
 **On May 23 the median of the first four clicks predicted the
 strongest delayed bin at click five in all 112 calls.** Swapping
 in the history of a different call also got all 112 right.
@@ -106,3 +108,90 @@ positions, all profiles, forecasts and error contrasts, including
 bootstrap and omissions. A replication would need new dates,
 variation away from the first bin and an independent way of
 locating the peaks. No source identity or behavioural inference.
+
+## Does bin separation travel to remote hydrophones?
+
+[Plan](../../experiments/echo-shape-remote-plan.md)
+· [Run both calculations](../../experiments/README.md#remote-bin-separation)
+
+**The one remaining comparison fails on eight different dates.**
+With equal date weights the median history predicts fifth-click
+separation with 1.461 ms absolute error versus 1.404 ms copying
+the fourth. This rejects the planned superiority rule. It does
+not establish that copying is better in general.
+
+The two strongest bins are the highest one-ms sums of squared
+first differences in the same +3 to +20 ms window as above.
+Break ties by earlier delay. Predict their absolute separation
+on the fifth click, given eligibility, by the median on clicks
+one to four. Freeze 20 ms after the fourth peak. Compare copying
+the fourth, mean history, cyclic substitution of the previous
+eligible row in that file, and always guessing 1 ms. Substitution
+is a negative control. The calls need not come from a single
+animal. Delayed energy can include reverberation or other sources.
+
+### Eight dates in March 2023
+
+Read all 33 [S62R](../../SOURCES.md#s62r-remote-codas) sheets and
+recordings. Twelve files join the March dates by recording name
+in [S120](../../SOURCES.md#s120-dominica-pulse-intervals), as in
+T-983. S04 used other days and a different instrument. Some remote
+recordings had already been inspected for timing in T-986. These
+are new data for the separation question. Take one view per
+near-identical train across files on the same date, then exclude
+competing marks within 2 ms. Of 174 rows, 26 had too few marks or
+invalid gaps, 3 had competing marks, 5 failed peak selection and
+37 had peak spacing under 40 ms. All 12 files contributed. At
+96 kHz the energy peak uses 21 squared differences, with the
+original physical widths for the other checks. No selected delayed
+window hit the signed 16-bit limits. Vetoing all repeated openings
+before collapsing them leaves the same 103 dated rows.
+
+Equal calls within file, equal files within date, equal dates.
+Entries are mean absolute errors in ms. The last column gives
+the swapped history. The original day gate requires at least 30
+calls and two files. Only March 13 qualifies. It too favours copying.
+
+| March | Files | Calls | Median | Copy | Mean | Swap |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 1 | 6 | .667 | .667 | 1.250 | 1.000 |
+| 2 | 1 | 3 | .000 | .333 | .083 | 1.333 |
+| 3 | 1 | 6 | 5.000 | 2.833 | 5.375 | 4.167 |
+| 4 | 2 | 19 | 1.131 | 1.583 | 1.470 | 1.440 |
+| 7 | 1 | 11 | 3.136 | 3.818 | 3.295 | 4.136 |
+| 10 | 2 | 15 | .819 | 1.194 | .750 | 2.014 |
+| 13 | 3 | 41 | .933 | .806 | .962 | 2.933 |
+| 15 | 1 | 2 | .000 | .000 | .000 | .000 |
+| Equal dates | 12 | 103 | 1.461 | 1.404 | 1.648 | 2.128 |
+
+The 1 ms constant scores 3.479. The gain over copying is −.056 ms,
+with paired 95% date bootstrap interval −.728 to +.391 (9,999
+draws, seed 47017). The gain ranges from −.162 to +.245 after
+omitting a date. Only dropping March 3 makes it positive. On
+CETI23-157 row 9 the five separations are 3, 3, 3, 13, 13 ms.
+Copying wins by 10 ms. Each file's losing rows are printed.
+
+### Additional recordings
+
+In 20 other CETI23 sheets, 136 of 919 rows failed length or gap
+checks, 71 repeated an opening, 20 had competing marks, 49 failed
+peak selection and 91 were too close. The 552 retained rows from
+19 files favour the median, 1.223 versus 1.356 ms copying. Excluding
+all overlapping openings before collapse gives 1.178 versus
+1.257 across 500 rows. Keep this reversal visible. The dates
+and independence of these recordings are unresolved.
+
+CETI22-027 is stereo. We report the two channels separately as
+a format check after reading the header. The same 91 sheet rows
+yield 75 and 76 calls. Median versus copying is 2.153 versus
+2.867 and 2.086 versus 2.816 ms. This is one file below the
+two-file minimum. Neither extra panel changes the dated test.
+
+All 33 full WAV hashes were verified. For local replay we retained
+short PCM windows and checked the file reader separately. The two
+calculations share input parsing. Direct peak search, profile
+energy, overlap exclusions and loss arithmetic were checked by
+distinct implementations. Different sampling rates, local peak
+selection and sparse dates limit transfer. A decisive follow-up
+would use more dates with the same instruments and multiple files
+per date. There is no assigned receiver in this measurement.
