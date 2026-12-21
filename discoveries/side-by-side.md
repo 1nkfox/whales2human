@@ -37,7 +37,7 @@ Intervals are 95% and resample station-days. The last row was added after the te
 
 ## Where it did not show
 
-- Fifteen of 26 station-days have a negative score. Those that do not carry little weight, because the group moved slowly or its course was poorly known.
+- Of 26 station-days, 15 score below 0, nine above and two have no usable course. The nine carry 13% of the weight. The heaviest of them, 7 June 2020, scores +0.09 over 43 pair-minutes.
 - The weighting by squared group speed was chosen on the 2018-2019 data. There, without weights, the score was -0.100 (-0.27 to 0.06).
 - BLE gives almost all of the weight. SAV agrees on four days (-0.593, -0.851 to 0.285). WIL has five pair-minutes.
 - **[Bahamas, 2002](../experiments/adeon/bahamas-plan.md): unresolved.** Three whales on one course scored -0.185, which random courses reach 43% of the time. The two nearest, 1.3 km apart, were side by side (-0.95). The others, 4 to 5 km apart, were not.
@@ -45,7 +45,7 @@ Intervals are 95% and resample station-days. The last row was added after the te
 
 ## Why it matters for listeners
 
-A whale in a rank hears its neighbours from the side, not from behind. The forward beam of a sperm whale's click points away from them. A whale can keep its place by ear, but the rank alone does not show that it does. It may be the simplest
+A whale in a rank hears its neighbours from the side. The strong beam of a usual click points forward ([Møhl et al. 2003](https://doi.org/10.1121/1.1586258)), so neighbours in a rank hear the weaker sound beside it. A whale can keep its place by ear, but the rank alone does not show that it does. It may be the simplest
 way for a group to search fresh water without crossing each other's path. The next test is what happens when a gap between neighbours grows or shrinks.
 
 Surface ranks: H. Whitehead (1989), *Canadian Journal of Zoology* 67. We know this paper from later citations and have not read it. In a short search we found no earlier measurement of ranks at depth.
