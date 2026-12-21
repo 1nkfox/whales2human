@@ -90,3 +90,10 @@ monotone ceiling was 0.0976199 ms. Nearest alone scored 15.5801277.
   prefixes. For pulse spacing report the subset with no target
   collision and ≥0.20 ms between median IPI1–3 on the two calls,
   or the two worksheet IPI values in May. This is retrospective.
+
+At [e3de591c](https://github.com/vezmenov/whales2human/commit/e3de591c)
+the overlap correction and exact grouping leave every earlier
+row and summary unchanged. The opposite correction saved 0.6068152
+ms by date but lost 0.5930108 ms by case. Its ceiling was
+2.2166655 ms. An integer dynamic program independently recovered
+both bounds. Keep all settings for transfer.
