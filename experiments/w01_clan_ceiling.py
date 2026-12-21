@@ -179,7 +179,8 @@ def main():
               f"{tO:.0f}/{tn} vs {tE:6.2f}      {tO-tE:+7.2f} | "
               f"{lO:.0f}/{ln} vs {lE:5.2f}     {lO-lE:+7.2f}  {v}")
         if clan in QUALIFY:
-            ci = boot_long_ci(r, args.boot, args.seed + hash(clan) % 1000)
+            seed_offset = {"PALI": 0, "SH": 1, "RI": 2}[clan]
+            ci = boot_long_ci(r, args.boot, args.seed + seed_offset)
             if ci:
                 print(f"        long date-bootstrap 95% CI: [{ci[0]:+.2f}, {ci[1]:+.2f}]")
             for date, dtO, dtE, dtn, dlO, dlE, dln in r["dates"]:
