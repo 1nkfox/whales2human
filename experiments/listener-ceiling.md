@@ -2,7 +2,7 @@
 
 **The dataset is rich in cues and poor in encounters, and only the second of those binds.** On the seven development dates, S01 supplies **3,463 cue-listener pairs** from 2,018 distinct cue codas — far from a shortage. But they sit in **7 dates**, one supplying 71% of them, and **a single recording supplies 51% of all pairs in the file**.
 
-The pre-registered reading fired as **data-capable**: six of seven dates reach a minimum detectable risk ratio of 1.5× or better on their own, and pooled the figure is **1.13×**, stable between 1.05× and 1.13× however the baseline is chosen.
+The pre-registered reading fired as **data-capable**: six of seven dates reach a minimum detectable risk ratio of 1.5× or better on their own, and pooled the figure is **1.13×**, stable between 1.05× and 1.13× over baselines from 13% to 50%, and still 1.22× at a baseline as low as 5%.
 
 That reading counts codas. Counted at the unit this project's own [evidence rules](../AGENTS.md#evidence-we-can-review) require — the recording date — the same data says something much harsher:
 
@@ -55,7 +55,7 @@ One date carries 71% of the development opportunities, below the 80% at which th
 - **An opportunity is not audibility.** S01 shows a recorder captured both voices. It does not show B heard A. Arrival times and direct paths are not established here, so every count is an **upper bound**.
 - **Missing annotation is not silence.** "B did not start" means no B coda is annotated in the window. The dialogue table is a partial annotation.
 - **The pairs are not independent, and I under-specified this in the plan.** The plan called MDRR "a best case" without saying why. The reason is clustering: 3,463 pairs come from 2,018 cue codas in 96 recordings, one of which supplies 51% of the file's pairs. A Fisher test treats them as 3,463 independent trials. They are not, and the per-coda MDRRs above are therefore optimistic by an amount this census does not estimate. The date-level statement at the top does not depend on that assumption, which is why it is the one to act on.
-- **The baseline is the weakest input.** It is B's start rate in cue-free windows tiled across each recording, so it is diluted by silent stretches — visibly so on 2015-03-02, where it reads 5.7% against a 41.3% cue rate. That is why the pooled MDRR is reported across baselines from 13% to 50%; it moves from 1.13× to 1.05×, so the reading does not rest on it.
+- **The baseline is the weakest input.** It is B's start rate in cue-free windows tiled across each recording, so it is diluted by silent stretches — visibly so on 2015-03-02, where it reads 5.7% against a 41.3% cue rate. That is why the pooled MDRR is reported across baselines from 13% to 50%; it moves from 1.13× to 1.05×, so the reading does not rest on it; even at a 5% baseline, the lowest any date shows, it is 1.22×.
 - **No hypothesis was scored and no forecast fitted.** This counts what exists. It is not evidence that whales answer each other, and the high raw response rates above are exactly what a diluted baseline would produce.
 
 ## What follows
@@ -77,6 +77,6 @@ D="$HOME/whales2human-inputs"
 python3 -I experiments/listener_ceiling.py --dialogues "$D/S01/sperm-whale-dialogues.csv"
 ```
 
-Checks the input's SHA-256, prints the census at every setting, the exclusion tally, what the surviving opportunities are made of, the per-date table, the date-unit sign test and the baseline sensitivity. Writes nothing; source data stays outside the checkout. No third-party package — the Fisher test is computed in log space from `math.lgamma`, validated against an exact rational implementation.
+Checks the input's SHA-256, prints the census at every setting, the exclusion tally, what the surviving opportunities are made of, the per-date table, the date-unit sign test and the baseline sensitivity. Writes nothing; source data stays outside the checkout. No third-party package — the Fisher test is computed in log space from `math.lgamma`. It was validated twice: against an exact rational implementation on small tables, and against an independent exact big-integer implementation on the published figures themselves, which agreed on every value at n = 3,463, 2,469, 347, 235 and 98.
 
 [Plan](listener-ceiling-plan.md) · [T-955](selection-audit.md) · [T-970](listener-power.md) · [T-89](../theories/failed/positive-control.md) · [S01](../SOURCES.md#s01-dominica-dialogues)
