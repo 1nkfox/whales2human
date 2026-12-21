@@ -3,8 +3,8 @@
 Status: **supported on reused recordings (exploratory).** This is an open question, not a
 discovery.
 
-**Other whales start a coda in the first second of a tag wearer's coda about twice as often
-as their own calling rhythm predicts.** Earlier work found that other voices start inside
+**Other voices (annotated non-wearer roles) start a coda in the first second after a tag
+wearer's coda onset about twice as often as their own calling rhythm predicts.** Earlier work found that other voices start inside
 an ongoing coda more often than rotated trains predict
 ([#104](https://github.com/DenisSergeevitch/whales2human/pull/104): 1.77×, about 1.4× within
 bouts). One explanation needs no reaction at all. Each other voice could simply call on its
