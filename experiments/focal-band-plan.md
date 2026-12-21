@@ -147,3 +147,24 @@ row at ±2 samples across the entire CSV or whose first nClicks−1 gap
 fields are not all positive. Keep removed rows as barriers in the
 sequence. Refit without them and require all three links in a March
 triple to survive. Report changes in the original scores and support.
+
+## Cross-tag audit after review
+
+[Review](https://github.com/DenisSergeevitch/whales2human/pull/787#discussion_r5001387846)
+asked about the 22 paired views in [#749](https://github.com/DenisSergeevitch/whales2human/pull/749)
+and [T-202](../theories/failed/sensor-shape.md). The 27-file manifest
+already excludes sw140b 19, 21 and 26. Keep the primary sample unchanged.
+The pre-score inventory found three possible cross-tag links within
+the 27 sheets, none with both views scorable.
+
+For a post hoc sensitivity, use the three omitted sheets as lookup
+only. Search all equal-length cross-tag sequences on 20 May with every
+gap within 2 ms, ignoring flags and offsets. Keep connected components
+as conservative possible event keys, even for likely coincidences.
+Report both primary and lookup-only locators, count scored views per
+component and require at most one. Drop each linked component in turn,
+then all at once, withholding any affected triples and refitting on the
+remaining onsets. Also drop the entire sw140a tag to cover possible
+missed links. Keep adjacency barriers, rematch level pairs, retain the
+original score and report the range. This tests dependence on potentially
+shared views, without establishing unique emissions or independent dates.
