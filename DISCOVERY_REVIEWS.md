@@ -2,7 +2,7 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-21 in [#239](https://github.com/DenisSergeevitch/whales2human/pull/239). No discovery changed. The [60 s crossing check](discoveries/t01-deeper-endpoint.md) finds 0 of 37 windows reach 30 m within 60 s (max 27.2 m). Four later reaches are one shared sw061b crossing. The original T01 onset question stays open.*
+*Reviewed 2026-12-21 in [#239](https://github.com/DenisSergeevitch/whales2human/pull/239). No discovery changed. The [60 s crossing check](discoveries/t01-deeper-endpoint.md) finds 0 of 37 windows reach 30 m within 60 s (max 27.2 m). Four later reaches are one shared sw061b crossing at +135.0, +114.6, +87.3 and +66.0 s after click five. The original T01 onset question stays open.*
 
 *Reviewed 2026-12-20 in [PR 149](https://github.com/DenisSergeevitch/whales2human/pull/149). No discovery changed. The [T03 follow-up check](theories/current/endings.md#first-check-on-existing-annotations) found no early same-label resumption after W01 endings, the [floor comparison](theories/current/endings.md#second-check-withdrawn-birth-encounter-labels-are-not-callers) was withdrawn because S05 labels are reproduced by overlap order, and the [W01 rescore](theories/current/endings.md#third-check-w01-on-the-birth-encounter-without-quick-same-layer-follow-ups) kept the birth result under an end-only sensitivity.*
 

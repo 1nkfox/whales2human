@@ -3,15 +3,15 @@
 **Track T-239** · parent [T01](../theories/current/dive-intention.md) · builds on
 [F05](../theories/failed/fast-listener.md) · owner @Serouce · [PR #239](https://github.com/DenisSergeevitch/whales2human/pull/239).
 Sources: [S01](../SOURCES.md#s01-dominica-dialogues) dialogues and
-[S06](../SOURCES.md#s06-depth-and-posture) v2 pressure/pitch (12 tag files, SHA-256
-verified against inputs.sha256).
+[S06](../SOURCES.md#s06-depth-and-posture) v2 pressure/pitch on the seven F05
+primary tags, SHA-256 verified against inputs.sha256.
 
 ## One sentence
 
 The stricter endpoint used here — depth crosses 30 m within 60 s of click five —
 has **zero outcomes** among the 37 shallow-listener windows. The maximum depth at
 60 s is 27.2 m. Four windows later share **one** sw061b crossing at file second
-17404.6, at +134.9, +114.6, +87.3 and +65.9 s after click five. The original T01
+17404.6, at +135.0, +114.6, +87.3 and +66.0 s after click five. The original T01
 question about descent onset followed by an eventual 30 m crossing is not scored
 here.
 
@@ -58,8 +58,8 @@ retrospective local roles, no proof of hearing or identity. Reused development d
 
 No window reaches 30 m within 60 s (max 27.2 m). Four windows later reach 30 m,
 and all four are the same sw061b crossing at file second 17404.6. From S01 rows
-892, 904, 920 and 930 the first 30 m crossings are +134.9, +114.6, +87.3 and
-+65.9 s after click five. At +60 s in the last of those windows the whale is
+892, 904, 920 and 930 the first 30 m crossings are +135.0, +114.6, +87.3 and
++66.0 s after click five. At +60 s in the last of those windows the whale is
 already at 27.2 m. The zero is for the stricter rule that requires the crossing
 itself within 60 s.
 
