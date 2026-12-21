@@ -190,4 +190,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 by @gulldan in [#81](https://github.com/DenisSergeevitch/whales2human/pull/81). No discovery changed. The [two-tag check](theories/current/two-tag-order.md) had one conditional April example and no reliable forecast gain. The [May replay](theories/current/two-tag-order.md#replay-on-20-may-2018) had no qualifying pair.*
 
+*Reviewed 2026-12-20 in [#230](https://github.com/DenisSergeevitch/whales2human/pull/230). No discovery changed. Both [three-click forecasts](theories/failed/approach-three.md) missed the development target and lost on both May dates.*
+
 *Reviewed 2026-12-20 in [PR #305](https://github.com/DenisSergeevitch/whales2human/pull/305). No discovery changed. The [calf depth forecast](theories/failed/jocasta.md) failed against existing motion. The 133a time discrepancy concerns a different deployment from the five-click discovery.*
