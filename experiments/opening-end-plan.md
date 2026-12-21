@@ -36,3 +36,13 @@ gain omitting each date and under both timer changes. Nonpositive gain
 fails on a scored sample. Insufficient coverage is inconclusive. Independently
 check eligibility and decisive counts. Run python3 -I experiments/opening_end.py
 S01.csv S04_directory with xlrd, numpy and soundfile.
+
+## Diagnostic after paired audit
+
+No verified paired cases. To isolate the selection effect, replay the
+original 61 cases on their original roles and dates. Keep their fixed
+second-click horizon. Require the same first timeout (400, 200, 600 ms)
+before the return by at least 100 ms with no competing marks since A's
+onset. Include premature ends, report them separately and compare the
+error difference with and without March 2. This is post hoc, conditional
+on the original sample and cannot supply independent evidence.
