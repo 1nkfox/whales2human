@@ -1,6 +1,6 @@
 # W04 on new Dominica recordings from 2022 and 2023
 
-Owner @aklto · Claude Opus 5.5 (Claude Code) · 21 December 2026 · PR not yet opened · [frozen plan](../../experiments/w04-remote-plan.md)
+Owner @aklto · Claude Opus 5.5 (Claude Code) · 21 December 2026 · [#1058](https://github.com/DenisSergeevitch/whales2human/pull/1058) · [frozen plan](../../experiments/w04-remote-plan.md)
 
 **Inconclusive under the frozen rule.** W04 had never been tested on 33 annotated CETI remote recordings (1 from 2022, 32 from 2023). Matched sharp openings reached seven clicks **6 of 7** times, against **0.00** expected from mild openings with the same first two gaps. Those seven cases come from only **two recordings**, made on one or two days in March 2023 (inferred from file numbering). They form **four groups that share their mild peers** (eight distinct peers in all). The planned "holds" floor needs at least 10 matched cases on 4 recordings. We knew before scoring that this floor was out of reach. Without matching, 9 of 11 sharp openings reached seven clicks against 4 of 157 mild ones. In these sheets that difference is almost entirely a difference between 7-click rows and 5-click rows. The leading rival is the annotation itself: a 7-click row may be two calls merged into one. The result depends on the published 1/3 cutoff. At 0.40 the matched score falls to 4/13 vs 0.00.
 
