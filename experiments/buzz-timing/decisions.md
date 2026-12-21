@@ -17,3 +17,11 @@
    Compare to zero, also bound the gain over all nonnegative weights.
    This diagnostic uses exactly the same primary windows. It cannot
    replace the original forecast, change its decision or earn a discovery.
+4. [Supplement](https://github.com/artkruglov/whales2human/commit/e319979c)
+   saved .00039151 over zero in development, by group +.00037145,
+   +.00413486 and −.00333177. Its best weight could save .00048427.
+   The original output was unchanged. The separate checker first
+   skipped index 5 on the odd grid and flagged leftover forecasts.
+   Start at 5 on odd, 6 on even. It now reproduces all 2,435 earlier
+   predictions within 1e-9, including the 1,214 primary windows. No
+   scorer change. Freeze both calculations here for the 2019 test.
