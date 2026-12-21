@@ -140,3 +140,25 @@ remain and error rises from 27.358333 to 29.560946 ms. Updating
 only within a factor of two leaves two updates and gives 44.244944 ms
 across the 18. Even optimizing ratio and size saves only 0.412100 ms.
 Use these programs unchanged for the later dates. No tuning on 2010.
+
+## After both scores
+
+[Locked run](https://github.com/Waland2/whales2human/commit/29cf7e0d3d9826c9a784f61aaaf65597234f022b)
+gave repeat 50.504485, sex 49.736280 and everyone 48.954231 ms
+over five dates. The checker initially stopped in group 577 because
+the two mapped WAVs do not overlap. Groups 577 and 634 contain only
+anonymous rows. Skip groups lacking two eligible IDs before rebuilding
+offsets. This recovers all 55 pairs without changing a score. None
+of 21 sex versus stage disagreements had five supported input clicks.
+
+Two post hoc challenges, no new forecast. First, could a bad time
+origin explain that? Give each pair any common shift fitting six
+centres inside the respective clips, either channel and gap scales
+1, 44.1/48 and 48/44.1. Round expected displacements to frames.
+Use a different, simple amplitude screen for this search, a first
+difference within 2 ms above three times the channel's median peak
+in nonoverlapping 4 ms windows. Compare with reversing each call's
+first two gaps, preserving duration. Second, compare gating by sex
+with updating everyone under the same factor-of-two pace restriction.
+Check the influence of the four March forecasts and of dropping all
+the stage disagreements. These are diagnostics chosen after scoring.

@@ -114,6 +114,8 @@ def rebuild(folder, years, groups):
                 err = abs(f.getnframes() - (1 + sum(gaps[i])/1000)*rate)
                 spans[dates[i].year, err <= 1 + rate/10000] += 1
         assert len(formats) == 1
+        if len({ids[i] for i in mapping if i in eligible}) < 2:
+            continue  # No pair of roster IDs in this fragment, regardless of offsets.
         begin = align(raw, channels*2, rate)
         clicks = {i: list(itertools.accumulate(gaps[i], initial=t)) for i, t in begin.items()}
         for b in mapping:
