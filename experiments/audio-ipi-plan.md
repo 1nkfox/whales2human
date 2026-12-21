@@ -182,3 +182,30 @@ labelled row was measured with the new estimator before this freeze.
 3. The plan's band, windows, guard and cross-check values are otherwise
    as written. The guard replaced the top period in 3 of 211 unflagged
    views.
+
+## Addendum · readings committed before unblinding
+
+All 43 case images were read in coded order. For 8 cases no regular pulse
+train was visible (`ambiguous`). Where the pulse train was clear but its
+spacing varied between clicks or pulses by more than the 0.08 ms
+tolerance, the reading was written as a range `lo-hi` instead of one
+value (14 cases). The scorer treats a range as follows: a value is right
+if it lies within the range widened by 0.03 ms; error kinds use the range
+midpoint. This rule was added before the key was opened. SHA-256 of the
+readings file (case, reading, note; no source rows):
+`2d6a8aaedf7cb8f09e37a2b2a9f079a283a472c54c50a266aa104657cb192e53`.
+
+## Information received after the freeze (from swarm reviewer R1)
+
+- Implausible IPIs (< 1.75 ms or > 4.5 ms) come from the wave-0 audio
+  estimator at least as often as from the tables (sw061b: 9 audio, 7
+  table; S04: 16 audio, 1 worksheet). Consistent with this plan's blind
+  design; no change.
+- Table-internal check: the two tags' S19A views of the same coda agree
+  within 0.10 ms in 117 of 138 linked cases. Used in Part 3 to bound the
+  2015 error profile without audio.
+- t297-pair-voice: near-view-only recount reported as Δ +0.150 ms and
+  agreement 41/55, 13/13; far-view-only 33/55. Part 3 recomputes these.
+- Clipping in the S04 window (merged PR #389; wearer reference levels
+  +0.3 to +1.0 dBFS). The estimator already flags clipped clicks and
+  keeps their timing (addendum 1); clipped share is reported per stratum.
