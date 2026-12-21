@@ -13,6 +13,9 @@ from openpyxl import load_workbook
 
 SHA = "8e54f3e28d422e004c0f9be8ede57bc4be7744584ef63f45cf6561229749927e"
 EPS = 1e-9  # inclusive comparisons on Excel floats, in the units being tested
+PHASE_MIN_MS = 1.5
+SOURCE_PHASE_MAX_MS = 4.5
+ORIGINAL_PHASE_MAX_MS = 5.5
 
 
 @dataclass(frozen=True)
@@ -43,7 +46,7 @@ def recordings(path, year):
         yield kind, day, sheet, name, rows
 
 
-def clean(rows, counts):
+def clean(rows, counts, phase_max_ms):
     counts["rows"] += len(rows)
     marks = []
     for row, t, phase, cep, auto in rows:
@@ -59,7 +62,8 @@ def clean(rows, counts):
     for x, y in zip(marks, marks[1:]):
         if y.t - x.t <= .020 + EPS:
             close.update((x.row, y.row))
-    kept = [m for m in marks if m.row not in close and 1.5 <= m.ipi <= 5.5]
+    kept = [m for m in marks if m.row not in close
+            and PHASE_MIN_MS <= m.ipi <= phase_max_ms]
     counts["close"] += len(close)
     counts["bad_phase"] += len(marks) - len(close) - len(kept)
     counts["kept"] += len(kept)
@@ -197,7 +201,8 @@ def report(by_day, agreement, details):
         gains = [row[-1] for row in scores]
         busiest = max(sizes, key=sizes.get)
         print("scored dates", len(sizes), "means", numbers(map(fmean, zip(*scores))))
-        print("date wins, losses, two-sided p", *sign_test(gains))
+        print("date wins, losses, nominal two-sided p (assuming independent date signs)",
+              *sign_test(gains))
         if len(scores) > 1:
             print("gain without", busiest,
                   numbers([fmean(g for d, g in zip(sizes, gains) if d != busiest)]))
@@ -207,14 +212,22 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("workbook", type=Path)
     parser.add_argument("--year", required=True, type=int, choices=(2022, 2023))
+    parser.add_argument("--phase-max-ms", type=float,
+                        choices=(SOURCE_PHASE_MAX_MS, ORIGINAL_PHASE_MAX_MS),
+                        default=SOURCE_PHASE_MAX_MS,
+                        help="upper phase IPI bound in ms (4.5 source-aligned default, "
+                             "5.5 original-plan sensitivity)")
     parser.add_argument("--details", action="store_true")
     args = parser.parse_args()
+    label = ("source-aligned" if args.phase_max_ms == SOURCE_PHASE_MAX_MS
+             else "original-plan sensitivity")
+    print(f"phase IPI filter {PHASE_MIN_MS} to {args.phase_max_ms} ms ({label})")
     data = defaultdict(lambda: defaultdict(list))
     counts = defaultdict(Counter)
     for kind, day, sheet, name, rows in recordings(args.workbook, args.year):
         c = counts[kind]
         c["files"] += 1
-        marks = clean(rows, c)
+        marks = clean(rows, c, args.phase_max_ms)
         data[kind][day].extend(forecasts(f"{sheet}/{name}", marks, c))
     for kind in sorted(data, reverse=True):
         c = counts[kind]

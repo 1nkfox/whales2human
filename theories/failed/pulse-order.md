@@ -1,9 +1,10 @@
 # T-120 · A longer pulse spacing did not justify delaying the next click forecast
 
-**Retire this timing rule.** On 23 reserved dates, shifting the forecast
-according to an intervening click raised mean absolute error from **331.393
-to 337.026 ms**. The adjustment helped on 8 dates and hurt on 15. We
-cannot tell whether the clicks came from two different animals.
+**Retire this timing rule.** With a 1.5–4.5 ms phase IPI filter, shifting
+the forecast according to an intervening click raised mean absolute error
+from **331.393 to 337.026 ms** across 23 scored dates. The adjustment helped
+on 8 dates and hurt on 15. We cannot tell whether the clicks came from two
+different animals.
 
 [Plan before scoring](https://github.com/SeiOkami/whales2human/blob/6621a007b74911f87604c167290a7221f039fbba/experiments/pulse-order-plan.md)
 · [Replay](../../experiments/README.md#pulse-spacing-and-return-time)
@@ -31,6 +32,35 @@ For B's last two consecutive gaps u and v, baseline time from B is
 **1.05p** for a longer IPI in A and **0.95p** for a shorter one. The
 [plan](../../experiments/pulse-order-plan.md) specifies every window.
 
+## What changed with the phase IPI cutoff
+
+The primary replay uses the 1.5–4.5 ms range that Mevorach et al. used to
+screen out potentially echo-related IPI measurements. The original plan
+used 1.5–5.5 ms, which remains available as a sensitivity run. We made
+this change in review after seeing the 2022 and 2023 outcomes. Both runs
+use the same 20 ms isolation rule before applying the phase IPI filter.
+That rule screens nearby arrival marks. It cannot validate the pulse
+spacing measured within a click. [Mevorach et al., IPI distribution](https://pmc.ncbi.nlm.nih.gov/articles/PMC12594971/)
+
+The workbook contains seven 2023 F&U phase values above 4.5 and at most
+5.5 ms before exclusions, all from first-click recording `CETI23-057`.
+We compared sheet, recording and row locators for the two history marks,
+B, A and the eligible return, along with the cue sign and estimator
+agreement. All 2022 forecasts matched. In 2023 systematic recordings, one
+additional mark failed the phase filter, but all 796 forecasts matched,
+including all 537 distinct return rows and all **259 missing returns**.
+The gains and losses were identical. The July 28 cue in F&U `CETI23-340`
+(row 21663, arrival time 35.55977 s, phase IPI 3.33 ms) remained eligible
+under both caps and still had no qualifying return.
+
+In 2023 first-click recordings the 4.5 ms cap removed one shorter-IPI
+forecast with a missing return. In A `CETI23-198`, it excluded history
+row 37019 (phase IPI 4.667 ms) from the original forecast with B at
+37021 and A at 37022. The forecast count fell from 138 to 137 and the
+missing count from 36 to 35. The 102 scored forecasts matched in both
+runs, including their histories, cue signs, targets and errors. The
+signed rule won 26 and lost 76 of these cases under each cap.
+
 ## Where the prediction went wrong
 
 On **March 4**, both marks passed the extra estimator check. In sheet A,
@@ -55,17 +85,18 @@ averages dates equally. A date contributes only if scored in that row.
 | 2022 development | 8 | 130 / 206 | 293.318 | 306.316 | 289.633 | 294.930 | 301.019 | 301.940 |
 | 2023 reserved | 23 | 537 / 796 | 331.393 | 337.026 | 334.718 | 330.026 | 341.717 | 333.834 |
 | 2023 extra IPI agreement | 19 | 55 / 72 | 438.366 | 442.390 | 442.026 | 435.283 | 449.133 | 442.416 |
-| 2023 first clicks | 18 | 102 / 138 | 198.969 | 210.179 | 209.159 | 215.356 | 203.982 | 209.583 |
+| 2023 first clicks | 18 | 102 / 137 | 198.969 | 210.179 | 209.159 | 215.356 | 203.982 | 209.583 |
 
 - The 2023 systematic test cleared the planned floors of 10 dates, 100
   returns and 20 of each sign. There were returns for 258 of 391 longer
   cues and 279 of 405 shorter ones. The signed rule won 211 times, lost
   326 and tied zero. All 537
   targets were distinct rows. These are correlated forecasts in 94 files.
-- The planned gain was **−5.633 ms**. Dropping July 9 (64 scores) left
-  **−5.458 ms**. The exact two-sided date sign test gives **p = .210**.
-  Nonpositive gain retires this rule under the plan. Evidence that it
-  systematically harms accuracy is weak. Dates can share animals.
+- The gain was **−5.633 ms** under both caps. Dropping July 9 (64 scores)
+  left **−5.458 ms**. The 8 wins and 15 losses give a nominal two-sided
+  sign test **p = .210** under a null of independent date signs with an
+  equal chance of either sign. Dates may share animals, so treat the sign
+  test as descriptive. Nonpositive gain retires this rule under the plan.
 - Rotating signs among scored cases within recording and half-ms bins of
   B's IPI kept the same clock, activity and targets. Only 200 cases could
   switch sign. The actual pairing lost to that control. Reversing the rule
@@ -73,8 +104,8 @@ averages dates equally. A date contributes only if scored in that row.
 - Requiring cepstrum or autocorrelation within 0.10 ms of phase on
   **both** A and B left 55 scores. The rule still lost by 4.024 ms.
   Only two cases could change sign under those rotations.
-- In recordings aimed at a single diving whale, the procedure still
-  found 138 apparent interruptions in 34 files. Even with estimator
+- In recordings aimed at a single diving whale, the procedure found
+  137 apparent interruptions in 33 files at 4.5 ms. Even with estimator
   agreement there were 21 returns in eight files (170.683 vs 188.724 ms).
   Targeting a singleton does not exclude other whales underwater. These
   detections warn against treating IPI contrast as proof of two animals.
@@ -120,14 +151,14 @@ The replay prints all dates for development and each control as well.
   arrival time in the 2022–23 extract. This cannot rule out offset views.
   We read TOA as seconds, consistent with typical five-minute systematic
   recordings. The 97 remaining systematic files in 2023 had
-  51,869 marks. None failed 20 ms isolation and 24 failed the phase range.
+  51,869 marks. None failed 20 ms isolation and 25 failed the primary phase
+  range (24 at 5.5 ms).
   This is an already detected sample with unknown coverage.
-- Of 51,845 retained marks, 97 had no predecessor, 29,116 too little IPI
+- Of 51,844 retained marks, 97 had no predecessor, 29,115 too little IPI
   contrast, 938 too little history, 19,082 irregular gaps and 1,816 an
-  out-of-window cue. Of 796 forecasts, 259 lacked a qualifying return,
-  including the only July 28 case (F&U, `CETI23-340`, cue row 21663).
-  No silence inferred. Missed detections or shifting IPI can move the
-  scored return to a different beat or animal.
+  out-of-window cue. A missing return gives no evidence of silence.
+  Missed detections or shifting IPI can move the scored return to a
+  different beat or animal.
 - @SeiOkami used OpenAI Codex to design, implement and document the test.
   [Plan 6621a00](../../experiments/pulse-order-plan.md) preceded scoring.
   A separate implementation first spanned two gaps for u, giving 41
@@ -136,7 +167,9 @@ The replay prints all dates for development and each control as well.
   rule stayed fixed. [Replay 1c4a5a7](https://github.com/SeiOkami/whales2human/commit/1c4a5a7a69ab289bf7a8388d3355820dff85bf45)
   was frozen before scoring 2023. The separate recount reproduced both
   years' main counts, date-balanced errors and first-click results on the
-  same workbook. All 2022–23 dates here are now used.
+  same workbook. A separate recount at both caps matched each history,
+  sign and return ID, including the single missing forecast that dropped
+  from the first-click sample. All 2022–23 dates here are now used.
 
 A change of aspect or a reflected path from one whale could supply A.
 The 20 ms guard removes close copies only. The workbook provides no
