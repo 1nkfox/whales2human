@@ -498,6 +498,56 @@ def verdict(n_ev, eown, oe_rot, beta, p_lower, p_upper, gain, per_date_beta, ci_
     return "inconclusive"
 
 
+# ---------------------------------------------------------------- post hoc sensitivities (review)
+
+UNCERTAIN = ("sw140b_Coda_27", "sw143a_Coda_8")   # omitted in #42 / #88 for uncertain assignments
+
+
+def variant(sheets, label, R, out=print, drop=(), remove=None):
+    """Refit the primary with sheets in drop made screen-only (duplicate screen kept)
+    and/or the retained non-wearer rows in remove taken out of covariates and the
+    rotation. Prints all four gate statistics and the verdict the frozen rule would give."""
+    sh = [dict(s, screen_only=s.get("screen_only", False) or s["stem"] in drop) for s in sheets]
+    prep, _ = prepare(sh)
+    if remove:
+        for s in prep:
+            for r in s["rows"]:
+                if (s["stem"], r["line"]) in remove and r["focal"] == 0 and not r["screen"]:
+                    r["screen"] = "post hoc"
+    ivs, why, ctx = build(prep)
+    D = make_design(ivs, ctx)
+    O, Eo = observed(D), e_own(D)
+    b = fit(D, FULL)
+    gain, per = heldout(D)
+    pd = {d: fit([x for x in D if x[0] == d], FULL)[0] for d in sorted({x[0] for x in D})}
+    ci = profile_ci(D, b)
+    ci_hr = (math.exp(ci[0]), math.exp(ci[1])) if ci else None
+    _, pw = approx_power(D, b)
+    p_lower = p_upper = oe_rot = Erot = None
+    if R > 0:
+        bs, Os = [], []
+        for rot in rotation_offsets(ctx, R):
+            Dr = make_design(ivs, ctx, rot=rot)
+            bs.append(fit(Dr, FULL)[0])
+            Os.append(observed(Dr))
+        Erot = sum(Os) / R
+        oe_rot = O / Erot if Erot > 0 else None
+        p_lower = (1 + sum(x <= b[0] for x in bs)) / (R + 1)
+        p_upper = (1 + sum(x >= b[0] for x in bs)) / (R + 1)
+    v = verdict(len(D), Eo, oe_rot, b[0], p_lower, p_upper, gain, pd, ci_hr[0] if ci_hr else None)
+    n_oth = sum(len(c["oth"]) for c in ctx.values())
+    out(f"  {label}: intervals {len(ivs)}, events {len(D)}, non-wearer rows {n_oth}, O {O}, "
+        f"E_own {Eo:.8f}, beta_cue {b[0]:.8f} (HR {math.exp(b[0]):.8f}), "
+        + (f"profile HR {ci_hr[0]:.8f}-{ci_hr[1]:.8f}, " if ci_hr else "profile none, ")
+        + f"gain {gain:.8f} (" + ", ".join(f"{d} {g:.8f}" for d, (_, g) in sorted(per.items()))
+        + "), " + ", ".join(f"{d} alone HR {math.exp(x):.8f}" for d, x in pd.items())
+        + f", power {pw:.8f}"
+        + (f", E_rot {Erot:.8f}, O/E_rot {oe_rot:.8f}, p_lower {p_lower:.6f}, p_upper {p_upper:.6f}"
+           if R > 0 else ", rotations 0") + f"; frozen rule would give: {v}")
+    return dict(beta=b[0], O=O, Eown=Eo, gain=gain, per_date=pd, verdict=v, n_oth=n_oth,
+                p_lower=p_lower)
+
+
 # ---------------------------------------------------------------- analysis
 
 def make_design(ivs, ctx, lo_cue=F(0), rot=None):
@@ -520,7 +570,7 @@ def strat(D, ivs, key):
     return dict(rows)
 
 
-def analyse(sheets, R=ROTATIONS, out=print, cases=None):
+def analyse(sheets, R=ROTATIONS, out=print, cases=None, sens_rot=None):
     prep, acc = prepare(sheets)
     ivs, why, ctx = build(prep)
     n_wear_rows = sum(1 for s in prep if s["roles"] and not s["screen_only"]
@@ -618,6 +668,11 @@ def analyse(sheets, R=ROTATIONS, out=print, cases=None):
     out(f"  0711 duplicate rule (wearer-wearer): flagged rows {acc2['flagged_rows']}, "
         f"excluded {why2['duplicate flag']}, intervals {len(ivs2)}, events {len(D2)}, "
         f"O {observed(D2)}, E_own {e_own(D2):.8f}, beta_cue {b2[0]:.8f} (HR {math.exp(b2[0]):.8f})")
+    if sens_rot is not None:
+        out("post hoc sensitivities after review (labelled, no gate; same four gate statistics):")
+        out(f"  review finding 2: sheets {', '.join(UNCERTAIN)} left out of cases and covariates "
+            "(still read for the duplicate screen)")
+        variant(sheets, "without uncertain-assignment sheets", sens_rot, out, drop=UNCERTAIN)
     if any(s.get("screen_only") for s in sheets):
         old = [s for s in sheets if not s.get("screen_only")]
         po, _ = prepare(old)
@@ -804,6 +859,8 @@ def main():
     ap.add_argument("root", nargs="?")
     ap.add_argument("--rotations", type=int, default=ROTATIONS)
     ap.add_argument("--cases")
+    ap.add_argument("--sensitivity-rotations", type=int, default=None,
+                    help="rotations for the post hoc review sensitivities (default: same as --rotations)")
     ap.add_argument("--test", action="store_true")
     a = ap.parse_args()
     if a.test or not a.root:
@@ -811,7 +868,8 @@ def main():
     n = check_date_convention(a.root)
     print(f"date convention checked on {n} S19A tags against S01 Date: OK")
     sheets = load_s04(a.root)
-    analyse(sheets, R=a.rotations, cases=a.cases)
+    sr = a.rotations if a.sensitivity_rotations is None else a.sensitivity_rotations
+    analyse(sheets, R=a.rotations, cases=a.cases, sens_rot=sr)
 
 
 if __name__ == "__main__":

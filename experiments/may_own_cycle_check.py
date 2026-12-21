@@ -780,6 +780,18 @@ def main():
     analyse("full without w", cases, cov, lasts, full_idx=(0, 1), base_idx=(1,))
     analyse("without tag " + domtag, [c for c in cases if c["tag"] != domtag], cov, lasts)
 
+    print("\n=== post hoc review sensitivities (no gate; point estimates, the scorer adds rotations) ===")
+    uncertain = {"sw140b_Coda_27.xls", "sw143a_Coda_8.xls"}
+    for si in range(len(sheets)):
+        if sheets[si]["name"] in uncertain:
+            sheets[si]["screen_only"] = True
+    cases_u, acc_u, _ = build_cases(sheets, cls, flags, S)
+    cov_u = Cov(sheets, S, shared, echo)
+    analyse("without sw140b/27 and sw143a/8", cases_u, cov_u, cov_u.nw_lasts())
+    for si in range(len(sheets)):
+        if sheets[si]["name"] in uncertain:
+            sheets[si]["screen_only"] = False
+
     print("\n=== verdict ===")
     if len(D) < 100 or Eo < 20:
         v = "evidence gap"

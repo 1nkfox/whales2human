@@ -125,6 +125,29 @@ parent (#465) is not yet merged.
 | Without sw140b (refitted) | 0.591 | 124 starts, O 10, E_own 15.66 | 0.517; 138 starts, O 10, E_own 18.05 |
 | Earlier duplicate rule (wearer vs wearer only) | 0.650 | 9 flags, 249 cases, 239 starts, O 31 | 0.663; 0 flags, 259 cases, 249 starts, O 32 |
 
+## Post hoc sensitivities after review (labelled, no gate)
+
+These were added after the scored run in response to review. They are not in
+the frozen plan and cannot change the verdict. Each line reports the four gate
+statistics, so it shows what the frozen rule would have said.
+
+| Variant | Starts | O / E_own | HR (profile 95%) | Rotation p_lower | Held-out gain (20 May, 23 May) | HR 20 May / 23 May | Frozen rule would give |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Primary (corrected) | 234 | 31 / 39.77 | 0.676 (0.451–0.985) | 0.006 | +0.0072 (+0.0111, +0.0024) | 0.648 / 0.745 | supported |
+| Without sw140b/27 and sw143a/8 (uncertain assignments) | 191 | 25 / 30.17 | 0.702 (0.446–1.069) | 0.008 | +0.0040 (+0.0083, −0.0012) | 0.649 / 0.816 | supported |
+
+**Uncertain-assignment sheets (review finding 2).** Earlier S04 methods (#42 and
+[T-88](../../experiments/third-click-transfer-plan.md)) left out sw140b clip 27 and
+sw143a clip 8 because their caller assignments are uncertain, and
+[paired-starts](../../discoveries/paired-starts.md) found interleaved May calls
+grouped under one role. Our frozen plan admits every sheet with complete binary
+`Focal` labels, so the primary keeps them. This variant leaves both sheets out of
+cases and covariates; they are still read for the duplicate screen. It removes
+46 cases and 43 starts. The rotation p and the per-date signs still pass, but the
+estimate is weaker: the model-based interval now includes 1, and the 23 May
+held-out gain turns slightly negative (the pooled gain stays positive). We did
+not resolve the assignments in these sheets from audio.
+
 ## Accounting
 
 There are 27 scored worksheets with 758 rows, plus 3 screen-only views (sw140b 19,
@@ -202,6 +225,12 @@ frozen plan is unchanged; these are recorded here.
    duplicate screen only. They supply no case, covariate, candidate or rotation
    draw. Self-tests cover this. The earlier numbers are kept beside the new ones
    above. **The verdict did not change:** all four gates still pass.
+2. **Post hoc sensitivity: uncertain-assignment sheets.** The frozen plan
+   specifies the current behaviour (all sheets with binary `Focal`), so the
+   primary is unchanged and the exclusion of sw140b/27 and sw143a/8 is reported
+   as a labelled sensitivity [above](#post-hoc-sensitivities-after-review-labelled-no-gate).
+   It weakens the result (interval includes 1, 23 May gain −0.0012) without
+   reversing the direction.
 
 ## Reproduce
 
