@@ -104,3 +104,20 @@ under the new definition. Preserve the abstention and early results.
   support requirements as above. This descriptive check shares
   decisions and cannot fill a missing date. Report all witnessed
   turns, including those with no eligible comparison.
+
+## Check the two positive windows
+
+Both witnesses are on 186b (23467 and 23603), with zero starts
+in the selected 186a bins. Before inspecting the short records
+around them, compare both whales against S101B and S300A. Count
+A's assigned starts in the exact selected source bin and any train
+already active there. Also count starts in the original reversal
+window [t−180,t−120). For B check its own buzzes intersecting the
+forecast minute, a rival explanation. Use S148M recording origins,
+not attachment times. For both witnesses look for additional
+pressure evidence from half-second S101B bins wholly within the
+forecast minute. Compare their maximum advance and retreat to the
+minute bound. Report missing coverage, any clock disagreement and
+whether these extra depths could check the last 15 s. Do not infer
+silence, interpolate gaps or change any labels. These are retrospective
+checks on selected events.
