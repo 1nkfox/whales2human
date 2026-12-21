@@ -1,4 +1,7 @@
-"""T-1044. Does the rank of a fifth-click timing miss predict roll?"""
+"""T-1044. Does the rank of a fifth-click timing miss predict roll?
+
+See fifth-rank-plan.md and README.md for the fixed split, terms and inputs.
+"""
 import argparse
 import csv
 import hashlib
@@ -65,6 +68,7 @@ def day(row):
 
 
 def acoustic(lib, gaps):
+    """Only the first three intervals select neighbours. Score the fourth."""
     lg = np.log(np.asarray(gaps, float))
     dist = np.linalg.norm(lib[:, :3] - lg[:3], axis=1)
     near = np.argsort(dist, kind="stable")[:24]
@@ -85,10 +89,12 @@ def motion(mat, time):
     indices = [int((time + sec) * fs // 1) for sec in range(-6, 4)]
     size = int(fs * D(".4"))
     first = indices[0] - size + 1
-    if first < 0 or any(indices[-1] >= len(v) or
-                        not np.isfinite(v[first:indices[-1]+1]).all()
-                        for k, v in mat.items() if k != "fs"):
+    if first < 0:
         return "missing"
+    for k in ("p", "pitch", "head", "roll"):
+        v = mat[k]
+        if indices[-1] >= len(v) or not np.isfinite(v[first:indices[-1]+1]).all():
+            return "missing"
     past, now = indices[3], indices[6]
     if abs(mat["pitch"][now]) >= np.pi / 3:
         return "steep"
@@ -104,7 +110,9 @@ def motion(mat, time):
     history = [peak(3), peak(0), np.sin(r[6]), np.cos(r[6]),
                wrap(r[6] - r[5]), wrap(r[6] - r[3]), q[now], p[now],
                q[now] - q[past], p[now] - p[past], wrap(h[now] - h[past])]
-    return history, peak(6)
+    # Audit only. Future pitch cannot affect eligibility or any forecast.
+    steep = bool(np.max(abs(q[now:indices[-1]+1])) >= np.pi / 3)
+    return history, peak(6), steep
 
 
 @dataclass
@@ -112,12 +120,14 @@ class Case:
     line: int
     rec: str
     linked: bool
+    steep: bool
     rank: float
     x: np.ndarray  # two rows for the actual and earlier clocks
     y: np.ndarray
 
 
 def select(root, lib, rows, tag):
+    """One receiver per day. Reject overlaps using only marks through decision."""
     calls = [(i, r) for i, r in enumerate(rows, 2) if r["Tag"][2:] == tag]
     date = day(calls[0][1])
     assert all(day(r) == date for _, r in calls)
@@ -136,13 +146,14 @@ def select(root, lib, rows, tag):
         n = int(r["nClicks"])
         gaps = [D(r[f"ICI{k}"] or "0") for k in range(1, min(n, 41))]
         if r["Focal"] == "1.0" and n >= 5:
-            wearer.append((r["Tag"][2:], gaps[:4]))
+            wearer.append((r["Tag"][2:], gaps[:4], i))
         if r["Tag"][2:] != tag:
             continue
         onset = t = D(r["TsTo"])
         other = r["Focal"] == "0.0" and int(r["Whale"]) > 1 and r["IDN"] == "0"
         starts.append((onset, other))
         marks.append((onset, i))
+        # Never bridge an invalid interval or guess the unrecorded tail.
         for gap in gaps:
             if gap <= 0:
                 break
@@ -156,6 +167,7 @@ def select(root, lib, rows, tag):
             candidates.append((onset + sum(gaps[:4]), i, onset, gaps[:4]))
     marks.sort()
     kept = []
+    offsets = defaultdict(list)
     last = D("-Infinity")
     for time, i, onset, gaps in sorted(candidates):
         a = bisect_left(marks, (onset - D(".1"), 0))
@@ -176,25 +188,32 @@ def select(root, lib, rows, tag):
             continue
         last = time
         # Other tag views are an audit only. They never enter a forecast.
-        matches = [s for s, g in wearer
+        matches = [(s, j) for s, g, j in wearer
                    if max(abs(x-y) for x, y in zip(gaps, g)) < D(".002")]
-        linked = len(matches) == 1 and matches[0] != tag
+        linked = len(matches) == 1 and matches[0][0] != tag
+        if linked:
+            partner, j = matches[0]
+            offsets[partner].append(onset - D(rows[j-2]["TsTo"]))
         recent = [o for t, o in starts if onset - 12 <= t < onset]
         sound, u = acoustic(lib, gaps)
-        x = np.array([h + [len(recent), sum(recent)] + sound for h, _ in clocks])
-        kept.append(Case(i, rows[i-2]["REC"], linked, u, x, np.array([y for _, y in clocks])))
+        x = np.array([h + [len(recent), sum(recent)] + sound for h, _, _ in clocks])
+        y = np.array([v for _, v, _ in clocks])
+        kept.append(Case(i, rows[i-2]["REC"], linked, clocks[0][2], u, x, y))
     assert len(calls) == sum(counts.values()) + len(kept)
     print(date, tag, len(calls), *(counts[k] for k in
           "role prefix rival release missing steep close".split()), len(kept))
+    for partner, delta in offsets.items():
+        print("prefix matches", tag, partner, len(delta),
+              "onset offset range (ms)", (max(delta)-min(delta))*1000)
     return ids.pop(), kept
 
 
 def ridge(train, test, y):
-    scale = train.std(axis=0)
+    center, scale = train.mean(axis=0), train.std(axis=0)
     scale[scale < 1e-12] = 1
-    x = (train - train.mean(axis=0)) / scale
+    x = (train - center) / scale
     b = np.linalg.solve(x.T @ x + 10 * np.eye(x.shape[1]), x.T @ (y - y.mean()))
-    return y.mean() + (test - train.mean(axis=0)) / scale @ b, b[-1] / scale[-1]
+    return y.mean() + ((test - center) / scale) @ b, b[-1] / scale[-1]
 
 
 @dataclass
@@ -258,11 +277,22 @@ def displaced(cases, fit):
     return len(by_rec), movable, loss.mean()
 
 
+def bound(label, loss):
+    # For slope b the loss is H - 2*b*cross + b*b*square.
+    cross, square = loss[4:]
+    b = max(0., cross / square) if square else 0.
+    print(label, "H H+rank gain % cross square best b max gain %",
+          *loss[1:3], gain(loss), cross, square, b, 100*b*b*square/loss[1])
+
+
 def report(name, data, fits, earlier, refit, details):
     tags = list(fits)
     groups = np.array([v.losses() for v in fits.values()])
     mean = groups.mean(axis=0)
     n = sum(len(data[t]) for t in tags)
+    if n < 50 or len(tags) < 4 or len({c.rank for t in tags for c in data[t]}) < 2:
+        print(name, "inconclusive")
+        return
     print(name, n, "events on", len(tags), "dates")
     print("tag N linked widthCorr covered prior H H+rank rotated slope helped hurt")
     for t, row in zip(tags, groups):
@@ -288,10 +318,11 @@ def report(name, data, fits, earlier, refit, details):
           loss.mean(), loss.mean() - mean[2])
     print("gain %", gain(mean), "wins", wins, "95% bootstrap", np.quantile(gain(boot), [.025, .975]))
     print("omit", dict(zip(tags, map(float, omit))))
-    # For slope b the loss is H - 2*b*cross + b*b*square.
-    cross, square = mean[4:]
-    b = max(0., cross / square) if square else 0.
-    print("cross, square, best b, max saving %", cross, square, b, 100*b*cross/mean[1])
+    bound("primary", mean)
+    sizes = np.array([len(data[t]) for t in tags])
+    bound("post hoc by event", np.average(groups, axis=0, weights=sizes))
+    if name == "later":
+        bound("post hoc omit both sparse dates", groups[sizes > 2].mean(axis=0))
     pre = np.mean([f.losses() for f in earlier.values()], axis=0)
     print("earlier H H+rank gain %", *pre[1:3], gain(pre))
     other = np.mean([f.losses() for f in refit.values()], axis=0)
@@ -299,15 +330,14 @@ def report(name, data, fits, earlier, refit, details):
     for label, mask in [
         ("quiet", lambda t: fits[t].prior < np.log1p(5)),
         ("linked", lambda t: np.array([c.linked for c in data[t]])),
+        ("post hoc below 60 degrees", lambda t: np.array([not c.steep for c in data[t]])),
     ]:
         subset = [fits[t].losses(mask(t)) for t in tags if mask(t).any()]
         if subset:
             loss = np.mean(subset, axis=0)
             print(label, sum(mask(t).sum() for t in tags), len(subset), *loss[1:3], gain(loss))
-    if n < 50 or len(tags) < 4 or len({c.rank for t in tags for c in data[t]}) < 2:
-        print("inconclusive")
-    elif (gain(mean) >= 2 and all(f.slope > 0 for f in fits.values()) and wins > len(tags)/2
-          and mean[2] < min(mean[0], mean[3]) and gain(mean) > gain(pre) and min(omit) > 0):
+    if (gain(mean) >= 2 and all(f.slope > 0 for f in fits.values()) and wins > len(tags)/2
+            and mean[2] < min(mean[0], mean[3]) and gain(mean) > gain(pre) and min(omit) > 0):
         print("candidate in this panel")
     else:
         print("failed in this panel")
@@ -328,6 +358,8 @@ def main():
     for tag in EARLY + ([] if args.early_only else LATER):
         wearers[tag], data[tag] = select(args.root, lib, rows, tag)
     train = [t for t in EARLY if data[t]]
+    if not args.early_only and {wearers[t] for t in train} & {wearers[t] for t in LATER}:
+        raise ValueError("Shared wearer in the later panel")
     largest = max(train, key=lambda t: len(data[t]))
     reduced = [t for t in train if t != largest]
     print("omit from refit", largest)
