@@ -4229,3 +4229,44 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Onset timing in 100 ms steps
+
+[T02 · #543 results](../theories/failed/onset.md) · [Plan and revisions](onset-plan.md)
+· [S01](../SOURCES.md#s01-dominica-dialogues) ·
+[S19A](../SOURCES.md#s19a-retagged-deployment) · [S04](../SOURCES.md#s04-may-recordings).
+From the repository root with Python 3.13.13 and curl, run
+
+```sh
+D=$(mktemp -d)
+python3.13 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 xlrd==2.0.2
+"$P" -I experiments/onset_download.py "$D"
+"$P" -I experiments/onset.py "$D" --transfer --details > "$D/scores.txt"
+"$P" -I experiments/onset_check.py "$D" "$D/scores.txt"
+grep -E '^(delay|immediate total)' "$D/scores.txt"
+```
+
+The [downloader](onset_download.py) checks 29 original files against
+[SHA-256, relative path and source URL](onset-sources.tsv). No manual
+labels are needed. If Drive links change, put the 27 [original
+worksheets](#other-recordings) in `$D/S04` with their listed names
+and rerun. Use `dialogues.csv` for the S01 dialogue file and `roles.csv`
+for S19A. Leave all inputs and outputs outside the checkout.
+
+The [scorer](onset.py) reports earlier and later date means. Expect
+−.004932 and +.054551 bits saved per return at zero delay, with
+101 and 1 of 999 rotations matching or beating the observed gain.
+The separate 200 ms test has 51/274 and 5/96 hits. The
+[second implementation](onset_check.py) expects all 851 intervals and
+370 triggers. It rebuilds the two fitted models from the reported
+interval locators and checks each gain within .00001 bits. It also
+prints the additional recording, duration and pulse checks.
+
+Each `case` line gives date code, recording, wearer anchor and target
+rows (header = 1), number of scored bins, event by 9.9 s, history loss,
+timing loss and saving in bits. Each `trigger` line gives date code,
+recording, anchor, other and target rows, delay in microseconds, hit
+and both probabilities. The scorer prints selection counts twice
+because both tests use the same intervals.
