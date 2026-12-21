@@ -4194,6 +4194,41 @@ Expected (primary, after fixes 4 and 5): fix 5 adds `excluded wearer IPI only fl
 Earlier version (after three review fixes, before fix 4): 457 duplicate-flagged rows (281 wearer rows). Development 1,876 candidates = 272 retained (269 known, 3 unknown) + 93 end unknown + 847 no recent wearer coda + 243 cue overlaps wearer coda + 232 wearer already calling + 1 no IPI + 128 voice close to wearer + 59 duplicate in history + 1 duplicate in target. Later 634 = 50 retained (44 known) + 584 excluded (157 no focal label, 5 end unknown). Larger 11/41 vs smaller 94/228 wearer starts within 3 s; date-mean Brier gain −0.002601282 (3/6 dates positive, coefficient negative in 5/6 folds); MH tag-stratified −0.144064533 (date bootstrap 95% −0.4772 to +0.1013), date-stratified −0.134018532; shuffle p = 0.8840; dominant date 2015-03-02 (181 cases) dropped and refit −0.007997312, MH −0.276025237; bounds −0.003385300 (unknown = 1) and −0.001783854 (unknown = 0); `VERDICT (development): fails`. Later dates −0.008456897. Post hoc (review) block: wearer 3/279 and non-wearer 538/892 consecutive pairs differ by > 0.10 ms; 150 distinct wearer codas, first cue per anchor 9/23 vs 68/127 (MH −0.103287185); MH by tag view and run position −0.166135314; leaving out sw078a +0.018. `--ipi float` and `--ipi decimal`: identical labels (float gain −0.002601282, dominant −0.007997327). `--strict`: 122 close voices, 277 retained, larger 12/45 vs smaller 94/229, gain −0.002411559 (coefficients negative in 6/6 folds), MH −0.143854613, verdict `fails`. `--end-rule columns`: 20 end unknown, 285 retained, 12/46 vs 99/236, gain −0.000486640, MH −0.157626872, `fails`. Both self-tests pass. The checker writes the same 2,510 case labels (`--cases`) and the same scores to nine decimals.
 
 Earlier version (first scored, before the review fixes): 457 duplicate-flagged rows (281 wearer rows). Development 1,876 candidates = 307 retained (304 known, 3 unknown) + 863 no recent wearer coda + 267 cue overlaps wearer coda + 220 wearer already calling + 1 no IPI + 152 voice close to wearer + 65 duplicate in history + 1 duplicate in target. Later 634 = 54 retained + 580 excluded (157 no focal label). Larger 13/52 vs smaller 106/252 wearer starts within 3 s; date-mean Brier gain −0.000030194 (5/6 dates positive, coefficient negative in 6/6 folds); MH tag-stratified −0.185140559 (date bootstrap 95% −0.4772 to −0.0231), date-stratified −0.166518081; shuffle p = 0.8290; dominant date 2015-03-02 dropped and refit −0.007411251; bounds −0.001532163 (unknown = 1) and +0.000670506 (unknown = 0); `VERDICT (development): fails`. Later dates −0.016638585. `--strict`: 146 close voices, 312 retained, larger 14/56 vs smaller 106/253, gain +0.000061175 with coefficients negative in 6/6 folds, MH −0.181772739, verdict `fails`. The checker writes the same 2,510 case labels (`--cases`) and the same scores to nine decimals.
+## Pair distance
+
+[T-297](../theories/current/pair-range.md) uses the
+[S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV and `DominicaCodas.csv`,
+the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table for date
+lookup and, optionally, eight [S06](../SOURCES.md#s06-depth-and-posture) v2
+depth files (078a, 078c, 090a, 090b, 091a, 091b, 119a, 119b). Every input is
+checked against [pair-range.sha256](pair-range.sha256), with paths relative
+to `$D`. The acoustic part needs only Python 3.11+ and the standard library.
+The depth rival needs SciPy. We used NumPy 2.2.2 and SciPy 1.15.2.
+
+~~~sh
+python3 -I experiments/pair_range.py --selftest
+python3 -I experiments/pair_range.py "$D"
+"$D/listener-env/bin/python" -I experiments/pair_range.py "$D" --depth
+python3 -I experiments/pair_range.py "$D" --speed 1536
+~~~
+
+Expect 368 candidate links on five tag pairs: 152 directed, 51 with role 1 on
+both tags, 111 with role 1 on neither, 21 with a competing click and 33
+outside the ±1.5 s window. They form 18 bouts, 12 qualifying and 6 excluded.
+The score is closing 0, opening 3 and stable 9. With 1536 m/s it is 0, 4 and
+8. The frozen verdict is inconclusive with fewer than six non-stable bouts.
+These classes assume the caller credits are right. If one source made the
+codas, a real range change is fitted as clock drift and scored stable, so
+the 0 closing does not exclude closing. `--selftest` now also checks this
+case (post hoc): one caller, alternating credits, a true 6 m approach over
+120 s and zero drift give a stable bout with −33.3 ppm of fitted drift. The
+selftest output is unchanged (`selftest passed`), and so is the bout output
+apart from the two-way label (earlier version: `two-way (drift-free) bouts`).
+The two-way bouts give q = 0.37, 1.89 and 2.74 m. The exploratory day fits give
+q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
+of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
+header is row 1), its links in each direction, change, standard error and
+depth separations. No manual steps.
 ## T-416 Chorus join
 
 [Plan](chorus-join-plan.md) · [Results](../theories/current/chorus-join.md)

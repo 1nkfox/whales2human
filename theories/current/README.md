@@ -20,6 +20,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | [T-310 · Moving closer or farther in rhythm](reciprocity.md) | Test the next move on new, independently localized and nonoverlapping calls. The original three scores were unchanged when we reversed the order. |
 | [T-158 · Same or different caller](partner-switch.md) | Compare replies to similar openings from two independently localized senders for the same recipient. |
 | [T-176 · Alternating voices](alternating-voices.md) | Check whether pulse intervals distinguish repeated callers on independently localized pairs, with two receiver views. |
+| [T-297 · Pair distance](pair-range.md) | Credits verified independently of timing on two-tag codas, or three synchronized tags. No bout was scored closing during calling (0 of 12), but opposite credits gave nearly equal delays. If one whale made those codas, real closing would be fitted as clock drift. |
 | [T03 · May waveform audit](may-boundaries.md) | A search missed a marked continuation. Test recovery on independently localized calls. |
 | [T-71 · Voice marker](voice-marker.md) | Pulse intervals measured from raw tag audio of new deployments, to check who made each call before any listener test. |
 | [T-416 · Chorus join](chorus-join.md) | New tags annotated for all voices, with five or more overlaps between other whales on each of two dates. Here only one date qualified: 8/24 wearer starts after overlaps vs 93/296 after single codas (post hoc fixes 1–6; 3/13 vs 61/180 after fixes 1–5; first scored 9/26 vs 111/345). |
