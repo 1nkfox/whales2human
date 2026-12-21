@@ -4229,3 +4229,57 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Four-buoy pace coupling
+
+[T-1030](../theories/current/array-pace-coupling.md) tests whether a 10 s log-ICI
+change on one 4-buoy-localized sperm whale predicts another's 10 s log-ICI
+change after a 4 s causal guard on [S09 WhaleSonic](../SOURCES.md#s09-whalesonic).
+The [plan](pace-coupling-plan.md) freezes both Cycle 1
+([`pace_coupling.py`](pace_coupling.py), global-argmax seeder, 12 reserved
+dates + `2023-12-15` dev) and Cycle 2 ([`pace_coupling_v2.py`](pace_coupling_v2.py),
+Top-K 3D-closure seeder calibrated on `2024-01-01`, 9 previously unscored dates).
+Every extracted `Tetra-Top` 100 kHz audio slice and 1 Hz GPS track across all
+15 dates (120 `.npy` files) is pinned in
+[`pace-coupling.sha256`](pace-coupling.sha256).
+
+Tested with Python 3.13.12, NumPy 2.5.5, SciPy 1.18.1, and h5py 3.16.0 in an
+isolated virtual environment outside the checkout (`$D/s09-env`). Keep raw
+slices outside the checkout (`$D/S09/pace-coupling`). Because 480 s of four
+buoys occupies ~768 MB per date, `--stream-clean` streams one date at a time
+over persistent HTTP/1.1 range requests, verifies hashes against
+`pace-coupling.sha256`, and deletes raw `*_top.npy` after each date (< 1 GB
+peak disk).
+
+~~~sh
+# Cycle 2 primary test (9 previously unscored S09 dates, < 1 GB peak disk)
+"$D/s09-env/bin/python" -I experiments/pace_coupling_v2.py "$D/S09/pace-coupling" \
+  --stream-clean --decoy --manifest experiments/pace-coupling.sha256 \
+  --json-out "$D/S09/pace-coupling/c2_out.json"
+
+# Cycle 2 independent second implementation (score from saved rows or local slices)
+"$D/s09-env/bin/python" -I experiments/pace_coupling_v2_check.py "$D/S09/pace-coupling" \
+  --from-rows-json "$D/S09/pace-coupling/c2_out.json"
+
+# Cycle 1 frozen protocol (12 reserved dates; requires ~9.5 GB if kept simultaneously, or stream per date)
+"$D/s09-env/bin/python" -I experiments/pace_coupling.py "$D/S09/pace-coupling" \
+  --download --decoy --manifest experiments/pace-coupling.sha256 \
+  --json-out "$D/S09/pace-coupling/c1_out.json"
+
+# Cycle 1 independent second implementation
+"$D/s09-env/bin/python" -I experiments/pace_coupling_check.py "$D/S09/pace-coupling" \
+  --from-rows-json "$D/S09/pace-coupling/c1_out.json"
+~~~
+
+Expected Cycle 1 output (12 reserved dates): 30,998 sperm-whale peaks, 43
+verified tracks, 26 scored windows across 5 dates (18 no-outcome abstentions, 0
+shared-click exclusions, 0 decoy tracks / 0 decoy windows), equal-date LODO
+ridge MSE 0.211011 -> 0.235223 (saving −0.024212, 2/5 dates, shift p = 0.904,
+persistence 0.135187, future-A placebo +0.042583 vs −0.000328). Expected Cycle
+2 output (9 unscored dates): 20,544 sperm-whale peaks, 51 verified tracks
+(50 on independent L-BFGS-B checker), 10 scored windows across 3 dates (20
+no-outcome abstentions, 0 shared-click exclusions, 0 decoy scored windows on
+both; 0 vs 1 decoy track on `2023-12-19`), capped-weight LODO ridge MSE
+0.056497 -> 0.059248 (saving −0.002751, 0/3 dates, shift p = 0.768,
+persistence 0.051570). Both checkers match every scored window (`max |dy| = 0`,
+`max |dda| = 0`) and every LODO metric to 15 decimal places. No manual steps.
