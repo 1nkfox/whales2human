@@ -97,3 +97,15 @@ unknown unless already present at issue. Within-click check as
 in #423, strongest mean autocorrelation lag 3–10 ms agrees
 within .2 ms between channels and differs by ≥.5 ms between paths
 on each channel. Apply only as a separate audit.
+
+## Score freeze
+
+Detector run on the 250 files. Only file properties and pulse
+counts inspected. Use calendar dates at nominal UTC file start.
+Run rotations separately in each panel and waveform subset,
+including identity, comparing mean savings with 1e−10 µs tolerance.
+Days with unresolved trials only enter the bounds, not point scores.
+Check a hypothetical 9.1 m receiver tilted by a one-degree sine at
+5, 10, 20, 40 s periods, 360 phases and two stationary directions
+±25° from broadside. Use fixed .71 and .80 s gaps, A4 at B4+.26 s.
+This tests forecast arithmetic on lag paths, not the acoustic detector.
