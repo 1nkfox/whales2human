@@ -28,3 +28,26 @@
   with either of the first two gaps below 15 ms, a screen from
   [T-90](../alignment.py). Refit on the surviving rows for each check
   separately. These checks do not replace the original score.
+
+## Development scored, later movement still unopened
+
+The primary result failed. On 984 forecasts across seven dates, source
+raised error from .252354 to .254260. It lost on incoming calls, too.
+The full training slope was positive. The planted effect saved 2.04%.
+Independent reconstruction matched every row within 4e−12.
+
+After scoring I compared group means. On every development date, mean
+log rotation was lower following an incoming opening than following the
+wearer's own. Yet six dates already had that sign 2–4 s **before** the
+opening. The average gaps were −.26878 afterwards and −.25181 before.
+Only 29 of 87 retained excerpts contained both labels. I also looked at
+within-excerpt gaps. These are exploratory diagnostics.
+
+Keep the primary analysis fixed. Print the two gaps on each panel
+alongside the gap predicted by history. Average differences within mixed
+excerpts equally by excerpt then by date. To check for control of an
+early reaction, refit with every motion predictor ending one second
+earlier (at onset), leaving the acoustic inputs, target and rows alone.
+Also remove 119b and 090b together and refit, since double wearer credits
+on these dates required an offline screen. These sensitivities were
+chosen after development and before checking the later dates.
