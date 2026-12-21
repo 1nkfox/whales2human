@@ -278,3 +278,13 @@ then giving equal weight to each represented date. Show sensitivity
 to dropping the singleton. If the average loss disappears, the claim
 does not carry to this fixed set. This check conditions on later
 eligibility. It cannot select forecasts or overturn the main test.
+
+At [259312e](https://github.com/Waland2/whales2human/commit/259312eb736e3bb566a7e0eb6d37de35ab0f21c9)
+the 189 and 110 fixed calls saved .002911 and lost .005312
+respectively. Removing 103a still cost .005102. An independent
+integer enumeration of each call's eligible issue times with
+matrix rotations and augmented least squares agreed across all
+1,299 joint ranges. The [checker](check.py) replays the weakest
+rotation bound directly at .59235 s. A clean checkout reproduced
+the two original reports and the full phase table. The same dates
+are exhausted. Stop here and seek independent paired arrivals.

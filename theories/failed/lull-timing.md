@@ -11,6 +11,9 @@ vote. But one of those dates had just one call. Leaving it out turned
 a gain into a loss. The primary test is **inconclusive** under the
 [original rule](https://github.com/Waland2/whales2human/blob/da065c13c6db32d4c5afd054d0eddb0aafb20231/experiments/lull-timing/plan.md).
 The separate prediction of a lull centered on the call **failed**.
+In a [follow-up](#does-any-clock-setting-pass), we moved the clock
+through its entire cycle. Timing made later forecasts worse on average,
+even when we kept exactly the same calls.
 
 ## What the tag could tell us
 
@@ -161,6 +164,85 @@ under every date deletion. Adding up all rotations along the path
 instead of comparing endpoints gave .541 vs .460 and .536 vs .539.
 Neither reached .55. The failure concerns the timing of a local
 minimum. It leaves open a longer quiet stretch around a call.
+
+## Does any clock setting pass?
+
+**On the later dates timing helped at both whole-second settings**
+(.002199 saved at even seconds and .005488 at odd seconds).
+Across the full cycle it helped 51.9% of the time, but its misses
+cost more than its hits saved. Timing **cost .004861 on average**.
+No setting passed all the
+[original tests](../../experiments/lull-timing/plan.md#fixed-comparison).
+
+We [planned this check after seeing both panels](https://github.com/Waland2/whales2human/blob/6400ff226af2a91cbc9a76275b95b9fce2d9d492/experiments/lull-timing/plan.md#can-the-choice-of-clock-explain-the-gain).
+We moved the decision times together on every tag, keeping calls
+and sensors aligned. Each time we rebuilt the sample and fit the
+same models on development dates. Give each offset weight according
+to how much of the cycle it represents. Check exact ties separately.
+
+| Panel | Calls per setting | History | Add timing | Mean saving, 95% date interval |
+| --- | ---: | ---: | ---: | ---: |
+| Development | 263–287 | .266497 | .264328 | +.002169 [−.002823, +.006741] |
+| Later | 125–131 | .260551 | .265412 | −.004861 [−.009490, −.000356] |
+
+Adding timing to **motion alone** saved .001826 in development and
+cost .004412 later. The later loss against history persisted without
+any one date (.003063 to .006490). The intervals resample the six
+date means in each panel with fits fixed. The same calls recur at
+many offsets. The extra computations add no encounters.
+
+**How often could the rule look good?** Timing saved at least .002
+on both panels over 21.52% of the cycle. Requiring it to beat motion
+and a 50% forecast cut that to 5.04%. Also requiring positive savings
+after every date deletion left only 16.1 milliseconds out of two
+seconds. No setting passed the later rotation test or had a positive
+lower endpoint in the later date bootstrap. The highest such
+endpoint was −.003443.
+
+**One call still mattered.** Line 3115 was the only scored call on
+103a at every offset. Of 7,759 equal intervals where the later saving
+reached .002, only 62 still reached it without that date. Even
+when this call helps, a within-recording shift cannot take away
+its credit.
+
+<details>
+<summary>Why a different clock or step size cannot pass the shift test</summary>
+
+At **every** offset at least **16.17%** of all joint rotations of
+the later excerpts beat the observed timing. The cutoff was 5%.
+We can show this without choosing a random seed. For each excerpt
+we calculated how much each possible shift improves on the actual
+timing and rounded that contribution **down** to the nearest .00001
+of Brier saving. We counted combinations with a strictly positive
+sum. Rounding can only hide wins. The [code](../../experiments/lull-timing/origins.py)
+keeps counts for each possible sum, so it can combine billions of
+shifts without storing them all.
+
+At the weakest bound, offset .59235 s, a [separate calculation](../../experiments/lull-timing/check.py)
+using unrounded losses counted 161,402,927,598 better shifts out of
+967,620,654,000 (16.68%). The original random check never went below
+167 of 999.
+
+The [step-size argument](#did-the-timing-inside-the-recording-matter)
+applies to each shift separately. Any nonzero pair of constant steps
+in the planned directions up to .10 preserves the ranking. With two
+zero steps everything ties. Even choosing the steps with the answers
+in hand could meet the loss target and beat both simple controls on
+both panels for only 7.96% of the cycle. No such choice passed this
+shift check. This is specific to these forecasts and a common grid origin.
+Rotating labels may disrupt changes in behavior within an excerpt.
+
+</details>
+
+**What if the calls stay the same?** Changing the grid changes which
+calls qualify. We also scored only the 189 development and 110 later
+calls that qualified everywhere, keeping the original fits. Every
+such call gets exactly one second as early and one as late. The
+timing vote picked the quieter second 56.6% of the time in development
+and **48.9% later**. On the two windows six seconds *earlier*, it
+scored 44.9% and **50.8%**. Average savings were +.002911 and
+−.005312, still −.005102 later without 103a. This retrospective
+subset uses future eligibility and cannot guide live predictions.
 
 ## What could fool this test?
 

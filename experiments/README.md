@@ -4235,7 +4235,7 @@ depth separations. No manual steps.
 [T-931 results](../theories/failed/lull-timing.md) ·
 [First plan and subsequent decisions](lull-timing/plan.md) ·
 [Forecasts](lull-timing/score.py) · [Independent calculation](lull-timing/check.py) ·
-[Timing bounds](lull-timing/audit.py)
+[Timing bounds](lull-timing/audit.py) · [All grid origins](lull-timing/origins.py)
 
 From the checkout root, use an external directory and Python 3.12
 (tested on 3.12.16). Read [Assayag et al., S19A](../SOURCES.md#s19a-retagged-deployment)
@@ -4243,7 +4243,7 @@ and [Jacobs et al., S06 v2](../SOURCES.md#s06-depth-and-posture)
 for credits and terms. These shell commands get the pinned CSV and
 only the 13 required sensor files (580 MB). Alternatively download
 the named files by hand from the two source links. Keep the CSV as
-`retag.csv` and the MAT files in `S06/`. Both programs check against
+`retag.csv` and the MAT files in `S06/`. Input checks use
 [inputs.sha256](inputs.sha256) and [recipient-pace.sha256](recipient-pace.sha256).
 No manual alignment, label changes or row selection.
 
@@ -4266,8 +4266,9 @@ for tag in "14_106a 14_114b 14_119a 15_061b 15_078a 15_085a 15_090a 15_097a 15_1
 PY
 "$P" -IB experiments/lull-timing/score.py "$D" dev --rows > "$D/dev.txt"
 "$P" -IB experiments/lull-timing/score.py "$D" later --rows > "$D/later.txt"
-"$P" -IB experiments/lull-timing/check.py "$D" "$D/dev.txt" "$D/later.txt"
 "$P" -IB experiments/lull-timing/audit.py "$D" "$D/dev.txt" "$D/later.txt"
+"$P" -IB experiments/lull-timing/origins.py "$D" --table "$D/origins.csv"
+"$P" -IB experiments/lull-timing/check.py "$D" "$D/dev.txt" "$D/later.txt" --origins "$D/origins.csv"
 ```
 
 Expect **278 and 128** primary decisions (1,912 and 758 declared
@@ -4314,3 +4315,40 @@ The timing advantage over the average circular shift is +.004023
 then **−.001826**. The checker centers residuals by REC. The audit
 enumerates shifts of each excerpt and compares their weighted mean
 to the formula. These checks use the same observations.
+
+### All clock origins in T-931
+
+[Follow-up results](../theories/failed/lull-timing.md#does-any-clock-setting-pass).
+The `origins.py` command moves the issue grid through one full cycle.
+It reports 368 distinct S19A lines in development and 144 later, of
+which 189 and 110 qualify everywhere. No missed follow-up. It also
+prints exclusions averaged over the cycle and each date's count
+range. The rotation bound applies to the later dates only.
+
+**Why the sweep covers every offset.** TsTo values are multiples of
+.0001 s. A mark can cross a decision boundary only at its own time
+plus 0, .5 or 1.5 s modulo 2. Sensor indices at integer-second
+endpoints change at multiples of .1 s or .04 s (12.5 Hz with the
+odd-second half step). All thresholds are on this lattice. Check
+each boundary and the open interval following it. The spacing rule
+depends only on which grid points qualify. Merge adjacent cases
+only when the inputs to all scores agree.
+
+The CSV covers integer indices 0–39,999, from `start_tick` inclusive
+to `stop_tick` exclusive, with 20,000 ticks per second. Even indices
+are exact .1 ms boundaries. Odd indices represent equal-duration
+intervals. For a time average use weight
+`stop_tick // 2 - start_tick // 2` per row, divided by 20,000.
+A row describes a range of offsets on one panel. Its columns include
+mean losses, gains, date deletions, the 999-shift tail count,
+the 2.5th percentile from 20,000 resamples and from all 46,656
+ordered date resamples, and results restricted to the fixed calls.
+
+Expect mean savings +.002169 and −.004861. Both panels reach .002
+in 4,304 intervals and at 4,299 exact boundaries. Zero pass all
+criteria. The smallest later `shift_bound` is .161778 rounded.
+With `--origins` the checker reconstructs the first offset with
+the smallest bound (.59235 s, 129 calls). It sums unrounded losses
+in two sets of excerpts and counts pairs of sums beating the real
+timing by more than 1e−12. Expect 161402927598 / 967620654000.
+Excerpts unchanged by every shift cancel in that fraction.
