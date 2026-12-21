@@ -1,6 +1,6 @@
 # Can the depth sensors confirm which tagged whale made a coda?
 
-NEW · @aklto · 2026-12-21 · PR pending (local branch `depth-bound-credits`) · exploratory, reused recordings
+T-877 · @aklto · 2026-12-21 · [#877](https://github.com/DenisSergeevitch/whales2human/pull/877) · exploratory, reused recordings
 
 **Insufficient, and the reason matters for listener tests.** On four tag pairs with aligned clocks, both tags annotated the same coda 333 times. In every case the two wearers were within **8.7 m** of each other in depth. That gap limits the sound's travel time between them to at most 5.6 ms, which is about the size of the clock noise (rms 1.6–5.4 ms). So no shared coda can confirm or reverse a `Focal` credit using depth. There were **31** credited codas with the wearers at least 150 m apart in depth, where the bound would decide (≥ 97 ms). For every one of them, the other tag has **no annotated coda of any kind within 300 s**. This is a gap in annotation coverage. It is not evidence that the other whale did not hear them.
 

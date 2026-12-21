@@ -28,6 +28,6 @@ These are open questions. Each page proposes a test. No result has been counted 
 | [T-50 · Overlapping endings](offset.md) | Test whether another voice helps time the final click beyond the target coda's own opening on newly localized pairs. |
 | [T03 · Moved boundary](moved-boundary.md) | Rejoining rows gave no verdict. Mark audio past new endings from identified callers. |
 | [T-352 · Descent reinforcement](descent-reinforcement.md) | Independently located callers and isolated openings with enough earlier motion comparisons. |
-| [NEW · Depth-bound credits](depth-credit.md) | Annotate the other tag's audio around 31 credited codas made while the wearers were at least 150 m apart in depth. All 333 shared views had the wearers within 8.7 m, too close for depth to confirm a credit. |
+| [T-877 · Depth-bound credits](depth-credit.md) | Annotate the other tag's audio around 31 credited codas made while the wearers were at least 150 m apart in depth. All 333 shared views had the wearers within 8.7 m, too close for depth to confirm a credit. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
