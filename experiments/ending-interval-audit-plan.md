@@ -233,3 +233,46 @@ missing, nonpositive and positive intervals. Apply the same accounting
 to S05: the plan quotes 5,731 alongside 2,381 as total rows. Compare
 both readings of the unit without choosing filters to fit 2,381.
 Verify the counts independently. Keep the existing scores fixed.
+
+## Can each hit have its own comparison of similar length? (2026-12-21 UTC)
+
+Exploratory extension at `7f96c048`. I read [the P3 paragraph](https://github.com/DenisSergeevitch/whales2human/blob/e3759c7a9e43f7a378cf29425aca0d850cd96017/experiments/ending_silence-plan.md#L76-L81),
+the code at `efa35555` and [#222](https://github.com/DenisSergeevitch/whales2human/pull/222)
+at `4d1c0e8b`. I know the earlier intervals and the reported medians
+0.871 (24/62 above one) and 1.914 (47/77). The [threshold objection](https://github.com/DenisSergeevitch/whales2human/pull/222#issuecomment-7926996746)
+was withdrawn. This asks how much direct support those ratios have.
+An apparent difference after matching length could depend on repeatedly
+comparing many hits with the same few short or distant controls.
+
+1. Use the same pinned inputs, W01 states and positive adjacent lags.
+   Reproduce #222 on S01 (seven development dates, cross-tag only)
+   and S05 (one birth encounter). Check S01 also after the 11 deletions
+   and with one intact largest tag per date. No fitting. Count a W01
+   hit only after its annotated end. Keep the next start of that local
+   label in that recording, with no limit on gap; exclude censored or
+   nonpositive lags. This test has no recipient or prospective use.
+2. Compare with the median lag of ordinary or abstaining controls in
+   that stream. Use all within two clicks, else all ties at the nearest
+   length, minimum three clicks as implemented. Repeat requiring nine
+   clicks even on fallback. For each minimum also drop the fallback.
+   Finally require the full W01 opening without a trigger within the
+   same two-click tolerance, no fallback. Report missing support,
+   unique and reused controls, ratios and counts above one. Rescore
+   the original comparison on each retained subset to distinguish
+   changes in the targets from changes in controls.
+3. Primary support test: with the nine-click minimum and **no**
+   fallback, maximize the number of hit-control pairs using each
+   predecessor once. Predict that a majority of the published hits
+   can have distinct controls in each source. Half or fewer in either
+   contradicts this. Also bound the number of longer hit lags over
+   **all** maximum assignments. Does a strict majority have longer
+   lags on S05, and at most half on S01, for every assignment? Report
+   each separately: if none give that direction it fails; mixed
+   outcomes or no pairs leave it open. A tie is not a longer lag.
+   These are sensitivity bounds, with possible shared successors of
+   one interval serving as the start of another.
+4. Report each date or birth segment and omissions for the strict
+   test. Show individual misses and assignments, check independently
+   from the two CSVs and on small synthetic graphs. If the published
+   counts or rounded medians fail to reproduce, resolve before
+   interpreting. No inference of physical silence or source identity.
