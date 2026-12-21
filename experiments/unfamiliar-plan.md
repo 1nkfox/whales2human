@@ -324,3 +324,33 @@ decimal precision before medians. Show every changed vote, the
 pooled comparison, error and shift tail. Also move the inclusive
 .05 ms gate inward and outward by one nanosecond on the original
 values. No outcome-based choice of tolerance.
+
+## After 67ed6062 · replay and clock audit
+
+This is a post hoc check of known results. The handoff reported
+six correct names and three misses with no wearer turn in two
+excerpts. A replay showed one further miss followed by a wearer
+turn on the same receiver. Keep the original 60 forecasts, splits,
+baseline, exclusions and vote rule fixed. Keep the 79 rhythm
+forecasts separate.
+
+- Recount the receiver × linked source × excerpt blocks. Within
+  each block with a correct name, check the immediate next mark
+  after every eligible cue, including misses. Locate the remaining
+  eligible cues on that receiver. Check the vote changes when the
+  true name is removed. Recompute the date scores and rotation
+  count independently.
+- Find the original paired channels and clock records for 31 March
+  2015. Check tag seconds 21325–21425 and 29900–29940 on 090a
+  against 19875–19975 and 28450–28490 on 090b. I have seen the
+  near-hour difference when adding the listed tag-on times, also
+  reported in [#345](https://github.com/DenisSergeevitch/whales2human/pull/345)
+  and [#979](https://github.com/DenisSergeevitch/whales2human/pull/979).
+  Check the printed times, paired onsets and any independent clock
+  support. Do not adjust the receiver's local forecast times.
+- Without clocked recordings, leave source location unresolved.
+  With them, hide the names, votes and outcomes, check alignment,
+  echoes and competing paths, and localize independently before
+  comparing credits. A timing match alone cannot validate a name.
+  Stop here unless fresh encounters have independently assigned
+  callers both on and off a prior list for the same receiver.
