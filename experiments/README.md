@@ -4250,3 +4250,14 @@ Expect 47 candidate dual-focal pairs, 90 distinct flagged annotations on two dat
 The second command and verification above add four scale-independent regularity flags to both fits and rotate within recording and cue-regularity stratum. Expect corrected .269231 vs .259100 equal-date RMSE (3.76% improvement but loses to .191371 persistence), 0/5 positive slopes; rotation .249047 actual vs .244317 shifted (42 rows); three both-regular cases on two dates, underpowered. NumPy independently verifies 54 paired source locators, all predictions and 42 shifted forecasts to 1e-9.
 
 To reproduce the **historical, unscreened** 55-event results (known disputed identity, for audit only), rerun the first two scripts and the primary verification script with `--legacy-unscreened`, using separate output paths for all manifests and exclusions; pass the corresponding original/shape event paths to the shape verifier. Expect .223584 vs .221402, .268529 vs .258422, persistence .190398. Historical manifests were checked byte for byte against the first publication. No scientific criterion or source data changed.
+
+### Cross-voice tempo tag-view sensitivity
+
+[Follow-up plan](tempo-tag-plan.md) and [report](../theories/failed/tempo-forecast.md#does-the-choice-of-tag-change-the-verdict). On the same pinned S01 dialogue file, enumerate all 48 one-tag-per-date development selections using the corrected focal screen and both original models; no new data or spent dates. Reproduce the [96-row summary](tempo-tag-configurations.csv) and audit the selected event tuples outside the checkout:
+
+```sh
+python3 -I experiments/tempo_tag_sensitivity.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --table "$D/tempo-tag-configurations.csv" --event-audit "$D/tempo-tag-audit.csv"
+"$D/tempo-verify-env/bin/python" -I experiments/tempo_tag_verify.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --table "$D/tempo-tag-configurations.csv" --event-audit "$D/tempo-tag-audit.csv"
+```
+
+Expect 47 candidate focal pairs, 90 distinct marked rows, two disputed opportunities across the union of all views, no cross-REC start conflicts, and 62 selected tuples. The 48 selections reduce to 16 distinct contributing tag sets (14 failed, 2 underpowered, per model); all cue models lose to persistence. The independent implementation uses NumPy least squares on a ridge-augmented design and verifies both models, all aggregate metrics, rotations and verdicts to 1e-9. The published table is derived, not source data; all raw data remain outside the tree.
