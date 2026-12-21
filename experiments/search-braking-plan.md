@@ -117,3 +117,33 @@ hindsight bound is descriptive. Recount the original forecasts separately
 from the source and inspect how many physical forecast intervals are
 shared by both directions. For proxy coverage, separate missing B endpoints
 from changed eligibility. Do not search for a winning time or cutoff.
+
+## Later decision and limits to check after scoring
+
+The frozen later score was 43.740234 → 43.771898 m² on 1,022 forecasts.
+Only the spent April date improved. No change to the decision. The
+nonnegative direct slope that minimizes loss is zero in each panel.
+The separate checker initially truncated timestamps to whole nanoseconds
+and admitted two reciprocal 119 forecasts at grid second 26100. The
+second gap difference in runs starting on lines 2192503 and 2219152
+is 2,999,999.9 ns before rounding. Flooring each timestamp gives
+3,000,001 ns, nearest gives 2,999,999 ns. Using nearest nanosecond
+as implemented in the locked scorer, the checker excluded both and
+reproduced all 2,925 rows. No change to primary code or scores.
+
+Additional descriptive challenges, chosen with the results known:
+
+1. A symmetric log ratio may penalize lengthening. Find the most a
+   slowdown **only for shorter gaps** could ever save on the fixed
+   history predictions. Allow any common nonnegative reduction that
+   never decreases as shortening increases, even chosen with hindsight.
+   Use date-weighted isotonic least squares. Count missing later outcomes
+   separately. Do not use them to assert a population bound.
+2. A missed detection breaks a five-click run. At u, over the last 20 s,
+   if at least half the smaller number of regular endpoints fit a
+   common lag within ±3 ms (lag up to 3 s either way), discard the
+   forecast. Check if this stricter exclusion changes development scores.
+   Compare tag depths at u separately. A depth gap is not a range.
+3. On development data compare the pressure model on the original
+   cases, the subset also scored with click depths and the proxy
+   itself. Separate changed eligibility from missed endpoints.
