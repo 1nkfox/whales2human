@@ -4229,3 +4229,27 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Competing clicks and pulse spacing
+
+[T-628](../theories/failed/marker-crossing.md) · [Plan](marker-crossing-plan.md)
+· [Additional checks](marker-crossing-checks.md) ·
+[S19A](../SOURCES.md#s19a-retagged-deployment) ·
+[S01](../SOURCES.md#s01-dominica-dialogues)
+
+Use Python 3.11 or newer. No additional packages. From the repository root run
+
+```sh
+D=$(mktemp -d)
+mkdir -p "$D/S19A" "$D/S01"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/retag.csv"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv -o "$D/S01/DominicaCodas.csv"
+python3 -IS experiments/marker_crossing.py "$D" --details "$D/crossings.tsv"
+```
+
+Expect 70 selected codas, 68 complete pairs on ten dates, mean
+−.895931 ms giving dates equal weight and 1005/1024 sign assignments
+at least as large. The optional new local TSV includes every selected
+row and click index for each shift, with line 1 the S19A header.
+The post hoc controls use these same selections and fixed seed 628.
+No manual annotation or raw audio required.
