@@ -227,6 +227,22 @@ def main():
     print("seconds to 11, min median max", np.quantile(span, [0, .5, 1]))
     mask = span <= 1
     score("short", [r for i, r in enumerate(rows) if mask[i]], predictions=p[:, mask])
+    # Post-score influence audit. Keep the full result above.
+    def shortest(r):
+        t = clicks[r.key]
+        return min(t[j + 1] - t[j] for j in range(1, 11))
+
+    for name, keep in [
+        ("omit_one", lambda r: r.key != "B03174"),
+        ("no_sub_ms", lambda r: shortest(r) >= .001),
+        ("omit_two", lambda r: r.key not in {"B03174", "B02707"}),
+    ]:
+        mask = np.array([keep(r) for r in rows])
+        subset = [r for i, r in enumerate(rows) if mask[i]]
+        print(name, "excluded", [r.key for r in rows if not keep(r)])
+        if name == "omit_one":
+            score("score_only", subset, predictions=p[:, mask])
+        score(name, subset)
     # Same rows and weights. Remove all acoustic terms from the reference.
     for r in rows:
         r.context = r.context[:-3]
