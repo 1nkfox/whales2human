@@ -111,3 +111,35 @@ Do not reinterpret this as evidence of missing calls. Recount with
 independent code from source and emit row-level scores locally.
 
 Replay target is python3 -I experiments/marked_grid.py DATA --details.
+
+## After the first run · #794
+
+[First code](https://github.com/weals-theater/whales2human/commit/a3c63fc3b3b570601e339b790e4a27d8ab7a2a70).
+The later gain was .001116288 nats/tick. Another implementation
+got .001131285. They agree on both May gains, +.001892332 and
+−.000246899. The latter already fails transfer. No gate changes.
+
+- Fix a parsing disagreement. The first run stopped at an interval
+  rounding to zero. As the plan specifies positive recorded gaps,
+  check positivity in the source, round to microseconds, retain ties.
+  Preserve both results. Compare individual predictions. Change the
+  order of counting exclusions to count superseded windows before
+  edge exclusions. No change to eligibility. The first attempt to read
+  pressure stopped before fitting on a 12.5 Hz file. Use twice the
+  sampling rate for integer indexing as in the first scored version.
+- The source check found competing credits in the three omitted May
+  views. Add them as screens only (sensor-shape.sha256), include any
+  focal rows on the other skipped sheets for that screen. Leave the
+  17 scoring files fixed. Repeat after dropping disputed rows in the
+  training set too, refitting there alone. Recheck the 100 ms offset
+  in May. Delete each scoring file in turn within its own day.
+- The delayed flag lost on both May dates. Report the ticks and hits
+  that lose their flag, and their exact contribution to this change.
+  Distinguish a delayed input with the same slope from fitting on
+  delayed inputs throughout. Refit the delayed slope and all baseline
+  weights on the seven training dates with the delayed feature.
+  Compare on the same clocks to the original click baseline, and to
+  the original rule for the earlier stale window. Also check whether
+  a single dominant training day accounts for the result by omitting
+  each training day and refitting both primary models. These are
+  descriptive checks on the same data. None can rescue the prediction.
