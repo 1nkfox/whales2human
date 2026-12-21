@@ -4229,3 +4229,26 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Sound between paired clicks
+
+[T-729](../theories/current/interclick-floor.md) ·
+[Plan](interclick-floor-plan.md) · [Challenge](interclick-floor-checks.md)
+
+Place the seven paired-tag sheets and mono FLACs in
+[sensor-shape.sha256](sensor-shape.sha256) under `$D/S04` with original file
+names. Get the files from [Gubnitsky et al.,
+S04](../SOURCES.md#s04-may-recordings). The script checks SHA-256. Python
+3.11+, NumPy, xlrd and ffmpeg on PATH. No manual labels.
+
+~~~sh
+python3 -I experiments/interclick_floor.py "$D"
+~~~
+
+Expect `main 7 21 0.77242 0.23109 0.54132` and `main 13 29 0.85335 0.19451
+0.65885`. Columns give linked rows retained, gaps, correlation, displaced
+mean and difference. Pair lines identify files and sheet rows, valid gaps
+and means where available. For the fixed length check each original or
+residual line gives gap number, row count, lead and correlations starting
+with the true pairing, then each cyclic shift. Trimming drops the union of
+each side's loudest tenth, rounding up per side.
