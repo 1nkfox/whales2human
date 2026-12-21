@@ -57,6 +57,7 @@ On both sides, the largest contributions involve an unusually short wearer coda 
 - **Refit.** On 129 development targets, Δ = +0.0147, sign-flip 6/128, rotation tail 0.001, and 69 codas favour the heard coda against 60. The frozen rule still prints "supported". Without row 3419, Δ = +0.0027 with 58/128. The reused check falls to 36 targets, with Δ +0.0137 and 3/64, and +0.0026 without row 2994. The verdict does not change.
 - **Dates.** The tag number is the day of year, but three reused tags are from 2016: sw115b (24 April), sw133a (12 May) and sw134a (13 May). The dates now come from the Date field of the [S19A retagged table](../../SOURCES.md#s19a-retagged-deployment). Each tag remained its own group, so no score changed.
 - **Wording.** "Same click count" replaces "coda type" wherever that was the criterion.
+- **Independent recount.** The second analyst added the same screen to its own implementation, without seeing this code. It matched every count and value above, including the four dropped windows.
 
 ## What this cannot exclude
 
