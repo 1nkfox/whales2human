@@ -4252,6 +4252,9 @@ mismatches, 281 cross-view flagged targets, 1,076 retained), 4,567 transitions (
 history-blocked, 1 abstained for unstored other clicks, 3,784 retained) with 315 label
 changes and 956 cue transitions (98 changes). β_z −0.0542057921 (odds ratio 0.947, date
 jackknife 0.747–1.201), held-out gain −0.0001362481 nats per transition, 3/7 scored dates
-positive, rotation p_upper 0.420 and p_lower 0.585, verdict **refuted**. The scorer prints
+positive, rotation p_upper 0.415 and p_lower 0.590 (audit OR_a p_upper 0.335), verdict
+**refuted**. These rotation values use the post hoc correction that looks up rotated windows on
+the cluster circle. Add `--noncircular` to either script for the earlier version (p_upper 0.420,
+p_lower 0.585, audit 0.345). The scorer prints
 the per-date, per-tag, audit, placebo and sensitivity tables on the result page. The
-scorer runs in about 90 s with three processes. The checker reproduces every number above, and its 3,784 retained rows equal the scorer's step table feature by feature. No manual steps.
+scorer runs in about 3–4 min with three processes. The checker reproduces every number above, and its 3,784 retained rows equal the scorer's step table feature by feature. No manual steps.

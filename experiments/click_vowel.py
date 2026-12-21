@@ -258,6 +258,63 @@ class Others:
         return n
 
 
+class CircOthers(Others):
+    """Unflagged other-voice rows of one activity cluster, seen on the cluster circle.
+
+    Post hoc implementation correction (review of #565): a rotated wearer coda can start
+    before the cluster end b and still have later clicks past b. On the circle of length
+    L = b - a those times continue at a. Every query below asks whether some
+    representative c + m*L of an other-voice click (m any integer) satisfies the window,
+    so a window that crosses b also sees the clicks at the start of the cluster. act counts
+    each other row once, however many of its representatives fall in the window.
+    """
+
+    def __init__(self, rows, L):
+        super().__init__(rows, set())
+        self.L = L
+        self.lo_c = self.clicks[0] if self.clicks else 0
+        self.hi_c = self.clicks[-1] if self.clicks else 0
+
+    def _ms(self, lo, hi, cmin, cmax):
+        return range((lo - cmax) // self.L - 1, (hi - cmin) // self.L + 2)
+
+    def any_in(self, lo, hi, lo_open=True, hi_open=False):
+        if not self.clicks:
+            return False
+        for m in self._ms(lo, hi, self.lo_c, self.hi_c):
+            if Others.any_in(self, lo - m * self.L, hi - m * self.L, lo_open, hi_open):
+                return True
+        return False
+
+    def proj(self, tk, w):
+        cut = tk - w
+        for r in self.rows:
+            cl = r["clicks"]
+            g = max(r["gaps"]) if r["gaps"] else 0
+            for m in self._ms(tk - w - g, cut, cl[0], cl[-1]):
+                c0 = cut - m * self.L          # the row shifted by m*L, cut shifted back
+                if not (c0 - HIST <= cl[0] <= c0):
+                    continue
+                k = bisect.bisect_right(cl, c0)
+                if k >= 2:
+                    p = cl[k - 1] + (cl[k - 1] - cl[k - 2])
+                    if tk - w <= p + m * self.L <= tk + w:
+                        return 1
+        return 0
+
+    def act(self, tk, w):
+        cut = tk - w
+        n = 0
+        for r in self.rows:
+            cl = r["clicks"]
+            for m in self._ms(tk - ACT, cut, cl[0], cl[-1]):
+                i = bisect.bisect_right(cl, tk - ACT - m * self.L)
+                if i < len(cl) and cl[i] <= cut - m * self.L:
+                    n += 1
+                    break
+        return n
+
+
 def step_features(oth, tprev, tk, tnext, w=W20, cue_end=None):
     """Features from other-voice clicks for one transition (wearer clicks given)."""
     ce = tk - w if cue_end is None else tk - cue_end
@@ -282,7 +339,7 @@ def build(rows, spec, tdate, cross, shared, w=W20, cue_end=None):
     by_tag = defaultdict(list)
     for r in rows:
         by_tag[r["tag"]].append(r)
-    ctx = {t: dict(group=g, clusters=clusters(g), others=Others(g, flagged),
+    ctx = {t: dict(group=g, clusters=clusters(g), others=Others(g, flagged), flagged=flagged,
                    flag_clicks=sorted(c for r in g if r["line"] in flagged for c in r["clicks"]),
                    unknown=[r for r in g if r["focal"] == 0 and not r["complete"]
                             and r["line"] not in flagged])
@@ -362,12 +419,38 @@ def build(rows, spec, tdate, cross, shared, w=W20, cue_end=None):
     return steps, why, swhy, ctx, flag_rule
 
 
-def refeature(steps, ctx, rot, w=W20, cue_end=None):
+def circles(ctx):
+    """{(tag, wearer row line): CircOthers of its activity cluster} (post hoc correction)."""
+    out = {}
+    for tag in sorted(ctx):
+        flagged = ctx[tag]["flagged"]
+        for a, b, members in ctx[tag]["clusters"]:
+            if b - a <= 0:
+                continue
+            circ = CircOthers([r for r in members if r["focal"] == 0
+                               and r["line"] not in flagged], b - a)
+            for r in members:
+                if r["focal"] == 1:
+                    out[(tag, r["line"])] = circ
+    return out
+
+
+def refeature(steps, ctx, rot, w=W20, cue_end=None, circ=None):
+    """Recompute other-voice features of shifted wearer clicks.
+
+    With circ = circles(ctx) (post hoc correction, used for every reported rotation) the
+    other-voice clicks of the coda's own cluster are queried on the cluster circle. With
+    circ=None this is the first published version: the shifted times query the tag's
+    nonperiodic other-click index.
+    """
     out = []
     for s in steps:
         u = rot.get(s["tag"], {}).get(s["line"], 0)
         tn = s["tn"] + u if s["tn"] is not None else None
-        z, cprev, proj, act, a, zn = step_features(ctx[s["tag"]]["others"], s["tp"] + u,
+        oth = ctx[s["tag"]]["others"]
+        if circ is not None:
+            oth = circ.get((s["tag"], s["line"]), oth)
+        z, cprev, proj, act, a, zn = step_features(oth, s["tp"] + u,
                                                    s["tk"] + u, tn, w, cue_end)
         d = dict(s)
         d.update(z=z, cprev=cprev, proj=proj, act=act, a=a, zn=zn)
@@ -511,13 +594,13 @@ AUDIT = FULL + ("a",)
 
 def _rot_job(rot):
     g = _POOL
-    st = refeature(g["steps"], g["ctx"], rot)
+    st = refeature(g["steps"], g["ctx"], rot, circ=g["circ"])
     return raw_coef(fit(st, FULL), FULL, "z"), raw_coef(fit(st, AUDIT), AUDIT, "a")
 
 
-def run_rotations(steps, ctx, R, jobs):
+def run_rotations(steps, ctx, R, jobs, circular=True):
     shifts = rotation_shifts(ctx, R)
-    _POOL.update(steps=steps, ctx=ctx)
+    _POOL.update(steps=steps, ctx=ctx, circ=circles(ctx) if circular else None)
     if jobs > 1 and R > 0:
         import multiprocessing as mp
         with mp.get_context("fork").Pool(jobs) as pool:
@@ -538,7 +621,8 @@ def rate(xs):
     return f"{sum(s['y'] for s in xs)}/{len(xs)}" + (f" ({sum(s['y'] for s in xs) / len(xs):.4f})" if xs else "")
 
 
-def analyse(rows, spec, R=ROTATIONS, out=print, steps_file=None, jobs=1, extras=True):
+def analyse(rows, spec, R=ROTATIONS, out=print, steps_file=None, jobs=1, extras=True,
+            circular=True):
     tdate = tag_dates(rows)
     for t in ("sw115b", "sw133b", "sw134a"):
         if t in tdate and not (tdate[t] or "").startswith("2016"):
@@ -612,7 +696,9 @@ def analyse(rows, spec, R=ROTATIONS, out=print, steps_file=None, jobs=1, extras=
         f"beta_z {beta_guard:.6f} (OR {math.exp(beta_guard):.4f})")
     fa = fit(steps, AUDIT)
     beta_a = raw_coef(fa, AUDIT, "a")
-    res = run_rotations(steps, ctx, R, jobs)
+    res = run_rotations(steps, ctx, R, jobs, circular)
+    out("Rotation features: " + ("queried on the cluster circle (post hoc correction)"
+                                 if circular else "first published version (no wrap of windows)"))
     bz = [r_[0] for r_ in res]
     ba = [r_[1] for r_ in res]
     p_lower, p_upper = pvals(beta, bz)
@@ -741,6 +827,41 @@ def self_test():
              make_row(3, "A", 3, ["0.2", "0.2"], "10.0005", 0)]
     check(flag_shared(rows2) == {3}, "same-tag shared-click row flagged")
 
+    # rotated windows on the cluster circle (post hoc correction after review)
+    w_ = make_row(2, "A", 3, ["0.38", "0.38"], "10.0", 1, "1", "d")
+    o_ = make_row(3, "A", 2, ["0.4"], "10.1", 0)
+    (ca, cb, _), = clusters([w_, o_])
+    L_ = cb - ca
+    circ = CircOthers([o_], L_)
+    flat = Others([o_], set())
+    u_ = T("0.38")
+    tp_, tk_ = w_["clicks"][1] + u_, w_["clicks"][2] + u_     # 10.76 -> 11.14, past b = 10.76
+    check(step_features(flat, tp_, tk_, None)[0] == 0,
+          "boundary case: nonperiodic query misses the wrapped click (first version)")
+    check(step_features(circ, tp_, tk_, None)[0] == 1,
+          "boundary case: circular query sees the click at 10.1 (gap wraps to 10.02-10.36)")
+    same = all(step_features(circ, w_["clicks"][k - 1] + u_, w_["clicks"][k] + u_, None)
+               == step_features(circ, w_["clicks"][k - 1] + u_ - L_, w_["clicks"][k] + u_ - L_, None)
+               for k in (1, 2))
+    check(same, "circular features are the same for shifts u and u - L")
+    rng_ = random.Random(5)
+    agree = True
+    o7 = [make_row(20 + i, "A", 4, ["0.13", "0.21", "0.08"], str(Fraction(10, 1) + Fraction(rng_.randrange(700), 1000)), 0)
+          for i in range(3)]
+    end7 = max(r["last"] for r in o7)
+    c7 = CircOthers(o7, end7 - T("10"))
+    L7 = end7 - T("10")
+    copies = [make_row(100 + 10 * m + i, "A", 4, ["0.13", "0.21", "0.08"], str(Fraction(r["start"] + m * L7, U)), 0)
+              for m in range(-30, 31) for i, r in enumerate(o7)]
+    f7 = Others(copies, set())
+    for _ in range(300):
+        t0 = T("10") + rng_.randrange(2 * L7)
+        g0 = T("0.05") + rng_.randrange(T("0.4"))
+        a1, a2 = step_features(c7, t0, t0 + g0, t0 + 2 * g0), step_features(f7, t0, t0 + g0, t0 + 2 * g0)
+        # act counts rows once on the circle; copies count every representative
+        agree = agree and a1[:3] == a2[:3] and a1[4:] == a2[4:] and a1[3] <= a2[3]
+    check(agree, "circular queries match explicit periodic copies of the other rows")
+
     # planted effect, reverse effect, zero rotations, Newton vs grid
     def synth(effect, seed):
         rng = random.Random(seed)
@@ -794,6 +915,8 @@ def main():
     ap.add_argument("--steps")
     ap.add_argument("--jobs", type=int, default=1)
     ap.add_argument("--test", action="store_true")
+    ap.add_argument("--noncircular", action="store_true",
+                    help="earlier version: rotated windows not wrapped on the cluster circle")
     a = ap.parse_args()
     if a.test:
         sys.exit(0 if self_test() else 1)
@@ -801,7 +924,8 @@ def main():
         ap.error("data directory required")
     root = Path(a.root)
     rows, spec = load(root, manifest())
-    analyse(rows, spec, a.rotations, steps_file=a.steps, jobs=a.jobs)
+    analyse(rows, spec, a.rotations, steps_file=a.steps, jobs=a.jobs,
+            circular=not a.noncircular)
 
 
 if __name__ == "__main__":

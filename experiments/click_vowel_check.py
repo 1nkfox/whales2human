@@ -47,6 +47,9 @@ A12 Rotation: tags = every tag in S19A in sorted order (including tags with no c
     whether or not it holds wearer rows. Each wearer row in the cluster shifts by u, or u - L if
     start + u >= end. The retained set, labels and wearer-only features stay fixed; z, cprev,
     proj, act (and a, for the audit) are recomputed; standardization is recomputed per fit.
+    Post hoc correction after review (#565, not in the plan): the recomputed features are
+    looked up on the cluster circle (CircleIdx), so a window past the cluster end continues
+    at the cluster start. --noncircular gives the first version.
 A13 Sensitivities: (i) the 100 ms cue window replaces z only (W = 20 ms elsewhere, retained
     set unchanged); (ii) W = 10 ms reruns the whole selection and features (flags do not
     depend on W), without rotations.
@@ -79,6 +82,7 @@ BASE = ['k2', 'logk', 'lgap', 'prev_i', 'sw', 'own', 'own_na', 'cprev', 'proj', 
 FULL = BASE + ['z']
 LAM = 1.0
 SEED = 20261221
+CIRCULAR = [True]   # post hoc correction: rotated windows on the cluster circle
 
 
 # ----------------------------------------------------------------------------- parsing
@@ -222,6 +226,60 @@ def features_at(idx, tkm1, tk, W, S):
             p = c + (c - cl[m - 2])
             if tk - W <= p <= tk + W:
                 proj = 1
+    return z, cprev, proj, math.log(1 + nact), a
+
+
+class CircleIdx:
+    """Unflagged other-voice rows of one activity cluster [start, end] on its circle.
+
+    Post hoc correction after review of #565 (not in the plan): a rotated wearer row may
+    start before the cluster end but have later clicks past it. Such times continue at the
+    cluster start. Clicks are stored relative to the cluster start, c - start in [0, L],
+    repeated at +m*L for m = 0..M. A query interval is moved by a whole number of periods so
+    that its lower edge lies in [0, L) and answered on that list. act counts distinct rows.
+    """
+
+    def __init__(self, rows, start, L, S):
+        self.a, self.L = start, L
+        self.rows = rows
+        self.M = (12 * S) // L + 3
+        ent = []
+        for ri, o in enumerate(rows):
+            for c in o.clicks:
+                for m in range(self.M + 1):
+                    ent.append((c - start + m * L, ri, m))
+        ent.sort()
+        self.pos = [e[0] for e in ent]
+        self.ent = ent
+        self.maxgap = max([g for o in rows for g in o.gaps] or [0])
+
+    def hits(self, lo, lo_incl, hi, hi_incl):
+        """Entries in the window; yields (row index, whole periods to add to its clicks)."""
+        n = (lo - self.a) // self.L
+        lo_r, hi_r = lo - self.a - n * self.L, hi - self.a - n * self.L
+        assert hi_r <= self.M * self.L
+        i = bisect.bisect_left(self.pos, lo_r) if lo_incl else bisect.bisect_right(self.pos, lo_r)
+        j = bisect.bisect_right(self.pos, hi_r) if hi_incl else bisect.bisect_left(self.pos, hi_r)
+        for e in self.ent[i:j]:
+            yield e[1], e[2] + n
+
+    def any_in(self, lo, lo_incl, hi, hi_incl):
+        return next(self.hits(lo, lo_incl, hi, hi_incl), None) is not None
+
+
+def features_circ(ci, tkm1, tk, W, S):
+    """z, cprev, proj, act, a for a rotated transition, queried on the cluster circle."""
+    z = 1 if ci.any_in(tkm1 + W, False, tk - W, True) else 0
+    cprev = 1 if ci.any_in(tkm1 - W, True, min(tkm1 + W, tk - W), True) else 0
+    a = 1 if ci.any_in(tk - W, True, tk + W, True) else 0
+    cut = tk - W
+    nact = len({ri for ri, _ in ci.hits(tk - 10 * S, False, cut, True)})
+    proj = 0
+    for ri, m in set(ci.hits(tk - W - ci.maxgap, True, cut, True)):
+        past = [c + m * ci.L for c in ci.rows[ri].clicks if c + m * ci.L <= cut]
+        if len(past) >= 2 and tk - W <= past[-1] + (past[-1] - past[-2]) <= tk + W:
+            proj = 1
+            break
     return z, cprev, proj, math.log(1 + nact), a
 
 
@@ -583,7 +641,21 @@ def draw_rotations(data, R):
     return draws
 
 
-def rotated_trs(data, ret, d):
+def circle_idx(data):
+    """{(tag, cluster index): CircleIdx} for clusters with L > 0 (post hoc correction)."""
+    out = {}
+    for t in data['tags']:
+        keep = {id(o) for o in data['other_idx'][t].rows}
+        for ci, c in enumerate(data['clusters'][t]):
+            L = c['end'] - c['start']
+            if L > 0:
+                out[(t, ci)] = CircleIdx([o for o in c['rows'] if id(o) in keep],
+                                         c['start'], L, data['S'])
+    return out
+
+
+def rotated_trs(data, ret, d, circ=None):
+    """circ=None: first published version (shifted times on the tag's flat index)."""
     out = []
     S, W = data['S'], data['W']
     for t in ret:
@@ -592,8 +664,11 @@ def rotated_trs(data, ret, d):
         c = data['clusters'][key[0]][key[1]]
         u = d.get(key, 0)
         sh = u - (c['end'] - c['start']) if o.start + u >= c['end'] else u
-        z, cprev, proj, act, a = features_at(data['other_idx'][t['tag']], t['tkm1'] + sh,
-                                             t['tk'] + sh, W, S)
+        if circ is not None and key in circ:
+            z, cprev, proj, act, a = features_circ(circ[key], t['tkm1'] + sh, t['tk'] + sh, W, S)
+        else:
+            z, cprev, proj, act, a = features_at(data['other_idx'][t['tag']], t['tkm1'] + sh,
+                                                 t['tk'] + sh, W, S)
         nt = dict(t)
         nt.update(z=z, cprev=cprev, proj=proj, act=act, a=a)
         out.append(nt)
@@ -602,15 +677,16 @@ def rotated_trs(data, ret, d):
 
 def _rot_worker(d):
     data, ret = _CTX['data'], _CTX['ret']
-    rt = rotated_trs(data, ret, d)
+    rt = rotated_trs(data, ret, d, _CTX['circ'])
     bz = fit_beta(rt, FULL, 'z')
     ba = fit_beta(rt, FULL + ['a'], 'a')
     return bz, ba
 
 
-def run_rotations(data, ret, R, workers):
+def run_rotations(data, ret, R, workers, circular=True):
     draws = draw_rotations(data, R)
     _CTX['data'], _CTX['ret'] = data, ret
+    _CTX['circ'] = circle_idx(data) if circular else None
     if R == 0:
         return []
     if workers > 1:
@@ -680,7 +756,7 @@ def core_stats(ret, R=None, workers=1, data=None):
         fa = Fit(Xa, y, FULL + ['a'])
         out['beta_a'] = fa.beta_raw('a')
         out['beta_z_audit'] = fa.beta_raw('z')
-        rot = run_rotations(data, ret, R, workers)
+        rot = run_rotations(data, ret, R, workers, CIRCULAR[0])
         out['rot'] = rot
         if R > 0:
             out['p_up'] = (1 + sum(1 for b, _ in rot if b >= bz)) / (1 + R)
@@ -980,6 +1056,42 @@ def selftest():
         ok = ok and cond
 
     S = None
+    # --- rotated windows on the cluster circle (post hoc correction after review)
+    rows, S = parse_rows([mkrow('A', '1.0', 1, '10.0', ['0.38', '0.38']),
+                          mkrow('A', '0.0', None, '10.1', ['0.4'])])
+    W = S // 50
+    L = rows[0].last - rows[0].start
+    ci = CircleIdx([rows[1]], rows[0].start, L, S)
+    u = S * 38 // 100
+    tkm1, tk = rows[0].clicks[1] + u, rows[0].clicks[2] + u
+    check(features_at(OtherIdx([rows[1]]), tkm1, tk, W, S)[0] == 0,
+          'circle: flat index misses the wrapped other click (first version)')
+    check(features_circ(ci, tkm1, tk, W, S)[0] == 1,
+          'circle: window past the cluster end wraps to 10.02-10.36 and sees 10.1')
+    check(features_circ(ci, tkm1 - L, tk - L, W, S) == features_circ(ci, tkm1, tk, W, S)
+          and features_circ(ci, tkm1 + 3 * L, tk + 3 * L, W, S) == features_circ(ci, tkm1, tk, W, S),
+          'circle: features are periodic in L')
+    rng = random.Random(11)
+    raw = [mkrow('A', '0.0', None, '%d.%03d' % (10, rng.randrange(900)), ['0.11', '0.07', '0.2'])
+           for _ in range(4)]
+    rs, S2 = parse_rows(raw)
+    a0, e0 = min(o.start for o in rs), max(o.last for o in rs)
+    ci2 = CircleIdx(rs, a0, e0 - a0, S2)
+    good = True
+    for _ in range(300):
+        t0 = a0 + rng.randrange(3 * (e0 - a0))
+        g0 = S2 // 20 + rng.randrange(S2 // 3)
+        reps = [(o, m) for o in rs for m in range(-40, 41)]
+        cl = [c + m * (e0 - a0) for o, m in reps for c in o.clicks]
+        W2 = S2 // 50
+        zb = int(any(t0 + W2 < c <= t0 + g0 - W2 for c in cl))
+        ab = int(any(t0 + g0 - W2 <= c <= t0 + g0 + W2 for c in cl))
+        nb = len({id(o) for o, m in reps
+                  if any(t0 + g0 - 10 * S2 < c + m * (e0 - a0) <= t0 + g0 - W2 for c in o.clicks)})
+        f = features_circ(ci2, t0, t0 + g0, W2, S2)
+        good = good and f[0] == zb and f[4] == ab and f[3] == math.log(1 + nb)
+    check(good, 'circle: z, a and act match a brute force over explicit periodic copies')
+    S = None
     # --- no look-ahead (exact edges)
     raw = [mkrow('A', '1.0', 1, '100.0', ['0.2', '0.2']),
            mkrow('A', '0.0', 2, '100.38', ['0.5']),          # 100.38 = t_3 - W exactly
@@ -1128,7 +1240,10 @@ def main():
     ap.add_argument('--steps')
     ap.add_argument('--workers', type=int, default=os.cpu_count() or 1)
     ap.add_argument('--test', action='store_true')
+    ap.add_argument('--noncircular', action='store_true',
+                    help='earlier version: rotated windows not wrapped on the cluster circle')
     a = ap.parse_args()
+    CIRCULAR[0] = not a.noncircular
     if a.test:
         sys.exit(0 if selftest() else 1)
     if not a.D:

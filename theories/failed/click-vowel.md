@@ -5,8 +5,9 @@ annotated click fell in the gap before the tag wearer's next click, clear of bot
 clicks by 20 ms. The wearer's next click was then not more likely to change its automated
 spectral "vowel" (*a* ↔ *i*) than the wearer's own position in the coda, gap length and
 recent label history predicted. The fitted odds ratio was **0.95** (date jackknife
-**0.75–1.20**). Rotated wearer trains gave a value at least this large 42% of the time
-(p 0.42), and adding the cue did not improve held-out forecasts (−0.00014 nats per click). The
+**0.75–1.20**). Rotated wearer trains gave a value at least this large 41.5% of the time
+(p 0.415 after a post hoc correction of the rotation's boundary handling; earlier version
+0.42), and adding the cue did not improve held-out forecasts (−0.00014 nats per click). The
 interval excludes the frozen 1.5 margin, so the reaction explanation is retired on these
 tags. The raw difference (10.3% against 7.7% changes) is real in the counts. The wearer's own past-only
 features are enough to account for it.
@@ -28,6 +29,16 @@ and the sensitivities. The verdict is the same. All 3,784 retained transitions a
 feature by feature with the scorer's table. This is a second calculation on the same data,
 not a replication. The checker lists 19 points where the plan needed a reading. None
 changed a number.
+
+**Correction after review (post hoc, both scripts).** A rotated wearer coda whose start stays
+before the cluster end can have later clicks past it. The first version then looked up those
+windows on the ordinary time line, where nothing follows the cluster end, so they were coded as
+having no other click. Both scripts now look these windows up on the cluster circle, so time
+past the end continues at the cluster start. This changed 5.1% of rotated feature rows (971 of
+18,920 in the first five rotations), and both scripts still agree on every rotated row. The
+observed data are untouched. Rotation p_upper / p_lower went from 0.420 / 0.585 to
+0.415 / 0.590, and the audit p_upper from 0.345 to 0.335. The verdict is the same. The rule in
+the frozen plan is unchanged; `--noncircular` reproduces the earlier version.
 
 ## Question and explanations
 
@@ -88,7 +99,7 @@ wearer's own clicks, so they are possible double annotations. They are flagged t
 | β_z, odds ratio | −0.0542, **0.947** |
 | date jackknife 95% interval | 0.747–1.201 (approx. power at OR 1.5: 0.92) |
 | held-out gain (leave one date out) | −0.00013625 nats per transition; positive on 3 of 7 scored dates |
-| rotation p_upper / p_lower (199 within-cluster rotations of the wearer) | 0.420 / 0.585 |
+| rotation p_upper / p_lower (199 within-cluster rotations of the wearer, windows on the cluster circle) | 0.415 / 0.590 (earlier version without the wrap: 0.420 / 0.585) |
 | dominant date 2015-03-02 (sw061b, 410 of 956 cue transitions) removed and refitted | OR 1.019 |
 | contamination guard (no other click within 20 ms of click k; 3,561 transitions) | OR 0.976 |
 | verdict | **refuted** (β_z ≤ 0 and jackknife upper bound 1.20 < 1.5) |
@@ -118,9 +129,9 @@ differ several-fold between tags, and the cue is common exactly where changes ar
 
 **Rotation null.** Rotations keep the labels, the wearer's own features and the other voices'
 clicks, and move only the wearer's codas within each activity cluster. Rotated β_z had a mean
-of −0.126 (2.5–97.5%: −0.597 to 0.295), so the model's null is not centred at zero. Post hoc,
-relative to that mean the odds ratio is 1.07, and the upper bound is 1.36. That is still below the
-1.5 margin.
+of −0.129 (2.5–97.5%: −0.602 to 0.274), so the model's null is not centred at zero (earlier
+version: −0.126, −0.597 to 0.295). Post hoc, relative to that mean the odds ratio is 1.08, and
+the upper bound is 1.37 (earlier version 1.07 and 1.36). That is still below the 1.5 margin.
 
 ## Contamination audit and placebo (not used for the verdict)
 
@@ -129,7 +140,7 @@ relative to that mean the odds ratio is 1.07, and the upper bound is 1.36. That 
 | no other click within 20 ms of click k | 204/2,704 (7.5%) | 83/857 (9.7%) |
 | other click within 20 ms of click k | 13/124 (10.5%) | 15/99 (15.2%) |
 
-Coinciding clicks went with slightly more label changes: OR_a 1.15, rotation p_upper 0.345.
+Coinciding clicks went with slightly more label changes: OR_a 1.15, rotation p_upper 0.335 (earlier version 0.345).
 That is in the direction the contamination rival predicts, but it is not distinguishable from
 chance with 223 coinciding transitions. So this audit neither shows nor excludes a
 measurement artifact. Our per-date rates of label changes, broken down by both indicators, are in the
