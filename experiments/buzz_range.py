@@ -34,6 +34,50 @@ def audit(r, lower, upper):
                       sum(feasible <= 1), round(min(feasible), 4))
 
 
+def longer(a, b):
+    # A and B times are relative to 20:22:16.2 on the published clocks.
+    # One-based S101B rows 2629 on A and 2483-2485 on B.
+    own = [(-14.5, .6), (3.1, 27.3), (29.3, 55.)]
+    shifts = [(-2., 2.)]+[(s, s) for s in (0, 3.8, .5, 2.4, 1., 12.6, -.1)]
+    for whole in (False, True):
+        train = a[(a >= 0) & (a < 60)] if whole else a[(a >= 17.9) & (a <= 30.2)]
+        for reverse in (False, True):
+            hits = list(common(train, b, 60, reverse))
+            if not hits:
+                print("empty", whole, reverse)
+                continue
+            x, y, lower, upper = np.array(hits).T
+            print("minute, reverse, total", whole, reverse, len(hits))
+            last = b[np.searchsorted(b, y)+19]
+            inside = np.any([(y >= u) & (last <= v) for u, v in own], axis=0)
+            for error in (0, 1, 3):
+                low, high = (18-2*error)/1.6, (18.2+2*error)/1.4
+                for s, t in shifts:
+                    ok = (upper+t >= low) & (lower+s <= high)
+                    print("compatible", error, s, int(sum(ok)), int(sum(ok & inside)))
+                    if error == 1 and s == -2 and ok.any():
+                        print("A and B span", x[ok].min(), x[ok].max(), y[ok].min(), last[ok].max())
+                        for k in range(21, len(train)+2):
+                            if not any(h+t >= low and l+s <= high
+                                       for _, _, l, h in common(train, b, 60, reverse, k)):
+                                print("longest", k-1)
+                                break
+
+
+def nearby(m, start):
+    # Distance envelope at all surrounding signal starts, including regular clicks.
+    points = []
+    for tag in ("182b", "182a"):
+        g = m[m.ind == "sw17_"+tag].dropna(subset=["Lat_whale", "Lon_whale"])
+        t = g.sfromtot+CLOCK[tag]-start
+        keep = ((t >= 0) & (t <= 60)) | (t == t[t < 0].max()) | (t == t[t > 60].min())
+        print("bracket seconds", tag, t[keep].min(), t[keep].max(), int(keep.sum()))
+        points.append(np.radians(g.loc[keep, ["Lat_whale", "Lon_whale"]].to_numpy()))
+    a, b = points
+    ranges = range_km(np.repeat(a, len(b), axis=0), np.tile(b, (len(a), 1)))
+    print("horizontal bracket km", ranges.min(), ranges.max())
+
+
 def main(mask, plots, table):
     for file, digest in [
         (mask, "6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d"),
@@ -55,6 +99,8 @@ def main(mask, plots, table):
     a, b = [np.unique(clicks[k]) for k in tags]
     x, y, lower, upper = np.array(list(common(a[(a >= 0) & (a < 60)], b, 5))).T
     assert len(x) == 26
+    nearby(m, start)
+    longer(a, b)
     locations, depths, leading = [], [], []
     with ffi.pymupdf.open(plots) as doc:
         for who, times, limits in zip(tags, (x, y), ([17.9], [3.1, 29.3])):
