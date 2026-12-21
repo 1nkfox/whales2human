@@ -125,15 +125,70 @@ def local(table, path):
                   len(candidates), sum(h >= 0 for _, _, _, h in candidates))
 
 
+def same_whale(m, ticks):
+    """Measurement control only. 248a and b were on the same whale."""
+    a, b = [m[m.ind == "sw19_248"+k].set_index("datetime") for k in "ab"]
+    joined = a.join(b, lsuffix="_a", rsuffix="_b", how="inner").dropna(
+        subset=["depth_first_a", "depth_first_b", "BUZZ_pres_a", "BUZZ_pres_b"])
+    np.testing.assert_array_equal(joined.BUZZ_pres_a, joined.BUZZ_pres_b)
+    positive = joined.BUZZ_pres_a.to_numpy() > 0
+    assert (len(joined), sum(positive)) == (558, 230)
+    times = np.array([u.timestamp() % 86400 for u in joined.index])
+    clocks = {}
+    for k, zero in [("a", 16434), ("b", 23020)]:
+        t, z = np.asarray(ticks["248"+k]).T
+        t = t+zero
+        assert np.all(np.diff(t) >= 0)
+        ix = np.searchsorted(t, times).clip(1, len(t)-1)
+        ix -= abs(t[ix-1]-times) < abs(t[ix]-times)
+        err = abs(z[ix]-joined["depth_first_"+k].to_numpy())[abs(t[ix]-times) <= 1]
+        med, p90 = np.percentile(err, [50, 90])
+        print("depth control", k, len(err), med, p90)
+        assert len(err) >= 30 and med <= 5 and p90 <= 15
+        clocks[k] = np.unique(t)
+
+    x, y = clocks.values()
+    begin = max(x[0], y[0])+60
+    n = int((min(x[-1], y[-1])-60-begin)//60)
+    assert n == 534
+    seen = {}
+    for key, u, v in [("a", x, y), ("b", y, x)]:
+        starts = windows(u)[:, 0]
+        for pad in (0, 5):
+            seen[key, pad] = np.searchsorted(starts, times+60+pad) > np.searchsorted(starts, times-pad)
+
+        def bins(seq):
+            return len({int((t-begin)//60) for t in seq if begin <= t < begin+60*n})
+
+        print("overlap control", key, bins(starts),
+              *(bins(r[0] for r in common(u, v, 5, rev)) for rev in (False, True)))
+    a, b = seen["a", 0], seen["b", 0]
+    print("feeding control", *(sum(positive & col) for col in (a, b, a & b, b & ~a, b & ~seen["a", 5])))
+
+
+def candidates(x, y, row):
+    source = windows(x)[:, 0]
+    source = source[(source >= 0) & (source < 60)]
+    assert len(source)
+    for width in (5, 60):
+        def nearby(v):
+            return np.any(np.searchsorted(v, source+width+.002001, side="right") >
+                          np.searchsorted(v, source-width-.002001))
+        print("candidate", row, width, int(nearby(y)), int(nearby(windows(y)[:, 0])))
+
+
 def main(folder, path, plots):
     check(path, "266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2")
     groups = {k: [] for k in CLOCK}
     paired = {"182a": [], "182b": []}
+    control = {"248a": [], "248b": []}
     with path.open("rb") as f:
         next(f)
         for line in f:
             _, sec, tag, depth = line.split()
             k = tag[-5:-1].decode()
+            if k in control and tag[1:5] == b"sw19" and depth != b"NA":
+                control[k].append((float(sec), float(depth)))
             if k in groups and tag[1:5] in (b"sw17", b"sw19") and depth != b"NA":
                 groups[k].append(float(sec))
                 if k in paired:
@@ -146,6 +201,8 @@ def main(folder, path, plots):
         ("Manuscript_mtab_etab.Rd", level.EARLY, "Tag_ID", "Start_UTC", "nBUZZ")]:
         check(folder/file, digest)
         m = read_r(str(folder/file))["mtab"]
+        if flag == "BUZZ_pres":
+            same_whale(m, control)
         for i, j in ROWS:
             if (i == 19661) != (flag == "nBUZZ"):
                 continue
@@ -153,6 +210,8 @@ def main(folder, path, plots):
             t = a[stamp].timestamp() % 86400
             assert a[flag] > 0 and 120 <= (b[stamp]-a[stamp]).total_seconds() < 180
             x, y = groups[a[tag][-4:]]-t, groups[b[tag][-4:]]-t
+            if a[tag][-4:-1] in ("255", "259"):
+                candidates(x, y, i)
             print("marked", i, j, a[tag], b[tag], "20-click counts")
             for pad in (0, 5):
                 # Allow a window to extend beyond the bin if it starts in it.
