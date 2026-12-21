@@ -56,3 +56,45 @@ and `python3 -I experiments/buzz_retreat_timing.py INPUT_DIR CASES.csv`.
 All calculations condition on the scored opportunities. The alternative
 offsets are sensitivity checks, with no assumption that a whale's hunting
 state is exchangeable throughout the hour.
+
+## Additional checks before reading movement at the decisions
+
+The first count showed 100 of the 128 cue minutes in another history
+and only the identity among 18,432 mark schedules at the original hour
+boundary when every history flag is fixed. Check the weaker condition
+that each history keeps the last flag and three-minute sum used by the
+fit. Even allow other, unscored flags to change where those features
+permit it. Count the original mark schedules compatible with this.
+Compute an exact tail for the original residual rotation separately.
+Also move marks consistently in **all** appearances of a minute as
+cue or history and recompute both predictions with the original fit.
+Compare the incremental gain of the actual schedule with this coherent
+alternative and report the fraction beating history. This moves parts
+of the conditioning history, so it addresses a different question.
+
+Could a turn in B's last few seconds be hidden by its net minute change?
+We know the minute outcomes. We inspected the [FFI report and Appendix B](https://www.ffi.no/en/publications-archive/the-3s3-experiment-data-report-using-operational-naval-sonars-to-study-the-effects-of-continuous-active-sonar-and-source-proximity-on-sperm-whales)
+legend, panel coverage, axes and example plots, and read
+[@lazarevtill's #300](https://github.com/DenisSergeevitch/whales2human/pull/300)
+before this extension. No decision-level plot joins yet. Follow that
+work's 3 m in 15 s scale and timing checks. Use whole-record black pressure
+curves on Appendix B pages 182, 195, 218, 230, 298, 311 and 331
+(241a/b, 244a/245a, 255b/c and 259b). No 259a panel identified.
+Use UTC grid lines, no fitted lag or alignment to the outcome. Validate
+against all S160W minute starts on each wearer within the panel with
+a nearest vertex within 3 s. Require ≥30 matches, median absolute
+error ≤5 m and 90th percentile ≤15 m. Check the partner's depths as
+a decoy. Abstain on ambiguous or failed alignments.
+
+On the original decisions take B's last plotted depth at or before
+t−15 s and t with ≤6.1 s gaps including the edges. Count B as already
+moving in the forecast direction if its signed change is ≥3 m. Use only
+the recorded past for that flag. Report 10 m retreats by start and
+early motion, missing coverage, and the original loss comparison on
+the same covered minutes without this early motion. No refit or new
+forecast. Report what the uncovered positives could change. Check
+clock shifts ±3 s, a 5 m threshold and agreement with a separate
+extraction or the enlarged panels. Give individual counterexamples
+and group counts. The plot is a reconstruction of an already used
+sensor. Earlier outward travel could itself follow the cue. This
+cannot date a reaction or test reception.
