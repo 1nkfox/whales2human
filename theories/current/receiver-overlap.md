@@ -7,7 +7,7 @@ points. In one Dominica array deployment six long readings tracked
 the gap to a competing arrival. Four paired examples in Norway all
 went the other way. Neither natural sample met the coverage rule.
 
-T02 · @yes-i-like-pina-coladas with Codex · exploratory ·
+T02 · [#602](https://github.com/DenisSergeevitch/whales2human/pull/602) · @yes-i-like-pina-coladas with Codex · exploratory ·
 [Plan and subsequent checks](../../experiments/receiver-overlap/plan.md)
 · [Inputs and replay](../../experiments/receiver-overlap/README.md)
 
