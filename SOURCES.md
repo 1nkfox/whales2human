@@ -1099,7 +1099,7 @@ times by tag for sw17_182a/b and sw17_186a/b with recording origins from
 See [#953](https://github.com/DenisSergeevitch/whales2human/pull/953)
 for the matching clocks and [the script](experiments/early_count.py)
 for all three input hashes. This reuse includes tags excluded from
-the original cue-rate summaries.
+the original cue-rate summaries. The [repeat check](experiments/early_count_repeats.py) also compares row IDs and literal time and depth fields in file order.
 
 ## S299R Regular search trains
 

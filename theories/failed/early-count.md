@@ -132,3 +132,29 @@ value, with no independent source labels or measured arrivals. The next
 test needs a separate deployment with synchronized source and reception
 times, continuous detection checks and movement measured before and
 after receipt.
+
+## Did repeated entries change the result?
+
+[Raw-row plan](https://github.com/weals-theater/whales2human/blob/04d38e6b0d6eb8a9739a5119b505414b486ca605/experiments/early-count-repeats.md)
+· [Replay](../../experiments/early_count_repeats.py)
+
+[#832](https://github.com/khakhulin/whales2human/blob/9e8022eaf5e39fe5aa7b798f4aa720e307db1d90/theories/failed/missed-beat.md#L199-L213)
+already reported the 8,086 extra entries and agreement in depth.
+We checked the source order. The 186b records with IDs 4,162,374 to
+4,170,459 appear again immediately as 4,170,460 to 4,178,545. All
+8,086 elapsed-time and depth strings match in order. The repeated
+times also form one continuous run among sorted distinct times.
+This is a whole block spanning 3,752.829 seconds. Rounding for this
+analysis cannot explain the match. We cannot tell where it arose.
+
+Of 88,235 entries on 186b, 72,063 times appear once and 8,086 twice.
+No ties on 182a, 182b or 186a (143,245, 71,430 and 78,438 entries).
+The earliest repeated time falls 9,641.827 s **after** the pre-approach
+cutoff on 186. Our prediction that at least one retained target or
+early change would differ failed. Across all 11,676 directed bins in
+four directions, counting every raw entry changes zero targets, repeat
+forecasts, contrasts or feature rows. All six errors on each deployment
+stay the same with raw entries in both splits or in training alone.
+A separate implementation confirmed the block, counts and refits.
+This exclusion holds for the stated windows. Other analyses using the
+later record should check their own coverage.

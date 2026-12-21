@@ -4249,6 +4249,7 @@ curl -fsSL https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscr
 python3 -m venv ../early-env
 ../early-env/bin/python -m pip install rdata==1.1.0 numpy==2.5.5 pandas==3.1.2
 ../early-env/bin/python -IB experiments/early_count.py "$D"
+../early-env/bin/python -IB experiments/early_count_repeats.py "$D"
 ```
 
 Read the first penalty 0.01 block for each deployment. Expect 4982 and
@@ -4258,3 +4259,8 @@ subgroup give common and early errors. Cases show UTC seconds from
 deployment day midnight, delay, early difference, B target and predictions
 in header order. The hindsight rows use the held answers. Both direct
 adjustments to repeat minimize error at weight zero.
+
+The [raw-row follow-up](early-count-repeats.md) reports runs by source
+row ID before sorting, then multiplicities on sorted times. Expect one
+8,086-entry repeat on 186b, zero changed targets and identical errors
+for the distinct, raw, and raw-training-only forecasts.
