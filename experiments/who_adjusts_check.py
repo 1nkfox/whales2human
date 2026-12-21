@@ -567,7 +567,7 @@ def self_test():
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('root', nargs='?', type=Path, default=Path.home() / 'whales2human-inputs')
+    p.add_argument('root', nargs='?', type=Path, help='input directory (not needed with --test)')
     modes = p.add_mutually_exclusive_group()
     modes.add_argument('--test', action='store_true')
     modes.add_argument('--gate', action='store_true')
@@ -575,6 +575,8 @@ def main():
     if args.test:
         self_test()
         return
+    if args.root is None:
+        p.error('the input directory is required unless --test is given')
     payload, books = inputs(args.root)
     a, ai, ar = cohort(*load_s19(payload))
     b, bi, br = cohort(load_s04(payload, books), DATE, s04=True)
