@@ -61,3 +61,14 @@ These are reused dates with overlapping windows and possible recurring
 whales. Local roles do not identify a sender or establish audibility.
 A new test would need synchronized source positions, calibrated tag axes
 and independent dates. This result retires this specific added predictor.
+
+## Timing and annotation checks after the main run
+
+The earlier target overlaps the history features. It is a retrospective
+alignment check, never a prospective forecast. Only the later window
+tests out-of-time movement relative to the four marks. Sixteen of
+1,139 openings contain a gap under 10 ms. Removing these annotations
+changes the mean standardized slope to +.009916 s and leaves error
+slightly worse, .371511 to .371806 s. The gain interval [−.001439,
++.000683] now spans zero. Do not infer a stable direction from the
+original slope. The failure to improve held-out error remains.

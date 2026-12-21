@@ -105,6 +105,7 @@ def target(x, start):
 
 def run(root):
     main, pre, moved, low, high, clear = [], [], [], [], [], []
+    screened = []
     for tag, x, rows, a, b, end in sources(root):
         local = []
         for s, r in rows:
@@ -124,6 +125,9 @@ def run(root):
             post = target(x, j+5)
             prior = target(x, int(s*10)-45)
             local.append((tag, features, post or 0.))
+            # Additional annotation screen, after primary scoring.
+            if min(gaps) >= D('.01'):
+                screened.append(local[-1])
             pre.append((tag, features, prior or 0.))
             low.append((tag, features, -4 if post is None else post))
             high.append((tag, features, 4 if post is None else post))
@@ -133,6 +137,7 @@ def run(root):
         for i, (t, feat, y) in enumerate(local):
             other = local[(i+len(local)//2) % len(local)]
             moved.append((t, feat[:-1] + [other[1][-1]], y))
+    score('screened', screened)
     for name, sample in zip(('post', 'prior', 'rotate', 'low', 'high', 'clear'),
                             (main, pre, moved, low, high, clear)):
         score(name, sample, name == 'post')
