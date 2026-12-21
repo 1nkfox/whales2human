@@ -52,4 +52,9 @@ Off [Guadeloupe](guadeloupe.md), 74 regular windows yielded no recent pair with 
 
 The [return clock](return-clock.md) tested time until the next marked start. It missed two criteria and leaves the joint pattern question open.
 
+In the [delayed-start test](../failed/recipient-clock.md), much of
+the peak also appeared at the same time since B last started. Adding
+A's actual ending worsened forecasts on all three later dates. Test
+a change of pace where the two schedules diverge.
+
 The [delayed reply forecast](../failed/reply-window.md) lost on three dates. Penalizing early returns alone helped, but using the recipient’s own last click did as well on average.
