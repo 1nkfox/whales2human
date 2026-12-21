@@ -4232,7 +4232,7 @@ depth separations. No manual steps.
 
 ## Prolonging an entered coda
 
-[T-PRNUM](../theories/current/prolong.md) follows the
+[T-532](../theories/current/prolong.md) follows the
 [frozen plan](prolong-plan.md). It uses the
 [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table and only the
 `Date` column of [S01](../SOURCES.md#s01-dominica-dialogues)

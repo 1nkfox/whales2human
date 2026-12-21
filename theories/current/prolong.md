@@ -1,4 +1,4 @@
-# T-PRNUM · Does the tag wearer prolong a coda that another whale starts calling into?
+# T-532 · Does the tag wearer prolong a coda that another whale starts calling into?
 
 **Verdict: inconclusive (exploratory, reused recordings).** When another voice started a
 coda while the tag wearer's coda was still running, the wearer's chance of stopping at each
@@ -9,7 +9,7 @@ the time (p 0.41), and adding the cue did not improve held-out forecasts (−0.0
 click). The interval does not quite exclude a 25% prolongation (frozen bound 0.75), so the
 test neither supports nor refutes the idea.
 
-Owner @OWNER · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) ·
+Owner @Takexito · [#532](https://github.com/DenisSergeevitch/whales2human/pull/532) ·
 [frozen plan](../../experiments/prolong-plan.md) · [scorer](../../experiments/prolong.py) ·
 [independent checker](../../experiments/prolong_check.py)
 
