@@ -35,3 +35,24 @@ for A alone and for A+B to interpret a directional template choice as
 distinguishing a mixture. These are sensitivity checks on these clips,
 not independent trials or a limit on fainter arrivals. An A-like pulse
 alone never establishes a missing B. Keep both starts in the bounds.
+
+## After development, before later dates or audio scoring
+
+[First scorer e81852b](https://github.com/Waland2/whales2human/commit/e81852b1)
+gave +0.002175 nats per return across seven dates against +0.005
+required. Even the best 30 ms reassignment gave +0.003595.
+Activity matching gave −0.006882. Retire doubling as planned.
+
+Is the factor too large? As a diagnostic, maximize date-mean gain
+on the unchanged development marks over constant multipliers ≥1.
+Use concavity in log multiplier and bisection. Apply that **one** fitted
+factor unchanged to the later panel. No reselection, no change of
+verdict. Also bound the best possible development gain if the factor
+and disputed starts could both be chosen in hindsight. On the same
+assignments as before, compute maxima by group over starts at each
+log multiplier on [0, 8] in steps of 0.002. Bound interpolation error
+using absolute curvature ≤1/4 per return for each fixed assignment.
+Check every assignment is declining in aggregate at 8 by summing
+maximum slopes. Report the range of observed joins and excesses over
+expected across assignments too. These are measurement sensitivities,
+not new predictions. No new cues or cutoffs.
