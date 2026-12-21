@@ -7,7 +7,7 @@ import math
 import zipfile
 from bisect import bisect_left
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import cache
 from itertools import permutations, product
 from pathlib import Path
@@ -193,11 +193,12 @@ def report(label, rows, details=False):
     return gain
 
 
-def rotations(rows):
+def rotations(rows, direct=False):
     by_tag = defaultdict(set)
     for r in rows:
         a = r.case.a
-        by_tag[a.tag].add((a.end, a.key, r.case.excess))
+        value = recovery(a.rates) if direct else r.case.excess
+        by_tag[a.tag].add((a.end, a.key, value))
     # Add each tag's contribution for every offset. Each A moves as one unit.
     parts = []
     for tag, values in sorted(by_tag.items()):
@@ -209,7 +210,8 @@ def rotations(rows):
             for w, r in zip(weights(rows), rows):
                 if r.case.a.tag == tag:
                     i = indices[r.case.a.key]
-                    step = group[(i+offset) % len(group)][2]/4
+                    value = group[(i+offset) % len(group)][2]
+                    step = (value-r.context if direct else value)/4
                     gain += w*step*(2*(r.case.y-r.context)-step)
             gains.append(gain)
         parts.append(gains)
@@ -257,7 +259,7 @@ def clear(c, day):
                    for start, end in RUNS[day])
 
 
-def bound(rows):
+def bound(rows, verbose=True):
     # First remove the best constant error correction for each recipient.
     groups = defaultdict(list)
     floor = negative = 0
@@ -267,7 +269,8 @@ def bound(rows):
         negative += value < 0
         floor += w*(c.y-max(0, value))**2
         groups[c.b.tag].append((c.y-r.context, c.excess, recovery(c.a.rates)))
-    print("negative", negative, "floor error", floor)
+    if verbose:
+        print("negative", negative, "floor error", floor)
     centered = []
     for group in groups.values():
         means = list(map(mean, zip(*group)))
@@ -275,12 +278,37 @@ def bound(rows):
             y, excess, raw = (x-m for x, m in zip(row, means))
             centered.append((1/(len(groups)*len(group)), y, excess, raw))
     loss = sum(w*y*y for w, y, _, _ in centered)
-    print("best constants", loss)
+    if verbose:
+        print("best constants", loss)
+    savings = []
     for i, name in enumerate(("excess", "raw")):
         xy = sum(w*y*x[i] for w, y, *x in centered)
         xx = sum(w*x[i]**2 for w, y, *x in centered)
         slope = max(0, xy/xx) if xx else 0
-        print(name, "best slope", slope, "saving", slope*xy, "error", loss-slope*xy)
+        savings.append(slope*xy)
+        if verbose:
+            print(name, "best slope", slope, "saving", slope*xy, "error", loss-slope*xy)
+    return savings
+
+
+def shorter(cases):
+    result = []
+    for c in cases:
+        b, p, a = (replace(m, rates=m.rates[:7]) for m in (c.b, c.p, c.a))
+        x = list(c.x)
+        x[0], x[7] = recovery(p.rates), unordered(a.rates)
+        result.append(Case(b, p, a, tuple(x), recovery(a.rates)-x[7], recovery(b.rates)))
+    return result
+
+
+def direct_check(rows):
+    direct = zero = 0
+    for w, r in zip(weights(rows), rows):
+        error = .75*r.context-r.case.y
+        direct += w*(error+recovery(r.case.a.rates)/4)**2
+        zero += w*error**2
+    print("toward A", direct, "toward zero", zero)
+    rotations(rows, direct=True)
 
 
 def main():
@@ -304,6 +332,14 @@ def main():
         bound(rows)
         if day != "199":
             rotations(rows)
+            drops = [bound([r for r in rows if r.case.a.key != k], False)
+                     for k in sorted({r.case.a.key for r in rows})]
+            for name, vals in zip(("excess", "raw"), zip(*drops)):
+                print("drop A", name, "best saving", min(vals), max(vals))
+            direct_check(rows)
+            seven = predict(shorter(train), shorter(cases))
+            report("seven", seven)
+            direct_check(seven)
             report("outside runs", [r for r in rows if clear(r.case, day)])
             for shift in (-10000, 10000):
                 report(shift, predict(train, select(marks, day, shift)))
