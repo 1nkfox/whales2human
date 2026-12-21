@@ -4229,3 +4229,15 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Ipibudget
+
+[T-773 · A budget of 16 clicks](../theories/current/ipibudget.md) · [plan](ipibudget-plan.md) · [script](ipibudget.py)
+
+[S120](../SOURCES.md#s120-dominica-pulse-intervals) · Mevorach et al. (2025), Project CETI and DSWP. Gero and Mevorach collected the observations. The authors used the CETI detector and manual detection where necessary. Separate workbook terms unclear. No data distributed. Use Python 3.12, NumPy 2.3.5 and openpyxl 3.1.5. Set `D` to a local directory containing the original workbook at `S120/IPI_dataset.xlsx` from commit `547f93d`. SHA-256 `8e54f3e28d422e004c0f9be8ede57bc4be7744584ef63f45cf6561229749927e`. The script verifies the input. No manual choices after download.
+
+```sh
+python3 -I experiments/ipibudget.py "$D/S120/IPI_dataset.xlsx" --details
+```
+
+Expected result. A regular sample reduced phase profile error by 42.39% and 40.76% vs blocks. Coverage survived a disjoint check. Exact spacing had no consistent edge over random selection within strata. Omit `--details` to skip individual date tables.

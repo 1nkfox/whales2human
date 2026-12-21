@@ -142,6 +142,45 @@ def panel(rows, last, details):
         print("bootstrap", q, fmt(np.nanquantile(boot, q, axis=0)))
 
 
+def disjoint(rows, details, audit=False):
+    """Post-score check. Each of the five schedules sees the same pool."""
+    rng = np.random.default_rng(77301)
+    print("draw seed", 77301 if not audit else 920371)
+    days = defaultdict(list)
+    ix = np.arange(96)
+    schedules = [ix.reshape(16, 6).T, ix.reshape(6, 16),
+                 ix.reshape(8, 6, 2).transpose(1, 0, 2).reshape(6, 16)]
+    for day, x, *draw in rows:
+        if audit:
+            perm, offsets = draw
+        else:
+            perm = rng.random((128, 128)).argsort(axis=1)
+        target = np.quantile(x[perm[:, :32], 1], Q, axis=1)
+        order = np.sort(perm[:, 32:], axis=1)
+        pool = x[order, 1]
+        if not audit:
+            uniform = rng.random(pool.shape).argsort(axis=1)[:, :16]
+        else:
+            uniform = np.stack([np.searchsorted(a, b) for a, b in zip(order, perm[:, 32:48])])
+        if not audit:
+            offsets = rng.integers(6, size=(128, 16))
+        stratified = offsets + np.arange(16) * 6
+        draws = [pool[:, s] for s in schedules]
+        draws.extend(np.take_along_axis(pool, s, axis=1)[:, None, :]
+                     for s in (uniform, stratified))
+        errors = [abs(np.quantile(y, Q, axis=2)-target[:, :, None]).mean() for y in draws]
+        days[day].append(errors)
+    daily = np.array([np.mean(y, axis=0) for y in days.values()])
+    if details:
+        for day, errs in zip(days, daily):
+            print("disjoint date", day, fmt(errs))
+    delta = daily[:, 1:] - daily[:, :1]
+    print("disjoint grid block pairs uniform stratified", fmt(daily.mean(axis=0)))
+    print("alternative minus grid", fmt(delta.mean(axis=0)), "grid wins", (delta > 0).sum(axis=0))
+    omit = (delta.sum(axis=0)-delta) / (len(days)-1)
+    print("disjoint omit min", fmt(omit.min(axis=0)), "max", fmt(omit.max(axis=0)))
+
+
 def main():
     data, details = load()
     names = Counter(k[-1] for k in data)
@@ -149,6 +188,8 @@ def main():
         print("drop trailing spaces for name exclusion", trim)
         pool = defaultdict(list)
         counts = defaultdict(Counter)
+        audit = np.random.default_rng(920371)
+        by_name = defaultdict(list)
         if trim:
             names = Counter(k[-1].rstrip() for k in data)
         for (_, day, kind, name), rows in sorted(data.items()):
@@ -169,6 +210,15 @@ def main():
                 continue
             count.update(eligible_rows=len(y), disjoint_ends=int(len(y) >= 256))
             pool[key].append((day, y))
+            by_name[key].append((name, day, y))
+        draws = defaultdict(list)
+        if not trim:
+            # The independent check advanced its generator in global name order.
+            files = [(name, k, d, x) for k in by_name if k[0] == SYS
+                     for name, d, x in by_name[k]]
+            for _, k, d, x in sorted(files):
+                perm = audit.random((128, 128)).argsort(axis=1)
+                draws[k].append((d, x, perm, audit.integers(6, size=(128, 16))))
         print("run random ABA random auto-short long ceps-short long grid block pairs")
         for key, rows in sorted(pool.items()):
             print(*key, dict(counts[key]))
@@ -176,6 +226,8 @@ def main():
             if key[0] == SYS and not trim:
                 print(*key, "last")
                 panel(rows, True, details)
+                disjoint(rows, details)
+                disjoint(draws[key], details, audit=True)
 
 
 if __name__ == "__main__":
