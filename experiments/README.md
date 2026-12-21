@@ -4229,3 +4229,26 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Longest gaps with fixed endpoints
+
+[T-789 plan](quietjoin-plan.md) · [Report](../theories/current/quietjoin.md).
+Download [Berkenbaum et al. S130 v1](../SOURCES.md#s130-mauritius-sparring).
+Set `$F` to the [PDF](https://arxiv.org/pdf/2609.12593v1) and
+`$D` to a fresh private directory. Keep both outside the repository.
+The scripts verify SHA-256 for the PDF and the existing
+[sparring_level.py](sparring_level.py) detector. Use Python 3.11+
+with NumPy, SciPy and pypdf (tested with 3.14.6, 2.5.5, 1.18.1
+and 7.4.2 respectively).
+
+```sh
+python3 -IB experiments/quietjoin.py "$F" --details "$D/quietjoin.tsv"
+python3 -IB experiments/quietjoin_check.py "$F" "$D/quietjoin.tsv"
+```
+
+Expect 16 of 34 windows on four panels, means 147.611 and
+167.211 ms and six of 9,999 random draws as short or shorter.
+The separate pixel calculation verifies 2,686 local rotations and
+computes the exact overall fraction .00020604. The final reversal
+comparison is post hoc. The prior circular test remains in the
+[screen](https://github.com/weals-theater/whales2human/tree/a71fabdbc766bb13d2e644805f23e63ad7711af3/experiments/fresh-50/pac).
