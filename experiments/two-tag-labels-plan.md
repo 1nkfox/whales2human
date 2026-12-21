@@ -342,3 +342,9 @@ No rule, threshold or unit above was changed to rescue a result.
    IDN labels cannot be compared here (no 2018 rows); timing controls
    should not land on the same click train, which is what the residual
    a15/b19 decoy matches do.
+6. **Inventory recheck (label-free, after scoring).** Delay-consistent
+   matching at the best lag of the 16 highest-scoring a/b clip pairs:
+   only a15/b19 (921 accepted pairs; decoys 64–117) and a16/b21 (414;
+   0–19) stand out. The next candidate, a3/b8 (τ0 +1.26 s, 41 pairs
+   against 12–18 for decoys), has scattered delays and no rhythm link
+   between its worksheets, so it is not counted as an overlap.
