@@ -42,3 +42,7 @@ target events per date else inconclusive. Retire if either date fails
 to improve or mean gain ≤0.0001 or no better than stale timing.
 Even success is descriptive with two reused units and shared training.
 No defensible p-value at the ten-search .005 threshold.
+
+Implementation note before any scores. The first run showed 725 and
+498 eligible rows but fitting stopped on log(0). Floor A age at one
+millisecond, the analysis grid precision. No rows or thresholds changed.
