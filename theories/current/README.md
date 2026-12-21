@@ -10,6 +10,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | [T02 · Two tags, one start](two-tag-order.md) | One conditional April example. No eligible pair in the [May replay](two-tag-order.md#replay-on-20-may-2018). Check direct arrivals and forecast with known callers. |
 | [T03 · Endings](endings.md) | Independent boundaries for a call, preferably from another recording team. First checks on existing annotations: [PR 149](https://github.com/DenisSergeevitch/whales2human/pull/149). |
 | [T-49 · Drawing level](convergence.md) | Synchronized tag pairs with both tempos and evidence separating the caller’s movement from the recipient’s. |
+| [T-1035 · Can a recording contain both sides of a comparison?](pair-span.md) | Log both arms and empty visits. Retrospective window effects cannot identify a response. |
 | [T02 · Split openings](split-switch.md) | Test both cue types on independent paired tags. The two split trials came from one recording and the movement check was inconclusive. |
 | [T-210 · Recipient sex](recipient-sex.md) | Age-matched companions of both sexes where sex and a rising trajectory give different forecasts. |
 | [T-37 · Entry and movement](entry-motion.md) | Independent clocks, movement and background noise at the start of a wearer series. |

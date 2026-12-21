@@ -194,7 +194,8 @@ def integrate(intervals, cfg, totals, by_date, exact):
             common, independent = joint_floor(hist, joint, j)
             before = sum(scores(tuple(e for e, _ in intervals if e.tag == d))[j] for d in tags)
             exp = expected(hist, j)
-            assert exp <= before if j != 1 else True
+            if j != 1:
+                assert exp <= before
             unequal = expected(hist, j+3) if j < 2 else None
             point = F(all_locked*(width-overhead), width) if j == 0 else None
             ident = dict(**base, rule=name)
