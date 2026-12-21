@@ -108,3 +108,28 @@ first differences within 2 ms at each mark to 20 displacements at ±15,
 at least 19 controls. These are diagnostics only. The deposited types
 and credits are retrospective. The comparison cannot validate a live
 classifier. Development and full results each include a marker recount.
+
+## After 2005, before any full scores
+
+[Development](https://github.com/Waland2/whales2human/commit/ff725e25f9552b8c10df188910df696996b8f346)
+gave 5/8 higher male scores, 7/8 averaging days. D was zero for
+**both** 5727 and 5561 before 3 February. The six forecasts on two
+dates gave H .089052262, fixed .185483235, variety .234645295.
+One B2 had a close competitor. Rotating X changed nothing.
+
+* Check if that tie survives changing annotation or counting clicks,
+  and report D at every forecast date and caller. Challenge pooling by
+  computing a decomposition into pairs within and across recording dates.
+  For the full marker bound the best possible balanced accuracy in
+  hindsight for D and for each common draw size from 2 to the smallest
+  eligible sample. Allow all thresholds, higher values predicting male.
+  Also compare field sex to simply calling every young whale male.
+* Perhaps D should attenuate copying more abruptly. Give it every
+  nonincreasing weight function from D to [0,.5] in hindsight. Fit
+  weighted isotonic regression to (Y−H)/(X−H) with weights proportional
+  to (X−H)² times each turn's date weight. This is a bound only. Check
+  it against exhaustive adjacent blocks at the observed D levels.
+  Summarize both sexes, also results without B2 clashes, with A1, A2,
+  B1 peaks supported, and with all four peaks supported. Check how
+  many distinct X placements the rotations actually allow. None of
+  these challenges changes the plan, cutoff, or primary forecast.

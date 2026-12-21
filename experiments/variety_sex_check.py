@@ -1,0 +1,198 @@
+"""Independent T-605 recount. Read --details output on stdin, S82R and WAVs from disk."""
+import argparse
+import csv
+import sys
+import wave
+from array import array
+from collections import Counter, defaultdict
+from fractions import Fraction as F
+from hashlib import sha256
+from itertools import accumulate, combinations, islice, permutations
+from math import ceil, floor
+from pathlib import Path
+from statistics import mean, median
+
+import openpyxl
+
+
+def read(d, full):
+    # S01 supplies just the original categories. All timings here come from S82R and S07.
+    with (d / "S01/DominicaCodas.csv").open(encoding="utf-8-sig") as f:
+        names = {int(r["codaNUM2018"]): r["CodaType"] for r in islice(csv.DictReader(f), 4930)
+                 if "NOISE" not in r["CodaType"]}
+    w = openpyxl.load_workbook(d / "Results.xlsx", read_only=True, data_only=True)
+    records = w["allcodas"].values
+    header = next(records)
+    day, who, gaps = {}, {}, {}
+    for row in islice(records, 4930):
+        r = dict(zip(header, row))
+        if r["Unit"] not in ("F", "U") or (not full and r["Date"].year > 2005):
+            continue
+        i = r["codaNUM2018"]
+        day[i] = r["Date"].date().isoformat()
+        who[i] = str(r["IDN"])
+        gaps[i] = [F(str(r[f"ICI{j}"]))*1000 for j in range(1, r["nClicks"])]
+    w.close()
+    return names, day, who, gaps
+
+
+def different(ids, names):
+    seq = [names[i] for i in ids if i in names]
+    if len(seq) < 10:
+        return None
+    return mean(F(a != b) for a, b in combinations(seq, 2))
+
+
+def clip_data(d, full, list_only):
+    mapping = defaultdict(dict)
+    with (d / "borrow-links.csv").open() as f:
+        for r in csv.DictReader(f):
+            if r["clip"] and (int(r["key"]) in (1, 4, 10, 11) or full and int(r["key"]) in (2, 3, 9)):
+                mapping[int(r["group"])][int(r["uid"])] = int(r["clip"])
+    clips = sorted(v for m in mapping.values() for v in m.values())
+    if list_only:
+        for i in clips:
+            print(i)
+        sys.exit()
+    for early, pin in [(True, "219fb6a7eea06c4029fca74b5bc09ce6c479397be2d380ff4b8b5fc897df9591"),
+                       (False, "763999c81ba18cb89ccf01decba80b31d911eeae2240cfe26d6a279dd44e34f7")]:
+        if early or full:
+            digests = [sha256((d / "S07" / f"{i}.wav").read_bytes()).digest()
+                       for i in clips if (i <= 292) == early]
+            assert sha256(b"".join(digests)).hexdigest() == pin
+    return mapping
+
+
+def clock(d, mapping):
+    # Join the clips on exact PCM samples. Ignore the supplied relative_ns.
+    raw, formats = {}, set()
+    for i, number in mapping.items():
+        with wave.open(str(d / "S07" / f"{number}.wav")) as wav:
+            assert wav.getsampwidth() == 2
+            formats.add((wav.getframerate(), wav.getnchannels()))
+            raw[i] = wav.readframes(wav.getnframes())
+    [(rate, channels)] = formats
+    size = channels*2
+    edges = []
+    for i, j in permutations(raw, 2):
+        part = raw[j][:size*(rate//100)]
+        offset = raw[i].find(part)
+        if offset >= 0:
+            assert offset % size == 0 and raw[i].count(part) == 1
+            n = min(len(raw[i])-offset, len(raw[j]))
+            assert raw[i][offset:offset+n] == raw[j][:n]
+            edges.append((i, j, offset//size))
+    start = {min(raw): 0}
+    for _ in raw:
+        for i, j, n in edges:
+            if i in start:
+                start[j] = start[i]+n
+            elif j in start:
+                start[i] = start[j]-n
+    assert start.keys() == raw.keys() and all(start[j]-start[i] == n for i, j, n in edges)
+    return {i: F(t*1000, rate) for i, t in start.items()}, raw, rate, channels
+
+
+def support(raw, rate, channels, first_gap):
+    x = array("h", raw)
+    if sys.byteorder == "big":
+        x.byteswap()
+    x = x[::channels]
+
+    def peak(ms):
+        lo, hi = ceil((ms-2)*rate/1000), floor((ms+2)*rate/1000)
+        return max(abs(x[i]-x[i-1]) for i in range(lo, hi+1))
+
+    result = []
+    for ms in (F(500), 500+first_gap):
+        control = sorted(peak(ms+15*j) for j in range(-10, 11) if j)
+        result.append(peak(ms) > max(3*median(control), control[-2]))
+    return result
+
+
+def solve(d, full, groups):
+    names, day, who, gap = read(d, full)
+    male = {"6035", "5727", "5703"}
+    unit_u = {"5151", "5562", "6035", "6058"}
+    ok = {i for i in day if who[i] in unit_u | {"5130", "5560", "5561", "5563", "5722", "5703", "5727"}}
+    ok -= {i for i, j in permutations(ok, 2) if day[i] == day[j] and who[i] != who[j]
+           and len(gap[i]) == len(gap[j]) >= 3 and max(map(abs, (a-b for a, b in zip(gap[i], gap[j])))) <= 2}
+    values = {x: different([i for i in ok if who[i] == x], names) for x in {who[i] for i in ok}}
+    rank = [int(m > f) + F(m == f, 2) for x, m in values.items() for y, f in values.items()
+            if x in male and y not in male and (x in unit_u) == (y in unit_u) and None not in (m, f)]
+    print("within-unit rank", sum(rank), "/", len(rank))
+
+    def probability(keys):
+        return F(1+sum(gap[k][0] <= 180 for k in keys), 2+len(keys))
+
+    out = {}
+    for g, mapping in groups.items():
+        if len({who[k] for k in mapping if k in ok}) < 2:
+            continue
+        origin, raw, rate, channels = clock(d, mapping)
+        marks = {i: list(accumulate(gap[i], initial=origin[i])) for i in mapping}
+        for b in ok.intersection(mapping):
+            prev = [i for i in mapping if origin[i] < origin[b]]
+            if not prev:
+                continue
+            a = max(prev, key=origin.get)
+            if a not in ok or who[a] == who[b] or origin[b]-origin[a] > 2000:
+                continue
+            if origin[b]-marks[a][1] < 100:
+                continue
+            if any(abs(t-s) <= 2 for k in (a, b) for t in marks[k][:2 if k == a else 1]
+                   for j in mapping if j != k for s in marks[j] if s <= origin[b]):
+                continue
+            aa, bb = ([k for k in ok if who[k] == who[v] and day[k] < day[b]] for v in (a, b))
+            v = different(aa, names)
+            if not bb or v is None:
+                continue
+            x, y = int(gap[a][0] <= 180), int(gap[b][0] <= 180)
+            h = probability(bb)
+            pred = [h, (3*h+x)/4, ((1+v)*h+(1-v)*x)/2, ((2-v)*h+v*x)/2,
+                    h if who[a] in male else (h+x)/2, h if who[a] in male | {"6058"} else (h+x)/2,
+                    (3*h+probability(aa))/4]
+            flags = [flag for i in (a, b) for flag in support(raw[i], rate, channels, gap[i][0])]
+            clash = any(abs(t-marks[b][1]) <= 2 for j in mapping if j != b for t in marks[j])
+            losses = [(p-y)**2 for p in pred]
+            out[a, b] = (day[b], g, who[a], who[b], origin[b]-marks[a][1], int(clash),
+                         [v, x, y, *pred, *losses], flags)
+    return values, out
+
+
+def verify(values, out):
+    left, pairs = set(values), set(out)
+    for line in sys.stdin:
+        fields = line.split()
+        if line.startswith("whale "):
+            i = fields[1]
+            left.remove(i)
+            assert fields[7] == "None" if values[i] is None else abs(float(fields[7])-values[i]) < 1e-12
+        if line.startswith("case "):
+            key = int(fields[3]), int(fields[4])
+            pairs.remove(key)
+            day, g, a, b, lead, clash, nums, peaks = out[key]
+            assert (day, g, a, b) == (fields[1], int(fields[2]), fields[5], fields[6])
+            assert abs(float(fields[7])-lead) < 1.1e-6 and int(fields[8]) == clash
+            assert all(abs(float(x)-y) < 1e-12 for x, y in zip(fields[9:], nums, strict=True)), key
+            print("peaks", *key, "".join(str(int(t)) for t in peaks))
+    assert not left and not pairs, (left, pairs)
+    print("verified", len(values), "animals and", len(out), "turns")
+    for k in (0, 3, 4):
+        days = defaultdict(list)
+        for date, *_, nums, flags in out.values():
+            if all(flags[:k]):
+                days[date].append(nums[-7:])
+        if days:
+            scores = [mean(mean(row[i] for row in rows) for rows in days.values()) for i in range(7)]
+            print("require", k, "peaks", {d: len(r) for d, r in days.items()}, *map(float, scores))
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("folder", type=Path)
+    p.add_argument("--all", action="store_true")
+    p.add_argument("--list", action="store_true")
+    args = p.parse_args()
+    groups = clip_data(args.folder, args.all, args.list)
+    verify(*solve(args.folder, args.all, groups))

@@ -4,6 +4,7 @@ import csv
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import datetime
+from fractions import Fraction
 from hashlib import sha256
 from itertools import accumulate, combinations, islice, product
 from math import comb
@@ -100,8 +101,11 @@ def marker_scores(calls, field="kind", draws=2):
         kinds = [getattr(c, field) for c in series if getattr(c, field)]
         n = len(kinds)
         if n >= 10:
-            out[i] = diversity(kinds) if draws == 2 else sum(
-                1 - comb(n-v, draws)/comb(n, draws) for v in Counter(kinds).values())
+            if draws == 2:
+                out[i] = diversity(kinds)
+            else:
+                denom = comb(n, draws)
+                out[i] = Fraction(sum(denom - comb(n-v, draws) for v in Counter(kinds).values()), denom)
     return out
 
 
@@ -119,6 +123,19 @@ def tail(scores, stage):
     return sum(x >= observed for x in draws), len(draws)
 
 
+def ceiling(calls, scores):
+    def accuracy(guessed):
+        return fmean(fmean((i in guessed) == sex for i in scores if (i in MALE) == sex)
+                     for sex in (True, False))
+
+    print("predict young as male", accuracy(YOUNG))
+    smallest = min(sum(c.who == i and bool(c.kind) for c in calls) for i in scores)
+    for k in range(2, smallest+1):
+        s = marker_scores(calls, draws=k)
+        best = max(accuracy({i for i in s if s[i] > cut}) for cut in [-1, *s.values()])
+        print("draws, rank, best balanced", k, rank(s), best)
+
+
 def marker(calls, details):
     s = marker_scores(calls)
     daily = {}
@@ -130,15 +147,22 @@ def marker(calls, details):
             daily[i] = fmean(ds)
         print("whale", i, UNIT[i], "M" if i in MALE else "F", len(series), len(typed),
               "D", s.get(i), "days", len(ds), daily.get(i))
+        if i in s and details:
+            n = comb(len(typed), 2)
+            within = [g for g in group(typed, lambda c: c.day).values() if len(g) >= 2]
+            w = sum(comb(len(g), 2) for g in within)
+            dif = sum(round(comb(len(g), 2)*diversity([c.kind for c in g])) for g in within)
+            print("pairs", i, "within", dif, w, "across", round(n*s[i])-dif, n-w)
     hit = [fmean((s[i] > .5) == sex for i in s if (i in MALE) == sex) for sex in (True, False)]
     print("male and female recall, balanced", *hit, fmean(hit))
+    ceiling(calls, s)
     for label, scores in [("primary", s), ("daily", daily), ("other", marker_scores(calls, "other")),
                           ("richness10", marker_scores(calls, draws=10))]:
         print(label, "rank", rank(scores), "unit F U",
               *(rank({i: x for i, x in scores.items() if UNIT[i] == u}) for u in "FU"),
               "tails", tail(scores, False), tail(scores, True))
         if details:
-            print(label, sorted(scores.items()))
+            print(label, sorted((i, float(x)) for i, x in scores.items()))
     for field in ("who", "day"):
         for x in sorted({getattr(c, field) for c in calls}):
             sub = marker_scores([c for c in calls if getattr(c, field) != x])
@@ -227,6 +251,13 @@ def turns(d, calls, clean):
                 clash = any(abs(t-times[j][1]) <= 2*MS for k in times if k != j for t in times[k])
                 out.append(Turn(g, tb, a, b, diversity(types), rate(own), rate(before), clash, lead))
     print("screen", dict(counts), "scored", len(out))
+    for day, i in sorted({(t.a.day, t.a.who) for t in out}):
+        earlier = [c for c in history[i] if c.day < day]
+        original = [c.kind for c in earlier if c.kind]
+        alt = [c.other for c in earlier if c.other]
+        print("caller", day, i, "typed", len(original), "D", diversity(original),
+              "alternative", diversity(alt) if len(alt) >= 10 else None,
+              "by length", diversity([len(c.gaps) for c in earlier]))
     return out
 
 
@@ -240,6 +271,28 @@ def scores(rows):
     return [sum(x*y for x, y in zip(w, col)) for col in zip(*(t.errors() for t in rows))]
 
 
+def monotone(rows, weights):
+    # Pool adjacent D levels whose fitted steps rise instead of falling.
+    blocks = []
+    by_d = group(range(len(rows)), lambda i: rows[i].d)
+    for d, idx in sorted(by_d.items()):
+        slope = curve = 0.
+        for i in idx:
+            t = rows[i]
+            step = t.a.quick - t.h
+            slope += weights[i]*step*(t.b.quick-t.h)
+            curve += weights[i]*step**2
+        while blocks and slope/curve > blocks[-1][1]/blocks[-1][2]:
+            earlier, a, b = blocks.pop()
+            idx = earlier + idx
+            slope += a
+            curve += b
+        blocks.append((idx, slope, curve))
+    fits = {i: min(.5, max(0., a/b)) for idx, a, b in blocks for i in idx}
+    err = sum(weights[i]*(t.h + fits[i]*(t.a.quick-t.h) - t.b.quick)**2 for i, t in enumerate(rows))
+    print("best monotone", err, sorted({(t.d, fits[i]) for i, t in enumerate(rows)}))
+
+
 def challenge(rows):
     # A constant weight with access to the outcomes is an optimistic benchmark.
     w = weights(rows)
@@ -249,8 +302,11 @@ def challenge(rows):
     best = min(.5, max(0., slope/curve))
     h, _, obs, *_ = scores(rows)
     print("best constant w and Brier", best, h - 2*slope*best + curve*best*best)
+    monotone(rows, w)
     blocks = list(group(range(len(rows)), lambda i: (rows[i].b.day, rows[i].a.who)).values())
-    print("rotation block sizes, distinct X", [(len(b), len({rows[i].a.quick for i in b})) for b in blocks])
+    print("block sizes, distinct rotations",
+          [(len(b), len({tuple(rows[i].a.quick for i in b[k:]+b[:k]) for k in range(len(b))}))
+           for b in blocks])
     rng, count = Random(713), 1
     for _ in range(9999):
         err = 0.
@@ -276,6 +332,10 @@ def report(rows, details):
         return
     print("groups", len({t.fragment for t in rows}), "male A", sum(t.a.who in MALE for t in rows),
           "B2 clashes", sum(t.clash for t in rows))
+    for label, sub in [("male", [t for t in rows if t.a.who in MALE]),
+                       ("female", [t for t in rows if t.a.who not in MALE]),
+                       ("clear B2", [t for t in rows if not t.clash])]:
+        print(label, len(sub), *scores(sub)[:3])
     for x in sorted(set(by_day) | {c.who for t in rows for c in (t.a, t.b)}):
         keep = [t for t in rows if x not in (t.b.day, t.a.who, t.b.who)]
         if keep:
