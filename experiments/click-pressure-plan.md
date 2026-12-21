@@ -51,3 +51,34 @@ pressure change between the two long-shift endpoints (at least 10 m
 versus less), describing any sign reversal. This uses later samples
 and is diagnostic only. Show each date and tag, no pooled tests or
 inference from correlated clicks. Verify ranks and scores separately.
+
+## Why did adding one second help 119b?
+
+The initial scores are known. All six tags passed both long-shift
+comparisons, but on 119b the +1 s control beat zero, 0.713 versus
+0.789 m, with the ordering reversed after median centering. Is a
+timing adjustment still useful once depth conversion is allowed?
+This follow-up reuses the same minutes. No claim of clock accuracy
+or behavioral prediction.
+
+Keep the primary minutes. Require common pressure support for all
+shifts −2 to +2 s by 0.1 s. Use the same floor rule. Use the first
+half of eligible minutes by rank (round down) to fit. Exclude later
+minutes within 120 elapsed seconds of the last fitting detection.
+Require at least 60 minutes on each side. Estimate z = a + b p
+by ordinary least squares at each shift on fitting minutes only.
+Choose the smallest training median absolute error, then smallest
+absolute shift, then earlier shift. Compare on later minutes with
+the same fitted conversion at shift zero (refit a,b on early data
+at zero). As controls repeat without conversion and with a median
+offset only. Report raw zero and +1 s as well. Do not pool sensors.
+
+For 119b predict that the shifted affine fit reduces the later
+median absolute error by at least 0.10 m versus the zero-shift
+affine fit and has strictly lower error on both rising and falling
+pressure (p at +11.27 s minus p at −11.27 s at least +10 or at most
+−10 m). Require at least ten later minutes of each direction or
+abstain on that comparison. A missed margin or a reversal defeats
+the timing claim. Report remaining tags descriptively. This tests
+a single fixed time correction across the record. Processing and
+resampling may introduce an offset even on a perfectly timed tag.
