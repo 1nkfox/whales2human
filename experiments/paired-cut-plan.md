@@ -85,3 +85,18 @@ train per extra channel and no shared peaks. No second contrast
 required in the extra views. Report raw and confirmed scores.
 Displaced controls shift only channel 2 timestamps. Use analogous
 checks on B alone for the no-train comparator.
+
+## Short cuts before opening 1987 or running the separate array check
+
+At [df1d084f](https://github.com/vezmenov/whales2human/commit/df1d084fabe4fc81b0958212c9b6f981c1380786)
+the eight short pairs yielded 41 links, 16 histories, **zero**
+qualifying cues and 11 no-cue targets. Lengthening raised error
+by 12.219238 and 7.427002 ms on the two dates. The support rule
+is already out of reach for this panel. The routine applies a
+40 ms right guard to all channel-1 marks so that forecasts have
+their whole issue window even at a cut boundary. This also loses
+potential late targets beyond the minimum 8 ms peak margin.
+Keep this conservative rule, report the limitation. Print the
+extra-channel links too for independent recounting. The confirmation
+flag on two-channel targets is vacuous and only the array has
+confirmed scores. No scoring changes.

@@ -169,6 +169,7 @@ def main(root, panel):
             z = detect(path, fs)
             assert len(z[0]) == len(x[0])
             extras.append(links(x, z, fs, 0))
+            print('extra', name, len(extras), *(f'{k}:{v}' for k, v in extras[-1].items()))
             del z
         for label in (0, -120, 120):
             table = links(x, y, fs, round(label*fs/1000))
