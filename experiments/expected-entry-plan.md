@@ -77,3 +77,16 @@ Insufficient coverage or mixed evidence leaves generalization open.
 Replay from root with `python -I experiments/expected_entry.py "$D" --rows`.
 Use original files outside the tree. Further evidence needs new paired
 tags, independently assigned voices and continuous coverage.
+
+## Implementation before scoring · [#837](https://github.com/DenisSergeevitch/whales2human/pull/837)
+
+The support counts are totals within each S19A panel, with both flag
+values on at least three dates. Use the fitted flag sign from all seven
+development dates for transfer. Retain the folds even when the fitted
+sign disagrees. Include zero shifts, keep the test model fixed, compare
+the mean gain across dates. Omit the busiest development day by kept
+projections. Lagged recognition applies to the new flag only. For the
+earlier control A history ends at P − 1, before the slot being tested.
+The timing-only May fit uses the same development cases. [Code](expected_entry.py)
+sets exact features. Synthetic boundary checks passed after restricting
+a fixture to the intended projection (a later clock could still qualify).
