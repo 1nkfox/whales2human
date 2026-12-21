@@ -79,3 +79,52 @@ annotation boundaries from natural slowing, verify callers, identify a
 listener or generalize to the Pacific. Dates can share animals. The next
 test needs boundaries marked independently on continuous audio, with
 the analyst blind to the rule and with no-trigger examples retained.
+
+## Do the two perfect rules separate on Pacific dates?
+
+**No. Even putting the longest gap last recovered all 31 Pacific
+boundaries.** We froze a [second plan](../experiments/pacific-cut-plan.md)
+locally before calculating the Pacific cuts, then copied it into this PR.
+We already knew #306's Pacific totals and the Dominica comparisons above.
+These are different recordings from Dominica, already used by W01 and
+#306. No new endpoint annotations or live predictions were made.
+
+We verified the SHA-256 of [Hersh et al., S02 v2](../SOURCES.md#s02-pacific-codas).
+The original #306 program at 2d6f5c6 reproduced its entire Pacific
+date table byte for byte. Of 24,237 rows, 354 passed its rapid-opening
+screen. Of those, 159 crossed at click nine and 69 had no later
+trigger after a short eighth gap. Another 85 had to hit and ten had to
+miss under shuffling. That leaves 31 on 18 dates across five areas and
+six years. Five lack a clan label. We used the stored intervals. One
+count inconsistency in the catalogue falls outside the 354. No selected
+ordered vector repeats in the catalogue.
+
+| Rule | Exact boundaries / 31 | W01 hits / 31 | Exact, equal dates | Hits, equal dates |
+|---|---:|---:|---:|---:|
+| Uniform rotation, expected | 5.40755 | 13.85281 | 17.87% | 45.61% |
+| Longest last | 31 | 31 | 100% | 100% |
+| Largest downward jump | 31 | 31 | 100% | 100% |
+| Smoothest | 31 | 31 | 100% | 100% |
+| Roughest | 0 | 0 | 0% | 0% |
+
+Each deterministic choice was unique. The smooth cut recovered all the
+excess over uniform rotation on every date omission. No single year,
+area or clan removal separates the three perfect rules. The planned
+four dates of disagreement do not exist. One implementation explicitly
+summed the successive changes for every rotation. A separate two-edge
+calculation agreed on the counts, ties and scores.
+
+The planned check without a trigger retained 27 calls on 12 dates,
+six dates shared with the primary comparison. Smooth and largest drop
+each recovered 25, longest last 23, roughest none. Both leading rules
+missed CSV line 19288. Only drop succeeded on 19343 and only smooth
+on 20314, where both tied drop choices missed. Lines 19318 and 21910
+also defeated longest last. The date of the drop win, 2 May 1989,
+provides 15 of 27 calls. Giving dates equal weight puts smooth ahead
+91.11% to 83.33%. Removing 11 October 2007 puts it behind by 0.61
+percentage points. The failures are informative, but only two dates
+distinguish the rules.
+
+The Pacific comparison extends the reconstruction result. It leaves
+the source of the rhythm unresolved. A blind boundary annotation
+including disagreements and calls without long gaps would be informative.

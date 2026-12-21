@@ -4233,3 +4233,5 @@ depth separations. No manual steps.
 ## A smooth cut in the W01 comparison
 
 [T-926](../discoveries/smooth-cut.md) · Use [S01](../SOURCES.md#s01-dominica-dialogues) and Python 3.11+ without extra packages. Run `python3 -I experiments/smooth_cut.py /path/to/sperm-whale-dialogues.csv`. Expect 70/70 and 16/16 exact cuts, with 68 and 15 W01 hits. Each method prints its hit fraction and then its exact cut fraction. Use `--details` for individual outcomes. No manual choices.
+
+For the [Pacific extension](../discoveries/smooth-cut.md#do-the-two-perfect-rules-separate-on-pacific-dates) run `python3 -I experiments/pacific_cut.py /path/to/pacific_coda_data.csv` with the original [S02 v2](../SOURCES.md#s02-pacific-codas). The script checks the full checksum. Expect 31/31 exact cuts for three rules on 18 dates. Among 27 calls without a trigger the two leading rules disagree on two dates. CSV line numbers include the header.
