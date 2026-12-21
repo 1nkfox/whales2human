@@ -4229,3 +4229,17 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+
+## T-831 · Duration order
+
+Use the S01 input from [Start with one file](#start-with-one-file).
+Python 3.11+ needs no extra packages or manual choices.
+
+```sh
+python3 -I experiments/duration_cycle.py "$D/S01/sperm-whale-dialogues.csv" --details
+```
+
+Expect 190/357, date mean 0.587632 and tail 12/128, then 79/154
+disjoint. The flag prints source lines with hits, misses and abstentions.
+[Plan](duration-cycle-plan.md) · [Failed reversal test](../theories/failed/duration-cycle.md).
