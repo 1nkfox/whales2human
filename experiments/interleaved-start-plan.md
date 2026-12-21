@@ -133,3 +133,11 @@ from Last as well and the effect of replacing A's interval by the
 most recent available older A interval. No change to primary rule
 or success threshold. For the S19A REC truncation in #417, verify
 no 30 s lookback bridges distinct S01 segments on 061b.
+
+Independent development reconstruction agrees on all 68. Both
+conditional controls give .001 tails with 56 rows varied. Halfway
+from Last gives 21.242 ms, better still. Keep original Hold rule
+and report this stronger alternative separately. Use the same
+random assignments for the wait and whole-pair controls. Where
+there is no older completed A use Hold for that diagnostic, and
+in anonymous records use the latest other completed series.
