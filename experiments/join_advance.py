@@ -305,6 +305,9 @@ def audit(day, parts, rows, medians, linked, cases):
     """Post-outcome checks. Nothing here enters the forecast."""
     counts = Counter()
     marks = sorted(t for r in rows if r.focal == "0.0" for t in r.clicks)
+    intrusions = {(s.c.line, r.line) for s in flatten(parts) if s.cues for r in rows
+                  if r.focal == "1.0" and r.rec != s.c.rec and s.a.start <= r.start <= s.c.start}
+    print("Other REC wearer in cued pauses", day, sorted(intrusions))
     for s in flatten(parts):
         if not (s.event and s.cues):
             continue
@@ -345,7 +348,101 @@ def audit(day, parts, rows, medians, linked, cases):
     return counts
 
 
-def sound(root, blocks):
+def acoustic_pairs(blocks):
+    pairs = defaultdict(lambda: defaultdict(list))
+    for s in flatten(blocks):
+        for cue in s.cues:
+            pairs[s.c.rec][cue, s.c].append(s)
+    return pairs
+
+
+def competing(r, rows):
+    return any(abs(t-u) <= 15*MS for t in r.clicks[:2] for q in rows
+               if q.focal != r.focal for u in q.clicks)
+
+
+def stereo(root, raw, blocks, rows):
+    """Post hoc lag comparison. The waveform of c is an audit only."""
+    from join_audio import FS, clip_order, get_clip, lag, snippet
+    from scipy import signal
+
+    mapping = clip_order(raw)
+    manifest = Path(__file__).parent / "lead-runs/clips.sha256"
+    digests = {int(Path(name).stem): digest for digest, name in
+               (line.split() for line in manifest.read_text(encoding="utf8").splitlines())}
+    filt = signal.butter(4, (2000, 45000), "bandpass", fs=FS, output="sos")
+    clips, delays, counts = {}, {}, Counter()
+
+    def measure(r):
+        x = get_clip(root, mapping[r.line], raw[r.line-2], digests)
+        clips[r] = x
+        values = []
+        for t in r.clicks[:2]:
+            k = round(FS*(.5+(t-r.start)/S))
+            z = x[k-1800:k+1800]
+            wave = signal.sosfiltfilt(filt, z, axis=0)
+            # snippet uses the 500 ms crop origin. This local window starts 15 ms earlier.
+            short, shift = snippet(wave, 1800/FS - .5)
+            span = z[1740+shift:1860+shift]
+            power = np.sum(wave**2, axis=1)
+            if span.min() <= -32768 or span.max() >= 32767:
+                return "clip"
+            if power[1800+shift] < 16*np.median(power) or not power[1800+shift]:
+                return "weak"
+            values.append(lag(short))
+        if competing(r, rows):
+            return "near"
+        return np.array(values)
+
+    def overlap(q, c):
+        x, y = clips[q], clips[c]
+        start = round((c.start-q.start)*FS/S)
+        if min(len(x)-start, len(y)) < FS//20:
+            return "short"
+        for shift in range(start-120, start+121):
+            n = min(len(x)-shift, len(y))
+            if np.array_equal(x[shift:shift+n], y[:n]):
+                return "exact"
+        return "conflict"
+
+    def different(v, center):
+        return np.ptp(v) <= 2 and (min(v) > center+4 or max(v) < center-4)
+
+    for group in acoustic_pairs(blocks).values():
+        for (q, c), steps in group.items():
+            s = steps[-1]
+            calls = (s.a, s.b, q, c)
+            if any(r.line not in mapping for r in calls):
+                continue
+            for r in calls:
+                if r not in delays:
+                    delays[r] = measure(r)
+            a, b, x, y = [delays[r] for r in calls]
+            copies = overlap(q, c)
+            ready = q.start+15*MS <= q.clicks[1] <= s.t-15*MS
+            earlier = separate = same = swap = False
+            if not any(isinstance(v, str) for v in (a, b)):
+                prior = np.r_[a, b]
+                center = np.median(prior)
+                earlier = max(abs(prior-center)) <= 2
+                if earlier and not isinstance(x, str):
+                    separate = different(x, center)
+                    if not isinstance(y, str):
+                        same = max(abs(y-center)) <= 2
+                        swap = different(y, center) and max(abs(x-center)) <= 2
+            ok = copies != "conflict"
+            for k, use in (("pairs", True), (copies, True), ("ready", ready),
+                           ("stable", earlier), ("prior", ready and separate),
+                           ("both", ready and separate and same and ok), ("swap", ready and swap and ok)):
+                counts[int(s.event), k] += int(use)
+            print("stereo", [r.line for r in calls], [mapping[r.line] for r in calls], copies,
+                  "hit ready", int(s.event), ready, "a b A c us",
+                  [v if isinstance(v, str) else np.round(v, 3).tolist() for v in (a, b, x, y)],
+                  "stable separate same swap", earlier, separate, same, swap)
+    print("stereo (hit, status)", dict(counts))
+
+
+def sound(root, blocks, books):
     """T-108 waveform test, additionally rejecting full-scale snippets."""
     import soundfile as sf
     from scipy import ndimage, signal
@@ -355,18 +452,18 @@ def sound(root, blocks):
     def pulse(f, t):
         k = round(t*60000/S)
         if k < 1800 or k+1800 > len(f):
-            return None, "edge"
+            return None, "edge", math.nan
         f.seek(k-1800)
         raw = f.read(3600)
         wave = signal.sosfiltfilt(sos, raw)
         power = ndimage.uniform_filter1d(wave**2, 15)
         peak = 1680+np.argmax(power[1680:1921])
         if power[peak] <= 0 or power[peak] < 16*np.median(power):
-            return None, "weak"
+            return None, "weak", math.nan
         span = slice(peak-42, peak+42)
         if raw[span].min() <= -1 or raw[span].max() >= 1-2**-15:
-            return None, "clip"
-        return wave[span], ""
+            return None, "clip", math.nan
+        return wave[span], "", k+peak-1800
 
     def match(a, b):
         windows = np.lib.stride_tricks.sliding_window_view(b, 60)
@@ -374,30 +471,46 @@ def sound(root, blocks):
         scale = np.linalg.norm(center)*np.linalg.norm(windows, axis=1)
         return np.max(np.abs(windows @ center)/np.maximum(scale, 1e-18))
 
-    pairs = defaultdict(dict)
-    for s in flatten(blocks):
-        for cue in s.cues:
-            pair = cue, s.c
-            pairs[s.c.rec][pair] = pairs[s.c.rec].get(pair, False) or s.event
-    counts = Counter()
-    for rec, group in pairs.items():
+    def compare(first, last):
+        waves, flags, peaks = zip(*first, *last)
+        status = ",".join(sorted(set(flags)-{""}))
+        if status:
+            return math.nan, math.nan, status, peaks
+        a, b, d, e = waves
+        within = min(match(a, b), match(d, e))
+        across = max(match(x, z) for x in (a, b) for z in (d, e))
+        status = "pass" if within >= .65 and across < .55 else "uncertain"
+        return within, across, status, peaks
+
+    counts, prior = Counter(), Counter()
+    for rec, group in acoustic_pairs(blocks).items():
         path = checked(root, "S04", rec+".flac", ("may-audio.sha256",))
         with sf.SoundFile(path) as f:
             if (f.samplerate, f.channels, f.subtype) != (60000, 1, "PCM_16"):
                 raise ValueError(rec)
-            for (cue, c), hit in group.items():
-                waves, flags = zip(*(pulse(f, t) for r in (cue, c) for t in r.clicks[:2]))
-                within = across = math.nan
-                verdict = ",".join(sorted(set(flags)-{""}))
-                if not verdict:
-                    a, b, d, e = waves
-                    within = min(match(a, b), match(d, e))
-                    across = max(match(x, z) for x in (a, b) for z in (d, e))
-                    verdict = "pass" if within >= .65 and across < .55 else "uncertain"
+            for (cue, c), steps in group.items():
+                s = steps[-1]
+                hit = s.event
+                b, x, y = [[pulse(f, t) for t in r.clicks[:2]] for r in (s.b, cue, c)]
+                within, across, verdict, peaks = compare(x, y)
                 counts[int(hit), verdict] += 1
                 print("audio", rec, cue.line, c.line, int(hit),
                       f"{within:.4f}", f"{across:.4f}", verdict)
+                u, v, status, _ = compare(b, x)
+                ready = sum(z.t >= cue.clicks[1]+30*MS for z in steps)
+                near = [r.line for r in (s.b, cue, c) if competing(r, books[rec])]
+                print("prior", rec, s.b.line, cue.line, c.line, int(hit),
+                      f"{u:.4f}", f"{v:.4f}", status, "ready steps", ready, "near", near)
+                if verdict == "pass":
+                    print("timing ms A1 to c1, A2 to forecast and c1", (c.start-cue.start)/MS,
+                          (s.t-cue.clicks[1])/MS, (c.start-cue.clicks[1])/MS,
+                          "peak lags c1-A1 c1-A2", (peaks[2]-peaks[0])/60, (peaks[2]-peaks[1])/60)
+                prior[int(hit), status] += 1
+                prior[int(hit), "ready"] += bool(ready)
+                prior[int(hit), "prior"] += bool(ready and status == "pass")
+                prior[int(hit), "both"] += bool(ready and status == verdict == "pass")
     print("waveform (hit, status)", dict(counts))
+    print("prior waveform (hit, status)", dict(prior))
 
 
 def main(args):
@@ -414,6 +527,8 @@ def main(args):
         (dev if tag in DEV else test)[tag] = parts
         if not args.may and (tag in LATER) == args.later:
             checks.update(audit(tag, parts, rows, medians, linked, args.cases))
+        if tag == "061b" and args.stereo:
+            stereo(args.root, raw, parts, rows)
     if args.may:
         from join_may import sheets
 
@@ -425,7 +540,7 @@ def main(args):
         fit_panel(dev, test, 10, args.cases, True)
         for day, blocks in test.items():
             print(day)
-            sound(args.root, blocks)
+            sound(args.root, blocks, books)
         return
 
     if not args.later:
@@ -448,4 +563,5 @@ if __name__ == "__main__":
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--later", action="store_true")
     group.add_argument("--may", action="store_true")
+    group.add_argument("--stereo", action="store_true")
     main(parser.parse_args())

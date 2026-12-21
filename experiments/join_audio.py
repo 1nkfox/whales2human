@@ -20,9 +20,9 @@ HASHES = {
 }
 
 
-def get_clip(root, number, row):
+def get_clip(root, number, row, digests=HASHES):
     path = root / "S07" / f"{number}.wav"
-    if hashlib.sha256(path.read_bytes()).hexdigest() != HASHES[number]:
+    if hashlib.sha256(path.read_bytes()).hexdigest() != digests[number]:
         raise ValueError(f"Check WAV {number}")
     with wave.open(str(path)) as f:
         if (f.getframerate(), f.getnchannels(), f.getsampwidth()) != (FS, 2, 2):
@@ -135,15 +135,19 @@ def inspect(root, rows, mapping, i, j):
     masking(z, aa, bb)
 
 
+def clip_order(rows):
+    recs = list(dict.fromkeys(r["REC"] for r in rows[:218]))
+    lines = sorted(range(2, 220), key=lambda n: (
+        recs.index(rows[n-2]["REC"]), int(rows[n-2]["Whale"]), n))
+    clips = [n for n in range(1204, 1423) if n != 1390]
+    return dict(zip(lines, clips, strict=True))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     root = parser.parse_args().root
     rows = read(root)
-    recs = list(dict.fromkeys(r["REC"] for r in rows[:218]))
-    lines = sorted(range(2, 220), key=lambda n: (
-        recs.index(rows[n-2]["REC"]), int(rows[n-2]["Whale"]), n))
-    clips = [n for n in range(1204, 1423) if n != 1390]
-    mapping = dict(zip(lines, clips, strict=True))
+    mapping = clip_order(rows)
     for pair in [(42, 43), (140, 141)]:
         inspect(root, rows, mapping, *pair)
