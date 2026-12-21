@@ -5,6 +5,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 from hashlib import file_digest
 from itertools import permutations, product
+from math import comb, sqrt
 from pathlib import Path
 from statistics import median
 
@@ -95,6 +96,12 @@ def shape(x, y):
     return abs(np.correlate(x, y, 'full')[105:136]).max()
 
 
+def delay(segment):
+    x = normalize(segment-segment.mean())
+    corr = np.correlate(x, x, 'full')[719+120:719+480]
+    return normalize(abs(corr).reshape(60, 6).max(axis=1))
+
+
 def features(audio, ticks, other):
     lags, snippets, longer, levels = [], [], [], []
     seen, flags = set(), set()
@@ -114,12 +121,11 @@ def features(audio, ticks, other):
         if np.any(abs(other-t) <= 15*MS) or np.any((ticks != t) & (abs(ticks-t) <= 15*MS)):
             flags.add('N')
         x = audio[pos-120:pos+600]
-        x = normalize(x-x.mean())
-        longer.append(x)
-        autocorr = np.correlate(x, x, 'full')[719+120:719+480]
-        lags.append(normalize(abs(autocorr).reshape(60, 6).max(axis=1)))
+        longer.append(normalize(x-x.mean()))
+        lags.append(delay(x))
         z = audio[pos-60:pos+61]
         snippets.append(normalize(z-z.mean()))
+        # Amplitude relative to the mean of the 241 samples around the mark.
         levels.append(np.log(dev.max()))
     within = np.zeros((4, 4))
     for i, j in zip(I, J):
@@ -237,15 +243,112 @@ def focal_checks(pairs, roles):
           *(np.sum(single, axis=0) if single else ('NA',)))
 
 
-def run(root, calls, hashes, roles=None):
+def reference():
+    """Independent uniform permutations and independent common-rate trials only."""
+    def tail(n, k, p):
+        return sum(comb(n, i)*p**i*(1-p)**(n-i) for i in range(k, n+1))
+
+    def invert(k, probability):
+        lo, hi = 0., 1.
+        for _ in range(60):
+            mid = (lo+hi)/2
+            if tail(19, k, mid) < probability:
+                lo = mid
+            else:
+                hi = mid
+        return (lo+hi)/2
+
+    counts = Counter(int(sum(p == PERM[0])) for p in PERM)
+    ways = [1]
+    for _ in range(19):
+        out = [0]*(len(ways)+4)
+        for i, n in enumerate(ways):
+            for j, m in counts.items():
+                out[i+j] += n*m
+        ways = out
+    print('uniform exact mean and tail', 19/24, tail(19, 2, 1/24))
+    print('uniform positions mean, SD and tail', 19, sqrt(19), sum(ways[20:])/24**19)
+    print('exact 95% interval', invert(2, .025), invert(3, .975))
+    for p in (.25, .30):
+        print('both count gates alone', p, tail(9, 3, p)*tail(10, 3, p))
+    print('neither of two hits has single credit', comb(11, 2)/comb(19, 2))
+
+
+def perturb(audio, calls, x, y):
+    """Move snippet centers after the original peak search, without reselecting peaks."""
+    def profiles(key):
+        result = []
+        signal = audio[key[0]]
+        for t in calls[key][:4]:
+            window = signal[t-120:t+121]
+            pos = t-120+abs(window-window.mean()).argmax()
+            result.append([delay(signal[pos+k-120:pos+k+600]) for k in range(-3, 4)])
+        return np.asarray(result)
+
+    a, b = profiles(x), profiles(y)
+    # Precompute each dot product for all shifts of both peaks.
+    table = np.einsum('isk,jtk->ijst', a, b)
+
+    def margins(shifts):
+        scores = sum(table[i, PERM[:, i], shifts[:, i, None],
+                           shifts[:, 4+PERM[:, i]]] for i in range(4))
+        return scores[:, 0]-scores[:, 1:].max(axis=1)
+
+    same = np.repeat(np.arange(7)[:, None], 8, axis=1)
+    both = margins(same)
+    same[:, :4] = 3
+    print('shift margins', x[1], y[1], 'both', *both, 'B only', *margins(same))
+    # Enumerate 5^8 shifts in 125 batches of 5^5. The reference order must win outright.
+    suffix = np.array(list(product(range(1, 6), repeat=5)))
+    changes = np.empty((len(suffix), 8), int)
+    changes[:, 3:] = suffix
+    kept = 0
+    for prefix in product(range(1, 6), repeat=3):
+        changes[:, :3] = prefix
+        kept += int((margins(changes) > 1e-9).sum())
+    print('independent offsets', x[1], y[1], 'wins losses', kept, 5**8-kept)
+
+
+def rotation_check(windows):
+    """Re-pair entire B series while keeping their four clicks in order."""
+    def totals(group, k):
+        sums = np.zeros(9, dtype=int)
+        for i, (a, _) in enumerate(group):
+            b = group[(i+k) % len(group)][1]
+            rank, fixed, _ = score(a, b)
+            sums[:4] += rank == 1
+            sums[4:8] += fixed
+            sums[8] += path_score(a.long, b.long)[0] == 1
+        return sums
+
+    if list(map(len, windows)) != [9, 10]:
+        raise ValueError('Review requires the two original windows')
+    first, second = [np.array([totals(g, k) for k in range(len(g))]) for g in windows]
+    observed = first[0]+second[0]
+    if list(observed) != [2, 1, 3, 3, 20, 25, 26, 30, 4]:
+        raise ValueError('Original primary or long-window results changed')
+    reference()
+    false = (first[1:, None, :]+second[None, 1:, :]).reshape(72, 9)
+    names = ['delay', 'direct', 'within', 'level']
+    labels = [s+' '+n for s in ('exact', 'positions') for n in names]+['long exact']
+    for j, label in enumerate(labels):
+        exceed = int((false[:, j] >= observed[j]).sum())
+        print('rotations', label, 'first', *first[:, j], 'second', *second[:, j],
+              'pooled mean, >=, rank fraction', false[:, j].mean(), exceed, (1+exceed)/73)
+
+
+def run(root, calls, hashes, roles=None, review=False):
+    windows = []
     pooled = []
     for window, pairs in links(calls):
-        views = {}
+        views, signals = {}, {}
         for filename in window:
             name = filename+'.flac'
             path = checked(root / name, hashes[name])
             raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', str(path), '-f', 's16le', '-'])
             audio = np.frombuffer(raw, '<i2').astype(float)
+            if review:
+                signals[filename] = audio
             for key in {k for pair in pairs for k in pair if k[0] == filename}:
                 other = np.concatenate([ts for k, ts in calls.items() if k[0] == filename and k != key])
                 try:
@@ -259,6 +362,8 @@ def run(root, calls, hashes, roles=None):
             a, b = views[x], views[y]
             ranks, right, winner = score(a, b)
             order = 'tie' if winner is None else ''.join(str(i+1) for i in winner)
+            if review and ranks[0] == 1:
+                perturb(signals, calls, x, y)
             if roles and ranks[0] == 1:
                 print('lag hit and focal flags', x[1], y[1], roles[x], roles[y])
             print('rows', x[1], y[1], a.flags or '-', b.flags or '-', order,
@@ -272,6 +377,10 @@ def run(root, calls, hashes, roles=None):
             path_checks(path_data)
             focal_checks(path_data, roles)
         pooled.extend(records)
+        if review:
+            windows.append(records)
+    if review:
+        rotation_check(windows)
     if pooled:
         h = np.array([score(a, b)[0] == 1 for a, b in pooled])
         e = h.sum(axis=0)-h
@@ -283,12 +392,14 @@ def run(root, calls, hashes, roles=None):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('root', type=Path)
-    root = parser.parse_args().root / 'S04'
+    parser.add_argument('--review', action='store_true')
+    args = parser.parse_args()
+    root = args.root / 'S04'
     short = pins('sensor-shape.sha256')
     hashes = pins('inputs.sha256') | short
     calls, roles = sheets(root, hashes)
     print('columns: lag, direct, relative shape, level')
     print('primary')
-    run(root, calls, hashes, roles)
+    run(root, calls, hashes, roles, args.review)
     print('seven sheets only')
     run(root, {k: v for k, v in calls.items() if k[0]+'.xls' in short}, hashes)

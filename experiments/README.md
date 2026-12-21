@@ -4263,3 +4263,22 @@ link. Expect 0 and 0 exact for short snippets, 4 and 0 for long
 ones. Synthetic controls give 9/9 and 10/10. No manual scoring.
 [Original plan](click-permutation-plan.md) ·
 [Post hoc checks](click-permutation-path.md).
+
+[Retrospective review checks](click-permutation-review.md) use the same
+inputs. Tested also with Python 3.14.6, NumPy 2.5.5, xlrd 2.0.2 and
+FFmpeg 9.0.2. The level amplitude is `abs(audio[peak] - mean)`, with
+the mean taken from the 241 samples centered on the original mark.
+
+```sh
+python3 -I experiments/click_permutation.py "$D" --review
+```
+
+Expect independent uniform-order tails .18654 and .43926 for exact
+and position counts. At .25 accuracy the two count gates alone pass
+with probability .18944 under independence. The rotation lines give
+the actual score followed by each nonzero offset within each window,
+then the pooled false mean, count at least as high and rank fraction.
+Delay gives 38/72 for exact hits and 55/72 for positions. The long
+convolution gives 3/72 for exact hits. Common offsets run from −3 to
++3 samples. The two delay hits survive 287,000 and 167,375 of 390,625
+independent center offsets. No manual choices.

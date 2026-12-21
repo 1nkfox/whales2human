@@ -1,9 +1,11 @@
-# T-603 · Can two receivers recognize the same four clicks?
+# T-603 · Can pulse delays match four clicks across two tags?
 
 **The pattern of delays inside each click recovered 2 of 19 complete
 orders.** Relative level recovered three. Of 76 individual positions,
 the delay method matched 20, close to the 19 expected from random
-ordering. Neither exact hit had just one tag crediting its wearer.
+ordering. Retire this matcher. The sample has little power to rule
+out useful delay information. Even at 25% true accuracy, independent
+trials would clear the two count thresholds only 18.94% of the time.
 
 To isolate differences between neighboring clicks, every decoy
 in the primary task comes from the **same recorded opening**. We
@@ -51,7 +53,10 @@ of four dot products). A tie within 1e−9 is a miss.
 
 Compare to aligning the short pulse shapes directly, comparing the
 six pairwise shape similarities within each tag, or matching log
-peak levels after centering on each group of four. The shape scores
+peak levels after centering on each group of four. The amplitude is
+the absolute difference between the peak sample and the mean of the
+241 samples from 120 before the **mark** through 120 after it. Take
+its natural log, then subtract the four-click mean log. The shape scores
 use ±1 ms snippets, absolute normalized correlation and shifts up
 to ±0.25 ms. All four methods use the same marks.
 
@@ -78,6 +83,9 @@ In the first case level ranked the correct assignment second, in
 the second it ranked it fourth. The script prints every assignment
 and rank. Using only the seven #202 sheets restores three contested
 links, including one clipped hit, for 3/22 against 1, 4 and 3.
+In the full search a16 rows 20, 21 and 24 match b21 rows 16, 17
+and 20 but also b38 row 7, b27 row 58 and b7 row 21 respectively.
+The extra matches break uniqueness.
 
 Eight links had a sample at ≥.999 of full scale in the screening
 windows. No other mark was within 15 ms of the scored marks, and
@@ -87,6 +95,69 @@ consistent with the absence of a natural close-versus-far contrast
 on the paired May calls in [#602](https://github.com/DenisSergeevitch/whales2human/pull/602).
 That study also added a competing arrival. We use the field audio
 unchanged and cannot exclude unmarked interference.
+
+## How much could 19 links establish?
+
+[Review by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/603#pullrequestreview-6440109457)
+· [Retrospective plan](https://github.com/weals-theater/whales2human/commit/4edbe39f8357455d4463c8273efb52616fb0d39d).
+The review supplied the reference calculations and highlighted two
+small winning margins. We checked them on the original sample.
+
+If each assignment were independently uniform over the 24 orders,
+we would expect 19/24 = 0.79 exact hits. The chance of at least two
+is .18654. A random order fixes 0, 1, 2, 3 or 4 positions in 9, 8,
+6, 0 or 1 of the 24 permutations. Summing over 19 independent calls
+gives mean 19 positions, SD 4.36, and probability .43926 of at least
+20. Both observations are compatible with this reference.
+
+Under independent trials with one success rate the two-sided 95%
+Clopper–Pearson interval for 2/19 is 1.30–33.14%. The count gates
+alone require ≥3/9 **and** ≥3/10. At a true rate of .25 the chance
+of both is .18944, and at .30 it is .33155. Beating all rivals and
+passing the deletion check could only lower those chances. With shared
+tags and one date these calculations cannot quantify across-encounter
+uncertainty.
+
+### False links preserving click position
+
+Combine all eight nonzero series rotations in 15/19 with all nine
+in 16/21. Each cell below counts combinations matching or exceeding
+the observed score. The same series recur in many comparisons.
+
+| Method | Exact observed | ≥ exact / 72 | Positions observed | ≥ positions / 72 |
+| --- | ---: | ---: | ---: | ---: |
+| Pulse delays | 2 | 38 | 20 | 55 |
+| Direct shape | 1 | 42 | 25 | 13 |
+| Relative shape | 3 | 2 | 26 | 4 |
+| Relative level | 3 | 4 | 30 | 0 |
+
+Levels led on positions, 30 against a rotation mean of 20.04. Adding
+the observed arrangement gives rank fraction 1/73 = .01370. Multiplying
+by four for the four position comparisons gives .05479. These are
+descriptive ranks. We excluded zero offsets in both windows, and
+exchangeability across calls is unverified.
+
+### How stable were the two delay hits?
+
+Keep all links and detected peaks fixed. Move the 12 ms extraction
+windows relative to the peaks. A positive margin means the true
+assignment beats the best of the 23 alternatives. A win needs more
+than 1e−9. One sample is 16.67 microseconds.
+
+| Window and rows | Original margin | Winning common shifts, both tags | Winning shifts, B only | Independent offsets, retained / lost |
+| --- | ---: | --- | --- | ---: |
+| 15/19, 2/2 | .00009071 | −3 to +3 | −3 to +3 | 287,000 / 103,625 |
+| 16/21, 13/10 | .00063113 | −1 and 0 | −3 to +1 | 167,375 / 223,250 |
+
+For the last column enumerate all 390,625 choices of −2 through +2
+samples independently at each of the eight clicks. Recompute the
+profiles at those centers. Even the first hit, stable to common
+shifts, survives only 73.472% of this grid. The second survives
+42.848%. These fractions describe two selected hits under a specified
+perturbation. They do not estimate a physical error rate or the overall
+performance after shifting all calls. The review used a different or
+unspecified jitter protocol. We could not reproduce full stability
+for the first hit under independent extraction offsets.
 
 ## Would a fixed difference between recording paths explain the misses?
 
@@ -112,7 +183,12 @@ truncated before filtering, noise or different source directions.
 
 On the recordings the four long-window wins led the next assignment
 by just .0049–.0295 on a six-point scale. The false rotations averaged
-0.5 and 0.89 wins in the two windows. Removing 15/19 links 7/7 and
+0.5 and 0.89 wins in the two windows. In 15/19 the eight rotation
+scores are 0, 0, 2, 0, 1, 1, 0, 0 against four observed. In 16/21
+zero hits fall below the rotation mean. Three of 72 pooled rotations
+reach four, giving rank fraction 4/73 = .05479 with the original
+included. This exploratory result shows no consistent advantage
+over false links across windows. Removing 15/19 links 7/7 and
 13/10, which touch the disputed intervals of
 [#485](https://github.com/DenisSergeevitch/whales2human/pull/485),
 leaves 3/7 vs 0/10 for the long-window test and 2/17 overall for
@@ -125,7 +201,10 @@ the scored four.
 The two exact lag matches have **neither** tag crediting its wearer
 in the first window and **both** in the second. Requiring exactly
 one credit leaves 0/8 for the delay pattern and 2/8 for the long
-convolution, both successes in the first window.
+convolution, both successes in the first window. If two hits were
+placed uniformly without replacement, the chance of missing all
+eight single-credit links would be 55/171 = .322. These two hits
+alone say little about attribution.
 
 | Window | Ordered focal flags | Links | Delay hits | Long convolution hits | Long hits on false pairs with same flags |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -152,4 +231,7 @@ explicit enumeration. The first check accidentally included
 same-tag pairs by matching the text `a_` in `Coda_`. After fixing
 the tag prefix in that check, all primary and seven-sheet ranks
 and position totals agreed, as did the two path scores' ranks
-and position totals on all 19 links. The main code was unchanged.
+and position totals on all 19 links. The main code was unchanged at that
+stage. After review, a separate FFT implementation also reproduced
+the two margins, all retained counts in the shift grids and the
+pooled rotation counts. The original scores are unchanged.
