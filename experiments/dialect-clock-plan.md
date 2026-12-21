@@ -207,3 +207,19 @@ an advantage. Audit the fixed predictions, with no refitting.
   Compare [the two-recorder check](../theories/failed/next-role-agreement.md).
 - Calculate leave-one-date ranges on the fixed forecasts, including
   the replay. Separate these omissions from development refits.
+
+## Which calls have direct catalogue support?
+
+After the pulse check, I counted the scored calls with an S01 key.
+The only incoming EC1-context calls without a catalogue match are the
+nine development and one replay calls beyond the ten-click limit.
+There are 135 and 36 triples with all three keys. Three replay triples
+also contain a wearer call too short for the four-click duplicate
+screen. No forecast, gate or date is available for new validation.
+
+As a final post hoc audit, report A and B errors with the original
+forecasts and weights recomputed over the retained dates and returns.
+Require **all three** keys to match the intended date and clan.
+Separately require both B calls to have at least four clicks. In each
+check, show the number of dates and the saving from EC1 versus history.
+The EC2 example remains descriptive. No fitting or model selection.
