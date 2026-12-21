@@ -290,3 +290,14 @@ separation only. Overlap does not prove a reversal is possible.
 Also give the error when the change is added to Repeat, the stronger
 early rival. Report per-date support for links on both openings.
 Keep all original pairs and decisions regardless of these checks.
+
+### Freeze for the between-call replay
+
+[e4eebbf](https://github.com/Waland2/whales2human/commit/e4eebbfa1284057cae27b2c51b51f4c81cb27023)
+left the early case, exclusion and pairing lines unchanged. Updating
+Repeat raised error from .384245 to .388503. The 199 pairs separated
+under the 2 ms check saved −.008760. On 23 pairs with second views
+for both calls the equal-date saving was +.000371. Two dates had
+just one pair each. The remaining 21 pairs on 090b lost .001803.
+Freeze all rules and run the two remaining panels unchanged. The
+early failure stands even if another date improves.
