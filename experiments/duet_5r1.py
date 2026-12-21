@@ -39,7 +39,7 @@ def vector(g):
 
 
 def distances(a, b):
-    return dist(a[:-1], b[:-1]), abs(a[-1]-b[-1])
+    return dist(a[:-1], b[:-1]), float(abs(a[-1]-b[-1]))
 
 
 def enroll(marks, sections, details=False, omit=None):
@@ -64,7 +64,7 @@ def enroll(marks, sections, details=False, omit=None):
             for j, a in enumerate(x):
                 calibration.append(distances(a, np.delete(x, j, axis=0).mean(axis=0)))
         if details:
-            print("enroll", unit, who, *days.values())
+            print("enroll", unit, who, {d.isoformat(): ids for d, ids in sorted(days.items())})
     cutoff = np.sort(calibration, axis=0)[ceil(.75*len(calibration))-1]
     if omit is None:
         print("library", {k: len(v) for k, v in lib.items()},
@@ -81,10 +81,11 @@ def tags(root, paired):
     release = {**duet["RELEASE"], "106b": 32175}
     for tag, calls in streams.items():
         valid = []
+        year, = {int(data[c.row]["Date"][-4:]) for c in calls}
+        day = date(year, 1, 1)+timedelta(days=int(tag[:3])-1)
         identities = {(c.who, data[c.row]["Unit"]) for c in calls if c.focal}
         for c in calls:
             r = data[c.row]
-            day = date(int(r["Date"][-4:]), 1, 1)+timedelta(days=int(tag[:3])-1)
             matches = meta[r["codaNUM2018"]]
             m = matches[0] if len(matches) == 1 else {}
             name = r["Name"] if (m.get("focal") == "True" and m["whale"] == r["Name"]
@@ -189,19 +190,21 @@ def transfer(clean, labels, lib, cutoff, details):
 
 def sensitivity(selected, clean, labels, lib, cutoff, marks, sections):
     dates = {day for day, unit, rec in sections}
-    deletions = [enroll(marks, sections, omit=d)[:2] for d in sorted(dates)]
+    deletions = {d: enroll(marks, sections, omit=d)[:2] for d in sorted(dates)}
     for t in selected:
         day, unit, who = labels[t]
         recs = duet["grouped"](clean[t], lambda c: c.rec)
         equal = np.mean([np.mean([vector(c.gaps) for c in cs], axis=0) for cs in recs.values()], axis=0)
         x = np.mean([vector(c.gaps) for c in clean[t]], axis=0)
-        answers = Counter()
-        for refs, radii in deletions:
+        answers = {}
+        full = choose(decisions(x, lib[unit], 0), cutoff[0])
+        for d, (refs, radii) in deletions.items():
             if len(refs[unit]) < 2 or (who in lib[unit] and who not in refs[unit]):
-                answers["no support"] += 1
+                answers[d] = "no support"
             else:
-                answers[choose(decisions(x, refs[unit], 0), radii[0])] += 1
-        print("omit historical day", t, dict(answers), "equal REC", len(recs),
+                answers[d] = choose(decisions(x, refs[unit], 0), radii[0])
+        print("omit historical day", t, dict(Counter(answers.values())),
+              "changed", {d.isoformat(): a for d, a in answers.items() if a != full}, "equal REC", len(recs),
               choose(decisions(equal, lib[unit], 0), cutoff[0]))
 
 
@@ -260,10 +263,15 @@ def field_checks(selected, clean, labels, marks, sections, lib, cutoff):
         xs = [vector(c.gaps) for c in clean[t]]
         samples[unit, w, "tag"][d].extend(xs)
         if unit == "F":
-            for mode, radius in enumerate(cutoff):
-                ds = decisions(np.mean(xs, axis=0), {**lib["F"], **lib["U"]}, mode)
-                print("pooled FU", t, mode, "nearest", choose(ds), "accepted", choose(ds, radius),
-                      "without true", choose({k: v for k, v in ds.items() if k != w}, radius))
+            pooled = {**lib["F"], **lib["U"]}
+            # Intersection with Beslin (2018), Table C.1. Season, not encounter.
+            seen = {k: pooled[k] for k in ("5560", "5562", "6058")}
+            for roster, refs in (("pooled", pooled), ("season", seen)):
+                for mode, radius in enumerate(cutoff):
+                    ds = decisions(np.mean(xs, axis=0), refs, mode)
+                    print(roster, "FU", t, mode, "nearest", choose(ds), "accepted", choose(ds, radius),
+                          "without true", choose({k: v for k, v in ds.items() if k != w}, radius),
+                          "distances", ds)
     means = defaultdict(dict)
     for (unit, w, system), days in samples.items():
         if sum(map(len, days.values())) >= 3:

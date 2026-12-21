@@ -138,7 +138,72 @@ def read(root, name):
         return list(csv.DictReader(f))
 
 
-def recount(root, refs, lines):
+def verify_fives(root, marks, report, data, who, tag, g, start, blocked, limits):
+    # No import from either scorer. Rebuild the two radii from the XML.
+    units = {r["IDN"]: r["Unit"] for r in workbook(root/"Results.xlsx") if "IDN" in r}
+    groups, lib, calibration = defaultdict(lambda: defaultdict(list)), {}, []
+    for d, rec, w, kind, gaps_ in marks.values():
+        if kind == "5R1":
+            groups[w][d].append(vector(gaps_))
+
+    def differences(x, y):
+        return np.array([np.linalg.norm(x[:-1]-y[:-1]), abs(x[-1]-y[-1])])
+
+    for w, days in groups.items():
+        if sum(map(len, days.values())) >= 3:
+            xs = [np.mean(v, axis=0) for v in days.values()]
+            lib[w] = np.mean(xs, axis=0)
+            n = len(xs)
+            if n > 1:
+                calibration.extend(differences(x, lib[w])*n/(n-1) for x in xs)
+    assert (len(lib), len(calibration)) == (12, 31)
+    cut = np.quantile(calibration, .75, method="inverted_cdf", axis=0)
+    meta, kept = defaultdict(list), defaultdict(list)
+    for m in read(root, "codamd.csv"):
+        meta[m["codanum"]].append(m)
+    for i, r in data.items():
+        t = tag[i]
+        if i in blocked or r["Whale"] != "1" or r["guy_coda_type"] != "5R1":
+            continue
+        assert len(g[i]) == 4 and who[t] == r["IDN"] and who[t] not in ("", "0", "9999")
+        if start[i]+sum(g[i]) >= limits.get(t, Decimal("Infinity")):
+            continue
+        rows = meta[r["codaNUM2018"]]
+        if len(rows) == 1:
+            m = rows[0]
+            if (m["whale"] == r["Name"] and m["focal"] == "True" and m["codatype"] == "5R1"
+                    and abs(Decimal(m["Duration"])-sum(g[i])) <= Decimal(".001")):
+                kept[t].append(i)
+    assert len(kept) == 11 and sum(map(len, kept.values())) == 186 and min(map(len, kept.values())) >= 3
+    lines = report.read_text(encoding="utf-8-sig").splitlines()
+    tests = {(int(l[1]), l[3]): l for l in map(str.split, lines) if l and l[0] == "test"}
+    singles = [dict(map(ast.literal_eval, re.findall(r"\(\d+, '[^']+'\)", line)))
+               for line in lines if line.startswith("calls ")]
+    selected, count = set(), 0
+    for t, keys in kept.items():
+        unit, = {data[i]["Unit"] for i in keys}
+        refs = [w for w in lib if units[w] == unit]
+        if len(refs) < 2:
+            continue
+        selected.add(t[:3])
+        count += len(keys)
+        for j in (0, 1):
+            def closest(x, candidates):
+                ds = sorted((differences(x, lib[w])[j], w) for w in candidates)
+                assert len(ds) == 1 or ds[1][0]-ds[0][0] > 1e-12
+                return ds[0][1], ds[0][1] if ds[0][0] <= cut[j] else "unknown"
+
+            x = np.mean([vector(g[i]) for i in keys], axis=0)
+            nearest, name = closest(x, refs)
+            absent = closest(x, [w for w in refs if w != who[t]])[1]
+            line = tests.pop((j, t))
+            assert (who[t], nearest, name, absent) == (line[4], line[6], line[8], line[11])
+            singles.remove({i: closest(vector(g[i]), refs)[1] for i in keys})
+    assert len(selected) == 5 and count == 61 and not tests and not singles
+    print("5R1 verified", cut, "5 dates, 61 calls, both rules and missing-name tests")
+
+
+def recount(root, refs, lines, marks, fives):
     data = dict(enumerate(read(root, "retag.csv"), 2))
     segments = read(root, "sperm-whale-dialogues.csv")
     tag = {i: r["Tag"][2:] for i, r in data.items()}
@@ -164,6 +229,8 @@ def recount(root, refs, lines):
     assert len(disputed) == 109
     blocked = invalid | disputed
     limits = {"106a": 30625, "114b": 23360, "119b": 31590, "061b": 26800, "078a": 35570, "085a": 34230}
+    if fives:
+        verify_fives(root, marks, fives, data, who, tag, g, start, blocked, {**limits, "106b": 32145})
     dev = set(limits) | {"090a"}
     votes, cases = {}, {}
     for t in sorted(dev | {"100b", "133a", "134a"}):
@@ -312,10 +379,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("details", type=Path)
+    parser.add_argument("--fives", type=Path, help="additional output of duet_5r1.py --details")
     args = parser.parse_args()
     lines = args.details.read_text(encoding="utf-8-sig").splitlines()
     pairs = [l for l in lines if l.startswith("pair ")]
     marks = catalogue(args.root)
     refs = paired(marks, "1+1+3", pairs)
     paired(marks, "5R1", pairs)
-    challenges(*recount(args.root, refs, [s.split() for s in lines if s]))
+    challenges(*recount(args.root, refs, [s.split() for s in lines if s], marks, args.fives))
