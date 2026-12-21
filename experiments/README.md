@@ -4229,3 +4229,22 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Disagreeing clocks
+
+[T02 result](../theories/current/divergent-clock.md) · [plan](divergent-clock-plan.md).
+Use the inputs and environment from [the other voice's own timing](#the-other-voices-own-timing).
+No manual steps.
+
+~~~sh
+"$P" -I experiments/divergent_clock.py "$D"
+~~~
+
+The synthetic line comes first: 7 Disagree cases for B with 7 observed vs 0.00.
+On Disagree, expect 2,462 development cases with 271 observed vs 189.405
+expected (ratio 1.431) and 236 later cases with 50 vs 46.311 (1.080).
+Each line gives pool, class, date or `all`, cases, observed delayed starts,
+the same-elapsed expectation and the ratio. The classes add back to
+3,350 and 396 matched cases. `early-overdue`, `early-ahead` and
+`disagree-not-overdue` were added after scoring. Expect 184 vs 147.614
+and 36 vs 33.910 on the last.
