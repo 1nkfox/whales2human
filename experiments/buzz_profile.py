@@ -38,6 +38,7 @@ def locate(table, tx, depth):
         assert np.allclose(np.diff(times), 60)
         # Sample at the release's minute ticks. Never bridge a blank pixel.
         starts = np.arange(int(np.ceil(times[0])), int(np.floor(times[-1]-3240))+1)
+        print('coverage', name, times[0], times[-1], len(times), np.isfinite(d).sum())
         if not starts.size:
             continue
         first = np.searchsorted(times, starts)
@@ -50,6 +51,13 @@ def locate(table, tx, depth):
         for k in np.flatnonzero((ca >= 20) & (cb >= 20)):
             fits.append((np.nanmean(train[k]), name, starts[k], ca[k],
                          np.nanmean(test[k]), cb[k]))
+    for key in sorted(set(f[1] for f in fits)):
+        subset = [r for r in fits if r[1] == key]
+        def pooled(r):
+            return (r[0]*r[3]+r[4]*r[5])/(r[3]+r[5])
+        top = min(subset, key=pooled)
+        print('post hoc', key, 'best early', round(min(subset)[0], 3),
+              'best full', round(pooled(top), 3), top[2])
     best = min(fits)
     a, name, start, _, b, _ = best
     rival = min(r for r in fits if r[1] != name or abs(r[2]-start) > 300)

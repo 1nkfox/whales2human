@@ -70,7 +70,40 @@ def table(path):
     return pd.DataFrame(out)
 
 
+def paired(data):
+    """An exploratory comparison on all eligible rows, including abstentions."""
+    from scipy.sparse import csr_matrix
+    from scipy.sparse.csgraph import maximum_bipartite_matching
+
+    print('witness rows B, row, cue, flag, progress, net, ratio, skew')
+    for r in data[data.y == 1].itertuples():
+        print('witness', r.B, r.b_row, r.cue_row, r.z, r.advance, r.net, r.ratio, r.skew)
+    for who, g in data.groupby('B'):
+        yes, no = g[g.z == 1], g[g.z == 0]
+        graph = np.zeros((len(yes), len(no)), dtype=bool)
+        edges, events, loss = 0, set(), []
+        for i, a in enumerate(yes.itertuples()):
+            for j, b in enumerate(no.itertuples()):
+                if a.last*b.last <= 0 or abs(a.b_row-b.b_row) < 6:
+                    continue
+                edges += 1
+                if a.y == b.y:
+                    continue
+                graph[i, j] = True
+                events.add(a.b_row if a.y else b.b_row)
+                p = .6 if a.ratio < b.ratio and a.skew > b.skew else (
+                    .4 if a.ratio > b.ratio and a.skew < b.skew else .5)
+                q = 1.5*p/(1+.5*p)
+                loss.append((a.y, (a.y-p)**2, (a.y-q)**2))
+                print('edge', who, a.b_row, b.b_row, a.y, p, q)
+        pairs = maximum_bipartite_matching(csr_matrix(graph))
+        print('matched', who, len(g), len(yes), g.y.sum(), yes.y.sum(),
+              edges, len(loss), len(events), int((pairs >= 0).sum()),
+              np.mean(loss, axis=0) if loss else '-')
+
+
 def test(data, cases):
+    paired(data)
     print('missing means', 621-len(data))
     pieces = []
     for day, held in data.groupby('pair'):
