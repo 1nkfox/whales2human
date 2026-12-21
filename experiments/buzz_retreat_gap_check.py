@@ -125,21 +125,35 @@ def check_norway(d):
                         unknown.append(i)
         flex.append(choices)
     assert not check and len(labels) == 128 and len(unknown) == 9
-    assert np.isfinite(err).all() and max(err) < .05
+    assert np.isfinite(err).all() and max(err) < .05 and sum(labels) == 2
     print('PDF max gap difference', max(err), 'strict', sum(labels), 'missing R', len(unknown))
     w = np.array([1/(len(weights)*weights[v['group']]) for v in forecasts])
     p, q, resid = [np.array([float(v[k]) for v in forecasts]) for k in ('p', 'updated_p', 'q')]
     resid = np.array([int(v['mark']) for v in forecasts])-resid
+    # Independent normalization by probabilities of the observed event count.
+    indices_by_day = {k: [j for j, v in enumerate(forecasts) if v['group'] == k] for k in weights}
+    norms = {}
+    for k, ids in indices_by_day.items():
+        def distribution(prob):
+            poly = [1.]
+            for u in prob[ids]:
+                poly = np.convolve(poly, [1-u, u])
+            return np.log(poly)
+        norms[k] = (distribution(q)-distribution(p))/(len(weights)*len(ids))
     for name, base, indices in [
             ('primary', labels, unknown),
             ('allowances', [min(x) for x in flex], [i for i, x in enumerate(flex) if len(x) > 1])]:
-        gains, slopes = [], []
+        gains, slopes, conditional = [], [], []
         for bits in product([0, 1], repeat=len(indices)):
             y = np.array(base)
             y[indices] = bits
             gains.append(w @ np.log(np.where(y, q/p, (1-q)/(1-p))))
             slopes.append(w @ ((y-p)*resid))
+            conditional.append(gains[-1]-sum(norms[k][y[js].sum()]
+                                             for k, js in indices_by_day.items()))
         print(name, len(gains), min(gains), max(gains), max(slopes))
+        print('conditional on count', min(conditional), max(conditional))
+        assert max(gains) < 0 and max(slopes) < 0 and min(conditional) < 0 < max(conditional)
 
 
 def check_dominica(d):
@@ -181,7 +195,9 @@ def check_dominica(d):
                         assert int(v['prior_ok']) == (side*(i-j) < 3)
     assert not census
     rates = totals[:, :, 2]/totals[:, :, 1]
-    print('Dominica, n/R/strict', totals[1, 0], 'all grids', rates.min(), rates.max())
+    print('Dominica, n/R/strict', totals[1, 0], 'all grids', rates.min(), rates.max(),
+          'most strict events', totals[:, :, 2].max())
+    assert list(totals[1, 0]) == [147, 33, 2] and totals[:, :, 2].max() == 12
 
 
 if __name__ == '__main__':

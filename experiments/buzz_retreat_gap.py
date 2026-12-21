@@ -3,6 +3,7 @@ import argparse
 import csv
 import runpy
 from collections import defaultdict
+from itertools import product
 from pathlib import Path
 
 import numpy as np
@@ -25,7 +26,7 @@ def classify(r, g, h):
 
 
 def stats(r, g, h):
-    known = np.isfinite(g)
+    known = np.isfinite(g) & np.isfinite(h)
     return np.array([len(r), r.sum(), known.sum(), (r & known).sum(),
                      (r & (g >= 10)).sum(), (r & (g <= 0)).sum(),
                      (r & (h >= 10)).sum(), (r & (g >= 10) & (h < 10)).sum(),
@@ -80,10 +81,12 @@ def norway(folder):
         row['baseline_A'] = int(sum(
             min(v.tick+600, b1.tick)-max(v.tick, b0.tick)
             for v in bins if v.baseline) == 600)
+
         def gaps(depth):
             if depth is None:
                 return np.nan, np.nan
             return geometry(*depth, b0.depth, b1.depth)
+
         for shift, suffix in [(0, ''), (-3, '_early'), (3, '_late')]:
             values = (two_times(x, y, t+shift, 6.1) for x, y in plots.get(a, []))
             depths = next((v for v in values if v is not None), None)
@@ -104,12 +107,6 @@ def scores(rows):
     by_date = defaultdict(list)
     for row in rows:
         by_date[row['group']].append(row)
-    for day, sample in by_date.items():
-        seen = [v for v in sample if v['strict'] != '']
-        print('observed R and strict by mark', day, [
-            (m, len(g), sum(v['R'] for v in g), sum(v['strict'] for v in g))
-            for m in (1, 0) for g in [[v for v in seen if v['mark'] == m]]])
-
     def loss(v, y):
         p = np.array([v['p'], v['updated']])
         return -np.log(p if y else 1-p)
@@ -117,6 +114,10 @@ def scores(rows):
     covered, bounds = {}, {}
     for day, sample in by_date.items():
         seen = [v for v in sample if v['strict'] != '']
+        for mark in (1, 0):
+            part = [v for v in seen if v['mark'] == mark]
+            print(day, 'mark', mark, 'covered, R, strict', len(part),
+                  sum(v['R'] for v in part), sum(v['strict'] for v in part))
         if seen:
             covered[day] = np.mean([[loss(v, v[k]) for k in ('R', 'strict')]
                                     for v in seen], axis=0).ravel()
@@ -127,6 +128,7 @@ def scores(rows):
             limits.append([min(gains), max(gains)])
         bounds[day] = np.mean(limits, axis=0)
         print('loss and full gain bounds', day, covered.get(day), bounds[day])
+
     for omit in ['none', *sorted(by_date)]:
         def avg(d):
             return np.mean([x for k, x in d.items() if k != omit], axis=0)
@@ -174,6 +176,26 @@ def challenge(rows):
                   'possible count', lower, upper, 'gain bounds, max slope', summary)
 
 
+def given_count(rows):
+    # Coefficient k in the product of (1 + odds_i z) sums all k-subset weights.
+    for perturb in (False, True):
+        bounds = []
+        for day in sorted({v['group'] for v in rows}):
+            sample = [v for v in rows if v['group'] == day]
+            opts = [allowed(v, True, perturb, False) for v in sample]
+            odds = np.array([[v[k]/(1-v[k]) for k in ('p', 'updated')] for v in sample])
+            coeff = np.zeros((1+sum(map(max, opts)), 2))
+            coeff[0] = 1
+            for pair in odds:
+                coeff[1:] += pair*coeff[:-1]
+            saved = []
+            for y in product(*opts):
+                old, new = (np.log(coeff[sum(y)]) - y @ np.log(odds))/len(y)
+                saved.append(old-new)
+            bounds.append((min(saved), max(saved)))
+        print('conditional on count, perturb', perturb, 'bounds', np.mean(bounds, axis=0))
+
+
 def check_plots(rows):
     summarize(rows, 'Norway')
     summarize(rows, 'omit', omit=True)
@@ -182,9 +204,10 @@ def check_plots(rows):
     covered = [v for v in rows if v['strict'] != '']
     both = [v for v in covered if np.isfinite(v['g_minute']) and v['R']]
     print('coarse strict disagreements on common R',
-          sum(v['strict'] != classify(1, v['g_minute'], v['h_minute']) for v in both), len(both))
+          [v['cue'] for v in both if v['strict'] != classify(1, v['g_minute'], v['h_minute'])],
+          'out of', len(both))
     for label, fn in [
-            ('still', lambda v: v['prior'] < 3),
+            ('prior below 3 m', lambda v: v['prior'] < 3),
             ('already', lambda v: v['prior'] >= 3),
             ('prior missing', lambda v: not np.isfinite(v['prior']))]:
         subset = [v for v in covered if fn(v)]
@@ -193,10 +216,12 @@ def check_plots(rows):
     for v in rows:
         if v['R']:
             print('R', v['group'], v['A'], v['cue'], v['B'], v['decision'], v['mark'],
-                  *(round(v[k], 2) for k in ('g', 'h', 'g_early', 'g_late', 'g_minute', 'prior')))
+                  *(round(v[k], 2) for k in ('g', 'h', 'g_early', 'g_late', 'g_minute', 'prior',
+                                              'start_side', 'end_side')))
     print('R with g <= 0 even allowing 5 m each end', sum(v['R'] and v['g'] <= -10 for v in rows))
     scores(rows)
     challenge(rows)
+    given_count(rows)
 
 
 def dominica(folder):

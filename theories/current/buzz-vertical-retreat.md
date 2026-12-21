@@ -4,7 +4,9 @@
 
 @Dmitlaw with OpenAI Codex · [PR #1010](https://github.com/DenisSergeevitch/whales2human/pull/1010) · [T01](dive-intention.md) · [plan before scoring](https://github.com/Dmitlaw/whales2human/blob/7f873f856b2bb5477927cd25e264b9919d9b6648/experiments/buzz-vertical-retreat-plan.md) · [replay](../../experiments/README.md#feeding-buzzes-and-vertical-retreat)
 
-Two follow-up checks narrow the interpretation. Only five local timing groups vary in both the cue and B's next move. After checking B's last seconds on enlarged depth plots, only two of those groups still offer a comparison free of detected early motion. Both come from one pair. [Independent dates off Dominica and in the Gulf of Mexico](#can-another-population-test-the-forecast) allow a direct movement check and two exploratory figure tests.
+Follow-up checks narrow the interpretation. Only five local timing groups vary in both the cue and B's next move. After checking B's last seconds on enlarged depth plots, only two of those groups still offer a comparison free of detected early motion. Both come from one pair. [Independent dates off Dominica and in the Gulf of Mexico](#can-another-population-test-the-forecast) allow a direct movement check and two exploratory figure tests.
+
+**A retreat can coincide with a shrinking gap.** [Following both depth traces](#did-the-whales-actually-separate-in-depth) found no increase in vertical separation in 13 of 33 Dominica retreats and 4 of 12 covered Norwegian retreats. The distinction matters for interpreting movement. The original prediction and score are unchanged.
 
 ## What we forecast
 
@@ -155,6 +157,54 @@ Use the original 118 training minutes and the same forecast with visible symbols
 | Stricter outline (36 of 37 pixels) | −.003825 | −.001017 |
 
 The small gain on the whole chart changes sign in every challenge. Each figure represents one encounter. Recounting pressure by integer sample indices confirmed all 147 decisions, the early flags, 686 requested windows and 73 grids. A caller-first join and gradient-descent refit on the same figure readings agreed within 4.56 × 10⁻¹¹ on probabilities. These checks verify calculations. Exact transfer of the acoustic rule still needs onset and negative coverage labels on both clocks.
+
+## Did the whales actually separate in depth?
+
+**A movement away from A's earlier depth can coincide with a shrinking gap.** After a marked start on 259b (row 43997), 259a travelled **39.2 m** in the predicted direction (43698–43699). Over the same minute 259b moved about **89.9 m** that way. The estimated vertical gap fell from **55.8 to 5.1 m**. The estimated depth order was the same at both boundaries. This example survives moving A's clock by ±3 s and allowing ±5 m at each A endpoint. There is no enlarged 259a panel for the prior-motion check.
+
+[Plan before comparing gaps](https://github.com/Dmitlaw/whales2human/blob/9fd61e6b1f25217d533d3d3d1ce493dc8dd857c6/experiments/buzz-retreat-gap-plan.md) · [later challenges](../../experiments/buzz-retreat-gap-plan.md#challenge-after-the-first-calculation) · [replay](../../experiments/README.md#t-1010-simultaneous-depth-gaps). This exploratory audit reuses the original cases. [#1038](https://github.com/DenisSergeevitch/whales2human/pull/1038) also tests B's directional movement. Here we ask what B's movement means when **both** depths can change.
+
+### Hold B still
+
+Call the original retreat **R**. Let 0 and 1 denote the forecast and 60 s later. Compare the observed vertical gap change with the change obtained by holding B at its starting depth while leaving A's observed motion alone.
+
+- Observed change *g* = |B₁ − A₁| − |B₀ − A₀|.
+- Change with B stationary *h* = |B₀ − A₁| − |B₀ − A₀|.
+- A **strict event** requires R, *g* ≥10 m and *h* <10 m. B's movement is needed to cross the 10 m threshold given A's observed endpoints. This is a geometric check. It makes no claim about how A would behave if B actually stayed still.
+
+Among retreats, how often does this stricter description hold? The last four columns use only covered R. "Wider" counts increases ≥10 m. "No increase" counts *g* ≤0. Increases between 0 and 10 m fall in neither column. "B fixed" counts *h* ≥10 m even when the observed gap did not widen.
+
+| Date or group | All decisions | R | Covered R | Wider | No increase | B fixed | Strict |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Dominica 119 | 54 | 7 | 7 | 4 | 1 | 3 | 1 |
+| 078 | 24 | 6 | 6 | 2 | 4 | 2 | 0 |
+| 090 | 33 | 11 | 11 | 5 | 3 | 5 | 1 |
+| 091 | 29 | 6 | 6 | 3 | 2 | 4 | 0 |
+| 133 | 7 | 3 | 3 | 0 | 3 | 1 | 0 |
+| **Dominica** | **147** | **33** | **33** | **14** | **13** | **15** | **2** |
+| Norway 241 | 65 | 14 | 8 | 4 | 2 | 5 | 1 |
+| 245 | 19 | 2 | 1 | 0 | 1 | 0 | 0 |
+| 255 | 31 | 1 | 1 | 1 | 0 | 1 | 0 |
+| 259 | 13 | 4 | 2 | 1 | 1 | 0 | 1 |
+| **Norway** | **128** | **21** | **12** | **6** | **4** | **6** | **2** |
+
+**Dominica.** Use [S06 pressure](../../SOURCES.md#s06-depth-and-posture) on the [S19A alignment](#five-paired-dates-off-dominica). The gap also widened in 41/114 decisions without R. Of the 14 retreats with widening, 12 would still clear 10 m holding B fixed. The two exceptions were 119a → b at 22260 s and 090a → b at 2640 s on the first tag. Both required extrapolating the clock offset and both had ≥3 m early outward motion. Among the 37 decisions bracketed by shared codas, 10 were R, five had no gap increase and **none** met the strict definition. At 133a second 9720 the gap shrank by 77.0 m despite R on 133b.
+
+Omitting any date leaves 1–2 strict events among 22–30 retreats. Rebuilding the five-date census for all 60 minute origins and three second-tag shifts (−1, 0, +1 s) gives **5.9–39.3%** strict among R. No grid reaches a majority. The 180 dependent readings yield **at most 12 strict events**. Even complete acoustic review cannot reach the original 20-event minimum for this stricter target on these grids. The original 33 retreats remain available for the original question pending verified sound labels.
+
+**Norway.** Keep B's [S160W](../../SOURCES.md#s160w-norway-2019-paired-tags) minute readings. Interpolate A's [validated S300F depth trace](#was-b-already-moving) at both B boundaries, using bracketing vertices ≤6.1 s apart within one enlargement. These later depths define outcomes only. Checking A here covers **84/128**, distinct from the 85 with B's prior motion. Of 72 covered decisions without R, 47 widened. On 241b row 29260 → 241a row 27924, B moved 65.2 m outward, the gap grew 29.1 m and holding B fixed would shrink it 36.2 m. The second strict case is 259b row 43939 → 259a row 43640. Both follow marks (2/34 vs 0/50 strict). Only the first has B's prior motion covered. Replacing the plots with linear interpolation between A's minute readings changes strict status on 2/12 covered R (cue rows 29202 and 43939). No missing case is filled from these estimates.
+
+### What changes in the forecast comparison?
+
+Keep both probabilities learned for the original outcome. On the same 84 covered decisions their equal-date log losses are .504549 → .500544 for R and **.299711 → .311198** for the strict outcome. Compare within each outcome only. Both models retain their original training target.
+
+**Missing outcomes.** Only nine uncovered R can change the strict labels among all 128. Even making all nine strict gives just 11/21, so the majority question remains open in Norway. For binary log loss the saving is affine in the outcome. Set each unknown in turn to whichever value helps the update most, or least. Across all **512** assignments, equal-date saving ranges from **−.014030 to −.004764 nats**. Even after omitting any one date the upper bound stays below zero (largest −.001436). These bounds describe uncertainty about labels on a fixed sample.
+
+**Measurement challenge.** Shift A by −3, 0 and +3 s. At each shift, ±5 m per A endpoint allows up to ±10 m change in either *g* or *h*. Keep a label only if all three readings and these conservative ranges certify it. This leaves 12 uncertain R. Across the resulting 4,096 assignments saving is **−.019498 to −.003014**. The largest possible slope at weight zero, the equal-date average of (outcome − history probability) × (mark − expected mark), is −.001666. By [concavity](#could-timing-or-a-smaller-weight-rescue-it), **no positive common weight helps the fixed probabilities** under these allowances. Every R has A in baseline during the follow-up. Dropping the stationary-B condition still gives negative saving at the original weight (upper bound −.002070 with allowances), but the slope can be positive. The allowances are sensitivity choices, with no guarantee of physical accuracy.
+
+**Does the update at least put the events in the right minutes?** Both forecasts may overpredict a rarer outcome. In a [post hoc check](https://github.com/Dmitlaw/whales2human/blob/4b12c1f4cb931e34cec251751ad25906a2112cbb/experiments/buzz-retreat-gap-plan.md#can-an-incorrect-event-rate-explain-the-negative-score), condition on each date's strict event count. Give every possible subset of that size weight proportional to the product of its forecast odds. A common shift of all log odds on a date cancels. Divide the negative log probability of the observed subset by that date's decisions, then average the dates. Zero-event dates contribute zero. Conditional saving ranges from **−.002269 to +.006778** across the 512 completions and −.005332 to +.007949 with allowances. Which minutes carry information remains unresolved. This diagnostic uses the count after the fact. Repeated minutes and directions share the same encounters. We make no significance claim.
+
+A second calculation read the raw PDF drawing commands (gap differences below .004 m between readers), indexed the pressure files by integer sample number and enumerated the missing labels with a separate probability normalization. Agreement checks the arithmetic. Neither record establishes horizontal separation, receipt of a buzz or an evasive response.
 
 ## What a new encounter needs
 
