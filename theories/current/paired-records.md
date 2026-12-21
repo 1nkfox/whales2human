@@ -1,9 +1,14 @@
 # T-39 · Which records could test a five-second turn?
 
-**No new scoreable encounter was established.** The most useful lead is
-a pair of males instrumented off Kaikōura on 2 March 2013. The field report and inventory
-point to two deployments. They cannot reconstruct the
-fourth arrival and continuous orientation of the other whale.
+**The same dive number can point to incompatible measurements.** On
+four of six Azores deployment dates, at least one 30-second mean exceeds
+the assigned maximum. This occurs in [12 of 56 comparisons](#a-shared-number-fails-a-physical-check).
+A depth-only match also picks the wrong date for 7 June.
+
+**No new encounter could be scored.** Two males carried tags off Kaikōura
+on 2 March 2013. Their overlapping attachment times do not establish when
+a fourth click from one reached the other. The inspected public table
+also lacks continuous body orientation.
 
 [Plan](../../experiments/paired-records/plan.md) · [Commands](../../experiments/paired-records/) · [Source credits](../../SOURCES.md#s-pair-records-deployment-inventories)
 
