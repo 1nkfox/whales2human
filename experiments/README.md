@@ -4229,3 +4229,63 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## One-second joins
+
+[T-1000](../theories/failed/join-pulse.md) · [plan](join-pulse-plan.md)
+· [changes and post hoc tests](join-pulse-checks.md).
+From the repo root with Python 3.12, use a new external directory.
+For the timing results alone the standard library suffices. The
+calibration bounds and the stereo check use the packages below.
+
+```sh
+D="$HOME/whales2human-join-1000"
+mkdir -p "$D/S07"
+base=https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction
+rev=aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93
+curl -fLsS --retry 3 "$base/$rev/dataset/dswp-2014-2016-retagged-maor-2025.csv" -o "$D/retag.csv"
+wav=https://huggingface.co/datasets/orrp/DSWP/resolve/a2e5d6dd02fc60343e1288c33314e14e8b7aa5be
+for n in 1225 1253 1339 1351
+do
+  curl -fLsS --retry 3 "$wav/$n.wav" -o "$D/S07/$n.wav" || break
+done
+python3 -m venv "$D/venv"
+"$D/venv/bin/python" -m pip install numpy==2.3.5 scipy==1.16.3
+"$D/venv/bin/python" -I experiments/join_pulse.py "$D" --calibrate --cases > "$D/joins.txt"
+"$D/venv/bin/python" -I experiments/join_audio.py "$D"
+```
+
+Both scripts verify SHA-256 before reading. No hand labels to add.
+[Assayag et al., S19A](../SOURCES.md#s19a-retagged-deployment)
+supply the annotated calls. [Paradise et al., S07](../SOURCES.md#s07-wham-clips)
+supply the stereo excerpts. The Dominica Sperm Whale Project collected
+the recordings. Do not commit the inputs or case listings.
+
+- [Timing](join_pulse.py) first tests a two-pause example and the window
+  edges. Expect 1,240 returns, 203 joins vs 150.93283, gain +.0021752
+  nats per return with equal date weights. Later expect 301, 46 vs
+  26.92993, gain +.0393556. The minimum gains allowing 15 ms conflicts
+  are +.0017559 and +.0354859. Use `--panel dev` or `--panel later`
+  for separate scores. Calibration always estimates the factor on
+  development only. Every `case` line gives tag, prior and next CSV line
+  (header = 1), both pauses and nearest A mark distance in ms, cue,
+  cued and total pauses at risk and gain. Negative gains are misses.
+- [Stereo](join_audio.py) follows the inferred clip join in
+  [#914](https://github.com/DenisSergeevitch/whales2human/pull/914).
+  Order lines 2–219 by recording in order of appearance, then numeric
+  role and line. Map onto clips 1204–1422 skipping 1390. Check only
+  the four named files against the half-second padding on each side.
+  The second crop starts 373 or 30,913 stereo frames into the first.
+  Expect 46/48 detected mixtures and an A-like pulse for line 43,
+  then 0/10 and abstention for 141. See the [decision record](join-pulse-checks.md)
+  for peak matching and the channel prediction check.
+
+For the post hoc calibration bound put β = log multiplier. Each event
+contributes `cue × β − log(1 − p + p × exp(β))`, with p the cued fraction
+at that elapsed time. Its second derivative is −q(1−q), where q is the
+fraction after reweighting. Hence the absolute curvature of every
+fixed-assignment mean is at most 1/4. Between grid points 0.002 apart
+the gain can exceed the better endpoint by at most 0.002²/32. This
+applies to the maximizing assignment too, even if a different choice
+wins at an endpoint. The summed maximum slope at β = 8 is negative
+for both screens, so no fixed assignment improves further.
