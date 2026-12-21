@@ -25,13 +25,14 @@ ECHO_LAG = 1.0  # an echo-like copy starts within 1 s after a wearer coda
 ECHO_GAP = .002 # and repeats all of its gaps within 2 ms
 
 # Development dates from experiments/README.md. The later six were opened for
-# F04; tag numbers equal the day of year on all seven documented dates.
+# F04. Their dates come from the Date field of the S19A retagged table
+# (corrected in review: sw115, sw133 and sw134 are 2016, not 2015).
 DAY = {
     "sw106": "2014-04-16", "sw114": "2014-04-24", "sw119": "2014-04-29",
     "sw061": "2015-03-02", "sw078": "2015-03-19", "sw085": "2015-03-26",
     "sw090": "2015-03-31",
     "sw091": "2015-04-01", "sw097": "2015-04-07", "sw100": "2015-04-10",
-    "sw115": "2015-04-25", "sw133": "2015-05-13", "sw134": "2015-05-14",
+    "sw115": "2016-04-24", "sw133": "2016-05-12", "sw134": "2016-05-13",
 }
 # One view per date, the tag with the most eligible targets (counted from
 # timing and roles only, before any relation between whales was computed).
@@ -67,8 +68,31 @@ def is_echo(c, wearer):
                and all(abs(a - b) < ECHO_GAP for a, b in zip(v.gaps, c.gaps)) for v in wearer)
 
 
-def opportunities(files, tag):
-    """Return paired targets, abstentions, echo exclusions and unpaired sets."""
+def disputed_rows(files):
+    """Wearer codas that another tag on the same date also credits to its wearer.
+
+    Added in review. Same click count and every gap within 2 ms, on any clock.
+    Both rows of a match are flagged, because either credit may be wrong.
+    """
+    by_day = defaultdict(list)
+    for name, codas in files.items():
+        if name[:5] in DAY:
+            by_day[name[:5]] += [(name[:6], c) for c in codas if c.role == "1"]
+    out = set()
+    for items in by_day.values():
+        for i, (tag, c) in enumerate(items):
+            for tag2, d in items[i + 1:]:
+                if tag != tag2 and c.n == d.n and all(abs(a - b) < ECHO_GAP for a, b in zip(c.gaps, d.gaps)):
+                    out.update((c.row, d.row))
+    return out
+
+
+def opportunities(files, tag, disputed=frozenset()):
+    """Return paired targets, abstentions, echo exclusions and unpaired sets.
+
+    With `disputed`, a window abstains if w⁻, w or w⁺ carries a disputed credit.
+    The frozen run passes none.
+    """
     paired, forward, mirror = [], [], []
     abstain, echoes = Counter(), 0
     date = DAY[tag[:5]]
@@ -89,13 +113,16 @@ def opportunities(files, tag):
                 forward.append(dict(base, wm=wm, h=h))
             if u:
                 mirror.append(dict(base, wp=wp, u=u))
-            reason = ("no previous" if not wm else "no next" if not wp else "no heard" if not h
-                      else "no unheard" if not u else "different roles" if h.role != u.role else None)
+            reason = ("no previous" if not wm else "no next" if not wp
+                      else "disputed wearer" if {wm.row, w.row, wp.row} & disputed
+                      else "no heard" if not h else "no unheard" if not u
+                      else "different roles" if h.role != u.role else None)
             if reason:
                 abstain[reason] += 1
                 continue
             # Screening history: the wearer's coda before w⁻ and h's role in between.
             wmm = W[i - 2] if i > 1 and wm.on - W[i - 2].on <= WINDOW else None
+            wmm = None if wmm and wmm.row in disputed else wmm
             Hm = [c for c in O if wmm and c.role == h.role and c.on > wmm.on and c.end < wm.on]
             hm = max(Hm, key=lambda c: (c.end, c.row)) if Hm else None
             paired.append(dict(base, wm=wm, h=h, wp=wp, u=u, wmm=wmm, hm=hm))
@@ -274,6 +301,61 @@ def challenge(targets, k, err, later, kl, el, views):
           f"share the later type, {sum(t['w'].n == t['wp'].n for t in mr)} share w⁺")
 
 
+def corrected(files, draws):
+    """Review correction (2026-12-21). Screen disputed wearer credits, then refit.
+
+    Printed beside the frozen result, which it does not replace.
+    """
+    disputed = disputed_rows(files)
+    print("\nReview correction, after the frozen result: drop any window whose previous, target or next "
+          "wearer coda is also credited to the wearer of another tag that day")
+    views = {tag: opportunities(files, tag, disputed) for tag in PRIMARY + LATER}
+    for tag in PRIMARY + LATER:
+        flagged = sum(c.row in disputed for f in files if f.startswith(tag) for c in files[f])
+        paired, abstain = views[tag][:2]
+        print(f"  {tag} {DAY[tag[:5]]} disputed wearer codas {flagged:3d} | eligible {len(paired):3d} "
+              f"| windows dropped as disputed {abstain['disputed wearer']}")
+    targets = [t for tag in PRIMARY for t in views[tag][0]]
+    later = [t for tag in LATER for t in views[tag][0]]
+    err = lodo(targets, ["B", "H", "B'", "U'"])
+    gain, k = summary("  Screened development", targets, err)
+    hits, total = sign_flip_tail(targets, k)
+    rot = rotation_tail(targets, err, draws) if draws else float("nan")
+    print(f"  Date sign-flip tail for Δ: {hits}/{total} = {hits/total:.4f}; rotation tail for G: {rot:.3f}; "
+          f"codas with k > 0: {sum(v > 0 for v in k)}, k < 0: {sum(v < 0 for v in k)}")
+    dg, dk = by_date(targets, gain), by_date(targets, k)
+    drops = []
+    for d in dg:
+        rest = [t for t in targets if t["date"] != d]
+        g2, k2 = contrasts(rest, lodo(rest, ["B", "H", "B'", "U'"]))
+        drops.append(fmean(k2))
+        print(f"  {d}  n {len(dg[d]):3d}  G {fmean(dg[d]):+.5f}  Δ {fmean(dk[d]):+.5f}"
+              f"  | without: G {fmean(g2):+.5f}  Δ {fmean(k2):+.5f}")
+    keep = [t for t in targets if t["w"].row != 3419]
+    if len(keep) < len(targets):
+        g3, k3 = contrasts(keep, lodo(keep, ["B", "H", "B'", "U'"]))
+        h3, n3 = sign_flip_tail(keep, k3)
+        print(f"  Without the target in row 3419, refitted: G {fmean(g3):+.5f}, Δ {fmean(k3):+.5f}, sign-flip {h3}/{n3}")
+    G, D = fmean(gain), fmean(k)
+    coverage = sum(len(v) >= 5 for v in dk.values())
+    verdict = ("not evaluated, because --draws 0 skips the rotation test" if not draws else
+               "coverage gap" if coverage < 3 else
+               "H1 supported" if D > 0 and hits / total <= .05 and all(x > 0 for x in drops) and G > 0 and rot <= .05
+               else "H1 fails in this sample" if D <= 0 or G <= 0 else "inconclusive")
+    print(f"  Frozen rule applied to the screened sample: {verdict}. Dates with at least five targets: {coverage}.")
+    same = [t for t in targets if len({t[c].n for c in ("wm", "h", "w", "u", "wp")}) == 1]
+    if len({t["date"] for t in same}) > 1:
+        summary("  Same click count throughout", same)
+    el = frozen(targets, later, ["B", "H", "B'", "U'"])
+    gl, kl = summary("  Reused dates, models fitted on the screened development set", later, el)
+    hl, nl = sign_flip_tail(later, kl)
+    top = max(range(len(kl)), key=lambda i: kl[i])
+    rest = [v for i, v in enumerate(kl) if i != top]
+    print(f"     sign-flip {hl}/{nl}; largest contribution row {later[top]['w'].row} ({later[top]['tag']}) "
+          f"k {kl[top]:+.4f} of {sum(kl):+.4f}; without it Δ {fmean(rest):+.5f}")
+    return disputed
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("dialogues", type=Path, help="S01 sperm-whale-dialogues.csv")
@@ -371,6 +453,8 @@ def main():
     for d, v in by_date(later, kl).items():
         print(f"     {d}  n {len(v):3d}  G {fmean(by_date(later, gl)[d]):+.5f}  Δ {fmean(v):+.5f}")
 
+    disputed = corrected(files, args.draws)
+
     if args.challenge:
         challenge(targets, k, err, later, kl, el, views)
 
@@ -383,11 +467,12 @@ def main():
         with args.targets_csv.open("w", newline="") as out:
             wr = csv.writer(out, lineterminator="\n")
             wr.writerow(["set", "date", "tag", "row_prev", "row_heard", "row_target",
-                         "row_unheard", "row_next", "same_clicks"])
+                         "row_unheard", "row_next", "same_clicks", "disputed_wearer"])
             for label, group in (("development", targets), ("reused", later)):
                 for t in group:
                     wr.writerow([label, t["date"], t["tag"], *(t[c].row for c in ("wm", "h", "w", "u", "wp")),
-                                 int(len({t[c].n for c in ("wm", "h", "w", "u", "wp")}) == 1)])
+                                 int(len({t[c].n for c in ("wm", "h", "w", "u", "wp")}) == 1),
+                                 int(bool({t[c].row for c in ("wm", "w", "wp")} & disputed))])
 
 
 if __name__ == "__main__":
