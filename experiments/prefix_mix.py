@@ -38,8 +38,11 @@ def read(path):
     if sha256(path.read_bytes()).hexdigest() != PIN:
         raise ValueError('Unexpected S03 SHA-256')
     with path.open(encoding='utf-8-sig', newline='') as handle:
+        mismatches = total = 0
         for line, r in enumerate(csv.DictReader(handle), 2):
             seq = r['autovpkcodastr']
+            total += 1
+            mismatches += ((r['autovbycoda'] == '?') != (len(set(seq)) > 1))
             raw = [r[f'ICI{j}'] for j in range(1, 26)]
             gaps = tuple(float(x) for x in raw if x)
             if len(gaps)+1 != len(seq):
@@ -49,6 +52,7 @@ def read(path):
                 print('exclude', line)
                 continue
             yield Coda(line, r['date'], seq, gaps, r['autovbycoda'] == '?')
+        print('input rows, classification mismatches', total, mismatches)
 
 
 def design(data):
@@ -202,6 +206,11 @@ def main():
         print('later')
         panel(dev, later, args.details)
         diagnose(later)
+        # Pooled descriptive arithmetic only, after both scores are fixed.
+        print('all scored, pooled')
+        counts, _, diff = where(data)
+        print('first change by3 4-5 6+ never, short and long', counts.tolist())
+        print('difference components', fmt(diff), 'full', fmt([diff.sum()]))
     selected = dev+later if args.later else dev
     keys = Counter((r.gaps, r.seq) for r in selected)
     print('repeated vectors', sum(n-1 for n in keys.values()))
