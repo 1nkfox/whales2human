@@ -143,3 +143,10 @@ got .001131285. They agree on both May gains, +.001892332 and
   a single dominant training day accounts for the result by omitting
   each training day and refitting both primary models. These are
   descriptive checks on the same data. None can rescue the prediction.
+
+The original rotation can create impossible flags in a band with
+zero clicks. Before further scoring, add a comparison keeping latest
+focal REC **and** both capped nonfocal click counts fixed. Average
+the same nonzero rotations in these smaller groups. Count ticks in
+mixed groups where the flag can actually change. This is a diagnostic
+of the fitted timing term, not an exchangeability claim.
