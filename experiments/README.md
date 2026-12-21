@@ -4248,6 +4248,7 @@ python3 -I experiments/pair_voice.py "$D"
 python3 -I experiments/pair_voice.py "$D" --details
 python3 -I experiments/pair_voice.py "$D" --checks
 python3 -I experiments/pair_voice_check.py "$D"
+python3 -I experiments/pair_voice_neighbours.py "$D"
 ~~~
 
 Expect 2,719 S01 rows with a coda IPI (19 with fewer than three valid click
@@ -4287,3 +4288,20 @@ revision](pair-voice-plan.md#revision-after-review-2026-12-21-747)). No pair
 reaches that branch, so the default output and its SHA-256 are unchanged.
 The second implementation does not run the bootstrap and prints the
 inconclusive label where the old one-voice condition would hold.
+
+[pair_voice_neighbours.py](pair_voice_neighbours.py) is the post hoc
+neighbour control added after
+[#768](https://github.com/DenisSergeevitch/whales2human/pull/768) ([plan
+note](pair-voice-plan.md#neighbour-control-after-768-2026-12-21-before-running-it)).
+It imports `pair_range.py` and `pair_voice.py` unchanged and leaves their
+outputs as they were. Each valid link keeps its credit, and its link IPI is
+replaced by those of the other links in its T-297 bout. On 090a–090b expect
+`pooled 51/68 vs 50.33, gain +1.0 points`, 4 informative links (`2/4 vs
+1.33`), within-bout permutation p 0.74521, two-voice conditions met in
+100.00% of draws, and `decision by the plan note: bout-level only (too few
+informative links)`. On 091a–091b expect `pooled 43/48 vs 24.53, gain +38.5
+points`, adjacent links 26.00, p 0.00005, 0.06% of draws, and `decision by
+the plan note: coda-specific`. 119a–119b is descriptive (19/22 vs 19.13).
+The output has 56 lines and SHA-256
+`21f730de12a2a1ab8f9492f60c61c006860620e87321b20ba1da176d59ae077e` on our
+run.
