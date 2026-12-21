@@ -1,0 +1,50 @@
+# T-642 decision log
+
+[Plan](expected-turn-plan.md) at 5bb27efb · [scorer](expected_turn.py)
+at 0d6f0daf · [PR #642](https://github.com/DenisSergeevitch/whales2human/pull/642)
+
+## After development, before later dates
+
+The independent implementation finished its development run first. Its
+author had the plan and indexing conventions but no primary source code.
+It used quaternions and a separate regression calculation. Its totals
+arrived while I was finishing the reporting and rotation code. The first
+primary run agreed on all 780 slot keys, outcomes and forecasts to 1e−9.
+I also checked synthetic constant rotation, decision indices, band edges,
+ambiguous entries and a competitor just after the decision.
+
+- S19A + S06, 430 marked / 780. Date-mean squared error .193875429
+  to .190232585 (1.879% saving), repeat .306630535. Coefficient −.089965
+  per mark. One of 999 rotations did as well. Earlier outcome .223717043
+  to .223992205. Omitting 061b saved 1.820% but omitting 106a left
+  only 0.341%. No threshold or primary model changes.
+- The independent recount flagged an asymmetry at excerpt edges. On 42
+  of 350 unmarked slots but only 17 of 430 marked ones there was no later
+  start in the REC after decision. Movement can be observed after the
+  annotations run out. Some annotations also enter several forecasts.
+
+### Extra challenges chosen now
+
+These are post hoc on development. Run the same checks on the later panel.
+Do not promote a subset or a different model to the primary verdict.
+
+1. Re-score fixed predictions where any role starts later in the REC
+   within 10 s of decision. Separately require another start by the same
+   role in that interval. Both filters use the future. They probe loss of
+   annotation and ending a run and cannot be deployed or certify coverage.
+2. Keep the earliest decisions with no reused anchor or return line,
+   without refitting. Also check excluding slots with any anchor or
+   return flagged as pulse-near the wearer, and drop the smallest date's
+   single most influential slot. Pulse labels use the first three clicks
+   retrospectively as in [T-336](three-click-pitch-plan.md).
+3. Refit with richer context in both forecasts. Add counts of wearer
+   and other non-target starts in the band, prior starts of the target
+   role in that REC within 20 s before the band, time since the first
+   mark in that REC capped at 60 s, and the previous same-role interval
+   before u (capped at 20 s, use 20 when missing) and its absolute
+   difference from v − u. This lets ordinary bout progression and
+   concurrent activity explain both continued calling and slower turns.
+4. Check the known-at-decision constraint more strictly. Require at least
+   three clicks already marked for every positive return (drop the
+   uncertain cases, never turn them into zeros). Report losses without
+   refitting. A label could still depend on later annotation.
