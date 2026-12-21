@@ -1,8 +1,11 @@
 """Trace #539 D2 and test support with #297 directed links. See companion-links-plan.md."""
 import argparse
 from collections import Counter, defaultdict
+import csv
 from datetime import date, timedelta
+from decimal import Decimal
 import hashlib
+from itertools import accumulate, combinations, product, takewhile
 from pathlib import Path
 from statistics import mean
 import sys
@@ -103,10 +106,12 @@ def h8(context, traces):
     return best
 
 
-def directed(rows, shift):
-    pairs, _, marks = pr.link(rows)
+def directed(rows, pairs, marks, shift):
     windows = {}
-    for key, (anchor, _, _) in pairs.items():
+    for key, (anchor, original, _) in pairs.items():
+        if not shift:
+            windows[key] = (anchor, original, 0)
+            continue
         # Rebuild eligible windows around the original mode for the two decoys.
         a, b = key
         left = [x for x in rows if x['tag'] == a and x['n'] >= 3 and min(x['gaps']) > 0]
@@ -120,11 +125,12 @@ def directed(rows, shift):
            for group in links.values() for l in group]
     count = Counter(i for pair in ids for i in pair)
     print('shift', shift, 'directed', len(ids), 'reused rows', sum(n > 1 for n in count.values()))
-    return pairs, ids, {a: b for a, b in ids if count[a] == count[b] == 1}
+    return ids, {a: b for a, b in ids if count[a] == count[b] == 1}
 
 
 def d2(context, rows, traces, pairs, ids, full):
     seen, states = set(), Counter()
+    lines = set()
     date_ok = supported = 0
     for w, o in context:
         if o['row'] in seen:
@@ -147,6 +153,7 @@ def d2(context, rows, traces, pairs, ids, full):
             key = tuple(sorted((a, b)))
             anchor = pairs[key][0]*(1 if a < b else -1) if key in pairs else None
             for c in candidates:
+                lines.update((o['row'], c['row']))
                 print('D2', 'date' if full else 'original', w['row'], st, own, int(regular(o)),
                       'B-A', c['t']-o['t'], 'anchor', anchor)
                 for x in (o, c):
@@ -154,6 +161,83 @@ def d2(context, rows, traces, pairs, ids, full):
             break
     print('D2', 'date' if full else 'original', len(seen), 'same date', date_ok,
           'directed', supported, 'cells', dict(states))
+    return lines
+
+
+def calendar(root, index, traces, lines):
+    """Check dates via the #297 crosswalk without silently resolving ambiguous keys."""
+    keys, dates, timing = defaultdict(set), defaultdict(set), defaultdict(list)
+    path = root/'S19A/roles.csv'
+    if not path.exists():
+        path = root/'S19A/dswp-2014-2016-retagged-maor-2025.csv'
+    if hashlib.sha256(path.read_bytes()).hexdigest() != pr.HASHES['S19A/dswp-2014-2016-retagged-maor-2025.csv']:
+        raise ValueError(path)
+    with path.open(encoding='utf-8-sig', newline='') as f:
+        for r in csv.DictReader(f):
+            keys[r['REC'], round(float(r['TsTo']), 3), int(r['nClicks'])].add(r['codaNUM2018'])
+            timing[r['Tag'], Decimal(r['TsTo']), int(r['nClicks'])].append(r)
+    with pr.checked(root, 'S01/DominicaCodas.csv').open(encoding='utf-8-sig', newline='') as f:
+        for r in csv.DictReader(f):
+            dates[r['codaNUM2018']].add(r['Date'].replace('/', '-'))
+    with pr.checked(root, 'S01/sperm-whale-dialogues.csv').open(newline='') as f:
+        source = {i: r for i, r in enumerate(csv.DictReader(f), 2) if i in lines}
+    for i in sorted(lines):
+        r = index[i]
+        ids = keys[r['rec'], round(r['t'], 3), r['n']]
+        values = dates[next(iter(ids))] if len(ids) == 1 else set()
+        day = traces[r['tag']][0].strftime('%d-%m-%Y')
+        print('calendar', i, day, sorted(values), 'abstain' if len(values) != 1 else day in values)
+        if len(values) != 1:
+            # Post hoc metadata diagnostic only. Preserve the strict-key abstention.
+            s = source[i]
+            options = timing['sw'+r['tag'], Decimal(s['TsTo']), r['n']]
+            exact = [c['codaNUM2018'] for c in options if all(
+                Decimal(s[f'ICI{k}']) == Decimal(c[f'ICI{k}']) for k in range(1, r['n']))]
+            print('post hoc', i, 'options', len(options), 'exact', exact,
+                  sorted(dates[exact[0]]) if len(exact) == 1 else 'abstain')
+
+
+def prefixes(root):
+    """Reconstruct the #513 match using only the first four marks per row."""
+    tags, times, gaps, bad = defaultdict(list), {}, {}, set()
+    tol = Decimal('.002')
+    with pr.checked(root, 'S01/sperm-whale-dialogues.csv').open(newline='') as f:
+        for i, r in enumerate(csv.DictReader(f), 2):
+            tags[r['REC'][2:6]].append(i)
+            times[i] = Decimal(r['TsTo'])
+            gaps[i] = tuple(takewhile(lambda x: x > 0, (Decimal(r[f'ICI{j}']) for j in (1, 2, 3))))
+    for rows in tags.values():
+        marks = sorted((t, i) for i in rows for t in accumulate(gaps[i], initial=times[i]))
+        for k, (t, i) in enumerate(marks):
+            for j in range(k+1, len(marks)):
+                u, other = marks[j]
+                if u-t > tol:
+                    break
+                if i != other:
+                    bad.update((i, other))
+
+    def unique(links):
+        count = Counter(i for pair in links for i in pair)
+        return [(i, j) for i, j in links if count[i] == count[j] == 1]
+
+    pool = []
+    for a, b in combinations(sorted(tags), 2):
+        if a[:3] != b[:3]:
+            continue
+        candidates = [(i, j) for i, j in product(tags[a], tags[b])
+                      if len(gaps[i]) == len(gaps[j]) == 3 and
+                      all(abs(u-v) < tol for u, v in zip(gaps[i], gaps[j]))]
+        votes = Counter(round(times[j]-times[i]) for i, j in candidates).most_common(2)
+        if not votes or votes[0][1] < 5 or len(votes) == 2 and votes[0][1] == votes[1][1]:
+            continue
+        window = [(i, j) for i, j in candidates if abs(times[j]-times[i]-votes[0][0]) <= Decimal('1.5')]
+        pool.extend((i, j) for i, j in unique(window) if i not in bad and j not in bad)
+    locked = sorted(unique(pool))
+    digest = hashlib.sha256(''.join(f'{i}/{j}\n' for i, j in locked).encode()).hexdigest()
+    if digest != 'aa0c29073e0c9b87f5cc99d099703eea31385df81435da2b5ee33810b6349e65':
+        raise ValueError('Check #513 prefix links')
+    print('prefix lock', len(locked), digest)
+    return locked
 
 
 def report(matches, traces, label, offsets=None):
@@ -171,36 +255,60 @@ def report(matches, traces, label, offsets=None):
     diffs = []
     for day, d in sorted(cells.items()):
         print(label, day, {k: (sum(v), len(v)) for k, v in d.items()})
+        if label == 'native':
+            print('later wearer', day, sum(w['t'] > o['t'] for w, o, _ in matches
+                                           if traces[w['tag']][0] == day))
         if min(len(d['D', 'L']), len(d['L', 'L'])) >= 3:
             diffs.append(mean(d['D', 'L'])-mean(d['L', 'L']))
-    print(label, 'eligible dates', len(diffs), 'differences', diffs,
-          'mean' if len(diffs) >= 2 else 'inconclusive', mean(diffs) if len(diffs) >= 2 else '')
+    print(label, 'eligible dates', len(diffs), 'differences', diffs)
+    if len(diffs) >= 2:
+        print('mean', mean(diffs), 'retained', mean(diffs) >= .20 and min(diffs) > 0)
+    else:
+        print('inconclusive')
 
 
-def main(root):
+def main(root, extra):
     rows, traces = pr.read(root), sensors(root)
     index = {r['row']: r for r in rows}
     context = list(contexts(rows, traces))
     best = h8(context, traces)
+    pairs, _, marks = pr.link(rows)
     for shift in (0, -30, 30):
-        pairs, ids, mates = directed(rows, shift)
+        ids, mates = directed(rows, pairs, marks, shift)
         kept = [(*best[k], index[m]) for k, m in mates.items()
                 if k in best and index[m]['tag'] in traces]
         print('H8 matched', len(kept), 'of', len(best))
         if shift:
             continue
-        for full in (False, True):
-            d2(context, rows, traces, pairs, ids, full)
+        print('H8 not linked', len(best)-len(kept), 'by reason',
+              dict(Counter('no unique directed link' if k not in mates else 'no second sensor'
+                           for k in best if k not in mates or index[mates[k]]['tag'] not in traces)))
+        lines = d2(context, rows, traces, pairs, ids, False)
+        d2(context, rows, traces, pairs, ids, True)
+        original = {(o['row'], b['row']) for w, o, b in kept}
+        print('distinct contexts', len({w['row'] for w, o, b in kept}))
         print('later wearer', sum(w['t'] > o['t'] for w, o, _ in kept),
               'regularity disagreement', sum(regular(o) != regular(b) for _, o, b in kept))
         report(kept, traces, 'native')
         report(kept, traces, 'at companion')
-        report(kept, traces, 'advance A', {'091a': 11.27})
-        report(kept, traces, 'delay B', {'091b': -11.27})
+        report(kept, traces, '091a +11.27', {'091a': 11.27})
+        report(kept, traces, '091b -11.27', {'091b': -11.27})
         report([x for x in kept if not x[0]['tag'].startswith('091')], traces, 'without 091')
+    if extra:
+        calendar(root, index, traces, lines)
+        alternate = {(k, m) for i, j in prefixes(root) for k, m in ((i, j), (j, i))
+                     if k in best and index[m]['wearer'] and index[m]['tag'] in traces}
+        panel = [(*best[k], index[m]) for k, m in sorted(alternate)]
+        print('prefix', len(panel), 'shared', len(original & alternate),
+              'dropped', sorted(original-alternate), 'added', sorted(alternate-original))
+        print('short B', sum(b['n'] < 5 for w, o, b in panel), 'disagree',
+              sum(regular(o) != regular(b) for w, o, b in panel if b['n'] >= 5))
+        report(panel, traces, 'prefix')
 
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('data', type=Path)
-    main(ap.parse_args().data)
+    ap.add_argument('--extra', action='store_true', help='calendar crosswalk and #513 match')
+    args = ap.parse_args()
+    main(args.data, args.extra)

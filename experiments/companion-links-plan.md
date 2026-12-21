@@ -102,3 +102,12 @@ data, without changing the original verdict or support criterion.
    and the same level-B requirement on native onsets. Give the number
    shared with #297 and report link losses and additions. Four-click
    selection still uses three gaps of the measured shape.
+
+### Note after both checks
+
+Eight calendar lookups succeeded. Six 100b rows failed because
+the REC suffix differed. A reviewer independently found that the
+same tag, exact onset, count and every gap uniquely link each of
+those rows to a 10 April 2015 catalogue entry. This additional
+metadata printout is post hoc. It changes no selection or outcome.
+The prefix match retained all 66 and added two, one with B level.
