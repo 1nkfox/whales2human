@@ -245,6 +245,44 @@ def checks(rows, marks):
         print("drop one A", min(drops), max(drops))
 
 
+
+# Run bounds in seconds after midnight from #119, including the next day.
+RUNS = {"182": [(80280, 82681), (89640, 92041), (98880, 101299), (106740, 109141)],
+        "186": [(101520, 103921), (117120, 119521), (124380, 126799), (131820, 134221)]}
+
+
+def clear(c, day):
+    return not any(min(c.p.start, c.a.start) <= end*1000
+                   and c.b.start+c.b.offset+4000 >= start*1000
+                   for start, end in RUNS[day])
+
+
+def bound(rows):
+    # First remove the best constant error correction for each recipient.
+    groups = defaultdict(list)
+    floor = negative = 0
+    for w, r in zip(weights(rows), rows):
+        c = r.case
+        value = r.context+c.excess/4
+        negative += value < 0
+        floor += w*(c.y-max(0, value))**2
+        groups[c.b.tag].append((c.y-r.context, c.excess, recovery(c.a.rates)))
+    print("negative", negative, "floor error", floor)
+    centered = []
+    for group in groups.values():
+        means = list(map(mean, zip(*group)))
+        for row in group:
+            y, excess, raw = (x-m for x, m in zip(row, means))
+            centered.append((1/(len(groups)*len(group)), y, excess, raw))
+    loss = sum(w*y*y for w, y, _, _ in centered)
+    print("best constants", loss)
+    for i, name in enumerate(("excess", "raw")):
+        xy = sum(w*y*x[i] for w, y, *x in centered)
+        xx = sum(w*x[i]**2 for w, y, *x in centered)
+        slope = max(0, xy/xx) if xx else 0
+        print(name, "best slope", slope, "saving", slope*xy, "error", loss-slope*xy)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
@@ -263,8 +301,10 @@ def main():
         rows = predict(train, cases)
         report(day, rows, args.details)
         checks(rows, marks)
+        bound(rows)
         if day != "199":
             rotations(rows)
+            report("outside runs", [r for r in rows if clear(r.case, day)])
             for shift in (-10000, 10000):
                 report(shift, predict(train, select(marks, day, shift)))
 

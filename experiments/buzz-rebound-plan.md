@@ -82,3 +82,22 @@ Keep all eight bins inside the audit and joint window. Round times to
 milliseconds. For the forecast use summary quality only in a check.
 Report near copies (starts and ends both within 1 s on different tags).
 For timing sensitivity move A alone, including its window check.
+
+## After 2005, before 2017
+
+At 24387ae7 the development check had 225 cases, 103 A marks.
+Squared error rose from 1.151874 to 15.548386 Hz² (209 worse, 16 better).
+All B openings began with a partial bin or delay. None of the eight-bin
+runs began exactly at onset. Shuffling can introduce large artificial
+dips. The quarter step may overshoot and predict negative sizes.
+
+Keep the test unchanged. Add a floor at zero as a diagnostic and
+count negative forecasts. Also give each wearer its own best constant
+correction to context in hindsight. Center cue and residual within
+wearer. For each date compute the maximum possible further saving
+from any nonnegative common slope on the centered cue by least squares.
+Repeat with raw A recovery in place of excess to check the choice
+of shuffle. These are sample bounds on additive rules with no clipping.
+No test outcome enters any real forecast. Check the original score
+without windows from P, A or B through follow-up that touch the
+experimental runs in #119.
