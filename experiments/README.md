@@ -4229,3 +4229,28 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Third click across receivers
+
+[T-803 · #836](../theories/failed/third-across.md) · [plan](third-across-plan.md)
+· [script](third_across.py). Use the original files under their terms.
+Place the 14 [pinned files](sensor-shape.sha256) from [S04](../SOURCES.md#s04-may-recordings)
+directly in DATA/S04 including sw140b 19, 21 and 26. For the
+same-tag instrument check obtain the 47 [S07](../SOURCES.md#s07-wham-clips)
+WAVs in [wham.csv](recipient/wham.csv) in DATA/S07, checked against
+[clips.sha256](lead-runs/clips.sha256), and the pinned
+[S19A](../SOURCES.md#s19a-retagged-deployment) CSV as DATA/S19A/roles.csv.
+No manual alignment. Tested with Python 3.14.6.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.13.1 xlrd==2.0.2
+.venv/bin/python -I experiments/third_across.py DATA > scores.txt
+grep -E '^(paired |stereo |directions |rotate )' scores.txt
+```
+
+Expect gains +2.354049 and −0.847458 points on 9 and 13 May links.
+March stereo gives +6.758991 on 41 rows. Row output lists group,
+worksheet lines and roles (one of each in March), retained when hiding
+third times (0 placeholder in March), peak fraction, first and second
+scores in AB, BA, AA and BB order, and mean cross-view gain.
