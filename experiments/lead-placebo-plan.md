@@ -117,3 +117,32 @@ D="$HOME/whales2human-inputs"
 python3 -I experiments/lead_placebo.py --test
 python3 -I experiments/lead_placebo.py "$D"
 ```
+
+## Addendum, post hoc (written after the primary result, before running it)
+
+**Recorded attempts before this addendum.** Attempt 1 failed the reproduction gate (1,154
+intervals, 249 flagged rows): S01 writes the same day as `19/03/2015` and `19-03-2015`, which
+split shared dates and missed cross-tag duplicates. Attempt 2 unified the separator and
+reproduced every #737 count exactly (457 flags, 363 duplicate exclusions, 1,002 intervals,
+959 events, O 262, E_own 135.90, β_on 0.9314). No lead number was printed before the gate
+passed.
+
+**Primary result (frozen rule).** HR_lag 2.99, HR_lead 1.91, HR_lag/HR_lead 1.57, jackknife
+95% 1.12–2.19, lag favoured on 10 of 12 scored dates: **directional**. The lag profile shows
+the margin comes from (t + 0.5, t + 1], O/E_own 0.78, while the five windows from t − 1 to
+t + 0.5 all sit at 1.77–2.13. That late window is when the wearer's own new coda is usually
+still running, so the deficit may come from masking or from other whales not starting over
+a calling wearer. Neither is information carried by the heard onset.
+
+Two diagnostics, chosen after seeing the profile, so **exploratory**:
+
+- **D1, near windows only.** Same model with (t − 0.5, t] against (t + 0.5 s lead) (t, t + 0.5].
+  Report δ and its jackknife interval. Read with the frozen thresholds, but not as a verdict.
+- **D2, does the deficit follow the wearer's own coda?** Split events by the length of the
+  coda the wearer starts at t: **short** if it is complete and its last click is at or
+  before t + 0.5 s; **long** if its last click is after t + 1 s or its end is unknown;
+  others are left out. For each subset, O/E_own of an onset in (t + 0.5, t + 1] with the same
+  risk sets. If the deficit comes from the wearer calling, it appears in long and not in
+  short (O/E_own of short similar to the 1.8–2.1 of the near windows). If it appears in
+  both, the wearer's own coda does not explain it. If E_own < 10 in a subset, that subset
+  is underpowered and decides nothing.
