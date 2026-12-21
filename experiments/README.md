@@ -4254,6 +4254,7 @@ P="$D/otr-env/bin/python"
 "$P" -I experiments/own_tag_reply.py "$D" --dev
 "$P" -I experiments/own_tag_reply.py "$D" --f04
 "$P" -I experiments/own_tag_reply.py "$D" --f04 --review
+"$P" -I experiments/own_tag_reply.py "$D" --diagnostics
 "$P" -I experiments/own_tag_reply_check.py --test
 "$P" -I experiments/own_tag_reply_check.py "$D" --step1
 "$P" -I experiments/own_tag_reply_check.py "$D" --f04
@@ -4262,11 +4263,12 @@ P="$D/otr-env/bin/python"
 
 Tested with Python 3.13.3, NumPy 2.3.5 and SciPy 1.16.3. Each analysis command takes under a second.
 
-- **`--step1`.** Only sw091a/b is built: 57 matches, 23 anchors, clock −2000.291567 s + 6.125 ppm, order 23/23, depth 49/49. sw119a/b stops at 5 anchors; the other development pairs have no candidates.
+- **`--step1`.** Only sw091a/b is built: 57 matches, 23 anchors, clock −2000.291567 s + 6.125 ppm, order 23/23, depth 49/49. sw119a/b stops at 5 anchors; the other development pairs have no candidates except sw078b/c (4 third-whale matches).
 - **`--step1 --hour`.** sw090a/b (k −1) and sw078a/c (k +1) gain 169 and 9 matches but 1 and 0 anchors.
 - **`--dev`.** "VERDICT: failed instrument (no development pair passed step 1)".
-- **`--f04`.** Own tags, comparison 2, 0.25–2 s: O 9, E 9.497565, O/E 0.947611 (bootstrap 0.414475 to 1.129166). Masking: 5/7 vs 27/32, difference 0.129464 (−0.125000 to 0.333333).
-- **`--f04 --review`.** Held-out anchor error: median 0.111 ms, max 1.082 ms (n 23). Six double-credited copies leave each tag. Own tags, comparison 2, 0.25–2 s: 37 calls, O 9, E 8.497565, O/E 1.059127 (bootstrap withheld, 56 undefined draws).
+- **`--f04`.** Own tags, comparison 2, 0.25–2 s: O 9, E 9.497565, O/E 0.947611 (printed bootstrap 0.414475 to 1.129166, from only 2 exchanges). Masking: 5/7 vs 27/32, difference 0.129464 (−0.125000 to 0.333333).
+- **`--f04 --review`** (run after the F04 test). Held-out anchor error: median 0.111 ms, max 1.082 ms (n 23). Six double-credited copies leave each tag. Own tags, comparison 2, 0.25–2 s: 37 calls, O 9, E 8.497565, O/E 1.059127 (bootstrap withheld, 56 undefined draws).
+- **`--diagnostics`** (added after the F04 test). Offset scan: sw090a/b 169 pairs starting −3599.806 s from the nominal, sw078a/c 9 at +3599.114 s, sw106a/b, sw114a/b and sw078a/b none. sw091a/b anchor travel times 0.10–0.65 ms (15) and 2.15–2.60 ms (8); depth difference max 2.783 m; third-whale matches outside the travel bound 2 of 2; table check sw091b 126 of 128 rows paired.
 - **The second implementation** prints the same numbers in its own format.
 
-No manual steps beyond fetching the inputs.
+We fetched the S06 files by range requests from the ZIP; the full-ZIP route above was not run by us. No manual steps beyond fetching the inputs.

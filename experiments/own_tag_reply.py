@@ -1,4 +1,4 @@
-"""Usage: python3 -I experiments/own_tag_reply.py DATA_DIR (--test | --step1 | --dev | --f04) [--hour]
+"""Usage: python3 -I experiments/own_tag_reply.py DATA_DIR (--test | --step1 | --dev | --f04 | --diagnostics) [--hour] [--review]
 
 Run of T-208's frozen plan (own-tag-reply-plan.md, @ifgolubev, commit 21ad6b8) as read in own-tag-reply-run.md:
 does a tagged whale hold back its next coda after a call from another tagged whale reaches it? Step 1 ties the
@@ -509,6 +509,54 @@ def step1(data, tags, plan, hour=False):
     return built
 
 
+def diagnostics(data, tags):
+    """Prints the step-1 facts the result page uses beyond --step1: an offset scan of every pair, the anchor travel
+    times, depth differences and third-whale bound on built pairs, and the rows left unpaired by the table check."""
+    print("-- offset scan: rows with the same click count (>= 4) and every gap within 1 ms, at any offset")
+    for date, A, B in DEV + F04:
+        by_n = defaultdict(list)
+        for b in tags[B]:
+            if b["gaps"] is not None and b["n"] >= 4:
+                by_n[b["n"]].append(b)
+        vs = sorted(b["start"] - a["start"] for a in tags[A] if a["gaps"] is not None and a["n"] >= 4
+                    for b in by_n.get(a["n"], ()) if all(abs(x - y) <= 0.001 for x, y in zip(a["gaps"], b["gaps"])))
+        ta, tb = ({r["tagon"] for r in tags[t]} - {""} for t in (A, B))
+        base = seconds(ta.pop()) - seconds(tb.pop()) if len(ta) == len(tb) == 1 else None
+        if not vs:
+            print(f"   {A}/{B}: 0 pairs")
+            continue
+        k, v0 = max((bisect_right(vs, v + 3) - bisect_left(vs, v), -v) for v in vs)
+        where = f"{-v0 - base:.3f} s from the TagOnTime nominal" if base is not None else f"at {-v0:.3f} s (no TagOnTime)"
+        print(f"   {A}/{B}: {len(vs)} pairs; densest 3 s window holds {k}, starting {where}")
+    for p in (q for q in step1(data, tags, F04) if "failed" not in q):
+        tr = sorted(x["travel"] * 1000 for x in p["anchors"])
+        print(f"-- {p['pair']}: anchor travel times (ms) " + " ".join(f"{t:.2f}" for t in tr))
+        (pa, fsa), (pb, fsb) = load_depth(data, p["A"]), load_depth(data, p["B"])
+        dz = sorted(abs(float(pa[math.floor(fsa * f["a"]["start"])]) - float(pb[math.floor(fsb * f["b"]["start"])]))
+                    for f in p["fixes"])
+        print(f"   depth difference at the {len(dz)} fixes: median {median(dz):.3f} m, max {dz[-1]:.3f} m")
+        bad = checked = 0
+        for a, b, lab in p["matches"]:
+            if lab != "third":
+                continue
+            tr_at = travel_at(p["fixes"], a["start"])
+            if tr_at is None:
+                continue
+            ca, cb = p["clock_at"](a["start"])
+            checked += 1
+            bad += abs(b["start"] - a["start"] - (ca + cb * a["start"])) > tr_at
+        print(f"   third-whale matches outside the travel bound: {bad} of {checked}")
+        by = defaultdict(list)
+        with (data / "S01" / "sperm-whale-dialogues.csv").open(newline="", encoding="utf-8-sig") as f:
+            for r in csv.DictReader(f):
+                by[(r["REC"], int(float(r["nClicks"])))].append(float(r["TsTo"]))
+        for tag in (p["A"], p["B"]):
+            lone = [r for r in tags[tag] if min((abs(t - r["start"]) for t in by.get((r["rec"], r["n"]), ())),
+                                                default=math.inf) > 1]
+            print(f"   table check {tag}: {len(tags[tag]) - len(lone)} of {len(tags[tag])} rows paired; unpaired: "
+                  + (", ".join(f"{r['rec']} TsTo {r['start']:.4f} nClicks {r['n']}" for r in lone) or "none"))
+
+
 def step2(data, tags, plan, label, hour=False, review=False):
     built = [p for p in step1(data, tags, plan, hour) if "failed" not in p]
     print(f"######## {label}: reply test on {len(built)} built pairs")
@@ -664,7 +712,7 @@ def main():
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("data_dir", type=Path, nargs="?")
     mode = parser.add_mutually_exclusive_group(required=True)
-    for m in ("--test", "--step1", "--dev", "--f04"):
+    for m in ("--test", "--step1", "--dev", "--f04", "--diagnostics"):
         mode.add_argument(m, action="store_true")
     parser.add_argument("--hour", action="store_true",
                         help="Amendment A: allow a whole-hour TagOnTime error in step 1's nominal")
@@ -677,7 +725,9 @@ def main():
     tags = load_s19a(args.data_dir)
     tag = " (Amendment A: whole-hour nominal)" if args.hour else " (frozen plan)"
     print(f"run{tag}{' with the review checks' if args.review else ''}")
-    if args.step1:
+    if args.diagnostics:
+        diagnostics(args.data_dir, tags)
+    elif args.step1:
         step1(args.data_dir, tags, DEV + F04, args.hour)
     elif args.dev:
         step2(args.data_dir, tags, DEV, "development", args.hour, args.review)

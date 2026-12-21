@@ -94,3 +94,27 @@ The F04 reply test on sw091a/b is run next, once, with both implementations. It 
 
 - **Correction to the diagnostic above.** On sw119a/b and sw091a/b the shared calls sit in 3 s windows that run from −0.17 to 2.83 s and from 9.76 to 12.76 s relative to the nominal. "Within 0.2 s and 9.8 s" referred to where those windows start.
 - **Checks from the maintainer's review of #208** (20 December, after the plan's commit): leave both copies of double-credited calls out of cues and replies, count the losses, and check the clock on held-out anchors. Both implementations run these after the F04 test, behind `--review`. They never touch step 1 or the verdict. Results are on the [result page](../theories/current/own-tag-reply.md#checks-asked-in-the-maintainers-review-of-208-run-after-the-f04-test).
+
+## Already seen by the runner (added after the F04 test)
+
+Added on 21 December 2026 after a review before merging. The opening note says these readings were written before any call was matched across tags. That holds for this run's own code. Cross-tag offsets and double credits on these pairs were already on record, though, and known to the runner:
+
+- **Our #208 note** (21 December, 00:06 UTC) reported two cross-tag duplicate sets from #343's duplicate search:
+  - 37 wearer rows credited on both sw119a and sw119b, at an offset of −1,870.2 s;
+  - 8 such rows on sw090a/b, at −1,449.8 s.
+- **[T-244](../theories/failed/vowel-move.md)**, merged, aligned 090a/090b at −1,449.715 s with 176 matches.
+- **[T-297](../theories/current/pair-range.md)**, merged, linked codas between these tags and reported two-way path differences of 0.4–2.7 m:
+  - 119a–119b: 77 candidates, 37 credited to both wearers;
+  - 090a–090b: 184 candidates;
+  - 078a–078c: 10;
+  - 091a–091b: 88.
+- **The lead-runs plan** (`experiments/lead-runs/PLAN.md`) notes that the sw091 `TagOnTime` fields differ by 2,010 s, against an acoustic offset of about 2,000.2 s.
+
+On sw090a/b, the −1,449.8 s offset equals the `TagOnTime` nominal (+2,150 s) minus 3,599.8 s, so these records already implied the hour error there. We did not connect them before step 1, and the step-1 diagnostic confirms them rather than discovering them.
+
+Two corrections to the diagnostic recorded above, both printed by `--diagnostics` ([own-tag-reply-diagnostics.md](own-tag-reply-diagnostics.md)):
+
+- sw100a/b shares one gap-identical pair at some offset, 7,296 s from the nominal, not none.
+- sw133a/b has no `TagOnTime` but shares 9 such pairs in one 3 s window.
+
+The second implementation was not written from the plan alone. Readings 21–25 arose from its questions and were answered by the first implementation's author.
