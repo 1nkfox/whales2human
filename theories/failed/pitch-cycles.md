@@ -31,7 +31,7 @@ call counts for both roles. The second model adds just the tempo flag.
 Both use ridge regression, with scales and coefficients fit on training dates
 only. We predicted a positive slope. We allowed the fit to contradict us.
 
-[Assayag et al. and the Dominica Sperm Whale Project](../../SOURCES.md#s96-retagged-dialogues)
+[Assayag et al. and the Dominica Sperm Whale Project](../../SOURCES.md#s19a-retagged-deployment)
 supply the call marks. [Jacobs et al.](../../SOURCES.md#s06-depth-and-posture)
 supply pitch and depth. We used one tag per date and held out whole dates,
 including all views of an exchange in the same partition. On 2 March the
@@ -39,6 +39,8 @@ CSV has two spellings of the same date, so the deployment is the grouping key.
 The [six spent dates](../../experiments/README.md#which-recordings-count)
 never enter. Earlier studies of these recordings limit independence.
 See the [plan](../../experiments/pitch-cycles-plan.md) for thresholds and related PRs.
+
+All row numbers refer to [S19A](../../SOURCES.md#s19a-retagged-deployment), counting its header as row one. The 12 April 2016 recording (`sw103a`) also appears in [#37](https://github.com/DenisSergeevitch/whales2human/pull/37), [#39](https://github.com/DenisSergeevitch/whales2human/pull/39) and [#114](https://github.com/DenisSergeevitch/whales2human/pull/114). Reusing it adds no independent encounter. The [three-click pitch study](three-click-pitch.md) used a different opening and motion score on overlapping dates.
 
 ## Where the gain came from
 
