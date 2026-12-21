@@ -48,9 +48,11 @@ class Case:
     b: Mark
     age: D
     hits: tuple
+    near: tuple
+    disputed: bool
 
 
-def select(direction, aa, bb, show):
+def select(direction, aa, bb, show, blind):
     a = sorted((x for x in aa if x.gaps), key=lambda x: (x.t, x.row))
     b = [y for y in bb if y.gaps]
     candidates = {x: [y for y in b if len(y.gaps) == len(x.gaps)
@@ -58,24 +60,32 @@ def select(direction, aa, bb, show):
     degree = Counter(y for ys in candidates.values() for y in ys)
     anchors = [(x, ys[0]) for x, ys in candidates.items()
                if len(ys) == 1 and degree[ys[0]] == 1]
-    flow = Counter(queries=len(a), anchors=len(anchors))
+    if blind:
+        anchors = [(x, candidates[x]) for x in a]
+    flow = Counter(queries=len(a), anchor_pool=len(anchors))
     cases = []
     for x in a:
-        left = [(p, q) for p, q in anchors if 0 < x.t-p.t <= 60]
-        right = [(p, q) for p, q in anchors if 0 < p.t-x.t <= 60]
+        left = [(p, q) for p, q in anchors if 0 < x.t-p.t <= 60 and (not blind or x.t-p.t >= 1)]
+        right = [(p, q) for p, q in anchors if 0 < p.t-x.t <= 60 and (not blind or p.t-x.t >= 1)]
         if not left or not right:
             flow['unbracketed'] += 1
             continue
         u, v = left[-1]
         w, z = right[0]
-        l, r = v.t-u.t, z.t-w.t
-        if v.t >= z.t or abs(l-r) > D('.1'):
+        if blind:
+            if len(v) != 1 or len(z) != 1:
+                flow['no_anchor'] += 1
+                continue
+            v, z = v[0], z[0]
+        before, after = v.t-u.t, z.t-w.t
+        if v.t >= z.t or abs(before-after) > D('.1'):
             flow['clock'] += 1
             continue
-        t = x.t + (l+r)/2
+        t = x.t + (before+after)/2
         near = [y for y in bb if abs(y.t-t) <= D('.1')]
         hits = tuple(y for y in near if y in candidates[x])
         flow['placed'] += 1
+        flow['anchor_in_window'] += v in near or z in near
         flow['exact'] += bool(hits)
         flow['ambiguous'] += len(hits) > 1
         flow['two_focal'] += x.role == 1 and any(y.role == 1 for y in hits)
@@ -92,7 +102,8 @@ def select(direction, aa, bb, show):
             if label.urn not in (0, 1) or sum(y.t == label.t for y in prior) != 1:
                 flow['unusable'] += 1
             else:
-                cases.append(Case(direction, x, label, t-label.t, hits))
+                disputed = x.role == 1 and any(y.role == 1 for y in candidates[x])
+                cases.append(Case(direction, x, label, t-label.t, hits, tuple(near), disputed))
         if show:
             print('rows', *direction, x.row, u.row, v.row, w.row, z.row,
                   'projected', t, 'near', [y.row for y in near],
@@ -120,6 +131,11 @@ def bounds(name, cases, key):
             low = max(0, n-a+x) - min(n, y)
             high = min(n, x) - max(0, n-b+y)
             result = dict(pairs=n, low=low, high=high)
+            if name == 'planned':
+                closest = min((abs(c.a.t-d.a.t), c.a.row, d.a.row)
+                              for c in g if c.b.urn == 0 for d in g if d.b.urn == 1)
+                print('stratum', *direction, key(g[0]), counts(g), 'closest', *closest,
+                      'no onset', sum(not c.near for c in g))
             totals.update(result)
             by_day[direction[0]].update(result)
     print(name, len(cases), counts(cases), dict(totals) or 'no pairs',
@@ -130,8 +146,8 @@ def bounds(name, cases, key):
             print('omit', day, left, *(totals[k]-day_sum[k] for k in ('low', 'high')))
 
 
-def main(path, show):
-    groups = source(path)
+def panel(groups, show, blind):
+    print("clock", "query-blind" if blind else "reciprocal")
     rows = [m for tags in groups.values() for marks in tags.values() for m in marks]
     print('tagged, complete, tags, dates', len(rows), sum(bool(x.gaps) for x in rows),
           sum(map(len, groups.values())), len(groups))
@@ -139,7 +155,7 @@ def main(path, show):
     cases, sham = [], []
     for day, tags in sorted(groups.items()):
         for a, b in permutations(sorted(tags), 2):
-            block, flow = select((day, a, b), tags[a], tags[b], show)
+            block, flow = select((day, a, b), tags[a], tags[b], show, blind)
             total.update(flow)
             cases.extend(block)
             for i, c in enumerate(block):
@@ -153,7 +169,13 @@ def main(path, show):
         return c.a.role, len(c.a.gaps)
 
     bounds('planned', cases, key)
+    bounds('any onset', [replace(c, hits=c.near) for c in cases], key)
+    bounds('same B prior excerpt', cases, lambda c: (key(c), c.b.rec))
     bounds('same excerpt', cases, lambda c: (key(c), c.a.rec))
+    if blind:
+        return
+    bounds('no double credit', [c for c in cases if not c.disputed], key)
+    print('outcomes in labelled set', Counter((bool(c.hits), bool(c.near)) for c in cases))
     bounds('10 seconds', [c for c in cases if c.age <= 10], key)
     bounds('rotation', sham, key)
     bounds('direction only', cases, lambda c: ())
@@ -164,4 +186,6 @@ if __name__ == '__main__':
     p.add_argument('workbook', type=Path)
     p.add_argument('--details', action='store_true')
     args = p.parse_args()
-    main(args.workbook, args.details)
+    groups = source(args.workbook)
+    for blind in (False, True):
+        panel(groups, args.details, blind)

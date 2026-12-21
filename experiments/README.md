@@ -4229,3 +4229,24 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Receiver class and second annotations
+
+[T-655](../theories/failed/mark-visibility.md) · [Plan](mark-visibility-plan.md) · [Follow-up](mark-visibility-checks.md)
+
+Download the linked [S82R workbook](../SOURCES.md#s82r-recording-identifiers)
+unchanged to `$D/S82R/Results.xlsx`. Use Python 3.11+ with openpyxl
+3.1.5. SHA-256 is checked. No manual alignment.
+
+```sh
+python3 -I experiments/mark_visibility.py "$D/S82R/Results.xlsx" --details
+```
+
+Look for 799 placed, 554 exact (within tolerance), 423 labelled and
+82 pairs with net hits 1 to 22. The second clock gives 398 placed,
+218 labelled and 42 pairs with net hits 1 to 8. Each detail line
+lists direction, A row, left and right anchor row pairs, projected
+seconds, nearby and fully matching B rows, and B prior row if present.
+Worksheet row 1 is the header. The stratum key is focal status and
+gap count. Class counts show (hits, queries), class 0 then 1. Omit
+`--details` for summaries.
