@@ -3,12 +3,14 @@ import argparse
 import hashlib
 import re
 from collections import defaultdict
+from fractions import Fraction
 from itertools import permutations
-from math import ceil, factorial
+from math import ceil, factorial, lcm
 from pathlib import Path
 from random import Random
 from statistics import fmean
 
+import numpy as np
 import pdfplumber
 
 LIMIT = 200
@@ -90,7 +92,7 @@ def kaikoura(root):
     for limit in (0, 1):
         sub = [r for r in rows if float(r[2]) >= limit]
         print("Kaikoura minimum years", limit, "recordings", sum(int(r[1]) for r in sub))
-        yield {r[0]: (micro(r[3]), micro(r[4])) for r in sub}
+        yield {r[0]: (micro(r[3]), micro(r[4])) for r in sub}, [round(float(r[2])*100) for r in sub]
 
 
 def tail(n, accepted, hits):
@@ -105,7 +107,51 @@ def tail(n, accepted, hits):
     return 1+sum(hit(rng.sample(range(n), n)) for _ in range(99999)), 100000
 
 
-def verify(label, sample, error, details):
+def growth(ref, query, years100, rivals):
+    # At rate g (microseconds per .01 year), pair i,j has residual
+    # |q_i - r_j - t_i*g|. With >=k true hits, use the kth true residual
+    # as the threshold. An incorrect pair can only cross it at equality
+    # with some true residual. Solve both signs exactly.
+    n = len(ref)
+    k = ceil(.75*n)
+    gaps = np.subtract.outer(query, ref)
+    true = list(zip(gaps.diagonal().tolist(), years100))
+    edges = {Fraction(0)}
+    for a, t in true:
+        for row, s in zip(gaps.tolist(), years100):
+            for b in row:
+                for num, den in ((a-b, t-s), (a+b, t+s)):
+                    if den and num*den > 0:
+                        edges.add(Fraction(num, den))
+    # Rejection is strict, so an endpoint cannot reject more than both
+    # adjacent intervals. Take a fraction between each pair, then one
+    # beyond the last. Compare scaled integers to keep ties exact.
+    points = sorted(edges)
+    rates = [(a.numerator+b.numerator, a.denominator+b.denominator)
+             for a, b in zip(points, points[1:])]
+    rates.append((points[-1].numerator+1, points[-1].denominator))
+    w = lcm(*map(len, rivals))
+    weights = np.zeros((n, n), dtype=int)
+    for i, js in enumerate(rivals):
+        weights[i, js] = w//len(js)
+    best = [-1, -1]
+    examples = [None, None]
+    for start in range(0, len(rates), 256):
+        p, q = np.array(rates[start:start+256], dtype=np.int64).T
+        d = abs(q[:, None, None]*gaps - (p[:, None]*years100)[:, :, None])
+        cut = np.partition(d.diagonal(axis1=1, axis2=2), k-1, axis=1)[:, k-1]
+        reject = (d > cut[:, None, None]) & ~np.eye(n, dtype=bool)
+        for j, score in enumerate((reject.sum((1, 2)), (reject*weights).sum((1, 2)))):
+            i = score.argmax()
+            if score[i] > best[j]:
+                best[j] = int(score[i])
+                examples[j] = (round(100*p[i]/q[i], 5), round(cut[i]/q[i], 5))
+    print("growth intervals", len(rates), "at least", k, "hits, separate max rejections",
+          best[0], "/", n*(n-1), "and", Fraction(best[1], w), "/", n,
+          "witnesses (us/year, cutoff us)", examples)
+
+
+def verify(label, sample, error, details, years100=None):
     names = list(sample)
     ref, query = zip(*sample.values())
     n = len(names)
@@ -114,6 +160,10 @@ def verify(label, sample, error, details):
     diagonal = sorted(abs(a-b) for a, b in zip(ref, query))
     negatives = []
     rivals, names_right = [], []
+    hard_sets, upper, unique = [], [], 0
+    # Half last digit in a table, 10 us on the graph.
+    ref_error = {15: 10, 10: 5, 20: 10, 1: .5}[error]
+    min_cut = max(0, diagonal[ceil(.75*n)-1]-error)
     accepted = set()
     for i in ix:
         ds = [abs(query[i]-a) for a in ref]
@@ -123,6 +173,11 @@ def verify(label, sample, error, details):
         # Select the difficult alternatives with reference measurements only.
         nearest = min(abs(ref[i]-ref[j]) for j in others)
         hard = [j for j in others if abs(ref[i]-ref[j]) == nearest]
+        hard_sets.append(hard)
+        # Two reference distances can each move by twice the reading error.
+        possible = [j for j in others if abs(ref[i]-ref[j]) <= nearest+4*ref_error]
+        upper.append(max(ds[j] for j in possible)+error > min_cut)
+        unique += ds[i] <= LIMIT and all(ds[j] > LIMIT for j in others)
         rivals.append(fmean(ds[j] > LIMIT for j in hard))
         best = [j for j in ix if ds[j] == min(ds)]
         names_right.append((i in best)/len(best))
@@ -142,7 +197,8 @@ def verify(label, sample, error, details):
     deleted = [balance(i) for i in ix]
     print(label, "same", hits, "/", n, "different", correct, "/", len(negatives),
           "balanced", balance(), "nearest rival rejected", fmean(rivals),
-          "name credit", sum(names_right))
+          "name credit", sum(names_right), "uniquely correct", unique)
+    print("optimistic hard rejections at 75% hits", sum(upper), "/", n)
     print("omit ID", min(deleted), max(deleted), "permutation tail", *tail(n, accepted, hits))
 
     # At least ceil(.75*n) hits requires a cutoff at or above this order
@@ -153,6 +209,8 @@ def verify(label, sample, error, details):
         print("allowance", e, "optimistic fixed hits", sum(d-e <= LIMIT for d in diagonal),
               "rejections", sum(d+e > LIMIT for d in negatives),
               "min cutoff at 75% hits", k, "max rejections there", sum(d+e > k for d in negatives))
+    if years100 is not None:
+        growth(ref, query, years100, hard_sets)
 
 
 if __name__ == "__main__":
@@ -164,5 +222,5 @@ if __name__ == "__main__":
     verify("pre-2014 to tag", early, 15, args.details)
     verify("pooled to tag", pooled, 10, args.details)
     verify("towed years", repeated, 20, args.details)
-    for label, cohort in zip(("NZ all", "NZ >=1 year"), kaikoura(args.root), strict=True):
-        verify(label, cohort, 1, args.details)
+    for label, (cohort, spans) in zip(("NZ all", "NZ >=1 year"), kaikoura(args.root), strict=True):
+        verify(label, cohort, 1, args.details, spans)
