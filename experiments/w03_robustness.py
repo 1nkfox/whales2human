@@ -20,7 +20,7 @@ from pathlib import Path
 from statistics import mean
 
 HERE = Path(__file__).resolve().parent
-CUTOFFS = [150, 200, 250, 260, 300, 350, 400, 500]
+CUTOFFS = [150, 200, 240, 250, 260, 300, 350, 400, 500]
 
 
 def load():

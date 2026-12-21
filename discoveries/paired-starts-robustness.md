@@ -7,10 +7,12 @@ assignment failure). Input: the published derived
 
 ## One sentence
 
-The W03 synchrony association (3/4 close pairs both changed rhythm vs 0/15 farther)
-is **fragile**: the clean separation holds only at the tuned 250 ms boundary, rests
-on two dates and three events, and the histories overlap — quantifying the
-discovery page's own caveats.
+The W03 synchrony association is **fragile**. The largest joint lag is 235.8 ms.
+At 240 ms and at 250 ms the split is **3/4 vs 0/15**. At 260 ms it is 3/5 vs 0/14,
+and at 300 ms 3/8 vs 0/11. Raising the cutoff keeps all three joint events on the
+near side and dilutes the near fraction. The exact 3/4 vs 0/15 split is not unique
+to 250 ms. The association still rests on two dates and three events, and the
+histories overlap.
 
 ## Why this matters
 
@@ -37,12 +39,13 @@ reanalysis, not replication.
 250 ms: **3/4** close joint vs **0/15** farther; rotation mean **0.976**, **4/252**
 rotations as high. 300 ms: **3/8**. All reproduce the launch exactly.
 
-### Boundary sensitivity — the separation is tuned to 250 ms
+### Boundary sensitivity
 
 | Cutoff (ms) | Close joint/near | Farther joint/far |
 | ---: | ---: | ---: |
 | 150 | 1/1 | 2/18 |
 | 200 | 2/3 | 1/16 |
+| 240 | 3/4 | 0/15 |
 | **250** | **3/4** | **0/15** |
 | 260 | 3/5 | 0/14 |
 | 300 | 3/8 | 0/11 |
@@ -50,9 +53,12 @@ rotations as high. 300 ms: **3/8**. All reproduce the launch exactly.
 | 400 | 3/10 | 0/9 |
 | 500 | 3/13 | 0/6 |
 
-The clean "all three joints close, none farther" holds **only at 250 ms**. At 200 ms
-one joint (lag 235.8) is "farther" (2/3 vs 1/16); at 300 ms three non-joint close
-pairs enter (3/8). **Boundary-sensitive** over [200, 300].
+The largest joint lag is 235.8 ms, so every cutoff from 240 ms upward keeps all
+three joint events on the near side. The exact 3/4 vs 0/15 split holds at 240 ms
+and 250 ms. At 200 ms that 235.8 ms joint is "farther" (2/3 vs 1/16). At 260 ms
+and 300 ms, extra non-joint close pairs enter (3/5 and 3/8) while the three joint
+events stay near. Inclusion of all joint events is therefore wider than the exact
+split.
 
 ### Leave-one-out — rests on two dates, three events
 
@@ -82,10 +88,12 @@ events.
 ## Descriptive verdict: fragile exploratory association
 
 Boundary-sensitive over [200, 300] **and** leave-one-date-out fragile (min 1 joint).
-W03 stands as a timing bound in selected cases (its published claim), but the
-*association* is tuned to 250 ms, dominated by two dates and three events, and built
-on overlapping histories. This quantifies the page's caveats; it does not establish
-a general synchrony rule, a mechanism, or a recipient response.
+W03 stands as a timing bound in selected cases (its published claim). The exact
+3/4 vs 0/15 split appears at 240 ms and 250 ms. Wider cutoffs still keep all three
+joint events near, but dilute the near fraction. The association is dominated by
+two dates and three events, and built on overlapping histories. This quantifies
+the page's caveats; it does not establish a general synchrony rule, a mechanism,
+or a recipient response.
 
 ## Strongest remaining rivals
 
