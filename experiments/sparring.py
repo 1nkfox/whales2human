@@ -79,11 +79,12 @@ class Case:
         return tuple(abs(max(0., f) - self.observed) for f in forecasts)
 
 
-def windows(scene, tracks, dx=0, grid=0., omit=None):
+def windows(scene, tracks, dx=0, grid=0., omit=None, daren_times=None):
     ali, tops = tracks
 
     def times(xs, role):
-        return [(scene.start + (x + dx - scene.x0) / scene.pixels_per_s, x)
+        overrides = daren_times if role == "Daren" and daren_times else {}
+        return [(overrides.get(x, scene.start + (x + dx - scene.x0) / scene.pixels_per_s), x)
                 for x in xs if (role, x) != omit]
 
     orange, teal = times(ali, "Ali"), times(tops, "Daren")
@@ -133,8 +134,8 @@ def fmt(seq):
     return " ".join(f"{x:.5f}" for x in seq)
 
 
-def summary(scene, tracks, details):
-    cases, tally = windows(scene, tracks)
+def summary(scene, tracks, details, daren_times=None):
+    cases, tally = windows(scene, tracks, daren_times=daren_times)
     rows = scored(cases)
     print("scene", scene.number, "Ali Daren unreadable", *map(len, tracks),
           sum(y is None for y in tracks[1].values()), dict(tally))
@@ -189,23 +190,59 @@ def sensitivity(pdf, tracks):
         print(label, "gain scene role x total_scored", fmt(row[:1]), *row[1:])
 
 
+def review_times(scene, tracks, times):
+    """Match the four track-4 timestamps in review 6431604142 to plotted levels."""
+    if scene.number != 3 or not all(34.5 <= t < 35 for t in times) or not all(
+            right > left for left, right in zip(times, times[1:])):
+        raise ValueError("Expected four ordered scene 3 times in [34.5, 35)")
+    mapped = {}
+    for row, t in zip((152, 154, 156, 159), times, strict=True):
+        pos = scene.x0 + (t - scene.start) * scene.pixels_per_s
+        matches = [x for x in tracks[1] if abs(x - pos) <= 1]
+        if len(matches) != 1 or matches[0] in mapped:
+            raise ValueError(f"Track 4 index {row} has no unique match within one pixel")
+        x = matches[0]
+        plotted = scene.start + (x - scene.x0) / scene.pixels_per_s
+        print("track 4 index, x, plot s, review s, plot minus review ms",
+              row, x, fmt((plotted, t, 1000 * (plotted - t))))
+        mapped[x] = t
+    before, after = (windows(scene, tracks, daren_times=v)[0] for v in (None, mapped))
+    old, new = ({c.t: c for c in cases} for cases in (before, after))
+    print("scene 3 issue times removed / added", sorted(old.keys() - new.keys()),
+          sorted(new.keys() - old.keys()))
+    print("changed common histories", sorted(t for t in old.keys() & new.keys()
+                                             if old[t] != new[t]))
+    return mapped
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("paper", type=Path)
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--review-times", type=float, nargs=4,
+                        metavar=("T152", "T154", "T156", "T159"),
+                        help="substitute four scene 3 Daren times (seconds) from PR 130")
     args = parser.parse_args()
     if hashlib.sha256(args.paper.read_bytes()).hexdigest() != SHA:
         raise ValueError("Expected arXiv:2609.12593v1 PDF")
     pdf = PdfReader(args.paper)
     tracks = [digitize(pdf, scene) for scene in SCENES]
-    results = [summary(s, pair, args.details) for s, pair in zip(SCENES, tracks)]
+    correction = None
+    if args.review_times:
+        print("Post-review sensitivity: four track 4 times, remaining times and levels from plots")
+        correction = review_times(SCENES[0], tracks[0], args.review_times)
+    else:
+        print("Original plot clock")
+    results = [summary(s, pair, args.details, correction if s.number == 3 else None)
+               for s, pair in zip(SCENES, tracks)]
     errors = list(map(fmean, zip(*(averages(rows) for rows, _ in results))))
     print("equal-scene MAE persist own shared cue opposite", fmt(errors))
     print("shared minus cue", fmt([errors[2] - errors[3]]))
     null = [fmean(pair) for pair in product(*(v for _, v in results))]
     print("rotations no worse including identity",
           sum(v <= errors[3] + 1e-12 for v in null), "/", len(null))
-    sensitivity(pdf, tracks)
+    if correction is None:
+        sensitivity(pdf, tracks)
 
 
 if __name__ == "__main__":
