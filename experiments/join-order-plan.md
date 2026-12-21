@@ -1,0 +1,108 @@
+# T02 · Does the wearer lead the extra starts?
+
+@khakhulin with OpenAI Codex · 21 December 2026 · **Exploratory**.
+[Shared rhythm](../theories/current/shared-rhythm.md). We know the results of
+[@Takexito's #548](https://github.com/DenisSergeevitch/whales2human/pull/548)
+at 36fade3c (275 starts vs 156.35 at equal elapsed time, estimated rate
+ratio 2.04 and sensitivity to pulse similarity), #104, #359, #425, #466,
+#493, #543 and #552. All dates have been studied. No outcome of the
+comparison below has yet been calculated.
+
+## Why test the order?
+
+A is a tag wearer. B is one other local label on that recorder. A common
+schedule, marking overlaps more readily, or swapping tracks can produce
+close starts. If B preferentially joins A, then **given a nearby A start**,
+B's actual return should fall after that start more often than comparable
+moments on B's own clock do. Contrast with an A start just as close in
+the future. We hold B fixed. Pooling both role directions would count
+the same pair in reverse. A future start is a diagnostic, never a predictor.
+
+## Rebuild the sample
+
+Use Assayag et al. [S19A](../SOURCES.md#s19a-retagged-deployment)
+and the coda key and date only in Sharma et al.
+[S01](../SOURCES.md#s01-dominica-dialogues), local hashes in
+join-order.sha256. Use #548's published definitions at the revision above.
+Keep its tag dates, 30 s activity clusters, 60 s history and follow-up,
+local voice (tag, REC, Whale), unknown ends, 3 s blocks and same-date
+cross-tag disputed credits (wearer involved, equal count, every gap
+within 2 ms). Check the frozen counts first. Then use its alternative
+that censors at a disputed next start instead of selecting on it.
+A later unmarked start is unknown. No absence in nature is scored.
+
+## Primary diagnostic
+
+At every marked B return, use the exact time elapsed since B's previous
+end. Compare that point to all waits still at risk at the same elapsed
+time, **on the same local B label in the same cluster**, including the
+event itself. Keep a point only if it has exactly one unflagged A start
+within 1 s either way, strictly more than 2 ms from the point, with no
+other A start (including disputed starts) inside that closed window.
+Require the window inside the cluster's first to last marked time.
+Abstain on the event if its own point fails or no opposite order is
+available. Count each informative return once. This uses future marks
+and is a conditional test of order, not a live forecast.
+
+Give a wait double weight if B is due within half a second of that
+point by repeating its preceding onset spacing in the same local
+sequence. Use the previous consecutive unflagged B onset in that
+cluster only if within 60 s, otherwise weight one. This pace rival
+follows #466. At each return let p be the weighted share of eligible
+waits with A first. Let y indicate A first on the returning wait.
+Report y minus p and the log gain in nats of doubling the weight of
+A-first waits, y log(2) minus log(1+p). The factor two is a challenge
+motivated by #548, whose rate ratio answers a different question.
+Also report the sign of the derivative at a neutral multiplier, y minus p.
+If its average is nonpositive, concavity rules out **any** common
+positive log boost under the same weighting. Do not tune a multiplier.
+
+Average within date then equally over dates with contrasts. Show the
+seven launch development dates and all remaining dates separately.
+A panel needs at least 30 informative returns on three dates. Support
+requires at least +.005 nats per return in both panels, positive in
+every single-date omission, and positive under the finer distance
+match below where supported. A nonpositive gain on a supported panel
+retires this fixed rule. Otherwise a missed requirement is inconclusive.
+Report exact whole-date sign flips for gain as a reference, not independent
+whale trials. Show largest misses and counts of abstentions and ties.
+
+Repeat with equal weights, with the same quarter-second band of absolute
+separation as the returning wait (right closed), with a 100 ms ambiguity
+zone instead of 2 ms, and with the wearer's starts moved by ±50 ms
+relative to B (sensitivity, not clock estimates). Also exclude events
+where the returning series shares a click with A within 1 ms or is
+within .10 ms of the wearer pulse signature per #71 and #548. Require
+a measurable signature and return for this last diagnostic, which uses
+the outcome. No identities are thereby verified.
+
+## Separate check using only earlier A marks
+
+From .25 s after B's end issue every .25 s while B has not restarted.
+Use full bins within follow-up or a marked return inside the bin. At
+each local B, cluster and elapsed step, conditional on k returns in the
+next (0,.25] s, compare the returning k-subset against all possible
+k-subsets with product weights. Keep uninformative returns at zero
+gain. Use the same B pace weight at issue. Strengthen it by the ratio
+(1 + other-label starts in the last 5 s)/(1 + other-label starts in
+the last 30 s), counting all roles except this B, including A. Admit
+only unflagged starts whose second click plus 100 ms is strictly before
+issue. This activity signal competes with exact A timing. Test a 2× boost
+when A's onset is in the past second and already available. Compare an
+older flag at 2–3 s and immediate recognition of the A cue. Use strict
+past, include a mark exactly one second old. No future A selection or
+order matching. B endings and recorded labels are still retrospective.
+Report gains over identical cases for each ingredient by date, tied
+bins, sensitivity to the busiest date, and counterexamples. Treat this
+as a separate timing diagnostic. It cannot rescue the primary test.
+
+## Checks and limits
+
+Use Python 3.12. Run python3 -I experiments/join_order.py DATA and
+python3 -I experiments/join_order_check.py DATA. Verify the key counts
+and scores by an independent rebuild from original locators. Retain
+original failures, commitments and any amendments. Do not redistribute
+the inputs. The two tables describe related material, not independent
+views. Directional timing on a tag can reflect travel time, track
+assignment or a shared trigger. The recipient's own tag, verified
+arrival and continuous annotation would be needed to test a response.
