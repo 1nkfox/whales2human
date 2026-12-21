@@ -108,3 +108,34 @@ with origins 60953/62236 and 61431/83338 on 182 and 186 respectively.
 Outside coverage counts as unknown for this challenge. Print the minimum
 extra relative slack needed to erase a positive primary margin allowing
 both motion terms to grow as well. No scores available at clarification.
+
+## After the primary score, can actual times and nearby positions narrow the nine hits?
+
+The prediction failed on 182 (50/60), despite 69/74 on 186. Six of nine
+flagged doubles exclude arrival. Two on 182 have nonpositive margins and
+one on 186 has no usable latest position. Before looking up additional
+positions or scoring actual delays, freeze a retrospective challenge to
+the remaining three. Do not change those results, denominators or thresholds.
+
+Keep all nine original hits, no alternate clock or model. For every actual
+A mark setting the flag use its exact listed emission e and the next B
+mark r, both relative to t. For a mark use all finite S299R RC or BUZZ
+positions within ±300 s of t on each tag (including later estimates).
+Require at least one on each. Check all pairs within each tag first.
+If any chord exceeds 2 km plus 10 m/s times their absolute time difference
+plus two seconds of motion, report inconsistency and abstain on the hit.
+This is a necessary check, not a complete trajectory feasibility proof.
+
+For anchor times u and v relative to t, require the cross-tag chord to be at most
+
+    2000 + 10*(abs(e-u)+2 + abs(r-v)+2) + 1600*(r-e+2) metres.
+
+An earlier reception cannot increase the right side because sound outruns
+the allowed motion. A single violating pair excludes the mark under the
+joint assumptions. Take the largest excess across anchor pairs and then
+the smallest across all A marks in the flag. Report the previous-only
+version (latest anchors as originally selected, with actual times) too.
+Expect at least one additional exclusion with the full set. Otherwise
+the tighter calculation fails to narrow the ambiguity. No added
+significance test or change to the primary verdict. Future positions
+are for a feasibility check only and must never enter a forecast.
