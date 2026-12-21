@@ -398,3 +398,22 @@ Use a separate PDF reader and rendered figure to check the data.
 Recount the decisions and challenge any sharp numerical bound with
 a second calculation. Check the influence of a whole animal, not
 a single click. No new threshold or population selected by results.
+
+On the printed New Zealand values the best counts allowing common
+growth were 700/992 and 574/812 different pairs. An independent
+interval sweep agreed. A raster check of the Caribbean lines differed
+by 1 µs on whale 7 in two years. No calls changed. We also counted
+the New Zealand permutation tails exactly as a check on simulation.
+
+Two final ways to favor the rule, after seeing these results.
+
+1. Let New Zealand readings shift by half their final digit,
+   including the spans. Each residual may change by 1 µs plus the
+   change from .005 year at the candidate rate. Maximize rejections
+   again, allowing each pair to move separately in its favor.
+2. If the recorder adds a common offset, both a tolerance and the
+   center of the accepted interval can change. Try **every** interval
+   of signed tag minus reference differences with ≥75% same hits.
+   Report the best possible rejection of all and of close alternatives,
+   separately. Check how much graph uncertainty could change it.
+   No fitted threshold, new prediction or change of pass conditions.
