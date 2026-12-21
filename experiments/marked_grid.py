@@ -65,11 +65,12 @@ def read(root):
             clicks = [us(r["TsTo"])]
             for k in range(1, min(40, int(float(r["nClicks"])))):
                 x = r[f"ICI{k}"]
-                if not x or us(x) <= 0:
+                if not x or float(x) <= 0:
                     break
                 clicks.append(clicks[-1] + us(x))
             groups[tag].append(Mark(r["REC"], i, tag, r["Focal"] == "1.0", tuple(clicks)))
     print("unassigned", unknown)
+    assert len(groups) + len(unknown) == 23
     assert not set(unknown).intersection(DEV + TEST + ALT)
     for tag in DEV:
         limits[tag] = (STOP[tag] - 30) * S
@@ -103,6 +104,23 @@ def read(root):
         print("audio", rec, limits[rec], len(groups[rec]),
               "clicks beyond", sum(t > limits[rec] for r in groups[rec] for t in r.clicks))
     return groups, limits, traces
+
+
+def extra_sheets(root, groups):
+    """Screen every other worksheet for competing credits, never score it."""
+    extra = {}
+    headers = {f"S04/{k}": v for k, v in pins("sensor-shape.sha256").items()}
+    for name, sha in {**pins("inputs.sha256"), **headers}.items():
+        rec = Path(name).stem
+        if rec in groups or not (name.startswith("S04/") and name.endswith(".xls")):
+            continue
+        sheet = xlrd.open_workbook(str(checked(root / name, sha))).sheet_by_index(0)
+        extra[rec] = [
+            Mark(rec, j+1, rec[2:6], True, tuple(us(x) for x in sheet.row_values(j)[4:] if x != ""))
+            for j in range(1, sheet.nrows) if sheet.cell_value(j, 1) == 1
+        ]
+    assert len(extra) == 13
+    return extra
 
 
 def disputes(groups):
@@ -167,11 +185,11 @@ def schedule(calls, limit, trace, offset, flow):
     for i, last in enumerate(w):
         first = last.t + S
         for t in range(first + (offset-first) % STEP, last.t + 8*S + 1, STEP):
-            if t + STEP > limit:
-                flow["edge"] += 1
-                continue
             if bisect_right(ws, t) != i+1:
                 flow["superseded"] += 1
+                continue
+            if t + STEP > limit:
+                flow["edge"] += 1
                 continue
 
             def count(times, lo, hi):
@@ -236,13 +254,14 @@ def design(ticks):
     return dict(h=h, hc=np.column_stack((h, cue)), base=clicks,
                 full=np.column_stack((clicks, cue)),
                 stale=np.column_stack((clicks, [r.stale for r in ticks])),
+                trained_delay=np.column_stack((clicks, [r.delay for r in ticks])),
                 motion=m, mc=np.column_stack((m, cue)))
 
 
 def train(ticks):
     y = np.array([r.y for r in ticks])
     weights = {k: fit(x, y) for k, x in design(ticks).items()}
-    for name in ("hc", "full", "stale", "mc"):
+    for name in ("hc", "full", "stale", "mc", "trained_delay"):
         print("slope", name, "%.9f" % weights[name][-1])
     weights["constant"] = np.log(y.mean()/(1-y.mean()))
     print("training", len(y), y.sum(), "flagged", sum(r.cue for r in ticks),
@@ -252,6 +271,19 @@ def train(ticks):
 
 def avg(delta, days, mask):
     return np.mean([delta[mask & (days == d)].mean() for d in np.unique(days[mask])])
+
+
+def rotate(ticks, cue, conditioned):
+    # Each tick sees every other flag within the group equally often.
+    by = defaultdict(list)
+    for i, r in enumerate(ticks):
+        key = r.last.tag, r.last.rec, r.clicks if conditioned else ()
+        by[key].append(i)
+    freq = cue.astype(float)
+    for idx in by.values():
+        if len(idx) > 1:
+            freq[idx] = (sum(cue[idx])-cue[idx])/(len(idx)-1)
+    return freq
 
 
 def score(name, ticks, b, details):
@@ -271,15 +303,11 @@ def score(name, ticks, b, details):
         return np.logaddexp(0, (1-2*y)*z)
 
     losses = {k: loss(z) for k, z in eta.items()}
-    by = defaultdict(list)
-    for i, r in enumerate(ticks):
-        by[r.last.tag, r.last.rec].append(i)
-    # Each tick sees every other flag in its REC equally often.
-    freq = cue.astype(float)
-    for idx in by.values():
-        if len(idx) > 1:
-            freq[idx] = (sum(cue[idx])-cue[idx])/(len(idx)-1)
-    losses["rotation"] = (1-freq)*loss(off) + freq*loss(on)
+    for key in ("rotation", "matched"):
+        freq = rotate(ticks, cue, key == "matched")
+        losses[key] = (1-freq)*loss(off) + freq*loss(on)
+    mixed = cue != freq
+    assert np.all(delay <= cue)
     delta = losses["base"] - losses["full"]
     bracket = np.array([r.bracket for r in ticks])
     # At y=1 the loss for a row currently labelled zero changes by -logit.
@@ -293,6 +321,20 @@ def score(name, ticks, b, details):
               "base gain stale_gain delayed_gain", *(f"{a[i].mean():.9f}" for a in
                 (losses["base"], delta, losses["base"]-losses["stale"],
                  losses["base"]-losses["delay"])))
+        if name in ("test", "may"):
+            moved = i & (cue != delay)
+            print("audit", d, "mixed flags mixed_hits withheld hits change refit_gain matched_gain",
+                  mixed[i].sum(), cue[mixed & i].sum(), y[mixed & i].sum(),
+                  moved.sum(), y[moved].sum(),
+                  "%.9f" % ((losses["full"]-losses["delay"])[moved].sum()/i.sum()),
+                  "%.9f" % (losses["base"]-losses["trained_delay"])[i].mean(),
+                  "%.9f" % (losses["base"]-losses["matched"])[i].mean())
+        if name == "may":
+            rec = np.array([r.last.rec for r in ticks])
+            for key in sorted(set(rec[i])):
+                group = rec == key
+                print("file", key, group.sum(), y[group].sum(), cue[group].sum(),
+                      "gain, without", delta[group].mean(), delta[i & ~group].mean())
     print("mean loss", name, " ".join(f"{k}={avg(v, days, all_ticks):.9f}"
                                      for k, v in losses.items()))
     print("gain", name, f"{avg(delta, days, all_ticks):.9f}", "unbracketed range",
@@ -312,6 +354,13 @@ def score(name, ticks, b, details):
         draws = np.random.default_rng(740).choice(gains, (10000, len(gains))).mean(axis=1)
         print("omissions", *(f"{np.delete(gains, k).mean():.9f}" for k in range(len(gains))))
         print("date bootstrap", np.quantile(draws, (.025, .975)))
+    if name in ("test", "may"):
+        for d in sorted(set(days)):
+            candidates = np.flatnonzero(days == d)
+            j = candidates[delta[candidates].argmin()]
+            r = ticks[j]
+            print("miss", name, d, r.last.rec, r.last.row, r.t, r.next_row, r.cue, r.y,
+                  expit(eta["base"][j]), expit(eta["full"][j]), delta[j])
     for label, i in (("worst", delta.argmin()), ("best", delta.argmax())):
         r = ticks[i]
         print(label, name, r.last.rec, r.last.row, r.t, r.next_row, r.cue, r.y,
@@ -323,16 +372,46 @@ def score(name, ticks, b, details):
                   *(f"{eta[k][j]:.12f}" for k in ("base", "full")), f"{delta[j]:.12f}")
 
 
+def omit_train(tr, test, may):
+    rows, tx = tr + test + may, len(tr)
+    x = design(rows)
+    y = np.array([r.y for r in rows])
+    d = np.array([r.day for r in rows])
+    for tag in DEV:
+        keep = (np.arange(len(d)) < tx) & (d != tag[:3])
+
+        def value(key):
+            eta = x[key] @ fit(x[key][keep], y[keep])
+            return np.logaddexp(0, (1-2*y)*eta)
+
+        gain = value("base") - value("full")
+        print("omit", tag, "later 140 143", avg(gain, d, np.isin(d, [t[:3] for t in TEST])),
+              *(gain[d == tag_may].mean() for tag_may in MAY))
+
+
 def main(root, details):
     data = read(root)
     bad = disputes(data[0])
     print("disputed", sorted(Counter(c.tag for c in bad).items()))
-    b = train(clocks(data, DEV))
+    tr, test, may = (clocks(data, tags) for tags in (DEV, TEST, MAY))
+    assert all(len({(r.last.tag, r.t, r.last.rec if r.day in MAY else "") for r in a})
+               == len(a) for a in (tr, test, may))
+    b = train(tr)
+    score("test", test, b, details)
+    score("may", may, b, details)
     for name, tags, offset, remove in (
-        ("test", TEST, 0, set()), ("may", MAY, 0, set()), ("offset", TEST, S//10, set()),
-        ("alternate", ALT, 0, set()), ("clean", TEST, 0, bad), ("may_clean", MAY, 0, bad)
+        ("offset", TEST, S//10, set()), ("alternate", ALT, 0, set()),
+        ("clean", TEST, 0, bad), ("may_clean", MAY, 0, bad), ("may_offset", MAY, S//10, set())
     ):
         score(name, clocks(data, tags, offset, remove), b, details)
+    expanded = disputes({**data[0], **extra_sheets(root, data[0])})
+    print("all screens", sorted(Counter(c.tag for c in expanded).items()))
+    may_clean = clocks(data, MAY, bad=expanded)
+    score("may_all", may_clean, b, details)
+    b2 = train(clocks(data, DEV, bad=expanded))
+    score("refit", clocks(data, TEST, bad=expanded), b2, details)
+    score("may_refit", may_clean, b2, details)
+    omit_train(tr, test, may)
 
 
 if __name__ == "__main__":
