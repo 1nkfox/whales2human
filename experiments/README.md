@@ -4229,3 +4229,21 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Range of movement in the Gulf
+
+[T-675 plan](upper-smooth-plan.md) · [Report](../theories/failed/upper-smooth.md).
+Save the [S174G report](../SOURCES.md#s174g-gulf-trio) outside the
+checkout as `$D/3041.pdf`. Both programs use [gulf_ascent.py](gulf_ascent.py)
+to verify report and image hashes. Tested with Python 3.14.6,
+NumPy 2.5.5, SciPy 1.18.1, Pillow 13.0.0, pypdf 7.4.2 and rdata 1.1.0.
+
+```sh
+python3 -IB experiments/upper_smooth.py "$D/3041.pdf" --details
+python3 -IB experiments/upper_smooth_check.py "$D/3041.pdf"
+```
+
+Expect 53 two-source minutes, MAE 40.377 → 34.460 m. For all 117
+minutes the base, gated and unconditional reductions give MAE 39.094,
+36.414 and 33.829 m. The independent implementation returns error
+sums multiplied by five of 22870, 21302 and 19790.
