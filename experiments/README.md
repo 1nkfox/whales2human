@@ -4252,3 +4252,67 @@ The separate pixel calculation verifies 2,686 local rotations and
 computes the exact overall fraction .00020604. The final reversal
 comparison is post hoc. The prior circular test remains in the
 [screen](https://github.com/weals-theater/whales2human/tree/a71fabdbc766bb13d2e644805f23e63ad7711af3/experiments/fresh-50/pac).
+
+With the same S130 PDF and environment, run
+`python3 -IB experiments/quietjoin_review.py "$F"` to substitute only
+the four published times from the [T-130 review](https://github.com/DenisSergeevitch/whales2human/pull/130#pullrequestreview-6431604142).
+Expect 147.611 and 167.182 ms, with no change to the 16 primary windows.
+
+## T-789 on Dominica codas
+
+Use the [S19A table](../SOURCES.md#s19a-retagged-deployment) from
+Assayag et al., saved as RETAG.csv, and Python 3.10+ with the standard
+library. The output file must be new.
+
+```sh
+python3 -I experiments/quietjoin_transfer.py RETAG.csv --details transfer.tsv
+python3 -I experiments/quietjoin_audit.py RETAG.csv transfer.tsv
+```
+
+Expect 323 primary windows on 14 dates, 244.066892 against 249.499855 ms.
+The second script parses decimal times and translates each mark around
+a doubled sequence. It checks windows, both subsets of source evidence,
+overlap and both controls for all 2,658 rows across the eight grids.
+The local file gives row locators and comparisons, including losses.
+Keep the table and local output outside the public tree.
+
+## T-789 May coda transfer
+
+[Plan](quietjoin_may_plan.md) · [Report](../theories/current/quietjoin.md#a-transfer-to-coda-recordings-off-dominica).
+From [Gubnitsky et al. S04](../SOURCES.md#s04-may-recordings)
+put the 27 [sheets](inputs.sha256) and matching 27 [FLACs](may-audio.sha256)
+in `$D/S04` following [Other recordings](#other-recordings).
+Both scripts check the file hashes. Use a fresh private directory
+`$R` outside the checkout. Tested with Python 3.14.6, NumPy 2.5.5,
+xlrd 2.0.2, SoundFile 0.14.0 and libsndfile 1.2.2.
+
+```sh
+python3 -IB experiments/quietjoin_may.py "$D" --details "$R/may.tsv"
+python3 -IB experiments/quietjoin_may_check.py "$D" "$R/may.tsv"
+```
+
+Expect 40 windows in 12 clips, 256.472 vs 272.226 ms. In the
+private TSV each window has a clip name, start in seconds, two
+one-based worksheet rows including the header and the observed
+maximum in samples. Divide the rotation sum by the rotation count
+and then by 60 for the expected maximum in ms. The remaining
+columns report the interpulse separation check and peak-based
+scores. The checker independently extracts from both file types,
+then checks all primary windows and reports extra controls.
+
+## T-789 intact rhythm substitution
+
+Use the S19A CSV and S04 folder above, and a new private output
+directory. The following commands also write private timing files.
+Do not commit them.
+
+```sh
+python3 -IB experiments/quietjoin_may.py "$D" --details "$R/selected.tsv" --marks "$R/marks.tsv"
+python3 -IB experiments/quietjoin_donor.py RETAG.csv "$R/dominica.tsv" "$R/marks.tsv"
+```
+
+The exact count gives 225 and 40 usable same-date windows,
+228.641 vs 228.257 ms and 256.472 vs 265.996 ms for the two
+collections. The other-day counts are 275 and 21. The two files
+dominica.tsv and marks.tsv are also inputs to the [larger comparison
+plan](https://github.com/weals-theater/whales2human/tree/ff9670debe3c948ea4f1abb9b37c82a9af52d2dd/experiments/interval-atlas/paired).
