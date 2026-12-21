@@ -4335,6 +4335,7 @@ python3 experiments/next_click_after.py "$D/clall.txt" clocks
 python3 experiments/next_click_after.py "$D/clall.txt" shared
 python3 experiments/next_click_after.py "$D/clall.txt" level
 python3 experiments/next_click_after.py "$D/clall.txt" shapes
+python3 experiments/next_click_after.py "$D/clall.txt" power 3
 python3 experiments/without_091.py "$D"
 ```
 
@@ -4357,6 +4358,7 @@ measures can run in parallel. `clocks` also needs SciPy. The last command needs 
 | `shared` | Shared stretches 348 s on 119a/b, 367 s on 090a/b, 1,760 s on 241a/b |
 | `level` | 061b/c .30, .27 with depth taken out. 091a/b .46 with the shared clicks, .11 without |
 | `shapes` | *p* .096, .370, .836, .342 |
+| `power` 1 to 5 | Passes the complete rule in 2%, 30%, 92%, 100%, 100% of 40 tries. 48.6 h of 191 h scored |
 | Without 1 April 2015 | Stillness .4525 and .4230, *p* .0076 and .0063. Heard call .1207, whole dates *p* .0955 |
 
 The random draws are seeded. No step needs a manual decision.

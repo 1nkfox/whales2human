@@ -1,6 +1,6 @@
 # Does one whale's click change when the other clicks next?
 
-**No, not by an amount we could see.** A foraging sperm whale clicks about twice a second, for hours. We took pairs of tagged whales that were, at least at times, close enough to hear each other. If a listener shifted each next click by as little as 3 thousandths of a second to fit the other's rhythm, this test would have found it. It found no such shift, on 95 hours of paired recording from eight dates. Changes of pace and pauses did not follow the other whale either.
+**No, not by an amount we could see.** A foraging sperm whale clicks about twice a second, for hours. We took pairs of whales tagged on the same day in the same waters. If listeners shifted every next click by as little as 3 thousandths of a second to fit the other's rhythm, this test would very probably have found it. It found no such shift on eight dates, 95 hours of paired recording. We do not know how far apart the whales were for most of that time, so in part of it they may not have heard each other. Changes of pace and pauses did not follow the other whale either.
 
 **On the way we almost reported a false discovery.** The listener's clicks seemed to lock onto the partner's rhythm, far beyond chance. In those minutes the data file lists *the same clicks for both whales*. Without them it is within chance.
 
@@ -10,7 +10,9 @@
 
 Click times of the tag wearers come from a published table. Two tags of one day give a pair, and each whale is listener and partner in turn. At each listener click we know where it falls in the partner's rhythm and how long the listener's last gap was. We ask if that position says anything about the **next** gap. The comparison is the same pair with the partner's clock wrong by 2 to 20 minutes. That keeps both rhythms and the dive and breaks only the moment.
 
-Every rule was public before its score ([first run](https://github.com/lazarevtill/whales2human/commit/8a23345a), [second run](https://github.com/lazarevtill/whales2human/commit/d0ddad1c)), and set up on wrong clocks only.
+Every rule was public before its score ([first run](https://github.com/lazarevtill/whales2human/commit/8a23345a), [second run](https://github.com/lazarevtill/whales2human/commit/d0ddad1c)). The first was set up on wrong clocks only. **The second was designed after we had seen the true clock on four of its eight dates**: the first scores, the false discovery below and the match in pace. Only the other four dates were unseen, so the rule had to hold on those alone too.
+
+The gaps scored add up to 49 hours of listening, out of 191 if each whale of a pair counts as a listener. The rest is silence, pauses, uneven clicking and the minutes left out.
 
 ## Result
 
@@ -25,7 +27,7 @@ Every rule was public before its score ([first run](https://github.com/lazarevti
 
 The score averages dates equally, in standard deviations of each pair's own wrong clocks. The limit is their 99th percentile.
 
-**How small an effect would show?** We planted one in the real clicks. A steady shift of 3 ms, about 0.6% of a gap, scored 0.95 to 1.78 in eight tries and beat every wrong clock each time. The real score is 0.08. A shift of 2 ms was found in half of the tries and 1 ms never. For pauses, about three points would show.
+**How small an effect would show?** We planted one in every gap of every listener. A shift of 3 ms, about 0.6% of a gap, passed the complete rule in 37 of 40 tries, 4 and 5 ms in all 40, 2 ms in 12 and 1 ms in one. Before the score, eight tries at 3 ms had given 0.95 to 1.78. The real score is 0.08. The 40 tries were made after it. For pauses, about three points would show.
 
 ## The false discovery
 
@@ -52,7 +54,7 @@ Any test that joins coda times with movement on 1 April 2015 should be repeated 
 ## What this does not show
 
 - **Not that they do not hear each other.** If the clicks were marked from each tag's own audio, the shared ones show that the sound arrived at the other tag in those minutes. Whales may listen without shifting a click.
-- **Not every kind of response.** The test cannot see a change of 1 to 2 ms, a skipped click, a response in a few minutes only, or an effect with two preferred positions. The plants showed that.
+- **Not every kind of response.** The test mostly misses a change of 1 or 2 ms. It cannot see a skipped click, a response in a few minutes only, or an effect with two preferred positions. The plants showed that.
 - **Not a perfect lock.** Leaving out shared clicks also removes a listener who matches the partner's arrivals almost exactly. In a simulation with a scatter of 2 ms all such clicks were left out, with 4 ms about half, with 10 ms 6%. The minutes left out are probably also those when the whales were closest.
 - **Not free of every shared click.** On the Norway pair ten half minutes still have 20 to 24% of their clicks at one delay. Such a rest favours a false pass, and there was none.
 - **Not about codas.** The file leaves them out. We could not test if a whale stops clicking when it hears a coda. Only 40 to 50 usable codas arrived while the listener was clicking.

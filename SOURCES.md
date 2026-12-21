@@ -1091,7 +1091,7 @@ The snapshot's [MIT file](https://github.com/neurogen-dev/whale-coda-translator/
 
 **Tiago A. Marques and colleagues**, per-click table `clall.txt` for the study in [TiagoAMarques/SpermWhaleCueRates](https://github.com/TiagoAMarques/SpermWhaleCueRates) (last changed 25 October 2024). The supplement of that repository links the [file on Dropbox](https://www.dropbox.com/scl/fi/eihokxcimaz15y83c4v37/clall.txt?rlkey=uyz2l2l8zrzbx6b73dnio3mji&dl=0). 417,146,705 bytes, downloaded 21 December 2026, SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`. Columns `sss` (seconds since the start of the tag record), `tag` and `z` (depth in m), 7,559,858 clicks on 150 tags, 2001 to 2021. Credit the field, tagging and click annotation teams of each deployment, in Dominica **Shane Gero and the Dominica Sperm Whale Project** with the DTAG teams.
 
-**No license is stated** for the file or the repository. Read for private analysis only. No rows, times or depths from it are redistributed. We have not completed the author list and the citation of the paper. Please correct them if you know them.
+**No license is stated** for the file or the repository. Read for private analysis only. No rows, times or depths from it are redistributed. **The author list and the citation of the paper are missing.** Our tools blocked the lookup of the repository's text and of the paper, so this entry needs completing. Please add them if you know them.
 
 [T-429 · Next click](theories/failed/next-click.md) uses `sss` and `tag` for sw14_119a/b, sw15_061b/c, sw15_078a/b/c/d, sw15_090a/b, sw15_091a/b, sw18_140a/b, sw19_241a/b and sw21_215a/b, and `z` to check the clock against [S06](#s06-depth-and-posture) and to compare depths.
 
