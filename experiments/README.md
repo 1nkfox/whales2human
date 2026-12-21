@@ -4229,3 +4229,30 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Return phase geometry
+
+[T-927 plan](phase-geometry-plan.md) · [Report](../theories/failed/phase-geometry.md)
+
+Save [Assayag et al. S19A](../SOURCES.md#s19a-retagged-deployment)
+as S19A/retag.csv under an external folder D. The reader checks
+SHA-256. Tested with Python 3.14 and NumPy 2.5.5.
+
+```sh
+python3 -IB experiments/phase_geometry.py "$D"
+python3 -IB experiments/phase_geometry_check.py "$D"
+```
+
+Task 0 repeats two gaps and task 1 all gaps. Expect 81 screen,
+16 extra and 99 combined cases. Mean rows give task, panel, dates,
+varying dates, switchable cues, eight losses and five descriptive
+rates or means. Losses are history, cue, donor, training median,
+zero, geometric median and both history and cue with geometry.
+The remaining fields are observed and expected win fractions,
+observed tie fraction and observed and expected advantage.
+Worst rows give excess loss over geometric median, day, lines,
+outcome and losses. Gain rows give mean reduction, 95% limits,
+omission range and dates won. Expect retirement twice. The
+check prints an uneven synthetic example then task, panel,
+loss count and maximum discrepancy. All 432 errors must agree
+to within 1e−9.
