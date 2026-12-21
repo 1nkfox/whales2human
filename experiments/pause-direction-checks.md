@@ -59,3 +59,32 @@ for May without the two uncertain sheets. This is an upper bound
 on available comparisons under those restrictions only. Unique N
 rows still do not guarantee independent encounters. Preserve all
 original scores.
+
+## Inspect the two remaining comparisons
+
+After matching: all seven separated development edges touch S19A
+line 581, followed by nonwearer lines 582 and 583 before the next
+wearer. Later dates have zero edges. May has one, on 140b sheet 27,
+lines 20 and 74, lost under the uncertain-sheet exclusion. Both
+are three-click calls. Their outside gap differences are +5.333
+and −17.950 ms. The same preceding and following wearer click count
+(seven) does not imply the same source on either side.
+
+Print each edge under the separated rule and its intervening marks.
+Also require no intervening mark on either side, and check the bound
+after the two-sheet exclusion. Use three-click timing sensitivity:
+if each timestamp may independently move by at most e, the difference
+of the two gaps moves by at most 4e. Report the smallest e permitting
+a tie and check the other matching limits. This is a deterministic
+perturbation, not a measurement error estimate.
+
+Check only these two triples of calls (sheet rows 19–21 and 73–75)
+in the pinned May audio. Only file metadata examined so far. Decode
+the original mono samples. For every click compare the largest
+absolute deviation from the local mean within ±2 ms to the standard
+deviation in [−20,−5) ms as in T-202. Report the minimum ratio,
+off-scale samples (absolute value ≥.999 within ±2 ms), shifts and
+outer-gap order after recentering. Check ±5 ms separately. Report
+any failure of the ≥5 ratio or clipping screen, any reversal, or
+loss of matching. Recentering is a sensitivity test on recorded
+pressure, never a direct-path or source assignment.

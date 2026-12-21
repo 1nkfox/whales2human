@@ -213,23 +213,78 @@ def select(marks, allow_tiny=False):
     return rows
 
 
-def matches(rows):
-    candidates, similar = [], set()
+def candidates(rows):
     for p, m in product([r for r in rows if r.sign > 0], [r for r in rows if r.sign < 0]):
         if p.n.tag != m.n.tag or p.n.size != m.n.size:
             continue
-        diff = abs(p.elapsed-m.elapsed)
         def dims(s):
             return (*s.n.edges, s.n.end-s.n.t)
         if all(4*max(v, w) <= 5*min(v, w) for v, w in zip(dims(p), dims(m))):
-            similar.update([p.n, m.n])
-            if diff > D('.5'):
+            yield abs(p.elapsed-m.elapsed), p.key, m.key, p, m
+
+
+def maximum(edges):
+    # Left = longer ending, right = shorter. Find disjoint pairs.
+    adj, owner = defaultdict(list), {}
+    for left, right in edges:
+        adj[left].append(right)
+
+    def augment(left, seen):
+        for right in adj[left]:
+            if right in seen:
                 continue
-            candidates.append((diff, p.key, m.key, p, m))
-    print('opposite-order rows before and after elapsed check', len(similar),
-          len({s.n for c in candidates for s in c[-2:]}))
+            seen.add(right)
+            if right not in owner or augment(owner[right], seen):
+                owner[right] = left
+                return True
+        return False
+
+    for left in adj:
+        augment(left, set())
+    # From unmatched left vertices follow alternating paths.
+    reach = set(adj)-set(owner.values())
+    todo, neighbours = list(reach), set()
+    while todo:
+        for right in adj[todo.pop()]:
+            neighbours.add(right)
+            if owner[right] not in reach:
+                reach.add(owner[right])
+                todo.append(owner[right])
+    cover = (set(adj)-reach) | neighbours
+    assert all(u in cover or v in cover for u, v in edges)
+    assert len(set(owner.values())) == len(owner) == len(cover)
+    return sorted(owner.items()), sorted(cover)
+
+
+def bounds(rows, details):
+    graphs = defaultdict(list)
+    for diff, a, b, p, m in candidates(rows):
+        close = diff <= D('.5')
+        clean = p.n.t >= p.w.end and m.n.t >= m.w.end
+        for kind, include in enumerate((close, clean and close, clean)):
+            if include:
+                graphs[kind, p.n.day].append((a, b))
+    for k, label in enumerate(['original', 'separated', 'separated-no-elapsed']):
+        total = links = 0
+        by_day = {}
+        for day in sorted({s.n.day for s in rows}):
+            graph = graphs[k, day]
+            pairs, cover = maximum(graph)
+            links += len(graph)
+            total += len(pairs)
+            by_day[day] = len(pairs)
+            if details and graph:
+                print('certificate', label, day, 'negative-positive', pairs, 'cover', cover)
+        print('bound', label, 'edges', links, 'maximum', total, by_day)
+
+
+def matches(rows):
+    similar = list(candidates(rows))
+    close = [c for c in similar if c[0] <= D('.5')]
+    print('opposite-order rows before and after elapsed check',
+          *(len({s.n for c in g for s in c[-2:]}) for g in (similar, close)))
     used, wins, dates = set(), 0, set()
-    for _, _, _, p, m in sorted(candidates):
+    for _, _, _, p, m in sorted(close):
         if p.n in used or m.n in used:
             continue
         used.update([p.n, m.n])
@@ -368,6 +423,7 @@ def screens(rows):
 
 
 def run(panel, frozen, details):
+    bounds(panel['primary'], details)
     recover(panel['primary'], frozen['primary'] if frozen is not None else None)
     if frozen is None:
         screens(panel['primary'])
