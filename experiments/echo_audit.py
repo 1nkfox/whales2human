@@ -19,7 +19,7 @@ def check(root, details=False):
         raise ValueError("Check regular-click input")
     reg = loadmat(path)["whale"].ravel()
     counts = Counter()
-    gains = []
+    gains, ranks, geometry = [], [], []
     intervened = []
     for i, e, start, p, gap in CLOCK["read"](root):
         if abs(gap) > 1.00001:
@@ -35,6 +35,8 @@ def check(root, details=False):
 
         r = reg[i-1]
         t, z = r["CLreg"].ravel(), r["CLreg_depth"].ravel()
+        if not t.size and z.size == 1 and np.isnan(z[0]):
+            z = z[:0]
         if r["dive_no"].item() != i or len(t) != len(z):
             raise ValueError(f"Unmatched records on dive {i}")
         x = np.array([t, np.floor(t+.5), t-11.27, t+11.27])
@@ -43,7 +45,8 @@ def check(root, details=False):
         cover = ok & np.isfinite(err).all(axis=0)
         print("dive, regular, valid, common", i, len(t), ok.sum(), cover.sum())
         for label, a in zip(("zero", "rounded", "minus", "plus"), err):
-            print(label, "median p95", *np.percentile(a[cover], [50, 95]).round(6))
+            if cover.any():
+                print(label, "median p95", *np.percentile(a[cover], [50, 95]).round(6))
         unique, index, n = np.unique(t, return_index=True, return_counts=True)
         lookup = {u: err[0, k] for u, k, m in zip(unique, index, n)
                   if m == 1 and ok[k] and np.isfinite(err[0, k])}
@@ -52,7 +55,7 @@ def check(root, details=False):
         clicks = clicks[np.isfinite(clicks)]
         dep = depth(clicks)
         obs = {j: (cue, delay) for j, cue, delay in points}
-        local = Counter()
+        local, rank = Counter(), Counter()
         examples = {}
         for j, _ in w:
             cue, delay = obs[j]
@@ -63,6 +66,7 @@ def check(root, details=False):
             since = end - clicks.searchsorted(cue+.001, side="right")
             intervening = since > 0
             last = end-1
+            rank.update(end-k for k in np.flatnonzero(abs(clicks[:end]-cue) <= .001))
             error = abs(750*(arrival-clicks[:end])-(dep[:end]+depth(arrival))/2)
             finite = np.flatnonzero(np.isfinite(error))
             best = None
@@ -79,7 +83,11 @@ def check(root, details=False):
             examples.setdefault((int(recent), int(geom)), j)
             if details:
                 print("cell", i, j, "intervening", max(0, since), "hits", int(recent), int(geom))
-        print("exact joins", len(subset), "median p95", *np.percentile(subset, [50, 95]).round(6))
+        if subset:
+            print("exact joins", len(subset), "median p95", *np.percentile(subset, [50, 95]).round(6))
+        ranks.append({int(k): v/len(w) for k, v in rank.items()})
+        geometry.append(local["geometry"]/len(w))
+        print("hits by backward rank", {int(k): v for k, v in sorted(rank.items())})
         print("recovery", dict(local), "example cells (recent, geometry)", examples)
         counts.update(local)
         counts["linked"] += len(subset)
@@ -90,6 +98,13 @@ def check(root, details=False):
     omitted = [np.delete(gains, j).mean() for j in range(len(gains))]
     print("total", dict(counts), "lookup support", 2*counts["linked"] >= counts["n"])
     print("geometry minus recent, omissions", np.mean(gains), *omitted)
+    for drop in [None, *range(len(gains))]:
+        keep = [i for i in range(len(gains)) if i != drop]
+        keys = sorted(set().union(*(ranks[i] for i in keep)))
+        best = max(keys, key=lambda k: sum(ranks[i].get(k, 0) for i in keep))
+        score = np.mean([ranks[i].get(best, 0) for i in keep])
+        fit = np.mean([geometry[i] for i in keep])
+        print("omit index, best rank, rank hits, geometry, lead", drop, best, score, fit, fit-score)
     if counts["intervened"] < 10 or np.count_nonzero(intervened) < 2:
         print("insufficient intervening clicks")
     else:
