@@ -4229,3 +4229,42 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## S07 clip crops
+
+[NEW · S07 clip crops](s07-join-audit/README.md) checks whether the [S07](../SOURCES.md#s07-wham-clips) WhAM clips contain the [S01](../SOURCES.md#s01-dominica-dialogues) DominicaCodas codas paired with them by length and order ([frozen plan](s07-join-audit/PLAN.md), [pairs](s07-join-audit/clip-rows.csv)). Put the 1,501 WAVs in `$D/S07` as in the [clip boundary check](#clip-boundary-check). Every script verifies the combined WAV digest and the `DominicaCodas.csv` checksum. The comparison with Zer0dot's links verifies `join.csv` against [S207R](../SOURCES.md#s207r-artifact-audit). Tested with Python 3.10.4, NumPy 2.2.6 and SciPy 1.15.3. No other package, network call or manual step. Use a fresh output folder `$O`.
+
+```sh
+mkdir -p "$D/S01" "$D/S207R" "$O"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv -o "$D/S01/DominicaCodas.csv"
+curl -fLsS https://raw.githubusercontent.com/Zer0dot/sperm-whale-coda-labels/f5f7a5ba19589efa341e7a33c80b3a32bff3042c/out/join.csv -o "$D/S207R/join.csv"
+S=experiments/s07-join-audit
+export OPENBLAS_NUM_THREADS=1
+python3 -I $S/selftest.py
+python3 -I $S/check.py --self-test
+python3 -I $S/map_check.py "$D" "$D/S207R/join.csv"
+python3 -I $S/tune.py "$D" "$O"            # about 2 min
+python3 -I $S/score.py "$D" "$O"           # about 2 min, 3 processes
+python3 -I $S/summarize.py "$O" > "$O/summary.txt"
+python3 -I $S/edge_rank.py "$D" "$O"
+python3 -I $S/overlap.py "$D" "$O"
+python3 -I $S/overlap_check.py "$D" "$O" "$D/S207R/join.csv"
+python3 -I $S/group_search.py "$D" "$O"
+python3 -I $S/recover.py "$D" "$O"         # about 8 min
+python3 -I $S/recover_date.py "$D" "$O"    # about 2 min
+python3 -I $S/w04_rows.py "$D" "$O"
+python3 -I $S/check.py "$D" "$O"           # separate implementation, about 3 min
+```
+
+- `map_check.py`: 1,403 pairs, each within 0.6 ms of `Duration` + 1 s. The rebuilt chain equals the pairs on 1,403/1,403, and on clips 1423–1501 it is 36 links against 29–40 with shuffled order. Zer0dot names the same row for 1,375 of its 1,382 links, and 781 of its links are on 48 kHz or 44.1 kHz stereo clips.
+- `tune.py` chooses k 15, rel 0.05, sep 5 ms, tol 2 ms.
+- `summary.txt` opens with the frozen block table: 44.1 kHz mono 328/348, 120 kHz 181/199, 96 kHz 25/38 (unresolved), 44.1 kHz stereo 0/21 and 48 kHz 1/695 (both contradicted). It continues with the artefact checks and support by date. `summarize.py` also writes `classes.csv` with one class per clip.
+- `edge_rank.py`: start edge in the top 10% for 293/362 (44.1 kHz mono), 185/199 (120 kHz), 70/774 (48 kHz) and 2/25 (44.1 kHz stereo).
+- `overlap.py`: 599 pairs. `overlap_check.py`: 349/349 48 kHz pairs on one date, null mean 263.4 (p = 0.001).
+- `group_search.py`: at 48 kHz, 40 of 774 in the group against 6.1% for decoys, and 0 of 27 in-clip fits within 15 ms of the anchor.
+- `recover.py`: frozen anchored matches at 44.1 kHz mono 20/20 (odd) and 17/18 (even), at 120 kHz 12/12 and 9/9, at 48 kHz 3 confident with none joined and none fitting the length.
+- `recover_date.py`: 48 kHz 1 anchored and 7 free same-date matches, none fitting the length.
+- `w04_rows.py`: 43/43 dates agree with `fourth-by-day.csv`, and four sharp openings sit on 48 kHz clips 490, 655, 656 and 765.
+- `check.py` gives the same block table and edge-rank table and ends with `agreement with the main scripts: classes 1402/1402 (differ: []); edge ranks 1501/1501 (differ: [])`.
+
+SHA-256 prefixes of the files in `$O`: `tune.csv` e99e0a49, `score.csv` 8ae9df67, `summary.txt` 00f57e5c, `classes.csv` 9c0edd8d, `edge_rank.csv` ecdc116f, `overlaps.csv` 5248f933, `group_search.csv` 8287ab72, `recover.csv` f432b0c2, `recover_date.csv` acafef10. They are byte-identical to the scored run. The separate implementation (`check.py`) agrees on 1,402/1,402 clip classes and 1,501/1,501 edge ranks.
