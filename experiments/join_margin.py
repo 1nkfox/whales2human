@@ -3,6 +3,7 @@
 import math
 import runpy
 import sys
+from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import mean, median
@@ -180,6 +181,107 @@ def report(data):
                 )
 
 
+def timing_reference(rows, days, data):
+    """Post hoc split of the censored parent's tag-level expectation."""
+    counts = defaultdict(Counter)
+    gaps, lags = [], []
+    for tag, batches in jo["groups"](data, lambda part: part[0]):
+        day = counts[days[tag]]
+        waits = [w for _, _, pool in batches for w in pool]
+        calls = sorted(
+            (c for c in rows if c.tag == tag and c.wearer and not c.disputed),
+            key=lambda c: (c.start, c.line),
+        )
+        onsets = [c.start for c in calls]
+
+        def cue(t):
+            j = bisect_right(onsets, t)
+            if not j or onsets[j - 1] <= t - S:
+                return None
+            if j > 1 and onsets[j - 2] > t - S:
+                day["multiple"] += 1
+            return calls[j - 1]
+
+        for w in waits:
+            if not w.event:
+                continue
+            # Include the event's own wait. Every eligible wait has equal weight.
+            size = present = before = 0
+            for other in waits:
+                if other.age < w.age:
+                    continue
+                size += 1
+                t = other.b.end + w.age
+                a = cue(t)
+                if a:
+                    present += 1
+                    before += a.times[1] > t + 2 * MS
+            day["expected"] += present / size
+            day["early_expected"] += before / size
+            b = w.event
+            a = cue(b.start)
+            if not a:
+                continue
+            early = a.times[1] > b.start + 2 * MS
+            tie = abs(a.times[1] - b.start) <= 2 * MS
+            lag = b.start - a.start
+            lags.append(lag)
+            gaps.append(a.times[1] - a.start)
+            shared = any(abs(s - u) <= MS for s in b.times for u in a.times)
+            day.update(
+                cued=1,
+                early=early,
+                shared=shared,
+                early_shared=early and shared,
+                tie_shared=tie and shared,
+                coincident=lag == 0,
+            )
+            for limit in (10, 50, 100):
+                day[limit] += early and lag <= limit * MS
+
+    def show(label, c):
+        e = c["expected"]
+        before = c["early_expected"]
+        scaled = c["cued"] * before / e if e else 0
+        print(
+            "reference",
+            label,
+            c["cued"],
+            c["early"],
+            f"{e:.6f}",
+            f"{before:.6f}",
+            f"{scaled:.6f}",
+        )
+        return c["early"] / c["cued"] - before / e if c["cued"] else 0
+
+    print("reference date cued early expected_cued expected_early scaled_early")
+    for d, c in sorted(counts.items()):
+        show(d, c)
+    all_days = sum(counts.values(), Counter())
+    show("all", all_days)
+    omissions = [show("omit-" + d, all_days - counts[d]) for d in sorted(counts)]
+    print("omit range, observed minus expected share", min(omissions), max(omissions))
+    print(
+        "multiple comparisons, ties at onset, shared, early shared, ambiguous shared, early <=10/50/100 ms",
+        *(
+            all_days[k]
+            for k in [
+                "multiple",
+                "coincident",
+                "shared",
+                "early_shared",
+                "tie_shared",
+                10,
+                50,
+                100,
+            ]
+        ),
+    )
+    # Each onset delay is equally likely at each first gap under permutation.
+    ordered = sorted(lags)
+    print("permutation mean", mean(bisect_left(ordered, g - 2 * MS) for g in gaps))
+
+
 def clocks(rows, days, data):
     """Keep the actual A of the parent event fixed when moving to grid time."""
     tally = defaultdict(Counter)
@@ -280,6 +382,7 @@ if __name__ == "__main__":
     days, rows = jo["source"](Path(sys.argv[1]))
     data = jo["parent"](rows, days, False)
     clocks(rows, days, data)
+    timing_reference(rows, days, data)
     for complete in (False, True):
         print("Require full span", complete)
         report(list(batches(days, data, complete)))

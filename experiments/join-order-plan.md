@@ -207,3 +207,10 @@ Also report the exact mean if the observed onset delays are permuted
 over the 275 observed A first gaps. This conditions on the observed
 pairs and cannot test their excess. Recount shared marks and very short
 lags. Use a second source calculation and label these checks post hoc.
+
+The comparison gives 108.734 expected on the 275 scale and a permutation
+mean of 124.164. Follow the reviewer's uncertainty check by resampling
+the 14 whole dates with replacement 20,000 times (seed 564, sorted dates).
+Recompute the pooled observed share minus the pooled expected share
+on each draw. Report the central 95% as a descriptive sensitivity check.
+The reviewer's approximate interval is already known.
