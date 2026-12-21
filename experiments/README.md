@@ -4229,3 +4229,7 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Reweighting the third-click warning
+
+[T-932](../theories/failed/risk-bound.md) · Use Python 3.11+ and the [S01 dialogue CSV](../SOURCES.md#s01-dominica-dialogues). Run `python3 -I experiments/risk_bound.py /path/to/sperm-whale-dialogues.csv`. Expect 159/509 and 19/133 misses, then 6/74 on alternate views. The upper bounds are .001461830, .000001405 and .000034903. The repeated-wearer deletion is hard-coded. Check the shared Name for focal sw078a and sw085a rows in [S82R](../SOURCES.md#s82r-recording-identifiers) allcodas. No workbook required for scoring.
