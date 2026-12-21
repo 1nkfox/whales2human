@@ -103,3 +103,37 @@ interval from two dates. No threshold search or second confirmatory claim.
 Run python3 -I experiments/lag_switch.py DATA 20 --details and then
 the same command with 23. DATA contains S04. Use NumPy, xlrd and
 SoundFile. Inputs and mixtures stay outside the repository.
+
+## After 20 May and before scoring 23 May
+
+The first scorer at local 8966ea21 gave 121/4288 single-position
+successes on 268 row pairs (2.82%, below 10%). The isolated window
+tracked both delays in 1228/4288 trials. Moving four competitors
+together gave 319/1072 successes, including 209/1072 with matching
+odd and even readings. Primary component controls never tracked both.
+The detailed 20 May transcript has SHA-256
+`8d46c58fe9ea30790e0b347e0c41f1bad2aab02059ff7d75aa27cf935250aca8`.
+We read both dates' samples for duplicate screening. No 23 May
+mixture scores yet. Keep the original scorer unchanged on that date.
+
+### Diagnostics motivated by the first date
+
+Equal peak levels and precisely aligned peaks could exaggerate
+repeatability. [#389](../theories/failed/level-delay.md) found large
+level contrasts on these recordings. As a stress test, use addition
+only, preserve native levels, align by the supplied marks instead
+of local peaks, and crop to the target window before centering. In
+each case the target gaps remain 150 and 270 samples. Also change
+one assumption at a time from positive addition at equal peaks with
+full windows. Count one-position, four-position and odd/even successes,
+and corresponding controls. Report the share of native peak ratios
+outside 0.5–2 and results excluding near-limit pairs. The strict
+combination is still artificial. Marks need not align physical onsets.
+
+For the primary mixtures separate the products at zero lag from the
+products at delays 120–300. Try signed mixture numerators divided by
+summed source energies and the converse, with absolute values taken
+before aggregation. Does changing only the denominator account for
+any two-delay hits? Reuse all pairs with no retuning. These follow-ups
+are exploratory even on the later date and cannot change the primary
+frequency decision. Use the same command plus --checks.
