@@ -1,0 +1,72 @@
+# T-1002 · Does synchrony between voices build up during an exchange?
+
+**No. The prediction failed, and the difference ran the other way.** If voices align because they entrain to each other, alignment should be weaker early in an exchange than late. In 39 Dominica exchanges it was **stronger early**: cross-voice onsets within half a second ran at **1.93 times** the rate their rhythms explain in the first half and **1.66 times** in the second. The frozen rule reads this as *decay*. That reading is fragile, it rests on reused dates, and it should be treated as an exploratory pattern, not a finding.
+
+What does hold in both halves is the co-onset excess itself, which [#902](https://github.com/DenisSergeevitch/whales2human/pull/902) reported on another annotation of these recordings.
+
+Exploratory · [plan](../../experiments/sync-buildup-plan.md) frozen in `72b092e`, scorer and self-test committed in `a1ff5e5` before any recording was scored · @sergey-nechaev · [#1002](https://github.com/DenisSergeevitch/whales2human/pull/1002)
+
+## Why ask
+
+The merged results split cleanly. What held concerns one call's own structure ([W01](../../discoveries/closing.md), [W04](../../discoveries/fourth-click.md)), the caller's own behaviour ([W02](../../discoveries/dive.md)), or a joint change too fast to be a reply ([W03](../../discoveries/paired-starts.md)). Every merged forecast of one whale's behaviour from another's sound has failed. One reading is that codas work less like addressed messages and more like a chorus. I derived one prediction from that reading and scored it.
+
+## The test
+
+An exchange is one `REC` of [S01](../../SOURCES.md#s01-dominica-dialogues) on the seven development dates with two or more local roles. Its codas are split in half by count. A co-onset is a pair of codas from different roles in the same half, starting at most 0.5 s apart. The null shifts every role's onsets by 2–10 s inside the half and wraps them, 1,000 times: rhythm and activity are kept, fine alignment is broken. R is observed over null; the contrast is D = ln R_late − ln R_early, tested by flipping its sign within exchange.
+
+Of 153 development recordings, 60 have one role, 49 lack two roles with three codas in each half, and 5 have a half shorter than 20 s. **39 exchanges on 7 dates** remain.
+
+## Result
+
+| Half | Co-onsets | Null mean | Null 97.5% | Ratio |
+| --- | ---: | ---: | ---: | ---: |
+| early | 232 | 120.5 | 156.0 | **1.93** |
+| late | 180 | 108.2 | 136.0 | **1.66** |
+
+Mean D = **−0.195** over 39 exchanges; 15 positive, 24 not; sign-flip p = **0.030**.
+
+| Date | Exchanges | Mean D |
+| --- | ---: | ---: |
+| 2014-04-16 | 4 | −0.092 |
+| 2014-04-24 | 1 | +0.132 |
+| 2014-04-29 | 2 | −0.760 |
+| 2015-03-02 | 11 | +0.157 |
+| 2015-03-19 | 3 | −0.614 |
+| 2015-03-26 | 8 | −0.127 |
+| 2015-03-31 | 10 | −0.473 |
+
+Five of seven dates are negative, and without 2015-03-02 the mean is −0.334 (p = 0.0005). Those are the three conditions the plan set for *decay*, so that is the frozen reading. **Build-up, the prediction under test, is rejected**: it needed a positive mean and got a negative one.
+
+## Why the decay reading should not be leaned on
+
+- **It depends on one date.** Leaving out 2015-03-31 gives mean D −0.099, p = 0.34, with 15 exchanges positive and 14 not. Leaving out 2014-04-29 or 2015-03-19 gives p ≈ 0.07.
+- **It depends on the window.** At 0.25 s the mean is −0.136 (p = 0.31) and at 1 s it is −0.096 (p = 0.32). Only the pre-set 0.5 s window crosses 0.05. The ratios stay above 1 in both halves at every window (2.10 and 2.00; 1.45 and 1.34).
+- **At the date unit it is nowhere.** Five of seven dates gives a one-sided sign p of 0.23. As [T-978](https://github.com/DenisSergeevitch/whales2human/pull/978) showed, seven dates need seven.
+- **The largest date goes the other way.** 2015-03-02, with the most exchanges, is positive.
+- **"Early" is early in the annotation.** A `REC` is whatever stretch was annotated. If annotators tend to begin a stretch at a conspicuous overlap, co-onsets would cluster early for that reason alone. This table cannot exclude that, and it is the strongest rival to any behavioural reading.
+
+## Checks
+
+- **Self-test before scoring.** On synthetic streams, independent roles gave mean D −0.033 and a pooled ratio of 1.03; a planted late alignment gave mean D +1.47. Both passed before any recording was read.
+- **Recount by a second code path.** A separate pairwise loop over the raw rows reproduced 232 and 180 exactly.
+- **Double credit (post hoc).** A co-onset could be one coda annotated under two roles. Applying W01's duplicate rule — equal click count, every gap within 2 ms — flags **0 of 232** early and **2 of 180** late. Double credit does not produce the excess or the difference.
+- **Lags (post hoc, descriptive).** Early: 23 under 50 ms, 103 at 50–250 ms, 106 at 250–500 ms. Late: 20, 88, 72.
+
+## What this means
+
+- **The one prediction I derived from the chorus reading lost.** Alignment is not established during the annotated exchange. That does not test the chorus reading as a whole, and it does not support it: the reading has now made one scored prediction and failed it.
+- The co-onset excess is present from the first half onward, which is compatible with voices already aligned when annotation begins and equally with an annotation habit. It is a timing correlation on one recorder. A recorder is not a listener, role labels are annotations, and nothing here says when either sound reached the other animal.
+- No discovery changes and no progress-bar check moves.
+
+**Next test.** The decisive version needs exchanges whose true beginning is known: continuous recordings where the first coda after a long documented silence can be identified, so that "early" means early in the exchange and not in the annotation. On those, the early-versus-late contrast separates prior alignment from an annotation habit.
+
+## Replay
+
+```sh
+D="$HOME/whales2human-inputs"
+python3 -I experiments/sync_buildup.py --dialogues "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Fixed seed, no third-party package, about a minute. Expect 39 exchanges, ratios 1.93 and 1.66, mean D −0.195, sign-flip p 0.0295. `--self-test` runs the synthetic check alone.
+
+[Plan](../../experiments/sync-buildup-plan.md) · [Replay](../../experiments/README.md#synchrony-build-up) · [Log](../../LOG.md) · [Source](../../SOURCES.md#s01-dominica-dialogues)
