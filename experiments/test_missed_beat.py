@@ -1,8 +1,8 @@
 """Synthetic tests only. Do not import any external PR code."""
 
-from pathlib import Path
 import runpy
 import unittest
+from pathlib import Path
 
 import numpy as np
 
@@ -67,6 +67,28 @@ class Tests(unittest.TestCase):
         self.assertEqual(c.mask.tolist(), [[False, False]])
         self.assertFalse(c.x[0, 24])
         np.testing.assert_allclose(api["weights"]([1, 1, 2]), [0.5, 0.5, 1])
+
+    def test_history_is_strictly_past(self):
+        t = np.array([0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 15]) * S
+        odds = np.exp(api["previous"](t, api["rhythm"](t)))
+        np.testing.assert_allclose(odds[:6], 1 / 5)
+        np.testing.assert_allclose(odds[6:12], 2 / 5)
+        self.assertAlmostEqual(odds[-1], 2 / 6)
+        # An occupied second can contribute at most one even in a rapid burst.
+        times = np.array([0, S, 2 * S - 3, 2 * S, 29 * S, 30 * S])
+        self.assertEqual(api["active"](times, np.array([30 * S])).tolist(), [4])
+
+    def test_cue_deadline(self):
+        b = np.r_[np.arange(6) * S, 7 * S]
+        for tick, hit in [
+            (5_799_999_999, 0),
+            (5_800_000_000, 1),
+            (6_200_000_000, 1),
+            (6_200_000_001, 0),
+        ]:
+            a = np.r_[np.arange(6) * S, tick, 7 * S]
+            self.assertEqual(cases(a, b).x[0, 24], hit)
+        self.assertEqual(len(cases(np.arange(7) * S, b).key), 0)
 
     def test_future(self):
         b = np.arange(20) * S

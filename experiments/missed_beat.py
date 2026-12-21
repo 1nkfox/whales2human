@@ -2,9 +2,9 @@
 
 import argparse
 import csv
+import hashlib
 import io
 import zipfile
-import hashlib
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from itertools import combinations, product
@@ -46,8 +46,13 @@ class Stream:
     row: np.ndarray
 
 
+def signature(filename):
+    lines = Path(__file__).with_name("missed-beat.sha256").read_text().splitlines()
+    return {name: sha for sha, name in (line.split() for line in lines)}[filename]
+
+
 def read(path, groups):
-    pin = Path(__file__).with_name("missed-beat.sha256").read_text().split()[0]
+    pin = signature("clall.txt")
     with path.open("rb") as f:
         if hashlib.file_digest(f, "sha256").hexdigest() != pin:
             raise ValueError("Wrong S429C input")
@@ -293,10 +298,15 @@ def combine(parts):
     )
 
 
+# x has B history 0:10, A history 10:20, relative depth and phase
+# 20:24, current and stale cues 24:26, occupied bins 26:28, log odds
+# from earlier delays on B then A 28:30. The five fits share rows.
 MODELS = [[], list(range(10)), list(range(24)), [*range(24), 25], list(range(25))]
 
 
 def score(train, test, screen, version):
+    """0 raw, 1 occupied, 2 occupied with past B odds, 3 simple controls."""
+
     def evaluate(c):
         m = ~c.mask[:, screen] if screen is not None else np.ones(len(c.key), bool)
         x = c.x[m]
@@ -396,16 +406,16 @@ def make(data, groups, travel=0, save=None, inspect=True):
                     finds = inspect_gap(a, b, periods[d + y])
                     for shift, (stats, hits) in finds.items():
                         flanks[shift].update(stats)
-                        for key, left, right, code in hits:
+                        for key, before, after, code in hits:
                             pair_details.append(
-                                f"{key} {x}{y} {shift} {left} {right} {code}"
+                                f"{key} {x}{y} {shift} {before} {after} {code}"
                             )
                             if not shift:
                                 labels[key].append(code)
                                 unique_links.add(
-                                    tuple(sorted((key, left)))
+                                    tuple(sorted((key, before)))
                                     if code == "empty"
-                                    else (key, left, code)
+                                    else (key, before, code)
                                 )
         samples[d] = combine(parts)
         print(d, dict(totals))
@@ -437,7 +447,7 @@ def make(data, groups, travel=0, save=None, inspect=True):
 
 
 def check_depth(data, path):
-    pin = Path(__file__).with_name("missed-beat.sha256").read_text().split()[2]
+    pin = signature("buzz.zip")
     if hashlib.sha256(path.read_bytes()).hexdigest() != pin:
         raise ValueError("Wrong S101B input")
 
@@ -478,7 +488,7 @@ def check_depth(data, path):
 
 
 def outside(path):
-    pin = Path(__file__).with_name("missed-beat.sha256").read_text().split()[4]
+    pin = signature("ListOfTagsUsed.txt")
     if hashlib.sha256(path.read_bytes()).hexdigest() != pin:
         raise ValueError("Wrong S429C tag list")
     dates = {}
@@ -604,6 +614,8 @@ def main():
     args = p.parse_args()
     groups = DOM if args.development else DOM | AWAY | CONTROL
     if args.details:
+        if args.details.resolve().is_relative_to(Path(__file__).resolve().parents[1]):
+            p.error("Use a private folder outside the repository for row outputs")
         args.details.mkdir(parents=True, exist_ok=True)
     areas = outside(args.list) if args.list and not args.development else {}
     data = read(args.path, groups | {tag[:8]: tag[8:] for tag in areas})

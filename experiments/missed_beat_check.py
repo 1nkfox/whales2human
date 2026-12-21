@@ -8,17 +8,18 @@ import argparse
 import hashlib
 import math
 import shlex
-from bisect import bisect_left as lower, bisect_right as upper
+from bisect import bisect_left as lower
+from bisect import bisect_right as upper
 from collections import Counter, defaultdict
 from decimal import Decimal
-from itertools import permutations
+from itertools import permutations, product
 from pathlib import Path
 from statistics import pstdev
 
 import numpy as np
 from scipy.optimize import root
-from scipy.special import expit, betaln
 from scipy.spatial import cKDTree
+from scipy.special import betaln, expit
 
 NS = 10**9
 # Relative centiseconds in #429 and #505. Clock strings from T-119.
@@ -190,7 +191,7 @@ def check_gap(a, b, i, p, delta):
     return a.ix[j], a.ix[k], label
 
 
-def rebuild(d, streams):
+def rebuild(streams):
     cases = []
     links = []
     for first, last in sorted(permutations(streams, 2), key=lambda p: (sorted(p), p)):
@@ -272,14 +273,14 @@ def verify(rootdir, blocks):
     tables = {}
     pairs = total = gaps = 0
     high = 0
-    for day, offsets in PAIRS.items():
+    for day in PAIRS:
         streams = {
             k[-1]: History(blocks.pop(k)) for k in list(blocks) if k.startswith(day)
         }
-        table, links = rebuild(day, streams)
-        np.testing.assert_allclose(
-            table, read_table(rootdir / f"{day}-all.txt"), rtol=1e-7, atol=1e-7
-        )
+        table, links = rebuild(streams)
+        source = read_table(rootdir / f"{day}-all.txt")
+        np.testing.assert_array_equal(table[:, :4], source[:, :4])
+        np.testing.assert_allclose(table, source, rtol=1e-7, atol=1e-7)
         if links != sorted((rootdir / f"{day}-links.txt").read_text().splitlines()):
             raise ValueError(f"{day} gap mismatch")
         gaps += len(links)
@@ -307,17 +308,65 @@ def verify(rootdir, blocks):
             activity + [28],
         ],
     }
+    summaries = defaultdict(list)
     for d, table in tables.items():
         if not len(table):
             continue
         train = np.vstack([tables[k] for k in TRAIN if k != d])
         total += len(table)
+        forecasts = []
         for name, models in specs.items():
             ref = read_table(rootdir / f"{d}-{name}.txt")
             pred = np.column_stack(
                 [table[:, [0, 1, 28, 29]], *(fitted(train, table, m) for m in models)]
             )
+            np.testing.assert_array_equal(pred[:, :4], ref[:, :4])
+            np.testing.assert_allclose(pred[:, 4:], ref[:, 4:], atol=1e-6, rtol=0)
             high = max(high, float(np.max(abs(pred - ref))))
+            freq = Counter(table[:, 0])
+            losses = np.logaddexp(0, pred[:, 4:] * (1 - 2 * table[:, 1:2]))
+            forecasts.append(
+                np.average(losses, weights=[1 / freq[k] for k in table[:, 0]], axis=0)
+            )
+        raw_scores, occupied, history, checks = forecasts
+        summaries["develop" if d in TRAIN else "away"].append(
+            [
+                raw_scores[1] - occupied[1],
+                occupied[1] - history[1],
+                checks[2] - history[1],
+                checks[3] - history[1],
+                raw_scores[2] - raw_scores[4],
+                history[2] - history[4],
+            ]
+        )
+    for panel, vals in summaries.items():
+        for label, g in zip(
+            (
+                "activity",
+                "earlier_B",
+                "swap_histories",
+                "motion",
+                "cue",
+                "cue_with_history",
+            ),
+            np.array(vals).T,
+        ):
+            omit = (sum(g) - g) / (len(g) - 1)
+            tail = sum(
+                np.dot(g, s) >= sum(g) - 1e-12 for s in product((-1, 1), repeat=len(g))
+            )
+            print(
+                panel,
+                label,
+                "gain",
+                round(g.mean(), 8),
+                "loo",
+                round(min(omit), 8),
+                round(max(omit), 8),
+                "sign",
+                tail,
+                2 ** len(g),
+            )
     print(
         "paired before screen, after, flank links, max discrepancy",
         pairs,
@@ -352,6 +401,8 @@ def single_test(directory, blocks, areas, train, spec):
         y = test[:, 1]
         raw = np.column_stack([fitted(train, test, m) for m in spec])
         ref = read_table(directory / f"{tag}-single.txt")
+        np.testing.assert_array_equal(test[:, :3], ref[:, :3])
+        np.testing.assert_allclose(raw, ref[:, 3:], atol=1e-6, rtol=0)
         delta = max(delta, float(abs(np.column_stack([test[:, :3], raw]) - ref).max()))
         err = np.logaddexp(0, raw * (1 - 2 * y[:, None]))
         n, k = len(y), int(sum(y))
