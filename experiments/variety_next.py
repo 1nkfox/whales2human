@@ -250,22 +250,32 @@ def fit(x, y, test):
     raise ArithmeticError("Fit did not converge")
 
 
-def predict(turns, field):
+def predict(turns, field, omit=None):
     x, y, v, switched = map(np.array, zip(*(features(t, field) for t in turns)))
     tags = np.array([t.target.tag for t in turns])
     base = np.empty(len(y))
     offset = np.empty(len(y))
     dev = np.isin(tags, DEV)
     for tag in sorted(set(tags)):
+        if tag == omit:
+            continue
         test = tags == tag
-        train = dev & ~test
+        train = dev & ~test & (tags != omit)
+        if omit and len(set(y[train])) < 2:
+            print("refit excluding", omit, "impossible for", tag, "training switches", sum(y[train]))
+            continue
         base[test] = fit(x[train], y[train], x[test])
         for s in (True, False):
             same = switched == s
             ref = v[train & same]
             mu = ref.mean() if len(ref) else v[train].mean()
             offset[test & same] = np.log(2)*(v[test & same] - mu)
-    return tags, y, base, offset, switched, v
+        if omit:
+            a = (expit(base[test]) - y[test])**2
+            b = (expit(base[test] + offset[test]) - y[test])**2
+            print("refit excluding", omit, tag, f"{a.mean():.8f} {b.mean():.8f} {(a-b).mean():+.8f}")
+    if not omit:
+        return tags, y, base, offset, switched, v
 
 
 def summarize(label, tags, y, base, offset, blocks=None):
@@ -351,10 +361,12 @@ def audit(root, data, turns):
         own_offset[i] = np.log(2)*(own[i] - (ref.mean() if len(ref) else own[training].mean()))
         by_block[tags[i], t.target.rec, t.a[-1].role, switch[i]].append(i)
     print("post hoc: add B variety instead", f"{gain(own_offset):+.8f}")
-    for tag in sorted(set(tags) - {"106a"}):
-        train = (tags != "106a") & (tags != tag)
-        if len(set(y[train])) < 2:
-            print("refit excluding 106a impossible for", tag, "training switches", sum(y[train]))
+    predict(turns, "label", omit="106a")
+    training_counts = [t.b[-1].n for t in turns if t.target.tag != "106a"]
+    print("106a training, last B counts", dict(Counter(training_counts)))
+    print("prior B ongoing at A onset / issue",
+          sum(t.b[-1].end > t.a[-1].start for t in turns),
+          sum(t.b[-1].end > t.a[-1].end + S//2 for t in turns))
 
     (key, ix), = [(k, ix) for k, ix in by_block.items() if np.ptp(v[ix]) > 0]
     print("nonzero A variety", sum(v > 0), "movable stratum", *key, len(ix), "switches", sum(y[ix]))
