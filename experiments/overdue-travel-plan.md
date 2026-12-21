@@ -139,3 +139,34 @@ Expect at least one additional exclusion with the full set. Otherwise
 the tighter calculation fails to narrow the ambiguity. No added
 significance test or change to the primary verdict. Future positions
 are for a feasibility check only and must never enter a forecast.
+
+## Second release check after seven exclusions
+
+The 7/9 result and both open B IDs (3671239 and 3672677 on 182a) are
+known. [@vezmenov's comparison at #385](https://github.com/DenisSergeevitch/whales2human/pull/385#issuecomment-7895524065)
+checked agreement of two releases on b tags. We confirmed S148M position
+availability by tag, without joining any cases. No positions on 182a or
+186a. Could replacing only the b-device positions change the conclusion
+on the nine hits? Unlike the table agreement check, this uses actual
+event times, both animals and the travel condition. There is no new
+encounter or independent localization. No new prediction or model fit.
+
+Freeze the previous actual-time test and all nine recorded-clock hits.
+Use Isojunno's [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+Manuscript_mtab_etab.Rd SHA-256
+966fe64865e55ed970cfd2e1cc54f271b9daa00dc8ae6b5764fcb9c5e06860bb.
+On device a retain S299R. On device b **replace** S299R with every
+finite mtab Lat, Lon and depth_first within ±300 s of t by sfromtot.
+Do not combine both releases on b to maximize exclusions. The device
+can be caller or recipient. Keep both clocks, distance allowances and
+consistency checks fixed at the actual-time settings. Add 60 s to
+the movement allowance on the minute side to allow unknown within-bin
+position time. Add twice that to its same-device consistency check.
+Show also exact bin-start timing as a sensitivity. All anchors are
+retrospective. A gap or a consistency failure is unknown.
+
+Predict the same seven exclusions and two open cases with the extra
+minute allowance. Any reclassification or missing test fails the
+transfer claim. Report both open cases individually and keep every
+earlier number. Shared tracks, a-side uncertainty and the absence of
+direct audio prohibit using agreement to validate the absolute errors.
