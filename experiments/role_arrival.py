@@ -13,7 +13,8 @@ import csv
 import importlib.util
 import random
 from collections import Counter, defaultdict
-from itertools import accumulate, combinations, groupby
+from fractions import Fraction
+from itertools import accumulate, combinations, groupby, product
 from pathlib import Path
 from statistics import median
 
@@ -139,6 +140,26 @@ def null(items, observed, threshold=SEPARATED, wearer=True, rotate=False):
             sum(s for _, s, _ in kept) / len(kept), gs[len(gs) // 40], gs[-1 - len(gs) // 40])
 
 
+def rotations(items, threshold=SEPARATED, wearer=True):
+    """Every joint cyclic shift of the labels, in exact fractions: (alignments with G at least the observed, all).
+
+    The observed alignment is one of them. An alignment that empties a group counts as at least the observed."""
+    keys = ("different_separated", "different", "same_separated", "same")
+    per = []
+    for item in items:
+        labels = item["labels"]
+        per.append([[tally(item["pairs"], labels[step:] + labels[:step], threshold, wearer)[k] for k in keys]
+                    for step in range(len(labels))])
+    # shortcut: walks the whole product of recording lengths, 135,240 here; sample as null() does if it outgrows memory
+    gaps = []
+    for combo in product(*per):
+        apart, different, close, same = map(sum, zip(*combo))
+        gaps.append(Fraction(apart, different) - Fraction(close, same) if different and same else None)
+    if gaps[0] is None:
+        raise ValueError("The observed alignment has no score")
+    return sum(g is None or g >= gaps[0] for g in gaps), len(gaps)
+
+
 def text(count):
     got = shares(count)
     score = "G undefined" if got is None else f"D {got[0]:.3f}, S {got[1]:.3f}, G {got[2]:+.3f}"
@@ -200,6 +221,11 @@ def check_method():
     right = analyse({("x",) * 5: calls})
     if shares(pool(right)) != (1.0, 0.0, 1.0) or shares(tally(right[0]["pairs"], [("1", "1")] * 6)) is not None:
         raise ValueError("The score does not recover two labelled sources")
+    blocks = analyse({("x",) * 5: [dict(c, d=0.005 * (k > 2), label=(str(int(k > 2)),) * 2)
+                                   for k, c in enumerate(calls)]})
+    # alternating labels survive every shift; two blocks of three survive only a half turn
+    if rotations(right) != (6, 6) or rotations(blocks) != (2, 6):
+        raise ValueError("The exact rotation count is wrong")
     print(f"Synthetic check: two sources 5 ms apart give {text(pool(right))}")
 
 
@@ -270,6 +296,9 @@ def planned_checks(path, recordings, items):
     loose = analyse(shared_calls(path, tolerance=0.002, drop_ambiguous=False))
     print(f"  copy rule 2 ms, ambiguous rows kept ({sum(len(i['calls']) for i in loose)} calls): {scored(loose)[0]}")
     print(f"  rotation instead of shuffle: {scored(items, rotate=True)[0]}")
+    reach, every = rotations([item for item in items if item["informative"]])
+    print(f"  every joint rotation counted exactly, added after the planned count: {reach} of {every} alignments "
+          f"reach the observed gap, p={reach / every:.4f}")
     for date in sorted(by_date(items)):
         print(f"  leaving out {date}: {scored([i for i in items if i['key'][0] != date])[0]}")
     print(f"  all recordings, with or without contrast: {text(pool(items))}")

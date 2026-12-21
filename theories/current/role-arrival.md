@@ -104,13 +104,13 @@ Each line changes one rule. The recordings with contrast are redrawn for that ru
 
 - **No same-role pair starts within 2 s.** One voice does not overlap itself. The close pairs studied in [W03](../../discoveries/paired-starts.md) and [#81](https://github.com/DenisSergeevitch/whales2human/pull/81) therefore have no same-role comparison at all.
 - **Time apart does not explain the gap.** It is positive in both bands that hold both kinds of pair.
-- **Rotation is the harder null and the result is weaker under it.** Moving labels along the calls keeps runs of one voice together and gives gaps of +0.063 to +0.387, p = 0.015. On 1 April the two labels alternate, so every rotation there still leaves a positive gap, +0.14 to +0.73.
+- **Rotation is the harder null and the result is weaker under it.** Moving labels along the calls keeps runs of one voice together and gives gaps of +0.063 to +0.387, p = 0.015 by 10,000 draws. Counting every joint rotation of the four recordings exactly, **2,024 of 135,240** reach the observed gap, p = 0.0150. The exact count was added after the planned count. On 1 April the two labels alternate, so every rotation there still leaves a positive gap, +0.14 to +0.73.
 - **Corrected after an automated review of this PR.** The script first drew only non-zero rotation steps and reported p = 0.0006. That left out every alignment in which a recording stays as observed. The plan said "a random step". Zero steps are now drawn too.
 - **Without role 1 too few pairs remain.** The separating recording carries role 1 on one tag for every call, as a wearer's own calls would.
 
 ## Added after counting
 
-Two checks came after the planned count and are not part of the rule. The first is the motion allowance above, added at the track owner's request. The second is a finer contrast of 0.5 ms, which gives 20 of 41 recordings a pair above the threshold. Pooled, 57 of 134 different-role pairs against 36 of 219 same-role pairs are separated, a gap of +0.261, p = 0.0001.
+Three checks came after the planned count and are not part of the rule. The first is the motion allowance above, added at the track owner's request. The second is the exact count of rotations in the planned checks. The third is a finer contrast of 0.5 ms, which gives 20 of 41 recordings a pair above the threshold. Pooled, 57 of 134 different-role pairs against 36 of 219 same-role pairs are separated, a gap of +0.261, p = 0.0001.
 
 | Date | Recordings with contrast | Different roles, separated | Same role, separated | Gap |
 | --- | ---: | ---: | ---: | ---: |
