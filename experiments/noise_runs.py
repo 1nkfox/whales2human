@@ -36,19 +36,23 @@ def join(path, sheet):
         if not str(r["REC"]).startswith("sw") or not isinstance(r["Date"], datetime):
             continue
         tag = r["REC"][:6]
-        assert r["Tag"] == tag
+        if r["Tag"] != tag:
+            raise ValueError("Inconsistent recording and tag")
         d = r["Date"].date().isoformat()
-        assert dates.setdefault(tag, d) == d
+        if dates.setdefault(tag, d) != d:
+            raise ValueError("Inconsistent date for a tag")
         extra_tags[d].add(tag)
         if r["Focal"] == 1:
-            assert wearers.setdefault(tag, r["Name"]) == r["Name"]
+            if wearers.setdefault(tag, r["Name"]) != r["Name"]:
+                raise ValueError("Inconsistent wearer for a tag")
             y = int(r["URN"]) if r["URN"] in (0, 1) else None
             extended[d, r["REC"]].append((Decimal(str(r["TsTo"])), j, y))
             if r["REC"] == "sw061b00":
                 shortened.append((key(r)[1:], j, y))
         if r["Focal"] == 1 and r["URN"] in (0, 1) and r["nClicks"] <= 29:
             k = key(r)
-            assert k not in labels
+            if k in labels:
+                raise ValueError("Ambiguous workbook key")
             labels[k] = int(r["URN"])
     wb.close()
     by_rec, tags = defaultdict(list), defaultdict(set)
@@ -56,7 +60,8 @@ def join(path, sheet):
     with path.open(encoding="utf-8-sig", newline="") as stream:
         for line, r in enumerate(csv.DictReader(stream), 2):
             k = key(r)
-            assert k not in seen
+            if k in seen:
+                raise ValueError("Ambiguous S01 key")
             seen.add(k)
             tag = k[0][:6]
             tags[dates[tag]].add(tag)
@@ -66,11 +71,13 @@ def join(path, sheet):
                     origins[k[1:]].append((k[0], line))
     counts = Counter(y for group in by_rec.values() for t, line, y in group)
     print("focal labels", counts, "segments with focal rows", len(by_rec))
-    assert counts[1] + counts[0] == 1083
+    if counts[1] + counts[0] != 1083:
+        raise ValueError("Expected 1083 labels")
     # Post hoc audit only. Never fill any missing S01 label from this link.
     mapped = []
     for k, j, y in sorted(shortened):
-        assert len(origins[k]) <= 1
+        if len(origins[k]) > 1:
+            raise ValueError("Ambiguous shortened key")
         rec, line = next(iter(origins[k]), (None, None))
         mapped.append((rec, line, j, y))
     print("shortened key, S01 groups", Counter(r[0] for r in mapped))
@@ -102,7 +109,8 @@ def chains(by_rec):
 def bounds(rows):
     """Extreme switch counts over all binary fillings. State = last label."""
     low = high = {}
-    assert len({t for t, _, _ in rows}) == len(rows)
+    if len({t for t, _, _ in rows}) != len(rows):
+        raise ValueError("Bounds require distinct onsets in the pinned input")
     for _, _, y in sorted(rows):
         choices = [0, 1] if y is None else [y]
         if not low:
