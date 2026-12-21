@@ -58,3 +58,16 @@ On the first baseline runs the order forecast lost to B alone,
 On the original decisions updating B directly saved −.000403,
 −.002449, +.001507 and +.004476 in pair order. Stop here. Neither
 check resolves missing arrival times or supplies new encounters.
+
+## Review checks
+
+[@siriusfreak's independent recount](https://github.com/DenisSergeevitch/whales2human/pull/613#pullrequestreview-6439477147)
+reproduced the frozen comparison and highlighted two limits of its
+interpretation. Keep the plan and the original primary score. For the
+existing post hoc B update, report the equal-pair error, saving without
+259 and the best common weight at fixed predictions. Keep q from both
+histories. Compare B's predicted and observed 01 minus 10 contrasts.
+For the original context update, reuse the same random offsets to
+compare rotating x alone with rotating x and q together. Report each
+pair and omit 259 without redrawing the other pairs. These checks
+follow review on the same recordings.
