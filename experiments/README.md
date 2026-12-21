@@ -3885,6 +3885,36 @@ view, current A, prior A, prior B and immediate next line (header is
 line one), B next, direction (+1 B first, −1 A first, 0 unchanged),
 count and projected probabilities, E, W, P, Full and lag in nanoseconds.
 WP is W and P. Keep the local decision tables outside the checkout.
+
+## Return competition
+
+[T02, #420](../theories/failed/return-competition.md) · [Plan](return-competition-plan.md).
+From the repository root use Python 3.12 or 3.14, standard library.
+Read the [S01](../SOURCES.md#s01-dominica-dialogues) and
+[S19A](../SOURCES.md#s19a-retagged-deployment) terms. Both programs
+check the pinned SHA-256 values. Keep inputs outside the repository.
+
+```sh
+D=$(mktemp -d)
+mkdir -p "$D/S01" "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/retag.csv"
+python3 -IB experiments/return_competition_tests.py
+python3 -IB experiments/return_competition.py "$D" > "$D/main.tsv"
+python3 -IB experiments/return_competition_check.py "$D" > "$D/check.tsv"
+wc -l "$D/main.tsv"
+cmp "$D/main.tsv" "$D/check.tsv"
+```
+
+Expect 11 timing boundaries per implementation, a tied-target check
+and 1,428 identical lines. On stderr S01 has 115 short leads and
+D +0.009451343, S +0.004829318 and reference +0.004034187. Verdict
+`retire`. S19A contributes 44 separate rows. TSV fields in order
+are tag, A line, prior A line, B line, next line (header is line 1),
+next A/B/C, projection sign (+1 raises B), count probability, adjusted
+probability, onset lag, lead from click two, pause from A's end, prior
+B's end minus click two, group S/R/W and squared-error gain. Time
+differences are integer nanoseconds. Negative gain marks a worse update.
 ## T-416 Chorus join
 
 [Plan](chorus-join-plan.md) · [Results](../theories/current/chorus-join.md)
