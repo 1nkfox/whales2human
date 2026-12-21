@@ -4241,6 +4241,7 @@ with paths relative to `$D`. It needs Python 3.11+ and the standard library only
 
 ~~~sh
 python3 -I experiments/own_cycle.py --test
+python3 -I experiments/own_cycle_check.py --test
 python3 -I experiments/own_cycle.py "$D" --cases scorer.tsv
 python3 -I experiments/own_cycle_check.py "$D" --cases check.tsv
 ~~~
@@ -4260,10 +4261,18 @@ events, O, E_own) shown on the result page. The dominant tag sw061b holds
 - held-out gain `0.001436` nats per event, with per-date gains
 - jackknife SE 0.106996, HR 95% CI 0.6332 to 0.9632
 - without 2015-03-02, beta cue −0.325886
-- `rotations 499: E_rot 293.0220`, median rotated beta 0.077372,
+- `rotations 499: E_rot 292.8437`, median rotated beta 0.077669,
   p_lower 0.0020, p_upper 1.0000
-- `O 135; E_own 157.5413; O/E_own 0.8569; O/E_rot 0.4607`
+- `O 135; E_own 157.5413; O/E_own 0.8569; O/E_rot 0.4610`
 - `VERDICT: supported`
+
+Rotation correction after review by @RenatBogdanov: duplicate-flagged non-wearer
+rows now keep their observed ends in every rotation, in both scripts, because the
+observed rules never let them act as a cue or as other activity. The draw order is
+unchanged. The checker's `--test` ends `checker self-tests passed`. Earlier version
+(flagged rows were rotated too): `E_rot 293.0220`, median rotated beta 0.077372,
+checker mean 0.074323, p_lower 0.0020, p_upper 1.0000, `O/E_rot 0.4607`,
+`VERDICT: supported`. Only the rotation lines change.
 
 The sensitivity lines are: window (0.25, 2] HR 0.6788 (O 105, E_own
 137.5781); without sw061b HR 0.7219 on 581 events; without the
@@ -4276,7 +4285,8 @@ at −0.013207. The checker prints the same line (`gain -0.00118969 positive
 7/12`).
 
 The checker prints the same counts, coefficients, gains, jackknife and
-rotation statistics to 6 decimals (mean rotated beta 0.074323). It
+rotation statistics to 6 decimals (mean rotated beta 0.074740, `E_rot 292.843687`;
+earlier version 0.074323). It
 prints 455 flagged rows because it compares all 40 stored ICI columns.
 Comparing only the first n−1 gives 457, as in the scorer, and the
 retained cases are the same either way. The two case tables agree on
@@ -4292,8 +4302,9 @@ next wearer row beyond follow-up is ignored. It prints duplicate flag 363, no
 follow-up 50, retained 1002 (959 events, 43 censored), full fit
 `-0.254016, 0.181055, -0.213348`, HR cue 0.7757, gain 0.001496, jackknife CI
 0.6213 to 0.9684, without 2015-03-02 beta cue −0.340805, `rotations 499: E_rot
-293.0220`, p_lower 0.0020, `O 135; E_own 158.3976; O/E_own 0.8523; O/E_rot
-0.4607` and `VERDICT: supported`. Its same-cluster line reads HR 0.730987, gain
+292.8437`, median rotated beta 0.076953, p_lower 0.0020, `O 135; E_own 158.3976;
+O/E_own 0.8523; O/E_rot 0.4610` and `VERDICT: supported` (before the rotation
+correction: E_rot 293.0220, O/E_rot 0.4607, p_lower 0.0020). Its same-cluster line reads HR 0.730987, gain
 −0.00104934, 8 of 12 dates positive. The checker has no post hoc censor path.
 
 Earlier version of this post hoc path (before review): it still excluded an
@@ -4317,11 +4328,14 @@ After the frozen and same-cluster lines, it prints
 
 - `rotation draw order: 163 clusters with L > 0 take one draw each per rotation;
   1 clusters with L = 0 take no draw`
-- `E_rot 293.0220; missing starts against rotation 158.02, of which the own clock
-  (E_rot - E_own) accounts for 135.48 (0.857); log scale 0.801`
-- cue age `[0, 1/4] s: O 33, E_rot 38.81, O/E_rot 0.850, E_own 22.39, O/E_own 1.474`;
-  `(1/4, 1]: O 41, ... O/E_rot 0.364, ... O/E_own 0.716`;
-  `(1, 2]: O 61, ... O/E_rot 0.431, ... O/E_own 0.783`
+- `E_rot 292.8437; missing starts against rotation 157.84, of which the own clock
+  (E_rot - E_own) accounts for 135.30 (0.857); log scale 0.801`
+- cue age `[0, 1/4] s: O 33, E_rot 38.78, O/E_rot 0.851, E_own 22.39, O/E_own 1.474`;
+  `(1/4, 1]: O 41, E_rot 112.61, O/E_rot 0.364, ... O/E_own 0.716`;
+  `(1, 2]: O 61, E_rot 141.45, O/E_rot 0.431, ... O/E_own 0.783`
+- (earlier version, before the rotation correction: `E_rot 293.0220`, missing 158.02,
+  own clock 135.48 (0.857), log scale 0.801; cue-age E_rot 38.81, 112.69, 141.52 and
+  O/E_rot 0.850, 0.364, 0.431)
 - IPI-near other codas `805 of 2302 complete other codas on case tags (0.350; 4 without
   an IPI count as not near)`, then per-tag signatures and counts
 - `near codas removed as cues: O 110, E_own 110.97, O/E_own 0.991, HR 0.946 (jackknife

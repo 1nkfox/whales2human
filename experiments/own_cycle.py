@@ -400,8 +400,14 @@ def observed(D):
 
 # ---------------------------------------------------------------- rotation
 
-def rotation_shifts(ctx, R, seed=SEED):
-    """For each rotation, {tag: {row line: shifted end}} for complete other rows."""
+def rotation_shifts(ctx, R, flagged, seed=SEED):
+    """For each rotation, {tag: {row line: shifted end}} for complete other rows.
+
+    Duplicate-flagged rows are held at their observed ends (never shifted):
+    the observed rules never let a flagged row act as a cue or as other
+    activity for a retained interval, so the null must not either
+    (implementation correction after review of #465; the draw order is
+    unchanged)."""
     rng = random.Random(seed)
     out = []
     for _ in range(R):
@@ -422,6 +428,9 @@ def rotation_shifts(ctx, R, seed=SEED):
                     raise ValueError("offset not integral; rescale units")
                 for r in members:
                     if r["focal"] == 0 and r["complete"]:
+                        if r["line"] in flagged:
+                            ends[r["line"]] = r["end"]
+                            continue
                         s = r["start"] + u
                         back = L if s >= b else 0
                         ends[r["line"]] = r["end"] + u - back
@@ -501,7 +510,7 @@ def analyse(rows, R=ROTATIONS, out=print, cases=None, censor_flags=False, review
     # rotations
     p_lower = p_upper = oe_rot = None
     if R > 0:
-        shifts = rotation_shifts(ctx, R)
+        shifts = rotation_shifts(ctx, R, flagged)
         rb, rc = [], []
         for rot in shifts:
             oth_r = {t: sorted(rot[t].values()) for t in ctx}
@@ -684,7 +693,7 @@ def review_diagnostics(rows, ivs, rs, ctx, oth, own, D, flagged, out):
         "not in the plan, not used for the verdict)")
     O, Eo = observed(D), e_own(D)
     # 0. own-clock share and rotation draw order
-    shifts = rotation_shifts(ctx, ROTATIONS)
+    shifts = rotation_shifts(ctx, ROTATIONS, flagged)
     n_draw = sum(1 for t in ctx for a, b, _ in ctx[t]["clusters"] if b - a > 0)
     n_zero = sum(1 for t in ctx for a, b, _ in ctx[t]["clusters"] if b - a <= 0)
     out(f"rotation draw order: {n_draw} clusters with L > 0 take one draw each per "
@@ -951,6 +960,22 @@ def self_test():
     iv6, _, _ = build(rows6, t6, f6, censor_flags=True)
     v = [x for x in iv6 if x["line"] == 2][0]
     assert not v["event"] and v["target"] is None and v["E"] + v["L"] == rows6[1]["start"], v
+    # rotation null (correction after review of #465): a duplicate-flagged
+    # other row is held at its observed end in every rotation, unflagged rows
+    # still move, and the draw stream is the same with or without flags
+    rows7 = [synth_row(2, "A", 100, [0.2], 1, D), synth_row(3, "A", 103, [0.1, 0.1], 0, D),
+             synth_row(4, "A", 107, [0.1, 0.1, 0.1], 0, D), synth_row(5, "A", 112, [0.2], 1, D),
+             synth_row(6, "B", 107, [0.1, 0.1, 0.1], 1, D)]
+    t7 = tag_dates(rows7)
+    f7 = flag_duplicates(rows7, t7)
+    assert 4 in f7 and 6 in f7 and 3 not in f7, f7
+    _, _, c7 = build(rows7, t7, f7)
+    held = rotation_shifts(c7, 50, f7)
+    free = rotation_shifts(c7, 50, set())
+    assert all(r["A"][4] == rows7[2]["end"] for r in held)
+    assert any(r["A"][4] != rows7[2]["end"] for r in free)
+    assert [r["A"][3] for r in held] == [r["A"][3] for r in free]
+    assert any(r["A"][3] != rows7[1]["end"] for r in held)
     # unknown-end other row censors follow-up at its last known click
     rows3 = [synth_row(2, "A", 0, [0.2], 1, D), synth_row(3, "A", 9, [0.2], 1, D),
              synth_row(4, "A", 3, [0.1] * 41, 0, D)]

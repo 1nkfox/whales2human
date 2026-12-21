@@ -4,7 +4,8 @@ Status: **supported on its frozen gates (reused recordings, exploratory); the re
 robust to post hoc alternatives.** This is an open question, not a discovery.
 
 **Most of the known reply shortage is the tag wearer's own pause after it calls.** Holding
-that pause fixed accounts for 135.5 of the 158.0 missing starts (86%; 80% on the log scale).
+that pause fixed accounts for 135.3 of the 157.8 missing starts (86%; 80% on the log scale;
+earlier version 135.5 of 158.0, before the [rotation correction](#rotation-null-correction-after-review)).
 Under the frozen model a smaller residual remains (0.78×). Reasonable post hoc alternatives
 put it near 0.89–0.95×, with intervals that include 1
 ([second review](#post-hoc-diagnostics-after-the-second-review)). We do not claim a robust
@@ -15,8 +16,8 @@ Earlier work found that whales seldom start a
 coda in the 2 s after another whale's coda ends: about half as often as chance
 ([#104](https://github.com/DenisSergeevitch/whales2human/pull/104),
 [#124](https://github.com/DenisSergeevitch/whales2human/pull/124)). On the S19A tags the
-same comparison against rotated other voices gives **135 wearer starts against 293.0
-expected (0.46×)**. If instead we compare moments at the **same time since the wearer's own
+same comparison against rotated other voices gives **135 wearer starts against 292.8
+expected (0.46×;** earlier version 293.0, see the [rotation correction](#rotation-null-correction-after-review)). If instead we compare moments at the **same time since the wearer's own
 last coda ended**, on the same tag, the expectation falls to 157.5 (**0.86×**). With other
 voices' recent activity and the wearer's own recent calling in the model, the wearer's start
 rate in those 2 s is **0.78×** that of other moments at the same point in its own cycle
@@ -121,14 +122,37 @@ printed by the replay command.
 
 | Gate | Result |
 | --- | --- |
-| Premise: shortage against rotations | O/E_rot 0.461 (135 vs 293.02) |
+| Premise: shortage against rotations | O/E_rot 0.461 (135 vs 292.84; earlier version 293.02) |
 | Coefficient in the predicted direction | β_cue = −0.2473, hazard ratio 0.781 |
-| Rotation null (lower tail) | p 0.002 (0 of 499 rotations ≤ observed; median rotated β +0.077) |
+| Rotation null (lower tail) | p 0.002 (0 of 499 rotations ≤ observed; median rotated β +0.0777; earlier version +0.0774, also p 0.002) |
 | Held-out gain > 0 | +0.001436 nats per start |
 | Gain > 0 on at least half of scored dates | 7 of 12 |
 | Without the dominant date, removed from training and refitted | β_cue = −0.3259 (HR 0.722) |
 
 **Supported**, as frozen. Date jackknife: SE 0.107, hazard ratio 0.63–0.96.
+
+### Rotation null: correction after review
+
+@RenatBogdanov pointed out in review of #465 that the rotation null was not like-for-like.
+The observed design drops every interval whose origin, target or 60 s history touches a
+duplicate-flagged row, so no flagged row is ever a cue or other activity for a retained
+interval (we counted 0 cue and 0 activity window hits). The rotation, however, shifted all
+complete non-wearer rows, the 159 flagged ones on case tags included. In 20 test rotations
+a flagged row fell in a cue window about 4 times and an activity window 55 times per
+rotation (pairs of risk interval and time). This is an implementation correction, done as
+in T-516 (#516). Flagged non-wearer rows now stay at their observed ends in every rotation.
+Unflagged rows move as before, and the draw order and seed are unchanged. Both scripts have
+the fix and a synthetic self-test.
+
+| Rotation null (499) | E_rot | O/E_rot | Median rotated β (checker mean) | p_lower | p_upper | Verdict |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Corrected | 292.84 | 0.4610 | +0.077669 (+0.074740) | 0.002 | 1.000 | supported |
+| Earlier version | 293.02 | 0.4607 | +0.077372 (+0.074323) | 0.002 | 1.000 | supported |
+
+The verdict does not change. The observed coefficient (−0.247) is still below all 499
+rotated ones. The observed cohort, coefficients, gains and jackknife are not affected
+because they never use the rotation. Under `--posthoc-censor` the rotation also gives
+E_rot 292.84 and p 0.002.
 
 Sensitivity (not used for the verdict): cue window (0.25, 2] s gives HR 0.679 (O 105 vs E_own
 137.6). Dropping the own-activity covariate gives HR 0.792. Without sw061b, which is the same
@@ -206,19 +230,23 @@ scored dates; 2015-03-02 is −0.0004. The 8 of 12 the review quotes belongs to 
 not rotated". It does not say whether such a cluster still takes a draw from the shared
 generator. In the scorer and checker it does not. Each of the 163 clusters with L > 0 takes
 one `randrange` per rotation, in tag then cluster order. The single L = 0 cluster takes
-none. E_rot 293.02 depends on this reading.
+none. E_rot 292.84 (earlier version 293.02) depends on this reading.
 
-**How much is the own clock.** Against rotations 158.0 starts are missing (293.02 − 135).
-Matching own elapsed time accounts for 135.5 of them: 86%, or 80% on the log scale. The
-review gives 136.8 of 159.3; with the frozen E_rot and E_own we get 135.5 of 158.0.
+**How much is the own clock.** Against rotations 157.8 starts are missing (292.84 − 135).
+Matching own elapsed time accounts for 135.3 of them: 86%, or 80% on the log scale. The
+review gives 136.8 of 159.3; with the frozen E_rot and E_own we get 135.3 of 157.8 (earlier
+version, before the rotation correction: 135.5 of 158.0, E_rot 293.02).
 
 **Cue age.** This is time from the latest other-voice end to the wearer's start.
 
 | Cue age | O | E_rot | O/E_rot | E_own | O/E_own |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 0–0.25 s | 33 | 38.81 | 0.85 | 22.39 | **1.47** |
-| 0.25–1 s | 41 | 112.69 | 0.36 | 57.29 | 0.72 |
-| 1–2 s | 61 | 141.52 | 0.43 | 77.87 | 0.78 |
+| 0–0.25 s | 33 | 38.78 | 0.85 | 22.39 | **1.47** |
+| 0.25–1 s | 41 | 112.61 | 0.36 | 57.29 | 0.72 |
+| 1–2 s | 61 | 141.45 | 0.43 | 77.87 | 0.78 |
+
+E_rot after the rotation correction. Earlier version: 38.81, 112.69 and 141.52; the ratios
+round the same.
 
 At matched own time the first 0.25 s is an **excess**, and the frozen (0, 2] window mixes it
 into the deficit. The review's last row (O 70, 0.46, 0.85) cannot be right, because its O
@@ -339,8 +367,9 @@ These are reported by their authors on #465 and were not recomputed in this repo
   the second review (post hoc), the residual itself is fragile. It falls to 0.95× without
   other codas near the wearer's pulse interval, which may be the wearer's own codas. It falls
   to 0.89× with finer strata or a running-coda covariate.
-- **Coverage.** Wearer starts come from annotation. Missing wearer marks inside a cluster
-  would lengthen intervals. [#404](https://github.com/DenisSergeevitch/whales2human/pull/404)
+- **Coverage.** Wearer starts come from annotation, and no source documents that the wearer
+  annotation is complete. A gap without a wearer mark is unannotated time, not evidence that
+  the wearer was silent. Missing wearer marks inside a cluster would lengthen intervals. [#404](https://github.com/DenisSergeevitch/whales2human/pull/404)
   found no unmarked wearer codas after other codas in other (2018) audio, but this was not
   checked here.
 - **Source of the cue.** An "other-voice end" is an annotated non-wearer coda on the

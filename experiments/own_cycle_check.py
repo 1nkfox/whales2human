@@ -4,6 +4,7 @@
 Written from the plan text only (not from own_cycle.py). Standard library only.
 
     python3 -I experiments/own_cycle_check.py "$D" [--rotations N] [--cases FILE]
+    python3 -I experiments/own_cycle_check.py --test
 """
 import argparse
 import bisect
@@ -52,7 +53,8 @@ NOTES = [
     "E_rot is unknown and the premise check is skipped (cannot be supported anyway).",
     "Rotation draw order: all tags in the S19A file (including blank-Focal tag sw133b) in "
     "sorted order, clusters by start, one draw per cluster with L>0. Shift applies to "
-    "Focal=0 rows only; the wrap test is shifted start >= cluster end.",
+    "unflagged Focal=0 rows only (duplicate-flagged rows keep their observed ends; "
+    "correction after review of #465); the wrap test is shifted start >= cluster end.",
     "Sensitivity 1 changes only z to end in (t-2, t-0.25]; a stays (t-60, t-2]. "
     "Sensitivity 3 uses full (z, a) vs base (a).",
     "Newton: the step is applied, then convergence is checked on max|step|.",
@@ -270,6 +272,12 @@ def other_ends_obs(td):
 def other_ends_rot(td, offsets):
     ends = []
     for r in td.other_complete:
+        if r.flag:
+            # correction after review of #465: a duplicate-flagged row never
+            # acts as a cue or activity in the observed sample, so it is held
+            # at its observed end in every rotation (draw order unchanged)
+            ends.append(r.e)
+            continue
         c = td.clusters[r.cluster]
         u = offsets.get((td.tag, r.cluster), 0)
         s = r.s + u
@@ -281,6 +289,24 @@ def other_ends_rot(td, offsets):
         ends.append(e)
     ends.sort()
     return ends
+
+
+def self_test():
+    """Synthetic regression (after review of #465): a flagged other row keeps its
+    observed end under rotation; an unflagged row in the same cluster moves."""
+    td = Tagdata()
+    td.tag = "A"
+    td.clusters = [[0, 100, []]]
+    rows = []
+    for line, (s, e, flag) in enumerate(((10, 12, False), (40, 42, True)), 2):
+        r = Row()
+        r.line, r.s, r.e, r.flag, r.cluster = line, s, e, flag, 0
+        rows.append(r)
+    td.other_complete = rows
+    assert other_ends_rot(td, {("A", 0): 0}) == [12, 42]
+    assert other_ends_rot(td, {("A", 0): 70}) == [42, 82]       # flagged 42 held, 12 -> 82
+    assert other_ends_rot(td, {("A", 0): 95}) == [7, 42]        # wrap: 10+95 >= 100
+    print("checker self-tests passed")
 
 
 def make_data(intervals, tags, oends, D, cue_lo=0, keep=None, local=False):
@@ -462,12 +488,18 @@ def fmt(v):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("indir")
+    ap.add_argument("indir", nargs="?")
+    ap.add_argument("--test", action="store_true")
     ap.add_argument("--rotations", type=int, default=499)
     ap.add_argument("--cases")
     ap.add_argument("--rot-tags", choices=("all", "cases"), default="all",
                     help="tags whose clusters consume rotation draws")
     a = ap.parse_args()
+    if a.test:
+        self_test()
+        return
+    if not a.indir:
+        sys.exit("give the input directory D")
     verify(a.indir)
     rows, tagdate = load(a.indir)
     flag_duplicates(rows, tagdate)
