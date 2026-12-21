@@ -1,4 +1,4 @@
-# T-PRNUM · Does another whale's coda delay the listener's next tail stroke?
+# T-426 · Does another whale's coda delay the listener's next tail stroke?
 
 **Inconclusive.** When another whale's coda ended at the tag of a whale
 swimming steadily at depth, the listener's next tail stroke was late by
@@ -14,7 +14,7 @@ equally well.
 [Code](../../experiments/stroke_pause.py) ·
 [Independent check](../../experiments/stroke_pause_check.py) ·
 [Replay](../../experiments/README.md#stroke-pause-after-a-coda) ·
-[#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · @OWNER
+[#426](https://github.com/DenisSergeevitch/whales2human/pull/426) · @Takexito
 with Claude Opus 5.5 (Claude Code)
 
 ## The prediction
