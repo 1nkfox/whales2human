@@ -4229,3 +4229,7 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Feeding buzz and time-directed vertical movement
+
+[PR #1038](https://github.com/DenisSergeevitch/whales2human/pull/1038) tests completed feeding buzz flags against an impossible future cue on the same eligible one-minute movement forecasts. [Plan](buzz-time-direction-plan.md) · [report and exact replay](../theories/failed/buzz-time-direction.md) · [S160W](../SOURCES.md#s160w-norway-2019-paired-tags). With the pinned Rdata archive and Python/NumPy, run `python3 experiments/buzz_time_direction.py "$D/Supplementary_data.Rdata" --events "$D/events.csv"`, then `python3 experiments/buzz_time_direction_verify.py "$D/Supplementary_data.Rdata" --events "$D/events.csv"`. The first gate-only attempt is replayable with `--strict-coverage` (229 cases on one pair, inconclusive). Amended test: 1,738 cases across four paired groups, own 36.669, joint 37.204, past 37.263, future 37.246 and rotated 37.203 m equal-pair RMSE. The verifier reconstructs all cases and 8,690 predictions; no raw data included.
