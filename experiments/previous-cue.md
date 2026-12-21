@@ -29,7 +29,7 @@ All primary and variant counts match exactly. So do the disagreement rows, the e
 | Conditional rotation tail | 0.414 (check 0.391) | 0.972 (check 0.973) |
 | **Verdict** | **identification gap** | **identification gap** |
 
-H is the history model, C adds the current tempo, P the previous tempo and B both. Errors are absolute degrees for #13 and squared log activity for #18. Positive U or D would favour the current call.
+H is the history model, C adds the current tempo, P the previous tempo and B both. Errors are absolute degrees for #13 and squared log activity for #18. Positive U or D would favour the current call. For #18 these are learned effects scored across both tempos. The published primary test instead applied a fixed 25% increase to 64 fast openings. Of those, 23 followed a fast opening, 4 followed a slow one and 37 had no eligible previous cue. Six of the ten #18 disagreements are slow openings, where that adjustment was zero. This audit therefore does not retest the #18 primary prediction. The refitted scores use every comparable forecast. Adding a near-duplicate predictor also changes the ridge fit, so U can move on dates with no disagreement. Only the fixed-coefficient bound isolates the disagreements.
 
 Disagreement rows, using S01 line numbers with the header as line 1, with the current label first:
 
@@ -56,6 +56,10 @@ The scouting run reported 113 comparable forecasts and 8 differences for #13, an
 
 ## Limits
 
+- The original forecasts failed their stated criteria, and those failures stand. Few disagreements only limit how far a forecast could credit the current call rather than the preceding one.
+- The preceding binary tempo is one imperfect proxy for persistent state. The two calls come from different local roles in 46 of 207 (#13) and 53 of 249 (#18) pairs.
+- The minimum of 20 disagreements on four dates was set after scouting had found eight and nine. It is an exploratory convention without demonstrated power.
+
 - Roles are local to a deployment, and the wearer is assumed to be the listener. Neither study verified who made each call. A difference in tempo between consecutive non-wearer calls may also reflect two different callers.
 - The S01 table is a partial annotation. A missing earlier call is not evidence that none was made, so "comparable" depends on annotation coverage.
-- This audit applies to these two cues on these seven dates. It does not show that whales ignore single calls. It shows that these recordings cannot tell.
+- This audit applies to these two cues on these seven dates. It does not show that whales ignore single calls.
