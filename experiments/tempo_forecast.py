@@ -19,6 +19,10 @@ DATES = {
     "sw078a": "2015-03-19", "sw085a": "2015-03-26",
     "sw090a": "2015-03-31",
 }
+# All documented tags on the same seven development dates (not spent dates).
+ALL_DATES = {**DATES, "sw106b": DATES["sw106a"], "sw114b": DATES["sw114a"],
+             "sw119b": DATES["sw119a"], "sw078b": DATES["sw078a"],
+             "sw078c": DATES["sw078a"], "sw090b": DATES["sw090a"]}
 
 
 @dataclass(frozen=True)
@@ -61,6 +65,25 @@ class Event:
         return self.target.start - self.cue.fifth
 
 
+def screen_focal_claims(groups):
+    """Conservative same-day, equal-length, <2 ms all-ICI dual focal claims."""
+    strata = defaultdict(list)
+    for calls in groups.values():
+        for c in calls:
+            if c.role == 1 and c.gaps:
+                strata[ALL_DATES[c.rec[:6]], len(c.gaps)].append(c)
+    pairs = []
+    for (day, _), calls in sorted(strata.items()):
+        for a, b in itertools.combinations(sorted(calls, key=lambda c: c.row), 2):
+            if a.rec[:6] == b.rec[:6]:
+                continue
+            delta = max(abs(x-y) for x, y in zip(a.gaps, b.gaps))
+            if delta < .002:
+                pairs.append(dict(date=day, row_a=a.row, row_b=b.row,
+                                  tag_a=a.rec[:6], tag_b=b.rec[:6], max_gap_ms=1000*delta))
+    return sorted(pairs, key=lambda p: (p['date'], p['row_a'], p['row_b']))
+
+
 def load(path):
     if hashlib.sha256(path.read_bytes()).hexdigest() != SHA256:
         raise ValueError("Input differs from S01 release")
@@ -71,10 +94,11 @@ def load(path):
         for i, r in enumerate(csv.DictReader(f), 2):
             counts["source_rows"] += 1
             rec = r["REC"]
-            if rec[:6] not in DATES:
-                counts["other_or_spent_tag"] += 1
+            if rec[:6] not in ALL_DATES:
+                counts["spent_or_unknown_tag"] += 1
                 continue
-            counts["selected_rows"] += 1
+            counts["development_rows"] += 1
+            counts["selected_rows" if rec[:6] in DATES else "other_development_tag"] += 1
             try:
                 n = int(r["nClicks"])
                 gaps = tuple(float(r[f"ICI{k}"]) for k in range(1, n))
@@ -89,12 +113,38 @@ def load(path):
     # A corrupted row would make preceding-history assignment unreliable.
     for rec in bad:
         counts["rows_in_invalid_recordings"] += len(groups.pop(rec, []))
+    # Match before restricting to fixed tags; never strip individual calls.
+    pairs = screen_focal_claims(groups)
     return {rec: sorted(calls, key=lambda c: (c.start, c.row))
-            for rec, calls in groups.items()}, counts
+            for rec, calls in groups.items() if rec[:6] in DATES}, counts, pairs
 
 
-def select(groups):
-    events, counts = [], Counter()
+def disputed_rows(pairs):
+    return {p[key] for p in pairs for key in ("row_a", "row_b")}
+
+
+def write_csv(path, rows, fields=None):
+    if path:
+        with path.open("w", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=fields or list(rows[0]))
+            writer.writeheader()
+            writer.writerows(rows)
+
+
+def identity_report(pairs, excluded):
+    for day in sorted(DATES.values()):
+        on_day = [p for p in pairs if p["date"] == day]
+        print("Focal screen", day, "pairs", len(on_day),
+              "distinct rows", len(disputed_rows(on_day)))
+    print("Focal screen total", len(pairs), "pairs",
+          len(disputed_rows(pairs)), "distinct rows")
+    for e in excluded:
+        print("Disputed opportunity:", e)
+
+
+
+def select(groups, disputed=frozenset()):
+    events, counts, excluded = [], Counter(), []
     per_date = defaultdict(Counter)
     for rec, calls in sorted(groups.items()):
         day = DATES[rec[:6]]
@@ -145,6 +195,12 @@ def select(groups):
             if any(sum(d.start == c.start for d in prior) > 1 for c in hist):
                 bump("tied_history")
                 continue
+            contaminated = [c.row for c in (b0, b1, b) if c.row in disputed]
+            if contaminated:
+                bump("disputed_focal_identity")
+                excluded.append(dict(date=day, rec=rec, cue=a.row, target=b.row,
+                                     disputed_rows=";".join(map(str, contaminated))))
+                continue
             x = (b1.logspan, b0.logspan, a0.logspan,
                  math.log1p(a.fifth-b1.start), math.log1p(b1.start-b0.start),
                  math.log1p(a.fifth-a0.start),
@@ -152,7 +208,7 @@ def select(groups):
                  a.logspan)
             events.append(Event(day, rec, a, b, hist, x, b.logspan))
             bump("scored")
-    return events, counts, per_date
+    return events, counts, per_date, excluded
 
 
 def solve(a, b):
@@ -291,20 +347,31 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dialogues", type=Path, required=True)
     parser.add_argument("--events", type=Path)
+    parser.add_argument("--identity-pairs", type=Path,
+                        help="Optional external CSV of candidate dual focal claims")
+    parser.add_argument("--identity-exclusions", type=Path,
+                        help="Optional external CSV of abstained opportunities")
+    parser.add_argument("--legacy-unscreened", action="store_true",
+                        help="Historical replay only: do not exclude disputed focal claims")
     args = parser.parse_args()
-    groups, counts = load(args.dialogues)
-    events, gates, per_date = select(groups)
+    groups, counts, pairs = load(args.dialogues)
+    disputed = set() if args.legacy_unscreened else disputed_rows(pairs)
+    events, gates, per_date, excluded = select(groups, disputed)
+    print("Mode:", "HISTORICAL UNSCREENED (known attribution flaw)" if args.legacy_unscreened
+          else "REVIEW-CORRECTED")
+    identity_report(pairs, excluded)
+    write_csv(args.identity_pairs, pairs,
+              ["date", "row_a", "row_b", "tag_a", "tag_b", "max_gap_ms"])
+    write_csv(args.identity_exclusions, excluded,
+              ["date", "rec", "cue", "target", "disputed_rows"])
     print("Input:", dict(counts))
     print("Gates:", dict(gates))
     for day in sorted(DATES.values()):
         print(day, dict(per_date[day]))
     preds, coef = evaluate(events)
     report(preds, coef)
-    if args.events and preds:
-        with args.events.open("w", newline="") as f:
-            writer = csv.DictWriter(f, fieldnames=list(preds[0]))
-            writer.writeheader()
-            writer.writerows(preds)
+    if preds:
+        write_csv(args.events, preds)
 
 
 if __name__ == "__main__":

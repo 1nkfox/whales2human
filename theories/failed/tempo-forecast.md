@@ -1,6 +1,6 @@
 # T02 · Another voice's current tempo did not improve the next-opening forecast
 
-**Verdict: failed operational forecast (exploratory).** On these annotated Dominica exchanges, the tagged animal's own last five-click opening predicted its next one better than the more elaborate models. Adding the other voice's current opening to a history model improved equal-date RMSE by only 0.98%, below the planned 5%, with the opposite coefficient sign in all five folds. Rotating the other voice's openings within each recording did slightly better than using the actual cue.
+**Verdict: failed operational forecast (exploratory), unchanged after the [review correction](#review-correction-cross-tag-focal-claims).** The corrected 54 opportunities on five dates give equal-date log-span RMSE .228978 from history vs .225440 with the incoming tempo (1.54% improvement, below the planned 5%); repeating the wearer's last span gives .191371. All five added slopes are negative and the shifted cue beats the actual one. The shape-control sensitivity also fails. The original 55-event results below are historical and include one disputed focal attribution; they are preserved for audit, not used as the corrected evidence.
 
 Parent: [T02](../current/shared-rhythm.md), [W03](../../discoveries/paired-starts.md). This is a conditional forecast of vocal behavior, not a test of diving, reply probability or translation.
 
@@ -10,7 +10,7 @@ Sharma et al., Project CETI and the Dominica Sperm Whale Project ([S01](../../SO
 
 The [frozen plan](../../experiments/tempo-plan.md) was committed locally before inspecting individual dialogue outcomes (local plan commit `1abb23126eb76cb5ce9c1114fdb9549a92b9d12a`; implementation `478bd98` before scoring). Direct clone was unavailable, so the upstream text snapshot was reconstructed with per-file blob hash checks from main `b97006fdce07f7216b0df52837241671efb828f9`; the original CSV's SHA-256 matched S01. GitHub [mirrors the frozen plan](https://github.com/hey-dmitri/whales2human/blob/a31e7f48a0c84079593184d8d90c5289d320dbbc/experiments/tempo-plan.md) as the first remote commit (published after local scoring; the only plan edit was trailing whitespace). No forecast settings changed after scoring. This uses only seven development dates, not the six spent later dates. The data are reused, so leave-date-out error is exploratory, not independent biological replication.
 
-Role 1 denotes the recorder wearer; role 2 is a local non-focal annotation, not necessarily the same animal throughout a deployment. The original acoustic annotation method used arrival direction, inter-channel delay, spectral and pulse structure to help separate speakers. We did not reassign any waveforms, establish echo-free direct paths, identify the non-focal animal individually, measure hearing or establish recipient intent. Retain only same-REC histories and a single fixed tag per date. Independent recount found no starts within 2 ms across different REC fragments of any selected tag. No multi-tag duplicates can enter the score. Distinct dates may still involve the same animals.
+Role 1 denotes the recorder wearer; role 2 is a local non-focal annotation, not necessarily the same animal throughout a deployment. The original acoustic annotation method used arrival direction, inter-channel delay, spectral and pulse structure to help separate speakers. We did not reassign any waveforms, establish echo-free direct paths, identify the non-focal animal individually, measure hearing or establish recipient intent. Retain only same-REC histories and a single fixed tag per date. Independent recount found no starts within 2 ms across different REC fragments of any selected tag. The one-tag restriction prevents pooling views, but does not resolve competing focal claims; see the review correction below. Distinct dates may still involve the same animals.
 
 ## Prediction and comparison
 
@@ -18,7 +18,7 @@ At the fifth annotated click of the non-focal voice, predict log(seconds from cl
 
 Compare persistence (last wearer opening), seven-feature ridge history model (two wearer spans, previous non-focal span, elapsed times, recent annotated activity), and the same history model plus current non-focal span. Each model uses only prior information at the fifth arrival; standardize and fit on other dates. Use equal date-weight RMSE on the log-span scale.
 
-## Result
+## Original result (before focal-claim correction)
 
 Source CSV contains 3,840 annotated rows. 2,442 rows across 98 REC groups on the seven chosen tags remain after excluding 1,398 rows on other/spent tags. Of 939 wearer starts, 884 were not scored:
 
@@ -68,7 +68,7 @@ Run the [steps](../../experiments/README.md#cross-voice-tempo). The primary pure
 The failure is specific to this feature, this sample and this model. Unmeasured movement, shared activity, variable call type, source assignment and selection on positive annotated returns are major limitations. The hypothesis does not establish present or absent communication. A decisive next test would use independent simultaneous tags, known distinct callers and recorded movement/coverage, freeze a call-type-matched forecast before the recipient starts, and compare to recipient history and a locally shifted cue. Keep [T02](../current/shared-rhythm.md) open for that test, not for refitting the spent dates.
 
 
-## Follow-up: controlling for opening regularity (same PR, same data)
+## Original follow-up: controlling for opening regularity (same PR, same data)
 
 A plausible objection is that the original failure mixes different coda shapes. We froze a [separate sensitivity plan](../../experiments/tempo-shape-plan.md) before calculating this comparison (local plan commit `c389d5b1fa251547fa3f4487736fb7191ab625e0`, implementation `1eb109be4c85c36fd4d7ddbbae310a9c6e8454ed`). It reuses exactly the 55 original opportunities, and the overall outcomes were already known. The publication history mirrors the local plan and code after scoring; this is not a fresh preregistered confirmation.
 
@@ -95,3 +95,46 @@ The 3.76% improvement over history + shape misses the frozen 5% threshold, both 
 Only 6 older wearer, 5 latest wearer, 10 previous other and 12 current other openings are regular; just three meet both-current-and-latest-wearer regularity. Thirteen events are unscorable in the shape-preserving decoy because the REC/shape stratum is a singleton. The both-regular analysis is **underpowered**, not a meaningful matched-type test. The strongest incremental miss is cue/target rows 1336/1337: the target log span is .211847, history + shape forecast .039654 and adding tempo predicts −.006643. The original example 3135/3136 also worsens. Every prediction is in the optional generated manifest.
 
 The operational shape-controlled forecast **fails**. Original cue-first verification and an independently implemented NumPy check from the raw source locators reproduce all 55 events, all flags, both held-date forecasts and all 42 decoys to 1e-9; see [replay steps](../../experiments/README.md#cross-voice-tempo-shape-sensitivity). This is independent arithmetic, not biological replication. No additional source data or waveform reassignment was used. A proper matched-call-type test needs new recordings with enough same-type exchanges, individual identity, direct-path and movement checks; the public dialogue sample cannot supply those guards. Keep the open theory and all original failures visible.
+
+
+## Review correction: cross-tag focal claims
+
+The [maintainer review of PR #9](https://github.com/DenisSergeevitch/whales2human/pull/9#pullrequestreview-6430858655) independently checked rows 3133–3136 and identified three calls in the March 31 episode that both tags label focal. Thank you to @DenisSergeevitch for identifying the missing guard; [PR #5](https://github.com/DenisSergeevitch/whales2human/pull/5) found the same episode from the alternate tag. The original restriction to one tag per date was insufficient. The [review-driven plan](../../experiments/tempo-identity-plan.md) was committed locally before refitting (`0dd4ea0de5d131cc6ce4a01959464009c3ce5f07`). This is a correction on reused S01 data, not a new independent test. Original plans and all original scores are preserved.
+
+Before selecting the seven fixed tags, compare every focal annotation with positive ICIs to same-date, equal-click-count focal annotations on all other documented development tags. Flag both rows if every gap differs by strictly less than 2 ms, following the archive's near-duplicate criterion. No cross-tag clock alignment is assumed. This is a deliberately conservative **possible** conflicting-claim screen; similar independent calls may match, and missing or differently truncated marks may fail to match. Keep all annotations in sequence and activity counts rather than treating disputed calls as absent. Abstain on an otherwise eligible opportunity if either required focal history or its focal target is flagged. No role-2 claim is treated as a focal identity. The threshold, tag choice, model features, margins, penalty, held-date folds, controls and decision criteria are otherwise unchanged. No later dates used.
+
+| Development date | Candidate dual-focal pairs | Distinct flagged rows | Original n | Corrected n |
+| --- | ---: | ---: | ---: | ---: |
+| 2014-04-16 | 0 | 0 | 5 | 5 |
+| 2014-04-24 | 0 | 0 | 0 | 0 |
+| 2014-04-29 | 39 | 74 | 0 | 0 |
+| 2015-03-02 | 0 | 0 | 23 | 23 |
+| 2015-03-19 | 0 | 0 | 9 | 9 |
+| 2015-03-26 | 0 | 0 | 9 | 9 |
+| 2015-03-31 | 8 | 16 | 9 | 8 |
+| **Total** | **47** | **90** | **55** | **54** |
+
+3,030 development rows include 588 additional annotations on alternate tags; 810 rows outside development tags are ignored. There are still 2,442 selected rows / 98 REC groups, 939 focal starts, and all earlier gate counts are unchanged; one additional identity abstention leaves 54 forecasts / 22 REC groups. The only otherwise eligible removed opportunity: cue 2262, target 2263, REC sw090a004_29878. Both required focal histories (2259, 2261) and target (2263) match competing focal marks on sw090b (2547, 2549, 2551) with maximum gap differences 0.0156, 0.0235, 0.1333 ms respectively. This corroborates the review rather than treating the two tags as separate independent observations.
+
+| Held date | n | Persistence RMSE | History | History + cue | Cue slope | History + shape | History + shape + cue | Shape model cue slope |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2014-04-16 | 5 | .072361 | .068856 | .098324 | −.110777 | .058663 | .097114 | −.115096 |
+| 2015-03-02 | 23 | .391035 | .398662 | .398289 | −.004812 | .397454 | .397029 | −.005241 |
+| 2015-03-19 | 9 | .085805 | .158785 | .174907 | −.104645 | .151138 | .163973 | −.103337 |
+| 2015-03-26 | 9 | .028955 | .227942 | .191268 | −.109954 | .391805 | .348077 | −.087149 |
+| 2015-03-31 | 8 | .129495 | .145983 | .136524 | −.083696 | .157043 | .143379 | −.081193 |
+| **Equal date weight** | **54** | **.191371** | **.228978** | **.225440** | **0/5 positive** | **.269231** | **.259100** | **0/5 positive** |
+
+| Comparison | Original 55 (unscreened) | Corrected 54 |
+| --- | --- | --- |
+| History vs history + cue | .223584 vs .221402 (0.98%) | .228978 vs .225440 (1.54%) |
+| History + shape vs same + cue | .268529 vs .258422 (3.76%) | .269231 vs .259100 (3.76%) |
+| Persistence | .190398 | .191371 |
+| Primary rotation (45 each, five dates), actual vs decoy | .159037 vs .156921 | .163904 vs .160319 |
+| Shape-preserving rotation (42 each, five dates), actual vs decoy | .250830 vs .246396 | .249047 vs .244317 |
+| Positive added slopes, primary / shape | 0/5 / 0/5 | 0/5 / 0/5 |
+| Descriptive sign-flip p, primary / shape | .406250 / .343750 | .406250 / .343750 |
+
+Both primary and shape models improve on three held dates and lose to persistence. Primary wins/losses vs history by absolute error: 32/22. Removing the largest date (23 opportunities; fixed fitted models) leaves 31 on four dates: .160641 vs .154501 for primary; .226085 vs .210970 for shape (persistence .086899). Margin >=1 s leaves 40 opportunities across five dates: .260745 vs .256110 for primary, .306295 vs .294441 for shape (persistence .226254). The regular-opening subset is still only 3 on two dates: .432377 vs .413476 (persistence .028079); underpowered. The 5% criterion is missed in both full fits, every slope is opposite the expectation, and the actual cue loses to the shifted one. **Both operational forecasts fail after correction.** No finding or translation progress changes.
+
+The independent cue-first NumPy implementation checks the exact set of 47 pairs and gap differences, every excluded opportunity, all 54 source tuples, predictions and all 45 primary rotations to 1e-9. The independent shape replay checks 54 tuples, flags, predictions and 42 shifted predictions. Both print fold slopes matching the primary implementation. The historical replay also produces byte-identical event manifests to the first publications. Use the corrected commands in [experiments/README.md](../../experiments/README.md#cross-voice-tempo); --legacy-unscreened is only for auditing the original flawed sample. These checks cannot establish biological speaker identity, remove all echoes, verify the recipient heard a cue or substitute for new independent encounters.

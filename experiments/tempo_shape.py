@@ -63,12 +63,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dialogues", type=Path, required=True)
     parser.add_argument("--events", type=Path)
+    parser.add_argument("--legacy-unscreened", action="store_true",
+                        help="Historical replay only: do not exclude disputed focal claims")
     args = parser.parse_args()
-    groups, _ = BASE["load"](args.dialogues)
-    initial, _, _ = BASE["select"](groups)
-    assert len(initial) == 55
+    groups, _, pairs = BASE["load"](args.dialogues)
+    disputed = set() if args.legacy_unscreened else BASE["disputed_rows"](pairs)
+    initial, _, _, excluded = BASE["select"](groups, disputed)
+    print("Mode:", "HISTORICAL UNSCREENED (known attribution flaw)" if args.legacy_unscreened
+          else "REVIEW-CORRECTED")
+    print("Abstentions on disputed focal identity:", len(excluded))
+    if len({e.day for e in initial}) < 2:
+        print("INCONCLUSIVE: fewer than two evaluable dates")
+        return
     original, _ = BASE["evaluate"](initial)
-    results("Original frozen forecast", original)
+    results("History-only comparison on same sample", original)
     shaped = [replace(e, features=e.features[:7] +
                 tuple(regular(c) for c in (*e.history, e.cue)) +
                 (e.features[-1],)) for e in initial]

@@ -1,6 +1,6 @@
 """Independent shape-control check using original verified event locators.
 
-First reproduce and independently check tempo_forecast.py's original manifest.
+First reproduce and independently check tempo_forecast.py's manifest in the same mode.
 Rebuild all features from pinned raw rows, score with NumPy augmented least squares.
 """
 import argparse
@@ -28,7 +28,7 @@ def main():
     raw = dict(enumerate(read(args.dialogues), 2))
     orig = {int(r["target"]): r for r in read(args.original_events)}
     new = {int(r["target"]): r for r in read(args.shape_events)}
-    assert len(orig) == len(new) == 55 and orig.keys() == new.keys()
+    assert len(orig) == len(new) and orig.keys() == new.keys()
     onsets = defaultdict(list)
     for r in raw.values():
         onsets[r["REC"]].append(float(r["TsTo"]))
@@ -78,6 +78,8 @@ def main():
             z = (xt-center)/scale
             coef, *_ = np.linalg.lstsq(np.vstack([z, np.eye(cols)]),
                                        np.r_[yt-yt.mean(), np.zeros(cols)], rcond=None)
+            if name == "enhanced":
+                print(day, "independent added slope", f"{coef[-1]:+.6f}")
             for i in np.flatnonzero(test):
                 key = loc[i]
                 pred = yt.mean() + ((x[i, :cols]-center)/scale) @ coef
