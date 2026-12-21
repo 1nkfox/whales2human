@@ -55,8 +55,8 @@ for clipping alone, nine for weakness alone and 15 for both. All
 31 clean pairs are from 20 May.
 
 The fixed rule cleared both coverage floors, at least half correct
-on each date and more exact matches than all three alternatives
-pooled and after every single-file deletion. These are previously
+on each date and more exact matches than each alternative on the
+pooled data and after every single-file deletion. These are previously
 used recordings. The 23 May comparison against level was a tie,
 and dropping 20 May removes the entire advantage.
 
