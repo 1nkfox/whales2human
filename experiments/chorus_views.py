@@ -6,6 +6,7 @@ import itertools
 import math
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from decimal import Decimal
 from pathlib import Path
 
 import numpy as np
@@ -192,13 +193,82 @@ def describe(mode, key, items, dates):
                     print("repeat", key, tag, idx, *(f"{c.row}:{int(c.unanimous)}" for c in v))
 
 
-def run(path, folder, details):
+def link_candidates(rows, left, right, tolerance):
+    """All possible links by shape, before any restriction on start offset."""
+    def profile(i):
+        row = rows[i]
+        n = int(row["nClicks"])
+        if not 4 <= n <= 41:
+            return ()
+        gaps = [row[f"ICI{j}"] for j in range(1, n)]
+        if not all(gaps):
+            return ()
+        gaps = tuple(map(Decimal, gaps))
+        return gaps if min(gaps) > 0 else ()
+
+    gaps = {c[-1]: profile(c[-1]) for c in left+right}
+    for a, b in itertools.product(left, right):
+        i, j = a[-1], b[-1]
+        if gaps[i] and len(gaps[i]) == len(gaps[j]) and all(
+                abs(x-y) < tolerance for x, y in zip(gaps[i], gaps[j])):
+            yield i, j, Decimal(rows[j]["TsTo"])-Decimal(rows[i]["TsTo"])
+
+
+def witnesses(path, folder, known, calls, dates, days, items, details):
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        rows = dict(enumerate(csv.DictReader(stream), 2))
+    for c in items:
+        if not (c.unanimous and c.shallow and c.outside_only):
+            continue
+        tag = c.tag
+        partner, = [v for v in days[dates[tag]] if v != tag]
+        b, = [v for v in bouts(calls[tag]) if v[0][-1] == c.row]
+        ids = {x[-1] for x in b}
+        z, fs, _, _ = pressure(folder, known, tag, dates[tag])
+        close = max(c.time, b[-1][0]+60)
+
+        def depth(t):
+            k = math.floor(t*fs+1e-9)
+            if not 4 <= k < len(z):
+                raise ValueError("Missing depth history")
+            return z[k]
+
+        print("motion", tag, c.row, len(ids), f"{depth(b[0][0]):.4f}", f"{depth(close):.4f}",
+              f"{depth(close)-depth(close-60):+.4f}", f"{c.crossing/fs-close:.4f}")
+        for ms in (1, 2):
+            edges = list(link_candidates(rows, calls[tag], calls[partner], Decimal(ms)/1000))
+            train = [(i, j, round(d)) for i, j, d in edges if i not in ids]
+            bins = Counter(k for _, _, k in train).most_common()
+            peak, count = bins[0] if bins else (None, 0)
+            voters = [(i, j) for i, j, k in train if k == peak]
+            ok = (count >= 5 and (len(bins) == 1 or bins[1][1] < count)
+                  and all(len(set(col)) >= 5 for col in zip(*voters)))
+            print("anchors", tag, partner, c.row, ms, sum(i in ids for i, _, _ in edges),
+                  len({i for i, _, _ in edges if i in ids}), peak, count, int(ok))
+            if not ok:
+                continue
+            for shift in (0, -30, 30):
+                nearby = [(i, j) for i, j, d in edges if abs(d-peak-shift) <= Decimal("1.5")]
+                left, right = Counter(i for i, _ in nearby), Counter(j for _, j in nearby)
+                links = [(i, j) for i, j in nearby if i in ids and left[i] == right[j] == 1]
+                focal = [(i, j) for i, j in links if rows[j]["Focal"] == "1.0"]
+                same = [(i, j) for i, j in focal if rows[j]["guy_coda_type"].strip() == "1+1+3"]
+                print("links", tag, c.row, ms, shift, len(links), len(focal), len(same))
+                if details:
+                    for i, j in links:
+                        print("pair", tag, ms, shift, i, j, int((i, j) in focal), int((i, j) in same))
+
+
+def run(path, folder, details, witness):
     known = sources()
     calls, dates, days, primary = read_calls(path, known)
     data = {}
     for tag in sorted(calls):
         data[tag] = score(tag, calls[tag], pressure(folder, known, tag, dates[tag]), details)
     print("primary", *primary)
+    if witness:
+        witnesses(path, folder, known, calls, dates, days,
+                  [c for t in primary for c in data[t]["end"]], details)
     for mode in MODES:
         def pool(tags):
             return [c for tag in tags for c in data[tag][mode]]
@@ -237,5 +307,6 @@ if __name__ == "__main__":
     cli.add_argument("s19a", type=Path)
     cli.add_argument("s06", type=Path)
     cli.add_argument("--details", action="store_true")
+    cli.add_argument("--witness", action="store_true", help="Check all-nonfocal shallow unanimous bouts")
     args = cli.parse_args()
-    run(args.s19a, args.s06, args.details)
+    run(args.s19a, args.s06, args.details, args.witness)
