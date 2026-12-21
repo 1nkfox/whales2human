@@ -234,3 +234,19 @@ B calls long enough for the duplicate screen kept the development
 score and lost 12.21 ms later. Keep all original cases and the
 [negative result](../theories/failed/dialect-clock.md). A different
 response rule would need a fresh plan and independent recordings.
+
+## Quality check after writing the report
+
+The final input review turned up two unusually short or long intervals
+that the planned tests do not remove. S19A row 3415 includes a 3.9 μs
+third gap. S01 dialogue row 3514 adds a 6.95 s last gap to the cue
+in S19A row 3608. The primary analysis uses S19A gaps. Comparing
+same-tag starts within 0.1 ms across releases showed different counts
+on five distinct calls in six early triples and none in the later set.
+The separate EC2 date has no S01 dialogue coverage.
+
+Keep the primary results. For transparency, list the disagreements
+and summarize the same frozen errors on triples with unique S01
+matches, same local roles and counts and all gaps within 2 ms. Do not
+substitute intervals or refit. This checks three selected rows, not
+entire histories or the original audio.
