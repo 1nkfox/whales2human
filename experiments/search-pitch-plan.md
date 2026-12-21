@@ -59,3 +59,10 @@ either sign. Use all breakpoints and the stationary point in each
 interval. Compare that optimistic lower bound with H. Also remove
 individual decisions without refitting to check the influence of a
 single outcome. These diagnostics cannot upgrade the original verdict.
+
+## Diagnostic split after inspecting the largest win and loss
+
+Both were explicit regular-time zeros. Split scores on A regular time
+positive versus zero and, within positive time, on the sign of the
+residual. Keep every forecast fixed. This is a decomposition of the
+observed score, with no new decision threshold or confirmation claim.
