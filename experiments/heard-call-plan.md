@@ -262,5 +262,10 @@ above changed.
 - *All values are changes* is wrong for net swing and net roll. They are
   amounts of movement after time zero, with nothing subtracted. Check 6 deals
   with the consequence.
+- Check 6 asked how large a response could hide. It cannot answer that. The
+  turns were added to movement after real calls, which may already hold a
+  response. The planted gain shows sensitivity to extra movement and sets no
+  limit. That would need moments without a call, matched on the movement
+  before them.
 - "Its first click" under *Caller and arrival* means the first click of the
   caller's coda, not of a coda on 133b.
