@@ -510,3 +510,83 @@ at a different point in a pulse could prevent retrieval. This
 search cannot decide whether the two source labels are right.
 We need the original two recordings around 2895.448 s on
 sw119a and 1025.2874 s on sw119b with their time references.
+
+## How close was a third date?
+
+**The March obstacle is attribution.** In the 31 March 2015 recordings
+from PINCHY and FORK, 22 of 27 close pairs overlapped on both tags.
+None credited both wearers reciprocally. The one reciprocal pair
+without overlap had a gap of 1,259.8334 ms on the limiting tag and
+failed the 2 s combined-span limit. These are catalogue labels.
+Neither the source of a disputed coda nor hearing is established.
+
+[Plan frozen before calculating margins](https://github.com/weals-theater/whales2human/commit/39a7a9c2c3dae94b73e643bb1312e596b73d4fa7)
+· [Replay](../../experiments/README.md#t-789-annotation-limits).
+This exploratory audit reuses the [S19A](../../SOURCES.md#s19a-retagged-deployment)
+links above. #715 asked whether overlap reversed across receivers,
+#747 and #768 compared pulse evidence, and #774 and #877 tested
+constraints from depth and travel time. Here we ask how many focal
+entries would have to change, or how far apart the boundaries were,
+to meet two necessary conditions for the original overlap test.
+
+For each tag use the later start minus the earlier end. Take the
+larger value across receivers. Strict overlap needs a negative
+value. Shifting either entire coda by up to 1 ms in either direction
+can bridge a positive gap strictly below 2 ms at most. This is a
+sensitivity limit chosen from the matching rule. The size of the
+actual timestamp error is unknown. Compare the four row-level focal
+flags to both possible reciprocal assignments. Charge one for
+each different or missing flag. A change of flag alone cannot
+supply a missing identity.
+
+The table covers the 47 close pairs from 329 unique links. Each
+entry shows the result before / after holding the other exclusions
+fixed. These remove competing marks within 2 ms, overlapping third
+series, invalid recording keys, existing wearer conflicts and spans
+over 2 s. A dash indicates no such comparison. The remaining tag
+combination 133a/b had no close pairs.
+
+| Tags | Close | Overlap | Fewest flag changes in overlaps | Closest reciprocal miss in ms |
+| --- | ---: | ---: | ---: | ---: |
+| 078a/c | 1 / 0 | 1 / 0 | 1 / – | – / – |
+| 090a/b | 27 / 13 | 22 / 13 | 1 / 1 | 1259.8334 / – |
+| 091a/b | 15 / 12 | 4 / 3 | 0 / 0 | 119.5583 / 119.5583 |
+| 119a/b | 4 / 2 | 2 / 2 | 0 / 0 | 441.5083 / – |
+
+- The closest reciprocal miss anywhere was rows 2686/2687 and
+  2756/2757. Moving both calls by 1 ms each adds **zero pairs**.
+  On 31 March the reciprocal miss was 2231/2232 and 2518/2519.
+- Of the 13 March overlaps left after other exclusions, nine
+  are a single focal flag away and four require two changes.
+  For example 2037/2038 and 2322/2323 give flags 01 and 00.
+  Row 2322 would need a wearer credit. All nine such rows on
+  sw090b have IDN 0. Original synchronized sound and a reliable
+  assignment to FORK would be needed to check those cases.
+- On 078a/c, rows 1352/1353 and 1479/1480 would need one change.
+  Row 1354 comes within 0.0395 ms of 1353, and third rows 1354
+  and 1481 touch the combined spans. On 091a/b even the existing
+  reciprocal overlap 2630/2631 and 2721/2722 remains excluded.
+  The minimum competing separations are 0.0144 and 0.0500 ms.
+- Allowing one flag change per pair gives 21 possible overlaps
+  before exclusions and 14 afterwards, including the original
+  four. Adding the timing allowance leaves those counts unchanged.
+  Outside 091 and 119 this gives at most two dates before exclusions
+  and only 090 afterwards. This optimistic bound ignores identity
+  repair and possible row sharing. **No new pair qualifies.** The
+  four retained pairs and original pooled-gap scores stand.
+  The earlier requirement of three new dates remains unmet.
+  A second arithmetic check from raw decimal fields reproduced
+  the margins and edit counts on all 47 pairs.
+
+### Further archive checks
+
+The [S28V](../../SOURCES.md#s28v-caribbean-repertoires) workbook from
+Vachon et al. contains 18,063 FULL rows. All 23 recording prefixes
+beginning with sw occur in S19A. The table has counts and intervals
+but lacks within-recording onset and focal fields. A prefix match
+does not identify an individual call. Additional channels also need
+distinct wearers. The [Jacobs et al. localization data](https://data.mendeley.com/datasets/msvscjgtfp/2)
+use a vertical array, and the [CETI birth study, Methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC13022504/)
+reports one underwater hydrophone. Neither measurement supplies the
+missing simultaneous two-wearer credits. This search does not exclude
+unpublished records or future releases.

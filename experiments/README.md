@@ -4386,3 +4386,24 @@ control clips give 2 and 2 candidate offsets for 1258, 11 and 7
 for 1260 at 0.15 ms. The code checks nearest-peak distances by
 intersecting inclusive integer sample ranges at each anchor.
 Both calculations share the detector.
+
+## T-789 annotation limits
+
+Use Python 3.10+ with xlrd 2.0.2 as above. A points to the original
+[S19A](../SOURCES.md#s19a-retagged-deployment) retag.csv. V points to
+the unchanged [S28V](../SOURCES.md#s28v-caribbean-repertoires)
+rsos211737_si_002.xlsx. Omit V to skip the separate workbook audit.
+
+```sh
+python3 -IB experiments/quietjoin_limits.py "$A" "$V"
+```
+
+[Plan](quietjoin_limits_plan.md) · [Report](../theories/current/quietjoin.md#how-close-was-a-third-date).
+Both inputs are hash checked. For each pair the script prints tag day,
+two row numbers per receiver, four focal flags, minimum edits, signed
+gap in ms and veto witnesses. Rows include the header. Decimal
+endpoints and both assignments check the integer margins directly.
+Expect 329 links, 47 close pairs, 29 overlaps and five reciprocal
+overlaps before further exclusions. Four remain. No new date passes
+on timing alone. Allowing one flag edit gives an upper bound of one
+additional date after fixed exclusions. No edits are applied.
