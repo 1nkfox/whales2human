@@ -258,9 +258,9 @@ def fit(x, y):
     raise RuntimeError('fit did not converge')
 
 
-def predict(x, y, days, omit=False):
+def predict(x, y, days, omit=None):
     out = np.full(len(y), np.nan)
-    train_days = [d for d in DEV if not omit or d != '061b']
+    train_days = [d for d in DEV if d != omit]
     for d in ([] if omit else DEV)+[None]:
         train = np.isin(days, train_days) & (days != d)
         test = days == d if d else ~np.isin(days, DEV)
@@ -353,9 +353,53 @@ def challenges(trials, day, losses, gain):
         summarize('omit-'+key, HIST, day, losses, rec != key)
 
 
+def fixed_delay(trials, other, x, z, y, days, day, starts, panels, losses, omit=None):
+    """Diagnostic specified after the first run. The offset is learned inside each fold."""
+    offsets = defaultdict(list)
+    for (tag, rec), a in other.items():
+        if tag in DEV and tag != omit:
+            offsets[tag].extend(r-s for r, s, _ in release(a))
+    # The most recent release has the most recent proxy onset for any constant offset.
+    ages = []
+    for v in trials:
+        r = [t for t, _, _ in release(other[v.tag, v.rec])]
+        latest = np.asarray([min(v.now)-30*S, *r])[np.searchsorted(r, v.now)]
+        ages.append(v.now-latest)
+    ages = np.concatenate(ages)
+    proxy = np.full(len(y), np.nan)
+    different = np.zeros(len(y), bool)
+    label = 'proxy-no106' if omit else 'proxy'
+    for fold in ([] if omit else DEV)+[None]:
+        samples = [s for d, delays in offsets.items() if d != fold for s in delays]
+        offset = np.median(samples)
+        print('offset_us', label, fold or 'transfer', len(samples), offset)
+        train = np.isin(days, list(offsets)) & (days != fold)
+        test = days == fold if fold else ~np.isin(days, DEV)
+        estimate = BINS[np.searchsorted(EDGES, ages+offset)]
+        design_proxy = np.column_stack([x, estimate])
+        w = fit(design_proxy[train], y[train])
+        proxy[test] = bits(design_proxy[test]@w, y[test])
+        different[test] = (estimate[test] != z[test]).any(axis=1)
+    totals = np.add.reduceat(proxy, starts)
+    versus = np.column_stack([totals, losses[:, 1]])
+    for name, panel in panels:
+        if omit and panel != HIST:
+            continue
+        summarize(label+'-'+name, panel, day, versus)
+        m = np.isin(days, panel)
+        print('changes', name, (different & m).sum(), m.sum(),
+              'hits', int(y[different & m].sum()), int(y[m].sum()))
+        for d in panel:
+            if (day == d).any():
+                print(label, d, f'{(totals-losses[:, 1])[day == d].mean():+.10f}')
+    return totals[:, None]
+
+
 def main(root, details):
     trials, other = select(*read(root))
     traces = sensors(root, DEV+HIST+ALT)
+    print('106a anchors at or after possible tag loss (30655 s)',
+          sum(v.tag == '106a' and v.first.start >= 30655*S for v in trials))
     day = np.array([v.tag for v in trials])
     sizes = np.array([len(v.now) for v in trials])
     starts = np.r_[0, np.cumsum(sizes)[:-1]]
@@ -366,7 +410,7 @@ def main(root, details):
     for mode in ('original', 'shift', 'hold', 'three', 'two', 'fast', 'clear', 'depth', 'earlier'):
         x, z, cat = design(trials, other, mode, traces)
         if mode in ('depth', 'earlier'):
-            for name, panel in [panels[0], panels[1]]:
+            for name, panel in [panels[0], panels[1], panels[3]]:
                 print('missing', mode, name, int(x[starts[np.isin(day, panel)], -1].sum()))
         full = np.column_stack([x, z])
         a, _ = predict(x, y, days)
@@ -382,8 +426,8 @@ def main(root, details):
                 challenges(trials, day, losses, gain)
                 circular(trials, other, x, w, y, starts, day, losses[:, 0]-losses[:, 1])
         if mode == 'three':
-            assert trials[0].b.shape[1] == 44
-            copy, _ = predict(np.column_stack([x, x[:, 46:53]]), y, days)
+            col = trials[0].b.shape[1]+2  # B and two release counts precede release age
+            copy, _ = predict(np.column_stack([x, x[:, col:col+7]]), y, days)
             raw['copy'] = np.add.reduceat(copy, starts)[:, None]
             pair = np.column_stack([raw['copy'], losses[:, 1]])
             summarize('copy-vs-remember', HIST, day, pair)
@@ -395,9 +439,24 @@ def main(root, details):
                 m = day == d
                 print('returns', d, 'wins', (losses[m, 0] > losses[m, 1]).sum(),
                       'ticks', sizes[m].sum(), 'hits', int(y[days == d].sum()))
-            omitted = [predict(u, y, days, True)[0] for u in [x, full]]
+            omitted = [predict(u, y, days, '061b')[0] for u in [x, full]]
             raw['omit061'] = np.add.reduceat(np.column_stack(omitted), starts, axis=0)
             summarize('train-without-061b', HIST, day, raw['omit061'])
+        if mode in ('three', 'depth'):
+            no106 = [predict(u, y, days, '106a')[0] for u in [x, full]]
+            pair = np.add.reduceat(np.column_stack(no106), starts, axis=0)
+            raw[mode+'-no106'] = pair
+            summarize(mode+'-no106', HIST, day, pair)
+            if mode == 'three':
+                raw['proxy'] = fixed_delay(trials, other, x, z, y, days, day, starts,
+                                           panels, losses)
+                raw['proxy-no106'] = fixed_delay(trials, other, x, z, y, days, day, starts,
+                                                 panels, pair, '106a')
+        if mode in ('depth', 'earlier'):
+            # Do not display pressure forecasts on sets without S01 pressure coverage.
+            losses[np.isin(day, MAY)] = np.nan
+            if mode == 'depth':
+                pair[np.isin(day, MAY)] = np.nan
     if details:
         print('columns', *(f'{k}[{v.shape[1]}]' for k, v in raw.items()),
               'base then augmented in each pair, nan if unevaluated')
