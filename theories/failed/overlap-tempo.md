@@ -21,7 +21,10 @@ slowdown. Effects of a few percent either way remain possible. A [post hoc
 missed-click check](#post-hoc-missed-click-sensitivity), added after review,
 shows that the +0.90% is not a clean tempo bound. Cue cases more often have
 the gap pattern of a lost click, and without those cases the contrast
-reverses to −0.71% or −0.91%. The verdict stays failed.
+reverses to −0.71% or −0.91%. Two further [post hoc checks by
+@vezmenov](#post-hoc-recognition-and-gap-recovery-checks) also leave the
+verdict at failed. Requiring the other voice's second click by t0 gives
+−0.40%. Recovering incomplete gap vectors gives +0.92% on 872 cases.
 
 ## The question
 
@@ -66,7 +69,11 @@ cases**, 55 of them cue cases, that would otherwise have been retained.
 Two selection steps look past t0. Both are stated in the plan. The
 duplicate rule compares the target's full gaps. "Wearer already calling"
 (17 cases) excludes a target that starts while an earlier wearer coda
-still has clicks after t0. Of the 826 retained cases, 253 are cue cases. **124 of them (49%) come
+still has clicks after t0. The baseline also looks past t0, which the
+review pointed out. It is chosen by the target's eventual click count,
+and that count is known only once the coda ends. Every comparison here
+is therefore **conditional on the eventual click count**. It is not a
+forecast made at t0 alone. Of the 826 retained cases, 253 are cue cases. **124 of them (49%) come
 from one tag, sw061b (2015-03-02)**. Dates come from the S01 `Date`
 column of each tag's codas.
 
@@ -149,6 +156,47 @@ finding, and one screen's interval only just excludes zero. **The verdict
 stays failed.** Neither screen can tell a lost click from a true change in
 rhythm. Only audio can.
 
+## Post hoc recognition and gap-recovery checks
+
+Proposed by [@vezmenov](https://github.com/vezmenov) in review of #435.
+They reconstructed the selection independently. We implemented both
+checks again in the scorer and in the checker, and both agree with
+their numbers. These are **post hoc** diagnostics on the same
+recordings, not replication.
+
+**Recognition.** The frozen cue counts one annotated click as enough.
+A listener may need more than one click to recognise another voice's
+coda. The stricter cue `cue2` also requires that the qualifying series
+has its **second click marked by t0**. That second click may fall before
+t0 − 0.5 s. The 826 targets stay the same.
+
+| group | cases | mean y |
+| --- | ---: | ---: |
+| cue, a qualifying series has its second click by t0 | 168 | +0.006722 |
+| cue, only first clicks available on every qualifying series | 85 | +0.034874 |
+| no annotated other-voice click (frozen controls) | 573 | +0.007194 |
+
+`cue2` against all other targets (85 + 573): Δ **−0.004048** (−0.40%,
+date bootstrap −1.84% to +2.72%). Held-out MSE is 0.01654027 for M0 and
+0.01657547 for M1 (gain −3.52 × 10⁻⁵). b is positive in only 2 of 14
+folds, and the within-tag permutation gives p = 0.6464. The positive
+frozen Δ comes from the 85 cases where the other voice had only begun.
+That pattern does not fit recognition of an ongoing train.
+
+**Gap recovery** ([the rule used in #388](https://github.com/DenisSergeevitch/whales2human/pull/388)).
+Some rows have a non-positive gap among their first n − 1 columns. Where
+enough positive gaps exist, we take the first n − 1 positive gaps
+anywhere in the 40 columns. Otherwise the frozen "unresolved" rule
+stands. This recovers 11 rows and flags the same 457 duplicates. The
+exclusions become 1 / 0 / 281 / 9 / 221 / 9 / 30 for the seven reasons,
+with **872 retained**. No original case is lost or changed. Of the 46
+added cases, 33 come from sw061b and 11 are cue cases. That gives 264
+cue cases out of 872, with Δ **+0.009154** (+0.92%, −0.98% to +3.96%).
+Held-out MSE is 0.01642181 for M0 and 0.01645384 for M1 (gain
+−3.20 × 10⁻⁵), and p = 0.1094.
+
+Neither check changes the verdict. **Still failed.**
+
 ## Independent check
 
 A separate agent wrote [`overlap_tempo_check.py`](../../experiments/overlap_tempo_check.py)
@@ -162,7 +210,10 @@ to 15 decimals. The difference is below 1e-15. It omits the random parts
 checks the calculation, not the biology.
 The post hoc missed-click screens were added to both scripts after review
 by the same agent, so the checker reproduces their counts, Δ and held-out
-MSE but is not independent for them.
+MSE but is not independent for them. The same applies to the
+recognition and gap-recovery checks. Those are also an independent
+reconstruction by @vezmenov, which matched the 457 flags, 826 cases, 253
+cues, Δ and held-out MSE at 414a9819.
 
 ## Reproduce
 

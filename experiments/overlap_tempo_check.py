@@ -80,7 +80,7 @@ def verify(ddir):
                     raise SystemExit(f"Unexpected input: {name}")
 
 
-def load(ddir):
+def load(ddir, recover=False):
     verify(ddir)
     dates = {}
     with open(os.path.join(ddir, S01), encoding="utf-8-sig", newline="") as fh:
@@ -105,6 +105,12 @@ def load(ddir):
             r.n = int(nd)
             m = min(r.n - 1, 40)
             r.gaps = [dec(rec[col[f"ICI{j}"]], f"ICI{j}", line) for j in range(1, m + 1)]
+            if recover and r.n <= 40 and any(g <= 0 for g in r.gaps):
+                # post hoc (#388 rule): first n-1 positive gaps of the 40 columns
+                allg = [dec(rec[col[f"ICI{j}"]], f"ICI{j}", line) for j in range(1, 41)]
+                pos = [g for g in allg if g > 0]
+                if len(pos) >= r.n - 1:
+                    r.gaps = pos[:r.n - 1]
             f = rec[col["Focal"]].strip()
             r.role = "w" if f == "1.0" else ("o" if f == "0.0" else ("u" if f == "" else None))
             if r.role is None:
@@ -213,7 +219,11 @@ def evaluate(rows, flagged):
             if hist & flagged:
                 res["reason"] = REASONS[6]; continue
             res["reason"] = REASONS[7]
-            res.update(cue=cue, plac=plac, base=base,
+            # post hoc: a qualifying series whose second click is marked by t0
+            lo5 = EXACT.subtract(t0, HALF)
+            cue2 = int(any(o.start < t0 and any(lo5 <= k <= t0 for k in o.clicks)
+                           and len(o.clicks) >= 2 and o.clicks[1] <= t0 for o in others))
+            res.update(cue=cue, plac=plac, base=base, cue2=cue2,
                        y=NUM.subtract(NUM.ln(mean_ici(r)), NUM.ln(mean_ici(base))))
     return out
 
@@ -335,6 +345,28 @@ def missed_click_check(cases):
     summary("drop pairwise-screen cases", [c for c, f in zip(cases, fl) if not f[1]])
 
 
+def recovery_check(ddir, cases):
+    print("post hoc gap recovery (#388 rule):")
+    rows, _ = load(ddir, recover=True)
+    res = evaluate(rows, dup_flags(rows))
+    tot = collections.Counter(x["reason"] for x in res)
+    print("  " + ", ".join(f"{k} {tot[k]}" for k in REASONS))
+    old = {c["line"]: c for c in cases}
+    rec = []
+    for x in res:
+        if x["reason"] == "retained":
+            r = x["row"]
+            rec.append({"tag": r.tag, "line": r.line, "date": r.date, "cue": x["cue"],
+                        "plac": x["plac"], "y": x["y"], "base_line": x["base"].line})
+    new = {c["line"]: c for c in rec}
+    changed = sum(1 for l in old if l in new and any(old[l][k] != new[l][k]
+                                                     for k in ("cue", "plac", "y", "base_line")))
+    added = [c for c in rec if c["line"] not in old]
+    print(f"  lost {sum(1 for l in old if l not in new)}, changed {changed}, added {len(added)} "
+          f"({sum(c['cue'] for c in added)} cue, sw061b {sum(c['tag'] == 'sw061b' for c in added)})")
+    summary("recovered gaps", rec)
+
+
 def main(argv):
     args = list(argv[1:])
     cases_file = None
@@ -384,7 +416,7 @@ def main(argv):
             cases.append({"tag": r.tag, "line": r.line, "start": r.start, "date": r.date,
                           "n": r.n, "cue": x["cue"], "plac": x["plac"],
                           "base_line": x["base"].line, "y": x["y"],
-                          "tg": r.gaps, "bg": x["base"].gaps})
+                          "tg": r.gaps, "bg": x["base"].gaps, "cue2": x["cue2"]})
     cases.sort(key=lambda c: (c["tag"], c["start"], c["line"]))
     ncue = sum(c["cue"] for c in cases)
     print(f"retained n {len(cases)}; cue n {ncue}; plac n {sum(c['plac'] for c in cases)}; "
@@ -434,6 +466,14 @@ def main(argv):
               f"gain(M1 over M0) = {fmt(gain(mse5, 'M1', 'M0'), 15)}, b = {fmt(c5['b'])}")
 
     missed_click_check(cases)
+    print("post hoc recognition (second click of a qualifying series marked by t0):")
+    for name, sel in (("cue and second click", lambda c: c["cue"] and c["cue2"]),
+                      ("cue, first click only", lambda c: c["cue"] and not c["cue2"]),
+                      ("no cue", lambda c: not c["cue"])):
+        v = [c["y"] for c in cases if sel(c)]
+        print(f"  {name}: {len(v)}, mean y {fmt(mean(v), 6)}")
+    summary("cue2 vs all other targets", [dict(c, cue=c["cue2"]) for c in cases])
+    recovery_check(args[0], cases)
 
     if cases_file:
         with open(cases_file, "w", encoding="utf-8", newline="") as fh:

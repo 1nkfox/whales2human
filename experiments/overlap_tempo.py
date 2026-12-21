@@ -59,11 +59,19 @@ def iso(s):
     return f"{int(y):04d}-{int(m):02d}-{int(d):02d}"
 
 
-def make_row(line, tag, n, gap_strings, start, focal, date=None):
+def make_row(line, tag, n, gap_strings, start, focal, date=None, recover=False):
     """One coda. `clicks` holds the click times that are known: the onset
     and the stored gaps up to the first non-positive one. `end` is the
-    last click only if every click is known (n <= 40, all gaps > 0)."""
+    last click only if every click is known (n <= 40, all gaps > 0).
+    Post hoc `recover` (the gap recovery of #388, not in the plan): if a
+    row with n <= 40 has a non-positive gap among its first n - 1, use the
+    first n - 1 positive gaps anywhere in the 40 columns when that many
+    exist; otherwise keep the frozen rule."""
     gaps = [Fraction(g) for g in gap_strings[:min(n - 1, 40)]]
+    if recover and n <= 40 and any(g <= 0 for g in gaps):
+        pos = [Fraction(g) for g in gap_strings if Fraction(g) > 0]
+        if len(pos) >= n - 1:
+            gaps = pos[:n - 1]
     start = Fraction(start)
     clicks = [start]
     for g in gaps:
@@ -72,11 +80,12 @@ def make_row(line, tag, n, gap_strings, start, focal, date=None):
         clicks.append(clicks[-1] + g)
     known = n <= 40 and len(clicks) == n
     return dict(line=line, tag=tag, n=n, gaps=gaps, start=start,
+                gaps0=[Fraction(g) for g in gap_strings[:min(n - 1, 40)]],
                 clicks=clicks, end=clicks[-1] if known else None,
                 focal=focal, date=date)
 
 
-def load(root, hashes):
+def load(root, hashes, recover=False):
     dates = {}
     with checked(root, S01, hashes).open(encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
@@ -88,7 +97,7 @@ def load(root, hashes):
             focal = {"1.0": 1, "0.0": 0}.get(r["Focal"].strip())
             rows.append(make_row(line, r["Tag"], n,
                                  [r[f"ICI{j}"] for j in range(1, 41)],
-                                 r["TsTo"], focal, dates.get(r["codaNUM2018"])))
+                                 r["TsTo"], focal, dates.get(r["codaNUM2018"]), recover))
     tagdate = {}
     for t in sorted({r["tag"] for r in rows}):
         c = Counter(r["date"] for r in rows if r["tag"] == t and r["date"])
@@ -172,6 +181,11 @@ def evaluate(x, tag, flagged):
         return "no recent own baseline", None
     b = max(base, key=lambda w: (w["end"], w["start"], w["line"]))
     cue = window_state(tag, t0, t0 - CUE_W, t0, t0)
+    # post hoc recognition variant: a qualifying series also has its second
+    # click marked by t0 (that second click may be older than t0 - 1/2)
+    cue2 = int(any(r["focal"] == 0 and has_click(r, t0 - CUE_W, t0) and
+                   len(r["clicks"]) >= 2 and r["clicks"][1] <= t0
+                   for r in tag.started(t0 - BASE_W, t0)))
     plac = window_state(tag, t0, t0 - PL_LO, t0 - PL_HI, t0 - PL_HI)
     if cue is None or plac is None:
         return "cue unknown", None
@@ -185,7 +199,7 @@ def evaluate(x, tag, flagged):
     inside = any(r["focal"] == 0 and has_click(r, t0 + Fraction(1, 10**9), x["end"])
                  for r in tag.started(t0 - BASE_W, x["end"] + Fraction(1, 10**9)))
     return "retained", dict(tag=x["tag"], line=x["line"], date=x.get("tdate"), n=x["n"],
-                            cue=cue, plac=plac, y=math.log(mt) - math.log(mb),
+                            cue=cue, plac=plac, cue2=cue2, y=math.log(mt) - math.log(mb),
                             base_line=b["line"], inside=inside,
                             tgaps=list(x["gaps"]), bgaps=list(b["gaps"]))
 
@@ -440,6 +454,42 @@ def missed_click_section(cases):
     variant("drop pairwise-screen cases", [c for c, f in zip(cases, flags) if not f[1]], rng)
 
 
+def recognition_section(cases):
+    print("\nPost hoc recognition sensitivity (added after review; not in the frozen plan)")
+    print("cue2 = the cue plus the qualifying series' second click marked by t0; same 826 targets")
+    groups = {"cue, second click by t0": [c["y"] for c in cases if c["cue"] and c["cue2"]],
+              "cue, first click only": [c["y"] for c in cases if c["cue"] and not c["cue2"]],
+              "no cue": [c["y"] for c in cases if not c["cue"]]}
+    for k, v in groups.items():
+        print(f"  {k}: {len(v)} cases, mean y {mean(v):+.6f}")
+    alt = [dict(c, cue=c["cue2"]) for c in cases]
+    variant("cue2 vs all other targets", alt, random.Random(SEED + 20))
+
+
+def recovery_section(root, hashes, cases):
+    print("\nPost hoc gap recovery (the #388 rule; added after review; not in the frozen plan)")
+    rows, _ = load(root, hashes, recover=True)
+    print(f"  rows with recovered gaps: {sum(1 for r in rows if r['gaps'] != r['gaps0'])}")
+    flagged = flag_duplicates(rows)
+    table, rec = select(rows, flagged)
+    total = Counter()
+    for c in table.values():
+        total += c
+    print(f"  duplicate-flagged rows {len(flagged)}; " +
+          ", ".join(f"{r} {total[r]}" for r in REASONS))
+    old = {c["line"]: c for c in cases}
+    new = {c["line"]: c for c in rec}
+    changed = [l for l in old if l in new and (old[l]["cue"], old[l]["plac"], old[l]["y"],
+                                               old[l]["base_line"]) !=
+               (new[l]["cue"], new[l]["plac"], new[l]["y"], new[l]["base_line"])]
+    added = [c for c in rec if c["line"] not in old]
+    lost = [l for l in old if l not in new]
+    print(f"  original cases lost {len(lost)}, changed {len(changed)}; added {len(added)} "
+          f"({sum(c['cue'] for c in added)} cue; by tag " +
+          ", ".join(f"{t} {k}" for t, k in sorted(Counter(c['tag'] for c in added).items())) + ")")
+    variant("recovered gaps", rec, random.Random(SEED + 30))
+
+
 # ---------------------------------------------------------------- self-tests
 
 def self_test():
@@ -504,6 +554,23 @@ def self_test():
     bl = make_row(1, "t", 5, ["0.2", "0.4", "0.2", "0.2"], "10", W)
     ok = make_row(2, "t", 5, ["0.2"] * 4, "20", W)
     assert missed_click_flags(evaluate(ok, tag([bl, ok]), set())[1]) == (False, True)
+    # post hoc recognition variant: one marked click is a cue but not cue2
+    o = make_row(3, "t", 3, ["0.3", "0.3"], "19.75", O)        # 19.75 by t0, 20.05 after
+    r, c = evaluate(tgt, tag([base, o, tgt]), set())
+    assert c["cue"] == 1 and c["cue2"] == 0
+    o = make_row(3, "t", 3, ["0.1", "0.1"], "19.7", O)         # 19.7, 19.8 by t0
+    assert evaluate(tgt, tag([base, o, tgt]), set())[1]["cue2"] == 1
+    o = make_row(3, "t", 4, ["0.1", "0.1", "0.4"], "19.0", O)  # 19.6 in window; second 19.1
+    assert evaluate(tgt, tag([base, o, tgt]), set())[1]["cue2"] == 1
+    # post hoc gap recovery (#388): first n - 1 positive gaps in the 40 columns
+    cols = ["0.2", "0", "0.2", "0.2", "0.2"] + ["0"] * 35
+    assert make_row(9, "t", 5, cols, "0", O)["end"] is None
+    assert make_row(9, "t", 5, cols, "0", O, recover=True)["end"] == F(8, 10)
+    short = ["0.2", "0", "0.2", "0.2"] + ["0"] * 36            # only 3 positive gaps
+    assert make_row(9, "t", 5, short, "0", O, recover=True)["end"] is None
+    full = ["0.2"] * 4 + ["0.3"] + ["0"] * 35                  # complete rows never change
+    assert make_row(9, "t", 5, full, "0", O, recover=True)["gaps"] == [F(2, 10)] * 4
+    assert make_row(9, "t", 41, ["0.1"] * 40, "0", O, recover=True)["end"] is None
     # a flagged row anywhere in the history excludes the case
     quiet = make_row(5, "t", 3, ["0.1", "0.1"], "12", O)       # no click in windows
     assert evaluate(tgt, tag([base, quiet, tgt]), {5})[0] == "duplicate in history"
@@ -609,6 +676,8 @@ def main():
     verdict = "supported" if g["supported"] else ("refuted" if refuted else "inconclusive")
     print(f"\nVerdict: {verdict}")
     missed_click_section(cases)
+    recognition_section(cases)
+    recovery_section(Path(args.root), manifest(), cases)
     if args.cases:
         with open(args.cases, "w", newline="") as f:
             w = csv.writer(f, delimiter="\t", lineterminator="\n")
