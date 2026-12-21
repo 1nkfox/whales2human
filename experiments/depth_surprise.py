@@ -53,12 +53,12 @@ def shared(x, y):
     return counts.max(initial=0) >= max(4, min(len(x), len(y))/5)
 
 
-def sample(data, root):
+def sample(data, root, shift=0):
     for day, offset in OFF.items():
         tags = sorted(k for k in S06 if k.startswith(day))
         tracks = [data[k] for k in tags]
         pressure = [load_depth(root, k) for k in tags]
-        offsets = np.array([0, offset*(S//100)])
+        offsets = np.array([0, offset*(S//100)+shift*S])
         counts, check = Counter(), defaultdict(list)
         first = max(c[0][0]+o for c, o in zip(tracks, offsets))
         stop = min(c[0][-1]+o for c, o in zip(tracks, offsets))
@@ -116,7 +116,7 @@ def predict(x, y, test):
     return np.clip(y[~test].mean()+z[test]@beta, 0, 1), beta[-1]
 
 
-def score(rows, details):
+def score(rows, details, extra=False):
     day, tag, t, a, b, cont, stable, prior, miss, x = map(np.array, zip(*rows))
     y = (miss > 2).astype(float)
     pred = np.empty((len(y), 4))
@@ -139,6 +139,8 @@ def score(rows, details):
             print(label, mask.sum(), int(y[mask].sum()), len(groups), *np.mean(groups, axis=0))
 
     report("all", day != "")
+    if extra:
+        return
     for d in np.unique(day):
         report(d, day == d)
         report("omit "+d, day != d)
@@ -147,6 +149,20 @@ def score(rows, details):
     for name, flag in (("continues", cont), ("stable", stable), ("prior", prior)):
         report(name, flag)
         report("other "+name, ~flag)
+    best = []
+    for d in np.unique(day):
+        mask = day == d
+        residual = (pred[:, 1]-y)[mask]
+        delta = (pred[:, 2]-pred[:, 1])[mask]
+        square = delta@delta
+        weight = np.clip(-(residual@delta)/square, 0, 1) if square else 0
+        best.append(np.mean((residual+weight*delta)**2))
+        print("oracle", d, weight, best[-1])
+    print("oracle equal", np.mean(best))
+    subset = np.flatnonzero(day == "078")
+    change = (loss[:, 2]-loss[:, 1])[subset]
+    for i in subset[[change.argmin(), change.argmax()]]:
+        print("extreme", tag[i], t[i], a[i], b[i], miss[i], *pred[i, 1:3])
 
 
 if __name__ == "__main__":
@@ -155,4 +171,12 @@ if __name__ == "__main__":
     parser.add_argument("root", type=Path)
     parser.add_argument("--rows", action="store_true")
     args = parser.parse_args()
-    score(list(sample(read(args.file), args.root)), args.rows)
+    data = read(args.file)
+    rows = list(sample(data, args.root))
+    score(rows, args.rows)
+    for d in OFF:
+        print("refit without", d)
+        score([r for r in rows if r[0] != d], False, True)
+    for shift in (-2, 2):
+        print("shift", shift)
+        score(list(sample(data, args.root, shift)), False, True)
