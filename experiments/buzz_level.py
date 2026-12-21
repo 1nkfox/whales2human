@@ -17,7 +17,7 @@ MINUTE = 60_000
 WEIGHT = np.log(1.5)
 
 
-def load(path, test):
+def load(path, test, pairs=None):
     if hashlib.sha256(path.read_bytes()).hexdigest() != (LATE if test else EARLY):
         raise ValueError("Check release against S148M / S160W")
     data = rdata.read_rda(path)
@@ -30,7 +30,7 @@ def load(path, test):
         m["use"] = m.Session == "Baseline"
     m["row"] = np.arange(1, len(m) + 1)
     tracks = {}
-    for pair in TEST if test else TRAIN:
+    for pair in (pairs if pairs is not None else TEST if test else TRAIN):
         for name in pair:
             year = "19" if test else "05" if name.startswith("199") else "17"
             g = m[m[tag] == f"sw{year}_{name}"].sort_values(clock)
