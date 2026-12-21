@@ -2,6 +2,7 @@
 import argparse
 from collections import defaultdict
 from dataclasses import dataclass
+from itertools import product
 from math import floor, isfinite
 from pathlib import Path
 from statistics import mean
@@ -64,33 +65,71 @@ def report(label, cases):
 
 def rotation(cases, state):
     # Among nonzero shifts every other flag occupies this position once.
-    expected = {}
+    probabilities = {}
+    shifts = []
     movable = fast = 0
     for block in groups(cases, lambda c: (c.a, c.b, state and c.prior_b >= .9)):
+        block.sort(key=lambda c: (c.k, c.rows))
         n = sum(c.fast for c in block)
+        options = [0]
         if 0 < n < len(block):
             movable += len(block)
             fast += n
+            options = range(1, len(block))
+        shifts.append([{c: block[i-j].fast for i, c in enumerate(block)} for j in options])
         for c in block:
-            prob = (n-c.fast)/(len(block)-1) if len(block) > 1 else n
-            expected[c] = prob*c.error(.5) + (1-prob)*c.error(0)
-    print("rotation", state, movable, fast, score(cases, expected.get))
+            probabilities[c] = (n-c.fast)/(len(block)-1) if len(block) > 1 else n
+
+    def expected(w):
+        return score(cases, lambda c: c.error(0) + probabilities[c]*(c.error(w)-c.error(0)))
+
+    actual = score(cases, lambda c: c.error(.5*c.fast))
+    losses = []
+    for parts in product(*shifts):
+        flags = {c: value for part in parts for c, value in part.items()}
+        losses.append(score(cases, lambda c: c.error(.5*flags[c])))
+    assert abs(mean(losses)-expected(.5)) < 1e-12
+    print("rotation", state, movable, fast, expected(.5),
+          sum(v <= actual+1e-12 for v in losses), "of", len(losses))
+    print("best gain over rotated, weight", state,
+          max((expected(w)-score(cases, lambda c: c.error(w*c.fast)), w)
+              for w in knots(cases, False)))
 
 
-def bound(cases, conditional):
-    # A sum of absolute affine errors has a minimum at an endpoint or kink.
-    knots = {0., 1.}
+def knots(cases, conditional):
+    points = {0., 1.}
     for c in cases:
         if (not conditional or c.fast) and c.prior_a != c.prior_b:
             w = (c.target-c.prior_b)/(c.prior_a-c.prior_b)
             if 0 < w < 1:
-                knots.add(w)
+                points.add(w)
+    return points
+
+
+def bound(cases, conditional):
+    # A sum of absolute affine errors has a minimum at an endpoint or kink.
+    points = knots(cases, conditional)
 
     def loss(w):
         return score(cases, lambda c: c.error(w if c.fast or not conditional else 0))
 
-    best, weight = min((loss(w), w) for w in knots)
-    print("bound", conditional, len(knots), weight, best, loss(0)-best)
+    best, weight = min((loss(w), w) for w in points)
+    print("bound", conditional, len(points), weight, best, loss(0)-best)
+
+
+def surface(cases, traces):
+    def capped(c, w):
+        depth = max(0., float(traces[c.b][0, c.k-5]))
+        speed = c.prior_b + w*(c.prior_a-c.prior_b)
+        return abs(max(-depth/5, speed) - c.target)
+
+    print("speed trigger", score(cases, lambda c: c.error(.5*(c.prior_b >= .9))))
+    print("capped own always fast-only",
+          score(cases, lambda c: capped(c, 0)), score(cases, lambda c: capped(c, .5)),
+          score(cases, lambda c: capped(c, .5*c.fast)))
+    for c in cases:
+        if c.fast and c.b.startswith("078"):
+            print("March 19", *c.rows, traces[c.b][0, c.k-5], capped(c, 0), capped(c, .5))
 
 
 def run(root, details):
@@ -134,6 +173,7 @@ def run(root, details):
                 last = c.k+50
     print("overlap with previous", overlaps)
     report("disjoint", disjoint)
+    surface(cases, traces)
     for flag in (False, True):
         rotation(cases, flag)
         bound(cases, flag)

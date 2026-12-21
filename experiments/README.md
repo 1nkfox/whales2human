@@ -4229,3 +4229,23 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## T-599 Vertical speed matching
+
+[Plan](pace-adjustment-plan.md) · [Post-score checks](pace-adjustment-check.md)
+· [Result](../theories/failed/pace-adjustment.md). Use the S01 dialogue
+file and six S06 pressure files listed under [Paired descent](#paired-descent).
+The reader checks [input hashes](inputs.sha256). Tested on Python 3.14.
+
+```sh
+python -m venv "$D/pace-env"
+"$D/pace-env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1
+"$D/pace-env/bin/python" -I experiments/pace_adjustment.py "$D" --rows
+```
+
+Expect 97 cases, 25 fast and 392 of 696 unstratified rotations at
+least as good. Each case line gives sample shift, S01 rows A and B,
+tags, zero-based outcome start, fast flag, prior speeds A and B,
+B target and three absolute errors (B, always, fast only) in m/s.
+Rotation True preserves prior descent state. Bound True limits the
+adjustment to fast calls. Omit --rows for summaries. No manual steps.
