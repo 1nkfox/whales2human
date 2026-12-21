@@ -38,13 +38,16 @@ def cases(tags, offset):
                     counts["kept"] += 1
                     gap = B.depth[i]-A.depth[j]
                     z = np.sign(gap)*B.depth[i-5:i+2]
+                    k = B.time.searchsorted(A.time[j-1]+offset, side="right")-1
+                    assert i-4 <= k < i
+                    pre = np.sign(gap)*(B.depth[k]-B.depth[k-1])
                     edge = max(z[:-1])
                     last = z[-2]-z[-3]
                     x = B.history(i)+A.history(j, donor=True)
                     x += [gap, edge-z[-2], last, z[-2]-z[0]]
                     rows.append(dict(pair=pair, a=a, b=b, cue=A.row[j-1], row=B.row[i],
                                      hour=int(t//3600), lag=t-A.time[j]-offset,
-                                     first=j<ae and i+1<be, outward=last,
+                                     first=j<ae and i+1<be, outward=last, pre=pre,
                                      buzz=A.buzz[j-1], y=int(z[-1]>=edge+10), x=x))
         assert sum(counts.values()) == sum(len(tags[n].time) for n in names)
         print(pair, counts)
@@ -102,5 +105,7 @@ if __name__ == '__main__':
             report('omit '+pair, d[d.pair != pair])
         report('first', d[d['first']])
         report('not outward', d[d.outward <= 0])
+        report('before cue nonoutward', d[d.pre <= 0])
+        report('before cue outward', d[d.pre > 0])
         rotations(d)
         d.drop(columns='x').to_csv(sys.argv[2], index=False)

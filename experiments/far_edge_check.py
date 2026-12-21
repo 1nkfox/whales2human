@@ -41,6 +41,11 @@ for tags in ("241a 241b", "244a 245a", "255b 255c", "259a 259b"):
             past = [r.depth_first for r in b[i-5:i+1]]
             y = nxt >= max(past)+10 if now>z else nxt <= min(past)-10
             x = lookup.pop((a[j-1].Index, b[i].Index))
+            k = bisect_left(clock, a[j-1].datetime)
+            if clock[k] > a[j-1].datetime:
+                k -= 1
+            prior = b[k].depth_first-b[k-1].depth_first
+            assert abs((prior if now>z else -prior)-float(x["pre"])) < 1e-9
             flag = a[j-1].BUZZ_pres
             assert y == int(x['y']) and flag == float(x['buzz'])
             odds = exp(float(x['s']))
