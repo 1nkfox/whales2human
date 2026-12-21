@@ -1,4 +1,5 @@
 """Timing checks on the second rendering, coverage and illustrative fixed sources."""
+from dataclasses import replace
 from pathlib import Path
 import sys
 import numpy as np
@@ -6,7 +7,7 @@ import numpy as np
 from .irish_pass import images, predict, read, summary, trials
 
 
-def check_journal(journal, events):
+def check_journal(report, journal, events):
     # Vertical order in the embedded grayscale stream is reversed.
     gray = np.asarray(journal.convert('L'))[::-1]
     x = (np.arange(gray.shape[1])-118)*1200/1910
@@ -23,6 +24,22 @@ def check_journal(journal, events):
     common = [e for e in ok if 123 <= e.time <= 1077]
     print('journal', len(ok), aligned(ok, 0), 'common', len(common),
           *(aligned(common, dt) for dt in [-120, -60, 0, 60, 120]))
+    missing = [e for e in ok if not aligned([e], 0)]
+    summary('supported', [e for e in events if e not in missing])
+    hsv = np.asarray(report.convert('HSV'), dtype=int)
+    for e in missing:
+        assert e.b == 'green'
+        choices = []
+        for col in range(69, 1331):
+            t = (col-69)*1200/1262
+            if int(t//15) != e.j+2:
+                continue
+            h, s, v = hsv[61:428, col].T
+            rows = np.flatnonzero((abs(h-85) <= 8) & (s >= 80) & (v >= 75))
+            if len(rows) >= 3 and np.ptp(rows) <= 18:
+                choices.append((round(abs(t-e.time), 7), t, np.median(rows)*180/366))
+        gap, t, y0 = min(choices)
+        print('miss', e.b, e.j, gap, t, y0, aligned([replace(e, time=t, actual=y0)], 0))
     # Selected click at 09:00:09.318 from 08:47:11 UTC.
     print('ring', 778.318, (888-69)*1200/1262, (1358-118)*1200/1910)
 
@@ -48,7 +65,7 @@ if __name__ == '__main__':
     report, journal = images(Path(sys.argv[1]))
     tracks = read(report)
     events = list(trials(tracks))
-    check_journal(journal, events)
+    check_journal(report, journal, events)
     summary('strict', list(trials(read(report, 5, 100))))
     summary('loose', list(trials(read(report, 9, 60))))
     summary('isolated', [r for r in events if not r.close])
