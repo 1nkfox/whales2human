@@ -4232,7 +4232,7 @@ depth separations. No manual steps.
 
 ## Feeding buzzes and vertical retreat
 
-[T-1010 result](../theories/failed/buzz-vertical-retreat.md) ·
+[T-1010 result](../theories/current/buzz-vertical-retreat.md) ·
 [frozen plan](buzz-vertical-retreat-plan.md). The scripts use the
 hash-checked archives from [S148M](../SOURCES.md#s148m-norwegian-minute-records)
 and [S160W](../SOURCES.md#s160w-norway-2019-paired-tags). Run from the
@@ -4281,6 +4281,10 @@ curl -fLsS --retry 2 'https://www.ffi.no/en/documents/FFI%2021_00688%20Appendix%
 "$RETREAT_PYTHON" -I experiments/buzz_retreat_pressure.py "$RETREAT_DATA" "$RETREAT_DATA/cases.csv"
 ```
 
+The timing script recounts recent A starts in 53/54 marked minutes
+and 27/74 zero minutes. Their mean history forecasts are .275 and .128.
+The numerical tie tolerance is 1e-14 nats. Raising it to 1e-9 changes
+the residual numerator to 4,625,252 with the same denominator.
 Expect 5 strata with variation in both mark and outcome (13 minutes).
 The exact residual tail is 4,625,239/679,477,248. Of 18,432 mark schedules,
 212 tie or beat the observed score at fixed histories, one fits the
@@ -4291,11 +4295,11 @@ early motion and 8 in the remaining 80. Loss on those 80 rises from
 .389350 to .391362. The output includes page validation, cases by
 deployment, sensitivities and row locators. Page numbers, day offsets
 and grid selection are fixed in the script. No manual digitization is
-needed. See the [interpretation and limits](../theories/failed/buzz-vertical-retreat.md#was-b-already-moving).
+needed. See the [interpretation and limits](../theories/current/buzz-vertical-retreat.md#was-b-already-moving).
 
 #### T-1010 external recordings
 
-[Plan](buzz-retreat-transfer-plan.md) · [Results and limitations](../theories/failed/buzz-vertical-retreat.md#can-another-population-test-the-forecast).
+[Plan](buzz-retreat-transfer-plan.md) · [Results and limitations](../theories/current/buzz-vertical-retreat.md#can-another-population-test-the-forecast).
 Reuse `RETREAT_DATA`, `RETREAT_PYTHON` and the early Norwegian archive
 above. The coverage check needs ten pressure files and one coda table.
 Fetch the ten `.mat` files for 119a/b, 078a/c, 090a/b, 091a/b and

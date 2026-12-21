@@ -71,7 +71,7 @@ def shifts(values):
     return np.stack([np.roll(values, k) for k in range(len(values))])
 
 
-def tail(parts):
+def tail(parts, tolerance=TIE):
     # Exact counts without storing all products. Each array contains one
     # stratum's changes in score relative to its observed offset.
     left = right = np.zeros(1)
@@ -79,7 +79,7 @@ def tail(parts):
         if left.size > right.size:
             left, right = right, left
         left = np.add.outer(left, values).ravel()
-    below = np.searchsorted(np.sort(right), -TIE - left).sum()
+    below = np.searchsorted(np.sort(right), -tolerance - left).sum()
     total = left.size * right.size
     return int(total - below), total
 
@@ -117,6 +117,10 @@ def compare(test, logits, q, locked, phase=0, verbose=True):
 
     r, a, j, s = map(tail, (residuals, marks, joint, strict))
     if verbose:
+        if set(sets) == set(model["LATE"]):
+            for tol in (0., TIE, 1e-11, 1e-9):
+                print("tie tolerance", tol, "residual", tail(residuals, tol),
+                      "mark", tail(marks, tol))
         print("cells/minutes (all, mixed marks, mixed outcomes, both)",
               *[(len(g), sum(map(len, g))) for g in (strata, mixed, variable, both)])
         print(f"gain {gain:+.9f}, residual {r}, mark {a}, joint {j}, "
@@ -193,6 +197,19 @@ def main():
         np.testing.assert_allclose([p, expected], [float(row["p"]), float(row["q"])],
                                    atol=1e-12, rtol=0)
     history, flags = histories(tags, test)
+    # Review check. The original model already included both prior histories.
+    recent = np.array([any(flags[t] for t in a) for b, a in history])
+    marked = np.array([bool(c.cue.mark) for c in test])
+    retreats = np.array([c.outcome for c in test])
+    for level in (True, False):
+        subset = marked == level
+        print("cue", int(level), "prior A start", recent[subset].sum(), "/", subset.sum(),
+              "mean history probability", model["sigmoid"](logits[subset]).mean())
+        for prior in (True, False):
+            keep = subset & (recent == prior)
+            print("  prior", prior, "retreats", retreats[keep].sum(), "/", keep.sum())
+    print("starts without prior A start", [(c.caller, c.cue.row)
+          for c, fresh in zip(test, marked & ~recent) if fresh])
     windows = list(itertools.chain.from_iterable(history))
     locked = set(itertools.chain.from_iterable(windows))
     forced = forced_flags(windows, flags)

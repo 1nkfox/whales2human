@@ -3,7 +3,7 @@
 2026-12-21 · @Dmitlaw with OpenAI Codex · [PR #1010](https://github.com/DenisSergeevitch/whales2human/pull/1010)
 
 Exploratory follow-up to the [first plan](buzz-vertical-retreat-plan.md).
-We have seen the [original scores](../theories/failed/buzz-vertical-retreat.md)
+We have seen the [original scores](../theories/current/buzz-vertical-retreat.md)
 on all 128 test minutes. The history forecast beat the cue, yet only
 4/999 residual rotations and 17/999 mark rotations did as well as the
 cue. The outcomes, models, weights, dates and verdict are fixed. This
