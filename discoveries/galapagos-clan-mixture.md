@@ -26,9 +26,10 @@ positive-ICI count + 1, trailing zeros stripped). Fit maximum-likelihood non-neg
 clan weights via **EM** for a multinomial mixture (stdlib only). Measure total
 variation TV = ½Σ\|P_mix − P_S03\| and Pearson chi-square (bins with expected ≥1, tail
 pooled). Parametric bootstrap (simulate from the fitted mixture, refit) gives a
-goodness-of-fit p; a date bootstrap gives TV uncertainty. **30 random restarts**
-confirm the global optimum. Caller-association only; no identity; **no recipient,
-hearing or meaning claimed**. Reanalysis, not replication.
+goodness-of-fit p; a date bootstrap gives TV uncertainty. The committed
+scripts do not print a random-restart check. Caller-association only; no
+identity; **no recipient, hearing or meaning claimed**. Reanalysis, not
+replication.
 
 ## Results
 
@@ -46,10 +47,10 @@ hearing or meaning claimed**. Reanalysis, not replication.
 
 **TV at the likelihood fit = 0.14076**, chi-square = 67.73 (15 bins). Best single
 clan (SH) TV = 0.210; pooled S02 GAL TV = 0.246. The likelihood mixture improves
-on any single clan. 30 random restarts confirm the likelihood optimum; the
-independent implementation agrees to ~1e-4 (TV 0.14071, chi-square 67.68).
-Minimizing TV directly, rather than likelihood, gives **0.11334**, still above
-0.10. That second number is a sensitivity on the same seven empirical
+on any single clan. The independent implementation agrees to ~1e-4
+(TV 0.14071, chi-square 67.68). A separate direct TV minimization, not
+printed by the committed commands, gives **0.11334**, still above 0.10.
+That second number is a sensitivity on the same seven empirical
 distributions.
 
 ### Frozen verdict: clan mix insufficient
@@ -106,5 +107,6 @@ chi-square ≈ 67.73, parametric-bootstrap p = 0.0033, date-bootstrap TV 95% CI
 [0.083, 0.217] and `PRIMARY verdict: clan mix insufficient`. The p-value treats
 calls as independent; the date interval keeps S02 fixed. The second (separate EM,
 non-degenerate start) prints TV 0.14071 (agrees to ~1e-4) and asserts the clan
-sizes. A direct TV minimization on the same seven empirical distributions gives
+sizes. The committed commands do not print the direct TV minimum. A
+separate minimization on the same seven empirical distributions gives
 0.11334.
