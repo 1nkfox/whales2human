@@ -4229,3 +4229,28 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## T-440 Click rate recovery
+
+[Finding](../theories/failed/buzz-rebound.md) · [Plan](buzz-rebound-plan.md)
+· [S101B](../SOURCES.md#s101b-buzz-tables). Use Python 3.11+ with
+the standard library. Tested with Python 3.14.7. From the repository root
+download the unchanged Data Sheet 1 ZIP outside the checkout.
+
+```sh
+D="$(mktemp -d)"
+curl -fLsS 'https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1' -o "$D/feed.zip"
+python3 -I experiments/buzz_rebound.py "$D/feed.zip" --test --details
+```
+
+The script verifies the archive hash and reads only the two CSV files.
+No manual matching. Omit both flags for development alone. Expect 225
+development cases. For groups 182 and 186 expect 71 and 114 forecasts.
+Context to planned squared error goes from 45.757420 to 79.724483 and
+13.669274 to 30.007041 Hz². The direct alternative gives 44.754604 and
+14.574592. For each window the first rotation count tests the planned
+rule and the second tests the direct alternative. The detailed output
+lists every primary exclusion or the B, P and A keys, A lead and B bin
+offset in ms, observed recovery, cue, forecasts and squared errors.
+Search for `case sw17_182a_27` and `direct drop b` to check the
+influential pursuit.
