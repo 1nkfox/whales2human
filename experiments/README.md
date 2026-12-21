@@ -4229,3 +4229,7 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## One pulse on a straight array
+
+[T-960](../theories/failed/array-chord.md) · Run `python3 -IB experiments/array_chord.py` with Python 3.11+ and the standard library. Use the four lags and weak rival from the [file 005 table](../theories/failed/vertical-order.md#try-one-file), [S06](../SOURCES.md#s06-depth-and-posture). No waveform download or manual input. Expect 1,327.80 → 726.17 → 667.44 m/s at 72 kHz with 1 ms allowance. At 1,400 m/s expect minimum allowances of 2.553571 and 2.546627 ms. The alternate’s strict bound is 2381/384 ms.
