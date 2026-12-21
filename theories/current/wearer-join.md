@@ -12,7 +12,7 @@ Our [#548](https://github.com/DenisSergeevitch/whales2human/pull/548) found the 
 
 Two qualifications matter more than the hazard ratio:
 
-1. **Much of the excess is too fast to be a reply to a heard click.** In a post hoc breakdown, wearer starts within 0.2 s of another voice's first click occur 2.1× as often as expected at equal elapsed time. Travel time plus any reaction time makes a reply to that click implausible at that speed. So the timing shows coordination or shared anticipation, not a reaction.
+1. **Much of the excess comes within 0.2 s of the onset's arrival on the tag.** In a post hoc breakdown, wearer starts within 0.2 s of another voice's first click occur 2.1× as often as expected at equal elapsed time. *Corrected after review (#737):* the earlier version said this was too fast to be a reply. That does not follow. The lag is measured from the click's **arrival** on the wearer's tag, so travel time has already elapsed. No minimum reaction latency is established for sperm whales (see [two-tag order](two-tag-order.md)). Reaction versus shared anticipation stays unresolved.
 2. **The recordings are reused**, and other voices are only partly annotated (below).
 
 [Plan](../../experiments/wearer-join-plan.md) · [Scorer](../../experiments/wearer_join.py) · [Checker](../../experiments/wearer_join_check.py) · [Replay](../../experiments/README.md#wearer-joining-beyond-its-own-cycle)
@@ -141,7 +141,7 @@ This is a calculation check on the same data, not a replication.
 
 ## What this does and does not show
 
-- **Consistent with** two-way overlap. Each whale starts into a coda that has just begun more often than its own rhythm and the surrounding activity predict. It does **not** identify a reaction, a cause or a meaning. Much of the excess comes within 0.2 s, faster than a reply to a heard click.
+- **Consistent with** two-way overlap. Each whale starts into a coda that has just begun more often than its own rhythm and the surrounding activity predict. It does **not** identify a reaction, a cause or a meaning. Much of the excess comes within 0.2 s of the onset's arrival on the tag. That alone does not separate a reaction from shared anticipation.
 - **Strongest limitation: annotation coverage of other voices.**
   - Non-wearer codas are partly annotated.
   - Annotators may mark other voices more completely near the wearer's own codas, which could raise O.
