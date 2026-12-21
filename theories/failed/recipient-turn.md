@@ -189,3 +189,5 @@ wearer's ongoing angular velocity, with the same check before arrival.
 
 [Replay and checks](../../experiments/README.md#recipient-turns) ·
 [Log](../../LOG.md#contributions) · [PR #13](https://github.com/DenisSergeevitch/whales2human/pull/13)
+
+[T-891](../current/injected-response.md) calibrated this design by injecting synthetic turns after every slow opening. It passed in 0 of 200 replicates up to 20° injected (+10.8° realized, above the median natural 10 s turn) and in all 200 at 40°. The 1° saving was the binding criterion. This failure therefore does not rule out turning responses of up to 10–20°.

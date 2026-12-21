@@ -133,3 +133,5 @@ A decisive next test needs new paired tags with verified sound paths,
 movement on both animals and independent scoring of when movement starts.
 Freeze the prediction before checking those dates. The current result
 leaves intentional signaling unresolved.
+
+[T-891](../current/injected-response.md) injected a true +25% rise in activity variability after every fast opening, the size this rule forecast. The design passed in 0 of 200 replicates, always failing date deletion and the rotation test, and passed at +50%. The failure therefore does not rule out a +25% response.
