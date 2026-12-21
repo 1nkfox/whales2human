@@ -269,3 +269,24 @@ current row numbers, exclusions, predicted and observed scores and
 every miss. Recount directly from the source tables and sensor data.
 Run the workbook check with `python -I experiments/clan_coverage.py D`.
 Keep these tests separate from the original outcome and decision.
+
+[Early run](https://github.com/Waland2/whales2human/commit/f286ab61c08e3365ebb73f119c1b3d472a068865)
+gave .473307 → .477610 for 385 pairs on seven dates. Only 190
+forecasts and three dates improved. 837/999 shifts tied or beat it.
+All 385 passed the separate reconstruction within 10⁻¹². The
+2019–20 catalogue check at [d75b947](https://github.com/Waland2/whales2human/commit/d75b9474dc6f3eb0b38d52cb5ec168d37389dfef)
+gave lower acoustic error in each unit but no new identified returns.
+
+**Can the direction be trusted?** Small timing differences could
+reverse the change. Before the later replay, add a post hoc early
+sensitivity check. Vary each of the six opening gaps independently by
+up to 2 ms, the cross-tag matching tolerance. Bound each historical
+similarity above and below over the gap intervals. Combine the low
+local and high other totals for a lower bound on p and vice versa.
+With the historical reference and H fixed, report the original
+saving when the two p intervals are disjoint. This tests numerical
+separation only. Overlap does not prove a reversal is possible.
+
+Also give the error when the change is added to Repeat, the stronger
+early rival. Report per-date support for links on both openings.
+Keep all original pairs and decisions regardless of these checks.

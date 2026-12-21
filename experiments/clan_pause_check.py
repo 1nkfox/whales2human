@@ -187,16 +187,54 @@ def challenge(events, cases, views):
           "best H update", loss(h+best*shift))
 
 
-def check(root, log_file, full):
+def rejoin(root, tags, events, ids):
+    """Reconstruct the immediately previous opening on each local stream."""
+    role = {i: r["Whale"] for i, r in read(root, "retag.csv")}
+    estimate = reference(root)
+    pairs = {}
+    for tag, recs, flags in tables(root, tags):
+        for group in recs.values():
+            eligible = {i: (t, g) for t, i, g, _ in propose(group, flags)}
+            by_role = defaultdict(list)
+            for i, (_, times, _) in group.items():
+                by_role[role[i]].append((times[0], i))
+            for stream in by_role.values():
+                stream.sort()
+                counts = Counter(t for t, _ in stream)
+                for (prior, j), (start, i) in zip(stream, stream[1:]):
+                    if i not in eligible or j not in eligible or counts[prior] != 1:
+                        continue
+                    t, g = eligible[i]
+                    age = (t-prior)/SEC
+                    if age > 12 or any(start <= z <= t for z in group[j][1]):
+                        continue
+                    old = eligible[j][1]
+                    if eligible[j][0] < start:
+                        pairs[i] = j, estimate(old, tag)[1], [age, dist(np.log(g), np.log(old)),
+                                                              *map(log, old)]
+    for tag, i, _, current, y, x in events:
+        if i in pairs:
+            j, past, extra = pairs[i]
+            if ids.get((tag, i)) != j:
+                raise ValueError(f"Wrong prior for {i}")
+            yield tag, i, past, current, y, x + [past] + extra
+
+
+def check(root, log_file, full, changes=False):
     cases = {}
+    key, ids = ("pair" if changes else "case"), {}
     for line in log_file.read_text(encoding="utf-8-sig").splitlines():
-        if line.startswith("case ") and not line.startswith("case tag "):
+        if line.startswith(key+" ") and not line.startswith(key+" tag "):
             _, tag, row, *data = line.split()
             if (tag, int(row)) in cases:
                 raise ValueError("Duplicate case")
+            if changes:
+                ids[tag, int(row)] = int(data.pop(0))
             cases[tag, int(row)] = list(map(float, data))
     tags = DEV + (LATER+["103a"] if full else [])
     events = list(rebuild(root, tags))
+    if changes:
+        events = list(rejoin(root, tags, events, ids))
     if set(cases) != {(t, i) for t, i, *_ in events} or len(cases) != len(events):
         raise ValueError("Selected rows disagree")
     diffs = []
@@ -221,6 +259,8 @@ def check(root, log_file, full):
     if not np.isfinite(err).all() or max(err) > 1e-8:
         raise ValueError("Audit disagrees")
     print(len(events), "cases verified, maximum absolute discrepancies", err)
+    if changes:
+        return
     for views in ([DEV, LATER, ["103a"]] if full else [DEV]):
         challenge(events, cases, views)
 
@@ -230,5 +270,6 @@ if __name__ == "__main__":
     cli.add_argument("root", type=Path)
     cli.add_argument("details", type=Path)
     cli.add_argument("--all", action="store_true")
+    cli.add_argument("--changes", action="store_true", help="check clan_change.py pairs")
     args = cli.parse_args()
-    check(args.root, args.details, args.all)
+    check(args.root, args.details, args.all, args.changes)
