@@ -139,3 +139,11 @@ to choose the quarter step. Include moving on all or none and respect
 tied scores. This bounds what changing only the cutoff could do. Also
 compare each model's ordering on the original 66 matched pairs, which
 ignores a shared recording offset. Neither is a new validation set.
+
+The best date-specific cutoff saved 0.100 ms. Last linkage stress test,
+also post hoc, for #748's smaller set and the interior zero gaps noted
+above. Remove March links whose duration could match any other S19A
+row at ±2 samples across the entire CSV or whose first nClicks−1 gap
+fields are not all positive. Keep removed rows as barriers in the
+sequence. Refit without them and require all three links in a March
+triple to survive. Report changes in the original scores and support.
