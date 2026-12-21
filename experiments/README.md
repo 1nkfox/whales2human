@@ -4229,3 +4229,17 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Omnibus other voices
+
+[T-866](../theories/failed/omnibus-voices.md) · [frozen plan](omnibus-granger-plan.md) · [PR #866](https://github.com/DenisSergeevitch/whales2human/pull/866). Input: [S19A](../SOURCES.md#s19a-retagged-deployment) `dswp-2014-2016-retagged-maor-2025.csv` saved as `$D/S19A/retag.csv` (SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, checked by all three scripts). The scorer and checker need NumPy and SciPy. We used Python 3.9.6, NumPy 2.0.2 and SciPy 1.13.1 in an isolated environment. On macOS, NumPy 2.0 with Accelerate may print spurious `RuntimeWarning: ... encountered in matmul` lines. The checker's Newton fit reproduces the gains, so they do not affect results. The diagnostic uses only the standard library.
+
+```sh
+python3 -m venv "$D/granger-env"
+"$D/granger-env/bin/python" -m pip install numpy==2.0.2 scipy==1.13.1
+"$D/granger-env/bin/python" -I experiments/omnibus_granger.py "$D/S19A/retag.csv" --nulls 200 --details --sensitivity --reused   # about 20 min
+"$D/granger-env/bin/python" -I experiments/omnibus_granger_check.py "$D/S19A/retag.csv"   # independent recount and Newton refit, about 1 s
+python3 -I experiments/omnibus_near_onsets.py "$D/S19A/retag.csv"                          # post hoc diagnostic
+```
+
+Expect 7 dates, 13 tags, 151 tag-recordings, 1,116 wearer codas, 1,876 other-voice codas, 991 eligible wearer gaps and 17,417 bins (18 gaps over 30 s excluded). Date-mean gains in bits per wearer gap, with the 95th percentile of 200 nulls (seed 866): omnibus M3−M0 **−0.0002** (4/7 dates, null 95% +0.0031, share 0.105, fails). Timing M2−M1 **+0.0219** (5/7, without 2015-03-02 +0.0192, null 95% +0.0044, share 0.000, supported). Form M3−M2 **−0.0040** (4/7, null 95% −0.0023, share 0.150, fails). With the 358 other-voice codas starting within 0.5 s of a wearer start removed, the three gains are −0.0173, **+0.0043** (share 0.060, fails) and −0.0080. Reused dates (256 gaps): +0.1165, +0.1071 and +0.0087 as planned, and +0.0447, +0.0293 and +0.0167 post hoc with near starts removed. The checker prints the same counts and agrees on every date gain within 0.0003 bits. The null percentiles depend on the seed and NumPy's generator.

@@ -71,3 +71,8 @@ A second, separately written script recounts opportunities, events and bins from
 ## Claim limit
 
 This is an exploratory reanalysis of annotations already used by earlier tests. Biological replication needs new encounters. A timing correlation is not evidence of meaning, intent or causation. A pooled "other voices" stream is not an identified caller.
+
+## Revisions (after the plan commit e07a46f4)
+
+- **2026-12-21, bug fix, no effect on the primary score.** The first full run crashed in the secondary reused-date step (`dict(**...)` with tuple keys) after the primary and sensitivity scores had printed. The merge was fixed and the secondary step was rerun. No model, rule or threshold changed.
+- **2026-12-21, post hoc, labelled in the results.** These were added after the sensitivity result was seen: (1) the near-start removal applied to the reused dates, and (2) `omnibus_near_onsets.py`, which describes the removed codas (offsets, shared click count, near-identical gaps). Neither changes a frozen verdict.
