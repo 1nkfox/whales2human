@@ -2,13 +2,17 @@
 
 **Inconclusive.** When another whale's coda ended at the tag of a whale
 swimming steadily at depth, the listener's next tail stroke was late by
-more than half a cycle in **14 of 91 cue cases** (coda ends, not
-animals: 51 of the 91 cases and 11 of the 14 delays come from one tag
+more than half a cycle in **15 of 95 cue cases** (coda ends, not
+animals: 54 of the 95 cases and 12 of the 15 delays come from one tag
 wearer, `sw061b`). At comparable moments with
 no annotated coda it was late in **825 of 12,890** (6.4%). One recording
 date carries the difference. Without it, codas were followed by a late
-stroke in **3 of 40** cases (7.5%) against 6.4%. Dropping that date and
-refitting made the forecast slightly worse. The pattern fits a pause in
+stroke in **3 of 41** cases (7.3%) against 6.4%. Dropping that date and
+refitting made the forecast slightly worse. The permutation gate now
+passes (p 0.013), but two other gates still fail, so the verdict does not
+change. *Earlier version* (zero-interval rule, see the
+[correction](#correction-coda-end-unknown-only-above-40-clicks)): 14 of 91,
+51 and 11 on `sw061b`, 3 of 40 without it, p 0.053. The pattern fits a pause in
 swimming while listening. It fits shared ascent behaviour on one whale
 equally well.
 
@@ -65,46 +69,55 @@ Development dates (dates from the S01 `Date` column of each tag's codas):
 
 | Date | Tags | Cues delayed | Controls delayed | Brier gain from the cue | Excess delays at cues |
 | --- | --- | ---: | ---: | ---: | ---: |
-| 2014-04-16 | 106a, 106b | 0/5 | 96/1905 | −0.000024657 | −0.060 |
-| 2014-04-24 | 114b | 0/9 | 78/1239 | −0.000161758 | −0.162 |
-| 2014-04-29 | 119a, 119b | 1/3 | 176/2898 | +0.000002855 | +0.255 |
-| 2015-03-02 | 061b | **11/51** | 59/858 | **+0.000435840** | **+0.172** |
+| 2014-04-16 | 106a, 106b | 0/5 | 96/1905 | −0.000026465 | −0.058 |
+| 2014-04-24 | 114b | 0/9 | 78/1239 | −0.000209473 | −0.156 |
+| 2014-04-29 | 119a, 119b | 1/4 | 176/2898 | +0.000003340 | +0.189 |
+| 2015-03-02 | 061b | **12/54** | 59/858 | **+0.000686612** | **+0.178** |
 | 2015-03-19 | 078a, 078b, 078c | 0/0 | 242/2774 | (no cue) | — |
-| 2015-03-26 | 085a | 0/4 | 43/793 | −0.000119946 | −0.044 |
-| 2015-03-31 | 090a, 090b | 2/19 | 131/2423 | +0.000087982 | −0.020 |
-| **All** | 12 tags | **14/91** | **825/12,890** | **+0.0000367195** (3/6 positive) | |
+| 2015-03-26 | 085a | 0/4 | 43/793 | −0.000142307 | −0.043 |
+| 2015-03-31 | 090a, 090b | 2/19 | 131/2423 | +0.000100630 | −0.018 |
+| **All** | 12 tags | **15/95** | **825/12,890** | **+0.0000687230** (3/6 positive) | |
 
 "Excess delays" is the held-out cues' observed delay rate minus the
-baseline forecast for them.
+baseline forecast for them. The coda end follows the plan: it is unknown
+only for codas of more than 40 clicks.
 
-| Verdict gate (predicted direction: more delays after codas) | Result | Passed |
-| --- | --- | --- |
-| Mean held-out Brier gain > 0 | +0.0000367 | yes |
-| Gain > 0 on a majority of dates | 3 of 6 | **no** |
-| Cue coefficient > 0 in every fold | 6 of 6 | yes |
-| Tag-stratified risk difference > 0 | +0.089 (date bootstrap 95% −0.032 to +0.138) | yes |
-| Permutation p ≤ 0.05 (cue labels shuffled within tag, 1000 refits) | 0.053 | **no** |
-| Drop 2015-03-02 from training and testing, refit: gain > 0 | −0.0000248, coefficient negative on 2015-03-31 | **no** |
+| Verdict gate (predicted direction: more delays after codas) | Plan rule | *Earlier version* (zero-interval rule, post hoc) | Passed (plan rule) |
+| --- | --- | --- | --- |
+| Mean held-out Brier gain > 0 | +0.0000687 | +0.0000367 | yes |
+| Gain > 0 on a majority of dates | 3 of 6 | 3 of 6 | **no** |
+| Cue coefficient > 0 in every fold | 6 of 6 | 6 of 6 | yes |
+| Tag-stratified risk difference > 0 | +0.093 (date bootstrap 95% −0.032 to +0.141) | +0.089 (−0.032 to +0.138) | yes |
+| Permutation p ≤ 0.05 (cue labels shuffled within tag, 1000 refits, same seed) | **0.013** | 0.053 | **yes** (earlier version no) |
+| Drop 2015-03-02 from training and testing, refit: gain > 0 | −0.0000248, coefficient negative on 2015-03-31 | −0.0000248, same | **no** |
+
+The verdict stays **inconclusive** under both rules. The plan rule passes
+one more gate (permutation), but the majority-of-dates gate and the
+dominant-date refit still fail.
 
 Each gate checks the predicted direction. A synthetic set in which codas
 make strokes earlier is classified "fails". A synthetic set in which
 they make strokes later is classified "supported".
 
 **Later dates** (already spent, scored once with the development fit,
-not part of the verdict): mean gain +0.000349, positive on 1 of 7 dates,
-risk difference +0.004. The only positive date is 2016-04-24 (`sw115b`):
-3/7 cues delayed against 15/128 controls. Its tag has only 128 eligible
-control moments. 2016-04-12 (`sw103a`) had 1 delay in 16 cues against
-79/1,091 controls (gain −0.000459). The other five later dates had 0
-delays in 24 cues. *Earlier version* (without `sw103a`): mean gain
-+0.000484, positive on 1 of 6 dates, risk difference +0.011. See
+not part of the verdict): 4 of 49 cues delayed, mean gain +0.000362,
+positive on 1 of 7 dates, risk difference +0.001. The only positive date
+is 2016-04-24 (`sw115b`): 3/7 cues delayed against 15/128 controls. Its
+tag has only 128 eligible control moments. 2016-04-12 (`sw103a`) had 1
+delay in 16 cues against 79/1,091 controls (gain −0.000535). The other
+five later dates had 0 delays in 26 cues. *Earlier version*
+(zero-interval rule): 4 of 47, mean gain +0.000349, risk difference
++0.004, `sw103a` gain −0.000459, 0 delays in 24 cues on the other five
+dates. *Earlier version* (also without `sw103a`): mean gain +0.000484,
+positive on 1 of 6 dates, risk difference +0.011. See
 [adding sw103a](#correction-adding-sw103a-to-the-later-dates).
 
 ### Counterexamples and the dominant date
 
-On `sw061b` (2015-03-02) the 51 retained cues fall into 11 calling
-episodes (separated by more than 600 s). Six of its 11 delays come from
-one episode of 13 cues between 15,517 and 16,220 s on the tag clock
+On `sw061b` (2015-03-02) the 54 retained cues fall into 11 calling
+episodes (separated by more than 600 s). Six of its 12 delays come from
+one episode of 15 cues (13 in the earlier version) between 15,517 and
+16,220 s on the tag clock
 (S19A file lines 524–762). Five of these six (lines 695, 701, 708, 741
 and 762) came while the listener rose from about 170 m to 24 m with its
 head up, and its stroke period lengthened to between 5.5 and 8.5 s. The
@@ -112,9 +125,11 @@ sixth (line 550) came at 90 m while it descended slowly. A rising whale
 may stop stroking and glide near the surface. A coda and an ascent glide
 would then coincide without one causing the other. The model's
 depth-rate and pitch terms did not absorb this. Post hoc, split by
-vertical direction (development): rising (faster than 0.3 m/s) 8/47
-delayed versus 7.4% of rising controls, level 2/12 versus 6.5%,
-descending 4/32 versus 5.6%.
+vertical direction (development): rising (faster than 0.3 m/s) 9/48
+delayed versus 7.4% of rising controls, level 2/13 versus 6.5%,
+descending 4/34 versus 5.6% (earlier version 8/47, 2/12, 4/32). The
+added delay (S19A line 156, 6,945.94 s) came at 642 m while the listener
+rose at 1.37 m/s, so it also falls in the rising group.
 
 Cases that went against the prediction include all nine cues on
 2014-04-24 (`sw114b`) and all twelve on 2015-04-10 (`sw100a`, `sw100b`).
@@ -122,43 +137,55 @@ None of these was followed by a delayed stroke.
 
 ### Secondary checks (not part of the verdict)
 
-- **Before the coda.** For 59 development cues we measured the same
+- **Before the coda.** For 60 development cues (59 in the earlier
+  version) we measured the same
   listener again, starting 1.5 cycles + 0.1 s before the coda's first
   click, with the cycle measured at that earlier moment from its own past
   ([corrected after review](#correction-placebo-timing-from-the-placebo-moment)).
   That second check ends before the coda begins. Delays occurred at
-  8 cues only, before the coda only at 3, both at 0. This is consistent
+  8 cues only, before the coda only at 3, both at 0 (the same under the
+  zero-interval rule). This is consistent
   with a coda-locked effect. It is too small to separate one from an
   ascent that began between the two moments. *Earlier version* (cycle
   measured at the coda's end): also 59 pairs, 8 cue-only, 3 before-only,
   0 both, but 4 of the 59 pairs were different cues.
-- **Timing residual.** On average, the next stroke came 0.092 cycles later
-  than forecast after cues (median 0.042) and 0.005 cycles later at
-  controls (median −0.013). Residuals are capped at −0.5 and +2 cycles.
+- **Timing residual.** On average, the next stroke came 0.091 cycles later
+  than forecast after cues (median 0.030; earlier version 0.092, median
+  0.042) and 0.005 cycles later at controls (median −0.013). Residuals are capped at −0.5 and +2 cycles.
 - **Coverage.** Controls restricted to the annotated span of each
-  recording segment (247 controls): risk difference +0.147, but the
-  Brier gain fell to −0.0051. With so few controls the model is unstable.
+  recording segment (247 controls): risk difference +0.153 (earlier
+  version +0.147), but the Brier gain fell to −0.0050 (−0.0051). With so few controls the model is unstable.
   This check uses later marks to define the span and serves only as a
   coverage sensitivity check.
 
 ## Counts and exclusions
 
-Cue candidates: 2,510 (2,353 non-wearer rows plus all 157 rows of
-`sw133b`, which has no `Focal` value) = **138 retained** + 157 no wearer
-label + 12 cue end unknown (more than 40
-clicks) + 2 sensor gap + 1,095 shallow + 168 no rhythm + 510 irregular
-rhythm + 52 weak rhythm + 21 rhythm already interrupted + 67 wearer
-calling + 13 another coda's end unknown + 88 duplicate in history + 10
-duplicate in target + 177 spacing (another retained cue within 10 s).
-(An earlier version of this sentence gave 122 retained, the count before
-`sw103a` was added; the listed counts sum to 2,510 only with 138, the
-figure in the [replay notes](../../experiments/README.md#stroke-pause-after-a-coda).)
-Control candidates: 72,307 grid moments = **21,103 retained** + 78 sensor
-gap + 31,564 shallow + 2,099 no rhythm + 15,709 irregular + 943 weak + 415
-already interrupted + 29 wearer calling + 324 coda nearby + 1 coda end
-unknown + 24 duplicate in history + 18 duplicate in target. The 7
-development dates hold 91 cues and 12,890 controls; all other retained
-rows are on later dates.
+Cue candidates (plan rule): 2,510 (2,353 non-wearer rows plus all 157
+rows of `sw133b`, which has no `Focal` value) = **144 retained** + 157 no
+wearer label + 2 sensor gap + 1,103 shallow + 168 no rhythm + 512
+irregular rhythm + 52 weak rhythm + 21 rhythm already interrupted + 67
+wearer calling + 88 duplicate in history + 10 duplicate in target + 186
+spacing (another retained cue within 10 s). No cue has more than 40
+clicks, and no cue abstained for an unknown end. Control candidates:
+72,307 grid moments = **21,103 retained** + 78 sensor gap + 31,564
+shallow + 2,099 no rhythm + 15,709 irregular + 943 weak + 415 already
+interrupted + 29 wearer calling + 325 coda nearby + 24 duplicate in
+history + 18 duplicate in target. The 7 development dates hold 95 cues
+and 12,890 controls; all other retained rows (49 cues) are on later
+dates. 21,247 cases in all.
+
+*Earlier version* (zero-interval rule, now the post hoc sensitivity):
+**138 retained** + 157 no wearer label + 12 cue end unknown + 2 sensor
+gap + 1,095 shallow + 168 no rhythm + 510 irregular rhythm + 52 weak
+rhythm + 21 rhythm already interrupted + 67 wearer calling + 13 another
+coda's end unknown + 88 duplicate in history + 10 duplicate in target +
+177 spacing; controls as above except 324 coda nearby + 1 coda end
+unknown. The page labelled the 12 cue exclusions "more than 40 clicks".
+That label was wrong: all 12 are non-wearer codas of 5 to 25 clicks with
+a zero interval. The only S19A row with more than 40 clicks is the
+wearer's 54-click coda on `sw061b` (line 396). An earlier version of the
+first sentence also gave 122 retained, the count before `sw103a` was
+added; the counts sum to 2,510 only with 138.
 
 *Earlier version* (before `sw103a` was added): 122 retained cues, with
 87 no sensor file (`sw103a`), 1,090 shallow, 165 no rhythm, 477
@@ -189,9 +216,10 @@ separately.
   accelerometer stroke detection. Turns and posture changes can create or
   hide marks.
 - **Independence.** The unit counted is a cue case (one retained coda
-  end), not a listener. The 91 development cue cases come from 9 tag
-  deployments on 6 dates: `sw061b` 51, `sw090b` 10, `sw090a` 9, `sw114b` 9,
-  `sw085a` 4, `sw106a` 3, `sw106b` 2, `sw119b` 2, `sw119a` 1. We did not
+  end), not a listener. The 95 development cue cases come from 9 tag
+  deployments on 6 dates: `sw061b` 54, `sw090b` 10, `sw090a` 9, `sw114b` 9,
+  `sw085a` 4, `sw106a` 3, `sw119b` 3, `sw106b` 2, `sw119a` 1 (earlier
+  version 91, with `sw061b` 51 and `sw119b` 2). We did not
   establish how many distinct animals wore these tags. Cues within one episode share a dive and a social
   context. The date bootstrap and leave-one-date-out scoring treat dates
   as units, but 6 of 6 scored development dates are few. *Earlier
@@ -206,7 +234,8 @@ written from the plan without importing the scorer. It has its own CSV
 reader, its own direct-form filter loop with the same Butterworth
 coefficients, its own crossing search and medians, and a plain-Python
 Newton solver for the same penalized logistic loss. It rebuilt all
-21,241 cases with identical labels (20,134 before `sw103a` was added).
+21,247 cases with identical labels under the plan rule, and the 21,241
+cases of the zero-interval sensitivity (20,134 before `sw103a` was added).
 Features agree to 1e-9, the last printed digit. Every fold
 gain, the dominant-date refit, the later-date scores and both risk
 differences agree to nine printed decimals. It does not repeat the
@@ -219,6 +248,55 @@ after it, as the plan requires, and 8 labels differed. Both programs now
 use exact fractions for the period, forecast and outcome edge. The
 verdict did not change. The mean gain moved from +0.0000366 to +0.0000367
 and the permutation p from 0.052 to 0.053.
+
+## Correction: coda end unknown only above 40 clicks
+
+The automated review of [#426](https://github.com/DenisSergeevitch/whales2human/pull/426)
+found that both scripts treated every coda with a zero inter-click interval
+as having an unknown end. The [plan](../../experiments/stroke-pause-plan.md)
+(eligibility step 8) declares an end unknown only for codas of more than
+40 clicks, and defines the end as `TsTo + sum(ICI1..ICI(n-1))`. The
+zero-interval rule was never declared. It was a deviation from the plan.
+The plan is unchanged; this section records the deviation and its fix.
+
+- **Primary now follows the plan.** Both scripts compute the end as the
+  plan says and abstain only above 40 clicks. The zero-interval rule stays
+  as a labelled **post hoc** sensitivity (`--zero-ici-unknown`), and it
+  reproduces every earlier number exactly. We chose the primary rule from
+  the plan's wording, not from its result.
+- **Why the zero-interval rule was there, and why it stays as a
+  sensitivity.** S19A has 14 rows whose end could be in doubt: the
+  wearer's 54-click coda on `sw061b` (line 396) and 13 rows of 5 to 25
+  clicks with at least one zero interval (12 non-wearer, 1 wearer). A zero
+  interval is not a real gap between two clicks. Post hoc, we compared
+  each row's summed intervals with its S19A `Duration`. They agree within
+  1 ms on every one of the 3,919 rows without a zero interval, but differ
+  by more than 1 ms on 10 of the 13 zero-interval rows, by up to 0.86 s
+  (line 156). For those rows the plan-literal end may come before the last
+  click. This check was made after the review and is descriptive only.
+- **Recount (both scripts agree; 21,247 cases, labels identical).** The 12
+  earlier "cue end unknown" codas and the 13 cue and 1 control abstentions
+  for another coda's unknown end are now evaluated. 144 cues retained
+  (earlier version 138). Development 95 cue cases (91), 6 added and none
+  removed: `sw061b` lines 156, 563 and 571, `sw119b` line 3646; on later
+  dates `sw097a` lines 2860 and 2863. One of them was delayed: line 156 on
+  `sw061b`, itself a zero-interval row whose summed intervals (0.19 s) are
+  0.86 s short of its `Duration` (1.05 s). That delay came at 642 m during
+  an ascent. No label of a shared case changed.
+- **Development 15/95** (`sw061b` 12/54) against 825/12,890 controls;
+  earlier version 14/91 (11/51). Mean gain +0.0000687 (+0.0000367), 3/6
+  dates positive (3/6), cue coefficient positive in 6/6 folds, MH +0.093
+  (+0.089). Permutation p **0.013** (0.053), same seed and 1,000 refits.
+  Dropping 2015-03-02 and refitting gives −0.0000248 with a negative
+  coefficient on 2015-03-31 (unchanged). **Later dates 4/49** (4/47),
+  mean gain +0.000362 (+0.000349), MH +0.001 (+0.004).
+- **Verdict unchanged: inconclusive.** Under the plan rule the
+  permutation gate passes, which it did not before. The
+  majority-of-dates gate (3 of 6) and the dominant-date refit still fail.
+  The plan requires every gate, so the result is not "supported". The
+  only delay added comes from the dominant tag during an ascent, so it
+  does not weaken the ascent-glide explanation. Without `sw061b` the
+  development rate is 3/41 (7.3%) against 6.4% of controls.
 
 ## Correction: adding sw103a to the later dates
 
@@ -295,6 +373,11 @@ the deviation and its fix.
   3, both 0, neither 48. These are the same totals as before.
 - **Verdict unchanged.** The placebo is a secondary check. No primary
   number changed, and the verdict stays **inconclusive**.
+- *These counts use the earlier zero-interval rule.* Under the plan rule
+  ([correction](#correction-coda-end-unknown-only-above-40-clicks)) 92
+  placebo moments are scored, 60 development pairs: 8 cue-only, 3
+  before-only, 0 both; 86 scored under both timing rules, 1 label changed
+  (the same `sw103a` line 3159).
 
 ## Correction: a skipped permutation test no longer counts as p = 0
 
@@ -311,7 +394,9 @@ scorer's p is passed with `--p`. New synthetic self-tests in both scripts
 check this. A forward synthetic set that is supported with 200
 permutations becomes inconclusive with none. The published run used 1000
 permutations, so no number changed. p stays 0.053, and the verdict stays
-**inconclusive**.
+**inconclusive**. (p 0.053 is the earlier zero-interval rule; under the
+plan rule p is 0.013, see the
+[correction](#correction-coda-end-unknown-only-above-40-clicks).)
 
 ## Next test
 
@@ -320,4 +405,4 @@ Freeze this rule and one added restriction: listeners that are
 tags where each coda's caller and the tag clock are verified against the
 sound file, and validate stroke marks against accelerometer strokes. The
 current data cannot separate a listening pause from an ascent glide.
-Only 40 of the 91 development cues come from tags other than `sw061b`.
+Only 41 of the 95 development cues come from tags other than `sw061b`.

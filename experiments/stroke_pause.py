@@ -2,7 +2,7 @@
 
 Implements experiments/stroke-pause-plan.md. Run with NumPy and SciPy:
 
-    python -I experiments/stroke_pause.py "$D" [--test] [--cases FILE] [--perms N]
+    python -I experiments/stroke_pause.py "$D" [--test] [--cases FILE] [--perms N] [--zero-ici-unknown]
 
 D holds S01/, S19A/ and S06/ as listed in experiments/stroke-pause.sha256.
 """
@@ -64,7 +64,17 @@ def iso(s):
     return f"{int(y):04d}-{int(m):02d}-{int(d):02d}"
 
 
-def load_codas(root, hashes):
+def coda_end(start, n, gaps, zero_ici_unknown=False):
+    """Plan rule (plan, eligibility step 8): the end is TsTo + sum(ICI1..ICI(n-1))
+    and is unknown only for codas with more than 40 clicks. The earlier
+    version also treated any zero interval as an unknown end; that rule is
+    post hoc and kept only as a sensitivity (zero_ici_unknown=True)."""
+    if n > 40 or (zero_ici_unknown and not all(g > 0 for g in gaps)):
+        return None
+    return start + sum(gaps, Fraction(0))
+
+
+def load_codas(root, hashes, zero_ici_unknown=False):
     dates = {}
     with checked(root, S01, hashes).open(encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
@@ -75,8 +85,7 @@ def load_codas(root, hashes):
             n = int(r["nClicks"])
             gaps = [Fraction(r[f"ICI{j}"]) for j in range(1, min(n - 1, 40) + 1)]
             start = Fraction(r["TsTo"])
-            known = n <= 40 and all(g > 0 for g in gaps)
-            end = start + sum(gaps, Fraction(0)) if known else None
+            end = coda_end(start, n, gaps, zero_ici_unknown)
             focal = {"1.0": 1, "0.0": 0}.get(r["Focal"].strip())
             rows.append(dict(line=line, tag=r["Tag"][2:], rec=r["REC"], n=n,
                              gaps=gaps, start=start, end=end, focal=focal,
@@ -628,6 +637,13 @@ def placebo_self_test(s_real, tr_real, flagged):
 
 
 def self_test(root, hashes, rows, flagged):
+    # coda end: plan rule (unknown only above 40 clicks) and the post hoc zero-interval sensitivity
+    g = [Fraction(1, 10), Fraction(0), Fraction(2, 10)]
+    assert coda_end(Fraction(5), 4, g) == Fraction(53, 10)
+    assert coda_end(Fraction(5), 4, g, zero_ici_unknown=True) is None
+    assert coda_end(Fraction(5), 41, [Fraction(1, 10)] * 40) is None
+    assert all(r["end"] is None for r in rows if r["n"] > 40)
+    assert all(r["n"] > 40 or not all(x > 0 for x in r["gaps"]) for r in rows if r["end"] is None)
     # floor indexing
     for fs in (Fraction(10), Fraction(25, 2)):
         for k in (0, 7, 12345):
@@ -763,6 +779,9 @@ def main():
                     help="permutation refits (0 skips the null test; p is then unknown "
                          "and the verdict cannot be 'supported')")
     ap.add_argument("--cases")
+    ap.add_argument("--zero-ici-unknown", action="store_true",
+                    help="post hoc sensitivity (earlier version): also treat a coda with a "
+                         "zero inter-click interval as having an unknown end")
     ap.add_argument("--details", action="store_true",
                     help="post hoc: list retained cues and delay rates by vertical direction")
     args = ap.parse_args()
@@ -770,7 +789,10 @@ def main():
         ap.error("--perms must be >= 0")
     root = Path(args.root)
     hashes = manifest()
-    rows, tagdate = load_codas(root, hashes)
+    rows, tagdate = load_codas(root, hashes, args.zero_ici_unknown)
+    print("coda end rule:", "zero interval or more than 40 clicks = unknown (post hoc "
+          "sensitivity, earlier version)" if args.zero_ici_unknown else
+          "more than 40 clicks = unknown (plan rule)")
     flagged = flag_duplicates(rows)
     if args.test:
         self_test(root, hashes, rows, flagged)

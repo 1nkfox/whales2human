@@ -5,7 +5,7 @@ Written from the plan without importing stroke_pause.py. Own CSV parsing
 own medians and Newton solver in plain Python. SciPy is used only to read
 the MAT files and to obtain the same Butterworth coefficients.
 
-    python -I experiments/stroke_pause_check.py "$D" [--cases FILE] [--compare FILE] [--p P]
+    python -I experiments/stroke_pause_check.py "$D" [--cases FILE] [--compare FILE] [--p P] [--zero-ici-unknown]
     python -I experiments/stroke_pause_check.py --test    # synthetic self-tests
 
 Reproduces every case label, the leave-one-date-out gains, the MH risk
@@ -56,7 +56,7 @@ def date_of(s):
     return "%04d-%02d-%02d" % (int(parts[2]), int(parts[1]), int(parts[0]))
 
 
-def codas(root):
+def codas(root, zero_rule=False):
     with open(root / "S01/DominicaCodas.csv", encoding="utf-8-sig", newline="") as f:
         rd = csv.reader(f)
         head = next(rd)
@@ -73,7 +73,9 @@ def codas(root):
             g = [Fraction(r[col["ICI%d" % j]]) for j in range(1, m + 1)]
             st = Fraction(r[col["TsTo"]])
             fo = r[col["Focal"]].strip()
-            ok = n <= 40 and min(g, default=1) > 0
+            # plan step 8: unknown end only above 40 clicks; --zero-ici-unknown
+            # restores the earlier (post hoc) rule that a zero interval also hides the end
+            ok = n <= 40 and (not zero_rule or min(g, default=1) > 0)
             out.append({"ln": ln, "tag": r[col["Tag"]][2:], "rec": r[col["REC"]], "n": n,
                         "g": g, "st": st, "en": (st + sum(g)) if ok else None,
                         "fo": 1 if fo == "1.0" else (0 if fo == "0.0" else None),
@@ -498,7 +500,10 @@ def main():
     out = sys.argv[sys.argv.index("--cases") + 1] if "--cases" in sys.argv else None
     cmp_ = sys.argv[sys.argv.index("--compare") + 1] if "--compare" in sys.argv else None
     pins = read_inputs(root)
-    rows, tdate = codas(root)
+    zero = "--zero-ici-unknown" in sys.argv
+    print("coda end rule:", "zero interval or more than 40 clicks = unknown (post hoc sensitivity)"
+          if zero else "more than 40 clicks = unknown (plan rule)")
+    rows, tdate = codas(root, zero)
     flags = duplicates(rows)
     cases, tally, placebos = cohort(root, pins, rows, tdate, flags)
     print("duplicate-flagged rows", len(flags))
