@@ -17,6 +17,15 @@ on **both** animals at the same opening. The question is whether
 the putative recipient gains more than the caller, especially after
 fast clicks. That comparison has a mathematical limitation.
 
+Both analyses share all 97 links, A and B prior speeds, B targets
+and within-direction rotations. The single March 19 fast opening
+cannot move. The [plan](../../experiments/recipient-side-plan.md)
+acknowledged the earlier scores. Across links, B's error reduction
+from always using the midpoint correlates at r = .772 with D below,
+which contains that reduction. This is one sample and no independent
+replication. See the [review of #599](https://github.com/DenisSergeevitch/whales2human/pull/599#pullrequestreview-6440231752)
+for the shared-descent alternative and the leverage of that one opening.
+
 ## A counterexample that works for any pair of speeds
 
 Let A and B have earlier downward speeds x and y. They change by

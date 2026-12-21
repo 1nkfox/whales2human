@@ -61,6 +61,7 @@ class Case:
     capped: float
     closing: float
     parallel: float
+    b_gain: float
 
 
 def compare(trial, traces, marks, shift, details):
@@ -92,7 +93,7 @@ def compare(trial, traces, marks, shift, details):
         print("case", shift, *trial.ids, a.tag, b.tag, int(b.fast), *labels,
               ea, ma, eb, mb, contrast, capped, shared, closing, parallel)
     return Case(a.tag[:3], a.tag+"-"+b.tag, trial.ids, b.fast, labels, contrast,
-                capped, closing, parallel)
+                capped, closing, parallel, eb-mb)
 
 
 def groups(rows, attr):
@@ -198,6 +199,8 @@ def run(root, details):
         cases = [compare(t, traces, marks, shift, details) for t in broad]
         samples[shift] = [c for c in cases if c is not None]
     rows = samples[0]
+    print("T-599 midpoint gain vs D", len(rows),
+          np.corrcoef([c.b_gain for c in rows], [c.contrast for c in rows])[0, 1])
     print("labels", Counter(c.labels for c in rows))
     for pair, block in sorted(groups(rows, "pair").items()):
         for flag in (True, False):

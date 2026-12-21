@@ -4259,3 +4259,8 @@ Post-review output includes rotation median, population SD and 95th
 percentile, deletion ranges and 26 March 31 episode keys. Expect
 9,865 usable bootstrap draws and a contrast of .00063 m/s when
 weighting episodes equally within tempo.
+
+The T-599 comparison prints the Pearson correlation of B's gain from
+always using the midpoint with D over all 97 links (.772232). The B
+gain is already one term in D. These are the same S01/S06 events as
+in [#599](https://github.com/DenisSergeevitch/whales2human/pull/599).
