@@ -1,6 +1,6 @@
 # T01 · Could another tag choice settle the chorus and dive test?
 
-**No.** Choosing one tag per date in all 192 possible ways gives at
+**No.** Choosing one tag with scored bouts per date in all 192 ways gives at
 most **16** bouts made entirely of `1+1+3` codas and **four** dates
 with both kinds of shallow bout. The plan in
 [@gulldan's #474](https://github.com/DenisSergeevitch/whales2human/pull/474)
@@ -11,7 +11,8 @@ about dives remains **inconclusive**.
 @aumkara with OpenAI GPT-6.3 Astra · 2026-12-21 · Exploratory
 [dive intentions](dive-intention.md) check. [Coverage plan](../../experiments/chorus-views-plan.md)
 `91768d00` · [source check](../../experiments/chorus-witness-plan.md)
-`97ea0d60` · [replay](../../experiments/chorus_views.py).
+`97ea0d60` · [review check](../../experiments/chorus-review-plan.md)
+`0b5792a9` · [replay](../../experiments/chorus_views.py).
 
 ## What the extra recorders buy
 
@@ -86,6 +87,58 @@ dates. The biggest change on dropping a date comes from removing
 2016-05-12 for all bouts and 2015-03-26 for shallow bouts. We retained
 S19A file times throughout. Given the [sw133a clock disagreement](../failed/recipient-pace.md#may-12-clock-check),
 omitting May 12 matters: it leaves just 10 or 11 unanimous bouts.
+
+### Why another recount found 384 choices
+
+After scoring, we read [@siriusfreak's review](https://github.com/DenisSergeevitch/whales2human/pull/474#pullrequestreview-6436167421).
+Allowing `114a` instead of `114b` reproduces the reported range and
+median. Its single annotated coda cannot form a bout. The extra 192
+selections therefore drop 2014-04-24, contributing 13 dates each.
+We cannot tell from the review alone how those selections were made.
+
+| Selection rule | Choices | Minimum | Median | Maximum | Shallow range |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Scored bouts every day | 192 | +.06667 | +.24664 | +.41695 | +.05376 to +.29286 |
+| Allow the empty day | 384 | +.06643 | +.25098 | +.46970 | +.05376 to +.30882 |
+
+These are differences in fractions at the last end. Either rule
+gives the same ceiling of 16 unanimous bouts and four mixed shallow
+dates. Without May 12 the expanded set has 192 choices, +.24615 to
++.40104 overall and +.05376 to +.28125 shallow.
+
+### Could the tag have come off?
+
+`133b` was the only one of 22 retained traces never to reach 300 m.
+Its maximum was 298.87 m before smoothing and 287.02 m after. All
+nine bouts must therefore score zero for this endpoint on this
+trace. This fact alone cannot distinguish the wearer's behavior
+from incomplete observation.
+
+We used two possible release times suggested in that review as
+hypothetical recording ends. The table shows the population standard
+deviation of acceleration on the three recorded axes. There were
+no missing acceleration values in these intervals. The final column
+starts at the cut and includes the first minute.
+
+| Tag, file seconds | Minute before | Minute after | From cut to file end |
+| --- | --- | --- | --- |
+| 133b, 16320 | .695 / .342 / .274 | .006 / .009 / .014 | .472 / .511 / .291 |
+| 103a, 21700 | .052 / .072 / .238 | .028 / .064 / .100 | .243 / .207 / .193 |
+
+The drop is sharpest just after 16,320 s on `133b`. Variation over
+the whole remaining record is much larger. These comparisons do
+not verify either release time.
+
+Both proposed cuts and the same cuts 30 s earlier remove just two
+cases: `133b` row 3886 (unanimous, ending at 16,283.357 s) lacks
+follow-up and `103a` row 3221 (other, ending at 21,828.099 s) is
+outside. At last end the primary rates become **6/14 vs 19/69**.
+At closure both cases are outside and the rates become **6/14 vs
+21/69**. Neither was shallow. The ceiling falls to **15** unanimous
+bouts and stays at four mixed dates, under both selection rules and
+both clocks. Without May 12 the ceiling remains 11 and four. The
+last-end difference after both cuts ranges from +.09034 to +.41290
+on 14 dates, or up to +.46573 allowing the empty day.
 
 ## Which decisions share an outcome?
 
@@ -194,10 +247,11 @@ and [recipient-pace.sha256](../../experiments/recipient-pace.sha256).
 ```sh
 python3 -I experiments/chorus_views.py "$S19A" "$D/S06"
 python3 -I experiments/chorus_views.py "$S19A" "$D/S06" --details --witness
+python3 -I experiments/chorus_views.py "$S19A" "$D/S06" --details --witness --review
 ```
 
-Expect 265 and 1,716 lines. Detailed SHA-256:
-`8ecde66fb3b6498e9a7ea4006ba0dbb0d5b77bb63e40d9cca67f99a85c558c1e`.
+Expect 265, 1,716 and 1,786 lines. SHA-256 with all three flags:
+`7799d31859bae5f5ecacd148a2926603c5dc2f50e56c6408a6cebf3d6d9f28ac`.
 
 - `114a` has one row, too few for a bout; its pressure file was
   unnecessary. On the other 22 tags, 3,932 rows produce 11 short
@@ -224,4 +278,8 @@ Expect 265 and 1,716 lines. Detailed SHA-256:
   interval subsets and integer gap comparisons. Its first comparison
   used end times instead of row numbers for repeats. Correcting that
   field reproduced all 1,714 calculation lines including 1,152
-  selection records. No original score changed.
+  selection records. The review check added 70 verified lines.
+  `review` gives cut, clock, whether an empty tag is allowed, omitted
+  date, choices, minimum and maximum dates used, both coverage maxima,
+  then minimum, median and maximum differences overall and shallow.
+  No original score changed.

@@ -8,6 +8,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 from decimal import Decimal
 from pathlib import Path
+from statistics import median
 
 import numpy as np
 from scipy.io import loadmat
@@ -19,6 +20,7 @@ RELEASE = dict(zip("061b 078a 085a 090b 106a 106b 114b 119a 119b".split(),
                    (26830, 35600, 34260, 32485, 30655, 32175, 23390, 33470, 31620)))
 CSV = "S14/dswp-2014-2016-retagged-maor-2025.csv"
 MODES = ("end", "full", "close", "close-full")
+POSSIBLE_END = {"133b": 16320, "103a": 21700}
 
 
 def sources():
@@ -68,20 +70,35 @@ def read_calls(path, known):
     return groups, dates, dict(sorted(by_day.items())), primary
 
 
-def pressure(folder, known, tag, date):
+def pressure(folder, known, tag, date, cut=None, inspect=False):
     prefix = f"S06/sw{date[2:4]}_{tag}prh"
     key, = [name for name in known if name in (prefix+"10.mat", prefix+"13.mat")]
     path = folder / Path(key).name
     check(path, known[key])
-    data = loadmat(path, variable_names=["p", "fs"], squeeze_me=True)
+    fields = ["p", "fs"]
+    if inspect and tag in POSSIBLE_END:
+        fields.append("A")
+    data = loadmat(path, variable_names=fields, squeeze_me=True)
     p, fs = data["p"].astype(float), float(data["fs"])
     if tag in RELEASE:
         p = p[:int((RELEASE[tag]-30)*fs)]
+    if cut is not None:
+        p = p[:int(cut*fs)]
     p[0] = p[1]
     if fs not in (10, 12.5) or p.ndim != 1 or not np.isfinite(p).all():
         raise ValueError(f"Check pressure coverage on {tag}")
     # First valid five-sample window ends at sample 4.
     z = median_filter(p, size=5, origin=2, mode="nearest")
+    if inspect:
+        print("peak", tag, f"{p.max():.4f}", f"{z[4:].max():.4f}", int(z[4:].max() >= 300))
+        if tag in POSSIBLE_END:
+            i, span = int(POSSIBLE_END[tag]*fs), int(60*fs)
+            a = data["A"]
+            if a.shape != (len(p), 3):
+                raise ValueError(f"Check acceleration shape: {tag}")
+            for name, part in (("before", a[i-span:i]), ("after", a[i:i+span]), ("rest", a[i:])):
+                print("spread", tag, name, len(part), int(np.isnan(part).sum()),
+                      *(f"{v:.6f}" for v in np.nanstd(part, axis=0)))
     deep = z[4:] >= 20
     edges = np.flatnonzero(deep[1:] != deep[:-1]) + 5
     dives, unknown = [], []
@@ -114,7 +131,7 @@ class Case:
     early: bool
 
 
-def score(tag, calls, trace, details):
+def score(tag, calls, trace, details, scenario=None):
     z, fs, dives, unknown = trace
     output = {m: [] for m in MODES}
     excluded = Counter()
@@ -146,7 +163,7 @@ def score(tag, calls, trace, details):
             if details:
                 print("case", mode, tag, row, len(b), f"{t:.9f}", int(label), int(nonfocal),
                       int(z[k] < 20) if 4 <= k < len(z) else "-", hit, reason)
-    print("flow", tag, len(calls), excluded["short"],
+    print("flow" if scenario is None else f"cut-flow {scenario}", tag, len(calls), excluded["short"],
           *(excluded[m, r] for m in ("end", "close")
             for r in ("outside", "censored", "early-hit", "keep")))
     return output
@@ -259,13 +276,52 @@ def witnesses(path, folder, known, calls, dates, days, items, details):
                         print("pair", tag, ms, shift, i, j, int((i, j) in focal), int((i, j) in same))
 
 
-def run(path, folder, details, witness):
+def review_grid(frame, days, dates, scenario, mode, empty, omit):
+    choices = [tags + (["114a"] if empty and day == "2014-04-24" else [])
+               for day, tags in days.items() if day != omit]
+    samples, lengths = [], []
+    for tags in itertools.product(*choices):
+        cases = [c for tag in tags for c in frame.get(tag, ())]
+        lengths.append(len({dates[c.tag] for c in cases}))
+        samples.append(metrics(cases, dates))
+    print("review", scenario, mode, int(empty), omit, len(samples),
+          min(lengths), max(lengths), max(a[1] for a, b, n in samples), max(n for a, b, n in samples),
+          *(f"{op([contrast(s[i]) for s in samples]):+.8f}" for i in (0, 1)
+            for op in (min, median, max)))
+
+
+def review(path, known, calls, dates, days, primary, data):
+    for scenario in ("original", "cut", "cut-30"):
+        changed = {}
+        if scenario != "original":
+            for tag, t in POSSIBLE_END.items():
+                cut = t-30 if scenario == "cut-30" else t
+                trace = pressure(path, known, tag, dates[tag], cut=cut)
+                changed[tag] = score(tag, calls[tag], trace, False, scenario)
+        for mode in ("end", "close"):
+            frame = {t: changed.get(t, v)[mode] for t, v in data.items()}
+            for tag in changed:
+                before, after = set(data[tag][mode]), set(frame[tag])
+                for sign, delta in (("lost", before-after), ("added", after-before)):
+                    for c in sorted(delta, key=lambda x: x.row):
+                        print("change", scenario, mode, sign, tag, c.row, int(c.unanimous),
+                              int(c.shallow), c.crossing)
+            a, b, n = metrics([c for tag in primary for c in frame[tag]], dates)
+            print("recount", scenario, mode, *a, *b, n, f"{contrast(a):+.8f}", f"{contrast(b):+.8f}")
+            for empty, omit in itertools.product((False, True), ("none", "2016-05-12")):
+                review_grid(frame, days, dates, scenario, mode, empty, omit)
+
+
+def run(path, folder, details, witness, check_review):
     known = sources()
     calls, dates, days, primary = read_calls(path, known)
     data = {}
     for tag in sorted(calls):
-        data[tag] = score(tag, calls[tag], pressure(folder, known, tag, dates[tag]), details)
+        trace = pressure(folder, known, tag, dates[tag], inspect=check_review)
+        data[tag] = score(tag, calls[tag], trace, details)
     print("primary", *primary)
+    if check_review:
+        review(folder, known, calls, dates, days, primary, data)
     if witness:
         witnesses(path, folder, known, calls, dates, days,
                   [c for t in primary for c in data[t]["end"]], details)
@@ -308,5 +364,6 @@ if __name__ == "__main__":
     cli.add_argument("s06", type=Path)
     cli.add_argument("--details", action="store_true")
     cli.add_argument("--witness", action="store_true", help="Check all-nonfocal shallow unanimous bouts")
+    cli.add_argument("--review", action="store_true", help="Check empty selections and possible releases")
     args = cli.parse_args()
-    run(args.s19a, args.s06, args.details, args.witness)
+    run(args.s19a, args.s06, args.details, args.witness, args.review)
