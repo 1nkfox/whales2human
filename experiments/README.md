@@ -4273,3 +4273,21 @@ uses the third gap and one uses the first. Expect 120 of 2,048 orders
 at least as good as the original, 72 after disjoint selection. The
 second implementation checks 105 and 78 cases and 22,528 held-out
 scores per analysis via a QR projection of the penalized baseline.
+
+## Alternate tags on known days
+
+[Plan](fourth-cross-alternate-plan.md) · [Results](../theories/current/fourth-cross.md#alternate-tags-on-known-days)
+
+Reuse A, D, NumPy and xlrd from the original T-887 replay. Both readers
+still verify the S04 inputs. Only S19A contributes cases.
+
+```sh
+python3 -IB experiments/fourth_cross_alternate.py "$A" "$D"
+```
+
+Two readers check alternate triple keys. A second fit checks the clipped
+predictions. Expect 18, 16 and 6 cases for all, multiple and no-copy.
+Case rows give date, recording, P/A/B row numbers, cue, outcome,
+switchability and losses from history, augmented model, training
+prevalence and substitution. Singleton dates have no substitute.
+Gain rows give the average reduction, 95% date interval and omission range.

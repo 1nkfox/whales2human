@@ -246,3 +246,38 @@ crossings at which the positions disagree. The independent
 implementation reconstructed the same eligibility and reproduced
 all 45,056 assignment-by-date scores to within 2 × 10⁻¹⁵ using
 a separate projection calculation.
+
+## Alternate tags on known days
+
+**Open for both outcomes.** The [follow-up plan](../../experiments/fourth-cross-alternate-plan.md)
+tested previously unused tag views of five dates. [The cleanup before scoring](https://github.com/weals-theater/whales2human/commit/097a79cc00769a0b5ec8467c5defb12007d2062e)
+removed a stray line from the plan. Each P–A–B sequence comes from one tag.
+Use the wearer's earlier P, the intervening other role A and the wearer's B,
+conditional on B reaching four marks. Fit on the original panel excluding
+the test day. The 72 original cases supply training data only. No May
+cases enter. Compare the two fixed rules by date-balanced Brier loss.
+
+| B gap three | Events / cases | History | With A | Training rate |
+|---|---:|---:|---:|---:|
+| Above P median | 2 / 18 | .034796 | .045288 | .037102 |
+| Strict maximum among B's first three | 1 / 18 | .017865 | .017567 | .016520 |
+
+All three events fell on 1 April 2015, which supplied 12 cases. For
+sw091b002_13142 (2756–2758) the true crossing cost .57605 with the cue
+and .35731 without it. Median gain was −.010493 (95% date resampling
+interval −.026388 to +.000484, omissions −.013340 to −.003220).
+For the [strict maximum](https://github.com/DenisSergeevitch/whales2human/pull/894)
+the gain was .000299 (.000062 to .000564, omissions .000169 to .000373).
+Training prevalence beat the latter model. Resampling five scored dates
+cannot supply independent positive dates.
+
+On the 16 cases from three dates permitting substitutions, the median
+cue changed for 13 cases under at least one swap. Its loss of .056544
+beat the mean swapped loss .066109 but lost to history .052250. None
+of the strict maximum cues could change. Both actual and swapped gave
+.029278 against .029775 for history. Vetoing copies in any role on
+other tags left six cases on four dates, zero median events and one
+maximum. The 30-case and eight-per-class floors fail. Additional
+independently credited returns across dates, especially positives with
+different possible cues, are needed before interpreting either forecast.
+These views do not establish separate encounters or hearing.
