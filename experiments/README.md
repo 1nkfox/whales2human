@@ -4229,3 +4229,7 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## T02 · Chorus changes around an ornament
+
+[Result and replay](ornament-time.md) · [Exploratory plan](ornament-time-plan.md). On 13 reused S01 dates, 31 ornamented codas have a change only afterwards and 24 only beforehand. The adjusted contrast stays positive across every maximum pairing on the pooled recordings, but 1,376 of 8,192 whole-date orientations give at least as large an absolute contrast. Selecting one recorder per date can remove the sign guarantee.

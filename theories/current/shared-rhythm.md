@@ -58,3 +58,7 @@ In the [delayed-start test](../failed/recipient-clock.md), much of
 the peak also appeared at the same time since B last started. Adding
 A's actual ending worsened forecasts on all three later dates. Test
 a change of pace where the two schedules diverge.
+
+## Does an extra final click favor a later change?
+
+[Comparing directions on the same calls](../../experiments/ornament-time.md) adds a paired check to [#115](https://github.com/DenisSergeevitch/whales2human/pull/115), [#116](https://github.com/DenisSergeevitch/whales2human/pull/116) and [#1034](https://github.com/DenisSergeevitch/whales2human/pull/1034). On all S01 recorders the forward excess exceeds the backward excess for every maximum pairing. With one recorder per date, some equally large pairings reverse the difference. Even the original difference is not unusual under a whole-date symmetry check. Pairing itself can use a future start. For a listener test, identify the two callers independently and forecast the other caller's behavior using only information available at issue time.
