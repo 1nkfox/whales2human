@@ -2,6 +2,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+*Reviewed 2026-12-22 in [#1027](https://github.com/DenisSergeevitch/whales2human/pull/1027). No discovery changed and the progress bar is unchanged. An [omnibus test](theories/current/voice-dependence.md) separates 45 of 47 Dominica exchanges from copies with the voices displaced, on 7 of 7 dates, through timing alone: starts under 0.5 s apart at 1.98× the displaced copies, 1–3 s apart at about 0.56×, 3–4 s apart at 1.39×. A post hoc rival shows that a voice starting with another and keeping its own rhythm produces the same shape and passes the same test, so no second dependence is claimed. Timing correlation on reused recordings.*
+
 *Reviewed 2026-12-20 in [PR 149](https://github.com/DenisSergeevitch/whales2human/pull/149). No discovery changed. The [T03 follow-up check](theories/current/endings.md#first-check-on-existing-annotations) found no early same-label resumption after W01 endings, the [floor comparison](theories/current/endings.md#second-check-withdrawn-birth-encounter-labels-are-not-callers) was withdrawn because S05 labels are reproduced by overlap order, and the [W01 rescore](theories/current/endings.md#third-check-w01-on-the-birth-encounter-without-quick-same-layer-follow-ups) kept the birth result under an end-only sensitivity.*
 
 *Reviewed 2026-12-20 in [#306](https://github.com/DenisSergeevitch/whales2human/pull/306). No discovery changed. The [order-preserving check](discoveries/closing-gap-order.md) uses existing annotations and does not resolve the boundary explanation.*
