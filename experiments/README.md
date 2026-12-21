@@ -4229,3 +4229,26 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Four interior gaps
+
+[T-1025 plan](inner-order-plan.md) · [Report](../theories/failed/inner-order.md)
+
+Use Python 3.11+, NumPy and SciPy. Set D to DominicaCodas.csv from
+[S01](../SOURCES.md#s01-dominica-dialogues) and P to version 2 of
+pacific_coda_data.csv from [S02](../SOURCES.md#s02-pacific-codas).
+Keep the original files outside Git and retain source terms.
+Both commands check SHA-256 digests.
+
+```sh
+python3 -IB experiments/inner_order.py "$D" "$P"
+python3 -IB experiments/inner_order_check.py "$D" "$P"
+```
+
+Expect 931 and 6,485 calls. Test lines show mean credit for the
+rule, chance, smoothness and join donor. Then three gains, three
+minimum date omission gains, three lower bounds and the tie count.
+Miss lines list a wrong choice where the join donor was right,
+with CSV line number counting the header. Add --dates to the first
+command for individual date scores. Expect 17 failures and 225,845
+choices checked across the main and repeated comparisons.
